@@ -2,12 +2,12 @@
   {
     "id": "star",
     "name": "STAR",
-    "pattern": "(?-i:(?<![A-Za-z0-9_])STAR(?![A-Za-z0-9_]))",
+    "pattern": "(?-i:(?<![A-Za-z0-9_])STAR)(?![A-Za-z0-9_]|(?i:\\s+solo\\b))",
     "role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
     "current_coverage": "missing",
     "existing_source": null,
-    "coverage_note": "No equivalent workflow identified in the current source inventory.",
-    "paper_count": 53,
+    "coverage_note": "All50 current STAR paper-family observations have source-reviewed roles. Existing STAR2.7.11b typed bulk alignment/index/GeneCounts and two-pass qualification remains unchanged. Roles include standalone bulk/full-length reads, embedded Cell Ranger/Space Ranger alignments, personalized genomes, cohort junction reuse and distinct chimeric pipelines. STARsolo barcode/UMI counting, historical executables/settings and whole-paper pipelines are not established by bulk alignment.",
+    "paper_count": 50,
     "papers": [
       "P001",
       "P005",
@@ -15,7 +15,6 @@
       "P013",
       "P016",
       "P018",
-      "P024",
       "P027",
       "P032",
       "P039",
@@ -28,10 +27,8 @@
       "P082",
       "P089",
       "P099",
-      "P104",
       "P109",
       "P113",
-      "P117",
       "P121",
       "P123",
       "P124",
@@ -67,7 +64,10 @@
     "implementation_scope": "STAR 2.7.11b typed bulk RNA index/alignment, raw GeneCounts and distinct Basic or supplied-junction two-pass workflows. Native exact-reference GTF/FASTQ checks, sealed index hashes, primary mate/base/quality audit and explicit strand/filter/overhang choices. Private Windows source build includes one documented transform.outQuant initialization fix; compiler warnings and failed attempts retained. BySJout uses bounded disk-backed SHA-256 content multisets because upstream disallows ordered output. STARsolo/WASP, UMI processing, fusions, legacy versions and full paper pipelines remain open",
     "implementation_source": "src/main/java/org/jlinalg/cli/StarToolsCli.java",
     "validation_note": "Known 200/300-base introns, exact gzip/lowercase/variable qualities, reverse strands, paired/orphan reads, multimapping, stranded raw gene counts, automatic/manual/novel-junction two-pass modes and actual BySJout filtering passed real fixtures. Native disk-spill content checks retain duplicate multiplicities. Missing runtime/annotation/overhang, wrong contig and corrupt indices reject with actionable diagnostics. Native GTF inspection needs no STAR. Windows source patch is hash-guarded and disclosed; full STARsolo or published-pipeline parity is not claimed.",
-    "native_helper_source": "src/main/java/org/jlinalg/sequence/GtfAnnotations.java"
+    "native_helper_source": "src/main/java/org/jlinalg/sequence/GtfAnnotations.java",
+    "source_role_qualification": "docs/literature/star-source-review/QUALIFICATION.json",
+    "source_roles_reviewed": 50,
+    "source_role_validation_note": "48 new reviewed roles;2 STAR-to-STARsolo relabels;3 recovered observations;1 gene-homonym exclusion. Zero new implementation credit."
   },
   {
     "id": "plink",
@@ -32428,21 +32428,29 @@
   {
     "id": "starsolo",
     "name": "STARsolo",
-    "pattern": "(?-i:(?<![A-Za-z0-9_])STARsolo(?![A-Za-z0-9_]))",
+    "pattern": "(?i:(?<![A-Za-z0-9_])STAR[ .-]?solo(?![A-Za-z0-9_]))",
     "role": "Single-cell or single-nucleus RNA alignment, barcode/UMI processing and quantification",
     "current_coverage": "missing",
     "existing_source": null,
-    "coverage_note": "Distinct single-cell barcode/UMI workflow; the bulk STAR adapter does not implement STARsolo.",
-    "paper_count": 3,
+    "coverage_note": "All8 current STARsolo observations have source-reviewed roles, including STAR solo/STARSolo/STARSOLO spelling recovery. Barcode/UMI counting, GeneFull, spliced/unspliced/ambiguous matrices, cell filtering and built-in WASP require a genuine separate STARsolo integration; the existing bulk STAR adapter does not supply them. STARsolo remains missing and receives zero integration credit.",
+    "paper_count": 8,
     "papers": [
       "P008",
       "P021",
-      "P073"
+      "P024",
+      "P073",
+      "P104",
+      "P160",
+      "P161",
+      "P192"
     ],
     "implementation_status": "missing",
     "implementation_source": null,
     "implementation_scope": "Distinct single-cell barcode/UMI workflow; the bulk STAR adapter does not implement STARsolo.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
+    "source_role_qualification": "docs/literature/star-source-review/QUALIFICATION.json",
+    "source_roles_reviewed": 8,
+    "source_role_validation_note": "48 new reviewed roles;2 STAR-to-STARsolo relabels;3 recovered observations;1 gene-homonym exclusion. Zero new implementation credit."
   },
   {
     "id": "ucell",

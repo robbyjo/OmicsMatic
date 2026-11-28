@@ -1580,22 +1580,6 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823418/ (section: Methods / Spatial transcriptomics analysis)"
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Methods / Astrocyte ribosome-associated mRNA isolation, RNA-seq and analysis",
-        "evidence_paragraph_index": 54,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "0cb6d76dcc92e6c109db0d80dcd45823d6975eda8372bd8f33bf7b6c97db04b8",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823418/ (section: Methods / Astrocyte ribosome-associated mRNA isolation, RNA-seq and analysis)"
-      },
-      {
         "tool_id": "umap",
         "tool": "UMAP",
         "analysis_role": "Low-dimensional exploratory embedding",
@@ -1721,6 +1705,30 @@
         "evidence_paragraph_sha256": "c8161e8db3042da7ff53bb991ab1edf7871172303dae11d8657567c64d9788a6",
         "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823418/ (section: Methods / Statistics, transparency and reproducibility)"
+      },
+      {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Methods / Astrocyte ribosome-associated mRNA isolation, RNA-seq and analysis",
+        "evidence_paragraph_index": 54,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "2.4.0j",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "0cb6d76dcc92e6c109db0d80dcd45823d6975eda8372bd8f33bf7b6c97db04b8",
+        "use_summary": "Aligned astrocyte ribosome-associated RNA reads to mm10 with STAR 2.4.0j; a separate microglial bulk RNA workflow used STAR 2.7.11b against mm39.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823418/ (section: Methods / Astrocyte ribosome-associated mRNA isolation, RNA-seq and analysis)",
+        "implementation_scope_note": "The two experiments use different assemblies and STAR releases. HTSeq counting and edgeR testing are separate from alignment; the currently qualified 2.7.11b bulk adapter does not establish the older astrocyte recipe or reproduce either experiment.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 62,
+            "section": "Methods / Microglial bulk RNA-seq and analysis",
+            "paragraph_sha256": "c04dceb641cdf23cc5186092bff92c848a8dc59c4872088a000757fd4f6caad0"
+          }
+        ]
       }
     ],
     "status": "extracted",
@@ -4796,22 +4804,6 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11798873/ (section: Methods / Bioinformatics / Sequencing data processing and alignment)"
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Methods / Bioinformatics / Sequencing data processing and alignment",
-        "evidence_paragraph_index": 90,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": "2.7",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "456abcca889769750470a055baca7c879545c935d36afb1f689d6e69c8d89585",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11798873/ (section: Methods / Bioinformatics / Sequencing data processing and alignment)"
-      },
-      {
         "tool_id": "tomtom",
         "tool": "Tomtom",
         "analysis_role": "Comparison of supplied or discovered sequence motifs",
@@ -4901,6 +4893,23 @@
             "section": "Methods / Immunostaining"
           }
         ]
+      },
+      {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Methods / Bioinformatics / Sequencing data processing and alignment",
+        "evidence_paragraph_index": 90,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "2.7",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "456abcca889769750470a055baca7c879545c935d36afb1f689d6e69c8d89585",
+        "use_summary": "Aligned RNA-seq with STAR 2.7 and outFilterMultimapNmax=1; RNA-seq duplicates were retained before replicate merging and alignment QC.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11798873/ (section: Methods / Bioinformatics / Sequencing data processing and alignment)",
+        "implementation_scope_note": "Bowtie2 performed the separately described ChIP-seq, ATAC-seq and MNase-seq alignments. The partial STAR release and RNA reference details do not establish an exact historical executable or complete author command; Picard, SAMtools and Qualimap operations remain distinct."
       }
     ],
     "status": "extracted",
@@ -5713,22 +5722,6 @@
         ]
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Methods / RNA-seq / RNA-seq data processing and analysis",
-        "evidence_paragraph_index": 25,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "b363ef5ce78e55af86ce9cd0a18c394c41a26727f355f5674e8848635f36d56a",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10765522/ (section: Methods / RNA-seq / RNA-seq data processing and analysis)"
-      },
-      {
         "tool_id": "fiji_imagej",
         "tool": "Fiji/ImageJ",
         "analysis_role": "Composite image generation, processing and quantification",
@@ -5766,6 +5759,23 @@
             "section": "Methods / Olfactory epithelium immunofluorescence"
           }
         ]
+      },
+      {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Methods / RNA-seq / RNA-seq data processing and analysis",
+        "evidence_paragraph_index": 25,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "b363ef5ce78e55af86ce9cd0a18c394c41a26727f355f5674e8848635f36d56a",
+        "use_summary": "Aligned adapter-trimmed RNA-seq reads to mm10 with STAR before SAMtools filtering at mapping quality30 and separate DESeq2 analyses.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10765522/ (section: Methods / RNA-seq / RNA-seq data processing and analysis)",
+        "implementation_scope_note": "The STAR release, alignment settings and gene-count generation are not specified here. The authors describe the subsequent MAPQ filter as selecting unique alignments; do not infer a STAR multimapping limit or substitute STAR GeneCounts for an unstated counting step."
       }
     ],
     "status": "extracted",
@@ -6190,22 +6200,6 @@
         "whole_paper_reproduced": false
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Methods / Bulk RNA sequencing / Processing and analysis / RNA-sequencing mapping, analysis and statistics",
-        "evidence_paragraph_index": 45,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "3eac1d7a5b949669f4a3c0676c74412adbdd53fa660d3134e61132ed11d17c5a",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823447/ (section: Methods / Bulk RNA sequencing / Processing and analysis / RNA-sequencing mapping, analysis and statistics)"
-      },
-      {
         "tool_id": "ucell",
         "tool": "UCell",
         "analysis_role": "Rank-based single-cell gene-set scoring",
@@ -6328,6 +6322,23 @@
         "evidence_paragraph_sha256": "f4e09b48e43a14d30b91663d71e07014829cee7e7843fc6dae01cc17763dc367",
         "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823447/ (section: Methods / Statistical analysis and reproducibility)"
+      },
+      {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Methods / Bulk RNA sequencing / Processing and analysis / RNA-sequencing mapping, analysis and statistics",
+        "evidence_paragraph_index": 45,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "2.5.1b",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "3eac1d7a5b949669f4a3c0676c74412adbdd53fa660d3134e61132ed11d17c5a",
+        "use_summary": "Aligned all bulk RNA-seq samples to mm10 with STAR 2.5.1b using default mapping parameters, then quantified gene expression separately with HOMER before DESeq2 testing.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823447/ (section: Methods / Bulk RNA sequencing / Processing and analysis / RNA-sequencing mapping, analysis and statistics)",
+        "implementation_scope_note": "HOMER supplied the reported raw/FPKM quantification and top-expressed-isoform handling. These operations are not STAR GeneCounts; current STAR 2.7.11b qualification does not certify historical defaults, HOMER quantification or the complete experiment."
       }
     ],
     "status": "extracted",
@@ -9585,22 +9596,6 @@
         }
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Methods / Processing of snRNA-seq data / Alignment",
-        "evidence_paragraph_index": 41,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "d30641c2bd2c45e17216901a2b9993be14e14c1bc56cd71dc8f807c6937fc4bb",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13600946/ (section: Methods / Processing of snRNA-seq data / Alignment)"
-      },
-      {
         "tool_id": "umap",
         "tool": "UMAP",
         "analysis_role": "Low-dimensional exploratory embedding",
@@ -9805,6 +9800,23 @@
         "named_anchor_classification": {
           "77": "image-analysis-role"
         }
+      },
+      {
+        "tool_id": "starsolo",
+        "tool": "STARsolo",
+        "analysis_role": "Single-cell or single-nucleus RNA alignment, barcode/UMI processing and quantification",
+        "evidence_section": "Methods / Processing of snRNA-seq data / Alignment",
+        "evidence_paragraph_index": 41,
+        "matched_text": "STAR solo",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "d30641c2bd2c45e17216901a2b9993be14e14c1bc56cd71dc8f807c6937fc4bb",
+        "use_summary": "Aligned paired-end single-nucleus RNA libraries to hg38 using the source's spaced name STAR solo, before genotype-based Vireo demultiplexing and aggregation of per-library count matrices.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13600946/ (section: Methods / Processing of snRNA-seq data / Alignment)",
+        "implementation_scope_note": "This names the STARsolo workflow, rather than bulk STAR alignment. No STARsolo release, barcode design or UMI options are reported here. Pegasus and Scanpy carry out separate downstream processing; bulk STAR qualification does not supply this workflow."
       }
     ],
     "status": "extracted",
@@ -14373,22 +14385,6 @@
         ]
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Methods / Mouse brain analysis / Comparison of Slide-tags snRNA-seq versus bulk RNA-seq",
-        "evidence_paragraph_index": 54,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "a71458ea2698c49a1c405e193888ed5ef0136431e001d4c749757c316fbd3c40",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10764288/ (section: Methods / Mouse brain analysis / Comparison of Slide-tags snRNA-seq versus bulk RNA-seq)"
-      },
-      {
         "tool_id": "umap",
         "tool": "UMAP",
         "analysis_role": "Low-dimensional exploratory embedding",
@@ -14446,6 +14442,23 @@
             "section": "Methods / Melanoma analysis / ATAC analysis"
           }
         ]
+      },
+      {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Methods / Mouse brain analysis / Comparison of Slide-tags snRNA-seq versus bulk RNA-seq",
+        "evidence_paragraph_index": 54,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "a71458ea2698c49a1c405e193888ed5ef0136431e001d4c749757c316fbd3c40",
+        "use_summary": "Used STAR alignment followed by RSEM to obtain gene TPM values for a previously generated mouse hippocampal bulk RNA dataset used as a comparator for Slide-tags and Slide-seq.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10764288/ (section: Methods / Mouse brain analysis / Comparison of Slide-tags snRNA-seq versus bulk RNA-seq)",
+        "implementation_scope_note": "This passage describes the bulk comparison dataset, not STARsolo processing of the droplet data. STAR release, reference and command are unstated; RSEM quantification and the separate aggregation/comparison calculations are not established by STAR GeneCounts."
       }
     ],
     "status": "extracted",
@@ -17877,22 +17890,6 @@
         "whole_paper_reproduced": false
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Methods / RNA-seq library creation and analysis",
-        "evidence_paragraph_index": 30,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": "2.7.10a",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "322d8db8af1e24889e14b163392b5fcc25d406ab15a668fbe5b8f881a02ee52d",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668669/ (section: Methods / RNA-seq library creation and analysis)"
-      },
-      {
         "tool_id": "trimgalore",
         "tool": "Trim Galore",
         "analysis_role": "Read trimming and QC",
@@ -17925,6 +17922,23 @@
         "use_summary": "Imported bulk vRG,oRG,OPC and MG RSEM estimates with tximport for CIBERSORTx cell-composition analysis against a matched single-cell reference.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668669/ (section: Methods / Characterizing bulk RNA-seq with scRNA-seq)",
         "implementation_scope_note": "The paper calls these raw counts but RSEM provides estimated counts; retain fractional estimates and the actual input level. Preceding STAR2.7.10a/RSEM1.2.28 uses hg38/GENCODE38. Native isoform import does not implement RSEM gene-file import,CIBERSORTx B-mode/relative fractions or100permutations."
+      },
+      {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Methods / RNA-seq library creation and analysis",
+        "evidence_paragraph_index": 30,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "2.7.10a",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "322d8db8af1e24889e14b163392b5fcc25d406ab15a668fbe5b8f881a02ee52d",
+        "use_summary": "Aligned reads trimmed to100 bases to hg38 with STAR 2.7.10a using the authors' stated standard ENCODE parameters, before strand-specific RSEM quantification against GENCODE 38.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668669/ (section: Methods / RNA-seq library creation and analysis)",
+        "implementation_scope_note": "The exact ENCODE option vector is not given in this paragraph. RSEM, TIN evaluation, edgeR normalization, DESeq2 models and limma batch adjustment are separate steps; a generic current STAR profile does not establish the historical recipe."
       }
     ],
     "status": "extracted",
@@ -21425,22 +21439,6 @@
         "implementation_scope_note": "MAFFT handled sequence alignment, while AlphaFold2/ESMFold supplied structures. super establishes structural correspondences/refinement and must not be replaced silently by align or a rigid fit of supplied pairs. Version and exact super/refinement parameters are unstated here."
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Methods / Characterization of STV-C8 RNA content",
-        "evidence_paragraph_index": 41,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "506d899c60947a6d6d59a1659048df4876daf411efeb603b19e70dad31a35fab",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668671/ (section: Methods / Characterization of STV-C8 RNA content)"
-      },
-      {
         "tool_id": "facsdiva",
         "tool": "BD FACSDiva",
         "analysis_role": "Flow-cytometry acquisition and instrument-associated data handling",
@@ -21592,6 +21590,23 @@
         "evidence_paragraph_sha256": "8926fe8349b2a23fd004ae5b9fb65cefff4d3c615a91dc77ba7bf0035c93c9f7",
         "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668671/ (section: Methods / Statistical analysis and reproducibility)"
+      },
+      {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Methods / Characterization of STV-C8 RNA content",
+        "evidence_paragraph_index": 41,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "506d899c60947a6d6d59a1659048df4876daf411efeb603b19e70dad31a35fab",
+        "use_summary": "Mapped paired-end RNA-seq reads from synthetic RNA-transfer particles and producer cells to the human reference transcriptome with STAR, followed by separate DESeq2 differential-expression analysis.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668671/ (section: Methods / Characterization of STV-C8 RNA content)",
+        "implementation_scope_note": "The source calls the target a transcriptome and assigns preparation, sequencing and analysis to Azenta. It gives no STAR release, reference identity, count method or options; do not silently substitute a genome reference or infer GeneCounts."
       }
     ],
     "status": "extracted",
@@ -23929,22 +23944,6 @@
         "whole_paper_reproduced": false
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Methods / snRNA-seq / cDNA amplification and library construction",
-        "evidence_paragraph_index": 44,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": "2.7.1a",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "13e80117efe64025becefd35a5421d1cb69980d8f161fdea0d0122b238669491",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719099/ (section: Methods / snRNA-seq / cDNA amplification and library construction)"
-      },
-      {
         "tool_id": "umap",
         "tool": "UMAP",
         "analysis_role": "Low-dimensional exploratory embedding",
@@ -24261,6 +24260,23 @@
           "Package edition, exact function, marker list, distance metric and complete caller options are unreported.",
           "Do not borrow P059 edition 0.2 or conflate this mapping with BIGCAT i_harmonize."
         ]
+      },
+      {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Methods / snRNA-seq / cDNA amplification and library construction",
+        "evidence_paragraph_index": 44,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "2.7.1a",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "13e80117efe64025becefd35a5421d1cb69980d8f161fdea0d0122b238669491",
+        "use_summary": "Aligned Smart-seq-v4 full-length single-nucleus RNA libraries with STAR 2.7.1a to the authors' mm10/genecode.vM23 mouse reference.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719099/ (section: Methods / snRNA-seq / cDNA amplification and library construction)",
+        "implementation_scope_note": "Single-nucleus sampling does not itself establish a STARsolo barcode/UMI workflow. This passage specifies conventional STAR alignment but no full command; preserve the source's reference label rather than silently correcting its spelling or certifying a different release."
       }
     ],
     "status": "extracted",
@@ -28342,22 +28358,6 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616500/ (section: Methods / Alignment and quantification of human Visium data)"
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Methods / Alignment and quantification of human Visium data",
-        "evidence_paragraph_index": 34,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": "2.5.1b52",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "d35ff9c5c5ba56c62e4bcbcecd553bc3762ba10e9bf407b3705fcd3b667913cd",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616500/ (section: Methods / Alignment and quantification of human Visium data)"
-      },
-      {
         "tool_id": "umap",
         "tool": "UMAP",
         "analysis_role": "Low-dimensional exploratory embedding",
@@ -28435,6 +28435,23 @@
         "evidence_paragraph_sha256": "55fda6ba2ec96576b026f6c9cca5c597a2a59271fbbe10cb13dd661c5fc5c234",
         "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616500/ (section: Methods / RNA-ISH colocalization analysis)"
+      },
+      {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Methods / Alignment and quantification of human Visium data",
+        "evidence_paragraph_index": 34,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "2.5.1b52",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "d35ff9c5c5ba56c62e4bcbcecd553bc3762ba10e9bf407b3705fcd3b667913cd",
+        "use_summary": "Used Space Ranger1.1.0 to process human Visium data, with its reported embedded STAR 2.5.1b52 aligner against the Cell Ranger GRCh38-3.0.0 reference.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616500/ (section: Methods / Alignment and quantification of human Visium data)",
+        "implementation_scope_note": "STAR is a component of the stated Space Ranger workflow, not evidence that a standalone bulk adapter supplies image handling or spatial barcode quantification. Retain the reported embedded release literally; neither Space Ranger nor the full spatial pipeline is qualified by current STAR alignment."
       }
     ],
     "status": "extracted",
@@ -31946,22 +31963,6 @@
         ]
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Methods / Fusion transcript detection from bulk RNA-seq",
-        "evidence_paragraph_index": 53,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "156c9b27cc26a2d177181f572cbb287aba642258f22fb559b186becbf2540031",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631769/ (section: Methods / Fusion transcript detection from bulk RNA-seq)"
-      },
-      {
         "tool_id": "umap",
         "tool": "UMAP",
         "analysis_role": "Low-dimensional exploratory embedding",
@@ -32134,6 +32135,23 @@
         "reported_edition_has_validated_project_profile": false,
         "author_operation_established": false,
         "whole_paper_reproduced": false
+      },
+      {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Methods / Fusion transcript detection from bulk RNA-seq",
+        "evidence_paragraph_index": 53,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "2.5.3a",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "156c9b27cc26a2d177181f572cbb287aba642258f22fb559b186becbf2540031",
+        "use_summary": "Aligned bulk RNA-seq to a GRCh38 STAR index using STAR 2.5.3a in two-pass mode with chimeric-read detection, providing alignment and chimeric outputs for Arriba fusion prediction.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631769/ (section: Methods / Fusion transcript detection from bulk RNA-seq)",
+        "implementation_scope_note": "The exact chimeric/two-pass option vector is unstated. Existing typed bulk alignment and two-pass support does not certify this legacy fusion recipe, Chimeric.out.sam production or Arriba filtering; a code-availability listing adds no missing execution settings."
       }
     ],
     "status": "extracted",
@@ -35147,22 +35165,6 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703697/ (section: Methods / Preprocessing of WGS data)"
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Methods / Additional software used",
-        "evidence_paragraph_index": 38,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": "2.7.3a",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "08358f96726de9538e3090a1930de2e7f8cde49a900d080a918a5dbc06e159d8",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703697/ (section: Methods / Additional software used)"
-      },
-      {
         "tool_id": "wgcna",
         "tool": "WGCNA",
         "analysis_role": "Weighted coexpression networks and modules",
@@ -35266,6 +35268,23 @@
             "section": "Methods / Indirect IF"
           }
         ]
+      },
+      {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Methods / Additional software used",
+        "evidence_paragraph_index": 38,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "2.7.3a",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "08358f96726de9538e3090a1930de2e7f8cde49a900d080a918a5dbc06e159d8",
+        "use_summary": "Mapped RNA-seq with STAR 2.7.3a; the source separately assigns expression counting to featureCounts2.0.0 and fusion-event analysis to Arriba2.3.0.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703697/ (section: Methods / Additional software used)",
+        "implementation_scope_note": "No complete STAR command or reference is supplied in this software-role paragraph. Do not infer that STAR GeneCounts generated the expression matrix or that bulk alignment qualification establishes the separate fusion analysis."
       }
     ],
     "status": "extracted",
@@ -39587,22 +39606,6 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703679/ (section: Methods / Cell filtering, clustering and annotation for EasySci-ATAC)"
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Methods / Computational procedures for processing EasySci-RNA libraries",
-        "evidence_paragraph_index": 34,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "3627dc63ffa546b5ebc714f21de39c6576dec976b99f55e1c4d74d7bcf4ffd79",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703679/ (section: Methods / Computational procedures for processing EasySci-RNA libraries)"
-      },
-      {
         "tool_id": "trimgalore",
         "tool": "Trim Galore",
         "analysis_role": "Read trimming and QC",
@@ -39679,6 +39682,23 @@
             "section": "Methods / Differential accessible peak analysis"
           }
         ]
+      },
+      {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Methods / Computational procedures for processing EasySci-RNA libraries",
+        "evidence_paragraph_index": 34,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "3627dc63ffa546b5ebc714f21de39c6576dec976b99f55e1c4d74d7bcf4ffd79",
+        "use_summary": "Aligned paired-end EasySci-RNA reads with STAR after custom barcode/adaptor extraction and Trim Galore trimming; the custom pipeline then removed PCR duplicates, split alignments by cell and counted gene/exon overlaps.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703679/ (section: Methods / Computational procedures for processing EasySci-RNA libraries)",
+        "implementation_scope_note": "STAR release and reference are unstated here. Barcode processing, primer-specific cell splitting, ambiguity rules and custom gene assignments are separately described pipeline operations; neither bulk GeneCounts nor an inferred STARsolo run reproduces them."
       }
     ],
     "status": "extracted",
@@ -41889,22 +41909,6 @@
         "supporting_evidence": []
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Methods / Sample selection and preprocessing",
-        "evidence_paragraph_index": 29,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "fdb73306b39ca1d0f4f74a02d89a3478512204d4a04ae3ce3f98e5a5e6ad8984",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649572/ (section: Methods / Sample selection and preprocessing)"
-      },
-      {
         "tool_id": "umap",
         "tool": "UMAP",
         "analysis_role": "Low-dimensional exploratory embedding",
@@ -41943,6 +41947,23 @@
         "evidence_paragraph_sha256": "fdb73306b39ca1d0f4f74a02d89a3478512204d4a04ae3ce3f98e5a5e6ad8984",
         "use_summary": "Genotype-based cell demultiplexing.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649572/ (section: Methods / Sample selection and preprocessing)"
+      },
+      {
+        "tool_id": "starsolo",
+        "tool": "STARsolo",
+        "analysis_role": "Single-cell or single-nucleus RNA alignment, barcode/UMI processing and quantification",
+        "evidence_section": "Methods / Sample selection and preprocessing",
+        "evidence_paragraph_index": 29,
+        "matched_text": "STAR solo",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "fdb73306b39ca1d0f4f74a02d89a3478512204d4a04ae3ce3f98e5a5e6ad8984",
+        "use_summary": "Aligned paired-end single-nucleus RNA libraries to hg38 using the source's spaced name STAR solo, before Vireo 0.5.8 genotype demultiplexing and separate Pegasus/Scanpy processing of per-library counts.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649572/ (section: Methods / Sample selection and preprocessing)",
+        "implementation_scope_note": "This is STARsolo alignment rather than a bulk STAR recipe. No STARsolo release, barcode/UMI design or complete command is given; Vireo's release must not be assigned to STARsolo, and donor demultiplexing remains a separate method."
       }
     ],
     "status": "extracted",
@@ -44527,22 +44548,6 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631756/ (section: Methods / Population genetic analyses)"
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Methods / Transcriptome and GO enrichment analyses",
-        "evidence_paragraph_index": 43,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "727d9d6b6e5a3ee72e7f86798e246ee5006051a172245b240f875f77a445799b",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631756/ (section: Methods / Transcriptome and GO enrichment analyses)"
-      },
-      {
         "tool_id": "stringtie",
         "tool": "StringTie",
         "analysis_role": "Transcript assembly and quantification",
@@ -44592,6 +44597,23 @@
         "use_summary": "Used a two-component UMAP representation to explore 29 grapevine agronomic traits and group differences, then mapped normalized trait values onto that representation.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631756/ (section: Results / GWAS of complex agronomic traits and the importance of SVs)",
         "implementation_scope_note": "The source names the UMAP method, without identifying umap-learn, a software version or neighbor/min_dist/metric/seed settings. This trait representation differs from the variant GWAS and does not imply the specific tested Python backend or default parameters."
+      },
+      {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Methods / Transcriptome and GO enrichment analyses",
+        "evidence_paragraph_index": 43,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "2.4.2",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "727d9d6b6e5a3ee72e7f86798e246ee5006051a172245b240f875f77a445799b",
+        "use_summary": "Mapped fruit RNA-seq from grapevine accessions and developmental stages to PNT2T with STAR 2.4.2 before separate featureCounts expression quantification and enrichment analyses.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631756/ (section: Methods / Transcriptome and GO enrichment analyses)",
+        "implementation_scope_note": "The STAR command and exact index construction are unstated. The authors assign the reported expression measure to featureCounts; current STAR GeneCounts does not establish that quantification, the historical release or the downstream candidate-gene evidence."
       }
     ],
     "status": "extracted",
@@ -45758,22 +45780,6 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695661/ (section: Methods / Processing of EU-seq data)"
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Methods / Processing of RNA-seq data",
-        "evidence_paragraph_index": 77,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": "2.6.1a",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "3d32c0d1bd4e0f62b0379527f1255a335449bfde0f40d42ebc38f2788c4303d6",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695661/ (section: Methods / Processing of RNA-seq data)"
-      },
-      {
         "tool_id": "ucsc-bigwigmerge",
         "tool": "UCSC bigWigMerge",
         "analysis_role": "Merge bigWig tracks into a bedGraph signal",
@@ -45789,6 +45795,23 @@
         "use_summary": "Used UCSC bigWigMerge together with deepTools for gene-track bigWigs using scaling factors derived from sense-transcript DESeq2.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695661/ (section: Methods / Processing of EU-seq data)",
         "implementation_scope_note": "The paragraph leaves the exact sequencing of scaling,merging and bigWig conversion unspecified. UCSC bigWigMerge produces bedGraph; do not infer replicate averaging, a ratio or an automatic binary-output conversion."
+      },
+      {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Methods / Processing of RNA-seq data",
+        "evidence_paragraph_index": 77,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "2.6.1a",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "3d32c0d1bd4e0f62b0379527f1255a335449bfde0f40d42ebc38f2788c4303d6",
+        "use_summary": "Reanalysed mouse embryonic-stem-cell RNA-seq by aligning trimmed reads with STAR 2.6.1a while removing noncanonical junctions, then separately excluding tRNA/rRNA-region reads and counting exonic alignments with HTSeq.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695661/ (section: Methods / Processing of RNA-seq data)",
+        "implementation_scope_note": "This paragraph does not give the reference identity or exact STAR junction-filter option. BEDTools exclusion, HTSeq counting and R-derived TPM are separate; a current bulk adapter does not certify the historical filter recipe or expression analysis."
       }
     ],
     "status": "extracted",
@@ -47082,22 +47105,6 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553300/ (section: Methods / Low-resolution spatial transcriptomics (10x Visium) of human adrenal glands)"
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Methods / Cholesterol balance analysis in bulk scRNA-seq and Visium data",
-        "evidence_paragraph_index": 60,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "f3c243767e6eae9cae0bfc57200c9d4508597eafc84dd6ff1d395738693dd5ef",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553300/ (section: Methods / Cholesterol balance analysis in bulk scRNA-seq and Visium data)"
-      },
-      {
         "tool_id": "umap",
         "tool": "UMAP",
         "analysis_role": "Low-dimensional exploratory embedding",
@@ -48137,22 +48144,6 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703691/ (section: Methods / Chromatin immunoprecipitation / ChIP–seq analysis)"
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Methods / Gene expression analysis by RNA-seq",
-        "evidence_paragraph_index": 45,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": "2.7.3a",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "a297a0ea20d94cd58a4966b164bc8f9549739006487d316ad97ea0a7466d2889",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703691/ (section: Methods / Gene expression analysis by RNA-seq)"
-      },
-      {
         "tool_id": "flowjo",
         "tool": "FlowJo",
         "analysis_role": "Flow-cytometry data analysis",
@@ -48199,6 +48190,23 @@
           "role_kind": "unsupported-source-edition",
           "profile_availability_is_not_paper_reproduction": true
         }
+      },
+      {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Methods / Gene expression analysis by RNA-seq",
+        "evidence_paragraph_index": 45,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "2.7.3a",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "a297a0ea20d94cd58a4966b164bc8f9549739006487d316ad97ea0a7466d2889",
+        "use_summary": "Aligned paired-end RNA-seq to hg19 using STAR 2.7.3a within an RSEM-STAR pipeline, with RSEM 1.3.2 quantification against the stated GENCODE 36 hg19-lifted annotation.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703691/ (section: Methods / Gene expression analysis by RNA-seq)",
+        "implementation_scope_note": "The listed seed, posterior-mean/confidence-interval and fragment-distribution options belong to the RSEM pipeline call, not an independently specified STAR option vector. Rounded RSEM counts and the paired DESeq2 design are separate from alignment and from STAR GeneCounts."
       }
     ],
     "status": "extracted",
@@ -48879,22 +48887,6 @@
         "supporting_evidence": []
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Methods / Alignment, quantification and QC of PBMC scRNA-seq data",
-        "evidence_paragraph_index": 46,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "54250e2bfee44782c6e2f74e8119aa8d6d73151c5a7cac353341b9e5e4d7c95a",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553293/ (section: Methods / Alignment, quantification and QC of PBMC scRNA-seq data)"
-      },
-      {
         "tool_id": "ucsc-liftover",
         "tool": "UCSC liftOver",
         "analysis_role": "Chain-based genome-assembly coordinate mapping",
@@ -48927,6 +48919,23 @@
         "use_summary": "Embedded PBMC scRNA-seq profiles with UMAP using the first 30 Harmony-adjusted PCs in a Scanpy 1.9.8 annotation workflow, alongside Azimuth-assisted manual cell-type annotation.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553293/ (section: Methods / Manual annotation of PBMC scRNA-seq data)",
         "implementation_scope_note": "The passage's scanpy.pp.harmony_integrate spelling is retained as an author statement, not silently repaired into an asserted executable API path. Shared-variable-gene selection, normalization, batch correction and label assignment are separate; the UMAP engine release and remaining settings are not identified here."
+      },
+      {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Methods / Alignment, quantification and QC of PBMC scRNA-seq data",
+        "evidence_paragraph_index": 46,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "54250e2bfee44782c6e2f74e8119aa8d6d73151c5a7cac353341b9e5e4d7c95a",
+        "use_summary": "Described STAR alignment of PBMC droplet RNA reads to GRCh38 during Cell Ranger 7 processing, before cellranger_count matrices and separate CellBender/background, cell-QC and doublet filtering.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553293/ (section: Methods / Alignment, quantification and QC of PBMC scRNA-seq data)",
+        "implementation_scope_note": "The source gives a Cell Ranger release but no STAR release or standalone alignment command. Do not infer STARsolo, transfer Cell Ranger's version to STAR, or claim that bulk STAR qualification supplies droplet counting or the excluded Cell Ranger runtime."
       }
     ],
     "status": "extracted",
@@ -49302,22 +49311,6 @@
         "whole_paper_reproduced": false
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Methods / RNA sequencing",
-        "evidence_paragraph_index": 53,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": "2.4.1a",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "bed9893784bf97e8c78c0b3f7feb17b9da53d04caa203443ef281f36ca95b6e2",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703699/ (section: Methods / RNA sequencing)"
-      },
-      {
         "tool_id": "trimmomatic",
         "tool": "Trimmomatic",
         "analysis_role": "Read trimming and filtering",
@@ -49406,6 +49399,23 @@
         "evidence_paragraph_sha256": "2e7a8507d7a1614c4db9eb507b9b686c8ced9521d0de3394cd3e4edee4928f1f",
         "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703699/ (section: Methods / Statistics and reproducibility)"
+      },
+      {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Methods / RNA sequencing",
+        "evidence_paragraph_index": 53,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "2.4.1a",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "bed9893784bf97e8c78c0b3f7feb17b9da53d04caa203443ef281f36ca95b6e2",
+        "use_summary": "Aligned Trimmomatic-trimmed poly(A) RNA reads to GRCh38 with STAR 2.4.1a, before featureCounts quantification using GENCODE 22 and separate DESeq2/enrichment analyses.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703699/ (section: Methods / RNA sequencing)",
+        "implementation_scope_note": "No full STAR command is reported. The featureCounts/Subread release and gene annotation belong to the counting step; the current bulk adapter does not certify the historical STAR release or substitute GeneCounts for the stated quantifier."
       }
     ],
     "status": "extracted",
@@ -52246,22 +52256,6 @@
         "supporting_evidence": []
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Methods / CH GWAS / RNA eQTL and sQTL analysis",
-        "evidence_paragraph_index": 59,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "977a746bcbd3c27810e54c153601187a7229e4125978bfc8bc5a7ec4c97ec480",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703693/ (section: Methods / CH GWAS / RNA eQTL and sQTL analysis)"
-      },
-      {
         "tool_id": "strelka2",
         "tool": "Strelka2",
         "analysis_role": "Somatic SNV and short-indel calling",
@@ -52319,6 +52313,23 @@
             "matching_text_sha256": "00c5439a7bf1199265fe7c8bd3bc78211ebb8973420600f51833b19f013f333c"
           }
         ]
+      },
+      {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Methods / CH GWAS / RNA eQTL and sQTL analysis",
+        "evidence_paragraph_index": 59,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "2.5.3",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "977a746bcbd3c27810e54c153601187a7229e4125978bfc8bc5a7ec4c97ec480",
+        "use_summary": "Aligned in-house blood and immune-cell RNA-seq reads to personalized genomes with STAR 2.5.3 before separately reported Kallisto transcript-abundance estimation and BOLT-LMM association testing.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703693/ (section: Methods / CH GWAS / RNA eQTL and sQTL analysis)",
+        "implementation_scope_note": "The personalized-genome construction and complete STAR command are not given here. A generic reference alignment does not reproduce personalized alignment, transcript quantification or the adjusted QTL model; do not silently append a release suffix."
       }
     ],
     "status": "extracted",
@@ -52704,22 +52715,6 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695660/ (section: Methods / ChIP–seq data analyses)"
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Methods / RNA sequencing",
-        "evidence_paragraph_index": 36,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": "2.7.1a",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "0702fc6fbba6f8517bfd5c194c52aea68fb53ff1cc85f0de03c1a6a67b3e86fd",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695660/ (section: Methods / RNA sequencing)"
-      },
-      {
         "tool_id": "tomtom",
         "tool": "Tomtom",
         "analysis_role": "Comparison of supplied or discovered sequence motifs",
@@ -52867,6 +52862,23 @@
           "whole_paper_reproduced": false,
           "auxiliary_sources": []
         }
+      },
+      {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Methods / RNA sequencing",
+        "evidence_paragraph_index": 36,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "2.7.1a",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "0702fc6fbba6f8517bfd5c194c52aea68fb53ff1cc85f0de03c1a6a67b3e86fd",
+        "use_summary": "Aligned single-end QuantSeq RNA reads to GRCh38decoy with STAR 2.7.1a and GENCODE 30, specifying Basic two-pass mapping, coordinate-sorted BAM, retained unmapped reads, unique MAPQ50, sjdbOverhang65 and chimSegmentMin12.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695660/ (section: Methods / RNA sequencing)",
+        "implementation_scope_note": "Rsubread performed the separately parameterized exon/gene/junction counting. The source option string has adjacent formatting without separators; retain its declared settings without claiming an exact runnable reconstruction. Current bulk two-pass support does not qualify the legacy chimeric configuration or the downstream DESeq2 workflow."
       }
     ],
     "status": "extracted",
@@ -54574,22 +54586,6 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525195/ (section: Methods / GM12878 ATAC–seq processing and peak scoring)"
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Methods / Assessing BETi sensitivity in CMs",
-        "evidence_paragraph_index": 66,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "9c804d351001a066882385743b853f1cf791ea73b738aa9d0d496fc3c34221c3",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525195/ (section: Methods / Assessing BETi sensitivity in CMs)"
-      },
-      {
         "tool_id": "tomtom",
         "tool": "Tomtom",
         "analysis_role": "Comparison of supplied or discovered sequence motifs",
@@ -54606,6 +54602,23 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525195/ (section: Methods / Analysis of TF BS syntax)",
         "implementation_scope_note": "The edition is unstated, so defaults are not converted into a fixed command. Preserve the original query/target and q-value families and class-pair denominator; direction, self-pair and multiplicity conventions are not specified. ggseqlogo and clustering are separate steps.",
         "supporting_evidence": []
+      },
+      {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Methods / Assessing BETi sensitivity in CMs",
+        "evidence_paragraph_index": 66,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "9c804d351001a066882385743b853f1cf791ea73b738aa9d0d496fc3c34221c3",
+        "use_summary": "Aligned previously generated paired-end RNA-seq to the authors' hg19/GRCh37.75 reference with STAR before SAMtools sorting, indexing and deduplication and separate Rsubread/DESeq2 processing.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525195/ (section: Methods / Assessing BETi sensitivity in CMs)",
+        "implementation_scope_note": "The STAR release and alignment options are unstated. Preserve the source reference label, and keep downstream BAM handling, counting and differential-expression analysis distinct from STAR alignment."
       }
     ],
     "status": "extracted",
@@ -55558,22 +55571,6 @@
         "supporting_evidence": []
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Methods / Calling alternative splicing in all protein-coding genes",
-        "evidence_paragraph_index": 57,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "98d945d40e0afb77018fe7119e7ed6a458e7922d88f4009a8d450c06bf03388e",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525181/ (section: Methods / Calling alternative splicing in all protein-coding genes)"
-      },
-      {
         "tool_id": "vep",
         "tool": "Ensembl VEP",
         "analysis_role": "Variant consequence annotation",
@@ -55590,6 +55587,30 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525181/ (section: Methods / The MHC Hammer pipeline / Filters implemented for somatic HLA mutations)",
         "implementation_scope_note": "GATK PASS, read/sample/gene filters and the selected damaging-class mask remain author operations rather than an automatic clinical-pathogenicity result. Source review does not establish an executed author recipe or whole-paper reproduction.",
         "supporting_evidence": []
+      },
+      {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Methods / Calling alternative splicing in all protein-coding genes",
+        "evidence_paragraph_index": 57,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "98d945d40e0afb77018fe7119e7ed6a458e7922d88f4009a8d450c06bf03388e",
+        "use_summary": "Used STAR two-pass alignment against GRCh38 to discover splice junctions for tumor/normal splicing comparisons. The MHC Hammer pipeline separately retained first-pass junctions with at least two supporting reads for its second STAR alignment.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525181/ (section: Methods / Calling alternative splicing in all protein-coding genes)",
+        "implementation_scope_note": "The source gives no STAR release or full alignment commands. RefSeq-based novelty, tumor/region support thresholds, matched-normal exclusion and MHC Hammer's patient-specific HLA workflow are distinct settings; they are not an inferred single Basic two-pass call.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 58,
+            "section": "Methods / The MHC Hammer pipeline",
+            "paragraph_sha256": "0398027a3bf4adb1e8aade47e11ae44dbfbe6cb43efc262658ea91e770a6614f"
+          }
+        ]
       }
     ],
     "status": "extracted",
@@ -57110,12 +57131,13 @@
         "matched_text": "STAR",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "57f3c020db0ccd38bcb2d728b80eea95314e7f352860a25c4ae4bf4bc05dd4de",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553305/ (section: Methods / Transcriptome sequencing (RNA-seq))"
+        "use_summary": "Aligned101-base paired-end tumor RNA-seq reads to GRCh37/hg19 with STAR before HTSeq gene counting against a UCSC transcriptome and strand-aware expression calculation.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553305/ (section: Methods / Transcriptome sequencing (RNA-seq))",
+        "implementation_scope_note": "The STAR release and full options are unstated. HTSeq counting, the reported FPKM calculation and Wilcoxon differential-expression testing remain separate; STAR GeneCounts does not establish those results."
       }
     ],
     "status": "extracted",
@@ -60161,12 +60183,13 @@
         "matched_text": "STAR",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "version_reported_near_name": "2.6.1a",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "90faa2837fef110b5bcb40d43064467031b15607ad3136dc785fa8882d2b09a6",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695649/ (section: Methods / RNA-seq analyses)"
+        "use_summary": "Aligned50-base single-end RNA-seq reads to human GRCh37 or mouse GRCm38 using STAR 2.6.1a before separate DESeq2 differential-expression analysis.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695649/ (section: Methods / RNA-seq analyses)",
+        "implementation_scope_note": "The paragraph does not provide complete STAR commands, index/annotation identities or a count-generation method. Current alignment qualification does not establish the historical settings or authorize substituting GeneCounts for an unstated quantifier."
       }
     ],
     "status": "extracted",
@@ -60557,22 +60580,6 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525184/ (section: Methods / eQTL and sQTL fine-mapping)",
         "implementation_scope_note": "The paragraph gives no exact RSEM options or annotation edition. Sample QC, TMM normalization, filtering, PEER adjustment, fastQTL and meta-analysis are separate, and changes from the earlier GTEx workflow are not silently reconstructed.",
         "supporting_evidence": []
-      },
-      {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Methods / eQTL and sQTL fine-mapping",
-        "evidence_paragraph_index": 42,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": "2.5.3a",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "5cd9c52cbad4baf3f7ac75388ac1abd1a11c790344535fa013cfc60bb555d0d6",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525184/ (section: Methods / eQTL and sQTL fine-mapping)"
       },
       {
         "tool_id": "susie",
@@ -60992,6 +60999,23 @@
             "matching_text_sha256": "ad435ab325f604a1a74d369d3ca3992e8ddad15c891523c3a03dfd618645e1d4"
           }
         ]
+      },
+      {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Methods / eQTL and sQTL fine-mapping",
+        "evidence_paragraph_index": 42,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "2.5.3a",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "5cd9c52cbad4baf3f7ac75388ac1abd1a11c790344535fa013cfc60bb555d0d6",
+        "use_summary": "Aligned RNA-seq to hg38 with STAR 2.5.3a before RSEM 1.3.0 transcript quantification, sample QC, TMM normalization and separate fastQTL association testing.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525184/ (section: Methods / eQTL and sQTL fine-mapping)",
+        "implementation_scope_note": "The source refers to a GTEx-based pipeline but does not enumerate the full STAR command in this paragraph. Counting, technical/sample QC thresholds, PEER adjustment and QTL fine-mapping remain separate; current bulk STAR support does not reproduce this pipeline."
       }
     ],
     "status": "extracted",
@@ -61836,6 +61860,43 @@
           ],
           "visual_renderer": "Bundled Poppler pdftoppm; selected pages at maximum dimension 2100 pixels"
         }
+      },
+      {
+        "tool_id": "starsolo",
+        "tool": "STARsolo",
+        "analysis_role": "Single-cell or single-nucleus RNA alignment, barcode/UMI processing and quantification",
+        "evidence_section": "Methods / ScRNA-seq",
+        "evidence_paragraph_index": 53,
+        "matched_text": "STARSolo",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "2.7.10a",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "50c9e133ca686fb0a9149cd2ece7d73431bdf25392ec80a6b2ce21c8b581b147",
+        "use_summary": "Used STARSolo 2.7.10a to determine droplet UMI counts after Cell Ranger mkfastq demultiplexing and index-hopping filtering, with EmptyDrops_CR cell filtering, 1MM_multi_Nbase_pseudocounts whitelist matching and the stated GRCh38.p13/GENCODE 35 primary assembly.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597827/ (section: Methods / ScRNA-seq)",
+        "implementation_scope_note": "The published EmptyDrops_CR option contains an unresolved literal %s placeholder; no cell-number replacement may be inferred. Chemistry kit v2/v3 labels are not software releases. The separate read-filtering recipe is referred to an earlier publication, and bulk STAR does not implement this barcode/UMI workflow.",
+        "workflow_context_evidence": [
+          {
+            "paragraph_index": 54,
+            "section": "Methods / ScRNA-seq",
+            "paragraph_sha256": "0c0a169f325bbb98c07d2aa513b6cad4505c12291dde9b925cce973e296f5b02",
+            "relation": "adjacent-author-parameter-continuation"
+          },
+          {
+            "paragraph_index": 55,
+            "section": "Methods / ScRNA-seq",
+            "paragraph_sha256": "be17fb0b47544030bada2ffc87df4b2434e5686d4339418052300e04c6e3fb87",
+            "relation": "adjacent-author-parameter-continuation"
+          },
+          {
+            "paragraph_index": 56,
+            "section": "Methods / ScRNA-seq",
+            "paragraph_sha256": "831f850adc5e7fef45d33f98101f4684391e466711b1a126db8fe9639043e745",
+            "relation": "adjacent-author-parameter-continuation"
+          }
+        ]
       }
     ],
     "status": "extracted",
@@ -62359,6 +62420,23 @@
         "named_anchor_classification": {
           "70": "image-analysis-role"
         }
+      },
+      {
+        "tool_id": "starsolo",
+        "tool": "STARsolo",
+        "analysis_role": "Single-cell or single-nucleus RNA alignment, barcode/UMI processing and quantification",
+        "evidence_section": "Methods / Bioinformatic analysis: scRNA-seq",
+        "evidence_paragraph_index": 64,
+        "matched_text": "STARSOLO",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "2.7.9a",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "81f0565071304ccccd7b7f39837da81e1d7e62f4a04798c1ab6c16e78dd43184",
+        "use_summary": "Used STARSOLO 2.7.9a to generate spliced, unspliced and ambiguous gene-by-cell matrices; Cell Ranger 7.2.0 separately generated the original expression matrix used for annotation/connectivity.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447095/ (section: Methods / Bioinformatic analysis: scRNA-seq)",
+        "implementation_scope_note": "Do not assign Cell Ranger's expression matrix to STARsolo or infer a specific unreported soloFeatures command, reference or barcode layout. The explicit learning and ambient-RNA parameters in this paragraph belong to CellBender 0.2.0, not STARsolo."
       }
     ],
     "status": "extracted",
@@ -63782,22 +63860,6 @@
         ]
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Methods / Gene prediction and annotation",
-        "evidence_paragraph_index": 38,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": "2.7.10b",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "d81838bd3fa36f3fcf4e4661ca1c9ce0bed1ab3014fc919403fb0a2eb38a5ef1",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597820/ (section: Methods / Gene prediction and annotation)"
-      },
-      {
         "tool_id": "syri",
         "tool": "SyRI",
         "analysis_role": "Assembly-to-assembly structural rearrangement analysis",
@@ -63863,6 +63925,23 @@
         "use_summary": "Ran trioeval against parental Illumina k-mer spectra to estimate haplotype switch and Hamming errors.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597820/ (section: Methods / Assembly evaluation)",
         "implementation_scope_note": "The exact upstream method, reference inputs and assembly curation decisions remain pending; native sequence transformations alone do not implement this workflow."
+      },
+      {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Methods / Gene prediction and annotation",
+        "evidence_paragraph_index": 38,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "2.7.10b",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "d81838bd3fa36f3fcf4e4661ca1c9ce0bed1ab3014fc919403fb0a2eb38a5ef1",
+        "use_summary": "Aligned public RNA-seq reads to each mouse strain's corresponding assembly with STAR 2.7.10b to provide RNA evidence for BRAKER3 protein-coding gene prediction.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597820/ (section: Methods / Gene prediction and annotation)",
+        "implementation_scope_note": "Default parameters in this passage are assigned to BRAKER3, not an explicit STAR command. Strain-specific reference/index preparation, protein evidence and gene prediction remain distinct from the qualified bulk aligner."
       }
     ],
     "status": "extracted",
@@ -66877,22 +66956,6 @@
         "implementation_scope_note": "The repeat-structure/visualization workflow remains missing."
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Methods / Genome annotation",
-        "evidence_paragraph_index": 38,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": "2.7.10b",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "6c4a67905e58e8f7dd9e1527cd037ee386a8fc14fad221e417c53887d6d7c6f0",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447107/ (section: Methods / Genome annotation)"
-      },
-      {
         "tool_id": "stringtie",
         "tool": "StringTie",
         "analysis_role": "Transcript assembly and quantification",
@@ -66948,6 +67011,23 @@
         "evidence_paragraph_sha256": "17bc688647c86ad1322520f6f21e4bbc195ea5ac37e3239e39f4ef2d7f917045",
         "use_summary": "Genome assembly.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447107/ (section: Methods / Genome assembly / Step 1. Contig construction)"
+      },
+      {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Methods / Genome annotation",
+        "evidence_paragraph_index": 38,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "2.7.10b",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "6c4a67905e58e8f7dd9e1527cd037ee386a8fc14fad221e417c53887d6d7c6f0",
+        "use_summary": "Aligned stranded RNA-seq to soft-masked wheat assemblies with STAR 2.7.10b, setting outSAMattrIHstart=0, outSAMstrandField=intronMotif and intron bounds20–20000 before StringTie transcript assembly.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447107/ (section: Methods / Genome annotation)",
+        "implementation_scope_note": "The source gives these particular STAR options but not a complete executable recipe. Iso-Seq/pbmm2/GMAP processing, transcript merging and TransDecoder predictions are separate; the current typed bulk adapter does not certify all listed legacy alignment settings or genome annotation."
       }
     ],
     "status": "extracted",
@@ -67117,12 +67197,13 @@
         "matched_text": "STAR",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "version_reported_near_name": "2.7.10b",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "3fb761a60d5809b8a1c802984e66785884646986077fe427fb7e08363cb99977",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10806738/ (section: Subjects and methods / mRNA sequencing)"
+        "use_summary": "Aligned quality-controlled RNA-seq reads to GRCh38 with STAR 2.7.10b before Rsubread exon counting and DESeq2 differential-expression analysis.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10806738/ (section: Subjects and methods / mRNA sequencing)",
+        "implementation_scope_note": "The source reports a15-base paired-end sequencing protocol; retain that description without silently correcting it. Complete STAR parameters and annotation/index identities are unstated, and the stated Rsubread counts are distinct from STAR GeneCounts."
       }
     ],
     "status": "extracted",
@@ -67835,22 +67916,6 @@
         ]
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Subjects, material, and methods / RNA-sequencing analysis",
-        "evidence_paragraph_index": 28,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": "2.7.10",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "b99e39ad6a595b6999dffeacbd5fd4bab2a641ef13abc112e335e859d1371636",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824618/ (section: Subjects, material, and methods / RNA-sequencing analysis)"
-      },
-      {
         "tool_id": "sva",
         "tool": "sva",
         "analysis_role": "Latent confounder adjustment",
@@ -67903,6 +67968,23 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824618/ (section: Subjects, material, and methods / Whole-exome sequencing)",
         "implementation_scope_note": "The Ensembl105 GRCh38 cache does not substitute for either the110 binary or GRCh37 resources. Source review does not establish an executed author recipe or whole-paper reproduction.",
         "supporting_evidence": []
+      },
+      {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Subjects, material, and methods / RNA-sequencing analysis",
+        "evidence_paragraph_index": 28,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "2.7.10",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "b99e39ad6a595b6999dffeacbd5fd4bab2a641ef13abc112e335e859d1371636",
+        "use_summary": "Aligned paired-end150-base poly(A)-enriched RNA-seq from four brain regions to GRCh38 using STAR 2.7.10 before DESeq2 median-of-ratios normalization and SVA-based technical adjustment.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824618/ (section: Subjects, material, and methods / RNA-sequencing analysis)",
+        "implementation_scope_note": "The release is reported without a suffix, and the counting method/full STAR options are not given here. Do not infer a more specific executable, assign downstream normalization to STAR or treat alignment qualification as the targeted expression analysis."
       }
     ],
     "status": "extracted",
@@ -68968,22 +69050,6 @@
         "implementation_scope_note": "Original Snakemake 9.27.1 local workflow execution, complete captured workflow/data/configuration, declared target/output contracts, independent directory/ZIP verification and genuine replay. Selected preinstalled, Conda 26.9.4, Apptainer 1.5.5 and combined deployment; explicit installation permission, immutable borrowed caches and owned shadow staging. Native Java benchmark aggregation sums recorded cpu_time and takes maximum max_rss for explicit pipeline/replicate assignments. Selected versions do not establish author versions or environments. Cloud provisioning, remote executors, downstream biological tools and whole-paper reproduction remain separate. Missing/forbidden prerequisites mean SKIP3 and dependent analysis skipped; FAIL2 admits no complete result. Retain diagnostics and retry NEW output after resolving the named cause. The native aggregator consumes recorded metrics; it does not measure jobs, recreate the 100-sample experiment, infer repeat assignment, or estimate concurrent whole-pipeline peak memory."
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Methods / RNA-seq datasets",
-        "evidence_paragraph_index": 11,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": "2.7.11b",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "ff5b53eaf36cd13c262be957f9cf17882d3cafa927abcdd10843a4102fa7a981",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13361010/ (section: Methods / RNA-seq datasets)"
-      },
-      {
         "tool_id": "susie",
         "tool": "SuSiE",
         "analysis_role": "Bayesian fine-mapping and credible sets",
@@ -69085,6 +69151,30 @@
             "section": "Results / LaDDR phenotypes encode multimodal genetic regulatory variation",
             "paragraph_sha256": "1181c540028d648cb0ed8087bd5dfbdfb4f7c94abebf98f93c259c52f04931ba",
             "matching_text_sha256": "256679264a509f8259d72d69338ab59fd18636d7719ebb6a6bebdda86bd8b1d0"
+          }
+        ]
+      },
+      {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Methods / RNA-seq datasets",
+        "evidence_paragraph_index": 11,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "2.7.11b",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "ff5b53eaf36cd13c262be957f9cf17882d3cafa927abcdd10843a4102fa7a981",
+        "use_summary": "Aligned Geuvadis RNA-seq to GRCh38 with STAR 2.7.11b using Pantry pipeline parameters before one-base-bin bamCoverage tracks; the same alignment/coverage workflow was applied to read-length/depth simulations.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13361010/ (section: Methods / RNA-seq datasets)",
+        "implementation_scope_note": "The exact Pantry STAR option vector is referenced but not enumerated in these paragraphs. Recount3 GTEx/TCGA coverage was downloaded separately, not newly aligned here; seqtk subsampling, bamCoverage, LaDDR/Pantry phenotyping and tensorQTL remain distinct operations.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 17,
+            "section": "Methods / Read-length and -depth simulations",
+            "paragraph_sha256": "b9c2a99b91e2b12dbfe072c676b7003f388bc33404c79e6dffabc8b70445ee98"
           }
         ]
       }
@@ -69659,22 +69749,6 @@
         "supporting_evidence": []
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing",
-        "evidence_paragraph_index": 12,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": "2.7.9a",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "519f224c8489e92e951812f943dfe4087329c8e8fff25bdb3bc55c6660c2f382",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11639091/ (section: Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing)"
-      },
-      {
         "tool_id": "subread-suite",
         "tool": "Subread suite",
         "analysis_role": "Named Subread suite or explicit Subread alignment/index program; distinguish counting-library attribution",
@@ -69934,6 +70008,23 @@
           "whole_paper_reproduced": false,
           "auxiliary_sources": []
         }
+      },
+      {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing",
+        "evidence_paragraph_index": 12,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "2.7.9a",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "519f224c8489e92e951812f943dfe4087329c8e8fff25bdb3bc55c6660c2f382",
+        "use_summary": "Aligned cartilage RNA-seq with STAR 2.7.9a to the stated Ensembl GRCh38 release105 reference before separate featureCounts gene summaries, RSEM transcriptome projection/aggregation and extensive alignment/sample QC in a Snakemake pipeline.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11639091/ (section: Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing)",
+        "implementation_scope_note": "The authors describe the reference as cDNA and non-coding while calling it a genome; retain this wording as a reference-identity limitation. No full STAR command is given. Gene counting, transcript projection, duplicate evaluation and RSeQC filtering are separate from current bulk alignment qualification."
       }
     ],
     "status": "extracted",
@@ -70479,22 +70570,6 @@
         "supporting_evidence": []
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Material and methods / Identification and quantification of lncRNAs in the 10 primary brain RNA-seq datasets",
-        "evidence_paragraph_index": 7,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "57dacde3bef40f518dcf82943ea240c821bcfe5559abd396bb04461039f724fd",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824624/ (section: Material and methods / Identification and quantification of lncRNAs in the 10 primary brain RNA-seq datasets)"
-      },
-      {
         "tool_id": "stringtie",
         "tool": "StringTie",
         "analysis_role": "Transcript assembly and quantification",
@@ -70815,6 +70890,23 @@
           "whole_tool_qualified": false,
           "whole_paper_reproduced": false
         }
+      },
+      {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Material and methods / Identification and quantification of lncRNAs in the 10 primary brain RNA-seq datasets",
+        "evidence_paragraph_index": 7,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "57dacde3bef40f518dcf82943ea240c821bcfe5559abd396bb04461039f724fd",
+        "use_summary": "Aligned processed brain-cohort RNA-seq to hg19 with STAR two-pass mapping before per-sample StringTie transcript assembly and subsequent transcript merging for lncRNA discovery.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824624/ (section: Material and methods / Identification and quantification of lncRNAs in the 10 primary brain RNA-seq datasets)",
+        "implementation_scope_note": "The passage does not specify a STAR release or exact two-pass mechanism. It mentions GENCODE 38 alongside hg19 without an explicit annotation conversion; do not repair that reference/annotation relation or equate transcript discovery with STAR GeneCounts."
       }
     ],
     "status": "extracted",
@@ -72006,22 +72098,6 @@
         "supporting_evidence": []
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Material and methods / Identification of singlet droplets and donor deconvolution",
-        "evidence_paragraph_index": 8,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "10930e94020231fce7c7c1eb06cf932b7a2bd4d06f00d915e61fa3669c3500d5",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12805840/ (section: Material and methods / Identification of singlet droplets and donor deconvolution)"
-      },
-      {
         "tool_id": "ucsc-liftover",
         "tool": "UCSC liftOver",
         "analysis_role": "Chain-based genome-assembly coordinate mapping",
@@ -72103,6 +72179,31 @@
           "whole_paper_reproduced": false,
           "already_reviewed_preserved": false
         }
+      },
+      {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Material and methods / Identification of singlet droplets and donor deconvolution",
+        "evidence_paragraph_index": 8,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "10930e94020231fce7c7c1eb06cf932b7a2bd4d06f00d915e61fa3669c3500d5",
+        "use_summary": "Identified STAR-derived MAPQ255 alignments for SAMtools selection before SNP-overlap filtering, chromosome reordering and demuxlet donor assignment; the preceding assay workflow used CellRanger-ARC Count2 to align reads and quantify genes.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12805840/ (section: Material and methods / Identification of singlet droplets and donor deconvolution)",
+        "implementation_scope_note": "This documents the alignment provenance/MAPQ convention of an existing multiome BAM, not a separately specified standalone STAR run. No STAR release or independent command is given. CellRanger-ARC, SNP filtering and genotype deconvolution are separate capabilities.",
+        "workflow_context_evidence": [
+          {
+            "paragraph_index": 7,
+            "section": "Material and methods / 10× multiome assays",
+            "paragraph_sha256": "775f8fa53f5b757f93e7bd0c322aadf73a8c5ebbc5c9e31e2ec4f5e0ea9aa690",
+            "relation": "preceding-assay-alignment-provenance"
+          }
+        ]
       }
     ],
     "status": "extracted",
@@ -73699,22 +73800,6 @@
         ]
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Methods / Processing of SAT snRNA-seq data in KOBS",
-        "evidence_paragraph_index": 16,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": "2.7.5a",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "84c324d009ef5dd98dccadf06b183b42f7a465b32f13aa8d5292a5eae87dc9a0",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568758/ (section: Methods / Processing of SAT snRNA-seq data in KOBS)"
-      },
-      {
         "tool_id": "vep",
         "tool": "Ensembl VEP",
         "analysis_role": "Variant consequence annotation",
@@ -73792,6 +73877,70 @@
             "paragraph_index": 54,
             "section": "Discussion",
             "paragraph_sha256": "5da9723011711c6172aa1dedf3e48b059003168e6c8a65e7de05c3ccc627ad5f"
+          }
+        ]
+      },
+      {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Methods / SAT bulk RNA-seq data from the BMI-discordant MZ twin cohort",
+        "evidence_paragraph_index": 20,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "50727a5bc9a35437750f943b06e65cd054a4c2acb8951f2686e62f9b78ae4151",
+        "use_summary": "Aligned previously generated bulk adipose RNA-seq from the BMI-discordant twin cohort to hg38 with STAR two-pass mapping and ENSEMBL 104 annotation before featureCounts quantification.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568758/ (section: Methods / SAT bulk RNA-seq data from the BMI-discordant MZ twin cohort)",
+        "implementation_scope_note": "The bulk STAR release is unstated. The same article separately uses STARsolo 2.7.5a/GRCh37/GENCODE 19 for KOBS and soloFeatures GeneFull with STAR 2.7.10b/GRCh38/GENCODE 42 for RYSA; those single-nucleus releases and settings must not be assigned to the bulk twin-cohort alignment.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 16,
+            "section": "Methods / Processing of SAT snRNA-seq data in KOBS",
+            "paragraph_sha256": "84c324d009ef5dd98dccadf06b183b42f7a465b32f13aa8d5292a5eae87dc9a0"
+          },
+          {
+            "paragraph_index": 17,
+            "section": "Methods / Processing of SAT snRNA-seq data in RYSA",
+            "paragraph_sha256": "fffe209282f6856d24158ab0affad17c980d668868fac3ca31170a36fe3ec193"
+          }
+        ]
+      },
+      {
+        "tool_id": "starsolo",
+        "tool": "STARsolo",
+        "analysis_role": "Single-cell or single-nucleus RNA alignment, barcode/UMI processing and quantification",
+        "evidence_section": "Methods / Processing of SAT snRNA-seq data in KOBS",
+        "evidence_paragraph_index": 16,
+        "matched_text": "STARSolo",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "2.7.5a",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "84c324d009ef5dd98dccadf06b183b42f7a465b32f13aa8d5292a5eae87dc9a0",
+        "use_summary": "Used STARSolo from STAR 2.7.5a against GRCh37/GENCODE 19 with soloFeatures GeneFull for KOBS single-nucleus RNA-seq; a separate RYSA workflow used STAR 2.7.10b against GRCh38/GENCODE 42 with the same explicitly named GeneFull mode.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568758/ (section: Methods / Processing of SAT snRNA-seq data in KOBS)",
+        "implementation_scope_note": "The two single-nucleus cohorts have different assemblies, annotation versions and STAR releases. DIEM/DecontX cleanup, demuxlet assignment, DoubletFinder and Seurat analyses are separate. Do not transfer either single-nucleus configuration to the article's distinct bulk twin-cohort two-pass alignment.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 17,
+            "section": "Methods / Processing of SAT snRNA-seq data in RYSA",
+            "paragraph_sha256": "fffe209282f6856d24158ab0affad17c980d668868fac3ca31170a36fe3ec193",
+            "evidence_role": "method-details",
+            "named_anchor": {
+              "paragraph_index": 16,
+              "section": "Methods / Processing of SAT snRNA-seq data in KOBS",
+              "paragraph_sha256": "84c324d009ef5dd98dccadf06b183b42f7a465b32f13aa8d5292a5eae87dc9a0"
+            },
+            "shared_terms": [
+              "soloFeatures",
+              "GeneFull"
+            ],
+            "relation_note": "The following RYSA single-nucleus cohort explicitly uses the same named GeneFull option described for STARsolo in the KOBS cohort; assemblies and releases remain separate."
           }
         ]
       }
@@ -73980,12 +74129,13 @@
         "matched_text": "STAR",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "version_reported_near_name": "2.7.0d",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "06755c666a1a33c47bca90440270e096feba324ec0de2203e1f9ad9a88f2ad10",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12808957/ (section: Methods / Perturbation experiments)"
+        "use_summary": "Aligned public perturbation RNA-seq datasets to hg38 with STAR 2.7.0d before merging replicates and applying SIRI intron-retention quantification with Ensembl 87 annotation.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12808957/ (section: Methods / Perturbation experiments)",
+        "implementation_scope_note": "The full STAR command and annotation/index configuration are unstated. Replicate merging, intron-retention calculations and Fisher testing remain separate from alignment and from STAR GeneCounts."
       }
     ],
     "status": "extracted",
@@ -76090,22 +76240,6 @@
         "supporting_evidence": []
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Subjects, material, and methods / RNA-seq processing",
-        "evidence_paragraph_index": 7,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": "2.7",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "bfbc46cf25e5045f674aa3616c3b7aa0b538b744d1bc164ba49a2619990aa497",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568790/ (section: Subjects, material, and methods / RNA-seq processing)"
-      },
-      {
         "tool_id": "suppa2",
         "tool": "SUPPA2",
         "analysis_role": "Alternative splicing quantification",
@@ -76137,6 +76271,23 @@
         "use_summary": "Used Trimmomatic0.36 to remove leading/trailing RNA-seq bases below Phred20, then STAR with EndToEnd and sjdbOverhang100 against GRCh38 Ensembl110.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568790/ (section: Subjects, material, and methods / RNA-seq processing)",
         "implementation_scope_note": "LEADING20 then TRAILING20 is explicit here; actual0.36 parity remains unvalidated. The native/upstream0.39/0.41 TRAILING one-base rejection is preserved and warned, not assumed to describe every historical version."
+      },
+      {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Subjects, material, and methods / RNA-seq processing",
+        "evidence_paragraph_index": 7,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "2.7",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "bfbc46cf25e5045f674aa3616c3b7aa0b538b744d1bc164ba49a2619990aa497",
+        "use_summary": "Aligned quality-controlled and Trimmomatic-processed RNA-seq to GRCh38/Ensembl 110 with STAR 2.7, using EndToEnd alignment and sjdbOverhang100 as exceptions to the authors' stated defaults.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568790/ (section: Subjects, material, and methods / RNA-seq processing)",
+        "implementation_scope_note": "The reported release is partial and the source spells the options with single leading hyphens. Preserve the declared settings without inventing an exact historical executable or silently claiming runnable command equivalence; counting and alternative-splicing analysis are not established by this paragraph."
       }
     ],
     "status": "extracted",
@@ -76713,22 +76864,6 @@
         "supporting_evidence": []
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Subjects and methods / Gene expression quantification and quality control",
-        "evidence_paragraph_index": 12,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "edabe647d70fc77a4bef381d2d245d43f7db351304e54a6e500cf8ecb1824da7",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568756/ (section: Subjects and methods / Gene expression quantification and quality control)"
-      },
-      {
         "tool_id": "voom",
         "tool": "voom",
         "analysis_role": "Limma/voom: voom logCPM preprocessing",
@@ -76966,6 +77101,30 @@
           "whole_tool_qualified": false,
           "whole_paper_reproduced": false
         }
+      },
+      {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Subjects and methods / Gene expression quantification and quality control",
+        "evidence_paragraph_index": 12,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "2.4.2a",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "edabe647d70fc77a4bef381d2d245d43f7db351304e54a6e500cf8ecb1824da7",
+        "use_summary": "Mapped brain RNA-seq using STAR 2.4.2a before RSEM 1.3.0 gene/transcript quantification; STAR also contributed QC metrics alongside PicardTools and RNASeQC for sequencing-covariate construction.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568756/ (section: Subjects and methods / Gene expression quantification and quality control)",
+        "implementation_scope_note": "The full STAR command/reference are not specified in these paragraphs. RSEM counts, normalization, sample/transcript exclusions, metric PCA, PEER and BIC-based covariate selection are separate operations; STAR GeneCounts does not reproduce them.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 13,
+            "section": "Subjects and methods / Covariate selection",
+            "paragraph_sha256": "458f755a94ee5edbf4c8bcf45ad655e0ac95e8908a616ddae825919b2db1383f"
+          }
+        ]
       }
     ],
     "status": "extracted",
@@ -79547,22 +79706,6 @@
         "whole_paper_reproduced": false
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Methods / OneK1K data and cell-type classification",
-        "evidence_paragraph_index": 8,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "99ec8907e64001860c1085122ac81cc827a0c958e5ed0e38b16117f1fda38d9c",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13277697/ (section: Methods / OneK1K data and cell-type classification)"
-      },
-      {
         "tool_id": "umap",
         "tool": "UMAP",
         "analysis_role": "Low-dimensional exploratory embedding",
@@ -79578,6 +79721,23 @@
         "use_summary": "Generated Seurat 4.4.0 UMAPs with X- and Y-chromosome genes as the variable feature set to inspect chromosomal-sex expression patterns; used DimPlot and Nebulosa density overlays to display the coordinates and marker expression.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13277697/ (section: Methods / Sex-chromosome gene-expression analysis)",
         "implementation_scope_note": "The deliberate sex-linked feature set differs from a generic variable-gene cell-taxonomy analysis. Seurat is the host release, not a UMAP engine release. Nebulosa density estimation and differential-expression modelling are separate, and an embedding alone does not validate sample annotations or biological classifications."
+      },
+      {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Methods / OneK1K data and cell-type classification",
+        "evidence_paragraph_index": 8,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "99ec8907e64001860c1085122ac81cc827a0c958e5ed0e38b16117f1fda38d9c",
+        "use_summary": "Used STAR within Cell Ranger 2.2.0 to map OneK1K single-cell reads against the stated GRCh37/hg19 release84 reference before separate Seurat normalization and Azimuth cell annotation.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13277697/ (section: Methods / OneK1K data and cell-type classification)",
+        "implementation_scope_note": "The Cell Ranger release is not a STAR release. No standalone STAR/STARsolo command, barcode settings or independent count workflow is specified; current bulk alignment qualification does not replace the excluded Cell Ranger runtime or the downstream annotation."
       }
     ],
     "status": "extracted",
@@ -80557,22 +80717,6 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12500174/ (section: Material and methods / RNA sequencing of human fibroblasts (family B))"
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Material and methods / RNA sequencing of human fibroblasts (family B)",
-        "evidence_paragraph_index": 5,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "6322174f2610156c46c7fa40e3099235c108df62880cb698e11591d7997f8a0a",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12500174/ (section: Material and methods / RNA sequencing of human fibroblasts (family B))"
-      },
-      {
         "tool_id": "fiji_imagej",
         "tool": "Fiji/ImageJ",
         "analysis_role": "Composite image generation, processing and quantification",
@@ -80631,6 +80775,23 @@
         "evidence_paragraph_sha256": "1ecdb02214b8c8a56d03fc8b1a0b408a92f7ed7ce93639d14a2c33edc10bd8f9",
         "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12500174/ (section: Material and methods / Statistical analysis)"
+      },
+      {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Material and methods / RNA sequencing of human fibroblasts (family B)",
+        "evidence_paragraph_index": 5,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "6322174f2610156c46c7fa40e3099235c108df62880cb698e11591d7997f8a0a",
+        "use_summary": "Aligned paired-end150-base fibroblast RNA-seq to GRCh38/hg38 with STAR, after which the source describes demultiplexing and aggregation into per-sample Picard BAMs and IGV visualization.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12500174/ (section: Material and methods / RNA sequencing of human fibroblasts (family B))",
+        "implementation_scope_note": "STAR release and full command are unstated. Preserve the stated ordering rather than silently reconstructing a different preprocessing recipe; Picard handling and visual interpretation remain separate from alignment qualification."
       }
     ],
     "status": "extracted",
@@ -81164,22 +81325,6 @@
         ]
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Material and methods / Skin gene expression profiles",
-        "evidence_paragraph_index": 13,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": "2.4.0.1",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "8441941f05748bba8f5cc8b9f84fe997ea9b6b2e006eaa9feec0d58ffc2d1a7e",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11393713/ (section: Material and methods / Skin gene expression profiles)"
-      },
-      {
         "tool_id": "susie",
         "tool": "SuSiE",
         "analysis_role": "Bayesian fine-mapping and credible sets",
@@ -81256,6 +81401,23 @@
         "use_summary": "Twenty genetic principal components from common HapMap3 SNPs after exclusion of long-range LD regions; used in ancestry-outlier assessment.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11393713/ (section: Material and methods / Identification of skin meQTLs)",
         "implementation_scope_note": "Scoped original GENESIS2.42.0 PC-AiR, supplied-PC PC-Relate, null models and single-variant association dispatch are validated with typed requests and native admission checks; use GENESIS_INTEGRATION.md. Current2.42.0 does not reproduce a historical or unstated paper version/settings. The source reports twenty PCs with common HapMap3 SNP/long-range-LD exclusions but does not identify the GENESIS function or version. The current twenty-PC control does not establish that the paper used PC-AiR."
+      },
+      {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Material and methods / Skin gene expression profiles",
+        "evidence_paragraph_index": 13,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "2.4.0.1",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "8441941f05748bba8f5cc8b9f84fe997ea9b6b2e006eaa9feec0d58ffc2d1a7e",
+        "use_summary": "Aligned49-base paired-end TwinsUK skin RNA-seq to hg19 using the literally reported STAR 2.4.0.1 before QTLtools quan gene-level quantification with GENCODE 19.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11393713/ (section: Material and methods / Skin gene expression profiles)",
+        "implementation_scope_note": "Do not silently normalize the reported STAR release to a different version. Sample/library/genotype QC and QTLtools counting remain separate; no full STAR command or equivalent historical runtime is established by current alignment support."
       }
     ],
     "status": "extracted",
@@ -82008,22 +82170,6 @@
         ]
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Material and methods / Wet lab methods / RNA-seq of human white adipose tissue cells",
-        "evidence_paragraph_index": 45,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": "2.7.10b",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "1e09429b8a2f7b1793f0a42cb48d92049c70a41543f2688bdf2fa4ee9310de54",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696503/ (section: Material and methods / Wet lab methods / RNA-seq of human white adipose tissue cells)"
-      },
-      {
         "tool_id": "vep",
         "tool": "Ensembl VEP",
         "analysis_role": "Variant consequence annotation",
@@ -82040,6 +82186,23 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696503/ (section: Material and methods / Variant consequence annotation)",
         "implementation_scope_note": "The BRaVa resource, plugins and bcftools fallback are not established by a105 core run or replaced by global --pick. Source review does not establish an executed author recipe or whole-paper reproduction.",
         "supporting_evidence": []
+      },
+      {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Material and methods / Wet lab methods / RNA-seq of human white adipose tissue cells",
+        "evidence_paragraph_index": 45,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "2.7.10b",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "1e09429b8a2f7b1793f0a42cb48d92049c70a41543f2688bdf2fa4ee9310de54",
+        "use_summary": "Aligned paired-end150-base RNA-seq from wild-type and knockdown human white adipose cells with STAR 2.7.10b before RSEM 1.3.2 transcript estimation and DESeq2 normalization.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696503/ (section: Material and methods / Wet lab methods / RNA-seq of human white adipose tissue cells)",
+        "implementation_scope_note": "The reference, annotation and complete STAR options are unstated in this passage. Transcript estimation and normalized counts belong to the separate RSEM/DESeq2 steps, not STAR GeneCounts or the aligner alone."
       }
     ],
     "status": "extracted",
@@ -84446,22 +84609,6 @@
         ]
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Subjects and methods / RNA-seq alignment",
-        "evidence_paragraph_index": 9,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "eec2cfcb8edf92f9ac6d6990c9b6cdf9a0e24c717ebeac983cead8e2839e59a3",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339615/ (section: Subjects and methods / RNA-seq alignment)"
-      },
-      {
         "tool_id": "tximport",
         "tool": "tximport",
         "analysis_role": "Transcript abundance import and summarization",
@@ -84526,6 +84673,23 @@
             "matching_text_sha256": "5d7ff492a1ea8d52cc10df670b74ef0954f3e783d927ba5855235abc5493756e"
           }
         ]
+      },
+      {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Subjects and methods / RNA-seq alignment",
+        "evidence_paragraph_index": 9,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "2.7.3.a",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "eec2cfcb8edf92f9ac6d6990c9b6cdf9a0e24c717ebeac983cead8e2839e59a3",
+        "use_summary": "Aligned INTERVAL RNA-seq with the literally reported STAR 2.7.3.a using a GRCh38/Ensembl 97 index with sjdbOverhang75 and a two-pass ENCODE-style workflow that merged first-pass junctions across all samples for second-pass realignment.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339615/ (section: Subjects and methods / RNA-seq alignment)",
+        "implementation_scope_note": "This is cohort-wide junction reuse, rather than an inferred per-sample Basic two-pass call. The full option vector is referred to an external Nextflow pipeline; featureCounts provides gene counts. The article's separately named STAR fusion/FusionInspector analyses must not be conflated with this aligner or credited as qualified by it."
       }
     ],
     "status": "extracted",
@@ -85143,22 +85307,6 @@
         "whole_paper_reproduced": false
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Material and methods / Bulk RNA-seq and RT-qPCR",
-        "evidence_paragraph_index": 14,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "01517774821f1b2b595af4e11306edaf2d8d84b7b27e4c8259c79df66d3df8e2",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696504/ (section: Material and methods / Bulk RNA-seq and RT-qPCR)"
-      },
-      {
         "tool_id": "subread-suite",
         "tool": "Subread suite",
         "analysis_role": "Named Subread suite or explicit Subread alignment/index program; distinguish counting-library attribution",
@@ -85517,6 +85665,23 @@
             ]
           }
         ]
+      },
+      {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Material and methods / Bulk RNA-seq and RT-qPCR",
+        "evidence_paragraph_index": 14,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "2.5.2b",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "01517774821f1b2b595af4e11306edaf2d8d84b7b27e4c8259c79df66d3df8e2",
+        "use_summary": "Mapped trimmed paired-end RNA-seq to an ENSEMBL reference with STAR 2.5.2b to produce BAMs before unique exonic featureCounts/Subread counting and separate DESeq2/g:Profiler analyses.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696504/ (section: Material and methods / Bulk RNA-seq and RT-qPCR)",
+        "implementation_scope_note": "The exact reference release and STAR command are not supplied. Index demultiplexing settings belong to bcl2fastq, and Subread 1.5.2 generated the gene counts; these settings and results must not be assigned to STAR GeneCounts."
       }
     ],
     "status": "extracted",
@@ -90619,22 +90784,6 @@
         "implementation_scope_note": "The stated downstream retention conditions are pass flag, read depth at least four and length below 20 kb. The source does not identify the depth field, so do not silently equate it with Sniffles SUPPORT. SURVIVOR merges five caller-derived sets using 1-kb distance and agreement by at least two callers on SV type; Syri/MUMmer assembly calls and retention of larger MUMmer SVs are separate. Sniffles settings are otherwise unreported."
       },
       {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Methods / RNA-seq, eQTL and TWAS analysis",
-        "evidence_paragraph_index": 56,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": "2.7.10a_alpha_220601",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "52fe6be353d3040efaa65ce0dce5f1a65a61f652bcd412d7a9586979b37dcc43",
-        "use_summary": "Splice-aware bulk RNA read alignment and optional raw gene counts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447089/ (section: Methods / RNA-seq, eQTL and TWAS analysis)"
-      },
-      {
         "tool_id": "stringtie",
         "tool": "StringTie",
         "analysis_role": "Transcript assembly and quantification",
@@ -90651,6 +90800,23 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447089/ (section: Methods / Repeat and protein-coding gene annotations)",
         "implementation_scope_note": "The exact StringTie command and strand convention are not printed; strand-specific data do not justify inventing --rf or --fr. BRAKER2 intron hints, GenomeThreader homology, EVidenceModeler model choice/segment settings, repeat-overlap filtering, DIAMOND, InterPro and KEGG annotation remain separate.",
         "supporting_evidence": []
+      },
+      {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Methods / RNA-seq, eQTL and TWAS analysis",
+        "evidence_paragraph_index": 56,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "2.7.10a_alpha_220601",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "52fe6be353d3040efaa65ce0dce5f1a65a61f652bcd412d7a9586979b37dcc43",
+        "use_summary": "Aligned fastp-processed cucumber RNA-seq to the genome with STAR 2.7.10a_alpha_220601 while retaining unique alignments, before reported FPKM/TPM expression and DESeq2/enrichment analyses.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447089/ (section: Methods / RNA-seq, eQTL and TWAS analysis)",
+        "implementation_scope_note": "Retain the complete alpha-build identifier. The full STAR command, exact reference identity and expression quantifier are unstated in this paragraph; current stable bulk alignment qualification does not establish this alpha release or the downstream expression/QTL/TWAS analyses."
       }
     ],
     "status": "extracted",
