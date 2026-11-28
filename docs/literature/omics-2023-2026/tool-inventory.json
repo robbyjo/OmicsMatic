@@ -2944,9 +2944,9 @@
     "name": "UMAP",
     "pattern": "(?<![A-Za-z0-9_])(?:UMAP)(?![A-Za-z0-9_])",
     "role": "Low-dimensional exploratory embedding",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "No equivalent workflow identified in the current source inventory.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/CellEmbeddingCli.java",
+    "coverage_note": "Existing umap-learn0.5.12 adapter for supplied PCA coordinates remains scoped and unchanged. All47 currently observed UMAP paper uses now have source-reviewed summaries, including46 newly checked uses. Inputs include genomic MDS, cell expression, methylomes, network TOMs, protein data, supplied graphs and reused coordinates. Hosted Seurat/Scanpy/Pegasus/FlowJo and R umap releases, PAGA/WNN/UMAT graphs, original settings and coordinate reproduction remain separate. No additional implementation family or original runtime qualification is credited.",
     "paper_count": 47,
     "papers": [
       "P003",
@@ -3000,7 +3000,8 @@
     "implementation_status": "upstream-adapter-validated",
     "implementation_scope": "UMAP via umap-learn 0.5.12; supplied PCA coordinates; real seeded CLI fixture validated",
     "implementation_source": "src/main/java/org/jlinalg/cli/CellEmbeddingCli.java",
-    "validation_note": "Real upstream CLI fixture validated; input and graph contracts remain narrower than the cited paper pipelines."
+    "validation_note": "Real upstream CLI fixture validated; input and graph contracts remain narrower than the cited paper pipelines.",
+    "source_role_qualification": "docs/literature/umap-source-review/QUALIFICATION.json"
   },
   {
     "id": "cellranger",

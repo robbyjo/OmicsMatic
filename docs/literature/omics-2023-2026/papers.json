@@ -1040,12 +1040,13 @@
         "matched_text": "UMAP",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "794595253e4f05c60d5ff23745eb74b112f429079eb5dcad54c98e5b8b2a3c5a",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12804090/ (section: Methods / UMAP projection and clustering of chromatin loops)"
+        "use_summary": "Projected standardized chromatin-loop anchor-state profiles into two dimensions with UMAP, using 60 neighbours for H1 cells or 65 for HFFc6 cells, min_dist=0 and Euclidean distance.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12804090/ (section: Methods / UMAP projection and clustering of chromatin loops)",
+        "implementation_scope_note": "Anchor order was adjusted before projection. Loop detection, assay benchmarking and downstream clustering are separate operations. This Methods passage links the UMAP repository but specifies no release or seed; a generic current embedding adapter does not establish the original coordinates."
       }
     ],
     "status": "extracted",
@@ -1603,12 +1604,13 @@
         "matched_text": "UMAP",
         "extraction_score": 10,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "c6639e8338a0058e466f6893d99c09e0c5756151696cc803a24f955e6650d729",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823418/ (section: Methods / Spatial transcriptomics analysis)"
+        "use_summary": "Applied PCA and UMAP to normalized, log-transformed spatial transcriptomic spot profiles after tissue-region annotation and quality control.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823418/ (section: Methods / Spatial transcriptomics analysis)",
+        "implementation_scope_note": "The UMAP engine, release and embedding settings are not specified in this passage. Neuroanatomical tissue warping, cell2location deconvolution and NMF of co-occurring cell types are distinct operations; their parameters must not be assigned to UMAP."
       },
       {
         "tool_id": "fiji_imagej",
@@ -2846,12 +2848,20 @@
         "matched_text": "UMAP",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "26a33f014397f5f50c43b0b20ab8a0051a2ee41e2ca4a5dc7f3f7cb3c1c8f1b9",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12893920/ (section: Methods / Analysis of scRNA-seq data / Per-library analyses)"
+        "use_summary": "Visualized scRNA-seq cells in two dimensions with UMAP after cell-cycle-gene exclusion, variable-gene selection, PCA and neighbourhood analysis. Separately visualized each scATAC-seq library using UMAP after ArchR tile-matrix LSI and neighbourhood analysis.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12893920/ (section: Methods / Analysis of scRNA-seq data / Per-library analyses)",
+        "implementation_scope_note": "These are separate per-library RNA and ATAC workflows, not evidence of one shared expression input or a joint UMAP fit. Leiden clustering, library integration and cell annotation remain distinct. The selected passages do not state a UMAP engine release.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 85,
+            "paragraph_sha256": "cb4d8e4d7e2df08dc7c4e0ed0ff513241ebce2cfb5c49d0987bed9d3b18b251a",
+            "section": "Methods / Analysis of scATAC–seq data / Per-library analyses"
+          }
+        ]
       },
       {
         "tool_id": "fiji_imagej",
@@ -3223,12 +3233,20 @@
         "matched_text": "UMAP",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "0.5.3",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "0de9b77ad32b8b310e44589b65abd4c831c84627a6cee7a0ce663a90be6ba3e2",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11798877/ (section: Methods / Cell-type clustering and identification)"
+        "use_summary": "Generated Scanpy UMAP views of MERFISH cells using BBKNN batch-balanced neighbourhood graphs. The single-batch partial-reprogramming dataset instead used a graph with 20 PCs and 15 neighbours.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11798877/ (section: Methods / Cell-type clustering and identification)",
+        "implementation_scope_note": "The software list identifies Scanpy 1.9.1 and umap-learn 0.5.3. Leiden clustering and manual marker/heatmap annotation are separate from UMAP. Generic standalone or current hosted validation does not establish the original graph construction, settings or coordinate layout.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 118,
+            "paragraph_sha256": "7e78c4eca6888b3b9013446157e1d2745221e2ed6a58797232bcea4deea48d68",
+            "section": "Methods / Statistics and reproducibility"
+          }
+        ]
       },
       {
         "tool_id": "fiji_imagej",
@@ -3570,12 +3588,25 @@
         "matched_text": "UMAP",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "dcf59cffed0d035e1857a2d74c23d61fdb0b726aa39e04d74d3d7e9ec0e07bb2",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12893904/ (section: Methods / scRNA-seq analysis of circulating T cells)"
+        "use_summary": "Recomputed UMAP layouts from Harmony components for circulating CD4 and CD8 T-cell subsets. B16-OVA TIL visualizations instead reused ProjecTILs reference-atlas UMAP coordinates; density panels used ggplot2 density estimation.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12893904/ (section: Methods / scRNA-seq analysis of circulating T cells)",
+        "implementation_scope_note": "Reference-coordinate reuse is distinct from fitting a new UMAP, and density estimation is a plotting operation. The B16-OVA workflow names Seurat 5.3.0 and ProjecTILs 3.5.2, not a standalone UMAP release; these host versions are not assigned to the separate circulating-cell analysis.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 92,
+            "paragraph_sha256": "cf28d0c2bd34899ca2f759058912fc3b3ee3184ddf5a4400e43d78b622739682",
+            "section": "Methods / scRNA-seq analysis of circulating T cells"
+          },
+          {
+            "paragraph_index": 94,
+            "paragraph_sha256": "9d2c446100cbfdd784a4401083647397efa15cc19cec8dab3f8b0921449b1574",
+            "section": "Methods / scRNA-seq and V(D)J-seq analyses of B16-OVA TILs"
+          }
+        ]
       },
       {
         "tool_id": "omnipath",
@@ -5331,12 +5362,20 @@
         "matched_text": "UMAP",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "12239a45a3a5102f500f3694d56993e0ac20c388839035b0f0e3b3fc38c6587b",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11735409/ (section: Methods / Chick scRNA-seq analysis)"
+        "use_summary": "Used Scanpy UMAP for integrated chick scRNA-seq with a 10-neighbour, 40-PC graph and for posterior neuruloids with a 15-neighbour, 30-PC graph. Neuruloid UMAP coordinates initialized a separate force-directed layout.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11735409/ (section: Methods / Chick scRNA-seq analysis)",
+        "implementation_scope_note": "Scanpy 1.7.0 is a host version, not a stated UMAP engine release. UMAP settings were described as defaults, while graph settings were explicit. Harmony integration, Leiden clustering, Slingshot inference and force-directed graph drawing are distinct operations.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 45,
+            "paragraph_sha256": "d4256b9f321ff9fffd046f692b0ab93ac63bd390980626b7f70513b8f13ac641",
+            "section": "Methods / Single-cell transcriptomics of posterior neuruloids"
+          }
+        ]
       },
       {
         "tool_id": "fiji_imagej",
@@ -6191,12 +6230,13 @@
         "matched_text": "UMAP",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "640fd9947697509518d9638fc7589e3e41beaa8491fb9e28b7e64cb0ed8df3e5",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823447/ (section: Methods / Single-nucleus RNA sequencing / Data preprocessing)"
+        "use_summary": "Used UMAP to visualize nuclei after Seurat IntegrateLayers combined two sequencing runs with Harmony on the SCT assay; the integrated clustering analysis retained 30 principal-component dimensions.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823447/ (section: Methods / Single-nucleus RNA sequencing / Data preprocessing)",
+        "implementation_scope_note": "Integration and clustering are preceding operations, not functions of UMAP itself. The selected passage does not identify a UMAP engine release or its settings; the stated 30 dimensions belong to the integrated reduction/clustering description and are not an independently specified UMAP option."
       },
       {
         "tool_id": "cellprofiler",
@@ -8356,12 +8396,20 @@
         "matched_text": "UMAP",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "22bf361a4d12ede1289f579c59ce78fbeb74fee60d9d8a8c1ee1a634892dc580",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13600939/ (section: Methods / Preprocessing of the snRNA-seq dataset / UMAP)"
+        "use_summary": "Computed Pegasus UMAP from 30 Harmony-corrected, covariate-regressed PCA components with 100 neighbours. A separate replication dataset used a 100-neighbour graph after PCA retaining components explaining 50% of variance, followed by a two-dimensional UMAP.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13600939/ (section: Methods / Preprocessing of the snRNA-seq dataset / UMAP)",
+        "implementation_scope_note": "Pegasus pg.umap and the Scanpy 1.9.3 replication workflow are distinct hosted analyses. The separately named UMAT calculation is retained literally and is not relabelled UMAP. Downsampling, regression, Harmony correction and scvi-tools label transfer require separate qualification; the selected passages do not identify a UMAP engine release.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 87,
+            "paragraph_sha256": "ec03177a4a68f6e7fbbe5bc045848c3ffeee91394d9c8de2a2f7f782e36964b6",
+            "section": "Methods / Integrated analysis of lifespan replication dataset / Integration and annotation"
+          }
+        ]
       },
       {
         "tool_id": "variancepartition",
@@ -9022,12 +9070,13 @@
         "matched_text": "UMAP",
         "extraction_score": 10,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "857609dd707ba7204495af7171133b8300df82ccdb2f6f2f43912f97e1e4ad4f",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12893915/ (section: Methods / Estimation of gene-regulatory effects from Perturb-seq / Co-expression with marker genes.)"
+        "use_summary": "Inspected marker-gene co-expression and inferred program activity in UMAP space to check predefined cell types and pathways in the Perturb-seq analysis.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12893915/ (section: Methods / Estimation of gene-regulatory effects from Perturb-seq / Co-expression with marker genes.)",
+        "implementation_scope_note": "This passage establishes inspection of an embedding, not that a new UMAP was fitted here. It does not report embedding inputs, host, release or settings. Marker-set construction and causal gene/program modelling are separate from UMAP visualization."
       },
       {
         "tool_id": "vep",
@@ -9560,12 +9609,20 @@
         "matched_text": "UMAP",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "f37e5dca9a45e4c5de4736884c2160f727c064e9b2280399db06ddbcd4a1bd4f",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13600946/ (section: Methods / Defining cellular taxonomy using iterative clustering / Hierarchical cellular taxonomy)"
+        "use_summary": "Visualized brain-cell taxonomy derived from iterative Harmony-corrected PCA, neighbourhood graphs and Leiden clustering. The same embedding workflow supported microglial Monocle3/Palantir trajectory comparisons and overlays of observed or predicted Braak stage.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13600946/ (section: Methods / Defining cellular taxonomy using iterative clustering / Hierarchical cellular taxonomy)",
+        "implementation_scope_note": "UMAP is the layout, not the clustering or trajectory estimator. The 200 starting-cell trials are trajectory-inference settings, not UMAP settings. The selected Methods do not identify a UMAP engine release; py-monocle and Palantir comparisons do not establish a generic standalone UMAP recipe.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 107,
+            "paragraph_sha256": "fce9b473e8b7732bf3761ba5e83b08ea0a6cf5442d108519c95973a563f52e37",
+            "section": "Methods / Trajectory analysis using neural network models / Comparison to traditional trajectory inference methods"
+          }
+        ]
       },
       {
         "tool_id": "vireo",
@@ -11397,12 +11454,25 @@
         "matched_text": "UMAP",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "7e7f7179eaea5ab789eb1a011c6019b07d60cf436b4b9ab31097f49241c6b10a",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12872457/ (section: Methods / Sample preparation and scRNA-seq analysis of M cell organoids)"
+        "use_summary": "Computed UMAP views of Seurat-integrated intestinal organoid scRNA-seq using the top 20 PCs, and of reanalysed primary intestinal datasets, including combined epithelial and myeloid cells; displayed marker-defined identities and gene expression on the layouts.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12872457/ (section: Methods / Sample preparation and scRNA-seq analysis of M cell organoids)",
+        "implementation_scope_note": "The organoid workflow names Seurat 3.1.4. Integration-anchor dimensions and SNN clustering resolutions differ across organoid, primary and epithelial/immune analyses and are not interchangeable UMAP parameters. The passages do not specify a separate UMAP engine release or reproduce its original coordinates.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 53,
+            "paragraph_sha256": "958f032b984893928c4b7fb4f6e3f5811b50ac419e3c1154b4b1618b2986f96c",
+            "section": "Methods / Re-analysis of primary human intestinal scRNA-seq datasets"
+          },
+          {
+            "paragraph_index": 54,
+            "paragraph_sha256": "1429c6f3403b09506f8dd92dd8f054ccf68403e5c0219b8b111a941a5741bcfe",
+            "section": "Methods / Re-analysis of primary human intestinal scRNA-seq datasets"
+          }
+        ]
       },
       {
         "tool_id": "facsdiva",
@@ -14327,12 +14397,55 @@
         "matched_text": "UMAP",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "40f10350221db3fd283fcbdfcf8c1096393f41ee09f74a123def3d7cfae9db1b",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10764288/ (section: Methods / Mouse brain analysis / Quality control and cell type assignment)"
+        "use_summary": "Used Seurat 4.3.0 UMAP for single-nucleus RNA, spatial-spot comparisons and melanoma ATAC visualization. Also generated a multimodal UMAP from RNA/ATAC weighted nearest neighbours.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10764288/ (section: Methods / Mouse brain analysis / Quality control and cell type assignment)",
+        "implementation_scope_note": "Mouse profiles use 40 neighbours, min_dist=0.3, spread=15, local_connectivity=12 and cosine distance:30 PCs, or40 for aggregated mouse data. Spot comparators, tonsil and melanoma RNA instead use30 PCs/30 neighbours/spread=1/local_connectivity=1. Human-brain defaults are separate. ATAC uses LSI2–30; WNN uses RNA PCs 1–50 and ATAC LSI 2–50. These distinct profiles, host settings and input graphs are not established by generic standalone UMAP validation; clustering and label transfer remain separate.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 53,
+            "paragraph_sha256": "f98d460eeafb363c073859af0731588f1909eb40090ecafe775710d1eb52cbf4",
+            "section": "Methods / Mouse brain analysis / Comparison of Slide-tags snRNA-seq versus snRNA-seq data"
+          },
+          {
+            "paragraph_index": 55,
+            "paragraph_sha256": "a0ba486806bcd63326716689f3d762799520179f7d5d9c8db44fc02592fec50a",
+            "section": "Methods / Mouse brain analysis / Comparison of Slide-tags snRNA-seq with Slide-seqV2 and DBiT-seq"
+          },
+          {
+            "paragraph_index": 56,
+            "paragraph_sha256": "0d3ae4266f015f1f33027a75d24ceecdabf68d0cb68aca688d75e40458d841d0",
+            "section": "Methods / Mouse embryonic brain at E14 analysis"
+          },
+          {
+            "paragraph_index": 57,
+            "paragraph_sha256": "d845047e887ba21b7d9f6cb8e5e299b21f5db6b1ac6c078ba42a383311b079a2",
+            "section": "Methods / Human brain analysis / Quality control and cell type assignment"
+          },
+          {
+            "paragraph_index": 63,
+            "paragraph_sha256": "cc5e87f61e60abcef5e27712073f978e33b6443ca0651edf2c8ccbf886849c7d",
+            "section": "Methods / Tonsil analysis / Quality control and cell type assignment"
+          },
+          {
+            "paragraph_index": 73,
+            "paragraph_sha256": "a17984dcb6b7417c16fbcf3046c18f828e119883dc1fb880bba8e21f62ab3346",
+            "section": "Methods / Melanoma analysis / Quality control and cell type assignment / snRNA-seq data"
+          },
+          {
+            "paragraph_index": 75,
+            "paragraph_sha256": "09348c02ec08fa0442c6d2d81047bc9345d52d748908ce144d21794b0a010b36",
+            "section": "Methods / Melanoma analysis / Quality control and cell type assignment / Multiome ATAC and snRNA-seq data"
+          },
+          {
+            "paragraph_index": 78,
+            "paragraph_sha256": "300658bbf9fc552b8aae21be450a5eaece8e67011bc26e8e1c55aafb6e01244c",
+            "section": "Methods / Melanoma analysis / ATAC analysis"
+          }
+        ]
       }
     ],
     "status": "extracted",
@@ -14585,12 +14698,13 @@
         "matched_text": "UMAP",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "714e13f3eade8a9bd3141aebe398639274b0ecfa431812a78b7410f4a6756a5a",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13645638/ (section: Methods / Single-cell RNA-seq and data analysis)"
+        "use_summary": "Generated Seurat UMAP projections from the first 30 PCs with minimum distance 0.3 after expression preprocessing and Harmony batch correction, and displayed PLA2G2D expression on lymph-node cell layouts.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13645638/ (section: Methods / Single-cell RNA-seq and data analysis)",
+        "implementation_scope_note": "Seurat 5.3.0 and Harmony 1.2.3 are the named host/upstream packages, not UMAP engine releases. The k=30 and resolution=0.3 settings describe SNN clustering; they are not independently reported UMAP-neighbour settings. Marker tests and public-dataset processing are separate."
       },
       {
         "tool_id": "batchelor",
@@ -15548,12 +15662,13 @@
         "matched_text": "UMAP",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "version_reported_near_name": "0.2.7.0",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "f8738187a9557dbfeabfd37ac049f8022f78da310165d6c6081e05bace53ebff",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10733150/ (section: Methods / Population structure)"
+        "use_summary": "Applied UMAP 0.2.7.0 to the first ten components of multidimensional scaling derived from the genomic covariance matrix to visualize population structure.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10733150/ (section: Methods / Population structure)",
+        "implementation_scope_note": "The reported release is retained literally; this passage does not identify its software distribution or embedding settings. Genomic covariance construction, MDS and population-structure inference are separate from UMAP, and this is not a single-cell expression workflow."
       },
       {
         "tool_id": "vep",
@@ -16213,12 +16328,20 @@
         "matched_text": "UMAP",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "a04f97e408d0f1e36b75032ae771e58e6a41a722b5fce146a4d2fa0e21cb7a45",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719105/ (section: Methods / Iterative cell clustering / Graph-based clustering)"
+        "use_summary": "Calculated Python UMAP projections with a=1.8956, b=0.8005 and spectral initialization to inspect SnapATAC2 clustering results. Separately visualized RNA/ATAC data in a Seurat 5 integrated co-embedding space.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719105/ (section: Methods / Iterative cell clustering / Graph-based clustering)",
+        "implementation_scope_note": "The 50-neighbour kdtree graph and resolution search describe clustering, not an independently specified UMAP-neighbour count. CCA integration and label transfer are separate. The passages name Python umap and Seurat 5 without a UMAP engine release; these input representations and settings are not interchangeable.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 40,
+            "paragraph_sha256": "a87a32162fd31fc3a555af293826bd858a96ec4c5f96289ffc4447a26a2220fd",
+            "section": "Methods / Integration analysis with scRNA-seq data"
+          }
+        ]
       },
       {
         "tool_id": "cicero",
@@ -18441,12 +18564,20 @@
         "matched_text": "UMAP",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "37aa8e3a444db74b088259a6ef098cdee9021497bc23bf63d8f4622928d06eb5",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11779626/ (section: Methods / Human scRNA-seq analysis)"
+        "use_summary": "Produced Scanpy UMAP plots of human and mouse prostate-cancer single-cell data after expression preprocessing, PCA and Harmony correction; evaluated cell density on those coordinates using tl.embedding_density.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11779626/ (section: Methods / Human scRNA-seq analysis)",
+        "implementation_scope_note": "Leiden resolution=1.0 is a clustering setting, not a UMAP parameter. CellBender, doublet filtering, gene scoring, annotation and density estimation are separate operations. The selected passages do not report a UMAP engine release or enough settings to establish the original layouts.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 37,
+            "paragraph_sha256": "86c82cc2624b79f2abea41bc22d0e74a059f8db8a83bd7f0b188d1cb64a15318",
+            "section": "Methods / Mouse scRNA-seq analysis"
+          }
+        ]
       },
       {
         "tool_id": "facsdiva",
@@ -19041,12 +19172,13 @@
         "matched_text": "UMAP",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "f743722c5961963b2841579da854c34fa2500c559dae4523dabb20188103846c",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668678/ (section: Methods / Human tissue / Clustering and cell type annotation)"
+        "use_summary": "Displayed curated retinal ganglion-cell taxonomy in UMAP space, using combined midget ON and midget OFF groupings for the representation in Figure 1c.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668678/ (section: Methods / Human tissue / Clustering and cell type annotation)",
+        "implementation_scope_note": "The passage describes 30-PC neighbour analysis and resolution=0.5 clustering, but not UMAP construction settings or an engine release. Marker-based cluster merging, control-only annotation and enrichment are separate; combining cell-type labels does not establish a new UMAP fit."
       },
       {
         "tool_id": "facsdiva",
@@ -20677,12 +20809,55 @@
         "matched_text": "UMAP",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "117ed47e68349707cc9da9934b32c46d5b50a3ca41bf6aba7fd7dbc6630f75a3",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823425/ (section: Methods / In vitro mouse neutrophil culture and analysis)"
+        "use_summary": "Used distinct UMAP workflows for flow cytometry and multiplex imaging through FlowJo plugins, and RNA/spatial transcriptomic visualization through Seurat or scater. Existing coordinates also supported velocity overlays, hub-density displays and NeuMap tissue/blood density models.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823425/ (section: Methods / In vitro mouse neutrophil culture and analysis)",
+        "implementation_scope_note": "These are different inputs and hosts. Human Seurat 5.2.1 used 15 PCs and seed=42; mouse spatial Seurat 5.1.0 used 20 PCs; lung scater 1.34.0 retained 15 PCs. FlowJo UMAP_R/UMAP plugin settings are separate and do not identify a standalone engine release. FlowSOM/Leiden clustering, density thresholds and velocity fitting are not UMAP operations or parameters.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 85,
+            "paragraph_sha256": "24c6a80edc36e9f617fd399177b5c7b1dd2152d0ee21a38e96d9fd87ff49644b",
+            "section": "Methods / Single-cell transcriptomics on mouse neutrophils / Velocyto analysis"
+          },
+          {
+            "paragraph_index": 106,
+            "paragraph_sha256": "24dde78e3e6647477135bfe22c8ee671c7ecd03b6c0e83a29da8053f9ac8a58a",
+            "section": "Methods / Single-cell transcriptomics on human neutrophils / Data integration"
+          },
+          {
+            "paragraph_index": 108,
+            "paragraph_sha256": "0724bb447b850ac3028f1eadb26fbd2668b53370beea40abcfef94db2c633dc6",
+            "section": "Methods / Single-cell transcriptomics on human neutrophils / Gene module scoring and hub identification"
+          },
+          {
+            "paragraph_index": 118,
+            "paragraph_sha256": "e8e4a7213353435277ff5a3ffa508b6dbffd3dec21914d77704fcefe7f260ba4",
+            "section": "Methods / Single-cell transcriptomics on human neutrophils / Analyses of PDAC and myocardial infarction (MI) models"
+          },
+          {
+            "paragraph_index": 119,
+            "paragraph_sha256": "b280897006d2e6190a7e2bebd0695e5369db236336513823ba3a8315b3dd4c94",
+            "section": "Methods / Single-cell transcriptomics on human neutrophils / Analyses of PDAC and myocardial infarction (MI) models"
+          },
+          {
+            "paragraph_index": 124,
+            "paragraph_sha256": "857cf8e06bcc599ecad70104b1605f092e4a93ca796c820fe89aacb180e6ec80",
+            "section": "Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD"
+          },
+          {
+            "paragraph_index": 129,
+            "paragraph_sha256": "dab1ccc4b3e8db319a997dea12dc28d16f4b4ba1cc66729dc857ab3871e802a8",
+            "section": "Methods / MACSima imaging cyclic staining / Data analysis and visualization"
+          },
+          {
+            "paragraph_index": 131,
+            "paragraph_sha256": "f776e2d6b8e5e1a0045cdbf0750c9e6979d9d8fbb7d2a6b7f54fd6a1c905ff77",
+            "section": "Methods / Mathematical modelling for blood neutrophil diagnosis / Density state estimation"
+          }
+        ]
       },
       {
         "tool_id": "velocyto",
@@ -22308,12 +22483,20 @@
         "matched_text": "UMAP",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "1ddf90b323b08a35cd16ea874ec51e81ae36b0475f6c39279d27cf9ec3cdc898",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719095/ (section: Methods / 10x multiome sequence data processing and clustering)"
+        "use_summary": "Visualized multiome RNA clusters with UMAP after Seurat 4 preprocessing and Harmony correction. Separately generated UMAP views from PCA of methylome cell-by-cluster-enriched-feature matrices.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719095/ (section: Methods / 10x multiome sequence data processing and clustering)",
+        "implementation_scope_note": "RNA and methylome inputs and preprocessing differ; the selected passages do not identify a UMAP engine release. Genome-mappability scores also called UMAP in paragraphs 94/100 are downloaded genomic tracks, not manifold embeddings; their conversion and interval averaging must not be attributed to this embedding tool.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 55,
+            "paragraph_sha256": "d255a3ea8c4d7ad4c54805b182f7d320c4fdaeb4fa41a50a0e764bb62d4beab2",
+            "section": "Methods / Methylome clustering"
+          }
+        ]
       }
     ],
     "status": "extracted",
@@ -23770,12 +23953,25 @@
         "matched_text": "UMAP",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "966ce6d437f6caa97336263121118ae90fbb0706f9de202642541e87aca8fe24",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719099/ (section: Methods / snRNA-seq / snRNA-seq preprocessing, quality control and removal of second-order nuclei)"
+        "use_summary": "Computed Seurat UMAP layouts during iterative snRNA-seq clustering and cell-type refinement. Used each transcriptomic type's centroid in UMAP coordinates to position nodes in constellation plots.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719099/ (section: Methods / snRNA-seq / snRNA-seq preprocessing, quality control and removal of second-order nuclei)",
+        "implementation_scope_note": "The workflow names Seurat 4.3.0 and 30-PC preprocessing, without a UMAP engine release. Louvain resolutions and constellation edges derived from 15-neighbour cross-type fractions are separate settings; they are not UMAP optimization parameters or proof of a single unchanged embedding across all subsets.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 47,
+            "paragraph_sha256": "ed87015716bdd7ef8d13240ce115612fc4a42f73893f3f325b0dc15b759ccd7f",
+            "section": "Methods / snRNA-seq / Clustering and type assignment"
+          },
+          {
+            "paragraph_index": 52,
+            "paragraph_sha256": "fe72fee94267bf2e0132734bcd340ac1567e46d5e3bf9480892102e714ceff9d",
+            "section": "Methods / snRNA-seq / Constellation plot"
+          }
+        ]
       },
       {
         "tool_id": "fiji_imagej",
@@ -24222,17 +24418,30 @@
         "tool_id": "umap",
         "tool": "UMAP",
         "analysis_role": "Low-dimensional exploratory embedding",
-        "evidence_section": "Methods / scRNA-seq / Imputation",
-        "evidence_paragraph_index": 117,
+        "evidence_section": "Methods / scRNA-seq / UMAP projection",
+        "evidence_paragraph_index": 106,
         "matched_text": "UMAP",
-        "extraction_score": 15,
+        "extraction_score": 10,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "69cb6d120b489c02b60a1767bbde701cff00313fd9e942d19c631ea5633de285",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719114/ (section: Methods / scRNA-seq / Imputation)"
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "3d58b46c97b200e48d0b7a17a57f25df95632b78c88efdefe6d61ac022960f47",
+        "use_summary": "Created 2D and 3D UMAPs from marker-expression PCA after removing a component associated with technical bias. Fitted layouts on at most 1,000 cells per cluster using the stated nn.neighbors=25 and md=0.4 settings, then placed other cells through PCA-space KNN neighbours.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719114/ (section: Methods / scRNA-seq / UMAP projection)",
+        "implementation_scope_note": "PCA training used a different sampling scheme: 100 cells per cluster, capped at 250,000, then projection to all cells. Sampled UMAP fitting and coordinate imputation are distinct from fitting all cells. Further uses include integrated imputed datasets and constellation centroids; the Methods' parameter labels are retained without asserting a UMAP engine release.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 107,
+            "paragraph_sha256": "f674fe92a9f790a3cc4189c5e5fe711bac74041d189c81e524bb508c77e6e122",
+            "section": "Methods / scRNA-seq / Constellation plot"
+          },
+          {
+            "paragraph_index": 117,
+            "paragraph_sha256": "69cb6d120b489c02b60a1767bbde701cff00313fd9e942d19c631ea5633de285",
+            "section": "Methods / scRNA-seq / Imputation"
+          }
+        ]
       },
       {
         "tool_id": "wgcna",
@@ -26098,12 +26307,13 @@
         "matched_text": "UMAP",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "fdf34b81ceb66604bbc42478f2d06eb90c29805d1215bf9ec6862d0afe7f7af9",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668712/ (section: Methods / snRNA-seq analysis)"
+        "use_summary": "Ran default Scanpy UMAP analysis in the snRNA-seq workflow after Pearson normalization, variable-gene selection and SysVI integration. Square-root-normalized expression values were used for UMAP plots and other expression analyses.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668712/ (section: Methods / snRNA-seq analysis)",
+        "implementation_scope_note": "Scanpy 1.10.4 is the host version; a UMAP engine release is not stated here. SysVI integration, Leiden clustering and gene testing are separate. The passage does not fully distinguish every coordinate-versus-expression plotting input, so it does not establish a second UMAP fit from plotting values or from the MAGIC-imputed violin-plot input."
       },
       {
         "tool_id": "wgcna",
@@ -26621,12 +26831,20 @@
         "matched_text": "UMAP",
         "extraction_score": 10,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "c418ffaabcb80020e156359aa1a9ced0a5bac11b2882381ea67452437f4147fe",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719112/ (section: Methods / Computational analysis / Integration and clustering to identify species-specific types for photoreceptors, horizontal cells, bipolar cells and RGCs)"
+        "use_summary": "Generated 2D UMAP views from 20–25 Seurat-integrated latent variables for species-specific retinal cell types. Separately visualized cell classes after sampling 200 cells per class per species and integrating with species as the batch variable.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719112/ (section: Methods / Computational analysis / Integration and clustering to identify species-specific types for photoreceptors, horizontal cells, bipolar cells and RGCs)",
+        "implementation_scope_note": "The cross-species visualization did not perform within-species sample batch correction or provide cell-class labels to integration. Those choices differ from within-species type identification. The passages do not specify a UMAP engine release or seed, and integration or clustering is not itself UMAP.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 45,
+            "paragraph_sha256": "cad1dd4f8446d4c71ec030649e989429db033d9174e5b04a943b8df68df7a766",
+            "section": "Methods / Computational analysis / Visualization of cell classes"
+          }
+        ]
       },
       {
         "tool_id": "velocyto",
@@ -27510,12 +27728,13 @@
         "matched_text": "UMAP",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "00ebe81c75ece6585d1e08836f38f9330cd17cd21f99e8702f8f5266ab961fce",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10781646/ (section: Methods / Identification of cellular polarization states)"
+        "use_summary": "Visualized cytokine-induced cellular polarization states with UMAP after PCA of discriminating-gene profiles within selected cell types or homogeneous subsets.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10781646/ (section: Methods / Identification of cellular polarization states)",
+        "implementation_scope_note": "Gene selection, cell subclustering, hypergeometric enrichment and biological state annotation are separate analyses. Their fold-change and significance thresholds are not UMAP parameters. This passage does not identify the UMAP engine release, neighbourhood settings or initialization."
       },
       {
         "tool_id": "gsea",
@@ -28147,12 +28366,20 @@
         "matched_text": "UMAP",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "6190c620861b21c31ee968ddcc067313394ca521f84bb84ab2ebfa0273e5a715",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616500/ (section: Methods / Data preprocessing and integration of scRNA-seq data)"
+        "use_summary": "Computed default Scanpy 1.8.2 UMAP from a BBKNN 1.5.1 batch-corrected neighbourhood graph, then reran UMAP with PAGA-derived starting positions to display curated Leiden clusters.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616500/ (section: Methods / Data preprocessing and integration of scRNA-seq data)",
+        "implementation_scope_note": "BBKNN used 100 PCs, Euclidean distance, three neighbours per batch, trim=299 and exact search; these are graph-construction settings, not a stated UMAP-neighbour count. The graph and PAGA initialization are essential distinctions from a standalone matrix-only UMAP fit; host versions do not identify the UMAP engine release.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 37,
+            "paragraph_sha256": "54256afabb84bd7caa87ba4d82fb96551186f940d4602b58475d009687e25c5b",
+            "section": "Methods / Clustering and annotation of scRNA-seq data"
+          }
+        ]
       },
       {
         "tool_id": "fiji_imagej",
@@ -31743,12 +31970,13 @@
         "matched_text": "UMAP",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "604d99c212c52155284d0ca19975cc136388c8ec4d0b9bc853cc6c61672aa3a2",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631769/ (section: Methods / CITE-seq data pre-processing and integration / Weighted nearest neighbor analysis of CITE-seq data)"
+        "use_summary": "Visualized CITE-seq cells with UMAP using Seurat weighted nearest neighbours that combine RNA and protein similarities, with 30 RNA dimensions and 18 protein dimensions.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631769/ (section: Methods / CITE-seq data pre-processing and integration / Weighted nearest neighbor analysis of CITE-seq data)",
+        "implementation_scope_note": "The modality dimensions belong to FindMultiModalNeighbors, not to the dimensionality of the final UMAP. WNN construction, t-SNE and FindClusters are distinct operations. A standalone matrix-only UMAP does not establish this supplied multimodal graph or its original host/engine settings."
       },
       {
         "tool_id": "flowjo",
@@ -32061,17 +32289,25 @@
         "tool_id": "umap",
         "tool": "UMAP",
         "analysis_role": "Low-dimensional exploratory embedding",
-        "evidence_section": "Methods / Number of epochs for mapping",
-        "evidence_paragraph_index": 50,
+        "evidence_section": "Methods / Visualization and data download",
+        "evidence_paragraph_index": 22,
         "matched_text": "UMAP",
-        "extraction_score": 15,
+        "extraction_score": 10,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "967460979eb6f077d08b632cd17fe704714a67161cce4033e53b6df7e9dc9847",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649598/ (section: Methods / Number of epochs for mapping)"
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "7d5affad44f4e106c18d87b5628ea19ec6319c2f2f72856fa652bee4b938318a",
+        "use_summary": "Generated UMAP views of joint reference/query mappings for CELL×GENE after reference-cell subsampling that preserves cell-type proportions and a reference:query ratio of at least 5:1. Also inspected embeddings when choosing model fine-tuning duration.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649598/ (section: Methods / Visualization and data download)",
+        "implementation_scope_note": "The 100 epochs concern reference-model fine-tuning, not UMAP optimization. Web visualization uses a subset; a downloaded full mapping requires users to calculate its full neighbour graph. No UMAP engine release is identified in these passages, and a complete-data standalone fit is not the stated web-view recipe.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 50,
+            "paragraph_sha256": "967460979eb6f077d08b632cd17fe704714a67161cce4033e53b6df7e9dc9847",
+            "section": "Methods / Number of epochs for mapping"
+          }
+        ]
       }
     ],
     "status": "extracted",
@@ -33019,12 +33255,45 @@
         "matched_text": "UMAP",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "9fe5fc303a9bdeb4919c1ab76eadd169e3bb6702e7de68d0b32f2e42a994e29e",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631771/ (section: Methods / Initial snRNA-seq data analysis)"
+        "use_summary": "Built Scanpy UMAPs from scVI/scANVI latent representations or Harmony-corrected PCA, including refits after QC. Also visualized co-expression TOM networks with hdWGCNA RunModuleUMAP, overlaid projected module activity on cell layouts, and embedded Harmony-corrected IMC protein data through Seurat 4.3.0.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631771/ (section: Methods / Initial snRNA-seq data analysis)",
+        "implementation_scope_note": "Cell, network and protein inputs and hosts are distinct. The model's latent dimensions and training epochs, Leiden resolutions, module eigengene projection and network construction are not UMAP parameters. These passages do not identify the underlying UMAP engine releases; one generic expression-matrix fit does not establish all these layouts.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 33,
+            "paragraph_sha256": "88e9de5ba53dbdfd71b23673969dd1e224b8164b4321527b0880b26d183ad290",
+            "section": "Methods / Reprocessing publicly available single-nucleus gene expression datasets"
+          },
+          {
+            "paragraph_index": 36,
+            "paragraph_sha256": "5a1dc56c1f7d51a2e5f02d83d3a7b322890a7401eb7b30da0c78c2f5d70ba6f6",
+            "section": "Methods / Reference-based integration of snRNA-seq datasets"
+          },
+          {
+            "paragraph_index": 41,
+            "paragraph_sha256": "21317cb1952413f17c85b203ffce2ff01496e413c470790dbcd96af195076c40",
+            "section": "Methods / Hierarchical co-expression network analysis in human ST"
+          },
+          {
+            "paragraph_index": 43,
+            "paragraph_sha256": "592696fd2c389fefe4769b6f7c68c969a644414e939b349f07031da309b93eed",
+            "section": "Methods / Hierarchical co-expression network analysis in human ST"
+          },
+          {
+            "paragraph_index": 44,
+            "paragraph_sha256": "4ced7217abe829cd66958ebc77cd1c6c0be1ae634395a6008b03fe25ae822c17",
+            "section": "Methods / Co-expression network analysis in mouse ST"
+          },
+          {
+            "paragraph_index": 49,
+            "paragraph_sha256": "f90dc80226ca927bc9fc0235f771530733d1ae2e8cda7f453c31b0a5ef8b244d",
+            "section": "Methods / Spatial proteomics data analysis"
+          }
+        ]
       },
       {
         "tool_id": "fiji_imagej",
@@ -33287,16 +33556,39 @@
         "tool": "UMAP",
         "analysis_role": "Low-dimensional exploratory embedding",
         "evidence_section": "Methods / Data analysis",
-        "evidence_paragraph_index": 33,
-        "matched_text": "umap",
-        "extraction_score": 15,
+        "evidence_paragraph_index": 34,
+        "matched_text": "UMAP",
+        "extraction_score": 10,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "29832a05823e4b0e3fea356336d18a093f7077c20d58e9d3848029765496520a",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12807868/ (section: Methods / Data analysis)"
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "0.2.10.0",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "3536fc42f7fcc0f28ddea3ae8fb8659fdee18d4d24b7c82bea82a85cb2d6f776",
+        "use_summary": "Used R umap 0.2.10.0 to visualize 10,000 differentially methylated CpGs and 1,000 variable transcriptomic genes. Cross-species tumour matching used 675 shared CpGs and ten layouts per mouse sample with 90% human-reference resampling, followed by nearest-tumour distances.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12807868/ (section: Methods / Data analysis)",
+        "implementation_scope_note": "The reference-stability analysis used five UMAP iterations and 500 correlation resamples, distinct from the ten-layout matching procedure. Author-stated VST/z-score/ComBat_seq processing is not silently replaced by another executable preprocessing recipe. Quantile normalization and the separate random-forest classifier are not UMAP. A single current fit does not reproduce the repeated-layout procedure.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 33,
+            "paragraph_sha256": "29832a05823e4b0e3fea356336d18a093f7077c20d58e9d3848029765496520a",
+            "section": "Methods / Data analysis"
+          },
+          {
+            "paragraph_index": 36,
+            "paragraph_sha256": "b36ac0ba8ef1107c38979b92a976bdfca0d2fd184c24740571263f5250e0991c",
+            "section": "Methods / Transcriptome comparison"
+          },
+          {
+            "paragraph_index": 40,
+            "paragraph_sha256": "7c3ea28bf048c09186f69855ee3fadc8bdc697be9573128a61b3e6663d4f68af",
+            "section": "Methods / Human–mouse comparison"
+          },
+          {
+            "paragraph_index": 41,
+            "paragraph_sha256": "72fe452b7454c7dcf81c50afa4fc93f8052c7987b64ccab7312b4df6aceae904",
+            "section": "Methods / Human–mouse comparison"
+          }
+        ]
       }
     ],
     "status": "extracted",
@@ -36582,12 +36874,35 @@
         "matched_text": "UMAP",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "eef6d7d980f9712716e01296bbb615b957c43be5bfcf02a02e0e387bc5e77e15",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631762/ (section: Methods / Model parameters)"
+        "use_summary": "Used Scanpy UMAP with min_dist=0.3 to visualize integrated reference/query representations from BBKNN, Scanorama and scVI in popV's annotation workflow.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631762/ (section: Methods / Model parameters)",
+        "implementation_scope_note": "UMAP is visualization, not one of the cell-label predictors. The 15-neighbour uniform-weight setting belongs to the kNN classifier; BBKNN's 50 PCs/eight within-batch neighbours/angular metric and other latent spaces are separate inputs. The described GPU Harmony route cannot be attributed to every manuscript analysis. A UMAP engine release is not stated in these passages.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 41,
+            "paragraph_sha256": "88f08991652352a3c1fcbe3df0563001b12916663c96c573f687efd4eef7d3f7",
+            "section": "Methods / Model parameters / BBKNN"
+          },
+          {
+            "paragraph_index": 42,
+            "paragraph_sha256": "90fd8f88832401453cb0e1ad634a6e4d764bd796f680667c4a499439ef609df0",
+            "section": "Methods / Model parameters / Spanorama"
+          },
+          {
+            "paragraph_index": 43,
+            "paragraph_sha256": "4cb66ae4c1acf6e709fb83dcbe02622dd389653f360ca29ae241ef5d9b8df89b",
+            "section": "Methods / Model parameters / scVI"
+          },
+          {
+            "paragraph_index": 49,
+            "paragraph_sha256": "f71ec233777d299afe5ad78beaf7813e71f657e6aed098122d5b8a7aadc0e34e",
+            "section": "Methods / Model parameters / Harmony"
+          }
+        ]
       }
     ],
     "status": "extracted",
@@ -37256,12 +37571,13 @@
         "matched_text": "UMAP",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "f8b3530a5fb0144699bbd96e20b60df48f1d676156840fc379ac0bbdb7d789c6",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649600/ (section: Methods / Developmental trajectory inference from scRNA-seq data)"
+        "use_summary": "Used harmonized nose and jaw UMAP coordinates as the space for fitting 200-node SimplePPT trajectory trees through scFates.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649600/ (section: Methods / Developmental trajectory inference from scRNA-seq data)",
+        "implementation_scope_note": "The 200 nodes, sigma, lambda and Euclidean metric describe SimplePPT, not UMAP. A separate 3,000-node tree used individual-sample diffusion space. Velocity, Palantir diffusion components, tree-derived pseudotime and CytoTRACE remain separate; this passage does not establish UMAP fitting settings or its engine release."
       },
       {
         "tool_id": "commot",
@@ -38030,12 +38346,20 @@
         "matched_text": "UMAP",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "2bf6ce3b6ecc9e0fc60a935224db489e873e59384778bf6fd52f2282a49754cd",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631765/ (section: Methods / snRNA-seq data normalization, integration and clustering)"
+        "use_summary": "Used UMAP to assess whether merged SCT-normalized samples required integration, then embedded integrated datasets for clustering. Repeated the normalization/integration analysis with NS-Forest marker genes or random genes to inspect cell-type separation in UMAP space.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631765/ (section: Methods / snRNA-seq data normalization, integration and clustering)",
+        "implementation_scope_note": "The stated Seurat 2.0/SCTransform combination is retained as a source statement, not repaired into an asserted package recipe. The phrase specifying 40 dimensions does not unambiguously identify input PCs versus embedding dimensions. NS-Forest tree/marker settings and FindClusters resolution are not UMAP parameters; no UMAP engine release is given here.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 43,
+            "paragraph_sha256": "a10b1a51d23100f7d304a90f9efd252979be9a67742f3cbafec145acd5f24824",
+            "section": "Methods / NS-Forest machine learning marker analysis of snRNA-seq datasets"
+          }
+        ]
       }
     ],
     "status": "extracted",
@@ -39321,12 +39645,40 @@
         "matched_text": "UMAP",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "0.5.3",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "8a44f8f945911771a74af4f8230aac49675a31bd8453d32b72f273789571922f",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703679/ (section: Methods / Cell subclustering analysis)"
+        "use_summary": "Generated cell UMAPs using combined gene/exon PCA representations, gene-module layouts using cosine distance, min_dist=0.01 and 30 neighbours, and ATAC views using scJoint or Signac LSI representations. UMAP-space cell groups also supported spatial-mapping aggregation.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703679/ (section: Methods / Cell subclustering analysis)",
+        "implementation_scope_note": "The stated Python umap 0.5.3 applies to the scJoint-derived ATAC layout, not automatically every embedding. Subtype input combines 30 gene PCs and ten exon PCs; Signac 1.7.0 uses LSI dimensions 2–30. Gene clustering in 2D coordinates, Louvain clustering, k-means aggregation and spatial deconvolution are distinct operations on different objects.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 36,
+            "paragraph_sha256": "d23f2021f7196798a03f70de55a121fbf25338e840a17b256a6abe4ac1e844ea",
+            "section": "Methods / Cell clustering and annotation analysis"
+          },
+          {
+            "paragraph_index": 40,
+            "paragraph_sha256": "0f6bbe32afb70eace02feef140a7308aa3b67f142fce56dccf889d4c5987d91e",
+            "section": "Methods / Integration analysis with external datasets and to locate the spatial distributions of main cell types and subtypes"
+          },
+          {
+            "paragraph_index": 41,
+            "paragraph_sha256": "2ee7db7682e452cc13f86ed24085b22dbe6c1ef3147df5ff13a1f39c6bba9689",
+            "section": "Methods / GM analysis"
+          },
+          {
+            "paragraph_index": 44,
+            "paragraph_sha256": "808d16614db0ca2325533ab9d3c8403699836ffc117df40c733785647f52ac3b",
+            "section": "Methods / Cell filtering, clustering and annotation for EasySci-ATAC"
+          },
+          {
+            "paragraph_index": 46,
+            "paragraph_sha256": "704b6c3640938150264aea8147b295402fef91b1b7595bcb194e22fd745882df",
+            "section": "Methods / Differential accessible peak analysis"
+          }
+        ]
       }
     ],
     "status": "extracted",
@@ -39774,12 +40126,13 @@
         "matched_text": "UMAP",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "376256e40650b6c6e6953dbb0460538c8c5ec43679d8077c7c63f4cde82c02ad",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695644/ (section: Methods / Computational analysis / scRNA-seq data processing)"
+        "use_summary": "Computed default UMAP projections in the Scanpy 1.10.3 liver scRNA-seq workflow after variable-gene PCA and Harmony-corrected principal-component neighbourhood analysis.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695644/ (section: Methods / Computational analysis / scRNA-seq data processing)",
+        "implementation_scope_note": "The passage specifies 6,000 variable genes and 30 corrected PCs; the ten-neighbour statement belongs to the neighbour/clustering analysis. UMAP options are otherwise described only as defaults. The host release is not a standalone UMAP release, and this is not a stated fit on unprocessed counts."
       },
       {
         "tool_id": "commot",
@@ -41560,12 +41913,20 @@
         "matched_text": "UMAP",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "b801b7a0a08757c10560ca7824bb1b403e79a63943a25347a7471f4202fd3080",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649572/ (section: Methods / Sample selection and preprocessing / Cell annotation)"
+        "use_summary": "Used PsychAD taxonomy visualizations based on Harmony-corrected PCA, Leiden and UMAP from a companion workflow. The aging-related eQTL analysis used UMAT, an age-supervised UMAP variant that restricts neighbours to adjacent developmental stages, then projected nuclei into that space.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649572/ (section: Methods / Sample selection and preprocessing / Cell annotation)",
+        "implementation_scope_note": "UMAT is the explicitly named UMAP of MATuration method, not an interchangeable standard UMAP or an automatically renamed slot. The source describes companion analyses and derived annotations/pseudotime, not proof that every step was rerun here. Age supervision, constrained graphs, projection and subsequent eQTL tests require separate qualification.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 51,
+            "paragraph_sha256": "5e61fc2fa007791f815488a4972d050a474ab17a7603f48cdf35ee7781ac0770",
+            "section": "Methods / Sample selection and preprocessing / Aging-related dynamic eQTL detection"
+          }
+        ]
       },
       {
         "tool_id": "vireo",
@@ -46745,12 +47106,13 @@
         "matched_text": "UMAP",
         "extraction_score": 10,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "469cd1a97abd41b5ca3f94ed4c335c4b7d919a8b4432607e95fadc9b4986f5f7",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553300/ (section: Methods / Somatic CNV analysis)"
+        "use_summary": "Displayed Numbat-inferred somatic-CNV clones across UMAP embeddings and anatomical compartments to explore possible clonal relationships among adrenal cells.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553300/ (section: Methods / Somatic CNV analysis)",
+        "implementation_scope_note": "This paragraph consumes UMAP coordinates but does not describe fitting them, their input representation, settings or embedding backend. The stated Numbat 2.6 version belongs to the clone caller, not UMAP. Layout agreement is not validation of CNV inference or lineage truth."
       },
       {
         "tool_id": "velocyto",
@@ -48558,12 +48920,13 @@
         "matched_text": "UMAP",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "b55f72d8feffa1697c9019be3a6805b0c07526c83b97c3dcd771129946572480",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553293/ (section: Methods / Manual annotation of PBMC scRNA-seq data)"
+        "use_summary": "Embedded PBMC scRNA-seq profiles with UMAP using the first 30 Harmony-adjusted PCs in a Scanpy 1.9.8 annotation workflow, alongside Azimuth-assisted manual cell-type annotation.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553293/ (section: Methods / Manual annotation of PBMC scRNA-seq data)",
+        "implementation_scope_note": "The passage's scanpy.pp.harmony_integrate spelling is retained as an author statement, not silently repaired into an asserted executable API path. Shared-variable-gene selection, normalization, batch correction and label assignment are separate; the UMAP engine release and remaining settings are not identified here."
       }
     ],
     "status": "extracted",
@@ -61241,12 +61604,20 @@
         "matched_text": "UMAP",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "8227065abfff064200397a2c9939ae44ddfc3ffc02d7c8f833cbef7ad9de8ebc",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525179/ (section: Methods / Ancestry assignment / Assigning broad-scale GIA groups)"
+        "use_summary": "Ran Python umap-learn on the first seven reference-projected genetic PCs with min-dist=0 and 100 neighbours for broad genetically inferred ancestry groups. Within groups, UMAP of selected PCs preceded HDBSCAN fine-scale subgrouping.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525179/ (section: Methods / Ancestry assignment / Assigning broad-scale GIA groups)",
+        "implementation_scope_note": "Twenty reference PCs were computed, but seven were used for the broad UMAP. The fine-scale number of PCs was chosen to capture most within-group variation and is not fixed here. Genotype filtering, PC projection, reference-label assignment and HDBSCAN are distinct; a UMAP engine release is not stated.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 30,
+            "paragraph_sha256": "17853f8711c7bfafb074f685a257f9e1f9d9b06fef4f74bdcbea6c2d65488a7d",
+            "section": "Methods / Ancestry assignment / Fine-scale ancestry"
+          }
+        ]
       },
       {
         "tool_id": "vep",
@@ -61882,12 +62253,25 @@
         "matched_text": "umap",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "0.5.3",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "1a763dd458ff54f047f20b27389dc8fc67605fe3efea79a7f633969e825f045d",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447095/ (section: Methods / Bioinformatic analysis: scRNA-seq)"
+        "use_summary": "Used UMAP for scRNA-seq cell visualization, an initial CosMx spatial-expression layout, and a separate ligand-microenvironment layout built from CytoSignal dge.lig signals rather than gene expression.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447095/ (section: Methods / Bioinformatic analysis: scRNA-seq)",
+        "implementation_scope_note": "The scRNA passage specifies umap-learn 0.5.3 with 40-PC/15-neighbour analysis. Initial CosMx and ligand layouts use 30-PC/15-neighbour analysis; later scVI/scANVI integration steps are separate and not each asserted to fit a new UMAP. Ligand clustering resolution=0.3 and cell annotation choices are not UMAP parameters, and the named release is not assigned to every host automatically.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 68,
+            "paragraph_sha256": "b0b081eb420911db66c91b4cf4605da8409acc4c50b549c75402e9ca7872d901",
+            "section": "Methods / Bioinformatic analysis: spatial single-cell transcriptomics"
+          },
+          {
+            "paragraph_index": 71,
+            "paragraph_sha256": "e9d15526e33fd0f7411ec98a8a71af07dc677ad0e01f89ab03ed7117683e7c65",
+            "section": "Methods / Histologic neighborhood annotation"
+          }
+        ]
       },
       {
         "tool_id": "fiji_imagej",
@@ -63672,17 +64056,25 @@
         "tool_id": "umap",
         "tool": "UMAP",
         "analysis_role": "Low-dimensional exploratory embedding",
-        "evidence_section": "Methods / Spatial transcriptomics",
-        "evidence_paragraph_index": 54,
+        "evidence_section": "Methods / Transfer of cluster labels",
+        "evidence_paragraph_index": 55,
         "matched_text": "UMAP",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "8508422b291e0baa49756cfbb3c8ae4e4a4852cb4fa35705d9bd4994224a96d9",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447109/ (section: Methods / Spatial transcriptomics)"
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "fef45197f677996de783649e14c8ab9619a3ed75480aff6c1d8ddbea56b5e2c4",
+        "use_summary": "Performed PCA and UMAP on merged, SCT-normalized reference/query spatial transcriptomic objects within a Seurat cluster-label-transfer workflow, following slide-level preprocessing and integration.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447109/ (section: Methods / Transfer of cluster labels)",
+        "implementation_scope_note": "The other Methods passage's UMAP dimension of 0.5 and FindNeighbors/clustering wording are retained as unresolved source statements, not silently converted into an embedding dimension or clustering resolution. Anchor finding, label transfer, Harmony integration and differential-expression marker thresholds are separate; an executable UMAP release/settings profile is not established.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 54,
+            "paragraph_sha256": "8508422b291e0baa49756cfbb3c8ae4e4a4852cb4fa35705d9bd4994224a96d9",
+            "section": "Methods / Spatial transcriptomics"
+          }
+        ]
       },
       {
         "tool_id": "fiji_imagej",
@@ -63907,12 +64299,20 @@
         "matched_text": "UMAP",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "337e72b1c6008176059897f8e405cee29e8a50b65c6c0531c95704320a157cae",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525175/ (section: Methods / Single-cell DamID analyses / Single-cell DamID UMAP)"
+        "use_summary": "Computed DamID UMAPs from the first ten PCs. In the allele-specific display, maternal and paternal readouts were separate observations, so each cell appeared twice. Independently generated transcriptomic UMAP through Seurat 4.1.0.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525175/ (section: Methods / Single-cell DamID analyses / Single-cell DamID UMAP)",
+        "implementation_scope_note": "The two allele-readout points are not duplicate biological cells to collapse. DamID and CEL-seq2 inputs and preprocessing differ; the ten-PC statement is not assigned to every RNA embedding. The Seurat host release does not identify a standalone UMAP release, and original row/readout identity requires separate preservation.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 73,
+            "paragraph_sha256": "41a183c6a7214a6eb4fd2d7781e7b43a1cda3d087864ff7474b2afb5561ff13b",
+            "section": "Methods / Single-cell transcription analyses / Single-cell CEL-seq2 UMAP"
+          }
+        ]
       },
       {
         "tool_id": "fiji_imagej",
@@ -69366,12 +69766,20 @@
         "matched_text": "UMAP",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "23b563807f072befe664699ede4b1cb3766e0e1114808b1a879fd000aac9b823",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11639091/ (section: Methods / scRNA-seq data from osteoarthritis cartilage)"
+        "use_summary": "Displayed reannotated osteoarthritis cartilage cells and marker expression with Scanpy UMAP representations using a published integrated object. Separately visualized fetal-atlas cells after variable-gene PCA in a Seurat/Louvain workflow.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11639091/ (section: Methods / scRNA-seq data from osteoarthritis cartilage)",
+        "implementation_scope_note": "Reuse of the adult integrated object does not establish rerunning its original integration. The fetal analysis uses the top 2,000 variable genes and is a separate host/input workflow. Deconvolution labels, clustering and marker testing are not UMAP operations; neither passage specifies a UMAP engine release.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 19,
+            "paragraph_sha256": "51e336e2b59fc6e777e878673e73240cb00de402af8dec8dd0fa61b68d162293",
+            "section": "Methods / scRNA-seq of fetal tissues and preprocessing"
+          }
+        ]
       },
       {
         "tool_id": "voom",
@@ -71639,12 +72047,25 @@
         "matched_text": "UMAP",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "2fc75fc58c205ca5c7e10b8a43b8071505a62bedf2fdcf611061c8eee6c72101",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12805840/ (section: Material and methods / Nuclei filtering and cell-type annotation)"
+        "use_summary": "Generated per-batch RNA UMAPs from 20 PCs, then recomputed layouts after DecontX and Harmony integration. Also visualized ATAC LSI profiles excluding the first component and combined modalities through WNNs using 50 RNA PCs and 49 ATAC components.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12805840/ (section: Material and methods / Nuclei filtering and cell-type annotation)",
+        "implementation_scope_note": "The WNN inputs are PCA/LSI representations, not a concatenation of existing 2D coordinates. Decontamination, cell-type marker annotation, Azimuth reference transfer and clustering are separate. The input representations and processing stages differ, and the passages do not identify a UMAP engine release.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 11,
+            "paragraph_sha256": "58ac9792cf8896bfda3de1bf31e236c08c0b85816eaabaf7b072d5c650072460",
+            "section": "Material and methods / Nuclei filtering and cell-type annotation"
+          },
+          {
+            "paragraph_index": 13,
+            "paragraph_sha256": "e33d7ec8ad6ae76ece32e9918100a7ca31a20b6188307b4bc786291e39214726",
+            "section": "Material and methods / Cell-type accessible chromatin regions"
+          }
+        ]
       },
       {
         "tool_id": "wasp",
@@ -74057,12 +74478,13 @@
         "matched_text": "UMAP",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "e0cf652e26c8dd38176e3004e0c6dbdf6092a21033093930d67a7afdc5d3a2f5",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11639096/ (section: Material and methods / SNF clustering)"
+        "use_summary": "Displayed sample distances derived as 0.5 minus the fused similarity-network matrix in a two-component UMAP.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11639096/ (section: Material and methods / SNF clustering)",
+        "implementation_scope_note": "The source's 0.5−similarity expression is retained literally, not changed to 1−similarity. K=20, sigma=0.3 and T=16 belong to affinity construction/fusion, not UMAP. The passage does not state the UMAP engine release or whether those distances were supplied through a precomputed-metric interface, so that interpretation is not inferred."
       },
       {
         "tool_id": "voom",
@@ -79149,12 +79571,13 @@
         "matched_text": "UMAP",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "633f80aa672975f00b85eab536d21c2225f32c79a0130a45d3148b7ad5f57b23",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13277697/ (section: Methods / Sex-chromosome gene-expression analysis)"
+        "use_summary": "Generated Seurat 4.4.0 UMAPs with X- and Y-chromosome genes as the variable feature set to inspect chromosomal-sex expression patterns; used DimPlot and Nebulosa density overlays to display the coordinates and marker expression.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13277697/ (section: Methods / Sex-chromosome gene-expression analysis)",
+        "implementation_scope_note": "The deliberate sex-linked feature set differs from a generic variable-gene cell-taxonomy analysis. Seurat is the host release, not a UMAP engine release. Nebulosa density estimation and differential-expression modelling are separate, and an embedding alone does not validate sample annotations or biological classifications."
       }
     ],
     "status": "extracted",
@@ -84760,12 +85183,13 @@
         "matched_text": "UMAP",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "9e7193eb474ac7e80e9dc1405924648b0235a0ed40749df1113df4fde07b735c",
-        "use_summary": "Produced an exploratory low-dimensional representation of the measured profiles.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696504/ (section: Material and methods / snRNA-seq and data analysis)"
+        "use_summary": "Computed Seurat UMAP dimension reduction from the first 15 PCs after SCTransform normalization and HarmonyIntegration of cortical neural-model samples.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696504/ (section: Material and methods / snRNA-seq and data analysis)",
+        "implementation_scope_note": "The same 15-PC selection was used for neighbour-graph construction, not stated as a 15-dimensional UMAP output. Doublet removal, clustering, marker-based annotation and differential composition are separate. This passage does not specify a UMAP engine release or its remaining embedding parameters."
       },
       {
         "tool_id": "velocyto",
