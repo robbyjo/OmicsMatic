@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "READ_ONLY_REPLAY_ORDER_DISCREPANCY_CHARACTERIZED_STRICT_FAILURES_RETAINED",
+  "status": "READ_ONLY_COMPLETE_JOINT_ROW_ASSOCIATIONS_MATCH_STRICT_REPLAY_FAILURES_RETAINED",
   "assembly": "GRCh38",
   "modes": {
     "annotations": {
@@ -92,9 +92,9 @@
   },
   "source_outputs_inputs_models_reference_and_expected_goldens_changed": false,
   "failed_strict_checks_relabelled_as_passed": false,
-  "source_annotation_to_feature_row_identity_audit_pending": true,
+  "source_annotation_to_feature_row_identity_audit_pending": false,
   "original_exact_producing_jars_retained": true,
-  "required_action": "Preserve both complete baseline/replay bundles, original source/reference/model/input identities and failed strict checks. Audit original annotation/conversion row production and establish full literal annotation-to-feature/score row correspondence before making any order-independent replay-equivalence claim. Do not sort or rewrite originals, discard rows, relax numeric checks, refresh old hashes or restart completed runs merely to obtain matching bytes. GRCh37 full extraction and subsequent installed-reference/native/source qualification remain separate pending work.",
+  "required_action": "Preserve both complete baseline/replay bundles, original source/reference/model/input identities and failed strict byte comparisons. Complete joint annotation/CSV/feature/score/token associations and duplicate counts match in the read-only diagnostic. The pinned original VEP per_gene path iterates an unsorted gene hash, consistent with observed within-allele gene-order swaps; historical VEP stdout was not independently captured, so direct run-specific causality is not proved. Do not sort or rewrite originals, relax numeric checks, refresh old scientific identities or rerun completed jobs to obtain matching intermediate bytes. GRCh37 public whole-reference setup and actual assembly-specific prediction admission remain separate; consult the linked current progress record.",
   "grch37_complete_archive_identity_verified": true,
   "grch37_full_extraction_still_running_at_observation15": true,
   "new_family_or_paper_review_credit": 0,
@@ -130,5 +130,28 @@
     "installed_resource_cfg_and_live_runtime_binding_pending": true,
     "native_GRCh37_profile_and_both_prediction_modes_pending": true,
     "full_prediction_qualified": false
-  }
+  },
+  "latest_complete_joint_row_diagnostic": {
+    "complete_joint_annotation_CSV_input_scaled_raw_score_and_token_row_populations_match": true,
+    "all_rows_features_and_duplicate_multiplicities_counted": true,
+    "receipt": {
+      "bytes": 8359,
+      "sha256": "c4f16f053fa64baaf5b5097119417307b06ec95a47fe0e0ad29b9918551ab300"
+    },
+    "original_VEP_static_source": {
+      "receipt": {
+        "bytes": 5330,
+        "sha256": "33e5355684b0f2aeef8942cc93a48ea9a935e89326c84d7a8bc9f0542d5523d1"
+      },
+      "original_per_gene_flag_enabled": true,
+      "unsorted_per_gene_hash_iteration": true,
+      "observed_swaps_within_original_alleles_among_distinct_genes": true,
+      "consistent_source_mechanism_identified": true,
+      "run_specific_direct_causal_trace_available": false
+    },
+    "strict_intermediate_byte_comparisons_still_FAILED": true,
+    "original_inputs_outputs_or_expectations_changed": false
+  },
+  "exact_upstream_run_specific_ordering_cause_still_unproved": true,
+  "latest_GRCh37_reference_support": "docs/literature/cadd-prediction-development/GRCH37-REFERENCE-SUPPORT-20261128.json"
 }

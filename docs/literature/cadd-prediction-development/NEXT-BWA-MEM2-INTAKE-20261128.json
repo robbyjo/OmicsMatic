@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "status": "NEXT_HIGH_IMPACT_INTEGRATION_ORIGINAL_RUNTIMES_AND_SOURCE_BASELINES_PREPARED_NATIVE_JAVA_ADAPTER_PENDING",
+  "catalog_tool_id": "bwa-mem2",
+  "catalog_papers": [
+    "P033",
+    "P065",
+    "P171"
+  ],
+  "existing_BWA_adapter_not_substituted": true,
+  "complete_original_versions": {
+    "2.2.1": {
+      "official_tag": "v2.2.1",
+      "source_commit": "bf3d376e95f4321b0d37a27d7ff1c77da4d289ff",
+      "official_binary_reported_version": "2.2.1",
+      "version_banner_matches_release_label": true,
+      "source_main_cpp_line35": "#define PACKAGE_VERSION \"2.2.1\"",
+      "official_source_url": "https://github.com/bwa-mem2/bwa-mem2/blob/bf3d376e95f4321b0d37a27d7ff1c77da4d289ff/src/main.cpp#L35"
+    },
+    "2.3": {
+      "official_tag": "v2.3",
+      "source_commit": "7aa5ff6c3330490e5629ab9b7327683d2dce02d6",
+      "official_binary_reported_version": "2.2.1",
+      "version_banner_matches_release_label": false,
+      "source_main_cpp_line35": "#define PACKAGE_VERSION \"2.2.1\"",
+      "official_source_url": "https://github.com/bwa-mem2/bwa-mem2/blob/7aa5ff6c3330490e5629ab9b7327683d2dce02d6/src/main.cpp#L35"
+    }
+  },
+  "official_2_3_version_metadata_warning": "The publisher-SHA256-matched 2.3 Linux archive and original tag retain the literal 2.2.1 version constant. The version command and SAM @PG VN report 2.2.1. Keep selected official release, full original payload identities and reported metadata separate. Do not patch the original program, infer a release from its banner alone or relabel the failed strict banner check as passed.",
+  "exact_archive_mode_check_failed_on_WSL_NTFS_and_retained": true,
+  "unchanged_complete_runtimes_prepared_on_native_Linux_filesystem": true,
+  "all20_original_runtime_files_and12_dispatch_SIMD_binaries_verified": true,
+  "source_baselines": {
+    "complete_original_index_runs": 2,
+    "complete_original_alignment_runs": 8,
+    "profiles": [
+      "single-default",
+      "single-Y",
+      "paired-default",
+      "paired-explicit-I"
+    ],
+    "whole_generated_reference_and_all_generated_reads_retained": true,
+    "generated_fixture_is_not_a_biological_paper_reproduction": true,
+    "originals_or_predeclared_expected_inputs_modified": false,
+    "independent_native_Java_audit_pending": true
+  },
+  "retained_private_receipts": {
+    "source_versions": {
+      "bytes": 26917,
+      "sha256": "b9893e89ce5cdaf2e3fa18b29a28328a1277989c7a0a25cd6ba1440c1ef7a8d1"
+    },
+    "complete_runtime_artifacts": {
+      "bytes": 810,
+      "sha256": "2f6f6733bcbe5ecf70d9dc23df9dff5a0d5418d6af88e5a1605b9c3473a17f94"
+    },
+    "original_source_baselines": {
+      "bytes": 6747,
+      "sha256": "77733fbf326d4beaed189d6a23a1b690c15ede53cda9645e652202e8c25f05bf"
+    },
+    "original_failed_banner_check": {
+      "bytes": 621,
+      "sha256": "99a46b8b99754d438eed3c1ce308f98846e2f025015e76d4385465d0fda06879"
+    },
+    "original_failed_archive_mode_check": {
+      "bytes": 4101,
+      "sha256": "ea4e7d0aa552ed2a2b2c78280fa836945fd96de383cb43b6db6997752e98b8e7"
+    }
+  },
+  "next_required_work": [
+    "Implement exact-version typed Java runtime/index/alignment adapters and native complete FASTQ/reference/SAM/CIGAR audits",
+    "Keep full original reference/reads, duplicate multiplicities, mate/strand/quality/clip semantics and original metadata",
+    "Validate both original versions and explicit -Y/-I behavior against every retained source baseline",
+    "Add actual dependency/integrity/capacity failures with prominent remedies, fresh replay and immutable native checks before catalog admission"
+  ],
+  "scientific_alignment_or_native_adapter_qualified": false,
+  "new_tool_family_or_review_credit": 0,
+  "catalog_implementation_status_remains_missing": true,
+  "whole_goal_complete": false
+}

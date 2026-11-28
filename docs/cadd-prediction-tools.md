@@ -1,6 +1,6 @@
 # CADD1.6 complete prediction interface
 
-**Development qualification is in progress.** The complete original GRCh38 source workflows, both output modes, independent native model/output audits, original-allele result links and complete independent reference postcheck have passed. The new general execution, bundle verification and replay interface still requires its own end-to-end qualification. GRCh37 full-reference intake is pending. These changes provide no additional catalog family, paper review or biological-example credit.
+**Development qualification is in progress.** Both public GRCh38 prediction modes and their Linux/Windows saved-bundle native checks passed for the complete original six-allele test input. Fresh replays finished source execution, full reference checks and native verification; their stricter intermediate-byte comparisons remain **FAILED** because annotation/feature/score rows changed order, although final prediction plaintext is identical. A separate complete-row diagnostic preserved annotation-to-feature/score associations and duplicate multiplicities. The exact upstream ordering cause remains unresolved. Complete GRCh37 reference identities are implemented, 105 CADD tests pass, and the public reference-preparation command has verified every original member and byte. Actual GRCh37 source prediction and portable native verification remain in progress. See the [replay status](literature/cadd-prediction-development/REPLAY-STATUS-20261128.json) and [handover](literature/starsolo-workflow-validation/HANDOVER.md). These changes provide no additional catalog family, paper review or biological-example credit.
 
 `cadd-prediction-tools` adds full annotation and scoring to the separate existing `cadd-tools` lookup/calibration commands. It runs the unchanged original CADD source at commit `d0a49aeabba01b75d1f0d1061a2f20c1404d1337` (wrapper 1.6.1, scoring 1.6). It selects explicit `PREDICT_ALL`, the complete original model and the entire selected original reference. Source/default-cache failures, numerical discrepancies and unsupported inputs remain visible.
 
@@ -52,9 +52,9 @@ The command prints the full manifest path and its byte length/SHA256. The manife
 
 ## Separate complete-reference preparation
 
-Obtain and extract the entire original reference archive under the original applicable terms. Official archive URL, length/checksum and every verified GRCh38 member identity are bound by the packaged source profile and reference identity resource. Extracted data stays external to the owned execution workspace. The source's corresponding reference bind mountpoint must already exist and be empty on the host.
+Obtain and extract the entire original reference archive under the original applicable terms. Official archive URL, length/checksum and every verified member identity are bound by the packaged source profile and assembly-specific reference identity resource. Exact supported assembly names are `GRCh37` and `GRCh38`; aliases such as `hg19` and `hg38` are rejected. Extracted data stays external to the owned execution workspace. The source's corresponding reference bind mountpoint must already exist and be empty on the host; create that empty mountpoint during separate permitted setup.
 
-The GRCh38 reference contains 13610 files and 1331 directories including its root, with 231206587361 regular-file bytes. Preparation checks every file's SHA256, every directory/file member, stable filesystem identities and before/after state. It does not select tracks, chromosomes or cache members. The full command can take substantial disk-read time; keep the existing job running while `reference/progress.json` advances. Do not launch a second copy because terminal output is quiet.
+The GRCh38 reference contains 13610 files and 1331 directories including its root, with 231206587361 regular-file bytes. GRCh37 has its own complete archive identities: 11914 files, 743 directories including its root and 154439658036 regular-file bytes. Preparation checks every file's SHA256, every directory/file member, stable filesystem identities and before/after state. It does not select tracks, chromosomes or cache members. The full command can take substantial disk-read time; keep the existing job running while `reference/progress.json` advances. Do not launch a second copy because terminal output is quiet.
 
 ```json
 {
@@ -67,7 +67,7 @@ The GRCh38 reference contains 13610 files and 1331 directories including its roo
 }
 ```
 
-The manifest is `OUT/reference/manifest.json`; retain its sibling complete snapshot. GRCh37 requires its own qualified full identity resource and reference. An unavailable assembly profile returns SKIP3; GRCh38 is never substituted.
+The manifest is `OUT/reference/manifest.json`; retain its sibling complete snapshot. For GRCh37, use `"assembly": "GRCh37"`, the full `GRCh37_v1.6` root, capacities of at least 154439658036 bytes for the entire reference and 12657 members including its root, and enough per-file capacity for every original file. A successful setup certifies complete reference integrity only. Actual prediction and model/output admission remain separate; the [dated GRCh37 qualification record](literature/cadd-prediction-development/GRCH37-REFERENCE-SUPPORT-20261128.json) distinguishes these stages. An unavailable assembly profile returns SKIP3; another assembly is never substituted.
 
 ## Complete prediction request
 
@@ -133,5 +133,7 @@ The complete original input, source-prepared VCF, annotation, imputation matrix,
 `--verify` requires the saved bundle and original producing executable JAR. It recomputes the complete native input/model/output/link contracts in new scratch, checks the saved source command, process limits/cleanup, setup/reference identities and full bundle seal, and leaves the saved bundle unchanged. It does **not** execute external source software or reread external reference/runtime files.
 
 `--replay` first verifies that complete saved evidence, then executes a new full prediction. The new request must preserve every original scientific and capacity setting. Only the input location, runtime/reference manifest locations and their separately trusted setup identities may change. The complete new input bytes must match the entire saved original, including every ID, allele and genotype. No automatic assembly, model, identifier or reference conversion is performed.
+
+The command does not certify byte-identical intermediate ordering between separate source executions. The two retained GRCh38 replay cases have failed that stronger comparison. Keep those failures visible even when each run passes its own native audit and final output bytes agree. Never sort or rewrite saved annotation/matrix/score rows or change a strict expected result to obtain a pass.
 
 Keep `WARNINGS.md`, the integrity seal, original producer, complete private captures, all failed attempts and required runtimes/references. Successful component or setup checks do not establish whole-tool, whole-paper or 250-paper goal completion.

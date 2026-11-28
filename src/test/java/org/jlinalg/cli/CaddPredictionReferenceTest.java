@@ -12,7 +12,13 @@ class CaddPredictionReferenceTest {
         for(String required:List.of("reference/reference.fa","reference/reference.fa.fai","vep/homo_sapiens/95_GRCh38/info.txt"))assertEquals("file",c.members().get(required).kind());
     }
     @Test void missingExactAssemblyProfileNeverSelectsAnotherReference() {
-        for(String assembly:List.of("GRCh37","hg38","GRCh38 "))assertThrows(NextflowProcess.Unavailable.class,()->CaddPredictionReference.catalog(assembly));
+        for(String assembly:List.of("hg19","hg38","GRCh37 ","GRCh38 ","GRCh36"))assertThrows(NextflowProcess.Unavailable.class,()->CaddPredictionReference.catalog(assembly));
+    }
+    @Test void completeGRCh37ReferenceUsesItsOwnWholeOriginalArchiveAndEveryMember()throws Exception {
+        var c=CaddPredictionReference.catalog("GRCh37");assertEquals(12656,c.members().size());assertEquals(11914,c.members().values().stream().filter(v->v.kind().equals("file")).count());assertEquals(742,c.members().values().stream().filter(v->v.kind().equals("directory")).count());assertEquals(154439658036L,c.bytes());
+        assertEquals(CaddPredictionReference.GRCH37,c.identity());assertNotEquals(CaddPredictionReference.GRCH38,c.identity());
+        assertEquals("file",c.members().get("reference/reference.fa").kind());assertEquals("file",c.members().get("reference/reference.fa.fai").kind());
+        assertNotEquals(c.members().get("reference/reference.fa").pin(),CaddPredictionReference.catalog("GRCh38").members().get("reference/reference.fa").pin());
     }
     CaddPredictionReference.Catalog fixture(){return new CaddPredictionReference.Catalog("FIXTURE",new Pin(1,"1".repeat(64)),Map.of("data",new CaddPredictionReference.Member("file",new Pin(3,sha(new byte[]{1,2,3}))),"empty",new CaddPredictionReference.Member("directory",null)),3);}
     Map<String,Object> snapshot(){var p=new LinkedHashMap<String,Object>();p.put("schema_version",1);p.put("assembly","FIXTURE");p.put("root","/fixture");p.put("reference_identity",Map.of("bytes",1,"sha256","1".repeat(64)));p.put("full_sha256_verified",true);var states=new LinkedHashMap<String,Object>();states.put("",Map.of("kind","directory","bytes",0,"file_key","root-key","mtime_ns",0));states.put("data",Map.of("kind","file","bytes",3,"file_key","file-key","mtime_ns",0));states.put("empty",Map.of("kind","directory","bytes",0,"file_key","directory-key","mtime_ns",0));p.put("states",states);return p;}

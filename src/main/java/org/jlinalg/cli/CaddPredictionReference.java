@@ -15,6 +15,7 @@ final class CaddPredictionReference {
     private CaddPredictionReference() { }
     static final String KIND="CADD16_COMPLETE_REFERENCE_SETUP";
     static final Pin GRCH38=new Pin(630761,"3f4423a36f226fe95041565a49f70a4a44cbb619b1a81a07665b1db1bab5d3aa");
+    static final Pin GRCH37=new Pin(560005,"d8770084e3783cb44e945876ecf5ea6d7e7e91a338971c3c310432c780e36e11");
     record Member(String kind,Pin pin) { }
     record Catalog(String assembly,Pin identity,Map<String,Member> members,long bytes) { }
     record State(String kind,long bytes,String key,long modified) { }
@@ -31,8 +32,8 @@ final class CaddPredictionReference {
 
     static Catalog catalog(String assembly)throws IOException {
         var spec=CaddPredictionProfiles.assembly(assembly);
-        if(!assembly.equals("GRCh38"))throw new NextflowProcess.Unavailable("The complete original CADD1.6 "+assembly+" reference identity profile is unavailable in this build. Use a build with that complete qualified reference profile or skip dependent prediction; another assembly or reduced track set is never substituted.");
-        byte[] encoded=CaddPredictionProfiles.resource("REFERENCE_GRCh38.json.gz",GRCH38),raw;
+        Pin identity=switch(assembly){case "GRCh37"->GRCH37;case "GRCh38"->GRCH38;default->throw new NextflowProcess.Unavailable("The complete original CADD1.6 reference profile is unavailable; supply the exact supported assembly or skip dependent prediction, without assembly substitution.");};
+        byte[] encoded=CaddPredictionProfiles.resource("REFERENCE_"+assembly+".json.gz",identity),raw;
         try(var input=new GZIPInputStream(new ByteArrayInputStream(encoded))){raw=input.readNBytes(8388609);if(raw.length>8388608||input.read()!=-1)throw new IOException("Complete packaged original-reference identities exceed capacity");}
         var p=object(NextflowParameters.parse(utf8(raw),8388608,400000));keys(p,"schema_version","assembly","version","archive","archive_root","original_members","entries","scope");integer(p.get("schema_version"),1,1);
         if(!assembly.equals(p.get("assembly"))||!"1.6".equals(p.get("version"))||!(assembly+"_v1.6").equals(p.get("archive_root"))||!NextflowJson.json(p.get("archive")).equals(NextflowJson.json(spec.get("reference_archive"))))throw new IOException("Original reference assembly/archive identity differs");
@@ -43,9 +44,11 @@ final class CaddPredictionReference {
             else if(kind.equals("file")){keys(row,"kind","bytes","sha256");Pin value=fingerprint(row,1000000000000L);bytes=Math.addExact(bytes,value.bytes());files++;members.put(name,new Member(kind,value));}
             else throw new IOException("Unknown original reference member kind; no member omitted");
         }
-        if(members.size()+1!=integer(p.get("original_members"),1,1000000)||members.size()!=14940||files!=13610||bytes!=231206587361L)throw new IOException("Complete original reference population/byte total differs");
+        int expectedMembers=assembly.equals("GRCh37")?12656:14940,expectedFiles=assembly.equals("GRCh37")?11914:13610;
+        long expectedBytes=assembly.equals("GRCh37")?154439658036L:231206587361L;
+        if(members.size()+1!=integer(p.get("original_members"),1,1000000)||members.size()!=expectedMembers||files!=expectedFiles||bytes!=expectedBytes)throw new IOException("Complete original reference population/byte total differs for "+assembly);
         for(String name:members.keySet())for(Path parent=Path.of(name).getParent();parent!=null;parent=parent.getParent()){var expected=members.get(parent.toString().replace('\\','/'));if(expected==null||!expected.kind().equals("directory"))throw new IOException("Original reference member has an undeclared parent");}
-        return new Catalog(assembly,GRCH38,Collections.unmodifiableMap(members),bytes);
+        return new Catalog(assembly,identity,Collections.unmodifiableMap(members),bytes);
     }
     static Path prepare(Path definition,Path supplied,Runnable cancellation)throws IOException {
         CaddPredictionRuntime.linux();Path out=supplied.toAbsolutePath().normalize();directory(out.getParent());Files.createDirectory(out);

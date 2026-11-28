@@ -53,19 +53,35 @@ replay comparisons remain **FAILED** and preserved: float32 input/scaled arrays
 and raw-score row order differ. Read-only full-population comparison found
 identical coupled input/scaled/score row multisets, identical annotation line
 multisets and byte-identical final prediction plaintext in both modes. Original
-annotation-to-feature/score row identity and the source ordering cause still
-need an audit before any order-independent equivalence claim. See the current
+annotation-to-feature/score associations have now passed a separate complete
+joint-row diagnostic, including literal annotation/CSV bytes, every input/scaled
+feature, raw score, serialized token and duplicate count. Original pinned source
+confirms one imputed row per annotation row and preserved scoring order. The
+exact upstream ordering cause remains unproved because original VEP stdout was
+not captured independently. This diagnostic does not pass or replace either
+failed strict comparison. See the current
 [replay status](../cadd-prediction-development/REPLAY-STATUS-20261128.json).
 
 The complete GRCh37 archive and its full extraction have now passed compressed
 SHA256/official MD5/gzip CRC and complete-member validation: 12,657 members,
 11,914 regular files, 743 directories and 154,439,658,036 regular-file bytes.
 All original members, archive and download parts remain retained. Extraction
-finished normally; do not restart it. Complete installed-resource configuration,
-live runtime binding, native GRCh37 reference support and genuine prediction in
-both modes remain pending. Current CADD scientific classes remain byte-identical
-to the prior development producer; that does not qualify the entire current
-executable's external CADD pipeline. Preserve all original inputs, failed
+finished normally; do not restart it. The complete assembly-specific reference
+identity resource and Java selection are implemented; 105 CADD tests passed.
+Every original input REF span matches the GRCh37 FASTA, so all six original
+test alleles can be used unchanged. The exact allowed empty GRCh37 source bind
+mountpoint was created during separate setup, with all 47 original source files
+unchanged. The public whole-reference preparation has now verified every original
+member and file byte and produced its complete manifest. The same controller has
+advanced to the annotation request, followed sequentially by the score request.
+Source execution, full model/output/allele admission, complete reference checks
+before/after each run and Linux/Windows native verification remain required. See
+[the dated reference-support status](../cadd-prediction-development/GRCH37-REFERENCE-SUPPORT-20261128.json). The new executable changes the
+complete-reference catalog class and adds GRCh37 identities; seven nested class
+files also changed debug metadata, with identical non-debug disassembly. All
+other compiled classes and pre-existing CADD resources remain byte-identical to
+producer31. The new producer32 and all 63 previous producing JARs remain protected.
+Preserve all original inputs, failed
 comparisons and exact producers. Do not subset references, rewrite or reorder
 originals, relax numeric expectations or refresh saved identities to force a match.
 
@@ -73,3 +89,15 @@ All unqualified, failed, unsupported and deliberately skipped work remains
 explicit. Missing/forbidden prerequisites require SKIP3 and a clear remedy;
 source, integrity, numerical and capacity failures require FAIL2 and no complete
 result. No release, tag or literature Pages publication was made.
+
+The next prepared high-impact integration is BWA-MEM2, separately named in
+P033/P065 (2.2.1) and P171 (2.3). Both complete official runtimes are installed
+on native Linux storage with all original payloads and permissions verified.
+Two full generated-reference index runs and eight original alignment profiles
+have been captured with fixed whole inputs; the typed Java adapter and complete
+native FASTQ/reference/SAM/CIGAR validation still need implementation. The official
+2.3 source and publisher-digest-matched binary retain a 2.2.1 version constant,
+including SAM @PG VN. Report the selected release and original metadata separately;
+retain exact full-payload identities. The failed strict banner and initial NTFS
+mode checks remain preserved, and no additional family has been admitted. See
+[the intake and next-work record](../cadd-prediction-development/NEXT-BWA-MEM2-INTAKE-20261128.json).
