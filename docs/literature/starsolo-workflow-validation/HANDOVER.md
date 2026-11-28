@@ -46,16 +46,26 @@ and its fully verified Windows export remain at their existing paths. See
 [the cleanup receipt](PUBLICATION-CLEANUP.json) for paths and recovery locations.
 
 CADD work continues separately. The original GRCh38 annotation and score baselines
-and their Windows native verifications passed. Fresh replays completed original
-source/export execution and native output audits; their final whole-reference
-integrity reads were still running at the last observation. The complete GRCh37
-archive passed its original byte identity and official MD5 checks; full extraction
-was still running. Preserve those existing jobs and outputs. After extraction,
-GRCh37 still needs complete installed-reference qualification, native assembly
-support and both genuine source/output modes. Current CADD scientific classes
-remain byte-identical to the prior development producer; that fact does not
-qualify the entire current executable's external CADD pipeline. Do not restart
-jobs merely because a tool session is quiet, subset references or reduce inputs.
+and their Windows native verifications passed. Both fresh replays subsequently
+finished source/export execution, complete reference before/after checks and
+native saved-bundle verification with exit 0. Their stricter intermediate-byte
+replay comparisons remain **FAILED** and preserved: float32 input/scaled arrays
+and raw-score row order differ. Read-only full-population comparison found
+identical coupled input/scaled/score row multisets, identical annotation line
+multisets and byte-identical final prediction plaintext in both modes. Original
+annotation-to-feature/score row identity and the source ordering cause still
+need an audit before any order-independent equivalence claim. See the current
+[replay status](../cadd-prediction-development/REPLAY-STATUS-20261128.json).
+
+The complete GRCh37 archive passed its original byte identity and official MD5
+checks; full extraction was still running at observation 15. Preserve that
+existing job. After extraction, GRCh37 still needs complete installed-reference
+qualification, native assembly support and both genuine source/output modes.
+Current CADD scientific classes remain byte-identical to the prior development
+producer; that does not qualify the entire current executable's external CADD
+pipeline. Preserve all original inputs, failed comparisons and exact producers.
+Do not restart completed runs, subset references, rewrite or reorder originals,
+relax numeric expectations or refresh saved identities to force a match.
 
 All unqualified, failed, unsupported and deliberately skipped work remains
 explicit. Missing/forbidden prerequisites require SKIP3 and a clear remedy;

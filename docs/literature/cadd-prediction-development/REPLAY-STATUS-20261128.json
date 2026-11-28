@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "status": "READ_ONLY_REPLAY_ORDER_DISCREPANCY_CHARACTERIZED_STRICT_FAILURES_RETAINED",
+  "assembly": "GRCh38",
+  "modes": {
+    "annotations": {
+      "status": "FAIL2_STRICT_INTERMEDIATE_BYTE_REPLAY_QUALIFICATION_PRESERVED",
+      "source_replay_exit": 0,
+      "portable_native_verifier_exit": 0,
+      "complete_reference_before_and_after_checks_finished": true,
+      "original_failure": {
+        "bytes": 471,
+        "sha256": "f69744a970f17d217aacbc0ece336078f1fded81de7bb359ef1af5e989f0eba5"
+      },
+      "rows": 12,
+      "float32_columns": 1028,
+      "complete_input_scaled_and_raw_score_row_tuple_multisets_identical": true,
+      "original_annotation_line_multisets_identical": true,
+      "annotation_plaintext_order_identical": false,
+      "final_prediction_plaintext_byte_identical": true,
+      "final_prediction_plaintext_bytes": 7294,
+      "intermediate_bit_differences": {
+        "source-input-f32.bin": {
+          "different_cells": 64,
+          "numerically_different_cells": 64
+        },
+        "source-scaled-f32.bin": {
+          "different_cells": 64,
+          "numerically_different_cells": 64
+        },
+        "source-raw-f64.bin": {
+          "different_cells": 4,
+          "numerically_different_cells": 4
+        }
+      },
+      "input_model_and_link_artifact_identities": {
+        "captures/input.vcf": true,
+        "captures/source-prepared.vcf": true,
+        "input-ledger/alleles.jsonl": true,
+        "result-links/allele-status.jsonl": true,
+        "result-links/result-links.tsv": true,
+        "captures/export/model-parameters.json": true
+      }
+    },
+    "scores": {
+      "status": "FAIL2_STRICT_INTERMEDIATE_BYTE_REPLAY_QUALIFICATION_PRESERVED",
+      "source_replay_exit": 0,
+      "portable_native_verifier_exit": 0,
+      "complete_reference_before_and_after_checks_finished": true,
+      "original_failure": {
+        "bytes": 471,
+        "sha256": "f69744a970f17d217aacbc0ece336078f1fded81de7bb359ef1af5e989f0eba5"
+      },
+      "rows": 12,
+      "float32_columns": 1028,
+      "complete_input_scaled_and_raw_score_row_tuple_multisets_identical": true,
+      "original_annotation_line_multisets_identical": true,
+      "annotation_plaintext_order_identical": false,
+      "final_prediction_plaintext_byte_identical": true,
+      "final_prediction_plaintext_bytes": 355,
+      "intermediate_bit_differences": {
+        "source-input-f32.bin": {
+          "different_cells": 32,
+          "numerically_different_cells": 32
+        },
+        "source-scaled-f32.bin": {
+          "different_cells": 32,
+          "numerically_different_cells": 32
+        },
+        "source-raw-f64.bin": {
+          "different_cells": 2,
+          "numerically_different_cells": 2
+        }
+      },
+      "input_model_and_link_artifact_identities": {
+        "captures/input.vcf": true,
+        "captures/source-prepared.vcf": true,
+        "input-ledger/alleles.jsonl": true,
+        "result-links/allele-status.jsonl": true,
+        "result-links/result-links.tsv": true,
+        "captures/export/model-parameters.json": true
+      }
+    }
+  },
+  "retained_complete_difference_report": {
+    "bytes": 46652,
+    "sha256": "fc39ff0065097bfafda3fe19abc6b72635849d7efe743accbe28aae749ebbb6b"
+  },
+  "retained_complete_row_population_report": {
+    "bytes": 4802,
+    "sha256": "e08da75ef4cb138d18b955cc7cde3530dcc3a0f57733327aef03a17eff9bfc5f"
+  },
+  "source_outputs_inputs_models_reference_and_expected_goldens_changed": false,
+  "failed_strict_checks_relabelled_as_passed": false,
+  "source_annotation_to_feature_row_identity_audit_pending": true,
+  "original_exact_producing_jars_retained": true,
+  "required_action": "Preserve both complete baseline/replay bundles, original source/reference/model/input identities and failed strict checks. Audit original annotation/conversion row production and establish full literal annotation-to-feature/score row correspondence before making any order-independent replay-equivalence claim. Do not sort or rewrite originals, discard rows, relax numeric checks, refresh old hashes or restart completed runs merely to obtain matching bytes. GRCh37 full extraction and subsequent installed-reference/native/source qualification remain separate pending work.",
+  "grch37_complete_archive_identity_verified": true,
+  "grch37_full_extraction_still_running_at_observation15": true,
+  "new_family_or_paper_review_credit": 0,
+  "whole_paper_reproduced": false,
+  "whole_goal_complete": false
+}
