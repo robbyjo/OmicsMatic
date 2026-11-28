@@ -85,6 +85,15 @@ Preserve all original inputs, failed
 comparisons and exact producers. Do not subset references, rewrite or reorder
 originals, relax numeric expectations or refresh saved identities to force a match.
 
+The subsequent GRCh37 reference-support milestone was pushed as `6d392ebb`.
+Its cleanup removed 7,708 redundant compiler class files (51,732,396 logical
+bytes); D: free space increased by 68,505,600 bytes during the measured interval.
+Every removed byte matches the retained original producing JAR32. All 64 JARs,
+48 actual driver classes, original archives/reference members, failed checks,
+test/source evidence and active CADD jobs remain preserved. Own Git/source state,
+outer tracked/staged edits and all worktrees remained intact. See
+[the separate GRCh37 compiler cleanup receipt](../cadd-prediction-development/COMPILER-CLEANUP-20261128.json).
+
 All unqualified, failed, unsupported and deliberately skipped work remains
 explicit. Missing/forbidden prerequisites require SKIP3 and a clear remedy;
 source, integrity, numerical and capacity failures require FAIL2 and no complete
@@ -94,8 +103,11 @@ The next prepared high-impact integration is BWA-MEM2, separately named in
 P033/P065 (2.2.1) and P171 (2.3). Both complete official runtimes are installed
 on native Linux storage with all original payloads and permissions verified.
 Two full generated-reference index runs and eight original alignment profiles
-have been captured with fixed whole inputs; the typed Java adapter and complete
-native FASTQ/reference/SAM/CIGAR validation still need implementation. The official
+have been captured with fixed whole inputs. Independent Python checks passed
+all eight profiles against known generation origins and every original mate,
+strand, sequence, quality, clip, CIGAR base, edit count and duplicate multiplicity.
+The typed Java adapter and complete portable native validation still need
+implementation. The official
 2.3 source and publisher-digest-matched binary retain a 2.2.1 version constant,
 including SAM @PG VN. Report the selected release and original metadata separately;
 retain exact full-payload identities. The failed strict banner and initial NTFS
