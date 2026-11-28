@@ -32430,9 +32430,9 @@
     "name": "STARsolo",
     "pattern": "(?i:(?<![A-Za-z0-9_])STAR[ .-]?solo(?![A-Za-z0-9_]))",
     "role": "Single-cell or single-nucleus RNA alignment, barcode/UMI processing and quantification",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "All8 current STARsolo observations have source-reviewed roles, including STAR solo/STARSolo/STARSOLO spelling recovery. Barcode/UMI counting, GeneFull, spliced/unspliced/ambiguous matrices, cell filtering and built-in WASP require a genuine separate STARsolo integration; the existing bulk STAR adapter does not supply them. STARsolo remains missing and receives zero integration credit.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/StarSoloToolsCli.java",
+    "coverage_note": "Scoped original STAR2.7.11b Linux x86_64 CB_UMI_Simple integration with native Java complete-input, whitelist/VCF, MEX, filtered-value and SAM/BAM audits;9 qualified source profiles, immutable Linux/Windows native verification and genuine whole-input replay. A final source-path preflight-only change received a fresh whole-input run and both host checks; original profile producer identities remain retained. Qualified profiles cover Gene/GeneFull/Velocyto, None/TopCells source calling, source whitelist conversion, directional UMI deduplication, Uniform/EM fractional counts, both embedded-barcode mates, original WASP BAM tagging and all9 reads across two gzip lanes on a FIFO-capable Linux filesystem. Source TopCells rank/tie and invalid-whitelist quirks, nonfinite descriptive QC and absent/failing WASP tags remain prominent. Historical releases, unresolved author settings, full paper pipelines and unqualified parameter combinations remain outside this scope.",
     "paper_count": 8,
     "papers": [
       "P008",
@@ -32444,13 +32444,14 @@
       "P161",
       "P192"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Distinct single-cell barcode/UMI workflow; the bulk STAR adapter does not implement STARsolo.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/StarSoloToolsCli.java",
+    "implementation_scope": "Scoped original STAR2.7.11b Linux x86_64 CB_UMI_Simple integration with native Java complete-input, whitelist/VCF, MEX, filtered-value and SAM/BAM audits;9 qualified source profiles, immutable Linux/Windows native verification and genuine whole-input replay. A final source-path preflight-only change received a fresh whole-input run and both host checks; original profile producer identities remain retained. Qualified profiles cover Gene/GeneFull/Velocyto, None/TopCells source calling, source whitelist conversion, directional UMI deduplication, Uniform/EM fractional counts, both embedded-barcode mates, original WASP BAM tagging and all9 reads across two gzip lanes on a FIFO-capable Linux filesystem. Source TopCells rank/tie and invalid-whitelist quirks, nonfinite descriptive QC and absent/failing WASP tags remain prominent. Historical releases, unresolved author settings, full paper pipelines and unqualified parameter combinations remain outside this scope.",
+    "validation_note": "29 unit tests;9 actual complete source profiles and9 immutable Windows native checks;1 genuine fresh replay;10 expected public refusals. Original source/runtime failures and the failed exact-one TopCells expectation remain retained. No whole-paper or historical-release credit.",
     "source_role_qualification": "docs/literature/star-source-review/QUALIFICATION.json",
     "source_roles_reviewed": 8,
-    "source_role_validation_note": "48 new reviewed roles;2 STAR-to-STARsolo relabels;3 recovered observations;1 gene-homonym exclusion. Zero new implementation credit."
+    "source_role_validation_note": "48 new reviewed roles;2 STAR-to-STARsolo relabels;3 recovered observations;1 gene-homonym exclusion. Zero new implementation credit.",
+    "workflow_qualification": "docs/literature/starsolo-workflow-validation/QUALIFICATION.json"
   },
   {
     "id": "ucell",
