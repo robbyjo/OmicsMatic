@@ -57,15 +57,17 @@ annotation-to-feature/score row identity and the source ordering cause still
 need an audit before any order-independent equivalence claim. See the current
 [replay status](../cadd-prediction-development/REPLAY-STATUS-20261128.json).
 
-The complete GRCh37 archive passed its original byte identity and official MD5
-checks; full extraction was still running at observation 15. Preserve that
-existing job. After extraction, GRCh37 still needs complete installed-reference
-qualification, native assembly support and both genuine source/output modes.
-Current CADD scientific classes remain byte-identical to the prior development
-producer; that does not qualify the entire current executable's external CADD
-pipeline. Preserve all original inputs, failed comparisons and exact producers.
-Do not restart completed runs, subset references, rewrite or reorder originals,
-relax numeric expectations or refresh saved identities to force a match.
+The complete GRCh37 archive and its full extraction have now passed compressed
+SHA256/official MD5/gzip CRC and complete-member validation: 12,657 members,
+11,914 regular files, 743 directories and 154,439,658,036 regular-file bytes.
+All original members, archive and download parts remain retained. Extraction
+finished normally; do not restart it. Complete installed-resource configuration,
+live runtime binding, native GRCh37 reference support and genuine prediction in
+both modes remain pending. Current CADD scientific classes remain byte-identical
+to the prior development producer; that does not qualify the entire current
+executable's external CADD pipeline. Preserve all original inputs, failed
+comparisons and exact producers. Do not subset references, rewrite or reorder
+originals, relax numeric expectations or refresh saved identities to force a match.
 
 All unqualified, failed, unsupported and deliberately skipped work remains
 explicit. Missing/forbidden prerequisites require SKIP3 and a clear remedy;
