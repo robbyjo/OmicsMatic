@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "status": "PASS_ACTUAL_GRCH38_PUBLIC_CLI_BASELINE_BOTH_OUTPUT_MODES_LINUX_AND_WINDOWS_NATIVE_VERIFICATION_EIGHT_REFUSALS",
+  "created_utc": 1795896001.1080713,
+  "scoring_version": "1.6",
+  "assembly": "GRCh38",
+  "source_commit": "d0a49aeabba01b75d1f0d1061a2f20c1404d1337",
+  "modes": {
+    "annotations": {
+      "actual_producer_jar": {
+        "bytes": 217734335,
+        "sha256": "fb60fe9c0770493b27197a73c3aa6af31ce2418447b3942c5ef5a0420e0a42b8"
+      },
+      "original_example_alleles": 6,
+      "reported_rows": 12,
+      "result_links": 12,
+      "full_original_source_and_export_exit_code": 0,
+      "full_reference_sha_and_namespace_checked_before_and_after": true,
+      "native_model_matrix": {
+        "rows": 12,
+        "feature_values": 12336,
+        "all_fp32_input_and_scaled_cells_checked": true,
+        "maximum_absolute_raw_difference": 2.220446049250313e-16,
+        "numerical_envelope": 5.870828917515713e-13
+      },
+      "complete_hierarchy_phred_reported_fields_bgzf_and_original_allele_links_checked": true,
+      "linux_portable_verification_exit_code": 0,
+      "windows_portable_verification_exit_code": 0,
+      "equal_regenerated_native_artifacts": [
+        "native-audit/COMPLETED.json",
+        "result-links/COMPLETED.json",
+        "result-links/allele-status.jsonl",
+        "result-links/result-links.tsv",
+        "input-ledger/prepared.vcf",
+        "input-ledger/alleles.jsonl",
+        "input-ledger/original-rows.jsonl"
+      ],
+      "saved_bundle_seal": {
+        "bytes": 19691,
+        "sha256": "23804dd3d0b8304489fdd47970e15aaeabdd01e283e8e543ba4bef999cd14c63"
+      },
+      "private_source_qualification_receipt": {
+        "bytes": 501,
+        "sha256": "e6828f2675fb427ec3eadfd692499693bf87c3f55a2180e79dcb1f20b95e5ff4"
+      },
+      "private_windows_qualification_receipt": {
+        "bytes": 299,
+        "sha256": "b0b63b661496248123470ff61c1886a23d1befcd23b9c8c0dfd85b0ae9f60571"
+      }
+    },
+    "scores": {
+      "actual_producer_jar": {
+        "bytes": 217734355,
+        "sha256": "eed44786df5066fb8a41ee850ccdc00b9a61f635f1c118d4d2d43ea8ba97f8eb"
+      },
+      "original_example_alleles": 6,
+      "reported_rows": 6,
+      "result_links": 6,
+      "full_original_source_and_export_exit_code": 0,
+      "full_reference_sha_and_namespace_checked_before_and_after": true,
+      "native_model_matrix": {
+        "rows": 12,
+        "feature_values": 12336,
+        "all_fp32_input_and_scaled_cells_checked": true,
+        "maximum_absolute_raw_difference": 2.220446049250313e-16,
+        "numerical_envelope": 5.870828917515713e-13
+      },
+      "complete_hierarchy_phred_reported_fields_bgzf_and_original_allele_links_checked": true,
+      "linux_portable_verification_exit_code": 0,
+      "windows_portable_verification_exit_code": 0,
+      "equal_regenerated_native_artifacts": [
+        "native-audit/COMPLETED.json",
+        "result-links/COMPLETED.json",
+        "result-links/allele-status.jsonl",
+        "result-links/result-links.tsv",
+        "input-ledger/prepared.vcf",
+        "input-ledger/alleles.jsonl",
+        "input-ledger/original-rows.jsonl"
+      ],
+      "saved_bundle_seal": {
+        "bytes": 19957,
+        "sha256": "b60b557940c0f516659ac0d10dd6f83dccb6e20c9c561f288e5e095979506634"
+      },
+      "private_source_qualification_receipt": {
+        "bytes": 496,
+        "sha256": "1fbf939463374ec5b7afdb7eb0fc4b474ea41e459348e13a8916004c2e83d3da"
+      },
+      "private_windows_qualification_receipt": {
+        "bytes": 294,
+        "sha256": "dd139c623e29e24f69e57752e6ddc9cf671ec2774571aea7eed502138443f7ea"
+      }
+    }
+  },
+  "complete_original_reference": {
+    "members": 14941,
+    "regular_files": 13610,
+    "regular_bytes": 231206587361,
+    "full_original_reference_required": true
+  },
+  "refusal_controls": [
+    {
+      "case": "changed-captured-input",
+      "exit_code": 2,
+      "named_cause": "Saved complete prediction bundle member population/bytes differ",
+      "original_producer": {
+        "bytes": 217734335,
+        "sha256": "fb60fe9c0770493b27197a73c3aa6af31ce2418447b3942c5ef5a0420e0a42b8"
+      },
+      "fresh_external_source_execution": false
+    },
+    {
+      "case": "unlisted-bundle-member",
+      "exit_code": 2,
+      "named_cause": "Saved complete prediction bundle member population/bytes differ",
+      "original_producer": {
+        "bytes": 217734335,
+        "sha256": "fb60fe9c0770493b27197a73c3aa6af31ce2418447b3942c5ef5a0420e0a42b8"
+      },
+      "fresh_external_source_execution": false
+    },
+    {
+      "case": "different-complete-producer",
+      "exit_code": 2,
+      "named_cause": "Original complete producing JAR/classes differ",
+      "original_producer": {
+        "bytes": 217734962,
+        "sha256": "8d33da7da46288beeda7a60ccdca29973a360fe21685538e6425648cd5ea6cd3"
+      },
+      "fresh_external_source_execution": false
+    },
+    {
+      "case": "changed-complete-replay-input",
+      "exit_code": 2,
+      "named_cause": "Replay requires the entire unchanged captured original input",
+      "original_producer": {
+        "bytes": 217734335,
+        "sha256": "fb60fe9c0770493b27197a73c3aa6af31ce2418447b3942c5ef5a0420e0a42b8"
+      },
+      "fresh_external_source_execution": false
+    },
+    {
+      "case": "changed-replay-scientific-mode",
+      "exit_code": 2,
+      "named_cause": "Fresh replay must preserve every original scientific and capacity option",
+      "original_producer": {
+        "bytes": 217734335,
+        "sha256": "fb60fe9c0770493b27197a73c3aa6af31ce2418447b3942c5ef5a0420e0a42b8"
+      },
+      "fresh_external_source_execution": false
+    },
+    {
+      "case": "changed-replay-input-line-capacity",
+      "exit_code": 2,
+      "named_cause": "Fresh replay must preserve every original scientific and capacity option",
+      "original_producer": {
+        "bytes": 217734335,
+        "sha256": "fb60fe9c0770493b27197a73c3aa6af31ce2418447b3942c5ef5a0420e0a42b8"
+      },
+      "fresh_external_source_execution": false
+    },
+    {
+      "case": "changed-trusted-runtime-pin",
+      "exit_code": 2,
+      "named_cause": "CADD runtime setup manifest differs from its explicitly trusted complete SHA256 identity",
+      "original_producer": {
+        "bytes": 217734335,
+        "sha256": "fb60fe9c0770493b27197a73c3aa6af31ce2418447b3942c5ef5a0420e0a42b8"
+      },
+      "fresh_external_source_execution": false
+    },
+    {
+      "case": "missing-exact-runtime-setup",
+      "exit_code": 3,
+      "named_cause": "Missing/forbidden separately prepared complete runtime manifest",
+      "original_producer": {
+        "bytes": 217734335,
+        "sha256": "fb60fe9c0770493b27197a73c3aa6af31ce2418447b3942c5ef5a0420e0a42b8"
+      },
+      "fresh_external_source_execution": false
+    }
+  ],
+  "original_baseline_all_members_and_bytes_preserved": true,
+  "current_development_jar25_entire_external_pipeline_qualified": false,
+  "current_jar25_scope": "81 Java contracts pass; all21579 packaged classes and5 prediction resources were compared to the actual annotations producer. Only two downstream bundle capacity-guard classes differ. Actual producing JAR identities remain separate; this is not evidence that JAR25 ran the entire external pipeline.",
+  "fresh_public_replay": "IN_PROGRESS_SEPARATE_ACTUAL_SOURCE_EXECUTION_NO_ADMISSION_UNTIL_ITS_TERMINAL_SUCCESS",
+  "GRCh37_full_reference_profile_and_prediction": "PENDING_SEPARATE_COMPLETE_REFERENCE_AND_ASSEMBLY_SPECIFIC_QUALIFICATION",
+  "warnings": "Baseline qualification covers the entire unchanged original six-allele test input and complete GRCh38 reference/model, in both original output modes. It is not a production cohort, an arbitrary-input guarantee, all historical CADD releases, whole-paper reproduction or whole-tool completion. Integrity does not authenticate a producer. Original source/models/references, raw traces, bundles, failed attempts and producing JARs stay private and retained.",
+  "new_family_paper_review_or_biological_example_credit": 0,
+  "literature_pages_published": false,
+  "feature_validation_and_cleanup_pending": true,
+  "whole_goal_complete": false
+}
