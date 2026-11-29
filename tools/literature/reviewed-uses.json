@@ -38839,6 +38839,65 @@
           "relation_note": "The following RYSA single-nucleus cohort explicitly uses the same named GeneFull option described for STARsolo in the KOBS cohort; assemblies and releases remain separate."
         }
       ]
+    },
+    {
+      "pmcid": "PMC11525193",
+      "doi": "10.1038/s41588-024-01913-5",
+      "tool_id": "finemap",
+      "evidence_paragraph_sha256": "d446b307e75397dfca56f81357d2da349ad0d6bb9fb508131c824e136d7ac7dc",
+      "use_summary": "Applied FINEMAP 1.4 to genome-wide significant loci using primary Japanese meta-analysis statistics and dosage LD from the first BBJ cohort via LDstore 2.0. Started with at most 10 causal variants and reran with 20 when the reported estimated count reached 10; used marginal PPI. Also fine-mapped 37 corresponding UKB traits with White British dosage LD. Reported 3,309 completed loci of 3,390, excluding 48 MHC-overlapping loci and 16 loci unsupported by conditional analysis.",
+      "implementation_scope_note": "The exact estimate triggering 10-to-20 refitting, further locus accounting and author preparation need Supplementary Note 3/author code; do not infer the trigger from a generic output field. The stated MHC coordinates alone do not establish assembly. Original LDstore/dosage preparation, conditional QC, adaptive refitting and historical author inputs are distinct from a supplied-LD FINEMAP run. This review does not admit a runtime, establish an executed author command or reproduce a complete paper.",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 58,
+          "paragraph_sha256": "d6f23aa2bc247b52d4520d0f33da6711a946427ff8a6acbf1e9714cfb5a8f0ea",
+          "section": "Code availability"
+        },
+        {
+          "paragraph_index": 64,
+          "paragraph_sha256": "d6f23aa2bc247b52d4520d0f33da6711a946427ff8a6acbf1e9714cfb5a8f0ea",
+          "section": "Associated Data / Data Availability Statement"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC11525184",
+      "doi": "10.1038/s41588-024-01896-3",
+      "tool_id": "finemap",
+      "evidence_paragraph_sha256": "637081bbf0db0e7963c99c73e43f4a62588f84d69796296c9cf712a8b72af0bd",
+      "use_summary": "Fine-mapped eQTLs and other QTLs with FINEMAP 1.3.1 and susieR 0.11.43 using summary statistics and in-sample covariate-adjusted LD. The paper reports default FINEMAP parameters and reduces SuSiE effects from 10 to 5. It fits all genes regardless of minimum P, defines consensus PIP as the minimum from both programs and calls putative causal QTLs above 0.9. Downstream CLPP uses these consensus PIPs; functional enrichment also reuses GTEx minimum-PIP results.",
+      "implementation_scope_note": "The SuSiE effects change is not evidence for an additional FINEMAP command override. FINEMAP fitting, SuSiE fitting, minimum-PIP consensus, colocalization/CLPP, external GTEx reuse and author low/missing-pQTL zero-filling remain separate. Do not silently use later FINEMAP/susieR editions, fill ordinary FINEMAP omissions with zero or treat an original FINEMAP PIP as the published consensus. This review does not admit a runtime, establish an executed author command or reproduce a complete paper.",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 58,
+          "paragraph_sha256": "3fafabfe11afd6c576f1039c11ecd1b1e3c32abfb04100dc3d374617b1bf68c5",
+          "section": "Methods / Defining shared and specific QTLs"
+        },
+        {
+          "paragraph_index": 61,
+          "paragraph_sha256": "c0eab19d09a0c8586978e76ea1c23717f6b4d549469197df6ca29900cced7ed0",
+          "section": "Methods / Functional enrichment"
+        },
+        {
+          "paragraph_index": 71,
+          "paragraph_sha256": "0b0cc3122806c5d4f9a36985a6f22667adb18baa3db9827cf03f6a7476bedc98",
+          "section": "Code availability"
+        },
+        {
+          "paragraph_index": 79,
+          "paragraph_sha256": "0b0cc3122806c5d4f9a36985a6f22667adb18baa3db9827cf03f6a7476bedc98",
+          "section": "Associated Data / Data Availability Statement"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC12696503",
+      "doi": "10.1016/j.ajhg.2025.08.013",
+      "tool_id": "finemap",
+      "evidence_paragraph_sha256": "f43fc009567acd99e8d92803c59fe9663b8eca43ca8a59b3dcf6f78356698d5c",
+      "use_summary": "Fine-mapped common-variant GWAS loci with FINEMAP 1.4 using shotgun stochastic search and at most 10 causal SNPs per locus. LDstore 2.0 computed LD using the same individuals used for each trait GWAS.",
+      "implementation_scope_note": "The paragraph does not establish an author random seed, full CLI command, genome/allele preparation or a covariate-residualization procedure for LD. Same-participant LD is an author preparation requirement; a supplied LD matrix alone cannot certify that correspondence. Historical input/model parity and full paper reproduction remain unqualified. This review does not admit a runtime, establish an executed author command or reproduce a complete paper.",
+      "supporting_evidence": []
     }
   ]
 }

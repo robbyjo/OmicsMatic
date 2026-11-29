@@ -1,3 +1,51 @@
+# Current checkpoint: three FINEMAP source reviews (2026-11-28)
+
+The catalog contains 250 frozen paper identities, 453 named labels, 492 provider
+definitions and 2,743 tool-use observations. **2,037 uses are reviewed and 706
+remain pending.** Implementation remains at **189 scoped families: 37 native,
+152 upstream; 243 labels remain missing.** The full 250-paper goal is active.
+
+Three FINEMAP reviews cover all nine named primary-source body contexts across
+P136, P157 and P220. Reported editions are 1.4, 1.3.1 and 1.4 respectively.
+Paper-specific LD cohorts, causal-count settings, consensus-PIP and downstream
+enrichment uses are recorded separately. This adds three reviewed uses and
+**zero tool-family credit**. FINEMAP remains missing for implementation;
+no archive has been downloaded and no FINEMAP program installed or executed.
+The additional license decision is pending; preserve that question and continue
+independent work. Do not treat elapsed time or a queued question as approval.
+
+Read [the source-review guide](../finemap-source-review.md),
+[reviewed roles](finemap-reviewed-source-audit/ROLES.json) and
+[current registry](finemap-source-review-admission/REGISTRY.json).
+The current portable catalog checker is `tools/literature/finemap_review_catalog.py`;
+it validates all 951 checksum entries and the exact predecessor chain.
+Five catalog/refusal tests pass on each host; all 250 XML identities and nine
+named contexts also pass the source audit on Windows and Linux. The frozen
+source-audit profile records its pre-admission readiness; the separate catalog
+admission supplies the three reviewed-use credits. No runtime or whole-paper
+completion follows from either source review.
+
+**Warnings and action:** FINEMAP's additional indemnification and copying/transfer
+terms require the pending user decision before archive download or runtime use.
+If setup is unavailable or forbidden, report SKIP3 and skip the dependent analysis;
+invalid data, integrity, process, numerical or capacity failures require FAIL2
+and no complete result. Preserve exact versions, original input/result bytes,
+producer identities, omissions and every failed attempt. Ordinary omitted PIPs
+must not silently become zero. Cell Ranger remains excluded; MaxQuant runtime
+remains skipped/pending. No release, tag or development literature Pages is made.
+
+The previous SAIGE-GENE feature and cleanup are published through GitHub main
+`bc54ec5210ecd573e51ff410b94bc711007c74c6`. Its 75 producing JARs, 56 actual
+scientific driver classes, complete models, source runtimes and all failed or
+unreportable scientific evidence remain protected. The gene cleanup recovered
+406,462,464 measured bytes. Read the [gene/BWA/STARsolo handover](starsolo-workflow-validation/HANDOVER.md)
+for scoped validation and unresolved scientific limits. New cleanup applies only
+to verified redundant source-review preview copies after publication.
+
+Earlier checkpoints below are historical.
+
+---
+
 # Current checkpoint: typed RNA-splicing execution adapter (2026-11-27)
 
 181 scoped families (36 native, 145 upstream), 1,864 reviewed uses and 870 pending
