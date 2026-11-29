@@ -140,4 +140,4 @@ outer checkout, all registered worktrees and the separately checked-out local
 main ref. Push the current selected commit directly to remote main. The actual
 producing paths in this authoritative checkout must remain in place.
 
-Cleanup and publication closure are pending at this feature snapshot.
+Feature commit `f9628a3248eaa2e0f09d2d33f2e3f0db801f4f03` is on GitHub main; all 61 selected files were read back exactly. Pages succeeded and both development reports return HTTP 404. Cleanup removed 79508 verified temporary files (2784422647 logical bytes); observed D: free-space change was 2951217152 bytes. All 202 actual producers were rehashed unchanged and saved native verification passed after cleanup. See CLEANUP.json and PUBLICATION.json. The full 250-paper goal remains active. The separately checked-out local main worktree and all unrelated checkouts remain untouched.
