@@ -1,3 +1,44 @@
+# Current checkpoint: native HiC-Pro restriction classifier (2026-11-28)
+
+A native Java library now implements original HiC-Pro 3.1.0 restriction-fragment
+interaction classification. It has 19 new tests within 32 passing contact tests.
+Every original CT tag, canonical read record, class-table row and class/orientation
+statistic matched for the entire 345,136-pair BAM and 4,521-row BED under two source
+settings on Windows and Linux. Both hosts also matched both complete 32-pair
+generated edge profiles, including four coordinate-equal trans-chromosome pairs.
+All 21,674 pre-existing packaged classes retain identical bytes; nine new class
+files implement the component.
+
+**This adds zero family and zero source-review credit.** Catalog totals remain
+250 papers, 2,037 reviewed uses, 706 pending uses, 189 scoped families (37 native,
+152 upstream) and 243 missing labels. The current catalog checker remains
+`tools/literature/finemap_review_catalog.py` with all 951 checksum entries.
+The full 250-paper objective and the standalone typed HiC-Pro workflow remain open.
+
+Read [the API guide](../hicpro-restriction-classifier.md),
+[qualification](hicpro-restriction-classifier-validation/QUALIFICATION.json),
+[source profile](hicpro-restriction-classifier-validation/SOURCE-PROFILE.json) and
+[handover](hicpro-restriction-classifier-validation/HANDOVER.md).
+The original coordinate-only interval equality is preserved even across chromosomes;
+inspect the explicit diagnostic before interpreting categories. Ambiguous/missing
+fragments and malformed BED warning lines stay visible; no silent repair occurs.
+Callers must translate invalid/capacity exceptions to prominent FAIL2/no partial
+result, and unavailable/forbidden dependencies to SKIP3 with the dependent analysis
+skipped. This is a library component, without a new CLI or full FASTQ pipeline.
+
+Protect all 76 producing JARs and 57 actual driver class files listed in
+`build/tool-audit-925/final-qualification-1/PROTECTED-PRODUCERS.json`, complete
+original/generated inputs and outputs, runtime homes, source caches and every
+failed attempt. FINEMAP's additional license decision remains pending; do not
+download or run it until answered. Cell Ranger stays excluded and MaxQuant runtime
+stays skipped/pending. No release/tag or development literature Pages is included.
+Feature publication and verified compiler cleanup follow this qualification;
+the final PUBLICATION-CLEANUP.json records exact paths, recovery and space.
+
+Earlier checkpoints below are historical.
+
+---
+
 # Current checkpoint: three FINEMAP source reviews (2026-11-28)
 
 Published to GitHub main as `1052e0dad7d0a771301fb928c8dc414fba9c8d39` through

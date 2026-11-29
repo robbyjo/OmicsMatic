@@ -1,0 +1,360 @@
+{
+  "schema_version": 1,
+  "status": "PASS_NATIVE_HICPRO310_RESTRICTION_CLASSIFIER_LIBRARY_COMPONENT",
+  "producer": {
+    "bytes": 218612474,
+    "sha256": "2c84e80003cbe77b8b284029a5e24482f5ec4abaf8bcb5c5fbafaf9d446bd935"
+  },
+  "tests": {
+    "tests": 32,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "new_classifier_tests": 19,
+  "existing_contact_audit_tests": 13,
+  "original_source_commit": "de77ff9cc9dd927989e661f74454aeac24a61791",
+  "whole_original_control": {
+    "input_bam": {
+      "SRR4292758_0_bwt2pairs.bam": {
+        "original": "/opt/omicsmatic-nfcore-hic210-20261128-1/engine-3/workspace/execution/work/f9/782343c25e0a4be7f8b976741e6693/SRR4292758_0_bwt2pairs.bam",
+        "identity": {
+          "bytes": 36531303,
+          "sha256": "838e08747509067f56d548b831e6b5c3f1bed54d81c6b154099dadb2d4a48daa"
+        }
+      },
+      "restriction_fragments.bed": {
+        "original": "/opt/omicsmatic-nfcore-hic210-20261128-1/engine-3/workspace/execution/work/0a/bef7e4dd6c6da9e9b806d4659def84/restriction_fragments.bed",
+        "identity": {
+          "bytes": 390905,
+          "sha256": "f2704cdb6a96a962216158dd577ba35a2f4c51649241821a77e6d038597f627f"
+        }
+      }
+    },
+    "pairs_per_profile": 345136,
+    "restriction_bed_lines": 4521,
+    "settings_profiles": [
+      "original unset optional filters",
+      "min insert 100, max insert 600, min fragment 100, max fragment 100000; unset min cis distance"
+    ],
+    "complete_source_CT_tags_canonical_read_content_source_table_rows_class_orientation_statistics_verified": true
+  },
+  "generated_edge_control": {
+    "pairs_per_profile": 32,
+    "profiles": 2,
+    "source_equal_coordinate_cross_chromosome_pairs_per_profile": 4,
+    "not_original_SRA_or_author_data": true,
+    "basename_is_comparison_harness_convention_only": true
+  },
+  "comparisons": {
+    "native-source-comparison-Windows": {
+      "receipt_identity": {
+        "bytes": 2205,
+        "sha256": "5bc3f4e5253dda9df2f668b8f96819e96a54598ff221d279616f1871debf1e0a"
+      },
+      "profiles": [
+        {
+          "name": "default",
+          "comparison": {
+            "ambiguous_fragment_pairs": 0,
+            "bed_lines": 4521,
+            "counts": {
+              "DE": 254379,
+              "DUMP": 2308,
+              "FILT": 0,
+              "RE": 18901,
+              "SC": 8005,
+              "SI": 0,
+              "VI": 61543
+            },
+            "mapped_missing_fragment_pairs": 0,
+            "native_library_component_only": true,
+            "new_family_credit": 0,
+            "orientations": {
+              "FF": 15525,
+              "FR": 16180,
+              "RF": 14684,
+              "RR": 15154
+            },
+            "pairs": 345136,
+            "source_coordinate_equal_cross_chromosome_pairs": 0,
+            "source_rows": 345136,
+            "status": "PASS_COMPLETE_ORIGINAL_HICPRO_CLASSIFIER_BAM_BED_CLASSES_AND_ALL_SOURCE_ROWS",
+            "whole_goal_complete": false
+          }
+        },
+        {
+          "name": "original-control-filters",
+          "comparison": {
+            "ambiguous_fragment_pairs": 0,
+            "bed_lines": 4521,
+            "counts": {
+              "DE": 246791,
+              "DUMP": 2308,
+              "FILT": 51400,
+              "RE": 12903,
+              "SC": 2297,
+              "SI": 0,
+              "VI": 29437
+            },
+            "mapped_missing_fragment_pairs": 0,
+            "native_library_component_only": true,
+            "new_family_credit": 0,
+            "orientations": {
+              "FF": 7409,
+              "FR": 8133,
+              "RF": 6750,
+              "RR": 7145
+            },
+            "pairs": 345136,
+            "source_coordinate_equal_cross_chromosome_pairs": 0,
+            "source_rows": 345136,
+            "status": "PASS_COMPLETE_ORIGINAL_HICPRO_CLASSIFIER_BAM_BED_CLASSES_AND_ALL_SOURCE_ROWS",
+            "whole_goal_complete": false
+          }
+        }
+      ]
+    },
+    "native-source-comparison-Linux": {
+      "receipt_identity": {
+        "bytes": 2203,
+        "sha256": "fe5ac9a6b52673e80801c3759597a4d6c8732e616e4679c95a1a72d001d9c019"
+      },
+      "profiles": [
+        {
+          "name": "default",
+          "comparison": {
+            "ambiguous_fragment_pairs": 0,
+            "bed_lines": 4521,
+            "counts": {
+              "DE": 254379,
+              "DUMP": 2308,
+              "FILT": 0,
+              "RE": 18901,
+              "SC": 8005,
+              "SI": 0,
+              "VI": 61543
+            },
+            "mapped_missing_fragment_pairs": 0,
+            "native_library_component_only": true,
+            "new_family_credit": 0,
+            "orientations": {
+              "FF": 15525,
+              "FR": 16180,
+              "RF": 14684,
+              "RR": 15154
+            },
+            "pairs": 345136,
+            "source_coordinate_equal_cross_chromosome_pairs": 0,
+            "source_rows": 345136,
+            "status": "PASS_COMPLETE_ORIGINAL_HICPRO_CLASSIFIER_BAM_BED_CLASSES_AND_ALL_SOURCE_ROWS",
+            "whole_goal_complete": false
+          }
+        },
+        {
+          "name": "original-control-filters",
+          "comparison": {
+            "ambiguous_fragment_pairs": 0,
+            "bed_lines": 4521,
+            "counts": {
+              "DE": 246791,
+              "DUMP": 2308,
+              "FILT": 51400,
+              "RE": 12903,
+              "SC": 2297,
+              "SI": 0,
+              "VI": 29437
+            },
+            "mapped_missing_fragment_pairs": 0,
+            "native_library_component_only": true,
+            "new_family_credit": 0,
+            "orientations": {
+              "FF": 7409,
+              "FR": 8133,
+              "RF": 6750,
+              "RR": 7145
+            },
+            "pairs": 345136,
+            "source_coordinate_equal_cross_chromosome_pairs": 0,
+            "source_rows": 345136,
+            "status": "PASS_COMPLETE_ORIGINAL_HICPRO_CLASSIFIER_BAM_BED_CLASSES_AND_ALL_SOURCE_ROWS",
+            "whole_goal_complete": false
+          }
+        }
+      ]
+    },
+    "native-edge-comparison-Windows": {
+      "receipt_identity": {
+        "bytes": 2102,
+        "sha256": "d2bd3b93575f2c89a59bdae66d877dbcc57434d67e04f5988c8ee693b7a0d779"
+      },
+      "profiles": [
+        {
+          "name": "default",
+          "comparison": {
+            "ambiguous_fragment_pairs": 1,
+            "bed_lines": 7,
+            "counts": {
+              "DE": 3,
+              "DUMP": 8,
+              "FILT": 0,
+              "RE": 4,
+              "SC": 3,
+              "SI": 2,
+              "VI": 12
+            },
+            "mapped_missing_fragment_pairs": 2,
+            "native_library_component_only": true,
+            "new_family_credit": 0,
+            "orientations": {
+              "FF": 2,
+              "FR": 4,
+              "RF": 4,
+              "RR": 2
+            },
+            "pairs": 32,
+            "source_coordinate_equal_cross_chromosome_pairs": 4,
+            "source_rows": 31,
+            "status": "PASS_COMPLETE_ORIGINAL_HICPRO_CLASSIFIER_BAM_BED_CLASSES_AND_ALL_SOURCE_ROWS",
+            "whole_goal_complete": false
+          }
+        },
+        {
+          "name": "original-control-filters",
+          "comparison": {
+            "ambiguous_fragment_pairs": 1,
+            "bed_lines": 7,
+            "counts": {
+              "DE": 0,
+              "DUMP": 8,
+              "FILT": 8,
+              "RE": 3,
+              "SC": 1,
+              "SI": 2,
+              "VI": 10
+            },
+            "mapped_missing_fragment_pairs": 2,
+            "native_library_component_only": true,
+            "new_family_credit": 0,
+            "orientations": {
+              "FF": 2,
+              "FR": 4,
+              "RF": 4
+            },
+            "pairs": 32,
+            "source_coordinate_equal_cross_chromosome_pairs": 4,
+            "source_rows": 31,
+            "status": "PASS_COMPLETE_ORIGINAL_HICPRO_CLASSIFIER_BAM_BED_CLASSES_AND_ALL_SOURCE_ROWS",
+            "whole_goal_complete": false
+          }
+        }
+      ]
+    },
+    "native-edge-comparison-Linux": {
+      "receipt_identity": {
+        "bytes": 2100,
+        "sha256": "4dc9c5098faea0fb0354f6b294982052bc9fd2c50116033b39a615eb019afa5b"
+      },
+      "profiles": [
+        {
+          "name": "default",
+          "comparison": {
+            "ambiguous_fragment_pairs": 1,
+            "bed_lines": 7,
+            "counts": {
+              "DE": 3,
+              "DUMP": 8,
+              "FILT": 0,
+              "RE": 4,
+              "SC": 3,
+              "SI": 2,
+              "VI": 12
+            },
+            "mapped_missing_fragment_pairs": 2,
+            "native_library_component_only": true,
+            "new_family_credit": 0,
+            "orientations": {
+              "FF": 2,
+              "FR": 4,
+              "RF": 4,
+              "RR": 2
+            },
+            "pairs": 32,
+            "source_coordinate_equal_cross_chromosome_pairs": 4,
+            "source_rows": 31,
+            "status": "PASS_COMPLETE_ORIGINAL_HICPRO_CLASSIFIER_BAM_BED_CLASSES_AND_ALL_SOURCE_ROWS",
+            "whole_goal_complete": false
+          }
+        },
+        {
+          "name": "original-control-filters",
+          "comparison": {
+            "ambiguous_fragment_pairs": 1,
+            "bed_lines": 7,
+            "counts": {
+              "DE": 0,
+              "DUMP": 8,
+              "FILT": 8,
+              "RE": 3,
+              "SC": 1,
+              "SI": 2,
+              "VI": 10
+            },
+            "mapped_missing_fragment_pairs": 2,
+            "native_library_component_only": true,
+            "new_family_credit": 0,
+            "orientations": {
+              "FF": 2,
+              "FR": 4,
+              "RF": 4
+            },
+            "pairs": 32,
+            "source_coordinate_equal_cross_chromosome_pairs": 4,
+            "source_rows": 31,
+            "status": "PASS_COMPLETE_ORIGINAL_HICPRO_CLASSIFIER_BAM_BED_CLASSES_AND_ALL_SOURCE_ROWS",
+            "whole_goal_complete": false
+          }
+        }
+      ]
+    }
+  },
+  "packaged_class_lineage": {
+    "before_class_count": 21674,
+    "after_class_count": 21683,
+    "added_classes": [
+      "org/jlinalg/omics/contact/HicProRestrictionClassifier$Fragment.class",
+      "org/jlinalg/omics/contact/HicProRestrictionClassifier$Index$Chromosome.class",
+      "org/jlinalg/omics/contact/HicProRestrictionClassifier$Index.class",
+      "org/jlinalg/omics/contact/HicProRestrictionClassifier$Kind.class",
+      "org/jlinalg/omics/contact/HicProRestrictionClassifier$Lookup.class",
+      "org/jlinalg/omics/contact/HicProRestrictionClassifier$Outcome.class",
+      "org/jlinalg/omics/contact/HicProRestrictionClassifier$Read.class",
+      "org/jlinalg/omics/contact/HicProRestrictionClassifier$Settings.class",
+      "org/jlinalg/omics/contact/HicProRestrictionClassifier.class"
+    ],
+    "removed_classes": [],
+    "changed_existing_classes": []
+  },
+  "native_dependency": "Bundled HTSJDK; no external HiC-Pro/Python/R runtime needed to call the library",
+  "scope": "Post-mapping restriction-fragment interaction classification only. Alignment, mapped-mate selection, duplicate removal, genotype summaries, original pair-table/SAM writer, normalized maps and a complete typed FASTQ execution adapter are outside this component.",
+  "limits": "Source coordinate-only fragment equality is retained even across chromosomes and flagged. Ambiguous/missing fragments and malformed BED lines remain explicit. Noncanonical unmapped records retaining coordinates require a separate contract and are refused without alteration. Full-source controls cover two declared parameter profiles; no all-parameter or biological calibration claim.",
+  "retained_failures": [
+    "original-runtime-admission-1: probe harness used an absent assumed SHA filename; no container executed; corrected NEW attempt resolves and verifies the original image declaration",
+    "original-classifier-edge-baselines-1: generated-fixture script had a Python syntax error before creating data; failed code/logs retained, NEW generator/attempt 2 fixes syntax only"
+  ],
+  "full_hicpro_pipeline_admitted": false,
+  "new_source_review_credit": 0,
+  "new_family_credit": 0,
+  "catalog_totals_unchanged": {
+    "papers": 250,
+    "reviewed_uses": 2037,
+    "pending_uses": 706,
+    "scoped_families": 189,
+    "native": 37,
+    "upstream": 152,
+    "missing_labels": 243
+  },
+  "release_or_tag_created": false,
+  "literature_pages_published": false,
+  "whole_goal_complete": false
+}

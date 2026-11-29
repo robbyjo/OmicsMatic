@@ -1,0 +1,35 @@
+/* Copyright (C) 2026 JLinAlg contributors; SPDX-License-Identifier: GPL-3.0-only */
+package org.jlinalg.omics.contact;
+import java.io.*;
+import java.util.*;
+import htsjdk.samtools.*;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.jlinalg.omics.contact.HicProRestrictionClassifier.*;
+
+class HicProRestrictionClassifierTest {
+    private static final Settings DEFAULT=new Settings(null,null,null,null,null);
+    private static Read r(int ref,int start,boolean reverse){return new Read("read",ref==0?"chr1":"chr2",ref,start,10,reverse,false);}
+    private static Index index(){return new Index(List.of(new Fragment("chr1",0,100,"f0"),new Fragment("chr1",100,200,"f1"),new Fragment("chr1",300,400,"f2"),new Fragment("chr2",0,100,"g0"),new Fragment("chr2",300,400,"g2")));}
+    private static Outcome outcome(Read a,Read b){return classify(a,b,index(),DEFAULT);}
+    private static Read unmapped(){return new Read("read",null,-1,-1,0,false,true);}
+    @Test void classifiesDanglingEndAndSourceInsertSize(){var o=outcome(r(0,10,false),r(0,70,true));assertEquals(Kind.DE,o.kind());assertEquals(69L,o.insertSize());assertEquals(69L,o.cisDistance());assertNull(o.orientation());}
+    @Test void classifiesSelfCircleUsingFragmentBoundaryDistances(){var o=outcome(r(0,10,true),r(0,70,false));assertEquals(Kind.SC,o.kind());assertEquals(49L,o.insertSize());}
+    @Test void adjacentRestrictionFragmentsAreReligationRegardlessOfOrientation(){for(boolean a:new boolean[]{false,true})for(boolean b:new boolean[]{false,true})assertEquals(Kind.RE,outcome(r(0,10,a),r(0,110,b)).kind());}
+    @Test void validContactsUseReferenceOrderFivePrimeOrientationAndInsertSize(){var o=outcome(r(0,310,true),r(0,10,false));assertEquals(Kind.VI,o.kind());assertEquals(109L,o.insertSize());assertEquals("FR",o.orientation());assertEquals(309L,o.cisDistance());}
+    @Test void sameFragmentSameStrandIsDump(){var o=outcome(r(0,10,false),r(0,70,false));assertEquals(Kind.DUMP,o.kind());assertNull(o.insertSize());}
+    @Test void sourceBxCoordinateEqualityAcrossChromosomesIsPreservedWithDiagnostic(){var o=outcome(r(0,10,false),r(1,70,true));assertEquals(Kind.DE,o.kind());assertEquals(69L,o.insertSize());assertNull(o.cisDistance());assertTrue(o.sourceEqualFragmentCoordinatesAcrossChromosomes());}
+    @Test void exactFivePrimeTiesOrderSecondMateFirst(){var a=r(0,20,false);var b=r(0,11,true);assertEquals(a.fivePrime(),b.fivePrime());assertEquals(Kind.SC,outcome(a,b).kind());assertEquals(Kind.DE,outcome(b,a).kind());assertEquals(0L,outcome(b,a).insertSize());}
+    @Test void midpointLookupUsesHalfOpenBedIntervals(){var i=index();assertEquals("f1",i.lookup(new Read("read","chr1",0,95,10,false,false)).fragment().name());assertEquals(0,i.lookup(new Read("read","chr1",0,195,10,false,false)).overlaps());}
+    @Test void overlappingAndDuplicateBedIntervalsReturnNoChosenFragment(){var f=new Fragment("chr1",0,100,"a");var i=new Index(List.of(f,f,new Fragment("chr1",10,50,"b")));var hit=i.lookup(r(0,10,false));assertEquals(3,hit.overlaps());assertNull(hit.fragment());assertEquals(Kind.DUMP,classify(r(0,10,false),r(0,20,true),i,DEFAULT).kind());}
+    @Test void nestedIntervalsAreNotLostByStartBinarySearch(){var i=new Index(List.of(new Fragment("chr1",0,1000,"outer"),new Fragment("chr1",10,20,"inner"),new Fragment("chr1",30,40,"other")));assertEquals("outer",i.lookup(r(0,90,false)).fragment().name());assertEquals(2,i.lookup(r(0,10,false)).overlaps());}
+    @Test void fragmentSizeFiltersRetainInclusiveBoundsAndOverrideSingleEnd(){assertEquals(Kind.SI,outcome(r(0,10,false),unmapped()).kind());assertEquals(Kind.FILT,classify(r(0,10,false),unmapped(),index(),new Settings(null,null,101L,null,null)).kind());assertEquals(Kind.DE,classify(r(0,10,false),r(0,70,true),index(),new Settings(null,null,100L,100L,null)).kind());}
+    @Test void insertBoundsAreInclusiveAndApplyToInvalidProductsToo(){var a=r(0,10,false);var b=r(0,70,true);assertEquals(Kind.DE,classify(a,b,index(),new Settings(69L,69L,null,null,null)).kind());assertEquals(Kind.FILT,classify(a,b,index(),new Settings(70L,null,null,null,null)).kind());assertEquals(Kind.FILT,classify(a,b,index(),new Settings(null,68L,null,null,null)).kind());}
+    @Test void minimumCisDistanceOnlyFiltersRemainingValidInteractions(){assertEquals(Kind.DE,classify(r(0,10,false),r(0,70,true),index(),new Settings(null,null,null,null,1000L)).kind());assertEquals(Kind.FILT,classify(r(0,10,false),r(0,310,true),index(),new Settings(null,null,null,null,310L)).kind());assertEquals(Kind.VI,classify(r(0,10,false),r(0,310,true),index(),new Settings(null,null,null,null,309L)).kind());}
+    @Test void noFragmentOnEitherMateTakesSourceDumpBranchBeforeSingleEnd(){assertEquals(Kind.DUMP,outcome(unmapped(),unmapped()).kind());assertEquals(Kind.DUMP,outcome(new Read("read","1",0,10,10,false,false),unmapped()).kind());}
+    @Test void sourceMalformedBedLinesAndPythonWhitespaceAreExplicit()throws Exception{var i=Index.readBed(new StringReader("track name=x\nchr1\t+0\t1_00\t\u00a0name α\u0085\n\n"),3,100,1000);assertEquals(List.of(1L,3L),i.malformedBedLines());assertEquals(3,i.physicalLines());assertEquals("name α",i.lookup(r(0,10,false)).fragment().name());assertThrows(UnsupportedOperationException.class,()->i.malformedBedLines().clear());}
+    @Test void invalidCoordinatesAndAllCapacitiesFailWithoutPartialIndex(){for(String s:List.of("chr1\tx\t100\ta","chr1\t100\t0\ta","chr1\t-1\t100\ta","chr1\t0\t2147483648\ta"))assertThrows(IOException.class,()->Index.readBed(new StringReader(s),10,100,1000));assertThrows(IOException.class,()->Index.readBed(new StringReader("bad\nbad\n"),1,100,1000));assertThrows(IOException.class,()->Index.readBed(new StringReader("abcd"),10,3,1000));assertThrows(IOException.class,()->Index.readBed(new StringReader("bad\r\n"),10,100,4));}
+    @Test void completeInputIndexDoesNotRetainMutableCallerList(){var f=new ArrayList<Fragment>();f.add(new Fragment("chr1",0,100,"literal"));var i=new Index(f);f.clear();assertEquals("literal",i.lookup(r(0,10,false)).fragment().name());}
+    @Test void sourceSpanIncludesReferenceConsumingIndelsAndSkips(){var h=new SAMFileHeader();h.addSequence(new SAMSequenceRecord("chr1",1000));for(var item:Map.of("5M2D5M",12,"5M2I5M",10,"2S8M",8,"5M100N5M",110).entrySet()){var s=new SAMRecord(h);s.setReadName("read");s.setReferenceName("chr1");s.setAlignmentStart(11);s.setCigarString(item.getKey());s.setReadNegativeStrandFlag(true);var r=Read.fromSam(s);assertEquals(item.getValue(),r.referenceLength());assertEquals(10L+item.getValue()-1,r.fivePrime());}}
+    @Test void mismatchedMateIdentityAndUnmappedCoordinatesAreNotRepaired(){assertThrows(IllegalArgumentException.class,()->classify(r(0,10,false),new Read("other","chr1",0,70,10,true,false),index(),DEFAULT));assertThrows(IllegalArgumentException.class,()->new Read("read",null,0,10,0,false,true));assertThrows(IllegalArgumentException.class,()->new Read("read","chr1",0,Integer.MAX_VALUE,10,false,false));}
+}
