@@ -28,9 +28,16 @@ predecessor bytes; older protected source identities were not refreshed. Two
 new draft bookkeeping tags were corrected. Scientific code, producing JARs,
 original input/model/group/result bytes and source expectations were unchanged.
 
-Publication and compiler cleanup for this new feature are tracked separately;
-complete both before reporting feature completion. Protect all 75 original JARs
-and 56 actual driver classes in `build/tool-audit-923/final-qualification-1/PROTECTED-PRODUCERS.json`.
+The feature was pushed to GitHub main as `143545236e0145e44b83ec241526c89197f234ab`
+through robbyjo; all 33 feature files matched immutable hosted readback. Website
+workflow 46216198664 passed with both development literature reports excluded.
+Required cleanup subsequently removed 15 verified redundant compiler/cache
+directories: 38,787 class files and 321,962,758 logical bytes. Measured D: free
+space increased by 406,462,464 bytes. Every removed member has an exact retained
+producing-JAR or recovery-ZIP replacement. Original packaged global help and
+native saved-bundle verification still pass. Read [the cleanup/recovery receipt](../saige-gene-workflow-validation/PUBLICATION-CLEANUP.json).
+Protect all 75 original JARs and 56 actual driver classes in
+`build/tool-audit-923/final-qualification-1/PROTECTED-PRODUCERS.json`.
 Original runtimes, whole null models, source archives, successful/unreportable
 results, original signed-weight/coordinate-ID failures and all other failed
 attempts remain required evidence.
@@ -211,3 +218,8 @@ Keep MaxQuant pending/runtime skipped and Cell Ranger excluded as instructed.
 Preserve original source, scientific failures, exact producing JARs/drivers and
 all unrelated worktrees. The full goal remains active. No release, tag or
 literature Pages publication is authorized by these milestones.
+
+Next GWAS intake candidate: FINEMAP has three extracted but unreviewed uses
+(P136, P157, P220). Near-name version tokens 1.4/1.3.1 require full primary-method
+verification before author attribution. Review the roles and license/runtime
+requirements before implementation; this intake has zero family/review credit.
