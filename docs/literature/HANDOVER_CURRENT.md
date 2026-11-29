@@ -1,5 +1,7 @@
 # Current checkpoint: native HiC-Pro restriction classifier (2026-11-28)
 
+Published to GitHub main as `5591853aa9f86114f4c6e53fff59e7d2f8673ff6` through robbyjo; all seven feature files matched immutable readback. Required cleanup removed four exact compiler/cache/resource-copy directories (128,473,590 logical bytes; measured D: free-space gain 149,340,160 bytes). All 76 producing JARs, 57 actual driver classes, original/generated scientific evidence, failed attempts and required runtimes remain retained. The original packaged native classifier still passes after cleanup. See [the cleanup/recovery receipt](hicpro-restriction-classifier-validation/PUBLICATION-CLEANUP.json). No new GitHub workflow was triggered; site/workflow paths were unchanged.
+
 A native Java library now implements original HiC-Pro 3.1.0 restriction-fragment
 interaction classification. It has 19 new tests within 32 passing contact tests.
 Every original CT tag, canonical read record, class-table row and class/orientation
@@ -32,8 +34,8 @@ original/generated inputs and outputs, runtime homes, source caches and every
 failed attempt. FINEMAP's additional license decision remains pending; do not
 download or run it until answered. Cell Ranger stays excluded and MaxQuant runtime
 stays skipped/pending. No release/tag or development literature Pages is included.
-Feature publication and verified compiler cleanup follow this qualification;
-the final PUBLICATION-CLEANUP.json records exact paths, recovery and space.
+Feature publication and verified compiler cleanup are complete;
+PUBLICATION-CLEANUP.json records exact paths, recovery and space.
 
 Earlier checkpoints below are historical.
 
