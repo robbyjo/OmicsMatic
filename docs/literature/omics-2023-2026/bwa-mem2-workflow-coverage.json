@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "tool_id": "bwa-mem2",
+  "qualification": "docs/literature/bwa-mem2-workflow-validation/QUALIFICATION.json",
+  "roles": [
+    {
+      "paper_id": "P033",
+      "pmcid": "PMC10733147",
+      "doi": "10.1038/s41586-023-06842-7",
+      "original_reviewed_use": {
+        "tool_id": "bwa-mem2",
+        "tool": "BWA-MEM2",
+        "analysis_role": "Short-read DNA alignment with the distinct accelerated BWA-MEM2 implementation",
+        "evidence_section": "Methods / Alignment to reference genome",
+        "evidence_paragraph_index": 42,
+        "matched_text": "bwa-mem2",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "2.2.1",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "e189f7277a92977c3d566132b6bf86a688dbeacf5eaa00615b4dea5545bbaf76",
+        "use_summary": "Mapped matched Illumina short-read libraries to hg38 and T2T-chm13 with BWA-MEM2 2.2.1 and -Y, using sex-specific reference genomes while comparing long-read mappings separately.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10733147/ (section: Methods / Alignment to reference genome)",
+        "implementation_scope_note": "BWA-MEM2 is a distinct implementation and is not supplied by the BWA 0.7.19 adapter. Its -Y behavior, reference construction and real upstream integration remain pending."
+      },
+      "current_workflow_qualification": "docs/literature/bwa-mem2-workflow-validation/QUALIFICATION.json",
+      "author_reference_construction_and_whole_recipe_reproduced": false
+    },
+    {
+      "paper_id": "P065",
+      "pmcid": "PMC10830415",
+      "doi": "10.1038/s41586-023-06936-2",
+      "original_reviewed_use": {
+        "tool_id": "bwa-mem2",
+        "tool": "BWA-MEM2",
+        "analysis_role": "Short-read DNA alignment with the distinct accelerated BWA-MEM2 implementation",
+        "evidence_section": "Methods / OmniATAC-seq",
+        "evidence_paragraph_index": 70,
+        "matched_text": "bwa-mem2",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "2.2.1",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "3a035f26078e3a958e2dcb78ae008ae23f243e96006b2f1b2aecbdab7ea0b736",
+        "use_summary": "Mapped trimmed reads to custom hg38 augmented with integrated sequences as extra chromosomes using BWA-MEM2 2.2.1, before SAMtools cleanup and deepTools RPGC tracks.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10830415/ (section: Methods / OmniATAC-seq)",
+        "implementation_scope_note": "Do not substitute the BWA 0.7.19 adapter. BWA-MEM2 integration, custom-reference preparation, Trim Galore and RPGC track generation remain separate work."
+      },
+      "current_workflow_qualification": "docs/literature/bwa-mem2-workflow-validation/QUALIFICATION.json",
+      "author_reference_construction_and_whole_recipe_reproduced": false
+    },
+    {
+      "paper_id": "P171",
+      "pmcid": "PMC13447107",
+      "doi": "10.1038/s41588-026-02678-9",
+      "original_reviewed_use": {
+        "tool_id": "bwa-mem2",
+        "tool": "BWA-MEM2",
+        "analysis_role": "Short-read DNA alignment with the distinct accelerated BWA-MEM2 implementation",
+        "evidence_section": "Methods / Variant calling and filtering",
+        "evidence_paragraph_index": 51,
+        "matched_text": "BWA-MEM2",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "2.3",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "6b07cc5129c855b90918b0c564bee2649e51db472e78ecad59b1f368a26c6c77",
+        "use_summary": "Mapped cleaned whole-genome reads from new and published accessions to the Kronos genome using BWA-MEM2 2.3 defaults before LUSH-DNASeq SNP/short-indel genotyping and biallelic quality filtering.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447107/ (section: Methods / Variant calling and filtering)",
+        "implementation_scope_note": "Distinct BWA-MEM2 runtime and LUSH workflow are pending. The current BWA adapter does not implement this algorithm/version or the reported site-specific QC filters."
+      },
+      "current_workflow_qualification": "docs/literature/bwa-mem2-workflow-validation/QUALIFICATION.json",
+      "author_reference_construction_and_whole_recipe_reproduced": false
+    }
+  ],
+  "original_paper_and_review_bytes_retained": true,
+  "old_pending_scope_notes_are_historical_current_availability_in_registry": true,
+  "new_family_credit": 1,
+  "new_native_family_credit": 0,
+  "new_source_review_credit": 0,
+  "whole_paper_reproduced": false,
+  "whole_goal_complete": false
+}

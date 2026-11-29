@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "PASS105_CADD_TESTS_AND_PUBLIC_COMPLETE_GRCH37_REFERENCE_SETUP_PREDICTION_QUALIFICATION_IN_PROGRESS",
+  "status": "PASS_GRCH37_ANNOTATIONS_COMPLETE_SOURCE_REFERENCE_MODEL_LINUX_WINDOWS_SCORES_IN_PROGRESS",
   "observed_utc": 1795906827.0720387,
   "sources": {
     "src/main/java/org/jlinalg/cli/CaddPredictionReference.java": {
@@ -45,15 +45,31 @@
   "public_whole_reference_preparation_status": "PASS_PUBLIC_COMPLETE_GRCH37_REFERENCE_SETUP_ALL_MEMBERS_AND_BYTES",
   "both_original_prediction_modes_status": {
     "annotations": {
-      "observed_phase": "ACTIVE_PUBLIC_REQUEST_PREREQUISITE_AND_NATIVE_INPUT_CHECKS",
-      "whole_prediction_qualified": false
+      "linux_source_reference_model_native_complete": true,
+      "Windows_immutable_native_complete": true,
+      "full_prediction_mode_qualified": true,
+      "original_bundle_seal": {
+        "bytes": 20008,
+        "sha256": "0e8f2d4293c1d6906521502da6287468edb27d11aaeff5f638ecab8420fade24"
+      },
+      "linux_receipt": {
+        "bytes": 719,
+        "sha256": "18e6bdae33ac2a86f8c6f8564a07dc04e277371c6ed2acda3fbb70f4438a0a52"
+      },
+      "Windows_receipt": {
+        "bytes": 502,
+        "sha256": "b4860265b03fd4da05624c6b10a51b69aa818b13d8974c7daa390667d0649175"
+      },
+      "phase_at_observation": "COMPLETE"
     },
     "scores": {
-      "observed_phase": "QUEUED_SEQUENTIALLY_AFTER_EXISTING_PRIOR_PHASE_SUCCEEDS",
-      "whole_prediction_qualified": false
+      "linux_source_reference_model_native_complete": false,
+      "Windows_immutable_native_complete": false,
+      "full_prediction_mode_qualified": false,
+      "phase_at_observation": "READING_ENTIRE_ORIGINAL_REFERENCE_BEFORE_SOURCE_EXECUTION"
     }
   },
-  "windows_portable_native_prediction_verification": "PENDING_ACTUAL_GRCH37_SOURCE_RESULTS",
+  "windows_portable_native_prediction_verification": "ANNOTATIONS_PASSED_SCORES_WAITING_FOR_SAME_ORIGINAL_LINUX_RESULT",
   "prior_GRCh38_strict_intermediate_byte_replay_comparisons": "FAILED_PRESERVED",
   "joint_annotation_imputed_feature_scaled_score_and_token_row_diagnostic": {
     "receipt": {
@@ -111,7 +127,7 @@
   "new_family_or_paper_review_credit": 0,
   "whole_paper_reproduced": false,
   "whole_goal_complete": false,
-  "required_action": "Public complete GRCh37 reference setup has passed. Keep the same active annotation request and sequential score request; finish genuine source execution, full model/output/allele audits, complete reference checks before and after each run, and immutable Linux/Windows native verification before admitting the full GRCh37 prediction scope. Preserve both complete GRCh38 strict replay failures and every original input/model/reference/producer. Missing/forbidden exact prerequisites: SKIP3 and skip dependent analysis. Source/input/integrity/numerical/capacity failure: FAIL2 and no complete result. Never reduce inputs/reference/model, substitute an assembly, repair identifiers, reorder originals or change expected strict comparisons to obtain a pass.",
+  "required_action": "Retain original producing JAR32, all full original references/models/inputs and failed GRCh38 replays. GRCh37 annotation mode passed genuine source execution, complete reference checks before/after, full model/output/allele audits and Linux/Windows immutable native verification. Keep the SAME active GRCh37 scores controller and dependent Windows verifier running; finish those same checks before admitting score mode. Do not restart a quiet full-reference hash, subset any input/reference/model, repair identifiers, reorder original rows or change expected intermediate comparisons. Missing/forbidden exact prerequisites: SKIP3 and skip dependent analysis. Invalid input/source/integrity/numerical/capacity failure: FAIL2 and no complete result.",
   "latest_complete_joint_row_diagnostic": {
     "complete_joint_annotation_CSV_input_scaled_raw_score_and_token_row_populations_match": true,
     "all_rows_features_and_duplicate_multiplicities_counted": true,
@@ -174,5 +190,6 @@
     "regular_file_bytes": 154439658036,
     "every_original_member_and_file_byte_checked_by_public_Java_command": true,
     "scientific_prediction_executed_by_setup": false
-  }
+  },
+  "latest_prediction_qualification": "docs/literature/cadd-prediction-development/GRCH37-PREDICTION-STATUS-20261128.json"
 }

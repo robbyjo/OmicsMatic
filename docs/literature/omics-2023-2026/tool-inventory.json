@@ -32534,19 +32534,20 @@
     "name": "BWA-MEM2",
     "pattern": "(?<![A-Za-z0-9_])BWA[- _]?MEM[- ]?2(?![A-Za-z0-9_])",
     "role": "Short-read DNA alignment with the distinct accelerated BWA-MEM2 implementation",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Separate upstream implementation; the BWA 0.7.19 adapter does not supply or establish equivalence with BWA-MEM2. Typed integration and real upstream validation remain pending.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/BwaMem2ToolsCli.java",
+    "coverage_note": "Scoped original BWA-MEM2 2.2.1/2.3 Linux x86_64 complete-reference indexing and single/paired FASTQ alignment, with native Java full FASTA/ANN/AMB/PAC/both-strand0123, original read/mate/quality/clip/order and SAM/CIGAR/NM/MD audits. Four full original index profiles and16 alignment profiles passed independent original-source comparisons and Linux/Windows immutable native verification; four whole-input replays passed strict component/SAM-data-byte comparisons. Original2.3 retains a2.2.1 banner and SAM version; all original payload identities select the release. The generated fixtures are not author biological data. Original unknown-reference seed11 filler, any-terminal-/digit name projection, secondary missing SEQ/QUAL and AS/XS/SA/MAPQ confidence scope remain explicit. P0332.2.1-Y sex-specific hg38/T2T references, P0652.2.1 augmented hg38 ATAC/ChIP and P1712.3 Kronos/LUSH roles are preserved. Author reference construction, historical settings, trimming/filtering/downstream pipelines, unqualified parameter combinations and whole papers remain outside scope. Native components receive zero extra family credit.",
     "paper_count": 3,
     "papers": [
       "P033",
       "P065",
       "P171"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Separate upstream implementation; the BWA 0.7.19 adapter does not supply or establish equivalence with BWA-MEM2. Typed integration and real upstream validation remain pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/BwaMem2ToolsCli.java",
+    "implementation_scope": "Scoped original BWA-MEM2 2.2.1/2.3 Linux x86_64 complete-reference indexing and single/paired FASTQ alignment, with native Java full FASTA/ANN/AMB/PAC/both-strand0123, original read/mate/quality/clip/order and SAM/CIGAR/NM/MD audits. Four full original index profiles and16 alignment profiles passed independent original-source comparisons and Linux/Windows immutable native verification; four whole-input replays passed strict component/SAM-data-byte comparisons. Original2.3 retains a2.2.1 banner and SAM version; all original payload identities select the release. The generated fixtures are not author biological data. Original unknown-reference seed11 filler, any-terminal-/digit name projection, secondary missing SEQ/QUAL and AS/XS/SA/MAPQ confidence scope remain explicit. P0332.2.1-Y sex-specific hg38/T2T references, P0652.2.1 augmented hg38 ATAC/ChIP and P1712.3 Kronos/LUSH roles are preserved. Author reference construction, historical settings, trimming/filtering/downstream pipelines, unqualified parameter combinations and whole papers remain outside scope. Native components receive zero extra family credit.",
+    "validation_note": "21 unit tests;4 original whole index and16 original alignment profiles,20 Linux/Windows native checks,4 genuine whole-input replays and14 public controls. Final global dispatcher has3 source profiles on unchanged BWA class/resource bytes, both native hosts and separate wrong-producer/Windows-source controls. Whole-paper, biological optimality and unqualified options remain open.",
+    "workflow_qualification": "docs/literature/bwa-mem2-workflow-validation/QUALIFICATION.json"
   },
   {
     "id": "depict",

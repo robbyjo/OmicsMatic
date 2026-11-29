@@ -1,4 +1,19 @@
-# STARsolo milestone and remaining toolbox work
+# BWA-MEM2, STARsolo and remaining toolbox work
+
+BWA-MEM2 now has a scoped original 2.2.1/2.3 index/alignment adapter through
+`bwa-mem2-tools`, with native Java complete-reference, FASTQ and SAM/CIGAR/NM/MD
+audits. All four index profiles and sixteen alignment profiles passed independent
+original-source comparisons and immutable Linux/Windows native verification.
+Four genuine whole-input replays and fourteen public skip/refusal controls passed.
+The final global dispatcher has three fresh source profiles, both native hosts,
+an actual Windows-source SKIP3 and a wrong-original-producer FAIL2. Its BWA classes
+and resources are byte-identical to the retained profile producer. There are
+21 passing unit tests; final catalog controls and publication are recorded
+separately. Read [qualification](../bwa-mem2-workflow-validation/QUALIFICATION.json)
+and [the guide](../../bwa-mem2-tools.md). Keep the original 2.3 distribution's
+literal 2.2.1 banner and SAM metadata; exact full-payload identities select the
+release. The original banner/mode and every failed development attempt remain
+retained. The generated validation fixtures do not reproduce biological papers.
 
 The scoped STARsolo feature is published on GitHub main in commit
 `7dc0182b32e1307750556bf828396789537ef2a6`. All 33 feature files were read back
@@ -6,16 +21,25 @@ from that immutable commit and matched their local byte identities.
 
 The current catalog contains 250 frozen papers, 453 named labels, 492 provider
 definitions, 2,743 observations, 2,034 reviewed uses and 709 pending use reviews.
-There are 187 scoped families: 37 native and 150 upstream; 245 labels remain
+There are 188 scoped families: 37 native and 151 upstream; 244 labels remain
 missing. The full 250-paper implementation goal remains active and incomplete.
 Continue prioritizing consequential analysis capabilities and source-specific
 gaps; do not inflate credit for helper classes, aliases or repeated examples.
 
 Use [the workflow guide](../../starsolo-tools.md), [qualification](QUALIFICATION.json)
 and the current [catalog summary](../omics-2023-2026/summary.json).
-The current catalog checker is `tools/literature/starsolo_catalog.py`; its complete
-check covers all 943 checksum entries and retains the exact prior catalog chain.
-All original paper/review bytes stayed unchanged in this feature.
+The current portable catalog checker is `tools/literature/bwa_mem2_current_catalog.py`; its complete
+check covers all 946 checksum entries and retains the exact prior catalog chain.
+Only two literal global dispatcher/help insertions use an exact retained inverse;
+there is no scientific source hash waiver. All original paper/review bytes stayed
+unchanged in this feature. Earlier pending BWA-MEM2 implementation notes in those
+frozen rows are historical; use the current registry and source-role coverage.
+The original Windows catalog transformer and its admission remain byte-for-byte
+retained. Its first Linux catalog test failed because an empty gzip inverse had
+different platform header encoding. The portable entrypoint validates every exact
+decoded before byte, coordinate, hash and literal insertion while accepting only
+compressed representation differences. It never refreshes scientific identities.
+See [the portability record](../bwa-mem2-workflow-validation/CATALOG-PORTABILITY.json).
 
 Nine original-source profiles have Windows/Linux native checks, a genuine
 whole-input replay and ten expected failure/skip controls. Their exact original
@@ -72,10 +96,13 @@ Every original input REF span matches the GRCh37 FASTA, so all six original
 test alleles can be used unchanged. The exact allowed empty GRCh37 source bind
 mountpoint was created during separate setup, with all 47 original source files
 unchanged. The public whole-reference preparation has now verified every original
-member and file byte and produced its complete manifest. The same controller has
-advanced to the annotation request, followed sequentially by the score request.
-Source execution, full model/output/allele admission, complete reference checks
-before/after each run and Linux/Windows native verification remain required. See
+member and file byte and produced its complete manifest. GRCh37 annotation mode
+has now passed actual original source execution, complete reference checks before
+and after, full model/output/allele audits and immutable Linux/Windows native
+verification. The SAME original controller is running score mode; finish those
+checks and its already waiting Windows verifier before admitting score mode.
+Do not restart quiet full-reference reads. See
+[current prediction status](../cadd-prediction-development/GRCH37-PREDICTION-STATUS-20261128.json) and
 [the dated reference-support status](../cadd-prediction-development/GRCH37-REFERENCE-SUPPORT-20261128.json). The new executable changes the
 complete-reference catalog class and adds GRCh37 identities; seven nested class
 files also changed debug metadata, with identical non-debug disassembly. All
@@ -99,17 +126,18 @@ explicit. Missing/forbidden prerequisites require SKIP3 and a clear remedy;
 source, integrity, numerical and capacity failures require FAIL2 and no complete
 result. No release, tag or literature Pages publication was made.
 
-The next prepared high-impact integration is BWA-MEM2, separately named in
-P033/P065 (2.2.1) and P171 (2.3). Both complete official runtimes are installed
-on native Linux storage with all original payloads and permissions verified.
-Two full generated-reference index runs and eight original alignment profiles
-have been captured with fixed whole inputs. Independent Python checks passed
-all eight profiles against known generation origins and every original mate,
-strand, sequence, quality, clip, CIGAR base, edit count and duplicate multiplicity.
-The typed Java adapter and complete portable native validation still need
-implementation. The official
-2.3 source and publisher-digest-matched binary retain a 2.2.1 version constant,
-including SAM @PG VN. Report the selected release and original metadata separately;
-retain exact full-payload identities. The failed strict banner and initial NTFS
-mode checks remain preserved, and no additional family has been admitted. See
-[the intake and next-work record](../cadd-prediction-development/NEXT-BWA-MEM2-INTAKE-20261128.json).
+The BWA-MEM2 intake is retained as a historical development record. Current
+qualified scope is linked above. Both complete original runtimes remain installed
+on native Linux storage; do not modify them or delete unselected SIMD payloads.
+Author-specific sex/custom-reference construction, trimming, SAMtools/deepTools,
+LUSH genotyping and other full-paper steps remain outside this adapter's scope.
+
+Continue the full objective: 709 observed uses still need source-role review and
+244 named labels remain missing. Prioritize consequential GWAS and omics analysis
+gaps, including the unfinished exact upstream REGENIE/SAIGE workflows, rather than
+adding extra credit for aliases or helper classes. Keep MaxQuant pending/runtime
+skipped and Cell Ranger excluded as the user instructed. Keep all original source,
+failed scientific evidence, 70 protected producing JARs and 50 actual scientific
+driver class files; feature cleanup must follow validation and publication and
+must preserve active CADD work and unrelated worktrees. No full-goal completion,
+release, tag or literature Pages publication is authorized by these milestones.

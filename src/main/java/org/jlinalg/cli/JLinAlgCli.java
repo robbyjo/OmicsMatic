@@ -273,6 +273,8 @@ public final class JLinAlgCli {
             return StarToolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("starsolo-tools"))
             return StarSoloToolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("bwa-mem2-tools"))
+            return BwaMem2ToolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("genomic-signal"))
             return GenomicSignalCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("track-peaks"))
@@ -578,6 +580,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar gatk-tools --help
               java -jar omicsmatic-<version>.jar star-tools --help
               java -jar omicsmatic-<version>.jar starsolo-tools --help
+              java -jar omicsmatic-<version>.jar bwa-mem2-tools --help
               java -jar omicsmatic-<version>.jar genomic-signal --help
               java -jar omicsmatic-<version>.jar track-peaks --help
               java -jar omicsmatic-<version>.jar regenie-tools --help
