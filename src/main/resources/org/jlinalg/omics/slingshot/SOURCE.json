@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "status": "ORIGINAL_SOURCE_PROFILE_WITH_SCOPED_JAVA_GEOMETRY",
+  "packages": {
+    "slingshot": {
+      "version": "2.10.0",
+      "license": "Artistic-2.0",
+      "source": "https://bioconductor.org/packages/3.18/bioc/src/contrib/slingshot_2.10.0.tar.gz",
+      "authors": "Kelly Street and Slingshot contributors"
+    },
+    "TrajectoryUtils": {
+      "version": "1.10.1",
+      "license": "GPL-3",
+      "source": "https://bioconductor.org/packages/3.18/bioc/src/contrib/TrajectoryUtils_1.10.1.tar.gz",
+      "authors": "Aaron Lun and TrajectoryUtils contributors"
+    },
+    "princurve": {
+      "version": "2.1.6",
+      "license": "GPL-2",
+      "source": "https://cran.r-project.org/src/contrib/princurve_2.1.6.tar.gz",
+      "authors": "Trevor Hastie, Andreas Weingessel, Kurt Hornik, Jeroen Ooms and princurve contributors"
+    },
+    "DelayedMatrixStats": {
+      "version": "1.24.0",
+      "license": "MIT",
+      "source": "https://bioconductor.org/packages/3.18/bioc/src/contrib/DelayedMatrixStats_1.24.0.tar.gz"
+    },
+    "sparseMatrixStats": {
+      "version": "1.14.0",
+      "license": "MIT",
+      "source": "https://bioconductor.org/packages/3.18/bioc/src/contrib/sparseMatrixStats_1.14.0.tar.gz"
+    }
+  },
+  "archives": {
+    "DelayedMatrixStats_1.24.0.tar.gz": {
+      "bytes": 271120,
+      "sha256": "617d4814936adc4ad97d0824f0d3581bc94b347e44c1a9d4044c5143bacb25a3"
+    },
+    "princurve_2.1.6.tar.gz": {
+      "bytes": 52656,
+      "sha256": "0216332390eb27013b6ba62232782156dfc99ca640087fcaff53d2be9218f373"
+    },
+    "slingshot_2.10.0.tar.gz": {
+      "bytes": 1721941,
+      "sha256": "2d30c816b11d7f32ed87afcdf3a30cb9e130a1abac28d8c792d556c2ae047260"
+    },
+    "sparseMatrixStats_1.14.0.tar.gz": {
+      "bytes": 703089,
+      "sha256": "39b1f8dd13df7222e5de6bd1fa0ea1bb931577d10551757c445776a120ef5264"
+    },
+    "TrajectoryUtils_1.10.1.tar.gz": {
+      "bytes": 343975,
+      "sha256": "a7d184ed827ae8f32de6e830ff0dfe65f6f04f1749c2338ba6314d66412e1b9d"
+    }
+  },
+  "original_namespace_definitions_checked": {
+    "slingshot": 103,
+    "TrajectoryUtils": 37,
+    "princurve": 17
+  },
+  "upstream_source_modifications": false,
+  "independent_java_scope": "Complete finite means/covariances and explicit simple/diagonal/full centroid distances, source-positive floor, initial overlapping lineage weights, typed structural-pseudotime assignments, and convergence objective/stopping-rule verification. Graph, principal-curve/spline fitting, raw RDS and plotting remain original upstream operations.",
+  "full_covariance_java_minimum_reciprocal_1norm_condition": 1e-10,
+  "native_geometry_absolute_tolerance": 2e-09,
+  "native_geometry_relative_tolerance": 2e-09,
+  "original_default_smoother_fallback_policy": "Retain original primary object; independently replay every default spline call with its exact prior internal weights. Withhold completion if the original default spline fails; never add or hide a fallback.",
+  "author_versions": "Only P073 explicitly reports Slingshot2.10.0; other catalog uses have unreported editions. This compatible source control is not their established environment.",
+  "original_runtime1_failure_preserved": true,
+  "whole_goal_complete": false,
+  "original_weight_mask_rules": "Original getCurves weight updates explicitly map masked NaN to1 and NA to0, clip weights and reassign. These unchanged algorithm rules are disclosed; no nonfinite input repair or arbitrary nonfinite final-result admission is performed.",
+  "graphics_readiness": "Original graphics/font caches must be warmed in a NEW UNBOUND private runtime before its first binding. Failed cold graphics binding3 is retained; scientific runtime2 was restored exactly with every added cache byte/target archived. New runtime3 was warmed before successful binding4.",
+  "runtime_installation_authorization": "Persistent user authorization permits original downloads/install where the operating environment allows. Missing/forbidden/unqualified prerequisites skip dependent analysis with SKIP3/exit3; no automatic installation in analysis commands.",
+  "finite_global_rank_required": true,
+  "source_global_rank_expression": "sum(W / rowSums(W))",
+  "zero_total_lineage_mass_policy": "FAIL2, keep the whole input/lineages and raw probabilities; do not remove observations or invent labels. A retained original140 control with3 unclustered rows returned finite pseudotimes although all280 ranks were NaN. That earlier result is unreportable and earns no qualification credit.",
+  "ordinary_per_lineage_structural_pseudotime_NA_preserved": true
+}

@@ -39099,6 +39099,92 @@
           "section": "Results / MASLD remodels immune cell composition and repertoires within the liver microenvironment"
         }
       ]
+    },
+    {
+      "pmcid": "PMC12893920",
+      "doi": "10.1038/s41586-025-09875-2",
+      "tool_id": "slingshot",
+      "evidence_paragraph_sha256": "3fbb22910a2949b4faa22ec5fc9d75705dde7423d482284272ecae19f540f91f",
+      "use_summary": "Inferred lineages from coelomic epithelium during Mullerian-duct emergence at6-8 post-conception weeks, then supplied cell pseudotimes and three-lineage weights to separate tradeSeq gene-expression testing.",
+      "implementation_scope_note": "The named primary text gives no Slingshot edition, fitting representation, complete command or root-cluster identifiers. It attributes both along-lineage and between-lineage expression changes to tradeSeq associationTest; preserve that reported wording without certifying the separate downstream test semantics. Do not infer Slingshot arguments from adjacent CellTypist, Harmony or organoid workflows. This primary review does not admit a runtime, establish a complete author execution or reproduce a paper.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC11735409",
+      "doi": "10.1038/s41586-024-08332-w",
+      "tool_id": "slingshot",
+      "evidence_paragraph_sha256": "12239a45a3a5102f500f3694d56993e0ac20c388839035b0f0e3b3fc38c6587b",
+      "use_summary": "Used Slingshot in R to infer pseudotime for chick clusters spanning presomitic mesoderm and neural identities, after separately described Scanpy/harmonypy processing.",
+      "implementation_scope_note": "Neither an edition nor the exact Slingshot embedding, root/end constraints or complete command is established. The10-neighbour/40-PC settings in the same paragraph belong to prior Scanpy graph construction; they are not assigned to Slingshot. Biological stage filtering and cluster merging are explicit upstream study choices, not automatic adapter input repairs. This primary review does not admit a runtime, establish a complete author execution or reproduce a paper.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC11631754",
+      "doi": "10.1038/s41588-024-02019-8",
+      "tool_id": "slingshot",
+      "evidence_paragraph_sha256": "985e15176f0aba62fb933ba59a0b61eef6eb3230684226b952eeb7dea2c8c5df",
+      "use_summary": "Used Slingshot2.10.0 for a naive-to-memory B-cell trajectory, then divided pseudotime into six quantiles for separate dynamic-splicing and sQTL analyses.",
+      "implementation_scope_note": "The named paragraph does not establish the exact fitting command, embedding or quantile tie/boundary rules. ANOVA and lme4 genotype-by-pseudotime interactions, including quadratic terms and individual random effects, are separate downstream models. Do not attribute them to Slingshot or silently invent a six-bin implementation. This primary review does not admit a runtime, establish a complete author execution or reproduce a paper.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC13447109",
+      "doi": "10.1038/s41588-026-02673-0",
+      "tool_id": "slingshot",
+      "evidence_paragraph_sha256": "23d0309df370af14217884ec688af8a0abfbd54f964c3927b28d1f0e082e37f3",
+      "use_summary": "Applied Slingshot to major epithelial-rich spatial neighbourhood states, reporting an origin at cluster3, a branch at cluster2 and paths toward repair cluster4 and immune-refractory cluster0; interpreted this topology alongside separate SpaceFlow ordering and tumour-burden correlations.",
+      "implementation_scope_note": "This positive Results use was missed by the original Methods-oriented extractor. Figure3h displays topology on UMAP, but the named contexts do not establish the fitting representation, package edition or complete command. SpaceFlow pseudo-spatiotemporal inference and balance/correlation tests remain separate. Keep neighbourhood observations distinct from an inferred single-cell input. This primary review does not admit a runtime, establish a complete author execution or reproduce a paper.",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 17,
+          "section": "Results / Evolution of cellular neighborhoods with neoplasia",
+          "paragraph_sha256": "2b61f176d6b2b90397f31b5d412d0d191affcb5ea9f4373419661ad67ce5671f"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC13553293",
+      "doi": "10.1038/s41588-026-02741-5",
+      "tool_id": "azimuth",
+      "evidence_paragraph_sha256": "b55f72d8feffa1697c9019be3a6805b0c07526c83b97c3dcd771129946572480",
+      "use_summary": "Used Azimuth-based PBMC annotations together with marker genes and previous studies to support manual major and fine cell-type annotation.",
+      "implementation_scope_note": "The named contexts do not establish an Azimuth edition, exact reference release or executed mapping command. Scanpy1.9.8, its normalization and Harmony-adjusted PCs describe separate processing; their settings are not borrowed as Azimuth arguments. No Azimuth runtime is admitted by this review. This primary review does not admit a runtime, establish a complete author execution or reproduce a paper.",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 16,
+          "section": "Results / Cell type specificity analysis using sc/snRNA-seq data from PBMCs and MS brain lesions",
+          "paragraph_sha256": "7597f0febf0b856d6c85d13811f9b77fa0bd8f0240c2aed6a079d9728b33a696"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC12805840",
+      "doi": "10.1016/j.ajhg.2025.11.009",
+      "tool_id": "azimuth",
+      "evidence_paragraph_sha256": "58ac9792cf8896bfda3de1bf31e236c08c0b85816eaabaf7b072d5c650072460",
+      "use_summary": "Used Azimuth in R with the supplied liver reference to transfer more granular annotations to gene-expression data after separate decontamination, Harmony integration and clustering.",
+      "implementation_scope_note": "No Azimuth package version, liver reference release or complete mapping command is established. Prior Seurat IntegrateLayers/Harmony processing is separate. This source review does not qualify an Azimuth runtime or reproduce the liver analysis. This primary review does not admit a runtime, establish a complete author execution or reproduce a paper.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC13277697",
+      "doi": "10.1016/j.ajhg.2026.04.003",
+      "tool_id": "azimuth",
+      "evidence_paragraph_sha256": "99ec8907e64001860c1085122ac81cc827a0c958e5ed0e38b16117f1fda38d9c",
+      "use_summary": "Classified OneK1K cells with the human PBMC Azimuth reference at L1/L2 resolution and separately used its L2 marker panel in sex-biased-gene comparisons.",
+      "implementation_scope_note": "The reported Seurat4.4.0 version describes normalization/batch processing, not an established Azimuth version. Reference release and complete mapping command remain unspecified. Dendritic-label merging, rare-type exclusions from selected analyses, proportions and marker-overlap tests are separate downstream choices; no cells or labels are automatically altered by this review. This primary review does not admit a runtime, establish a complete author execution or reproduce a paper.",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 33,
+          "section": "Results / Single-cell data reveal cell-type proportion differences",
+          "paragraph_sha256": "4a66f18131bcd37f445923bb487bb5beb3e20225f4c0552c27d994bf1be27ae9"
+        },
+        {
+          "paragraph_index": 41,
+          "section": "Results / Genes responsible for establishing immune cell-type identity are mostly distinct from those determining sex identity",
+          "paragraph_sha256": "9526bc2a3219cf5b080e28aabb23898b67a72aba82e64a257fd424de46babd77"
+        }
+      ]
     }
   ]
 }

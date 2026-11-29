@@ -2726,12 +2726,14 @@
         "matched_text": "Slingshot",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-expanded-primary-source-census",
         "evidence_paragraph_sha256": "3fbb22910a2949b4faa22ec5fc9d75705dde7423d482284272ecae19f540f91f",
-        "use_summary": "Lineage and pseudotime inference.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12893920/ (section: Methods / Analysis of scRNA-seq data / Trajectory inference and differential expression along trajectories)"
+        "use_summary": "Inferred lineages from coelomic epithelium during Mullerian-duct emergence at6-8 post-conception weeks, then supplied cell pseudotimes and three-lineage weights to separate tradeSeq gene-expression testing.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12893920/ (section: Methods / Analysis of scRNA-seq data / Trajectory inference and differential expression along trajectories)",
+        "implementation_scope_note": "The named primary text gives no Slingshot edition, fitting representation, complete command or root-cluster identifiers. It attributes both along-lineage and between-lineage expression changes to tradeSeq associationTest; preserve that reported wording without certifying the separate downstream test semantics. Do not infer Slingshot arguments from adjacent CellTypist, Harmony or organoid workflows. This primary review does not admit a runtime, establish a complete author execution or reproduce a paper.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "souporcell",
@@ -5365,12 +5367,14 @@
         "matched_text": "Slingshot",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-expanded-primary-source-census",
         "evidence_paragraph_sha256": "12239a45a3a5102f500f3694d56993e0ac20c388839035b0f0e3b3fc38c6587b",
-        "use_summary": "Lineage and pseudotime inference.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11735409/ (section: Methods / Chick scRNA-seq analysis)"
+        "use_summary": "Used Slingshot in R to infer pseudotime for chick clusters spanning presomitic mesoderm and neural identities, after separately described Scanpy/harmonypy processing.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11735409/ (section: Methods / Chick scRNA-seq analysis)",
+        "implementation_scope_note": "Neither an edition nor the exact Slingshot embedding, root/end constraints or complete command is established. The10-neighbour/40-PC settings in the same paragraph belong to prior Scanpy graph construction; they are not assigned to Slingshot. Biological stage filtering and cluster merging are explicit upstream study choices, not automatic adapter input repairs. This primary review does not admit a runtime, establish a complete author execution or reproduce a paper.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "umap",
@@ -5951,22 +5955,6 @@
       "https://github.com/ransona/ROIMatchPub"
     ],
     "tools": [
-      {
-        "tool_id": "azimuth",
-        "tool": "Azimuth",
-        "analysis_role": "Reference mapping and cell annotation",
-        "evidence_section": "Methods / In vivo two-photon imaging / Binocular zone confirmation",
-        "evidence_paragraph_index": 108,
-        "matched_text": "azimuth",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "8aa9388aa892ee1dab37a73eb90fe3a303495f7c1ec83b2c1771b1f121727149",
-        "use_summary": "Reference mapping and cell annotation.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823447/ (section: Methods / In vivo two-photon imaging / Binocular zone confirmation)"
-      },
       {
         "tool_id": "cellranger",
         "tool": "Cell Ranger",
@@ -29481,12 +29469,14 @@
         "matched_text": "slingshot",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "2.10.0",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-expanded-primary-source-census",
         "evidence_paragraph_sha256": "985e15176f0aba62fb933ba59a0b61eef6eb3230684226b952eeb7dea2c8c5df",
-        "use_summary": "Lineage and pseudotime inference.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631754/ (section: Methods / Dynamic intron use and dynamic sQTL mapping in B cell development)"
+        "use_summary": "Used Slingshot2.10.0 for a naive-to-memory B-cell trajectory, then divided pseudotime into six quantiles for separate dynamic-splicing and sQTL analyses.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631754/ (section: Methods / Dynamic intron use and dynamic sQTL mapping in B cell development)",
+        "implementation_scope_note": "The named paragraph does not establish the exact fitting command, embedding or quantile tie/boundary rules. ANOVA and lme4 genotype-by-pseudotime interactions, including quadratic terms and individual random effects, are separate downstream models. Do not attribute them to Slingshot or silently invent a six-bin implementation. This primary review does not admit a runtime, establish a complete author execution or reproduce a paper.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "starsolo",
@@ -48494,12 +48484,20 @@
         "matched_text": "Azimuth",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-expanded-primary-source-census",
         "evidence_paragraph_sha256": "b55f72d8feffa1697c9019be3a6805b0c07526c83b97c3dcd771129946572480",
-        "use_summary": "Reference mapping and cell annotation.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553293/ (section: Methods / Manual annotation of PBMC scRNA-seq data)"
+        "use_summary": "Used Azimuth-based PBMC annotations together with marker genes and previous studies to support manual major and fine cell-type annotation.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553293/ (section: Methods / Manual annotation of PBMC scRNA-seq data)",
+        "implementation_scope_note": "The named contexts do not establish an Azimuth edition, exact reference release or executed mapping command. Scanpy1.9.8, its normalization and Harmony-adjusted PCs describe separate processing; their settings are not borrowed as Azimuth arguments. No Azimuth runtime is admitted by this review. This primary review does not admit a runtime, establish a complete author execution or reproduce a paper.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 16,
+            "section": "Results / Cell type specificity analysis using sc/snRNA-seq data from PBMCs and MS brain lesions",
+            "paragraph_sha256": "7597f0febf0b856d6c85d13811f9b77fa0bd8f0240c2aed6a079d9728b33a696"
+          }
+        ]
       },
       {
         "tool_id": "cellbender",
@@ -64134,149 +64132,6 @@
         "supporting_evidence": []
       },
       {
-        "tool_id": "gsva",
-        "tool": "GSVA",
-        "analysis_role": "Per-sample gene-set activity scoring",
-        "evidence_section": "Methods / GSVA",
-        "evidence_paragraph_index": 57,
-        "matched_text": "GSVA",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "1cbfade64022331db7b021d099ae38c0a762099c06fd618ca937d4bd98b1452a",
-        "use_summary": "Per-sample gene-set activity scoring.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447109/ (section: Methods / GSVA)"
-      },
-      {
-        "tool_id": "harmony",
-        "tool": "Harmony",
-        "analysis_role": "Batch integration of cell embeddings",
-        "evidence_section": "Methods / Spatial transcriptomics",
-        "evidence_paragraph_index": 54,
-        "matched_text": "Harmony",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "8508422b291e0baa49756cfbb3c8ae4e4a4852cb4fa35705d9bd4994224a96d9",
-        "use_summary": "Batch integration of cell embeddings.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447109/ (section: Methods / Spatial transcriptomics)"
-      },
-      {
-        "tool_id": "sctransform",
-        "tool": "sctransform",
-        "analysis_role": "Regularized single-cell variance normalization",
-        "evidence_section": "Methods / Spatial transcriptomics",
-        "evidence_paragraph_index": 54,
-        "matched_text": "SCTransform",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "individually-reviewed-paragraph",
-        "evidence_paragraph_sha256": "8508422b291e0baa49756cfbb3c8ae4e4a4852cb4fa35705d9bd4994224a96d9",
-        "use_summary": "Applied SCTransform per Visium FFPE slide after SpaceRanger 3 processing, before Harmony and downstream clustering/markers.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447109/ (section: Methods / Spatial transcriptomics)",
-        "implementation_scope_note": "Retain the unusual literal neighbor/marker settings for source reconciliation; Loupe Browser pseudobulk analysis is separate."
-      },
-      {
-        "tool_id": "seurat",
-        "tool": "Seurat",
-        "analysis_role": "direct-package-analysis",
-        "evidence_section": "Methods / Spatial transcriptomics",
-        "evidence_paragraph_index": 54,
-        "matched_text": "Seurat",
-        "extraction_score": 15,
-        "usage_context": "current-study-analysis",
-        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "individually-reviewed-source-role",
-        "evidence_paragraph_sha256": "8508422b291e0baa49756cfbb3c8ae4e4a4852cb4fa35705d9bd4994224a96d9",
-        "use_summary": "Processes spatial RNA with SCT and Harmony, identifies cluster markers, transfers reference cluster labels using SCT/FindTransferAnchors/TransferData, and computes cluster averages for cross-model matching.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447109/ (section: Methods / Spatial transcriptomics)",
-        "implementation_scope_note": "Scoped original Seurat 5.6.0 RNA construction, LogNormalize/VST or SCT v2, typed regression/scaling, PCA, NN/SNN, clustering and optional UMAP/t-SNE with run/verify/replay; separately qualified Wilcoxon/LR prepared-layer markers and native normalization/scaling/SNN/marker summaries. Fifty source-specific roles comprise 48 direct package roles and two adapted-method roles. Anchor integration, transfer/WNN, MAST, module scoring, plots, spatial/protein assay IO and other listed author steps remain outside these qualified workflows. Component overlap is not a complete author recipe, historical runtime or whole-paper reproduction. Source-specific boundary: Preserve the source's ambiguous phrase about FindNeighbors and a UMAP dimension of 0.5 rather than inventing a valid integer dimension. Harmony, label transfer and averaging are separate; filter prose and numeric cutoffs are not silently reconciled.",
-        "reported_editions_source_specific": [
-          {
-            "literal": "v5",
-            "paragraph_indices": [
-              60
-            ],
-            "context": "cluster-average expression and marker comparison"
-          }
-        ],
-        "supporting_evidence": [
-          {
-            "paragraph_index": 55,
-            "section": "Methods / Transfer of cluster labels",
-            "paragraph_sha256": "fef45197f677996de783649e14c8ab9619a3ed75480aff6c1d8ddbea56b5e2c4"
-          },
-          {
-            "paragraph_index": 60,
-            "section": "Methods / Cluster correlation and matching for additional tumorigenesis models",
-            "paragraph_sha256": "b1d94c48f3a418baab15b7c35047acf70c173bc48697ec194b536aee4f96595d"
-          }
-        ],
-        "qualified_component_overlap": [
-          "sct-normalization",
-          "rna-workflow",
-          "marker-workflow"
-        ],
-        "remaining_author_roles": [
-          "Harmony",
-          "label-transfer",
-          "AverageExpression",
-          "reported-setting-ambiguity"
-        ],
-        "package_execution_established": true,
-        "complete_author_workflow_qualified": false,
-        "exact_author_settings_established": false,
-        "author_runtime_executed": false,
-        "whole_paper_reproduced": false
-      },
-      {
-        "tool_id": "spaceranger",
-        "tool": "Space Ranger",
-        "analysis_role": "Spatial transcriptomics read processing",
-        "evidence_section": "Methods / Spatial transcriptomics",
-        "evidence_paragraph_index": 54,
-        "matched_text": "Spaceranger",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "8508422b291e0baa49756cfbb3c8ae4e4a4852cb4fa35705d9bd4994224a96d9",
-        "use_summary": "Spatial transcriptomics read processing.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447109/ (section: Methods / Spatial transcriptomics)"
-      },
-      {
-        "tool_id": "umap",
-        "tool": "UMAP",
-        "analysis_role": "Low-dimensional exploratory embedding",
-        "evidence_section": "Methods / Transfer of cluster labels",
-        "evidence_paragraph_index": 55,
-        "matched_text": "UMAP",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
-        "version_reported_near_name": "",
-        "evidence_selection": "individually-reviewed-paragraph",
-        "evidence_paragraph_sha256": "fef45197f677996de783649e14c8ab9619a3ed75480aff6c1d8ddbea56b5e2c4",
-        "use_summary": "Performed PCA and UMAP on merged, SCT-normalized reference/query spatial transcriptomic objects within a Seurat cluster-label-transfer workflow, following slide-level preprocessing and integration.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447109/ (section: Methods / Transfer of cluster labels)",
-        "implementation_scope_note": "The other Methods passage's UMAP dimension of 0.5 and FindNeighbors/clustering wording are retained as unresolved source statements, not silently converted into an embedding dimension or clustering resolution. Anchor finding, label transfer, Harmony integration and differential-expression marker thresholds are separate; an executable UMAP release/settings profile is not established.",
-        "supporting_evidence": [
-          {
-            "paragraph_index": 54,
-            "paragraph_sha256": "8508422b291e0baa49756cfbb3c8ae4e4a4852cb4fa35705d9bd4994224a96d9",
-            "section": "Methods / Spatial transcriptomics"
-          }
-        ]
-      },
-      {
         "tool_id": "fiji_imagej",
         "tool": "Fiji/ImageJ",
         "analysis_role": "Composite image generation, processing and quantification",
@@ -64408,6 +64263,173 @@
                 "end": 401
               }
             ]
+          }
+        ]
+      },
+      {
+        "tool_id": "gsva",
+        "tool": "GSVA",
+        "analysis_role": "Per-sample gene-set activity scoring",
+        "evidence_section": "Methods / GSVA",
+        "evidence_paragraph_index": 57,
+        "matched_text": "GSVA",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "version_reported_near_name": null,
+        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_paragraph_sha256": "1cbfade64022331db7b021d099ae38c0a762099c06fd618ca937d4bd98b1452a",
+        "use_summary": "Per-sample gene-set activity scoring.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447109/ (section: Methods / GSVA)"
+      },
+      {
+        "tool_id": "harmony",
+        "tool": "Harmony",
+        "analysis_role": "Batch integration of cell embeddings",
+        "evidence_section": "Methods / Spatial transcriptomics",
+        "evidence_paragraph_index": 54,
+        "matched_text": "Harmony",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "version_reported_near_name": null,
+        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_paragraph_sha256": "8508422b291e0baa49756cfbb3c8ae4e4a4852cb4fa35705d9bd4994224a96d9",
+        "use_summary": "Batch integration of cell embeddings.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447109/ (section: Methods / Spatial transcriptomics)"
+      },
+      {
+        "tool_id": "sctransform",
+        "tool": "sctransform",
+        "analysis_role": "Regularized single-cell variance normalization",
+        "evidence_section": "Methods / Spatial transcriptomics",
+        "evidence_paragraph_index": 54,
+        "matched_text": "SCTransform",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": null,
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "8508422b291e0baa49756cfbb3c8ae4e4a4852cb4fa35705d9bd4994224a96d9",
+        "use_summary": "Applied SCTransform per Visium FFPE slide after SpaceRanger 3 processing, before Harmony and downstream clustering/markers.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447109/ (section: Methods / Spatial transcriptomics)",
+        "implementation_scope_note": "Retain the unusual literal neighbor/marker settings for source reconciliation; Loupe Browser pseudobulk analysis is separate."
+      },
+      {
+        "tool_id": "seurat",
+        "tool": "Seurat",
+        "analysis_role": "direct-package-analysis",
+        "evidence_section": "Methods / Spatial transcriptomics",
+        "evidence_paragraph_index": 54,
+        "matched_text": "Seurat",
+        "extraction_score": 15,
+        "usage_context": "current-study-analysis",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": null,
+        "evidence_selection": "individually-reviewed-source-role",
+        "evidence_paragraph_sha256": "8508422b291e0baa49756cfbb3c8ae4e4a4852cb4fa35705d9bd4994224a96d9",
+        "use_summary": "Processes spatial RNA with SCT and Harmony, identifies cluster markers, transfers reference cluster labels using SCT/FindTransferAnchors/TransferData, and computes cluster averages for cross-model matching.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447109/ (section: Methods / Spatial transcriptomics)",
+        "implementation_scope_note": "Scoped original Seurat 5.6.0 RNA construction, LogNormalize/VST or SCT v2, typed regression/scaling, PCA, NN/SNN, clustering and optional UMAP/t-SNE with run/verify/replay; separately qualified Wilcoxon/LR prepared-layer markers and native normalization/scaling/SNN/marker summaries. Fifty source-specific roles comprise 48 direct package roles and two adapted-method roles. Anchor integration, transfer/WNN, MAST, module scoring, plots, spatial/protein assay IO and other listed author steps remain outside these qualified workflows. Component overlap is not a complete author recipe, historical runtime or whole-paper reproduction. Source-specific boundary: Preserve the source's ambiguous phrase about FindNeighbors and a UMAP dimension of 0.5 rather than inventing a valid integer dimension. Harmony, label transfer and averaging are separate; filter prose and numeric cutoffs are not silently reconciled.",
+        "reported_editions_source_specific": [
+          {
+            "literal": "v5",
+            "paragraph_indices": [
+              60
+            ],
+            "context": "cluster-average expression and marker comparison"
+          }
+        ],
+        "supporting_evidence": [
+          {
+            "paragraph_index": 55,
+            "section": "Methods / Transfer of cluster labels",
+            "paragraph_sha256": "fef45197f677996de783649e14c8ab9619a3ed75480aff6c1d8ddbea56b5e2c4"
+          },
+          {
+            "paragraph_index": 60,
+            "section": "Methods / Cluster correlation and matching for additional tumorigenesis models",
+            "paragraph_sha256": "b1d94c48f3a418baab15b7c35047acf70c173bc48697ec194b536aee4f96595d"
+          }
+        ],
+        "qualified_component_overlap": [
+          "sct-normalization",
+          "rna-workflow",
+          "marker-workflow"
+        ],
+        "remaining_author_roles": [
+          "Harmony",
+          "label-transfer",
+          "AverageExpression",
+          "reported-setting-ambiguity"
+        ],
+        "package_execution_established": true,
+        "complete_author_workflow_qualified": false,
+        "exact_author_settings_established": false,
+        "author_runtime_executed": false,
+        "whole_paper_reproduced": false
+      },
+      {
+        "tool_id": "slingshot",
+        "tool": "Slingshot",
+        "analysis_role": "Lineage and pseudotime inference",
+        "evidence_section": "Results / Evolution of cellular neighborhoods with neoplasia",
+        "evidence_paragraph_index": 16,
+        "matched_text": "Slingshot",
+        "extraction_score": 5,
+        "usage_context": "analysis-method-description",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": null,
+        "evidence_selection": "explicit-recovered-Results-use-and-primary-source-review",
+        "evidence_paragraph_sha256": "23d0309df370af14217884ec688af8a0abfbd54f964c3927b28d1f0e082e37f3",
+        "use_summary": "Applied Slingshot to major epithelial-rich spatial neighbourhood states, reporting an origin at cluster3, a branch at cluster2 and paths toward repair cluster4 and immune-refractory cluster0; interpreted this topology alongside separate SpaceFlow ordering and tumour-burden correlations.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447109/ (section: Results / Evolution of cellular neighborhoods with neoplasia)",
+        "implementation_scope_note": "This positive Results use was missed by the original Methods-oriented extractor. Figure3h displays topology on UMAP, but the named contexts do not establish the fitting representation, package edition or complete command. SpaceFlow pseudo-spatiotemporal inference and balance/correlation tests remain separate. Keep neighbourhood observations distinct from an inferred single-cell input. This primary review does not admit a runtime, establish a complete author execution or reproduce a paper.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 17,
+            "section": "Results / Evolution of cellular neighborhoods with neoplasia",
+            "paragraph_sha256": "2b61f176d6b2b90397f31b5d412d0d191affcb5ea9f4373419661ad67ce5671f"
+          }
+        ]
+      },
+      {
+        "tool_id": "spaceranger",
+        "tool": "Space Ranger",
+        "analysis_role": "Spatial transcriptomics read processing",
+        "evidence_section": "Methods / Spatial transcriptomics",
+        "evidence_paragraph_index": 54,
+        "matched_text": "Spaceranger",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "version_reported_near_name": null,
+        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_paragraph_sha256": "8508422b291e0baa49756cfbb3c8ae4e4a4852cb4fa35705d9bd4994224a96d9",
+        "use_summary": "Spatial transcriptomics read processing.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447109/ (section: Methods / Spatial transcriptomics)"
+      },
+      {
+        "tool_id": "umap",
+        "tool": "UMAP",
+        "analysis_role": "Low-dimensional exploratory embedding",
+        "evidence_section": "Methods / Transfer of cluster labels",
+        "evidence_paragraph_index": 55,
+        "matched_text": "UMAP",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "fef45197f677996de783649e14c8ab9619a3ed75480aff6c1d8ddbea56b5e2c4",
+        "use_summary": "Performed PCA and UMAP on merged, SCT-normalized reference/query spatial transcriptomic objects within a Seurat cluster-label-transfer workflow, following slide-level preprocessing and integration.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447109/ (section: Methods / Transfer of cluster labels)",
+        "implementation_scope_note": "The other Methods passage's UMAP dimension of 0.5 and FindNeighbors/clustering wording are retained as unresolved source statements, not silently converted into an embedding dimension or clustering resolution. Anchor finding, label transfer, Harmony integration and differential-expression marker thresholds are separate; an executable UMAP release/settings profile is not established.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 54,
+            "paragraph_sha256": "8508422b291e0baa49756cfbb3c8ae4e4a4852cb4fa35705d9bd4994224a96d9",
+            "section": "Methods / Spatial transcriptomics"
           }
         ]
       }
@@ -71747,12 +71769,14 @@
         "matched_text": "Azimuth",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-expanded-primary-source-census",
         "evidence_paragraph_sha256": "58ac9792cf8896bfda3de1bf31e236c08c0b85816eaabaf7b072d5c650072460",
-        "use_summary": "Reference mapping and cell annotation.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12805840/ (section: Material and methods / Nuclei filtering and cell-type annotation)"
+        "use_summary": "Used Azimuth in R with the supplied liver reference to transfer more granular annotations to gene-expression data after separate decontamination, Harmony integration and clustering.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12805840/ (section: Material and methods / Nuclei filtering and cell-type annotation)",
+        "implementation_scope_note": "No Azimuth package version, liver reference release or complete mapping command is established. Prior Seurat IntegrateLayers/Harmony processing is separate. This source review does not qualify an Azimuth runtime or reproduce the liver analysis. This primary review does not admit a runtime, establish a complete author execution or reproduce a paper.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "bcftools",
@@ -79578,12 +79602,25 @@
         "matched_text": "Azimuth",
         "extraction_score": 10,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-expanded-primary-source-census",
         "evidence_paragraph_sha256": "99ec8907e64001860c1085122ac81cc827a0c958e5ed0e38b16117f1fda38d9c",
-        "use_summary": "Reference mapping and cell annotation.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13277697/ (section: Methods / OneK1K data and cell-type classification)"
+        "use_summary": "Classified OneK1K cells with the human PBMC Azimuth reference at L1/L2 resolution and separately used its L2 marker panel in sex-biased-gene comparisons.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13277697/ (section: Methods / OneK1K data and cell-type classification)",
+        "implementation_scope_note": "The reported Seurat4.4.0 version describes normalization/batch processing, not an established Azimuth version. Reference release and complete mapping command remain unspecified. Dendritic-label merging, rare-type exclusions from selected analyses, proportions and marker-overlap tests are separate downstream choices; no cells or labels are automatically altered by this review. This primary review does not admit a runtime, establish a complete author execution or reproduce a paper.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 33,
+            "section": "Results / Single-cell data reveal cell-type proportion differences",
+            "paragraph_sha256": "4a66f18131bcd37f445923bb487bb5beb3e20225f4c0552c27d994bf1be27ae9"
+          },
+          {
+            "paragraph_index": 41,
+            "section": "Results / Genes responsible for establishing immune cell-type identity are mostly distinct from those determining sex identity",
+            "paragraph_sha256": "9526bc2a3219cf5b080e28aabb23898b67a72aba82e64a257fd424de46babd77"
+          }
+        ]
       },
       {
         "tool_id": "cellranger",
