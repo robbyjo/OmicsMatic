@@ -1,0 +1,24 @@
+# Copyright (C) 2026 JLinAlg contributors; SPDX-License-Identifier: GPL-3.0-or-later
+"""Four complete named primary-use contexts; pipeline and Tools editions stay distinct."""
+ROLES={
+ 'P101':dict(paragraphs=[29],reported_version='1.6',
+  usage='Processed DpnII Hi-C libraries from BC170 and BC418 seedlings with the CPU edition of Juicer 1.6, aligning high-quality reads with BWA and removing multimapped and duplicate reads to generate contact maps. Juicebox Assembly Tools 1.11.08 separately visualized the maps for assembly and structural-variant quality assessment.',
+  caution='The paragraph does not establish a BWA edition, complete Juicer command, exact map bin grid or a map-resolution calculation. The DNBSEQ-T7 libraries, crop genomes and reference preparation remain specific to this study. Juicebox visualization and assembly/SV interpretation are separate from Juicer processing.',
+  operations=['reported CPU Juicer1.6 BWA alignment','multimapping/duplicate removal and contact-map creation'],
+  separate=['DpnII library preparation and read selection','Juicebox Assembly Tools1.11.08 visualization','assembly and structural-variant assessment']),
+ 'P102':dict(paragraphs=[33],reported_version=None,
+  usage='Aligned Hi-C reads to polished B. napus ZY821 contigs with BWA-MEM and obtained Hi-C files using an unversioned Juicer pipeline. The separate 3D-DNA 180922 workflow sorted and oriented contigs, anchoring 2598 of3159 contigs into19 scaffolds. MUMmer4 comparisons and repeat-based centromere annotation followed separately.',
+  caution='The named paragraph delegates Hi-C library preparation, sequencing and processing detail to Supplementary Methods; it does not establish a Juicer edition or complete executed recipe. Do not assign 3D-DNA scaffolding, MUMmer alignment or centromere annotation to Juicer, or infer that the current CPU1.6 source was used.',
+  operations=['BWA-MEM alignment of Hi-C reads to polished contigs','Juicer Hi-C file generation'],
+  separate=['Hi-C details delegated to Supplementary Methods','3D-DNA180922 contig sorting/orientation','MUMmer4 comparisons and centromere-repeat mapping']),
+ 'P109':dict(paragraphs=[26],reported_version='1.5',
+  usage='Used reported Juicer 1.5 together with 3D-DNA 201008 for Hi-C-based validation, grouping, sorting and anchoring of the two HiFi contig sets per accession. Juicebox 1.11.08 separately visualized and checked Hi-C data. The broader assembly workflow produced eighteen gap-free haplotypes from nine grape accessions.',
+  caution='Preserve the explicit1.5 edition; neither current CPU1.6 source nor a later Tools JAR establishes that historical workflow. Hifiasm assembly, RagTag reference-guided anchoring, 3D-DNA scaffolding, Juicebox inspection and subsequent gap filling/assembly QC are separately attributed operations. The named source does not establish a complete Juicer command or restriction/QC recipe.',
+  operations=['reported Juicer1.5 Hi-C processing in a joint scaffolding workflow'],
+  separate=['Hifiasm and RagTag assembly/anchoring','3D-DNA201008 grouping/sorting/anchoring','Juicebox1.11.08 visual checks','ONT-based gap filling and assembly completeness/phasing QC']),
+ 'P195':dict(paragraphs=[10,11,12,13,14],reported_version='1.6',tools_version='1.19.02',tools_version_paragraphs=[11,13,14],
+  usage='Converted Hi-C FASTQs to .hic maps using CPU Juicer1.6 with BWA0.7.17 and OpenJDK8, aligned to the stated GRCh38 no-alt-plus-hs38d1 reference. Samples had reported map resolution below15kb and long-range contacts above10% of alignable pairs before downstream analysis. Separate Juicer Tools1.19.02 commands used Arrowhead and CPU HiCCUPS with SCALE, dump for50kb observed SCALE matrices, and Pearsons at50kb. Domain/loop unions supported repeat scoring; R eigenvectors and H3K27ac overlap selected and oriented compartments.',
+  caution='The unmodified CPU1.6 map-resolution script fixes genome size to hg19 although the paper reports GRCh38; author-specific changes are not established. Preserve strict <15kb and >10% thresholds and the reported alignable-pair denominator without inventing an inter_30.txt calculation. Arrowhead uses --ignore-sparsity -k SCALE at10/25/50/100kb; HiCCUPS uses --cpu -m4096 --ignore-sparsity -k SCALE at10/25kb. RobusTAD boundary analysis, union-list rescoring, R/ChIP overlap and downstream interpretation are distinct. Native map-resolution QC alone admits none of these complete author analyses.',
+  operations=['CPU Juicer1.6 FASTQ-to-.hic processing','reported calculate_map_resolution.sh and inter_30.txt QC','separate Tools1.19.02 Arrowhead/HiCCUPS/dump/Pearsons analyses'],
+  separate=['stated GRCh38 reference and library preparation','ChIPSeeker/UCSC.hg38.knownGene loop-anchor annotations','RobusTAD1.0 boundary scoring','domain/loop union construction and repeat scoring','R4.0.3 eigenvectors and bedtools2.26.0 H3K27ac Jaccard selection/orientation'])
+}
