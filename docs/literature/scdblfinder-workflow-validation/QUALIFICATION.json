@@ -1,0 +1,518 @@
+{
+  "schema_version": 1,
+  "status": "PASS_SCOPED_COMPLETE_ORIGINAL_SCDBLFINDER_WORKFLOW",
+  "editions": [
+    "1.23.4"
+  ],
+  "r_version": "4.4.3",
+  "java_tests": 24,
+  "source_review_tests": 5,
+  "original_reference_cases": 1183,
+  "finite_numerical_comparisons": 10758,
+  "expected_undefined_original_results_refused": 13,
+  "exact_cluster_pair_index_checks": 11772,
+  "valid_original_workflows": [
+    "whole-authored-expected-counts",
+    "whole-auto-clusters",
+    "whole-explicit-clusters",
+    "whole-explicit-rate-sd",
+    "whole-original-default",
+    "whole-original-homotypic-enabled",
+    "whole-sample-cluster-split",
+    "whole-sample-split",
+    "whole-upstream-test-clusters-samples",
+    "whole-upstream-test-random-samples"
+  ],
+  "expected_refusal_controls": [
+    "cluster-product-capacity",
+    "duplicate-cell-id",
+    "missing-input",
+    "missing-runtime",
+    "missing-sample-column",
+    "model-row-capacity",
+    "negative-count",
+    "nonfinite-count",
+    "not-sce",
+    "numeric-capacity",
+    "unknown-edition"
+  ],
+  "valid_workflow_records": {
+    "whole-original-default": {
+      "analysis": "build/tool-audit-934/packaged-qualification-5/whole-original-default/analysis",
+      "producer": {
+        "bytes": 237490331,
+        "sha256": "27373373836f696a83d892517e6570a7c963eacd5ee68b1c8613f1b326f172e3"
+      },
+      "capture_seal": {
+        "bytes": 35323,
+        "sha256": "63c584216c285d8a410378f630c62a26b9dc5ac1b934f085c628959837a4d899"
+      },
+      "native_audit": {
+        "all_model_rows": 2020,
+        "artificial_rows": 1500,
+        "criterion_requested": false,
+        "declared_score_criterion": {
+          "mode": "NONE",
+          "threshold": null
+        },
+        "independent_classifier_or_raw_RDS_reconstruction": false,
+        "native_cluster_pair_checks": 0,
+        "native_diagnostic_checks": 4,
+        "observed_cells": 520,
+        "original_doublet_calls": 20,
+        "source_groups": 1,
+        "status": "PASS_COMPLETE_SCDBLFINDER_EXPORTED_NUMERICS_AND_SOURCE_CALLS",
+        "whole_goal_complete": false,
+        "whole_paper_reproduced": false
+      },
+      "complete_original_result": {
+        "bytes": 80289,
+        "sha256": "78d19cf76193de3198b58b81647299f26acaf2138e90098dc813df1091daf5e9"
+      }
+    },
+    "whole-authored-expected-counts": {
+      "analysis": "build/tool-audit-934/expected-counts-qualification-1/whole-authored-expected-counts/analysis",
+      "producer": {
+        "bytes": 237490331,
+        "sha256": "27373373836f696a83d892517e6570a7c963eacd5ee68b1c8613f1b326f172e3"
+      },
+      "capture_seal": {
+        "bytes": 35323,
+        "sha256": "284df9b05430e1a58d59752fd8382a1f0f280f83e1e1de44263d538d7449974c"
+      },
+      "native_audit": {
+        "all_model_rows": 2020,
+        "artificial_rows": 1500,
+        "criterion_requested": false,
+        "declared_score_criterion": {
+          "mode": "NONE",
+          "threshold": null
+        },
+        "independent_classifier_or_raw_RDS_reconstruction": false,
+        "native_cluster_pair_checks": 0,
+        "native_diagnostic_checks": 4,
+        "observed_cells": 520,
+        "original_doublet_calls": 20,
+        "source_groups": 1,
+        "status": "PASS_COMPLETE_SCDBLFINDER_EXPORTED_NUMERICS_AND_SOURCE_CALLS",
+        "whole_goal_complete": false,
+        "whole_paper_reproduced": false
+      },
+      "complete_original_result": {
+        "bytes": 81849,
+        "sha256": "2c255ef951aff4ee0063647b380f7c9bda20e5d20a265a92d0fb8dd069a6359d"
+      }
+    },
+    "whole-explicit-clusters": {
+      "analysis": "build/tool-audit-934/remaining-qualification-4/whole-explicit-clusters/analysis",
+      "producer": {
+        "bytes": 237490340,
+        "sha256": "e9dd7559527a88053e6a51b8878481720b9ae31cc970c87dbd16608a15be1416"
+      },
+      "capture_seal": {
+        "bytes": 35457,
+        "sha256": "adae358a5d291176373bd22826824ee1a3cd7795ffc6925322537547175f9b82"
+      },
+      "native_audit": {
+        "all_model_rows": 2006,
+        "artificial_rows": 1486,
+        "criterion_requested": true,
+        "declared_score_criterion": {
+          "mode": "KEEP_BELOW",
+          "threshold": 0.3
+        },
+        "declared_score_kept_cells": 500,
+        "independent_classifier_or_raw_RDS_reconstruction": false,
+        "native_cluster_pair_checks": 2,
+        "native_diagnostic_checks": 4,
+        "observed_cells": 520,
+        "original_doublet_calls": 20,
+        "source_groups": 1,
+        "status": "PASS_COMPLETE_SCDBLFINDER_EXPORTED_NUMERICS_AND_SOURCE_CALLS",
+        "whole_goal_complete": false,
+        "whole_paper_reproduced": false
+      },
+      "complete_original_result": {
+        "bytes": 57264,
+        "sha256": "45a534306c7bdea67301372375bc53e7a3f1e67c91f4739ea326fe88b16b10f7"
+      }
+    },
+    "whole-auto-clusters": {
+      "analysis": "build/tool-audit-934/remaining-qualification-4/whole-auto-clusters/analysis",
+      "producer": {
+        "bytes": 237490340,
+        "sha256": "e9dd7559527a88053e6a51b8878481720b9ae31cc970c87dbd16608a15be1416"
+      },
+      "capture_seal": {
+        "bytes": 35456,
+        "sha256": "cfb28b5def69af3a892f81f5f520fb72ebf3d9ee804cd62a6a9e070c8587f560"
+      },
+      "native_audit": {
+        "all_model_rows": 1890,
+        "artificial_rows": 1370,
+        "criterion_requested": false,
+        "declared_score_criterion": {
+          "mode": "NONE",
+          "threshold": null
+        },
+        "independent_classifier_or_raw_RDS_reconstruction": false,
+        "native_cluster_pair_checks": 7,
+        "native_diagnostic_checks": 4,
+        "observed_cells": 520,
+        "original_doublet_calls": 20,
+        "source_groups": 1,
+        "status": "PASS_COMPLETE_SCDBLFINDER_EXPORTED_NUMERICS_AND_SOURCE_CALLS",
+        "whole_goal_complete": false,
+        "whole_paper_reproduced": false
+      },
+      "complete_original_result": {
+        "bytes": 62535,
+        "sha256": "9ceeea9f100ff3b402fa8e1abb8ec18d257ddee310ab2417c2a03edf4a93e593"
+      }
+    },
+    "whole-sample-split": {
+      "analysis": "build/tool-audit-934/remaining-qualification-4/whole-sample-split/analysis",
+      "producer": {
+        "bytes": 237490340,
+        "sha256": "e9dd7559527a88053e6a51b8878481720b9ae31cc970c87dbd16608a15be1416"
+      },
+      "capture_seal": {
+        "bytes": 35390,
+        "sha256": "3e25fd14aa469d7ee0b2fed43d506420d5bac5e29c9b893cc50e18c706f62562"
+      },
+      "native_audit": {
+        "all_model_rows": 3502,
+        "artificial_rows": 2982,
+        "criterion_requested": true,
+        "declared_score_criterion": {
+          "mode": "EXCLUDE_ABOVE",
+          "threshold": 0.5
+        },
+        "declared_score_kept_cells": 506,
+        "independent_classifier_or_raw_RDS_reconstruction": false,
+        "native_cluster_pair_checks": 0,
+        "native_diagnostic_checks": 7,
+        "observed_cells": 520,
+        "original_doublet_calls": 13,
+        "source_groups": 2,
+        "status": "PASS_COMPLETE_SCDBLFINDER_EXPORTED_NUMERICS_AND_SOURCE_CALLS",
+        "whole_goal_complete": false,
+        "whole_paper_reproduced": false
+      },
+      "complete_original_result": {
+        "bytes": 126000,
+        "sha256": "017da5d8ffbcbcf1af05253e52f58e0aeebb585287f1e642363ce6cb93f0ece2"
+      }
+    },
+    "whole-sample-cluster-split": {
+      "analysis": "build/tool-audit-934/remaining-qualification-4/whole-sample-cluster-split/analysis",
+      "producer": {
+        "bytes": 237490340,
+        "sha256": "e9dd7559527a88053e6a51b8878481720b9ae31cc970c87dbd16608a15be1416"
+      },
+      "capture_seal": {
+        "bytes": 35458,
+        "sha256": "ea641af63d35a96d32d9360e879c080c8a1faee41b5d3ee21aaed653564a3e91"
+      },
+      "native_audit": {
+        "all_model_rows": 3352,
+        "artificial_rows": 2832,
+        "criterion_requested": false,
+        "declared_score_criterion": {
+          "mode": "NONE",
+          "threshold": null
+        },
+        "independent_classifier_or_raw_RDS_reconstruction": false,
+        "native_cluster_pair_checks": 4,
+        "native_diagnostic_checks": 7,
+        "observed_cells": 520,
+        "original_doublet_calls": 20,
+        "source_groups": 2,
+        "status": "PASS_COMPLETE_SCDBLFINDER_EXPORTED_NUMERICS_AND_SOURCE_CALLS",
+        "whole_goal_complete": false,
+        "whole_paper_reproduced": false
+      },
+      "complete_original_result": {
+        "bytes": 90844,
+        "sha256": "0426d40bcd86069fde1f9b56a75240af44906a7a2f677bff3e8c57d1cce45f5b"
+      }
+    },
+    "whole-upstream-test-clusters-samples": {
+      "analysis": "build/tool-audit-934/remaining-qualification-4/whole-upstream-test-clusters-samples/analysis",
+      "producer": {
+        "bytes": 237490340,
+        "sha256": "e9dd7559527a88053e6a51b8878481720b9ae31cc970c87dbd16608a15be1416"
+      },
+      "capture_seal": {
+        "bytes": 35456,
+        "sha256": "dfa71aa2991c7dad973a3a0d666a89b4f5efaeac7bfe4cb6c57b3959a9ee1b16"
+      },
+      "native_audit": {
+        "all_model_rows": 1134,
+        "artificial_rows": 532,
+        "criterion_requested": false,
+        "declared_score_criterion": {
+          "mode": "NONE",
+          "threshold": null
+        },
+        "independent_classifier_or_raw_RDS_reconstruction": false,
+        "native_cluster_pair_checks": 32,
+        "native_diagnostic_checks": 7,
+        "observed_cells": 602,
+        "original_doublet_calls": 52,
+        "source_groups": 2,
+        "status": "PASS_COMPLETE_SCDBLFINDER_EXPORTED_NUMERICS_AND_SOURCE_CALLS",
+        "whole_goal_complete": false,
+        "whole_paper_reproduced": false
+      },
+      "complete_original_result": {
+        "bytes": 43544,
+        "sha256": "011a3f366a822c245c534ec61ea085e97d59bcffb05eed2f4e5934cdf263a0fd"
+      }
+    },
+    "whole-upstream-test-random-samples": {
+      "analysis": "build/tool-audit-934/remaining-qualification-4/whole-upstream-test-random-samples/analysis",
+      "producer": {
+        "bytes": 237490340,
+        "sha256": "e9dd7559527a88053e6a51b8878481720b9ae31cc970c87dbd16608a15be1416"
+      },
+      "capture_seal": {
+        "bytes": 35456,
+        "sha256": "038c9a53ef5f4a6dece44186e52eb0f00a48f2959b9be4d83b34d22542e29a02"
+      },
+      "native_audit": {
+        "all_model_rows": 1101,
+        "artificial_rows": 499,
+        "criterion_requested": false,
+        "declared_score_criterion": {
+          "mode": "NONE",
+          "threshold": null
+        },
+        "independent_classifier_or_raw_RDS_reconstruction": false,
+        "native_cluster_pair_checks": 0,
+        "native_diagnostic_checks": 7,
+        "observed_cells": 602,
+        "original_doublet_calls": 58,
+        "source_groups": 2,
+        "status": "PASS_COMPLETE_SCDBLFINDER_EXPORTED_NUMERICS_AND_SOURCE_CALLS",
+        "whole_goal_complete": false,
+        "whole_paper_reproduced": false
+      },
+      "complete_original_result": {
+        "bytes": 45754,
+        "sha256": "f2cd8d731d52f07db0cc739e5ceff4564879d664109d117e12e10630d84f1d7b"
+      }
+    },
+    "whole-original-homotypic-enabled": {
+      "analysis": "build/tool-audit-934/remaining-qualification-4/whole-original-homotypic-enabled/analysis",
+      "producer": {
+        "bytes": 237490340,
+        "sha256": "e9dd7559527a88053e6a51b8878481720b9ae31cc970c87dbd16608a15be1416"
+      },
+      "capture_seal": {
+        "bytes": 35457,
+        "sha256": "a841fc757df3256b2476064b0d66bce3c8a3b53dc1743ba3cfd4c943ea1fff3d"
+      },
+      "native_audit": {
+        "all_model_rows": 2028,
+        "artificial_rows": 1486,
+        "criterion_requested": false,
+        "declared_score_criterion": {
+          "mode": "NONE",
+          "threshold": null
+        },
+        "independent_classifier_or_raw_RDS_reconstruction": false,
+        "native_cluster_pair_checks": 2,
+        "native_diagnostic_checks": 4,
+        "observed_cells": 542,
+        "original_doublet_calls": 21,
+        "source_groups": 1,
+        "status": "PASS_COMPLETE_SCDBLFINDER_EXPORTED_NUMERICS_AND_SOURCE_CALLS",
+        "whole_goal_complete": false,
+        "whole_paper_reproduced": false
+      },
+      "complete_original_result": {
+        "bytes": 59250,
+        "sha256": "c9e1d9f303fe610a6099f6dda069293b47dcae557daded3188bc3133459f1702"
+      }
+    },
+    "whole-explicit-rate-sd": {
+      "analysis": "build/tool-audit-934/remaining-qualification-4/whole-explicit-rate-sd/analysis",
+      "producer": {
+        "bytes": 237490340,
+        "sha256": "e9dd7559527a88053e6a51b8878481720b9ae31cc970c87dbd16608a15be1416"
+      },
+      "capture_seal": {
+        "bytes": 35460,
+        "sha256": "3a3620ce517ec40910b65f3c3ed44b4c922186b4408ff033e8f15e5a8210bb28"
+      },
+      "native_audit": {
+        "all_model_rows": 3502,
+        "artificial_rows": 2982,
+        "criterion_requested": false,
+        "declared_score_criterion": {
+          "mode": "NONE",
+          "threshold": null
+        },
+        "independent_classifier_or_raw_RDS_reconstruction": false,
+        "native_cluster_pair_checks": 0,
+        "native_diagnostic_checks": 7,
+        "observed_cells": 520,
+        "original_doublet_calls": 8,
+        "source_groups": 2,
+        "status": "PASS_COMPLETE_SCDBLFINDER_EXPORTED_NUMERICS_AND_SOURCE_CALLS",
+        "whole_goal_complete": false,
+        "whole_paper_reproduced": false
+      },
+      "complete_original_result": {
+        "bytes": 120948,
+        "sha256": "19eafaa57842b2ef540eee0a8983343fc8ff2fc9d4052ac101d1752b1edac6f7"
+      }
+    }
+  },
+  "expected_refusal_records": {
+    "missing-runtime": {
+      "case": "build/tool-audit-934/remaining-qualification-4/missing-runtime",
+      "exit_code": 3,
+      "expected_exit": 3
+    },
+    "unknown-edition": {
+      "case": "build/tool-audit-934/remaining-qualification-4/unknown-edition",
+      "exit_code": 3,
+      "expected_exit": 3
+    },
+    "missing-input": {
+      "case": "build/tool-audit-934/remaining-qualification-4/missing-input",
+      "exit_code": 3,
+      "expected_exit": 3
+    },
+    "nonfinite-count": {
+      "case": "build/tool-audit-934/remaining-qualification-4/nonfinite-count",
+      "exit_code": 2,
+      "expected_exit": 2
+    },
+    "duplicate-cell-id": {
+      "case": "build/tool-audit-934/remaining-qualification-4/duplicate-cell-id",
+      "exit_code": 2,
+      "expected_exit": 2
+    },
+    "not-sce": {
+      "case": "build/tool-audit-934/remaining-qualification-4/not-sce",
+      "exit_code": 2,
+      "expected_exit": 2
+    },
+    "missing-sample-column": {
+      "case": "build/tool-audit-934/remaining-qualification-4/missing-sample-column",
+      "exit_code": 2,
+      "expected_exit": 2
+    },
+    "model-row-capacity": {
+      "case": "build/tool-audit-934/remaining-qualification-4/model-row-capacity",
+      "exit_code": 2,
+      "expected_exit": 2
+    },
+    "numeric-capacity": {
+      "case": "build/tool-audit-934/remaining-qualification-4/numeric-capacity",
+      "exit_code": 2,
+      "expected_exit": 2
+    },
+    "cluster-product-capacity": {
+      "case": "build/tool-audit-934/remaining-qualification-4/cluster-product-capacity",
+      "exit_code": 2,
+      "expected_exit": 2
+    },
+    "negative-count": {
+      "case": "build/tool-audit-934/expected-counts-qualification-1/negative-count",
+      "exit_code": 2,
+      "expected_exit": 2
+    }
+  },
+  "all_retained_successful_captures_per_host": 18,
+  "portable_verification": {
+    "Windows": {
+      "valid": 18,
+      "refusals": 3,
+      "source_reexecuted": false
+    },
+    "Linux": {
+      "valid": 18,
+      "refusals": 3,
+      "source_reexecuted": false
+    }
+  },
+  "unqualified_platform_refusal": {
+    "status": "PASS_UNQUALIFIED_PLATFORM_SKIPPED3",
+    "exit_code": 3,
+    "expected_exit": 3,
+    "argv": [
+      "C:/Program Files/Eclipse Adoptium/jdk-21.0.4.7-hotspot/bin/java.exe",
+      "-Xmx3g",
+      "-jar",
+      "D:\\projects\\JLinAlg\\build\\fu-1\\build\\tool-audit-934\\project-build-Windows-5\\project-build\\cli\\omicsmatic-0.4.1.jar",
+      "scdblfinder-tools",
+      "--request",
+      "D:\\projects\\JLinAlg\\build\\fu-1\\build\\tool-audit-934\\packaged-qualification-5\\whole-original-default\\request.json",
+      "--out",
+      "D:\\projects\\JLinAlg\\build\\fu-1\\build\\tool-audit-934\\unqualified-platform-5\\analysis"
+    ],
+    "original_source_process_started": false,
+    "no_scientific_result_admitted": true
+  },
+  "current_actual_producing_jar": "build/tool-audit-934/project-build-Windows-5/project-build/cli/omicsmatic-0.4.1.jar",
+  "current_producer": {
+    "bytes": 237490331,
+    "sha256": "27373373836f696a83d892517e6570a7c963eacd5ee68b1c8613f1b326f172e3"
+  },
+  "private_runtime": "/opt/omicsmatic-scdblfinder1234-audit934-runtime-2",
+  "runtime_binding": {
+    "bytes": 7688325,
+    "sha256": "f0dfc2b411d78f219cea3cb41a42fd2c306d63f98984891a8cf915bdb032f49f"
+  },
+  "R_packages": 131,
+  "conda_packages": 228,
+  "runtime_entries": 38459,
+  "bound_host_files": 18,
+  "protected_producers": {
+    "master": "build/tool-audit-934/protected-producers-2/PROTECTED-PRODUCERS.json",
+    "identity": {
+      "bytes": 44373,
+      "sha256": "ccec6c83c9e458917844f8e50c31edbfafd4c84ecebec97345ae919fcdf7bb80"
+    },
+    "actual_JARs": 122,
+    "external_scientific_driver_classes": 80,
+    "all_actual_paths_exist": true,
+    "full_post_cleanup_rehash_required": true
+  },
+  "source_review": "docs/literature/scdblfinder-source-audit/SOURCE-REVIEW.json",
+  "whole_paper_reproduced": false,
+  "whole_goal_complete": false,
+  "current_packaged_build_passed": true,
+  "whole_default_direct_original_result_byte_identical": true,
+  "whole_cluster_automatic_and_explicit_controls_passed": true,
+  "whole_original_multisample_split_controls_passed": true,
+  "whole_original_upstream_test_inputs_passed": true,
+  "all_original81_definitions_match_before_and_after": true,
+  "all_successful_saved_native_Windows_Linux_checks_passed": true,
+  "literal_paper_cutoff_equality_preserved": true,
+  "missing_and_unqualified_prerequisites_SKIPPED3": true,
+  "invalid_nonfinite_and_whole_capacity_FAIL2": true,
+  "tampered_bundle_wrong_producer_and_missing_raw_result_FAIL2": true,
+  "all_original_inputs_and_source_unchanged": true,
+  "all_actual_scientific_JARs_and_driver_classes_retained": true,
+  "previous_failed_attempts_retained": true,
+  "no_upstream_source_patches": true,
+  "no_external_input_subsets": true,
+  "no_wrapper_identifier_or_nonfinite_repairs": true,
+  "no_silent_parameter_changes": true,
+  "no_old_identity_refresh": true,
+  "development_literature_pages_not_published": true,
+  "original_artificial_names_preserved_with_sample_row_identity": true,
+  "exact_rate_option_names_verified": true,
+  "both_prior_failed_raw_models_replayed_byte_identical": true,
+  "unqualified_Windows_source_execution_SKIPPED3": true,
+  "expected_counts_preserved_without_rounding_and_negative_counts_refused": true,
+  "whole_integer_input_workflow_compatibility_proven": true,
+  "independent_classifier_or_threshold_optimizer_reconstruction": false,
+  "independent_raw_RDS_decode": false,
+  "biological_error_rates_established": false
+}

@@ -1,0 +1,64 @@
+{
+  "status": "PASS_ONLY_INTEGER_INPUT_PRECONDITION_REMOVED_ALL_OTHER_JAR_ENTRY_BYTES_IDENTICAL",
+  "before": {
+    "bytes": 237490340,
+    "sha256": "e9dd7559527a88053e6a51b8878481720b9ae31cc970c87dbd16608a15be1416"
+  },
+  "after": {
+    "bytes": 237490331,
+    "sha256": "27373373836f696a83d892517e6570a7c963eacd5ee68b1c8613f1b326f172e3"
+  },
+  "changed_uncompressed_entries": [
+    "org/jlinalg/omics/scdblfinder/workflow.R"
+  ],
+  "removed_literal": ",all(values==floor(values))",
+  "before_workflow_sha256": "2833ee9301552623270f98d3157277687ee0855da7ac7cfc1384092f3717ecfe",
+  "after_workflow_sha256": "555ab8bb6b1fa667784eec895c45a0cd27e39c94479a2e8039bf57489f7204c1",
+  "all_Java_classes_identical": true,
+  "original_scientific_calls_arguments_seeds_and_populations_unchanged": true,
+  "previously_accepted_integer_inputs_follow_identical_code": true,
+  "nonfinite_and_negative_input_guards_unchanged": true,
+  "expected_counts_not_rounded": true,
+  "old_producers_and_captures_retained_without_resealing": true,
+  "full_goal_complete": false,
+  "original_expected_count_control": {
+    "status": "ORIGINAL_EXPECTED_COUNTS_SUPPORTED_NEGATIVE_COUNTS_REFUSED",
+    "input_cells": 520,
+    "input_genes": 200,
+    "fractional_value": 0.5,
+    "original_contract": "matrix of counts or expected counts",
+    "original_negative_count_error": "`sce` should be a SingleCellExperiment, a SummarizedExperiment,  or an array (i.e. matrix, sparse matric, etc.) of counts.\nThe data contains negative counts!",
+    "rounding_performed": false,
+    "external_input_subset": false,
+    "original_source_patched": false,
+    "all_observed_cells_retained": true,
+    "whole_goal_complete": false
+  },
+  "actual_packaged_expected_count_comparison": {
+    "status": "PASS_COMPLETE_EXPECTED_COUNTS_ORIGINAL_RESULT_BYTE_IDENTICAL",
+    "packaged": {
+      "bytes": 81849,
+      "sha256": "2c255ef951aff4ee0063647b380f7c9bda20e5d20a265a92d0fb8dd069a6359d"
+    },
+    "direct": {
+      "bytes": 81849,
+      "sha256": "2c255ef951aff4ee0063647b380f7c9bda20e5d20a265a92d0fb8dd069a6359d"
+    },
+    "all_input_rows_retained": true,
+    "rounding_performed": false
+  },
+  "earlier_integer_control_actual_producers_retained": true,
+  "current_head_direct_original_integer_comparison": {
+    "packaged": {
+      "bytes": 80289,
+      "sha256": "78d19cf76193de3198b58b81647299f26acaf2138e90098dc813df1091daf5e9"
+    },
+    "direct_original": {
+      "bytes": 80289,
+      "sha256": "78d19cf76193de3198b58b81647299f26acaf2138e90098dc813df1091daf5e9"
+    },
+    "byte_identical": true,
+    "both_complete_original_inputs": true,
+    "no_original_namespace_patched": true
+  }
+}

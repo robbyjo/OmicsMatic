@@ -1,0 +1,48 @@
+{
+  "status": "COMPLETE_ORIGINAL_NUMERICAL_POPULATIONS_NOT_A_CLASSIFIER",
+  "edition": "1.23.4",
+  "r_version": "4.4.3",
+  "seed": 9341234,
+  "files": {
+    "thresholds": {
+      "records": 327,
+      "binary_doubles": 45412,
+      "bytes": 363296,
+      "md5": "f3afb573ab8075556d9571dfa5d7fb91"
+    },
+    "cluster_counts": {
+      "records": 230,
+      "binary_doubles": 20500,
+      "bytes": 164000,
+      "md5": "6f4b8a7676c38a5f96101c5c9c7a50d7"
+    },
+    "global_rates": {
+      "records": 205,
+      "binary_doubles": 2193,
+      "bytes": 17544,
+      "md5": "0c0c3952d7b4c53d7ac40bc2c4ef7622"
+    },
+    "neighbors": {
+      "records": 421,
+      "binary_doubles": 7328,
+      "bytes": 58624,
+      "md5": "d6d2414b40253d7d26cd9f29518d9e20"
+    }
+  },
+  "original_functions": {
+    ".FNR": "function (type, score, threshold, expectedFN = 0) \n{\n    if (!is.logical(type)) \n        type <- type == \"real\"\n    max(c(0, (sum(!type & score < threshold, na.rm = TRUE) - expectedFN)))/sum(!type)\n}",
+    ".FDR": "function (type, score, threshold) \n{\n    if (length(type) == 0 || sum(score >= threshold, na.rm = TRUE) == 0) \n        return(0)\n    if (!is.logical(type)) \n        type <- type == \"real\"\n    sum(type & score >= threshold, na.rm = TRUE)/sum(score >= threshold, na.rm = TRUE)\n}",
+    ".FPR": "function (type, score, threshold) \n{\n    if (length(type) == 0) \n        return(0)\n    if (!is.logical(type)) \n        type <- type == \"real\"\n    sum(type & score >= threshold, na.rm = TRUE)/sum(type)\n}",
+    ".prop.dev": "function (type, score, expected, threshold) \n{\n    if (!is.logical(type)) \n        type <- type == \"real\"\n    x <- 1 + sum(score >= threshold & type)\n    expected <- expected + 1\n    if (length(expected) > 1 && x > min(expected) && x < max(expected)) \n        return(0)\n    min(abs(x - expected)/expected)\n}",
+    "getExpectedDoublets": "function (x, dbr = NULL, only.heterotypic = TRUE, dbr.per1k = 0.008) \n{\n    if (is(x, \"SingleCellExperiment\")) {\n        clusters <- x$scDblFinder.clusters\n    }\n    else {\n        clusters <- x\n    }\n    clusters <- droplevels(as.factor(clusters))\n    lvls <- levels(clusters)\n    if (all(grepl(\"^[0-9]*$\", lvls))) \n        lvls <- as.integer(lvls)\n    clusters <- as.integer(clusters)\n    ncells <- length(clusters)\n    if (is.null(dbr)) \n        dbr <- (dbr.per1k * ncells/1000)\n    if (length(unique(clusters)) == 1) \n        return(ncells * dbr)\n    cs <- table(clusters)/ncells\n    expected <- (cs %*% t(cs)) * dbr * ncells\n    expected <- data.frame(type1 = rep(seq_along(lvls), ncol(expected)), type2 = rep(seq_along(lvls), each = nrow(expected)), expected = as.numeric(expected))\n    if (only.heterotypic) {\n        expected <- expected[expected[, 1] < expected[, 2], ]\n        expected$expected <- 2 * expected$expected\n    }\n    else {\n        expected[, 1:2] <- t(apply(expected[, 1:2], 1, FUN = sort))\n        expected <- aggregate(expected[, 3, drop = FALSE], by = expected[, 1:2], FUN = sum)\n    }\n    ids <- matrix(lvls[as.integer(as.matrix(expected[, 1:2]))], ncol = 2)\n    setNames(expected$expected, paste(ids[, 1], ids[, 2], sep = \"+\"))\n}",
+    "propHomotypic": "function (clusters) \n{\n    p <- as.numeric(table(clusters)/length(clusters))\n    p <- p %*% t(p)\n    sum(diag(p))/sum(p)\n}",
+    ".gdbr": "function (d, dbr = NULL, dbr.per1k = 0.008) \n{\n    if (!is.null(dbr)) {\n        if (length(dbr) == 1) \n            return(dbr)\n        stopifnot(!is.null(d$sample))\n        sl <- as.numeric(table(d$sample, d$src == \"real\")[, 2])\n        return(sum(dbr * sl)/sum(sl))\n    }\n    if (is.null(d$sample)) {\n        sl <- sum(d$src == \"real\")\n    }\n    else {\n        sl <- as.numeric(table(d$sample, d$src == \"real\")[, 2])\n    }\n    dbr <- (dbr.per1k * sl/1000)\n    sum(dbr * sl)/sum(sl)\n}",
+    ".defaultKnnKs": "function (k = NULL, n) \n{\n    if (!is.null(dim(n))) \n        n <- ncol(n)\n    if (!is.null(k)) \n        return(k[k <= ceiling(n/2)])\n    kmax <- max(ceiling(sqrt(n/2)), 25)\n    k <- c(3, 10, 15, 20, 25, 50, kmax)\n    unique(k[k <= kmax])\n}"
+  },
+  "original_namespace_functions": 81,
+  "all_authored_rows_retained": true,
+  "original_namespace_modified": false,
+  "source_patched": false,
+  "runtime_or_workflow_family_credit": 0,
+  "whole_goal_complete": false
+}

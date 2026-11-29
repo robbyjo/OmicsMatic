@@ -17813,12 +17813,14 @@
         "matched_text": "scDblFinder",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "1.23.4",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "8c5b65f79b06cb4c8d9972f73bd83ef339594c2c353cc74a74c44e380f7f3b6b",
-        "use_summary": "Single-cell doublet detection.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668669/ (section: Methods / scRNA-seq analysis of oRG)"
+        "use_summary": "Computed scDblFinder 1.23.4 doublet scores and retained cells with scores below 0.3 as one of the reported oRG single-cell QC criteria.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668669/ (section: Methods / scRNA-seq analysis of oRG)",
+        "implementation_scope_note": "Cell Ranger 9.0.1 count generation and CellBender 0.3.2 ambient-RNA removal precede this stage and remain separate. Gene/mitochondrial criteria, Seurat 5.4.0 normalization/regression and repeated clustering are separate operations. The exact scDblFinder command, library/sample assignments and internal fitting settings remain unreported. Version matching does not establish the author commit, exact runtime or whole-paper reproduction; source review alone does not qualify an execution adapter.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "scdist",
@@ -19100,12 +19102,14 @@
         "matched_text": "scDblFinder",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "8f03c054c747e967ac5f6ed3f4e0fff7b8f812598175b5d6614490432f358ea7",
-        "use_summary": "Single-cell doublet detection.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668678/ (section: Methods / Human tissue / Data preprocessing and quality control)"
+        "use_summary": "Used cluster-based scDblFinder doublet identification with an expected 10x rate of 0.8% per 1,000 nuclei, then excluded nuclei with scores above 0.5 alongside other reported RGC QC steps.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668678/ (section: Methods / Human tissue / Data preprocessing and quality control)",
+        "implementation_scope_note": "The initial 351,737-nucleus dataset does not establish a pooled library-rate calculation. The exact package edition, original clusters, sample assignments and complete command remain unreported. R 4.4.1, Seurat 5 and the prior Cell Ranger/CellBender/RPCA processing describe separate software. RGC cluster selection, subsampling and gene/mitochondrial criteria are distinct population choices. A score exactly equal to 0.5 is not above the stated exclusion cutoff. This source-only review grants no runtime or population-change credit.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "seurat",
@@ -85375,12 +85379,14 @@
         "matched_text": "scDblFinder",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "9e7193eb474ac7e80e9dc1405924648b0235a0ed40749df1113df4fde07b735c",
-        "use_summary": "Single-cell doublet detection.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696504/ (section: Material and methods / snRNA-seq and data analysis)"
+        "use_summary": "Detected and removed cell doublets with the R package scDblFinder before SCTransform normalization and Harmony integration in the reported snRNA-seq workflow.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696504/ (section: Material and methods / snRNA-seq and data analysis)",
+        "implementation_scope_note": "Package edition, cutoff, sample assignments, cluster settings and complete call remain unreported. Cell Ranger count generation, the gene-detection/mitochondrial criteria, Seurat normalization/integration/clustering/marker tests and sccomp composition analysis are separate stages. Do not transfer another paper's version or score criterion to this context. Source review alone does not implement those stages or qualify an execution adapter.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "sctransform",
