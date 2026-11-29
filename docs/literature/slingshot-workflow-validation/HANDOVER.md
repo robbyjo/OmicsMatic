@@ -66,4 +66,4 @@ and must not be retired. Mandatory cleanup follows validated publication; remove
 only verified compiler/source duplicates and keep original scientific evidence,
 runtimes, inputs, reports, source snapshots, failures and actual producers.
 
-Cleanup and publication closure are pending at this feature snapshot.
+Feature commit `8571b617ce9d86489e5cb3f7c702f43c4431c85e` is on GitHub main; all66 selected files were read back exactly. Pages succeeded and both development reports remain404. Cleanup removed 48901 verified temporary files (1617485043 logical bytes); observed D: free-space change was 1721204736 bytes. All187 actual producers were rehashed unchanged and saved native verification passed after cleanup. See CLEANUP.json and PUBLICATION.json. The full250-paper goal remains active. The separately checked-out local main worktree and all unrelated checkouts remain untouched.
