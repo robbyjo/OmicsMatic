@@ -1,5 +1,15 @@
 # Current checkpoint: three FINEMAP source reviews (2026-11-28)
 
+Published to GitHub main as `1052e0dad7d0a771301fb928c8dc414fba9c8d39` through
+robbyjo; all 28 files matched immutable readback. Required cleanup removed one
+private preview directory containing three exact published duplicates: 65,982
+logical bytes, with a measured D: free-space increase of 73,728 bytes. Original
+paper intake, unique plans, original failed publication bytes, license requests,
+scientific evidence, producers and runtimes remain retained. The first cleanup
+receipt's null aggregate was corrected in a separate retained receipt by summing
+its three already-recorded file sizes; no deletion was repeated. See
+[publication/cleanup/recovery details](finemap-source-review-admission/PUBLICATION-CLEANUP.json).
+
 The catalog contains 250 frozen paper identities, 453 named labels, 492 provider
 definitions and 2,743 tool-use observations. **2,037 uses are reviewed and 706
 remain pending.** Implementation remains at **189 scoped families: 37 native,
