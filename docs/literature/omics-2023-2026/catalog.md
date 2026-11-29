@@ -1,3 +1,15 @@
+# Current original HiC-Pro workflow and reviewed paper uses
+
+250 frozen papers;453 labels;492 provider definitions;2743 observations;2041 reviewed uses and702 pending;190 scoped families(37native,153upstream);242 missing labels. This checkpoint adds four primary-use reviews and one scoped upstream family; no additional native-family credit. The full objective remains active.
+
+Scoped complete standalone original HiC-Pro3.1.0 FASTQ-to-ICE execution with original source/dependency pins, whole-reference indexing, every supplied sample/library and native Java complete read-ID, class, interaction-BAM/CT, duplicate-key and raw-map audits. Full original restriction/DNase controls each retain500000pairs and the236-contig reference; Windows/Linux audits agree. Three of four original control ICE fits did not converge: exact original API replays retain all original matrix/bias bytes and withholding. The complete original restriction CLI correctly returns FAIL2. A separate generated two-sample/three-library432-pair control has four converged exact API replays and complete immutable verification on both hosts. Setup export/binding never refreshes old reports. Source coordinate-only fragment equality, strict ties, BED tail overruns, NaN biases, omitted ICE tails and DNase ignoring GET_PROCESS_SAM remain explicit. No native ICE refit, optimal mapping, historical/embedded-source interchangeability or whole-paper reproduction is claimed.
+
+**Warnings and required actions:** Read WARNINGS.md, FAILURE.json, original process stderr, native-full-audit.json and normalization/SUMMARY.json. Missing/forbidden prerequisites or unqualified requested branches mean SKIP3/exit3 and dependent analysis skipped; prepare permitted exact setup separately. Invalid input/source/integrity/capacity or any nonconverged requested normalization means FAIL2/exit2 and no complete result. Retain all original inputs, runtimes, source outputs, failed fits and exact producing JARs. Resolve the named cause before NEW output; never subset data/reference, repair names/NaN/source rows, change scientific thresholds or refresh saved identities to force passing. Original DNase supplies no interaction BAM; use its class TSVs/native reports. Source review does not establish author commands, embedded-source equivalence or whole-paper reproduction.
+
+See [qualification](../hicpro-workflow-validation/QUALIFICATION.json), [reviewed roles](../hicpro-reviewed-source-audit/ROLES.json), and [guide](../../hicpro-tools.md). Original extracted version fields remain retained; reviewed version statements are separate. Earlier availability notes remain history; the effective registry is current.
+
+---
+
 # Current FINEMAP source-use reviews
 
 250 frozen paper identities; 453 labels; 492 provider definitions; 2743 observations; 2037 reviewed uses and 706 pending. There are 189 scoped families (37 native, 152 upstream) and 243 missing labels. This checkpoint adds 3 source reviews and 0 tool-family credit. The full 250-paper objective remains active.

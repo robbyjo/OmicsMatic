@@ -48297,12 +48297,14 @@
         "matched_text": "HiC-Pro",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-expanded-primary-source-census",
         "evidence_paragraph_sha256": "0b01738130baaf6560e81e4b80026b742bddc0bffc51e1e83f6bf736b50884c7",
-        "use_summary": "Hi-C read processing.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695666/ (section: Methods / Experimental methods / Capture Micro-C)"
+        "use_summary": "Processed Capture Micro-C reads with reported HiC-Pro 3.1.0 and Bowtie2 2.4.4 against a human genome. The reported preprocessing trims reads to 50 bases and normally pools two biological replicates, with stated single-replicate exceptions. Valid contacts were subsequently selected for regions of interest and converted to maps with Cooler 0.9.1.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695666/ (section: Methods / Experimental methods / Capture Micro-C)",
+        "implementation_scope_note": "The named context does not establish the human assembly or a complete executed HiC-Pro configuration. Capture Micro-C as an assay name does not establish use of the HiC-Pro CAPTURE_TARGET branch. Trimming, replicate pooling, region selection and Cooler map construction remain separate; do not infer those choices from the current standalone runtime. This review does not admit a runtime, establish an executed author command or reproduce a complete paper.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "trimgalore",
@@ -60145,12 +60147,14 @@
         "matched_text": "HiC-Pro",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-expanded-primary-source-census",
         "evidence_paragraph_sha256": "f7291a09165f069fbf78f140f9941c4e1a161ff43327c1dda7163f755a0ec4e1",
-        "use_summary": "Hi-C read processing.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695649/ (section: Methods / Hi-ChIP data processing)"
+        "use_summary": "Processed Hi-ChIP data with HiC-Pro against the mouse mm10 reference and the reported restriction-fragment reference, then used Hichipper downstream. The reported HiC-Pro workflow removes duplicates, selects valid interactions and builds binned contact maps with default settings. Its HiC-Pro edition is unreported.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695649/ (section: Methods / Hi-ChIP data processing)",
+        "implementation_scope_note": "Default settings without a software edition do not establish the current 3.1.0 profile or a complete original command. Hichipper processing and the author reference/fragment preparation are separate. Do not silently assign an edition, digestion recipe, bin grid or historical configuration. This review does not admit a runtime, establish an executed author command or reproduce a complete paper.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "macs",
@@ -85111,12 +85115,14 @@
         "matched_text": "HiC-Pro",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-expanded-primary-source-census",
         "evidence_paragraph_sha256": "1b4fceedd203637c30a26e70d3136361ce540e2adfa1676b69ef55a42f1a9b8e",
-        "use_summary": "Hi-C read processing.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696504/ (section: Material and methods / Hi-C and data analysis)"
+        "use_summary": "Reports HiC-Pro 3.1.0 within nf-core/hic 2.1.0 for Arima Hi-C processing against GRCh38, with an Arima digestion setting, HiCExplorer TAD caller and minimum mapping quality 10. The paragraph also reports Bowtie2 alignment settings. Cooler maps, ICE, HiCExplorer, differential-contact analysis and later TAD/compartment interpretation form a broader workflow.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696504/ (section: Material and methods / Hi-C and data analysis)",
+        "implementation_scope_note": "The reported standalone edition and nf-core/hic attribution do not establish that the unmodified standalone 3.1.0 source was executed: embedded-source correspondence remains unresolved. Preserve the original paragraph and its en-dash spelling in the reported alignment flag; do not silently repair it into an executed author command. Cooler resolutions, HiCExplorer/ICE, diffHic/edgeR models and TAD/compartment work remain separate. This review does not admit a runtime, establish an executed author command or reproduce a complete paper.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "limma",
@@ -90526,12 +90532,14 @@
         "matched_text": "HiC-Pro",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-expanded-primary-source-census",
         "evidence_paragraph_sha256": "cc84f1cae175d82dd620644b12d6de667a9c059f85ee9fadd6522abb54872f7d",
-        "use_summary": "Hi-C read processing.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447089/ (section: Methods / Chromatin interaction analysis)"
+        "use_summary": "Used HiC-Pro to identify valid Hi-C interactions and filter invalid contacts for the cucumber CG88 data. HiCExplorer subsequently generated contact heat maps at 150 kb resolution. The HiC-Pro edition is unreported.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447089/ (section: Methods / Chromatin interaction analysis)",
+        "implementation_scope_note": "The plant dataset does not establish a human reference, a specific original HiC-Pro edition, a digestion/configuration recipe or a complete author command. The 150 kb heat-map resolution belongs to the reported HiCExplorer step; do not silently assign it as the entire HiC-Pro bin grid. This review does not admit a runtime, establish an executed author command or reproduce a complete paper.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "hifiasm",

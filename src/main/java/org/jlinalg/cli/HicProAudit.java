@@ -1,0 +1,91 @@
+/* Copyright (C) 2026 JLinAlg contributors; SPDX-License-Identifier: GPL-3.0-or-later */
+package org.jlinalg.cli;
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
+import java.util.*;
+import htsjdk.samtools.*;
+import org.jlinalg.omics.contact.*;
+import static org.jlinalg.cli.NextflowFiles.*;
+import static org.jlinalg.omics.contact.HicProRestrictionClassifier.*;
+
+/** Complete captured FASTQ/mapping/classification and original raw-map contracts. Fits remain original. */
+final class HicProAudit {
+    private HicProAudit(){ }
+    static final Map<Kind,String> EXT=Map.of(Kind.VI,"validPairs",Kind.DE,"DEPairs",Kind.RE,"REPairs",Kind.SC,"SCPairs",Kind.SI,"SinglePairs",Kind.FILT,"FiltPairs",Kind.DUMP,"DumpPairs");
+    static final Map<Kind,String> STAT=Map.of(Kind.VI,"Valid_interaction_pairs",Kind.DE,"Dangling_end_pairs",Kind.RE,"Religation_pairs",Kind.SC,"Self_Cycle_pairs",Kind.SI,"Single-end_pairs",Kind.FILT,"Filtered_pairs",Kind.DUMP,"Dumped_pairs");
+    static void require(boolean condition,String message)throws IOException{if(!condition)throw new IOException(message);}
+    static String stem(Path fastq)throws IOException{String name=fastq.getFileName().toString();for(String ending:List.of(".fastq.gz",".fq.gz",".fastq",".fq"))if(name.endsWith(ending))return name.substring(0,name.length()-ending.length());throw new IOException("Unrecognized original FASTQ suffix");}
+    static Map<String,Long> stats(Path path,HicProRequest.Capacity capacity,Runnable cancellation)throws IOException {
+        var result=new LinkedHashMap<String,Long>();try(var lines=new HicProIo.Lines(path,capacity,false,cancellation)){String row;while((row=lines.next())!=null){if(row.isEmpty()||row.startsWith("#"))continue;String[] fields=row.split("\t",-1);if(fields.length<2||!fields[1].matches("0|[1-9][0-9]*"))throw new IOException("Invalid original HiC-Pro count statistic");long count;try{count=Long.parseLong(fields[1]);}catch(NumberFormatException invalid){throw new IOException("Original count overflow",invalid);}if(result.put(fields[0],count)!=null)throw new IOException("Repeated original statistic: "+fields[0]);}}return result;
+    }
+    static long count(Map<String,Long> stats,String key)throws IOException{Long count=stats.get(key);if(count==null)throw new IOException("Missing complete original statistic: "+key);return count;}
+    private static void dictionary(SAMFileHeader header,Map<String,Long> sizes)throws IOException {
+        var found=new LinkedHashMap<String,Long>();for(var sequence:header.getSequenceDictionary().getSequences())if(found.put(sequence.getSequenceName(),(long)sequence.getSequenceLength())!=null)throw new IOException("Repeated original BAM reference identifier");require(found.equals(sizes),"Complete original BAM reference dictionary differs from the entire captured reference");
+    }
+    private static void alignment(SAMRecord record,Map<String,Long> sizes)throws IOException {
+        if(record.getReadUnmappedFlag())return;Long length=sizes.get(record.getReferenceName());require(length!=null&&record.getAlignmentStart()>0&&record.getAlignmentEnd()<=length&&record.getAlignmentEnd()>=record.getAlignmentStart(),"Original mapped read is outside the complete reference");require(record.getCigar()!=null&&!record.getCigar().isEmpty()&&record.getCigar().getReadLength()==record.getReadLength(),"Original CIGAR/query span differs");
+    }
+    private record BamCounts(long records,long mapped){ }
+    private static BamCounts mapped(Path bam,Map<String,Long> sizes,BufferedWriter mappedNames,HicProRequest.Capacity capacity,Runnable cancellation)throws IOException {
+        HicProIo.State original=HicProIo.state(bam,capacity.fileBytes());long records=0,mapped=0;
+        try(var reader=SamReaderFactory.makeDefault().validationStringency(ValidationStringency.LENIENT).open(bam);var iterator=reader.iterator()){
+            dictionary(reader.getFileHeader(),sizes);while(iterator.hasNext()){cancellation.run();SAMRecord record=iterator.next();if(++records>capacity.reads())throw new IOException("Whole original mapped-read record capacity exceeded");alignment(record,sizes);if(!record.getReadUnmappedFlag()){mapped++;if(mappedNames!=null){mappedNames.write(record.getReadName());mappedNames.write('\n');}}}
+        }finally{original.verify();}return new BamCounts(records,mapped);
+    }
+    private static long unmapped(Path fastq,BufferedWriter names,HicProRequest.Capacity capacity,Runnable cancellation)throws IOException {
+        long count=0;try(var lines=new HicProIo.Lines(fastq,capacity,false,cancellation)){String header;while((header=lines.next())!=null){if(++count>capacity.reads())throw new IOException("Whole original unmapped FASTQ population exceeds capacity");var read=HicProData.read(header,lines);names.write(read.originalName());names.write('\n');}}return count;
+    }
+    static void annotation(SAMRecord original,SAMRecord annotated,Kind kind)throws IOException{
+        if(original.getAttribute("CT")!=null)throw new IOException("Original classifier appends CT to preexisting tags; an existing CT needs its separate source contract, without overwriting it");var expected=original.deepCopy();expected.setAttribute("CT",kind.name());if(!expected.getSAMString().equals(annotated.getSAMString()))throw new IOException("Original interaction BAM record/CT classification differs; preserve every source BAM field");
+    }
+    static Map<String,Object> run(HicProOriginalFiles source,Path fasta,Path sizes,Path fragmentFile,Map<String,List<HicProRequest.Library>> samples,String indexName,HicProRequest.Science science,HicProRequest.Capacity capacity,Path newScratch,Runnable cancellation)throws IOException {
+        Files.createDirectory(newScratch);var reference=HicProData.reference(fasta,sizes,capacity,cancellation);Index fragments=null;
+        if(science.protocol()==HicProRequest.Protocol.RESTRICTION)try(var reader=Files.newBufferedReader(fragmentFile,StandardCharsets.UTF_8)){fragments=Index.readBed(reader,capacity.fragments(),capacity.lineBytes(),capacity.decodedBytes());}
+        var reports=new ArrayList<Map<String,Object>>();long totalPairs=0;
+        for(var sample:samples.entrySet()){
+            cancellation.run();String id=sample.getKey();Path scratch=Files.createDirectory(newScratch.resolve(id));Path allIds=scratch.resolve("complete-read-ids.tsv"),keys=scratch.resolve("source-join-keys.tsv"),firstIds=scratch.resolve("first-read-ids.tsv"),secondIds=scratch.resolve("second-read-ids.tsv");var reads=HicProData.fastqs(sample.getValue(),allIds,keys,firstIds,secondIds,capacity,cancellation);totalPairs=Math.addExact(totalPairs,reads.pairs());if(totalPairs>capacity.reads())throw new IOException("Entire original cohort read-pair capacity exceeded");
+            var selectedIds=scratch.resolve("selected-pair-read-ids.tsv");var validFiles=new ArrayList<Path>();long[] global=new long[2],merged=new long[2],globalTotal=new long[2];var sampleClassCounts=new EnumMap<Kind,Long>(Kind.class);for(Kind k:Kind.values())sampleClassCounts.put(k,0L);var classReports=new ArrayList<Map<String,Object>>();
+            for(int mate=0;mate<2;mate++){
+                Path names=scratch.resolve("source-global-mate-"+mate+"-ids.tsv");try(var writer=Files.newBufferedWriter(names,StandardCharsets.UTF_8,StandardOpenOption.CREATE_NEW)){
+                    for(var library:sample.getValue()){
+                        String readStem=stem(mate==0?library.first():library.second())+"_"+indexName;
+                        var mapped=mapped(source.file("bowtie_results/bwt2_global/"+id+"/"+readStem+".bwt2glob.bam"),reference.sizes(),writer,capacity,cancellation);global[mate]=Math.addExact(global[mate],mapped.mapped());long unaligned=unmapped(source.file("bowtie_results/bwt2_global/"+id+"/"+readStem+".bwt2glob.unmap.fastq"),writer,capacity,cancellation);globalTotal[mate]=Math.addExact(globalTotal[mate],Math.addExact(mapped.mapped(),unaligned));
+                        merged[mate]=Math.addExact(merged[mate],mapped(source.file("bowtie_results/bwt2/"+id+"/"+readStem+".bwt2merged.bam"),reference.sizes(),null,capacity,cancellation).mapped());
+                    }
+                }
+                require(globalTotal[mate]==reads.pairs(),"Whole source global mapped/unmapped population differs from FASTQs");HicProRows.compare(mate==0?firstIds:secondIds,names,scratch.resolve("global-mate-"+mate+"-identity"),capacity,cancellation);
+            }
+            try(var selected=Files.newBufferedWriter(selectedIds,StandardCharsets.UTF_8,StandardOpenOption.CREATE_NEW)){
+                int libraryIndex=0;for(var library:sample.getValue()){
+                    String first=stem(library.first());int marker=first.indexOf(science.firstExtension());String base=first.substring(0,marker)+first.substring(marker+science.firstExtension().length())+"_"+indexName+".bwt2pairs";String prefix="hic_results/data/"+id+"/"+base;Path bam=source.file("bowtie_results/bwt2/"+id+"/"+base+".bam");Path work=Files.createDirectory(scratch.resolve("library-"+libraryIndex++));
+                    var counts=new EnumMap<Kind,Long>(Kind.class);var orientations=new TreeMap<String,Long>();var writers=new EnumMap<Kind,BufferedWriter>(Kind.class);for(Kind kind:Kind.values())counts.put(kind,0L);List<Kind> kinds=science.protocol()==HicProRequest.Protocol.RESTRICTION?List.of(Kind.VI,Kind.DE,Kind.RE,Kind.SC,Kind.SI,Kind.FILT,Kind.DUMP):List.of(Kind.VI,Kind.SI,Kind.FILT,Kind.DUMP);for(Kind kind:kinds)writers.put(kind,Files.newBufferedWriter(work.resolve(kind.name()+".expected.tsv"),StandardCharsets.UTF_8,StandardOpenOption.CREATE_NEW));
+                    long pairs=0,omissions=0,equal=0,ambiguous=0,missing=0,differentNames=0;HicProIo.State original=HicProIo.state(bam,capacity.fileBytes());
+                    boolean checksAnnotation=science.protocol()==HicProRequest.Protocol.RESTRICTION&&science.processBam();
+                    try(var reader=SamReaderFactory.makeDefault().validationStringency(ValidationStringency.LENIENT).open(bam);var iterator=reader.iterator();var annotatedReader=checksAnnotation?SamReaderFactory.makeDefault().validationStringency(ValidationStringency.LENIENT).open(source.file(prefix+"_interaction.bam")):null;var annotated=annotatedReader==null?null:annotatedReader.iterator()){
+                        if(annotatedReader!=null)dictionary(annotatedReader.getFileHeader(),reference.sizes());dictionary(reader.getFileHeader(),reference.sizes());while(iterator.hasNext()){
+                            cancellation.run();SAMRecord a=iterator.next();require(iterator.hasNext(),"Truncated original mapped BAM mate pair");SAMRecord b=iterator.next();alignment(a,reference.sizes());alignment(b,reference.sizes());if(++pairs>capacity.reads())throw new IOException("Whole original classified pair population exceeds capacity");var classified=HicProData.classify(a,b,fragments,science);counts.merge(classified.kind(),1L,Math::addExact);if(classified.orientation()!=null)orientations.merge(classified.orientation(),1L,Math::addExact);if(!a.getReadName().equals(b.getReadName()))differentNames++;selected.write(a.getReadName());selected.write('\n');selected.write(b.getReadName());selected.write('\n');
+                            if(classified.row()!=null){writers.get(classified.kind()).write(classified.row());writers.get(classified.kind()).write('\n');}else omissions++;if(classified.equalCoordinatesAcrossChromosomes())equal++;if(classified.ambiguousFragment())ambiguous++;if(classified.missingFragment())missing++;
+                            if(annotated!=null){require(annotated.hasNext(),"Original interaction BAM is incomplete");annotation(a,annotated.next(),classified.kind());require(annotated.hasNext(),"Original interaction BAM lacks a mate");annotation(b,annotated.next(),classified.kind());}
+                        }
+                        if(annotated!=null)require(!annotated.hasNext(),"Original interaction BAM has extra records");
+                    }finally{original.verify();for(var writer:writers.values())writer.close();}
+                    validFiles.add(source.file(prefix+".validPairs"));var originalStats=stats(source.file(prefix+".RSstat"),capacity,cancellation);for(Kind kind:kinds){require(count(originalStats,STAT.get(kind))==counts.get(kind),"Native/original classification count differs: "+kind);sampleClassCounts.merge(kind,counts.get(kind),Math::addExact);HicProRows.compare(work.resolve(kind.name()+".expected.tsv"),source.file(prefix+"."+EXT.get(kind)),work.resolve("rows-"+kind),capacity,cancellation);}for(String orientation:List.of("FF","RR","RF","FR"))require(count(originalStats,"Valid_interaction_pairs_"+orientation)==orientations.getOrDefault(orientation,0L),"Native/original valid orientation count differs");
+                    var paired=stats(source.file("bowtie_results/bwt2/"+id+"/"+base+".pairstat"),capacity,cancellation);require(count(paired,"Reported_pairs")==pairs,"Original paired/classified complete BAM population differs");var report=new LinkedHashMap<String,Object>();report.put("paired_bam",base+".bam");report.put("complete_pairs",pairs);var values=new TreeMap<String,Long>();counts.forEach((k,v)->values.put(k.name(),v));report.put("classes",values);report.put("orientations",orientations);report.put("source_writer_omitted_rows",omissions);report.put("source_coordinate_equal_trans_pairs",equal);report.put("ambiguous_fragment_pairs",ambiguous);report.put("mapped_missing_fragment_pairs",missing);report.put("different_original_mate_names_retained",differentNames);report.put("source_interaction_BAM_all_records_CT_and_fields_verified",checksAnnotation);report.put("source_DNase_ignores_requested_process_BAM_flag",science.protocol()==HicProRequest.Protocol.DNASE&&science.processBam());classReports.add(report);
+                }
+            }
+            var subset=HicProRows.subset(allIds,selectedIds,scratch.resolve("complete-pair-ID-membership"),capacity,cancellation);String statBase="hic_results/stats/"+id+"/"+id;var pairStats=stats(source.file(statBase+".mpairstat"),capacity,cancellation);long partition=0;for(String key:List.of("Unmapped_pairs","Low_qual_pairs","Unique_paired_alignments","Multiple_pairs_alignments","Pairs_with_singleton"))partition=Math.addExact(partition,count(pairStats,key));require(count(pairStats,"Total_pairs_processed")==reads.pairs()&&partition==reads.pairs(),"Complete original paired-read partition differs from the full cohort");
+            for(int mate=0;mate<2;mate++){String suffix=mate==0?"R1":"R2";var mapping=stats(source.file(statBase+"_"+suffix+".mmapstat"),capacity,cancellation);require(count(mapping,"total_"+suffix)==reads.pairs()&&count(mapping,"global_"+suffix)==global[mate]&&count(mapping,"mapped_"+suffix)==merged[mate]&&Math.addExact(count(mapping,"global_"+suffix),count(mapping,"local_"+suffix))==merged[mate],"Native/original whole mapped-read counts differ: "+suffix);}
+            var mergedStats=stats(source.file(statBase+".mRSstat"),capacity,cancellation);for(Kind kind:Kind.values())if(science.protocol()==HicProRequest.Protocol.RESTRICTION||List.of(Kind.VI,Kind.SI,Kind.FILT,Kind.DUMP).contains(kind))require(count(mergedStats,STAT.get(kind))==sampleClassCounts.get(kind),"Original merged class population differs");
+            List<Long> resolutions=science.bins().stream().map(Integer::longValue).toList();HicProContactAudit.Result contacts;Path allValid=source.file("hic_results/data/"+id+"/"+id+".allValidPairs");try(var input=Files.newBufferedReader(allValid,StandardCharsets.UTF_8)){contacts=HicProRawMaps.inspect(input,reference.sizes(),resolutions,null,new HicProContactAudit.Limits(capacity.reads(),capacity.bins(),capacity.pixels(),capacity.lineBytes(),capacity.decodedBytes()));}
+            var dedup=HicProDedupAudit.run(validFiles,allValid,science.removeDuplicates(),scratch.resolve("full-duplicate-selection"),capacity,cancellation);var merge=stats(source.file(statBase+"_allValidPairs.mergestat"),capacity,cancellation);require(count(merge,"valid_interaction")==sampleClassCounts.get(Kind.VI)&&count(merge,"valid_interaction_rmdup")==contacts.pairs()&&count(merge,"cis_interaction")==contacts.cisPairs()&&count(merge,"trans_interaction")==contacts.transPairs(),"Complete original merged contact count mass differs");var matrices=new ArrayList<Map<String,Object>>();
+            for(var expected:contacts.matrices()){
+                String base="hic_results/matrix/"+id+"/raw/"+expected.binSize()+"/"+id+"_"+expected.binSize();HicProRawMaps.Verified verified;
+                try(var bed=Files.newBufferedReader(source.file(base+"_abs.bed"),StandardCharsets.UTF_8);var matrix=Files.newBufferedReader(source.file(base+".matrix"),StandardCharsets.UTF_8)){verified=HicProRawMaps.verify(expected,bed,matrix,new HicProContactAudit.Limits(capacity.reads(),capacity.bins(),capacity.pixels(),capacity.lineBytes(),capacity.decodedBytes()));}
+                String iced="hic_results/matrix/"+id+"/iced/"+expected.binSize()+"/"+id+"_"+expected.binSize()+"_iced.matrix";var ice=HicProIceAudit.inspect(expected,source.file(iced),source.file(iced+".biases"),capacity,cancellation);matrices.add(Map.of("bin_size",expected.binSize(),"complete_bins",verified.bins(),"complete_pixels",verified.pixels(),"count_mass",verified.pairs(),"source_BED_tail_overruns_preserved",verified.sourceBedTailOverruns(),"original_ICE_files_retained",true,"ICE_representation",ice));
+            }
+            reports.add(Map.of("sample",id,"input_pairs",reads.pairs(),"input_bases_first",reads.firstBases(),"input_bases_second",reads.secondBases(),"different_original_mate_names_retained",reads.matePairsWithDifferentOriginalNames(),"libraries",classReports,"mapped_pair_membership",subset,"valid_contacts",contacts.pairs(),"duplicate_selection",dedup,"raw_matrices",matrices));
+        }
+        return Map.of("samples",reports,"whole_input_pairs",totalPairs,"reference_contigs",reference.sizes().size(),"reference_bases",reference.bases(),"ambiguous_reference_letters_preserved",reference.ambiguousBases(),"malformed_fragment_lines",fragments==null?List.of():fragments.malformedBedLines(),"source_global_read_name_multisets_checked",true,"independent_mapping_optimality_certified",false,"independent_ICE_refit",false,"whole_goal_complete",false);
+    }
+}

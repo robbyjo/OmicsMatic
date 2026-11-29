@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "runtime_profile": "linux-x86_64-hicpro-3.1.0-original-conda-pins",
+  "runtime_home": "/REPLACE/exact-hicpro-runtime",
+  "runtime_setup_report": "/REPLACE/new-runtime-report.json",
+  "reference": {
+    "fasta": "/REPLACE/complete-reference.fa",
+    "chrom_sizes": "/REPLACE/complete.chrom.sizes",
+    "fragments": null,
+    "assembly_label": "EXAMPLE ONLY: replace with the actual complete reference provenance and whole cohort; these explicit DNase software-control settings are not an author recipe"
+  },
+  "samples": [
+    {
+      "id": "complete-one",
+      "libraries": [
+        {
+          "fastq_1": "/REPLACE/complete-one/dense_L001_R1.fastq",
+          "fastq_2": "/REPLACE/complete-one/dense_L001_R2.fastq"
+        },
+        {
+          "fastq_1": "/REPLACE/complete-one/dense_L002_R1.fastq",
+          "fastq_2": "/REPLACE/complete-one/dense_L002_R2.fastq"
+        }
+      ]
+    },
+    {
+      "id": "complete-two",
+      "libraries": [
+        {
+          "fastq_1": "/REPLACE/complete-two/dense_L001_R1.fastq",
+          "fastq_2": "/REPLACE/complete-two/dense_L001_R2.fastq"
+        }
+      ]
+    }
+  ],
+  "science": {
+    "protocol": "DNASE",
+    "pair1_ext": "_R1",
+    "pair2_ext": "_R2",
+    "cpus": 2,
+    "sort_ram": "512M",
+    "min_mapq": 10,
+    "bowtie2_global_options": [
+      "--very-sensitive",
+      "-L",
+      "30",
+      "--score-min",
+      "L,-0.6,-0.2",
+      "--end-to-end",
+      "--reorder"
+    ],
+    "bowtie2_local_options": [
+      "--very-sensitive",
+      "-L",
+      "20",
+      "--score-min",
+      "L,-0.6,-0.2",
+      "--end-to-end",
+      "--reorder"
+    ],
+    "ligation_site": "",
+    "min_fragment_size": null,
+    "max_fragment_size": null,
+    "min_insert_size": null,
+    "max_insert_size": null,
+    "min_cis_distance": 0,
+    "all_interaction_classes": true,
+    "process_bam": true,
+    "remove_singleton": true,
+    "remove_multiple": true,
+    "remove_duplicates": false,
+    "bin_sizes": [
+      1000,
+      2000
+    ],
+    "matrix_format": "upper",
+    "max_iterations": 100,
+    "filter_low_count_fraction": 0.02,
+    "filter_high_count_fraction": 0,
+    "epsilon": 0.1,
+    "allele_specific_snp": null,
+    "capture_target": null
+  },
+  "capacity": {
+    "file_bytes": 2147483648,
+    "decoded_bytes": 8589934592,
+    "line_bytes": 1048576,
+    "read_pairs": 1000000,
+    "fragments": 1000000,
+    "bins": 1000000,
+    "pixels": 10000000,
+    "bundle_bytes": 34359738368,
+    "bundle_members": 200000
+  },
+  "process": {
+    "wall_seconds": 3600,
+    "address_space_bytes": 17179869184,
+    "cpu_seconds": 3600,
+    "file_bytes": 2147483648,
+    "open_files": 1024,
+    "workspace_bytes": 17179869184,
+    "files": 100000,
+    "processes": 128,
+    "threads": 1024,
+    "rss_bytes": 8589934592,
+    "monitor_millis": 1000
+  }
+}
