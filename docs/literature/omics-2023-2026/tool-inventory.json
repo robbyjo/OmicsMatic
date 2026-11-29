@@ -33237,19 +33237,87 @@
     "name": "MungeSumstats",
     "pattern": "(?<![A-Za-z0-9_])MungeSumstats(?![A-Za-z0-9_])",
     "role": "GWAS summary-statistic formatting, QC and genome-build harmonization",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Paper-specific formatting, allele/strand/reference rules and R workflow orchestration require separate integration; coordinate mapping alone does not implement this package.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/MungeSumstatsToolsCli.java",
+    "coverage_note": "Unchanged MungeSumstats1.10.1 performs complete requested summary-statistic formatting/QC with explicit GRCh37/GRCh38 and dbSNP144/155 references. Original column/ID inference, allele changes, imputation and filters remain source operations with whole original inputs, outputs, indicators and exclusion logs retained. Known premature original-parser reads remain FAIL2 even when a returned table is finite; the original IEU partial capture is retained unreportable. Native Java checks all exported finite critical statistics, requested forced signed-Z relationships and original numerical sample-size/allele-swap controls. Conversion uses complete original bundled Ensembl chains dated2022-11-25 through the unchanged existing-cache branch. Numerical, integrity and whole-capacity failures remain FAIL2; missing/forbidden/unqualified prerequisites skip dependent analysis with SKIP3. Paper versions, reference releases and exact arguments are unreported. Independent full QC/reference-allele reconstruction, raw-RDS decode, downstream TWAS/FUMA, METAL/LDSC, instrument selection/MR and whole-paper reproduction are not established.",
     "paper_count": 3,
     "papers": [
       "P019",
       "P120",
       "P189"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Paper-specific formatting, allele/strand/reference rules and R workflow orchestration require separate integration; coordinate mapping alone does not implement this package.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/MungeSumstatsToolsCli.java",
+    "implementation_scope": "Unchanged MungeSumstats1.10.1 performs complete requested summary-statistic formatting/QC with explicit GRCh37/GRCh38 and dbSNP144/155 references. Original column/ID inference, allele changes, imputation and filters remain source operations with whole original inputs, outputs, indicators and exclusion logs retained. Known premature original-parser reads remain FAIL2 even when a returned table is finite; the original IEU partial capture is retained unreportable. Native Java checks all exported finite critical statistics, requested forced signed-Z relationships and original numerical sample-size/allele-swap controls. Conversion uses complete original bundled Ensembl chains dated2022-11-25 through the unchanged existing-cache branch. Numerical, integrity and whole-capacity failures remain FAIL2; missing/forbidden/unqualified prerequisites skip dependent analysis with SKIP3. Paper versions, reference releases and exact arguments are unreported. Independent full QC/reference-allele reconstruction, raw-RDS decode, downstream TWAS/FUMA, METAL/LDSC, instrument selection/MR and whole-paper reproduction are not established.",
+    "validation_note": "Unchanged MungeSumstats1.10.1 performs complete requested summary-statistic formatting/QC with explicit GRCh37/GRCh38 and dbSNP144/155 references. Original column/ID inference, allele changes, imputation and filters remain source operations with whole original inputs, outputs, indicators and exclusion logs retained. Known premature original-parser reads remain FAIL2 even when a returned table is finite; the original IEU partial capture is retained unreportable. Native Java checks all exported finite critical statistics, requested forced signed-Z relationships and original numerical sample-size/allele-swap controls. Conversion uses complete original bundled Ensembl chains dated2022-11-25 through the unchanged existing-cache branch. Numerical, integrity and whole-capacity failures remain FAIL2; missing/forbidden/unqualified prerequisites skip dependent analysis with SKIP3. Paper versions, reference releases and exact arguments are unreported. Independent full QC/reference-allele reconstruction, raw-RDS decode, downstream TWAS/FUMA, METAL/LDSC, instrument selection/MR and whole-paper reproduction are not established.",
+    "workflow_qualification": "docs/literature/mungesumstats-workflow-validation/QUALIFICATION.json",
+    "source_review_qualification": "docs/literature/mungesumstats-source-audit/SOURCE-REVIEW.json",
+    "paper_role_qualification": {
+      "P019": {
+        "paper_id": "P019",
+        "doi": "10.1038/s41586-026-10836-6",
+        "pmcid": "PMC13600940",
+        "anchors": [
+          {
+            "paper_id": "P019",
+            "paragraph_index": 45,
+            "section": "Methods / S-TWAS using summary statistics",
+            "paragraph_sha256": "c8fa03312b72345041b23390d11a4f6594487d8ebd676edf2ff78c5de57d2558"
+          },
+          {
+            "paper_id": "P019",
+            "paragraph_index": 47,
+            "section": "Methods / Enrichment of novel genes",
+            "paragraph_sha256": "9c8118766b33f79a66d1bf621a682101a9b9442e99509b3e236662890cd24e35"
+          }
+        ],
+        "reported_package_version": null,
+        "reported_dbSNP_version": null,
+        "reported_chain_release": null,
+        "use_summary": "Standardized GWAS summary-statistic format and updated SNP cluster identifiers before summary TWAS; separately lifted prepared summaries to GRCh37 for FUMA/MAGMA.",
+        "implementation_scope_note": "The paper does not establish a MungeSumstats edition, dbSNP release, complete formatting arguments or chain release. The effective-sample-size formula, summary imputation, S-PrediXcan, FUMA/MAGMA and novelty/enrichment tests are separate stages. Original source-dependent QC and liftover require their own runtime qualification; a coordinate mapper or numerical component alone does not implement the package.",
+        "whole_paper_review_open": true
+      },
+      "P120": {
+        "paper_id": "P120",
+        "doi": "10.1038/s41588-025-02410-z",
+        "pmcid": "PMC12695664",
+        "anchors": [
+          {
+            "paper_id": "P120",
+            "paragraph_index": 24,
+            "section": "Methods / Cohorts, association testing and meta-analysis",
+            "paragraph_sha256": "ca14f3d1d2c35c01392e07c6bf99d608a9cdc5a447994400246ac7557393233d"
+          }
+        ],
+        "reported_package_version": null,
+        "reported_dbSNP_version": null,
+        "reported_chain_release": null,
+        "use_summary": "Used MungeSumstats to harmonize genome builds between cohort GWAS summary statistics in thyroid-trait meta-analyses.",
+        "implementation_scope_note": "Direction, chain, reference release, package edition and exact arguments remain unreported in the named context. Cohort QC, inverse-variance METAL pooling and LDSC-intercept standard-error adjustment are separate operations.",
+        "whole_paper_review_open": true
+      },
+      "P189": {
+        "paper_id": "P189",
+        "doi": "10.1016/j.ajhg.2024.10.008",
+        "pmcid": "PMC11639085",
+        "anchors": [
+          {
+            "paper_id": "P189",
+            "paragraph_index": 9,
+            "section": "Material and methods / Genetic instrument selection and primary mendelian randomization analysis",
+            "paragraph_sha256": "7d1d20ec44cb7e3e7e612eaf7f62ea5371997543fd6653a8b649dc272b575256"
+          }
+        ],
+        "reported_package_version": null,
+        "reported_dbSNP_version": null,
+        "reported_chain_release": null,
+        "use_summary": "Processed proteomic-study genetic associations with MungeSumstats using GRCh37 coordinates before selecting instruments for Mendelian randomization.",
+        "implementation_scope_note": "This context establishes processing in Build37, not a specific liftover direction, reference release, package edition or full QC command. Protein-to-UniProt mapping, significance and MHC selection, LD clumping, instrument-strength thresholds and cis/trans classification are separate stages. No author dataset is filtered or changed by this source audit.",
+        "whole_paper_review_open": true
+      }
+    },
+    "source_review_status": "three-primary-roles; P019-expanded; P189-new; scoped-original110-qualified; whole-paper-review-open"
   },
   {
     "id": "jalview",

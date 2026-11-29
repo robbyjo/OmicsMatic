@@ -1,0 +1,78 @@
+{
+  "schema_version": 2,
+  "status": "VALID_PRIOR_SCIENTIFIC_CALLS_RETAINED_NEW_PARSER_FAILURE_POSTCONDITION_REQUIRED",
+  "retained_producer_before_parser_guard": {
+    "bytes": 236968647,
+    "sha256": "45ee145771e94804a86923769f6c7725ab4a26a8627fbab00c314a29006d4e14"
+  },
+  "current_producer": {
+    "bytes": 236969447,
+    "sha256": "587eaee0a96a4618acb5e1e6e9a7dbe47f41eb4c9ad72d902ce31dea0aafee1c"
+  },
+  "added_JAR_entries": [],
+  "removed_JAR_entries": [],
+  "changed_JAR_entries": [
+    "org/jlinalg/cli/MungeSumstatsToolsCli.class",
+    "org/jlinalg/omics/mungesumstats/SETUP.md",
+    "org/jlinalg/omics/mungesumstats/workflow.R"
+  ],
+  "all_other_JAR_entry_bytes_identical": true,
+  "all_original_scientific_calls_and_parameters_unchanged": true,
+  "only_new_parser_failure_admission_guard_and_warning_notices": true,
+  "valid_controls_reused_under_their_actual_producers_without_resealing": true,
+  "reused_controls_have_no_premature_parser_warning": true,
+  "earlier_sample_API_correction_proof": {
+    "path": "build/tool-audit-933/packaged-qualification-4/WORKFLOW-REUSE-PROOF.json",
+    "identity": {
+      "bytes": 1321,
+      "sha256": "242198ef489ff4e27df95ad81ffda7a5c99066e6dd660ffb1fdadd3d58ed8217"
+    },
+    "proof": {
+      "status": "UNCHANGED_ADAPTER_AND_UPSTREAM_ASSETS_VALID_PRIOR_CONTROLS_RETAINED",
+      "old_actual_producer": {
+        "bytes": 236964863,
+        "sha256": "3de01a55b00f7a12d737c1c25042d229a543cd24dca2e220e64d7813682a0584"
+      },
+      "current_actual_producer": {
+        "bytes": 236968647,
+        "sha256": "45ee145771e94804a86923769f6c7725ab4a26a8627fbab00c314a29006d4e14"
+      },
+      "added_JAR_entries": [
+        "org/jlinalg/genetics/MungeSumstatsMean$Wide.class",
+        "org/jlinalg/genetics/MungeSumstatsMean.class"
+      ],
+      "removed_JAR_entries": [],
+      "changed_JAR_entries": [
+        "org/jlinalg/genetics/MungeSumstatsMath$Effect.class",
+        "org/jlinalg/genetics/MungeSumstatsMath$SampleSize.class",
+        "org/jlinalg/genetics/MungeSumstatsMath.class"
+      ],
+      "all_other_JAR_entry_bytes_identical": true,
+      "all_adapter_and_original_workflow_assets_byte_identical": true,
+      "source_Z_and_effect_methods_and_helpers_byte_identical": true,
+      "native_sample_size_API_not_called_by_R_workflows": true,
+      "all_original_results_and_actual_producing_paths_retained": true,
+      "no_saved_identity_refreshed": true,
+      "reason": "Corrected only standalone sampleSizes mean arithmetic. The current artifact also passed the full default original workflow. Retain earlier valid unchanged R controls under their actual original JAR rather than repeat them."
+    }
+  },
+  "literal_source_checks": {
+    "original_R_call_and_arguments_unchanged_after_exact_guard_insertion_removal": true,
+    "inserted_post_return_guard": {
+      "bytes": 1081,
+      "sha256": "20bc81cd39ca6e01d05186a01ffdf4d306b0910965905c0ecaa371b0e14f4355"
+    },
+    "Java_source_line_endings": {
+      "before_CRLF": 95,
+      "after_CRLF": 0,
+      "comparison_normalizes_only_CRLF_to_LF": true
+    },
+    "Java_execute_and_portable_verify_bodies_identical_after_explicit_EOL_normalization": true
+  },
+  "current_complete_valid_input_and_original_IEU_refusal_controls_required": true,
+  "earlier_malformed_IEU_capture_retained_unreportable": true,
+  "no_upstream_source_or_input_patch": true,
+  "no_saved_identity_refresh": true,
+  "qualification_pending": true,
+  "whole_goal_complete": false
+}

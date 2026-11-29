@@ -2502,8 +2502,15 @@
       "doi": "10.1038/s41586-026-10836-6",
       "tool_id": "mungesumstats",
       "evidence_paragraph_sha256": "9c8118766b33f79a66d1bf621a682101a9b9442e99509b3e236662890cd24e35",
-      "use_summary": "Used liftover within MungeSumstats to convert GWAS summaries to GRCh37 as required by FUMA/MAGMA before defining novel gene-trait associations.",
-      "implementation_scope_note": "R-package orchestration is distinct from direct UCSC executable evidence. FUMA/MAGMA settings, gene universe and FDR/novelty definitions are separate; a Java coordinate mapper does not implement full MungeSumstats QC."
+      "use_summary": "Standardized GWAS summary-statistic format and updated SNP cluster identifiers before summary TWAS; separately lifted prepared summaries to GRCh37 for FUMA/MAGMA.",
+      "implementation_scope_note": "The paper does not establish a MungeSumstats edition, dbSNP release, complete formatting arguments or chain release. The effective-sample-size formula, summary imputation, S-PrediXcan, FUMA/MAGMA and novelty/enrichment tests are separate stages. Original source-dependent QC and liftover require their own runtime qualification; a coordinate mapper or numerical component alone does not implement the package.",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 45,
+          "section": "Methods / S-TWAS using summary statistics",
+          "paragraph_sha256": "c8fa03312b72345041b23390d11a4f6594487d8ebd676edf2ff78c5de57d2558"
+        }
+      ]
     },
     {
       "pmcid": "PMC12695664",
@@ -39185,6 +39192,15 @@
           "paragraph_sha256": "9526bc2a3219cf5b080e28aabb23898b67a72aba82e64a257fd424de46babd77"
         }
       ]
+    },
+    {
+      "pmcid": "PMC11639085",
+      "doi": "10.1016/j.ajhg.2024.10.008",
+      "tool_id": "mungesumstats",
+      "evidence_paragraph_sha256": "7d1d20ec44cb7e3e7e612eaf7f62ea5371997543fd6653a8b649dc272b575256",
+      "use_summary": "Processed proteomic-study genetic associations with MungeSumstats using GRCh37 coordinates before selecting instruments for Mendelian randomization.",
+      "implementation_scope_note": "This context establishes processing in Build37, not a specific liftover direction, reference release, package edition or full QC command. Protein-to-UniProt mapping, significance and MHC selection, LD clumping, instrument-strength thresholds and cis/trans classification are separate stages. No author dataset is filtered or changed by this source audit.",
+      "supporting_evidence": []
     }
   ]
 }

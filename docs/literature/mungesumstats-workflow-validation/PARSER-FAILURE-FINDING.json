@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "status": "ORIGINAL_IEU_PREMATURE_PARSE_RETAINED_UNREPORTABLE_CURRENT_GUARD_FAIL2_REQUIRED",
+  "original_archive": {
+    "path": "src/main/resources/org/jlinalg/omics/mungesumstats/MungeSumstats_1.10.1.tar.gz",
+    "identity": {
+      "bytes": 1923352,
+      "sha256": "d3b1a86d512a0ec9e946444b2515250c11957937ca362268d0f1ad107b77f160"
+    },
+    "complete_original_example_bytes_verified": true
+  },
+  "original_input": {
+    "path": "build/tool-audit-933/whole-inputs-1/ieu-a-298.tsv.gz",
+    "identity": {
+      "bytes": 13239,
+      "sha256": "2277d01af0c4e2bfb45ca42f783109f52403ae5f8685a1d5d68872983e77f4f5"
+    },
+    "physical_lines_including_header": 418,
+    "header_fields": 12,
+    "field_count_histogram": {
+      "12": 416,
+      "10": 1,
+      "2": 1
+    },
+    "inconsistent_physical_lines": [
+      408,
+      409
+    ]
+  },
+  "original_parser_read_rows": 406,
+  "first_discarded_physical_line": 408,
+  "physical_lines_not_consumed_from_first_discarded_line": 11,
+  "logical_record_reconstruction_not_attempted": true,
+  "original_QC_returned_rows": 224,
+  "original_source_warning": "Stopped early on line 408. Expected 12 fields but found 10. Consider fill=TRUE and comment.char=. First discarded non-empty line: <<rs11578902\t1\t193685809\tA\tG\t1\t-0.0459\t0.0128\t3.4707\t74046>>",
+  "earlier_native_audit": {
+    "checked_finite_numeric_values": 896,
+    "independent_full_QC_or_reference_allele_reconstruction": false,
+    "independent_raw_RDS_decode": false,
+    "maximum_absolute_z_error": 0.0,
+    "numeric_fields": [
+      "BETA",
+      "N",
+      "P",
+      "SE"
+    ],
+    "rows": 224,
+    "signed_z_relationship_mode": "NONE",
+    "signed_z_relationship_rows": 0,
+    "status": "PASS_COMPLETE_EXPORTED_MUNGESUMSTATS_NUMERIC_OUTPUT",
+    "whole_goal_complete": false,
+    "whole_paper_reproduced": false
+  },
+  "earlier_native_finiteness_does_not_establish_complete_import": true,
+  "actual_old_producer": {
+    "bytes": 236968647,
+    "sha256": "45ee145771e94804a86923769f6c7725ab4a26a8627fbab00c314a29006d4e14"
+  },
+  "old_actual_producing_jar": "build/tool-audit-933/project-build-Windows-2/project-build/cli/omicsmatic-0.4.1.jar",
+  "old_capture_path": "build/tool-audit-933/packaged-qualification-4/original-IEU-37-155/analysis/bundle",
+  "retained_capture": {
+    "capture-files.json": {
+      "bytes": 129935,
+      "sha256": "dc2517e7bf8117b14c57a8e65bd312695a09f23f551c7af4e428ee92e5e6c732"
+    },
+    "native-audit.json": {
+      "bytes": 406,
+      "sha256": "c2f8d7b54734c5e0bfa5d466111b541e517b4cd5098d63331daa1a7badcdb8d6"
+    },
+    "source/diagnostics.json": {
+      "bytes": 604,
+      "sha256": "49c8f940c958fcdf09b48d8f1497ec418640a9c90ce5fb10576d5dd13b1d56c5"
+    },
+    "source/original-return.rds": {
+      "bytes": 8691,
+      "sha256": "627f05fb8cdeecd0e6844ad5b479d6e8b21b71a4b16f7e81dd4223c65ba35ca4"
+    },
+    "source/formatted-data.rds": {
+      "bytes": 8484,
+      "sha256": "88b0a45cc7495da4ad9ad9f0a364ecbd86dfcd4439e3eafc9595f57f0bbf2cdb"
+    },
+    "source/formatted.tsv.gz": {
+      "bytes": 7452,
+      "sha256": "d9a060df436f9eea28ab6459c646a14bf27b88b30ed2224fbba27732af13d259"
+    },
+    "process/process.stderr": {
+      "bytes": 4318,
+      "sha256": "f91caa88991179ce2082d2fd7109de9ec64ab2b497924e5aa2cd72dba4446eff"
+    }
+  },
+  "invalidation_marker": {
+    "path": "build/tool-audit-933/packaged-qualification-4/original-IEU-37-155/INVALIDATED-RETAINED.json",
+    "identity": {
+      "bytes": 2160,
+      "sha256": "cd12157e02584347bfd147acb6af9e67628b2b29152c7eb5292a090c1677b7d6"
+    }
+  },
+  "guard_source_paths": [
+    "src/main/resources/org/jlinalg/omics/mungesumstats/workflow.R",
+    "src/main/java/org/jlinalg/cli/MungeSumstatsToolsCli.java"
+  ],
+  "new_packaged_original_IEU_refusal_qualification_pending": true,
+  "current_qualification": "docs/literature/mungesumstats-workflow-validation/QUALIFICATION.json",
+  "all_other_complete_original_controls_not_invalidated_by_this_file_defect": true,
+  "no_upstream_source_or_input_patch": true,
+  "no_external_input_subset_or_repair": true,
+  "no_saved_identity_refresh": true,
+  "required_action": "Do not use the earlier finite parsed prefix as a complete-input result. Retain the entire original compressed file, unread physical lines, raw returned RDS/TSV, original producing JAR and unchanged capture. Obtain the complete valid original summary file and diagnose source formatting before NEW output. Do not fill fields, discard the remainder, patch fread or refresh saved identities to pass.",
+  "whole_paper_or_goal_complete": false
+}

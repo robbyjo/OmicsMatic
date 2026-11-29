@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "status": "RETAINED_PREPUBLICATION_NATIVE_INTEGER_MEAN_DISCREPANCY",
+  "original_R": "4.3.3",
+  "original_MungeSumstats": "1.10.1",
+  "R_original_source": {
+    "url": "https://svn.r-project.org/R/tags/R-4-3-3/src/main/summary.c",
+    "final_url": "https://svn.r-project.org/R/tags/R-4-3-3/src/main/summary.c",
+    "bytes": 35281,
+    "sha256": "953d31b9218117173be97b9cd6678f6a8f4eae79c21ae575b60f0e39db624185"
+  },
+  "qualified_profile": {
+    "sizeof_longdouble": 16,
+    "longdouble_significand_bits": 64,
+    "longdouble_rounding": 5
+  },
+  "groups": 1053,
+  "comparisons": 3159,
+  "old_native_mismatches": 80,
+  "old_actual_producing_jar": {
+    "path": "build/tool-audit-933/project-build-Windows-1/project-build/cli/omicsmatic-0.4.1.jar",
+    "bytes": 236964863,
+    "sha256": "3de01a55b00f7a12d737c1c25042d229a543cd24dca2e220e64d7813682a0584"
+  },
+  "old_actual_scientific_driver": {
+    "path": "build/tool-audit-933/integer-tie-qualification-1/classes/IntegerTieProbe.class",
+    "bytes": 2701,
+    "sha256": "23a4dee693bb19d3c66aa4479284dba9b6a28a1290d1d34c70f74d85c36eca68"
+  },
+  "original_R_groups": {
+    "bytes": 75816,
+    "sha256": "2b8ddbe8c7cb854e12f9b4d4852345cd9dc57ade8fe3e7f5a23745b3e0cf7b82"
+  },
+  "all_old_differences": {
+    "bytes": 1673,
+    "sha256": "c686674ab96c662165c7c37e1b55ce637088bffea0973ef00ee78ba285944168"
+  },
+  "counterexample": {
+    "cases": [
+      1,
+      4,
+      5
+    ],
+    "controls": [
+      9,
+      6,
+      5
+    ],
+    "R_mean_hex": "0x1.5555555555556p-2",
+    "old_native_mean_hex": "0x1.5555555555555p-2",
+    "R_integer_result": [
+      2,
+      11,
+      14
+    ],
+    "old_native_integer_result": [
+      3,
+      12,
+      15
+    ]
+  },
+  "correction_source": "src/main/java/org/jlinalg/genetics/MungeSumstatsMean.java",
+  "correction_qualification": "docs/literature/mungesumstats-workflow-validation/QUALIFICATION.json",
+  "upstream_R_workflow_results_affected": false,
+  "original_reference_data_or_expected_values_changed": false,
+  "old_evidence_or_identities_refreshed": false,
+  "whole_goal_complete": false
+}
