@@ -323,6 +323,8 @@ public final class JLinAlgCli {
             return UnrelatedSelectCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("saige-tools"))
             return SaigeToolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("saige-gene-tools"))
+            return SaigeGeneToolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("admixture-tools"))
             return AdmixtureToolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("eagle-tools"))
@@ -633,6 +635,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar igv-tools --help
               java -jar omicsmatic-<version>.jar unrelated-select --help
               java -jar omicsmatic-<version>.jar saige-tools --help
+              java -jar omicsmatic-<version>.jar saige-gene-tools --help
               java -jar omicsmatic-<version>.jar admixture-tools --help
               java -jar omicsmatic-<version>.jar eagle-tools --help
               java -jar omicsmatic-<version>.jar shapeit-tools --help

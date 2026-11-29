@@ -1,4 +1,40 @@
-# BWA-MEM2, STARsolo and remaining toolbox work
+# SAIGE-GENE, BWA-MEM2, STARsolo and remaining toolbox work
+
+SAIGE-GENE now has a scoped original 1.5.2 burden/SKAT-O adapter through the global
+`saige-gene-tools` command, complete typed null-model/PLINK/group snapshots and
+native Java membership/QC/weighted-collapse/count/omission/withholding checks.
+Five complete source profiles (474 rows) and five exact whole-input replays passed
+Linux and Windows native verification. Native withholding retains 104 unreportable
+rows: all 100 quantitative-sparse rows after 77 original PCG failures, plus two masks
+with infinite SEs and their dependent Cauchy summaries. These are audit outcomes,
+not admitted numerical associations. SKAT/SKAT-O/Cauchy/SPA/PCG and model/effect
+estimation remain upstream; native counts do not certify estimator calibration.
+There are 28 gene tests within 118 passing SAIGE tests, 18 original-format cases on both
+hosts, 10 public refusal controls and 6 native semantic controls per host. The final
+global entrypoint has 3 source profiles on both native hosts, a wrong-producing-JAR
+FAIL2 and Windows-source SKIP3. The other 21,673 packaged classes retain identical bytes
+from the original profile producer. Current qualification credits one upstream
+family, zero extra native families and zero source reviews. Neither source paper
+established its author software version. See [the guide](../../saige-gene-tools.md),
+[qualification](../saige-gene-workflow-validation/QUALIFICATION.json) and
+[source roles](../omics-2023-2026/saige-gene-workflow-coverage.json).
+
+The first new catalog draft failed its final predecessor-metadata check. Its
+exact metadata/verifier bytes and failed draft profile remain private under
+`build/tool-audit-923/catalog-admission-1`. Only this draft's derived catalog
+metadata was restored from its exact archived before image. A NEW admission
+attempt 2 compares original portability metadata against the verified archived
+predecessor bytes; older protected source identities were not refreshed. Two
+new draft bookkeeping tags were corrected. Scientific code, producing JARs,
+original input/model/group/result bytes and source expectations were unchanged.
+
+Publication and compiler cleanup for this new feature are tracked separately;
+complete both before reporting feature completion. Protect all 75 original JARs
+and 56 actual driver classes in `build/tool-audit-923/final-qualification-1/PROTECTED-PRODUCERS.json`.
+Original runtimes, whole null models, source archives, successful/unreportable
+results, original signed-weight/coordinate-ID failures and all other failed
+attempts remain required evidence.
+
 
 BWA-MEM2 now has a scoped original 2.2.1/2.3 index/alignment adapter through
 `bwa-mem2-tools`, with native Java complete-reference, FASTQ and SAM/CIGAR/NM/MD
@@ -36,15 +72,18 @@ from that immutable commit and matched their local byte identities.
 
 The current catalog contains 250 frozen papers, 453 named labels, 492 provider
 definitions, 2,743 observations, 2,034 reviewed uses and 709 pending use reviews.
-There are 188 scoped families: 37 native and 151 upstream; 244 labels remain
+There are 189 scoped families: 37 native and 152 upstream; 243 labels remain
 missing. The full 250-paper implementation goal remains active and incomplete.
 Continue prioritizing consequential analysis capabilities and source-specific
 gaps; do not inflate credit for helper classes, aliases or repeated examples.
 
 Use [the workflow guide](../../starsolo-tools.md), [qualification](QUALIFICATION.json)
 and the current [catalog summary](../omics-2023-2026/summary.json).
-The current portable catalog checker is `tools/literature/bwa_mem2_current_catalog.py`; its complete
-check covers all 946 checksum entries and retains the exact prior catalog chain.
+The current portable catalog checker is `tools/literature/saige_gene_catalog.py`; its complete
+check covers all 949 checksum entries and retains the exact prior catalog chain.
+The original BWA-MEM2 checker remains an unchanged predecessor, evaluated through
+the precisely retained pre-gene dispatcher and archived metadata. Use the new
+current entrypoint against this source checkout.
 Only two literal global dispatcher/help insertions use an exact retained inverse;
 there is no scientific source hash waiver. All original paper/review bytes stayed
 unchanged in this feature. Earlier pending BWA-MEM2 implementation notes in those
@@ -150,23 +189,25 @@ Author-specific sex/custom-reference construction, trimming, SAMtools/deepTools,
 LUSH genotyping and other full-paper steps remain outside this adapter's scope.
 
 Continue the full objective: 709 observed uses still need source-role review and
-244 named labels remain missing. Prioritize consequential GWAS and omics analysis
-gaps rather than adding extra credit for aliases or helper classes. REGENIE and
-single-variant SAIGE already have bounded integrations. SAIGE-GENE+ gene testing
-is the next prepared GWAS gap: two reviewed uses, both with unstated versions.
-All 481 original SAIGE 1.5.2 source files were checked unchanged. Its original
-private runtime now skips because eight sealed OS dependencies changed, including
-libc and libm; the old marker was not refreshed. Separate offline setup built a
-fresh unchanged runtime at `/opt/jlinalg-saige-gene-runtime-20261128-1`, using the
-same pinned archives and package cache. All 57,497 regular files, 1,791 links,
-266 package records and 16 OS dependencies passed setup and Java/R runtime health.
-The old home and failed health attempt remain retained. Actual gene integration
-and qualification remain in progress. This work receives zero family credit and does not establish the authors'
-historical versions. Keep original empty coordinate-ID gene failures, sparse
-Step2 storage asymmetry and PCG/conditional discrepancies explicit. Do not repair
-identifiers or source covariance to obtain passing gene tests. Keep MaxQuant pending/runtime
-skipped and Cell Ranger excluded as the user instructed. Keep all original source,
-failed scientific evidence, 70 protected producing JARs and 50 actual scientific
-driver class files; feature cleanup must follow validation and publication and
-must preserve active CADD work and unrelated worktrees. No full-goal completion,
-release, tag or literature Pages publication is authorized by these milestones.
+243 named labels remain missing. Prioritize consequential GWAS and omics analysis
+gaps using the reviewed source-role inventory. REGENIE, single-variant SAIGE and
+now gene testing have scoped integrations; do not re-credit their helpers or
+aliases. Meta-SAIGE and source-specific gene PRS/annotation/model choices remain
+separate. Keep whole-paper, historical-version and parameter coverage gaps clear.
+
+All 481 original SAIGE 1.5.2 source files were checked unchanged. Its old private
+runtime skips because eight sealed OS dependencies changed, including libc and
+libm; the old marker was not refreshed. Separate offline setup built an unchanged
+runtime at `/opt/jlinalg-saige-gene-runtime-20261128-1`, using the same pinned
+archives/package cache. All 57,497 regular files, 1,791 links, 266 package records and
+16 OS dependencies passed setup and Java/R health. The old home, failed health
+attempt, original fitted-model/training provenance and every sparse-PCG/storage
+or conditional discrepancy remain retained. Signed-weight source failure is not
+repaired or counted as a successful signed-weight integration. The initial
+zero-unreportable validation assumption and its original failed driver remain
+retained; an independent Decimal/source-log oracle checks all canonical rows.
+
+Keep MaxQuant pending/runtime skipped and Cell Ranger excluded as instructed.
+Preserve original source, scientific failures, exact producing JARs/drivers and
+all unrelated worktrees. The full goal remains active. No release, tag or
+literature Pages publication is authorized by these milestones.

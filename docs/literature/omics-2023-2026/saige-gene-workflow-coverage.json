@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "tool_id": "saige-gene",
+  "qualification": "docs/literature/saige-gene-workflow-validation/QUALIFICATION.json",
+  "roles": [
+    {
+      "paper_id": "P106",
+      "pmcid": "PMC12695641",
+      "doi": "10.1038/s41588-025-02403-y",
+      "original_reviewed_use": {
+        "tool_id": "saige-gene",
+        "tool": "SAIGE-GENE",
+        "analysis_role": "Rare-variant mixed-model gene tests",
+        "evidence_section": "Methods / Comparison of Meta-SAIGE and SAIGE-GENE+",
+        "evidence_paragraph_index": 39,
+        "matched_text": "SAIGE-GENE+",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_paragraph_sha256": "6d0f85b09055863c75b17aa2adc1040c973bc73372fe3b4befd88dd23e86822f",
+        "use_summary": "Used SAIGE-GENE+ on all individual-level UKB exome data as the comparator to Meta-SAIGE across three binary and three continuous traits,with age,sex,batch,ten PCs and a sparse GRM cutoff0.05.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695641/ (section: Methods / Comparison of Meta-SAIGE and SAIGE-GENE+)",
+        "implementation_scope_note": "The comparison includes equal and4:3:2cohort splits for meta-analysis. Source Methods reports166,960participants;Results has a rounded160,000description. The exact SAIGE-GENE+ version/options are not given;set tests and meta-analysis must remain distinct.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 9,
+            "paragraph_sha256": "fb50f6e1a82d4ea76d5199332de57f0c8a5c080eb92298317bed320c98687e26",
+            "section": "Results / Comparison between Meta-SAIGE and SAIGE-GENE+"
+          },
+          {
+            "paragraph_index": 40,
+            "paragraph_sha256": "af2022a27c9b72efb88997902c71f363b94d9fbf4ce8cc84bc7925c0d8e5d385",
+            "section": "Methods / Type I error and power evaluation"
+          }
+        ]
+      },
+      "current_workflow_qualification": "docs/literature/saige-gene-workflow-validation/QUALIFICATION.json",
+      "author_annotation_model_preparation_and_whole_recipe_reproduced": false
+    },
+    {
+      "paper_id": "P141",
+      "pmcid": "PMC13553284",
+      "doi": "10.1038/s41588-026-02705-9",
+      "original_reviewed_use": {
+        "tool_id": "saige-gene",
+        "tool": "SAIGE-GENE",
+        "analysis_role": "Rare-variant mixed-model gene tests",
+        "evidence_section": "Methods / Rare variant PRS calculation",
+        "evidence_paragraph_index": 55,
+        "matched_text": "SAIGE-GENE+",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "2c4020bf555354e571be311f67c99fb37d6f4bd796e068131469ac67dea637df",
+        "use_summary": "Used SAIGE-GENE+ gene-level P values for burden/SKAT-O comparisons and selection of genes for rare-variant PRS;the training-set selection used P<2.5e-6,or the top ten genes when fewer passed.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553284/ (section: Methods / Rare variant PRS calculation)",
+        "implementation_scope_note": "The source also describes an8:2training/test split and adopts SAIGE-GENE+-style ultrarare collapsing within gene/function groups. RareEffect effect estimation and PRS construction are separate;an algorithm analogy alone is not the evidence for running a gene test. The software version is unstated.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 10,
+            "paragraph_sha256": "58ae040d127ad5cca6e89f39f66d9d8d55c39154d3616b8ba03e9ac38cc682b2",
+            "section": "Results / UKB WES data analysis"
+          },
+          {
+            "paragraph_index": 11,
+            "paragraph_sha256": "d42026e1705640225ea3b4739c1341a6ee049d86500d7eaf01dd795f82574335",
+            "section": "Results / UKB WES data analysis"
+          },
+          {
+            "paragraph_index": 12,
+            "paragraph_sha256": "10d564c384bcb0522f7f812bafba3ab0c6088166d2c2b1cad37a8dcbdc96dc18",
+            "section": "Results / UKB WES data analysis"
+          },
+          {
+            "paragraph_index": 37,
+            "paragraph_sha256": "966d29b997ef82afeb9a24c6ca2168701c3c0e12576a99e87ef994c567607562",
+            "section": "Methods / Estimation of the gene-level (region-level) heritability (step 2)"
+          }
+        ]
+      },
+      "current_workflow_qualification": "docs/literature/saige-gene-workflow-validation/QUALIFICATION.json",
+      "author_annotation_model_preparation_and_whole_recipe_reproduced": false
+    }
+  ],
+  "original_paper_and_review_bytes_retained": true,
+  "old_pending_scope_notes_are_historical_current_availability_in_registry": true,
+  "new_family_credit": 1,
+  "new_native_family_credit": 0,
+  "new_source_review_credit": 0,
+  "whole_paper_reproduced": false,
+  "whole_goal_complete": false
+}
