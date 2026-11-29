@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "operation": "TRAIN_ANNOTATE",
+  "edition": "1.6.0",
+  "runtime_binding": "/absolute/private/binding/runtime-binding.json",
+  "query_h5ad": "/absolute/query.h5ad",
+  "train_h5ad": "/absolute/train.h5ad",
+  "model_pickle": "",
+  "training": {
+    "labels": "cell_type",
+    "check_expression": false,
+    "max_iter": 500,
+    "n_jobs": 1,
+    "random_state": 20261129
+  },
+  "annotation": {
+    "mode": "best match",
+    "p_thres": 0.5,
+    "majority_voting": true,
+    "min_prop": 0.0,
+    "over_clustering_column": "",
+    "reference_column": "cell_type"
+  },
+  "maximum_array_bytes": 536870912,
+  "maximum_working_bytes": 2147483648,
+  "maximum_products": 2000000000,
+  "process_limits": {
+    "wall_millis": 3600000,
+    "address_space_bytes": 17179869184,
+    "cpu_seconds": 3600,
+    "file_bytes": 2147483648,
+    "open_files": 1024,
+    "workspace_bytes": 21474836480,
+    "file_count": 20000,
+    "processes": 64,
+    "threads": 256,
+    "sampled_rss_bytes": 8589934592,
+    "monitor_millis": 500
+  }
+}

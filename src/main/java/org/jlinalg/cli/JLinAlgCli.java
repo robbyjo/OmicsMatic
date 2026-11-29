@@ -279,6 +279,8 @@ public final class JLinAlgCli {
             return HicProToolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("juicer-tools"))
             return JuicerToolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("celltypist-tools"))
+            return CellTypistToolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("genomic-signal"))
             return GenomicSignalCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("track-peaks"))
@@ -589,6 +591,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar bwa-mem2-tools --help
               java -jar omicsmatic-<version>.jar hicpro-tools --help
               java -jar omicsmatic-<version>.jar juicer-tools --help
+              java -jar omicsmatic-<version>.jar celltypist-tools --help
               java -jar omicsmatic-<version>.jar genomic-signal --help
               java -jar omicsmatic-<version>.jar track-peaks --help
               java -jar omicsmatic-<version>.jar regenie-tools --help

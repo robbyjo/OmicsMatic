@@ -2333,12 +2333,14 @@
         "matched_text": "CellTypist",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-expanded-primary-source-census",
         "evidence_paragraph_sha256": "0a14a0427f5c8cad52fcd328426237ba96108f0b5a7d74bcb7f00ab2d27e5eb8",
-        "use_summary": "Reference-based cell-type classification.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12893920/ (section: Methods / Analysis of scRNA-seq data / In vivo–in vitro comparison)"
+        "use_summary": "Trained a custom uterovaginal epithelial CellTypist model using the top 200 genes per cell type ranked by absolute regression coefficients, transferred labels to untreated organoids, and plotted predicted probabilities.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12893920/ (section: Methods / Analysis of scRNA-seq data / In vivo–in vitro comparison)",
+        "implementation_scope_note": "No CellTypist edition, full fitting recipe or model artifact is established by this named paragraph. The project two-pass top-200 control preserves the entire supplied input and is a declared source comparison, not an inferred author execution. This review does not admit a runtime, establish an executed author command or reproduce a complete paper.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "enrichr",
@@ -36657,12 +36659,25 @@
         "matched_text": "Celltypist",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "1.6.0",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-expanded-primary-source-census",
         "evidence_paragraph_sha256": "86543236edfda9f9de24c5710da403bb099314e8a899b6d2c5788517ed87e3ed",
-        "use_summary": "Reference-based cell-type classification.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631762/ (section: Methods)"
+        "use_summary": "Used Celltypist 1.6.0 as an expert in popV 0.2.2; trained with check_expression=False and max_iter=500, enabled majority voting in ordinary mode and disabled it in fast mode.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631762/ (section: Methods)",
+        "implementation_scope_note": "The paper describes majority-vote purity as confidence. The inspected unmodified popV0.2.2 caller instead stores the maximum original sigmoid probability, and supplies a reference subsample with n_jobs=10. Keep the paper statement, caller behavior, original reference selection and separate native vote-purity statistic distinct. The standalone project control explicitly uses n_jobs=1 and does not execute or qualify all popV experts. This review does not admit a runtime, establish an executed author command or reproduce a complete paper.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 5,
+            "paragraph_sha256": "734d9e41d9142bfd0194843124e525951c94e0b79ee05b2049a81e87e3465d74",
+            "section": "Results / Overview of popV"
+          },
+          {
+            "paragraph_index": 47,
+            "paragraph_sha256": "39efcf23c3a4643e91197d876be65e40419aded3f63d672d9017c53fd47a5f13",
+            "section": "Methods / Model parameters / Celltypist"
+          }
+        ]
       },
       {
         "tool_id": "harmony",
@@ -36983,12 +36998,14 @@
         "matched_text": "CellTypist",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "1.6.3",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-expanded-primary-source-census",
         "evidence_paragraph_sha256": "ce20a8a20782741dc47d580a5b267b40dc16e3ad3865c0d8302c02e2f7b9eb55",
-        "use_summary": "Reference-based cell-type classification.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649600/ (section: Methods / Visium and Stereo-seq sample preparation and data analysis)"
+        "use_summary": "Used CellTypist 1.6.3 to transfer labels from scRNA-seq cells to Stereo-seq spatial transcriptomics.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649600/ (section: Methods / Visium and Stereo-seq sample preparation and data analysis)",
+        "implementation_scope_note": "The named paragraph does not establish a complete CellTypist command, exact model or hyperparameters. Stereopy0.12.1, SAW, Tangram and COMMOT perform separate processing or downstream work; their editions and operations are not assigned to CellTypist. This review does not admit a runtime, establish an executed author command or reproduce a complete paper.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "cistarget",

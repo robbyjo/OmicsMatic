@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "roles": [
+    {
+      "paper_id": "P008",
+      "pmcid": "PMC12893920",
+      "doi": "10.1038/s41586-025-09875-2",
+      "tool_id": "celltypist",
+      "primary_anchors": [
+        {
+          "paragraph_index": 82,
+          "section": "Methods / Analysis of scRNA-seq data / In vivo–in vitro comparison",
+          "paragraph_sha256": "0a14a0427f5c8cad52fcd328426237ba96108f0b5a7d74bcb7f00ab2d27e5eb8",
+          "matching_text_sha256": "22e610af409a36258170cd8c0dba2ed1091df8d65a15e16547b6ef4138489f28"
+        }
+      ],
+      "original_reported_version": null,
+      "version_statement_audited_against_complete_named_primary_contexts": true,
+      "version_reported_explicitly": false,
+      "standalone_runtime_equivalence_to_author_workflow_claimed": false,
+      "extractor_near_name_version_preserved": null,
+      "use_summary": "Trained a custom uterovaginal epithelial CellTypist model using the top 200 genes per cell type ranked by absolute regression coefficients, transferred labels to untreated organoids, and plotted predicted probabilities.",
+      "implementation_scope_note": "No CellTypist edition, full fitting recipe or model artifact is established by this named paragraph. The project two-pass top-200 control preserves the entire supplied input and is a declared source comparison, not an inferred author execution. This review does not admit a runtime, establish an executed author command or reproduce a complete paper.",
+      "reported_operations": [
+        "custom model training",
+        "top-200 features per cell type",
+        "untreated-organoid label transfer",
+        "probability dotplot"
+      ],
+      "source_review_complete_for_named_contexts": true,
+      "paper_wide_completeness_review_open": true,
+      "source_audit_admits_runtime": false
+    },
+    {
+      "paper_id": "P093",
+      "pmcid": "PMC11631762",
+      "doi": "10.1038/s41588-024-01993-3",
+      "tool_id": "celltypist",
+      "primary_anchors": [
+        {
+          "paragraph_index": 5,
+          "section": "Results / Overview of popV",
+          "paragraph_sha256": "734d9e41d9142bfd0194843124e525951c94e0b79ee05b2049a81e87e3465d74",
+          "matching_text_sha256": "265b7d26dfa1c4c5fd1cbc1d55d0d776d61132408e30fa74320f5dc42640cc08"
+        },
+        {
+          "paragraph_index": 31,
+          "section": "Methods",
+          "paragraph_sha256": "86543236edfda9f9de24c5710da403bb099314e8a899b6d2c5788517ed87e3ed",
+          "matching_text_sha256": "86543236edfda9f9de24c5710da403bb099314e8a899b6d2c5788517ed87e3ed"
+        },
+        {
+          "paragraph_index": 47,
+          "section": "Methods / Model parameters / Celltypist",
+          "paragraph_sha256": "39efcf23c3a4643e91197d876be65e40419aded3f63d672d9017c53fd47a5f13",
+          "matching_text_sha256": "39efcf23c3a4643e91197d876be65e40419aded3f63d672d9017c53fd47a5f13"
+        }
+      ],
+      "original_reported_version": "1.6.0",
+      "version_statement_audited_against_complete_named_primary_contexts": true,
+      "version_reported_explicitly": true,
+      "standalone_runtime_equivalence_to_author_workflow_claimed": false,
+      "extractor_near_name_version_preserved": "1.6.0",
+      "use_summary": "Used Celltypist 1.6.0 as an expert in popV 0.2.2; trained with check_expression=False and max_iter=500, enabled majority voting in ordinary mode and disabled it in fast mode.",
+      "implementation_scope_note": "The paper describes majority-vote purity as confidence. The inspected unmodified popV0.2.2 caller instead stores the maximum original sigmoid probability, and supplies a reference subsample with n_jobs=10. Keep the paper statement, caller behavior, original reference selection and separate native vote-purity statistic distinct. The standalone project control explicitly uses n_jobs=1 and does not execute or qualify all popV experts. This review does not admit a runtime, establish an executed author command or reproduce a complete paper.",
+      "reported_operations": [
+        "popV component training",
+        "majority-voting annotation",
+        "fast raw annotation",
+        "paper-versus-caller confidence discrepancy"
+      ],
+      "source_review_complete_for_named_contexts": true,
+      "paper_wide_completeness_review_open": true,
+      "source_audit_admits_runtime": false
+    },
+    {
+      "paper_id": "P094",
+      "pmcid": "PMC13649600",
+      "doi": "10.1038/s41588-026-02748-y",
+      "tool_id": "celltypist",
+      "primary_anchors": [
+        {
+          "paragraph_index": 30,
+          "section": "Methods / Visium and Stereo-seq sample preparation and data analysis",
+          "paragraph_sha256": "ce20a8a20782741dc47d580a5b267b40dc16e3ad3865c0d8302c02e2f7b9eb55",
+          "matching_text_sha256": "e6e9e94c4f661dbb3cf75164ceab8ab570e00e3fcc2bbeca2137dcd0b6d2d4d0"
+        }
+      ],
+      "original_reported_version": "1.6.3",
+      "version_statement_audited_against_complete_named_primary_contexts": true,
+      "version_reported_explicitly": true,
+      "standalone_runtime_equivalence_to_author_workflow_claimed": false,
+      "extractor_near_name_version_preserved": "1.6.3",
+      "use_summary": "Used CellTypist 1.6.3 to transfer labels from scRNA-seq cells to Stereo-seq spatial transcriptomics.",
+      "implementation_scope_note": "The named paragraph does not establish a complete CellTypist command, exact model or hyperparameters. Stereopy0.12.1, SAW, Tangram and COMMOT perform separate processing or downstream work; their editions and operations are not assigned to CellTypist. This review does not admit a runtime, establish an executed author command or reproduce a complete paper.",
+      "reported_operations": [
+        "scRNA-seq to Stereo-seq label transfer"
+      ],
+      "source_review_complete_for_named_contexts": true,
+      "paper_wide_completeness_review_open": true,
+      "source_audit_admits_runtime": false
+    }
+  ],
+  "source_reviews_ready": 3,
+  "new_source_review_credit": 0,
+  "catalog_admission_pending": true,
+  "new_family_credit": 0,
+  "source_audit_admits_runtime": false,
+  "whole_goal_complete": false
+}
