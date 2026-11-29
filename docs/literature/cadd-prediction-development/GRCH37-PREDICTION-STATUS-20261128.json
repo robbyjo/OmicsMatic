@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "status": "PASS_GRCH37_ANNOTATIONS_COMPLETE_SOURCE_REFERENCE_MODEL_LINUX_WINDOWS_SCORES_IN_PROGRESS",
-  "observed_utc": "2026-11-29T00:29:45.541224+00:00",
+  "status": "PASS_BOTH_GRCH37_PREDICTION_MODES_FULL_REFERENCE_MODEL_LINUX_WINDOWS",
+  "observed_utc": "2026-11-29T01:26:02.613405+00:00",
   "assembly": "GRCh37",
   "producing_jar": {
     "bytes": 218418252,
@@ -20,6 +20,7 @@
       "linux_source_reference_model_native_complete": true,
       "Windows_immutable_native_complete": true,
       "full_prediction_mode_qualified": true,
+      "phase_at_observation": "COMPLETE_SCOPED_SOURCE_AND_NATIVE_VERIFICATION",
       "original_bundle_seal": {
         "bytes": 20008,
         "sha256": "0e8f2d4293c1d6906521502da6287468edb27d11aaeff5f638ecab8420fade24"
@@ -32,13 +33,32 @@
         "bytes": 502,
         "sha256": "b4860265b03fd4da05624c6b10a51b69aa818b13d8974c7daa390667d0649175"
       },
-      "phase_at_observation": "COMPLETE"
+      "whole_original_input": {
+        "bytes": 90,
+        "sha256": "404dbb2ce2435c0d243b3d71ea4e1fe17ad2a0622eaf0d9d4d4e8c7f42fd7525"
+      }
     },
     "scores": {
-      "linux_source_reference_model_native_complete": false,
-      "Windows_immutable_native_complete": false,
-      "full_prediction_mode_qualified": false,
-      "phase_at_observation": "READING_ENTIRE_ORIGINAL_REFERENCE_BEFORE_SOURCE_EXECUTION"
+      "linux_source_reference_model_native_complete": true,
+      "Windows_immutable_native_complete": true,
+      "full_prediction_mode_qualified": true,
+      "phase_at_observation": "COMPLETE_SCOPED_SOURCE_AND_NATIVE_VERIFICATION",
+      "original_bundle_seal": {
+        "bytes": 19646,
+        "sha256": "ff74f743513992b7dae65189b0117b3bd8d44caee1bffa285c446931f8c641c1"
+      },
+      "linux_receipt": {
+        "bytes": 714,
+        "sha256": "1b1d9160911e565a57aab17f1ec3eb30734b9f2a815326068864bed861c48a81"
+      },
+      "Windows_receipt": {
+        "bytes": 497,
+        "sha256": "9e35a1ec9942bc58caa6292ca54878fad6b6a03b2689b99694423feba829a0d7"
+      },
+      "whole_original_input": {
+        "bytes": 90,
+        "sha256": "404dbb2ce2435c0d243b3d71ea4e1fe17ad2a0622eaf0d9d4d4e8c7f42fd7525"
+      }
     }
   },
   "original_GRCh38_strict_intermediate_byte_replay_failures": "FAILED_PRESERVED_NO_RELAXATION_OR_IDENTITY_REFRESH",
@@ -46,5 +66,7 @@
   "new_family_or_source_review_credit": 0,
   "whole_paper_reproduced": false,
   "whole_goal_complete": false,
-  "required_action": "Retain original producing JAR32, all full original references/models/inputs and failed GRCh38 replays. GRCh37 annotation mode passed genuine source execution, complete reference checks before/after, full model/output/allele audits and Linux/Windows immutable native verification. Keep the SAME active GRCh37 scores controller and dependent Windows verifier running; finish those same checks before admitting score mode. Do not restart a quiet full-reference hash, subset any input/reference/model, repair identifiers, reorder original rows or change expected intermediate comparisons. Missing/forbidden exact prerequisites: SKIP3 and skip dependent analysis. Invalid input/source/integrity/numerical/capacity failure: FAIL2 and no complete result."
+  "required_action": "Both original GRCh37 annotation and score modes passed source execution, complete original reference checks before/after, full model/output/allele audits and immutable Linux/Windows native verification on the same complete original six-allele test input. Retain exact producing JAR32, every original complete input/model/reference/runtime and all failed GRCh38 replays. Strict GRCh38 intermediate-byte replay comparisons remain FAILED; no hashes, rows, identifiers or expected results were refreshed to obtain a pass. No GRCh37 fresh-replay, all-parameter, biological calibration or complete-paper claim is made. Missing/forbidden exact prerequisites: SKIP3 and skip dependent analysis. Invalid input/source/integrity/numerical/capacity failure: FAIL2 and no complete result. Inspect WARNINGS.md, original stderr and allele-status/result links for every omission or unassessable allele.",
+  "full_GRCh37_scoped_prediction_modes_qualified": true,
+  "GRCh37_fresh_source_replay_qualified": false
 }

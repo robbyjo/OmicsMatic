@@ -111,12 +111,14 @@ Every original input REF span matches the GRCh37 FASTA, so all six original
 test alleles can be used unchanged. The exact allowed empty GRCh37 source bind
 mountpoint was created during separate setup, with all 47 original source files
 unchanged. The public whole-reference preparation has now verified every original
-member and file byte and produced its complete manifest. GRCh37 annotation mode
-has now passed actual original source execution, complete reference checks before
-and after, full model/output/allele audits and immutable Linux/Windows native
-verification. The SAME original controller is running score mode; finish those
-checks and its already waiting Windows verifier before admitting score mode.
-Do not restart quiet full-reference reads. See
+member and file byte and produced its complete manifest. Both GRCh37 annotation
+and score modes have now passed actual original source execution, complete
+reference checks before and after, full model/output/allele audits and immutable
+Linux/Windows native verification on the same complete original six-allele input.
+The original sequential controller and Windows verifier finished normally.
+Retain producing JAR32 and both complete original bundles. No GRCh37 fresh replay
+or complete-paper reproduction is claimed; both strict GRCh38 replay failures
+remain FAILED and preserved. See
 [current prediction status](../cadd-prediction-development/GRCH37-PREDICTION-STATUS-20261128.json) and
 [the dated reference-support status](../cadd-prediction-development/GRCH37-REFERENCE-SUPPORT-20261128.json). The new executable changes the
 complete-reference catalog class and adds GRCh37 identities; seven nested class
@@ -152,9 +154,14 @@ Continue the full objective: 709 observed uses still need source-role review and
 gaps rather than adding extra credit for aliases or helper classes. REGENIE and
 single-variant SAIGE already have bounded integrations. SAIGE-GENE+ gene testing
 is the next prepared GWAS gap: two reviewed uses, both with unstated versions.
-All 481 original SAIGE 1.5.2 source files were checked unchanged in its existing
-private runtime; runtime health and actual gene integration still need validation.
-This source intake receives zero family credit and does not establish the authors'
+All 481 original SAIGE 1.5.2 source files were checked unchanged. Its original
+private runtime now skips because eight sealed OS dependencies changed, including
+libc and libm; the old marker was not refreshed. Separate offline setup built a
+fresh unchanged runtime at `/opt/jlinalg-saige-gene-runtime-20261128-1`, using the
+same pinned archives and package cache. All 57,497 regular files, 1,791 links,
+266 package records and 16 OS dependencies passed setup and Java/R runtime health.
+The old home and failed health attempt remain retained. Actual gene integration
+and qualification remain in progress. This work receives zero family credit and does not establish the authors'
 historical versions. Keep original empty coordinate-ID gene failures, sparse
 Step2 storage asymmetry and PCG/conditional discrepancies explicit. Do not repair
 identifiers or source covariance to obtain passing gene tests. Keep MaxQuant pending/runtime
