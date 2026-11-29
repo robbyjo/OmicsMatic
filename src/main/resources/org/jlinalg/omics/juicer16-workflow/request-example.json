@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "operation": "FASTQ_TO_RAW_BP_MAPS",
+  "runtime_binding": "/absolute/path/NEW-juicer-binding/runtime-binding.json",
+  "reference": {"fasta": "/absolute/path/complete-reference.fa", "chrom_sizes": "/absolute/path/chrom.sizes"},
+  "genome_id": "declared_whole_reference",
+  "restriction_enzyme": "HindIII",
+  "threads": 4,
+  "deduplication": "WOBBLE4",
+  "include_fragment_maps": false,
+  "libraries": [{"fastq_1": "/absolute/path/SAMPLE_R1.fastq.gz", "fastq_2": "/absolute/path/SAMPLE_R2.fastq.gz"}],
+  "capacity": {
+    "file_bytes": 100000000000,
+    "decoded_bytes": 500000000000,
+    "line_bytes": 16000000,
+    "read_pairs": 10000000,
+    "fragments": 100000000,
+    "bins": 100000000,
+    "pixels": 20000000,
+    "bundle_bytes": 200000000000,
+    "bundle_members": 100000
+  },
+  "process_limits": {
+    "wall_seconds": 14400,
+    "address_space_bytes": 68719476736,
+    "cpu_seconds": 14400,
+    "file_bytes": 100000000000,
+    "open_files": 4096,
+    "workspace_bytes": 200000000000,
+    "files": 100000,
+    "processes": 128,
+    "threads": 4096,
+    "rss_bytes": 8589934592,
+    "monitor_millis": 1000
+  }
+}
