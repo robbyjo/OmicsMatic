@@ -8,12 +8,27 @@ Four genuine whole-input replays and fourteen public skip/refusal controls passe
 The final global dispatcher has three fresh source profiles, both native hosts,
 an actual Windows-source SKIP3 and a wrong-original-producer FAIL2. Its BWA classes
 and resources are byte-identical to the retained profile producer. There are
-21 passing unit tests; final catalog controls and publication are recorded
-separately. Read [qualification](../bwa-mem2-workflow-validation/QUALIFICATION.json)
+21 passing unit tests and nine catalog controls on each host. The public portable
+catalog entrypoint passed on both hosts. Commit `1252b4b66a59c9f6952a137a9008c692ade15a58`
+was pushed to GitHub main through account robbyjo; all 53 files were read back
+from that immutable commit and matched local bytes. The triggered project website
+workflow passed and explicitly excluded the two development literature reports.
+Build current source; no new release or tag was created. Read
+[qualification](../bwa-mem2-workflow-validation/QUALIFICATION.json)
 and [the guide](../../bwa-mem2-tools.md). Keep the original 2.3 distribution's
 literal 2.2.1 banner and SAM metadata; exact full-payload identities select the
 release. The original banner/mode and every failed development attempt remain
 retained. The generated validation fixtures do not reproduce biological papers.
+
+BWA-MEM2 feature cleanup removed 390,107,511 logical bytes from 21 exact compiler
+and project-cache directories, including 46,878 redundant class files. Measured
+D: free space increased by 492,244,992 bytes. Every removed member has an exact
+retained producing-JAR or verified private recovery-ZIP replacement. All 70
+producing JARs, 50 actual scientific driver class files, original and failed
+scientific evidence, unit fixtures/reports, source archives and required runtimes
+remain retained. Active CADD work, every worktree and unrelated tracked/staged
+edits stayed intact. The original packaged global help still runs after cleanup.
+See [the full cleanup/recovery receipt](../bwa-mem2-workflow-validation/PUBLICATION-CLEANUP.json).
 
 The scoped STARsolo feature is published on GitHub main in commit
 `7dc0182b32e1307750556bf828396789537ef2a6`. All 33 feature files were read back
@@ -134,8 +149,15 @@ LUSH genotyping and other full-paper steps remain outside this adapter's scope.
 
 Continue the full objective: 709 observed uses still need source-role review and
 244 named labels remain missing. Prioritize consequential GWAS and omics analysis
-gaps, including the unfinished exact upstream REGENIE/SAIGE workflows, rather than
-adding extra credit for aliases or helper classes. Keep MaxQuant pending/runtime
+gaps rather than adding extra credit for aliases or helper classes. REGENIE and
+single-variant SAIGE already have bounded integrations. SAIGE-GENE+ gene testing
+is the next prepared GWAS gap: two reviewed uses, both with unstated versions.
+All 481 original SAIGE 1.5.2 source files were checked unchanged in its existing
+private runtime; runtime health and actual gene integration still need validation.
+This source intake receives zero family credit and does not establish the authors'
+historical versions. Keep original empty coordinate-ID gene failures, sparse
+Step2 storage asymmetry and PCG/conditional discrepancies explicit. Do not repair
+identifiers or source covariance to obtain passing gene tests. Keep MaxQuant pending/runtime
 skipped and Cell Ranger excluded as the user instructed. Keep all original source,
 failed scientific evidence, 70 protected producing JARs and 50 actual scientific
 driver class files; feature cleanup must follow validation and publication and
