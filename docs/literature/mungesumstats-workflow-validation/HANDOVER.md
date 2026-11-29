@@ -47,10 +47,10 @@ Original P-derived Z can be Inf or NaN at P=0; such results remain retained and
 are refused rather than capped. Read the [guide](../../mungesumstats-tools.md)
 and [qualification](QUALIFICATION.json) for the exact scope and remedies.
 
-**Retained parser finding:** the unchanged bundled IEU file has418 physical
-lines including its header. Original fread stops at line408 after406 parsed
-data rows, then source QC returns224 finite rows. Inconsistent physical lines408
-and409 and the unread remainder remain unchanged. The earlier complete marker
+**Retained parser finding:** the unchanged bundled IEU file has 418 physical
+lines including its header. Original fread stops at line 408 after 406 parsed
+data rows, then source QC returns 224 finite rows. Inconsistent physical lines 408
+and 409 and the unread remainder remain unchanged. The earlier complete marker
 is historical: that capture is explicitly invalidated and unreportable.
 Current R execution and Java result admission refuse the premature-parser
 warning as FAIL2. Read source/PARSER-FAILURE.json and
@@ -67,8 +67,8 @@ driver class, whole original groups and every difference remain at original
 paths. Original upstream R workflows never call that standalone Java sample-size
 API, so their completed models remain valid source results. The current JAR
 passed a complete valid default workflow and rejects the unchanged malformed
-IEU example. Earlier P-derived-Z controls retain their actual original producers. Unchanged earlier
-controls retain their own actual producer, without resealing or identity refresh.
+IEU example. Unchanged earlier controls, including the P-derived-Z controls,
+retain their actual original producers without resealing or identity refresh.
 Read [the finding](R-MEAN-FINDING.json) and
 [the byte-comparison reuse proof](WORKFLOW-REUSE-PROOF.json).
 
@@ -95,9 +95,9 @@ all 129 original MungeSumstats functions are checked. Six complete original
 reference archives (15,559,392,486 download bytes) remain under
 `/opt/omicsmatic-mungesumstats110-audit933-references-1/archives`.
 Do not modify the bound prefix or discard these required archives. Setup needs
-at least 80GB free; health queries used about 15GB RAM. The declared example
-limits are 24GiB sampled RSS and 32GiB address space, without automatic increases.
-An initial primary annotation-index HTTP403 and the verified original-mirror
+at least 80 GB free; health queries used about 15 GB RAM. The declared example
+limits are 24 GiB sampled RSS and 32 GiB address space, without automatic increases.
+An initial primary annotation-index HTTP 403 and the verified original-mirror
 recovery are both retained. No upstream namespace or downloader was patched.
 
 Continue high-impact feasible gaps and the remaining primary-use review.
@@ -121,9 +121,9 @@ retrieved from upstream commit `4088b789d305eb2fd43b6f64e6d4b573834a95ea`;
 matching the version does not establish the author's exact commit. No runtime
 was installed or scientific model run. Audit the original classifier/dependency
 profile and sample/cluster assignments before implementation. Keep P046's
-score<0.3 criterion, P049's score>0.5 exclusion and 0.8% per1000-nucleus expected
+score < 0.3 criterion, P049's score > 0.5 exclusion and 0.8% per 1,000-nucleus expected
 rate, and P228's unspecified doublet criterion distinct. Do not apply a pooled
-rate automatically to P049's entire initial351737-nucleus dataset. This and
+rate automatically to P049's entire initial 351,737-nucleus dataset. This and
 Azimuth are practical next candidates; Bismark and GLIMPSE are other feasible
 gaps. Prioritize measured paper coverage and practical impact.
 
@@ -141,4 +141,4 @@ stale task compiler outputs and exact unsealed source duplicates, retaining
 scientific evidence, archives, runtimes, reports, original source snapshots,
 all failed attempts and every actual producer at its producing path.
 
-Cleanup and publication closure are pending at this feature snapshot.
+Feature commit `3b2892c1ab4a0926b10b0f81147d75cbb2eb1c28` is on GitHub main; all 84 selected files were read back exactly. Pages succeeded and both development reports return HTTP 404. Cleanup removed 53577 verified temporary files (1857756059 logical bytes); observed D: free-space change was 1969618944 bytes. All 194 actual producers were rehashed unchanged and saved native verification passed after cleanup. See CLEANUP.json and PUBLICATION.json. The full 250-paper goal remains active. The separately checked-out local main worktree and all unrelated checkouts remain untouched.
