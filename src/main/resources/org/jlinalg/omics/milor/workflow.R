@@ -1,0 +1,63 @@
+args<-commandArgs(TRUE);bundle<-args[1L];out<-file.path(bundle,"source");dir.create(out)
+tryCatch({
+    library(miloR);library(scater);library(scran);library(jsonlite);library(digest)
+    source(file.path(bundle,"original_guard.R"));source(file.path(bundle,"native_export.R"));source(file.path(bundle,"marker_witness.R"))
+    r<-fromJSON(file.path(bundle,"effective-request.json"),simplifyVector=FALSE);archive<-file.path(bundle,paste0("miloR_",r$edition,".tar.gz"))
+    before<-original_namespace_guard(archive,r$edition,Sys.getenv("TMPDIR"));put_json(before,file.path(out,"original-namespace-before.json"))
+    input<-file.path(bundle,"inputs","sce.rds");input.pin<-file_pin(input);sce<-readRDS(input)
+    stopifnot(is(sce,"SingleCellExperiment"),!is(sce,"Milo"),nrow(sce)>r$dimensions,ncol(sce)>max(r$neighbors,r$dimensions),
+        !is.null(rownames(sce)),!is.null(colnames(sce)),!anyNA(rownames(sce)),!anyNA(colnames(sce)),
+        !anyDuplicated(rownames(sce)),!anyDuplicated(colnames(sce)),all(nzchar(rownames(sce))),all(nzchar(colnames(sce))),"logcounts"%in%assayNames(sce))
+    if(8*as.double(nrow(sce))*ncol(sce)>r$maximum_numeric_bytes)stop("Complete dense native expression export exceeds declared numeric capacity")
+    old.cells<-colnames(sce);old.genes<-rownames(sce);formula<-as.formula(r$design_formula)
+    columns<-unique(c(r$sample_column,r$annotation_column,all.vars(formula)))
+    stopifnot(all(columns%in%colnames(colData(sce))))
+    for(name in columns){v<-colData(sce)[[name]];stopifnot(is.atomic(v),!anyNA(v));if(is.numeric(v))stopifnot(all(is.finite(v)))else stopifnot(all(nzchar(as.character(v))))}
+    for(name in assayNames(sce)){v<-assay(sce,name);stopifnot(all(is.finite(if(inherits(v,"sparseMatrix"))v@x else v)))}
+    put_json(list(status="CAPTURED_COMPLETE_TYPED_SCE_INPUT",whole_shape=dim(sce),cell_identifiers=I(old.cells),gene_identifiers=I(old.genes),assays=I(assayNames(sce)),
+        metadata_columns=I(columns),input=input.pin,expression_preparation="UNCHANGED_PROVIDED_LOGCOUNTS",external_cell_gene_subsets=FALSE,
+        fixed_effect_formula=r$design_formula,model_contrast=r$model_contrast,centre_sampling_proportion=r$proportion,
+        unknown_author_settings_inferred=FALSE),file.path(out,"input-view.json"))
+    set.seed(as.integer(r$random_seed))
+    if(r$embedding_mode=="PCA")sce<-source_capture("pca",runPCA(sce,ncomponents=as.integer(r$dimensions)),out)
+    stopifnot(r$embedding_name%in%reducedDimNames(sce),ncol(reducedDim(sce,r$embedding_name))>=r$dimensions,all(is.finite(reducedDim(sce,r$embedding_name))))
+    if(isTRUE(r$run_umap))sce<-source_capture("umap",runUMAP(sce,dimred=r$embedding_name),out)
+    stopifnot("UMAP"%in%reducedDimNames(sce),ncol(reducedDim(sce,"UMAP"))==2L,all(is.finite(reducedDim(sce,"UMAP"))))
+    x<-Milo(sce)
+    x<-source_capture("graph",buildGraph(x,k=as.integer(r$neighbors),d=as.integer(r$dimensions),reduced.dim=r$embedding_name),out)
+    x<-source_capture("neighborhoods",makeNhoods(x,prop=r$proportion,k=as.integer(r$neighbors),d=as.integer(r$dimensions),refined=r$refined,reduced_dims=r$embedding_name),out)
+    x<-source_capture("sample-counts",countCells(x,meta.data=data.frame(colData(x)),samples=r$sample_column),out)
+    design<-unique(data.frame(colData(x))[,unique(c(r$sample_column,all.vars(formula))),drop=FALSE]);stopifnot(!anyDuplicated(design[[r$sample_column]]))
+    rownames(design)<-as.character(design[[r$sample_column]]);stopifnot(setequal(rownames(design),colnames(nhoodCounts(x))))
+    design<-design[colnames(nhoodCounts(x)),,drop=FALSE];stopifnot(identical(rownames(design),colnames(nhoodCounts(x))))
+    model<-model.matrix(formula,design);stopifnot(nrow(model)==nrow(design),qr(model)$rank==ncol(model),nrow(model)>ncol(model),all(is.finite(model)))
+    x<-source_capture("distances",calcNhoodDistance(x,d=as.integer(r$dimensions),reduced.dim=r$embedding_name),out)
+    saveRDS(x,file.path(out,"whole-original-object-before-fit.rds"));saveRDS(design,file.path(out,"original-design.rds"))
+    contrast<-if(nzchar(r$model_contrast))r$model_contrast else NULL
+    da<-source_capture("differential-abundance",testNhoods(x,design=formula,design.df=design,model.contrasts=contrast,reduced.dim=r$embedding_name),out)
+    write.csv(da,file.path(out,"original-differential-abundance.csv"))
+    stopifnot(nrow(da)==ncol(nhoods(x)),all(is.finite(as.matrix(da[,c("logFC","logCPM","F","PValue","FDR","SpatialFDR")]))))
+    annotated<-source_capture("annotations",annotateNhoods(x,da,coldata_col=r$annotation_column),out);write.csv(annotated,file.path(out,"original-annotated-neighborhoods.csv"))
+    expression<-source_capture("neighborhood-expression",calcNhoodExpression(x),out)
+    export_complete_native_view(x,da,expression,annotated,out,as.integer(r$dimensions),r$annotation_column,r$sample_column,r$embedding_name)
+    marker.rows<-0L;marker.groups<-0L
+    if(r$operation=="GRAPH_DA_MARKERS"){
+        marker.input<-annotated;marker.input$NhoodGroup<-marker.input[[r$annotation_column]];write.csv(marker.input,file.path(out,"declared-original-marker-groups.csv"))
+        markers<-source_capture("group-markers",findNhoodGroupMarkers(x,marker.input,aggregate.samples=TRUE,sample_col=r$sample_column),out)
+        saveRDS(markers,file.path(out,"original-group-markers.rds"))
+        stopifnot(is.data.frame(markers),nrow(markers)==nrow(x));write.csv(markers,file.path(out,"original-group-markers.csv"));numeric<-vapply(markers,is.numeric,logical(1));stopifnot(all(is.finite(as.matrix(markers[,numeric,drop=FALSE]))))
+        marker.groups<-marker_leaf_witness(x,annotated,r$annotation_column,r$sample_column,markers,out);marker.rows<-nrow(markers)
+    }
+    x<-source_capture("abstract-neighborhood-graph",buildNhoodGraph(x),out)
+    p<-source_capture("plot",plotReducedDim(x,dimred="UMAP",colour_by=r$annotation_column)+plotNhoodGraphDA(x,da,alpha=0.05)+patchwork::plot_layout(guides="collect"),out)
+    ggplot2::ggsave(file.path(out,"original-neighborhood-DA.png"),p,width=12,height=5,dpi=120);ggplot2::ggsave(file.path(out,"original-neighborhood-DA.pdf"),p,width=12,height=5)
+    saveRDS(x,file.path(out,"whole-original-object.rds"));stopifnot(identical(old.cells,colnames(x)),identical(old.genes,rownames(x)))
+    after<-original_namespace_guard(archive,r$edition,Sys.getenv("TMPDIR"));put_json(after,file.path(out,"original-namespace-after.json"));stopifnot(identical(before,after),identical(file_pin(input),input.pin))
+    put_json(list(status=if(r$operation=="GRAPH_DA_MARKERS")"PASS_COMPLETE_ORIGINAL_MILOR_GRAPH_DA_MARKERS_PLOTS_CONTROL"else"PASS_COMPLETE_ORIGINAL_MILOR_GRAPH_DA_PLOTS_CONTROL",
+        edition=r$edition,dataset="REQUEST_WHOLE_SCE",whole_shape=dim(x),neighborhoods=ncol(nhoods(x)),memberships=length(nhoods(x)@x),samples=ncol(nhoodCounts(x)),genes=nrow(x),
+        marker_groups=marker.groups,marker_rows=marker.rows,marker_analysis_requested=r$operation=="GRAPH_DA_MARKERS",all_four_original_spatial_weightings=TRUE,
+        whole_input_and_original_namespace_unchanged=TRUE,native_audit_pending=TRUE,whole_goal_complete=FALSE),file.path(out,"COMPLETED.json"))
+},error=function(e){
+    jsonlite::write_json(list(status="FAIL2_NO_COMPLETE_ORIGINAL_MILO_RESULT",cause=conditionMessage(e),required_action="Preserve the whole input, runtime, producer and all diagnostics. Diagnose the stated cause before a NEW attempt; do not patch source, subset inputs, repair identifiers/NaN or refresh saved identities."),file.path(bundle,"SOURCE-FAILURE.json"),auto_unbox=TRUE,pretty=TRUE)
+    stop(e)
+})

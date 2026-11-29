@@ -2443,12 +2443,20 @@
         "matched_text": "Milo",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-expanded-primary-source-census",
         "evidence_paragraph_sha256": "1c858e6539a7e4f8d90e3ef6948e90422bb92f1aa65e47e1cbaef9f760dc7686",
-        "use_summary": "Single-cell neighborhood differential abundance.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12893920/ (section: Methods / Analysis of scRNA-seq data / Human–mouse comparison of external genitalia)"
+        "use_summary": "Constructed Milo neighbourhoods on per-species Harmony embeddings for a human-mouse genital-tubercle comparison; separately used neighbourhood differential abundance and neighbourhood-associated expression analysis for organoid perturbations.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12893920/ (section: Methods / Analysis of scRNA-seq data / Human–mouse comparison of external genitalia)",
+        "implementation_scope_note": "The named primary text does not report a Milo edition. The linked MIT caller uses k15/d25/prop0.05 for one neighbourhood graph and imports a precomputed Spearman/FDR0.05/five-scramble matching table. That table is not a Euclidean mutual-nearest-neighbour computation. The publication reports absolute logFC>0.5 and adjusted P<0.05; an inspected organoid caller instead assigns marker groups using SpatialFDR<0.05 and positive logFC>1. Preserve both recipes and the unestablished publication execution revision. Original Milo graph/DA/marker controls do not reproduce the separate cross-species matching. This primary review does not admit a runtime, establish an executed author command or reproduce a complete paper.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 83,
+            "paragraph_sha256": "7759aee54716f7389b46136279e74bccf8811d32ed943e2b6af1b8f3af4bfab6",
+            "section": "Methods / Analysis of scRNA-seq data / In vivo–in vitro comparison"
+          }
+        ]
       },
       {
         "tool_id": "nextflow",
@@ -32957,12 +32965,20 @@
         "matched_text": "miloR",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "1.8.1",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-expanded-primary-source-census",
         "evidence_paragraph_sha256": "da118e9b6feec83a59aa10161e5d9671133fed26404ad4761fa455b52125ae7c",
-        "use_summary": "Single-cell neighborhood differential abundance.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631771/ (section: Methods / Differential cell state abundance testing in the snRNA-seq datasets)"
+        "use_summary": "Used Milo1.8.1 negative-binomial neighbourhood models on scANVI representations in four snRNA-seq datasets and tested abundances stratified by consensus CellTrek regional annotations.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631771/ (section: Methods / Differential cell state abundance testing in the snRNA-seq datasets)",
+        "implementation_scope_note": "scANVI representation fitting and repeated CellTrek mapping with regional consensus are separate prerequisites. The inspected linked Rmd uses k30/d30 but lacks declared source terms; it was inspected without executing or redistributing that author code. The project uses unchanged licensed Milo source and declared controls, not an inferred complete author environment. This primary review does not admit a runtime, establish an executed author command or reproduce a complete paper.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 50,
+            "paragraph_sha256": "7ff3a44295d77ae73fa0662212f22e1cc72684e36d4cc5e364b605b5be9a5ea0",
+            "section": "Methods / Spatial mapping of snRNA-seq data"
+          }
+        ]
       },
       {
         "tool_id": "monocle",
@@ -33754,6 +33770,65 @@
         }
       },
       {
+        "tool_id": "ggpubr",
+        "tool": "ggpubr",
+        "analysis_role": "Statistical comparisons, correlation and plot annotation",
+        "evidence_section": "Methods / scRNA-seq analysis / Differential abundance and expression testing",
+        "evidence_paragraph_index": 57,
+        "matched_text": "ggpubr",
+        "extraction_score": 15,
+        "usage_context": "All named primary paragraphs individually reviewed; generic package listings do not establish an exact operation. The Web resources link is not another execution. Broad whole-paper semantic review remains open.",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "unreported",
+        "evidence_selection": "individually-reviewed-explicit-primary-analysis-anchor",
+        "evidence_paragraph_sha256": "3cb163824b302007bf8259549514a4b4db2f8afb86d40fa9e6b65cccdba366cb",
+        "use_summary": "Used stat_compare_means for unpaired two-sample t-tests of per-patient relative cell-type abundances.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649586/ (section: Methods / scRNA-seq analysis / Differential abundance and expression testing)",
+        "source_extraction_before_review": {
+          "tool_id": "ggpubr",
+          "tool": "ggpubr",
+          "analysis_role": "Statistical comparisons, correlation and plot annotation",
+          "evidence_section": "Methods / scRNA-seq analysis / Differential abundance and expression testing",
+          "evidence_paragraph_index": 57,
+          "matched_text": "ggpubr",
+          "extraction_score": 15,
+          "usage_context": "analysis-method-description",
+          "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+          "version_reported_near_name": null,
+          "evidence_selection": "highest-scored-eligible-method-sentence",
+          "evidence_paragraph_sha256": "3cb163824b302007bf8259549514a4b4db2f8afb86d40fa9e6b65cccdba366cb",
+          "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
+          "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649586/ (section: Methods / scRNA-seq analysis / Differential abundance and expression testing)"
+        },
+        "implementation_scope_note": "The variance assumption, exact group/comparison family, plot call and ggpubr edition remain unresolved. Patient inclusion and lineage-specific comparisons are study inputs; MiloR differential composition, Seurat/MAST expression testing and separate rstatix bulk-CPM tests remain separate.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 57,
+            "paragraph_sha256": "3cb163824b302007bf8259549514a4b4db2f8afb86d40fa9e6b65cccdba366cb",
+            "section": "Methods / scRNA-seq analysis / Differential abundance and expression testing"
+          }
+        ],
+        "named_anchor_classification": {
+          "57": "named-analysis-or-visualization-role"
+        }
+      },
+      {
+        "tool_id": "graphpad_prism",
+        "tool": "GraphPad Prism",
+        "analysis_role": "Statistical analysis and figure generation",
+        "evidence_section": "Methods / Statistics and reproducibility",
+        "evidence_paragraph_index": 69,
+        "matched_text": "GraphPad Prism",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "version_reported_near_name": null,
+        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_paragraph_sha256": "8d6d3da5c005efe70791fdeaf55e013fec5d368e58edf7fad201eb5992fdcafd",
+        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649586/ (section: Methods / Statistics and reproducibility)"
+      },
+      {
         "tool_id": "harmony",
         "tool": "Harmony",
         "analysis_role": "Batch integration of cell embeddings",
@@ -33768,6 +33843,83 @@
         "evidence_paragraph_sha256": "16abb17721fa22b1f1f564ffdfb6c68e8d0f30ddb688e530c86de55acb7bfe3f",
         "use_summary": "Batch integration of cell embeddings.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649586/ (section: Methods / scRNA-seq analysis / Human data processing, QC and integration)"
+      },
+      {
+        "tool_id": "milo",
+        "tool": "Milo",
+        "analysis_role": "Single-cell neighborhood differential abundance",
+        "evidence_section": "Methods / scRNA-seq analysis / Differential abundance and expression testing",
+        "evidence_paragraph_index": 57,
+        "matched_text": "MiloR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "1.8.1",
+        "evidence_selection": "explicit-recovered-case-spelling-and-primary-source-review",
+        "evidence_paragraph_sha256": "3cb163824b302007bf8259549514a4b4db2f8afb86d40fa9e6b65cccdba366cb",
+        "use_summary": "Used MiloR1.8.1 to test lineage and cell-state neighbourhood abundance by disease, sex and aetiology; the myeloid analysis explicitly restricted patients to those with more than50 myeloid cells.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649586/ (section: Methods / scRNA-seq analysis / Differential abundance and expression testing)",
+        "implementation_scope_note": "This is a recovered positive primary use. The frozen case-sensitive extractor recognised miloR and Milo but missed the reported MiloR spelling. Preserve all original observations and account for this new observation explicitly during later admission. The patient restriction is a study selection, not an automatic input repair. ggpubr t tests and Seurat differential expression remain separate. This primary review does not admit a runtime, establish an executed author command or reproduce a complete paper.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 9,
+            "paragraph_sha256": "2d6d1c642802b8463f218277b54c47841a36c2a05d0d3b6070a8cd57d9ea9b76",
+            "section": "Results / Identifying SAMac heterogeneity in human CLD"
+          },
+          {
+            "paragraph_index": 10,
+            "paragraph_sha256": "f805d7d7e13b02e51fb1aa9046f8a263bd7f7b291a191d68a79a10500502c655",
+            "section": "Results / Identifying SAMac heterogeneity in human CLD"
+          },
+          {
+            "paragraph_index": 12,
+            "paragraph_sha256": "3df8d79c41b36dd66e3a19f7dead719f661cd0248df8a5beea8a98e88f56a10b",
+            "section": "Results / Annotation of other hepatic cell types"
+          }
+        ]
+      },
+      {
+        "tool_id": "rstatix",
+        "tool": "rstatix",
+        "analysis_role": "Statistical tests and associated data summaries",
+        "evidence_section": "Methods / Human liver bulk RNA-seq analysis",
+        "evidence_paragraph_index": 65,
+        "matched_text": "rstatix",
+        "extraction_score": 15,
+        "usage_context": "All named primary paragraphs individually reviewed; the Web resources link is not an additional execution. Broad whole-paper semantic review remains open.",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "0.7.2",
+        "evidence_selection": "individually-reviewed-explicit-primary-analysis-anchor",
+        "evidence_paragraph_sha256": "c154ac6b9f57829940da5af79b8739c73c7884aed794f5b0d04ee4000ac38603",
+        "use_summary": "Compared TMM-normalized OLR1 CPM between fibrosis-stage groups for ARLD/PBC using Wilcoxon rank-sum tests and BH multiple-comparison adjustment.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649586/ (section: Methods / Human liver bulk RNA-seq analysis)",
+        "source_extraction_before_review": {
+          "tool_id": "rstatix",
+          "tool": "rstatix",
+          "analysis_role": "Statistical tests and associated data summaries",
+          "evidence_section": "Methods / Human liver bulk RNA-seq analysis",
+          "evidence_paragraph_index": 65,
+          "matched_text": "rstatix",
+          "extraction_score": 15,
+          "usage_context": "analysis-method-description",
+          "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+          "version_reported_near_name": "0.7.2",
+          "evidence_selection": "highest-scored-eligible-method-sentence",
+          "evidence_paragraph_sha256": "c154ac6b9f57829940da5af79b8739c73c7884aed794f5b0d04ee4000ac38603",
+          "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
+          "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649586/ (section: Methods / Human liver bulk RNA-seq analysis)"
+        },
+        "implementation_scope_note": "The paper names wilcox_test. Dataset-specific comparisons, exact/tie/correction choices and the comparison family remain author inputs. Separate stats Spearman tests, ggpubr abundance tests, MiloR and Seurat/MAST roles are not supplied by native Levene.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 65,
+            "paragraph_sha256": "c154ac6b9f57829940da5af79b8739c73c7884aed794f5b0d04ee4000ac38603",
+            "section": "Methods / Human liver bulk RNA-seq analysis"
+          }
+        ],
+        "named_anchor_classification": {
+          "65": "analysis-role"
+        }
       },
       {
         "tool_id": "scran",
@@ -33946,108 +34098,6 @@
             "paragraph_sha256": "9535b27b14a37823c84bce99f1e077ae05baf19332e6e76b60741c18794e718d"
           }
         ]
-      },
-      {
-        "tool_id": "ggpubr",
-        "tool": "ggpubr",
-        "analysis_role": "Statistical comparisons, correlation and plot annotation",
-        "evidence_section": "Methods / scRNA-seq analysis / Differential abundance and expression testing",
-        "evidence_paragraph_index": 57,
-        "matched_text": "ggpubr",
-        "extraction_score": 15,
-        "usage_context": "All named primary paragraphs individually reviewed; generic package listings do not establish an exact operation. The Web resources link is not another execution. Broad whole-paper semantic review remains open.",
-        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
-        "version_reported_near_name": "unreported",
-        "evidence_selection": "individually-reviewed-explicit-primary-analysis-anchor",
-        "evidence_paragraph_sha256": "3cb163824b302007bf8259549514a4b4db2f8afb86d40fa9e6b65cccdba366cb",
-        "use_summary": "Used stat_compare_means for unpaired two-sample t-tests of per-patient relative cell-type abundances.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649586/ (section: Methods / scRNA-seq analysis / Differential abundance and expression testing)",
-        "source_extraction_before_review": {
-          "tool_id": "ggpubr",
-          "tool": "ggpubr",
-          "analysis_role": "Statistical comparisons, correlation and plot annotation",
-          "evidence_section": "Methods / scRNA-seq analysis / Differential abundance and expression testing",
-          "evidence_paragraph_index": 57,
-          "matched_text": "ggpubr",
-          "extraction_score": 15,
-          "usage_context": "analysis-method-description",
-          "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-          "version_reported_near_name": null,
-          "evidence_selection": "highest-scored-eligible-method-sentence",
-          "evidence_paragraph_sha256": "3cb163824b302007bf8259549514a4b4db2f8afb86d40fa9e6b65cccdba366cb",
-          "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-          "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649586/ (section: Methods / scRNA-seq analysis / Differential abundance and expression testing)"
-        },
-        "implementation_scope_note": "The variance assumption, exact group/comparison family, plot call and ggpubr edition remain unresolved. Patient inclusion and lineage-specific comparisons are study inputs; MiloR differential composition, Seurat/MAST expression testing and separate rstatix bulk-CPM tests remain separate.",
-        "supporting_evidence": [
-          {
-            "paragraph_index": 57,
-            "paragraph_sha256": "3cb163824b302007bf8259549514a4b4db2f8afb86d40fa9e6b65cccdba366cb",
-            "section": "Methods / scRNA-seq analysis / Differential abundance and expression testing"
-          }
-        ],
-        "named_anchor_classification": {
-          "57": "named-analysis-or-visualization-role"
-        }
-      },
-      {
-        "tool_id": "graphpad_prism",
-        "tool": "GraphPad Prism",
-        "analysis_role": "Statistical analysis and figure generation",
-        "evidence_section": "Methods / Statistics and reproducibility",
-        "evidence_paragraph_index": 69,
-        "matched_text": "GraphPad Prism",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "8d6d3da5c005efe70791fdeaf55e013fec5d368e58edf7fad201eb5992fdcafd",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649586/ (section: Methods / Statistics and reproducibility)"
-      },
-      {
-        "tool_id": "rstatix",
-        "tool": "rstatix",
-        "analysis_role": "Statistical tests and associated data summaries",
-        "evidence_section": "Methods / Human liver bulk RNA-seq analysis",
-        "evidence_paragraph_index": 65,
-        "matched_text": "rstatix",
-        "extraction_score": 15,
-        "usage_context": "All named primary paragraphs individually reviewed; the Web resources link is not an additional execution. Broad whole-paper semantic review remains open.",
-        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
-        "version_reported_near_name": "0.7.2",
-        "evidence_selection": "individually-reviewed-explicit-primary-analysis-anchor",
-        "evidence_paragraph_sha256": "c154ac6b9f57829940da5af79b8739c73c7884aed794f5b0d04ee4000ac38603",
-        "use_summary": "Compared TMM-normalized OLR1 CPM between fibrosis-stage groups for ARLD/PBC using Wilcoxon rank-sum tests and BH multiple-comparison adjustment.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649586/ (section: Methods / Human liver bulk RNA-seq analysis)",
-        "source_extraction_before_review": {
-          "tool_id": "rstatix",
-          "tool": "rstatix",
-          "analysis_role": "Statistical tests and associated data summaries",
-          "evidence_section": "Methods / Human liver bulk RNA-seq analysis",
-          "evidence_paragraph_index": 65,
-          "matched_text": "rstatix",
-          "extraction_score": 15,
-          "usage_context": "analysis-method-description",
-          "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-          "version_reported_near_name": "0.7.2",
-          "evidence_selection": "highest-scored-eligible-method-sentence",
-          "evidence_paragraph_sha256": "c154ac6b9f57829940da5af79b8739c73c7884aed794f5b0d04ee4000ac38603",
-          "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-          "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649586/ (section: Methods / Human liver bulk RNA-seq analysis)"
-        },
-        "implementation_scope_note": "The paper names wilcox_test. Dataset-specific comparisons, exact/tie/correction choices and the comparison family remain author inputs. Separate stats Spearman tests, ggpubr abundance tests, MiloR and Seurat/MAST roles are not supplied by native Levene.",
-        "supporting_evidence": [
-          {
-            "paragraph_index": 65,
-            "paragraph_sha256": "c154ac6b9f57829940da5af79b8739c73c7884aed794f5b0d04ee4000ac38603",
-            "section": "Methods / Human liver bulk RNA-seq analysis"
-          }
-        ],
-        "named_anchor_classification": {
-          "65": "analysis-role"
-        }
       }
     ],
     "status": "extracted",
@@ -39928,12 +39978,20 @@
         "matched_text": "miloR",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "2.0.0",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-expanded-primary-source-census",
         "evidence_paragraph_sha256": "df8edfcd9f81266fa07057c3d45f3e74d8c4d15e858d6cd360f402120d8dc30e",
-        "use_summary": "Single-cell neighborhood differential abundance.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695644/ (section: Methods / Computational analysis / Differential abundance analysis)"
+        "use_summary": "Used MiloR2.0.0 buildGraph with k30/d30 on X_pca_harmony, refined neighbourhood centre sampling and testNhoods with a library/centrifugation covariate; interpreted spatial FDR<0.05.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695644/ (section: Methods / Computational analysis / Differential abundance analysis)",
+        "implementation_scope_note": "The paper reports makeneighborhoods and10% sampling for T/NK and Mono/DC versus30% for B cells. The inspected notebook calls original makeNhoods(prop0.3,k30,d30,refinedTRUE): prop selects candidate centres, not an external truncation of input cells. It fits ~Centrifugation+disease_status. Mixed active Mono/DC inputs and B-cell output filenames do not establish execution for every lineage. The linked author code lacks declared source terms and was only inspected. The project does not silently correct the published spelling or infer all author settings. This primary review does not admit a runtime, establish an executed author command or reproduce a complete paper.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 10,
+            "paragraph_sha256": "914e37ccfe79ecd81cfb38b218d076b8a58ddb06d23e084d98941f9351b9841f",
+            "section": "Results / MASLD remodels immune cell composition and repertoires within the liver microenvironment"
+          }
+        ]
       },
       {
         "tool_id": "scanpy",

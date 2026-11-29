@@ -1,0 +1,12 @@
+args<-commandArgs(TRUE);lock.path<-args[1L];edition<-args[2L];archive<-args[3L];out<-args[4L]
+library(miloR);library(scater);library(scran);library(jsonlite);library(digest)
+source(file.path(dirname(lock.path),"original_guard.R"))
+lock<-fromJSON(lock.path,simplifyVector=FALSE);expected<-lock$editions[[edition]]
+stopifnot(as.character(getRversion())==expected$r_version,as.character(packageVersion("miloR"))==edition)
+installed<-installed.packages();versions<-as.list(installed[,"Version"]);versions<-versions[order(names(versions))]
+stopifnot(identical(versions,expected$packages),identical(unname(digest::digest(archive,algo="sha256",file=TRUE,serialize=FALSE)),expected$archive$sha256))
+guard<-original_namespace_guard(archive,edition,out)
+maps<-readLines("/proc/self/maps",warn=FALSE);loaded<-sub("^.*?(/.*)$","\\1",maps[grepl("/",maps)])
+loaded<-sort(unique(loaded[file.exists(loaded)]))
+jsonlite::write_json(list(edition=edition,r_version=as.character(getRversion()),packages=versions,libraries=I(.libPaths()),
+    original_namespace=guard,original_payload_unchanged=TRUE,probe_loaded_files=I(loaded)),file.path(out,"probe.json"),auto_unbox=TRUE,pretty=TRUE)

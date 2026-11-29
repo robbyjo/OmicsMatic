@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "paper_id": "P087",
+  "original_XML_sha256": "d647fee1d2623c8d4c58ec1d36b7116037e311add277e5f5a258a1ed2a502593",
+  "collector": {
+    "bytes": 31152,
+    "sha256": "64198266fd706c13a1a4e624a2d68e9779477081c5b8644f2fade3114c780396"
+  },
+  "definition": {
+    "id": "milo",
+    "name": "Milo",
+    "pattern": "(?-i:(?<![A-Za-z0-9_])(?:miloR|MiloR|Milo)(?![A-Za-z0-9_]))",
+    "role": "Single-cell neighborhood differential abundance",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "No equivalent workflow identified in the current source inventory."
+  },
+  "use": {
+    "tool_id": "milo",
+    "tool": "Milo",
+    "analysis_role": "Single-cell neighborhood differential abundance",
+    "evidence_section": "Methods / scRNA-seq analysis / Differential abundance and expression testing",
+    "evidence_paragraph_index": 57,
+    "matched_text": "MiloR",
+    "extraction_score": 15,
+    "usage_context": "analysis-method-description",
+    "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+    "version_reported_near_name": "1.8.1",
+    "evidence_selection": "individually-reviewed-paragraph",
+    "evidence_paragraph_sha256": "3cb163824b302007bf8259549514a4b4db2f8afb86d40fa9e6b65cccdba366cb",
+    "use_summary": "Used MiloR1.8.1 to test lineage and cell-state neighbourhood abundance by disease, sex and aetiology; the myeloid analysis explicitly restricted patients to those with more than50 myeloid cells.",
+    "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649586/ (section: Methods / scRNA-seq analysis / Differential abundance and expression testing)",
+    "implementation_scope_note": "This is a recovered positive primary use. The frozen case-sensitive extractor recognised miloR and Milo but missed the reported MiloR spelling. Preserve all original observations and account for this new observation explicitly during later admission. The patient restriction is a study selection, not an automatic input repair. ggpubr t tests and Seurat differential expression remain separate. This primary review does not admit a runtime, establish an executed author command or reproduce a complete paper.",
+    "supporting_evidence": [
+      {
+        "paragraph_index": 9,
+        "paragraph_sha256": "2d6d1c642802b8463f218277b54c47841a36c2a05d0d3b6070a8cd57d9ea9b76",
+        "section": "Results / Identifying SAMac heterogeneity in human CLD"
+      },
+      {
+        "paragraph_index": 10,
+        "paragraph_sha256": "f805d7d7e13b02e51fb1aa9046f8a263bd7f7b291a191d68a79a10500502c655",
+        "section": "Results / Identifying SAMac heterogeneity in human CLD"
+      },
+      {
+        "paragraph_index": 12,
+        "paragraph_sha256": "3df8d79c41b36dd66e3a19f7dead719f661cd0248df8a5beea8a98e88f56a10b",
+        "section": "Results / Annotation of other hepatic cell types"
+      }
+    ]
+  },
+  "original_observations_changed": false,
+  "catalog_admission_pending": true
+}

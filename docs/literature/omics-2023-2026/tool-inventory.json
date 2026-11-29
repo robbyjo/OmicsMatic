@@ -32803,21 +32803,177 @@
   {
     "id": "milo",
     "name": "Milo",
-    "pattern": "(?-i:(?<![A-Za-z0-9_])(?:miloR|Milo)(?![A-Za-z0-9_]))",
+    "pattern": "(?-i:(?<![A-Za-z0-9_])(?:miloR|MiloR|Milo)(?![A-Za-z0-9_]))",
     "role": "Single-cell neighborhood differential abundance",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "No equivalent workflow identified in the current source inventory.",
-    "paper_count": 3,
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/MiloToolsCli.java",
+    "coverage_note": "Unchanged miloR1.8.1/2.0.0 whole-SCE graph construction, refined centre sampling, sample counts, additive fixed-effect NB/QL abundance, optional sample-aggregated logcounts group markers and plots. Java checks every complete exported binary neighbourhood, sample count, annotation, expression mean and all four source spatial-FDR weightings. Complete500x500 and100x900 original inputs and1024x1200 authored sparse controls remain intact. Library-adjusted k30/prop0.3 existing35-dimensional controls preserve all dimensions for original neighbour-distance FDR while graph/local distances use30. P008 reports no edition and imports a separate precomputed cross-species matching table; that matching is not qualified. Original dense aggregated marker failures remain failed. Raw original sparse marker leaves match the whole function without NA/Inf assignments. No native PCA/UMAP/NB/QL/marker refit, GLMM, exact author environment, biological accuracy or whole-paper equivalence is certified.",
+    "paper_count": 4,
     "papers": [
       "P008",
       "P085",
+      "P087",
       "P100"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "No equivalent workflow identified in the current source inventory.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/MiloToolsCli.java",
+    "implementation_scope": "Unchanged miloR1.8.1/2.0.0 whole-SCE graph construction, refined centre sampling, sample counts, additive fixed-effect NB/QL abundance, optional sample-aggregated logcounts group markers and plots. Java checks every complete exported binary neighbourhood, sample count, annotation, expression mean and all four source spatial-FDR weightings. Complete500x500 and100x900 original inputs and1024x1200 authored sparse controls remain intact. Library-adjusted k30/prop0.3 existing35-dimensional controls preserve all dimensions for original neighbour-distance FDR while graph/local distances use30. P008 reports no edition and imports a separate precomputed cross-species matching table; that matching is not qualified. Original dense aggregated marker failures remain failed. Raw original sparse marker leaves match the whole function without NA/Inf assignments. No native PCA/UMAP/NB/QL/marker refit, GLMM, exact author environment, biological accuracy or whole-paper equivalence is certified.",
+    "validation_note": "Unchanged miloR1.8.1/2.0.0 whole-SCE graph construction, refined centre sampling, sample counts, additive fixed-effect NB/QL abundance, optional sample-aggregated logcounts group markers and plots. Java checks every complete exported binary neighbourhood, sample count, annotation, expression mean and all four source spatial-FDR weightings. Complete500x500 and100x900 original inputs and1024x1200 authored sparse controls remain intact. Library-adjusted k30/prop0.3 existing35-dimensional controls preserve all dimensions for original neighbour-distance FDR while graph/local distances use30. P008 reports no edition and imports a separate precomputed cross-species matching table; that matching is not qualified. Original dense aggregated marker failures remain failed. Raw original sparse marker leaves match the whole function without NA/Inf assignments. No native PCA/UMAP/NB/QL/marker refit, GLMM, exact author environment, biological accuracy or whole-paper equivalence is certified.",
+    "workflow_qualification": "docs/literature/milo-workflow-validation/QUALIFICATION.json",
+    "source_review_qualification": "docs/literature/milo-reviewed-source-audit/ROLES.json",
+    "paper_role_qualification": {
+      "P008": {
+        "paper_id": "P008",
+        "pmcid": "PMC12893920",
+        "doi": "10.1038/s41586-025-09875-2",
+        "tool_id": "milo",
+        "primary_anchors": [
+          {
+            "paragraph_index": 76,
+            "section": "Methods / Analysis of scRNA-seq data / Human–mouse comparison of external genitalia",
+            "paragraph_sha256": "1c858e6539a7e4f8d90e3ef6948e90422bb92f1aa65e47e1cbaef9f760dc7686",
+            "matching_text_sha256": "92f154709fe2b4b46a378dfebef005b840e134db0b4cd4ad61556fcb9ebe0fe2"
+          },
+          {
+            "paragraph_index": 83,
+            "section": "Methods / Analysis of scRNA-seq data / In vivo–in vitro comparison",
+            "paragraph_sha256": "7759aee54716f7389b46136279e74bccf8811d32ed943e2b6af1b8f3af4bfab6",
+            "matching_text_sha256": "d0c10e8853e4d66103f049cdd2fbed2ad70a2e7adb7049c8ba336e5318168be9"
+          }
+        ],
+        "original_reported_version": null,
+        "version_statement_audited_against_complete_named_primary_contexts": true,
+        "original_extracted_membership": true,
+        "extractor_near_name_version_preserved": null,
+        "use_summary": "Constructed Milo neighbourhoods on per-species Harmony embeddings for a human-mouse genital-tubercle comparison; separately used neighbourhood differential abundance and neighbourhood-associated expression analysis for organoid perturbations.",
+        "implementation_scope_note": "The named primary text does not report a Milo edition. The linked MIT caller uses k15/d25/prop0.05 for one neighbourhood graph and imports a precomputed Spearman/FDR0.05/five-scramble matching table. That table is not a Euclidean mutual-nearest-neighbour computation. The publication reports absolute logFC>0.5 and adjusted P<0.05; an inspected organoid caller instead assigns marker groups using SpatialFDR<0.05 and positive logFC>1. Preserve both recipes and the unestablished publication execution revision. Original Milo graph/DA/marker controls do not reproduce the separate cross-species matching. This primary review does not admit a runtime, establish an executed author command or reproduce a complete paper.",
+        "reported_operations": [
+          "per-species Harmony neighbourhood graphs",
+          "separate precomputed cross-species matching input",
+          "perturbation neighbourhood abundance",
+          "neighbourhood-associated expression"
+        ],
+        "source_review_complete_for_named_contexts": true,
+        "paper_wide_completeness_review_open": true,
+        "source_audit_admits_runtime": false
+      },
+      "P085": {
+        "paper_id": "P085",
+        "pmcid": "PMC11631771",
+        "doi": "10.1038/s41588-024-01961-x",
+        "tool_id": "milo",
+        "primary_anchors": [
+          {
+            "paragraph_index": 34,
+            "section": "Methods / Differential cell state abundance testing in the snRNA-seq datasets",
+            "paragraph_sha256": "da118e9b6feec83a59aa10161e5d9671133fed26404ad4761fa455b52125ae7c",
+            "matching_text_sha256": "9cf989ccd1d212f0a2197b4d89d519bb9763051d4ef75cc6b9f48004a247f49f"
+          },
+          {
+            "paragraph_index": 50,
+            "section": "Methods / Spatial mapping of snRNA-seq data",
+            "paragraph_sha256": "7ff3a44295d77ae73fa0662212f22e1cc72684e36d4cc5e364b605b5be9a5ea0",
+            "matching_text_sha256": "26d30defd0e1f2b91752cda0e7eaa5547ff435d188269d0c0ad0e19fb09f9f49"
+          }
+        ],
+        "original_reported_version": "1.8.1",
+        "version_statement_audited_against_complete_named_primary_contexts": true,
+        "original_extracted_membership": true,
+        "extractor_near_name_version_preserved": "1.8.1",
+        "use_summary": "Used Milo1.8.1 negative-binomial neighbourhood models on scANVI representations in four snRNA-seq datasets and tested abundances stratified by consensus CellTrek regional annotations.",
+        "implementation_scope_note": "scANVI representation fitting and repeated CellTrek mapping with regional consensus are separate prerequisites. The inspected linked Rmd uses k30/d30 but lacks declared source terms; it was inspected without executing or redistributing that author code. The project uses unchanged licensed Milo source and declared controls, not an inferred complete author environment. This primary review does not admit a runtime, establish an executed author command or reproduce a complete paper.",
+        "reported_operations": [
+          "scANVI neighbourhood differential abundance",
+          "four separate snRNA datasets",
+          "CellTrek regional stratification"
+        ],
+        "source_review_complete_for_named_contexts": true,
+        "paper_wide_completeness_review_open": true,
+        "source_audit_admits_runtime": false
+      },
+      "P087": {
+        "paper_id": "P087",
+        "pmcid": "PMC13649586",
+        "doi": "10.1038/s41588-026-02774-w",
+        "tool_id": "milo",
+        "primary_anchors": [
+          {
+            "paragraph_index": 9,
+            "section": "Results / Identifying SAMac heterogeneity in human CLD",
+            "paragraph_sha256": "2d6d1c642802b8463f218277b54c47841a36c2a05d0d3b6070a8cd57d9ea9b76",
+            "matching_text_sha256": "b63bc3f64d87914ca3c69352ad1f62742e696d83893929600dc42e5758822607"
+          },
+          {
+            "paragraph_index": 10,
+            "section": "Results / Identifying SAMac heterogeneity in human CLD",
+            "paragraph_sha256": "f805d7d7e13b02e51fb1aa9046f8a263bd7f7b291a191d68a79a10500502c655",
+            "matching_text_sha256": "65da6b483ff4be002c82b7dd700db4041f1897277da4b157c91e106ce310acf7"
+          },
+          {
+            "paragraph_index": 12,
+            "section": "Results / Annotation of other hepatic cell types",
+            "paragraph_sha256": "3df8d79c41b36dd66e3a19f7dead719f661cd0248df8a5beea8a98e88f56a10b",
+            "matching_text_sha256": "f3a05187f22643fc6b56114998f9d2d2bdb6fab79daf45810859c4ed3b538f10"
+          },
+          {
+            "paragraph_index": 57,
+            "section": "Methods / scRNA-seq analysis / Differential abundance and expression testing",
+            "paragraph_sha256": "3cb163824b302007bf8259549514a4b4db2f8afb86d40fa9e6b65cccdba366cb",
+            "matching_text_sha256": "733b363322db20fa7a6417f35cdd44528b29f4568e45d74c096cd6493f41779d"
+          }
+        ],
+        "original_reported_version": "1.8.1",
+        "version_statement_audited_against_complete_named_primary_contexts": true,
+        "original_extracted_membership": false,
+        "extractor_near_name_version_preserved": null,
+        "use_summary": "Used MiloR1.8.1 to test lineage and cell-state neighbourhood abundance by disease, sex and aetiology; the myeloid analysis explicitly restricted patients to those with more than50 myeloid cells.",
+        "implementation_scope_note": "This is a recovered positive primary use. The frozen case-sensitive extractor recognised miloR and Milo but missed the reported MiloR spelling. Preserve all original observations and account for this new observation explicitly during later admission. The patient restriction is a study selection, not an automatic input repair. ggpubr t tests and Seurat differential expression remain separate. This primary review does not admit a runtime, establish an executed author command or reproduce a complete paper.",
+        "reported_operations": [
+          "lineage differential neighbourhood abundance",
+          "disease/sex/aetiology comparisons",
+          "explicit study patient selection"
+        ],
+        "source_review_complete_for_named_contexts": true,
+        "paper_wide_completeness_review_open": true,
+        "source_audit_admits_runtime": false
+      },
+      "P100": {
+        "paper_id": "P100",
+        "pmcid": "PMC12695644",
+        "doi": "10.1038/s41588-025-02407-8",
+        "tool_id": "milo",
+        "primary_anchors": [
+          {
+            "paragraph_index": 10,
+            "section": "Results / MASLD remodels immune cell composition and repertoires within the liver microenvironment",
+            "paragraph_sha256": "914e37ccfe79ecd81cfb38b218d076b8a58ddb06d23e084d98941f9351b9841f",
+            "matching_text_sha256": "bd95867bfe2020991f0d670a686de0bd0f6015cd9e7e58ee69430e1658008694"
+          },
+          {
+            "paragraph_index": 46,
+            "section": "Methods / Computational analysis / Differential abundance analysis",
+            "paragraph_sha256": "df8edfcd9f81266fa07057c3d45f3e74d8c4d15e858d6cd360f402120d8dc30e",
+            "matching_text_sha256": "c98f7e100f995cb742d1094b45bd08a48336fffac97e7c343fabd5aae46c7344"
+          }
+        ],
+        "original_reported_version": "2.0.0",
+        "version_statement_audited_against_complete_named_primary_contexts": true,
+        "original_extracted_membership": true,
+        "extractor_near_name_version_preserved": "2.0.0",
+        "use_summary": "Used MiloR2.0.0 buildGraph with k30/d30 on X_pca_harmony, refined neighbourhood centre sampling and testNhoods with a library/centrifugation covariate; interpreted spatial FDR<0.05.",
+        "implementation_scope_note": "The paper reports makeneighborhoods and10% sampling for T/NK and Mono/DC versus30% for B cells. The inspected notebook calls original makeNhoods(prop0.3,k30,d30,refinedTRUE): prop selects candidate centres, not an external truncation of input cells. It fits ~Centrifugation+disease_status. Mixed active Mono/DC inputs and B-cell output filenames do not establish execution for every lineage. The linked author code lacks declared source terms and was only inspected. The project does not silently correct the published spelling or infer all author settings. This primary review does not admit a runtime, establish an executed author command or reproduce a complete paper.",
+        "reported_operations": [
+          "Harmony k30/d30 neighbourhood graph",
+          "refined centre sampling",
+          "library-adjusted differential abundance",
+          "spatial-FDR decisions"
+        ],
+        "source_review_complete_for_named_contexts": true,
+        "paper_wide_completeness_review_open": true,
+        "source_audit_admits_runtime": false
+      }
+    },
+    "source_review_status": "four-primary-role-reviews; recovered-P087; scoped-original181_200-fixed-effect-workflows-qualified; whole-paper-review-open"
   },
   {
     "id": "slingshot",

@@ -1,0 +1,576 @@
+{
+  "schema_version": 1,
+  "status": "PASS_SCOPED_COMPLETE_MILOR_FIXED_EFFECT_WORKFLOW",
+  "editions": [
+    "1.8.1",
+    "2.0.0"
+  ],
+  "java_tests": 20,
+  "source_review_tests": 4,
+  "catalog_tests": 8,
+  "whole_input_shapes": {
+    "sim_trajectory": [
+      500,
+      500
+    ],
+    "sim_discrete": [
+      100,
+      900
+    ],
+    "synthetic_sparse": [
+      1024,
+      1200
+    ]
+  },
+  "packaged_positive_controls": 8,
+  "packaged_refusal_controls": 7,
+  "original_FDR_edge_cases_per_edition": 9,
+  "all_packaged_controls_passed": true,
+  "all_complete_native_Windows_Linux_checks_passed": true,
+  "both_sparse_aggregated_marker_models_passed": true,
+  "raw_original_marker_leaves_checked_without_NA_Inf_assignments": true,
+  "dense_original_marker_rank_failures_preserved_FAIL2": true,
+  "existing35_embedding_k30_library_covariate_passed": true,
+  "missing_and_unqualified_prerequisites_SKIPPED3": true,
+  "whole_numeric_capacity_FAIL2": true,
+  "invalid_function_call_contrast_FAIL2": true,
+  "tampered_bundle_and_wrong_producer_FAIL2": true,
+  "all_original_inputs_and_source_unchanged": true,
+  "all_actual_scientific_JARs_and_driver_classes_retained": true,
+  "previous_failed_attempts_retained": true,
+  "no_upstream_source_patches": true,
+  "no_external_cell_or_gene_subsets": true,
+  "no_ID_NaN_or_golden_repairs": true,
+  "no_old_identity_refresh": true,
+  "development_literature_pages_not_published": true,
+  "native_PCA_UMAP_NB_QL_or_marker_refit": false,
+  "GLMM_or_cross_species_matching_qualified": false,
+  "whole_paper_reproduced": false,
+  "whole_goal_complete": false,
+  "producer": {
+    "path": "build/tool-audit-931/project-build-Windows-4/project-build/cli/omicsmatic-0.4.1.jar",
+    "bytes": 231797201,
+    "sha256": "584d40e88c1b7a7de74b98c12bc7f9361972385fbf3eb19853e0e6231f091f37"
+  },
+  "protected_actual_producers": {
+    "path": "build/tool-audit-931/protected-producers-1/PROTECTED-PRODUCERS.json",
+    "identity": {
+      "bytes": 40851,
+      "sha256": "da6a8f6c48db48e05c7e9699e08bd3a2fb03ca9491e183b3e4f5f4a076a26b20"
+    },
+    "actual_JARs": 105,
+    "actual_scientific_driver_classes": 79,
+    "total": 184
+  },
+  "complete_controls": [
+    {
+      "name": "1.8.1-sim_trajectory",
+      "edition": "1.8.1",
+      "whole_shape": [
+        500,
+        500
+      ],
+      "neighborhoods": 29,
+      "memberships": 1080,
+      "samples": 6,
+      "marker_groups": 0,
+      "marker_rows": 0,
+      "actual_source_result": {
+        "bytes": 481,
+        "sha256": "e0e8f4a17809675797a5ce48451dfb067c2b510957b9884f455cf3f7bf8ccd4f"
+      },
+      "complete_native_audit": {
+        "bytes": 1255,
+        "sha256": "48b693d5d41fed318b24b95b34830d26e030caaaefbd21ce04ac975b8a49317b"
+      },
+      "captured_file_seal": {
+        "bytes": 8859,
+        "sha256": "d606e2a28bda1d34ceb917a2761b016add41f2cab2883b84781b350ce9f63ce5"
+      },
+      "native_values": {
+        "sample_counts": 174,
+        "expression_means": 14500
+      },
+      "all_four_spatial_weightings": {
+        "graph-overlap": {
+          "complete_values": 29,
+          "maximum_FDR_error": 0.0,
+          "maximum_connectivity_error": 0.0,
+          "source_infinite_reciprocal_assignments": 0
+        },
+        "k-distance": {
+          "complete_values": 29,
+          "maximum_FDR_error": 0.0,
+          "maximum_connectivity_error": 3.552713678800501e-15,
+          "source_infinite_reciprocal_assignments": 0
+        },
+        "max": {
+          "complete_values": 29,
+          "maximum_FDR_error": 6.938893903907228e-18,
+          "maximum_connectivity_error": 7.105427357601002e-15,
+          "source_infinite_reciprocal_assignments": 0
+        },
+        "neighbour-distance": {
+          "complete_values": 29,
+          "maximum_FDR_error": 2.220446049250313e-16,
+          "maximum_connectivity_error": 4.263256414560601e-14,
+          "source_infinite_reciprocal_assignments": 0
+        }
+      }
+    },
+    {
+      "name": "2.0.0-sim_trajectory",
+      "edition": "2.0.0",
+      "whole_shape": [
+        500,
+        500
+      ],
+      "neighborhoods": 28,
+      "memberships": 1004,
+      "samples": 6,
+      "marker_groups": 0,
+      "marker_rows": 0,
+      "actual_source_result": {
+        "bytes": 481,
+        "sha256": "6b100cc6d5f2176a81fcf46bc21c033c39a7cf946216cd51508a82470d101323"
+      },
+      "complete_native_audit": {
+        "bytes": 1276,
+        "sha256": "d0467537b5ecca648c441177ce4e3c1326caf6aa8bf3a820eb6e225f0d83f2c0"
+      },
+      "captured_file_seal": {
+        "bytes": 8860,
+        "sha256": "b3e431d610c323ad8a4149b3623d6b40864d21a1fb7e4a257ab54bafd29adb7a"
+      },
+      "native_values": {
+        "sample_counts": 168,
+        "expression_means": 14000
+      },
+      "all_four_spatial_weightings": {
+        "graph-overlap": {
+          "complete_values": 28,
+          "maximum_FDR_error": 0.0,
+          "maximum_connectivity_error": 0.0,
+          "source_infinite_reciprocal_assignments": 0
+        },
+        "k-distance": {
+          "complete_values": 28,
+          "maximum_FDR_error": 1.1102230246251565e-16,
+          "maximum_connectivity_error": 3.552713678800501e-15,
+          "source_infinite_reciprocal_assignments": 0
+        },
+        "max": {
+          "complete_values": 28,
+          "maximum_FDR_error": 1.1102230246251565e-16,
+          "maximum_connectivity_error": 7.105427357601002e-15,
+          "source_infinite_reciprocal_assignments": 0
+        },
+        "neighbour-distance": {
+          "complete_values": 28,
+          "maximum_FDR_error": 1.1102230246251565e-16,
+          "maximum_connectivity_error": 4.263256414560601e-14,
+          "source_infinite_reciprocal_assignments": 0
+        }
+      }
+    },
+    {
+      "name": "1.8.1-sim_discrete",
+      "edition": "1.8.1",
+      "whole_shape": [
+        100,
+        900
+      ],
+      "neighborhoods": 40,
+      "memberships": 2089,
+      "samples": 6,
+      "marker_groups": 0,
+      "marker_rows": 0,
+      "actual_source_result": {
+        "bytes": 481,
+        "sha256": "2f304082da9bedc788d33f20c1a5c9f38a9d3857ac126be806dcaa1618e12270"
+      },
+      "complete_native_audit": {
+        "bytes": 1275,
+        "sha256": "69a9ad5925b900093129a7312ef3a55256c80c20271bd7ecc5456ad95a2df2a2"
+      },
+      "captured_file_seal": {
+        "bytes": 8856,
+        "sha256": "f78abcc25f61c0d6cf995aacdaea2bce74faea12c1722f71d3036f67a26841a4"
+      },
+      "native_values": {
+        "sample_counts": 240,
+        "expression_means": 4000
+      },
+      "all_four_spatial_weightings": {
+        "graph-overlap": {
+          "complete_values": 40,
+          "maximum_FDR_error": 0.0,
+          "maximum_connectivity_error": 0.0,
+          "source_infinite_reciprocal_assignments": 0
+        },
+        "k-distance": {
+          "complete_values": 40,
+          "maximum_FDR_error": 1.1102230246251565e-16,
+          "maximum_connectivity_error": 1.7763568394002505e-15,
+          "source_infinite_reciprocal_assignments": 0
+        },
+        "max": {
+          "complete_values": 40,
+          "maximum_FDR_error": 5.421010862427522e-20,
+          "maximum_connectivity_error": 3.552713678800501e-15,
+          "source_infinite_reciprocal_assignments": 0
+        },
+        "neighbour-distance": {
+          "complete_values": 40,
+          "maximum_FDR_error": 1.1102230246251565e-16,
+          "maximum_connectivity_error": 2.842170943040401e-14,
+          "source_infinite_reciprocal_assignments": 0
+        }
+      }
+    },
+    {
+      "name": "2.0.0-sim_discrete",
+      "edition": "2.0.0",
+      "whole_shape": [
+        100,
+        900
+      ],
+      "neighborhoods": 44,
+      "memberships": 2193,
+      "samples": 6,
+      "marker_groups": 0,
+      "marker_rows": 0,
+      "actual_source_result": {
+        "bytes": 481,
+        "sha256": "39965000f6c2df2ad53becc3362f67ee94b902b6190198727877db9d355bfc72"
+      },
+      "complete_native_audit": {
+        "bytes": 1275,
+        "sha256": "4c78611142b387ca7214fc3d407035ef4d6a77df2bd6e9e38e2012e1310c186b"
+      },
+      "captured_file_seal": {
+        "bytes": 8858,
+        "sha256": "f81e8769aa7b1db8e595afa262fd88d7b3abf68bd8e43b31d4fcb60f93dda384"
+      },
+      "native_values": {
+        "sample_counts": 264,
+        "expression_means": 4400
+      },
+      "all_four_spatial_weightings": {
+        "graph-overlap": {
+          "complete_values": 44,
+          "maximum_FDR_error": 0.0,
+          "maximum_connectivity_error": 0.0,
+          "source_infinite_reciprocal_assignments": 0
+        },
+        "k-distance": {
+          "complete_values": 44,
+          "maximum_FDR_error": 2.168404344971009e-19,
+          "maximum_connectivity_error": 1.7763568394002505e-15,
+          "source_infinite_reciprocal_assignments": 0
+        },
+        "max": {
+          "complete_values": 44,
+          "maximum_FDR_error": 1.3877787807814457e-17,
+          "maximum_connectivity_error": 3.552713678800501e-15,
+          "source_infinite_reciprocal_assignments": 0
+        },
+        "neighbour-distance": {
+          "complete_values": 44,
+          "maximum_FDR_error": 6.938893903907228e-18,
+          "maximum_connectivity_error": 1.5987211554602254e-14,
+          "source_infinite_reciprocal_assignments": 0
+        }
+      }
+    },
+    {
+      "name": "1.8.1-synthetic_sparse",
+      "edition": "1.8.1",
+      "whole_shape": [
+        1024,
+        1200
+      ],
+      "neighborhoods": 88,
+      "memberships": 2842,
+      "samples": 12,
+      "marker_groups": 3,
+      "marker_rows": 1024,
+      "actual_source_result": {
+        "bytes": 495,
+        "sha256": "55695d139dc22299e36e38cdd0eb2b5ff07dca73d457c46f41fb3cb4937e8544"
+      },
+      "complete_native_audit": {
+        "bytes": 1280,
+        "sha256": "14f4d42930f35b62cd4b7bef2ea475a6d955ab399f5569c1d283c52aeaabb5ab"
+      },
+      "captured_file_seal": {
+        "bytes": 10174,
+        "sha256": "d0ea1b86fca19e972713fe30cc9b46d1717ae6580f2b2ae3728aa2d0233056d6"
+      },
+      "native_values": {
+        "sample_counts": 1056,
+        "expression_means": 90112
+      },
+      "all_four_spatial_weightings": {
+        "graph-overlap": {
+          "complete_values": 88,
+          "maximum_FDR_error": 0.0,
+          "maximum_connectivity_error": 0.0,
+          "source_infinite_reciprocal_assignments": 0
+        },
+        "k-distance": {
+          "complete_values": 88,
+          "maximum_FDR_error": 1.3877787807814457e-17,
+          "maximum_connectivity_error": 8.881784197001252e-16,
+          "source_infinite_reciprocal_assignments": 0
+        },
+        "max": {
+          "complete_values": 88,
+          "maximum_FDR_error": 5.551115123125783e-17,
+          "maximum_connectivity_error": 1.7763568394002505e-15,
+          "source_infinite_reciprocal_assignments": 0
+        },
+        "neighbour-distance": {
+          "complete_values": 88,
+          "maximum_FDR_error": 1.1102230246251565e-16,
+          "maximum_connectivity_error": 1.3322676295501878e-14,
+          "source_infinite_reciprocal_assignments": 0
+        }
+      }
+    },
+    {
+      "name": "2.0.0-synthetic_sparse",
+      "edition": "2.0.0",
+      "whole_shape": [
+        1024,
+        1200
+      ],
+      "neighborhoods": 81,
+      "memberships": 2703,
+      "samples": 12,
+      "marker_groups": 3,
+      "marker_rows": 1024,
+      "actual_source_result": {
+        "bytes": 495,
+        "sha256": "516276653ae71ba3b5705c630bbedccf3ac1692a43fb16af44b3b2400dff8505"
+      },
+      "complete_native_audit": {
+        "bytes": 1279,
+        "sha256": "a69673296e9733fc715d73aad2e53487b0f7fc54668335ce0a880c97968ba084"
+      },
+      "captured_file_seal": {
+        "bytes": 10175,
+        "sha256": "d2f93045b817d8cc50b162559f6a9539d0bcb5cb18941a4ef4a1d45122dece72"
+      },
+      "native_values": {
+        "sample_counts": 972,
+        "expression_means": 82944
+      },
+      "all_four_spatial_weightings": {
+        "graph-overlap": {
+          "complete_values": 81,
+          "maximum_FDR_error": 0.0,
+          "maximum_connectivity_error": 0.0,
+          "source_infinite_reciprocal_assignments": 0
+        },
+        "k-distance": {
+          "complete_values": 81,
+          "maximum_FDR_error": 5.551115123125783e-17,
+          "maximum_connectivity_error": 8.881784197001252e-16,
+          "source_infinite_reciprocal_assignments": 0
+        },
+        "max": {
+          "complete_values": 81,
+          "maximum_FDR_error": 2.7755575615628914e-17,
+          "maximum_connectivity_error": 1.7763568394002505e-15,
+          "source_infinite_reciprocal_assignments": 0
+        },
+        "neighbour-distance": {
+          "complete_values": 81,
+          "maximum_FDR_error": 1.1102230246251565e-16,
+          "maximum_connectivity_error": 1.4210854715202004e-14,
+          "source_infinite_reciprocal_assignments": 0
+        }
+      }
+    },
+    {
+      "name": "1.8.1-synthetic_sparse_existing35_library",
+      "edition": "1.8.1",
+      "whole_shape": [
+        1024,
+        1200
+      ],
+      "neighborhoods": 128,
+      "memberships": 9957,
+      "samples": 12,
+      "marker_groups": 0,
+      "marker_rows": 0,
+      "actual_source_result": {
+        "bytes": 486,
+        "sha256": "0265e94ccade20d6cc3331580d9a51b58d0066d19b62da80ce788e114bc95355"
+      },
+      "complete_native_audit": {
+        "bytes": 1285,
+        "sha256": "7b33f32e5e5032cee9763f12ef44977c6fafa823a38e8e49c0841cbafae2ae64"
+      },
+      "captured_file_seal": {
+        "bytes": 8755,
+        "sha256": "83df21c900fe71007833de93416668cc59e1fa4ea359699f20c02ac0ba86df85"
+      },
+      "native_values": {
+        "sample_counts": 1536,
+        "expression_means": 131072
+      },
+      "all_four_spatial_weightings": {
+        "graph-overlap": {
+          "complete_values": 128,
+          "maximum_FDR_error": 0.0,
+          "maximum_connectivity_error": 0.0,
+          "source_infinite_reciprocal_assignments": 0
+        },
+        "k-distance": {
+          "complete_values": 128,
+          "maximum_FDR_error": 2.220446049250313e-16,
+          "maximum_connectivity_error": 1.7763568394002505e-15,
+          "source_infinite_reciprocal_assignments": 0
+        },
+        "max": {
+          "complete_values": 128,
+          "maximum_FDR_error": 3.469446951953614e-18,
+          "maximum_connectivity_error": 1.7763568394002505e-15,
+          "source_infinite_reciprocal_assignments": 0
+        },
+        "neighbour-distance": {
+          "complete_values": 128,
+          "maximum_FDR_error": 2.220446049250313e-16,
+          "maximum_connectivity_error": 3.4638958368304884e-14,
+          "source_infinite_reciprocal_assignments": 0
+        }
+      }
+    },
+    {
+      "name": "2.0.0-synthetic_sparse_existing35_library",
+      "edition": "2.0.0",
+      "whole_shape": [
+        1024,
+        1200
+      ],
+      "neighborhoods": 122,
+      "memberships": 9465,
+      "samples": 12,
+      "marker_groups": 0,
+      "marker_rows": 0,
+      "actual_source_result": {
+        "bytes": 486,
+        "sha256": "66f493b39ab86cb2596db72602002c18530f025c7c0926b569e87a4ca77149a4"
+      },
+      "complete_native_audit": {
+        "bytes": 1266,
+        "sha256": "04a5ed251ac0803e18f76c6018f155864271951f6b8bb94639be173b85699556"
+      },
+      "captured_file_seal": {
+        "bytes": 8746,
+        "sha256": "edb389e6cad42e5efaf40e759aaedeb2ef599a7dd511a27cea0fa90ffb6e9572"
+      },
+      "native_values": {
+        "sample_counts": 1464,
+        "expression_means": 124928
+      },
+      "all_four_spatial_weightings": {
+        "graph-overlap": {
+          "complete_values": 122,
+          "maximum_FDR_error": 0.0,
+          "maximum_connectivity_error": 0.0,
+          "source_infinite_reciprocal_assignments": 0
+        },
+        "k-distance": {
+          "complete_values": 122,
+          "maximum_FDR_error": 2.7755575615628914e-17,
+          "maximum_connectivity_error": 8.881784197001252e-16,
+          "source_infinite_reciprocal_assignments": 0
+        },
+        "max": {
+          "complete_values": 122,
+          "maximum_FDR_error": 0.0,
+          "maximum_connectivity_error": 3.552713678800501e-15,
+          "source_infinite_reciprocal_assignments": 0
+        },
+        "neighbour-distance": {
+          "complete_values": 122,
+          "maximum_FDR_error": 2.220446049250313e-16,
+          "maximum_connectivity_error": 3.8191672047105385e-14,
+          "source_infinite_reciprocal_assignments": 0
+        }
+      }
+    }
+  ],
+  "private_qualification_record": {
+    "path": "build/tool-audit-931/packaged-milo-qualification-1/COMPLETED.json",
+    "identity": {
+      "bytes": 3571,
+      "sha256": "a5edc752b32648c0a54239a4be522be2b62cd75938acc86c2eb32477004d07ca"
+    }
+  },
+  "scientific_refusals": [
+    {
+      "name": "1.8.1-dense-marker-rank-failure",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "elapsed_seconds": 42.670845808000024,
+      "kind": "original-rank-deficient-requested-markers"
+    },
+    {
+      "name": "2.0.0-dense-marker-rank-failure",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "elapsed_seconds": 43.726234008999995,
+      "kind": "original-rank-deficient-requested-markers"
+    },
+    {
+      "name": "whole-numeric-capacity",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "elapsed_seconds": 30.218020661000025,
+      "kind": "capacity"
+    },
+    {
+      "name": "missing-runtime",
+      "expected_exit": 3,
+      "actual_exit": 3,
+      "passed": true,
+      "elapsed_seconds": 2.3207936669999754,
+      "kind": "prerequisite"
+    },
+    {
+      "name": "unqualified-edition",
+      "expected_exit": 3,
+      "actual_exit": 3,
+      "passed": true,
+      "elapsed_seconds": 2.302361993999966,
+      "kind": "prerequisite"
+    },
+    {
+      "name": "unqualified-glmm",
+      "expected_exit": 3,
+      "actual_exit": 3,
+      "passed": true,
+      "elapsed_seconds": 2.313640516000021,
+      "kind": "prerequisite"
+    },
+    {
+      "name": "function-call-contrast",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "elapsed_seconds": 2.16893012700001,
+      "kind": "invalid-request"
+    }
+  ],
+  "retained_verifier_diagnosis": "Original R object-serialization digest changed for Milo although strict before/after function body equality and original-source formals/AST checks passed. Earlier failed controls remain failed. New guard records canonical deparsed syntax and original archive/AST comparisons; full immutable runtime payloads are bound independently. No original package or old saved identity was changed.",
+  "retained_control_field_correction": "Early private control6 marker_groups recorded dataframe column count7. Separate retained raw-leaf witnesses establish3 actual groups; current packaged worker records3 correctly. No old record was rewritten.",
+  "original_marker_assignments": "Original source assigns NA adjusted P to1 and infinite logFC to0. Both packaged sparse marker controls independently retain/check raw original leaves; neither needed those assignments. Dense original marker requests fail with non-estimable contrasts and remain unreportable.",
+  "input_scope": "Original simulations retain every cell/gene. Explicit typed-input preparation verifies existing original metadata keys and preserves original IDs; trajectory log1p(counts) is the declared tutorial transformation. Sparse and Library/PCA35 controls are fully retained authored inputs, not paper data. No complete author environment or biological reproduction is claimed."
+}
