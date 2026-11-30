@@ -1,0 +1,105 @@
+name: Validate original GLIMPSE runtime prerequisites
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            gradle
+            tools/literature
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Compile project and test runtime contracts
+        run: >-
+          bash gradlew -I tools/literature/bismark-central.init.gradle
+          test --tests org.jlinalg.cli.GlimpseRuntimeTest
+          --tests org.jlinalg.cli.WhatsHapDispatchTest
+          executableJar --max-workers=2 --no-daemon --console plain
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimpse-native-jar-${{ github.run_id }}
+          retention-days: 1
+          if-no-files-found: error
+          path: build/cli/omicsmatic-0.4.1.jar
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: glimpse-native-tests-${{ github.run_id }}
+          retention-days: 1
+          if-no-files-found: warn
+          path: build/test-results/test/**
+  original-runtime:
+    needs: native-build
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: ['1.1.1', '2.0.1']
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/main/resources/org/jlinalg/omics/glimpse/
+            /tools/literature/glimpse_runtime_controls.py
+            /tools/literature/glimpse/GlimpseRuntimeProbe.java
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11.11'
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimpse-native-jar-${{ github.run_id }}
+          path: ${{ runner.temp }}/native-jar
+      - name: Compile genuine Java runtime driver
+        run: >-
+          javac --release 17 -encoding UTF-8 -Xlint:all -Werror
+          -cp '${{ runner.temp }}/native-jar/omicsmatic-0.4.1.jar'
+          -d '${{ runner.temp }}/probe-classes'
+          tools/literature/glimpse/GlimpseRuntimeProbe.java
+      - name: Separate permitted exact original prerequisite setup
+        run: >-
+          python -B src/main/resources/org/jlinalg/omics/glimpse/prepare_runtime.py
+          --edition '${{ matrix.edition }}'
+          --out '${{ runner.temp }}/glimpse-runtime' --allow-download
+      - name: Original diagnostic commands and whole Java binding refusals
+        run: >-
+          python -B tools/literature/glimpse_runtime_controls.py
+          --edition '${{ matrix.edition }}'
+          --binding '${{ runner.temp }}/glimpse-runtime/runtime-binding.json'
+          --setup src/main/resources/org/jlinalg/omics/glimpse/prepare_runtime.py
+          --jar '${{ runner.temp }}/native-jar/omicsmatic-0.4.1.jar'
+          --java "$JAVA_HOME/bin/java"
+          --probe-classes '${{ runner.temp }}/probe-classes'
+          --out '${{ runner.temp }}/glimpse-controls'
+      - name: Capture compact development diagnostics only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: glimpse-original-${{ matrix.edition }}-${{ github.run_id }}
+          retention-days: 1
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/glimpse-runtime/*.json
+            ${{ runner.temp }}/glimpse-runtime/WARNINGS.md
+            ${{ runner.temp }}/glimpse-controls/**/*.json
+            ${{ runner.temp }}/glimpse-controls/**/*.stdout
+            ${{ runner.temp }}/glimpse-controls/**/*.stderr
+            ${{ runner.temp }}/glimpse-controls/**/process.stdout
+            ${{ runner.temp }}/glimpse-controls/**/process.stderr
