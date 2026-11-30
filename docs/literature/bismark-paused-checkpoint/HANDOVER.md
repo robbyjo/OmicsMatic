@@ -27,6 +27,12 @@ Missing/forbidden prerequisites mean SKIP3 and skipped dependent analysis;
 invalid/incomplete/integrity/numeric/process/capacity failures mean FAIL2 with no
 completed prefix. No setup or analysis may enable local WSL.
 
+Cleanup completed: 62 temporary development files removed
+(115,741,047 logical bytes); observed D: free-space increase
+115,855,360 bytes. All three temporary CI artifacts were
+retired, with workflow histories retained. All seven worktrees and unrelated
+outer edits were preserved; active source archives remain for full integration.
+
 The previous source-intake notes below are historical: Picard3.0.0 has now been
 downloaded and version-loaded, and its exact hash is in the new runtime profile.
 Temporary development downloads/diagnostics follow
