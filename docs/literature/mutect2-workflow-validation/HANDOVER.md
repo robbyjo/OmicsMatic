@@ -39,5 +39,5 @@ prior SCENIC+/IMPUTE2 private-runtime permissions. Do not reduce the full goal t
 this checkpoint or publish the unfinished development literature pages.
 
 Authoritative checkout: D:/projects/JLinAlg/build/fu-1. Preserve the separate local
-main worktree, all19 registered worktrees and unrelated dirty outer checkout.
-Full goal remains active. Cleanup and publication closure are pending at this feature snapshot.
+main worktree, all7 currently registered worktrees and unrelated dirty outer checkout.
+Full goal remains active. Feature commit `54a86acc9b65e1a198f5caa1cef7362712e8399e` is on GitHub main; all 48 selected files were read back exactly. Pages succeeded; both unfinished development reports return HTTP404. Scoped cleanup removed 79203 compiler files (2782463235 logical bytes). Observed D: free-space change was 2948460544 bytes. All211 actual producing JARs/driver classes and every retained capture were rehashed unchanged; saved native verification passed after cleanup. See CLEANUP.json and PUBLICATION.json. The full250-paper goal remains active; retain every existing runtime and the separate local main checkout.
