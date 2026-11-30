@@ -1,3 +1,31 @@
+## Bismark/YAP catalog admission complete (2026-11-30)
+
+Both scoped upstream mapping families are admitted after complete primary-source
+review and successful public-command Linux run
+[46419619995](https://github.com/robbyjo/OmicsMatic/actions/runs/46419619995).
+Windows and Linux each passed 129 focused tests with one optional original-runtime
+skip. All eight catalog preservation/refusal tests passed. The full 198-family
+predecessor was replayed, and all 983 current checksum entries passed.
+
+The catalog now contains 200 scoped families (37 native, 163 upstream), 2070
+reviewed uses, 674 pending uses and 232 missing labels across the same 250 papers.
+Only three pending P046/P053 reviews were added. All 2067 earlier reviews and the
+entire P061 paper/observation record remain unchanged; current coverage is in the
+tool profiles. YAP biology, bibliography and author-name aliases receive no use
+or family credit. See the [guide](../../bismark-yap-tools.md),
+[qualification](../bismark-yap-workflow-validation/QUALIFICATION.json) and
+[admission baseline](../bismark-yap-workflow-admission/BASELINE.json).
+
+Continue the highest-impact feasible missing scientific tools and pending source
+reviews. Demultiplexing/barcode recipes, automatic biological cell QC, wider YAP
+framework and ALLCools dataset/clustering/DMR roles remain open. Cell Ranger/ARC
+remain excluded; MaxQuant remains skipped/pending. Missing/forbidden exact
+prerequisites require prominent SKIP3/remedy instructions; integrity, data,
+process, numeric or complete-capacity failure requires FAIL2 and no completed
+prefix. Keep local WSL disabled and preserve unrelated worktrees and study data.
+Whole-paper and whole-goal completion remain false. Earlier checkpoints below
+are historical and are superseded only within this explicitly qualified scope.
+
 ## Public command checkpoint (2026-11-30)
 
 The main dispatcher now exposes `bismark-tools` and `yap168-tools`. Windows

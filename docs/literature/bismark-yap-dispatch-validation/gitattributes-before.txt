@@ -1,0 +1,1127 @@
+* text=auto
+
+# Preserve exact SVA/ComBat source decisions and catalog predecessor seals.
+docs/literature/sva-combat-source-audit/** -text whitespace=cr-at-eol
+docs/literature/sva-combat-catalog-correction/** -text whitespace=cr-at-eol
+src/main/resources/org/jlinalg/omics/combat346/** -text whitespace=cr-at-eol
+src/test/resources/org/jlinalg/confounding/sva346-* -text whitespace=cr-at-eol
+examples/combat-native/** -text whitespace=cr-at-eol
+docs/literature/combat346-validation/** -text whitespace=cr-at-eol
+docs/literature/combat346-catalog-admission/** -text whitespace=cr-at-eol
+docs/literature/combat346-revision2-validation/** -text whitespace=cr-at-eol
+docs/literature/combat346-revision2-admission/** -text whitespace=cr-at-eol
+
+# ASCAT component reference and qualification JSON retain their captured bytes.
+docs/literature/ascat-component-validation/** -text whitespace=cr-at-eol
+docs/literature/ascat-source-audit/** -text whitespace=cr-at-eol
+src/test/resources/org/jlinalg/genetics/ascat/** -text whitespace=cr-at-eol
+
+# Original PRSice workflow source, profiles, examples and qualification.
+src/main/java/org/jlinalg/cli/Prsice*.java -text whitespace=cr-at-eol
+src/main/resources/org/jlinalg/omics/prsice235/** -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/cli/PrsiceWorkflowTest.java -text whitespace=cr-at-eol
+tools/literature/prsice_workflow/** -text whitespace=cr-at-eol
+docs/PRSICE_WORKFLOW.md -text whitespace=cr-at-eol
+docs/literature/prsice-workflow-checkpoint/** -text whitespace=cr-at-eol
+examples/prsice/** -text whitespace=cr-at-eol
+
+# Native PRSice hard-call scoring and its source-bound qualification.
+src/main/java/org/jlinalg/genetics/PrsiceHardCallScores.java -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/genetics/PrsiceHardCallScoresTest.java -text whitespace=cr-at-eol
+tools/literature/prsice_scores/** -text whitespace=cr-at-eol
+docs/literature/PRSICE_HARD_CALL_SCORES.md -text whitespace=cr-at-eol
+docs/literature/prsice-source-audit/** -text whitespace=cr-at-eol
+docs/literature/prsice-scores-checkpoint/** -text whitespace=cr-at-eol
+
+# Prepared SCENIC+ network callers, hash-only profiles and artificial fixtures.
+tools/literature/scenicplus_network/** -text whitespace=cr-at-eol
+src/main/resources/org/jlinalg/omics/scenicplus-network/** -text whitespace=cr-at-eol
+examples/scenicplus-network/** -text whitespace=cr-at-eol
+tools/literature/verify_scenicplus_network_checkpoint.py -text whitespace=cr-at-eol
+docs/literature/scenicplus-network-checkpoint-20261123/** -text whitespace=cr-at-eol
+
+# Own SCENIC+ caller and hash-only runtime profile retain exact source bytes.
+tools/literature/scenicplus_workflow/** -text whitespace=cr-at-eol
+src/main/resources/org/jlinalg/omics/scenicplus-workflow/** -text whitespace=cr-at-eol
+tools/literature/verify_scenicplus_r2g_checkpoint.py -text whitespace=cr-at-eol
+examples/scenicplus-r2g/** -text whitespace=cr-at-eol
+docs/literature/scenicplus-r2g-checkpoint-20261123/** -text whitespace=cr-at-eol
+
+# Exact SCENIC paper-role admission, source census and saved validation.
+tools/literature/scenic_catalog/** -text whitespace=cr-at-eol
+tools/literature/close_scenic_catalog.py -text whitespace=cr-at-eol
+tools/literature/verify_scenic_catalog_checkpoint.py -text whitespace=cr-at-eol
+docs/literature/scenic-catalog-sources/** -text whitespace=cr-at-eol
+docs/literature/scenic-catalog-admission/** -text whitespace=cr-at-eol
+docs/literature/scenic-catalog-checkpoint/** -text whitespace=cr-at-eol
+docs/literature/SCENIC_CATALOG_CHECKPOINT_2026-11-23.md -text whitespace=cr-at-eol
+
+# Preserve exact saved handover console and JSON receipt bytes.
+docs/literature/scenic-network-handover-20261123/** -text whitespace=cr-at-eol
+
+# Source-bound SCENIC resources and their editable mirrors retain exact bytes.
+src/main/resources/org/jlinalg/omics/scenic-workflow/** -text whitespace=cr-at-eol
+tools/literature/scenic_workflow/** -text whitespace=cr-at-eol
+docs/literature/scenic-workflow-checkpoint-20261123/** -text whitespace=cr-at-eol
+examples/scenic-workflow/** -text whitespace=cr-at-eol
+
+# Preserve checksummed cytometry evidence and original schema/notice bytes.
+docs/literature/cytometry-methods-development/** -text whitespace=cr-at-eol
+docs/literature/native-dunn-development/** -text whitespace=cr-at-eol
+src/test/resources/org/jlinalg/stats/dunn/** whitespace=cr-at-eol
+src/main/resources/org/jlinalg/cytometry/** -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+LICENSES/stanford-cytometry-transforms.txt -text
+# Relocated BSD reference bodies retain upstream formatting, including spaces.
+src/main/java/org/jlinalg/cytometry/internal/stanford/*.java whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+
+# Release receipts and frozen catalog identities retain their captured bytes.
+docs/releases/0.4.0/** -text whitespace=cr-at-eol
+
+*.java text eol=lf
+*.gradle text eol=lf
+*.properties text eol=lf
+*.md text eol=lf
+*.csv text eol=lf
+*.R text eol=lf
+
+# Original multivariate-shrinkage reference archives are checksummed as bytes.
+src/test/resources/org/jlinalg/shrinkage/mashr-original/*.zip -text
+gradlew text eol=lf
+*.bat text eol=crlf
+
+# Frozen upstream captures: retain the exact bytes recorded in their manifests.
+src/test/resources/org/jlinalg/genetics/prscs-math/*.tsv text eol=lf
+src/test/resources/org/jlinalg/genetics/prscs-math/provenance.json -text whitespace=cr-at-eol
+src/test/resources/regenie/*.bed binary
+
+# Frozen protein reference captures are checked against their original SHA-256 values.
+src/test/resources/org/jlinalg/protein/apbs-grid/* -text whitespace=cr-at-eol
+src/test/resources/org/jlinalg/protein/pdb2pqr/* -text whitespace=cr-at-eol
+src/test/resources/org/jlinalg/protein/pymol-geometry/* -text whitespace=cr-at-eol
+src/test/resources/org/jlinalg/protein/pymol-potential/* -text whitespace=cr-at-eol
+src/test/resources/org/jlinalg/protein/pymol-tools/* -text whitespace=cr-at-eol
+
+# Literature evidence is byte-pinned by SHA256SUMS; preserve the recorded bytes.
+docs/literature/omics-2023-2026/** -text whitespace=cr-at-eol
+
+# RNA admission locks must retain the bytes hashed by Python and packaged Java.
+tools/literature/homer-rna-lock.json -text whitespace=cr-at-eol
+src/main/resources/org/jlinalg/omics/homer-rna-lock.json -text whitespace=cr-at-eol
+
+# Synthetic cell-type data and captured original numerical reference tables.
+examples/fuma-celltype-workflow/synthetic-inputs.zip -text
+
+# Synthetic supplied SNP annotation data and captured original numerical reference tables.
+examples/fuma-variant-annotation-workflow/synthetic-inputs.zip -text
+
+# Synthetic supplied MAGMA report data and captured original numerical reference tables.
+examples/fuma-magma-report-workflow/synthetic-inputs.zip -text
+
+# Synthetic supplied tissue properties and captured original numerical reference tables.
+examples/fuma-tissue-workflow/synthetic-inputs.zip -text
+
+# Synthetic supplied-reference locus novelty inputs and independent integer references.
+examples/fuma-novelty-workflow/synthetic-inputs.zip -text
+
+# Synthetic complete association families and independent R/union evidence references.
+examples/fuma-known-association-workflow/synthetic-inputs.zip -text
+
+# Synthetic complete Fisher count/group inputs and independent R/set references.
+examples/fuma-fisher-workflow/synthetic-inputs.zip -text
+# Byte-pinned FAVOR synthetic health fixtures and their provenance.
+src/main/resources/org/jlinalg/omics/favor-health/* -text
+tools/literature/favor-runtime/** -text
+
+# Byte-pinned Eagle setup helper, original notices and synthetic health fixtures.
+tools/literature/eagle-runtime/** -text
+tools/literature/install_eagle.py -text
+tools/literature/eagle-runtime-lock.json -text
+src/main/resources/org/jlinalg/omics/eagle-runtime-lock.json -text
+src/main/resources/org/jlinalg/omics/eagle-runtime-setup/** -text
+
+# Synthetic Eagle cohort and reference phasing inputs.
+examples/eagle-phasing-workflow/synthetic-inputs.zip -text
+
+# Original BCFtools binary fixtures and complete GT/text metadata oracles.
+src/test/resources/org/jlinalg/cli/eagle-bcf/** -text
+
+# Separate original-generated synthetic BCF input examples.
+examples/eagle-phasing-workflow/synthetic-bcf-inputs.zip -text
+
+# Runtime fingerprints cover helper scripts, policy files and bundled assets as bytes.
+tools/literature/** -text whitespace=cr-at-eol
+src/main/resources/org/jlinalg/omics/** -text whitespace=cr-at-eol
+
+# Preserve source/fixture bytes explicitly cited by recorded scientific provenance.
+examples/fuma-celltype-workflow/prepare_inputs.py -text whitespace=cr-at-eol
+examples/fuma-known-association-workflow/prepare_inputs.py -text whitespace=cr-at-eol
+examples/fuma-novelty-workflow/prepare_inputs.py -text whitespace=cr-at-eol
+examples/fuma-tissue-workflow/prepare_inputs.py -text whitespace=cr-at-eol
+examples/fuma/GWAS_catalog_fixture.gmt -text whitespace=cr-at-eol
+examples/fuma/c5_fixture.gmt -text whitespace=cr-at-eol
+examples/fuma/chromatin/README.md -text whitespace=cr-at-eol
+examples/fuma/chromatin/enhancers.tsv -text whitespace=cr-at-eol
+examples/fuma/chromatin/interactions.tsv -text whitespace=cr-at-eol
+examples/fuma/chromatin/promoters.tsv -text whitespace=cr-at-eol
+examples/fuma/collections.tsv -text whitespace=cr-at-eol
+examples/fuma/genes.tsv -text whitespace=cr-at-eol
+examples/fuma/loci/gwas.tsv -text whitespace=cr-at-eol
+examples/fuma/loci/ld.tsv -text whitespace=cr-at-eol
+examples/fuma/loci/options.json -text whitespace=cr-at-eol
+examples/fuma/loci/ref.tsv -text whitespace=cr-at-eol
+examples/fuma/loci/retained-original-loci.tsv -text whitespace=cr-at-eol
+examples/fuma/mapping/README.md -text whitespace=cr-at-eol
+examples/fuma/mapping/annotations.tsv -text whitespace=cr-at-eol
+examples/fuma/mapping/candidates.tsv -text whitespace=cr-at-eol
+examples/fuma/mapping/consequences.tsv -text whitespace=cr-at-eol
+examples/fuma/mapping/eqtls.tsv -text whitespace=cr-at-eol
+examples/fuma/mapping/genes.tsv -text whitespace=cr-at-eol
+examples/fuma/mixed-namespace.txt -text whitespace=cr-at-eol
+examples/fuma/selected.txt -text whitespace=cr-at-eol
+examples/fuma/workflow/collections.tsv -text whitespace=cr-at-eol
+examples/fuma/workflow/gene-scores.tsv -text whitespace=cr-at-eol
+examples/fuma/workflow/genes.tsv -text whitespace=cr-at-eol
+examples/fuma/workflow/options.json -text whitespace=cr-at-eol
+examples/fuma/workflow/sets.gmt -text whitespace=cr-at-eol
+examples/fuma/workflow/variant-annotations.tsv -text whitespace=cr-at-eol
+examples/homer-core-workflow/background.fa -text whitespace=cr-at-eol
+examples/homer-core-workflow/motifs.motif -text whitespace=cr-at-eol
+examples/homer-core-workflow/targets.fa -text whitespace=cr-at-eol
+examples/homer-genome-workflow/prepare_inputs.py -text whitespace=cr-at-eol
+examples/minimac-workflow/.gitignore -text whitespace=cr-at-eol
+examples/minimac-workflow/check-current.json -text whitespace=cr-at-eol
+examples/minimac-workflow/check-legacy100.json -text whitespace=cr-at-eol
+examples/minimac-workflow/check-legacy102.json -text whitespace=cr-at-eol
+examples/minimac-workflow/check-min3.json -text whitespace=cr-at-eol
+examples/minimac-workflow/convert-current.json -text whitespace=cr-at-eol
+examples/minimac-workflow/impute-current.json -text whitespace=cr-at-eol
+examples/minimac-workflow/impute-legacy100.json -text whitespace=cr-at-eol
+examples/minimac-workflow/impute-legacy102.json -text whitespace=cr-at-eol
+examples/minimac-workflow/impute-min3.json -text whitespace=cr-at-eol
+examples/minimac-workflow/inspect-current.json -text whitespace=cr-at-eol
+examples/minimac-workflow/inspect-min3.json -text whitespace=cr-at-eol
+examples/minimac-workflow/prepare-current.json -text whitespace=cr-at-eol
+examples/minimac-workflow/prepare-min3.json -text whitespace=cr-at-eol
+examples/minimac-workflow/reference-haplotype-identities.tsv -text whitespace=cr-at-eol
+examples/minimac-workflow/reference-identities.tsv -text whitespace=cr-at-eol
+examples/minimac-workflow/target-identities.tsv -text whitespace=cr-at-eol
+examples/native-homer-scan/motifs.motif -text whitespace=cr-at-eol
+examples/native-homer-scan/sequences.fa -text whitespace=cr-at-eol
+examples/native-minimac-reference/legacy-shared.m3vcf -text whitespace=cr-at-eol
+examples/native-minimac-reference/reference.mvcf -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/cli/HomerGenomeMatrices.java -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/sequence/HomerGenomicSequences.java -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/cli/HomerGenomeAuditTest.java -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/cli/HomerGenomeCliTest.java -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/cli/HomerGenomeDataTest.java -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/cli/HomerGenomeMatricesTest.java -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/sequence/HomerGenomicSequencesTest.java -text whitespace=cr-at-eol
+src/test/python/test_repeat_payload_installer.py -text whitespace=cr-at-eol
+src/test/resources/fuma-fisher-exact/input.tsv -text whitespace=cr-at-eol
+src/test/resources/fuma-fisher-exact/numerical-boundaries.tsv -text whitespace=cr-at-eol
+src/test/resources/fuma-fisher-exact/reference.R -text whitespace=cr-at-eol
+src/test/resources/fuma-fisher-exact/reference.tsv -text whitespace=cr-at-eol
+src/test/resources/fuma-fisher-families/families.tsv -text whitespace=cr-at-eol
+src/test/resources/fuma-fisher-families/input.tsv -text whitespace=cr-at-eol
+src/test/resources/fuma-fisher-families/reference.R -text whitespace=cr-at-eol
+src/test/resources/fuma-fisher-families/reference.tsv -text whitespace=cr-at-eol
+src/test/resources/fuma-fisher-families/source-counts.tsv -text whitespace=cr-at-eol
+src/test/resources/fuma-known-associations/input.tsv -text whitespace=cr-at-eol
+src/test/resources/fuma-known-associations/reference.R -text whitespace=cr-at-eol
+src/test/resources/fuma-known-associations/reference.tsv -text whitespace=cr-at-eol
+
+# Frozen PRS-CS original reference captures are covered by their local SHA256SUMS.
+src/test/resources/org/jlinalg/genetics/prscs-reference/** -text whitespace=cr-at-eol
+
+# Fixed original RepeatMasker scientific controls retain their pinned source bytes.
+src/main/resources/org/jlinalg/omics/repeat-health/** -text whitespace=cr-at-eol
+
+# Original RepeatMasker .out table padding belongs to the pinned control bytes.
+src/main/resources/org/jlinalg/omics/repeat-health/**/expected.out -text whitespace=-blank-at-eol,cr-at-eol
+
+# The original-workflow example source is retained with its validation receipts.
+examples/repeat-original-workflow/** -text whitespace=cr-at-eol
+
+# scVI source and fixtures retain the bytes recorded by scientific validation.
+src/main/java/org/jlinalg/cli/Scvi*.java -text whitespace=cr-at-eol
+src/main/resources/org/jlinalg/omics/scvi*.py -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/cli/Scvi*Test.java -text whitespace=cr-at-eol
+examples/scvi-workflow/** -text whitespace=cr-at-eol
+.gitattributes -text whitespace=cr-at-eol
+LICENSES/scvi-tools-BSD-3-Clause.txt -text whitespace=cr-at-eol
+docs/literature/SCVI_DEVELOPMENT.md -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/cli/JLinAlgCli.java -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/singlecell/Scvi*.java -text whitespace=cr-at-eol
+src/main/resources/META-INF/licenses/scvi-tools-BSD-3-Clause.txt -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/singlecell/Scvi*Test.java -text whitespace=cr-at-eol
+src/test/resources/org/jlinalg/singlecell/scvi-default-kernels.tsv -text whitespace=cr-at-eol
+site/literature-review.html -text whitespace=cr-at-eol
+site/literature-warnings.html -text whitespace=cr-at-eol
+
+# RSEM original-function fixtures and source evidence retain their exact bytes.
+src/main/java/org/jlinalg/sequence/Rsem*.java -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/sequence/Rsem*Test.java -text whitespace=cr-at-eol
+src/test/resources/org/jlinalg/sequence/rsem-reference/** -text whitespace=cr-at-eol
+docs/literature/RSEM_DEVELOPMENT.md -text whitespace=cr-at-eol
+docs/literature/BCL2FASTQ_RUNTIME_STATUS.md -text whitespace=cr-at-eol
+LICENSES/RSEM-GPL-3.0.txt -text whitespace=cr-at-eol
+src/main/resources/META-INF/licenses/RSEM-GPL-3.0.txt -text whitespace=cr-at-eol
+
+# Validation records are linked by exact SHA-256 values across Git checkouts.
+docs/literature/RSEM*_VALIDATION.json -text whitespace=cr-at-eol
+
+# RSEM runtime source pins retain their tested bytes across checkouts.
+src/main/java/org/jlinalg/cli/Rsem*.java -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/cli/Rsem*Test.java -text whitespace=cr-at-eol
+
+# Historical validation records are also referenced by exact SHA-256 values.
+docs/literature/rsem-runtime-history/*.json -text whitespace=cr-at-eol
+
+# Preserve byte-pinned RSEM example preparation and provenance on every checkout.
+examples/rsem-workflow/prepare_inputs.py -text whitespace=cr-at-eol
+examples/rsem-workflow/provenance.json -text whitespace=cr-at-eol
+
+# Preserve original SHAPEIT notices embedded in native-audit provenance.
+LICENSES/SHAPEIT4-MIT.txt -text whitespace=cr-at-eol
+LICENSES/SHAPEIT5-MIT.txt -text whitespace=cr-at-eol
+src/main/resources/META-INF/licenses/SHAPEIT4-MIT.txt -text whitespace=cr-at-eol
+src/main/resources/META-INF/licenses/SHAPEIT5-MIT.txt -text whitespace=cr-at-eol
+
+# Preserve the original XCF reader attribution used by SHAPEIT5 selection.
+LICENSES/SHAPEIT5-XCF-MIT.txt -text whitespace=cr-at-eol
+src/main/resources/META-INF/licenses/SHAPEIT5-XCF-MIT.txt -text whitespace=cr-at-eol
+
+# Preserve the new byte-pinned MEME workflow proof and example sources.
+docs/literature/meme-discovery-workflow-development/** -text whitespace=cr-at-eol
+examples/meme-discovery/** -text whitespace=cr-at-eol
+
+# Preserve the byte-pinned ChIPseeker evidence and executed examples.
+docs/literature/chipseeker-annotation-development/** -text whitespace=cr-at-eol
+examples/chipseeker/** -text whitespace=cr-at-eol
+
+# Preserve exact upstream ChIPseeker whitespace in the four frozen source editions.
+src/main/resources/org/jlinalg/omics/chipseeker-annotation/1.22.1/** -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+src/main/resources/org/jlinalg/omics/chipseeker-annotation/1.26.2/** -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+src/main/resources/org/jlinalg/omics/chipseeker-annotation/1.34.1/** -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+src/main/resources/org/jlinalg/omics/chipseeker-annotation/1.48.1/** -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+
+# Preserve the native Monocle pseudotime evidence, examples and exact upstream whitespace.
+docs/literature/monocle3-pseudotime-development/** -text whitespace=cr-at-eol
+examples/monocle3-pseudotime/** -text whitespace=cr-at-eol
+src/main/resources/org/jlinalg/omics/monocle3-pseudotime/1.0.0/** -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+src/main/resources/org/jlinalg/omics/monocle3-pseudotime/1.3.1/** -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+src/main/resources/org/jlinalg/omics/monocle3-pseudotime/1.4.27/** -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+
+# Preserve the separate current Monocle3 workflow evidence and original upstream whitespace.
+docs/literature/monocle3-workflow-development/** -text whitespace=cr-at-eol
+examples/monocle3-workflow/** -text whitespace=cr-at-eol
+src/main/resources/org/jlinalg/omics/monocle3-workflow/1.4.27/** -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+
+# Preserve root Monocle development controls and executed literal-graph examples.
+docs/literature/monocle-tools-development/** -text whitespace=cr-at-eol
+examples/monocle-tools/** -text whitespace=cr-at-eol
+
+# Preserve the original Monocle2 reference-only scientific evidence as bytes.
+docs/literature/monocle2-reference-development/** -text whitespace=cr-at-eol
+
+# Preserve the separate Monocle2 adapter evidence, examples and original R whitespace.
+docs/literature/monocle2-differential-development/** -text whitespace=cr-at-eol
+examples/monocle2-differential/** -text whitespace=cr-at-eol
+src/main/resources/org/jlinalg/omics/monocle2-differential/2.26.0/** -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+
+# Preserve separate Cicero controls, literal examples and exact upstream R bytes.
+docs/literature/cicero-coaccessibility-development/** -text whitespace=cr-at-eol
+examples/cicero-coaccessibility/** -text whitespace=cr-at-eol
+src/main/resources/org/jlinalg/omics/cicero-workflow/1.3.9/** -text whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab,cr-at-eol
+
+# Preserve native Cicero prediction evidence and literal supplied-row examples.
+docs/literature/cicero-prediction-development/** -text whitespace=cr-at-eol
+examples/cicero-prediction-subset/** -text whitespace=cr-at-eol
+
+# Preserve analytical normal-fit evidence and literal numeric examples.
+docs/literature/normal-fit-development/** -text whitespace=cr-at-eol
+examples/normal-fit/** -text whitespace=cr-at-eol
+
+# Preserve exact validated historical KING source bytes across checkout.
+src/main/java/org/jlinalg/cli/KingHistoricalAudit.java -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/cli/KingHistoricalToolsCli.java -text whitespace=cr-at-eol
+
+# Preserve native SNPRelate replay manifests and standalone artifact bytes.
+docs/literature/snprelate-native-development/** -text whitespace=cr-at-eol
+
+# Preserve the frozen SNPRelate workflow evidence on every checkout.
+docs/literature/snprelate-tools-development/** -text whitespace=cr-at-eol
+
+# Frozen native GENESIS partition evidence and owned binary base controls.
+docs/literature/genesis-native-development/** -text whitespace=cr-at-eol
+src/test/resources/org/jlinalg/genetics/genesis-partition/** -text whitespace=cr-at-eol
+
+# Preserve frozen GENESIS workflow development evidence and verifier source bytes.
+docs/literature/genesis-workflow-development/** -text whitespace=cr-at-eol
+src/main/resources/org/jlinalg/omics/genesis/prepare_genesis_runtime.py -text whitespace=cr-at-eol
+tools/literature/build_genesis_tools.py -text whitespace=cr-at-eol
+tools/literature/compare_genesis_workflow_controls.py -text whitespace=cr-at-eol
+tools/literature/test_genesis_request_contracts.py -text whitespace=cr-at-eol
+tools/literature/test_genesis_tools_protocol.py -text whitespace=cr-at-eol
+tools/literature/verify_genesis_workflow_evidence.py -text whitespace=cr-at-eol
+tools/literature/seal_genesis_workflow_evidence.py -text whitespace=cr-at-eol
+
+# Preserve separate native rank and extended GENESIS development evidence.
+docs/literature/genesis-extended-workflow-development/** -text whitespace=cr-at-eol
+tools/literature/build_genesis_rank_native.py -text whitespace=cr-at-eol
+tools/literature/validate_genesis_rank_native.py -text whitespace=cr-at-eol
+tools/literature/extend_genesis_runtime.py -text whitespace=cr-at-eol
+tools/literature/build_genesis_workflow_tools.py -text whitespace=cr-at-eol
+tools/literature/test_genesis_workflow_tools_protocol.py -text whitespace=cr-at-eol
+tools/literature/verify_genesis_extended_evidence.py -text whitespace=cr-at-eol
+tools/literature/seal_genesis_extended_evidence.py -text whitespace=cr-at-eol
+tools/literature/test_genesis_extended_replay_contracts.py -text whitespace=cr-at-eol
+
+# Preserve scoped GENESIS root workflow evidence and complete literal examples.
+docs/literature/genesis-tools-development/** -text whitespace=cr-at-eol
+examples/genesis-tools/** -text whitespace=cr-at-eol
+tools/literature/validate_genesis_workflow_branches.py -text whitespace=cr-at-eol
+tools/literature/wire_genesis_dispatch.py -text whitespace=cr-at-eol
+tools/literature/build_genesis_dispatch.py -text whitespace=cr-at-eol
+tools/literature/prepare_genesis_examples.py -text whitespace=cr-at-eol
+tools/literature/validate_genesis_dispatch.py -text whitespace=cr-at-eol
+tools/literature/apply_genesis_catalog_roles.py -text whitespace=cr-at-eol
+tools/literature/genesis_catalog.py -text whitespace=cr-at-eol
+tools/literature/verify_genesis_tools_evidence.py -text whitespace=cr-at-eol
+tools/literature/seal_genesis_tools_evidence.py -text whitespace=cr-at-eol
+
+# Preserve exact GENESIS catalog metadata verifier and browser source bytes.
+tools/literature/audit_genesis_catalog.py -text whitespace=cr-at-eol
+tools/literature/run_genesis_catalog_checks.py -text whitespace=cr-at-eol
+tools/literature/wire_genesis_catalog.py -text whitespace=cr-at-eol
+tools/literature/render_genesis_catalog.py -text whitespace=cr-at-eol
+tools/literature/refresh_genesis_catalog_metadata.py -text whitespace=cr-at-eol
+tools/literature/validate_genesis_catalog_ui.py -text whitespace=cr-at-eol
+tools/literature/check_genesis_catalog_ui.cjs -text whitespace=cr-at-eol
+tools/literature/verify_genesis_catalog.py -text whitespace=cr-at-eol
+tools/literature/seal_genesis_catalog.py -text whitespace=cr-at-eol
+
+# Preserve exact MTAG catalog,primary-review,guide and browser metadata bytes.
+tools/literature/curate_mtag_uses.py -text whitespace=cr-at-eol
+tools/literature/mtag_catalog.py -text whitespace=cr-at-eol
+tools/literature/wire_mtag_dispatch.py -text whitespace=cr-at-eol
+tools/literature/wire_mtag_catalog.py -text whitespace=cr-at-eol
+tools/literature/refresh_mtag_catalog_metadata.py -text whitespace=cr-at-eol
+tools/literature/render_mtag_catalog.py -text whitespace=cr-at-eol
+tools/literature/audit_mtag_catalog.py -text whitespace=cr-at-eol
+tools/literature/run_mtag_catalog_checks.py -text whitespace=cr-at-eol
+tools/literature/validate_mtag_catalog_ui.py -text whitespace=cr-at-eol
+tools/literature/check_mtag_catalog_ui.cjs -text whitespace=cr-at-eol
+tools/literature/check_mtag_genesis_review_ui.cjs -text whitespace=cr-at-eol
+tools/literature/verify_mtag_catalog.py -text whitespace=cr-at-eol
+tools/literature/seal_mtag_catalog.py -text whitespace=cr-at-eol
+docs/literature/MTAG_INTEGRATION.md -text whitespace=cr-at-eol
+docs/literature/mtag-request-example.json -text whitespace=cr-at-eol
+
+# Preserve the scoped scDRS typed request example as evidence bytes.
+docs/literature/scdrs-request-example.json -text whitespace=cr-at-eol
+
+# Preserve native MALT assignment source and complete frozen control evidence.
+docs/literature/malt-native-assignment-development/** -text whitespace=cr-at-eol
+docs/literature/MALT_NATIVE_ASSIGNMENT.md -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/metagenomics/MaltTaxonomy.java -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/metagenomics/MaltAssignment.java -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/metagenomics/MaltAssignmentTest.java -text whitespace=cr-at-eol
+tools/literature/java/MaltAssignmentProbe.java -text whitespace=cr-at-eol
+tools/literature/verify_malt_native_assignment.py -text whitespace=cr-at-eol
+
+# Preserve native minimum-support source and complete original-runtime controls.
+docs/literature/malt-support-development/** -text whitespace=cr-at-eol
+docs/literature/MALT_MINIMUM_SUPPORT.md -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/metagenomics/MaltSupport.java -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/metagenomics/MaltSupportTest.java -text whitespace=cr-at-eol
+src/test/resources/malt-support-controls.zip -text
+tools/literature/java/MaltSupportProbe.java -text whitespace=cr-at-eol
+tools/literature/verify_malt_support.py -text whitespace=cr-at-eol
+
+# Preserve native MALT RMA serial reassignment source and complete controls.
+docs/literature/malt-rma-reassignment-development/** -text whitespace=cr-at-eol
+docs/literature/MALT_RMA_REASSIGNMENT.md -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/metagenomics/MaltRmaReader.java -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/metagenomics/MaltSupportThreshold.java -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/metagenomics/MaltReassignment.java -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/cli/MaltReassignCli.java -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/cli/MaltReassignmentCliTest.java -text whitespace=cr-at-eol
+tools/literature/java/MaltRmaAdapterProbe.java -text whitespace=cr-at-eol
+tools/literature/java/MaltReassignmentProbe.java -text whitespace=cr-at-eol
+tools/literature/setup_malt_rma_runtime.py -text whitespace=cr-at-eol
+tools/literature/verify_malt_rma_reassignment.py -text whitespace=cr-at-eol
+src/test/resources/malt-reassignment-controls.zip -text
+
+# Preserve MALT BlastN controller/auditor source and complete captured controls.
+docs/literature/malt-alignment-development/** -text whitespace=cr-at-eol
+docs/literature/MALT_ALIGNMENT.md -text whitespace=cr-at-eol
+docs/literature/MALT_HOPS_PAPER_ROLES.md -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/cli/MaltAlignCli.java -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/metagenomics/MaltAlignmentAudit.java -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/cli/MaltAlignmentCliTest.java -text whitespace=cr-at-eol
+src/test/resources/malt-alignment-controls.zip -text
+tools/literature/build_malt_alignment.py -text whitespace=cr-at-eol
+tools/literature/setup_malt_alignment_runtime.py -text whitespace=cr-at-eol
+tools/literature/verify_malt_alignment.py -text whitespace=cr-at-eol
+tools/literature/java/MaltRmaCanonicalProbe.java -text whitespace=cr-at-eol
+tools/literature/java/MaltAlignmentRefusalReplay.java -text whitespace=cr-at-eol
+
+# Keep source-role and distinct-version intake receipts byte exact.
+docs/literature/malt-hops-paper-roles/** -text whitespace=cr-at-eol
+
+# Preserve explicit main/supplementary MALT source reviews and metadata history.
+tools/literature/malt_source_registry.py -text whitespace=cr-at-eol
+tools/literature/malt_primary_sources.py -text whitespace=cr-at-eol
+tools/literature/malt_source_catalog.py -text whitespace=cr-at-eol
+tools/literature/malt_source_render.py -text whitespace=cr-at-eol
+tools/literature/curate_malt_source_roles.py -text whitespace=cr-at-eol
+tools/literature/audit_malt_source_catalog.py -text whitespace=cr-at-eol
+tools/literature/java/Malt052AlignmentProbe.java -text whitespace=cr-at-eol
+docs/literature/omics-2023-2026/malt-* -text whitespace=cr-at-eol
+
+# Keep complete derived predecessor UI assertions and typed source checks exact.
+tools/literature/check_malt*_ui.cjs -text whitespace=cr-at-eol
+tools/literature/validate_malt_source_catalog_ui.py -text whitespace=cr-at-eol
+
+# Preserve byte-pinned original R fit fixtures and Dunnett qualification receipts.
+src/test/resources/org/jlinalg/stats/dunnett-fit/** -text whitespace=cr-at-eol
+src/test/resources/org/jlinalg/stats/dunnett-fit/SESSION.txt whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+docs/literature/dunnett-development/** -text whitespace=cr-at-eol
+
+# Preserve the unchanged-core LDSC numerical fixtures and captured qualification bytes.
+src/test/resources/org/jlinalg/xwas/ldsc-hsq/** -text whitespace=cr-at-eol
+docs/literature/ldsc-hsq-development/** -text whitespace=cr-at-eol
+examples/ldsc-hsq/** -text whitespace=cr-at-eol
+
+# Preserve unchanged-core cross-trait LDSC fixtures, examples and qualifications.
+src/test/resources/org/jlinalg/xwas/ldsc-rg/** -text whitespace=cr-at-eol
+docs/literature/ldsc-rg-development/** -text whitespace=cr-at-eol
+examples/ldsc-rg/** -text whitespace=cr-at-eol
+
+# Retain the original Broad GSEA notice verbatim in source and packaged resources.
+src/main/resources/META-INF/licenses/GSEA-DESKTOP-LICENSE.txt -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+
+# Preserve the original limma/statmod source and synthetic variance-control evidence.
+src/main/resources/org/jlinalg/omics/limma-variance/** -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+src/test/resources/org/jlinalg/differential/limma-variance-3.68.5.zip -text
+docs/literature/limma-source-review-proposal/** -text whitespace=cr-at-eol
+docs/literature/limma-variance-checkpoint/** -text whitespace=cr-at-eol
+
+# Preserve exact limma workflow source profiles, fixtures and handover receipts.
+src/main/resources/org/jlinalg/omics/limma-workflow/** -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+src/test/resources/org/jlinalg/cli/limma-workflow-originals.zip -text
+docs/literature/limma-workflow-handover/** -text whitespace=cr-at-eol
+# Preserve the trailing space emitted by Gradle in these two raw log files.
+docs/literature/limma-workflow-handover/receipts/normal-gradle-*/stdout -text whitespace=-blank-at-eol,cr-at-eol
+
+# Preserve exact current limma execution evidence and runnable example inputs.
+docs/literature/limma-workflow-checkpoint/** -text whitespace=cr-at-eol
+examples/limma-workflows/** -text whitespace=cr-at-eol
+# Preserve the final blank line in this byte-pinned original CLI help capture.
+src/test/resources/org/jlinalg/cli/limma-global-preceding-root-help.txt -text whitespace=-blank-at-eof,cr-at-eol
+docs/literature/limma-global-development/** -text whitespace=cr-at-eol
+
+# Retain the exact source and artificial evidence pins for the current SKAT handover.
+HANDOVER_2026-11-22.md -text whitespace=cr-at-eol
+docs/literature/SKAT_RUNTIME_HANDOVER_2026-11-22.md -text whitespace=cr-at-eol
+docs/literature/skat-runtime-handover-20261122/** -text whitespace=cr-at-eol
+tools/literature/skat_runtime_development/** -text whitespace=cr-at-eol
+examples/skat225/** -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/cli/SkatWorkflow*.java -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/cli/JLinAlgCli.java -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/settest/RSourceColumnSum.java -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/cli/SkatWorkflow*.java -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/settest/RSourceColumnSumTest.java -text whitespace=cr-at-eol
+
+# Preserve this development producer's source and declared publication-copy bytes.
+src/main/java/org/jlinalg/cli/GprofilerWorkflow*.java -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/cli/GprofilerWorkflowCliTest.java -text whitespace=cr-at-eol
+docs/literature/gprofiler-workflow-qualification/** -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+docs/literature/gprofiler-workflow-handover/** -text whitespace=cr-at-eol
+docs/literature/GPROFILER_WORKFLOW_HANDOVER_2026-11-22.md -text whitespace=cr-at-eol
+docs/literature/GPROFILER_WORKFLOWS.md -text whitespace=cr-at-eol
+tools/literature/gprofiler_catalog/model.py -text whitespace=cr-at-eol
+tools/literature/verify_gprofiler_workflow_checkpoint.py -text whitespace=cr-at-eol
+
+# Preserve source-bound g:Profiler qualification/admission and transaction receipts.
+tools/literature/gprofiler_workflow_qualification/** -text whitespace=cr-at-eol
+tools/literature/gprofiler_catalog/catalog.py -text whitespace=cr-at-eol
+tools/literature/gprofiler_catalog/test_*.py -text whitespace=cr-at-eol
+tools/literature/gprofiler_catalog/check_ui.cjs -text whitespace=cr-at-eol
+tools/literature/gprofiler_catalog/ADMISSION.md -text whitespace=cr-at-eol
+tools/literature/close_gprofiler_catalog.py -text whitespace=cr-at-eol
+docs/literature/gprofiler-protocol-validation/** -text whitespace=cr-at-eol
+docs/literature/gprofiler-catalog-admission/** -text whitespace=cr-at-eol
+docs/literature/gprofiler-catalog-checkpoint/** -text whitespace=cr-at-eol
+docs/literature/omics-2023-2026/gprofiler-*.json -text whitespace=cr-at-eol
+docs/literature/GPROFILER_CATALOG_CHECKPOINT_2026-11-22.md -text whitespace=cr-at-eol
+
+# Preserve the separate FUSION name/homonym source-audit checkpoint.
+tools/literature/fusion_catalog/** -text whitespace=cr-at-eol
+tools/literature/audit_fusion_sources.py -text whitespace=cr-at-eol
+tools/literature/verify_fusion_source_checkpoint.py -text whitespace=cr-at-eol
+docs/literature/fusion-source-development/** -text whitespace=cr-at-eol
+docs/literature/FUSION_SOURCE_AUDIT_2026-11-22.md -text whitespace=cr-at-eol
+
+# Keep original FUSION reference/source/license and component receipts byte-exact.
+src/main/java/org/jlinalg/fusion/** -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/fusion/** -text whitespace=cr-at-eol
+src/test/resources/org/jlinalg/fusion/** -text
+src/main/resources/META-INF/licenses/FUSION-*.txt -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+tools/literature/fusion_native_reference/** -text whitespace=cr-at-eol
+tools/literature/verify_fusion_native_checkpoint.py -text whitespace=cr-at-eol
+docs/literature/fusion-native-development/** -text whitespace=cr-at-eol
+docs/literature/FUSION_NATIVE_COMPONENT_2026-11-22.md -text whitespace=cr-at-eol
+
+# Preserve exact unfinished FUSION source and development receipts for handover.
+tools/development/fusion-workflow-20261122/** -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+
+# Preserve the second unfinished FUSION snapshot and synthetic receipts exactly.
+tools/development/fusion-workflow-20261122-v2/** -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+docs/literature/FUSION_WORKFLOW_CHECKPOINT_2026-11-22.md -text whitespace=cr-at-eol
+
+# Keep the owner instruction handover copy byte-exact.
+AGENTS.md -text whitespace=cr-at-eol
+
+# Original FUSION source, wrapper profile and artificial qualification bytes.
+src/main/java/org/jlinalg/cli/FusionWorkflow*.java -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/cli/FusionWorkflowContractsTest.java -text whitespace=cr-at-eol
+src/main/resources/org/jlinalg/omics/fusion-9346c122/** -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+examples/fusion-original/** -text whitespace=cr-at-eol
+tools/literature/fusion_workflow_reference/** -text whitespace=cr-at-eol
+tools/literature/verify_fusion_workflow_checkpoint.py -text whitespace=cr-at-eol
+docs/literature/fusion-workflow-qualification/** -text whitespace=cr-at-eol
+docs/literature/FUSION_WORKFLOWS.md -text whitespace=cr-at-eol
+docs/literature/FUSION_QUALIFICATION_CHECKPOINT_2026-11-22.md -text whitespace=cr-at-eol
+
+# Preserve FUSION source-role/cumulative-admission and validation bytes.
+docs/literature/fusion-catalog-sources/** -text whitespace=cr-at-eol
+docs/literature/fusion-catalog-checkpoint/** -text whitespace=cr-at-eol
+docs/literature/FUSION_CATALOG_CHECKPOINT_2026-11-22.md -text whitespace=cr-at-eol
+docs/literature/omics-2023-2026/fusion-*.json -text whitespace=cr-at-eol
+tools/literature/close_fusion_catalog.py -text whitespace=cr-at-eol
+
+# Retain the original Gradle console line, including its trailing space.
+docs/literature/fusion-catalog-checkpoint/checks/website.stdout -text whitespace=-blank-at-eol,cr-at-eol
+
+# Restorable unfinished Squidpy source and synthetic receipts are byte-pinned.
+docs/literature/squidpy-workflow-development/** -text whitespace=cr-at-eol
+# Retain original launcher console endings in the two failed-attempt receipts.
+docs/literature/squidpy-workflow-development/receipts/runtime-legacy-*/launcher.stdout whitespace=-blank-at-eof,cr-at-eol
+
+# Native Squidpy source and unchanged original notices retain qualification bytes.
+src/main/java/org/jlinalg/squidpy/** -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/squidpy/** -text whitespace=cr-at-eol
+src/main/resources/META-INF/licenses/SQUIDPY-*-BSD-3-Clause.txt -text whitespace=cr-at-eol
+src/test/resources/org/jlinalg/squidpy/** -text whitespace=cr-at-eol
+docs/literature/squidpy-native-qualification/** -text whitespace=cr-at-eol
+
+# Preserve the unfinished workflow and its original failure receipts exactly.
+docs/literature/squidpy-workflow-handover-20261122/** -text whitespace=cr-at-eol
+docs/literature/SQUIDPY_WORKFLOW_HANDOVER_2026-11-22.md -text whitespace=cr-at-eol
+# Original failed-control console lines and the retained helper keep their spaces.
+docs/literature/squidpy-workflow-handover-20261122/checks/resealed-false-*.stderr whitespace=-blank-at-eol,cr-at-eol
+docs/literature/squidpy-workflow-handover-20261122/helpers/prepare_squidpy_operation_probes2_20261122_134.py whitespace=-blank-at-eol,cr-at-eol
+
+# Squidpy worker/adapter qualification records exact source bytes.
+src/main/java/org/jlinalg/cli/SquidpyWorkflow*.java -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/cli/SquidpyWorkflow*Test.java -text whitespace=cr-at-eol
+src/main/resources/org/jlinalg/omics/squidpy-workflow/** -text whitespace=cr-at-eol
+tools/literature/squidpy_workflow/** -text whitespace=cr-at-eol
+tools/literature/verify_squidpy_workflow_capture.py -text whitespace=cr-at-eol
+tools/literature/verify_squidpy_workflow_checkpoint.py -text whitespace=cr-at-eol
+docs/literature/SQUIDPY_WORKFLOWS.md -text whitespace=cr-at-eol
+docs/literature/squidpy-workflow-qualification/** -text whitespace=cr-at-eol
+examples/squidpy-original/** -text whitespace=cr-at-eol
+tools/literature/squidpy_catalog/** -text whitespace=cr-at-eol
+tools/literature/audit_squidpy_sources.py -text whitespace=cr-at-eol
+
+# Preserve the current qualified workflow handover, controls and source bindings.
+docs/literature/SQUIDPY_QUALIFIED_HANDOVER_2026-11-22.md -text whitespace=cr-at-eol
+docs/literature/squidpy-workflow-qualified-handover-20261122/** -text whitespace=cr-at-eol
+
+# Squidpy source-role admission and saved validation are byte-pinned.
+docs/literature/squidpy-catalog-sources/** -text whitespace=cr-at-eol
+docs/literature/squidpy-catalog-checkpoint/** -text whitespace=cr-at-eol
+docs/literature/SQUIDPY_CATALOG_CHECKPOINT_2026-11-22.md -text whitespace=cr-at-eol
+tools/literature/close_squidpy_catalog.py -text whitespace=cr-at-eol
+tools/literature/verify_squidpy_catalog_checkpoint.py -text whitespace=cr-at-eol
+
+# MR-PRESSO original-source/reference bytes and native workflow provenance.
+src/main/java/org/jlinalg/mrpresso/** -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/mrpresso/** -text whitespace=cr-at-eol
+src/test/resources/org/jlinalg/mrpresso/** -text whitespace=cr-at-eol
+src/main/resources/org/jlinalg/omics/mrpresso-3e3c92d/** -text whitespace=cr-at-eol
+tools/literature/mrpresso_workflow/** -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/cli/MrPresso*.java -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/cli/MrPresso*.java -text whitespace=cr-at-eol
+docs/literature/mrpresso-development-handover-20261123/** -text whitespace=cr-at-eol
+docs/literature/HANDOVER_2026-11-23.md -text whitespace=cr-at-eol
+docs/literature/mrpresso-workflow-qualification/** -text whitespace=cr-at-eol
+docs/literature/mrpresso-catalog-sources/** -text whitespace=cr-at-eol
+docs/literature/MRPRESSO_NATIVE_WORKFLOWS.md -text whitespace=cr-at-eol
+tools/literature/mrpresso_catalog/** -text whitespace=cr-at-eol
+tools/literature/audit_mrpresso_sources.py -text whitespace=cr-at-eol
+tools/literature/verify_mrpresso_workflow_checkpoint.py -text whitespace=cr-at-eol
+examples/mrpresso-native/** -text whitespace=cr-at-eol
+docs/literature/MRPRESSO_WORKFLOWS.md -text whitespace=cr-at-eol
+docs/literature/MRPRESSO_CATALOG_CHECKPOINT_2026-11-23.md -text whitespace=cr-at-eol
+docs/literature/mrpresso-catalog-checkpoint/** -text whitespace=cr-at-eol
+tools/literature/close_mrpresso_catalog.py -text whitespace=cr-at-eol
+tools/literature/verify_mrpresso_catalog_checkpoint.py -text whitespace=cr-at-eol
+
+# Source-bound smartpca originals and prepared-component fixtures.
+src/main/resources/org/jlinalg/omics/smartpca-4f7e9f0/** -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/genetics/SmartpcaPrepared.java -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/genetics/SmartpcaPreparedTest.java -text whitespace=cr-at-eol
+src/test/resources/org/jlinalg/genetics/smartpca-original-reference.zip -text whitespace=cr-at-eol
+tools/literature/setup_smartpca_reference.py -text whitespace=cr-at-eol
+tools/literature/generate_smartpca_reference.py -text whitespace=cr-at-eol
+
+docs/literature/smartpca-native-development/** -text whitespace=cr-at-eol
+docs/literature/SMARTPCA_NATIVE_DEVELOPMENT.md -text whitespace=cr-at-eol
+tools/literature/audit_smartpca_sources.py -text whitespace=cr-at-eol
+tools/literature/verify_smartpca_component_checkpoint.py -text whitespace=cr-at-eol
+examples/smartpca-prepared/** -text whitespace=cr-at-eol
+
+# Preserve exact smartpca analysis handover source and evidence bytes.
+docs/literature/smartpca-analysis-handover/** -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/cli/SmartpcaWorkflow*.java -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/genetics/SmartpcaAnalysis.java -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/genetics/SmartpcaOutliers.java -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/genetics/SmartpcaShrinkage.java -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/genetics/SmartpcaAnalysisReferenceTest.java -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/genetics/SmartpcaExtensionsTest.java -text whitespace=cr-at-eol
+src/test/resources/org/jlinalg/genetics/smartpca-original-analysis-reference.zip -text whitespace=cr-at-eol
+src/test/resources/org/jlinalg/genetics/smartpca-original-outlier-reference.zip -text whitespace=cr-at-eol
+tools/literature/generate_smartpca_analysis_reference.py -text whitespace=cr-at-eol
+tools/literature/generate_smartpca_outlier_reference.py -text whitespace=cr-at-eol
+tools/literature/verify_smartpca_analysis_handover.py -text whitespace=cr-at-eol
+tools/literature/smartpca_reference/** -text whitespace=cr-at-eol
+
+# Exact prepared smartpca workflow qualification and examples.
+src/main/java/org/jlinalg/cli/SmartpcaToolsCli.java -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/cli/SmartpcaWorkflowAudit.java -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/cli/SmartpcaWorkflowTest.java -text whitespace=cr-at-eol
+tools/literature/check_smartpca_workflows.py -text whitespace=cr-at-eol
+tools/literature/verify_smartpca_workflow_checkpoint.py -text whitespace=cr-at-eol
+docs/literature/smartpca-workflow-qualification/** -text whitespace=cr-at-eol
+docs/literature/SMARTPCA_WORKFLOWS.md -text whitespace=cr-at-eol
+docs/literature/SMARTPCA_WORKFLOW_CHECKPOINT_2026-11-23.md -text whitespace=cr-at-eol
+examples/smartpca-native/** -text whitespace=cr-at-eol
+
+# Exact source-bound smartpca FST qualification and handover bytes.
+src/main/java/org/jlinalg/cli/SmartpcaFst*.java -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/cli/SmartpcaCommandCli.java -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/genetics/SmartpcaFst.java -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/cli/SmartpcaFstWorkflowTest.java -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/genetics/SmartpcaFstReferenceTest.java -text whitespace=cr-at-eol
+src/test/resources/org/jlinalg/genetics/smartpca-original-fst-reference.zip -text whitespace=cr-at-eol
+tools/literature/*smartpca_fst*.py -text whitespace=cr-at-eol
+tools/literature/smartpca_dispatch_compatibility.py -text whitespace=cr-at-eol
+docs/literature/smartpca-fst-qualification/** -text whitespace=cr-at-eol
+docs/literature/SMARTPCA_TOOLS.md -text whitespace=cr-at-eol
+docs/literature/HANDOVER_SMARTPCA_FST_2026-11-23.md -text whitespace=cr-at-eol
+examples/smartpca-fst/** -text whitespace=cr-at-eol
+
+# Exact smartpca six-role native-family catalog admission and validation.
+tools/literature/smartpca_catalog/** -text whitespace=cr-at-eol
+tools/literature/audit_smartpca_catalog_sources.py -text whitespace=cr-at-eol
+tools/literature/close_smartpca_catalog.py -text whitespace=cr-at-eol
+tools/literature/verify_smartpca_catalog_checkpoint.py -text whitespace=cr-at-eol
+docs/literature/smartpca-catalog-sources/** -text whitespace=cr-at-eol
+docs/literature/smartpca-catalog-checkpoint/** -text whitespace=cr-at-eol
+docs/literature/SMARTPCA_CATALOG_CHECKPOINT_2026-11-23.md -text whitespace=cr-at-eol
+
+# Exact source-specific native pySCENIC AUCell component and evidence.
+src/main/java/org/jlinalg/enrichment/PyScenicAucell.java -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/enrichment/PyScenicAucellReferenceTest.java -text whitespace=cr-at-eol
+src/test/resources/org/jlinalg/enrichment/pyscenic-original-aucell-reference.zip -text whitespace=cr-at-eol
+src/main/resources/org/jlinalg/omics/pyscenic-ce41b61/** -text whitespace=cr-at-eol
+tools/literature/*pyscenic*aucell*.py -text whitespace=cr-at-eol
+docs/literature/pyscenic-aucell-component-checkpoint/** -text whitespace=cr-at-eol
+docs/literature/PYSCENIC_AUCELL_COMPONENT.md -text whitespace=cr-at-eol
+docs/literature/PYSCENIC_COMPONENT_CHECKPOINT_2026-11-23.md -text whitespace=cr-at-eol
+examples/pyscenic-aucell/** -text whitespace=cr-at-eol
+
+# Preserve original NumPy trailing spaces in these two byte-pinned upstream files.
+src/main/resources/org/jlinalg/omics/pyscenic-ce41b61/numpy/numpy/random/LICENSE.md -text whitespace=-blank-at-eol,cr-at-eol
+src/main/resources/org/jlinalg/omics/pyscenic-ce41b61/numpy/numpy/random/mtrand.pyx -text whitespace=-blank-at-eol,cr-at-eol
+
+# Preserve exact source/evidence identities for the original preparation adapter.
+src/main/java/org/jlinalg/cli/ScenicPlusPrepareCli.java -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/cli/ScenicPlusPrepareRuntime.java -text whitespace=cr-at-eol
+src/main/resources/org/jlinalg/omics/scenicplus-prepare/** -text whitespace=cr-at-eol
+tools/literature/scenicplus_prepare/** -text whitespace=cr-at-eol
+tools/literature/verify_scenicplus_prepare_checkpoint.py -text whitespace=cr-at-eol
+examples/scenicplus-prepare/** -text whitespace=cr-at-eol
+docs/literature/SCENICPLUS_PREPARE_*.md -text whitespace=cr-at-eol
+docs/literature/scenicplus-prepare-checkpoint-20261123/** -text whitespace=cr-at-eol
+
+# Preserve source/evidence identities for original motif/cistrome preparation.
+src/main/java/org/jlinalg/cli/ScenicPlusMotifsCli.java -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/cli/ScenicPlusMotifsRuntime.java -text whitespace=cr-at-eol
+src/main/resources/org/jlinalg/omics/scenicplus-motifs/** -text whitespace=cr-at-eol
+tools/literature/scenicplus_motifs/** -text whitespace=cr-at-eol
+tools/literature/verify_scenicplus_motifs_checkpoint.py -text whitespace=cr-at-eol
+examples/scenicplus-motifs/** -text whitespace=cr-at-eol
+docs/literature/SCENICPLUS_MOTIF_*.md -text whitespace=cr-at-eol
+docs/literature/scenicplus-motifs-checkpoint-20261123/** -text whitespace=cr-at-eol
+
+# Preserve the source-bound global SCENIC+ routing checkpoint.
+src/main/java/org/jlinalg/cli/ScenicPlusCommandCli.java -text whitespace=cr-at-eol
+tools/literature/verify_scenicplus_global_checkpoint.py -text whitespace=cr-at-eol
+docs/literature/SCENICPLUS_GLOBAL_*.md -text whitespace=cr-at-eol
+docs/literature/scenicplus-global-checkpoint-20261123/** -text whitespace=cr-at-eol
+
+# Preserve guarded SCENIC+ source-role admission and before-state bytes.
+tools/literature/scenicplus_catalog/** -text whitespace=cr-at-eol
+tools/literature/close_scenicplus_catalog.py -text whitespace=cr-at-eol
+tools/literature/verify_scenicplus_catalog_checkpoint.py -text whitespace=cr-at-eol
+docs/literature/SCENICPLUS_CATALOG_*.md -text whitespace=cr-at-eol
+docs/literature/scenicplus-catalog-sources/** -text whitespace=cr-at-eol
+docs/literature/scenicplus-catalog-admission/** -text whitespace=cr-at-eol
+docs/literature/scenicplus-catalog-checkpoint/** -text whitespace=cr-at-eol
+
+# Preserve the exact source-bound FlowJo calibration callers and BSD notices.
+tools/cytometry/*.py -text whitespace=cr-at-eol
+src/main/resources/META-INF/LICENSE-FlowKit.txt -text whitespace=cr-at-eol
+src/main/resources/META-INF/NOTICE-FlowJo.txt -text whitespace=cr-at-eol
+
+# Exact prepared FastQTL callers, artificial inputs and source-bound evidence.
+src/main/java/org/jlinalg/cli/Fastqtl*.java -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/cli/FastqtlWorkflowTest.java -text whitespace=cr-at-eol
+tools/literature/install_fastqtl_runtime.py -text whitespace=cr-at-eol
+tools/literature/fastqtl_workflow/** -text whitespace=cr-at-eol
+tools/literature/verify_fastqtl_workflow_checkpoint.py -text whitespace=cr-at-eol
+docs/FASTQTL_WORKFLOW.md -text whitespace=cr-at-eol
+docs/literature/FASTQTL_SOURCE_ROLES_2026-11-24.md -text whitespace=cr-at-eol
+docs/literature/fastqtl-workflow-checkpoint/** -text whitespace=cr-at-eol
+README.md -text whitespace=cr-at-eol
+
+# Guarded FastQTL source-role catalog admission and evidence.
+tools/literature/fastqtl_catalog/** -text whitespace=cr-at-eol
+tools/literature/close_fastqtl_catalog.py -text whitespace=cr-at-eol
+tools/literature/verify_fastqtl_catalog_checkpoint.py -text whitespace=cr-at-eol
+docs/literature/fastqtl-catalog-sources/** -text whitespace=cr-at-eol
+docs/literature/fastqtl-catalog-admission/** -text whitespace=cr-at-eol
+docs/literature/fastqtl-catalog-checkpoint/** -text whitespace=cr-at-eol
+docs/literature/FASTQTL_CATALOG_WORKFLOWS.md -text whitespace=cr-at-eol
+
+# Genomic SEM source audit and runtime foundation; preserve reviewed source bytes.
+tools/literature/genomicsem/** -text whitespace=cr-at-eol
+tools/literature/audit_genomicsem_sources.py -text whitespace=cr-at-eol
+tools/literature/install_genomicsem_runtime.py -text whitespace=cr-at-eol
+tools/literature/qualify_genomicsem_runtime.py -text whitespace=cr-at-eol
+tools/literature/verify_genomicsem_foundation.py -text whitespace=cr-at-eol
+docs/literature/GENOMICSEM_SOURCE_RUNTIME.md -text whitespace=cr-at-eol
+docs/literature/genomicsem-source-audit/** -text whitespace=cr-at-eol
+docs/literature/genomicsem-foundation-checkpoint/** -text whitespace=cr-at-eol
+
+# Original Genomic SEM prepared Java workflow and source-bound runtime resources.
+src/main/java/org/jlinalg/cli/Genomicsem*.java -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/cli/GenomicsemWorkflowTest.java -text whitespace=cr-at-eol
+src/main/resources/org/jlinalg/omics/genomicsem-workflow/** -text whitespace=cr-at-eol
+docs/GENOMICSEM_WORKFLOW.md -text whitespace=cr-at-eol
+docs/literature/genomicsem-workflow-checkpoint/** -text whitespace=cr-at-eol
+tools/literature/genomicsem_workflow/** -text whitespace=cr-at-eol
+tools/literature/verify_genomicsem_workflow_checkpoint.py -text whitespace=cr-at-eol
+
+# Original GenomicSEM preparation and immutable qualification metadata.
+src/test/java/org/jlinalg/cli/GenomicsemPreparationTest.java -text whitespace=cr-at-eol
+src/main/resources/org/jlinalg/omics/genomicsem-preparation/** -text whitespace=cr-at-eol
+tools/literature/genomicsem_prep/** -text whitespace=cr-at-eol
+tools/literature/install_genomicsem_preparation_addons.py -text whitespace=cr-at-eol
+tools/literature/verify_genomicsem_preparation_checkpoint.py -text whitespace=cr-at-eol
+docs/GENOMICSEM_PREPARATION.md -text whitespace=cr-at-eol
+docs/literature/genomicsem-preparation-checkpoint/** -text whitespace=cr-at-eol
+
+# GenomicSEM guarded source-role catalog admission.
+tools/literature/genomicsem_catalog/** -text whitespace=cr-at-eol
+tools/literature/close_genomicsem_catalog.py -text whitespace=cr-at-eol
+tools/literature/verify_genomicsem_catalog_checkpoint.py -text whitespace=cr-at-eol
+docs/literature/GENOMICSEM_CATALOG_WORKFLOWS.md -text whitespace=cr-at-eol
+docs/literature/genomicsem-catalog-admission/** -text whitespace=cr-at-eol
+docs/literature/genomicsem-catalog-checkpoint/** -text whitespace=cr-at-eol
+
+tools/literature/prsice_catalog/** text eol=lf
+tools/literature/close_prsice_catalog.py text eol=lf
+tools/literature/verify_prsice_catalog_checkpoint.py text eol=lf
+docs/literature/PRSICE_CATALOG_WORKFLOWS.md text eol=lf
+docs/literature/prsice-catalog-checkpoint/** text eol=lf
+
+# Preserve the byte-exact packaged ChIP-seq checkpoint on every platform.
+docs/literature/nfcore-chipseq-command-checkpoint/** -text whitespace=cr-at-eol
+
+# CrossMap source, setup and captured-contract files retain exact bytes.
+src/main/resources/org/jlinalg/cli/crossmap-setup/** -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/cli/Crossmap*.java -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/cli/CrossmapWorkflowTest.java -text whitespace=cr-at-eol
+
+# CrossMap checkpoint readers preserve published source and evidence bytes.
+README.md -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/cli/JLinAlgCli.java -text whitespace=cr-at-eol
+docs/literature/CROSSMAP_WORKFLOWS.md -text whitespace=cr-at-eol
+docs/literature/crossmap-*/** -text whitespace=cr-at-eol
+tools/literature/crossmap_*.py -text whitespace=cr-at-eol
+tools/literature/verify_crossmap_workflows.py -text whitespace=cr-at-eol
+
+# GEMMA source and original synthetic controls retain exact packaged bytes.
+src/main/java/org/jlinalg/genetics/GemmaKinship.java -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/cli/Gemma*.java -text whitespace=cr-at-eol
+src/main/resources/org/jlinalg/cli/gemma-setup/** -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/genetics/GemmaKinshipTest.java -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/cli/GemmaWorkflowTest.java -text whitespace=cr-at-eol
+src/test/resources/org/jlinalg/genetics/gemma/** -text whitespace=cr-at-eol
+docs/literature/GEMMA_WORKFLOWS.md -text whitespace=cr-at-eol
+docs/literature/gemma-*/** -text whitespace=cr-at-eol
+tools/literature/gemma*.py -text whitespace=cr-at-eol
+tools/literature/verify_gemma_workflows.py -text whitespace=cr-at-eol
+
+# Native MetaXcan arithmetic and original synthetic controls retain exact bytes.
+src/main/java/org/jlinalg/genetics/MetaXcanMath.java -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/genetics/MetaXcanMathTest.java -text whitespace=cr-at-eol
+src/test/resources/org/jlinalg/genetics/metaxcan/** -text whitespace=cr-at-eol
+docs/literature/METAXCAN_ARITHMETIC.md -text whitespace=cr-at-eol
+docs/literature/metaxcan-native/** -text whitespace=cr-at-eol
+# Preserve the original MIT notice verbatim, including its final blank lines.
+src/test/resources/org/jlinalg/genetics/metaxcan/LICENSE-MetaXcan.txt -text whitespace=cr-at-eol,-blank-at-eof
+src/main/resources/META-INF/licenses/METAXCAN-MIT.txt -text whitespace=cr-at-eol,-blank-at-eof
+
+# Native MetaXcan captures, schema2 keys and catalog checkpoints retain exact bytes.
+src/main/java/org/jlinalg/genetics/PredictDb.java -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/genetics/PredictDbTest.java -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/cli/Metaxcan*.java -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/cli/Metaxcan*Test.java -text whitespace=cr-at-eol
+docs/literature/METAXCAN_WORKFLOWS.md -text whitespace=cr-at-eol
+docs/literature/METAXCAN_PAPER_ROLES.md -text whitespace=cr-at-eol
+docs/literature/metaxcan-*/** -text whitespace=cr-at-eol
+tools/literature/metaxcan_*.py -text whitespace=cr-at-eol
+
+# Native iq MaxLFQ and its source-derived synthetic controls retain exact bytes.
+src/main/java/org/jlinalg/proteomics/** -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/cli/IqBundle.java -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/cli/IqCompute.java -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/cli/IqRequest.java -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/cli/IqToolsCli.java -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/cli/IqMaxLfqTest.java -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/cli/IqWorkflowTest.java -text whitespace=cr-at-eol
+src/test/resources/org/jlinalg/proteomics/** -text whitespace=cr-at-eol
+src/main/resources/META-INF/licenses/IQ-BSD-3-Clause.txt -text whitespace=cr-at-eol
+docs/literature/IQ_MAXLFQ_WORKFLOWS.md -text whitespace=cr-at-eol
+docs/literature/iq-*/** -text whitespace=cr-at-eol
+tools/literature/iq_*.py -text whitespace=cr-at-eol
+
+# Explicit fragment annotations and their complete replay retain exact source bytes.
+src/main/java/org/jlinalg/cli/SpectralAnnotationBundle.java -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/cli/SpectralAnnotationCli.java -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/cli/SpectralAnnotationCompute.java -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/cli/SpectralAnnotationRequest.java -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/cli/SpectralAnnotationTest.java -text whitespace=cr-at-eol
+docs/literature/SPECTRAL_LIBRARY_ANNOTATIONS.md -text whitespace=cr-at-eol
+docs/literature/spectral-annotations-validation/** -text whitespace=cr-at-eol
+tools/literature/verify_spectral_annotations.py -text whitespace=cr-at-eol
+
+# Preserve the exact source and metadata bytes qualified for DIA-NN.
+docs/literature/DIA_NN.md -text whitespace=cr-at-eol
+docs/literature/diann-validation/** -text whitespace=cr-at-eol
+docs/literature/diann-source-audit/** -text whitespace=cr-at-eol
+docs/literature/diann-catalog-admission/** -text whitespace=cr-at-eol
+docs/literature/omics-2023-2026/diann-*.json -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/cli/Diann*.java -text whitespace=cr-at-eol
+src/main/resources/org/jlinalg/cli/diann-tools/** -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/cli/Diann*Test.java -text whitespace=cr-at-eol
+tools/literature/diann_*.py -text whitespace=cr-at-eol
+tools/literature/verify_diann_workflows.py -text whitespace=cr-at-eol
+
+# Keep the exact normally built native contact-insulation source and metadata bytes.
+src/main/java/org/jlinalg/cli/ContactInsulation*.java -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/omics/contact/** -text whitespace=cr-at-eol
+src/main/resources/org/jlinalg/omics/contact/** -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/cli/ContactInsulationTest.java -text whitespace=cr-at-eol
+docs/literature/CONTACT_INSULATION.md -text whitespace=cr-at-eol
+docs/literature/contact-insulation-*/** -text whitespace=cr-at-eol
+docs/literature/omics-2023-2026/contact-insulation-*.json -text whitespace=cr-at-eol
+tools/literature/contact_insulation*.py -text whitespace=cr-at-eol
+tools/literature/contact_primary.py -text whitespace=cr-at-eol
+tools/literature/verify_contact_insulation.py -text whitespace=cr-at-eol
+
+# Native ALLCools posterior source and qualification retain exact bytes.
+src/main/java/org/jlinalg/cli/AllcoolsPosterior*.java -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/omics/methylation/** -text whitespace=cr-at-eol
+src/main/resources/org/jlinalg/omics/methylation/** -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/cli/AllcoolsPosterior*Test.java -text whitespace=cr-at-eol
+src/test/resources/org/jlinalg/omics/allcools-posterior/** -text whitespace=cr-at-eol
+tools/literature/allcools_posterior*.py -text whitespace=cr-at-eol
+tools/literature/reproduce_allcools_posterior.py -text whitespace=cr-at-eol
+tools/literature/verify_allcools_posterior.py -text whitespace=cr-at-eol
+docs/literature/allcools-posterior-*/** -text whitespace=cr-at-eol
+docs/literature/ALLCOOLS_POSTERIOR.md -text whitespace=cr-at-eol
+docs/literature/omics-2023-2026/allcools-posterior-*.json -text whitespace=cr-at-eol
+
+# Native ALLCools prepared-region score sources and evidence retain exact bytes.
+src/main/java/org/jlinalg/cli/AllcoolsRegion*.java -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/cli/AllcoolsRegion*Test.java -text whitespace=cr-at-eol
+src/test/resources/org/jlinalg/omics/allcools-region/** -text whitespace=cr-at-eol
+tools/literature/generate_allcools_region_reference.py -text whitespace=cr-at-eol
+tools/literature/verify_allcools_region.py -text whitespace=cr-at-eol
+docs/literature/ALLCOOLS_REGION_QUANTIFICATION.md -text whitespace=cr-at-eol
+docs/literature/allcools-region-validation/** -text whitespace=cr-at-eol
+
+# Scoped Merqury implementation, references and qualification retain exact bytes.
+src/main/java/org/jlinalg/assembly/Merqury*.java -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/cli/Merqury*.java -text whitespace=cr-at-eol
+src/main/resources/org/jlinalg/omics/merqury/** -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/cli/Merqury*Test.java -text whitespace=cr-at-eol
+src/test/resources/org/jlinalg/omics/merqury/** -text whitespace=cr-at-eol
+tools/literature/merqury*.py -text whitespace=cr-at-eol
+tools/literature/verify_merqury_workflows.py -text whitespace=cr-at-eol
+docs/MERQURY_TOOLS.md -text whitespace=cr-at-eol
+docs/literature/merqury-*/** -text whitespace=cr-at-eol
+# Keep the upstream license and deliberately retained source formatting intact.
+src/main/resources/org/jlinalg/omics/merqury/MERQURY-LICENSE.txt whitespace=-blank-at-eof,cr-at-eol
+src/main/resources/org/jlinalg/omics/merqury/plot_spectra_cn_native.R whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+
+# Scoped DiffBind sources, references and qualification retain validated bytes.
+src/main/java/org/jlinalg/cli/Diffbind*.java -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/epigenomics/Diffbind*.java -text whitespace=cr-at-eol
+src/main/resources/org/jlinalg/omics/diffbind/** -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/cli/Diffbind*Test.java -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/epigenomics/Diffbind*Test.java -text whitespace=cr-at-eol
+src/test/resources/org/jlinalg/epigenomics/diffbind/** -text whitespace=cr-at-eol
+tools/literature/diffbind*.py -text whitespace=cr-at-eol
+tools/literature/diffbind324/** -text whitespace=cr-at-eol
+tools/literature/verify_diffbind_workflows.py -text whitespace=cr-at-eol
+docs/diffbind-tools.md -text whitespace=cr-at-eol
+docs/literature/diffbind-*/** -text whitespace=cr-at-eol
+docs/literature/omics-2023-2026/diffbind-*.json -text whitespace=cr-at-eol
+# Retain the already sealed source-intake README's original trailing blank line.
+docs/literature/diffbind-source-audit/README.md whitespace=-blank-at-eof,cr-at-eol
+
+# Preserve the qualified original ASCAT workflow source and evidence bytes.
+src/main/java/org/jlinalg/cli/AscatBundle.java -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/cli/AscatOutputs.java -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/cli/AscatRequest.java -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/cli/AscatRuntime.java -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/cli/AscatToolsCli.java -text whitespace=cr-at-eol
+src/main/resources/org/jlinalg/omics/ascat/** -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/cli/AscatWorkflowTest.java -text whitespace=cr-at-eol
+tools/literature/ascat_*.py -text whitespace=cr-at-eol
+tools/literature/verify_ascat_workflows.py -text whitespace=cr-at-eol
+docs/ascat-tools.md -text whitespace=cr-at-eol
+docs/literature/ascat-source-audit-v2/** -text whitespace=cr-at-eol
+docs/literature/ascat-validation/** -text whitespace=cr-at-eol
+docs/literature/ascat-catalog-admission/** -text whitespace=cr-at-eol
+docs/literature/omics-2023-2026/ascat-*.json -text whitespace=cr-at-eol
+docs/literature/supplement-pdf-admission/** -text whitespace=cr-at-eol
+docs/literature/omics-2023-2026/supplement-pdf-validation.json -text whitespace=cr-at-eol
+docs/literature/rfmix-source-audit/** -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/genetics/Rfmix*.java -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/genetics/Rfmix*Test.java -text whitespace=cr-at-eol
+docs/literature/RFMIX_NATIVE_OUTPUT_AUDIT.md -text whitespace=cr-at-eol
+docs/literature/rfmix-native-audit/** -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/cli/Rfmix*.java -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/cli/Rfmix*Test.java -text whitespace=cr-at-eol
+src/main/resources/org/jlinalg/omics/rfmix/** -text whitespace=cr-at-eol
+docs/rfmix-tools.md -text whitespace=cr-at-eol
+docs/literature/rfmix-validation/** -text whitespace=cr-at-eol
+docs/literature/rfmix-catalog-admission/** -text whitespace=cr-at-eol
+docs/literature/omics-2023-2026/rfmix-*.json -text whitespace=cr-at-eol
+tools/literature/rfmix_catalog.py -text whitespace=cr-at-eol
+tools/literature/verify_rfmix_workflows.py -text whitespace=cr-at-eol
+docs/literature/rfmix-range-validation/** -text whitespace=cr-at-eol
+tools/literature/rfmix_range_derivation.py -text whitespace=cr-at-eol
+tools/literature/verify_rfmix_range_workflows.py -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/sequence/HornetAlleles.java -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/cli/HornetAllelesCli.java -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/cli/HornetAllelesTest.java -text whitespace=cr-at-eol
+src/test/resources/org/jlinalg/sequence/hornet-alleles/** -text whitespace=cr-at-eol
+src/main/resources/META-INF/licenses/Hornet-* -text whitespace=cr-at-eol
+docs/hornet-alleles.md -text whitespace=cr-at-eol
+docs/literature/hornet-alleles-validation/** -text whitespace=cr-at-eol
+tools/literature/hornet_alleles_oracles.py -text whitespace=cr-at-eol
+tools/literature/verify_hornet_alleles.py -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/cli/Wasp*.java -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/sequence/WaspRemapAudit.java -text whitespace=cr-at-eol
+src/main/resources/org/jlinalg/omics/wasp-mapping/** -text whitespace=cr-at-eol
+src/main/resources/META-INF/licenses/WASP-* -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/cli/WaspMappingTest.java -text whitespace=cr-at-eol
+src/test/resources/org/jlinalg/sequence/wasp-mapping/** -text whitespace=cr-at-eol
+docs/wasp-tools.md -text whitespace=cr-at-eol
+docs/literature/wasp-validation/** -text whitespace=cr-at-eol
+docs/literature/wasp-source-audit/** -text whitespace=cr-at-eol
+docs/literature/wasp-catalog-admission/** -text whitespace=cr-at-eol
+docs/literature/omics-2023-2026/wasp-*.json -text whitespace=cr-at-eol
+tools/literature/wasp_*.py -text whitespace=cr-at-eol
+tools/literature/verify_wasp_workflows.py -text whitespace=cr-at-eol
+
+# Exact Popcorn source, synthetic original oracles and qualification bytes.
+src/main/java/org/jlinalg/cli/Popcorn*.java -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/genetics/PopcornRegression.java -text whitespace=cr-at-eol
+src/main/resources/org/jlinalg/omics/popcorn/** -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/cli/Popcorn*Test.java -text whitespace=cr-at-eol
+src/test/resources/org/jlinalg/genetics/popcorn/** -text whitespace=cr-at-eol
+docs/popcorn-tools.md -text whitespace=cr-at-eol
+docs/literature/popcorn-validation/** -text whitespace=cr-at-eol
+docs/literature/popcorn-source-audit/** -text whitespace=cr-at-eol
+docs/literature/popcorn-catalog-admission/** -text whitespace=cr-at-eol
+docs/literature/omics-2023-2026/popcorn-*.json -text whitespace=cr-at-eol
+tools/literature/popcorn_*.py -text whitespace=cr-at-eol
+tools/literature/verify_popcorn_workflows.py -text whitespace=cr-at-eol
+
+# Exact velocyto source, synthetic original controls and qualification bytes.
+src/main/java/org/jlinalg/cli/Velocyto*.java -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/singlecell/Velocyto*.java -text whitespace=cr-at-eol
+src/main/resources/org/jlinalg/omics/velocyto01717/** -text whitespace=cr-at-eol
+src/main/resources/META-INF/licenses/Velocyto-* -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/cli/Velocyto*Test.java -text whitespace=cr-at-eol
+src/test/resources/org/jlinalg/singlecell/velocyto01717/** -text whitespace=cr-at-eol
+docs/velocyto-tools.md -text whitespace=cr-at-eol
+docs/literature/velocyto-validation/** -text whitespace=cr-at-eol
+docs/literature/velocyto-source-audit/** -text whitespace=cr-at-eol
+docs/literature/velocyto-catalog-admission/** -text whitespace=cr-at-eol
+docs/literature/omics-2023-2026/velocyto-*.json -text whitespace=cr-at-eol
+tools/literature/velocyto_*.py -text whitespace=cr-at-eol
+tools/literature/verify_velocyto_workflows.py -text whitespace=cr-at-eol
+
+# Exact GraphTyper source, synthetic arithmetic oracles and qualification bytes.
+src/main/java/org/jlinalg/cli/Graphtyper*.java -text whitespace=cr-at-eol
+src/main/java/org/jlinalg/genetics/Graphtyper*.java -text whitespace=cr-at-eol
+src/main/resources/org/jlinalg/omics/graphtyper/** -text whitespace=cr-at-eol
+src/main/resources/META-INF/licenses/GraphTyper-* -text whitespace=cr-at-eol
+src/test/java/org/jlinalg/cli/Graphtyper*Test.java -text whitespace=cr-at-eol
+src/test/resources/org/jlinalg/genetics/graphtyper-quality/** -text whitespace=cr-at-eol
+docs/graphtyper-tools.md -text whitespace=cr-at-eol
+docs/literature/graphtyper-validation/** -text whitespace=cr-at-eol
+docs/literature/graphtyper-source-audit/** -text whitespace=cr-at-eol
+docs/literature/graphtyper-catalog-admission/** -text whitespace=cr-at-eol
+docs/literature/omics-2023-2026/graphtyper-*.json -text whitespace=cr-at-eol
+tools/literature/graphtyper_*.py -text whitespace=cr-at-eol
+tools/literature/verify_graphtyper_workflows.py -text whitespace=cr-at-eol
+
+# Preserve exact Milo qualification, publication and cleanup receipt bytes.
+docs/literature/milo-workflow-validation/** -text whitespace=cr-at-eol
+
+# Preserve exact Slingshot source review, qualification and admission evidence.
+docs/literature/slingshot-reviewed-source-audit/** -text whitespace=cr-at-eol
+docs/literature/slingshot-workflow-validation/** -text whitespace=cr-at-eol
+docs/literature/slingshot-workflow-admission/** -text whitespace=cr-at-eol
+
+# Preserve exact MungeSumstats source review, qualification and admission evidence.
+docs/literature/mungesumstats-source-audit/** -text whitespace=cr-at-eol
+docs/literature/mungesumstats-workflow-validation/** -text whitespace=cr-at-eol
+docs/literature/mungesumstats-workflow-admission/** -text whitespace=cr-at-eol
+
+# Preserve the exact qualified MungeSumstats runtime-adapter source bytes.
+src/main/java/org/jlinalg/cli/MungeSumstatsRuntime.java -text whitespace=cr-at-eol
+
+# Preserve exact scDblFinder source, numerical controls and qualification evidence.
+docs/literature/scdblfinder-source-audit/** -text whitespace=cr-at-eol
+docs/literature/scdblfinder-workflow-validation/** -text whitespace=cr-at-eol
+docs/literature/scdblfinder-workflow-admission/** -text whitespace=cr-at-eol
+src/test/resources/org/jlinalg/singlecell/scdblfinder/** -text whitespace=cr-at-eol
+docs/scdblfinder-tools.md -text whitespace=cr-at-eol
+
+# Preserve whole original Strelka controls and their exact provenance bytes.
+src/test/resources/org/jlinalg/sequence/strelka2-original-control/** -text whitespace=cr-at-eol

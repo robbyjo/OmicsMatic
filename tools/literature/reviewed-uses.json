@@ -39271,6 +39271,33 @@
       "use_summary": "Ran Strelka2 2.9.10 independently to detect short indels in HLA-aligned tumour/normal reads in the Polysolver workflow. Separate MuTect1.16 calls supplied SNVs; Polysolver annotation and consequence/quality rules selected HLA mutations, with additional cross-biopsy second-tier MuTect findings.",
       "implementation_scope_note": "Strelka2 is the independent indel caller here; it does not replace MuTect1.16, HLA alignment, Polysolver annotation or cross-biopsy rescue. Exact HLA reference, alignments, increased-sensitivity settings and complete commands are unavailable in this paragraph. A reference-explicit caller control does not establish the complete HLA workflow.",
       "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC13668669",
+      "doi": "10.1038/s41586-026-10987-6",
+      "tool_id": "bismark",
+      "evidence_paragraph_sha256": "8b114fa46ccefa7bcfd120e53b7af58588daf384aafec031e9973f21345ce704",
+      "use_summary": "Aligned paired-end WGBS reads to hg38 with Bismark0.16.2 and Bowtie2.4.1 after TrimGalore0.6.6 adapter/end trimming. Removed duplicates per sample before merging same-cell-type replicates, then extracted methylation for each cytosine context. Lambda spike-ins assessed conversion>99%; downstream cytosines required coverage>=10.",
+      "implementation_scope_note": "Qualified original WGBS execution preserves per-sample deduplication before explicit same-cell-type replicate concatenation and complete original extraction. The declared first-header policy requires identical ordered SQ/RG records; that is a supported context, not an inferred author command. Original preprocessing and specimen/reference provenance must be supplied. Separate supplied-metric conversion/coverage criteria do not reproduce the biological study.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC10719095",
+      "doi": "10.1038/s41586-023-06819-6",
+      "tool_id": "bismark",
+      "evidence_paragraph_sha256": "f66b63c75ffcaaeef259c84c9db24d0817264827d94f4f9e23b80c8a79131129",
+      "use_summary": "Used Bismark0.20 with Bowtie2.3 as the alignment component of YAP1.6.8, with one-pass mapping for snmC and two-pass mapping for snm3C. Human, macaque, marmoset and mouse reads used hg38, Mmul_10, calJac4 and mm10, respectively.",
+      "implementation_scope_note": "The Methods do not resolve Bismark/Bowtie patch versions; the deposited two-pass template selects Bowtie1. Both explicit0.20 tags and separately declared deposited/Methods engine contexts are qualified, without identifying an author patch. The YAP adapter starts with supplied demultiplexed FASTQs and preserves per-end Picard processing and source methylome/contact calls; biological provenance and upstream demultiplexing remain separate.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC10719095",
+      "doi": "10.1038/s41586-023-06819-6",
+      "tool_id": "cemba-data",
+      "evidence_paragraph_sha256": "f66b63c75ffcaaeef259c84c9db24d0817264827d94f4f9e23b80c8a79131129",
+      "use_summary": "Processed single-cell methylome/chromatin-contact reads with cemba-data/YAP1.6.8: Cutadapt2.10 demultiplexing, read QC, one-pass snmC/two-pass snm3C alignment, SAMtools1.9/Picard3.0.0 BAM processing, ALLCools1.0.8 methylome profiles and chromatin-contact calling.",
+      "implementation_scope_note": "Available scoped mapping begins with the entire declared already-demultiplexed cell FASTQ cohort; upstream demultiplexing/barcode recipes are not implemented by this mapping command. Preserve R1 PBAT/R2 directional mapping, native source-bound splitting, per-end Picard removal and pre-Picard contact input. Source-specific name/anchor/Pandas/GNU-sort behavior remains unchanged. Paper cell QC, broader framework modes and biological replication remain separate.",
+      "supporting_evidence": []
     }
   ]
 }

@@ -1,3 +1,8 @@
+> Superseded checkpoint: public Linux execution and scoped catalog admission now
+> passed. See the [current guide](../../bismark-yap-tools.md) and
+> [qualification](../bismark-yap-workflow-validation/QUALIFICATION.json).
+> The pending/failure statements below describe the original checkpoint only.
+
 # Public Bismark/YAP command checkpoint
 
 **Catalog admission and Linux execution through the new public aliases remain

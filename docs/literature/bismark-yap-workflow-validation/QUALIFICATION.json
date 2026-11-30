@@ -1,0 +1,593 @@
+{
+  "schema_version": 1,
+  "status": "PASS_SCOPED_ORIGINAL_BISMARK_YAP_AND_PUBLIC_DISPATCH",
+  "date": "2026-11-30",
+  "primary_XMLs_checked": 250,
+  "source_roles": 5,
+  "new_primary_reviews": 3,
+  "preserved_prior_reviews": 2,
+  "windows_tests": {
+    "tests": 130,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "linux_tests": {
+    "tests": 130,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "linux_test_groups": {
+    "org.jlinalg.cli.BismarkBamsTest": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "org.jlinalg.cli.BismarkFastqsTest": {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "org.jlinalg.cli.BismarkMappingRequestTest": {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "org.jlinalg.cli.BismarkOriginalControlsTest": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    "org.jlinalg.cli.BismarkToolsCliTest": {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "org.jlinalg.cli.BismarkYapDispatchTest": {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "org.jlinalg.cli.JLinAlgCliTest": {
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "org.jlinalg.cli.NextflowProcessSnapshotsTest": {
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "org.jlinalg.cli.NextflowProcessTest": {
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "org.jlinalg.cli.NextflowSessionProcessTest": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "org.jlinalg.cli.Yap168MappingTest": {
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "org.jlinalg.cli.Yap168ReadSplitCliTest": {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "org.jlinalg.sequence.BismarkCytosinesTest": {
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "org.jlinalg.sequence.BismarkOriginalCgReportTest": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "org.jlinalg.sequence.BismarkPaperCriteriaTest": {
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "org.jlinalg.sequence.FastaIndexesTest": {
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "org.jlinalg.sequence.Yap168ReadSplitterTest": {
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "actual_linux_jar": {
+    "bytes": 238024775,
+    "sha256": "7f46e674a92b9d5096d9062e7758df6cc2cfc33853cceaa95ace6f7bb5745f40"
+  },
+  "public_dispatch_run": {
+    "id": 46419619995,
+    "url": "https://github.com/robbyjo/OmicsMatic/actions/runs/46419619995",
+    "head_sha": "211825a05c40af11232623df69d2308350c218b1",
+    "status": "completed",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 141851100240,
+        "name": "build",
+        "conclusion": "success"
+      },
+      {
+        "id": 141852277511,
+        "name": "Deposited two-pass public dispatch / Bismark0.20.1",
+        "conclusion": "success"
+      },
+      {
+        "id": 141852277763,
+        "name": "wgbs-public-dispatch",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "public_dispatch_contexts": [
+    "WGBS_BISMARK0162_BOWTIE2241",
+    "YAP_TWO_PASS_BISMARK0201_BOWTIE131"
+  ],
+  "public_dispatch_controls": {
+    "wgbs": {
+      "status": "PACKAGED_BISMARK_ORIGINAL_MAPPING_COMPARISONS_PASS",
+      "bismark": "0.16.2",
+      "aligner": "bowtie2-2.4.1",
+      "producing_jar": {
+        "bytes": 238024775,
+        "sha256": "7f46e674a92b9d5096d9062e7758df6cc2cfc33853cceaa95ace6f7bb5745f40"
+      },
+      "whole_original_read_pairs": 10000,
+      "contexts": [
+        "ALL_CX",
+        "CG_ONLY"
+      ],
+      "complete_bam_populations_compared": true,
+      "every_original_report_row_compared": true,
+      "per_sample_deduplication_before_replicate_merging": true,
+      "deliberate_whole_input_reuse_is_software_control_only": true,
+      "negative_controls": {
+        "missing_runtime": 3,
+        "invalid_final_sample": 2,
+        "late_report_capacity": 2,
+        "runtime_integrity": 2
+      },
+      "YAP_qualified": false,
+      "biological_data_or_whole_paper_reproduced": false
+    },
+    "yap_two_pass": {
+      "aligner": "bowtie-1.3.1",
+      "bam_comparison": "Every record/core field/non-PG typed tag and SQ/RG/HD header. PG lineage/command paths retained raw but excluded from scientific equality; coordinate-tie multisets compared, pre-contact name order compared exactly.",
+      "biological_replication": false,
+      "bismark": "0.20.1",
+      "catalog_credit": 0,
+      "comparisons": [
+        {
+          "allc_rows": 114,
+          "allc_sha256": "889da7abab35d964e0a74c8e331589a492e67070500fc335c479d056d27606ed",
+          "cell_id": "fixture cell1"
+        },
+        {
+          "allc_rows": 2039,
+          "allc_sha256": "e10b049bfed8c28629633a072357a2c9fd179b03d8fa9c2bdf9b4651fdc56799",
+          "cell_id": "fixture cell2"
+        }
+      ],
+      "engine_basis": "DEPOSITED_TEMPLATE",
+      "gzip_comparison": "Every decoded byte/CRC/EOF; raw containers retained independently.",
+      "jar": {
+        "bytes": 238024775,
+        "sha256": "7f46e674a92b9d5096d9062e7758df6cc2cfc33853cceaa95ace6f7bb5745f40"
+      },
+      "mode": "SNM3C_TWO_PASS",
+      "negative_cohorts": [
+        "late_allc_capacity_FAIL2",
+        "original_confirmed_late_invalid_fastq_FAIL2",
+        "missing_runtime_SKIP3"
+      ],
+      "status": "WHOLE_ORIGINAL_AND_PACKAGED_YAP_COHORTS_MATCH",
+      "whole_cells": 2,
+      "whole_original_contact_module": {
+        "bytes": 6733,
+        "sha256": "71c26862f73d8f70cf87fd239987c6b1ef6973d3c788c8f92d387db81b0ef774"
+      }
+    }
+  },
+  "public_dispatch_invocations": {
+    "wgbs": 6,
+    "yap_two_pass": 4
+  },
+  "public_dispatch_invocation_witnesses": {
+    "wgbs": [
+      {
+        "artifact_path": "bismark-mapping/comparison-processes/007-positive-ALL_CX/COMMAND.json",
+        "exit_code": 0,
+        "command": "bismark-tools"
+      },
+      {
+        "artifact_path": "bismark-mapping/comparison-processes/023-positive-CG_ONLY/COMMAND.json",
+        "exit_code": 0,
+        "command": "bismark-tools"
+      },
+      {
+        "artifact_path": "bismark-mapping/comparison-processes/039-negative-missing-runtime/COMMAND.json",
+        "exit_code": 3,
+        "command": "bismark-tools"
+      },
+      {
+        "artifact_path": "bismark-mapping/comparison-processes/040-negative-last-sample/COMMAND.json",
+        "exit_code": 2,
+        "command": "bismark-tools"
+      },
+      {
+        "artifact_path": "bismark-mapping/comparison-processes/041-negative-late-report-capacity/COMMAND.json",
+        "exit_code": 2,
+        "command": "bismark-tools"
+      },
+      {
+        "artifact_path": "bismark-mapping/comparison-processes/042-negative-runtime-integrity/COMMAND.json",
+        "exit_code": 2,
+        "command": "bismark-tools"
+      }
+    ],
+    "yap_two_pass": [
+      {
+        "artifact_path": "yap-pipeline-controls/commands/command-0041.json",
+        "exit_code": 0,
+        "command": "yap168-tools"
+      },
+      {
+        "artifact_path": "yap-pipeline-controls/commands/command-0042.json",
+        "exit_code": 2,
+        "command": "yap168-tools"
+      },
+      {
+        "artifact_path": "yap-pipeline-controls/commands/command-0044.json",
+        "exit_code": 2,
+        "command": "yap168-tools"
+      },
+      {
+        "artifact_path": "yap-pipeline-controls/commands/command-0045.json",
+        "exit_code": 3,
+        "command": "yap168-tools"
+      }
+    ]
+  },
+  "preceding_mapping_profiles": 5,
+  "preceding_yap_contexts": 6,
+  "preceding_qualifications": {
+    "docs/literature/bismark-paused-checkpoint/MAPPING-QUALIFICATION-20261130.json": {
+      "bytes": 19962,
+      "sha256": "d7e05b71b885972aed91866ad079abe2ca4cfdb282f8f794a91ea101af273198"
+    },
+    "docs/literature/bismark-paused-checkpoint/YAP-MAPPING-QUALIFICATION-20261130.json": {
+      "bytes": 23174,
+      "sha256": "b20c82a0da0f99fa117cea59b42615fd2fcd68968cb2d9d09f3cf33df74191cc"
+    }
+  },
+  "source_pins": {
+    ".github/workflows/bismark-mapping-validation.yml": {
+      "bytes": 5198,
+      "sha256": "d3faeb78997bb5d40934c802787c674332bb7dbfd5188e3ed0b728ab44f48fb3"
+    },
+    ".github/workflows/bismark-yap-dispatch-validation.yml": {
+      "bytes": 8952,
+      "sha256": "9c7e1c2dd3a6169b75a191456026acce37ce877f4933be08b7d3422aad42a757"
+    },
+    ".github/workflows/yap168-execution-validation.yml": {
+      "bytes": 6585,
+      "sha256": "0068633a0936c2ebf9960c9fc2c4d7cf1079dc4d1d77795c0efb5b0ffbc2c827"
+    },
+    "src/main/java/org/jlinalg/cli/BismarkBams.java": {
+      "bytes": 3491,
+      "sha256": "3fa22f20b79d3035bcc74f14267c4ddb025ac60e4a3a6ce388562b1ac499ee2f"
+    },
+    "src/main/java/org/jlinalg/cli/BismarkFastqs.java": {
+      "bytes": 4043,
+      "sha256": "72bbedc06ba7374974664df22f7e0bf918991bcc422b530b6a453efdeb25809a"
+    },
+    "src/main/java/org/jlinalg/cli/BismarkMappingRequest.java": {
+      "bytes": 8172,
+      "sha256": "b52c8ef2de50d29be4dea004f94431ec14dca6a5ca1fba5314c33b732540a2c2"
+    },
+    "src/main/java/org/jlinalg/cli/BismarkMappingWorkflow.java": {
+      "bytes": 21188,
+      "sha256": "25387d36728e4c57ef5ee1ec7d63ebbcde6b8549078e7db652cb552b011ddc6e"
+    },
+    "src/main/java/org/jlinalg/cli/BismarkRuntime.java": {
+      "bytes": 9621,
+      "sha256": "cabe5f5618b0fbbb5418d0c2cf87fb7e387c4077d2a6296dbf846e9aa91abf4d"
+    },
+    "src/main/java/org/jlinalg/cli/BismarkToolsCli.java": {
+      "bytes": 17771,
+      "sha256": "da0438ae8cf2c5b12f9bce6c1960598ce58ba7f279532728e4af25187333958b"
+    },
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": {
+      "bytes": 73617,
+      "sha256": "689cd5643ff6ccdbf9721606f35e5590e3bb0e26d5f05ccb60c607266e9a46a7"
+    },
+    "src/main/java/org/jlinalg/cli/NextflowProcess.java": {
+      "bytes": 32533,
+      "sha256": "03d8718c09ea7bdff55051cf7015397f72f5e87984a4e01c327f3c7185174231"
+    },
+    "src/main/java/org/jlinalg/cli/Yap168Outputs.java": {
+      "bytes": 5925,
+      "sha256": "f59bdc545ca7d8057fd0c18b70c05b2d3dd6dd9e892f2ca4e9d8aef33d940278"
+    },
+    "src/main/java/org/jlinalg/cli/Yap168ReadSplitCli.java": {
+      "bytes": 12431,
+      "sha256": "5e1c620144750c6dc11b128b4e089b1ce0989924a89ffafa5fb1b30416b00a36"
+    },
+    "src/main/java/org/jlinalg/cli/Yap168Request.java": {
+      "bytes": 6639,
+      "sha256": "6613178d8a3aefab52f087c792d7420eba675e14c1049a8c31c709d430135aed"
+    },
+    "src/main/java/org/jlinalg/cli/Yap168Runtime.java": {
+      "bytes": 13543,
+      "sha256": "b50948b241505ad7cfc2ec70cab491dd4df6efaadb14e15749a6ebc5fa744c09"
+    },
+    "src/main/java/org/jlinalg/cli/Yap168ToolsCli.java": {
+      "bytes": 6835,
+      "sha256": "0a276f7cdfa3ca85bec647760d0415f9e3c32a06059082e1f065cce895d077df"
+    },
+    "src/main/java/org/jlinalg/cli/Yap168Workflow.java": {
+      "bytes": 29943,
+      "sha256": "03cef5b8f720e35fdea0e092b905ab3bb3ea3f23b3feb6b13b30e8faacd79052"
+    },
+    "src/main/java/org/jlinalg/sequence/BismarkCytosines.java": {
+      "bytes": 19823,
+      "sha256": "2dffac9f2da73ccb7f2838cffcb9c6e23c8f51d3eab0980d8796e8960dc9b238"
+    },
+    "src/main/java/org/jlinalg/sequence/BismarkPaperCriteria.java": {
+      "bytes": 7748,
+      "sha256": "b646190886f6a820ea7eaf9275f3be6faa7ebba0da18dfa267e452a3cc5d02a6"
+    },
+    "src/main/java/org/jlinalg/sequence/FastaIndexes.java": {
+      "bytes": 7027,
+      "sha256": "9430d1dbe4c5751f39f7913c863fa0fdc7de53f6ba9278e0caeaa875a3b8be76"
+    },
+    "src/main/java/org/jlinalg/sequence/Yap168ReadSplitter.java": {
+      "bytes": 9255,
+      "sha256": "eaeb3ab34884b05deb1f2b68c6309dca1eddc5870fbdb765158f87789fef37a1"
+    },
+    "src/main/resources/org/jlinalg/omics/bismark/LICENSE-Bismark.txt": {
+      "bytes": 35148,
+      "sha256": "0ae0485a5bd37a63e63603596417e4eb0e653334fa6c7f932ca3a0e85d4af227"
+    },
+    "src/main/resources/org/jlinalg/omics/bismark/LICENSE-bowtie-1.3.1.txt": {
+      "bytes": 8643,
+      "sha256": "9b640889767f75ab4a140d082eb61bee5c453c70653c9bf5e11a3e7a0ed59cde"
+    },
+    "src/main/resources/org/jlinalg/omics/bismark/LICENSE-bowtie2-2.3.0.txt": {
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    "src/main/resources/org/jlinalg/omics/bismark/LICENSE-bowtie2-2.4.1.txt": {
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    "src/main/resources/org/jlinalg/omics/bismark/LICENSE-samtools-1.9-source-LICENSE.txt": {
+      "bytes": 1706,
+      "sha256": "7b10a95276d06428ced81a4a220b4be61b9d9ec8b7e1c7420749c30665fda7d8"
+    },
+    "src/main/resources/org/jlinalg/omics/bismark/LICENSE-samtools-1.9-source-htslib-1.9_LICENSE.txt": {
+      "bytes": 3540,
+      "sha256": "927b4d48e8e9ecd82f534c2b31b894b728bc09eee3c473170727538f5b2b5b75"
+    },
+    "src/main/resources/org/jlinalg/omics/bismark/LICENSE-samtools-1.9-source-lz4_LICENSE.txt": {
+      "bytes": 1311,
+      "sha256": "d15d99c8dc6b0ec22174c0e563a95bc40f9363ca7f9d9d793bb5c5a8e8d0af71"
+    },
+    "src/main/resources/org/jlinalg/omics/bismark/LICENSE-tbb-2020.3-pstl_LICENSE.txt.txt": {
+      "bytes": 12262,
+      "sha256": "9e45e856bedccee9f67254082ca11851d954de2fed7448c4bed19ad9aab99a91"
+    },
+    "src/main/resources/org/jlinalg/omics/bismark/LICENSE-tbb-2020.3-pstl_third-party-programs.txt.txt": {
+      "bytes": 18752,
+      "sha256": "63871b362703e8b775391f65ee5ff70892d46df5a7ab7faa2cd68992f66c82ca"
+    },
+    "src/main/resources/org/jlinalg/omics/bismark/LICENSE-tbb-2020.3-tbb_LICENSE.txt": {
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "src/main/resources/org/jlinalg/omics/bismark/LICENSE-tbb-2020.3-tbb_third-party-programs.txt.txt": {
+      "bytes": 15991,
+      "sha256": "d7149aada5fb5857de13260d0ec702c0e9029eacd57a7e76d29672c2805cb993"
+    },
+    "src/main/resources/org/jlinalg/omics/bismark/PROFILES.json": {
+      "bytes": 402417,
+      "sha256": "3d9de2c51126b390c708d91b585be66cf4b5af1c8fa669960c97809888bbaa43"
+    },
+    "src/main/resources/org/jlinalg/omics/bismark/mapping-request-example.json": {
+      "bytes": 1953,
+      "sha256": "bea99c487cd0c514ca7b34a7feaf1d77fc7949b2877db6080525c68f2f5afef0"
+    },
+    "src/main/resources/org/jlinalg/omics/bismark/prepare_runtime.py": {
+      "bytes": 15587,
+      "sha256": "a97b60eb2fa52d29b3f3200b5606fca48388a08281552fce6faa0de2ebdda769"
+    },
+    "src/main/resources/org/jlinalg/omics/yap168-runtime/PROFILES.json": {
+      "bytes": 7854,
+      "sha256": "e5c5320e27c8bc64603fbf3ab09c5fc6963442ab18e17c88bc1e90534370ab9d"
+    },
+    "src/main/resources/org/jlinalg/omics/yap168-runtime/licences/allcools-LICENSE.txt": {
+      "bytes": 1073,
+      "sha256": "87fad295e474274e3987f047f21836a2320f49d1fecde05922ed8b12dc321a58"
+    },
+    "src/main/resources/org/jlinalg/omics/yap168-runtime/licences/bedtools-LICENSE.txt": {
+      "bytes": 1082,
+      "sha256": "0e44360fb7c5f08f49575e8de98606a10a9bc3e785e2c65cbef63e676190c86d"
+    },
+    "src/main/resources/org/jlinalg/omics/yap168-runtime/licences/cutadapt-LICENSE.txt": {
+      "bytes": 1092,
+      "sha256": "8bb85120fc9989517f117e8f443d3fde4b88fc645065afc7f5837c9c65006cb0"
+    },
+    "src/main/resources/org/jlinalg/omics/yap168-runtime/licences/dnaio-LICENSE.txt": {
+      "bytes": 1092,
+      "sha256": "59eaf771f54e4f146c291066d7f786355a6befeb4c7cbd93c222bb7b420709a3"
+    },
+    "src/main/resources/org/jlinalg/omics/yap168-runtime/licences/picard-LICENSE.txt": {
+      "bytes": 1077,
+      "sha256": "c9eea75fadb411cd47b06afe1fb5834afbafc350fcb5583d924ac3ea54640ec2"
+    },
+    "src/main/resources/org/jlinalg/omics/yap168-runtime/licences/xopen-LICENSE.txt": {
+      "bytes": 1081,
+      "sha256": "79b0bb745161f2ae08fa15899966f30ce0185a70b186d8eaa63e2fd43106d93c"
+    },
+    "src/main/resources/org/jlinalg/omics/yap168-runtime/mapping-request-example.json": {
+      "bytes": 1992,
+      "sha256": "6cb36c8c0e90fb03d03ef4fd5349a4e3247065f277dfc32ceafdda950ad0d8ef"
+    },
+    "src/main/resources/org/jlinalg/omics/yap168-runtime/original_contacts.py": {
+      "bytes": 1918,
+      "sha256": "c3465b05e946452160306b47fd1cd6dbbcc257cef36dce6c34ad27c5191210a8"
+    },
+    "src/main/resources/org/jlinalg/omics/yap168-runtime/prepare_runtime.py": {
+      "bytes": 19040,
+      "sha256": "d7208934a49db0186197027d05df24f95136c64a9d1afc1173a64bd55182dda6"
+    },
+    "src/main/resources/org/jlinalg/omics/yap168/LICENSE-CEMBA-DATA.txt": {
+      "bytes": 1075,
+      "sha256": "c8ac5fb08383a907397dc3e7cf687eff79c2c576c0c62f9f20a26d28cdbbda10"
+    },
+    "src/main/resources/org/jlinalg/omics/yap168/NOTICE.txt": {
+      "bytes": 456,
+      "sha256": "2b948b09512e2a9fe6d07ff4e1fd69b032659445027d59a1d66fe61fde8fdcc8"
+    },
+    "src/main/resources/org/jlinalg/omics/yap168/PROFILES.json": {
+      "bytes": 36366,
+      "sha256": "b05af322316f3b6cfc6ff047806953d1f9a1e05eafd1b6af9875d4aabdca1c6a"
+    },
+    "src/test/java/org/jlinalg/cli/BismarkBamsTest.java": {
+      "bytes": 2919,
+      "sha256": "362f147b2977aec4b0425e825d12fbfdc75fe8b2c3d033022bba6916aa765cc9"
+    },
+    "src/test/java/org/jlinalg/cli/BismarkFastqsTest.java": {
+      "bytes": 2909,
+      "sha256": "5644c51565eecdabd1fd3170f5525bc9e77748d5960d7f7f26c815a0253888f1"
+    },
+    "src/test/java/org/jlinalg/cli/BismarkMappingRequestTest.java": {
+      "bytes": 6007,
+      "sha256": "bbaec2b6f1a0f50ceeb27eb8e031c0b1ad8022beff42ba36ced89b73f4627a70"
+    },
+    "src/test/java/org/jlinalg/cli/BismarkOriginalControlsTest.java": {
+      "bytes": 4112,
+      "sha256": "78745276b2baaed2de76547283cbcea1f0ac78f41379fa65e6a79719870a394c"
+    },
+    "src/test/java/org/jlinalg/cli/BismarkToolsCliTest.java": {
+      "bytes": 7348,
+      "sha256": "11fe3902865816bf75544e273d8d6b2a65c65bba238b6b463bbab39a47f1e84e"
+    },
+    "src/test/java/org/jlinalg/cli/BismarkYapDispatchTest.java": {
+      "bytes": 3647,
+      "sha256": "3cfd8d9a6d6df5d02f484246748175314af468c995dcaac267016c7e7919cb7e"
+    },
+    "src/test/java/org/jlinalg/cli/NextflowProcessSnapshotsTest.java": {
+      "bytes": 4136,
+      "sha256": "441319d1e8c18292dba0c95c8a2cc6b56c42c1816aa3009041ecb33ec465cba7"
+    },
+    "src/test/java/org/jlinalg/cli/NextflowProcessTest.java": {
+      "bytes": 6682,
+      "sha256": "7470eeb232f692cdda6e7911f72669696ecf205d7931163cb9bb5c80a24d8d61"
+    },
+    "src/test/java/org/jlinalg/cli/NextflowSessionProcessTest.java": {
+      "bytes": 4088,
+      "sha256": "236a140c958a795b64369972965dbc2c30a2d2db623c799ebc99ef3ee491b2ad"
+    },
+    "src/test/java/org/jlinalg/cli/Yap168MappingTest.java": {
+      "bytes": 6874,
+      "sha256": "01cd57d2c23ad7813060698aaf06866f6d57d5e0baebff7224cca0eab5fa303b"
+    },
+    "src/test/java/org/jlinalg/cli/Yap168ReadSplitCliTest.java": {
+      "bytes": 3441,
+      "sha256": "f783e5188a14f1ab825e586567e916669753daae547e1400463186e6b418caf6"
+    },
+    "src/test/java/org/jlinalg/sequence/BismarkCytosinesTest.java": {
+      "bytes": 13384,
+      "sha256": "cb4daa985eb337b698c551386d63b55b5922963f49db46d9ea9eadf93d360db2"
+    },
+    "src/test/java/org/jlinalg/sequence/BismarkOriginalCgReportTest.java": {
+      "bytes": 4023,
+      "sha256": "e476f29428af8b3ff071e7643ab4708d082e50fd0f0933ed293718a613261af8"
+    },
+    "src/test/java/org/jlinalg/sequence/BismarkPaperCriteriaTest.java": {
+      "bytes": 5613,
+      "sha256": "0d404305576fed5f71c3a8dae73910e01a9ac4248d00c96f37b93efbb08a2d23"
+    },
+    "src/test/java/org/jlinalg/sequence/FastaIndexesTest.java": {
+      "bytes": 4330,
+      "sha256": "196263b5d036a05b8784f26a9b69e5d951bf863a7f159b5c8de5bcc2b19d725e"
+    },
+    "src/test/java/org/jlinalg/sequence/Yap168ReadSplitterTest.java": {
+      "bytes": 7625,
+      "sha256": "749a62323c774d0019782e7288a2afcffc3d6ff0c9bbf20d2c66f83a80f76d4b"
+    },
+    "tools/literature/bismark_audit_controls.py": {
+      "bytes": 5008,
+      "sha256": "125cc3ad7501191cf0d9a4e0e903ebab4781bb311c7bd191b5ee946fda91e8f7"
+    },
+    "tools/literature/bismark_build_prerequisites.py": {
+      "bytes": 3632,
+      "sha256": "1c445757c0885d3efe066b4a87e4c1efac5130ed2a0749d18c8c48831a37f00a"
+    },
+    "tools/literature/bismark_existing_controls.py": {
+      "bytes": 3465,
+      "sha256": "4cdc2c1a65502bd231a143e67b658790309de948e0476e71c78899972a9942aa"
+    },
+    "tools/literature/bismark_mapping_controls.py": {
+      "bytes": 18957,
+      "sha256": "0dda5d4c289270788a1e2efc915fe26f8163f66d2db7f05cbcaf0ad77cdfcf91"
+    },
+    "tools/literature/bismark_original_controls.py": {
+      "bytes": 11054,
+      "sha256": "aa7ee83fb247050f028763acb0d3679d3ef84c75c9b806b895c8d1e04b0b2867"
+    },
+    "tools/literature/yap168_pipeline_controls.py": {
+      "bytes": 21529,
+      "sha256": "edbac648c982c1398ed5cc587d5607ea2248c435b03b1e3ef9f932a31726049c"
+    }
+  },
+  "all_original_whole_populations_equal": true,
+  "all_negative_cohorts_refused": true,
+  "demultiplexing_qualified": false,
+  "automatic_biological_QC_imposed": false,
+  "whole_paper_reproduced": false,
+  "whole_goal_complete": false,
+  "independent_methylation_model_refit": false,
+  "native_helper_extra_family_credit": false,
+  "raw_primary_text_published": false,
+  "literature_pages_published": false,
+  "scope": {
+    "bismark": "Original Bismark0.16.2/Bowtie2.4.1 WGBS/SE and explicit0.20.0/0.20.1 mapping contexts are qualified. WGBS sample deduplication precedes explicitly declared same-cell-type replicate concatenation and original methylation extraction, with complete native reference/report checks. YAP uses separate R1 PBAT/R2 directional streams, original MAPQ10/coordinate sort and per-end Picard3.0.0 removal, then original ALLCools1.0.8 profiles; two-pass contacts consume pre-Picard ends. Paper0.20/2.3 patches remain unresolved, and deposited two-pass Bowtie1 differs from Methods Bowtie2. Inputs, references, header policy and engine basis are explicit; no preprocessing, biological independence, author settings or whole-paper reproduction is inferred. Native P046/P061 supplied-metric criteria are separate components, without extra family credit.",
+    "cemba-data": "Scoped original cemba-data/YAP1.6.8 mapping from complete declared already-demultiplexed cell FASTQ cohorts is qualified: source two-Cutadapt stages, one-pass snmC or two-pass snm3C with source-bound native splitting, original Bismark/SAMtools/Picard processing, ALLCools BAM-to-ALLC and one-pass merged-CpG extraction, and the whole unmodified two-pass contact module. Preserve literal names/read-length anchors, strict min_gap, Pandas chromosome-index inference and GNU-sort keys/deduplication. Deposited Bowtie1 versus Methods Bowtie2 is an explicit selection; author patch identities remain unresolved. Demultiplexing/barcode recipes, automatic paper cell QC, broader framework modes, ALLCools dataset/clustering/DMR roles and biological/whole-paper reproduction remain separate. This is one scoped upstream family, with no separate native splitter/criteria credit."
+  },
+  "required_action": "Read the main guide, root WARNINGS.md, FAILURE.json and each original process log. Download/install only in separate permitted setup; if forbidden or exact prerequisites are unavailable, report SKIP3/exit3, skip dependent analysis and supply exact offline prerequisites or ask the administrator. Keep local WSL disabled. FAIL2/exit2 means invalid data, integrity, process, numerical or whole-cohort capacity failure; no completed prefix. Preserve original inputs and diagnose in a NEW output path. Never patch source, repair names/nonfinite values, drop external inputs, refresh old identities or silently change scientific parameters. Supply demultiplexed YAP cells and explicit reference/provenance, engine basis and capacities; paper patch versions and biological QC remain separate. Cell Ranger/ARC remain excluded; MaxQuant remains skipped/pending.",
+  "source_compatibility": "Four exact interface deltas only. Complete earlier standalone qualifications remain immutable, with all scientific YAP sources identical and complete current WGBS/two-pass main dispatch comparisons.",
+  "generated_development_output_policy": "Remove downloaded software controls, JARs, reports and obsolete source download caches after validation/publication. Retain source, committed original regression fixtures, primary XML inputs and the required compiler dependency. No generated software output archive is kept."
+}

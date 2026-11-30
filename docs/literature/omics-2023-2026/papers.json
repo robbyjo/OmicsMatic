@@ -17233,12 +17233,14 @@
         "matched_text": "Bismark",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "0.16.2",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "8b114fa46ccefa7bcfd120e53b7af58588daf384aafec031e9973f21345ce704",
-        "use_summary": "Bisulfite sequencing alignment and methylation calling.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668669/ (section: Methods / WGBS library creation and analysis)"
+        "use_summary": "Aligned paired-end WGBS reads to hg38 with Bismark0.16.2 and Bowtie2.4.1 after TrimGalore0.6.6 adapter/end trimming. Removed duplicates per sample before merging same-cell-type replicates, then extracted methylation for each cytosine context. Lambda spike-ins assessed conversion>99%; downstream cytosines required coverage>=10.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668669/ (section: Methods / WGBS library creation and analysis)",
+        "implementation_scope_note": "Qualified original WGBS execution preserves per-sample deduplication before explicit same-cell-type replicate concatenation and complete original extraction. The declared first-header policy requires identical ordered SQ/RG records; that is a supported context, not an inferred author command. Original preprocessing and specimen/reference provenance must be supplied. Separate supplied-metric conversion/coverage criteria do not reproduce the biological study.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "bowtie2",
@@ -21839,12 +21841,14 @@
         "matched_text": "bismark",
         "extraction_score": 10,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "0.20",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "f66b63c75ffcaaeef259c84c9db24d0817264827d94f4f9e23b80c8a79131129",
-        "use_summary": "Bisulfite sequencing alignment and methylation calling.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719095/ (section: Methods / Data preprocessing / Mapping and quality control of snm3C-seq data)"
+        "use_summary": "Used Bismark0.20 with Bowtie2.3 as the alignment component of YAP1.6.8, with one-pass mapping for snmC and two-pass mapping for snm3C. Human, macaque, marmoset and mouse reads used hg38, Mmul_10, calJac4 and mm10, respectively.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719095/ (section: Methods / Data preprocessing / Mapping and quality control of snm3C-seq data)",
+        "implementation_scope_note": "The Methods do not resolve Bismark/Bowtie patch versions; the deposited two-pass template selects Bowtie1. Both explicit0.20 tags and separately declared deposited/Methods engine contexts are qualified, without identifying an author patch. The YAP adapter starts with supplied demultiplexed FASTQs and preserves per-end Picard processing and source methylome/contact calls; biological provenance and upstream demultiplexing remain separate.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "bowtie2",
@@ -21895,12 +21899,14 @@
         "matched_text": "cemba-data",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "1.6.8",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "f66b63c75ffcaaeef259c84c9db24d0817264827d94f4f9e23b80c8a79131129",
-        "use_summary": "Single-cell methylome and chromatin-contact read mapping workflow.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719095/ (section: Methods / Data preprocessing / Mapping and quality control of snm3C-seq data)"
+        "use_summary": "Processed single-cell methylome/chromatin-contact reads with cemba-data/YAP1.6.8: Cutadapt2.10 demultiplexing, read QC, one-pass snmC/two-pass snm3C alignment, SAMtools1.9/Picard3.0.0 BAM processing, ALLCools1.0.8 methylome profiles and chromatin-contact calling.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719095/ (section: Methods / Data preprocessing / Mapping and quality control of snm3C-seq data)",
+        "implementation_scope_note": "Available scoped mapping begins with the entire declared already-demultiplexed cell FASTQ cohort; upstream demultiplexing/barcode recipes are not implemented by this mapping command. Preserve R1 PBAT/R2 directional mapping, native source-bound splitting, per-end Picard removal and pre-Picard contact input. Source-specific name/anchor/Pandas/GNU-sort behavior remains unchanged. Paper cell QC, broader framework modes and biological replication remain separate.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "cooltools",

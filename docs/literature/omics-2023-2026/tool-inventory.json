@@ -33567,19 +33567,100 @@
     "name": "Bismark",
     "pattern": "(?<![A-Za-z0-9_])(?:Bismark)(?![A-Za-z0-9_])",
     "role": "Bisulfite sequencing alignment and methylation calling",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "No equivalent workflow identified in the current source inventory.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/BismarkToolsCli.java",
+    "coverage_note": "Original Bismark0.16.2/Bowtie2.4.1 WGBS/SE and explicit0.20.0/0.20.1 mapping contexts are qualified. WGBS sample deduplication precedes explicitly declared same-cell-type replicate concatenation and original methylation extraction, with complete native reference/report checks. YAP uses separate R1 PBAT/R2 directional streams, original MAPQ10/coordinate sort and per-end Picard3.0.0 removal, then original ALLCools1.0.8 profiles; two-pass contacts consume pre-Picard ends. Paper0.20/2.3 patches remain unresolved, and deposited two-pass Bowtie1 differs from Methods Bowtie2. Inputs, references, header policy and engine basis are explicit; no preprocessing, biological independence, author settings or whole-paper reproduction is inferred. Native P046/P061 supplied-metric criteria are separate components, without extra family credit.",
     "paper_count": 3,
     "papers": [
       "P046",
       "P053",
       "P061"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "No equivalent workflow identified in the current source inventory.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/BismarkToolsCli.java",
+    "implementation_scope": "Original Bismark0.16.2/Bowtie2.4.1 WGBS/SE and explicit0.20.0/0.20.1 mapping contexts are qualified. WGBS sample deduplication precedes explicitly declared same-cell-type replicate concatenation and original methylation extraction, with complete native reference/report checks. YAP uses separate R1 PBAT/R2 directional streams, original MAPQ10/coordinate sort and per-end Picard3.0.0 removal, then original ALLCools1.0.8 profiles; two-pass contacts consume pre-Picard ends. Paper0.20/2.3 patches remain unresolved, and deposited two-pass Bowtie1 differs from Methods Bowtie2. Inputs, references, header policy and engine basis are explicit; no preprocessing, biological independence, author settings or whole-paper reproduction is inferred. Native P046/P061 supplied-metric criteria are separate components, without extra family credit.",
+    "validation_note": "Original Bismark0.16.2/Bowtie2.4.1 WGBS/SE and explicit0.20.0/0.20.1 mapping contexts are qualified. WGBS sample deduplication precedes explicitly declared same-cell-type replicate concatenation and original methylation extraction, with complete native reference/report checks. YAP uses separate R1 PBAT/R2 directional streams, original MAPQ10/coordinate sort and per-end Picard3.0.0 removal, then original ALLCools1.0.8 profiles; two-pass contacts consume pre-Picard ends. Paper0.20/2.3 patches remain unresolved, and deposited two-pass Bowtie1 differs from Methods Bowtie2. Inputs, references, header policy and engine basis are explicit; no preprocessing, biological independence, author settings or whole-paper reproduction is inferred. Native P046/P061 supplied-metric criteria are separate components, without extra family credit.",
+    "workflow_qualification": "docs/literature/bismark-yap-workflow-validation/QUALIFICATION.json",
+    "source_review_qualification": "docs/literature/bismark-yap-source-audit/SOURCE-REVIEW.json",
+    "paper_role_qualification": {
+      "P046": {
+        "paper_id": "P046",
+        "doi": "10.1038/s41586-026-10987-6",
+        "pmcid": "PMC13668669",
+        "tool_id": "bismark",
+        "anchor": {
+          "paper_id": "P046",
+          "paragraph_index": 34,
+          "section": "Methods / WGBS library creation and analysis",
+          "paragraph_sha256": "8b114fa46ccefa7bcfd120e53b7af58588daf384aafec031e9973f21345ce704"
+        },
+        "supporting_evidence": [],
+        "reported_edition": "0.16.2",
+        "use_summary": "Aligned paired-end WGBS reads to hg38 with Bismark0.16.2 and Bowtie2.4.1 after TrimGalore0.6.6 adapter/end trimming. Removed duplicates per sample before merging same-cell-type replicates, then extracted methylation for each cytosine context. Lambda spike-ins assessed conversion>99%; downstream cytosines required coverage>=10.",
+        "implementation_scope_note": "Qualified original WGBS execution preserves per-sample deduplication before explicit same-cell-type replicate concatenation and complete original extraction. The declared first-header policy requires identical ordered SQ/RG records; that is a supported context, not an inferred author command. Original preprocessing and specimen/reference provenance must be supplied. Separate supplied-metric conversion/coverage criteria do not reproduce the biological study.",
+        "current_coverage_note": "Original Bismark0.16.2/Bowtie2.4.1 WGBS/SE and explicit0.20.0/0.20.1 mapping contexts are qualified. WGBS sample deduplication precedes explicitly declared same-cell-type replicate concatenation and original methylation extraction, with complete native reference/report checks. YAP uses separate R1 PBAT/R2 directional streams, original MAPQ10/coordinate sort and per-end Picard3.0.0 removal, then original ALLCools1.0.8 profiles; two-pass contacts consume pre-Picard ends. Paper0.20/2.3 patches remain unresolved, and deposited two-pass Bowtie1 differs from Methods Bowtie2. Inputs, references, header policy and engine basis are explicit; no preprocessing, biological independence, author settings or whole-paper reproduction is inferred. Native P046/P061 supplied-metric criteria are separate components, without extra family credit.",
+        "preceding_review_and_observation_retained_unchanged": false,
+        "whole_paper_review_open": true
+      },
+      "P053": {
+        "paper_id": "P053",
+        "doi": "10.1038/s41586-023-06819-6",
+        "pmcid": "PMC10719095",
+        "tool_id": "bismark",
+        "anchor": {
+          "paper_id": "P053",
+          "paragraph_index": 52,
+          "section": "Methods / Data preprocessing / Mapping and quality control of snm3C-seq data",
+          "paragraph_sha256": "f66b63c75ffcaaeef259c84c9db24d0817264827d94f4f9e23b80c8a79131129"
+        },
+        "supporting_evidence": [],
+        "reported_edition": "0.20; Bowtie2 2.3",
+        "use_summary": "Used Bismark0.20 with Bowtie2.3 as the alignment component of YAP1.6.8, with one-pass mapping for snmC and two-pass mapping for snm3C. Human, macaque, marmoset and mouse reads used hg38, Mmul_10, calJac4 and mm10, respectively.",
+        "implementation_scope_note": "The Methods do not resolve Bismark/Bowtie patch versions; the deposited two-pass template selects Bowtie1. Both explicit0.20 tags and separately declared deposited/Methods engine contexts are qualified, without identifying an author patch. The YAP adapter starts with supplied demultiplexed FASTQs and preserves per-end Picard processing and source methylome/contact calls; biological provenance and upstream demultiplexing remain separate.",
+        "current_coverage_note": "Original Bismark0.16.2/Bowtie2.4.1 WGBS/SE and explicit0.20.0/0.20.1 mapping contexts are qualified. WGBS sample deduplication precedes explicitly declared same-cell-type replicate concatenation and original methylation extraction, with complete native reference/report checks. YAP uses separate R1 PBAT/R2 directional streams, original MAPQ10/coordinate sort and per-end Picard3.0.0 removal, then original ALLCools1.0.8 profiles; two-pass contacts consume pre-Picard ends. Paper0.20/2.3 patches remain unresolved, and deposited two-pass Bowtie1 differs from Methods Bowtie2. Inputs, references, header policy and engine basis are explicit; no preprocessing, biological independence, author settings or whole-paper reproduction is inferred. Native P046/P061 supplied-metric criteria are separate components, without extra family credit.",
+        "preceding_review_and_observation_retained_unchanged": false,
+        "whole_paper_review_open": true
+      },
+      "P061": {
+        "paper_id": "P061",
+        "doi": "10.1038/s41586-023-06805-y",
+        "pmcid": "PMC10719113",
+        "tool_id": "bismark",
+        "anchor": {
+          "paper_id": "P061",
+          "paragraph_index": 53,
+          "section": "Methods / Mapping and primary QC",
+          "paragraph_sha256": "426501db083d7a32a4b53c2ae25a6fee06d11cfd8b7660316d5f13a47dc838a6"
+        },
+        "supporting_evidence": [
+          {
+            "paper_id": "P061",
+            "paragraph_index": 54,
+            "section": "Methods / Mapping and primary QC",
+            "paragraph_sha256": "6ff8c9e9260d6705f04f18f7af79756e743b81fad7863a52da5e14d603bb4a42"
+          }
+        ],
+        "reported_edition": "0.20; Bowtie2 2.3",
+        "use_summary": "Mapped bisulfite reads in single-cell methylome/chromatin-contact workflows.",
+        "implementation_scope_note": "Bismark and its reference genome/read-layout settings remain pending.",
+        "current_coverage_note": "Original Bismark0.16.2/Bowtie2.4.1 WGBS/SE and explicit0.20.0/0.20.1 mapping contexts are qualified. WGBS sample deduplication precedes explicitly declared same-cell-type replicate concatenation and original methylation extraction, with complete native reference/report checks. YAP uses separate R1 PBAT/R2 directional streams, original MAPQ10/coordinate sort and per-end Picard3.0.0 removal, then original ALLCools1.0.8 profiles; two-pass contacts consume pre-Picard ends. Paper0.20/2.3 patches remain unresolved, and deposited two-pass Bowtie1 differs from Methods Bowtie2. Inputs, references, header policy and engine basis are explicit; no preprocessing, biological independence, author settings or whole-paper reproduction is inferred. Native P046/P061 supplied-metric criteria are separate components, without extra family credit.",
+        "preceding_review_and_observation_retained_unchanged": true,
+        "whole_paper_review_open": true,
+        "source_QC_facts": {
+          "mCCC_strict_lt": 0.05,
+          "mCH_strict_lt": 0.2,
+          "mCG_strict_gt": 0.5,
+          "final_reads_strict_gt": 500000,
+          "final_reads_strict_lt": 10000000,
+          "mapping_rate_strict_gt": 0.5,
+          "snm3C_cis_separation_strict_gt": 2500,
+          "snm3C_cis_long_contacts_strict_gt": 50000,
+          "lambda_nonconversion_observed_lt_0_01_is_not_an_additional_filter": true,
+          "automatic_QC_imposed_by_mapping_adapter": false
+        }
+      }
+    },
+    "source_review_status": "complete-four-primary-software-contexts; gene-aliases-excluded; preceding-P061-reviews-preserved; scoped-mapping-qualified; whole-paper-review-open"
   },
   {
     "id": "scdblfinder",
@@ -35067,18 +35148,80 @@
     "name": "cemba-data / YAP",
     "pattern": "\\bcemba[-_]data\\b",
     "role": "Single-cell methylome and chromatin-contact read mapping workflow",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Individually identified in primary Methods during completeness review; scientific role, resource-only use and runtime requirements must be checked per paper; integration pending.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/Yap168ToolsCli.java",
+    "coverage_note": "Scoped original cemba-data/YAP1.6.8 mapping from complete declared already-demultiplexed cell FASTQ cohorts is qualified: source two-Cutadapt stages, one-pass snmC or two-pass snm3C with source-bound native splitting, original Bismark/SAMtools/Picard processing, ALLCools BAM-to-ALLC and one-pass merged-CpG extraction, and the whole unmodified two-pass contact module. Preserve literal names/read-length anchors, strict min_gap, Pandas chromosome-index inference and GNU-sort keys/deduplication. Deposited Bowtie1 versus Methods Bowtie2 is an explicit selection; author patch identities remain unresolved. Demultiplexing/barcode recipes, automatic paper cell QC, broader framework modes, ALLCools dataset/clustering/DMR roles and biological/whole-paper reproduction remain separate. This is one scoped upstream family, with no separate native splitter/criteria credit.",
     "paper_count": 2,
     "papers": [
       "P053",
       "P061"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Individually identified in primary Methods during completeness review; scientific role, resource-only use and runtime requirements must be checked per paper; integration pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/Yap168ToolsCli.java",
+    "implementation_scope": "Scoped original cemba-data/YAP1.6.8 mapping from complete declared already-demultiplexed cell FASTQ cohorts is qualified: source two-Cutadapt stages, one-pass snmC or two-pass snm3C with source-bound native splitting, original Bismark/SAMtools/Picard processing, ALLCools BAM-to-ALLC and one-pass merged-CpG extraction, and the whole unmodified two-pass contact module. Preserve literal names/read-length anchors, strict min_gap, Pandas chromosome-index inference and GNU-sort keys/deduplication. Deposited Bowtie1 versus Methods Bowtie2 is an explicit selection; author patch identities remain unresolved. Demultiplexing/barcode recipes, automatic paper cell QC, broader framework modes, ALLCools dataset/clustering/DMR roles and biological/whole-paper reproduction remain separate. This is one scoped upstream family, with no separate native splitter/criteria credit.",
+    "validation_note": "Scoped original cemba-data/YAP1.6.8 mapping from complete declared already-demultiplexed cell FASTQ cohorts is qualified: source two-Cutadapt stages, one-pass snmC or two-pass snm3C with source-bound native splitting, original Bismark/SAMtools/Picard processing, ALLCools BAM-to-ALLC and one-pass merged-CpG extraction, and the whole unmodified two-pass contact module. Preserve literal names/read-length anchors, strict min_gap, Pandas chromosome-index inference and GNU-sort keys/deduplication. Deposited Bowtie1 versus Methods Bowtie2 is an explicit selection; author patch identities remain unresolved. Demultiplexing/barcode recipes, automatic paper cell QC, broader framework modes, ALLCools dataset/clustering/DMR roles and biological/whole-paper reproduction remain separate. This is one scoped upstream family, with no separate native splitter/criteria credit.",
+    "workflow_qualification": "docs/literature/bismark-yap-workflow-validation/QUALIFICATION.json",
+    "source_review_qualification": "docs/literature/bismark-yap-source-audit/SOURCE-REVIEW.json",
+    "paper_role_qualification": {
+      "P053": {
+        "paper_id": "P053",
+        "doi": "10.1038/s41586-023-06819-6",
+        "pmcid": "PMC10719095",
+        "tool_id": "cemba-data",
+        "anchor": {
+          "paper_id": "P053",
+          "paragraph_index": 52,
+          "section": "Methods / Data preprocessing / Mapping and quality control of snm3C-seq data",
+          "paragraph_sha256": "f66b63c75ffcaaeef259c84c9db24d0817264827d94f4f9e23b80c8a79131129"
+        },
+        "supporting_evidence": [],
+        "reported_edition": "1.6.8",
+        "use_summary": "Processed single-cell methylome/chromatin-contact reads with cemba-data/YAP1.6.8: Cutadapt2.10 demultiplexing, read QC, one-pass snmC/two-pass snm3C alignment, SAMtools1.9/Picard3.0.0 BAM processing, ALLCools1.0.8 methylome profiles and chromatin-contact calling.",
+        "implementation_scope_note": "Available scoped mapping begins with the entire declared already-demultiplexed cell FASTQ cohort; upstream demultiplexing/barcode recipes are not implemented by this mapping command. Preserve R1 PBAT/R2 directional mapping, native source-bound splitting, per-end Picard removal and pre-Picard contact input. Source-specific name/anchor/Pandas/GNU-sort behavior remains unchanged. Paper cell QC, broader framework modes and biological replication remain separate.",
+        "current_coverage_note": "Scoped original cemba-data/YAP1.6.8 mapping from complete declared already-demultiplexed cell FASTQ cohorts is qualified: source two-Cutadapt stages, one-pass snmC or two-pass snm3C with source-bound native splitting, original Bismark/SAMtools/Picard processing, ALLCools BAM-to-ALLC and one-pass merged-CpG extraction, and the whole unmodified two-pass contact module. Preserve literal names/read-length anchors, strict min_gap, Pandas chromosome-index inference and GNU-sort keys/deduplication. Deposited Bowtie1 versus Methods Bowtie2 is an explicit selection; author patch identities remain unresolved. Demultiplexing/barcode recipes, automatic paper cell QC, broader framework modes, ALLCools dataset/clustering/DMR roles and biological/whole-paper reproduction remain separate. This is one scoped upstream family, with no separate native splitter/criteria credit.",
+        "preceding_review_and_observation_retained_unchanged": false,
+        "whole_paper_review_open": true
+      },
+      "P061": {
+        "paper_id": "P061",
+        "doi": "10.1038/s41586-023-06805-y",
+        "pmcid": "PMC10719113",
+        "tool_id": "cemba-data",
+        "anchor": {
+          "paper_id": "P061",
+          "paragraph_index": 53,
+          "section": "Methods / Mapping and primary QC",
+          "paragraph_sha256": "426501db083d7a32a4b53c2ae25a6fee06d11cfd8b7660316d5f13a47dc838a6"
+        },
+        "supporting_evidence": [
+          {
+            "paper_id": "P061",
+            "paragraph_index": 54,
+            "section": "Methods / Mapping and primary QC",
+            "paragraph_sha256": "6ff8c9e9260d6705f04f18f7af79756e743b81fad7863a52da5e14d603bb4a42"
+          }
+        ],
+        "reported_edition": "1.6.8",
+        "use_summary": "Ran the YAP single-cell methylome/chromatin-contact mapping pipeline.",
+        "implementation_scope_note": "Pipeline inputs, references and component tool versions must be supplied; integration pending.",
+        "current_coverage_note": "Scoped original cemba-data/YAP1.6.8 mapping from complete declared already-demultiplexed cell FASTQ cohorts is qualified: source two-Cutadapt stages, one-pass snmC or two-pass snm3C with source-bound native splitting, original Bismark/SAMtools/Picard processing, ALLCools BAM-to-ALLC and one-pass merged-CpG extraction, and the whole unmodified two-pass contact module. Preserve literal names/read-length anchors, strict min_gap, Pandas chromosome-index inference and GNU-sort keys/deduplication. Deposited Bowtie1 versus Methods Bowtie2 is an explicit selection; author patch identities remain unresolved. Demultiplexing/barcode recipes, automatic paper cell QC, broader framework modes, ALLCools dataset/clustering/DMR roles and biological/whole-paper reproduction remain separate. This is one scoped upstream family, with no separate native splitter/criteria credit.",
+        "preceding_review_and_observation_retained_unchanged": true,
+        "whole_paper_review_open": true,
+        "source_QC_facts": {
+          "mCCC_strict_lt": 0.05,
+          "mCH_strict_lt": 0.2,
+          "mCG_strict_gt": 0.5,
+          "final_reads_strict_gt": 500000,
+          "final_reads_strict_lt": 10000000,
+          "mapping_rate_strict_gt": 0.5,
+          "snm3C_cis_separation_strict_gt": 2500,
+          "snm3C_cis_long_contacts_strict_gt": 50000,
+          "lambda_nonconversion_observed_lt_0_01_is_not_an_additional_filter": true,
+          "automatic_QC_imposed_by_mapping_adapter": false
+        }
+      }
+    },
+    "source_review_status": "complete-four-primary-software-contexts; gene-aliases-excluded; preceding-P061-reviews-preserved; scoped-mapping-qualified; whole-paper-review-open"
   },
   {
     "id": "schicluster",
