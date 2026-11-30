@@ -33,6 +33,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ['binding', 'original-controls', 'jar', 'java', 'out']:
         p.add_argument('--' + name, type=Path, required=True)
+    p.add_argument('--main-dispatch', action='store_true')
     a = p.parse_args(); root = a.out.absolute(); root.mkdir(mode=0o700)
     binding = json.loads(a.binding.read_bytes()); source = Path(binding['source']) / 'tests/data'
     require(Path(sys.prefix) == Path(binding['python']).parent.parent, 'Use the exact original private interpreter')
@@ -112,7 +113,8 @@ def main():
 
     def run(label, request, expected=0, preflight=False):
         file = root / (label + '.request.json'); write(file, request); out = root / (label + '.result')
-        command = [str(a.java), '-Xmx1g', '-cp', str(a.jar), 'org.jlinalg.cli.WhatsHapToolsCli', '--request', str(file), '--out', str(out)]
+        entry = ['-jar',str(a.jar),'whatshap-tools'] if a.main_dispatch else ['-cp',str(a.jar),'org.jlinalg.cli.WhatsHapToolsCli']
+        command = [str(a.java), '-Xmx1g'] + entry + ['--request', str(file), '--out', str(out)]
         with (root/(label+'.stdout')).open('xb') as stdout, (root/(label+'.stderr')).open('xb') as stderr:
             result = subprocess.run(command, stdout=stdout, stderr=stderr, timeout=900)
         write(root/(label+'.command.json'), dict(argv=command, exit_code=result.returncode, expected_exit_code=expected))
@@ -178,7 +180,7 @@ def main():
     require(all(pin(Path(name)) == value for name, value in original_pins.items()), 'Original whole fixture/reference inputs changed')
     require(pin(a.jar) == jar_pin, 'Actual producing JAR changed')
     write(root/'COMPLETED.json', dict(status='ACTUAL_JAVA_WHATSHAP_COHORT_CONTROLS_PASSED', edition=binding['edition'],
-        actual_producing_jar=jar_pin, positive_cohort_invocations=3, negative_invocations=6 if original_cram_refusal else 5,
+        actual_producing_jar=jar_pin, public_main_dispatch=a.main_dispatch, positive_cohort_invocations=3, negative_invocations=6 if original_cram_refusal else 5,
         whole_original_positive_tasks=4+len(tag_tasks), cases=cases, original_fixture_pins=original_pins,
         complete_original_data_comparisons=comparisons,additional_genuine_original_baseline_commands=3,
         original_source_refusals=source_refusals,

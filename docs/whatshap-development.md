@@ -11,6 +11,20 @@ java -cp omicsmatic-0.4.1.jar org.jlinalg.cli.WhatsHapToolsCli --export-setup NE
 java -cp omicsmatic-0.4.1.jar org.jlinalg.cli.WhatsHapToolsCli --request REQUEST.json --out NEW_RESULT
 ```
 
+The public entry point is now wired as `whatshap-tools`, with 99 focused Windows
+tests passing, including exact setup-export and failure-routing checks:
+
+```text
+java -jar omicsmatic-0.4.1.jar whatshap-tools --help
+java -jar omicsmatic-0.4.1.jar whatshap-tools --request REQUEST.json --out NEW_RESULT
+```
+
+The standalone scientific controls passed for both editions in run46478546575,
+including the confirmed original2.3 CRAM refusal. Public-entry execution is being
+qualified separately. `tools/literature/whatshap_dispatch_checkpoint.py` verifies
+the exact two dispatch/help insertions and the entire unchanged 200-family
+predecessor through its saved dispatcher bytes; it adds no catalog credit.
+
 Setup export performs no installation or analysis. Read `SETUP.txt` and edit
 `request-example.json` with the exact edition, complete task/alignment lists,
 references, scientific options and capacities. The modes are `PHASE`,

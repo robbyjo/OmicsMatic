@@ -27,6 +27,7 @@ jobs:
           --tests 'org.jlinalg.cli.WhatsHapAlignmentsTest'
           --tests 'org.jlinalg.cli.WhatsHapRuntimeTest'
           --tests 'org.jlinalg.cli.WhatsHapWorkflowTest'
+          --tests 'org.jlinalg.cli.WhatsHapDispatchTest'
           --tests 'org.jlinalg.genetics.EagleGenotypesTest'
           executableJar --max-workers=2 --no-daemon --console plain
       - uses: actions/upload-artifact@v4
@@ -98,6 +99,7 @@ jobs:
         run: >-
           '${{ runner.temp }}/whatshap-runtime/venv/bin/python' -I -B
           tools/literature/whatshap_cohort_controls.py
+          --main-dispatch
           --binding '${{ runner.temp }}/whatshap-runtime/runtime-binding.json'
           --original-controls '${{ runner.temp }}/whatshap-original-controls'
           --out '${{ runner.temp }}/whatshap-cohort-controls'
