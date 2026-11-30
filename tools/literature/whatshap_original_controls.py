@@ -25,29 +25,37 @@ def main():
   target=inputs/name;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source/name,target);return target
  short=inputs/'short-genome';short.mkdir();fasta=copied('short-genome/short-ref.fasta');vcf=copied('short-genome/short.vcf');sam=copied('short-genome/short.sam');bam=short/'short.bam'
  original_vcf=copied('haplotag_2.vcf.gz');copied('haplotag_2.vcf.gz.tbi');original_bam=copied('haplotag.bam');copied('haplotag.bam.bai')
- pysam.faidx(str(fasta));pysam.view('-b','-o',str(bam),str(sam),catch_stdout=False);pysam.index(str(bam))
+ positive_fasta=copied('random0.fasta');positive_vcf=copied('indels.vcf');positive_sam=copied('indels.sam');positive_bam=inputs/'indels.bam'
+ pysam.faidx(str(fasta));pysam.view('-b','-o',str(bam),str(sam),catch_stdout=False);pysam.index(str(bam));pysam.faidx(str(positive_fasta));pysam.view('-b','-o',str(positive_bam),str(positive_sam),catch_stdout=False);pysam.index(str(positive_bam))
  original_pins={str(x.relative_to(root)):pin(x)for x in inputs.rglob('*')if x.is_file()};phased=root/'phased.vcf';read_list=root/'phased-reads.tsv'
  run([python,'-I','-B','-m','whatshap','phase','--reference',fasta,'--output',phased,'--output-read-list',read_list,vcf,bam])
  def variants(path):
   with pysam.VariantFile(path)as file:return list(file.header.samples),[(r.contig,r.pos,r.ref,r.alts,r.id,{s:tuple(sorted((repr(x)for x in r.samples[s]['GT'])))for s in file.header.samples})for r in file]
  require(variants(vcf)==variants(phased),'Original trusted-genotype phase changed the complete literal variant/allele/sample population')
  with pysam.VariantFile(phased)as file:phased_calls=sum(call.phased and call.get('PS')is not None for row in file for call in row.samples.values())
- require(phased_calls>0,'Whole original short-genome control produced no phased calls')
+ require(phased_calls==0,'Original RG-less default control changed its observed no-sample outcome')
+ zero_case=dict(label='whole-original-short-genome-no-RG-default',phased_calls=phased_calls,source_warning="Sample 'sample' not found in any BAM/CRAM file.",no_identifier_or_flag_repair=True)
+ require(zero_case['source_warning']in(processes/'001/stderr').read_text(),'Missing original absent-sample diagnostic')
+ phased=root/'phased-positive.vcf';read_list=root/'positive-phased-reads.tsv'
+ run([python,'-I','-B','-m','whatshap','phase','--reference',positive_fasta,'--output',phased,'--output-read-list',read_list,positive_vcf,positive_bam])
+ require(variants(positive_vcf)==variants(phased),'Original positive phase changed the complete variant/allele/sample population')
+ with pysam.VariantFile(phased)as file:phased_calls=sum(call.phased and call.get('PS')is not None for row in file for call in row.samples.values())
+ require(phased_calls>0,'Whole upstream indel phasing fixture produced no phased calls')
  compressed=root/'phased.vcf.gz';pysam.tabix_compress(str(phased),str(compressed),force=False);pysam.tabix_index(str(compressed),preset='vcf',force=False)
- tagged=root/'tagged-reference.bam';haplotags=root/'reference-haplotags.tsv';run([python,'-I','-B','-m','whatshap','haplotag','--reference',fasta,'--output',tagged,'--output-haplotag-list',haplotags,compressed,bam])
+ tagged=root/'tagged-reference.bam';haplotags=root/'reference-haplotags.tsv';run([python,'-I','-B','-m','whatshap','haplotag','--reference',positive_fasta,'--output',tagged,'--output-haplotag-list',haplotags,compressed,positive_bam])
  output=root/'tagged-original-no-reference.bam';original_list=root/'original-haplotags.tsv'
  run([python,'-I','-B','-m','whatshap','haplotag','--no-reference','--output',output,'--output-haplotag-list',original_list,original_vcf,original_bam])
  def records(path):
   with pysam.AlignmentFile(path)as stream:return [x for x in stream.fetch(until_eof=True)]
  def core(record):
-  return(record.query_name,record.flag,record.reference_id,record.reference_start,record.mapping_quality,record.cigarstring,record.next_reference_id,record.next_reference_start,record.template_length,record.query_sequence,tuple(record.query_qualities or[]),sorted((k,repr(v),t)for k,v,t in record.get_tags(with_value_type=True)if k not in['HP','PS','PC']))
+  return(record.query_name,record.flag,record.reference_id,record.reference_start,record.mapping_quality,record.cigarstring,record.next_reference_id,record.next_reference_start,record.template_length,record.query_sequence,tuple(record.query_qualities or[]),sorted((k,repr(v),t)for k,v,t in record.get_tags(with_value_type=True)if record.is_unmapped or k not in['HP','PS','PC']))
  populations=[]
- for before,after,label in[(bam,tagged,'whole-original-short-genome-reference'),(original_bam,output,'whole-original-haplotag-no-reference')]:
+ for before,after,label in[(positive_bam,tagged,'whole-original-indels-reference'),(original_bam,output,'whole-original-haplotag-no-reference')]:
   first,second=records(before),records(after);require(len(first)==len(second)and[core(x)for x in first]==[core(x)for x in second],'Original haplotag changed the whole input alignment population');assigned=sum(x.has_tag('HP')for x in second);require(assigned>0,'Original haplotag fixture has no assigned reads')
   if label=='whole-original-haplotag-no-reference':
    for row in second:
     if row.has_tag('HP'):require(int(row.query_name[-1])==row.get_tag('HP'),'Original truth-labelled haplotag differs')
   populations.append(dict(label=label,alignment_records=len(first),assigned_reads=assigned))
  require(all(pin(root/name)==value for name,value in original_pins.items()),'Whole captured original short-genome inputs changed')
- write(root/'COMPLETED.json',dict(status='ORIGINAL_WHATSHAP_WHOLE_FIXTURES_EXECUTED',edition=binding['edition'],commands=len(commands),phased_calls=phased_calls,populations=populations,all_whole_input_records_retained=True,no_original_source_or_package_patches=True,external_input_subsets=False,biological_replication=False,native_adapter_qualified=False,catalog_credit=0));print(json.dumps(dict(edition=binding['edition'],phased_calls=phased_calls,populations=populations)))
+ write(root/'COMPLETED.json',dict(status='ORIGINAL_WHATSHAP_WHOLE_FIXTURES_EXECUTED',edition=binding['edition'],commands=len(commands),phased_calls=phased_calls,zero_case=zero_case,populations=populations,all_whole_input_records_retained=True,no_original_source_or_package_patches=True,external_input_subsets=False,biological_replication=False,native_adapter_qualified=False,catalog_credit=0));print(json.dumps(dict(edition=binding['edition'],phased_calls=phased_calls,zero_case=zero_case,populations=populations)))
 if __name__=='__main__':main()
