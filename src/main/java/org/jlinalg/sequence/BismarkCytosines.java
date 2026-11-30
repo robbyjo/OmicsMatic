@@ -25,6 +25,7 @@ public final class BismarkCytosines {
     private BismarkCytosines() { }
     public enum Coordinates { ONE_BASED, ZERO_BASED }
     public enum Contexts { CG_ONLY, ALL_CX }
+    public enum CoveragePopulation { REFERENCE_CONTEXT, ORIGINAL_CPG_FILES }
     public enum Release { BISMARK_0_16_2, BISMARK_0_20_0_TAG, BISMARK_0_20_1 }
     public record CoveredPopulation(long sites,String sha256) { }
     public record Summary(long records,long methylated,long unmethylated,long zeroCoverageSites,
@@ -50,7 +51,20 @@ public final class BismarkCytosines {
     public static Summary inspectCoverage(Path input,Path fasta,SAMSequenceDictionary dictionary,
             Coordinates coordinates,Contexts mode,Release release,long maximumRecords,long maximumFileBytes,
             long maximumContigBases,Runnable cancellation)throws IOException {
+        return inspectCoverage(input,fasta,dictionary,coordinates,mode,release,CoveragePopulation.REFERENCE_CONTEXT,maximumRecords,maximumFileBytes,maximumContigBases,cancellation);
+    }
+    /** ORIGINAL_CPG_FILES retains and validates every original coverage row and
+     * its raw counts/digest, including calls outside reference CpG sites. Only
+     * eligible reference-CG sites enter coveredPopulations for reconciliation
+     * with the original CpG genome report. Non-CG context counts remain explicit
+     * and unassessed there. The default REFERENCE_CONTEXT mode remains strict.
+     */
+    public static Summary inspectCoverage(Path input,Path fasta,SAMSequenceDictionary dictionary,
+            Coordinates coordinates,Contexts mode,Release release,CoveragePopulation population,
+            long maximumRecords,long maximumFileBytes,long maximumContigBases,Runnable cancellation)throws IOException {
         Objects.requireNonNull(release);
+        Objects.requireNonNull(population);
+        if(population==CoveragePopulation.ORIGINAL_CPG_FILES&&mode!=Contexts.CG_ONLY)throw new IllegalArgumentException("Original CpG-file coverage requires an explicitly CG-only genome report");
         validate(input,dictionary,coordinates,mode,maximumRecords,maximumFileBytes,maximumContigBases);
         var count=new Counter();var closed=new HashSet<String>();String current=null;byte[] bases=null;long previous=0;
         try(var reader=reader(input,maximumFileBytes);var reference=new IndexedFastaSequenceFile(fasta)) {
@@ -73,7 +87,13 @@ public final class BismarkCytosines {
                 if(discrepancy.compareTo(PERCENTAGE_TOLERANCE.multiply(BigDecimal.valueOf(total)))>0)throw new IOException("Original methylation percentage disagrees with complete integer counts");
                 Site site=site(bases,(int)position-1);
                 if(site==null)count.boundaries=add(count.boundaries,1);
-                else {if(mode==Contexts.CG_ONLY&&!site.context.equals("CG"))throw new IOException("Non-CG covered site in explicitly declared CG-only population");count.contexts.merge(site.context,1L,Math::addExact);if(eligible(site,bases.length,release))count.covered(current,site,m,u);else count.sourceExcluded=add(count.sourceExcluded,1);}
+                else {
+                    boolean cg=site.context.equals("CG");
+                    if(mode==Contexts.CG_ONLY&&!cg&&population==CoveragePopulation.REFERENCE_CONTEXT)throw new IOException("Non-CG covered site in explicitly declared CG-only population");
+                    count.contexts.merge(site.context,1L,Math::addExact);
+                    if(!eligible(site,bases.length,release))count.sourceExcluded=add(count.sourceExcluded,1);
+                    else if(population==CoveragePopulation.REFERENCE_CONTEXT||cg)count.covered(current,site,m,u);
+                }
                 count.accept(line,m,u,maximumRecords);
             }
         }catch(ArithmeticException bad){throw new IOException("Complete Bismark coverage count overflow; no prefix admitted",bad);}
@@ -121,8 +141,10 @@ public final class BismarkCytosines {
     /** Compare every nonzero, three-base-eligible site's literal strand and counts.
      * Digests are per contig so original Perl contig ordering may differ. Sparse
      * boundary calls remain counted in coverage and explicitly unassessed here.
-     * Both reports must have been inspected against the same reference/context/release
-     * population. Equal global totals alone cannot establish agreement.
+     * Both reports must use the same reference and eligible reconciliation
+     * population. ORIGINAL_CPG_FILES explicitly projects only the covered-site
+     * witness onto reference CG; all raw non-CG counts remain unassessed in its
+     * summary. Equal global totals alone cannot establish agreement.
      */
     public static void reconcile(Summary coverage,Summary genomeWide)throws IOException {
         if(!coverage.coveredPopulations.equals(genomeWide.coveredPopulations))

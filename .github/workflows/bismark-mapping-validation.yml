@@ -29,6 +29,9 @@ jobs:
           test --tests 'org.jlinalg.sequence.Bismark*'
           --tests 'org.jlinalg.sequence.FastaIndexesTest'
           --tests 'org.jlinalg.cli.Bismark*'
+          --tests 'org.jlinalg.cli.NextflowProcessTest'
+          --tests 'org.jlinalg.cli.NextflowProcessSnapshotsTest'
+          --tests 'org.jlinalg.cli.NextflowSessionProcessTest'
           executableJar --no-daemon --console plain
       - uses: actions/upload-artifact@v4
         with:
@@ -46,6 +49,8 @@ jobs:
           path: |
             build/test-results/test/TEST-*Bismark*.xml
             build/test-results/test/TEST-*FastaIndexesTest.xml
+            build/test-results/test/TEST-*NextflowProcess*.xml
+            build/test-results/test/TEST-*NextflowSessionProcess*.xml
 
   original-comparisons:
     needs: packaged-build

@@ -168,21 +168,34 @@ final class NextflowProcess {
                 TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - started), guard.workspace, guard.rss, guard.processes, guard.threads, guard.identities(), guard.live());
     }
 
-    private record Sample(Identity identity, long rssBytes, int threads) { }
+    record Sample(Identity identity, long rssBytes, int threads) { }
+    private static Identity processIdentity(long pid,String stat)throws IOException {
+        int end=stat.lastIndexOf(')');if(end<1)throw new IOException("Malformed owned process identity");
+        String[] fields=stat.substring(end+2).trim().split(" +");if(fields.length<20)throw new IOException("Incomplete owned process identity");
+        return new Identity(pid,Long.parseLong(fields[19]),Long.parseLong(fields[1]),Long.parseLong(fields[2]),Long.parseLong(fields[3]),fields[0]);
+    }
+    /** Fence status metrics with start-time/state reads: exiting tasks may report no threads. */
+    static Sample sampleSnapshots(long pid,String firstStat,String status,String lastStat)throws IOException {
+        try {
+            Identity before=processIdentity(pid,firstStat),after=processIdentity(pid,lastStat);
+            if(before.startTicks!=after.startTicks)return null;
+            if(terminal(after))return new Sample(after,0,0);
+            long rss=0;int threads=0;
+            for(String line:status.split("\n")) {
+                if(line.startsWith("VmRSS:")){String[] fields=line.trim().split("\\s+");if(fields.length!=3||!fields[2].equals("kB"))throw new IOException("Unknown Linux RSS units");rss=Math.multiplyExact(Long.parseLong(fields[1]),1024);}
+                if(line.startsWith("Threads:"))threads=Integer.parseInt(line.substring(8).trim());
+            }
+            if(threads<1||rss<0)throw new IOException("Invalid process thread/RSS metrics for live pid "+pid+" state "+after.state);
+            return new Sample(after,rss,threads);
+        }catch(NumberFormatException|ArithmeticException malformed){throw new IOException("Invalid process identity/metrics",malformed);}
+    }
     private static Sample sample(long pid) throws IOException {
         Path root = Path.of("/proc", Long.toString(pid));
         try {
-            String stat = bounded(root.resolve("stat"), 65536); int end = stat.lastIndexOf(')');
-            if (end < 1) throw new IOException("Malformed owned process identity"); String[] f = stat.substring(end + 2).trim().split(" +");
-            if (f.length < 20) throw new IOException("Incomplete owned process identity");
-            var identity = new Identity(pid, Long.parseLong(f[19]), Long.parseLong(f[1]), Long.parseLong(f[2]), Long.parseLong(f[3]), f[0]);
-            long rss = 0; int threads = 0;
-            for (String line : bounded(root.resolve("status"), 65536).split("\n")) {
-                if (line.startsWith("VmRSS:")) { String[] fields = line.trim().split("\\s+"); if (fields.length != 3 || !fields[2].equals("kB")) throw new IOException("Unknown Linux RSS units"); rss = Math.multiplyExact(Long.parseLong(fields[1]), 1024); }
-                if (line.startsWith("Threads:")) threads = Integer.parseInt(line.substring(8).trim());
-            }
-            if (threads < 1 || rss < 0) throw new IOException("Invalid process thread/RSS metrics");
-            return new Sample(identity, rss, threads);
+            String first=bounded(root.resolve("stat"),65536);Identity identity=processIdentity(pid,first);
+            if(terminal(identity))return new Sample(identity,0,0);
+            String status=bounded(root.resolve("status"),65536),last=bounded(root.resolve("stat"),65536);
+            return sampleSnapshots(pid,first,status,last);
         } catch (NoSuchFileException vanished) { return null; }
         catch (NumberFormatException | ArithmeticException malformed) { throw new IOException("Invalid process identity/metrics", malformed); }
     }

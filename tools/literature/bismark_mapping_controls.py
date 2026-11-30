@@ -82,6 +82,8 @@ def main():
         fasta = public / "reference/lambda_virus.fa"
         read1, read2 = public / "reads/reads_1.fq", public / "reads/reads_2.fq"
         public_pins = {str(path): pin(path) for path in (fasta, read1, read2)}
+        reference_bases = "".join(line.strip() for line in fasta.read_text().splitlines()
+                                  if not line.startswith(">")).upper()
         nreads = original["whole_input_pairs"]
         if nreads != 10000:
             raise ValueError("Unexpected whole original public read population")
@@ -232,15 +234,29 @@ def main():
                 argv.append(bam)
                 run("independent-extraction", argv, cwd=independent)
                 report_witnesses = {}
+                non_cg_reference_rows = 0
                 for key, pattern in (("coverage_file", "*.bismark.cov.gz"),
                                      ("genome_wide_file", "*.CX_report.txt.gz" if contexts == "ALL_CX" else "*.CpG_report.txt.gz")):
                     expected_rows = text_population(unique(extracted, pattern))
                     actual_rows = text_population(output / group[key])
                     if actual_rows != expected_rows:
                         raise ValueError("Every original report row must agree: " + contexts + "/" + role + "/" + key)
+                    if contexts == "CG_ONLY" and key == "coverage_file":
+                        for row, copies in actual_rows.items():
+                            position = int(row.split("\t")[1]) - 1
+                            base = reference_bases[position]
+                            if base == "C" and position + 2 < len(reference_bases):
+                                non_cg_reference_rows += copies * (reference_bases[position + 1] != "G")
+                            elif base == "G" and position >= 2:
+                                non_cg_reference_rows += copies * (reference_bases[position - 1] != "C")
                     report_witnesses[key] = witness(actual_rows)
+                if group["non_cg_reference_coverage_rows_unassessed_by_cpg_genome_report"] != non_cg_reference_rows:
+                    raise ValueError("Original non-CG reference calls were hidden or miscounted")
+                if non_cg_reference_rows and "original CpG-file coverage contains" not in (output / "WARNINGS.md").read_text():
+                    raise ValueError("Unassessed original calls require a visible warning and next action")
                 comparisons.append({"group_id": role, "whole_bam": witness(actual),
-                                    "original_reports": report_witnesses})
+                                    "original_reports": report_witnesses,
+                                    "non_cg_reference_coverage_rows_unassessed": non_cg_reference_rows})
             results.append({"contexts": contexts, "comparisons": comparisons})
             write(root / (contexts + "-COMPARISONS.json"), comparisons)
 
