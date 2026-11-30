@@ -20,6 +20,9 @@ public final class FastaIndexes {
             int first = stream.read(), second = stream.read();
             if (first == 0x1f && second == 0x8b) throw new IOException("Native index validation requires uncompressed FASTA; compressed FASTA needs a separate .gzi-aware workflow");
         }
+        return buildWithBlankSeparators(reference);
+    }
+    private static FastaSequenceIndex buildWithBlankSeparators(Path reference)throws IOException {
         // HTSJDK5's creator indexes an empty byte array for a trailing blank
         // line in the original complete Bowtie2 lambda reference. Count exact
         // original byte offsets here instead of rewriting/filtering that input.
@@ -73,15 +76,17 @@ public final class FastaIndexes {
                         else {if(value<33)throw new IOException("Control character in FASTA header");if(token.size()==1048576)throw new IOException("FASTA name exceeds index capacity");token.write(value);}
                     }
                 }else {
-                    if(value<33||value>126)throw new IOException("Non-graphic/whitespace sequence byte in uncompressed FASTA");
+                    // Preserve previous literal byte indexing of spaces/tabs;
+                    // indexing does not repair or certify biological sequences.
+                    if((value<33&&value!=' '&&value!='\t')||value>126)throw new IOException("Unsupported sequence byte in uncompressed FASTA");
                     bases=Math.addExact(bases,1);
                 }
                 value=nextByte();
             }
             if(cr&&value!='\n')throw new IOException("FASTA carriage return is not followed by newline");
-            // HTSlib1.9 counts a final virtual LF even at EOF. With a single
-            // unterminated line this preserves its original FAI width field.
-            width=Math.addExact(width,1);
+            // Preserve the previous indexer's actual width for an unterminated
+            // single-line sequence; do not invent a newline or alter the input.
+            if(value=='\n')width=Math.addExact(width,1);
             if(header) {
                 if(token.size()==0)throw new IOException("Empty FASTA sequence name");
                 String name=StandardCharsets.UTF_8.newDecoder().onMalformedInput(CodingErrorAction.REPORT).onUnmappableCharacter(CodingErrorAction.REPORT).decode(ByteBuffer.wrap(token.toByteArray())).toString();

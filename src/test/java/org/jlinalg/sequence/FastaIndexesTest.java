@@ -43,8 +43,14 @@ class FastaIndexesTest {
             Path path=dir.resolve("blank-"+newline.length()+".fa");Files.writeString(path,String.join(newline,"",">one description","ACGT","AC","","",">two","TTT","",""));
             var index=FastaIndexes.build(path);assertEquals(2,index.size());assertEquals(6,index.getIndexEntry("one").getSize());assertEquals(3,index.getIndexEntry("two").getSize());
         }
-        for(String text:new String[]{">one\nACGT\n\nACGT\n",">one\nACGT\nAC\nACGT\n",">one\nACG\rTT\n",">one\nAC GT\n",">same\nAC\n>same\nGT\n",">empty\n\n"}) {
+        for(String text:new String[]{">one\nACGT\n\nACGT\n",">one\nACGT\nAC\nACGT\n",">same\nAC\n>same\nGT\n",">empty\n\n"}) {
             Path path=dir.resolve(UUID.randomUUID()+".fa");Files.writeString(path,text);assertThrows(IOException.class,()->FastaIndexes.build(path));
+        }
+    }
+    @Test void previouslyAcceptedLiteralEofWidthAndSequenceBytesRemainUnchanged()throws Exception {
+        Path noLf=dir.resolve("no-lf.fa");Files.writeString(noLf,">one\nACGT");var eof=FastaIndexes.build(noLf).iterator().next();assertEquals(4,eof.getSize());assertEquals(4,eof.getBytesPerLine());
+        for(String text:new String[]{">one\nAC GT\n",">one\nAC\tGT\n"}) {
+            Path source=dir.resolve(UUID.randomUUID()+".fa");Files.writeString(source,text);var literal=FastaIndexes.build(source).iterator().next();assertEquals(5,literal.getSize());assertEquals(6,literal.getBytesPerLine());
         }
     }
 }

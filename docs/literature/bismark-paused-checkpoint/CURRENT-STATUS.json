@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "status": "ALL15_ORIGINAL_REPORTS_PASS_PACKAGED_WINDOWS_AUDIT_LINUX_REBUILD_PENDING",
+  "status": "NATIVE_ORIGINAL_CONTROLS_PASS_BOTH_PLATFORMS_FINAL_INDEX_COMPATIBILITY_FOLLOWUP_PENDING_LINUX",
   "date": "2026-11-30",
   "base_commit": "0acd6b71b7767f9d4bda478d9aa54ebd52cc78f8",
   "research_goal_paused": false,
   "whole_goal_complete": false,
   "validation": {
     "tests": {
-      "tests": 44,
+      "tests": 45,
       "failures": 0,
       "errors": 0,
       "skipped": 6
@@ -46,12 +46,12 @@
         "sha256": "78745276b2baaed2de76547283cbcea1f0ac78f41379fa65e6a79719870a394c"
       },
       "src/main/java/org/jlinalg/sequence/FastaIndexes.java": {
-        "bytes": 6674,
-        "sha256": "e7a84ca1392cb28de8f222be2756d421a881a14e584c43e92cab1a17ebebf23b"
+        "bytes": 7027,
+        "sha256": "9430d1dbe4c5751f39f7913c863fa0fdc7de53f6ba9278e0caeaa875a3b8be76"
       },
       "src/test/java/org/jlinalg/sequence/FastaIndexesTest.java": {
-        "bytes": 3749,
-        "sha256": "c42c8685ac9cdcbabd47d5990b003d485aa26e678c81a328da25c61c03bf5f87"
+        "bytes": 4330,
+        "sha256": "196263b5d036a05b8784f26a9b69e5d951bf863a7f159b5c8de5bcc2b19d725e"
       }
     },
     "original_archives": {
@@ -103,8 +103,8 @@
       "separate_setup_export_no_installation": 0
     },
     "producing_jar": {
-      "bytes": 237853048,
-      "sha256": "e377bada2a41f089c24db43265c7ac9bcfc6573ee3388977b51e8f03092f431c"
+      "bytes": 237853101,
+      "sha256": "0b474b80fa43936a7390739014eb70be1311371ecac297f3c334a1d658e20ae3"
     },
     "jar_generated_software_output_disposable_after_validation_and_publication": true,
     "test_groups": {
@@ -139,7 +139,7 @@
         "skipped": 0
       },
       "org.jlinalg.sequence.FastaIndexesTest": {
-        "tests": 4,
+        "tests": 5,
         "failures": 0,
         "errors": 0,
         "skipped": 0
@@ -162,9 +162,24 @@
       "separate_setup_export": "PASS_NO_INSTALLATION_OR_ANALYSIS",
       "source_release_tags_explicit": true
     },
-    "request_schema_version": 2
+    "request_schema_version": 2,
+    "linux_native": {
+      "run_id": 46368796806,
+      "head_sha": "c44980f23dd3e8b6a720b889aa96276ba88940d0",
+      "conclusion": "success",
+      "tests": {
+        "tests": 38,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "all15_actual_packaged_original_reports_passed": true,
+      "negative_last_pair_refused": true,
+      "final_shared_index_literal_compatibility_followup_pending": true
+    },
+    "windows_actual_packaged_original_report_pairs_passed": 15
   },
-  "validation_scope": "Complete project production and test sources compiled with release 17 and warnings as errors under Java21. Twenty-nine focused native tests passed and one original-Linux-output integration test skipped locally because its required artifacts were absent. Actual packaged native positive-cohort, incomplete-final-pair rejection and separate setup-export controls passed. Full project test suite and upstream mapping adapter remain unqualified.",
+  "validation_scope": "Complete project production and test sources compiled.39 focused native/HTS tests passed locally; six original-runtime tests skipped locally. Actual packaged Windows native audit passed all15 whole original source-output pairs and rejected the incomplete last pair. Linux run46368796806 passed38 focused tests without skips and the all15 actual packaged controls before the final shared-index literal EOF/sequence-byte compatibility followup. That followup passed39 local tests and all15 actual Windows source pairs; Linux followup remains pending. Full project test suite and upstream mapping adapter remain separate.",
   "test_harness": {
     "gradle_version": "9.7.1",
     "build_definition": "plugins { id 'java' }\nrepositories { mavenCentral() }\ndependencies {\n implementation 'com.github.samtools:htsjdk:5.0.0'\n testImplementation platform('org.junit:junit-bom:5.13.4')\n testImplementation 'org.junit.jupiter:junit-jupiter'\n testRuntimeOnly 'org.junit.platform:junit-platform-launcher'\n}\nsourceSets {\n main.java { setSrcDirs(['<checkout>/src/main/java']); setIncludes(['org/jlinalg/sequence/SomaticPaperCriteria.java', 'org/jlinalg/sequence/BismarkPaperCriteria.java', 'org/jlinalg/sequence/BismarkCytosines.java']) }\n test.java { setSrcDirs(['<checkout>/src/test/java']); setIncludes(['org/jlinalg/sequence/BismarkPaperCriteriaTest.java', 'org/jlinalg/sequence/BismarkCytosinesTest.java']) }\n}\ntasks.withType(JavaCompile).configureEach { options.release=17; options.encoding='UTF-8'; options.compilerArgs+=['-Xlint:all','-Werror'] }\ntest { useJUnitPlatform(); maxParallelForks=1 }\n",
@@ -253,11 +268,6 @@
       "next_action": "Preserve original archive/code and banner discrepancy; exact paper patch remains unresolved. Do not patch the banner or claim the archive establishes a paper-exact0.20 patch."
     },
     {
-      "code": "MAVEN_RATE_LIMIT",
-      "message": "All five original jobs passed; Linux Java compilation stopped before tests because Maven Central returned HTTP429.",
-      "next_action": "Use the CI-only documented Google mirror of Maven Central with unchanged versions and reuse only the successful source run with identical original producer blobs; no source analyses need repeating."
-    },
-    {
       "code": "RELEASE_SPECIFIC_REFERENCE_BOUNDARY",
       "message": "The original0.20 tags reject the final reference position in genome-wide reports even when a final G has a complete three-mer.0.16.2 retains that G.",
       "next_action": "Use schema2 with exact bismark_release_tag per pair. Retain and warn covered final-base calls as unassessed, while rejecting every other missing eligible position or arbitrary prefix."
@@ -278,7 +288,7 @@
   "environment_update": "ENVIRONMENT-UPDATE.json",
   "upstream_qualification_workflow": {
     "path": ".github/workflows/bismark-validation.yml",
-    "status": "ALL_ORIGINAL_JOBS_PASS_LINUX_JAVA_BUILD_STOPPED_AT_MAVEN429",
+    "status": "LINUX_ORIGINAL_NATIVE_AND_PACKAGED_CONTROLS_PASS_FINAL_COMPATIBILITY_FOLLOWUP_PENDING",
     "original_profiles": 5,
     "whole_public_controls_per_profile": 3,
     "native_integration_test": "org.jlinalg.cli.BismarkOriginalControlsTest",
@@ -296,13 +306,17 @@
     "latest_run_head": "0acd6b71b7767f9d4bda478d9aa54ebd52cc78f8",
     "latest_original_analyses_started": true,
     "reuse_original_run_supported": true,
-    "unchanged_original_producer_blobs_required_for_reuse": true
+    "unchanged_original_producer_blobs_required_for_reuse": true,
+    "native_run_id": 46368796806,
+    "native_run_url": "https://github.com/robbyjo/OmicsMatic/actions/runs/46368796806",
+    "native_run_head": "c44980f23dd3e8b6a720b889aa96276ba88940d0"
   },
   "resolved_setup_findings": [
     "Genuine SAMtools1.9 source compiled unmodified and passed exact named-version/load probes in all five original jobs.",
     "Explicit permitted development package installation supplied missing bzip2 headers without disabling compression.",
     "Complete original TBB2020.3 private library path allowed both original Bowtie2.3.0 profiles to execute.",
-    "Original Strelka SAMtools1.6 metadata remains accurately labeled; it was not relabeled or used as1.9."
+    "Original Strelka SAMtools1.6 metadata remains accurately labeled; it was not relabeled or used as1.9.",
+    "CI-only official MavenCentral mirror completed the full Linux build; original source jobs were reused only after exact source-blob equality checks."
   ],
   "native_reference_fix": {
     "description": "Streaming native exact-byte FASTA indexing accepts original trailing blank separators without modifying reference bytes; complete original lambda fixture/index retained for regression.",
@@ -311,7 +325,8 @@
     "reference_bases": 48502,
     "reference_file_bytes": 49270,
     "reference_sha256": "0a04f81952deb68c204e8ae67e0573cb97d348f18ab1b527630d57c294028cf5",
-    "test_coverage": "Complete original fixture plus LF/CRLF, separators, empty/compressed/duplicate/invalid line cases and existing native HTS CLI checks."
+    "test_coverage": "Complete original fixture plus LF/CRLF, separators, empty/compressed/duplicate/invalid line cases and existing native HTS CLI checks.",
+    "compatibility": "Preserve previous successful literal single-line EOF width and literal sequence-byte indexing while rejecting sequence resumption after internal blank/short rows; original lambda and exact SAMtools index remain unchanged."
   },
   "staged_tested_source_identities": {
     "src/main/java/org/jlinalg/sequence/SomaticPaperCriteria.java": {
@@ -347,13 +362,13 @@
       "sha256": "78745276b2baaed2de76547283cbcea1f0ac78f41379fa65e6a79719870a394c"
     },
     "src/main/java/org/jlinalg/sequence/FastaIndexes.java": {
-      "bytes": 6674,
-      "sha256": "e7a84ca1392cb28de8f222be2756d421a881a14e584c43e92cab1a17ebebf23b"
+      "bytes": 7027,
+      "sha256": "9430d1dbe4c5751f39f7913c863fa0fdc7de53f6ba9278e0caeaa875a3b8be76"
     },
     "src/test/java/org/jlinalg/sequence/FastaIndexesTest.java": {
-      "bytes": 3749,
-      "sha256": "c42c8685ac9cdcbabd47d5990b003d485aa26e678c81a328da25c61c03bf5f87"
+      "bytes": 4330,
+      "sha256": "196263b5d036a05b8784f26a9b69e5d951bf863a7f159b5c8de5bcc2b19d725e"
     }
   },
-  "source_identity_note": "validation.sources records exact local tested bytes; staged identities record Git-normalized source bytes. Only CRLF/LF differs. Whole original reference fixture bytes are explicitly unnormalized by local .gitattributes."
+  "source_identity_note": "Local exact tested compiler-input hashes are distinct from Git-normalized source hashes; only newline normalization differs."
 }
