@@ -23,6 +23,7 @@ jobs:
         run: >-
           bash gradlew -I tools/literature/bismark-central.init.gradle
           test --tests org.jlinalg.cli.GlimpseAuxiliaryTest
+          --tests org.jlinalg.cli.GlimpseOutputTest
           --tests org.jlinalg.cli.GlimpseToolsCliTest --tests org.jlinalg.cli.GlimpseCommandsTest
           --tests org.jlinalg.cli.GlimpseVariantsTest --tests org.jlinalg.cli.GlimpsePosteriorsTest
           --tests org.jlinalg.cli.GlimpseCsiTest --tests org.jlinalg.cli.GlimpseRequestTest
