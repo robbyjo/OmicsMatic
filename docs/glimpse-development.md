@@ -7,13 +7,34 @@ The complete imputation adapter
 and its scientific output comparisons are still being developed. Setup or help
 commands do not qualify imputation, an author recipe or a complete paper.
 
-All 22 focused native tests passed on Windows and Linux. Fourteen original
+The runtime/chunk component's 22 focused native tests passed on Windows and
+Linux. Fourteen original
 diagnostic commands cover the 12 unmodified executables and two genuine
 zero-exit argument errors. Fourteen negative cases refuse unavailable, corrupt,
 forged, incomplete or subsequently changed runtimes. The native chunk parser
 preserves the original six-column/ eight-column edition distinction and source
-metrics; independent comparison with actual original chunk outputs is pending.
+metrics. Whole original chr22 tutorial runs have now passed for both editions:
+28 GLIMPSE1 chunks and 16 GLIMPSE2 chunks each report 929,834 reference markers.
 The initial failed control attempt and its corrections remain recorded.
+
+The new typed cohort request and native BCF/CSI association components bring
+the focused Windows suite to 43 passing tests. The CSI auditor independently
+checks complete raw record bytes, genomic spans, query bins, linear offsets,
+metadata counts and EOF. It passed all records in the original GLIMPSE1 ligated
+and sampled outputs (929,834 each) and GLIMPSE2 ligated output (928,514).
+These new components have not yet been qualified on Linux or wired into a
+public imputation command. Their [component status](literature/glimpse-runtime-validation/REQUEST-CSI-COMPONENT-STATUS.json)
+records the source identities and the scope of validation.
+
+Both [whole original baseline jobs](https://github.com/robbyjo/OmicsMatic/actions/runs/46496083105)
+completed successfully. GLIMPSE2's logs explicitly report skipping monomorphic
+reference sites with its default setting. GLIMPSE1's original `sample --solve`
+output contains phased GT alone: it removes GP, DS and HS. The preceding
+ligated output retains those fields but has unphased GT. An adapter must expose
+these distinctions and establish the required phased-GT/posterior association
+before claiming the P078 ancIBD input role. Neither run reproduces an author
+recipe or establishes biological accuracy; GLIMPSE remains pending with zero
+new catalog or paper-review credit.
 
 The [source audit](literature/glimpse-source-audit/SOURCE-REVIEW.json) replays all
 250 frozen primary XMLs. Three paper-tool uses span nine named paragraphs and

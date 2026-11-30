@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "status": "WINDOWS_REQUEST_AND_CSI_COMPONENTS_PASS_ADAPTER_UNFINISHED",
+  "checked_at_utc": "2026-11-30T20:26:47.030104+00:00",
+  "parent_commit": "29ffbd06e66a8ba6013faa7f7633caeaeb6c0e80",
+  "sources": {
+    "src/main/java/org/jlinalg/cli/GlimpseRequest.java": {
+      "bytes": 18257,
+      "sha256": "8b5524be1c48b853fa808b77e51b2aace2801ccfecb1256faf33dbb50e1b8c68"
+    },
+    "src/main/java/org/jlinalg/cli/GlimpseCsi.java": {
+      "bytes": 14399,
+      "sha256": "3bc3c50c5dfe39236a213f49648d75732b86173a53ff58eaf0249800a6365771"
+    },
+    "src/test/java/org/jlinalg/cli/GlimpseRequestTest.java": {
+      "bytes": 11553,
+      "sha256": "f4e8df6a9ff269edb53a679d9982b221ec2af156375d90303521741b5b82af70"
+    },
+    "src/test/java/org/jlinalg/cli/GlimpseCsiTest.java": {
+      "bytes": 9102,
+      "sha256": "ff2d2d3341d71e23aef626ef07d7d7b81b4ed1215c76e36f66577a6cd005a40c"
+    },
+    "tools/literature/glimpse/GlimpseCsiProbe.java": {
+      "bytes": 1964,
+      "sha256": "db5bc7810284579e602abd510552b5a1cb1f7ec13877143175eae819a461f293"
+    }
+  },
+  "windows_tests": [
+    {
+      "name": "org.jlinalg.cli.GlimpseChunksTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.jlinalg.cli.GlimpseCsiTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.jlinalg.cli.GlimpseRequestTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.jlinalg.cli.GlimpseRuntimeTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.jlinalg.cli.WhatsHapDispatchTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "validation_recheck": "Gradle test and executableJar succeeded; all seven tasks were up-to-date for the unchanged source snapshot. Existing complete XML reports verified: 43 tests, zero failures/errors/skips.",
+  "current_windows_packaged_jar": {
+    "bytes": 238323883,
+    "sha256": "bf57877713ce9423d12a96e2896680b6f78256b05b2c21e6bbccc557b0e0767a"
+  },
+  "new_components_linux_qualified": false,
+  "public_imputation_command_available": false,
+  "original_baseline_run": {
+    "url": "https://github.com/robbyjo/OmicsMatic/actions/runs/46496083105",
+    "head_sha": "2b3a385db7f56061fb3773d3b9987bd2dc920ba0",
+    "conclusion": "success",
+    "editions": [
+      {
+        "edition": "1.1.1",
+        "source_commit": "c27e90d0f8df6b64c0ecf26af13ad6f112c94a9a",
+        "reference_samples": 3199,
+        "reference_variants": 929834,
+        "complete_chunks": 28,
+        "actual_native_jar": {
+          "bytes": 238283477,
+          "sha256": "b6343ded60744a90d11bc27076bb1fa0ecbe17aef5bd8fe2a34ed3f601eaf4d7"
+        },
+        "final_BCF": {
+          "biological_accuracy_proven": false,
+          "catalog_credit": 0,
+          "complete_FORMAT_wire_sha256": {
+            "GT": "e39217181f7cd0adc6d490c3528e68611efb78fcacc259675712a023ebb98f53"
+          },
+          "file": {
+            "bytes": 8517329,
+            "sha256": "6c576423e5f733e8cd636071e92f8518849c8cdde9e53f8343f09392e2f14bde"
+          },
+          "first_locus": "chr22:10519276",
+          "genotype_cells": 929834,
+          "last_locus": "chr22:50807843",
+          "missing_GT_cells": 0,
+          "nonfinite_nonmissing_float_values_retained": 0,
+          "observed_GT_cells": 929834,
+          "omicsmatic_imputation_adapter_qualified": false,
+          "ordered_complete_record_wire_sha256": "6cf6666ffa294ec7ec2df0a67309d88154cbe309cf1e882d64b278e3e4d77281",
+          "ordered_marker_sha256": "b0e1a5eb4e94b7f66afd4a0ffd4a1062f0a52f912fa75fddef9f64a750e8e90f",
+          "phased_GT_cells": 929834,
+          "records": 929834,
+          "samples": [
+            "NA12878"
+          ],
+          "status": "READ_COMPLETE_ORIGINAL_BCF_DIAGNOSTIC_ONLY"
+        },
+        "reference_preparation": "Exact source tutorial norm -m -any, biallelic SNP restriction and NA12878/NA12891/NA12892 exclusion; all retained reference samples/variants used",
+        "extra_read_or_genomic_subsets": false,
+        "author_recipe_reproduced": false,
+        "omicsmatic_imputation_adapter_qualified": false
+      },
+      {
+        "edition": "2.0.1",
+        "source_commit": "88915f7fdc38ee841a97b1a957f0becf120cc1b4",
+        "reference_samples": 3199,
+        "reference_variants": 929834,
+        "complete_chunks": 16,
+        "actual_native_jar": {
+          "bytes": 238283477,
+          "sha256": "b6343ded60744a90d11bc27076bb1fa0ecbe17aef5bd8fe2a34ed3f601eaf4d7"
+        },
+        "final_BCF": {
+          "biological_accuracy_proven": false,
+          "catalog_credit": 0,
+          "complete_FORMAT_wire_sha256": {
+            "DS": "8d3f7dc0d525de510330e5f735a7ba260162bf676e47b22ac5125a5ae48a9248",
+            "GP": "01c35f577d4b27caa4feb2707e50f56954e0cc8808ecfb68a9667e8d8a3986b9",
+            "GT": "9b02f5e61cfa553b8a73838e3853c11a7a71978fb0639c9a6a9956acbe8c8473"
+          },
+          "file": {
+            "bytes": 10286033,
+            "sha256": "da0710f5408bff3b64c123f874ed9efdb5c65004f9be4b0540a040a1dca01b91"
+          },
+          "first_locus": "chr22:10519276",
+          "genotype_cells": 928514,
+          "last_locus": "chr22:50807843",
+          "missing_GT_cells": 0,
+          "nonfinite_nonmissing_float_values_retained": 0,
+          "observed_GT_cells": 928514,
+          "omicsmatic_imputation_adapter_qualified": false,
+          "ordered_complete_record_wire_sha256": "8e08234d239a9e1bcbf75f051f336a21852ab460af77e1d02734b1ce12eb3b86",
+          "ordered_marker_sha256": "167f89b58e3f633733fbeb1e7480ea8881a96429b94b8191728080f10e9b07f3",
+          "phased_GT_cells": 928514,
+          "records": 928514,
+          "samples": [
+            "NA12878"
+          ],
+          "status": "READ_COMPLETE_ORIGINAL_BCF_DIAGNOSTIC_ONLY"
+        },
+        "reference_preparation": "Exact source tutorial norm -m -any, biallelic SNP restriction and NA12878/NA12891/NA12892 exclusion; all retained reference samples/variants used",
+        "extra_read_or_genomic_subsets": false,
+        "author_recipe_reproduced": false,
+        "omicsmatic_imputation_adapter_qualified": false
+      }
+    ]
+  },
+  "windows_complete_original_csi_checks": [
+    {
+      "edition": "1.1.1",
+      "stage": "ligated",
+      "bcf_sha256": "df4f923a93e816a04dddc60109e5a88dd0b62a3c2d3da95e5e3d936a80fcf008",
+      "bins": 2280,
+      "catalog_credit": 0,
+      "chunks": 2281,
+      "csi_sha256": "296b26206243561f0b83f28b47789607a6f6e8b33a1b7f4f23bda006a8c49396",
+      "imputation_adapter_qualified": false,
+      "records": 929834,
+      "references": 1,
+      "status": "PASS_COMPLETE_ORIGINAL_BCF_CSI_ASSOCIATION"
+    },
+    {
+      "edition": "1.1.1",
+      "stage": "sampled",
+      "bcf_sha256": "6c576423e5f733e8cd636071e92f8518849c8cdde9e53f8343f09392e2f14bde",
+      "bins": 2280,
+      "catalog_credit": 0,
+      "chunks": 2281,
+      "csi_sha256": "cc43955933fc1e13468b84fe1637d4ee1245c27fe31c9ca59c396a98148f437f",
+      "imputation_adapter_qualified": false,
+      "records": 929834,
+      "references": 1,
+      "status": "PASS_COMPLETE_ORIGINAL_BCF_CSI_ASSOCIATION"
+    },
+    {
+      "edition": "2.0.1",
+      "stage": "ligated",
+      "bcf_sha256": "da0710f5408bff3b64c123f874ed9efdb5c65004f9be4b0540a040a1dca01b91",
+      "bins": 2280,
+      "catalog_credit": 0,
+      "chunks": 2281,
+      "csi_sha256": "43d36e449924c5361842f6f61067a74e187fc1fbb0cae30e86535b86651526b5",
+      "imputation_adapter_qualified": false,
+      "records": 928514,
+      "references": 1,
+      "status": "PASS_COMPLETE_ORIGINAL_BCF_CSI_ASSOCIATION"
+    }
+  ],
+  "warnings_and_required_actions": [
+    "GLIMPSE2 default split-reference behavior skips monomorphic reference sites; 929834 reference sites yield 928514 final records. Propagate and report the explicit upstream keep-monomorphic choice; independently reconcile site selection in the future adapter.",
+    "GLIMPSE1 sample --solve removes GP, DS and HS and supplies phased GT only. The preceding ligated output retains these fields but has unphased GT. Establish the source-supported association before claiming the P078 ancIBD input role.",
+    "Do not use these package-private components as a completed scientific workflow. Finish whole-cohort input preflight, execution, output admission and original-tool comparisons before catalog admission.",
+    "Keep local WSL disabled; qualify new components and the developing adapter on an authorized Linux host."
+  ],
+  "imputation_adapter_qualified": false,
+  "author_recipe_reproduced": false,
+  "biological_accuracy_proven": false,
+  "new_catalog_credit": 0,
+  "new_review_credit": 0,
+  "whole_goal_complete": false
+}
