@@ -22,9 +22,10 @@ the focused Windows suite to 43 passing tests. The CSI auditor independently
 checks complete raw record bytes, genomic spans, query bins, linear offsets,
 metadata counts and EOF. It passed all records in the original GLIMPSE1 ligated
 and sampled outputs (929,834 each) and GLIMPSE2 ligated output (928,514).
-These new components have not yet been qualified on Linux or wired into a
-public imputation command. Their [component status](literature/glimpse-runtime-validation/REQUEST-CSI-COMPONENT-STATUS.json)
-records the source identities and the scope of validation.
+These request and CSI components also passed Linux validation in the subsequent
+55-test suite. They are not yet wired into a public imputation command. Their
+earlier [component status](literature/glimpse-runtime-validation/REQUEST-CSI-COMPONENT-STATUS.json)
+records the preceding 43-test Windows snapshot without changing its identities.
 
 Both [whole original baseline jobs](https://github.com/robbyjo/OmicsMatic/actions/runs/46496083105)
 completed successfully. GLIMPSE2's logs explicitly report skipping monomorphic
@@ -38,7 +39,7 @@ new catalog or paper-review credit.
 
 A native paired GT/GP association component now preserves all 929,834 solved
 genotypes and original probability payloads in the complete GLIMPSE1 baseline.
-The focused Windows suite passes 55 tests. This component copies the supplied
+The focused Windows and Linux suites each pass 55 tests. This component copies the supplied
 target GT; it does not phase or estimate probabilities. It preserves the
 upstream legacy `GP Number=3` declaration, Float32 bits, missing values and
 vector ends. It writes a complete CSI index from the finalized BCF bytes and
@@ -47,8 +48,22 @@ record populations, corrupted indexes or capacity failures admit no completed
 prefix. Its [development status](literature/glimpse-runtime-validation/POSTERIOR-COMPONENT-DEVELOPMENT.json)
 identifies the read-only author recipe and records the initial failures and
 corrections. Independent Linux comparison with original `bcftools annotate`
-and HTSlib overlap queries is pending. The whole imputation adapter remains
-unfinished.
+passed for every record and every INFO/FORMAT payload bit. Original HTSlib
+queries through the native index recovered all 929,834 SNPs in two disjoint
+interval sets. Independent long-span interior queries and empty-contig queries
+also passed. The [qualification](literature/glimpse-runtime-validation/POSTERIOR-COMPONENT-QUALIFICATION.json)
+records the actual producing JAR and the exact source snapshot. The first
+Linux controller assumed a contig length absent from the original header;
+the correction preserves that header and tests the complete supported BCF
+coordinate domain. Its failed attempt remains recorded separately.
+
+The remaining imputation workflow must capture and preflight the complete
+declared reference and target cohorts, maps, alignments, FASTA and indexes;
+execute the selected original chunk/split/phase/ligate/solve stages with explicit
+edition-specific settings; and reconcile complete output populations and
+source-directed site exclusions. Actual workflow-versus-original comparisons,
+public CLI integration and source-bound catalog admission are still required.
+These component results do not grant GLIMPSE family or paper-review credit.
 
 The [source audit](literature/glimpse-source-audit/SOURCE-REVIEW.json) replays all
 250 frozen primary XMLs. Three paper-tool uses span nine named paragraphs and

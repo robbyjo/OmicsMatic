@@ -1,0 +1,495 @@
+{
+  "schema_version": 1,
+  "status": "PASS_NATIVE_GLIMPSE_PAIRED_POSTERIOR_AND_CSI_COMPONENT_ONLY",
+  "qualified_at_utc": "2026-11-30T21:06:20.196504+00:00",
+  "source_commit": "8a78d316b2d74a42a4b95f70322309db56336271",
+  "run_url": "https://github.com/robbyjo/OmicsMatic/actions/runs/46511667025",
+  "actual_producing_jar": {
+    "bytes": 238352521,
+    "sha256": "f74e52940e9564a60b07a7448908f34f766ec865db18f423cb02faa3cc7f0b19"
+  },
+  "artifacts": [
+    {
+      "id": 15423328038,
+      "name": "glimpse-posterior-tests-46511667025",
+      "archive": {
+        "bytes": 7300,
+        "sha256": "86a533845579df7cd7b11c55647169955a68212a3db88da6fe0bac3e8325c668"
+      }
+    },
+    {
+      "id": 15423003202,
+      "name": "glimpse-posterior-comparison-46511667025",
+      "archive": {
+        "bytes": 26624,
+        "sha256": "d6f516200e1bbd14f209c38a68a503a24e96ac2f357edf6dddbcb7ae63a4a485"
+      }
+    },
+    {
+      "id": 15421534677,
+      "name": "glimpse-posterior-jar-46511667025",
+      "archive": {
+        "bytes": 233624894,
+        "sha256": "1885043ae9c3c2433c7a7ba7aa604fdd60f2f437e260e066a8635b14e9739007"
+      }
+    }
+  ],
+  "sources": {
+    "src/main/java/org/jlinalg/cli/GlimpseBcfStream.java": {
+      "bytes": 4948,
+      "sha256": "a094ca2aee930e1706f915493e88a20f040be01491059f05e4b9298ee8542d47"
+    },
+    "src/main/java/org/jlinalg/cli/GlimpseBcfWire.java": {
+      "bytes": 2957,
+      "sha256": "c1467e3f6d620f5a7b409d0268f0747abfbd7878d3d517585e52dab1aa7042f5"
+    },
+    "src/main/java/org/jlinalg/cli/GlimpseCsiWriter.java": {
+      "bytes": 6773,
+      "sha256": "987f74e973023eb6e784cd70ded6afb8117850385f8512cfda6c17096b43e2a6"
+    },
+    "src/main/java/org/jlinalg/cli/GlimpsePosteriors.java": {
+      "bytes": 12033,
+      "sha256": "3ec94dceeb89988829dda5751383bfdd4d9f08214aec4e9f035087f10deff416"
+    },
+    "src/test/java/org/jlinalg/cli/GlimpsePosteriorsTest.java": {
+      "bytes": 12187,
+      "sha256": "d327f1c329018378e7dca1f549b2cb662941472ed2fcfaf9be51af43cfd402d1"
+    },
+    "tools/literature/glimpse/GlimpsePosteriorsProbe.java": {
+      "bytes": 7470,
+      "sha256": "fd94837032a98b77527b834288cea0f376167289375b7b331fbc74905a7598a3"
+    },
+    "tools/literature/glimpse_posterior_controls.py": {
+      "bytes": 10965,
+      "sha256": "dc00d7aee02dcf88aa4824f1eadd2ada1ee73ab84513fc44712fb3524eb86678"
+    },
+    ".github/workflows/glimpse-posterior-validation.yml": {
+      "bytes": 4437,
+      "sha256": "83836db17f736b7d1d09379d571b63c15d6debec672cdf2390ace15616091217"
+    },
+    "src/main/java/org/jlinalg/cli/GlimpseRequest.java": {
+      "bytes": 18257,
+      "sha256": "8b5524be1c48b853fa808b77e51b2aace2801ccfecb1256faf33dbb50e1b8c68"
+    },
+    "src/main/java/org/jlinalg/cli/GlimpseCsi.java": {
+      "bytes": 14399,
+      "sha256": "3bc3c50c5dfe39236a213f49648d75732b86173a53ff58eaf0249800a6365771"
+    },
+    "src/main/java/org/jlinalg/cli/ShapeitBcf.java": {
+      "bytes": 38193,
+      "sha256": "a0342bd626521360d77afe260d562adbdc56765b1451339a0e8128de94d5c67a"
+    },
+    "tools/literature/glimpse/GlimpseCsiProbe.java": {
+      "bytes": 1964,
+      "sha256": "db5bc7810284579e602abd510552b5a1cb1f7ec13877143175eae819a461f293"
+    },
+    "tools/literature/glimpse/GlimpseBcfProbe.java": {
+      "bytes": 5220,
+      "sha256": "030321f80823bd92cfd65b9c5cf2c79d00445a92d38919a6b726dc4162bffaf7"
+    }
+  },
+  "windows_tests": {
+    "tests": 55,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "linux_tests": [
+    {
+      "name": "org.jlinalg.cli.GlimpseChunksTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.jlinalg.cli.GlimpsePosteriorsTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.jlinalg.cli.GlimpseCsiTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.jlinalg.cli.GlimpseRequestTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.jlinalg.cli.GlimpseRuntimeTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "org.jlinalg.cli.WhatsHapDispatchTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "original_baseline_run": 46496083105,
+  "original_bcftools_version": "bcftools 1.13\nUsing htslib 1.13+ds\nCopyright (C) 2021 Genome Research Ltd.\nLicense Expat: The MIT/Expat license\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n",
+  "original_input_identities": {
+    "/home/runner/work/_temp/original-1.1.1/original-results/original-ligated.bcf": {
+      "bytes": 9557014,
+      "sha256": "df4f923a93e816a04dddc60109e5a88dd0b62a3c2d3da95e5e3d936a80fcf008"
+    },
+    "/home/runner/work/_temp/original-1.1.1/original-results/original-ligated.bcf.csi": {
+      "bytes": 20895,
+      "sha256": "296b26206243561f0b83f28b47789607a6f6e8b33a1b7f4f23bda006a8c49396"
+    },
+    "/home/runner/work/_temp/original-1.1.1/original-results/original-sampled.bcf": {
+      "bytes": 8517329,
+      "sha256": "6c576423e5f733e8cd636071e92f8518849c8cdde9e53f8343f09392e2f14bde"
+    },
+    "/home/runner/work/_temp/original-1.1.1/original-results/original-sampled.bcf.csi": {
+      "bytes": 20146,
+      "sha256": "cc43955933fc1e13468b84fe1637d4ee1245c27fe31c9ca59c396a98148f437f"
+    },
+    "/home/runner/work/_temp/original-2.0.1/original-results/original-ligated.bcf": {
+      "bytes": 10286033,
+      "sha256": "da0710f5408bff3b64c123f874ed9efdb5c65004f9be4b0540a040a1dca01b91"
+    },
+    "/home/runner/work/_temp/original-2.0.1/original-results/original-ligated.bcf.csi": {
+      "bytes": 20810,
+      "sha256": "43d36e449924c5361842f6f61067a74e187fc1fbb0cae30e86535b86651526b5"
+    }
+  },
+  "association": {
+    "catalog_credit": 0,
+    "complete": true,
+    "imputation_adapter_qualified": false,
+    "ligated": {
+      "bytes": 9557014,
+      "sha256": "df4f923a93e816a04dddc60109e5a88dd0b62a3c2d3da95e5e3d936a80fcf008"
+    },
+    "ligated_csi": {
+      "bytes": 20895,
+      "sha256": "296b26206243561f0b83f28b47789607a6f6e8b33a1b7f4f23bda006a8c49396"
+    },
+    "missing_GP_cells": 0,
+    "nonfinite_nonmissing_GP_values_retained": 0,
+    "output": {
+      "bytes": 9199912,
+      "sha256": "acd5a18cde3b3ccf7e06cdd39bacd908f0608c81adabba9ec8ee9c84b3a5cc97"
+    },
+    "output_csi": {
+      "bytes": 20717,
+      "sha256": "efcb5b294b4670f8be92be4f0cbaaafec16e35433e40805b1e3d5fad4961f207"
+    },
+    "outside_unit_GP_values_retained": 0,
+    "phased": {
+      "bytes": 8517329,
+      "sha256": "6c576423e5f733e8cd636071e92f8518849c8cdde9e53f8343f09392e2f14bde"
+    },
+    "phased_csi": {
+      "bytes": 20146,
+      "sha256": "cc43955933fc1e13468b84fe1637d4ee1245c27fe31c9ca59c396a98148f437f"
+    },
+    "records": 929834,
+    "samples": 1,
+    "status": "PASS_COMPLETE_GLIMPSE1_GT_GP_ASSOCIATION_COMPONENT",
+    "warnings": [
+      "Original GT and GP payload bits are retained without normalization or repair. Missing/nonfinite/out-of-domain probabilities require review before downstream scientific use.",
+      "This component does not qualify a complete imputation adapter, reproduce author data or establish biological accuracy."
+    ]
+  },
+  "original_annotate_comparison": {
+    "all_INFO_and_FORMAT_payload_bits_compared": true,
+    "all_declared_contigs_compared": true,
+    "catalog_credit": 0,
+    "imputation_adapter_qualified": false,
+    "records": 929834,
+    "samples": 1,
+    "status": "PASS_WHOLE_ORDERED_BCF_TYPED_PAYLOAD_COMPARISON"
+  },
+  "whole_original_bcf_witness": {
+    "biological_accuracy_proven": false,
+    "catalog_credit": 0,
+    "complete_FORMAT_wire_sha256": {
+      "GP": "30ac2ad6a23593ce2c1ef6722a49410f20dc91556211a5a4a5f003559e82f84c",
+      "GT": "e39217181f7cd0adc6d490c3528e68611efb78fcacc259675712a023ebb98f53"
+    },
+    "file": {
+      "bytes": 9199912,
+      "sha256": "acd5a18cde3b3ccf7e06cdd39bacd908f0608c81adabba9ec8ee9c84b3a5cc97"
+    },
+    "first_locus": "chr22:10519276",
+    "genotype_cells": 929834,
+    "last_locus": "chr22:50807843",
+    "missing_GT_cells": 0,
+    "nonfinite_nonmissing_float_values_retained": 0,
+    "observed_GT_cells": 929834,
+    "omicsmatic_imputation_adapter_qualified": false,
+    "ordered_complete_record_wire_sha256": "d5db602050fbfa412fc980dd5696974fc1ea958e81fe19971eaa3dfc030f6e8c",
+    "ordered_marker_sha256": "b0e1a5eb4e94b7f66afd4a0ffd4a1062f0a52f912fa75fddef9f64a750e8e90f",
+    "phased_GT_cells": 929834,
+    "records": 929834,
+    "samples": [
+      "NA12878"
+    ],
+    "status": "READ_COMPLETE_ORIGINAL_BCF_DIAGNOSTIC_ONLY"
+  },
+  "complete_native_index_partition": {
+    "all_INFO_and_FORMAT_payload_bits_compared": true,
+    "catalog_credit": 0,
+    "even_records": 458623,
+    "no_original_variant_subset": true,
+    "odd_records": 471211,
+    "records": 929834,
+    "status": "PASS_COMPLETE_ORIGINAL_SNP_INDEX_PARTITION",
+    "window_bp": 100000
+  },
+  "index_partition_coordinate_domain": "complete supported positive BCF Int32 coordinate domain; original length undeclared",
+  "index_partition_coordinate_end": 2147483647,
+  "original_long_span_overlap_queries": [
+    [
+      "chr1:30000-30000",
+      [
+        "SPAN"
+      ]
+    ],
+    [
+      "chr1:20001-20001",
+      [
+        "SPAN",
+        "INNER"
+      ]
+    ],
+    [
+      "chr1:70000-70000",
+      []
+    ],
+    [
+      "chr1:80000-80000",
+      [
+        "AFTER"
+      ]
+    ],
+    [
+      "empty:1-100",
+      []
+    ]
+  ],
+  "whole_original_csi_checks": {
+    "CSI-1.1.1-ligated.json": {
+      "bcf_sha256": "df4f923a93e816a04dddc60109e5a88dd0b62a3c2d3da95e5e3d936a80fcf008",
+      "bins": 2280,
+      "catalog_credit": 0,
+      "chunks": 2281,
+      "csi_sha256": "296b26206243561f0b83f28b47789607a6f6e8b33a1b7f4f23bda006a8c49396",
+      "imputation_adapter_qualified": false,
+      "records": 929834,
+      "references": 1,
+      "status": "PASS_COMPLETE_ORIGINAL_BCF_CSI_ASSOCIATION"
+    },
+    "CSI-1.1.1-sampled.json": {
+      "bcf_sha256": "6c576423e5f733e8cd636071e92f8518849c8cdde9e53f8343f09392e2f14bde",
+      "bins": 2280,
+      "catalog_credit": 0,
+      "chunks": 2281,
+      "csi_sha256": "cc43955933fc1e13468b84fe1637d4ee1245c27fe31c9ca59c396a98148f437f",
+      "imputation_adapter_qualified": false,
+      "records": 929834,
+      "references": 1,
+      "status": "PASS_COMPLETE_ORIGINAL_BCF_CSI_ASSOCIATION"
+    },
+    "CSI-2.0.1-ligated.json": {
+      "bcf_sha256": "da0710f5408bff3b64c123f874ed9efdb5c65004f9be4b0540a040a1dca01b91",
+      "bins": 2280,
+      "catalog_credit": 0,
+      "chunks": 2281,
+      "csi_sha256": "43d36e449924c5361842f6f61067a74e187fc1fbb0cae30e86535b86651526b5",
+      "imputation_adapter_qualified": false,
+      "records": 928514,
+      "references": 1,
+      "status": "PASS_COMPLETE_ORIGINAL_BCF_CSI_ASSOCIATION"
+    },
+    "LONG-SPAN-INDEX.json": {
+      "bcf": {
+        "bytes": 323,
+        "sha256": "23410ffa37f81d1a16af228a12c41d3d6447fe7b9849bd1017a34f5d0e87dd4c"
+      },
+      "catalog_credit": 0,
+      "csi": {
+        "bytes": 121,
+        "sha256": "0f686c77182574625ea69b6b5a5a25337c15b51a32abfc410652f4defcce6282"
+      },
+      "records": 3,
+      "status": "PASS_COMPLETE_NATIVE_BCF_CSI_BUILD"
+    }
+  },
+  "command_outcomes": [
+    {
+      "label": "whole-original-1.1.1-ligated",
+      "exit_code": 0
+    },
+    {
+      "label": "whole-original-1.1.1-sampled",
+      "exit_code": 0
+    },
+    {
+      "label": "whole-original-2.0.1-ligated",
+      "exit_code": 0
+    },
+    {
+      "label": "original-bcftools-version",
+      "exit_code": 0
+    },
+    {
+      "label": "native-complete-association",
+      "exit_code": 0
+    },
+    {
+      "label": "original-bcftools-annotate",
+      "exit_code": 0
+    },
+    {
+      "label": "original-index-associated",
+      "exit_code": 0
+    },
+    {
+      "label": "whole-original-annotate-comparison",
+      "exit_code": 0
+    },
+    {
+      "label": "whole-native-associated-witness",
+      "exit_code": 0
+    },
+    {
+      "label": "read-complete-native-header",
+      "exit_code": 0
+    },
+    {
+      "label": "original-query-partition-0",
+      "exit_code": 0
+    },
+    {
+      "label": "original-index-partition-0",
+      "exit_code": 0
+    },
+    {
+      "label": "original-query-partition-1",
+      "exit_code": 0
+    },
+    {
+      "label": "original-index-partition-1",
+      "exit_code": 0
+    },
+    {
+      "label": "every-original-record-through-native-index",
+      "exit_code": 0
+    },
+    {
+      "label": "original-build-long-span-bcf",
+      "exit_code": 0
+    },
+    {
+      "label": "native-index-long-span",
+      "exit_code": 0
+    },
+    {
+      "label": "original-overlap-query-0",
+      "exit_code": 0
+    },
+    {
+      "label": "original-overlap-query-1",
+      "exit_code": 0
+    },
+    {
+      "label": "original-overlap-query-2",
+      "exit_code": 0
+    },
+    {
+      "label": "original-overlap-query-3",
+      "exit_code": 0
+    },
+    {
+      "label": "original-overlap-query-4",
+      "exit_code": 0
+    }
+  ],
+  "runner_software_output_cleanup": [
+    {
+      "bytes": 4621147,
+      "name": "partition-1.bcf"
+    },
+    {
+      "bytes": 9199912,
+      "name": "native-associated.bcf"
+    },
+    {
+      "bytes": 323,
+      "name": "long-span.bcf"
+    },
+    {
+      "bytes": 8984002,
+      "name": "original-bcftools-associated.bcf"
+    },
+    {
+      "bytes": 4494649,
+      "name": "partition-0.bcf"
+    },
+    {
+      "bytes": 12171,
+      "name": "partition-0.bcf.csi"
+    },
+    {
+      "bytes": 20044,
+      "name": "original-bcftools-associated.bcf.csi"
+    },
+    {
+      "bytes": 121,
+      "name": "long-span.bcf.csi"
+    },
+    {
+      "bytes": 12427,
+      "name": "partition-1.bcf.csi"
+    },
+    {
+      "bytes": 20717,
+      "name": "native-associated.bcf.csi"
+    },
+    {
+      "bytes": 289549,
+      "name": "even.tsv"
+    },
+    {
+      "bytes": 289530,
+      "name": "odd.tsv"
+    },
+    {
+      "bytes": 278,
+      "name": "long-span.vcf"
+    }
+  ],
+  "previous_attempt": "POSTERIOR-ATTEMPT-46510474520.json",
+  "previous_attempt_correction": "Original GLIMPSE1 contig headers omit length. Preserve the header and use the full supported BCF position domain in index tests. Java sources and original data were unchanged.",
+  "scope": "Native association copies target GT and original GP bit payloads in an exact complete paired cohort; writes and independently audits CSI from finalized BCF bytes. It performs no phasing or probability estimation.",
+  "warnings_and_required_actions": [
+    "The complete imputation adapter and public imputation command remain unfinished. Do not treat this component as a completed GLIMPSE deployment or author-data reproduction.",
+    "GP legacy Number=3 is preserved, including source haploid vector-end behavior. Rounded GP values are not renormalized. Inspect missing/nonfinite/out-of-domain counters before downstream scientific use.",
+    "Future workflow execution must capture and preflight whole declared inputs, preserve exact edition settings, reconcile all source site exclusions, and pass genuine workflow-versus-original tests before catalog admission.",
+    "Keep local WSL disabled. Missing/forbidden prerequisites require SKIP3; invalid data/integrity/capacity/process failures require FAIL2 without successful prefixes."
+  ],
+  "native_posterior_association_qualified": true,
+  "native_csi_construction_qualified": true,
+  "imputation_adapter_qualified": false,
+  "public_imputation_command_available": false,
+  "author_recipe_reproduced": false,
+  "biological_accuracy_proven": false,
+  "new_catalog_credit": 0,
+  "new_review_credit": 0,
+  "whole_goal_complete": false
+}
