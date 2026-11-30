@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "status": "NATIVE_CYTOSINE_COMPONENT_TESTED_UPSTREAM_ADAPTER_PENDING",
+  "date": "2026-11-30",
+  "base_commit": "df9af0fe8c4e18a602ff3502c790ead3600b9f91",
+  "research_goal_paused": false,
+  "whole_goal_complete": false,
+  "validation": {
+    "tests": {
+      "tests": 22,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "sources": {
+      "src/main/java/org/jlinalg/sequence/SomaticPaperCriteria.java": {
+        "bytes": 6065,
+        "sha256": "5bc1b82db7b57c6c229a0f3d40159e2fa70c933065e04d7e2a9c41b610fe5a34"
+      },
+      "src/main/java/org/jlinalg/sequence/BismarkPaperCriteria.java": {
+        "bytes": 7748,
+        "sha256": "b646190886f6a820ea7eaf9275f3be6faa7ebba0da18dfa267e452a3cc5d02a6"
+      },
+      "src/main/java/org/jlinalg/sequence/BismarkCytosines.java": {
+        "bytes": 14520,
+        "sha256": "a0feab0a5d1470998d3be1388674891862d71e042bdffede65e20df8c3ffe5a2"
+      },
+      "src/test/java/org/jlinalg/sequence/BismarkPaperCriteriaTest.java": {
+        "bytes": 5613,
+        "sha256": "0d404305576fed5f71c3a8dae73910e01a9ac4248d00c96f37b93efbb08a2d23"
+      },
+      "src/test/java/org/jlinalg/sequence/BismarkCytosinesTest.java": {
+        "bytes": 9166,
+        "sha256": "cc4b9fcaf7a6d20827321980b3f3e077f31d739e5cf27138f5c7ce0ab9a7aa1f"
+      }
+    },
+    "original_archives": {
+      "bismark-0.16.2": {
+        "status": "COMPLETE_ORIGINAL_ARCHIVE_AND_EVERY_PAYLOAD_ENTRY_MATCH",
+        "entries": 23,
+        "symlinks": 0
+      },
+      "bismark-0.20.0": {
+        "status": "COMPLETE_ORIGINAL_ARCHIVE_AND_EVERY_PAYLOAD_ENTRY_MATCH",
+        "entries": 42,
+        "symlinks": 0
+      },
+      "bismark-0.20.1": {
+        "status": "COMPLETE_ORIGINAL_ARCHIVE_AND_EVERY_PAYLOAD_ENTRY_MATCH",
+        "entries": 48,
+        "symlinks": 0
+      },
+      "bowtie2-2.4.1": {
+        "status": "COMPLETE_ORIGINAL_ARCHIVE_AND_EVERY_PAYLOAD_ENTRY_MATCH",
+        "entries": 65,
+        "symlinks": 0
+      },
+      "bowtie2-2.3.0": {
+        "status": "COMPLETE_ORIGINAL_ARCHIVE_AND_EVERY_PAYLOAD_ENTRY_MATCH",
+        "entries": 62,
+        "symlinks": 0
+      },
+      "bowtie-1.3.1": {
+        "status": "COMPLETE_ORIGINAL_ARCHIVE_AND_EVERY_PAYLOAD_ENTRY_MATCH",
+        "entries": 82,
+        "symlinks": 0
+      }
+    },
+    "upstream_runtime_executed": false,
+    "full_project_test_suite_run": false
+  },
+  "validation_scope": "Three related production classes compiled with release 17 and -Xlint:all -Werror; both Bismark component test classes ran under Java 21. This is not a full project build, full test-suite, upstream-runtime or packaged CLI validation.",
+  "test_harness": {
+    "gradle_version": "9.7.1",
+    "build_definition": "plugins { id 'java' }\nrepositories { mavenCentral() }\ndependencies {\n implementation 'com.github.samtools:htsjdk:5.0.0'\n testImplementation platform('org.junit:junit-bom:5.13.4')\n testImplementation 'org.junit.jupiter:junit-jupiter'\n testRuntimeOnly 'org.junit.platform:junit-platform-launcher'\n}\nsourceSets {\n main.java { setSrcDirs(['<checkout>/src/main/java']); setIncludes(['org/jlinalg/sequence/SomaticPaperCriteria.java', 'org/jlinalg/sequence/BismarkPaperCriteria.java', 'org/jlinalg/sequence/BismarkCytosines.java']) }\n test.java { setSrcDirs(['<checkout>/src/test/java']); setIncludes(['org/jlinalg/sequence/BismarkPaperCriteriaTest.java', 'org/jlinalg/sequence/BismarkCytosinesTest.java']) }\n}\ntasks.withType(JavaCompile).configureEach { options.release=17; options.encoding='UTF-8'; options.compilerArgs+=['-Xlint:all','-Werror'] }\ntest { useJUnitPlatform(); maxParallelForks=1 }\n",
+    "task": "test --no-daemon"
+  },
+  "samtools_profile_check": {
+    "status": "MATCHES_COMPLETE_COMMITTED_STRELKA2_PROFILE_METADATA",
+    "archive_downloaded_or_executed_in_this_checkpoint": false
+  },
+  "resources": {
+    "src/main/resources/org/jlinalg/omics/bismark/LICENSE-Bismark.txt": {
+      "bytes": 35148,
+      "sha256": "0ae0485a5bd37a63e63603596417e4eb0e653334fa6c7f932ca3a0e85d4af227"
+    },
+    "src/main/resources/org/jlinalg/omics/bismark/LICENSE-bowtie-1.3.1.txt": {
+      "bytes": 8643,
+      "sha256": "9b640889767f75ab4a140d082eb61bee5c453c70653c9bf5e11a3e7a0ed59cde"
+    },
+    "src/main/resources/org/jlinalg/omics/bismark/LICENSE-bowtie2-2.3.0.txt": {
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    "src/main/resources/org/jlinalg/omics/bismark/LICENSE-bowtie2-2.4.1.txt": {
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    "src/main/resources/org/jlinalg/omics/bismark/PROFILES.json": {
+      "bytes": 104789,
+      "sha256": "ccac6a77677946f68ae40f25cbec7e4d6aa393f26fb395f2da66ef511d058dae"
+    }
+  },
+  "warnings": [
+    {
+      "code": "UPSTREAM_ADAPTER_PENDING",
+      "message": "No Bismark upstream runtime has been executed or qualified by this checkpoint. No new tool-family or paper-use review credit.",
+      "next_action": "Implement and qualify the Linux execution adapter using complete pinned public controls on an authorized Linux environment; keep local WSL disabled."
+    },
+    {
+      "code": "PAPER_PATCH_VERSIONS_UNRESOLVED",
+      "message": "Paper labels Bismark 0.20 and Bowtie2 2.3 do not identify exact patch releases.",
+      "next_action": "Require explicit exact profile selection and retain the distinction from the paper version label."
+    },
+    {
+      "code": "SOURCE_ENGINE_DISCREPANCY",
+      "message": "The deposited YAP two-pass template uses Bowtie1 while the primary Methods name Bowtie2.",
+      "next_action": "Record both sources and require an explicit engine; never silently substitute."
+    },
+    {
+      "code": "NATIVE_COMPONENT_LIMIT",
+      "message": "Each cytosine table is checked independently; paired coverage/genome-wide per-site count reconciliation and upstream comparisons remain pending.",
+      "next_action": "Add cross-report reconciliation and source comparisons before claiming an end-to-end methylation workflow."
+    }
+  ],
+  "catalog_totals_unchanged": {
+    "papers": 250,
+    "scoped_families": 198,
+    "native": 37,
+    "upstream": 161,
+    "reviewed_uses": 2067,
+    "pending_uses": 677,
+    "missing_labels": 234
+  },
+  "new_catalog_family_credit": 0,
+  "new_review_credit": 0,
+  "historical_checkpoint": "STATUS.json",
+  "environment_update": "ENVIRONMENT-UPDATE.json",
+  "staged_tested_source_identities": {
+    "src/main/java/org/jlinalg/sequence/SomaticPaperCriteria.java": {
+      "bytes": 6065,
+      "sha256": "5bc1b82db7b57c6c229a0f3d40159e2fa70c933065e04d7e2a9c41b610fe5a34"
+    },
+    "src/main/java/org/jlinalg/sequence/BismarkPaperCriteria.java": {
+      "bytes": 7748,
+      "sha256": "b646190886f6a820ea7eaf9275f3be6faa7ebba0da18dfa267e452a3cc5d02a6"
+    },
+    "src/main/java/org/jlinalg/sequence/BismarkCytosines.java": {
+      "bytes": 14520,
+      "sha256": "a0feab0a5d1470998d3be1388674891862d71e042bdffede65e20df8c3ffe5a2"
+    },
+    "src/test/java/org/jlinalg/sequence/BismarkPaperCriteriaTest.java": {
+      "bytes": 5613,
+      "sha256": "0d404305576fed5f71c3a8dae73910e01a9ac4248d00c96f37b93efbb08a2d23"
+    },
+    "src/test/java/org/jlinalg/sequence/BismarkCytosinesTest.java": {
+      "bytes": 9166,
+      "sha256": "cc4b9fcaf7a6d20827321980b3f3e077f31d739e5cf27138f5c7ce0ab9a7aa1f"
+    }
+  },
+  "source_identity_note": "Local exact compiler-input hashes are under validation.sources; Git-normalized source bytes are under staged_tested_source_identities. Only CRLF/LF normalization differs."
+}
