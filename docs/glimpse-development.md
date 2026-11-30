@@ -98,6 +98,26 @@ source behaviors require review before interpreting a result. Neither
 successful component tests nor an exit-zero upstream process establishes
 whole-workflow qualification or biological accuracy.
 
+The [complete workflow validation action](../.github/workflows/glimpse-workflow-validation.yml)
+builds the actual executable JAR and tests both explicit editions on Linux.
+Its `whole` mode uses the complete original chromosome 22 tutorial inputs,
+including all 3,199 reference samples and 929,834 source-prepared variants,
+without an additional genomic, read or sample subset. It runs the adapter and
+fresh unchanged original stage commands on the same host, then compares every
+ordered marker and every INFO/FORMAT payload bit. GLIMPSE1's solved GT plus
+original GP association is also checked against original `bcftools annotate`.
+This describes the controls; their complete results are required before
+workflow qualification.
+
+The action's separate `negative-only` mode uses the same complete prepared
+inputs to test missing-runtime SKIP3, whole-record capacity failure, a corrupted
+index in the second declared task, and owned-process wall expiry. It requires
+no completed cohort prefix, no source analysis before complete cohort preflight,
+and no surviving owned processes after the process-time failure. Unit fixtures
+also check quantized probabilities without normalization, mixed ploidy, sample
+order, missing/extra late output records, nonfinite values and full marker-ledger
+suffixes. No test automatically grants family or paper-review credit.
+
 The [source audit](literature/glimpse-source-audit/SOURCE-REVIEW.json) replays all
 250 frozen primary XMLs. Three paper-tool uses span nine named paragraphs and
 two additional text contexts. P078's primary code-availability section names
