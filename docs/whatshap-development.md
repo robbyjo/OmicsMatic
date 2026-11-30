@@ -1,6 +1,6 @@
 # WhatsHap integration development
 
-**The execution adapter, Linux alignment qualification, paper-role audit and catalog
+**The execution adapter, complete author-recipe review and catalog
 admission remain pending.** Runtime setup and native input/output contracts alone add no
 tool-family credit and do not phase a user's cohort through OmicsMatic.
 
@@ -65,9 +65,11 @@ not independent biological phasing accuracy.
 
 Linux passed the earlier 48-test VCF checkpoint and original 2.3/2.4 executions
 in [run 46431525154](https://github.com/robbyjo/OmicsMatic/actions/runs/46431525154).
-The workflow now includes the 12 new alignment tests; Linux qualification of
-that addition remains pending. This is a development checkpoint, not an admitted
-complete execution adapter.
+The newer [run 46438240721](https://github.com/robbyjo/OmicsMatic/actions/runs/46438240721)
+passed all 74 tests on Linux, both original runtimes, all four complete native VCF
+and four BAM comparisons, and independent runtime checks before and after the
+analyses. Both editions retain the original zero/warning outcome. This qualifies
+the stated native components, not a complete execution adapter.
 
 `WhatsHapRuntime` independently checks every selected installed wheel payload
 against its original archive and every release source file against the packaged
@@ -81,12 +83,23 @@ Complete captured tree, metadata, archive and host executable identities are
 rechecked before a bound runtime can be reused. The host standard library,
 operating-system loader and shared libraries remain trusted host prerequisites;
 this reader does not authenticate a producer or perform scientific analysis.
-The revised setup requires a new runtime; do not refresh old bindings. Linux
-runtime-verifier execution is pending this checkpoint's controlled validation.
+The revised setup requires a new runtime; do not refresh old bindings. Both
+Linux editions independently verified all 4,757 original installed wheel payload
+files, including 16 vendored records that the earlier broader exception omitted.
+All 431/435 original source files were independently checked in editions 2.3/2.4.
+
+The [source-role audit](literature/whatshap-source-audit/SOURCE-REVIEW.json) checks
+all 250 complete frozen primary XML files, including remaining text, table and
+attribute contexts. It distinguishes three Methods uses from one supporting
+table cell and two bibliography entries. Three detailed reviews are drafts;
+they add no catalog credit. Preserve P214's existing raw near-name version2.4
+and the null raw fields for P210/P247. P247's Methods explicitly name2.3;
+P210's author edition remains unreported. Supplementary author recipes and
+whole-paper reproduction remain open.
 
 The 250-paper catalog remains 200 scoped families (37 native, 163 upstream),
 2070 reviewed uses and 674 pending uses. Next implement the typed complete-cohort
-phase/haplotag runner and independent runtime admission, finish Linux alignment
-qualification, then complete source-role and catalog preservation gates. Do not infer
+phase/haplotag runner, finish the author-recipe review, then complete catalog
+preservation gates. Do not infer
 the unreported P210 version, assign 2.4 to P247 (which names 2.3), or infer the
 authors' complete recipes from the function names.
