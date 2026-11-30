@@ -102,4 +102,21 @@ class BismarkCytosinesTest {
     @Test void completeFinalRowWithoutNewlineIsNotReadTwice()throws IOException {
         assertEquals(1,coverage("chrA\t2\t2\t0\t0\t2",Coordinates.ONE_BASED,Contexts.CG_ONLY,1).records());
     }
+    @Test void wholeReportsReconcileAcrossContigOrderingCoordinatesAndUncoveredSites()throws IOException {
+        var covered=coverage("chrB\t2\t3\t0\t0\t4\nchrN\t1\t2\t66.6666666666667\t2\t1\nchrA\t1\t2\t33.3333333333333\t1\t2\n",Coordinates.ZERO_BASED,Contexts.ALL_CX,3);
+        var genome=genome(whole(),Contexts.ALL_CX,5);assertDoesNotThrow(()->reconcile(covered,genome));
+        assertEquals(3,covered.coveredPopulations().size());
+        assertThrows(UnsupportedOperationException.class,()->covered.coveredPopulations().clear());
+        var boundary=coverage("chrB\t1\t1\t100\t1\t0\nchrB\t3\t3\t0\t0\t4\nchrN\t2\t2\t66.6666666666667\t2\t1\nchrA\t2\t2\t33.3333333333333\t1\t2\n",Coordinates.ONE_BASED,Contexts.ALL_CX,4);
+        assertEquals(1,boundary.boundaryRowsWithoutThreeBaseContext());assertDoesNotThrow(()->reconcile(boundary,genome));
+    }
+    @Test void redistributedCountsWithEqualTotalsMissingCoveredSitesAndStrandSwapsAreRejected()throws IOException {
+        var r=reference("one","ACGTA");
+        var covered=inspectCoverage(file("one\t2\t2\t25\t1\t3\none\t3\t3\t75\t3\t1\n",false),r.fasta,r.dictionary,Coordinates.ONE_BASED,Contexts.CG_ONLY,2,1000,1000,()->{});
+        for(String text:new String[]{"one\t2\t+\t3\t1\tCG\tCGT\none\t3\t-\t1\t3\tCG\tCGT\n","one\t2\t+\t4\t4\tCG\tCGT\none\t3\t-\t0\t0\tCG\tCGT\n"}) {
+            var genome=inspectGenomeWide(file(text,false),r.fasta,r.dictionary,Coordinates.ONE_BASED,Contexts.CG_ONLY,2,1000,1000,()->{});
+            assertEquals(covered.methylated(),genome.methylated());assertEquals(covered.unmethylated(),genome.unmethylated());
+            assertThrows(IOException.class,()->reconcile(covered,genome));
+        }
+    }
 }

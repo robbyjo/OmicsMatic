@@ -23,10 +23,11 @@ public final class BismarkCytosines {
     private BismarkCytosines() { }
     public enum Coordinates { ONE_BASED, ZERO_BASED }
     public enum Contexts { CG_ONLY, ALL_CX }
+    public record CoveredPopulation(long sites,String sha256) { }
     public record Summary(long records,long methylated,long unmethylated,long zeroCoverageSites,
             long boundaryRowsWithoutThreeBaseContext,Map<String,Long> contexts,
-            String canonicalRecordsSha256) {
-        public Summary { contexts=Map.copyOf(contexts); }
+            String canonicalRecordsSha256,Map<String,CoveredPopulation> coveredPopulations) {
+        public Summary { contexts=Map.copyOf(contexts);coveredPopulations=Map.copyOf(coveredPopulations); }
     }
     private record Site(int position,char strand,String context,String triplet) { }
     private static final BigDecimal PERCENTAGE_TOLERANCE=new BigDecimal("0.00000000001");
@@ -62,7 +63,7 @@ public final class BismarkCytosines {
                 if(discrepancy.compareTo(PERCENTAGE_TOLERANCE.multiply(BigDecimal.valueOf(total)))>0)throw new IOException("Original methylation percentage disagrees with complete integer counts");
                 Site site=site(bases,(int)position-1);
                 if(site==null)count.boundaries=add(count.boundaries,1);
-                else {if(mode==Contexts.CG_ONLY&&!site.context.equals("CG"))throw new IOException("Non-CG covered site in explicitly declared CG-only population");count.contexts.merge(site.context,1L,Math::addExact);}
+                else {if(mode==Contexts.CG_ONLY&&!site.context.equals("CG"))throw new IOException("Non-CG covered site in explicitly declared CG-only population");count.contexts.merge(site.context,1L,Math::addExact);count.covered(current,site,m,u);}
                 count.accept(line,m,u,maximumRecords);
             }
         }catch(ArithmeticException bad){throw new IOException("Complete Bismark coverage count overflow; no prefix admitted",bad);}
@@ -91,7 +92,7 @@ public final class BismarkCytosines {
                 Site expected=cursor.next();
                 if(expected==null||position!=expected.position||!f[2].equals(String.valueOf(expected.strand))||!f[5].equals(expected.context)||!f[6].equals(expected.triplet))
                     throw new IOException("Original genome-wide cytosine position/strand/context or complete population differs from reference");
-                long m=integer(f[3]),u=integer(f[4]);count.contexts.merge(expected.context,1L,Math::addExact);count.accept(line,m,u,maximumRecords);
+                long m=integer(f[3]),u=integer(f[4]);count.contexts.merge(expected.context,1L,Math::addExact);count.covered(current,expected,m,u);count.accept(line,m,u,maximumRecords);
             }
             if(cursor!=null&&cursor.next()!=null)throw new IOException("Original genome-wide cytosine report ends before the complete reference population");
             for(var sequence:dictionary.getSequences())if(!seen.contains(sequence.getSequenceName())) {
@@ -100,6 +101,16 @@ public final class BismarkCytosines {
             }
         }catch(ArithmeticException bad){throw new IOException("Complete Bismark cytosine count overflow; no prefix admitted",bad);}
         return count.summary();
+    }
+    /** Compare every nonzero, three-base-eligible site's literal strand and counts.
+     * Digests are per contig so original Perl contig ordering may differ. Sparse
+     * boundary calls remain counted in coverage and explicitly unassessed here.
+     * Both reports must have been inspected against the same reference/context
+     * population. Equal global totals alone cannot establish agreement.
+     */
+    public static void reconcile(Summary coverage,Summary genomeWide)throws IOException {
+        if(!coverage.coveredPopulations.equals(genomeWide.coveredPopulations))
+            throw new IOException("Complete Bismark coverage and genome-wide per-site counts differ");
     }
     private static final class Cursor {
         final byte[] bases;final Contexts mode;final Runnable cancellation;int offset;
@@ -165,11 +176,18 @@ public final class BismarkCytosines {
     private static long add(long a,long b){return Math.addExact(a,b);}
     private static final class Counter {
         long rows,methylated,unmethylated,zero,boundaries;final Map<String,Long> contexts=new TreeMap<>();final MessageDigest digest;
+        final Map<String,MessageDigest> populationDigests=new TreeMap<>();final Map<String,Long> populationSizes=new TreeMap<>();
         Counter(){try{digest=MessageDigest.getInstance("SHA-256");}catch(NoSuchAlgorithmException impossible){throw new AssertionError(impossible);}}
+        void covered(String contig,Site site,long m,long u) {
+            if(m==0&&u==0)return;
+            MessageDigest witness=populationDigests.computeIfAbsent(contig,key->{try{return MessageDigest.getInstance("SHA-256");}catch(NoSuchAlgorithmException impossible){throw new AssertionError(impossible);}});
+            String row=contig+"\t"+site.position+"\t"+site.strand+"\t"+m+"\t"+u+"\n";
+            witness.update(row.getBytes(StandardCharsets.UTF_8));populationSizes.merge(contig,1L,Math::addExact);
+        }
         void accept(String line,long m,long u,long maximum)throws IOException {
             if(rows==maximum)throw new IOException("Complete original Bismark report exceeds record capacity; no prefix admitted");rows=add(rows,1);methylated=add(methylated,m);unmethylated=add(unmethylated,u);if(m==0&&u==0)zero=add(zero,1);
             digest.update(line.getBytes(StandardCharsets.UTF_8));digest.update((byte)'\n');
         }
-        Summary summary(){return new Summary(rows,methylated,unmethylated,zero,boundaries,contexts,HexFormat.of().formatHex(digest.digest()));}
+        Summary summary(){var populations=new TreeMap<String,CoveredPopulation>();populationDigests.forEach((contig,witness)->populations.put(contig,new CoveredPopulation(populationSizes.get(contig),HexFormat.of().formatHex(witness.digest()))));return new Summary(rows,methylated,unmethylated,zero,boundaries,contexts,HexFormat.of().formatHex(digest.digest()),populations);}
     }
 }

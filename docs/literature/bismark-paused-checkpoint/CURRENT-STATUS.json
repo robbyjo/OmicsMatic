@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "status": "NATIVE_CYTOSINE_COMPONENT_TESTED_UPSTREAM_ADAPTER_PENDING",
+  "status": "NATIVE_CROSS_REPORT_RECONCILIATION_TESTED_ORIGINAL_LINUX_QUALIFICATION_PENDING",
   "date": "2026-11-30",
-  "base_commit": "df9af0fe8c4e18a602ff3502c790ead3600b9f91",
+  "base_commit": "e9dbbef02fdf8438e4727257fbea35f11602cdb0",
   "research_goal_paused": false,
   "whole_goal_complete": false,
   "validation": {
     "tests": {
-      "tests": 22,
+      "tests": 24,
       "failures": 0,
       "errors": 0,
       "skipped": 0
@@ -22,16 +22,16 @@
         "sha256": "b646190886f6a820ea7eaf9275f3be6faa7ebba0da18dfa267e452a3cc5d02a6"
       },
       "src/main/java/org/jlinalg/sequence/BismarkCytosines.java": {
-        "bytes": 14520,
-        "sha256": "a0feab0a5d1470998d3be1388674891862d71e042bdffede65e20df8c3ffe5a2"
+        "bytes": 16322,
+        "sha256": "58ea221b7d208475aa6e4f407dc3ece6232f097a0189b9690f371f1efc380c9f"
       },
       "src/test/java/org/jlinalg/sequence/BismarkPaperCriteriaTest.java": {
         "bytes": 5613,
         "sha256": "0d404305576fed5f71c3a8dae73910e01a9ac4248d00c96f37b93efbb08a2d23"
       },
       "src/test/java/org/jlinalg/sequence/BismarkCytosinesTest.java": {
-        "bytes": 9166,
-        "sha256": "cc4b9fcaf7a6d20827321980b3f3e077f31d739e5cf27138f5c7ce0ab9a7aa1f"
+        "bytes": 10864,
+        "sha256": "12d30267886857988f65d3b67c30f9469bf04148cf88def10f3a77b8187f9c58"
       }
     },
     "original_archives": {
@@ -96,6 +96,10 @@
       "bytes": 35147,
       "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
     },
+    "src/main/resources/org/jlinalg/omics/bismark/prepare_runtime.py": {
+      "bytes": 13204,
+      "sha256": "9119991a480515bc57462c9a93d5a2dae1f557492be4a1533686bc3fdb9061db"
+    },
     "src/main/resources/org/jlinalg/omics/bismark/PROFILES.json": {
       "bytes": 104789,
       "sha256": "ccac6a77677946f68ae40f25cbec7e4d6aa393f26fb395f2da66ef511d058dae"
@@ -118,9 +122,9 @@
       "next_action": "Record both sources and require an explicit engine; never silently substitute."
     },
     {
-      "code": "NATIVE_COMPONENT_LIMIT",
-      "message": "Each cytosine table is checked independently; paired coverage/genome-wide per-site count reconciliation and upstream comparisons remain pending.",
-      "next_action": "Add cross-report reconciliation and source comparisons before claiming an end-to-end methylation workflow."
+      "code": "ORIGINAL_CONTROLS_PENDING",
+      "message": "Per-site reconciliation passed authored tests; comparison to original upstream output and packaged adapter qualification remain pending.",
+      "next_action": "Run the manual hosted Linux workflow and inspect all five original profile outputs plus native reconciliation; preserve exact failures without patching upstream."
     }
   ],
   "catalog_totals_unchanged": {
@@ -136,6 +140,16 @@
   "new_review_credit": 0,
   "historical_checkpoint": "STATUS.json",
   "environment_update": "ENVIRONMENT-UPDATE.json",
+  "upstream_qualification_workflow": {
+    "path": ".github/workflows/bismark-validation.yml",
+    "status": "PREPARED_NOT_EXECUTED",
+    "original_profiles": 5,
+    "whole_public_controls_per_profile": 3,
+    "native_integration_test": "org.jlinalg.cli.BismarkOriginalControlsTest",
+    "integration_test_not_yet_compiled_or_executed": true,
+    "YAP_two_pass_qualified": false,
+    "resource_lifetime": "Temporary software controls only, artifact retention one day; delete after inspected summary is published"
+  },
   "staged_tested_source_identities": {
     "src/main/java/org/jlinalg/sequence/SomaticPaperCriteria.java": {
       "bytes": 6065,
@@ -146,17 +160,17 @@
       "sha256": "b646190886f6a820ea7eaf9275f3be6faa7ebba0da18dfa267e452a3cc5d02a6"
     },
     "src/main/java/org/jlinalg/sequence/BismarkCytosines.java": {
-      "bytes": 14520,
-      "sha256": "a0feab0a5d1470998d3be1388674891862d71e042bdffede65e20df8c3ffe5a2"
+      "bytes": 16322,
+      "sha256": "58ea221b7d208475aa6e4f407dc3ece6232f097a0189b9690f371f1efc380c9f"
     },
     "src/test/java/org/jlinalg/sequence/BismarkPaperCriteriaTest.java": {
       "bytes": 5613,
       "sha256": "0d404305576fed5f71c3a8dae73910e01a9ac4248d00c96f37b93efbb08a2d23"
     },
     "src/test/java/org/jlinalg/sequence/BismarkCytosinesTest.java": {
-      "bytes": 9166,
-      "sha256": "cc4b9fcaf7a6d20827321980b3f3e077f31d739e5cf27138f5c7ce0ab9a7aa1f"
+      "bytes": 10864,
+      "sha256": "12d30267886857988f65d3b67c30f9469bf04148cf88def10f3a77b8187f9c58"
     }
   },
-  "source_identity_note": "Local exact compiler-input hashes are under validation.sources; Git-normalized source bytes are under staged_tested_source_identities. Only CRLF/LF normalization differs."
+  "source_identity_note": "Local exact compiler-input hashes are under validation.sources; staged hashes identify Git-normalized source bytes. Only CRLF/LF normalization differs."
 }
