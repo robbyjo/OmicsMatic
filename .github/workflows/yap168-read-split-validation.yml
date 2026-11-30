@@ -1,0 +1,109 @@
+name: Validate native YAP1.6.8 read splitting
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  original-source:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/main/resources/org/jlinalg/omics/yap168/
+            /src/main/resources/org/jlinalg/omics/bismark/PROFILES.json
+            /tools/literature/yap168_prepare_comparison.py
+            /tools/literature/yap168_original_split_controls.py
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.8.20'
+      - name: Separate permitted isolated source comparison setup
+        run: >-
+          python -B tools/literature/yap168_prepare_comparison.py
+          --out '${{ runner.temp }}/yap168-comparison' --allow-download
+      - name: Complete unmodified original function and public inputs
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: >-
+          '${{ runner.temp }}/yap168-comparison/venv/bin/python' -B
+          tools/literature/yap168_original_split_controls.py
+          --binding '${{ runner.temp }}/yap168-comparison/runtime-binding.json'
+          --out '${{ runner.temp }}/yap168-original-controls'
+      - name: Temporary original software controls
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: yap168-original-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 1
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/yap168-comparison/INSTALL-PLAN.json
+            ${{ runner.temp }}/yap168-comparison/INSTALL-COMMAND.json
+            ${{ runner.temp }}/yap168-comparison/install.stdout
+            ${{ runner.temp }}/yap168-comparison/install.stderr
+            ${{ runner.temp }}/yap168-comparison/FAILURE.json
+            ${{ runner.temp }}/yap168-comparison/failure.stacktrace
+            ${{ runner.temp }}/yap168-original-controls/**
+
+  native-comparison:
+    needs: original-source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            gradle
+            tools/literature
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/download-artifact@v4
+        with:
+          name: yap168-original-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/source-controls
+      - name: Full project compilation and focused regression tests
+        run: >-
+          bash gradlew -I tools/literature/bismark-central.init.gradle
+          test --tests 'org.jlinalg.sequence.Yap168*'
+          --tests 'org.jlinalg.cli.Yap168*'
+          --tests 'org.jlinalg.sequence.Bismark*'
+          --tests 'org.jlinalg.cli.Bismark*'
+          --tests 'org.jlinalg.sequence.FastaIndexesTest'
+          --tests 'org.jlinalg.cli.NextflowProcessTest'
+          --tests 'org.jlinalg.cli.NextflowProcessSnapshotsTest'
+          --tests 'org.jlinalg.cli.NextflowSessionProcessTest'
+          executableJar --no-daemon --console plain
+      - name: Actual packaged complete-cohort source comparison
+        run: >-
+          python3 -B tools/literature/yap168_native_split_controls.py
+          --controls '${{ runner.temp }}/source-controls/yap168-original-controls'
+          --jar build/cli/omicsmatic-0.4.1.jar
+          --out build/yap168-native-comparison
+      - name: Temporary native verification outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: yap168-native-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 1
+          if-no-files-found: warn
+          path: |
+            build/test-results/test/TEST-*Yap168*.xml
+            build/test-results/test/TEST-*Bismark*.xml
+            build/test-results/test/TEST-*FastaIndexes*.xml
+            build/test-results/test/TEST-*NextflowProcess*.xml
+            build/test-results/test/TEST-*NextflowSessionProcess*.xml
+            build/yap168-native-comparison/**
+            build/cli/omicsmatic-0.4.1.jar
