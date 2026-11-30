@@ -29,6 +29,12 @@ ROLES={
  'P061:cemba-data':dict(paper_id='P061',tool_id='cemba-data',primary=53,support=[54],reported_edition='1.6.8')}
 SOFTWARE_CONTEXTS={('P046',34),('P053',52),('P061',53),('P061',54)}
 GENE_CONTEXTS={('P015',22),('P015',23),('P015',35),('P015',44),('P018',5),('P018',22),('P233',3),('P233',39),('P233',41)}
+OTHER_CONTEXTS={
+ ('P005','back',1):('230160ba99bedca430a7c62e5dcccd0a76c5e0b2855cd71e2f9d6ef4a62cd290','Extended-data caption compares nuclear YAP protein in Ccn1-positive and negative astrocytes; no software credit'),
+ ('P015','front/article-meta/abstract',1):('89814764d98d8fd8da8fa2882aca95dc487ba6c065c967f9787a3c6a5652ffb7','YAP inactivation in the trunk-patterning mechanism; no software credit'),
+ ('P015','body//fig',5):('7d4a2410ed3936ba224c424803eef918e24c2483cf75275fbc687289bbf5c9b7','Fig3 YAP signalling, TRULI activation and S5A-GFP perturbation; no software credit'),
+ ('P015','body//fig',7):('ee2b1c148d044299bf6d9a9de8cc1cfb523c55176f2078f3e79eb1514d03e7e2','Extended Data Fig4 YAP protein localization and activation; no software credit'),
+ ('P215','back',1):('9b026a70d1090f3dc5f25f3d15e0259c2c30e6ebf88835f4c06519bcc601e1da','Reference bib74 concerns Yap/Taz in neural-crest craniofacial development; no software credit')}
 PATTERN=re.compile(r'(?<![A-Za-z0-9_])(?:Bismark|cemba[-_]data|YAP)(?![A-Za-z0-9_])',re.I)
 SOFTWARE=re.compile(r'(?<![A-Za-z0-9_])(?:Bismark|cemba[-_]data)(?![A-Za-z0-9_])',re.I)
 
@@ -58,14 +64,14 @@ def collect(root,cache):
    else:
     require(key in GENE_CONTEXTS and not SOFTWARE.search(p['match_text']),'Unreviewed alias/software paragraph: '+str(key));row['classification']='YAP protein/signalling/experimental perturbation, not the cemba-data mapping software';excluded.append(row)
   for location in ['back','front/article-meta/abstract','floats-group','body//supplementary-material','body//table-wrap','body//fig']:
-   for node in tree.findall(location):
+   for index,node in enumerate(tree.findall(location),1):
     text=collector.matching_words(node)
     if not PATTERN.search(text):continue
-    explicit=SOFTWARE.search(text)is not None
-    require(not explicit or paper['paper_id']in{'P046','P053','P061'},'Unreviewed explicit software context outside existing uses: '+paper['paper_id']+' '+location)
-    require(explicit or paper['paper_id']in{'P015','P018','P233','P053','P061'},'Unreviewed nonparagraph YAP alias: '+paper['paper_id']+' '+location)
-    other.append(dict(paper_id=paper['paper_id'],location=location,xml_node_sha256=hashlib.sha256(ET.tostring(node)).hexdigest(),classification='existing-use bibliographic/code/caption support; no additional use credit'if explicit or paper['paper_id']in{'P053','P061'}else'YAP biology alias; no software credit'))
+    key=(paper['paper_id'],location,index);digest=hashlib.sha256(ET.tostring(node)).hexdigest()
+    require(key in OTHER_CONTEXTS and digest==OTHER_CONTEXTS[key][0]and SOFTWARE.search(text)is None,'Unreviewed nonparagraph alias/software context: '+str(key))
+    other.append(dict(paper_id=paper['paper_id'],location=location,index=index,node_id=node.get('id'),xml_node_sha256=digest,classification=OTHER_CONTEXTS[key][1]))
  require(len(sources)==250 and {(x['paper_id'],x['paragraph_index'])for x in contexts}==SOFTWARE_CONTEXTS and {(x['paper_id'],x['paragraph_index'])for x in excluded}==GENE_CONTEXTS,'Whole named-context census differs')
+ require({(x['paper_id'],x['location'],x['index'])for x in other}==set(OTHER_CONTEXTS),'Whole nonparagraph context census differs')
  ledger=json.loads(basis(root,'tools/literature/reviewed-uses.json'))['reviews'];prior=[x for x in ledger if x['tool_id']in{'bismark','cemba-data'}]
  require(len(prior)==2 and all(x['pmcid']==selected['P061'][0]['pmcid']for x in prior),'Existing P061 review population differs')
  definitions={x['id']:x for x in json.loads(basis(root,DATA+'/tool-inventory.json'))};rows=[];reviews=[]
