@@ -49,4 +49,4 @@ literature pages excluded from Pages. No release or tag is requested.
 Authoritative checkout: D:/projects/JLinAlg/build/fu-1. Preserve all7 current
 registered worktrees, the separate local main ref and unrelated dirty outer
 checkout. No worktree was created/removed by this feature. The full goal remains
-active. Publication and cleanup closure are pending at this feature snapshot.
+active. Feature commit `3daa9690e7683a302918218bfa96f02f88cde2f6` is on GitHub main; all 52 selected files were read back exactly. Pages succeeded; both unfinished development reports return HTTP404. Scoped cleanup removed 105054 reproducible compiler/cache files (3768819612 logical bytes). Observed D: free-space change was 3987787776 bytes. All220 actual producing JARs/driver classes and every retained capture were rehashed unchanged; saved native verification passed after cleanup. See CLEANUP.json and PUBLICATION.json. The full250-paper goal remains active; retain every existing runtime and the separate local main checkout.
