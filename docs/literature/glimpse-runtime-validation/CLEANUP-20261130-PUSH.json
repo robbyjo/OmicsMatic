@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": "2026-11-30T20:28:26.0972078Z",
+  "published_component_commit": "c700fa47be1ab7605c3ec58e6bf09a012e139b4c",
+  "removed": [
+    {
+      "path": "D:\\projects\\JLinAlg\\build\\fu-1\\build\\tool-audit-949\\artifacts-46492560224",
+      "files": 4,
+      "logical_bytes": 234345054,
+      "reason": "Obsolete software validation artifact copies, probe compiler outputs or generated test reports; source and active adapter build retained"
+    },
+    {
+      "path": "D:\\projects\\JLinAlg\\build\\fu-1\\build\\tool-audit-949\\probe-classes",
+      "files": 5,
+      "logical_bytes": 25572,
+      "reason": "Obsolete software validation artifact copies, probe compiler outputs or generated test reports; source and active adapter build retained"
+    },
+    {
+      "path": "D:\\projects\\JLinAlg\\build\\fu-1\\build\\tool-audit-949\\project-build\\reports\\tests",
+      "files": 10,
+      "logical_bytes": 45607,
+      "reason": "Obsolete software validation artifact copies, probe compiler outputs or generated test reports; source and active adapter build retained"
+    },
+    {
+      "path": "D:\\projects\\JLinAlg\\build\\fu-1\\build\\tool-audit-949\\project-build\\test-results\\test",
+      "files": 7,
+      "logical_bytes": 13139,
+      "reason": "Obsolete software validation artifact copies, probe compiler outputs or generated test reports; source and active adapter build retained"
+    }
+  ],
+  "total_logical_bytes": 234429372,
+  "drive_free_bytes_before": 3610528862208,
+  "drive_free_bytes_after": 3610763358208,
+  "observed_free_space_delta_bytes": 234496000,
+  "preserved": [
+    "All source, test fixtures and branch refs",
+    "Seven existing worktrees; no worktree retired",
+    "45 outer tracked dirty file hashes and complete outer status",
+    "Original 250-paper XML corpus",
+    "Shared tool-audit-937 JDistlib dependency",
+    "Current project-build executable JAR, compiler classes, dependencies and Gradle cache for the unfinished GLIMPSE adapter",
+    "Both whole-original baseline artifact ZIPs and extracted BCF/CSI outputs needed by active adapter comparisons",
+    "Pinned upstream source archives and selected source files used by active development"
+  ],
+  "recovery": [
+    "Recompile tools/literature/glimpse/GlimpseCsiProbe.java against the active executableJar. Regenerate reports using Gradle test with --tests for GlimpseCsiTest, GlimpseRequestTest, GlimpseChunksTest, GlimpseRuntimeTest and WhatsHapDispatchTest; retained build/tool-audit-949/build.init.gradle selects the active build directory.",
+    "Original runtime validation artifacts can be downloaded from GitHub Actions run 46492560224 while retained; the controls are reproducible from commit 15d5a2fec9ccfede6df34a233601e5a0d78936fd. Exact byte reproducibility of a rebuilt JAR is not claimed"
+  ],
+  "processes": "No task Java, Python, Gradle or archive job active; no process stopped. Unrelated bash process preserved",
+  "reparse_check": "All target ancestors and descendant entries checked; none were reparse points",
+  "merges": "All seven worktree Git directories checked: no MERGE_HEAD, CHERRY_PICK_HEAD, REVERT_HEAD or rebase state",
+  "preservation_after": "PASS: all 45 outer tracked dirty hashes, complete outer status, outer HEAD, seven complete worktree records, task HEAD and shared dependency hash unchanged. Only this task cleanup receipt is newly untracked."
+}
