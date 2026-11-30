@@ -42,7 +42,7 @@ def main():
         profile = json.loads((setup.RESOURCE / "PROFILES.json").read_text())
         if setup.pin(setup.RESOURCE / "PROFILES.json") != binding["profiles_pin"]:
             raise ValueError("Comparison profile changed")
-        if sys.version_info[:2] != (3, 8) or Path(sys.executable) != Path(binding["python"]):
+        if sys.version_info[:3] != tuple(map(int, profile["python_comparison"].split("."))) or Path(sys.executable) != Path(binding["python"]):
             raise setup.Unavailable("Run with the exact completed isolated CPython3.8 environment")
         versions = {w["package"]: importlib.metadata.version(w["package"]) for w in profile["comparison_wheels"]}
         if any(versions[w["package"]] != w["version"] for w in profile["comparison_wheels"]):
@@ -159,6 +159,7 @@ def main():
         setup.write(root / "COMPLETED.json", {"status": "ORIGINAL_COMPLETE_YAP168_SPLIT_CONTROLS",
                     "profile": profile["profile"], "complete_original_module": str(module_path),
                     "original_module_pin": setup.pin(module_path), "versions": versions,
+                    "python": sys.version, "python_executable": sys.executable,
                     "cases": len(cases), "source_successes": sum(row["status"] == "ORIGINAL_COMPLETE" for row in cases),
                     "source_failures": sum(row["status"] == "ORIGINAL_FAILURE" for row in cases),
                     "whole_public_fastq_pins": public_inputs, "whole_public_reads_per_mate": 10000,

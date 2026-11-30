@@ -120,7 +120,7 @@ def main():
         write(root / "COMPLETED.json", {"status": "PACKAGED_NATIVE_YAP168_SPLIT_ALL_SOURCE_CASES_PASS",
               "profile": completion["profile"], "actual_producing_jar": jar_pin,
               "whole_source_success_cases_compared": len(positive), "source_failures_refused": len(negative),
-              "all_source_output_bytes_compared": True, "whole_original_public_fastq_cases": 6,
+              "all_decoded_source_fastq_bytes_compared": True, "whole_original_public_fastq_cases": 6,
               "whole_public_reads_per_mate": 10000, "late_invalid_and_capacity_cohorts_refused": 2,
               "input_subset_or_source_patch": False, "upstream_process_invoked_by_native_engine": False,
               "full_YAP_pipeline_qualified": False, "whole_goal_complete": False})

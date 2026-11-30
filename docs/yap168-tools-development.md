@@ -26,6 +26,9 @@ The native engine supports complete unwrapped ASCII FASTQ, plain or gzip. It
 captures original bytes, preserves declared input IDs, consumes every record
 and emits a cohort completion marker only after all inputs and outputs pass.
 It executes no upstream process and never installs or downloads software.
+Gzip containers can differ in compression and metadata. Source qualification
+compares every decoded FASTQ byte and consumes complete gzip checksums/EOF;
+raw original inputs and expected outputs are fingerprinted separately.
 
 **FAIL2/exit2: no complete cohort.** Read `FAILURE.json` and `WARNINGS.md`;
 correct the original input or explicit capacity and use a new output directory.

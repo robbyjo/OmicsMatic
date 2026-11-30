@@ -162,8 +162,8 @@ def main():
               "existing_imports": {name: importlib.util.find_spec(name) is not None for name in ("pysam", "pandas", "dnaio")},
               "strategy": "NEW isolated venv, complete pinned original packages and source; pip offline/no-deps/no-compile",
               "archives": [profile["source"]["url"], public["url"]], "wheels": profile["comparison_wheels"]})
-        if sys.platform != "linux" or sys.version_info[:2] != (3, 8) or platform.machine() != "x86_64":
-            raise Unavailable("Comparison requires permitted Linux x86_64 CPython3.8; keep local WSL disabled")
+        if sys.platform != "linux" or sys.version_info[:3] != tuple(map(int, profile["python_comparison"].split("."))) or platform.machine() != "x86_64":
+            raise Unavailable("Comparison requires permitted Linux x86_64 CPython" + profile["python_comparison"] + "; keep local WSL disabled")
         downloads = root / "downloads"
         downloads.mkdir()
         source_archive = obtain(profile["source"], downloads, args.offline_directory, args.allow_download)
