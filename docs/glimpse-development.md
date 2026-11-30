@@ -57,13 +57,46 @@ Linux controller assumed a contig length absent from the original header;
 the correction preserves that header and tests the complete supported BCF
 coordinate domain. Its failed attempt remains recorded separately.
 
-The remaining imputation workflow must capture and preflight the complete
-declared reference and target cohorts, maps, alignments, FASTA and indexes;
-execute the selected original chunk/split/phase/ligate/solve stages with explicit
-edition-specific settings; and reconcile complete output populations and
-source-directed site exclusions. Actual workflow-versus-original comparisons,
-public CLI integration and source-bound catalog admission are still required.
-These component results do not grant GLIMPSE family or paper-review credit.
+The development workflow now captures and preflights the complete declared
+reference and target cohorts, maps, alignments, FASTA and indexes. It builds
+edition-specific original chunk/split/phase/ligate/solve commands and checks
+complete output populations against an exact allele-occurrence ledger.
+Completed task files remain bound to their original hashes throughout the
+cohort. This executor has not yet passed a complete workflow-versus-original
+Linux comparison. Public Main CLI registration and source-bound catalog
+admission are still pending. GLIMPSE receives zero family or paper-review credit
+from this development checkpoint.
+
+The standalone development entry point is:
+
+```text
+java -cp omicsmatic-0.4.1.jar org.jlinalg.cli.GlimpseToolsCli --help
+java -cp omicsmatic-0.4.1.jar org.jlinalg.cli.GlimpseToolsCli --export-setup NEW_DIRECTORY
+```
+
+Export writes setup assets and editable example requests for both editions. It
+installs nothing and performs no analysis. Analysis requires an explicitly
+prepared, permitted Linux x86_64 AVX2 runtime and a complete request. Local WSL
+must remain disabled. The executor is under development; use the previously
+qualified components only within their recorded scope until the complete Linux
+workflow comparison is finished.
+
+Input checks cover original BGZF VCF with TBI/CSI, BCF with CSI, BAM/CRAM with
+their declared indexes, local FASTA/FAI/GZI, exact cohort order and ploidy,
+likelihood shapes, and source-directed reference exclusions. No input index is
+regenerated. A separate native index may be generated for a newly produced
+stage BCF. FASTA BGZF block offsets are checked directly against the original
+GZI; the empty terminal-block entry is optional, while every data-block entry
+is required. The original inputs remain unchanged.
+
+GLIMPSE2 likelihood execution uses a direct reference when
+`impute-reference-only-variants` is false. In upstream 2.0.1 this path reads
+non-SNP likelihoods even when `use-gl-indels` is false; the executor preserves
+that behavior and emits a warning. The binary-reference likelihood path honors
+the indel switch and retains the binary reference's site population. These
+source behaviors require review before interpreting a result. Neither
+successful component tests nor an exit-zero upstream process establishes
+whole-workflow qualification or biological accuracy.
 
 The [source audit](literature/glimpse-source-audit/SOURCE-REVIEW.json) replays all
 250 frozen primary XMLs. Three paper-tool uses span nine named paragraphs and

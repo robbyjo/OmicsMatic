@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "runtime_binding": "/private/GLIMPSE-2.0.1/runtime-binding.json",
+  "edition": "2.0.1",
+  "tasks": [
+    {
+      "id": "whole chr22 benchmark cohort",
+      "contig": "chr22",
+      "genome_build": "GRCh38",
+      "reference": {
+        "file": "/data/reference.prepared.excluding_NA12878_NA12891_NA12892.bcf",
+        "index": "/data/reference.prepared.excluding_NA12878_NA12891_NA12892.bcf.csi",
+        "format": "BCF2_2",
+        "index_format": "CSI"
+      },
+      "genetic_map": "/data/chr22.b38.gmap.gz",
+      "map_policy": "SUPPLIED",
+      "fasta": null,
+      "reference_allele_policy": "UNASSESSED",
+      "target": {
+        "kind": "READS",
+        "alignments": [
+          {
+            "file": "/data/NA12878.bam",
+            "index": "/data/NA12878.bam.bai",
+            "format": "BAM",
+            "index_format": "BAI",
+            "sample": "NA12878",
+            "ploidy": 2
+          }
+        ]
+      },
+      "settings": {
+        "seed": 15052011,
+        "threads": 1,
+        "chunk_mode": "SEQUENTIAL",
+        "chunk": {},
+        "phase": {
+          "main": 15
+        },
+        "likelihood_field": "NOT_APPLICABLE",
+        "impute_reference_only_variants": false,
+        "exclude_matching_reference_samples": false,
+        "keep_monomorphic_reference_sites": false,
+        "use_gl_indels": false,
+        "initialization_file": null,
+        "sparse_maf": 0.001,
+        "read_filters": {
+          "mapq": 10,
+          "baseq": 10,
+          "max_depth": 40,
+          "call_indels": false,
+          "keep_orphan_reads": false,
+          "ignore_orientation": false,
+          "check_proper_pairing": false,
+          "keep_failed_qc": false,
+          "keep_duplicates": false,
+          "illumina13": false
+        }
+      }
+    }
+  ],
+  "limits": {
+    "wall_ms": 14400000,
+    "tasks": 100,
+    "input_bytes": 100000000000,
+    "file_bytes": 8589934592,
+    "decoded_bytes": 68719476736,
+    "variants": 100000000,
+    "genotype_cells": 100000000000,
+    "samples": 100000,
+    "alignment_records": 1000000000,
+    "line_characters": 16777216,
+    "header_characters": 33554432,
+    "retained_bytes": 1073741824,
+    "chunks": 100000,
+    "report_rows": 100000,
+    "process": {
+      "wall_ms": 3600000,
+      "address_space_bytes": 34359738368,
+      "cpu_seconds": 7200,
+      "file_bytes": 8589934592,
+      "open_files": 4096,
+      "workspace_bytes": 100000000000,
+      "file_count": 100000,
+      "processes": 16,
+      "threads": 128,
+      "sampled_rss_bytes": 17179869184,
+      "monitor_ms": 25
+    }
+  }
+}

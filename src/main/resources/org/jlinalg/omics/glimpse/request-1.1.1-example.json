@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "runtime_binding": "/private/GLIMPSE-1.1.1/runtime-binding.json",
+  "edition": "1.1.1",
+  "tasks": [
+    {
+      "id": "whole chr22 benchmark cohort",
+      "contig": "chr22",
+      "genome_build": "GRCh38",
+      "reference": {
+        "file": "/data/reference.prepared.excluding_NA12878_NA12891_NA12892.bcf",
+        "index": "/data/reference.prepared.excluding_NA12878_NA12891_NA12892.bcf.csi",
+        "format": "BCF2_2",
+        "index_format": "CSI"
+      },
+      "genetic_map": "/data/chr22.b38.gmap.gz",
+      "map_policy": "SUPPLIED",
+      "fasta": null,
+      "reference_allele_policy": "UNASSESSED",
+      "target": {
+        "kind": "LIKELIHOODS",
+        "variants": {
+          "file": "/data/NA12878.chr22.likelihoods.bcf",
+          "index": "/data/NA12878.chr22.likelihoods.bcf.csi",
+          "format": "BCF2_2",
+          "index_format": "CSI"
+        },
+        "samples": [
+          {
+            "id": "NA12878",
+            "ploidy": 2
+          }
+        ]
+      },
+      "settings": {
+        "seed": 15052011,
+        "threads": 1,
+        "chunk_mode": "RECURSIVE",
+        "chunk": {
+          "window-size": 1000000,
+          "buffer-size": 200000
+        },
+        "phase": {
+          "main": 15
+        },
+        "likelihood_field": "PL",
+        "impute_reference_only_variants": false,
+        "exclude_matching_reference_samples": false,
+        "keep_monomorphic_reference_sites": false,
+        "use_gl_indels": false,
+        "initialization_file": null,
+        "sparse_maf": null,
+        "read_filters": null
+      }
+    }
+  ],
+  "limits": {
+    "wall_ms": 14400000,
+    "tasks": 100,
+    "input_bytes": 100000000000,
+    "file_bytes": 8589934592,
+    "decoded_bytes": 68719476736,
+    "variants": 100000000,
+    "genotype_cells": 100000000000,
+    "samples": 100000,
+    "alignment_records": 1000000000,
+    "line_characters": 16777216,
+    "header_characters": 33554432,
+    "retained_bytes": 1073741824,
+    "chunks": 100000,
+    "report_rows": 100000,
+    "process": {
+      "wall_ms": 3600000,
+      "address_space_bytes": 34359738368,
+      "cpu_seconds": 7200,
+      "file_bytes": 8589934592,
+      "open_files": 4096,
+      "workspace_bytes": 100000000000,
+      "file_count": 100000,
+      "processes": 16,
+      "threads": 128,
+      "sampled_rss_bytes": 17179869184,
+      "monitor_ms": 25
+    }
+  }
+}
