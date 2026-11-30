@@ -104,7 +104,9 @@
     },
     "producing_jar": {
       "bytes": 237853101,
-      "sha256": "0b474b80fa43936a7390739014eb70be1311371ecac297f3c334a1d658e20ae3"
+      "sha256": "0b474b80fa43936a7390739014eb70be1311371ecac297f3c334a1d658e20ae3",
+      "platform": "WindowsJava21",
+      "generated_software_output_retired_after_qualification": true
     },
     "jar_generated_software_output_disposable_after_validation_and_publication": true,
     "test_groups": {
@@ -180,7 +182,7 @@
     "windows_actual_packaged_original_report_pairs_passed": 15,
     "ci_artifact_availability_gate": {
       "available_source_run": "PASS_ACTUAL_FIVE_ARTIFACTS_AND_IDENTICAL_PRODUCER_BLOBS",
-      "after_retirement_missing_artifacts": "PENDING_CLEANUP_NEGATIVE_CONTROL"
+      "after_retirement_missing_artifacts": "PASS_EXPECTED_SKIP3_NO_DEPENDENT_ANALYSIS"
     }
   },
   "validation_scope": "Complete project production and test sources compiled on Windows and Linux.39 focused tests passed locally, with six optional original-runtime tests skipped locally. Final hosted Linux run passed39 focused tests with zero skips. Actual packaged native audits on both platforms reconciled all15 complete original report pairs across five original source profiles, refused an incomplete final pair and exported setup without installation or analysis. Full project test suite, user biological data, Java upstream mapping/deduplication/replicate execution and YAP two-pass integration remain unqualified.",
@@ -381,5 +383,17 @@
     "temporary_github_artifacts": "Retire after this published summary; subsequent development runs need fresh original controls when artifacts have expired or been removed.",
     "user_study_data": "Untouched; not covered by software-development cleanup.",
     "whole_goal_complete": false
+  },
+  "cleanup": {
+    "status": "COMPLETE",
+    "receipt": "docs/literature/bismark-paused-checkpoint/CLEANUP-20261130-NATIVE-AUDIT.json",
+    "local_files_removed": 14553,
+    "local_logical_bytes_removed": 980070874,
+    "observed_drive_free_bytes_change": 1010192384,
+    "temporary_github_artifacts_removed": 17,
+    "temporary_github_artifact_bytes_removed": 81044734,
+    "all_seven_worktrees_and_unrelated_outer_edits_preserved": true,
+    "original_control_artifacts_intentionally_retired": true,
+    "next_source_control_run": "Use original_run_id blank for fresh whole public controls; reusing retired output is SKIP3."
   }
 }
