@@ -100,6 +100,8 @@ final class GlimpseRuntime {
     }
     static Bound open(Path binding,String edition,Runnable cancel)throws IOException {
         requireHost();Map<?,?> selected=profile(edition);
+        if(!Files.exists(binding,LinkOption.NOFOLLOW_LINKS)||!Files.isReadable(binding))
+            throw new NextflowProcess.Unavailable("GLIMPSE binding missing or forbidden; skip dependent analysis and prepare the exact original runtime separately in a NEW path");
         try { return completed(binding,edition,selected,cancel); }
         catch(NoSuchFileException|AccessDeniedException unavailable) {
             throw new NextflowProcess.Unavailable("GLIMPSE prerequisite missing or forbidden. Skip dependent analysis and prepare the exact permitted original runtime separately in a NEW path: "+unavailable);

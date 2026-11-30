@@ -14,9 +14,11 @@ public final class GlimpseRuntimeProbe {
         try {
             if(args.length!=4)throw new IOException("Require binding, edition, NEW output and verify|help");
             Path binding=Path.of(args[0]);String edition=args[1],operation=args[3];
-            if(!Set.of("verify","help").contains(operation))throw new IOException("Only prerequisite/diagnostic controls");
+            if(!Set.of("verify","help","late-extra").contains(operation))throw new IOException("Only prerequisite/diagnostic controls");
             output=Files.createDirectory(Path.of(args[2]));
             var bound=GlimpseRuntime.open(binding,edition,()->{});
+            if(operation.equals("late-extra"))
+                Files.writeString(bound.root().resolve("controlled-late-addition.txt"),"Negative control only; never executed\n",StandardOpenOption.CREATE_NEW);
             List<Object> probes=new ArrayList<>();
             if(operation.equals("help")) {
                 Path home=Files.createDirectory(output.resolve("home"));
@@ -27,7 +29,9 @@ public final class GlimpseRuntimeProbe {
                     var result=NextflowProcess.executeOwned(bound.command(role,"--help"),environment,process,
                             output,NextflowProcess.Limits.health(),()->bound.verify(()->{}),()->{});
                     String text=utf8(bytes(result.stdout(),1000000))+utf8(bytes(result.stderr(),1000000));
-                    if(!text.contains("GLIMPSE")||!text.contains("--help"))throw new IOException("Incomplete original help payload: "+role);
+                    // Original1.1.1 snparray prints no GLIMPSE banner. Binary
+                    // identity is checked independently; never invent one.
+                    if(!text.contains("--help")||!text.contains("--output"))throw new IOException("Incomplete original help payload: "+role);
                     probes.add(Map.of("role",role,"exit_code",result.exitCode(),"diagnostic_only",true,
                             "stdout",pin(result.stdout(),1000000,()->{}),"stderr",pin(result.stderr(),1000000,()->{})));
                 }

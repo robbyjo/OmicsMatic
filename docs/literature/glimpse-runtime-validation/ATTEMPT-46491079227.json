@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "status": "FAILED_ORIGINAL_RUNTIME_CONTROL_ATTEMPT",
+  "run": {
+    "id": 46491079227,
+    "url": "https://github.com/robbyjo/OmicsMatic/actions/runs/46491079227",
+    "head": "d2e4ab0f8a6a79f99253bceb48a83fad664a1821",
+    "conclusion": "failure",
+    "jobs": [
+      {
+        "name": "native-build",
+        "conclusion": "success"
+      },
+      {
+        "name": "original-runtime (1.1.1)",
+        "conclusion": "failure"
+      },
+      {
+        "name": "original-runtime (2.0.1)",
+        "conclusion": "failure"
+      }
+    ]
+  },
+  "actual_producing_jar": {
+    "bytes": 238274150,
+    "sha256": "46cee8c86bfd817cba4e03263b611ec60b8143d406892ec20433c451bde7ee00"
+  },
+  "failures": [
+    {
+      "edition": "1.1.1",
+      "path": "glimpse-controls/whole-original-help/FAILURE.json",
+      "failure": {
+        "cause": "java.io.IOException: Incomplete original help payload: snparray",
+        "complete_runtime": false,
+        "imputation_performed": false,
+        "status": "FAIL2"
+      }
+    },
+    {
+      "edition": "2.0.1",
+      "path": "glimpse-controls/missing-runtime/FAILURE.json",
+      "failure": {
+        "cause": "java.io.IOException: Require a canonical unlinked Nextflow directory: /home/runner/work/_temp/glimpse-controls/absent",
+        "complete_runtime": false,
+        "imputation_performed": false,
+        "status": "FAIL2"
+      }
+    }
+  ],
+  "findings": [
+    "Original1.1.1 snparray help has no GLIMPSE banner; retain its real help text. Binary identities are verified independently.",
+    "A missing binding parent was wrongly classified as FAIL2 by the shared canonical-directory check. Classify the unavailable binding before that check, retaining malformed or modified existing files as FAIL2."
+  ],
+  "original_binaries_and_sources_patched": false,
+  "imputation_performed": false,
+  "runtime_qualified": false,
+  "catalog_credit": 0,
+  "whole_goal_complete": false
+}

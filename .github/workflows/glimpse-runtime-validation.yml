@@ -24,6 +24,7 @@ jobs:
         run: >-
           bash gradlew -I tools/literature/bismark-central.init.gradle
           test --tests org.jlinalg.cli.GlimpseRuntimeTest
+          --tests org.jlinalg.cli.GlimpseChunksTest
           --tests org.jlinalg.cli.WhatsHapDispatchTest
           executableJar --max-workers=2 --no-daemon --console plain
       - uses: actions/upload-artifact@v4

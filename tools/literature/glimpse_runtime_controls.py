@@ -86,6 +86,9 @@ def main(args):
     (incomplete / 'COMPLETED.json').unlink()
     java('incomplete-setup-is-unavailable', selected=incomplete / 'runtime-binding.json', expected=3)
 
+    late = separate('late-runtime-change')
+    java('late-runtime-population-change', selected=late / 'runtime-binding.json', mode='late-extra', expected=2)
+
     processes = []
     for path in sorted((root / 'whole-original-help').rglob('process.json')):
         process = read(path)
