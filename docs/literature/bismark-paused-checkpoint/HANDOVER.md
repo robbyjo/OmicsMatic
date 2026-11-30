@@ -1,3 +1,37 @@
+## Current YAP execution prerequisites (2026-11-30)
+
+Separate private runtime setup passed on Linux at source
+`fb06142a67f355db776d8fbef788dff0435d9d45`, run
+[46400535932](https://github.com/robbyjo/OmicsMatic/actions/runs/46400535932).
+All18 build/install/version/import commands and three real setup-refusal cases
+passed. The installer verified3,764 original wheel payload files, whole
+unmodified CEMBA/SAMtools source packages, genuine SAMtools/HTSlib1.9 builds,
+Cutadapt2.10, Picard3.0.0, ALLCools1.0.8 selected imports and real
+bgzip/tabix/bedtools prerequisites. See
+[YAP-EXECUTION-PREREQUISITES-20261130.json](YAP-EXECUTION-PREREQUISITES-20261130.json)
+and [the setup documentation](../../yap168-execution-development.md).
+
+**Full one/two-pass execution, packaged Java orchestration, scientific output
+qualification and catalog admission remain pending. No family/review credit was
+added.** This milestone establishes prerequisites and load behavior only.
+Cutadapt's dnaio0.4.2/xopen0.8.4 closure is isolated from the splitter/contact
+closure. Original Picard's version command returns1 with its correct banner;
+only that informational probe accepts1. Analysis commands must still succeed.
+Keep the deposited Bowtie1 versus Methods Bowtie2 discrepancy explicit.
+
+Next implement the complete original command orchestration and compare entire
+input cohorts and outputs. Do not substitute the existing ordinary WGBS
+Bismark-deduplication workflow for YAP's per-end Picard semantics. Preserve the
+original contact module's name/anchor/Pandas/GNU-sort rules and source errors.
+Missing/forbidden prerequisites mean SKIP3 and skipped dependent analysis;
+invalid/incomplete/integrity/numeric/process/capacity failures mean FAIL2 with no
+completed prefix. No setup or analysis may enable local WSL.
+
+The previous source-intake notes below are historical: Picard3.0.0 has now been
+downloaded and version-loaded, and its exact hash is in the new runtime profile.
+Temporary development downloads/diagnostics follow
+[CLEANUP-20261130-YAP-EXECUTION-PREREQUISITES.json](CLEANUP-20261130-YAP-EXECUTION-PREREQUISITES.json).
+
 ## Native YAP read splitting qualified (2026-11-30)
 
 `Yap168ReadSplitter` and `Yap168ReadSplitCli` now execute the complete source

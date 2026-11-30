@@ -61,3 +61,13 @@ investigating its cause. Existing outputs are never overwritten.
 Manual workflow: `.github/workflows/yap168-execution-validation.yml`. It currently
 qualifies prerequisite setup and refusal behavior only. Full pipeline execution,
 paper QC, biological replication and catalog admission are still pending.
+
+The separate prerequisite setup passed all18 original build/install/version/
+import commands and three actual refusal controls in
+[run46400535932](https://github.com/robbyjo/OmicsMatic/actions/runs/46400535932),
+source `fb06142a67f355db776d8fbef788dff0435d9d45`. It verified37 Cutadapt-environment
+and3,727 methylome-environment original wheel payload files. See the
+[qualification receipt](literature/bismark-paused-checkpoint/YAP-EXECUTION-PREREQUISITES-20261130.json).
+This does not qualify full YAP execution or add catalog credit. Temporary
+software-development output is retired after publication; rerun the manual
+workflow for fresh diagnostics.

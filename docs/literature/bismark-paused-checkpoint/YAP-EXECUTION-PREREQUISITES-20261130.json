@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "status": "ORIGINAL_YAP168_EXECUTION_PREREQUISITES_SETUP_QUALIFIED_ONLY",
+  "qualified_source_commit": "fb06142a67f355db776d8fbef788dff0435d9d45",
+  "workflow_run": {
+    "id": 46400535932,
+    "url": "https://github.com/robbyjo/OmicsMatic/actions/runs/46400535932",
+    "status": "completed",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 141785567405,
+        "name": "original-runtime",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "source_pins": {
+    "src/main/resources/org/jlinalg/omics/yap168-runtime/prepare_runtime.py": {
+      "bytes": 19040,
+      "sha256": "d7208934a49db0186197027d05df24f95136c64a9d1afc1173a64bd55182dda6"
+    },
+    "src/main/resources/org/jlinalg/omics/yap168-runtime/PROFILES.json": {
+      "bytes": 7854,
+      "sha256": "e5c5320e27c8bc64603fbf3ab09c5fc6963442ab18e17c88bc1e90534370ab9d"
+    },
+    "src/main/resources/org/jlinalg/omics/yap168/PROFILES.json": {
+      "bytes": 36366,
+      "sha256": "b05af322316f3b6cfc6ff047806953d1f9a1e05eafd1b6af9875d4aabdca1c6a"
+    },
+    "src/main/resources/org/jlinalg/omics/bismark/PROFILES.json": {
+      "bytes": 402417,
+      "sha256": "3d9de2c51126b390c708d91b585be66cf4b5af1c8fa669960c97809888bbaa43"
+    },
+    "src/main/resources/org/jlinalg/omics/bismark/prepare_runtime.py": {
+      "bytes": 15587,
+      "sha256": "a97b60eb2fa52d29b3f3200b5606fca48388a08281552fce6faa0de2ebdda769"
+    },
+    "tools/literature/yap168_runtime_setup_controls.py": {
+      "bytes": 2712,
+      "sha256": "5cbed2c467dbe12a43d15d7f05aff119c817a16d4fdc1812d60d2b1254cd8e70"
+    },
+    ".github/workflows/yap168-execution-validation.yml": {
+      "bytes": 3237,
+      "sha256": "f31b435185a33357d0336ba55f3c8cdfc80370a3530f7ceea931b88a3b6778e2"
+    }
+  },
+  "versions": {
+    "cutadapt": "2.10",
+    "picard": "3.0.0",
+    "samtools": "1.9",
+    "htslib": "1.9 from the genuine SAMtools1.9 source release",
+    "allcools": "1.0.8",
+    "bedtools": "2.30.0",
+    "python": "3.8.18",
+    "java_context": "Temurin21 on Ubuntu22.04; Picard requires Java17 or newer"
+  },
+  "declared_context_not_historical_author_reconstruction": true,
+  "validation": {
+    "actual_build_install_import_and_version_commands": 18,
+    "exit_codes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "picard_version_probe_exit1_is_literal_upstream_behavior": true,
+    "ordinary_commands_require_exit0": true,
+    "original_wheel_files_verified": {
+      "cutadapt": 37,
+      "methylome": 3727
+    },
+    "whole_source_payload_entries": {
+      "cemba_data_1_6_8": 163,
+      "samtools_1_9_source": 786
+    },
+    "whole_original_contact_module_imported": true,
+    "allcools_selected_commands_imported": [
+      "bam-to-allc",
+      "extract-allc"
+    ],
+    "genuine_bgzip_tabix_bedtools_version_probed": true,
+    "refusal_controls": {
+      "status": "THREE_ACTUAL_SETUP_REFUSAL_CONTROLS_PASSED",
+      "cases": [
+        {
+          "case": "no-permission",
+          "exit_code": 3,
+          "completed_setup": false
+        },
+        {
+          "case": "existing",
+          "exit_code": 2,
+          "completed_setup": false
+        },
+        {
+          "case": "corrupt-offline",
+          "exit_code": 2,
+          "completed_setup": false
+        }
+      ],
+      "existing_sentinel_sha256": "f6d9406e86087f45e16f88fd8c8414c4e9f5075ffa40900d37e5c0d2bfc6e755",
+      "analysis_performed": false
+    },
+    "windows_unsupported_setup": "SKIP3 with warning, required action and no COMPLETED",
+    "windows_picard_version_probe": {
+      "java": "C:/Program Files/Eclipse Adoptium/jdk-21.0.4.7-hotspot/bin/java.exe",
+      "argv": [
+        "-jar",
+        "D:\\projects\\JLinAlg\\build\\fu-1\\build\\tool-audit-943\\runtime-intake\\picard-3.0.0.jar",
+        "MarkDuplicates",
+        "--version"
+      ],
+      "exit_code": 1,
+      "banner": "Version:3.0.0",
+      "analysis_performed": false
+    },
+    "installed_inventory_pin": {
+      "bytes": 1823646,
+      "sha256": "f865ea7643d4a027c59c4c8ce0d34fef70a14bdd1b3a2a07eb3624c2a281ba45"
+    },
+    "completed_binding_pin": {
+      "bytes": 2195,
+      "sha256": "1365a6f2b55c68bff01ef9841cb20f96e841c93d6ca2c9dd3aef432f1be983de"
+    },
+    "permitted_ephemeral_build_prerequisites": {
+      "status": "BUILD_PREREQUISITES_READY",
+      "installed_now": [
+        "libcurl4-openssl-dev"
+      ],
+      "image_os": "ubuntu22",
+      "image_version": "20261122.372.1",
+      "analysis_performed": false
+    }
+  },
+  "retained_source_findings": [
+    "Cutadapt2.10 requires dnaio0.4.2/xopen0.8.4; use a separate venv from the qualified splitter/contact dnaio1.2.2 environment.",
+    "Original Picard3.0.0 MarkDuplicates --version returns1 and prints Version:3.0.0 on Windows and Linux. This is an informational probe exception, not an accepted analysis failure.",
+    "Bismark0.20/Bowtie2.3 paper labels leave patch versions unresolved; deposited two-pass source selects Bowtie1.",
+    "ALLCools environment supplies the actual dependency closure of the two selected commands; unsupported plotting/clustering/Zarr commands are not admitted."
+  ],
+  "historical_failed_setups": [
+    {
+      "run_id": 46399858573,
+      "source_commit": "28a98283ff231c1b08b6e639fbba36849e1763f3",
+      "cause": "Missing archive_type field adapting the complete CEMBA tar source profile; FAIL2; no completed setup.",
+      "resolution": "Declare tar format without changing source bytes."
+    },
+    {
+      "run_id": 46400081597,
+      "source_commit": "ccd97d83c98239ad1c2a6fd067f3085daea7e6b6",
+      "cause": "Picard version command informational exit1 was initially rejected as unavailable; no completed setup or dependent analysis.",
+      "resolution": "Require exact upstream version banner and informational exit1 for that probe only."
+    }
+  ],
+  "scope": {
+    "installation_and_prerequisites_only": true,
+    "analysis_performed": false,
+    "native_pipeline_adapter_qualified": false,
+    "full_YAP_pipeline_qualified": false,
+    "paper_reproduced": false,
+    "catalog_credit": 0,
+    "whole_goal_complete": false
+  },
+  "next_required_work": [
+    "Consume immutable prerequisite and selected Bismark bindings from typed Java requests; declare exact engine and source basis explicitly.",
+    "Implement original two-Cutadapt stages, R1 PBAT/R2 directional mapping, MAPQ10, coordinate sort, per-end Picard deduplication, merge and original ALLCools calls.",
+    "For two-pass mode, preserve unmapped splitting and second mapping; contacts must consume pre-Picard sorted ends and the whole unmodified contact module with its literal name/anchor/Pandas/GNU-sort behavior.",
+    "Execute complete upstream controls and packaged Java cohorts, including late invalid/cohort capacity failures, before catalog admission."
+  ],
+  "cleanup_receipt": "CLEANUP-20261130-YAP-EXECUTION-PREREQUISITES.json",
+  "temporary_artifacts": "Retire after qualification publication; workflow histories remain. Future runs reinstall exact original runtime rather than requiring retired diagnostics."
+}
