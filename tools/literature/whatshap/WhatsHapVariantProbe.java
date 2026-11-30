@@ -8,6 +8,12 @@ import java.util.Map;
 public final class WhatsHapVariantProbe {
     private WhatsHapVariantProbe() { }
     public static void main(String[] args)throws Exception {
+        if(args.length==4&&args[0].equals("--alignments")) {
+            var limits=new WhatsHapAlignments.Limits(10000000,100000,100000,100000000,1000000000);
+            var inspection=WhatsHapAlignments.inspect(Path.of(args[1]),Path.of(args[2]),null,null,limits,()->{});
+            var result=WhatsHapAlignments.compareTagged(Path.of(args[1]),Path.of(args[3]),null,null,limits,false,()->{});
+            System.out.println(NextflowJson.json(Map.of("status","PASS_COMPLETE_NATIVE_HAPLOTAG_PASSTHROUGH","records",result.records(),"mapped",result.mapped(),"unmodified_unmapped",result.unmodifiedUnmapped(),"primary_tagged",result.primaryTagged(),"reported_samples",inspection.reportedSamples(),"records_without_RG",inspection.recordsWithoutRG(),"records_without_SM",inspection.recordsWithoutSM(),"per_contig_mapped_index_populations_verified",inspection.completePerContigMappedIndexPopulationsVerified())));return;
+        }
         if(args.length!=2)throw new IllegalArgumentException("Require complete original input and output VCF paths");
         var limits=new WhatsHapVariants.Limits(1000000000,2000000000,1000000,10000000,10000,1000000,100000,100000000,1000,1000,100000);
         var result=WhatsHapVariants.compareTrustedPhase(Path.of(args[0]),Path.of(args[1]),limits,()->{});

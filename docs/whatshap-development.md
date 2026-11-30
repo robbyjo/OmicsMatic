@@ -1,7 +1,7 @@
 # WhatsHap integration development
 
-**The execution adapter, native BAM/tag checks, paper-role audit and catalog
-admission remain pending.** Runtime setup and native VCF contracts alone add no
+**The execution adapter, Linux alignment qualification, paper-role audit and catalog
+admission remain pending.** Runtime setup and native input/output contracts alone add no
 tool-family credit and do not phase a user's cohort through OmicsMatic.
 
 The exact original 2.3 and 2.4 runtimes are prepared separately on Linux x86_64
@@ -45,14 +45,33 @@ differences remain counted explicitly, including `500.0` becoming `500`.
 It neither implements the phaser nor proves biological phase or preserves every
 non-phasing numerical annotation independently of the original serializer.
 
-Windows compiled all project/test sources and passed 48 focused unit tests. All
-four complete original input/output VCF pairs from both releases passed native
-checks, including zero outcomes. Linux native component validation is being run
-by `.github/workflows/whatshap-runtime-validation.yml`.
+`WhatsHapAlignments` adds native whole BAM/index inspection and haplotag
+passthrough checks. It checks actual coordinate order, complete mapped populations
+per contig against the index, literal sample/read-group metadata, and preservation
+of ordered core fields and non-phasing tags. Unmapped legacy phasing tags must
+remain unchanged. Mapped HP/PS/PC tags are checked under an explicit secondary and
+supplementary assignment policy. Complete local-reference CRAM decoding has a
+synthetic positive control and missing/duplicate physical EOF rejection controls;
+this does not qualify original WhatsHap execution with CRAM.
+
+Windows compiled all project/test sources and passed 60 focused unit tests with
+no failures, errors or skips (12 VCF, 12 alignment and 36 existing genotype tests).
+All four complete original input/output VCF pairs from both releases passed
+native checks, including zero outcomes. The packaged Java alignment checks also
+passed all four complete BAM input/index/output cases from the original 2.3/2.4
+executions: two mapped and tagged reads in each reference case and 20 in each
+no-reference case. These checks establish the stated preservation contracts,
+not independent biological phasing accuracy.
+
+Linux passed the earlier 48-test VCF checkpoint and original 2.3/2.4 executions
+in [run 46431525154](https://github.com/robbyjo/OmicsMatic/actions/runs/46431525154).
+The workflow now includes the 12 new alignment tests; Linux qualification of
+that addition remains pending. This is a development checkpoint, not an admitted
+complete execution adapter.
 
 The 250-paper catalog remains 200 scoped families (37 native, 163 upstream),
 2070 reviewed uses and 674 pending uses. Next implement the typed complete-cohort
-phase/haplotag runner, independent runtime admission and native whole BAM/tag
-contracts; then complete source-role and catalog preservation gates. Do not infer
+phase/haplotag runner and independent runtime admission, finish Linux alignment
+qualification, then complete source-role and catalog preservation gates. Do not infer
 the unreported P210 version, assign 2.4 to P247 (which names 2.3), or infer the
 authors' complete recipes from the function names.

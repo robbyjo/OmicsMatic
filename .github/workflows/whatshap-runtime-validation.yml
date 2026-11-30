@@ -1,4 +1,4 @@
-name: Validate original WhatsHap and native VCF contracts
+name: Validate original WhatsHap and native VCF and alignment contracts
 on:
   workflow_dispatch:
 permissions:
@@ -20,10 +20,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Compile all sources and run native genotype contracts
+      - name: Compile all sources and run native genotype and alignment contracts
         run: >-
           bash gradlew -I tools/literature/bismark-central.init.gradle
           test --tests 'org.jlinalg.cli.WhatsHapVariantsTest'
+          --tests 'org.jlinalg.cli.WhatsHapAlignmentsTest'
           --tests 'org.jlinalg.genetics.EagleGenotypesTest'
           executableJar --max-workers=2 --no-daemon --console plain
       - uses: actions/upload-artifact@v4
