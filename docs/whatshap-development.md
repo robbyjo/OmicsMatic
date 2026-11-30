@@ -54,8 +54,8 @@ supplementary assignment policy. Complete local-reference CRAM decoding has a
 synthetic positive control and missing/duplicate physical EOF rejection controls;
 this does not qualify original WhatsHap execution with CRAM.
 
-Windows compiled all project/test sources and passed 60 focused unit tests with
-no failures, errors or skips (12 VCF, 12 alignment and 36 existing genotype tests).
+Windows compiled all project/test sources and passed 74 focused unit tests with
+no failures, errors or skips (12 VCF, 12 alignment, 14 runtime and 36 existing genotype tests).
 All four complete original input/output VCF pairs from both releases passed
 native checks, including zero outcomes. The packaged Java alignment checks also
 passed all four complete BAM input/index/output cases from the original 2.3/2.4
@@ -68,6 +68,21 @@ in [run 46431525154](https://github.com/robbyjo/OmicsMatic/actions/runs/46431525
 The workflow now includes the 12 new alignment tests; Linux qualification of
 that addition remains pending. This is a development checkpoint, not an admitted
 complete execution adapter.
+
+`WhatsHapRuntime` independently checks every selected installed wheel payload
+against its original archive and every release source file against the packaged
+release manifest. Only top-level pip-rewritten distribution `RECORD` files are
+excepted; nested vendored records must retain their original bytes. Archive
+members are read completely with CRC checks. The installed layout rejects extra
+code and undeclared links, checks exact CPython 3.11.11 venv configuration and
+retains the venv interpreter alias when building an invocation. The configuration
+contract follows the [original CPython implementation](https://github.com/python/cpython/blob/v3.11.11/Lib/venv/__init__.py).
+Complete captured tree, metadata, archive and host executable identities are
+rechecked before a bound runtime can be reused. The host standard library,
+operating-system loader and shared libraries remain trusted host prerequisites;
+this reader does not authenticate a producer or perform scientific analysis.
+The revised setup requires a new runtime; do not refresh old bindings. Linux
+runtime-verifier execution is pending this checkpoint's controlled validation.
 
 The 250-paper catalog remains 200 scoped families (37 native, 163 upstream),
 2070 reviewed uses and 674 pending uses. Next implement the typed complete-cohort

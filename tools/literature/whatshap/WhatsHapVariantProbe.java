@@ -8,6 +8,11 @@ import java.util.Map;
 public final class WhatsHapVariantProbe {
     private WhatsHapVariantProbe() { }
     public static void main(String[] args)throws Exception {
+        if(args.length==3&&args[0].equals("--runtime-binding")) {
+            var bound=WhatsHapRuntime.open(Path.of(args[1]),args[2],WhatsHapRuntime.Limits.defaults(),()->{});
+            bound.verify(()->{});
+            System.out.println(NextflowJson.json(Map.of("status","PASS_INDEPENDENT_COMPLETE_ORIGINAL_RUNTIME_PAYLOADS","edition",bound.edition(),"interpreter_alias_retained",bound.command("--version").get(0).equals(bound.python().toString()),"installed_entries",bound.venvTree().size(),"source_entries",bound.sourceTree().size(),"host_standard_library_and_loader_independently_sealed",false,"execution_adapter_admitted",false)));return;
+        }
         if(args.length==4&&args[0].equals("--alignments")) {
             var limits=new WhatsHapAlignments.Limits(10000000,100000,100000,100000000,1000000000);
             var inspection=WhatsHapAlignments.inspect(Path.of(args[1]),Path.of(args[2]),null,null,limits,()->{});

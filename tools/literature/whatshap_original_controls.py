@@ -24,19 +24,23 @@ def main():
   return record/'stdout'
  def copied(name):
   target=inputs/name;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source/name,target);return target
+ producing_jar=None;runtime_checks=[]
+ def native_runtime_check():
+  output=run([a.java,'-Xmx512m','-cp',str(a.probe_classes)+os.pathsep+str(a.jar),'org.jlinalg.cli.WhatsHapVariantProbe','--runtime-binding',a.binding,binding['edition']]);result=json.loads(output.read_bytes());require(result['status']=='PASS_INDEPENDENT_COMPLETE_ORIGINAL_RUNTIME_PAYLOADS'and result['edition']==binding['edition']and result['interpreter_alias_retained'],'Independent original runtime admission differs');runtime_checks.append(result)
+ if a.jar is not None:producing_jar=pin(a.jar);native_runtime_check()
  short=inputs/'short-genome';short.mkdir();fasta=copied('short-genome/short-ref.fasta');vcf=copied('short-genome/short.vcf');sam=copied('short-genome/short.sam');bam=short/'short.bam'
  original_vcf=copied('haplotag_2.vcf.gz');copied('haplotag_2.vcf.gz.tbi');original_bam=copied('haplotag.bam');copied('haplotag.bam.bai')
  positive_fasta=copied('random0.fasta');positive_vcf=copied('indels.vcf');positive_sam=copied('indels.sam');positive_bam=inputs/'indels.bam'
  pysam.faidx(str(fasta));pysam.view('-b','-o',str(bam),str(sam),catch_stdout=False);pysam.index(str(bam));pysam.faidx(str(positive_fasta));pysam.view('-b','-o',str(positive_bam),str(positive_sam),catch_stdout=False);pysam.index(str(positive_bam))
  original_pins={str(x.relative_to(root)):pin(x)for x in inputs.rglob('*')if x.is_file()};phased=root/'phased.vcf';read_list=root/'phased-reads.tsv'
- run([python,'-I','-B','-m','whatshap','phase','--reference',fasta,'--output',phased,'--output-read-list',read_list,vcf,bam])
+ zero_stdout=run([python,'-I','-B','-m','whatshap','phase','--reference',fasta,'--output',phased,'--output-read-list',read_list,vcf,bam])
  def variants(path):
   with pysam.VariantFile(path)as file:return list(file.header.samples),[(r.contig,r.pos,r.ref,r.alts,r.id,{s:tuple(sorted((repr(x)for x in r.samples[s]['GT'])))for s in file.header.samples})for r in file]
  require(variants(vcf)==variants(phased),'Original trusted-genotype phase changed the complete literal variant/allele/sample population')
  with pysam.VariantFile(phased)as file:phased_calls=sum(call.phased and call.get('PS')is not None for row in file for call in row.samples.values())
  require(phased_calls==0,'Original RG-less default control changed its observed no-sample outcome')
  zero_case=dict(label='whole-original-short-genome-no-RG-default',phased_calls=phased_calls,source_warning="Sample 'sample' not found in any BAM/CRAM file.",no_identifier_or_flag_repair=True)
- require(zero_case['source_warning']in(processes/'001/stderr').read_text(),'Missing original absent-sample diagnostic')
+ require(zero_case['source_warning']in(zero_stdout.parent/'stderr').read_text(),'Missing original absent-sample diagnostic')
  phased=root/'phased-positive.vcf';read_list=root/'positive-phased-reads.tsv'
  run([python,'-I','-B','-m','whatshap','phase','--reference',positive_fasta,'--output',phased,'--output-read-list',read_list,positive_vcf,positive_bam])
  require(variants(positive_vcf)==variants(phased),'Original positive phase changed the complete variant/allele/sample population')
@@ -57,12 +61,14 @@ def main():
    for row in second:
     if row.has_tag('HP'):require(int(row.query_name[-1])==row.get_tag('HP'),'Original truth-labelled haplotag differs')
   populations.append(dict(label=label,alignment_records=len(first),assigned_reads=assigned))
- native=[];producing_jar=None
+ native=[];native_bam=[]
  if a.jar is not None:
-  producing_jar=pin(a.jar)
   for before,after,label in[(vcf,root/'phased.vcf','zero'),(positive_vcf,phased,'positive')]:
    output=run([a.java,'-Xmx512m','-cp',str(a.probe_classes)+os.pathsep+str(a.jar),'org.jlinalg.cli.WhatsHapVariantProbe',before,after]);result=json.loads(output.read_bytes());require(result['variants']==len(variants(before)[1])and result['phased_heterozygotes']==(0 if label=='zero'else phased_calls),'Whole native/original VCF population differs');native.append(dict(case=label,result=result))
+  for before,after,expected in[(positive_bam,tagged,2),(original_bam,root/'tagged-original-no-reference.bam',20)]:
+   output=run([a.java,'-Xmx512m','-cp',str(a.probe_classes)+os.pathsep+str(a.jar),'org.jlinalg.cli.WhatsHapVariantProbe','--alignments',before,Path(str(before)+'.bai'),after]);result=json.loads(output.read_bytes());require(result['records']==expected and result['primary_tagged']==expected and result['per_contig_mapped_index_populations_verified'],'Whole native/original BAM population differs');native_bam.append(result)
+  native_runtime_check()
   require(pin(a.jar)==producing_jar,'Actual producing JAR changed')
  require(all(pin(root/name)==value for name,value in original_pins.items()),'Whole captured original inputs changed')
- write(root/'COMPLETED.json',dict(status='ORIGINAL_WHATSHAP_WHOLE_FIXTURES_EXECUTED',edition=binding['edition'],commands=len(commands),original_tool_commands=4,native_vcf_commands=len(native),producing_jar=producing_jar,native_vcf_comparisons=native,phased_calls=phased_calls,zero_case=zero_case,populations=populations,all_whole_input_records_retained=True,no_original_source_or_package_patches=True,external_input_subsets=False,biological_replication=False,native_adapter_qualified=False,catalog_credit=0));print(json.dumps(dict(edition=binding['edition'],phased_calls=phased_calls,zero_case=zero_case,populations=populations,native_vcf=native)))
+ write(root/'COMPLETED.json',dict(status='ORIGINAL_WHATSHAP_WHOLE_FIXTURES_EXECUTED',edition=binding['edition'],commands=len(commands),original_tool_commands=4,native_vcf_commands=len(native),native_bam_commands=len(native_bam),native_runtime_commands=len(runtime_checks),producing_jar=producing_jar,native_vcf_comparisons=native,native_bam_comparisons=native_bam,native_runtime_checks=runtime_checks,phased_calls=phased_calls,zero_case=zero_case,populations=populations,all_whole_input_records_retained=True,no_original_source_or_package_patches=True,external_input_subsets=False,biological_replication=False,native_adapter_qualified=False,catalog_credit=0));print(json.dumps(dict(edition=binding['edition'],phased_calls=phased_calls,zero_case=zero_case,populations=populations,native_vcf=native,native_bam=native_bam,native_runtime=runtime_checks)))
 if __name__=='__main__':main()

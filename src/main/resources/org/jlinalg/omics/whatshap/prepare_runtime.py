@@ -101,8 +101,9 @@ def verify_wheels(wheels,site):
             for entry in archive.infolist():
                 if entry.is_dir():continue
                 relative=member(entry.filename).as_posix();require(relative not in members,'Repeated original wheel member');members.add(relative)
-                # pip rewrites RECORD when creating its own complete installed inventory.
-                if relative.endswith('.dist-info/RECORD'):continue
+                # Only a top-level distribution RECORD is rewritten by pip.
+                # Vendored RECORD files remain original wheel payloads.
+                if relative.count('/')==1 and relative.endswith('.dist-info/RECORD'):continue
                 require('.data/'not in relative,'Unqualified wheel installation layout; no partial package substitution')
                 target=site/relative;require(target.is_file()and not target.is_symlink(),'Missing original installed wheel payload: '+relative)
                 value=hashlib.sha256();size=0
@@ -134,6 +135,7 @@ def main():
         if args.edition not in profiles['editions']:raise Unavailable('Only explicit original WhatsHap2.3/2.4 releases are prepared by this profile; no substitution')
         if platform.system()!='Linux'or platform.machine()not in['x86_64','AMD64']or platform.python_implementation()!='CPython'or platform.python_version()!=profiles['python_version']:
             raise Unavailable('Require permitted Linux x86_64 CPython'+profiles['python_version']+'; no host/version substitution or local WSL setup')
+        os.umask(0o022)  # Reproducible private-tree payload modes; root stays 0700.
         supplied=args.out.absolute();require(not supplied.exists()and supplied.parent.resolve()==supplied.parent,'Require a NEW canonical private output path')
         supplied.mkdir(mode=0o700);root=supplied.resolve();require(stat.S_IMODE(root.stat().st_mode)==0o700,'Private setup root must be0700')
         edition=profiles['editions'][args.edition];selection=profiles['common_wheels']+[edition['wheel']];offline=None if args.offline_archives is None else args.offline_archives.resolve()

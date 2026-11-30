@@ -25,6 +25,7 @@ jobs:
           bash gradlew -I tools/literature/bismark-central.init.gradle
           test --tests 'org.jlinalg.cli.WhatsHapVariantsTest'
           --tests 'org.jlinalg.cli.WhatsHapAlignmentsTest'
+          --tests 'org.jlinalg.cli.WhatsHapRuntimeTest'
           --tests 'org.jlinalg.genetics.EagleGenotypesTest'
           executableJar --max-workers=2 --no-daemon --console plain
       - uses: actions/upload-artifact@v4
