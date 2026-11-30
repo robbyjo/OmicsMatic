@@ -56,3 +56,8 @@ cases, refused all seven original failure cases, and refused an invalid-final-
 input cohort and a late output-capacity failure. The source cases include a
 3,402-case signed-slicing grid and both complete 10,000-read original public
 FASTQs under three parameter settings each. See the [qualification receipt](literature/bismark-paused-checkpoint/YAP-READ-SPLIT-QUALIFICATION-20261130.json).
+
+Temporary compiler/control outputs and all four CI artifacts were removed after
+qualification publication. Source, licences and workflow histories remain.
+Run the committed manual source-comparison workflow fresh to regenerate the
+controls; previous temporary artifacts are intentionally unavailable.

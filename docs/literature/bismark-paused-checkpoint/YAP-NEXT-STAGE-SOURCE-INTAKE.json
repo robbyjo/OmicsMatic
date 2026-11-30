@@ -1,0 +1,22 @@
+{
+  "status": "ACTIVE_ORIGINAL_SOURCE_FOR_REMAINING_YAP_FRAMEWORK_NOT_A_RUNTIME_INSTALLATION",
+  "allcools": {
+    "version": "1.0.8",
+    "path": "ALLCools-1.0.8.tar.gz",
+    "bytes": 689030,
+    "sha256": "70cd0cadd4e105b87e7e53ac45465fc035067eb9e9ec31bb53ffe2b4abca02f9",
+    "url": "https://files.pythonhosted.org/packages/82/2d/91be4da7b163967b579bc7fc34c1cd62dddc2ebdf39f485457547df38668/ALLCools-1.0.8.tar.gz"
+  },
+  "picard": {
+    "version": "3.0.0",
+    "status": "OFFICIAL_RELEASE_METADATA_ONLY_NO_JAR_DOWNLOADED_OR_RUN",
+    "url": "https://github.com/broadinstitute/picard/releases/download/3.0.0/picard.jar",
+    "expected_release_bytes": 19908878,
+    "sha256": "NOT_YET_OBTAINED"
+  },
+  "source_findings": [
+    "ALLCools bam-to-allc/extract-allc selected modules use numpy/pandas/pysam plus complete package modules. The actual CLI also probes tabix, bgzip and bedtools.",
+    "Existing AlignmentToolsCli is pinned to Picard3.5.0, so it does not establish Picard3.0 behavior.",
+    "cemba_data1.6.8 full module and one/two-pass templates remain in retained original archive build/tool-audit-937/source-download-1/cemba168.tar.gz."
+  ]
+}

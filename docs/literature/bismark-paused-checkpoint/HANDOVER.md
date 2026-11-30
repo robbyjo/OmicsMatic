@@ -24,8 +24,14 @@ Active next-stage ALLCools1.0.8 source and exact restore notes are retained in
 were inspected; no JAR was downloaded or run. The existing Picard3.5.0 profile
 and prepared ALLCools count APIs cannot substitute for these source stages.
 ALLCools' CLI probes tabix/bgzip/bedtools; use separate permitted setup or SKIP3.
-The original SAMtools1.9 sources remain active in the prior source bank. Keep
-local WSL disabled. This component added no family or review credit.
+The original SAMtools1.9 sources remain active in the prior source bank. Exact
+public restore URLs/hashes and current installation status are recorded in
+[YAP-NEXT-STAGE-SOURCE-INTAKE.json](YAP-NEXT-STAGE-SOURCE-INTAKE.json). Keep local
+WSL disabled. This component added no family or review credit.
+
+Temporary compiler/control outputs were removed after qualification publication,
+and all four CI artifacts were retired. See
+[CLEANUP-20261130-YAP-READ-SPLIT.json](CLEANUP-20261130-YAP-READ-SPLIT.json).
 
 ## Current qualified mapping milestone (2026-11-30)
 
