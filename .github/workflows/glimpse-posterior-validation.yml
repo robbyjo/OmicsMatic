@@ -1,0 +1,111 @@
+name: Validate native GLIMPSE posterior association against original tools
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            gradle
+            tools/literature
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Compile native components and full focused suite
+        run: >-
+          bash gradlew -I tools/literature/bismark-central.init.gradle
+          test --tests org.jlinalg.cli.GlimpsePosteriorsTest
+          --tests org.jlinalg.cli.GlimpseCsiTest --tests org.jlinalg.cli.GlimpseRequestTest
+          --tests org.jlinalg.cli.GlimpseRuntimeTest --tests org.jlinalg.cli.GlimpseChunksTest
+          --tests org.jlinalg.cli.WhatsHapDispatchTest
+          executableJar --max-workers=2 --no-daemon --console plain
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimpse-posterior-jar-${{ github.run_id }}
+          retention-days: 1
+          if-no-files-found: error
+          path: build/cli/omicsmatic-0.4.1.jar
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: glimpse-posterior-tests-${{ github.run_id }}
+          retention-days: 1
+          if-no-files-found: warn
+          path: build/test-results/test/**
+  whole-original-comparison:
+    needs: native-build
+    runs-on: ubuntu-22.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/literature/glimpse/
+            /tools/literature/glimpse_posterior_controls.py
+            /docs/literature/glimpse-runtime-validation/REQUEST-CSI-COMPONENT-STATUS.json
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11.11'
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimpse-posterior-jar-${{ github.run_id }}
+          path: ${{ runner.temp }}/native-jar
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimpse-imputation-1.1.1-46496083105
+          run-id: 46496083105
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/original-1.1.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimpse-imputation-2.0.1-46496083105
+          run-id: 46496083105
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/original-2.0.1
+      - name: Install original independent comparison tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y bcftools tabix
+      - name: Compile whole-file component drivers
+        run: >-
+          javac --release 17 -encoding UTF-8 -Xlint:all -Werror
+          -cp '${{ runner.temp }}/native-jar/omicsmatic-0.4.1.jar'
+          -d '${{ runner.temp }}/probe-classes'
+          tools/literature/glimpse/GlimpsePosteriorsProbe.java
+          tools/literature/glimpse/GlimpseBcfProbe.java
+          tools/literature/glimpse/GlimpseCsiProbe.java
+      - name: Compare every original record and test original HTSlib index queries
+        run: >-
+          python -B tools/literature/glimpse_posterior_controls.py
+          --original1 '${{ runner.temp }}/original-1.1.1/original-results'
+          --original2 '${{ runner.temp }}/original-2.0.1/original-results'
+          --jar '${{ runner.temp }}/native-jar/omicsmatic-0.4.1.jar'
+          --java "$JAVA_HOME/bin/java"
+          --probe-classes '${{ runner.temp }}/probe-classes'
+          --identities docs/literature/glimpse-runtime-validation/REQUEST-CSI-COMPONENT-STATUS.json
+          --out '${{ runner.temp }}/posterior-controls'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: glimpse-posterior-comparison-${{ github.run_id }}
+          retention-days: 1
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/posterior-controls/*.json
+            ${{ runner.temp }}/posterior-controls/WARNINGS.md
+            ${{ runner.temp }}/posterior-controls/commands/**

@@ -36,6 +36,20 @@ before claiming the P078 ancIBD input role. Neither run reproduces an author
 recipe or establishes biological accuracy; GLIMPSE remains pending with zero
 new catalog or paper-review credit.
 
+A native paired GT/GP association component now preserves all 929,834 solved
+genotypes and original probability payloads in the complete GLIMPSE1 baseline.
+The focused Windows suite passes 55 tests. This component copies the supplied
+target GT; it does not phase or estimate probabilities. It preserves the
+upstream legacy `GP Number=3` declaration, Float32 bits, missing values and
+vector ends. It writes a complete CSI index from the finalized BCF bytes and
+audits every original and output record. Mismatched sample order, alleles,
+record populations, corrupted indexes or capacity failures admit no completed
+prefix. Its [development status](literature/glimpse-runtime-validation/POSTERIOR-COMPONENT-DEVELOPMENT.json)
+identifies the read-only author recipe and records the initial failures and
+corrections. Independent Linux comparison with original `bcftools annotate`
+and HTSlib overlap queries is pending. The whole imputation adapter remains
+unfinished.
+
 The [source audit](literature/glimpse-source-audit/SOURCE-REVIEW.json) replays all
 250 frozen primary XMLs. Three paper-tool uses span nine named paragraphs and
 two additional text contexts. P078's primary code-availability section names
