@@ -1,0 +1,534 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "status": "SCOPED_ORIGINAL_WGBS_AND_SINGLE_END_MAPPING_ADAPTER_QUALIFIED",
+  "qualified_source_commit": "1e0aeaf636918eea80612fe2667b7076dadef613",
+  "workflow_run": {
+    "id": 46383614248,
+    "url": "https://github.com/robbyjo/OmicsMatic/actions/runs/46383614248",
+    "conclusion": "success",
+    "successful_jobs": 6
+  },
+  "scope": "Prepared paired directional WGBS and independent single-end directional/PBAT mapping; explicit lanes, original per-sample deduplication before declared same-cell-type groups, extraction and complete native output checks. This is separate from the deposited YAP framework.",
+  "validation": {
+    "full_production_and_test_sources_compiled_on_windows_and_linux": true,
+    "focused_windows": {
+      "totals": {
+        "tests": 79,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1
+      },
+      "groups": {
+        "org.jlinalg.cli.BismarkBamsTest": {
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.cli.BismarkFastqsTest": {
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.cli.BismarkMappingRequestTest": {
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.cli.BismarkOriginalControlsTest": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 1
+        },
+        "org.jlinalg.cli.BismarkToolsCliTest": {
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.cli.NextflowProcessSnapshotsTest": {
+          "tests": 9,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.cli.NextflowProcessTest": {
+          "tests": 13,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.cli.NextflowSessionProcessTest": {
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.sequence.BismarkCytosinesTest": {
+          "tests": 19,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.sequence.BismarkOriginalCgReportTest": {
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.sequence.BismarkPaperCriteriaTest": {
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.sequence.FastaIndexesTest": {
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      }
+    },
+    "focused_linux": {
+      "totals": {
+        "tests": 79,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1
+      },
+      "groups": {
+        "org.jlinalg.cli.BismarkFastqsTest": {
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.cli.BismarkMappingRequestTest": {
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.cli.BismarkOriginalControlsTest": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 1
+        },
+        "org.jlinalg.cli.BismarkBamsTest": {
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.cli.BismarkToolsCliTest": {
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.cli.NextflowProcessSnapshotsTest": {
+          "tests": 9,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.cli.NextflowProcessTest": {
+          "tests": 13,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.cli.NextflowSessionProcessTest": {
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.sequence.BismarkCytosinesTest": {
+          "tests": 19,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.sequence.BismarkOriginalCgReportTest": {
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.sequence.BismarkPaperCriteriaTest": {
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.sequence.FastaIndexesTest": {
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      }
+    },
+    "original_runtime_junit_skip": "Optional BismarkOriginalControlsTest had no external saved controls in the isolated build job; the five separate original-runtime jobs executed and passed actual packaged comparisons.",
+    "full_project_test_suite_run": false,
+    "linux_actual_producing_jar": {
+      "bytes": 237910558,
+      "sha256": "5c2fd09dc1808d5bb79a371a9aee3524856378a1d8cd847546f55511ce70fac2"
+    },
+    "windows_actual_producing_jar": {
+      "bytes": 237910558,
+      "sha256": "5c2fd09dc1808d5bb79a371a9aee3524856378a1d8cd847546f55511ce70fac2"
+    },
+    "windows_current_packaged_native_audit": {
+      "original_complete_report_pairs_passed": 3,
+      "strict_reference_cg_rejects_non_cg_source_rows": true,
+      "note": "Executed after the CpG population change; subsequent changes affected only Linux process read recovery."
+    },
+    "whole_public_original_read_pairs": 10000,
+    "whole_original_control_roles": 15,
+    "complete_positive_cohorts": 10,
+    "group_report_pairs_compared_with_every_original_row": 30,
+    "negative_cohorts_refused": 20,
+    "positive_input_subsetting_or_original_tool_patching": false,
+    "whole_bam_comparison": "All SAM fields and duplicate multiplicities compared; auxiliary-field ordering and record ordering canonicalized only in independent witnesses. Raw BAMs were not repaired.",
+    "whole_report_comparison": "Every original coverage and genome-wide row compared as a complete multiset with raw field values preserved.",
+    "independent_source_inputs": {
+      "YAP_two_pass_qualified": false,
+      "biological_analysis": false,
+      "original_inputs": {
+        "read1": {
+          "bytes": 2285692,
+          "sha256": "b0c7a62db761527278c68d4e533eeff7babb329bf91b7fb0767799812f2fb95c"
+        },
+        "read2": {
+          "bytes": 2288866,
+          "sha256": "a735eb9a8757c4225e97aa48dd9642bad95efe32b3134415aa8d32eb6312b2bb"
+        },
+        "reference": {
+          "bytes": 49270,
+          "sha256": "0a04f81952deb68c204e8ae67e0573cb97d348f18ab1b527630d57c294028cf5"
+        }
+      },
+      "read_counts": {
+        "read1": 10000,
+        "read2": 10000
+      },
+      "subset_performed": false
+    }
+  },
+  "profiles": [
+    {
+      "bismark_release_tag": "0.16.2",
+      "aligner": "bowtie2-2.4.1",
+      "job_id": 141729419405,
+      "positive_complete_cohorts": 2,
+      "complete_group_report_pairs_compared": 6,
+      "negative_cohorts_refused": 4,
+      "source_findings": null,
+      "temporary_artifact": {
+        "id": 15360058806,
+        "bytes": 286514746,
+        "sha256": "da75084fb85eb82336035bbc6cc285d91039bd8e6694d6881db4c92af73c2a5a"
+      },
+      "non_cg_reference_rows_unassessed_in_cpg_report": {
+        "ALL_CX": [
+          0,
+          0,
+          0
+        ],
+        "CG_ONLY": [
+          12,
+          10,
+          9
+        ]
+      }
+    },
+    {
+      "bismark_release_tag": "0.20.0",
+      "aligner": "bowtie2-2.3.0",
+      "job_id": 141729419369,
+      "positive_complete_cohorts": 2,
+      "complete_group_report_pairs_compared": 6,
+      "negative_cohorts_refused": 4,
+      "source_findings": {
+        "archive_tag": "0.20.0",
+        "original_mapper_banner": "0.19.1",
+        "paper_patch_resolved": false,
+        "source_line": "my $bismark_version = 'v0.19.1';",
+        "source_url": "https://raw.githubusercontent.com/FelixKrueger/Bismark/0.20.0/bismark"
+      },
+      "temporary_artifact": {
+        "id": 15360278465,
+        "bytes": 286695008,
+        "sha256": "25a8ea3bce8d65fc8336fe3293d6a16c99f46cf445ddd2d2dd94620ada737293"
+      },
+      "non_cg_reference_rows_unassessed_in_cpg_report": {
+        "ALL_CX": [
+          0,
+          0,
+          0
+        ],
+        "CG_ONLY": [
+          12,
+          10,
+          9
+        ]
+      }
+    },
+    {
+      "bismark_release_tag": "0.20.1",
+      "aligner": "bowtie2-2.3.0",
+      "job_id": 141729419318,
+      "positive_complete_cohorts": 2,
+      "complete_group_report_pairs_compared": 6,
+      "negative_cohorts_refused": 4,
+      "source_findings": null,
+      "temporary_artifact": {
+        "id": 15359354456,
+        "bytes": 286694754,
+        "sha256": "13eedb6fb00cee0289cdc391b94fa6195167a7a2b1ec1b8be29100e25d796674"
+      },
+      "non_cg_reference_rows_unassessed_in_cpg_report": {
+        "ALL_CX": [
+          0,
+          0,
+          0
+        ],
+        "CG_ONLY": [
+          12,
+          10,
+          9
+        ]
+      }
+    },
+    {
+      "bismark_release_tag": "0.20.0",
+      "aligner": "bowtie-1.3.1",
+      "job_id": 141729419430,
+      "positive_complete_cohorts": 2,
+      "complete_group_report_pairs_compared": 6,
+      "negative_cohorts_refused": 4,
+      "source_findings": {
+        "archive_tag": "0.20.0",
+        "original_mapper_banner": "0.19.1",
+        "paper_patch_resolved": false,
+        "source_line": "my $bismark_version = 'v0.19.1';",
+        "source_url": "https://raw.githubusercontent.com/FelixKrueger/Bismark/0.20.0/bismark"
+      },
+      "temporary_artifact": {
+        "id": 15360033169,
+        "bytes": 169828741,
+        "sha256": "f28557049d1a3e4322074c1070272a95dc29148b5d2ed9ad6bc51a3172bf4b16"
+      },
+      "non_cg_reference_rows_unassessed_in_cpg_report": {
+        "ALL_CX": [
+          0,
+          0,
+          0
+        ],
+        "CG_ONLY": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "bismark_release_tag": "0.20.1",
+      "aligner": "bowtie-1.3.1",
+      "job_id": 141729419377,
+      "positive_complete_cohorts": 2,
+      "complete_group_report_pairs_compared": 6,
+      "negative_cohorts_refused": 4,
+      "source_findings": null,
+      "temporary_artifact": {
+        "id": 15360562259,
+        "bytes": 169829391,
+        "sha256": "7810b884ae3670e329475b8789d837579147023abb8255f343d6e945815320f2"
+      },
+      "non_cg_reference_rows_unassessed_in_cpg_report": {
+        "ALL_CX": [
+          0,
+          0,
+          0
+        ],
+        "CG_ONLY": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "committed_source_identities": {
+    ".github/workflows/bismark-mapping-validation.yml": {
+      "bytes": 5198,
+      "sha256": "d3faeb78997bb5d40934c802787c674332bb7dbfd5188e3ed0b728ab44f48fb3"
+    },
+    "src/main/java/org/jlinalg/cli/BismarkBams.java": {
+      "bytes": 3491,
+      "sha256": "3fa22f20b79d3035bcc74f14267c4ddb025ac60e4a3a6ce388562b1ac499ee2f"
+    },
+    "src/main/java/org/jlinalg/cli/BismarkFastqs.java": {
+      "bytes": 4043,
+      "sha256": "72bbedc06ba7374974664df22f7e0bf918991bcc422b530b6a453efdeb25809a"
+    },
+    "src/main/java/org/jlinalg/cli/BismarkMappingRequest.java": {
+      "bytes": 8172,
+      "sha256": "b52c8ef2de50d29be4dea004f94431ec14dca6a5ca1fba5314c33b732540a2c2"
+    },
+    "src/main/java/org/jlinalg/cli/BismarkMappingWorkflow.java": {
+      "bytes": 21188,
+      "sha256": "25387d36728e4c57ef5ee1ec7d63ebbcde6b8549078e7db652cb552b011ddc6e"
+    },
+    "src/main/java/org/jlinalg/cli/BismarkRuntime.java": {
+      "bytes": 9522,
+      "sha256": "36df330218c25d7beb589dc1a5a2c24935507274679daf379275d43ccfc7fa8b"
+    },
+    "src/main/java/org/jlinalg/cli/BismarkToolsCli.java": {
+      "bytes": 17774,
+      "sha256": "09870b67c49b684d0e79ae14ea327c3255e20190e21ea95477daca6e76ddbae0"
+    },
+    "src/main/java/org/jlinalg/cli/NextflowProcess.java": {
+      "bytes": 30844,
+      "sha256": "420fcb072efa454d53e5f7663056ae3c9cdffc4738bd61d14f400fdb690e40c4"
+    },
+    "src/main/java/org/jlinalg/sequence/BismarkCytosines.java": {
+      "bytes": 19823,
+      "sha256": "2dffac9f2da73ccb7f2838cffcb9c6e23c8f51d3eab0980d8796e8960dc9b238"
+    },
+    "src/main/java/org/jlinalg/sequence/BismarkPaperCriteria.java": {
+      "bytes": 7748,
+      "sha256": "b646190886f6a820ea7eaf9275f3be6faa7ebba0da18dfa267e452a3cc5d02a6"
+    },
+    "src/main/java/org/jlinalg/sequence/FastaIndexes.java": {
+      "bytes": 7027,
+      "sha256": "9430d1dbe4c5751f39f7913c863fa0fdc7de53f6ba9278e0caeaa875a3b8be76"
+    },
+    "src/main/resources/org/jlinalg/omics/bismark/PROFILES.json": {
+      "bytes": 402417,
+      "sha256": "3d9de2c51126b390c708d91b585be66cf4b5af1c8fa669960c97809888bbaa43"
+    },
+    "src/main/resources/org/jlinalg/omics/bismark/mapping-request-example.json": {
+      "bytes": 1953,
+      "sha256": "bea99c487cd0c514ca7b34a7feaf1d77fc7949b2877db6080525c68f2f5afef0"
+    },
+    "src/main/resources/org/jlinalg/omics/bismark/prepare_runtime.py": {
+      "bytes": 15587,
+      "sha256": "a97b60eb2fa52d29b3f3200b5606fca48388a08281552fce6faa0de2ebdda769"
+    },
+    "src/test/java/org/jlinalg/cli/BismarkBamsTest.java": {
+      "bytes": 2919,
+      "sha256": "362f147b2977aec4b0425e825d12fbfdc75fe8b2c3d033022bba6916aa765cc9"
+    },
+    "src/test/java/org/jlinalg/cli/BismarkFastqsTest.java": {
+      "bytes": 2909,
+      "sha256": "5644c51565eecdabd1fd3170f5525bc9e77748d5960d7f7f26c815a0253888f1"
+    },
+    "src/test/java/org/jlinalg/cli/BismarkMappingRequestTest.java": {
+      "bytes": 6007,
+      "sha256": "bbaec2b6f1a0f50ceeb27eb8e031c0b1ad8022beff42ba36ced89b73f4627a70"
+    },
+    "src/test/java/org/jlinalg/cli/BismarkOriginalControlsTest.java": {
+      "bytes": 4112,
+      "sha256": "78745276b2baaed2de76547283cbcea1f0ac78f41379fa65e6a79719870a394c"
+    },
+    "src/test/java/org/jlinalg/cli/BismarkToolsCliTest.java": {
+      "bytes": 7348,
+      "sha256": "11fe3902865816bf75544e273d8d6b2a65c65bba238b6b463bbab39a47f1e84e"
+    },
+    "src/test/java/org/jlinalg/cli/NextflowProcessSnapshotsTest.java": {
+      "bytes": 4136,
+      "sha256": "441319d1e8c18292dba0c95c8a2cc6b56c42c1816aa3009041ecb33ec465cba7"
+    },
+    "src/test/java/org/jlinalg/cli/NextflowProcessTest.java": {
+      "bytes": 6682,
+      "sha256": "7470eeb232f692cdda6e7911f72669696ecf205d7931163cb9bb5c80a24d8d61"
+    },
+    "src/test/java/org/jlinalg/cli/NextflowSessionProcessTest.java": {
+      "bytes": 2724,
+      "sha256": "a0eed47e7badf6a6a65c5ee411edd11dbae58f5f07385e5a9e6da7f7330fdb3d"
+    },
+    "src/test/java/org/jlinalg/sequence/BismarkCytosinesTest.java": {
+      "bytes": 13384,
+      "sha256": "cb4daa985eb337b698c551386d63b55b5922963f49db46d9ea9eadf93d360db2"
+    },
+    "src/test/java/org/jlinalg/sequence/BismarkOriginalCgReportTest.java": {
+      "bytes": 4023,
+      "sha256": "e476f29428af8b3ff071e7643ab4708d082e50fd0f0933ed293718a613261af8"
+    },
+    "src/test/java/org/jlinalg/sequence/BismarkPaperCriteriaTest.java": {
+      "bytes": 5613,
+      "sha256": "0d404305576fed5f71c3a8dae73910e01a9ac4248d00c96f37b93efbb08a2d23"
+    },
+    "src/test/java/org/jlinalg/sequence/FastaIndexesTest.java": {
+      "bytes": 4330,
+      "sha256": "196263b5d036a05b8784f26a9b69e5d951bf863a7f159b5c8de5bcc2b19d725e"
+    },
+    "tools/literature/bismark_audit_controls.py": {
+      "bytes": 5008,
+      "sha256": "125cc3ad7501191cf0d9a4e0e903ebab4781bb311c7bd191b5ee946fda91e8f7"
+    },
+    "tools/literature/bismark_build_prerequisites.py": {
+      "bytes": 3632,
+      "sha256": "1c445757c0885d3efe066b4a87e4c1efac5130ed2a0749d18c8c48831a37f00a"
+    },
+    "tools/literature/bismark_existing_controls.py": {
+      "bytes": 3465,
+      "sha256": "4cdc2c1a65502bd231a143e67b658790309de948e0476e71c78899972a9942aa"
+    },
+    "tools/literature/bismark_mapping_controls.py": {
+      "bytes": 18722,
+      "sha256": "ff558be66c0988aab2ec6470306e8f51fe0546800fc0721ff900ca8e3d427f19"
+    },
+    "tools/literature/bismark_original_controls.py": {
+      "bytes": 11054,
+      "sha256": "aa7ee83fb247050f028763acb0d3679d3ef84c75c9b806b895c8d1e04b0b2867"
+    }
+  },
+  "resolved_findings": [
+    "Fenced process status metrics by process start time and terminal state; procfs read errors require independent exit/disappearance/PID-reuse evidence. Live unreadable tasks still fail. Linux real-process ownership, capacity and cleanup tests passed.",
+    "Original default CpG-file coverage may contain non-CG reference calls. The explicit ORIGINAL_CPG_FILES API validates and retains all rows/counts, reconciles eligible reference-CG sites, and exposes non-CG rows as unassessed with warnings. The original strict reference-CG audit still rejects such rows. Complete unmodified original report files are committed regression fixtures."
+  ],
+  "prior_attempts": [
+    {
+      "run_id": 46379554612,
+      "head_sha": "03a13e7847bb5e2b7fe58b658e32c8bb68f1bf60",
+      "conclusion": "failure",
+      "findings": "Two Bowtie1 profiles passed; one profile exposed an exiting-process metrics race, and two profiles exposed the original CpG-file/reference-context discrepancy."
+    },
+    {
+      "run_id": 46381972902,
+      "head_sha": "28773743846e329952e0c243323423a603774ae7",
+      "conclusion": "failure",
+      "findings": "Four profiles passed; one profile exposed an open-procfs-descriptor ESRCH read race. Fixed and all five profiles rerun successfully at the qualified source commit."
+    }
+  ],
+  "warnings_and_required_actions": [
+    "Use a newly built project JAR and a separately permitted completed Linux x86_64 runtime. Keep local WSL disabled. Analysis never installs or downloads tools.",
+    "Missing or forbidden exact prerequisites: SKIP3, skip dependent analysis and supply permitted setup/offline prerequisites. Invalid input, integrity, process or complete-cohort capacity failures: FAIL2, no completed prefix; inspect retained warnings and logs and rerun to a new output.",
+    "The original 0.20.0 archive mapper reports v0.19.1. Preserve that source finding; the papers bare 0.20/2.3 labels do not establish exact patches.",
+    "Do not discard, relabel or repair non-CG reference calls from the original CpG coverage files. They remain unassessed by the reference-CG genome report; inspect them before biological interpretation.",
+    "Public software controls deliberately reuse complete original input files as lanes and sample controls. They do not establish biological sample independence, donor/reference provenance, preprocessing, lambda conversion or paper-specific QC."
+  ],
+  "remaining_work": [
+    "Implement and separately qualify deposited YAP one-pass/two-pass roles, with R1 PBAT and R2 directional mapping, the original splitting/contact behavior and Picard deduplication rather than Bismark deduplication.",
+    "Preserve the deposited two-pass Bowtie1 versus primary-Methods Bowtie2 discrepancy and require an explicit engine basis; do not silently select a historical paper patch.",
+    "Complete Bismark catalog/main-command admission and reviewed-role gates; this milestone adds no family or review credit.",
+    "Continue the remaining tool families in the 250-paper goal."
+  ],
+  "catalog_credit": {
+    "new_families": 0,
+    "new_reviewed_observations": 0
+  },
+  "generated_software_outputs": "Temporary compiler, test, control outputs and GitHub artifacts are disposable after qualification publication. See the separate cleanup receipt.",
+  "cleanup_receipt": "CLEANUP-20261130-MAPPING-QUALIFICATION.json",
+  "whole_goal_complete": false
+}

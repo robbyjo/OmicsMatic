@@ -1,3 +1,21 @@
+## Current qualified mapping milestone (2026-11-30)
+
+The scoped original WGBS/single-end adapter passed all five original software
+profiles in run [46383614248](https://github.com/robbyjo/OmicsMatic/actions/runs/46383614248)
+at source `1e0aeaf636918eea80612fe2667b7076dadef613`. Windows and Linux each passed
+78 focused tests with one optional saved-controls JUnit skip. Separate original
+runtime jobs passed ten complete cohorts, thirty group report pairs and twenty
+negative cases. See [MAPPING-QUALIFICATION-20261130.json](MAPPING-QUALIFICATION-20261130.json)
+for exact scope, source/JAR identities, original-source discrepancies and limits.
+The earlier checkpoint below is historical.
+
+Next: qualify the deposited YAP one/two-pass framework before catalog admission.
+Keep R1 PBAT and R2 directional mapping separate; preserve Picard deduplication,
+source read splitting and contact behavior. Resolve the deposited Bowtie1 versus
+Methods Bowtie2 choice explicitly. Existing WGBS deduplication is not a YAP
+substitute. Keep local WSL disabled. No tool-family or review credit was added.
+Generated build/control outputs are disposable; cleanup is recorded separately.
+
 ## Current mapping checkpoint (2026-11-30)
 
 The original Bismark execution adapter is implemented as a development checkpoint.

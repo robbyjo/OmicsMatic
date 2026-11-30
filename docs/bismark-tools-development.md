@@ -1,6 +1,6 @@
 # Bismark integration in development
 
-**Upstream execution qualification and catalog admission are pending.** The native Java
+**Scoped WGBS/single-end execution is qualified; YAP and catalog admission remain pending.** The native Java
 component audits existing complete Bismark coverage/genome-wide report cohorts.
 It does not execute Bismark or reproduce a paper. Use its explicit class entry
 point from a newly built project JAR:
@@ -59,12 +59,12 @@ The paper labels `0.20`/`2.3` do not establish exact patches. The deposited YAP
 two-pass template names Bowtie1 while its primary Methods name Bowtie2; an
 explicit engine decision and two-pass qualification remain necessary.
 
-The development mapping adapter is now available through the explicit class
-entry point below. Its full project compilation, 51 focused passing Windows
-tests (one optional original-runtime skip), and packaged missing-runtime behavior
-have been checked. **It still requires independent upstream execution
-qualification; do not use this checkpoint as evidence of a validated mapping
-analysis.**
+The mapping adapter is available through the explicit class entry point below.
+Full project compilation and 78 focused tests passed on Windows and Linux, with
+one optional saved-controls JUnit skip on each. Five separate Linux original
+runtime profiles passed ten complete cohorts, thirty group report pairs and
+twenty negative cases. These are complete public software controls; donor data,
+biological QC and paper reproduction were not qualified.
 
 ```text
 java -cp omicsmatic-0.4.1.jar org.jlinalg.cli.BismarkToolsCli --request MAPPING_REQUEST.json --out NEW_DIRECTORY
@@ -78,4 +78,13 @@ lanes, deduplicates each sample, then combines explicitly declared replicates
 before extraction. It preserves source files and reports missing or forbidden
 Linux runtimes as SKIP3. It does not install during analysis or supply the YAP
 one-pass/two-pass framework. See the [mapping checkpoint](literature/bismark-paused-checkpoint/MAPPING-CHECKPOINT-20261130.json)
-for validation limits and remaining work.
+for historical context. See the [current qualification](literature/bismark-paused-checkpoint/MAPPING-QUALIFICATION-20261130.json) for validated scope and remaining work.
+
+Original CpG-file coverage can include non-CG reference calls. Mapping preserves
+and validates every raw coverage row and count. It reconciles eligible reference
+CpG sites against the complete CpG genome report, and lists the other calls as
+unassessed in `GROUPS.json` and prominent `WARNINGS.md` messages. Inspect these
+calls before biological interpretation; do not discard or relabel them. The
+standalone report audit still requires a strict reference-CG coverage population
+when its request declares `CG_ONLY`. The mapping API uses the separate explicit
+`ORIGINAL_CPG_FILES` population and keeps the distinction visible.
