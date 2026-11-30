@@ -206,7 +206,7 @@ def main():
         bismark_profiles = json.loads(bismark_file.with_name("PROFILES.json").read_text())
         yap_file = RESOURCE.parent / "yap168/PROFILES.json"
         yap = json.loads(yap_file.read_text())
-        source_spec = dict(yap["source"], archive={key: yap["source"][key] for key in ("bytes", "sha256")})
+        source_spec = dict(yap["source"], archive_type="tar", archive={key: yap["source"][key] for key in ("bytes", "sha256")})
         sam_spec = dict(bismark_profiles["packages"]["samtools-1.9-source"])
         sam_spec.update(sam_spec["archive"], filename="samtools-1.9.tar.bz2")
         downloads = root / "downloads"
