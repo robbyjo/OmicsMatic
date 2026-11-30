@@ -136,7 +136,7 @@ class Commands:
         self.environment = environment
         self.number = 0
 
-    def run(self, argv, cwd=None, seconds=600, pattern=None):
+    def run(self, argv, cwd=None, seconds=600, pattern=None, success_codes=(0,)):
         self.number += 1
         stem = self.root / ("command-%03d" % self.number)
         with stem.with_suffix(".stdout").open("xb") as stdout, stem.with_suffix(".stderr").open("xb") as stderr:
@@ -160,7 +160,7 @@ class Commands:
                     process.wait(timeout=10)
                 raise
         write(stem.with_suffix(".json"), {"argv": [str(arg) for arg in argv], "cwd": str(cwd or self.root), "exit_code": code})
-        if code:
+        if code not in success_codes:
             raise Unavailable("Original build/install/load command failed (%d); inspect %s logs" % (code, stem.name))
         if pattern is not None:
             text = (stem.with_suffix(".stdout").read_bytes() + stem.with_suffix(".stderr").read_bytes()).decode("utf-8")
@@ -258,7 +258,11 @@ def main():
         env["PATH"] = str(prefix / "bin") + ":" + str(binaries) + ":/usr/bin:/bin"
         commands.run([environments["cutadapt"] / "bin/python", "-B", "-m", "cutadapt", "--version"], pattern=r"^2\.10\s*$", seconds=60)
         commands.run([environments["cutadapt"] / "bin/python", "-B", "-m", "pip", "--isolated", "check"], seconds=60)
-        commands.run([java, "-jar", picard, "MarkDuplicates", "--version"], pattern=r"Version:3\.0\.0\s*$", seconds=60)
+        # This original Picard informational command returns1, including on a
+        # fully loaded Java runtime. Require both that exact exit and banner;
+        # ordinary build/install/analysis commands still require exit0.
+        commands.run([java, "-jar", picard, "MarkDuplicates", "--version"], pattern=r"Version:3\.0\.0\s*$", seconds=60,
+                     success_codes=(profile["version_probe_exit_codes"]["picard_MarkDuplicates_version"],))
         commands.run([bedtools, "--version"], pattern=r"^bedtools v2\.30\.0\s*$", seconds=60)
         commands.run([prefix / "bin/samtools", "--version"], pattern=r"^samtools 1\.9\s*$", seconds=60)
         for program in ("bgzip", "tabix"):

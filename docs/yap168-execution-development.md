@@ -45,6 +45,11 @@ unmodified original3.0.0 JAR. Complete environment inventories and version/load
 probes accompany the completed binding. Hashes and load probes establish
 prerequisites only; full command execution still needs qualification.
 
+The unchanged Picard3.0.0 `MarkDuplicates --version` command prints
+`Version:3.0.0` and returns1. Setup requires that exact informational exit and
+banner. Build, install and ordinary executable probes still require exit0;
+this exception does not apply to a MarkDuplicates analysis.
+
 **SKIP3 / exit3 means dependent analysis must be skipped.** Read the prominent
 `WARNINGS.md`, `FAILURE.json`, install plan and numbered command logs. Supply
 permitted exact offline files, build headers/compiler or supported runtimes and
