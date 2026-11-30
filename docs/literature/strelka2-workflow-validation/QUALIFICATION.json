@@ -1,0 +1,2227 @@
+{
+  "schema_version": 1,
+  "status": "PASS_SCOPED_COMPLETE_ORIGINAL_STRELKA2_WORKFLOWS",
+  "editions": [
+    "2.9.10"
+  ],
+  "java_tests": 70,
+  "primary_XMLs_checked": 250,
+  "source_roles": 3,
+  "named_contexts": 4,
+  "new_primary_reviews": 2,
+  "expanded_existing_roles": 1,
+  "valid_original_workflows": [
+    "whole-authored-two-library-pairs-shared-control",
+    "whole-original-candidates-and-forced",
+    "whole-original-cram21",
+    "whole-original-cram30",
+    "whole-original-demo-targeted-retained",
+    "whole-original-explicit-all-filtered-forced-target",
+    "whole-original-explicit-disabled-evs",
+    "whole-original-explicit-targets",
+    "whole-original-explicit-zero-call-target",
+    "whole-original-online-installed-targeted-retained",
+    "whole-original-wgs"
+  ],
+  "valid_workflow_records": {
+    "whole-original-demo-targeted-retained": {
+      "analysis": "build/tool-audit-936/packaged-qualification-2/whole-original-demo",
+      "capture_seal": {
+        "bytes": 17019,
+        "sha256": "834c6fc9f31670aae29ef221d395fa60507a589c6173667ea076c64c35052105"
+      },
+      "producer": {
+        "bytes": 237660144,
+        "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+      },
+      "native_input_audit": {
+        "alignment_record_appearances_across_all_pairs": 1656,
+        "all_source_inputs_preserved": true,
+        "complete_declared_pairs": [
+          {
+            "id": "whole-original-demo",
+            "normal": {
+              "all_original_records_scanned": true,
+              "complete_per_contig_mapped_index_population_verified": true,
+              "declared_reference_M5_checksums_verified": 0,
+              "every_possible_subinterval_index_proven": false,
+              "format": "BAM",
+              "mapped_records": 826,
+              "missing_sample_metadata_not_invented": true,
+              "read_groups_without_SM": 0,
+              "records": 827,
+              "records_without_RG": 827,
+              "records_without_available_SM_evidence": 827,
+              "reference_contigs_without_M5_identity_unassessed": [
+                "demo20"
+              ],
+              "reference_lookup": "explicit_literal_local_FASTA_only",
+              "reported_header_sample_labels": [
+                "NA12892"
+              ],
+              "sample": "NA12892",
+              "unmapped_records": 1
+            },
+            "relationship": "MATCHED_NORMAL",
+            "tumor": {
+              "all_original_records_scanned": true,
+              "complete_per_contig_mapped_index_population_verified": true,
+              "declared_reference_M5_checksums_verified": 0,
+              "every_possible_subinterval_index_proven": false,
+              "format": "BAM",
+              "mapped_records": 829,
+              "missing_sample_metadata_not_invented": true,
+              "read_groups_without_SM": 0,
+              "records": 829,
+              "records_without_RG": 829,
+              "records_without_available_SM_evidence": 829,
+              "reference_contigs_without_M5_identity_unassessed": [
+                "demo20"
+              ],
+              "reference_lookup": "explicit_literal_local_FASTA_only",
+              "reported_header_sample_labels": [
+                "NA12891"
+              ],
+              "sample": "NA12891",
+              "unmapped_records": 0
+            }
+          }
+        ],
+        "complete_original_call_regions": null,
+        "complete_supplied_variant_resources": {},
+        "reference_contigs": 1,
+        "shared_controls_counted_for_each_declared_pair": true
+      },
+      "native_variant_audit": {
+        "all_declared_pair_outputs": {
+          "pair-000001/somatic.indels.vcf.gz": {
+            "canonicalRecordsSha256": "575e5fde0efd992512c65c4ac67c4af8011ee5263cac59e5b84735807049314c",
+            "filterCounts": {
+              "PASS": 2
+            },
+            "filteredRecords": 0,
+            "finiteNumericValues": 20,
+            "kind": "INDEL",
+            "missingAlternateFractions": 0,
+            "passedRecords": 2,
+            "records": 2,
+            "referenceOnlyForcedRecords": 0,
+            "samples": [
+              "NORMAL",
+              "TUMOR"
+            ],
+            "tier1Fractions": 4,
+            "tierPairs": 12,
+            "zeroTier1Denominators": 0
+          },
+          "pair-000001/somatic.snvs.vcf.gz": {
+            "canonicalRecordsSha256": "c4246c0f0b645646004320f2bc121887959714a4af7f8764ee6631237db1ff28",
+            "filterCounts": {
+              "LowEVS": 1,
+              "PASS": 16
+            },
+            "filteredRecords": 1,
+            "finiteNumericValues": 68,
+            "kind": "SNV",
+            "missingAlternateFractions": 0,
+            "passedRecords": 16,
+            "records": 17,
+            "referenceOnlyForcedRecords": 0,
+            "samples": [
+              "NORMAL",
+              "TUMOR"
+            ],
+            "tier1Fractions": 34,
+            "tierPairs": 136,
+            "zeroTier1Denominators": 0
+          }
+        },
+        "declared_distinct_forced_sites": 0,
+        "no_original_rows_or_annotations_rewritten": true,
+        "records_across_complete_cohort": 19
+      }
+    },
+    "whole-original-online-installed-targeted-retained": {
+      "analysis": "build/tool-audit-936/packaged-qualification-online-1/whole-original-demo",
+      "capture_seal": {
+        "bytes": 17019,
+        "sha256": "c08a10b71dedfde3f1448e2b039825063392075de7eb6e8a3c46a87945435cbb"
+      },
+      "producer": {
+        "bytes": 237660144,
+        "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+      },
+      "native_input_audit": {
+        "alignment_record_appearances_across_all_pairs": 1656,
+        "all_source_inputs_preserved": true,
+        "complete_declared_pairs": [
+          {
+            "id": "whole-original-demo",
+            "normal": {
+              "all_original_records_scanned": true,
+              "complete_per_contig_mapped_index_population_verified": true,
+              "declared_reference_M5_checksums_verified": 0,
+              "every_possible_subinterval_index_proven": false,
+              "format": "BAM",
+              "mapped_records": 826,
+              "missing_sample_metadata_not_invented": true,
+              "read_groups_without_SM": 0,
+              "records": 827,
+              "records_without_RG": 827,
+              "records_without_available_SM_evidence": 827,
+              "reference_contigs_without_M5_identity_unassessed": [
+                "demo20"
+              ],
+              "reference_lookup": "explicit_literal_local_FASTA_only",
+              "reported_header_sample_labels": [
+                "NA12892"
+              ],
+              "sample": "NA12892",
+              "unmapped_records": 1
+            },
+            "relationship": "MATCHED_NORMAL",
+            "tumor": {
+              "all_original_records_scanned": true,
+              "complete_per_contig_mapped_index_population_verified": true,
+              "declared_reference_M5_checksums_verified": 0,
+              "every_possible_subinterval_index_proven": false,
+              "format": "BAM",
+              "mapped_records": 829,
+              "missing_sample_metadata_not_invented": true,
+              "read_groups_without_SM": 0,
+              "records": 829,
+              "records_without_RG": 829,
+              "records_without_available_SM_evidence": 829,
+              "reference_contigs_without_M5_identity_unassessed": [
+                "demo20"
+              ],
+              "reference_lookup": "explicit_literal_local_FASTA_only",
+              "reported_header_sample_labels": [
+                "NA12891"
+              ],
+              "sample": "NA12891",
+              "unmapped_records": 0
+            }
+          }
+        ],
+        "complete_original_call_regions": null,
+        "complete_supplied_variant_resources": {},
+        "reference_contigs": 1,
+        "shared_controls_counted_for_each_declared_pair": true
+      },
+      "native_variant_audit": {
+        "all_declared_pair_outputs": {
+          "pair-000001/somatic.indels.vcf.gz": {
+            "canonicalRecordsSha256": "575e5fde0efd992512c65c4ac67c4af8011ee5263cac59e5b84735807049314c",
+            "filterCounts": {
+              "PASS": 2
+            },
+            "filteredRecords": 0,
+            "finiteNumericValues": 20,
+            "kind": "INDEL",
+            "missingAlternateFractions": 0,
+            "passedRecords": 2,
+            "records": 2,
+            "referenceOnlyForcedRecords": 0,
+            "samples": [
+              "NORMAL",
+              "TUMOR"
+            ],
+            "tier1Fractions": 4,
+            "tierPairs": 12,
+            "zeroTier1Denominators": 0
+          },
+          "pair-000001/somatic.snvs.vcf.gz": {
+            "canonicalRecordsSha256": "c4246c0f0b645646004320f2bc121887959714a4af7f8764ee6631237db1ff28",
+            "filterCounts": {
+              "LowEVS": 1,
+              "PASS": 16
+            },
+            "filteredRecords": 1,
+            "finiteNumericValues": 68,
+            "kind": "SNV",
+            "missingAlternateFractions": 0,
+            "passedRecords": 16,
+            "records": 17,
+            "referenceOnlyForcedRecords": 0,
+            "samples": [
+              "NORMAL",
+              "TUMOR"
+            ],
+            "tier1Fractions": 34,
+            "tierPairs": 136,
+            "zeroTier1Denominators": 0
+          }
+        },
+        "declared_distinct_forced_sites": 0,
+        "no_original_rows_or_annotations_rewritten": true,
+        "records_across_complete_cohort": 19
+      }
+    },
+    "whole-original-wgs": {
+      "analysis": "build/tool-audit-936/workflow-matrix-1/whole-original-wgs/analysis",
+      "capture_seal": {
+        "bytes": 20676,
+        "sha256": "563fa440d9f711776ca912405b89a60b9374da4947c791230b6e721291fb0527"
+      },
+      "producer": {
+        "bytes": 237660144,
+        "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+      },
+      "native_input_audit": {
+        "alignment_record_appearances_across_all_pairs": 1656,
+        "all_source_inputs_preserved": true,
+        "complete_declared_pairs": [
+          {
+            "id": "original-demo",
+            "normal": {
+              "all_original_records_scanned": true,
+              "complete_per_contig_mapped_index_population_verified": true,
+              "declared_reference_M5_checksums_verified": 0,
+              "every_possible_subinterval_index_proven": false,
+              "format": "BAM",
+              "mapped_records": 826,
+              "missing_sample_metadata_not_invented": true,
+              "read_groups_without_SM": 0,
+              "records": 827,
+              "records_without_RG": 827,
+              "records_without_available_SM_evidence": 827,
+              "reference_contigs_without_M5_identity_unassessed": [
+                "demo20"
+              ],
+              "reference_lookup": "explicit_literal_local_FASTA_only",
+              "reported_header_sample_labels": [
+                "NA12892"
+              ],
+              "sample": "NA12892",
+              "unmapped_records": 1
+            },
+            "relationship": "MATCHED_NORMAL",
+            "tumor": {
+              "all_original_records_scanned": true,
+              "complete_per_contig_mapped_index_population_verified": true,
+              "declared_reference_M5_checksums_verified": 0,
+              "every_possible_subinterval_index_proven": false,
+              "format": "BAM",
+              "mapped_records": 829,
+              "missing_sample_metadata_not_invented": true,
+              "read_groups_without_SM": 0,
+              "records": 829,
+              "records_without_RG": 829,
+              "records_without_available_SM_evidence": 829,
+              "reference_contigs_without_M5_identity_unassessed": [
+                "demo20"
+              ],
+              "reference_lookup": "explicit_literal_local_FASTA_only",
+              "reported_header_sample_labels": [
+                "NA12891"
+              ],
+              "sample": "NA12891",
+              "unmapped_records": 0
+            }
+          }
+        ],
+        "complete_original_call_regions": null,
+        "complete_supplied_variant_resources": {},
+        "reference_contigs": 1,
+        "shared_controls_counted_for_each_declared_pair": true
+      },
+      "native_variant_audit": {
+        "all_declared_pair_outputs": {
+          "pair-000001/somatic.indels.vcf.gz": {
+            "canonicalRecordsSha256": "575e5fde0efd992512c65c4ac67c4af8011ee5263cac59e5b84735807049314c",
+            "filterCounts": {
+              "PASS": 2
+            },
+            "filteredRecords": 0,
+            "finiteNumericValues": 20,
+            "kind": "INDEL",
+            "missingAlternateFractions": 0,
+            "passedRecords": 2,
+            "records": 2,
+            "referenceOnlyForcedRecords": 0,
+            "samples": [
+              "NORMAL",
+              "TUMOR"
+            ],
+            "tier1Fractions": 4,
+            "tierPairs": 12,
+            "zeroTier1Denominators": 0
+          },
+          "pair-000001/somatic.snvs.vcf.gz": {
+            "canonicalRecordsSha256": "a6f19a8cd15b09404ae128f7f148a60edf71b838b8313ed7e844242d73d83d91",
+            "filterCounts": {
+              "LowEVS": 2,
+              "PASS": 15
+            },
+            "filteredRecords": 2,
+            "finiteNumericValues": 68,
+            "kind": "SNV",
+            "missingAlternateFractions": 0,
+            "passedRecords": 15,
+            "records": 17,
+            "referenceOnlyForcedRecords": 0,
+            "samples": [
+              "NORMAL",
+              "TUMOR"
+            ],
+            "tier1Fractions": 34,
+            "tierPairs": 136,
+            "zeroTier1Denominators": 0
+          }
+        },
+        "declared_distinct_forced_sites": 0,
+        "no_original_rows_or_annotations_rewritten": true,
+        "records_across_complete_cohort": 19
+      }
+    },
+    "whole-original-cram30": {
+      "analysis": "build/tool-audit-936/workflow-matrix-1/whole-original-cram30/analysis",
+      "capture_seal": {
+        "bytes": 17026,
+        "sha256": "ef530de44bd9468e1d53ae0c5a5b5ce0610673c37913eef8b09e0d484b7d111a"
+      },
+      "producer": {
+        "bytes": 237660144,
+        "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+      },
+      "native_input_audit": {
+        "alignment_record_appearances_across_all_pairs": 1656,
+        "all_source_inputs_preserved": true,
+        "complete_declared_pairs": [
+          {
+            "id": "original-demo",
+            "normal": {
+              "all_original_records_scanned": true,
+              "complete_per_contig_mapped_index_population_verified": true,
+              "declared_reference_M5_checksums_verified": 1,
+              "every_possible_subinterval_index_proven": false,
+              "format": "CRAM",
+              "mapped_records": 826,
+              "missing_sample_metadata_not_invented": true,
+              "read_groups_without_SM": 0,
+              "records": 827,
+              "records_without_RG": 827,
+              "records_without_available_SM_evidence": 827,
+              "reference_contigs_without_M5_identity_unassessed": [],
+              "reference_lookup": "explicit_literal_local_FASTA_only",
+              "reported_header_sample_labels": [
+                "NA12892"
+              ],
+              "sample": "NA12892",
+              "unmapped_records": 1
+            },
+            "relationship": "MATCHED_NORMAL",
+            "tumor": {
+              "all_original_records_scanned": true,
+              "complete_per_contig_mapped_index_population_verified": true,
+              "declared_reference_M5_checksums_verified": 1,
+              "every_possible_subinterval_index_proven": false,
+              "format": "CRAM",
+              "mapped_records": 829,
+              "missing_sample_metadata_not_invented": true,
+              "read_groups_without_SM": 0,
+              "records": 829,
+              "records_without_RG": 829,
+              "records_without_available_SM_evidence": 829,
+              "reference_contigs_without_M5_identity_unassessed": [],
+              "reference_lookup": "explicit_literal_local_FASTA_only",
+              "reported_header_sample_labels": [
+                "NA12891"
+              ],
+              "sample": "NA12891",
+              "unmapped_records": 0
+            }
+          }
+        ],
+        "complete_original_call_regions": null,
+        "complete_supplied_variant_resources": {},
+        "reference_contigs": 1,
+        "shared_controls_counted_for_each_declared_pair": true
+      },
+      "native_variant_audit": {
+        "all_declared_pair_outputs": {
+          "pair-000001/somatic.indels.vcf.gz": {
+            "canonicalRecordsSha256": "575e5fde0efd992512c65c4ac67c4af8011ee5263cac59e5b84735807049314c",
+            "filterCounts": {
+              "PASS": 2
+            },
+            "filteredRecords": 0,
+            "finiteNumericValues": 20,
+            "kind": "INDEL",
+            "missingAlternateFractions": 0,
+            "passedRecords": 2,
+            "records": 2,
+            "referenceOnlyForcedRecords": 0,
+            "samples": [
+              "NORMAL",
+              "TUMOR"
+            ],
+            "tier1Fractions": 4,
+            "tierPairs": 12,
+            "zeroTier1Denominators": 0
+          },
+          "pair-000001/somatic.snvs.vcf.gz": {
+            "canonicalRecordsSha256": "c4246c0f0b645646004320f2bc121887959714a4af7f8764ee6631237db1ff28",
+            "filterCounts": {
+              "LowEVS": 1,
+              "PASS": 16
+            },
+            "filteredRecords": 1,
+            "finiteNumericValues": 68,
+            "kind": "SNV",
+            "missingAlternateFractions": 0,
+            "passedRecords": 16,
+            "records": 17,
+            "referenceOnlyForcedRecords": 0,
+            "samples": [
+              "NORMAL",
+              "TUMOR"
+            ],
+            "tier1Fractions": 34,
+            "tierPairs": 136,
+            "zeroTier1Denominators": 0
+          }
+        },
+        "declared_distinct_forced_sites": 0,
+        "no_original_rows_or_annotations_rewritten": true,
+        "records_across_complete_cohort": 19
+      }
+    },
+    "whole-original-cram21": {
+      "analysis": "build/tool-audit-936/workflow-matrix-1/whole-original-cram21/analysis",
+      "capture_seal": {
+        "bytes": 17026,
+        "sha256": "3550fe7ba6bba6c6a0b100f48c2ff990a144fd97b8ed243d37c8c80c81dd57c7"
+      },
+      "producer": {
+        "bytes": 237660144,
+        "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+      },
+      "native_input_audit": {
+        "alignment_record_appearances_across_all_pairs": 1656,
+        "all_source_inputs_preserved": true,
+        "complete_declared_pairs": [
+          {
+            "id": "original-demo",
+            "normal": {
+              "all_original_records_scanned": true,
+              "complete_per_contig_mapped_index_population_verified": true,
+              "declared_reference_M5_checksums_verified": 1,
+              "every_possible_subinterval_index_proven": false,
+              "format": "CRAM",
+              "mapped_records": 826,
+              "missing_sample_metadata_not_invented": true,
+              "read_groups_without_SM": 0,
+              "records": 827,
+              "records_without_RG": 827,
+              "records_without_available_SM_evidence": 827,
+              "reference_contigs_without_M5_identity_unassessed": [],
+              "reference_lookup": "explicit_literal_local_FASTA_only",
+              "reported_header_sample_labels": [
+                "NA12892"
+              ],
+              "sample": "NA12892",
+              "unmapped_records": 1
+            },
+            "relationship": "MATCHED_NORMAL",
+            "tumor": {
+              "all_original_records_scanned": true,
+              "complete_per_contig_mapped_index_population_verified": true,
+              "declared_reference_M5_checksums_verified": 1,
+              "every_possible_subinterval_index_proven": false,
+              "format": "CRAM",
+              "mapped_records": 829,
+              "missing_sample_metadata_not_invented": true,
+              "read_groups_without_SM": 0,
+              "records": 829,
+              "records_without_RG": 829,
+              "records_without_available_SM_evidence": 829,
+              "reference_contigs_without_M5_identity_unassessed": [],
+              "reference_lookup": "explicit_literal_local_FASTA_only",
+              "reported_header_sample_labels": [
+                "NA12891"
+              ],
+              "sample": "NA12891",
+              "unmapped_records": 0
+            }
+          }
+        ],
+        "complete_original_call_regions": null,
+        "complete_supplied_variant_resources": {},
+        "reference_contigs": 1,
+        "shared_controls_counted_for_each_declared_pair": true
+      },
+      "native_variant_audit": {
+        "all_declared_pair_outputs": {
+          "pair-000001/somatic.indels.vcf.gz": {
+            "canonicalRecordsSha256": "575e5fde0efd992512c65c4ac67c4af8011ee5263cac59e5b84735807049314c",
+            "filterCounts": {
+              "PASS": 2
+            },
+            "filteredRecords": 0,
+            "finiteNumericValues": 20,
+            "kind": "INDEL",
+            "missingAlternateFractions": 0,
+            "passedRecords": 2,
+            "records": 2,
+            "referenceOnlyForcedRecords": 0,
+            "samples": [
+              "NORMAL",
+              "TUMOR"
+            ],
+            "tier1Fractions": 4,
+            "tierPairs": 12,
+            "zeroTier1Denominators": 0
+          },
+          "pair-000001/somatic.snvs.vcf.gz": {
+            "canonicalRecordsSha256": "c4246c0f0b645646004320f2bc121887959714a4af7f8764ee6631237db1ff28",
+            "filterCounts": {
+              "LowEVS": 1,
+              "PASS": 16
+            },
+            "filteredRecords": 1,
+            "finiteNumericValues": 68,
+            "kind": "SNV",
+            "missingAlternateFractions": 0,
+            "passedRecords": 16,
+            "records": 17,
+            "referenceOnlyForcedRecords": 0,
+            "samples": [
+              "NORMAL",
+              "TUMOR"
+            ],
+            "tier1Fractions": 34,
+            "tierPairs": 136,
+            "zeroTier1Denominators": 0
+          }
+        },
+        "declared_distinct_forced_sites": 0,
+        "no_original_rows_or_annotations_rewritten": true,
+        "records_across_complete_cohort": 19
+      }
+    },
+    "whole-authored-two-library-pairs-shared-control": {
+      "analysis": "build/tool-audit-936/workflow-matrix-1/whole-authored-two-library-pairs-shared-control/analysis",
+      "capture_seal": {
+        "bytes": 29239,
+        "sha256": "b8e61b27ac19b555e45323493f115abf74f2ecccd5cdbf3cfc8aecf86111cc92"
+      },
+      "producer": {
+        "bytes": 237660144,
+        "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+      },
+      "native_input_audit": {
+        "alignment_record_appearances_across_all_pairs": 67200,
+        "all_source_inputs_preserved": true,
+        "complete_declared_pairs": [
+          {
+            "id": "explicit-tumor-library-1",
+            "normal": {
+              "all_original_records_scanned": true,
+              "complete_per_contig_mapped_index_population_verified": true,
+              "declared_reference_M5_checksums_verified": 1,
+              "every_possible_subinterval_index_proven": false,
+              "format": "BAM",
+              "mapped_records": 16800,
+              "missing_sample_metadata_not_invented": true,
+              "read_groups_without_SM": 0,
+              "records": 16800,
+              "records_without_RG": 0,
+              "records_without_available_SM_evidence": 0,
+              "reference_contigs_without_M5_identity_unassessed": [],
+              "reference_lookup": "explicit_literal_local_FASTA_only",
+              "reported_header_sample_labels": [
+                "NORMAL"
+              ],
+              "sample": "NORMAL",
+              "unmapped_records": 0
+            },
+            "relationship": "SHARED_CONTROL",
+            "tumor": {
+              "all_original_records_scanned": true,
+              "complete_per_contig_mapped_index_population_verified": true,
+              "declared_reference_M5_checksums_verified": 1,
+              "every_possible_subinterval_index_proven": false,
+              "format": "BAM",
+              "mapped_records": 16800,
+              "missing_sample_metadata_not_invented": true,
+              "read_groups_without_SM": 0,
+              "records": 16800,
+              "records_without_RG": 0,
+              "records_without_available_SM_evidence": 0,
+              "reference_contigs_without_M5_identity_unassessed": [],
+              "reference_lookup": "explicit_literal_local_FASTA_only",
+              "reported_header_sample_labels": [
+                "TUMOR"
+              ],
+              "sample": "TUMOR",
+              "unmapped_records": 0
+            }
+          },
+          {
+            "id": "explicit-tumor-library-2",
+            "normal": {
+              "all_original_records_scanned": true,
+              "complete_per_contig_mapped_index_population_verified": true,
+              "declared_reference_M5_checksums_verified": 1,
+              "every_possible_subinterval_index_proven": false,
+              "format": "BAM",
+              "mapped_records": 16800,
+              "missing_sample_metadata_not_invented": true,
+              "read_groups_without_SM": 0,
+              "records": 16800,
+              "records_without_RG": 0,
+              "records_without_available_SM_evidence": 0,
+              "reference_contigs_without_M5_identity_unassessed": [],
+              "reference_lookup": "explicit_literal_local_FASTA_only",
+              "reported_header_sample_labels": [
+                "NORMAL"
+              ],
+              "sample": "NORMAL",
+              "unmapped_records": 0
+            },
+            "relationship": "SHARED_CONTROL",
+            "tumor": {
+              "all_original_records_scanned": true,
+              "complete_per_contig_mapped_index_population_verified": true,
+              "declared_reference_M5_checksums_verified": 1,
+              "every_possible_subinterval_index_proven": false,
+              "format": "BAM",
+              "mapped_records": 16800,
+              "missing_sample_metadata_not_invented": true,
+              "read_groups_without_SM": 0,
+              "records": 16800,
+              "records_without_RG": 0,
+              "records_without_available_SM_evidence": 0,
+              "reference_contigs_without_M5_identity_unassessed": [],
+              "reference_lookup": "explicit_literal_local_FASTA_only",
+              "reported_header_sample_labels": [
+                "TUMOR"
+              ],
+              "sample": "TUMOR",
+              "unmapped_records": 0
+            }
+          }
+        ],
+        "complete_original_call_regions": null,
+        "complete_supplied_variant_resources": {},
+        "reference_contigs": 1,
+        "shared_controls_counted_for_each_declared_pair": true
+      },
+      "native_variant_audit": {
+        "all_declared_pair_outputs": {
+          "pair-000001/somatic.indels.vcf.gz": {
+            "canonicalRecordsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "filterCounts": {},
+            "filteredRecords": 0,
+            "finiteNumericValues": 0,
+            "kind": "INDEL",
+            "missingAlternateFractions": 0,
+            "passedRecords": 0,
+            "records": 0,
+            "referenceOnlyForcedRecords": 0,
+            "samples": [
+              "NORMAL",
+              "TUMOR"
+            ],
+            "tier1Fractions": 0,
+            "tierPairs": 0,
+            "zeroTier1Denominators": 0
+          },
+          "pair-000001/somatic.snvs.vcf.gz": {
+            "canonicalRecordsSha256": "3502ba6272ba05725bdf65e26d4e8c1f932edfb7f7898a4109f9f5410e9b02dd",
+            "filterCounts": {
+              "PASS": 3
+            },
+            "filteredRecords": 0,
+            "finiteNumericValues": 12,
+            "kind": "SNV",
+            "missingAlternateFractions": 0,
+            "passedRecords": 3,
+            "records": 3,
+            "referenceOnlyForcedRecords": 0,
+            "samples": [
+              "NORMAL",
+              "TUMOR"
+            ],
+            "tier1Fractions": 6,
+            "tierPairs": 24,
+            "zeroTier1Denominators": 0
+          },
+          "pair-000002/somatic.indels.vcf.gz": {
+            "canonicalRecordsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "filterCounts": {},
+            "filteredRecords": 0,
+            "finiteNumericValues": 0,
+            "kind": "INDEL",
+            "missingAlternateFractions": 0,
+            "passedRecords": 0,
+            "records": 0,
+            "referenceOnlyForcedRecords": 0,
+            "samples": [
+              "NORMAL",
+              "TUMOR"
+            ],
+            "tier1Fractions": 0,
+            "tierPairs": 0,
+            "zeroTier1Denominators": 0
+          },
+          "pair-000002/somatic.snvs.vcf.gz": {
+            "canonicalRecordsSha256": "7f962a7b9eefc3e3a9a71d88e7ebf2cb33019e94db0d6d5fd381e04b98f77bd9",
+            "filterCounts": {
+              "PASS": 3
+            },
+            "filteredRecords": 0,
+            "finiteNumericValues": 12,
+            "kind": "SNV",
+            "missingAlternateFractions": 0,
+            "passedRecords": 3,
+            "records": 3,
+            "referenceOnlyForcedRecords": 0,
+            "samples": [
+              "NORMAL",
+              "TUMOR"
+            ],
+            "tier1Fractions": 6,
+            "tierPairs": 24,
+            "zeroTier1Denominators": 0
+          }
+        },
+        "declared_distinct_forced_sites": 0,
+        "no_original_rows_or_annotations_rewritten": true,
+        "records_across_complete_cohort": 6
+      }
+    },
+    "whole-original-explicit-targets": {
+      "analysis": "build/tool-audit-936/workflow-matrix-1/whole-original-explicit-targets/analysis",
+      "capture_seal": {
+        "bytes": 17316,
+        "sha256": "c77acfb56ec568ef3f7dcdc3954761100db22a95ac23e83fe83ba5e7180131d7"
+      },
+      "producer": {
+        "bytes": 237660144,
+        "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+      },
+      "native_input_audit": {
+        "alignment_record_appearances_across_all_pairs": 1656,
+        "all_source_inputs_preserved": true,
+        "complete_declared_pairs": [
+          {
+            "id": "original-demo",
+            "normal": {
+              "all_original_records_scanned": true,
+              "complete_per_contig_mapped_index_population_verified": true,
+              "declared_reference_M5_checksums_verified": 0,
+              "every_possible_subinterval_index_proven": false,
+              "format": "BAM",
+              "mapped_records": 826,
+              "missing_sample_metadata_not_invented": true,
+              "read_groups_without_SM": 0,
+              "records": 827,
+              "records_without_RG": 827,
+              "records_without_available_SM_evidence": 827,
+              "reference_contigs_without_M5_identity_unassessed": [
+                "demo20"
+              ],
+              "reference_lookup": "explicit_literal_local_FASTA_only",
+              "reported_header_sample_labels": [
+                "NA12892"
+              ],
+              "sample": "NA12892",
+              "unmapped_records": 1
+            },
+            "relationship": "MATCHED_NORMAL",
+            "tumor": {
+              "all_original_records_scanned": true,
+              "complete_per_contig_mapped_index_population_verified": true,
+              "declared_reference_M5_checksums_verified": 0,
+              "every_possible_subinterval_index_proven": false,
+              "format": "BAM",
+              "mapped_records": 829,
+              "missing_sample_metadata_not_invented": true,
+              "read_groups_without_SM": 0,
+              "records": 829,
+              "records_without_RG": 829,
+              "records_without_available_SM_evidence": 829,
+              "reference_contigs_without_M5_identity_unassessed": [
+                "demo20"
+              ],
+              "reference_lookup": "explicit_literal_local_FASTA_only",
+              "reported_header_sample_labels": [
+                "NA12891"
+              ],
+              "sample": "NA12891",
+              "unmapped_records": 0
+            }
+          }
+        ],
+        "complete_original_call_regions": {
+          "blank_lines": 0,
+          "comments": 0,
+          "complete_per_contig_index_population_verified": true,
+          "coordinates": "zero_based_half_open",
+          "every_possible_subinterval_index_proven": false,
+          "intervals_modified": false,
+          "per_contig_records": {
+            "demo20": 2
+          },
+          "records": 2
+        },
+        "complete_supplied_variant_resources": {},
+        "reference_contigs": 1,
+        "shared_controls_counted_for_each_declared_pair": true
+      },
+      "native_variant_audit": {
+        "all_declared_pair_outputs": {
+          "pair-000001/somatic.indels.vcf.gz": {
+            "canonicalRecordsSha256": "575e5fde0efd992512c65c4ac67c4af8011ee5263cac59e5b84735807049314c",
+            "filterCounts": {
+              "PASS": 2
+            },
+            "filteredRecords": 0,
+            "finiteNumericValues": 20,
+            "kind": "INDEL",
+            "missingAlternateFractions": 0,
+            "passedRecords": 2,
+            "records": 2,
+            "referenceOnlyForcedRecords": 0,
+            "samples": [
+              "NORMAL",
+              "TUMOR"
+            ],
+            "tier1Fractions": 4,
+            "tierPairs": 12,
+            "zeroTier1Denominators": 0
+          },
+          "pair-000001/somatic.snvs.vcf.gz": {
+            "canonicalRecordsSha256": "cde10bae55c47772facaa742087abb663dcc872c09baee35dcfe417268459a37",
+            "filterCounts": {
+              "LowEVS": 1,
+              "PASS": 13
+            },
+            "filteredRecords": 1,
+            "finiteNumericValues": 56,
+            "kind": "SNV",
+            "missingAlternateFractions": 0,
+            "passedRecords": 13,
+            "records": 14,
+            "referenceOnlyForcedRecords": 0,
+            "samples": [
+              "NORMAL",
+              "TUMOR"
+            ],
+            "tier1Fractions": 28,
+            "tierPairs": 112,
+            "zeroTier1Denominators": 0
+          }
+        },
+        "declared_distinct_forced_sites": 0,
+        "no_original_rows_or_annotations_rewritten": true,
+        "records_across_complete_cohort": 16
+      }
+    },
+    "whole-original-candidates-and-forced": {
+      "analysis": "build/tool-audit-936/workflow-matrix-1/whole-original-candidates-and-forced/analysis",
+      "capture_seal": {
+        "bytes": 17659,
+        "sha256": "ad552cb97aa31cd8ff8c68ceeff75a6af016ab4b2781029e03fa3a8473a64d9f"
+      },
+      "producer": {
+        "bytes": 237660144,
+        "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+      },
+      "native_input_audit": {
+        "alignment_record_appearances_across_all_pairs": 1656,
+        "all_source_inputs_preserved": true,
+        "complete_declared_pairs": [
+          {
+            "id": "original-demo",
+            "normal": {
+              "all_original_records_scanned": true,
+              "complete_per_contig_mapped_index_population_verified": true,
+              "declared_reference_M5_checksums_verified": 0,
+              "every_possible_subinterval_index_proven": false,
+              "format": "BAM",
+              "mapped_records": 826,
+              "missing_sample_metadata_not_invented": true,
+              "read_groups_without_SM": 0,
+              "records": 827,
+              "records_without_RG": 827,
+              "records_without_available_SM_evidence": 827,
+              "reference_contigs_without_M5_identity_unassessed": [
+                "demo20"
+              ],
+              "reference_lookup": "explicit_literal_local_FASTA_only",
+              "reported_header_sample_labels": [
+                "NA12892"
+              ],
+              "sample": "NA12892",
+              "unmapped_records": 1
+            },
+            "relationship": "MATCHED_NORMAL",
+            "tumor": {
+              "all_original_records_scanned": true,
+              "complete_per_contig_mapped_index_population_verified": true,
+              "declared_reference_M5_checksums_verified": 0,
+              "every_possible_subinterval_index_proven": false,
+              "format": "BAM",
+              "mapped_records": 829,
+              "missing_sample_metadata_not_invented": true,
+              "read_groups_without_SM": 0,
+              "records": 829,
+              "records_without_RG": 829,
+              "records_without_available_SM_evidence": 829,
+              "reference_contigs_without_M5_identity_unassessed": [
+                "demo20"
+              ],
+              "reference_lookup": "explicit_literal_local_FASTA_only",
+              "reported_header_sample_labels": [
+                "NA12891"
+              ],
+              "sample": "NA12891",
+              "unmapped_records": 0
+            }
+          }
+        ],
+        "complete_original_call_regions": null,
+        "complete_supplied_variant_resources": {
+          "forced_genotypes-000001.vcf.gz": {
+            "all_REF_alleles_match_literal_FASTA": true,
+            "alternate_alleles": 3,
+            "complete_per_contig_index_population_verified": true,
+            "every_possible_subinterval_index_proven": false,
+            "finite_germline_AF_values": 0,
+            "germline_AF_required": false,
+            "per_contig_records": {
+              "demo20": 3
+            },
+            "records": 3
+          },
+          "indel_candidates-000001.vcf.gz": {
+            "all_REF_alleles_match_literal_FASTA": true,
+            "alternate_alleles": 2,
+            "complete_per_contig_index_population_verified": true,
+            "every_possible_subinterval_index_proven": false,
+            "finite_germline_AF_values": 0,
+            "germline_AF_required": false,
+            "per_contig_records": {
+              "demo20": 2
+            },
+            "records": 2
+          }
+        },
+        "reference_contigs": 1,
+        "shared_controls_counted_for_each_declared_pair": true
+      },
+      "native_variant_audit": {
+        "all_declared_pair_outputs": {
+          "pair-000001/somatic.indels.vcf.gz": {
+            "canonicalRecordsSha256": "575e5fde0efd992512c65c4ac67c4af8011ee5263cac59e5b84735807049314c",
+            "filterCounts": {
+              "PASS": 2
+            },
+            "filteredRecords": 0,
+            "finiteNumericValues": 20,
+            "kind": "INDEL",
+            "missingAlternateFractions": 0,
+            "passedRecords": 2,
+            "records": 2,
+            "referenceOnlyForcedRecords": 0,
+            "samples": [
+              "NORMAL",
+              "TUMOR"
+            ],
+            "tier1Fractions": 4,
+            "tierPairs": 12,
+            "zeroTier1Denominators": 0
+          },
+          "pair-000001/somatic.snvs.vcf.gz": {
+            "canonicalRecordsSha256": "36826b0a245d7b43f0017302a81a52a0807f17f18b54172c2e13ac8c4c21571c",
+            "filterCounts": {
+              "LowDepth": 2,
+              "LowEVS": 3,
+              "PASS": 16
+            },
+            "filteredRecords": 3,
+            "finiteNumericValues": 76,
+            "kind": "SNV",
+            "missingAlternateFractions": 4,
+            "passedRecords": 16,
+            "records": 19,
+            "referenceOnlyForcedRecords": 2,
+            "samples": [
+              "NORMAL",
+              "TUMOR"
+            ],
+            "tier1Fractions": 34,
+            "tierPairs": 152,
+            "zeroTier1Denominators": 0
+          }
+        },
+        "declared_distinct_forced_sites": 3,
+        "no_original_rows_or_annotations_rewritten": true,
+        "records_across_complete_cohort": 21
+      }
+    },
+    "whole-original-explicit-disabled-evs": {
+      "analysis": "build/tool-audit-936/workflow-matrix-1/whole-original-explicit-disabled-evs/analysis",
+      "capture_seal": {
+        "bytes": 17023,
+        "sha256": "d28004187cb560578468ecfe14eb4a4e6721c3bc4689723be8263a406fcc3de3"
+      },
+      "producer": {
+        "bytes": 237660144,
+        "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+      },
+      "native_input_audit": {
+        "alignment_record_appearances_across_all_pairs": 1656,
+        "all_source_inputs_preserved": true,
+        "complete_declared_pairs": [
+          {
+            "id": "original-demo",
+            "normal": {
+              "all_original_records_scanned": true,
+              "complete_per_contig_mapped_index_population_verified": true,
+              "declared_reference_M5_checksums_verified": 0,
+              "every_possible_subinterval_index_proven": false,
+              "format": "BAM",
+              "mapped_records": 826,
+              "missing_sample_metadata_not_invented": true,
+              "read_groups_without_SM": 0,
+              "records": 827,
+              "records_without_RG": 827,
+              "records_without_available_SM_evidence": 827,
+              "reference_contigs_without_M5_identity_unassessed": [
+                "demo20"
+              ],
+              "reference_lookup": "explicit_literal_local_FASTA_only",
+              "reported_header_sample_labels": [
+                "NA12892"
+              ],
+              "sample": "NA12892",
+              "unmapped_records": 1
+            },
+            "relationship": "MATCHED_NORMAL",
+            "tumor": {
+              "all_original_records_scanned": true,
+              "complete_per_contig_mapped_index_population_verified": true,
+              "declared_reference_M5_checksums_verified": 0,
+              "every_possible_subinterval_index_proven": false,
+              "format": "BAM",
+              "mapped_records": 829,
+              "missing_sample_metadata_not_invented": true,
+              "read_groups_without_SM": 0,
+              "records": 829,
+              "records_without_RG": 829,
+              "records_without_available_SM_evidence": 829,
+              "reference_contigs_without_M5_identity_unassessed": [
+                "demo20"
+              ],
+              "reference_lookup": "explicit_literal_local_FASTA_only",
+              "reported_header_sample_labels": [
+                "NA12891"
+              ],
+              "sample": "NA12891",
+              "unmapped_records": 0
+            }
+          }
+        ],
+        "complete_original_call_regions": null,
+        "complete_supplied_variant_resources": {},
+        "reference_contigs": 1,
+        "shared_controls_counted_for_each_declared_pair": true
+      },
+      "native_variant_audit": {
+        "all_declared_pair_outputs": {
+          "pair-000001/somatic.indels.vcf.gz": {
+            "canonicalRecordsSha256": "a40fe9b02fb78d5fe02b8485d2217c1b9d491d48153fa7f42367c889a1d85822",
+            "filterCounts": {
+              "PASS": 2
+            },
+            "filteredRecords": 0,
+            "finiteNumericValues": 18,
+            "kind": "INDEL",
+            "missingAlternateFractions": 0,
+            "passedRecords": 2,
+            "records": 2,
+            "referenceOnlyForcedRecords": 0,
+            "samples": [
+              "NORMAL",
+              "TUMOR"
+            ],
+            "tier1Fractions": 4,
+            "tierPairs": 12,
+            "zeroTier1Denominators": 0
+          },
+          "pair-000001/somatic.snvs.vcf.gz": {
+            "canonicalRecordsSha256": "09490b039bb79af6979b66d6bd51f1b7038e961f74d205d9ccc954a8eac64ba4",
+            "filterCounts": {
+              "PASS": 16,
+              "QSS_ref": 1
+            },
+            "filteredRecords": 1,
+            "finiteNumericValues": 51,
+            "kind": "SNV",
+            "missingAlternateFractions": 0,
+            "passedRecords": 16,
+            "records": 17,
+            "referenceOnlyForcedRecords": 0,
+            "samples": [
+              "NORMAL",
+              "TUMOR"
+            ],
+            "tier1Fractions": 34,
+            "tierPairs": 136,
+            "zeroTier1Denominators": 0
+          }
+        },
+        "declared_distinct_forced_sites": 0,
+        "no_original_rows_or_annotations_rewritten": true,
+        "records_across_complete_cohort": 19
+      }
+    },
+    "whole-original-explicit-zero-call-target": {
+      "analysis": "build/tool-audit-936/workflow-matrix-1/whole-original-explicit-zero-call-target/analysis",
+      "capture_seal": {
+        "bytes": 17316,
+        "sha256": "2269e24a8fdbf989d07a474b3d661adf3478870ed59024eb4dcd3c6eb0e17e04"
+      },
+      "producer": {
+        "bytes": 237660144,
+        "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+      },
+      "native_input_audit": {
+        "alignment_record_appearances_across_all_pairs": 1656,
+        "all_source_inputs_preserved": true,
+        "complete_declared_pairs": [
+          {
+            "id": "original-demo",
+            "normal": {
+              "all_original_records_scanned": true,
+              "complete_per_contig_mapped_index_population_verified": true,
+              "declared_reference_M5_checksums_verified": 0,
+              "every_possible_subinterval_index_proven": false,
+              "format": "BAM",
+              "mapped_records": 826,
+              "missing_sample_metadata_not_invented": true,
+              "read_groups_without_SM": 0,
+              "records": 827,
+              "records_without_RG": 827,
+              "records_without_available_SM_evidence": 827,
+              "reference_contigs_without_M5_identity_unassessed": [
+                "demo20"
+              ],
+              "reference_lookup": "explicit_literal_local_FASTA_only",
+              "reported_header_sample_labels": [
+                "NA12892"
+              ],
+              "sample": "NA12892",
+              "unmapped_records": 1
+            },
+            "relationship": "MATCHED_NORMAL",
+            "tumor": {
+              "all_original_records_scanned": true,
+              "complete_per_contig_mapped_index_population_verified": true,
+              "declared_reference_M5_checksums_verified": 0,
+              "every_possible_subinterval_index_proven": false,
+              "format": "BAM",
+              "mapped_records": 829,
+              "missing_sample_metadata_not_invented": true,
+              "read_groups_without_SM": 0,
+              "records": 829,
+              "records_without_RG": 829,
+              "records_without_available_SM_evidence": 829,
+              "reference_contigs_without_M5_identity_unassessed": [
+                "demo20"
+              ],
+              "reference_lookup": "explicit_literal_local_FASTA_only",
+              "reported_header_sample_labels": [
+                "NA12891"
+              ],
+              "sample": "NA12891",
+              "unmapped_records": 0
+            }
+          }
+        ],
+        "complete_original_call_regions": {
+          "blank_lines": 0,
+          "comments": 0,
+          "complete_per_contig_index_population_verified": true,
+          "coordinates": "zero_based_half_open",
+          "every_possible_subinterval_index_proven": false,
+          "intervals_modified": false,
+          "per_contig_records": {
+            "demo20": 1
+          },
+          "records": 1
+        },
+        "complete_supplied_variant_resources": {},
+        "reference_contigs": 1,
+        "shared_controls_counted_for_each_declared_pair": true
+      },
+      "native_variant_audit": {
+        "all_declared_pair_outputs": {
+          "pair-000001/somatic.indels.vcf.gz": {
+            "canonicalRecordsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "filterCounts": {},
+            "filteredRecords": 0,
+            "finiteNumericValues": 0,
+            "kind": "INDEL",
+            "missingAlternateFractions": 0,
+            "passedRecords": 0,
+            "records": 0,
+            "referenceOnlyForcedRecords": 0,
+            "samples": [
+              "NORMAL",
+              "TUMOR"
+            ],
+            "tier1Fractions": 0,
+            "tierPairs": 0,
+            "zeroTier1Denominators": 0
+          },
+          "pair-000001/somatic.snvs.vcf.gz": {
+            "canonicalRecordsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "filterCounts": {},
+            "filteredRecords": 0,
+            "finiteNumericValues": 0,
+            "kind": "SNV",
+            "missingAlternateFractions": 0,
+            "passedRecords": 0,
+            "records": 0,
+            "referenceOnlyForcedRecords": 0,
+            "samples": [
+              "NORMAL",
+              "TUMOR"
+            ],
+            "tier1Fractions": 0,
+            "tierPairs": 0,
+            "zeroTier1Denominators": 0
+          }
+        },
+        "declared_distinct_forced_sites": 0,
+        "no_original_rows_or_annotations_rewritten": true,
+        "records_across_complete_cohort": 0
+      }
+    },
+    "whole-original-explicit-all-filtered-forced-target": {
+      "analysis": "build/tool-audit-936/workflow-matrix-1/whole-original-explicit-all-filtered-forced-target/analysis",
+      "capture_seal": {
+        "bytes": 17953,
+        "sha256": "162805a0d8cee5b5b1829608d20a3ac6db191675395befaf618a3d95e98ec1c7"
+      },
+      "producer": {
+        "bytes": 237660144,
+        "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+      },
+      "native_input_audit": {
+        "alignment_record_appearances_across_all_pairs": 1656,
+        "all_source_inputs_preserved": true,
+        "complete_declared_pairs": [
+          {
+            "id": "original-demo",
+            "normal": {
+              "all_original_records_scanned": true,
+              "complete_per_contig_mapped_index_population_verified": true,
+              "declared_reference_M5_checksums_verified": 0,
+              "every_possible_subinterval_index_proven": false,
+              "format": "BAM",
+              "mapped_records": 826,
+              "missing_sample_metadata_not_invented": true,
+              "read_groups_without_SM": 0,
+              "records": 827,
+              "records_without_RG": 827,
+              "records_without_available_SM_evidence": 827,
+              "reference_contigs_without_M5_identity_unassessed": [
+                "demo20"
+              ],
+              "reference_lookup": "explicit_literal_local_FASTA_only",
+              "reported_header_sample_labels": [
+                "NA12892"
+              ],
+              "sample": "NA12892",
+              "unmapped_records": 1
+            },
+            "relationship": "MATCHED_NORMAL",
+            "tumor": {
+              "all_original_records_scanned": true,
+              "complete_per_contig_mapped_index_population_verified": true,
+              "declared_reference_M5_checksums_verified": 0,
+              "every_possible_subinterval_index_proven": false,
+              "format": "BAM",
+              "mapped_records": 829,
+              "missing_sample_metadata_not_invented": true,
+              "read_groups_without_SM": 0,
+              "records": 829,
+              "records_without_RG": 829,
+              "records_without_available_SM_evidence": 829,
+              "reference_contigs_without_M5_identity_unassessed": [
+                "demo20"
+              ],
+              "reference_lookup": "explicit_literal_local_FASTA_only",
+              "reported_header_sample_labels": [
+                "NA12891"
+              ],
+              "sample": "NA12891",
+              "unmapped_records": 0
+            }
+          }
+        ],
+        "complete_original_call_regions": {
+          "blank_lines": 0,
+          "comments": 0,
+          "complete_per_contig_index_population_verified": true,
+          "coordinates": "zero_based_half_open",
+          "every_possible_subinterval_index_proven": false,
+          "intervals_modified": false,
+          "per_contig_records": {
+            "demo20": 2
+          },
+          "records": 2
+        },
+        "complete_supplied_variant_resources": {
+          "forced_genotypes-000001.vcf.gz": {
+            "all_REF_alleles_match_literal_FASTA": true,
+            "alternate_alleles": 3,
+            "complete_per_contig_index_population_verified": true,
+            "every_possible_subinterval_index_proven": false,
+            "finite_germline_AF_values": 0,
+            "germline_AF_required": false,
+            "per_contig_records": {
+              "demo20": 3
+            },
+            "records": 3
+          },
+          "indel_candidates-000001.vcf.gz": {
+            "all_REF_alleles_match_literal_FASTA": true,
+            "alternate_alleles": 2,
+            "complete_per_contig_index_population_verified": true,
+            "every_possible_subinterval_index_proven": false,
+            "finite_germline_AF_values": 0,
+            "germline_AF_required": false,
+            "per_contig_records": {
+              "demo20": 2
+            },
+            "records": 2
+          }
+        },
+        "reference_contigs": 1,
+        "shared_controls_counted_for_each_declared_pair": true
+      },
+      "native_variant_audit": {
+        "all_declared_pair_outputs": {
+          "pair-000001/somatic.indels.vcf.gz": {
+            "canonicalRecordsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "filterCounts": {},
+            "filteredRecords": 0,
+            "finiteNumericValues": 0,
+            "kind": "INDEL",
+            "missingAlternateFractions": 0,
+            "passedRecords": 0,
+            "records": 0,
+            "referenceOnlyForcedRecords": 0,
+            "samples": [
+              "NORMAL",
+              "TUMOR"
+            ],
+            "tier1Fractions": 0,
+            "tierPairs": 0,
+            "zeroTier1Denominators": 0
+          },
+          "pair-000001/somatic.snvs.vcf.gz": {
+            "canonicalRecordsSha256": "64d91dd94ae80162342866b52775c7094067a84c6c2daffa04a73ea1c5c9c4b4",
+            "filterCounts": {
+              "LowDepth": 2,
+              "LowEVS": 2
+            },
+            "filteredRecords": 2,
+            "finiteNumericValues": 8,
+            "kind": "SNV",
+            "missingAlternateFractions": 4,
+            "passedRecords": 0,
+            "records": 2,
+            "referenceOnlyForcedRecords": 2,
+            "samples": [
+              "NORMAL",
+              "TUMOR"
+            ],
+            "tier1Fractions": 0,
+            "tierPairs": 16,
+            "zeroTier1Denominators": 0
+          }
+        },
+        "declared_distinct_forced_sites": 3,
+        "no_original_rows_or_annotations_rewritten": true,
+        "records_across_complete_cohort": 2
+      }
+    }
+  },
+  "expected_refusal_controls": [
+    "alignment-record-capacity",
+    "bad-reference-index",
+    "corrupt-bam",
+    "corrupt-bam-index",
+    "invalid-candidate-reference",
+    "invalid-target-coordinates",
+    "missing-runtime",
+    "missing-second-pair-input",
+    "pair-capacity",
+    "unknown-assay",
+    "unknown-edition",
+    "unqualified-cram31",
+    "unqualified-sam",
+    "variant-record-capacity",
+    "wrong-sample"
+  ],
+  "expected_refusal_records": {
+    "status": "PASS_ALL_FIFTEEN_PACKAGED_STRELKA_SOURCE_REFUSALS",
+    "cases": [
+      {
+        "case": "missing-runtime",
+        "exit_code": 3,
+        "status": "SKIP3",
+        "original_scientific_processes": 0,
+        "no_complete_result": true,
+        "warning_retained": true
+      },
+      {
+        "case": "unknown-edition",
+        "exit_code": 3,
+        "status": "SKIP3",
+        "original_scientific_processes": 0,
+        "no_complete_result": true,
+        "warning_retained": true
+      },
+      {
+        "case": "missing-second-pair-input",
+        "exit_code": 3,
+        "status": "SKIP3",
+        "original_scientific_processes": 0,
+        "no_complete_result": true,
+        "warning_retained": true
+      },
+      {
+        "case": "unqualified-sam",
+        "exit_code": 3,
+        "status": "SKIP3",
+        "original_scientific_processes": 0,
+        "no_complete_result": true,
+        "warning_retained": true
+      },
+      {
+        "case": "unqualified-cram31",
+        "exit_code": 3,
+        "status": "SKIP3",
+        "original_scientific_processes": 0,
+        "no_complete_result": true,
+        "warning_retained": true
+      },
+      {
+        "case": "unknown-assay",
+        "exit_code": 3,
+        "status": "SKIP3",
+        "original_scientific_processes": 0,
+        "no_complete_result": true,
+        "warning_retained": true
+      },
+      {
+        "case": "wrong-sample",
+        "exit_code": 2,
+        "status": "FAIL2",
+        "original_scientific_processes": 0,
+        "no_complete_result": true,
+        "warning_retained": true
+      },
+      {
+        "case": "alignment-record-capacity",
+        "exit_code": 2,
+        "status": "FAIL2",
+        "original_scientific_processes": 0,
+        "no_complete_result": true,
+        "warning_retained": true
+      },
+      {
+        "case": "pair-capacity",
+        "exit_code": 2,
+        "status": "FAIL2",
+        "original_scientific_processes": 0,
+        "no_complete_result": true,
+        "warning_retained": true
+      },
+      {
+        "case": "variant-record-capacity",
+        "exit_code": 2,
+        "status": "FAIL2",
+        "original_scientific_processes": 2,
+        "no_complete_result": true,
+        "warning_retained": true
+      },
+      {
+        "case": "corrupt-bam",
+        "exit_code": 2,
+        "status": "FAIL2",
+        "original_scientific_processes": 0,
+        "no_complete_result": true,
+        "warning_retained": true
+      },
+      {
+        "case": "corrupt-bam-index",
+        "exit_code": 2,
+        "status": "FAIL2",
+        "original_scientific_processes": 0,
+        "no_complete_result": true,
+        "warning_retained": true
+      },
+      {
+        "case": "bad-reference-index",
+        "exit_code": 2,
+        "status": "FAIL2",
+        "original_scientific_processes": 0,
+        "no_complete_result": true,
+        "warning_retained": true
+      },
+      {
+        "case": "invalid-candidate-reference",
+        "exit_code": 2,
+        "status": "FAIL2",
+        "original_scientific_processes": 0,
+        "no_complete_result": true,
+        "warning_retained": true
+      },
+      {
+        "case": "invalid-target-coordinates",
+        "exit_code": 2,
+        "status": "FAIL2",
+        "original_scientific_processes": 0,
+        "no_complete_result": true,
+        "warning_retained": true
+      }
+    ],
+    "all_whole_original_inputs_and_producer_unchanged": true,
+    "all_raw_partial_failed_outputs_retained": true,
+    "whole_goal_complete": false
+  },
+  "portable_verification": {
+    "Windows": {
+      "status": "PASS_ALL_TWELVE_ACTUAL_PRODUCER_CAPTURES_AND_FIVE_NATIVE_REFUSALS",
+      "host": "Windows",
+      "positive": 12,
+      "negative": 5,
+      "cases": [
+        {
+          "case": "historical-default-temp",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 3.0,
+          "producer": {
+            "bytes": 237660069,
+            "sha256": "2e6a43a1685a4ee15d591f9889b887dd875ea21a7316f0e6ff7c40028cabd581"
+          }
+        },
+        {
+          "case": "current-retained-temp",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 2.89000000001397,
+          "producer": {
+            "bytes": 237660144,
+            "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+          }
+        },
+        {
+          "case": "online-install-retained-temp",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 2.9380000000819564,
+          "producer": {
+            "bytes": 237660144,
+            "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+          }
+        },
+        {
+          "case": "whole-original-wgs",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 3.0,
+          "producer": {
+            "bytes": 237660144,
+            "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+          }
+        },
+        {
+          "case": "whole-original-cram30",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 3.030999999959022,
+          "producer": {
+            "bytes": 237660144,
+            "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+          }
+        },
+        {
+          "case": "whole-original-cram21",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 3.187999999965541,
+          "producer": {
+            "bytes": 237660144,
+            "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+          }
+        },
+        {
+          "case": "whole-authored-two-library-pairs-shared-control",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 4.984000000054948,
+          "producer": {
+            "bytes": 237660144,
+            "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+          }
+        },
+        {
+          "case": "whole-original-explicit-targets",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 2.89000000001397,
+          "producer": {
+            "bytes": 237660144,
+            "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+          }
+        },
+        {
+          "case": "whole-original-candidates-and-forced",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 3.0,
+          "producer": {
+            "bytes": 237660144,
+            "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+          }
+        },
+        {
+          "case": "whole-original-explicit-disabled-evs",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 3.047000000020489,
+          "producer": {
+            "bytes": 237660144,
+            "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+          }
+        },
+        {
+          "case": "whole-original-explicit-zero-call-target",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 2.85999999998603,
+          "producer": {
+            "bytes": 237660144,
+            "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+          }
+        },
+        {
+          "case": "whole-original-explicit-all-filtered-forced-target",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 2.905999999959022,
+          "producer": {
+            "bytes": 237660144,
+            "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+          }
+        },
+        {
+          "case": "finite-evs-tamper",
+          "expected_exit": 2,
+          "exit_code": 2,
+          "elapsed_seconds": 2.656000000075437,
+          "producer": {
+            "bytes": 237660144,
+            "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+          }
+        },
+        {
+          "case": "missing-original-run-stats",
+          "expected_exit": 2,
+          "exit_code": 2,
+          "elapsed_seconds": 2.031000000075437,
+          "producer": {
+            "bytes": 237660144,
+            "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+          }
+        },
+        {
+          "case": "omitted-input-identity",
+          "expected_exit": 2,
+          "exit_code": 2,
+          "elapsed_seconds": 1.890999999945052,
+          "producer": {
+            "bytes": 237660144,
+            "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+          }
+        },
+        {
+          "case": "corrupt-output-index",
+          "expected_exit": 2,
+          "exit_code": 2,
+          "elapsed_seconds": 2.5,
+          "producer": {
+            "bytes": 237660144,
+            "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+          }
+        },
+        {
+          "case": "identity-only-wrong-producer",
+          "expected_exit": 2,
+          "exit_code": 2,
+          "elapsed_seconds": 5.657000000006519,
+          "producer": {
+            "bytes": 237660357,
+            "sha256": "2d25eba5ba75a3324c2eeb7b3bfe5b5e94ae3aa4e3a5307a3b977b1ecc772f65"
+          }
+        }
+      ],
+      "all_capture_bytes_and_seals_unchanged": true,
+      "all_actual_producing_JARs_unchanged": true,
+      "original_fits_rerun": false,
+      "host_readmitted": false,
+      "whole_goal_complete": false
+    },
+    "Linux": {
+      "status": "PASS_ALL_TWELVE_ACTUAL_PRODUCER_CAPTURES_AND_FIVE_NATIVE_REFUSALS",
+      "host": "Linux",
+      "positive": 12,
+      "negative": 5,
+      "cases": [
+        {
+          "case": "historical-default-temp",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 10.06402419799997,
+          "producer": {
+            "bytes": 237660069,
+            "sha256": "2e6a43a1685a4ee15d591f9889b887dd875ea21a7316f0e6ff7c40028cabd581"
+          }
+        },
+        {
+          "case": "current-retained-temp",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 9.399621950999972,
+          "producer": {
+            "bytes": 237660144,
+            "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+          }
+        },
+        {
+          "case": "online-install-retained-temp",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 9.246072552999976,
+          "producer": {
+            "bytes": 237660144,
+            "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+          }
+        },
+        {
+          "case": "whole-original-wgs",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 10.198735370000122,
+          "producer": {
+            "bytes": 237660144,
+            "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+          }
+        },
+        {
+          "case": "whole-original-cram30",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 10.047737720999976,
+          "producer": {
+            "bytes": 237660144,
+            "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+          }
+        },
+        {
+          "case": "whole-original-cram21",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 10.854021060999912,
+          "producer": {
+            "bytes": 237660144,
+            "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+          }
+        },
+        {
+          "case": "whole-authored-two-library-pairs-shared-control",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 15.966816864000066,
+          "producer": {
+            "bytes": 237660144,
+            "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+          }
+        },
+        {
+          "case": "whole-original-explicit-targets",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 11.486586892000105,
+          "producer": {
+            "bytes": 237660144,
+            "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+          }
+        },
+        {
+          "case": "whole-original-candidates-and-forced",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 10.853101642000183,
+          "producer": {
+            "bytes": 237660144,
+            "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+          }
+        },
+        {
+          "case": "whole-original-explicit-disabled-evs",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 10.004973016999884,
+          "producer": {
+            "bytes": 237660144,
+            "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+          }
+        },
+        {
+          "case": "whole-original-explicit-zero-call-target",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 11.349137620999954,
+          "producer": {
+            "bytes": 237660144,
+            "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+          }
+        },
+        {
+          "case": "whole-original-explicit-all-filtered-forced-target",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 12.809442952000154,
+          "producer": {
+            "bytes": 237660144,
+            "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+          }
+        },
+        {
+          "case": "finite-evs-tamper",
+          "expected_exit": 2,
+          "exit_code": 2,
+          "elapsed_seconds": 9.596825111999806,
+          "producer": {
+            "bytes": 237660144,
+            "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+          }
+        },
+        {
+          "case": "missing-original-run-stats",
+          "expected_exit": 2,
+          "exit_code": 2,
+          "elapsed_seconds": 7.489328015999945,
+          "producer": {
+            "bytes": 237660144,
+            "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+          }
+        },
+        {
+          "case": "omitted-input-identity",
+          "expected_exit": 2,
+          "exit_code": 2,
+          "elapsed_seconds": 5.132673479999994,
+          "producer": {
+            "bytes": 237660144,
+            "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+          }
+        },
+        {
+          "case": "corrupt-output-index",
+          "expected_exit": 2,
+          "exit_code": 2,
+          "elapsed_seconds": 14.272472428999663,
+          "producer": {
+            "bytes": 237660144,
+            "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+          }
+        },
+        {
+          "case": "identity-only-wrong-producer",
+          "expected_exit": 2,
+          "exit_code": 2,
+          "elapsed_seconds": 3.379011377000097,
+          "producer": {
+            "bytes": 237660357,
+            "sha256": "2d25eba5ba75a3324c2eeb7b3bfe5b5e94ae3aa4e3a5307a3b977b1ecc772f65"
+          }
+        }
+      ],
+      "all_capture_bytes_and_seals_unchanged": true,
+      "all_actual_producing_JARs_unchanged": true,
+      "original_fits_rerun": false,
+      "host_readmitted": false,
+      "whole_goal_complete": false
+    }
+  },
+  "all_retained_successful_captures_per_host": 12,
+  "expected_saved_refusals_per_host": 5,
+  "unqualified_platform_refusal": {
+    "status": "PASS_UNQUALIFIED_WINDOWS_SOURCE_SKIP3_BEFORE_LINUX_PATH_PARSE",
+    "exit_code": 3,
+    "original_source_process_started": false,
+    "analysis_output_created": false,
+    "whole_goal_complete": false
+  },
+  "current_actual_producing_jar": "build/tool-audit-936/project-build-Windows-5/project-build/cli/omicsmatic-0.4.1.jar",
+  "current_producer": {
+    "bytes": 237660144,
+    "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+  },
+  "runtime_setups": {
+    "public-runtime-setup-1": {
+      "setup": "build/tool-audit-936/public-runtime-setup-1",
+      "complete": {
+        "status": "PREPARED_ORIGINAL_STRELKA2910_FULL_PRIVATE_PYTHON_AND_LOAD_CLOSURE_NO_ANALYSIS",
+        "binding": {
+          "bytes": 1477234,
+          "sha256": "65a0a2680597eb0270c24a6e6100a99d46752f3e4bcac7bf14ec4fbacd2658ac"
+        },
+        "original_Strelka_members": 177,
+        "private_Python_members": 7242,
+        "host_files": 64,
+        "scientific_analysis_performed": false,
+        "old_reports_refreshed": false,
+        "whole_goal_complete": false
+      },
+      "binding": {
+        "bytes": 1477234,
+        "sha256": "65a0a2680597eb0270c24a6e6100a99d46752f3e4bcac7bf14ec4fbacd2658ac"
+      }
+    },
+    "public-runtime-online-1": {
+      "setup": "build/tool-audit-936/public-runtime-online-1",
+      "complete": {
+        "status": "PREPARED_ORIGINAL_STRELKA2910_FULL_PRIVATE_PYTHON_AND_LOAD_CLOSURE_NO_ANALYSIS",
+        "binding": {
+          "bytes": 1486131,
+          "sha256": "56a01f1d557d9ba1fa1f40c29f607ea0d618695388211f1050275344c55bc843"
+        },
+        "original_Strelka_members": 177,
+        "private_Python_members": 7242,
+        "host_files": 64,
+        "scientific_analysis_performed": false,
+        "old_reports_refreshed": false,
+        "whole_goal_complete": false
+      },
+      "binding": {
+        "bytes": 1486131,
+        "sha256": "56a01f1d557d9ba1fa1f40c29f607ea0d618695388211f1050275344c55bc843"
+      }
+    }
+  },
+  "protected_producers": {
+    "master": "build/tool-audit-936/protected-producers-2/PROTECTED-PRODUCERS.json",
+    "identity": {
+      "bytes": 47590,
+      "sha256": "07855a5f1042d707a493b5f62fa198909f7d6f2f8fc9a8f9ca7b3df24bd687b7"
+    },
+    "actual_JARs": 138,
+    "external_scientific_driver_classes": 82,
+    "total": 220
+  },
+  "source_review": "docs/literature/strelka2-source-audit/SOURCE-REVIEW.json",
+  "prior_JAR_compatibility": {
+    "status": "PASS_ALL_PREEXISTING_JAR_ENTRIES_EXCEPT_LITERAL_DISPATCH_IDENTICAL",
+    "previous_producer": {
+      "bytes": 237562589,
+      "sha256": "54e8a361153c43b54720a1d1aeb0656952a1c2459bfdff87a47e3b9d1134ea3d"
+    },
+    "current_producer": {
+      "bytes": 237660144,
+      "sha256": "c7e3232df6b57b5cff7b38952b4eba9ef1ae05b93cce550f39b40d0281bc6735"
+    },
+    "changed_preexisting_entries": [
+      "org/jlinalg/cli/JLinAlgCli.class"
+    ],
+    "new_entries": [
+      "org/jlinalg/cli/Strelka2Inputs$LocalReference.class",
+      "org/jlinalg/cli/Strelka2Inputs.class",
+      "org/jlinalg/cli/Strelka2Regions.class",
+      "org/jlinalg/cli/Strelka2Request.class",
+      "org/jlinalg/cli/Strelka2Runtime$Bound.class",
+      "org/jlinalg/cli/Strelka2Runtime.class",
+      "org/jlinalg/cli/Strelka2ToolsCli$Step.class",
+      "org/jlinalg/cli/Strelka2ToolsCli.class",
+      "org/jlinalg/omics/strelka2/",
+      "org/jlinalg/omics/strelka2/COPYRIGHT.txt",
+      "org/jlinalg/omics/strelka2/LICENSE.txt",
+      "org/jlinalg/omics/strelka2/PROFILE.json",
+      "org/jlinalg/omics/strelka2/prepare_runtime.py",
+      "org/jlinalg/omics/strelka2/request-example.json",
+      "org/jlinalg/sequence/Strelka2PaperCriteria.class",
+      "org/jlinalg/sequence/Strelka2Variants$ForcedSite.class",
+      "org/jlinalg/sequence/Strelka2Variants$Kind.class",
+      "org/jlinalg/sequence/Strelka2Variants$Summary.class",
+      "org/jlinalg/sequence/Strelka2Variants.class"
+    ],
+    "all_prior_scientific_classes_and_resources_identical": true,
+    "whole_goal_complete": false
+  },
+  "live_site_before_publication": {
+    "https://robbyjo.github.io/OmicsMatic/": 200,
+    "https://robbyjo.github.io/OmicsMatic/literature-review.html": 404,
+    "https://robbyjo.github.io/OmicsMatic/literature-warnings.html": 404
+  },
+  "shared_original_cache_restoration": {
+    "status": "PASS_EXACT_PRIOR_FULL_PYTHON_RUNTIME_BYTES_RESTORED_FROM_RETAINED_PACKAGE",
+    "restored_file": "lib/python2.7/_sysconfigdata.pyc",
+    "original_identity": {
+      "bytes": 27350,
+      "sha256": "9b8c983b331fa9acfd9fa163aa5ae78f178712156ec42d33f10c9a425d85f334"
+    },
+    "original_inode_and_hardlink_source_restored": true,
+    "whole_prior_runtime_rehashed_unchanged": true,
+    "all_failed_raw_demo_outputs_and_changed_bytecode_retained": true,
+    "no_original_source_code_modified": true,
+    "no_old_expected_identities_refreshed": true,
+    "whole_goal_complete": false
+  },
+  "complete_CRAM_controls": {
+    "status": "PASS_COMPLETE_CRAM21_CRAM30_ORIGINAL_FIELDS_AND_INDEPENDENTLY_RECOMPUTED_CODEC_MD_NM",
+    "formats": [
+      {
+        "sample": "NA12891",
+        "format": "3.0",
+        "cram": {
+          "bytes": 37158,
+          "sha256": "1c1c7d2aee0f8e6b672c55d6dd89388442792bc0aa4d94904021d9a41ba12fed"
+        },
+        "crai": {
+          "bytes": 47,
+          "sha256": "88c64cf198dee7db07f3381e20e05557167ee49ce5552a7a7e9e8f50640ec8b5"
+        },
+        "records": 829,
+        "all_mandatory_fields_exact": true,
+        "all_original_optional_tags_retained": true,
+        "extra_reference_derived_MD_NM_tags": 1658,
+        "raw_default_decode_byte_identical": false
+      },
+      {
+        "sample": "NA12892",
+        "format": "3.0",
+        "cram": {
+          "bytes": 38383,
+          "sha256": "0b1193d68b28db432283a61f4522f2c11abf8ac80a39255780f2bd451ea04160"
+        },
+        "crai": {
+          "bytes": 47,
+          "sha256": "8b454f924aebb9f13c057b664d90a68cd1417a035d32b93ac85c542008497f0e"
+        },
+        "records": 827,
+        "all_mandatory_fields_exact": true,
+        "all_original_optional_tags_retained": true,
+        "extra_reference_derived_MD_NM_tags": 1652,
+        "raw_default_decode_byte_identical": false
+      },
+      {
+        "sample": "NA12891",
+        "format": "2.1",
+        "cram": {
+          "bytes": 46959,
+          "sha256": "672c37deb7aa89141b882fb81ec71e6ac635cf20359a9ee9888719d8f3609867"
+        },
+        "crai": {
+          "bytes": 48,
+          "sha256": "4366d876e5e32976a6122534ddcd36179ad4ab1cc30f60087b889077f8dbfaf2"
+        },
+        "records": 829,
+        "all_mandatory_fields_exact": true,
+        "all_original_optional_tags_retained": true,
+        "extra_reference_derived_MD_NM_tags": 1658,
+        "raw_default_decode_byte_identical": false
+      },
+      {
+        "sample": "NA12892",
+        "format": "2.1",
+        "cram": {
+          "bytes": 48184,
+          "sha256": "bfe4c30df8c747ea2e3e9c593c0f9d4dda535d5ee490d947d74ca69af02f62f1"
+        },
+        "crai": {
+          "bytes": 48,
+          "sha256": "f005c04c6ea5de171c762b1b3ae317c82fb4f38676f4cf541aa9e164f79d2377"
+        },
+        "records": 827,
+        "all_mandatory_fields_exact": true,
+        "all_original_optional_tags_retained": true,
+        "extra_reference_derived_MD_NM_tags": 1652,
+        "raw_default_decode_byte_identical": false
+      }
+    ],
+    "original_demo_inputs_unchanged": true,
+    "external_input_subset": false,
+    "no_optional_tags_dropped_or_repaired": true,
+    "all_raw_default_decode_differences_retained": true,
+    "previous_byte_identity_failure_retained_without_relabelling": true,
+    "source_code_modified": false,
+    "biological_absence_or_accuracy_claim": false,
+    "whole_goal_complete": false
+  },
+  "limits": [
+    "Somatic Strelka2.9.10 only; no independent caller/random-forest refit or whole-paper reproduction",
+    "All declared original files retained; authored two-library pair control is a technical software control, not independent individuals",
+    "Per-contig indexed-population equality does not prove every possible subinterval",
+    "Absent per-record RG and header SM/M5 remain explicitly unassessed; sample labels do not certify specimen identity",
+    "Forced reference-only ALT=. rows and missing denominators retained without invented zero fractions",
+    "Default CRAM decoder adds independently checked reference-derived MD/NM; original mandatory fields and every original optional tag retained, raw-byte identity remains false",
+    "Earlier shared Python cache rewrite attempt remains failed; exact original cache restored before new independent private prefixes were bound",
+    "Historical JAR4 capture used default upstream cleanup; all11 current JAR5 workflows explicitly retain original temporary outputs",
+    "Paper masks use only separately supplied metrics/resources/binomial evidence; unreported mappings/conventions/age logic not inferred",
+    "Four deliberate negative-copy inventories never reseal positive scientific evidence"
+  ],
+  "required_action": "Read docs/strelka2-tools.md, exported SETUP.txt, root/bundle WARNINGS.md, FAILURE.json, failure.stacktrace, source-findings.json and every original process/pyflow log. Supply the pinned official Strelka2.9.10 archive and permitted complete Python2.7.15 source prefix; run separate setup into NEW private paths, never execute/modify a shared source prefix. Where allowed, use explicit --allow-download; otherwise supply exact offline prerequisites or ask the administrator and skip dependent analysis. Preserve all original inputs, raw/partial/failed captures, actual producing JARs/driver classes and required runtimes. Never patch upstream, subset external inputs to pass, repair identifiers/nonfinite values, silently change settings/capacity or refresh old expected identities. Confirm specimen/reference provenance where RG/SM/M5 is absent. Inspect coverage/targets/settings for zero calls or all filtering. Reference-only forced sites retain unavailable fractions. Cell Ranger/ARC remain excluded; MaxQuant remains skipped/pending.",
+  "current_packaged_build_passed": true,
+  "all_70_contract_tests_passed": true,
+  "all_whole_original_demo_records_equal_direct_and_expected": true,
+  "all_current_workflows_equal_separate_direct_original_records": true,
+  "whole_CRAM21_and_CRAM30_controls_passed": true,
+  "all_declared_pairs_libraries_and_original_records_retained": true,
+  "shared_control_and_matched_roles_explicit": true,
+  "native_complete_alignment_reference_and_per_contig_index_checks_passed": true,
+  "native_complete_VCF_reference_count_finite_and_index_checks_passed": true,
+  "whole_BGZF_targets_candidate_and_forced_resources_passed": true,
+  "original_reference_only_forced_rows_and_missing_fractions_retained": true,
+  "missing_RG_SM_M5_evidence_explicitly_unassessed": true,
+  "zero_call_and_all_filtered_findings_actionable": true,
+  "explicit_original_temporary_retention_passed": true,
+  "offline_and_public_download_setup_actual_main_workflows_passed": true,
+  "all_successful_saved_captures_verified_on_Windows_and_Linux": true,
+  "tampered_output_missing_raw_wrong_producer_and_input_identity_refused": true,
+  "unqualified_Windows_source_execution_SKIPPED3": true,
+  "missing_unqualified_prerequisites_SKIPPED3": true,
+  "invalid_nonfinite_and_complete_capacity_FAIL2": true,
+  "all_actual_producing_JARs_and_driver_classes_retained": true,
+  "all_required_original_runtime_and_input_bytes_preserved": true,
+  "failed_shared_Python_cache_rewrite_exactly_restored_without_identity_refresh": true,
+  "codec_derived_MD_NM_differences_retained_and_independently_checked": true,
+  "previous_failed_attempts_retained": true,
+  "no_upstream_source_or_binary_patches": true,
+  "no_external_input_subsets": true,
+  "no_silent_scientific_parameter_changes": true,
+  "no_identifier_or_nonfinite_repairs": true,
+  "no_old_identity_refresh": true,
+  "all_preceding2065_reviews_unchanged": true,
+  "development_literature_pages_not_published": true,
+  "independent_caller_or_scoring_model_refit": false,
+  "every_possible_subinterval_index_proven": false,
+  "whole_author_environments_and_unreported_settings_qualified": false,
+  "all_reference_and_sample_identities_certified": false,
+  "whole_paper_reproduced": false,
+  "whole_goal_complete": false
+}

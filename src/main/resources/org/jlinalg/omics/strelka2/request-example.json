@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "edition": "2.9.10",
+  "runtime_binding": "/private/strelka2-setup/runtime-binding.json",
+  "reference": {
+    "fasta": "/data/reference.fasta",
+    "fai": "/data/reference.fasta.fai"
+  },
+  "pairs": [
+    {
+      "id": "pair-1",
+      "relationship": "MATCHED_NORMAL",
+      "normal": {
+        "sample": "NORMAL",
+        "format": "BAM",
+        "alignment": "/data/normal.bam",
+        "index": "/data/normal.bam.bai"
+      },
+      "tumor": {
+        "sample": "TUMOR",
+        "format": "BAM",
+        "alignment": "/data/tumor.bam",
+        "index": "/data/tumor.bam.bai"
+      }
+    }
+  ],
+  "assay": "WHOLE_GENOME",
+  "call_regions": null,
+  "indel_candidates": [],
+  "forced_genotypes": [],
+  "disable_evs": false,
+  "jobs": 1,
+  "run_memory_gib": 4,
+  "call_memory_mib": 1024,
+  "maximum_pairs": 1000,
+  "maximum_alignment_records": 1000000000,
+  "maximum_reference_contig_bases": 536870912,
+  "maximum_variant_records": 10000000,
+  "maximum_interval_records": 10000000,
+  "maximum_file_bytes": 17179869184,
+  "maximum_bundle_bytes": 137438953472,
+  "maximum_bundle_members": 100000,
+  "process_limits": {
+    "wall_millis": 3600000,
+    "address_space_bytes": 17179869184,
+    "cpu_seconds": 3600,
+    "file_bytes": 17179869184,
+    "open_files": 1024,
+    "workspace_bytes": 137438953472,
+    "file_count": 100000,
+    "processes": 16,
+    "threads": 128,
+    "sampled_rss_bytes": 8589934592,
+    "monitor_millis": 100
+  }
+}

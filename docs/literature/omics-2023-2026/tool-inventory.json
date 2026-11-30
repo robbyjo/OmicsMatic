@@ -33478,19 +33478,89 @@
     "name": "Strelka2",
     "pattern": "(?<![A-Za-z0-9_])(?:Strelka\\s*2)(?![A-Za-z0-9_])",
     "role": "Somatic SNV and short-indel calling",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Specific named workflow recovered from primary methods. GATK germline calling does not supply this distinct caller/model, platform or complete pipeline; integration and upstream validation remain pending.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/Strelka2ToolsCli.java",
+    "coverage_note": "Unmodified original Strelka2.9.10 somatic calling/scoring provides complete explicit common-reference tumor/control pair cohorts, matched or shared-control roles, whole BAM/CRAM2.1/3.0, original WGS/targeted and empirical-scoring choices, optional complete target/candidate/forced resources and explicit original temporary-file retention. Native Java scans every supplied alignment and complete per-contig indexed population, verifies literal reference/declared M5, validates every original VCF record/finite critical annotation/count tier and independently replays complete output index populations. Original NORMAL/TUMOR columns and all variant/reference-only forced rows remain intact; missing ALT/denominators and absent RG/SM/M5 are unassessed, never repaired. Native supplied-evidence CPLD-CH/CHIP masks preserve distinct source thresholds and exact cohort proportions without inventing binomial, annotation, resource or association semantics. Separate setup copies a whole private Python2.7.15 prefix and binds full original/runtime payloads plus selected host closure. SKIP3 skips unavailable/forbidden/unqualified prerequisites; FAIL2 admits no complete result for data, numerical, integrity, process or complete-capacity failure. No independent caller/random-forest refit, every-subinterval index proof, whole author environment/unreported setting, CancerVision/Polysolver/MuTect/VEP/cohort-association or whole-paper reproduction is claimed.",
     "paper_count": 3,
     "papers": [
       "P042",
       "P132",
       "P137"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Specific named workflow recovered from primary methods. GATK germline calling does not supply this distinct caller/model, platform or complete pipeline; integration and upstream validation remain pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/Strelka2ToolsCli.java",
+    "implementation_scope": "Unmodified original Strelka2.9.10 somatic calling/scoring provides complete explicit common-reference tumor/control pair cohorts, matched or shared-control roles, whole BAM/CRAM2.1/3.0, original WGS/targeted and empirical-scoring choices, optional complete target/candidate/forced resources and explicit original temporary-file retention. Native Java scans every supplied alignment and complete per-contig indexed population, verifies literal reference/declared M5, validates every original VCF record/finite critical annotation/count tier and independently replays complete output index populations. Original NORMAL/TUMOR columns and all variant/reference-only forced rows remain intact; missing ALT/denominators and absent RG/SM/M5 are unassessed, never repaired. Native supplied-evidence CPLD-CH/CHIP masks preserve distinct source thresholds and exact cohort proportions without inventing binomial, annotation, resource or association semantics. Separate setup copies a whole private Python2.7.15 prefix and binds full original/runtime payloads plus selected host closure. SKIP3 skips unavailable/forbidden/unqualified prerequisites; FAIL2 admits no complete result for data, numerical, integrity, process or complete-capacity failure. No independent caller/random-forest refit, every-subinterval index proof, whole author environment/unreported setting, CancerVision/Polysolver/MuTect/VEP/cohort-association or whole-paper reproduction is claimed.",
+    "validation_note": "Unmodified original Strelka2.9.10 somatic calling/scoring provides complete explicit common-reference tumor/control pair cohorts, matched or shared-control roles, whole BAM/CRAM2.1/3.0, original WGS/targeted and empirical-scoring choices, optional complete target/candidate/forced resources and explicit original temporary-file retention. Native Java scans every supplied alignment and complete per-contig indexed population, verifies literal reference/declared M5, validates every original VCF record/finite critical annotation/count tier and independently replays complete output index populations. Original NORMAL/TUMOR columns and all variant/reference-only forced rows remain intact; missing ALT/denominators and absent RG/SM/M5 are unassessed, never repaired. Native supplied-evidence CPLD-CH/CHIP masks preserve distinct source thresholds and exact cohort proportions without inventing binomial, annotation, resource or association semantics. Separate setup copies a whole private Python2.7.15 prefix and binds full original/runtime payloads plus selected host closure. SKIP3 skips unavailable/forbidden/unqualified prerequisites; FAIL2 admits no complete result for data, numerical, integrity, process or complete-capacity failure. No independent caller/random-forest refit, every-subinterval index proof, whole author environment/unreported setting, CancerVision/Polysolver/MuTect/VEP/cohort-association or whole-paper reproduction is claimed.",
+    "workflow_qualification": "docs/literature/strelka2-workflow-validation/QUALIFICATION.json",
+    "source_review_qualification": "docs/literature/strelka2-source-audit/SOURCE-REVIEW.json",
+    "paper_role_qualification": {
+      "P042": {
+        "paper_id": "P042",
+        "doi": "10.1038/s41586-025-09812-3",
+        "pmcid": "PMC12851938",
+        "anchor": {
+          "paper_id": "P042",
+          "paragraph_index": 41,
+          "section": "Methods / Genomic analysis and interpretation",
+          "paragraph_sha256": "aacd72d2bd81b7ee155172312afe11e99fde21be57e193383aa86d902a2ba31d"
+        },
+        "supporting_evidence": [],
+        "reported_edition": "2.9.10",
+        "use_summary": "Called somatic SNVs and short indels with Strelka2 2.9.10 and Mutect2 in the CancerVision matched tumour/normal workflow after CRAM preparation. Reported high-confidence criteria include tumour alternate reads at least2, normal alternate reads at most1, mapping quality at least15, tumour VAF at most5% and population AF at most1% in the panel of normals.",
+        "implementation_scope_note": "Preserve the literal tumour VAF<=5% bound; the MQ summary, population-AF estimator, caller reconciliation and full command are unreported. The prior reviewed use remains unchanged. Supplied-metric masks and a separately validated Strelka2 workflow do not reproduce CancerVision, preprocessing or the complete paper.",
+        "preceding_review_retained_unchanged": true,
+        "whole_paper_review_open": true
+      },
+      "P132": {
+        "paper_id": "P132",
+        "doi": "10.1038/s41588-023-01555-z",
+        "pmcid": "PMC10703693",
+        "anchor": {
+          "paper_id": "P132",
+          "paragraph_index": 42,
+          "section": "Methods / WGS for CH case definition / Definition of CPLD-CH",
+          "paragraph_sha256": "520fd328c50dd37bdce2d6fbeb2a01d9f9301f72bc11584e3aacb56c976d5f63"
+        },
+        "supporting_evidence": [
+          {
+            "paper_id": "P132",
+            "paragraph_index": 44,
+            "section": "Methods / WGS for CH case definition / Definition of CPLD-CH",
+            "paragraph_sha256": "ee088eddc5837d9ca2d08f020bbe7756e514a43e6779a45595ac5a00377099da"
+          }
+        ],
+        "reported_edition": "2.9.10",
+        "use_summary": "Ran Strelka2 2.9.10 on CPLD gene regions using one CRAM as a shared normal for all other samples. Applied depth>10, PASS, inclusive VAF0.01-0.99 and cohort germline-removal criteria. A distinct CHIP definition used the reported73-gene candidate list with U2AF1 excluded, depth>=20, minAD>=3, specified variant-list membership, association screening and binomial filtering with three TET2 exceptions.",
+        "implementation_scope_note": "Keep the shared-control and matched-pair roles distinct. The two definitions have different thresholds and cohort tests; native supplied-evidence masks preserve them separately. Exact regions, VAF/depth estimators, binomial convention, variant lists, jointly stated association logic and protein-to-genome exception mappings are not supplied here and are not inferred. No original cohort or downstream VEP/association analysis is reproduced.",
+        "preceding_review_retained_unchanged": false,
+        "whole_paper_review_open": true
+      },
+      "P137": {
+        "paper_id": "P137",
+        "doi": "10.1038/s41588-025-02349-1",
+        "pmcid": "PMC12695633",
+        "anchor": {
+          "paper_id": "P137",
+          "paragraph_index": 53,
+          "section": "Methods / Immune escape prediction / Mutations in HLA",
+          "paragraph_sha256": "f9919233b7913ed06468cdba54de8730a873287dcd07cc88ed001c038183ac7d"
+        },
+        "supporting_evidence": [],
+        "reported_edition": "2.9.10",
+        "use_summary": "Ran Strelka2 2.9.10 independently to detect short indels in HLA-aligned tumour/normal reads in the Polysolver workflow. Separate MuTect1.16 calls supplied SNVs; Polysolver annotation and consequence/quality rules selected HLA mutations, with additional cross-biopsy second-tier MuTect findings.",
+        "implementation_scope_note": "Strelka2 is the independent indel caller here; it does not replace MuTect1.16, HLA alignment, Polysolver annotation or cross-biopsy rescue. Exact HLA reference, alignments, increased-sensitivity settings and complete commands are unavailable in this paragraph. A reference-explicit caller control does not establish the complete HLA workflow.",
+        "preceding_review_retained_unchanged": false,
+        "whole_paper_review_open": true
+      }
+    },
+    "source_review_status": "four-primary-contexts; three-uses; two-new-reviews; preceding-review-preserved; scoped-original2910-qualified; whole-paper-review-open",
+    "native_helper_source": "src/main/java/org/jlinalg/sequence/Strelka2PaperCriteria.java",
+    "native_contract_sources": [
+      "src/main/java/org/jlinalg/sequence/Strelka2Variants.java",
+      "src/main/java/org/jlinalg/cli/Strelka2Inputs.java",
+      "src/main/java/org/jlinalg/cli/Strelka2Regions.java",
+      "src/main/java/org/jlinalg/sequence/IndexedVariantPopulation.java"
+    ]
   },
   {
     "id": "bismark",

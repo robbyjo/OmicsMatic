@@ -52356,12 +52356,21 @@
         "matched_text": "Strelka2",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "520fd328c50dd37bdce2d6fbeb2a01d9f9301f72bc11584e3aacb56c976d5f63",
-        "use_summary": "Somatic SNV and short-indel calling.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703693/ (section: Methods / WGS for CH case definition / Definition of CPLD-CH)"
+        "use_summary": "Ran Strelka2 2.9.10 on CPLD gene regions using one CRAM as a shared normal for all other samples. Applied depth>10, PASS, inclusive VAF0.01-0.99 and cohort germline-removal criteria. A distinct CHIP definition used the reported73-gene candidate list with U2AF1 excluded, depth>=20, minAD>=3, specified variant-list membership, association screening and binomial filtering with three TET2 exceptions.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703693/ (section: Methods / WGS for CH case definition / Definition of CPLD-CH)",
+        "implementation_scope_note": "Keep the shared-control and matched-pair roles distinct. The two definitions have different thresholds and cohort tests; native supplied-evidence masks preserve them separately. Exact regions, VAF/depth estimators, binomial convention, variant lists, jointly stated association logic and protein-to-genome exception mappings are not supplied here and are not inferred. No original cohort or downstream VEP/association analysis is reproduced.",
+        "supporting_evidence": [
+          {
+            "paper_id": "P132",
+            "paragraph_index": 44,
+            "section": "Methods / WGS for CH case definition / Definition of CPLD-CH",
+            "paragraph_sha256": "ee088eddc5837d9ca2d08f020bbe7756e514a43e6779a45595ac5a00377099da"
+          }
+        ]
       },
       {
         "tool_id": "vep",
@@ -54379,12 +54388,14 @@
         "matched_text": "Strelka2",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "2.9.10",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "f9919233b7913ed06468cdba54de8730a873287dcd07cc88ed001c038183ac7d",
-        "use_summary": "Somatic SNV and short-indel calling.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695633/ (section: Methods / Immune escape prediction / Mutations in HLA)"
+        "use_summary": "Ran Strelka2 2.9.10 independently to detect short indels in HLA-aligned tumour/normal reads in the Polysolver workflow. Separate MuTect1.16 calls supplied SNVs; Polysolver annotation and consequence/quality rules selected HLA mutations, with additional cross-biopsy second-tier MuTect findings.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695633/ (section: Methods / Immune escape prediction / Mutations in HLA)",
+        "implementation_scope_note": "Strelka2 is the independent indel caller here; it does not replace MuTect1.16, HLA alignment, Polysolver annotation or cross-biopsy rescue. Exact HLA reference, alignments, increased-sensitivity settings and complete commands are unavailable in this paragraph. A reference-explicit caller control does not establish the complete HLA workflow.",
+        "supporting_evidence": []
       }
     ],
     "status": "extracted",
