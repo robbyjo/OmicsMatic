@@ -27,7 +27,12 @@ unqualified whole-framework or broader ALLCools dataset/clustering/DMR credit.
 The250-paper catalog remains2067 reviewed and677 pending uses, with198 scoped
 families (37 native,161 upstream) and234 missing labels.
 
-Temporary software builds and both runs' diagnostics follow
+Cleanup completed:14,043 temporary development files removed
+(742,941,798 logical bytes), with observed D: free-space increase772,452,352
+bytes. All16 temporary CI artifacts (491,513,931 bytes) were retired; workflow
+histories remain. All seven worktrees and unrelated outer edits were preserved.
+Fresh development requires fresh source controls; retired captures are not
+replayable. See
 [CLEANUP-20261130-YAP-MAPPING.json](CLEANUP-20261130-YAP-MAPPING.json).
 Original source archives and the existing compiler dependency remain active for
 the immediate catalog/source-role audit. Keep local WSL disabled and preserve
