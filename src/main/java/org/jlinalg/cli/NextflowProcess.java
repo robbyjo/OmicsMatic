@@ -190,14 +190,34 @@ final class NextflowProcess {
         }catch(NumberFormatException|ArithmeticException malformed){throw new IOException("Invalid process identity/metrics",malformed);}
     }
     private static Sample sample(long pid) throws IOException {
+        return sample(pid,NextflowProcess::bounded);
+    }
+    @FunctionalInterface interface ProcReader { String read(Path path,int maximum)throws IOException; }
+    static Sample sample(long pid,ProcReader records)throws IOException {
         Path root = Path.of("/proc", Long.toString(pid));
+        Identity before=null;
         try {
-            String first=bounded(root.resolve("stat"),65536);Identity identity=processIdentity(pid,first);
-            if(terminal(identity))return new Sample(identity,0,0);
-            String status=bounded(root.resolve("status"),65536),last=bounded(root.resolve("stat"),65536);
+            String first=records.read(root.resolve("stat"),65536);before=processIdentity(pid,first);
+            if(terminal(before))return new Sample(before,0,0);
+            String status=records.read(root.resolve("status"),65536),last=records.read(root.resolve("stat"),65536);
             return sampleSnapshots(pid,first,status,last);
         } catch (NoSuchFileException vanished) { return null; }
         catch (NumberFormatException | ArithmeticException malformed) { throw new IOException("Invalid process identity/metrics", malformed); }
+        catch(IOException unavailable) {
+            // Linux procfs may return ESRCH from an already-open status/stat
+            // descriptor. Require independent terminal/disappeared/reused
+            // identity evidence; never treat a live unreadable task as zero.
+            try {
+                Identity after=processIdentity(pid,records.read(root.resolve("stat"),65536));
+                if(before!=null&&before.startTicks!=after.startTicks)return null;
+                if(terminal(after))return new Sample(after,0,0);
+            }catch(NoSuchFileException vanished){return null;}
+            catch(IOException|NumberFormatException unreadable){
+                if(ProcessHandle.of(pid).filter(ProcessHandle::isAlive).isEmpty())return null;
+                unavailable.addSuppressed(unreadable);
+            }
+            throw new IOException("Cannot inspect live Linux process "+pid+"; resource metrics remain unavailable",unavailable);
+        }
     }
     private static boolean terminal(Identity value) { return value.state.equals("Z") || value.state.equals("X"); }
 

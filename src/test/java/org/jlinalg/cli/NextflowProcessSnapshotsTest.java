@@ -3,6 +3,9 @@ package org.jlinalg.cli;
 
 import java.io.IOException;
 import java.util.Arrays;
+import java.nio.file.NoSuchFileException;
+import java.nio.file.AccessDeniedException;
+import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -38,5 +41,27 @@ class NextflowProcessSnapshotsTest {
         for(String status:new String[]{"Threads: 1\nVmRSS: 1 MB\n","Threads: 1\nVmRSS: -1 kB\n","Threads: 1\nVmRSS: 9223372036854775807 kB\n"})
             assertThrows(IOException.class,()->NextflowProcess.sampleSnapshots(123,stat("R",100),status,stat("R",100)));
         assertThrows(IOException.class,()->NextflowProcess.sampleSnapshots(123,"incomplete","Threads: 1",stat("R",100)));
+    }
+    @Test void procfsEsrchRequiresIndependentTerminalEvidence()throws Exception {
+        var reads=new AtomicInteger();var sample=NextflowProcess.sample(123,(path,maximum)->{
+            int call=reads.incrementAndGet();if(call==1)return stat("R",100);
+            if(call==2)throw new IOException("No such process");return stat("Z",100);
+        });
+        assertNotNull(sample);assertEquals("Z",sample.identity().state());assertEquals(0,sample.threads());assertEquals(3,reads.get());
+    }
+    @Test void vanishedOrReusedIdentityAfterProcfsErrorDoesNotClaimTheOldTask()throws Exception {
+        for(boolean reused:new boolean[]{false,true}) {
+            var reads=new AtomicInteger();assertNull(NextflowProcess.sample(123,(path,maximum)->{
+                int call=reads.incrementAndGet();if(call==1)return stat("R",100);
+                if(call==2)throw new IOException("No such process");
+                if(reused)return stat("R",101);throw new NoSuchFileException(path.toString());
+            }));
+        }
+    }
+    @Test void liveUnreadableProcessStillFailsInsteadOfClaimingZeroResources() {
+        var reads=new AtomicInteger();var failure=assertThrows(IOException.class,()->NextflowProcess.sample(123,(path,maximum)->{
+            if(reads.incrementAndGet()==2)throw new AccessDeniedException(path.toString());return stat("R",100);
+        }));
+        assertInstanceOf(AccessDeniedException.class,failure.getCause());assertEquals(3,reads.get());
     }
 }
