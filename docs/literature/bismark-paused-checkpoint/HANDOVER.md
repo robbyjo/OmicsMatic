@@ -1,5 +1,7 @@
 # Paused Bismark checkpoint
 
+**WARNING - historical validation evidence is missing:** 58 legacy producer paths were absent/mismatched before checkpoint cleanup; 92 were absent/mismatched at the final observation. Earlier checks found the missing population increasing before ANY checkpoint deletion. The observations are not atomic and the cause is unestablished. Affected audit roots observed: build/tool-audit-907, build/tool-audit-911, build/tool-audit-920, build/tool-audit-922, build/tool-audit-923, build/tool-audit-926, build/tool-audit-927, build/tool-audit-928, build/tool-audit-932, build/tool-audit-933, build/tool-audit-934. Restore every missing historical artifact listed here from verified backups at its original path and verify the ORIGINAL recorded hashes before relying on/replaying those historical validations. Check the full original220-entry manifest because absences changed between observations. Do not substitute newly built artifacts or refresh old expected identities. The cause of the missing paths is unestablished. No checkpoint cleanup target overlaps any legacy producer path. The research goal remains paused. Prioritize this recovery/reverification when the user resumes it. See CLEANUP.json for exact paths, original expected hashes and both observations.
+
 The research goal is paused. This commit preserves an unfinished component;
 it does not admit a Bismark runtime adapter or any new catalog/review credit.
 The catalog remains 250 papers, 198 scoped families (37 native, 161 upstream),
@@ -54,4 +56,4 @@ checkout. Cell Ranger/ARC remain excluded; MaxQuant/Andromeda/MaxDIA remain
 skipped/pending; FINEMAP terms are unresolved. Existing private academic
 SCENIC+/IMPUTE2 permissions persist. No release/tag or website change is needed.
 
-Checkpoint publication and scoped cleanup closure are pending.
+Checkpoint commit `1ca6649569b7b1f1b2c1f3b614109d22c1e7aa87` is on GitHub main; all five files matched exact readback. Scoped cleanup removed 13726 reproducible files (586552910 logical bytes); observed D: free-space change was 1001000960 bytes. Original checkpoint archives and private research/validation evidence remain intact. One exact compiler dependency copy is retained for resumption. Legacy artifact checks are NOT passing: see the warning and full observations in CLEANUP.json. No original expected identity was refreshed, and no checkpoint deletion overlaps any legacy producer path. All seven worktrees and unrelated outer changes are preserved. The research goal remains paused; Bismark adapter implementation and catalog admission remain pending.
