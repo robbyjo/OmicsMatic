@@ -37,15 +37,15 @@ def main():
     binding = json.loads(a.binding.read_bytes()); source = Path(binding['source']) / 'tests/data'
     require(Path(sys.prefix) == Path(binding['python']).parent.parent, 'Use the exact original private interpreter')
     original = a.original_controls / 'inputs'; inputs = root / 'inputs'; inputs.mkdir()
-    cases = []; jar_pin = pin(a.jar); comparisons = []
+    cases = []; jar_pin = pin(a.jar); comparisons = []; source_refusals=[]
     baselines = root/'original-baselines'; baselines.mkdir()
 
-    def original_run(label, arguments):
+    def original_run(label, arguments, expected=0):
         argv=[binding['python'],'-I','-B','-m','whatshap']+[str(x)for x in arguments]
         environment=dict(PATH=str(Path(binding['python']).parent)+':/usr/bin:/bin',HOME=str(root),TMPDIR=str(root),LANG='C.UTF-8',LC_ALL='C.UTF-8',TZ='UTC',PYTHONDONTWRITEBYTECODE='1',PYTHONNOUSERSITE='1',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',REF_PATH=str(root/'no-remote-reference'),REF_CACHE=str(root/'no-reference-cache'))
         with (baselines/(label+'.stdout')).open('xb')as stdout,(baselines/(label+'.stderr')).open('xb')as stderr:
             result=subprocess.run(argv,stdout=stdout,stderr=stderr,env=environment,timeout=300)
-        write(baselines/(label+'.command.json'),dict(argv=argv,exit_code=result.returncode));require(result.returncode==0,'Genuine original baseline failed: '+label)
+        write(baselines/(label+'.command.json'),dict(argv=argv,exit_code=result.returncode,expected_exit_code=expected));require(result.returncode==expected,'Genuine original baseline differs from its confirmed source outcome: '+label)
 
     def vcf_rows(path):
         with pysam.VariantFile(str(path))as file:
@@ -131,7 +131,12 @@ def main():
     original_run('one-read-phase',['phase','--reference',one_fasta,'--output',one_original,one_vcf,one_cram])
     original_pacbio_vcf=baselines/'pacbio-phased.vcf.gz';pysam.tabix_compress(str(pacbio_vcf),str(original_pacbio_vcf),force=False);pysam.tabix_index(str(original_pacbio_vcf),preset='vcf',force=False)
     pacbio_original=baselines/'pacbio-tagged.bam'
-    original_run('pacbio-tags',['haplotag','--reference',pacbio_fasta,'--output',pacbio_original,original_pacbio_vcf,pacbio_cram])
+    original_cram_refusal=binding['edition']=='2.3'
+    original_run('pacbio-tags',['haplotag','--reference',pacbio_fasta,'--output',pacbio_original,original_pacbio_vcf,pacbio_cram],1 if original_cram_refusal else 0)
+    if original_cram_refusal:
+        stderr=(baselines/'pacbio-tags.stderr').read_text()
+        require('Container header CRC32 failure' in stderr and 'truncated file' in stderr,'Confirmed original2.3 CRAM refusal changed; retain and diagnose the discrepancy')
+        source_refusals.append(dict(context='whole-original-pacbio-CRAM-haplotag',original_exit_code=1,diagnostic='Container header CRC32 failure; OSError: truncated file',whole_original_alignment=pin(pacbio_cram),original_source_patched=False,automatic_version_substitution=False))
     unmapped_original=baselines/'unmapped-tagged.bam'
     original_run('unmapped-tags',['haplotag','--no-reference','--output',unmapped_original,unmapped_vcf,unmapped_bam])
     phase = run('phase-whole-three-task-cohort', request('PHASE', [positive, zero, one]))
@@ -144,14 +149,21 @@ def main():
     require(combined[0]['tagged_alignments'][0]['records'] == 2 and combined[0]['tagged_alignments'][0]['primary_tagged'] == 2, 'Whole original indel tag population differs')
     compare_vcf('combined-original-phase',a.original_controls/'phased-positive.vcf',root/'phase-and-tag-whole-indels.result'/combined[0]['phased_vcf'])
     compare_bam('combined-original-tags',a.original_controls/'tagged-reference.bam',root/'phase-and-tag-whole-indels.result'/combined[0]['tagged_alignments'][0]['bam'])
-    haplotag = run('haplotag-whole-three-task-cohort', request('HAPLOTAG', [tagged, tagged_cram, unmapped]))
+    tag_tasks=[tagged,unmapped]if original_cram_refusal else[tagged,tagged_cram,unmapped]
+    haplotag = run('haplotag-whole-supported-task-cohort', request('HAPLOTAG', tag_tasks))
     require(haplotag[0]['tagged_alignments'][0]['records'] == 20 and haplotag[0]['tagged_alignments'][0]['primary_tagged'] == 20, 'Whole original truth-labelled tag population differs')
-    require(haplotag[2]['tagged_alignments'][0]['unmodified_unmapped'] > 0, 'Unmapped source fixture was not exercised')
-    require(haplotag[2]['input_alignments'][0]['unmapped_records_with_nonstandard_mapping_fields_retained']==1,'Original unmapped mapping annotations were not reported')
-    require(haplotag[1]['reference_mismatch_rows']==1,'Whole original PacBio reference disagreement was not retained')
-    compare_bam('haplotag-original-twenty-reads',a.original_controls/'tagged-original-no-reference.bam',root/'haplotag-whole-three-task-cohort.result'/haplotag[0]['tagged_alignments'][0]['bam'])
-    compare_bam('haplotag-original-pacbio-CRAM',pacbio_original,root/'haplotag-whole-three-task-cohort.result'/haplotag[1]['tagged_alignments'][0]['bam'])
-    compare_bam('haplotag-original-unmapped',unmapped_original,root/'haplotag-whole-three-task-cohort.result'/haplotag[2]['tagged_alignments'][0]['bam'])
+    require(haplotag[-1]['tagged_alignments'][0]['unmodified_unmapped'] > 0, 'Unmapped source fixture was not exercised')
+    require(haplotag[-1]['input_alignments'][0]['unmapped_records_with_nonstandard_mapping_fields_retained']==1,'Original unmapped mapping annotations were not reported')
+    compare_bam('haplotag-original-twenty-reads',a.original_controls/'tagged-original-no-reference.bam',root/'haplotag-whole-supported-task-cohort.result'/haplotag[0]['tagged_alignments'][0]['bam'])
+    if not original_cram_refusal:
+        require(haplotag[1]['reference_mismatch_rows']==1,'Whole original PacBio reference disagreement was not retained')
+        compare_bam('haplotag-original-pacbio-CRAM',pacbio_original,root/'haplotag-whole-supported-task-cohort.result'/haplotag[1]['tagged_alignments'][0]['bam'])
+    compare_bam('haplotag-original-unmapped',unmapped_original,root/'haplotag-whole-supported-task-cohort.result'/haplotag[-1]['tagged_alignments'][0]['bam'])
+    if original_cram_refusal:
+        run('negative-original-confirmed-late-CRAM',request('HAPLOTAG',[tagged,tagged_cram,unmapped]),2)
+        failed=root/'negative-original-confirmed-late-CRAM.result'
+        diagnostic='\n'.join(x.read_text()for x in(failed/'processes').glob('*/process.stderr'))
+        require('Container header CRC32 failure'in diagnostic and'truncated file'in diagnostic,'Packaged adapter did not retain the genuine original2.3 late CRAM refusal')
     bad_index = root/'negative-index.bai'; bad_index.write_bytes(b'invalid')
     negative = request('PHASE', [positive, positive]); negative['tasks'][1]['id'] = 'late-negative-index'; negative['tasks'][1]['alignments'][0]['index'] = str(bad_index)
     run('negative-late-index', negative, 2, True)
@@ -166,12 +178,13 @@ def main():
     require(all(pin(Path(name)) == value for name, value in original_pins.items()), 'Original whole fixture/reference inputs changed')
     require(pin(a.jar) == jar_pin, 'Actual producing JAR changed')
     write(root/'COMPLETED.json', dict(status='ACTUAL_JAVA_WHATSHAP_COHORT_CONTROLS_PASSED', edition=binding['edition'],
-        actual_producing_jar=jar_pin, positive_cohort_invocations=3, negative_invocations=5,
-        whole_original_positive_tasks=7, cases=cases, original_fixture_pins=original_pins,
+        actual_producing_jar=jar_pin, positive_cohort_invocations=3, negative_invocations=6 if original_cram_refusal else 5,
+        whole_original_positive_tasks=4+len(tag_tasks), cases=cases, original_fixture_pins=original_pins,
         complete_original_data_comparisons=comparisons,additional_genuine_original_baseline_commands=3,
+        original_source_refusals=source_refusals,
         original_source_or_package_patches=False, author_recipe_reproduced=False, biological_accuracy_proven=False,
         catalog_credit=0, whole_goal_complete=False))
-    print(json.dumps(dict(status='ACTUAL_JAVA_WHATSHAP_COHORT_CONTROLS_PASSED', edition=binding['edition'], positive_invocations=3, negative_invocations=5)))
+    print(json.dumps(dict(status='ACTUAL_JAVA_WHATSHAP_COHORT_CONTROLS_PASSED', edition=binding['edition'], positive_invocations=3, negative_invocations=6 if original_cram_refusal else 5,original_source_refusals=source_refusals)))
 
 
 if __name__ == '__main__':

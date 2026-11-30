@@ -40,6 +40,16 @@ and original-cohort execution qualification are separate from the unit tests.
 The standalone runner's current end-to-end qualification is pending
 `.github/workflows/whatshap-cohort-validation.yml`; no family credit is added.
 
+The exact original2.3 haplotag CLI reports a container-header CRC/truncation
+error on the whole upstream PacBio CRAM fixture. Original2.4 handles the same
+38,094-byte file (SHA256 `06abb4034e71e6a23c65b06c69eb23178c87a91e50d82530fe9060c210191aeb`).
+This confirmed source-version discrepancy is retained as a failed complete
+cohort, including an earlier successful task; it does not admit a completed
+prefix. No package patch, input conversion or automatic version change is
+applied. Preserve the error and choose another edition only when the scientific
+protocol explicitly permits it. BAM and phase/CRAM contexts have their own
+complete original-output comparisons; this is not a universal CRAM guarantee.
+
 The exact original 2.3 and 2.4 runtimes are prepared separately on Linux x86_64
 with CPython 3.11.11. That Python/dependency selection is a reproducible supported
 runtime, rather than an inferred author environment. All 14 dependency wheels,
