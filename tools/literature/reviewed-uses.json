@@ -39298,6 +39298,33 @@
       "use_summary": "Processed single-cell methylome/chromatin-contact reads with cemba-data/YAP1.6.8: Cutadapt2.10 demultiplexing, read QC, one-pass snmC/two-pass snm3C alignment, SAMtools1.9/Picard3.0.0 BAM processing, ALLCools1.0.8 methylome profiles and chromatin-contact calling.",
       "implementation_scope_note": "Available scoped mapping begins with the entire declared already-demultiplexed cell FASTQ cohort; upstream demultiplexing/barcode recipes are not implemented by this mapping command. Preserve R1 PBAT/R2 directional mapping, native source-bound splitting, per-end Picard removal and pre-Picard contact input. Source-specific name/anchor/Pandas/GNU-sort behavior remains unchanged. Paper cell QC, broader framework modes and biological replication remain separate.",
       "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC13277689",
+      "doi": "10.1016/j.ajhg.2026.04.005",
+      "tool_id": "whatshap",
+      "evidence_paragraph_sha256": "626b2ffcb54ef497c581ccf036385e59a0df0f130eecb755eaf12da2951b540b",
+      "use_summary": "Used WhatsHap for read-backed phasing across all autosomes in BioBank Japan, where trios were unavailable. This supported evaluation of statistical phase and recessive coding-burden analyses. Trio-based switch-error estimates for Genes & Health and UK Biobank are separate validation contexts and are not attributed to WhatsHap.",
+      "implementation_scope_note": "An exact author WhatsHap edition is not reported in the selected primary Methods. The supported original 2.3/2.4 runtimes are explicit user selections, not an inferred BBJ author environment. Supplementary Note S3 remains open for command-level recipe review; no trio inference, burden analysis or whole-paper reproduction is claimed.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC13277683",
+      "doi": "10.1016/j.ajhg.2026.04.001",
+      "tool_id": "whatshap",
+      "evidence_paragraph_sha256": "e9fd004791b874738b6d491b0fc29645d548d0cc65a2f4f19d0723ff2d4fc42c",
+      "use_summary": "Used WhatsHap2.4 for SNV phasing and haplotype tagging in a PacBio HiFi long-read genome-sequencing workflow, with reads aligned to GRCh38 by pbmm2. Variant calling and structural-variant/repeat/copy-number analyses used distinct named tools. A primary comparison-table row also associates WhatsHap2.4 with the haplotig-generation workflow; that row is supporting evidence, not an additional paper-tool use.",
+      "implementation_scope_note": "The source identifies edition2.4, but the narrative list does not establish every computational dependency or command order. Table S5 and the deposited HiFi code remain open for exact author settings. Native VCF/BAM integrity components and original fixture executions do not establish complete PacBio pipeline or biological reproduction.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC12597825",
+      "doi": "10.1038/s41588-025-02362-4",
+      "tool_id": "whatshap",
+      "evidence_paragraph_sha256": "15ea26b5f4a59b5783f1376a210febc87fa21e895357c9eb28f96b57a2cdbece",
+      "use_summary": "Phased pre-existing DeepVariant1.1 HiFi HPRC SNP/indel calls with WhatsHap phase2.3, then haplotagged the reads before Sniffles2.4 structural-variant calling. RTG vcfmerge3.12.1 merged variant callsets for the Locityper benchmark. WhatsHap supplies read-based phase and read tags in that chain; it is not the Locityper genotyper or the structural-variant caller.",
+      "implementation_scope_note": "The primary paragraph explicitly names phase edition2.3 although the original near-name version-extraction field is null. Preserve that raw field and use a separate semantic version annotation. Full benchmark region selection, reference/callset provenance, Sniffles/RTG composition, biological accuracy and whole-paper reproduction remain separate.",
+      "supporting_evidence": []
     }
   ]
 }

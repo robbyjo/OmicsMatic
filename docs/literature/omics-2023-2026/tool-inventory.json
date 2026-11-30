@@ -34491,19 +34491,60 @@
     "name": "WhatsHap",
     "pattern": "(?<![A-Za-z0-9_])(?:WhatsHap)(?![A-Za-z0-9_])",
     "role": "Read-based haplotype phasing",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/WhatsHapToolsCli.java",
+    "coverage_note": "Scoped original WhatsHap2.3/2.4 trusted-GT read-based phase, haplotag and combined execution over complete declared task/VCF/alignment cohorts. All input samples, genotype alleles/ploidy and ordered BAM core/non-phase fields are checked. Original PySAM whole-VCF BGZF/tabix transport preserves decoded bytes; complete mapped index populations and phase/tag tables are checked. Reference policy is explicit: require matching REF or report every mismatch and preserve original alleles. Retain missing-RG/sample zero outcomes and flag-specific original unmapped mapping annotations. Original2.3 fails on the identical whole PacBio CRAM context that2.4 completes; retain its raw refusal and FAIL2/no completed cohort, without patches, conversion or automatic version substitution. P214 names2.4, P247 phase2.3, and P210 does not report an edition. Pedigree/genotype-changing modes, other algorithms, author recipes, biological phase accuracy and whole-paper reproduction are separate. Native integrity helpers add no family credit.",
     "paper_count": 3,
     "papers": [
       "P210",
       "P214",
       "P247"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/WhatsHapToolsCli.java",
+    "implementation_scope": "Scoped original WhatsHap2.3/2.4 trusted-GT read-based phase, haplotag and combined execution over complete declared task/VCF/alignment cohorts. All input samples, genotype alleles/ploidy and ordered BAM core/non-phase fields are checked. Original PySAM whole-VCF BGZF/tabix transport preserves decoded bytes; complete mapped index populations and phase/tag tables are checked. Reference policy is explicit: require matching REF or report every mismatch and preserve original alleles. Retain missing-RG/sample zero outcomes and flag-specific original unmapped mapping annotations. Original2.3 fails on the identical whole PacBio CRAM context that2.4 completes; retain its raw refusal and FAIL2/no completed cohort, without patches, conversion or automatic version substitution. P214 names2.4, P247 phase2.3, and P210 does not report an edition. Pedigree/genotype-changing modes, other algorithms, author recipes, biological phase accuracy and whole-paper reproduction are separate. Native integrity helpers add no family credit.",
+    "validation_note": "Scoped original WhatsHap2.3/2.4 trusted-GT read-based phase, haplotag and combined execution over complete declared task/VCF/alignment cohorts. All input samples, genotype alleles/ploidy and ordered BAM core/non-phase fields are checked. Original PySAM whole-VCF BGZF/tabix transport preserves decoded bytes; complete mapped index populations and phase/tag tables are checked. Reference policy is explicit: require matching REF or report every mismatch and preserve original alleles. Retain missing-RG/sample zero outcomes and flag-specific original unmapped mapping annotations. Original2.3 fails on the identical whole PacBio CRAM context that2.4 completes; retain its raw refusal and FAIL2/no completed cohort, without patches, conversion or automatic version substitution. P214 names2.4, P247 phase2.3, and P210 does not report an edition. Pedigree/genotype-changing modes, other algorithms, author recipes, biological phase accuracy and whole-paper reproduction are separate. Native integrity helpers add no family credit.",
+    "workflow_qualification": "docs/literature/whatshap-workflow-validation/QUALIFICATION.json",
+    "source_review_qualification": "docs/literature/whatshap-source-audit/SOURCE-REVIEW.json",
+    "paper_role_qualification": {
+      "P210": {
+        "paper_id": "P210",
+        "paragraph_index": 21,
+        "section": "Methods / Statistical phasing and recessive burden calculation",
+        "paragraph_sha256": "626b2ffcb54ef497c581ccf036385e59a0df0f130eecb755eaf12da2951b540b",
+        "raw_near_name_version": null,
+        "semantically_reported_edition": null,
+        "use_summary": "Used WhatsHap for read-backed phasing across all autosomes in BioBank Japan, where trios were unavailable. This supported evaluation of statistical phase and recessive coding-burden analyses. Trio-based switch-error estimates for Genes & Health and UK Biobank are separate validation contexts and are not attributed to WhatsHap.",
+        "implementation_scope_note": "An exact author WhatsHap edition is not reported in the selected primary Methods. The supported original 2.3/2.4 runtimes are explicit user selections, not an inferred BBJ author environment. Supplementary Note S3 remains open for command-level recipe review; no trio inference, burden analysis or whole-paper reproduction is claimed.",
+        "whole_author_recipe_qualified": false,
+        "whole_paper_reproduced": false
+      },
+      "P214": {
+        "paper_id": "P214",
+        "paragraph_index": 9,
+        "section": "Material and methods / HiFi lrGS (HiFi sequencing)",
+        "paragraph_sha256": "e9fd004791b874738b6d491b0fc29645d548d0cc65a2f4f19d0723ff2d4fc42c",
+        "raw_near_name_version": "2.4",
+        "semantically_reported_edition": "2.4",
+        "use_summary": "Used WhatsHap2.4 for SNV phasing and haplotype tagging in a PacBio HiFi long-read genome-sequencing workflow, with reads aligned to GRCh38 by pbmm2. Variant calling and structural-variant/repeat/copy-number analyses used distinct named tools. A primary comparison-table row also associates WhatsHap2.4 with the haplotig-generation workflow; that row is supporting evidence, not an additional paper-tool use.",
+        "implementation_scope_note": "The source identifies edition2.4, but the narrative list does not establish every computational dependency or command order. Table S5 and the deposited HiFi code remain open for exact author settings. Native VCF/BAM integrity components and original fixture executions do not establish complete PacBio pipeline or biological reproduction.",
+        "whole_author_recipe_qualified": false,
+        "whole_paper_reproduced": false
+      },
+      "P247": {
+        "paper_id": "P247",
+        "paragraph_index": 83,
+        "section": "Methods / Benchmarking Locityper",
+        "paragraph_sha256": "15ea26b5f4a59b5783f1376a210febc87fa21e895357c9eb28f96b57a2cdbece",
+        "raw_near_name_version": null,
+        "semantically_reported_edition": "2.3",
+        "use_summary": "Phased pre-existing DeepVariant1.1 HiFi HPRC SNP/indel calls with WhatsHap phase2.3, then haplotagged the reads before Sniffles2.4 structural-variant calling. RTG vcfmerge3.12.1 merged variant callsets for the Locityper benchmark. WhatsHap supplies read-based phase and read tags in that chain; it is not the Locityper genotyper or the structural-variant caller.",
+        "implementation_scope_note": "The primary paragraph explicitly names phase edition2.3 although the original near-name version-extraction field is null. Preserve that raw field and use a separate semantic version annotation. Full benchmark region selection, reference/callset provenance, Sniffles/RTG composition, biological accuracy and whole-paper reproduction remain separate.",
+        "whole_author_recipe_qualified": false,
+        "whole_paper_reproduced": false
+      }
+    },
+    "source_review_status": "complete-frozen-primary-XML-named-context-census; scoped-original-cohorts-qualified; author-recipes-and-whole-paper-review-open"
   },
   {
     "id": "locityper",

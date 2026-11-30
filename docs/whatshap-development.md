@@ -1,165 +1,136 @@
-# WhatsHap integration development
+# Original WhatsHap cohort workflows
 
-**Execution-adapter qualification, complete author-recipe review and catalog
-admission remain pending.** Runtime setup and native input/output contracts alone add no
-tool-family credit and do not phase a user's cohort through OmicsMatic.
-
-The new standalone cohort runner is implemented and under controlled validation:
-
-```text
-java -cp omicsmatic-0.4.1.jar org.jlinalg.cli.WhatsHapToolsCli --export-setup NEW_SETUP
-java -cp omicsmatic-0.4.1.jar org.jlinalg.cli.WhatsHapToolsCli --request REQUEST.json --out NEW_RESULT
-```
-
-The public entry point is now wired as `whatshap-tools`, with 99 focused Windows
-tests passing, including exact setup-export and failure-routing checks:
+The `whatshap-tools` command runs original WhatsHap 2.3 or 2.4 over complete
+declared task cohorts. It supports trusted-genotype read-based `PHASE`,
+`HAPLOTAG` and `PHASE_AND_HAPLOTAG`. The phaser is the original upstream
+implementation; Java supplies typed requests, complete input/output checks,
+process limits and failure handling. Native helpers earn no extra tool-family credit.
 
 ```text
 java -jar omicsmatic-0.4.1.jar whatshap-tools --help
+java -jar omicsmatic-0.4.1.jar whatshap-tools --export-setup NEW_SETUP
 java -jar omicsmatic-0.4.1.jar whatshap-tools --request REQUEST.json --out NEW_RESULT
 ```
 
-The standalone scientific controls passed for both editions in run46478546575,
-including the confirmed original2.3 CRAM refusal. Public-entry execution is being
-qualified separately. `tools/literature/whatshap_dispatch_checkpoint.py` verifies
-the exact two dispatch/help insertions and the entire unchanged 200-family
-predecessor through its saved dispatcher bytes; it adds no catalog credit.
+The standalone `org.jlinalg.cli.WhatsHapToolsCli` entry remains available with
+`java -cp omicsmatic-0.4.1.jar`. Both entries use the same execution body.
 
-Setup export performs no installation or analysis. Read `SETUP.txt` and edit
-`request-example.json` with the exact edition, complete task/alignment lists,
-references, scientific options and capacities. The modes are `PHASE`,
-`HAPLOTAG` and `PHASE_AND_HAPLOTAG`; non-applicable option objects must be null.
-Every task's inputs are captured and checked before the first external command.
-`reference_allele_policy: REQUIRE_MATCH` rejects VCF REF/reference disagreements.
-With explicit `REPORT_AND_PRESERVE`, all disagreements are recorded and the
-original alleles remain unchanged when passed to WhatsHap; consistency and
-biological accuracy at those sites remain unassessed. Complete mismatch-report
-capacity is enforced, without truncation. The whole upstream one-read and
-PacBio fixtures contain such disagreements, so their strict rejections and
-explicit original pass-through contexts are tested separately.
-Original read-based phase trusts input GT and retains every VCF sample; haplotag
-uses lossless complete decoded-VCF transport with original PySAM BGZF/tabix
-creation and native index checks. Read-list labels retain the original phase
-0/1 versus haplotag H1/H2 conventions. BAM output and its haplotag list must
-preserve and describe the complete input record population. A failure in any
-task leaves no completed batch marker. Read-group assumptions are explicit;
-default missing-sample zero results remain warnings. Alignment validation
-retains and counts the original upstream unmapped fixture's nonzero
-MAPQ/start/mate-start annotations without repairing or dropping the record.
-Only those flag-specific SAM validation exceptions are allowed; strict reader
-mode, CRC checks, header validation and all other record errors remain enforced.
-The original and Java-produced complete BAM records, including every auxiliary
-tag, are compared independently in the execution controls. The host prerequisite
-and original-cohort execution qualification are separate from the unit tests.
-The standalone runner's current end-to-end qualification is pending
-`.github/workflows/whatshap-cohort-validation.yml`; no family credit is added.
+## Warnings and required actions
 
-The exact original2.3 haplotag CLI reports a container-header CRC/truncation
-error on the whole upstream PacBio CRAM fixture. Original2.4 handles the same
-38,094-byte file (SHA256 `06abb4034e71e6a23c65b06c69eb23178c87a91e50d82530fe9060c210191aeb`).
-This confirmed source-version discrepancy is retained as a failed complete
-cohort, including an earlier successful task; it does not admit a completed
-prefix. No package patch, input conversion or automatic version change is
-applied. Preserve the error and choose another edition only when the scientific
-protocol explicitly permits it. BAM and phase/CRAM contexts have their own
-complete original-output comparisons; this is not a universal CRAM guarantee.
-
-The exact original 2.3 and 2.4 runtimes are prepared separately on Linux x86_64
-with CPython 3.11.11. That Python/dependency selection is a reproducible supported
-runtime, rather than an inferred author environment. All 14 dependency wheels,
-the selected original WhatsHap wheel and the complete original release source
-are independently pinned. Every original installed wheel payload and release
-source file is checked. No system package is installed and setup runs no user
-analysis. Both versions passed actual separate setup and whole upstream fixture
-execution in [run 46429579494](https://github.com/robbyjo/OmicsMatic/actions/runs/46429579494).
+**SKIP3 / exit 3 skips dependent analysis.** Exact prerequisites are missing,
+forbidden or unqualified. Export setup from the selected JAR, read `SETUP.txt`,
+and use a permitted Linux x86_64 host with CPython 3.11.11. Keep local WSL disabled.
+Install/download is a separate explicit operation:
 
 ```text
-python -B src/main/resources/org/jlinalg/omics/whatshap/prepare_runtime.py --edition 2.4 --out NEW_PRIVATE_RUNTIME --allow-download
+python3 -B prepare_runtime.py --edition 2.4 --out /private/NEW_RUNTIME --allow-download
 ```
 
-For an offline setup, use `--offline-archives DIRECTORY` instead of
-`--allow-download`; supply every exact named archive in `PROFILES.json`.
-Keep local WSL disabled. Missing, forbidden or unqualified prerequisites mean
-**SKIP3 / exit 3** and the dependent analysis must be skipped. Supply permitted
-offline packages or ask the administrator to allow separate setup. Invalid data,
-changed package hashes, process or capacity failures mean **FAIL2 / exit 2** with
-no complete result. Read `WARNINGS.md`, `FAILURE.json`, `INSTALL-PLAN.json` and
-all original process stdout/stderr. Diagnose in a new output path without
-repairing identifiers, dropping external inputs or changing scientific settings.
+For offline setup, replace `--allow-download` with `--offline-archives DIRECTORY`
+and supply every exact filename, byte length and SHA256 in `PROFILES.json`.
+Choose edition 2.3 explicitly when required. Never infer an unreported author
+version or refresh an old binding to accept changed software. Setup itself runs
+no user analysis and installs no system package. Missing host load prerequisites
+must be supplied by the administrator or the analysis stays skipped.
 
-The original short-genome fixture has no read groups. With default read-group
-matching, WhatsHap warns that sample `sample` is absent and returns zero phased
-calls. This original outcome is retained; neither the sample name nor its
-flags were changed. A separate whole upstream indel fixture gives four phased
-calls, and the original haplotag fixture tags all 20 input alignments. Original
-zero/warning states never establish biological absence or phasing accuracy.
-The first harness incorrectly required a positive result from the RG-less
-fixture; failed run 46428986876 remains recorded and is not qualification evidence.
+**FAIL2 / exit 2 admits no completed cohort or successful task prefix.** Read
+`FAILURE.json`, its cause chain, `WARNINGS.md`, and each original process stdout,
+stderr and ledger. Preserve original inputs and partial outputs, diagnose the
+specific invalid data, integrity, process or capacity failure, then retry in a
+NEW output path. Do not patch packages, drop inputs, rename biological IDs,
+ignore CRC errors or silently change scientific settings. Root warnings list
+all cohort-specific findings before the general instructions; successful CLI
+output prominently reports when those findings need interpretation.
 
-`WhatsHapVariants` implements native Java whole-VCF genotype and literal identity
-checks for trusted-genotype phasing. Duplicate sites and encoded missingness
-remain intact. Every row, sample, gzip member/trailer and physical EOF is checked
-within declared capacities. Phase orientation can change; allele content, ploidy,
-sample identities, variant identities and population cannot. Source serialization
-differences remain counted explicitly, including `500.0` becoming `500`.
-It neither implements the phaser nor proves biological phase or preserves every
-non-phasing numerical annotation independently of the original serializer.
+**Original 2.3 CRAM refusal is retained.** On the complete upstream PacBio CRAM
+fixture, original 2.3 reports `Container header CRC32 failure` and an
+`OSError: truncated file`. Original 2.4 processes the identical 38,094-byte file,
+SHA256 `06abb4034e71e6a23c65b06c69eb23178c87a91e50d82530fe9060c210191aeb`.
+The adapter preserves the original 2.3 failure and rejects its entire declared
+cohort, including earlier successful tasks. It does not patch the source,
+convert inputs or upgrade editions automatically. Choose another edition only
+when the scientific protocol explicitly permits it. This observed context is
+not a universal statement that all CRAM inputs fail in 2.3 or succeed in 2.4.
 
-`WhatsHapAlignments` adds native whole BAM/index inspection and haplotag
-passthrough checks. It checks actual coordinate order, complete mapped populations
-per contig against the index, literal sample/read-group metadata, and preservation
-of ordered core fields and non-phasing tags. Unmapped legacy phasing tags must
-remain unchanged. Mapped HP/PS/PC tags are checked under an explicit secondary and
-supplementary assignment policy. Complete local-reference CRAM decoding has a
-synthetic positive control and missing/duplicate physical EOF rejection controls;
-this does not qualify original WhatsHap execution with CRAM.
+Zero phased calls, missing read-group matches and zero tagged reads remain
+measured outcomes with warnings. They do not establish biological absence or
+independent phase accuracy.
 
-Windows compiled all project/test sources and passed 74 focused unit tests with
-no failures, errors or skips (12 VCF, 12 alignment, 14 runtime and 36 existing genotype tests).
-All four complete original input/output VCF pairs from both releases passed
-native checks, including zero outcomes. The packaged Java alignment checks also
-passed all four complete BAM input/index/output cases from the original 2.3/2.4
-executions: two mapped and tagged reads in each reference case and 20 in each
-no-reference case. These checks establish the stated preservation contracts,
-not independent biological phasing accuracy.
+## Complete declared inputs and scientific choices
 
-Linux passed the earlier 48-test VCF checkpoint and original 2.3/2.4 executions
-in [run 46431525154](https://github.com/robbyjo/OmicsMatic/actions/runs/46431525154).
-The newer [run 46438240721](https://github.com/robbyjo/OmicsMatic/actions/runs/46438240721)
-passed all 74 tests on Linux, both original runtimes, all four complete native VCF
-and four BAM comparisons, and independent runtime checks before and after the
-analyses. Both editions retain the original zero/warning outcome. This qualifies
-the stated native components, not a complete execution adapter.
+Edit every path, task/alignment list, scientific setting and capacity in the
+exported `request-example.json`. Task labels remain literal labels; output paths
+use generated ordinals. All declared tasks, VCF samples and alignment files are
+captured and checked before the first external command. No sample/chromosome/
+region selector, pedigree inference, genotype-changing mode or automatic
+preprocessing is applied. `phase_options` must be null for HAPLOTAG-only work;
+`haplotag_options` must be null for PHASE-only work.
 
-`WhatsHapRuntime` independently checks every selected installed wheel payload
-against its original archive and every release source file against the packaged
-release manifest. Only top-level pip-rewritten distribution `RECORD` files are
-excepted; nested vendored records must retain their original bytes. Archive
-members are read completely with CRC checks. The installed layout rejects extra
-code and undeclared links, checks exact CPython 3.11.11 venv configuration and
-retains the venv interpreter alias when building an invocation. The configuration
-contract follows the [original CPython implementation](https://github.com/python/cpython/blob/v3.11.11/Lib/venv/__init__.py).
-Complete captured tree, metadata, archive and host executable identities are
-rechecked before a bound runtime can be reused. The host standard library,
-operating-system loader and shared libraries remain trusted host prerequisites;
-this reader does not authenticate a producer or perform scientific analysis.
-The revised setup requires a new runtime; do not refresh old bindings. Both
-Linux editions independently verified all 4,757 original installed wheel payload
-files, including 16 vendored records that the earlier broader exception omitted.
-All 431/435 original source files were independently checked in editions 2.3/2.4.
+References require a complete local FASTA and matching FAI. Explicit
+`reference: null` selects original `--no-reference`, with its allele-detection
+quality warning; CRAM requires its local reference. Literal contig identities,
+lengths and declared M5 evidence are checked. Missing M5 remains unassessed.
+Reference/donor provenance is not inferred.
 
-The [source-role audit](literature/whatshap-source-audit/SOURCE-REVIEW.json) checks
-all 250 complete frozen primary XML files, including remaining text, table and
-attribute contexts. It distinguishes three Methods uses from one supporting
-table cell and two bibliography entries. Three detailed reviews are drafts;
-they add no catalog credit. Preserve P214's existing raw near-name version2.4
-and the null raw fields for P210/P247. P247's Methods explicitly name2.3;
-P210's author edition remains unreported. Supplementary author recipes and
-whole-paper reproduction remain open.
+`reference_allele_policy: REQUIRE_MATCH` rejects VCF REF/reference disagreements.
+With explicit `REPORT_AND_PRESERVE`, every disagreement is reported in
+`reference-mismatches.tsv` and original alleles are passed unchanged to WhatsHap.
+The complete mismatch-report capacity is enforced without truncation.
+Reference consistency and biological accuracy at those sites remain unassessed.
+The whole upstream one-read and PacBio fixtures contain such disagreements;
+strict rejection and explicit original pass-through are qualified separately.
 
-The 250-paper catalog remains 200 scoped families (37 native, 163 upstream),
-2070 reviewed uses and 674 pending uses. Next implement the typed complete-cohort
-phase/haplotag runner, finish the author-recipe review, then complete catalog
-preservation gates. Do not infer
-the unreported P210 version, assign 2.4 to P247 (which names 2.3), or infer the
-authors' complete recipes from the function names.
+Read-group matching is the original default. `ignore_read_groups` is an explicit
+assumption that all reads belong to the single literal VCF sample; the adapter
+requires exactly one sample and reports that assumption. It never invents IDs.
+The original RG-less fixture retains the warning that sample `sample` is absent
+and returns zero phased calls. A separate whole upstream indel fixture phases
+four calls; the independent original haplotag fixture assigns all 20 reads.
+
+Original htslib/WhatsHap copies unmapped records with their existing mapping
+annotations. The upstream unmapped fixture has nonzero MAPQ/start/mate-start
+annotations; these are retained and counted with a prominent warning. Only
+those flag-specific SAM validation exceptions are allowed. Strict reader mode,
+CRC/header checks, every other SAM validation error, mapped-record bounds and
+whole ordered core/non-phasing fields remain checked. No records are repaired
+or filtered. Original phase-read labels 0/1 and haplotag labels H1/H2 remain distinct.
+
+Haplotag input transport decodes the entire VCF, uses original PySAM BGZF/tabix
+creation, then checks exact decoded-byte preservation and complete ordered
+per-contig index populations. Trusted-GT phase preserves sample/variant identity,
+allele content, missingness and ploidy. Source serialization differences remain
+counted explicitly. Every BAM and phase/tag table is read completely, including
+unmapped records and physical EOF. Failed/partial outputs stay available for
+diagnosis but receive no completed-cohort marker.
+
+## Runtime verification and validation scope
+
+All14 dependency wheels, the selected WhatsHap wheel, and complete release source
+are independently pinned. Every installed original wheel payload and source
+file is checked. Only pip-rewritten top-level distribution RECORD files are
+excepted; all 16 vendored records remain independently checked. Both editions
+verify 4,757 wheel payload files and 431/435 release source files. Unexpected code,
+links, changed metadata/archive/host-executable identities or changed venv
+configuration refuse admission. The venv interpreter alias is retained when
+invoking Python with `-I -B`; resolving that alias to the host interpreter would
+lose the selected environment. Standard library, loader and shared libraries
+remain trusted host prerequisites rather than independently sealed components.
+Hashes do not authenticate a producer or saved execution history.
+
+The public entry and actual original source controls, including complete phased
+VCF rows and tagged BAM SQ/RG/core/all-tag populations, are documented in the
+[qualification](literature/whatshap-workflow-validation/QUALIFICATION.json).
+The earlier [runtime-component qualification](literature/whatshap-runtime-validation/QUALIFICATION.json)
+is retained as a historical, narrower checkpoint. The phasing algorithm,
+biological accuracy and complete paper pipelines are not independently refitted.
+
+The [primary-source audit](literature/whatshap-source-audit/SOURCE-REVIEW.json)
+checks all 250 complete frozen XMLs, including remaining text/table/attribute
+contexts. Three Methods uses are distinguished from one supporting table cell,
+two bibliography text entries and one bibliography-link attribute. P214 reports
+edition 2.4; P247's Methods report phase 2.3 although its raw near-name extraction
+is null. P210's author edition remains unreported. Preserve both null raw fields
+and P214's existing 2.4 field; semantic review never rewrites the extractor record.
+P210 Supplementary Note S3, P214 Table S5/deposited HiFi code and full benchmark
+composition remain open for exact author recipes. Individual role review and
+scoped tool execution do not establish whole-paper or whole-goal completion.

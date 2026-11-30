@@ -1,0 +1,2597 @@
+{
+  "schema_version": 1,
+  "status": "PASS_SCOPED_ORIGINAL_WHATSHAP_PUBLIC_COHORTS",
+  "source_commit": "e2abf959ee73d793cc41747659dc5e186f1d05e9",
+  "public_run": {
+    "id": 46481588702,
+    "url": "https://github.com/robbyjo/OmicsMatic/actions/runs/46481588702",
+    "head_sha": "e2abf959ee73d793cc41747659dc5e186f1d05e9",
+    "status": "completed",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 142070074008,
+        "name": "native-build",
+        "conclusion": "success"
+      },
+      {
+        "id": 142071288311,
+        "name": "original-runtime (2.4)",
+        "conclusion": "success"
+      },
+      {
+        "id": 142071288402,
+        "name": "original-runtime (2.3)",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "windows_tests": {
+    "tests": 99,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "linux_tests": {
+    "tests": 99,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "actual_linux_jar": {
+    "bytes": 238197758,
+    "sha256": "53d59546bd31817b6db8e8ba4b11f24a5d340f33bad73fdc4ea3009c6bcd7406"
+  },
+  "actual_windows_jar": {
+    "bytes": 238197758,
+    "sha256": "53d59546bd31817b6db8e8ba4b11f24a5d340f33bad73fdc4ea3009c6bcd7406"
+  },
+  "contexts": {
+    "2.3": {
+      "status": "ACTUAL_JAVA_WHATSHAP_COHORT_CONTROLS_PASSED",
+      "edition": "2.3",
+      "actual_producing_jar": {
+        "bytes": 238197758,
+        "sha256": "53d59546bd31817b6db8e8ba4b11f24a5d340f33bad73fdc4ea3009c6bcd7406"
+      },
+      "public_main_dispatch": true,
+      "positive_cohort_invocations": 3,
+      "negative_invocations": 6,
+      "whole_original_positive_tasks": 6,
+      "cases": [
+        {
+          "case": "phase-whole-three-task-cohort",
+          "exit_code": 0,
+          "complete": {
+            "all_declared_inputs_retained": true,
+            "biological_phase_accuracy_proven": false,
+            "edition": "2.3",
+            "execution_history_authenticated": false,
+            "operation": "PHASE",
+            "original_analysis_commands": 3,
+            "producing_jar": {
+              "bytes": 238197758,
+              "path": "/home/runner/work/_temp/native-jar/omicsmatic-0.4.1.jar",
+              "sha256": "53d59546bd31817b6db8e8ba4b11f24a5d340f33bad73fdc4ea3009c6bcd7406"
+            },
+            "reference_allele_policy": "REPORT_AND_PRESERVE",
+            "status": "COMPLETE_ORIGINAL_WHATSHAP_DECLARED_COHORT",
+            "tasks": 3,
+            "warnings": [
+              "whole-original-no-RG-zero: alignment 1 has 2 records without RG and 2 without SM. Source matching/zero outcomes are retained.",
+              "whole-original-no-RG-zero: alignment 1 has no declared RG/SM sample in the VCF. Default phase may produce no phased calls; this does not establish biological absence.",
+              "whole-original-one-read-CRAM: REPORT_AND_PRESERVE passes 1 VCF REF/reference disagreements unchanged to original WhatsHap. All mismatches are listed in workspace/task-000003/reference-mismatches.tsv. Variant/reference consistency and biological phase accuracy are unassessed; no allele repair is applied.",
+              "whole-original-no-RG-zero: original phase returned zero phased heterozygotes. Inspect original stderr and read-group/sample matching; this is not biological absence or accuracy evidence.",
+              "whole-original-one-read-CRAM: original phase returned zero phased heterozygotes. Inspect original stderr and read-group/sample matching; this is not biological absence or accuracy evidence."
+            ]
+          },
+          "results": [
+            {
+              "input_alignments": [
+                {
+                  "complete_per_contig_mapped_index_populations_verified": true,
+                  "format": "BAM",
+                  "mapped": 2,
+                  "mapped_records_by_sample": {
+                    "sample1": 2
+                  },
+                  "ordered_records_sha256": "d171fd1a3956cc230c64b196bf738b40594b52b427834fa8e197a8681f2a38f1",
+                  "records": 2,
+                  "records_without_RG": 0,
+                  "records_without_SM": 0,
+                  "samples": [
+                    "sample1"
+                  ],
+                  "unassessed_reference_M5": [
+                    "random0"
+                  ],
+                  "unmapped": 0,
+                  "unmapped_records_with_nonstandard_mapping_fields_retained": 0,
+                  "verified_reference_M5": 0
+                }
+              ],
+              "input_variants": {
+                "genotypes": 4,
+                "haploid_calls": 0,
+                "homozygotes": 0,
+                "missing_calls": 0,
+                "ordered_variant_sha256": "b8c497e0145fd7acf6ffedb21e8a41e90a9bdfc6900e0f514c180ac3bbfae796",
+                "partially_missing_calls": 0,
+                "phased_heterozygotes": 0,
+                "phased_heterozygotes_without_PS": 0,
+                "raw_genotype_phase_sha256": "e3290e5cf0b50794e781fc8615d18769c4f0087741293bb8da23c5451c66aa4d",
+                "samples": [
+                  "sample1"
+                ],
+                "unphased_heterozygotes": 4,
+                "variants": 4
+              },
+              "non_phasing_serialization_difference_rows": 4,
+              "phase_read_report_rows": 2,
+              "phased_variants": {
+                "genotypes": 4,
+                "haploid_calls": 0,
+                "homozygotes": 0,
+                "missing_calls": 0,
+                "ordered_variant_sha256": "b8c497e0145fd7acf6ffedb21e8a41e90a9bdfc6900e0f514c180ac3bbfae796",
+                "partially_missing_calls": 0,
+                "phased_heterozygotes": 4,
+                "phased_heterozygotes_without_PS": 0,
+                "raw_genotype_phase_sha256": "d4c1b02a11d4ebf9ebdbd5028ed4a57cee690ed27ce3dbe735318f98e986a30e",
+                "samples": [
+                  "sample1"
+                ],
+                "unphased_heterozygotes": 0,
+                "variants": 4
+              },
+              "phased_vcf": "workspace/task-000001/phased.vcf",
+              "reference_allele_policy": "REPORT_AND_PRESERVE",
+              "reference_checked_rows": 4,
+              "reference_mismatch_rows": 0,
+              "task_id": "whole-original-indels"
+            },
+            {
+              "input_alignments": [
+                {
+                  "complete_per_contig_mapped_index_populations_verified": true,
+                  "format": "BAM",
+                  "mapped": 2,
+                  "mapped_records_by_sample": {},
+                  "ordered_records_sha256": "2bf41968422eece4a3a7d2d5626d96be564af4267a317f324f48afd353fa363f",
+                  "records": 2,
+                  "records_without_RG": 2,
+                  "records_without_SM": 2,
+                  "samples": [],
+                  "unassessed_reference_M5": [
+                    "chr1"
+                  ],
+                  "unmapped": 0,
+                  "unmapped_records_with_nonstandard_mapping_fields_retained": 0,
+                  "verified_reference_M5": 0
+                }
+              ],
+              "input_variants": {
+                "genotypes": 5,
+                "haploid_calls": 0,
+                "homozygotes": 1,
+                "missing_calls": 0,
+                "ordered_variant_sha256": "c9ba184b84ec36bf462e1be095e60382a4a85a2db6c6a3c9a4dabc86f6144c89",
+                "partially_missing_calls": 0,
+                "phased_heterozygotes": 0,
+                "phased_heterozygotes_without_PS": 0,
+                "raw_genotype_phase_sha256": "806fadefd8344b5e628f811e13eb243b3d1508bed96763c38e83b216cc96616c",
+                "samples": [
+                  "sample"
+                ],
+                "unphased_heterozygotes": 4,
+                "variants": 5
+              },
+              "non_phasing_serialization_difference_rows": 5,
+              "phase_read_report_rows": 0,
+              "phased_variants": {
+                "genotypes": 5,
+                "haploid_calls": 0,
+                "homozygotes": 1,
+                "missing_calls": 0,
+                "ordered_variant_sha256": "c9ba184b84ec36bf462e1be095e60382a4a85a2db6c6a3c9a4dabc86f6144c89",
+                "partially_missing_calls": 0,
+                "phased_heterozygotes": 0,
+                "phased_heterozygotes_without_PS": 0,
+                "raw_genotype_phase_sha256": "806fadefd8344b5e628f811e13eb243b3d1508bed96763c38e83b216cc96616c",
+                "samples": [
+                  "sample"
+                ],
+                "unphased_heterozygotes": 4,
+                "variants": 5
+              },
+              "phased_vcf": "workspace/task-000002/phased.vcf",
+              "reference_allele_policy": "REPORT_AND_PRESERVE",
+              "reference_checked_rows": 5,
+              "reference_mismatch_rows": 0,
+              "task_id": "whole-original-no-RG-zero"
+            },
+            {
+              "input_alignments": [
+                {
+                  "complete_per_contig_mapped_index_populations_verified": true,
+                  "format": "CRAM3.0",
+                  "mapped": 1,
+                  "mapped_records_by_sample": {
+                    "sample": 1
+                  },
+                  "ordered_records_sha256": "d437a6ca2a3053fc9a8293cd6f5bc4a47da66d1c8f93eaea81066c8ac022ab99",
+                  "records": 1,
+                  "records_without_RG": 0,
+                  "records_without_SM": 0,
+                  "samples": [
+                    "sample"
+                  ],
+                  "unassessed_reference_M5": [],
+                  "unmapped": 0,
+                  "unmapped_records_with_nonstandard_mapping_fields_retained": 0,
+                  "verified_reference_M5": 1
+                }
+              ],
+              "input_variants": {
+                "genotypes": 1,
+                "haploid_calls": 0,
+                "homozygotes": 0,
+                "missing_calls": 0,
+                "ordered_variant_sha256": "8cfc70dbb18e84e268b2fe0f4faabe071bcdbbacb381a45a122a9ca8fbfdc946",
+                "partially_missing_calls": 0,
+                "phased_heterozygotes": 0,
+                "phased_heterozygotes_without_PS": 0,
+                "raw_genotype_phase_sha256": "738b230b487a9102107c59afc2a13591df5d09cf35e06143cdbd740a14a06c9b",
+                "samples": [
+                  "sample"
+                ],
+                "unphased_heterozygotes": 1,
+                "variants": 1
+              },
+              "non_phasing_serialization_difference_rows": 1,
+              "phase_read_report_rows": 0,
+              "phased_variants": {
+                "genotypes": 1,
+                "haploid_calls": 0,
+                "homozygotes": 0,
+                "missing_calls": 0,
+                "ordered_variant_sha256": "8cfc70dbb18e84e268b2fe0f4faabe071bcdbbacb381a45a122a9ca8fbfdc946",
+                "partially_missing_calls": 0,
+                "phased_heterozygotes": 0,
+                "phased_heterozygotes_without_PS": 0,
+                "raw_genotype_phase_sha256": "738b230b487a9102107c59afc2a13591df5d09cf35e06143cdbd740a14a06c9b",
+                "samples": [
+                  "sample"
+                ],
+                "unphased_heterozygotes": 1,
+                "variants": 1
+              },
+              "phased_vcf": "workspace/task-000003/phased.vcf",
+              "reference_allele_policy": "REPORT_AND_PRESERVE",
+              "reference_checked_rows": 1,
+              "reference_mismatch_rows": 1,
+              "task_id": "whole-original-one-read-CRAM"
+            }
+          ]
+        },
+        {
+          "case": "phase-and-tag-whole-indels",
+          "exit_code": 0,
+          "complete": {
+            "all_declared_inputs_retained": true,
+            "biological_phase_accuracy_proven": false,
+            "edition": "2.3",
+            "execution_history_authenticated": false,
+            "operation": "PHASE_AND_HAPLOTAG",
+            "original_analysis_commands": 2,
+            "producing_jar": {
+              "bytes": 238197758,
+              "path": "/home/runner/work/_temp/native-jar/omicsmatic-0.4.1.jar",
+              "sha256": "53d59546bd31817b6db8e8ba4b11f24a5d340f33bad73fdc4ea3009c6bcd7406"
+            },
+            "reference_allele_policy": "REPORT_AND_PRESERVE",
+            "status": "COMPLETE_ORIGINAL_WHATSHAP_DECLARED_COHORT",
+            "tasks": 1,
+            "warnings": []
+          },
+          "results": [
+            {
+              "complete_decoded_vcf_transport_preserved": true,
+              "input_alignments": [
+                {
+                  "complete_per_contig_mapped_index_populations_verified": true,
+                  "format": "BAM",
+                  "mapped": 2,
+                  "mapped_records_by_sample": {
+                    "sample1": 2
+                  },
+                  "ordered_records_sha256": "d171fd1a3956cc230c64b196bf738b40594b52b427834fa8e197a8681f2a38f1",
+                  "records": 2,
+                  "records_without_RG": 0,
+                  "records_without_SM": 0,
+                  "samples": [
+                    "sample1"
+                  ],
+                  "unassessed_reference_M5": [
+                    "random0"
+                  ],
+                  "unmapped": 0,
+                  "unmapped_records_with_nonstandard_mapping_fields_retained": 0,
+                  "verified_reference_M5": 0
+                }
+              ],
+              "input_variants": {
+                "genotypes": 4,
+                "haploid_calls": 0,
+                "homozygotes": 0,
+                "missing_calls": 0,
+                "ordered_variant_sha256": "b8c497e0145fd7acf6ffedb21e8a41e90a9bdfc6900e0f514c180ac3bbfae796",
+                "partially_missing_calls": 0,
+                "phased_heterozygotes": 0,
+                "phased_heterozygotes_without_PS": 0,
+                "raw_genotype_phase_sha256": "e3290e5cf0b50794e781fc8615d18769c4f0087741293bb8da23c5451c66aa4d",
+                "samples": [
+                  "sample1"
+                ],
+                "unphased_heterozygotes": 4,
+                "variants": 4
+              },
+              "non_phasing_serialization_difference_rows": 4,
+              "phase_read_report_rows": 2,
+              "phased_variants": {
+                "genotypes": 4,
+                "haploid_calls": 0,
+                "homozygotes": 0,
+                "missing_calls": 0,
+                "ordered_variant_sha256": "b8c497e0145fd7acf6ffedb21e8a41e90a9bdfc6900e0f514c180ac3bbfae796",
+                "partially_missing_calls": 0,
+                "phased_heterozygotes": 4,
+                "phased_heterozygotes_without_PS": 0,
+                "raw_genotype_phase_sha256": "d4c1b02a11d4ebf9ebdbd5028ed4a57cee690ed27ce3dbe735318f98e986a30e",
+                "samples": [
+                  "sample1"
+                ],
+                "unphased_heterozygotes": 0,
+                "variants": 4
+              },
+              "phased_vcf": "workspace/task-000001/phased.vcf",
+              "reference_allele_policy": "REPORT_AND_PRESERVE",
+              "reference_checked_rows": 4,
+              "reference_mismatch_rows": 0,
+              "tagged_alignments": [
+                {
+                  "alignment": 1,
+                  "bam": "workspace/task-000001/tagged-000001.bam",
+                  "mapped": 2,
+                  "primary_tagged": 2,
+                  "primary_untagged": 0,
+                  "records": 2,
+                  "report": "workspace/task-000001/haplotags-000001.tsv",
+                  "report_rows": 2,
+                  "supplementary_tagged": 0,
+                  "unmodified_unmapped": 0
+                }
+              ],
+              "task_id": "whole-original-indels"
+            }
+          ]
+        },
+        {
+          "case": "haplotag-whole-supported-task-cohort",
+          "exit_code": 0,
+          "complete": {
+            "all_declared_inputs_retained": true,
+            "biological_phase_accuracy_proven": false,
+            "edition": "2.3",
+            "execution_history_authenticated": false,
+            "operation": "HAPLOTAG",
+            "original_analysis_commands": 2,
+            "producing_jar": {
+              "bytes": 238197758,
+              "path": "/home/runner/work/_temp/native-jar/omicsmatic-0.4.1.jar",
+              "sha256": "53d59546bd31817b6db8e8ba4b11f24a5d340f33bad73fdc4ea3009c6bcd7406"
+            },
+            "reference_allele_policy": "REPORT_AND_PRESERVE",
+            "status": "COMPLETE_ORIGINAL_WHATSHAP_DECLARED_COHORT",
+            "tasks": 2,
+            "warnings": [
+              "whole-original-haplotag-no-reference: explicit --no-reference reduces allele-detection quality; REF/reference identity remains unassessed.",
+              "whole-original-unmapped: explicit --no-reference reduces allele-detection quality; REF/reference identity remains unassessed.",
+              "whole-original-unmapped: alignment 1 retains 1 original unmapped records with nonstandard MAPQ/start/mate-start annotations. Original WhatsHap ignores these mapping annotations on unmapped reads and copies them unchanged; inspect the original producer if unexpected. No repair or filtering is applied.",
+              "whole-original-unmapped: haplotag alignment 1 has zero assigned reads; inspect source diagnostics. No biological absence is inferred."
+            ]
+          },
+          "results": [
+            {
+              "complete_decoded_vcf_transport_preserved": true,
+              "input_alignments": [
+                {
+                  "complete_per_contig_mapped_index_populations_verified": true,
+                  "format": "BAM",
+                  "mapped": 20,
+                  "mapped_records_by_sample": {
+                    "NA12878": 20
+                  },
+                  "ordered_records_sha256": "37dbaa39bb0f50e0eba0c0eb627581e7fde5d22b1fe8e38b45cae05fdf5d32ff",
+                  "records": 20,
+                  "records_without_RG": 0,
+                  "records_without_SM": 0,
+                  "samples": [
+                    "NA12878"
+                  ],
+                  "unassessed_reference_M5": [
+                    "chr1"
+                  ],
+                  "unmapped": 0,
+                  "unmapped_records_with_nonstandard_mapping_fields_retained": 0,
+                  "verified_reference_M5": 0
+                }
+              ],
+              "input_variants": {
+                "genotypes": 19,
+                "haploid_calls": 0,
+                "homozygotes": 1,
+                "missing_calls": 0,
+                "ordered_variant_sha256": "106bc27e2cd41033594270293657d6700004457e6d56197ab3f687411c6c25c1",
+                "partially_missing_calls": 0,
+                "phased_heterozygotes": 16,
+                "phased_heterozygotes_without_PS": 0,
+                "raw_genotype_phase_sha256": "01f8020d1e4a16ac8fb8dc2f47c0676af83d89ac39d6cd36e86ed6c6e22df49e",
+                "samples": [
+                  "NA12878"
+                ],
+                "unphased_heterozygotes": 2,
+                "variants": 19
+              },
+              "reference_allele_policy": "REPORT_AND_PRESERVE",
+              "reference_checked_rows": 0,
+              "reference_mismatch_rows": 0,
+              "tagged_alignments": [
+                {
+                  "alignment": 1,
+                  "bam": "workspace/task-000001/tagged-000001.bam",
+                  "mapped": 20,
+                  "primary_tagged": 20,
+                  "primary_untagged": 0,
+                  "records": 20,
+                  "report": "workspace/task-000001/haplotags-000001.tsv",
+                  "report_rows": 20,
+                  "supplementary_tagged": 0,
+                  "unmodified_unmapped": 0
+                }
+              ],
+              "task_id": "whole-original-haplotag-no-reference"
+            },
+            {
+              "complete_decoded_vcf_transport_preserved": true,
+              "input_alignments": [
+                {
+                  "complete_per_contig_mapped_index_populations_verified": true,
+                  "format": "BAM",
+                  "mapped": 5,
+                  "mapped_records_by_sample": {
+                    "NA12878": 5
+                  },
+                  "ordered_records_sha256": "3fe9c65aab41e8b31619c6068ed286baecaeb022968f526805b0d68cc0a50015",
+                  "records": 6,
+                  "records_without_RG": 0,
+                  "records_without_SM": 0,
+                  "samples": [
+                    "NA12878"
+                  ],
+                  "unassessed_reference_M5": [
+                    "chr1",
+                    "chr2",
+                    "chr3",
+                    "chr4",
+                    "chr5",
+                    "chr6",
+                    "chr7",
+                    "chr8",
+                    "chr9",
+                    "chr10",
+                    "chr11",
+                    "chr12",
+                    "chr13",
+                    "chr14",
+                    "chr15",
+                    "chr16",
+                    "chr17",
+                    "chr18",
+                    "chr19",
+                    "chr20",
+                    "chr21",
+                    "chr22",
+                    "chrX",
+                    "chrY",
+                    "chrM",
+                    "chr1_gl000191_random",
+                    "chr1_gl000192_random",
+                    "chr4_ctg9_hap1",
+                    "chr4_gl000193_random",
+                    "chr4_gl000194_random",
+                    "chr6_apd_hap1",
+                    "chr6_cox_hap2",
+                    "chr6_dbb_hap3",
+                    "chr6_mann_hap4",
+                    "chr6_mcf_hap5",
+                    "chr6_qbl_hap6",
+                    "chr6_ssto_hap7",
+                    "chr7_gl000195_random",
+                    "chr8_gl000196_random",
+                    "chr8_gl000197_random",
+                    "chr9_gl000198_random",
+                    "chr9_gl000199_random",
+                    "chr9_gl000200_random",
+                    "chr9_gl000201_random",
+                    "chr11_gl000202_random",
+                    "chr17_ctg5_hap1",
+                    "chr17_gl000203_random",
+                    "chr17_gl000204_random",
+                    "chr17_gl000205_random",
+                    "chr17_gl000206_random",
+                    "chr18_gl000207_random",
+                    "chr19_gl000208_random",
+                    "chr19_gl000209_random",
+                    "chr21_gl000210_random",
+                    "chrUn_gl000211",
+                    "chrUn_gl000212",
+                    "chrUn_gl000213",
+                    "chrUn_gl000214",
+                    "chrUn_gl000215",
+                    "chrUn_gl000216",
+                    "chrUn_gl000217",
+                    "chrUn_gl000218",
+                    "chrUn_gl000219",
+                    "chrUn_gl000220",
+                    "chrUn_gl000221",
+                    "chrUn_gl000222",
+                    "chrUn_gl000223",
+                    "chrUn_gl000224",
+                    "chrUn_gl000225",
+                    "chrUn_gl000226",
+                    "chrUn_gl000227",
+                    "chrUn_gl000228",
+                    "chrUn_gl000229",
+                    "chrUn_gl000230",
+                    "chrUn_gl000231",
+                    "chrUn_gl000232",
+                    "chrUn_gl000233",
+                    "chrUn_gl000234",
+                    "chrUn_gl000235",
+                    "chrUn_gl000236",
+                    "chrUn_gl000237",
+                    "chrUn_gl000238",
+                    "chrUn_gl000239",
+                    "chrUn_gl000240",
+                    "chrUn_gl000241",
+                    "chrUn_gl000242",
+                    "chrUn_gl000243",
+                    "chrUn_gl000244",
+                    "chrUn_gl000245",
+                    "chrUn_gl000246",
+                    "chrUn_gl000247",
+                    "chrUn_gl000248",
+                    "chrUn_gl000249"
+                  ],
+                  "unmapped": 1,
+                  "unmapped_records_with_nonstandard_mapping_fields_retained": 1,
+                  "verified_reference_M5": 0
+                }
+              ],
+              "input_variants": {
+                "genotypes": 7,
+                "haploid_calls": 0,
+                "homozygotes": 0,
+                "missing_calls": 0,
+                "ordered_variant_sha256": "8824d8f538dda51d454f3cf3317a08131ef762c0500600d6ccda077b4f2ee7df",
+                "partially_missing_calls": 0,
+                "phased_heterozygotes": 5,
+                "phased_heterozygotes_without_PS": 0,
+                "raw_genotype_phase_sha256": "7d533e8117fa505e6adf48684c3b992fbc5d65f1b725834b9617f8597a7f3ad1",
+                "samples": [
+                  "NA12878"
+                ],
+                "unphased_heterozygotes": 2,
+                "variants": 7
+              },
+              "reference_allele_policy": "REPORT_AND_PRESERVE",
+              "reference_checked_rows": 0,
+              "reference_mismatch_rows": 0,
+              "tagged_alignments": [
+                {
+                  "alignment": 1,
+                  "bam": "workspace/task-000002/tagged-000001.bam",
+                  "mapped": 5,
+                  "primary_tagged": 0,
+                  "primary_untagged": 5,
+                  "records": 6,
+                  "report": "workspace/task-000002/haplotags-000001.tsv",
+                  "report_rows": 5,
+                  "supplementary_tagged": 0,
+                  "unmodified_unmapped": 1
+                }
+              ],
+              "task_id": "whole-original-unmapped"
+            }
+          ]
+        },
+        {
+          "case": "negative-original-confirmed-late-CRAM",
+          "exit_code": 2,
+          "failure": {
+            "cause": "org.jlinalg.cli.NextflowProcess$UnexpectedExit: Original Nextflow process failed, exit 1",
+            "cause_chain": [
+              "org.jlinalg.cli.NextflowProcess$UnexpectedExit: Original Nextflow process failed, exit 1"
+            ],
+            "complete_cohort": false,
+            "required_action": "Read WARNINGS.md, FAILURE.json and every process stdout/stderr. SKIP3/exit3: prerequisite missing, forbidden or unqualified; skip dependent analysis and prepare the exact permitted Linux x86_64 CPython3.11.11 runtime separately, with allowed downloads or pinned offline archives. Keep local WSL disabled. FAIL2/exit2: invalid data, integrity, process or capacity failure; no completed task prefix is admitted. Preserve original inputs and partial outputs, diagnose the specific error, and retry in a NEW output path. Do not patch packages, refresh old binding hashes, rename sample/read/contig IDs, drop inputs or silently change scientific settings. The modes retain every declared VCF sample and alignment file under trusted-GT phasing; no sample/region selection, pedigree inference or genotype-changing mode is applied. Explicit ignore-read-groups and no-reference assumptions require careful interpretation. Zero results do not establish biological absence or phase accuracy. Host standard library, loader and shared libraries are trusted prerequisites; integrity hashes do not authenticate execution history.",
+            "status": "FAIL2"
+          },
+          "no_external_process_before_preflight": false
+        },
+        {
+          "case": "negative-late-index",
+          "exit_code": 2,
+          "failure": {
+            "cause": "java.io.IOException: Require unique literal task IDs; IDs are not used as output paths",
+            "cause_chain": [
+              "java.io.IOException: Require unique literal task IDs; IDs are not used as output paths"
+            ],
+            "complete_cohort": false,
+            "required_action": "Read WARNINGS.md, FAILURE.json and every process stdout/stderr. SKIP3/exit3: prerequisite missing, forbidden or unqualified; skip dependent analysis and prepare the exact permitted Linux x86_64 CPython3.11.11 runtime separately, with allowed downloads or pinned offline archives. Keep local WSL disabled. FAIL2/exit2: invalid data, integrity, process or capacity failure; no completed task prefix is admitted. Preserve original inputs and partial outputs, diagnose the specific error, and retry in a NEW output path. Do not patch packages, refresh old binding hashes, rename sample/read/contig IDs, drop inputs or silently change scientific settings. The modes retain every declared VCF sample and alignment file under trusted-GT phasing; no sample/region selection, pedigree inference or genotype-changing mode is applied. Explicit ignore-read-groups and no-reference assumptions require careful interpretation. Zero results do not establish biological absence or phase accuracy. Host standard library, loader and shared libraries are trusted prerequisites; integrity hashes do not authenticate execution history.",
+            "status": "FAIL2"
+          },
+          "no_external_process_before_preflight": true
+        },
+        {
+          "case": "negative-record-capacity",
+          "exit_code": 2,
+          "failure": {
+            "cause": "java.io.IOException: Complete original alignment record capacity exceeded; no prefix admitted",
+            "cause_chain": [
+              "java.io.IOException: Complete original alignment record capacity exceeded; no prefix admitted"
+            ],
+            "complete_cohort": false,
+            "required_action": "Read WARNINGS.md, FAILURE.json and every process stdout/stderr. SKIP3/exit3: prerequisite missing, forbidden or unqualified; skip dependent analysis and prepare the exact permitted Linux x86_64 CPython3.11.11 runtime separately, with allowed downloads or pinned offline archives. Keep local WSL disabled. FAIL2/exit2: invalid data, integrity, process or capacity failure; no completed task prefix is admitted. Preserve original inputs and partial outputs, diagnose the specific error, and retry in a NEW output path. Do not patch packages, refresh old binding hashes, rename sample/read/contig IDs, drop inputs or silently change scientific settings. The modes retain every declared VCF sample and alignment file under trusted-GT phasing; no sample/region selection, pedigree inference or genotype-changing mode is applied. Explicit ignore-read-groups and no-reference assumptions require careful interpretation. Zero results do not establish biological absence or phase accuracy. Host standard library, loader and shared libraries are trusted prerequisites; integrity hashes do not authenticate execution history.",
+            "status": "FAIL2"
+          },
+          "no_external_process_before_preflight": true
+        },
+        {
+          "case": "negative-late-reference-disagreement",
+          "exit_code": 2,
+          "failure": {
+            "cause": "java.io.IOException: Original VCF REF differs from explicit literal local FASTA at ref:2",
+            "cause_chain": [
+              "java.io.IOException: Original VCF REF differs from explicit literal local FASTA at ref:2"
+            ],
+            "complete_cohort": false,
+            "required_action": "Read WARNINGS.md, FAILURE.json and every process stdout/stderr. SKIP3/exit3: prerequisite missing, forbidden or unqualified; skip dependent analysis and prepare the exact permitted Linux x86_64 CPython3.11.11 runtime separately, with allowed downloads or pinned offline archives. Keep local WSL disabled. FAIL2/exit2: invalid data, integrity, process or capacity failure; no completed task prefix is admitted. Preserve original inputs and partial outputs, diagnose the specific error, and retry in a NEW output path. Do not patch packages, refresh old binding hashes, rename sample/read/contig IDs, drop inputs or silently change scientific settings. The modes retain every declared VCF sample and alignment file under trusted-GT phasing; no sample/region selection, pedigree inference or genotype-changing mode is applied. Explicit ignore-read-groups and no-reference assumptions require careful interpretation. Zero results do not establish biological absence or phase accuracy. Host standard library, loader and shared libraries are trusted prerequisites; integrity hashes do not authenticate execution history.",
+            "status": "FAIL2"
+          },
+          "no_external_process_before_preflight": true
+        },
+        {
+          "case": "negative-owned-process-wall",
+          "exit_code": 2,
+          "failure": {
+            "cause": "java.io.IOException: Nextflow wall-time capacity exceeded",
+            "cause_chain": [
+              "java.io.IOException: Nextflow wall-time capacity exceeded"
+            ],
+            "complete_cohort": false,
+            "required_action": "Read WARNINGS.md, FAILURE.json and every process stdout/stderr. SKIP3/exit3: prerequisite missing, forbidden or unqualified; skip dependent analysis and prepare the exact permitted Linux x86_64 CPython3.11.11 runtime separately, with allowed downloads or pinned offline archives. Keep local WSL disabled. FAIL2/exit2: invalid data, integrity, process or capacity failure; no completed task prefix is admitted. Preserve original inputs and partial outputs, diagnose the specific error, and retry in a NEW output path. Do not patch packages, refresh old binding hashes, rename sample/read/contig IDs, drop inputs or silently change scientific settings. The modes retain every declared VCF sample and alignment file under trusted-GT phasing; no sample/region selection, pedigree inference or genotype-changing mode is applied. Explicit ignore-read-groups and no-reference assumptions require careful interpretation. Zero results do not establish biological absence or phase accuracy. Host standard library, loader and shared libraries are trusted prerequisites; integrity hashes do not authenticate execution history.",
+            "status": "FAIL2"
+          },
+          "no_external_process_before_preflight": false
+        },
+        {
+          "case": "negative-unqualified-edition",
+          "exit_code": 3,
+          "failure": {
+            "cause": "org.jlinalg.cli.NextflowProcess$Unavailable: Require explicit original WhatsHap edition2.3 or2.4; no author-version substitution",
+            "cause_chain": [
+              "org.jlinalg.cli.NextflowProcess$Unavailable: Require explicit original WhatsHap edition2.3 or2.4; no author-version substitution"
+            ],
+            "complete_cohort": false,
+            "required_action": "Read WARNINGS.md, FAILURE.json and every process stdout/stderr. SKIP3/exit3: prerequisite missing, forbidden or unqualified; skip dependent analysis and prepare the exact permitted Linux x86_64 CPython3.11.11 runtime separately, with allowed downloads or pinned offline archives. Keep local WSL disabled. FAIL2/exit2: invalid data, integrity, process or capacity failure; no completed task prefix is admitted. Preserve original inputs and partial outputs, diagnose the specific error, and retry in a NEW output path. Do not patch packages, refresh old binding hashes, rename sample/read/contig IDs, drop inputs or silently change scientific settings. The modes retain every declared VCF sample and alignment file under trusted-GT phasing; no sample/region selection, pedigree inference or genotype-changing mode is applied. Explicit ignore-read-groups and no-reference assumptions require careful interpretation. Zero results do not establish biological absence or phase accuracy. Host standard library, loader and shared libraries are trusted prerequisites; integrity hashes do not authenticate execution history.",
+            "status": "SKIP3"
+          },
+          "no_external_process_before_preflight": true
+        }
+      ],
+      "complete_original_data_comparisons": [
+        {
+          "case": "phase-original-task-1",
+          "kind": "complete_phased_vcf_sample_and_data_rows",
+          "records": 4,
+          "sha256": "a4d7a9582c4d33c25ecafa4b418b0d7801345f904f7fd8fc61ef2ef099428e3d"
+        },
+        {
+          "case": "phase-original-task-2",
+          "kind": "complete_phased_vcf_sample_and_data_rows",
+          "records": 5,
+          "sha256": "1395115df625302c654c14e510801aa3d60b8462e23bb36274dee6e6a5dc9d89"
+        },
+        {
+          "case": "phase-original-one-read-CRAM",
+          "kind": "complete_phased_vcf_sample_and_data_rows",
+          "records": 1,
+          "sha256": "32f97124dfc01ca5f48e370c10eccfd0ccfdaee6776bea8521d0e945f853fb40"
+        },
+        {
+          "case": "combined-original-phase",
+          "kind": "complete_phased_vcf_sample_and_data_rows",
+          "records": 4,
+          "sha256": "a4d7a9582c4d33c25ecafa4b418b0d7801345f904f7fd8fc61ef2ef099428e3d"
+        },
+        {
+          "case": "combined-original-tags",
+          "kind": "complete_tagged_bam_SQ_RG_core_and_all_aux_fields",
+          "records": 2,
+          "sha256": "100f902c5e576c3db001a18305f3fc69e92130302b9f57bce4bef1893cb02529"
+        },
+        {
+          "case": "haplotag-original-twenty-reads",
+          "kind": "complete_tagged_bam_SQ_RG_core_and_all_aux_fields",
+          "records": 20,
+          "sha256": "84e7e2df27c5e37fce6542cd864e04b3ef5151969c6260f12b132df9f0071d01"
+        },
+        {
+          "case": "haplotag-original-unmapped",
+          "kind": "complete_tagged_bam_SQ_RG_core_and_all_aux_fields",
+          "records": 6,
+          "sha256": "fce73033eea0d098735785aa0e99fe311adebd52b3676480dcda95020e1d4642"
+        }
+      ],
+      "additional_genuine_original_baseline_commands": 3,
+      "original_source_refusals": [
+        {
+          "context": "whole-original-pacbio-CRAM-haplotag",
+          "original_exit_code": 1,
+          "diagnostic": "Container header CRC32 failure; OSError: truncated file",
+          "whole_original_alignment": {
+            "bytes": 38094,
+            "sha256": "06abb4034e71e6a23c65b06c69eb23178c87a91e50d82530fe9060c210191aeb"
+          },
+          "original_source_patched": false,
+          "automatic_version_substitution": false
+        }
+      ],
+      "original_source_or_package_patches": false,
+      "author_recipe_reproduced": false,
+      "biological_accuracy_proven": false,
+      "catalog_credit": 0,
+      "whole_goal_complete": false
+    },
+    "2.4": {
+      "status": "ACTUAL_JAVA_WHATSHAP_COHORT_CONTROLS_PASSED",
+      "edition": "2.4",
+      "actual_producing_jar": {
+        "bytes": 238197758,
+        "sha256": "53d59546bd31817b6db8e8ba4b11f24a5d340f33bad73fdc4ea3009c6bcd7406"
+      },
+      "public_main_dispatch": true,
+      "positive_cohort_invocations": 3,
+      "negative_invocations": 5,
+      "whole_original_positive_tasks": 7,
+      "cases": [
+        {
+          "case": "phase-whole-three-task-cohort",
+          "exit_code": 0,
+          "complete": {
+            "all_declared_inputs_retained": true,
+            "biological_phase_accuracy_proven": false,
+            "edition": "2.4",
+            "execution_history_authenticated": false,
+            "operation": "PHASE",
+            "original_analysis_commands": 3,
+            "producing_jar": {
+              "bytes": 238197758,
+              "path": "/home/runner/work/_temp/native-jar/omicsmatic-0.4.1.jar",
+              "sha256": "53d59546bd31817b6db8e8ba4b11f24a5d340f33bad73fdc4ea3009c6bcd7406"
+            },
+            "reference_allele_policy": "REPORT_AND_PRESERVE",
+            "status": "COMPLETE_ORIGINAL_WHATSHAP_DECLARED_COHORT",
+            "tasks": 3,
+            "warnings": [
+              "whole-original-no-RG-zero: alignment 1 has 2 records without RG and 2 without SM. Source matching/zero outcomes are retained.",
+              "whole-original-no-RG-zero: alignment 1 has no declared RG/SM sample in the VCF. Default phase may produce no phased calls; this does not establish biological absence.",
+              "whole-original-one-read-CRAM: REPORT_AND_PRESERVE passes 1 VCF REF/reference disagreements unchanged to original WhatsHap. All mismatches are listed in workspace/task-000003/reference-mismatches.tsv. Variant/reference consistency and biological phase accuracy are unassessed; no allele repair is applied.",
+              "whole-original-no-RG-zero: original phase returned zero phased heterozygotes. Inspect original stderr and read-group/sample matching; this is not biological absence or accuracy evidence.",
+              "whole-original-one-read-CRAM: original phase returned zero phased heterozygotes. Inspect original stderr and read-group/sample matching; this is not biological absence or accuracy evidence."
+            ]
+          },
+          "results": [
+            {
+              "input_alignments": [
+                {
+                  "complete_per_contig_mapped_index_populations_verified": true,
+                  "format": "BAM",
+                  "mapped": 2,
+                  "mapped_records_by_sample": {
+                    "sample1": 2
+                  },
+                  "ordered_records_sha256": "d171fd1a3956cc230c64b196bf738b40594b52b427834fa8e197a8681f2a38f1",
+                  "records": 2,
+                  "records_without_RG": 0,
+                  "records_without_SM": 0,
+                  "samples": [
+                    "sample1"
+                  ],
+                  "unassessed_reference_M5": [
+                    "random0"
+                  ],
+                  "unmapped": 0,
+                  "unmapped_records_with_nonstandard_mapping_fields_retained": 0,
+                  "verified_reference_M5": 0
+                }
+              ],
+              "input_variants": {
+                "genotypes": 4,
+                "haploid_calls": 0,
+                "homozygotes": 0,
+                "missing_calls": 0,
+                "ordered_variant_sha256": "b8c497e0145fd7acf6ffedb21e8a41e90a9bdfc6900e0f514c180ac3bbfae796",
+                "partially_missing_calls": 0,
+                "phased_heterozygotes": 0,
+                "phased_heterozygotes_without_PS": 0,
+                "raw_genotype_phase_sha256": "e3290e5cf0b50794e781fc8615d18769c4f0087741293bb8da23c5451c66aa4d",
+                "samples": [
+                  "sample1"
+                ],
+                "unphased_heterozygotes": 4,
+                "variants": 4
+              },
+              "non_phasing_serialization_difference_rows": 4,
+              "phase_read_report_rows": 2,
+              "phased_variants": {
+                "genotypes": 4,
+                "haploid_calls": 0,
+                "homozygotes": 0,
+                "missing_calls": 0,
+                "ordered_variant_sha256": "b8c497e0145fd7acf6ffedb21e8a41e90a9bdfc6900e0f514c180ac3bbfae796",
+                "partially_missing_calls": 0,
+                "phased_heterozygotes": 4,
+                "phased_heterozygotes_without_PS": 0,
+                "raw_genotype_phase_sha256": "d4c1b02a11d4ebf9ebdbd5028ed4a57cee690ed27ce3dbe735318f98e986a30e",
+                "samples": [
+                  "sample1"
+                ],
+                "unphased_heterozygotes": 0,
+                "variants": 4
+              },
+              "phased_vcf": "workspace/task-000001/phased.vcf",
+              "reference_allele_policy": "REPORT_AND_PRESERVE",
+              "reference_checked_rows": 4,
+              "reference_mismatch_rows": 0,
+              "task_id": "whole-original-indels"
+            },
+            {
+              "input_alignments": [
+                {
+                  "complete_per_contig_mapped_index_populations_verified": true,
+                  "format": "BAM",
+                  "mapped": 2,
+                  "mapped_records_by_sample": {},
+                  "ordered_records_sha256": "2bf41968422eece4a3a7d2d5626d96be564af4267a317f324f48afd353fa363f",
+                  "records": 2,
+                  "records_without_RG": 2,
+                  "records_without_SM": 2,
+                  "samples": [],
+                  "unassessed_reference_M5": [
+                    "chr1"
+                  ],
+                  "unmapped": 0,
+                  "unmapped_records_with_nonstandard_mapping_fields_retained": 0,
+                  "verified_reference_M5": 0
+                }
+              ],
+              "input_variants": {
+                "genotypes": 5,
+                "haploid_calls": 0,
+                "homozygotes": 1,
+                "missing_calls": 0,
+                "ordered_variant_sha256": "c9ba184b84ec36bf462e1be095e60382a4a85a2db6c6a3c9a4dabc86f6144c89",
+                "partially_missing_calls": 0,
+                "phased_heterozygotes": 0,
+                "phased_heterozygotes_without_PS": 0,
+                "raw_genotype_phase_sha256": "806fadefd8344b5e628f811e13eb243b3d1508bed96763c38e83b216cc96616c",
+                "samples": [
+                  "sample"
+                ],
+                "unphased_heterozygotes": 4,
+                "variants": 5
+              },
+              "non_phasing_serialization_difference_rows": 5,
+              "phase_read_report_rows": 0,
+              "phased_variants": {
+                "genotypes": 5,
+                "haploid_calls": 0,
+                "homozygotes": 1,
+                "missing_calls": 0,
+                "ordered_variant_sha256": "c9ba184b84ec36bf462e1be095e60382a4a85a2db6c6a3c9a4dabc86f6144c89",
+                "partially_missing_calls": 0,
+                "phased_heterozygotes": 0,
+                "phased_heterozygotes_without_PS": 0,
+                "raw_genotype_phase_sha256": "806fadefd8344b5e628f811e13eb243b3d1508bed96763c38e83b216cc96616c",
+                "samples": [
+                  "sample"
+                ],
+                "unphased_heterozygotes": 4,
+                "variants": 5
+              },
+              "phased_vcf": "workspace/task-000002/phased.vcf",
+              "reference_allele_policy": "REPORT_AND_PRESERVE",
+              "reference_checked_rows": 5,
+              "reference_mismatch_rows": 0,
+              "task_id": "whole-original-no-RG-zero"
+            },
+            {
+              "input_alignments": [
+                {
+                  "complete_per_contig_mapped_index_populations_verified": true,
+                  "format": "CRAM3.0",
+                  "mapped": 1,
+                  "mapped_records_by_sample": {
+                    "sample": 1
+                  },
+                  "ordered_records_sha256": "d437a6ca2a3053fc9a8293cd6f5bc4a47da66d1c8f93eaea81066c8ac022ab99",
+                  "records": 1,
+                  "records_without_RG": 0,
+                  "records_without_SM": 0,
+                  "samples": [
+                    "sample"
+                  ],
+                  "unassessed_reference_M5": [],
+                  "unmapped": 0,
+                  "unmapped_records_with_nonstandard_mapping_fields_retained": 0,
+                  "verified_reference_M5": 1
+                }
+              ],
+              "input_variants": {
+                "genotypes": 1,
+                "haploid_calls": 0,
+                "homozygotes": 0,
+                "missing_calls": 0,
+                "ordered_variant_sha256": "8cfc70dbb18e84e268b2fe0f4faabe071bcdbbacb381a45a122a9ca8fbfdc946",
+                "partially_missing_calls": 0,
+                "phased_heterozygotes": 0,
+                "phased_heterozygotes_without_PS": 0,
+                "raw_genotype_phase_sha256": "738b230b487a9102107c59afc2a13591df5d09cf35e06143cdbd740a14a06c9b",
+                "samples": [
+                  "sample"
+                ],
+                "unphased_heterozygotes": 1,
+                "variants": 1
+              },
+              "non_phasing_serialization_difference_rows": 1,
+              "phase_read_report_rows": 0,
+              "phased_variants": {
+                "genotypes": 1,
+                "haploid_calls": 0,
+                "homozygotes": 0,
+                "missing_calls": 0,
+                "ordered_variant_sha256": "8cfc70dbb18e84e268b2fe0f4faabe071bcdbbacb381a45a122a9ca8fbfdc946",
+                "partially_missing_calls": 0,
+                "phased_heterozygotes": 0,
+                "phased_heterozygotes_without_PS": 0,
+                "raw_genotype_phase_sha256": "738b230b487a9102107c59afc2a13591df5d09cf35e06143cdbd740a14a06c9b",
+                "samples": [
+                  "sample"
+                ],
+                "unphased_heterozygotes": 1,
+                "variants": 1
+              },
+              "phased_vcf": "workspace/task-000003/phased.vcf",
+              "reference_allele_policy": "REPORT_AND_PRESERVE",
+              "reference_checked_rows": 1,
+              "reference_mismatch_rows": 1,
+              "task_id": "whole-original-one-read-CRAM"
+            }
+          ]
+        },
+        {
+          "case": "phase-and-tag-whole-indels",
+          "exit_code": 0,
+          "complete": {
+            "all_declared_inputs_retained": true,
+            "biological_phase_accuracy_proven": false,
+            "edition": "2.4",
+            "execution_history_authenticated": false,
+            "operation": "PHASE_AND_HAPLOTAG",
+            "original_analysis_commands": 2,
+            "producing_jar": {
+              "bytes": 238197758,
+              "path": "/home/runner/work/_temp/native-jar/omicsmatic-0.4.1.jar",
+              "sha256": "53d59546bd31817b6db8e8ba4b11f24a5d340f33bad73fdc4ea3009c6bcd7406"
+            },
+            "reference_allele_policy": "REPORT_AND_PRESERVE",
+            "status": "COMPLETE_ORIGINAL_WHATSHAP_DECLARED_COHORT",
+            "tasks": 1,
+            "warnings": []
+          },
+          "results": [
+            {
+              "complete_decoded_vcf_transport_preserved": true,
+              "input_alignments": [
+                {
+                  "complete_per_contig_mapped_index_populations_verified": true,
+                  "format": "BAM",
+                  "mapped": 2,
+                  "mapped_records_by_sample": {
+                    "sample1": 2
+                  },
+                  "ordered_records_sha256": "d171fd1a3956cc230c64b196bf738b40594b52b427834fa8e197a8681f2a38f1",
+                  "records": 2,
+                  "records_without_RG": 0,
+                  "records_without_SM": 0,
+                  "samples": [
+                    "sample1"
+                  ],
+                  "unassessed_reference_M5": [
+                    "random0"
+                  ],
+                  "unmapped": 0,
+                  "unmapped_records_with_nonstandard_mapping_fields_retained": 0,
+                  "verified_reference_M5": 0
+                }
+              ],
+              "input_variants": {
+                "genotypes": 4,
+                "haploid_calls": 0,
+                "homozygotes": 0,
+                "missing_calls": 0,
+                "ordered_variant_sha256": "b8c497e0145fd7acf6ffedb21e8a41e90a9bdfc6900e0f514c180ac3bbfae796",
+                "partially_missing_calls": 0,
+                "phased_heterozygotes": 0,
+                "phased_heterozygotes_without_PS": 0,
+                "raw_genotype_phase_sha256": "e3290e5cf0b50794e781fc8615d18769c4f0087741293bb8da23c5451c66aa4d",
+                "samples": [
+                  "sample1"
+                ],
+                "unphased_heterozygotes": 4,
+                "variants": 4
+              },
+              "non_phasing_serialization_difference_rows": 4,
+              "phase_read_report_rows": 2,
+              "phased_variants": {
+                "genotypes": 4,
+                "haploid_calls": 0,
+                "homozygotes": 0,
+                "missing_calls": 0,
+                "ordered_variant_sha256": "b8c497e0145fd7acf6ffedb21e8a41e90a9bdfc6900e0f514c180ac3bbfae796",
+                "partially_missing_calls": 0,
+                "phased_heterozygotes": 4,
+                "phased_heterozygotes_without_PS": 0,
+                "raw_genotype_phase_sha256": "d4c1b02a11d4ebf9ebdbd5028ed4a57cee690ed27ce3dbe735318f98e986a30e",
+                "samples": [
+                  "sample1"
+                ],
+                "unphased_heterozygotes": 0,
+                "variants": 4
+              },
+              "phased_vcf": "workspace/task-000001/phased.vcf",
+              "reference_allele_policy": "REPORT_AND_PRESERVE",
+              "reference_checked_rows": 4,
+              "reference_mismatch_rows": 0,
+              "tagged_alignments": [
+                {
+                  "alignment": 1,
+                  "bam": "workspace/task-000001/tagged-000001.bam",
+                  "mapped": 2,
+                  "primary_tagged": 2,
+                  "primary_untagged": 0,
+                  "records": 2,
+                  "report": "workspace/task-000001/haplotags-000001.tsv",
+                  "report_rows": 2,
+                  "supplementary_tagged": 0,
+                  "unmodified_unmapped": 0
+                }
+              ],
+              "task_id": "whole-original-indels"
+            }
+          ]
+        },
+        {
+          "case": "haplotag-whole-supported-task-cohort",
+          "exit_code": 0,
+          "complete": {
+            "all_declared_inputs_retained": true,
+            "biological_phase_accuracy_proven": false,
+            "edition": "2.4",
+            "execution_history_authenticated": false,
+            "operation": "HAPLOTAG",
+            "original_analysis_commands": 3,
+            "producing_jar": {
+              "bytes": 238197758,
+              "path": "/home/runner/work/_temp/native-jar/omicsmatic-0.4.1.jar",
+              "sha256": "53d59546bd31817b6db8e8ba4b11f24a5d340f33bad73fdc4ea3009c6bcd7406"
+            },
+            "reference_allele_policy": "REPORT_AND_PRESERVE",
+            "status": "COMPLETE_ORIGINAL_WHATSHAP_DECLARED_COHORT",
+            "tasks": 3,
+            "warnings": [
+              "whole-original-haplotag-no-reference: explicit --no-reference reduces allele-detection quality; REF/reference identity remains unassessed.",
+              "whole-original-pacbio-CRAM: REPORT_AND_PRESERVE passes 1 VCF REF/reference disagreements unchanged to original WhatsHap. All mismatches are listed in workspace/task-000002/reference-mismatches.tsv. Variant/reference consistency and biological phase accuracy are unassessed; no allele repair is applied.",
+              "whole-original-unmapped: explicit --no-reference reduces allele-detection quality; REF/reference identity remains unassessed.",
+              "whole-original-unmapped: alignment 1 retains 1 original unmapped records with nonstandard MAPQ/start/mate-start annotations. Original WhatsHap ignores these mapping annotations on unmapped reads and copies them unchanged; inspect the original producer if unexpected. No repair or filtering is applied.",
+              "whole-original-unmapped: haplotag alignment 1 has zero assigned reads; inspect source diagnostics. No biological absence is inferred."
+            ]
+          },
+          "results": [
+            {
+              "complete_decoded_vcf_transport_preserved": true,
+              "input_alignments": [
+                {
+                  "complete_per_contig_mapped_index_populations_verified": true,
+                  "format": "BAM",
+                  "mapped": 20,
+                  "mapped_records_by_sample": {
+                    "NA12878": 20
+                  },
+                  "ordered_records_sha256": "37dbaa39bb0f50e0eba0c0eb627581e7fde5d22b1fe8e38b45cae05fdf5d32ff",
+                  "records": 20,
+                  "records_without_RG": 0,
+                  "records_without_SM": 0,
+                  "samples": [
+                    "NA12878"
+                  ],
+                  "unassessed_reference_M5": [
+                    "chr1"
+                  ],
+                  "unmapped": 0,
+                  "unmapped_records_with_nonstandard_mapping_fields_retained": 0,
+                  "verified_reference_M5": 0
+                }
+              ],
+              "input_variants": {
+                "genotypes": 19,
+                "haploid_calls": 0,
+                "homozygotes": 1,
+                "missing_calls": 0,
+                "ordered_variant_sha256": "106bc27e2cd41033594270293657d6700004457e6d56197ab3f687411c6c25c1",
+                "partially_missing_calls": 0,
+                "phased_heterozygotes": 16,
+                "phased_heterozygotes_without_PS": 0,
+                "raw_genotype_phase_sha256": "01f8020d1e4a16ac8fb8dc2f47c0676af83d89ac39d6cd36e86ed6c6e22df49e",
+                "samples": [
+                  "NA12878"
+                ],
+                "unphased_heterozygotes": 2,
+                "variants": 19
+              },
+              "reference_allele_policy": "REPORT_AND_PRESERVE",
+              "reference_checked_rows": 0,
+              "reference_mismatch_rows": 0,
+              "tagged_alignments": [
+                {
+                  "alignment": 1,
+                  "bam": "workspace/task-000001/tagged-000001.bam",
+                  "mapped": 20,
+                  "primary_tagged": 20,
+                  "primary_untagged": 0,
+                  "records": 20,
+                  "report": "workspace/task-000001/haplotags-000001.tsv",
+                  "report_rows": 20,
+                  "supplementary_tagged": 0,
+                  "unmodified_unmapped": 0
+                }
+              ],
+              "task_id": "whole-original-haplotag-no-reference"
+            },
+            {
+              "complete_decoded_vcf_transport_preserved": true,
+              "input_alignments": [
+                {
+                  "complete_per_contig_mapped_index_populations_verified": true,
+                  "format": "CRAM3.0",
+                  "mapped": 25,
+                  "mapped_records_by_sample": {
+                    "HG004_250bp_All": 25
+                  },
+                  "ordered_records_sha256": "d08190902fc534c6fc32a7645f397e300b329b705fc65fdeef8b79e74aa4af76",
+                  "records": 26,
+                  "records_without_RG": 0,
+                  "records_without_SM": 0,
+                  "samples": [
+                    "HG004_250bp_All"
+                  ],
+                  "unassessed_reference_M5": [],
+                  "unmapped": 1,
+                  "unmapped_records_with_nonstandard_mapping_fields_retained": 0,
+                  "verified_reference_M5": 1
+                }
+              ],
+              "input_variants": {
+                "genotypes": 57,
+                "haploid_calls": 0,
+                "homozygotes": 1,
+                "missing_calls": 0,
+                "ordered_variant_sha256": "6b1dac0f34b5f0d53741e863823b3950871ead387bc739c69de0e3df9dc6d531",
+                "partially_missing_calls": 0,
+                "phased_heterozygotes": 54,
+                "phased_heterozygotes_without_PS": 0,
+                "raw_genotype_phase_sha256": "6fd20cfb22728017c922e17f3e488386c8e546dc687da04587e303a141e26998",
+                "samples": [
+                  "HG004_250bp_All"
+                ],
+                "unphased_heterozygotes": 2,
+                "variants": 57
+              },
+              "reference_allele_policy": "REPORT_AND_PRESERVE",
+              "reference_checked_rows": 57,
+              "reference_mismatch_rows": 1,
+              "tagged_alignments": [
+                {
+                  "alignment": 1,
+                  "bam": "workspace/task-000002/tagged-000001.bam",
+                  "mapped": 25,
+                  "primary_tagged": 25,
+                  "primary_untagged": 0,
+                  "records": 26,
+                  "report": "workspace/task-000002/haplotags-000001.tsv",
+                  "report_rows": 25,
+                  "supplementary_tagged": 0,
+                  "unmodified_unmapped": 1
+                }
+              ],
+              "task_id": "whole-original-pacbio-CRAM"
+            },
+            {
+              "complete_decoded_vcf_transport_preserved": true,
+              "input_alignments": [
+                {
+                  "complete_per_contig_mapped_index_populations_verified": true,
+                  "format": "BAM",
+                  "mapped": 5,
+                  "mapped_records_by_sample": {
+                    "NA12878": 5
+                  },
+                  "ordered_records_sha256": "3fe9c65aab41e8b31619c6068ed286baecaeb022968f526805b0d68cc0a50015",
+                  "records": 6,
+                  "records_without_RG": 0,
+                  "records_without_SM": 0,
+                  "samples": [
+                    "NA12878"
+                  ],
+                  "unassessed_reference_M5": [
+                    "chr1",
+                    "chr2",
+                    "chr3",
+                    "chr4",
+                    "chr5",
+                    "chr6",
+                    "chr7",
+                    "chr8",
+                    "chr9",
+                    "chr10",
+                    "chr11",
+                    "chr12",
+                    "chr13",
+                    "chr14",
+                    "chr15",
+                    "chr16",
+                    "chr17",
+                    "chr18",
+                    "chr19",
+                    "chr20",
+                    "chr21",
+                    "chr22",
+                    "chrX",
+                    "chrY",
+                    "chrM",
+                    "chr1_gl000191_random",
+                    "chr1_gl000192_random",
+                    "chr4_ctg9_hap1",
+                    "chr4_gl000193_random",
+                    "chr4_gl000194_random",
+                    "chr6_apd_hap1",
+                    "chr6_cox_hap2",
+                    "chr6_dbb_hap3",
+                    "chr6_mann_hap4",
+                    "chr6_mcf_hap5",
+                    "chr6_qbl_hap6",
+                    "chr6_ssto_hap7",
+                    "chr7_gl000195_random",
+                    "chr8_gl000196_random",
+                    "chr8_gl000197_random",
+                    "chr9_gl000198_random",
+                    "chr9_gl000199_random",
+                    "chr9_gl000200_random",
+                    "chr9_gl000201_random",
+                    "chr11_gl000202_random",
+                    "chr17_ctg5_hap1",
+                    "chr17_gl000203_random",
+                    "chr17_gl000204_random",
+                    "chr17_gl000205_random",
+                    "chr17_gl000206_random",
+                    "chr18_gl000207_random",
+                    "chr19_gl000208_random",
+                    "chr19_gl000209_random",
+                    "chr21_gl000210_random",
+                    "chrUn_gl000211",
+                    "chrUn_gl000212",
+                    "chrUn_gl000213",
+                    "chrUn_gl000214",
+                    "chrUn_gl000215",
+                    "chrUn_gl000216",
+                    "chrUn_gl000217",
+                    "chrUn_gl000218",
+                    "chrUn_gl000219",
+                    "chrUn_gl000220",
+                    "chrUn_gl000221",
+                    "chrUn_gl000222",
+                    "chrUn_gl000223",
+                    "chrUn_gl000224",
+                    "chrUn_gl000225",
+                    "chrUn_gl000226",
+                    "chrUn_gl000227",
+                    "chrUn_gl000228",
+                    "chrUn_gl000229",
+                    "chrUn_gl000230",
+                    "chrUn_gl000231",
+                    "chrUn_gl000232",
+                    "chrUn_gl000233",
+                    "chrUn_gl000234",
+                    "chrUn_gl000235",
+                    "chrUn_gl000236",
+                    "chrUn_gl000237",
+                    "chrUn_gl000238",
+                    "chrUn_gl000239",
+                    "chrUn_gl000240",
+                    "chrUn_gl000241",
+                    "chrUn_gl000242",
+                    "chrUn_gl000243",
+                    "chrUn_gl000244",
+                    "chrUn_gl000245",
+                    "chrUn_gl000246",
+                    "chrUn_gl000247",
+                    "chrUn_gl000248",
+                    "chrUn_gl000249"
+                  ],
+                  "unmapped": 1,
+                  "unmapped_records_with_nonstandard_mapping_fields_retained": 1,
+                  "verified_reference_M5": 0
+                }
+              ],
+              "input_variants": {
+                "genotypes": 7,
+                "haploid_calls": 0,
+                "homozygotes": 0,
+                "missing_calls": 0,
+                "ordered_variant_sha256": "8824d8f538dda51d454f3cf3317a08131ef762c0500600d6ccda077b4f2ee7df",
+                "partially_missing_calls": 0,
+                "phased_heterozygotes": 5,
+                "phased_heterozygotes_without_PS": 0,
+                "raw_genotype_phase_sha256": "7d533e8117fa505e6adf48684c3b992fbc5d65f1b725834b9617f8597a7f3ad1",
+                "samples": [
+                  "NA12878"
+                ],
+                "unphased_heterozygotes": 2,
+                "variants": 7
+              },
+              "reference_allele_policy": "REPORT_AND_PRESERVE",
+              "reference_checked_rows": 0,
+              "reference_mismatch_rows": 0,
+              "tagged_alignments": [
+                {
+                  "alignment": 1,
+                  "bam": "workspace/task-000003/tagged-000001.bam",
+                  "mapped": 5,
+                  "primary_tagged": 0,
+                  "primary_untagged": 5,
+                  "records": 6,
+                  "report": "workspace/task-000003/haplotags-000001.tsv",
+                  "report_rows": 5,
+                  "supplementary_tagged": 0,
+                  "unmodified_unmapped": 1
+                }
+              ],
+              "task_id": "whole-original-unmapped"
+            }
+          ]
+        },
+        {
+          "case": "negative-late-index",
+          "exit_code": 2,
+          "failure": {
+            "cause": "java.io.IOException: Require unique literal task IDs; IDs are not used as output paths",
+            "cause_chain": [
+              "java.io.IOException: Require unique literal task IDs; IDs are not used as output paths"
+            ],
+            "complete_cohort": false,
+            "required_action": "Read WARNINGS.md, FAILURE.json and every process stdout/stderr. SKIP3/exit3: prerequisite missing, forbidden or unqualified; skip dependent analysis and prepare the exact permitted Linux x86_64 CPython3.11.11 runtime separately, with allowed downloads or pinned offline archives. Keep local WSL disabled. FAIL2/exit2: invalid data, integrity, process or capacity failure; no completed task prefix is admitted. Preserve original inputs and partial outputs, diagnose the specific error, and retry in a NEW output path. Do not patch packages, refresh old binding hashes, rename sample/read/contig IDs, drop inputs or silently change scientific settings. The modes retain every declared VCF sample and alignment file under trusted-GT phasing; no sample/region selection, pedigree inference or genotype-changing mode is applied. Explicit ignore-read-groups and no-reference assumptions require careful interpretation. Zero results do not establish biological absence or phase accuracy. Host standard library, loader and shared libraries are trusted prerequisites; integrity hashes do not authenticate execution history.",
+            "status": "FAIL2"
+          },
+          "no_external_process_before_preflight": true
+        },
+        {
+          "case": "negative-record-capacity",
+          "exit_code": 2,
+          "failure": {
+            "cause": "java.io.IOException: Complete original alignment record capacity exceeded; no prefix admitted",
+            "cause_chain": [
+              "java.io.IOException: Complete original alignment record capacity exceeded; no prefix admitted"
+            ],
+            "complete_cohort": false,
+            "required_action": "Read WARNINGS.md, FAILURE.json and every process stdout/stderr. SKIP3/exit3: prerequisite missing, forbidden or unqualified; skip dependent analysis and prepare the exact permitted Linux x86_64 CPython3.11.11 runtime separately, with allowed downloads or pinned offline archives. Keep local WSL disabled. FAIL2/exit2: invalid data, integrity, process or capacity failure; no completed task prefix is admitted. Preserve original inputs and partial outputs, diagnose the specific error, and retry in a NEW output path. Do not patch packages, refresh old binding hashes, rename sample/read/contig IDs, drop inputs or silently change scientific settings. The modes retain every declared VCF sample and alignment file under trusted-GT phasing; no sample/region selection, pedigree inference or genotype-changing mode is applied. Explicit ignore-read-groups and no-reference assumptions require careful interpretation. Zero results do not establish biological absence or phase accuracy. Host standard library, loader and shared libraries are trusted prerequisites; integrity hashes do not authenticate execution history.",
+            "status": "FAIL2"
+          },
+          "no_external_process_before_preflight": true
+        },
+        {
+          "case": "negative-late-reference-disagreement",
+          "exit_code": 2,
+          "failure": {
+            "cause": "java.io.IOException: Original VCF REF differs from explicit literal local FASTA at ref:2",
+            "cause_chain": [
+              "java.io.IOException: Original VCF REF differs from explicit literal local FASTA at ref:2"
+            ],
+            "complete_cohort": false,
+            "required_action": "Read WARNINGS.md, FAILURE.json and every process stdout/stderr. SKIP3/exit3: prerequisite missing, forbidden or unqualified; skip dependent analysis and prepare the exact permitted Linux x86_64 CPython3.11.11 runtime separately, with allowed downloads or pinned offline archives. Keep local WSL disabled. FAIL2/exit2: invalid data, integrity, process or capacity failure; no completed task prefix is admitted. Preserve original inputs and partial outputs, diagnose the specific error, and retry in a NEW output path. Do not patch packages, refresh old binding hashes, rename sample/read/contig IDs, drop inputs or silently change scientific settings. The modes retain every declared VCF sample and alignment file under trusted-GT phasing; no sample/region selection, pedigree inference or genotype-changing mode is applied. Explicit ignore-read-groups and no-reference assumptions require careful interpretation. Zero results do not establish biological absence or phase accuracy. Host standard library, loader and shared libraries are trusted prerequisites; integrity hashes do not authenticate execution history.",
+            "status": "FAIL2"
+          },
+          "no_external_process_before_preflight": true
+        },
+        {
+          "case": "negative-owned-process-wall",
+          "exit_code": 2,
+          "failure": {
+            "cause": "java.io.IOException: Nextflow wall-time capacity exceeded",
+            "cause_chain": [
+              "java.io.IOException: Nextflow wall-time capacity exceeded"
+            ],
+            "complete_cohort": false,
+            "required_action": "Read WARNINGS.md, FAILURE.json and every process stdout/stderr. SKIP3/exit3: prerequisite missing, forbidden or unqualified; skip dependent analysis and prepare the exact permitted Linux x86_64 CPython3.11.11 runtime separately, with allowed downloads or pinned offline archives. Keep local WSL disabled. FAIL2/exit2: invalid data, integrity, process or capacity failure; no completed task prefix is admitted. Preserve original inputs and partial outputs, diagnose the specific error, and retry in a NEW output path. Do not patch packages, refresh old binding hashes, rename sample/read/contig IDs, drop inputs or silently change scientific settings. The modes retain every declared VCF sample and alignment file under trusted-GT phasing; no sample/region selection, pedigree inference or genotype-changing mode is applied. Explicit ignore-read-groups and no-reference assumptions require careful interpretation. Zero results do not establish biological absence or phase accuracy. Host standard library, loader and shared libraries are trusted prerequisites; integrity hashes do not authenticate execution history.",
+            "status": "FAIL2"
+          },
+          "no_external_process_before_preflight": false
+        },
+        {
+          "case": "negative-unqualified-edition",
+          "exit_code": 3,
+          "failure": {
+            "cause": "org.jlinalg.cli.NextflowProcess$Unavailable: Require explicit original WhatsHap edition2.3 or2.4; no author-version substitution",
+            "cause_chain": [
+              "org.jlinalg.cli.NextflowProcess$Unavailable: Require explicit original WhatsHap edition2.3 or2.4; no author-version substitution"
+            ],
+            "complete_cohort": false,
+            "required_action": "Read WARNINGS.md, FAILURE.json and every process stdout/stderr. SKIP3/exit3: prerequisite missing, forbidden or unqualified; skip dependent analysis and prepare the exact permitted Linux x86_64 CPython3.11.11 runtime separately, with allowed downloads or pinned offline archives. Keep local WSL disabled. FAIL2/exit2: invalid data, integrity, process or capacity failure; no completed task prefix is admitted. Preserve original inputs and partial outputs, diagnose the specific error, and retry in a NEW output path. Do not patch packages, refresh old binding hashes, rename sample/read/contig IDs, drop inputs or silently change scientific settings. The modes retain every declared VCF sample and alignment file under trusted-GT phasing; no sample/region selection, pedigree inference or genotype-changing mode is applied. Explicit ignore-read-groups and no-reference assumptions require careful interpretation. Zero results do not establish biological absence or phase accuracy. Host standard library, loader and shared libraries are trusted prerequisites; integrity hashes do not authenticate execution history.",
+            "status": "SKIP3"
+          },
+          "no_external_process_before_preflight": true
+        }
+      ],
+      "complete_original_data_comparisons": [
+        {
+          "case": "phase-original-task-1",
+          "kind": "complete_phased_vcf_sample_and_data_rows",
+          "records": 4,
+          "sha256": "a4d7a9582c4d33c25ecafa4b418b0d7801345f904f7fd8fc61ef2ef099428e3d"
+        },
+        {
+          "case": "phase-original-task-2",
+          "kind": "complete_phased_vcf_sample_and_data_rows",
+          "records": 5,
+          "sha256": "1395115df625302c654c14e510801aa3d60b8462e23bb36274dee6e6a5dc9d89"
+        },
+        {
+          "case": "phase-original-one-read-CRAM",
+          "kind": "complete_phased_vcf_sample_and_data_rows",
+          "records": 1,
+          "sha256": "32f97124dfc01ca5f48e370c10eccfd0ccfdaee6776bea8521d0e945f853fb40"
+        },
+        {
+          "case": "combined-original-phase",
+          "kind": "complete_phased_vcf_sample_and_data_rows",
+          "records": 4,
+          "sha256": "a4d7a9582c4d33c25ecafa4b418b0d7801345f904f7fd8fc61ef2ef099428e3d"
+        },
+        {
+          "case": "combined-original-tags",
+          "kind": "complete_tagged_bam_SQ_RG_core_and_all_aux_fields",
+          "records": 2,
+          "sha256": "100f902c5e576c3db001a18305f3fc69e92130302b9f57bce4bef1893cb02529"
+        },
+        {
+          "case": "haplotag-original-twenty-reads",
+          "kind": "complete_tagged_bam_SQ_RG_core_and_all_aux_fields",
+          "records": 20,
+          "sha256": "84e7e2df27c5e37fce6542cd864e04b3ef5151969c6260f12b132df9f0071d01"
+        },
+        {
+          "case": "haplotag-original-pacbio-CRAM",
+          "kind": "complete_tagged_bam_SQ_RG_core_and_all_aux_fields",
+          "records": 26,
+          "sha256": "5ba8411cf437e5420d562a36ab256ecbdb18d35799d0bf51a77cee4ef231cfe6"
+        },
+        {
+          "case": "haplotag-original-unmapped",
+          "kind": "complete_tagged_bam_SQ_RG_core_and_all_aux_fields",
+          "records": 6,
+          "sha256": "fce73033eea0d098735785aa0e99fe311adebd52b3676480dcda95020e1d4642"
+        }
+      ],
+      "additional_genuine_original_baseline_commands": 3,
+      "original_source_refusals": [],
+      "original_source_or_package_patches": false,
+      "author_recipe_reproduced": false,
+      "biological_accuracy_proven": false,
+      "catalog_credit": 0,
+      "whole_goal_complete": false
+    }
+  },
+  "original_components": {
+    "2.3": {
+      "status": "ORIGINAL_WHATSHAP_WHOLE_FIXTURES_EXECUTED",
+      "edition": "2.3",
+      "commands": 10,
+      "original_tool_commands": 4,
+      "native_vcf_commands": 2,
+      "native_bam_commands": 2,
+      "native_runtime_commands": 2,
+      "producing_jar": {
+        "bytes": 238197758,
+        "sha256": "53d59546bd31817b6db8e8ba4b11f24a5d340f33bad73fdc4ea3009c6bcd7406"
+      },
+      "native_vcf_comparisons": [
+        {
+          "case": "zero",
+          "result": {
+            "genotype_calls": 5,
+            "independent_phasing_or_biological_accuracy_proven": false,
+            "phased_heterozygotes": 0,
+            "phased_heterozygotes_without_PS": 0,
+            "samples": [
+              "sample"
+            ],
+            "source_serialization_difference_rows": 5,
+            "status": "PASS_COMPLETE_NATIVE_TRUSTED_PHASE_VARIANT_CONTRACT",
+            "unchanged_variant_identity_sha256": "c9ba184b84ec36bf462e1be095e60382a4a85a2db6c6a3c9a4dabc86f6144c89",
+            "variants": 5
+          }
+        },
+        {
+          "case": "positive",
+          "result": {
+            "genotype_calls": 4,
+            "independent_phasing_or_biological_accuracy_proven": false,
+            "phased_heterozygotes": 4,
+            "phased_heterozygotes_without_PS": 0,
+            "samples": [
+              "sample1"
+            ],
+            "source_serialization_difference_rows": 4,
+            "status": "PASS_COMPLETE_NATIVE_TRUSTED_PHASE_VARIANT_CONTRACT",
+            "unchanged_variant_identity_sha256": "b8c497e0145fd7acf6ffedb21e8a41e90a9bdfc6900e0f514c180ac3bbfae796",
+            "variants": 4
+          }
+        }
+      ],
+      "native_bam_comparisons": [
+        {
+          "mapped": 2,
+          "per_contig_mapped_index_populations_verified": true,
+          "primary_tagged": 2,
+          "records": 2,
+          "records_without_RG": 0,
+          "records_without_SM": 0,
+          "reported_samples": [
+            "sample1"
+          ],
+          "status": "PASS_COMPLETE_NATIVE_HAPLOTAG_PASSTHROUGH",
+          "unmodified_unmapped": 0
+        },
+        {
+          "mapped": 20,
+          "per_contig_mapped_index_populations_verified": true,
+          "primary_tagged": 20,
+          "records": 20,
+          "records_without_RG": 0,
+          "records_without_SM": 0,
+          "reported_samples": [
+            "NA12878"
+          ],
+          "status": "PASS_COMPLETE_NATIVE_HAPLOTAG_PASSTHROUGH",
+          "unmodified_unmapped": 0
+        }
+      ],
+      "native_runtime_checks": [
+        {
+          "edition": "2.3",
+          "execution_adapter_admitted": false,
+          "host_standard_library_and_loader_independently_sealed": false,
+          "installed_entries": 5278,
+          "interpreter_alias_retained": true,
+          "source_entries": 449,
+          "status": "PASS_INDEPENDENT_COMPLETE_ORIGINAL_RUNTIME_PAYLOADS"
+        },
+        {
+          "edition": "2.3",
+          "execution_adapter_admitted": false,
+          "host_standard_library_and_loader_independently_sealed": false,
+          "installed_entries": 5278,
+          "interpreter_alias_retained": true,
+          "source_entries": 449,
+          "status": "PASS_INDEPENDENT_COMPLETE_ORIGINAL_RUNTIME_PAYLOADS"
+        }
+      ],
+      "phased_calls": 4,
+      "zero_case": {
+        "label": "whole-original-short-genome-no-RG-default",
+        "phased_calls": 0,
+        "source_warning": "Sample 'sample' not found in any BAM/CRAM file.",
+        "no_identifier_or_flag_repair": true
+      },
+      "populations": [
+        {
+          "label": "whole-original-indels-reference",
+          "alignment_records": 2,
+          "assigned_reads": 2
+        },
+        {
+          "label": "whole-original-haplotag-no-reference",
+          "alignment_records": 20,
+          "assigned_reads": 20
+        }
+      ],
+      "all_whole_input_records_retained": true,
+      "no_original_source_or_package_patches": true,
+      "external_input_subsets": false,
+      "biological_replication": false,
+      "native_adapter_qualified": false,
+      "catalog_credit": 0
+    },
+    "2.4": {
+      "status": "ORIGINAL_WHATSHAP_WHOLE_FIXTURES_EXECUTED",
+      "edition": "2.4",
+      "commands": 10,
+      "original_tool_commands": 4,
+      "native_vcf_commands": 2,
+      "native_bam_commands": 2,
+      "native_runtime_commands": 2,
+      "producing_jar": {
+        "bytes": 238197758,
+        "sha256": "53d59546bd31817b6db8e8ba4b11f24a5d340f33bad73fdc4ea3009c6bcd7406"
+      },
+      "native_vcf_comparisons": [
+        {
+          "case": "zero",
+          "result": {
+            "genotype_calls": 5,
+            "independent_phasing_or_biological_accuracy_proven": false,
+            "phased_heterozygotes": 0,
+            "phased_heterozygotes_without_PS": 0,
+            "samples": [
+              "sample"
+            ],
+            "source_serialization_difference_rows": 5,
+            "status": "PASS_COMPLETE_NATIVE_TRUSTED_PHASE_VARIANT_CONTRACT",
+            "unchanged_variant_identity_sha256": "c9ba184b84ec36bf462e1be095e60382a4a85a2db6c6a3c9a4dabc86f6144c89",
+            "variants": 5
+          }
+        },
+        {
+          "case": "positive",
+          "result": {
+            "genotype_calls": 4,
+            "independent_phasing_or_biological_accuracy_proven": false,
+            "phased_heterozygotes": 4,
+            "phased_heterozygotes_without_PS": 0,
+            "samples": [
+              "sample1"
+            ],
+            "source_serialization_difference_rows": 4,
+            "status": "PASS_COMPLETE_NATIVE_TRUSTED_PHASE_VARIANT_CONTRACT",
+            "unchanged_variant_identity_sha256": "b8c497e0145fd7acf6ffedb21e8a41e90a9bdfc6900e0f514c180ac3bbfae796",
+            "variants": 4
+          }
+        }
+      ],
+      "native_bam_comparisons": [
+        {
+          "mapped": 2,
+          "per_contig_mapped_index_populations_verified": true,
+          "primary_tagged": 2,
+          "records": 2,
+          "records_without_RG": 0,
+          "records_without_SM": 0,
+          "reported_samples": [
+            "sample1"
+          ],
+          "status": "PASS_COMPLETE_NATIVE_HAPLOTAG_PASSTHROUGH",
+          "unmodified_unmapped": 0
+        },
+        {
+          "mapped": 20,
+          "per_contig_mapped_index_populations_verified": true,
+          "primary_tagged": 20,
+          "records": 20,
+          "records_without_RG": 0,
+          "records_without_SM": 0,
+          "reported_samples": [
+            "NA12878"
+          ],
+          "status": "PASS_COMPLETE_NATIVE_HAPLOTAG_PASSTHROUGH",
+          "unmodified_unmapped": 0
+        }
+      ],
+      "native_runtime_checks": [
+        {
+          "edition": "2.4",
+          "execution_adapter_admitted": false,
+          "host_standard_library_and_loader_independently_sealed": false,
+          "installed_entries": 5278,
+          "interpreter_alias_retained": true,
+          "source_entries": 453,
+          "status": "PASS_INDEPENDENT_COMPLETE_ORIGINAL_RUNTIME_PAYLOADS"
+        },
+        {
+          "edition": "2.4",
+          "execution_adapter_admitted": false,
+          "host_standard_library_and_loader_independently_sealed": false,
+          "installed_entries": 5278,
+          "interpreter_alias_retained": true,
+          "source_entries": 453,
+          "status": "PASS_INDEPENDENT_COMPLETE_ORIGINAL_RUNTIME_PAYLOADS"
+        }
+      ],
+      "phased_calls": 4,
+      "zero_case": {
+        "label": "whole-original-short-genome-no-RG-default",
+        "phased_calls": 0,
+        "source_warning": "Sample 'sample' not found in any BAM/CRAM file.",
+        "no_identifier_or_flag_repair": true
+      },
+      "populations": [
+        {
+          "label": "whole-original-indels-reference",
+          "alignment_records": 2,
+          "assigned_reads": 2
+        },
+        {
+          "label": "whole-original-haplotag-no-reference",
+          "alignment_records": 20,
+          "assigned_reads": 20
+        }
+      ],
+      "all_whole_input_records_retained": true,
+      "no_original_source_or_package_patches": true,
+      "external_input_subsets": false,
+      "biological_replication": false,
+      "native_adapter_qualified": false,
+      "catalog_credit": 0
+    }
+  },
+  "complete_original_fixture_pins": {
+    "2.3": {
+      "/home/runner/work/_temp/whatshap-cohort-controls/inputs/haplotag.10X.vcf.gz": {
+        "bytes": 405,
+        "sha256": "d5afbb62a187b8d10dd432014e3f7d063f21ee07bcdd5f53827441dded9401e4"
+      },
+      "/home/runner/work/_temp/whatshap-cohort-controls/inputs/oneread-ref.fasta": {
+        "bytes": 131,
+        "sha256": "c7ccf86f27b45d9361fb18f1bd3038e0f4b201e98d41b15d1101e7ca708e309c"
+      },
+      "/home/runner/work/_temp/whatshap-cohort-controls/inputs/onevariant.vcf": {
+        "bytes": 182,
+        "sha256": "dbe4f970a62ef0ec9c16b5eedf75bf90fbf94da85b1affdaee236eb0dfa99820"
+      },
+      "/home/runner/work/_temp/whatshap-cohort-controls/inputs/oneread.cram": {
+        "bytes": 690,
+        "sha256": "30271b851c5a92f771e70899b6066c86c995359e593817214591d62bbe14dd6c"
+      },
+      "/home/runner/work/_temp/whatshap-cohort-controls/inputs/unmapped.bam.bai": {
+        "bytes": 6432,
+        "sha256": "61fd04c4aeb42de0aa778c657e73fce39c38f89e743d51ee86d7e437bd5f28c6"
+      },
+      "/home/runner/work/_temp/whatshap-cohort-controls/inputs/haplotag.10X.vcf.gz.tbi": {
+        "bytes": 144,
+        "sha256": "f7832c61604ff4aa49b77c7e958b403c3ebcae6554131bb585e90050cb6249ba"
+      },
+      "/home/runner/work/_temp/whatshap-cohort-controls/inputs/oneread.crai": {
+        "bytes": 41,
+        "sha256": "c1fd4d0e1c0dd527cb6c30248e17bc6ddaaacdeb543389f93a0df2112eda1c19"
+      },
+      "/home/runner/work/_temp/whatshap-cohort-controls/inputs/unmapped.bam": {
+        "bytes": 2628,
+        "sha256": "89a5c40197d1a47ccbfedab802646b21a3ea9d4546625977b23d656b317fd10c"
+      },
+      "/home/runner/work/_temp/whatshap-cohort-controls/inputs/oneread-ref.fasta.fai": {
+        "bytes": 16,
+        "sha256": "494ff9b007d8477cac7c771971bf5b1a9610a5f97ece1f9e86e3a74c26321361"
+      },
+      "/home/runner/work/_temp/whatshap-cohort-controls/inputs/pacbio/pacbio.crai": {
+        "bytes": 61,
+        "sha256": "d2fe3f20d1ba9e70b2acb2a0cfde4c596abfcffa89521742db49e41f4dea806b"
+      },
+      "/home/runner/work/_temp/whatshap-cohort-controls/inputs/pacbio/reference.fasta.fai": {
+        "bytes": 18,
+        "sha256": "0f0193cfff232bbed632c3a1b744dc1d2059006bd8c5e1ac88bc3389979d42e2"
+      },
+      "/home/runner/work/_temp/whatshap-cohort-controls/inputs/pacbio/phased.vcf": {
+        "bytes": 3919,
+        "sha256": "bed1f6d468890304eeed7d3084c470b6f701190e5fcd45b5ad60b36f8723c86d"
+      },
+      "/home/runner/work/_temp/whatshap-cohort-controls/inputs/pacbio/reference.fasta": {
+        "bytes": 26521,
+        "sha256": "3897dbab77e9ba8e08b88101c1d35397719a6631f5bc407cddd0cce08bedc2b0"
+      },
+      "/home/runner/work/_temp/whatshap-cohort-controls/inputs/pacbio/pacbio.cram": {
+        "bytes": 38094,
+        "sha256": "06abb4034e71e6a23c65b06c69eb23178c87a91e50d82530fe9060c210191aeb"
+      },
+      "/home/runner/work/_temp/whatshap-original-controls/inputs/haplotag_2.vcf.gz": {
+        "bytes": 1158,
+        "sha256": "4b6f219c2eda7d9f97bcde4589132b2571b55ea415d8b96b601f3eb65e1aaddc"
+      },
+      "/home/runner/work/_temp/whatshap-original-controls/inputs/indels.vcf": {
+        "bytes": 361,
+        "sha256": "7bdfc5963b711db9106e374da9a092d3d0e53306e3394b5a6edbbcf0e018063e"
+      },
+      "/home/runner/work/_temp/whatshap-original-controls/inputs/indels.sam": {
+        "bytes": 1287,
+        "sha256": "978d5763ab654aec1b516d4e45caa32e3f71502601afb9c0fb3ca98be3646761"
+      },
+      "/home/runner/work/_temp/whatshap-original-controls/inputs/haplotag.bam": {
+        "bytes": 415843,
+        "sha256": "29cee481c098370a3a70457c8ca940179dfe3a53a5b1c02a402e23884ab19fe1"
+      },
+      "/home/runner/work/_temp/whatshap-original-controls/inputs/random0.fasta.fai": {
+        "bytes": 25,
+        "sha256": "20bf5aaf76f943fecd35cdcc559ee8678be15802b90e4893d11a9b7f3a79b508"
+      },
+      "/home/runner/work/_temp/whatshap-original-controls/inputs/haplotag_2.vcf.gz.tbi": {
+        "bytes": 111,
+        "sha256": "b32fc98d9135e59f65393764d00183db47c88f78d82108d2acc7de9a88cd1ad7"
+      },
+      "/home/runner/work/_temp/whatshap-original-controls/inputs/indels.bam": {
+        "bytes": 914,
+        "sha256": "33ed20b592debb9e598abb380929f6008155e52eac90fcd1beacd5878b75fbcd"
+      },
+      "/home/runner/work/_temp/whatshap-original-controls/inputs/haplotag.bam.bai": {
+        "bytes": 632,
+        "sha256": "f0cb0533a500d32cde79e241c227860b2cdd22f6100e6afcecd9dbd8ab4d6581"
+      },
+      "/home/runner/work/_temp/whatshap-original-controls/inputs/indels.bam.bai": {
+        "bytes": 96,
+        "sha256": "8e8b32f85c2327733eaba644003ed6f8e18372151553a652750d8193b0072235"
+      },
+      "/home/runner/work/_temp/whatshap-original-controls/inputs/random0.fasta": {
+        "bytes": 1010,
+        "sha256": "1206a2733f5ddafbaa2c17338387a082970b43140729a459c13c15de097d6d7b"
+      },
+      "/home/runner/work/_temp/whatshap-original-controls/inputs/short-genome/short.sam": {
+        "bytes": 602,
+        "sha256": "e2d339b1795fb5c36ee79c5594ecec8440d3e14212660877464c017a4e5c2f7a"
+      },
+      "/home/runner/work/_temp/whatshap-original-controls/inputs/short-genome/short-ref.fasta": {
+        "bytes": 507,
+        "sha256": "04d3b4ea2f0c5879efb7bee5b9ba9610e73cfa2cbaf7ca2c436812dd9ea9301f"
+      },
+      "/home/runner/work/_temp/whatshap-original-controls/inputs/short-genome/short-ref.fasta.fai": {
+        "bytes": 19,
+        "sha256": "57da4ac54d050acbb78e0747e31f094393d32d1ad75d6d4c862454e634d67c20"
+      },
+      "/home/runner/work/_temp/whatshap-original-controls/inputs/short-genome/short.bam.bai": {
+        "bytes": 96,
+        "sha256": "0de7578bd2acf92ab2a9562ba026263e991343414d900264ea30b0c064cf23fe"
+      },
+      "/home/runner/work/_temp/whatshap-original-controls/inputs/short-genome/short.vcf": {
+        "bytes": 312,
+        "sha256": "24bec847129d12484f19917f8750c6a3bf0d1dcf573b55422fc17219c73338eb"
+      },
+      "/home/runner/work/_temp/whatshap-original-controls/inputs/short-genome/short.bam": {
+        "bytes": 548,
+        "sha256": "1dd912827fba5958f32acf34fccbbea9a0e1146b67c4fbbf9f36b3ed393de5d2"
+      }
+    },
+    "2.4": {
+      "/home/runner/work/_temp/whatshap-cohort-controls/inputs/haplotag.10X.vcf.gz": {
+        "bytes": 405,
+        "sha256": "d5afbb62a187b8d10dd432014e3f7d063f21ee07bcdd5f53827441dded9401e4"
+      },
+      "/home/runner/work/_temp/whatshap-cohort-controls/inputs/oneread-ref.fasta": {
+        "bytes": 131,
+        "sha256": "c7ccf86f27b45d9361fb18f1bd3038e0f4b201e98d41b15d1101e7ca708e309c"
+      },
+      "/home/runner/work/_temp/whatshap-cohort-controls/inputs/onevariant.vcf": {
+        "bytes": 182,
+        "sha256": "dbe4f970a62ef0ec9c16b5eedf75bf90fbf94da85b1affdaee236eb0dfa99820"
+      },
+      "/home/runner/work/_temp/whatshap-cohort-controls/inputs/oneread.cram": {
+        "bytes": 690,
+        "sha256": "30271b851c5a92f771e70899b6066c86c995359e593817214591d62bbe14dd6c"
+      },
+      "/home/runner/work/_temp/whatshap-cohort-controls/inputs/unmapped.bam.bai": {
+        "bytes": 6432,
+        "sha256": "61fd04c4aeb42de0aa778c657e73fce39c38f89e743d51ee86d7e437bd5f28c6"
+      },
+      "/home/runner/work/_temp/whatshap-cohort-controls/inputs/haplotag.10X.vcf.gz.tbi": {
+        "bytes": 144,
+        "sha256": "f7832c61604ff4aa49b77c7e958b403c3ebcae6554131bb585e90050cb6249ba"
+      },
+      "/home/runner/work/_temp/whatshap-cohort-controls/inputs/oneread.crai": {
+        "bytes": 41,
+        "sha256": "c1fd4d0e1c0dd527cb6c30248e17bc6ddaaacdeb543389f93a0df2112eda1c19"
+      },
+      "/home/runner/work/_temp/whatshap-cohort-controls/inputs/unmapped.bam": {
+        "bytes": 2628,
+        "sha256": "89a5c40197d1a47ccbfedab802646b21a3ea9d4546625977b23d656b317fd10c"
+      },
+      "/home/runner/work/_temp/whatshap-cohort-controls/inputs/oneread-ref.fasta.fai": {
+        "bytes": 16,
+        "sha256": "494ff9b007d8477cac7c771971bf5b1a9610a5f97ece1f9e86e3a74c26321361"
+      },
+      "/home/runner/work/_temp/whatshap-cohort-controls/inputs/pacbio/pacbio.crai": {
+        "bytes": 61,
+        "sha256": "d2fe3f20d1ba9e70b2acb2a0cfde4c596abfcffa89521742db49e41f4dea806b"
+      },
+      "/home/runner/work/_temp/whatshap-cohort-controls/inputs/pacbio/reference.fasta.fai": {
+        "bytes": 18,
+        "sha256": "0f0193cfff232bbed632c3a1b744dc1d2059006bd8c5e1ac88bc3389979d42e2"
+      },
+      "/home/runner/work/_temp/whatshap-cohort-controls/inputs/pacbio/phased.vcf": {
+        "bytes": 3919,
+        "sha256": "bed1f6d468890304eeed7d3084c470b6f701190e5fcd45b5ad60b36f8723c86d"
+      },
+      "/home/runner/work/_temp/whatshap-cohort-controls/inputs/pacbio/reference.fasta": {
+        "bytes": 26521,
+        "sha256": "3897dbab77e9ba8e08b88101c1d35397719a6631f5bc407cddd0cce08bedc2b0"
+      },
+      "/home/runner/work/_temp/whatshap-cohort-controls/inputs/pacbio/pacbio.cram": {
+        "bytes": 38094,
+        "sha256": "06abb4034e71e6a23c65b06c69eb23178c87a91e50d82530fe9060c210191aeb"
+      },
+      "/home/runner/work/_temp/whatshap-original-controls/inputs/haplotag_2.vcf.gz": {
+        "bytes": 1158,
+        "sha256": "4b6f219c2eda7d9f97bcde4589132b2571b55ea415d8b96b601f3eb65e1aaddc"
+      },
+      "/home/runner/work/_temp/whatshap-original-controls/inputs/indels.vcf": {
+        "bytes": 361,
+        "sha256": "7bdfc5963b711db9106e374da9a092d3d0e53306e3394b5a6edbbcf0e018063e"
+      },
+      "/home/runner/work/_temp/whatshap-original-controls/inputs/indels.sam": {
+        "bytes": 1287,
+        "sha256": "978d5763ab654aec1b516d4e45caa32e3f71502601afb9c0fb3ca98be3646761"
+      },
+      "/home/runner/work/_temp/whatshap-original-controls/inputs/haplotag.bam": {
+        "bytes": 415843,
+        "sha256": "29cee481c098370a3a70457c8ca940179dfe3a53a5b1c02a402e23884ab19fe1"
+      },
+      "/home/runner/work/_temp/whatshap-original-controls/inputs/random0.fasta.fai": {
+        "bytes": 25,
+        "sha256": "20bf5aaf76f943fecd35cdcc559ee8678be15802b90e4893d11a9b7f3a79b508"
+      },
+      "/home/runner/work/_temp/whatshap-original-controls/inputs/haplotag_2.vcf.gz.tbi": {
+        "bytes": 111,
+        "sha256": "b32fc98d9135e59f65393764d00183db47c88f78d82108d2acc7de9a88cd1ad7"
+      },
+      "/home/runner/work/_temp/whatshap-original-controls/inputs/indels.bam": {
+        "bytes": 914,
+        "sha256": "33ed20b592debb9e598abb380929f6008155e52eac90fcd1beacd5878b75fbcd"
+      },
+      "/home/runner/work/_temp/whatshap-original-controls/inputs/haplotag.bam.bai": {
+        "bytes": 632,
+        "sha256": "f0cb0533a500d32cde79e241c227860b2cdd22f6100e6afcecd9dbd8ab4d6581"
+      },
+      "/home/runner/work/_temp/whatshap-original-controls/inputs/indels.bam.bai": {
+        "bytes": 96,
+        "sha256": "8e8b32f85c2327733eaba644003ed6f8e18372151553a652750d8193b0072235"
+      },
+      "/home/runner/work/_temp/whatshap-original-controls/inputs/random0.fasta": {
+        "bytes": 1010,
+        "sha256": "1206a2733f5ddafbaa2c17338387a082970b43140729a459c13c15de097d6d7b"
+      },
+      "/home/runner/work/_temp/whatshap-original-controls/inputs/short-genome/short.sam": {
+        "bytes": 602,
+        "sha256": "e2d339b1795fb5c36ee79c5594ecec8440d3e14212660877464c017a4e5c2f7a"
+      },
+      "/home/runner/work/_temp/whatshap-original-controls/inputs/short-genome/short-ref.fasta": {
+        "bytes": 507,
+        "sha256": "04d3b4ea2f0c5879efb7bee5b9ba9610e73cfa2cbaf7ca2c436812dd9ea9301f"
+      },
+      "/home/runner/work/_temp/whatshap-original-controls/inputs/short-genome/short-ref.fasta.fai": {
+        "bytes": 19,
+        "sha256": "57da4ac54d050acbb78e0747e31f094393d32d1ad75d6d4c862454e634d67c20"
+      },
+      "/home/runner/work/_temp/whatshap-original-controls/inputs/short-genome/short.bam.bai": {
+        "bytes": 96,
+        "sha256": "0de7578bd2acf92ab2a9562ba026263e991343414d900264ea30b0c064cf23fe"
+      },
+      "/home/runner/work/_temp/whatshap-original-controls/inputs/short-genome/short.vcf": {
+        "bytes": 312,
+        "sha256": "24bec847129d12484f19917f8750c6a3bf0d1dcf573b55422fc17219c73338eb"
+      },
+      "/home/runner/work/_temp/whatshap-original-controls/inputs/short-genome/short.bam": {
+        "bytes": 548,
+        "sha256": "1dd912827fba5958f32acf34fccbbea9a0e1146b67c4fbbf9f36b3ed393de5d2"
+      }
+    }
+  },
+  "owned_process_checks": {
+    "2.3": [
+      {
+        "path": "whatshap-cohort-controls/haplotag-whole-supported-task-cohort.result/processes/000001-probe-load/process.json",
+        "status": "completed-process-only",
+        "exit_code": 0,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      },
+      {
+        "path": "whatshap-cohort-controls/haplotag-whole-supported-task-cohort.result/processes/000002-probe-version/process.json",
+        "status": "completed-process-only",
+        "exit_code": 0,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      },
+      {
+        "path": "whatshap-cohort-controls/haplotag-whole-supported-task-cohort.result/processes/000003-whole-vcf-bgzf-tabix/process.json",
+        "status": "completed-process-only",
+        "exit_code": 0,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      },
+      {
+        "path": "whatshap-cohort-controls/haplotag-whole-supported-task-cohort.result/processes/000004-haplotag/process.json",
+        "status": "completed-process-only",
+        "exit_code": 0,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      },
+      {
+        "path": "whatshap-cohort-controls/haplotag-whole-supported-task-cohort.result/processes/000005-whole-vcf-bgzf-tabix/process.json",
+        "status": "completed-process-only",
+        "exit_code": 0,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      },
+      {
+        "path": "whatshap-cohort-controls/haplotag-whole-supported-task-cohort.result/processes/000006-haplotag/process.json",
+        "status": "completed-process-only",
+        "exit_code": 0,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      },
+      {
+        "path": "whatshap-cohort-controls/negative-original-confirmed-late-CRAM.result/processes/000001-probe-load/process.json",
+        "status": "completed-process-only",
+        "exit_code": 0,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      },
+      {
+        "path": "whatshap-cohort-controls/negative-original-confirmed-late-CRAM.result/processes/000002-probe-version/process.json",
+        "status": "completed-process-only",
+        "exit_code": 0,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      },
+      {
+        "path": "whatshap-cohort-controls/negative-original-confirmed-late-CRAM.result/processes/000003-whole-vcf-bgzf-tabix/process.json",
+        "status": "completed-process-only",
+        "exit_code": 0,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      },
+      {
+        "path": "whatshap-cohort-controls/negative-original-confirmed-late-CRAM.result/processes/000004-haplotag/process.json",
+        "status": "completed-process-only",
+        "exit_code": 0,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      },
+      {
+        "path": "whatshap-cohort-controls/negative-original-confirmed-late-CRAM.result/processes/000005-whole-vcf-bgzf-tabix/process.json",
+        "status": "completed-process-only",
+        "exit_code": 0,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      },
+      {
+        "path": "whatshap-cohort-controls/negative-original-confirmed-late-CRAM.result/processes/000006-haplotag/process.json",
+        "status": "FAIL2-retained-no-result",
+        "exit_code": 1,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      },
+      {
+        "path": "whatshap-cohort-controls/negative-owned-process-wall.result/processes/000001-probe-load/process.json",
+        "status": "FAIL2-retained-no-result",
+        "exit_code": null,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      },
+      {
+        "path": "whatshap-cohort-controls/phase-and-tag-whole-indels.result/processes/000001-probe-load/process.json",
+        "status": "completed-process-only",
+        "exit_code": 0,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      },
+      {
+        "path": "whatshap-cohort-controls/phase-and-tag-whole-indels.result/processes/000002-probe-version/process.json",
+        "status": "completed-process-only",
+        "exit_code": 0,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      },
+      {
+        "path": "whatshap-cohort-controls/phase-and-tag-whole-indels.result/processes/000003-phase/process.json",
+        "status": "completed-process-only",
+        "exit_code": 0,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      },
+      {
+        "path": "whatshap-cohort-controls/phase-and-tag-whole-indels.result/processes/000004-whole-vcf-bgzf-tabix/process.json",
+        "status": "completed-process-only",
+        "exit_code": 0,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      },
+      {
+        "path": "whatshap-cohort-controls/phase-and-tag-whole-indels.result/processes/000005-haplotag/process.json",
+        "status": "completed-process-only",
+        "exit_code": 0,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      },
+      {
+        "path": "whatshap-cohort-controls/phase-whole-three-task-cohort.result/processes/000001-probe-load/process.json",
+        "status": "completed-process-only",
+        "exit_code": 0,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      },
+      {
+        "path": "whatshap-cohort-controls/phase-whole-three-task-cohort.result/processes/000002-probe-version/process.json",
+        "status": "completed-process-only",
+        "exit_code": 0,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      },
+      {
+        "path": "whatshap-cohort-controls/phase-whole-three-task-cohort.result/processes/000003-phase/process.json",
+        "status": "completed-process-only",
+        "exit_code": 0,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      },
+      {
+        "path": "whatshap-cohort-controls/phase-whole-three-task-cohort.result/processes/000004-phase/process.json",
+        "status": "completed-process-only",
+        "exit_code": 0,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      },
+      {
+        "path": "whatshap-cohort-controls/phase-whole-three-task-cohort.result/processes/000005-phase/process.json",
+        "status": "completed-process-only",
+        "exit_code": 0,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      }
+    ],
+    "2.4": [
+      {
+        "path": "whatshap-cohort-controls/haplotag-whole-supported-task-cohort.result/processes/000001-probe-load/process.json",
+        "status": "completed-process-only",
+        "exit_code": 0,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      },
+      {
+        "path": "whatshap-cohort-controls/haplotag-whole-supported-task-cohort.result/processes/000002-probe-version/process.json",
+        "status": "completed-process-only",
+        "exit_code": 0,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      },
+      {
+        "path": "whatshap-cohort-controls/haplotag-whole-supported-task-cohort.result/processes/000003-whole-vcf-bgzf-tabix/process.json",
+        "status": "completed-process-only",
+        "exit_code": 0,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      },
+      {
+        "path": "whatshap-cohort-controls/haplotag-whole-supported-task-cohort.result/processes/000004-haplotag/process.json",
+        "status": "completed-process-only",
+        "exit_code": 0,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      },
+      {
+        "path": "whatshap-cohort-controls/haplotag-whole-supported-task-cohort.result/processes/000005-whole-vcf-bgzf-tabix/process.json",
+        "status": "completed-process-only",
+        "exit_code": 0,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      },
+      {
+        "path": "whatshap-cohort-controls/haplotag-whole-supported-task-cohort.result/processes/000006-haplotag/process.json",
+        "status": "completed-process-only",
+        "exit_code": 0,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      },
+      {
+        "path": "whatshap-cohort-controls/haplotag-whole-supported-task-cohort.result/processes/000007-whole-vcf-bgzf-tabix/process.json",
+        "status": "completed-process-only",
+        "exit_code": 0,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      },
+      {
+        "path": "whatshap-cohort-controls/haplotag-whole-supported-task-cohort.result/processes/000008-haplotag/process.json",
+        "status": "completed-process-only",
+        "exit_code": 0,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      },
+      {
+        "path": "whatshap-cohort-controls/negative-owned-process-wall.result/processes/000001-probe-load/process.json",
+        "status": "FAIL2-retained-no-result",
+        "exit_code": null,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      },
+      {
+        "path": "whatshap-cohort-controls/phase-and-tag-whole-indels.result/processes/000001-probe-load/process.json",
+        "status": "completed-process-only",
+        "exit_code": 0,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      },
+      {
+        "path": "whatshap-cohort-controls/phase-and-tag-whole-indels.result/processes/000002-probe-version/process.json",
+        "status": "completed-process-only",
+        "exit_code": 0,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      },
+      {
+        "path": "whatshap-cohort-controls/phase-and-tag-whole-indels.result/processes/000003-phase/process.json",
+        "status": "completed-process-only",
+        "exit_code": 0,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      },
+      {
+        "path": "whatshap-cohort-controls/phase-and-tag-whole-indels.result/processes/000004-whole-vcf-bgzf-tabix/process.json",
+        "status": "completed-process-only",
+        "exit_code": 0,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      },
+      {
+        "path": "whatshap-cohort-controls/phase-and-tag-whole-indels.result/processes/000005-haplotag/process.json",
+        "status": "completed-process-only",
+        "exit_code": 0,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      },
+      {
+        "path": "whatshap-cohort-controls/phase-whole-three-task-cohort.result/processes/000001-probe-load/process.json",
+        "status": "completed-process-only",
+        "exit_code": 0,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      },
+      {
+        "path": "whatshap-cohort-controls/phase-whole-three-task-cohort.result/processes/000002-probe-version/process.json",
+        "status": "completed-process-only",
+        "exit_code": 0,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      },
+      {
+        "path": "whatshap-cohort-controls/phase-whole-three-task-cohort.result/processes/000003-phase/process.json",
+        "status": "completed-process-only",
+        "exit_code": 0,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      },
+      {
+        "path": "whatshap-cohort-controls/phase-whole-three-task-cohort.result/processes/000004-phase/process.json",
+        "status": "completed-process-only",
+        "exit_code": 0,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      },
+      {
+        "path": "whatshap-cohort-controls/phase-whole-three-task-cohort.result/processes/000005-phase/process.json",
+        "status": "completed-process-only",
+        "exit_code": 0,
+        "owned_processes": 1,
+        "owned_live_after_cleanup": []
+      }
+    ]
+  },
+  "source_pins": {
+    ".github/workflows/whatshap-cohort-validation.yml": {
+      "bytes": 5068,
+      "sha256": "18ad382bad5a01dda74404c5c2ac82f6f7963f12878389a01c9971b937b8ead6"
+    },
+    "build.gradle": {
+      "bytes": 44416,
+      "sha256": "2674a4386f0a5179efbb36421ff10a2a8724ad3412e2bae026eaebda9e2d7cdd"
+    },
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": {
+      "bytes": 73877,
+      "sha256": "555d6f59edaba4db6f2aad57b7fb506783ff789d7a449a2b55cf8ff00b70eddc"
+    },
+    "src/main/java/org/jlinalg/cli/NextflowFiles.java": {
+      "bytes": 11223,
+      "sha256": "f92f44f95a5844fc65c8bf949a4180a0d43deb499127f8d0c60e05fc048e7cd7"
+    },
+    "src/main/java/org/jlinalg/cli/NextflowJson.java": {
+      "bytes": 3893,
+      "sha256": "26e6cbb0536c1b8f1eadc9807bd511756a9de0fe25ffac6e954adc47feec88d9"
+    },
+    "src/main/java/org/jlinalg/cli/NextflowParameters.java": {
+      "bytes": 8962,
+      "sha256": "7ca939ae608453f6f1e029aa3405f8386c9b1d7cb3ce42d902c34ef54df5b173"
+    },
+    "src/main/java/org/jlinalg/cli/NextflowProcess.java": {
+      "bytes": 32533,
+      "sha256": "03d8718c09ea7bdff55051cf7015397f72f5e87984a4e01c327f3c7185174231"
+    },
+    "src/main/java/org/jlinalg/cli/RepeatGzip.java": {
+      "bytes": 4756,
+      "sha256": "a1fa27f25ff4a3fe7d5b3758fc891c297cc605edd56897362b3d2a591caf196f"
+    },
+    "src/main/java/org/jlinalg/cli/SimpleJson.java": {
+      "bytes": 6107,
+      "sha256": "8425dc1a2179763af43c86898cf2b21d8c17dc76bdcabe0133d0ddcb6d6add5b"
+    },
+    "src/main/java/org/jlinalg/cli/Strelka2Inputs.java": {
+      "bytes": 13154,
+      "sha256": "f98a19145fb691de27a4e5c2063436f98b0c33452d79b0593349616ef9525411"
+    },
+    "src/main/java/org/jlinalg/cli/WhatsHapAlignments.java": {
+      "bytes": 18492,
+      "sha256": "a785b9e4a84c77ea6767d7c86a55c4f1cb8a731a88665f8922273b5c75020ce0"
+    },
+    "src/main/java/org/jlinalg/cli/WhatsHapRequest.java": {
+      "bytes": 10014,
+      "sha256": "b35c90ff47d784783d59de61eedcd6979793584f354129b6add1825ff32f69a6"
+    },
+    "src/main/java/org/jlinalg/cli/WhatsHapRuntime.java": {
+      "bytes": 26789,
+      "sha256": "5b7d459b59a84437610d088ac57a8fcd4c8e37576a5a471bef2fc4cc67eb0892"
+    },
+    "src/main/java/org/jlinalg/cli/WhatsHapTables.java": {
+      "bytes": 5109,
+      "sha256": "0e730cdb7ed670add4bfdd5b3e572ed367bd40be7436bdd5de2ac2a53e1b52d1"
+    },
+    "src/main/java/org/jlinalg/cli/WhatsHapToolsCli.java": {
+      "bytes": 6849,
+      "sha256": "8e84b0270e029d9d037c78abdffe90ffe66a945d39eada83f4022820f5c733b7"
+    },
+    "src/main/java/org/jlinalg/cli/WhatsHapTransport.java": {
+      "bytes": 3976,
+      "sha256": "f8db90f71f0dd6e2b731434d509acc024226131158c59ad0da53a3964294378a"
+    },
+    "src/main/java/org/jlinalg/cli/WhatsHapVariants.java": {
+      "bytes": 16630,
+      "sha256": "72f763ce8e48f0751239c8a4a62e5c19b4cd0dfe5f8e9661ef2619d43d071795"
+    },
+    "src/main/java/org/jlinalg/cli/WhatsHapWorkflow.java": {
+      "bytes": 24527,
+      "sha256": "e25fd639b6099d8d47ef548f8f14480811caaef8127f6aa2483709305ac6df28"
+    },
+    "src/main/java/org/jlinalg/genetics/EagleGenotypes.java": {
+      "bytes": 20136,
+      "sha256": "14db42f49ef7b4d50a0d131acb0cc68eb97087ea93ec479782c78338a773eb70"
+    },
+    "src/main/java/org/jlinalg/sequence/FastaIndexes.java": {
+      "bytes": 7027,
+      "sha256": "9430d1dbe4c5751f39f7913c863fa0fdc7de53f6ba9278e0caeaa875a3b8be76"
+    },
+    "src/main/resources/org/jlinalg/omics/whatshap/.gitattributes": {
+      "bytes": 29,
+      "sha256": "730a35ae3d558080083c3103d9ac8100c3f6561678092abe341701dfa331eb1d"
+    },
+    "src/main/resources/org/jlinalg/omics/whatshap/LICENSE-WhatsHap.txt": {
+      "bytes": 1154,
+      "sha256": "bf7c263b1c42bccf8fda145c118fffab7c382b5bd73cccbab925202de0c88702"
+    },
+    "src/main/resources/org/jlinalg/omics/whatshap/PROFILES.json": {
+      "bytes": 193753,
+      "sha256": "9accc27c0ddafa5213fa7a85380e09dfe0a3465b0f058feff050959d72f2b917"
+    },
+    "src/main/resources/org/jlinalg/omics/whatshap/prepare_runtime.py": {
+      "bytes": 14334,
+      "sha256": "640fd772c57f9a3e073249f1f7e01854ca2a739ec8ef15bb0b3284f66549ae40"
+    },
+    "src/main/resources/org/jlinalg/omics/whatshap/request-example.json": {
+      "bytes": 1537,
+      "sha256": "cd1172bf03a31f39f6fd223f971f5fc1732cfa9948d1e9a961374f96efb30b15"
+    },
+    "src/main/resources/org/jlinalg/omics/whatshap/workflow_transport.py": {
+      "bytes": 1931,
+      "sha256": "f497444ec76f2cc5619c51e4f133530a119996d4a9cc6b260817039ab418bb96"
+    },
+    "tools/literature/whatshap/WhatsHapVariantProbe.java": {
+      "bytes": 2909,
+      "sha256": "34cfe464406ca07445037e812ab18a6548a36d086c60213abdd958ca3b43a7ed"
+    },
+    "tools/literature/whatshap_cohort_controls.py": {
+      "bytes": 16096,
+      "sha256": "873ebde1040d315a1d27cf9026d60a15875dc776aa192866c5eb5cfe1e570338"
+    },
+    "tools/literature/whatshap_original_controls.py": {
+      "bytes": 9634,
+      "sha256": "99846986a4db16ac2fa46832bcdc151fbe33bea1871b6bf1d90a364ba2a0b989"
+    }
+  },
+  "executed_git_blob_pins": {
+    ".github/workflows/whatshap-cohort-validation.yml": {
+      "bytes": 4947,
+      "sha256": "a3b01400aca915955eaaa01777617841c4d1e060337580ccea3fc2e56d02b24d"
+    },
+    "build.gradle": {
+      "bytes": 44416,
+      "sha256": "2674a4386f0a5179efbb36421ff10a2a8724ad3412e2bae026eaebda9e2d7cdd"
+    },
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": {
+      "bytes": 73877,
+      "sha256": "555d6f59edaba4db6f2aad57b7fb506783ff789d7a449a2b55cf8ff00b70eddc"
+    },
+    "src/main/java/org/jlinalg/cli/NextflowFiles.java": {
+      "bytes": 11223,
+      "sha256": "f92f44f95a5844fc65c8bf949a4180a0d43deb499127f8d0c60e05fc048e7cd7"
+    },
+    "src/main/java/org/jlinalg/cli/NextflowJson.java": {
+      "bytes": 3893,
+      "sha256": "26e6cbb0536c1b8f1eadc9807bd511756a9de0fe25ffac6e954adc47feec88d9"
+    },
+    "src/main/java/org/jlinalg/cli/NextflowParameters.java": {
+      "bytes": 8962,
+      "sha256": "7ca939ae608453f6f1e029aa3405f8386c9b1d7cb3ce42d902c34ef54df5b173"
+    },
+    "src/main/java/org/jlinalg/cli/NextflowProcess.java": {
+      "bytes": 32533,
+      "sha256": "03d8718c09ea7bdff55051cf7015397f72f5e87984a4e01c327f3c7185174231"
+    },
+    "src/main/java/org/jlinalg/cli/RepeatGzip.java": {
+      "bytes": 4756,
+      "sha256": "a1fa27f25ff4a3fe7d5b3758fc891c297cc605edd56897362b3d2a591caf196f"
+    },
+    "src/main/java/org/jlinalg/cli/SimpleJson.java": {
+      "bytes": 6107,
+      "sha256": "8425dc1a2179763af43c86898cf2b21d8c17dc76bdcabe0133d0ddcb6d6add5b"
+    },
+    "src/main/java/org/jlinalg/cli/Strelka2Inputs.java": {
+      "bytes": 13154,
+      "sha256": "f98a19145fb691de27a4e5c2063436f98b0c33452d79b0593349616ef9525411"
+    },
+    "src/main/java/org/jlinalg/cli/WhatsHapAlignments.java": {
+      "bytes": 18492,
+      "sha256": "a785b9e4a84c77ea6767d7c86a55c4f1cb8a731a88665f8922273b5c75020ce0"
+    },
+    "src/main/java/org/jlinalg/cli/WhatsHapRequest.java": {
+      "bytes": 10014,
+      "sha256": "b35c90ff47d784783d59de61eedcd6979793584f354129b6add1825ff32f69a6"
+    },
+    "src/main/java/org/jlinalg/cli/WhatsHapRuntime.java": {
+      "bytes": 26789,
+      "sha256": "5b7d459b59a84437610d088ac57a8fcd4c8e37576a5a471bef2fc4cc67eb0892"
+    },
+    "src/main/java/org/jlinalg/cli/WhatsHapTables.java": {
+      "bytes": 5109,
+      "sha256": "0e730cdb7ed670add4bfdd5b3e572ed367bd40be7436bdd5de2ac2a53e1b52d1"
+    },
+    "src/main/java/org/jlinalg/cli/WhatsHapToolsCli.java": {
+      "bytes": 6849,
+      "sha256": "8e84b0270e029d9d037c78abdffe90ffe66a945d39eada83f4022820f5c733b7"
+    },
+    "src/main/java/org/jlinalg/cli/WhatsHapTransport.java": {
+      "bytes": 3976,
+      "sha256": "f8db90f71f0dd6e2b731434d509acc024226131158c59ad0da53a3964294378a"
+    },
+    "src/main/java/org/jlinalg/cli/WhatsHapVariants.java": {
+      "bytes": 16630,
+      "sha256": "72f763ce8e48f0751239c8a4a62e5c19b4cd0dfe5f8e9661ef2619d43d071795"
+    },
+    "src/main/java/org/jlinalg/cli/WhatsHapWorkflow.java": {
+      "bytes": 24527,
+      "sha256": "e25fd639b6099d8d47ef548f8f14480811caaef8127f6aa2483709305ac6df28"
+    },
+    "src/main/java/org/jlinalg/genetics/EagleGenotypes.java": {
+      "bytes": 20136,
+      "sha256": "14db42f49ef7b4d50a0d131acb0cc68eb97087ea93ec479782c78338a773eb70"
+    },
+    "src/main/java/org/jlinalg/sequence/FastaIndexes.java": {
+      "bytes": 7027,
+      "sha256": "9430d1dbe4c5751f39f7913c863fa0fdc7de53f6ba9278e0caeaa875a3b8be76"
+    },
+    "src/main/resources/org/jlinalg/omics/whatshap/.gitattributes": {
+      "bytes": 29,
+      "sha256": "730a35ae3d558080083c3103d9ac8100c3f6561678092abe341701dfa331eb1d"
+    },
+    "src/main/resources/org/jlinalg/omics/whatshap/LICENSE-WhatsHap.txt": {
+      "bytes": 1154,
+      "sha256": "bf7c263b1c42bccf8fda145c118fffab7c382b5bd73cccbab925202de0c88702"
+    },
+    "src/main/resources/org/jlinalg/omics/whatshap/PROFILES.json": {
+      "bytes": 193753,
+      "sha256": "9accc27c0ddafa5213fa7a85380e09dfe0a3465b0f058feff050959d72f2b917"
+    },
+    "src/main/resources/org/jlinalg/omics/whatshap/prepare_runtime.py": {
+      "bytes": 14334,
+      "sha256": "640fd772c57f9a3e073249f1f7e01854ca2a739ec8ef15bb0b3284f66549ae40"
+    },
+    "src/main/resources/org/jlinalg/omics/whatshap/request-example.json": {
+      "bytes": 1537,
+      "sha256": "cd1172bf03a31f39f6fd223f971f5fc1732cfa9948d1e9a961374f96efb30b15"
+    },
+    "src/main/resources/org/jlinalg/omics/whatshap/workflow_transport.py": {
+      "bytes": 1931,
+      "sha256": "f497444ec76f2cc5619c51e4f133530a119996d4a9cc6b260817039ab418bb96"
+    },
+    "tools/literature/whatshap/WhatsHapVariantProbe.java": {
+      "bytes": 2909,
+      "sha256": "34cfe464406ca07445037e812ab18a6548a36d086c60213abdd958ca3b43a7ed"
+    },
+    "tools/literature/whatshap_cohort_controls.py": {
+      "bytes": 16096,
+      "sha256": "873ebde1040d315a1d27cf9026d60a15875dc776aa192866c5eb5cfe1e570338"
+    },
+    "tools/literature/whatshap_original_controls.py": {
+      "bytes": 9634,
+      "sha256": "99846986a4db16ac2fa46832bcdc151fbe33bea1871b6bf1d90a364ba2a0b989"
+    }
+  },
+  "checkout_newline_transport": [
+    {
+      "path": ".github/workflows/whatshap-cohort-validation.yml",
+      "change": "Git CRLF-to-LF checkout normalization only; logical code identical",
+      "working_copy": {
+        "bytes": 5068,
+        "sha256": "18ad382bad5a01dda74404c5c2ac82f6f7963f12878389a01c9971b937b8ead6"
+      },
+      "executed_git_blob": {
+        "bytes": 4947,
+        "sha256": "a3b01400aca915955eaaa01777617841c4d1e060337580ccea3fc2e56d02b24d"
+      }
+    }
+  ],
+  "source_review_pin": {
+    "bytes": 58572,
+    "sha256": "41d76a580d32bb6e846c38984f0c8dd4520938f1dad71634c9bd1e9d740caeeb"
+  },
+  "downloaded_artifact_pins": {
+    "whatshap-native-jar-46481588702.zip": {
+      "bytes": 233475024,
+      "sha256": "139ca74928cc63c37753ac9898e400060de07eeedebdbff3731f674dc07c2065"
+    },
+    "whatshap-native-tests-46481588702.zip": {
+      "bytes": 10652,
+      "sha256": "730cbe1f3483b593a8116da54291b56250b02659d1c3ec4043f4030d0d39462f"
+    },
+    "whatshap-original-2.3-46481588702.zip": {
+      "bytes": 3631076,
+      "sha256": "a57cb82bf8a1d394a5486d2abdd57b6452f58c767ce7cccf6f769bcb691cef6e"
+    },
+    "whatshap-original-2.4-46481588702.zip": {
+      "bytes": 2766038,
+      "sha256": "15d0c95013a206aab266112a1e9a92b27fd211e016f79d1918819fea9b2761bb"
+    }
+  },
+  "primary_XMLs_checked": 250,
+  "new_primary_reviews": 3,
+  "native_helper_extra_family_credit": false,
+  "whole_goal_complete": false,
+  "limitations": [
+    "Scoped trusted-GT phase, haplotag and combined modes, not pedigree or genotype-changing modes.",
+    "Complete author recipes and whole-paper reproduction remain open.",
+    "Original2.3 refuses the identical whole PacBio CRAM completed by2.4. Retain source refusal; no patch, conversion or automatic edition substitution.",
+    "Explicit REF disagreement policy; original alleles, identifiers, zero outcomes and flag-specific unmapped annotations retained.",
+    "Host standard library, loader and shared libraries are not sealed; producer/execution history authentication and biological accuracy are not claimed."
+  ]
+}
