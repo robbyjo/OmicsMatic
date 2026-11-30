@@ -39228,6 +39228,24 @@
       "use_summary": "Detected and removed cell doublets with the R package scDblFinder before SCTransform normalization and Harmony integration in the reported snRNA-seq workflow.",
       "implementation_scope_note": "Package edition, cutoff, sample assignments, cluster settings and complete call remain unreported. Cell Ranger count generation, the gene-detection/mitochondrial criteria, Seurat normalization/integration/clustering/marker tests and sccomp composition analysis are separate stages. Do not transfer another paper's version or score criterion to this context. Source review alone does not implement those stages or qualify an execution adapter.",
       "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC12695633",
+      "doi": "10.1038/s41588-025-02349-1",
+      "tool_id": "mutect2",
+      "evidence_paragraph_sha256": "2effc4e298acd7ef2f46d31e4ffd62e906b7d42b0fb039d0fe15fb1ae6bea6ea",
+      "use_summary": "Used Mutect2 4.1.4.1 with a targeted-panel BED file and matched normal samples from adjacent muscle after realignment to GRCh38/hg38. Per-patient VCFs were then merged and supplied to Platypus 0.8.1.1 for multiregion variant calling.",
+      "implementation_scope_note": "The target BED, complete command, exact inputs and caller filtering settings are unreported here. Preserve tumour/normal identities and target intervals. Separate HLA MuTect1.16/Polysolver and Strelka2 operations are not this Mutect2 call; no legacy MuTect edition is substituted. A current GATK4.7 software control does not establish historical4.1.4.1 parity, author-input execution, the VCF merge or Platypus analysis.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC12597822",
+      "doi": "10.1038/s41588-025-02374-0",
+      "tool_id": "mutect2",
+      "evidence_paragraph_sha256": "84847a5b4501887e430be8b79d0157e4b70c5984b2384dcb2e6807bdc261b26b",
+      "use_summary": "Called mitochondrial variants with Mutect2 mitochondrial mode, intersected them with an in-house tumour/normal SAMtools-mpileup caller, and excluded hypermutated regions 513-525 and 3105-3109. Retained variants had tumour heteroplasmy strictly above5%, normal heteroplasmy strictly below1%, and at least two supporting tumour reads on each strand. A separately examined1% tumour threshold showed artifacts; the reported final threshold was5%.",
+      "implementation_scope_note": "The Mutect2 edition, complete command, fitted-AF estimator, in-house caller code and reference/indel-overlap conventions are not established by this paragraph. Preserve strict heteroplasmy bounds and inclusive strand-read bounds. Supplied-metric native nucleotide-site masks require an explicitly declared one-based mitochondrial coordinate and independently supplied in-house-caller intersection; they do not reproduce the in-house caller, circular realignment, reference lifting, source filtering fits or whole paper. Do not promote the artifact-prone1% exploratory threshold to the reported final analysis.",
+      "supporting_evidence": []
     }
   ]
 }

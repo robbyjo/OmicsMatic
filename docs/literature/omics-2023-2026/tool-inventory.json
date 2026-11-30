@@ -33401,19 +33401,77 @@
     "name": "Mutect2",
     "pattern": "(?<![A-Za-z0-9_])(?:Mutect\\s*2)(?![A-Za-z0-9_])",
     "role": "Somatic SNV and short-indel calling",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Specific named workflow recovered from primary methods. GATK germline calling does not supply this distinct caller/model, platform or complete pipeline; integration and upstream validation remain pending.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/Mutect2ToolsCli.java",
+    "coverage_note": "Unchanged original GATK4.7.0.0 Mutect2/FilterMutectCalls provides guarded complete single-individual tumor/normal, tumor-only and single-sample mitochondrial workflows, optional original orientation learning, explicit whole BAM libraries, FASTA, targets and prior resources. Native Java scans all original BAM records and complete per-contig mapped-index populations; checks literal reference/VCF alleles and finite annotations; retains every variant, genotype and preexisting annotation through filtering; and independently replays complete per-contig VCF/index populations. Germline resources require per-alternate finite AF; PoN membership and POPAF are not population allele frequency. Original fitted AF is not replaced by AD ratios. Native supplied-evidence P042/P144 masks preserve inclusive/strict boundaries, missing/unassessable evidence and caller-intersection limits without removing rows. Missing/forbidden/unqualified prerequisites skip with SKIP3; invalid data, nonfinite critical output, numerical/convergence, integrity or capacity failures remain FAIL2. Actual BGZF BAM is required; no SAM/CRAM conversion or remote reference lookup occurs. Original models run upstream; no independent assembly/likelihood/filter refit, every-subinterval index proof, historical4.0/4.1.4.1 parity, circular mitochondrial reconstruction, CancerVision/Strelka/Platypus/in-house caller or whole-paper reproduction is claimed.",
     "paper_count": 3,
     "papers": [
       "P042",
       "P137",
       "P144"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Specific named workflow recovered from primary methods. GATK germline calling does not supply this distinct caller/model, platform or complete pipeline; integration and upstream validation remain pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/Mutect2ToolsCli.java",
+    "implementation_scope": "Unchanged original GATK4.7.0.0 Mutect2/FilterMutectCalls provides guarded complete single-individual tumor/normal, tumor-only and single-sample mitochondrial workflows, optional original orientation learning, explicit whole BAM libraries, FASTA, targets and prior resources. Native Java scans all original BAM records and complete per-contig mapped-index populations; checks literal reference/VCF alleles and finite annotations; retains every variant, genotype and preexisting annotation through filtering; and independently replays complete per-contig VCF/index populations. Germline resources require per-alternate finite AF; PoN membership and POPAF are not population allele frequency. Original fitted AF is not replaced by AD ratios. Native supplied-evidence P042/P144 masks preserve inclusive/strict boundaries, missing/unassessable evidence and caller-intersection limits without removing rows. Missing/forbidden/unqualified prerequisites skip with SKIP3; invalid data, nonfinite critical output, numerical/convergence, integrity or capacity failures remain FAIL2. Actual BGZF BAM is required; no SAM/CRAM conversion or remote reference lookup occurs. Original models run upstream; no independent assembly/likelihood/filter refit, every-subinterval index proof, historical4.0/4.1.4.1 parity, circular mitochondrial reconstruction, CancerVision/Strelka/Platypus/in-house caller or whole-paper reproduction is claimed.",
+    "validation_note": "Unchanged original GATK4.7.0.0 Mutect2/FilterMutectCalls provides guarded complete single-individual tumor/normal, tumor-only and single-sample mitochondrial workflows, optional original orientation learning, explicit whole BAM libraries, FASTA, targets and prior resources. Native Java scans all original BAM records and complete per-contig mapped-index populations; checks literal reference/VCF alleles and finite annotations; retains every variant, genotype and preexisting annotation through filtering; and independently replays complete per-contig VCF/index populations. Germline resources require per-alternate finite AF; PoN membership and POPAF are not population allele frequency. Original fitted AF is not replaced by AD ratios. Native supplied-evidence P042/P144 masks preserve inclusive/strict boundaries, missing/unassessable evidence and caller-intersection limits without removing rows. Missing/forbidden/unqualified prerequisites skip with SKIP3; invalid data, nonfinite critical output, numerical/convergence, integrity or capacity failures remain FAIL2. Actual BGZF BAM is required; no SAM/CRAM conversion or remote reference lookup occurs. Original models run upstream; no independent assembly/likelihood/filter refit, every-subinterval index proof, historical4.0/4.1.4.1 parity, circular mitochondrial reconstruction, CancerVision/Strelka/Platypus/in-house caller or whole-paper reproduction is claimed.",
+    "workflow_qualification": "docs/literature/mutect2-workflow-validation/QUALIFICATION.json",
+    "source_review_qualification": "docs/literature/mutect2-source-audit/SOURCE-REVIEW.json",
+    "paper_role_qualification": {
+      "P042": {
+        "paper_id": "P042",
+        "doi": "10.1038/s41586-025-09812-3",
+        "pmcid": "PMC12851938",
+        "anchor": {
+          "paper_id": "P042",
+          "paragraph_index": 41,
+          "section": "Methods / Genomic analysis and interpretation",
+          "paragraph_sha256": "aacd72d2bd81b7ee155172312afe11e99fde21be57e193383aa86d902a2ba31d"
+        },
+        "reported_edition": "GATK 4.0",
+        "use_summary": "Called somatic SNVs and short indels with Mutect2 in GATK 4.0 and Strelka2 2.9.10 in the CancerVision matched tumour/normal workflow. Reported high-confidence criteria include tumour alternate reads at least two, normal alternate reads at most one, mapping quality at least 15, tumour VAF at most 5% and population allele frequency at most 1% in the panel of normals.",
+        "implementation_scope_note": "Preserve the literal tumour VAF <=5% bound. The source does not establish the MQ summary, the population-AF estimator, complete caller commands, a precise GATK4.0 patch or caller reconciliation. A GATK PoN flag and POPAF annotation are not that population AF. CRAM preparation, CancerVision and Strelka2 remain separate. Native supplied-metric criteria do not resolve these unknowns. The preceding reviewed use is retained unchanged; this source role adds context, not another reviewed-use count.",
+        "preceding_review_retained_unchanged": true,
+        "whole_paper_review_open": true
+      },
+      "P137": {
+        "paper_id": "P137",
+        "doi": "10.1038/s41588-025-02349-1",
+        "pmcid": "PMC12695633",
+        "anchor": {
+          "paper_id": "P137",
+          "paragraph_index": 47,
+          "section": "Methods / Processing of sequencing data",
+          "paragraph_sha256": "2effc4e298acd7ef2f46d31e4ffd62e906b7d42b0fb039d0fe15fb1ae6bea6ea"
+        },
+        "reported_edition": "4.1.4.1",
+        "use_summary": "Used Mutect2 4.1.4.1 with a targeted-panel BED file and matched normal samples from adjacent muscle after realignment to GRCh38/hg38. Per-patient VCFs were then merged and supplied to Platypus 0.8.1.1 for multiregion variant calling.",
+        "implementation_scope_note": "The target BED, complete command, exact inputs and caller filtering settings are unreported here. Preserve tumour/normal identities and target intervals. Separate HLA MuTect1.16/Polysolver and Strelka2 operations are not this Mutect2 call; no legacy MuTect edition is substituted. A current GATK4.7 software control does not establish historical4.1.4.1 parity, author-input execution, the VCF merge or Platypus analysis.",
+        "preceding_review_retained_unchanged": false,
+        "whole_paper_review_open": true
+      },
+      "P144": {
+        "paper_id": "P144",
+        "doi": "10.1038/s41588-025-02374-0",
+        "pmcid": "PMC12597822",
+        "anchor": {
+          "paper_id": "P144",
+          "paragraph_index": 25,
+          "section": "Methods / Somatic mitochondrial mutation calling",
+          "paragraph_sha256": "84847a5b4501887e430be8b79d0157e4b70c5984b2384dcb2e6807bdc261b26b"
+        },
+        "reported_edition": null,
+        "use_summary": "Called mitochondrial variants with Mutect2 mitochondrial mode, intersected them with an in-house tumour/normal SAMtools-mpileup caller, and excluded hypermutated regions 513-525 and 3105-3109. Retained variants had tumour heteroplasmy strictly above5%, normal heteroplasmy strictly below1%, and at least two supporting tumour reads on each strand. A separately examined1% tumour threshold showed artifacts; the reported final threshold was5%.",
+        "implementation_scope_note": "The Mutect2 edition, complete command, fitted-AF estimator, in-house caller code and reference/indel-overlap conventions are not established by this paragraph. Preserve strict heteroplasmy bounds and inclusive strand-read bounds. Supplied-metric native nucleotide-site masks require an explicitly declared one-based mitochondrial coordinate and independently supplied in-house-caller intersection; they do not reproduce the in-house caller, circular realignment, reference lifting, source filtering fits or whole paper. Do not promote the artifact-prone1% exploratory threshold to the reported final analysis.",
+        "preceding_review_retained_unchanged": false,
+        "whole_paper_review_open": true
+      }
+    },
+    "source_review_status": "three-primary-roles; two-new-reviews; preceding-review-preserved; scoped-original4700-qualified; whole-paper-review-open",
+    "native_helper_source": "src/main/java/org/jlinalg/sequence/SomaticPaperCriteria.java",
+    "native_contract_sources": [
+      "src/main/java/org/jlinalg/sequence/Mutect2Variants.java",
+      "src/main/java/org/jlinalg/sequence/IndexedVariantPopulation.java"
+    ]
   },
   {
     "id": "strelka2",

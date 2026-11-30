@@ -1,0 +1,1243 @@
+{
+  "schema_version": 1,
+  "status": "PASS_SCOPED_COMPLETE_ORIGINAL_MUTECT2_WORKFLOWS",
+  "editions": [
+    "4.7.0.0"
+  ],
+  "java_tests": 48,
+  "primary_XMLs_checked": 250,
+  "source_roles": 3,
+  "new_primary_reviews": 2,
+  "expanded_existing_roles": 1,
+  "valid_original_workflows": [
+    "paired-equivalent-interval-list",
+    "paired-explicit-no-call-boundary",
+    "paired-targeted-orientation-contamination",
+    "paired-two-tumor-libraries-default",
+    "tumor-only-explicit-all-filtered",
+    "tumor-only-explicit-fraction-filter",
+    "tumor-only-germline-pon-fdr",
+    "tumor-only-whole-bgzf-resources",
+    "whole-original-mito"
+  ],
+  "valid_workflow_records": {
+    "whole-original-mito": {
+      "analysis": "build/tool-audit-935/packaged-qualification-5/whole-original-mito",
+      "capture_seal": {
+        "bytes": 6286,
+        "sha256": "197c555f6d0e9c89390d21a0d4389273b8f70defb1d73c88501f34b5c55917fe"
+      },
+      "producer": {
+        "bytes": 237562589,
+        "sha256": "54e8a361153c43b54720a1d1aeb0656952a1c2459bfdff87a47e3b9d1134ea3d"
+      },
+      "native_input_audit": {
+        "all_original_records_scanned": true,
+        "complete_original_bams": [
+          {
+            "all_original_records_scanned": true,
+            "mapped_index_population_verified": true,
+            "mapped_records": 14705,
+            "records": 14917,
+            "reference_contigs": 1,
+            "sample": "NA12878",
+            "unmapped_records": 212
+          }
+        ],
+        "complete_supplied_variant_resources": {},
+        "no_input_subset": true,
+        "reference_contigs": 1
+      },
+      "native_variant_audit": {
+        "alternateAlleles": 12,
+        "depthFractionDifferences": 12,
+        "filterCounts": {
+          "PASS": 4,
+          "base_qual": 2,
+          "strand_bias": 4,
+          "weak_evidence": 1
+        },
+        "filteredRecords": 4,
+        "finiteNumericValues": 72,
+        "genotypeAlleleFractions": 12,
+        "missingGenotypeAlleleFractions": 0,
+        "passedRecords": 4,
+        "records": 8,
+        "samples": [
+          "NA12878"
+        ]
+      }
+    },
+    "paired-two-tumor-libraries-default": {
+      "analysis": "build/tool-audit-935/authored-qualification-5/paired-two-tumor-libraries-default/analysis",
+      "capture_seal": {
+        "bytes": 6857,
+        "sha256": "81161eb06ee79165348033da7104273b5a69f0c3a4cc6f6890a31573fb168129"
+      },
+      "producer": {
+        "bytes": 237562589,
+        "sha256": "54e8a361153c43b54720a1d1aeb0656952a1c2459bfdff87a47e3b9d1134ea3d"
+      },
+      "native_input_audit": {
+        "all_original_records_scanned": true,
+        "complete_original_bams": [
+          {
+            "all_original_records_scanned": true,
+            "mapped_index_population_verified": true,
+            "mapped_records": 16800,
+            "records": 16800,
+            "reference_contigs": 1,
+            "sample": "TUMOR",
+            "unmapped_records": 0
+          },
+          {
+            "all_original_records_scanned": true,
+            "mapped_index_population_verified": true,
+            "mapped_records": 16800,
+            "records": 16800,
+            "reference_contigs": 1,
+            "sample": "TUMOR",
+            "unmapped_records": 0
+          },
+          {
+            "all_original_records_scanned": true,
+            "mapped_index_population_verified": true,
+            "mapped_records": 16800,
+            "records": 16800,
+            "reference_contigs": 1,
+            "sample": "NORMAL",
+            "unmapped_records": 0
+          }
+        ],
+        "complete_supplied_variant_resources": {},
+        "no_input_subset": true,
+        "reference_contigs": 1
+      },
+      "native_variant_audit": {
+        "alternateAlleles": 3,
+        "depthFractionDifferences": 6,
+        "filterCounts": {
+          "PASS": 3
+        },
+        "filteredRecords": 0,
+        "finiteNumericValues": 36,
+        "genotypeAlleleFractions": 6,
+        "missingGenotypeAlleleFractions": 0,
+        "passedRecords": 3,
+        "records": 3,
+        "samples": [
+          "NORMAL",
+          "TUMOR"
+        ]
+      }
+    },
+    "tumor-only-germline-pon-fdr": {
+      "analysis": "build/tool-audit-935/authored-qualification-5/tumor-only-germline-pon-fdr/analysis",
+      "capture_seal": {
+        "bytes": 7167,
+        "sha256": "d19af98de2e8897a9706cb653604016b0986f106d1676f69c26306f4bd3eca08"
+      },
+      "producer": {
+        "bytes": 237562589,
+        "sha256": "54e8a361153c43b54720a1d1aeb0656952a1c2459bfdff87a47e3b9d1134ea3d"
+      },
+      "native_input_audit": {
+        "all_original_records_scanned": true,
+        "complete_original_bams": [
+          {
+            "all_original_records_scanned": true,
+            "mapped_index_population_verified": true,
+            "mapped_records": 16800,
+            "records": 16800,
+            "reference_contigs": 1,
+            "sample": "TUMOR",
+            "unmapped_records": 0
+          },
+          {
+            "all_original_records_scanned": true,
+            "mapped_index_population_verified": true,
+            "mapped_records": 16800,
+            "records": 16800,
+            "reference_contigs": 1,
+            "sample": "TUMOR",
+            "unmapped_records": 0
+          }
+        ],
+        "complete_supplied_variant_resources": {
+          "germline_resource": {
+            "all_REF_alleles_match_literal_FASTA": true,
+            "alternate_alleles": 1,
+            "complete_per_contig_index_population_verified": true,
+            "every_possible_subinterval_index_proven": false,
+            "finite_germline_AF_values": 1,
+            "germline_AF_required": true,
+            "per_contig_records": {
+              "chrSynthetic": 1
+            },
+            "records": 1
+          },
+          "panel_of_normals": {
+            "all_REF_alleles_match_literal_FASTA": true,
+            "alternate_alleles": 1,
+            "complete_per_contig_index_population_verified": true,
+            "every_possible_subinterval_index_proven": false,
+            "finite_germline_AF_values": 0,
+            "germline_AF_required": false,
+            "per_contig_records": {
+              "chrSynthetic": 1
+            },
+            "records": 1
+          }
+        },
+        "no_input_subset": true,
+        "reference_contigs": 1
+      },
+      "native_variant_audit": {
+        "alternateAlleles": 3,
+        "depthFractionDifferences": 2,
+        "filterCounts": {
+          "PASS": 2,
+          "germline": 1
+        },
+        "filteredRecords": 1,
+        "finiteNumericValues": 18,
+        "genotypeAlleleFractions": 3,
+        "missingGenotypeAlleleFractions": 0,
+        "passedRecords": 2,
+        "records": 3,
+        "samples": [
+          "TUMOR"
+        ]
+      }
+    },
+    "paired-targeted-orientation-contamination": {
+      "analysis": "build/tool-audit-935/authored-qualification-5/paired-targeted-orientation-contamination/analysis",
+      "capture_seal": {
+        "bytes": 8399,
+        "sha256": "51c1521359981b7811bb0e2e09a455e77bae4f454d9ada32b96ffd73ef6e0e40"
+      },
+      "producer": {
+        "bytes": 237562589,
+        "sha256": "54e8a361153c43b54720a1d1aeb0656952a1c2459bfdff87a47e3b9d1134ea3d"
+      },
+      "native_input_audit": {
+        "all_original_records_scanned": true,
+        "complete_original_bams": [
+          {
+            "all_original_records_scanned": true,
+            "mapped_index_population_verified": true,
+            "mapped_records": 16800,
+            "records": 16800,
+            "reference_contigs": 1,
+            "sample": "TUMOR",
+            "unmapped_records": 0
+          },
+          {
+            "all_original_records_scanned": true,
+            "mapped_index_population_verified": true,
+            "mapped_records": 16800,
+            "records": 16800,
+            "reference_contigs": 1,
+            "sample": "TUMOR",
+            "unmapped_records": 0
+          },
+          {
+            "all_original_records_scanned": true,
+            "mapped_index_population_verified": true,
+            "mapped_records": 16800,
+            "records": 16800,
+            "reference_contigs": 1,
+            "sample": "NORMAL",
+            "unmapped_records": 0
+          }
+        ],
+        "complete_supplied_variant_resources": {},
+        "no_input_subset": true,
+        "reference_contigs": 1
+      },
+      "native_variant_audit": {
+        "alternateAlleles": 2,
+        "depthFractionDifferences": 4,
+        "filterCounts": {
+          "PASS": 1,
+          "orientation": 1
+        },
+        "filteredRecords": 1,
+        "finiteNumericValues": 26,
+        "genotypeAlleleFractions": 4,
+        "missingGenotypeAlleleFractions": 0,
+        "passedRecords": 1,
+        "records": 2,
+        "samples": [
+          "NORMAL",
+          "TUMOR"
+        ]
+      }
+    },
+    "tumor-only-explicit-fraction-filter": {
+      "analysis": "build/tool-audit-935/authored-qualification-5/tumor-only-explicit-fraction-filter/analysis",
+      "capture_seal": {
+        "bytes": 6568,
+        "sha256": "0962be0e013bfc974caef2e3ea81b2ea7a54a0d14c331847762cbb5eff3b8528"
+      },
+      "producer": {
+        "bytes": 237562589,
+        "sha256": "54e8a361153c43b54720a1d1aeb0656952a1c2459bfdff87a47e3b9d1134ea3d"
+      },
+      "native_input_audit": {
+        "all_original_records_scanned": true,
+        "complete_original_bams": [
+          {
+            "all_original_records_scanned": true,
+            "mapped_index_population_verified": true,
+            "mapped_records": 16800,
+            "records": 16800,
+            "reference_contigs": 1,
+            "sample": "TUMOR",
+            "unmapped_records": 0
+          },
+          {
+            "all_original_records_scanned": true,
+            "mapped_index_population_verified": true,
+            "mapped_records": 16800,
+            "records": 16800,
+            "reference_contigs": 1,
+            "sample": "TUMOR",
+            "unmapped_records": 0
+          }
+        ],
+        "complete_supplied_variant_resources": {},
+        "no_input_subset": true,
+        "reference_contigs": 1
+      },
+      "native_variant_audit": {
+        "alternateAlleles": 4,
+        "depthFractionDifferences": 3,
+        "filterCounts": {
+          "PASS": 3,
+          "low_allele_frac": 1
+        },
+        "filteredRecords": 1,
+        "finiteNumericValues": 24,
+        "genotypeAlleleFractions": 4,
+        "missingGenotypeAlleleFractions": 0,
+        "passedRecords": 3,
+        "records": 4,
+        "samples": [
+          "TUMOR"
+        ]
+      }
+    },
+    "tumor-only-whole-bgzf-resources": {
+      "analysis": "build/tool-audit-935/authored-qualification-5/tumor-only-whole-bgzf-resources/analysis",
+      "capture_seal": {
+        "bytes": 7179,
+        "sha256": "24f680a3761039b5eec50ade10b0a2a0ee812939bfdfaf16ad68587d3eb1f366"
+      },
+      "producer": {
+        "bytes": 237562589,
+        "sha256": "54e8a361153c43b54720a1d1aeb0656952a1c2459bfdff87a47e3b9d1134ea3d"
+      },
+      "native_input_audit": {
+        "all_original_records_scanned": true,
+        "complete_original_bams": [
+          {
+            "all_original_records_scanned": true,
+            "mapped_index_population_verified": true,
+            "mapped_records": 16800,
+            "records": 16800,
+            "reference_contigs": 1,
+            "sample": "TUMOR",
+            "unmapped_records": 0
+          },
+          {
+            "all_original_records_scanned": true,
+            "mapped_index_population_verified": true,
+            "mapped_records": 16800,
+            "records": 16800,
+            "reference_contigs": 1,
+            "sample": "TUMOR",
+            "unmapped_records": 0
+          }
+        ],
+        "complete_supplied_variant_resources": {
+          "germline_resource": {
+            "all_REF_alleles_match_literal_FASTA": true,
+            "alternate_alleles": 1,
+            "complete_per_contig_index_population_verified": true,
+            "every_possible_subinterval_index_proven": false,
+            "finite_germline_AF_values": 1,
+            "germline_AF_required": true,
+            "per_contig_records": {
+              "chrSynthetic": 1
+            },
+            "records": 1
+          },
+          "panel_of_normals": {
+            "all_REF_alleles_match_literal_FASTA": true,
+            "alternate_alleles": 1,
+            "complete_per_contig_index_population_verified": true,
+            "every_possible_subinterval_index_proven": false,
+            "finite_germline_AF_values": 0,
+            "germline_AF_required": false,
+            "per_contig_records": {
+              "chrSynthetic": 1
+            },
+            "records": 1
+          }
+        },
+        "no_input_subset": true,
+        "reference_contigs": 1
+      },
+      "native_variant_audit": {
+        "alternateAlleles": 3,
+        "depthFractionDifferences": 2,
+        "filterCounts": {
+          "PASS": 2,
+          "germline": 1
+        },
+        "filteredRecords": 1,
+        "finiteNumericValues": 18,
+        "genotypeAlleleFractions": 3,
+        "missingGenotypeAlleleFractions": 0,
+        "passedRecords": 2,
+        "records": 3,
+        "samples": [
+          "TUMOR"
+        ]
+      }
+    },
+    "paired-equivalent-interval-list": {
+      "analysis": "build/tool-audit-935/authored-qualification-5/paired-equivalent-interval-list/analysis",
+      "capture_seal": {
+        "bytes": 7005,
+        "sha256": "f6a4cc156d68fde54deb1989ef6ae262788b578483a45e7f1faf9dfa37c80e95"
+      },
+      "producer": {
+        "bytes": 237562589,
+        "sha256": "54e8a361153c43b54720a1d1aeb0656952a1c2459bfdff87a47e3b9d1134ea3d"
+      },
+      "native_input_audit": {
+        "all_original_records_scanned": true,
+        "complete_original_bams": [
+          {
+            "all_original_records_scanned": true,
+            "mapped_index_population_verified": true,
+            "mapped_records": 16800,
+            "records": 16800,
+            "reference_contigs": 1,
+            "sample": "TUMOR",
+            "unmapped_records": 0
+          },
+          {
+            "all_original_records_scanned": true,
+            "mapped_index_population_verified": true,
+            "mapped_records": 16800,
+            "records": 16800,
+            "reference_contigs": 1,
+            "sample": "TUMOR",
+            "unmapped_records": 0
+          },
+          {
+            "all_original_records_scanned": true,
+            "mapped_index_population_verified": true,
+            "mapped_records": 16800,
+            "records": 16800,
+            "reference_contigs": 1,
+            "sample": "NORMAL",
+            "unmapped_records": 0
+          }
+        ],
+        "complete_supplied_variant_resources": {},
+        "no_input_subset": true,
+        "reference_contigs": 1
+      },
+      "native_variant_audit": {
+        "alternateAlleles": 2,
+        "depthFractionDifferences": 4,
+        "filterCounts": {
+          "PASS": 2
+        },
+        "filteredRecords": 0,
+        "finiteNumericValues": 24,
+        "genotypeAlleleFractions": 4,
+        "missingGenotypeAlleleFractions": 0,
+        "passedRecords": 2,
+        "records": 2,
+        "samples": [
+          "NORMAL",
+          "TUMOR"
+        ]
+      }
+    },
+    "paired-explicit-no-call-boundary": {
+      "analysis": "build/tool-audit-935/authored-qualification-5/paired-explicit-no-call-boundary/analysis",
+      "capture_seal": {
+        "bytes": 6857,
+        "sha256": "6dc809734551d30b2d4501a5bd99b280c2cf0afe063a63537660a0607c14d7b7"
+      },
+      "producer": {
+        "bytes": 237562589,
+        "sha256": "54e8a361153c43b54720a1d1aeb0656952a1c2459bfdff87a47e3b9d1134ea3d"
+      },
+      "native_input_audit": {
+        "all_original_records_scanned": true,
+        "complete_original_bams": [
+          {
+            "all_original_records_scanned": true,
+            "mapped_index_population_verified": true,
+            "mapped_records": 16800,
+            "records": 16800,
+            "reference_contigs": 1,
+            "sample": "TUMOR",
+            "unmapped_records": 0
+          },
+          {
+            "all_original_records_scanned": true,
+            "mapped_index_population_verified": true,
+            "mapped_records": 16800,
+            "records": 16800,
+            "reference_contigs": 1,
+            "sample": "TUMOR",
+            "unmapped_records": 0
+          },
+          {
+            "all_original_records_scanned": true,
+            "mapped_index_population_verified": true,
+            "mapped_records": 16800,
+            "records": 16800,
+            "reference_contigs": 1,
+            "sample": "NORMAL",
+            "unmapped_records": 0
+          }
+        ],
+        "complete_supplied_variant_resources": {},
+        "no_input_subset": true,
+        "reference_contigs": 1
+      },
+      "native_variant_audit": {
+        "alternateAlleles": 0,
+        "depthFractionDifferences": 0,
+        "filterCounts": {},
+        "filteredRecords": 0,
+        "finiteNumericValues": 0,
+        "genotypeAlleleFractions": 0,
+        "missingGenotypeAlleleFractions": 0,
+        "passedRecords": 0,
+        "records": 0,
+        "samples": [
+          "NORMAL",
+          "TUMOR"
+        ]
+      }
+    },
+    "tumor-only-explicit-all-filtered": {
+      "analysis": "build/tool-audit-935/authored-qualification-5/tumor-only-explicit-all-filtered/analysis",
+      "capture_seal": {
+        "bytes": 6568,
+        "sha256": "81dc84982cf1582fc77c07c4e3ed9a8b6669ea90514b0cad027d60ace13e1ea0"
+      },
+      "producer": {
+        "bytes": 237562589,
+        "sha256": "54e8a361153c43b54720a1d1aeb0656952a1c2459bfdff87a47e3b9d1134ea3d"
+      },
+      "native_input_audit": {
+        "all_original_records_scanned": true,
+        "complete_original_bams": [
+          {
+            "all_original_records_scanned": true,
+            "mapped_index_population_verified": true,
+            "mapped_records": 16800,
+            "records": 16800,
+            "reference_contigs": 1,
+            "sample": "TUMOR",
+            "unmapped_records": 0
+          },
+          {
+            "all_original_records_scanned": true,
+            "mapped_index_population_verified": true,
+            "mapped_records": 16800,
+            "records": 16800,
+            "reference_contigs": 1,
+            "sample": "TUMOR",
+            "unmapped_records": 0
+          }
+        ],
+        "complete_supplied_variant_resources": {},
+        "no_input_subset": true,
+        "reference_contigs": 1
+      },
+      "native_variant_audit": {
+        "alternateAlleles": 4,
+        "depthFractionDifferences": 3,
+        "filterCounts": {
+          "low_allele_frac": 4
+        },
+        "filteredRecords": 4,
+        "finiteNumericValues": 24,
+        "genotypeAlleleFractions": 4,
+        "missingGenotypeAlleleFractions": 0,
+        "passedRecords": 0,
+        "records": 4,
+        "samples": [
+          "TUMOR"
+        ]
+      }
+    }
+  },
+  "expected_refusal_controls": [
+    "bad-reference-index",
+    "bam-record-capacity",
+    "corrupt-bam",
+    "invalid-resource-af",
+    "missing-input",
+    "missing-runtime",
+    "unknown-edition",
+    "unqualified-cram",
+    "unqualified-sam",
+    "unsupported-sample-encoding",
+    "variant-record-capacity",
+    "wrong-sample"
+  ],
+  "expected_refusal_records": {
+    "status": "PASS_ALL_TWELVE_PACKAGED_SOURCE_REFUSALS",
+    "cases": [
+      {
+        "case": "missing-runtime",
+        "exit_code": 3,
+        "status": "SKIP3",
+        "original_scientific_processes": 0,
+        "no_complete_result": true,
+        "warning_retained": true
+      },
+      {
+        "case": "unknown-edition",
+        "exit_code": 3,
+        "status": "SKIP3",
+        "original_scientific_processes": 0,
+        "no_complete_result": true,
+        "warning_retained": true
+      },
+      {
+        "case": "missing-input",
+        "exit_code": 3,
+        "status": "SKIP3",
+        "original_scientific_processes": 0,
+        "no_complete_result": true,
+        "warning_retained": true
+      },
+      {
+        "case": "unqualified-cram",
+        "exit_code": 3,
+        "status": "SKIP3",
+        "original_scientific_processes": 0,
+        "no_complete_result": true,
+        "warning_retained": true
+      },
+      {
+        "case": "unqualified-sam",
+        "exit_code": 3,
+        "status": "SKIP3",
+        "original_scientific_processes": 0,
+        "no_complete_result": true,
+        "warning_retained": true
+      },
+      {
+        "case": "unsupported-sample-encoding",
+        "exit_code": 3,
+        "status": "SKIP3",
+        "original_scientific_processes": 0,
+        "no_complete_result": true,
+        "warning_retained": true
+      },
+      {
+        "case": "wrong-sample",
+        "exit_code": 2,
+        "status": "FAIL2",
+        "original_scientific_processes": 0,
+        "no_complete_result": true,
+        "warning_retained": true
+      },
+      {
+        "case": "bam-record-capacity",
+        "exit_code": 2,
+        "status": "FAIL2",
+        "original_scientific_processes": 0,
+        "no_complete_result": true,
+        "warning_retained": true
+      },
+      {
+        "case": "variant-record-capacity",
+        "exit_code": 2,
+        "status": "FAIL2",
+        "original_scientific_processes": 2,
+        "no_complete_result": true,
+        "warning_retained": true
+      },
+      {
+        "case": "corrupt-bam",
+        "exit_code": 2,
+        "status": "FAIL2",
+        "original_scientific_processes": 0,
+        "no_complete_result": true,
+        "warning_retained": true
+      },
+      {
+        "case": "bad-reference-index",
+        "exit_code": 2,
+        "status": "FAIL2",
+        "original_scientific_processes": 0,
+        "no_complete_result": true,
+        "warning_retained": true
+      },
+      {
+        "case": "invalid-resource-af",
+        "exit_code": 2,
+        "status": "FAIL2",
+        "original_scientific_processes": 0,
+        "no_complete_result": true,
+        "warning_retained": true
+      }
+    ],
+    "all_whole_original_inputs_and_producer_unchanged": true,
+    "all_requested_analyses_SKIPPED3_or_refused_FAIL2": true,
+    "all_raw_partial_failed_outputs_retained": true,
+    "new_family_credit": 0,
+    "whole_goal_complete": false
+  },
+  "portable_verification": {
+    "Windows": {
+      "status": "PASS_ALL_FOURTEEN_ACTUAL_PRODUCER_CAPTURES_AND_FIVE_NATIVE_REFUSALS",
+      "host": "Windows",
+      "positive": 14,
+      "negative": 5,
+      "cases": [
+        {
+          "case": "producer-2-whole-original-mito",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 2.4060000000172295,
+          "producer": {
+            "bytes": 237556074,
+            "sha256": "53cf753b9349d17050ec06c8bb42846a96431f104121c44b0675c1d40a11e6e9"
+          }
+        },
+        {
+          "case": "producer-2-paired-two-tumor-libraries-default",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 2.7189999999827705,
+          "producer": {
+            "bytes": 237556074,
+            "sha256": "53cf753b9349d17050ec06c8bb42846a96431f104121c44b0675c1d40a11e6e9"
+          }
+        },
+        {
+          "case": "producer-2-tumor-only-germline-pon-fdr",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 2.75,
+          "producer": {
+            "bytes": 237556074,
+            "sha256": "53cf753b9349d17050ec06c8bb42846a96431f104121c44b0675c1d40a11e6e9"
+          }
+        },
+        {
+          "case": "producer-2-paired-targeted-orientation-contamination",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 3.14000000001397,
+          "producer": {
+            "bytes": 237556074,
+            "sha256": "53cf753b9349d17050ec06c8bb42846a96431f104121c44b0675c1d40a11e6e9"
+          }
+        },
+        {
+          "case": "producer-2-tumor-only-explicit-fraction-filter",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 2.797000000020489,
+          "producer": {
+            "bytes": 237556074,
+            "sha256": "53cf753b9349d17050ec06c8bb42846a96431f104121c44b0675c1d40a11e6e9"
+          }
+        },
+        {
+          "case": "producer-5-whole-original-mito",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 2.655999999959022,
+          "producer": {
+            "bytes": 237562589,
+            "sha256": "54e8a361153c43b54720a1d1aeb0656952a1c2459bfdff87a47e3b9d1134ea3d"
+          }
+        },
+        {
+          "case": "producer-5-paired-two-tumor-libraries-default",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 3.0160000000032596,
+          "producer": {
+            "bytes": 237562589,
+            "sha256": "54e8a361153c43b54720a1d1aeb0656952a1c2459bfdff87a47e3b9d1134ea3d"
+          }
+        },
+        {
+          "case": "producer-5-tumor-only-germline-pon-fdr",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 3.1410000000032596,
+          "producer": {
+            "bytes": 237562589,
+            "sha256": "54e8a361153c43b54720a1d1aeb0656952a1c2459bfdff87a47e3b9d1134ea3d"
+          }
+        },
+        {
+          "case": "producer-5-paired-targeted-orientation-contamination",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 3.1560000000172295,
+          "producer": {
+            "bytes": 237562589,
+            "sha256": "54e8a361153c43b54720a1d1aeb0656952a1c2459bfdff87a47e3b9d1134ea3d"
+          }
+        },
+        {
+          "case": "producer-5-tumor-only-explicit-fraction-filter",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 2.922000000020489,
+          "producer": {
+            "bytes": 237562589,
+            "sha256": "54e8a361153c43b54720a1d1aeb0656952a1c2459bfdff87a47e3b9d1134ea3d"
+          }
+        },
+        {
+          "case": "producer-5-tumor-only-whole-bgzf-resources",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 3.125,
+          "producer": {
+            "bytes": 237562589,
+            "sha256": "54e8a361153c43b54720a1d1aeb0656952a1c2459bfdff87a47e3b9d1134ea3d"
+          }
+        },
+        {
+          "case": "producer-5-paired-equivalent-interval-list",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 3.155999999959022,
+          "producer": {
+            "bytes": 237562589,
+            "sha256": "54e8a361153c43b54720a1d1aeb0656952a1c2459bfdff87a47e3b9d1134ea3d"
+          }
+        },
+        {
+          "case": "producer-5-paired-explicit-no-call-boundary",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 3.094000000040978,
+          "producer": {
+            "bytes": 237562589,
+            "sha256": "54e8a361153c43b54720a1d1aeb0656952a1c2459bfdff87a47e3b9d1134ea3d"
+          }
+        },
+        {
+          "case": "producer-5-tumor-only-explicit-all-filtered",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 3.0619999999762513,
+          "producer": {
+            "bytes": 237562589,
+            "sha256": "54e8a361153c43b54720a1d1aeb0656952a1c2459bfdff87a47e3b9d1134ea3d"
+          }
+        },
+        {
+          "case": "intentional-finite-AF-tamper",
+          "expected_exit": 2,
+          "exit_code": 2,
+          "elapsed_seconds": 2.327999999979511,
+          "producer": {
+            "bytes": 237562589,
+            "sha256": "54e8a361153c43b54720a1d1aeb0656952a1c2459bfdff87a47e3b9d1134ea3d"
+          }
+        },
+        {
+          "case": "intentional-missing-raw-stats",
+          "expected_exit": 2,
+          "exit_code": 2,
+          "elapsed_seconds": 1.375,
+          "producer": {
+            "bytes": 237562589,
+            "sha256": "54e8a361153c43b54720a1d1aeb0656952a1c2459bfdff87a47e3b9d1134ea3d"
+          }
+        },
+        {
+          "case": "intentional-omitted-input-identity",
+          "expected_exit": 2,
+          "exit_code": 2,
+          "elapsed_seconds": 1.2350000000442378,
+          "producer": {
+            "bytes": 237562589,
+            "sha256": "54e8a361153c43b54720a1d1aeb0656952a1c2459bfdff87a47e3b9d1134ea3d"
+          }
+        },
+        {
+          "case": "intentional-corrupt-output-index",
+          "expected_exit": 2,
+          "exit_code": 2,
+          "elapsed_seconds": 2.389999999955762,
+          "producer": {
+            "bytes": 237562589,
+            "sha256": "54e8a361153c43b54720a1d1aeb0656952a1c2459bfdff87a47e3b9d1134ea3d"
+          }
+        },
+        {
+          "case": "identity-only-wrong-producer",
+          "expected_exit": 2,
+          "exit_code": 2,
+          "elapsed_seconds": 1.047000000020489,
+          "producer": {
+            "bytes": 237562850,
+            "sha256": "170f43275ba77a116f713b91fa399901cb5ba189cc3cae70bf27d3d51b74a329"
+          }
+        }
+      ],
+      "all_capture_bytes_and_seals_unchanged": true,
+      "all_actual_producing_JARs_unchanged": true,
+      "original_fits_rerun": false,
+      "whole_goal_complete": false
+    },
+    "Linux": {
+      "status": "PASS_ALL_FOURTEEN_ACTUAL_PRODUCER_CAPTURES_AND_FIVE_NATIVE_REFUSALS",
+      "host": "Linux",
+      "positive": 14,
+      "negative": 5,
+      "cases": [
+        {
+          "case": "producer-2-whole-original-mito",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 6.098307835,
+          "producer": {
+            "bytes": 237556074,
+            "sha256": "53cf753b9349d17050ec06c8bb42846a96431f104121c44b0675c1d40a11e6e9"
+          }
+        },
+        {
+          "case": "producer-2-paired-two-tumor-libraries-default",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 5.9901360409999995,
+          "producer": {
+            "bytes": 237556074,
+            "sha256": "53cf753b9349d17050ec06c8bb42846a96431f104121c44b0675c1d40a11e6e9"
+          }
+        },
+        {
+          "case": "producer-2-tumor-only-germline-pon-fdr",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 6.134066533000009,
+          "producer": {
+            "bytes": 237556074,
+            "sha256": "53cf753b9349d17050ec06c8bb42846a96431f104121c44b0675c1d40a11e6e9"
+          }
+        },
+        {
+          "case": "producer-2-paired-targeted-orientation-contamination",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 6.536400040000018,
+          "producer": {
+            "bytes": 237556074,
+            "sha256": "53cf753b9349d17050ec06c8bb42846a96431f104121c44b0675c1d40a11e6e9"
+          }
+        },
+        {
+          "case": "producer-2-tumor-only-explicit-fraction-filter",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 6.9866226579999875,
+          "producer": {
+            "bytes": 237556074,
+            "sha256": "53cf753b9349d17050ec06c8bb42846a96431f104121c44b0675c1d40a11e6e9"
+          }
+        },
+        {
+          "case": "producer-5-whole-original-mito",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 5.533389473,
+          "producer": {
+            "bytes": 237562589,
+            "sha256": "54e8a361153c43b54720a1d1aeb0656952a1c2459bfdff87a47e3b9d1134ea3d"
+          }
+        },
+        {
+          "case": "producer-5-paired-two-tumor-libraries-default",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 6.082324656999987,
+          "producer": {
+            "bytes": 237562589,
+            "sha256": "54e8a361153c43b54720a1d1aeb0656952a1c2459bfdff87a47e3b9d1134ea3d"
+          }
+        },
+        {
+          "case": "producer-5-tumor-only-germline-pon-fdr",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 5.781040990999998,
+          "producer": {
+            "bytes": 237562589,
+            "sha256": "54e8a361153c43b54720a1d1aeb0656952a1c2459bfdff87a47e3b9d1134ea3d"
+          }
+        },
+        {
+          "case": "producer-5-paired-targeted-orientation-contamination",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 6.486034531999991,
+          "producer": {
+            "bytes": 237562589,
+            "sha256": "54e8a361153c43b54720a1d1aeb0656952a1c2459bfdff87a47e3b9d1134ea3d"
+          }
+        },
+        {
+          "case": "producer-5-tumor-only-explicit-fraction-filter",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 5.735930840999998,
+          "producer": {
+            "bytes": 237562589,
+            "sha256": "54e8a361153c43b54720a1d1aeb0656952a1c2459bfdff87a47e3b9d1134ea3d"
+          }
+        },
+        {
+          "case": "producer-5-tumor-only-whole-bgzf-resources",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 6.486887889000002,
+          "producer": {
+            "bytes": 237562589,
+            "sha256": "54e8a361153c43b54720a1d1aeb0656952a1c2459bfdff87a47e3b9d1134ea3d"
+          }
+        },
+        {
+          "case": "producer-5-paired-equivalent-interval-list",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 6.184670866000005,
+          "producer": {
+            "bytes": 237562589,
+            "sha256": "54e8a361153c43b54720a1d1aeb0656952a1c2459bfdff87a47e3b9d1134ea3d"
+          }
+        },
+        {
+          "case": "producer-5-paired-explicit-no-call-boundary",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 5.933027030000005,
+          "producer": {
+            "bytes": 237562589,
+            "sha256": "54e8a361153c43b54720a1d1aeb0656952a1c2459bfdff87a47e3b9d1134ea3d"
+          }
+        },
+        {
+          "case": "producer-5-tumor-only-explicit-all-filtered",
+          "expected_exit": 0,
+          "exit_code": 0,
+          "elapsed_seconds": 5.783279356000008,
+          "producer": {
+            "bytes": 237562589,
+            "sha256": "54e8a361153c43b54720a1d1aeb0656952a1c2459bfdff87a47e3b9d1134ea3d"
+          }
+        },
+        {
+          "case": "intentional-finite-AF-tamper",
+          "expected_exit": 2,
+          "exit_code": 2,
+          "elapsed_seconds": 5.687432658999995,
+          "producer": {
+            "bytes": 237562589,
+            "sha256": "54e8a361153c43b54720a1d1aeb0656952a1c2459bfdff87a47e3b9d1134ea3d"
+          }
+        },
+        {
+          "case": "intentional-missing-raw-stats",
+          "expected_exit": 2,
+          "exit_code": 2,
+          "elapsed_seconds": 3.8805044899999928,
+          "producer": {
+            "bytes": 237562589,
+            "sha256": "54e8a361153c43b54720a1d1aeb0656952a1c2459bfdff87a47e3b9d1134ea3d"
+          }
+        },
+        {
+          "case": "intentional-omitted-input-identity",
+          "expected_exit": 2,
+          "exit_code": 2,
+          "elapsed_seconds": 3.528781517999988,
+          "producer": {
+            "bytes": 237562589,
+            "sha256": "54e8a361153c43b54720a1d1aeb0656952a1c2459bfdff87a47e3b9d1134ea3d"
+          }
+        },
+        {
+          "case": "intentional-corrupt-output-index",
+          "expected_exit": 2,
+          "exit_code": 2,
+          "elapsed_seconds": 5.484756918000016,
+          "producer": {
+            "bytes": 237562589,
+            "sha256": "54e8a361153c43b54720a1d1aeb0656952a1c2459bfdff87a47e3b9d1134ea3d"
+          }
+        },
+        {
+          "case": "identity-only-wrong-producer",
+          "expected_exit": 2,
+          "exit_code": 2,
+          "elapsed_seconds": 2.6258587659999932,
+          "producer": {
+            "bytes": 237562850,
+            "sha256": "170f43275ba77a116f713b91fa399901cb5ba189cc3cae70bf27d3d51b74a329"
+          }
+        }
+      ],
+      "all_capture_bytes_and_seals_unchanged": true,
+      "all_actual_producing_JARs_unchanged": true,
+      "original_fits_rerun": false,
+      "whole_goal_complete": false
+    }
+  },
+  "all_retained_successful_captures_per_host": 14,
+  "expected_saved_refusals_per_host": 5,
+  "unqualified_platform_refusal": {
+    "status": "PASS_UNQUALIFIED_WINDOWS_SOURCE_SKIP3_BEFORE_LINUX_PATH_PARSE",
+    "exit_code": 3,
+    "original_source_process_started": false,
+    "analysis_output_created": false,
+    "whole_goal_complete": false
+  },
+  "current_actual_producing_jar": "build/tool-audit-935/project-build-Windows-5/project-build/cli/omicsmatic-0.4.1.jar",
+  "current_producer": {
+    "bytes": 237562589,
+    "sha256": "54e8a361153c43b54720a1d1aeb0656952a1c2459bfdff87a47e3b9d1134ea3d"
+  },
+  "runtime_binding": {
+    "status": "BOUND_ORIGINAL4700_JAR_FULL_JDK_AND_LINKED_HOST_FILES_NO_ANALYSIS",
+    "binding": {
+      "bytes": 78979,
+      "sha256": "7b71d137a5ab2fc740a1bf2ec77f789aa8cee3909acf92008d6590b9901b3457"
+    },
+    "JDK_members": 390,
+    "external_JDK_roots": 27,
+    "host_files": 10,
+    "scientific_analysis_performed": false,
+    "installation_performed": false,
+    "whole_goal_complete": false
+  },
+  "JDK_version": "21.0.13.1+2-1-24.04.1-Ubuntu",
+  "binding_inventories": {
+    "JDK_members": 390,
+    "external_JDK_roots": 27,
+    "linked_host_files": 10
+  },
+  "protected_producers": {
+    "master": "build/tool-audit-935/protected-producers-1/PROTECTED-PRODUCERS.json",
+    "identity": {
+      "bytes": 45677,
+      "sha256": "f65d7c3558f9dc6987a4599b9a21ed9ab7d3fba43d96c1f068d30fa831dfe049"
+    },
+    "actual_JARs": 129,
+    "external_scientific_driver_classes": 82,
+    "total": 211
+  },
+  "source_review": "docs/literature/mutect2-source-audit/SOURCE-REVIEW.json",
+  "prior_JAR_compatibility": {
+    "status": "PASS_ALL_PREEXISTING_JAR_ENTRIES_EXCEPT_LITERAL_DISPATCH_IDENTICAL",
+    "previous_producer": {
+      "bytes": 237490331,
+      "sha256": "27373373836f696a83d892517e6570a7c963eacd5ee68b1c8613f1b326f172e3"
+    },
+    "current_producer": {
+      "bytes": 237562589,
+      "sha256": "54e8a361153c43b54720a1d1aeb0656952a1c2459bfdff87a47e3b9d1134ea3d"
+    },
+    "changed_preexisting_entries": [
+      "org/jlinalg/cli/JLinAlgCli.class"
+    ],
+    "new_entries": [
+      "org/jlinalg/cli/Mutect2Inputs.class",
+      "org/jlinalg/cli/Mutect2Request.class",
+      "org/jlinalg/cli/Mutect2Runtime$Bound.class",
+      "org/jlinalg/cli/Mutect2Runtime.class",
+      "org/jlinalg/cli/Mutect2ToolsCli$Captured.class",
+      "org/jlinalg/cli/Mutect2ToolsCli$Step.class",
+      "org/jlinalg/cli/Mutect2ToolsCli.class",
+      "org/jlinalg/omics/mutect2/",
+      "org/jlinalg/omics/mutect2/LICENSE-APACHE-2.0.txt",
+      "org/jlinalg/omics/mutect2/PROFILE.json",
+      "org/jlinalg/omics/mutect2/bind_runtime.py",
+      "org/jlinalg/omics/mutect2/request-example.json",
+      "org/jlinalg/sequence/IndexedVariantPopulation.class",
+      "org/jlinalg/sequence/Mutect2Variants$Limits.class",
+      "org/jlinalg/sequence/Mutect2Variants$Summary.class",
+      "org/jlinalg/sequence/Mutect2Variants.class",
+      "org/jlinalg/sequence/SomaticPaperCriteria$Assessment.class",
+      "org/jlinalg/sequence/SomaticPaperCriteria$Decision.class",
+      "org/jlinalg/sequence/SomaticPaperCriteria.class"
+    ],
+    "all_prior_scientific_classes_and_resources_identical": true,
+    "whole_goal_complete": false
+  },
+  "live_site_before_publication": {
+    "https://robbyjo.github.io/OmicsMatic/": 200,
+    "https://robbyjo.github.io/OmicsMatic/literature-review.html": 404,
+    "https://robbyjo.github.io/OmicsMatic/literature-warnings.html": 404
+  },
+  "limits": [
+    "GATK4.7.0.0 only; no historical4.0/4.1.4.1 edition parity",
+    "Single individual tumor/normal technical BAM libraries or single-sample mitochondrial mode",
+    "Complete per-contig indexed-population equality does not prove every subinterval/index algorithm",
+    "Native checks do not independently refit calling, contamination, orientation EM or filtering",
+    "P042 literal tumor VAF<=5% preserved; MQ/population AF require separately supplied explicit metrics",
+    "P144 requires separately supplied in-house intersection and one-based mitochondrial nucleotide-site convention",
+    "The original orientation model filtered an authored somatic control; no biological accuracy claim",
+    "Original missing-context skips, backend warnings and AF/AD differences retained",
+    "Four deliberate negative-copy test inventories never replace positive source evidence"
+  ],
+  "required_action": "Read docs/mutect2-tools.md, exported SETUP.txt, root/bundle WARNINGS.md, FAILURE.json, failure.stacktrace, source-findings.json and every original process stdout/stderr/ledger. Reuse the pinned official GATK4.7 JAR and permitted working Java17+; where needed install separately only where allowed, otherwise ask the administrator for the exact offline prerequisite and skip analysis. Bind the complete existing runtime in a NEW report; analysis never installs software. Preserve every whole input, raw/partial/failed output, required runtime and actual producing JAR/driver class. Diagnose before NEW output; never patch upstream, subset external inputs to pass, rename IDs, repair nonfinite values, silently change science/capacity or refresh old identities. Inspect coverage/reference/targets/thresholds for zero calls and original evidence for missing AF. Cell Ranger remains excluded; MaxQuant remains skipped/pending.",
+  "current_packaged_build_passed": true,
+  "all_48_contract_tests_passed": true,
+  "all_whole_original_mito_records_equal_direct_upstream": true,
+  "all_authored_workflows_equal_separate_direct_original_records": true,
+  "all_BAM_libraries_and_original_records_retained": true,
+  "native_complete_BAM_reference_and_per_contig_index_checks_passed": true,
+  "native_complete_VCF_reference_AF_and_per_contig_index_checks_passed": true,
+  "whole_BGZF_resources_and_equivalent_interval_list_passed": true,
+  "original_orientation_model_and_contamination_inputs_passed": true,
+  "zero_call_and_all_filtered_findings_actionable": true,
+  "all_successful_saved_captures_verified_on_Windows_and_Linux": true,
+  "tampered_output_missing_raw_wrong_producer_and_input_identity_refused": true,
+  "unqualified_Windows_source_execution_SKIPPED3": true,
+  "unqualified_SAM_CRAM_skipped_before_reference_decoding": true,
+  "missing_unqualified_prerequisites_SKIPPED3": true,
+  "invalid_nonfinite_and_complete_capacity_FAIL2": true,
+  "all_actual_producing_JARs_and_driver_classes_retained": true,
+  "all_original_runtime_and_input_bytes_unchanged": true,
+  "previous_failed_attempts_retained": true,
+  "no_upstream_patches": true,
+  "no_external_input_subsets": true,
+  "no_silent_parameter_changes": true,
+  "no_identifier_or_nonfinite_repairs": true,
+  "no_old_identity_refresh": true,
+  "all_preceding2063_reviews_unchanged": true,
+  "development_literature_pages_not_published": true,
+  "independent_caller_or_filter_model_refit": false,
+  "every_possible_subinterval_index_proven": false,
+  "historical_author_editions_qualified": false,
+  "whole_paper_reproduced": false,
+  "whole_goal_complete": false
+}
