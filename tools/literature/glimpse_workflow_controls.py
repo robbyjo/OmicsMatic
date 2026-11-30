@@ -73,7 +73,7 @@ def main(args):
     runtime = Path(binding['root'])
     profile = read(runtime / 'PROFILES.json')['profiles'][args.edition]
 
-    def run(label, argv, stdout=None, timeout=3600):
+    def run(label, argv, stdout=None, timeout=3600, expected_exit=0):
         remaining = min(timeout, 10000 - (time.monotonic() - started))
         assert remaining > 0, 'Complete original/native control wall capacity exceeded'
         out = stdout if stdout is not None else commands / f'{len(history):04d}-{label}.stdout'
@@ -110,9 +110,9 @@ def main(args):
         history.append(record)
         write(commands / f'{len(history)-1:04d}-{label}.json', record)
         print(json.dumps(dict(event='END', label=label, exit_code=code, seconds=record['seconds'])), flush=True)
-        if code == 3:
+        if code == 3 and expected_exit != 3:
             raise Unavailable(label + ': ' + err.read_text(errors='replace')[-5000:])
-        assert code == 0, (label, code, err.read_text(errors='replace')[-5000:])
+        assert code == expected_exit, (label, code, err.read_text(errors='replace')[-5000:])
         return out
 
     def java(driver, label, *arguments):
@@ -204,6 +204,61 @@ def main(args):
         original_inputs.update({str(p): pin(p) for p in [likelihoods, Path(str(likelihoods)+'.csi')]})
     request_file = root/'whole-cohort-request.json'
     write(request_file, request)
+    if args.mode == 'negative-only':
+        cases = []
+
+        def refusal(name, edited, code, before_analysis=True):
+            path, output = root/(name+'-request.json'), root/name
+            write(path, edited)
+            run(name, [args.java, '-Xmx3g', '-cp', args.jar, 'org.jlinalg.cli.GlimpseToolsCli',
+                       '--request', path, '--out', output], expected_exit=code, timeout=2400)
+            assert not (output/'COMPLETED.json').exists(), 'A refused cohort admitted a completed prefix'
+            failure = read(output/'FAILURE.json')
+            assert failure['status'] == ('SKIP3' if code == 3 else 'FAIL2') and not failure['complete_cohort']
+            processes = list(output.glob('workspace/task-*/processes/*/process.json'))
+            if before_analysis:
+                assert not processes and not list(output.glob('workspace/task-*/chunks.txt')), 'Source analysis started before whole cohort preflight passed'
+            else:
+                assert len(processes) == 1
+                process = read(processes[0])
+                assert process['owned_live_after_cleanup'] == [] and process['status'] == 'FAIL2-retained-no-result'
+            cases.append(dict(case=name, exit_code=code, failure=failure, original_processes=len(processes)))
+            return output, failure
+
+        def clone():
+            return json.loads(json.dumps(request))
+
+        changed = clone()
+        changed['runtime_binding'] = str(root/'missing-permitted-runtime-binding.json')
+        refusal('negative-missing-runtime', changed, 3)
+        changed = clone()
+        changed['limits']['variants'] = 1
+        _, failure = refusal('negative-whole-record-capacity', changed, 2)
+        assert 'capacity' in str(failure).lower()
+        changed = clone()
+        late = json.loads(json.dumps(changed['tasks'][0]))
+        late['id'] = 'late independently corrupted reference index'
+        corrupt = assets/'independently-corrupted-reference.csi'
+        corrupt.write_bytes(b'not-an-original-index\n')
+        late['reference']['index'] = str(corrupt)
+        changed['tasks'].append(late)
+        output, failure = refusal('negative-late-task-index', changed, 2)
+        assert (output/'workspace/task-000001/expected-markers.bin').is_file(), 'First complete task preflight was not reached'
+        assert (output/'inputs/task-000002/reference.bcf.csi').read_bytes() == corrupt.read_bytes()
+        assert any(term in str(failure).lower() for term in ['index', 'csi'])
+        changed = clone()
+        changed['limits']['process']['wall_ms'] = 1
+        _, failure = refusal('negative-owned-process-wall', changed, 2, before_analysis=False)
+        assert 'wall' in str(failure).lower()
+        assert pin(args.jar) == producing_jar and all(pin(Path(path)) == expected for path, expected in original_inputs.items())
+        report = dict(status='PASS_COMPLETE_COHORT_REFUSAL_CONTROLS', edition=args.edition, producing_jar=producing_jar,
+                      original_inputs=original_inputs, cases=cases, commands=history, original_reference_samples=len(names),
+                      original_reference_variants=count, extra_input_subsets=False, whole_goal_complete=False,
+                      automatic_catalog_credit=0, author_recipe_reproduced=False, biological_accuracy_proven=False)
+        (root/'WARNINGS.md').write_text('PASS: COMPLETE COHORT REFUSAL CONTROLS ONLY\n\n'+ACTION+'\n', encoding='utf8')
+        write(root/'COMPLETED.json', report)
+        print(json.dumps(dict(status=report['status'], edition=args.edition, cases=len(cases))), flush=True)
+        return
     run('complete-native-cohort-workflow', [args.java, '-Xmx3g', '-cp', args.jar, 'org.jlinalg.cli.GlimpseToolsCli',
                                           '--request', request_file, '--out', root/'native-cohort'], timeout=8000)
     complete = read(root/'native-cohort/COMPLETED.json')
@@ -288,6 +343,7 @@ if __name__ == '__main__':
     for option in ['binding', 'out', 'jar', 'java', 'probe-classes', 'template']:
         parser.add_argument('--'+option, type=Path, required=True)
     parser.add_argument('--edition', choices=['1.1.1', '2.0.1'], required=True)
+    parser.add_argument('--mode', choices=['whole', 'negative-only'], default='whole')
     arguments = parser.parse_args()
     arguments.created_output = False
     try:

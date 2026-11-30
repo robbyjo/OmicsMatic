@@ -1,6 +1,13 @@
 name: Validate complete GLIMPSE workflows against fresh original tools
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: Full original comparison or separate full-input refusal controls
+        required: true
+        default: whole
+        type: choice
+        options: [whole, negative-only]
 permissions:
   contents: read
 jobs:
@@ -92,6 +99,7 @@ jobs:
         run: >-
           python -B tools/literature/glimpse_workflow_controls.py
           --edition '${{ matrix.edition }}'
+          --mode '${{ inputs.mode }}'
           --binding '${{ runner.temp }}/glimpse-runtime/runtime-binding.json'
           --jar '${{ runner.temp }}/native-jar/omicsmatic-0.4.1.jar'
           --java "$JAVA_HOME/bin/java"
@@ -122,3 +130,6 @@ jobs:
             ${{ runner.temp }}/workflow-controls/native-cohort/workspace/task-*/original-solved.bcf*
             ${{ runner.temp }}/workflow-controls/native-cohort/workspace/task-*/phased-genotypes-with-original-GP.bcf*
             ${{ runner.temp }}/workflow-controls/native-cohort/workspace/task-*/processes/**
+            ${{ runner.temp }}/workflow-controls/negative-*/*.json
+            ${{ runner.temp }}/workflow-controls/negative-*/WARNINGS.md
+            ${{ runner.temp }}/workflow-controls/negative-*/workspace/task-*/processes/**
