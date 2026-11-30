@@ -1,0 +1,78 @@
+name: Validate whole original GLIMPSE imputation baselines
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  original-imputation:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: ['1.1.1', '2.0.1']
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/main/resources/org/jlinalg/omics/glimpse/
+            /tools/literature/glimpse_original_imputation.py
+            /tools/literature/glimpse/GlimpseRuntimeProbe.java
+            /tools/literature/glimpse/GlimpseBcfProbe.java
+            /docs/literature/glimpse-runtime-validation/QUALIFICATION.json
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11.11'
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimpse-native-jar-46492560224
+          run-id: 46492560224
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/native-jar
+      - name: Install public tutorial preprocessing prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y bcftools tabix
+      - name: Compile whole-data diagnostic drivers
+        run: >-
+          javac --release 17 -encoding UTF-8 -Xlint:all -Werror
+          -cp '${{ runner.temp }}/native-jar/omicsmatic-0.4.1.jar'
+          -d '${{ runner.temp }}/probe-classes'
+          tools/literature/glimpse/GlimpseRuntimeProbe.java
+          tools/literature/glimpse/GlimpseBcfProbe.java
+      - name: Separate permitted exact original runtime setup
+        run: >-
+          python -B src/main/resources/org/jlinalg/omics/glimpse/prepare_runtime.py
+          --edition '${{ matrix.edition }}'
+          --out '${{ runner.temp }}/glimpse-runtime' --allow-download
+      - name: Whole original source tutorial and complete output reads
+        run: >-
+          python -B tools/literature/glimpse_original_imputation.py
+          --edition '${{ matrix.edition }}'
+          --binding '${{ runner.temp }}/glimpse-runtime/runtime-binding.json'
+          --jar '${{ runner.temp }}/native-jar/omicsmatic-0.4.1.jar'
+          --java "$JAVA_HOME/bin/java"
+          --probe-classes '${{ runner.temp }}/probe-classes'
+          --qualification docs/literature/glimpse-runtime-validation/QUALIFICATION.json
+          --out '${{ runner.temp }}/glimpse-original-baseline'
+      - name: Temporary original outputs and diagnostics only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: glimpse-imputation-${{ matrix.edition }}-${{ github.run_id }}
+          retention-days: 1
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/glimpse-original-baseline/*.json
+            ${{ runner.temp }}/glimpse-original-baseline/WARNINGS.md
+            ${{ runner.temp }}/glimpse-original-baseline/commands/**
+            ${{ runner.temp }}/glimpse-original-baseline/original-results/**
+            ${{ runner.temp }}/glimpse-original-baseline/runtime-before/*.json
+            ${{ runner.temp }}/glimpse-original-baseline/runtime-after/*.json
