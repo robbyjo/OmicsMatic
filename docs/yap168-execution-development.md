@@ -1,8 +1,54 @@
 # YAP1.6.8 execution development
 
-The native read splitter is qualified separately. Complete one-pass snmC and
-two-pass snm3C execution and catalog admission remain pending. This prerequisite
-installer runs no user analysis and earns no additional tool-family credit.
+The Java one-pass snmC/two-pass snm3C adapter is implemented as a development
+checkpoint. Full-project compilation,105 focused Windows tests (one optional
+original-runtime skip), actual packaged help/example/setup export and Windows
+SKIP3 behavior passed. Full Linux source-output qualification and catalog
+admission remain pending. The separately qualified prerequisite installer runs
+no user analysis and earns no additional tool-family credit.
+
+```text
+java -cp omicsmatic-0.4.1.jar org.jlinalg.cli.Yap168ToolsCli --example
+java -cp omicsmatic-0.4.1.jar org.jlinalg.cli.Yap168ToolsCli --export-setup NEW_DIRECTORY
+java -cp omicsmatic-0.4.1.jar org.jlinalg.cli.Yap168ToolsCli --request MAPPING.json --out NEW_DIRECTORY
+```
+
+Requests declare the entire already-demultiplexed cell FASTQ cohort, exact
+runtime bindings, complete original reference/chromosome sizes, trimming and
+split parameters, methylation context, contact gap and whole-cohort capacities.
+`DEPOSITED_TEMPLATE` selects Bowtie2.3.0 for one pass and Bowtie1.3.1 for two
+passes. `METHODS_BOWTIE2` explicitly selects Bowtie2.3.0 for two passes instead;
+this variant must not be relabeled as the deposited template. Bismark0.20.0 and
+0.20.1 are explicit supported source tags, not inferred author patch versions.
+
+R1 maps as single-end PBAT and R2 as single-end directional. The original
+two-Cutadapt stages retain their literal overlap6, quality20 and minimum30
+settings. Source stream stages are materialized into full captured files before
+the next stage; no source FASTQ records are repaired or omitted. Two-pass mode
+uses the separately qualified native splitter on all first-pass unmapped reads.
+The original SAMtools merge, MAPQ10, coordinate sort and per-end Picard
+deduplication order is preserved. ALLCools consumes the merged deduplicated ends.
+One-pass mode extracts the source-selected merged CGN/HCGN population. Two-pass
+contacts consume merged, name-sorted **pre-Picard** ends and execute the whole
+unchanged original contact module, retaining its optional full split tables.
+
+The Java runtime gate checks complete source/installed inventories and verifies
+every original installed wheel file against its independently pinned whole
+archive. It checks runtime, original/captured inputs and actual producing JAR
+before/after the entire cohort. Every original process has owned Linux resource
+limits and full diagnostics. ALLCools1.0.8 leaves an internal mpileup Popen
+unchecked; a separately successful full execution of that exact immutable-input
+mpileup command is required before cohort admission. Full ALLC/contact reports
+consume every row and concatenated-gzip trailer, with declared count, line and
+decoded-byte capacities. Output checks do not claim independent reconstruction
+of every methylation call or authenticate saved execution history.
+
+Scientific output is preserved when the original code emits zero rows, with an
+explicit warning. Biological identity, upstream demultiplexing, P061 cell QC and
+whole-paper reproduction are not inferred by this mapping operation. A late
+invalid cell or report-capacity failure retains partial outputs and never
+writes cohort COMPLETED.json. Capacities apply to every declared input/output;
+no shorter input list or output prefix is accepted as a completed cohort.
 
 Both primary Methods explicitly specify Cutadapt2.10, Picard3.0.0,
 SAMtools1.9 and ALLCools1.0.8:
@@ -58,9 +104,16 @@ invalid paths, changed source/download integrity or an invalid version probe;
 there is no completed setup or admitted prefix. Preserve the failed setup while
 investigating its cause. Existing outputs are never overwritten.
 
-Manual workflow: `.github/workflows/yap168-execution-validation.yml`. It currently
-qualifies prerequisite setup and refusal behavior only. Full pipeline execution,
-paper QC, biological replication and catalog admission are still pending.
+Manual workflow: `.github/workflows/yap168-execution-validation.yml`. It now
+compiles the real project JAR and compares six complete source/Java contexts:
+both explicit Bismark tags with one pass, deposited two-pass Bowtie1 and explicit
+Methods-based two-pass Bowtie2. De novo software cohorts exercise positive PBAT
+and directional mapping, chimeric read recovery, duplicate removal, cis/trans
+contacts, full ALLC/CGN outputs and late invalid/capacity refusals. Every BAM
+record and non-PG typed tag is compared; raw PG lineage/command paths remain
+retained. Coordinate ties are compared as multisets and pre-contact name order
+is compared exactly. These controls must pass before execution qualification;
+they are not biological data or evidence of whole-paper reproduction.
 
 The separate prerequisite setup passed all18 original build/install/version/
 import commands and three actual refusal controls in

@@ -37,27 +37,30 @@ final class BismarkRuntime {
     }
     static Map<?,?> profiles()throws IOException{return object(object(SimpleJson.parse(utf8(asset("PROFILES.json")))).get("packages"));}
     static Bound open(BismarkMappingRequest.Request request,Runnable check)throws IOException {
-        try{return openCompleted(request,check);}catch(NoSuchFileException|AccessDeniedException missing){throw new NextflowProcess.Unavailable("Required Bismark runtime/host prerequisite is missing or forbidden. Skip dependent analysis and use permitted separate setup/offline prerequisites: "+missing);}
+        return open(request.runtime(),request.bismark(),request.aligner(),check);
     }
-    private static Bound openCompleted(BismarkMappingRequest.Request request,Runnable check)throws IOException {
-        requireLinux();Path binding=request.runtime();if(!Files.isRegularFile(binding,LinkOption.NOFOLLOW_LINKS))throw new NextflowProcess.Unavailable("Missing Bismark runtime binding. Export separate setup from this JAR and supply its completed permitted installation; analysis never installs software.");
+    static Bound open(Path binding,String bismark,String aligner,Runnable check)throws IOException {
+        try{return openCompleted(binding,bismark,aligner,check);}catch(NoSuchFileException|AccessDeniedException missing){throw new NextflowProcess.Unavailable("Required Bismark runtime/host prerequisite is missing or forbidden. Skip dependent analysis and use permitted separate setup/offline prerequisites: "+missing);}
+    }
+    private static Bound openCompleted(Path binding,String bismark,String aligner,Runnable check)throws IOException {
+        requireLinux();if(!Files.isRegularFile(binding,LinkOption.NOFOLLOW_LINKS))throw new NextflowProcess.Unavailable("Missing Bismark runtime binding. Export separate setup from this JAR and supply its completed permitted installation; analysis never installs software.");
         binding=safe(binding.toString());if(!Files.isRegularFile(binding.getParent().resolve("COMPLETED.json"),LinkOption.NOFOLLOW_LINKS))throw new NextflowProcess.Unavailable("Bismark runtime setup is incomplete; use successful separate setup before analysis");var d=object(json(binding,1048576));var complete=object(json(binding.getParent().resolve("COMPLETED.json"),1048576));
         if(!text(complete.get("status")).equals("PINNED_ORIGINAL_RUNTIME_SETUP_COMPLETE")||!fingerprint(complete.get("binding"),1048576).equals(pin(binding,1048576,check)))throw new IOException("Binding is not the exact completed original Bismark setup");
-        if(!text(d.get("bismark")).equals(request.bismark())||!text(d.get("aligner")).equals(request.aligner()))throw new NextflowProcess.Unavailable("Declared exact Bismark/aligner profile differs from runtime setup; no version substitution");
+        if(!text(d.get("bismark")).equals(bismark)||!text(d.get("aligner")).equals(aligner))throw new NextflowProcess.Unavailable("Declared exact Bismark/aligner profile differs from runtime setup; no version substitution");
         if(!text(d.get("profiles_sha256")).equals(sha(asset("PROFILES.json"))))throw new NextflowProcess.Unavailable("Runtime was prepared with another profile asset. Export and run setup from the same selected JAR; do not refresh existing bindings.");
-        var declarations=object(d.get("packages"));var packages=new TreeMap<String,Path>();var required=new HashSet<>(List.of("bismark-"+request.bismark(),request.aligner(),"samtools-1.9-source"));if(request.aligner().equals("bowtie2-2.3.0"))required.add("tbb-2020.3");
+        var declarations=object(d.get("packages"));var packages=new TreeMap<String,Path>();var required=new HashSet<>(List.of("bismark-"+bismark,aligner,"samtools-1.9-source"));if(aligner.equals("bowtie2-2.3.0"))required.add("tbb-2020.3");
         var permitted=new HashSet<>(required);permitted.add("bowtie2-2.4.1");
         for(var entry:declarations.entrySet()){String key=text(entry.getKey());if(!permitted.contains(key))throw new IOException("Unexpected runtime package in selected Bismark setup");packages.put(key,safe(entry.getValue()));}
         if(!packages.keySet().containsAll(required))throw new NextflowProcess.Unavailable("Missing complete exact Bismark runtime packages; skip analysis and supply permitted offline prerequisites");
         Path samtools=safe(d.get("samtools"));if(!fingerprint(d.get("samtools_pin"),1000000000).equals(pin(samtools,1000000000,check)))throw new IOException("Original source-built SAMtools1.9 executable changed");
         Path perl=Path.of(text(d.get("perl"))).toRealPath(),pythonDirectory=safe(d.get("python_directory"));String library=null;
-        if(request.aligner().equals("bowtie2-2.3.0")){Path expected=packages.get("tbb-2020.3").resolve("tbb/lib/intel64/gcc4.8");if(!expected.equals(safe(d.get("tbb_library_directory"))))throw new IOException("Legacy TBB load path differs from complete pinned package");library=expected.toString();}else if(d.get("tbb_library_directory")!=null)throw new IOException("Undeclared legacy shared-library load path");
+        if(aligner.equals("bowtie2-2.3.0")){Path expected=packages.get("tbb-2020.3").resolve("tbb/lib/intel64/gcc4.8");if(!expected.equals(safe(d.get("tbb_library_directory"))))throw new IOException("Legacy TBB load path differs from complete pinned package");library=expected.toString();}else if(d.get("tbb_library_directory")!=null)throw new IOException("Undeclared legacy shared-library load path");
         var hostFiles=new LinkedHashMap<Path,Identity>();var hostAliases=new LinkedHashMap<Path,Path>();
         for(Path alias:List.of(Path.of(text(d.get("perl"))),pythonDirectory.resolve("python"),Path.of("/usr/bin/sort"),Path.of("/usr/bin/gzip"),Path.of("/usr/bin/env"),Path.of("/usr/bin/setsid"),Path.of("/usr/bin/prlimit"),samtools)){
             Path program=alias.toRealPath();hostAliases.put(alias,program);
             if(!Files.isExecutable(program))throw new NextflowProcess.Unavailable("Required Bismark host executable is missing/forbidden: "+program);hostFiles.put(program,identity(program,1000000000,check));
         }
-        var bound=new Bound(binding,pin(binding,1048576,check),packages.get("bismark-"+request.bismark()),packages.get(request.aligner()),samtools,perl,pythonDirectory.toString(),library,d,packages,hostFiles,hostAliases);bound.verify(check);return bound;
+        var bound=new Bound(binding,pin(binding,1048576,check),packages.get("bismark-"+bismark),packages.get(aligner),samtools,perl,pythonDirectory.toString(),library,d,packages,hostFiles,hostAliases);bound.verify(check);return bound;
     }
     static void verifyPackages(Map<String,Path> packages,Runnable check)throws IOException {
         var profiles=profiles();

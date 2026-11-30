@@ -106,7 +106,7 @@ public final class BismarkToolsCli {
         var populations=new TreeMap<String,Object>();value.coveredPopulations().forEach((name,witness)->populations.put(name,Map.of("sites",witness.sites(),"sha256",witness.sha256())));
         return Map.of("records",value.records(),"methylated",value.methylated(),"unmethylated",value.unmethylated(),"zero_coverage_sites",value.zeroCoverageSites(),"boundary_rows_without_three_base_context",value.boundaryRowsWithoutThreeBaseContext(),"contexts",value.contexts(),"canonical_records_sha256",value.canonicalRecordsSha256(),"covered_populations",populations,"source_excluded_boundary_rows",value.sourceExcludedBoundaryRows());
     }
-    private static void exportSetup(Path root)throws IOException {
+    static void exportSetup(Path root)throws IOException {
         var manifest=new TreeMap<String,Object>();
         for(String name:List.of("PROFILES.json","prepare_runtime.py","mapping-request-example.json","LICENSE-Bismark.txt","LICENSE-bowtie-1.3.1.txt","LICENSE-bowtie2-2.3.0.txt","LICENSE-bowtie2-2.4.1.txt",
                 "LICENSE-samtools-1.9-source-LICENSE.txt","LICENSE-samtools-1.9-source-htslib-1.9_LICENSE.txt","LICENSE-samtools-1.9-source-lz4_LICENSE.txt",

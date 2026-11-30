@@ -1,3 +1,22 @@
+## Current YAP mapping development checkpoint (2026-11-30)
+
+The complete declared-cell Java one/two-pass orchestrator is implemented and
+packaged. Windows compiled all project/test sources and passed105 focused tests
+with one optional original-runtime skip. Packaged help, example, separate setup
+export and unsupported-platform SKIP3 (before output creation) passed.
+**Full upstream execution qualification and catalog admission remain pending.**
+See [YAP-MAPPING-CHECKPOINT-20261130.json](YAP-MAPPING-CHECKPOINT-20261130.json).
+
+Next run all six original/packaged contexts in
+`.github/workflows/yap168-execution-validation.yml`: both0.20 tags with one-pass
+Bowtie2, deposited two-pass Bowtie1 and explicit Methods-based two-pass Bowtie2.
+Inspect complete cohorts, every source/adapter mismatch and late failures. Do
+not substitute a smaller/passing prefix, change source behavior, add fake read
+groups or repair identifiers. Do not add catalog credit until required roles
+are qualified. Active development outputs are under build/tool-audit-944;
+preserve its actual JAR and live jobs until validation/publication finishes,
+then remove verified disposable outputs and retire temporary CI artifacts.
+
 ## Current YAP execution prerequisites (2026-11-30)
 
 Separate private runtime setup passed on Linux at source

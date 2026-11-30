@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "profile": "CEMBA_DATA_1_6_8_MAPPING",
+  "mode": "SNM3C_TWO_PASS",
+  "engine_basis": "DEPOSITED_TEMPLATE",
+  "bismark_release_tag": "0.20.1",
+  "aligner_profile": "bowtie-1.3.1",
+  "bismark_runtime_binding": "/private/bismark/runtime-binding.json",
+  "yap_runtime_binding": "/private/yap/runtime-binding.json",
+  "reference_fasta": "/inputs/reference.fa",
+  "chromosome_sizes": "/inputs/chromosome.sizes",
+  "cells": [
+    {
+      "id": "literal-cell-id",
+      "read1": "/inputs/cell-R1.fq.gz",
+      "read2": "/inputs/cell-R2.fq.gz"
+    }
+  ],
+  "trimming": {
+    "read1": {
+      "adapter": "AGATCGGAAGAGCACACGTCTGAAC",
+      "left_cut": 10,
+      "right_cut": 10
+    },
+    "read2": {
+      "adapter": "AGATCGGAAGAGCGTCGTGTAGGGA",
+      "left_cut": 10,
+      "right_cut": 10
+    }
+  },
+  "splitting": {
+    "trim_b": 5,
+    "size_l": 40,
+    "size_r": 40,
+    "size_m": 30
+  },
+  "methylation": {
+    "num_upstr_bases": 0,
+    "num_downstr_bases": 2,
+    "compress_level": 5
+  },
+  "contacts": {
+    "min_gap": 2500,
+    "keep_source_split_tables": true
+  },
+  "deduplication": "PICARD_PER_END_AFTER_MAPQ10",
+  "read_names": "PRESERVE_LITERAL_YAP_SOURCE",
+  "limits": {
+    "cohort_wall_ms": 86400000,
+    "maximum_cells": 10000,
+    "reads_per_end": 100000000,
+    "split_fragments_per_end": 300000000,
+    "alignment_records": 600000000,
+    "allc_rows": 3000000000,
+    "contact_rows": 300000000,
+    "file_bytes": 20000000000,
+    "total_input_bytes": 100000000000,
+    "decoded_fastq_bytes": 20000000000,
+    "contig_bases": 2147483647,
+    "record_characters": 1000000,
+    "picard_heap_mb": 1024,
+    "process": {
+      "wall_ms": 3600000,
+      "address_space_bytes": 68719476736,
+      "cpu_seconds": 3600,
+      "file_bytes": 20000000000,
+      "open_files": 4096,
+      "workspace_bytes": 200000000000,
+      "file_count": 100000,
+      "processes": 64,
+      "threads": 256,
+      "sampled_rss_bytes": 8589934592,
+      "monitor_ms": 25
+    }
+  }
+}
