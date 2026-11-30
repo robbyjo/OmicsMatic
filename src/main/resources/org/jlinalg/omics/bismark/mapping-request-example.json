@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "runtime_binding": "/private/completed-runtime/runtime-binding.json",
+  "bismark_release_tag": "0.16.2",
+  "aligner_profile": "bowtie2-2.4.1",
+  "reference_fasta": "/data/original-reference.fa",
+  "samples": [
+    {
+      "id": "sample-A",
+      "cell_type": "DECLARED_CELL_TYPE",
+      "layout": "PAIRED_DIRECTIONAL",
+      "lanes": [
+        {
+          "read1": "/data/sample-A-lane1-R1.fq.gz",
+          "read2": "/data/sample-A-lane1-R2.fq.gz"
+        },
+        {
+          "read1": "/data/sample-A-lane2-R1.fq.gz",
+          "read2": "/data/sample-A-lane2-R2.fq.gz"
+        }
+      ]
+    },
+    {
+      "id": "sample-B",
+      "cell_type": "DECLARED_CELL_TYPE",
+      "layout": "PAIRED_DIRECTIONAL",
+      "lanes": [
+        {
+          "read1": "/data/sample-B-R1.fq.gz",
+          "read2": "/data/sample-B-R2.fq.gz"
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "declared-replicate-group",
+      "cell_type": "DECLARED_CELL_TYPE",
+      "sample_ids": [
+        "sample-A",
+        "sample-B"
+      ],
+      "header_policy": "FIRST_HEADER_WITH_IDENTICAL_SQ_RG"
+    }
+  ],
+  "contexts": "ALL_CX",
+  "deduplication": "BISMARK_PER_SAMPLE_BEFORE_GROUPS",
+  "limits": {
+    "cohort_wall_ms": 3600000,
+    "maximum_samples": 100,
+    "maximum_lanes": 1000,
+    "maximum_groups": 100,
+    "reads_per_lane": 1000000000,
+    "report_rows": 3000000000,
+    "file_bytes": 100000000000,
+    "total_input_bytes": 500000000000,
+    "contig_bases": 1000000000,
+    "record_characters": 1000000,
+    "process": {
+      "wall_ms": 600000,
+      "address_space_bytes": 8589934592,
+      "cpu_seconds": 600,
+      "file_bytes": 1000000000,
+      "open_files": 256,
+      "workspace_bytes": 8000000000,
+      "file_count": 20000,
+      "processes": 32,
+      "threads": 128,
+      "sampled_rss_bytes": 2147483648,
+      "monitor_ms": 100
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # Bismark integration in development
 
-**The upstream adapter and catalog admission are pending.** The native Java
+**Upstream execution qualification and catalog admission are pending.** The native Java
 component audits existing complete Bismark coverage/genome-wide report cohorts.
 It does not execute Bismark or reproduce a paper. Use its explicit class entry
 point from a newly built project JAR:
@@ -58,3 +58,24 @@ and request the exact permitted offline prerequisites. Keep local WSL disabled.
 The paper labels `0.20`/`2.3` do not establish exact patches. The deposited YAP
 two-pass template names Bowtie1 while its primary Methods name Bowtie2; an
 explicit engine decision and two-pass qualification remain necessary.
+
+The development mapping adapter is now available through the explicit class
+entry point below. Its full project compilation, 51 focused passing Windows
+tests (one optional original-runtime skip), and packaged missing-runtime behavior
+have been checked. **It still requires independent upstream execution
+qualification; do not use this checkpoint as evidence of a validated mapping
+analysis.**
+
+```text
+java -cp omicsmatic-0.4.1.jar org.jlinalg.cli.BismarkToolsCli --request MAPPING_REQUEST.json --out NEW_DIRECTORY
+```
+
+The separate setup export includes `mapping-request-example.json` (mapping
+schema 1, distinct from report-audit schema 2). Declare every sample and lane,
+exact runtime versions, same-cell-type replicate groups and whole-cohort
+capacities. Groups must partition all samples exactly once. The adapter combines
+lanes, deduplicates each sample, then combines explicitly declared replicates
+before extraction. It preserves source files and reports missing or forbidden
+Linux runtimes as SKIP3. It does not install during analysis or supply the YAP
+one-pass/two-pass framework. See the [mapping checkpoint](literature/bismark-paused-checkpoint/MAPPING-CHECKPOINT-20261130.json)
+for validation limits and remaining work.

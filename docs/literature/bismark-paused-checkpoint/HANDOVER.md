@@ -1,3 +1,20 @@
+## Current mapping checkpoint (2026-11-30)
+
+The original Bismark execution adapter is implemented as a development checkpoint.
+It compiles with the full project and packages into the actual JAR. Focused Windows
+checks passed 51 tests, with one optional original-runtime test skipped. Packaged
+help and setup export passed; packaged mapping on Windows correctly returned
+SKIP3 before creating a mapping workspace or completed result.
+
+**Upstream execution qualification is pending.** Do not count this as a newly
+qualified tool family, a YAP implementation or a reproduced paper. See
+[MAPPING-CHECKPOINT-20261130.json](MAPPING-CHECKPOINT-20261130.json) for source hashes,
+validation scope and concrete next actions. Qualify all five original profiles
+on an authorized Linux host using whole original controls, multiple lanes,
+per-sample deduplication before replicate merging, both context populations and
+negative complete-cohort cases. Keep local WSL disabled. The previous native
+report-audit qualification below remains scoped to that operation.
+
 # Bismark continuation handover
 
 The research goal is active. The native Java report-cohort audit is implemented and qualified on Windows and Linux. The upstream Java mapping/deduplication/replicate adapter, YAP two-pass integration and catalog admission remain pending. No new tool-family or review credit was added. See CURRENT-STATUS.json and docs/bismark-tools-development.md for exact scope and schema2.

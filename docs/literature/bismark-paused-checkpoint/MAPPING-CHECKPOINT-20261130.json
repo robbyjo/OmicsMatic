@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "status": "DEVELOPMENT_CHECKPOINT_UPSTREAM_EXECUTION_QUALIFICATION_PENDING",
+  "base_commit": "aec350f35576a1510242caddfabde8abe477e717",
+  "scope": "Original Bismark mapping, explicit lanes, per-sample deduplication before explicit replicate groups, extraction and complete native output checks; implementation awaiting original upstream execution qualification.",
+  "validation": {
+    "full_production_and_test_sources_compiled": true,
+    "actual_executable_jar_built": true,
+    "focused_tests": {
+      "tests": 52,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    "passed_tests": 51,
+    "test_groups": {
+      "org.jlinalg.cli.BismarkBamsTest": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "org.jlinalg.cli.BismarkFastqsTest": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "org.jlinalg.cli.BismarkMappingRequestTest": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "org.jlinalg.cli.BismarkOriginalControlsTest": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1
+      },
+      "org.jlinalg.cli.BismarkToolsCliTest": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "org.jlinalg.sequence.BismarkCytosinesTest": {
+        "tests": 19,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "org.jlinalg.sequence.BismarkPaperCriteriaTest": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "org.jlinalg.sequence.FastaIndexesTest": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "full_project_test_suite_run": false,
+    "java": "Eclipse Temurin 21.0.4.7",
+    "gradle": "9.7.1",
+    "platform": "Windows",
+    "producing_jar": {
+      "bytes": 237907479,
+      "sha256": "517434e0572b13d55b702055d7ee4516b9c8babf90b1a5f13d8897f6ff1394f3"
+    },
+    "packaged_controls": {
+      "help_exit": 0,
+      "separate_setup_export_exit": 0,
+      "mapping_template_exported": true,
+      "missing_linux_runtime_mapping_exit": 3,
+      "missing_runtime_no_workspace_or_completed_result": true
+    },
+    "original_upstream_mapping_executed_by_this_adapter": false
+  },
+  "source_identities": {
+    "src/main/java/org/jlinalg/cli/BismarkToolsCli.java": {
+      "bytes": 17774,
+      "sha256": "09870b67c49b684d0e79ae14ea327c3255e20190e21ea95477daca6e76ddbae0"
+    },
+    "src/main/java/org/jlinalg/cli/BismarkBams.java": {
+      "bytes": 3491,
+      "sha256": "3fa22f20b79d3035bcc74f14267c4ddb025ac60e4a3a6ce388562b1ac499ee2f"
+    },
+    "src/main/java/org/jlinalg/cli/BismarkFastqs.java": {
+      "bytes": 4043,
+      "sha256": "72bbedc06ba7374974664df22f7e0bf918991bcc422b530b6a453efdeb25809a"
+    },
+    "src/main/java/org/jlinalg/cli/BismarkMappingRequest.java": {
+      "bytes": 8172,
+      "sha256": "b52c8ef2de50d29be4dea004f94431ec14dca6a5ca1fba5314c33b732540a2c2"
+    },
+    "src/main/java/org/jlinalg/cli/BismarkMappingWorkflow.java": {
+      "bytes": 20237,
+      "sha256": "9c034a8d68007e8735b14495cafd8b172613e22adcc11738529f218c4cb9bbc0"
+    },
+    "src/main/java/org/jlinalg/cli/BismarkRuntime.java": {
+      "bytes": 9522,
+      "sha256": "36df330218c25d7beb589dc1a5a2c24935507274679daf379275d43ccfc7fa8b"
+    },
+    "src/main/resources/org/jlinalg/omics/bismark/mapping-request-example.json": {
+      "bytes": 1953,
+      "sha256": "bea99c487cd0c514ca7b34a7feaf1d77fc7949b2877db6080525c68f2f5afef0"
+    },
+    "src/test/java/org/jlinalg/cli/BismarkBamsTest.java": {
+      "bytes": 2919,
+      "sha256": "362f147b2977aec4b0425e825d12fbfdc75fe8b2c3d033022bba6916aa765cc9"
+    },
+    "src/test/java/org/jlinalg/cli/BismarkFastqsTest.java": {
+      "bytes": 2909,
+      "sha256": "5644c51565eecdabd1fd3170f5525bc9e77748d5960d7f7f26c815a0253888f1"
+    },
+    "src/test/java/org/jlinalg/cli/BismarkMappingRequestTest.java": {
+      "bytes": 6007,
+      "sha256": "bbaec2b6f1a0f50ceeb27eb8e031c0b1ad8022beff42ba36ced89b73f4627a70"
+    }
+  },
+  "warnings": [
+    "Development checkpoint: do not treat this adapter as a validated Bismark integration or a reproduced paper.",
+    "One optional original-runtime test was skipped locally; Linux execution comparisons remain pending.",
+    "Local WSL remains disabled. Use a separately permitted Linux x86_64 runtime for future qualification.",
+    "Missing or forbidden runtimes must SKIP3 and skip dependent analysis; invalid input, integrity, process or complete-cohort capacity failures must FAIL2, with no completed prefix.",
+    "YAP one-pass and two-pass workflows, paper-specific biological QC, catalog admission and main command alias remain pending."
+  ],
+  "next_actions": [
+    "Run the actual packaged Java adapter on an authorized Linux host against complete original public controls for all five exact source/aligner profiles.",
+    "Independently compare complete original BAM populations and coverage/cytosine outputs, including multiple lanes and deduplication before replicate merging.",
+    "Exercise ALL_CX and CG_ONLY and packaged late-invalid-input, capacity and runtime integrity failures.",
+    "Implement and separately qualify source-specific YAP handling before catalog admission; retain the Bowtie1/Bowtie2 source discrepancy."
+  ],
+  "catalog_changes": {
+    "new_tool_families": 0,
+    "new_reviewed_observations": 0
+  },
+  "whole_goal_complete": false,
+  "generated_build_outputs": "Disposable after checkpoint publication; record cleanup separately."
+}

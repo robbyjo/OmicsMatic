@@ -15,33 +15,36 @@ import static org.jlinalg.cli.NextflowFiles.*;
 /** Complete native report-cohort audit; upstream mapping admission remains separate. */
 public final class BismarkToolsCli {
     private BismarkToolsCli() { }
+    static final String MAPPING_ACTION="Read root WARNINGS.md, FAILURE.json and every original process stdout/stderr ledger. Missing, forbidden or unqualified exact runtimes: SKIP3/exit3; skip dependent analysis and use separate permitted setup or request exact offline prerequisites. Analysis never installs/downloads software and never enables local WSL. Invalid input, source/runtime integrity, process, numeric or complete-cohort capacity failure: FAIL2/exit2; no completed prefix is admitted. Preserve original/captured inputs and raw/partial/failed outputs. Use a NEW output path after diagnosis; never patch upstream, refresh old bindings, rename biological IDs, subset inputs or silently change scientific parameters. This workflow runs original Bismark mapping and per-sample deduplication before explicitly declared same-cell-type replicate groups, followed by original extraction and complete native checks. It does not infer preprocessing, biological sample independence, lambda conversion or paper-specific QC; the YAP one/two-pass framework remains separate. No execution-history authentication or whole-paper reproduction is claimed.";
     static final String ACTION="Read WARNINGS.md and FAILURE.json. FAIL2/exit2 means no complete report-cohort result; correct the original data, reference, index, declared coordinate/context population or capacity and use a NEW output directory. Never drop input pairs or repair source rows. The audit compares every declared coverage/genome-wide pair and every eligible reference site, including uncovered zeros. Boundary calls without a full original three-base context remain explicitly unassessed in cross-report reconciliation. Zero calls are not biological absence. This native command does not execute Bismark, fit methylation models, establish donor/reference provenance or verify execution history. Original mapping/deduplication and the deposited YAP two-pass workflow remain separate pending qualifications. Setup is a separate opt-in action; analysis never downloads or installs software. Missing or forbidden setup prerequisites require SKIP3 and skipping dependent upstream analysis; keep local WSL disabled.";
     public static void main(String[] args){System.exit(run(args,System.out,System.err));}
     static int run(String[] args,PrintStream out,PrintStream err) {
-        Path owned=null;
+        Path owned=null;boolean mapping=false;
         try {
             if(args.length==0||args.length==1&&args[0].equals("--help")) {
-                emit(out,"Bismark development component:\njava -cp omicsmatic.jar org.jlinalg.cli.BismarkToolsCli --audit-request REQUEST.json --out NEW_DIRECTORY\njava -cp omicsmatic.jar org.jlinalg.cli.BismarkToolsCli --export-setup NEW_DIRECTORY\n"+ACTION);return out.checkError()?2:0;
+                emit(out,"Bismark development workflows:\njava -cp omicsmatic.jar org.jlinalg.cli.BismarkToolsCli --request MAPPING_REQUEST.json --out NEW_DIRECTORY\njava -cp omicsmatic.jar org.jlinalg.cli.BismarkToolsCli --audit-request REPORT_REQUEST.json --out NEW_DIRECTORY\njava -cp omicsmatic.jar org.jlinalg.cli.BismarkToolsCli --export-setup NEW_DIRECTORY\nMAPPING: "+MAPPING_ACTION+"\nNATIVE REPORT AUDIT: "+ACTION);return out.checkError()?2:0;
             }
             if(args.length==2&&args[0].equals("--export-setup")) {
                 owned=newDirectory(Path.of(args[1]));exportSetup(owned);emit(out,"Separate setup exported; no installation or analysis: "+owned);return out.checkError()?2:0;
             }
             var options=new LinkedHashMap<String,String>();
-            for(int i=0;i<args.length;i+=2)if(i+1>=args.length||!Set.of("--audit-request","--out").contains(args[i])||options.putIfAbsent(args[i],args[i+1])!=null)throw new IOException("Require unique --audit-request and --out option/value pairs");
-            if(!options.keySet().equals(Set.of("--audit-request","--out")))throw new IOException("Require --audit-request and NEW --out");
-            owned=newDirectory(Path.of(options.get("--out")));audit(Path.of(options.get("--audit-request")).toAbsolutePath().normalize(),owned,()->{});
-            emit(out,"Complete declared native Bismark report cohort passed: "+owned+"\n"+ACTION);return out.checkError()?2:0;
+            for(int i=0;i<args.length;i+=2)if(i+1>=args.length||!Set.of("--request","--audit-request","--out").contains(args[i])||options.putIfAbsent(args[i],args[i+1])!=null)throw new IOException("Require unique typed Bismark option/value pairs");
+            mapping=options.containsKey("--request");if(!options.keySet().equals(Set.of(mapping?"--request":"--audit-request","--out")))throw new IOException("Require exactly --request or --audit-request and NEW --out");
+            owned=newDirectory(Path.of(options.get("--out")));
+            if(mapping)BismarkMappingWorkflow.execute(Path.of(options.get("--request")).toAbsolutePath().normalize(),owned,()->{});else audit(Path.of(options.get("--audit-request")).toAbsolutePath().normalize(),owned,()->{});
+            emit(out,(mapping?"Complete declared original Bismark cohort passed: ":"Complete declared native Bismark report cohort passed: ")+owned+"\n"+(mapping?MAPPING_ACTION:ACTION));return out.checkError()?2:0;
         }catch(Exception|LinkageError failure) {
+            int code=failure instanceof NextflowProcess.Unavailable?3:2;String action=mapping?MAPPING_ACTION:ACTION;
             if(owned!=null)try {
-                writeJson(owned.resolve("FAILURE.json"),Map.of("status","FAIL2","cause",failure.toString(),"required_action",ACTION,"complete_cohort",false));
-                Files.writeString(owned.resolve("WARNINGS.md"),"FAIL2 - NO COMPLETE RESULT: "+failure+"\n\n"+ACTION+"\n",StandardCharsets.UTF_8,StandardOpenOption.CREATE,StandardOpenOption.APPEND);
+                writeJson(owned.resolve("FAILURE.json"),Map.of("status",code==3?"SKIP3":"FAIL2","cause",failure.toString(),"required_action",action,"complete_cohort",false));
+                Files.writeString(owned.resolve("WARNINGS.md"),(code==3?"SKIP3 - ANALYSIS SKIPPED: ":"FAIL2 - NO COMPLETE RESULT: ")+failure+"\n\n"+action+"\n",StandardCharsets.UTF_8,StandardOpenOption.CREATE,StandardOpenOption.APPEND);
             }catch(Exception reporting){failure.addSuppressed(reporting);}
-            emit(err,"FAIL2 - NO COMPLETE RESULT: "+failure+"\n"+ACTION);return 2;
+            emit(err,(code==3?"SKIP3 - ANALYSIS SKIPPED: ":"FAIL2 - NO COMPLETE RESULT: ")+failure+"\n"+action);return code;
         }
     }
     private static void emit(PrintStream stream,String value){stream.writeBytes((value+"\n").getBytes(StandardCharsets.UTF_8));}
     private static Path newDirectory(Path supplied)throws IOException {
-        Path path=supplied.toAbsolutePath().normalize();if(path.getParent()==null||!path.getParent().toRealPath().equals(path.getParent()))throw new IOException("Require NEW output with existing canonical parent");return Files.createDirectory(path);
+        Path path=supplied.toAbsolutePath().normalize();if(path.getParent()==null||!path.getParent().toRealPath().equals(path.getParent()))throw new IOException("Require NEW output with existing canonical parent");return path.getFileSystem().supportedFileAttributeViews().contains("posix")?Files.createDirectory(path,java.nio.file.attribute.PosixFilePermissions.asFileAttribute(java.nio.file.attribute.PosixFilePermissions.fromString("rwx------"))):Files.createDirectory(path);
     }
     private record Captured(Path source,Identity identity,Path captured) { }
     private static Captured capture(Path source,Path target,long maximum,Runnable check)throws IOException {
@@ -99,13 +102,13 @@ public final class BismarkToolsCli {
         Files.writeString(root.resolve("WARNINGS.md"),"NATIVE REPORT AUDIT ONLY\n\n"+ACTION+"\n\n"+String.join("\n",warnings)+"\n",StandardCharsets.UTF_8,StandardOpenOption.CREATE_NEW);
         writeJson(root.resolve("COMPLETED.json"),Map.of("status","COMPLETE_NATIVE_BISMARK_REPORT_COHORT_AUDIT","report_pairs",results.size(),"contexts",contexts,"warnings",warnings,"upstream_execution_performed",false,"upstream_adapter_qualified",false,"saved_execution_history_authenticated",false,"whole_goal_complete",false));
     }
-    private static Map<String,Object> summary(BismarkCytosines.Summary value) {
+    static Map<String,Object> summary(BismarkCytosines.Summary value) {
         var populations=new TreeMap<String,Object>();value.coveredPopulations().forEach((name,witness)->populations.put(name,Map.of("sites",witness.sites(),"sha256",witness.sha256())));
         return Map.of("records",value.records(),"methylated",value.methylated(),"unmethylated",value.unmethylated(),"zero_coverage_sites",value.zeroCoverageSites(),"boundary_rows_without_three_base_context",value.boundaryRowsWithoutThreeBaseContext(),"contexts",value.contexts(),"canonical_records_sha256",value.canonicalRecordsSha256(),"covered_populations",populations,"source_excluded_boundary_rows",value.sourceExcludedBoundaryRows());
     }
     private static void exportSetup(Path root)throws IOException {
         var manifest=new TreeMap<String,Object>();
-        for(String name:List.of("PROFILES.json","prepare_runtime.py","LICENSE-Bismark.txt","LICENSE-bowtie-1.3.1.txt","LICENSE-bowtie2-2.3.0.txt","LICENSE-bowtie2-2.4.1.txt",
+        for(String name:List.of("PROFILES.json","prepare_runtime.py","mapping-request-example.json","LICENSE-Bismark.txt","LICENSE-bowtie-1.3.1.txt","LICENSE-bowtie2-2.3.0.txt","LICENSE-bowtie2-2.4.1.txt",
                 "LICENSE-samtools-1.9-source-LICENSE.txt","LICENSE-samtools-1.9-source-htslib-1.9_LICENSE.txt","LICENSE-samtools-1.9-source-lz4_LICENSE.txt",
                 "LICENSE-tbb-2020.3-tbb_LICENSE.txt","LICENSE-tbb-2020.3-tbb_third-party-programs.txt.txt","LICENSE-tbb-2020.3-pstl_LICENSE.txt.txt","LICENSE-tbb-2020.3-pstl_third-party-programs.txt.txt")) {
             byte[] bytes;try(var stream=BismarkToolsCli.class.getResourceAsStream("/org/jlinalg/omics/bismark/"+name)){if(stream==null)throw new IOException("Packaged Bismark setup resource missing: "+name);bytes=stream.readAllBytes();}
