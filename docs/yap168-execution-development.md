@@ -1,11 +1,16 @@
 # YAP1.6.8 execution development
 
-The Java one-pass snmC/two-pass snm3C adapter is implemented as a development
-checkpoint. Full-project compilation,106 focused Windows tests (one optional
-original-runtime skip), actual packaged help/example/setup export and Windows
-SKIP3 behavior passed. Full Linux source-output qualification and catalog
-admission remain pending. The separately qualified prerequisite installer runs
-no user analysis and earns no additional tool-family credit.
+The Java one-pass snmC/two-pass snm3C adapter passed all six complete original/
+packaged source contexts in
+[run46409141495](https://github.com/robbyjo/OmicsMatic/actions/runs/46409141495),
+source `be48e789513e92c3013f7ed96dd1b427979e193d`. Windows and Linux each passed106
+focused tests with one optional saved-controls JUnit skip. Independent original
+execution compared12 positive cells,108 entire BAM populations,64 complete
+decoded FASTQ/report files and12 context-count CSVs;18 negative native cohorts
+were refused without a completed prefix. See the
+[scoped qualification](literature/bismark-paused-checkpoint/YAP-MAPPING-QUALIFICATION-20261130.json).
+Catalog admission and whole-goal completion remain pending. Prerequisite setup
+continues to run no user analysis or grant analysis qualification by itself.
 
 ```text
 java -cp omicsmatic-0.4.1.jar org.jlinalg.cli.Yap168ToolsCli --example
@@ -21,9 +26,8 @@ passes. `METHODS_BOWTIE2` explicitly selects Bowtie2.3.0 for two passes instead;
 this variant must not be relabeled as the deposited template. Bismark0.20.0 and
 0.20.1 are explicit supported source tags, not inferred author patch versions.
 
-R1 maps as single-end PBAT and R2 as single-end directional. The original
-two-Cutadapt stages retain their literal overlap6, quality20 and minimum30
-settings. Source stream stages are materialized into full captured files before
+R1 maps as single-end PBAT and R2 as single-end directional. The first adapter-removal command retains Cutadapt2.10 defaults. The second
+command retains its literal `-O6`, quality20 and minimum30 settings. Source stream stages are materialized into full captured files before
 the next stage; no source FASTQ records are repaired or omitted. Two-pass mode
 uses the separately qualified native splitter on all first-pass unmapped reads.
 The original SAMtools merge, MAPQ10, coordinate sort and per-end Picard
@@ -116,8 +120,8 @@ and directional mapping, chimeric read recovery, duplicate removal, cis/trans
 contacts, full ALLC/CGN outputs and late invalid/capacity refusals. Every BAM
 record and non-PG typed tag is compared; raw PG lineage/command paths remain
 retained. Coordinate ties are compared as multisets and pre-contact name order
-is compared exactly. These controls must pass before execution qualification;
-they are not biological data or evidence of whole-paper reproduction.
+is compared exactly. All six contexts passed. These de novo controls qualify software execution;
+biological data and whole-paper reproduction remain separate.
 
 The separate prerequisite setup passed all18 original build/install/version/
 import commands and three actual refusal controls in

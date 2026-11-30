@@ -1,3 +1,39 @@
+## Current YAP mapping qualification (2026-11-30)
+
+All six complete source/packaged mapping contexts passed at
+`be48e789513e92c3013f7ed96dd1b427979e193d`, run
+[46409141495](https://github.com/robbyjo/OmicsMatic/actions/runs/46409141495).
+Windows and Linux each passed106 focused tests with one optional saved-controls
+JUnit skip. Separate original-tool execution compared12 positive cells,
+108 whole BAM populations,64 complete decoded FASTQ/report files and12 original
+context-count CSVs. All18 negative native cohorts were refused without a
+completed prefix. See
+[YAP-MAPPING-QUALIFICATION-20261130.json](YAP-MAPPING-QUALIFICATION-20261130.json).
+
+This qualifies the complete declared already-demultiplexed cell mapping roles,
+with both explicit0.20 tags and the deposited one/two-pass engine choices plus
+an explicitly declared Methods-based Bowtie2 alternative. It does not identify
+an unknown author patch, perform demultiplexing, impose P061 biological cell QC,
+reproduce a paper or add catalog credit. Raw source discrepancies and failures,
+including the Picard informational-exit correction, remain recorded. Keep the
+original contact semantics, literal identifiers and all scientific values.
+
+Next add discoverable main-dispatch aliases and reconcile the exact pending
+Bismark/cemba-data roles against the entire198-family predecessor before catalog
+admission. Preserve the P061 original review and observation; append genuinely
+pending P046/P053 reviews using their primary Methods/deposited-code evidence.
+Review remaining cemba-data/demultiplexing/QC roles explicitly; do not give
+unqualified whole-framework or broader ALLCools dataset/clustering/DMR credit.
+The250-paper catalog remains2067 reviewed and677 pending uses, with198 scoped
+families (37 native,161 upstream) and234 missing labels.
+
+Temporary software builds and both runs' diagnostics follow
+[CLEANUP-20261130-YAP-MAPPING.json](CLEANUP-20261130-YAP-MAPPING.json).
+Original source archives and the existing compiler dependency remain active for
+the immediate catalog/source-role audit. Keep local WSL disabled and preserve
+all seven worktrees, separate local main and unrelated outer edits. The prior
+development checkpoint and prerequisite milestones below are historical.
+
 ## Current YAP mapping development checkpoint (2026-11-30)
 
 The complete declared-cell Java one/two-pass orchestrator is implemented and
