@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "status": "NATIVE_ORIGINAL_CONTROLS_PASS_BOTH_PLATFORMS_FINAL_INDEX_COMPATIBILITY_FOLLOWUP_PENDING_LINUX",
+  "status": "NATIVE_REPORT_COHORT_AUDIT_QUALIFIED_WINDOWS_AND_LINUX_UPSTREAM_MAPPING_ADAPTER_PENDING",
   "date": "2026-11-30",
-  "base_commit": "0acd6b71b7767f9d4bda478d9aa54ebd52cc78f8",
+  "base_commit": "6495796e61a16589067c6c25dbd902983852a70c",
   "research_goal_paused": false,
   "whole_goal_complete": false,
   "validation": {
@@ -164,22 +164,26 @@
     },
     "request_schema_version": 2,
     "linux_native": {
-      "run_id": 46368796806,
-      "head_sha": "c44980f23dd3e8b6a720b889aa96276ba88940d0",
+      "run_id": 46370668155,
+      "head_sha": "6495796e61a16589067c6c25dbd902983852a70c",
       "conclusion": "success",
       "tests": {
-        "tests": 38,
+        "tests": 39,
         "failures": 0,
         "errors": 0,
         "skipped": 0
       },
       "all15_actual_packaged_original_reports_passed": true,
       "negative_last_pair_refused": true,
-      "final_shared_index_literal_compatibility_followup_pending": true
+      "shared_index_literal_compatibility_checked": true
     },
-    "windows_actual_packaged_original_report_pairs_passed": 15
+    "windows_actual_packaged_original_report_pairs_passed": 15,
+    "ci_artifact_availability_gate": {
+      "available_source_run": "PASS_ACTUAL_FIVE_ARTIFACTS_AND_IDENTICAL_PRODUCER_BLOBS",
+      "after_retirement_missing_artifacts": "PENDING_CLEANUP_NEGATIVE_CONTROL"
+    }
   },
-  "validation_scope": "Complete project production and test sources compiled.39 focused native/HTS tests passed locally; six original-runtime tests skipped locally. Actual packaged Windows native audit passed all15 whole original source-output pairs and rejected the incomplete last pair. Linux run46368796806 passed38 focused tests without skips and the all15 actual packaged controls before the final shared-index literal EOF/sequence-byte compatibility followup. That followup passed39 local tests and all15 actual Windows source pairs; Linux followup remains pending. Full project test suite and upstream mapping adapter remain separate.",
+  "validation_scope": "Complete project production and test sources compiled on Windows and Linux.39 focused tests passed locally, with six optional original-runtime tests skipped locally. Final hosted Linux run passed39 focused tests with zero skips. Actual packaged native audits on both platforms reconciled all15 complete original report pairs across five original source profiles, refused an incomplete final pair and exported setup without installation or analysis. Full project test suite, user biological data, Java upstream mapping/deduplication/replicate execution and YAP two-pass integration remain unqualified.",
   "test_harness": {
     "gradle_version": "9.7.1",
     "build_definition": "plugins { id 'java' }\nrepositories { mavenCentral() }\ndependencies {\n implementation 'com.github.samtools:htsjdk:5.0.0'\n testImplementation platform('org.junit:junit-bom:5.13.4')\n testImplementation 'org.junit.jupiter:junit-jupiter'\n testRuntimeOnly 'org.junit.platform:junit-platform-launcher'\n}\nsourceSets {\n main.java { setSrcDirs(['<checkout>/src/main/java']); setIncludes(['org/jlinalg/sequence/SomaticPaperCriteria.java', 'org/jlinalg/sequence/BismarkPaperCriteria.java', 'org/jlinalg/sequence/BismarkCytosines.java']) }\n test.java { setSrcDirs(['<checkout>/src/test/java']); setIncludes(['org/jlinalg/sequence/BismarkPaperCriteriaTest.java', 'org/jlinalg/sequence/BismarkCytosinesTest.java']) }\n}\ntasks.withType(JavaCompile).configureEach { options.release=17; options.encoding='UTF-8'; options.compilerArgs+=['-Xlint:all','-Werror'] }\ntest { useJUnitPlatform(); maxParallelForks=1 }\n",
@@ -288,7 +292,7 @@
   "environment_update": "ENVIRONMENT-UPDATE.json",
   "upstream_qualification_workflow": {
     "path": ".github/workflows/bismark-validation.yml",
-    "status": "LINUX_ORIGINAL_NATIVE_AND_PACKAGED_CONTROLS_PASS_FINAL_COMPATIBILITY_FOLLOWUP_PENDING",
+    "status": "ORIGINAL_SOURCE_JOBS_AND_FINAL_NATIVE_LINUX_CONTROLS_PASS",
     "original_profiles": 5,
     "whole_public_controls_per_profile": 3,
     "native_integration_test": "org.jlinalg.cli.BismarkOriginalControlsTest",
@@ -307,9 +311,9 @@
     "latest_original_analyses_started": true,
     "reuse_original_run_supported": true,
     "unchanged_original_producer_blobs_required_for_reuse": true,
-    "native_run_id": 46368796806,
-    "native_run_url": "https://github.com/robbyjo/OmicsMatic/actions/runs/46368796806",
-    "native_run_head": "c44980f23dd3e8b6a720b889aa96276ba88940d0"
+    "native_run_id": 46370668155,
+    "native_run_url": "https://github.com/robbyjo/OmicsMatic/actions/runs/46370668155",
+    "native_run_head": "6495796e61a16589067c6c25dbd902983852a70c"
   },
   "resolved_setup_findings": [
     "Genuine SAMtools1.9 source compiled unmodified and passed exact named-version/load probes in all five original jobs.",
@@ -370,5 +374,12 @@
       "sha256": "196263b5d036a05b8784f26a9b69e5d951bf863a7f159b5c8de5bcc2b19d725e"
     }
   },
-  "source_identity_note": "Local exact tested compiler-input hashes are distinct from Git-normalized source hashes; only newline normalization differs."
+  "source_identity_note": "Local exact tested compiler-input hashes are distinct from Git-normalized source hashes; only newline normalization differs.",
+  "development_output_policy": {
+    "generated_compiler_test_reports_and_software_control_captures": "Dispose after validation and publication; compact source/version/test summaries retained in Git.",
+    "committed_original_lambda_regression_fixture": "Retain exact original bytes.",
+    "temporary_github_artifacts": "Retire after this published summary; subsequent development runs need fresh original controls when artifacts have expired or been removed.",
+    "user_study_data": "Untouched; not covered by software-development cleanup.",
+    "whole_goal_complete": false
+  }
 }
