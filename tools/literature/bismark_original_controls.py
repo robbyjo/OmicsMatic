@@ -86,11 +86,15 @@ def main():
         bismark = packages["bismark-" + binding["bismark"]]
         aligner = packages[binding["aligner"]]
         engine = "--bowtie2" if binding["aligner"].startswith("bowtie2-") else "--bowtie1"
-        samtools = packages["samtools-1.9-strelka2910"] / "libexec/samtools"
+        samtools = setup.safe_path(binding["samtools"])
+        if setup.pin(samtools) != binding["samtools_pin"]:
+            raise ValueError("Original source-built SAMtools1.9 executable changed")
         environment = {"PATH": str(aligner) + ":" + binding["python_directory"] + ":/usr/bin:/bin",
                        "HOME": str(root), "TMPDIR": str(root), "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8",
                        "TZ": "UTC", "OMP_NUM_THREADS": "1", "PYTHONNOUSERSITE": "1",
                        "PYTHONDONTWRITEBYTECODE": "1", "PERL_HASH_SEED": "0", "PERL_PERTURB_KEYS": "0"}
+        if binding["tbb_library_directory"] is not None:
+            environment["LD_LIBRARY_PATH"] = str(setup.safe_path(binding["tbb_library_directory"]))
         processes = root / "processes"
         processes.mkdir()
         serial = 0
@@ -173,6 +177,7 @@ def main():
                          "bismark": binding["bismark"], "aligner": binding["aligner"], "outputs": outputs,
                          "reference": "genome/reference.fa", "reference_index": "genome/reference.fa.fai",
                          "whole_input_pairs": read_counts["read1"], "subset_performed": False,
+                         "source_findings": binding["source_findings"],
                          "native_adapter_qualified": False, "YAP_two_pass_qualified": False})
         print("Whole original source controls passed; native adapter and YAP two-pass qualification remain separate")
         return 0

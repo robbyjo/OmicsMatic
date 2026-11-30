@@ -28,6 +28,10 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/main/resources/org/jlinalg/omics/bismark/
+            /tools/literature/bismark_original_controls.py
       - name: Separate exact upstream runtime setup
         run: >-
           python3 -B src/main/resources/org/jlinalg/omics/bismark/prepare_runtime.py
@@ -49,6 +53,8 @@ jobs:
           path: |
             ${{ runner.temp }}/bismark-runtime/INSTALL-PLAN.json
             ${{ runner.temp }}/bismark-runtime/probe-*
+            ${{ runner.temp }}/bismark-runtime/build-*
+            ${{ runner.temp }}/bismark-runtime/SOURCE-FINDINGS.json
             ${{ runner.temp }}/bismark-runtime/runtime-binding.json
             ${{ runner.temp }}/bismark-runtime/COMPLETED.json
             ${{ runner.temp }}/bismark-runtime/FAILURE.json
@@ -62,6 +68,10 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+          sparse-checkout: |
+            src
+            gradle
+            tools/literature
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
@@ -75,8 +85,14 @@ jobs:
           JLINALG_BISMARK_ORIGINAL_CONTROLS: ${{ runner.temp }}/original-controls
         run: >-
           bash gradlew test --tests 'org.jlinalg.sequence.Bismark*'
-          --tests 'org.jlinalg.cli.BismarkOriginalControlsTest'
+          --tests 'org.jlinalg.cli.Bismark*'
           executableJar --no-daemon --console plain
+      - name: Actual packaged native cohort and negative controls
+        run: >-
+          python3 -B tools/literature/bismark_audit_controls.py
+          --controls '${{ runner.temp }}/original-controls'
+          --jar build/cli/omicsmatic-0.4.1.jar
+          --out build/bismark-packaged-controls
       - name: Upload temporary native check reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -86,3 +102,9 @@ jobs:
           if-no-files-found: warn
           path: |
             build/test-results/test/TEST-*Bismark*.xml
+            build/bismark-packaged-controls/COMPLETED.json
+            build/bismark-packaged-controls/*.stdout
+            build/bismark-packaged-controls/*.stderr
+            build/bismark-packaged-controls/positive/COMPLETED.json
+            build/bismark-packaged-controls/positive/WARNINGS.md
+            build/bismark-packaged-controls/negative/FAILURE.json

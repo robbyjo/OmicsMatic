@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "status": "NATIVE_CROSS_REPORT_RECONCILIATION_TESTED_ORIGINAL_LINUX_QUALIFICATION_PENDING",
+  "status": "PACKAGED_NATIVE_COHORT_AUDIT_TESTED_CORRECTED_ORIGINAL_LINUX_SETUP_PENDING",
   "date": "2026-11-30",
-  "base_commit": "e9dbbef02fdf8438e4727257fbea35f11602cdb0",
+  "base_commit": "e86f4da8b9d5fa1897a78281ae9b4f0cf6d127c7",
   "research_goal_paused": false,
   "whole_goal_complete": false,
   "validation": {
     "tests": {
-      "tests": 24,
+      "tests": 30,
       "failures": 0,
       "errors": 0,
-      "skipped": 0
+      "skipped": 1
     },
     "sources": {
       "src/main/java/org/jlinalg/sequence/SomaticPaperCriteria.java": {
@@ -32,6 +32,18 @@
       "src/test/java/org/jlinalg/sequence/BismarkCytosinesTest.java": {
         "bytes": 10864,
         "sha256": "12d30267886857988f65d3b67c30f9469bf04148cf88def10f3a77b8187f9c58"
+      },
+      "src/main/java/org/jlinalg/cli/BismarkToolsCli.java": {
+        "bytes": 14432,
+        "sha256": "dd6778ea5f1d3924719edb2cda3c7b1c303982425cb7fd64e2c7d9f77c383ed3"
+      },
+      "src/test/java/org/jlinalg/cli/BismarkToolsCliTest.java": {
+        "bytes": 6120,
+        "sha256": "7e4c4a1d2432e8fd0d48dca1248b7febb5532f4b1e8a8303eba34c9dad2379a2"
+      },
+      "src/test/java/org/jlinalg/cli/BismarkOriginalControlsTest.java": {
+        "bytes": 4016,
+        "sha256": "235b19efc88a27cd7ccad384044087f22944d95a79e3739228c58c0cafc3cf8b"
       }
     },
     "original_archives": {
@@ -64,20 +76,42 @@
         "status": "COMPLETE_ORIGINAL_ARCHIVE_AND_EVERY_PAYLOAD_ENTRY_MATCH",
         "entries": 82,
         "symlinks": 0
+      },
+      "samtools-1.9-source": {
+        "status": "COMPLETE_OFFICIAL_SOURCE_RELEASE_INTAKE_AND_PAYLOAD_PINNING",
+        "entries": 786
+      },
+      "tbb-2020.3": {
+        "status": "COMPLETE_OFFICIAL_RUNTIME_RELEASE_INTAKE_AND_PAYLOAD_PINNING",
+        "entries": 582
       }
     },
     "upstream_runtime_executed": false,
-    "full_project_test_suite_run": false
+    "full_project_test_suite_run": false,
+    "full_project_compiled": true,
+    "packaged_native_cases": {
+      "whole_two_pair_cohort": 0,
+      "incomplete_last_pair_no_complete_result": 2,
+      "separate_setup_export_no_installation": 0
+    },
+    "producing_jar": {
+      "bytes": 237847136,
+      "sha256": "653fd216e7c8335e4fcad54cb2dd835a91874bb1303d88052cfe270b56e42243"
+    },
+    "jar_generated_software_output_disposable_after_validation_and_publication": true
   },
-  "validation_scope": "Three related production classes compiled with release 17 and -Xlint:all -Werror; both Bismark component test classes ran under Java 21. This is not a full project build, full test-suite, upstream-runtime or packaged CLI validation.",
+  "validation_scope": "Complete project production and test sources compiled with release 17 and warnings as errors under Java21. Twenty-nine focused native tests passed and one original-Linux-output integration test skipped locally because its required artifacts were absent. Actual packaged native positive-cohort, incomplete-final-pair rejection and separate setup-export controls passed. Full project test suite and upstream mapping adapter remain unqualified.",
   "test_harness": {
     "gradle_version": "9.7.1",
     "build_definition": "plugins { id 'java' }\nrepositories { mavenCentral() }\ndependencies {\n implementation 'com.github.samtools:htsjdk:5.0.0'\n testImplementation platform('org.junit:junit-bom:5.13.4')\n testImplementation 'org.junit.jupiter:junit-jupiter'\n testRuntimeOnly 'org.junit.platform:junit-platform-launcher'\n}\nsourceSets {\n main.java { setSrcDirs(['<checkout>/src/main/java']); setIncludes(['org/jlinalg/sequence/SomaticPaperCriteria.java', 'org/jlinalg/sequence/BismarkPaperCriteria.java', 'org/jlinalg/sequence/BismarkCytosines.java']) }\n test.java { setSrcDirs(['<checkout>/src/test/java']); setIncludes(['org/jlinalg/sequence/BismarkPaperCriteriaTest.java', 'org/jlinalg/sequence/BismarkCytosinesTest.java']) }\n}\ntasks.withType(JavaCompile).configureEach { options.release=17; options.encoding='UTF-8'; options.compilerArgs+=['-Xlint:all','-Werror'] }\ntest { useJUnitPlatform(); maxParallelForks=1 }\n",
     "task": "test --no-daemon"
   },
   "samtools_profile_check": {
-    "status": "MATCHES_COMPLETE_COMMITTED_STRELKA2_PROFILE_METADATA",
-    "archive_downloaded_or_executed_in_this_checkpoint": false
+    "status": "EARLIER_VERSION_LABEL_CORRECTED_BY_ACTUAL_ORIGINAL_VERSION_PROBE",
+    "original_strelka_release_executable_reports": "samtools1.6/htslib1.7",
+    "this_is_not_samtools1_9": true,
+    "historical_profile_key": "samtools-1.6-strelka2910",
+    "replacement": "Complete official SAMtools1.9 source including HTSlib1.9; unmodified private build and Linux probes pending"
   },
   "resources": {
     "src/main/resources/org/jlinalg/omics/bismark/LICENSE-Bismark.txt": {
@@ -96,13 +130,41 @@
       "bytes": 35147,
       "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
     },
+    "src/main/resources/org/jlinalg/omics/bismark/LICENSE-samtools-1.9-source-htslib-1.9_LICENSE.txt": {
+      "bytes": 3540,
+      "sha256": "927b4d48e8e9ecd82f534c2b31b894b728bc09eee3c473170727538f5b2b5b75"
+    },
+    "src/main/resources/org/jlinalg/omics/bismark/LICENSE-samtools-1.9-source-LICENSE.txt": {
+      "bytes": 1706,
+      "sha256": "7b10a95276d06428ced81a4a220b4be61b9d9ec8b7e1c7420749c30665fda7d8"
+    },
+    "src/main/resources/org/jlinalg/omics/bismark/LICENSE-samtools-1.9-source-lz4_LICENSE.txt": {
+      "bytes": 1311,
+      "sha256": "d15d99c8dc6b0ec22174c0e563a95bc40f9363ca7f9d9d793bb5c5a8e8d0af71"
+    },
+    "src/main/resources/org/jlinalg/omics/bismark/LICENSE-tbb-2020.3-pstl_LICENSE.txt.txt": {
+      "bytes": 12262,
+      "sha256": "9e45e856bedccee9f67254082ca11851d954de2fed7448c4bed19ad9aab99a91"
+    },
+    "src/main/resources/org/jlinalg/omics/bismark/LICENSE-tbb-2020.3-pstl_third-party-programs.txt.txt": {
+      "bytes": 18752,
+      "sha256": "63871b362703e8b775391f65ee5ff70892d46df5a7ab7faa2cd68992f66c82ca"
+    },
+    "src/main/resources/org/jlinalg/omics/bismark/LICENSE-tbb-2020.3-tbb_LICENSE.txt": {
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "src/main/resources/org/jlinalg/omics/bismark/LICENSE-tbb-2020.3-tbb_third-party-programs.txt.txt": {
+      "bytes": 15991,
+      "sha256": "d7149aada5fb5857de13260d0ec702c0e9029eacd57a7e76d29672c2805cb993"
+    },
     "src/main/resources/org/jlinalg/omics/bismark/prepare_runtime.py": {
-      "bytes": 13204,
-      "sha256": "9119991a480515bc57462c9a93d5a2dae1f557492be4a1533686bc3fdb9061db"
+      "bytes": 15587,
+      "sha256": "a97b60eb2fa52d29b3f3200b5606fca48388a08281552fce6faa0de2ebdda769"
     },
     "src/main/resources/org/jlinalg/omics/bismark/PROFILES.json": {
-      "bytes": 104789,
-      "sha256": "ccac6a77677946f68ae40f25cbec7e4d6aa393f26fb395f2da66ef511d058dae"
+      "bytes": 402417,
+      "sha256": "3d9de2c51126b390c708d91b585be66cf4b5af1c8fa669960c97809888bbaa43"
     }
   },
   "warnings": [
@@ -125,6 +187,21 @@
       "code": "ORIGINAL_CONTROLS_PENDING",
       "message": "Per-site reconciliation passed authored tests; comparison to original upstream output and packaged adapter qualification remain pending.",
       "next_action": "Run the manual hosted Linux workflow and inspect all five original profile outputs plus native reconciliation; preserve exact failures without patching upstream."
+    },
+    {
+      "code": "WRONG_SAMTOOLS_VERSION",
+      "message": "Original Strelka executable reports SAMtools1.6 and HTSlib1.7, not1.9; initial upstream analyses were skipped (exit3).",
+      "next_action": "Use the genuine pinned SAMtools1.9 source release and successful private build/probes. Never relabel or substitute the1.6 binary."
+    },
+    {
+      "code": "UPSTREAM_ARCHIVE_BANNER_DISCREPANCY",
+      "message": "Unmodified official Bismark tag0.20.0 mapper reportsv0.19.1, confirmed against the original source. The profile records both identities.",
+      "next_action": "Preserve original archive/code and banner discrepancy; exact paper patch remains unresolved. Do not patch the banner or claim the archive establishes a paper-exact0.20 patch."
+    },
+    {
+      "code": "LEGACY_TBB_PREREQUISITE",
+      "message": "Original Bowtie2.3.0 cannot load withoutlibtbb.so.2 on the hosted image.",
+      "next_action": "Use the complete pinned TBB2020.3 legacy runtime with its original library names in a private explicit load path; skip analysis if that prerequisite is forbidden or unavailable."
     }
   ],
   "catalog_totals_unchanged": {
@@ -142,13 +219,19 @@
   "environment_update": "ENVIRONMENT-UPDATE.json",
   "upstream_qualification_workflow": {
     "path": ".github/workflows/bismark-validation.yml",
-    "status": "PREPARED_NOT_EXECUTED",
+    "status": "INITIAL_RUN_SKIPPED_UPSTREAM_ANALYSIS_CORRECTED_SETUP_READY_FOR_NEW_RUN",
     "original_profiles": 5,
     "whole_public_controls_per_profile": 3,
     "native_integration_test": "org.jlinalg.cli.BismarkOriginalControlsTest",
-    "integration_test_not_yet_compiled_or_executed": true,
+    "integration_test_not_yet_compiled_or_executed": false,
     "YAP_two_pass_qualified": false,
-    "resource_lifetime": "Temporary software controls only, artifact retention one day; delete after inspected summary is published"
+    "resource_lifetime": "Temporary software controls only, artifact retention one day; delete after inspected summary is published",
+    "initial_run_id": 46363128864,
+    "initial_run_head": "e86f4da8b9d5fa1897a78281ae9b4f0cf6d127c7",
+    "initial_run_url": "https://github.com/robbyjo/OmicsMatic/actions/runs/46363128864",
+    "initial_original_analyses_started": false,
+    "integration_test_compiled_but_skipped_locally": true,
+    "sparse_checkout_added": true
   },
   "staged_tested_source_identities": {
     "src/main/java/org/jlinalg/sequence/SomaticPaperCriteria.java": {
@@ -170,7 +253,19 @@
     "src/test/java/org/jlinalg/sequence/BismarkCytosinesTest.java": {
       "bytes": 10864,
       "sha256": "12d30267886857988f65d3b67c30f9469bf04148cf88def10f3a77b8187f9c58"
+    },
+    "src/main/java/org/jlinalg/cli/BismarkToolsCli.java": {
+      "bytes": 14432,
+      "sha256": "dd6778ea5f1d3924719edb2cda3c7b1c303982425cb7fd64e2c7d9f77c383ed3"
+    },
+    "src/test/java/org/jlinalg/cli/BismarkToolsCliTest.java": {
+      "bytes": 6120,
+      "sha256": "7e4c4a1d2432e8fd0d48dca1248b7febb5532f4b1e8a8303eba34c9dad2379a2"
+    },
+    "src/test/java/org/jlinalg/cli/BismarkOriginalControlsTest.java": {
+      "bytes": 4016,
+      "sha256": "235b19efc88a27cd7ccad384044087f22944d95a79e3739228c58c0cafc3cf8b"
     }
   },
-  "source_identity_note": "Local exact compiler-input hashes are under validation.sources; staged hashes identify Git-normalized source bytes. Only CRLF/LF normalization differs."
+  "source_identity_note": "validation.sources identifies local tested compiler inputs; staged_tested_source_identities identifies Git-normalized source bytes. Only CRLF/LF normalization differs."
 }

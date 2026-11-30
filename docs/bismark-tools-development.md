@@ -1,0 +1,55 @@
+# Bismark integration in development
+
+**The upstream adapter and catalog admission are pending.** The native Java
+component audits existing complete Bismark coverage/genome-wide report cohorts.
+It does not execute Bismark or reproduce a paper. Use its explicit class entry
+point from a newly built project JAR:
+
+```text
+java -cp omicsmatic-0.4.1.jar org.jlinalg.cli.BismarkToolsCli --audit-request request.json --out NEW_DIRECTORY
+java -cp omicsmatic-0.4.1.jar org.jlinalg.cli.BismarkToolsCli --export-setup NEW_DIRECTORY
+```
+
+Supply absolute canonical paths and every report pair in this request schema:
+
+```json
+{
+  "schema_version": 1,
+  "reference": {"fasta": "/data/reference.fa", "fai": "/data/reference.fa.fai"},
+  "coordinates": {"coverage": "ONE_BASED", "genome_wide": "ONE_BASED"},
+  "contexts": "ALL_CX",
+  "limits": {
+    "report_pairs": 1, "records_per_report": 1000000000,
+    "file_bytes": 100000000000, "total_input_bytes": 300000000000,
+    "contig_bases": 1000000000
+  },
+  "report_pairs": [{
+    "id": "declared-sample", "coverage": "/data/sample.bismark.cov.gz",
+    "genome_wide": "/data/sample.CX_report.txt.gz"
+  }]
+}
+```
+
+`CG_ONLY` is an explicit alternative to `ALL_CX`; coverage and genome-wide
+coordinates independently accept `ONE_BASED` or `ZERO_BASED`. Set capacities
+for the entire input cohort. Gzip and plain files are detected from their bytes.
+The reference index is checked against the complete original FASTA. Every
+eligible genome-wide site, including uncovered zero/zero rows, is required.
+Per-site strand and counts must reconcile; identical global totals are
+insufficient. Original three-base boundary exclusions remain explicit warnings.
+
+**Failures and next actions:** exit 2/`FAIL2` means no complete cohort result.
+Read `FAILURE.json` and `WARNINGS.md`, correct the original reference/index,
+coordinate/context declaration, data or capacity, and use a new output path.
+Partial captured files are retained. Never remove samples or repair rows to
+make an audit pass. Empty coverage is retained and does not establish biological
+absence. No saved-execution authentication is claimed.
+
+Setup exports pinned original package manifests, licence notices and a separate
+installer. It never runs during audit. Where installation is permitted, execute
+the exported setup command in an authorized Linux x86_64 environment. Missing or
+forbidden dependencies yield exit 3/`SKIP3`: skip dependent upstream analysis
+and request the exact permitted offline prerequisites. Keep local WSL disabled.
+The paper labels `0.20`/`2.3` do not establish exact patches. The deposited YAP
+two-pass template names Bowtie1 while its primary Methods name Bowtie2; an
+explicit engine decision and two-pass qualification remain necessary.

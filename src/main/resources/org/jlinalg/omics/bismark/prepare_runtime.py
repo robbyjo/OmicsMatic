@@ -85,13 +85,13 @@ def install_archive(archive, destination, profile):
 
     def member(name, kind, mode, source=None):
         name = name.rstrip("/")
-        if name == root:
+        if root and name == root:
             if kind != "directory":
                 raise ValueError("Non-directory archive root")
             return
-        if not name.startswith(root + "/"):
+        if root and not name.startswith(root + "/"):
             raise ValueError("Archive member outside original root")
-        relative = name[len(root) + 1:]
+        relative = name[len(root) + 1:] if root else name
         parts = PurePosixPath(relative).parts
         if not relative or ".." in parts or relative.startswith("/") or "\\" in relative or relative in seen:
             raise ValueError("Unsafe or duplicated original archive member")
@@ -191,8 +191,9 @@ def main():
         root = candidate
         profiles = json.loads(Path(__file__).with_name("PROFILES.json").read_text())["packages"]
         keys = list(dict.fromkeys(["bismark-" + args.bismark, args.aligner,
-                    "samtools-1.9-strelka2910"] + (["bowtie2-2.4.1"] if args.include_public_controls else [])))
-        present = {name: shutil.which(name) for name in ("perl", "python", "python3", "gzip", "sort", "setsid", "prlimit")}
+                    "samtools-1.9-source"] + (["tbb-2020.3"] if args.aligner == "bowtie2-2.3.0" else [])
+                    + (["bowtie2-2.4.1"] if args.include_public_controls else [])))
+        present = {name: shutil.which(name) for name in ("perl", "python", "python3", "gzip", "sort", "setsid", "prlimit", "make", "cc", "ar", "ranlib")}
         write_json(root / "INSTALL-PLAN.json", {"separate_setup_only": True, "analysis_performed": False,
                    "platform": platform.platform(), "existing_programs": present,
                    "packages": {key: {k: profiles[key][k] for k in ("url", "archive")} for key in keys},
@@ -210,11 +211,28 @@ def main():
             install_archive(archive, packages / key, profiles[key])
         bismark = packages / ("bismark-" + args.bismark)
         aligner = packages / args.aligner
-        samtools = packages / "samtools-1.9-strelka2910" / "libexec/samtools"
+        library_directory = str(packages / "tbb-2020.3/tbb/lib/intel64/gcc4.8") if "tbb-2020.3" in keys else None
+        source = root / "samtools-build"
+        shutil.copytree(packages / "samtools-1.9-source", source)
+        prefix = root / "samtools-1.9"
+        build_environment = {"PATH": str(Path(present["python"]).parent) + ":/usr/bin:/bin",
+                             "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8", "TZ": "UTC", "HOME": str(root),
+                             "PYTHONDONTWRITEBYTECODE": "1", "PYTHONNOUSERSITE": "1"}
+        for i, command in enumerate([[str(source / "configure"), "--prefix=" + str(prefix)],
+                                      [present["make"], "-j2"], [present["make"], "install"]]):
+            with (root / ("build-%d.stdout" % i)).open("xb") as stdout, (root / ("build-%d.stderr" % i)).open("xb") as stderr:
+                result = subprocess.run(command, cwd=source, env=build_environment,
+                                        stdout=stdout, stderr=stderr, timeout=600, check=False)
+            write_json(root / ("build-%d.json" % i), {"argv": command, "exit_code": result.returncode})
+            if result.returncode:
+                raise Unavailable("Original unmodified SAMtools1.9 build failed; inspect build-%d logs and supply permitted compiler/development prerequisites" % i)
+        samtools = prefix / "bin/samtools"
         engine = "bowtie2" if args.aligner.startswith("bowtie2-") else "bowtie"
         environment = {"PATH": str(aligner) + ":" + str(Path(present["python"]).parent) + ":/usr/bin:/bin",
                        "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8", "TZ": "UTC", "HOME": str(root),
                        "OMP_NUM_THREADS": "1", "PYTHONNOUSERSITE": "1", "PYTHONDONTWRITEBYTECODE": "1"}
+        if library_directory is not None:
+            environment["LD_LIBRARY_PATH"] = library_directory
         commands = [[present["perl"], str(bismark / "bismark"), "--version"],
                     [str(aligner / engine), "--version"], [str(samtools), "--version"]]
         for i, command in enumerate(commands):
@@ -226,14 +244,23 @@ def main():
             if result.returncode:
                 raise Unavailable("Original runtime version/load probe failed; inspect probe-%d stderr" % i)
             text = (result.stdout + result.stderr).decode("utf-8", errors="strict")
-            version = args.bismark if i == 0 else args.aligner.rsplit("-", 1)[1] if i == 1 else "1.9"
-            if not re.search(r"(?<![0-9.])v?" + re.escape(version) + r"(?![0-9.])", text):
+            version = profiles["bismark-" + args.bismark]["reported_mapper_version"] if i == 0 else args.aligner.rsplit("-", 1)[1] if i == 1 else "1.9"
+            pattern = (r"^\s*Bismark Version:\s*v?" + re.escape(version) + r"\s*$" if i == 0 else
+                       r"^[^\r\n]+ version " + re.escape(version) + r"\s*$" if i == 1 else
+                       r"^samtools " + re.escape(version) + r"\s*$")
+            if not re.search(pattern, text, re.MULTILINE):
                 raise Unavailable("Version probe does not establish exact declared runtime " + version)
         for key in keys:
             verify_payload(packages / key, profiles[key])
+        warning = profiles["bismark-" + args.bismark].get("version_discrepancy")
+        write_json(root / "SOURCE-FINDINGS.json", {"bismark_tag_banner_discrepancy": warning,
+                   "paper_patch_resolved": False, "samtools_built_from_complete_original_1_9_source": True,
+                   "legacy_tbb_library_directory": library_directory, "upstream_files_patched": False})
         write_json(root / "runtime-binding.json", {"schema_version": 1, "bismark": args.bismark,
                    "aligner": args.aligner, "packages": {key: str(packages / key) for key in keys},
                    "perl": present["perl"], "python_directory": str(Path(present["python"]).parent),
+                   "samtools": str(samtools), "samtools_pin": pin(samtools),
+                   "tbb_library_directory": library_directory, "source_findings": warning,
                    "profiles_sha256": pin(Path(__file__).with_name("PROFILES.json"))["sha256"],
                    "qualification": "EXACT_PAYLOADS_AND_VERSION_LOAD_PROBES_ONLY"})
         write_json(root / "COMPLETED.json", {"status": "PINNED_ORIGINAL_RUNTIME_SETUP_COMPLETE",
