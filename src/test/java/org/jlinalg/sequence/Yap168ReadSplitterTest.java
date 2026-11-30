@@ -73,4 +73,15 @@ class Yap168ReadSplitterTest {
         assertThrows(FileAlreadyExistsException.class,()->split(source,output,false,new Parameters(0,2,2,1),LIMITS,()->{}));assertEquals("existing",Files.readString(output));
         assertThrows(java.util.concurrent.CancellationException.class,()->split(source,temp.resolve("cancel"),false,new Parameters(0,2,2,1),LIMITS,()->{throw new java.util.concurrent.CancellationException("controlled");}));
     }
+    @Test void mismatchedRepeatedDescriptionsFailEvenWhenTheReadWouldBeSkipped()throws Exception {
+        Path source=input("@first\nACGT\n+different\nIIII\n");
+        assertThrows(IOException.class,()->split(source,temp.resolve("bad-plus"),false,new Parameters(0,40,40,30),LIMITS,()->{}));
+        Path valid=temp.resolve("matching.fq");Files.writeString(valid,"@name with comment\nACGT\n+name with comment\nIIII\n");
+        assertEquals(3,split(valid,temp.resolve("matching-output"),false,new Parameters(0,1,1,1),LIMITS,()->{}).emittedRecords());
+    }
+    @Test void trailingGarbageIsNotAdmittedAfterAValidGzipMember()throws Exception {
+        Path source=temp.resolve("trailing.gz");try(var out=new GZIPOutputStream(Files.newOutputStream(source))){out.write(record("whole","ACGTACGT").getBytes(StandardCharsets.US_ASCII));}
+        Files.write(source,"deliberate-invalid-trailing-data".getBytes(StandardCharsets.US_ASCII),StandardOpenOption.APPEND);
+        assertThrows(IOException.class,()->split(source,temp.resolve("trailing-output"),false,new Parameters(0,2,2,1),LIMITS,()->{}));
+    }
 }

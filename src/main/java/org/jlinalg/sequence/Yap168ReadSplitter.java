@@ -6,8 +6,8 @@ import java.math.BigInteger;
 import java.nio.charset.*;
 import java.nio.file.*;
 import java.util.Objects;
-import java.util.zip.GZIPInputStream;
 import java.util.zip.GZIPOutputStream;
+import org.apache.commons.compress.compressors.gzip.GzipCompressorInputStream;
 
 /** cemba_data1.6.8 split_fastq_reads, with complete explicit FASTQ capacities.
  * Original method copyright2018-2020 Hanqing Liu, MIT; retain the packaged
@@ -72,7 +72,7 @@ public final class Yap168ReadSplitter {
         final char[] buffer=new char[65536];
         Records(Path file,long maximum,int characters)throws IOException {
             this.maximum=maximum;this.characters=characters;var raw=new BufferedInputStream(Files.newInputStream(file));raw.mark(2);int first=raw.read(),second=raw.read();raw.reset();
-            try{input=new InputStreamReader(first==31&&second==139?new GZIPInputStream(raw):raw,
+            try{input=new InputStreamReader(first==31&&second==139?GzipCompressorInputStream.builder().setInputStream(raw).setDecompressConcatenated(true).get():raw,
                     StandardCharsets.US_ASCII.newDecoder().onMalformedInput(CodingErrorAction.REPORT).onUnmappableCharacter(CodingErrorAction.REPORT));}
             catch(IOException|RuntimeException failure){raw.close();throw failure;}
         }
@@ -92,6 +92,7 @@ public final class Yap168ReadSplitter {
             String sequence=line(cancellation),plus=line(cancellation),quality=line(cancellation);
             if(!name.startsWith("@")||sequence==null||plus==null||!plus.startsWith("+")||quality==null||sequence.length()!=quality.length())
                 throw new IOException("Require complete original unwrapped ASCII FASTQ records with equal sequence/quality lengths");
+            if(plus.length()>1&&!plus.substring(1).equals(name.substring(1)))throw new IOException("Original FASTQ repeated sequence descriptions differ; the second description must be empty or equal to the complete first description");
             return new Record(name.substring(1),sequence,quality);
         }
         @Override public void close()throws IOException{input.close();}
