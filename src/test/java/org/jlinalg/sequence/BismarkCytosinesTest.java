@@ -119,4 +119,25 @@ class BismarkCytosinesTest {
             assertThrows(IOException.class,()->reconcile(covered,genome));
         }
     }
+    @Test void original020FinalBaseExclusionRequiresExactReleaseAndRetainsCoveredCallsUnassessed()throws IOException {
+        var r=reference("one","ACG");Path sparse=file("one\t3\t3\t50\t1\t1\n",false),empty=file("",false);
+        for(Release release:new Release[]{Release.BISMARK_0_20_0_TAG,Release.BISMARK_0_20_1}) {
+            var covered=inspectCoverage(sparse,r.fasta,r.dictionary,Coordinates.ONE_BASED,Contexts.ALL_CX,release,1,1000,1000,()->{});
+            var genome=inspectGenomeWide(empty,r.fasta,r.dictionary,Coordinates.ONE_BASED,Contexts.ALL_CX,release,0,1000,1000,()->{});
+            assertEquals(1,covered.sourceExcludedBoundaryRows());assertEquals(0,covered.boundaryRowsWithoutThreeBaseContext());assertEquals(1,covered.methylated());assertEquals(1,covered.unmethylated());assertEquals(Map.of("CG",1L),covered.contexts());assertDoesNotThrow(()->reconcile(covered,genome));
+        }
+        assertThrows(IOException.class,()->inspectGenomeWide(empty,r.fasta,r.dictionary,Coordinates.ONE_BASED,Contexts.ALL_CX,Release.BISMARK_0_16_2,1,1000,1000,()->{}));
+    }
+    @Test void exact020PopulationStillRefusesEarlierPrefixesAndExtraFinalBaseRows()throws IOException {
+        var r=reference("one","ACGTACG");String both="one\t2\t+\t0\t0\tCG\tCGT\none\t3\t-\t0\t0\tCG\tCGT\n";
+        Path good=file(both,false),shorter=file(both.substring(0,both.indexOf("one\t3")),false),extra=file(both+"one\t7\t-\t0\t0\tCG\tCGT\n",false);
+        assertEquals(2,inspectGenomeWide(good,r.fasta,r.dictionary,Coordinates.ONE_BASED,Contexts.ALL_CX,Release.BISMARK_0_20_1,3,1000,1000,()->{}).records());
+        for(Path bad:List.of(shorter,extra))assertThrows(IOException.class,()->inspectGenomeWide(bad,r.fasta,r.dictionary,Coordinates.ONE_BASED,Contexts.ALL_CX,Release.BISMARK_0_20_1,3,1000,1000,()->{}));
+        assertThrows(IOException.class,()->inspectGenomeWide(good,r.fasta,r.dictionary,Coordinates.ONE_BASED,Contexts.ALL_CX,Release.BISMARK_0_16_2,3,1000,1000,()->{}));
+    }
+    @Test void source020FinalBaseRuleIsUnconditionalAlsoForChhContext()throws IOException {
+        var r=reference("one","ATTG");Path empty=file("",false),legacy=file("one\t4\t-\t0\t0\tCHH\tCAA\n",false);
+        assertEquals(1,inspectGenomeWide(legacy,r.fasta,r.dictionary,Coordinates.ONE_BASED,Contexts.ALL_CX,Release.BISMARK_0_16_2,1,1000,1000,()->{}).records());
+        assertEquals(0,inspectGenomeWide(empty,r.fasta,r.dictionary,Coordinates.ONE_BASED,Contexts.ALL_CX,Release.BISMARK_0_20_1,1,1000,1000,()->{}).records());
+    }
 }

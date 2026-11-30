@@ -3,10 +3,13 @@
 package org.jlinalg.sequence;
 
 import htsjdk.samtools.reference.FastaSequenceIndex;
-import htsjdk.samtools.reference.FastaSequenceIndexCreator;
-import java.io.IOException;
+import java.io.*;
+import java.nio.ByteBuffer;
+import java.nio.charset.CodingErrorAction;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.HashSet;
 
 /** Native Java FASTA byte-offset indexes, including actual LF/CRLF line widths. */
 public final class FastaIndexes {
@@ -17,12 +20,76 @@ public final class FastaIndexes {
             int first = stream.read(), second = stream.read();
             if (first == 0x1f && second == 0x8b) throw new IOException("Native index validation requires uncompressed FASTA; compressed FASTA needs a separate .gzi-aware workflow");
         }
-        try {
-            FastaSequenceIndex index = FastaSequenceIndexCreator.buildFromFasta(reference);
-            if (index.size() == 0) throw new IOException("Reference FASTA has no indexed sequences");
-            for (var entry : index) if (entry.getSize() <= 0) throw new IOException("Reference sequence is empty: " + entry.getContig());
-            return index;
-        } catch (RuntimeException failure) { throw new IOException("Invalid FASTA structure: " + failure.getMessage(), failure); }
+        // HTSJDK5's creator indexes an empty byte array for a trailing blank
+        // line in the original complete Bowtie2 lambda reference. Count exact
+        // original byte offsets here instead of rewriting/filtering that input.
+        // A short sequence line or blank separator ends a contig's sequence;
+        // bases cannot resume before another header. CRLF widths are literal.
+        var rows=new StringBuilder();var names=new HashSet<String>();String name=null;
+        long length=0,location=0;int lineBases=0,lineBytes=0;boolean ended=false;
+        try(var input=new Lines(reference)) {
+            for(Line line;(line=input.next())!=null;) {
+                if(line.header!=null) {
+                    if(name!=null)append(rows,name,length,location,lineBases,lineBytes);
+                    name=line.header;if(!names.add(name))throw new IOException("Duplicate FASTA reference sequence: "+name);
+                    length=0;location=input.position;lineBases=0;lineBytes=0;ended=false;
+                }else if(line.bases==0) {
+                    if(name!=null)ended=true;
+                }else {
+                    if(name==null||ended)throw new IOException("FASTA sequence resumes after a blank/short line or lacks a header");
+                    if(lineBases==0){lineBases=line.bases;lineBytes=line.width;}
+                    else if(line.width>lineBytes||line.bases>lineBases)throw new IOException("Inconsistent FASTA sequence line width in "+name);
+                    else if(line.width<lineBytes||line.bases<lineBases)ended=true;
+                    length=Math.addExact(length,line.bases);
+                }
+            }
+            if(name!=null)append(rows,name,length,location,lineBases,lineBytes);
+            if(names.isEmpty())throw new IOException("Reference FASTA has no indexed sequences");
+            return new FastaSequenceIndex(new ByteArrayInputStream(rows.toString().getBytes(StandardCharsets.UTF_8)));
+        }catch(ArithmeticException failure){throw new IOException("FASTA index exceeds coordinate/line capacity",failure);}
+    }
+    private static void append(StringBuilder rows,String name,long bases,long location,int lineBases,int lineBytes)throws IOException {
+        if(bases==0)throw new IOException("Reference sequence is empty: "+name);
+        rows.append(name).append('\t').append(bases).append('\t').append(location).append('\t').append(lineBases).append('\t').append(lineBytes).append('\n');
+    }
+    private record Line(String header,int bases,int width) { }
+    private static final class Lines implements AutoCloseable {
+        final InputStream input;final byte[] buffer=new byte[65536];int cursor,available;long position;
+        Lines(Path path)throws IOException{input=Files.newInputStream(path);}
+        int nextByte()throws IOException {
+            if(cursor==available){available=input.read(buffer);cursor=0;if(available<0){available=0;return -1;}}
+            position=Math.addExact(position,1);return buffer[cursor++]&255;
+        }
+        Line next()throws IOException {
+            int value=nextByte();if(value<0)return null;boolean header=value=='>';int width=0,bases=0;boolean cr=false;
+            var token=header?new ByteArrayOutputStream():null;boolean nameEnded=false;
+            while(value>=0&&value!='\n') {
+                width=Math.addExact(width,1);
+                if(cr)throw new IOException("FASTA carriage return is not followed by newline");
+                if(value=='\r')cr=true;
+                else if(header) {
+                    if(width>1&&!nameEnded) {
+                        if(value==' '||value=='\t'){if(token.size()>0)nameEnded=true;}
+                        else {if(value<33)throw new IOException("Control character in FASTA header");if(token.size()==1048576)throw new IOException("FASTA name exceeds index capacity");token.write(value);}
+                    }
+                }else {
+                    if(value<33||value>126)throw new IOException("Non-graphic/whitespace sequence byte in uncompressed FASTA");
+                    bases=Math.addExact(bases,1);
+                }
+                value=nextByte();
+            }
+            if(cr&&value!='\n')throw new IOException("FASTA carriage return is not followed by newline");
+            // HTSlib1.9 counts a final virtual LF even at EOF. With a single
+            // unterminated line this preserves its original FAI width field.
+            width=Math.addExact(width,1);
+            if(header) {
+                if(token.size()==0)throw new IOException("Empty FASTA sequence name");
+                String name=StandardCharsets.UTF_8.newDecoder().onMalformedInput(CodingErrorAction.REPORT).onUnmappableCharacter(CodingErrorAction.REPORT).decode(ByteBuffer.wrap(token.toByteArray())).toString();
+                return new Line(name,0,width);
+            }
+            return new Line(null,bases,width);
+        }
+        public void close()throws IOException{input.close();}
     }
     public static void validate(Path reference, Path fai) throws IOException {
         FastaSequenceIndex actual = build(reference), supplied;

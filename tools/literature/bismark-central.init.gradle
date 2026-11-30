@@ -1,0 +1,8 @@
+// CI-only official Central mirror: keep every dependency version unchanged.
+// https://maven.apache.org/repository/index.html documents this mirror.
+gradle.beforeProject { p ->
+    p.repositories.maven {
+        name = 'GoogleMirrorOfMavenCentral'
+        url = p.uri('https://maven-central.storage-download.googleapis.com/maven2/')
+    }
+}

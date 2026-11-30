@@ -17,16 +17,20 @@ import java.util.zip.GZIPInputStream;
  * the first two positions and forward-strand Cs in the last two positions
  * are omitted from the genome-wide report. Non-ACGT context characters are
  * retained under the original wildcard rules and complement transformation.
+ * Default overloads use0.16.2. Explicit0.20 release profiles additionally
+ * preserve the original unconditional exclusion of the final reference base.
  * Counts and coordinate conventions are explicit; no input row is repaired.
  */
 public final class BismarkCytosines {
     private BismarkCytosines() { }
     public enum Coordinates { ONE_BASED, ZERO_BASED }
     public enum Contexts { CG_ONLY, ALL_CX }
+    public enum Release { BISMARK_0_16_2, BISMARK_0_20_0_TAG, BISMARK_0_20_1 }
     public record CoveredPopulation(long sites,String sha256) { }
     public record Summary(long records,long methylated,long unmethylated,long zeroCoverageSites,
             long boundaryRowsWithoutThreeBaseContext,Map<String,Long> contexts,
-            String canonicalRecordsSha256,Map<String,CoveredPopulation> coveredPopulations) {
+            String canonicalRecordsSha256,Map<String,CoveredPopulation> coveredPopulations,
+            long sourceExcludedBoundaryRows) {
         public Summary { contexts=Map.copyOf(contexts);coveredPopulations=Map.copyOf(coveredPopulations); }
     }
     private record Site(int position,char strand,String context,String triplet) { }
@@ -41,6 +45,12 @@ public final class BismarkCytosines {
     public static Summary inspectCoverage(Path input,Path fasta,SAMSequenceDictionary dictionary,
             Coordinates coordinates,Contexts mode,long maximumRecords,long maximumFileBytes,
             long maximumContigBases,Runnable cancellation)throws IOException {
+        return inspectCoverage(input,fasta,dictionary,coordinates,mode,Release.BISMARK_0_16_2,maximumRecords,maximumFileBytes,maximumContigBases,cancellation);
+    }
+    public static Summary inspectCoverage(Path input,Path fasta,SAMSequenceDictionary dictionary,
+            Coordinates coordinates,Contexts mode,Release release,long maximumRecords,long maximumFileBytes,
+            long maximumContigBases,Runnable cancellation)throws IOException {
+        Objects.requireNonNull(release);
         validate(input,dictionary,coordinates,mode,maximumRecords,maximumFileBytes,maximumContigBases);
         var count=new Counter();var closed=new HashSet<String>();String current=null;byte[] bases=null;long previous=0;
         try(var reader=reader(input,maximumFileBytes);var reference=new IndexedFastaSequenceFile(fasta)) {
@@ -63,7 +73,7 @@ public final class BismarkCytosines {
                 if(discrepancy.compareTo(PERCENTAGE_TOLERANCE.multiply(BigDecimal.valueOf(total)))>0)throw new IOException("Original methylation percentage disagrees with complete integer counts");
                 Site site=site(bases,(int)position-1);
                 if(site==null)count.boundaries=add(count.boundaries,1);
-                else {if(mode==Contexts.CG_ONLY&&!site.context.equals("CG"))throw new IOException("Non-CG covered site in explicitly declared CG-only population");count.contexts.merge(site.context,1L,Math::addExact);count.covered(current,site,m,u);}
+                else {if(mode==Contexts.CG_ONLY&&!site.context.equals("CG"))throw new IOException("Non-CG covered site in explicitly declared CG-only population");count.contexts.merge(site.context,1L,Math::addExact);if(eligible(site,bases.length,release))count.covered(current,site,m,u);else count.sourceExcluded=add(count.sourceExcluded,1);}
                 count.accept(line,m,u,maximumRecords);
             }
         }catch(ArithmeticException bad){throw new IOException("Complete Bismark coverage count overflow; no prefix admitted",bad);}
@@ -79,6 +89,12 @@ public final class BismarkCytosines {
     public static Summary inspectGenomeWide(Path input,Path fasta,SAMSequenceDictionary dictionary,
             Coordinates coordinates,Contexts mode,long maximumRecords,long maximumFileBytes,
             long maximumContigBases,Runnable cancellation)throws IOException {
+        return inspectGenomeWide(input,fasta,dictionary,coordinates,mode,Release.BISMARK_0_16_2,maximumRecords,maximumFileBytes,maximumContigBases,cancellation);
+    }
+    public static Summary inspectGenomeWide(Path input,Path fasta,SAMSequenceDictionary dictionary,
+            Coordinates coordinates,Contexts mode,Release release,long maximumRecords,long maximumFileBytes,
+            long maximumContigBases,Runnable cancellation)throws IOException {
+        Objects.requireNonNull(release);
         validate(input,dictionary,coordinates,mode,maximumRecords,maximumFileBytes,maximumContigBases);
         var count=new Counter();var seen=new HashSet<String>();String current=null;Cursor cursor=null;
         try(var reader=reader(input,maximumFileBytes);var reference=new IndexedFastaSequenceFile(fasta)) {
@@ -87,7 +103,7 @@ public final class BismarkCytosines {
                 if(!f[0].equals(current)) {
                     if(cursor!=null&&cursor.next()!=null)throw new IOException("Original genome-wide cytosine report omits reference sites");
                     if(!seen.add(f[0]))throw new IOException("Interleaved original genome-wide report contig");
-                    cursor=new Cursor(bases(reference,dictionary,f[0],maximumContigBases),mode,cancellation);current=f[0];
+                    cursor=new Cursor(bases(reference,dictionary,f[0],maximumContigBases),mode,release,cancellation);current=f[0];
                 }
                 Site expected=cursor.next();
                 if(expected==null||position!=expected.position||!f[2].equals(String.valueOf(expected.strand))||!f[5].equals(expected.context)||!f[6].equals(expected.triplet))
@@ -96,7 +112,7 @@ public final class BismarkCytosines {
             }
             if(cursor!=null&&cursor.next()!=null)throw new IOException("Original genome-wide cytosine report ends before the complete reference population");
             for(var sequence:dictionary.getSequences())if(!seen.contains(sequence.getSequenceName())) {
-                cancellation.run();var absent=new Cursor(bases(reference,dictionary,sequence.getSequenceName(),maximumContigBases),mode,cancellation);
+                cancellation.run();var absent=new Cursor(bases(reference,dictionary,sequence.getSequenceName(),maximumContigBases),mode,release,cancellation);
                 if(absent.next()!=null)throw new IOException("Original genome-wide cytosine report omits an eligible reference contig");
             }
         }catch(ArithmeticException bad){throw new IOException("Complete Bismark cytosine count overflow; no prefix admitted",bad);}
@@ -105,7 +121,7 @@ public final class BismarkCytosines {
     /** Compare every nonzero, three-base-eligible site's literal strand and counts.
      * Digests are per contig so original Perl contig ordering may differ. Sparse
      * boundary calls remain counted in coverage and explicitly unassessed here.
-     * Both reports must have been inspected against the same reference/context
+     * Both reports must have been inspected against the same reference/context/release
      * population. Equal global totals alone cannot establish agreement.
      */
     public static void reconcile(Summary coverage,Summary genomeWide)throws IOException {
@@ -113,10 +129,14 @@ public final class BismarkCytosines {
             throw new IOException("Complete Bismark coverage and genome-wide per-site counts differ");
     }
     private static final class Cursor {
-        final byte[] bases;final Contexts mode;final Runnable cancellation;int offset;
-        Cursor(byte[] bases,Contexts mode,Runnable cancellation){this.bases=bases;this.mode=mode;this.cancellation=cancellation;}
-        Site next(){while(offset<bases.length){if((offset&4095)==0)cancellation.run();Site s=site(bases,offset++);if(s!=null&&(mode==Contexts.ALL_CX||s.context.equals("CG")))return s;}return null;}
+        final byte[] bases;final Contexts mode;final Release release;final Runnable cancellation;int offset;
+        Cursor(byte[] bases,Contexts mode,Release release,Runnable cancellation){this.bases=bases;this.mode=mode;this.release=release;this.cancellation=cancellation;}
+        Site next(){while(offset<bases.length){if((offset&4095)==0)cancellation.run();Site s=site(bases,offset++);if(s!=null&&eligible(s,bases.length,release)&&(mode==Contexts.ALL_CX||s.context.equals("CG")))return s;}return null;}
     }
+    // Both original0.20 archives additionally reject the final reference base
+    // unconditionally, even when a reverse-strand G has a complete three-mer.
+    // coverage2cytosine says (length($chromosomes{...}) - $pos) == 0 => next.
+    private static boolean eligible(Site site,int length,Release release){return release==Release.BISMARK_0_16_2||site.position<length;}
     private static Site site(byte[] sequence,int offset) {
         char base=upper(sequence[offset]);String triplet;char strand;
         if(base=='C') {
@@ -175,7 +195,7 @@ public final class BismarkCytosines {
     }
     private static long add(long a,long b){return Math.addExact(a,b);}
     private static final class Counter {
-        long rows,methylated,unmethylated,zero,boundaries;final Map<String,Long> contexts=new TreeMap<>();final MessageDigest digest;
+        long rows,methylated,unmethylated,zero,boundaries,sourceExcluded;final Map<String,Long> contexts=new TreeMap<>();final MessageDigest digest;
         final Map<String,MessageDigest> populationDigests=new TreeMap<>();final Map<String,Long> populationSizes=new TreeMap<>();
         Counter(){try{digest=MessageDigest.getInstance("SHA-256");}catch(NoSuchAlgorithmException impossible){throw new AssertionError(impossible);}}
         void covered(String contig,Site site,long m,long u) {
@@ -188,6 +208,6 @@ public final class BismarkCytosines {
             if(rows==maximum)throw new IOException("Complete original Bismark report exceeds record capacity; no prefix admitted");rows=add(rows,1);methylated=add(methylated,m);unmethylated=add(unmethylated,u);if(m==0&&u==0)zero=add(zero,1);
             digest.update(line.getBytes(StandardCharsets.UTF_8));digest.update((byte)'\n');
         }
-        Summary summary(){var populations=new TreeMap<String,CoveredPopulation>();populationDigests.forEach((contig,witness)->populations.put(contig,new CoveredPopulation(populationSizes.get(contig),HexFormat.of().formatHex(witness.digest()))));return new Summary(rows,methylated,unmethylated,zero,boundaries,contexts,HexFormat.of().formatHex(digest.digest()),populations);}
+        Summary summary(){var populations=new TreeMap<String,CoveredPopulation>();populationDigests.forEach((contig,witness)->populations.put(contig,new CoveredPopulation(populationSizes.get(contig),HexFormat.of().formatHex(witness.digest()))));return new Summary(rows,methylated,unmethylated,zero,boundaries,contexts,HexFormat.of().formatHex(digest.digest()),populations,sourceExcluded);}
     }
 }

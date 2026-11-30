@@ -29,7 +29,7 @@ def main():
         profiles.add(profile)
         references.append(completed.parent / record["reference"])
         for output in record["outputs"]:
-            pairs.append({"id": profile.replace("/", "-") + "-" + output["control"],
+            pairs.append({"id": profile.replace("/", "-") + "-" + output["control"], "bismark_release_tag": record["bismark"],
                           "coverage": str((completed.parent / output["coverage"]).resolve()),
                           "genome_wide": str((completed.parent / output["cytosines"]).resolve())})
     expected = {"0.16.2/bowtie2-2.4.1", "0.20.0/bowtie2-2.3.0", "0.20.1/bowtie2-2.3.0",
@@ -39,7 +39,7 @@ def main():
     reference = references[0]
     if len({hashlib.sha256(path.read_bytes()).hexdigest() for path in references}) != 1:
         raise ValueError("Original complete public references differ")
-    request = {"schema_version": 1, "reference": {"fasta": str(reference.resolve()),
+    request = {"schema_version": 2, "reference": {"fasta": str(reference.resolve()),
                "fai": str(Path(str(reference) + ".fai").resolve())},
                "coordinates": {"coverage": "ONE_BASED", "genome_wide": "ONE_BASED"},
                "contexts": "ALL_CX", "limits": {"report_pairs": 15, "records_per_report": 10000000,

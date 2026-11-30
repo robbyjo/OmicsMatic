@@ -14,7 +14,7 @@ Supply absolute canonical paths and every report pair in this request schema:
 
 ```json
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "reference": {"fasta": "/data/reference.fa", "fai": "/data/reference.fa.fai"},
   "coordinates": {"coverage": "ONE_BASED", "genome_wide": "ONE_BASED"},
   "contexts": "ALL_CX",
@@ -24,7 +24,8 @@ Supply absolute canonical paths and every report pair in this request schema:
     "contig_bases": 1000000000
   },
   "report_pairs": [{
-    "id": "declared-sample", "coverage": "/data/sample.bismark.cov.gz",
+    "id": "declared-sample", "bismark_release_tag": "0.16.2",
+    "coverage": "/data/sample.bismark.cov.gz",
     "genome_wide": "/data/sample.CX_report.txt.gz"
   }]
 }
@@ -36,7 +37,11 @@ for the entire input cohort. Gzip and plain files are detected from their bytes.
 The reference index is checked against the complete original FASTA. Every
 eligible genome-wide site, including uncovered zero/zero rows, is required.
 Per-site strand and counts must reconcile; identical global totals are
-insufficient. Original three-base boundary exclusions remain explicit warnings.
+insufficient. Each pair must explicitly name release tag `0.16.2`, `0.20.0` or
+`0.20.1`; bare `0.20` is insufficient. The original 0.20 sources additionally
+exclude the final reference position from the genome-wide report. Covered calls
+at that position are retained and warned as unassessed in reconciliation. This
+does not admit any other missing row or a shorter arbitrary prefix.
 
 **Failures and next actions:** exit 2/`FAIL2` means no complete cohort result.
 Read `FAILURE.json` and `WARNINGS.md`, correct the original reference/index,

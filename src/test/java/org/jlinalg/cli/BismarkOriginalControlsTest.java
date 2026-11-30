@@ -41,8 +41,9 @@ class BismarkOriginalControlsTest {
                         var actual=pin(pair.getKey(),100000000,()->{});assertEquals(text(pair.getValue().get("sha256")),actual.sha256());
                         assertEquals(((Number)pair.getValue().get("bytes")).longValue(),actual.bytes());
                     }
-                    var sparse=inspectCoverage(coverage,fasta,dictionary,Coordinates.ONE_BASED,Contexts.ALL_CX,10000000,100000000,10000000,()->{});
-                    var complete=inspectGenomeWide(genome,fasta,dictionary,Coordinates.ONE_BASED,Contexts.ALL_CX,10000000,100000000,10000000,()->{});
+                    var release=BismarkToolsCli.release(result.get("bismark"));
+                    var sparse=inspectCoverage(coverage,fasta,dictionary,Coordinates.ONE_BASED,Contexts.ALL_CX,release,10000000,100000000,10000000,()->{});
+                    var complete=inspectGenomeWide(genome,fasta,dictionary,Coordinates.ONE_BASED,Contexts.ALL_CX,release,10000000,100000000,10000000,()->{});
                     assertTrue(complete.records()>0);assertTrue(sparse.records()>0);BismarkCytosines.reconcile(sparse,complete);reports++;
                 }
                 assertEquals(Set.of("paired-directional","single-pbat","single-directional"),controls);

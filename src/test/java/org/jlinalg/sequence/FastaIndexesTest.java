@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.UUID;
 import java.util.zip.GZIPOutputStream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -30,5 +31,20 @@ class FastaIndexesTest {
         Path empty=dir.resolve("empty.fa");Files.writeString(empty,"");assertThrows(IOException.class,()->FastaIndexes.build(empty));
         Path gz=dir.resolve("ref.fa.gz");try(var stream=new GZIPOutputStream(Files.newOutputStream(gz))){stream.write(">chr1\nACGT\n".getBytes(java.nio.charset.StandardCharsets.UTF_8));}
         assertTrue(assertThrows(IOException.class,()->FastaIndexes.build(gz)).getMessage().contains("uncompressed"));
+    }
+    @Test void originalWholeLambdaFastaWithBlankFinalLineMatchesSamtools19Index()throws Exception {
+        Path fasta=dir.resolve("lambda.fa"),fai=dir.resolve("lambda.fa.fai");
+        try(var source=getClass().getResourceAsStream("/org/jlinalg/sequence/bismark-lambda/reference.fa")){assertNotNull(source);Files.copy(source,fasta);}
+        try(var source=getClass().getResourceAsStream("/org/jlinalg/sequence/bismark-lambda/reference.fa.fai")){assertNotNull(source);Files.copy(source,fai);}
+        FastaIndexes.validate(fasta,fai);var entry=FastaIndexes.build(fasta).iterator().next();assertEquals(48502,entry.getSize());assertEquals(74,entry.getLocation());assertEquals(70,entry.getBasesPerLine());assertEquals(71,entry.getBytesPerLine());
+    }
+    @Test void blankSeparatorsPreserveOffsetsButCannotHideInternalMissingLines()throws Exception {
+        for(String newline:new String[]{"\n","\r\n"}) {
+            Path path=dir.resolve("blank-"+newline.length()+".fa");Files.writeString(path,String.join(newline,"",">one description","ACGT","AC","","",">two","TTT","",""));
+            var index=FastaIndexes.build(path);assertEquals(2,index.size());assertEquals(6,index.getIndexEntry("one").getSize());assertEquals(3,index.getIndexEntry("two").getSize());
+        }
+        for(String text:new String[]{">one\nACGT\n\nACGT\n",">one\nACGT\nAC\nACGT\n",">one\nACG\rTT\n",">one\nAC GT\n",">same\nAC\n>same\nGT\n",">empty\n\n"}) {
+            Path path=dir.resolve(UUID.randomUUID()+".fa");Files.writeString(path,text);assertThrows(IOException.class,()->FastaIndexes.build(path));
+        }
     }
 }

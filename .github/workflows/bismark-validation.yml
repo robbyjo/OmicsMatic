@@ -2,12 +2,20 @@ name: Validate original Bismark software controls
 
 on:
   workflow_dispatch:
+    inputs:
+      original_run_id:
+        description: Existing successful original-control jobs; blank runs fresh source controls
+        type: string
+        required: false
+        default: ''
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   original-controls:
+    if: inputs.original_run_id == ''
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     strategy:
@@ -68,6 +76,7 @@ jobs:
             ${{ runner.temp }}/bismark-controls/**
 
   native-reconciliation:
+    if: always() && (inputs.original_run_id != '' || needs.original-controls.result == 'success')
     needs: original-controls
     runs-on: ubuntu-24.04
     timeout-minutes: 35
@@ -83,15 +92,24 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - name: Admit unchanged successful source producers
+        env:
+          ORIGINAL_RUN_ID: ${{ inputs.original_run_id || github.run_id }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -B tools/literature/bismark_existing_controls.py
       - uses: actions/download-artifact@v4
         with:
           pattern: bismark-*
           path: ${{ runner.temp }}/original-controls
+          run-id: ${{ inputs.original_run_id || github.run_id }}
+          github-token: ${{ github.token }}
       - name: Full project compilation and focused Bismark tests
         env:
           JLINALG_BISMARK_ORIGINAL_CONTROLS: ${{ runner.temp }}/original-controls
         run: >-
-          bash gradlew test --tests 'org.jlinalg.sequence.Bismark*'
+          bash gradlew -I tools/literature/bismark-central.init.gradle
+          test --tests 'org.jlinalg.sequence.Bismark*'
+          --tests 'org.jlinalg.sequence.FastaIndexesTest'
           --tests 'org.jlinalg.cli.Bismark*'
           executableJar --no-daemon --console plain
       - name: Actual packaged native cohort and negative controls
@@ -109,6 +127,8 @@ jobs:
           if-no-files-found: warn
           path: |
             build/test-results/test/TEST-*Bismark*.xml
+            build/test-results/test/TEST-*FastaIndexesTest.xml
+            ${{ runner.temp }}/SOURCE-RUN-PROVENANCE.json
             build/bismark-packaged-controls/COMPLETED.json
             build/bismark-packaged-controls/*.stdout
             build/bismark-packaged-controls/*.stderr

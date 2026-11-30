@@ -58,18 +58,21 @@ public final class BismarkToolsCli {
     private static BismarkCytosines.Coordinates coordinates(Object value)throws IOException {
         try{return BismarkCytosines.Coordinates.valueOf(text(value));}catch(IllegalArgumentException bad){throw new IOException("Require explicit ONE_BASED or ZERO_BASED coordinates",bad);}
     }
+    static BismarkCytosines.Release release(Object value)throws IOException {
+        return switch(text(value)){case "0.16.2"->BismarkCytosines.Release.BISMARK_0_16_2;case "0.20.0"->BismarkCytosines.Release.BISMARK_0_20_0_TAG;case "0.20.1"->BismarkCytosines.Release.BISMARK_0_20_1;default->throw new IOException("Require exact bismark_release_tag 0.16.2,0.20.0 or0.20.1; bare paper version0.20 is not exact");};
+    }
     static void audit(Path supplied,Path root,Runnable check)throws IOException {
         var captured=new ArrayList<Captured>();Captured request=capture(supplied,root.resolve("request.json"),5_000_000,check);captured.add(request);
-        var metadata=object(json(request.captured,5_000_000));keys(metadata,"schema_version","reference","coordinates","contexts","limits","report_pairs");integer(metadata.get("schema_version"),1,1);
+        var metadata=object(json(request.captured,5_000_000));keys(metadata,"schema_version","reference","coordinates","contexts","limits","report_pairs");integer(metadata.get("schema_version"),2,2);
         var limits=object(metadata.get("limits"));keys(limits,"report_pairs","records_per_report","file_bytes","total_input_bytes","contig_bases");
         long maxPairs=integer(limits.get("report_pairs"),1,10000),maxRecords=integer(limits.get("records_per_report"),0,Long.MAX_VALUE),maxFile=integer(limits.get("file_bytes"),1,1_000_000_000_000L),maxTotal=integer(limits.get("total_input_bytes"),1,1_000_000_000_000L),maxContig=integer(limits.get("contig_bases"),1,Integer.MAX_VALUE);
         var pairs=list(metadata.get("report_pairs"));if(pairs.isEmpty()||pairs.size()>maxPairs)throw new IOException("Whole declared report-pair cohort is empty or over explicit capacity");
         var convention=object(metadata.get("coordinates"));keys(convention,"coverage","genome_wide");var coverageCoordinates=coordinates(convention.get("coverage"));var genomeCoordinates=coordinates(convention.get("genome_wide"));
         BismarkCytosines.Contexts contexts;try{contexts=BismarkCytosines.Contexts.valueOf(text(metadata.get("contexts")));}catch(IllegalArgumentException bad){throw new IOException("Require explicit CG_ONLY or ALL_CX reference population",bad);}
         var reference=object(metadata.get("reference"));keys(reference,"fasta","fai");Path sourceFasta=input(reference.get("fasta")),sourceFai=input(reference.get("fai"));
-        var sources=new LinkedHashMap<String,Path>();sources.put("reference.fa",sourceFasta);sources.put("reference.fa.fai",sourceFai);var names=new ArrayList<String>();var ids=new HashSet<String>();int serial=0;
+        var sources=new LinkedHashMap<String,Path>();sources.put("reference.fa",sourceFasta);sources.put("reference.fa.fai",sourceFai);var names=new ArrayList<String>();var releases=new ArrayList<BismarkCytosines.Release>();var ids=new HashSet<String>();int serial=0;
         for(Object item:pairs) {
-            var pair=object(item);keys(pair,"id","coverage","genome_wide");String name=id(pair.get("id"));if(!ids.add(name))throw new IOException("Duplicate explicit report-pair ID");names.add(name);
+            var pair=object(item);keys(pair,"id","coverage","genome_wide","bismark_release_tag");String name=id(pair.get("id"));if(!ids.add(name))throw new IOException("Duplicate explicit report-pair ID");names.add(name);releases.add(release(pair.get("bismark_release_tag")));
             String prefix=String.format(Locale.ROOT,"pair-%06d-",++serial);sources.put(prefix+"coverage",input(pair.get("coverage")));sources.put(prefix+"genome",input(pair.get("genome_wide")));
         }
         long total=request.identity.pin().bytes();for(Path path:sources.values()){long size=Files.size(path);if(size>maxFile||size>maxTotal-total)throw new IOException("Whole input cohort exceeds explicit complete-file/total capacity; no subset admitted");total+=size;}
@@ -81,11 +84,14 @@ public final class BismarkToolsCli {
         var results=new ArrayList<Object>();var warnings=new ArrayList<String>();serial=0;
         for(String name:names) {
             check.run();String prefix=String.format(Locale.ROOT,"pair-%06d-",++serial);
-            var coverage=BismarkCytosines.inspectCoverage(inputs.resolve(prefix+"coverage"),fasta,dictionary,coverageCoordinates,contexts,maxRecords,maxFile,maxContig,check);
-            var genome=BismarkCytosines.inspectGenomeWide(inputs.resolve(prefix+"genome"),fasta,dictionary,genomeCoordinates,contexts,maxRecords,maxFile,maxContig,check);
-            BismarkCytosines.reconcile(coverage,genome);results.add(Map.of("id",name,"coverage",summary(coverage),"genome_wide",summary(genome),"per_site_reconciliation","PASS_COMPLETE_THREE_BASE_ELIGIBLE_COVERED_POPULATION"));
+            var release=releases.get(serial-1);
+            var coverage=BismarkCytosines.inspectCoverage(inputs.resolve(prefix+"coverage"),fasta,dictionary,coverageCoordinates,contexts,release,maxRecords,maxFile,maxContig,check);
+            var genome=BismarkCytosines.inspectGenomeWide(inputs.resolve(prefix+"genome"),fasta,dictionary,genomeCoordinates,contexts,release,maxRecords,maxFile,maxContig,check);
+            BismarkCytosines.reconcile(coverage,genome);results.add(Map.of("id",name,"release_profile",release,"coverage",summary(coverage),"genome_wide",summary(genome),"per_site_reconciliation","PASS_COMPLETE_SOURCE_ELIGIBLE_COVERED_POPULATION"));
             if(coverage.boundaryRowsWithoutThreeBaseContext()>0)warnings.add(name+": "+coverage.boundaryRowsWithoutThreeBaseContext()+" boundary coverage rows retained; three-base contexts and cross-report counts at those sites remain unassessed under original source rules.");
             if(coverage.records()==0)warnings.add(name+": zero covered rows; this does not establish biological absence.");
+            if(coverage.sourceExcludedBoundaryRows()>0)warnings.add(name+": "+coverage.sourceExcludedBoundaryRows()+" covered final-base calls retained but absent from the original0.20 genome-wide report by its explicit boundary rule; per-site reconciliation at those calls remains unassessed.");
+            if(release==BismarkCytosines.Release.BISMARK_0_20_0_TAG)warnings.add(name+": original tag0.20.0 mapper banner isv0.19.1; exact paper patch remains unresolved. The original source's final-base exclusion is preserved.");
         }
         for(Captured file:captured)if(!file.identity.equals(identity(file.source,file.identity.pin().bytes(),check))||!file.identity.pin().equals(pin(file.captured,file.identity.pin().bytes(),check)))throw new IOException("Original or captured input changed during complete-cohort audit");
         if(contexts==BismarkCytosines.Contexts.CG_ONLY)warnings.add("CG_ONLY explicitly excludes non-CG sites; no ALL_CX claim.");
@@ -95,7 +101,7 @@ public final class BismarkToolsCli {
     }
     private static Map<String,Object> summary(BismarkCytosines.Summary value) {
         var populations=new TreeMap<String,Object>();value.coveredPopulations().forEach((name,witness)->populations.put(name,Map.of("sites",witness.sites(),"sha256",witness.sha256())));
-        return Map.of("records",value.records(),"methylated",value.methylated(),"unmethylated",value.unmethylated(),"zero_coverage_sites",value.zeroCoverageSites(),"boundary_rows_without_three_base_context",value.boundaryRowsWithoutThreeBaseContext(),"contexts",value.contexts(),"canonical_records_sha256",value.canonicalRecordsSha256(),"covered_populations",populations);
+        return Map.of("records",value.records(),"methylated",value.methylated(),"unmethylated",value.unmethylated(),"zero_coverage_sites",value.zeroCoverageSites(),"boundary_rows_without_three_base_context",value.boundaryRowsWithoutThreeBaseContext(),"contexts",value.contexts(),"canonical_records_sha256",value.canonicalRecordsSha256(),"covered_populations",populations,"source_excluded_boundary_rows",value.sourceExcludedBoundaryRows());
     }
     private static void exportSetup(Path root)throws IOException {
         var manifest=new TreeMap<String,Object>();
