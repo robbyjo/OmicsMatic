@@ -7,6 +7,13 @@ Windows and Linux each passed 129 focused tests with one optional original-runti
 skip. All eight catalog preservation/refusal tests passed. The full 198-family
 predecessor was replayed, and all 983 current checksum entries passed.
 
+Cleanup removed 73 obsolete local development/cache files (708,700,514 logical
+bytes) and retired all four temporary validation artifacts (523,172,131 bytes).
+The frozen primary XML corpus, compiler dependency, original regression fixtures,
+all seven worktrees and unrelated edits remain intact. Original source-download
+banks are retired; use the committed setup/profile pins for fresh future controls.
+See the [cleanup receipt](../bismark-yap-workflow-validation/CLEANUP-20261130.json).
+
 The catalog now contains 200 scoped families (37 native, 163 upstream), 2070
 reviewed uses, 674 pending uses and 232 missing labels across the same 250 papers.
 Only three pending P046/P053 reviews were added. All 2067 earlier reviews and the
