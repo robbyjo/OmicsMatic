@@ -29,7 +29,13 @@ creation and native index checks. Read-list labels retain the original phase
 0/1 versus haplotag H1/H2 conventions. BAM output and its haplotag list must
 preserve and describe the complete input record population. A failure in any
 task leaves no completed batch marker. Read-group assumptions are explicit;
-default missing-sample zero results remain warnings. The host prerequisite
+default missing-sample zero results remain warnings. Alignment validation
+retains and counts the original upstream unmapped fixture's nonzero
+MAPQ/start/mate-start annotations without repairing or dropping the record.
+Only those flag-specific SAM validation exceptions are allowed; strict reader
+mode, CRC checks, header validation and all other record errors remain enforced.
+The original and Java-produced complete BAM records, including every auxiliary
+tag, are compared independently in the execution controls. The host prerequisite
 and original-cohort execution qualification are separate from the unit tests.
 The standalone runner's current end-to-end qualification is pending
 `.github/workflows/whatshap-cohort-validation.yml`; no family credit is added.

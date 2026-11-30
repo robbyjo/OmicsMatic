@@ -33,11 +33,14 @@ public final class WhatsHapToolsCli {
             emit(out,"Complete declared original WhatsHap cohort passed: "+owned+"\n"+ACTION);return out.checkError()?2:0;
         } catch (Exception|LinkageError failure) {
             int code=failure instanceof NextflowProcess.Unavailable?3:2;
+            var causes=new ArrayList<String>();var seen=Collections.newSetFromMap(new IdentityHashMap<Throwable,Boolean>());
+            for(Throwable cause=failure;cause!=null&&seen.add(cause)&&causes.size()<32;cause=cause.getCause())causes.add(cause.toString());
+            String detail=String.join("; caused by: ",causes);
             if(owned!=null)try {
-                writeJson(owned.resolve("FAILURE.json"),Map.of("status",code==3?"SKIP3":"FAIL2","cause",failure.toString(),"required_action",ACTION,"complete_cohort",false));
-                Files.writeString(owned.resolve("WARNINGS.md"),(code==3?"SKIP3 - DEPENDENT ANALYSIS SKIPPED: ":"FAIL2 - NO COMPLETE RESULT: ")+failure+"\n\n"+ACTION+"\n",StandardCharsets.UTF_8,StandardOpenOption.CREATE,StandardOpenOption.APPEND);
+                writeJson(owned.resolve("FAILURE.json"),Map.of("status",code==3?"SKIP3":"FAIL2","cause",failure.toString(),"cause_chain",causes,"required_action",ACTION,"complete_cohort",false));
+                Files.writeString(owned.resolve("WARNINGS.md"),(code==3?"SKIP3 - DEPENDENT ANALYSIS SKIPPED: ":"FAIL2 - NO COMPLETE RESULT: ")+detail+"\n\n"+ACTION+"\n",StandardCharsets.UTF_8,StandardOpenOption.CREATE,StandardOpenOption.APPEND);
             } catch(IOException diagnostic) { failure.addSuppressed(diagnostic);emit(err,"FAILURE REPORT COULD NOT BE WRITTEN: "+diagnostic); }
-            emit(err,(code==3?"SKIP3 - DEPENDENT ANALYSIS SKIPPED: ":"FAIL2 - NO COMPLETE RESULT: ")+failure+"\n"+ACTION);return code;
+            emit(err,(code==3?"SKIP3 - DEPENDENT ANALYSIS SKIPPED: ":"FAIL2 - NO COMPLETE RESULT: ")+detail+"\n"+ACTION);return code;
         }
     }
     private static void emit(PrintStream stream,String text){stream.writeBytes((text+"\n").getBytes(StandardCharsets.UTF_8));}

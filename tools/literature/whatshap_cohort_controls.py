@@ -37,7 +37,33 @@ def main():
     binding = json.loads(a.binding.read_bytes()); source = Path(binding['source']) / 'tests/data'
     require(Path(sys.prefix) == Path(binding['python']).parent.parent, 'Use the exact original private interpreter')
     original = a.original_controls / 'inputs'; inputs = root / 'inputs'; inputs.mkdir()
-    cases = []; jar_pin = pin(a.jar)
+    cases = []; jar_pin = pin(a.jar); comparisons = []
+    baselines = root/'original-baselines'; baselines.mkdir()
+
+    def original_run(label, arguments):
+        argv=[binding['python'],'-I','-B','-m','whatshap']+[str(x)for x in arguments]
+        environment=dict(PATH=str(Path(binding['python']).parent)+':/usr/bin:/bin',HOME=str(root),TMPDIR=str(root),LANG='C.UTF-8',LC_ALL='C.UTF-8',TZ='UTC',PYTHONDONTWRITEBYTECODE='1',PYTHONNOUSERSITE='1',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',REF_PATH=str(root/'no-remote-reference'),REF_CACHE=str(root/'no-reference-cache'))
+        with (baselines/(label+'.stdout')).open('xb')as stdout,(baselines/(label+'.stderr')).open('xb')as stderr:
+            result=subprocess.run(argv,stdout=stdout,stderr=stderr,env=environment,timeout=300)
+        write(baselines/(label+'.command.json'),dict(argv=argv,exit_code=result.returncode));require(result.returncode==0,'Genuine original baseline failed: '+label)
+
+    def vcf_rows(path):
+        with pysam.VariantFile(str(path))as file:
+            return list(file.header.samples),[str(row)for row in file]
+
+    def compare_vcf(label,expected,actual):
+        before,after=vcf_rows(expected),vcf_rows(actual);require(before==after,'Whole original/Java phased VCF data rows differ: '+label)
+        witness=json.dumps(before,ensure_ascii=False,separators=(',',':')).encode();comparisons.append(dict(case=label,kind='complete_phased_vcf_sample_and_data_rows',records=len(before[1]),sha256=hashlib.sha256(witness).hexdigest()))
+
+    def bam_rows(path,reference=None):
+        with pysam.AlignmentFile(str(path),reference_filename=None if reference is None else str(reference))as file:
+            header=file.header.to_dict()
+            rows=[(r.query_name,r.flag,r.reference_id,r.reference_start,r.mapping_quality,r.cigarstring,r.next_reference_id,r.next_reference_start,r.template_length,r.query_sequence,tuple(r.query_qualities or[]),sorted((k,repr(v),t)for k,v,t in r.get_tags(with_value_type=True)))for r in file.fetch(until_eof=True)]
+            return {k:header.get(k)for k in ['SQ','RG']},rows
+
+    def compare_bam(label,expected,actual):
+        before,after=bam_rows(expected),bam_rows(actual);require(before==after,'Whole original/Java tagged BAM SQ/RG/core/all-tag population differs: '+label)
+        witness=json.dumps(before,ensure_ascii=False,separators=(',',':')).encode();comparisons.append(dict(case=label,kind='complete_tagged_bam_SQ_RG_core_and_all_aux_fields',records=len(before[1]),sha256=hashlib.sha256(witness).hexdigest()))
 
     def copied(name):
         target = inputs / name; target.parent.mkdir(parents=True, exist_ok=True)
@@ -50,6 +76,7 @@ def main():
     one_fasta = copied('oneread-ref.fasta'); pysam.faidx(str(one_fasta)); one_vcf = copied('onevariant.vcf')
     unmapped_bam = copied('unmapped.bam'); pysam.index(str(unmapped_bam))
     unmapped_vcf = copied('haplotag.10X.vcf.gz')
+    copied('haplotag.10X.vcf.gz.tbi')
     original_pins = {str(x): pin(x) for x in inputs.rglob('*') if x.is_file()}
     original_pins.update({str(x): pin(x) for x in original.rglob('*') if x.is_file()})
 
@@ -100,13 +127,31 @@ def main():
         if preflight: require(not (out/'processes').exists() or not list((out/'processes').iterdir()), 'An external command ran before complete input preflight')
         cases.append(dict(case=label, exit_code=expected, failure=failure, no_external_process_before_preflight=preflight))
 
+    one_original=baselines/'one-read-phased.vcf'
+    original_run('one-read-phase',['phase','--reference',one_fasta,'--output',one_original,one_vcf,one_cram])
+    original_pacbio_vcf=baselines/'pacbio-phased.vcf.gz';pysam.tabix_compress(str(pacbio_vcf),str(original_pacbio_vcf),force=False);pysam.tabix_index(str(original_pacbio_vcf),preset='vcf',force=False)
+    pacbio_original=baselines/'pacbio-tagged.bam'
+    original_run('pacbio-tags',['haplotag','--reference',pacbio_fasta,'--output',pacbio_original,original_pacbio_vcf,pacbio_cram])
+    unmapped_original=baselines/'unmapped-tagged.bam'
+    original_run('unmapped-tags',['haplotag','--no-reference','--output',unmapped_original,unmapped_vcf,unmapped_bam])
     phase = run('phase-whole-three-task-cohort', request('PHASE', [positive, zero, one]))
     require(phase[0]['phased_variants']['phased_heterozygotes'] == 4 and phase[1]['phased_variants']['phased_heterozygotes'] == 0, 'Original positive/zero outcome differs')
+    require(phase[2]['reference_mismatch_rows']==1,'Whole original one-read reference disagreement was not retained')
+    for number,name in [(1,'phased-positive.vcf'),(2,'phased.vcf')]:
+        compare_vcf('phase-original-task-'+str(number),a.original_controls/name,root/'phase-whole-three-task-cohort.result'/phase[number-1]['phased_vcf'])
+    compare_vcf('phase-original-one-read-CRAM',one_original,root/'phase-whole-three-task-cohort.result'/phase[2]['phased_vcf'])
     combined = run('phase-and-tag-whole-indels', request('PHASE_AND_HAPLOTAG', [positive]))
     require(combined[0]['tagged_alignments'][0]['records'] == 2 and combined[0]['tagged_alignments'][0]['primary_tagged'] == 2, 'Whole original indel tag population differs')
+    compare_vcf('combined-original-phase',a.original_controls/'phased-positive.vcf',root/'phase-and-tag-whole-indels.result'/combined[0]['phased_vcf'])
+    compare_bam('combined-original-tags',a.original_controls/'tagged-reference.bam',root/'phase-and-tag-whole-indels.result'/combined[0]['tagged_alignments'][0]['bam'])
     haplotag = run('haplotag-whole-three-task-cohort', request('HAPLOTAG', [tagged, tagged_cram, unmapped]))
     require(haplotag[0]['tagged_alignments'][0]['records'] == 20 and haplotag[0]['tagged_alignments'][0]['primary_tagged'] == 20, 'Whole original truth-labelled tag population differs')
     require(haplotag[2]['tagged_alignments'][0]['unmodified_unmapped'] > 0, 'Unmapped source fixture was not exercised')
+    require(haplotag[2]['input_alignments'][0]['unmapped_records_with_nonstandard_mapping_fields_retained']==1,'Original unmapped mapping annotations were not reported')
+    require(haplotag[1]['reference_mismatch_rows']==1,'Whole original PacBio reference disagreement was not retained')
+    compare_bam('haplotag-original-twenty-reads',a.original_controls/'tagged-original-no-reference.bam',root/'haplotag-whole-three-task-cohort.result'/haplotag[0]['tagged_alignments'][0]['bam'])
+    compare_bam('haplotag-original-pacbio-CRAM',pacbio_original,root/'haplotag-whole-three-task-cohort.result'/haplotag[1]['tagged_alignments'][0]['bam'])
+    compare_bam('haplotag-original-unmapped',unmapped_original,root/'haplotag-whole-three-task-cohort.result'/haplotag[2]['tagged_alignments'][0]['bam'])
     bad_index = root/'negative-index.bai'; bad_index.write_bytes(b'invalid')
     negative = request('PHASE', [positive, positive]); negative['tasks'][1]['id'] = 'late-negative-index'; negative['tasks'][1]['alignments'][0]['index'] = str(bad_index)
     run('negative-late-index', negative, 2, True)
@@ -123,6 +168,7 @@ def main():
     write(root/'COMPLETED.json', dict(status='ACTUAL_JAVA_WHATSHAP_COHORT_CONTROLS_PASSED', edition=binding['edition'],
         actual_producing_jar=jar_pin, positive_cohort_invocations=3, negative_invocations=5,
         whole_original_positive_tasks=7, cases=cases, original_fixture_pins=original_pins,
+        complete_original_data_comparisons=comparisons,additional_genuine_original_baseline_commands=3,
         original_source_or_package_patches=False, author_recipe_reproduced=False, biological_accuracy_proven=False,
         catalog_credit=0, whole_goal_complete=False))
     print(json.dumps(dict(status='ACTUAL_JAVA_WHATSHAP_COHORT_CONTROLS_PASSED', edition=binding['edition'], positive_invocations=3, negative_invocations=5)))

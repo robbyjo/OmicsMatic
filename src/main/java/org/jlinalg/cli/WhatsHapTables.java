@@ -47,7 +47,7 @@ final class WhatsHapTables {
     }
     static long haplotag(Path table, Path originalOutputBam, long maximumRows, int maximumLine, Runnable check) throws IOException {
         try (var lines = new Lines(table, maximumLine, check);
-                var bam = SamReaderFactory.makeDefault().validationStringency(ValidationStringency.STRICT).setUseAsyncIo(false).open(originalOutputBam);
+                var bam = SamReaderFactory.makeDefault().samRecordFactory(WhatsHapAlignments.SOURCE_RECORDS).validationStringency(ValidationStringency.STRICT).setUseAsyncIo(false).open(originalOutputBam);
                 var records = bam.iterator()) {
             if (!TAG.equals(lines.next())) throw new IOException("Original complete haplotag table header differs"); long count = 0;
             while (records.hasNext()) {

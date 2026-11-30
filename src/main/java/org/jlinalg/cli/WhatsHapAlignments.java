@@ -28,11 +28,49 @@ final class WhatsHapAlignments {
     record Inspection(String format,long records,long mapped,long unmapped,long recordsWithoutRG,
             long recordsWithoutSM,List<String> reportedSamples,Map<String,Long> mappedRecordsBySample,
             List<String> referenceM5Unassessed,long verifiedReferenceM5,boolean declaredCoordinateSort,
-            boolean completePerContigMappedIndexPopulationsVerified,String orderedRecordsSha256) {
+            boolean completePerContigMappedIndexPopulationsVerified,String orderedRecordsSha256,
+            long unmappedRecordsWithNonstandardMappingFields) {
         Inspection {reportedSamples=List.copyOf(reportedSamples);mappedRecordsBySample=Map.copyOf(mappedRecordsBySample);referenceM5Unassessed=List.copyOf(referenceM5Unassessed);}
     }
     record TagComparison(long records,long mapped,long unmodifiedUnmapped,long primaryTagged,
             long supplementaryTagged,long primaryUntagged,String unchangedCoreAndNonPhaseTagsSha256) { }
+    // Original htslib/WhatsHap copies unmapped reads with their existing mapping
+    // annotations. The upstream unmapped fixture retains all three below. Keep
+    // strict parsing, CRC, header and every other SAM validation error; never
+    // zero/rewrite these annotations or switch the reader to lenient mode.
+    static boolean sourceUnmappedAnnotation(SAMRecord row,SAMValidationError error) {
+        if(!row.getReadUnmappedFlag())return false;
+        return switch(error.getType()) {
+            case INVALID_MAPPING_QUALITY -> row.getMappingQuality()!=0;
+            case INVALID_ALIGNMENT_START -> row.getReferenceIndex()==SAMRecord.NO_ALIGNMENT_REFERENCE_INDEX&&row.getAlignmentStart()!=SAMRecord.NO_ALIGNMENT_START;
+            case INVALID_UNALIGNED_MATE_START -> row.getMateReferenceIndex()==SAMRecord.NO_ALIGNMENT_REFERENCE_INDEX&&row.getMateAlignmentStart()!=SAMRecord.NO_ALIGNMENT_START;
+            default -> false;
+        };
+    }
+    static boolean nonstandardUnmappedAnnotations(SAMRecord row) {
+        return row.getReadUnmappedFlag()&&(row.getMappingQuality()!=0
+            ||row.getReferenceIndex()==SAMRecord.NO_ALIGNMENT_REFERENCE_INDEX&&row.getAlignmentStart()!=SAMRecord.NO_ALIGNMENT_START
+            ||row.getMateReferenceIndex()==SAMRecord.NO_ALIGNMENT_REFERENCE_INDEX&&row.getMateAlignmentStart()!=SAMRecord.NO_ALIGNMENT_START);
+    }
+    private static List<SAMValidationError> sourceValidation(SAMRecord row,List<SAMValidationError> errors) {
+        if(errors==null)return null;var retained=new ArrayList<SAMValidationError>();
+        for(var error:errors)if(!sourceUnmappedAnnotation(row,error))retained.add(error);
+        return retained.isEmpty()?null:retained;
+    }
+    private static final class SourceRecord extends SAMRecord {
+        private static final long serialVersionUID=1L;
+        SourceRecord(SAMFileHeader header){super(header);}
+        @Override public List<SAMValidationError> isValid(boolean firstOnly){return sourceValidation(this,super.isValid(false));}
+    }
+    private static final class SourceBamRecord extends BAMRecord {
+        private static final long serialVersionUID=1L;
+        SourceBamRecord(SAMFileHeader h,int ref,int start,short name,short mapq,int bin,int cigar,int flags,int length,int mate,int mateStart,int insert,byte[] data){super(h,ref,start,name,mapq,bin,cigar,flags,length,mate,mateStart,insert,data);}
+        @Override public List<SAMValidationError> isValid(boolean firstOnly){return sourceValidation(this,super.isValid(false));}
+    }
+    static final SAMRecordFactory SOURCE_RECORDS=new SAMRecordFactory(){
+        @Override public SAMRecord createSAMRecord(SAMFileHeader h){return new SourceRecord(h);}
+        @Override public BAMRecord createBAMRecord(SAMFileHeader h,int ref,int start,short name,short mapq,int bin,int cigar,int flags,int length,int mate,int mateStart,int insert,byte[] data){return new SourceBamRecord(h,ref,start,name,mapq,bin,cigar,flags,length,mate,mateStart,insert,data);}
+    };
     private static MessageDigest digest(){try{return MessageDigest.getInstance("SHA-256");}catch(NoSuchAlgorithmException impossible){throw new AssertionError(impossible);}}
     private static String canonical(SAMRecord row,boolean maskMappedPhaseTags) {
         String raw=row.getSAMString();if(raw.endsWith("\n"))raw=raw.substring(0,raw.length()-1);if(raw.endsWith("\r"))raw=raw.substring(0,raw.length()-1);String[] fields=raw.split("\t",-1);var tags=new ArrayList<String>();
@@ -70,7 +108,7 @@ final class WhatsHapAlignments {
         Opened(Path file,Path indexFile,Path fasta,SAMSequenceDictionary reference,Limits limits)throws IOException {
             data=new SeekableFileStream(file.toFile());SeekableFileStream openedIndex=null;Strelka2Inputs.LocalReference openedReference=null;
             try {
-                var factory=SamReaderFactory.makeDefault().validationStringency(ValidationStringency.STRICT).setUseAsyncIo(false).enable(SamReaderFactory.Option.VALIDATE_CRC_CHECKSUMS,SamReaderFactory.Option.DONT_MEMORY_MAP_INDEX);
+                var factory=SamReaderFactory.makeDefault().samRecordFactory(SOURCE_RECORDS).validationStringency(ValidationStringency.STRICT).setUseAsyncIo(false).enable(SamReaderFactory.Option.VALIDATE_CRC_CHECKSUMS,SamReaderFactory.Option.DONT_MEMORY_MAP_INDEX);
                 if(fasta!=null){if(reference==null)throw new IOException("Explicit local FASTA dictionary required");openedReference=new Strelka2Inputs.LocalReference(fasta,reference,limits.maximumContigBases);factory.referenceSource(openedReference);}
                 var resource=SamInputResource.of(data);if(indexFile!=null){openedIndex=new SeekableFileStream(indexFile.toFile());resource.index(openedIndex);}reader=factory.open(resource);
                 local=openedReference;index=openedIndex;
@@ -90,13 +128,13 @@ final class WhatsHapAlignments {
             var missingM5=new ArrayList<String>();long verifiedM5=0;
             for(var sequence:h.getSequenceDictionary().getSequences())if(sequence.getAttribute(SAMSequenceRecord.MD5_TAG)==null||opened.local==null)missingM5.add(sequence.getSequenceName());else{opened.local.verifyDeclaredMd5(sequence,check);verifiedM5++;}
             var counts=new LinkedHashMap<String,Long>();var hashes=new LinkedHashMap<String,MessageDigest>();for(var sequence:h.getSequenceDictionary().getSequences()){counts.put(sequence.getSequenceName(),0L);hashes.put(sequence.getSequenceName(),digest());}
-            long records=0,mapped=0,unmapped=0,noRG=0,noSM=0;var bySample=new TreeMap<String,Long>();var all=digest();SAMRecord previous=null;var order=new SAMRecordCoordinateComparator();
+            long records=0,mapped=0,unmapped=0,noRG=0,noSM=0,sourceUnmapped=0;var bySample=new TreeMap<String,Long>();var all=digest();SAMRecord previous=null;var order=new SAMRecordCoordinateComparator();
             try(var iterator=reader.iterator()){while(iterator.hasNext()) {
                 check.run();if(records==limits.records)throw new IOException("Complete original alignment record capacity exceeded; no prefix admitted");var record=iterator.next();records++;
                 if(previous!=null&&order.fileOrderCompare(previous,record)>0)throw new IOException("Actual original alignment coordinates decrease");previous=record;
                 var rg=record.getReadGroup();if(rg==null)noRG++;if(rg==null||rg.getSample()==null)noSM++;
                 byte[] row=canonical(record,false).getBytes(StandardCharsets.UTF_8);all.update(row);
-                if(record.getReadUnmappedFlag()){unmapped++;continue;}
+                if(record.getReadUnmappedFlag()){unmapped++;if(nonstandardUnmappedAnnotations(record))sourceUnmapped++;continue;}
                 var sequence=h.getSequenceDictionary().getSequence(record.getReferenceName());if(sequence==null||record.getAlignmentStart()<1||record.getAlignmentEnd()>sequence.getSequenceLength())throw new IOException("Complete original mapped alignment lies outside its literal contig");
                 mapped++;counts.merge(record.getReferenceName(),1L,Math::addExact);hashes.get(record.getReferenceName()).update(row);if(rg!=null&&rg.getSample()!=null)bySample.merge(rg.getSample(),1L,Math::addExact);
             }}
@@ -104,7 +142,7 @@ final class WhatsHapAlignments {
                 check.run();long count=0;var hash=digest();try(var query=reader.queryOverlapping(sequence.getSequenceName(),1,sequence.getSequenceLength())){while(query.hasNext()){check.run();var record=query.next();if(record.getReadUnmappedFlag())continue;if(++count>limits.records)throw new IOException("Complete per-contig index query exceeds capacity");hash.update(canonical(record,false).getBytes(StandardCharsets.UTF_8));}}
                 if(count!=counts.get(sequence.getSequenceName())||!Arrays.equals(hash.digest(),hashes.get(sequence.getSequenceName()).digest()))throw new IOException("Original index does not reproduce the complete ordered mapped contig population");
             }
-            return new Inspection(format,records,mapped,unmapped,noRG,noSM,List.copyOf(samples),bySample,missingM5,verifiedM5,h.getSortOrder()==SAMFileHeader.SortOrder.coordinate,true,HexFormat.of().formatHex(all.digest()));
+            return new Inspection(format,records,mapped,unmapped,noRG,noSM,List.copyOf(samples),bySample,missingM5,verifiedM5,h.getSortOrder()==SAMFileHeader.SortOrder.coordinate,true,HexFormat.of().formatHex(all.digest()),sourceUnmapped);
         }catch(RuntimeException bad){throw new IOException("Complete native WhatsHap alignment/reference/index validation failed",bad);}
     }
     static TagComparison compareTagged(Path before,Path after,Path fasta,SAMSequenceDictionary reference,Limits limits,boolean tagSupplementary,Runnable check)throws IOException {

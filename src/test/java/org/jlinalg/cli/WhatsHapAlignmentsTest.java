@@ -68,4 +68,14 @@ class WhatsHapAlignmentsTest {
         byte[] original=Files.readAllBytes(cram);Files.write(cram,Arrays.copyOf(original,original.length-1));assertThrows(IOException.class,()->WhatsHapAlignments.inspect(cram,index,fasta,reference,limits(100),()->{}));
         Files.write(cram,original);try(var buffer=new java.io.ByteArrayOutputStream()){htsjdk.samtools.cram.build.CramIO.writeCramEOF(htsjdk.samtools.cram.common.CramVersions.CRAM_v3,buffer);Files.write(cram,buffer.toByteArray(),StandardOpenOption.APPEND);}assertThrows(IOException.class,()->WhatsHapAlignments.inspect(cram,index,fasta,reference,limits(100),()->{}));
     }
+    @Test void sourceUnmappedMappingAnnotationsRemainLiteralWhileOtherErrorsRemainInvalid() {
+        var h=header(false);var r=WhatsHapAlignments.SOURCE_RECORDS.createSAMRecord(h);r.setReadName("original");r.setReadUnmappedFlag(true);r.setReadString("A");r.setBaseQualityString("I");r.setMappingQuality(60);r.setAlignmentStart(20);r.setMateAlignmentStart(30);
+        assertNull(r.isValid());assertTrue(WhatsHapAlignments.nonstandardUnmappedAnnotations(r));assertEquals(60,r.getMappingQuality());assertEquals(20,r.getAlignmentStart());assertEquals(30,r.getMateAlignmentStart());
+        r.setBaseQualityString("II");assertNotNull(r.isValid());assertTrue(r.isValid().stream().anyMatch(e->e.getType()==SAMValidationError.Type.MISMATCH_READ_LENGTH_AND_QUALS_LENGTH));
+    }
+    @Test void mappedRecordsDoNotReceiveUnmappedSourceExceptions() {
+        var r=WhatsHapAlignments.SOURCE_RECORDS.createSAMRecord(header(false));r.setReadName("mapped-without-reference");r.setReadString("A");r.setBaseQualityString("I");r.setMappingQuality(60);r.setAlignmentStart(20);r.setMateAlignmentStart(30);
+        assertFalse(r.getReadUnmappedFlag());assertFalse(WhatsHapAlignments.nonstandardUnmappedAnnotations(r));assertNotNull(r.isValid());
+        for(var error:r.isValid())assertFalse(WhatsHapAlignments.sourceUnmappedAnnotation(r,error));
+    }
 }
