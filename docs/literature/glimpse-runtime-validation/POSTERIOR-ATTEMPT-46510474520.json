@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "status": "FAIL2_CONTROLLER_ASSUMED_UNDECLARED_CONTIG_LENGTH",
+  "run_url": "https://github.com/robbyjo/OmicsMatic/actions/runs/46510474520",
+  "source_commit": "106510e103fda3b99994c5ad382c3d9e93356d9f",
+  "native_tests": {
+    "tests": 55,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "actual_producing_jar": {
+    "bytes": 238352521,
+    "sha256": "f74e52940e9564a60b07a7448908f34f766ec865db18f423cb02faa3cc7f0b19"
+  },
+  "whole_original_annotate_comparison": {
+    "all_INFO_and_FORMAT_payload_bits_compared": true,
+    "all_declared_contigs_compared": true,
+    "catalog_credit": 0,
+    "imputation_adapter_qualified": false,
+    "records": 929834,
+    "samples": 1,
+    "status": "PASS_WHOLE_ORDERED_BCF_TYPED_PAYLOAD_COMPARISON"
+  },
+  "original_association": {
+    "catalog_credit": 0,
+    "complete": true,
+    "imputation_adapter_qualified": false,
+    "ligated": {
+      "bytes": 9557014,
+      "sha256": "df4f923a93e816a04dddc60109e5a88dd0b62a3c2d3da95e5e3d936a80fcf008"
+    },
+    "ligated_csi": {
+      "bytes": 20895,
+      "sha256": "296b26206243561f0b83f28b47789607a6f6e8b33a1b7f4f23bda006a8c49396"
+    },
+    "missing_GP_cells": 0,
+    "nonfinite_nonmissing_GP_values_retained": 0,
+    "output": {
+      "bytes": 9199912,
+      "sha256": "acd5a18cde3b3ccf7e06cdd39bacd908f0608c81adabba9ec8ee9c84b3a5cc97"
+    },
+    "output_csi": {
+      "bytes": 20717,
+      "sha256": "efcb5b294b4670f8be92be4f0cbaaafec16e35433e40805b1e3d5fad4961f207"
+    },
+    "outside_unit_GP_values_retained": 0,
+    "phased": {
+      "bytes": 8517329,
+      "sha256": "6c576423e5f733e8cd636071e92f8518849c8cdde9e53f8343f09392e2f14bde"
+    },
+    "phased_csi": {
+      "bytes": 20146,
+      "sha256": "cc43955933fc1e13468b84fe1637d4ee1245c27fe31c9ca59c396a98148f437f"
+    },
+    "records": 929834,
+    "samples": 1,
+    "status": "PASS_COMPLETE_GLIMPSE1_GT_GP_ASSOCIATION_COMPONENT",
+    "warnings": [
+      "Original GT and GP payload bits are retained without normalization or repair. Missing/nonfinite/out-of-domain probabilities require review before downstream scientific use.",
+      "This component does not qualify a complete imputation adapter, reproduce author data or establish biological accuracy."
+    ]
+  },
+  "failure": {
+    "error": "Read the actual original contig length; do not infer a cropped test region",
+    "error_class": "AssertionError",
+    "required_action": "COMPONENT CONTROLS ONLY. The complete imputation adapter is unfinished. Original legacy GP Number=3 and Float32 payloads remain unchanged; no probability normalization or genotype repair is permitted. SKIP3 means a prerequisite is missing or forbidden: supply the exact pinned original outputs and public tools on a permitted Linux host and skip dependent analysis. FAIL2 means integrity, capacity, process or comparison failure: inspect FAILURE.json and command logs, correct the cause, retry in a NEW path. Keep local WSL disabled.",
+    "status": "FAIL2"
+  },
+  "correction": "Keep the original length-free contig header unchanged; partition the complete supported positive BCF Int32 coordinate domain instead of requiring, inferring or injecting a contig length.",
+  "remaining_gates": [
+    "Complete original SNP index partitions through original HTSlib",
+    "Independent original HTSlib interior overlap queries for long-span variants and empty contigs"
+  ],
+  "java_sources_changed_for_this_correction": false,
+  "imputation_adapter_qualified": false,
+  "catalog_credit": 0
+}

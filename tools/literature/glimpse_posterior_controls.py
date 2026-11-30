@@ -120,12 +120,16 @@ def main(args):
     java('GlimpseBcfProbe', 'whole-native-associated-witness', native, root / 'NATIVE-BCF.json')
     header = run('read-complete-native-header', ['bcftools', 'view', '--header-only', '--no-version', native]).read_text()
     match = re.search(r'^##contig=<ID=chr22,length=(\d+)[,>]', header, flags=re.M)
-    assert match, 'Read the actual original contig length; do not infer a cropped test region'
+    assert re.search(r'^##contig=<ID=chr22[,>]', header, flags=re.M), 'Require the original literal contig declaration'
+    # GLIMPSE1 emits a contig ID without length. Cover every representable
+    # BCF coordinate rather than injecting a length or cropping to observed sites.
+    coordinate_end = int(match[1]) if match else 2147483647
+    coordinate_domain = 'explicit original header length' if match else 'complete supported positive BCF Int32 coordinate domain; original length undeclared'
     region_paths = [root / 'even.tsv', root / 'odd.tsv']
     regions = [[], []]
     window = 100000
-    for number, first in enumerate(range(1, int(match[1]) + 1, window)):
-        regions[number % 2].append(f'chr22\t{first}\t{min(int(match[1]), first + window - 1)}\n')
+    for number, first in enumerate(range(1, coordinate_end + 1, window)):
+        regions[number % 2].append(f'chr22\t{first}\t{min(coordinate_end, first + window - 1)}\n')
     partitions = []
     for number in range(2):
         region_paths[number].write_text(''.join(regions[number]), encoding='ascii')
@@ -161,6 +165,7 @@ def main(args):
                   producing_jar=pin(args.jar), original_inputs=before, commands=history, bcftools_version=version,
                   association=association, original_annotate_comparison=read(root / 'ORIGINAL-ANNOTATE-COMPARISON.json'),
                   complete_index_partition=read(root / 'WHOLE-INDEX-PARTITIONS.json'),
+                  index_partition_coordinate_end=coordinate_end, index_partition_coordinate_domain=coordinate_domain,
                   original_long_span_overlap_queries=cases, imputation_adapter_qualified=False,
                   author_recipe_reproduced=False, biological_accuracy_proven=False, catalog_credit=0)
     # These are disposable software-control outputs, not user study results.
