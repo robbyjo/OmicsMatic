@@ -1,0 +1,625 @@
+{
+  "actual_producing_jar": {
+    "bytes": 238283477,
+    "sha256": "b6343ded60744a90d11bc27076bb1fa0ecbe17aef5bd8fe2a34ed3f601eaf4d7"
+  },
+  "author_recipe_reproduced": false,
+  "biological_accuracy_proven": false,
+  "canonical_paper_review_credit": 0,
+  "catalog_family_credit": 0,
+  "contexts": {
+    "1.1.1": {
+      "actual_producing_jar": {
+        "bytes": 238283477,
+        "sha256": "b6343ded60744a90d11bc27076bb1fa0ecbe17aef5bd8fe2a34ed3f601eaf4d7"
+      },
+      "cases": [
+        {
+          "case": "whole-original-help",
+          "exit_code": 0,
+          "result": {
+            "catalog_credit": 0,
+            "edition": "1.1.1",
+            "executables": [
+              "stats",
+              "snparray",
+              "concordance",
+              "phase",
+              "ligate",
+              "chunk",
+              "sample"
+            ],
+            "imputation_adapter_qualified": false,
+            "imputation_performed": false,
+            "probes": [
+              {
+                "diagnostic_only": true,
+                "exit_code": 0,
+                "role": "chunk",
+                "stderr": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "stdout": {
+                  "bytes": 1127,
+                  "sha256": "b3daf8abeb43364d99caa14c10b0d5e37cb7a803db6d3a71f9abee96ab99a6a4"
+                }
+              },
+              {
+                "diagnostic_only": true,
+                "exit_code": 0,
+                "role": "concordance",
+                "stderr": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "stdout": {
+                  "bytes": 2176,
+                  "sha256": "f1b603648ac8338eb5cbd0176757a0944cbcb13e2ac866a9067e80171b48eb8e"
+                }
+              },
+              {
+                "diagnostic_only": true,
+                "exit_code": 0,
+                "role": "ligate",
+                "stderr": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "stdout": {
+                  "bytes": 663,
+                  "sha256": "38c253a2f5692250aa0600e5e93edf0406ad8a6ea55e0f0cf597033a8f77a314"
+                }
+              },
+              {
+                "diagnostic_only": true,
+                "exit_code": 0,
+                "role": "phase",
+                "stderr": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "stdout": {
+                  "bytes": 3916,
+                  "sha256": "c678bf1638da076a9cbb6b6b3079fdcdf8feaeb399ea22c580a4bb99c50ae47c"
+                }
+              },
+              {
+                "diagnostic_only": true,
+                "exit_code": 0,
+                "role": "sample",
+                "stderr": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "stdout": {
+                  "bytes": 1032,
+                  "sha256": "adb204ce4db36eab8aa72794910199dbb328985b8518cdfc827628a87a4f08db"
+                }
+              },
+              {
+                "diagnostic_only": true,
+                "exit_code": 0,
+                "role": "snparray",
+                "stderr": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "stdout": {
+                  "bytes": 598,
+                  "sha256": "91505dfeb20ec0450c49efd68e4531ad26dcd41cce80007d2f9c41b1136bcba9"
+                }
+              },
+              {
+                "diagnostic_only": true,
+                "exit_code": 0,
+                "role": "stats",
+                "stderr": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "stdout": {
+                  "bytes": 677,
+                  "sha256": "1441abfbb77bc4a4b15f331ecf4ee6369153a3d43b789f713315b449ed8cbc8b"
+                }
+              },
+              {
+                "case": "original-invalid-option-exits-zero",
+                "diagnostic_only": true,
+                "exit_code": 0,
+                "role": "phase",
+                "scientific_result": false
+              }
+            ],
+            "status": "PASS_ORIGINAL_GLIMPSE_PREREQUISITES_ONLY"
+          }
+        },
+        {
+          "case": "missing-runtime",
+          "exit_code": 3,
+          "result": {
+            "cause": "org.jlinalg.cli.NextflowProcess$Unavailable: GLIMPSE binding missing or forbidden; skip dependent analysis and prepare the exact original runtime separately in a NEW path",
+            "complete_runtime": false,
+            "imputation_performed": false,
+            "status": "SKIP3"
+          }
+        },
+        {
+          "case": "unqualified-edition",
+          "exit_code": 3,
+          "result": {
+            "cause": "org.jlinalg.cli.NextflowProcess$Unavailable: Require explicit original GLIMPSE1.1.1 or2.0.1; no automatic author-version substitution",
+            "complete_runtime": false,
+            "imputation_performed": false,
+            "status": "SKIP3"
+          }
+        },
+        {
+          "case": "refreshed-hashes-cannot-replace-original",
+          "exit_code": 2,
+          "result": {
+            "cause": "java.io.IOException: GLIMPSE binding cannot refresh independent binary hashes",
+            "complete_runtime": false,
+            "imputation_performed": false,
+            "status": "FAIL2"
+          }
+        },
+        {
+          "case": "whole-runtime-extra-member",
+          "exit_code": 2,
+          "result": {
+            "cause": "java.io.IOException: Unexpected, linked or incomplete GLIMPSE runtime files",
+            "complete_runtime": false,
+            "imputation_performed": false,
+            "status": "FAIL2"
+          }
+        },
+        {
+          "case": "changed-directory-permissions",
+          "exit_code": 2,
+          "result": {
+            "cause": "java.io.IOException: Require private GLIMPSE bin directory",
+            "complete_runtime": false,
+            "imputation_performed": false,
+            "status": "FAIL2"
+          }
+        },
+        {
+          "case": "incomplete-setup-is-unavailable",
+          "exit_code": 3,
+          "result": {
+            "cause": "org.jlinalg.cli.NextflowProcess$Unavailable: Incomplete GLIMPSE setup; skip dependent analysis",
+            "complete_runtime": false,
+            "imputation_performed": false,
+            "status": "SKIP3"
+          }
+        },
+        {
+          "case": "late-runtime-population-change",
+          "exit_code": 2,
+          "result": {
+            "cause": "java.io.IOException: Complete original GLIMPSE runtime population changed",
+            "complete_runtime": false,
+            "imputation_performed": false,
+            "status": "FAIL2"
+          }
+        }
+      ],
+      "catalog_credit": 0,
+      "corrupt_negative_copies_executed": false,
+      "edition": "1.1.1",
+      "full_cohort_adapter_qualified": false,
+      "imputation_performed": false,
+      "original_binaries_executed_unmodified": true,
+      "original_binary_pins": {
+        "chunk": {
+          "bytes": 8072944,
+          "sha256": "fb99d6d36272dfbc34beff46031c1894a595ccc383ed9a6126ec934cb8a93fb0"
+        },
+        "concordance": {
+          "bytes": 8284872,
+          "sha256": "73c4e05c82bed47f0af45e3c1f7a6bc56aad24f0950013e34d420062b5ac4002"
+        },
+        "ligate": {
+          "bytes": 8107488,
+          "sha256": "95825b49e9a37c5d29920c3f56b20fd90f19014b05b4f390e44dedc38b058e42"
+        },
+        "phase": {
+          "bytes": 8293200,
+          "sha256": "2537331ff042fbb443165c6334d51a26d36d5cbfa1b57387ab0ef892c9647d4b"
+        },
+        "sample": {
+          "bytes": 7902064,
+          "sha256": "f83c41d58e6100a1b6507ee2cc959054e8485a894404ebf3d08e2107f1cfaeb8"
+        },
+        "snparray": {
+          "bytes": 8102144,
+          "sha256": "e349d9ed27a79708e15dadba8e318383ba94789f8b1480c3768eb179b8ad55e7"
+        },
+        "stats": {
+          "bytes": 8157920,
+          "sha256": "d6ed3df9e3fa89453a5594819196dc0c37075b111bf536ef7c21f17eaf68ccbf"
+        }
+      },
+      "owned_process_checks": [
+        {
+          "exit_code": 0,
+          "owned_live_after_cleanup": [],
+          "path": "whole-original-help/help-chunk/process.json"
+        },
+        {
+          "exit_code": 0,
+          "owned_live_after_cleanup": [],
+          "path": "whole-original-help/help-concordance/process.json"
+        },
+        {
+          "exit_code": 0,
+          "owned_live_after_cleanup": [],
+          "path": "whole-original-help/help-ligate/process.json"
+        },
+        {
+          "exit_code": 0,
+          "owned_live_after_cleanup": [],
+          "path": "whole-original-help/help-phase/process.json"
+        },
+        {
+          "exit_code": 0,
+          "owned_live_after_cleanup": [],
+          "path": "whole-original-help/help-sample/process.json"
+        },
+        {
+          "exit_code": 0,
+          "owned_live_after_cleanup": [],
+          "path": "whole-original-help/help-snparray/process.json"
+        },
+        {
+          "exit_code": 0,
+          "owned_live_after_cleanup": [],
+          "path": "whole-original-help/help-stats/process.json"
+        },
+        {
+          "exit_code": 0,
+          "owned_live_after_cleanup": [],
+          "path": "whole-original-help/known-zero-exit-parser-error/process.json"
+        }
+      ],
+      "schema_version": 1,
+      "status": "PASS_ORIGINAL_GLIMPSE_RUNTIME_CONTROLS_ONLY",
+      "whole_goal_complete": false
+    },
+    "2.0.1": {
+      "actual_producing_jar": {
+        "bytes": 238283477,
+        "sha256": "b6343ded60744a90d11bc27076bb1fa0ecbe17aef5bd8fe2a34ed3f601eaf4d7"
+      },
+      "cases": [
+        {
+          "case": "whole-original-help",
+          "exit_code": 0,
+          "result": {
+            "catalog_credit": 0,
+            "edition": "2.0.1",
+            "executables": [
+              "concordance",
+              "split_reference",
+              "chunk",
+              "phase",
+              "ligate"
+            ],
+            "imputation_adapter_qualified": false,
+            "imputation_performed": false,
+            "probes": [
+              {
+                "diagnostic_only": true,
+                "exit_code": 0,
+                "role": "chunk",
+                "stderr": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "stdout": {
+                  "bytes": 2078,
+                  "sha256": "09819fd2cdcf20534ffee536bebe524294ba58bf8ffc095d1aee04ad393c3695"
+                }
+              },
+              {
+                "diagnostic_only": true,
+                "exit_code": 0,
+                "role": "concordance",
+                "stderr": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "stdout": {
+                  "bytes": 4128,
+                  "sha256": "90a663cd902b46bde5becc1ab8f1f6c33813d19b29c9b69b4ea87ad7eac55fb8"
+                }
+              },
+              {
+                "diagnostic_only": true,
+                "exit_code": 0,
+                "role": "ligate",
+                "stderr": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "stdout": {
+                  "bytes": 986,
+                  "sha256": "7d501c9e3b2ef32b4741beadf754b43bf1f91ce6383c6f5a1badaaa5ba34d4cb"
+                }
+              },
+              {
+                "diagnostic_only": true,
+                "exit_code": 0,
+                "role": "phase",
+                "stderr": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "stdout": {
+                  "bytes": 12865,
+                  "sha256": "409e3ea7ff0f95f25566aab8f5605ee42377ba74b542a377831cc4b2e83991e1"
+                }
+              },
+              {
+                "diagnostic_only": true,
+                "exit_code": 0,
+                "role": "split_reference",
+                "stderr": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "stdout": {
+                  "bytes": 1589,
+                  "sha256": "bdccf242a12a58888112b203e26dbfaf07bf46fae295f05be30b82cf2db83d7d"
+                }
+              },
+              {
+                "case": "original-invalid-option-exits-zero",
+                "diagnostic_only": true,
+                "exit_code": 0,
+                "role": "phase",
+                "scientific_result": false
+              }
+            ],
+            "status": "PASS_ORIGINAL_GLIMPSE_PREREQUISITES_ONLY"
+          }
+        },
+        {
+          "case": "missing-runtime",
+          "exit_code": 3,
+          "result": {
+            "cause": "org.jlinalg.cli.NextflowProcess$Unavailable: GLIMPSE binding missing or forbidden; skip dependent analysis and prepare the exact original runtime separately in a NEW path",
+            "complete_runtime": false,
+            "imputation_performed": false,
+            "status": "SKIP3"
+          }
+        },
+        {
+          "case": "unqualified-edition",
+          "exit_code": 3,
+          "result": {
+            "cause": "org.jlinalg.cli.NextflowProcess$Unavailable: Require explicit original GLIMPSE1.1.1 or2.0.1; no automatic author-version substitution",
+            "complete_runtime": false,
+            "imputation_performed": false,
+            "status": "SKIP3"
+          }
+        },
+        {
+          "case": "refreshed-hashes-cannot-replace-original",
+          "exit_code": 2,
+          "result": {
+            "cause": "java.io.IOException: GLIMPSE binding cannot refresh independent binary hashes",
+            "complete_runtime": false,
+            "imputation_performed": false,
+            "status": "FAIL2"
+          }
+        },
+        {
+          "case": "whole-runtime-extra-member",
+          "exit_code": 2,
+          "result": {
+            "cause": "java.io.IOException: Unexpected, linked or incomplete GLIMPSE runtime files",
+            "complete_runtime": false,
+            "imputation_performed": false,
+            "status": "FAIL2"
+          }
+        },
+        {
+          "case": "changed-directory-permissions",
+          "exit_code": 2,
+          "result": {
+            "cause": "java.io.IOException: Require private GLIMPSE bin directory",
+            "complete_runtime": false,
+            "imputation_performed": false,
+            "status": "FAIL2"
+          }
+        },
+        {
+          "case": "incomplete-setup-is-unavailable",
+          "exit_code": 3,
+          "result": {
+            "cause": "org.jlinalg.cli.NextflowProcess$Unavailable: Incomplete GLIMPSE setup; skip dependent analysis",
+            "complete_runtime": false,
+            "imputation_performed": false,
+            "status": "SKIP3"
+          }
+        },
+        {
+          "case": "late-runtime-population-change",
+          "exit_code": 2,
+          "result": {
+            "cause": "java.io.IOException: Complete original GLIMPSE runtime population changed",
+            "complete_runtime": false,
+            "imputation_performed": false,
+            "status": "FAIL2"
+          }
+        }
+      ],
+      "catalog_credit": 0,
+      "corrupt_negative_copies_executed": false,
+      "edition": "2.0.1",
+      "full_cohort_adapter_qualified": false,
+      "imputation_performed": false,
+      "original_binaries_executed_unmodified": true,
+      "original_binary_pins": {
+        "chunk": {
+          "bytes": 7893984,
+          "sha256": "99543cdf6177eda25b869902643ad50251045ab46d0ae6643a18f35012f79d87"
+        },
+        "concordance": {
+          "bytes": 8022144,
+          "sha256": "17fcc364157499dd12ba7fc85d5423e8e338b8b745ecb876955459ab7b0d27db"
+        },
+        "ligate": {
+          "bytes": 7884672,
+          "sha256": "66cee7561c289cca7b411d81c5b6811cdd75e89ece4a28cb465b17d4bf4a25fe"
+        },
+        "phase": {
+          "bytes": 8701152,
+          "sha256": "07e816487a24b6585053a801be48e4ca581ad4fbc2d1e80d39b0048a6107bbb9"
+        },
+        "split_reference": {
+          "bytes": 8188688,
+          "sha256": "3ce68434ffc8d75237a66ace2f53972fa285f0c68362fba249f454d689264c41"
+        }
+      },
+      "owned_process_checks": [
+        {
+          "exit_code": 0,
+          "owned_live_after_cleanup": [],
+          "path": "whole-original-help/help-chunk/process.json"
+        },
+        {
+          "exit_code": 0,
+          "owned_live_after_cleanup": [],
+          "path": "whole-original-help/help-concordance/process.json"
+        },
+        {
+          "exit_code": 0,
+          "owned_live_after_cleanup": [],
+          "path": "whole-original-help/help-ligate/process.json"
+        },
+        {
+          "exit_code": 0,
+          "owned_live_after_cleanup": [],
+          "path": "whole-original-help/help-phase/process.json"
+        },
+        {
+          "exit_code": 0,
+          "owned_live_after_cleanup": [],
+          "path": "whole-original-help/help-split_reference/process.json"
+        },
+        {
+          "exit_code": 0,
+          "owned_live_after_cleanup": [],
+          "path": "whole-original-help/known-zero-exit-parser-error/process.json"
+        }
+      ],
+      "schema_version": 1,
+      "status": "PASS_ORIGINAL_GLIMPSE_RUNTIME_CONTROLS_ONLY",
+      "whole_goal_complete": false
+    }
+  },
+  "full_cohort_adapter_qualified": false,
+  "genuine_paper_tool_roles": 3,
+  "imputation_performed": false,
+  "linux_tests": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 22
+  },
+  "native_chunk_algorithm_reimplementation": false,
+  "native_chunk_manifest_tests": 11,
+  "original_chunk_output_comparison_pending": true,
+  "original_diagnostic_commands": 14,
+  "original_static_executables_checked": 12,
+  "original_zero_exit_argument_errors_retained": 2,
+  "primary_XMLs_checked": 250,
+  "run": {
+    "conclusion": "success",
+    "head": "15d5a2fec9ccfede6df34a233601e5a0d78936fd",
+    "id": 46492560224,
+    "jobs": [
+      {
+        "conclusion": "success",
+        "name": "native-build"
+      },
+      {
+        "conclusion": "success",
+        "name": "original-runtime (1.1.1)"
+      },
+      {
+        "conclusion": "success",
+        "name": "original-runtime (2.0.1)"
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/robbyjo/OmicsMatic/actions/runs/46492560224"
+  },
+  "schema_version": 1,
+  "source_commit": "15d5a2fec9ccfede6df34a233601e5a0d78936fd",
+  "source_pins": {
+    "docs/literature/glimpse-source-audit/SOURCE-REVIEW.json": {
+      "bytes": 59995,
+      "sha256": "b6af3ce30a9955beb8e819560eb1472d52d9257c95e7e30cdfb9eec8adc93a32"
+    },
+    "src/main/java/org/jlinalg/cli/GlimpseChunks.java": {
+      "bytes": 7027,
+      "sha256": "2823beb4e72574cc3ebf3a27552707474356e890b39f588baf33aa38e78e2ca1"
+    },
+    "src/main/java/org/jlinalg/cli/GlimpseRuntime.java": {
+      "bytes": 11733,
+      "sha256": "67d2d1e84be0ea723647849e42b346f5131653f38af4f3538d91faa9b3127ae0"
+    },
+    "src/main/resources/org/jlinalg/omics/glimpse/.gitattributes": {
+      "bytes": 29,
+      "sha256": "730a35ae3d558080083c3103d9ac8100c3f6561678092abe341701dfa331eb1d"
+    },
+    "src/main/resources/org/jlinalg/omics/glimpse/LICENSE-GLIMPSE-1.1.1.txt": {
+      "bytes": 1117,
+      "sha256": "87b3bffad08c29c42043b764a9bcdc050943cf70022f249e4f6a78007740fad4"
+    },
+    "src/main/resources/org/jlinalg/omics/glimpse/LICENSE-GLIMPSE-2.0.1.txt": {
+      "bytes": 1119,
+      "sha256": "489296f16f2307c2835f209f2a5b479a892dfec1e2bec73671f87904bab964e9"
+    },
+    "src/main/resources/org/jlinalg/omics/glimpse/PROFILES.json": {
+      "bytes": 275457,
+      "sha256": "9e6bec1e0cbaa5ac16751be6536550f63cbe4ebcda8c180e4c5144f1bb7b8823"
+    },
+    "src/main/resources/org/jlinalg/omics/glimpse/prepare_runtime.py": {
+      "bytes": 9627,
+      "sha256": "4c69aa403791982d91408754f6cda1410d9e436acd6ace42de2f1c3a69a0e691"
+    },
+    "src/test/java/org/jlinalg/cli/GlimpseChunksTest.java": {
+      "bytes": 4972,
+      "sha256": "9da88ad2304a54b2cacad5e592724cefe6653e6595776cb021c0ebbc52eb094a"
+    },
+    "src/test/java/org/jlinalg/cli/GlimpseRuntimeTest.java": {
+      "bytes": 4323,
+      "sha256": "4bd734b83ba0ec9daf91e3764e625c507d97f0a6a8f0a543dae14ef6597c4c26"
+    },
+    "tools/literature/glimpse/GlimpseRuntimeProbe.java": {
+      "bytes": 4299,
+      "sha256": "6b862586eab793c4f3b05098ea0cf8465441356359344a8c97a432e99e4b7532"
+    },
+    "tools/literature/glimpse_runtime_controls.py": {
+      "bytes": 5798,
+      "sha256": "403362081858439c7ef3235d5ede4365146a82f80eca3c19dc5025f3e1231275"
+    },
+    "tools/literature/glimpse_source_audit.py": {
+      "bytes": 13583,
+      "sha256": "bb8b30c11f8cf78319fcc6a76874869a604ed825b70fd13bd8ef555cf0c61e0a"
+    }
+  },
+  "status": "PASS_ORIGINAL_GLIMPSE_RUNTIME_COMPONENT_ONLY",
+  "whole_goal_complete": false,
+  "windows_tests": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 22
+  }
+}

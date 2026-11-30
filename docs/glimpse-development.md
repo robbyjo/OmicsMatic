@@ -1,9 +1,19 @@
 # GLIMPSE integration in progress
 
 GLIMPSE remains pending in the tool catalog. The primary-source census and
-original-runtime prerequisites are implemented; the complete imputation adapter
+original-runtime prerequisites are implemented and the runtime component has
+[passed genuine Linux controls](literature/glimpse-runtime-validation/QUALIFICATION.json).
+The complete imputation adapter
 and its scientific output comparisons are still being developed. Setup or help
 commands do not qualify imputation, an author recipe or a complete paper.
+
+All 22 focused native tests passed on Windows and Linux. Fourteen original
+diagnostic commands cover the 12 unmodified executables and two genuine
+zero-exit argument errors. Fourteen negative cases refuse unavailable, corrupt,
+forged, incomplete or subsequently changed runtimes. The native chunk parser
+preserves the original six-column/ eight-column edition distinction and source
+metrics; independent comparison with actual original chunk outputs is pending.
+The initial failed control attempt and its corrections remain recorded.
 
 The [source audit](literature/glimpse-source-audit/SOURCE-REVIEW.json) replays all
 250 frozen primary XMLs. Three paper-tool uses span nine named paragraphs and
