@@ -88,3 +88,21 @@ calls before biological interpretation; do not discard or relabel them. The
 standalone report audit still requires a strict reference-CG coverage population
 when its request declares `CG_ONLY`. The mapping API uses the separate explicit
 `ORIGINAL_CPG_FILES` population and keeps the distinction visible.
+
+Qualified source/aligner combinations on Linux x86_64:
+
+| Bismark release tag | Aligner profiles |
+| --- | --- |
+| `0.16.2` | `bowtie2-2.4.1` |
+| `0.20.0` | `bowtie2-2.3.0`, `bowtie-1.3.1` |
+| `0.20.1` | `bowtie2-2.3.0`, `bowtie-1.3.1` |
+
+The original `0.20.0` mapper banner says `v0.19.1`; the complete archive identity
+is preserved. These explicit combinations do not resolve a paper's unspecified
+patch or select an engine for its YAP workflow.
+
+Temporary compiler/control outputs and CI artifacts were removed after
+qualification. Source, committed original regression fixtures and workflow
+histories remain. Run the committed manual mapping-validation workflow fresh
+to regenerate complete original controls; previous temporary artifacts are
+intentionally unavailable.

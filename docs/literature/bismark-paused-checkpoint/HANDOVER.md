@@ -14,7 +14,9 @@ Keep R1 PBAT and R2 directional mapping separate; preserve Picard deduplication,
 source read splitting and contact behavior. Resolve the deposited Bowtie1 versus
 Methods Bowtie2 choice explicitly. Existing WGBS deduplication is not a YAP
 substitute. Keep local WSL disabled. No tool-family or review credit was added.
-Generated build/control outputs are disposable; cleanup is recorded separately.
+Generated build/control outputs were removed after qualification publication.
+All 21 temporary CI artifacts were retired; workflow histories remain. See
+[CLEANUP-20261130-MAPPING-QUALIFICATION.json](CLEANUP-20261130-MAPPING-QUALIFICATION.json).
 
 ## Current mapping checkpoint (2026-11-30)
 
