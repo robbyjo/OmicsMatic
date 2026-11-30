@@ -41,6 +41,19 @@ final class WhatsHapVariants {
     static Inspection inspect(Path path,Limits limits,Runnable cancellation)throws IOException {
         try(var reader=new Reader(path,limits,cancellation)){while(reader.next()!=null){/* consume every original row */}return reader.inspection();}
     }
+    static Inspection inspectReference(Path path,Path fasta,htsjdk.samtools.SAMSequenceDictionary dictionary,
+            Limits limits,Runnable cancellation)throws IOException {
+        if(fasta==null)return inspect(path,limits,cancellation);
+        try(var reference=new htsjdk.samtools.reference.IndexedFastaSequenceFile(fasta);var reader=new Reader(path,limits,cancellation)) {
+            for(Row row;(row=reader.next())!=null;) {
+                cancellation.run();var contig=dictionary.getSequence(row.contig());long end=(long)row.position()+row.reference().length()-1;
+                if(contig==null||end>contig.getSequenceLength()||!row.reference().matches("[A-Za-z]+"))throw new IOException("Literal original VCF REF/coordinate does not fit the explicit local reference");
+                String bases=new String(reference.getSubsequenceAt(row.contig(),row.position(),end).getBases(),StandardCharsets.US_ASCII);
+                if(!bases.equalsIgnoreCase(row.reference()))throw new IOException("Original VCF REF differs from explicit literal local FASTA at "+row.contig()+":"+row.position());
+            }
+            return reader.inspection();
+        }catch(RuntimeException invalid){throw new IOException("Whole original VCF/reference validation failed",invalid);}
+    }
     static Comparison compareTrustedPhase(Path input,Path output,Limits limits,Runnable cancellation)throws IOException {
         try(var before=new Reader(input,limits,cancellation);var after=new Reader(output,limits,cancellation)) {
             if(!before.samples.equals(after.samples))throw new IOException("WhatsHap changed complete literal VCF sample identities/order");

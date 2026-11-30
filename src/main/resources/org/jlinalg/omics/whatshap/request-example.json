@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "runtime_binding": "/private/whatshap-2.4/runtime-binding.json",
+  "edition": "2.4",
+  "operation": "PHASE_AND_HAPLOTAG",
+  "genotype_policy": "TRUST_INPUT_GT",
+  "tasks": [{
+    "id": "complete-cohort",
+    "variants": "/inputs/complete-cohort.vcf.gz",
+    "reference": {"fasta": "/references/genome.fa", "fai": "/references/genome.fa.fai"},
+    "alignments": [{"file": "/inputs/sample.bam", "index": "/inputs/sample.bam.bai", "format": "BAM", "index_format": "BAI"}],
+    "phase_options": {"mapping_quality": 20, "internal_downsampling": 15, "only_snvs": false, "ignore_read_groups": false},
+    "haplotag_options": {"ignore_read_groups": false, "tag_supplementary": false, "ignore_linked_reads": false, "linked_read_distance_cutoff": 50000}
+  }],
+  "limits": {
+    "wall_ms": 86400000, "tasks": 1000, "alignments": 10000,
+    "input_bytes": 500000000000, "file_bytes": 100000000000, "decoded_vcf_bytes": 100000000000,
+    "variants": 100000000, "genotypes": 100000000000, "samples": 10000,
+    "alignment_records": 10000000000, "report_rows": 10000000000, "line_characters": 10000000,
+    "contigs": 100000, "read_groups": 100000, "contig_bases": 1000000000,
+    "process": {"wall_ms": 86400000, "address_space_bytes": 34359738368, "cpu_seconds": 86400,
+      "file_bytes": 100000000000, "open_files": 4096, "workspace_bytes": 900000000000,
+      "file_count": 100000, "processes": 32, "threads": 256, "sampled_rss_bytes": 30064771072, "monitor_ms": 100}
+  }
+}

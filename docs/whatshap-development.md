@@ -1,8 +1,31 @@
 # WhatsHap integration development
 
-**The execution adapter, complete author-recipe review and catalog
+**Execution-adapter qualification, complete author-recipe review and catalog
 admission remain pending.** Runtime setup and native input/output contracts alone add no
 tool-family credit and do not phase a user's cohort through OmicsMatic.
+
+The new standalone cohort runner is implemented and under controlled validation:
+
+```text
+java -cp omicsmatic-0.4.1.jar org.jlinalg.cli.WhatsHapToolsCli --export-setup NEW_SETUP
+java -cp omicsmatic-0.4.1.jar org.jlinalg.cli.WhatsHapToolsCli --request REQUEST.json --out NEW_RESULT
+```
+
+Setup export performs no installation or analysis. Read `SETUP.txt` and edit
+`request-example.json` with the exact edition, complete task/alignment lists,
+references, scientific options and capacities. The modes are `PHASE`,
+`HAPLOTAG` and `PHASE_AND_HAPLOTAG`; non-applicable option objects must be null.
+Every task's inputs are captured and checked before the first external command.
+Original read-based phase trusts input GT and retains every VCF sample; haplotag
+uses lossless complete decoded-VCF transport with original PySAM BGZF/tabix
+creation and native index checks. Read-list labels retain the original phase
+0/1 versus haplotag H1/H2 conventions. BAM output and its haplotag list must
+preserve and describe the complete input record population. A failure in any
+task leaves no completed batch marker. Read-group assumptions are explicit;
+default missing-sample zero results remain warnings. The host prerequisite
+and original-cohort execution qualification are separate from the unit tests.
+The standalone runner's current end-to-end qualification is pending
+`.github/workflows/whatshap-cohort-validation.yml`; no family credit is added.
 
 The exact original 2.3 and 2.4 runtimes are prepared separately on Linux x86_64
 with CPython 3.11.11. That Python/dependency selection is a reproducible supported
