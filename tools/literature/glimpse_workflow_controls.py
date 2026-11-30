@@ -1,9 +1,12 @@
-"""Whole chr22 native GLIMPSE workflow versus fresh unchanged original tools.
+"""Whole chr22 native GLIMPSE workflow versus unchanged original tools.
 
 Uses all source tutorial reference samples/sites after its prescribed preparation,
 the complete original NA12878 1x BAM, and whole-chromosome likelihoods. No extra
 read, sample or genomic subset is taken. This is software qualification, not an
-author-data reproduction or biological accuracy assessment.
+author-data reproduction or biological accuracy assessment. Whole mode runs
+fresh originals on the same host. Public-native mode executes the public JAR
+command against the full independently pinned original run46496083105 outputs;
+it verifies identical public inputs and the complete ordered reference samples.
 """
 import argparse
 import hashlib
@@ -166,7 +169,8 @@ def main(args):
     run('source-reference-exclusions', ['bcftools', 'view', '-m', '2', '-M', '2', '-v', 'snps', '-s',
                                       '^NA12878,NA12891,NA12892', normalized, '-Ob', '-o', reference])
     run('index-reference', ['bcftools', 'index', reference])
-    names = run('complete-reference-samples', ['bcftools', 'query', '-l', reference]).read_text().splitlines()
+    names_file = run('complete-reference-samples', ['bcftools', 'query', '-l', reference])
+    names = names_file.read_text().splitlines()
     count = int(run('complete-reference-variant-count', ['bcftools', 'index', '-n', reference]).read_text())
     assert len(names) == 3199 and count == 929834
     assert not {'NA12878', 'NA12891', 'NA12892'}.intersection(names)
@@ -199,6 +203,7 @@ def main(args):
         task['reference_allele_policy'] = 'REQUIRE_MATCH'
     else:
         task['target']['alignments'][0].update(file=str(bam), index=str(bai))
+    public_inputs = {Path(path).name: value for path, value in original_inputs.items()}
     original_inputs.update({str(p): pin(p) for p in [reference, Path(str(reference)+'.csi')]})
     if args.edition == '1.1.1':
         original_inputs.update({str(p): pin(p) for p in [likelihoods, Path(str(likelihoods)+'.csi')]})
@@ -259,7 +264,29 @@ def main(args):
         write(root/'COMPLETED.json', report)
         print(json.dumps(dict(status=report['status'], edition=args.edition, cases=len(cases))), flush=True)
         return
-    run('complete-native-cohort-workflow', [args.java, '-Xmx3g', '-cp', args.jar, 'org.jlinalg.cli.GlimpseToolsCli',
+    historical_inputs = {}
+    if args.mode == 'public-native':
+        if args.original is None or args.original_identities is None or not (args.original/'COMPLETED.json').is_file():
+            raise Unavailable('Supply the complete original baseline artifact from run46496083105 and committed original identity record')
+        baseline = read(args.original/'COMPLETED.json')
+        assert baseline['status'] == 'COMPLETE_ORIGINAL_GLIMPSE_TUTORIAL_BASELINE_ONLY'
+        assert baseline['edition'] == args.edition and baseline['source_commit'] == profile['source_commit']
+        assert baseline['original_inputs'] == public_inputs, 'Whole original public input bytes differ from the historical baseline'
+        assert baseline['reference_samples'] == len(names) and baseline['reference_variants'] == count
+        assert baseline['reference_sample_list_pin'] == pin(names_file), 'Whole ordered reference sample population differs'
+        assert baseline['preprocessing_bcftools_version'] == version
+        checks = [x for x in read(args.original_identities)['windows_complete_original_csi_checks'] if x['edition'] == args.edition]
+        assert len(checks) == (2 if args.edition == '1.1.1' else 1)
+        for item in checks:
+            path = args.original/'original-results'/('original-'+item['stage']+'.bcf')
+            index = Path(str(path)+'.csi')
+            assert pin(path)['sha256'] == item['bcf_sha256'] and pin(index)['sha256'] == item['csi_sha256']
+            historical_inputs.update({str(p): pin(p) for p in [path,index]})
+        for path in [args.original/'COMPLETED.json',args.original/'original-results/chunks.chr22.txt']:
+            historical_inputs[str(path)] = pin(path)
+    native_command = ([args.java, '-Xmx3g', '-jar', args.jar, 'glimpse-tools'] if args.mode == 'public-native' else
+                      [args.java, '-Xmx3g', '-cp', args.jar, 'org.jlinalg.cli.GlimpseToolsCli'])
+    run('complete-native-cohort-workflow', [*native_command,
                                           '--request', request_file, '--out', root/'native-cohort'], timeout=8000)
     complete = read(root/'native-cohort/COMPLETED.json')
     assert complete['status'] == 'COMPLETE_ORIGINAL_GLIMPSE_DECLARED_COHORT' and complete['tasks'] == 1
@@ -271,36 +298,43 @@ def main(args):
     # Fresh direct original runs use source-prescribed commands, independently
     # of native argv construction, input captures, sample files and output checks.
     chunks = originals/'chunks.chr22.txt'
-    argv = [binary('chunk'), '--input', sites, '--region', 'chr22', '--output', chunks]
-    argv += ['--window-size', '1000000', '--buffer-size', '200000'] if args.edition == '1.1.1' else ['--sequential', '--map', genetic_map]
-    run('original-complete-chromosome-chunks', argv)
+    if args.mode == 'public-native':
+        shutil.copyfile(args.original/'original-results/chunks.chr22.txt',chunks)
+    else:
+        argv = [binary('chunk'), '--input', sites, '--region', 'chr22', '--output', chunks]
+        argv += ['--window-size', '1000000', '--buffer-size', '200000'] if args.edition == '1.1.1' else ['--sequential', '--map', genetic_map]
+        run('original-complete-chromosome-chunks', argv)
     rows = [line.split() for line in chunks.read_text().splitlines()]
     native_chunks = [line.split() for line in (native_dir/'chunks.txt').read_text().splitlines()]
     assert rows == native_chunks, 'Whole original/native chunk definitions or source metrics differ'
     assert len(rows) == (28 if args.edition == '1.1.1' else 16)
-    phases = []
-    for i, row in enumerate(rows):
-        target = originals/f'original-phase-{i:04d}.bcf'
-        if args.edition == '1.1.1':
-            argv = [binary('phase'), '--input', likelihoods, '--reference', reference, '--map', genetic_map,
-                    '--main', '15', '--input-region', row[2], '--output-region', row[3], '--output', target]
-        else:
-            prefix = assets/f'original-split-{i:04d}'
-            run(f'original-split-reference-{i:04d}', [binary('split_reference'), '--reference', reference, '--map', genetic_map,
-                                                    '--input-region', row[2], '--output-region', row[3], '--output', prefix])
-            chromosome, interval = row[2].split(':')
-            begin, end = interval.split('-')
-            split = Path(str(prefix)+f'_{chromosome}_{begin}_{end}.bin')
-            assert split.is_file() and split.stat().st_size > 0
-            argv = [binary('phase'), '--bam-file', bam, '--reference', split, '--output', target]
-        run(f'original-phase-{i:04d}', argv)
-        assert target.is_file() and target.stat().st_size > 0
-        phases.append(target)
-    manifest = originals/'ordered-complete-phase-list.txt'
-    manifest.write_text(''.join(str(p)+'\n' for p in phases), encoding='utf8')
     ligated = originals/'original-ligated.bcf'
-    run('original-whole-ligation', [binary('ligate'), '--input', manifest, '--output', ligated])
-    run('index-original-ligated', ['bcftools', 'index', ligated])
+    if args.mode == 'public-native':
+        for suffix in ['', '.csi']:
+            shutil.copyfile(args.original/('original-results/original-ligated.bcf'+suffix),Path(str(ligated)+suffix))
+    else:
+        phases = []
+        for i, row in enumerate(rows):
+            target = originals/f'original-phase-{i:04d}.bcf'
+            if args.edition == '1.1.1':
+                argv = [binary('phase'), '--input', likelihoods, '--reference', reference, '--map', genetic_map,
+                        '--main', '15', '--input-region', row[2], '--output-region', row[3], '--output', target]
+            else:
+                prefix = assets/f'original-split-{i:04d}'
+                run(f'original-split-reference-{i:04d}', [binary('split_reference'), '--reference', reference, '--map', genetic_map,
+                                                        '--input-region', row[2], '--output-region', row[3], '--output', prefix])
+                chromosome, interval = row[2].split(':')
+                begin, end = interval.split('-')
+                split = Path(str(prefix)+f'_{chromosome}_{begin}_{end}.bin')
+                assert split.is_file() and split.stat().st_size > 0
+                argv = [binary('phase'), '--bam-file', bam, '--reference', split, '--output', target]
+            run(f'original-phase-{i:04d}', argv)
+            assert target.is_file() and target.stat().st_size > 0
+            phases.append(target)
+        manifest = originals/'ordered-complete-phase-list.txt'
+        manifest.write_text(''.join(str(p)+'\n' for p in phases), encoding='utf8')
+        run('original-whole-ligation', [binary('ligate'), '--input', manifest, '--output', ligated])
+        run('index-original-ligated', ['bcftools', 'index', ligated])
     comparisons = []
 
     def compare(label, native, upstream):
@@ -314,8 +348,12 @@ def main(args):
     final = ligated
     if args.edition == '1.1.1':
         solved = originals/'original-solved.bcf'
-        run('original-whole-solve', [binary('sample'), '--input', ligated, '--solve', '--output', solved])
-        run('index-original-solved', ['bcftools', 'index', solved])
+        if args.mode == 'public-native':
+            for suffix in ['', '.csi']:
+                shutil.copyfile(args.original/('original-results/original-sampled.bcf'+suffix),Path(str(solved)+suffix))
+        else:
+            run('original-whole-solve', [binary('sample'), '--input', ligated, '--solve', '--output', solved])
+            run('index-original-solved', ['bcftools', 'index', solved])
         compare('WHOLE-SOLVED-COMPARISON', native_dir/'original-solved.bcf', solved)
         final = originals/'original-phased-with-GP.bcf'
         run('original-bcftools-associate-GP', ['bcftools', 'annotate', '-a', ligated, '-c', 'FORMAT/GP', solved, '-Ob', '-o', final])
@@ -326,8 +364,12 @@ def main(args):
     java('GlimpseRuntimeProbe', 'recheck-original-runtime', args.binding, args.edition, root/'runtime-after', 'verify')
     assert pin(args.jar) == producing_jar
     assert all(pin(Path(path)) == expected for path, expected in original_inputs.items())
-    report = dict(status='PASS_COMPLETE_NATIVE_WORKFLOW_VERSUS_FRESH_ORIGINALS', edition=args.edition,
+    assert all(pin(Path(path)) == expected for path, expected in historical_inputs.items())
+    report = dict(status=('PASS_COMPLETE_PUBLIC_NATIVE_WORKFLOW_VERSUS_WHOLE_ORIGINAL_BASELINE' if args.mode == 'public-native' else
+                          'PASS_COMPLETE_NATIVE_WORKFLOW_VERSUS_FRESH_ORIGINALS'), edition=args.edition,
                   source_commit=profile['source_commit'], producing_jar=producing_jar, original_inputs=original_inputs,
+                  public_jar_entrypoint=args.mode == 'public-native', historical_original_run=(46496083105 if historical_inputs else None),
+                  historical_original_inputs=historical_inputs,
                   source_reference_preparation='norm -m -any; source biallelic SNP selection; exclude NA12878/NA12891/NA12892; no additional subsetting',
                   reference_samples=len(names), reference_variants=count, complete_chunks=len(rows),
                   comparisons=comparisons, native_complete=complete, bcftools_version=version, commands=history,
@@ -343,7 +385,9 @@ if __name__ == '__main__':
     for option in ['binding', 'out', 'jar', 'java', 'probe-classes', 'template']:
         parser.add_argument('--'+option, type=Path, required=True)
     parser.add_argument('--edition', choices=['1.1.1', '2.0.1'], required=True)
-    parser.add_argument('--mode', choices=['whole', 'negative-only'], default='whole')
+    parser.add_argument('--mode', choices=['whole', 'negative-only', 'public-native'], default='whole')
+    parser.add_argument('--original', type=Path)
+    parser.add_argument('--original-identities', type=Path)
     arguments = parser.parse_args()
     arguments.created_output = False
     try:

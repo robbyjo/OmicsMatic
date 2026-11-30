@@ -67,12 +67,20 @@ Linux comparison. Public Main CLI registration and source-bound catalog
 admission are still pending. GLIMPSE receives zero family or paper-review credit
 from this development checkpoint.
 
-The standalone development entry point is:
+The public development command is:
 
 ```text
-java -cp omicsmatic-0.4.1.jar org.jlinalg.cli.GlimpseToolsCli --help
-java -cp omicsmatic-0.4.1.jar org.jlinalg.cli.GlimpseToolsCli --export-setup NEW_DIRECTORY
+java -jar omicsmatic-0.4.1.jar glimpse-tools --help
+java -jar omicsmatic-0.4.1.jar glimpse-tools --export-setup NEW_DIRECTORY
 ```
+
+The standalone `org.jlinalg.cli.GlimpseToolsCli` entry point remains available.
+The [dispatch checkpoint](literature/glimpse-dispatch-validation/CHECKPOINT.json)
+preserves the exact previous public interface and verifies the complete
+201-family catalog through its existing source identities. Public dispatch
+adds no scientific qualification or catalog credit.
+Run `python tools/literature/glimpse_dispatch_checkpoint.py` from the source
+checkout to verify this preservation boundary.
 
 Export writes setup assets and editable example requests for both editions. It
 installs nothing and performs no analysis. Analysis requires an explicitly
@@ -117,6 +125,14 @@ and no surviving owned processes after the process-time failure. Unit fixtures
 also check quantized probabilities without normalization, mixed ploidy, sample
 order, missing/extra late output records, nonfinite values and full marker-ledger
 suffixes. No test automatically grants family or paper-review credit.
+
+The `public-native` mode executes `java -jar ... glimpse-tools` on the complete
+tutorial inputs and compares its whole outputs against the separately pinned
+original baseline run 46496083105. It requires identical original input bytes,
+the complete ordered reference sample list, the same preprocessing version, and
+all original BCF/CSI identities before execution. It does not replace a pending
+fresh-original comparison or claim execution-history authentication. An earlier
+original run can be reused without rerunning its HMM or taking a smaller dataset.
 
 The [source audit](literature/glimpse-source-audit/SOURCE-REVIEW.json) replays all
 250 frozen primary XMLs. Three paper-tool uses span nine named paragraphs and

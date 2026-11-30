@@ -7,9 +7,10 @@ on:
         required: true
         default: whole
         type: choice
-        options: [whole, negative-only]
+        options: [whole, negative-only, public-native]
 permissions:
   contents: read
+  actions: read
 jobs:
   native-build:
     runs-on: ubuntu-24.04
@@ -30,6 +31,7 @@ jobs:
         run: >-
           bash gradlew -I tools/literature/bismark-central.init.gradle
           test --tests org.jlinalg.cli.GlimpseAuxiliaryTest
+          --tests org.jlinalg.cli.GlimpseDispatchTest
           --tests org.jlinalg.cli.GlimpseOutputTest
           --tests org.jlinalg.cli.GlimpseToolsCliTest --tests org.jlinalg.cli.GlimpseCommandsTest
           --tests org.jlinalg.cli.GlimpseVariantsTest --tests org.jlinalg.cli.GlimpsePosteriorsTest
@@ -67,6 +69,7 @@ jobs:
             /src/main/resources/org/jlinalg/omics/glimpse/
             /tools/literature/glimpse/
             /tools/literature/glimpse_workflow_controls.py
+            /docs/literature/glimpse-runtime-validation/REQUEST-CSI-COMPONENT-STATUS.json
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11.11'
@@ -78,6 +81,14 @@ jobs:
         with:
           name: glimpse-workflow-jar-${{ github.run_id }}
           path: ${{ runner.temp }}/native-jar
+      - name: Read complete previously qualified original baseline
+        if: inputs.mode == 'public-native'
+        uses: actions/download-artifact@v4
+        with:
+          name: glimpse-imputation-${{ matrix.edition }}-46496083105
+          run-id: 46496083105
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/original-baseline
       - name: Install separate original tutorial preprocessing prerequisites
         run: |
           sudo apt-get update
@@ -100,6 +111,8 @@ jobs:
           python -B tools/literature/glimpse_workflow_controls.py
           --edition '${{ matrix.edition }}'
           --mode '${{ inputs.mode }}'
+          --original '${{ runner.temp }}/original-baseline'
+          --original-identities docs/literature/glimpse-runtime-validation/REQUEST-CSI-COMPONENT-STATUS.json
           --binding '${{ runner.temp }}/glimpse-runtime/runtime-binding.json'
           --jar '${{ runner.temp }}/native-jar/omicsmatic-0.4.1.jar'
           --java "$JAVA_HOME/bin/java"

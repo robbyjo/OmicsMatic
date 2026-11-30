@@ -16,7 +16,7 @@ public final class GlimpseToolsCli {
         Path owned=null;
         try {
             if(args.length==0||args.length==1&&args[0].equals("--help")) {
-                emit(out,"GLIMPSE cohort workflow under development:\njava -cp omicsmatic.jar org.jlinalg.cli.GlimpseToolsCli --request REQUEST.json --out NEW_DIRECTORY\njava -cp omicsmatic.jar org.jlinalg.cli.GlimpseToolsCli --export-setup NEW_DIRECTORY\n"+ACTION);return out.checkError()?2:0;
+                emit(out,"GLIMPSE cohort workflow under development:\njava -jar omicsmatic.jar glimpse-tools --request REQUEST.json --out NEW_DIRECTORY\njava -jar omicsmatic.jar glimpse-tools --export-setup NEW_DIRECTORY\n"+ACTION);return out.checkError()?2:0;
             }
             if(args.length==2&&args[0].equals("--export-setup")) {
                 owned=create(Path.of(args[1]));export(owned);emit(out,"GLIMPSE setup and example requests exported; no installation or analysis: "+owned);return out.checkError()?2:0;
