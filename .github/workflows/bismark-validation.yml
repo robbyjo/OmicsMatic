@@ -32,6 +32,12 @@ jobs:
           sparse-checkout: |
             /src/main/resources/org/jlinalg/omics/bismark/
             /tools/literature/bismark_original_controls.py
+            /tools/literature/bismark_build_prerequisites.py
+      - name: Separate permitted compiler prerequisites
+        run: >-
+          python3 -B tools/literature/bismark_build_prerequisites.py
+          --out '${{ runner.temp }}/bismark-build-prerequisites'
+          --allow-system-install
       - name: Separate exact upstream runtime setup
         run: >-
           python3 -B src/main/resources/org/jlinalg/omics/bismark/prepare_runtime.py
@@ -51,6 +57,7 @@ jobs:
           retention-days: 1
           if-no-files-found: warn
           path: |
+            ${{ runner.temp }}/bismark-build-prerequisites/**
             ${{ runner.temp }}/bismark-runtime/INSTALL-PLAN.json
             ${{ runner.temp }}/bismark-runtime/probe-*
             ${{ runner.temp }}/bismark-runtime/build-*

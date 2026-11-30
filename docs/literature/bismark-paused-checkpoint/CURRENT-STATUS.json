@@ -202,6 +202,11 @@
       "code": "LEGACY_TBB_PREREQUISITE",
       "message": "Original Bowtie2.3.0 cannot load withoutlibtbb.so.2 on the hosted image.",
       "next_action": "Use the complete pinned TBB2020.3 legacy runtime with its original library names in a private explicit load path; skip analysis if that prerequisite is forbidden or unavailable."
+    },
+    {
+      "code": "MISSING_BUILD_HEADERS",
+      "message": "The second hosted run skipped dependent analysis at original SAMtools1.9 configure because libbz2-dev was missing. No compression support was disabled.",
+      "next_action": "Use the separate explicit Ubuntu/Debian prerequisite plan/installer for build-essential,zlib1g-dev,libbz2-dev,liblzma-dev,libcurl4-openssl-dev,libncurses-dev where permitted; otherwise skip analysis and ask the administrator for those packages. Exact installed versions and image identity are recorded."
     }
   ],
   "catalog_totals_unchanged": {
@@ -219,7 +224,7 @@
   "environment_update": "ENVIRONMENT-UPDATE.json",
   "upstream_qualification_workflow": {
     "path": ".github/workflows/bismark-validation.yml",
-    "status": "INITIAL_RUN_SKIPPED_UPSTREAM_ANALYSIS_CORRECTED_SETUP_READY_FOR_NEW_RUN",
+    "status": "SECOND_RUN_SKIPPED_MISSING_BUILD_HEADERS_EXPLICIT_PREREQUISITE_SETUP_ADDED",
     "original_profiles": 5,
     "whole_public_controls_per_profile": 3,
     "native_integration_test": "org.jlinalg.cli.BismarkOriginalControlsTest",
@@ -231,7 +236,11 @@
     "initial_run_url": "https://github.com/robbyjo/OmicsMatic/actions/runs/46363128864",
     "initial_original_analyses_started": false,
     "integration_test_compiled_but_skipped_locally": true,
-    "sparse_checkout_added": true
+    "sparse_checkout_added": true,
+    "latest_run_id": 46365304010,
+    "latest_run_url": "https://github.com/robbyjo/OmicsMatic/actions/runs/46365304010",
+    "latest_run_head": "340457ecfc79c56df3c6899c39680a5b5f64012b",
+    "latest_original_analyses_started": false
   },
   "staged_tested_source_identities": {
     "src/main/java/org/jlinalg/sequence/SomaticPaperCriteria.java": {
