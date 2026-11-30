@@ -14,13 +14,14 @@ def pin(path):
  return dict(bytes=path.stat().st_size,sha256=value.hexdigest())
 def write(path,value):path.write_bytes((json.dumps(value,indent=2)+'\n').encode())
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--binding',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();root=a.out.absolute();root.mkdir(mode=0o700);binding=json.loads(a.binding.read_bytes());source=Path(binding['source'])/'tests/data';python=Path(binding['python']);require(Path(sys.prefix)==python.parent.parent,'Use the exact separately prepared original runtime interpreter')
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--binding',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--jar',type=Path);p.add_argument('--java',type=Path);p.add_argument('--probe-classes',type=Path);a=p.parse_args();require(all(x is None for x in[a.jar,a.java,a.probe_classes])or all(x is not None for x in[a.jar,a.java,a.probe_classes]),'Native comparison requires all three actual producing JAR/Java/driver paths');root=a.out.absolute();root.mkdir(mode=0o700);binding=json.loads(a.binding.read_bytes());source=Path(binding['source'])/'tests/data';python=Path(binding['python']);require(Path(sys.prefix)==python.parent.parent,'Use the exact separately prepared original runtime interpreter')
  inputs=root/'inputs';inputs.mkdir();processes=root/'processes';processes.mkdir();commands=[]
  def run(argv,expected=0):
   number=len(commands)+1;record=processes/('%03d'%number);record.mkdir();command=[str(x)for x in argv]
   environment=dict(PATH=str(python.parent)+':/usr/bin:/bin',HOME=str(root),TMPDIR=str(root),LANG='C.UTF-8',LC_ALL='C.UTF-8',TZ='UTC',PYTHONNOUSERSITE='1',PYTHONDONTWRITEBYTECODE='1',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',REF_PATH=str(root/'no-remote-reference'),REF_CACHE=str(root/'no-reference-cache'))
   with(record/'stdout').open('xb')as stdout,(record/'stderr').open('xb')as stderr:result=subprocess.run(command,cwd=root,env=environment,stdout=stdout,stderr=stderr,timeout=300)
   value=dict(argv=command,exit_code=result.returncode,expected_exit_code=expected);write(record/'COMMAND.json',value);commands.append(value);require(result.returncode==expected,'Original source command failed: '+str(record))
+  return record/'stdout'
  def copied(name):
   target=inputs/name;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source/name,target);return target
  short=inputs/'short-genome';short.mkdir();fasta=copied('short-genome/short-ref.fasta');vcf=copied('short-genome/short.vcf');sam=copied('short-genome/short.sam');bam=short/'short.bam'
@@ -56,6 +57,12 @@ def main():
    for row in second:
     if row.has_tag('HP'):require(int(row.query_name[-1])==row.get_tag('HP'),'Original truth-labelled haplotag differs')
   populations.append(dict(label=label,alignment_records=len(first),assigned_reads=assigned))
- require(all(pin(root/name)==value for name,value in original_pins.items()),'Whole captured original short-genome inputs changed')
- write(root/'COMPLETED.json',dict(status='ORIGINAL_WHATSHAP_WHOLE_FIXTURES_EXECUTED',edition=binding['edition'],commands=len(commands),phased_calls=phased_calls,zero_case=zero_case,populations=populations,all_whole_input_records_retained=True,no_original_source_or_package_patches=True,external_input_subsets=False,biological_replication=False,native_adapter_qualified=False,catalog_credit=0));print(json.dumps(dict(edition=binding['edition'],phased_calls=phased_calls,zero_case=zero_case,populations=populations)))
+ native=[];producing_jar=None
+ if a.jar is not None:
+  producing_jar=pin(a.jar)
+  for before,after,label in[(vcf,root/'phased.vcf','zero'),(positive_vcf,phased,'positive')]:
+   output=run([a.java,'-Xmx512m','-cp',str(a.probe_classes)+os.pathsep+str(a.jar),'org.jlinalg.cli.WhatsHapVariantProbe',before,after]);result=json.loads(output.read_bytes());require(result['variants']==len(variants(before)[1])and result['phased_heterozygotes']==(0 if label=='zero'else phased_calls),'Whole native/original VCF population differs');native.append(dict(case=label,result=result))
+  require(pin(a.jar)==producing_jar,'Actual producing JAR changed')
+ require(all(pin(root/name)==value for name,value in original_pins.items()),'Whole captured original inputs changed')
+ write(root/'COMPLETED.json',dict(status='ORIGINAL_WHATSHAP_WHOLE_FIXTURES_EXECUTED',edition=binding['edition'],commands=len(commands),original_tool_commands=4,native_vcf_commands=len(native),producing_jar=producing_jar,native_vcf_comparisons=native,phased_calls=phased_calls,zero_case=zero_case,populations=populations,all_whole_input_records_retained=True,no_original_source_or_package_patches=True,external_input_subsets=False,biological_replication=False,native_adapter_qualified=False,catalog_credit=0));print(json.dumps(dict(edition=binding['edition'],phased_calls=phased_calls,zero_case=zero_case,populations=populations,native_vcf=native)))
 if __name__=='__main__':main()
