@@ -1,6 +1,6 @@
 # YAP1.6.8 integration in development
 
-**Native read splitting is implemented; original-source qualification is pending.**
+**Native read splitting is source-qualified on Windows and Linux.**
 The complete one-pass/two-pass YAP pipelines, contact calling, ALLC generation
 and catalog admission remain pending. No tool-family or review credit is added.
 
@@ -48,3 +48,11 @@ The committed manual workflow prepares that environment only with explicit
 download permission. Missing or forbidden prerequisites produce SKIP3 and skip
 dependent source comparisons; supply the exact permitted offline files instead.
 Keep local WSL disabled. Setup alone does not qualify any analysis.
+
+Qualification at source `fba4a16d41b3c6360aea1d7b7f1151af81f38577` passed
+95 focused tests per platform, with one optional saved-Bismark-controls skip.
+Each platform matched every decoded byte from all 3,421 successful source
+cases, refused all seven original failure cases, and refused an invalid-final-
+input cohort and a late output-capacity failure. The source cases include a
+3,402-case signed-slicing grid and both complete 10,000-read original public
+FASTQs under three parameter settings each. See the [qualification receipt](literature/bismark-paused-checkpoint/YAP-READ-SPLIT-QUALIFICATION-20261130.json).

@@ -1,3 +1,32 @@
+## Native YAP read splitting qualified (2026-11-30)
+
+`Yap168ReadSplitter` and `Yap168ReadSplitCli` now execute the complete source
+read-splitting computation in Java. All 3,421 successful original cases matched
+on Windows and Linux, including six complete 10,000-read public FASTQ cases;
+seven source failures and two cohort failure cases were refused. Focused tests
+passed 95 per platform with one optional Bismark saved-controls skip. Source
+`fba4a16d41b3c6360aea1d7b7f1151af81f38577`, hosted run
+[46394099390](https://github.com/robbyjo/OmicsMatic/actions/runs/46394099390).
+See [the qualification receipt](YAP-READ-SPLIT-QUALIFICATION-20261130.json).
+
+**Full YAP one/two-pass integration and catalog admission remain pending.**
+Next implement the original Cutadapt/mapping/SAMtools/Picard/ALLCools stages.
+R1 is PBAT, R2 directional; Picard deduplicates each end after MAPQ10 and
+coordinate sort. Contacts use pre-Picard sorted ends, merge and name sort, then
+the unchanged original contact module. Its read-name grammar uses the first
+underscore-delimited prefix and mate tag, and its reverse-anchor calculation
+uses read length rather than alignment end. Preserve Pandas chromosome-index
+and GNU sort keys/deduplication semantics; do not repair source identifiers.
+Keep the deposited Bowtie1 versus Methods Bowtie2 choice explicit.
+
+Active next-stage ALLCools1.0.8 source and exact restore notes are retained in
+`build/tool-audit-942/active-yap-source-intake/`. Picard3.0.0 official JAR metadata
+were inspected; no JAR was downloaded or run. The existing Picard3.5.0 profile
+and prepared ALLCools count APIs cannot substitute for these source stages.
+ALLCools' CLI probes tabix/bgzip/bedtools; use separate permitted setup or SKIP3.
+The original SAMtools1.9 sources remain active in the prior source bank. Keep
+local WSL disabled. This component added no family or review credit.
+
 ## Current qualified mapping milestone (2026-11-30)
 
 The scoped original WGBS/single-end adapter passed all five original software

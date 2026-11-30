@@ -1,0 +1,434 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "status": "NATIVE_YAP168_READ_SPLITTING_QUALIFIED_WINDOWS_AND_LINUX_FULL_PIPELINE_PENDING",
+  "qualified_source_commit": "fba4a16d41b3c6360aea1d7b7f1151af81f38577",
+  "workflow_run": {
+    "id": 46394099390,
+    "url": "https://github.com/robbyjo/OmicsMatic/actions/runs/46394099390",
+    "conclusion": "success",
+    "successful_jobs": 2
+  },
+  "scope": "Complete cemba_data1.6.8 split_fastq_reads computation for declared unwrapped ASCII FASTQ cohorts, plain or gzip, and signed int64 slicing parameters. This is a pure Java component, separate from full YAP mapping/contact/ALLC pipelines.",
+  "original_source": {
+    "archive": {
+      "version": "1.6.8",
+      "commit": "1b62f94b57ba9d5dca88c9771dbff6d4c3f50fc1",
+      "url": "https://codeload.github.com/lhqing/cemba_data/tar.gz/1b62f94b57ba9d5dca88c9771dbff6d4c3f50fc1",
+      "bytes": 6931603,
+      "sha256": "cd4afd0ca662f392b1478e9b0a9eb969189e7dcc1114b09b5749be15a8c982bb"
+    },
+    "complete_original_payload_entries": 163,
+    "complete_module": "cemba_data/mapping/m3c/__init__.py",
+    "complete_module_pin": {
+      "bytes": 6733,
+      "sha256": "71c26862f73d8f70cf87fd239987c6b1ef6973d3c788c8f92d387db81b0ef774"
+    },
+    "function": "split_fastq_reads",
+    "execution": "Complete unmodified original module imported with real pinned dependencies; no AST extraction, import stubs, original source patches or input prefixes.",
+    "python": "3.8.18 (default, Dec 12 2024, 19:15:02) \n[GCC 11.4.0]",
+    "actual_dependency_versions": {
+      "numpy": "1.23.5",
+      "pandas": "1.5.3",
+      "pysam": "0.22.1",
+      "dnaio": "1.2.2",
+      "xopen": "1.9.0",
+      "python-dateutil": "2.9.0.post0",
+      "pytz": "2024.2",
+      "six": "1.16.0",
+      "isal": "1.7.2",
+      "zlib-ng": "0.5.1"
+    },
+    "dependency_wheels": [
+      {
+        "package": "numpy",
+        "version": "1.23.5",
+        "filename": "numpy-1.23.5-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/c6/4f/63f6f16d3f44a764a3b66c6233e133baf912e198a93e14c39ee991f587d0/numpy-1.23.5-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "bytes": 17091210,
+        "sha256": "d208a0f8729f3fb790ed18a003f3a57895b989b40ea4dce4717e9cf4af62c6bb"
+      },
+      {
+        "package": "pandas",
+        "version": "1.5.3",
+        "filename": "pandas-1.5.3-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/54/a0/c62d63c5c69be9aae07836e4d7e25e7a6f5590be3d8f2d53f43eeec5c475/pandas-1.5.3-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "bytes": 12189084,
+        "sha256": "565fa34a5434d38e9d250af3c12ff931abaf88050551d9fbcdfafca50d62babf"
+      },
+      {
+        "package": "pysam",
+        "version": "0.22.1",
+        "filename": "pysam-0.22.1-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/98/c0/e518d14fc3d115b47c16a5bf9baa508e7b73f247df610ba45b14d053ac7c/pysam-0.22.1-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "bytes": 21876413,
+        "sha256": "2b6cf1871c99cfc9c01261ec5f628519c2c889f0ff070e7a26aa5adbf9f69af1"
+      },
+      {
+        "package": "dnaio",
+        "version": "1.2.2",
+        "filename": "dnaio-1.2.2-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/9d/8f/dd65cbe229b3081735cc5cc3bf01fcf1b5b0b6560f2d11dd6f0a5b482f88/dnaio-1.2.2-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "bytes": 113359,
+        "sha256": "b6f101ecadc008563f5a2eb3fe4279a773da87e7721c2432e9c496429e789d7f"
+      },
+      {
+        "package": "xopen",
+        "version": "1.9.0",
+        "filename": "xopen-1.9.0-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/62/35/ea131bcb97d153f90a779c0eb14de6e2cfa0b7a77269455e3c5aa24c75a6/xopen-1.9.0-py3-none-any.whl",
+        "bytes": 17379,
+        "sha256": "1f48645d109b8cb19c34d3b8fe659286fe531f363b61befc84a2d6854378dd4f"
+      },
+      {
+        "package": "python-dateutil",
+        "version": "2.9.0.post0",
+        "filename": "python_dateutil-2.9.0.post0-py2.py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/ec/57/56b9bcc3c9c6a792fcbaf139543cee77261f3651ca9da0c93f5c1221264b/python_dateutil-2.9.0.post0-py2.py3-none-any.whl",
+        "bytes": 229892,
+        "sha256": "a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427"
+      },
+      {
+        "package": "pytz",
+        "version": "2024.2",
+        "filename": "pytz-2024.2-py2.py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/11/c3/005fcca25ce078d2cc29fd559379817424e94885510568bc1bc53d7d5846/pytz-2024.2-py2.py3-none-any.whl",
+        "bytes": 508002,
+        "sha256": "31c7c1817eb7fae7ca4b8c7ee50c72f93aa2dd863de768e1ef4245d426aa0725"
+      },
+      {
+        "package": "six",
+        "version": "1.16.0",
+        "filename": "six-1.16.0-py2.py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/d9/5a/e7c31adbe875f2abbb91bd84cf2dc52d792b5a01506781dbcf25c91daf11/six-1.16.0-py2.py3-none-any.whl",
+        "bytes": 11053,
+        "sha256": "8abb2f1d86890a2dfb989f9a77cfcfd3e47c2a354b01111771326f8aa26e0254"
+      },
+      {
+        "package": "isal",
+        "version": "1.7.2",
+        "filename": "isal-1.7.2-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/77/8e/22a4416f6d5dc2915ce936703e33543043858b080f1703afa0cec5ec85d7/isal-1.7.2-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "bytes": 259388,
+        "sha256": "9a6895921d14f9dba88f6611cb7154b5ef710a7d7346f37753c7379e21250d33"
+      },
+      {
+        "package": "zlib-ng",
+        "version": "0.5.1",
+        "filename": "zlib_ng-0.5.1-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/fe/41/7bc6551981c347628f576050f7aedb407827300bd2eef6a9df84f924a07e/zlib_ng-0.5.1-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "bytes": 108222,
+        "sha256": "5dbee987bca1f5d6cd612c388cecee5334572b47f6730e90d371863472ab4cc9"
+      }
+    ],
+    "historical_author_dependency_environment_inferred": false
+  },
+  "validation": {
+    "windows_focused": {
+      "totals": {
+        "tests": 96,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1
+      },
+      "groups": {
+        "org.jlinalg.cli.BismarkBamsTest": {
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.cli.BismarkFastqsTest": {
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.cli.BismarkMappingRequestTest": {
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.cli.BismarkOriginalControlsTest": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 1
+        },
+        "org.jlinalg.cli.BismarkToolsCliTest": {
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.cli.NextflowProcessSnapshotsTest": {
+          "tests": 9,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.cli.NextflowProcessTest": {
+          "tests": 13,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.cli.NextflowSessionProcessTest": {
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.cli.Yap168ReadSplitCliTest": {
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.sequence.BismarkCytosinesTest": {
+          "tests": 19,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.sequence.BismarkOriginalCgReportTest": {
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.sequence.BismarkPaperCriteriaTest": {
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.sequence.FastaIndexesTest": {
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.sequence.Yap168ReadSplitterTest": {
+          "tests": 13,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      }
+    },
+    "linux_focused": {
+      "totals": {
+        "tests": 96,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1
+      },
+      "groups": {
+        "org.jlinalg.cli.BismarkBamsTest": {
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.cli.BismarkFastqsTest": {
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.cli.BismarkMappingRequestTest": {
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.cli.BismarkOriginalControlsTest": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 1
+        },
+        "org.jlinalg.cli.BismarkToolsCliTest": {
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.cli.NextflowProcessSnapshotsTest": {
+          "tests": 9,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.cli.NextflowProcessTest": {
+          "tests": 13,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.cli.NextflowSessionProcessTest": {
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.cli.Yap168ReadSplitCliTest": {
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.sequence.BismarkCytosinesTest": {
+          "tests": 19,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.sequence.BismarkOriginalCgReportTest": {
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.sequence.BismarkPaperCriteriaTest": {
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.sequence.FastaIndexesTest": {
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "org.jlinalg.sequence.Yap168ReadSplitterTest": {
+          "tests": 13,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      }
+    },
+    "full_project_production_and_test_sources_compiled": true,
+    "full_project_test_suite_run": false,
+    "optional_skip": "BismarkOriginalControlsTest had no externally saved original controls in the isolated build; existing Bismark original-runtime qualification remains separate and unchanged.",
+    "windows_source_reference_run": 46392719911,
+    "windows_reference_note": "Its original-source job completed successfully. The first native comparison failed on a missing FASTQ failure check, which was fixed. Windows then compared the final implementation against every source case. All original-source producers are byte-identical between that reference commit and the final qualified commit.",
+    "linux_fresh_reference_and_actual_packaged_comparison_run": 46394099390,
+    "windows_actual_producing_jar": {
+      "bytes": 237944449,
+      "sha256": "a4682026d9b5bab69ed049f4da41c8764ed3d72fa83b9866b0dd0e65b725107c"
+    },
+    "linux_actual_producing_jar": {
+      "bytes": 237944449,
+      "sha256": "a4682026d9b5bab69ed049f4da41c8764ed3d72fa83b9866b0dd0e65b725107c"
+    },
+    "original_cases": 3428,
+    "whole_source_success_cases_compared_per_platform": 3421,
+    "source_failures_refused_per_platform": 7,
+    "additional_invalid_last_input_and_capacity_cohorts_refused_per_platform": 2,
+    "grid_cases": 3402,
+    "format_cases": 20,
+    "whole_public_input_cases": 6,
+    "whole_original_public_reads_per_mate": 10000,
+    "whole_original_public_fastq_pins": {
+      "1": {
+        "bytes": 2285692,
+        "sha256": "b0c7a62db761527278c68d4e533eeff7babb329bf91b7fb0767799812f2fb95c"
+      },
+      "2": {
+        "bytes": 2288866,
+        "sha256": "a735eb9a8757c4225e97aa48dd9642bad95efe32b3134415aa8d32eb6312b2bb"
+      }
+    },
+    "every_decoded_output_byte_compared": true,
+    "gzip_container_bytes_required_identical": false,
+    "raw_inputs_and_expected_outputs_pinned": true,
+    "positive_input_subsetting_or_original_source_patching": false,
+    "upstream_process_executed_by_native_engine": false
+  },
+  "committed_source_identities": {
+    "src/main/java/org/jlinalg/sequence/Yap168ReadSplitter.java": {
+      "bytes": 9255,
+      "sha256": "eaeb3ab34884b05deb1f2b68c6309dca1eddc5870fbdb765158f87789fef37a1"
+    },
+    "src/main/java/org/jlinalg/cli/Yap168ReadSplitCli.java": {
+      "bytes": 12431,
+      "sha256": "5e1c620144750c6dc11b128b4e089b1ce0989924a89ffafa5fb1b30416b00a36"
+    },
+    "src/test/java/org/jlinalg/sequence/Yap168ReadSplitterTest.java": {
+      "bytes": 7625,
+      "sha256": "749a62323c774d0019782e7288a2afcffc3d6ff0c9bbf20d2c66f83a80f76d4b"
+    },
+    "src/test/java/org/jlinalg/cli/Yap168ReadSplitCliTest.java": {
+      "bytes": 3441,
+      "sha256": "f783e5188a14f1ab825e586567e916669753daae547e1400463186e6b418caf6"
+    },
+    "tools/literature/yap168_native_split_controls.py": {
+      "bytes": 7802,
+      "sha256": "b7e857f72ccf6266871b52ea3d81399f4ddcc2c06286aed1be70f1e665f9a260"
+    },
+    "tools/literature/yap168_prepare_comparison.py": {
+      "bytes": 10430,
+      "sha256": "462f26d6674fb5b4f110582fd7b1821f8626ce219ceb6206da338ad0100a1708"
+    },
+    "tools/literature/yap168_original_split_controls.py": {
+      "bytes": 10332,
+      "sha256": "028737f25142e845490fd7cda6e75bbe0f8dfff7d4eaa5a4282704c7ce549147"
+    },
+    "src/main/resources/org/jlinalg/omics/yap168/PROFILES.json": {
+      "bytes": 36366,
+      "sha256": "b05af322316f3b6cfc6ff047806953d1f9a1e05eafd1b6af9875d4aabdca1c6a"
+    },
+    ".github/workflows/yap168-read-split-validation.yml": {
+      "bytes": 4370,
+      "sha256": "194dc26982474d52ed2fa20edcdae5397435da084f8a06fa281665b332d153d3"
+    }
+  },
+  "source_behaviors_retained": [
+    "Positive both-end trim occurs before the length test; zero/negative trim means no trim. The function default trim0 and deposited configuration trim5 are not conflated.",
+    "Reads with post-trim length <= max(left,right) are omitted. Left/right parts may overlap. The complete middle interior is emitted only when its minimum-length condition holds.",
+    "Zero and negative Python slice endpoints and signed int64 extremes remain literal. BigInteger intermediate arithmetic prevents overflow in the source eligibility sum. Empty fragments remain explicit.",
+    "Suffixes follow the entire original name, including whitespace/comments. No header, nucleotide or quality repair is performed.",
+    "Mismatched nonempty repeated FASTQ descriptions fail before source short-read omission; non-ASCII, truncated/invalid records, corrupt/incomplete gzip and trailing gzip garbage fail without a complete cohort.",
+    "Full declared input IDs and original bytes are captured and checked. Invalid final input and late capacity failures retain partial outputs but admit no completed prefix."
+  ],
+  "warnings_and_required_actions": [
+    "FAIL2/exit2: read retained FAILURE.json/WARNINGS.md; correct original data or explicit capacity, and use a NEW output directory. Never drop inputs to make a cohort pass.",
+    "Empty fragments, headers with blanks and zero emitted reads have explicit counters/warnings; inspect the source parameters before downstream interpretation. No assay QC or biological absence is inferred.",
+    "Native analysis installs/downloads/executes no external tool. Original-source comparison setup is separate and opt-in; missing/forbidden prerequisites produce SKIP3 and skip dependent comparison analysis.",
+    "Keep local WSL disabled. Source comparisons used an authorized hosted Linux runtime. The initially requested hosted Python3.8.20 was unavailable; the official available CPython3.8.18 patch was explicitly pinned.",
+    "Source inputs/outputs and compiler/test/CI artifacts are disposable after publication. Retain source, committed licences/manifests and the active full-YAP source intake; see the cleanup receipt."
+  ],
+  "prior_attempts": [
+    {
+      "run_id": 46392222570,
+      "source_commit": "85ef4e6ebb13d1ec71e6efa79dececcf7a640273",
+      "conclusion": "failure",
+      "finding": "Hosted Python3.8.20 unavailable before analysis; dependent native job skipped. Official runtime manifest supplied Python3.8.18, explicitly pinned before retry."
+    },
+    {
+      "run_id": 46392719911,
+      "source_commit": "c45eb3d50e1524b245425fdb213eb952cf612175",
+      "conclusion": "failure",
+      "finding": "Original source job completed; all3421 successful cases matched. Native failure controls exposed missing repeated-description validation. Added source-compatible description and complete-gzip checks and reran all comparisons successfully."
+    }
+  ],
+  "remaining_work": [
+    "Implement complete one-pass/two-pass YAP orchestration: source Cutadapt stages, R1 PBAT/R2 directional mapping, original split/second-pass roles, MAPQ filtering, coordinate sorting, Picard per-end duplicate removal, merging and methylation calls.",
+    "Use the original unmodified contact caller with its PySAM/Pandas/GNU-sort behavior; preserve pre-Picard contact inputs, literal read-name grammar, deduplication keys and strict min-gap semantics.",
+    "Add exact explicit Picard3.0.0 and ALLCools1.0.8/HTSlib/bedtools runtime profiles. Existing Picard3.5.0 and prepared ALLCools count APIs are not substitutes.",
+    "Preserve deposited two-pass Bowtie1 versus primary-Methods Bowtie2 and historical patch ambiguities; no silent engine/settings decisions.",
+    "Complete full YAP/source-role validation and main CLI/catalog admission, then continue remaining tool families."
+  ],
+  "catalog_credit": {
+    "new_families": 0,
+    "new_reviewed_observations": 0
+  },
+  "cleanup_receipt": "CLEANUP-20261130-YAP-READ-SPLIT.json",
+  "whole_YAP_pipeline_qualified": false,
+  "whole_goal_complete": false
+}
