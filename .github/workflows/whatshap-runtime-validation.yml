@@ -1,0 +1,51 @@
+name: Validate original WhatsHap prerequisites and fixtures
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  original-runtime:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: ['2.3', '2.4']
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/main/resources/org/jlinalg/omics/whatshap/
+            /tools/literature/whatshap_original_controls.py
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11.11'
+      - name: Separate permitted exact private runtime setup
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: >-
+          python -B src/main/resources/org/jlinalg/omics/whatshap/prepare_runtime.py
+          --edition '${{ matrix.edition }}'
+          --out '${{ runner.temp }}/whatshap-runtime' --allow-download
+      - name: Whole original source fixtures and genuine original CLI execution
+        run: >-
+          '${{ runner.temp }}/whatshap-runtime/venv/bin/python' -I -B
+          tools/literature/whatshap_original_controls.py
+          --binding '${{ runner.temp }}/whatshap-runtime/runtime-binding.json'
+          --out '${{ runner.temp }}/whatshap-original-controls'
+      - name: Temporary original setup and control diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: whatshap-original-${{ matrix.edition }}-${{ github.run_id }}
+          retention-days: 1
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/whatshap-runtime/*.json
+            ${{ runner.temp }}/whatshap-runtime/WARNINGS.md
+            ${{ runner.temp }}/whatshap-runtime/command-*.stdout
+            ${{ runner.temp }}/whatshap-runtime/command-*.stderr
+            ${{ runner.temp }}/whatshap-original-controls/**
