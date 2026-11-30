@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Whole-VCF original PySAM transport and exact prerequisite load probe only."""
 import argparse
+import errno
 import importlib.metadata
 import json
 import platform
@@ -17,6 +18,10 @@ def main():
         try:
             import whatshap.core, pysam, numpy, scipy, networkx, Bio, pyfaidx, xopen, pulp
         except (ImportError, OSError) as error:
+            detail=str(error).lower()
+            if getattr(error, 'errno', None)==errno.ENOMEM or any(s in detail for s in ['cannot allocate memory', 'failed to map segment', 'out of memory']):
+                print(json.dumps(dict(status='FAIL2_RUNTIME_LOAD_CAPACITY_FAILURE', cause=str(error))))
+                return 2
             print(json.dumps(dict(status='SKIP3_MISSING_HOST_LOAD_PREREQUISITE', cause=str(error))))
             return 3
         names = ['whatshap', 'numpy', 'scipy', 'pysam', 'pyfaidx', 'networkx', 'biopython',

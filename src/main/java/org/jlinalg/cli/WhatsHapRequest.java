@@ -13,6 +13,7 @@ final class WhatsHapRequest {
         boolean phase() { return this != HAPLOTAG; }
         boolean tag() { return this != PHASE; }
     }
+    enum ReferencePolicy { REQUIRE_MATCH, REPORT_AND_PRESERVE }
     record Reference(Path fasta, Path fai) { }
     record Alignment(Path file, Path index, String format, String indexFormat) { }
     record Phase(int mappingQuality, int downsampling, boolean onlySnvs, boolean ignoreReadGroups) { }
@@ -32,7 +33,7 @@ final class WhatsHapRequest {
             return new WhatsHapAlignments.Limits(records, contigs, readGroups, 100000000, contigBases);
         }
     }
-    record Request(Path runtime, String edition, Operation operation, List<Task> tasks, Limits limits) {
+    record Request(Path runtime, String edition, Operation operation, ReferencePolicy referencePolicy, List<Task> tasks, Limits limits) {
         Request { tasks = List.copyOf(tasks); }
     }
     static Path path(Object value) throws IOException {
@@ -48,7 +49,7 @@ final class WhatsHapRequest {
     }
     static Request parse(Object value) throws IOException {
         var d = object(value);
-        keys(d, "schema_version", "runtime_binding", "edition", "operation", "genotype_policy", "tasks", "limits");
+        keys(d, "schema_version", "runtime_binding", "edition", "operation", "genotype_policy", "reference_allele_policy", "tasks", "limits");
         integer(d.get("schema_version"), 1, 1);
         String edition = text(d.get("edition"));
         if (!Set.of("2.3", "2.4").contains(edition)) throw new NextflowProcess.Unavailable("Require explicit original WhatsHap edition2.3 or2.4; no author-version substitution");
@@ -57,6 +58,9 @@ final class WhatsHapRequest {
         catch (IllegalArgumentException bad) { throw new IOException("Require PHASE, HAPLOTAG or PHASE_AND_HAPLOTAG", bad); }
         if (!text(d.get("genotype_policy")).equals("TRUST_INPUT_GT"))
             throw new NextflowProcess.Unavailable("This adapter preserves trusted input GT; genotype-changing and pedigree inference require separately qualified workflows");
+        ReferencePolicy referencePolicy;
+        try { referencePolicy=ReferencePolicy.valueOf(text(d.get("reference_allele_policy"))); }
+        catch(IllegalArgumentException bad){throw new IOException("Require explicit REQUIRE_MATCH or REPORT_AND_PRESERVE reference-allele policy",bad);}
         var l = object(d.get("limits"));
         keys(l, "wall_ms", "tasks", "alignments", "input_bytes", "file_bytes", "decoded_vcf_bytes", "variants",
                 "genotypes", "samples", "alignment_records", "report_rows", "line_characters", "contigs", "read_groups", "contig_bases", "process");
@@ -105,7 +109,7 @@ final class WhatsHapRequest {
             tasks.add(new Task(id, path(task.get("variants")), reference, alignments, phase, tag));
         }
         if (tasks.isEmpty()) throw new IOException("An empty task list is not a complete declared cohort");
-        return new Request(path(d.get("runtime_binding")), edition, operation, tasks, limits);
+        return new Request(path(d.get("runtime_binding")), edition, operation, referencePolicy, tasks, limits);
     }
     static NextflowProcess.Limits process(Object value) throws IOException {
         var p = object(value); keys(p, "wall_ms", "address_space_bytes", "cpu_seconds", "file_bytes", "open_files", "workspace_bytes", "file_count", "processes", "threads", "sampled_rss_bytes", "monitor_ms");

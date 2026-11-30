@@ -16,6 +16,13 @@ Setup export performs no installation or analysis. Read `SETUP.txt` and edit
 references, scientific options and capacities. The modes are `PHASE`,
 `HAPLOTAG` and `PHASE_AND_HAPLOTAG`; non-applicable option objects must be null.
 Every task's inputs are captured and checked before the first external command.
+`reference_allele_policy: REQUIRE_MATCH` rejects VCF REF/reference disagreements.
+With explicit `REPORT_AND_PRESERVE`, all disagreements are recorded and the
+original alleles remain unchanged when passed to WhatsHap; consistency and
+biological accuracy at those sites remain unassessed. Complete mismatch-report
+capacity is enforced, without truncation. The whole upstream one-read and
+PacBio fixtures contain such disagreements, so their strict rejections and
+explicit original pass-through contexts are tested separately.
 Original read-based phase trusts input GT and retains every VCF sample; haplotag
 uses lossless complete decoded-VCF transport with original PySAM BGZF/tabix
 creation and native index checks. Read-list labels retain the original phase

@@ -81,7 +81,7 @@ def main():
             if operation == 'PHASE': row['haplotag_options'] = None
             if operation == 'HAPLOTAG': row['phase_options'] = None
         return dict(schema_version=1, runtime_binding=str(a.binding), edition=binding['edition'], operation=operation,
-            genotype_policy='TRUST_INPUT_GT', tasks=rows, limits=copy.deepcopy(limits))
+            genotype_policy='TRUST_INPUT_GT', reference_allele_policy='REPORT_AND_PRESERVE', tasks=rows, limits=copy.deepcopy(limits))
 
     def run(label, request, expected=0, preflight=False):
         file = root / (label + '.request.json'); write(file, request); out = root / (label + '.result')
@@ -112,6 +112,8 @@ def main():
     run('negative-late-index', negative, 2, True)
     negative = request('PHASE', [positive]); negative['limits']['alignment_records'] = 1
     run('negative-record-capacity', negative, 2, True)
+    negative = request('PHASE', [positive, one]); negative['reference_allele_policy'] = 'REQUIRE_MATCH'
+    run('negative-late-reference-disagreement', negative, 2, True)
     negative = request('PHASE', [positive]); negative['limits']['process']['wall_ms'] = 1
     run('negative-owned-process-wall', negative, 2)
     negative = request('PHASE', [positive]); negative['edition'] = '2.9'
@@ -119,11 +121,11 @@ def main():
     require(all(pin(Path(name)) == value for name, value in original_pins.items()), 'Original whole fixture/reference inputs changed')
     require(pin(a.jar) == jar_pin, 'Actual producing JAR changed')
     write(root/'COMPLETED.json', dict(status='ACTUAL_JAVA_WHATSHAP_COHORT_CONTROLS_PASSED', edition=binding['edition'],
-        actual_producing_jar=jar_pin, positive_cohort_invocations=3, negative_invocations=4,
+        actual_producing_jar=jar_pin, positive_cohort_invocations=3, negative_invocations=5,
         whole_original_positive_tasks=7, cases=cases, original_fixture_pins=original_pins,
         original_source_or_package_patches=False, author_recipe_reproduced=False, biological_accuracy_proven=False,
         catalog_credit=0, whole_goal_complete=False))
-    print(json.dumps(dict(status='ACTUAL_JAVA_WHATSHAP_COHORT_CONTROLS_PASSED', edition=binding['edition'], positive_invocations=3, negative_invocations=4)))
+    print(json.dumps(dict(status='ACTUAL_JAVA_WHATSHAP_COHORT_CONTROLS_PASSED', edition=binding['edition'], positive_invocations=3, negative_invocations=5)))
 
 
 if __name__ == '__main__':

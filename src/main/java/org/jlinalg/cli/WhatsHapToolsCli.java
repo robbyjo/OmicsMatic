@@ -28,7 +28,8 @@ public final class WhatsHapToolsCli {
             if (!options.keySet().equals(Set.of("--request","--out"))) throw new IOException("Require --request and NEW --out");
             owned=create(Path.of(options.get("--out")));
             Files.writeString(owned.resolve("WARNINGS.md"),"INCOMPLETE - NO COMPLETED COHORT\n\n"+ACTION+"\n",StandardCharsets.UTF_8,StandardOpenOption.CREATE_NEW);
-            WhatsHapWorkflow.execute(Path.of(options.get("--request")).toAbsolutePath().normalize(),owned,()->{});
+            var warnings=WhatsHapWorkflow.execute(Path.of(options.get("--request")).toAbsolutePath().normalize(),owned,()->{});
+            if(!warnings.isEmpty())emit(out,"WARNING: "+warnings.size()+" findings require interpretation. Read "+owned.resolve("WARNINGS.md")+" before using results.");
             emit(out,"Complete declared original WhatsHap cohort passed: "+owned+"\n"+ACTION);return out.checkError()?2:0;
         } catch (Exception|LinkageError failure) {
             int code=failure instanceof NextflowProcess.Unavailable?3:2;

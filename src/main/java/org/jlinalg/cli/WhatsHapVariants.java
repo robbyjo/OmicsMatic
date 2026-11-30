@@ -37,21 +37,33 @@ final class WhatsHapVariants {
         Inspection {samples=List.copyOf(samples);}
     }
     record Comparison(Inspection input,Inspection output,long nonPhasingSerializationDifferenceRows) { }
+    record ReferenceInspection(Inspection variants,long checkedRows,long mismatchRows) { }
 
     static Inspection inspect(Path path,Limits limits,Runnable cancellation)throws IOException {
         try(var reader=new Reader(path,limits,cancellation)){while(reader.next()!=null){/* consume every original row */}return reader.inspection();}
     }
     static Inspection inspectReference(Path path,Path fasta,htsjdk.samtools.SAMSequenceDictionary dictionary,
             Limits limits,Runnable cancellation)throws IOException {
-        if(fasta==null)return inspect(path,limits,cancellation);
-        try(var reference=new htsjdk.samtools.reference.IndexedFastaSequenceFile(fasta);var reader=new Reader(path,limits,cancellation)) {
+        return inspectReference(path,fasta,dictionary,limits,true,null,Long.MAX_VALUE,cancellation).variants();
+    }
+    static ReferenceInspection inspectReference(Path path,Path fasta,htsjdk.samtools.SAMSequenceDictionary dictionary,
+            Limits limits,boolean requireMatch,Path newMismatchReport,long maximumMismatches,Runnable cancellation)throws IOException {
+        if(fasta==null)return new ReferenceInspection(inspect(path,limits,cancellation),0,0);
+        try(var reference=new htsjdk.samtools.reference.IndexedFastaSequenceFile(fasta);var reader=new Reader(path,limits,cancellation);
+                Writer report=newMismatchReport==null?Writer.nullWriter():Files.newBufferedWriter(newMismatchReport,StandardCharsets.UTF_8,StandardOpenOption.CREATE_NEW)) {
+            report.write("#contig\tposition\tVCF_REF\tFASTA_REF\n");long checked=0,mismatches=0;
             for(Row row;(row=reader.next())!=null;) {
                 cancellation.run();var contig=dictionary.getSequence(row.contig());long end=(long)row.position()+row.reference().length()-1;
                 if(contig==null||end>contig.getSequenceLength()||!row.reference().matches("[A-Za-z]+"))throw new IOException("Literal original VCF REF/coordinate does not fit the explicit local reference");
                 String bases=new String(reference.getSubsequenceAt(row.contig(),row.position(),end).getBases(),StandardCharsets.US_ASCII);
-                if(!bases.equalsIgnoreCase(row.reference()))throw new IOException("Original VCF REF differs from explicit literal local FASTA at "+row.contig()+":"+row.position());
+                checked++;
+                if(!bases.equalsIgnoreCase(row.reference())) {
+                    if(mismatches==maximumMismatches)throw new IOException("Complete reference-mismatch report exceeds declared capacity; no truncated report admitted");mismatches++;
+                    report.write(row.contig()+"\t"+row.position()+"\t"+row.reference()+"\t"+bases+"\n");
+                    if(requireMatch)throw new IOException("Original VCF REF differs from explicit literal local FASTA at "+row.contig()+":"+row.position());
+                }
             }
-            return reader.inspection();
+            return new ReferenceInspection(reader.inspection(),checked,mismatches);
         }catch(RuntimeException invalid){throw new IOException("Whole original VCF/reference validation failed",invalid);}
     }
     static Comparison compareTrustedPhase(Path input,Path output,Limits limits,Runnable cancellation)throws IOException {

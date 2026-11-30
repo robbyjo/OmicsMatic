@@ -25,6 +25,7 @@ class WhatsHapWorkflowTest {
     private static Map<String,Object> task(Map<String,Object> request) { return map(((List<?>)request.get("tasks")).get(0)); }
     @Test void completeExampleRetainsScientificOptionsAndExplicitMode() throws Exception {
         var request=WhatsHapRequest.parse(request());assertEquals(WhatsHapRequest.Operation.PHASE_AND_HAPLOTAG,request.operation());assertEquals(15,request.tasks().get(0).phase().downsampling());assertEquals(50000,request.tasks().get(0).tag().linkedDistance());assertFalse(request.tasks().get(0).phase().ignoreReadGroups());
+        assertEquals(WhatsHapRequest.ReferencePolicy.REQUIRE_MATCH,request.referencePolicy());
     }
     @Test void duplicateLateTasksAndAlignmentCapacityNeverReturnAPrefix() throws Exception {
         var d=request();var first=task(d);d.put("tasks",List.of(first,first));rejects(d,IOException.class);
@@ -104,5 +105,15 @@ class WhatsHapWorkflowTest {
     @Test void outputDirectoryMustBeNewAndHelpCreatesNothing() throws Exception {
         var bytes=new ByteArrayOutputStream();assertEquals(0,WhatsHapToolsCli.run(new String[]{"--help"},new PrintStream(bytes),new PrintStream(bytes)));assertTrue(bytes.toString().contains("SKIP3/exit3"));
         assertEquals(2,WhatsHapToolsCli.run(new String[]{"--export-setup",temporary.toString()},new PrintStream(bytes),new PrintStream(bytes)));assertFalse(Files.exists(temporary.resolve("FAILURE.json")));
+    }
+    @Test void referenceDisagreementsAreReportedCompletelyWithoutAlleleRepair() throws Exception {
+        Path fasta=temporary.resolve("disagree.fa");Files.writeString(fasta,">chr1\nACGT\n");htsjdk.samtools.reference.FastaSequenceIndexCreator.create(fasta,true);var dictionary=Strelka2Inputs.reference(fasta,Path.of(fasta+".fai"));
+        Path vcf=temporary.resolve("disagree.vcf"),report=temporary.resolve("mismatches.tsv");String original="##fileformat=VCFv4.2\n#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\ts\nchr1\t2\t.\tA\tT\t.\tPASS\t.\tGT\t0/1\n";Files.writeString(vcf,original);
+        var limits=new WhatsHapVariants.Limits(10000,10000,100,100,10,1000,100,10000,100,100,100);
+        var result=WhatsHapVariants.inspectReference(vcf,fasta,dictionary,limits,false,report,1,()->{});assertEquals(1,result.checkedRows());assertEquals(1,result.mismatchRows());assertEquals(original,Files.readString(vcf));assertTrue(Files.readString(report).contains("chr1\t2\tA\tC"));
+        assertThrows(IOException.class,()->WhatsHapVariants.inspectReference(vcf,fasta,dictionary,limits,false,temporary.resolve("no-prefix.tsv"),0,()->{}));
+    }
+    @Test void referencePolicyIsExplicitAndUnknownValuesAreNotDefaulted() throws Exception {
+        var d=request();d.put("reference_allele_policy","REPORT_AND_PRESERVE");assertEquals(WhatsHapRequest.ReferencePolicy.REPORT_AND_PRESERVE,WhatsHapRequest.parse(d).referencePolicy());d.put("reference_allele_policy","repair");rejects(d,IOException.class);
     }
 }

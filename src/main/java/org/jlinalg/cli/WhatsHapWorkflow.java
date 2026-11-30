@@ -14,9 +14,9 @@ final class WhatsHapWorkflow {
     record Captured(Path original, Identity identity, Path copy) { }
     record Prepared(WhatsHapRequest.Task task, Path directory, Path variants, Path fasta,
             SAMSequenceDictionary reference, List<Path> alignments, List<WhatsHapAlignments.Inspection> inspections,
-            WhatsHapVariants.Inspection variantInspection) { }
+            WhatsHapVariants.Inspection variantInspection,WhatsHapVariants.ReferenceInspection referenceInspection) { }
 
-    static void execute(Path originalRequest, Path root, Runnable cancellation) throws IOException {
+    static List<String> execute(Path originalRequest, Path root, Runnable cancellation) throws IOException {
         Identity requestIdentity = identity(originalRequest, 5000000, cancellation);
         Path requestCopy = root.resolve("request.json"); Files.copy(originalRequest, requestCopy);
         if (!requestIdentity.equals(identity(originalRequest, 5000000, cancellation)) || !requestIdentity.pin().equals(pin(requestCopy, 5000000, cancellation)))
@@ -51,7 +51,10 @@ final class WhatsHapWorkflow {
                 if (dictionary.size() > request.limits().contigs() || dictionary.getSequences().stream().anyMatch(s -> s.getSequenceLength() > request.limits().contigBases()))
                     throw new IOException("Whole explicit reference exceeds declared contig capacity");
             } else engine.warnings.add(task.id() + ": explicit --no-reference reduces allele-detection quality; REF/reference identity remains unassessed.");
-            var variants = WhatsHapVariants.inspectReference(vcf, fasta, dictionary, request.limits().vcf(), check);
+            Path mismatchReport=fasta==null?null:out.resolve("reference-mismatches.tsv");
+            var refInspection=WhatsHapVariants.inspectReference(vcf,fasta,dictionary,request.limits().vcf(),request.referencePolicy()==WhatsHapRequest.ReferencePolicy.REQUIRE_MATCH,mismatchReport,request.limits().reportRows(),check);
+            var variants = refInspection.variants();if(mismatchReport!=null)engine.freeze(mismatchReport);
+            if(refInspection.mismatchRows()>0)engine.warnings.add(task.id()+": REPORT_AND_PRESERVE passes "+refInspection.mismatchRows()+" VCF REF/reference disagreements unchanged to original WhatsHap. All mismatches are listed in "+engine.relative(mismatchReport)+". Variant/reference consistency and biological phase accuracy are unassessed; no allele repair is applied.");
             if (variants.samples().size() != 1 && (task.phase() != null && task.phase().ignoreReadGroups() || task.tag() != null && task.tag().ignoreReadGroups()))
                 throw new IOException("Explicit ignore-read-groups requires exactly one literal VCF sample; no identity inference");
             var alignments = new ArrayList<Path>(); var inspections = new ArrayList<WhatsHapAlignments.Inspection>(); int alignmentNumber = 0;
@@ -68,23 +71,25 @@ final class WhatsHapWorkflow {
             }
             if (task.phase() != null && task.phase().ignoreReadGroups() || task.tag() != null && task.tag().ignoreReadGroups())
                 engine.warnings.add(task.id() + ": ignore-read-groups is an explicit supplied assumption that reads belong to the single VCF sample; donor identity is not independently established.");
-            prepared.add(new Prepared(task, out, vcf, fasta, dictionary, List.copyOf(alignments), List.copyOf(inspections), variants));
+            prepared.add(new Prepared(task, out, vcf, fasta, dictionary, List.copyOf(alignments), List.copyOf(inspections), variants,refInspection));
         }
         engine.verify(); engine.probes(helper);
         var results = new ArrayList<Object>();
         for (var task : prepared) results.add(engine.executeTask(task, helper));
         engine.verify();
         writeJson(root.resolve("INPUTS.json"), engine.inputManifest()); writeJson(root.resolve("RESULTS.json"), results);
-        Files.writeString(root.resolve("WARNINGS.md"), "COMPLETE DECLARED WHATSHAP COHORT\n\n" + WhatsHapToolsCli.ACTION + "\n\n" + String.join("\n", engine.warnings) + "\n", StandardCharsets.UTF_8, StandardOpenOption.TRUNCATE_EXISTING);
+        Files.writeString(root.resolve("WARNINGS.md"), "WARNINGS - COMPLETE DECLARED WHATSHAP COHORT\n\nFindings: "+engine.warnings.size()+"\n\n"+String.join("\n",engine.warnings)+"\n\n"+WhatsHapToolsCli.ACTION+"\n", StandardCharsets.UTF_8, StandardOpenOption.TRUNCATE_EXISTING);
         var inventory = tree(root, request.limits().process().fileCount(), request.limits().process().workspaceBytes(), request.limits().fileBytes(), check);
         var completed = new LinkedHashMap<String, Object>(); completed.put("status", "COMPLETE_ORIGINAL_WHATSHAP_DECLARED_COHORT");
         completed.put("edition", request.edition()); completed.put("operation", request.operation()); completed.put("tasks", results.size());
+        completed.put("reference_allele_policy",request.referencePolicy());
         completed.put("original_analysis_commands", engine.analysisCommands); completed.put("all_declared_inputs_retained", true);
         completed.put("producing_jar", Map.of("path", producer.toString(), "bytes", engine.producerPin.bytes(), "sha256", engine.producerPin.sha256()));
         completed.put("warnings", engine.warnings); completed.put("files", manifest(inventory));
         completed.put("biological_phase_accuracy_proven", false); completed.put("execution_history_authenticated", false);
         String encoded = NextflowJson.json(completed) + "\n"; NextflowProcess.checkCapacity(root, request.limits().process(), encoded.getBytes(StandardCharsets.UTF_8).length, 1);
         engine.verify(); Files.writeString(root.resolve("COMPLETED.json"), encoded, StandardCharsets.UTF_8, StandardOpenOption.CREATE_NEW);
+        return List.copyOf(engine.warnings);
     }
     private static final class Engine {
         final Path root, producer; final WhatsHapRequest.Request request; final WhatsHapRuntime.Bound runtime; final Runnable check;
@@ -130,6 +135,7 @@ final class WhatsHapWorkflow {
         }
         Object executeTask(Prepared prepared,Path helper)throws IOException {
             check.run();var task=prepared.task;Path variants=prepared.variants;var result=new LinkedHashMap<String,Object>();result.put("task_id",task.id());result.put("input_variants",vcfSummary(prepared.variantInspection));
+            result.put("reference_allele_policy",request.referencePolicy());result.put("reference_checked_rows",prepared.referenceInspection.checkedRows());result.put("reference_mismatch_rows",prepared.referenceInspection.mismatchRows());
             var inspected=new ArrayList<Object>();for(var alignment:prepared.inspections)inspected.add(alignmentSummary(alignment));result.put("input_alignments",inspected);
             if(request.operation().phase()) {
                 Path output=prepared.directory.resolve("phased.vcf"),reads=prepared.directory.resolve("phase-reads.tsv");var options=task.phase();
