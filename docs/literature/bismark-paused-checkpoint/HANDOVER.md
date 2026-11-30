@@ -1,3 +1,14 @@
+## Public command checkpoint (2026-11-30)
+
+The main dispatcher now exposes `bismark-tools` and `yap168-tools`. Windows
+compiled all sources and passed 129 focused tests with one optional skip;
+packaged help/example checks passed. Linux analysis through these new aliases
+and catalog admission remain pending. The new source audit currently refuses
+an unreviewed nonparagraph YAP alias at `P005 back`; review that source before
+classifying it. No catalog counts changed. See the
+[checkpoint and next actions](../bismark-yap-dispatch-validation/README.md).
+The earlier next-step descriptions below are retained history.
+
 ## Current YAP mapping qualification (2026-11-30)
 
 All six complete source/packaged mapping contexts passed at

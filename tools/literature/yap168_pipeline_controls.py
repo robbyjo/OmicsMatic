@@ -150,6 +150,7 @@ def main():
     parser.add_argument("--mode", choices=["SNMC_ONE_PASS", "SNM3C_TWO_PASS"], required=True)
     parser.add_argument("--basis", choices=["DEPOSITED_TEMPLATE", "METHODS_BOWTIE2"], required=True)
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--main-dispatch", action="store_true", help="Exercise the real public project command instead of the standalone class")
     args = parser.parse_args()
     root = args.out.absolute()
     root.mkdir(mode=0o700)
@@ -266,7 +267,8 @@ def main():
         path = root / (name + ".json")
         write(path, value)
         out = root / name
-        commands.run([programs["java"], "-Xmx1024m", "-XX:ActiveProcessorCount=2", "-cp", args.jar.absolute(), "org.jlinalg.cli.Yap168ToolsCli", "--request", path, "--out", out], root, expected=expected)
+        entry = ["-jar", args.jar.absolute(), "yap168-tools"] if args.main_dispatch else ["-cp", args.jar.absolute(), "org.jlinalg.cli.Yap168ToolsCli"]
+        commands.run([programs["java"], "-Xmx1024m", "-XX:ActiveProcessorCount=2"] + entry + ["--request", path, "--out", out], root, expected=expected)
         assert (out / "COMPLETED.json").exists() == (expected == 0)
         if expected:
             assert json.loads((out / "FAILURE.json").read_text())["status"] == ("SKIP3" if expected == 3 else "FAIL2")

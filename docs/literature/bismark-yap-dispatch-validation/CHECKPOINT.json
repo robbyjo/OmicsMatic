@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "status": "DEVELOPMENT_CHECKPOINT_PUBLIC_DISPATCH_TESTED_CATALOG_ADMISSION_PENDING",
+  "date": "2026-11-30",
+  "published_predecessor": "fda041aca5fd9ce2553d7fb73d1ff46f82d926f5",
+  "tests": {
+    "tests": 130,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "focused_suites": 17,
+  "public_dispatch_tests": 4,
+  "packaged_smokes": [
+    {
+      "command": "bismark-tools",
+      "arguments": [
+        "--help"
+      ],
+      "exit": 0,
+      "stdout_bytes": 2471
+    },
+    {
+      "command": "yap168-tools",
+      "arguments": [
+        "--help"
+      ],
+      "exit": 0,
+      "stdout_bytes": 1163
+    },
+    {
+      "command": "yap168-tools",
+      "arguments": [
+        "--example"
+      ],
+      "exit": 0,
+      "stdout_bytes": 1992
+    }
+  ],
+  "producing_jar": {
+    "bytes": 238024775,
+    "sha256": "7f46e674a92b9d5096d9062e7758df6cc2cfc33853cceaa95ace6f7bb5745f40"
+  },
+  "source_compatibility": {
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": {
+      "before": {
+        "bytes": 73106,
+        "sha256": "62ecedb1b4a4dfbcf70152f70ea63e479129e167117c95e60bf3fa0fea6654be"
+      },
+      "after": {
+        "bytes": 73617,
+        "sha256": "689cd5643ff6ccdbf9721606f35e5590e3bb0e26d5f05ccb60c607266e9a46a7"
+      },
+      "saved_before": "docs/literature/bismark-yap-dispatch-validation/JLinAlgCli-before.java.txt",
+      "exact_literal_edits": 2
+    },
+    "src/main/java/org/jlinalg/cli/BismarkToolsCli.java": {
+      "before": {
+        "bytes": 17766,
+        "sha256": "5568e28e4ef54a301bf8ee3ca76d35852eb90321b0f83b352dabdd61386f31a8"
+      },
+      "after": {
+        "bytes": 17771,
+        "sha256": "da0438ae8cf2c5b12f9bce6c1960598ce58ba7f279532728e4af25187333958b"
+      },
+      "saved_before": "docs/literature/bismark-yap-dispatch-validation/BismarkToolsCli-before.java.txt",
+      "exact_literal_edits": 1
+    },
+    "tools/literature/bismark_mapping_controls.py": {
+      "before": {
+        "bytes": 18722,
+        "sha256": "ff558be66c0988aab2ec6470306e8f51fe0546800fc0721ff900ca8e3d427f19"
+      },
+      "after": {
+        "bytes": 18957,
+        "sha256": "0dda5d4c289270788a1e2efc915fe26f8163f66d2db7f05cbcaf0ad77cdfcf91"
+      },
+      "saved_before": "docs/literature/bismark-yap-dispatch-validation/bismark_mapping_controls-before.py.txt",
+      "exact_literal_edits": 2
+    },
+    "tools/literature/yap168_pipeline_controls.py": {
+      "before": {
+        "bytes": 21283,
+        "sha256": "65b46ace5fb2c742e9aaf59f6715e49b9753d0855d1c8726343693dd3fcec04c"
+      },
+      "after": {
+        "bytes": 21529,
+        "sha256": "edbac648c982c1398ed5cc587d5607ea2248c435b03b1e3ef9f932a31726049c"
+      },
+      "saved_before": "docs/literature/bismark-yap-dispatch-validation/yap168_pipeline_controls-before.py.txt",
+      "exact_literal_edits": 2
+    }
+  },
+  "additional_source_pins": {
+    "tools/literature/bismark_yap_source_audit.py": {
+      "bytes": 11408,
+      "sha256": "f7ef01633cc64d6caf86fed5ad2ddedf1270ad9e5084b4493ac17d9ebed4551c"
+    },
+    "src/test/java/org/jlinalg/cli/BismarkYapDispatchTest.java": {
+      "bytes": 3647,
+      "sha256": "3cfd8d9a6d6df5d02f484246748175314af468c995dcaac267016c7e7919cb7e"
+    }
+  },
+  "predecessor_catalog": {
+    "papers": 250,
+    "named_labels": 453,
+    "provider_definitions": 492,
+    "observations": 2744,
+    "reviewed_uses": 2067,
+    "pending_uses": 677,
+    "scoped_families": 198,
+    "native": 37,
+    "upstream": 161,
+    "missing_labels": 234,
+    "whole_goal_complete": false
+  },
+  "catalog_check": "Complete published 198-family predecessor replayed with only the exact saved pre-dispatch JLinAlgCli source projection; all catalog metadata unchanged.",
+  "primary_source_audit": {
+    "status": "FAIL_CLOSED_PENDING_MANUAL_REVIEW",
+    "reason": "Unreviewed nonparagraph YAP alias: P005 back",
+    "complete_audit_result_written": false,
+    "new_review_credit": 0,
+    "new_family_credit": 0
+  },
+  "warnings": [
+    "Linux execution through the new public main-dispatch aliases has not yet been qualified; prior standalone Bismark/YAP qualifications remain separately scoped.",
+    "The new source audit stops on an unreviewed nonparagraph YAP alias. Inspect the complete primary context before any classification or catalog transition.",
+    "No new catalog families or reviews have been admitted. Whole-goal and whole-paper completion remain false."
+  ],
+  "required_actions": [
+    "Review the reported nonparagraph context and all remaining external-structure aliases without dropping contexts or confusing gene biology with software.",
+    "Run fresh complete original-tool and packaged public-dispatch controls on authorized Linux; keep local WSL disabled.",
+    "Implement and test exact 198-family catalog preservation, append only three pending source reviews, preserve both prior P061 reviews and all P061 observations, and admit two scoped families only after all gates pass."
+  ],
+  "whole_goal_complete": false
+}

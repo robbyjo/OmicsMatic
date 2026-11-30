@@ -62,6 +62,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for option in ("binding", "original", "jar", "out"):
         parser.add_argument("--" + option, required=True)
+    parser.add_argument("--main-dispatch", action="store_true", help="Exercise the real public project command instead of the standalone class")
     args = parser.parse_args()
     root = None
     try:
@@ -178,7 +179,8 @@ def main():
             request_file = root / (label + "-request.json")
             write(request_file, value)
             output = root / label
-            run(label, [java, "-cp", jar, "org.jlinalg.cli.BismarkToolsCli", "--request", request_file,
+            entry = ["-jar", jar, "bismark-tools"] if args.main_dispatch else ["-cp", jar, "org.jlinalg.cli.BismarkToolsCli"]
+            run(label, [java] + entry + ["--request", request_file,
                         "--out", output], expected=expected, environment=java_environment)
             if expected:
                 failure = json.loads((output / "FAILURE.json").read_text())
