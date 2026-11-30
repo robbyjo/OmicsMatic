@@ -54,6 +54,7 @@ class Yap168MappingTest {
     }
     @Test void completeCutadaptReportMustCoverActualPopulation()throws Exception {
         Path report=Files.writeString(temp.resolve("trim.txt"),"status\tin_reads\tout_reads\nOK\t10\t9\n");assertEquals(9,Yap168Outputs.trim(report,10).output());assertThrows(IOException.class,()->Yap168Outputs.trim(report,9));
+        Files.writeString(report,"status\tin_reads\tout_reads\nWARN\t10\t9\n");assertTrue(Yap168Outputs.trim(report,10).warning());assertEquals("WARN",Yap168Outputs.trim(report,10).status());
         Files.writeString(report,"status\tin_reads\tout_reads\nOK\t10\t9\nstatus\tin_reads\tout_reads\nOK\t1\t1\n");assertThrows(IOException.class,()->Yap168Outputs.trim(report,100));
     }
     @Test void setupExportIsSeparateAndExistingOutputIsPreserved()throws Exception {

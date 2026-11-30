@@ -1,7 +1,7 @@
 # YAP1.6.8 execution development
 
 The Java one-pass snmC/two-pass snm3C adapter is implemented as a development
-checkpoint. Full-project compilation,105 focused Windows tests (one optional
+checkpoint. Full-project compilation,106 focused Windows tests (one optional
 original-runtime skip), actual packaged help/example/setup export and Windows
 SKIP3 behavior passed. Full Linux source-output qualification and catalog
 admission remain pending. The separately qualified prerequisite installer runs
@@ -95,6 +95,10 @@ The unchanged Picard3.0.0 `MarkDuplicates --version` command prints
 `Version:3.0.0` and returns1. Setup requires that exact informational exit and
 banner. Build, install and ordinary executable probes still require exit0;
 this exception does not apply to a MarkDuplicates analysis.
+The owned-process primitive has a separate informational-probe API and ledger
+status. Its normal analysis path continues to reject every nonzero exit.
+Cutadapt2.10 minimal reports may validly emit `WARN`; the exact status and
+adjacent-base adapter warning are retained in cell metadata and root warnings.
 
 **SKIP3 / exit3 means dependent analysis must be skipped.** Read the prominent
 `WARNINGS.md`, `FAILURE.json`, install plan and numbered command logs. Supply

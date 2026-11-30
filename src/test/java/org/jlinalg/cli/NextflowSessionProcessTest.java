@@ -30,4 +30,13 @@ class NextflowSessionProcessTest {
         assertEquals(16384,Files.size(root.resolve("cache")));
         if(System.getProperty("os.name").equals("Linux")){var ledger=NextflowFiles.object(NextflowFiles.json(root.resolve("attempt/process.json"),65536));assertEquals("FAIL2-retained-no-result",ledger.get("status"));assertTrue(NextflowFiles.list(ledger.get("owned_live_after_cleanup")).isEmpty());}
     }
+    @Test void explicitInformationalExitDoesNotPermitFailedAnalysisCommands()throws Exception {
+        Path root=temp.toRealPath(),cwd=Files.createDirectory(root.resolve("execution"));var command=List.of("/usr/bin/python3","-c","print('INFORMATION_ONLY');raise SystemExit(1)");
+        if(!System.getProperty("os.name").equals("Linux")){assertThrows(NextflowProcess.Unavailable.class,()->NextflowProcess.executeInformationalProbe(command,ENV,root.resolve("probe"),cwd,root,NextflowProcess.Limits.health(),()->{},()->{},1));return;}
+        var probe=NextflowProcess.executeInformationalProbe(command,ENV,root.resolve("probe"),cwd,root,NextflowProcess.Limits.health(),()->{},()->{},1);
+        assertEquals(1,probe.exitCode());assertTrue(Files.readString(probe.stdout()).contains("INFORMATION_ONLY"));assertTrue(probe.ownedLiveAfterCleanup().isEmpty());
+        var ledger=NextflowFiles.object(NextflowFiles.json(probe.ledger(),65536));assertEquals("completed-informational-probe-only",ledger.get("status"));
+        assertThrows(NextflowProcess.UnexpectedExit.class,()->NextflowProcess.executeSessionEnvironment(command,ENV,root.resolve("analysis"),cwd,root,NextflowProcess.Limits.health(),()->{},()->{}));
+        assertEquals("FAIL2-retained-no-result",NextflowFiles.object(NextflowFiles.json(root.resolve("analysis/process.json"),65536)).get("status"));
+    }
 }

@@ -1,7 +1,7 @@
 ## Current YAP mapping development checkpoint (2026-11-30)
 
 The complete declared-cell Java one/two-pass orchestrator is implemented and
-packaged. Windows compiled all project/test sources and passed105 focused tests
+packaged. Windows compiled all project/test sources and passed106 focused tests
 with one optional original-runtime skip. Packaged help, example, separate setup
 export and unsupported-platform SKIP3 (before output creation) passed.
 **Full upstream execution qualification and catalog admission remain pending.**

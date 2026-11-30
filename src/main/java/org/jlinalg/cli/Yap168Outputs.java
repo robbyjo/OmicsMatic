@@ -12,15 +12,15 @@ import static org.jlinalg.cli.NextflowFiles.*;
 /** Entire source-report populations and complete concatenated-gzip validation. */
 final class Yap168Outputs {
     private Yap168Outputs() { }
-    record Trim(long input,long output) { }
+    record Trim(long input,long output,String status) { boolean warning(){return status.equals("WARN");} }
     record Rows(long rows,long methylated,long coverage,String decodedSha256) { }
     static Trim trim(Path path,long maximum)throws IOException {
         List<String> lines=utf8(bytes(path,5000000)).lines().toList();Trim found=null;
         for(int i=0;i+1<lines.size();i++) {
             String[] fields=lines.get(i).split("\t",-1);if(fields.length<2||!fields[0].equals("status")||!fields[1].equals("in_reads"))continue;
-            String[] values=lines.get(++i).split("\t",-1);if(fields.length!=values.length||!values[0].equals("OK")||found!=null)throw new IOException("Invalid or multiple complete Cutadapt minimal reports");
+            String[] values=lines.get(++i).split("\t",-1);if(fields.length!=values.length||!Set.of("OK","WARN").contains(values[0])||found!=null)throw new IOException("Invalid or multiple complete Cutadapt minimal reports");
             int out=Arrays.asList(fields).indexOf("out_reads");if(out<0)throw new IOException("Cutadapt2.10 report lacks out_reads");long input=number(values[1]),output=number(values[out]);
-            if(input>maximum||output>input)throw new IOException("Whole Cutadapt population exceeds declared read capacity");found=new Trim(input,output);
+            if(input>maximum||output>input)throw new IOException("Whole Cutadapt population exceeds declared read capacity");found=new Trim(input,output,values[0]);
         }
         if(found==null)throw new IOException("Missing complete original Cutadapt2.10 minimal report");return found;
     }

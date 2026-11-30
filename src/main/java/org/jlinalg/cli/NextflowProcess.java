@@ -32,6 +32,12 @@ final class NextflowProcess {
         private static final long serialVersionUID=1L;
         Unavailable(String message) { super(message); }
     }
+    static final class UnexpectedExit extends IOException {
+        private static final long serialVersionUID=1L;
+        final int exitCode;
+        final String work;
+        UnexpectedExit(int exitCode,Path work){super("Original Nextflow process failed, exit "+exitCode);this.exitCode=exitCode;this.work=work.toString();}
+    }
     @FunctionalInterface interface Check { void verify() throws IOException; }
     record Limits(long wallMillis, long addressSpaceBytes, long cpuSeconds, long fileBytes,
             int openFiles, long workspaceBytes, int fileCount, int processes, int threads,
@@ -72,6 +78,14 @@ final class NextflowProcess {
         return executeSession(command,environment,newRecord,workingDirectory,allowedRoot,limits,integrity,cancellation,false);
     }
 
+    /** Exact declared informational exit only; never the default analysis path. */
+    static Result executeInformationalProbe(List<String> command,Map<String,String> environment,Path newRecord,
+            Path workingDirectory,Path allowedRoot,Limits limits,Check integrity,Runnable cancellation,int expectedExit)throws IOException {
+        if(expectedExit<1||expectedExit>125)throw new IOException("Require an explicit non-signal informational exit code");
+        NextflowFiles.directory(workingDirectory);if(!workingDirectory.startsWith(allowedRoot))throw new IOException("Informational probe cwd escapes its owned root");
+        return execute(command,environment,newRecord,workingDirectory,allowedRoot,allowedRoot,limits,integrity,cancellation,false,expectedExit);
+    }
+
     private static Result executeSession(List<String> command, Map<String,String> environment,Path newRecord,
             Path workingDirectory,Path allowedRoot,Limits limits,Check integrity,Runnable cancellation,boolean ownedHome)throws IOException {
         NextflowFiles.directory(workingDirectory);
@@ -86,6 +100,10 @@ final class NextflowProcess {
 
     private static Result execute(List<String> command,Map<String,String> environment,Path newWork,Path workingDirectory,
             Path allowedRoot,Path observedRoot,Limits limits,Check integrity,Runnable cancellation,boolean ownedHome)throws IOException {
+        return execute(command,environment,newWork,workingDirectory,allowedRoot,observedRoot,limits,integrity,cancellation,ownedHome,0);
+    }
+    private static Result execute(List<String> command,Map<String,String> environment,Path newWork,Path workingDirectory,
+            Path allowedRoot,Path observedRoot,Limits limits,Check integrity,Runnable cancellation,boolean ownedHome,int expectedExit)throws IOException {
         Objects.requireNonNull(limits, "limits"); Objects.requireNonNull(integrity, "integrity"); Objects.requireNonNull(cancellation, "cancellation");
         if (!System.getProperty("os.name").equals("Linux")) throw new Unavailable("Owned Nextflow execution requires Linux Java");
         Path work = newWork.toAbsolutePath().normalize();
@@ -99,6 +117,8 @@ final class NextflowProcess {
         invocation.addAll(List.copyOf(command));
         Path stdout = work.resolve("process.stdout"), stderr = work.resolve("process.stderr"), ledger = work.resolve("process.json");
         var record = new LinkedHashMap<String, Object>(); record.put("status", "launching"); record.put("command", invocation); record.put("limits", limits);
+        String completedStatus=expectedExit==0?"completed-process-only":"completed-informational-probe-only";
+        if(expectedExit!=0)record.put("informational_expected_exit_code",expectedExit);
         record.put("working_directory",workingDirectory.toAbsolutePath().normalize().toString());
         record.put("workspace_root",observedRoot.toAbsolutePath().normalize().toString());
         record.put("scope", "Hard per-process AS/CPU/file/nofile limits; wall/workspace/process/thread and sampled aggregate RSS checks. Sampled RSS is not a hard aggregate RSS bound.");
@@ -118,7 +138,7 @@ final class NextflowProcess {
             }
             guard.observe(); guard.enforce(limits); guard.workspace = Math.max(guard.workspace, workspace(observedRoot, limits, allowedRoot));
             record.put("exit_code", child.exitValue());
-            if (child.exitValue() != 0) throw new IOException("Original Nextflow process failed, exit " + child.exitValue());
+            if (child.exitValue() != expectedExit) throw new UnexpectedExit(child.exitValue(),work);
         } catch (InterruptedException interrupted) {
             Thread.currentThread().interrupt(); failure = new IOException("Nextflow process interrupted; no result is admitted", interrupted);
         } catch (IOException invalid) { failure = invalid;
@@ -138,7 +158,7 @@ final class NextflowProcess {
             } catch (IOException | RuntimeException changed) {
                 if (failure == null) failure = new IOException("Nextflow input/runtime/workspace integrity failed after execution", changed); else failure.addSuppressed(changed);
             }
-            record.put("status", failure == null ? "completed-process-only" : "FAIL2-retained-no-result");
+            record.put("status", failure == null ? completedStatus : "FAIL2-retained-no-result");
             if (failure != null) record.put("error", failure.toString());
             record.put("elapsed_millis", TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - started));
             if (guard != null) {
@@ -152,7 +172,7 @@ final class NextflowProcess {
                 long additionalBytes = provisional.getBytes(StandardCharsets.UTF_8).length + warning(failure).getBytes(StandardCharsets.UTF_8).length;
                 workspace(observedRoot, limits, allowedRoot, additionalBytes, 2);
             } catch (IOException capacity) { if (failure == null) failure = capacity; else failure.addSuppressed(capacity); }
-            record.put("status", failure == null ? "completed-process-only" : "FAIL2-retained-no-result");
+            record.put("status", failure == null ? completedStatus : "FAIL2-retained-no-result");
             if (failure != null) { record.put("error", failure.toString()); record.put("suppressed", java.util.Arrays.stream(failure.getSuppressed()).map(Throwable::toString).toList()); }
             // Failed diagnostics remain even if their small final records put a
             // failed workspace over capacity. Such a run cannot return success.
