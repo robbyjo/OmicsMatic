@@ -128,3 +128,19 @@ Whole native output tables require each original output file below 2 GiB and
 adequate Java heap. Capacity failures never admit a completed prefix. Actual
 user study inputs/results are preserved; generated software controls and
 temporary build/download caches are removed after validation/publication.
+
+The [Windows/Linux qualification](literature/clusterbuster-workflow-validation/QUALIFICATION.json)
+records 16 Java tests on both systems, 13 complete original-scanner comparisons
+and 19 real refusal controls per original-runtime platform. Every control
+passed native verification and fresh original replay. The larger control
+retained all 64 groups, 512 matrices and 128 sequences. Both opposite-platform
+verifications passed on that complete capture without the original executable
+or producer input paths. These are synthetic software controls.
+
+The required private Windows executable and binding remain installed; paths,
+hashes and restoration instructions are in
+[LOCAL-RUNTIME.json](literature/clusterbuster-workflow-validation/LOCAL-RUNTIME.json).
+The compiler is not an analysis prerequisite. Assemble the current Java entry
+point with the project's `executableJar` Gradle task. Keep the producing JAR
+with actual study results. Catalog admission is tracked separately from this
+frozen computational qualification.
