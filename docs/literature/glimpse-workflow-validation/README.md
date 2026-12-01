@@ -1,8 +1,21 @@
 # GLIMPSE workflow qualification
 
-Qualification remains pending for [run 46542287984](https://github.com/robbyjo/OmicsMatic/actions/runs/46542287984).
+Qualification remains pending. [Run 46542287984](https://github.com/robbyjo/OmicsMatic/actions/runs/46542287984)
+completed with a GLIMPSE1 marker-admission failure at row 4,290; its GLIMPSE2
+context passed the complete public workflow, fresh original comparisons and
+all four refusal controls. The overall failed run cannot qualify the family.
 The catalog remains at 201 scoped families. `CATALOG-TESTS.json` records eight
 synthetic metadata-preservation tests; those tests provide no runtime credit.
+
+HTSlib's synchronized reader can rank different alleles at the same position
+differently from their reference-file order. Output admission now checks the
+complete exact REF/ALT occurrence multiset at each coordinate, retains strict
+coordinate order and preserves the original BCF bytes. Duplicate multiplicity,
+missing alleles and unexpected alleles still fail. Final fresh-original
+comparisons continue to require every ordered typed payload bit to match.
+The correction and three additional regression tests require a new complete
+run; earlier results and identities are not rewritten. Temporary control
+artifacts now include phase BCFs and marker ledgers for direct diagnosis.
 
 Both explicit original editions must complete the public CLI workflow against
 fresh original stages on the whole chromosome 22 tutorial inputs. Every ordered
@@ -24,7 +37,7 @@ process cleanup, source commit and full primary-source replay before creating a
 new `QUALIFICATION.json`:
 
 ```text
-python -B tools/literature/glimpse_workflow_qualification.py --private build/tool-audit-949 --run 46542287984 --xml-cache D:/projects/JLinAlg/build/literature-review/xml
+python -B tools/literature/glimpse_workflow_qualification.py --private build/tool-audit-949 --run NEW_SUCCESSFUL_RUN_ID --xml-cache D:/projects/JLinAlg/build/literature-review/xml
 ```
 
 Only then may `glimpse_workflow_catalog.py --apply` archive the exact predecessor

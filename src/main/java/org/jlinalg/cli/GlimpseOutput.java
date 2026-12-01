@@ -8,6 +8,7 @@ import java.util.*;
 /** Scientific output admission against an independently completed whole expected marker ledger. */
 final class GlimpseOutput {
     private GlimpseOutput() { }
+    private record Alleles(String reference,String alternate) { }
     record Report(long records,long genotypeCells,long phasedDiploidCells,boolean originalIndex,boolean complete) { }
     static Report inspect(Path bcf,GlimpseRequest.Task task,GlimpseMarkers.Store expected,GlimpseChunks.Region interval,
                           boolean requirePhase,boolean requireGp,GlimpseRequest.Limits limits,Runnable check)throws IOException {
@@ -18,11 +19,32 @@ final class GlimpseOutput {
         try(var markers=expected.open(check);var source=new GlimpseBcfStream(bcf,csi,GlimpseVariants.rawLimits(limits),GlimpseVariants.indexLimits(limits),check)) {
             if(!source.header().samples().equals(task.target().samples().stream().map(GlimpseRequest.Sample::id).toList()))throw new IOException("Original GLIMPSE output cohort names/order differ; no sample repair");
             var marker=markers.next();while(marker!=null&&interval!=null&&marker.position()<interval.start())marker=markers.next();
+            int position=-1;var remaining=new HashMap<Alleles,Long>();
             for(ShapeitBcf.Row row;(row=source.next())!=null;) {
                 check.run();rows++;
-                if(marker==null||interval!=null&&marker.position()>interval.end()||!row.contig().equals(task.contig())||row.position()!=marker.position()
-                        ||!row.reference().equals(marker.reference())||!row.alternates().equals(List.of(marker.alternate())))
-                    throw new IOException("Original GLIMPSE output omits, adds, reorders or changes declared source-eligible markers at row "+rows);
+                if(row.position()!=position) {
+                    if(!remaining.isEmpty())throw new IOException("Original GLIMPSE output omits declared allele occurrences at position "+position+" before row "+rows);
+                    if(marker==null||interval!=null&&marker.position()>interval.end()||row.position()!=marker.position())
+                        throw new IOException("Original GLIMPSE output omits, adds or reorders declared source-eligible coordinates at row "+rows+" (actual "+row.position()+", expected "+(marker==null?"EOF":marker.position())+")");
+                    position=marker.position();long retained=0;
+                    // HTSlib's synchronized reader groups and ranks same-position
+                    // alleles across the target and reference. Its output need
+                    // not retain the reference file's order within a coordinate.
+                    // Check every exact occurrence without sorting or rewriting
+                    // the original output, and retain strict coordinate order.
+                    do {
+                        var alleles=new Alleles(marker.reference(),marker.alternate());
+                        if(!remaining.containsKey(alleles))retained+=256+4L*(alleles.reference().length()+alleles.alternate().length());
+                        if(retained>limits.retainedBytes()/3||retained>Runtime.getRuntime().maxMemory()/6)
+                            throw new IOException("Complete output allele-coordinate bucket exceeds retained capacity; no occurrence prefix admitted");
+                        remaining.merge(alleles,1L,Math::addExact);marker=markers.next();
+                    } while(marker!=null&&marker.position()==position);
+                }
+                if(!row.contig().equals(task.contig())||row.alternates().size()!=1)
+                    throw new IOException("Original GLIMPSE output changes the declared contig or biallelic population at row "+rows);
+                var alleles=new Alleles(row.reference(),row.alternates().get(0));Long occurrences=remaining.get(alleles);
+                if(occurrences==null)throw new IOException("Original GLIMPSE output adds or changes declared source-eligible allele occurrences at row "+rows+" ("+row.contig()+":"+row.position()+":"+row.reference()+":"+row.alternates().get(0)+")");
+                if(occurrences==1)remaining.remove(alleles);else remaining.put(alleles,occurrences-1);
                 var gt=row.format("GT");var gp=row.format("GP");
                 if(gt==null||gt.cells()!=task.target().samples().size()||requireGp&&(gp==null||gp.type()!=5||gp.cells()!=gt.cells()))throw new IOException("Original GLIMPSE output requires the complete declared GT/GP cohort");
                 var floating=new ArrayList<ShapeitBcf.Field>(row.info().values());floating.addAll(row.formats());
@@ -47,10 +69,9 @@ final class GlimpseOutput {
                         }
                     }
                 }
-                marker=markers.next();
             }
             source.finish();
-            if(marker!=null&&(interval==null||marker.position()<=interval.end()))throw new IOException("Original GLIMPSE output ended before the complete declared marker population; no successful prefix");
+            if(!remaining.isEmpty()||marker!=null&&(interval==null||marker.position()<=interval.end()))throw new IOException("Original GLIMPSE output ended before the complete declared marker population; no successful prefix");
             while(marker!=null)marker=markers.next();markers.finish();
         }
         if(rows==0)throw new IOException("Original stage has no admitted imputation records; no biological absence inferred");

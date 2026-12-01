@@ -29,7 +29,7 @@ def synthetic_qualification():
                      original_processes=1 if name=='negative-owned-process-wall'else 0)for name,code in failures.items()]),
             biological_accuracy_proven=False,author_recipe_reproduced=False,extra_input_subsets=False,automatic_catalog_credit=0,whole_goal_complete=False)
     return dict(schema_version=1,status='PASS_SCOPED_ORIGINAL_GLIMPSE_PUBLIC_COHORTS',source_commit='0'*40,
-        windows_tests=dict(tests=103,failures=0,errors=0,skipped=0),linux_tests=dict(tests=103,failures=0,errors=0,skipped=0),
+        windows_tests=dict(tests=106,failures=0,errors=0,skipped=0),linux_tests=dict(tests=106,failures=0,errors=0,skipped=0),
         public_run=dict(status='completed',conclusion='success',head_sha='0'*40,jobs=[dict(conclusion='success')for _ in range(3)]),
         contexts=contexts,actual_linux_jar=jar,primary_XMLs_checked=250,new_primary_reviews=3,native_helper_extra_family_credit=False,whole_goal_complete=False)
 

@@ -118,7 +118,7 @@ def focused_tests(private,run,jobs,head):
                                xml_sha256=hashlib.sha256(raw).hexdigest()))
     catalog.require(suites==report['suites'],'Complete actual Linux test-suite population differs')
     totals={key:sum(row[key]for row in suites)for key in ['tests','failures','errors','skipped']}
-    catalog.require(totals==dict(tests=103,failures=0,errors=0,skipped=0),'All103 focused Linux tests must pass')
+    catalog.require(totals==dict(tests=106,failures=0,errors=0,skipped=0),'All106 focused Linux tests must pass')
     return totals,report
 
 

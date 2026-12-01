@@ -77,7 +77,7 @@ def totals():
 
 def qualification(q):
     require(q['schema_version']==1 and q['status']=='PASS_SCOPED_ORIGINAL_GLIMPSE_PUBLIC_COHORTS','Complete original public GLIMPSE qualification required')
-    require(q['windows_tests']==q['linux_tests']==dict(tests=103,failures=0,errors=0,skipped=0),'All103 focused tests on both platforms required')
+    require(q['windows_tests']==q['linux_tests']==dict(tests=106,failures=0,errors=0,skipped=0),'All106 focused tests on both platforms required')
     run=q['public_run']
     require(run['status']=='completed'and run['conclusion']=='success'and re.fullmatch('[a-f0-9]{40}',run['head_sha'])and q['source_commit']==run['head_sha']
             and len(run['jobs'])==3 and all(x['conclusion']=='success'for x in run['jobs']),'Final public Linux run is incomplete')

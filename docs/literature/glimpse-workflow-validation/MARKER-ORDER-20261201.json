@@ -1,0 +1,99 @@
+{
+  "status": "OBSERVED_ORIGINAL_SAME_COORDINATE_ORDER_DIAGNOSTIC_ONLY",
+  "date_utc": "2026-12-01T01:03:42.143500+00:00",
+  "failed_run": {
+    "id": 46542287984,
+    "url": "https://github.com/robbyjo/OmicsMatic/actions/runs/46542287984",
+    "source_head": "929d2a4f74fecb338e90d60015003fab0c43395a",
+    "status": "completed",
+    "conclusion": "failure",
+    "jobs": [
+      {
+        "id": 142283834696,
+        "name": "native-build",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 142284865340,
+        "name": "whole-original-comparison (1.1.1)",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 142284865367,
+        "name": "whole-original-comparison (2.0.1)",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "native_failure": {
+      "cause": "java.io.IOException: Original GLIMPSE output omits, adds, reorders or changes declared source-eligible markers at row 4290",
+      "cause_chain": [
+        "java.io.IOException: Original GLIMPSE output omits, adds, reorders or changes declared source-eligible markers at row 4290"
+      ],
+      "complete_cohort": false,
+      "required_action": "Read WARNINGS.md, FAILURE.json and every original process log. SKIP3/exit3: a prerequisite is missing, forbidden or unsupported; skip dependent analysis and supply the exact permitted Linux x86_64 AVX2 runtime or pinned offline files using separate setup. Keep local WSL disabled. FAIL2/exit2: invalid data, integrity, capacity, numerical or process failure; no completed task prefix is admitted. Preserve original inputs and partial outputs, diagnose the specific cause and retry in a NEW output directory. Do not refresh bindings, rename samples/contigs, repair alleles/counts, normalize probabilities, drop inputs or substitute editions. Scientific options and assembly labels are explicit caller declarations. Original stage outputs and source warnings remain available; a zero process exit, imputed call or no-read outcome does not establish biological accuracy or absence. No runtime, reference data or package is installed/downloaded during analysis.",
+      "status": "FAIL2"
+    },
+    "failure_artifact_sha256": "09d7bf2dad3a4abe30b0384afb3d69c945d10bee563af46362c4f6c14de2e4d6",
+    "phase_outputs_uploaded": false
+  },
+  "original_baseline": {
+    "run": 46496083105,
+    "artifact_sha256": "e08073b6f30036c5394403b1ba19e41557d4fbd2da0501f69d60a2b8877730ed",
+    "member": "original-results/original-phase-0000.bcf",
+    "member_bytes": 360958,
+    "member_sha256": "d2d5a1190a7aab38c95870aaee477643bdd79b2bab03a1009083fd79ef68e231",
+    "complete_phase_records_scanned": 33276,
+    "observed_records": [
+      {
+        "ordinal": 4290,
+        "contig_index": 0,
+        "position": 10940530,
+        "id": "22:10940531:C:G",
+        "reference": "C",
+        "alternate": "G"
+      },
+      {
+        "ordinal": 4291,
+        "contig_index": 0,
+        "position": 10940530,
+        "id": "22:10940530:C:T",
+        "reference": "C",
+        "alternate": "T"
+      }
+    ]
+  },
+  "primary_sources": [
+    {
+      "url": "https://github.com/odelaneau/GLIMPSE/blob/c27e90d0f8df6b64c0ecf26af13ad6f112c94a9a/phase/src/io/genotype_reader.cpp",
+      "lines": [
+        100,
+        119,
+        206,
+        218
+      ],
+      "finding": "The original uses a synchronized target/reference reader with COLLAPSE_NONE and selects biallelic reference entries."
+    },
+    {
+      "url": "https://github.com/samtools/htslib/blob/1.13/bcf_sr_sort.c",
+      "lines": [
+        339,
+        408,
+        486,
+        514,
+        557,
+        584
+      ],
+      "finding": "Same-coordinate variant sets are grouped, ranked and removed; selected reference entries need not retain their input order."
+    }
+  ],
+  "correction": "Preserve original output order and bytes; require the complete exact REF/ALT occurrence multiset at each coordinate, strict coordinate order, complete EOF and the existing cohort/genotype/probability/index checks. Fresh-original comparisons still require every ordered typed payload bit.",
+  "limitation": "The failed run did not upload its phase BCF or expected ledger. The retained earlier original phase demonstrates same-coordinate output ordering, but does not independently prove the exact mismatch pair from the failed run. A new complete original comparison is required.",
+  "new_regression_tests": 3,
+  "required_focused_tests": 106,
+  "qualified": false,
+  "catalog_credit": 0,
+  "whole_goal_complete": false
+}

@@ -1,9 +1,12 @@
 {
-  "status": "PENDING_COMPLETE_CORRECTED_ORIGINAL_WORKFLOW_QUALIFICATION",
+  "status": "PENDING_NEW_COMPLETE_RUN_AFTER_ORIGINAL_COORDINATE_ORDER_CORRECTION",
   "run": 46542287984,
   "source_head": "929d2a4f74fecb338e90d60015003fab0c43395a",
   "url": "https://github.com/robbyjo/OmicsMatic/actions/runs/46542287984",
-  "required_editions": ["1.1.1", "2.0.1"],
+  "required_editions": [
+    "1.1.1",
+    "2.0.1"
+  ],
   "required_checks": [
     "Both original whole-input public CLI cohorts complete",
     "Every ordered INFO and FORMAT payload bit matches fresh originals",
@@ -16,5 +19,10 @@
   "metadata_tests_qualify_runtime": false,
   "catalog_modified": false,
   "catalog_credit": 0,
-  "whole_goal_complete": false
+  "whole_goal_complete": false,
+  "previous_run_status": "completed",
+  "previous_run_conclusion": "failure",
+  "previous_GLIMPSE1_failure": "java.io.IOException: Original GLIMPSE output omits, adds, reorders or changes declared source-eligible markers at row 4290",
+  "required_focused_tests": 106,
+  "diagnosis": "MARKER-ORDER-20261201.json"
 }
