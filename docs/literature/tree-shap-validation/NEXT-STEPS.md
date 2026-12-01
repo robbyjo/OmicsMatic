@@ -1,21 +1,20 @@
 # Published SHAP component and remaining goal work
 
 The current source adds native tree-path-dependent Tree SHAP and a complete
-250-paper SHAP/provider source census. It does not complete the 250-paper
-implementation goal. The current catalog still reports 203 scoped families
-(37 native, 166 upstream), 2,079 reviewed uses and 665 pending uses across
-453 named labels. No additional catalog family credit is claimed here.
+250-paper SHAP/provider source census. Its catalog admission records 204 scoped
+families (38 native, 166 upstream), 2,089 reviewed uses and 662 pending uses
+across 456 named labels. Only one native component earns new family credit.
+The full 250-paper implementation goal remains unfinished.
 
-The new source census identifies four recovered SHAP observations and three
-separately named packages: shapmat, kernelshap and shap-hypetune. Its ten
-proposed reviews have not yet been incorporated into the catalog metadata,
-registry or review ledger. Preserve previous raw anchors, unreported versions,
-source hashes and all existing reviews when adding the next admission stage.
-The current top-level catalog verifier is `tools/literature/scran_workflow_catalog.py`.
+The source census identifies four recovered SHAP observations and three
+separately named packages: shapmat, kernelshap and shap-hypetune. All ten
+primary role reviews are now incorporated into the catalog metadata, registry
+and review ledger. The three new packages remain pending. Previous raw anchors,
+unreported versions, source hashes and all 2,079 earlier reviews remain intact.
+The current top-level verifier is `tools/literature/shap_workflow_catalog.py`;
+see [catalog scope](../../shap-catalog.md).
 
-Next work should incorporate the reviewed evidence through a tested catalog
-transition, crediting only the qualified native operation. Prioritize remaining
-high-impact SHAP operations using the actual paper roles: genomic DeepSHAP and
+Prioritize remaining high-impact SHAP operations using the actual paper roles: genomic DeepSHAP and
 its named fork, background/interventional shapmat attribution, and R kernelshap.
 Background populations, class selection, filters, genomic projection and fold
 averaging must stay explicit. P240 leaves its perturbation/background choices

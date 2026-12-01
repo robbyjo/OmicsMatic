@@ -39427,6 +39427,242 @@
       "use_summary": "scran buildSNNGraph supports comparison of cell-lineage cluster similarities during atlas annotation. The subsequent bluster modularity analysis informs manual merging into34 level2 and16 level1 groups.",
       "implementation_scope_note": "The primary text names scran1.30.2. Modularity is attributed to bluster and the merges are manual annotation steps, not scran normalization or an automatically reproduced atlas. Preserve the reported pariwiseModularity spelling as a source issue for separate follow-up.",
       "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC12804090",
+      "doi": "10.1038/s41586-025-09890-3",
+      "tool_id": "shap",
+      "evidence_paragraph_sha256": "8c27ac6634145aed8ca7a5182cd01a7504ac0f1613f8ebd1ea32cdaf528dc33e",
+      "use_summary": "Computed nucleotide contribution scores with DeepExplainer/DeepSHAP for motif logos in Akita sequence-to-genome-folding analyses.",
+      "implementation_scope_note": "FIMO motif scanning, bedtools intersections and sequence-mutagenesis experiments are separate. The paragraph does not specify the SHAP edition, background/reference construction or complete explainer call. A tree explainer cannot substitute for this neural-model operation.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC12893915",
+      "doi": "10.1038/s41586-025-09866-3",
+      "tool_id": "shap-hypetune",
+      "evidence_paragraph_sha256": "5d7318c478c9cc0be06fbca77c6bb63b332730112eeb1479e5bcb92f2da7df53",
+      "use_summary": "Used BoostRFE from shap-hypetune to select features for XGBoost predictions of the sign and magnitude of loss-of-function gene effects before GeneBayes inference.",
+      "implementation_scope_note": "This is named feature-selection software, not a standalone SHAP feature-attribution call. Its edition and full training/search configuration are unreported. XGBoost prediction and GeneBayes effect estimation are separate scientific steps; no execution is established by this source review.",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 138,
+          "section": "Methods / Code availability",
+          "paragraph_sha256": "6487d017a9a1bf8a46879526fa74aca108da0755dc80f9cbf643d2b11aa2ae01"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC10830415",
+      "doi": "10.1038/s41586-023-06936-2",
+      "tool_id": "shap",
+      "evidence_paragraph_sha256": "6452728f19b1b27afb43e96347d5ca3d28801a9b88c832ae9540e42b82a4f37f",
+      "use_summary": "Used DeepExplainer to attribute the chosen deep-model output class to nucleotides, initializing the explainer with250 randomly selected genomic regions.",
+      "implementation_scope_note": "These are genomic reference regions, not evidence of the100 dinucleotide-shuffle recipe used in other papers. The exact SHAP/model environment is unreported. The26GB author code/model/data bundle is separately identified by its DOI; no author model or data were downloaded for native tree qualification.",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 6,
+          "section": "In silico evolutions",
+          "paragraph_sha256": "298b85d3367378ae8968f1bb38ae3cef4a6a11548de2e80a372923b9ae35a62b"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC10830412",
+      "doi": "10.1038/s41586-023-06905-9",
+      "tool_id": "shap",
+      "evidence_paragraph_sha256": "bc013caacfe9f32ee15aad86f20b5e872f3ec08a46ce7ec6cedcd5bc377c39c4",
+      "use_summary": "Computed hypothetical nucleotide importance with the linked genomic DeepExplainer fork using100 dinucleotide-shuffled references per sequence, multiplied by one-hot sequence encodings and averaged across ten cross-validation folds.",
+      "implementation_scope_note": "The paper links a modified deep_tf.py provider. Mainline TreeExplainer and ordinary linear SHAP are not equivalents. Preserve the shuffle/reference rule, hypothetical-to-observed projection, model selection and ten-fold averaging as distinct required operations; exact author fork commit is unreported.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC13553301",
+      "doi": "10.1038/s41588-026-02729-1",
+      "tool_id": "shap",
+      "evidence_paragraph_sha256": "2ce4db0a09309130f4570ac3d8436fca2ca5e418d9d557648e9aa3e1fbf545bf",
+      "use_summary": "Computed nucleotide contributions for forward-strand held-out summit-centered regions with100 dinucleotide-shuffled references, projected hypothetical scores through one-hot encodings and averaged six replicate/fold results per tissue.",
+      "implementation_scope_note": "The linked genomic fork is a distinct provider. The six-result averaging and summit/strand selection cannot be borrowed from the ten-fold fly workflow. Exact author fork commit and model artefacts remain separate from native tree attribution.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC13553305",
+      "doi": "10.1038/s41588-026-02692-x",
+      "tool_id": "shap",
+      "evidence_paragraph_sha256": "2c52ffcc3ad2c3f657248b71c173416215419758a9b6c32213e37ebb15641079",
+      "use_summary": "Used SHAP through shapmat to interpret a microbiome random-forest CRC classifier and subsequently cluster attribution-derived profiles into subtypes.",
+      "implementation_scope_note": "The primary model-training paragraph reports sklearn1.2.2. The current unpinned shapmat source separately declares sklearn^1.3.0 and SHAP^0.42.1; it passes data=X to TreeExplainer and selects class index1. Preserve this provider discrepancy and do not infer the historical SHAP patch, background sampling or correctness/zero-feature filters. Tree-path-dependent native attribution is an explicit user selection; it does not reproduce the wrapper background game, PCA, k-means or author subtypes.",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 8,
+          "section": "Results / Identification of CRC subtypes based on gut microbiota composition",
+          "paragraph_sha256": "2a46aa292ef17ccfb148847941eb822402159f61f13c6846ced0360865a253ca"
+        },
+        {
+          "paragraph_index": 11,
+          "section": "Results / Differentiation of clinical characteristics and genomic abnormalities by microbiome-based subtypes",
+          "paragraph_sha256": "a79dd9808b39853863607b6af1ce1a344742530b78d9396df44a9a9169bb4627"
+        },
+        {
+          "paragraph_index": 44,
+          "section": "Methods / Identification of CRC subtypes based on metagenome-derived SHAP values / Construction of a CRC classifier using a random forest model",
+          "paragraph_sha256": "ff3a3d1082f557e0da8fed3a326804507914e67bdd86eda963e6d514f360c971",
+          "evidence_role": "method-details",
+          "named_anchor": {
+            "paragraph_index": 45,
+            "section": "Methods / Identification of CRC subtypes based on metagenome-derived SHAP values / SHAP analysis and subtype identification",
+            "paragraph_sha256": "2c52ffcc3ad2c3f657248b71c173416215419758a9b6c32213e37ebb15641079"
+          },
+          "shared_terms": [
+            "random forest"
+          ],
+          "relation_note": "The immediately preceding classifier-training paragraph describes the same random forest explained in the named Methods anchor and reports sklearn1.2.2."
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC13553305",
+      "doi": "10.1038/s41588-026-02692-x",
+      "tool_id": "shapmat",
+      "evidence_paragraph_sha256": "2c52ffcc3ad2c3f657248b71c173416215419758a9b6c32213e37ebb15641079",
+      "use_summary": "Used the shapmat Python workflow for SHAP-based microbiome random-forest interpretation and subsequent CRC subtype identification.",
+      "implementation_scope_note": "This is a separately named MIT-licensed wrapper. Its current source uses TreeExplainer with data=X, binary class index1, optional correct-prediction/zero-feature filtering, PCA and k-means. The article does not pin the wrapper commit. Current dependency constraints differ from the reported sklearn1.2.2; do not silently substitute or credit the whole wrapper from a tree-attribution component.",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 8,
+          "section": "Results / Identification of CRC subtypes based on gut microbiota composition",
+          "paragraph_sha256": "2a46aa292ef17ccfb148847941eb822402159f61f13c6846ced0360865a253ca",
+          "evidence_role": "method-details",
+          "named_anchor": {
+            "paragraph_index": 45,
+            "section": "Methods / Identification of CRC subtypes based on metagenome-derived SHAP values / SHAP analysis and subtype identification",
+            "paragraph_sha256": "2c52ffcc3ad2c3f657248b71c173416215419758a9b6c32213e37ebb15641079"
+          },
+          "shared_terms": [
+            "SHAP"
+          ],
+          "relation_note": "Attribution results support the workflow named in the Methods anchor; no second package attribution is inferred."
+        },
+        {
+          "paragraph_index": 11,
+          "section": "Results / Differentiation of clinical characteristics and genomic abnormalities by microbiome-based subtypes",
+          "paragraph_sha256": "a79dd9808b39853863607b6af1ce1a344742530b78d9396df44a9a9169bb4627",
+          "evidence_role": "method-details",
+          "named_anchor": {
+            "paragraph_index": 45,
+            "section": "Methods / Identification of CRC subtypes based on metagenome-derived SHAP values / SHAP analysis and subtype identification",
+            "paragraph_sha256": "2c52ffcc3ad2c3f657248b71c173416215419758a9b6c32213e37ebb15641079"
+          },
+          "shared_terms": [
+            "SHAP"
+          ],
+          "relation_note": "Attribution results support the workflow named in the Methods anchor; no second package attribution is inferred."
+        },
+        {
+          "paragraph_index": 44,
+          "section": "Methods / Identification of CRC subtypes based on metagenome-derived SHAP values / Construction of a CRC classifier using a random forest model",
+          "paragraph_sha256": "ff3a3d1082f557e0da8fed3a326804507914e67bdd86eda963e6d514f360c971",
+          "evidence_role": "method-details",
+          "named_anchor": {
+            "paragraph_index": 45,
+            "section": "Methods / Identification of CRC subtypes based on metagenome-derived SHAP values / SHAP analysis and subtype identification",
+            "paragraph_sha256": "2c52ffcc3ad2c3f657248b71c173416215419758a9b6c32213e37ebb15641079"
+          },
+          "shared_terms": [
+            "random forest"
+          ],
+          "relation_note": "The immediately preceding classifier-training paragraph describes the same random forest explained in the named Methods anchor and reports sklearn1.2.2."
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC13384252",
+      "doi": "10.1016/j.ajhg.2026.05.014",
+      "tool_id": "shap",
+      "evidence_paragraph_sha256": "5236e4f599b8363313a88fa49600564c28f6541b4f697b946ecd92a5945c74f0",
+      "use_summary": "Computed model-risk Shapley values with R kernelshap using500 sampled test participants and250 sampled training-background participants, preserving ancestry proportions or using ancestry-specific subsets; summarized mean absolute values per feature.",
+      "implementation_scope_note": "This paragraph establishes R kernelshap rather than the Python SHAP package. Baseline is the mean model-predicted risk; do not force it to equal observed prevalence. The exact kernelshap edition, fitted models and coalition/sampling settings are unreported. Native tree attribution is not a replacement.",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 30,
+          "section": "Results / MCA embeddings reveal key contributors to disease risk and help quantify their relative impact on outcome without requiring prior assumptions",
+          "paragraph_sha256": "6efcf0cadc385a83d6b2d5d84e5a05ec28b821afa47c324861c14c0d059effea"
+        },
+        {
+          "paragraph_index": 34,
+          "section": "Results / MCA embeddings reveal key contributors to disease risk and help quantify their relative impact on outcome without requiring prior assumptions",
+          "paragraph_sha256": "49121361acc9500d5d0234b7c696f30ab442eedfa33bffc21b7465cf234e923c"
+        },
+        {
+          "paragraph_index": 35,
+          "section": "Results / MCA embeddings reveal key contributors to disease risk and help quantify their relative impact on outcome without requiring prior assumptions",
+          "paragraph_sha256": "950d13ead999007b3c8550732c737c9348358bc72ea6c5027d128640b9c52aa0"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC13384252",
+      "doi": "10.1016/j.ajhg.2026.05.014",
+      "tool_id": "kernelshap",
+      "evidence_paragraph_sha256": "5236e4f599b8363313a88fa49600564c28f6541b4f697b946ecd92a5945c74f0",
+      "use_summary": "Computed model-risk Shapley values with R kernelshap using500 sampled test participants and250 sampled training-background participants, preserving ancestry proportions or using ancestry-specific subsets; summarized mean absolute values per feature.",
+      "implementation_scope_note": "This paragraph establishes R kernelshap rather than the Python SHAP package. Baseline is the mean model-predicted risk; do not force it to equal observed prevalence. The exact kernelshap edition, fitted models and coalition/sampling settings are unreported. Native tree attribution is not a replacement.",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 30,
+          "section": "Results / MCA embeddings reveal key contributors to disease risk and help quantify their relative impact on outcome without requiring prior assumptions",
+          "paragraph_sha256": "6efcf0cadc385a83d6b2d5d84e5a05ec28b821afa47c324861c14c0d059effea",
+          "evidence_role": "method-details",
+          "named_anchor": {
+            "paragraph_index": 20,
+            "section": "Methods / Risk prediction / Shapley Additive Explanations values",
+            "paragraph_sha256": "5236e4f599b8363313a88fa49600564c28f6541b4f697b946ecd92a5945c74f0"
+          },
+          "shared_terms": [
+            "SHAP"
+          ],
+          "relation_note": "Attribution results support the workflow named in the Methods anchor; no second package attribution is inferred."
+        },
+        {
+          "paragraph_index": 34,
+          "section": "Results / MCA embeddings reveal key contributors to disease risk and help quantify their relative impact on outcome without requiring prior assumptions",
+          "paragraph_sha256": "49121361acc9500d5d0234b7c696f30ab442eedfa33bffc21b7465cf234e923c",
+          "evidence_role": "method-details",
+          "named_anchor": {
+            "paragraph_index": 20,
+            "section": "Methods / Risk prediction / Shapley Additive Explanations values",
+            "paragraph_sha256": "5236e4f599b8363313a88fa49600564c28f6541b4f697b946ecd92a5945c74f0"
+          },
+          "shared_terms": [
+            "SHAP"
+          ],
+          "relation_note": "Attribution results support the workflow named in the Methods anchor; no second package attribution is inferred."
+        },
+        {
+          "paragraph_index": 35,
+          "section": "Results / MCA embeddings reveal key contributors to disease risk and help quantify their relative impact on outcome without requiring prior assumptions",
+          "paragraph_sha256": "950d13ead999007b3c8550732c737c9348358bc72ea6c5027d128640b9c52aa0",
+          "evidence_role": "method-details",
+          "named_anchor": {
+            "paragraph_index": 20,
+            "section": "Methods / Risk prediction / Shapley Additive Explanations values",
+            "paragraph_sha256": "5236e4f599b8363313a88fa49600564c28f6541b4f697b946ecd92a5945c74f0"
+          },
+          "shared_terms": [
+            "SHAP"
+          ],
+          "relation_note": "Attribution results support the workflow named in the Methods anchor; no second package attribution is inferred."
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC13087405",
+      "doi": "10.1016/j.ajhg.2026.02.011",
+      "tool_id": "shap",
+      "evidence_paragraph_sha256": "d8151d14d16f5522aad9e807311bc47b7bff51ea6deea357f1d653752965a5e2",
+      "use_summary": "Used TreeExplainer for feature attribution in random-forest biobank-enrolment models after ten-fold evaluation and recursive feature elimination of5,10 or15 predictors; the five-feature model was the usual downstream choice.",
+      "implementation_scope_note": "The SHAP and sklearn patches, explicit background and perturbation mode are not specified. Native prepared-tree path-dependent SHAP is separately qualified with an explicit source profile, not an inferred author recipe. Cohort downsampling, training/RFE and later genetic reweighting remain separate.",
+      "supporting_evidence": []
     }
   ]
 }

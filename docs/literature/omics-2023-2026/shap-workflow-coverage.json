@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "tool_id": "shap",
+  "qualification": "docs/literature/tree-shap-validation/QUALIFICATION.json",
+  "source_review": "docs/literature/shap-source-audit/SOURCE-REVIEW.json",
+  "scope": "Native Java tree-path-dependent Tree SHAP from complete prepared ensembles, training covers and observations. All outputs, feature/row positions, original <= routing, explicit float32 casting and NaN/default branches remain. Nineteen native tests passed on Windows and Linux. Each of four original SHAP0.42.1 reference profiles (Windows/Linux with sklearn1.2.2/1.3.0) compared all29172 values across661 rows and seven complete synthetic controls, including the342-row/37-feature forest; all saved replays passed. Every row of the six smaller controls also passed an independent complete-coalition oracle. The optional fitted-forest exporter preserves all original prepared tree arrays. Native calculation and portable semantic replay require Java only. This qualifies one explicit tree-path-dependent component, not an author recipe or the entire SHAP package. P240 leaves background/perturbation choices unreported. P148 shapmat supplies a background game and has a reported sklearn1.2.2 versus current wrapper ^1.3.0 discrepancy. Genomic DeepSHAP/fork recipes, background/interventional attribution, R kernelshap and shap-hypetune remain pending; helpers add no family credit.",
+  "required_action": "Use the standalone org.jlinalg.cli.TreeShapToolsCli public entry point and docs/tree-shap.md. Read WARNINGS.md and FAILURE.json. Missing inputs or unsupported methods/formats: SKIP3/exit3; skip dependent assessment and supply exact prepared inputs or the appropriate upstream operation. Invalid data, integrity, capacity, interruption or numerical failure: FAIL2/exit2; no completed result, diagnose before a NEW output. Require successful --verify, which recomputes every saved value. Do not replace a requested neural/background/R method with the native path game, infer author options, drop observations or classes, relabel probabilities, repair IEEE values or refresh old source bindings. Retain the producing JAR with actual study results. Native execution installs nothing. Keep local WSL disabled. Cell Ranger/ARC remain excluded and MaxQuant remains skipped/pending.",
+  "new_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_primary_review_credit": 10,
+  "recovered_observations": 7,
+  "new_named_pending_packages": [
+    "kernelshap",
+    "shap-hypetune",
+    "shapmat"
+  ],
+  "every_preceding_review_unchanged": true,
+  "raw_existing_extraction_fields_unchanged": true,
+  "per_paper_roles": {
+    "P003/shap": {
+      "paper_id": "P003",
+      "source_role": "DeepExplainer/DeepSHAP; exact source edition unreported",
+      "native_component_available": false,
+      "native_profile_requires_explicit_user_choice": false,
+      "exact_author_recipe_qualified": false,
+      "whole_paper_reproduced": false,
+      "remaining_scope": "FIMO motif scanning, bedtools intersections and sequence-mutagenesis experiments are separate. The paragraph does not specify the SHAP edition, background/reference construction or complete explainer call. A tree explainer cannot substitute for this neural-model operation."
+    },
+    "P023/shap-hypetune": {
+      "paper_id": "P023",
+      "source_role": "SHAP-ranked recursive feature elimination for XGBoost",
+      "native_component_available": false,
+      "native_profile_requires_explicit_user_choice": false,
+      "exact_author_recipe_qualified": false,
+      "whole_paper_reproduced": false,
+      "remaining_scope": "This is named feature-selection software, not a standalone SHAP feature-attribution call. Its edition and full training/search configuration are unreported. XGBoost prediction and GeneBayes effect estimation are separate scientific steps; no execution is established by this source review."
+    },
+    "P065/shap": {
+      "paper_id": "P065",
+      "source_role": "Python SHAP DeepExplainer; edition unreported",
+      "native_component_available": false,
+      "native_profile_requires_explicit_user_choice": false,
+      "exact_author_recipe_qualified": false,
+      "whole_paper_reproduced": false,
+      "remaining_scope": "These are genomic reference regions, not evidence of the100 dinucleotide-shuffle recipe used in other papers. The exact SHAP/model environment is unreported. The26GB author code/model/data bundle is separately identified by its DOI; no author model or data were downloaded for native tree qualification."
+    },
+    "P067/shap": {
+      "paper_id": "P067",
+      "source_role": "AvantiShri/shap genomic DeepExplainer fork; commit unreported",
+      "native_component_available": false,
+      "native_profile_requires_explicit_user_choice": false,
+      "exact_author_recipe_qualified": false,
+      "whole_paper_reproduced": false,
+      "remaining_scope": "The paper links a modified deep_tf.py provider. Mainline TreeExplainer and ordinary linear SHAP are not equivalents. Preserve the shuffle/reference rule, hypothetical-to-observed projection, model selection and ten-fold averaging as distinct required operations; exact author fork commit is unreported."
+    },
+    "P138/shap": {
+      "paper_id": "P138",
+      "source_role": "AvantiShri/shap genomic DeepExplainer fork; commit unreported",
+      "native_component_available": false,
+      "native_profile_requires_explicit_user_choice": false,
+      "exact_author_recipe_qualified": false,
+      "whole_paper_reproduced": false,
+      "remaining_scope": "The linked genomic fork is a distinct provider. The six-result averaging and summit/strand selection cannot be borrowed from the ten-fold fly workflow. Exact author fork commit and model artefacts remain separate from native tree attribution."
+    },
+    "P148/shap": {
+      "paper_id": "P148",
+      "source_role": "Python SHAP inside shapmat; SHAP edition unreported",
+      "native_component_available": false,
+      "native_profile_requires_explicit_user_choice": false,
+      "exact_author_recipe_qualified": false,
+      "whole_paper_reproduced": false,
+      "remaining_scope": "The primary model-training paragraph reports sklearn1.2.2. The current unpinned shapmat source separately declares sklearn^1.3.0 and SHAP^0.42.1; it passes data=X to TreeExplainer and selects class index1. Preserve this provider discrepancy and do not infer the historical SHAP patch, background sampling or correctness/zero-feature filters. Tree-path-dependent native attribution is an explicit user selection; it does not reproduce the wrapper background game, PCA, k-means or author subtypes."
+    },
+    "P148/shapmat": {
+      "paper_id": "P148",
+      "source_role": "Microbiome random-forest attribution and subtype workflow",
+      "native_component_available": false,
+      "native_profile_requires_explicit_user_choice": false,
+      "exact_author_recipe_qualified": false,
+      "whole_paper_reproduced": false,
+      "remaining_scope": "This is a separately named MIT-licensed wrapper. Its current source uses TreeExplainer with data=X, binary class index1, optional correct-prediction/zero-feature filtering, PCA and k-means. The article does not pin the wrapper commit. Current dependency constraints differ from the reported sklearn1.2.2; do not silently substitute or credit the whole wrapper from a tree-attribution component."
+    },
+    "P191/shap": {
+      "paper_id": "P191",
+      "source_role": "R kernelshap; generic SHAP method mention",
+      "native_component_available": false,
+      "native_profile_requires_explicit_user_choice": false,
+      "exact_author_recipe_qualified": false,
+      "whole_paper_reproduced": false,
+      "remaining_scope": "This paragraph establishes R kernelshap rather than the Python SHAP package. Baseline is the mean model-predicted risk; do not force it to equal observed prevalence. The exact kernelshap edition, fitted models and coalition/sampling settings are unreported. Native tree attribution is not a replacement."
+    },
+    "P191/kernelshap": {
+      "paper_id": "P191",
+      "source_role": "Model-agnostic Shapley attribution for predicted disease risk",
+      "native_component_available": false,
+      "native_profile_requires_explicit_user_choice": false,
+      "exact_author_recipe_qualified": false,
+      "whole_paper_reproduced": false,
+      "remaining_scope": "This paragraph establishes R kernelshap rather than the Python SHAP package. Baseline is the mean model-predicted risk; do not force it to equal observed prevalence. The exact kernelshap edition, fitted models and coalition/sampling settings are unreported. Native tree attribution is not a replacement."
+    },
+    "P240/shap": {
+      "paper_id": "P240",
+      "source_role": "Python SHAP TreeExplainer; edition/background options unreported",
+      "native_component_available": true,
+      "native_profile_requires_explicit_user_choice": true,
+      "exact_author_recipe_qualified": false,
+      "whole_paper_reproduced": false,
+      "remaining_scope": "The SHAP and sklearn patches, explicit background and perturbation mode are not specified. Native prepared-tree path-dependent SHAP is separately qualified with an explicit source profile, not an inferred author recipe. Cohort downsampling, training/RFE and later genetic reweighting remain separate."
+    }
+  },
+  "whole_shap_package_admitted": false,
+  "author_recipe_reproduced": false,
+  "whole_goal_complete": false
+}
