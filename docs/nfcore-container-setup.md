@@ -11,10 +11,14 @@ and third-party terms remain applicable; this project distributes no runtime RPM
 or installed binaries. The repository-response fixture records package-resolution
 inputs, not an endorsement of every package listed by those repositories.
 
-**Development status:** the setup implementation and its input/refusal controls
-are present; original installation on current allowed Linux hosts is being
-validated. No new tool-family or paper-review credit follows from setup. Source
-image execution and complete nf-core analysis qualification remain separate.
+**Qualified scope:** the observed Ubuntu 22.04 runner reproduced the complete
+original provider and passed all eleven packaged setup/refusal controls. Windows
+passed actual JAR export and standalone read-only planning. Both Linux jobs passed
+all twelve Python tests and both Java tests. See the
+[frozen qualification](literature/nfcore-container-setup-validation/QUALIFICATION.json)
+and [run 46743149114](https://github.com/robbyjo/OmicsMatic/actions/runs/46743149114).
+No new tool-family or paper-review credit follows from setup. Source image
+execution and complete nf-core analysis qualification remain separate.
 
 ## Warnings and required actions
 
@@ -24,6 +28,14 @@ flags. The kit never invokes or enables local WSL, runs sudo, changes namespace
 policy or modifies system Python. If namespaces or installation are forbidden,
 retain the skip and ask the host administrator for an approved execution
 environment; do not change security settings to make the probe pass.
+
+**Observed Ubuntu 24.04 runner restriction:** namespace mapping failed with
+`unshare: write failed /proc/self/uid_map: Operation not permitted`. The runtime
+installation was skipped with exit 3, and its CI job and the overall run are
+recorded as failures. This is not a passing Ubuntu 24.04 installation. Use an
+approved environment with the required namespaces, such as the validated
+Ubuntu 22.04 runner profile, or keep dependent analysis skipped. Other hosts must
+pass their own current permission and image-health checks.
 
 **FAIL2 / exit 2: no prerequisite completion admitted.** Read `WARNINGS.md`,
 `FAILURE.json`, `failure.stacktrace` and the named process traces. Resolve the
@@ -85,3 +97,9 @@ pipeline's existing image-health gate must still pass with every exact image.
 Use this home as `container_home` in the original nf-core request only after all
 other exact prerequisites are prepared. Setup alone admits no scientific result,
 whole pipeline, author recipe, paper replication or extra family credit.
+
+Check the committed source and scoped qualification without installing anything:
+
+```text
+python3 tools/literature/nfcore_container/verify_qualification.py
+```

@@ -1,0 +1,635 @@
+{
+  "schema_version": 1,
+  "status": "QUALIFIED_EXACT_NFCORE_CONTAINER_PROVIDER_ON_OBSERVED_UBUNTU22_WITH_WINDOWS_EXPORT",
+  "producing_source_commit": "80bb31ab7151d013bb312cb48df8abd8e519a333",
+  "source_files": {
+    ".github/workflows/nfcore-container-runtime-validation.yml": {
+      "bytes": 3714,
+      "sha256": "98ec1c62074227b1cb59931f7943616a8951f86d26519eb56d9274ab041f7c53"
+    },
+    "build.gradle": {
+      "bytes": 44416,
+      "sha256": "2674a4386f0a5179efbb36421ff10a2a8724ad3412e2bae026eaebda9e2d7cdd"
+    },
+    "src/main/java/org/jlinalg/cli/NfcoreContainerSet.java": {
+      "bytes": 11958,
+      "sha256": "d2a85e3f4cd4aa73c84936cbe122c4a43c2e05f71293317d69a1d95cb00a88da"
+    },
+    "src/main/java/org/jlinalg/cli/NfcoreContainerSetupCli.java": {
+      "bytes": 5672,
+      "sha256": "7255c90bf041c31e2df2687d062b0b8285a975b21c11125f7eac6ed13738d1d3"
+    },
+    "src/main/resources/org/jlinalg/omics/nfcore-container-setup/.gitattributes": {
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    "src/main/resources/org/jlinalg/omics/nfcore-container-setup/LOCK.json": {
+      "bytes": 8108,
+      "sha256": "ea62ee9bcc3635d10f744fd780256e94ed78d737af766baa70b9d7596d7aecbd"
+    },
+    "src/main/resources/org/jlinalg/omics/nfcore-container-setup/REPOSITORY-SNAPSHOT.json.gz": {
+      "bytes": 265761,
+      "sha256": "5251e20479baa20a5fbd25b1fe482a615058373f18cc6700dcd5cf34db8b1e0a"
+    },
+    "src/main/resources/org/jlinalg/omics/nfcore-container-setup/prepare_runtime.py": {
+      "bytes": 18066,
+      "sha256": "ca2cf4ea528c0b0a5c326950538e28e7bcdf9e2bcafd57a1af06e41e591e63dc"
+    },
+    "src/main/resources/org/jlinalg/omics/nfcore-deseq126/runtime-inventory.json": {
+      "bytes": 60641,
+      "sha256": "ac8d0d9c991dba63e79b526f39ae95ec23d0923b2629bb362b3fee14b582d3ec"
+    },
+    "src/test/java/org/jlinalg/cli/NfcoreContainerSetupTest.java": {
+      "bytes": 2913,
+      "sha256": "3fb94e06ba6327990fb4b0420e24bab8f9937a15a4dc3d1c575de01e36273266"
+    },
+    "tools/literature/nfcore_container/check_runtime.py": {
+      "bytes": 6852,
+      "sha256": "3020ba1ef6c587f43195a1d98d4881bf6281846c80fd66838ed12d987c821de9"
+    },
+    "tools/literature/nfcore_container/test_prepare_runtime.py": {
+      "bytes": 8441,
+      "sha256": "addabcdcad12f775122eccaa35d4e676cca7fb5a40469130000990622d6024f9"
+    }
+  },
+  "receipt_verifier": {
+    "path": "tools/literature/nfcore_container/verify_qualification.py",
+    "bytes": 5438,
+    "sha256": "b404a8a6fe979c293e391008a76b771ef5c7fbd64964a09139d0b3f73fd7b2c7",
+    "qualifies_original_runtime": false
+  },
+  "exact_original_inventory": {
+    "path": "src/main/resources/org/jlinalg/omics/nfcore-deseq126/runtime-inventory.json",
+    "entries": 350,
+    "regular_files": 281,
+    "regular_file_bytes": 163798052,
+    "bytes": 60641,
+    "sha256": "ac8d0d9c991dba63e79b526f39ae95ec23d0923b2629bb362b3fee14b582d3ec"
+  },
+  "windows_export": {
+    "status": "PASS_WINDOWS_ACTUAL_PACKAGED_NFCORE_CONTAINER_KIT_EXPORT_AND_READONLY_PLAN",
+    "producer": {
+      "bytes": 245650724,
+      "sha256": "b23e33e804c5824fd2ec5c64dd0986461e79788474e2aed16f400fc90cc5684d"
+    },
+    "compiled_classes": {
+      "org/jlinalg/cli/NfcoreContainerSetupCli$Resource.class": {
+        "bytes": 1858,
+        "sha256": "1efaa8df0fd4838ed40c3b0a6531b16c2f012acfbf421f9dfa34b68af454ba05"
+      },
+      "org/jlinalg/cli/NfcoreContainerSetupCli.class": {
+        "bytes": 9334,
+        "sha256": "ebba0f0e2f3be16b53c2aa2e1de24b6774f8bc796d18afdedbea178fe0c341bf"
+      }
+    },
+    "java_tests": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "exported_files": {
+      "LOCK.json": {
+        "bytes": 8108,
+        "sha256": "ea62ee9bcc3635d10f744fd780256e94ed78d737af766baa70b9d7596d7aecbd"
+      },
+      "REPOSITORY-SNAPSHOT.json.gz": {
+        "bytes": 265761,
+        "sha256": "5251e20479baa20a5fbd25b1fe482a615058373f18cc6700dcd5cf34db8b1e0a"
+      },
+      "prepare_runtime.py": {
+        "bytes": 18066,
+        "sha256": "ca2cf4ea528c0b0a5c326950538e28e7bcdf9e2bcafd57a1af06e41e591e63dc"
+      },
+      "runtime-inventory.json": {
+        "bytes": 60641,
+        "sha256": "ac8d0d9c991dba63e79b526f39ae95ec23d0923b2629bb362b3fee14b582d3ec"
+      }
+    },
+    "original_runtime_installed": false,
+    "scientific_analysis_executed": false,
+    "new_catalog_family_credit": 0,
+    "whole_goal_complete": false
+  },
+  "github_ci": {
+    "run": 46743149114,
+    "url": "https://github.com/robbyjo/OmicsMatic/actions/runs/46743149114",
+    "source_commit": "80bb31ab7151d013bb312cb48df8abd8e519a333",
+    "overall_conclusion": "failure",
+    "jobs": [
+      {
+        "id": 142985486813,
+        "name": "original (ubuntu-22.04)",
+        "conclusion": "success"
+      },
+      {
+        "id": 142985487529,
+        "name": "original (ubuntu-24.04)",
+        "conclusion": "failure"
+      }
+    ],
+    "hosts": {
+      "ubuntu-22.04": {
+        "packaged": {
+          "status": "PASS_ACTUAL_PACKAGED_EXACT_NFCORE_CONTAINER_PROVIDER_AND_REFUSALS",
+          "system": "Linux",
+          "kernel": "6.8.0-1073-azure",
+          "producer": {
+            "bytes": 245650724,
+            "sha256": "b23e33e804c5824fd2ec5c64dd0986461e79788474e2aed16f400fc90cc5684d"
+          },
+          "compiled_classes_matching_jar": {
+            "org/jlinalg/cli/NfcoreContainerSetupCli$Resource.class": {
+              "bytes": 1858,
+              "sha256": "1efaa8df0fd4838ed40c3b0a6531b16c2f012acfbf421f9dfa34b68af454ba05"
+            },
+            "org/jlinalg/cli/NfcoreContainerSetupCli.class": {
+              "bytes": 9334,
+              "sha256": "ebba0f0e2f3be16b53c2aa2e1de24b6774f8bc796d18afdedbea178fe0c341bf"
+            }
+          },
+          "export_files": {
+            "LOCK.json": {
+              "bytes": 8108,
+              "sha256": "ea62ee9bcc3635d10f744fd780256e94ed78d737af766baa70b9d7596d7aecbd"
+            },
+            "REPOSITORY-SNAPSHOT.json.gz": {
+              "bytes": 265761,
+              "sha256": "5251e20479baa20a5fbd25b1fe482a615058373f18cc6700dcd5cf34db8b1e0a"
+            },
+            "prepare_runtime.py": {
+              "bytes": 18066,
+              "sha256": "ca2cf4ea528c0b0a5c326950538e28e7bcdf9e2bcafd57a1af06e41e591e63dc"
+            },
+            "runtime-inventory.json": {
+              "bytes": 60641,
+              "sha256": "ac8d0d9c991dba63e79b526f39ae95ec23d0923b2629bb362b3fee14b582d3ec"
+            }
+          },
+          "runtime_inventory_entries": 350,
+          "original_regular_files": 281,
+          "original_regular_file_bytes": 163798052,
+          "independent_all_original_file_hashes_checked_with_gnu_sha256sum": true,
+          "complete_installation": {
+            "status": "PASS_EXACT_NFCORE_CONTAINER_RUNTIME_SETUP",
+            "profile": "NFCORE_APPTAINER1551_EL8_RELOCATABLE_V1",
+            "home": "/home/runner/work/_temp/nfcore-container-validation/runtime",
+            "installed": true,
+            "complete_inventory_entries": 350,
+            "inventory": {
+              "name": "runtime-inventory.json",
+              "bytes": 60641,
+              "sha256": "ac8d0d9c991dba63e79b526f39ae95ec23d0923b2629bb362b3fee14b582d3ec",
+              "entries": 350,
+              "regular_file_bytes": 163798052
+            },
+            "literal_version": "1.5.5-1\n",
+            "original_installer_modified": false,
+            "live_repository_resolution": false,
+            "host_security_settings_modified": false,
+            "system_python_modified": false,
+            "wsl_created_or_invoked": false,
+            "namespace_probe_passed": true,
+            "source_image_health_executed": false,
+            "scientific_analysis_executed": false,
+            "new_catalog_family_credit": 0,
+            "whole_goal_complete": false,
+            "required_action": "Missing or forbidden exact prerequisites, download/install permission or required Linux namespaces: SKIP3/exit3; skip dependent nf-core analysis. On an allowed x86_64 Linux host, run --plan, separately supply rpm2cpio/cpio and basic system utilities, then use NEW canonical --home/--out paths and --cache with --allow-install; add --allow-download only where permitted or supply exact offline --archive-dir files. Existing homes are checked without installation. Never enable WSL or change host security settings to pass this check. Integrity, capacity, extraction or process failure: FAIL2/exit2; read WARNINGS.md, FAILURE.json, failure.stacktrace and process traces, correct the cause and retry NEW paths. Never refresh fingerprints or substitute versions. This prepares the350-entry original provider and probes namespaces/version only; exact pipeline images, image execution health, engine/source/reference setup and complete workflow qualification remain separate. No scientific result or catalog credit."
+          },
+          "commands": [
+            {
+              "label": "export-actual-jar-kit",
+              "command": [
+                "/usr/lib/jvm/temurin-21-jdk-amd64/bin/java",
+                "-cp",
+                "/home/runner/work/OmicsMatic/OmicsMatic/build/cli/omicsmatic-0.4.1.jar",
+                "org.jlinalg.cli.NfcoreContainerSetupCli",
+                "--export-setup",
+                "/home/runner/work/_temp/nfcore-container-validation/exported"
+              ],
+              "exit": 0,
+              "stdout": {
+                "bytes": 700,
+                "sha256": "b750fcafd4b9c437e6e94676d17ece0a5ad1b01d023182e0bbc88067d5ecbec5"
+              },
+              "stderr": {
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              }
+            },
+            {
+              "label": "actual-exported-plan",
+              "command": [
+                "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+                "-B",
+                "/home/runner/work/_temp/nfcore-container-validation/exported/prepare_runtime.py",
+                "--plan"
+              ],
+              "exit": 0,
+              "stdout": {
+                "bytes": 2353,
+                "sha256": "c5b46f084272c897e2f7e0fb6f2128240a37311fce77ab5149f2296007da7dd2"
+              },
+              "stderr": {
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              }
+            },
+            {
+              "label": "no-implicit-install",
+              "command": [
+                "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+                "-B",
+                "/home/runner/work/_temp/nfcore-container-validation/exported/prepare_runtime.py",
+                "--home",
+                "/home/runner/work/_temp/nfcore-container-validation/runtime",
+                "--out",
+                "/home/runner/work/_temp/nfcore-container-validation/no-install",
+                "--cache",
+                "/home/runner/work/_temp/nfcore-container-validation/cache"
+              ],
+              "exit": 3,
+              "stdout": {
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "stderr": {
+                "bytes": 1234,
+                "sha256": "62bc0732d1ebf643f9968f508374b1963ed780f74d57b3eea130a7cdd7f43ce8"
+              }
+            },
+            {
+              "label": "complete-original-provider-install",
+              "command": [
+                "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+                "-B",
+                "/home/runner/work/_temp/nfcore-container-validation/exported/prepare_runtime.py",
+                "--home",
+                "/home/runner/work/_temp/nfcore-container-validation/runtime",
+                "--out",
+                "/home/runner/work/_temp/nfcore-container-validation/install",
+                "--cache",
+                "/home/runner/work/_temp/nfcore-container-validation/cache",
+                "--allow-install",
+                "--allow-download"
+              ],
+              "exit": 0,
+              "stdout": {
+                "bytes": 1846,
+                "sha256": "4954d3f901a99d6705599e38023e1448ba412b3137a6cb0e32fc854b0796c89c"
+              },
+              "stderr": {
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              }
+            },
+            {
+              "label": "independent-gnu-complete-original-file-hashes",
+              "command": [
+                "/usr/bin/sha256sum",
+                "--check",
+                "/home/runner/work/_temp/nfcore-container-validation/ORIGINAL-SHA256SUMS"
+              ],
+              "exit": 0,
+              "stdout": {
+                "bytes": 30902,
+                "sha256": "98944e6a64bfae4a767602ba84dff063d288103727d91b5dfc5fc71a90b12fa4"
+              },
+              "stderr": {
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              }
+            },
+            {
+              "label": "existing-exact-home-no-install",
+              "command": [
+                "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+                "-B",
+                "/home/runner/work/_temp/nfcore-container-validation/exported/prepare_runtime.py",
+                "--home",
+                "/home/runner/work/_temp/nfcore-container-validation/runtime",
+                "--out",
+                "/home/runner/work/_temp/nfcore-container-validation/recheck",
+                "--cache",
+                "/home/runner/work/_temp/nfcore-container-validation/cache"
+              ],
+              "exit": 0,
+              "stdout": {
+                "bytes": 1847,
+                "sha256": "ef2578472f07a7e1ce92826d3725f4f9c61f8a72d1ed06b158979ca9ace65ebf"
+              },
+              "stderr": {
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              }
+            },
+            {
+              "label": "no-implicit-download",
+              "command": [
+                "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+                "-B",
+                "/home/runner/work/_temp/nfcore-container-validation/exported/prepare_runtime.py",
+                "--home",
+                "/home/runner/work/_temp/nfcore-container-validation/uninstalled",
+                "--out",
+                "/home/runner/work/_temp/nfcore-container-validation/no-download",
+                "--cache",
+                "/home/runner/work/_temp/nfcore-container-validation/empty-cache",
+                "--allow-install"
+              ],
+              "exit": 3,
+              "stdout": {
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "stderr": {
+                "bytes": 1243,
+                "sha256": "31b3fbabe740ba067c57ddbade8db2390f26bf2cd438cd6c2872de80ce2834da"
+              }
+            },
+            {
+              "label": "reject-extra-runtime-member",
+              "command": [
+                "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+                "-B",
+                "/home/runner/work/_temp/nfcore-container-validation/exported/prepare_runtime.py",
+                "--home",
+                "/home/runner/work/_temp/nfcore-container-validation/runtime",
+                "--out",
+                "/home/runner/work/_temp/nfcore-container-validation/changed-runtime",
+                "--cache",
+                "/home/runner/work/_temp/nfcore-container-validation/cache"
+              ],
+              "exit": 2,
+              "stdout": {
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "stderr": {
+                "bytes": 1240,
+                "sha256": "67e5064968bf248da76604c22a65e58647d82c7798fa551c54f84f349182a7b3"
+              }
+            },
+            {
+              "label": "restored-exact-home-check",
+              "command": [
+                "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+                "-B",
+                "/home/runner/work/_temp/nfcore-container-validation/exported/prepare_runtime.py",
+                "--home",
+                "/home/runner/work/_temp/nfcore-container-validation/runtime",
+                "--out",
+                "/home/runner/work/_temp/nfcore-container-validation/restored",
+                "--cache",
+                "/home/runner/work/_temp/nfcore-container-validation/cache"
+              ],
+              "exit": 0,
+              "stdout": {
+                "bytes": 1847,
+                "sha256": "ef2578472f07a7e1ce92826d3725f4f9c61f8a72d1ed06b158979ca9ace65ebf"
+              },
+              "stderr": {
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              }
+            },
+            {
+              "label": "preserve-existing-kit",
+              "command": [
+                "/usr/lib/jvm/temurin-21-jdk-amd64/bin/java",
+                "-cp",
+                "/home/runner/work/OmicsMatic/OmicsMatic/build/cli/omicsmatic-0.4.1.jar",
+                "org.jlinalg.cli.NfcoreContainerSetupCli",
+                "--export-setup",
+                "/home/runner/work/_temp/nfcore-container-validation/exported"
+              ],
+              "exit": 2,
+              "stdout": {
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "stderr": {
+                "bytes": 685,
+                "sha256": "604a31dd95a80fc3321bf05fb9f700427d79c79a8bde83e242da573714236ca0"
+              }
+            },
+            {
+              "label": "preserve-existing-completed-report",
+              "command": [
+                "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+                "-B",
+                "/home/runner/work/_temp/nfcore-container-validation/exported/prepare_runtime.py",
+                "--home",
+                "/home/runner/work/_temp/nfcore-container-validation/runtime",
+                "--out",
+                "/home/runner/work/_temp/nfcore-container-validation/install",
+                "--cache",
+                "/home/runner/work/_temp/nfcore-container-validation/cache"
+              ],
+              "exit": 2,
+              "stdout": {
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "stderr": {
+                "bytes": 1071,
+                "sha256": "1385e3d09c5a626c5451caf522e41d714ec763ca72e46ad7dfc383b7c2598a51"
+              }
+            }
+          ],
+          "positive_commands": 6,
+          "skip3_commands": 2,
+          "fail2_commands": 3,
+          "source_image_health_executed": false,
+          "scientific_analysis_executed": false,
+          "new_catalog_family_credit": 0,
+          "whole_goal_complete": false
+        },
+        "python_tests": {
+          "status": "PASS_EXACT_NFCORE_CONTAINER_PREPARATION_INPUT_AND_REFUSAL_TESTS",
+          "tests": 12,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "source_files": {
+            "src/main/resources/org/jlinalg/omics/nfcore-container-setup/prepare_runtime.py": {
+              "bytes": 18066,
+              "sha256": "ca2cf4ea528c0b0a5c326950538e28e7bcdf9e2bcafd57a1af06e41e591e63dc"
+            },
+            "tools/literature/nfcore_container/test_prepare_runtime.py": {
+              "bytes": 8441,
+              "sha256": "addabcdcad12f775122eccaa35d4e676cca7fb5a40469130000990622d6024f9"
+            }
+          },
+          "original_runtime_installed": false,
+          "original_namespace_or_image_health_executed": false,
+          "new_catalog_family_credit": 0,
+          "whole_goal_complete": false
+        },
+        "java_tests": {
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "artifact": {
+          "id": 15539219214,
+          "name": "nfcore-container-runtime-ubuntu-22.04-46743149114",
+          "bytes": 50046,
+          "sha256": "cdbff59aea11c80f2bc6b5281f3017c388ab8cc72f440b592830d4d1002d578f"
+        }
+      },
+      "ubuntu-24.04": {
+        "packaged": {
+          "status": "SKIP3_EXACT_NFCORE_PROVIDER_UNAVAILABLE_ON_HOST",
+          "failure": {
+            "status": "SKIP3",
+            "cause": "Host forbids required unprivileged namespaces; no security setting was changed",
+            "required_action": "Missing or forbidden exact prerequisites, download/install permission or required Linux namespaces: SKIP3/exit3; skip dependent nf-core analysis. On an allowed x86_64 Linux host, run --plan, separately supply rpm2cpio/cpio and basic system utilities, then use NEW canonical --home/--out paths and --cache with --allow-install; add --allow-download only where permitted or supply exact offline --archive-dir files. Existing homes are checked without installation. Never enable WSL or change host security settings to pass this check. Integrity, capacity, extraction or process failure: FAIL2/exit2; read WARNINGS.md, FAILURE.json, failure.stacktrace and process traces, correct the cause and retry NEW paths. Never refresh fingerprints or substitute versions. This prepares the350-entry original provider and probes namespaces/version only; exact pipeline images, image execution health, engine/source/reference setup and complete workflow qualification remain separate. No scientific result or catalog credit.",
+            "scientific_analysis_executed": false,
+            "new_catalog_family_credit": 0,
+            "whole_goal_complete": false
+          },
+          "producer": {
+            "bytes": 245650724,
+            "sha256": "b23e33e804c5824fd2ec5c64dd0986461e79788474e2aed16f400fc90cc5684d"
+          },
+          "commands": [
+            {
+              "label": "export-actual-jar-kit",
+              "command": [
+                "/usr/lib/jvm/temurin-21-jdk-amd64/bin/java",
+                "-cp",
+                "/home/runner/work/OmicsMatic/OmicsMatic/build/cli/omicsmatic-0.4.1.jar",
+                "org.jlinalg.cli.NfcoreContainerSetupCli",
+                "--export-setup",
+                "/home/runner/work/_temp/nfcore-container-validation/exported"
+              ],
+              "exit": 0,
+              "stdout": {
+                "bytes": 700,
+                "sha256": "b750fcafd4b9c437e6e94676d17ece0a5ad1b01d023182e0bbc88067d5ecbec5"
+              },
+              "stderr": {
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              }
+            },
+            {
+              "label": "actual-exported-plan",
+              "command": [
+                "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+                "-B",
+                "/home/runner/work/_temp/nfcore-container-validation/exported/prepare_runtime.py",
+                "--plan"
+              ],
+              "exit": 0,
+              "stdout": {
+                "bytes": 2353,
+                "sha256": "c5b46f084272c897e2f7e0fb6f2128240a37311fce77ab5149f2296007da7dd2"
+              },
+              "stderr": {
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              }
+            },
+            {
+              "label": "no-implicit-install",
+              "command": [
+                "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+                "-B",
+                "/home/runner/work/_temp/nfcore-container-validation/exported/prepare_runtime.py",
+                "--home",
+                "/home/runner/work/_temp/nfcore-container-validation/runtime",
+                "--out",
+                "/home/runner/work/_temp/nfcore-container-validation/no-install",
+                "--cache",
+                "/home/runner/work/_temp/nfcore-container-validation/cache"
+              ],
+              "exit": 3,
+              "stdout": {
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "stderr": {
+                "bytes": 1234,
+                "sha256": "62bc0732d1ebf643f9968f508374b1963ed780f74d57b3eea130a7cdd7f43ce8"
+              }
+            },
+            {
+              "label": "complete-original-provider-install",
+              "command": [
+                "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+                "-B",
+                "/home/runner/work/_temp/nfcore-container-validation/exported/prepare_runtime.py",
+                "--home",
+                "/home/runner/work/_temp/nfcore-container-validation/runtime",
+                "--out",
+                "/home/runner/work/_temp/nfcore-container-validation/install",
+                "--cache",
+                "/home/runner/work/_temp/nfcore-container-validation/cache",
+                "--allow-install",
+                "--allow-download"
+              ],
+              "exit": 3,
+              "stdout": {
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "stderr": {
+                "bytes": 1244,
+                "sha256": "b61c294446cece83858e2925374b85dfee64c7a7ec0dc3bf2414ba44e9a55e08"
+              }
+            }
+          ],
+          "scientific_analysis_executed": false,
+          "new_catalog_family_credit": 0,
+          "whole_goal_complete": false
+        },
+        "python_tests": {
+          "status": "PASS_EXACT_NFCORE_CONTAINER_PREPARATION_INPUT_AND_REFUSAL_TESTS",
+          "tests": 12,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "source_files": {
+            "src/main/resources/org/jlinalg/omics/nfcore-container-setup/prepare_runtime.py": {
+              "bytes": 18066,
+              "sha256": "ca2cf4ea528c0b0a5c326950538e28e7bcdf9e2bcafd57a1af06e41e591e63dc"
+            },
+            "tools/literature/nfcore_container/test_prepare_runtime.py": {
+              "bytes": 8441,
+              "sha256": "addabcdcad12f775122eccaa35d4e676cca7fb5a40469130000990622d6024f9"
+            }
+          },
+          "original_runtime_installed": false,
+          "original_namespace_or_image_health_executed": false,
+          "new_catalog_family_credit": 0,
+          "whole_goal_complete": false
+        },
+        "java_tests": {
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "artifact": {
+          "id": 15538453038,
+          "name": "nfcore-container-runtime-ubuntu-24.04-46743149114",
+          "bytes": 13567,
+          "sha256": "a84b1cf703b5e3cc591c0a1d70ba0acf277b6346ff7a2d6fe1860b71ccc83eba"
+        },
+        "namespace_stderr": "unshare: write failed /proc/self/uid_map: Operation not permitted\n",
+        "required_action": "SKIP3: dependent analysis remains skipped on this observed host. Use an approved namespace-capable Linux host; do not change host security policy to make validation pass."
+      }
+    }
+  },
+  "source_image_health_executed": false,
+  "scientific_analysis_executed": false,
+  "whole_nfcore_family_qualified": false,
+  "new_catalog_family_credit": 0,
+  "new_source_reviews": 0,
+  "whole_goal_complete": false,
+  "scope": "Reproduce the already required350-entry original private container runtime with frozen installer/package resolution, exact281-file byte identity, namespace/version probes, existing-home checks and explicit refusals. Windows export and planning only. No SIF image execution, omics analysis, whole workflow, author recipe or independent binary authenticity claim.",
+  "warnings_and_required_actions": "Ubuntu24 observed namespace mapping is forbidden: retain SKIP3 and skip dependent analysis. Use an approved namespace-capable Linux host and require exact source, engine, images, references and per-image health separately. Never enable local WSL, change host security settings, refresh source hashes or silently substitute versions. Missing/forbidden prerequisites: SKIP3/exit3. Integrity/capacity/extraction/process failure: FAIL2/exit2; no completion, inspect all named traces and retry NEW paths."
+}
