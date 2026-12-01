@@ -1,4 +1,4 @@
-# GWAMA cohort workflow: work in progress
+# GWAMA cohort workflow: qualification and remaining paper scope
 
 The native GWAMA mathematical component is qualified separately in
 [the mathematics guide](../gwama-native-math.md) and
@@ -6,18 +6,22 @@ The native GWAMA mathematical component is qualified separately in
 
 The original support-code checkpoint has been extended with `GwamaToolsCli`,
 complete input/contribution and numeric auditing, managed original execution,
-saved-result verification and fresh original replay. See the
-[workflow guide](../gwama-workflows.md). Qualification remains pending; do not
-count it as a completed cohort workflow or an additional catalog integration.
+saved-result verification and fresh original replay. The supported unmodified
+2.2.2 cohort profile is now
+[qualified](gwama-workflow-validation/QUALIFICATION.json) on Windows and Linux;
+all 22 Windows control bundles also passed verification on Linux. See the
+[workflow guide](../gwama-workflows.md). Catalog admission remains separate.
 
-Still required before workflow qualification:
+Still required before broader paper-reproduction claims:
 
-- Finish and retain validation of the complete original-program controls and
-  failure cases on both Windows and Linux, including allele orientation,
-  filters, genomic control, sex strata, and literal plain/gzip reader behavior.
-- Verify a Windows saved capsule on Linux with its identical producing JAR.
-- Record the complete workflow qualification before admitting paper-use reviews
-  to the catalog. P128's historical version 2.1 remains unresolved.
+- Resolve an authentic historical 2.1 runtime for P128; the stale 2.1 log label
+  in 2.2.2 is insufficient. Requests for historical 2.1 remain SKIP3.
+- Declare the actual author cohort, commands and external preparation or
+  postprocessing steps. P074's LDSC/MAF/sensitivity rules and P105's separate
+  METAL and replication steps are not inferred by the GWAMA cohort interface.
+- Admit the source-bound paper-use reviews through the catalog workflow before
+  adding catalog coverage credit. Qualification alone adds no catalog family
+  or primary-review count.
 
 The intended runtime profile is the unmodified original GWAMA 2.2.2 program.
 Its stale `2.1` analysis-log label does not establish availability of historical
@@ -28,6 +32,8 @@ source trees compiled with the project's warning-as-error settings, and all 12
 existing `GwamaMathTest` regressions passed without skips. The copied preparation
 helper is byte-identical to its qualified mathematics counterpart and parses as
 Python; the existing mathematics qualification is unchanged. These checks do
-not qualify an end-to-end workflow. Subsequent validation is in progress using
-22 complete original-program controls and explicit failure-admission checks;
-the native mathematical qualification is unchanged.
+not qualify an end-to-end workflow. Subsequent workflow qualification covers
+22 original-program controls (8,836 input rows), 12,685 numeric comparisons and
+28 failure/skip checks through the packaged JAR on each native platform, plus
+all 22 Windows bundles verified on Linux. All 19 frozen mathematical/shared
+source identities and the prior native mathematical qualification are unchanged.

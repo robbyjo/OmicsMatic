@@ -6,10 +6,13 @@ OR/lower-CI input, fixed and DerSimonian–Laird random effects, source allele
 reconciliation, positional column aliases, exclusion filters, genomic control,
 sex strata and the original marker map reader.
 
-**Qualification is pending.** See
-[the development checkpoint](literature/GWAMA_WORKFLOW_DEVELOPMENT.md). Passing
-the native mathematics tests does not qualify this workflow or reproduce an
-author's cohort selection or paper-specific recipe.
+**The supported 2.2.2 cohort profile is qualified on Windows and Linux.**
+The [qualification record](literature/gwama-workflow-validation/QUALIFICATION.json)
+covers 22 complete original-program controls, 8,836 input rows and 12,685 numeric
+comparisons per platform, plus 28 failure/skip checks. All 22 Windows result
+bundles were also verified on Linux using their identical producing JAR. This
+does not reproduce an author's cohort selection or paper-specific recipe; see
+[remaining paper scope](literature/GWAMA_WORKFLOW_DEVELOPMENT.md).
 
 ## Warnings and required actions
 
