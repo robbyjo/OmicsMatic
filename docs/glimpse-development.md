@@ -1,15 +1,19 @@
 # GLIMPSE imputation and phasing (development)
 
-**Complete workflow qualification is pending.** Both original editions are being
-checked in [run 46550393786](https://github.com/robbyjo/OmicsMatic/actions/runs/46550393786).
-All 106 focused regression tests pass on Windows and Linux. GLIMPSE still receives
-zero family or paper-review credit; the catalog remains at 201 scoped families.
+**Scoped workflow qualification passed for original 1.1.1 and 2.0.1.**
+[Run 46550393786](https://github.com/robbyjo/OmicsMatic/actions/runs/46550393786)
+completed successfully, including the actual public JAR workflows, fresh original
+stages and complete-input refusal controls. All 106 focused regression tests pass
+on Windows and Linux. Catalog admission adds one upstream family and three paper
+reviews, bringing the catalog to 202 scoped families: 37 native and 165 upstream.
 The commands below refer to the executable JAR built from this source checkout.
 
-The [current GLIMPSE2 result](literature/glimpse-workflow-validation/GLIMPSE2-CONTEXT-46550393786.json)
-passed all 928,514 ordered record/typed-payload comparisons and all four
-complete-input refusal controls. GLIMPSE1 is still running. Both editions must
-pass before the family can be admitted to the catalog.
+The [qualification](literature/glimpse-workflow-validation/QUALIFICATION.json)
+records complete comparisons over 929,834 GLIMPSE1 and 928,514 GLIMPSE2 records,
+including every ordered INFO/FORMAT payload bit. Each edition passed all four
+complete-input refusal controls. This validates the declared whole-source chr22
+tutorial configurations; historical author recipes, other configurations and
+biological accuracy remain separate.
 
 **Warnings and required actions**
 
@@ -108,7 +112,7 @@ honors the indel switch and retains the binary reference's site population.
 ## Current qualification and source scope
 
 The [qualification record](literature/glimpse-workflow-validation/README.md)
-tracks the actual pending run. The action's qualify mode runs four refusal cases
+tracks the completed actual run. The action's qualify mode runs four refusal cases
 on the complete tutorial inputs, then the public JAR workflow and fresh unchanged
 original stages on the same host. Refusals cover missing runtime, whole-record
 capacity, a corrupt index in a later task, and owned-process wall expiry. They
@@ -122,15 +126,16 @@ for GLIMPSE2 after its 1,320 default monomorphic-site exclusions. The independen
 comparison requires every ordered marker and every INFO/FORMAT payload bit to
 match. GLIMPSE1 GT/GP association is also compared with original bcftools annotate.
 The producing JAR, source snapshot, original inputs and full primary-source
-census must all agree before catalog admission.
+census all passed their admission checks. The complete 201-family predecessor
+and all 2,073 earlier reviews remain preserved.
 
 [Run 46542287984](https://github.com/robbyjo/OmicsMatic/actions/runs/46542287984)
 failed overall: its GLIMPSE2 context passed, while GLIMPSE1 output admission
 stopped at row 4,290. The [marker-order investigation](literature/glimpse-workflow-validation/MARKER-ORDER-20261201.json)
 records the available original witness, the unavailable failed phase BCF and
-why a fresh complete run is required. The correction preserves upstream order
-and checks exact allele multiplicities. Earlier results and hashes remain
-separate; they do not qualify the current complete source automatically.
+why a fresh complete run was required. The correction preserves upstream order
+and checks exact allele multiplicities; the subsequent complete run passed both
+editions. Earlier results and hashes remain separate historical records.
 
 The [source audit](literature/glimpse-source-audit/SOURCE-REVIEW.json) checks
 all 250 frozen primary XMLs. Three paper-tool uses span nine named paragraphs
@@ -155,6 +160,6 @@ For development controls, whole runs a fresh original comparison; negative-only
 runs complete-input refusals; public-native compares complete public JAR output
 with the separately pinned original baseline; qualify combines refusals and
 fresh original comparisons. A partial success or an earlier original baseline
-does not replace a pending current-source qualification. Source-only literature
+does not replace the complete current-source qualification. Source-only literature
 pages remain excluded from deployment, and whole-paper/whole-goal completion
 remains open.

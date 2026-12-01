@@ -1,3 +1,15 @@
+# Current original GLIMPSE imputation/phasing workflows
+
+250 frozen papers;453 labels;492 providers;2744 observations;2076 reviewed uses and668 pending. There are202 scoped families (37 native,165 upstream) and230 missing labels. One scoped upstream GLIMPSE family and three primary role reviews are added; all2073 preceding reviews and unrelated observations/providers remain unchanged. Native helpers add no extra family credit. Whole-paper and whole-goal completion remain open.
+
+Scoped original GLIMPSE1.1.1 likelihood-based and GLIMPSE2.0.1 read-based genotype imputation/phasing. Whole-source chr22 tutorial comparisons cover all3199 prepared reference samples and929834 reference variants, complete original target likelihoods or the complete original1x BAM, and every ordered output INFO/FORMAT payload bit. GLIMPSE1 produces929834 phased GT plus original ligated GP records; GLIMPSE2 produces928514 records after its source-directed1320 monomorphic-site exclusions. Original missing PL/GL fields remain absent and are warned, rather than filled. Complete input/index/allele-occurrence checks precede external analysis; late-task failures and owned-process limits admit no completed cohort prefix. Native GT/GP association and index helpers add no extra family credit. Whole tutorial execution validates these configurations; other input/model combinations are not represented as author-recipe or biological validation. P078 reports1.1.1 in primary code availability; P071/P092 report generation2 without a patch release. Explicit runtime2.0.1 does not repair those raw fields. AncIBD, Eagle, upstream likelihood calling, historical panels, author datasets and whole-paper reproduction remain separate.
+
+**Warnings and required actions:** Use glimpse-tools --help and the guide. Review WARNINGS.md, FAILURE.json and every original stage log. Missing, forbidden or unsupported prerequisites: SKIP3/exit3; skip dependent analysis and use separate permitted Linux x86_64 AVX2 setup or the exact pinned offline files. Keep local WSL disabled. Invalid inputs, integrity, process, capacity or numerical failures: FAIL2/exit2; no completed prefix, diagnose and retry in a NEW directory. Do not refresh saved bindings, rename biological IDs, repair alleles/counts, normalize probabilities, drop inputs or substitute editions. Unavailable likelihoods and source monomorphic exclusions are explicit warnings, not biological absence. Cell Ranger/ARC remain excluded; MaxQuant remains skipped/pending.
+
+See [guide](../../glimpse-development.md) and [qualification](../glimpse-workflow-validation/QUALIFICATION.json). Earlier notices remain retained history.
+
+---
+
 # Current original WhatsHap phase and haplotag cohorts
 
 250 frozen papers; 453 labels; 492 providers; 2744 observations; 2073 reviewed uses and 671 pending. There are201 scoped families (37 native,164 upstream) and231 missing labels. One scoped upstream WhatsHap family and three source reviews are added; all2070 preceding reviews and every unrelated observation/provider remain unchanged. Native helpers add no extra family credit. Whole-paper and whole-goal completion remain open.

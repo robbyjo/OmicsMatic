@@ -39325,6 +39325,64 @@
       "use_summary": "Phased pre-existing DeepVariant1.1 HiFi HPRC SNP/indel calls with WhatsHap phase2.3, then haplotagged the reads before Sniffles2.4 structural-variant calling. RTG vcfmerge3.12.1 merged variant callsets for the Locityper benchmark. WhatsHap supplies read-based phase and read tags in that chain; it is not the Locityper genotyper or the structural-variant caller.",
       "implementation_scope_note": "The primary paragraph explicitly names phase edition2.3 although the original near-name version-extraction field is null. Preserve that raw field and use a separate semantic version annotation. Full benchmark region selection, reference/callset provenance, Sniffles/RTG composition, biological accuracy and whole-paper reproduction remain separate.",
       "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC12711557",
+      "doi": "10.1038/s41586-025-09799-x",
+      "tool_id": "glimpse",
+      "evidence_paragraph_sha256": "b187c6b281e4cfc2158c16c8ee54b2f51eedff0f6f9416e550c282b18b66d49e",
+      "use_summary": "Imputed low-coverage ancient genomes with GLIMPSE2 before separate ancIBD inference, using the 1000 Genomes Phase 3 panel and explicit mapping/base quality thresholds of 30. Genomes entering imputation had coverage above 0.5x; later IBD interpretation distinguished pairs above 1x from lower-confidence pairs involving 0.5-1x coverage.",
+      "implementation_scope_note": "The primary text identifies GLIMPSE2 but no patch release. Preserve the reported mapping/base quality settings and reference-panel generation. Coverage inclusion, chromosome merging, ancIBD genotype-posterior/segment thresholds and kinship interpretation are distinct stages; an imputation adapter must not silently impose them or assign an author patch version. Exact author execution and biological reproduction remain open.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC10786714",
+      "doi": "10.1038/s41588-023-01582-w",
+      "tool_id": "glimpse",
+      "evidence_paragraph_sha256": "0ec6b3831cb416078fa65539876680673549f4d3ac1d29c3e4e32ecbbfb5d13c",
+      "use_summary": "Used GLIMPSE imputation/phasing of low-coverage ancient DNA against modern 1000 Genomes haplotypes to supply phased GT and unphased GP to ancIBD. The primary code-availability section explicitly lists GLIMPSE 1.1.1. Separate downstream work approximated haplotype dosages from GT/GP and converted VCF to HDF5 with scikit-allel 1.2.1.",
+      "implementation_scope_note": "Version 1.1.1 comes from the primary code-availability section, not the selected Methods paragraph or a repaired near-name extraction. Preserve its null raw version field. The seven named paragraphs include preprocessing, prior-work comparison, input/output interpretation, downstream probability approximations and transport; they represent one paper-tool use. Supplementary Note 3 corroborates the generation and describes upstream bcftools calling at all 1000 Genomes biallelic SNPs before the downstream 1240k selection. Exact complete author commands, historical panel/input identities, model accuracy and whole-paper reproduction remain separate.",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 2,
+          "section": "Main",
+          "paragraph_sha256": "fe1ac789795824cf67cea0d18bb0d4473613e0230b4d26ac56324ae605e74187"
+        },
+        {
+          "paragraph_index": 4,
+          "section": "Results / Identifying IBD with ancIBD",
+          "paragraph_sha256": "8cb1cf300ef0b5acf5f8b1c3c99f48f3f37b2391e124853bd7b16eafefd1dd4e"
+        },
+        {
+          "paragraph_index": 9,
+          "section": "Results / Evaluating ancIBD / Comparing to other methods",
+          "paragraph_sha256": "c35b50c3e5219529b57d43fee58a4d44730477080943d72cb40c9a0c3cd8ff81"
+        },
+        {
+          "paragraph_index": 37,
+          "section": "Methods / Emission probabilities / Single-locus emission probabilities",
+          "paragraph_sha256": "3e783456cb6ca1d11d0c6f8dadd2ded5ce685490f846ea8ab7af508809984de4"
+        },
+        {
+          "paragraph_index": 43,
+          "section": "Methods / Emission probabilities / Single-locus emission probabilities",
+          "paragraph_sha256": "804627284dfd19f26348797558e7172e94cf02db7ad75c87ba9e6f6e6979e82a"
+        },
+        {
+          "paragraph_index": 55,
+          "section": "Methods / Implementation and runtime",
+          "paragraph_sha256": "588c2ca39cf32e27b3eca5ba7d58cc568546b7af1dc875ff821bb5528d18662b"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC13649587",
+      "doi": "10.1038/s41588-026-02755-z",
+      "tool_id": "glimpse",
+      "evidence_paragraph_sha256": "1d14040434dc11ee0f9c3f474554e1f94676a4c1af69375d80c41dd359e36739",
+      "use_summary": "Used GLIMPSE2 and Eagle for individual-level genotype imputation from single-cell ATAC-seq reads, referring to a supplementary note for the complete pipeline and quality control.",
+      "implementation_scope_note": "The primary paragraph reports the GLIMPSE2 generation but no patch release, reference release, quality thresholds or complete division/order of work with Eagle. Keep the joint attribution and do not infer that one adapter supplies both algorithms or the complete single-cell pipeline. The supplementary recipe, exact author environment and biological reproduction remain open.",
+      "supporting_evidence": []
     }
   ]
 }
