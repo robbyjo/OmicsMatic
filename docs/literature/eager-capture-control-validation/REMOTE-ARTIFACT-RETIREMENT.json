@@ -1,0 +1,113 @@
+{
+  "status": "PASS_OWN_TERMINAL_CAPTURE_CI_ARTIFACT_RETIREMENT",
+  "runs": [
+    {
+      "run": 46604394120,
+      "source_commit": "0f3e9299b04eac7a6196a991ec8fdcd0b67d13e0",
+      "conclusion": "failure",
+      "retired": [
+        {
+          "id": 15465486687,
+          "name": "eager-capture-packaged-ubuntu-24.04-46604394120",
+          "bytes": 690,
+          "digest": "sha256:08e757d020d9d03196abc74b1586b29950b66003625dcde73ecba9fc6e503354",
+          "delete_status": 204,
+          "readback_status": 404
+        },
+        {
+          "id": 15465366895,
+          "name": "eager-capture-native-jar-46604394120",
+          "bytes": 240300726,
+          "digest": "sha256:75f7065019da79517e6e1f67e6f44fb5d11d2dfa986fa4ff7ef866c56c32d4e4",
+          "delete_status": 204,
+          "readback_status": 404
+        },
+        {
+          "id": 15465217208,
+          "name": "eager-capture-tests-46604394120",
+          "bytes": 4221,
+          "digest": "sha256:b47f302e7473cb307b08f57e3069e57322863a2c73c9db60985f17ca773ab963",
+          "delete_status": 204,
+          "readback_status": 404
+        }
+      ],
+      "remote_list_empty": true
+    },
+    {
+      "run": 46605026861,
+      "source_commit": "f846cf0c688bc3ce9f8160982fc037ab83166d91",
+      "conclusion": "cancelled",
+      "retired": [
+        {
+          "id": 15465796171,
+          "name": "eager-capture-tests-46605026861",
+          "bytes": 4245,
+          "digest": "sha256:ee27cd4c24a625f53555de5af6eb93f02ec8090aabd1818474f223a2b2ca0306",
+          "delete_status": 204,
+          "readback_status": 404
+        },
+        {
+          "id": 15464549676,
+          "name": "eager-capture-native-jar-46605026861",
+          "bytes": 240300726,
+          "digest": "sha256:f107a347bb5f49280ec3abb54913415b8ad6e2e10152a30bf008f7d04ac77139",
+          "delete_status": 204,
+          "readback_status": 404
+        }
+      ],
+      "remote_list_empty": true
+    },
+    {
+      "run": 46605592183,
+      "source_commit": "1c227da016dd64c66c0cdd402cfaea9d00708c34",
+      "conclusion": "success",
+      "retired": [
+        {
+          "id": 15465548077,
+          "name": "eager-capture-packaged-ubuntu-24.04-46605592183",
+          "bytes": 690,
+          "digest": "sha256:e6d6099a27d82101bd1b6ee50b7fc25f0556981391adc79e1175f2066fb52dcd",
+          "delete_status": 204,
+          "readback_status": 404
+        },
+        {
+          "id": 15465328868,
+          "name": "eager-capture-packaged-windows-2025-46605592183",
+          "bytes": 690,
+          "digest": "sha256:4b2bead43138663395e90d73e2d65271a1c25dbf1a0a1450d68cd56b354d00c6",
+          "delete_status": 204,
+          "readback_status": 404
+        },
+        {
+          "id": 15465223640,
+          "name": "eager-capture-tests-46605592183",
+          "bytes": 4230,
+          "digest": "sha256:2f69e5eb9945be55f2f63d8cfc17f9edc8fe4469bc4bdd6e32d1d74f236cd08b",
+          "delete_status": 204,
+          "readback_status": 404
+        },
+        {
+          "id": 15465064358,
+          "name": "eager-capture-native-jar-46605592183",
+          "bytes": 240300726,
+          "digest": "sha256:692646d9ed1fbd1d4e91f670a5fd6806f6c659814fb071e98ef24ae8e3852eaf",
+          "delete_status": 204,
+          "readback_status": 404
+        }
+      ],
+      "remote_list_empty": true
+    }
+  ],
+  "superseded_run_cancellation": {
+    "run": 46605026861,
+    "source_commit": "f846cf0c688bc3ce9f8160982fc037ab83166d91",
+    "prior_status": "in_progress",
+    "known_failed_job": 142496685816,
+    "reason": "Confirmed Windows harness failure; corrected workflow source has its own run. Cancel remaining obsolete data-only CI work.",
+    "cancel_requested_status": 202
+  },
+  "artifacts_removed": 9,
+  "reported_compressed_artifact_bytes": 720916944,
+  "run_logs_and_outcomes_retained": true,
+  "unrelated_artifacts_touched": false
+}
