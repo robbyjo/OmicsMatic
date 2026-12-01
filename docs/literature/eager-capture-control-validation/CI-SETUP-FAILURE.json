@@ -1,0 +1,19 @@
+{
+  "status": "RETAINED_CI_WINDOWS_SETUP_FAILURE_BEFORE_TEST_EXECUTION",
+  "source_commit": "0f3e9299b04eac7a6196a991ec8fdcd0b67d13e0",
+  "run_id": 46604394120,
+  "windows_job_id": 142494303360,
+  "failed_step": "Run actions/setup-python@v6",
+  "cause": "Python 3.11.11 x64 binary was not found for Windows 2025. This security release has no official Windows binary installer.",
+  "linux_build_and_42_tests": "success",
+  "linux_packaged_10_checks": "success",
+  "windows_packaged_checks_executed": false,
+  "correction": "Pin Python 3.11.9, which provides a Windows x64 installer, for this ephemeral data-only test harness. Java and scientific source files are unchanged.",
+  "official_sources": [
+    "https://www.python.org/downloads/release/python-31111/",
+    "https://www.python.org/downloads/release/python-3119/"
+  ],
+  "original_pipeline_executed": false,
+  "private_program_included": false,
+  "new_tool_credit": 0
+}
