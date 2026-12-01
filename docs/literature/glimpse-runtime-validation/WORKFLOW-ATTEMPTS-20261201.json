@@ -1,0 +1,229 @@
+{
+  "status": "RETAINED_SUCCESSES_AND_FAILED_ATTEMPTS_NO_FAMILY_CREDIT",
+  "date_utc": "2026-12-01T00:04:27.839639+00:00",
+  "cases": [
+    {
+      "run": 46529846765,
+      "edition": "2.0.1",
+      "artifact_sha256": "ca4c30fc459dfcc4531cfbce7ce19f9ad97548a557f901f141b47c444e87bfec",
+      "status": "FAIL2",
+      "cause": "AssertionError(('index-original-ligated', 1, \"[E::main_vcfindex] the index file exists. Please use '-f' to overwrite /home/runner/work/_temp/workflow-controls/original-results/original-ligated.bcf.csi\\n\"))",
+      "producing_jar": null
+    },
+    {
+      "run": 46531557961,
+      "edition": "1.1.1",
+      "artifact_sha256": "86a60f524047d6ab02a3e82e744df0d20aa080dfac6a4d7ffa51417ddd576afe",
+      "status": "FAIL2",
+      "cause": "AssertionError('First complete task preflight was not reached')",
+      "producing_jar": null,
+      "late_task_failure": {
+        "cause": "java.io.IOException: Original selected target row is missing declared FORMAT/PL",
+        "cause_chain": [
+          "java.io.IOException: Original selected target row is missing declared FORMAT/PL"
+        ],
+        "complete_cohort": false,
+        "required_action": "Read WARNINGS.md, FAILURE.json and every original process log. SKIP3/exit3: a prerequisite is missing, forbidden or unsupported; skip dependent analysis and supply the exact permitted Linux x86_64 AVX2 runtime or pinned offline files using separate setup. Keep local WSL disabled. FAIL2/exit2: invalid data, integrity, capacity, numerical or process failure; no completed task prefix is admitted. Preserve original inputs and partial outputs, diagnose the specific cause and retry in a NEW output directory. Do not refresh bindings, rename samples/contigs, repair alleles/counts, normalize probabilities, drop inputs or substitute editions. Scientific options and assembly labels are explicit caller declarations. Original stage outputs and source warnings remain available; a zero process exit, imputed call or no-read outcome does not establish biological accuracy or absence. No runtime, reference data or package is installed/downloaded during analysis.",
+        "status": "FAIL2"
+      }
+    },
+    {
+      "run": 46531557961,
+      "edition": "2.0.1",
+      "artifact_sha256": "15a0112a88506de2971dcdfdcb6b5c426a414a37cfac79e208bb4c9c76cea56c",
+      "status": "PASS_COMPLETE_COHORT_REFUSAL_CONTROLS",
+      "cause": null,
+      "producing_jar": {
+        "bytes": 238478734,
+        "sha256": "956b323cb43361574ddcc384f2cef12a6d9660b593c5fc7bd85b9ed189b9a070"
+      },
+      "refusal_cases": [
+        {
+          "case": "negative-missing-runtime",
+          "exit_code": 3,
+          "failure": {
+            "cause": "org.jlinalg.cli.NextflowProcess$Unavailable: GLIMPSE binding missing or forbidden; skip dependent analysis and prepare the exact original runtime separately in a NEW path",
+            "cause_chain": [
+              "org.jlinalg.cli.NextflowProcess$Unavailable: GLIMPSE binding missing or forbidden; skip dependent analysis and prepare the exact original runtime separately in a NEW path"
+            ],
+            "complete_cohort": false,
+            "required_action": "Read WARNINGS.md, FAILURE.json and every original process log. SKIP3/exit3: a prerequisite is missing, forbidden or unsupported; skip dependent analysis and supply the exact permitted Linux x86_64 AVX2 runtime or pinned offline files using separate setup. Keep local WSL disabled. FAIL2/exit2: invalid data, integrity, capacity, numerical or process failure; no completed task prefix is admitted. Preserve original inputs and partial outputs, diagnose the specific cause and retry in a NEW output directory. Do not refresh bindings, rename samples/contigs, repair alleles/counts, normalize probabilities, drop inputs or substitute editions. Scientific options and assembly labels are explicit caller declarations. Original stage outputs and source warnings remain available; a zero process exit, imputed call or no-read outcome does not establish biological accuracy or absence. No runtime, reference data or package is installed/downloaded during analysis.",
+            "status": "SKIP3"
+          },
+          "original_processes": 0
+        },
+        {
+          "case": "negative-whole-record-capacity",
+          "exit_code": 2,
+          "failure": {
+            "cause": "java.io.IOException: Complete GLIMPSE BCF/CSI decoding failed; no prefix admitted",
+            "cause_chain": [
+              "java.io.IOException: Complete GLIMPSE BCF/CSI decoding failed; no prefix admitted",
+              "java.io.IOException: Complete BCF record capacity exceeded; no rows were truncated"
+            ],
+            "complete_cohort": false,
+            "required_action": "Read WARNINGS.md, FAILURE.json and every original process log. SKIP3/exit3: a prerequisite is missing, forbidden or unsupported; skip dependent analysis and supply the exact permitted Linux x86_64 AVX2 runtime or pinned offline files using separate setup. Keep local WSL disabled. FAIL2/exit2: invalid data, integrity, capacity, numerical or process failure; no completed task prefix is admitted. Preserve original inputs and partial outputs, diagnose the specific cause and retry in a NEW output directory. Do not refresh bindings, rename samples/contigs, repair alleles/counts, normalize probabilities, drop inputs or substitute editions. Scientific options and assembly labels are explicit caller declarations. Original stage outputs and source warnings remain available; a zero process exit, imputed call or no-read outcome does not establish biological accuracy or absence. No runtime, reference data or package is installed/downloaded during analysis.",
+            "status": "FAIL2"
+          },
+          "original_processes": 0
+        },
+        {
+          "case": "negative-late-task-index",
+          "exit_code": 2,
+          "failure": {
+            "cause": "java.io.IOException: Complete GLIMPSE BCF/CSI decoding failed; no prefix admitted",
+            "cause_chain": [
+              "java.io.IOException: Complete GLIMPSE BCF/CSI decoding failed; no prefix admitted",
+              "java.io.IOException: Require complete CSI1 index"
+            ],
+            "complete_cohort": false,
+            "required_action": "Read WARNINGS.md, FAILURE.json and every original process log. SKIP3/exit3: a prerequisite is missing, forbidden or unsupported; skip dependent analysis and supply the exact permitted Linux x86_64 AVX2 runtime or pinned offline files using separate setup. Keep local WSL disabled. FAIL2/exit2: invalid data, integrity, capacity, numerical or process failure; no completed task prefix is admitted. Preserve original inputs and partial outputs, diagnose the specific cause and retry in a NEW output directory. Do not refresh bindings, rename samples/contigs, repair alleles/counts, normalize probabilities, drop inputs or substitute editions. Scientific options and assembly labels are explicit caller declarations. Original stage outputs and source warnings remain available; a zero process exit, imputed call or no-read outcome does not establish biological accuracy or absence. No runtime, reference data or package is installed/downloaded during analysis.",
+            "status": "FAIL2"
+          },
+          "original_processes": 0
+        },
+        {
+          "case": "negative-owned-process-wall",
+          "exit_code": 2,
+          "failure": {
+            "cause": "java.io.IOException: Nextflow wall-time capacity exceeded",
+            "cause_chain": [
+              "java.io.IOException: Nextflow wall-time capacity exceeded"
+            ],
+            "complete_cohort": false,
+            "required_action": "Read WARNINGS.md, FAILURE.json and every original process log. SKIP3/exit3: a prerequisite is missing, forbidden or unsupported; skip dependent analysis and supply the exact permitted Linux x86_64 AVX2 runtime or pinned offline files using separate setup. Keep local WSL disabled. FAIL2/exit2: invalid data, integrity, capacity, numerical or process failure; no completed task prefix is admitted. Preserve original inputs and partial outputs, diagnose the specific cause and retry in a NEW output directory. Do not refresh bindings, rename samples/contigs, repair alleles/counts, normalize probabilities, drop inputs or substitute editions. Scientific options and assembly labels are explicit caller declarations. Original stage outputs and source warnings remain available; a zero process exit, imputed call or no-read outcome does not establish biological accuracy or absence. No runtime, reference data or package is installed/downloaded during analysis.",
+            "status": "FAIL2"
+          },
+          "original_processes": 1
+        }
+      ],
+      "late_task_failure": {
+        "cause": "java.io.IOException: Complete GLIMPSE BCF/CSI decoding failed; no prefix admitted",
+        "cause_chain": [
+          "java.io.IOException: Complete GLIMPSE BCF/CSI decoding failed; no prefix admitted",
+          "java.io.IOException: Require complete CSI1 index"
+        ],
+        "complete_cohort": false,
+        "required_action": "Read WARNINGS.md, FAILURE.json and every original process log. SKIP3/exit3: a prerequisite is missing, forbidden or unsupported; skip dependent analysis and supply the exact permitted Linux x86_64 AVX2 runtime or pinned offline files using separate setup. Keep local WSL disabled. FAIL2/exit2: invalid data, integrity, capacity, numerical or process failure; no completed task prefix is admitted. Preserve original inputs and partial outputs, diagnose the specific cause and retry in a NEW output directory. Do not refresh bindings, rename samples/contigs, repair alleles/counts, normalize probabilities, drop inputs or substitute editions. Scientific options and assembly labels are explicit caller declarations. Original stage outputs and source warnings remain available; a zero process exit, imputed call or no-read outcome does not establish biological accuracy or absence. No runtime, reference data or package is installed/downloaded during analysis.",
+        "status": "FAIL2"
+      }
+    },
+    {
+      "run": 46534506515,
+      "edition": "2.0.1",
+      "artifact_sha256": "260e7347e5d6bfab220689e5745b6325f94d302ca776231e953cb0a5d9cf9eb8",
+      "status": "PASS_COMPLETE_PUBLIC_NATIVE_WORKFLOW_VERSUS_WHOLE_ORIGINAL_BASELINE",
+      "cause": null,
+      "producing_jar": {
+        "bytes": 238478790,
+        "sha256": "99fc7e5047fd38dd2ff5b4ea7e5a1c76a6aa4c1ec3ca12bcdb647f35e59f6baa"
+      },
+      "complete_original_data_comparisons": [
+        {
+          "label": "WHOLE-LIGATED-COMPARISON",
+          "native": {
+            "bytes": 10286033,
+            "sha256": "26fdea29b5bd15f3ca1ce67c42282dbb620cc75a3ead62b19c2aac69e68a4dac"
+          },
+          "original": {
+            "bytes": 10286033,
+            "sha256": "da0710f5408bff3b64c123f874ed9efdb5c65004f9be4b0540a040a1dca01b91"
+          },
+          "report": {
+            "all_INFO_and_FORMAT_payload_bits_compared": true,
+            "all_declared_contigs_compared": true,
+            "catalog_credit": 0,
+            "imputation_adapter_qualified": false,
+            "records": 928514,
+            "samples": 1,
+            "status": "PASS_WHOLE_ORDERED_BCF_TYPED_PAYLOAD_COMPARISON"
+          }
+        },
+        {
+          "label": "WHOLE-FINAL-COMPARISON",
+          "native": {
+            "bytes": 10286033,
+            "sha256": "26fdea29b5bd15f3ca1ce67c42282dbb620cc75a3ead62b19c2aac69e68a4dac"
+          },
+          "original": {
+            "bytes": 10286033,
+            "sha256": "da0710f5408bff3b64c123f874ed9efdb5c65004f9be4b0540a040a1dca01b91"
+          },
+          "report": {
+            "all_INFO_and_FORMAT_payload_bits_compared": true,
+            "all_declared_contigs_compared": true,
+            "catalog_credit": 0,
+            "imputation_adapter_qualified": false,
+            "records": 928514,
+            "samples": 1,
+            "status": "PASS_WHOLE_ORDERED_BCF_TYPED_PAYLOAD_COMPARISON"
+          }
+        }
+      ],
+      "native_cohort_complete": "COMPLETE_ORIGINAL_GLIMPSE_DECLARED_COHORT"
+    },
+    {
+      "run": 46534506515,
+      "edition": "1.1.1",
+      "artifact_sha256": "a00b5a374e2248f38446b4ae0a80736903b62a02ec4421bc2c8c0375a5224027",
+      "status": "FAIL2",
+      "cause": "AssertionError(('complete-native-cohort-workflow', 2, 'INFO\\t2026-11-30 23:25:57\\tDeflaterFactory\\tlibdeflate is available; using libdeflate for DEFLATE compression.\\nFAIL2 - NO COMPLETE RESULT: java.io.IOException: Original selected target row is missing declared FORMAT/PL\\nRead WARNINGS.md, FAILURE.json and every original process log. SKIP3/exit3: a prerequisite is missing, forbidden or unsupported; skip dependent analysis and supply the exact permitted Linux x86_64 AVX2 runtime or pinned offline files using separate setup. Keep local WSL disabled. FAIL2/exit2: invalid data, integrity, capacity, numerical or process failure; no completed task prefix is admitted. Preserve original inputs and partial outputs, diagnose the specific cause and retry in a NEW output directory. Do not refresh bindings, rename samples/contigs, repair alleles/counts, normalize probabilities, drop inputs or substitute editions. Scientific options and assembly labels are explicit caller declarations. Original stage outputs and source warnings remain available; a zero process exit, imputed call or no-read outcome does not establish biological accuracy or absence. No runtime, reference data or package is installed/downloaded during analysis.\\n'))",
+      "producing_jar": null,
+      "native_failure": {
+        "cause": "java.io.IOException: Original selected target row is missing declared FORMAT/PL",
+        "cause_chain": [
+          "java.io.IOException: Original selected target row is missing declared FORMAT/PL"
+        ],
+        "complete_cohort": false,
+        "required_action": "Read WARNINGS.md, FAILURE.json and every original process log. SKIP3/exit3: a prerequisite is missing, forbidden or unsupported; skip dependent analysis and supply the exact permitted Linux x86_64 AVX2 runtime or pinned offline files using separate setup. Keep local WSL disabled. FAIL2/exit2: invalid data, integrity, capacity, numerical or process failure; no completed task prefix is admitted. Preserve original inputs and partial outputs, diagnose the specific cause and retry in a NEW output directory. Do not refresh bindings, rename samples/contigs, repair alleles/counts, normalize probabilities, drop inputs or substitute editions. Scientific options and assembly labels are explicit caller declarations. Original stage outputs and source warnings remain available; a zero process exit, imputed call or no-read outcome does not establish biological accuracy or absence. No runtime, reference data or package is installed/downloaded during analysis.",
+        "status": "FAIL2"
+      }
+    }
+  ],
+  "corrections": [
+    "Preserve source records whose declared PL/GL field is absent; original readers leave their likelihood buffer unchanged. Count/warn unavailable cells, without adding vectors or GT.",
+    "Reuse an original-produced CSI. Create an index only for a new original output that lacks one; complete paired comparison audits the existing index."
+  ],
+  "new_windows_tests": {
+    "tests": 103,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "whole_workflow_qualified": false,
+  "catalog_credit": 0,
+  "whole_goal_complete": false,
+  "separate_full_GLIMPSE2_fresh_comparison": {
+    "status": "PASS_WHOLE_COMPARISON_AFTER_FAILED_CONTROLLER_RETAINED",
+    "source_run": 46529846765,
+    "original_run_conclusion_remains": "failure",
+    "platform": "Windows; complete existing BCF and original CSI inputs, no variant/sample subset",
+    "report": {
+      "all_INFO_and_FORMAT_payload_bits_compared": true,
+      "all_declared_contigs_compared": true,
+      "catalog_credit": 0,
+      "imputation_adapter_qualified": false,
+      "records": 928514,
+      "samples": 1,
+      "status": "PASS_WHOLE_ORDERED_BCF_TYPED_PAYLOAD_COMPARISON"
+    },
+    "inputs": {
+      "native.bcf": {
+        "bytes": 10286033,
+        "sha256": "7c66654c963e3c80de9b774e4c0a6d7e08db0693ed3ae00787a9d89ba5c098c8"
+      },
+      "native.bcf.csi": {
+        "bytes": 20810,
+        "sha256": "9f7d15bd93484ef16fecac75359dd3767c985bb8685b09d3d9ce442af2ae2a6d"
+      },
+      "original.bcf": {
+        "bytes": 10286034,
+        "sha256": "870a8273bc4fc12f3cf3679f21eadaaad2a9384e8f767aa9942dacc6dd8a2b00"
+      },
+      "original.bcf.csi": {
+        "bytes": 20812,
+        "sha256": "2b619af525ca771ff812f9975cc4e8d777e03a6106e79c122077cc125b857f17"
+      }
+    }
+  }
+}

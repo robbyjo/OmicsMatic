@@ -55,7 +55,7 @@ final class GlimpseWorkflow {
                 var input=engine.variants(task.target().likelihoods(),in,"likelihoods");likelihoods=input.file();
                 gl=GlimpseVariantPreflight.inspect(task,request.edition(),input,GlimpseVariantPreflight.Role.LIKELIHOODS,out.resolve("likelihood-markers.bin"),request.limits(),engine.check);
                 engine.freeze(gl.markers().path());engine.cells(gl.input());details.put("likelihoods",summary(gl));
-                if(gl.missingLikelihoodCells()>0)engine.warn(task.id()+": "+gl.missingLikelihoodCells()+" selected original likelihood cells contain missing values; the original model handles them without invented GT.");
+                if(gl.missingLikelihoodCells()>0)engine.warn(task.id()+": "+gl.missingLikelihoodCells()+" selected original likelihood cells are missing or their PL/GL field is absent. The original reader retains its initial likelihoods for unavailable fields; original records remain unchanged, without inserted vectors or invented GT. Imputation without observed likelihoods is not biological evidence of absence.");
                 if(gl.nonfiniteLikelihoodValues()>0)engine.warn(task.id()+": "+gl.nonfiniteLikelihoodValues()+" original GL values are nonfinite. They remain unchanged for source execution; nonfinite scientific outputs cannot be admitted.");
             } else {
                 int sample=0;

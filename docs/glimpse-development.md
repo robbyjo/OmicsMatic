@@ -62,10 +62,14 @@ reference and target cohorts, maps, alignments, FASTA and indexes. It builds
 edition-specific original chunk/split/phase/ligate/solve commands and checks
 complete output populations against an exact allele-occurrence ledger.
 Completed task files remain bound to their original hashes throughout the
-cohort. This executor has not yet passed a complete workflow-versus-original
-Linux comparison. Public Main CLI registration and source-bound catalog
-admission are still pending. GLIMPSE receives zero family or paper-review credit
-from this development checkpoint.
+cohort. GLIMPSE2's public execution at source snapshot `9281a6de` matched all
+928,514 original tutorial records, including every INFO/FORMAT payload bit.
+GLIMPSE1 initially refused valid rows whose PL field was absent; that intake
+check is now corrected without adding likelihood vectors or changing inputs.
+The [versioned attempts](literature/glimpse-runtime-validation/WORKFLOW-ATTEMPTS-20261201.json)
+retain the successes and failures separately. A common final-source whole
+workflow and refusal qualification remains pending. GLIMPSE receives zero
+family or paper-review credit from these development checkpoints.
 
 The public development command is:
 
@@ -125,6 +129,13 @@ and no surviving owned processes after the process-time failure. Unit fixtures
 also check quantized probabilities without normalization, mixed ploidy, sample
 order, missing/extra late output records, nonfinite values and full marker-ledger
 suffixes. No test automatically grants family or paper-review credit.
+
+The `qualify` mode runs the complete-input refusal checks and public JAR
+execution against fresh original stages using the same prepared inputs. It
+writes a completed control result only after both parts pass. An index already
+written by an original tool is preserved and checked, rather than recreated.
+Missing PL/GL fields remain absent; the original reader retains its initial
+likelihoods at those cells, and the workflow reports them prominently.
 
 The `public-native` mode executes `java -jar ... glimpse-tools` on the complete
 tutorial inputs and compares its whole outputs against the separately pinned

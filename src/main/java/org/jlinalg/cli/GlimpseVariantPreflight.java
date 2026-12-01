@@ -59,8 +59,11 @@ final class GlimpseVariantPreflight {
                         }
                     } else {
                         String field=task.settings().likelihoodField();
-                        if(!row.hasFormat(field))throw new IOException("Original selected target row is missing declared FORMAT/"+field);
-                        for(int s=0;s<task.target().samples().size();s++) {
+                        // Both original readers leave their likelihood buffer unchanged
+                        // when bcf_get_format_* reports that this row has no PL/GL.
+                        // Retain the absent field; never insert a synthetic vector.
+                        if(!row.hasFormat(field))count[6]+=task.target().samples().size();
+                        else for(int s=0;s<task.target().samples().size();s++) {
                             int[] values=row.likelihood(field,s);int missing=field.equals("PL")?ShapeitBcf.MISSING:0x7f800001;
                             if(values==null||values.length!=task.target().samples().get(s).ploidy()+1&&!(values.length==1&&values[0]==missing))
                                 throw new IOException("Original target likelihood dimensions disagree with explicit haploid/diploid sample ploidy");

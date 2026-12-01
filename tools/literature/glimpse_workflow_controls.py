@@ -209,7 +209,8 @@ def main(args):
         original_inputs.update({str(p): pin(p) for p in [likelihoods, Path(str(likelihoods)+'.csi')]})
     request_file = root/'whole-cohort-request.json'
     write(request_file, request)
-    if args.mode == 'negative-only':
+    refusal_report = None
+    if args.mode in ('negative-only','qualify'):
         cases = []
 
         def refusal(name, edited, code, before_analysis=True):
@@ -260,10 +261,13 @@ def main(args):
                       original_inputs=original_inputs, cases=cases, commands=history, original_reference_samples=len(names),
                       original_reference_variants=count, extra_input_subsets=False, whole_goal_complete=False,
                       automatic_catalog_credit=0, author_recipe_reproduced=False, biological_accuracy_proven=False)
-        (root/'WARNINGS.md').write_text('PASS: COMPLETE COHORT REFUSAL CONTROLS ONLY\n\n'+ACTION+'\n', encoding='utf8')
-        write(root/'COMPLETED.json', report)
-        print(json.dumps(dict(status=report['status'], edition=args.edition, cases=len(cases))), flush=True)
-        return
+        refusal_report = report
+        write(root/'REFUSAL-CONTROLS.json', report)
+        if args.mode == 'negative-only':
+            (root/'WARNINGS.md').write_text('PASS: COMPLETE COHORT REFUSAL CONTROLS ONLY\n\n'+ACTION+'\n', encoding='utf8')
+            write(root/'COMPLETED.json', report)
+            print(json.dumps(dict(status=report['status'], edition=args.edition, cases=len(cases))), flush=True)
+            return
     historical_inputs = {}
     if args.mode == 'public-native':
         if args.original is None or args.original_identities is None or not (args.original/'COMPLETED.json').is_file():
@@ -284,7 +288,7 @@ def main(args):
             historical_inputs.update({str(p): pin(p) for p in [path,index]})
         for path in [args.original/'COMPLETED.json',args.original/'original-results/chunks.chr22.txt']:
             historical_inputs[str(path)] = pin(path)
-    native_command = ([args.java, '-Xmx3g', '-jar', args.jar, 'glimpse-tools'] if args.mode == 'public-native' else
+    native_command = ([args.java, '-Xmx3g', '-jar', args.jar, 'glimpse-tools'] if args.mode in ('public-native','qualify') else
                       [args.java, '-Xmx3g', '-cp', args.jar, 'org.jlinalg.cli.GlimpseToolsCli'])
     run('complete-native-cohort-workflow', [*native_command,
                                           '--request', request_file, '--out', root/'native-cohort'], timeout=8000)
@@ -334,7 +338,8 @@ def main(args):
         manifest = originals/'ordered-complete-phase-list.txt'
         manifest.write_text(''.join(str(p)+'\n' for p in phases), encoding='utf8')
         run('original-whole-ligation', [binary('ligate'), '--input', manifest, '--output', ligated])
-        run('index-original-ligated', ['bcftools', 'index', ligated])
+        if not Path(str(ligated)+'.csi').is_file():
+            run('index-original-ligated', ['bcftools', 'index', ligated])
     comparisons = []
 
     def compare(label, native, upstream):
@@ -353,7 +358,8 @@ def main(args):
                 shutil.copyfile(args.original/('original-results/original-sampled.bcf'+suffix),Path(str(solved)+suffix))
         else:
             run('original-whole-solve', [binary('sample'), '--input', ligated, '--solve', '--output', solved])
-            run('index-original-solved', ['bcftools', 'index', solved])
+            if not Path(str(solved)+'.csi').is_file():
+                run('index-original-solved', ['bcftools', 'index', solved])
         compare('WHOLE-SOLVED-COMPARISON', native_dir/'original-solved.bcf', solved)
         final = originals/'original-phased-with-GP.bcf'
         run('original-bcftools-associate-GP', ['bcftools', 'annotate', '-a', ligated, '-c', 'FORMAT/GP', solved, '-Ob', '-o', final])
@@ -365,11 +371,13 @@ def main(args):
     assert pin(args.jar) == producing_jar
     assert all(pin(Path(path)) == expected for path, expected in original_inputs.items())
     assert all(pin(Path(path)) == expected for path, expected in historical_inputs.items())
-    report = dict(status=('PASS_COMPLETE_PUBLIC_NATIVE_WORKFLOW_VERSUS_WHOLE_ORIGINAL_BASELINE' if args.mode == 'public-native' else
+    report = dict(status=('PASS_COMPLETE_PUBLIC_NATIVE_WORKFLOW_VERSUS_FRESH_ORIGINALS_WITH_REFUSALS' if args.mode == 'qualify' else
+                          'PASS_COMPLETE_PUBLIC_NATIVE_WORKFLOW_VERSUS_WHOLE_ORIGINAL_BASELINE' if args.mode == 'public-native' else
                           'PASS_COMPLETE_NATIVE_WORKFLOW_VERSUS_FRESH_ORIGINALS'), edition=args.edition,
                   source_commit=profile['source_commit'], producing_jar=producing_jar, original_inputs=original_inputs,
-                  public_jar_entrypoint=args.mode == 'public-native', historical_original_run=(46496083105 if historical_inputs else None),
+                  public_jar_entrypoint=args.mode in ('public-native','qualify'), historical_original_run=(46496083105 if historical_inputs else None),
                   historical_original_inputs=historical_inputs,
+                  complete_cohort_refusal_controls=refusal_report,
                   source_reference_preparation='norm -m -any; source biallelic SNP selection; exclude NA12878/NA12891/NA12892; no additional subsetting',
                   reference_samples=len(names), reference_variants=count, complete_chunks=len(rows),
                   comparisons=comparisons, native_complete=complete, bcftools_version=version, commands=history,
@@ -385,7 +393,7 @@ if __name__ == '__main__':
     for option in ['binding', 'out', 'jar', 'java', 'probe-classes', 'template']:
         parser.add_argument('--'+option, type=Path, required=True)
     parser.add_argument('--edition', choices=['1.1.1', '2.0.1'], required=True)
-    parser.add_argument('--mode', choices=['whole', 'negative-only', 'public-native'], default='whole')
+    parser.add_argument('--mode', choices=['whole', 'negative-only', 'public-native', 'qualify'], default='whole')
     parser.add_argument('--original', type=Path)
     parser.add_argument('--original-identities', type=Path)
     arguments = parser.parse_args()

@@ -90,6 +90,23 @@ final class GlimpseVariantsTest {
         var width=fixture("CSI",List.of(row(10,"PL","0,20")),false);
         assertThrows(IOException.class,()->GlimpseVariantPreflight.inspect(task(width,true,"PL",false),"1.1.1",width.source,GlimpseVariantPreflight.Role.LIKELIHOODS,temporary.resolve("wrong-ploidy"),LIMITS,()->{}));
     }
+    @Test void absentOriginalPlFieldRemainsAbsentForBothOriginalReaders()throws Exception {
+        for(String edition:List.of("1.1.1","2.0.1")) {
+            var f=fixture("CSI",List.of(row(10,"GT:PL","0/1:30,0,40"),row(20000,"GT","0/0")),false);
+            byte[] original=Files.readAllBytes(f.source.file()),index=Files.readAllBytes(f.source.index());
+            var report=GlimpseVariantPreflight.inspect(task(f,true,"PL",false),edition,f.source,GlimpseVariantPreflight.Role.LIKELIHOODS,temporary.resolve("absent-pl-"+edition),LIMITS,()->{});
+            assertEquals(2,report.sourceEligibleRows());assertEquals(1,report.missingLikelihoodCells());assertEquals(2,report.markers().records());
+            assertFalse(read(f).get(1).hasFormat("PL"));assertNull(read(f).get(1).likelihood("PL",0));
+            assertArrayEquals(original,Files.readAllBytes(f.source.file()));assertArrayEquals(index,Files.readAllBytes(f.source.index()));
+        }
+    }
+    @Test void absentOriginalGlFieldRemainsAbsentWithoutAnInventedLikelihoodVector()throws Exception {
+        for(String edition:List.of("1.1.1","2.0.1")) {
+            var f=fixture("TBI",List.of(row(10,"GT","0|1")),false);byte[] original=Files.readAllBytes(f.source.file());
+            var report=GlimpseVariantPreflight.inspect(task(f,true,"GL",false),edition,f.source,GlimpseVariantPreflight.Role.LIKELIHOODS,temporary.resolve("absent-gl-"+edition),LIMITS,()->{});
+            assertEquals(1,report.missingLikelihoodCells());assertEquals(1,report.markers().records());assertNull(read(f).get(0).likelihood("GL",0));assertArrayEquals(original,Files.readAllBytes(f.source.file()));
+        }
+    }
     @Test void changedMarkerLedgerIsNeverAdmittedAsAnOriginalPopulation()throws Exception {
         var f=fixture("CSI",List.of(row(10,"GT","0|1")),false);
         var v=GlimpseVariantPreflight.inspect(task(f,true,"PL",false),"1.1.1",f.source,GlimpseVariantPreflight.Role.REFERENCE,temporary.resolve("changed-markers"),LIMITS,()->{});
