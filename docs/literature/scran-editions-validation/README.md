@@ -1,16 +1,21 @@
-# Original scran edition qualification
+# Qualified original scran editions
 
-The exact 1.28.2, 1.30.2 and 1.34.0 adapters are undergoing independent
-execution qualification. Each installs the unchanged selected source into a
-new private R4.4.3 dependency environment, checks all239 final original R
-definitions and compares complete variance/HVG, SNN graph and marker results
-against fresh direct calls to that same edition. No original source is patched
-and no author environment is inferred. Each edition also exercises complete
-sparse input, intended-cause refusals and owned-process cleanup.
+All three exact original scran editions passed independent execution qualification on Linux x86_64 with R4.4.3. The unchanged selected source and full dependency population are checked; this does not reconstruct an author's historical environment.
 
-**Pending:** do not treat source staging or native unit tests as proof that
-the older original runtimes execute. The historical
-[1.34.0 qualification](../scran-workflow-validation/README.md) remains at its
-original source commit. This directory will receive the separate new execution
-record; old evidence and saved identities are not refreshed. No new catalog
-family or paper-role credit has been added.
+| Edition | Original comparisons | Intended refusals | Windows saved checks | R packages |
+| --- | ---: | ---: | ---: | ---: |
+| 1.28.2 | 14 | 11 | 3 | 132 |
+| 1.30.2 | 14 | 11 | 3 | 132 |
+| 1.34.0 | 14 | 11 | 3 | 130 |
+
+[Actual run 46585732703](https://github.com/robbyjo/OmicsMatic/actions/runs/46585732703) used source commit `94f9ac76a93208b97de74abe4cf79e7b2797c3e0`. [QUALIFICATION.json](QUALIFICATION.json) binds all three per-edition qualifications, complete original comparison contexts, actual29-test Windows/Linux results and all49 scientific source identities. The same producing JAR was verified for every edition.
+
+Each edition covers complete original modelGeneVar/getTopHVGs, buildSNNGraph and findMarkers results. Fixtures include all2000 genes and200 cells of the original mockSCE construction, and a separate complete2000-gene/100000-cell sparse assay. Every typed result field and available metadata curve evaluation was compared with a fresh direct original call. Patient blocking, numeric design, all three graph weights and t/Wilcoxon/binomial markers are exercised. No extra cell/gene subset or source patch is used. Legitimate empty HVG selections remain empty.
+
+All11 refusals per edition check their declared causes. Missing runtime, input or unsupported editions skip before R execution. Invalid inputs, confounded design, whole-input/result capacity and owned wall limits retain diagnostics, leave no completed operation and leave no owned live process. Windows verifies three complete saved bundles per edition with the identical actual producing JAR and executes no R.
+
+**Warnings and required actions:** use the [current guide](../../scran-development.md). SKIP3/exit3 means a missing, forbidden or unsupported prerequisite: skip dependent analysis and separately provide the exact permitted runtime. FAIL2/exit2 means invalid data, integrity, capacity, process or numerical failure: inspect the saved diagnostics and diagnose before a new output. Keep local WSL disabled. Never repair identifiers/nonfinite values, subset an input to force a pass, infer an author design, change an edition or refresh an old binding.
+
+P082's historical model matrix and literal effect threshold remain unresolved. Supplying design selects the original linear-model branch; the source adds group terms itself. Normalization, PCA, Louvain/modularity, AUC scoring, cluster annotation and manual merging remain separate operations. No author dataset, whole paper, biological accuracy or whole-goal completion is claimed. Catalog dispatch and paper-role admission remain pending, with no new family credit.
+
+The [first matrix](FIRST-MATRIX-RESULT-46584527108.json) is retained separately:1.34.0 passed, while both older installs stopped before analysis for a missing dependency. The [exact dependency review](DEPENDENCY-SOURCE-REVIEW.json) and later successful run establish the correction without patching original source. The historical [single-edition1.34.0 record](../scran-workflow-validation/README.md) stays unchanged at its original commit. This new execution record supersedes the frozen setup asset's pre-run status note; saved captures retain their original notices.

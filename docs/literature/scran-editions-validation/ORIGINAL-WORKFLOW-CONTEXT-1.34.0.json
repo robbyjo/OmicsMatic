@@ -1,0 +1,2369 @@
+{
+  "status": "PASS_COMPLETE_ORIGINAL_SCRAN_WORKFLOW_CONTROLS",
+  "edition": "1.34.0",
+  "fixture": {
+    "status": "COMPLETE_ORIGINAL_MOCKSCE_FIXTURE",
+    "features": 2000,
+    "cells": 200,
+    "normalization": "separate unchanged scuttle::logNormCounts",
+    "PCA": "separate stats::prcomp over all features/cells; rank50",
+    "external_cell_or_gene_subset": false,
+    "author_dataset": false
+  },
+  "large_sparse_fixture": {
+    "status": "COMPLETE_SEPARATE_SPARSE_COMPUTATIONAL_FIXTURE",
+    "features": 2000,
+    "cells": 100000,
+    "stored_numeric_bytes": 80000000,
+    "dense_equivalent_numeric_bytes": 1600000000,
+    "extra_input_subsets": false,
+    "author_dataset": false
+  },
+  "producing_jar": {
+    "bytes": 244986473,
+    "sha256": "9e9308c236de14710bebd8fe1cee8776195a09b6e6cb0e2cd8d7aac7f587aad7"
+  },
+  "binding": {
+    "bytes": 7673413,
+    "sha256": "c83ed2b84e96533693dec600923dfcc845769abee90cc09a94fb1509499b2cf5"
+  },
+  "cases": [
+    {
+      "case": "whole-variance-default",
+      "exit_code": 0,
+      "request": {
+        "schema_version": 1,
+        "operation": "VARIANCE_HVG",
+        "edition": "1.34.0",
+        "runtime_binding": "/home/runner/work/_temp/scran-binding/runtime-binding.json",
+        "input_sce_rds": "/home/runner/work/_temp/scran-controls/fixture/whole-sce.rds",
+        "assay": "logcounts",
+        "block_column": null,
+        "groups_column": null,
+        "design_columns": [],
+        "reduced_dimension": null,
+        "model_arguments": {},
+        "hvg_arguments": {
+          "n": null,
+          "prop": null,
+          "var.threshold": 0,
+          "fdr.threshold": 0.05
+        },
+        "graph_arguments": {},
+        "marker_arguments": {},
+        "random_seed": 1234,
+        "maximum_cells": 1000000,
+        "maximum_features": 1000000,
+        "maximum_result_rows": 10000000,
+        "maximum_numeric_bytes": 536870912,
+        "process_limits": {
+          "wall_millis": 3600000,
+          "address_space_bytes": 17179869184,
+          "cpu_seconds": 3600,
+          "file_bytes": 2147483648,
+          "open_files": 1024,
+          "workspace_bytes": 21474836480,
+          "file_count": 20000,
+          "processes": 64,
+          "threads": 256,
+          "sampled_rss_bytes": 8589934592,
+          "monitor_millis": 500
+        }
+      },
+      "comparison": {
+        "status": "PASS_WHOLE_ORIGINAL_SCRAN_RESULT_COMPARISON",
+        "operation": "VARIANCE_HVG",
+        "edition": "1.34.0",
+        "features": 2000,
+        "cells": 200,
+        "complete_typed_values_checked": 20013,
+        "original_metadata_curve_points_checked": 2000,
+        "all_result_rows_compared": true,
+        "extra_input_subsets": false,
+        "author_recipe_reproduced": false,
+        "whole_goal_complete": false
+      },
+      "native_audit": {
+        "cells": 200,
+        "features": 2000,
+        "graph_edges": 0,
+        "graph_self_loops_retained": 0,
+        "independent_variance_fit_marker_fit_or_neighbor_search": false,
+        "native_HVG_indices_compared": 10,
+        "numeric_bytes": 96000,
+        "numeric_values": 12000,
+        "operation": "VARIANCE_HVG",
+        "original_missing_numeric_values_retained": 0,
+        "status": "PASS_COMPLETE_ORIGINAL_SCRAN_EXPORTED_RESULT_AUDIT",
+        "table_rows": 2000,
+        "tables": 1,
+        "variance_decomposition_relations_checked": 2000,
+        "whole_goal_complete": false,
+        "zero_weight_edges_retained": 0
+      },
+      "complete": {
+        "edition": "1.34.0",
+        "operation": "VARIANCE_HVG",
+        "producer": {
+          "bytes": 244986473,
+          "sha256": "9e9308c236de14710bebd8fe1cee8776195a09b6e6cb0e2cd8d7aac7f587aad7"
+        },
+        "status": "COMPLETE_SCOPED_ORIGINAL_SCRAN_OPERATION",
+        "whole_goal_complete": false
+      },
+      "raw_original_result": {
+        "bytes": 749602,
+        "sha256": "a8b0384b8a559ebc251bb094d0e858d0df4d9499308fd3e562d7c314b31d2bf0"
+      },
+      "source_namespace": 239
+    },
+    {
+      "case": "whole-variance-patient-block",
+      "exit_code": 0,
+      "request": {
+        "schema_version": 1,
+        "operation": "VARIANCE_HVG",
+        "edition": "1.34.0",
+        "runtime_binding": "/home/runner/work/_temp/scran-binding/runtime-binding.json",
+        "input_sce_rds": "/home/runner/work/_temp/scran-controls/fixture/whole-sce.rds",
+        "assay": "logcounts",
+        "block_column": "patient",
+        "groups_column": null,
+        "design_columns": [],
+        "reduced_dimension": null,
+        "model_arguments": {},
+        "hvg_arguments": {
+          "n": null,
+          "prop": null,
+          "var.threshold": 0,
+          "fdr.threshold": 0.05
+        },
+        "graph_arguments": {},
+        "marker_arguments": {},
+        "random_seed": 1234,
+        "maximum_cells": 1000000,
+        "maximum_features": 1000000,
+        "maximum_result_rows": 10000000,
+        "maximum_numeric_bytes": 536870912,
+        "process_limits": {
+          "wall_millis": 3600000,
+          "address_space_bytes": 17179869184,
+          "cpu_seconds": 3600,
+          "file_bytes": 2147483648,
+          "open_files": 1024,
+          "workspace_bytes": 21474836480,
+          "file_count": 20000,
+          "processes": 64,
+          "threads": 256,
+          "sampled_rss_bytes": 8589934592,
+          "monitor_millis": 500
+        }
+      },
+      "comparison": {
+        "status": "PASS_WHOLE_ORIGINAL_SCRAN_RESULT_COMPARISON",
+        "operation": "VARIANCE_HVG",
+        "edition": "1.34.0",
+        "features": 2000,
+        "cells": 200,
+        "complete_typed_values_checked": 94067,
+        "original_metadata_curve_points_checked": 8000,
+        "all_result_rows_compared": true,
+        "extra_input_subsets": false,
+        "author_recipe_reproduced": false,
+        "whole_goal_complete": false
+      },
+      "native_audit": {
+        "cells": 200,
+        "features": 2000,
+        "graph_edges": 0,
+        "graph_self_loops_retained": 0,
+        "independent_variance_fit_marker_fit_or_neighbor_search": false,
+        "native_HVG_indices_compared": 53,
+        "numeric_bytes": 480000,
+        "numeric_values": 60000,
+        "operation": "VARIANCE_HVG",
+        "original_missing_numeric_values_retained": 0,
+        "status": "PASS_COMPLETE_ORIGINAL_SCRAN_EXPORTED_RESULT_AUDIT",
+        "table_rows": 10000,
+        "tables": 5,
+        "variance_decomposition_relations_checked": 10000,
+        "whole_goal_complete": false,
+        "zero_weight_edges_retained": 0
+      },
+      "complete": {
+        "edition": "1.34.0",
+        "operation": "VARIANCE_HVG",
+        "producer": {
+          "bytes": 244986473,
+          "sha256": "9e9308c236de14710bebd8fe1cee8776195a09b6e6cb0e2cd8d7aac7f587aad7"
+        },
+        "status": "COMPLETE_SCOPED_ORIGINAL_SCRAN_OPERATION",
+        "whole_goal_complete": false
+      },
+      "raw_original_result": {
+        "bytes": 3085411,
+        "sha256": "26ce5cb17eed0a08a27faa524d045284d0a91b45f57f0055a917ddee2493d26d"
+      },
+      "source_namespace": 239
+    },
+    {
+      "case": "whole-variance-design",
+      "exit_code": 0,
+      "request": {
+        "schema_version": 1,
+        "operation": "VARIANCE_HVG",
+        "edition": "1.34.0",
+        "runtime_binding": "/home/runner/work/_temp/scran-binding/runtime-binding.json",
+        "input_sce_rds": "/home/runner/work/_temp/scran-controls/fixture/whole-sce.rds",
+        "assay": "logcounts",
+        "block_column": null,
+        "groups_column": null,
+        "design_columns": [
+          "covariate"
+        ],
+        "reduced_dimension": null,
+        "model_arguments": {},
+        "hvg_arguments": {
+          "n": null,
+          "prop": null,
+          "var.threshold": 0,
+          "fdr.threshold": 0.05
+        },
+        "graph_arguments": {},
+        "marker_arguments": {},
+        "random_seed": 1234,
+        "maximum_cells": 1000000,
+        "maximum_features": 1000000,
+        "maximum_result_rows": 10000000,
+        "maximum_numeric_bytes": 536870912,
+        "process_limits": {
+          "wall_millis": 3600000,
+          "address_space_bytes": 17179869184,
+          "cpu_seconds": 3600,
+          "file_bytes": 2147483648,
+          "open_files": 1024,
+          "workspace_bytes": 21474836480,
+          "file_count": 20000,
+          "processes": 64,
+          "threads": 256,
+          "sampled_rss_bytes": 8589934592,
+          "monitor_millis": 500
+        }
+      },
+      "comparison": {
+        "status": "PASS_WHOLE_ORIGINAL_SCRAN_RESULT_COMPARISON",
+        "operation": "VARIANCE_HVG",
+        "edition": "1.34.0",
+        "features": 2000,
+        "cells": 200,
+        "complete_typed_values_checked": 20013,
+        "original_metadata_curve_points_checked": 2000,
+        "all_result_rows_compared": true,
+        "extra_input_subsets": false,
+        "author_recipe_reproduced": false,
+        "whole_goal_complete": false
+      },
+      "native_audit": {
+        "cells": 200,
+        "features": 2000,
+        "graph_edges": 0,
+        "graph_self_loops_retained": 0,
+        "independent_variance_fit_marker_fit_or_neighbor_search": false,
+        "native_HVG_indices_compared": 1,
+        "numeric_bytes": 96000,
+        "numeric_values": 12000,
+        "operation": "VARIANCE_HVG",
+        "original_missing_numeric_values_retained": 0,
+        "status": "PASS_COMPLETE_ORIGINAL_SCRAN_EXPORTED_RESULT_AUDIT",
+        "table_rows": 2000,
+        "tables": 1,
+        "variance_decomposition_relations_checked": 2000,
+        "whole_goal_complete": false,
+        "zero_weight_edges_retained": 0
+      },
+      "complete": {
+        "edition": "1.34.0",
+        "operation": "VARIANCE_HVG",
+        "producer": {
+          "bytes": 244986473,
+          "sha256": "9e9308c236de14710bebd8fe1cee8776195a09b6e6cb0e2cd8d7aac7f587aad7"
+        },
+        "status": "COMPLETE_SCOPED_ORIGINAL_SCRAN_OPERATION",
+        "whole_goal_complete": false
+      },
+      "raw_original_result": {
+        "bytes": 449618,
+        "sha256": "020a75310b58e6b75c129352b30e25352e3395f9857676bdd15f926f25597c93"
+      },
+      "source_namespace": 239
+    },
+    {
+      "case": "whole-variance-limited-hvgs",
+      "exit_code": 0,
+      "request": {
+        "schema_version": 1,
+        "operation": "VARIANCE_HVG",
+        "edition": "1.34.0",
+        "runtime_binding": "/home/runner/work/_temp/scran-binding/runtime-binding.json",
+        "input_sce_rds": "/home/runner/work/_temp/scran-controls/fixture/whole-sce.rds",
+        "assay": "logcounts",
+        "block_column": null,
+        "groups_column": null,
+        "design_columns": [],
+        "reduced_dimension": null,
+        "model_arguments": {},
+        "hvg_arguments": {
+          "n": 250,
+          "prop": 0.2,
+          "var.threshold": 0,
+          "fdr.threshold": 0.05
+        },
+        "graph_arguments": {},
+        "marker_arguments": {},
+        "random_seed": 1234,
+        "maximum_cells": 1000000,
+        "maximum_features": 1000000,
+        "maximum_result_rows": 10000000,
+        "maximum_numeric_bytes": 536870912,
+        "process_limits": {
+          "wall_millis": 3600000,
+          "address_space_bytes": 17179869184,
+          "cpu_seconds": 3600,
+          "file_bytes": 2147483648,
+          "open_files": 1024,
+          "workspace_bytes": 21474836480,
+          "file_count": 20000,
+          "processes": 64,
+          "threads": 256,
+          "sampled_rss_bytes": 8589934592,
+          "monitor_millis": 500
+        }
+      },
+      "comparison": {
+        "status": "PASS_WHOLE_ORIGINAL_SCRAN_RESULT_COMPARISON",
+        "operation": "VARIANCE_HVG",
+        "edition": "1.34.0",
+        "features": 2000,
+        "cells": 200,
+        "complete_typed_values_checked": 20013,
+        "original_metadata_curve_points_checked": 2000,
+        "all_result_rows_compared": true,
+        "extra_input_subsets": false,
+        "author_recipe_reproduced": false,
+        "whole_goal_complete": false
+      },
+      "native_audit": {
+        "cells": 200,
+        "features": 2000,
+        "graph_edges": 0,
+        "graph_self_loops_retained": 0,
+        "independent_variance_fit_marker_fit_or_neighbor_search": false,
+        "native_HVG_indices_compared": 10,
+        "numeric_bytes": 96000,
+        "numeric_values": 12000,
+        "operation": "VARIANCE_HVG",
+        "original_missing_numeric_values_retained": 0,
+        "status": "PASS_COMPLETE_ORIGINAL_SCRAN_EXPORTED_RESULT_AUDIT",
+        "table_rows": 2000,
+        "tables": 1,
+        "variance_decomposition_relations_checked": 2000,
+        "whole_goal_complete": false,
+        "zero_weight_edges_retained": 0
+      },
+      "complete": {
+        "edition": "1.34.0",
+        "operation": "VARIANCE_HVG",
+        "producer": {
+          "bytes": 244986473,
+          "sha256": "9e9308c236de14710bebd8fe1cee8776195a09b6e6cb0e2cd8d7aac7f587aad7"
+        },
+        "status": "COMPLETE_SCOPED_ORIGINAL_SCRAN_OPERATION",
+        "whole_goal_complete": false
+      },
+      "raw_original_result": {
+        "bytes": 749602,
+        "sha256": "a8b0384b8a559ebc251bb094d0e858d0df4d9499308fd3e562d7c314b31d2bf0"
+      },
+      "source_namespace": 239
+    },
+    {
+      "case": "whole-large-sparse-variance",
+      "exit_code": 0,
+      "request": {
+        "schema_version": 1,
+        "operation": "VARIANCE_HVG",
+        "edition": "1.34.0",
+        "runtime_binding": "/home/runner/work/_temp/scran-binding/runtime-binding.json",
+        "input_sce_rds": "/home/runner/work/_temp/scran-controls/fixture/whole-large-sparse-sce.rds",
+        "assay": "logcounts",
+        "block_column": null,
+        "groups_column": null,
+        "design_columns": [],
+        "reduced_dimension": null,
+        "model_arguments": {},
+        "hvg_arguments": {
+          "n": null,
+          "prop": null,
+          "var.threshold": 0,
+          "fdr.threshold": 0.05
+        },
+        "graph_arguments": {},
+        "marker_arguments": {},
+        "random_seed": 1234,
+        "maximum_cells": 1000000,
+        "maximum_features": 1000000,
+        "maximum_result_rows": 10000000,
+        "maximum_numeric_bytes": 536870912,
+        "process_limits": {
+          "wall_millis": 3600000,
+          "address_space_bytes": 17179869184,
+          "cpu_seconds": 3600,
+          "file_bytes": 2147483648,
+          "open_files": 1024,
+          "workspace_bytes": 21474836480,
+          "file_count": 20000,
+          "processes": 64,
+          "threads": 256,
+          "sampled_rss_bytes": 8589934592,
+          "monitor_millis": 500
+        }
+      },
+      "comparison": {
+        "status": "PASS_WHOLE_ORIGINAL_SCRAN_RESULT_COMPARISON",
+        "operation": "VARIANCE_HVG",
+        "edition": "1.34.0",
+        "features": 2000,
+        "cells": 100000,
+        "complete_typed_values_checked": 20013,
+        "original_metadata_curve_points_checked": 2000,
+        "all_result_rows_compared": true,
+        "extra_input_subsets": false,
+        "author_recipe_reproduced": false,
+        "whole_goal_complete": false
+      },
+      "native_audit": {
+        "cells": 100000,
+        "features": 2000,
+        "graph_edges": 0,
+        "graph_self_loops_retained": 0,
+        "independent_variance_fit_marker_fit_or_neighbor_search": false,
+        "native_HVG_indices_compared": 0,
+        "numeric_bytes": 96000,
+        "numeric_values": 12000,
+        "operation": "VARIANCE_HVG",
+        "original_missing_numeric_values_retained": 0,
+        "status": "PASS_COMPLETE_ORIGINAL_SCRAN_EXPORTED_RESULT_AUDIT",
+        "table_rows": 2000,
+        "tables": 1,
+        "variance_decomposition_relations_checked": 2000,
+        "whole_goal_complete": false,
+        "zero_weight_edges_retained": 0
+      },
+      "complete": {
+        "edition": "1.34.0",
+        "operation": "VARIANCE_HVG",
+        "producer": {
+          "bytes": 244986473,
+          "sha256": "9e9308c236de14710bebd8fe1cee8776195a09b6e6cb0e2cd8d7aac7f587aad7"
+        },
+        "status": "COMPLETE_SCOPED_ORIGINAL_SCRAN_OPERATION",
+        "whole_goal_complete": false
+      },
+      "raw_original_result": {
+        "bytes": 347840,
+        "sha256": "5e2e425780a331c0cbbb8b9ff1bce0d50fd0132eda10c67552c215dd7aa1c754"
+      },
+      "source_namespace": 239
+    },
+    {
+      "case": "whole-graph-rank",
+      "exit_code": 0,
+      "request": {
+        "schema_version": 1,
+        "operation": "SNN_GRAPH",
+        "edition": "1.34.0",
+        "runtime_binding": "/home/runner/work/_temp/scran-binding/runtime-binding.json",
+        "input_sce_rds": "/home/runner/work/_temp/scran-controls/fixture/whole-sce.rds",
+        "assay": null,
+        "block_column": null,
+        "groups_column": null,
+        "design_columns": [],
+        "reduced_dimension": "PCA",
+        "model_arguments": {},
+        "hvg_arguments": {},
+        "graph_arguments": {
+          "k": 10,
+          "type": "rank"
+        },
+        "marker_arguments": {},
+        "random_seed": 1234,
+        "maximum_cells": 1000000,
+        "maximum_features": 1000000,
+        "maximum_result_rows": 10000000,
+        "maximum_numeric_bytes": 536870912,
+        "process_limits": {
+          "wall_millis": 3600000,
+          "address_space_bytes": 17179869184,
+          "cpu_seconds": 3600,
+          "file_bytes": 2147483648,
+          "open_files": 1024,
+          "workspace_bytes": 21474836480,
+          "file_count": 20000,
+          "processes": 64,
+          "threads": 256,
+          "sampled_rss_bytes": 8589934592,
+          "monitor_millis": 500
+        }
+      },
+      "comparison": {
+        "status": "PASS_WHOLE_ORIGINAL_SCRAN_RESULT_COMPARISON",
+        "operation": "SNN_GRAPH",
+        "edition": "1.34.0",
+        "features": 2000,
+        "cells": 200,
+        "complete_typed_values_checked": 46098,
+        "original_metadata_curve_points_checked": 0,
+        "all_result_rows_compared": true,
+        "extra_input_subsets": false,
+        "author_recipe_reproduced": false,
+        "whole_goal_complete": false
+      },
+      "native_audit": {
+        "cells": 200,
+        "features": 2000,
+        "graph_edges": 15365,
+        "graph_self_loops_retained": 0,
+        "independent_variance_fit_marker_fit_or_neighbor_search": false,
+        "native_HVG_indices_compared": 0,
+        "numeric_bytes": 368760,
+        "numeric_values": 46095,
+        "operation": "SNN_GRAPH",
+        "original_missing_numeric_values_retained": 0,
+        "status": "PASS_COMPLETE_ORIGINAL_SCRAN_EXPORTED_RESULT_AUDIT",
+        "table_rows": 0,
+        "tables": 0,
+        "variance_decomposition_relations_checked": 0,
+        "whole_goal_complete": false,
+        "zero_weight_edges_retained": 0
+      },
+      "complete": {
+        "edition": "1.34.0",
+        "operation": "SNN_GRAPH",
+        "producer": {
+          "bytes": 244986473,
+          "sha256": "9e9308c236de14710bebd8fe1cee8776195a09b6e6cb0e2cd8d7aac7f587aad7"
+        },
+        "status": "COMPLETE_SCOPED_ORIGINAL_SCRAN_OPERATION",
+        "whole_goal_complete": false
+      },
+      "raw_original_result": {
+        "bytes": 51479,
+        "sha256": "d50692f8f011d2265532af5808d2c1274ca1bec20b0602b590e2a74b374f3e99"
+      },
+      "source_namespace": 239
+    },
+    {
+      "case": "whole-graph-number",
+      "exit_code": 0,
+      "request": {
+        "schema_version": 1,
+        "operation": "SNN_GRAPH",
+        "edition": "1.34.0",
+        "runtime_binding": "/home/runner/work/_temp/scran-binding/runtime-binding.json",
+        "input_sce_rds": "/home/runner/work/_temp/scran-controls/fixture/whole-sce.rds",
+        "assay": null,
+        "block_column": null,
+        "groups_column": null,
+        "design_columns": [],
+        "reduced_dimension": "PCA",
+        "model_arguments": {},
+        "hvg_arguments": {},
+        "graph_arguments": {
+          "k": 10,
+          "type": "number"
+        },
+        "marker_arguments": {},
+        "random_seed": 1234,
+        "maximum_cells": 1000000,
+        "maximum_features": 1000000,
+        "maximum_result_rows": 10000000,
+        "maximum_numeric_bytes": 536870912,
+        "process_limits": {
+          "wall_millis": 3600000,
+          "address_space_bytes": 17179869184,
+          "cpu_seconds": 3600,
+          "file_bytes": 2147483648,
+          "open_files": 1024,
+          "workspace_bytes": 21474836480,
+          "file_count": 20000,
+          "processes": 64,
+          "threads": 256,
+          "sampled_rss_bytes": 8589934592,
+          "monitor_millis": 500
+        }
+      },
+      "comparison": {
+        "status": "PASS_WHOLE_ORIGINAL_SCRAN_RESULT_COMPARISON",
+        "operation": "SNN_GRAPH",
+        "edition": "1.34.0",
+        "features": 2000,
+        "cells": 200,
+        "complete_typed_values_checked": 46098,
+        "original_metadata_curve_points_checked": 0,
+        "all_result_rows_compared": true,
+        "extra_input_subsets": false,
+        "author_recipe_reproduced": false,
+        "whole_goal_complete": false
+      },
+      "native_audit": {
+        "cells": 200,
+        "features": 2000,
+        "graph_edges": 15365,
+        "graph_self_loops_retained": 0,
+        "independent_variance_fit_marker_fit_or_neighbor_search": false,
+        "native_HVG_indices_compared": 0,
+        "numeric_bytes": 368760,
+        "numeric_values": 46095,
+        "operation": "SNN_GRAPH",
+        "original_missing_numeric_values_retained": 0,
+        "status": "PASS_COMPLETE_ORIGINAL_SCRAN_EXPORTED_RESULT_AUDIT",
+        "table_rows": 0,
+        "tables": 0,
+        "variance_decomposition_relations_checked": 0,
+        "whole_goal_complete": false,
+        "zero_weight_edges_retained": 0
+      },
+      "complete": {
+        "edition": "1.34.0",
+        "operation": "SNN_GRAPH",
+        "producer": {
+          "bytes": 244986473,
+          "sha256": "9e9308c236de14710bebd8fe1cee8776195a09b6e6cb0e2cd8d7aac7f587aad7"
+        },
+        "status": "COMPLETE_SCOPED_ORIGINAL_SCRAN_OPERATION",
+        "whole_goal_complete": false
+      },
+      "raw_original_result": {
+        "bytes": 45067,
+        "sha256": "4a5590c62bd04d00873451ba346e9402bd988c4df3ad3e74cc7f3a9ab041d99e"
+      },
+      "source_namespace": 239
+    },
+    {
+      "case": "whole-graph-jaccard",
+      "exit_code": 0,
+      "request": {
+        "schema_version": 1,
+        "operation": "SNN_GRAPH",
+        "edition": "1.34.0",
+        "runtime_binding": "/home/runner/work/_temp/scran-binding/runtime-binding.json",
+        "input_sce_rds": "/home/runner/work/_temp/scran-controls/fixture/whole-sce.rds",
+        "assay": null,
+        "block_column": null,
+        "groups_column": null,
+        "design_columns": [],
+        "reduced_dimension": "PCA",
+        "model_arguments": {},
+        "hvg_arguments": {},
+        "graph_arguments": {
+          "k": 10,
+          "type": "jaccard"
+        },
+        "marker_arguments": {},
+        "random_seed": 1234,
+        "maximum_cells": 1000000,
+        "maximum_features": 1000000,
+        "maximum_result_rows": 10000000,
+        "maximum_numeric_bytes": 536870912,
+        "process_limits": {
+          "wall_millis": 3600000,
+          "address_space_bytes": 17179869184,
+          "cpu_seconds": 3600,
+          "file_bytes": 2147483648,
+          "open_files": 1024,
+          "workspace_bytes": 21474836480,
+          "file_count": 20000,
+          "processes": 64,
+          "threads": 256,
+          "sampled_rss_bytes": 8589934592,
+          "monitor_millis": 500
+        }
+      },
+      "comparison": {
+        "status": "PASS_WHOLE_ORIGINAL_SCRAN_RESULT_COMPARISON",
+        "operation": "SNN_GRAPH",
+        "edition": "1.34.0",
+        "features": 2000,
+        "cells": 200,
+        "complete_typed_values_checked": 46098,
+        "original_metadata_curve_points_checked": 0,
+        "all_result_rows_compared": true,
+        "extra_input_subsets": false,
+        "author_recipe_reproduced": false,
+        "whole_goal_complete": false
+      },
+      "native_audit": {
+        "cells": 200,
+        "features": 2000,
+        "graph_edges": 15365,
+        "graph_self_loops_retained": 0,
+        "independent_variance_fit_marker_fit_or_neighbor_search": false,
+        "native_HVG_indices_compared": 0,
+        "numeric_bytes": 368760,
+        "numeric_values": 46095,
+        "operation": "SNN_GRAPH",
+        "original_missing_numeric_values_retained": 0,
+        "status": "PASS_COMPLETE_ORIGINAL_SCRAN_EXPORTED_RESULT_AUDIT",
+        "table_rows": 0,
+        "tables": 0,
+        "variance_decomposition_relations_checked": 0,
+        "whole_goal_complete": false,
+        "zero_weight_edges_retained": 0
+      },
+      "complete": {
+        "edition": "1.34.0",
+        "operation": "SNN_GRAPH",
+        "producer": {
+          "bytes": 244986473,
+          "sha256": "9e9308c236de14710bebd8fe1cee8776195a09b6e6cb0e2cd8d7aac7f587aad7"
+        },
+        "status": "COMPLETE_SCOPED_ORIGINAL_SCRAN_OPERATION",
+        "whole_goal_complete": false
+      },
+      "raw_original_result": {
+        "bytes": 44782,
+        "sha256": "3d51128609cf471364fc40f7aff5d74e93eb5e2640cb882c23f9b81e45deb4d4"
+      },
+      "source_namespace": 239
+    },
+    {
+      "case": "whole-markers-default",
+      "exit_code": 0,
+      "request": {
+        "schema_version": 1,
+        "operation": "MARKERS",
+        "edition": "1.34.0",
+        "runtime_binding": "/home/runner/work/_temp/scran-binding/runtime-binding.json",
+        "input_sce_rds": "/home/runner/work/_temp/scran-controls/fixture/whole-sce.rds",
+        "assay": "logcounts",
+        "block_column": null,
+        "groups_column": "group",
+        "design_columns": [],
+        "reduced_dimension": null,
+        "model_arguments": {},
+        "hvg_arguments": {},
+        "graph_arguments": {},
+        "marker_arguments": {},
+        "random_seed": 1234,
+        "maximum_cells": 1000000,
+        "maximum_features": 1000000,
+        "maximum_result_rows": 10000000,
+        "maximum_numeric_bytes": 536870912,
+        "process_limits": {
+          "wall_millis": 3600000,
+          "address_space_bytes": 17179869184,
+          "cpu_seconds": 3600,
+          "file_bytes": 2147483648,
+          "open_files": 1024,
+          "workspace_bytes": 21474836480,
+          "file_count": 20000,
+          "processes": 64,
+          "threads": 256,
+          "sampled_rss_bytes": 8589934592,
+          "monitor_millis": 500
+        }
+      },
+      "comparison": {
+        "status": "PASS_WHOLE_ORIGINAL_SCRAN_RESULT_COMPARISON",
+        "operation": "MARKERS",
+        "edition": "1.34.0",
+        "features": 2000,
+        "cells": 200,
+        "complete_typed_values_checked": 42027,
+        "original_metadata_curve_points_checked": 0,
+        "all_result_rows_compared": true,
+        "extra_input_subsets": false,
+        "author_recipe_reproduced": false,
+        "whole_goal_complete": false
+      },
+      "native_audit": {
+        "cells": 200,
+        "features": 2000,
+        "graph_edges": 0,
+        "graph_self_loops_retained": 0,
+        "independent_variance_fit_marker_fit_or_neighbor_search": false,
+        "native_HVG_indices_compared": 0,
+        "numeric_bytes": 288000,
+        "numeric_values": 36000,
+        "operation": "MARKERS",
+        "original_missing_numeric_values_retained": 0,
+        "status": "PASS_COMPLETE_ORIGINAL_SCRAN_EXPORTED_RESULT_AUDIT",
+        "table_rows": 6000,
+        "tables": 3,
+        "variance_decomposition_relations_checked": 0,
+        "whole_goal_complete": false,
+        "zero_weight_edges_retained": 0
+      },
+      "complete": {
+        "edition": "1.34.0",
+        "operation": "MARKERS",
+        "producer": {
+          "bytes": 244986473,
+          "sha256": "9e9308c236de14710bebd8fe1cee8776195a09b6e6cb0e2cd8d7aac7f587aad7"
+        },
+        "status": "COMPLETE_SCOPED_ORIGINAL_SCRAN_OPERATION",
+        "whole_goal_complete": false
+      },
+      "raw_original_result": {
+        "bytes": 179676,
+        "sha256": "1776b9f81f752702c5f2c48476256d96926bc0556770ca65b3ef390d1470b620"
+      },
+      "source_namespace": 239
+    },
+    {
+      "case": "whole-markers-up",
+      "exit_code": 0,
+      "request": {
+        "schema_version": 1,
+        "operation": "MARKERS",
+        "edition": "1.34.0",
+        "runtime_binding": "/home/runner/work/_temp/scran-binding/runtime-binding.json",
+        "input_sce_rds": "/home/runner/work/_temp/scran-controls/fixture/whole-sce.rds",
+        "assay": "logcounts",
+        "block_column": null,
+        "groups_column": "group",
+        "design_columns": [],
+        "reduced_dimension": null,
+        "model_arguments": {},
+        "hvg_arguments": {},
+        "graph_arguments": {},
+        "marker_arguments": {
+          "direction": "up"
+        },
+        "random_seed": 1234,
+        "maximum_cells": 1000000,
+        "maximum_features": 1000000,
+        "maximum_result_rows": 10000000,
+        "maximum_numeric_bytes": 536870912,
+        "process_limits": {
+          "wall_millis": 3600000,
+          "address_space_bytes": 17179869184,
+          "cpu_seconds": 3600,
+          "file_bytes": 2147483648,
+          "open_files": 1024,
+          "workspace_bytes": 21474836480,
+          "file_count": 20000,
+          "processes": 64,
+          "threads": 256,
+          "sampled_rss_bytes": 8589934592,
+          "monitor_millis": 500
+        }
+      },
+      "comparison": {
+        "status": "PASS_WHOLE_ORIGINAL_SCRAN_RESULT_COMPARISON",
+        "operation": "MARKERS",
+        "edition": "1.34.0",
+        "features": 2000,
+        "cells": 200,
+        "complete_typed_values_checked": 42027,
+        "original_metadata_curve_points_checked": 0,
+        "all_result_rows_compared": true,
+        "extra_input_subsets": false,
+        "author_recipe_reproduced": false,
+        "whole_goal_complete": false
+      },
+      "native_audit": {
+        "cells": 200,
+        "features": 2000,
+        "graph_edges": 0,
+        "graph_self_loops_retained": 0,
+        "independent_variance_fit_marker_fit_or_neighbor_search": false,
+        "native_HVG_indices_compared": 0,
+        "numeric_bytes": 288000,
+        "numeric_values": 36000,
+        "operation": "MARKERS",
+        "original_missing_numeric_values_retained": 0,
+        "status": "PASS_COMPLETE_ORIGINAL_SCRAN_EXPORTED_RESULT_AUDIT",
+        "table_rows": 6000,
+        "tables": 3,
+        "variance_decomposition_relations_checked": 0,
+        "whole_goal_complete": false,
+        "zero_weight_edges_retained": 0
+      },
+      "complete": {
+        "edition": "1.34.0",
+        "operation": "MARKERS",
+        "producer": {
+          "bytes": 244986473,
+          "sha256": "9e9308c236de14710bebd8fe1cee8776195a09b6e6cb0e2cd8d7aac7f587aad7"
+        },
+        "status": "COMPLETE_SCOPED_ORIGINAL_SCRAN_OPERATION",
+        "whole_goal_complete": false
+      },
+      "raw_original_result": {
+        "bytes": 179336,
+        "sha256": "60ffe0837e16e15a0c5008de6367993b64080ab35527d7b29708fabe821ae6b5"
+      },
+      "source_namespace": 239
+    },
+    {
+      "case": "whole-markers-patient-block",
+      "exit_code": 0,
+      "request": {
+        "schema_version": 1,
+        "operation": "MARKERS",
+        "edition": "1.34.0",
+        "runtime_binding": "/home/runner/work/_temp/scran-binding/runtime-binding.json",
+        "input_sce_rds": "/home/runner/work/_temp/scran-controls/fixture/whole-sce.rds",
+        "assay": "logcounts",
+        "block_column": "patient",
+        "groups_column": "group",
+        "design_columns": [],
+        "reduced_dimension": null,
+        "model_arguments": {},
+        "hvg_arguments": {},
+        "graph_arguments": {},
+        "marker_arguments": {
+          "direction": "up"
+        },
+        "random_seed": 1234,
+        "maximum_cells": 1000000,
+        "maximum_features": 1000000,
+        "maximum_result_rows": 10000000,
+        "maximum_numeric_bytes": 536870912,
+        "process_limits": {
+          "wall_millis": 3600000,
+          "address_space_bytes": 17179869184,
+          "cpu_seconds": 3600,
+          "file_bytes": 2147483648,
+          "open_files": 1024,
+          "workspace_bytes": 21474836480,
+          "file_count": 20000,
+          "processes": 64,
+          "threads": 256,
+          "sampled_rss_bytes": 8589934592,
+          "monitor_millis": 500
+        }
+      },
+      "comparison": {
+        "status": "PASS_WHOLE_ORIGINAL_SCRAN_RESULT_COMPARISON",
+        "operation": "MARKERS",
+        "edition": "1.34.0",
+        "features": 2000,
+        "cells": 200,
+        "complete_typed_values_checked": 42027,
+        "original_metadata_curve_points_checked": 0,
+        "all_result_rows_compared": true,
+        "extra_input_subsets": false,
+        "author_recipe_reproduced": false,
+        "whole_goal_complete": false
+      },
+      "native_audit": {
+        "cells": 200,
+        "features": 2000,
+        "graph_edges": 0,
+        "graph_self_loops_retained": 0,
+        "independent_variance_fit_marker_fit_or_neighbor_search": false,
+        "native_HVG_indices_compared": 0,
+        "numeric_bytes": 288000,
+        "numeric_values": 36000,
+        "operation": "MARKERS",
+        "original_missing_numeric_values_retained": 0,
+        "status": "PASS_COMPLETE_ORIGINAL_SCRAN_EXPORTED_RESULT_AUDIT",
+        "table_rows": 6000,
+        "tables": 3,
+        "variance_decomposition_relations_checked": 0,
+        "whole_goal_complete": false,
+        "zero_weight_edges_retained": 0
+      },
+      "complete": {
+        "edition": "1.34.0",
+        "operation": "MARKERS",
+        "producer": {
+          "bytes": 244986473,
+          "sha256": "9e9308c236de14710bebd8fe1cee8776195a09b6e6cb0e2cd8d7aac7f587aad7"
+        },
+        "status": "COMPLETE_SCOPED_ORIGINAL_SCRAN_OPERATION",
+        "whole_goal_complete": false
+      },
+      "raw_original_result": {
+        "bytes": 180839,
+        "sha256": "6544f38f6d266ddb027002d43f442e7b422a584970ace8e5cc3ef49eb835ab13"
+      },
+      "source_namespace": 239
+    },
+    {
+      "case": "whole-markers-design",
+      "exit_code": 0,
+      "request": {
+        "schema_version": 1,
+        "operation": "MARKERS",
+        "edition": "1.34.0",
+        "runtime_binding": "/home/runner/work/_temp/scran-binding/runtime-binding.json",
+        "input_sce_rds": "/home/runner/work/_temp/scran-controls/fixture/whole-sce.rds",
+        "assay": "logcounts",
+        "block_column": null,
+        "groups_column": "group",
+        "design_columns": [
+          "covariate"
+        ],
+        "reduced_dimension": null,
+        "model_arguments": {},
+        "hvg_arguments": {},
+        "graph_arguments": {},
+        "marker_arguments": {
+          "direction": "up"
+        },
+        "random_seed": 1234,
+        "maximum_cells": 1000000,
+        "maximum_features": 1000000,
+        "maximum_result_rows": 10000000,
+        "maximum_numeric_bytes": 536870912,
+        "process_limits": {
+          "wall_millis": 3600000,
+          "address_space_bytes": 17179869184,
+          "cpu_seconds": 3600,
+          "file_bytes": 2147483648,
+          "open_files": 1024,
+          "workspace_bytes": 21474836480,
+          "file_count": 20000,
+          "processes": 64,
+          "threads": 256,
+          "sampled_rss_bytes": 8589934592,
+          "monitor_millis": 500
+        }
+      },
+      "comparison": {
+        "status": "PASS_WHOLE_ORIGINAL_SCRAN_RESULT_COMPARISON",
+        "operation": "MARKERS",
+        "edition": "1.34.0",
+        "features": 2000,
+        "cells": 200,
+        "complete_typed_values_checked": 42027,
+        "original_metadata_curve_points_checked": 0,
+        "all_result_rows_compared": true,
+        "extra_input_subsets": false,
+        "author_recipe_reproduced": false,
+        "whole_goal_complete": false
+      },
+      "native_audit": {
+        "cells": 200,
+        "features": 2000,
+        "graph_edges": 0,
+        "graph_self_loops_retained": 0,
+        "independent_variance_fit_marker_fit_or_neighbor_search": false,
+        "native_HVG_indices_compared": 0,
+        "numeric_bytes": 288000,
+        "numeric_values": 36000,
+        "operation": "MARKERS",
+        "original_missing_numeric_values_retained": 0,
+        "status": "PASS_COMPLETE_ORIGINAL_SCRAN_EXPORTED_RESULT_AUDIT",
+        "table_rows": 6000,
+        "tables": 3,
+        "variance_decomposition_relations_checked": 0,
+        "whole_goal_complete": false,
+        "zero_weight_edges_retained": 0
+      },
+      "complete": {
+        "edition": "1.34.0",
+        "operation": "MARKERS",
+        "producer": {
+          "bytes": 244986473,
+          "sha256": "9e9308c236de14710bebd8fe1cee8776195a09b6e6cb0e2cd8d7aac7f587aad7"
+        },
+        "status": "COMPLETE_SCOPED_ORIGINAL_SCRAN_OPERATION",
+        "whole_goal_complete": false
+      },
+      "raw_original_result": {
+        "bytes": 232976,
+        "sha256": "143a72f9dde030f34a661b37dc2c336e8bc3728367c2db57d2338a157f5b0ed7"
+      },
+      "source_namespace": 239
+    },
+    {
+      "case": "whole-markers-wilcox",
+      "exit_code": 0,
+      "request": {
+        "schema_version": 1,
+        "operation": "MARKERS",
+        "edition": "1.34.0",
+        "runtime_binding": "/home/runner/work/_temp/scran-binding/runtime-binding.json",
+        "input_sce_rds": "/home/runner/work/_temp/scran-controls/fixture/whole-sce.rds",
+        "assay": "logcounts",
+        "block_column": null,
+        "groups_column": "group",
+        "design_columns": [],
+        "reduced_dimension": null,
+        "model_arguments": {},
+        "hvg_arguments": {},
+        "graph_arguments": {},
+        "marker_arguments": {
+          "test.type": "wilcox"
+        },
+        "random_seed": 1234,
+        "maximum_cells": 1000000,
+        "maximum_features": 1000000,
+        "maximum_result_rows": 10000000,
+        "maximum_numeric_bytes": 536870912,
+        "process_limits": {
+          "wall_millis": 3600000,
+          "address_space_bytes": 17179869184,
+          "cpu_seconds": 3600,
+          "file_bytes": 2147483648,
+          "open_files": 1024,
+          "workspace_bytes": 21474836480,
+          "file_count": 20000,
+          "processes": 64,
+          "threads": 256,
+          "sampled_rss_bytes": 8589934592,
+          "monitor_millis": 500
+        }
+      },
+      "comparison": {
+        "status": "PASS_WHOLE_ORIGINAL_SCRAN_RESULT_COMPARISON",
+        "operation": "MARKERS",
+        "edition": "1.34.0",
+        "features": 2000,
+        "cells": 200,
+        "complete_typed_values_checked": 42027,
+        "original_metadata_curve_points_checked": 0,
+        "all_result_rows_compared": true,
+        "extra_input_subsets": false,
+        "author_recipe_reproduced": false,
+        "whole_goal_complete": false
+      },
+      "native_audit": {
+        "cells": 200,
+        "features": 2000,
+        "graph_edges": 0,
+        "graph_self_loops_retained": 0,
+        "independent_variance_fit_marker_fit_or_neighbor_search": false,
+        "native_HVG_indices_compared": 0,
+        "numeric_bytes": 288000,
+        "numeric_values": 36000,
+        "operation": "MARKERS",
+        "original_missing_numeric_values_retained": 0,
+        "status": "PASS_COMPLETE_ORIGINAL_SCRAN_EXPORTED_RESULT_AUDIT",
+        "table_rows": 6000,
+        "tables": 3,
+        "variance_decomposition_relations_checked": 0,
+        "whole_goal_complete": false,
+        "zero_weight_edges_retained": 0
+      },
+      "complete": {
+        "edition": "1.34.0",
+        "operation": "MARKERS",
+        "producer": {
+          "bytes": 244986473,
+          "sha256": "9e9308c236de14710bebd8fe1cee8776195a09b6e6cb0e2cd8d7aac7f587aad7"
+        },
+        "status": "COMPLETE_SCOPED_ORIGINAL_SCRAN_OPERATION",
+        "whole_goal_complete": false
+      },
+      "raw_original_result": {
+        "bytes": 132928,
+        "sha256": "c69c0abb1d8adc3dc1f834b472cb6b1a833cc30a51c6c3c9f1bdc3dc19931afb"
+      },
+      "source_namespace": 239
+    },
+    {
+      "case": "whole-markers-binom",
+      "exit_code": 0,
+      "request": {
+        "schema_version": 1,
+        "operation": "MARKERS",
+        "edition": "1.34.0",
+        "runtime_binding": "/home/runner/work/_temp/scran-binding/runtime-binding.json",
+        "input_sce_rds": "/home/runner/work/_temp/scran-controls/fixture/whole-sce.rds",
+        "assay": "logcounts",
+        "block_column": null,
+        "groups_column": "group",
+        "design_columns": [],
+        "reduced_dimension": null,
+        "model_arguments": {},
+        "hvg_arguments": {},
+        "graph_arguments": {},
+        "marker_arguments": {
+          "test.type": "binom"
+        },
+        "random_seed": 1234,
+        "maximum_cells": 1000000,
+        "maximum_features": 1000000,
+        "maximum_result_rows": 10000000,
+        "maximum_numeric_bytes": 536870912,
+        "process_limits": {
+          "wall_millis": 3600000,
+          "address_space_bytes": 17179869184,
+          "cpu_seconds": 3600,
+          "file_bytes": 2147483648,
+          "open_files": 1024,
+          "workspace_bytes": 21474836480,
+          "file_count": 20000,
+          "processes": 64,
+          "threads": 256,
+          "sampled_rss_bytes": 8589934592,
+          "monitor_millis": 500
+        }
+      },
+      "comparison": {
+        "status": "PASS_WHOLE_ORIGINAL_SCRAN_RESULT_COMPARISON",
+        "operation": "MARKERS",
+        "edition": "1.34.0",
+        "features": 2000,
+        "cells": 200,
+        "complete_typed_values_checked": 42027,
+        "original_metadata_curve_points_checked": 0,
+        "all_result_rows_compared": true,
+        "extra_input_subsets": false,
+        "author_recipe_reproduced": false,
+        "whole_goal_complete": false
+      },
+      "native_audit": {
+        "cells": 200,
+        "features": 2000,
+        "graph_edges": 0,
+        "graph_self_loops_retained": 0,
+        "independent_variance_fit_marker_fit_or_neighbor_search": false,
+        "native_HVG_indices_compared": 0,
+        "numeric_bytes": 288000,
+        "numeric_values": 36000,
+        "operation": "MARKERS",
+        "original_missing_numeric_values_retained": 0,
+        "status": "PASS_COMPLETE_ORIGINAL_SCRAN_EXPORTED_RESULT_AUDIT",
+        "table_rows": 6000,
+        "tables": 3,
+        "variance_decomposition_relations_checked": 0,
+        "whole_goal_complete": false,
+        "zero_weight_edges_retained": 0
+      },
+      "complete": {
+        "edition": "1.34.0",
+        "operation": "MARKERS",
+        "producer": {
+          "bytes": 244986473,
+          "sha256": "9e9308c236de14710bebd8fe1cee8776195a09b6e6cb0e2cd8d7aac7f587aad7"
+        },
+        "status": "COMPLETE_SCOPED_ORIGINAL_SCRAN_OPERATION",
+        "whole_goal_complete": false
+      },
+      "raw_original_result": {
+        "bytes": 88760,
+        "sha256": "f900c771ea41617ddb15a9fedf434ed57735cc937b84afc7909233eab600ed37"
+      },
+      "source_namespace": 239
+    },
+    {
+      "case": "negative-missing-runtime",
+      "exit_code": 3,
+      "request": {
+        "schema_version": 1,
+        "operation": "VARIANCE_HVG",
+        "edition": "1.34.0",
+        "runtime_binding": "/home/runner/work/_temp/scran-controls/missing-binding.json",
+        "input_sce_rds": "/home/runner/work/_temp/scran-controls/fixture/whole-sce.rds",
+        "assay": "logcounts",
+        "block_column": null,
+        "groups_column": null,
+        "design_columns": [],
+        "reduced_dimension": null,
+        "model_arguments": {},
+        "hvg_arguments": {
+          "n": null,
+          "prop": null,
+          "var.threshold": 0,
+          "fdr.threshold": 0.05
+        },
+        "graph_arguments": {},
+        "marker_arguments": {},
+        "random_seed": 1234,
+        "maximum_cells": 1000000,
+        "maximum_features": 1000000,
+        "maximum_result_rows": 10000000,
+        "maximum_numeric_bytes": 536870912,
+        "process_limits": {
+          "wall_millis": 3600000,
+          "address_space_bytes": 17179869184,
+          "cpu_seconds": 3600,
+          "file_bytes": 2147483648,
+          "open_files": 1024,
+          "workspace_bytes": 21474836480,
+          "file_count": 20000,
+          "processes": 64,
+          "threads": 256,
+          "sampled_rss_bytes": 8589934592,
+          "monitor_millis": 500
+        }
+      },
+      "failure": {
+        "cause": "org.jlinalg.cli.NextflowProcess$Unavailable: Missing permitted scran binding; export and separately prepare/bind the exact runtime, or skip dependent analysis",
+        "required_action": "Read WARNINGS.md, FAILURE.json, bundle/SOURCE-FAILURE.json, bundle/source/diagnostics.json and bundle/process/process.stderr. Missing, forbidden or unqualified prerequisites: SKIP3/exit3; skip dependent analysis and separately provide the permitted Linux x86_64 runtime. Keep local WSL disabled. Invalid data, integrity, process, capacity or numerical failure: FAIL2/exit2; no completed operation or result prefix is admitted. Diagnose before a NEW output. No source patches, input/identifier/nonfinite repairs, automatic design inference, input subsets, silent option/version changes or saved-binding refreshes. Retain original inputs and the actual producing JAR. Setup, saved verification and analysis are separate; analysis never installs or downloads packages.",
+        "status": "SKIP3_DEPENDENT_SCRAN_ANALYSIS_SKIPPED"
+      },
+      "source_failure": null,
+      "process_record": null,
+      "complete_operation": false
+    },
+    {
+      "case": "negative-missing-input",
+      "exit_code": 3,
+      "request": {
+        "schema_version": 1,
+        "operation": "VARIANCE_HVG",
+        "edition": "1.34.0",
+        "runtime_binding": "/home/runner/work/_temp/scran-binding/runtime-binding.json",
+        "input_sce_rds": "/home/runner/work/_temp/scran-controls/missing-input.rds",
+        "assay": "logcounts",
+        "block_column": null,
+        "groups_column": null,
+        "design_columns": [],
+        "reduced_dimension": null,
+        "model_arguments": {},
+        "hvg_arguments": {
+          "n": null,
+          "prop": null,
+          "var.threshold": 0,
+          "fdr.threshold": 0.05
+        },
+        "graph_arguments": {},
+        "marker_arguments": {},
+        "random_seed": 1234,
+        "maximum_cells": 1000000,
+        "maximum_features": 1000000,
+        "maximum_result_rows": 10000000,
+        "maximum_numeric_bytes": 536870912,
+        "process_limits": {
+          "wall_millis": 3600000,
+          "address_space_bytes": 17179869184,
+          "cpu_seconds": 3600,
+          "file_bytes": 2147483648,
+          "open_files": 1024,
+          "workspace_bytes": 21474836480,
+          "file_count": 20000,
+          "processes": 64,
+          "threads": 256,
+          "sampled_rss_bytes": 8589934592,
+          "monitor_millis": 500
+        }
+      },
+      "failure": {
+        "cause": "org.jlinalg.cli.NextflowProcess$Unavailable: Missing complete trusted input SCE RDS; supply the original whole input or skip dependent analysis",
+        "required_action": "Read WARNINGS.md, FAILURE.json, bundle/SOURCE-FAILURE.json, bundle/source/diagnostics.json and bundle/process/process.stderr. Missing, forbidden or unqualified prerequisites: SKIP3/exit3; skip dependent analysis and separately provide the permitted Linux x86_64 runtime. Keep local WSL disabled. Invalid data, integrity, process, capacity or numerical failure: FAIL2/exit2; no completed operation or result prefix is admitted. Diagnose before a NEW output. No source patches, input/identifier/nonfinite repairs, automatic design inference, input subsets, silent option/version changes or saved-binding refreshes. Retain original inputs and the actual producing JAR. Setup, saved verification and analysis are separate; analysis never installs or downloads packages.",
+        "status": "SKIP3_DEPENDENT_SCRAN_ANALYSIS_SKIPPED"
+      },
+      "source_failure": null,
+      "process_record": null,
+      "complete_operation": false
+    },
+    {
+      "case": "negative-unqualified-edition",
+      "exit_code": 3,
+      "request": {
+        "schema_version": 1,
+        "operation": "VARIANCE_HVG",
+        "edition": "9.99.0",
+        "runtime_binding": "/home/runner/work/_temp/scran-binding/runtime-binding.json",
+        "input_sce_rds": "/home/runner/work/_temp/scran-controls/fixture/whole-sce.rds",
+        "assay": "logcounts",
+        "block_column": null,
+        "groups_column": null,
+        "design_columns": [],
+        "reduced_dimension": null,
+        "model_arguments": {},
+        "hvg_arguments": {
+          "n": null,
+          "prop": null,
+          "var.threshold": 0,
+          "fdr.threshold": 0.05
+        },
+        "graph_arguments": {},
+        "marker_arguments": {},
+        "random_seed": 1234,
+        "maximum_cells": 1000000,
+        "maximum_features": 1000000,
+        "maximum_result_rows": 10000000,
+        "maximum_numeric_bytes": 536870912,
+        "process_limits": {
+          "wall_millis": 3600000,
+          "address_space_bytes": 17179869184,
+          "cpu_seconds": 3600,
+          "file_bytes": 2147483648,
+          "open_files": 1024,
+          "workspace_bytes": 21474836480,
+          "file_count": 20000,
+          "processes": 64,
+          "threads": 256,
+          "sampled_rss_bytes": 8589934592,
+          "monitor_millis": 500
+        }
+      },
+      "failure": {
+        "cause": "org.jlinalg.cli.NextflowProcess$Unavailable: scran edition has no supplied exact runtime profile; use an explicit supported edition without substitution",
+        "required_action": "Read WARNINGS.md, FAILURE.json, bundle/SOURCE-FAILURE.json, bundle/source/diagnostics.json and bundle/process/process.stderr. Missing, forbidden or unqualified prerequisites: SKIP3/exit3; skip dependent analysis and separately provide the permitted Linux x86_64 runtime. Keep local WSL disabled. Invalid data, integrity, process, capacity or numerical failure: FAIL2/exit2; no completed operation or result prefix is admitted. Diagnose before a NEW output. No source patches, input/identifier/nonfinite repairs, automatic design inference, input subsets, silent option/version changes or saved-binding refreshes. Retain original inputs and the actual producing JAR. Setup, saved verification and analysis are separate; analysis never installs or downloads packages.",
+        "status": "SKIP3_DEPENDENT_SCRAN_ANALYSIS_SKIPPED"
+      },
+      "source_failure": null,
+      "process_record": null,
+      "complete_operation": false
+    },
+    {
+      "case": "negative-duplicate-cell",
+      "exit_code": 2,
+      "request": {
+        "schema_version": 1,
+        "operation": "VARIANCE_HVG",
+        "edition": "1.34.0",
+        "runtime_binding": "/home/runner/work/_temp/scran-binding/runtime-binding.json",
+        "input_sce_rds": "/home/runner/work/_temp/scran-controls/fixture/duplicate-cell.rds",
+        "assay": "logcounts",
+        "block_column": null,
+        "groups_column": null,
+        "design_columns": [],
+        "reduced_dimension": null,
+        "model_arguments": {},
+        "hvg_arguments": {
+          "n": null,
+          "prop": null,
+          "var.threshold": 0,
+          "fdr.threshold": 0.05
+        },
+        "graph_arguments": {},
+        "marker_arguments": {},
+        "random_seed": 1234,
+        "maximum_cells": 1000000,
+        "maximum_features": 1000000,
+        "maximum_result_rows": 10000000,
+        "maximum_numeric_bytes": 536870912,
+        "process_limits": {
+          "wall_millis": 3600000,
+          "address_space_bytes": 17179869184,
+          "cpu_seconds": 3600,
+          "file_bytes": 2147483648,
+          "open_files": 1024,
+          "workspace_bytes": 21474836480,
+          "file_count": 20000,
+          "processes": 64,
+          "threads": 256,
+          "sampled_rss_bytes": 8589934592,
+          "monitor_millis": 500
+        }
+      },
+      "failure": {
+        "cause": "org.jlinalg.cli.NextflowProcess$UnexpectedExit: Original Nextflow process failed, exit 2",
+        "required_action": "Read WARNINGS.md, FAILURE.json, bundle/SOURCE-FAILURE.json, bundle/source/diagnostics.json and bundle/process/process.stderr. Missing, forbidden or unqualified prerequisites: SKIP3/exit3; skip dependent analysis and separately provide the permitted Linux x86_64 runtime. Keep local WSL disabled. Invalid data, integrity, process, capacity or numerical failure: FAIL2/exit2; no completed operation or result prefix is admitted. Diagnose before a NEW output. No source patches, input/identifier/nonfinite repairs, automatic design inference, input subsets, silent option/version changes or saved-binding refreshes. Retain original inputs and the actual producing JAR. Setup, saved verification and analysis are separate; analysis never installs or downloads packages.",
+        "status": "FAIL2_NO_COMPLETE_SCRAN_RESULT"
+      },
+      "source_failure": {
+        "status": "FAIL2_NO_COMPLETE_ORIGINAL_SCRAN_RESULT",
+        "cause": "!anyDuplicated(ids) is not TRUE",
+        "warnings": [],
+        "required_action": "Read raw diagnostics. Preserve complete input and raw/partial result. Diagnose before a NEW output. No source patches, identifier/nonfinite repairs, input subsets, silent option/version changes, automatic design inference or saved-binding refreshes."
+      },
+      "process_record": {
+        "command": [
+          "/usr/bin/setsid",
+          "/usr/bin/prlimit",
+          "--as=17179869184",
+          "--cpu=3600",
+          "--fsize=2147483648",
+          "--nofile=1024",
+          "--",
+          "/home/runner/work/_temp/scran-runtime/bin/Rscript",
+          "--vanilla",
+          "/home/runner/work/_temp/scran-controls/negative-duplicate-cell/analysis/bundle/workflow.R",
+          "/home/runner/work/_temp/scran-controls/negative-duplicate-cell/analysis/bundle"
+        ],
+        "elapsed_millis": 6807,
+        "error": "org.jlinalg.cli.NextflowProcess$UnexpectedExit: Original Nextflow process failed, exit 2",
+        "exit_code": 2,
+        "limits": {
+          "addressSpaceBytes": 17179869184,
+          "cpuSeconds": 3600,
+          "fileBytes": 2147483648,
+          "fileCount": 20000,
+          "monitorMillis": 500,
+          "openFiles": 1024,
+          "processes": 64,
+          "sampledRssBytes": 8589934592,
+          "threads": 256,
+          "wallMillis": 3600000,
+          "workspaceBytes": 21474836480
+        },
+        "owned_launcher_pid": 9350,
+        "owned_live_after_cleanup": [],
+        "owned_processes": [
+          {
+            "group": 9350,
+            "parent": 9325,
+            "pid": 9350,
+            "session": 9350,
+            "startTicks": 87020,
+            "state": "R"
+          }
+        ],
+        "peak_processes": 1,
+        "peak_sampled_rss_bytes": 706191360,
+        "peak_threads": 2,
+        "peak_workspace_bytes": 20902458,
+        "scope": "Hard per-process AS/CPU/file/nofile limits; wall/workspace/process/thread and sampled aggregate RSS checks. Sampled RSS is not a hard aggregate RSS bound.",
+        "status": "FAIL2-retained-no-result",
+        "suppressed": [],
+        "working_directory": "/home/runner/work/_temp/scran-controls/negative-duplicate-cell/analysis/workspace",
+        "workspace_root": "/home/runner/work/_temp/scran-controls/negative-duplicate-cell/analysis"
+      },
+      "complete_operation": false
+    },
+    {
+      "case": "negative-nonfinite-assay",
+      "exit_code": 2,
+      "request": {
+        "schema_version": 1,
+        "operation": "VARIANCE_HVG",
+        "edition": "1.34.0",
+        "runtime_binding": "/home/runner/work/_temp/scran-binding/runtime-binding.json",
+        "input_sce_rds": "/home/runner/work/_temp/scran-controls/fixture/nonfinite-assay.rds",
+        "assay": "logcounts",
+        "block_column": null,
+        "groups_column": null,
+        "design_columns": [],
+        "reduced_dimension": null,
+        "model_arguments": {},
+        "hvg_arguments": {
+          "n": null,
+          "prop": null,
+          "var.threshold": 0,
+          "fdr.threshold": 0.05
+        },
+        "graph_arguments": {},
+        "marker_arguments": {},
+        "random_seed": 1234,
+        "maximum_cells": 1000000,
+        "maximum_features": 1000000,
+        "maximum_result_rows": 10000000,
+        "maximum_numeric_bytes": 536870912,
+        "process_limits": {
+          "wall_millis": 3600000,
+          "address_space_bytes": 17179869184,
+          "cpu_seconds": 3600,
+          "file_bytes": 2147483648,
+          "open_files": 1024,
+          "workspace_bytes": 21474836480,
+          "file_count": 20000,
+          "processes": 64,
+          "threads": 256,
+          "sampled_rss_bytes": 8589934592,
+          "monitor_millis": 500
+        }
+      },
+      "failure": {
+        "cause": "org.jlinalg.cli.NextflowProcess$UnexpectedExit: Original Nextflow process failed, exit 2",
+        "required_action": "Read WARNINGS.md, FAILURE.json, bundle/SOURCE-FAILURE.json, bundle/source/diagnostics.json and bundle/process/process.stderr. Missing, forbidden or unqualified prerequisites: SKIP3/exit3; skip dependent analysis and separately provide the permitted Linux x86_64 runtime. Keep local WSL disabled. Invalid data, integrity, process, capacity or numerical failure: FAIL2/exit2; no completed operation or result prefix is admitted. Diagnose before a NEW output. No source patches, input/identifier/nonfinite repairs, automatic design inference, input subsets, silent option/version changes or saved-binding refreshes. Retain original inputs and the actual producing JAR. Setup, saved verification and analysis are separate; analysis never installs or downloads packages.",
+        "status": "FAIL2_NO_COMPLETE_SCRAN_RESULT"
+      },
+      "source_failure": {
+        "status": "FAIL2_NO_COMPLETE_ORIGINAL_SCRAN_RESULT",
+        "cause": "all(is.finite(values)) is not TRUE",
+        "warnings": [],
+        "required_action": "Read raw diagnostics. Preserve complete input and raw/partial result. Diagnose before a NEW output. No source patches, identifier/nonfinite repairs, input subsets, silent option/version changes, automatic design inference or saved-binding refreshes."
+      },
+      "process_record": {
+        "command": [
+          "/usr/bin/setsid",
+          "/usr/bin/prlimit",
+          "--as=17179869184",
+          "--cpu=3600",
+          "--fsize=2147483648",
+          "--nofile=1024",
+          "--",
+          "/home/runner/work/_temp/scran-runtime/bin/Rscript",
+          "--vanilla",
+          "/home/runner/work/_temp/scran-controls/negative-nonfinite-assay/analysis/bundle/workflow.R",
+          "/home/runner/work/_temp/scran-controls/negative-nonfinite-assay/analysis/bundle"
+        ],
+        "elapsed_millis": 6885,
+        "error": "org.jlinalg.cli.NextflowProcess$UnexpectedExit: Original Nextflow process failed, exit 2",
+        "exit_code": 2,
+        "limits": {
+          "addressSpaceBytes": 17179869184,
+          "cpuSeconds": 3600,
+          "fileBytes": 2147483648,
+          "fileCount": 20000,
+          "monitorMillis": 500,
+          "openFiles": 1024,
+          "processes": 64,
+          "sampledRssBytes": 8589934592,
+          "threads": 256,
+          "wallMillis": 3600000,
+          "workspaceBytes": 21474836480
+        },
+        "owned_launcher_pid": 9394,
+        "owned_live_after_cleanup": [],
+        "owned_processes": [
+          {
+            "group": 9394,
+            "parent": 9369,
+            "pid": 9394,
+            "session": 9394,
+            "startTicks": 88302,
+            "state": "R"
+          }
+        ],
+        "peak_processes": 1,
+        "peak_sampled_rss_bytes": 706461696,
+        "peak_threads": 2,
+        "peak_workspace_bytes": 20902462,
+        "scope": "Hard per-process AS/CPU/file/nofile limits; wall/workspace/process/thread and sampled aggregate RSS checks. Sampled RSS is not a hard aggregate RSS bound.",
+        "status": "FAIL2-retained-no-result",
+        "suppressed": [],
+        "working_directory": "/home/runner/work/_temp/scran-controls/negative-nonfinite-assay/analysis/workspace",
+        "workspace_root": "/home/runner/work/_temp/scran-controls/negative-nonfinite-assay/analysis"
+      },
+      "complete_operation": false
+    },
+    {
+      "case": "negative-not-sce",
+      "exit_code": 2,
+      "request": {
+        "schema_version": 1,
+        "operation": "VARIANCE_HVG",
+        "edition": "1.34.0",
+        "runtime_binding": "/home/runner/work/_temp/scran-binding/runtime-binding.json",
+        "input_sce_rds": "/home/runner/work/_temp/scran-controls/fixture/not-sce.rds",
+        "assay": "logcounts",
+        "block_column": null,
+        "groups_column": null,
+        "design_columns": [],
+        "reduced_dimension": null,
+        "model_arguments": {},
+        "hvg_arguments": {
+          "n": null,
+          "prop": null,
+          "var.threshold": 0,
+          "fdr.threshold": 0.05
+        },
+        "graph_arguments": {},
+        "marker_arguments": {},
+        "random_seed": 1234,
+        "maximum_cells": 1000000,
+        "maximum_features": 1000000,
+        "maximum_result_rows": 10000000,
+        "maximum_numeric_bytes": 536870912,
+        "process_limits": {
+          "wall_millis": 3600000,
+          "address_space_bytes": 17179869184,
+          "cpu_seconds": 3600,
+          "file_bytes": 2147483648,
+          "open_files": 1024,
+          "workspace_bytes": 21474836480,
+          "file_count": 20000,
+          "processes": 64,
+          "threads": 256,
+          "sampled_rss_bytes": 8589934592,
+          "monitor_millis": 500
+        }
+      },
+      "failure": {
+        "cause": "org.jlinalg.cli.NextflowProcess$UnexpectedExit: Original Nextflow process failed, exit 2",
+        "required_action": "Read WARNINGS.md, FAILURE.json, bundle/SOURCE-FAILURE.json, bundle/source/diagnostics.json and bundle/process/process.stderr. Missing, forbidden or unqualified prerequisites: SKIP3/exit3; skip dependent analysis and separately provide the permitted Linux x86_64 runtime. Keep local WSL disabled. Invalid data, integrity, process, capacity or numerical failure: FAIL2/exit2; no completed operation or result prefix is admitted. Diagnose before a NEW output. No source patches, input/identifier/nonfinite repairs, automatic design inference, input subsets, silent option/version changes or saved-binding refreshes. Retain original inputs and the actual producing JAR. Setup, saved verification and analysis are separate; analysis never installs or downloads packages.",
+        "status": "FAIL2_NO_COMPLETE_SCRAN_RESULT"
+      },
+      "source_failure": {
+        "status": "FAIL2_NO_COMPLETE_ORIGINAL_SCRAN_RESULT",
+        "cause": "is(input, \"SingleCellExperiment\") is not TRUE",
+        "warnings": [],
+        "required_action": "Read raw diagnostics. Preserve complete input and raw/partial result. Diagnose before a NEW output. No source patches, identifier/nonfinite repairs, input subsets, silent option/version changes, automatic design inference or saved-binding refreshes."
+      },
+      "process_record": {
+        "command": [
+          "/usr/bin/setsid",
+          "/usr/bin/prlimit",
+          "--as=17179869184",
+          "--cpu=3600",
+          "--fsize=2147483648",
+          "--nofile=1024",
+          "--",
+          "/home/runner/work/_temp/scran-runtime/bin/Rscript",
+          "--vanilla",
+          "/home/runner/work/_temp/scran-controls/negative-not-sce/analysis/bundle/workflow.R",
+          "/home/runner/work/_temp/scran-controls/negative-not-sce/analysis/bundle"
+        ],
+        "elapsed_millis": 6691,
+        "error": "org.jlinalg.cli.NextflowProcess$UnexpectedExit: Original Nextflow process failed, exit 2",
+        "exit_code": 2,
+        "limits": {
+          "addressSpaceBytes": 17179869184,
+          "cpuSeconds": 3600,
+          "fileBytes": 2147483648,
+          "fileCount": 20000,
+          "monitorMillis": 500,
+          "openFiles": 1024,
+          "processes": 64,
+          "sampledRssBytes": 8589934592,
+          "threads": 256,
+          "wallMillis": 3600000,
+          "workspaceBytes": 21474836480
+        },
+        "owned_launcher_pid": 9440,
+        "owned_live_after_cleanup": [],
+        "owned_processes": [
+          {
+            "group": 9440,
+            "parent": 9414,
+            "pid": 9440,
+            "session": 9440,
+            "startTicks": 89584,
+            "state": "R"
+          }
+        ],
+        "peak_processes": 1,
+        "peak_sampled_rss_bytes": 706306048,
+        "peak_threads": 2,
+        "peak_workspace_bytes": 18686449,
+        "scope": "Hard per-process AS/CPU/file/nofile limits; wall/workspace/process/thread and sampled aggregate RSS checks. Sampled RSS is not a hard aggregate RSS bound.",
+        "status": "FAIL2-retained-no-result",
+        "suppressed": [],
+        "working_directory": "/home/runner/work/_temp/scran-controls/negative-not-sce/analysis/workspace",
+        "workspace_root": "/home/runner/work/_temp/scran-controls/negative-not-sce/analysis"
+      },
+      "complete_operation": false
+    },
+    {
+      "case": "negative-missing-group-column",
+      "exit_code": 2,
+      "request": {
+        "schema_version": 1,
+        "operation": "MARKERS",
+        "edition": "1.34.0",
+        "runtime_binding": "/home/runner/work/_temp/scran-binding/runtime-binding.json",
+        "input_sce_rds": "/home/runner/work/_temp/scran-controls/fixture/whole-sce.rds",
+        "assay": "logcounts",
+        "block_column": null,
+        "groups_column": "missing-column",
+        "design_columns": [],
+        "reduced_dimension": null,
+        "model_arguments": {},
+        "hvg_arguments": {},
+        "graph_arguments": {},
+        "marker_arguments": {},
+        "random_seed": 1234,
+        "maximum_cells": 1000000,
+        "maximum_features": 1000000,
+        "maximum_result_rows": 10000000,
+        "maximum_numeric_bytes": 536870912,
+        "process_limits": {
+          "wall_millis": 3600000,
+          "address_space_bytes": 17179869184,
+          "cpu_seconds": 3600,
+          "file_bytes": 2147483648,
+          "open_files": 1024,
+          "workspace_bytes": 21474836480,
+          "file_count": 20000,
+          "processes": 64,
+          "threads": 256,
+          "sampled_rss_bytes": 8589934592,
+          "monitor_millis": 500
+        }
+      },
+      "failure": {
+        "cause": "org.jlinalg.cli.NextflowProcess$UnexpectedExit: Original Nextflow process failed, exit 2",
+        "required_action": "Read WARNINGS.md, FAILURE.json, bundle/SOURCE-FAILURE.json, bundle/source/diagnostics.json and bundle/process/process.stderr. Missing, forbidden or unqualified prerequisites: SKIP3/exit3; skip dependent analysis and separately provide the permitted Linux x86_64 runtime. Keep local WSL disabled. Invalid data, integrity, process, capacity or numerical failure: FAIL2/exit2; no completed operation or result prefix is admitted. Diagnose before a NEW output. No source patches, input/identifier/nonfinite repairs, automatic design inference, input subsets, silent option/version changes or saved-binding refreshes. Retain original inputs and the actual producing JAR. Setup, saved verification and analysis are separate; analysis never installs or downloads packages.",
+        "status": "FAIL2_NO_COMPLETE_SCRAN_RESULT"
+      },
+      "source_failure": {
+        "status": "FAIL2_NO_COMPLETE_ORIGINAL_SCRAN_RESULT",
+        "cause": "name %in% colnames(colData(input)) is not TRUE",
+        "warnings": [],
+        "required_action": "Read raw diagnostics. Preserve complete input and raw/partial result. Diagnose before a NEW output. No source patches, identifier/nonfinite repairs, input subsets, silent option/version changes, automatic design inference or saved-binding refreshes."
+      },
+      "process_record": {
+        "command": [
+          "/usr/bin/setsid",
+          "/usr/bin/prlimit",
+          "--as=17179869184",
+          "--cpu=3600",
+          "--fsize=2147483648",
+          "--nofile=1024",
+          "--",
+          "/home/runner/work/_temp/scran-runtime/bin/Rscript",
+          "--vanilla",
+          "/home/runner/work/_temp/scran-controls/negative-missing-group-column/analysis/bundle/workflow.R",
+          "/home/runner/work/_temp/scran-controls/negative-missing-group-column/analysis/bundle"
+        ],
+        "elapsed_millis": 6909,
+        "error": "org.jlinalg.cli.NextflowProcess$UnexpectedExit: Original Nextflow process failed, exit 2",
+        "exit_code": 2,
+        "limits": {
+          "addressSpaceBytes": 17179869184,
+          "cpuSeconds": 3600,
+          "fileBytes": 2147483648,
+          "fileCount": 20000,
+          "monitorMillis": 500,
+          "openFiles": 1024,
+          "processes": 64,
+          "sampledRssBytes": 8589934592,
+          "threads": 256,
+          "wallMillis": 3600000,
+          "workspaceBytes": 21474836480
+        },
+        "owned_launcher_pid": 9488,
+        "owned_live_after_cleanup": [],
+        "owned_processes": [
+          {
+            "group": 9488,
+            "parent": 9460,
+            "pid": 9488,
+            "session": 9488,
+            "startTicks": 90858,
+            "state": "R"
+          }
+        ],
+        "peak_processes": 1,
+        "peak_sampled_rss_bytes": 706289664,
+        "peak_threads": 2,
+        "peak_workspace_bytes": 20902352,
+        "scope": "Hard per-process AS/CPU/file/nofile limits; wall/workspace/process/thread and sampled aggregate RSS checks. Sampled RSS is not a hard aggregate RSS bound.",
+        "status": "FAIL2-retained-no-result",
+        "suppressed": [],
+        "working_directory": "/home/runner/work/_temp/scran-controls/negative-missing-group-column/analysis/workspace",
+        "workspace_root": "/home/runner/work/_temp/scran-controls/negative-missing-group-column/analysis"
+      },
+      "complete_operation": false
+    },
+    {
+      "case": "negative-confounded-design",
+      "exit_code": 2,
+      "request": {
+        "schema_version": 1,
+        "operation": "MARKERS",
+        "edition": "1.34.0",
+        "runtime_binding": "/home/runner/work/_temp/scran-binding/runtime-binding.json",
+        "input_sce_rds": "/home/runner/work/_temp/scran-controls/fixture/whole-sce.rds",
+        "assay": "logcounts",
+        "block_column": null,
+        "groups_column": "group",
+        "design_columns": [
+          "confounded"
+        ],
+        "reduced_dimension": null,
+        "model_arguments": {},
+        "hvg_arguments": {},
+        "graph_arguments": {},
+        "marker_arguments": {},
+        "random_seed": 1234,
+        "maximum_cells": 1000000,
+        "maximum_features": 1000000,
+        "maximum_result_rows": 10000000,
+        "maximum_numeric_bytes": 536870912,
+        "process_limits": {
+          "wall_millis": 3600000,
+          "address_space_bytes": 17179869184,
+          "cpu_seconds": 3600,
+          "file_bytes": 2147483648,
+          "open_files": 1024,
+          "workspace_bytes": 21474836480,
+          "file_count": 20000,
+          "processes": 64,
+          "threads": 256,
+          "sampled_rss_bytes": 8589934592,
+          "monitor_millis": 500
+        }
+      },
+      "failure": {
+        "cause": "org.jlinalg.cli.NextflowProcess$UnexpectedExit: Original Nextflow process failed, exit 2",
+        "required_action": "Read WARNINGS.md, FAILURE.json, bundle/SOURCE-FAILURE.json, bundle/source/diagnostics.json and bundle/process/process.stderr. Missing, forbidden or unqualified prerequisites: SKIP3/exit3; skip dependent analysis and separately provide the permitted Linux x86_64 runtime. Keep local WSL disabled. Invalid data, integrity, process, capacity or numerical failure: FAIL2/exit2; no completed operation or result prefix is admitted. Diagnose before a NEW output. No source patches, input/identifier/nonfinite repairs, automatic design inference, input subsets, silent option/version changes or saved-binding refreshes. Retain original inputs and the actual producing JAR. Setup, saved verification and analysis are separate; analysis never installs or downloads packages.",
+        "status": "FAIL2_NO_COMPLETE_SCRAN_RESULT"
+      },
+      "source_failure": {
+        "status": "FAIL2_NO_COMPLETE_ORIGINAL_SCRAN_RESULT",
+        "cause": "design matrix is not of full rank",
+        "warnings": [],
+        "required_action": "Read raw diagnostics. Preserve complete input and raw/partial result. Diagnose before a NEW output. No source patches, identifier/nonfinite repairs, input subsets, silent option/version changes, automatic design inference or saved-binding refreshes."
+      },
+      "process_record": {
+        "command": [
+          "/usr/bin/setsid",
+          "/usr/bin/prlimit",
+          "--as=17179869184",
+          "--cpu=3600",
+          "--fsize=2147483648",
+          "--nofile=1024",
+          "--",
+          "/home/runner/work/_temp/scran-runtime/bin/Rscript",
+          "--vanilla",
+          "/home/runner/work/_temp/scran-controls/negative-confounded-design/analysis/bundle/workflow.R",
+          "/home/runner/work/_temp/scran-controls/negative-confounded-design/analysis/bundle"
+        ],
+        "elapsed_millis": 6876,
+        "error": "org.jlinalg.cli.NextflowProcess$UnexpectedExit: Original Nextflow process failed, exit 2",
+        "exit_code": 2,
+        "limits": {
+          "addressSpaceBytes": 17179869184,
+          "cpuSeconds": 3600,
+          "fileBytes": 2147483648,
+          "fileCount": 20000,
+          "monitorMillis": 500,
+          "openFiles": 1024,
+          "processes": 64,
+          "sampledRssBytes": 8589934592,
+          "threads": 256,
+          "wallMillis": 3600000,
+          "workspaceBytes": 21474836480
+        },
+        "owned_launcher_pid": 9532,
+        "owned_live_after_cleanup": [],
+        "owned_processes": [
+          {
+            "group": 9532,
+            "parent": 9508,
+            "pid": 9532,
+            "session": 9532,
+            "startTicks": 92142,
+            "state": "R"
+          }
+        ],
+        "peak_processes": 1,
+        "peak_sampled_rss_bytes": 706174976,
+        "peak_threads": 2,
+        "peak_workspace_bytes": 20902745,
+        "scope": "Hard per-process AS/CPU/file/nofile limits; wall/workspace/process/thread and sampled aggregate RSS checks. Sampled RSS is not a hard aggregate RSS bound.",
+        "status": "FAIL2-retained-no-result",
+        "suppressed": [],
+        "working_directory": "/home/runner/work/_temp/scran-controls/negative-confounded-design/analysis/workspace",
+        "workspace_root": "/home/runner/work/_temp/scran-controls/negative-confounded-design/analysis"
+      },
+      "complete_operation": false
+    },
+    {
+      "case": "negative-whole-cell-capacity",
+      "exit_code": 2,
+      "request": {
+        "schema_version": 1,
+        "operation": "VARIANCE_HVG",
+        "edition": "1.34.0",
+        "runtime_binding": "/home/runner/work/_temp/scran-binding/runtime-binding.json",
+        "input_sce_rds": "/home/runner/work/_temp/scran-controls/fixture/whole-sce.rds",
+        "assay": "logcounts",
+        "block_column": null,
+        "groups_column": null,
+        "design_columns": [],
+        "reduced_dimension": null,
+        "model_arguments": {},
+        "hvg_arguments": {
+          "n": null,
+          "prop": null,
+          "var.threshold": 0,
+          "fdr.threshold": 0.05
+        },
+        "graph_arguments": {},
+        "marker_arguments": {},
+        "random_seed": 1234,
+        "maximum_cells": 1,
+        "maximum_features": 1000000,
+        "maximum_result_rows": 10000000,
+        "maximum_numeric_bytes": 536870912,
+        "process_limits": {
+          "wall_millis": 3600000,
+          "address_space_bytes": 17179869184,
+          "cpu_seconds": 3600,
+          "file_bytes": 2147483648,
+          "open_files": 1024,
+          "workspace_bytes": 21474836480,
+          "file_count": 20000,
+          "processes": 64,
+          "threads": 256,
+          "sampled_rss_bytes": 8589934592,
+          "monitor_millis": 500
+        }
+      },
+      "failure": {
+        "cause": "org.jlinalg.cli.NextflowProcess$UnexpectedExit: Original Nextflow process failed, exit 2",
+        "required_action": "Read WARNINGS.md, FAILURE.json, bundle/SOURCE-FAILURE.json, bundle/source/diagnostics.json and bundle/process/process.stderr. Missing, forbidden or unqualified prerequisites: SKIP3/exit3; skip dependent analysis and separately provide the permitted Linux x86_64 runtime. Keep local WSL disabled. Invalid data, integrity, process, capacity or numerical failure: FAIL2/exit2; no completed operation or result prefix is admitted. Diagnose before a NEW output. No source patches, input/identifier/nonfinite repairs, automatic design inference, input subsets, silent option/version changes or saved-binding refreshes. Retain original inputs and the actual producing JAR. Setup, saved verification and analysis are separate; analysis never installs or downloads packages.",
+        "status": "FAIL2_NO_COMPLETE_SCRAN_RESULT"
+      },
+      "source_failure": {
+        "status": "FAIL2_NO_COMPLETE_ORIGINAL_SCRAN_RESULT",
+        "cause": "ncol(input) <= request$maximum_cells is not TRUE",
+        "warnings": [],
+        "required_action": "Read raw diagnostics. Preserve complete input and raw/partial result. Diagnose before a NEW output. No source patches, identifier/nonfinite repairs, input subsets, silent option/version changes, automatic design inference or saved-binding refreshes."
+      },
+      "process_record": {
+        "command": [
+          "/usr/bin/setsid",
+          "/usr/bin/prlimit",
+          "--as=17179869184",
+          "--cpu=3600",
+          "--fsize=2147483648",
+          "--nofile=1024",
+          "--",
+          "/home/runner/work/_temp/scran-runtime/bin/Rscript",
+          "--vanilla",
+          "/home/runner/work/_temp/scran-controls/negative-whole-cell-capacity/analysis/bundle/workflow.R",
+          "/home/runner/work/_temp/scran-controls/negative-whole-cell-capacity/analysis/bundle"
+        ],
+        "elapsed_millis": 6736,
+        "error": "org.jlinalg.cli.NextflowProcess$UnexpectedExit: Original Nextflow process failed, exit 2",
+        "exit_code": 2,
+        "limits": {
+          "addressSpaceBytes": 17179869184,
+          "cpuSeconds": 3600,
+          "fileBytes": 2147483648,
+          "fileCount": 20000,
+          "monitorMillis": 500,
+          "openFiles": 1024,
+          "processes": 64,
+          "sampledRssBytes": 8589934592,
+          "threads": 256,
+          "wallMillis": 3600000,
+          "workspaceBytes": 21474836480
+        },
+        "owned_launcher_pid": 9576,
+        "owned_live_after_cleanup": [],
+        "owned_processes": [
+          {
+            "group": 9576,
+            "parent": 9552,
+            "pid": 9576,
+            "session": 9576,
+            "startTicks": 93442,
+            "state": "R"
+          }
+        ],
+        "peak_processes": 1,
+        "peak_sampled_rss_bytes": 708501504,
+        "peak_threads": 2,
+        "peak_workspace_bytes": 20902491,
+        "scope": "Hard per-process AS/CPU/file/nofile limits; wall/workspace/process/thread and sampled aggregate RSS checks. Sampled RSS is not a hard aggregate RSS bound.",
+        "status": "FAIL2-retained-no-result",
+        "suppressed": [],
+        "working_directory": "/home/runner/work/_temp/scran-controls/negative-whole-cell-capacity/analysis/workspace",
+        "workspace_root": "/home/runner/work/_temp/scran-controls/negative-whole-cell-capacity/analysis"
+      },
+      "complete_operation": false
+    },
+    {
+      "case": "negative-whole-result-capacity",
+      "exit_code": 2,
+      "request": {
+        "schema_version": 1,
+        "operation": "VARIANCE_HVG",
+        "edition": "1.34.0",
+        "runtime_binding": "/home/runner/work/_temp/scran-binding/runtime-binding.json",
+        "input_sce_rds": "/home/runner/work/_temp/scran-controls/fixture/whole-sce.rds",
+        "assay": "logcounts",
+        "block_column": null,
+        "groups_column": null,
+        "design_columns": [],
+        "reduced_dimension": null,
+        "model_arguments": {},
+        "hvg_arguments": {
+          "n": null,
+          "prop": null,
+          "var.threshold": 0,
+          "fdr.threshold": 0.05
+        },
+        "graph_arguments": {},
+        "marker_arguments": {},
+        "random_seed": 1234,
+        "maximum_cells": 1000000,
+        "maximum_features": 1000000,
+        "maximum_result_rows": 1,
+        "maximum_numeric_bytes": 536870912,
+        "process_limits": {
+          "wall_millis": 3600000,
+          "address_space_bytes": 17179869184,
+          "cpu_seconds": 3600,
+          "file_bytes": 2147483648,
+          "open_files": 1024,
+          "workspace_bytes": 21474836480,
+          "file_count": 20000,
+          "processes": 64,
+          "threads": 256,
+          "sampled_rss_bytes": 8589934592,
+          "monitor_millis": 500
+        }
+      },
+      "failure": {
+        "cause": "org.jlinalg.cli.NextflowProcess$UnexpectedExit: Original Nextflow process failed, exit 2",
+        "required_action": "Read WARNINGS.md, FAILURE.json, bundle/SOURCE-FAILURE.json, bundle/source/diagnostics.json and bundle/process/process.stderr. Missing, forbidden or unqualified prerequisites: SKIP3/exit3; skip dependent analysis and separately provide the permitted Linux x86_64 runtime. Keep local WSL disabled. Invalid data, integrity, process, capacity or numerical failure: FAIL2/exit2; no completed operation or result prefix is admitted. Diagnose before a NEW output. No source patches, input/identifier/nonfinite repairs, automatic design inference, input subsets, silent option/version changes or saved-binding refreshes. Retain original inputs and the actual producing JAR. Setup, saved verification and analysis are separate; analysis never installs or downloads packages.",
+        "status": "FAIL2_NO_COMPLETE_SCRAN_RESULT"
+      },
+      "source_failure": {
+        "status": "FAIL2_NO_COMPLETE_ORIGINAL_SCRAN_RESULT",
+        "cause": "total.rows <= request$maximum_result_rows is not TRUE",
+        "warnings": [],
+        "required_action": "Read raw diagnostics. Preserve complete input and raw/partial result. Diagnose before a NEW output. No source patches, identifier/nonfinite repairs, input subsets, silent option/version changes, automatic design inference or saved-binding refreshes."
+      },
+      "process_record": {
+        "command": [
+          "/usr/bin/setsid",
+          "/usr/bin/prlimit",
+          "--as=17179869184",
+          "--cpu=3600",
+          "--fsize=2147483648",
+          "--nofile=1024",
+          "--",
+          "/home/runner/work/_temp/scran-runtime/bin/Rscript",
+          "--vanilla",
+          "/home/runner/work/_temp/scran-controls/negative-whole-result-capacity/analysis/bundle/workflow.R",
+          "/home/runner/work/_temp/scran-controls/negative-whole-result-capacity/analysis/bundle"
+        ],
+        "elapsed_millis": 7457,
+        "error": "org.jlinalg.cli.NextflowProcess$UnexpectedExit: Original Nextflow process failed, exit 2",
+        "exit_code": 2,
+        "limits": {
+          "addressSpaceBytes": 17179869184,
+          "cpuSeconds": 3600,
+          "fileBytes": 2147483648,
+          "fileCount": 20000,
+          "monitorMillis": 500,
+          "openFiles": 1024,
+          "processes": 64,
+          "sampledRssBytes": 8589934592,
+          "threads": 256,
+          "wallMillis": 3600000,
+          "workspaceBytes": 21474836480
+        },
+        "owned_launcher_pid": 9620,
+        "owned_live_after_cleanup": [],
+        "owned_processes": [
+          {
+            "group": 9620,
+            "parent": 9596,
+            "pid": 9620,
+            "session": 9620,
+            "startTicks": 94717,
+            "state": "R"
+          }
+        ],
+        "peak_processes": 1,
+        "peak_sampled_rss_bytes": 727138304,
+        "peak_threads": 2,
+        "peak_workspace_bytes": 22344425,
+        "scope": "Hard per-process AS/CPU/file/nofile limits; wall/workspace/process/thread and sampled aggregate RSS checks. Sampled RSS is not a hard aggregate RSS bound.",
+        "status": "FAIL2-retained-no-result",
+        "suppressed": [],
+        "working_directory": "/home/runner/work/_temp/scran-controls/negative-whole-result-capacity/analysis/workspace",
+        "workspace_root": "/home/runner/work/_temp/scran-controls/negative-whole-result-capacity/analysis"
+      },
+      "complete_operation": false
+    },
+    {
+      "case": "negative-owned-process-wall",
+      "exit_code": 2,
+      "request": {
+        "schema_version": 1,
+        "operation": "VARIANCE_HVG",
+        "edition": "1.34.0",
+        "runtime_binding": "/home/runner/work/_temp/scran-binding/runtime-binding.json",
+        "input_sce_rds": "/home/runner/work/_temp/scran-controls/fixture/whole-sce.rds",
+        "assay": "logcounts",
+        "block_column": null,
+        "groups_column": null,
+        "design_columns": [],
+        "reduced_dimension": null,
+        "model_arguments": {},
+        "hvg_arguments": {
+          "n": null,
+          "prop": null,
+          "var.threshold": 0,
+          "fdr.threshold": 0.05
+        },
+        "graph_arguments": {},
+        "marker_arguments": {},
+        "random_seed": 1234,
+        "maximum_cells": 1000000,
+        "maximum_features": 1000000,
+        "maximum_result_rows": 10000000,
+        "maximum_numeric_bytes": 536870912,
+        "process_limits": {
+          "wall_millis": 100,
+          "address_space_bytes": 17179869184,
+          "cpu_seconds": 3600,
+          "file_bytes": 2147483648,
+          "open_files": 1024,
+          "workspace_bytes": 21474836480,
+          "file_count": 20000,
+          "processes": 64,
+          "threads": 256,
+          "sampled_rss_bytes": 8589934592,
+          "monitor_millis": 500
+        }
+      },
+      "failure": {
+        "cause": "java.io.IOException: Nextflow wall-time capacity exceeded",
+        "required_action": "Read WARNINGS.md, FAILURE.json, bundle/SOURCE-FAILURE.json, bundle/source/diagnostics.json and bundle/process/process.stderr. Missing, forbidden or unqualified prerequisites: SKIP3/exit3; skip dependent analysis and separately provide the permitted Linux x86_64 runtime. Keep local WSL disabled. Invalid data, integrity, process, capacity or numerical failure: FAIL2/exit2; no completed operation or result prefix is admitted. Diagnose before a NEW output. No source patches, input/identifier/nonfinite repairs, automatic design inference, input subsets, silent option/version changes or saved-binding refreshes. Retain original inputs and the actual producing JAR. Setup, saved verification and analysis are separate; analysis never installs or downloads packages.",
+        "status": "FAIL2_NO_COMPLETE_SCRAN_RESULT"
+      },
+      "source_failure": null,
+      "process_record": {
+        "command": [
+          "/usr/bin/setsid",
+          "/usr/bin/prlimit",
+          "--as=17179869184",
+          "--cpu=3600",
+          "--fsize=2147483648",
+          "--nofile=1024",
+          "--",
+          "/home/runner/work/_temp/scran-runtime/bin/Rscript",
+          "--vanilla",
+          "/home/runner/work/_temp/scran-controls/negative-owned-process-wall/analysis/bundle/workflow.R",
+          "/home/runner/work/_temp/scran-controls/negative-owned-process-wall/analysis/bundle"
+        ],
+        "elapsed_millis": 3089,
+        "error": "java.io.IOException: Nextflow wall-time capacity exceeded",
+        "limits": {
+          "addressSpaceBytes": 17179869184,
+          "cpuSeconds": 3600,
+          "fileBytes": 2147483648,
+          "fileCount": 20000,
+          "monitorMillis": 500,
+          "openFiles": 1024,
+          "processes": 64,
+          "sampledRssBytes": 8589934592,
+          "threads": 256,
+          "wallMillis": 100,
+          "workspaceBytes": 21474836480
+        },
+        "owned_launcher_pid": 9667,
+        "owned_live_after_cleanup": [],
+        "owned_processes": [
+          {
+            "group": 9667,
+            "parent": 9642,
+            "pid": 9667,
+            "session": 9667,
+            "startTicks": 96058,
+            "state": "R"
+          }
+        ],
+        "peak_processes": 1,
+        "peak_sampled_rss_bytes": 153169920,
+        "peak_threads": 1,
+        "peak_workspace_bytes": 16843912,
+        "scope": "Hard per-process AS/CPU/file/nofile limits; wall/workspace/process/thread and sampled aggregate RSS checks. Sampled RSS is not a hard aggregate RSS bound.",
+        "status": "FAIL2-retained-no-result",
+        "suppressed": [],
+        "working_directory": "/home/runner/work/_temp/scran-controls/negative-owned-process-wall/analysis/workspace",
+        "workspace_root": "/home/runner/work/_temp/scran-controls/negative-owned-process-wall/analysis"
+      },
+      "complete_operation": false
+    }
+  ],
+  "positive_cases": 14,
+  "negative_cases": 11,
+  "files": {
+    ".github/workflows/scran-editions-validation.yml": {
+      "bytes": 4821,
+      "sha256": "e762a9eb30e95ed94ecee89d621583a1c55227b3819c44d05cedc7973a24fd5e"
+    },
+    ".github/workflows/scran-workflow-validation.yml": {
+      "bytes": 4247,
+      "sha256": "6de456c3d129fa0ed1baa39ab6bc477d21992ef381b26c8202623b8b67176fcc"
+    },
+    "src/main/java/org/jlinalg/cli/ScranAudit.java": {
+      "bytes": 11619,
+      "sha256": "fa6accf0e7718417d446689ef56e04aa3fc5b1f31dc5447055472a1089123f4a"
+    },
+    "src/main/java/org/jlinalg/cli/ScranRequest.java": {
+      "bytes": 5548,
+      "sha256": "1fd0f34e6365300e32722398e8cc822f2e8c1eafb2d66a7f087f69e448f0c2f5"
+    },
+    "src/main/java/org/jlinalg/cli/ScranRuntime.java": {
+      "bytes": 4168,
+      "sha256": "bd00c798530ee70e756432a7e3f461c8682456c9f861124693c633438cf44d90"
+    },
+    "src/main/java/org/jlinalg/cli/ScranToolsCli.java": {
+      "bytes": 17597,
+      "sha256": "fd26d03db9eff3fc59e9186367ae723384bf64cdc295415e4c7c19c504998a6a"
+    },
+    "src/main/resources/org/jlinalg/omics/scran/.gitattributes": {
+      "bytes": 44,
+      "sha256": "9326f5822389443ac15c5e061c16635db383deb4091b33f2a3fc58245ab98d23"
+    },
+    "src/main/resources/org/jlinalg/omics/scran/DelayedMatrixStats_1.28.1.tar.gz": {
+      "bytes": 274322,
+      "sha256": "408c686986840bf185b0544ccd1b2818e4e2f8e466323e77305be9ceb1bda528"
+    },
+    "src/main/resources/org/jlinalg/omics/scran/LICENSE-GPL-3.0.txt": {
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    "src/main/resources/org/jlinalg/omics/scran/LICENSE-MIT-DEPENDENCIES.txt": {
+      "bytes": 1304,
+      "sha256": "e50340bfe817ace804ece99ddeabe8833cf1571bb5e24849f692d5354cf2c3e4"
+    },
+    "src/main/resources/org/jlinalg/omics/scran/LOCK.json": {
+      "bytes": 13893,
+      "sha256": "9f82f0c2d0d950d105d205585f0f4a91100cd87758b60794b042451a6ef917bb"
+    },
+    "src/main/resources/org/jlinalg/omics/scran/SETUP.md": {
+      "bytes": 5732,
+      "sha256": "5619654c09a6e28d57b95e011b8275bca51d13c3919883b656edce6813f944f4"
+    },
+    "src/main/resources/org/jlinalg/omics/scran/SOURCE.json": {
+      "bytes": 3433,
+      "sha256": "9f3821cdedfbac5bda5dbf97e2d3953804661f80f070bde94d13e53becb7217f"
+    },
+    "src/main/resources/org/jlinalg/omics/scran/bind_runtime.py": {
+      "bytes": 4706,
+      "sha256": "62c475e4d0b403727b7f431db5f6f21b32ba20e248c57e3a976a70da96434e66"
+    },
+    "src/main/resources/org/jlinalg/omics/scran/dependencies-explicit.txt": {
+      "bytes": 26990,
+      "sha256": "0016eb80f5f5087012bf494a7f0341472dc96c3b2ffe9a4c5defcb8a229866aa"
+    },
+    "src/main/resources/org/jlinalg/omics/scran/native_export.R": {
+      "bytes": 4749,
+      "sha256": "f1504205b6692b5e93dc9c574358f49eecd5549c0d5745908b3f3a97f914dd14"
+    },
+    "src/main/resources/org/jlinalg/omics/scran/original_guard.R": {
+      "bytes": 8102,
+      "sha256": "349202590e2c68345c4e4e32730d3fd84930fd9e41e8cf7cfc1f5779e68dd68b"
+    },
+    "src/main/resources/org/jlinalg/omics/scran/prepare_runtime.py": {
+      "bytes": 6074,
+      "sha256": "ee8acabe640f3450164f3dc61ffe42f1f7005476f81d38e10ff446c8406a12a7"
+    },
+    "src/main/resources/org/jlinalg/omics/scran/probe.R": {
+      "bytes": 1271,
+      "sha256": "dc26a98d8bf1236553867a96e4d43405e3e7f89b97f94d54eacfd114c8f5c249"
+    },
+    "src/main/resources/org/jlinalg/omics/scran/request-example.json": {
+      "bytes": 1011,
+      "sha256": "8c870fcc6b10b18af4968f0bf8b4101c06ec337ee15e89b64df2cfd1cf176ec4"
+    },
+    "src/main/resources/org/jlinalg/omics/scran/scran_1.28.2.tar.gz": {
+      "bytes": 1802312,
+      "sha256": "adcae27f5a2411c86b5781c9d3d8fef4ecfd675e4e004fd1957a6747822e45d1"
+    },
+    "src/main/resources/org/jlinalg/omics/scran/scran_1.30.2.tar.gz": {
+      "bytes": 1802446,
+      "sha256": "7adf3d32a8dabecc4ebe08bc076604d98a372a5330b8cef5eac8a2d63c296419"
+    },
+    "src/main/resources/org/jlinalg/omics/scran/scran_1.34.0.tar.gz": {
+      "bytes": 1849559,
+      "sha256": "3b7b4e1d827e79f063aed2c79b58f54106e059008c9dac4bcac89fb5cad625be"
+    },
+    "src/main/resources/org/jlinalg/omics/scran/sparseMatrixStats_1.18.0.tar.gz": {
+      "bytes": 706413,
+      "sha256": "e5e090a99995246b0e93e14c11de01694e57cccec277820ae82bd0ebf915b73e"
+    },
+    "src/main/resources/org/jlinalg/omics/scran/workflow.R": {
+      "bytes": 7230,
+      "sha256": "5ae699eb0f5c41d5dd031d50878843464ac440d7e5ff4d8108be24c243e4b852"
+    },
+    "tools/literature/scran/GenericDefinitionTest.R": {
+      "bytes": 1386,
+      "sha256": "73c81a4d5abb9b3631529d8dca71c141aa22e64ef0fec3fc1b80e023a77bbb4c"
+    },
+    "tools/literature/scran/WholeWorkflowControls.R": {
+      "bytes": 6317,
+      "sha256": "88c33c3064c0a20b1cec94cd1c545f4d92de7bfdc5bde81dabbdc2373f7d5343"
+    },
+    "tools/literature/scran/workflow_controls.py": {
+      "bytes": 10995,
+      "sha256": "14a4d87f171a9897716d0f09755e876d54a336c8ead221fb00ac860f596f0dda"
+    }
+  },
+  "author_recipe_reproduced": false,
+  "whole_goal_complete": false
+}
