@@ -103,3 +103,16 @@ Check the committed source and scoped qualification without installing anything:
 ```text
 python3 tools/literature/nfcore_container/verify_qualification.py
 ```
+
+## Development-output cleanup
+
+After validation and main publication, cleanup removed20 verified generated
+local targets (718362162 logical bytes), including development JARs, compiler
+outputs, duplicate kits, logs and downloaded CI metadata ZIPs. D: free space
+increased by747061248 bytes during the measured interval; unrelated concurrent
+activity is included. Required runtimes, actual study data and original inputs
+remain intact. Two own terminal CI metadata artifacts totaling63613 bytes were
+also retired. The compact qualification, original inventory, source fixture and
+recovery commands remain committed. See the
+[cleanup receipt](literature/nfcore-container-setup-validation/CLEANUP-20261201.json)
+and [retirement receipt](literature/nfcore-container-setup-validation/ARTIFACT-RETIREMENT.json).

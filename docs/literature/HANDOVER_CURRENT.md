@@ -1,3 +1,104 @@
+# Current checkpoint: reproducible nf-core container provider (2026-12-01)
+
+The full 250-paper implementation goal remains active. The current catalog is
+250 frozen papers,456 named labels,495 provider definitions and2751 observations:
+2097 reviewed uses,654 pending,207 scoped families (38 native,169 upstream),
+230 missing labels and6 remaining method overlaps. The current authority is
+`tools/literature/bolt_lmm_workflow_catalog.py`, with1009 checksum entries. Earlier
+counts and instructions below are retained history.
+
+The qualified BOLT-LMM workflow and its three source-role reviews are admitted.
+Its complete9-job original control covers37385 rows; the three raw near-name
+editions remain null, with supporting2.1/2.3.4 provenance kept separately. See
+[the catalog scope](../bolt-lmm-catalog.md). Do not re-credit its native audit
+helpers or repeat its already completed catalog transition.
+
+A new Java-exported kit reconstructs the exact private Apptainer1.5.5-1 provider
+already required by the nf-core adapters. Producing source commit:
+`80bb31ab7151d013bb312cb48df8abd8e519a333`. See
+[setup and required actions](../nfcore-container-setup.md),
+[qualification](nfcore-container-setup-validation/QUALIFICATION.json), and
+`python -B tools/literature/nfcore_container/verify_qualification.py`.
+
+The observed Ubuntu22.04 runner reproduced all350 entries, including281 regular
+files/163798052 bytes. Independent GNU SHA256 checked every original file. All11
+packaged controls passed (6 positive,2 SKIP3,3 FAIL2);12 Python tests and2 Java
+export/no-overwrite tests passed on both Linux jobs. Windows also passed actual
+JAR export and standalone read-only planning. The kit uses the unchanged upstream
+installer, an exact RPM,22 fixed dependency RPMs and9 captured repository
+responses; it never resolves newer packages from a live directory listing.
+
+**Ubuntu24.04 observed restriction:** unprivileged mapping failed with
+`unshare: write failed /proc/self/uid_map: Operation not permitted`. Preparation
+correctly returned SKIP3 before runtime installation; that job and the overall
+CI run remain recorded as failures. Use an approved namespace-capable host,
+such as the validated Ubuntu22 runner profile, or keep dependent analysis
+skipped. No local WSL, host-security change or version substitution is allowed.
+This is prerequisite qualification only: no source-image execution, omics
+analysis, whole nf-core family or additional catalog/review credit is admitted.
+
+## Next work toward the full goal
+
+1. Continue higher-impact nf-core execution qualification on an allowed Linux
+   host. The new setup kit removes the old runtime-reconstruction gap. Prepare
+   the exact source/Nextflow engine and every image separately, then exercise the
+   current typed workflows. For Hi-C2.1.0, the14 locked images total2150473852
+   bytes; image namespace health and the full graph still need their own checks.
+   The existing Hi-C control used the complete500000-pair yeast reference,
+   HindIII, both TAD callers and `hicpro_maps=false`. A control using the reported
+   Arima/HiCExplorer/MAPQ10 choices is useful next; it would not reproduce P228's
+   GRCh38 cohort or resolve its separate HiC-Pro attribution. Preserve all source
+   NaNs, failed attempts, empty calls and complete input populations.
+2. Review the existing typed ChIP/ATAC, RNA-splicing, Hi-C and eager qualifications
+   before implementing duplicate wrappers. The six-paper source review already
+   covers ten distinct branches and earns no new review credit. A consolidated
+   catalog admission needs current source/producer compatibility and explicit
+   per-branch coverage; a generic runner or setup receipt alone is insufficient.
+   rnasplice's paired-order control, its STAR2.7.10a versus reported2.7.9a conflict,
+   unreported pipeline editions and author recipes remain distinct gaps.
+3. Keep the other230 missing labels and654 pending source-use reviews in scope.
+   Prioritize usable high-impact tools, native Java where practical and tested
+   original adapters where appropriate. Cell Ranger/ARC stay excluded;
+   MaxQuant/Andromeda/MaxDIA runtime analyses stay skipped/pending. FINEMAP's
+   additional terms remain unanswered. GATK3.8 permission does not cover GATK3.5.
+
+Do not execute the historical nf-core private helpers or
+`validate_nfcore_engine.py` on this Windows workstation: they can invoke the
+removed `JLinAlg-Omics-SAIGE-20261026` WSL distribution. Use the new Linux-only
+setup and an allowed remote Linux execution path. The original six-paper audit,
+old engine/source/runtime records and older qualifications remain reference
+material with their original scope.
+
+## Publication, cleanup and preservation
+
+Source, scoped qualification and artifact retirement are published to GitHub
+main. No release/tag or development literature Pages publication is included.
+Mandatory local cleanup removed20 exact generated targets/13726 files:
+718362162 logical bytes, with a747061248-byte measured D: free-space increase.
+The volume measurement includes unrelated concurrent activity. Two own terminal
+CI metadata artifacts totaling63613 bytes were also retired. See
+[local cleanup/recovery](nfcore-container-setup-validation/CLEANUP-20261201.json)
+and [artifact retirement](nfcore-container-setup-validation/ARTIFACT-RETIREMENT.json).
+Only two small private source helpers remain under `build/tool-audit-969`;
+compiler outputs, development JARs, duplicate exports, logs, local ZIPs and CI
+metadata copies were deleted. The12 qualified source/fixture identities remain
+unchanged. Rebuild software validation artifacts from retained source when needed.
+
+Work in `D:/projects/JLinAlg/build/fu-1`. Preserve the outer checkout's45 existing
+tracked edits, all7 worktrees, protected producer/dependency files and required
+runtimes. The preserved outer checkout is detached at
+`653afaa99f6a64b59206791aea20592a89e90729`; do not reset or sweep its changes.
+`build/tool-audit-955/publication.py preserve` checks this baseline. Existing
+GenomicDeepSHAP, Cluster-Buster and GWAMA runtimes and bindings remain required.
+The old source/RPM intake under
+`D:/projects/JLinAlg/build/literature-review/nfcore-runtime` was inspected read only
+and remains intact. Actual user study inputs/results, credentials and GCS restore
+notes were untouched. Current catalog HTML stays excluded from hosted Pages.
+
+Earlier checkpoints below are historical.
+
+---
+
 # Current checkpoint: native HiC-Pro restriction classifier (2026-11-28)
 
 Published to GitHub main as `5591853aa9f86114f4c6e53fff59e7d2f8673ff6` through robbyjo; all seven feature files matched immutable readback. Required cleanup removed four exact compiler/cache/resource-copy directories (128,473,590 logical bytes; measured D: free-space gain 149,340,160 bytes). All 76 producing JARs, 57 actual driver classes, original/generated scientific evidence, failed attempts and required runtimes remain retained. The original packaged native classifier still passes after cleanup. See [the cleanup/recovery receipt](hicpro-restriction-classifier-validation/PUBLICATION-CLEANUP.json). No new GitHub workflow was triggered; site/workflow paths were unchanged.
