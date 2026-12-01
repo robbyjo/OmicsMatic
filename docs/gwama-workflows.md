@@ -60,8 +60,10 @@ build record, CPU or host libraries.
 
 ## Declare the entire cohort
 
-Every option and capacity below is required. Paths must be normalized absolute
-paths. Reader choice is explicit: `plain` or the source `gz` reader. `sex` is
+Every option and capacity below is required. Paths must be canonical, normalized
+absolute paths; expand Windows 8.3 aliases such as `RUNNER~1` before preparing a
+request. File guards reject aliases and links. Reader choice is explicit:
+`plain` or the source `gz` reader. `sex` is
 `null`, `M` or `F`; sex analysis requires M/F for every cohort.
 
 ```json

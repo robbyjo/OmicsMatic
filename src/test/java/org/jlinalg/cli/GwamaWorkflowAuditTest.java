@@ -21,7 +21,7 @@ final class GwamaWorkflowAuditTest {
     }
     private record Captured(Path root,GwamaWorkflowData.Request request,Map<?,?> sourceCase) { }
     private Captured capture(Map<?,?> reference,Map<?,?> c,String name)throws Exception {
-        Path base=temporary.resolve(name).toAbsolutePath();Files.createDirectory(base);Path original=base.resolve("original-inputs"),root=base.resolve("capture");Files.createDirectory(original);Files.createDirectory(root);
+        Path base=temporary.toRealPath().resolve(name);Files.createDirectory(base);Path original=base.resolve("original-inputs"),root=base.resolve("capture");Files.createDirectory(original);Files.createDirectory(root);
         var cohorts=new ArrayList<Object>();int index=0;
         for(Object raw:list(c.get("cohorts"))){var entry=object(raw);Path file=original.resolve("original-"+index++);Files.write(file,Base64.getDecoder().decode(text(entry.get("raw_base64"))));
             var row=new LinkedHashMap<String,Object>();row.put("label",entry.get("label"));row.put("file",file.toString());row.put("reader",entry.get("reader"));row.put("sex",entry.get("sex"));cohorts.add(row);}
