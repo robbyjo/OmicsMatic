@@ -138,3 +138,19 @@ whole author analysis. Generic neural SHAP, P065's250-region background, Akita
 target/reference choices, interventional tree SHAP and R kernelshap remain
 separate work. Preserve actual study inputs, producing JARs and needed runtimes;
 delete disposable software test outputs after qualification/publication.
+
+The [Windows/Linux qualification](literature/genomic-deepshap-validation/QUALIFICATION.json)
+records the successful five-job CI run: 17 Java tests, four complete neural
+comparisons and 14 refusal controls on each original-runtime platform, plus
+both directions of portable native verification. Every neural control also
+passed a fresh original replay with identical numeric-file bytes. These are
+synthetic computational controls; paper-specific catalog admission remains
+pending and the existing catalog totals are unchanged.
+
+The installed private Windows prerequisite is retained for use in this
+workspace. Its executable, exact fork, immutable binding and restoration
+instructions are listed in
+[LOCAL-RUNTIME.json](literature/genomic-deepshap-validation/LOCAL-RUNTIME.json).
+Keep that bound installation unchanged. Generated builds, test runs and
+duplicate downloads can be recreated from the recorded source and are removed
+after publication.

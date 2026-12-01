@@ -1,0 +1,4693 @@
+{
+  "schema_version": 1,
+  "status": "PASS_SCOPED_ORIGINAL_GENOMIC_DEEP_SHAP_WINDOWS_LINUX",
+  "source_commit": "b2ddec269a5ce23065c7f40d1bd69b7eddcb4e8e",
+  "source_files": {
+    ".github/workflows/genomic-deep-shap-validation.yml": {
+      "bytes": 8015,
+      "sha256": "aad318a22e2220fea9e8367d8bfd1d525e9f3f2d738ef70dfdf62f1c0cf3ca76"
+    },
+    "src/main/java/org/jlinalg/omics/ml/GenomicDeepShap.java": {
+      "bytes": 12334,
+      "sha256": "678a6a805c2247acc88696b781ba99ff5a05c91605f9a376f7b04afe63a9a971"
+    },
+    "src/test/java/org/jlinalg/cli/GenomicDeepShapTest.java": {
+      "bytes": 13983,
+      "sha256": "b02dcc07e11581e0f98dad88eb61835cea22466aa96736bba5379f5694be3f01"
+    },
+    "src/main/java/org/jlinalg/cli/DeepShapData.java": {
+      "bytes": 10872,
+      "sha256": "c38040e6870fb9f1761e8ff9bd4d2891abc722e849e7e6a2c3c823f327584a71"
+    },
+    "src/main/java/org/jlinalg/cli/DeepShapNativeAudit.java": {
+      "bytes": 9903,
+      "sha256": "fba51e4f2efc518a10274742de3183d254f12698fb522bffc3486ba2d90ea0d3"
+    },
+    "src/main/java/org/jlinalg/cli/DeepShapRuntime.java": {
+      "bytes": 10386,
+      "sha256": "7ded1b2ca9e06274784e44003d225f6d9ec83fbe9e80bac4b0e39146d42fd99e"
+    },
+    "src/main/java/org/jlinalg/cli/DeepShapToolsCli.java": {
+      "bytes": 13355,
+      "sha256": "4d0537824ad6fa33090d17b0afac6eac0a92b8aa59df70b684bf1395052f536e"
+    },
+    "src/main/resources/org/jlinalg/omics/deepshap/.gitattributes": {
+      "bytes": 29,
+      "sha256": "730a35ae3d558080083c3103d9ac8100c3f6561678092abe341701dfa331eb1d"
+    },
+    "src/main/resources/org/jlinalg/omics/deepshap/fork-source-lock.json": {
+      "bytes": 9005,
+      "sha256": "b8d07ff9ecc2970a48667f00daafc01271836bd9c5d46d73a6b2c2a51b6eebfe"
+    },
+    "src/main/resources/org/jlinalg/omics/deepshap/LICENSE-deeplift.txt": {
+      "bytes": 1068,
+      "sha256": "44d99845e6c8d0423dc49856a74e74a244de8064156ad4ebd922b6ee9668ea42"
+    },
+    "src/main/resources/org/jlinalg/omics/deepshap/LICENSE-shap.txt": {
+      "bytes": 1081,
+      "sha256": "cf5c26305c632e5451b6eed7e0964a36c4cec1102f0c6467db063b3483a19127"
+    },
+    "src/main/resources/org/jlinalg/omics/deepshap/reference-requirements.txt": {
+      "bytes": 1165,
+      "sha256": "a0012940e9ff457e09562aa3327b0a4438d8ca23af36d9abc41ed43116aa451e"
+    },
+    "src/main/resources/org/jlinalg/omics/deepshap/workflow.py": {
+      "bytes": 14930,
+      "sha256": "316dfcaa2735a6480f1514d7c0de1c4efac39f0114e7c7bedf0c2ed172854b14"
+    },
+    "src/test/resources/org/jlinalg/omics/deepshap/.gitattributes": {
+      "bytes": 29,
+      "sha256": "730a35ae3d558080083c3103d9ac8100c3f6561678092abe341701dfa331eb1d"
+    },
+    "src/test/resources/org/jlinalg/omics/deepshap/GENOMIC-REFERENCE.json": {
+      "bytes": 646548,
+      "sha256": "a26d4dcf9392cd1566fff6ad2fae9b079fe6c223caedd908d70b27934e11e0b6"
+    },
+    "tools/literature/shap/deep_negative_controls.py": {
+      "bytes": 7152,
+      "sha256": "2adca068201632ce5ed2175188754d24f1a28434ca74ae16b42994dbeb8bd6c7"
+    },
+    "tools/literature/shap/deep_workflow_controls.py": {
+      "bytes": 11511,
+      "sha256": "9da420d06abe626f059e05e47b179b2f689530d2134d13e2bc5b7aa4d3ffdd5d"
+    },
+    "tools/literature/shap/fetch_genomic_fork.py": {
+      "bytes": 3418,
+      "sha256": "d9bddce9f4df986c774cb2940c52e7d8d68436956313c6a8e2a8ef50cd20bf6b"
+    },
+    "tools/literature/shap/genomic_reference.py": {
+      "bytes": 5103,
+      "sha256": "d11b4e8e103072f93f447391255934bc6b5ddbdfeeadc5415e167d0f05d5a476"
+    }
+  },
+  "github_ci": {
+    "run": 46633736121,
+    "url": "https://github.com/robbyjo/OmicsMatic/actions/runs/46633736121",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 142594714724,
+        "name": "native",
+        "conclusion": "success"
+      },
+      {
+        "id": 142595905000,
+        "name": "original (ubuntu-22.04, 3.7.17)",
+        "conclusion": "success"
+      },
+      {
+        "id": 142595905131,
+        "name": "original (windows-2025, 3.7.9)",
+        "conclusion": "success"
+      },
+      {
+        "id": 142601921685,
+        "name": "portable (ubuntu-24.04, windows-2025)",
+        "conclusion": "success"
+      },
+      {
+        "id": 142601921705,
+        "name": "portable (windows-2025, ubuntu-22.04)",
+        "conclusion": "success"
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 15481114132,
+        "node_id": "MDg6QXJ0aWZhY3QxNTQ4MTExNDEzMg==",
+        "name": "genomic-deepshap-portable-check-ubuntu-24.04-46633736121",
+        "size_in_bytes": 306,
+        "url": "https://api.github.com/repos/robbyjo/OmicsMatic/actions/artifacts/15481114132",
+        "archive_download_url": "https://api.github.com/repos/robbyjo/OmicsMatic/actions/artifacts/15481114132/zip",
+        "expired": false,
+        "digest": "sha256:3abc3f445782193182dc9088a3774aa144d211658170359b00793b950afac075",
+        "created_at": "2026-12-01T11:23:15Z",
+        "updated_at": "2026-12-01T11:23:15Z",
+        "expires_at": "2026-12-02T11:23:14Z",
+        "workflow_run": {
+          "id": 46633736121,
+          "repository_id": 1353956588,
+          "head_repository_id": 1353956588,
+          "head_branch": "main",
+          "head_sha": "b2ddec269a5ce23065c7f40d1bd69b7eddcb4e8e"
+        }
+      },
+      {
+        "id": 15481084042,
+        "node_id": "MDg6QXJ0aWZhY3QxNTQ4MTA4NDA0Mg==",
+        "name": "genomic-deepshap-portable-check-windows-2025-46633736121",
+        "size_in_bytes": 307,
+        "url": "https://api.github.com/repos/robbyjo/OmicsMatic/actions/artifacts/15481084042",
+        "archive_download_url": "https://api.github.com/repos/robbyjo/OmicsMatic/actions/artifacts/15481084042/zip",
+        "expired": false,
+        "digest": "sha256:ce7974ae46c121238713b1d34a449166b4f6da27501b40d9af5ad518f393d330",
+        "created_at": "2026-12-01T11:22:53Z",
+        "updated_at": "2026-12-01T11:22:53Z",
+        "expires_at": "2026-12-02T11:22:52Z",
+        "workflow_run": {
+          "id": 46633736121,
+          "repository_id": 1353956588,
+          "head_repository_id": 1353956588,
+          "head_branch": "main",
+          "head_sha": "b2ddec269a5ce23065c7f40d1bd69b7eddcb4e8e"
+        }
+      },
+      {
+        "id": 15481051786,
+        "node_id": "MDg6QXJ0aWZhY3QxNTQ4MTA1MTc4Ng==",
+        "name": "genomic-deepshap-jar-46633736121",
+        "size_in_bytes": 240393270,
+        "url": "https://api.github.com/repos/robbyjo/OmicsMatic/actions/artifacts/15481051786",
+        "archive_download_url": "https://api.github.com/repos/robbyjo/OmicsMatic/actions/artifacts/15481051786/zip",
+        "expired": false,
+        "digest": "sha256:3f344b2e964fba100e6d95ac43cc423ea72da6e4039edd9d6ac0503276c45051",
+        "created_at": "2026-12-01T11:11:54Z",
+        "updated_at": "2026-12-01T11:11:54Z",
+        "expires_at": "2026-12-02T11:11:47Z",
+        "workflow_run": {
+          "id": 46633736121,
+          "repository_id": 1353956588,
+          "head_repository_id": 1353956588,
+          "head_branch": "main",
+          "head_sha": "b2ddec269a5ce23065c7f40d1bd69b7eddcb4e8e"
+        }
+      },
+      {
+        "id": 15480896907,
+        "node_id": "MDg6QXJ0aWZhY3QxNTQ4MDg5NjkwNw==",
+        "name": "genomic-deepshap-native-tests-46633736121",
+        "size_in_bytes": 1112,
+        "url": "https://api.github.com/repos/robbyjo/OmicsMatic/actions/artifacts/15480896907",
+        "archive_download_url": "https://api.github.com/repos/robbyjo/OmicsMatic/actions/artifacts/15480896907/zip",
+        "expired": false,
+        "digest": "sha256:59e8362a3bc11db86864d8fa68de50558c4ab9ef7e790cd28fd8d200bc8df6a6",
+        "created_at": "2026-12-01T11:11:55Z",
+        "updated_at": "2026-12-01T11:11:55Z",
+        "expires_at": "2026-12-02T11:11:54Z",
+        "workflow_run": {
+          "id": 46633736121,
+          "repository_id": 1353956588,
+          "head_repository_id": 1353956588,
+          "head_branch": "main",
+          "head_sha": "b2ddec269a5ce23065c7f40d1bd69b7eddcb4e8e"
+        }
+      },
+      {
+        "id": 15480377398,
+        "node_id": "MDg6QXJ0aWZhY3QxNTQ4MDM3NzM5OA==",
+        "name": "genomic-deepshap-portable-ubuntu-22.04-46633736121",
+        "size_in_bytes": 955596,
+        "url": "https://api.github.com/repos/robbyjo/OmicsMatic/actions/artifacts/15480377398",
+        "archive_download_url": "https://api.github.com/repos/robbyjo/OmicsMatic/actions/artifacts/15480377398/zip",
+        "expired": false,
+        "digest": "sha256:da95dc0f40d1cb4239ebff050bee81aec832bb883ca3e159ae9a58f85e78fe25",
+        "created_at": "2026-12-01T11:16:25Z",
+        "updated_at": "2026-12-01T11:16:25Z",
+        "expires_at": "2026-12-02T11:16:23Z",
+        "workflow_run": {
+          "id": 46633736121,
+          "repository_id": 1353956588,
+          "head_repository_id": 1353956588,
+          "head_branch": "main",
+          "head_sha": "b2ddec269a5ce23065c7f40d1bd69b7eddcb4e8e"
+        }
+      },
+      {
+        "id": 15480248891,
+        "node_id": "MDg6QXJ0aWZhY3QxNTQ4MDI0ODg5MQ==",
+        "name": "genomic-deepshap-portable-windows-2025-46633736121",
+        "size_in_bytes": 948482,
+        "url": "https://api.github.com/repos/robbyjo/OmicsMatic/actions/artifacts/15480248891",
+        "archive_download_url": "https://api.github.com/repos/robbyjo/OmicsMatic/actions/artifacts/15480248891/zip",
+        "expired": false,
+        "digest": "sha256:92c2e49e67b682940efb7ca5584fbef8e42571685810090587a306f64ac3cedb",
+        "created_at": "2026-12-01T11:22:33Z",
+        "updated_at": "2026-12-01T11:22:33Z",
+        "expires_at": "2026-12-02T11:22:32Z",
+        "workflow_run": {
+          "id": 46633736121,
+          "repository_id": 1353956588,
+          "head_repository_id": 1353956588,
+          "head_branch": "main",
+          "head_sha": "b2ddec269a5ce23065c7f40d1bd69b7eddcb4e8e"
+        }
+      },
+      {
+        "id": 15480047947,
+        "node_id": "MDg6QXJ0aWZhY3QxNTQ4MDA0Nzk0Nw==",
+        "name": "genomic-deepshap-original-ubuntu-22.04-46633736121",
+        "size_in_bytes": 16682,
+        "url": "https://api.github.com/repos/robbyjo/OmicsMatic/actions/artifacts/15480047947",
+        "archive_download_url": "https://api.github.com/repos/robbyjo/OmicsMatic/actions/artifacts/15480047947/zip",
+        "expired": false,
+        "digest": "sha256:4dcf33964a10a7909c1b7ba004b882beb4f4de06733db1d0ab6f38db21bb2303",
+        "created_at": "2026-12-01T11:16:23Z",
+        "updated_at": "2026-12-01T11:16:23Z",
+        "expires_at": "2026-12-02T11:16:16Z",
+        "workflow_run": {
+          "id": 46633736121,
+          "repository_id": 1353956588,
+          "head_repository_id": 1353956588,
+          "head_branch": "main",
+          "head_sha": "b2ddec269a5ce23065c7f40d1bd69b7eddcb4e8e"
+        }
+      },
+      {
+        "id": 15479939236,
+        "node_id": "MDg6QXJ0aWZhY3QxNTQ3OTkzOTIzNg==",
+        "name": "genomic-deepshap-original-windows-2025-46633736121",
+        "size_in_bytes": 16624,
+        "url": "https://api.github.com/repos/robbyjo/OmicsMatic/actions/artifacts/15479939236",
+        "archive_download_url": "https://api.github.com/repos/robbyjo/OmicsMatic/actions/artifacts/15479939236/zip",
+        "expired": false,
+        "digest": "sha256:098bd19c525edc86aa61320c44cfa2259231239ab938c0b687a62808941a6d09",
+        "created_at": "2026-12-01T11:22:31Z",
+        "updated_at": "2026-12-01T11:22:31Z",
+        "expires_at": "2026-12-02T11:22:30Z",
+        "workflow_run": {
+          "id": 46633736121,
+          "repository_id": 1353956588,
+          "head_repository_id": 1353956588,
+          "head_branch": "main",
+          "head_sha": "b2ddec269a5ce23065c7f40d1bd69b7eddcb4e8e"
+        }
+      }
+    ],
+    "linux_native_tests": {
+      "tests": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "original_profiles": [
+      {
+        "artifact": "genomic-deepshap-original-ubuntu-22.04-46633736121",
+        "artifact_zip": {
+          "bytes": 16682,
+          "sha256": "4dcf33964a10a7909c1b7ba004b882beb4f4de06733db1d0ab6f38db21bb2303"
+        },
+        "complete_controls": {
+          "status": "PASS_COMPLETE_ORIGINAL_GENOMIC_DEEP_SHAP_WORKFLOW_CONTROLS",
+          "runtime": {
+            "status": "PINNED_ORIGINAL_GENOMIC_DEEP_SHAP_RUNTIME",
+            "python_version": "3.7.17",
+            "system": "Linux",
+            "executable": "/opt/hostedtoolcache/Python/3.7.17/x64/bin/python3.7",
+            "prefix": "/opt/hostedtoolcache/Python/3.7.17/x64",
+            "base_prefix": "/opt/hostedtoolcache/Python/3.7.17/x64",
+            "fork_root": "/home/runner/work/_temp/original-genomic-fork",
+            "fork_commit": "29d2ffab405619340419fc848de6b53e2ef0f00c",
+            "fork_version": "0.29.3",
+            "expected_distributions": {
+              "numpy": "1.16.6",
+              "scipy": "1.5.4",
+              "tensorflow": "1.14.0",
+              "tensorflow-estimator": "1.14.0",
+              "tensorboard": "1.14.0",
+              "keras": "2.2.4",
+              "keras-applications": "1.0.8",
+              "keras-preprocessing": "1.1.2",
+              "h5py": "2.10.0",
+              "deeplift": "0.6.13.0",
+              "pandas": "1.1.5",
+              "scikit-learn": "0.24.2",
+              "matplotlib": "3.3.4",
+              "scikit-image": "0.18.3",
+              "ipython": "7.34.0",
+              "tqdm": "4.62.3",
+              "absl-py": "0.15.0",
+              "astor": "0.8.1",
+              "gast": "0.2.2",
+              "google-pasta": "0.2.0",
+              "protobuf": "3.20.3",
+              "six": "1.16.0",
+              "termcolor": "1.1.0",
+              "wrapt": "1.14.1",
+              "grpcio": "1.48.2",
+              "markdown": "3.1.1",
+              "werkzeug": "0.16.1",
+              "pyyaml": "5.4.1",
+              "joblib": "1.0.1",
+              "threadpoolctl": "2.2.0",
+              "python-dateutil": "2.8.2",
+              "pytz": "2021.3",
+              "cycler": "0.10.0",
+              "kiwisolver": "1.3.1",
+              "pyparsing": "2.4.7",
+              "pillow": "8.4.0",
+              "networkx": "2.6.3",
+              "imageio": "2.9.0",
+              "tifffile": "2021.11.2",
+              "pywavelets": "1.1.1",
+              "setuptools": "47.3.1",
+              "wheel": "0.37.1",
+              "backcall": "0.2.0",
+              "decorator": "5.1.1",
+              "jedi": "0.18.2",
+              "parso": "0.8.3",
+              "matplotlib-inline": "0.1.6",
+              "pickleshare": "0.7.5",
+              "prompt-toolkit": "3.0.36",
+              "pygments": "2.13.0",
+              "traitlets": "5.4.0",
+              "wcwidth": "0.2.5",
+              "pexpect": "4.8.0",
+              "ptyprocess": "0.7.0"
+            },
+            "source_patched": false,
+            "requested_operation": "TensorFlow DeepExplainer; original optional tree C extension is not required",
+            "deeplift_dinuc_source": {
+              "bytes": 8449,
+              "sha256": "d3cd8c094d2e91fabcb99ac22f700b828003e8cdba0cf47c8df07fcb799a8023"
+            },
+            "biological_validation": false,
+            "author_environment_reproduced": false
+          },
+          "cases": [
+            {
+              "case": "linear-multioutput",
+              "complete_rows": 6,
+              "sequence_length": 17,
+              "complete_models": 2,
+              "complete_outputs": 2,
+              "reference_sequences_per_input": 100,
+              "complete_original_values_compared": 1680,
+              "complete_native_values_compared": 1632,
+              "maximum_absolute_original_difference": 0.0,
+              "native_saved_replay": "PASS",
+              "fresh_original_replay": "PASS",
+              "all_original_rows_models_classes_bases_retained": true,
+              "biological_dataset": false
+            },
+            {
+              "case": "cnn-complete-1001",
+              "complete_rows": 6,
+              "sequence_length": 1001,
+              "complete_models": 1,
+              "complete_outputs": 2,
+              "reference_sequences_per_input": 100,
+              "complete_original_values_compared": 48072,
+              "complete_native_values_compared": 96096,
+              "maximum_absolute_original_difference": 0.0,
+              "native_saved_replay": "PASS",
+              "fresh_original_replay": "PASS",
+              "all_original_rows_models_classes_bases_retained": true,
+              "biological_dataset": false
+            },
+            {
+              "case": "p067-complete-ten-folds",
+              "complete_rows": 6,
+              "sequence_length": 1001,
+              "complete_models": 10,
+              "complete_outputs": 1,
+              "reference_sequences_per_input": 100,
+              "complete_original_values_compared": 240360,
+              "complete_native_values_compared": 48048,
+              "maximum_absolute_original_difference": 0.0,
+              "native_saved_replay": "PASS",
+              "fresh_original_replay": "PASS",
+              "all_original_rows_models_classes_bases_retained": true,
+              "biological_dataset": false
+            },
+            {
+              "case": "p138-complete-six-results",
+              "complete_rows": 6,
+              "sequence_length": 1001,
+              "complete_models": 6,
+              "complete_outputs": 2,
+              "reference_sequences_per_input": 100,
+              "complete_original_values_compared": 288432,
+              "complete_native_values_compared": 96096,
+              "maximum_absolute_original_difference": 0.0,
+              "native_saved_replay": "PASS",
+              "fresh_original_replay": "PASS",
+              "all_original_rows_models_classes_bases_retained": true,
+              "biological_dataset": false
+            }
+          ],
+          "producing_jar": {
+            "bytes": 245130048,
+            "sha256": "7b5239a074ddf0affc6568a25cc83a72168c46bd8ad18da8d8498a39776712d9"
+          },
+          "original_notebook": {
+            "bytes": 236000,
+            "sha256": "a6cca68b111b859f95ef33288274a51b65e09df09dcbaa473ed28dc717b0e7ac"
+          },
+          "complete_original_values_compared": 578544,
+          "complete_native_values_compared": 241872,
+          "tolerance": {
+            "relative": 2e-11,
+            "absolute": 2e-11
+          },
+          "author_recipe_reproduced": false,
+          "whole_goal_complete": false
+        },
+        "original_executions_and_fresh_replays": [
+          {
+            "case": "linear-multioutput",
+            "original_execution": {
+              "status": "COMPLETE_ORIGINAL_GENOMIC_DEEP_SHAP",
+              "runtime": {
+                "status": "PINNED_ORIGINAL_GENOMIC_DEEP_SHAP_RUNTIME",
+                "python_version": "3.7.17",
+                "system": "Linux",
+                "executable": "/opt/hostedtoolcache/Python/3.7.17/x64/bin/python3.7",
+                "prefix": "/opt/hostedtoolcache/Python/3.7.17/x64",
+                "base_prefix": "/opt/hostedtoolcache/Python/3.7.17/x64",
+                "fork_root": "/home/runner/work/_temp/original-genomic-fork",
+                "fork_commit": "29d2ffab405619340419fc848de6b53e2ef0f00c",
+                "fork_version": "0.29.3",
+                "expected_distributions": {
+                  "numpy": "1.16.6",
+                  "scipy": "1.5.4",
+                  "tensorflow": "1.14.0",
+                  "tensorflow-estimator": "1.14.0",
+                  "tensorboard": "1.14.0",
+                  "keras": "2.2.4",
+                  "keras-applications": "1.0.8",
+                  "keras-preprocessing": "1.1.2",
+                  "h5py": "2.10.0",
+                  "deeplift": "0.6.13.0",
+                  "pandas": "1.1.5",
+                  "scikit-learn": "0.24.2",
+                  "matplotlib": "3.3.4",
+                  "scikit-image": "0.18.3",
+                  "ipython": "7.34.0",
+                  "tqdm": "4.62.3",
+                  "absl-py": "0.15.0",
+                  "astor": "0.8.1",
+                  "gast": "0.2.2",
+                  "google-pasta": "0.2.0",
+                  "protobuf": "3.20.3",
+                  "six": "1.16.0",
+                  "termcolor": "1.1.0",
+                  "wrapt": "1.14.1",
+                  "grpcio": "1.48.2",
+                  "markdown": "3.1.1",
+                  "werkzeug": "0.16.1",
+                  "pyyaml": "5.4.1",
+                  "joblib": "1.0.1",
+                  "threadpoolctl": "2.2.0",
+                  "python-dateutil": "2.8.2",
+                  "pytz": "2021.3",
+                  "cycler": "0.10.0",
+                  "kiwisolver": "1.3.1",
+                  "pyparsing": "2.4.7",
+                  "pillow": "8.4.0",
+                  "networkx": "2.6.3",
+                  "imageio": "2.9.0",
+                  "tifffile": "2021.11.2",
+                  "pywavelets": "1.1.1",
+                  "setuptools": "47.3.1",
+                  "wheel": "0.37.1",
+                  "backcall": "0.2.0",
+                  "decorator": "5.1.1",
+                  "jedi": "0.18.2",
+                  "parso": "0.8.3",
+                  "matplotlib-inline": "0.1.6",
+                  "pickleshare": "0.7.5",
+                  "prompt-toolkit": "3.0.36",
+                  "pygments": "2.13.0",
+                  "traitlets": "5.4.0",
+                  "wcwidth": "0.2.5",
+                  "pexpect": "4.8.0",
+                  "ptyprocess": "0.7.0"
+                },
+                "source_patched": false,
+                "requested_operation": "TensorFlow DeepExplainer; original optional tree C extension is not required",
+                "deeplift_dinuc_source": {
+                  "bytes": 8449,
+                  "sha256": "d3cd8c094d2e91fabcb99ac22f700b828003e8cdba0cf47c8df07fcb799a8023"
+                },
+                "biological_validation": false,
+                "author_environment_reproduced": false
+              },
+              "rows": 6,
+              "sequence_length": 17,
+              "output_names": [
+                "class 0",
+                "class 1"
+              ],
+              "reference_count": 100,
+              "seed": 1234,
+              "native_references_compared_to_original": true,
+              "all_models": [
+                {
+                  "index": 0,
+                  "label": "fold/replicate 0",
+                  "files": {
+                    "hypothetical": {
+                      "name": "model-0-hypothetical.f64le",
+                      "shape": [
+                        2,
+                        6,
+                        17,
+                        4
+                      ],
+                      "pin": {
+                        "bytes": 6528,
+                        "sha256": "687aa4d5f890596ef0b53aba0444e7011a56a63a9150a56a0398634c59ea4c38"
+                      }
+                    },
+                    "predictions": {
+                      "name": "model-0-predictions.f64le",
+                      "shape": [
+                        6,
+                        2
+                      ],
+                      "pin": {
+                        "bytes": 96,
+                        "sha256": "374eb1ba50a3506d7e0e8fab51c5af8087ff725e52052faf6d78d7d6a0591233"
+                      }
+                    },
+                    "background-mean": {
+                      "name": "model-0-background-mean.f64le",
+                      "shape": [
+                        6,
+                        2
+                      ],
+                      "pin": {
+                        "bytes": 96,
+                        "sha256": "f56d241a9a6d32c0fafa8335ce027fc7052e7a9c1d3eea290658f4fe07cc1f03"
+                      }
+                    }
+                  },
+                  "reference_callbacks": 12,
+                  "graph_operators": [
+                    "BiasAdd",
+                    "MatMul",
+                    "Reshape"
+                  ],
+                  "inference_phase": true,
+                  "input_dtype": "float32",
+                  "output_dtype": "float32",
+                  "session_devices": [
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:CPU:0",
+                      "device_type": "CPU"
+                    },
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:XLA_CPU:0",
+                      "device_type": "XLA_CPU"
+                    }
+                  ]
+                },
+                {
+                  "index": 1,
+                  "label": "fold/replicate 1",
+                  "files": {
+                    "hypothetical": {
+                      "name": "model-1-hypothetical.f64le",
+                      "shape": [
+                        2,
+                        6,
+                        17,
+                        4
+                      ],
+                      "pin": {
+                        "bytes": 6528,
+                        "sha256": "222c6eda5fb1454d11f14de0e73d210d16c1a61b097ec703c03461d0811d4f10"
+                      }
+                    },
+                    "predictions": {
+                      "name": "model-1-predictions.f64le",
+                      "shape": [
+                        6,
+                        2
+                      ],
+                      "pin": {
+                        "bytes": 96,
+                        "sha256": "13acf9215e98b26c585ae35accff0637e8a724f38e50bc28b2173a6315414223"
+                      }
+                    },
+                    "background-mean": {
+                      "name": "model-1-background-mean.f64le",
+                      "shape": [
+                        6,
+                        2
+                      ],
+                      "pin": {
+                        "bytes": 96,
+                        "sha256": "1edddabc6d374a44a33567d3b204c87e4c196b7dbd266db522267dea1f553e8b"
+                      }
+                    }
+                  },
+                  "reference_callbacks": 12,
+                  "graph_operators": [
+                    "BiasAdd",
+                    "MatMul",
+                    "Reshape"
+                  ],
+                  "inference_phase": true,
+                  "input_dtype": "float32",
+                  "output_dtype": "float32",
+                  "session_devices": [
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:CPU:0",
+                      "device_type": "CPU"
+                    },
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:XLA_CPU:0",
+                      "device_type": "XLA_CPU"
+                    }
+                  ]
+                }
+              ],
+              "baseline_scope": "Per-observation100-reference prediction mean in original float32 reduction; callable original explainer has no global expected_value",
+              "source_patched": false,
+              "model_trained": false,
+              "source_outputs_modified": false,
+              "author_recipe_reproduced": false
+            },
+            "fresh_original_replay": {
+              "author_recipe_reproduced": false,
+              "comparison": "Every FP64 byte; no tolerance, sampling, truncation or normalization",
+              "complete_numeric_files_compared": [
+                "source/model-0-hypothetical.f64le",
+                "source/model-0-predictions.f64le",
+                "source/model-0-background-mean.f64le",
+                "source/model-1-hypothetical.f64le",
+                "source/model-1-predictions.f64le",
+                "source/model-1-background-mean.f64le",
+                "native/hypothetical-mean.f64le",
+                "native/contributions-mean.f64le",
+                "native/predictions-mean.f64le",
+                "native/background-mean.f64le"
+              ],
+              "source_reexecuted": true,
+              "status": "PASS_FRESH_COMPLETE_ORIGINAL_GENOMIC_REPLAY"
+            }
+          },
+          {
+            "case": "cnn-complete-1001",
+            "original_execution": {
+              "status": "COMPLETE_ORIGINAL_GENOMIC_DEEP_SHAP",
+              "runtime": {
+                "status": "PINNED_ORIGINAL_GENOMIC_DEEP_SHAP_RUNTIME",
+                "python_version": "3.7.17",
+                "system": "Linux",
+                "executable": "/opt/hostedtoolcache/Python/3.7.17/x64/bin/python3.7",
+                "prefix": "/opt/hostedtoolcache/Python/3.7.17/x64",
+                "base_prefix": "/opt/hostedtoolcache/Python/3.7.17/x64",
+                "fork_root": "/home/runner/work/_temp/original-genomic-fork",
+                "fork_commit": "29d2ffab405619340419fc848de6b53e2ef0f00c",
+                "fork_version": "0.29.3",
+                "expected_distributions": {
+                  "numpy": "1.16.6",
+                  "scipy": "1.5.4",
+                  "tensorflow": "1.14.0",
+                  "tensorflow-estimator": "1.14.0",
+                  "tensorboard": "1.14.0",
+                  "keras": "2.2.4",
+                  "keras-applications": "1.0.8",
+                  "keras-preprocessing": "1.1.2",
+                  "h5py": "2.10.0",
+                  "deeplift": "0.6.13.0",
+                  "pandas": "1.1.5",
+                  "scikit-learn": "0.24.2",
+                  "matplotlib": "3.3.4",
+                  "scikit-image": "0.18.3",
+                  "ipython": "7.34.0",
+                  "tqdm": "4.62.3",
+                  "absl-py": "0.15.0",
+                  "astor": "0.8.1",
+                  "gast": "0.2.2",
+                  "google-pasta": "0.2.0",
+                  "protobuf": "3.20.3",
+                  "six": "1.16.0",
+                  "termcolor": "1.1.0",
+                  "wrapt": "1.14.1",
+                  "grpcio": "1.48.2",
+                  "markdown": "3.1.1",
+                  "werkzeug": "0.16.1",
+                  "pyyaml": "5.4.1",
+                  "joblib": "1.0.1",
+                  "threadpoolctl": "2.2.0",
+                  "python-dateutil": "2.8.2",
+                  "pytz": "2021.3",
+                  "cycler": "0.10.0",
+                  "kiwisolver": "1.3.1",
+                  "pyparsing": "2.4.7",
+                  "pillow": "8.4.0",
+                  "networkx": "2.6.3",
+                  "imageio": "2.9.0",
+                  "tifffile": "2021.11.2",
+                  "pywavelets": "1.1.1",
+                  "setuptools": "47.3.1",
+                  "wheel": "0.37.1",
+                  "backcall": "0.2.0",
+                  "decorator": "5.1.1",
+                  "jedi": "0.18.2",
+                  "parso": "0.8.3",
+                  "matplotlib-inline": "0.1.6",
+                  "pickleshare": "0.7.5",
+                  "prompt-toolkit": "3.0.36",
+                  "pygments": "2.13.0",
+                  "traitlets": "5.4.0",
+                  "wcwidth": "0.2.5",
+                  "pexpect": "4.8.0",
+                  "ptyprocess": "0.7.0"
+                },
+                "source_patched": false,
+                "requested_operation": "TensorFlow DeepExplainer; original optional tree C extension is not required",
+                "deeplift_dinuc_source": {
+                  "bytes": 8449,
+                  "sha256": "d3cd8c094d2e91fabcb99ac22f700b828003e8cdba0cf47c8df07fcb799a8023"
+                },
+                "biological_validation": false,
+                "author_environment_reproduced": false
+              },
+              "rows": 6,
+              "sequence_length": 1001,
+              "output_names": [
+                "class 0",
+                "class 1"
+              ],
+              "reference_count": 100,
+              "seed": 1234,
+              "native_references_compared_to_original": true,
+              "all_models": [
+                {
+                  "index": 0,
+                  "label": "fold/replicate 0",
+                  "files": {
+                    "hypothetical": {
+                      "name": "model-0-hypothetical.f64le",
+                      "shape": [
+                        2,
+                        6,
+                        1001,
+                        4
+                      ],
+                      "pin": {
+                        "bytes": 384384,
+                        "sha256": "1e330b4231b04ce708808f653c2096607d39ffdbc8a65ce6deb9918173c85fe1"
+                      }
+                    },
+                    "predictions": {
+                      "name": "model-0-predictions.f64le",
+                      "shape": [
+                        6,
+                        2
+                      ],
+                      "pin": {
+                        "bytes": 96,
+                        "sha256": "69f60493aec912f9f13f94de922be72d57ee0c3e3f036c7a2bb938401023a93d"
+                      }
+                    },
+                    "background-mean": {
+                      "name": "model-0-background-mean.f64le",
+                      "shape": [
+                        6,
+                        2
+                      ],
+                      "pin": {
+                        "bytes": 96,
+                        "sha256": "68b3bab6e242c5e694b6e4ae717b82594883b5f7b3f0bf81be0c7adccb964584"
+                      }
+                    }
+                  },
+                  "reference_callbacks": 12,
+                  "graph_operators": [
+                    "Add",
+                    "BiasAdd",
+                    "Conv2D",
+                    "ExpandDims",
+                    "Identity",
+                    "MatMul",
+                    "MaxPool",
+                    "Mean",
+                    "Mul",
+                    "Relu",
+                    "Squeeze",
+                    "Tanh"
+                  ],
+                  "inference_phase": true,
+                  "input_dtype": "float32",
+                  "output_dtype": "float32",
+                  "session_devices": [
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:CPU:0",
+                      "device_type": "CPU"
+                    },
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:XLA_CPU:0",
+                      "device_type": "XLA_CPU"
+                    }
+                  ]
+                }
+              ],
+              "baseline_scope": "Per-observation100-reference prediction mean in original float32 reduction; callable original explainer has no global expected_value",
+              "source_patched": false,
+              "model_trained": false,
+              "source_outputs_modified": false,
+              "author_recipe_reproduced": false
+            },
+            "fresh_original_replay": {
+              "author_recipe_reproduced": false,
+              "comparison": "Every FP64 byte; no tolerance, sampling, truncation or normalization",
+              "complete_numeric_files_compared": [
+                "source/model-0-hypothetical.f64le",
+                "source/model-0-predictions.f64le",
+                "source/model-0-background-mean.f64le",
+                "native/hypothetical-mean.f64le",
+                "native/contributions-mean.f64le",
+                "native/predictions-mean.f64le",
+                "native/background-mean.f64le"
+              ],
+              "source_reexecuted": true,
+              "status": "PASS_FRESH_COMPLETE_ORIGINAL_GENOMIC_REPLAY"
+            }
+          },
+          {
+            "case": "p067-complete-ten-folds",
+            "original_execution": {
+              "status": "COMPLETE_ORIGINAL_GENOMIC_DEEP_SHAP",
+              "runtime": {
+                "status": "PINNED_ORIGINAL_GENOMIC_DEEP_SHAP_RUNTIME",
+                "python_version": "3.7.17",
+                "system": "Linux",
+                "executable": "/opt/hostedtoolcache/Python/3.7.17/x64/bin/python3.7",
+                "prefix": "/opt/hostedtoolcache/Python/3.7.17/x64",
+                "base_prefix": "/opt/hostedtoolcache/Python/3.7.17/x64",
+                "fork_root": "/home/runner/work/_temp/original-genomic-fork",
+                "fork_commit": "29d2ffab405619340419fc848de6b53e2ef0f00c",
+                "fork_version": "0.29.3",
+                "expected_distributions": {
+                  "numpy": "1.16.6",
+                  "scipy": "1.5.4",
+                  "tensorflow": "1.14.0",
+                  "tensorflow-estimator": "1.14.0",
+                  "tensorboard": "1.14.0",
+                  "keras": "2.2.4",
+                  "keras-applications": "1.0.8",
+                  "keras-preprocessing": "1.1.2",
+                  "h5py": "2.10.0",
+                  "deeplift": "0.6.13.0",
+                  "pandas": "1.1.5",
+                  "scikit-learn": "0.24.2",
+                  "matplotlib": "3.3.4",
+                  "scikit-image": "0.18.3",
+                  "ipython": "7.34.0",
+                  "tqdm": "4.62.3",
+                  "absl-py": "0.15.0",
+                  "astor": "0.8.1",
+                  "gast": "0.2.2",
+                  "google-pasta": "0.2.0",
+                  "protobuf": "3.20.3",
+                  "six": "1.16.0",
+                  "termcolor": "1.1.0",
+                  "wrapt": "1.14.1",
+                  "grpcio": "1.48.2",
+                  "markdown": "3.1.1",
+                  "werkzeug": "0.16.1",
+                  "pyyaml": "5.4.1",
+                  "joblib": "1.0.1",
+                  "threadpoolctl": "2.2.0",
+                  "python-dateutil": "2.8.2",
+                  "pytz": "2021.3",
+                  "cycler": "0.10.0",
+                  "kiwisolver": "1.3.1",
+                  "pyparsing": "2.4.7",
+                  "pillow": "8.4.0",
+                  "networkx": "2.6.3",
+                  "imageio": "2.9.0",
+                  "tifffile": "2021.11.2",
+                  "pywavelets": "1.1.1",
+                  "setuptools": "47.3.1",
+                  "wheel": "0.37.1",
+                  "backcall": "0.2.0",
+                  "decorator": "5.1.1",
+                  "jedi": "0.18.2",
+                  "parso": "0.8.3",
+                  "matplotlib-inline": "0.1.6",
+                  "pickleshare": "0.7.5",
+                  "prompt-toolkit": "3.0.36",
+                  "pygments": "2.13.0",
+                  "traitlets": "5.4.0",
+                  "wcwidth": "0.2.5",
+                  "pexpect": "4.8.0",
+                  "ptyprocess": "0.7.0"
+                },
+                "source_patched": false,
+                "requested_operation": "TensorFlow DeepExplainer; original optional tree C extension is not required",
+                "deeplift_dinuc_source": {
+                  "bytes": 8449,
+                  "sha256": "d3cd8c094d2e91fabcb99ac22f700b828003e8cdba0cf47c8df07fcb799a8023"
+                },
+                "biological_validation": false,
+                "author_environment_reproduced": false
+              },
+              "rows": 6,
+              "sequence_length": 1001,
+              "output_names": [
+                "class 0"
+              ],
+              "reference_count": 100,
+              "seed": 1234,
+              "native_references_compared_to_original": true,
+              "all_models": [
+                {
+                  "index": 0,
+                  "label": "fold/replicate 0",
+                  "files": {
+                    "hypothetical": {
+                      "name": "model-0-hypothetical.f64le",
+                      "shape": [
+                        1,
+                        6,
+                        1001,
+                        4
+                      ],
+                      "pin": {
+                        "bytes": 192192,
+                        "sha256": "94ffb91c03e9aeacd069cee007f6819296d44b9f2c06baae5500d022119519c0"
+                      }
+                    },
+                    "predictions": {
+                      "name": "model-0-predictions.f64le",
+                      "shape": [
+                        6,
+                        1
+                      ],
+                      "pin": {
+                        "bytes": 48,
+                        "sha256": "0a0d699c4ebf349c84095a614294564858cde8c44b9d074777e3a764a37f9e87"
+                      }
+                    },
+                    "background-mean": {
+                      "name": "model-0-background-mean.f64le",
+                      "shape": [
+                        6,
+                        1
+                      ],
+                      "pin": {
+                        "bytes": 48,
+                        "sha256": "40a6d379e6878b8e021666641ce51aae88f17956cc92260fcad18bb2649ca57e"
+                      }
+                    }
+                  },
+                  "reference_callbacks": 6,
+                  "graph_operators": [
+                    "Add",
+                    "BiasAdd",
+                    "Conv2D",
+                    "ExpandDims",
+                    "Identity",
+                    "MatMul",
+                    "MaxPool",
+                    "Mean",
+                    "Mul",
+                    "Relu",
+                    "Squeeze",
+                    "Tanh"
+                  ],
+                  "inference_phase": true,
+                  "input_dtype": "float32",
+                  "output_dtype": "float32",
+                  "session_devices": [
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:CPU:0",
+                      "device_type": "CPU"
+                    },
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:XLA_CPU:0",
+                      "device_type": "XLA_CPU"
+                    }
+                  ]
+                },
+                {
+                  "index": 1,
+                  "label": "fold/replicate 1",
+                  "files": {
+                    "hypothetical": {
+                      "name": "model-1-hypothetical.f64le",
+                      "shape": [
+                        1,
+                        6,
+                        1001,
+                        4
+                      ],
+                      "pin": {
+                        "bytes": 192192,
+                        "sha256": "cf75454cb33cfc1b6fdb2b1bae95221887814faac5daf4ffcf1f5a68066d8001"
+                      }
+                    },
+                    "predictions": {
+                      "name": "model-1-predictions.f64le",
+                      "shape": [
+                        6,
+                        1
+                      ],
+                      "pin": {
+                        "bytes": 48,
+                        "sha256": "7171372d38918b7cdbe313a86b90287cd0872a5e54a92df6f9a7758198b82b57"
+                      }
+                    },
+                    "background-mean": {
+                      "name": "model-1-background-mean.f64le",
+                      "shape": [
+                        6,
+                        1
+                      ],
+                      "pin": {
+                        "bytes": 48,
+                        "sha256": "84174adb759715c2a10e22f04bf837ebd645a1030820b03a9a67fc89a7bf689f"
+                      }
+                    }
+                  },
+                  "reference_callbacks": 6,
+                  "graph_operators": [
+                    "Add",
+                    "BiasAdd",
+                    "Conv2D",
+                    "ExpandDims",
+                    "Identity",
+                    "MatMul",
+                    "MaxPool",
+                    "Mean",
+                    "Mul",
+                    "Relu",
+                    "Squeeze",
+                    "Tanh"
+                  ],
+                  "inference_phase": true,
+                  "input_dtype": "float32",
+                  "output_dtype": "float32",
+                  "session_devices": [
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:CPU:0",
+                      "device_type": "CPU"
+                    },
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:XLA_CPU:0",
+                      "device_type": "XLA_CPU"
+                    }
+                  ]
+                },
+                {
+                  "index": 2,
+                  "label": "fold/replicate 2",
+                  "files": {
+                    "hypothetical": {
+                      "name": "model-2-hypothetical.f64le",
+                      "shape": [
+                        1,
+                        6,
+                        1001,
+                        4
+                      ],
+                      "pin": {
+                        "bytes": 192192,
+                        "sha256": "757b35c3f9445ce553c13d19139d15257760f680dd9e87b92ef573eceae4417b"
+                      }
+                    },
+                    "predictions": {
+                      "name": "model-2-predictions.f64le",
+                      "shape": [
+                        6,
+                        1
+                      ],
+                      "pin": {
+                        "bytes": 48,
+                        "sha256": "e496734ebe602930ef07d9937c8979c256c86a93af5752eaaf088ccda594f130"
+                      }
+                    },
+                    "background-mean": {
+                      "name": "model-2-background-mean.f64le",
+                      "shape": [
+                        6,
+                        1
+                      ],
+                      "pin": {
+                        "bytes": 48,
+                        "sha256": "b0ea317f45a003cdddc540889ebeef1fed4ade68f8bb27bdb0cdba25db9d586b"
+                      }
+                    }
+                  },
+                  "reference_callbacks": 6,
+                  "graph_operators": [
+                    "Add",
+                    "BiasAdd",
+                    "Conv2D",
+                    "ExpandDims",
+                    "Identity",
+                    "MatMul",
+                    "MaxPool",
+                    "Mean",
+                    "Mul",
+                    "Relu",
+                    "Squeeze",
+                    "Tanh"
+                  ],
+                  "inference_phase": true,
+                  "input_dtype": "float32",
+                  "output_dtype": "float32",
+                  "session_devices": [
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:CPU:0",
+                      "device_type": "CPU"
+                    },
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:XLA_CPU:0",
+                      "device_type": "XLA_CPU"
+                    }
+                  ]
+                },
+                {
+                  "index": 3,
+                  "label": "fold/replicate 3",
+                  "files": {
+                    "hypothetical": {
+                      "name": "model-3-hypothetical.f64le",
+                      "shape": [
+                        1,
+                        6,
+                        1001,
+                        4
+                      ],
+                      "pin": {
+                        "bytes": 192192,
+                        "sha256": "c40c3eafe0731810bba075e80a267ddc331df5dad6617527a38f819c3befcbd7"
+                      }
+                    },
+                    "predictions": {
+                      "name": "model-3-predictions.f64le",
+                      "shape": [
+                        6,
+                        1
+                      ],
+                      "pin": {
+                        "bytes": 48,
+                        "sha256": "143ad2fef34333b2f93c8661e308ab4edec371e5af3fe6cf29cf163dce331109"
+                      }
+                    },
+                    "background-mean": {
+                      "name": "model-3-background-mean.f64le",
+                      "shape": [
+                        6,
+                        1
+                      ],
+                      "pin": {
+                        "bytes": 48,
+                        "sha256": "2af1f75b54d629c85c01665056a7e79dec974bd056d6f678d686514aa141c38f"
+                      }
+                    }
+                  },
+                  "reference_callbacks": 6,
+                  "graph_operators": [
+                    "Add",
+                    "BiasAdd",
+                    "Conv2D",
+                    "ExpandDims",
+                    "Identity",
+                    "MatMul",
+                    "MaxPool",
+                    "Mean",
+                    "Mul",
+                    "Relu",
+                    "Squeeze",
+                    "Tanh"
+                  ],
+                  "inference_phase": true,
+                  "input_dtype": "float32",
+                  "output_dtype": "float32",
+                  "session_devices": [
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:CPU:0",
+                      "device_type": "CPU"
+                    },
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:XLA_CPU:0",
+                      "device_type": "XLA_CPU"
+                    }
+                  ]
+                },
+                {
+                  "index": 4,
+                  "label": "fold/replicate 4",
+                  "files": {
+                    "hypothetical": {
+                      "name": "model-4-hypothetical.f64le",
+                      "shape": [
+                        1,
+                        6,
+                        1001,
+                        4
+                      ],
+                      "pin": {
+                        "bytes": 192192,
+                        "sha256": "bc1dbbef3215782f42cdfb5c65e12e0037078e5b3e6565d77211308c73cb83e8"
+                      }
+                    },
+                    "predictions": {
+                      "name": "model-4-predictions.f64le",
+                      "shape": [
+                        6,
+                        1
+                      ],
+                      "pin": {
+                        "bytes": 48,
+                        "sha256": "56844757666aec4a17fc181a76555c02da06aafb45ca036dc40620f95cc64207"
+                      }
+                    },
+                    "background-mean": {
+                      "name": "model-4-background-mean.f64le",
+                      "shape": [
+                        6,
+                        1
+                      ],
+                      "pin": {
+                        "bytes": 48,
+                        "sha256": "4d6aac8a16349caef54f185ce5b2a945dbe521515953236ffe23baceff56c60c"
+                      }
+                    }
+                  },
+                  "reference_callbacks": 6,
+                  "graph_operators": [
+                    "Add",
+                    "BiasAdd",
+                    "Conv2D",
+                    "ExpandDims",
+                    "Identity",
+                    "MatMul",
+                    "MaxPool",
+                    "Mean",
+                    "Mul",
+                    "Relu",
+                    "Squeeze",
+                    "Tanh"
+                  ],
+                  "inference_phase": true,
+                  "input_dtype": "float32",
+                  "output_dtype": "float32",
+                  "session_devices": [
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:CPU:0",
+                      "device_type": "CPU"
+                    },
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:XLA_CPU:0",
+                      "device_type": "XLA_CPU"
+                    }
+                  ]
+                },
+                {
+                  "index": 5,
+                  "label": "fold/replicate 5",
+                  "files": {
+                    "hypothetical": {
+                      "name": "model-5-hypothetical.f64le",
+                      "shape": [
+                        1,
+                        6,
+                        1001,
+                        4
+                      ],
+                      "pin": {
+                        "bytes": 192192,
+                        "sha256": "f32c3737a9c1a9809d666915c320cd3f323eb337161bb0d9f6a3812244c32aa4"
+                      }
+                    },
+                    "predictions": {
+                      "name": "model-5-predictions.f64le",
+                      "shape": [
+                        6,
+                        1
+                      ],
+                      "pin": {
+                        "bytes": 48,
+                        "sha256": "220f7d774bdf1a3276ba51cf11569153de76cdb3927399c0e6af79b6e5dc4042"
+                      }
+                    },
+                    "background-mean": {
+                      "name": "model-5-background-mean.f64le",
+                      "shape": [
+                        6,
+                        1
+                      ],
+                      "pin": {
+                        "bytes": 48,
+                        "sha256": "b3f20bbe980bb59f83fd8002fc34949f19662deeda6466959a2e38c6ff28ec6b"
+                      }
+                    }
+                  },
+                  "reference_callbacks": 6,
+                  "graph_operators": [
+                    "Add",
+                    "BiasAdd",
+                    "Conv2D",
+                    "ExpandDims",
+                    "Identity",
+                    "MatMul",
+                    "MaxPool",
+                    "Mean",
+                    "Mul",
+                    "Relu",
+                    "Squeeze",
+                    "Tanh"
+                  ],
+                  "inference_phase": true,
+                  "input_dtype": "float32",
+                  "output_dtype": "float32",
+                  "session_devices": [
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:CPU:0",
+                      "device_type": "CPU"
+                    },
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:XLA_CPU:0",
+                      "device_type": "XLA_CPU"
+                    }
+                  ]
+                },
+                {
+                  "index": 6,
+                  "label": "fold/replicate 6",
+                  "files": {
+                    "hypothetical": {
+                      "name": "model-6-hypothetical.f64le",
+                      "shape": [
+                        1,
+                        6,
+                        1001,
+                        4
+                      ],
+                      "pin": {
+                        "bytes": 192192,
+                        "sha256": "4ffd66cae1e03aa3cfb70c89c1f3a1f092546fade3403c2e893158cf300ed7c0"
+                      }
+                    },
+                    "predictions": {
+                      "name": "model-6-predictions.f64le",
+                      "shape": [
+                        6,
+                        1
+                      ],
+                      "pin": {
+                        "bytes": 48,
+                        "sha256": "7f71184bb83af4fefb25ac0df96e2c366044363b36ae6e501813fff72570fc36"
+                      }
+                    },
+                    "background-mean": {
+                      "name": "model-6-background-mean.f64le",
+                      "shape": [
+                        6,
+                        1
+                      ],
+                      "pin": {
+                        "bytes": 48,
+                        "sha256": "fe067ddc124630b8e73c60684c63cc73a7bc597e3fe42fc506d82087faef65c1"
+                      }
+                    }
+                  },
+                  "reference_callbacks": 6,
+                  "graph_operators": [
+                    "Add",
+                    "BiasAdd",
+                    "Conv2D",
+                    "ExpandDims",
+                    "Identity",
+                    "MatMul",
+                    "MaxPool",
+                    "Mean",
+                    "Mul",
+                    "Relu",
+                    "Squeeze",
+                    "Tanh"
+                  ],
+                  "inference_phase": true,
+                  "input_dtype": "float32",
+                  "output_dtype": "float32",
+                  "session_devices": [
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:CPU:0",
+                      "device_type": "CPU"
+                    },
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:XLA_CPU:0",
+                      "device_type": "XLA_CPU"
+                    }
+                  ]
+                },
+                {
+                  "index": 7,
+                  "label": "fold/replicate 7",
+                  "files": {
+                    "hypothetical": {
+                      "name": "model-7-hypothetical.f64le",
+                      "shape": [
+                        1,
+                        6,
+                        1001,
+                        4
+                      ],
+                      "pin": {
+                        "bytes": 192192,
+                        "sha256": "516db9b91a44ad97baa39b9befb9c850ca93949dd5d6814ce2ec16c4e858ed3d"
+                      }
+                    },
+                    "predictions": {
+                      "name": "model-7-predictions.f64le",
+                      "shape": [
+                        6,
+                        1
+                      ],
+                      "pin": {
+                        "bytes": 48,
+                        "sha256": "93a65e051aaedd799f06fa408edd331ff4389a640e50c425b80055430e31d0f3"
+                      }
+                    },
+                    "background-mean": {
+                      "name": "model-7-background-mean.f64le",
+                      "shape": [
+                        6,
+                        1
+                      ],
+                      "pin": {
+                        "bytes": 48,
+                        "sha256": "bfb897a681d6dd25080f78033ac84e28855cc09584111f5be1eae8be28608ac7"
+                      }
+                    }
+                  },
+                  "reference_callbacks": 6,
+                  "graph_operators": [
+                    "Add",
+                    "BiasAdd",
+                    "Conv2D",
+                    "ExpandDims",
+                    "Identity",
+                    "MatMul",
+                    "MaxPool",
+                    "Mean",
+                    "Mul",
+                    "Relu",
+                    "Squeeze",
+                    "Tanh"
+                  ],
+                  "inference_phase": true,
+                  "input_dtype": "float32",
+                  "output_dtype": "float32",
+                  "session_devices": [
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:CPU:0",
+                      "device_type": "CPU"
+                    },
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:XLA_CPU:0",
+                      "device_type": "XLA_CPU"
+                    }
+                  ]
+                },
+                {
+                  "index": 8,
+                  "label": "fold/replicate 8",
+                  "files": {
+                    "hypothetical": {
+                      "name": "model-8-hypothetical.f64le",
+                      "shape": [
+                        1,
+                        6,
+                        1001,
+                        4
+                      ],
+                      "pin": {
+                        "bytes": 192192,
+                        "sha256": "f074c648edc0613e4d7d799feea0e5ad78a6d4a85e99168ed0f1c3536f7de000"
+                      }
+                    },
+                    "predictions": {
+                      "name": "model-8-predictions.f64le",
+                      "shape": [
+                        6,
+                        1
+                      ],
+                      "pin": {
+                        "bytes": 48,
+                        "sha256": "11998d563dc3cc8715afc216735327124a79e2401cf688b04d661238d9cb284f"
+                      }
+                    },
+                    "background-mean": {
+                      "name": "model-8-background-mean.f64le",
+                      "shape": [
+                        6,
+                        1
+                      ],
+                      "pin": {
+                        "bytes": 48,
+                        "sha256": "5e9945354987a3a169394ec5f1c11288d4cf4e7cd84653116a3cbf038b4f863b"
+                      }
+                    }
+                  },
+                  "reference_callbacks": 6,
+                  "graph_operators": [
+                    "Add",
+                    "BiasAdd",
+                    "Conv2D",
+                    "ExpandDims",
+                    "Identity",
+                    "MatMul",
+                    "MaxPool",
+                    "Mean",
+                    "Mul",
+                    "Relu",
+                    "Squeeze",
+                    "Tanh"
+                  ],
+                  "inference_phase": true,
+                  "input_dtype": "float32",
+                  "output_dtype": "float32",
+                  "session_devices": [
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:CPU:0",
+                      "device_type": "CPU"
+                    },
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:XLA_CPU:0",
+                      "device_type": "XLA_CPU"
+                    }
+                  ]
+                },
+                {
+                  "index": 9,
+                  "label": "fold/replicate 9",
+                  "files": {
+                    "hypothetical": {
+                      "name": "model-9-hypothetical.f64le",
+                      "shape": [
+                        1,
+                        6,
+                        1001,
+                        4
+                      ],
+                      "pin": {
+                        "bytes": 192192,
+                        "sha256": "56d74a9ca356f9e902fed86eb97875be77ef80baa91721fe717f096a65ba8aaa"
+                      }
+                    },
+                    "predictions": {
+                      "name": "model-9-predictions.f64le",
+                      "shape": [
+                        6,
+                        1
+                      ],
+                      "pin": {
+                        "bytes": 48,
+                        "sha256": "db1701ef382b31fa8869360f6f799654faa36b95b39614bceb5ba9f8aa508ba4"
+                      }
+                    },
+                    "background-mean": {
+                      "name": "model-9-background-mean.f64le",
+                      "shape": [
+                        6,
+                        1
+                      ],
+                      "pin": {
+                        "bytes": 48,
+                        "sha256": "9139ada35913f324439c95280b58d8a2a2fa93e64f9767e6f83c394acbdec36e"
+                      }
+                    }
+                  },
+                  "reference_callbacks": 6,
+                  "graph_operators": [
+                    "Add",
+                    "BiasAdd",
+                    "Conv2D",
+                    "ExpandDims",
+                    "Identity",
+                    "MatMul",
+                    "MaxPool",
+                    "Mean",
+                    "Mul",
+                    "Relu",
+                    "Squeeze",
+                    "Tanh"
+                  ],
+                  "inference_phase": true,
+                  "input_dtype": "float32",
+                  "output_dtype": "float32",
+                  "session_devices": [
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:CPU:0",
+                      "device_type": "CPU"
+                    },
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:XLA_CPU:0",
+                      "device_type": "XLA_CPU"
+                    }
+                  ]
+                }
+              ],
+              "baseline_scope": "Per-observation100-reference prediction mean in original float32 reduction; callable original explainer has no global expected_value",
+              "source_patched": false,
+              "model_trained": false,
+              "source_outputs_modified": false,
+              "author_recipe_reproduced": false
+            },
+            "fresh_original_replay": {
+              "author_recipe_reproduced": false,
+              "comparison": "Every FP64 byte; no tolerance, sampling, truncation or normalization",
+              "complete_numeric_files_compared": [
+                "source/model-0-hypothetical.f64le",
+                "source/model-0-predictions.f64le",
+                "source/model-0-background-mean.f64le",
+                "source/model-1-hypothetical.f64le",
+                "source/model-1-predictions.f64le",
+                "source/model-1-background-mean.f64le",
+                "source/model-2-hypothetical.f64le",
+                "source/model-2-predictions.f64le",
+                "source/model-2-background-mean.f64le",
+                "source/model-3-hypothetical.f64le",
+                "source/model-3-predictions.f64le",
+                "source/model-3-background-mean.f64le",
+                "source/model-4-hypothetical.f64le",
+                "source/model-4-predictions.f64le",
+                "source/model-4-background-mean.f64le",
+                "source/model-5-hypothetical.f64le",
+                "source/model-5-predictions.f64le",
+                "source/model-5-background-mean.f64le",
+                "source/model-6-hypothetical.f64le",
+                "source/model-6-predictions.f64le",
+                "source/model-6-background-mean.f64le",
+                "source/model-7-hypothetical.f64le",
+                "source/model-7-predictions.f64le",
+                "source/model-7-background-mean.f64le",
+                "source/model-8-hypothetical.f64le",
+                "source/model-8-predictions.f64le",
+                "source/model-8-background-mean.f64le",
+                "source/model-9-hypothetical.f64le",
+                "source/model-9-predictions.f64le",
+                "source/model-9-background-mean.f64le",
+                "native/hypothetical-mean.f64le",
+                "native/contributions-mean.f64le",
+                "native/predictions-mean.f64le",
+                "native/background-mean.f64le"
+              ],
+              "source_reexecuted": true,
+              "status": "PASS_FRESH_COMPLETE_ORIGINAL_GENOMIC_REPLAY"
+            }
+          },
+          {
+            "case": "p138-complete-six-results",
+            "original_execution": {
+              "status": "COMPLETE_ORIGINAL_GENOMIC_DEEP_SHAP",
+              "runtime": {
+                "status": "PINNED_ORIGINAL_GENOMIC_DEEP_SHAP_RUNTIME",
+                "python_version": "3.7.17",
+                "system": "Linux",
+                "executable": "/opt/hostedtoolcache/Python/3.7.17/x64/bin/python3.7",
+                "prefix": "/opt/hostedtoolcache/Python/3.7.17/x64",
+                "base_prefix": "/opt/hostedtoolcache/Python/3.7.17/x64",
+                "fork_root": "/home/runner/work/_temp/original-genomic-fork",
+                "fork_commit": "29d2ffab405619340419fc848de6b53e2ef0f00c",
+                "fork_version": "0.29.3",
+                "expected_distributions": {
+                  "numpy": "1.16.6",
+                  "scipy": "1.5.4",
+                  "tensorflow": "1.14.0",
+                  "tensorflow-estimator": "1.14.0",
+                  "tensorboard": "1.14.0",
+                  "keras": "2.2.4",
+                  "keras-applications": "1.0.8",
+                  "keras-preprocessing": "1.1.2",
+                  "h5py": "2.10.0",
+                  "deeplift": "0.6.13.0",
+                  "pandas": "1.1.5",
+                  "scikit-learn": "0.24.2",
+                  "matplotlib": "3.3.4",
+                  "scikit-image": "0.18.3",
+                  "ipython": "7.34.0",
+                  "tqdm": "4.62.3",
+                  "absl-py": "0.15.0",
+                  "astor": "0.8.1",
+                  "gast": "0.2.2",
+                  "google-pasta": "0.2.0",
+                  "protobuf": "3.20.3",
+                  "six": "1.16.0",
+                  "termcolor": "1.1.0",
+                  "wrapt": "1.14.1",
+                  "grpcio": "1.48.2",
+                  "markdown": "3.1.1",
+                  "werkzeug": "0.16.1",
+                  "pyyaml": "5.4.1",
+                  "joblib": "1.0.1",
+                  "threadpoolctl": "2.2.0",
+                  "python-dateutil": "2.8.2",
+                  "pytz": "2021.3",
+                  "cycler": "0.10.0",
+                  "kiwisolver": "1.3.1",
+                  "pyparsing": "2.4.7",
+                  "pillow": "8.4.0",
+                  "networkx": "2.6.3",
+                  "imageio": "2.9.0",
+                  "tifffile": "2021.11.2",
+                  "pywavelets": "1.1.1",
+                  "setuptools": "47.3.1",
+                  "wheel": "0.37.1",
+                  "backcall": "0.2.0",
+                  "decorator": "5.1.1",
+                  "jedi": "0.18.2",
+                  "parso": "0.8.3",
+                  "matplotlib-inline": "0.1.6",
+                  "pickleshare": "0.7.5",
+                  "prompt-toolkit": "3.0.36",
+                  "pygments": "2.13.0",
+                  "traitlets": "5.4.0",
+                  "wcwidth": "0.2.5",
+                  "pexpect": "4.8.0",
+                  "ptyprocess": "0.7.0"
+                },
+                "source_patched": false,
+                "requested_operation": "TensorFlow DeepExplainer; original optional tree C extension is not required",
+                "deeplift_dinuc_source": {
+                  "bytes": 8449,
+                  "sha256": "d3cd8c094d2e91fabcb99ac22f700b828003e8cdba0cf47c8df07fcb799a8023"
+                },
+                "biological_validation": false,
+                "author_environment_reproduced": false
+              },
+              "rows": 6,
+              "sequence_length": 1001,
+              "output_names": [
+                "class 0",
+                "class 1"
+              ],
+              "reference_count": 100,
+              "seed": 1234,
+              "native_references_compared_to_original": true,
+              "all_models": [
+                {
+                  "index": 0,
+                  "label": "fold/replicate 0",
+                  "files": {
+                    "hypothetical": {
+                      "name": "model-0-hypothetical.f64le",
+                      "shape": [
+                        2,
+                        6,
+                        1001,
+                        4
+                      ],
+                      "pin": {
+                        "bytes": 384384,
+                        "sha256": "1e330b4231b04ce708808f653c2096607d39ffdbc8a65ce6deb9918173c85fe1"
+                      }
+                    },
+                    "predictions": {
+                      "name": "model-0-predictions.f64le",
+                      "shape": [
+                        6,
+                        2
+                      ],
+                      "pin": {
+                        "bytes": 96,
+                        "sha256": "69f60493aec912f9f13f94de922be72d57ee0c3e3f036c7a2bb938401023a93d"
+                      }
+                    },
+                    "background-mean": {
+                      "name": "model-0-background-mean.f64le",
+                      "shape": [
+                        6,
+                        2
+                      ],
+                      "pin": {
+                        "bytes": 96,
+                        "sha256": "68b3bab6e242c5e694b6e4ae717b82594883b5f7b3f0bf81be0c7adccb964584"
+                      }
+                    }
+                  },
+                  "reference_callbacks": 12,
+                  "graph_operators": [
+                    "Add",
+                    "BiasAdd",
+                    "Conv2D",
+                    "ExpandDims",
+                    "Identity",
+                    "MatMul",
+                    "MaxPool",
+                    "Mean",
+                    "Mul",
+                    "Relu",
+                    "Squeeze",
+                    "Tanh"
+                  ],
+                  "inference_phase": true,
+                  "input_dtype": "float32",
+                  "output_dtype": "float32",
+                  "session_devices": [
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:CPU:0",
+                      "device_type": "CPU"
+                    },
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:XLA_CPU:0",
+                      "device_type": "XLA_CPU"
+                    }
+                  ]
+                },
+                {
+                  "index": 1,
+                  "label": "fold/replicate 1",
+                  "files": {
+                    "hypothetical": {
+                      "name": "model-1-hypothetical.f64le",
+                      "shape": [
+                        2,
+                        6,
+                        1001,
+                        4
+                      ],
+                      "pin": {
+                        "bytes": 384384,
+                        "sha256": "832368326f6820535f8c88833bc6c3a84e0a9b0fb834eaf9e2a1233af0c22b9c"
+                      }
+                    },
+                    "predictions": {
+                      "name": "model-1-predictions.f64le",
+                      "shape": [
+                        6,
+                        2
+                      ],
+                      "pin": {
+                        "bytes": 96,
+                        "sha256": "d689edd4f4506c16f19dd28fb8de0193efeceaf8946e2e2a1ee22ecd538ab319"
+                      }
+                    },
+                    "background-mean": {
+                      "name": "model-1-background-mean.f64le",
+                      "shape": [
+                        6,
+                        2
+                      ],
+                      "pin": {
+                        "bytes": 96,
+                        "sha256": "8b47b534b21102e24669a4f738a60a2948ef0a9f256f4d83976352f94da14ef1"
+                      }
+                    }
+                  },
+                  "reference_callbacks": 12,
+                  "graph_operators": [
+                    "Add",
+                    "BiasAdd",
+                    "Conv2D",
+                    "ExpandDims",
+                    "Identity",
+                    "MatMul",
+                    "MaxPool",
+                    "Mean",
+                    "Mul",
+                    "Relu",
+                    "Squeeze",
+                    "Tanh"
+                  ],
+                  "inference_phase": true,
+                  "input_dtype": "float32",
+                  "output_dtype": "float32",
+                  "session_devices": [
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:CPU:0",
+                      "device_type": "CPU"
+                    },
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:XLA_CPU:0",
+                      "device_type": "XLA_CPU"
+                    }
+                  ]
+                },
+                {
+                  "index": 2,
+                  "label": "fold/replicate 2",
+                  "files": {
+                    "hypothetical": {
+                      "name": "model-2-hypothetical.f64le",
+                      "shape": [
+                        2,
+                        6,
+                        1001,
+                        4
+                      ],
+                      "pin": {
+                        "bytes": 384384,
+                        "sha256": "ff04ca10282b6f7987792e6b6a1812f2ad51458604fe87aa6b5e2473ec895bd3"
+                      }
+                    },
+                    "predictions": {
+                      "name": "model-2-predictions.f64le",
+                      "shape": [
+                        6,
+                        2
+                      ],
+                      "pin": {
+                        "bytes": 96,
+                        "sha256": "0c613250ad79671134fe8f38549b2176b4795efecf16dda6b668f1f7532127ff"
+                      }
+                    },
+                    "background-mean": {
+                      "name": "model-2-background-mean.f64le",
+                      "shape": [
+                        6,
+                        2
+                      ],
+                      "pin": {
+                        "bytes": 96,
+                        "sha256": "e0cf0e0bc6269e489dcdcb08699d5c2aa3d6c022813f627833ff12063f3406c0"
+                      }
+                    }
+                  },
+                  "reference_callbacks": 12,
+                  "graph_operators": [
+                    "Add",
+                    "BiasAdd",
+                    "Conv2D",
+                    "ExpandDims",
+                    "Identity",
+                    "MatMul",
+                    "MaxPool",
+                    "Mean",
+                    "Mul",
+                    "Relu",
+                    "Squeeze",
+                    "Tanh"
+                  ],
+                  "inference_phase": true,
+                  "input_dtype": "float32",
+                  "output_dtype": "float32",
+                  "session_devices": [
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:CPU:0",
+                      "device_type": "CPU"
+                    },
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:XLA_CPU:0",
+                      "device_type": "XLA_CPU"
+                    }
+                  ]
+                },
+                {
+                  "index": 3,
+                  "label": "fold/replicate 3",
+                  "files": {
+                    "hypothetical": {
+                      "name": "model-3-hypothetical.f64le",
+                      "shape": [
+                        2,
+                        6,
+                        1001,
+                        4
+                      ],
+                      "pin": {
+                        "bytes": 384384,
+                        "sha256": "885ae7c4f7aa9840474f4aadc303e1f57c822627275285dd5b7cb7cecd993a06"
+                      }
+                    },
+                    "predictions": {
+                      "name": "model-3-predictions.f64le",
+                      "shape": [
+                        6,
+                        2
+                      ],
+                      "pin": {
+                        "bytes": 96,
+                        "sha256": "ad7fcaa82f8dc9aa81b3448aeaff5edc6ab3be0d026df0d451f9032664c68371"
+                      }
+                    },
+                    "background-mean": {
+                      "name": "model-3-background-mean.f64le",
+                      "shape": [
+                        6,
+                        2
+                      ],
+                      "pin": {
+                        "bytes": 96,
+                        "sha256": "447d8c17c1eb5fe020f47762f098bbf832b21a04b5b35acef424ca0002b60a89"
+                      }
+                    }
+                  },
+                  "reference_callbacks": 12,
+                  "graph_operators": [
+                    "Add",
+                    "BiasAdd",
+                    "Conv2D",
+                    "ExpandDims",
+                    "Identity",
+                    "MatMul",
+                    "MaxPool",
+                    "Mean",
+                    "Mul",
+                    "Relu",
+                    "Squeeze",
+                    "Tanh"
+                  ],
+                  "inference_phase": true,
+                  "input_dtype": "float32",
+                  "output_dtype": "float32",
+                  "session_devices": [
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:CPU:0",
+                      "device_type": "CPU"
+                    },
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:XLA_CPU:0",
+                      "device_type": "XLA_CPU"
+                    }
+                  ]
+                },
+                {
+                  "index": 4,
+                  "label": "fold/replicate 4",
+                  "files": {
+                    "hypothetical": {
+                      "name": "model-4-hypothetical.f64le",
+                      "shape": [
+                        2,
+                        6,
+                        1001,
+                        4
+                      ],
+                      "pin": {
+                        "bytes": 384384,
+                        "sha256": "88dd2dafc48f0611ed90e1d8337e06b60b6088496b8adc83deeab66bf4947bf9"
+                      }
+                    },
+                    "predictions": {
+                      "name": "model-4-predictions.f64le",
+                      "shape": [
+                        6,
+                        2
+                      ],
+                      "pin": {
+                        "bytes": 96,
+                        "sha256": "ad9ed9e509536cda1d4502afe14e0dbafac2fcd44faeb3da329ca184dc28bf17"
+                      }
+                    },
+                    "background-mean": {
+                      "name": "model-4-background-mean.f64le",
+                      "shape": [
+                        6,
+                        2
+                      ],
+                      "pin": {
+                        "bytes": 96,
+                        "sha256": "02206beba2474c7c0abb84b21f2b75840ba63bfdf8e3fd76726ee6bc9cb8e2f4"
+                      }
+                    }
+                  },
+                  "reference_callbacks": 12,
+                  "graph_operators": [
+                    "Add",
+                    "BiasAdd",
+                    "Conv2D",
+                    "ExpandDims",
+                    "Identity",
+                    "MatMul",
+                    "MaxPool",
+                    "Mean",
+                    "Mul",
+                    "Relu",
+                    "Squeeze",
+                    "Tanh"
+                  ],
+                  "inference_phase": true,
+                  "input_dtype": "float32",
+                  "output_dtype": "float32",
+                  "session_devices": [
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:CPU:0",
+                      "device_type": "CPU"
+                    },
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:XLA_CPU:0",
+                      "device_type": "XLA_CPU"
+                    }
+                  ]
+                },
+                {
+                  "index": 5,
+                  "label": "fold/replicate 5",
+                  "files": {
+                    "hypothetical": {
+                      "name": "model-5-hypothetical.f64le",
+                      "shape": [
+                        2,
+                        6,
+                        1001,
+                        4
+                      ],
+                      "pin": {
+                        "bytes": 384384,
+                        "sha256": "c9b516722807c9a1073dac4d9507c150fca8b337e2b1daa54af04e61ab50da26"
+                      }
+                    },
+                    "predictions": {
+                      "name": "model-5-predictions.f64le",
+                      "shape": [
+                        6,
+                        2
+                      ],
+                      "pin": {
+                        "bytes": 96,
+                        "sha256": "c9535a213d72d890357d087d079906602906f597c9f9c3f67234259b7f0251d0"
+                      }
+                    },
+                    "background-mean": {
+                      "name": "model-5-background-mean.f64le",
+                      "shape": [
+                        6,
+                        2
+                      ],
+                      "pin": {
+                        "bytes": 96,
+                        "sha256": "c491149822324a07348d6b5128135f499b5fb2476c9a74c351a2fbf0ac25493b"
+                      }
+                    }
+                  },
+                  "reference_callbacks": 12,
+                  "graph_operators": [
+                    "Add",
+                    "BiasAdd",
+                    "Conv2D",
+                    "ExpandDims",
+                    "Identity",
+                    "MatMul",
+                    "MaxPool",
+                    "Mean",
+                    "Mul",
+                    "Relu",
+                    "Squeeze",
+                    "Tanh"
+                  ],
+                  "inference_phase": true,
+                  "input_dtype": "float32",
+                  "output_dtype": "float32",
+                  "session_devices": [
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:CPU:0",
+                      "device_type": "CPU"
+                    },
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:XLA_CPU:0",
+                      "device_type": "XLA_CPU"
+                    }
+                  ]
+                }
+              ],
+              "baseline_scope": "Per-observation100-reference prediction mean in original float32 reduction; callable original explainer has no global expected_value",
+              "source_patched": false,
+              "model_trained": false,
+              "source_outputs_modified": false,
+              "author_recipe_reproduced": false
+            },
+            "fresh_original_replay": {
+              "author_recipe_reproduced": false,
+              "comparison": "Every FP64 byte; no tolerance, sampling, truncation or normalization",
+              "complete_numeric_files_compared": [
+                "source/model-0-hypothetical.f64le",
+                "source/model-0-predictions.f64le",
+                "source/model-0-background-mean.f64le",
+                "source/model-1-hypothetical.f64le",
+                "source/model-1-predictions.f64le",
+                "source/model-1-background-mean.f64le",
+                "source/model-2-hypothetical.f64le",
+                "source/model-2-predictions.f64le",
+                "source/model-2-background-mean.f64le",
+                "source/model-3-hypothetical.f64le",
+                "source/model-3-predictions.f64le",
+                "source/model-3-background-mean.f64le",
+                "source/model-4-hypothetical.f64le",
+                "source/model-4-predictions.f64le",
+                "source/model-4-background-mean.f64le",
+                "source/model-5-hypothetical.f64le",
+                "source/model-5-predictions.f64le",
+                "source/model-5-background-mean.f64le",
+                "native/hypothetical-mean.f64le",
+                "native/contributions-mean.f64le",
+                "native/predictions-mean.f64le",
+                "native/background-mean.f64le"
+              ],
+              "source_reexecuted": true,
+              "status": "PASS_FRESH_COMPLETE_ORIGINAL_GENOMIC_REPLAY"
+            }
+          }
+        ],
+        "negative_controls": {
+          "status": "PASS_REAL_PACKAGED_GENOMIC_SKIPS_FAILURES_AND_TAMPER_REFUSALS",
+          "cases": [
+            {
+              "case": "missing-runtime",
+              "expected_exit": 3,
+              "actual_exit": 3,
+              "intended_cause": "missing",
+              "source_failure": null,
+              "original_worker_started": false,
+              "historical_process_ledger_present": false,
+              "observed_owned_processes": [],
+              "complete_result_admitted": false,
+              "saved_verification_refusal": false
+            },
+            {
+              "case": "method-substitution",
+              "expected_exit": 3,
+              "actual_exit": 3,
+              "intended_cause": "Unsupported attribution",
+              "source_failure": null,
+              "original_worker_started": false,
+              "historical_process_ledger_present": false,
+              "observed_owned_processes": [],
+              "complete_result_admitted": false,
+              "saved_verification_refusal": false
+            },
+            {
+              "case": "incomplete-ten-folds",
+              "expected_exit": 2,
+              "actual_exit": 2,
+              "intended_cause": "complete ten-fold",
+              "source_failure": null,
+              "original_worker_started": false,
+              "historical_process_ledger_present": false,
+              "observed_owned_processes": [],
+              "complete_result_admitted": false,
+              "saved_verification_refusal": false
+            },
+            {
+              "case": "whole-row-capacity",
+              "expected_exit": 2,
+              "actual_exit": 2,
+              "intended_cause": "row capacity",
+              "source_failure": null,
+              "original_worker_started": false,
+              "historical_process_ledger_present": false,
+              "observed_owned_processes": [],
+              "complete_result_admitted": false,
+              "saved_verification_refusal": false
+            },
+            {
+              "case": "whole-reference-capacity",
+              "expected_exit": 2,
+              "actual_exit": 2,
+              "intended_cause": "reference/output population",
+              "source_failure": null,
+              "original_worker_started": false,
+              "historical_process_ledger_present": false,
+              "observed_owned_processes": [],
+              "complete_result_admitted": false,
+              "saved_verification_refusal": false
+            },
+            {
+              "case": "complete-output-axis",
+              "expected_exit": 2,
+              "actual_exit": 2,
+              "intended_cause": "dimensions differ",
+              "source_failure": {
+                "status": "FAIL2",
+                "error": "Complete model/input/output dimensions differ; no axis or class dropped",
+                "required_action": "Read original stderr. Supply the exact permitted runtime/model and complete inputs. No completed prefix is admitted; diagnose and retry NEW paths. Do not substitute an attribution method, model, class, background or repaired value."
+              },
+              "original_worker_started": true,
+              "historical_process_ledger_present": false,
+              "observed_owned_processes": [
+                {
+                  "pid": 3173,
+                  "same_identity_alive": false,
+                  "start": "2026-12-01T11:15:45.820Z"
+                }
+              ],
+              "complete_result_admitted": false,
+              "saved_verification_refusal": false
+            },
+            {
+              "case": "invalid-late-base",
+              "expected_exit": 2,
+              "actual_exit": 2,
+              "intended_cause": "Unsupported original FASTA character",
+              "source_failure": null,
+              "original_worker_started": false,
+              "historical_process_ledger_present": false,
+              "observed_owned_processes": [],
+              "complete_result_admitted": false,
+              "saved_verification_refusal": false
+            },
+            {
+              "case": "unsupported-model-code",
+              "expected_exit": 3,
+              "actual_exit": 3,
+              "intended_cause": "Unsupported custom/serialized model class",
+              "source_failure": {
+                "status": "SKIP3",
+                "error": "Unsupported custom/serialized model class; no execution or substitute: Lambda",
+                "required_action": "Read original stderr. Supply the exact permitted runtime/model and complete inputs. No completed prefix is admitted; diagnose and retry NEW paths. Do not substitute an attribution method, model, class, background or repaired value."
+              },
+              "original_worker_started": true,
+              "historical_process_ledger_present": false,
+              "observed_owned_processes": [
+                {
+                  "pid": 3239,
+                  "same_identity_alive": false,
+                  "start": "2026-12-01T11:15:55.660Z"
+                }
+              ],
+              "complete_result_admitted": false,
+              "saved_verification_refusal": false
+            },
+            {
+              "case": "external-weight-link",
+              "expected_exit": 3,
+              "actual_exit": 3,
+              "intended_cause": "self-contained",
+              "source_failure": {
+                "status": "SKIP3",
+                "error": "Weights must be self-contained; external/soft HDF5 links are outside this source profile",
+                "required_action": "Read original stderr. Supply the exact permitted runtime/model and complete inputs. No completed prefix is admitted; diagnose and retry NEW paths. Do not substitute an attribution method, model, class, background or repaired value."
+              },
+              "original_worker_started": true,
+              "historical_process_ledger_present": false,
+              "observed_owned_processes": [
+                {
+                  "pid": 3272,
+                  "same_identity_alive": false,
+                  "start": "2026-12-01T11:16:01.880Z"
+                }
+              ],
+              "complete_result_admitted": false,
+              "saved_verification_refusal": false
+            },
+            {
+              "case": "nonfinite-original-weights",
+              "expected_exit": 2,
+              "actual_exit": 2,
+              "intended_cause": "nonfinite",
+              "source_failure": {
+                "status": "FAIL2",
+                "error": "Original model weights contain nonfinite values; no repair",
+                "required_action": "Read original stderr. Supply the exact permitted runtime/model and complete inputs. No completed prefix is admitted; diagnose and retry NEW paths. Do not substitute an attribution method, model, class, background or repaired value."
+              },
+              "original_worker_started": true,
+              "historical_process_ledger_present": false,
+              "observed_owned_processes": [
+                {
+                  "pid": 3303,
+                  "same_identity_alive": false,
+                  "start": "2026-12-01T11:16:07.910Z"
+                },
+                {
+                  "pid": 3309,
+                  "same_identity_alive": false,
+                  "start": "2026-12-01T11:16:09.540Z"
+                }
+              ],
+              "complete_result_admitted": false,
+              "saved_verification_refusal": false
+            },
+            {
+              "case": "owned-original-timeout",
+              "expected_exit": 2,
+              "actual_exit": 2,
+              "intended_cause": "timed out",
+              "source_failure": null,
+              "original_worker_started": true,
+              "historical_process_ledger_present": false,
+              "observed_owned_processes": [
+                {
+                  "pid": 3346,
+                  "same_identity_alive": false,
+                  "start": "2026-12-01T11:16:14.090Z"
+                }
+              ],
+              "complete_result_admitted": false,
+              "saved_verification_refusal": false
+            },
+            {
+              "case": "resealed-native-output",
+              "expected_exit": 2,
+              "actual_exit": 2,
+              "intended_cause": "semantic value differs",
+              "source_failure": null,
+              "original_worker_started": false,
+              "historical_process_ledger_present": true,
+              "observed_owned_processes": [],
+              "complete_result_admitted": false,
+              "saved_verification_refusal": true
+            },
+            {
+              "case": "candidate-only",
+              "expected_exit": 2,
+              "actual_exit": 2,
+              "intended_cause": "COMPLETED.json",
+              "source_failure": null,
+              "original_worker_started": false,
+              "historical_process_ledger_present": true,
+              "observed_owned_processes": [],
+              "complete_result_admitted": false,
+              "saved_verification_refusal": true
+            },
+            {
+              "case": "existing-output",
+              "expected_exit": 2,
+              "actual_exit": 2,
+              "intended_cause": "FileAlreadyExistsException",
+              "source_failure": null,
+              "original_worker_started": false,
+              "historical_process_ledger_present": false,
+              "observed_owned_processes": [],
+              "complete_result_admitted": false,
+              "saved_verification_refusal": false
+            }
+          ],
+          "actual_original_worker_timeout": true,
+          "all_observed_owned_processes_closed": true,
+          "original_source_patched": false,
+          "author_recipe_reproduced": false,
+          "whole_goal_complete": false
+        }
+      },
+      {
+        "artifact": "genomic-deepshap-original-windows-2025-46633736121",
+        "artifact_zip": {
+          "bytes": 16624,
+          "sha256": "098bd19c525edc86aa61320c44cfa2259231239ab938c0b687a62808941a6d09"
+        },
+        "complete_controls": {
+          "status": "PASS_COMPLETE_ORIGINAL_GENOMIC_DEEP_SHAP_WORKFLOW_CONTROLS",
+          "runtime": {
+            "status": "PINNED_ORIGINAL_GENOMIC_DEEP_SHAP_RUNTIME",
+            "python_version": "3.7.9",
+            "system": "Windows",
+            "executable": "C:\\hostedtoolcache\\windows\\Python\\3.7.9\\x64\\python.exe",
+            "prefix": "C:\\hostedtoolcache\\windows\\Python\\3.7.9\\x64",
+            "base_prefix": "C:\\hostedtoolcache\\windows\\Python\\3.7.9\\x64",
+            "fork_root": "D:\\a\\_temp\\original-genomic-fork",
+            "fork_commit": "29d2ffab405619340419fc848de6b53e2ef0f00c",
+            "fork_version": "0.29.3",
+            "expected_distributions": {
+              "numpy": "1.16.6",
+              "scipy": "1.5.4",
+              "tensorflow": "1.14.0",
+              "tensorflow-estimator": "1.14.0",
+              "tensorboard": "1.14.0",
+              "keras": "2.2.4",
+              "keras-applications": "1.0.8",
+              "keras-preprocessing": "1.1.2",
+              "h5py": "2.10.0",
+              "deeplift": "0.6.13.0",
+              "pandas": "1.1.5",
+              "scikit-learn": "0.24.2",
+              "matplotlib": "3.3.4",
+              "scikit-image": "0.18.3",
+              "ipython": "7.34.0",
+              "tqdm": "4.62.3",
+              "absl-py": "0.15.0",
+              "astor": "0.8.1",
+              "gast": "0.2.2",
+              "google-pasta": "0.2.0",
+              "protobuf": "3.20.3",
+              "six": "1.16.0",
+              "termcolor": "1.1.0",
+              "wrapt": "1.14.1",
+              "grpcio": "1.48.2",
+              "markdown": "3.1.1",
+              "werkzeug": "0.16.1",
+              "pyyaml": "5.4.1",
+              "joblib": "1.0.1",
+              "threadpoolctl": "2.2.0",
+              "python-dateutil": "2.8.2",
+              "pytz": "2021.3",
+              "cycler": "0.10.0",
+              "kiwisolver": "1.3.1",
+              "pyparsing": "2.4.7",
+              "pillow": "8.4.0",
+              "networkx": "2.6.3",
+              "imageio": "2.9.0",
+              "tifffile": "2021.11.2",
+              "pywavelets": "1.1.1",
+              "setuptools": "47.3.1",
+              "wheel": "0.37.1",
+              "backcall": "0.2.0",
+              "decorator": "5.1.1",
+              "jedi": "0.18.2",
+              "parso": "0.8.3",
+              "matplotlib-inline": "0.1.6",
+              "pickleshare": "0.7.5",
+              "prompt-toolkit": "3.0.36",
+              "pygments": "2.13.0",
+              "traitlets": "5.4.0",
+              "wcwidth": "0.2.5",
+              "colorama": "0.4.6"
+            },
+            "source_patched": false,
+            "requested_operation": "TensorFlow DeepExplainer; original optional tree C extension is not required",
+            "deeplift_dinuc_source": {
+              "bytes": 8449,
+              "sha256": "d3cd8c094d2e91fabcb99ac22f700b828003e8cdba0cf47c8df07fcb799a8023"
+            },
+            "biological_validation": false,
+            "author_environment_reproduced": false
+          },
+          "cases": [
+            {
+              "case": "linear-multioutput",
+              "complete_rows": 6,
+              "sequence_length": 17,
+              "complete_models": 2,
+              "complete_outputs": 2,
+              "reference_sequences_per_input": 100,
+              "complete_original_values_compared": 1680,
+              "complete_native_values_compared": 1632,
+              "maximum_absolute_original_difference": 0.0,
+              "native_saved_replay": "PASS",
+              "fresh_original_replay": "PASS",
+              "all_original_rows_models_classes_bases_retained": true,
+              "biological_dataset": false
+            },
+            {
+              "case": "cnn-complete-1001",
+              "complete_rows": 6,
+              "sequence_length": 1001,
+              "complete_models": 1,
+              "complete_outputs": 2,
+              "reference_sequences_per_input": 100,
+              "complete_original_values_compared": 48072,
+              "complete_native_values_compared": 96096,
+              "maximum_absolute_original_difference": 0.0,
+              "native_saved_replay": "PASS",
+              "fresh_original_replay": "PASS",
+              "all_original_rows_models_classes_bases_retained": true,
+              "biological_dataset": false
+            },
+            {
+              "case": "p067-complete-ten-folds",
+              "complete_rows": 6,
+              "sequence_length": 1001,
+              "complete_models": 10,
+              "complete_outputs": 1,
+              "reference_sequences_per_input": 100,
+              "complete_original_values_compared": 240360,
+              "complete_native_values_compared": 48048,
+              "maximum_absolute_original_difference": 0.0,
+              "native_saved_replay": "PASS",
+              "fresh_original_replay": "PASS",
+              "all_original_rows_models_classes_bases_retained": true,
+              "biological_dataset": false
+            },
+            {
+              "case": "p138-complete-six-results",
+              "complete_rows": 6,
+              "sequence_length": 1001,
+              "complete_models": 6,
+              "complete_outputs": 2,
+              "reference_sequences_per_input": 100,
+              "complete_original_values_compared": 288432,
+              "complete_native_values_compared": 96096,
+              "maximum_absolute_original_difference": 0.0,
+              "native_saved_replay": "PASS",
+              "fresh_original_replay": "PASS",
+              "all_original_rows_models_classes_bases_retained": true,
+              "biological_dataset": false
+            }
+          ],
+          "producing_jar": {
+            "bytes": 245130048,
+            "sha256": "7b5239a074ddf0affc6568a25cc83a72168c46bd8ad18da8d8498a39776712d9"
+          },
+          "original_notebook": {
+            "bytes": 236000,
+            "sha256": "a6cca68b111b859f95ef33288274a51b65e09df09dcbaa473ed28dc717b0e7ac"
+          },
+          "complete_original_values_compared": 578544,
+          "complete_native_values_compared": 241872,
+          "tolerance": {
+            "relative": 2e-11,
+            "absolute": 2e-11
+          },
+          "author_recipe_reproduced": false,
+          "whole_goal_complete": false
+        },
+        "original_executions_and_fresh_replays": [
+          {
+            "case": "linear-multioutput",
+            "original_execution": {
+              "status": "COMPLETE_ORIGINAL_GENOMIC_DEEP_SHAP",
+              "runtime": {
+                "status": "PINNED_ORIGINAL_GENOMIC_DEEP_SHAP_RUNTIME",
+                "python_version": "3.7.9",
+                "system": "Windows",
+                "executable": "C:\\hostedtoolcache\\windows\\Python\\3.7.9\\x64\\python.exe",
+                "prefix": "C:\\hostedtoolcache\\windows\\Python\\3.7.9\\x64",
+                "base_prefix": "C:\\hostedtoolcache\\windows\\Python\\3.7.9\\x64",
+                "fork_root": "D:\\a\\_temp\\original-genomic-fork",
+                "fork_commit": "29d2ffab405619340419fc848de6b53e2ef0f00c",
+                "fork_version": "0.29.3",
+                "expected_distributions": {
+                  "numpy": "1.16.6",
+                  "scipy": "1.5.4",
+                  "tensorflow": "1.14.0",
+                  "tensorflow-estimator": "1.14.0",
+                  "tensorboard": "1.14.0",
+                  "keras": "2.2.4",
+                  "keras-applications": "1.0.8",
+                  "keras-preprocessing": "1.1.2",
+                  "h5py": "2.10.0",
+                  "deeplift": "0.6.13.0",
+                  "pandas": "1.1.5",
+                  "scikit-learn": "0.24.2",
+                  "matplotlib": "3.3.4",
+                  "scikit-image": "0.18.3",
+                  "ipython": "7.34.0",
+                  "tqdm": "4.62.3",
+                  "absl-py": "0.15.0",
+                  "astor": "0.8.1",
+                  "gast": "0.2.2",
+                  "google-pasta": "0.2.0",
+                  "protobuf": "3.20.3",
+                  "six": "1.16.0",
+                  "termcolor": "1.1.0",
+                  "wrapt": "1.14.1",
+                  "grpcio": "1.48.2",
+                  "markdown": "3.1.1",
+                  "werkzeug": "0.16.1",
+                  "pyyaml": "5.4.1",
+                  "joblib": "1.0.1",
+                  "threadpoolctl": "2.2.0",
+                  "python-dateutil": "2.8.2",
+                  "pytz": "2021.3",
+                  "cycler": "0.10.0",
+                  "kiwisolver": "1.3.1",
+                  "pyparsing": "2.4.7",
+                  "pillow": "8.4.0",
+                  "networkx": "2.6.3",
+                  "imageio": "2.9.0",
+                  "tifffile": "2021.11.2",
+                  "pywavelets": "1.1.1",
+                  "setuptools": "47.3.1",
+                  "wheel": "0.37.1",
+                  "backcall": "0.2.0",
+                  "decorator": "5.1.1",
+                  "jedi": "0.18.2",
+                  "parso": "0.8.3",
+                  "matplotlib-inline": "0.1.6",
+                  "pickleshare": "0.7.5",
+                  "prompt-toolkit": "3.0.36",
+                  "pygments": "2.13.0",
+                  "traitlets": "5.4.0",
+                  "wcwidth": "0.2.5",
+                  "colorama": "0.4.6"
+                },
+                "source_patched": false,
+                "requested_operation": "TensorFlow DeepExplainer; original optional tree C extension is not required",
+                "deeplift_dinuc_source": {
+                  "bytes": 8449,
+                  "sha256": "d3cd8c094d2e91fabcb99ac22f700b828003e8cdba0cf47c8df07fcb799a8023"
+                },
+                "biological_validation": false,
+                "author_environment_reproduced": false
+              },
+              "rows": 6,
+              "sequence_length": 17,
+              "output_names": [
+                "class 0",
+                "class 1"
+              ],
+              "reference_count": 100,
+              "seed": 1234,
+              "native_references_compared_to_original": true,
+              "all_models": [
+                {
+                  "index": 0,
+                  "label": "fold/replicate 0",
+                  "files": {
+                    "hypothetical": {
+                      "name": "model-0-hypothetical.f64le",
+                      "shape": [
+                        2,
+                        6,
+                        17,
+                        4
+                      ],
+                      "pin": {
+                        "bytes": 6528,
+                        "sha256": "687aa4d5f890596ef0b53aba0444e7011a56a63a9150a56a0398634c59ea4c38"
+                      }
+                    },
+                    "predictions": {
+                      "name": "model-0-predictions.f64le",
+                      "shape": [
+                        6,
+                        2
+                      ],
+                      "pin": {
+                        "bytes": 96,
+                        "sha256": "374eb1ba50a3506d7e0e8fab51c5af8087ff725e52052faf6d78d7d6a0591233"
+                      }
+                    },
+                    "background-mean": {
+                      "name": "model-0-background-mean.f64le",
+                      "shape": [
+                        6,
+                        2
+                      ],
+                      "pin": {
+                        "bytes": 96,
+                        "sha256": "f56d241a9a6d32c0fafa8335ce027fc7052e7a9c1d3eea290658f4fe07cc1f03"
+                      }
+                    }
+                  },
+                  "reference_callbacks": 12,
+                  "graph_operators": [
+                    "BiasAdd",
+                    "MatMul",
+                    "Reshape"
+                  ],
+                  "inference_phase": true,
+                  "input_dtype": "float32",
+                  "output_dtype": "float32",
+                  "session_devices": [
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:CPU:0",
+                      "device_type": "CPU"
+                    }
+                  ]
+                },
+                {
+                  "index": 1,
+                  "label": "fold/replicate 1",
+                  "files": {
+                    "hypothetical": {
+                      "name": "model-1-hypothetical.f64le",
+                      "shape": [
+                        2,
+                        6,
+                        17,
+                        4
+                      ],
+                      "pin": {
+                        "bytes": 6528,
+                        "sha256": "222c6eda5fb1454d11f14de0e73d210d16c1a61b097ec703c03461d0811d4f10"
+                      }
+                    },
+                    "predictions": {
+                      "name": "model-1-predictions.f64le",
+                      "shape": [
+                        6,
+                        2
+                      ],
+                      "pin": {
+                        "bytes": 96,
+                        "sha256": "13acf9215e98b26c585ae35accff0637e8a724f38e50bc28b2173a6315414223"
+                      }
+                    },
+                    "background-mean": {
+                      "name": "model-1-background-mean.f64le",
+                      "shape": [
+                        6,
+                        2
+                      ],
+                      "pin": {
+                        "bytes": 96,
+                        "sha256": "1edddabc6d374a44a33567d3b204c87e4c196b7dbd266db522267dea1f553e8b"
+                      }
+                    }
+                  },
+                  "reference_callbacks": 12,
+                  "graph_operators": [
+                    "BiasAdd",
+                    "MatMul",
+                    "Reshape"
+                  ],
+                  "inference_phase": true,
+                  "input_dtype": "float32",
+                  "output_dtype": "float32",
+                  "session_devices": [
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:CPU:0",
+                      "device_type": "CPU"
+                    }
+                  ]
+                }
+              ],
+              "baseline_scope": "Per-observation100-reference prediction mean in original float32 reduction; callable original explainer has no global expected_value",
+              "source_patched": false,
+              "model_trained": false,
+              "source_outputs_modified": false,
+              "author_recipe_reproduced": false
+            },
+            "fresh_original_replay": {
+              "author_recipe_reproduced": false,
+              "comparison": "Every FP64 byte; no tolerance, sampling, truncation or normalization",
+              "complete_numeric_files_compared": [
+                "source/model-0-hypothetical.f64le",
+                "source/model-0-predictions.f64le",
+                "source/model-0-background-mean.f64le",
+                "source/model-1-hypothetical.f64le",
+                "source/model-1-predictions.f64le",
+                "source/model-1-background-mean.f64le",
+                "native/hypothetical-mean.f64le",
+                "native/contributions-mean.f64le",
+                "native/predictions-mean.f64le",
+                "native/background-mean.f64le"
+              ],
+              "source_reexecuted": true,
+              "status": "PASS_FRESH_COMPLETE_ORIGINAL_GENOMIC_REPLAY"
+            }
+          },
+          {
+            "case": "cnn-complete-1001",
+            "original_execution": {
+              "status": "COMPLETE_ORIGINAL_GENOMIC_DEEP_SHAP",
+              "runtime": {
+                "status": "PINNED_ORIGINAL_GENOMIC_DEEP_SHAP_RUNTIME",
+                "python_version": "3.7.9",
+                "system": "Windows",
+                "executable": "C:\\hostedtoolcache\\windows\\Python\\3.7.9\\x64\\python.exe",
+                "prefix": "C:\\hostedtoolcache\\windows\\Python\\3.7.9\\x64",
+                "base_prefix": "C:\\hostedtoolcache\\windows\\Python\\3.7.9\\x64",
+                "fork_root": "D:\\a\\_temp\\original-genomic-fork",
+                "fork_commit": "29d2ffab405619340419fc848de6b53e2ef0f00c",
+                "fork_version": "0.29.3",
+                "expected_distributions": {
+                  "numpy": "1.16.6",
+                  "scipy": "1.5.4",
+                  "tensorflow": "1.14.0",
+                  "tensorflow-estimator": "1.14.0",
+                  "tensorboard": "1.14.0",
+                  "keras": "2.2.4",
+                  "keras-applications": "1.0.8",
+                  "keras-preprocessing": "1.1.2",
+                  "h5py": "2.10.0",
+                  "deeplift": "0.6.13.0",
+                  "pandas": "1.1.5",
+                  "scikit-learn": "0.24.2",
+                  "matplotlib": "3.3.4",
+                  "scikit-image": "0.18.3",
+                  "ipython": "7.34.0",
+                  "tqdm": "4.62.3",
+                  "absl-py": "0.15.0",
+                  "astor": "0.8.1",
+                  "gast": "0.2.2",
+                  "google-pasta": "0.2.0",
+                  "protobuf": "3.20.3",
+                  "six": "1.16.0",
+                  "termcolor": "1.1.0",
+                  "wrapt": "1.14.1",
+                  "grpcio": "1.48.2",
+                  "markdown": "3.1.1",
+                  "werkzeug": "0.16.1",
+                  "pyyaml": "5.4.1",
+                  "joblib": "1.0.1",
+                  "threadpoolctl": "2.2.0",
+                  "python-dateutil": "2.8.2",
+                  "pytz": "2021.3",
+                  "cycler": "0.10.0",
+                  "kiwisolver": "1.3.1",
+                  "pyparsing": "2.4.7",
+                  "pillow": "8.4.0",
+                  "networkx": "2.6.3",
+                  "imageio": "2.9.0",
+                  "tifffile": "2021.11.2",
+                  "pywavelets": "1.1.1",
+                  "setuptools": "47.3.1",
+                  "wheel": "0.37.1",
+                  "backcall": "0.2.0",
+                  "decorator": "5.1.1",
+                  "jedi": "0.18.2",
+                  "parso": "0.8.3",
+                  "matplotlib-inline": "0.1.6",
+                  "pickleshare": "0.7.5",
+                  "prompt-toolkit": "3.0.36",
+                  "pygments": "2.13.0",
+                  "traitlets": "5.4.0",
+                  "wcwidth": "0.2.5",
+                  "colorama": "0.4.6"
+                },
+                "source_patched": false,
+                "requested_operation": "TensorFlow DeepExplainer; original optional tree C extension is not required",
+                "deeplift_dinuc_source": {
+                  "bytes": 8449,
+                  "sha256": "d3cd8c094d2e91fabcb99ac22f700b828003e8cdba0cf47c8df07fcb799a8023"
+                },
+                "biological_validation": false,
+                "author_environment_reproduced": false
+              },
+              "rows": 6,
+              "sequence_length": 1001,
+              "output_names": [
+                "class 0",
+                "class 1"
+              ],
+              "reference_count": 100,
+              "seed": 1234,
+              "native_references_compared_to_original": true,
+              "all_models": [
+                {
+                  "index": 0,
+                  "label": "fold/replicate 0",
+                  "files": {
+                    "hypothetical": {
+                      "name": "model-0-hypothetical.f64le",
+                      "shape": [
+                        2,
+                        6,
+                        1001,
+                        4
+                      ],
+                      "pin": {
+                        "bytes": 384384,
+                        "sha256": "1e330b4231b04ce708808f653c2096607d39ffdbc8a65ce6deb9918173c85fe1"
+                      }
+                    },
+                    "predictions": {
+                      "name": "model-0-predictions.f64le",
+                      "shape": [
+                        6,
+                        2
+                      ],
+                      "pin": {
+                        "bytes": 96,
+                        "sha256": "69f60493aec912f9f13f94de922be72d57ee0c3e3f036c7a2bb938401023a93d"
+                      }
+                    },
+                    "background-mean": {
+                      "name": "model-0-background-mean.f64le",
+                      "shape": [
+                        6,
+                        2
+                      ],
+                      "pin": {
+                        "bytes": 96,
+                        "sha256": "68b3bab6e242c5e694b6e4ae717b82594883b5f7b3f0bf81be0c7adccb964584"
+                      }
+                    }
+                  },
+                  "reference_callbacks": 12,
+                  "graph_operators": [
+                    "Add",
+                    "BiasAdd",
+                    "Conv2D",
+                    "ExpandDims",
+                    "Identity",
+                    "MatMul",
+                    "MaxPool",
+                    "Mean",
+                    "Mul",
+                    "Relu",
+                    "Squeeze",
+                    "Tanh"
+                  ],
+                  "inference_phase": true,
+                  "input_dtype": "float32",
+                  "output_dtype": "float32",
+                  "session_devices": [
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:CPU:0",
+                      "device_type": "CPU"
+                    }
+                  ]
+                }
+              ],
+              "baseline_scope": "Per-observation100-reference prediction mean in original float32 reduction; callable original explainer has no global expected_value",
+              "source_patched": false,
+              "model_trained": false,
+              "source_outputs_modified": false,
+              "author_recipe_reproduced": false
+            },
+            "fresh_original_replay": {
+              "author_recipe_reproduced": false,
+              "comparison": "Every FP64 byte; no tolerance, sampling, truncation or normalization",
+              "complete_numeric_files_compared": [
+                "source/model-0-hypothetical.f64le",
+                "source/model-0-predictions.f64le",
+                "source/model-0-background-mean.f64le",
+                "native/hypothetical-mean.f64le",
+                "native/contributions-mean.f64le",
+                "native/predictions-mean.f64le",
+                "native/background-mean.f64le"
+              ],
+              "source_reexecuted": true,
+              "status": "PASS_FRESH_COMPLETE_ORIGINAL_GENOMIC_REPLAY"
+            }
+          },
+          {
+            "case": "p067-complete-ten-folds",
+            "original_execution": {
+              "status": "COMPLETE_ORIGINAL_GENOMIC_DEEP_SHAP",
+              "runtime": {
+                "status": "PINNED_ORIGINAL_GENOMIC_DEEP_SHAP_RUNTIME",
+                "python_version": "3.7.9",
+                "system": "Windows",
+                "executable": "C:\\hostedtoolcache\\windows\\Python\\3.7.9\\x64\\python.exe",
+                "prefix": "C:\\hostedtoolcache\\windows\\Python\\3.7.9\\x64",
+                "base_prefix": "C:\\hostedtoolcache\\windows\\Python\\3.7.9\\x64",
+                "fork_root": "D:\\a\\_temp\\original-genomic-fork",
+                "fork_commit": "29d2ffab405619340419fc848de6b53e2ef0f00c",
+                "fork_version": "0.29.3",
+                "expected_distributions": {
+                  "numpy": "1.16.6",
+                  "scipy": "1.5.4",
+                  "tensorflow": "1.14.0",
+                  "tensorflow-estimator": "1.14.0",
+                  "tensorboard": "1.14.0",
+                  "keras": "2.2.4",
+                  "keras-applications": "1.0.8",
+                  "keras-preprocessing": "1.1.2",
+                  "h5py": "2.10.0",
+                  "deeplift": "0.6.13.0",
+                  "pandas": "1.1.5",
+                  "scikit-learn": "0.24.2",
+                  "matplotlib": "3.3.4",
+                  "scikit-image": "0.18.3",
+                  "ipython": "7.34.0",
+                  "tqdm": "4.62.3",
+                  "absl-py": "0.15.0",
+                  "astor": "0.8.1",
+                  "gast": "0.2.2",
+                  "google-pasta": "0.2.0",
+                  "protobuf": "3.20.3",
+                  "six": "1.16.0",
+                  "termcolor": "1.1.0",
+                  "wrapt": "1.14.1",
+                  "grpcio": "1.48.2",
+                  "markdown": "3.1.1",
+                  "werkzeug": "0.16.1",
+                  "pyyaml": "5.4.1",
+                  "joblib": "1.0.1",
+                  "threadpoolctl": "2.2.0",
+                  "python-dateutil": "2.8.2",
+                  "pytz": "2021.3",
+                  "cycler": "0.10.0",
+                  "kiwisolver": "1.3.1",
+                  "pyparsing": "2.4.7",
+                  "pillow": "8.4.0",
+                  "networkx": "2.6.3",
+                  "imageio": "2.9.0",
+                  "tifffile": "2021.11.2",
+                  "pywavelets": "1.1.1",
+                  "setuptools": "47.3.1",
+                  "wheel": "0.37.1",
+                  "backcall": "0.2.0",
+                  "decorator": "5.1.1",
+                  "jedi": "0.18.2",
+                  "parso": "0.8.3",
+                  "matplotlib-inline": "0.1.6",
+                  "pickleshare": "0.7.5",
+                  "prompt-toolkit": "3.0.36",
+                  "pygments": "2.13.0",
+                  "traitlets": "5.4.0",
+                  "wcwidth": "0.2.5",
+                  "colorama": "0.4.6"
+                },
+                "source_patched": false,
+                "requested_operation": "TensorFlow DeepExplainer; original optional tree C extension is not required",
+                "deeplift_dinuc_source": {
+                  "bytes": 8449,
+                  "sha256": "d3cd8c094d2e91fabcb99ac22f700b828003e8cdba0cf47c8df07fcb799a8023"
+                },
+                "biological_validation": false,
+                "author_environment_reproduced": false
+              },
+              "rows": 6,
+              "sequence_length": 1001,
+              "output_names": [
+                "class 0"
+              ],
+              "reference_count": 100,
+              "seed": 1234,
+              "native_references_compared_to_original": true,
+              "all_models": [
+                {
+                  "index": 0,
+                  "label": "fold/replicate 0",
+                  "files": {
+                    "hypothetical": {
+                      "name": "model-0-hypothetical.f64le",
+                      "shape": [
+                        1,
+                        6,
+                        1001,
+                        4
+                      ],
+                      "pin": {
+                        "bytes": 192192,
+                        "sha256": "94ffb91c03e9aeacd069cee007f6819296d44b9f2c06baae5500d022119519c0"
+                      }
+                    },
+                    "predictions": {
+                      "name": "model-0-predictions.f64le",
+                      "shape": [
+                        6,
+                        1
+                      ],
+                      "pin": {
+                        "bytes": 48,
+                        "sha256": "0a0d699c4ebf349c84095a614294564858cde8c44b9d074777e3a764a37f9e87"
+                      }
+                    },
+                    "background-mean": {
+                      "name": "model-0-background-mean.f64le",
+                      "shape": [
+                        6,
+                        1
+                      ],
+                      "pin": {
+                        "bytes": 48,
+                        "sha256": "40a6d379e6878b8e021666641ce51aae88f17956cc92260fcad18bb2649ca57e"
+                      }
+                    }
+                  },
+                  "reference_callbacks": 6,
+                  "graph_operators": [
+                    "Add",
+                    "BiasAdd",
+                    "Conv2D",
+                    "ExpandDims",
+                    "Identity",
+                    "MatMul",
+                    "MaxPool",
+                    "Mean",
+                    "Mul",
+                    "Relu",
+                    "Squeeze",
+                    "Tanh"
+                  ],
+                  "inference_phase": true,
+                  "input_dtype": "float32",
+                  "output_dtype": "float32",
+                  "session_devices": [
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:CPU:0",
+                      "device_type": "CPU"
+                    }
+                  ]
+                },
+                {
+                  "index": 1,
+                  "label": "fold/replicate 1",
+                  "files": {
+                    "hypothetical": {
+                      "name": "model-1-hypothetical.f64le",
+                      "shape": [
+                        1,
+                        6,
+                        1001,
+                        4
+                      ],
+                      "pin": {
+                        "bytes": 192192,
+                        "sha256": "cf75454cb33cfc1b6fdb2b1bae95221887814faac5daf4ffcf1f5a68066d8001"
+                      }
+                    },
+                    "predictions": {
+                      "name": "model-1-predictions.f64le",
+                      "shape": [
+                        6,
+                        1
+                      ],
+                      "pin": {
+                        "bytes": 48,
+                        "sha256": "7171372d38918b7cdbe313a86b90287cd0872a5e54a92df6f9a7758198b82b57"
+                      }
+                    },
+                    "background-mean": {
+                      "name": "model-1-background-mean.f64le",
+                      "shape": [
+                        6,
+                        1
+                      ],
+                      "pin": {
+                        "bytes": 48,
+                        "sha256": "84174adb759715c2a10e22f04bf837ebd645a1030820b03a9a67fc89a7bf689f"
+                      }
+                    }
+                  },
+                  "reference_callbacks": 6,
+                  "graph_operators": [
+                    "Add",
+                    "BiasAdd",
+                    "Conv2D",
+                    "ExpandDims",
+                    "Identity",
+                    "MatMul",
+                    "MaxPool",
+                    "Mean",
+                    "Mul",
+                    "Relu",
+                    "Squeeze",
+                    "Tanh"
+                  ],
+                  "inference_phase": true,
+                  "input_dtype": "float32",
+                  "output_dtype": "float32",
+                  "session_devices": [
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:CPU:0",
+                      "device_type": "CPU"
+                    }
+                  ]
+                },
+                {
+                  "index": 2,
+                  "label": "fold/replicate 2",
+                  "files": {
+                    "hypothetical": {
+                      "name": "model-2-hypothetical.f64le",
+                      "shape": [
+                        1,
+                        6,
+                        1001,
+                        4
+                      ],
+                      "pin": {
+                        "bytes": 192192,
+                        "sha256": "757b35c3f9445ce553c13d19139d15257760f680dd9e87b92ef573eceae4417b"
+                      }
+                    },
+                    "predictions": {
+                      "name": "model-2-predictions.f64le",
+                      "shape": [
+                        6,
+                        1
+                      ],
+                      "pin": {
+                        "bytes": 48,
+                        "sha256": "e496734ebe602930ef07d9937c8979c256c86a93af5752eaaf088ccda594f130"
+                      }
+                    },
+                    "background-mean": {
+                      "name": "model-2-background-mean.f64le",
+                      "shape": [
+                        6,
+                        1
+                      ],
+                      "pin": {
+                        "bytes": 48,
+                        "sha256": "b0ea317f45a003cdddc540889ebeef1fed4ade68f8bb27bdb0cdba25db9d586b"
+                      }
+                    }
+                  },
+                  "reference_callbacks": 6,
+                  "graph_operators": [
+                    "Add",
+                    "BiasAdd",
+                    "Conv2D",
+                    "ExpandDims",
+                    "Identity",
+                    "MatMul",
+                    "MaxPool",
+                    "Mean",
+                    "Mul",
+                    "Relu",
+                    "Squeeze",
+                    "Tanh"
+                  ],
+                  "inference_phase": true,
+                  "input_dtype": "float32",
+                  "output_dtype": "float32",
+                  "session_devices": [
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:CPU:0",
+                      "device_type": "CPU"
+                    }
+                  ]
+                },
+                {
+                  "index": 3,
+                  "label": "fold/replicate 3",
+                  "files": {
+                    "hypothetical": {
+                      "name": "model-3-hypothetical.f64le",
+                      "shape": [
+                        1,
+                        6,
+                        1001,
+                        4
+                      ],
+                      "pin": {
+                        "bytes": 192192,
+                        "sha256": "c40c3eafe0731810bba075e80a267ddc331df5dad6617527a38f819c3befcbd7"
+                      }
+                    },
+                    "predictions": {
+                      "name": "model-3-predictions.f64le",
+                      "shape": [
+                        6,
+                        1
+                      ],
+                      "pin": {
+                        "bytes": 48,
+                        "sha256": "143ad2fef34333b2f93c8661e308ab4edec371e5af3fe6cf29cf163dce331109"
+                      }
+                    },
+                    "background-mean": {
+                      "name": "model-3-background-mean.f64le",
+                      "shape": [
+                        6,
+                        1
+                      ],
+                      "pin": {
+                        "bytes": 48,
+                        "sha256": "2af1f75b54d629c85c01665056a7e79dec974bd056d6f678d686514aa141c38f"
+                      }
+                    }
+                  },
+                  "reference_callbacks": 6,
+                  "graph_operators": [
+                    "Add",
+                    "BiasAdd",
+                    "Conv2D",
+                    "ExpandDims",
+                    "Identity",
+                    "MatMul",
+                    "MaxPool",
+                    "Mean",
+                    "Mul",
+                    "Relu",
+                    "Squeeze",
+                    "Tanh"
+                  ],
+                  "inference_phase": true,
+                  "input_dtype": "float32",
+                  "output_dtype": "float32",
+                  "session_devices": [
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:CPU:0",
+                      "device_type": "CPU"
+                    }
+                  ]
+                },
+                {
+                  "index": 4,
+                  "label": "fold/replicate 4",
+                  "files": {
+                    "hypothetical": {
+                      "name": "model-4-hypothetical.f64le",
+                      "shape": [
+                        1,
+                        6,
+                        1001,
+                        4
+                      ],
+                      "pin": {
+                        "bytes": 192192,
+                        "sha256": "bc1dbbef3215782f42cdfb5c65e12e0037078e5b3e6565d77211308c73cb83e8"
+                      }
+                    },
+                    "predictions": {
+                      "name": "model-4-predictions.f64le",
+                      "shape": [
+                        6,
+                        1
+                      ],
+                      "pin": {
+                        "bytes": 48,
+                        "sha256": "56844757666aec4a17fc181a76555c02da06aafb45ca036dc40620f95cc64207"
+                      }
+                    },
+                    "background-mean": {
+                      "name": "model-4-background-mean.f64le",
+                      "shape": [
+                        6,
+                        1
+                      ],
+                      "pin": {
+                        "bytes": 48,
+                        "sha256": "4d6aac8a16349caef54f185ce5b2a945dbe521515953236ffe23baceff56c60c"
+                      }
+                    }
+                  },
+                  "reference_callbacks": 6,
+                  "graph_operators": [
+                    "Add",
+                    "BiasAdd",
+                    "Conv2D",
+                    "ExpandDims",
+                    "Identity",
+                    "MatMul",
+                    "MaxPool",
+                    "Mean",
+                    "Mul",
+                    "Relu",
+                    "Squeeze",
+                    "Tanh"
+                  ],
+                  "inference_phase": true,
+                  "input_dtype": "float32",
+                  "output_dtype": "float32",
+                  "session_devices": [
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:CPU:0",
+                      "device_type": "CPU"
+                    }
+                  ]
+                },
+                {
+                  "index": 5,
+                  "label": "fold/replicate 5",
+                  "files": {
+                    "hypothetical": {
+                      "name": "model-5-hypothetical.f64le",
+                      "shape": [
+                        1,
+                        6,
+                        1001,
+                        4
+                      ],
+                      "pin": {
+                        "bytes": 192192,
+                        "sha256": "f32c3737a9c1a9809d666915c320cd3f323eb337161bb0d9f6a3812244c32aa4"
+                      }
+                    },
+                    "predictions": {
+                      "name": "model-5-predictions.f64le",
+                      "shape": [
+                        6,
+                        1
+                      ],
+                      "pin": {
+                        "bytes": 48,
+                        "sha256": "220f7d774bdf1a3276ba51cf11569153de76cdb3927399c0e6af79b6e5dc4042"
+                      }
+                    },
+                    "background-mean": {
+                      "name": "model-5-background-mean.f64le",
+                      "shape": [
+                        6,
+                        1
+                      ],
+                      "pin": {
+                        "bytes": 48,
+                        "sha256": "b3f20bbe980bb59f83fd8002fc34949f19662deeda6466959a2e38c6ff28ec6b"
+                      }
+                    }
+                  },
+                  "reference_callbacks": 6,
+                  "graph_operators": [
+                    "Add",
+                    "BiasAdd",
+                    "Conv2D",
+                    "ExpandDims",
+                    "Identity",
+                    "MatMul",
+                    "MaxPool",
+                    "Mean",
+                    "Mul",
+                    "Relu",
+                    "Squeeze",
+                    "Tanh"
+                  ],
+                  "inference_phase": true,
+                  "input_dtype": "float32",
+                  "output_dtype": "float32",
+                  "session_devices": [
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:CPU:0",
+                      "device_type": "CPU"
+                    }
+                  ]
+                },
+                {
+                  "index": 6,
+                  "label": "fold/replicate 6",
+                  "files": {
+                    "hypothetical": {
+                      "name": "model-6-hypothetical.f64le",
+                      "shape": [
+                        1,
+                        6,
+                        1001,
+                        4
+                      ],
+                      "pin": {
+                        "bytes": 192192,
+                        "sha256": "4ffd66cae1e03aa3cfb70c89c1f3a1f092546fade3403c2e893158cf300ed7c0"
+                      }
+                    },
+                    "predictions": {
+                      "name": "model-6-predictions.f64le",
+                      "shape": [
+                        6,
+                        1
+                      ],
+                      "pin": {
+                        "bytes": 48,
+                        "sha256": "7f71184bb83af4fefb25ac0df96e2c366044363b36ae6e501813fff72570fc36"
+                      }
+                    },
+                    "background-mean": {
+                      "name": "model-6-background-mean.f64le",
+                      "shape": [
+                        6,
+                        1
+                      ],
+                      "pin": {
+                        "bytes": 48,
+                        "sha256": "fe067ddc124630b8e73c60684c63cc73a7bc597e3fe42fc506d82087faef65c1"
+                      }
+                    }
+                  },
+                  "reference_callbacks": 6,
+                  "graph_operators": [
+                    "Add",
+                    "BiasAdd",
+                    "Conv2D",
+                    "ExpandDims",
+                    "Identity",
+                    "MatMul",
+                    "MaxPool",
+                    "Mean",
+                    "Mul",
+                    "Relu",
+                    "Squeeze",
+                    "Tanh"
+                  ],
+                  "inference_phase": true,
+                  "input_dtype": "float32",
+                  "output_dtype": "float32",
+                  "session_devices": [
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:CPU:0",
+                      "device_type": "CPU"
+                    }
+                  ]
+                },
+                {
+                  "index": 7,
+                  "label": "fold/replicate 7",
+                  "files": {
+                    "hypothetical": {
+                      "name": "model-7-hypothetical.f64le",
+                      "shape": [
+                        1,
+                        6,
+                        1001,
+                        4
+                      ],
+                      "pin": {
+                        "bytes": 192192,
+                        "sha256": "516db9b91a44ad97baa39b9befb9c850ca93949dd5d6814ce2ec16c4e858ed3d"
+                      }
+                    },
+                    "predictions": {
+                      "name": "model-7-predictions.f64le",
+                      "shape": [
+                        6,
+                        1
+                      ],
+                      "pin": {
+                        "bytes": 48,
+                        "sha256": "93a65e051aaedd799f06fa408edd331ff4389a640e50c425b80055430e31d0f3"
+                      }
+                    },
+                    "background-mean": {
+                      "name": "model-7-background-mean.f64le",
+                      "shape": [
+                        6,
+                        1
+                      ],
+                      "pin": {
+                        "bytes": 48,
+                        "sha256": "bfb897a681d6dd25080f78033ac84e28855cc09584111f5be1eae8be28608ac7"
+                      }
+                    }
+                  },
+                  "reference_callbacks": 6,
+                  "graph_operators": [
+                    "Add",
+                    "BiasAdd",
+                    "Conv2D",
+                    "ExpandDims",
+                    "Identity",
+                    "MatMul",
+                    "MaxPool",
+                    "Mean",
+                    "Mul",
+                    "Relu",
+                    "Squeeze",
+                    "Tanh"
+                  ],
+                  "inference_phase": true,
+                  "input_dtype": "float32",
+                  "output_dtype": "float32",
+                  "session_devices": [
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:CPU:0",
+                      "device_type": "CPU"
+                    }
+                  ]
+                },
+                {
+                  "index": 8,
+                  "label": "fold/replicate 8",
+                  "files": {
+                    "hypothetical": {
+                      "name": "model-8-hypothetical.f64le",
+                      "shape": [
+                        1,
+                        6,
+                        1001,
+                        4
+                      ],
+                      "pin": {
+                        "bytes": 192192,
+                        "sha256": "f074c648edc0613e4d7d799feea0e5ad78a6d4a85e99168ed0f1c3536f7de000"
+                      }
+                    },
+                    "predictions": {
+                      "name": "model-8-predictions.f64le",
+                      "shape": [
+                        6,
+                        1
+                      ],
+                      "pin": {
+                        "bytes": 48,
+                        "sha256": "11998d563dc3cc8715afc216735327124a79e2401cf688b04d661238d9cb284f"
+                      }
+                    },
+                    "background-mean": {
+                      "name": "model-8-background-mean.f64le",
+                      "shape": [
+                        6,
+                        1
+                      ],
+                      "pin": {
+                        "bytes": 48,
+                        "sha256": "5e9945354987a3a169394ec5f1c11288d4cf4e7cd84653116a3cbf038b4f863b"
+                      }
+                    }
+                  },
+                  "reference_callbacks": 6,
+                  "graph_operators": [
+                    "Add",
+                    "BiasAdd",
+                    "Conv2D",
+                    "ExpandDims",
+                    "Identity",
+                    "MatMul",
+                    "MaxPool",
+                    "Mean",
+                    "Mul",
+                    "Relu",
+                    "Squeeze",
+                    "Tanh"
+                  ],
+                  "inference_phase": true,
+                  "input_dtype": "float32",
+                  "output_dtype": "float32",
+                  "session_devices": [
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:CPU:0",
+                      "device_type": "CPU"
+                    }
+                  ]
+                },
+                {
+                  "index": 9,
+                  "label": "fold/replicate 9",
+                  "files": {
+                    "hypothetical": {
+                      "name": "model-9-hypothetical.f64le",
+                      "shape": [
+                        1,
+                        6,
+                        1001,
+                        4
+                      ],
+                      "pin": {
+                        "bytes": 192192,
+                        "sha256": "56d74a9ca356f9e902fed86eb97875be77ef80baa91721fe717f096a65ba8aaa"
+                      }
+                    },
+                    "predictions": {
+                      "name": "model-9-predictions.f64le",
+                      "shape": [
+                        6,
+                        1
+                      ],
+                      "pin": {
+                        "bytes": 48,
+                        "sha256": "db1701ef382b31fa8869360f6f799654faa36b95b39614bceb5ba9f8aa508ba4"
+                      }
+                    },
+                    "background-mean": {
+                      "name": "model-9-background-mean.f64le",
+                      "shape": [
+                        6,
+                        1
+                      ],
+                      "pin": {
+                        "bytes": 48,
+                        "sha256": "9139ada35913f324439c95280b58d8a2a2fa93e64f9767e6f83c394acbdec36e"
+                      }
+                    }
+                  },
+                  "reference_callbacks": 6,
+                  "graph_operators": [
+                    "Add",
+                    "BiasAdd",
+                    "Conv2D",
+                    "ExpandDims",
+                    "Identity",
+                    "MatMul",
+                    "MaxPool",
+                    "Mean",
+                    "Mul",
+                    "Relu",
+                    "Squeeze",
+                    "Tanh"
+                  ],
+                  "inference_phase": true,
+                  "input_dtype": "float32",
+                  "output_dtype": "float32",
+                  "session_devices": [
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:CPU:0",
+                      "device_type": "CPU"
+                    }
+                  ]
+                }
+              ],
+              "baseline_scope": "Per-observation100-reference prediction mean in original float32 reduction; callable original explainer has no global expected_value",
+              "source_patched": false,
+              "model_trained": false,
+              "source_outputs_modified": false,
+              "author_recipe_reproduced": false
+            },
+            "fresh_original_replay": {
+              "author_recipe_reproduced": false,
+              "comparison": "Every FP64 byte; no tolerance, sampling, truncation or normalization",
+              "complete_numeric_files_compared": [
+                "source/model-0-hypothetical.f64le",
+                "source/model-0-predictions.f64le",
+                "source/model-0-background-mean.f64le",
+                "source/model-1-hypothetical.f64le",
+                "source/model-1-predictions.f64le",
+                "source/model-1-background-mean.f64le",
+                "source/model-2-hypothetical.f64le",
+                "source/model-2-predictions.f64le",
+                "source/model-2-background-mean.f64le",
+                "source/model-3-hypothetical.f64le",
+                "source/model-3-predictions.f64le",
+                "source/model-3-background-mean.f64le",
+                "source/model-4-hypothetical.f64le",
+                "source/model-4-predictions.f64le",
+                "source/model-4-background-mean.f64le",
+                "source/model-5-hypothetical.f64le",
+                "source/model-5-predictions.f64le",
+                "source/model-5-background-mean.f64le",
+                "source/model-6-hypothetical.f64le",
+                "source/model-6-predictions.f64le",
+                "source/model-6-background-mean.f64le",
+                "source/model-7-hypothetical.f64le",
+                "source/model-7-predictions.f64le",
+                "source/model-7-background-mean.f64le",
+                "source/model-8-hypothetical.f64le",
+                "source/model-8-predictions.f64le",
+                "source/model-8-background-mean.f64le",
+                "source/model-9-hypothetical.f64le",
+                "source/model-9-predictions.f64le",
+                "source/model-9-background-mean.f64le",
+                "native/hypothetical-mean.f64le",
+                "native/contributions-mean.f64le",
+                "native/predictions-mean.f64le",
+                "native/background-mean.f64le"
+              ],
+              "source_reexecuted": true,
+              "status": "PASS_FRESH_COMPLETE_ORIGINAL_GENOMIC_REPLAY"
+            }
+          },
+          {
+            "case": "p138-complete-six-results",
+            "original_execution": {
+              "status": "COMPLETE_ORIGINAL_GENOMIC_DEEP_SHAP",
+              "runtime": {
+                "status": "PINNED_ORIGINAL_GENOMIC_DEEP_SHAP_RUNTIME",
+                "python_version": "3.7.9",
+                "system": "Windows",
+                "executable": "C:\\hostedtoolcache\\windows\\Python\\3.7.9\\x64\\python.exe",
+                "prefix": "C:\\hostedtoolcache\\windows\\Python\\3.7.9\\x64",
+                "base_prefix": "C:\\hostedtoolcache\\windows\\Python\\3.7.9\\x64",
+                "fork_root": "D:\\a\\_temp\\original-genomic-fork",
+                "fork_commit": "29d2ffab405619340419fc848de6b53e2ef0f00c",
+                "fork_version": "0.29.3",
+                "expected_distributions": {
+                  "numpy": "1.16.6",
+                  "scipy": "1.5.4",
+                  "tensorflow": "1.14.0",
+                  "tensorflow-estimator": "1.14.0",
+                  "tensorboard": "1.14.0",
+                  "keras": "2.2.4",
+                  "keras-applications": "1.0.8",
+                  "keras-preprocessing": "1.1.2",
+                  "h5py": "2.10.0",
+                  "deeplift": "0.6.13.0",
+                  "pandas": "1.1.5",
+                  "scikit-learn": "0.24.2",
+                  "matplotlib": "3.3.4",
+                  "scikit-image": "0.18.3",
+                  "ipython": "7.34.0",
+                  "tqdm": "4.62.3",
+                  "absl-py": "0.15.0",
+                  "astor": "0.8.1",
+                  "gast": "0.2.2",
+                  "google-pasta": "0.2.0",
+                  "protobuf": "3.20.3",
+                  "six": "1.16.0",
+                  "termcolor": "1.1.0",
+                  "wrapt": "1.14.1",
+                  "grpcio": "1.48.2",
+                  "markdown": "3.1.1",
+                  "werkzeug": "0.16.1",
+                  "pyyaml": "5.4.1",
+                  "joblib": "1.0.1",
+                  "threadpoolctl": "2.2.0",
+                  "python-dateutil": "2.8.2",
+                  "pytz": "2021.3",
+                  "cycler": "0.10.0",
+                  "kiwisolver": "1.3.1",
+                  "pyparsing": "2.4.7",
+                  "pillow": "8.4.0",
+                  "networkx": "2.6.3",
+                  "imageio": "2.9.0",
+                  "tifffile": "2021.11.2",
+                  "pywavelets": "1.1.1",
+                  "setuptools": "47.3.1",
+                  "wheel": "0.37.1",
+                  "backcall": "0.2.0",
+                  "decorator": "5.1.1",
+                  "jedi": "0.18.2",
+                  "parso": "0.8.3",
+                  "matplotlib-inline": "0.1.6",
+                  "pickleshare": "0.7.5",
+                  "prompt-toolkit": "3.0.36",
+                  "pygments": "2.13.0",
+                  "traitlets": "5.4.0",
+                  "wcwidth": "0.2.5",
+                  "colorama": "0.4.6"
+                },
+                "source_patched": false,
+                "requested_operation": "TensorFlow DeepExplainer; original optional tree C extension is not required",
+                "deeplift_dinuc_source": {
+                  "bytes": 8449,
+                  "sha256": "d3cd8c094d2e91fabcb99ac22f700b828003e8cdba0cf47c8df07fcb799a8023"
+                },
+                "biological_validation": false,
+                "author_environment_reproduced": false
+              },
+              "rows": 6,
+              "sequence_length": 1001,
+              "output_names": [
+                "class 0",
+                "class 1"
+              ],
+              "reference_count": 100,
+              "seed": 1234,
+              "native_references_compared_to_original": true,
+              "all_models": [
+                {
+                  "index": 0,
+                  "label": "fold/replicate 0",
+                  "files": {
+                    "hypothetical": {
+                      "name": "model-0-hypothetical.f64le",
+                      "shape": [
+                        2,
+                        6,
+                        1001,
+                        4
+                      ],
+                      "pin": {
+                        "bytes": 384384,
+                        "sha256": "1e330b4231b04ce708808f653c2096607d39ffdbc8a65ce6deb9918173c85fe1"
+                      }
+                    },
+                    "predictions": {
+                      "name": "model-0-predictions.f64le",
+                      "shape": [
+                        6,
+                        2
+                      ],
+                      "pin": {
+                        "bytes": 96,
+                        "sha256": "69f60493aec912f9f13f94de922be72d57ee0c3e3f036c7a2bb938401023a93d"
+                      }
+                    },
+                    "background-mean": {
+                      "name": "model-0-background-mean.f64le",
+                      "shape": [
+                        6,
+                        2
+                      ],
+                      "pin": {
+                        "bytes": 96,
+                        "sha256": "68b3bab6e242c5e694b6e4ae717b82594883b5f7b3f0bf81be0c7adccb964584"
+                      }
+                    }
+                  },
+                  "reference_callbacks": 12,
+                  "graph_operators": [
+                    "Add",
+                    "BiasAdd",
+                    "Conv2D",
+                    "ExpandDims",
+                    "Identity",
+                    "MatMul",
+                    "MaxPool",
+                    "Mean",
+                    "Mul",
+                    "Relu",
+                    "Squeeze",
+                    "Tanh"
+                  ],
+                  "inference_phase": true,
+                  "input_dtype": "float32",
+                  "output_dtype": "float32",
+                  "session_devices": [
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:CPU:0",
+                      "device_type": "CPU"
+                    }
+                  ]
+                },
+                {
+                  "index": 1,
+                  "label": "fold/replicate 1",
+                  "files": {
+                    "hypothetical": {
+                      "name": "model-1-hypothetical.f64le",
+                      "shape": [
+                        2,
+                        6,
+                        1001,
+                        4
+                      ],
+                      "pin": {
+                        "bytes": 384384,
+                        "sha256": "832368326f6820535f8c88833bc6c3a84e0a9b0fb834eaf9e2a1233af0c22b9c"
+                      }
+                    },
+                    "predictions": {
+                      "name": "model-1-predictions.f64le",
+                      "shape": [
+                        6,
+                        2
+                      ],
+                      "pin": {
+                        "bytes": 96,
+                        "sha256": "d689edd4f4506c16f19dd28fb8de0193efeceaf8946e2e2a1ee22ecd538ab319"
+                      }
+                    },
+                    "background-mean": {
+                      "name": "model-1-background-mean.f64le",
+                      "shape": [
+                        6,
+                        2
+                      ],
+                      "pin": {
+                        "bytes": 96,
+                        "sha256": "8b47b534b21102e24669a4f738a60a2948ef0a9f256f4d83976352f94da14ef1"
+                      }
+                    }
+                  },
+                  "reference_callbacks": 12,
+                  "graph_operators": [
+                    "Add",
+                    "BiasAdd",
+                    "Conv2D",
+                    "ExpandDims",
+                    "Identity",
+                    "MatMul",
+                    "MaxPool",
+                    "Mean",
+                    "Mul",
+                    "Relu",
+                    "Squeeze",
+                    "Tanh"
+                  ],
+                  "inference_phase": true,
+                  "input_dtype": "float32",
+                  "output_dtype": "float32",
+                  "session_devices": [
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:CPU:0",
+                      "device_type": "CPU"
+                    }
+                  ]
+                },
+                {
+                  "index": 2,
+                  "label": "fold/replicate 2",
+                  "files": {
+                    "hypothetical": {
+                      "name": "model-2-hypothetical.f64le",
+                      "shape": [
+                        2,
+                        6,
+                        1001,
+                        4
+                      ],
+                      "pin": {
+                        "bytes": 384384,
+                        "sha256": "ff04ca10282b6f7987792e6b6a1812f2ad51458604fe87aa6b5e2473ec895bd3"
+                      }
+                    },
+                    "predictions": {
+                      "name": "model-2-predictions.f64le",
+                      "shape": [
+                        6,
+                        2
+                      ],
+                      "pin": {
+                        "bytes": 96,
+                        "sha256": "0c613250ad79671134fe8f38549b2176b4795efecf16dda6b668f1f7532127ff"
+                      }
+                    },
+                    "background-mean": {
+                      "name": "model-2-background-mean.f64le",
+                      "shape": [
+                        6,
+                        2
+                      ],
+                      "pin": {
+                        "bytes": 96,
+                        "sha256": "e0cf0e0bc6269e489dcdcb08699d5c2aa3d6c022813f627833ff12063f3406c0"
+                      }
+                    }
+                  },
+                  "reference_callbacks": 12,
+                  "graph_operators": [
+                    "Add",
+                    "BiasAdd",
+                    "Conv2D",
+                    "ExpandDims",
+                    "Identity",
+                    "MatMul",
+                    "MaxPool",
+                    "Mean",
+                    "Mul",
+                    "Relu",
+                    "Squeeze",
+                    "Tanh"
+                  ],
+                  "inference_phase": true,
+                  "input_dtype": "float32",
+                  "output_dtype": "float32",
+                  "session_devices": [
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:CPU:0",
+                      "device_type": "CPU"
+                    }
+                  ]
+                },
+                {
+                  "index": 3,
+                  "label": "fold/replicate 3",
+                  "files": {
+                    "hypothetical": {
+                      "name": "model-3-hypothetical.f64le",
+                      "shape": [
+                        2,
+                        6,
+                        1001,
+                        4
+                      ],
+                      "pin": {
+                        "bytes": 384384,
+                        "sha256": "885ae7c4f7aa9840474f4aadc303e1f57c822627275285dd5b7cb7cecd993a06"
+                      }
+                    },
+                    "predictions": {
+                      "name": "model-3-predictions.f64le",
+                      "shape": [
+                        6,
+                        2
+                      ],
+                      "pin": {
+                        "bytes": 96,
+                        "sha256": "ad7fcaa82f8dc9aa81b3448aeaff5edc6ab3be0d026df0d451f9032664c68371"
+                      }
+                    },
+                    "background-mean": {
+                      "name": "model-3-background-mean.f64le",
+                      "shape": [
+                        6,
+                        2
+                      ],
+                      "pin": {
+                        "bytes": 96,
+                        "sha256": "447d8c17c1eb5fe020f47762f098bbf832b21a04b5b35acef424ca0002b60a89"
+                      }
+                    }
+                  },
+                  "reference_callbacks": 12,
+                  "graph_operators": [
+                    "Add",
+                    "BiasAdd",
+                    "Conv2D",
+                    "ExpandDims",
+                    "Identity",
+                    "MatMul",
+                    "MaxPool",
+                    "Mean",
+                    "Mul",
+                    "Relu",
+                    "Squeeze",
+                    "Tanh"
+                  ],
+                  "inference_phase": true,
+                  "input_dtype": "float32",
+                  "output_dtype": "float32",
+                  "session_devices": [
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:CPU:0",
+                      "device_type": "CPU"
+                    }
+                  ]
+                },
+                {
+                  "index": 4,
+                  "label": "fold/replicate 4",
+                  "files": {
+                    "hypothetical": {
+                      "name": "model-4-hypothetical.f64le",
+                      "shape": [
+                        2,
+                        6,
+                        1001,
+                        4
+                      ],
+                      "pin": {
+                        "bytes": 384384,
+                        "sha256": "88dd2dafc48f0611ed90e1d8337e06b60b6088496b8adc83deeab66bf4947bf9"
+                      }
+                    },
+                    "predictions": {
+                      "name": "model-4-predictions.f64le",
+                      "shape": [
+                        6,
+                        2
+                      ],
+                      "pin": {
+                        "bytes": 96,
+                        "sha256": "ad9ed9e509536cda1d4502afe14e0dbafac2fcd44faeb3da329ca184dc28bf17"
+                      }
+                    },
+                    "background-mean": {
+                      "name": "model-4-background-mean.f64le",
+                      "shape": [
+                        6,
+                        2
+                      ],
+                      "pin": {
+                        "bytes": 96,
+                        "sha256": "02206beba2474c7c0abb84b21f2b75840ba63bfdf8e3fd76726ee6bc9cb8e2f4"
+                      }
+                    }
+                  },
+                  "reference_callbacks": 12,
+                  "graph_operators": [
+                    "Add",
+                    "BiasAdd",
+                    "Conv2D",
+                    "ExpandDims",
+                    "Identity",
+                    "MatMul",
+                    "MaxPool",
+                    "Mean",
+                    "Mul",
+                    "Relu",
+                    "Squeeze",
+                    "Tanh"
+                  ],
+                  "inference_phase": true,
+                  "input_dtype": "float32",
+                  "output_dtype": "float32",
+                  "session_devices": [
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:CPU:0",
+                      "device_type": "CPU"
+                    }
+                  ]
+                },
+                {
+                  "index": 5,
+                  "label": "fold/replicate 5",
+                  "files": {
+                    "hypothetical": {
+                      "name": "model-5-hypothetical.f64le",
+                      "shape": [
+                        2,
+                        6,
+                        1001,
+                        4
+                      ],
+                      "pin": {
+                        "bytes": 384384,
+                        "sha256": "c9b516722807c9a1073dac4d9507c150fca8b337e2b1daa54af04e61ab50da26"
+                      }
+                    },
+                    "predictions": {
+                      "name": "model-5-predictions.f64le",
+                      "shape": [
+                        6,
+                        2
+                      ],
+                      "pin": {
+                        "bytes": 96,
+                        "sha256": "c9535a213d72d890357d087d079906602906f597c9f9c3f67234259b7f0251d0"
+                      }
+                    },
+                    "background-mean": {
+                      "name": "model-5-background-mean.f64le",
+                      "shape": [
+                        6,
+                        2
+                      ],
+                      "pin": {
+                        "bytes": 96,
+                        "sha256": "c491149822324a07348d6b5128135f499b5fb2476c9a74c351a2fbf0ac25493b"
+                      }
+                    }
+                  },
+                  "reference_callbacks": 12,
+                  "graph_operators": [
+                    "Add",
+                    "BiasAdd",
+                    "Conv2D",
+                    "ExpandDims",
+                    "Identity",
+                    "MatMul",
+                    "MaxPool",
+                    "Mean",
+                    "Mul",
+                    "Relu",
+                    "Squeeze",
+                    "Tanh"
+                  ],
+                  "inference_phase": true,
+                  "input_dtype": "float32",
+                  "output_dtype": "float32",
+                  "session_devices": [
+                    {
+                      "name": "/job:localhost/replica:0/task:0/device:CPU:0",
+                      "device_type": "CPU"
+                    }
+                  ]
+                }
+              ],
+              "baseline_scope": "Per-observation100-reference prediction mean in original float32 reduction; callable original explainer has no global expected_value",
+              "source_patched": false,
+              "model_trained": false,
+              "source_outputs_modified": false,
+              "author_recipe_reproduced": false
+            },
+            "fresh_original_replay": {
+              "author_recipe_reproduced": false,
+              "comparison": "Every FP64 byte; no tolerance, sampling, truncation or normalization",
+              "complete_numeric_files_compared": [
+                "source/model-0-hypothetical.f64le",
+                "source/model-0-predictions.f64le",
+                "source/model-0-background-mean.f64le",
+                "source/model-1-hypothetical.f64le",
+                "source/model-1-predictions.f64le",
+                "source/model-1-background-mean.f64le",
+                "source/model-2-hypothetical.f64le",
+                "source/model-2-predictions.f64le",
+                "source/model-2-background-mean.f64le",
+                "source/model-3-hypothetical.f64le",
+                "source/model-3-predictions.f64le",
+                "source/model-3-background-mean.f64le",
+                "source/model-4-hypothetical.f64le",
+                "source/model-4-predictions.f64le",
+                "source/model-4-background-mean.f64le",
+                "source/model-5-hypothetical.f64le",
+                "source/model-5-predictions.f64le",
+                "source/model-5-background-mean.f64le",
+                "native/hypothetical-mean.f64le",
+                "native/contributions-mean.f64le",
+                "native/predictions-mean.f64le",
+                "native/background-mean.f64le"
+              ],
+              "source_reexecuted": true,
+              "status": "PASS_FRESH_COMPLETE_ORIGINAL_GENOMIC_REPLAY"
+            }
+          }
+        ],
+        "negative_controls": {
+          "status": "PASS_REAL_PACKAGED_GENOMIC_SKIPS_FAILURES_AND_TAMPER_REFUSALS",
+          "cases": [
+            {
+              "case": "missing-runtime",
+              "expected_exit": 3,
+              "actual_exit": 3,
+              "intended_cause": "missing",
+              "source_failure": null,
+              "original_worker_started": false,
+              "historical_process_ledger_present": false,
+              "observed_owned_processes": [],
+              "complete_result_admitted": false,
+              "saved_verification_refusal": false
+            },
+            {
+              "case": "method-substitution",
+              "expected_exit": 3,
+              "actual_exit": 3,
+              "intended_cause": "Unsupported attribution",
+              "source_failure": null,
+              "original_worker_started": false,
+              "historical_process_ledger_present": false,
+              "observed_owned_processes": [],
+              "complete_result_admitted": false,
+              "saved_verification_refusal": false
+            },
+            {
+              "case": "incomplete-ten-folds",
+              "expected_exit": 2,
+              "actual_exit": 2,
+              "intended_cause": "complete ten-fold",
+              "source_failure": null,
+              "original_worker_started": false,
+              "historical_process_ledger_present": false,
+              "observed_owned_processes": [],
+              "complete_result_admitted": false,
+              "saved_verification_refusal": false
+            },
+            {
+              "case": "whole-row-capacity",
+              "expected_exit": 2,
+              "actual_exit": 2,
+              "intended_cause": "row capacity",
+              "source_failure": null,
+              "original_worker_started": false,
+              "historical_process_ledger_present": false,
+              "observed_owned_processes": [],
+              "complete_result_admitted": false,
+              "saved_verification_refusal": false
+            },
+            {
+              "case": "whole-reference-capacity",
+              "expected_exit": 2,
+              "actual_exit": 2,
+              "intended_cause": "reference/output population",
+              "source_failure": null,
+              "original_worker_started": false,
+              "historical_process_ledger_present": false,
+              "observed_owned_processes": [],
+              "complete_result_admitted": false,
+              "saved_verification_refusal": false
+            },
+            {
+              "case": "complete-output-axis",
+              "expected_exit": 2,
+              "actual_exit": 2,
+              "intended_cause": "dimensions differ",
+              "source_failure": {
+                "status": "FAIL2",
+                "error": "Complete model/input/output dimensions differ; no axis or class dropped",
+                "required_action": "Read original stderr. Supply the exact permitted runtime/model and complete inputs. No completed prefix is admitted; diagnose and retry NEW paths. Do not substitute an attribution method, model, class, background or repaired value."
+              },
+              "original_worker_started": true,
+              "historical_process_ledger_present": false,
+              "observed_owned_processes": [
+                {
+                  "pid": 5740,
+                  "same_identity_alive": false,
+                  "start": "2026-12-01T11:21:05.060Z"
+                },
+                {
+                  "pid": 1936,
+                  "same_identity_alive": false,
+                  "start": "2026-12-01T11:21:05.063Z"
+                }
+              ],
+              "complete_result_admitted": false,
+              "saved_verification_refusal": false
+            },
+            {
+              "case": "invalid-late-base",
+              "expected_exit": 2,
+              "actual_exit": 2,
+              "intended_cause": "Unsupported original FASTA character",
+              "source_failure": null,
+              "original_worker_started": false,
+              "historical_process_ledger_present": false,
+              "observed_owned_processes": [],
+              "complete_result_admitted": false,
+              "saved_verification_refusal": false
+            },
+            {
+              "case": "unsupported-model-code",
+              "expected_exit": 3,
+              "actual_exit": 3,
+              "intended_cause": "Unsupported custom/serialized model class",
+              "source_failure": {
+                "status": "SKIP3",
+                "error": "Unsupported custom/serialized model class; no execution or substitute: Lambda",
+                "required_action": "Read original stderr. Supply the exact permitted runtime/model and complete inputs. No completed prefix is admitted; diagnose and retry NEW paths. Do not substitute an attribution method, model, class, background or repaired value."
+              },
+              "original_worker_started": true,
+              "historical_process_ledger_present": false,
+              "observed_owned_processes": [
+                {
+                  "pid": 8664,
+                  "same_identity_alive": false,
+                  "start": "2026-12-01T11:21:36.817Z"
+                },
+                {
+                  "pid": 888,
+                  "same_identity_alive": false,
+                  "start": "2026-12-01T11:21:36.819Z"
+                }
+              ],
+              "complete_result_admitted": false,
+              "saved_verification_refusal": false
+            },
+            {
+              "case": "external-weight-link",
+              "expected_exit": 3,
+              "actual_exit": 3,
+              "intended_cause": "self-contained",
+              "source_failure": {
+                "status": "SKIP3",
+                "error": "Weights must be self-contained; external/soft HDF5 links are outside this source profile",
+                "required_action": "Read original stderr. Supply the exact permitted runtime/model and complete inputs. No completed prefix is admitted; diagnose and retry NEW paths. Do not substitute an attribution method, model, class, background or repaired value."
+              },
+              "original_worker_started": true,
+              "historical_process_ledger_present": false,
+              "observed_owned_processes": [
+                {
+                  "pid": 6400,
+                  "same_identity_alive": false,
+                  "start": "2026-12-01T11:21:54.174Z"
+                },
+                {
+                  "pid": 8308,
+                  "same_identity_alive": false,
+                  "start": "2026-12-01T11:21:54.177Z"
+                }
+              ],
+              "complete_result_admitted": false,
+              "saved_verification_refusal": false
+            },
+            {
+              "case": "nonfinite-original-weights",
+              "expected_exit": 2,
+              "actual_exit": 2,
+              "intended_cause": "nonfinite",
+              "source_failure": {
+                "status": "FAIL2",
+                "error": "Original model weights contain nonfinite values; no repair",
+                "required_action": "Read original stderr. Supply the exact permitted runtime/model and complete inputs. No completed prefix is admitted; diagnose and retry NEW paths. Do not substitute an attribution method, model, class, background or repaired value."
+              },
+              "original_worker_started": true,
+              "historical_process_ledger_present": false,
+              "observed_owned_processes": [
+                {
+                  "pid": 6184,
+                  "same_identity_alive": false,
+                  "start": "2026-12-01T11:22:11.568Z"
+                },
+                {
+                  "pid": 2080,
+                  "same_identity_alive": false,
+                  "start": "2026-12-01T11:22:11.570Z"
+                }
+              ],
+              "complete_result_admitted": false,
+              "saved_verification_refusal": false
+            },
+            {
+              "case": "owned-original-timeout",
+              "expected_exit": 2,
+              "actual_exit": 2,
+              "intended_cause": "timed out",
+              "source_failure": null,
+              "original_worker_started": true,
+              "historical_process_ledger_present": false,
+              "observed_owned_processes": [
+                {
+                  "pid": 880,
+                  "same_identity_alive": false,
+                  "start": "2026-12-01T11:22:28.946Z"
+                },
+                {
+                  "pid": 3372,
+                  "same_identity_alive": false,
+                  "start": "2026-12-01T11:22:28.949Z"
+                }
+              ],
+              "complete_result_admitted": false,
+              "saved_verification_refusal": false
+            },
+            {
+              "case": "resealed-native-output",
+              "expected_exit": 2,
+              "actual_exit": 2,
+              "intended_cause": "semantic value differs",
+              "source_failure": null,
+              "original_worker_started": false,
+              "historical_process_ledger_present": true,
+              "observed_owned_processes": [],
+              "complete_result_admitted": false,
+              "saved_verification_refusal": true
+            },
+            {
+              "case": "candidate-only",
+              "expected_exit": 2,
+              "actual_exit": 2,
+              "intended_cause": "COMPLETED.json",
+              "source_failure": null,
+              "original_worker_started": false,
+              "historical_process_ledger_present": true,
+              "observed_owned_processes": [],
+              "complete_result_admitted": false,
+              "saved_verification_refusal": true
+            },
+            {
+              "case": "existing-output",
+              "expected_exit": 2,
+              "actual_exit": 2,
+              "intended_cause": "FileAlreadyExistsException",
+              "source_failure": null,
+              "original_worker_started": false,
+              "historical_process_ledger_present": false,
+              "observed_owned_processes": [],
+              "complete_result_admitted": false,
+              "saved_verification_refusal": false
+            }
+          ],
+          "actual_original_worker_timeout": true,
+          "all_observed_owned_processes_closed": true,
+          "original_source_patched": false,
+          "author_recipe_reproduced": false,
+          "whole_goal_complete": false
+        }
+      }
+    ],
+    "opposite_platform_saved_verification": [
+      {
+        "artifact": "genomic-deepshap-portable-check-ubuntu-24.04-46633736121",
+        "artifact_zip": {
+          "bytes": 306,
+          "sha256": "3abc3f445782193182dc9088a3774aa144d211658170359b00793b950afac075"
+        },
+        "result": {
+          "status": "PASS_OPPOSITE_PLATFORM_NATIVE_SAVED_REPLAY",
+          "consumer": "ubuntu-24.04",
+          "producer": "windows-2025",
+          "exit_code": 0,
+          "source_reexecuted": false,
+          "original_producer_paths_available": false
+        }
+      },
+      {
+        "artifact": "genomic-deepshap-portable-check-windows-2025-46633736121",
+        "artifact_zip": {
+          "bytes": 307,
+          "sha256": "ce7974ae46c121238713b1d34a449166b4f6da27501b40d9af5ad518f393d330"
+        },
+        "result": {
+          "status": "PASS_OPPOSITE_PLATFORM_NATIVE_SAVED_REPLAY",
+          "consumer": "windows-2025",
+          "producer": "ubuntu-22.04",
+          "exit_code": 0,
+          "source_reexecuted": false,
+          "original_producer_paths_available": false
+        }
+      }
+    ]
+  },
+  "local_windows_native_tests": {
+    "file": "WINDOWS-NATIVE-TESTS.json",
+    "bytes": 3665,
+    "sha256": "d661e4a0b8a7028dcaffea3bda16712bff3c55e58910937c21797d1972374bbb"
+  },
+  "initial_workflow_configuration_failure": {
+    "run": 46633444785,
+    "source_commit": "4d9206dacafdacc7ca344f3294f63a684e74e021",
+    "conclusion": "failure",
+    "event": "push",
+    "jobs": [],
+    "artifacts": [],
+    "analysis_executed": false,
+    "annotation": "(Line: 59, Col: 22): Unrecognized named-value: 'runner'. Located at position 1 within expression: runner.temp",
+    "fix": "Moved only PIP_CACHE_DIR from job-level env to installation-step env; scientific code, parameters and inputs unchanged"
+  },
+  "upstream_source_intake": [
+    {
+      "path": "fork/LICENSE",
+      "url": "https://raw.githubusercontent.com/AvantiShri/shap/29d2ffab405619340419fc848de6b53e2ef0f00c/LICENSE",
+      "bytes": 1081,
+      "sha256": "cf5c26305c632e5451b6eed7e0964a36c4cec1102f0c6467db063b3483a19127"
+    },
+    {
+      "path": "fork/setup.py",
+      "url": "https://raw.githubusercontent.com/AvantiShri/shap/29d2ffab405619340419fc848de6b53e2ef0f00c/setup.py",
+      "bytes": 5010,
+      "sha256": "dea40533d7c2c5a6d82d92350b4bd155943c6924d1779f552bffc89ce7651cc5"
+    },
+    {
+      "path": "fork/shap/explainers/deep/deep_tf.py",
+      "url": "https://raw.githubusercontent.com/AvantiShri/shap/29d2ffab405619340419fc848de6b53e2ef0f00c/shap/explainers/deep/deep_tf.py",
+      "bytes": 30229,
+      "sha256": "beea64307f6d3e66b65e800ad016eebb0a96ffe5fcfa12a7f8a695520c09224c"
+    },
+    {
+      "path": "fork/shap/explainers/deep/__init__.py",
+      "url": "https://raw.githubusercontent.com/AvantiShri/shap/29d2ffab405619340419fc848de6b53e2ef0f00c/shap/explainers/deep/__init__.py",
+      "bytes": 7807,
+      "sha256": "0729e88f3a71d360d9efa91ad381a0c8e6d9303299c0cb916b36b2fb54cfd31b"
+    },
+    {
+      "path": "embryo/README.md",
+      "url": "https://raw.githubusercontent.com/bernardo-de-almeida/DeepSTARR_embryo/d966384e179eb5fba9f96e19c26ffcdabde95ae4/README.md",
+      "bytes": 3525,
+      "sha256": "dd968ea2150464d56f41c579909f8c5d7f994f3119812acc1c26a91bc6a9e5fd"
+    },
+    {
+      "path": "embryo/run_DeepSHAP_DeepExplainer.py",
+      "url": "https://raw.githubusercontent.com/bernardo-de-almeida/DeepSTARR_embryo/d966384e179eb5fba9f96e19c26ffcdabde95ae4/Accessibility_models/run_DeepSHAP_DeepExplainer.py",
+      "bytes": 9330,
+      "sha256": "a2c1936916cd1b1a19df1e3e7cc5343b2126ec7fa2a9fd9cc2a8629bd85d5de6"
+    },
+    {
+      "path": "deeplift-pypi.json",
+      "url": "https://pypi.org/pypi/deeplift/0.6.13.0/json",
+      "bytes": 2111,
+      "sha256": "eb4a9590c2bc96eba474209d8ac2b6d7135313b76ffe06ca21e2672ae503c3df"
+    }
+  ],
+  "source_audit": {
+    "bytes": 87271,
+    "sha256": "3f5c1ef7f071d302c6e370c7daa5e2617928b4c9cb065efe268fcada23dde34d"
+  },
+  "scope": "Explicit original genomic fork, 100 repeated dinucleotide references per sequence, all specified rows, models, output classes and bases; native reference generation, projection and equal model means.",
+  "original_fork_patched": false,
+  "biological_dataset_validated": false,
+  "author_recipe_reproduced": false,
+  "whole_shap_package_admitted": false,
+  "new_catalog_family_credit": 0,
+  "whole_goal_complete": false,
+  "catalog_status": "The existing 204-family catalog is unchanged; paper-specific genomic capability admission remains pending.",
+  "warnings": [
+    "Only the explicit original fork/runtime/model profile is qualified. Unsupported prerequisites or operators SKIP3; invalid data, capacity, integrity, process and numerical failures FAIL2 with no completed prefix.",
+    "Native saved verification recomputes references/projection/means from captured neural outputs; only fresh original replay reexecutes TensorFlow.",
+    "The original callable explainer has no global expected_value or additivity gate; per-sequence means and residuals are diagnostics, not repaired scores.",
+    "Synthetic complete computational controls do not reproduce author checkpoints, tissue/summit membership or a whole paper analysis.",
+    "The required private installed Windows runtime, exact fork sources and runtime binding remain local; generated test runs, caches and duplicate downloads are disposable."
+  ]
+}
