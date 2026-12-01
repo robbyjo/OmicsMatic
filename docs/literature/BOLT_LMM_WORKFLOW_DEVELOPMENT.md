@@ -3,15 +3,18 @@
 **The scoped Java association workflow is qualified.** All four original and
 portable jobs passed; the frozen record is
 [`bolt-lmm-workflow-validation/QUALIFICATION.json`](bolt-lmm-workflow-validation/QUALIFICATION.json).
-The separate catalog admission is pending. No extra family/semantic-review
-credit, author result, whole-paper or whole-package claim is admitted here.
+The separate [catalog admission](../bolt-lmm-catalog.md) records one upstream
+family and three source-role reviews. This frozen development qualification
+itself earns no extra credit; author results, whole-paper and whole-package
+completion remain open.
 
 The complete frozen 250-paper XML replay is in
 [`bolt-lmm-workflow-development/SOURCE-REPLAY.json`](bolt-lmm-workflow-development/SOURCE-REPLAY.json).
 It checks every original XML SHA-256 and every matching paragraph, remaining text
 node and attribute. Ten named paragraphs cover three documented uses, one
 availability-only paper and one list of alternative prerequisite tools. The
-mutable review ledger and published catalog remain unchanged.
+source census did not modify the mutable review ledger or catalog. The separate
+admission preserves those raw anchors and appends three source-role reviews.
 
 | Primary paper | Reported BOLT-LMM role | Edition provenance |
 | --- | --- | --- |
@@ -131,9 +134,9 @@ warnings and compact earlier failures. The two committed
 [`original reference fixtures`](../../src/test/resources/org/jlinalg/omics/bolt-lmm/)
 retain every source association-table row. These source baselines alone do not
 prove independent Java numeric equivalence or packaged execution; the separate
-workflow qualification below supplies the latter scoped evidence. The catalog
-stays at206 scoped families and2094 reviewed observations until its preservation
-checks and admission are complete.
+workflow qualification below supplies the latter scoped evidence. At this
+development checkpoint the catalog had206 scoped families and2094 reviewed
+observations; the separate admission records its subsequent transition.
 
 ## Qualified Java workflow
 
@@ -163,15 +166,18 @@ invocation matched both complete BED/BGEN tables. It does not reconstruct the
 author's LOCO expression PCs. The historical2.1 and GNU/OpenBLAS2.3.4 providers
 remain separate; no equivalence to the crashing2.3.4 MKL prebuilt is inferred.
 
-## Required remaining catalog work
+## Separate catalog admission
 
-1. Admit the three source-bound semantic reviews and one upstream family only
-   after complete workflow qualification and full-catalog preservation checks.
-   No author biological analysis or unreported command settings are inferred.
-2. Preserve raw null near-name editions while recording2.1/2.3.4 from their
-   supporting paragraphs; retain the unreported P132 edition and separate
-   availability-only/alternative mentions. Do not credit generic REML overlap as
-   an additional BOLT implementation.
+The [catalog scope](../bolt-lmm-catalog.md) records one upstream family and three
+source-bound semantic reviews after complete workflow qualification and
+full-catalog preservation checks. It preserves all2094 preceding reviews and
+raw null near-name editions, records2.1/2.3.4 only with their supporting
+paragraphs, and leaves P132's edition unreported. Availability-only/alternative
+mentions and generic REML overlap earn no additional BOLT family credit.
+
+The resulting catalog has207 scoped families (38 native,169 upstream),2097
+reviewed observations and654 pending, across the same250 papers and2751
+observations. Author biological analyses and unreported commands remain open.
 
 The continuing objective remains implementation across the full250-paper
 cohort. This development checkpoint does not change the completed-family count.
@@ -212,5 +218,5 @@ fixtures. No generated validation archive was accumulated locally.
 
 See[`CLEANUP-20261201.json`](bolt-lmm-workflow-validation/CLEANUP-20261201.json)
 and[`ARTIFACT-RETIREMENT.json`](bolt-lmm-workflow-validation/ARTIFACT-RETIREMENT.json)
-for exact paths, preservation checks and recovery information. Catalog admission
-and the three source-bound semantic reviews remain the next step.
+for exact paths, preservation checks and recovery information. Those development
+records preceded the separate catalog admission and three source-bound reviews.

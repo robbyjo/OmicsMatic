@@ -2,8 +2,9 @@
 
 **Qualified for the declared quantitative association profiles.** Both original
 providers passed actual packaged execution and replay; Windows verified all
-nine complete saved jobs without the original runtimes. Catalog admission is a
-separate pending step; no whole-paper or whole-package completion is claimed.
+nine complete saved jobs without the original runtimes. The separate
+[catalog admission](bolt-lmm-catalog.md) records one upstream family and three
+source-role reviews; no whole-paper or whole-package completion is claimed.
 
 The [frozen qualification](literature/bolt-lmm-workflow-validation/QUALIFICATION.json)
 records all four successful jobs in

@@ -34627,19 +34627,146 @@
     "name": "BOLT-LMM",
     "pattern": "(?<![A-Za-z0-9_])(?:BOLT[- ]?LMM)(?![A-Za-z0-9_])",
     "role": "Linear mixed-model GWAS",
-    "current_coverage": "method-overlap",
-    "existing_source": "src/main/java/org/jlinalg/gwas/RemlAssociationScanner.java",
-    "coverage_note": "Related native method; upstream software options and numerical equivalence require separate validation.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/BoltLmmToolsCli.java",
+    "coverage_note": "Original BOLT-LMM quantitative association is available through a standalone Java workflow with exact Linux2.1 private prebuilt and2.3.4 GNU/OpenBLAS source providers. Nine complete original jobs passed:37385 output rows,26 complete original table comparisons, fresh original replay,43 packaged commands (15 positive,6 SKIP3,22 FAIL2), and native Windows verification of all9 jobs with the identical producing JAR and no original runtime. Explicit infinitesimal, default-CV and forced-mixture modes, PLINK/dosage/IMPUTE2 and the declared2.3.4 BGEN2 profile are covered. Native Java audits complete inputs, sample masks, variant coverage, printed numeric closure and solver traces; it does not independently refit the mixed model. P116 reports2.1 in supporting software lists; P136 reports2.3.4 in the supporting association paragraph; P132 edition and exact flags remain unreported. All three raw primary near-name editions remain null. The100-covariate synthetic control does not reconstruct P132 LOCO expression PCs. Original2.3.4 MKL prebuilt crashed on Ubuntu22.04; the GNU provider is an explicit independent choice, with no silent fallback. One upstream family replaces generic method overlap; native audit helpers earn no extra family credit. Author recipes, BOLT-REML, logistic analyses, whole-package and biological replication remain open.",
     "paper_count": 3,
     "papers": [
       "P116",
       "P132",
       "P136"
     ],
-    "implementation_status": "method-overlap",
-    "implementation_source": "src/main/java/org/jlinalg/gwas/RemlAssociationScanner.java",
-    "implementation_scope": "Related native method; upstream software options and numerical equivalence require separate validation.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/BoltLmmToolsCli.java",
+    "implementation_scope": "Original BOLT-LMM quantitative association is available through a standalone Java workflow with exact Linux2.1 private prebuilt and2.3.4 GNU/OpenBLAS source providers. Nine complete original jobs passed:37385 output rows,26 complete original table comparisons, fresh original replay,43 packaged commands (15 positive,6 SKIP3,22 FAIL2), and native Windows verification of all9 jobs with the identical producing JAR and no original runtime. Explicit infinitesimal, default-CV and forced-mixture modes, PLINK/dosage/IMPUTE2 and the declared2.3.4 BGEN2 profile are covered. Native Java audits complete inputs, sample masks, variant coverage, printed numeric closure and solver traces; it does not independently refit the mixed model. P116 reports2.1 in supporting software lists; P136 reports2.3.4 in the supporting association paragraph; P132 edition and exact flags remain unreported. All three raw primary near-name editions remain null. The100-covariate synthetic control does not reconstruct P132 LOCO expression PCs. Original2.3.4 MKL prebuilt crashed on Ubuntu22.04; the GNU provider is an explicit independent choice, with no silent fallback. One upstream family replaces generic method overlap; native audit helpers earn no extra family credit. Author recipes, BOLT-REML, logistic analyses, whole-package and biological replication remain open.",
+    "validation_note": "Original BOLT-LMM quantitative association is available through a standalone Java workflow with exact Linux2.1 private prebuilt and2.3.4 GNU/OpenBLAS source providers. Nine complete original jobs passed:37385 output rows,26 complete original table comparisons, fresh original replay,43 packaged commands (15 positive,6 SKIP3,22 FAIL2), and native Windows verification of all9 jobs with the identical producing JAR and no original runtime. Explicit infinitesimal, default-CV and forced-mixture modes, PLINK/dosage/IMPUTE2 and the declared2.3.4 BGEN2 profile are covered. Native Java audits complete inputs, sample masks, variant coverage, printed numeric closure and solver traces; it does not independently refit the mixed model. P116 reports2.1 in supporting software lists; P136 reports2.3.4 in the supporting association paragraph; P132 edition and exact flags remain unreported. All three raw primary near-name editions remain null. The100-covariate synthetic control does not reconstruct P132 LOCO expression PCs. Original2.3.4 MKL prebuilt crashed on Ubuntu22.04; the GNU provider is an explicit independent choice, with no silent fallback. One upstream family replaces generic method overlap; native audit helpers earn no extra family credit. Author recipes, BOLT-REML, logistic analyses, whole-package and biological replication remain open.",
+    "prior_method_overlap_source": "src/main/java/org/jlinalg/gwas/RemlAssociationScanner.java",
+    "native_component_family_credit": 0,
+    "workflow_qualification": "docs/literature/bolt-lmm-workflow-validation/QUALIFICATION.json",
+    "source_review_qualification": "docs/literature/bolt-lmm-workflow-development/SOURCE-REPLAY.json",
+    "paper_role_coverage": {
+      "P116": "Reported2.1 is available through the qualified private prebuilt profile, subject to its academic noncommercial terms. Supply actual DAC genotypes and prepared92 quantitative traits; sex-specific inverse-normal transformation and age GAM remain separate. Exact BOLT flags, priors and author inputs are unreported. The primary anchor edition remains null;2.1 comes from supporting software lists.",
+      "P132": "Edition is unreported: explicitly select a qualified2.1 or2.3.4 profile for a new analysis without inferring the historical runtime. Supply prepared quantitative traits or transcript abundances and all specified covariates, including actual100 LOCO expression PCs. The synthetic100-covariate control is interface validation only. Gene-specific1Mb cis selection, barcode-CH logistic analysis, STAR/kallisto, public eQTL/sQTL screening and meta-analysis remain separate.",
+      "P136": "Reported2.3.4 is available through the explicit qualified GNU/OpenBLAS source profile; do not substitute the crashing MKL prebuilt. Supply medication/QC-adjusted residualized and rank-normalized phenotypes with no additional BOLT covariates. Exact prior/flags remain unreported. Nonconvergence is FAIL2; retain the failed BOLT attempt and explicitly run the separately reported PLINK2 fallback after PI_HAT>0.25 exclusion. Sex/X strata, METAL and post-meta MAF/heterogeneity filtering remain separate. The primary anchor edition remains null;2.3.4 comes from its supporting paragraph."
+    },
+    "paper_role_qualification": {
+      "P116": {
+        "index": 29,
+        "reported_version": "2.1",
+        "version_support_indices": [
+          45,
+          51
+        ],
+        "reported_model": "linear mixed regression; exact flags and prior choice unreported",
+        "reported_trait_scope": "92 quantitative traits in DAC",
+        "reported_preparation": "Rank inverse-normal transform separately by sex, then age adjustment using a generalized additive model.",
+        "use_summary": "Used BOLT-LMM to associate sequence variants with 92 DAC quantitative traits after sex-specific rank inverse-normal transformation and generalized-additive-model age adjustment; the supporting software list reports version2.1.",
+        "implementation_scope_note": "The primary Methods anchor does not report a version; version2.1 comes from the supporting Code availability list and its duplicate. Preserve the raw null near-name edition. Exact model flags, genotype format, covariates beyond the stated preparation and author inputs are unreported. Do not attribute a disease case-control analysis, phenotype transformation or age GAM to the BOLT executable.",
+        "raw_version_reported_near_name": null,
+        "primary_paragraph_sha256": "fd6be8a23e2de49b77884bb68d1beee68efa7de442f601863283d10f97e32855",
+        "supporting_paragraphs": [
+          {
+            "paragraph_index": 45,
+            "paragraph_sha256": "e04f92478c2e47e2c6da4c3596f501548430be08f2f659df572d9b934a71a1c6"
+          },
+          {
+            "paragraph_index": 51,
+            "paragraph_sha256": "e04f92478c2e47e2c6da4c3596f501548430be08f2f659df572d9b934a71a1c6"
+          }
+        ],
+        "available_runtime_profiles": {
+          "2.1": "prebuilt",
+          "2.3.4": "gnu-openblas-source"
+        },
+        "selected_runtime_edition": "2.1",
+        "reported_edition_available_in_qualified_workflow": true,
+        "new_analysis_profile_requires_explicit_choice": true,
+        "historical_author_runtime_authenticated": false,
+        "qualification": "docs/literature/bolt-lmm-workflow-validation/QUALIFICATION.json",
+        "exact_author_recipe_qualified": false,
+        "whole_paper_reproduced": false,
+        "remaining_scope": "Reported2.1 is available through the qualified private prebuilt profile, subject to its academic noncommercial terms. Supply actual DAC genotypes and prepared92 quantitative traits; sex-specific inverse-normal transformation and age GAM remain separate. Exact BOLT flags, priors and author inputs are unreported. The primary anchor edition remains null;2.1 comes from supporting software lists."
+      },
+      "P132": {
+        "index": 55,
+        "reported_version": null,
+        "version_support_indices": [],
+        "reported_model": "quantitative-trait linear mixed model; additive transcript-abundance association; exact flags unreported",
+        "reported_trait_scope": "Quantitative hematological parameters and leukocyte telomere length; in-house RNA abundance.",
+        "reported_molecular_qtl_populations": {
+          "whole_blood": 17848,
+          "t_cells": 822,
+          "b_cells": 758,
+          "monocytes": 899
+        },
+        "reported_molecular_qtl_covariates": "Sequence-artifact estimates, demographics, blood-cell counts and 100 LOCO expression principal components.",
+        "reported_cis_rule": "Most significant variant within1Mb of the gene.",
+        "distinct_operations": [
+          "Barcode-CH binary logistic regression",
+          "Public eQTL/sQTL database screening",
+          "STAR alignment and kallisto abundance estimation",
+          "Cross-cohort fixed-effects meta-analysis and conditional analysis"
+        ],
+        "use_summary": "Used BOLT-LMM for quantitative hematological traits and leukocyte telomere length, and for additive associations between genetic variants and in-house transcript abundances in blood and three cell populations. RNA analyses adjusted for sequencing, demographic and cell-count factors and100 LOCO expression PCs; top cis-eQTLs were the strongest associations within1Mb.",
+        "implementation_scope_note": "The BOLT edition and exact flags are unreported. Barcode-CH case-control testing used a separately described logistic model. The RNA section title mentions sQTLs but does not establish that BOLT performed every splicing analysis. Keep public-database screening, STAR/kallisto preparation, gene-specific cis boundaries, LOCO expression covariate construction and downstream meta-analysis separate. Selecting a version for new analyses does not resolve the historical edition.",
+        "raw_version_reported_near_name": null,
+        "primary_paragraph_sha256": "6766a60766ef870fed40a4511035e87930e9c815d9c1dcaac23b246e73950517",
+        "supporting_paragraphs": [
+          {
+            "paragraph_index": 59,
+            "paragraph_sha256": "977a746bcbd3c27810e54c153601187a7229e4125978bfc8bc5a7ec4c97ec480"
+          }
+        ],
+        "available_runtime_profiles": {
+          "2.1": "prebuilt",
+          "2.3.4": "gnu-openblas-source"
+        },
+        "selected_runtime_edition": null,
+        "reported_edition_available_in_qualified_workflow": false,
+        "new_analysis_profile_requires_explicit_choice": true,
+        "historical_author_runtime_authenticated": false,
+        "qualification": "docs/literature/bolt-lmm-workflow-validation/QUALIFICATION.json",
+        "exact_author_recipe_qualified": false,
+        "whole_paper_reproduced": false,
+        "remaining_scope": "Edition is unreported: explicitly select a qualified2.1 or2.3.4 profile for a new analysis without inferring the historical runtime. Supply prepared quantitative traits or transcript abundances and all specified covariates, including actual100 LOCO expression PCs. The synthetic100-covariate control is interface validation only. Gene-specific1Mb cis selection, barcode-CH logistic analysis, STAR/kallisto, public eQTL/sQTL screening and meta-analysis remain separate."
+      },
+      "P136": {
+        "index": 33,
+        "reported_version": "2.3.4",
+        "version_support_indices": [
+          34
+        ],
+        "reported_model": "Per-cohort quantitative single-variant BOLT-LMM association; exact prior/flags unreported.",
+        "reported_covariates": "No additional BOLT covariates after upstream phenotype residualization and inverse-rank normalization.",
+        "reported_preparation": "Mean plus/minus4SD filtering; trait-specific medication corrections/exclusions; residualization using age, sex, PCs1-10 and cohort-specific disease/prefecture factors; inverse-rank normalization.",
+        "reported_failure": "For nonconvergence, separately use PLINK2 linear regression after excluding related participants with PI_HAT>0.25.",
+        "reported_x": "Male/female analyses separately, then METAL fixed-effects inverse-variance meta-analysis.",
+        "reported_postmeta": "Exclude overallMAF<0.001 or heterogeneityP<1e-6.",
+        "use_summary": "Used BOLT-LMM2.3.4 for per-cohort quantitative single-variant association after covariate residualization and inverse-rank normalization, without additional BOLT covariates. Nonconvergent models used a separately reported unrelated-sample PLINK2 regression fallback; sex-specific X results and cohorts were combined using METAL.",
+        "implementation_scope_note": "Version2.3.4 is in the supporting association paragraph, not the selected primary normalization anchor; preserve the raw null near-name edition. Exact BOLT prior/flags are unreported. Preserve failed BOLT attempts and explicit PLINK2 fallback provenance; never silently change algorithms. Phenotype medication/QC rules, covariate preparation, relatedness exclusion, sex stratification, METAL and post-meta MAF/heterogeneity filters remain separate operations.",
+        "raw_version_reported_near_name": null,
+        "primary_paragraph_sha256": "3b9364fb1e175bd8db5c904f4e9c5a2be1f39210ada6331b4fed1a5790ec35cf",
+        "supporting_paragraphs": [
+          {
+            "paragraph_index": 34,
+            "paragraph_sha256": "cbdc12541bc138ce4ea4812469c662e1c3189e12fc3ead2abb024664284b0e42"
+          }
+        ],
+        "available_runtime_profiles": {
+          "2.1": "prebuilt",
+          "2.3.4": "gnu-openblas-source"
+        },
+        "selected_runtime_edition": "2.3.4",
+        "reported_edition_available_in_qualified_workflow": true,
+        "new_analysis_profile_requires_explicit_choice": true,
+        "historical_author_runtime_authenticated": false,
+        "qualification": "docs/literature/bolt-lmm-workflow-validation/QUALIFICATION.json",
+        "exact_author_recipe_qualified": false,
+        "whole_paper_reproduced": false,
+        "remaining_scope": "Reported2.3.4 is available through the explicit qualified GNU/OpenBLAS source profile; do not substitute the crashing MKL prebuilt. Supply medication/QC-adjusted residualized and rank-normalized phenotypes with no additional BOLT covariates. Exact prior/flags remain unreported. Nonconvergence is FAIL2; retain the failed BOLT attempt and explicitly run the separately reported PLINK2 fallback after PI_HAT>0.25 exclusion. Sex/X strata, METAL and post-meta MAF/heterogeneity filtering remain separate. The primary anchor edition remains null;2.3.4 comes from its supporting paragraph."
+      }
+    },
+    "source_review_status": "complete-frozen-primary-source-census; scoped-original-21-and-234-quantitative-profiles-qualified; author-recipes-open"
   },
   {
     "id": "finemap",

@@ -39742,6 +39742,56 @@
           "paragraph_sha256": "b2ce9d3e449bc1570ade5a2c89eeb0c8ffcc8f2bd4e4128a26ed67715af061de"
         }
       ]
+    },
+    {
+      "pmcid": "PMC12695626",
+      "doi": "10.1038/s41588-025-02398-6",
+      "tool_id": "bolt-lmm",
+      "evidence_paragraph_sha256": "fd6be8a23e2de49b77884bb68d1beee68efa7de442f601863283d10f97e32855",
+      "use_summary": "Used BOLT-LMM to associate sequence variants with 92 DAC quantitative traits after sex-specific rank inverse-normal transformation and generalized-additive-model age adjustment; the supporting software list reports version2.1.",
+      "implementation_scope_note": "The primary Methods anchor does not report a version; version2.1 comes from the supporting Code availability list and its duplicate. Preserve the raw null near-name edition. Exact model flags, genotype format, covariates beyond the stated preparation and author inputs are unreported. Do not attribute a disease case-control analysis, phenotype transformation or age GAM to the BOLT executable.",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 45,
+          "section": "Code availability",
+          "paragraph_sha256": "e04f92478c2e47e2c6da4c3596f501548430be08f2f659df572d9b934a71a1c6"
+        },
+        {
+          "paragraph_index": 51,
+          "section": "Associated Data / Data Availability Statement",
+          "paragraph_sha256": "e04f92478c2e47e2c6da4c3596f501548430be08f2f659df572d9b934a71a1c6"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC10703693",
+      "doi": "10.1038/s41588-023-01555-z",
+      "tool_id": "bolt-lmm",
+      "evidence_paragraph_sha256": "6766a60766ef870fed40a4511035e87930e9c815d9c1dcaac23b246e73950517",
+      "use_summary": "Used BOLT-LMM for quantitative hematological traits and leukocyte telomere length, and for additive associations between genetic variants and in-house transcript abundances in blood and three cell populations. RNA analyses adjusted for sequencing, demographic and cell-count factors and100 LOCO expression PCs; top cis-eQTLs were the strongest associations within1Mb.",
+      "implementation_scope_note": "The BOLT edition and exact flags are unreported. Barcode-CH case-control testing used a separately described logistic model. The RNA section title mentions sQTLs but does not establish that BOLT performed every splicing analysis. Keep public-database screening, STAR/kallisto preparation, gene-specific cis boundaries, LOCO expression covariate construction and downstream meta-analysis separate. Selecting a version for new analyses does not resolve the historical edition.",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 59,
+          "section": "Methods / CH GWAS / RNA eQTL and sQTL analysis",
+          "paragraph_sha256": "977a746bcbd3c27810e54c153601187a7229e4125978bfc8bc5a7ec4c97ec480"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC11525193",
+      "doi": "10.1038/s41588-024-01913-5",
+      "tool_id": "bolt-lmm",
+      "evidence_paragraph_sha256": "3b9364fb1e175bd8db5c904f4e9c5a2be1f39210ada6331b4fed1a5790ec35cf",
+      "use_summary": "Used BOLT-LMM2.3.4 for per-cohort quantitative single-variant association after covariate residualization and inverse-rank normalization, without additional BOLT covariates. Nonconvergent models used a separately reported unrelated-sample PLINK2 regression fallback; sex-specific X results and cohorts were combined using METAL.",
+      "implementation_scope_note": "Version2.3.4 is in the supporting association paragraph, not the selected primary normalization anchor; preserve the raw null near-name edition. Exact BOLT prior/flags are unreported. Preserve failed BOLT attempts and explicit PLINK2 fallback provenance; never silently change algorithms. Phenotype medication/QC rules, covariate preparation, relatedness exclusion, sex stratification, METAL and post-meta MAF/heterogeneity filters remain separate operations.",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 34,
+          "section": "Methods / Quantitative and case-control association analysis and meta-analysis",
+          "paragraph_sha256": "cbdc12541bc138ce4ea4812469c662e1c3189e12fc3ead2abb024664284b0e42"
+        }
+      ]
     }
   ]
 }
