@@ -33742,19 +33742,116 @@
     "name": "Cluster-Buster",
     "pattern": "\\bCluster[- ]Buster\\b",
     "role": "Clustered DNA motif scanning",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Individually identified in primary Methods during completeness review; scientific role, resource-only use and runtime requirements must be checked per paper; integration pending.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/ClusterBusterToolsCli.java",
+    "coverage_note": "Original unmodified Cluster-Buster grouped-PWM HMM scanning is available through a standalone Java workflow. Every group is scanned together over all declared sequences; literal first-word names, positional ordinals, omitted no-hit rows and original three-significant-digit printed scores are retained. The native helpers census complete inputs, retain raw original output and verify derived tables; they do not reimplement the HMM or authenticate captured original outputs. Windows and Linux each passed 13 complete original comparisons, all fresh original replays and 19 refusal controls, including a complete 64-group/512-matrix/128-sequence case; both opposite-platform native replays passed. Selected upstream commit 06fee8b is explicit and is not an inferred paper edition. Native helpers earn no extra family credit. SCENIC+ grouping/DMR preparation, cisTarget enrichment, TF-MoDISco discovery/trimming, BEDTools overlap merging, random backgrounds and complete author recipes remain separate.",
     "paper_count": 3,
     "papers": [
       "P047",
       "P061",
       "P065"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Individually identified in primary Methods during completeness review; scientific role, resource-only use and runtime requirements must be checked per paper; integration pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/ClusterBusterToolsCli.java",
+    "implementation_scope": "Original unmodified Cluster-Buster grouped-PWM HMM scanning is available through a standalone Java workflow. Every group is scanned together over all declared sequences; literal first-word names, positional ordinals, omitted no-hit rows and original three-significant-digit printed scores are retained. The native helpers census complete inputs, retain raw original output and verify derived tables; they do not reimplement the HMM or authenticate captured original outputs. Windows and Linux each passed 13 complete original comparisons, all fresh original replays and 19 refusal controls, including a complete 64-group/512-matrix/128-sequence case; both opposite-platform native replays passed. Selected upstream commit 06fee8b is explicit and is not an inferred paper edition. Native helpers earn no extra family credit. SCENIC+ grouping/DMR preparation, cisTarget enrichment, TF-MoDISco discovery/trimming, BEDTools overlap merging, random backgrounds and complete author recipes remain separate.",
+    "validation_note": "Original unmodified Cluster-Buster grouped-PWM HMM scanning is available through a standalone Java workflow. Every group is scanned together over all declared sequences; literal first-word names, positional ordinals, omitted no-hit rows and original three-significant-digit printed scores are retained. The native helpers census complete inputs, retain raw original output and verify derived tables; they do not reimplement the HMM or authenticate captured original outputs. Windows and Linux each passed 13 complete original comparisons, all fresh original replays and 19 refusal controls, including a complete 64-group/512-matrix/128-sequence case; both opposite-platform native replays passed. Selected upstream commit 06fee8b is explicit and is not an inferred paper edition. Native helpers earn no extra family credit. SCENIC+ grouping/DMR preparation, cisTarget enrichment, TF-MoDISco discovery/trimming, BEDTools overlap merging, random backgrounds and complete author recipes remain separate.",
+    "workflow_qualification": "docs/literature/clusterbuster-workflow-validation/QUALIFICATION.json",
+    "source_review_qualification": "docs/literature/clusterbuster-source-audit/SOURCE-REVIEW.json",
+    "paper_role_coverage": {
+      "P047": "Original grouped-PWM HMM scanner available for complete prepared motif groups and DMR sequences. The paper reports 49,504 PWMs in 8,045 groups; scanner edition and scan options are unreported. Choose and record the selected profile/options explicitly. Author motif grouping, DMR preparation, TF-DMR network edges and complete GRN remain separate.",
+      "P061": "Original grouped-PWM HMM scanner available for complete prepared motif groups and DMR sequences. Scanner edition and scan options are unreported; choose them explicitly. cisTarget NES > 3 is an enrichment rule, not a Cluster-Buster score cutoff; recovery/leading-edge selection, author grouping and complete GRN remain separate.",
+      "P065": "Original scanner available for complete prepared TF-MoDISco .cb patterns and every mutational-step/random sequence using reported -c 0 -m 3. The scanner edition is unreported. Pattern discovery/trimming, BEDTools overlap merging, random-background membership and the unreported standard-deviation convention remain separate; no default is inferred."
+    },
+    "paper_role_qualification": {
+      "P047": {
+        "index": 83,
+        "role": "SCENIC+ grouped-PWM HMM scanning over DMRs; motif occurrence supports TF–DMR network edges",
+        "reported_version": null,
+        "reported_scan_options": null,
+        "reported_motif_pwms": 49504,
+        "reported_motif_groups": 8045,
+        "reported_grouping_provider": "SCENIC+ authors; TOMTOM PWM-distance clustering",
+        "use_summary": "Scanned SCENIC+ motif groups together with Cluster-Buster HMMs over DMRs; used predicted TF-binding sites in TF–DMR network edges.",
+        "implementation_scope_note": "Requires complete grouped motif matrices and DMR sequences plus the original scanner. The paper reports 49,504 PWMs in 8,045 groups; scanner edition, gap and score options are unreported. Downstream correlation/significance and complete author GRN remain separate.",
+        "original_grouped_scanner_available": true,
+        "native_hmm_available": false,
+        "primary_paragraph_sha256": "57e8876e77a511b1cdb778bded7585962583350e28834379e0d76c30b84aef5e",
+        "supporting_paragraphs": [
+          {
+            "paragraph_index": 85,
+            "paragraph_sha256": "7ade7d85d77f5098ae20bbc440b59f4b9cecfa6650dcf8a80cd0851b1e318ae0"
+          }
+        ],
+        "selected_profile": "CLUSTER_BUSTER_06FEE8B_GNU_STATIC_X64_V1",
+        "selected_source_commit": "06fee8b987dec6c1202073fa4f6532016138b635",
+        "selected_profile_requires_explicit_user_choice": true,
+        "qualification": "docs/literature/clusterbuster-workflow-validation/QUALIFICATION.json",
+        "exact_author_recipe_qualified": false,
+        "whole_paper_reproduced": false,
+        "remaining_scope": "Original grouped-PWM HMM scanner available for complete prepared motif groups and DMR sequences. The paper reports 49,504 PWMs in 8,045 groups; scanner edition and scan options are unreported. Choose and record the selected profile/options explicitly. Author motif grouping, DMR preparation, TF-DMR network edges and complete GRN remain separate."
+      },
+      "P061": {
+        "index": 94,
+        "role": "SCENIC+ grouped-PWM HMM scanning and cisTarget leading-edge motif occurrence in DMRs",
+        "reported_version": null,
+        "reported_scan_options": null,
+        "reported_motif_pwms": 49504,
+        "reported_motif_groups": 8045,
+        "reported_grouping_provider": "SCENIC+ authors; TOMTOM PWM-distance clustering",
+        "downstream_cistarget_nes_cutoff": 3,
+        "clusterbuster_leading_edge_score_cutoff": null,
+        "use_summary": "Scanned grouped motif PWMs over DMRs with hidden Markov models.",
+        "implementation_scope_note": "The existing primary review remains exact. The full source role also uses cisTarget recovery and leading-edge assignment; NES > 3 is a cisTarget enrichment rule, not a reported Cluster-Buster scan threshold. Scanner edition/options and author grouping inputs remain unreported.",
+        "original_grouped_scanner_available": true,
+        "native_hmm_available": false,
+        "primary_paragraph_sha256": "3ecb6de82e680d8b65cc2e1a33d3aa9b5a666bba6f890ae079bb06810b5bf5bf",
+        "supporting_paragraphs": [
+          {
+            "paragraph_index": 95,
+            "paragraph_sha256": "f3998ee4cb4f5c77c3c184fbf32a4ae6ffad04bddb0f45c22d5c9a8133d5d9d3"
+          }
+        ],
+        "selected_profile": "CLUSTER_BUSTER_06FEE8B_GNU_STATIC_X64_V1",
+        "selected_source_commit": "06fee8b987dec6c1202073fa4f6532016138b635",
+        "selected_profile_requires_explicit_user_choice": true,
+        "qualification": "docs/literature/clusterbuster-workflow-validation/QUALIFICATION.json",
+        "exact_author_recipe_qualified": false,
+        "whole_paper_reproduced": false,
+        "remaining_scope": "Original grouped-PWM HMM scanner available for complete prepared motif groups and DMR sequences. Scanner edition and scan options are unreported; choose them explicitly. cisTarget NES > 3 is an enrichment rule, not a Cluster-Buster score cutoff; recovery/leading-edge selection, author grouping and complete GRN remain separate."
+      },
+      "P065": {
+        "index": 42,
+        "role": "TF-MoDISco-derived motif-instance annotation during synthetic enhancer evolution",
+        "reported_version": null,
+        "reported_scan_options": {
+          "cluster_score": 0,
+          "motif_score": 3
+        },
+        "reported_pattern_provider": "TF-MoDISco0.5.5.4; KC step1 and MEL step4; information-content trimming threshold0.1; .cb matrices",
+        "reported_downstream": "Keep motif instances, merge overlapping hits using BEDTools2.30.0, retain hits above per-motif mean + standard deviation of random-sequence scores",
+        "reported_standard_deviation_ddof": null,
+        "reported_bedtools_merge_arguments": null,
+        "use_summary": "Scanned TF-MoDISco-derived .cb patterns on every mutational step and random sequences using Cluster-Buster -c 0 -m 3; selected motif instances for overlap merging and per-motif random-score thresholds.",
+        "implementation_scope_note": "Run the original scanner on complete prepared patterns and sequences with the explicitly reported -c 0 -m 3. Pattern discovery/trimming, BEDTools merge details, random-background membership and the standard-deviation convention require separate explicit inputs/settings; scanner edition is unreported.",
+        "original_grouped_scanner_available": true,
+        "native_hmm_available": false,
+        "primary_paragraph_sha256": "0a3aa889f53f61cb9df3a9224d3737530b57d7fe4a43ed61ecaab45b77848f85",
+        "supporting_paragraphs": [
+          {
+            "paragraph_index": 43,
+            "paragraph_sha256": "536330d3563d371a28e84c4b3fcbaff37c14a8b77abbd0fb163a98a3cbc251df"
+          }
+        ],
+        "selected_profile": "CLUSTER_BUSTER_06FEE8B_GNU_STATIC_X64_V1",
+        "selected_source_commit": "06fee8b987dec6c1202073fa4f6532016138b635",
+        "selected_profile_requires_explicit_user_choice": true,
+        "qualification": "docs/literature/clusterbuster-workflow-validation/QUALIFICATION.json",
+        "exact_author_recipe_qualified": false,
+        "whole_paper_reproduced": false,
+        "remaining_scope": "Original scanner available for complete prepared TF-MoDISco .cb patterns and every mutational-step/random sequence using reported -c 0 -m 3. The scanner edition is unreported. Pattern discovery/trimming, BEDTools overlap merging, random-background membership and the unreported standard-deviation convention remain separate; no default is inferred."
+      }
+    },
+    "source_review_status": "complete-frozen-primary-source-census; original-grouped-scanner-qualified; downstream-and-author-recipes-open"
   },
   {
     "id": "subread-suite",

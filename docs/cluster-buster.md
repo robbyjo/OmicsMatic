@@ -142,5 +142,6 @@ hashes and restoration instructions are in
 [LOCAL-RUNTIME.json](literature/clusterbuster-workflow-validation/LOCAL-RUNTIME.json).
 The compiler is not an analysis prerequisite. Assemble the current Java entry
 point with the project's `executableJar` Gradle task. Keep the producing JAR
-with actual study results. Catalog admission is tracked separately from this
-frozen computational qualification.
+with actual study results. The separate [catalog admission](clusterbuster-catalog.md)
+records the three primary paper roles, two appended reviews and one upstream
+family credit; this computational qualification remains unchanged.

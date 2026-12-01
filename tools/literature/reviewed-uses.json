@@ -39663,6 +39663,36 @@
       "use_summary": "Used TreeExplainer for feature attribution in random-forest biobank-enrolment models after ten-fold evaluation and recursive feature elimination of5,10 or15 predictors; the five-feature model was the usual downstream choice.",
       "implementation_scope_note": "The SHAP and sklearn patches, explicit background and perturbation mode are not specified. Native prepared-tree path-dependent SHAP is separately qualified with an explicit source profile, not an inferred author recipe. Cohort downsampling, training/RFE and later genetic reweighting remain separate.",
       "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC10719087",
+      "doi": "10.1038/s41586-023-06823-w",
+      "tool_id": "clusterbuster",
+      "evidence_paragraph_sha256": "57e8876e77a511b1cdb778bded7585962583350e28834379e0d76c30b84aef5e",
+      "use_summary": "Scanned SCENIC+ motif groups together with Cluster-Buster HMMs over DMRs; used predicted TF-binding sites in TF–DMR network edges.",
+      "implementation_scope_note": "Requires complete grouped motif matrices and DMR sequences plus the original scanner. The paper reports 49,504 PWMs in 8,045 groups; scanner edition, gap and score options are unreported. Downstream correlation/significance and complete author GRN remain separate.",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 85,
+          "section": "Methods / GRN analysis",
+          "paragraph_sha256": "7ade7d85d77f5098ae20bbc440b59f4b9cecfa6650dcf8a80cd0851b1e318ae0"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC10830415",
+      "doi": "10.1038/s41586-023-06936-2",
+      "tool_id": "clusterbuster",
+      "evidence_paragraph_sha256": "0a3aa889f53f61cb9df3a9224d3737530b57d7fe4a43ed61ecaab45b77848f85",
+      "use_summary": "Scanned TF-MoDISco-derived .cb patterns on every mutational step and random sequences using Cluster-Buster -c 0 -m 3; selected motif instances for overlap merging and per-motif random-score thresholds.",
+      "implementation_scope_note": "Run the original scanner on complete prepared patterns and sequences with the explicitly reported -c 0 -m 3. Pattern discovery/trimming, BEDTools merge details, random-background membership and the standard-deviation convention require separate explicit inputs/settings; scanner edition is unreported.",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 43,
+          "section": "Methods / Motif annotation",
+          "paragraph_sha256": "536330d3563d371a28e84c4b3fcbaff37c14a8b77abbd0fb163a98a3cbc251df"
+        }
+      ]
     }
   ]
 }

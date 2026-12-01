@@ -1,0 +1,59 @@
+{
+  "status": "CORRECTED_UNPUBLISHED_CATALOG_MOBILE_INLINE_CODE_OVERFLOW",
+  "observed_viewport_width": 390,
+  "observed_document_width": 411,
+  "cause": "An existing long inline documentation filename in the warnings page extended beyond the mobile viewport; preformatted command blocks already had their own scroll region.",
+  "remedy": "Within these two generated pages only, wrap inline code on screens below600px while preserving preformatted commands and all historical content bytes.",
+  "changed_pages": {
+    "site/literature-review.html": {
+      "before": {
+        "bytes": 8020324,
+        "sha256": "31413250ac5d4105e73197a2e0626333f8a8d6b812673882e2107268eedc95af"
+      },
+      "after": {
+        "bytes": 8020433,
+        "sha256": "d4cf6de6e8235eeff2c08e343082ce9b62b3e7b65617dbf5f6fa86bfad3fa7b5"
+      }
+    },
+    "site/literature-warnings.html": {
+      "before": {
+        "bytes": 676442,
+        "sha256": "203fb817e3fd49d5bc4c4205111f06d0215eb487142312677e2a71fce37b6433"
+      },
+      "after": {
+        "bytes": 676551,
+        "sha256": "fad6280d8564913ec07c6264d357bb7e892aeee82cc3c1c01594a2d9d841f028"
+      }
+    }
+  },
+  "changed_unpublished_catalog_records": {
+    "tools/literature/clusterbuster_workflow_catalog.py": {
+      "before": {
+        "bytes": 34948,
+        "sha256": "b9cace5008f50c612277822cba9efb573b922a456c84db058b7dae299bc2ca1c"
+      },
+      "after": {
+        "bytes": 35068,
+        "sha256": "0e6436e577c27ee25df057c4438265a0eaa8b5975e7db5e7a4bfdc7be6876427"
+      }
+    },
+    "docs/literature/clusterbuster-catalog-validation/CATALOG-TESTS.json": {
+      "before": {
+        "bytes": 569,
+        "sha256": "c754ec355adc91175b95a7973a8e5e7ae1f40393388863f4856c86687e58cb70"
+      },
+      "after": {
+        "bytes": 569,
+        "sha256": "4db260f448ca75d9d4fbab74cee0b297ba41d70b7d98c752872c76c81996ab13"
+      }
+    }
+  },
+  "frozen_numerical_qualification": {
+    "bytes": 149798,
+    "sha256": "cfbc18c6079faec5b1d9c37cbc6cf4e96cbef4df9b69f0aca39639d42a6a2c27"
+  },
+  "numerical_or_shared_source_changed": false,
+  "original_source_census_unchanged": true,
+  "prior_1000_checksum_members_unchanged_by_layout_fix": true,
+  "whole_goal_complete": false
+}
