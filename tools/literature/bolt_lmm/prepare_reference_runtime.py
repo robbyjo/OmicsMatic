@@ -10,6 +10,7 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import platform
+import re
 import subprocess
 import sys
 import tarfile
@@ -65,6 +66,10 @@ def load_lock(path):
                         + edition + '.tar.gz?generation=' + archive['generation'])
         require(archive['url'] == expected_url and archive['root'] == 'BOLT-LMM_v' + edition, 'Unexpected archive origin/root')
     return lock
+
+
+def correct_banner(text, edition):
+    return re.search(r'BOLT-LMM, v' + re.escape(edition) + r'(?![0-9.])', text) is not None
 
 
 def fetch(archive, destination):
@@ -175,11 +180,13 @@ def main(argv=None):
                 result = subprocess.run([str(executable), '--helpFull'], cwd=runtime, env=env, stdout=stdout, stderr=stderr, timeout=60)
         except (FileNotFoundError, PermissionError) as error:
             raise Unavailable('Permitted original executable/host loader unavailable; inspect the runtime and host prerequisites') from error
+        write(root / 'HELP-PROCESS.json', dict(exit=result.returncode, system=platform.system(), release=platform.release(),
+            architecture=platform.machine(), stdout=pin(root / 'help.stdout.txt'), stderr=pin(root / 'help.stderr.txt')))
         help_text = (root / 'help.stdout.txt').read_text(errors='strict') + (root / 'help.stderr.txt').read_text(errors='strict')
         if result.returncode == -4 or 'error while loading shared libraries' in help_text:
             raise Unavailable('Original runtime CPU/native-library prerequisite is unavailable; inspect the help traces and use a compatible permitted host')
-        require(result.returncode == 0, 'Original help probe failed; inspect help.stdout.txt and help.stderr.txt')
-        require('BOLT-LMM v' + args.edition in help_text and '--lmmForceNonInf' in help_text, 'Original edition/full association options differ')
+        require(result.returncode == 0, 'Original help probe failed, exit=' + str(result.returncode) + '; inspect HELP-PROCESS.json and both help traces')
+        require(correct_banner(help_text, args.edition) and '--lmmForceNonInf' in help_text, 'Original edition/full association options differ')
         for name, wanted in identities.items():
             require(pin(runtime / name) == wanted, 'Runtime/reference changed during help probe: ' + name)
         write(runtime / 'BUILD.json', dict(schema_version=1, profile=PROFILE, edition=args.edition,

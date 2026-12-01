@@ -1,5 +1,6 @@
 """Archive-boundary and prerequisite/refusal tests; no original-runtime credit."""
 import hashlib
+import contextlib
 import importlib.util
 import io
 import json
@@ -18,7 +19,17 @@ class RuntimePreparationTest(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
+        self.diagnostics = io.StringIO()
+        self.stderr = contextlib.redirect_stderr(self.diagnostics)
+        self.stderr.__enter__()
+        self.addCleanup(self.stderr.__exit__, None, None, None)
         self.root = Path(self.temp.name).resolve()
+
+    def test_original_comma_banner_and_complete_edition_boundary(self):
+        self.assertTrue(PREP.correct_banner('| BOLT-LMM, v2.1 /_ / |', '2.1'))
+        self.assertTrue(PREP.correct_banner('| BOLT-LMM, v2.3.4 /_ / |', '2.3.4'))
+        self.assertFalse(PREP.correct_banner('BOLT-LMM, v2.1.1', '2.1'))
+        self.assertFalse(PREP.correct_banner('BOLT-LMM, v2.3.4', '2.1'))
 
     def archive(self, names):
         path = self.root / 'input.tar.gz'

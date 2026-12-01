@@ -19,7 +19,7 @@ import subprocess
 import sys
 import time
 
-from prepare_reference_runtime import load_lock, pin, write
+from prepare_reference_runtime import correct_banner, load_lock, pin, write
 
 SAMPLES = 6144
 VARIANTS = 4096
@@ -192,7 +192,7 @@ def main():
             write(folder / 'PROCESS.json', dict(exit=process.returncode, elapsed_seconds=time.monotonic() - start, root_only_timeout_seconds=900))
             assert process.returncode == 0, (name, 'Original process failure; inspect all original traces')
             log = (folder / 'stdout.txt').read_text() + (folder / 'stderr.txt').read_text()
-            assert 'Total elapsed time for analysis' in log and 'BOLT-LMM v' + edition in log
+            assert 'Total elapsed time for analysis' in log and correct_banner(log, edition)
             # A successful process can still warn that its numerical iteration did not converge.
             numerical = [line for line in log.splitlines() if any(term in line.lower() for term in
                 ['may not have converged', 'iteration limit reached', 'heritability estimate is close', 'error:'])

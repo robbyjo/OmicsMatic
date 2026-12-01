@@ -9,7 +9,7 @@ jobs:
       fail-fast: false
       matrix:
         edition: ['2.1', '2.3.4']
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
     timeout-minutes: 50
     steps:
       - uses: actions/checkout@v6
@@ -51,6 +51,7 @@ jobs:
           path: |
             ${{ runner.temp }}/bolt-prerequisite/READY.json
             ${{ runner.temp }}/bolt-prerequisite/FAILURE.json
+            ${{ runner.temp }}/bolt-prerequisite/HELP-PROCESS.json
             ${{ runner.temp }}/bolt-prerequisite/help.stdout.txt
             ${{ runner.temp }}/bolt-prerequisite/help.stderr.txt
             ${{ runner.temp }}/bolt-prerequisite/runtime/BUILD.json

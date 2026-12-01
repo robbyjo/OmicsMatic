@@ -77,10 +77,16 @@ capacity, numerical or original-process failure requires inspection of
 `FAILURE.json`, `WARNINGS.md` and all original traces, correction and a fresh
 attempt. A zero process exit must not conceal a nonconvergence warning.
 
-Six preparation tests cover full-archive/member changes, missing dependencies,
+Seven preparation tests cover full-archive/member changes, missing dependencies,
 unsafe unselected members, duplicate entries, links, prerequisite refusals and
-preservation of existing output paths. The original-control CI workflow tests
-both editions on Linux. It generates6144 wholly synthetic participants and4096
+preservation of existing output paths and the literal original comma-bearing
+edition banners. The original-control CI workflow tests both editions on
+Ubuntu22.04. Its first Ubuntu24.04 attempt (run46718986183) failed preparation:
+the2.1 check incorrectly omitted the banner's comma, and the2.3.4 binary exited
+before producing either help trace. The latter's host compatibility is unresolved;
+the preparer now saves the actual help process exit/host record even on failure.
+No association or adapter credit was admitted by that failed run.
+The cohort controls generate6144 wholly synthetic participants and4096
 variants across four chromosomes, and runs each complete cohort in four modes:
 infinitesimal, default cross-validation/model selection, forced fixed mixture
 and forced cross-validation mixture. Each mode also tests32 equivalent imputed
