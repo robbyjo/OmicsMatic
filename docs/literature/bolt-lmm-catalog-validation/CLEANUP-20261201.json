@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETED_VERIFIED_BOLT_LMM_CATALOG_DEVELOPMENT_CLEANUP",
+  "started_utc": "2026-12-01T20:29:20.1585784Z",
+  "completed_utc": "2026-12-01T20:29:21.9269818Z",
+  "published_source_commit": "3ad11e17541a7272ac2e9cca35118a2086342b9e",
+  "removed_target": "D:/projects/JLinAlg/build/fu-1/build/tool-audit-968",
+  "removed_files": [
+    {
+      "path": "D:/projects/JLinAlg/build/fu-1/build/tool-audit-968/admission-v1/COMPLETED.json",
+      "bytes": 413,
+      "sha256": "94e6cd83f19b79f151b06a1299dbda98e3aecc25174ac6b99afb610fc1490208"
+    },
+    {
+      "path": "D:/projects/JLinAlg/build/fu-1/build/tool-audit-968/admission-v1/PLAN.json",
+      "bytes": 3621,
+      "sha256": "e59de2ad448461821fcc4a515cc178150151d710cda3b55bf3a949235d887f6e"
+    },
+    {
+      "path": "D:/projects/JLinAlg/build/fu-1/build/tool-audit-968/admission-v1/source-replay.json",
+      "bytes": 1093,
+      "sha256": "b79d16638f6cdc84cbb2b95cc5dd02a34860edfc03b76f8b091bc5d5f51e695f"
+    },
+    {
+      "path": "D:/projects/JLinAlg/build/fu-1/build/tool-audit-968/ui-v1/catalog-desktop.png",
+      "bytes": 96807,
+      "sha256": "b2e24f1f2214480cb7f70ce9b76000031dacab509a9c8fcb3003eb08159bad01"
+    },
+    {
+      "path": "D:/projects/JLinAlg/build/fu-1/build/tool-audit-968/ui-v1/catalog-mobile-dark.png",
+      "bytes": 41353,
+      "sha256": "d58d8b7b57bfd83846a1479cb14273b03a0659601eebd7642bd2b4292ff799c1"
+    },
+    {
+      "path": "D:/projects/JLinAlg/build/fu-1/build/tool-audit-968/ui-v1/UI-VALIDATION.json",
+      "bytes": 1742,
+      "sha256": "40b519d1cb6e783eb9bb12168c1e8718e03ede98651aa7f31b415e021f3fa9ce"
+    },
+    {
+      "path": "D:/projects/JLinAlg/build/fu-1/build/tool-audit-968/ui-v1/warnings-mobile-dark.png",
+      "bytes": 42188,
+      "sha256": "d125778feb13b03aad3d6be0428e583d1463ac78c39d8305467838207f7c3f79"
+    }
+  ],
+  "removed_file_count": 7,
+  "logical_bytes_removed": 187217,
+  "volume": "D:",
+  "free_bytes_before": 3608095305728,
+  "free_bytes_after": 3608095506432,
+  "measured_free_space_change_bytes": 200704,
+  "measurement_note": "Whole-volume free space includes unrelated concurrent activity; logical removed bytes are exact.",
+  "preservation": {
+    "exact_target_inside_task_build_verified": true,
+    "ancestry_and_all_children_reparse_free": true,
+    "no_tracked_files_or_nested_worktrees": true,
+    "no_active_task_process": true,
+    "no_process_stopped": true,
+    "task_head_status_and_seven_worktrees_unchanged": true,
+    "outer_45_tracked_edits_and_four_protected_files_unchanged": true,
+    "public_compact_receipts_and_source_fixtures_retained": true,
+    "no_original_study_data_or_required_runtime_removed": true
+  },
+  "recovery": {
+    "source_commit": "3ad11e17541a7272ac2e9cca35118a2086342b9e",
+    "metadata": "Reconstruct using tools/literature/bolt_lmm_workflow_catalog.py and committed predecessor/qualification/transition files; no metadata archive needed.",
+    "tests": "Run tools/literature/test_bolt_lmm_workflow_catalog.py --out NEW.json",
+    "screenshots": "Run tools/literature/bolt_lmm/check_catalog_ui.cjs NODE_MODULES EDGE NEW_DIRECTORY",
+    "public_receipts": "docs/literature/bolt-lmm-catalog-validation/{CATALOG-TESTS,SOURCE-REPLAY,UI-VALIDATION}.json",
+    "references": "No new reference or runtime download was created by this catalog feature; existing GCS reference restore locks and required runtimes remain untouched."
+  },
+  "whole_goal_complete": false
+}
