@@ -14,17 +14,35 @@ their exact generations and checked against the immutable source lock. See
 [the complete control scope and restore notes](../nfcore-hic210-current-controls.md)
 and `tools/literature/nfcore_hic210/REFERENCE-GCS.json`.
 
-**Original Hi-C validation is running, with no complete execution claim yet.**
-Producing source commit: `bc41b1e755006c90a21284cf4dfbd78667001751`.
-[Confirmed run 46756277897](https://github.com/robbyjo/OmicsMatic/actions/runs/46756277897)
-has two isolated Ubuntu22 jobs, `hindiii-regression` and `arima-paper-settings`.
-Each retains the full 236-contig reference, complete 1.5-million-pair declared
-cohort, all 14 original images and every selected original analysis branch.
-Compilation and native Hi-C tests passed on both jobs; prerequisite preparation
-is in progress. Observe this exact run before any dispatch/retry. Keep failures
-and SKIP3 prerequisites explicit. Do not shrink data or disable failed branches.
-Private observation metadata is under `build/tool-audit-970`; the source harness
-is `tools/literature/nfcore_hic210/validate_original.py`.
+**Both complete current-source Hi-C controls passed.**
+Producing source commit: `9ddb16ceee79678435d17f9f2a1c6db8a4c54539`.
+[Run46757425156](https://github.com/robbyjo/OmicsMatic/actions/runs/46757425156)
+succeeded on both isolated Ubuntu22 jobs: HindIII/both TAD callers (79 tasks),
+and Arima/HiCExplorer/MAPQ10 (77 tasks). Each processed the complete 236-contig,
+11375394-base reference and full1.5-million-pair declared control cohort.
+Native checks covered269530 raw pixels/69272 bins across both controls. All26
+native Java tests passed per job. Both sessions passed native verification after
+original engine/source/runtime/reference paths were moved away. Producing JAR:
+245650724 bytes, SHA256b23e33e804c5824fd2ec5c64dd0986461e79788474e2aed16f400fc90cc5684d;
+100 relevant freshly compiled classes matched it exactly.
+
+[Qualification](nfcore-hic210-current-validation/QUALIFICATION.json) pins54
+source/fixture files and retains the complete scoped audit summaries. Run
+`python -B tools/literature/nfcore_hic210/verify_qualification.py` for a fast
+saved-claim/source consistency check; it does not rerun original fits.
+The complete original graphs include balancing, multiresolution, compartments,
+distance decay, selected TAD calls and QC, while native numerical coverage is
+limited to complete inputs, classification/pair projections and selected raw
+Cooler maps. Missing weights remain explicit. This is yeast software control,
+not P228 GRCh38 replication, independent biological samples, independent
+balancing/TAD/compartment refits or whole-family admission.
+
+[The first attempt](nfcore-hic210-current-validation/FAILED-ATTEMPT-1.json)
+(run46756277897, sourcebc41b1e7) failed before original graph execution because
+the harness repeated one FASTQ path within a sample. The unchanged typed adapter
+correctly rejected it. The corrected harness supplied a distinct full verified
+copy for the duplicate technical library, preserving every original byte and
+science field. Do not erase or recast that failed attempt as successful.
 
 The obsolete local Google sign-in attempt had no saved account. Its unused SDK,
 archive and verified local reference copies were removed after publication;
@@ -34,10 +52,11 @@ bytes there. GCS generations were rechecked before removal. See
 [cleanup and exact restoration commands](nfcore-hic210-current-validation/REFERENCE-CLEANUP-20261201.json).
 Outer45 tracked edits, all7 worktrees, four protected files, required runtimes,
 credentials and unrelated jobs remain intact. Volume measurements include
-unrelated concurrent activity. Preserve the remaining active CI metadata until
-qualification is extracted and published, then retire its disposable copies.
+unrelated concurrent activity. Scoped qualification has been extracted. After its publication, retire only
+the four own terminal CI artifacts and disposable local metadata copies, then
+publish their cleanup receipt before starting another feature.
 
-After this complete control, continue source-compatible nf-core branch
+Next, continue source-compatible nf-core branch
 qualification toward a consolidated family admission and the wider 250-paper
 goal. Existing wrappers and prior source-role reviews must not be re-credited.
 No release/tag or development literature Pages publication is requested.
