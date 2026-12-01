@@ -1,0 +1,2048 @@
+{
+  "schema_version": 1,
+  "status": "PASS_COMPLETE_ORIGINAL_BOLT_LMM_ASSOCIATION_DEVELOPMENT_BASELINES",
+  "source_commit": "8a9db2ff8c92d0b09ac459cf4d833090d90a9715",
+  "run": {
+    "id": 46720660790,
+    "url": "https://github.com/robbyjo/OmicsMatic/actions/runs/46720660790",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 142904875713,
+        "name": "original (2.1, prebuilt)",
+        "conclusion": "success"
+      },
+      {
+        "id": 142904876345,
+        "name": "original (2.3.4, gnu-openblas-source)",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "source_files": {
+    ".github/workflows/bolt-lmm-workflow-validation.yml": {
+      "bytes": 3604,
+      "sha256": "6af149bded6f4e111ecee9725668165627080d016f1d3e72e772f294a60a66b0"
+    },
+    "tools/literature/bolt_lmm_source_audit.py": {
+      "bytes": 12492,
+      "sha256": "2fd14557056787abf793b189e27599cf00e150a8f92255c11557dbf99d81622d"
+    },
+    "tools/literature/bolt_lmm/prepare_reference_runtime.py": {
+      "bytes": 18513,
+      "sha256": "d613dacf8028da37649d29bf6407151ac808bdcf2f39f03c4554e88a7060f0a8"
+    },
+    "tools/literature/bolt_lmm/test_prepare_reference_runtime.py": {
+      "bytes": 6687,
+      "sha256": "8c5bbf9dcbe7c2aacd15eb308892ce19a40053040a915bbc86d23c2a04c6caaf"
+    },
+    "tools/literature/bolt_lmm/generate_reference.py": {
+      "bytes": 15712,
+      "sha256": "756958604ac0c602a9ee36cff0f9ec66709236e6934a72b94509c91ed70ac864"
+    },
+    "src/main/resources/org/jlinalg/omics/bolt-lmm-workflow/source-lock.json": {
+      "bytes": 19393,
+      "sha256": "579d2514a99c972dc2c040140d14ce20fdb55429b0252990d3cc6c33f8ca9510"
+    },
+    "docs/literature/bolt-lmm-workflow-development/SOURCE-REPLAY.json": {
+      "bytes": 65494,
+      "sha256": "d1d96ef9ecfe775b07af51847243bf00eebd56ba0edef75e6bc673848d553a4e"
+    }
+  },
+  "providers": {
+    "2.1": {
+      "provider": "prebuilt",
+      "complete_cases": 4,
+      "complete_output_rows": 16630,
+      "exact_cross_format_equal_cells": 3456,
+      "all_original_cases": [
+        {
+          "name": "infinitesimal",
+          "original_mode": "lmmInfOnly",
+          "trait": "DENSE",
+          "covariates_and_filters": false,
+          "process_exit": 0,
+          "rows": {
+            "bed.stats": 4096,
+            "dosage.stats": 32,
+            "impute.stats": 32
+          },
+          "headers": {
+            "bed.stats": [
+              "SNP",
+              "CHR",
+              "BP",
+              "GENPOS",
+              "ALLELE1",
+              "ALLELE0",
+              "A1FREQ",
+              "F_MISS",
+              "CHISQ_LINREG",
+              "P_LINREG",
+              "BETA",
+              "SE",
+              "CHISQ_BOLT_LMM_INF",
+              "P_BOLT_LMM_INF"
+            ],
+            "dosage.stats": [
+              "SNP",
+              "CHR",
+              "BP",
+              "GENPOS",
+              "ALLELE1",
+              "ALLELE0",
+              "A1FREQ",
+              "F_MISS",
+              "CHISQ_LINREG",
+              "P_LINREG",
+              "BETA",
+              "SE",
+              "CHISQ_BOLT_LMM_INF",
+              "P_BOLT_LMM_INF"
+            ],
+            "impute.stats": [
+              "SNP",
+              "CHR",
+              "BP",
+              "GENPOS",
+              "ALLELE1",
+              "ALLELE0",
+              "A1FREQ",
+              "INFO",
+              "CHISQ_LINREG",
+              "P_LINREG",
+              "BETA",
+              "SE",
+              "CHISQ_BOLT_LMM_INF",
+              "P_BOLT_LMM_INF"
+            ]
+          },
+          "complete_cross_format_equal_cells": 768,
+          "expected_bayes_columns": false,
+          "all_output_rows_audited": true,
+          "genotype_format_join": "Exact literal numeric/identifier cell comparison; no row sampling",
+          "output_identities": {
+            "stdout.txt": {
+              "bytes": 9661,
+              "sha256": "fdf53f2fef1d8171402bc5da8ab69df082e67ed4461887b04b754b311358ec25"
+            },
+            "bed.stats": {
+              "bytes": 408726,
+              "sha256": "c1075233ef62ff88451b36d0af4fce670e7778447dfd23a2874f557ac052cee6"
+            },
+            "stderr.txt": {
+              "bytes": 78,
+              "sha256": "85b09e475e3afc31e89ba1f2d848fb2e68cca13f1ebc9cd6c5b659dd180e028d"
+            },
+            "PROCESS.json": {
+              "bytes": 92,
+              "sha256": "ad97e05a2be1439d0041829e200ef0bfa4b3d8ed3e04bb2621a7c184d4182c7f"
+            },
+            "dosage.stats": {
+              "bytes": 3151,
+              "sha256": "14e16497fc42040aad28b9b904f8c93c6929100d19cb608a62d9cf8bef8552ac"
+            },
+            "impute.stats": {
+              "bytes": 3149,
+              "sha256": "e6b22272e22d7bdf53594e4d5d54d43596ab43f0d706385ef60944b9c45a2562"
+            },
+            "COMMAND.json": {
+              "bytes": 929,
+              "sha256": "9f9857350ba59d5b3497b1bb0a3beb926beda9995511c180b5e626bd28bd727a"
+            }
+          },
+          "warnings": []
+        },
+        {
+          "name": "default-cross-validation",
+          "original_mode": "lmm",
+          "trait": "SPARSE",
+          "covariates_and_filters": true,
+          "process_exit": 0,
+          "rows": {
+            "bed.stats": 4091,
+            "dosage.stats": 32,
+            "impute.stats": 32
+          },
+          "headers": {
+            "bed.stats": [
+              "SNP",
+              "CHR",
+              "BP",
+              "GENPOS",
+              "ALLELE1",
+              "ALLELE0",
+              "A1FREQ",
+              "F_MISS",
+              "CHISQ_LINREG",
+              "P_LINREG",
+              "BETA",
+              "SE",
+              "CHISQ_BOLT_LMM_INF",
+              "P_BOLT_LMM_INF",
+              "CHISQ_BOLT_LMM",
+              "P_BOLT_LMM"
+            ],
+            "dosage.stats": [
+              "SNP",
+              "CHR",
+              "BP",
+              "GENPOS",
+              "ALLELE1",
+              "ALLELE0",
+              "A1FREQ",
+              "F_MISS",
+              "CHISQ_LINREG",
+              "P_LINREG",
+              "BETA",
+              "SE",
+              "CHISQ_BOLT_LMM_INF",
+              "P_BOLT_LMM_INF",
+              "CHISQ_BOLT_LMM",
+              "P_BOLT_LMM"
+            ],
+            "impute.stats": [
+              "SNP",
+              "CHR",
+              "BP",
+              "GENPOS",
+              "ALLELE1",
+              "ALLELE0",
+              "A1FREQ",
+              "INFO",
+              "CHISQ_LINREG",
+              "P_LINREG",
+              "BETA",
+              "SE",
+              "CHISQ_BOLT_LMM_INF",
+              "P_BOLT_LMM_INF",
+              "CHISQ_BOLT_LMM",
+              "P_BOLT_LMM"
+            ]
+          },
+          "complete_cross_format_equal_cells": 896,
+          "expected_bayes_columns": false,
+          "all_output_rows_audited": true,
+          "genotype_format_join": "Exact literal numeric/identifier cell comparison; no row sampling",
+          "output_identities": {
+            "stdout.txt": {
+              "bytes": 22637,
+              "sha256": "b3341191ff7afba17261f8bf1e53ce22cfa5065b8650442aa499659ba1e803ed"
+            },
+            "bed.stats": {
+              "bytes": 480226,
+              "sha256": "67246c60abb0d42b7cc3b5ceb760880d9dd3f4d77f073ef35c6439f3f9aaeea7"
+            },
+            "stderr.txt": {
+              "bytes": 1148,
+              "sha256": "f1acc39839f2980a1520a4fb16a34ee6582719d74803624d42d757ab05905800"
+            },
+            "PROCESS.json": {
+              "bytes": 92,
+              "sha256": "b63578273eb35de46e0d87520ec68b2d90892b1553dc1ab94bb49432c76ca1e2"
+            },
+            "dosage.stats": {
+              "bytes": 3714,
+              "sha256": "f1da425a304074b42f222199cb35728d4097491a5581f7e356c9f8544d919983"
+            },
+            "impute.stats": {
+              "bytes": 3712,
+              "sha256": "ddbd5541d912e93529dfaa3ba5b04c0ebe4580f7e9dfba4b186645feaa10ec65"
+            },
+            "COMMAND.json": {
+              "bytes": 1292,
+              "sha256": "3cc52e2f8b36bd2a81a99582405c6419204cfb07c1b8de6bf78d7b493ad4cc03"
+            }
+          },
+          "warnings": [
+            "WARNING: Ignoring indiv not in genotype data: FID=F0, IID=I0",
+            "WARNING: Ignoring indiv not in genotype data: FID=F1, IID=I1",
+            "WARNING: Ignoring indiv not in genotype data: FID=F2, IID=I2",
+            "WARNING: Ignoring indiv not in genotype data: FID=F3, IID=I3",
+            "WARNING: Ignoring indiv not in genotype data: FID=F4, IID=I4",
+            "WARNING: Ignoring indiv not in genotype data: FID=F0, IID=I0",
+            "WARNING: Ignoring indiv not in genotype data: FID=F1, IID=I1",
+            "WARNING: Ignoring indiv not in genotype data: FID=F2, IID=I2",
+            "WARNING: Ignoring indiv not in genotype data: FID=F3, IID=I3",
+            "WARNING: Ignoring indiv not in genotype data: FID=F4, IID=I4",
+            "WARNING: No LDscoresFile provided; using estimated LD among chip SNPs"
+          ]
+        },
+        {
+          "name": "forced-fixed-mixture",
+          "original_mode": "lmmForceNonInf",
+          "trait": "SPARSE",
+          "covariates_and_filters": true,
+          "process_exit": 0,
+          "rows": {
+            "bed.stats": 4091,
+            "dosage.stats": 32,
+            "impute.stats": 32
+          },
+          "headers": {
+            "bed.stats": [
+              "SNP",
+              "CHR",
+              "BP",
+              "GENPOS",
+              "ALLELE1",
+              "ALLELE0",
+              "A1FREQ",
+              "F_MISS",
+              "CHISQ_LINREG",
+              "P_LINREG",
+              "BETA",
+              "SE",
+              "CHISQ_BOLT_LMM_INF",
+              "P_BOLT_LMM_INF",
+              "CHISQ_BOLT_LMM",
+              "P_BOLT_LMM"
+            ],
+            "dosage.stats": [
+              "SNP",
+              "CHR",
+              "BP",
+              "GENPOS",
+              "ALLELE1",
+              "ALLELE0",
+              "A1FREQ",
+              "F_MISS",
+              "CHISQ_LINREG",
+              "P_LINREG",
+              "BETA",
+              "SE",
+              "CHISQ_BOLT_LMM_INF",
+              "P_BOLT_LMM_INF",
+              "CHISQ_BOLT_LMM",
+              "P_BOLT_LMM"
+            ],
+            "impute.stats": [
+              "SNP",
+              "CHR",
+              "BP",
+              "GENPOS",
+              "ALLELE1",
+              "ALLELE0",
+              "A1FREQ",
+              "INFO",
+              "CHISQ_LINREG",
+              "P_LINREG",
+              "BETA",
+              "SE",
+              "CHISQ_BOLT_LMM_INF",
+              "P_BOLT_LMM_INF",
+              "CHISQ_BOLT_LMM",
+              "P_BOLT_LMM"
+            ]
+          },
+          "complete_cross_format_equal_cells": 896,
+          "expected_bayes_columns": true,
+          "all_output_rows_audited": true,
+          "genotype_format_join": "Exact literal numeric/identifier cell comparison; no row sampling",
+          "output_identities": {
+            "stdout.txt": {
+              "bytes": 11220,
+              "sha256": "431e4bdec2163854b69c81e80048979429765efe94bb0049be146a1545009389"
+            },
+            "bed.stats": {
+              "bytes": 480237,
+              "sha256": "b918cfad600eafe8f781b660149c9a2e394d09170d8ba26a5c2a9758c0399edf"
+            },
+            "stderr.txt": {
+              "bytes": 758,
+              "sha256": "53e5876755f80f81b64a7a9a069e69c23104716ceff85206f99edb04360a5fd8"
+            },
+            "PROCESS.json": {
+              "bytes": 92,
+              "sha256": "e88ec2d9ba91712ad746e9642ff540b665e20f5c109eefd8f44a1dd68fc11e49"
+            },
+            "dosage.stats": {
+              "bytes": 3714,
+              "sha256": "05932d88356e00549da5777f8c2cd7711319cca66bebdcc88cf0f125525868e2"
+            },
+            "impute.stats": {
+              "bytes": 3712,
+              "sha256": "30f94b3a09924d56b6b7da1d426e14ae838084c1c00a1f8004c452a1ba166684"
+            },
+            "COMMAND.json": {
+              "bytes": 1358,
+              "sha256": "509a9755ab83627d3e341e89a024a9bdc7547c41f2c3dc289d56000456ee21f6"
+            }
+          },
+          "warnings": [
+            "WARNING: Ignoring indiv not in genotype data: FID=F0, IID=I0",
+            "WARNING: Ignoring indiv not in genotype data: FID=F1, IID=I1",
+            "WARNING: Ignoring indiv not in genotype data: FID=F2, IID=I2",
+            "WARNING: Ignoring indiv not in genotype data: FID=F3, IID=I3",
+            "WARNING: Ignoring indiv not in genotype data: FID=F4, IID=I4",
+            "WARNING: Ignoring indiv not in genotype data: FID=F0, IID=I0",
+            "WARNING: Ignoring indiv not in genotype data: FID=F1, IID=I1",
+            "WARNING: Ignoring indiv not in genotype data: FID=F2, IID=I2",
+            "WARNING: Ignoring indiv not in genotype data: FID=F3, IID=I3",
+            "WARNING: Ignoring indiv not in genotype data: FID=F4, IID=I4",
+            "WARNING: No LDscoresFile provided; using estimated LD among chip SNPs"
+          ]
+        },
+        {
+          "name": "forced-cross-validation",
+          "original_mode": "lmmForceNonInf",
+          "trait": "SPARSE",
+          "covariates_and_filters": false,
+          "process_exit": 0,
+          "rows": {
+            "bed.stats": 4096,
+            "dosage.stats": 32,
+            "impute.stats": 32
+          },
+          "headers": {
+            "bed.stats": [
+              "SNP",
+              "CHR",
+              "BP",
+              "GENPOS",
+              "ALLELE1",
+              "ALLELE0",
+              "A1FREQ",
+              "F_MISS",
+              "CHISQ_LINREG",
+              "P_LINREG",
+              "BETA",
+              "SE",
+              "CHISQ_BOLT_LMM_INF",
+              "P_BOLT_LMM_INF",
+              "CHISQ_BOLT_LMM",
+              "P_BOLT_LMM"
+            ],
+            "dosage.stats": [
+              "SNP",
+              "CHR",
+              "BP",
+              "GENPOS",
+              "ALLELE1",
+              "ALLELE0",
+              "A1FREQ",
+              "F_MISS",
+              "CHISQ_LINREG",
+              "P_LINREG",
+              "BETA",
+              "SE",
+              "CHISQ_BOLT_LMM_INF",
+              "P_BOLT_LMM_INF",
+              "CHISQ_BOLT_LMM",
+              "P_BOLT_LMM"
+            ],
+            "impute.stats": [
+              "SNP",
+              "CHR",
+              "BP",
+              "GENPOS",
+              "ALLELE1",
+              "ALLELE0",
+              "A1FREQ",
+              "INFO",
+              "CHISQ_LINREG",
+              "P_LINREG",
+              "BETA",
+              "SE",
+              "CHISQ_BOLT_LMM_INF",
+              "P_BOLT_LMM_INF",
+              "CHISQ_BOLT_LMM",
+              "P_BOLT_LMM"
+            ]
+          },
+          "complete_cross_format_equal_cells": 896,
+          "expected_bayes_columns": true,
+          "all_output_rows_audited": true,
+          "genotype_format_join": "Exact literal numeric/identifier cell comparison; no row sampling",
+          "output_identities": {
+            "stdout.txt": {
+              "bytes": 20777,
+              "sha256": "3184989d499efbd9f5a2166d6d7714c16092ceb2722644204b0faf17c419a0d1"
+            },
+            "bed.stats": {
+              "bytes": 480945,
+              "sha256": "a584c074a482e94f886f17a56383362717546e7ceb0a83abe0b61e5680e21436"
+            },
+            "stderr.txt": {
+              "bytes": 538,
+              "sha256": "529acd0d75f31f22318fb9109a63e7aba78bea53fb2771ad82f9012a5e274cdf"
+            },
+            "PROCESS.json": {
+              "bytes": 91,
+              "sha256": "2731bd59cc61c79693c62e5d287769f4c7eea3d30ab7c88fc1195b5905aab78f"
+            },
+            "dosage.stats": {
+              "bytes": 3706,
+              "sha256": "026f838102002f429eaff7c40ce8cd32b11691495129badc469c7d15c8d48ec7"
+            },
+            "impute.stats": {
+              "bytes": 3704,
+              "sha256": "2fcbd015c2e52c5393d213426eaebbda5c0997dd22ce043c88c36855a75c3e2b"
+            },
+            "COMMAND.json": {
+              "bytes": 964,
+              "sha256": "044d0296c11e80454dd29bd26666dd4b9eba114ade9665e993b414bbda95d07a"
+            }
+          },
+          "warnings": [
+            "WARNING: No LDscoresFile provided; using estimated LD among chip SNPs"
+          ]
+        }
+      ],
+      "fixture": {
+        "path": "src/test/resources/org/jlinalg/omics/bolt-lmm/ORIGINAL-2.1.json.gz",
+        "bytes": 637511,
+        "sha256": "cce85208b5df5ad36fb6d35b830d139b12f7a674cc5e0de7d4aa4de448c1669b"
+      },
+      "original_build_record": {
+        "schema_version": 1,
+        "profile": "BOLT_LMM_UNMODIFIED_DISTRIBUTIONS_X64_V1",
+        "edition": "2.1",
+        "system": "Linux",
+        "architecture": "x86_64",
+        "archive": {
+          "url": "https://storage.googleapis.com/broad-alkesgroup-public/BOLT-LMM/downloads/old/BOLT-LMM_v2.1.tar.gz?generation=1596566058856546",
+          "generation": "1596566058856546",
+          "crc32c_base64": "jUhONA==",
+          "bytes": 280568459,
+          "sha256": "95cc48af1ed802c730633e19589bae2d2bed2d4608a76a4ece0d42a48f0106a6",
+          "root": "BOLT-LMM_v2.1"
+        },
+        "provider": "prebuilt",
+        "runtime_files": {
+          "license.txt": {
+            "bytes": 1606,
+            "sha256": "2ab95dfb17bff40df2f99463e81fa4476877482ddea79b9c8b6a0f7e761bf4f4"
+          },
+          "bolt": {
+            "bytes": 11689620,
+            "sha256": "54d5715db43c855f491fc496e4b745ad942ed2b556e6d30691eda622bd04e539"
+          }
+        },
+        "reference_files": {},
+        "source_build": null,
+        "source_archive": {
+          "url": "https://storage.googleapis.com/broad-alkesgroup-public/BOLT-LMM/downloads/old/BOLT-LMM_v2.1_src.tar.gz?generation=1596566007606271",
+          "generation": "1596566007606271",
+          "crc32c_base64": "f2newg==",
+          "bytes": 116196,
+          "sha256": "c2624beb007fc905a6af4213319f5df8ed900fc32db6fa17de9adec7c84f029f",
+          "root": "src"
+        },
+        "source_files": {
+          "src/StatsUtils.cpp": {
+            "bytes": 1618,
+            "sha256": "63ee670807c412b98813ea8fd65b69c1686ef091c20d299d8c445b38f66aaa4c"
+          },
+          "src/BoltReml.cpp": {
+            "bytes": 50462,
+            "sha256": "7ad74afd75dfa3463ade01ecc3236ac9668e071f40ad25674cf36b3f8a626874"
+          },
+          "src/BoltParams.cpp": {
+            "bytes": 34118,
+            "sha256": "da5634b6f1cdd45d9ce68c2f0da6090315bac94fa8f63f63596768b6c0bbd06f"
+          },
+          "src/CovariateBasis.hpp": {
+            "bytes": 3809,
+            "sha256": "e7ed6c627d10b65f117651d5760e038ed61cb7c938849a21d32e21a1e712aa24"
+          },
+          "src/SnpInfo.hpp": {
+            "bytes": 1416,
+            "sha256": "c1eb8a5d49fe1a1f1a3beaa280f4fbf621d151eb0114238efbbb64f4e28b9a30"
+          },
+          "src/SnpData.hpp": {
+            "bytes": 8768,
+            "sha256": "d42573e93fdac70b4ded199a7d6ee033125cfe6082dd5eb672c4806d3005a103"
+          },
+          "src/Jackknife.cpp": {
+            "bytes": 2549,
+            "sha256": "6aded0a7a53b9190c4fc6970e4c04d41fc64dc92be870423aad14e467871bf23"
+          },
+          "src/CovariateBasis.cpp": {
+            "bytes": 13804,
+            "sha256": "aca2b02e9f98a909b4ffebb1f74d371e1de559065664828d0e5c0e064f9c733d"
+          },
+          "src/SpectrumTools.cpp": {
+            "bytes": 3990,
+            "sha256": "5b68b5f60f00d222bcf93300c4ca22aa078c19cc9f0840c4a8a96a8a66e215c6"
+          },
+          "src/MapInterpolater.hpp": {
+            "bytes": 1381,
+            "sha256": "cdfbb6c68e8639452862d12c84a54868a427e4cbcd5e345fbe54ca825c1931f3"
+          },
+          "src/PhenoBuilder.cpp": {
+            "bytes": 13335,
+            "sha256": "9b87f21a34e7861b0087db14d496bfcea72a18f15ea09a9336184215d40f3e2f"
+          },
+          "src/DataMatrix.cpp": {
+            "bytes": 8869,
+            "sha256": "fbd9c56745a42794e972a644411a96ec3db8e00ce253324c982ec06d3c1f740f"
+          },
+          "src/RestrictSnpSet.hpp": {
+            "bytes": 1247,
+            "sha256": "19766e4861b057bda50442ba55c7ad89ccb8f0e6d9e72fd5dada64100b89b516"
+          },
+          "src/NonlinearOptMulti.cpp": {
+            "bytes": 8951,
+            "sha256": "09c192ee30e9fd8b3bda674e16e3d0d968cccec0f6a6efeedfda566bd87ac516"
+          },
+          "src/MemoryUtils.cpp": {
+            "bytes": 1403,
+            "sha256": "f3ffac1190f8f6fa17931a00da69ce83050ddacdc7b2e8579cbe91d612bde5f5"
+          },
+          "src/DataMatrix.hpp": {
+            "bytes": 2850,
+            "sha256": "b9f2810fe5b0c2a9cc9718f4052b1647c9af073c1b8defd61256703b555e4259"
+          },
+          "src/Timer.cpp": {
+            "bytes": 1391,
+            "sha256": "e0228f73c094a56aa81efc1a0ea2cea226457de8103e048c218d872966e9e601"
+          },
+          "src/RestrictSnpSet.cpp": {
+            "bytes": 1670,
+            "sha256": "1b5a910c08d005131142dd4b135610c4f3cf8df827067ed4398711f79b208c3a"
+          },
+          "src/BoltMain.cpp": {
+            "bytes": 28267,
+            "sha256": "6d8346ed8102eb9c6a7161167266f0efbbb2e1784ff3d04039e0f438a9a7c62e"
+          },
+          "src/Bolt.cpp": {
+            "bytes": 112086,
+            "sha256": "4d9fbb4f3db766f3e1127cdec2280bbf7bed2ad857099045f6c3f504b22fe27f"
+          },
+          "src/SnpInfo.cpp": {
+            "bytes": 1219,
+            "sha256": "e1a51d628a30faa45804d776c506704f60eee88b804d61332519d50d15499bc5"
+          },
+          "src/SpectrumTools.hpp": {
+            "bytes": 2552,
+            "sha256": "bf85be2a387ab0dcfad99a5c7837e3dae4cfb12c68ac561221026d07438497fa"
+          },
+          "src/FileUtils.hpp": {
+            "bytes": 3065,
+            "sha256": "8b7c4775f08e6479928a4c7c6b5887ffde07db2ddd26f77d68214b4a0ab7fd48"
+          },
+          "src/Bolt.hpp": {
+            "bytes": 18269,
+            "sha256": "776b08e791a0b613f40ae5aaa7a578279d83cf7f1a0aad1e0863118daa192668"
+          },
+          "src/MemoryUtils.hpp": {
+            "bytes": 1482,
+            "sha256": "36411b727ee7acc0afe5ba5157321f92d06ca940970049fd83d92e4a0b2026cf"
+          },
+          "src/SnpData.cpp": {
+            "bytes": 38946,
+            "sha256": "8354c4982535311972113cea96e5d34d9ab98f431b21ec9e9193ddb29a1896c4"
+          },
+          "src/NumericUtils.hpp": {
+            "bytes": 1834,
+            "sha256": "3e15a7c22391201a829b577af0467d69beb10d668dd2bc8790e9e408c415d7b0"
+          },
+          "src/MatrixUtils.hpp": {
+            "bytes": 1413,
+            "sha256": "3b4aa6ced7d648a1c06eafa1fe0a13698e3c1b77cca63dddf2af8435ecc39863"
+          },
+          "src/Makefile": {
+            "bytes": 4079,
+            "sha256": "ae41cbae2143f310c668716ff49297f58b6c31a490d1b19b66cc7fe7e8b667c8"
+          },
+          "src/COPYING": {
+            "bytes": 35148,
+            "sha256": "0ae0485a5bd37a63e63603596417e4eb0e653334fa6c7f932ca3a0e85d4af227"
+          },
+          "src/FileUtils.cpp": {
+            "bytes": 6168,
+            "sha256": "016ff5b8cdcc6612ea13e203de362dbde8649c2e538a8f712c4ef49d48964355"
+          },
+          "src/MapInterpolater.cpp": {
+            "bytes": 2562,
+            "sha256": "3511b143f799a6cd0e484c77c00bcec1f1ddba99cf0b2beaa3c8d084da6c055a"
+          },
+          "src/BoltParEstCV.cpp": {
+            "bytes": 11649,
+            "sha256": "ccbd35e7397ac9a7b109e1a5bf7709a18b6226dd28a2c8444dca312c60d489ca"
+          },
+          "src/StatsUtils.hpp": {
+            "bytes": 1107,
+            "sha256": "7a60bb55b679af0b0ede822c741419ca2acbca942350628533bf914bf991515c"
+          },
+          "src/LapackConst.hpp": {
+            "bytes": 2588,
+            "sha256": "e4d473d14e4da00ab5c2aa97e027f2994a2939d51516d84be4d38720cffe8e2c"
+          },
+          "src/Types.hpp": {
+            "bytes": 886,
+            "sha256": "b474db828819c6cc7f7127fdce8c04680aad034fa838912e62da87b87b3166b4"
+          },
+          "src/Jackknife.hpp": {
+            "bytes": 1311,
+            "sha256": "85be8cbb5a9c94ca48433ae8048e2c0a0559b1b6e58618a46161000ebc822a74"
+          },
+          "src/StringUtils.cpp": {
+            "bytes": 3936,
+            "sha256": "7c47f5d63ae7e4d179249c761f28333bed5173021bc4ecf3924da1d9d4f72ed2"
+          },
+          "src/Timer.hpp": {
+            "bytes": 1013,
+            "sha256": "105012d561a9f6bf57d5ca2327931008a8261a23fa98d411f52e72460bd6dd6a"
+          },
+          "src/NumericUtils.cpp": {
+            "bytes": 3158,
+            "sha256": "408fdf2cd76884d37dfb887575035894b8e8ca8935e9aac6c04e561c48994b3e"
+          },
+          "src/BoltParams.hpp": {
+            "bytes": 4281,
+            "sha256": "ff5a4531fccbb389526f014b32d621b12986503b85e23c080fa8e1ebb1f55c14"
+          },
+          "src/LDscoreCalibration.cpp": {
+            "bytes": 11167,
+            "sha256": "464dfc148af8881e759474d8d861ff7f71222a85e461f77b03b54faae3f03c66"
+          },
+          "src/NonlinearOptMulti.hpp": {
+            "bytes": 1338,
+            "sha256": "f9c79be6ea478c8c2a83513480b2b9b3389540573cb5d5d1e011e879f1f19af7"
+          },
+          "src/PhenoBuilder.hpp": {
+            "bytes": 5002,
+            "sha256": "895a9c790053fd3719a9a6d03ef91295c707a2aec0de5759a9b6e3b89683ce33"
+          },
+          "src/StringUtils.hpp": {
+            "bytes": 1596,
+            "sha256": "2d022945c6cea253d6b1085bcc7c52168c0bdbbbaf3bc1c4e670eed23e69ede4"
+          },
+          "src/MatrixUtils.cpp": {
+            "bytes": 2769,
+            "sha256": "71aaca88b08bf2ed39e049df4bd6fa7fe7a4cabadd471da1e588e44e55fa37d5"
+          },
+          "src/BoltParEstCV.hpp": {
+            "bytes": 2551,
+            "sha256": "8991beb3cef300b78f61a82353d876d5868b865bb9b930dcec0f994a59a750ec"
+          },
+          "src/LDscoreCalibration.hpp": {
+            "bytes": 3019,
+            "sha256": "413e393782a20576908e815ae7d9dde8152a11c09ab8c6ef4127d6f437cc49c0"
+          }
+        },
+        "academic_noncommercial_acknowledged": true,
+        "original_files_modified": false,
+        "fingerprints_establish_authenticity": false,
+        "help_probe": {
+          "exit": 0,
+          "stdout": {
+            "bytes": 9558,
+            "sha256": "26827c55db6b01d72f16584789cc5923221a0a65e1d31c3fe447941a7467e43e"
+          },
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "association_executed": false,
+        "runtime_qualified": false,
+        "whole_goal_complete": false
+      },
+      "input_specification": {
+        "schema_version": 1,
+        "status": "SYNTHETIC_SOFTWARE_CONTROL_INPUTS",
+        "seed": 20261201,
+        "samples": 6144,
+        "bed_variants": 4096,
+        "chromosomes": 4,
+        "imputed_variants": 32,
+        "imputed_sample_order": "reverse FAM order; original FID/IID join required",
+        "excluded_bed_variants": [
+          "synthetic0",
+          "synthetic901",
+          "synthetic1802",
+          "synthetic2703",
+          "synthetic3604"
+        ],
+        "model_variants": 3068,
+        "participant_exclusions": 16,
+        "effect_allele": "BIM allele1; PLINK bed 00 denotes2 copies",
+        "traits": [
+          "SPARSE",
+          "DENSE"
+        ],
+        "phenotype_preparation": "Synthetic additive genetic signal plus independent noise; no author transformations claimed",
+        "actual_study_data_used": false,
+        "author_recipe_reproduced": false,
+        "whole_goal_complete": false
+      },
+      "input_identities": {
+        "exclude.txt": {
+          "bytes": 66,
+          "sha256": "4721b738dc0f51815d43a4f442b9707434de6782d6a87ba4c4cdf5b0708509b4"
+        },
+        "impute-chr4.gz": {
+          "bytes": 14921,
+          "sha256": "36a185b97b1baef157a6c7fb53c16b9993f5754316cc3245ad36c5284879ab52"
+        },
+        "impute-chr1.gz": {
+          "bytes": 15140,
+          "sha256": "25ab4a89eb47df4e5d42c9ee890b212e93158f03b5bc961be9d8e0a322355b73"
+        },
+        "remove.txt": {
+          "bytes": 108,
+          "sha256": "7ac4500ce082b67a7263d67cc2a38f11d73219236362b7f9d40e11234ddee52b"
+        },
+        "cohort.fam": {
+          "bytes": 126804,
+          "sha256": "b2a55cfa4ca666635ed32f6527d1dbb4b70350d1e5038d22147d45b9153b7c9a"
+        },
+        "INPUTS.json": {
+          "bytes": 790,
+          "sha256": "275b4376861475b7976885f2983caa0fa47a716a20c6773a4b9dbc677856b026"
+        },
+        "covariates.txt": {
+          "bytes": 201633,
+          "sha256": "c47219e087d01d1b00e56f2a50ae2cdf259eb9524bdad52e43e2358a363980d9"
+        },
+        "phenotypes.txt": {
+          "bytes": 291879,
+          "sha256": "9119cb1f77ff528ae051e7f624bea15d91b6d8650f32daf4b8fc0e8bf6e5c755"
+        },
+        "dosage.plain": {
+          "bytes": 197050,
+          "sha256": "95bf1544d3292122b56d05655d50ac1a90620d88c9148777ddea85950a71c4a7"
+        },
+        "cohort.bed": {
+          "bytes": 6291459,
+          "sha256": "0c94ff643809dace62163c7e92f31c780360cee41ebe9f7e691a2d2424b11c57"
+        },
+        "model-snps.txt": {
+          "bytes": 42123,
+          "sha256": "c02dca3a6f30eebdc0393d7518ab592692363a4eda2faef777c168580ddc5a49"
+        },
+        "cohort.bim": {
+          "bytes": 143278,
+          "sha256": "e5df8b1159f488a8935403c132d5d2cf61b812168a23d683dd405e1ace8e6358"
+        },
+        "imputed.individuals": {
+          "bytes": 71508,
+          "sha256": "266a74a9087d7c2dcfaa7ce8695a76f951e3c5e02851b58221983d565ccfd419"
+        },
+        "impute-chr2.gz": {
+          "bytes": 14181,
+          "sha256": "464dcd0397d834a4bfeba57da5e823dde1dc8eed3897878997ec37489777eba6"
+        },
+        "dosage.gz": {
+          "bytes": 23796,
+          "sha256": "eaa3bd24ff3df8fbb9ab73cb4820295366f0caca3fa93ef268e9e51b7ea82998"
+        },
+        "impute-chr3.gz": {
+          "bytes": 14100,
+          "sha256": "052c6211a051ed679bb29ad1df38345374a20b62fee737b1838626e8b5b53dd2"
+        },
+        "impute-list.txt": {
+          "bytes": 248,
+          "sha256": "87deda00c994f44ced6b0c7f5dff227b6588a6f27fe5b229ffbc2cdb4dcfde6c"
+        }
+      },
+      "artifact": {
+        "name": "bolt-lmm-development-2.1-46720660790.zip",
+        "bytes": 669962,
+        "sha256": "184eb4368272bf09ebf991632ce249dac59dfc9f12f23434864ddb8a0d4390b7"
+      }
+    },
+    "2.3.4": {
+      "provider": "gnu-openblas-source",
+      "complete_cases": 4,
+      "complete_output_rows": 16630,
+      "exact_cross_format_equal_cells": 3456,
+      "all_original_cases": [
+        {
+          "name": "infinitesimal",
+          "original_mode": "lmmInfOnly",
+          "trait": "DENSE",
+          "covariates_and_filters": false,
+          "process_exit": 0,
+          "rows": {
+            "bed.stats": 4096,
+            "dosage.stats": 32,
+            "impute.stats": 32
+          },
+          "headers": {
+            "bed.stats": [
+              "SNP",
+              "CHR",
+              "BP",
+              "GENPOS",
+              "ALLELE1",
+              "ALLELE0",
+              "A1FREQ",
+              "F_MISS",
+              "CHISQ_LINREG",
+              "P_LINREG",
+              "BETA",
+              "SE",
+              "CHISQ_BOLT_LMM_INF",
+              "P_BOLT_LMM_INF"
+            ],
+            "dosage.stats": [
+              "SNP",
+              "CHR",
+              "BP",
+              "GENPOS",
+              "ALLELE1",
+              "ALLELE0",
+              "A1FREQ",
+              "F_MISS",
+              "CHISQ_LINREG",
+              "P_LINREG",
+              "BETA",
+              "SE",
+              "CHISQ_BOLT_LMM_INF",
+              "P_BOLT_LMM_INF"
+            ],
+            "impute.stats": [
+              "SNP",
+              "CHR",
+              "BP",
+              "GENPOS",
+              "ALLELE1",
+              "ALLELE0",
+              "A1FREQ",
+              "INFO",
+              "CHISQ_LINREG",
+              "P_LINREG",
+              "BETA",
+              "SE",
+              "CHISQ_BOLT_LMM_INF",
+              "P_BOLT_LMM_INF"
+            ]
+          },
+          "complete_cross_format_equal_cells": 768,
+          "expected_bayes_columns": false,
+          "all_output_rows_audited": true,
+          "genotype_format_join": "Exact literal numeric/identifier cell comparison; no row sampling",
+          "output_identities": {
+            "stdout.txt": {
+              "bytes": 8935,
+              "sha256": "4fbd1cee936897304a81abbc768912a91c8105772b5b7167f9490cfe2d757794"
+            },
+            "bed.stats": {
+              "bytes": 408780,
+              "sha256": "7122919b64d118bcd34a0be1171e66e35cd971a7588c8e8af9b845e42efec425"
+            },
+            "stderr.txt": {
+              "bytes": 78,
+              "sha256": "85b09e475e3afc31e89ba1f2d848fb2e68cca13f1ebc9cd6c5b659dd180e028d"
+            },
+            "PROCESS.json": {
+              "bytes": 92,
+              "sha256": "57ec339f749aed42d056b1106a0af39939dbceefb4ef3d1a88f77ddb15c22ff5"
+            },
+            "dosage.stats": {
+              "bytes": 3142,
+              "sha256": "29240b790555551d1c649749b2e3d705ce4b2b62ea4ff188737f89a4bdeb3eae"
+            },
+            "impute.stats": {
+              "bytes": 3140,
+              "sha256": "01d018ec3d04f3b46de841443f1c11f1b990e8623937de09ea5a37f56510f582"
+            },
+            "COMMAND.json": {
+              "bytes": 929,
+              "sha256": "9f9857350ba59d5b3497b1bb0a3beb926beda9995511c180b5e626bd28bd727a"
+            }
+          },
+          "warnings": []
+        },
+        {
+          "name": "default-cross-validation",
+          "original_mode": "lmm",
+          "trait": "SPARSE",
+          "covariates_and_filters": true,
+          "process_exit": 0,
+          "rows": {
+            "bed.stats": 4091,
+            "dosage.stats": 32,
+            "impute.stats": 32
+          },
+          "headers": {
+            "bed.stats": [
+              "SNP",
+              "CHR",
+              "BP",
+              "GENPOS",
+              "ALLELE1",
+              "ALLELE0",
+              "A1FREQ",
+              "F_MISS",
+              "CHISQ_LINREG",
+              "P_LINREG",
+              "BETA",
+              "SE",
+              "CHISQ_BOLT_LMM_INF",
+              "P_BOLT_LMM_INF",
+              "CHISQ_BOLT_LMM",
+              "P_BOLT_LMM"
+            ],
+            "dosage.stats": [
+              "SNP",
+              "CHR",
+              "BP",
+              "GENPOS",
+              "ALLELE1",
+              "ALLELE0",
+              "A1FREQ",
+              "F_MISS",
+              "CHISQ_LINREG",
+              "P_LINREG",
+              "BETA",
+              "SE",
+              "CHISQ_BOLT_LMM_INF",
+              "P_BOLT_LMM_INF",
+              "CHISQ_BOLT_LMM",
+              "P_BOLT_LMM"
+            ],
+            "impute.stats": [
+              "SNP",
+              "CHR",
+              "BP",
+              "GENPOS",
+              "ALLELE1",
+              "ALLELE0",
+              "A1FREQ",
+              "INFO",
+              "CHISQ_LINREG",
+              "P_LINREG",
+              "BETA",
+              "SE",
+              "CHISQ_BOLT_LMM_INF",
+              "P_BOLT_LMM_INF",
+              "CHISQ_BOLT_LMM",
+              "P_BOLT_LMM"
+            ]
+          },
+          "complete_cross_format_equal_cells": 896,
+          "expected_bayes_columns": false,
+          "all_output_rows_audited": true,
+          "genotype_format_join": "Exact literal numeric/identifier cell comparison; no row sampling",
+          "output_identities": {
+            "stdout.txt": {
+              "bytes": 21446,
+              "sha256": "23f412bb5b3726629c9606265babacb7f0a8b6497f5391f7bf656d5e79dbd4d9"
+            },
+            "bed.stats": {
+              "bytes": 480211,
+              "sha256": "9ac91021f42fc9c0b9d2e271e1f122d877077496b553f2f67ddcb8953ee54fb4"
+            },
+            "stderr.txt": {
+              "bytes": 1148,
+              "sha256": "f1acc39839f2980a1520a4fb16a34ee6582719d74803624d42d757ab05905800"
+            },
+            "PROCESS.json": {
+              "bytes": 92,
+              "sha256": "1d3ed96bac83d819294bbe5702eb4882e9572c3df613a4599471c71e49ef8e46"
+            },
+            "dosage.stats": {
+              "bytes": 3711,
+              "sha256": "d0e2aeafce10a60ac1b5390b2e7e861250a1ec5b940a72f385a98c236342b0c7"
+            },
+            "impute.stats": {
+              "bytes": 3709,
+              "sha256": "5f3aa6a3ae849ab2b75cbc71b919d175795ab3581bfdf6ca6857891df929b473"
+            },
+            "COMMAND.json": {
+              "bytes": 1292,
+              "sha256": "3cc52e2f8b36bd2a81a99582405c6419204cfb07c1b8de6bf78d7b493ad4cc03"
+            }
+          },
+          "warnings": [
+            "WARNING: Ignoring indiv not in genotype data: FID=F0, IID=I0",
+            "WARNING: Ignoring indiv not in genotype data: FID=F1, IID=I1",
+            "WARNING: Ignoring indiv not in genotype data: FID=F2, IID=I2",
+            "WARNING: Ignoring indiv not in genotype data: FID=F3, IID=I3",
+            "WARNING: Ignoring indiv not in genotype data: FID=F4, IID=I4",
+            "WARNING: Ignoring indiv not in genotype data: FID=F0, IID=I0",
+            "WARNING: Ignoring indiv not in genotype data: FID=F1, IID=I1",
+            "WARNING: Ignoring indiv not in genotype data: FID=F2, IID=I2",
+            "WARNING: Ignoring indiv not in genotype data: FID=F3, IID=I3",
+            "WARNING: Ignoring indiv not in genotype data: FID=F4, IID=I4",
+            "WARNING: No LDscoresFile provided; using estimated LD among chip SNPs"
+          ]
+        },
+        {
+          "name": "forced-fixed-mixture",
+          "original_mode": "lmmForceNonInf",
+          "trait": "SPARSE",
+          "covariates_and_filters": true,
+          "process_exit": 0,
+          "rows": {
+            "bed.stats": 4091,
+            "dosage.stats": 32,
+            "impute.stats": 32
+          },
+          "headers": {
+            "bed.stats": [
+              "SNP",
+              "CHR",
+              "BP",
+              "GENPOS",
+              "ALLELE1",
+              "ALLELE0",
+              "A1FREQ",
+              "F_MISS",
+              "CHISQ_LINREG",
+              "P_LINREG",
+              "BETA",
+              "SE",
+              "CHISQ_BOLT_LMM_INF",
+              "P_BOLT_LMM_INF",
+              "CHISQ_BOLT_LMM",
+              "P_BOLT_LMM"
+            ],
+            "dosage.stats": [
+              "SNP",
+              "CHR",
+              "BP",
+              "GENPOS",
+              "ALLELE1",
+              "ALLELE0",
+              "A1FREQ",
+              "F_MISS",
+              "CHISQ_LINREG",
+              "P_LINREG",
+              "BETA",
+              "SE",
+              "CHISQ_BOLT_LMM_INF",
+              "P_BOLT_LMM_INF",
+              "CHISQ_BOLT_LMM",
+              "P_BOLT_LMM"
+            ],
+            "impute.stats": [
+              "SNP",
+              "CHR",
+              "BP",
+              "GENPOS",
+              "ALLELE1",
+              "ALLELE0",
+              "A1FREQ",
+              "INFO",
+              "CHISQ_LINREG",
+              "P_LINREG",
+              "BETA",
+              "SE",
+              "CHISQ_BOLT_LMM_INF",
+              "P_BOLT_LMM_INF",
+              "CHISQ_BOLT_LMM",
+              "P_BOLT_LMM"
+            ]
+          },
+          "complete_cross_format_equal_cells": 896,
+          "expected_bayes_columns": true,
+          "all_output_rows_audited": true,
+          "genotype_format_join": "Exact literal numeric/identifier cell comparison; no row sampling",
+          "output_identities": {
+            "stdout.txt": {
+              "bytes": 9969,
+              "sha256": "9ecacd5eeb0338f7d393483c16741564f159ad70bc292a0b61611c156addc33f"
+            },
+            "bed.stats": {
+              "bytes": 480208,
+              "sha256": "d893974e3999a1c3c471809e1c0d5b806f5e763c7ee25f66a642de3539b360cc"
+            },
+            "stderr.txt": {
+              "bytes": 758,
+              "sha256": "53e5876755f80f81b64a7a9a069e69c23104716ceff85206f99edb04360a5fd8"
+            },
+            "PROCESS.json": {
+              "bytes": 92,
+              "sha256": "c6802da7f86d5b1874e8d0a2289bb03292520718bbfa34bfc89deb7d9bb03cd2"
+            },
+            "dosage.stats": {
+              "bytes": 3715,
+              "sha256": "915b1b8199a2fbf29d1916327b4258e9821476bb43f72a7b482a28a8e7b00c0a"
+            },
+            "impute.stats": {
+              "bytes": 3713,
+              "sha256": "e5e6f7ac753d98f81c5aea3b57d4fb59d09f94435015d00395a7b9e60993d308"
+            },
+            "COMMAND.json": {
+              "bytes": 1358,
+              "sha256": "509a9755ab83627d3e341e89a024a9bdc7547c41f2c3dc289d56000456ee21f6"
+            }
+          },
+          "warnings": [
+            "WARNING: Ignoring indiv not in genotype data: FID=F0, IID=I0",
+            "WARNING: Ignoring indiv not in genotype data: FID=F1, IID=I1",
+            "WARNING: Ignoring indiv not in genotype data: FID=F2, IID=I2",
+            "WARNING: Ignoring indiv not in genotype data: FID=F3, IID=I3",
+            "WARNING: Ignoring indiv not in genotype data: FID=F4, IID=I4",
+            "WARNING: Ignoring indiv not in genotype data: FID=F0, IID=I0",
+            "WARNING: Ignoring indiv not in genotype data: FID=F1, IID=I1",
+            "WARNING: Ignoring indiv not in genotype data: FID=F2, IID=I2",
+            "WARNING: Ignoring indiv not in genotype data: FID=F3, IID=I3",
+            "WARNING: Ignoring indiv not in genotype data: FID=F4, IID=I4",
+            "WARNING: No LDscoresFile provided; using estimated LD among chip SNPs"
+          ]
+        },
+        {
+          "name": "forced-cross-validation",
+          "original_mode": "lmmForceNonInf",
+          "trait": "SPARSE",
+          "covariates_and_filters": false,
+          "process_exit": 0,
+          "rows": {
+            "bed.stats": 4096,
+            "dosage.stats": 32,
+            "impute.stats": 32
+          },
+          "headers": {
+            "bed.stats": [
+              "SNP",
+              "CHR",
+              "BP",
+              "GENPOS",
+              "ALLELE1",
+              "ALLELE0",
+              "A1FREQ",
+              "F_MISS",
+              "CHISQ_LINREG",
+              "P_LINREG",
+              "BETA",
+              "SE",
+              "CHISQ_BOLT_LMM_INF",
+              "P_BOLT_LMM_INF",
+              "CHISQ_BOLT_LMM",
+              "P_BOLT_LMM"
+            ],
+            "dosage.stats": [
+              "SNP",
+              "CHR",
+              "BP",
+              "GENPOS",
+              "ALLELE1",
+              "ALLELE0",
+              "A1FREQ",
+              "F_MISS",
+              "CHISQ_LINREG",
+              "P_LINREG",
+              "BETA",
+              "SE",
+              "CHISQ_BOLT_LMM_INF",
+              "P_BOLT_LMM_INF",
+              "CHISQ_BOLT_LMM",
+              "P_BOLT_LMM"
+            ],
+            "impute.stats": [
+              "SNP",
+              "CHR",
+              "BP",
+              "GENPOS",
+              "ALLELE1",
+              "ALLELE0",
+              "A1FREQ",
+              "INFO",
+              "CHISQ_LINREG",
+              "P_LINREG",
+              "BETA",
+              "SE",
+              "CHISQ_BOLT_LMM_INF",
+              "P_BOLT_LMM_INF",
+              "CHISQ_BOLT_LMM",
+              "P_BOLT_LMM"
+            ]
+          },
+          "complete_cross_format_equal_cells": 896,
+          "expected_bayes_columns": true,
+          "all_output_rows_audited": true,
+          "genotype_format_join": "Exact literal numeric/identifier cell comparison; no row sampling",
+          "output_identities": {
+            "stdout.txt": {
+              "bytes": 20107,
+              "sha256": "67ab545d3eadac4c2c485ca44ea82997903785d750bdaa5a76eec8542ab1eb9c"
+            },
+            "bed.stats": {
+              "bytes": 480863,
+              "sha256": "42e28b8dfcf3804804dbf7559e9e2abc2ea2dfd85d96e38648fc21b3afe74142"
+            },
+            "stderr.txt": {
+              "bytes": 538,
+              "sha256": "529acd0d75f31f22318fb9109a63e7aba78bea53fb2771ad82f9012a5e274cdf"
+            },
+            "PROCESS.json": {
+              "bytes": 92,
+              "sha256": "5dfcba6a4dc01f56eaf1ffa02ed54180be09a14c8e0764d1a3c4f2a498e6aac3"
+            },
+            "dosage.stats": {
+              "bytes": 3704,
+              "sha256": "1c95e044af1360bff9fce1ba647360a05f3297da5651720293f84bf1c77701c0"
+            },
+            "impute.stats": {
+              "bytes": 3702,
+              "sha256": "69eb1de88610fe21428917915bd8b6eb98a062245c68ee485412fd8980ca2bcd"
+            },
+            "COMMAND.json": {
+              "bytes": 964,
+              "sha256": "044d0296c11e80454dd29bd26666dd4b9eba114ade9665e993b414bbda95d07a"
+            }
+          },
+          "warnings": [
+            "WARNING: No LDscoresFile provided; using estimated LD among chip SNPs"
+          ]
+        }
+      ],
+      "fixture": {
+        "path": "src/test/resources/org/jlinalg/omics/bolt-lmm/ORIGINAL-2.3.4.json.gz",
+        "bytes": 637494,
+        "sha256": "1d604e439be283746f399ac9ea0b556f0f65cf1fdcb82b9dfde6e13bc4817ea5"
+      },
+      "original_build_record": {
+        "schema_version": 1,
+        "profile": "BOLT_LMM_UNMODIFIED_DISTRIBUTIONS_X64_V1",
+        "edition": "2.3.4",
+        "system": "Linux",
+        "architecture": "x86_64",
+        "archive": {
+          "url": "https://storage.googleapis.com/broad-alkesgroup-public/BOLT-LMM/downloads/old/BOLT-LMM_v2.3.4.tar.gz?generation=1616260850743488",
+          "generation": "1616260850743488",
+          "crc32c_base64": "YR0XAQ==",
+          "bytes": 335127900,
+          "sha256": "d7b587ea1a3cc950084c3cc8bfd9b8a75ca90899ee286261e9ea7a2c7f4c777a",
+          "root": "BOLT-LMM_v2.3.4"
+        },
+        "provider": "gnu-openblas-source",
+        "runtime_files": {
+          "bolt": {
+            "bytes": 1146360,
+            "sha256": "258e592402942cc97982810e46d1e36d79bc275471a87b95e53f1a887456aa62"
+          },
+          "license.txt": {
+            "bytes": 1923,
+            "sha256": "994c8c7f7e93cc44c544516d76e11e0bd0394c185e6fc718b6df5776d6a91700"
+          }
+        },
+        "reference_files": {},
+        "source_build": {
+          "command": [
+            "/usr/bin/make",
+            "-j2",
+            "CC=g++",
+            "linking=dynamic",
+            "BOOST_INSTALL_DIR=",
+            "NLOPT_INSTALL_DIR=",
+            "INTELROOT=",
+            "ZLIB_STATIC_DIR=",
+            "LIBSTDCXX_STATIC_DIR=",
+            "GLIBC_STATIC_DIR=",
+            "CFLAGS=-O2 -msse -msse2 -march=x86-64 -DUSE_SSE -DMEASURE_DGEMM -DVERBOSE -Wall -fopenmp -std=c++11",
+            "LLAPACK=-lopenblas -lgfortran"
+          ],
+          "compiler": {
+            "bytes": 932680,
+            "sha256": "2360901d864cf10bfd6296e261cb2c14053552a80377761ab07146ec9ec9a2c0"
+          },
+          "compiler_path": "/usr/bin/x86_64-linux-gnu-g++-11",
+          "complete_upstream_files": {
+            "src/StatsUtils.cpp": {
+              "bytes": 1681,
+              "sha256": "92a0c4ec1842aab6b59e4f32d36de4dc227650e762ebd818a73bc7fe88779bc3"
+            },
+            "src/BoltReml.cpp": {
+              "bytes": 50503,
+              "sha256": "f69e87231d96259de843418c309a2dc35c37e1cb5779fabe71c1d3ad020e3be0"
+            },
+            "src/BoltParams.cpp": {
+              "bytes": 42285,
+              "sha256": "8eec599ca51d1210de5f7be231971bdab75688418c81d4cb3857511811016b7c"
+            },
+            "src/CovariateBasis.hpp": {
+              "bytes": 3809,
+              "sha256": "714220b454abbb72a0e51d26ca984c6ff2f3585c743389ea7b0ef74f42d14c03"
+            },
+            "src/SnpInfo.hpp": {
+              "bytes": 1416,
+              "sha256": "5160cf3aa22e85609a81969ab059ef4234bef800deccdf47f4345c73add6fe0d"
+            },
+            "src/SnpData.hpp": {
+              "bytes": 8854,
+              "sha256": "1f2206738ddcc28ff2c66c2c80c0c0d4ba7b3aeeab2e0b96e410f737d801d4ae"
+            },
+            "src/Jackknife.cpp": {
+              "bytes": 2549,
+              "sha256": "b90462aff49a7c381872acea3bdc089b25828a1b8d8c4892935af72ca6360a68"
+            },
+            "src/CovariateBasis.cpp": {
+              "bytes": 13804,
+              "sha256": "7053e0bbbe4c5a4f96fc77f6ac1d461647440b4c691c132ecd7bf6d3038f48eb"
+            },
+            "src/SpectrumTools.cpp": {
+              "bytes": 3990,
+              "sha256": "190145d670cc150ddc76229012dcda3dff3bf1dbc71798630e94e524282c3fb3"
+            },
+            "src/MapInterpolater.hpp": {
+              "bytes": 1381,
+              "sha256": "e79ffb8377034b779bdb7b58e449553aa0e0bb8c6f691f1bdf621748f444dcc1"
+            },
+            "src/PhenoBuilder.cpp": {
+              "bytes": 13463,
+              "sha256": "f6e24a73b17fae11a7ca3bcec6ea2122538b155fb05c3199fa0f6b6a6f978f84"
+            },
+            "src/DataMatrix.cpp": {
+              "bytes": 8910,
+              "sha256": "0abda8602f00b1a7fea2dbec5a29bcdcb761ae944e789914e560c8cad404b14a"
+            },
+            "src/RestrictSnpSet.hpp": {
+              "bytes": 1263,
+              "sha256": "80a6759051d1620c3b26cbf2259301edba4ba4eaaea0d59047b2ffedc154820a"
+            },
+            "src/NonlinearOptMulti.cpp": {
+              "bytes": 8951,
+              "sha256": "9c5562c90db9600a5c73e1fc5a993c3edff28c452bbb884382833ec6e56e19d2"
+            },
+            "src/MemoryUtils.cpp": {
+              "bytes": 1403,
+              "sha256": "3ad544819d0ba0eda9d8209fe423d5fd8ed291073c58db7e39437337093cf7f2"
+            },
+            "src/DataMatrix.hpp": {
+              "bytes": 2850,
+              "sha256": "cc6515667d33728fa98a65305aa6c5233a95a7a42b804389e7fa7cc996a56628"
+            },
+            "src/Timer.cpp": {
+              "bytes": 1391,
+              "sha256": "c82b30a2ec471510fb9f3e4006eee41b053e499bfa415b63b06cf542ed5c1f4a"
+            },
+            "src/RestrictSnpSet.cpp": {
+              "bytes": 1698,
+              "sha256": "b716d84b26af494e4b4778cf7517685935eafd6ef7df8452f5e346550b682c3c"
+            },
+            "src/BoltMain.cpp": {
+              "bytes": 32198,
+              "sha256": "3ec302a9a84eedba5745ce2dbf969ac8a05cdbd9c14f435b6097e27179e4ee9e"
+            },
+            "src/memcpy.cpp": {
+              "bytes": 1047,
+              "sha256": "869c526470d7558106501fa668a29cf1e87c8e280b72a7a698cc1ec9062e7a5c"
+            },
+            "src/Bolt.cpp": {
+              "bytes": 134954,
+              "sha256": "adc0d68207932b74cca0c4102825cde845daf30f48b9600edb162c175d3ef997"
+            },
+            "src/SnpInfo.cpp": {
+              "bytes": 1219,
+              "sha256": "5a1e4e492586501b827544a01fadd8d292f53957e1a07b407923c157e1b4cf41"
+            },
+            "src/SpectrumTools.hpp": {
+              "bytes": 2552,
+              "sha256": "f3c649ff8b08cb8c9005ad68e0f8e3a1334e2a78dcea26cf65c924a3a89b4f94"
+            },
+            "src/FileUtils.hpp": {
+              "bytes": 3383,
+              "sha256": "a9b0aed7a7745915c7512d9fbf5220af18fe7322100292e10104a63666b2e76e"
+            },
+            "src/Bolt.hpp": {
+              "bytes": 19442,
+              "sha256": "d0ed01e240722d5d1f2cbbccbd048ea1d21a014cba37c76d13f7af8fa3492ac8"
+            },
+            "src/MemoryUtils.hpp": {
+              "bytes": 1482,
+              "sha256": "52db595a6c1a0ffa5f970dbfbdbaf314234dd02bd96b01138039d94e31ab41e5"
+            },
+            "src/SnpData.cpp": {
+              "bytes": 38783,
+              "sha256": "77a9c8609207239fc80178a1bd5d68d9a056c05cf35006913bc46cf0efedb506"
+            },
+            "src/NumericUtils.hpp": {
+              "bytes": 1875,
+              "sha256": "e8f4892d32dfe8eded395ebb3b5c79bc4d56074ce56b1d1ddee3679f32b80396"
+            },
+            "src/MatrixUtils.hpp": {
+              "bytes": 1413,
+              "sha256": "9fbaea08c7fcfa2f2342f12a37ee9e2331e2765cf0333cae5aa7ccc8a44413be"
+            },
+            "src/Makefile": {
+              "bytes": 4763,
+              "sha256": "bf2c8f5a6ce996f9b9d10575b66dffb847c57aeb1ac750d48cfa6442d9107bbf"
+            },
+            "src/COPYING": {
+              "bytes": 35148,
+              "sha256": "0ae0485a5bd37a63e63603596417e4eb0e653334fa6c7f932ca3a0e85d4af227"
+            },
+            "src/FileUtils.cpp": {
+              "bytes": 12966,
+              "sha256": "27b6435856d30e70679cb7102e4a28a498d798336d301cb061ee490abb80315f"
+            },
+            "src/MapInterpolater.cpp": {
+              "bytes": 2719,
+              "sha256": "b096e131f01a8a330c90c2433318f9337633188bafddfd0666bf6b75e9d342ae"
+            },
+            "src/BoltParEstCV.cpp": {
+              "bytes": 11772,
+              "sha256": "a57fc1dd84a74f70b06fdca33d44b63f88e8ae112abdf8f844f49caa19b3a99f"
+            },
+            "src/StatsUtils.hpp": {
+              "bytes": 1125,
+              "sha256": "8fa75e4d64a308980efe503e08fe114ad2a0056f2f4f0938223b2d3c43ee4f16"
+            },
+            "src/LapackConst.hpp": {
+              "bytes": 2588,
+              "sha256": "f4028fa25349f578db88d6e44a117161cffce9a20df3f66ea51a201eef406309"
+            },
+            "src/Types.hpp": {
+              "bytes": 886,
+              "sha256": "cf8347b82123da59879ce24ae36847291fa1ca615edec2c77517135d4068fcf0"
+            },
+            "src/Jackknife.hpp": {
+              "bytes": 1311,
+              "sha256": "c703b56724366f99ce53c22a93fb0bb989c15f72ea22d08b678d895b48617f11"
+            },
+            "src/StringUtils.cpp": {
+              "bytes": 4099,
+              "sha256": "811e261cc5f73ae0922826f3663a37df51d7d5fc64d21385d8d600f222cf7c3a"
+            },
+            "src/Timer.hpp": {
+              "bytes": 1013,
+              "sha256": "d1040ed14cb1557c11acf67f41c284c8e6b6641ea5769cc8d413d9728734de14"
+            },
+            "src/NumericUtils.cpp": {
+              "bytes": 3320,
+              "sha256": "d41bc13b878a540cf5a69a0fd2f479833c66281e591336fe3555afc3cd0a32c0"
+            },
+            "src/BoltParams.hpp": {
+              "bytes": 4647,
+              "sha256": "8358d987e459c1c1b8425ad59aab1664af0df7937b8a082f8565cb29d2f5178e"
+            },
+            "src/LDscoreCalibration.cpp": {
+              "bytes": 11167,
+              "sha256": "cf7d78f2c6188b7bacf11d88d0a09676c6315af3cb1c58b61771ffa4e7c5c1a3"
+            },
+            "src/NonlinearOptMulti.hpp": {
+              "bytes": 1338,
+              "sha256": "04296fbb771ead3c2bea8968cb65af7e7708e727546009a0226be9574b9a10ef"
+            },
+            "src/PhenoBuilder.hpp": {
+              "bytes": 5135,
+              "sha256": "c00c79ff7cafaf555d0ccaa59148f849a99ef366e21c788a1ccd2ba3cc5d0aaf"
+            },
+            "src/StringUtils.hpp": {
+              "bytes": 1596,
+              "sha256": "0c728c45754dcf2fd36465d9ebfe272a63c9518332992e751831a8dbbe903d3f"
+            },
+            "src/MatrixUtils.cpp": {
+              "bytes": 2769,
+              "sha256": "7190e1d91fd39607ea015ea98e51606ebff499b7d2f056cb35bee5714d193b98"
+            },
+            "src/BoltParEstCV.hpp": {
+              "bytes": 2622,
+              "sha256": "e1fb7ad602a1a2bc0799a39cf506b06fe7079aefe024a9545669209bf662b19d"
+            },
+            "src/LDscoreCalibration.hpp": {
+              "bytes": 3019,
+              "sha256": "1877c075f003dbae2b9c71fcab38637fd6e9f7b1c908cc611cbcb5c1fbca7c3a"
+            },
+            "license.txt": {
+              "bytes": 1923,
+              "sha256": "994c8c7f7e93cc44c544516d76e11e0bd0394c185e6fc718b6df5776d6a91700"
+            }
+          },
+          "source_patched": false,
+          "dynamic_dependencies": {
+            "/usr/lib/x86_64-linux-gnu/libboost_program_options.so.1.74.0": {
+              "bytes": 276664,
+              "sha256": "ea9cc5e083371770527e933345315e413dd7c460548d8f7e868004a67d88b482"
+            },
+            "/usr/lib/x86_64-linux-gnu/libboost_iostreams.so.1.74.0": {
+              "bytes": 92336,
+              "sha256": "f820f73df20bedfa380173b6cdf6159205a5f454c46288b9c8af72c02a2f638e"
+            },
+            "/usr/lib/x86_64-linux-gnu/libz.so.1.2.11": {
+              "bytes": 108936,
+              "sha256": "64c206f0146cc58bbddc4f22054436f4ff278f5a554aa3ce6921ddf7e9133370"
+            },
+            "/usr/lib/x86_64-linux-gnu/libnlopt.so.0.11.1": {
+              "bytes": 411848,
+              "sha256": "0977f5361da10f54a509dd169c3c904538cc398a00fbcaec80aee43fe9f8a328"
+            },
+            "/usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.20.so": {
+              "bytes": 38017672,
+              "sha256": "1dedc9fee9ca46eb73e1abc9d989093acbb5bf1bb474fe673af7f0591fa4b2d9"
+            },
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30": {
+              "bytes": 2260296,
+              "sha256": "ff0825e113603c3866680d5d52216bc6d8eedf3a59f52a0aef67ff01994db128"
+            },
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": {
+              "bytes": 940560,
+              "sha256": "045fdb0436a8fb0d651f039e3444a9cbffc011d379c82b979cebf43571053eca"
+            },
+            "/usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0": {
+              "bytes": 298776,
+              "sha256": "d46f9225c1883039e8a6853e6d96ca1af11d034ce186a090952e4a7c8a7c2fdc"
+            },
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": {
+              "bytes": 125488,
+              "sha256": "fc9d43b2f6c20e53b009238f767c5b949d202389e20de9e202ea684b4ba3729a"
+            },
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": {
+              "bytes": 2220400,
+              "sha256": "4ebb1967c395ca547dcfeaeeab7a2819724604a331aede44e8a749a7e1a4628e"
+            },
+            "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4": {
+              "bytes": 74848,
+              "sha256": "54d16979912ab62282350dd2dc5dceb5b73b13e27bb02792087aff752d16f6e9"
+            },
+            "/usr/lib/x86_64-linux-gnu/liblzma.so.5.2.5": {
+              "bytes": 170456,
+              "sha256": "3147e2cb512d17a4064d34f61e69591b6473543db2ec63cd797f766cd3b09037"
+            },
+            "/usr/lib/x86_64-linux-gnu/libzstd.so.1.4.8": {
+              "bytes": 841808,
+              "sha256": "5df4f4df42d76270bb6981fabc7c1fdccd8ad28a23d84d67f73203fb3f537667"
+            },
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": {
+              "bytes": 240936,
+              "sha256": "a87fec14aeedb537d0b2a80c6a3308b82e774d86541dff4654a75ab1fd22df0a"
+            },
+            "/usr/lib/x86_64-linux-gnu/libgfortran.so.5.0.0": {
+              "bytes": 2989432,
+              "sha256": "f7379c9331de9d66c03b439a070e8056b7419fc4213320d647952b998d026b30"
+            },
+            "/usr/lib/x86_64-linux-gnu/libquadmath.so.0.0.0": {
+              "bytes": 289592,
+              "sha256": "a962d0383ce4c2a39a81017ffd9e5b51f32fd314e411c09ddd6da21593079a8c"
+            }
+          },
+          "original_prebuilt_binary_matched": false,
+          "numerical_equivalence_to_mkl_prebuilt_claimed": false
+        },
+        "source_archive": {
+          "url": "https://storage.googleapis.com/broad-alkesgroup-public/BOLT-LMM/downloads/old/BOLT-LMM_v2.3.4.tar.gz?generation=1616260850743488",
+          "generation": "1616260850743488",
+          "crc32c_base64": "YR0XAQ==",
+          "bytes": 335127900,
+          "sha256": "d7b587ea1a3cc950084c3cc8bfd9b8a75ca90899ee286261e9ea7a2c7f4c777a",
+          "root": "BOLT-LMM_v2.3.4"
+        },
+        "source_files": {
+          "src/StatsUtils.cpp": {
+            "bytes": 1681,
+            "sha256": "92a0c4ec1842aab6b59e4f32d36de4dc227650e762ebd818a73bc7fe88779bc3"
+          },
+          "src/BoltReml.cpp": {
+            "bytes": 50503,
+            "sha256": "f69e87231d96259de843418c309a2dc35c37e1cb5779fabe71c1d3ad020e3be0"
+          },
+          "src/BoltParams.cpp": {
+            "bytes": 42285,
+            "sha256": "8eec599ca51d1210de5f7be231971bdab75688418c81d4cb3857511811016b7c"
+          },
+          "src/CovariateBasis.hpp": {
+            "bytes": 3809,
+            "sha256": "714220b454abbb72a0e51d26ca984c6ff2f3585c743389ea7b0ef74f42d14c03"
+          },
+          "src/SnpInfo.hpp": {
+            "bytes": 1416,
+            "sha256": "5160cf3aa22e85609a81969ab059ef4234bef800deccdf47f4345c73add6fe0d"
+          },
+          "src/SnpData.hpp": {
+            "bytes": 8854,
+            "sha256": "1f2206738ddcc28ff2c66c2c80c0c0d4ba7b3aeeab2e0b96e410f737d801d4ae"
+          },
+          "src/Jackknife.cpp": {
+            "bytes": 2549,
+            "sha256": "b90462aff49a7c381872acea3bdc089b25828a1b8d8c4892935af72ca6360a68"
+          },
+          "src/CovariateBasis.cpp": {
+            "bytes": 13804,
+            "sha256": "7053e0bbbe4c5a4f96fc77f6ac1d461647440b4c691c132ecd7bf6d3038f48eb"
+          },
+          "src/SpectrumTools.cpp": {
+            "bytes": 3990,
+            "sha256": "190145d670cc150ddc76229012dcda3dff3bf1dbc71798630e94e524282c3fb3"
+          },
+          "src/MapInterpolater.hpp": {
+            "bytes": 1381,
+            "sha256": "e79ffb8377034b779bdb7b58e449553aa0e0bb8c6f691f1bdf621748f444dcc1"
+          },
+          "src/PhenoBuilder.cpp": {
+            "bytes": 13463,
+            "sha256": "f6e24a73b17fae11a7ca3bcec6ea2122538b155fb05c3199fa0f6b6a6f978f84"
+          },
+          "src/DataMatrix.cpp": {
+            "bytes": 8910,
+            "sha256": "0abda8602f00b1a7fea2dbec5a29bcdcb761ae944e789914e560c8cad404b14a"
+          },
+          "src/RestrictSnpSet.hpp": {
+            "bytes": 1263,
+            "sha256": "80a6759051d1620c3b26cbf2259301edba4ba4eaaea0d59047b2ffedc154820a"
+          },
+          "src/NonlinearOptMulti.cpp": {
+            "bytes": 8951,
+            "sha256": "9c5562c90db9600a5c73e1fc5a993c3edff28c452bbb884382833ec6e56e19d2"
+          },
+          "src/MemoryUtils.cpp": {
+            "bytes": 1403,
+            "sha256": "3ad544819d0ba0eda9d8209fe423d5fd8ed291073c58db7e39437337093cf7f2"
+          },
+          "src/DataMatrix.hpp": {
+            "bytes": 2850,
+            "sha256": "cc6515667d33728fa98a65305aa6c5233a95a7a42b804389e7fa7cc996a56628"
+          },
+          "src/Timer.cpp": {
+            "bytes": 1391,
+            "sha256": "c82b30a2ec471510fb9f3e4006eee41b053e499bfa415b63b06cf542ed5c1f4a"
+          },
+          "src/RestrictSnpSet.cpp": {
+            "bytes": 1698,
+            "sha256": "b716d84b26af494e4b4778cf7517685935eafd6ef7df8452f5e346550b682c3c"
+          },
+          "src/BoltMain.cpp": {
+            "bytes": 32198,
+            "sha256": "3ec302a9a84eedba5745ce2dbf969ac8a05cdbd9c14f435b6097e27179e4ee9e"
+          },
+          "src/memcpy.cpp": {
+            "bytes": 1047,
+            "sha256": "869c526470d7558106501fa668a29cf1e87c8e280b72a7a698cc1ec9062e7a5c"
+          },
+          "src/Bolt.cpp": {
+            "bytes": 134954,
+            "sha256": "adc0d68207932b74cca0c4102825cde845daf30f48b9600edb162c175d3ef997"
+          },
+          "src/SnpInfo.cpp": {
+            "bytes": 1219,
+            "sha256": "5a1e4e492586501b827544a01fadd8d292f53957e1a07b407923c157e1b4cf41"
+          },
+          "src/SpectrumTools.hpp": {
+            "bytes": 2552,
+            "sha256": "f3c649ff8b08cb8c9005ad68e0f8e3a1334e2a78dcea26cf65c924a3a89b4f94"
+          },
+          "src/FileUtils.hpp": {
+            "bytes": 3383,
+            "sha256": "a9b0aed7a7745915c7512d9fbf5220af18fe7322100292e10104a63666b2e76e"
+          },
+          "src/Bolt.hpp": {
+            "bytes": 19442,
+            "sha256": "d0ed01e240722d5d1f2cbbccbd048ea1d21a014cba37c76d13f7af8fa3492ac8"
+          },
+          "src/MemoryUtils.hpp": {
+            "bytes": 1482,
+            "sha256": "52db595a6c1a0ffa5f970dbfbdbaf314234dd02bd96b01138039d94e31ab41e5"
+          },
+          "src/SnpData.cpp": {
+            "bytes": 38783,
+            "sha256": "77a9c8609207239fc80178a1bd5d68d9a056c05cf35006913bc46cf0efedb506"
+          },
+          "src/NumericUtils.hpp": {
+            "bytes": 1875,
+            "sha256": "e8f4892d32dfe8eded395ebb3b5c79bc4d56074ce56b1d1ddee3679f32b80396"
+          },
+          "src/MatrixUtils.hpp": {
+            "bytes": 1413,
+            "sha256": "9fbaea08c7fcfa2f2342f12a37ee9e2331e2765cf0333cae5aa7ccc8a44413be"
+          },
+          "src/Makefile": {
+            "bytes": 4763,
+            "sha256": "bf2c8f5a6ce996f9b9d10575b66dffb847c57aeb1ac750d48cfa6442d9107bbf"
+          },
+          "src/COPYING": {
+            "bytes": 35148,
+            "sha256": "0ae0485a5bd37a63e63603596417e4eb0e653334fa6c7f932ca3a0e85d4af227"
+          },
+          "src/FileUtils.cpp": {
+            "bytes": 12966,
+            "sha256": "27b6435856d30e70679cb7102e4a28a498d798336d301cb061ee490abb80315f"
+          },
+          "src/MapInterpolater.cpp": {
+            "bytes": 2719,
+            "sha256": "b096e131f01a8a330c90c2433318f9337633188bafddfd0666bf6b75e9d342ae"
+          },
+          "src/BoltParEstCV.cpp": {
+            "bytes": 11772,
+            "sha256": "a57fc1dd84a74f70b06fdca33d44b63f88e8ae112abdf8f844f49caa19b3a99f"
+          },
+          "src/StatsUtils.hpp": {
+            "bytes": 1125,
+            "sha256": "8fa75e4d64a308980efe503e08fe114ad2a0056f2f4f0938223b2d3c43ee4f16"
+          },
+          "src/LapackConst.hpp": {
+            "bytes": 2588,
+            "sha256": "f4028fa25349f578db88d6e44a117161cffce9a20df3f66ea51a201eef406309"
+          },
+          "src/Types.hpp": {
+            "bytes": 886,
+            "sha256": "cf8347b82123da59879ce24ae36847291fa1ca615edec2c77517135d4068fcf0"
+          },
+          "src/Jackknife.hpp": {
+            "bytes": 1311,
+            "sha256": "c703b56724366f99ce53c22a93fb0bb989c15f72ea22d08b678d895b48617f11"
+          },
+          "src/StringUtils.cpp": {
+            "bytes": 4099,
+            "sha256": "811e261cc5f73ae0922826f3663a37df51d7d5fc64d21385d8d600f222cf7c3a"
+          },
+          "src/Timer.hpp": {
+            "bytes": 1013,
+            "sha256": "d1040ed14cb1557c11acf67f41c284c8e6b6641ea5769cc8d413d9728734de14"
+          },
+          "src/NumericUtils.cpp": {
+            "bytes": 3320,
+            "sha256": "d41bc13b878a540cf5a69a0fd2f479833c66281e591336fe3555afc3cd0a32c0"
+          },
+          "src/BoltParams.hpp": {
+            "bytes": 4647,
+            "sha256": "8358d987e459c1c1b8425ad59aab1664af0df7937b8a082f8565cb29d2f5178e"
+          },
+          "src/LDscoreCalibration.cpp": {
+            "bytes": 11167,
+            "sha256": "cf7d78f2c6188b7bacf11d88d0a09676c6315af3cb1c58b61771ffa4e7c5c1a3"
+          },
+          "src/NonlinearOptMulti.hpp": {
+            "bytes": 1338,
+            "sha256": "04296fbb771ead3c2bea8968cb65af7e7708e727546009a0226be9574b9a10ef"
+          },
+          "src/PhenoBuilder.hpp": {
+            "bytes": 5135,
+            "sha256": "c00c79ff7cafaf555d0ccaa59148f849a99ef366e21c788a1ccd2ba3cc5d0aaf"
+          },
+          "src/StringUtils.hpp": {
+            "bytes": 1596,
+            "sha256": "0c728c45754dcf2fd36465d9ebfe272a63c9518332992e751831a8dbbe903d3f"
+          },
+          "src/MatrixUtils.cpp": {
+            "bytes": 2769,
+            "sha256": "7190e1d91fd39607ea015ea98e51606ebff499b7d2f056cb35bee5714d193b98"
+          },
+          "src/BoltParEstCV.hpp": {
+            "bytes": 2622,
+            "sha256": "e1fb7ad602a1a2bc0799a39cf506b06fe7079aefe024a9545669209bf662b19d"
+          },
+          "src/LDscoreCalibration.hpp": {
+            "bytes": 3019,
+            "sha256": "1877c075f003dbae2b9c71fcab38637fd6e9f7b1c908cc611cbcb5c1fbca7c3a"
+          }
+        },
+        "academic_noncommercial_acknowledged": false,
+        "original_files_modified": false,
+        "fingerprints_establish_authenticity": false,
+        "help_probe": {
+          "exit": 0,
+          "stdout": {
+            "bytes": 11322,
+            "sha256": "fb3f6ebb7ac349cbb4f312b0921d9095dd6bf221fae739fb8ac8b5235b878a03"
+          },
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "association_executed": false,
+        "runtime_qualified": false,
+        "whole_goal_complete": false
+      },
+      "input_specification": {
+        "schema_version": 1,
+        "status": "SYNTHETIC_SOFTWARE_CONTROL_INPUTS",
+        "seed": 20261201,
+        "samples": 6144,
+        "bed_variants": 4096,
+        "chromosomes": 4,
+        "imputed_variants": 32,
+        "imputed_sample_order": "reverse FAM order; original FID/IID join required",
+        "excluded_bed_variants": [
+          "synthetic0",
+          "synthetic901",
+          "synthetic1802",
+          "synthetic2703",
+          "synthetic3604"
+        ],
+        "model_variants": 3068,
+        "participant_exclusions": 16,
+        "effect_allele": "BIM allele1; PLINK bed 00 denotes2 copies",
+        "traits": [
+          "SPARSE",
+          "DENSE"
+        ],
+        "phenotype_preparation": "Synthetic additive genetic signal plus independent noise; no author transformations claimed",
+        "actual_study_data_used": false,
+        "author_recipe_reproduced": false,
+        "whole_goal_complete": false
+      },
+      "input_identities": {
+        "exclude.txt": {
+          "bytes": 66,
+          "sha256": "4721b738dc0f51815d43a4f442b9707434de6782d6a87ba4c4cdf5b0708509b4"
+        },
+        "impute-chr4.gz": {
+          "bytes": 14921,
+          "sha256": "36a185b97b1baef157a6c7fb53c16b9993f5754316cc3245ad36c5284879ab52"
+        },
+        "impute-chr1.gz": {
+          "bytes": 15140,
+          "sha256": "25ab4a89eb47df4e5d42c9ee890b212e93158f03b5bc961be9d8e0a322355b73"
+        },
+        "remove.txt": {
+          "bytes": 108,
+          "sha256": "7ac4500ce082b67a7263d67cc2a38f11d73219236362b7f9d40e11234ddee52b"
+        },
+        "cohort.fam": {
+          "bytes": 126804,
+          "sha256": "b2a55cfa4ca666635ed32f6527d1dbb4b70350d1e5038d22147d45b9153b7c9a"
+        },
+        "INPUTS.json": {
+          "bytes": 790,
+          "sha256": "275b4376861475b7976885f2983caa0fa47a716a20c6773a4b9dbc677856b026"
+        },
+        "covariates.txt": {
+          "bytes": 201633,
+          "sha256": "c47219e087d01d1b00e56f2a50ae2cdf259eb9524bdad52e43e2358a363980d9"
+        },
+        "phenotypes.txt": {
+          "bytes": 291879,
+          "sha256": "9119cb1f77ff528ae051e7f624bea15d91b6d8650f32daf4b8fc0e8bf6e5c755"
+        },
+        "dosage.plain": {
+          "bytes": 197050,
+          "sha256": "95bf1544d3292122b56d05655d50ac1a90620d88c9148777ddea85950a71c4a7"
+        },
+        "cohort.bed": {
+          "bytes": 6291459,
+          "sha256": "0c94ff643809dace62163c7e92f31c780360cee41ebe9f7e691a2d2424b11c57"
+        },
+        "model-snps.txt": {
+          "bytes": 42123,
+          "sha256": "c02dca3a6f30eebdc0393d7518ab592692363a4eda2faef777c168580ddc5a49"
+        },
+        "cohort.bim": {
+          "bytes": 143278,
+          "sha256": "e5df8b1159f488a8935403c132d5d2cf61b812168a23d683dd405e1ace8e6358"
+        },
+        "imputed.individuals": {
+          "bytes": 71508,
+          "sha256": "266a74a9087d7c2dcfaa7ce8695a76f951e3c5e02851b58221983d565ccfd419"
+        },
+        "impute-chr2.gz": {
+          "bytes": 14181,
+          "sha256": "464dcd0397d834a4bfeba57da5e823dde1dc8eed3897878997ec37489777eba6"
+        },
+        "dosage.gz": {
+          "bytes": 23796,
+          "sha256": "eaa3bd24ff3df8fbb9ab73cb4820295366f0caca3fa93ef268e9e51b7ea82998"
+        },
+        "impute-chr3.gz": {
+          "bytes": 14100,
+          "sha256": "052c6211a051ed679bb29ad1df38345374a20b62fee737b1838626e8b5b53dd2"
+        },
+        "impute-list.txt": {
+          "bytes": 248,
+          "sha256": "87deda00c994f44ced6b0c7f5dff227b6588a6f27fe5b229ffbc2cdb4dcfde6c"
+        }
+      },
+      "artifact": {
+        "name": "bolt-lmm-development-2.3.4-46720660790.zip",
+        "bytes": 676222,
+        "sha256": "7b9fa33435c1ec8a726e1021e4eb0553e6091026da9f2da37798eed4363eda7c"
+      }
+    }
+  },
+  "complete_cases": 8,
+  "complete_output_rows": 33260,
+  "preparation_tests": 9,
+  "earlier_failed_attempts": [
+    {
+      "run": 46718986183,
+      "artifact": "bolt-lmm-development-2.1-46718986183.zip",
+      "failure": {
+        "status": "FAIL2",
+        "error": "Original edition/full association options differ",
+        "required_action": "SKIP3/exit3: skip dependent analyses; use a permitted Linux x86_64 host with the exact selected edition, acknowledge academic noncommercial use for the historical2.1 binary, and retry a NEW output path. FAIL2/exit2: no prepared runtime is admitted; inspect FAILURE.json and the original help traces, correct integrity/capacity/process problems, and retry NEW paths. Keep local WSL disabled. No analysis is executed. Do not redistribute the private historical binary or downloaded archives."
+      },
+      "help_process": null,
+      "compile_process": null
+    },
+    {
+      "run": 46718986183,
+      "artifact": "bolt-lmm-development-2.3.4-46718986183.zip",
+      "failure": {
+        "status": "FAIL2",
+        "error": "Original help probe failed; inspect help.stdout.txt and help.stderr.txt",
+        "required_action": "SKIP3/exit3: skip dependent analyses; use a permitted Linux x86_64 host with the exact selected edition, acknowledge academic noncommercial use for the historical2.1 binary, and retry a NEW output path. FAIL2/exit2: no prepared runtime is admitted; inspect FAILURE.json and the original help traces, correct integrity/capacity/process problems, and retry NEW paths. Keep local WSL disabled. No analysis is executed. Do not redistribute the private historical binary or downloaded archives."
+      },
+      "help_process": null,
+      "compile_process": null
+    },
+    {
+      "run": 46719510869,
+      "artifact": "bolt-lmm-development-2.3.4-46719510869.zip",
+      "failure": {
+        "status": "FAIL2",
+        "error": "Original help probe failed, exit=-11; inspect HELP-PROCESS.json and both help traces",
+        "required_action": "SKIP3/exit3: skip dependent analyses; use a permitted Linux x86_64 host with the exact selected edition, acknowledge academic noncommercial use for the historical2.1 binary, and retry a NEW output path. FAIL2/exit2: no prepared runtime is admitted; inspect FAILURE.json and the original help traces, correct integrity/capacity/process problems, and retry NEW paths. Keep local WSL disabled. No analysis is executed. Do not redistribute the private historical binary or downloaded archives."
+      },
+      "help_process": {
+        "exit": -11,
+        "system": "Linux",
+        "release": "6.8.0-1073-azure",
+        "architecture": "x86_64",
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "compile_process": null
+    },
+    {
+      "run": 46720285556,
+      "artifact": "bolt-lmm-development-2.3.4-46720285556.zip",
+      "failure": {
+        "status": "FAIL2",
+        "error": "Unmodified source build failed; inspect COMPILE-PROCESS.json and both compiler traces; no prebuilt/provider fallback",
+        "required_action": "SKIP3/exit3: skip dependent analyses; use a permitted Linux x86_64 host with the exact selected edition, acknowledge academic noncommercial use for the historical2.1 binary, and retry a NEW output path. FAIL2/exit2: no prepared runtime is admitted; inspect FAILURE.json and the original help traces, correct integrity/capacity/process problems, and retry NEW paths. Keep local WSL disabled. Select --provider gnu-openblas-source explicitly for the unmodified2.3.4 GNU/OpenBLAS source build; install its development dependencies separately. No automatic runtime/provider/algorithm fallback. No analysis is executed. Do not redistribute the private historical binary or downloaded archives."
+      },
+      "help_process": null,
+      "compile_process": {
+        "command": [
+          "/usr/bin/make",
+          "-j2",
+          "CC=g++",
+          "linking=dynamic",
+          "BOOST_INSTALL_DIR=",
+          "NLOPT_INSTALL_DIR=",
+          "INTELROOT=",
+          "ZLIB_STATIC_DIR=",
+          "LIBSTDCXX_STATIC_DIR=",
+          "GLIBC_STATIC_DIR=",
+          "CFLAGS=-O2 -msse -msse2 -march=x86-64 -DUSE_SSE -DMEASURE_DGEMM -DVERBOSE -Wall -fopenmp -std=c++11",
+          "LLAPACK=-lopenblas -lgfortran"
+        ],
+        "exit": 2,
+        "timeout_seconds": 600,
+        "compiler": {
+          "path": "/usr/bin/x86_64-linux-gnu-g++-11",
+          "identity": {
+            "bytes": 932680,
+            "sha256": "2360901d864cf10bfd6296e261cb2c14053552a80377761ab07146ec9ec9a2c0"
+          },
+          "version": "x86_64-linux-gnu-g++-11 (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0\nCopyright (C) 2021 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+        },
+        "make": {
+          "path": "/usr/bin/make",
+          "identity": {
+            "bytes": 255696,
+            "sha256": "92f646030615cd98490a68a94c0aefd87b552be3158b941c02e43b0bfdb576db"
+          }
+        },
+        "stdout": {
+          "bytes": 1880,
+          "sha256": "37d8a8e99f81054c015faff15918d6e403f1082fb36851144c7066412ff8eee6"
+        },
+        "stderr": {
+          "bytes": 19445,
+          "sha256": "3468e19b1801c5aa94d83478d9951320332d01a14d3a425ef06724a0a609e6d1"
+        }
+      }
+    }
+  ],
+  "scope": "Every original synthetic control/table row and common cross-format cell. Source baselines for the pending Java adapter; not a packaged adapter, independent native numeric qualification, author analysis or whole-tool claim.",
+  "adapter_implemented": false,
+  "adapter_qualified": false,
+  "native_method_family_credit": 0,
+  "new_family_credit": 0,
+  "catalog_modified": false,
+  "whole_goal_complete": false
+}

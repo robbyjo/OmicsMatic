@@ -113,26 +113,39 @@ infinitesimal, default cross-validation/model selection, forced fixed mixture
 and forced cross-validation mixture. Each mode also tests32 equivalent imputed
 variants in plain/gzip dosage and IMPUTE2 files with reversed sample order.
 Every emitted row and every common cell is compared across the three formats.
-Numerical nonconvergence fails admission. Original-control results are pending
-until their producing run and complete artifacts have been inspected.
+Numerical nonconvergence fails admission. Both jobs in
+[run46720660790](https://github.com/robbyjo/OmicsMatic/actions/runs/46720660790)
+passed at source commit`8a9db2ff8c92d0b09ac459cf4d833090d90a9715`.
+The complete downloaded artifacts were checked against every saved table and
+trace identity. Both editions supplied actual Bayesian output in all three
+mixture cases, including the default CV path. Across both providers, all8 cases,
+33260 output rows and6912 common cross-format cells passed. Source2.3.4's49
+upstream source files and licence were unchanged by compilation; its compiler
+and16 dynamic dependencies are recorded.
+
+[`ORIGINAL-PROVIDERS.json`](bolt-lmm-workflow-development/ORIGINAL-PROVIDERS.json)
+retains the complete baseline scope, exact commands/input/output identities,
+warnings and compact earlier failures. The two committed
+[`original reference fixtures`](../../src/test/resources/org/jlinalg/omics/bolt-lmm/)
+retain every source association-table row. These source baselines do not yet
+prove independent Java numeric equivalence, packaged execution or a qualified
+end-user adapter. The catalog stays at206 scoped families and2094 reviewed
+observations; no extra family or semantic-review credit is awarded here.
 
 ## Required remaining work
 
-1. Inspect the complete original Linux control results, including default
-   cross-validation, all source exclusions, numerical warnings and model columns.
-   Correct genuine implementation/control errors without patching the source.
-2. Implement typed Java runtime binding, complete quantitative GWAS/molecular-QTL
+1. Implement typed Java runtime binding, complete quantitative GWAS/molecular-QTL
    job execution, explicit edition/model/covariate/input-format controls, capture,
    full-table audit, saved verification and fresh replay. Treat cohort/trait and
    LOCO expression-covariate construction as explicit inputs. Do not credit the
    existing generic REML overlap as an original BOLT implementation.
-3. Exercise actual packaged behavior and prerequisite/integrity/numerical
+2. Exercise actual packaged behavior and prerequisite/integrity/numerical
    refusals on Windows and Linux. Preserve the source2.1 versus2.3.4 tail and
    invalid-SNP semantics. Qualify complete jobs, not selected output prefixes.
-4. Admit the three source-bound semantic reviews and one upstream family only
+3. Admit the three source-bound semantic reviews and one upstream family only
    after complete workflow qualification and full-catalog preservation checks.
    No author biological analysis or unreported command settings are inferred.
-5. Publish the validated implementation and clean its disposable test/build
+4. Publish the validated implementation and clean its disposable test/build
    outputs. Reference tables remain generation-pinned in GCS; retain active
    runtime/source inputs only while required, with exact restore information.
 
