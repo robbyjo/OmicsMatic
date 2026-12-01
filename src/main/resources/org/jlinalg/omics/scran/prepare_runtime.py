@@ -25,14 +25,22 @@ if __name__=='__main__':
   if not a.install:print('PLAN ONLY. Review PLAN.json; install only where permitted, into NEW paths, with --install.');sys.exit(0)
   if shutil.disk_usage(a.build_root.parent).free<30_000_000_000:raise RuntimeError('At least30GB free required for dependencies, source archives, installation and evidence')
   a.build_root.mkdir();(a.build_root/'tmp').mkdir()
-  env=dict(PATH='/usr/bin:/bin',LANG='C.UTF-8',LC_ALL='C.UTF-8',TZ='UTC',TMPDIR=str(a.build_root/'tmp'),R_ENVIRON_USER='/dev/null',R_PROFILE_USER='/dev/null',R_MAKEVARS_USER='/dev/null',R_MAKEVARS_SITE='/dev/null',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',CONDA_PKGS_DIRS=str(a.build_root/'pkgs'))
+  # Bioconductor data-package post-link scripts invoke Rscript while the
+  # environment is being created. The new prefix must already be on PATH.
+  # This never selects or modifies an existing shared runtime.
+  env=dict(PATH=str(a.prefix/'bin')+':/usr/bin:/bin',PREFIX=str(a.prefix),LANG='C.UTF-8',LC_ALL='C.UTF-8',TZ='UTC',TMPDIR=str(a.build_root/'tmp'),R_ENVIRON_USER='/dev/null',R_PROFILE_USER='/dev/null',R_MAKEVARS_USER='/dev/null',R_MAKEVARS_SITE='/dev/null',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',CONDA_PKGS_DIRS=str(a.build_root/'pkgs'))
   def run(name,argv):
    out=a.out/name;out.mkdir();put(out/'COMMAND.json',dict(argv=argv,environment=env))
-   with(out/'stdout.txt').open('xb')as o,(out/'stderr.txt').open('xb')as e:code=subprocess.run(argv,env=env,stdin=subprocess.DEVNULL,stdout=o,stderr=e).returncode
+   with(out/'stdout.txt').open('xb')as o,(out/'stderr.txt').open('xb')as e:code=subprocess.run(argv,cwd=a.build_root,env=env,stdin=subprocess.DEVNULL,stdout=o,stderr=e).returncode
    put(out/'RESULT.json',dict(exit_code=code))
    if code:raise RuntimeError(name+' failed; preserve the entire original attempt')
   run('exact-dependencies',[str(a.manager),'--no-rc','--root-prefix',str(a.build_root/'mamba-root'),'create','--yes','--prefix',str(a.prefix),'--file',str(assets/'dependencies-explicit.txt'),'--json'])
   env['PATH']=str(a.prefix/'bin')+':/usr/bin:/bin'
+  # Explicit conda transactions may invoke a data-package hook before all
+  # interpreters are linked. Run the unchanged pinned hook after creation as
+  # well; it verifies its pinned archive MD5 and reuses its own exact cache.
+  run('original-genomeinfodbdata-post-link',['/bin/bash',str(a.prefix/'bin/installBiocDataPackage.sh'),'genomeinfodbdata-1.2.13'])
+  run('complete-data-dependency-import-check',[str(a.prefix/'bin/Rscript'),'--vanilla','-e','stopifnot(requireNamespace("GenomeInfoDbData",quietly=TRUE))'])
   archive=next(iter(source['archives']))
   run('original-source',[str(a.prefix/'bin/R'),'CMD','INSTALL','--library='+str(a.prefix/'lib/R/library'),str(assets/archive)])
   run('complete-original-import-check',[str(a.prefix/'bin/Rscript'),'--vanilla',str(assets/'probe.R'),str(assets/'LOCK.json'),'1.34.0',str(assets/archive),str(a.out/'complete-original-import-check')])

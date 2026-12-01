@@ -1,0 +1,30 @@
+{
+  "status": "SKIP3_ORIGINAL_SCRAN_RUNTIME_SETUP_FAILED_NO_ANALYSIS",
+  "run_id": 46571621813,
+  "source_commit": "527d8bf7a2209898edd07fe6585bdb330e2c0989",
+  "url": "https://github.com/robbyjo/OmicsMatic/actions/runs/46571621813",
+  "native_linux_tests": {
+    "tests": 28,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "artifact": {
+    "id": 15450816818,
+    "bytes": 36230,
+    "sha256": "e3d65599fabbb165aeb70e58d2e3b07020bdd9d5c1149da40777db825145fba3"
+  },
+  "failure": {
+    "status": "SKIP3_RUNTIME_NOT_READY",
+    "cause": "RuntimeError('original-source failed; preserve the entire original attempt')",
+    "required_action": "Skip dependent analysis. Keep the complete/partial archives, prefix and logs. Ask the administrator for the exact permitted profile if installation is forbidden; diagnose before a NEW setup. Never refresh old bindings."
+  },
+  "cause": "The pinned GenomeInfoDbData1.2.13 post-link script called Rscript during micromamba create, but the isolated prefix/bin was absent from PATH. Micromamba returned success although the data package was not installed; subsequent original scran lazy loading failed.",
+  "correction": "Put NEW isolated prefix/bin on PATH before dependency creation, run the unchanged pinned data-package hook after all binary packages are linked, and explicitly check its import before original scran source installation. All setup commands use the isolated build root and PREFIX.",
+  "dependency_versions_changed": false,
+  "original_scran_source_changed": false,
+  "analysis_performed": false,
+  "old_results_or_bindings_refreshed": false,
+  "catalog_credit": 0,
+  "whole_goal_complete": false
+}
