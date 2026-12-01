@@ -21,6 +21,10 @@ Set the same explicit edition in preparation, binding and the request. To use
 The original selected source is installed over the bootstrap dependency
 environment's scran package, and its exact version, complete dependency
 population and239 final original definitions must pass the import probe.
+The older two editions require original sparseMatrixStats1.18.0 and
+DelayedMatrixStats1.28.1, installed in that order from the supplied unchanged
+MIT-licensed archives. Their profiles contain132 R packages; the1.34.0 profile
+contains130. The complete source archives include their licence notices.
 Without `--install`, preparation writes a plan only. Never install into a
 shared or existing runtime, refresh an old binding or substitute another
 edition. The binder inventories the entire unchanged private runtime, checks

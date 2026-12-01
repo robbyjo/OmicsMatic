@@ -44,6 +44,9 @@ if __name__=='__main__':
   # well; it verifies its pinned archive MD5 and reuses its own exact cache.
   run('original-genomeinfodbdata-post-link',['/bin/bash',str(a.prefix/'bin/installBiocDataPackage.sh'),'genomeinfodbdata-1.2.13'])
   run('complete-data-dependency-import-check',[str(a.prefix/'bin/Rscript'),'--vanilla','-e','stopifnot(requireNamespace("GenomeInfoDbData",quietly=TRUE))'])
+  for dependency in profile['source_dependency_install_order']:
+   original=profile['archives'][dependency]
+   run('original-dependency-'+dependency,[str(a.prefix/'bin/R'),'CMD','INSTALL','--library='+str(a.prefix/'lib/R/library'),str(assets/original['name'])])
   run('original-source',[str(a.prefix/'bin/R'),'CMD','INSTALL','--library='+str(a.prefix/'lib/R/library'),str(assets/archive)])
   run('complete-original-import-check',[str(a.prefix/'bin/Rscript'),'--vanilla',str(assets/'probe.R'),str(assets/'LOCK.json'),a.edition,str(assets/archive),str(a.out/'complete-original-import-check')])
   put(a.out/'COMPLETED.json',dict(status='INSTALLED_EXACT_ORIGINAL_SCRAN_RUNTIME_BINDING_REQUIRED',edition=a.edition,required_action='Bind the complete unchanged runtime into a NEW directory before analysis. Keep all archives, evidence and required runtimes.',scientific_analysis_performed=False,whole_goal_complete=False))

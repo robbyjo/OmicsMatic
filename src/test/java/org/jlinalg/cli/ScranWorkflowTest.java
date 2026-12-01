@@ -21,12 +21,17 @@ class ScranWorkflowTest {
         var editions=object(lock.get("editions"));assertEquals(ScranRuntime.EDITIONS,editions.keySet());
         for(String version:ScranRuntime.EDITIONS) {
             var edition=object(editions.get(version));
-            assertEquals("4.4.3",edition.get("r_version"));assertEquals(130,object(edition.get("packages")).size());
+            assertEquals("4.4.3",edition.get("r_version"));assertEquals(version.equals("1.34.0")?130:132,object(edition.get("packages")).size());
             assertEquals(version,object(edition.get("packages")).get("scran"));
             assertFalse(object(edition.get("packages")).containsKey("scDblFinder"));
             var archive=object(object(edition.get("archives")).get("scran"));
             assertEquals("scran_"+version+".tar.gz",archive.get("name"));
             assertEquals(ScranRuntime.asset("scran_"+version+".tar.gz"),fingerprint(archive,8_388_608));
+            if(!version.equals("1.34.0")) {
+                assertEquals("1.28.1",object(edition.get("packages")).get("DelayedMatrixStats"));
+                assertEquals("1.18.0",object(edition.get("packages")).get("sparseMatrixStats"));
+                assertEquals(List.of("sparseMatrixStats","DelayedMatrixStats"),strings(edition.get("source_dependency_install_order")));
+            }
         }
         assertEquals("adcae27f5a2411c86b5781c9d3d8fef4ecfd675e4e004fd1957a6747822e45d1",ScranRuntime.asset("scran_1.28.2.tar.gz").sha256());
         assertEquals("7adf3d32a8dabecc4ebe08bc076604d98a372a5330b8cef5eac8a2d63c296419",ScranRuntime.asset("scran_1.30.2.tar.gz").sha256());

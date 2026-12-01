@@ -34,6 +34,7 @@
         "data.table": "1.18.6.1",
         "datasets": "4.4.3",
         "DelayedArray": "0.32.0",
+        "DelayedMatrixStats": "1.28.1",
         "dqrng": "0.3.2",
         "edgeR": "4.4.0",
         "farver": "2.1.2",
@@ -111,6 +112,7 @@
         "sitmo": "2.0.2",
         "snow": "0.4-4",
         "SparseArray": "1.6.0",
+        "sparseMatrixStats": "1.18.0",
         "splines": "4.4.3",
         "statmod": "1.5.2",
         "stats": "4.4.3",
@@ -141,9 +143,23 @@
           "name": "scran_1.28.2.tar.gz",
           "bytes": 1802312,
           "sha256": "adcae27f5a2411c86b5781c9d3d8fef4ecfd675e4e004fd1957a6747822e45d1"
+        },
+        "sparseMatrixStats": {
+          "name": "sparseMatrixStats_1.18.0.tar.gz",
+          "bytes": 706413,
+          "sha256": "e5e090a99995246b0e93e14c11de01694e57cccec277820ae82bd0ebf915b73e"
+        },
+        "DelayedMatrixStats": {
+          "name": "DelayedMatrixStats_1.28.1.tar.gz",
+          "bytes": 274322,
+          "sha256": "408c686986840bf185b0544ccd1b2818e4e2f8e466323e77305be9ceb1bda528"
         }
       },
-      "original_definitions": 239
+      "original_definitions": 239,
+      "source_dependency_install_order": [
+        "sparseMatrixStats",
+        "DelayedMatrixStats"
+      ]
     },
     "1.30.2": {
       "r_version": "4.4.3",
@@ -177,6 +193,7 @@
         "data.table": "1.18.6.1",
         "datasets": "4.4.3",
         "DelayedArray": "0.32.0",
+        "DelayedMatrixStats": "1.28.1",
         "dqrng": "0.3.2",
         "edgeR": "4.4.0",
         "farver": "2.1.2",
@@ -254,6 +271,7 @@
         "sitmo": "2.0.2",
         "snow": "0.4-4",
         "SparseArray": "1.6.0",
+        "sparseMatrixStats": "1.18.0",
         "splines": "4.4.3",
         "statmod": "1.5.2",
         "stats": "4.4.3",
@@ -284,9 +302,23 @@
           "name": "scran_1.30.2.tar.gz",
           "bytes": 1802446,
           "sha256": "7adf3d32a8dabecc4ebe08bc076604d98a372a5330b8cef5eac8a2d63c296419"
+        },
+        "sparseMatrixStats": {
+          "name": "sparseMatrixStats_1.18.0.tar.gz",
+          "bytes": 706413,
+          "sha256": "e5e090a99995246b0e93e14c11de01694e57cccec277820ae82bd0ebf915b73e"
+        },
+        "DelayedMatrixStats": {
+          "name": "DelayedMatrixStats_1.28.1.tar.gz",
+          "bytes": 274322,
+          "sha256": "408c686986840bf185b0544ccd1b2818e4e2f8e466323e77305be9ceb1bda528"
         }
       },
-      "original_definitions": 239
+      "original_definitions": 239,
+      "source_dependency_install_order": [
+        "sparseMatrixStats",
+        "DelayedMatrixStats"
+      ]
     },
     "1.34.0": {
       "r_version": "4.4.3",
@@ -429,7 +461,8 @@
           "sha256": "3b7b4e1d827e79f063aed2c79b58f54106e059008c9dac4bcac89fb5cad625be"
         }
       },
-      "original_definitions": 239
+      "original_definitions": 239,
+      "source_dependency_install_order": []
     }
   },
   "author_exact_runtime_not_established": true,

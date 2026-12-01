@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "status": "VERIFIED_MISSING_ORIGINAL_DEPENDENCY_SETUP_FAILURES",
+  "source_commit": "4a9d61bee37a686732eb68bfc32eee67226e408a",
+  "run_id": 46584527108,
+  "url": "https://github.com/robbyjo/OmicsMatic/actions/runs/46584527108",
+  "failed_older_editions": [
+    {
+      "edition": "1.28.2",
+      "exit_code": 3,
+      "original_stderr": "ERROR: dependency \u2018DelayedMatrixStats\u2019 is not available for package \u2018scran\u2019\n* removing \u2018/home/runner/work/_temp/scran-runtime/lib/R/library/scran\u2019\n",
+      "artifact": {
+        "name": "scran-editions-tests-1.28.2-46584527108.zip",
+        "bytes": 44117,
+        "sha256": "a141461325501f7c58b0e7c4701e92ed913742696c3c2317b944d17a614473fa"
+      },
+      "analysis_performed": false,
+      "completed_operation": false
+    },
+    {
+      "edition": "1.30.2",
+      "exit_code": 3,
+      "original_stderr": "ERROR: dependency \u2018DelayedMatrixStats\u2019 is not available for package \u2018scran\u2019\n* removing \u2018/home/runner/work/_temp/scran-runtime/lib/R/library/scran\u2019\n",
+      "artifact": {
+        "name": "scran-editions-tests-1.30.2-46584527108.zip",
+        "bytes": 44145,
+        "sha256": "cc65ad729f5beafb64e1fa0d4161da916b75f2e06874b4b9fca215ab573feb23"
+      },
+      "analysis_performed": false,
+      "completed_operation": false
+    }
+  ],
+  "remaining_134_job_at_diagnosis": "in_progress; polled separately, never restarted for observation failure",
+  "cause": "The R4.4.3 bootstrap contains neither DelayedMatrixStats nor sparseMatrixStats, which the older original scran sources require.",
+  "correction": "Install pinned unchanged sparseMatrixStats1.18.0 and DelayedMatrixStats1.28.1 into new older-edition private runtimes. Keep1.34.0 at its original130 packages. New runtime qualification is required; this diagnosis admits no result.",
+  "source_patched": false,
+  "catalog_credit": 0,
+  "whole_goal_complete": false
+}
