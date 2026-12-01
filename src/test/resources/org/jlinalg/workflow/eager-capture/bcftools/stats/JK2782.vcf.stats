@@ -1,0 +1,129 @@
+# This file was produced by bcftools stats (1.12+htslib-1.12) and can be plotted using plot-vcfstats.
+# The command line was:	bcftools stats  -F Mammoth_MT_Krause.fasta JK2782.unifiedgenotyper.vcf.gz
+#
+# Definition of sets:
+# ID	[2]id	[3]tab-separated file names
+ID	0	JK2782.unifiedgenotyper.vcf.gz
+# SN, Summary numbers:
+#   number of records   .. number of data rows in the VCF
+#   number of no-ALTs   .. reference-only sites, ALT is either "." or identical to REF
+#   number of SNPs      .. number of rows with a SNP
+#   number of MNPs      .. number of rows with a MNP, such as CC>TT
+#   number of indels    .. number of rows with an indel
+#   number of others    .. number of rows with other type, for example a symbolic allele or
+#                          a complex substitution, such as ACT>TCGA
+#   number of multiallelic sites     .. number of rows with multiple alternate alleles
+#   number of multiallelic SNP sites .. number of rows with multiple alternate alleles, all SNPs
+# 
+#   Note that rows containing multiple types will be counted multiple times, in each
+#   counter. For example, a row with a SNP and an indel increments both the SNP and
+#   the indel counter.
+# 
+# SN	[2]id	[3]key	[4]value
+SN	0	number of samples:	1
+SN	0	number of records:	16770
+SN	0	number of no-ALTs:	16665
+SN	0	number of SNPs:	105
+SN	0	number of MNPs:	0
+SN	0	number of indels:	0
+SN	0	number of others:	0
+SN	0	number of multiallelic sites:	0
+SN	0	number of multiallelic SNP sites:	0
+# TSTV, transitions/transversions:
+# TSTV	[2]id	[3]ts	[4]tv	[5]ts/tv	[6]ts (1st ALT)	[7]tv (1st ALT)	[8]ts/tv (1st ALT)
+TSTV	0	94	11	8.55	94	11	8.55
+# ICS, Indel context summary:
+# ICS	[2]id	[3]repeat-consistent	[4]repeat-inconsistent	[5]not applicable	[6]c/(c+i) ratio
+ICS	0	0	0	0	0.0000
+# ICL, Indel context by length:
+# ICL	[2]id	[3]length of repeat element	[4]repeat-consistent deletions)	[5]repeat-inconsistent deletions	[6]consistent insertions	[7]inconsistent insertions	[8]c/(c+i) ratio
+ICL	0	2	0	0	0	0	0.0000
+ICL	0	3	0	0	0	0	0.0000
+ICL	0	4	0	0	0	0	0.0000
+ICL	0	5	0	0	0	0	0.0000
+ICL	0	6	0	0	0	0	0.0000
+ICL	0	7	0	0	0	0	0.0000
+ICL	0	8	0	0	0	0	0.0000
+ICL	0	9	0	0	0	0	0.0000
+ICL	0	10	0	0	0	0	0.0000
+# SiS, Singleton stats:
+# SiS	[2]id	[3]allele count	[4]number of SNPs	[5]number of transitions	[6]number of transversions	[7]number of indels	[8]repeat-consistent	[9]repeat-inconsistent	[10]not applicable
+SiS	0	1	74	67	7	0	0	0	0
+# AF, Stats by non-reference allele frequency:
+# AF	[2]id	[3]allele frequency	[4]number of SNPs	[5]number of transitions	[6]number of transversions	[7]number of indels	[8]repeat-consistent	[9]repeat-inconsistent	[10]not applicable
+AF	0	0.000000	74	67	7	0	0	0	0
+AF	0	0.990000	31	27	4	0	0	0	0
+# QUAL, Stats by quality
+# QUAL	[2]id	[3]Quality	[4]number of SNPs	[5]number of transitions (1st ALT)	[6]number of transversions (1st ALT)	[7]number of indels
+QUAL	0	4.6	35	34	1	0
+QUAL	0	6.7	20	16	4	0
+QUAL	0	10.2	1	1	0	0
+QUAL	0	11.8	1	1	0	0
+QUAL	0	12.7	1	1	0	0
+QUAL	0	12.9	1	1	0	0
+QUAL	0	13.7	8	7	1	0
+QUAL	0	15.8	1	0	1	0
+QUAL	0	18.8	2	2	0	0
+QUAL	0	24.7	1	1	0	0
+QUAL	0	27.7	3	2	1	0
+QUAL	0	30.7	3	3	0	0
+QUAL	0	32.7	1	1	0	0
+QUAL	0	33.7	4	4	0	0
+QUAL	0	36.7	1	1	0	0
+QUAL	0	52.7	6	6	0	0
+QUAL	0	58.7	1	1	0	0
+QUAL	0	92.2	2	2	0	0
+QUAL	0	119.7	1	0	1	0
+QUAL	0	128.0	1	1	0	0
+QUAL	0	132.0	2	1	1	0
+QUAL	0	171.9	3	3	0	0
+QUAL	0	209.8	1	1	0	0
+QUAL	0	244.8	1	0	1	0
+QUAL	0	291.7	1	1	0	0
+QUAL	0	330.7	1	1	0	0
+QUAL	0	411.7	1	1	0	0
+QUAL	0	451.7	1	1	0	0
+# IDD, InDel distribution:
+# IDD	[2]id	[3]length (deletions negative)	[4]number of sites	[5]number of genotypes	[6]mean VAF
+# ST, Substitution types:
+# ST	[2]id	[3]type	[4]count
+ST	0	A>C	2
+ST	0	A>G	5
+ST	0	A>T	1
+ST	0	C>A	3
+ST	0	C>G	1
+ST	0	C>T	49
+ST	0	G>A	28
+ST	0	G>C	1
+ST	0	G>T	1
+ST	0	T>A	2
+ST	0	T>C	12
+ST	0	T>G	0
+# DP, Depth distribution
+# DP	[2]id	[3]bin	[4]number of genotypes	[5]fraction of genotypes (%)	[6]number of sites	[7]fraction of sites (%)
+DP	0	1	0	0.000000	1417	8.913071
+DP	0	2	0	0.000000	1980	12.454397
+DP	0	3	0	0.000000	2195	13.806768
+DP	0	4	0	0.000000	2327	14.637061
+DP	0	5	0	0.000000	2113	13.290980
+DP	0	6	0	0.000000	1615	10.158511
+DP	0	7	0	0.000000	1000	6.290099
+DP	0	8	0	0.000000	965	6.069946
+DP	0	9	0	0.000000	697	4.384199
+DP	0	10	0	0.000000	489	3.075859
+DP	0	11	0	0.000000	266	1.673166
+DP	0	12	0	0.000000	193	1.213989
+DP	0	13	0	0.000000	152	0.956095
+DP	0	14	0	0.000000	113	0.710781
+DP	0	15	0	0.000000	63	0.396276
+DP	0	16	0	0.000000	50	0.314505
+DP	0	17	0	0.000000	63	0.396276
+DP	0	18	0	0.000000	41	0.257894
+DP	0	19	0	0.000000	52	0.327085
+DP	0	20	0	0.000000	21	0.132092
+DP	0	21	0	0.000000	26	0.163543
+DP	0	22	0	0.000000	13	0.081771
+DP	0	23	0	0.000000	21	0.132092
+DP	0	24	0	0.000000	15	0.094351
+DP	0	25	0	0.000000	9	0.056611
+DP	0	26	0	0.000000	2	0.012580

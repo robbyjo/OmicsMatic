@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "status": "PASS_WINDOWS_NATIVE_EAGER_CAPTURE_SELECTED_DATA_CONTRACTS",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "java": "Eclipse Temurin 21.0.4+7",
+  "gradle": "9.7.1",
+  "tests": [
+    {
+      "name": "org.jlinalg.cli.NfcoreEagerCaptureVcfTest",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "org.jlinalg.cli.NfcoreEagerReadFilterTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "org.jlinalg.cli.NfcoreEagerScreeningReadsTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0
+    }
+  ],
+  "total_tests": 23,
+  "packaged": {
+    "status": "PASS_PACKAGED_NATIVE_CAPTURE_COMPONENT",
+    "checks": 4,
+    "outcomes": [
+      {
+        "case": "whole-original-cohort",
+        "expected_exit": 0,
+        "actual_exit": 0
+      },
+      {
+        "case": "missing-original-input",
+        "expected_exit": 3,
+        "actual_exit": 3
+      },
+      {
+        "case": "invalid-request",
+        "expected_exit": 2,
+        "actual_exit": 2
+      }
+    ],
+    "producing_jar": {
+      "bytes": 245009599,
+      "sha256": "210f0124e0eda4d9e0277b71ef38113d0944253d1bf1f5bde0359b0f8a6d26bb"
+    },
+    "complete_original_rows": 50310,
+    "original_runtime_executed": false,
+    "full_eager_workflow_admitted": false,
+    "new_tool_credit": 0
+  },
+  "compiled_main_classes_matched_jar": 8166,
+  "source_files": {
+    "docs/eager-capture-audit-development.md": {
+      "bytes": 3166,
+      "sha256": "feb1ca07aa7dd6efe68504c7209e8f7c9d9a447006d7ed3014059d5f61a7f224"
+    },
+    "src/main/java/org/jlinalg/cli/NfcoreEagerCaptureAuditCli.java": {
+      "bytes": 8198,
+      "sha256": "1607e4b4fc83918228b6d63eb866003607a2a22c7fc2fb0901fb876607096623"
+    },
+    "src/main/java/org/jlinalg/workflow/NfcoreEagerCaptureVcf.java": {
+      "bytes": 17643,
+      "sha256": "f539f2b9c4fa01cc0380a645486a269d735352e7cd6eefab9563d085215c34ec"
+    },
+    "src/test/java/org/jlinalg/cli/NfcoreEagerCaptureVcfTest.java": {
+      "bytes": 16817,
+      "sha256": "bfef3779a78fb84bb8230c1b95edaa21b983fcbed52b35475c21239107a45b36"
+    },
+    "src/test/resources/org/jlinalg/workflow/eager-capture/.gitattributes": {
+      "bytes": 147,
+      "sha256": "ea630d521afae8be7d65b2bc986f894574a5a334ad9a0a0f067fcd821af57afc"
+    },
+    "src/test/resources/org/jlinalg/workflow/eager-capture/EXPECTED.json": {
+      "bytes": 2937,
+      "sha256": "53e62eb302df562440d80e58ed67bb65635ec6c542d0fa5e0c3dee6a305796fd"
+    },
+    "src/test/resources/org/jlinalg/workflow/eager-capture/README.md": {
+      "bytes": 963,
+      "sha256": "abe126f6b82bbe6b4750735f87c120dc702e4751f491cca85d9d7f98d9df6d17"
+    },
+    "src/test/resources/org/jlinalg/workflow/eager-capture/SOURCE.json": {
+      "bytes": 2437,
+      "sha256": "14e5ef5015c73e2b8e949b1511b5e512c5cb9fe0b43657762966ef917c5d0343"
+    },
+    "src/test/resources/org/jlinalg/workflow/eager-capture/bcftools/stats/JK2782.vcf.stats": {
+      "bytes": 4702,
+      "sha256": "fa0b4e7e3bb520b42ac0ab3a8fb48b707467db89cf9d3cc1bb7052ce1f4d6f58"
+    },
+    "src/test/resources/org/jlinalg/workflow/eager-capture/bcftools/stats/JK2802.vcf.stats": {
+      "bytes": 4866,
+      "sha256": "28ff7f4e24bda55a8122705117b5c618938925cb5c874cd0ad70e46146479ce5"
+    },
+    "src/test/resources/org/jlinalg/workflow/eager-capture/bcftools/stats/QC_VARIANT.vcf.stats": {
+      "bytes": 5495,
+      "sha256": "172783221dd56919753bc54a8337d2efd83f804e3dc79e466e591b1cdd676c88"
+    },
+    "src/test/resources/org/jlinalg/workflow/eager-capture/genotyping/JK2782.unifiedgenotyper.vcf.gz": {
+      "bytes": 74349,
+      "sha256": "98e4abc1b91e6fd2d3a98ed5f2c47df09be92da5ebcbd58e7a23feb81d406aed"
+    },
+    "src/test/resources/org/jlinalg/workflow/eager-capture/genotyping/JK2802.unifiedgenotyper.vcf.gz": {
+      "bytes": 78686,
+      "sha256": "ee42d81aa680ead29fcf1ad50a90ed04db3398a89b1c2cd19655f70c27e49d3e"
+    },
+    "src/test/resources/org/jlinalg/workflow/eager-capture/genotyping/QC_VARIANT.unifiedgenotyper.vcf.gz": {
+      "bytes": 65409,
+      "sha256": "76b2f1e0b3ac762d57320196182f91808905b5d213ee28258bce19b1806810a6"
+    },
+    "src/test/resources/org/jlinalg/workflow/eager-capture/inputs/QC_VARIANT.complete-windows.fastq.gz": {
+      "bytes": 96820,
+      "sha256": "138e7eea7dc56ccf35f1cac83861db25bb987b39532fd4aabadf989825c9b1f0"
+    },
+    "src/test/resources/org/jlinalg/workflow/eager-capture/inputs/design.tsv": {
+      "bytes": 1025,
+      "sha256": "21aa92fec73ce9e2e04d35c3e1f3a7be3e64b81b97002ba1e3afa0e84b58b02b"
+    },
+    "src/test/resources/org/jlinalg/workflow/eager-capture/inputs/fasta.fasta": {
+      "bytes": 17077,
+      "sha256": "ad3bb60b81ea101578b63f9cc438fbff8e939374142492f779d6627d16d5d75e"
+    },
+    "src/test/resources/org/jlinalg/workflow/eager-capture/synthetic-control-truth.json": {
+      "bytes": 761,
+      "sha256": "805edc24bda3a111e3e4d6615b8b6e044e6b120f3a99a0dbbd9e4a7b44f037fa"
+    },
+    "tools/literature/eager_capture_package.py": {
+      "bytes": 4453,
+      "sha256": "286e6e179e7bf4cf6fce1b7a5f5c0e89313f8d85f4cfa65645bf5243029e4edc"
+    },
+    "tools/literature/eager_capture_reference.py": {
+      "bytes": 5059,
+      "sha256": "de4259cefee720721bf782cc678fc267cee37efd286e723bf87ee2dd134502a9"
+    },
+    "tools/literature/record_eager_capture_validation.py": {
+      "bytes": 4725,
+      "sha256": "23968215c6c7747dc68401ff2780a23aff8e4d60adebed8316507b30aca68d6e"
+    }
+  },
+  "independent_reference": {
+    "rows": 50310,
+    "samples": 3,
+    "original_file_pins": 9,
+    "synthetic_reads": 16696
+  },
+  "original_execution_repeated": false,
+  "licensed_program_included": false,
+  "full_eager_workflow_admitted": false,
+  "linux_component_qualified": false,
+  "biological_result_admitted": false,
+  "new_tool_credit": 0,
+  "catalog": {
+    "papers": 250,
+    "scoped_families": 203,
+    "native": 37,
+    "upstream": 166,
+    "reviewed_uses": 2079,
+    "pending_uses": 665,
+    "whole_goal_complete": false
+  },
+  "corrected_development_failure": "Initial compilation refused a missing exception serialVersionUID under -Werror; fixed and all final checks rerun.",
+  "warnings": [
+    "Selected complete diploid SNP/all-reference output profile only.",
+    "No UG likelihood model, runtime authentication, complete EAGER workflow or author/biological equivalence.",
+    "Missing input or unsupported profile: SKIP3/exit3; skip dependent assessment and supply exact permitted inputs.",
+    "Invalid data, integrity, capacity or interruption: FAIL2/exit2; diagnose before a new output.",
+    "Preserve original no-calls and AD=0 with positive DP."
+  ]
+}

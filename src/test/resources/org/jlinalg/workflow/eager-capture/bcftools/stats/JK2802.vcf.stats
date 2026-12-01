@@ -1,0 +1,137 @@
+# This file was produced by bcftools stats (1.12+htslib-1.12) and can be plotted using plot-vcfstats.
+# The command line was:	bcftools stats  -F Mammoth_MT_Krause.fasta JK2802.unifiedgenotyper.vcf.gz
+#
+# Definition of sets:
+# ID	[2]id	[3]tab-separated file names
+ID	0	JK2802.unifiedgenotyper.vcf.gz
+# SN, Summary numbers:
+#   number of records   .. number of data rows in the VCF
+#   number of no-ALTs   .. reference-only sites, ALT is either "." or identical to REF
+#   number of SNPs      .. number of rows with a SNP
+#   number of MNPs      .. number of rows with a MNP, such as CC>TT
+#   number of indels    .. number of rows with an indel
+#   number of others    .. number of rows with other type, for example a symbolic allele or
+#                          a complex substitution, such as ACT>TCGA
+#   number of multiallelic sites     .. number of rows with multiple alternate alleles
+#   number of multiallelic SNP sites .. number of rows with multiple alternate alleles, all SNPs
+# 
+#   Note that rows containing multiple types will be counted multiple times, in each
+#   counter. For example, a row with a SNP and an indel increments both the SNP and
+#   the indel counter.
+# 
+# SN	[2]id	[3]key	[4]value
+SN	0	number of samples:	1
+SN	0	number of records:	16770
+SN	0	number of no-ALTs:	16620
+SN	0	number of SNPs:	150
+SN	0	number of MNPs:	0
+SN	0	number of indels:	0
+SN	0	number of others:	0
+SN	0	number of multiallelic sites:	0
+SN	0	number of multiallelic SNP sites:	0
+# TSTV, transitions/transversions:
+# TSTV	[2]id	[3]ts	[4]tv	[5]ts/tv	[6]ts (1st ALT)	[7]tv (1st ALT)	[8]ts/tv (1st ALT)
+TSTV	0	139	11	12.64	139	11	12.64
+# ICS, Indel context summary:
+# ICS	[2]id	[3]repeat-consistent	[4]repeat-inconsistent	[5]not applicable	[6]c/(c+i) ratio
+ICS	0	0	0	0	0.0000
+# ICL, Indel context by length:
+# ICL	[2]id	[3]length of repeat element	[4]repeat-consistent deletions)	[5]repeat-inconsistent deletions	[6]consistent insertions	[7]inconsistent insertions	[8]c/(c+i) ratio
+ICL	0	2	0	0	0	0	0.0000
+ICL	0	3	0	0	0	0	0.0000
+ICL	0	4	0	0	0	0	0.0000
+ICL	0	5	0	0	0	0	0.0000
+ICL	0	6	0	0	0	0	0.0000
+ICL	0	7	0	0	0	0	0.0000
+ICL	0	8	0	0	0	0	0.0000
+ICL	0	9	0	0	0	0	0.0000
+ICL	0	10	0	0	0	0	0.0000
+# SiS, Singleton stats:
+# SiS	[2]id	[3]allele count	[4]number of SNPs	[5]number of transitions	[6]number of transversions	[7]number of indels	[8]repeat-consistent	[9]repeat-inconsistent	[10]not applicable
+SiS	0	1	110	101	9	0	0	0	0
+# AF, Stats by non-reference allele frequency:
+# AF	[2]id	[3]allele frequency	[4]number of SNPs	[5]number of transitions	[6]number of transversions	[7]number of indels	[8]repeat-consistent	[9]repeat-inconsistent	[10]not applicable
+AF	0	0.000000	110	101	9	0	0	0	0
+AF	0	0.990000	40	38	2	0	0	0	0
+# QUAL, Stats by quality
+# QUAL	[2]id	[3]Quality	[4]number of SNPs	[5]number of transitions (1st ALT)	[6]number of transversions (1st ALT)	[7]number of indels
+QUAL	0	3.9	1	0	1	0
+QUAL	0	4.6	47	44	3	0
+QUAL	0	5.3	1	1	0	0
+QUAL	0	6.0	1	1	0	0
+QUAL	0	6.7	25	22	3	0
+QUAL	0	7.6	2	1	1	0
+QUAL	0	9.1	1	1	0	0
+QUAL	0	10.2	1	0	1	0
+QUAL	0	11.8	1	1	0	0
+QUAL	0	12.0	1	1	0	0
+QUAL	0	13.7	18	17	1	0
+QUAL	0	15.8	1	1	0	0
+QUAL	0	17.8	1	1	0	0
+QUAL	0	18.8	2	2	0	0
+QUAL	0	20.8	1	1	0	0
+QUAL	0	23.7	1	1	0	0
+QUAL	0	24.7	7	7	0	0
+QUAL	0	25.7	1	1	0	0
+QUAL	0	27.7	2	2	0	0
+QUAL	0	28.7	1	1	0	0
+QUAL	0	30.7	4	4	0	0
+QUAL	0	33.7	3	3	0	0
+QUAL	0	36.7	4	4	0	0
+QUAL	0	52.7	3	3	0	0
+QUAL	0	70.7	1	1	0	0
+QUAL	0	75.2	1	1	0	0
+QUAL	0	79.7	1	1	0	0
+QUAL	0	92.2	6	5	1	0
+QUAL	0	112.7	1	1	0	0
+QUAL	0	131.0	1	1	0	0
+QUAL	0	132.0	2	2	0	0
+QUAL	0	195.8	1	1	0	0
+QUAL	0	205.8	1	1	0	0
+QUAL	0	211.8	2	2	0	0
+QUAL	0	251.8	2	2	0	0
+QUAL	0	287.7	1	1	0	0
+# IDD, InDel distribution:
+# IDD	[2]id	[3]length (deletions negative)	[4]number of sites	[5]number of genotypes	[6]mean VAF
+# ST, Substitution types:
+# ST	[2]id	[3]type	[4]count
+ST	0	A>C	1
+ST	0	A>G	6
+ST	0	A>T	0
+ST	0	C>A	3
+ST	0	C>G	0
+ST	0	C>T	81
+ST	0	G>A	41
+ST	0	G>C	1
+ST	0	G>T	6
+ST	0	T>A	0
+ST	0	T>C	11
+ST	0	T>G	0
+# DP, Depth distribution
+# DP	[2]id	[3]bin	[4]number of genotypes	[5]fraction of genotypes (%)	[6]number of sites	[7]fraction of sites (%)
+DP	0	1	0	0.000000	2026	12.840664
+DP	0	2	0	0.000000	1743	11.047028
+DP	0	3	0	0.000000	1998	12.663202
+DP	0	4	0	0.000000	1929	12.225884
+DP	0	5	0	0.000000	1814	11.497021
+DP	0	6	0	0.000000	1502	9.519584
+DP	0	7	0	0.000000	1248	7.909748
+DP	0	8	0	0.000000	865	5.482317
+DP	0	9	0	0.000000	586	3.714032
+DP	0	10	0	0.000000	486	3.080238
+DP	0	11	0	0.000000	377	2.389403
+DP	0	12	0	0.000000	270	1.711244
+DP	0	13	0	0.000000	291	1.844340
+DP	0	14	0	0.000000	138	0.874636
+DP	0	15	0	0.000000	135	0.855622
+DP	0	16	0	0.000000	106	0.671822
+DP	0	17	0	0.000000	57	0.361263
+DP	0	18	0	0.000000	53	0.335911
+DP	0	19	0	0.000000	38	0.240842
+DP	0	20	0	0.000000	25	0.158448
+DP	0	21	0	0.000000	18	0.114083
+DP	0	22	0	0.000000	6	0.038028
+DP	0	23	0	0.000000	8	0.050704
+DP	0	24	0	0.000000	37	0.234504
+DP	0	25	0	0.000000	13	0.082393
+DP	0	26	0	0.000000	9	0.057041
