@@ -10,7 +10,9 @@ saved-result verification and fresh original replay. The supported unmodified
 2.2.2 cohort profile is now
 [qualified](gwama-workflow-validation/QUALIFICATION.json) on Windows and Linux;
 all 22 Windows control bundles also passed verification on Linux. See the
-[workflow guide](../gwama-workflows.md). Catalog admission remains separate.
+[workflow guide](../gwama-workflows.md). The separately validated
+[catalog admission](../gwama-catalog.md) adds one upstream family and three
+source-reviewed uses; the native helpers earn no additional family credit.
 
 Still required before broader paper-reproduction claims:
 
@@ -19,9 +21,11 @@ Still required before broader paper-reproduction claims:
 - Declare the actual author cohort, commands and external preparation or
   postprocessing steps. P074's LDSC/MAF/sensitivity rules and P105's separate
   METAL and replication steps are not inferred by the GWAMA cohort interface.
-- Admit the source-bound paper-use reviews through the catalog workflow before
-  adding catalog coverage credit. Qualification alone adds no catalog family
-  or primary-review count.
+
+Catalog review preserves all three reported editions, including P128's unresolved
+2.1 requirement, and every preceding review and unrelated provider/use. The
+workflow qualification record itself retains zero catalog credit for that
+earlier qualification phase; credit is assigned by the separate catalog proof.
 
 The intended runtime profile is the unmodified original GWAMA 2.2.2 program.
 Its stale `2.1` analysis-log label does not establish availability of historical

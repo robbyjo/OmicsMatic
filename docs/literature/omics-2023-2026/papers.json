@@ -29988,12 +29988,59 @@
         "matched_text": "GWAMA",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "2.2.2",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "3cbbfab2f9015095347d6557f098f338b36571dd5e1252cb54a2fa6baa0e21dd",
-        "use_summary": "GWAS meta-analysis.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12807872/ (section: Methods / Meta-analysis)"
+        "use_summary": "Combined GWAS summaries with GWAMA2.2.2 fixed-effects inverse-variance meta-analysis after study-specific LDSC-intercept SE inflation; used random effects as sensitivity analysis for heterogeneous lead variants, with separate ancestry/sex strata and MAF-by-study-count postfilters.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12807872/ (section: Methods / Meta-analysis)",
+        "implementation_scope_note": "LDSC-intercept SE inflation is separate from GWAMA genomic-control flags. Preserve the MAF0.001 boundary, the single-study versus <=3-study exclusions and the literal0.05/261 sensitivity rule. Exact author commands, input strata, aggregate MAF construction, QC, lead selection and sex interaction require explicit inputs/settings; no default or biological replication is inferred.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 68,
+            "section": "Code availability",
+            "paragraph_sha256": "002257e696ef36f9d35543759534a5477765d35d67c2b0d8ce1f35a3b2b0a4a7"
+          },
+          {
+            "paragraph_index": 76,
+            "section": "Associated Data / Data Availability Statement",
+            "paragraph_sha256": "002257e696ef36f9d35543759534a5477765d35d67c2b0d8ce1f35a3b2b0a4a7"
+          }
+        ],
+        "source_role_qualification": {
+          "index": 38,
+          "reported_version": "2.2.2",
+          "reported_model": "fixed-effects inverse-variance; random-effects sensitivity for heterogeneous lead variants",
+          "reported_se_adjustment": "Multiply each study SE by sqrt(LDSC intercept) only when the intercept exceeds1.",
+          "reported_postfilters": "For MAF>=0.001 exclude variants present in only one study; for MAF<0.001 exclude variants present in three or fewer studies.",
+          "reported_heterogeneity_sensitivity": "Lead variants with heterogeneity q value <0.05/261; paper prints0.0002.",
+          "reported_strata": "Multi-ancestry, ancestry-stratified and sex-stratified analyses; combine all sex-stratified X-chromosome results.",
+          "reported_command_options": null,
+          "use_summary": "Combined GWAS summaries with GWAMA2.2.2 fixed-effects inverse-variance meta-analysis after study-specific LDSC-intercept SE inflation; used random effects as sensitivity analysis for heterogeneous lead variants, with separate ancestry/sex strata and MAF-by-study-count postfilters.",
+          "implementation_scope_note": "LDSC-intercept SE inflation is separate from GWAMA genomic-control flags. Preserve the MAF0.001 boundary, the single-study versus <=3-study exclusions and the literal0.05/261 sensitivity rule. Exact author commands, input strata, aggregate MAF construction, QC, lead selection and sex interaction require explicit inputs/settings; no default or biological replication is inferred.",
+          "primary_paragraph_sha256": "3cbbfab2f9015095347d6557f098f338b36571dd5e1252cb54a2fa6baa0e21dd",
+          "supporting_paragraphs": [
+            {
+              "paragraph_index": 68,
+              "paragraph_sha256": "002257e696ef36f9d35543759534a5477765d35d67c2b0d8ce1f35a3b2b0a4a7"
+            },
+            {
+              "paragraph_index": 76,
+              "paragraph_sha256": "002257e696ef36f9d35543759534a5477765d35d67c2b0d8ce1f35a3b2b0a4a7"
+            }
+          ],
+          "selected_profile": "GWAMA222_UNMODIFIED_GNU_STATIC_X64_V1",
+          "selected_runtime_edition": "2.2.2",
+          "selected_source_archive_sha256": "f0e1f9d4bb739aa344ee7215c76d79ea22302bc18f7f318598ca95486f89ae8a",
+          "reported_edition_matches_selected_runtime": true,
+          "historical_author_runtime_qualified": false,
+          "reported_21_dependent_analysis_status": "NOT_A_REPORTED_21_ANALYSIS",
+          "new_analysis_profile_requires_explicit_choice": true,
+          "qualification": "docs/literature/gwama-workflow-validation/QUALIFICATION.json",
+          "exact_author_recipe_qualified": false,
+          "whole_paper_reproduced": false,
+          "remaining_scope": "Selected2.2.2 matches the reported edition. Supply actual ancestry/sex/X strata and prepared summaries; study LDSC SE inflation, aggregate MAF and study-count exclusions, lead selection and literal0.05/261 random-effects sensitivity membership remain explicit separate steps. No BH rule, rounded0.0002 cutoff or command defaults are inferred."
+        }
       },
       {
         "tool_id": "ldpred",
@@ -42643,12 +42690,37 @@
         "matched_text": "GWAMA",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "53c8275eca16c182893cc6465c6ab8eae55c45a7e263ff4869f500bda9b2f35f",
-        "use_summary": "GWAS meta-analysis.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703676/ (section: Methods / Replication of significant associations and EAS-specific meta-analysis)"
+        "use_summary": "Used the GWAMA random-effects model to evaluate heterogeneity in discovery/replication GWAS meta-analysis; METAL supplied the separately described fixed-effects inverse-variance combination and Cochran Q assessment.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703676/ (section: Methods / Replication of significant associations and EAS-specific meta-analysis)",
+        "implementation_scope_note": "The GWAMA edition, exact random-effects estimator and command settings are unreported. Keep METAL fixed-effects results and the at-least-two-study directional replication rule distinct. Selecting an explicit GWAMA runtime for new analyses does not resolve the historical edition or reproduce the author replication procedure.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "index": 41,
+          "reported_version": null,
+          "reported_model": "random effects; estimator and command options not reported",
+          "reported_distinct_fixed_effects_provider": "METAL",
+          "reported_replication_rule": "Same-direction nominal replication P<0.05 in at least two replication GWASs.",
+          "reported_command_options": null,
+          "use_summary": "Used the GWAMA random-effects model to evaluate heterogeneity in discovery/replication GWAS meta-analysis; METAL supplied the separately described fixed-effects inverse-variance combination and Cochran Q assessment.",
+          "implementation_scope_note": "The GWAMA edition, exact random-effects estimator and command settings are unreported. Keep METAL fixed-effects results and the at-least-two-study directional replication rule distinct. Selecting an explicit GWAMA runtime for new analyses does not resolve the historical edition or reproduce the author replication procedure.",
+          "primary_paragraph_sha256": "53c8275eca16c182893cc6465c6ab8eae55c45a7e263ff4869f500bda9b2f35f",
+          "supporting_paragraphs": [],
+          "selected_profile": "GWAMA222_UNMODIFIED_GNU_STATIC_X64_V1",
+          "selected_runtime_edition": "2.2.2",
+          "selected_source_archive_sha256": "f0e1f9d4bb739aa344ee7215c76d79ea22302bc18f7f318598ca95486f89ae8a",
+          "reported_edition_matches_selected_runtime": false,
+          "historical_author_runtime_qualified": false,
+          "reported_21_dependent_analysis_status": "NOT_A_REPORTED_21_ANALYSIS",
+          "new_analysis_profile_requires_explicit_choice": true,
+          "qualification": "docs/literature/gwama-workflow-validation/QUALIFICATION.json",
+          "exact_author_recipe_qualified": false,
+          "whole_paper_reproduced": false,
+          "remaining_scope": "The paper reports GWAMA random effects without edition, estimator or command details. Explicit selection of current2.2.2 for new analyses is not historical verification. METAL fixed-effects/Q and same-direction nominal replication in at least two GWASs remain distinct procedures."
+        }
       },
       {
         "tool_id": "king",
@@ -50817,12 +50889,60 @@
         "matched_text": "GWAMA",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "2.1",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "d5828c24dba3959de3495f19672bffca551b5215e60b64e52e7e954598f638eb",
-        "use_summary": "GWAS meta-analysis.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553296/ (section: Methods / PRS development)"
+        "use_summary": "Used GWAMA2.1 to combine Japanese/South Korean GWASs, to combine EADB/FinnGen European summaries for PRS-CSx, and for the summary-statistic meta-analysis PRS strategy before PRSice2/LDPred2.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553296/ (section: Methods / PRS development)",
+        "implementation_scope_note": "The three contexts share a reported GWAMA2.1 label; their fixed/random models, weighting details, allele policies and commands are unreported. Keep ancestry/dataset membership and no-overlap requirements explicit. Current2.2.2 source has a stale2.1 analysis-log string, which does not establish an authentic historical2.1 runtime. PRS construction, scaling, APOE exclusion and weighted score summation are separate downstream procedures.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 41,
+            "section": "Methods / PRS development / PRS-CSx",
+            "paragraph_sha256": "d9f70f6285f82bad7f3917c75ba55ae4e0501177bfd7bfa6e3343cef8cb6d832"
+          },
+          {
+            "paragraph_index": 43,
+            "section": "Methods / PRS evaluation in the ADSP dataset",
+            "paragraph_sha256": "b2ce9d3e449bc1570ade5a2c89eeb0c8ffcc8f2bd4e4128a26ed67715af061de"
+          }
+        ],
+        "source_role_qualification": {
+          "index": 37,
+          "reported_version": "2.1",
+          "reported_model": null,
+          "reported_command_options": null,
+          "reported_contexts": [
+            "Combine the relatively small Japanese and South Korean GWASs before PRS construction.",
+            "Combine EADB and FinnGen European summaries to provide one European dataset to PRS-CSx.",
+            "Combine summary statistics in the meta-analysis PRS strategy before PRSice2/LDPred2."
+          ],
+          "use_summary": "Used GWAMA2.1 to combine Japanese/South Korean GWASs, to combine EADB/FinnGen European summaries for PRS-CSx, and for the summary-statistic meta-analysis PRS strategy before PRSice2/LDPred2.",
+          "implementation_scope_note": "The three contexts share a reported GWAMA2.1 label; their fixed/random models, weighting details, allele policies and commands are unreported. Keep ancestry/dataset membership and no-overlap requirements explicit. Current2.2.2 source has a stale2.1 analysis-log string, which does not establish an authentic historical2.1 runtime. PRS construction, scaling, APOE exclusion and weighted score summation are separate downstream procedures.",
+          "primary_paragraph_sha256": "d5828c24dba3959de3495f19672bffca551b5215e60b64e52e7e954598f638eb",
+          "supporting_paragraphs": [
+            {
+              "paragraph_index": 41,
+              "paragraph_sha256": "d9f70f6285f82bad7f3917c75ba55ae4e0501177bfd7bfa6e3343cef8cb6d832"
+            },
+            {
+              "paragraph_index": 43,
+              "paragraph_sha256": "b2ce9d3e449bc1570ade5a2c89eeb0c8ffcc8f2bd4e4128a26ed67715af061de"
+            }
+          ],
+          "selected_profile": "GWAMA222_UNMODIFIED_GNU_STATIC_X64_V1",
+          "selected_runtime_edition": "2.2.2",
+          "selected_source_archive_sha256": "f0e1f9d4bb739aa344ee7215c76d79ea22302bc18f7f318598ca95486f89ae8a",
+          "reported_edition_matches_selected_runtime": false,
+          "historical_author_runtime_qualified": false,
+          "reported_21_dependent_analysis_status": "SKIP3_AUTHENTIC_HISTORICAL_21_UNRESOLVED",
+          "new_analysis_profile_requires_explicit_choice": true,
+          "qualification": "docs/literature/gwama-workflow-validation/QUALIFICATION.json",
+          "exact_author_recipe_qualified": false,
+          "whole_paper_reproduced": false,
+          "remaining_scope": "SKIP3 for the reported historical GWAMA2.1 analysis until an authentic permitted runtime/source profile is separately resolved and qualified. Never infer2.1 from current2.2.2 log text. Japanese/Korean, EADB/FinnGen and meta-PRS summary combinations remain distinct; PRS construction, scaling and APOE exclusions remain separate."
+        }
       },
       {
         "tool_id": "ldpred",
