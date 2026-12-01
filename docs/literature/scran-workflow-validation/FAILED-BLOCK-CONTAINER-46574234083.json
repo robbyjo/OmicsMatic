@@ -1,0 +1,112 @@
+{
+  "status": "FAILED_PATIENT_BLOCK_RESULT_EXPORT_AFTER_COMPLETE_DEFAULT_VARIANCE_COMPARISON",
+  "run_id": 46574234083,
+  "source_commit": "7d25ba612c18c8bac1bc5be465d27775c345aa34",
+  "url": "https://github.com/robbyjo/OmicsMatic/actions/runs/46574234083",
+  "artifact": {
+    "id": 15451947913,
+    "bytes": 5833407,
+    "sha256": "d28b73a262f067440fe19f6e9fc7020fdc10041c81cbfd99e2cd04f08d536f43"
+  },
+  "successful_default_case": {
+    "case": "whole-variance-default",
+    "exit_code": 0,
+    "request": {
+      "schema_version": 1,
+      "operation": "VARIANCE_HVG",
+      "edition": "1.34.0",
+      "runtime_binding": "/home/runner/work/_temp/scran-binding/runtime-binding.json",
+      "input_sce_rds": "/home/runner/work/_temp/scran-controls/fixture/whole-sce.rds",
+      "assay": "logcounts",
+      "block_column": null,
+      "groups_column": null,
+      "design_columns": [],
+      "reduced_dimension": null,
+      "model_arguments": {},
+      "hvg_arguments": {
+        "n": null,
+        "prop": null,
+        "var.threshold": 0,
+        "fdr.threshold": 0.05
+      },
+      "graph_arguments": {},
+      "marker_arguments": {},
+      "random_seed": 1234,
+      "maximum_cells": 1000000,
+      "maximum_features": 1000000,
+      "maximum_result_rows": 10000000,
+      "maximum_numeric_bytes": 536870912,
+      "process_limits": {
+        "wall_millis": 3600000,
+        "address_space_bytes": 17179869184,
+        "cpu_seconds": 3600,
+        "file_bytes": 2147483648,
+        "open_files": 1024,
+        "workspace_bytes": 21474836480,
+        "file_count": 20000,
+        "processes": 64,
+        "threads": 256,
+        "sampled_rss_bytes": 8589934592,
+        "monitor_millis": 500
+      }
+    },
+    "comparison": {
+      "status": "PASS_WHOLE_ORIGINAL_SCRAN_RESULT_COMPARISON",
+      "operation": "VARIANCE_HVG",
+      "features": 2000,
+      "cells": 200,
+      "complete_typed_values_checked": 20013,
+      "original_metadata_curve_points_checked": 2000,
+      "all_result_rows_compared": true,
+      "extra_input_subsets": false,
+      "author_recipe_reproduced": false,
+      "whole_goal_complete": false
+    },
+    "native_audit": {
+      "cells": 200,
+      "features": 2000,
+      "graph_edges": 0,
+      "graph_self_loops_retained": 0,
+      "independent_variance_fit_marker_fit_or_neighbor_search": false,
+      "native_HVG_indices_compared": 10,
+      "numeric_bytes": 96000,
+      "numeric_values": 12000,
+      "operation": "VARIANCE_HVG",
+      "original_missing_numeric_values_retained": 0,
+      "status": "PASS_COMPLETE_ORIGINAL_SCRAN_EXPORTED_RESULT_AUDIT",
+      "table_rows": 2000,
+      "tables": 1,
+      "variance_decomposition_relations_checked": 2000,
+      "whole_goal_complete": false,
+      "zero_weight_edges_retained": 0
+    },
+    "complete": {
+      "edition": "1.34.0",
+      "operation": "VARIANCE_HVG",
+      "producer": {
+        "bytes": 240400651,
+        "sha256": "b93b7e4031e2633d1bf380d30ae929e49d3e65a8a43d35bdac032218417c9ba2"
+      },
+      "status": "COMPLETE_SCOPED_ORIGINAL_SCRAN_OPERATION",
+      "whole_goal_complete": false
+    },
+    "raw_original_result": {
+      "bytes": 749631,
+      "sha256": "e94b0f232d9f52a486ebe8d065bf62aee982fc401343b53502483d914033ecd2"
+    },
+    "source_namespace": 239
+  },
+  "patient_block_source_failure": {
+    "status": "FAIL2_NO_COMPLETE_ORIGINAL_SCRAN_RESULT",
+    "cause": "!is.null(rownames(value)) is not TRUE",
+    "warnings": [],
+    "required_action": "Read raw diagnostics. Preserve complete input and raw/partial result. Diagnose before a NEW output. No source patches, identifier/nonfinite repairs, input subsets, silent option/version changes, automatic design inference or saved-binding refreshes."
+  },
+  "diagnosis": "The original nonnumeric per.block DataFrame container can have NULL rownames. The exporter wrongly required names before checking whether a container had numeric columns. Original numeric leaves retain full gene identities.",
+  "correction": "Require complete gene names only on numeric leaf tables. Preserve the unnamed container in the unchanged original RDS and traverse all its children.",
+  "original_source_changed": false,
+  "old_results_or_bindings_refreshed": false,
+  "whole_scran_family_qualified": false,
+  "catalog_credit": 0,
+  "whole_goal_complete": false
+}

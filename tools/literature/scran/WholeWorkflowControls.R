@@ -16,6 +16,19 @@ if(args[[1L]]=="--make-fixture") {
     bad <- sce;colnames(bad)[2L] <- colnames(bad)[1L];saveRDS(bad,file.path(out,"duplicate-cell.rds"))
     bad <- sce;logcounts(bad)[1L,1L] <- NaN;saveRDS(bad,file.path(out,"nonfinite-assay.rds"))
     saveRDS(list(not="SingleCellExperiment"),file.path(out,"not-sce.rds"))
+    # A complete separate sparse computational fixture. Its dense equivalent
+    # exceeds the default numeric cap while its actual stored payload fits.
+    set.seed(78521L)
+    large.expression <- Matrix::rsparsematrix(2000L,100000L,density=.05,
+        rand.x=function(n)rpois(n,2)+1)
+    dimnames(large.expression) <- list(paste0("gene.",seq_len(nrow(large.expression))),
+        paste0("cell.",seq_len(ncol(large.expression))))
+    large <- SingleCellExperiment(list(logcounts=large.expression))
+    saveRDS(large,file.path(out,"whole-large-sparse-sce.rds"))
+    write_json(list(status="COMPLETE_SEPARATE_SPARSE_COMPUTATIONAL_FIXTURE",features=nrow(large),cells=ncol(large),
+        stored_numeric_bytes=as.double(length(large.expression@x))*8,
+        dense_equivalent_numeric_bytes=as.double(nrow(large))*ncol(large)*8,
+        extra_input_subsets=FALSE,author_dataset=FALSE),file.path(out,"LARGE-SPARSE-FIXTURE.json"),auto_unbox=TRUE,pretty=TRUE)
     write_json(list(status="COMPLETE_ORIGINAL_MOCKSCE_FIXTURE",features=nrow(sce),cells=ncol(sce),
         normalization="separate unchanged scuttle::logNormCounts",PCA="separate stats::prcomp over all features/cells; rank50",external_cell_or_gene_subset=FALSE,
         author_dataset=FALSE),file.path(out,"FIXTURE.json"),auto_unbox=TRUE,pretty=TRUE)

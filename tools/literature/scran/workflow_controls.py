@@ -43,6 +43,8 @@ def main():
         ROOT/'src/main/resources/org/jlinalg/omics/scran/original_guard.R'])
     fixture=a.out/'fixture';run(a.out/'make-fixture',[rscript,'--vanilla',harness,'--make-fixture',fixture])
     dimensions=json.loads((fixture/'FIXTURE.json').read_bytes());assert dimensions['features']==2000 and dimensions['cells']==200
+    sparse_dimensions=json.loads((fixture/'LARGE-SPARSE-FIXTURE.json').read_bytes())
+    assert sparse_dimensions['features']==2000 and sparse_dimensions['cells']==100000
     template=json.loads((ROOT/'src/main/resources/org/jlinalg/omics/scran/request-example.json').read_bytes())
     template.update(runtime_binding=str(a.binding),input_sce_rds=str(fixture/'whole-sce.rds'),block_column=None)
     def request(op):
@@ -56,6 +58,9 @@ def main():
     d=request('VARIANCE_HVG');d['block_column']='patient';positives.append(('whole-variance-patient-block',d))
     d=request('VARIANCE_HVG');d['design_columns']=['covariate'];positives.append(('whole-variance-design',d))
     d=request('VARIANCE_HVG');d['hvg_arguments'].update(n=250,prop=.2);positives.append(('whole-variance-limited-hvgs',d))
+    d=request('VARIANCE_HVG');d['input_sce_rds']=str(fixture/'whole-large-sparse-sce.rds')
+    assert sparse_dimensions['stored_numeric_bytes']<d['maximum_numeric_bytes']<sparse_dimensions['dense_equivalent_numeric_bytes']
+    positives.append(('whole-large-sparse-variance',d))
     for graph in ['rank','number','jaccard']:
         d=request('SNN_GRAPH');d['graph_arguments']=dict(k=10,type=graph);positives.append(('whole-graph-'+graph,d))
     for name,args,block,design in [('default',{},None,[]),('up',dict(direction='up'),None,[]),
@@ -71,7 +76,8 @@ def main():
             compare=folder/'original-comparison';compare.mkdir()
             run(folder/'original-command',[rscript,'--vanilla',harness,'--compare',file,folder/'analysis/bundle',compare/'COMPARISON.json'])
             comparison=json.loads((compare/'COMPARISON.json').read_bytes())
-            assert comparison['status']=='PASS_WHOLE_ORIGINAL_SCRAN_RESULT_COMPARISON' and comparison['features']==2000 and comparison['cells']==200
+            expected_cells=100000 if name=='whole-large-sparse-variance' else 200
+            assert comparison['status']=='PASS_WHOLE_ORIGINAL_SCRAN_RESULT_COMPARISON' and comparison['features']==2000 and comparison['cells']==expected_cells
             run(folder/'saved-native-verification',[java,'-cp',a.jar,'org.jlinalg.cli.ScranToolsCli','--verify',folder/'analysis/bundle','--scratch',folder/'saved-verification'])
             return dict(case=name,exit_code=0,request=d,comparison=comparison,native_audit=json.loads((folder/'analysis/bundle/native-audit.json').read_bytes()),
                 complete=json.loads((folder/'analysis/COMPLETED.json').read_bytes()),raw_original_result=pin(folder/'analysis/bundle/source/raw-original-result.rds'),
@@ -101,7 +107,7 @@ def main():
         sources=[str(p.relative_to(ROOT)).replace('\\','/') for p in (ROOT/'src/main/java/org/jlinalg/cli').glob('Scran*.java')]
         sources+=[str(p.relative_to(ROOT)).replace('\\','/') for p in (ROOT/'src/main/resources/org/jlinalg/omics/scran').iterdir() if p.is_file()]
         sources+=['tools/literature/scran/WholeWorkflowControls.R','tools/literature/scran/GenericDefinitionTest.R','tools/literature/scran/workflow_controls.py','.github/workflows/scran-workflow-validation.yml']
-        report=dict(status='PASS_COMPLETE_ORIGINAL_SCRAN_WORKFLOW_CONTROLS',edition='1.34.0',fixture=dimensions,
+        report=dict(status='PASS_COMPLETE_ORIGINAL_SCRAN_WORKFLOW_CONTROLS',edition='1.34.0',fixture=dimensions,large_sparse_fixture=sparse_dimensions,
             producing_jar=pin(a.jar),binding=pin(a.binding),cases=cases,positive_cases=len(positives),negative_cases=len(negative),
             files={n:pin(ROOT/n) for n in sorted(sources)},author_recipe_reproduced=False,whole_goal_complete=False)
         put(a.out/'QUALIFICATION-CONTEXT.json',report)

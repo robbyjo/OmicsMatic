@@ -51,8 +51,9 @@ tryCatch({
     } else {
         stopifnot(request$assay %in% assayNames(input))
         expression <- assay(input,request$assay)
-        stopifnot(is.matrix(expression)||is(expression,"dgCMatrix"),
-                  as.double(nrow(expression))*ncol(expression)*8<=request$maximum_numeric_bytes)
+        stopifnot(is.matrix(expression)||is(expression,"dgCMatrix"))
+        stored.values <- if(is.matrix(expression))as.double(length(expression)) else as.double(length(expression@x))
+        stopifnot(stored.values*8<=request$maximum_numeric_bytes)
         values <- if(is.matrix(expression))as.double(expression) else expression@x
         stopifnot(all(is.finite(values)))
         if(request$operation=="VARIANCE_HVG") {

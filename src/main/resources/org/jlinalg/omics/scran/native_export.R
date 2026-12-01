@@ -26,10 +26,13 @@ export_native <- function(result,input,request,out,hvgs=NULL) {
     write_ids(colnames(input),file.path(out,"cell-ids.bin"))
     tables <- list();total.rows <- 0
     add_table <- function(value,name) {
-        stopifnot(is(value,"DataFrame"),nrow(value)==nrow(input),
-                  !is.null(rownames(value)),!anyNA(rownames(value)))
+        stopifnot(is(value,"DataFrame"),nrow(value)==nrow(input))
         numeric.columns <- vapply(value,is.numeric,logical(1))
         if(any(numeric.columns)) {
+            # The original nonnumeric per.block container can have NULL row
+            # names. Keep that container unchanged in the raw RDS; each
+            # numeric leaf still requires its complete original gene names.
+            stopifnot(!is.null(rownames(value)),!anyNA(rownames(value)))
             number <- length(tables)+1L;prefix <- sprintf("table-%05d",number)
             names <- colnames(value)[numeric.columns]
             stopifnot(nrow(value)*length(names)*8 <= request$maximum_numeric_bytes)
