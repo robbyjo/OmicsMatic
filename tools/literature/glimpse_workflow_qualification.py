@@ -69,7 +69,22 @@ def context(path,edition,run):
         report['final_native_witness']=document(archive,'FINAL-NATIVE-BCF.json')
         report['native_warnings_sha256']=digest(member(archive,'native-cohort/WARNINGS.md'))
         refusal=report['complete_cohort_refusal_controls']
-        catalog.require(refusal==document(archive,'REFUSAL-CONTROLS.json'),'Independent refusal control record differs')
+        frozen_refusal=document(archive,'REFUSAL-CONTROLS.json')
+        if refusal==frozen_refusal:
+            relation='EXACT_FROZEN_REFUSAL_RECORD'
+        else:
+            # The original controller retained the live history list in its
+            # final nested refusal report. Its separately written refusal file
+            # froze that list before the positive commands were appended.
+            catalog.require({k:v for k,v in refusal.items()if k!='commands'}=={k:v for k,v in frozen_refusal.items()if k!='commands'},
+                            'Independent refusal scientific/case record differs')
+            prefix=frozen_refusal['commands'];final=refusal['commands']
+            catalog.require(0<len(prefix)<len(final)and final[:len(prefix)]==prefix and final==report['commands']
+                            and prefix[-1]['label']=='negative-owned-process-wall'and final[len(prefix)]['label']=='complete-native-cohort-workflow',
+                            'Refusal history is not the exact frozen prefix of the actual append-only command history')
+            relation='EXACT_FROZEN_PRE_POSITIVE_PREFIX_OF_ACTUAL_COMMAND_HISTORY'
+        report['independent_refusal_control_snapshot']=frozen_refusal
+        report['refusal_history_relation']=relation
         records=[]
         for case in refusal['cases']:
             prefix=case['case']+'/'
