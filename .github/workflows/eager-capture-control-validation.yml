@@ -1,0 +1,87 @@
+name: Validate native EAGER capture contracts and control refusals
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            gradle
+            tools/literature
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Compile and test complete native data contracts and control admission
+        run: >-
+          bash gradlew -I tools/literature/bismark-central.init.gradle
+          test --tests org.jlinalg.cli.NfcoreEagerCaptureControlTest
+          --tests org.jlinalg.cli.NfcoreEagerCaptureVcfTest
+          --tests org.jlinalg.cli.NfcoreEagerReadFilterTest
+          --tests org.jlinalg.cli.NfcoreEagerScreeningReadsTest
+          executableJar --max-workers=2 --no-daemon --console plain
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eager-capture-native-jar-${{ github.run_id }}
+          retention-days: 1
+          if-no-files-found: error
+          path: build/cli/omicsmatic-0.4.1.jar
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eager-capture-tests-${{ github.run_id }}
+          retention-days: 1
+          if-no-files-found: warn
+          path: build/test-results/test/*.xml
+  packaged:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/test/resources/org/jlinalg/workflow/eager-capture/
+            /tools/literature/eager_capture_reference.py
+            /tools/literature/eager_capture_package.py
+            /tools/literature/eager_capture_control_package.py
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: eager-capture-native-jar-${{ github.run_id }}
+          path: ${{ runner.temp }}/native-jar
+      - name: Independent complete original-data reference
+        run: python -X utf8 -B tools/literature/eager_capture_reference.py
+      - name: Packaged complete original data and intended-cause refusals
+        shell: bash
+        run: >-
+          python -X utf8 -B tools/literature/eager_capture_control_package.py
+          --java "$JAVA_HOME/bin/java"
+          --jar '${{ runner.temp }}/native-jar/omicsmatic-0.4.1.jar'
+          --out '${{ runner.temp }}/eager-capture-checks'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eager-capture-packaged-${{ matrix.os }}-${{ github.run_id }}
+          retention-days: 1
+          if-no-files-found: warn
+          path: ${{ runner.temp }}/eager-capture-checks/SUMMARY.json
