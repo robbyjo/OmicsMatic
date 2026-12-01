@@ -29,7 +29,17 @@ graph call uses that reduction directly and delegates graph construction to
 bluster. These are static source findings; original runtime and author-notebook
 execution remain pending.
 
+The [read-only P082 author-code review](P082-AUTHOR-SOURCE-REVIEW.json) pins all
+eight figure-source notebooks. Their blobs are identical in the two inspected
+trees, including the initial code commit. Figure6/7 load precomputed supplementary
+marker tables for pathway analysis and apply strict FDR<0.05 and
+summary.logFC>0.25 filters. They do not contain the upstream scran call or model
+matrix. These downstream filters do not replace the Methods criteria or resolve
+the complete author recipe. The notebooks were neither executed nor copied
+into this project; no study data were downloaded.
+
 ```text
 python -B tools/literature/scran_source_audit.py --xml-cache D:/projects/JLinAlg/build/literature-review/xml --check docs/literature/scran-source-audit/SOURCE-REVIEW.json
 python -B tools/literature/scran_release_source_audit.py --allow-download --check docs/literature/scran-source-audit/RELEASE-SOURCE-REVIEW.json
+python -B tools/literature/scran_author_source_audit.py --allow-download --check docs/literature/scran-source-audit/P082-AUTHOR-SOURCE-REVIEW.json
 ```
