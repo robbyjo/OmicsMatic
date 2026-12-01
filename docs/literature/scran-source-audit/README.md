@@ -1,0 +1,24 @@
+# scran primary-source roles
+
+This review checks all 250 frozen primary XMLs and records six scran paragraphs
+in three papers. The duplicated P082 code-availability text contributes one
+software use. Bibliographic superscripts are omitted for name matching while
+the original text hashes and selected evidence anchors remain exact.
+
+[P051](https://pmc.ncbi.nlm.nih.gov/articles/PMC12823425/) uses scran 1.34.0 for patient-blocked variance modelling, variable-gene
+selection, Jaccard shared-neighbour graphs from PCA, and upregulated markers.
+[P082](https://pmc.ncbi.nlm.nih.gov/articles/PMC11631769/) uses marker testing; its primary code availability names 1.28.2, while the
+selected Methods near-name version remains null. [P087](https://pmc.ncbi.nlm.nih.gov/articles/PMC13649586/) uses 1.30.2 for graph-based
+cluster similarities. Normalization in P051 belongs to scuttle; Louvain,
+modularity, AUC scoring and manual annotation merges retain their own package
+and investigator roles.
+
+**Pending:** no scran runtime has been installed or qualified by this audit.
+P082's reported design argument, two-sided-test/upregulated-selection behavior
+and literal effect-threshold notation require original-release and author-code
+review. Full historical author recipes remain unverified. The catalog and all
+existing reviews remain unchanged; this report grants no implementation credit.
+
+```text
+python -B tools/literature/scran_source_audit.py --xml-cache D:/projects/JLinAlg/build/literature-review/xml --check docs/literature/scran-source-audit/SOURCE-REVIEW.json
+```
