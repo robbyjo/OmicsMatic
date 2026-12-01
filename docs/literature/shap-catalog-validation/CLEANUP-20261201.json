@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "status": "PASS_PUBLISHED_SHAP_CATALOG_SOFTWARE_CLEANUP",
+  "published_catalog_commit": "8f7d3bc337c814171a41e19be66fa0ba06f61bd9",
+  "removed": [
+    {
+      "path": "D:\\projects\\JLinAlg\\build\\fu-1\\build\\tool-audit-958\\catalog-apply",
+      "files": 2,
+      "bytes": 4077
+    },
+    {
+      "path": "D:\\projects\\JLinAlg\\build\\fu-1\\build\\tool-audit-958\\ui",
+      "files": 4,
+      "bytes": 273364
+    },
+    {
+      "path": "D:\\projects\\JLinAlg\\build\\fu-1\\build\\tool-audit-958\\CATALOG-TESTS-initial.json",
+      "files": 1,
+      "bytes": 538
+    },
+    {
+      "path": "D:\\projects\\JLinAlg\\build\\fu-1\\build\\tool-audit-958\\CATALOG-TESTS-post-apply.json",
+      "files": 1,
+      "bytes": 538
+    }
+  ],
+  "logical_bytes_removed": 278517,
+  "free_space_before": 3610313789440,
+  "free_space_after": 3610314080256,
+  "measured_free_space_change": 290816,
+  "preservation": {
+    "outer_tracked_hashes": 45,
+    "outer_head_and_status_unchanged": true,
+    "worktrees_and_branch_refs_preserved": true,
+    "protected_files": 4,
+    "merge_state_clear": true,
+    "source_and_required_reconstruction_fixtures_preserved": true,
+    "active_jobs_stopped": 0,
+    "wsl_created_or_enabled": false
+  },
+  "retained": [
+    "Committed source, metadata baseline reconstruction fixture and exact checksum history",
+    "Original frozen paper XML cache and actual study inputs/runtimes",
+    "Required shared tool-audit-937 dependency and qualified tool-audit-949 JAR",
+    "Unique tool-audit-958 cleanup.ps1 source and all unrelated local edits"
+  ],
+  "recovery": "Run the committed test_shap_workflow_catalog.py with a NEW --out path and check the current shap_workflow_catalog.py. Run tools/literature/shap/check_catalog_ui.cjs with an installed Playwright module directory, permitted browser executable and NEW output path. Disposable apply receipts, duplicate test records and screenshots were removed without archives; required catalog/source fixtures remain committed.",
+  "scientific_method_changed": false,
+  "whole_goal_complete": false
+}
