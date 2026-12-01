@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "status": "PASS_PINNED_ORIGINAL_SCRAN_STATIC_SOURCE_REVIEW_ONLY",
+  "primary_source_review": {
+    "bytes": 59117,
+    "sha256": "75c30204db65f81be03dab9e3a50f6712b69178e1d4d053a4848b32ea445dbce"
+  },
+  "releases": {
+    "1.28.2": {
+      "url": "https://bioconductor.org/packages/3.17/bioc/src/contrib/scran_1.28.2.tar.gz",
+      "archive": {
+        "bytes": 1802312,
+        "sha256": "adcae27f5a2411c86b5781c9d3d8fef4ecfd675e4e004fd1957a6747822e45d1"
+      },
+      "bioconductor_release": "3.17",
+      "declared_license": "GPL-3",
+      "selected_source_members": {
+        "DESCRIPTION": {
+          "bytes": 1820,
+          "sha256": "449d150d00c29459837243cfdc21be50878a7d4c6955b2006415721e537624d4"
+        },
+        "R/findMarkers.R": {
+          "bytes": 8726,
+          "sha256": "90077e63a6286f21f31fd8c893a9f7d7492d9cfbe40b728faa6e18839fcfae8f"
+        },
+        "R/pairwiseTTests.R": {
+          "bytes": 23048,
+          "sha256": "412af42f0ec443d1285213e0871794d67e7e1c9ee0bb8347562632da244243e4"
+        },
+        "R/buildSNNGraph.R": {
+          "bytes": 6275,
+          "sha256": "0e9d9f91fbf46cdb5e766f74d37ecba45c4492e81003ce96124e583654a64dca"
+        }
+      }
+    },
+    "1.30.2": {
+      "url": "https://bioconductor.org/packages/3.18/bioc/src/contrib/scran_1.30.2.tar.gz",
+      "archive": {
+        "bytes": 1802446,
+        "sha256": "7adf3d32a8dabecc4ebe08bc076604d98a372a5330b8cef5eac8a2d63c296419"
+      },
+      "bioconductor_release": "3.18",
+      "declared_license": "GPL-3",
+      "selected_source_members": {
+        "DESCRIPTION": {
+          "bytes": 1850,
+          "sha256": "42518db07452c7c4191d3676e34c997a883ed9190dc9fe6666bb910f406165a9"
+        },
+        "R/findMarkers.R": {
+          "bytes": 8726,
+          "sha256": "90077e63a6286f21f31fd8c893a9f7d7492d9cfbe40b728faa6e18839fcfae8f"
+        },
+        "R/pairwiseTTests.R": {
+          "bytes": 23048,
+          "sha256": "412af42f0ec443d1285213e0871794d67e7e1c9ee0bb8347562632da244243e4"
+        },
+        "R/buildSNNGraph.R": {
+          "bytes": 6275,
+          "sha256": "0e9d9f91fbf46cdb5e766f74d37ecba45c4492e81003ce96124e583654a64dca"
+        }
+      }
+    },
+    "1.34.0": {
+      "url": "https://bioconductor.org/packages/3.20/bioc/src/contrib/scran_1.34.0.tar.gz",
+      "archive": {
+        "bytes": 1849559,
+        "sha256": "3b7b4e1d827e79f063aed2c79b58f54106e059008c9dac4bcac89fb5cad625be"
+      },
+      "bioconductor_release": "3.20",
+      "declared_license": "GPL-3",
+      "selected_source_members": {
+        "DESCRIPTION": {
+          "bytes": 1955,
+          "sha256": "5995adc261612cc82c6dad8aa2be957418921994fd2dd5ff59169733c334ce27"
+        },
+        "R/findMarkers.R": {
+          "bytes": 8726,
+          "sha256": "90077e63a6286f21f31fd8c893a9f7d7492d9cfbe40b728faa6e18839fcfae8f"
+        },
+        "R/pairwiseTTests.R": {
+          "bytes": 23048,
+          "sha256": "412af42f0ec443d1285213e0871794d67e7e1c9ee0bb8347562632da244243e4"
+        },
+        "R/buildSNNGraph.R": {
+          "bytes": 6275,
+          "sha256": "0e9d9f91fbf46cdb5e766f74d37ecba45c4492e81003ce96124e583654a64dca"
+        }
+      }
+    }
+  },
+  "findings": [
+    {
+      "id": "marker-dispatch",
+      "source": "R/findMarkers.R",
+      "lines": [
+        121,
+        146
+      ],
+      "finding": "findMarkers forwards additional arguments to the chosen pairwise test and combines its statistics through combineMarkers."
+    },
+    {
+      "id": "design-branch",
+      "source": "R/pairwiseTTests.R",
+      "lines": [
+        97,
+        115,
+        176,
+        189,
+        339,
+        405
+      ],
+      "finding": "A supplied design selects the fitted linear-model path rather than the default Welch path. Source code creates group terms itself, appends the supplied design and uses gene-wise residual variance and residual degrees of freedom."
+    },
+    {
+      "id": "design-integrity",
+      "source": "R/pairwiseTTests.R",
+      "lines": [
+        176,
+        189,
+        344,
+        377
+      ],
+      "finding": "block and design are mutually exclusive. The combined group/design matrix must have independent columns and residual degrees of freedom. The original removes a named intercept with a warning and floors residual variance at1e-8; these are upstream behaviors, not native repairs."
+    },
+    {
+      "id": "graph-reduction",
+      "source": "R/buildSNNGraph.R",
+      "lines": [
+        71,
+        75,
+        125,
+        130
+      ],
+      "finding": "buildSNNGraph delegates graph construction to bluster. The named reduced-dimension path uses that complete reduction with d=NA and transposed=TRUE, rather than applying a second default50-component PCA."
+    }
+  ],
+  "paper_compatibility": {
+    "P082": {
+      "design_argument_supported_by_reported_release": true,
+      "design_branch_is_default_Welch_test": false,
+      "exact_author_model_matrix_known": false,
+      "note": "The paper describes both Welch tests and a cell-type/structural-variant-group design. Do not assert that a simple covariate-adjusted Welch calculation or duplicated group columns reproduce it. Inspect the author notebook and preserve any actual source refusal."
+    }
+  },
+  "limitations": [
+    "Static source inspection only; no R package was installed or executed.",
+    "Matched API tokens and source identities do not prove numerical equivalence, runtime compatibility or an author recipe.",
+    "Dependency versions, full-rank author designs, graph settings and original complete inputs still require qualification."
+  ],
+  "review_script": {
+    "bytes": 8282,
+    "sha256": "59d0dfc9a4928c9f1ae5a7b1f7cf030a3987f5fc8b9cbe176d769dd798e0c041"
+  },
+  "archives_extracted_to_filesystem": false,
+  "download_caches_created": false,
+  "runtime_installation_attempted": false,
+  "runtime_qualified": false,
+  "author_recipe_reproduced": false,
+  "catalog_modified": false,
+  "catalog_credit": 0,
+  "whole_goal_complete": false
+}

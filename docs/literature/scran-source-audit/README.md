@@ -14,11 +14,22 @@ modularity, AUC scoring and manual annotation merges retain their own package
 and investigator roles.
 
 **Pending:** no scran runtime has been installed or qualified by this audit.
-P082's reported design argument, two-sided-test/upregulated-selection behavior
-and literal effect-threshold notation require original-release and author-code
-review. Full historical author recipes remain unverified. The catalog and all
+P082's exact design matrix, test-direction/selection behavior and literal
+effect-threshold notation still require author-code and runtime review.
+Full historical author recipes remain unverified. The catalog and all
 existing reviews remain unchanged; this report grants no implementation credit.
+
+The separate [original-source review](RELEASE-SOURCE-REVIEW.json) checks the
+exact official 1.28.2, 1.30.2 and 1.34.0 source archives without extracting or
+installing them. All declare GPL-3. The design argument is supported, but it
+selects a fitted linear model using gene-wise residual variance instead of
+the default Welch path. The source adds group terms itself; a duplicated or
+confounded author design cannot be silently repaired. A named reduced-dimension
+graph call uses that reduction directly and delegates graph construction to
+bluster. These are static source findings; original runtime and author-notebook
+execution remain pending.
 
 ```text
 python -B tools/literature/scran_source_audit.py --xml-cache D:/projects/JLinAlg/build/literature-review/xml --check docs/literature/scran-source-audit/SOURCE-REVIEW.json
+python -B tools/literature/scran_release_source_audit.py --allow-download --check docs/literature/scran-source-audit/RELEASE-SOURCE-REVIEW.json
 ```
