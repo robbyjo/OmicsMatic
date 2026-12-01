@@ -1,0 +1,63 @@
+name: Validate original BOLT-LMM association development controls
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  original:
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: ['2.1', '2.3.4']
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            src/main/resources/org/jlinalg/omics/bolt-lmm-workflow
+            tools/literature/bolt_lmm
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Test archive and prerequisite refusals
+        run: python -B -m unittest discover -s tools/literature/bolt_lmm -p 'test_*.py' -v
+      - name: Explicit private unmodified original runtime preparation
+        shell: python {0}
+        run: |
+          import os, subprocess, sys
+          from pathlib import Path
+          work=Path(os.environ['RUNNER_TEMP'])/'bolt-prerequisite'
+          command=[sys.executable,'-B','tools/literature/bolt_lmm/prepare_reference_runtime.py',
+                   '--edition','${{ matrix.edition }}','--out',str(work)]
+          if '${{ matrix.edition }}'=='2.1':command+=['--academic-noncommercial']
+          subprocess.run(command,check=True)
+      - name: Run all complete original association controls
+        shell: python {0}
+        run: |
+          import os, subprocess, sys
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP'])
+          subprocess.run([sys.executable,'-B','tools/literature/bolt_lmm/generate_reference.py',
+            '--runtime-ready',str(temp/'bolt-prerequisite/READY.json'),
+            '--out',str(temp/'bolt-original')],check=True)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bolt-lmm-development-${{ matrix.edition }}-${{ github.run_id }}
+          retention-days: 1
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/bolt-prerequisite/READY.json
+            ${{ runner.temp }}/bolt-prerequisite/FAILURE.json
+            ${{ runner.temp }}/bolt-prerequisite/help.stdout.txt
+            ${{ runner.temp }}/bolt-prerequisite/help.stderr.txt
+            ${{ runner.temp }}/bolt-prerequisite/runtime/BUILD.json
+            ${{ runner.temp }}/bolt-original/COMPLETED.json
+            ${{ runner.temp }}/bolt-original/FAILURE.json
+            ${{ runner.temp }}/bolt-original/ORIGINAL-REFERENCE.json.gz
+            ${{ runner.temp }}/bolt-original/*/COMMAND.json
+            ${{ runner.temp }}/bolt-original/*/PROCESS.json
+            ${{ runner.temp }}/bolt-original/*/stdout.txt
+            ${{ runner.temp }}/bolt-original/*/stderr.txt

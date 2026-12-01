@@ -1,0 +1,113 @@
+# BOLT-LMM association workflow development
+
+**IN PROGRESS: the original association adapter is not yet implemented or
+qualified. No new implementation family, semantic review, author result or
+whole-paper completion is admitted by this checkpoint.**
+
+The complete frozen 250-paper XML replay is in
+[`bolt-lmm-workflow-development/SOURCE-REPLAY.json`](bolt-lmm-workflow-development/SOURCE-REPLAY.json).
+It checks every original XML SHA-256 and every matching paragraph, remaining text
+node and attribute. Ten named paragraphs cover three documented uses, one
+availability-only paper and one list of alternative prerequisite tools. The
+mutable review ledger and published catalog remain unchanged.
+
+| Primary paper | Reported BOLT-LMM role | Edition provenance |
+| --- | --- | --- |
+| [P116: lupus variant](https://doi.org/10.1038/s41588-025-02398-6) | Sequence-variant association with92 quantitative DAC traits after sex-specific inverse-normal transformation and GAM age adjustment. | 2.1 in the supporting software list; primary Methods near-name edition remains null. |
+| [P132: clonal hematopoiesis](https://doi.org/10.1038/s41588-023-01555-z) | Quantitative blood traits and telomere length; additive RNA-abundance associations in blood and three cell populations, including100 LOCO expression PCs. | Unreported. Do not attribute the separate binary logistic analysis or all sQTL work to BOLT. |
+| [P136: population-specific quantitative traits](https://doi.org/10.1038/s41588-024-01913-5) | Per-cohort quantitative association without additional covariates after phenotype residualization/normalization. | 2.3.4 in the supporting association paragraph. Nonconvergence has a separately reported unrelated-sample PLINK2 fallback; never change algorithms silently. |
+
+P149 names2.1 in an availability list, which does not supply a supported primary
+method-use anchor. P204 lists BOLT-LMM among several available prerequisite
+tools; actual use is not established. BOLT-REML is a distinct variance-component
+operation and earns no association-adapter credit here.
+
+## Exact distribution intake
+
+[`source-lock.json`](../../src/main/resources/org/jlinalg/omics/bolt-lmm-workflow/source-lock.json)
+pins the Broad public GCS object generation, complete archive byte count and
+SHA-256, provider CRC32C, executable, licence, bundled native dependencies,
+reference tables and original source files. Local intake independently checked
+the complete archives against their actual CRC32C and SHA-256; these fingerprints
+establish integrity of the observed copies, not independent build authenticity.
+
+| Archive | GCS generation | Bytes | SHA-256 |
+| --- | --- | ---: | --- |
+| BOLT-LMM_v2.1.tar.gz | 1596566058856546 | 280568459 | 95cc48af1ed802c730633e19589bae2d2bed2d4608a76a4ece0d42a48f0106a6 |
+| BOLT-LMM_v2.3.4.tar.gz | 1616260850743488 | 335127900 | d7b587ea1a3cc950084c3cc8bfd9b8a75ca90899ee286261e9ea7a2c7f4c777a |
+| BOLT-LMM_v2.1_src.tar.gz | 1596566007606271 | 116196 | c2624beb007fc905a6af4213319f5df8ed900fc32db6fa17de9adec7c84f029f |
+
+Version2.1's source archive is separate (48 source members). Version2.3.4 bundles
+49 source members and `lib/libiomp5.so`; pinning only its executable is
+insufficient. Both historical sources were inspected. In2.1, P-values underflow
+to a displayed zero;2.3.4 adds an extreme-tail display approximation. Their bad
+SNP beta handling also differs. The adapter must preserve these states.
+
+The [historical2.1 manual](https://alkesgroup.broadinstitute.org/BOLT-LMM/downloads/old/BOLT-LMM_v2.1_manual.pdf)
+distinguishes GPLv3 source from the noncommercial proprietary-MKL prebuilt. The
+project's approved academic noncommercial use covers private unmodified use;
+preparation requires an explicit acknowledgement. Keep binaries and downloaded
+archives out of GitHub. The2.3.4 bundled licence declares GPLv3-or-later and
+includes its third-party notice. Preserve each distributed licence unchanged.
+
+## Preparation and development controls
+
+On a permitted Linux x86_64 host, explicitly prepare a private runtime:
+
+```text
+python -B tools/literature/bolt_lmm/prepare_reference_runtime.py --edition 2.1 --academic-noncommercial --out NEW
+python -B tools/literature/bolt_lmm/prepare_reference_runtime.py --edition 2.3.4 --out NEW
+```
+
+`--archive` supplies an existing exact archive; otherwise preparation explicitly
+downloads the pinned GCS generation. Only locked executable/licence/library
+members are installed. Optional repeated `--reference tables/NAME` selects
+locked reference data. No participant examples or bundled WGHS study results
+are extracted. The full member table is checked for duplicates, traversal,
+symlinks and special files. A successful help probe is preparation only.
+
+**SKIP3 / exit3: skip dependent analysis.** Missing permission, an unsupported
+host or missing exact prerequisite requires a permitted Linux x86_64 runtime
+and a retry at a new output path. Local Windows is unsupported by these original
+binaries. Keep local WSL disabled. No implicit installation or substitute
+algorithm is allowed during analysis.
+
+**FAIL2 / exit2: no result is admitted.** Changed content, malformed data,
+capacity, numerical or original-process failure requires inspection of
+`FAILURE.json`, `WARNINGS.md` and all original traces, correction and a fresh
+attempt. A zero process exit must not conceal a nonconvergence warning.
+
+Six preparation tests cover full-archive/member changes, missing dependencies,
+unsafe unselected members, duplicate entries, links, prerequisite refusals and
+preservation of existing output paths. The original-control CI workflow tests
+both editions on Linux. It generates6144 wholly synthetic participants and4096
+variants across four chromosomes, and runs each complete cohort in four modes:
+infinitesimal, default cross-validation/model selection, forced fixed mixture
+and forced cross-validation mixture. Each mode also tests32 equivalent imputed
+variants in plain/gzip dosage and IMPUTE2 files with reversed sample order.
+Every emitted row and every common cell is compared across the three formats.
+Numerical nonconvergence fails admission. Original-control results are pending
+until their producing run and complete artifacts have been inspected.
+
+## Required remaining work
+
+1. Inspect the complete original Linux control results, including default
+   cross-validation, all source exclusions, numerical warnings and model columns.
+   Correct genuine implementation/control errors without patching the source.
+2. Implement typed Java runtime binding, complete quantitative GWAS/molecular-QTL
+   job execution, explicit edition/model/covariate/input-format controls, capture,
+   full-table audit, saved verification and fresh replay. Treat cohort/trait and
+   LOCO expression-covariate construction as explicit inputs. Do not credit the
+   existing generic REML overlap as an original BOLT implementation.
+3. Exercise actual packaged behavior and prerequisite/integrity/numerical
+   refusals on Windows and Linux. Preserve the source2.1 versus2.3.4 tail and
+   invalid-SNP semantics. Qualify complete jobs, not selected output prefixes.
+4. Admit the three source-bound semantic reviews and one upstream family only
+   after complete workflow qualification and full-catalog preservation checks.
+   No author biological analysis or unreported command settings are inferred.
+5. Publish the validated implementation and clean its disposable test/build
+   outputs. Reference tables remain generation-pinned in GCS; retain active
+   runtime/source inputs only while required, with exact restore information.
+
+The continuing objective remains implementation across the full250-paper
+cohort. This development checkpoint does not change the completed-family count.
