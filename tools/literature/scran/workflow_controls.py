@@ -86,8 +86,26 @@ def main():
         failure=json.loads((folder/'analysis/FAILURE.json').read_bytes());assert failure['status'].startswith('SKIP3' if exit_code==3 else 'FAIL2')
         assert (folder/'analysis/WARNINGS.md').is_file()
         process=folder/'analysis/bundle/process/process.json'
-        # Process reports are retained verbatim; no completed operation is admitted.
-        return dict(case=name,exit_code=exit_code,failure=failure,complete_operation=False)
+        process_record=json.loads(process.read_bytes()) if process.exists() else None
+        source_file=folder/'analysis/bundle/SOURCE-FAILURE.json'
+        source_failure=json.loads(source_file.read_bytes()) if source_file.exists() else None
+        if exit_code==3:
+            assert process_record is None, 'Missing prerequisites cannot start an original R process'
+        else:
+            assert process_record is not None and process_record['owned_live_after_cleanup']==[]
+            assert process_record['owned_processes'] and process_record['status']=='FAIL2-retained-no-result'
+            if name=='negative-owned-process-wall':
+                assert 'wall-time capacity exceeded' in process_record['error']
+                assert d['process_limits']['wall_millis']==100
+            else:
+                assert source_failure is not None and source_failure['status']=='FAIL2_NO_COMPLETE_ORIGINAL_SCRAN_RESULT'
+                fragments={'negative-duplicate-cell':'anyDuplicated','negative-nonfinite-assay':'is.finite',
+                    'negative-not-sce':'SingleCellExperiment','negative-missing-group-column':'colData',
+                    'negative-confounded-design':'rank','negative-whole-cell-capacity':'maximum_cells',
+                    'negative-whole-result-capacity':'maximum_result_rows'}
+                assert fragments[name].lower() in source_failure['cause'].lower(), 'Refusal must exercise its declared cause'
+        return dict(case=name,exit_code=exit_code,request=d,failure=failure,source_failure=source_failure,
+                    process_record=process_record,complete_operation=False)
     try:
         for name,d in positives:
             record=native(name,d,0);cases.append(record);put(a.out/(name+'-CONTROL.json'),record);print('PASS',name,flush=True)
