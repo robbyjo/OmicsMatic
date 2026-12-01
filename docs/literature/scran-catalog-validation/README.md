@@ -43,3 +43,5 @@ the successful source snapshot and both platforms' actual test records.
 The literature report sources are updated for development review; their Pages
 publication remains withheld. Read the [current guide](../../scran-development.md)
 for commands and the exact scope.
+
+[Cleanup receipt](CLEANUP-20261201.json): verified disposable compiler outputs, test JAR, build caches, command-smoke copies and both CI test artifacts were retired after publication. Current source, original archives, required metadata reconstruction fixtures, public receipts, shared runtimes and unrelated active jobs remain. The automatic Pages deployment was left running; its configuration excludes both literature pages, and live checks confirmed404 responses.
