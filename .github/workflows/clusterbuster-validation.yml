@@ -1,0 +1,164 @@
+name: Validate complete original Cluster-Buster scanning and native tables
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            gradle
+            tools/literature
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Complete original-reference native parser and refusal tests
+        run: >-
+          bash gradlew -I tools/literature/bismark-central.init.gradle
+          test --tests org.jlinalg.cli.ClusterBusterTest executableJar
+          --max-workers=2 --no-daemon --console plain
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clusterbuster-jar-${{ github.run_id }}
+          retention-days: 1
+          if-no-files-found: error
+          path: build/cli/omicsmatic-0.4.1.jar
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: clusterbuster-native-tests-${{ github.run_id }}
+          retention-days: 1
+          if-no-files-found: warn
+          path: build/test-results/test/*.xml
+  original:
+    needs: native
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            src/main/resources/org/jlinalg/omics/clusterbuster
+            tools/literature/clusterbuster
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: clusterbuster-jar-${{ github.run_id }}
+          path: ${{ runner.temp }}/clusterbuster-producer
+      - name: Separate permitted private source and compiler preparation
+        shell: python {0}
+        run: |
+          import os, subprocess, sys
+          from pathlib import Path
+          work=Path(os.environ['RUNNER_TEMP'])/'clusterbuster-prerequisite'
+          subprocess.run([sys.executable,'-B','tools/literature/clusterbuster/prepare_ci.py','--out',str(work)],check=True)
+      - name: Bind the complete original source runtime
+        shell: python {0}
+        run: |
+          import os, subprocess
+          from pathlib import Path
+          work=Path(os.environ['RUNNER_TEMP']); java=Path(os.environ['JAVA_HOME'])/'bin'/('java.exe' if os.name=='nt' else 'java')
+          runtime=work/'clusterbuster-prerequisite/runtime'; jar=work/'clusterbuster-producer/omicsmatic-0.4.1.jar'
+          subprocess.run([str(java),'-cp',str(jar),'org.jlinalg.cli.ClusterBusterToolsCli','--bind-runtime',str(runtime/('cbust.exe' if os.name=='nt' else 'cbust')),'--build-record',str(runtime/'BUILD.json'),'--out',str(work/'clusterbuster-binding')],check=True)
+      - name: Every original byte, native table and complete larger population
+        shell: python {0}
+        run: |
+          import os, subprocess, sys
+          from pathlib import Path
+          work=Path(os.environ['RUNNER_TEMP']); java=Path(os.environ['JAVA_HOME'])/'bin'/('java.exe' if os.name=='nt' else 'java')
+          runtime=work/'clusterbuster-prerequisite/runtime'
+          subprocess.run([sys.executable,'-B','tools/literature/clusterbuster/workflow_controls.py','--java',str(java),'--jar',str(work/'clusterbuster-producer/omicsmatic-0.4.1.jar'),'--runtime',str(runtime/('cbust.exe' if os.name=='nt' else 'cbust')),'--build-record',str(runtime/'BUILD.json'),'--binding',str(work/'clusterbuster-binding/runtime-binding.json'),'--out',str(work/'clusterbuster-controls')],check=True)
+      - name: Real skips, complete-population failures, owned timeout and resealed-output refusals
+        shell: python {0}
+        run: |
+          import os, subprocess, sys
+          from pathlib import Path
+          work=Path(os.environ['RUNNER_TEMP']); java=Path(os.environ['JAVA_HOME'])/'bin'/('java.exe' if os.name=='nt' else 'java')
+          subprocess.run([sys.executable,'-B','tools/literature/clusterbuster/negative_controls.py','--java',str(java),'--jar',str(work/'clusterbuster-producer/omicsmatic-0.4.1.jar'),'--control',str(work/'clusterbuster-controls'),'--out',str(work/'clusterbuster-negatives')],check=True)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: clusterbuster-original-${{ matrix.os }}-${{ github.run_id }}
+          retention-days: 1
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/clusterbuster-controls/SUMMARY.json
+            ${{ runner.temp }}/clusterbuster-controls/*/capture/SOURCE-EXECUTION.json
+            ${{ runner.temp }}/clusterbuster-controls/*/fresh-replay/REPLAY-COMPARISON.json
+            ${{ runner.temp }}/clusterbuster-negatives/SUMMARY.json
+            ${{ runner.temp }}/clusterbuster-prerequisite/runtime/BUILD.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clusterbuster-portable-${{ matrix.os }}-${{ github.run_id }}
+          retention-days: 1
+          if-no-files-found: error
+          include-hidden-files: true
+          path: ${{ runner.temp }}/clusterbuster-controls/complete-64-groups-512-matrices-128-sequences/capture
+  portable:
+    needs: original
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - consumer: windows-2025
+            producer: ubuntu-24.04
+          - consumer: ubuntu-24.04
+            producer: windows-2025
+    runs-on: ${{ matrix.consumer }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: clusterbuster-jar-${{ github.run_id }}
+          path: ${{ runner.temp }}/producer
+      - uses: actions/download-artifact@v4
+        with:
+          name: clusterbuster-portable-${{ matrix.producer }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/capture
+      - name: Native complete-population verification without the original runtime or input paths
+        shell: python {0}
+        env:
+          PRODUCER_OS: ${{ matrix.producer }}
+          CONSUMER_OS: ${{ matrix.consumer }}
+        run: |
+          import json, os, subprocess
+          from pathlib import Path
+          work=Path(os.environ['RUNNER_TEMP']); root=work/'capture'; binding=json.loads((root/'runtime-binding.json').read_bytes()); request=json.loads((root/'request.json').read_bytes())
+          original=[binding['executable'],request['fasta']]+[g['matrices'] for g in request['groups']]
+          assert all(not Path(p).exists() for p in original),'Original producer paths unexpectedly available'
+          java=Path(os.environ['JAVA_HOME'])/'bin'/('java.exe' if os.name=='nt' else 'java')
+          r=subprocess.run([str(java),'-Xmx1g','-cp',str(work/'producer/omicsmatic-0.4.1.jar'),'org.jlinalg.cli.ClusterBusterToolsCli','--verify',str(root)],capture_output=True)
+          assert r.returncode==0,r.stderr.decode('utf8',errors='replace')
+          record=dict(status='PASS_OPPOSITE_PLATFORM_COMPLETE_CLUSTERBUSTER_NATIVE_REPLAY',consumer=os.environ['CONSUMER_OS'],producer=os.environ['PRODUCER_OS'],complete_groups=64,complete_motifs=512,complete_sequences=128,exit_code=r.returncode,source_reexecuted=False,original_producer_paths_available=False)
+          (work/'PORTABLE.json').write_text(json.dumps(record,indent=2)+'\n',encoding='utf8')
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clusterbuster-portable-check-${{ matrix.consumer }}-${{ github.run_id }}
+          retention-days: 1
+          if-no-files-found: error
+          path: ${{ runner.temp }}/PORTABLE.json
