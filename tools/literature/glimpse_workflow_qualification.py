@@ -1,9 +1,10 @@
 """Assemble qualification only from completed actual GLIMPSE control artifacts.
 
-No analysis is launched. No synthetic qualification, source hash refresh, patched
-upstream runtime or unfinished CI run can produce QUALIFICATION.json here.
-Execution-history authentication and source-to-binary reproducibility are not
-claimed. Keep the original API snapshots and artifacts until this check passes.
+No analysis is launched. Qualification requires completed actual control records;
+the metadata unit tests alone do not provide it. Source bindings are checked
+without rewriting saved identities. Execution-history authentication and
+source-to-binary reproducibility are not claimed. Keep the original API snapshots
+and artifacts until this check passes.
 """
 import argparse
 import hashlib
