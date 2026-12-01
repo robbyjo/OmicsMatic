@@ -67,11 +67,13 @@ jobs:
         if: matrix.os == 'windows-2025'
         shell: python {0}
         run: |
-          import os, shutil
+          import json, os, shutil
           from pathlib import Path
           temp=Path(os.environ['RUNNER_TEMP']);out=temp/'gwama-portable';out.mkdir()
           shutil.copyfile('build/cli/omicsmatic-0.4.1.jar',out/'producer.jar')
-          shutil.copytree(temp/'gwama-packaged/analyses/quantitative_orientation_rejections_duplicates',out/'capture')
+          shutil.copytree(temp/'gwama-packaged/analyses',out/'captures')
+          summary=json.loads((temp/'gwama-packaged/SUMMARY.json').read_bytes())
+          (out/'EXPECTED.json').write_text(json.dumps({'cases':[x['name'] for x in summary['cases']],'producer':summary['producer']})+'\n',encoding='utf8')
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -99,12 +101,33 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
       - uses: actions/download-artifact@v4
         with:
           name: gwama-workflow-portable-${{ github.run_id }}
           path: ${{ runner.temp }}/gwama-portable
-      - name: Verify Windows capsule on Linux without Windows original runtime
-        shell: bash
-        run: >-
-          java -Xmx1g -cp '${{ runner.temp }}/gwama-portable/producer.jar'
-          org.jlinalg.cli.GwamaToolsCli --verify '${{ runner.temp }}/gwama-portable/capture'
+      - name: Verify every Windows capsule on Linux without original runtimes
+        shell: python {0}
+        run: |
+          import hashlib, json, os, subprocess
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])/'gwama-portable';expected=json.loads((root/'EXPECTED.json').read_bytes())
+          assert len(expected['cases'])==22 and {x.name for x in (root/'captures').iterdir()}==set(expected['cases'])
+          java=Path(os.environ['JAVA_HOME'])/'bin/java';jar=root/'producer.jar'
+          with jar.open('rb') as stream:producer={'bytes':jar.stat().st_size,'sha256':hashlib.file_digest(stream,'sha256').hexdigest()}
+          assert producer==expected['producer']
+          rows=[]
+          for name in expected['cases']:
+              capsule=root/'captures'/name;binding=json.loads((capsule/'runtime-binding.json').read_bytes())
+              assert binding['system']=='Windows' and not Path(binding['executable']).exists()
+              result=subprocess.run([str(java),'-Xmx1g','-cp',str(jar),'org.jlinalg.cli.GwamaToolsCli','--verify',str(capsule)],capture_output=True,timeout=180)
+              assert result.returncode==0,(name,result.stderr.decode(errors='replace'))
+              rows.append({'case':name,'exit':result.returncode,'original_runtime_available':False})
+          (root/'PORTABLE-RESULT.json').write_text(json.dumps({'status':'PASS_ALL_WINDOWS_CAPSULES_NATIVE_VERIFIED_ON_LINUX','producer':producer,'cases':rows,'complete_capsules':len(rows)})+'\n',encoding='utf8')
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gwama-workflow-portable-check-${{ github.run_id }}
+          retention-days: 1
+          path: ${{ runner.temp }}/gwama-portable/PORTABLE-RESULT.json
