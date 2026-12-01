@@ -13,7 +13,7 @@ versions <- versions[order(names(versions))]
 stopifnot(identical(versions,expected$packages))
 prefix <- dirname(dirname(normalizePath(R.home(),mustWork=TRUE)))
 stopifnot(all(startsWith(normalizePath(.libPaths(),mustWork=TRUE),paste0(prefix,"/"))))
-guard <- original_namespace_guard(archive,out)
+guard <- original_namespace_guard(archive,out,edition)
 stopifnot(guard$function_count==expected$original_definitions)
 maps <- readLines("/proc/self/maps",warn=FALSE)
 loaded <- sub("^.*?(/.*)$","\\1",maps[grepl("/",maps)])

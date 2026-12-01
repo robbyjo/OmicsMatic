@@ -18,12 +18,18 @@ class ScranWorkflowTest {
     @Test void exactSeparateSourceProfileAndAllExportAssetsArePresent()throws Exception {
         for(String name:ScranToolsCli.ASSETS)assertTrue(ScranRuntime.asset(name).bytes()>0,name);
         var lock=object(SimpleJson.parse(utf8(ScranRuntime.resource("LOCK.json"))));
-        var edition=object(object(lock.get("editions")).get("1.34.0"));
-        assertEquals("4.4.3",edition.get("r_version"));assertEquals(130,object(edition.get("packages")).size());
-        assertEquals("1.34.0",object(edition.get("packages")).get("scran"));
-        assertFalse(object(edition.get("packages")).containsKey("scDblFinder"));
-        var archive=object(object(edition.get("archives")).get("scran"));
-        assertEquals(ScranRuntime.asset("scran_1.34.0.tar.gz"),fingerprint(archive,8_388_608));
+        var editions=object(lock.get("editions"));assertEquals(ScranRuntime.EDITIONS,editions.keySet());
+        for(String version:ScranRuntime.EDITIONS) {
+            var edition=object(editions.get(version));
+            assertEquals("4.4.3",edition.get("r_version"));assertEquals(130,object(edition.get("packages")).size());
+            assertEquals(version,object(edition.get("packages")).get("scran"));
+            assertFalse(object(edition.get("packages")).containsKey("scDblFinder"));
+            var archive=object(object(edition.get("archives")).get("scran"));
+            assertEquals("scran_"+version+".tar.gz",archive.get("name"));
+            assertEquals(ScranRuntime.asset("scran_"+version+".tar.gz"),fingerprint(archive,8_388_608));
+        }
+        assertEquals("adcae27f5a2411c86b5781c9d3d8fef4ecfd675e4e004fd1957a6747822e45d1",ScranRuntime.asset("scran_1.28.2.tar.gz").sha256());
+        assertEquals("7adf3d32a8dabecc4ebe08bc076604d98a372a5330b8cef5eac8a2d63c296419",ScranRuntime.asset("scran_1.30.2.tar.gz").sha256());
         assertEquals("3b7b4e1d827e79f063aed2c79b58f54106e059008c9dac4bcac89fb5cad625be",ScranRuntime.asset("scran_1.34.0.tar.gz").sha256());
     }
     @Test void setupExportWritesNewCompleteFilesWithoutInstallingOrOverwriting()throws Exception {
@@ -40,9 +46,31 @@ class ScranWorkflowTest {
         var missing=request();missing.remove("block_column");assertThrows(IOException.class,()->ScranRequest.validate(missing));
         var extra=request();extra.put("automatic_design",true);assertThrows(IOException.class,()->ScranRequest.validate(extra));
     }
-    @Test void reportedOlderEditionsAreSkippedWithoutSilentVersionSubstitution()throws Exception {
-        for(String version:List.of("1.28.2","1.30.2","1.99")) {
-            var d=request();d.put("edition",version);assertThrows(NextflowProcess.Unavailable.class,()->ScranRequest.validate(d));
+    @Test void allReportedEditionsAreExplicitAndUnknownEditionsAreSkipped()throws Exception {
+        for(String version:ScranRuntime.EDITIONS) {
+            var d=request();d.put("edition",version);assertDoesNotThrow(()->ScranRequest.validate(d));
+            assertEquals(version,d.get("edition"));
+        }
+        var d=request();d.put("edition","9.99.0");assertThrows(NextflowProcess.Unavailable.class,()->ScranRequest.validate(d));
+    }
+    @Test void runtimeBindingCannotSubstituteAnotherReportedEdition()throws Exception {
+        var declaration=new LinkedHashMap<String,Object>();
+        declaration.put("kind","BOUND_ORIGINAL_SCRAN_R_WORKFLOW");
+        declaration.put("rscript","/private/contained/bin/Rscript");declaration.put("runtime_home","/private/contained");
+        declaration.put("runtime_files",Map.of());declaration.put("host_files",Map.of());
+        declaration.put("probe",Map.of("bytes",1,"sha256","0".repeat(64)));
+        declaration.put("installation_performed",false);declaration.put("old_reports_refreshed",false);
+        var assets=new HashMap<String,Object>();
+        for(String name:List.of("LOCK.json","bind_runtime.py","probe.R","original_guard.R")) {
+            var identity=ScranRuntime.asset(name);assets.put(name,Map.of("bytes",identity.bytes(),"sha256",identity.sha256()));
+        }
+        declaration.put("profile",assets.get("LOCK.json"));declaration.put("binder",assets.get("bind_runtime.py"));
+        declaration.put("probe_assets",Map.of("probe.R",assets.get("probe.R"),"original_guard.R",assets.get("original_guard.R")));
+        for(String requested:ScranRuntime.EDITIONS)for(String bound:ScranRuntime.EDITIONS) {
+            declaration.put("edition",bound);
+            if(requested.equals(bound))assertDoesNotThrow(()->ScranRuntime.verifyDeclaration(declaration,requested));
+            else assertThrows(NextflowProcess.Unavailable.class,()->ScranRuntime.verifyDeclaration(declaration,requested));
+            assertEquals(bound,declaration.get("edition"));
         }
     }
     @Test void sourceCallbacksAndExternalFeatureSubsetsAreExplicitlyUnsupported()throws Exception {

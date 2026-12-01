@@ -9,6 +9,7 @@ import static org.jlinalg.cli.NextflowFiles.*;
 /** A separately bound full original scran runtime; never installs during analysis. */
 final class ScranRuntime {
     private ScranRuntime() { }
+    static final Set<String> EDITIONS=Set.of("1.28.2","1.30.2","1.34.0");
     static final String RESOURCE="/org/jlinalg/omics/scran/";
     static byte[] resource(String name)throws IOException {
         try(var in=ScranRuntime.class.getResourceAsStream(RESOURCE+name)) {
@@ -37,7 +38,7 @@ final class ScranRuntime {
     }
     static void verifyDeclaration(Map<?,?> d,String edition)throws IOException {
         keys(d,"kind","edition","rscript","runtime_home","profile","binder","probe","runtime_files","host_files","installation_performed","old_reports_refreshed","probe_assets");
-        if(!"BOUND_ORIGINAL_SCRAN_R_WORKFLOW".equals(d.get("kind"))||!"1.34.0".equals(edition)||!edition.equals(d.get("edition"))||!Boolean.FALSE.equals(d.get("installation_performed"))||!Boolean.FALSE.equals(d.get("old_reports_refreshed")))throw new NextflowProcess.Unavailable("Unqualified scran runtime profile; no edition substitution or binding refresh");
+        if(!"BOUND_ORIGINAL_SCRAN_R_WORKFLOW".equals(d.get("kind"))||!EDITIONS.contains(edition)||!edition.equals(d.get("edition"))||!Boolean.FALSE.equals(d.get("installation_performed"))||!Boolean.FALSE.equals(d.get("old_reports_refreshed")))throw new NextflowProcess.Unavailable("Unqualified scran runtime profile; no edition substitution or binding refresh");
         for(String n:List.of("probe.R","original_guard.R"))if(!asset(n).equals(fingerprint(object(d.get("probe_assets")).get(n),8_388_608)))throw new IOException("scran source verifier identity changed "+n);
         if(!asset("LOCK.json").equals(fingerprint(d.get("profile"),8_388_608))||!asset("bind_runtime.py").equals(fingerprint(d.get("binder"),8_388_608)))throw new IOException("scran profile/binder differs; diagnose before a new independent binding");
     }

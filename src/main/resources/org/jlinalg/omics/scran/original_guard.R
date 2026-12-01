@@ -13,7 +13,7 @@ original_effective_generic <- function(name,definition) {
 }
 
 # Compare the complete original package's ordinary/effective S4 definitions.
-original_namespace_guard <- function(archive, temporary.root) {
+original_namespace_guard <- function(archive, temporary.root, edition) {
     extracted <- tempfile("original-scran-source-", tmpdir=temporary.root)
     stopifnot(dir.create(extracted))
     untar(archive, exdir=extracted)
@@ -21,7 +21,8 @@ original_namespace_guard <- function(archive, temporary.root) {
     stopifnot(length(roots)==1L)
     description <- read.dcf(file.path(roots,"DESCRIPTION"))
     stopifnot(description[1L,"Package"]=="scran",
-              description[1L,"Version"]=="1.34.0")
+              description[1L,"Version"]==edition,
+              as.character(packageVersion("scran"))==edition)
     definitions <- list()
     declarations <- list()
     for(path in list.files(file.path(roots,"R"),pattern="\\.[Rr]$",full.names=TRUE)) {

@@ -6,7 +6,7 @@ It exposes complete `modelGeneVar`/HVG, named-reduction `buildSNNGraph` and
 `findMarkers` operations through `org.jlinalg.cli.ScranToolsCli`. Use the
 exported [setup instructions](../src/main/resources/org/jlinalg/omics/scran/SETUP.md)
 and `request-example.json`. The standalone class entry is available; catalog
-dispatch admission and the older reported editions remain pending:
+dispatch admission and the new three-edition execution qualification remain pending:
 
 ```text
 java -cp omicsmatic.jar org.jlinalg.cli.ScranToolsCli --export-setup NEW_DIRECTORY
@@ -20,8 +20,10 @@ a missing, forbidden or unqualified prerequisite: skip dependent analysis and
 supply the exact permitted runtime. **FAIL2/exit2** means invalid data, integrity,
 capacity, process or numerical failure: inspect the saved diagnostics and
 diagnose before a new output. No completed result prefix is admitted. Keep
-local WSL disabled. Only the1.34.0 profile is supplied; reported1.28.2/1.30.2
-runtimes and P082's exact historical design remain pending. No whole-tool or
+local WSL disabled. Separate1.28.2,1.30.2 and1.34.0 source profiles are now
+supplied on the explicit R4.4.3 dependency environment; the new
+[three-edition execution qualification](literature/scran-editions-validation/README.md)
+and P082's exact historical design remain pending. No whole-tool or
 paper-role credit has yet been added for this adapter. The supplied1.34.0
 profile passed14 complete original comparisons, including a100000-cell sparse
 assay,11 intended-cause refusals,28 Windows/Linux tests and three Windows saved
@@ -58,7 +60,7 @@ it does not normalize counts, fit `modelGeneVar`, build a neighbour graph or
 perform marker testing. In P051, patient-blocked variance modelling must precede
 HVG selection. Passing expression values or fitting an unblocked model does not
 reproduce that step. The supplied1.34.0 runtime workflows are qualified as
-described above; older reported editions and paper-role admission remain pending.
+described above; three-edition qualification and paper-role admission remain pending.
 No new whole-tool family is credited for this native selection component.
 
 Use `Double.NaN` for R missing numeric entries. The original filters exclude

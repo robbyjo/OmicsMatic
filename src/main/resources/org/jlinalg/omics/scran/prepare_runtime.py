@@ -8,6 +8,7 @@ def put(p,v):
 if __name__=='__main__':
  parser=argparse.ArgumentParser(description=__doc__)
  for n in ['manager','prefix','build-root','out']:parser.add_argument('--'+n,type=Path,required=True)
+ parser.add_argument('--edition',choices=['1.28.2','1.30.2','1.34.0'],required=True)
  parser.add_argument('--install',action='store_true');a=parser.parse_args();assets=Path(__file__).resolve().parent
  if not a.out.is_absolute()or a.out.exists():sys.exit('Require an absolute NEW --out directory')
  a.out.mkdir()
@@ -18,10 +19,12 @@ if __name__=='__main__':
   roots=[a.prefix,a.build_root,a.out]
   if any(x==y or x in y.parents or y in x.parents for i,x in enumerate(roots)for y in roots[i+1:]):raise ValueError('Disjoint canonical roots required')
   if not a.manager.is_absolute()or not a.manager.is_file()or not os.access(a.manager,os.X_OK):raise RuntimeError('Existing permitted micromamba executable required')
-  source=json.loads((assets/'SOURCE.json').read_bytes())
+  source=json.loads((assets/'SOURCE.json').read_bytes());lock=json.loads((assets/'LOCK.json').read_bytes());profile=lock['editions'][a.edition]
+  archive=profile['archives']['scran']['name']
+  if source['editions'][a.edition]['archive']!=archive or source['archives'][archive]!={k:profile['archives']['scran'][k]for k in ['bytes','sha256']}:raise ValueError('Selected original edition/source profile differs')
   for name,wanted in source['archives'].items():
    if pin(assets/name)!=wanted:raise ValueError('Complete original source archive differs')
-  put(a.out/'PLAN.json',dict(status='NEW_ISOLATED_ORIGINAL_SCRAN_SETUP_PLAN',prefix=str(a.prefix),build_root=str(a.build_root),manager=str(a.manager),manager_identity=pin(a.manager),dependency_spec=pin(assets/'dependencies-explicit.txt'),original_source=source,minimum_free_bytes=30_000_000_000,installation_requested=a.install,existing_runtimes_modified=False,scientific_analysis_performed=False))
+  put(a.out/'PLAN.json',dict(status='NEW_ISOLATED_ORIGINAL_SCRAN_SETUP_PLAN',edition=a.edition,dependency_profile=profile,prefix=str(a.prefix),build_root=str(a.build_root),manager=str(a.manager),manager_identity=pin(a.manager),dependency_spec=pin(assets/'dependencies-explicit.txt'),original_source=source,minimum_free_bytes=30_000_000_000,installation_requested=a.install,existing_runtimes_modified=False,scientific_analysis_performed=False))
   if not a.install:print('PLAN ONLY. Review PLAN.json; install only where permitted, into NEW paths, with --install.');sys.exit(0)
   if shutil.disk_usage(a.build_root.parent).free<30_000_000_000:raise RuntimeError('At least30GB free required for dependencies, source archives, installation and evidence')
   a.build_root.mkdir();(a.build_root/'tmp').mkdir()
@@ -41,10 +44,9 @@ if __name__=='__main__':
   # well; it verifies its pinned archive MD5 and reuses its own exact cache.
   run('original-genomeinfodbdata-post-link',['/bin/bash',str(a.prefix/'bin/installBiocDataPackage.sh'),'genomeinfodbdata-1.2.13'])
   run('complete-data-dependency-import-check',[str(a.prefix/'bin/Rscript'),'--vanilla','-e','stopifnot(requireNamespace("GenomeInfoDbData",quietly=TRUE))'])
-  archive=next(iter(source['archives']))
   run('original-source',[str(a.prefix/'bin/R'),'CMD','INSTALL','--library='+str(a.prefix/'lib/R/library'),str(assets/archive)])
-  run('complete-original-import-check',[str(a.prefix/'bin/Rscript'),'--vanilla',str(assets/'probe.R'),str(assets/'LOCK.json'),'1.34.0',str(assets/archive),str(a.out/'complete-original-import-check')])
-  put(a.out/'COMPLETED.json',dict(status='INSTALLED_EXACT_ORIGINAL_SCRAN_RUNTIME_BINDING_REQUIRED',required_action='Bind the complete unchanged runtime into a NEW directory before analysis. Keep all archives, evidence and required runtimes.',scientific_analysis_performed=False,whole_goal_complete=False))
+  run('complete-original-import-check',[str(a.prefix/'bin/Rscript'),'--vanilla',str(assets/'probe.R'),str(assets/'LOCK.json'),a.edition,str(assets/archive),str(a.out/'complete-original-import-check')])
+  put(a.out/'COMPLETED.json',dict(status='INSTALLED_EXACT_ORIGINAL_SCRAN_RUNTIME_BINDING_REQUIRED',edition=a.edition,required_action='Bind the complete unchanged runtime into a NEW directory before analysis. Keep all archives, evidence and required runtimes.',scientific_analysis_performed=False,whole_goal_complete=False))
  except BaseException as e:
   if isinstance(e,SystemExit)and e.code==0:raise
   put(a.out/'FAILURE.json',dict(status='SKIP3_RUNTIME_NOT_READY',cause=repr(e),required_action='Skip dependent analysis. Keep the complete/partial archives, prefix and logs. Ask the administrator for the exact permitted profile if installation is forbidden; diagnose before a NEW setup. Never refresh old bindings.'))

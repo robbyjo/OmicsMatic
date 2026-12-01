@@ -1,8 +1,10 @@
 # Separate original scran setup
 
 **Under qualification:** no whole scran family or author workflow is credited.
-This profile uses original scran1.34.0 and R4.4.3 with exact pinned dependencies.
-The reported1.28.2/1.30.2 editions still require separate runtime qualification.
+Separate profiles select original scran1.28.2,1.30.2 or1.34.0, each compiled
+unchanged over an explicit R4.4.3 dependency environment. These are not the
+historical author environments. The multi-edition execution qualification is
+pending; consult the project's current qualification record before analysis.
 
 Use a permitted Linux x86_64 environment with30GB free and an existing
 micromamba executable. Keep local WSL disabled. All paths below must be new,
@@ -10,10 +12,15 @@ absolute and disjoint. Review original GPL-3 and dependency licence notices.
 Nothing is installed by exporting this setup or running an analysis request.
 
 ```text
-python3 -B prepare_runtime.py --manager /absolute/micromamba --prefix /private/NEW-scran-runtime --build-root /private/NEW-scran-build --out /private/NEW-scran-install --install
+python3 -B prepare_runtime.py --edition 1.34.0 --manager /absolute/micromamba --prefix /private/NEW-scran-runtime --build-root /private/NEW-scran-build --out /private/NEW-scran-install --install
 python3 -B bind_runtime.py LOCK.json 1.34.0 /private/NEW-scran-runtime /private/NEW-scran-runtime/bin/Rscript /private/NEW-scran-binding
 ```
 
+Set the same explicit edition in preparation, binding and the request. To use
+1.28.2 or1.30.2, change all three selections and use new separate directories.
+The original selected source is installed over the bootstrap dependency
+environment's scran package, and its exact version, complete dependency
+population and239 final original definitions must pass the import probe.
 Without `--install`, preparation writes a plan only. Never install into a
 shared or existing runtime, refresh an old binding or substitute another
 edition. The binder inventories the entire unchanged private runtime, checks

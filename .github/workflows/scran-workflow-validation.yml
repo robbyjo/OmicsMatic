@@ -39,7 +39,7 @@ jobs:
       - name: Install a separate exact original runtime
         run: >-
           python -B src/main/resources/org/jlinalg/omics/scran/prepare_runtime.py
-          --manager '${{ runner.temp }}/micromamba' --prefix '${{ runner.temp }}/scran-runtime'
+          --edition 1.34.0 --manager '${{ runner.temp }}/micromamba' --prefix '${{ runner.temp }}/scran-runtime'
           --build-root '${{ runner.temp }}/scran-build' --out '${{ runner.temp }}/scran-install' --install
       - name: Bind the whole unchanged runtime and original namespace
         run: >-
@@ -50,7 +50,7 @@ jobs:
       - name: Compare complete source operations and no-result refusals
         run: >-
           python -B tools/literature/scran/workflow_controls.py
-          --runtime '${{ runner.temp }}/scran-runtime'
+          --edition 1.34.0 --runtime '${{ runner.temp }}/scran-runtime'
           --binding '${{ runner.temp }}/scran-binding/runtime-binding.json'
           --jar '${{ github.workspace }}/build/cli/omicsmatic-0.4.1.jar'
           --out '${{ runner.temp }}/scran-controls'

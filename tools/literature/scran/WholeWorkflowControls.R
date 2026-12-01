@@ -3,7 +3,7 @@ args <- commandArgs(TRUE)
 library(scran)
 library(jsonlite)
 if(args[[1L]]=="--make-fixture") {
-    out <- args[[2L]];stopifnot(dir.create(out))
+    out <- args[[2L]];stopifnot(length(args)==3L,as.character(packageVersion("scran"))==args[[3L]],dir.create(out))
     set.seed(28634L)
     sce <- scuttle::mockSCE()
     sce <- scuttle::logNormCounts(sce)
@@ -35,6 +35,7 @@ if(args[[1L]]=="--make-fixture") {
 } else {
     stopifnot(args[[1L]]=="--compare",length(args)==4L)
     request <- fromJSON(args[[2L]],simplifyVector=FALSE)
+    stopifnot(as.character(packageVersion("scran"))==request$edition)
     input <- readRDS(request$input_sce_rds)
     actual <- readRDS(file.path(args[[3L]],"source/raw-original-result.rds"))
     block <- if(is.null(request$block_column))NULL else input[[request$block_column]]
@@ -91,7 +92,7 @@ if(args[[1L]]=="--make-fixture") {
         exact(names(actual),names(wanted))
         for(name in names(actual))compare.table(actual[[name]],wanted[[name]])
     }
-    write_json(list(status="PASS_WHOLE_ORIGINAL_SCRAN_RESULT_COMPARISON",operation=request$operation,
+    write_json(list(status="PASS_WHOLE_ORIGINAL_SCRAN_RESULT_COMPARISON",operation=request$operation,edition=as.character(packageVersion("scran")),
         features=nrow(input),cells=ncol(input),complete_typed_values_checked=checked,
         original_metadata_curve_points_checked=curve.points,all_result_rows_compared=TRUE,
         extra_input_subsets=FALSE,author_recipe_reproduced=FALSE,whole_goal_complete=FALSE),

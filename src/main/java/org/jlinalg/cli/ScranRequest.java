@@ -16,7 +16,7 @@ final class ScranRequest {
         keys(d,"schema_version","operation","edition","runtime_binding","input_sce_rds","assay","block_column","groups_column","design_columns","reduced_dimension","model_arguments","hvg_arguments","graph_arguments","marker_arguments","random_seed","maximum_cells","maximum_features","maximum_result_rows","maximum_numeric_bytes","process_limits");
         integer(d.get("schema_version"),1,1);
         String op=text(d.get("operation"));if(!Set.of("VARIANCE_HVG","SNN_GRAPH","MARKERS").contains(op))throw new IOException("Explicit VARIANCE_HVG, SNN_GRAPH or MARKERS operation required");
-        if(!"1.34.0".equals(text(d.get("edition"))))throw new NextflowProcess.Unavailable("scran edition has no qualified runtime profile; reported1.28.2/1.30.2 remain pending, with no substitution");
+        if(!ScranRuntime.EDITIONS.contains(text(d.get("edition"))))throw new NextflowProcess.Unavailable("scran edition has no supplied exact runtime profile; use an explicit supported edition without substitution");
         for(String name:List.of("runtime_binding","input_sce_rds"))nonblank(d.get(name));
         for(String name:List.of("assay","block_column","groups_column","reduced_dimension"))if(d.get(name)!=null)nonblank(d.get(name));
         var design=strings(d.get("design_columns"));for(String name:design)nonblank(name);

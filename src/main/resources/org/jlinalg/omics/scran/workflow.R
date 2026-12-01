@@ -16,7 +16,7 @@ tryCatch({
     versions <- versions[order(names(versions))]
     stopifnot(identical(versions,expected$packages))
     archive <- file.path(bundle,expected$archives$scran$name)
-    guard <- original_namespace_guard(archive,out)
+    guard <- original_namespace_guard(archive,out,request$edition)
     stopifnot(guard$function_count==expected$original_definitions)
     input <- readRDS(file.path(bundle,"inputs/input-sce.rds"))
     stopifnot(is(input,"SingleCellExperiment"),nrow(input)>0L,ncol(input)>0L,
@@ -93,7 +93,7 @@ tryCatch({
     }
     scope <- export_native(result,input,request,file.path(out,"native-output"),hvgs)
     after <- file.path(out,"namespace-after");stopifnot(dir.create(after))
-    after.guard <- original_namespace_guard(archive,after)
+    after.guard <- original_namespace_guard(archive,after,request$edition)
     stopifnot(after.guard$function_count==expected$original_definitions)
     maps <- readLines("/proc/self/maps",warn=FALSE)
     loaded <- sub("^.*?(/.*)$","\\1",maps[grepl("/",maps)])
