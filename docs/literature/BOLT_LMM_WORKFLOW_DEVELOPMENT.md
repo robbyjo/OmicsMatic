@@ -191,3 +191,26 @@ The scoped cleanup removed618603744 logical bytes and measured618672128 bytes
 of additional free space on D:. The whole-volume measurement includes unrelated
 disk activity. See[`CLEANUP-20261201.json`](bolt-lmm-workflow-development/CLEANUP-20261201.json)
 for every removed path, preservation checks and recovery locations.
+
+## Cleanup after Java workflow qualification
+
+After publishing the complete Java qualification, workflow cleanup removed
+964304388 logical bytes of compiler outputs, development JARs, test runs,
+export/probe copies, logs, metadata ZIPs and103 unchanged downloaded source text
+files. D: free space increased by993300480 bytes during the measured interval;
+the volume-level measurement includes unrelated concurrent activity. All27
+qualified source/fixture identities, the preceding original baseline, protected
+runtimes and unrelated worktree edits remained unchanged.
+
+The previously retained original text sources were retired only after all four
+workflow jobs passed and exact GCS generations were confirmed still present.
+Their complete contents had already been checked against SHA-256 and CRC32C;
+source/member fingerprints and restore URLs remain committed. Six artifacts
+belonging only to the terminal Java workflow run, totaling505486900 bytes, were
+also deleted after retaining compact qualification and original regression
+fixtures. No generated validation archive was accumulated locally.
+
+See[`CLEANUP-20261201.json`](bolt-lmm-workflow-validation/CLEANUP-20261201.json)
+and[`ARTIFACT-RETIREMENT.json`](bolt-lmm-workflow-validation/ARTIFACT-RETIREMENT.json)
+for exact paths, preservation checks and recovery information. Catalog admission
+and the three source-bound semantic reviews remain the next step.
