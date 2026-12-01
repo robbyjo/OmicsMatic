@@ -39,6 +39,8 @@ def main():
         if result.returncode!=expected:
             raise RuntimeError(str(folder)+' actual exit'+str(result.returncode)+' differs from'+str(expected)+'; inspect retained stdout/stderr')
     harness=ROOT/'tools/literature/scran/WholeWorkflowControls.R'
+    run(a.out/'pure-generic-derivation',[rscript,'--vanilla',ROOT/'tools/literature/scran/GenericDefinitionTest.R',
+        ROOT/'src/main/resources/org/jlinalg/omics/scran/original_guard.R'])
     fixture=a.out/'fixture';run(a.out/'make-fixture',[rscript,'--vanilla',harness,'--make-fixture',fixture])
     dimensions=json.loads((fixture/'FIXTURE.json').read_bytes());assert dimensions['features']==2000 and dimensions['cells']==200
     template=json.loads((ROOT/'src/main/resources/org/jlinalg/omics/scran/request-example.json').read_bytes())
@@ -98,7 +100,7 @@ def main():
             record=native(name,d,code);cases.append(record);put(a.out/(name+'-CONTROL.json'),record);print('PASS',name,flush=True)
         sources=[str(p.relative_to(ROOT)).replace('\\','/') for p in (ROOT/'src/main/java/org/jlinalg/cli').glob('Scran*.java')]
         sources+=[str(p.relative_to(ROOT)).replace('\\','/') for p in (ROOT/'src/main/resources/org/jlinalg/omics/scran').iterdir() if p.is_file()]
-        sources+=['tools/literature/scran/WholeWorkflowControls.R','tools/literature/scran/workflow_controls.py','.github/workflows/scran-workflow-validation.yml']
+        sources+=['tools/literature/scran/WholeWorkflowControls.R','tools/literature/scran/GenericDefinitionTest.R','tools/literature/scran/workflow_controls.py','.github/workflows/scran-workflow-validation.yml']
         report=dict(status='PASS_COMPLETE_ORIGINAL_SCRAN_WORKFLOW_CONTROLS',edition='1.34.0',fixture=dimensions,
             producing_jar=pin(a.jar),binding=pin(a.binding),cases=cases,positive_cases=len(positives),negative_cases=len(negative),
             files={n:pin(ROOT/n) for n in sorted(sources)},author_recipe_reproduced=False,whole_goal_complete=False)

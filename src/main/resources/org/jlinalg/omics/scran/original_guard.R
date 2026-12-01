@@ -1,4 +1,18 @@
-# Compare the complete original package's ordinary definitions without mutation.
+# Derive the effective generic body by the pinned R methods registration rule.
+# This calls a pure syntax classifier; it does not call setGeneric, register a
+# method, or change any installed namespace or generic cache.
+original_effective_generic <- function(name,definition) {
+    standard <- substitute(standardGeneric(NAME),list(NAME=name))
+    classify <- get(".NonstandardGenericTest",asNamespace("methods"),inherits=FALSE)
+    mode <- classify(definition[[3L]],name,standard)
+    stopifnot(is.logical(mode),length(mode)==1L)
+    effective <- definition
+    if(is.na(mode))effective[[3L]] <- standard
+    list(definition=effective,generated_standard_dispatch=is.na(mode),
+         declared_definition=definition)
+}
+
+# Compare the complete original package's ordinary/effective S4 definitions.
 original_namespace_guard <- function(archive, temporary.root) {
     extracted <- tempfile("original-scran-source-", tmpdir=temporary.root)
     stopifnot(dir.create(extracted))
@@ -101,7 +115,11 @@ original_namespace_guard <- function(archive, temporary.root) {
             name <- eval(arg(expr,"name",2L),ns)
             wanted <- arg(expr,"def",3L)
             actual <- methods::getGeneric(name,where=ns)
-            rows[[length(rows)+1L]] <- c(list(kind=operation,name=name),same(actual,wanted))
+            expected <- original_effective_generic(name,wanted)
+            rows[[length(rows)+1L]] <- c(list(kind=operation,name=name,
+                R_methods_generated_standard_dispatch=expected$generated_standard_dispatch,
+                source_declared_syntax=paste(deparse(expected$declared_definition,
+                    width.cutoff=500L),collapse="\n")),same(actual,expected$definition))
         } else if(operation=="setMethod") {
             name <- eval(arg(expr,"f",2L),ns)
             signature <- eval(arg(expr,"signature",3L),ns)

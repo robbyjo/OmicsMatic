@@ -20,6 +20,12 @@ edition. The binder inventories the entire unchanged private runtime, checks
 all original ordinary functions and final S4 declarations, and binds host
 libraries. Upstream overwrites one buildKNNGraph method declaration; its final
 original method and declaration history are checked without patching upstream.
+R also generates a standard dispatch body when an original generic declaration
+supplies a plain default function. The verifier derives that effective body
+using the pinned R methods syntax classifier, retains the original declaration,
+and compares the exact resulting body/formals. It registers no generic and
+changes no installed namespace or cache. Ordinary functions and nonstandard
+generic bodies still require their exact source definitions.
 
 Edit every path, data column, scientific option and capacity in
 `request-example.json`. The input is a **trusted whole SingleCellExperiment

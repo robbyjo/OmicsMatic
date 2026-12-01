@@ -1,0 +1,35 @@
+{
+  "status": "SKIP3_NAMESPACE_VERIFIER_REJECTED_R_GENERATED_GENERIC_NO_ANALYSIS",
+  "run_id": 46572883296,
+  "source_commit": "84f3dd6ba5c4852f683de3a7cae6d641e87850cb",
+  "url": "https://github.com/robbyjo/OmicsMatic/actions/runs/46572883296",
+  "artifact": {
+    "id": 15451625912,
+    "bytes": 2064760,
+    "sha256": "d3c3b822667b8061d5d1dcb28a86b8cf78d9d735ce4f528bcc2d1173e5258840"
+  },
+  "native_linux_tests": {
+    "tests": 28,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "original_scran_source_installation_succeeded": true,
+  "all130_expected_R_package_versions_matched": true,
+  "original_function_count": 239,
+  "matching_definitions": 238,
+  "mismatch": {
+    "kind": "setGeneric",
+    "name": "summaryMarkerStats",
+    "matches_original": false,
+    "direct": false,
+    "ordinary_R_S4_local_wrapper": false,
+    "original_syntax": "function(x, ...) setGeneric(\"summaryMarkerStats\")",
+    "installed_syntax": "function(x, ...) standardGeneric(\"summaryMarkerStats\")"
+  },
+  "diagnosis": "Original source supplies a plain function calling setGeneric as the summaryMarkerStats generic definition. R methods::setGeneric classifies it as a default, replacing its generic dispatch body with standardGeneric during original installation. The direct AST comparison did not yet account for this R-generated body.",
+  "correction": "Derive the effective expected generic using the pure .NonstandardGenericTest classifier of the pinned R methods runtime; compare exact original formals and the resulting dispatch body. Keep the raw declared AST and generated-rule flag in the report. No setGeneric invocation, namespace modification, source patch or saved binding refresh.",
+  "analysis_performed": false,
+  "catalog_credit": 0,
+  "whole_goal_complete": false
+}
