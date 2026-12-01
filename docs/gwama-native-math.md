@@ -8,6 +8,12 @@ This mathematical component is separate from the pending complete GWAMA
 file/allele/cohort workflow. The catalog remains at 205 scoped families, with
 GWAMA still listed as method-overlap and no extra family/review credit.
 
+The [Windows/Linux qualification](literature/gwama-math-validation/QUALIFICATION.json)
+records all 12 tests and 31,830 packaged-API value comparisons on each platform,
+using freshly compiled original source. See the
+[remaining workflow work](literature/gwama-math-validation/NEXT-STEPS.md) and
+[required private runtime](literature/gwama-math-validation/LOCAL-RUNTIME.json).
+
 ```java
 import org.jlinalg.meta.GwamaMath;
 

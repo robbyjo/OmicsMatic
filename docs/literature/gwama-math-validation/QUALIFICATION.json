@@ -1,0 +1,1579 @@
+{
+  "schema_version": 1,
+  "status": "PASS_SCOPED_NATIVE_GWAMA_MATH_WINDOWS_LINUX",
+  "source_commit": "8a624d482368b5697196c41958084ae2f8665316",
+  "source_files": {
+    ".github/workflows/gwama-math-validation.yml": {
+      "bytes": 3318,
+      "sha256": "7104878a3d706079be0b3203c282bd07b11ca68f230bf80cde466e464136e98b"
+    },
+    "build.gradle": {
+      "bytes": 44416,
+      "sha256": "2674a4386f0a5179efbb36421ff10a2a8724ad3412e2bae026eaebda9e2d7cdd"
+    },
+    "docs/literature/gwama-source-audit/.gitattributes": {
+      "bytes": 13,
+      "sha256": "9e8f041ed812cb5288282cc6b187de804e96b688d56647fdae181c49fec71863"
+    },
+    "docs/literature/gwama-source-audit/SOURCE-REVIEW.json": {
+      "bytes": 63477,
+      "sha256": "da186b822e1493ce4d8c7a8603fc089e59306b7d23f8b1c00f52d4b5b7deb6ff"
+    },
+    "src/main/java/org/jlinalg/cli/NextflowFiles.java": {
+      "bytes": 11223,
+      "sha256": "f92f44f95a5844fc65c8bf949a4180a0d43deb499127f8d0c60e05fc048e7cd7"
+    },
+    "src/main/java/org/jlinalg/cli/SimpleJson.java": {
+      "bytes": 6107,
+      "sha256": "8425dc1a2179763af43c86898cf2b21d8c17dc76bdcabe0133d0ddcb6d6add5b"
+    },
+    "src/main/java/org/jlinalg/meta/GwamaMath.java": {
+      "bytes": 8895,
+      "sha256": "85c3e4b0095509939fcd1800b19a5fe476eb39b731f98a31cb44e6a5fd49d012"
+    },
+    "src/test/java/org/jlinalg/cli/GwamaMathTest.java": {
+      "bytes": 10944,
+      "sha256": "e6b8e91c11a7c992b848c4e7e77a3d90d3feee7cd6e82be05e9d5af6a2166ab7"
+    },
+    "src/test/resources/org/jlinalg/omics/gwama/.gitattributes": {
+      "bytes": 11,
+      "sha256": "a014fdbe6f6fb5e6c9c39c828bcbe0332b7544cd81c510dd7489b52da5b0a808"
+    },
+    "src/test/resources/org/jlinalg/omics/gwama/ORIGINAL-MATH-REFERENCE.json.gz": {
+      "bytes": 1650278,
+      "sha256": "09db113e27ff865f0a214404e6289e1157e1e52401fcd8d457db88218f6023ad"
+    },
+    "tools/literature/bismark-central.init.gradle": {
+      "bytes": 342,
+      "sha256": "ea4e4ba4c6c62c9e0417b54b6f3ac6faecc6a1fe50a1ba644ae93f7123be70c5"
+    },
+    "tools/literature/catalog_fixed_cohort.py": {
+      "bytes": 3039,
+      "sha256": "0669020e4761629d4f41444c608174fb48438e61fd96e721c50389514b34d4f3"
+    },
+    "tools/literature/collect_omics_review.py": {
+      "bytes": 31152,
+      "sha256": "64198266fd706c13a1a4e624a2d68e9779477081c5b8644f2fade3114c780396"
+    },
+    "tools/literature/gwama/GwamaMathProbe.java": {
+      "bytes": 1795,
+      "sha256": "00654ec4896e226043bbb2e6e2b45fdd83b8f52a7627b653a0a210f85914f2e7"
+    },
+    "tools/literature/gwama/check_packaged_math.py": {
+      "bytes": 6319,
+      "sha256": "aaa585e58c2191d03a40675e7d137eb4861c5f1f1e422fd2f49eb073947f36ac"
+    },
+    "tools/literature/gwama/generate_reference.py": {
+      "bytes": 8533,
+      "sha256": "e6b51954e60cb030fa7336e59e2de36fbae79b528503b994df29ba9b9326b21d"
+    },
+    "tools/literature/gwama/original_marker_probe.cpp": {
+      "bytes": 2034,
+      "sha256": "c9e38686fc5ecffd4cd9525d2009758d322ba84b0dd1accba87e8949d209d81a"
+    },
+    "tools/literature/gwama/prepare_reference_runtime.py": {
+      "bytes": 9968,
+      "sha256": "b0e24a36fc928ed67c335c99c67e8b85ba1c3081e18373886c8576c069ecb93d"
+    },
+    "tools/literature/gwama_source_audit.py": {
+      "bytes": 10445,
+      "sha256": "2922521403d75c34ffe001875c9ff0d63e4e5b30117292899ded2e9dbae0e09d"
+    }
+  },
+  "local_windows": {
+    "status": "PASS_COMPLETE_PACKAGED_NATIVE_GWAMA_MATH_VS_ORIGINAL_PUBLIC_API",
+    "tests": {
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "cases": [
+      {
+        "case": "fixed-quantitative",
+        "complete_variants": 9,
+        "complete_input_rows": 27
+      },
+      {
+        "case": "random-quantitative",
+        "complete_variants": 9,
+        "complete_input_rows": 27
+      },
+      {
+        "case": "fixed-binary",
+        "complete_variants": 9,
+        "complete_input_rows": 27
+      },
+      {
+        "case": "random-binary",
+        "complete_variants": 9,
+        "complete_input_rows": 27
+      },
+      {
+        "case": "single-study",
+        "complete_variants": 9,
+        "complete_input_rows": 9
+      },
+      {
+        "case": "single-study-random",
+        "complete_variants": 9,
+        "complete_input_rows": 9
+      },
+      {
+        "case": "complete-1025-variants-fixed",
+        "complete_variants": 1025,
+        "complete_input_rows": 7924
+      },
+      {
+        "case": "complete-1025-variants-random",
+        "complete_variants": 1025,
+        "complete_input_rows": 7924
+      },
+      {
+        "case": "explicit-output-lambda-fixed",
+        "complete_variants": 9,
+        "complete_input_rows": 27
+      },
+      {
+        "case": "explicit-output-lambda-random",
+        "complete_variants": 9,
+        "complete_input_rows": 27
+      }
+    ],
+    "complete_variants": 2122,
+    "complete_contributing_study_rows": 16028,
+    "complete_numeric_values_compared": 31830,
+    "complete_nonfinite_classifications_compared": 90,
+    "maximum_absolute_differences": {
+      "studies": 0,
+      "beta": 0,
+      "standardError": 0,
+      "lower95Beta": 4.440892098500626e-16,
+      "upper95Beta": 8.881784197001252e-16,
+      "z": 0,
+      "pValue": 4.440892098500626e-16,
+      "negativeLog10P": 2.842170943040401e-14,
+      "q": 0,
+      "qPValue": 1.1102230246251565e-15,
+      "iSquared": 0,
+      "oddsRatio": 2.220446049250313e-16,
+      "oddsRatioStandardError": 2.220446049250313e-16,
+      "lower95OddsRatio": 4.440892098500626e-16,
+      "upper95OddsRatio": 1.1368683772161603e-13
+    },
+    "tolerance": {
+      "association_p": "relative2e-12 +16 minimum subnormal units; original zero stays exact",
+      "other_finite": "absolute2e-12 times max(1,abs(original)); raw original values retained",
+      "nonfinite": "exact NaN/infinity classification"
+    },
+    "reference_fixture": {
+      "bytes": 1650278,
+      "sha256": "09db113e27ff865f0a214404e6289e1157e1e52401fcd8d457db88218f6023ad"
+    },
+    "source_archive": {
+      "bytes": 74428,
+      "sha256": "f0e1f9d4bb739aa344ee7215c76d79ea22302bc18f7f318598ca95486f89ae8a"
+    },
+    "original_binary": {
+      "bytes": 2951661,
+      "sha256": "ce6cbb992445d3e3d4de404f33c43c6e3da8c96ab779b59baa668e3df8b1d269"
+    },
+    "original_marker_probe_binary": {
+      "bytes": 2944854,
+      "sha256": "5ff3e77408f00f0b362ac9f5df93ba77a357fa3c6eb80849f2f0b567ca1c0278"
+    },
+    "original_source_patched": false,
+    "original_cli_tables_preserved": true,
+    "cli_file_parser_or_allele_workflow_qualified": false,
+    "historical_gwama21_reproduced": false,
+    "packaged_jar": {
+      "bytes": 245191408,
+      "sha256": "469c99c2b10d5311cf91b0ce6681cb00255f03bd5237fc054ee5cb0dd50f2b21"
+    },
+    "compiled_native_classes_matched_packaged_jar": {
+      "org/jlinalg/meta/GwamaMath$Model.class": {
+        "bytes": 1214,
+        "sha256": "a6c98494b3643b3bc961d3ec9d8facafb8a8032fe8884232afa9e56cac3cd6a6"
+      },
+      "org/jlinalg/meta/GwamaMath$Result.class": {
+        "bytes": 4090,
+        "sha256": "feee993123266753c35c2e9bf60c8410f926a872a9cdde5e9acc0e3f4a2de608"
+      },
+      "org/jlinalg/meta/GwamaMath.class": {
+        "bytes": 6507,
+        "sha256": "f9b24abe8efdf172f6223cd3891d64d94abe7cfe674b2dbdd7122a679126c2c6"
+      }
+    },
+    "source_files": {
+      "src/main/java/org/jlinalg/meta/GwamaMath.java": {
+        "bytes": 8895,
+        "sha256": "85c3e4b0095509939fcd1800b19a5fe476eb39b731f98a31cb44e6a5fd49d012"
+      },
+      "src/test/java/org/jlinalg/cli/GwamaMathTest.java": {
+        "bytes": 10944,
+        "sha256": "e6b8e91c11a7c992b848c4e7e77a3d90d3feee7cd6e82be05e9d5af6a2166ab7"
+      },
+      "tools/literature/gwama/original_marker_probe.cpp": {
+        "bytes": 2034,
+        "sha256": "c9e38686fc5ecffd4cd9525d2009758d322ba84b0dd1accba87e8949d209d81a"
+      },
+      "tools/literature/gwama/generate_reference.py": {
+        "bytes": 8533,
+        "sha256": "e6b51954e60cb030fa7336e59e2de36fbae79b528503b994df29ba9b9326b21d"
+      },
+      "tools/literature/gwama/GwamaMathProbe.java": {
+        "bytes": 1795,
+        "sha256": "00654ec4896e226043bbb2e6e2b45fdd83b8f52a7627b653a0a210f85914f2e7"
+      },
+      "tools/literature/gwama/check_packaged_math.py": {
+        "bytes": 6319,
+        "sha256": "aaa585e58c2191d03a40675e7d137eb4861c5f1f1e422fd2f49eb073947f36ac"
+      }
+    },
+    "whole_gwama_workflow_qualified": false,
+    "new_family_credit": 0,
+    "whole_goal_complete": false
+  },
+  "github_ci": {
+    "run": 46670446925,
+    "url": "https://github.com/robbyjo/OmicsMatic/actions/runs/46670446925",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 142723900367,
+        "name": "original (ubuntu-24.04)",
+        "conclusion": "success"
+      },
+      {
+        "id": 142723900681,
+        "name": "original (windows-2025)",
+        "conclusion": "success"
+      }
+    ],
+    "original_profiles": [
+      {
+        "artifact": "gwama-math-windows-2025-46670446925",
+        "artifact_zip": {
+          "bytes": 1663909,
+          "sha256": "06e57e3873418abe2272cb88953b9fed18f100dbc4900eeb1665db8a4cd09f5a"
+        },
+        "complete_packaged_comparison": {
+          "status": "PASS_COMPLETE_PACKAGED_NATIVE_GWAMA_MATH_VS_ORIGINAL_PUBLIC_API",
+          "tests": {
+            "tests": 12,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "cases": [
+            {
+              "case": "fixed-quantitative",
+              "complete_variants": 9,
+              "complete_input_rows": 27
+            },
+            {
+              "case": "random-quantitative",
+              "complete_variants": 9,
+              "complete_input_rows": 27
+            },
+            {
+              "case": "fixed-binary",
+              "complete_variants": 9,
+              "complete_input_rows": 27
+            },
+            {
+              "case": "random-binary",
+              "complete_variants": 9,
+              "complete_input_rows": 27
+            },
+            {
+              "case": "single-study",
+              "complete_variants": 9,
+              "complete_input_rows": 9
+            },
+            {
+              "case": "single-study-random",
+              "complete_variants": 9,
+              "complete_input_rows": 9
+            },
+            {
+              "case": "complete-1025-variants-fixed",
+              "complete_variants": 1025,
+              "complete_input_rows": 7924
+            },
+            {
+              "case": "complete-1025-variants-random",
+              "complete_variants": 1025,
+              "complete_input_rows": 7924
+            },
+            {
+              "case": "explicit-output-lambda-fixed",
+              "complete_variants": 9,
+              "complete_input_rows": 27
+            },
+            {
+              "case": "explicit-output-lambda-random",
+              "complete_variants": 9,
+              "complete_input_rows": 27
+            }
+          ],
+          "complete_variants": 2122,
+          "complete_contributing_study_rows": 16028,
+          "complete_numeric_values_compared": 31830,
+          "complete_nonfinite_classifications_compared": 90,
+          "maximum_absolute_differences": {
+            "studies": 0,
+            "beta": 0,
+            "standardError": 0,
+            "lower95Beta": 4.440892098500626e-16,
+            "upper95Beta": 8.881784197001252e-16,
+            "z": 0,
+            "pValue": 4.440892098500626e-16,
+            "negativeLog10P": 2.842170943040401e-14,
+            "q": 0,
+            "qPValue": 1.1102230246251565e-15,
+            "iSquared": 0,
+            "oddsRatio": 2.220446049250313e-16,
+            "oddsRatioStandardError": 2.220446049250313e-16,
+            "lower95OddsRatio": 4.440892098500626e-16,
+            "upper95OddsRatio": 1.1368683772161603e-13
+          },
+          "tolerance": {
+            "association_p": "relative2e-12 +16 minimum subnormal units; original zero stays exact",
+            "other_finite": "absolute2e-12 times max(1,abs(original)); raw original values retained",
+            "nonfinite": "exact NaN/infinity classification"
+          },
+          "reference_fixture": {
+            "bytes": 1650271,
+            "sha256": "a47ae7fe871df9cd7db835ec9d9fde1c2b6bad5197e943381d011cf86ea88aee"
+          },
+          "source_archive": {
+            "bytes": 74428,
+            "sha256": "f0e1f9d4bb739aa344ee7215c76d79ea22302bc18f7f318598ca95486f89ae8a"
+          },
+          "original_binary": {
+            "bytes": 2951661,
+            "sha256": "ce6cbb992445d3e3d4de404f33c43c6e3da8c96ab779b59baa668e3df8b1d269"
+          },
+          "original_marker_probe_binary": {
+            "bytes": 2944854,
+            "sha256": "5ff3e77408f00f0b362ac9f5df93ba77a357fa3c6eb80849f2f0b567ca1c0278"
+          },
+          "original_source_patched": false,
+          "original_cli_tables_preserved": true,
+          "cli_file_parser_or_allele_workflow_qualified": false,
+          "historical_gwama21_reproduced": false,
+          "packaged_jar": {
+            "bytes": 245196163,
+            "sha256": "97da8249f0b69b566887e63103504abe7597d65900a9e1e40bc96785cd6f4d28"
+          },
+          "compiled_native_classes_matched_packaged_jar": {
+            "org/jlinalg/meta/GwamaMath$Model.class": {
+              "bytes": 1214,
+              "sha256": "a6c98494b3643b3bc961d3ec9d8facafb8a8032fe8884232afa9e56cac3cd6a6"
+            },
+            "org/jlinalg/meta/GwamaMath$Result.class": {
+              "bytes": 4090,
+              "sha256": "feee993123266753c35c2e9bf60c8410f926a872a9cdde5e9acc0e3f4a2de608"
+            },
+            "org/jlinalg/meta/GwamaMath.class": {
+              "bytes": 6507,
+              "sha256": "f9b24abe8efdf172f6223cd3891d64d94abe7cfe674b2dbdd7122a679126c2c6"
+            }
+          },
+          "source_files": {
+            "src/main/java/org/jlinalg/meta/GwamaMath.java": {
+              "bytes": 8895,
+              "sha256": "85c3e4b0095509939fcd1800b19a5fe476eb39b731f98a31cb44e6a5fd49d012"
+            },
+            "src/test/java/org/jlinalg/cli/GwamaMathTest.java": {
+              "bytes": 10944,
+              "sha256": "e6b8e91c11a7c992b848c4e7e77a3d90d3feee7cd6e82be05e9d5af6a2166ab7"
+            },
+            "tools/literature/gwama/original_marker_probe.cpp": {
+              "bytes": 2034,
+              "sha256": "c9e38686fc5ecffd4cd9525d2009758d322ba84b0dd1accba87e8949d209d81a"
+            },
+            "tools/literature/gwama/generate_reference.py": {
+              "bytes": 8533,
+              "sha256": "e6b51954e60cb030fa7336e59e2de36fbae79b528503b994df29ba9b9326b21d"
+            },
+            "tools/literature/gwama/GwamaMathProbe.java": {
+              "bytes": 1795,
+              "sha256": "00654ec4896e226043bbb2e6e2b45fdd83b8f52a7627b653a0a210f85914f2e7"
+            },
+            "tools/literature/gwama/check_packaged_math.py": {
+              "bytes": 6319,
+              "sha256": "aaa585e58c2191d03a40675e7d137eb4861c5f1f1e422fd2f49eb073947f36ac"
+            }
+          },
+          "whole_gwama_workflow_qualified": false,
+          "new_family_credit": 0,
+          "whole_goal_complete": false
+        },
+        "original_build": {
+          "status": "BUILT_UNMODIFIED_OFFICIAL_GWAMA222_REFERENCE_RUNTIME",
+          "source_archive": {
+            "bytes": 74428,
+            "sha256": "f0e1f9d4bb739aa344ee7215c76d79ea22302bc18f7f318598ca95486f89ae8a"
+          },
+          "source_url": "https://tools.gi.ut.ee/tools/GWAMA_v2.2.2.zip",
+          "complete_source_files": {
+            "ap.cpp": {
+              "bytes": 13175,
+              "sha256": "1703546201a63f1b65e4b48104cd4e3ac0ff896fdddec2bf8d0ab761cca59be4"
+            },
+            "ap.h": {
+              "bytes": 18643,
+              "sha256": "80673d7690874207dc8ae2eb6f4cb0050316a01320711c5ae4c13eded7419710"
+            },
+            "apvt.h": {
+              "bytes": 21628,
+              "sha256": "528e504026bd95bb006b891bb4e6ae1e5a1532f031a2573235e917b0d19bdcc3"
+            },
+            "chisquaredistr.cpp": {
+              "bytes": 5206,
+              "sha256": "9117efb107a8e17d273321aea0d5e98a274c7f316ac18df473d702cfa0be4fe7"
+            },
+            "chisquaredistr.h": {
+              "bytes": 4753,
+              "sha256": "42f0bffd4e85457fbaa2b0050da61c8212d5db88145d5f4e7368627ce8a1ec47"
+            },
+            "cohort.cpp": {
+              "bytes": 1564,
+              "sha256": "e79ff17a81b3b67abbde51b25d01d552b33419b4d6a3c5446b1bc246b8bb1a29"
+            },
+            "cohort.h": {
+              "bytes": 1605,
+              "sha256": "0480e04dd0cdfbb0af75e1685104fcd1a493f4e3a422afcd34734e3346fcc923"
+            },
+            "commandLine.cpp": {
+              "bytes": 14495,
+              "sha256": "2015b630e122124a4c8f7c1951b6bc953bd65142f3ff9f09fbe632de185df806"
+            },
+            "commandLine.h": {
+              "bytes": 1480,
+              "sha256": "83b0444e8b25a836be656f273c4a1310198c77cf0671bfce2a8ae82b846c5738"
+            },
+            "gammaf.cpp": {
+              "bytes": 9032,
+              "sha256": "3b5c6dcc5b941f4647711ef0a0caaaa2a0cd2b3e5b04246e42a84b0c9458e5d0"
+            },
+            "gammaf.h": {
+              "bytes": 3875,
+              "sha256": "ef50d1f035eadbbf179499815f4640dfc457df4db90c7bcd2416b00ff049109f"
+            },
+            "global.cpp": {
+              "bytes": 3608,
+              "sha256": "f50c8653f0e7f1e93bc8bc3d6af6d1bff10920682c4bb1a98c8efca406925c90"
+            },
+            "global.h": {
+              "bytes": 2957,
+              "sha256": "de8c0963a88a0e0b5986d6eee62674aa6d089a21cf97815ec1f574e96f31bccb"
+            },
+            "igammaf.cpp": {
+              "bytes": 10654,
+              "sha256": "b9648148b4a7681e9b6b0a4aa96e8987201f0f4f58b3b0c1845f371b6133999e"
+            },
+            "igammaf.h": {
+              "bytes": 5196,
+              "sha256": "72a31785e5f151b43970284c1507fdfd3ecdf4af407f6099ad6fc9651283d843"
+            },
+            "main.cpp": {
+              "bytes": 8324,
+              "sha256": "111f382daf2a9584cbe88c6f3b127ae85d287cbd9eac9bc55e320a73976fa70c"
+            },
+            "Makefile": {
+              "bytes": 308,
+              "sha256": "822ae335a6b8c72b2b952675e8c60c5cb0b6a46d2716fffff27e4ce38b39b64f"
+            },
+            "marker.cpp": {
+              "bytes": 25829,
+              "sha256": "df62bc2b787b596c14b56122af32a29beef5198318015d5a7073e6f9c16c52fa"
+            },
+            "marker.h": {
+              "bytes": 4576,
+              "sha256": "62acbbf74aad0728a0aa4762d08892d779c5096607f4c8bfe3ace4b2f3a2f93e"
+            },
+            "normaldistr.cpp": {
+              "bytes": 11553,
+              "sha256": "bab3bdc63a8259a511817677d696e0dc2675aa93430751f40784357286323b27"
+            },
+            "normaldistr.h": {
+              "bytes": 6034,
+              "sha256": "60e8bbc180feace75dd99070e1b64ae1ee22daf028eb063c797ca30890188823"
+            },
+            "problem.cpp": {
+              "bytes": 322,
+              "sha256": "ec2e24b167521c2ae85a0efab81213e7abdb0f66dcb6617e86a4c7b08ebe01cf"
+            },
+            "problem.h": {
+              "bytes": 354,
+              "sha256": "83f76a768546d1434f7f26f15f1315e6407ce9a8600c04f70c84fc385221d259"
+            },
+            "readFile.cpp": {
+              "bytes": 54914,
+              "sha256": "717ec15b70cd1cb15fbc8e1032daeb34faa891b7148ff36c9af963f79450a00c"
+            },
+            "readFile.h": {
+              "bytes": 1984,
+              "sha256": "bc89c5dbe2c786ea244c346411021cff2107deb13cde0cdb89750d668975883b"
+            },
+            "resource.h": {
+              "bytes": 401,
+              "sha256": "33ce52d2a648e7a74aa57b626d3eec0e25c08acd514b03956c56b2ea6896efbe"
+            },
+            "statistics.cpp": {
+              "bytes": 13019,
+              "sha256": "1329d65c16cfc1f2e41e7e78b9eb6d3a8f0f183a215f67a4b2be3d2ee492ad2b"
+            },
+            "statistics.h": {
+              "bytes": 1784,
+              "sha256": "16608fb459bea67b1dbe5a90f3bad87136fe66276ca4cd2fe16ae8021ed3f9e7"
+            },
+            "stdafx.h": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "study.cpp": {
+              "bytes": 2892,
+              "sha256": "043c41cb3824cf872a740ad0abb6b6af031f5cf240484ffb2d2e0f6bf4bd2723"
+            },
+            "study.h": {
+              "bytes": 1769,
+              "sha256": "1462f3d9272d5a176a5c7e10a8ed5cef060c4bce00191b580d135db0eed8a273"
+            },
+            "tools.cpp": {
+              "bytes": 3362,
+              "sha256": "79e4bd81b202b6f1efe0b2f51b007ee55a0eee36f370b1c6f7fb5adfa5fb0946"
+            },
+            "tools.h": {
+              "bytes": 630,
+              "sha256": "dbbe1a3198e68dd6dae0f79bd824127161bd54f70e6ef46c43da9e8597d4b1aa"
+            }
+          },
+          "original_source_patched": false,
+          "compiler_executable": {
+            "bytes": 2384024,
+            "sha256": "315c23bc298aba9eaf2aece174fa7fcb0e404247176663e6a4c7707a60f8e444"
+          },
+          "compiler_version": "g++.exe (GCC) 16.2.0\r\nCopyright (C) 2026 Free Software Foundation, Inc.\r\nThis is free software; see the source for copying conditions.  There is NO\r\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\r\n\r\n",
+          "zlib_bootstrap": {
+            "url": "https://zlib.net/fossils/zlib-1.3.1.tar.gz",
+            "file": "zlib-1.3.1.tar.gz",
+            "bytes": 1512791,
+            "sha256": "9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23"
+          },
+          "zlib_static_library": {
+            "bytes": 108310,
+            "sha256": "c639dbe11fccaaf2fb93cf723e43956884843f97f6c1a23e9e8234deb145aa27"
+          },
+          "command": [
+            "D:\\a\\_temp\\gwama-prerequisite\\compiler\\w64devkit\\bin\\g++.exe",
+            "D:\\a\\_temp\\gwama-prerequisite\\source\\main.cpp",
+            "D:\\a\\_temp\\gwama-prerequisite\\source\\marker.cpp",
+            "D:\\a\\_temp\\gwama-prerequisite\\source\\statistics.cpp",
+            "D:\\a\\_temp\\gwama-prerequisite\\source\\study.cpp",
+            "D:\\a\\_temp\\gwama-prerequisite\\source\\chisquaredistr.cpp",
+            "D:\\a\\_temp\\gwama-prerequisite\\source\\normaldistr.cpp",
+            "D:\\a\\_temp\\gwama-prerequisite\\source\\gammaf.cpp",
+            "D:\\a\\_temp\\gwama-prerequisite\\source\\igammaf.cpp",
+            "D:\\a\\_temp\\gwama-prerequisite\\source\\ap.cpp",
+            "D:\\a\\_temp\\gwama-prerequisite\\source\\global.cpp",
+            "D:\\a\\_temp\\gwama-prerequisite\\source\\problem.cpp",
+            "D:\\a\\_temp\\gwama-prerequisite\\source\\tools.cpp",
+            "D:\\a\\_temp\\gwama-prerequisite\\source\\cohort.cpp",
+            "D:\\a\\_temp\\gwama-prerequisite\\source\\commandLine.cpp",
+            "D:\\a\\_temp\\gwama-prerequisite\\source\\readFile.cpp",
+            "-Wno-deprecated",
+            "-O3",
+            "-march=x86-64",
+            "-static",
+            "-ID:\\a\\_temp\\gwama-prerequisite\\zlib",
+            "D:\\a\\_temp\\gwama-prerequisite\\zlib\\libz.a",
+            "-Wl,--no-insert-timestamp",
+            "-o",
+            "D:\\a\\_temp\\gwama-prerequisite\\runtime\\GWAMA.exe"
+          ],
+          "binary": {
+            "bytes": 2951661,
+            "sha256": "ce6cbb992445d3e3d4de404f33c43c6e3da8c96ab779b59baa668e3df8b1d269"
+          },
+          "literal_version_stdout": "GWAMA version: 2.2.2\r\n",
+          "literal_analysis_log_label": "2.1",
+          "literal_unused_makefile_version": "2.7",
+          "native_host": true,
+          "local_wsl_created_or_enabled": false,
+          "global_environment_changed": false,
+          "analysis_executed": false,
+          "qualified": false,
+          "historical_gwama21_reproduced": false,
+          "whole_goal_complete": false
+        },
+        "original_build_record": {
+          "bytes": 43798,
+          "sha256": "1ffaaeab03e3ed27988302f4019d7ac66dd5f28210da3b40e11cbd8ecf71e2d3"
+        },
+        "complete_original_case_captures": [
+          {
+            "case": "fixed-quantitative",
+            "binary": false,
+            "random_effect": false,
+            "explicit_output_lambda": 1,
+            "complete_cohorts": 3,
+            "complete_variants": 9,
+            "complete_input_rows": 27,
+            "original_cli_command": [
+              "-i",
+              "filelist.txt",
+              "-o",
+              "original",
+              "-qt"
+            ],
+            "original_cli_output_lambda": 1,
+            "complete_original_cli_table": {
+              "bytes": 1324,
+              "sha256": "6088e396d160d6daf8f0fb3f0533d5af053222752a78324c9706f85dde7367eb"
+            },
+            "complete_original_marker_api_output": {
+              "bytes": 2052,
+              "sha256": "7f14713bef5f9de55cda8a4a393a78511997569efe55582341effc05a3db7dc9"
+            }
+          },
+          {
+            "case": "random-quantitative",
+            "binary": false,
+            "random_effect": true,
+            "explicit_output_lambda": 1,
+            "complete_cohorts": 3,
+            "complete_variants": 9,
+            "complete_input_rows": 27,
+            "original_cli_command": [
+              "-i",
+              "filelist.txt",
+              "-o",
+              "original",
+              "-qt",
+              "-r"
+            ],
+            "original_cli_output_lambda": 1,
+            "complete_original_cli_table": {
+              "bytes": 1323,
+              "sha256": "3d2a1c1f86d5f6e776b9c129717be84e51d3c93488957016673075e059904681"
+            },
+            "complete_original_marker_api_output": {
+              "bytes": 2053,
+              "sha256": "553d4140a3e1699dac22306674ab9e4bcabea062df654886f9017e5a995b4241"
+            }
+          },
+          {
+            "case": "fixed-binary",
+            "binary": true,
+            "random_effect": false,
+            "explicit_output_lambda": 1,
+            "complete_cohorts": 3,
+            "complete_variants": 9,
+            "complete_input_rows": 27,
+            "original_cli_command": [
+              "-i",
+              "filelist.txt",
+              "-o",
+              "original"
+            ],
+            "original_cli_output_lambda": 1,
+            "complete_original_cli_table": {
+              "bytes": 1432,
+              "sha256": "3c06e055373fad19ec7f708204c9024d155c5028f0fbba224ff47055ab437c72"
+            },
+            "complete_original_marker_api_output": {
+              "bytes": 2196,
+              "sha256": "9485331315f683070dac5d205944b8aa408f2ea422dd617329a8edf460c906fa"
+            }
+          },
+          {
+            "case": "random-binary",
+            "binary": true,
+            "random_effect": true,
+            "explicit_output_lambda": 1,
+            "complete_cohorts": 3,
+            "complete_variants": 9,
+            "complete_input_rows": 27,
+            "original_cli_command": [
+              "-i",
+              "filelist.txt",
+              "-o",
+              "original",
+              "-r"
+            ],
+            "original_cli_output_lambda": 1,
+            "complete_original_cli_table": {
+              "bytes": 1432,
+              "sha256": "89017c495fe9a66914d0b220f86f3c9b2ee64c5323a724364d1a6137bfbc065d"
+            },
+            "complete_original_marker_api_output": {
+              "bytes": 2162,
+              "sha256": "61cb9e2abd91729a97331cb063712d98d4bfd94d60b7a7b7a91146627a951fcf"
+            }
+          },
+          {
+            "case": "single-study",
+            "binary": false,
+            "random_effect": false,
+            "explicit_output_lambda": 1,
+            "complete_cohorts": 1,
+            "complete_variants": 9,
+            "complete_input_rows": 9,
+            "original_cli_command": [
+              "-i",
+              "filelist.txt",
+              "-o",
+              "original",
+              "-qt"
+            ],
+            "original_cli_output_lambda": 1,
+            "complete_original_cli_table": {
+              "bytes": 1260,
+              "sha256": "c375635953e003c0faee0bc20715ffc589fc59f5240fe86fa5c1a1bf6c88ca5c"
+            },
+            "complete_original_marker_api_output": {
+              "bytes": 1766,
+              "sha256": "eb737b6c3886c38e41422c05926e62545a85b1af637397c4a46df39012951d2e"
+            }
+          },
+          {
+            "case": "single-study-random",
+            "binary": false,
+            "random_effect": true,
+            "explicit_output_lambda": 1,
+            "complete_cohorts": 1,
+            "complete_variants": 9,
+            "complete_input_rows": 9,
+            "original_cli_command": [
+              "-i",
+              "filelist.txt",
+              "-o",
+              "original",
+              "-qt",
+              "-r"
+            ],
+            "original_cli_output_lambda": 1,
+            "complete_original_cli_table": {
+              "bytes": 1260,
+              "sha256": "c375635953e003c0faee0bc20715ffc589fc59f5240fe86fa5c1a1bf6c88ca5c"
+            },
+            "complete_original_marker_api_output": {
+              "bytes": 1766,
+              "sha256": "eb737b6c3886c38e41422c05926e62545a85b1af637397c4a46df39012951d2e"
+            }
+          },
+          {
+            "case": "complete-1025-variants-fixed",
+            "binary": false,
+            "random_effect": false,
+            "explicit_output_lambda": 1,
+            "complete_cohorts": 8,
+            "complete_variants": 1025,
+            "complete_input_rows": 7924,
+            "original_cli_command": [
+              "-i",
+              "filelist.txt",
+              "-o",
+              "original",
+              "-qt"
+            ],
+            "original_cli_output_lambda": 1,
+            "complete_original_cli_table": {
+              "bytes": 139919,
+              "sha256": "b5b2a5b4a81e3fd331493a890b2fce926fba88730dc168c157eb58394a2e2db5"
+            },
+            "complete_original_marker_api_output": {
+              "bytes": 301781,
+              "sha256": "ed59d6f0e2a6018065891e9df1b12aa7911260cbc15ee42dd513fd309a18f743"
+            }
+          },
+          {
+            "case": "complete-1025-variants-random",
+            "binary": false,
+            "random_effect": true,
+            "explicit_output_lambda": 1,
+            "complete_cohorts": 8,
+            "complete_variants": 1025,
+            "complete_input_rows": 7924,
+            "original_cli_command": [
+              "-i",
+              "filelist.txt",
+              "-o",
+              "original",
+              "-qt",
+              "-r"
+            ],
+            "original_cli_output_lambda": 1,
+            "complete_original_cli_table": {
+              "bytes": 139314,
+              "sha256": "5bad947796a1f66a76af0d78976982fd54e08e8aa16c2c667afa9460fa197fc0"
+            },
+            "complete_original_marker_api_output": {
+              "bytes": 300359,
+              "sha256": "6e92bcc76b3f6ba144addba8877c63cfd5cfad6110d94b75e5ebe58d0f999e5c"
+            }
+          },
+          {
+            "case": "explicit-output-lambda-fixed",
+            "binary": false,
+            "random_effect": false,
+            "explicit_output_lambda": 2.3,
+            "complete_cohorts": 3,
+            "complete_variants": 9,
+            "complete_input_rows": 27,
+            "original_cli_command": [
+              "-i",
+              "filelist.txt",
+              "-o",
+              "original",
+              "-qt"
+            ],
+            "original_cli_output_lambda": 1,
+            "complete_original_cli_table": {
+              "bytes": 1324,
+              "sha256": "6088e396d160d6daf8f0fb3f0533d5af053222752a78324c9706f85dde7367eb"
+            },
+            "complete_original_marker_api_output": {
+              "bytes": 2050,
+              "sha256": "7346d599bde96caa5412a8b2b4f5fde625642a3fe7753f5ad89fb461e4c34f86"
+            }
+          },
+          {
+            "case": "explicit-output-lambda-random",
+            "binary": false,
+            "random_effect": true,
+            "explicit_output_lambda": 2.3,
+            "complete_cohorts": 3,
+            "complete_variants": 9,
+            "complete_input_rows": 27,
+            "original_cli_command": [
+              "-i",
+              "filelist.txt",
+              "-o",
+              "original",
+              "-qt",
+              "-r"
+            ],
+            "original_cli_output_lambda": 1,
+            "complete_original_cli_table": {
+              "bytes": 1323,
+              "sha256": "3d2a1c1f86d5f6e776b9c129717be84e51d3c93488957016673075e059904681"
+            },
+            "complete_original_marker_api_output": {
+              "bytes": 2051,
+              "sha256": "75bb8b2db507524957d7ece0b36c0e545e219c26ea34e6de4c396c095850c609"
+            }
+          }
+        ],
+        "original_source_or_executable_in_artifact": false
+      },
+      {
+        "artifact": "gwama-math-ubuntu-24.04-46670446925",
+        "artifact_zip": {
+          "bytes": 1664320,
+          "sha256": "60880784fd83a20d415d490ac3aad9232b04d492c587dac783cbc2a52e72207e"
+        },
+        "complete_packaged_comparison": {
+          "status": "PASS_COMPLETE_PACKAGED_NATIVE_GWAMA_MATH_VS_ORIGINAL_PUBLIC_API",
+          "tests": {
+            "tests": 12,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "cases": [
+            {
+              "case": "fixed-quantitative",
+              "complete_variants": 9,
+              "complete_input_rows": 27
+            },
+            {
+              "case": "random-quantitative",
+              "complete_variants": 9,
+              "complete_input_rows": 27
+            },
+            {
+              "case": "fixed-binary",
+              "complete_variants": 9,
+              "complete_input_rows": 27
+            },
+            {
+              "case": "random-binary",
+              "complete_variants": 9,
+              "complete_input_rows": 27
+            },
+            {
+              "case": "single-study",
+              "complete_variants": 9,
+              "complete_input_rows": 9
+            },
+            {
+              "case": "single-study-random",
+              "complete_variants": 9,
+              "complete_input_rows": 9
+            },
+            {
+              "case": "complete-1025-variants-fixed",
+              "complete_variants": 1025,
+              "complete_input_rows": 7924
+            },
+            {
+              "case": "complete-1025-variants-random",
+              "complete_variants": 1025,
+              "complete_input_rows": 7924
+            },
+            {
+              "case": "explicit-output-lambda-fixed",
+              "complete_variants": 9,
+              "complete_input_rows": 27
+            },
+            {
+              "case": "explicit-output-lambda-random",
+              "complete_variants": 9,
+              "complete_input_rows": 27
+            }
+          ],
+          "complete_variants": 2122,
+          "complete_contributing_study_rows": 16028,
+          "complete_numeric_values_compared": 31830,
+          "complete_nonfinite_classifications_compared": 90,
+          "maximum_absolute_differences": {
+            "studies": 0,
+            "beta": 0,
+            "standardError": 0,
+            "lower95Beta": 4.440892098500626e-16,
+            "upper95Beta": 8.881784197001252e-16,
+            "z": 0,
+            "pValue": 4.440892098500626e-16,
+            "negativeLog10P": 2.842170943040401e-14,
+            "q": 0,
+            "qPValue": 1.1102230246251565e-15,
+            "iSquared": 0,
+            "oddsRatio": 2.220446049250313e-16,
+            "oddsRatioStandardError": 2.220446049250313e-16,
+            "lower95OddsRatio": 4.440892098500626e-16,
+            "upper95OddsRatio": 1.1368683772161603e-13
+          },
+          "tolerance": {
+            "association_p": "relative2e-12 +16 minimum subnormal units; original zero stays exact",
+            "other_finite": "absolute2e-12 times max(1,abs(original)); raw original values retained",
+            "nonfinite": "exact NaN/infinity classification"
+          },
+          "reference_fixture": {
+            "bytes": 1650521,
+            "sha256": "1eefc6d1fb5d8a6c346da468a301c2b40c9a023208067ee4bcc1856181794bb9"
+          },
+          "source_archive": {
+            "bytes": 74428,
+            "sha256": "f0e1f9d4bb739aa344ee7215c76d79ea22302bc18f7f318598ca95486f89ae8a"
+          },
+          "original_binary": {
+            "bytes": 2695656,
+            "sha256": "31b568b280f4c0274881e7da617781f215725c6216e24f78419cd7aaecd097f4"
+          },
+          "original_marker_probe_binary": {
+            "bytes": 2690872,
+            "sha256": "153c9c92d1bbd09fb18d09326d16e61ccb9379cff4f1d8dbe356a65cf6739004"
+          },
+          "original_source_patched": false,
+          "original_cli_tables_preserved": true,
+          "cli_file_parser_or_allele_workflow_qualified": false,
+          "historical_gwama21_reproduced": false,
+          "packaged_jar": {
+            "bytes": 245191408,
+            "sha256": "469c99c2b10d5311cf91b0ce6681cb00255f03bd5237fc054ee5cb0dd50f2b21"
+          },
+          "compiled_native_classes_matched_packaged_jar": {
+            "org/jlinalg/meta/GwamaMath.class": {
+              "bytes": 6507,
+              "sha256": "f9b24abe8efdf172f6223cd3891d64d94abe7cfe674b2dbdd7122a679126c2c6"
+            },
+            "org/jlinalg/meta/GwamaMath$Model.class": {
+              "bytes": 1214,
+              "sha256": "a6c98494b3643b3bc961d3ec9d8facafb8a8032fe8884232afa9e56cac3cd6a6"
+            },
+            "org/jlinalg/meta/GwamaMath$Result.class": {
+              "bytes": 4090,
+              "sha256": "feee993123266753c35c2e9bf60c8410f926a872a9cdde5e9acc0e3f4a2de608"
+            }
+          },
+          "source_files": {
+            "src/main/java/org/jlinalg/meta/GwamaMath.java": {
+              "bytes": 8895,
+              "sha256": "85c3e4b0095509939fcd1800b19a5fe476eb39b731f98a31cb44e6a5fd49d012"
+            },
+            "src/test/java/org/jlinalg/cli/GwamaMathTest.java": {
+              "bytes": 10944,
+              "sha256": "e6b8e91c11a7c992b848c4e7e77a3d90d3feee7cd6e82be05e9d5af6a2166ab7"
+            },
+            "tools/literature/gwama/original_marker_probe.cpp": {
+              "bytes": 2034,
+              "sha256": "c9e38686fc5ecffd4cd9525d2009758d322ba84b0dd1accba87e8949d209d81a"
+            },
+            "tools/literature/gwama/generate_reference.py": {
+              "bytes": 8533,
+              "sha256": "e6b51954e60cb030fa7336e59e2de36fbae79b528503b994df29ba9b9326b21d"
+            },
+            "tools/literature/gwama/GwamaMathProbe.java": {
+              "bytes": 1795,
+              "sha256": "00654ec4896e226043bbb2e6e2b45fdd83b8f52a7627b653a0a210f85914f2e7"
+            },
+            "tools/literature/gwama/check_packaged_math.py": {
+              "bytes": 6319,
+              "sha256": "aaa585e58c2191d03a40675e7d137eb4861c5f1f1e422fd2f49eb073947f36ac"
+            }
+          },
+          "whole_gwama_workflow_qualified": false,
+          "new_family_credit": 0,
+          "whole_goal_complete": false
+        },
+        "original_build": {
+          "status": "BUILT_UNMODIFIED_OFFICIAL_GWAMA222_REFERENCE_RUNTIME",
+          "source_archive": {
+            "bytes": 74428,
+            "sha256": "f0e1f9d4bb739aa344ee7215c76d79ea22302bc18f7f318598ca95486f89ae8a"
+          },
+          "source_url": "https://tools.gi.ut.ee/tools/GWAMA_v2.2.2.zip",
+          "complete_source_files": {
+            "igammaf.cpp": {
+              "bytes": 10654,
+              "sha256": "b9648148b4a7681e9b6b0a4aa96e8987201f0f4f58b3b0c1845f371b6133999e"
+            },
+            "ap.h": {
+              "bytes": 18643,
+              "sha256": "80673d7690874207dc8ae2eb6f4cb0050316a01320711c5ae4c13eded7419710"
+            },
+            "study.cpp": {
+              "bytes": 2892,
+              "sha256": "043c41cb3824cf872a740ad0abb6b6af031f5cf240484ffb2d2e0f6bf4bd2723"
+            },
+            "problem.cpp": {
+              "bytes": 322,
+              "sha256": "ec2e24b167521c2ae85a0efab81213e7abdb0f66dcb6617e86a4c7b08ebe01cf"
+            },
+            "readFile.cpp": {
+              "bytes": 54914,
+              "sha256": "717ec15b70cd1cb15fbc8e1032daeb34faa891b7148ff36c9af963f79450a00c"
+            },
+            "chisquaredistr.h": {
+              "bytes": 4753,
+              "sha256": "42f0bffd4e85457fbaa2b0050da61c8212d5db88145d5f4e7368627ce8a1ec47"
+            },
+            "global.h": {
+              "bytes": 2957,
+              "sha256": "de8c0963a88a0e0b5986d6eee62674aa6d089a21cf97815ec1f574e96f31bccb"
+            },
+            "marker.cpp": {
+              "bytes": 25829,
+              "sha256": "df62bc2b787b596c14b56122af32a29beef5198318015d5a7073e6f9c16c52fa"
+            },
+            "apvt.h": {
+              "bytes": 21628,
+              "sha256": "528e504026bd95bb006b891bb4e6ae1e5a1532f031a2573235e917b0d19bdcc3"
+            },
+            "normaldistr.cpp": {
+              "bytes": 11553,
+              "sha256": "bab3bdc63a8259a511817677d696e0dc2675aa93430751f40784357286323b27"
+            },
+            "commandLine.h": {
+              "bytes": 1480,
+              "sha256": "83b0444e8b25a836be656f273c4a1310198c77cf0671bfce2a8ae82b846c5738"
+            },
+            "tools.h": {
+              "bytes": 630,
+              "sha256": "dbbe1a3198e68dd6dae0f79bd824127161bd54f70e6ef46c43da9e8597d4b1aa"
+            },
+            "ap.cpp": {
+              "bytes": 13175,
+              "sha256": "1703546201a63f1b65e4b48104cd4e3ac0ff896fdddec2bf8d0ab761cca59be4"
+            },
+            "problem.h": {
+              "bytes": 354,
+              "sha256": "83f76a768546d1434f7f26f15f1315e6407ce9a8600c04f70c84fc385221d259"
+            },
+            "resource.h": {
+              "bytes": 401,
+              "sha256": "33ce52d2a648e7a74aa57b626d3eec0e25c08acd514b03956c56b2ea6896efbe"
+            },
+            "gammaf.cpp": {
+              "bytes": 9032,
+              "sha256": "3b5c6dcc5b941f4647711ef0a0caaaa2a0cd2b3e5b04246e42a84b0c9458e5d0"
+            },
+            "main.cpp": {
+              "bytes": 8324,
+              "sha256": "111f382daf2a9584cbe88c6f3b127ae85d287cbd9eac9bc55e320a73976fa70c"
+            },
+            "tools.cpp": {
+              "bytes": 3362,
+              "sha256": "79e4bd81b202b6f1efe0b2f51b007ee55a0eee36f370b1c6f7fb5adfa5fb0946"
+            },
+            "cohort.h": {
+              "bytes": 1605,
+              "sha256": "0480e04dd0cdfbb0af75e1685104fcd1a493f4e3a422afcd34734e3346fcc923"
+            },
+            "readFile.h": {
+              "bytes": 1984,
+              "sha256": "bc89c5dbe2c786ea244c346411021cff2107deb13cde0cdb89750d668975883b"
+            },
+            "study.h": {
+              "bytes": 1769,
+              "sha256": "1462f3d9272d5a176a5c7e10a8ed5cef060c4bce00191b580d135db0eed8a273"
+            },
+            "gammaf.h": {
+              "bytes": 3875,
+              "sha256": "ef50d1f035eadbbf179499815f4640dfc457df4db90c7bcd2416b00ff049109f"
+            },
+            "normaldistr.h": {
+              "bytes": 6034,
+              "sha256": "60e8bbc180feace75dd99070e1b64ae1ee22daf028eb063c797ca30890188823"
+            },
+            "Makefile": {
+              "bytes": 308,
+              "sha256": "822ae335a6b8c72b2b952675e8c60c5cb0b6a46d2716fffff27e4ce38b39b64f"
+            },
+            "statistics.h": {
+              "bytes": 1784,
+              "sha256": "16608fb459bea67b1dbe5a90f3bad87136fe66276ca4cd2fe16ae8021ed3f9e7"
+            },
+            "global.cpp": {
+              "bytes": 3608,
+              "sha256": "f50c8653f0e7f1e93bc8bc3d6af6d1bff10920682c4bb1a98c8efca406925c90"
+            },
+            "marker.h": {
+              "bytes": 4576,
+              "sha256": "62acbbf74aad0728a0aa4762d08892d779c5096607f4c8bfe3ace4b2f3a2f93e"
+            },
+            "igammaf.h": {
+              "bytes": 5196,
+              "sha256": "72a31785e5f151b43970284c1507fdfd3ecdf4af407f6099ad6fc9651283d843"
+            },
+            "commandLine.cpp": {
+              "bytes": 14495,
+              "sha256": "2015b630e122124a4c8f7c1951b6bc953bd65142f3ff9f09fbe632de185df806"
+            },
+            "cohort.cpp": {
+              "bytes": 1564,
+              "sha256": "e79ff17a81b3b67abbde51b25d01d552b33419b4d6a3c5446b1bc246b8bb1a29"
+            },
+            "statistics.cpp": {
+              "bytes": 13019,
+              "sha256": "1329d65c16cfc1f2e41e7e78b9eb6d3a8f0f183a215f67a4b2be3d2ee492ad2b"
+            },
+            "chisquaredistr.cpp": {
+              "bytes": 5206,
+              "sha256": "9117efb107a8e17d273321aea0d5e98a274c7f316ac18df473d702cfa0be4fe7"
+            },
+            "stdafx.h": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "original_source_patched": false,
+          "compiler_executable": {
+            "bytes": 1027128,
+            "sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769"
+          },
+          "compiler_version": "x86_64-linux-gnu-g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+          "zlib_bootstrap": {
+            "url": "https://zlib.net/fossils/zlib-1.3.1.tar.gz",
+            "file": "zlib-1.3.1.tar.gz",
+            "bytes": 1512791,
+            "sha256": "9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23"
+          },
+          "zlib_static_library": {
+            "bytes": 130380,
+            "sha256": "f87915b50b66c579b5e808afde15efd269977e95976d1ce01ff2f923b78c9398"
+          },
+          "command": [
+            "/usr/bin/x86_64-linux-gnu-g++-13",
+            "/home/runner/work/_temp/gwama-prerequisite/source/main.cpp",
+            "/home/runner/work/_temp/gwama-prerequisite/source/marker.cpp",
+            "/home/runner/work/_temp/gwama-prerequisite/source/statistics.cpp",
+            "/home/runner/work/_temp/gwama-prerequisite/source/study.cpp",
+            "/home/runner/work/_temp/gwama-prerequisite/source/chisquaredistr.cpp",
+            "/home/runner/work/_temp/gwama-prerequisite/source/normaldistr.cpp",
+            "/home/runner/work/_temp/gwama-prerequisite/source/gammaf.cpp",
+            "/home/runner/work/_temp/gwama-prerequisite/source/igammaf.cpp",
+            "/home/runner/work/_temp/gwama-prerequisite/source/ap.cpp",
+            "/home/runner/work/_temp/gwama-prerequisite/source/global.cpp",
+            "/home/runner/work/_temp/gwama-prerequisite/source/problem.cpp",
+            "/home/runner/work/_temp/gwama-prerequisite/source/tools.cpp",
+            "/home/runner/work/_temp/gwama-prerequisite/source/cohort.cpp",
+            "/home/runner/work/_temp/gwama-prerequisite/source/commandLine.cpp",
+            "/home/runner/work/_temp/gwama-prerequisite/source/readFile.cpp",
+            "-Wno-deprecated",
+            "-O3",
+            "-march=x86-64",
+            "-static",
+            "-I/home/runner/work/_temp/gwama-prerequisite/zlib",
+            "/home/runner/work/_temp/gwama-prerequisite/zlib/libz.a",
+            "-o",
+            "/home/runner/work/_temp/gwama-prerequisite/runtime/GWAMA"
+          ],
+          "binary": {
+            "bytes": 2695656,
+            "sha256": "31b568b280f4c0274881e7da617781f215725c6216e24f78419cd7aaecd097f4"
+          },
+          "literal_version_stdout": "GWAMA version: 2.2.2\n",
+          "literal_analysis_log_label": "2.1",
+          "literal_unused_makefile_version": "2.7",
+          "native_host": true,
+          "local_wsl_created_or_enabled": false,
+          "global_environment_changed": false,
+          "analysis_executed": false,
+          "qualified": false,
+          "historical_gwama21_reproduced": false,
+          "whole_goal_complete": false
+        },
+        "original_build_record": {
+          "bytes": 43902,
+          "sha256": "22ace015794b8aa4bdd0716aa8fcd9e48815f66247b7f1ebc9f95f492b58d42e"
+        },
+        "complete_original_case_captures": [
+          {
+            "case": "fixed-quantitative",
+            "binary": false,
+            "random_effect": false,
+            "explicit_output_lambda": 1,
+            "complete_cohorts": 3,
+            "complete_variants": 9,
+            "complete_input_rows": 27,
+            "original_cli_command": [
+              "-i",
+              "filelist.txt",
+              "-o",
+              "original",
+              "-qt"
+            ],
+            "original_cli_output_lambda": 1,
+            "complete_original_cli_table": {
+              "bytes": 1314,
+              "sha256": "1c0fa45a62999803a95e641d869fa9fcf7ec3276021881247f929a887c92ded9"
+            },
+            "complete_original_marker_api_output": {
+              "bytes": 2044,
+              "sha256": "0acb48f0fc7ebccf95ed165525345988f4fd053882dff65cbfec523fc9d3d625"
+            }
+          },
+          {
+            "case": "random-quantitative",
+            "binary": false,
+            "random_effect": true,
+            "explicit_output_lambda": 1,
+            "complete_cohorts": 3,
+            "complete_variants": 9,
+            "complete_input_rows": 27,
+            "original_cli_command": [
+              "-i",
+              "filelist.txt",
+              "-o",
+              "original",
+              "-qt",
+              "-r"
+            ],
+            "original_cli_output_lambda": 1,
+            "complete_original_cli_table": {
+              "bytes": 1313,
+              "sha256": "786f5a8edbd8a4102944101c5f5b9549194d5e4c477504e4ed00a354160b18ff"
+            },
+            "complete_original_marker_api_output": {
+              "bytes": 2045,
+              "sha256": "3c45b7860880519eb955ce83559033aefb46e0d48664cd5baf7dd01a918e497b"
+            }
+          },
+          {
+            "case": "fixed-binary",
+            "binary": true,
+            "random_effect": false,
+            "explicit_output_lambda": 1,
+            "complete_cohorts": 3,
+            "complete_variants": 9,
+            "complete_input_rows": 27,
+            "original_cli_command": [
+              "-i",
+              "filelist.txt",
+              "-o",
+              "original"
+            ],
+            "original_cli_output_lambda": 1,
+            "complete_original_cli_table": {
+              "bytes": 1422,
+              "sha256": "0b2b356bbffd8d13ce3e0a8159fc681c019d741e25379b2f1edadda54a27f473"
+            },
+            "complete_original_marker_api_output": {
+              "bytes": 2187,
+              "sha256": "5a027cc95bdb74f7f336c04bd50df25e3fb4e7864b73982f2f7e83ce09ea3bb3"
+            }
+          },
+          {
+            "case": "random-binary",
+            "binary": true,
+            "random_effect": true,
+            "explicit_output_lambda": 1,
+            "complete_cohorts": 3,
+            "complete_variants": 9,
+            "complete_input_rows": 27,
+            "original_cli_command": [
+              "-i",
+              "filelist.txt",
+              "-o",
+              "original",
+              "-r"
+            ],
+            "original_cli_output_lambda": 1,
+            "complete_original_cli_table": {
+              "bytes": 1422,
+              "sha256": "916db56d6ed79b9f82fce7edfb5329c56e5c768c257aa36cdd8d21f6ac3f2a0a"
+            },
+            "complete_original_marker_api_output": {
+              "bytes": 2153,
+              "sha256": "72186606da7fc8d5d979d32e7004a2f127672a3da0347ea3b9996931cf206d89"
+            }
+          },
+          {
+            "case": "single-study",
+            "binary": false,
+            "random_effect": false,
+            "explicit_output_lambda": 1,
+            "complete_cohorts": 1,
+            "complete_variants": 9,
+            "complete_input_rows": 9,
+            "original_cli_command": [
+              "-i",
+              "filelist.txt",
+              "-o",
+              "original",
+              "-qt"
+            ],
+            "original_cli_output_lambda": 1,
+            "complete_original_cli_table": {
+              "bytes": 1259,
+              "sha256": "702fdd46ccf64b170aa1dbf8d0b4254db1e6d1e2e2734a81c39c06a2018514cc"
+            },
+            "complete_original_marker_api_output": {
+              "bytes": 1767,
+              "sha256": "27b69d2bcd0410a7bb96bc32f51ef6ba7275aa361a85b9d161023dfd7cade8f1"
+            }
+          },
+          {
+            "case": "single-study-random",
+            "binary": false,
+            "random_effect": true,
+            "explicit_output_lambda": 1,
+            "complete_cohorts": 1,
+            "complete_variants": 9,
+            "complete_input_rows": 9,
+            "original_cli_command": [
+              "-i",
+              "filelist.txt",
+              "-o",
+              "original",
+              "-qt",
+              "-r"
+            ],
+            "original_cli_output_lambda": 1,
+            "complete_original_cli_table": {
+              "bytes": 1259,
+              "sha256": "702fdd46ccf64b170aa1dbf8d0b4254db1e6d1e2e2734a81c39c06a2018514cc"
+            },
+            "complete_original_marker_api_output": {
+              "bytes": 1767,
+              "sha256": "27b69d2bcd0410a7bb96bc32f51ef6ba7275aa361a85b9d161023dfd7cade8f1"
+            }
+          },
+          {
+            "case": "complete-1025-variants-fixed",
+            "binary": false,
+            "random_effect": false,
+            "explicit_output_lambda": 1,
+            "complete_cohorts": 8,
+            "complete_variants": 1025,
+            "complete_input_rows": 7924,
+            "original_cli_command": [
+              "-i",
+              "filelist.txt",
+              "-o",
+              "original",
+              "-qt"
+            ],
+            "original_cli_output_lambda": 1,
+            "complete_original_cli_table": {
+              "bytes": 138903,
+              "sha256": "5503a2e98f928129e3174af1ada09df895a61d36dc481c9f89e999034f0bfad0"
+            },
+            "complete_original_marker_api_output": {
+              "bytes": 300767,
+              "sha256": "365c33452d0749dc9aa7ffdc8153dd7739ef32fc250b3499a10e128c71494f7d"
+            }
+          },
+          {
+            "case": "complete-1025-variants-random",
+            "binary": false,
+            "random_effect": true,
+            "explicit_output_lambda": 1,
+            "complete_cohorts": 8,
+            "complete_variants": 1025,
+            "complete_input_rows": 7924,
+            "original_cli_command": [
+              "-i",
+              "filelist.txt",
+              "-o",
+              "original",
+              "-qt",
+              "-r"
+            ],
+            "original_cli_output_lambda": 1,
+            "complete_original_cli_table": {
+              "bytes": 138298,
+              "sha256": "8c15fa217a4f936b0ede1f9749df5d6ff668a21fc8f9b3b069d5525a39267425"
+            },
+            "complete_original_marker_api_output": {
+              "bytes": 299342,
+              "sha256": "18a925e0afad9d9890c60593a795fc41a9b9512cd6ffa2bf8a702f50f6cb077e"
+            }
+          },
+          {
+            "case": "explicit-output-lambda-fixed",
+            "binary": false,
+            "random_effect": false,
+            "explicit_output_lambda": 2.3,
+            "complete_cohorts": 3,
+            "complete_variants": 9,
+            "complete_input_rows": 27,
+            "original_cli_command": [
+              "-i",
+              "filelist.txt",
+              "-o",
+              "original",
+              "-qt"
+            ],
+            "original_cli_output_lambda": 1,
+            "complete_original_cli_table": {
+              "bytes": 1314,
+              "sha256": "1c0fa45a62999803a95e641d869fa9fcf7ec3276021881247f929a887c92ded9"
+            },
+            "complete_original_marker_api_output": {
+              "bytes": 2043,
+              "sha256": "613795f2efdce04b36fe602f84c958179914d3862c211e4ed88715be3fcb4485"
+            }
+          },
+          {
+            "case": "explicit-output-lambda-random",
+            "binary": false,
+            "random_effect": true,
+            "explicit_output_lambda": 2.3,
+            "complete_cohorts": 3,
+            "complete_variants": 9,
+            "complete_input_rows": 27,
+            "original_cli_command": [
+              "-i",
+              "filelist.txt",
+              "-o",
+              "original",
+              "-qt",
+              "-r"
+            ],
+            "original_cli_output_lambda": 1,
+            "complete_original_cli_table": {
+              "bytes": 1313,
+              "sha256": "786f5a8edbd8a4102944101c5f5b9549194d5e4c477504e4ed00a354160b18ff"
+            },
+            "complete_original_marker_api_output": {
+              "bytes": 2044,
+              "sha256": "e4b86e5fc6bb8b854d36f44816c528e2301260767f6079393d007aa6fc119682"
+            }
+          }
+        ],
+        "original_source_or_executable_in_artifact": false
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 15500533147,
+        "node_id": "MDg6QXJ0aWZhY3QxNTUwMDUzMzE0Nw==",
+        "name": "gwama-math-windows-2025-46670446925",
+        "size_in_bytes": 1663909,
+        "url": "https://api.github.com/repos/robbyjo/OmicsMatic/actions/artifacts/15500533147",
+        "archive_download_url": "https://api.github.com/repos/robbyjo/OmicsMatic/actions/artifacts/15500533147/zip",
+        "expired": false,
+        "digest": "sha256:06e57e3873418abe2272cb88953b9fed18f100dbc4900eeb1665db8a4cd09f5a",
+        "created_at": "2026-12-01T14:45:39Z",
+        "updated_at": "2026-12-01T14:45:39Z",
+        "expires_at": "2026-12-02T14:45:38Z",
+        "workflow_run": {
+          "id": 46670446925,
+          "repository_id": 1353956588,
+          "head_repository_id": 1353956588,
+          "head_branch": "main",
+          "head_sha": "8a624d482368b5697196c41958084ae2f8665316"
+        }
+      },
+      {
+        "id": 15499424269,
+        "node_id": "MDg6QXJ0aWZhY3QxNTQ5OTQyNDI2OQ==",
+        "name": "gwama-math-ubuntu-24.04-46670446925",
+        "size_in_bytes": 1664320,
+        "url": "https://api.github.com/repos/robbyjo/OmicsMatic/actions/artifacts/15499424269",
+        "archive_download_url": "https://api.github.com/repos/robbyjo/OmicsMatic/actions/artifacts/15499424269/zip",
+        "expired": false,
+        "digest": "sha256:60880784fd83a20d415d490ac3aad9232b04d492c587dac783cbc2a52e72207e",
+        "created_at": "2026-12-01T14:45:08Z",
+        "updated_at": "2026-12-01T14:45:08Z",
+        "expires_at": "2026-12-02T14:45:06Z",
+        "workflow_run": {
+          "id": 46670446925,
+          "repository_id": 1353956588,
+          "head_repository_id": 1353956588,
+          "head_branch": "main",
+          "head_sha": "8a624d482368b5697196c41958084ae2f8665316"
+        }
+      }
+    ]
+  },
+  "source_audit": {
+    "bytes": 63477,
+    "sha256": "da186b822e1493ce4d8c7a8603fc089e59306b7d23f8b1c00f52d4b5b7deb6ff"
+  },
+  "catalog_totals": {
+    "papers": 250,
+    "named_labels": 456,
+    "provider_definitions": 495,
+    "observations": 2751,
+    "reviewed_uses": 2091,
+    "pending_uses": 660,
+    "scoped_families": 205,
+    "native": 38,
+    "upstream": 167,
+    "missing_labels": 230,
+    "whole_goal_complete": false
+  },
+  "literal_original_version": "2.2.2",
+  "literal_original_analysis_log_label": "2.1",
+  "literal_unused_makefile_version": "2.7",
+  "original_program_performs_file_parsing_in_reference_controls": true,
+  "native_scope": "Complete prepared aligned-study fixed and DL fits, explicit output-lambda association probabilities, source OR/lower-CI conversion, and P074 LDSC SE inflation / MAF-study-count / exact sensitivity boundary helpers.",
+  "comparison_target": "Unmodified original public marker functions at full printed17-digit precision. Complete original CLI tables are captured separately with output lambda1; explicit-lambda API controls retain their distinct declared lambda2.3.",
+  "native_association_tail": "Explicit original polynomial approximation, separate from the project general normal inference.",
+  "single_study_i2_and_p_underflow_preserved": true,
+  "odds_ratio_display_overflow_explicit": true,
+  "original_source_patched": false,
+  "whole_gwama_workflow_qualified": false,
+  "cli_file_parser_or_allele_workflow_qualified": false,
+  "historical_gwama21_reproduced": false,
+  "author_recipe_reproduced": false,
+  "biological_dataset_validated": false,
+  "new_catalog_family_credit": 0,
+  "new_native_family_credit": 0,
+  "new_primary_reviews_admitted": 0,
+  "whole_goal_complete": false,
+  "upstream_cpp_source_or_binary_published": false,
+  "local_wsl_created_or_enabled": false,
+  "development_corrections": [
+    "Initial local prerequisite verification used an incorrect expected zlib archive digest; it refused that download before compilation. The correct tar.gz identity was verified from the official download and is pinned in the published preparer. The verified compiler download was retained; no incorrect zlib source was installed or executed.",
+    "The initial test source used a nonexistent one-argument integer helper. Compilation refused it; explicit positive count bounds were added before all12 tests and packaged comparisons passed. Native mathematical source and resulting packaged JAR were unchanged."
+  ]
+}
