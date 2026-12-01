@@ -1,0 +1,86 @@
+name: Validate complete original nf-core Hi-C graphs on allowed Linux
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  original:
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [hindiii-regression, arima-paper-settings]
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout: |
+            src
+            gradle
+            tools/literature
+            examples/nfcore-hic210
+            docs/literature/nfcore-hic210-validation
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Inspect current tools before separate prerequisite installation
+        run: python -B src/main/resources/org/jlinalg/omics/nfcore-container-setup/prepare_runtime.py --plan
+      - name: Explicit missing extraction prerequisites
+        shell: bash
+        run: |
+          if ! command -v rpm2cpio >/dev/null 2>&1 || ! command -v cpio >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends rpm2cpio cpio
+          fi
+      - name: Compile and test complete native Hi-C input, pair and map contracts
+        run: >-
+          bash gradlew -I tools/literature/bismark-central.init.gradle
+          test --tests 'org.jlinalg.cli.NfcoreHic210*Test'
+          --tests org.jlinalg.omics.contact.HicProContactAuditTest executableJar
+          --max-workers=2 --no-daemon --console plain
+      - name: Prepare exact engine, source, container runtime, fourteen images and full frozen inputs
+        shell: python {0}
+        run: |
+          import os, subprocess, sys
+          from pathlib import Path
+          subprocess.run([sys.executable,'-B','tools/literature/nfcore_hic210/validate_original.py',
+            '--phase','setup','--out',str(Path(os.environ['RUNNER_TEMP'])/'nfcore-hic-original'),
+            '--case','${{ matrix.case }}',
+            '--java',str(Path(os.environ['JAVA_HOME'])/'bin/java'),
+            '--jar','build/cli/omicsmatic-0.4.1.jar','--build-dir','build',
+            '--allow-install','--allow-download'],check=True)
+      - name: Complete original declared cohort and native verification
+        run: >-
+          python -B tools/literature/nfcore_hic210/validate_original.py
+          --phase '${{ matrix.case }}' --out '${{ runner.temp }}/nfcore-hic-original'
+      - name: Verify complete saved graph without original prerequisite or reference paths
+        run: >-
+          python -B tools/literature/nfcore_hic210/validate_original.py
+          --phase verify-without-originals --out '${{ runner.temp }}/nfcore-hic-original'
+      - name: Collect explicit bounded diagnostics without trimming scientific results
+        if: always()
+        run: >-
+          python -B tools/literature/nfcore_hic210/validate_original.py
+          --phase collect-diagnostics --out '${{ runner.temp }}/nfcore-hic-original'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nfcore-hic-original-${{ matrix.case }}-${{ github.run_id }}
+          retention-days: 1
+          if-no-files-found: warn
+          path: |
+            build/test-results/test/TEST-org.jlinalg.cli.NfcoreHic210*.xml
+            build/test-results/test/TEST-org.jlinalg.omics.contact.HicProContactAuditTest.xml
+            ${{ runner.temp }}/nfcore-hic-original/metadata/
+            ${{ runner.temp }}/nfcore-hic-original/prerequisites/*-report/COMPLETED.json
+            ${{ runner.temp }}/nfcore-hic-original/prerequisites/*-report/FAILURE.json
+            ${{ runner.temp }}/nfcore-hic-original/prerequisites/*-report/FAILURE.md
+            ${{ runner.temp }}/nfcore-hic-original/prerequisites/*-report/failure.stacktrace
+            ${{ runner.temp }}/nfcore-hic-original/prerequisites/*-report/namespace.stderr
+            ${{ runner.temp }}/nfcore-hic-original/prerequisites-held/*-report/COMPLETED.json
