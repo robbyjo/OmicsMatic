@@ -151,3 +151,19 @@ observations; no extra family or semantic-review credit is awarded here.
 
 The continuing objective remains implementation across the full250-paper
 cohort. This development checkpoint does not change the completed-family count.
+
+## Cleanup after baseline validation and publication
+
+The three complete downloaded archives were rechecked against their exact GCS
+generations, SHA-256 and actual CRC32C before removing the local download caches.
+The source/control fixtures, compact records and97 original source files needed
+for the pending Java workflow were preserved. Exact archive/reference restore
+information remains in`INTAKE.json` and the distribution lock; the complete
+objects remain in GCS. Eight artifacts belonging only to these four terminal CI
+runs were deleted after retaining the full original fixtures and compact
+failure records. No runtime binary or participant example was published.
+
+The scoped cleanup removed618603744 logical bytes and measured618672128 bytes
+of additional free space on D:. The whole-volume measurement includes unrelated
+disk activity. See[`CLEANUP-20261201.json`](bolt-lmm-workflow-development/CLEANUP-20261201.json)
+for every removed path, preservation checks and recovery locations.
