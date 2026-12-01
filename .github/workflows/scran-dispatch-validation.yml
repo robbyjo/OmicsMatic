@@ -1,0 +1,51 @@
+name: Validate public scran command and preserved scientific source
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-scran:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/workflows
+            src
+            gradle
+            tools/literature
+            docs/literature/scran-dispatch-validation
+            docs/literature/scran-editions-validation
+            docs/literature/glimpse-workflow-admission
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Test and package the public command
+        run: >-
+          bash gradlew -I tools/literature/bismark-central.init.gradle
+          test --tests org.jlinalg.cli.ScranDispatchTest --tests org.jlinalg.cli.ScranWorkflowTest
+          --tests org.jlinalg.cli.ScranAuditTest --tests org.jlinalg.singlecell.ScranHvgSelectionTest
+          --tests org.jlinalg.singlecell.ScranHvgOriginalTest executableJar
+          --max-workers=2 --no-daemon --console plain
+      - name: Verify packaged dispatch and all historical scientific source
+        run: >-
+          python -B tools/literature/scran/record_dispatch_tests.py
+          --test-results build/test-results/test --jar '${{ github.workspace }}/build/cli/omicsmatic-0.4.1.jar'
+          --scratch '${{ runner.temp }}/scran-interface-checks'
+          --out '${{ runner.temp }}/scran-interface-tests.json'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scran-interface-tests-${{ github.run_id }}
+          retention-days: 1
+          if-no-files-found: error
+          path: |
+            build/test-results/test/TEST-*Scran*.xml
+            ${{ runner.temp }}/scran-interface-tests.json
+            ${{ runner.temp }}/scran-interface-checks/*/stdout.txt
+            ${{ runner.temp }}/scran-interface-checks/*/stderr.txt
+            ${{ runner.temp }}/scran-interface-checks/invalid-output/FAILURE.json
+            ${{ runner.temp }}/scran-interface-checks/invalid-output/WARNINGS.md

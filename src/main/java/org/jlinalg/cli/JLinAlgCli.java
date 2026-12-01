@@ -301,6 +301,8 @@ public final class JLinAlgCli {
             return WhatsHapToolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("glimpse-tools"))
             return GlimpseToolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("scran-tools"))
+            return ScranToolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("genomic-signal"))
             return GenomicSignalCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("track-peaks"))
@@ -598,6 +600,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar yap168-tools --help
               java -jar omicsmatic-<version>.jar whatshap-tools --help
               java -jar omicsmatic-<version>.jar glimpse-tools --help
+              java -jar omicsmatic-<version>.jar scran-tools --help
               java -jar omicsmatic-<version>.jar plot --help
               java -jar omicsmatic-<version>.jar study --help
               java -jar omicsmatic-<version>.jar signature-score --help

@@ -1,10 +1,10 @@
 # Separate original scran setup
 
-**Under qualification:** no whole scran family or author workflow is credited.
+**Scoped original workflows:** consult the current edition-specific qualification.
 Separate profiles select original scran1.28.2,1.30.2 or1.34.0, each compiled
 unchanged over an explicit R4.4.3 dependency environment. These are not the
-historical author environments. The multi-edition execution qualification is
-pending; consult the project's current qualification record before analysis.
+historical author environments. Execution qualification is recorded separately;
+consult the project's current qualification record for the selected edition.
 
 Use a permitted Linux x86_64 environment with30GB free and an existing
 micromamba executable. Keep local WSL disabled. All paths below must be new,
