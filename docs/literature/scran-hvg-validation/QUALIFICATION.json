@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "status": "PASS_NATIVE_SCRAN_HVG_TABLE_SELECTION",
+  "source_commit": "b1132d4f5442e87c0ce041b7d482f67b9eb2cf8b",
+  "public_run": {
+    "id": 46567996681,
+    "head_sha": "b1132d4f5442e87c0ce041b7d482f67b9eb2cf8b",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/robbyjo/OmicsMatic/actions/runs/46567996681",
+    "jobs": [
+      {
+        "id": 142371733576,
+        "name": "native-hvg",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "windows_tests": {
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "linux_tests": {
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "original_releases": [
+    "1.28.2",
+    "1.30.2",
+    "1.34.0"
+  ],
+  "original_cases_per_release": 2112,
+  "original_input_rows_per_release": 155520,
+  "original_selected_rows_per_release": 26209,
+  "windows_scientific_sources_equal_to_linux": true,
+  "windows_workflow_source_note": "Original Windows test binding is unchanged. The sole later workflow change includes .github/workflows in the Linux sparse checkout; exact before/after identities and failed-run evidence are retained.",
+  "files": {
+    "src/main/java/org/jlinalg/singlecell/ScranHvgSelection.java": {
+      "bytes": 6446,
+      "sha256": "8060b6d7650f0822081c65ffad057a880ec9b94a6507d2c6658332be9a3346cd"
+    },
+    "src/test/java/org/jlinalg/singlecell/ScranHvgSelectionTest.java": {
+      "bytes": 3895,
+      "sha256": "bde1c48e09b795a23559c8a2b4be14206926f90e11d160f17105ea6736d208c4"
+    },
+    "src/test/java/org/jlinalg/singlecell/ScranHvgOriginalTest.java": {
+      "bytes": 2496,
+      "sha256": "4bb63402cf32924221161c3822e86e20c6d7ac34b740891aaf07ec41ab3cbe8f"
+    },
+    "src/test/resources/org/jlinalg/singlecell/scran/hvg-original.bin": {
+      "bytes": 2677652,
+      "sha256": "76017158122f9731577f665bb13101eb232aa44770434148be5ad6f3b83e03fb"
+    },
+    "tools/literature/scran/OriginalHvgSelection.R": {
+      "bytes": 3107,
+      "sha256": "a477598fb23f34e72e1061c0087562478256b185e5e9e051a2e8a7d3d13474cf"
+    },
+    "tools/literature/scran/hvg_reference.py": {
+      "bytes": 5508,
+      "sha256": "a89aea28873be99ab9a0746437a6a90a6b90f8f58439ad7027f2e4b5955c8bda"
+    },
+    "tools/literature/scran/record_hvg_tests.py": {
+      "bytes": 3722,
+      "sha256": "79e22542f1f50e241de3673a9b8bf2b89025f85646e73de60bb96956daac57d9"
+    },
+    ".github/workflows/scran-hvg-validation.yml": {
+      "bytes": 1480,
+      "sha256": "47b0f182d05bac36b9b54758a4b36ba52aa2d7f06b1a0ca7190e90b67e1a5f0f"
+    }
+  },
+  "original_reference": {
+    "bytes": 4315,
+    "sha256": "6f25bbee193dd12ac52682f7fe2160d53b695ab504c65a42d97f9461d6c299da"
+  },
+  "windows_receipt": {
+    "bytes": 3474,
+    "sha256": "227bc48bb80f3686ff11cc02ee76b75c728006005d85b0ea9ecfde8adc2820d5"
+  },
+  "linux_receipt": {
+    "bytes": 3506,
+    "sha256": "e997bb08d9520dced78bd2446a25bafd3c65aae656872b30d8165b1c8bda2e3a"
+  },
+  "historical_ci_failure": {
+    "bytes": 1923,
+    "sha256": "b53ee5dac57d59655dc5939dfccbaa1b250d6a2e91eb91c8bab2a7f02330fca2"
+  },
+  "artifact": {
+    "id": 15448752352,
+    "name": "scran-hvg-tests-46567996681",
+    "identity": {
+      "bytes": 3074,
+      "sha256": "62b2c1fb7541c7cbdbf476dbab653f12f9d7291b062016b859578dcaeb5da2f8"
+    }
+  },
+  "scope": "Native complete-table getTopHVGs selection only; original unchanged source function run with base data.frames and explicit index/name returns. Java indices are zero-based.",
+  "source_function_patched": false,
+  "source_namespace_modified": false,
+  "installed_scran_package_qualified": false,
+  "S4_DataFrame_execution_qualified": false,
+  "SummarizedExperiment_dispatch_qualified": false,
+  "modelGeneVar_implemented": false,
+  "graph_or_marker_workflow_implemented": false,
+  "whole_scran_family_qualified": false,
+  "author_recipe_reproduced": false,
+  "catalog_credit": 0,
+  "scoped_families_unchanged": 202,
+  "whole_goal_complete": false
+}

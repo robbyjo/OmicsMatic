@@ -1,0 +1,55 @@
+{
+  "status": "FAILED_CI_RECORDING_STEP_WITH_EIGHT_SUCCESSFUL_NATIVE_TESTS",
+  "run_id": 46567476526,
+  "source_commit": "3e2b6f410d6bde92dcc251e076ccc44417dc66df",
+  "url": "https://github.com/robbyjo/OmicsMatic/actions/runs/46567476526",
+  "job_id": 142369975940,
+  "actual_native_tests": {
+    "test-results/test/TEST-org.jlinalg.singlecell.ScranHvgOriginalTest.xml": {
+      "identity": {
+        "bytes": 548,
+        "sha256": "52318e04bd2c5db59484998ddec0f0adbbde028af72e0bde9f0bbd48fe0ef555"
+      },
+      "counts": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "test-results/test/TEST-org.jlinalg.singlecell.ScranHvgSelectionTest.xml": {
+      "identity": {
+        "bytes": 1414,
+        "sha256": "939efab09cc183be018bf6e9fb4299ffb6076ba2bafae86c94d6128258a723b8"
+      },
+      "counts": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "artifact": {
+    "id": 15448427903,
+    "identity": {
+      "bytes": 1381,
+      "sha256": "3ab8c51c1804d4dfcca731ec721ec3d7f41a9908a5a280d2965d7102808c79a6"
+    }
+  },
+  "failure": "FileNotFoundError for workflow YAML in sparse checkout during source/test provenance recording; Java build and all8 tests succeeded.",
+  "corrected_source_commit": "b1132d4f5442e87c0ce041b7d482f67b9eb2cf8b",
+  "only_changed_file": ".github/workflows/scran-hvg-validation.yml",
+  "correction": "Include .github/workflows in sparse checkout so the recorder can verify the actual workflow source.",
+  "workflow_before": {
+    "bytes": 1450,
+    "sha256": "c952b6bd45707f2e33ca8696e790253245e9ceedd4c6d7c8ce492522c5aac53b"
+  },
+  "workflow_after": {
+    "bytes": 1480,
+    "sha256": "47b0f182d05bac36b9b54758a4b36ba52aa2d7f06b1a0ca7190e90b67e1a5f0f"
+  },
+  "original_results_or_bindings_refreshed": false,
+  "corrected_run_id": 46567996681,
+  "whole_goal_complete": false
+}

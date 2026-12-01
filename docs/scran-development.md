@@ -51,6 +51,14 @@ author inputs or biological validity. See
 [the original reference record](literature/scran-hvg-validation/ORIGINAL-REFERENCE.json)
 and [the paper-source review](literature/scran-source-audit/README.md).
 
+All eight native tests passed on Windows and Linux. The
+[qualification record](literature/scran-hvg-validation/QUALIFICATION.json)
+binds the actual original reference and both test receipts to the implemented
+source. [Linux run 46567996681](https://github.com/robbyjo/OmicsMatic/actions/runs/46567996681)
+completed successfully. An earlier run passed the same Java tests but failed
+while recording an omitted workflow file; its separate failed-run record is
+retained. The fix changes only which files the workflow checks out.
+
 Run the Java regression suites:
 
 ```text
