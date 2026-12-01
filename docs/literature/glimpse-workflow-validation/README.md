@@ -1,6 +1,6 @@
 # GLIMPSE workflow qualification
 
-Qualification remains pending. [Run 46542287984](https://github.com/robbyjo/OmicsMatic/actions/runs/46542287984)
+Qualification remains pending for [run 46550393786](https://github.com/robbyjo/OmicsMatic/actions/runs/46550393786). [Run 46542287984](https://github.com/robbyjo/OmicsMatic/actions/runs/46542287984)
 completed with a GLIMPSE1 marker-admission failure at row 4,290; its GLIMPSE2
 context passed the complete public workflow, fresh original comparisons and
 all four refusal controls. The overall failed run cannot qualify the family.
@@ -37,7 +37,7 @@ process cleanup, source commit and full primary-source replay before creating a
 new `QUALIFICATION.json`:
 
 ```text
-python -B tools/literature/glimpse_workflow_qualification.py --private build/tool-audit-949 --run NEW_SUCCESSFUL_RUN_ID --xml-cache D:/projects/JLinAlg/build/literature-review/xml
+python -B tools/literature/glimpse_workflow_qualification.py --private build/tool-audit-949 --run 46550393786 --xml-cache D:/projects/JLinAlg/build/literature-review/xml
 ```
 
 Only then may `glimpse_workflow_catalog.py --apply` archive the exact predecessor
