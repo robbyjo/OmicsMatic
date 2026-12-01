@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_VERIFIED_REFERENCE_STAGING_AND_UNUSED_AUTH_ATTEMPT_CLEANUP",
+  "recorded_utc": "2026-12-01T22:10:22.586879+00:00",
+  "published_source_commit": "bc41b1e755006c90a21284cf4dfbd78667001751",
+  "local": {
+    "all_five_gcs_generations_rechecked_before_removal": true,
+    "local_auth_accounts_before_cleanup": [],
+    "existing_build_evidence_and_required_runtimes_untouched": true,
+    "active_processes_preserved": true,
+    "removed": [
+      {
+        "files": 34774,
+        "path": "D:\\projects\\JLinAlg\\build\\fu-1\\build\\omicsmatic-gcs-runtime-594.0.1",
+        "logical_bytes": 410158927.0
+      },
+      {
+        "files": 1,
+        "path": "D:\\projects\\JLinAlg\\build\\fu-1\\build\\tool-audit-970\\google-cloud-cli-594.0.1-windows-x86_64.zip",
+        "logical_bytes": 105757216.0
+      },
+      {
+        "files": 5,
+        "path": "D:\\projects\\JLinAlg\\build\\fu-1\\build\\tool-audit-970\\references",
+        "logical_bytes": 63812293.0
+      }
+    ],
+    "measured_free_space_change_bytes": 647352320,
+    "status": "REMOVED_UNUSED_CANCELED_AUTH_SOFTWARE_AND_VERIFIED_GCS_REFERENCE_COPIES"
+  },
+  "remote": {
+    "plan": {
+      "status": "READY_EXACT_OWNED_REMOTE_STAGING_CLEANUP",
+      "path": "/home/joehanesr/.cache/omicsmatic/reference-staging/hic-2.1.0-bdf213-20261201",
+      "files": 8,
+      "logical_bytes": 63826763,
+      "all_exact_gcs_generations_still_present": true,
+      "no_active_stage_process": true,
+      "free_bytes_before": 1952942182400
+    },
+    "removal": {
+      "status": "REMOVED_VERIFIED_OWN_REFERENCE_STAGING_ONLY",
+      "path": "/home/joehanesr/.cache/omicsmatic/reference-staging/hic-2.1.0-bdf213-20261201",
+      "files": 8,
+      "logical_bytes": 63826763,
+      "measured_free_space_change_bytes": 63856640,
+      "gcs_objects_and_host_credentials_preserved": true,
+      "unrelated_processes_untouched": true
+    }
+  },
+  "references": {
+    "receipt": "tools/literature/nfcore_hic210/REFERENCE-GCS.json",
+    "sha256": "ab37e7af02ffcc7a939d4dbcd4f8cece77a3140d35b55bb1e6737cca08213ea5",
+    "full_exact_generation_readback_verified_before_cleanup": true,
+    "exact_generations_rechecked_before_removal": true,
+    "restore": [
+      {
+        "member": "reference/W303_SGD_2015_JRIU00000000.fsa",
+        "command": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/nf-core/hic-2.1.0/bdf213098d5cef814c0eeb84d2b04f7aa90f3a9f/reference/W303_SGD_2015_JRIU00000000.fsa#1796161482164484' NEW_LOCAL_FILE",
+        "bytes": 11542637,
+        "sha256": "0c030ce1397d4f3907f8916c4d79dea94daa10afc578a2ca2eb6c6bc047a7563"
+      },
+      {
+        "member": "data/SRR4292758_00_R1.fastq.gz",
+        "command": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/nf-core/hic-2.1.0/bdf213098d5cef814c0eeb84d2b04f7aa90f3a9f/data/SRR4292758_00_R1.fastq.gz#1796161499208634' NEW_LOCAL_FILE",
+        "bytes": 26066317,
+        "sha256": "25a9194ce19d109a7f626eabed4621360f4f2743c80790b343a1b1b60542a31a"
+      },
+      {
+        "member": "data/SRR4292758_00_R2.fastq.gz",
+        "command": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/nf-core/hic-2.1.0/bdf213098d5cef814c0eeb84d2b04f7aa90f3a9f/data/SRR4292758_00_R2.fastq.gz#1796161518980930' NEW_LOCAL_FILE",
+        "bytes": 26201604,
+        "sha256": "644230777c8b1bfc22e47cf5b9ee70890a9c2ddcc5ba706909a3fb9d37493b66"
+      },
+      {
+        "member": "LICENSE",
+        "command": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/nf-core/hic-2.1.0/bdf213098d5cef814c0eeb84d2b04f7aa90f3a9f/LICENSE#1796161530870811' NEW_LOCAL_FILE",
+        "bytes": 1064,
+        "sha256": "1fa2a62f20d23902c7aad04f3d728fbfc9d153df472e8f2ef163322a8c5557c8"
+      },
+      {
+        "member": "README-hic.md",
+        "command": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/nf-core/hic-2.1.0/bdf213098d5cef814c0eeb84d2b04f7aa90f3a9f/README-hic.md#1796161536178148' NEW_LOCAL_FILE",
+        "bytes": 671,
+        "sha256": "5f4493dc0df798fa14c8da2449e74081712a024839260172e3bb1abc0d071dfa"
+      }
+    ]
+  },
+  "preservation": {
+    "outer_tracked_files_unchanged": 45,
+    "git_worktrees_unchanged": 7,
+    "protected_producer_and_dependency_files_unchanged": 4,
+    "active_jobs_stopped": false,
+    "actual_user_study_data_altered": false,
+    "google_cloud_or_ssh_credentials_exported": false,
+    "local_auth_accounts_before_cleanup": [],
+    "google_browser_login_owned_process_already_stopped": true,
+    "unrelated_browser_and_host_processes_untouched": true
+  },
+  "recovery": {
+    "reference_payloads": "Restore pinned GCS generations and check full SHA256 using retained reference receipt.",
+    "unused_sdk": "Official verified versioned SDK archive; unnecessary for current Pageant-based GCS access.",
+    "software_outputs": "Recreate only when needed from retained source; no build-output archive created."
+  },
+  "measurement_caveat": "Volume free-space changes include unrelated concurrent activity; logical deleted file bytes are separately recorded.",
+  "hic_graph_validation": "Still running separately; reference cleanup does not admit a complete Hi-C execution or new catalog family."
+}

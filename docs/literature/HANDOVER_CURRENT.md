@@ -1,3 +1,51 @@
+# Current checkpoint: GCS-backed complete Hi-C controls (2026-12-01)
+
+The full 250-paper implementation goal remains incomplete. Catalog totals are
+unchanged: 207 scoped families (38 native, 169 upstream), 2097 reviewed uses,
+654 pending source uses and 230 missing labels. No nf-core family credit has
+been added by reference preparation or a running validation job.
+
+The user authorized Pageant SSH to `joehanesr@35.245.68.177` and the reference
+prefix `gs://fhs-data/joehanes/omicsmatic/` (literal `joehanes`). The trusted host
+key was verified. Existing host GCS authentication was used privately; no keys,
+tokens or GCS credentials were exported to GitHub. All five complete upstream
+Hi-C control files were uploaded create-only, independently read back in full at
+their exact generations and checked against the immutable source lock. See
+[the complete control scope and restore notes](../nfcore-hic210-current-controls.md)
+and `tools/literature/nfcore_hic210/REFERENCE-GCS.json`.
+
+**Original Hi-C validation is running, with no complete execution claim yet.**
+Producing source commit: `bc41b1e755006c90a21284cf4dfbd78667001751`.
+[Confirmed run 46756277897](https://github.com/robbyjo/OmicsMatic/actions/runs/46756277897)
+has two isolated Ubuntu22 jobs, `hindiii-regression` and `arima-paper-settings`.
+Each retains the full 236-contig reference, complete 1.5-million-pair declared
+cohort, all 14 original images and every selected original analysis branch.
+Compilation and native Hi-C tests passed on both jobs; prerequisite preparation
+is in progress. Observe this exact run before any dispatch/retry. Keep failures
+and SKIP3 prerequisites explicit. Do not shrink data or disable failed branches.
+Private observation metadata is under `build/tool-audit-970`; the source harness
+is `tools/literature/nfcore_hic210/validate_original.py`.
+
+The obsolete local Google sign-in attempt had no saved account. Its unused SDK,
+archive and verified local reference copies were removed after publication;
+647352320 bytes of measured local free space were recovered. Only the exact
+private SSH reference-staging directory was removed, recovering 63856640 measured
+bytes there. GCS generations were rechecked before removal. See
+[cleanup and exact restoration commands](nfcore-hic210-current-validation/REFERENCE-CLEANUP-20261201.json).
+Outer45 tracked edits, all7 worktrees, four protected files, required runtimes,
+credentials and unrelated jobs remain intact. Volume measurements include
+unrelated concurrent activity. Preserve the remaining active CI metadata until
+qualification is extracted and published, then retire its disposable copies.
+
+After this complete control, continue source-compatible nf-core branch
+qualification toward a consolidated family admission and the wider 250-paper
+goal. Existing wrappers and prior source-role reviews must not be re-credited.
+No release/tag or development literature Pages publication is requested.
+
+The preceding checkpoint below is retained history.
+
+---
+
 # Current checkpoint: reproducible nf-core container provider (2026-12-01)
 
 The full 250-paper implementation goal remains active. The current catalog is

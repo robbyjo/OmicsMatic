@@ -37,6 +37,8 @@ The [input lock](../tools/literature/nfcore_hic210/CONTROL-INPUTS.json) pins eve
 immutable public origin and complete population. An authorized host can restore
 an object with `gcloud storage cp 'gs://BUCKET/OBJECT#GENERATION' NEW_LOCAL_FILE`.
 Check the complete restored SHA-256 against the receipt before use.
+Verified local and SSH staging copies, and the unused local sign-in SDK, have
+been removed; [cleanup and exact restoration commands](literature/nfcore-hic210-current-validation/REFERENCE-CLEANUP-20261201.json) are retained.
 
 The isolated CI runner retrieves the exact public immutable origin bytes and
 checks them against the canonical GCS-backed identity. No GCS credentials or
