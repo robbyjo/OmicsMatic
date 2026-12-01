@@ -3,12 +3,12 @@
 Original scran1.28.2,1.30.2 and1.34.0 have passed
 [scoped complete workflow qualification](literature/scran-editions-validation/README.md).
 Each edition supports whole-input modelGeneVar/HVG, named-reduction
-buildSNNGraph and findMarkers operations through the standalone class:
+buildSNNGraph and findMarkers operations through the public command:
 
 ```text
-java -cp omicsmatic.jar org.jlinalg.cli.ScranToolsCli --export-setup NEW_DIRECTORY
-java -cp omicsmatic.jar org.jlinalg.cli.ScranToolsCli --request REQUEST.json --out NEW_DIRECTORY
-java -cp omicsmatic.jar org.jlinalg.cli.ScranToolsCli --verify SAVED_BUNDLE --scratch NEW_DIRECTORY
+java -jar omicsmatic.jar scran-tools --export-setup NEW_DIRECTORY
+java -jar omicsmatic.jar scran-tools --request REQUEST.json --out NEW_DIRECTORY
+java -jar omicsmatic.jar scran-tools --verify SAVED_BUNDLE --scratch NEW_DIRECTORY
 ```
 
 Select the same exact edition for separate setup, binding and the request.
@@ -16,8 +16,10 @@ Profiles compile the unchanged original source over explicit R4.4.3 dependencies
 the older editions include their two pinned original MIT-licensed statistics
 dependencies. Analysis never installs or downloads. Keep local WSL disabled.
 Use the current qualification record for execution status; saved bundles retain
-their original producing source and notices. Common command dispatch and catalog
-paper-role admission remain pending; this execution record adds no family credit.
+their original producing source and notices. The public command preserves the exact qualified scientific source through
+a literal interface inverse. Catalog role coverage is recorded separately in
+[scran workflow coverage](literature/omics-2023-2026/scran-workflow-coverage.json);
+the execution records themselves add no automatic family credit.
 
 **Warnings and required actions:** SKIP3/exit3 means a missing, forbidden or
 unsupported prerequisite: skip dependent analysis and separately supply the
@@ -76,7 +78,7 @@ it does not normalize counts, fit `modelGeneVar`, build a neighbour graph or
 perform marker testing. In P051, patient-blocked variance modelling must precede
 HVG selection. Passing expression values or fitting an unblocked model does not
 reproduce that step. The supplied1.34.0 runtime workflows are qualified as
-described above; catalog dispatch and paper-role admission remain pending.
+described above; catalog role coverage remains distinct from whole-paper reproduction.
 No new whole-tool family is credited for this native selection component.
 
 Use `Double.NaN` for R missing numeric entries. The original filters exclude

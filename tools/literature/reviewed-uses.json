@@ -39383,6 +39383,50 @@
       "use_summary": "Used GLIMPSE2 and Eagle for individual-level genotype imputation from single-cell ATAC-seq reads, referring to a supplementary note for the complete pipeline and quality control.",
       "implementation_scope_note": "The primary paragraph reports the GLIMPSE2 generation but no patch release, reference release, quality thresholds or complete division/order of work with Eagle. Keep the joint attribution and do not infer that one adapter supplies both algorithms or the complete single-cell pipeline. The supplementary recipe, exact author environment and biological reproduction remain open.",
       "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC12823425",
+      "doi": "10.1038/s41586-025-09807-0",
+      "tool_id": "scran",
+      "evidence_paragraph_sha256": "857cf8e06bcc599ecad70104b1605f092e4a93ca796c820fe89aacb180e6ec80",
+      "use_summary": "scran modelGeneVar models gene variance with patient blocking; getTopHVGs selects variable genes at FDR0.05. buildSNNGraph constructs a Jaccard-weighted graph from PCA, and findMarkers identifies upregulated cluster markers ranked with Top.",
+      "implementation_scope_note": "logNormCounts normalization is attributed to scuttle, Louvain clustering to igraph and AUC scoring to AUCell. Preserve these package boundaries. Exact complete author inputs, graph/neighbour settings, marker-test defaults and historical runtime behavior require separate validation.",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 125,
+          "section": "Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD",
+          "paragraph_sha256": "bec1846bfc12fadcd443b504d666855a1fd4ae383c015b25070715f0345b6857"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC11631769",
+      "doi": "10.1038/s41588-024-01999-x",
+      "tool_id": "scran",
+      "evidence_paragraph_sha256": "5e9d572ccc4d64c255b03e1fdbca7d06a5f658ad57f4a2f19052ebe17802e640",
+      "use_summary": "scran findMarkers identifies differentially expressed markers for structural-variant subclones. The paper describes pairwise two-sided Welch tests, a design containing cell type and structural-variant group, upregulated-marker selection and FDR/effect-size criteria.",
+      "implementation_scope_note": "The primary code-availability text reports1.28.2; the selected Methods near-name version remains null. The described design argument, two-sided test/upregulated-selection interaction and literal log1(pFC) threshold notation require checking against that original release and author notebooks. Do not substitute a generic Welch test, silently repair the notation, or claim the author recipe executes.",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 64,
+          "section": "Code availability",
+          "paragraph_sha256": "ca44d238ba149b628e05398ce1a466404ae438b1e859861e914d481d3a0e16b9"
+        },
+        {
+          "paragraph_index": 71,
+          "section": "Associated Data / Data Availability Statement",
+          "paragraph_sha256": "ca44d238ba149b628e05398ce1a466404ae438b1e859861e914d481d3a0e16b9"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC13649586",
+      "doi": "10.1038/s41588-026-02774-w",
+      "tool_id": "scran",
+      "evidence_paragraph_sha256": "4d201852ee6fb2d5c94cfeda9bfc96bf4d2defcda8a7bcdd9bb67567022aa907",
+      "use_summary": "scran buildSNNGraph supports comparison of cell-lineage cluster similarities during atlas annotation. The subsequent bluster modularity analysis informs manual merging into34 level2 and16 level1 groups.",
+      "implementation_scope_note": "The primary text names scran1.30.2. Modularity is attributed to bluster and the merges are manual annotation steps, not scran normalization or an automatically reproduced atlas. Preserve the reported pariwiseModularity spelling as a source issue for separate follow-up.",
+      "supporting_evidence": []
     }
   ]
 }

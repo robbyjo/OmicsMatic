@@ -33780,19 +33780,45 @@
     "name": "scran",
     "pattern": "(?<![A-Za-z0-9_])(?:scran)(?![A-Za-z0-9_])",
     "role": "Single-cell normalization and variance modelling",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "No equivalent workflow identified in the current source inventory.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/ScranToolsCli.java",
+    "coverage_note": "Scoped original scran1.28.2,1.30.2 and1.34.0 modelGeneVar/getTopHVGs, buildSNNGraph and findMarkers operations. Each exact source is compiled unchanged over pinned R4.4.3 dependencies and239 final original definitions are checked. All42 complete original comparisons and33 intended-cause refusals passed;29 native tests passed on Windows and Linux, and nine complete saved bundles were verified on Windows without R using the identical producing JAR. Comparisons retain all2000 genes/200 cells of the original mockSCE fixture and a separate complete2000-gene/100000-cell sparse assay. All1693725 typed values and48000 metadata curve evaluations were compared. Legitimate missing results and empty HVG selections remain unchanged. Native Java HVG selection adds no extra family credit. P051 reports1.34.0 with patient-blocked variance/HVG selection, Jaccard SNN graph and upregulated markers. P082 code availability reports1.28.2 while its raw Methods near-name version stays null; its exact author design and literal effect threshold remain unresolved. Design selects the original linear-model branch and the source adds group terms; generic Welch testing is not substituted. P087 reports1.30.2 for SNN similarities. Normalization, PCA, Louvain/modularity, AUCell, cluster annotation and manual merges remain separate. No historical author environment, author recipe, whole-tool coverage, biological accuracy or whole paper is claimed.",
     "paper_count": 3,
     "papers": [
       "P051",
       "P082",
       "P087"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "No equivalent workflow identified in the current source inventory.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/ScranToolsCli.java",
+    "implementation_scope": "Scoped original scran1.28.2,1.30.2 and1.34.0 modelGeneVar/getTopHVGs, buildSNNGraph and findMarkers operations. Each exact source is compiled unchanged over pinned R4.4.3 dependencies and239 final original definitions are checked. All42 complete original comparisons and33 intended-cause refusals passed;29 native tests passed on Windows and Linux, and nine complete saved bundles were verified on Windows without R using the identical producing JAR. Comparisons retain all2000 genes/200 cells of the original mockSCE fixture and a separate complete2000-gene/100000-cell sparse assay. All1693725 typed values and48000 metadata curve evaluations were compared. Legitimate missing results and empty HVG selections remain unchanged. Native Java HVG selection adds no extra family credit. P051 reports1.34.0 with patient-blocked variance/HVG selection, Jaccard SNN graph and upregulated markers. P082 code availability reports1.28.2 while its raw Methods near-name version stays null; its exact author design and literal effect threshold remain unresolved. Design selects the original linear-model branch and the source adds group terms; generic Welch testing is not substituted. P087 reports1.30.2 for SNN similarities. Normalization, PCA, Louvain/modularity, AUCell, cluster annotation and manual merges remain separate. No historical author environment, author recipe, whole-tool coverage, biological accuracy or whole paper is claimed.",
+    "validation_note": "Scoped original scran1.28.2,1.30.2 and1.34.0 modelGeneVar/getTopHVGs, buildSNNGraph and findMarkers operations. Each exact source is compiled unchanged over pinned R4.4.3 dependencies and239 final original definitions are checked. All42 complete original comparisons and33 intended-cause refusals passed;29 native tests passed on Windows and Linux, and nine complete saved bundles were verified on Windows without R using the identical producing JAR. Comparisons retain all2000 genes/200 cells of the original mockSCE fixture and a separate complete2000-gene/100000-cell sparse assay. All1693725 typed values and48000 metadata curve evaluations were compared. Legitimate missing results and empty HVG selections remain unchanged. Native Java HVG selection adds no extra family credit. P051 reports1.34.0 with patient-blocked variance/HVG selection, Jaccard SNN graph and upregulated markers. P082 code availability reports1.28.2 while its raw Methods near-name version stays null; its exact author design and literal effect threshold remain unresolved. Design selects the original linear-model branch and the source adds group terms; generic Welch testing is not substituted. P087 reports1.30.2 for SNN similarities. Normalization, PCA, Louvain/modularity, AUCell, cluster annotation and manual merges remain separate. No historical author environment, author recipe, whole-tool coverage, biological accuracy or whole paper is claimed.",
+    "workflow_qualification": "docs/literature/scran-editions-validation/QUALIFICATION.json",
+    "source_review_qualification": "docs/literature/scran-source-audit/SOURCE-REVIEW.json",
+    "paper_role_qualification": {
+      "P051": {
+        "index": 124,
+        "raw_version": "1.34.0",
+        "reported_edition": "1.34.0",
+        "use_summary": "scran modelGeneVar models gene variance with patient blocking; getTopHVGs selects variable genes at FDR0.05. buildSNNGraph constructs a Jaccard-weighted graph from PCA, and findMarkers identifies upregulated cluster markers ranked with Top.",
+        "implementation_scope_note": "logNormCounts normalization is attributed to scuttle, Louvain clustering to igraph and AUC scoring to AUCell. Preserve these package boundaries. Exact complete author inputs, graph/neighbour settings, marker-test defaults and historical runtime behavior require separate validation."
+      },
+      "P082": {
+        "index": 46,
+        "raw_version": null,
+        "reported_edition": "1.28.2",
+        "use_summary": "scran findMarkers identifies differentially expressed markers for structural-variant subclones. The paper describes pairwise two-sided Welch tests, a design containing cell type and structural-variant group, upregulated-marker selection and FDR/effect-size criteria.",
+        "implementation_scope_note": "The primary code-availability text reports1.28.2; the selected Methods near-name version remains null. The described design argument, two-sided test/upregulated-selection interaction and literal log1(pFC) threshold notation require checking against that original release and author notebooks. Do not substitute a generic Welch test, silently repair the notation, or claim the author recipe executes."
+      },
+      "P087": {
+        "index": 55,
+        "raw_version": "1.30.2",
+        "reported_edition": "1.30.2",
+        "use_summary": "scran buildSNNGraph supports comparison of cell-lineage cluster similarities during atlas annotation. The subsequent bluster modularity analysis informs manual merging into34 level2 and16 level1 groups.",
+        "implementation_scope_note": "The primary text names scran1.30.2. Modularity is attributed to bluster and the merges are manual annotation steps, not scran normalization or an automatically reproduced atlas. Preserve the reported pariwiseModularity spelling as a source issue for separate follow-up."
+      }
+    },
+    "source_review_status": "complete-frozen-primary-XML-named-context-census; scoped-original-operations-qualified; author-recipes-and-whole-paper-review-open"
   },
   {
     "id": "shap",
