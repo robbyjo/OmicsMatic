@@ -75,7 +75,7 @@ jobs:
         shell: bash
         run: >-
           python -X utf8 -B tools/literature/eager_capture_control_package.py
-          --java "$JAVA_HOME/bin/java"
+          --java "$JAVA_HOME/bin/${{ runner.os == 'Windows' && 'java.exe' || 'java' }}"
           --jar '${{ runner.temp }}/native-jar/omicsmatic-0.4.1.jar'
           --out '${{ runner.temp }}/eager-capture-checks'
       - uses: actions/upload-artifact@v4
