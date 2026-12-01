@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "status": "PASS_SOURCE_ARCHIVE_PUBLICATION_AND_TEMPORARY_EXTRACTION_CLEANUP",
+  "published_source_commit": "5410de858da59467d85316f1329411a45a93397a",
+  "removed": [
+    {
+      "path": "D:\\projects\\JLinAlg\\build\\fu-1\\build\\tool-audit-952\\original-R-1.28.2",
+      "files": 53,
+      "bytes": 398445
+    },
+    {
+      "path": "D:\\projects\\JLinAlg\\build\\fu-1\\build\\tool-audit-952\\original-R-1.30.2",
+      "files": 53,
+      "bytes": 398558
+    },
+    {
+      "path": "D:\\projects\\JLinAlg\\build\\fu-1\\build\\tool-audit-952\\original-R-1.34.0",
+      "files": 53,
+      "bytes": 397809
+    },
+    {
+      "path": "D:\\projects\\JLinAlg\\build\\fu-1\\build\\tool-audit-952\\PUSH-CLEANUP-PLAN.json",
+      "files": 1,
+      "bytes": 1151
+    }
+  ],
+  "logical_bytes_removed": 1195963,
+  "free_space_before_bytes": 3610519347200,
+  "free_space_after_bytes": 3610520875008,
+  "measured_free_space_change_bytes": 1527808,
+  "recovery": [
+    {
+      "path": "D:\\projects\\JLinAlg\\build\\fu-1\\build\\tool-audit-952\\original-R-1.28.2",
+      "files": 53,
+      "bytes": 398445,
+      "recovery": "src\\main\\resources\\org\\jlinalg\\omics\\scran\\scran_1.28.2.tar.gz",
+      "archive_sha256": "adcae27f5a2411c86b5781c9d3d8fef4ecfd675e4e004fd1957a6747822e45d1"
+    },
+    {
+      "path": "D:\\projects\\JLinAlg\\build\\fu-1\\build\\tool-audit-952\\original-R-1.30.2",
+      "files": 53,
+      "bytes": 398558,
+      "recovery": "src\\main\\resources\\org\\jlinalg\\omics\\scran\\scran_1.30.2.tar.gz",
+      "archive_sha256": "7adf3d32a8dabecc4ebe08bc076604d98a372a5330b8cef5eac8a2d63c296419"
+    },
+    {
+      "path": "D:\\projects\\JLinAlg\\build\\fu-1\\build\\tool-audit-952\\original-R-1.34.0",
+      "files": 53,
+      "bytes": 397809,
+      "recovery": "src\\main\\resources\\org\\jlinalg\\omics\\scran\\scran_1.34.0.tar.gz",
+      "archive_sha256": "3b7b4e1d827e79f063aed2c79b58f54106e059008c9dac4bcac89fb5cad625be"
+    }
+  ],
+  "retained_active_source": "D:\\projects\\JLinAlg\\build\\fu-1\\build\\tool-audit-952\\definition-counts.R",
+  "protected_sha256": {
+    "build/tool-audit-949/github-posterior.py": "70676f7140a52b07efb597e358993bd7dffcd21709cd541a74b2af388d1ef1bf",
+    "build/tool-audit-949/POSTERIOR-ARTIFACT-RETIREMENT.json": "da7d3d7794f06c89677e19851ae9fcc222e381aa4f5857c30776bfe883294f96",
+    "build/tool-audit-949/project-build/cli/omicsmatic-0.4.1.jar": "779c429e313e195c11445ecae01be8c2a04c094d5d28e277b0ef089705634471",
+    "build/tool-audit-937/checkpoint-tests-3/project-build/dependencies/jdistlib-all-0.10.2.jar": "8b50aaa11d2cbd512525e0d74f8e609f40db9f4fc179ccb7a885a82257e0ac81"
+  },
+  "checks": [
+    "Every removed R source byte matched its retained pinned source archive before cleanup",
+    "All canonical deletion targets within tool-audit-952; no reparse points",
+    "No active task-owned process, merge or nested worktree in deletion targets",
+    "Task checkout clean before and after deletion; all seven worktrees retained",
+    "Shared runtimes, protected posterior source and artifact retirement record unchanged",
+    "Outer detached HEAD, porcelain status and all 45 tracked modification hashes match the retained pre-publication baseline; all seven worktrees preserved"
+  ],
+  "validation": [
+    "Both new archives match existing release review size, SHA256, DESCRIPTION and selected member hashes",
+    "Current catalog gate passed: 250 papers, 453 labels, 492 providers, 2744 observations, 2076 reviewed uses, 668 pending uses, 202 scoped families"
+  ],
+  "scope": "Original GPL-3 source staging only. Older scran runtime qualification and catalog admission remain pending."
+}
