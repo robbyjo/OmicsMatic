@@ -1,0 +1,75 @@
+name: Validate native GWAMA mathematics against original source on Windows and Linux
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  original:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            gradle
+            tools/literature
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Explicit isolated original-source and compiler setup
+        shell: python {0}
+        run: |
+          import os, subprocess, sys
+          from pathlib import Path
+          work=Path(os.environ['RUNNER_TEMP'])/'gwama-prerequisite'
+          cmd=[sys.executable,'-B','tools/literature/gwama/prepare_reference_runtime.py','--out',str(work)]
+          if os.name=='nt':cmd+=['--bootstrap-windows-compiler']
+          subprocess.run(cmd,check=True)
+      - name: Run the complete original program and public marker API
+        shell: python {0}
+        run: |
+          import json, os, subprocess, sys
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP']);ready=json.loads((temp/'gwama-prerequisite/READY.json').read_bytes())
+          subprocess.run([sys.executable,'-B','tools/literature/gwama/generate_reference.py',
+            '--source',ready['source'],'--compiler',ready['compiler'],'--runtime',ready['runtime'],
+            '--build',ready['build'],'--zlib',ready['zlib'],'--out',str(temp/'gwama-original'),
+            '--reference',str(temp/'GWAMA-FRESH-REFERENCE.json.gz')],check=True)
+      - name: Compile native Java and compare all fresh original cases
+        shell: bash
+        env:
+          OMICS_GWAMA_REFERENCE: ${{ runner.temp }}/GWAMA-FRESH-REFERENCE.json.gz
+        run: >-
+          bash gradlew -I tools/literature/bismark-central.init.gradle
+          test --tests org.jlinalg.cli.GwamaMathTest executableJar
+          --max-workers=2 --no-daemon --console plain
+      - name: Compare every value through the actual packaged JAR
+        shell: python {0}
+        run: |
+          import os, subprocess, sys
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP']);java=Path(os.environ['JAVA_HOME'])/'bin'/('java.exe' if os.name=='nt' else 'java')
+          subprocess.run([sys.executable,'-B','tools/literature/gwama/check_packaged_math.py','--java',str(java),
+            '--jar','build/cli/omicsmatic-0.4.1.jar','--build-dir','build',
+            '--reference',str(temp/'GWAMA-FRESH-REFERENCE.json.gz'),'--out',str(temp/'gwama-native')],check=True)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gwama-math-${{ matrix.os }}-${{ github.run_id }}
+          retention-days: 1
+          if-no-files-found: warn
+          path: |
+            build/test-results/test/TEST-org.jlinalg.cli.GwamaMathTest.xml
+            ${{ runner.temp }}/gwama-native/SUMMARY.json
+            ${{ runner.temp }}/gwama-prerequisite/runtime/BUILD.json
+            ${{ runner.temp }}/GWAMA-FRESH-REFERENCE.json.gz
