@@ -1,0 +1,85 @@
+name: Validate complete original scran workflows
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  whole-scran:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/workflows
+            src
+            gradle
+            tools/literature
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Build and test the complete adapter
+        run: >-
+          bash gradlew -I tools/literature/bismark-central.init.gradle
+          test --tests org.jlinalg.cli.ScranWorkflowTest --tests org.jlinalg.cli.ScranAuditTest
+          --tests org.jlinalg.singlecell.ScranHvgSelectionTest --tests org.jlinalg.singlecell.ScranHvgOriginalTest
+          executableJar --max-workers=2 --no-daemon --console plain
+      - name: Obtain the already pinned official runtime manager
+        run: |
+          python -B - <<'PY'
+          import hashlib,json,os,pathlib,urllib.request
+          p=json.loads(pathlib.Path('src/main/resources/org/jlinalg/omics/mtag/mtag-workflow-lock.json').read_bytes())['bootstrap']
+          assert p['version']=='2.10.0' and p['url'].startswith('https://github.com/mamba-org/micromamba-releases/releases/download/2.10.0-0/')
+          with urllib.request.urlopen(p['url'],timeout=90) as s: raw=s.read(p['bytes']+1)
+          assert len(raw)==p['bytes'] and hashlib.sha256(raw).hexdigest()==p['sha256']
+          target=pathlib.Path(os.environ['RUNNER_TEMP'])/'micromamba';target.write_bytes(raw);target.chmod(0o700)
+          PY
+      - name: Install a separate exact original runtime
+        run: >-
+          python -B src/main/resources/org/jlinalg/omics/scran/prepare_runtime.py
+          --manager '${{ runner.temp }}/micromamba' --prefix '${{ runner.temp }}/scran-runtime'
+          --build-root '${{ runner.temp }}/scran-build' --out '${{ runner.temp }}/scran-install' --install
+      - name: Bind the whole unchanged runtime and original namespace
+        run: >-
+          python -B src/main/resources/org/jlinalg/omics/scran/bind_runtime.py
+          src/main/resources/org/jlinalg/omics/scran/LOCK.json 1.34.0
+          '${{ runner.temp }}/scran-runtime' '${{ runner.temp }}/scran-runtime/bin/Rscript'
+          '${{ runner.temp }}/scran-binding'
+      - name: Compare complete source operations and no-result refusals
+        run: >-
+          python -B tools/literature/scran/workflow_controls.py
+          --runtime '${{ runner.temp }}/scran-runtime'
+          --binding '${{ runner.temp }}/scran-binding/runtime-binding.json'
+          --jar '${{ github.workspace }}/build/cli/omicsmatic-0.4.1.jar'
+          --out '${{ runner.temp }}/scran-controls'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scran-workflow-tests-${{ github.run_id }}
+          retention-days: 1
+          if-no-files-found: warn
+          path: |
+            build/test-results/test/TEST-*Scran*.xml
+            ${{ runner.temp }}/scran-install
+            ${{ runner.temp }}/scran-binding
+            ${{ runner.temp }}/scran-controls/*-CONTROL.json
+            ${{ runner.temp }}/scran-controls/QUALIFICATION-CONTEXT.json
+            ${{ runner.temp }}/scran-controls/FAILURE.json
+            ${{ runner.temp }}/scran-controls/**/native-command/*.txt
+            ${{ runner.temp }}/scran-controls/**/original-command/*.txt
+            ${{ runner.temp }}/scran-controls/**/SOURCE-FAILURE.json
+            ${{ runner.temp }}/scran-controls/**/diagnostics.json
+            ${{ runner.temp }}/scran-controls/**/process.stderr
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: scran-workflow-portable-${{ github.run_id }}
+          retention-days: 1
+          if-no-files-found: error
+          path: |
+            build/cli/omicsmatic-0.4.1.jar
+            ${{ runner.temp }}/scran-controls/whole-variance-patient-block/analysis/bundle
+            ${{ runner.temp }}/scran-controls/whole-graph-jaccard/analysis/bundle
+            ${{ runner.temp }}/scran-controls/whole-markers-design/analysis/bundle

@@ -1,5 +1,28 @@
 # scran integration
 
+The original scran1.34.0 adapter is implemented and under runtime qualification.
+It exposes complete `modelGeneVar`/HVG, named-reduction `buildSNNGraph` and
+`findMarkers` operations through `org.jlinalg.cli.ScranToolsCli`. Use the
+exported [setup instructions](../src/main/resources/org/jlinalg/omics/scran/SETUP.md)
+and `request-example.json`; the standalone class entry avoids claiming an
+admitted catalog dispatch before complete runtime comparisons pass:
+
+```text
+java -cp omicsmatic.jar org.jlinalg.cli.ScranToolsCli --export-setup NEW_DIRECTORY
+java -cp omicsmatic.jar org.jlinalg.cli.ScranToolsCli --request REQUEST.json --out NEW_DIRECTORY
+java -cp omicsmatic.jar org.jlinalg.cli.ScranToolsCli --verify SAVED_BUNDLE --scratch NEW_DIRECTORY
+```
+
+The adapter retains the full trusted SCE, raw original results, scientific
+arguments and warnings; it never installs during analysis. **SKIP3/exit3** means
+a missing, forbidden or unqualified prerequisite: skip dependent analysis and
+supply the exact permitted runtime. **FAIL2/exit2** means invalid data, integrity,
+capacity, process or numerical failure: inspect the saved diagnostics and
+diagnose before a new output. No completed result prefix is admitted. Keep
+local WSL disabled. Only the1.34.0 profile is supplied; reported1.28.2/1.30.2
+runtimes and P082's exact historical design remain pending. No whole-tool or
+paper-role credit has yet been added for this adapter.
+
 `org.jlinalg.singlecell.ScranHvgSelection` provides native Java selection of
 highly variable genes from a complete, already computed variance table. It
 implements the table-selection path of `getTopHVGs` in scran 1.28.2, 1.30.2
