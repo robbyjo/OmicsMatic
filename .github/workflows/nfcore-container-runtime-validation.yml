@@ -1,0 +1,77 @@
+name: Validate exact nf-core container runtime preparation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  original:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout: |
+            src
+            gradle
+            tools/literature
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check existing tools and emit complete install plan first
+        run: python -B src/main/resources/org/jlinalg/omics/nfcore-container-setup/prepare_runtime.py --plan
+      - name: Explicit missing extraction prerequisites
+        shell: bash
+        run: |
+          if ! command -v rpm2cpio >/dev/null 2>&1 || ! command -v cpio >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends rpm2cpio cpio
+          fi
+      - name: Complete original-input and refusal controls
+        run: python -B tools/literature/nfcore_container/test_prepare_runtime.py --out '${{ runner.temp }}/nfcore-container-python-tests.json'
+      - name: Compile native exporter and verify complete setup kit and no-overwrite behavior
+        run: >-
+          bash gradlew -I tools/literature/bismark-central.init.gradle
+          test --tests org.jlinalg.cli.NfcoreContainerSetupTest executableJar
+          --max-workers=2 --no-daemon --console plain
+      - name: Actual packaged original runtime installation and full frozen350-entry identity
+        shell: python {0}
+        run: |
+          import os, subprocess, sys
+          from pathlib import Path
+          subprocess.run([sys.executable,'-B','tools/literature/nfcore_container/check_runtime.py',
+            '--java',str(Path(os.environ['JAVA_HOME'])/'bin/java'),
+            '--jar','build/cli/omicsmatic-0.4.1.jar','--build-dir','build',
+            '--out',str(Path(os.environ['RUNNER_TEMP'])/'nfcore-container-validation')],check=True)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nfcore-container-runtime-${{ matrix.os }}-${{ github.run_id }}
+          retention-days: 1
+          if-no-files-found: warn
+          path: |
+            build/test-results/test/TEST-org.jlinalg.cli.NfcoreContainerSetupTest.xml
+            ${{ runner.temp }}/nfcore-container-python-tests.json
+            ${{ runner.temp }}/nfcore-container-validation/SUMMARY.json
+            ${{ runner.temp }}/nfcore-container-validation/ORIGINAL-SHA256SUMS
+            ${{ runner.temp }}/nfcore-container-validation/commands/
+            ${{ runner.temp }}/nfcore-container-validation/*/COMPLETED.json
+            ${{ runner.temp }}/nfcore-container-validation/*/FAILURE.json
+            ${{ runner.temp }}/nfcore-container-validation/*/*.process.json
+            ${{ runner.temp }}/nfcore-container-validation/*/namespace.stdout
+            ${{ runner.temp }}/nfcore-container-validation/*/namespace.stderr
+            ${{ runner.temp }}/nfcore-container-validation/*/version.stdout
+            ${{ runner.temp }}/nfcore-container-validation/*/version.stderr
+            ${{ runner.temp }}/nfcore-container-validation/*/original-installer.stdout
+            ${{ runner.temp }}/nfcore-container-validation/*/original-installer.stderr
+            ${{ runner.temp }}/nfcore-container-validation/*/WARNINGS.md
+            ${{ runner.temp }}/nfcore-container-validation/*/failure.stacktrace
