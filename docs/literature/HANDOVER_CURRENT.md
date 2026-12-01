@@ -52,9 +52,17 @@ bytes there. GCS generations were rechecked before removal. See
 [cleanup and exact restoration commands](nfcore-hic210-current-validation/REFERENCE-CLEANUP-20261201.json).
 Outer45 tracked edits, all7 worktrees, four protected files, required runtimes,
 credentials and unrelated jobs remain intact. Volume measurements include
-unrelated concurrent activity. Scoped qualification has been extracted. After its publication, retire only
-the four own terminal CI artifacts and disposable local metadata copies, then
-publish their cleanup receipt before starting another feature.
+unrelated concurrent activity. Mandatory cleanup is complete. After scoped qualification publication, the four
+own terminal CI metadata artifacts (183130 bytes) were deleted and freshly
+confirmed404. Local cleanup removed27 generated targets/227 files (711480
+logical bytes), with a1036288-byte measured D: gain. Combined with the earlier
+reference/auth cleanup, measured local recovery was648388608 bytes; remote
+reference staging recovery was63856640 bytes. See [development cleanup/recovery](nfcore-hic210-current-validation/CLEANUP-20261201.json)
+and [artifact retirement](nfcore-hic210-current-validation/ARTIFACT-RETIREMENT.json).
+Only four small private source helpers remain under `build/tool-audit-970`;
+ZIPs, test/validation outputs, logs and observation metadata were removed. No
+build-output archive was created. Required runtimes and protected existing
+producer/dependency files remain at their original paths.
 
 Next, continue source-compatible nf-core branch
 qualification toward a consolidated family admission and the wider 250-paper

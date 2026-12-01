@@ -59,6 +59,7 @@ an object with `gcloud storage cp 'gs://BUCKET/OBJECT#GENERATION' NEW_LOCAL_FILE
 Check the complete restored SHA-256 against the receipt before use.
 Verified local and SSH staging copies, and the unused local sign-in SDK, have
 been removed; [cleanup and exact restoration commands](literature/nfcore-hic210-current-validation/REFERENCE-CLEANUP-20261201.json) are retained.
+After qualification publication, [development cleanup](literature/nfcore-hic210-current-validation/CLEANUP-20261201.json) also removed local validation metadata and ZIPs; [all four own terminal CI metadata artifacts](literature/nfcore-hic210-current-validation/ARTIFACT-RETIREMENT.json) were retired. Source, scoped results and failed-attempt records remain in Git.
 
 The isolated CI runner retrieves the exact public immutable origin bytes and
 checks them against the canonical GCS-backed identity. No GCS credentials or
