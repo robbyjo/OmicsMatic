@@ -54,7 +54,7 @@ NOTICE=('250 frozen papers;453 labels;492 providers;2744 observations;2076 revie
         'remain unchanged. Native helpers add no extra family credit. Whole-paper and whole-goal completion remain open.')
 CODE=['tools/literature/glimpse_workflow_catalog.py','tools/literature/test_glimpse_workflow_catalog.py',
       'tools/literature/glimpse_dispatch_checkpoint.py','tools/literature/glimpse_source_audit.py',
-      'tools/literature/glimpse_workflow_controls.py',GUIDE,Q,TESTS,SOURCE_REVIEW,
+      'tools/literature/glimpse_workflow_controls.py','tools/literature/glimpse_workflow_qualification.py',GUIDE,Q,TESTS,SOURCE_REVIEW,
       dispatch.BEFORE+'/JLinAlgCli-before.java.txt',dispatch.BEFORE+'/CHECKPOINT.json',
       dispatch.BEFORE+'/.gitattributes',dispatch.CLI,'.github/workflows/glimpse-workflow-validation.yml',
       FOLDER+'/.gitattributes',VALIDATION+'/.gitattributes']
@@ -66,7 +66,8 @@ CODE=sorted(set(CODE))
 SCIENTIFIC=sorted(set([dispatch.CLI]+[n for n in CODE if n.startswith(('src/main/java/','src/main/resources/','tools/literature/glimpse/'))]
     +['src/main/java/org/jlinalg/cli/'+name+'.java'for name in ['ShapeitBcf','NextflowFiles','NextflowJson','NextflowParameters','NextflowProcess',
       'MinimacVcf','Strelka2Inputs','WhatsHapAlignments','WhatsHapTransport']]+['src/main/java/org/jlinalg/sequence/FastaIndexes.java',
-      'build.gradle','gradle/wrapper/gradle-wrapper.properties','tools/literature/bismark-central.init.gradle']))
+      'build.gradle','gradle/wrapper/gradle-wrapper.properties','tools/literature/bismark-central.init.gradle',
+      'tools/literature/glimpse_workflow_controls.py','tools/literature/glimpse_source_audit.py','.github/workflows/glimpse-workflow-validation.yml']))
 CODE=sorted(set(CODE+SCIENTIFIC))
 
 
