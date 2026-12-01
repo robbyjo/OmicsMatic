@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "operation": "BOLT_LMM_QUANTITATIVE_ASSOCIATION",
+  "edition": "2.3.4",
+  "runtime": "/absolute/path/to/binding/runtime-binding.json",
+  "diagnostic_policy": "retain-source-warnings",
+  "jobs": [
+    {
+      "id": "quantitative-trait",
+      "mode": "lmm",
+      "genotype": {
+        "fam": "/data/cohort.fam",
+        "chromosomes": [
+          {"bim": "/data/cohort.bim", "bed": "/data/cohort.bed"}
+        ]
+      },
+      "phenotype": {"file": "/data/phenotypes.tsv", "column": "TRAIT"},
+      "covariates": {
+        "file": "/data/covariates.tsv",
+        "categorical": [],
+        "quantitative": ["AGE", "PC1", "PC2"],
+        "missing_indicators": false
+      },
+      "exclusions": {"participants": [], "variants": [], "model_snps": []},
+      "calibration": {
+        "kind": "reference",
+        "file": "/references/explicitly-selected-ldscores.tsv.gz",
+        "column": "LDSCORE",
+        "match_bp": false
+      },
+      "genetic_map": null,
+      "dosages": {"sample_ids": null, "files": []},
+      "impute2": {"sample_ids": null, "files": [], "minimum_maf": 0.001},
+      "bgen": {"files": [], "minimum_maf": 0.001, "minimum_info": 0},
+      "num_threads": 2,
+      "options": {}
+    }
+  ],
+  "capacities": {
+    "maximum_input_bytes": 2000000000,
+    "maximum_decoded_bytes": 4000000000,
+    "maximum_input_rows": 5000000,
+    "maximum_samples": 1000000,
+    "maximum_variants": 2000000,
+    "maximum_jobs": 1000,
+    "maximum_line_bytes": 16777216,
+    "maximum_output_rows": 5000000,
+    "maximum_output_bytes": 4000000000,
+    "maximum_member_bytes": 2000000000,
+    "maximum_files": 10000,
+    "timeout_seconds": 900
+  }
+}

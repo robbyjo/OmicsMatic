@@ -1,0 +1,158 @@
+name: Validate complete Java BOLT-LMM association workflows
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  original:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - edition: '2.1'
+            provider: prebuilt
+          - edition: '2.3.4'
+            provider: gnu-openblas-source
+    runs-on: ubuntu-22.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            gradle
+            tools/literature
+            docs/literature/bolt-lmm-workflow-development
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Explicit GNU source-build dependencies
+        if: matrix.provider == 'gnu-openblas-source'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends g++ make libboost-program-options-dev libboost-iostreams-dev zlib1g-dev libnlopt-dev libnlopt-cxx-dev libopenblas-dev gfortran
+      - name: Explicit original runtime preparation and complete independent source controls
+        shell: python {0}
+        run: |
+          import os, subprocess, sys
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP'])
+          command=[sys.executable,'-B','tools/literature/bolt_lmm/prepare_reference_runtime.py',
+            '--edition','${{ matrix.edition }}','--provider','${{ matrix.provider }}','--out',str(temp/'bolt-prerequisite')]
+          if '${{ matrix.edition }}'=='2.1':command+=['--academic-noncommercial']
+          subprocess.run(command,check=True)
+          subprocess.run([sys.executable,'-B','tools/literature/bolt_lmm/generate_reference.py',
+            '--runtime-ready',str(temp/'bolt-prerequisite/READY.json'),'--out',str(temp/'bolt-original')],check=True)
+      - name: Compile and check all frozen original table rows and source-specific input masks
+        shell: bash
+        run: >-
+          bash gradlew -I tools/literature/bismark-central.init.gradle
+          test --tests org.jlinalg.cli.BoltLmmWorkflowAuditTest executableJar
+          --max-workers=2 --no-daemon --console plain
+      - name: Actual packaged original execution, complete verification, replay and refusals
+        shell: python {0}
+        run: |
+          import os, subprocess, sys
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP']);java=Path(os.environ['JAVA_HOME'])/'bin/java'
+          subprocess.run([sys.executable,'-B','tools/literature/bolt_lmm/check_packaged_workflow.py',
+            '--java',str(java),'--jar','build/cli/omicsmatic-0.4.1.jar','--build-dir','build',
+            '--runtime-ready',str(temp/'bolt-prerequisite/READY.json'),
+            '--original',str(temp/'bolt-original'),'--out',str(temp/'bolt-java')],check=True)
+      - name: Stage every complete capsule with its exact producing JAR
+        shell: python {0}
+        run: |
+          import json, os, shutil
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP']);work=temp/'bolt-java';stage=temp/'bolt-portable';stage.mkdir()
+          summary=json.loads((work/'SUMMARY.json').read_bytes());shutil.copyfile('build/cli/omicsmatic-0.4.1.jar',stage/'producer.jar')
+          cases={'main':4};shutil.copytree(work/'complete-original-jobs',stage/'main')
+          if summary['additional_bgen'] is not None:cases['bgen']=1;shutil.copytree(work/'bgen-complete',stage/'bgen')
+          (stage/'EXPECTED.json').write_text(json.dumps({'edition':summary['edition'],'producer':summary['producer'],'capsules':cases})+'\n',encoding='utf8')
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bolt-lmm-java-${{ matrix.edition }}-${{ github.run_id }}
+          retention-days: 1
+          if-no-files-found: warn
+          path: |
+            build/test-results/test/TEST-org.jlinalg.cli.BoltLmmWorkflowAuditTest.xml
+            ${{ runner.temp }}/bolt-java/SUMMARY.json
+            ${{ runner.temp }}/bolt-java/commands/
+            ${{ runner.temp }}/bolt-java/*/FAILURE.json
+            ${{ runner.temp }}/bolt-java/*/jobs/*/PROCESS.json
+            ${{ runner.temp }}/bolt-java/*/jobs/*/worker/stdout.log
+            ${{ runner.temp }}/bolt-java/*/jobs/*/worker/stderr.log
+            ${{ runner.temp }}/bolt-java/direct-bgen/stdout.txt
+            ${{ runner.temp }}/bolt-java/direct-bgen/stderr.txt
+            ${{ runner.temp }}/bolt-java/direct-bgen/PROCESS.json
+            ${{ runner.temp }}/bolt-prerequisite/runtime/BUILD.json
+            ${{ runner.temp }}/bolt-prerequisite/FAILURE.json
+            ${{ runner.temp }}/bolt-prerequisite/HELP-PROCESS.json
+            ${{ runner.temp }}/bolt-prerequisite/COMPILE-PROCESS.json
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: bolt-lmm-java-portable-${{ matrix.edition }}-${{ github.run_id }}
+          retention-days: 1
+          path: ${{ runner.temp }}/bolt-portable/
+  portable:
+    needs: original
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: ['2.1', '2.3.4']
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: bolt-lmm-java-portable-${{ matrix.edition }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/bolt-portable
+      - name: Native verification of every Linux job and Windows prerequisite refusal
+        shell: python {0}
+        run: |
+          import hashlib, json, os, subprocess
+          from pathlib import Path
+          root=(Path(os.environ['RUNNER_TEMP'])/'bolt-portable').resolve();expected=json.loads((root/'EXPECTED.json').read_bytes())
+          jar=root/'producer.jar';java=Path(os.environ['JAVA_HOME'])/'bin/java.exe'
+          with jar.open('rb') as stream:producer={'bytes':jar.stat().st_size,'sha256':hashlib.file_digest(stream,'sha256').hexdigest()}
+          assert producer==expected['producer'];rows=[]
+          for name,jobs in expected['capsules'].items():
+            capture=root/name;binding=json.loads((capture/'runtime-binding.json').read_bytes());assert not Path(binding['runtime_root']).exists()
+            result=subprocess.run([str(java),'-Xmx2g','-cp',str(jar),'org.jlinalg.cli.BoltLmmToolsCli','--verify',str(capture)],capture_output=True,timeout=300)
+            assert result.returncode==0,(name,result.stderr.decode(errors='replace'));rows.append({'capsule':name,'complete_jobs':jobs,'exit':0,'original_runtime_present':False})
+          original=json.loads((root/'main/captured-request.json').read_bytes())
+          path_keys={'fam','bim','bed','file','sample_ids','sample','genetic_map'};path_arrays={'participants','variants','model_snps','files'}
+          def incoming(value,key=''):
+            if isinstance(value,dict):return {k:incoming(v,k) for k,v in value.items()}
+            if isinstance(value,list):return [incoming(v,key) for v in value]
+            if isinstance(value,str) and key in path_keys|path_arrays:return str(root/'main'/value)
+            return value
+          original['jobs']=incoming(original['jobs']);original['runtime']=str(root/'main/runtime-binding.json')
+          request=root/'windows-request.json';request.write_text(json.dumps(original)+'\n',encoding='utf8')
+          result=subprocess.run([str(java),'-Xmx2g','-cp',str(jar),'org.jlinalg.cli.BoltLmmToolsCli','--request',str(request),'--out',str(root/'windows-skip')],capture_output=True,timeout=90)
+          assert result.returncode==3 and b'SKIP3 ANALYSIS SKIPPED' in result.stderr and b'REQUIRED ACTION:' in result.stderr
+          failure=json.loads((root/'windows-skip/FAILURE.json').read_bytes());assert failure['status']=='SKIP3' and not (root/'windows-skip/COMPLETED.json').exists()
+          (root/'PORTABLE-RESULT.json').write_text(json.dumps({'status':'PASS_EVERY_LINUX_BOLT_JOB_NATIVE_VERIFIED_ON_WINDOWS','producer':producer,'edition':expected['edition'],'capsules':rows,'windows_analysis_exit':3,'implicit_installation':False,'whole_goal_complete':False})+'\n',encoding='utf8')
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bolt-lmm-java-portable-check-${{ matrix.edition }}-${{ github.run_id }}
+          retention-days: 1
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/bolt-portable/PORTABLE-RESULT.json
+            ${{ runner.temp }}/bolt-portable/windows-skip/FAILURE.json

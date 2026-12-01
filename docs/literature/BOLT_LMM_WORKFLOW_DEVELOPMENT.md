@@ -1,8 +1,9 @@
 # BOLT-LMM association workflow development
 
-**IN PROGRESS: the original association adapter is not yet implemented or
-qualified. No new implementation family, semantic review, author result or
-whole-paper completion is admitted by this checkpoint.**
+**IN PROGRESS: the Java association adapter is implemented in source and its
+local native tests pass. Actual packaged original execution, replay and Windows
+verification are being qualified. No new implementation family, semantic review,
+author result or whole-paper completion is admitted by this checkpoint.**
 
 The complete frozen 250-paper XML replay is in
 [`bolt-lmm-workflow-development/SOURCE-REPLAY.json`](bolt-lmm-workflow-development/SOURCE-REPLAY.json).

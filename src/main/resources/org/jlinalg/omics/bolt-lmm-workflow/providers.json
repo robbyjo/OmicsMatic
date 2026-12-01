@@ -1,0 +1,330 @@
+{
+  "schema_version": 1,
+  "profile": "BOLT_LMM_UNMODIFIED_DISTRIBUTIONS_X64_V1",
+  "providers": {
+    "2.1": {
+      "provider": "prebuilt",
+      "runtime_files": {
+        "license.txt": {
+          "bytes": 1606,
+          "sha256": "2ab95dfb17bff40df2f99463e81fa4476877482ddea79b9c8b6a0f7e761bf4f4"
+        },
+        "bolt": {
+          "bytes": 11689620,
+          "sha256": "54d5715db43c855f491fc496e4b745ad942ed2b556e6d30691eda622bd04e539"
+        }
+      },
+      "source_build": null,
+      "original_control_run": 46720660790,
+      "original_controls_source_commit": "8a9db2ff8c92d0b09ac459cf4d833090d90a9715"
+    },
+    "2.3.4": {
+      "provider": "gnu-openblas-source",
+      "runtime_files": {
+        "bolt": {
+          "bytes": 1146360,
+          "sha256": "258e592402942cc97982810e46d1e36d79bc275471a87b95e53f1a887456aa62"
+        },
+        "license.txt": {
+          "bytes": 1923,
+          "sha256": "994c8c7f7e93cc44c544516d76e11e0bd0394c185e6fc718b6df5776d6a91700"
+        }
+      },
+      "source_build": {
+        "command": [
+          "/usr/bin/make",
+          "-j2",
+          "CC=g++",
+          "linking=dynamic",
+          "BOOST_INSTALL_DIR=",
+          "NLOPT_INSTALL_DIR=",
+          "INTELROOT=",
+          "ZLIB_STATIC_DIR=",
+          "LIBSTDCXX_STATIC_DIR=",
+          "GLIBC_STATIC_DIR=",
+          "CFLAGS=-O2 -msse -msse2 -march=x86-64 -DUSE_SSE -DMEASURE_DGEMM -DVERBOSE -Wall -fopenmp -std=c++11",
+          "LLAPACK=-lopenblas -lgfortran"
+        ],
+        "compiler": {
+          "bytes": 932680,
+          "sha256": "2360901d864cf10bfd6296e261cb2c14053552a80377761ab07146ec9ec9a2c0"
+        },
+        "compiler_path": "/usr/bin/x86_64-linux-gnu-g++-11",
+        "complete_upstream_files": {
+          "src/StatsUtils.cpp": {
+            "bytes": 1681,
+            "sha256": "92a0c4ec1842aab6b59e4f32d36de4dc227650e762ebd818a73bc7fe88779bc3"
+          },
+          "src/BoltReml.cpp": {
+            "bytes": 50503,
+            "sha256": "f69e87231d96259de843418c309a2dc35c37e1cb5779fabe71c1d3ad020e3be0"
+          },
+          "src/BoltParams.cpp": {
+            "bytes": 42285,
+            "sha256": "8eec599ca51d1210de5f7be231971bdab75688418c81d4cb3857511811016b7c"
+          },
+          "src/CovariateBasis.hpp": {
+            "bytes": 3809,
+            "sha256": "714220b454abbb72a0e51d26ca984c6ff2f3585c743389ea7b0ef74f42d14c03"
+          },
+          "src/SnpInfo.hpp": {
+            "bytes": 1416,
+            "sha256": "5160cf3aa22e85609a81969ab059ef4234bef800deccdf47f4345c73add6fe0d"
+          },
+          "src/SnpData.hpp": {
+            "bytes": 8854,
+            "sha256": "1f2206738ddcc28ff2c66c2c80c0c0d4ba7b3aeeab2e0b96e410f737d801d4ae"
+          },
+          "src/Jackknife.cpp": {
+            "bytes": 2549,
+            "sha256": "b90462aff49a7c381872acea3bdc089b25828a1b8d8c4892935af72ca6360a68"
+          },
+          "src/CovariateBasis.cpp": {
+            "bytes": 13804,
+            "sha256": "7053e0bbbe4c5a4f96fc77f6ac1d461647440b4c691c132ecd7bf6d3038f48eb"
+          },
+          "src/SpectrumTools.cpp": {
+            "bytes": 3990,
+            "sha256": "190145d670cc150ddc76229012dcda3dff3bf1dbc71798630e94e524282c3fb3"
+          },
+          "src/MapInterpolater.hpp": {
+            "bytes": 1381,
+            "sha256": "e79ffb8377034b779bdb7b58e449553aa0e0bb8c6f691f1bdf621748f444dcc1"
+          },
+          "src/PhenoBuilder.cpp": {
+            "bytes": 13463,
+            "sha256": "f6e24a73b17fae11a7ca3bcec6ea2122538b155fb05c3199fa0f6b6a6f978f84"
+          },
+          "src/DataMatrix.cpp": {
+            "bytes": 8910,
+            "sha256": "0abda8602f00b1a7fea2dbec5a29bcdcb761ae944e789914e560c8cad404b14a"
+          },
+          "src/RestrictSnpSet.hpp": {
+            "bytes": 1263,
+            "sha256": "80a6759051d1620c3b26cbf2259301edba4ba4eaaea0d59047b2ffedc154820a"
+          },
+          "src/NonlinearOptMulti.cpp": {
+            "bytes": 8951,
+            "sha256": "9c5562c90db9600a5c73e1fc5a993c3edff28c452bbb884382833ec6e56e19d2"
+          },
+          "src/MemoryUtils.cpp": {
+            "bytes": 1403,
+            "sha256": "3ad544819d0ba0eda9d8209fe423d5fd8ed291073c58db7e39437337093cf7f2"
+          },
+          "src/DataMatrix.hpp": {
+            "bytes": 2850,
+            "sha256": "cc6515667d33728fa98a65305aa6c5233a95a7a42b804389e7fa7cc996a56628"
+          },
+          "src/Timer.cpp": {
+            "bytes": 1391,
+            "sha256": "c82b30a2ec471510fb9f3e4006eee41b053e499bfa415b63b06cf542ed5c1f4a"
+          },
+          "src/RestrictSnpSet.cpp": {
+            "bytes": 1698,
+            "sha256": "b716d84b26af494e4b4778cf7517685935eafd6ef7df8452f5e346550b682c3c"
+          },
+          "src/BoltMain.cpp": {
+            "bytes": 32198,
+            "sha256": "3ec302a9a84eedba5745ce2dbf969ac8a05cdbd9c14f435b6097e27179e4ee9e"
+          },
+          "src/memcpy.cpp": {
+            "bytes": 1047,
+            "sha256": "869c526470d7558106501fa668a29cf1e87c8e280b72a7a698cc1ec9062e7a5c"
+          },
+          "src/Bolt.cpp": {
+            "bytes": 134954,
+            "sha256": "adc0d68207932b74cca0c4102825cde845daf30f48b9600edb162c175d3ef997"
+          },
+          "src/SnpInfo.cpp": {
+            "bytes": 1219,
+            "sha256": "5a1e4e492586501b827544a01fadd8d292f53957e1a07b407923c157e1b4cf41"
+          },
+          "src/SpectrumTools.hpp": {
+            "bytes": 2552,
+            "sha256": "f3c649ff8b08cb8c9005ad68e0f8e3a1334e2a78dcea26cf65c924a3a89b4f94"
+          },
+          "src/FileUtils.hpp": {
+            "bytes": 3383,
+            "sha256": "a9b0aed7a7745915c7512d9fbf5220af18fe7322100292e10104a63666b2e76e"
+          },
+          "src/Bolt.hpp": {
+            "bytes": 19442,
+            "sha256": "d0ed01e240722d5d1f2cbbccbd048ea1d21a014cba37c76d13f7af8fa3492ac8"
+          },
+          "src/MemoryUtils.hpp": {
+            "bytes": 1482,
+            "sha256": "52db595a6c1a0ffa5f970dbfbdbaf314234dd02bd96b01138039d94e31ab41e5"
+          },
+          "src/SnpData.cpp": {
+            "bytes": 38783,
+            "sha256": "77a9c8609207239fc80178a1bd5d68d9a056c05cf35006913bc46cf0efedb506"
+          },
+          "src/NumericUtils.hpp": {
+            "bytes": 1875,
+            "sha256": "e8f4892d32dfe8eded395ebb3b5c79bc4d56074ce56b1d1ddee3679f32b80396"
+          },
+          "src/MatrixUtils.hpp": {
+            "bytes": 1413,
+            "sha256": "9fbaea08c7fcfa2f2342f12a37ee9e2331e2765cf0333cae5aa7ccc8a44413be"
+          },
+          "src/Makefile": {
+            "bytes": 4763,
+            "sha256": "bf2c8f5a6ce996f9b9d10575b66dffb847c57aeb1ac750d48cfa6442d9107bbf"
+          },
+          "src/COPYING": {
+            "bytes": 35148,
+            "sha256": "0ae0485a5bd37a63e63603596417e4eb0e653334fa6c7f932ca3a0e85d4af227"
+          },
+          "src/FileUtils.cpp": {
+            "bytes": 12966,
+            "sha256": "27b6435856d30e70679cb7102e4a28a498d798336d301cb061ee490abb80315f"
+          },
+          "src/MapInterpolater.cpp": {
+            "bytes": 2719,
+            "sha256": "b096e131f01a8a330c90c2433318f9337633188bafddfd0666bf6b75e9d342ae"
+          },
+          "src/BoltParEstCV.cpp": {
+            "bytes": 11772,
+            "sha256": "a57fc1dd84a74f70b06fdca33d44b63f88e8ae112abdf8f844f49caa19b3a99f"
+          },
+          "src/StatsUtils.hpp": {
+            "bytes": 1125,
+            "sha256": "8fa75e4d64a308980efe503e08fe114ad2a0056f2f4f0938223b2d3c43ee4f16"
+          },
+          "src/LapackConst.hpp": {
+            "bytes": 2588,
+            "sha256": "f4028fa25349f578db88d6e44a117161cffce9a20df3f66ea51a201eef406309"
+          },
+          "src/Types.hpp": {
+            "bytes": 886,
+            "sha256": "cf8347b82123da59879ce24ae36847291fa1ca615edec2c77517135d4068fcf0"
+          },
+          "src/Jackknife.hpp": {
+            "bytes": 1311,
+            "sha256": "c703b56724366f99ce53c22a93fb0bb989c15f72ea22d08b678d895b48617f11"
+          },
+          "src/StringUtils.cpp": {
+            "bytes": 4099,
+            "sha256": "811e261cc5f73ae0922826f3663a37df51d7d5fc64d21385d8d600f222cf7c3a"
+          },
+          "src/Timer.hpp": {
+            "bytes": 1013,
+            "sha256": "d1040ed14cb1557c11acf67f41c284c8e6b6641ea5769cc8d413d9728734de14"
+          },
+          "src/NumericUtils.cpp": {
+            "bytes": 3320,
+            "sha256": "d41bc13b878a540cf5a69a0fd2f479833c66281e591336fe3555afc3cd0a32c0"
+          },
+          "src/BoltParams.hpp": {
+            "bytes": 4647,
+            "sha256": "8358d987e459c1c1b8425ad59aab1664af0df7937b8a082f8565cb29d2f5178e"
+          },
+          "src/LDscoreCalibration.cpp": {
+            "bytes": 11167,
+            "sha256": "cf7d78f2c6188b7bacf11d88d0a09676c6315af3cb1c58b61771ffa4e7c5c1a3"
+          },
+          "src/NonlinearOptMulti.hpp": {
+            "bytes": 1338,
+            "sha256": "04296fbb771ead3c2bea8968cb65af7e7708e727546009a0226be9574b9a10ef"
+          },
+          "src/PhenoBuilder.hpp": {
+            "bytes": 5135,
+            "sha256": "c00c79ff7cafaf555d0ccaa59148f849a99ef366e21c788a1ccd2ba3cc5d0aaf"
+          },
+          "src/StringUtils.hpp": {
+            "bytes": 1596,
+            "sha256": "0c728c45754dcf2fd36465d9ebfe272a63c9518332992e751831a8dbbe903d3f"
+          },
+          "src/MatrixUtils.cpp": {
+            "bytes": 2769,
+            "sha256": "7190e1d91fd39607ea015ea98e51606ebff499b7d2f056cb35bee5714d193b98"
+          },
+          "src/BoltParEstCV.hpp": {
+            "bytes": 2622,
+            "sha256": "e1fb7ad602a1a2bc0799a39cf506b06fe7079aefe024a9545669209bf662b19d"
+          },
+          "src/LDscoreCalibration.hpp": {
+            "bytes": 3019,
+            "sha256": "1877c075f003dbae2b9c71fcab38637fd6e9f7b1c908cc611cbcb5c1fbca7c3a"
+          },
+          "license.txt": {
+            "bytes": 1923,
+            "sha256": "994c8c7f7e93cc44c544516d76e11e0bd0394c185e6fc718b6df5776d6a91700"
+          }
+        },
+        "source_patched": false,
+        "dynamic_dependencies": {
+          "/usr/lib/x86_64-linux-gnu/libboost_program_options.so.1.74.0": {
+            "bytes": 276664,
+            "sha256": "ea9cc5e083371770527e933345315e413dd7c460548d8f7e868004a67d88b482"
+          },
+          "/usr/lib/x86_64-linux-gnu/libboost_iostreams.so.1.74.0": {
+            "bytes": 92336,
+            "sha256": "f820f73df20bedfa380173b6cdf6159205a5f454c46288b9c8af72c02a2f638e"
+          },
+          "/usr/lib/x86_64-linux-gnu/libz.so.1.2.11": {
+            "bytes": 108936,
+            "sha256": "64c206f0146cc58bbddc4f22054436f4ff278f5a554aa3ce6921ddf7e9133370"
+          },
+          "/usr/lib/x86_64-linux-gnu/libnlopt.so.0.11.1": {
+            "bytes": 411848,
+            "sha256": "0977f5361da10f54a509dd169c3c904538cc398a00fbcaec80aee43fe9f8a328"
+          },
+          "/usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.20.so": {
+            "bytes": 38017672,
+            "sha256": "1dedc9fee9ca46eb73e1abc9d989093acbb5bf1bb474fe673af7f0591fa4b2d9"
+          },
+          "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30": {
+            "bytes": 2260296,
+            "sha256": "ff0825e113603c3866680d5d52216bc6d8eedf3a59f52a0aef67ff01994db128"
+          },
+          "/usr/lib/x86_64-linux-gnu/libm.so.6": {
+            "bytes": 940560,
+            "sha256": "045fdb0436a8fb0d651f039e3444a9cbffc011d379c82b979cebf43571053eca"
+          },
+          "/usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0": {
+            "bytes": 298776,
+            "sha256": "d46f9225c1883039e8a6853e6d96ca1af11d034ce186a090952e4a7c8a7c2fdc"
+          },
+          "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": {
+            "bytes": 125488,
+            "sha256": "fc9d43b2f6c20e53b009238f767c5b949d202389e20de9e202ea684b4ba3729a"
+          },
+          "/usr/lib/x86_64-linux-gnu/libc.so.6": {
+            "bytes": 2220400,
+            "sha256": "4ebb1967c395ca547dcfeaeeab7a2819724604a331aede44e8a749a7e1a4628e"
+          },
+          "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4": {
+            "bytes": 74848,
+            "sha256": "54d16979912ab62282350dd2dc5dceb5b73b13e27bb02792087aff752d16f6e9"
+          },
+          "/usr/lib/x86_64-linux-gnu/liblzma.so.5.2.5": {
+            "bytes": 170456,
+            "sha256": "3147e2cb512d17a4064d34f61e69591b6473543db2ec63cd797f766cd3b09037"
+          },
+          "/usr/lib/x86_64-linux-gnu/libzstd.so.1.4.8": {
+            "bytes": 841808,
+            "sha256": "5df4f4df42d76270bb6981fabc7c1fdccd8ad28a23d84d67f73203fb3f537667"
+          },
+          "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": {
+            "bytes": 240936,
+            "sha256": "a87fec14aeedb537d0b2a80c6a3308b82e774d86541dff4654a75ab1fd22df0a"
+          },
+          "/usr/lib/x86_64-linux-gnu/libgfortran.so.5.0.0": {
+            "bytes": 2989432,
+            "sha256": "f7379c9331de9d66c03b439a070e8056b7419fc4213320d647952b998d026b30"
+          },
+          "/usr/lib/x86_64-linux-gnu/libquadmath.so.0.0.0": {
+            "bytes": 289592,
+            "sha256": "a962d0383ce4c2a39a81017ffd9e5b51f32fd314e411c09ddd6da21593079a8c"
+          }
+        },
+        "original_prebuilt_binary_matched": false,
+        "numerical_equivalence_to_mkl_prebuilt_claimed": false
+      },
+      "original_control_run": 46720660790,
+      "original_controls_source_commit": "8a9db2ff8c92d0b09ac459cf4d833090d90a9715"
+    }
+  },
+  "scope": "Exact original-control providers; Java workflow qualification remains separate."
+}
