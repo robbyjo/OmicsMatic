@@ -1,0 +1,183 @@
+name: Validate complete original genomic Deep SHAP and native replay
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            gradle
+            tools/literature
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Complete native reference and refusal tests
+        run: >-
+          bash gradlew -I tools/literature/bismark-central.init.gradle
+          test --tests org.jlinalg.cli.GenomicDeepShapTest executableJar
+          --max-workers=2 --no-daemon --console plain
+      - uses: actions/upload-artifact@v4
+        with:
+          name: genomic-deepshap-jar-${{ github.run_id }}
+          retention-days: 1
+          if-no-files-found: error
+          path: build/cli/omicsmatic-0.4.1.jar
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: genomic-deepshap-native-tests-${{ github.run_id }}
+          retention-days: 1
+          if-no-files-found: warn
+          path: build/test-results/test/*.xml
+  original:
+    needs: native
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-22.04
+            python: '3.7.17'
+          - os: windows-2025
+            python: '3.7.9'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      CUDA_VISIBLE_DEVICES: '-1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONNOUSERSITE: '1'
+      PIP_CACHE_DIR: ${{ runner.temp }}/genomic-deepshap-pip-cache
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/literature/shap/
+            /src/main/resources/org/jlinalg/omics/deepshap/
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Separate explicit setup of original reference dependencies
+        run: >-
+          python -m pip install --no-input --disable-pip-version-check --prefer-binary
+          -r src/main/resources/org/jlinalg/omics/deepshap/reference-requirements.txt
+      - name: Separately prepare exact licensed original fork source
+        run: >-
+          python -I -B tools/literature/shap/fetch_genomic_fork.py
+          --lock src/main/resources/org/jlinalg/omics/deepshap/fork-source-lock.json
+          --out '${{ runner.temp }}/original-genomic-fork'
+          --notebook '${{ runner.temp }}/original-genomic-example.ipynb'
+      - uses: actions/download-artifact@v4
+        with:
+          name: genomic-deepshap-jar-${{ github.run_id }}
+          path: ${{ runner.temp }}/genomic-jar
+      - name: Bind exact standalone original runtime
+        shell: python
+        run: |
+          import os, pathlib, subprocess, sys
+          temp = pathlib.Path(os.environ['RUNNER_TEMP']).resolve()
+          java = pathlib.Path(os.environ['JAVA_HOME']) / 'bin' / ('java.exe' if os.name == 'nt' else 'java')
+          subprocess.run([str(java), '-Xmx1g', '-cp', str(temp/'genomic-jar/omicsmatic-0.4.1.jar'),
+            'org.jlinalg.cli.DeepShapToolsCli', '--bind-runtime', str(pathlib.Path(sys.executable).resolve()),
+            '--fork-source', str(temp/'original-genomic-fork'), '--out', str(temp/'genomic-binding')], check=True)
+      - name: Every original neural result and native projection/mean
+        shell: bash
+        run: >-
+          python -I -B tools/literature/shap/deep_workflow_controls.py
+          --java "$JAVA_HOME/bin/${{ runner.os == 'Windows' && 'java.exe' || 'java' }}"
+          --jar '${{ runner.temp }}/genomic-jar/omicsmatic-0.4.1.jar'
+          --binding '${{ runner.temp }}/genomic-binding/runtime-binding.json'
+          --fork-root '${{ runner.temp }}/original-genomic-fork'
+          --notebook '${{ runner.temp }}/original-genomic-example.ipynb'
+          --out '${{ runner.temp }}/genomic-controls'
+      - name: Actual skips, intended failures and owned timeout
+        shell: bash
+        run: >-
+          python -I -B tools/literature/shap/deep_negative_controls.py
+          --java "$JAVA_HOME/bin/${{ runner.os == 'Windows' && 'java.exe' || 'java' }}"
+          --jar '${{ runner.temp }}/genomic-jar/omicsmatic-0.4.1.jar'
+          --control '${{ runner.temp }}/genomic-controls'
+          --out '${{ runner.temp }}/genomic-negatives'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: genomic-deepshap-original-${{ matrix.os }}-${{ github.run_id }}
+          retention-days: 1
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/genomic-controls/SUMMARY.json
+            ${{ runner.temp }}/genomic-controls/*/capture/source/SOURCE-COMPLETED.json
+            ${{ runner.temp }}/genomic-controls/*/fresh-replay/REPLAY-COMPARISON.json
+            ${{ runner.temp }}/genomic-negatives/SUMMARY.json
+            ${{ runner.temp }}/genomic-binding/runtime-probe.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: genomic-deepshap-portable-${{ matrix.os }}-${{ github.run_id }}
+          retention-days: 1
+          if-no-files-found: error
+          include-hidden-files: true
+          path: ${{ runner.temp }}/genomic-controls/linear-multioutput/capture/
+  portable:
+    needs: original
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2025
+            producer: ubuntu-22.04
+          - os: ubuntu-24.04
+            producer: windows-2025
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/download-artifact@v4
+        with:
+          name: genomic-deepshap-jar-${{ github.run_id }}
+          path: ${{ runner.temp }}/genomic-jar
+      - uses: actions/download-artifact@v4
+        with:
+          name: genomic-deepshap-portable-${{ matrix.producer }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/opposite-platform-capture
+      - name: Native complete saved verification without original Python or paths
+        shell: python
+        run: |
+          import json, os, pathlib, subprocess
+          temp = pathlib.Path(os.environ['RUNNER_TEMP']).resolve()
+          java = pathlib.Path(os.environ['JAVA_HOME']) / 'bin' / ('java.exe' if os.name == 'nt' else 'java')
+          capture = temp/'opposite-platform-capture'
+          original = json.loads((capture/'request.json').read_bytes())
+          binding = json.loads((capture/'runtime-binding.json').read_bytes())
+          unavailable = [binding['python'], binding['fork_root'], original['fasta']]
+          assert not any(pathlib.Path(name).exists() for name in unavailable), unavailable
+          result = subprocess.run([str(java), '-Xmx1g', '-cp', str(temp/'genomic-jar/omicsmatic-0.4.1.jar'),
+            'org.jlinalg.cli.DeepShapToolsCli', '--verify', str(capture)], capture_output=True, text=True)
+          print(result.stdout); print(result.stderr)
+          assert result.returncode == 0
+          (temp/'PORTABLE.json').write_text(json.dumps(dict(status='PASS_OPPOSITE_PLATFORM_NATIVE_SAVED_REPLAY',
+            consumer='${{ matrix.os }}', producer='${{ matrix.producer }}', exit_code=result.returncode,
+            source_reexecuted=False, original_producer_paths_available=False))+'\n', encoding='utf8')
+      - uses: actions/upload-artifact@v4
+        with:
+          name: genomic-deepshap-portable-check-${{ matrix.os }}-${{ github.run_id }}
+          retention-days: 1
+          if-no-files-found: error
+          path: ${{ runner.temp }}/PORTABLE.json
