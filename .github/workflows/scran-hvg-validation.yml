@@ -1,0 +1,41 @@
+name: Validate native scran HVG selection against original reference
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-hvg:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            gradle
+            tools/literature
+            docs/literature/scran-hvg-validation
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Compare every original complete selection and argument controls
+        run: >-
+          bash gradlew -I tools/literature/bismark-central.init.gradle test
+          --tests org.jlinalg.singlecell.ScranHvgSelectionTest
+          --tests org.jlinalg.singlecell.ScranHvgOriginalTest
+          --max-workers=2 --no-daemon --console plain
+      - name: Save actual test counts and producing source identities
+        run: >-
+          python -B tools/literature/scran/record_hvg_tests.py
+          --test-results build/test-results/test --out build/SCRAN-HVG-TESTS.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scran-hvg-tests-${{ github.run_id }}
+          retention-days: 1
+          if-no-files-found: error
+          path: |
+            build/test-results/test/TEST-org.jlinalg.singlecell.ScranHvg*.xml
+            build/SCRAN-HVG-TESTS.json
