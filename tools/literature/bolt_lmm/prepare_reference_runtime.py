@@ -11,6 +11,7 @@ import os
 from pathlib import Path, PurePosixPath
 import platform
 import re
+import shutil
 import subprocess
 import sys
 import tarfile
@@ -25,6 +26,8 @@ ACTION = ('SKIP3/exit3: skip dependent analyses; use a permitted Linux x86_64 ho
           'acknowledge academic noncommercial use for the historical2.1 binary, and retry a NEW output path. '
           'FAIL2/exit2: no prepared runtime is admitted; inspect FAILURE.json and the original help traces, correct '
           'integrity/capacity/process problems, and retry NEW paths. Keep local WSL disabled. '
+          'Select --provider gnu-openblas-source explicitly for the unmodified2.3.4 GNU/OpenBLAS source build; '
+          'install its development dependencies separately. No automatic runtime/provider/algorithm fallback. '
           'No analysis is executed. Do not redistribute the private historical binary or downloaded archives.')
 
 
@@ -133,9 +136,61 @@ def extract(archive_path, specification, files, destination):
     return captured
 
 
+def source_build(archive, specification, row, root):
+    """Explicit GNU/OpenBLAS provider; do not change or patch upstream source."""
+    for program in ['make', 'g++', 'ldd']:
+        if shutil.which(program) is None:
+            raise Unavailable('GNU source provider requires separately installed make, g++, Boost development libraries, zlib, NLopt, OpenBLAS and gfortran; missing ' + program)
+    build = root / 'source-build'
+    build.mkdir()
+    expected = dict(row['source_files'], **{'license.txt': row['runtime_files']['license.txt']})
+    extract(archive, specification, expected, build)
+    compiler = Path(shutil.which('g++')).resolve()
+    make = Path(shutil.which('make')).resolve()
+    env = {key: value for key, value in os.environ.items() if key not in
+           ['LD_PRELOAD', 'LD_LIBRARY_PATH', 'CPATH', 'CPLUS_INCLUDE_PATH', 'LIBRARY_PATH', 'CXXFLAGS', 'CFLAGS', 'LDFLAGS']}
+    env.update(LC_ALL='C', LANG='C', OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='2')
+    command = [str(make), '-j2', 'CC=g++', 'linking=dynamic', 'BOOST_INSTALL_DIR=', 'NLOPT_INSTALL_DIR=',
+        'INTELROOT=', 'ZLIB_STATIC_DIR=', 'LIBSTDCXX_STATIC_DIR=', 'GLIBC_STATIC_DIR=',
+        'CFLAGS=-O2 -msse -msse2 -march=x86-64 -DUSE_SSE -DMEASURE_DGEMM -DVERBOSE -Wall -fopenmp -std=c++11',
+        'LLAPACK=-lopenblas -lgfortran']
+    with (root / 'compile.stdout.txt').open('xb') as stdout, (root / 'compile.stderr.txt').open('xb') as stderr:
+        process = subprocess.run(command, cwd=build / 'src', env=env, stdout=stdout, stderr=stderr, timeout=600)
+    write(root / 'COMPILE-PROCESS.json', dict(command=command, exit=process.returncode, timeout_seconds=600,
+        compiler=dict(path=str(compiler), identity=pin(compiler), version=subprocess.check_output([str(compiler), '--version'], env=env).decode()),
+        make=dict(path=str(make), identity=pin(make)), stdout=pin(root / 'compile.stdout.txt'), stderr=pin(root / 'compile.stderr.txt')))
+    require(process.returncode == 0, 'Unmodified source build failed; inspect COMPILE-PROCESS.json and both compiler traces; no prebuilt/provider fallback')
+    for name, wanted in expected.items():
+        require(pin(build / name) == wanted, 'Upstream source changed during compilation: ' + name)
+    runtime = root / 'runtime'
+    runtime.mkdir()
+    shutil.copyfile(build / 'src/bolt', runtime / 'bolt')
+    shutil.copyfile(build / 'license.txt', runtime / 'license.txt')
+    executable = runtime / 'bolt'
+    executable.chmod(0o700)
+    linked = subprocess.run(['ldd', str(executable)], env=env, capture_output=True, timeout=30)
+    (root / 'ldd.stdout.txt').write_bytes(linked.stdout)
+    (root / 'ldd.stderr.txt').write_bytes(linked.stderr)
+    require(linked.returncode == 0 and b'not found' not in linked.stdout, 'Required dynamic libraries are missing; inspect both ldd traces')
+    dependencies = {}
+    for line in linked.stdout.decode().splitlines():
+        match = re.search(r'(?:=>\s+|^\s*)(/\S+)\s+\(', line)
+        if match:
+            path = Path(match.group(1)).resolve()
+            dependencies[str(path)] = pin(path)
+    require(dependencies and any('openblas' in name for name in dependencies), 'Source build did not resolve the explicit OpenBLAS provider')
+    require(not any('iomp' in name or 'mkl' in name for name in dependencies), 'Unexpected Intel runtime in explicit GNU/OpenBLAS provider')
+    return runtime, {name: pin(runtime / name) for name in ['bolt', 'license.txt']}, dict(
+        command=command, compiler=pin(compiler), compiler_path=str(compiler),
+        complete_upstream_files=expected, source_patched=False, dynamic_dependencies=dependencies,
+        original_prebuilt_binary_matched=False, numerical_equivalence_to_mkl_prebuilt_claimed=False)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--edition', choices=['2.1', '2.3.4'], required=True)
+    parser.add_argument('--provider', choices=['prebuilt', 'gnu-openblas-source'], default='prebuilt',
+                        help='Explicit provider; a failed prebuilt is never silently replaced.')
     parser.add_argument('--academic-noncommercial', action='store_true')
     parser.add_argument('--archive', type=Path, help='Existing exact archive; omit for explicit generation-pinned download.')
     parser.add_argument('--reference', action='append', default=[], help='Locked tables/ member to retain; repeat for multiple references.')
@@ -151,22 +206,31 @@ def main(argv=None):
         (root / 'WARNINGS.md').write_text('# BOLT-LMM preparation warnings and required actions\n\n**Check exit status and READY.json before use.**\n\n' + ACTION + '\n', encoding='utf8', newline='\n')
         lock = load_lock(args.lock.resolve())
         row = lock['editions'][args.edition]
-        if args.edition == '2.1' and not args.academic_noncommercial:
+        if args.provider == 'gnu-openblas-source' and args.edition != '2.3.4':
+            raise Unavailable('The explicit GNU/OpenBLAS source provider is currently declared only for edition2.3.4')
+        if args.edition == '2.1' and args.provider == 'prebuilt' and not args.academic_noncommercial:
             raise Unavailable('The unmodified historical2.1 prebuilt requires explicit --academic-noncommercial; sourceGPLv3 does not replace binary terms')
         if platform.system() != 'Linux' or platform.machine().lower() not in ('x86_64', 'amd64'):
             raise Unavailable('Original BOLT-LMM binary requires permitted Linux x86_64; no local WSL creation or implicit algorithm fallback')
         refs = set(args.reference)
         require(len(refs) == len(args.reference) and refs <= set(row['reference_files']), 'Unknown/duplicate reference request')
+        require(not refs or args.provider == 'prebuilt', 'The source-build provider keeps reference data separate; restore the exact pinned GCS references explicitly')
         specification = lock['archives'][row['archive_key']]
         archive = args.archive.resolve() if args.archive else root / 'distribution.tar.gz'
         if args.archive and not archive.is_file():
             raise Unavailable('Provide the exact local archive or omit --archive to allow its explicit download')
         if not args.archive:
             fetch(specification, archive)
-        runtime = root / 'runtime'
-        runtime.mkdir()
-        selected = dict(row['runtime_files'], **{name: row['reference_files'][name] for name in sorted(refs)})
-        identities = extract(archive, specification, selected, runtime)
+        source_record = None
+        if args.provider == 'gnu-openblas-source':
+            runtime, runtime_files, source_record = source_build(archive, specification, row, root)
+            identities = runtime_files
+        else:
+            runtime = root / 'runtime'
+            runtime.mkdir()
+            selected = dict(row['runtime_files'], **{name: row['reference_files'][name] for name in sorted(refs)})
+            identities = extract(archive, specification, selected, runtime)
+            runtime_files = row['runtime_files']
         executable = runtime / 'bolt'
         executable.chmod(0o700)
         if (runtime / 'lib/libiomp5.so').exists():
@@ -174,7 +238,7 @@ def main(argv=None):
         env = dict(os.environ)
         for key in ['LD_PRELOAD', 'LD_LIBRARY_PATH', 'MKL_NUM_THREADS', 'OMP_NUM_THREADS']:
             env.pop(key, None)
-        env.update(LC_ALL='C', LANG='C', OMP_NUM_THREADS='1', MKL_NUM_THREADS='1')
+        env.update(LC_ALL='C', LANG='C', OMP_NUM_THREADS='1', MKL_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1')
         try:
             with (root / 'help.stdout.txt').open('xb') as stdout, (root / 'help.stderr.txt').open('xb') as stderr:
                 result = subprocess.run([str(executable), '--helpFull'], cwd=runtime, env=env, stdout=stdout, stderr=stderr, timeout=60)
@@ -191,14 +255,15 @@ def main(argv=None):
             require(pin(runtime / name) == wanted, 'Runtime/reference changed during help probe: ' + name)
         write(runtime / 'BUILD.json', dict(schema_version=1, profile=PROFILE, edition=args.edition,
             system='Linux', architecture='x86_64', archive=specification,
-            runtime_files=row['runtime_files'], reference_files={name: row['reference_files'][name] for name in sorted(refs)},
+            provider=args.provider, runtime_files=runtime_files, reference_files={name: row['reference_files'][name] for name in sorted(refs)},
+            source_build=source_record,
             source_archive=lock['archives'][row['source_archive_key']], source_files=row['source_files'],
             academic_noncommercial_acknowledged=args.academic_noncommercial,
             original_files_modified=False, fingerprints_establish_authenticity=False,
             help_probe=dict(exit=result.returncode, stdout=pin(root / 'help.stdout.txt'), stderr=pin(root / 'help.stderr.txt')),
             association_executed=False, runtime_qualified=False, whole_goal_complete=False))
         write(root / 'READY.json', dict(schema_version=1, status='EXACT_UNMODIFIED_BOLT_LMM_RUNTIME_PREPARED',
-            profile=PROFILE, edition=args.edition, runtime=str(executable), build=str(runtime / 'BUILD.json'),
+            profile=PROFILE, edition=args.edition, provider=args.provider, runtime=str(executable), build=str(runtime / 'BUILD.json'),
             build_identity=pin(runtime / 'BUILD.json'), association_executed=False, runtime_qualified=False))
         print(json.dumps(dict(status='EXACT_UNMODIFIED_BOLT_LMM_RUNTIME_PREPARED', edition=args.edition, association_executed=False)))
         return 0

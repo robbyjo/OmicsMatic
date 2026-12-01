@@ -158,8 +158,18 @@ def main():
         edition = ready['edition']
         assert ready['profile'] == lock['profile'] and ready['status'] == 'EXACT_UNMODIFIED_BOLT_LMM_RUNTIME_PREPARED'
         executable = Path(ready['runtime']).resolve()
-        runtime_files = lock['editions'][edition]['runtime_files']
         assert pin(Path(ready['build'])) == ready['build_identity']
+        build = json.loads(Path(ready['build']).read_bytes())
+        runtime_files = build['runtime_files']
+        assert build['archive'] == lock['archives'][edition] and build['provider'] == ready['provider']
+        assert build['source_files'] == lock['editions'][edition]['source_files'] and build['original_files_modified'] is False
+        if ready['provider'] == 'prebuilt':
+            assert runtime_files == lock['editions'][edition]['runtime_files']
+        else:
+            assert ready['provider'] == 'gnu-openblas-source' and edition == '2.3.4'
+            assert build['source_build']['source_patched'] is False
+            for path, wanted in build['source_build']['dynamic_dependencies'].items():
+                assert pin(Path(path)) == wanted, 'Dynamic original provider changed: ' + path
         for name, wanted in runtime_files.items():
             assert pin(executable.parent / name) == wanted, name
         inputs = generate(root / 'inputs')
@@ -184,7 +194,7 @@ def main():
                             '--remove=' + str(data / 'remove.txt'), '--exclude=' + str(data / 'exclude.txt'),
                             '--modelSnps=' + str(data / 'model-snps.txt')]
             env = {k: v for k, v in os.environ.items() if k not in ['LD_PRELOAD', 'LD_LIBRARY_PATH', 'MKL_NUM_THREADS', 'OMP_NUM_THREADS']}
-            env.update(LC_ALL='C', LANG='C', OMP_NUM_THREADS='2', MKL_NUM_THREADS='2')
+            env.update(LC_ALL='C', LANG='C', OMP_NUM_THREADS='2', MKL_NUM_THREADS='2', OPENBLAS_NUM_THREADS='1')
             write(folder / 'COMMAND.json', dict(argv=command, analysis_mode=mode, phenotype=trait, adjusted=adjusted))
             start = time.monotonic()
             with (folder / 'stdout.txt').open('xb') as stdout, (folder / 'stderr.txt').open('xb') as stderr:
@@ -207,8 +217,12 @@ def main():
         assert input_pins == {p.name: pin(p) for p in (root / 'inputs').iterdir() if p.is_file()}, 'Inputs changed during complete original controls'
         for name, wanted in runtime_files.items():
             assert pin(executable.parent / name) == wanted
+        if ready['provider'] == 'gnu-openblas-source':
+            for path, wanted in build['source_build']['dynamic_dependencies'].items():
+                assert pin(Path(path)) == wanted, 'Dynamic original provider changed during complete controls: ' + path
         report = dict(schema_version=1, status='PASS_COMPLETE_ORIGINAL_BOLT_LMM_DEVELOPMENT_CONTROLS', edition=edition,
-            distribution=lock['archives'][edition], runtime_files=runtime_files, input_specification=inputs,
+            distribution=lock['archives'][edition], provider=ready['provider'], runtime_files=runtime_files,
+            build_identity=ready['build_identity'], input_specification=inputs,
             input_identities=input_pins, cases=results, all_cases_complete=True,
             adapter_implemented=False, runtime_qualified=False, catalog_modified=False, new_family_credit=0,
             actual_study_data_used=False, author_recipe_reproduced=False, whole_goal_complete=False)

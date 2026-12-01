@@ -109,6 +109,20 @@ class RuntimePreparationTest(unittest.TestCase):
         self.assertEqual(2, PREP.main(['--edition', '2.3.4', '--out', str(out)]))
         self.assertEqual(before, {p.name: p.read_bytes() for p in out.iterdir()})
 
+    def test_unsupported_source_provider_edition_is_explicit_skip(self):
+        out = self.root / 'source21'
+        with patch.object(PREP, 'fetch') as download, patch.object(PREP, 'source_build') as build:
+            self.assertEqual(3, PREP.main(['--edition', '2.1', '--provider', 'gnu-openblas-source', '--out', str(out)]))
+        download.assert_not_called()
+        build.assert_not_called()
+        self.assertEqual('SKIP3', json.loads((out / 'FAILURE.json').read_bytes())['status'])
+
+    def test_missing_source_toolchain_never_triggers_implicit_install(self):
+        with patch.object(PREP.shutil, 'which', return_value=None), patch.object(PREP.subprocess, 'run') as execute:
+            with self.assertRaisesRegex(PREP.Unavailable, 'separately installed'):
+                PREP.source_build(None, None, None, self.root)
+        execute.assert_not_called()
+
 
 if __name__ == '__main__':
     unittest.main()

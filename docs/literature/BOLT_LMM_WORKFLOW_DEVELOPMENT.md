@@ -57,6 +57,7 @@ On a permitted Linux x86_64 host, explicitly prepare a private runtime:
 ```text
 python -B tools/literature/bolt_lmm/prepare_reference_runtime.py --edition 2.1 --academic-noncommercial --out NEW
 python -B tools/literature/bolt_lmm/prepare_reference_runtime.py --edition 2.3.4 --out NEW
+python -B tools/literature/bolt_lmm/prepare_reference_runtime.py --edition 2.3.4 --provider gnu-openblas-source --out NEW
 ```
 
 `--archive` supplies an existing exact archive; otherwise preparation explicitly
@@ -65,6 +66,15 @@ members are installed. Optional repeated `--reference tables/NAME` selects
 locked reference data. No participant examples or bundled WGHS study results
 are extracted. The full member table is checked for duplicates, traversal,
 symlinks and special files. A successful help probe is preparation only.
+
+`--provider gnu-openblas-source` explicitly selects the original2.3.4 source
+with GNU/OpenBLAS instead of its MKL prebuilt. Install make, g++, Boost
+program-options/iostreams development libraries, zlib, NLopt, OpenBLAS and
+gfortran separately on the permitted host. The preparer never implicitly
+installs these packages or switches providers. It uses upstream Makefile command
+variables, preserves every source byte and records compiler/command identities
+and all dynamic-library paths and full fingerprints. It does not claim that a
+GNU build is byte-identical or numerically identical to the MKL prebuilt.
 
 **SKIP3 / exit3: skip dependent analysis.** Missing permission, an unsupported
 host or missing exact prerequisite requires a permitted Linux x86_64 runtime
@@ -77,7 +87,7 @@ capacity, numerical or original-process failure requires inspection of
 `FAILURE.json`, `WARNINGS.md` and all original traces, correction and a fresh
 attempt. A zero process exit must not conceal a nonconvergence warning.
 
-Seven preparation tests cover full-archive/member changes, missing dependencies,
+Nine preparation tests cover full-archive/member changes, missing dependencies,
 unsafe unselected members, duplicate entries, links, prerequisite refusals and
 preservation of existing output paths and the literal original comma-bearing
 edition banners. The original-control CI workflow tests both editions on
@@ -85,7 +95,13 @@ Ubuntu22.04. Its first Ubuntu24.04 attempt (run46718986183) failed preparation:
 the2.1 check incorrectly omitted the banner's comma, and the2.3.4 binary exited
 before producing either help trace. The latter's host compatibility is unresolved;
 the preparer now saves the actual help process exit/host record even on failure.
-No association or adapter credit was admitted by that failed run.
+No association or adapter credit was admitted by that failed run. On the
+corrected run46719510869,2.1 completed all four controls:16374 BED rows plus256
+imputed-format rows, with exact common-cell agreement across formats. Its
+warnings retain the declared removed participants and chip-LD calibration.
+The2.3.4 prebuilt terminated with SIGSEGV(exit-11) before printing either help
+trace on Ubuntu22.04 as well. Its unmodified GNU/OpenBLAS source provider is
+being tested explicitly; a failed prebuilt never triggers an automatic switch.
 The cohort controls generate6144 wholly synthetic participants and4096
 variants across four chromosomes, and runs each complete cohort in four modes:
 infinitesimal, default cross-validation/model selection, forced fixed mixture
