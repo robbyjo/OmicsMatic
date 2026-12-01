@@ -1,11 +1,12 @@
 # scran integration
 
-The original scran1.34.0 adapter is implemented and under runtime qualification.
+The original scran1.34.0 adapter has passed
+[scoped complete workflow qualification](literature/scran-workflow-validation/README.md).
 It exposes complete `modelGeneVar`/HVG, named-reduction `buildSNNGraph` and
 `findMarkers` operations through `org.jlinalg.cli.ScranToolsCli`. Use the
 exported [setup instructions](../src/main/resources/org/jlinalg/omics/scran/SETUP.md)
-and `request-example.json`; the standalone class entry avoids claiming an
-admitted catalog dispatch before complete runtime comparisons pass:
+and `request-example.json`. The standalone class entry is available; catalog
+dispatch admission and the older reported editions remain pending:
 
 ```text
 java -cp omicsmatic.jar org.jlinalg.cli.ScranToolsCli --export-setup NEW_DIRECTORY
@@ -21,7 +22,12 @@ capacity, process or numerical failure: inspect the saved diagnostics and
 diagnose before a new output. No completed result prefix is admitted. Keep
 local WSL disabled. Only the1.34.0 profile is supplied; reported1.28.2/1.30.2
 runtimes and P082's exact historical design remain pending. No whole-tool or
-paper-role credit has yet been added for this adapter.
+paper-role credit has yet been added for this adapter. The supplied1.34.0
+profile passed14 complete original comparisons, including a100000-cell sparse
+assay,11 intended-cause refusals,28 Windows/Linux tests and three Windows saved
+verifications. Capacity checks use the stored sparse numeric payload without
+discarding implicit-zero rows, cells or features. Wider integration remains
+under qualification as indicated by the packaged help.
 
 `org.jlinalg.singlecell.ScranHvgSelection` provides native Java selection of
 highly variable genes from a complete, already computed variance table. It
@@ -51,8 +57,9 @@ omitting that many entries from the sorted tail.
 it does not normalize counts, fit `modelGeneVar`, build a neighbour graph or
 perform marker testing. In P051, patient-blocked variance modelling must precede
 HVG selection. Passing expression values or fitting an unblocked model does not
-reproduce that step. Full scran runtime workflows and paper-role admission
-remain pending. No new whole-tool family is credited for this component.
+reproduce that step. The supplied1.34.0 runtime workflows are qualified as
+described above; older reported editions and paper-role admission remain pending.
+No new whole-tool family is credited for this native selection component.
 
 Use `Double.NaN` for R missing numeric entries. The original filters exclude
 missing entries when enabled; disabling the variance filter retains missing
