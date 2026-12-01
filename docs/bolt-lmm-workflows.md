@@ -1,8 +1,20 @@
 # BOLT-LMM quantitative association workflows
 
-**DEVELOPMENT: the Java implementation is written and local tests pass.
-Packaged original execution and Windows verification are being qualified.
-No catalog implementation-family or completed-paper credit is awarded yet.**
+**Qualified for the declared quantitative association profiles.** Both original
+providers passed actual packaged execution and replay; Windows verified all
+nine complete saved jobs without the original runtimes. Catalog admission is a
+separate pending step; no whole-paper or whole-package completion is claimed.
+
+The [frozen qualification](literature/bolt-lmm-workflow-validation/QUALIFICATION.json)
+records all four successful jobs in
+[run46729793662](https://github.com/robbyjo/OmicsMatic/actions/runs/46729793662):
+37385 original output rows,26 complete original-table comparisons,43 Linux
+packaged commands (15 positive,6 SKIP3,22 FAIL2), three Windows verification
+capsules covering all nine jobs, and two explicit Windows analysis skips. Both
+numerical nonconvergence controls returned0 from the original program and were
+correctly refused by Java. The2.3.4 BGEN control also exercised100 explicit
+quantitative covariates, missing/uncertain probabilities and MAF/INFO exclusions;
+it did not reconstruct the paper's biological expression PCs.
 
 Run explicitly selected original BOLT-LMM2.1 or2.3.4 quantitative association
 jobs from Java, retaining every input, original trace and result row. Each job

@@ -1,9 +1,10 @@
 # BOLT-LMM association workflow development
 
-**IN PROGRESS: the Java association adapter is implemented in source and its
-local native tests pass. Actual packaged original execution, replay and Windows
-verification are being qualified. No new implementation family, semantic review,
-author result or whole-paper completion is admitted by this checkpoint.**
+**The scoped Java association workflow is qualified.** All four original and
+portable jobs passed; the frozen record is
+[`bolt-lmm-workflow-validation/QUALIFICATION.json`](bolt-lmm-workflow-validation/QUALIFICATION.json).
+The separate catalog admission is pending. No extra family/semantic-review
+credit, author result, whole-paper or whole-package claim is admitted here.
 
 The complete frozen 250-paper XML replay is in
 [`bolt-lmm-workflow-development/SOURCE-REPLAY.json`](bolt-lmm-workflow-development/SOURCE-REPLAY.json).
@@ -128,27 +129,49 @@ and16 dynamic dependencies are recorded.
 retains the complete baseline scope, exact commands/input/output identities,
 warnings and compact earlier failures. The two committed
 [`original reference fixtures`](../../src/test/resources/org/jlinalg/omics/bolt-lmm/)
-retain every source association-table row. These source baselines do not yet
-prove independent Java numeric equivalence, packaged execution or a qualified
-end-user adapter. The catalog stays at206 scoped families and2094 reviewed
-observations; no extra family or semantic-review credit is awarded here.
+retain every source association-table row. These source baselines alone do not
+prove independent Java numeric equivalence or packaged execution; the separate
+workflow qualification below supplies the latter scoped evidence. The catalog
+stays at206 scoped families and2094 reviewed observations until its preservation
+checks and admission are complete.
 
-## Required remaining work
+## Qualified Java workflow
 
-1. Implement typed Java runtime binding, complete quantitative GWAS/molecular-QTL
-   job execution, explicit edition/model/covariate/input-format controls, capture,
-   full-table audit, saved verification and fresh replay. Treat cohort/trait and
-   LOCO expression-covariate construction as explicit inputs. Do not credit the
-   existing generic REML overlap as an original BOLT implementation.
-2. Exercise actual packaged behavior and prerequisite/integrity/numerical
-   refusals on Windows and Linux. Preserve the source2.1 versus2.3.4 tail and
-   invalid-SNP semantics. Qualify complete jobs, not selected output prefixes.
-3. Admit the three source-bound semantic reviews and one upstream family only
+The standalone Java entry point is
+`org.jlinalg.cli.BoltLmmToolsCli`; see the
+[user guide](../bolt-lmm-workflows.md) and complete request example. It supplies
+typed original runtime binding, complete quantitative GWAS/molecular-QTL job
+execution, explicit edition/model/covariate/input-format controls, immutable
+capture, complete native input/table audit, saved verification and fresh replay.
+Native verification does not independently refit BOLT's mixed model.
+
+At source commit`4873d706f668ea2a634ad4aefc43f09440d5ecfb`, both original
+providers and both Windows verification jobs passed
+[run46729793662](https://github.com/robbyjo/OmicsMatic/actions/runs/46729793662).
+Evidence covers all9 jobs,37385 original output rows,26 literal complete-table
+comparisons,43 packaged Linux commands (15 positive,6 SKIP3,22 FAIL2), and
+verification of all9 Linux jobs on Windows with the identical producing JAR and
+without original runtimes. Nine native tests on each Linux provider cover all
+33260 frozen original rows and91460 probability/statistic pairs. All20 compiled
+BOLT classes matched the producing JAR. Both original nonconvergence controls
+returned0 but Java refused their incomplete CG/numerical traces.
+
+The additional2.3.4 BGEN job used100 explicit synthetic quantitative covariates,
+36 BGEN input records with34 retained, original mean filling for missing values,
+uncertain probabilities and MAF/INFO exclusions. A separate direct original
+invocation matched both complete BED/BGEN tables. It does not reconstruct the
+author's LOCO expression PCs. The historical2.1 and GNU/OpenBLAS2.3.4 providers
+remain separate; no equivalence to the crashing2.3.4 MKL prebuilt is inferred.
+
+## Required remaining catalog work
+
+1. Admit the three source-bound semantic reviews and one upstream family only
    after complete workflow qualification and full-catalog preservation checks.
    No author biological analysis or unreported command settings are inferred.
-4. Publish the validated implementation and clean its disposable test/build
-   outputs. Reference tables remain generation-pinned in GCS; retain active
-   runtime/source inputs only while required, with exact restore information.
+2. Preserve raw null near-name editions while recording2.1/2.3.4 from their
+   supporting paragraphs; retain the unreported P132 edition and separate
+   availability-only/alternative mentions. Do not credit generic REML overlap as
+   an additional BOLT implementation.
 
 The continuing objective remains implementation across the full250-paper
 cohort. This development checkpoint does not change the completed-family count.
