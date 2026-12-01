@@ -1,0 +1,110 @@
+name: Validate complete GWAMA cohort workflow on Windows and Linux
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  original:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            gradle
+            tools/literature
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Explicit isolated unmodified original runtime setup
+        shell: python {0}
+        run: |
+          import os, subprocess, sys
+          from pathlib import Path
+          work=Path(os.environ['RUNNER_TEMP'])/'gwama-prerequisite'
+          command=[sys.executable,'-B','tools/literature/gwama/prepare_reference_runtime.py','--out',str(work)]
+          if os.name=='nt':command+=['--bootstrap-windows-compiler']
+          subprocess.run(command,check=True)
+      - name: Generate every complete original cohort control
+        shell: python {0}
+        run: |
+          import json, os, subprocess, sys
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP']);ready=json.loads((temp/'gwama-prerequisite/READY.json').read_bytes())
+          subprocess.run([sys.executable,'-B','tools/literature/gwama/generate_workflow_reference.py',
+            '--runtime',ready['runtime'],'--build',ready['build'],'--out',str(temp/'gwama-original'),
+            '--reference',str(temp/'GWAMA-FRESH-WORKFLOW.json.gz')],check=True)
+      - name: Compile and audit fresh complete original controls
+        shell: bash
+        env:
+          OMICS_GWAMA_WORKFLOW_REFERENCE: ${{ runner.temp }}/GWAMA-FRESH-WORKFLOW.json.gz
+        run: >-
+          bash gradlew -I tools/literature/bismark-central.init.gradle
+          test --tests org.jlinalg.cli.GwamaMathTest --tests org.jlinalg.cli.GwamaWorkflowAuditTest
+          executableJar --max-workers=2 --no-daemon --console plain
+      - name: Check actual packaged execution, verification, replay and failures
+        shell: python {0}
+        run: |
+          import json, os, subprocess, sys
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP']);ready=json.loads((temp/'gwama-prerequisite/READY.json').read_bytes())
+          java=Path(os.environ['JAVA_HOME'])/'bin'/('java.exe' if os.name=='nt' else 'java')
+          subprocess.run([sys.executable,'-B','tools/literature/gwama/check_packaged_workflow.py',
+            '--java',str(java),'--jar','build/cli/omicsmatic-0.4.1.jar','--build-dir','build',
+            '--runtime',ready['runtime'],'--build',ready['build'],
+            '--reference',str(temp/'GWAMA-FRESH-WORKFLOW.json.gz'),'--out',str(temp/'gwama-packaged')],check=True)
+      - name: Prepare exact producing JAR and Windows capsule for portable verification
+        if: matrix.os == 'windows-2025'
+        shell: python {0}
+        run: |
+          import os, shutil
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP']);out=temp/'gwama-portable';out.mkdir()
+          shutil.copyfile('build/cli/omicsmatic-0.4.1.jar',out/'producer.jar')
+          shutil.copytree(temp/'gwama-packaged/analyses/quantitative_orientation_rejections_duplicates',out/'capture')
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gwama-workflow-${{ matrix.os }}-${{ github.run_id }}
+          retention-days: 1
+          if-no-files-found: warn
+          path: |
+            build/test-results/test/TEST-org.jlinalg.cli.GwamaMathTest.xml
+            build/test-results/test/TEST-org.jlinalg.cli.GwamaWorkflowAuditTest.xml
+            ${{ runner.temp }}/gwama-packaged/SUMMARY.json
+            ${{ runner.temp }}/gwama-prerequisite/runtime/BUILD.json
+            ${{ runner.temp }}/GWAMA-FRESH-WORKFLOW.json.gz
+      - uses: actions/upload-artifact@v4
+        if: matrix.os == 'windows-2025' && success()
+        with:
+          name: gwama-workflow-portable-${{ github.run_id }}
+          retention-days: 1
+          path: ${{ runner.temp }}/gwama-portable/
+  portable:
+    needs: original
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/download-artifact@v4
+        with:
+          name: gwama-workflow-portable-${{ github.run_id }}
+          path: ${{ runner.temp }}/gwama-portable
+      - name: Verify Windows capsule on Linux without Windows original runtime
+        shell: bash
+        run: >-
+          java -Xmx1g -cp '${{ runner.temp }}/gwama-portable/producer.jar'
+          org.jlinalg.cli.GwamaToolsCli --verify '${{ runner.temp }}/gwama-portable/capture'

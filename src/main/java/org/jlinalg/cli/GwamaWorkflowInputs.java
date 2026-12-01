@@ -2,6 +2,8 @@
 package org.jlinalg.cli;
 
 import java.io.*;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.nio.file.*;
 import java.util.*;
 import java.util.regex.Pattern;
@@ -84,6 +86,8 @@ final class GwamaWorkflowInputs {
                 var direct=new ArrayList<Double>();var imputed=new ArrayList<Double>();
                 for(Row row:s.rows)if(row.validEffect){double x=(row.beta*row.beta)/(row.se*row.se);if(!Double.isFinite(x))throw new IOException("Original input-GC chi-square overflow; no result admitted");(row.imputed?imputed:direct).add(x);}
                 s.directCount=direct.size();s.imputedCount=imputed.size();s.directLambda=medianLambda(direct,false);s.imputedLambda=medianLambda(imputed,false);
+                for(double lambda:new double[]{s.directLambda,s.imputedLambda})if(new BigDecimal(lambda).setScale(4,RoundingMode.HALF_EVEN).toPlainString().length()>=11)
+                    throw new IOException("Original input-GC lambda would overflow its 11-byte sprintf buffer; no original execution or result is admitted. Diagnose the effect/SE scale and use a separately qualified implementation for this population; no clamping or prefix selected");
             }
             studies.add(s);
         }
@@ -131,7 +135,7 @@ final class GwamaWorkflowInputs {
             if(markers.size()<2)throw new IOException("Original output-GC median is undefined for zero/single retained marker; no result admitted");
             if(GwamaWorkflowData.flag(r,"sex_analysis"))for(String sex:List.of("M","F")){
                 long count=markers.values().stream().filter(m->m.rows.stream().anyMatch(row->sex.equals(studies.get(row.study).sex))).count();
-                if(count<2)throw new IOException("Original sex-specific output-GC median needs at least two retained markers in each declared stratum; no result admitted");
+                if(count<3)throw new IOException("Original sex-specific output-GC median indexes before the population for zero, one or two retained markers; each declared stratum requires at least three markers, and no result is admitted");
             }
         }
         return new Plan(List.copyOf(studies),markers,total[0],map[0],map[1],studies.stream().mapToLong(s->s.rows.size()).sum());
@@ -142,6 +146,12 @@ final class GwamaWorkflowInputs {
         if(output&&n<2)throw new IOException("Original odd output-GC median indexes before the singleton population");
         double median=n%2==0?(values.get(n/2-1)+values.get(n/2))/2:values.get(output?n/2-1:n/2);
         double lambda=median/0.4549364;if(!Double.isFinite(lambda))throw new IOException("Original GC median overflow; no result admitted");return lambda;
+    }
+    static double stratumOutputLambda(List<Double> values)throws IOException {
+        Collections.sort(values);int n=values.size();
+        if(n<3)throw new IOException("Original stratum output-GC median indexes outside the population for fewer than three markers");
+        double median=n%2==0?(values.get((n-1)/2-1)+values.get((n-1)/2))/2:values.get(n/2-1);
+        double lambda=median/0.4549364;if(!Double.isFinite(lambda))throw new IOException("Original stratum output-GC median overflow");return lambda;
     }
     private static List<String> required(GwamaWorkflowData.Request r){var names=new ArrayList<String>();names.add("marker");if(!GwamaWorkflowData.flag(r,"no_alleles"))names.addAll(List.of("ea","nea"));names.addAll(GwamaWorkflowData.flag(r,"quantitative")?List.of("beta","se"):List.of("or","or_95l"));return names;}
     private static Map<String,Integer> columns(List<String> header,GwamaWorkflowData.Request r)throws IOException {
@@ -160,7 +170,7 @@ final class GwamaWorkflowInputs {
         if(r.id.indexOf('\n')>=0)throw new GwamaWorkflowData.Unavailable("Original gz reader placed LF in a marker identifier; this source-output layout has no qualified unambiguous row contract, and identifiers are not repaired");
         r.rawEa=cell(c,s,"ea");r.rawNea=cell(c,s,"nea");r.ea=r.rawEa==null?"N":numericAllele(r.rawEa.toUpperCase(Locale.ROOT));r.nea=r.rawNea==null?"N":numericAllele(r.rawNea.toUpperCase(Locale.ROOT));
         r.validAlleles=GwamaWorkflowData.flag(request,"no_alleles")||GwamaWorkflowData.flag(request,"indel_alleles")||dna(r.ea,r.nea);
-        r.strand=cell(c,s,"strand");if("-".equals(r.strand)&&(!GwamaWorkflowData.flag(request,"indel_alleles")||dna(r.ea,r.nea))){r.ea=flip(r.ea);r.nea=flip(r.nea);}
+        r.strand=cell(c,s,"strand");if("-".equals(r.strand)&&(!GwamaWorkflowData.flag(request,"indel_alleles")||s.reader.equals("gz")&&dna(r.ea,r.nea))){r.ea=flip(r.ea);r.nea=flip(r.nea);}
         String eaf=cell(c,s,"eaf"),n=cell(c,s,"n");double ef=eaf==null?-9:number(eaf);int ns=n==null?-9:integerToken(n);r.eaf=ef>0&&ef<1?ef:-9;r.n=ns>0?ns:-9;
         if(eaf!=null&&(ef<=0||ef>=1)){s.metadataErrors++;r.decisions.add("source-invalid-frequency-value-not-used");}
         if(n!=null&&ns<=0){s.metadataErrors++;r.decisions.add("source-invalid-n-value-not-used");}
