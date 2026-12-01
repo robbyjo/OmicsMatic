@@ -56,7 +56,6 @@ jobs:
       CUDA_VISIBLE_DEVICES: '-1'
       PYTHONDONTWRITEBYTECODE: '1'
       PYTHONNOUSERSITE: '1'
-      PIP_CACHE_DIR: ${{ runner.temp }}/genomic-deepshap-pip-cache
     steps:
       - uses: actions/checkout@v6
         with:
@@ -73,6 +72,8 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - name: Separate explicit setup of original reference dependencies
+        env:
+          PIP_CACHE_DIR: ${{ runner.temp }}/genomic-deepshap-pip-cache
         run: >-
           python -m pip install --no-input --disable-pip-version-check --prefer-binary
           -r src/main/resources/org/jlinalg/omics/deepshap/reference-requirements.txt
