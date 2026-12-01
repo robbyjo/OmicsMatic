@@ -31,7 +31,7 @@ jobs:
         if: matrix.provider == 'gnu-openblas-source'
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends g++ make libboost-program-options-dev libboost-iostreams-dev zlib1g-dev libnlopt-dev libopenblas-dev gfortran
+          sudo apt-get install -y --no-install-recommends g++ make libboost-program-options-dev libboost-iostreams-dev zlib1g-dev libnlopt-dev libnlopt-cxx-dev libopenblas-dev gfortran
       - name: Explicit private unmodified original runtime preparation
         shell: python {0}
         run: |

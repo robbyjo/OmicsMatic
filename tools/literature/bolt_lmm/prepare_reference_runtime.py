@@ -141,6 +141,10 @@ def source_build(archive, specification, row, root):
     for program in ['make', 'g++', 'ldd']:
         if shutil.which(program) is None:
             raise Unavailable('GNU source provider requires separately installed make, g++, Boost development libraries, zlib, NLopt, OpenBLAS and gfortran; missing ' + program)
+    for header in ['nlopt.hpp', 'boost/program_options.hpp', 'boost/iostreams/filter/gzip.hpp', 'zlib.h']:
+        if not (Path('/usr/include') / header).is_file():
+            raise Unavailable('GNU source provider requires the separately installed development header ' + header
+                              + '; on Ubuntu include libnlopt-cxx-dev as well as libnlopt-dev, Boost and zlib development packages')
     build = root / 'source-build'
     build.mkdir()
     expected = dict(row['source_files'], **{'license.txt': row['runtime_files']['license.txt']})

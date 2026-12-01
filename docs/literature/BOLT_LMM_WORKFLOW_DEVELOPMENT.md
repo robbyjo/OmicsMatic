@@ -69,7 +69,8 @@ symlinks and special files. A successful help probe is preparation only.
 
 `--provider gnu-openblas-source` explicitly selects the original2.3.4 source
 with GNU/OpenBLAS instead of its MKL prebuilt. Install make, g++, Boost
-program-options/iostreams development libraries, zlib, NLopt, OpenBLAS and
+program-options/iostreams development libraries, zlib, NLopt C/C++ headers
+(`libnlopt-dev` and `libnlopt-cxx-dev` on Ubuntu), OpenBLAS and
 gfortran separately on the permitted host. The preparer never implicitly
 installs these packages or switches providers. It uses upstream Makefile command
 variables, preserves every source byte and records compiler/command identities
@@ -102,6 +103,10 @@ warnings retain the declared removed participants and chip-LD calibration.
 The2.3.4 prebuilt terminated with SIGSEGV(exit-11) before printing either help
 trace on Ubuntu22.04 as well. Its unmodified GNU/OpenBLAS source provider is
 being tested explicitly; a failed prebuilt never triggers an automatic switch.
+The first GNU source-build run46720285556 lacked the separately packaged
+`nlopt.hpp` C++ header; it failed before association. The dependency list now
+includes `libnlopt-cxx-dev` and the preparer refuses missing required headers
+with SKIP3 before compiling. No upstream source was patched.
 The cohort controls generate6144 wholly synthetic participants and4096
 variants across four chromosomes, and runs each complete cohort in four modes:
 infinitesimal, default cross-validation/model selection, forced fixed mixture
