@@ -165,9 +165,23 @@ def execute_case(root, case):
     require(case == state['case'], 'Case differs from the immutable setup declaration')
     request = read(REPO / 'examples/nfcore-hic210/request.json')
     pair = dict(fastq_1=str(refs / 'data/SRR4292758_00_R1.fastq.gz'), fastq_2=str(refs / 'data/SRR4292758_00_R2.fastq.gz'))
+    # Original sample-sheet validation requires distinct first-mate paths for
+    # technical libraries. Reuse the complete software control via literal,
+    # checksum-verified copies; never relax the adapter's duplicate-path gate.
+    duplicate = refs / 'technical-library-copy'; duplicate.mkdir()
+    second_pair = {}
+    copied = []
+    for key, source in pair.items():
+        original = Path(source); target = duplicate / original.name
+        expected = pin(original); shutil.copyfile(original, target)
+        require(pin(original) == pin(target) == expected, 'Complete technical-library copy changed')
+        second_pair[key] = str(target)
+        copied.append(dict(original=str(original), copy=str(target), **expected))
+    write(root / 'metadata/TECHNICAL-LIBRARY-COPIES.json', dict(files=copied,
+        complete_original_bytes_reused=True, biological_independence_claimed=False))
     request.update(source_directory=str(prereq / 'source/source'), container_home=str(prereq / 'container'), image_set=str(prereq / 'images/declaration.json'),
         fasta=str(refs / 'reference/W303_SGD_2015_JRIU00000000.fsa'), reference_assembly_label='Complete W303 SGD2015 JRIU00000000 upstream software-control snapshot bdf213; not GRCh38 or P228',
-        samples=[dict(id='control_dup', libraries=[dict(pair), dict(pair)]), dict(id='control_single', libraries=[dict(pair)])],
+        samples=[dict(id='control_dup', libraries=[dict(pair), second_pair]), dict(id='control_single', libraries=[dict(pair)])],
         executor_cpus=4, executor_memory_bytes=8589934592, task_cpus=2, task_memory_bytes=4294967296, task_seconds=3600)
     request['limits'].update(wall_seconds=5400, cpu_seconds=21600, java_heap_mib=2048, java_cpus=4)
     if case == 'arima-paper-settings': request['science'].update(digestion='arima', tads_caller='hicexplorer', min_mapq=10)
