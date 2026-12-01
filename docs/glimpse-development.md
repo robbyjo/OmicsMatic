@@ -6,6 +6,11 @@ All 106 focused regression tests pass on Windows and Linux. GLIMPSE still receiv
 zero family or paper-review credit; the catalog remains at 201 scoped families.
 The commands below refer to the executable JAR built from this source checkout.
 
+The [current GLIMPSE2 result](literature/glimpse-workflow-validation/GLIMPSE2-CONTEXT-46550393786.json)
+passed all 928,514 ordered record/typed-payload comparisons and all four
+complete-input refusal controls. GLIMPSE1 is still running. Both editions must
+pass before the family can be admitted to the catalog.
+
 **Warnings and required actions**
 
 | Outcome | Meaning | Required action |

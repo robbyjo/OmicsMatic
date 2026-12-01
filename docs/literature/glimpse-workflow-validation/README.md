@@ -7,6 +7,12 @@ all four refusal controls. The overall failed run cannot qualify the family.
 The catalog remains at 201 scoped families. `CATALOG-TESTS.json` records eight
 synthetic metadata-preservation tests; those tests provide no runtime credit.
 
+The [current GLIMPSE2 context](GLIMPSE2-CONTEXT-46550393786.json) has passed both
+whole-output comparisons across all 928,514 records and every ordered INFO/FORMAT
+payload bit, together with all four complete-input refusal controls. Its native
+artifact members have been checked against the completed manifest. GLIMPSE1
+remains active; this single-context result grants no family or review credit.
+
 HTSlib's synchronized reader can rank different alleles at the same position
 differently from their reference-file order. Output admission now checks the
 complete exact REF/ALT occurrence multiset at each coordinate, retains strict
