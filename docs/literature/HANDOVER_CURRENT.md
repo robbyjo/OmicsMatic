@@ -30,6 +30,13 @@ pairs. Windows verified both saved runs and rejected altered weights and
 suppressed warnings. [Linux qualification](gctb205-sparse-validation/QUALIFICATION.json) ·
 [Windows checks](gctb205-sparse-validation/WINDOWS-CHECKS.json)
 
+After sparse workflow commit `8b504c60` reached GitHub main, cleanup removed
+50 temporary build and software-test targets. Measured free space increased
+by 2,989,641,728 bytes. The exact Linux runtime and reusable binding remain
+available. Restore LD using the two verified generations in the reference
+receipt. [Linux cleanup](gctb205-sparse-validation/LINUX-CLEANUP.json) ·
+[Windows cleanup](gctb205-sparse-validation/WINDOWS-CLEANUP.json)
+
 P141 used annotated SBayesRC to obtain common-variant weights. Its reported
 GCTB edition is unknown. OmicsMatic offers GCTB 2.5.5 for this scoring operation
 with `org.jlinalg.cli.GctbRcToolsCli --fit-weights`. The matched chromosome 22
