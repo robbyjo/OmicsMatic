@@ -1,3 +1,17 @@
+# HaploReg variant annotation and linkage disequilibrium
+
+250 papers · 215 validated tool families (41 native, 174 upstream) · 2,353 reviewed uses · 410 pending uses · 225 missing labels.
+
+HaploReg v4.2 supplies variant annotations, chromatin states, gene distances and population-specific LD through the Broad service or a verified saved response. Unreported LD pairs retain missing values.
+
+**Warnings and required actions**
+
+Inspect queries.tsv, pairs.tsv and WARNINGS.md. An absent LD pair cannot establish zero correlation. For restricted access use a matching HaploReg snapshot or skip the lookup. bcl2fastq conversion remains skipped.
+
+[Command and comparison results](../../haploreg.md)
+
+---
+
 # Picard variant liftover and alignment workflows
 
 250 papers · 214 validated tool families (41 native, 173 upstream) · 2,351 reviewed uses · 410 pending uses · 226 missing labels.
@@ -774,6 +788,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 
 | Tool | Papers | Current implementation | Scope and remaining work |
 | --- | ---: | --- | --- |
+| HaploReg | 3 | upstream-adapter-validated | HaploReg v4.2 supplies variant annotations, chromatin states, gene distances and population-specific LD through the Broad service or a verified saved response. Unreported LD pairs retain missing values. |
 | STAR | 53 | upstream-adapter-validated | STAR 2.7.11b typed bulk RNA index/alignment, raw GeneCounts and distinct Basic or supplied-junction two-pass workflows. Native exact-reference GTF/FASTQ checks, sealed index hashes, primary mate/base/quality audit and explicit strand/filter/overhang choices. Private Windows source build includes one documented transform.outQuant initialization fix; compiler warnings and failed attempts retained. BySJout uses bounded disk-backed SHA-256 content multisets because upstream disallows ordered output. STARsolo/WASP, UMI processing, fusions, legacy versions and full paper pipelines remain open |
 | PLINK | 52 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. Separately validated native genotype-score applies supplied weights to resolved diploid human autosomal BED hard calls. Explicit ea/oa and supplied effect-allele frequencies, error/mean-impute/omit policies, sum/average/observed versus denominator counts and all-missing unreportability. Java only. See GENOTYPE_SCORE_WORKFLOWS.md. Typed original GLM/QC/pruning/PCA subsets are available in the development candidate; the broader family retains method-overlap. |
 | SAMtools | 52 | upstream-adapter-validated | No equivalent workflow identified in the current source inventory. SAMtools 1.24 coordinate merge combines sorted SAM/BAM files and retains read-group and program provenance. Eight papers pooled alignments. One additional paper declares the software edition without identifying a command. |
@@ -841,7 +856,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | Space Ranger | 10 | missing | No equivalent workflow identified in the current source inventory. |
 | Signac | 10 | upstream-adapter-validated | signac-tools provides 11 explicit workflows: Java RunTFIDF methods 1-4 and FindTopFeatures, fragment/FeatureMatrix/nucleosome counts, TSS/GeneActivity, supplied-population motif enrichment and coverage; guarded original SVD, motif scanning/construction, LinkPeaks backgrounds, current Seurat Wilcoxon/LR and MACS2 peak calling. Existing chromvar-tools is routed without duplicate credit. Native normalization retains complete sparse geometry and explicit selection; selection uses the current 1.17.1 assay-wrapper contract. R/package profiles, references/motifs, exact private MACS/Python and author settings stay explicit. Historical extracted functions on current dependencies do not reproduce whole historical environments. Broader Signac features, custom paper transforms/models, integration and biological interpretation remain outside scope. Read SIGNAC_TOOLS.md. |
 | SHAPEIT | 10 | upstream-adapter-validated | Original pinned SHAPEIT5 c34d (banner 5.1.1) ordinary diploid-GT cohort/reference/scaffold common phasing through shapeit-tools. Indexed BGZF BCF2.2 with supplied CSI, complete raw-record/original-join census, source selection, native genetic-map and genotype checks, private 32-member runtime/loader, owned process limits and full output audits. Explicit declared-count and missing-call policies; original reference-assisted AN is preserved with separately verified target AC/AN. The source checkout provides a pinned download/source builder feeding the exact-member adopter; reserve 8 GiB build disk and use Linux Python 3.11+, dpkg-deb, setsid and prlimit. Explicit download/build/install permissions are required. The JAR export still adopts existing permitted exact members. Linux x86_64 AVX2/FMA Java is required for analysis. SKIP3 unavailable/forbidden runtime or unsupported capability; FAIL2 invalid input,integrity,execution,capacity or finalization. Read SHAPEIT_COMMON_WORKFLOW.md and SHAPEIT_DEVELOPMENT.md. SHAPEIT2/4, historical 5.0.0/local-contig posterior,VCF/bare-BCF conversion,binary,pedigree/haploid/phase-set,rare/ligation,phase accuracy and whole-paper reconstruction remain unfinished. |
-| bcl2fastq | 10 | missing | Runtime analysis is SKIPPED while the separate Illumina license and instrument/data requirements are unresolved. No bcl2fastq software was downloaded, installed or executed, and no native converter is claimed. Required action: obtain a permitted installation, confirm applicable license and instrument/data eligibility, and supply the exact release, run folder and sample sheet before runtime admission. General download/install authorization and the earlier FIMO research-use answer do not establish these separate requirements. The ten reviewed uses retain reported releases, the unresolved literal V3 label, mismatch allowances and unstated index/cycle policies. Instrument base calling, FASTQ conversion, barcode demultiplexing and later cell/hashtag processing remain distinct. The tool remains missing; Cell Ranger remains excluded. Read BCL2FASTQ_RUNTIME_STATUS.md. |
+| bcl2fastq | 12 | missing | Twelve papers name bcl2fastq or Bcl2fastq2. Original converter execution is skipped. Supply an eligible licensed installation, an instrument run folder and its sample sheet before conversion. |
 | SIFT | 10 | existing-lookup | Scope limited to the existing adapter, lookup or export; upstream software is not bundled. |
 | AUCell | 10 | native-subset-validated | Normalized recovery AUC; deterministic input-order ties differ from randomized R ties |
 | SpliceAI | 10 | existing-lookup | Scope limited to the existing adapter, lookup or export; upstream software is not bundled. |

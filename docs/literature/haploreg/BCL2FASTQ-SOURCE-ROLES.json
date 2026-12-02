@@ -1,0 +1,295 @@
+{
+  "checked_papers": 250,
+  "named_papers": 12,
+  "named_paragraphs": 14,
+  "papers": {
+    "P005": {
+      "role": "Mouse transcriptome library demultiplexing",
+      "edition": "2.17 in one workflow",
+      "use_summary": "Used Bcl2fastq2 2.17 to demultiplex a NovaSeq S2 run. A separate NovaSeq X Plus workflow named Bcl2fastq2 without an edition.",
+      "scope": "Keep the two instrument descriptions and edition attribution distinct. No licensed converter was executed.",
+      "pmcid": "PMC12823418",
+      "doi": "10.1038/s41586-025-09887-y",
+      "xml_sha256": "e77488573a78e002932ba5dd67336204b01eed1e60235a00b4e57c442179e74e",
+      "primary": {
+        "section": "Methods / Astrocyte ribosome-associated mRNA isolation, RNA-seq and analysis",
+        "paragraph_index": 54,
+        "matched_text": "Bcl2fastq2",
+        "paragraph_sha256": "0cb6d76dcc92e6c109db0d80dcd45823d6975eda8372bd8f33bf7b6c97db04b8"
+      },
+      "paragraphs": [
+        {
+          "section": "Methods / Astrocyte ribosome-associated mRNA isolation, RNA-seq and analysis",
+          "paragraph_index": 54,
+          "matched_text": "Bcl2fastq2",
+          "paragraph_sha256": "0cb6d76dcc92e6c109db0d80dcd45823d6975eda8372bd8f33bf7b6c97db04b8"
+        },
+        {
+          "section": "Methods / Microglial bulk RNA-seq and analysis",
+          "paragraph_index": 62,
+          "matched_text": "Bcl2fastq2",
+          "paragraph_sha256": "c04dceb641cdf23cc5186092bff92c848a8dc59c4872088a000757fd4f6caad0"
+        }
+      ]
+    },
+    "P032": {
+      "role": "CUT&RUN FASTQ generation",
+      "edition": "2.19",
+      "use_summary": "Generated CUT&RUN FASTQ files with bcl2fastq 2.19 and the explicit --minimum-trimmed-read-length 8 setting.",
+      "scope": "Do not substitute a different 2.19 patch or 2.20 without an explicit version choice. The sample sheet, cycle masks and other conversion/demultiplexing settings are unstated. Cutadapt trimming, Bowtie2 alignment, spike-in scaling and peak calling are separate.",
+      "pmcid": "PMC11754113",
+      "doi": "10.1038/s41586-024-08314-y",
+      "xml_sha256": "b69e9f3d24233ed51dabe954b63664dcbf8e15e7af5d419babb0018173e1ecb6",
+      "primary": {
+        "section": "Methods / CUT&RUN analysis",
+        "paragraph_index": 50,
+        "matched_text": "Bcl2fastq",
+        "paragraph_sha256": "1fd25d43a407a6b8328a292bf7a1d8d9c50874ebe29c97e8d0f7f1566ee1b123"
+      },
+      "paragraphs": [
+        {
+          "section": "Methods / CUT&RUN analysis",
+          "paragraph_index": 50,
+          "matched_text": "Bcl2fastq",
+          "paragraph_sha256": "1fd25d43a407a6b8328a292bf7a1d8d9c50874ebe29c97e8d0f7f1566ee1b123"
+        }
+      ]
+    },
+    "P037": {
+      "role": "Pooled library demultiplexing",
+      "edition": null,
+      "use_summary": "Demultiplexed pooled NovaSeq 6000 paired-end shotgun metagenomic reads with bcl2fastq.",
+      "scope": "No release, sample-sheet layout, index-orientation rule or mismatch allowance is specified. Trim Galore quality/adapter processing and removal of human-mapping reads are downstream operations.",
+      "pmcid": "PMC10764277",
+      "doi": "10.1038/s41586-023-06838-3",
+      "xml_sha256": "812e36432230a2cb9fdad7c98df03a2ab9131acdee41ba0847b8aa9c9aa312f7",
+      "primary": {
+        "section": "Methods / MAGs / Short-read shotgun sequencing",
+        "paragraph_index": 33,
+        "matched_text": "bcl2fastq",
+        "paragraph_sha256": "f3ac61ba81f4432914e6822f88683da73381bb40bb9d09d9173c8c9a8f3cb25c"
+      },
+      "paragraphs": [
+        {
+          "section": "Methods / MAGs / Short-read shotgun sequencing",
+          "paragraph_index": 33,
+          "matched_text": "bcl2fastq",
+          "paragraph_sha256": "f3ac61ba81f4432914e6822f88683da73381bb40bb9d09d9173c8c9a8f3cb25c"
+        }
+      ]
+    },
+    "P050": {
+      "role": "Sequencing library demultiplexing",
+      "edition": "V3",
+      "use_summary": "Reported bcl2fastq V3 for demultiplexing multiplexed paired-end ATAC-seq reads before nf-core processing.",
+      "scope": "The literal reported V3 identifier remains unresolved; it is not silently mapped to bcl2fastq 2.20 or to BCL Convert. The downstream pipeline name and its trimming, alignment, duplicate merging, peak calling and differential analyses are separate.",
+      "pmcid": "PMC10781626",
+      "doi": "10.1038/s41586-023-06821-y",
+      "xml_sha256": "2fd4b3123b1b5930fcd5d6e8d5b6bc21edd6f3bcb572a76cbb50e802b77d2cef",
+      "primary": {
+        "section": "Methods / ATAC–seq",
+        "paragraph_index": 47,
+        "matched_text": "bcl2fastq",
+        "paragraph_sha256": "e12f052ce57697b8e37d8ec7c8a80fa989609538f6306ff7fa68796b68b05b62"
+      },
+      "paragraphs": [
+        {
+          "section": "Methods / ATAC–seq",
+          "paragraph_index": 47,
+          "matched_text": "bcl2fastq",
+          "paragraph_sha256": "e12f052ce57697b8e37d8ec7c8a80fa989609538f6306ff7fa68796b68b05b62"
+        }
+      ]
+    },
+    "P051": {
+      "role": "Sample FASTQ production",
+      "edition": "2.20.0.422",
+      "use_summary": "Reported bcl2fastq 2.20.0.422 for producing sample FASTQ files in a preprocessing description that also names CASAVA and RTA.",
+      "scope": "The paragraph does not resolve which libraries used each historical component or supply sample sheets and cycle/index policies. Cutadapt, FastQC, RSEM and differential-expression tools are separate. Mixed historical wording is retained rather than reconstructed as one certified execution chain.",
+      "pmcid": "PMC12823425",
+      "doi": "10.1038/s41586-025-09807-0",
+      "xml_sha256": "9182a4004117036e7be71b48cabb34755f397746ef0fe821dfad01f64fa2c129",
+      "primary": {
+        "section": "Methods / Bulk RNA sequencing of mice and human-derived neutrophils",
+        "paragraph_index": 79,
+        "matched_text": "bcl2fastq",
+        "paragraph_sha256": "cf43d68fadb315dbac3c2e655fe5033f94437e1c676b2c9612a1a25801efafb0"
+      },
+      "paragraphs": [
+        {
+          "section": "Methods / Bulk RNA sequencing of mice and human-derived neutrophils",
+          "paragraph_index": 79,
+          "matched_text": "bcl2fastq",
+          "paragraph_sha256": "cf43d68fadb315dbac3c2e655fe5033f94437e1c676b2c9612a1a25801efafb0"
+        }
+      ]
+    },
+    "P054": {
+      "role": "Environmental library demultiplexing",
+      "edition": "2.20.0",
+      "use_summary": "Demultiplexed Illumina libraries with bcl2fastq2 2.20.0 before processing the resulting reads with fastp.",
+      "scope": "The run folder, sample sheet and licensed execution environment are unavailable for this review.",
+      "pmcid": "PMC12823411",
+      "doi": "10.1038/s41586-025-09794-2",
+      "xml_sha256": "36f1b5bf78bf819751b8224a4d682ab83afc0e2e87a1f6a821a53d0a531e80b2",
+      "primary": {
+        "section": "Methods / Short-read metagenomic library preparation, sequencing and processing",
+        "paragraph_index": 50,
+        "matched_text": "bcl2fastq2",
+        "paragraph_sha256": "b2859aeaa2b70e3b9ff15715fd4aa81e09981b759f7d3fc879d448560d0823b6"
+      },
+      "paragraphs": [
+        {
+          "section": "Methods / Short-read metagenomic library preparation, sequencing and processing",
+          "paragraph_index": 50,
+          "matched_text": "bcl2fastq2",
+          "paragraph_sha256": "b2859aeaa2b70e3b9ff15715fd4aa81e09981b759f7d3fc879d448560d0823b6"
+        }
+      ]
+    },
+    "P056": {
+      "role": "NovaSeq base-call conversion",
+      "edition": "2.19.1.403; 2.20.0.422",
+      "use_summary": "Converted NovaSeq 6000 raw sequencing data to FASTQ using the two reported bcl2fastq versions 2.19.1.403 and 2.20.0.422 within the HOLMES workflow.",
+      "scope": "Both releases are stated in the primary paragraph; the version used for each sample is unresolved. The reported .cblc spelling is not silently treated as a verified file-format declaration. Alignment, SNV/indel calling, annotation and copy-number analyses are separate.",
+      "pmcid": "PMC12804087",
+      "doi": "10.1038/s41586-025-09762-w",
+      "xml_sha256": "43adc653ca98d1d5fb7e866c3e0a89012be1b89f976d820602daa093783ac737",
+      "primary": {
+        "section": "Methods / INCISE adenoma tissue processing and DNA sequencing",
+        "paragraph_index": 54,
+        "matched_text": "Bcl2fastq",
+        "paragraph_sha256": "0b3c503dccf440245f908fbb98e94ec29c2cdba1c9f306c800633d8b361b1f02"
+      },
+      "paragraphs": [
+        {
+          "section": "Methods / INCISE adenoma tissue processing and DNA sequencing",
+          "paragraph_index": 54,
+          "matched_text": "Bcl2fastq",
+          "paragraph_sha256": "0b3c503dccf440245f908fbb98e94ec29c2cdba1c9f306c800633d8b361b1f02"
+        }
+      ]
+    },
+    "P063": {
+      "role": "Initial sequence processing",
+      "edition": null,
+      "use_summary": "Reported bcl2fastq upstream of Cell Ranger multi processing for GEX, antibody-capture and VDJ libraries.",
+      "scope": "The paper calls this base-calling, but that wording alone does not establish an independent raw-image base-caller or specific conversion settings. No bcl2fastq release is given. Cell Ranger remains excluded by the user; Seurat HTO/pHLA cell demultiplexing is a separate later operation.",
+      "pmcid": "PMC12872466",
+      "doi": "10.1038/s41586-025-09932-w",
+      "xml_sha256": "ec0dcdc2560ab96a668871d969a4d02fc07a641b5d6b9bf9116358f9ed1b5e51",
+      "primary": {
+        "section": "Methods / Single-cell multiomics",
+        "paragraph_index": 23,
+        "matched_text": "bcl2fastq",
+        "paragraph_sha256": "b0cd97817c1ce4c99562a2841e661eed380739caab9b75298474d78b036fc4c1"
+      },
+      "paragraphs": [
+        {
+          "section": "Methods / Single-cell multiomics",
+          "paragraph_index": 23,
+          "matched_text": "bcl2fastq",
+          "paragraph_sha256": "b0cd97817c1ce4c99562a2841e661eed380739caab9b75298474d78b036fc4c1"
+        }
+      ]
+    },
+    "P065": {
+      "role": "Read demultiplexing",
+      "edition": "2.20",
+      "use_summary": "Demultiplexed sequencing reads using bcl2fastq 2.20 before Trim Galore and custom-reference bwa-mem2 processing.",
+      "scope": "No exact 2.20 patch, sample sheet, mismatch allowance or index-orientation policy is supplied. Trimming, alignment, duplicate removal, blacklist filtering and deepTools normalization are separate.",
+      "pmcid": "PMC10830415",
+      "doi": "10.1038/s41586-023-06936-2",
+      "xml_sha256": "644c378b160cecd1c5249fcf19e7cab7ce35e80822d0182a54998f83e8084a83",
+      "primary": {
+        "section": "Methods / OmniATAC-seq",
+        "paragraph_index": 70,
+        "matched_text": "bcl2fastq",
+        "paragraph_sha256": "3a035f26078e3a958e2dcb78ae008ae23f243e96006b2f1b2aecbdab7ea0b736"
+      },
+      "paragraphs": [
+        {
+          "section": "Methods / OmniATAC-seq",
+          "paragraph_index": 70,
+          "matched_text": "bcl2fastq",
+          "paragraph_sha256": "3a035f26078e3a958e2dcb78ae008ae23f243e96006b2f1b2aecbdab7ea0b736"
+        },
+        {
+          "section": "Methods / ChIP–seq",
+          "paragraph_index": 72,
+          "matched_text": "bcl2fastq",
+          "paragraph_sha256": "2ab7a0d3bda3a16f35369efbaae27bddcd7b038c065a055e3af7b24118d9f0fc"
+        }
+      ]
+    },
+    "P099": {
+      "role": "Barcode mismatch handling",
+      "edition": "2.19.0.316",
+      "use_summary": "Converted base calls to FASTQ and demultiplexed them with bcl2fastq 2.19.0.316 while allowing one mismatched barcode base.",
+      "scope": "The paper describes the allowance as edit distance less than two; that wording does not establish insertion/deletion matching semantics. Cell selection, read subsampling, peak calling and HTSeq-based peak-count construction are separate downstream steps.",
+      "pmcid": "PMC10703679",
+      "doi": "10.1038/s41588-023-01572-y",
+      "xml_sha256": "eb2af1feea6cbbccd75e0e99e1a39b2be97ea787209a11a517023a41e02429d5",
+      "primary": {
+        "section": "Methods / Data processing for EasySci-ATAC",
+        "paragraph_index": 43,
+        "matched_text": "bcl2fastq",
+        "paragraph_sha256": "a6283b7cfb58a890415789418c2a875d69dedfa8b6ee1463288951ab75ef2fb3"
+      },
+      "paragraphs": [
+        {
+          "section": "Methods / Data processing for EasySci-ATAC",
+          "paragraph_index": 43,
+          "matched_text": "bcl2fastq",
+          "paragraph_sha256": "a6283b7cfb58a890415789418c2a875d69dedfa8b6ee1463288951ab75ef2fb3"
+        }
+      ]
+    },
+    "P169": {
+      "role": "MPRA library conversion",
+      "edition": null,
+      "use_summary": "Converted raw MPRA sequencing data to FASTQ using bcl2fastq before MPRAflow barcode association and counting.",
+      "scope": "The release and conversion/index settings are unstated. Library-adapter editing, perfect-match probe association, barcode filtering and MPRAnalyze statistical models are separate from bcl2fastq.",
+      "pmcid": "PMC11525171",
+      "doi": "10.1038/s41588-024-01900-w",
+      "xml_sha256": "35e6eef968caa63cd301d6867f6353d88441df9bd960be9d32288a4e86561782",
+      "primary": {
+        "section": "Methods / MPRAs / Data analyses",
+        "paragraph_index": 30,
+        "matched_text": "bcl2fastq",
+        "paragraph_sha256": "b3e7885ec3a397ab8e6e2ae833ffda5a6b9253eaa59c83eed26a0c7bfc1d56e7"
+      },
+      "paragraphs": [
+        {
+          "section": "Methods / MPRAs / Data analyses",
+          "paragraph_index": 30,
+          "matched_text": "bcl2fastq",
+          "paragraph_sha256": "b3e7885ec3a397ab8e6e2ae833ffda5a6b9253eaa59c83eed26a0c7bfc1d56e7"
+        }
+      ]
+    },
+    "P228": {
+      "role": "Index mismatch handling",
+      "edition": "2.20",
+      "use_summary": "Converted NovaSeq BCL data to FASTQ and demultiplexed paired-end RNA-seq with bcl2fastq 2.20, allowing one index mismatch.",
+      "scope": "Image analysis/base calling is separately attributed to NovaSeq Control software. The exact bcl2fastq patch, sample sheet, orientation and cycle masks are unstated. Trimming, STAR alignment, featureCounts, DESeq2 and g:Profiler are separate.",
+      "pmcid": "PMC12696504",
+      "doi": "10.1016/j.ajhg.2025.07.020",
+      "xml_sha256": "c548343d1317fbd6fcf857ffcd429bb3b2cc4bdc89d0f77206c0589eb4c35ee2",
+      "primary": {
+        "section": "Material and methods / Bulk RNA-seq and RT-qPCR",
+        "paragraph_index": 14,
+        "matched_text": "bcl2fastq",
+        "paragraph_sha256": "01517774821f1b2b595af4e11306edaf2d8d84b7b27e4c8259c79df66d3df8e2"
+      },
+      "paragraphs": [
+        {
+          "section": "Material and methods / Bulk RNA-seq and RT-qPCR",
+          "paragraph_index": 14,
+          "matched_text": "bcl2fastq",
+          "paragraph_sha256": "01517774821f1b2b595af4e11306edaf2d8d84b7b27e4c8259c79df66d3df8e2"
+        }
+      ]
+    }
+  }
+}

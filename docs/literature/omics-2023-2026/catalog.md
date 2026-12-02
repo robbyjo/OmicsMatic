@@ -1,3 +1,17 @@
+# HaploReg variant annotation and linkage disequilibrium
+
+250 papers · 215 validated tool families (41 native, 174 upstream) · 2,353 reviewed uses · 410 pending uses · 225 missing labels.
+
+HaploReg v4.2 supplies variant annotations, chromatin states, gene distances and population-specific LD through the Broad service or a verified saved response. Unreported LD pairs retain missing values.
+
+**Warnings and required actions**
+
+Inspect queries.tsv, pairs.tsv and WARNINGS.md. An absent LD pair cannot establish zero correlation. For restricted access use a matching HaploReg snapshot or skip the lookup. bcl2fastq conversion remains skipped.
+
+[Command and comparison results](../../haploreg.md)
+
+---
+
 # Picard variant liftover and alignment workflows
 
 250 papers · 214 validated tool families (41 native, 173 upstream) · 2,351 reviewed uses · 410 pending uses · 226 missing labels.
@@ -852,6 +866,7 @@ Nature · 2025-12-17 · [DOI](https://doi.org/10.1038/s41586-025-09887-y) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| bcl2fastq | Used Bcl2fastq2 2.17 to demultiplex a NovaSeq S2 run. A separate NovaSeq X Plus workflow named Bcl2fastq2 without an edition. | Methods / Astrocyte ribosome-associated mRNA isolation, RNA-seq and analysis |
 | cell2location | Spatial cell-type deconvolution. | Methods / Spatial transcriptomics analysis |
 | Cell Ranger | Aligned sample snRNA-seq FASTQs with CellRanger against mm10-2020-A before independent cell/gene QC and analysis. | Methods / snRNA-seq data analysis |
 | DIA-NN | Data-independent acquisition proteomic quantification. | Methods / CCN1 co-immunoprecipitation / Proteomic data analysis |
@@ -1875,6 +1890,7 @@ Nature · 2025-12-03 · [DOI](https://doi.org/10.1038/s41586-025-09794-2) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| bcl2fastq | Demultiplexed Illumina libraries with bcl2fastq2 2.20.0 before processing the resulting reads with fastp. | Methods / Short-read metagenomic library preparation, sequencing and processing |
 | Cutadapt | Adapter trimming. | Methods / Bacterial and eukaryotic rRNA gene operon library preparation, sequencing and processing |
 | DIAMOND | Searched predicted proteins against curated NarG/NxrA and AmoA/PmoA protein sets using DIAMOND2.1.8 with a reported score cutoff of100, before alignment-score-ratio selection of true-positive sequences and construction of GraftM search packages. | Methods / Gene-centric investigation of short-read metagenomes |
 | fastp | Preprocessed paired-end short-read metagenomes with fastp 0.23.2, including PE adapter detection, overlap correction, right-side quality cutting, quality/length filtering and deduplication. | Methods / Short-read metagenomic library preparation, sequencing and processing |
@@ -2206,6 +2222,7 @@ Nature Genetics · 2024-12-03 · [DOI](https://doi.org/10.1038/s41588-024-02019-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| HaploReg | Used HaploReg to examine the regulatory chromatin at rs6751481 and rs74258942. Reported a blood-associated promoter and enhancer, respectively. | Results / trans-sQTLs are highly cell-type-specific |
 | BCFtools | Variant manipulation, calling, normalization and filtering. | Methods / Genotype data processing and QC |
 | BEDTools | Overlapping exons were merged before calculating the percentage of exonic bases covered by sequencing reads. | Methods / Quantification of mRNA AS |
 | Cell Ranger | Reported Cell Ranger v7.0.1 in the initial pooled 5-prime RNA-seq processing/QC workflow with DRAGEN and Freemuxlet, using GRCh38/GENCODE32. A Cell Ranger barcode whitelist was reused for separate STARsolo splicing alignment. | Methods / scRNA-seq data processing and QC |
@@ -4080,6 +4097,7 @@ Nature Genetics · 2024-09-16 · [DOI](https://doi.org/10.1038/s41588-024-01900-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| HaploReg | Obtained gene distances from HaploReg 4.1 for the colorectal cancer effector-gene prioritization. | Methods / Gene evidence |
 | bcl2fastq | Converted raw MPRA sequencing data to FASTQ using bcl2fastq before MPRAflow barcode association and counting. | Methods / MPRAs / Data analyses |
 | cooltools | Chromosome conformation analysis. | Methods / Micro-C |
 | Enrichr | Gene-set enrichment. | Methods / Gene evidence |
@@ -4509,6 +4527,7 @@ American Journal of Human Genetics · 2024-11-01 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| HaploReg | Reported HaploReg 4.2 r² of zero for rs10494217 and rs4659153. The study separately reported r² of 0.03 in its Finnish METSIM cohort. | Discussion |
 | CADD | Reported a database-derived value of 25.7 for rs10494217, labeled CADD-SV in the source, as one component of TBX15 variant interpretation. | Results / Identification of an abdominal obesity GWAS missense variant within a unique adipocyte marker gene |
 | CELLECT | Cell-type enrichment of GWAS. | Methods / Prioritizing adipose cell types based on enriched heritability of abdominal obesity |
 | CELLEX | Cell expression specificity estimation. | Methods / Prioritizing adipose cell types based on enriched heritability of abdominal obesity |

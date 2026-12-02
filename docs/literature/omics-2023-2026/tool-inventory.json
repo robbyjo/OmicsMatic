@@ -17751,17 +17751,19 @@
   {
     "id": "bcl2fastq",
     "name": "bcl2fastq",
-    "pattern": "(?<![A-Za-z0-9_])(?:bcl2fastq)(?![A-Za-z0-9_])",
+    "pattern": "(?<!\\w)bcl[-_ ]?2[-_ ]?fastq(?:2)?(?!\\w)",
     "role": "Base-call conversion and sample demultiplexing",
     "current_coverage": "missing",
     "existing_source": null,
-    "coverage_note": "The separate Illumina license and instrument/data requirements are unresolved. Runtime analysis is skipped and this tool remains missing.",
-    "paper_count": 10,
+    "coverage_note": "Twelve papers name bcl2fastq or Bcl2fastq2. Original converter execution is skipped. Supply an eligible licensed installation, an instrument run folder and its sample sheet before conversion.",
+    "paper_count": 12,
     "papers": [
+      "P005",
       "P032",
       "P037",
       "P050",
       "P051",
+      "P054",
       "P056",
       "P063",
       "P065",
@@ -17780,8 +17782,23 @@
     "runtime_admission_available": false,
     "runtime_analysis_status": "skipped-license-and-instrument-requirements-unresolved",
     "workflow_validation": "bcl2fastq-runtime-policy.json",
-    "implementation_scope": "Runtime analysis is SKIPPED while the separate Illumina license and instrument/data requirements are unresolved. No bcl2fastq software was downloaded, installed or executed, and no native converter is claimed. Required action: obtain a permitted installation, confirm applicable license and instrument/data eligibility, and supply the exact release, run folder and sample sheet before runtime admission. General download/install authorization and the earlier FIMO research-use answer do not establish these separate requirements. The ten reviewed uses retain reported releases, the unresolved literal V3 label, mismatch allowances and unstated index/cycle policies. Instrument base calling, FASTQ conversion, barcode demultiplexing and later cell/hashtag processing remain distinct. The tool remains missing; Cell Ranger remains excluded. Read BCL2FASTQ_RUNTIME_STATUS.md.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_scope": "Twelve papers name bcl2fastq or Bcl2fastq2. Original converter execution is skipped. Supply an eligible licensed installation, an instrument run folder and its sample sheet before conversion.",
+    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
+    "source_role_qualification": "docs/literature/haploreg/BCL2FASTQ-SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P005": "Keep the two instrument descriptions and edition attribution distinct. No licensed converter was executed.",
+      "P032": "Do not substitute a different 2.19 patch or 2.20 without an explicit version choice. The sample sheet, cycle masks and other conversion/demultiplexing settings are unstated. Cutadapt trimming, Bowtie2 alignment, spike-in scaling and peak calling are separate.",
+      "P037": "No release, sample-sheet layout, index-orientation rule or mismatch allowance is specified. Trim Galore quality/adapter processing and removal of human-mapping reads are downstream operations.",
+      "P050": "The literal reported V3 identifier remains unresolved; it is not silently mapped to bcl2fastq 2.20 or to BCL Convert. The downstream pipeline name and its trimming, alignment, duplicate merging, peak calling and differential analyses are separate.",
+      "P051": "The paragraph does not resolve which libraries used each historical component or supply sample sheets and cycle/index policies. Cutadapt, FastQC, RSEM and differential-expression tools are separate. Mixed historical wording is retained rather than reconstructed as one certified execution chain.",
+      "P054": "The run folder, sample sheet and licensed execution environment are unavailable for this review.",
+      "P056": "Both releases are stated in the primary paragraph; the version used for each sample is unresolved. The reported .cblc spelling is not silently treated as a verified file-format declaration. Alignment, SNV/indel calling, annotation and copy-number analyses are separate.",
+      "P063": "The paper calls this base-calling, but that wording alone does not establish an independent raw-image base-caller or specific conversion settings. No bcl2fastq release is given. Cell Ranger remains excluded by the user; Seurat HTO/pHLA cell demultiplexing is a separate later operation.",
+      "P065": "No exact 2.20 patch, sample sheet, mismatch allowance or index-orientation policy is supplied. Trimming, alignment, duplicate removal, blacklist filtering and deepTools normalization are separate.",
+      "P099": "The paper describes the allowance as edit distance less than two; that wording does not establish insertion/deletion matching semantics. Cell selection, read subsampling, peak calling and HTSeq-based peak-count construction are separate downstream steps.",
+      "P169": "The release and conversion/index settings are unstated. Library-adapter editing, perfect-match probe association, barcode filtering and MPRAnalyze statistical models are separate from bcl2fastq.",
+      "P228": "Image analysis/base calling is separately attributed to NovaSeq Control software. The exact bcl2fastq patch, sample sheet, orientation and cycle masks are unstated. Trimming, STAR alignment, featureCounts, DESeq2 and g:Profiler are separate."
+    }
   },
   {
     "id": "sift",
@@ -43064,25 +43081,32 @@
   {
     "id": "haploreg",
     "name": "HaploReg",
-    "pattern": "(?<![A-Za-z0-9_])HaploReg(?![A-Za-z0-9_])",
+    "pattern": "(?<!\\w)Haplo[- ]?Reg(?!\\w)",
     "role": "Variant functional annotation, gene-distance lookup and LD resource queries",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Source-reviewed software/resource use only; no integration or runtime result is established for this family. Keep each reported release, data snapshot, analysis and data-reuse role distinct. Supply the exact permitted prerequisites before dependent analysis; SKIP3 skips unavailable/forbidden requirements and FAIL2 admits no complete result. No author input, setting or output is inferred.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/HaploRegToolsCli.java",
+    "coverage_note": "HaploReg v4.2 supplies variant annotations, chromatin states, gene distances and population-specific LD through the Broad service or a verified saved response. Unreported LD pairs retain missing values.",
     "paper_count": 3,
     "papers": [
       "P073",
       "P169",
       "P192"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Source-reviewed software/resource use only; no integration or runtime result is established for this family. Keep each reported release, data snapshot, analysis and data-reuse role distinct. Supply the exact permitted prerequisites before dependent analysis; SKIP3 skips unavailable/forbidden requirements and FAIL2 admits no complete result. No author input, setting or output is inferred.",
-    "validation_note": "All250 primary sources searched; use-specific roles, versions and reported settings reviewed. No runtime/implementation credit.",
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/HaploRegToolsCli.java",
+    "implementation_scope": "HaploReg v4.2 supplies variant annotations, chromatin states, gene distances and population-specific LD through the Broad service or a verified saved response. Unreported LD pairs retain missing values.",
+    "validation_note": "All 262 variant rows matched the independent Broad HTML views. Four population profiles and annotation-only lookups matched saved-source replay.",
     "source_roles_reviewed": 3,
     "new_scoped_integration_credit": 0,
     "whole_tool_qualified": false,
-    "whole_paper_reproduced": false
+    "whole_paper_reproduced": false,
+    "workflow_qualification": "docs/literature/haploreg/QUALIFICATION.json",
+    "source_role_qualification": "docs/literature/haploreg/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P073": "The release and epigenome query settings are unspecified. The v4.2 comparison resolves individual epigenomes and both chromatin models. The paper's fine-mapping and LD estimates are separate evidence.",
+      "P169": "The tested service is 4.2. A 4.1 distance table, the original query list, and the gene annotation choice are needed to reproduce the reported distances.",
+      "P192": "The article does not give the HaploReg population. In the EUR control the variants are 304,605 bp apart on hg38 and the source returned no pair. The command leaves its r² missing."
+    }
   },
   {
     "id": "idep",

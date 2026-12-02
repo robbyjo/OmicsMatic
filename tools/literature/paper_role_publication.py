@@ -34,7 +34,7 @@ def add_paper_rows(markdown, name, roles):
 
 
 def publish_review_views(before, meta, papers, tools, summary, groups, previous_name, notice):
-    """Refresh current Markdown and browser views for one reviewed family, including name collisions."""
+    """Refresh paper and tool views. A shared prior name can split into multiple reviewed tools."""
     title, counts, detail, action, guide, notice_id, preceding_id = notice
     header = f"# {title}\n\n{counts}.\n\n{detail}\n\n**Warnings and required actions**\n\n{action}\n\n[Command and comparison results](../../{guide})\n\n---\n\n"
     changed = {}
@@ -43,7 +43,7 @@ def publish_review_views(before, meta, papers, tools, summary, groups, previous_
         if name == meta[5]:
             sections = re.split(r"(?m)(?=^## P\d{3}:)", body)
             for tool, roles in groups:
-                if tool["name"] != previous_name:
+                if previous_name is not None and tool["name"] != previous_name:
                     for i, section in enumerate(sections):
                         if section[3:7] in roles:
                             sections[i], n = re.subn(r"(?m)^\| "+re.escape(previous_name)+r" \|", "| "+tool["name"]+" |", section)
@@ -52,9 +52,16 @@ def publish_review_views(before, meta, papers, tools, summary, groups, previous_
             for tool, roles in groups:
                 body = add_paper_rows(body, tool["name"], roles)
         if name == meta[6]:
-            rows = [f'| {t["name"]} | {len(roles)} | {t["implementation_status"]} | {t["implementation_scope"]} |' for t,roles in groups]
-            body, n = re.subn(r"(?m)^\| "+re.escape(previous_name)+r" \|[^\r\n]*", lambda _:"\n".join(rows), body)
-            require(n == 1, "Missing prior implementation-plan row")
+            replacements = {}
+            for t, roles in groups:
+                old_name = previous_name or t["name"]
+                replacements.setdefault(old_name, []).append(f'| {t["name"]} | {len(roles)} | {t["implementation_status"]} | {t["implementation_scope"]} |')
+            for old_name, rows in replacements.items():
+                body, n = re.subn(r"(?m)^\| "+re.escape(old_name)+r" \|[^\r\n]*", lambda _:"\n".join(rows), body)
+                if n==0 and previous_name is None:
+                    table_header=r"(?m)^(\| Tool \| Papers \| Current implementation \| Scope and remaining work \|\r?\n\| --- \| ---: \| --- \| --- \|)\r?$"
+                    body,n=re.subn(table_header,lambda m:m[1]+"\n"+"\n".join(rows),body)
+                require(n == 1, "Missing or ambiguous implementation-plan row for "+old_name)
         changed[name] = (header+body).encode()
     link = "https://github.com/robbyjo/OmicsMatic/blob/main/docs/"+guide
     aside = (f'<aside id="{notice_id}" class="azimuth-current-notice"><h2>{html.escape(title)}</h2><p>{html.escape(counts)}</p>'

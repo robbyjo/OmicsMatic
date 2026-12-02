@@ -1,3 +1,17 @@
+# HaploReg variant annotation and linkage disequilibrium
+
+250 papers · 215 validated tool families (41 native, 174 upstream) · 2,353 reviewed uses · 410 pending uses · 225 missing labels.
+
+HaploReg v4.2 supplies variant annotations, chromatin states, gene distances and population-specific LD through the Broad service or a verified saved response. Unreported LD pairs retain missing values.
+
+**Warnings and required actions**
+
+Inspect queries.tsv, pairs.tsv and WARNINGS.md. An absent LD pair cannot establish zero correlation. For restricted access use a matching HaploReg snapshot or skip the lookup. bcl2fastq conversion remains skipped.
+
+[Command and comparison results](../../haploreg.md)
+
+---
+
 # Picard variant liftover and alignment workflows
 
 250 papers · 214 validated tool families (41 native, 173 upstream) · 2,351 reviewed uses · 410 pending uses · 226 missing labels.

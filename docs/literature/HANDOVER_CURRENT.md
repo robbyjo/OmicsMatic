@@ -1,11 +1,14 @@
 # Omics toolbox handover, 2026-12-02
 
 The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and
-AJHG (75). Of 2,761 paper–tool records, 2,351 have individually reviewed sources
-and 410 await review. There are **214 tool families with validated operations**,
-including 41 native Java implementations and 173 upstream integrations.
-The inventory lists 459 named tool labels, including 226 missing labels.
-[Catalog and counts](omics-2023-2026/README.md) · [Effective registry](picard-liftover/REGISTRY.json)
+AJHG (75). Of 2,763 paper–tool records, 2,353 have individually reviewed sources
+and 410 await review. There are **215 tool families with validated operations**,
+including 41 native Java implementations and 174 upstream integrations.
+The inventory lists 459 named tool labels, including 225 missing labels.
+[Catalog and counts](omics-2023-2026/README.md) · [Effective registry](haploreg/REGISTRY.json)
+
+The HaploReg v4.2 command supports live and offline GWAS annotation, gene distance and LD lookup. All 262 returned variant records matched separate Broad HTML views. The P073 splicing variants have different chromatin annotations across blood epigenomes. The P192 pair was absent from the EUR output at the tested threshold, so its numeric LD remains missing. The historical v4.1 gene-distance lookup in P169 is still open. Two additional papers using the Bcl2fastq2 spelling bring that converter to 12 reviewed papers. The Illumina runtime remains skipped pending eligible inputs and infrastructure.
+[HaploReg guide and required actions](../haploreg.md) · [Validation](haploreg/QUALIFICATION.json) · [Reference recovery](haploreg/REFERENCE-GCS.json) · [Illumina converter status](BCL2FASTQ_RUNTIME_STATUS.md)
 
 The 35 Picard records now have paper-specific roles. A previously missed brain-QTL paper names PicardTools for both DNA duplicate removal and RNA quality metrics. P216 ran DownsampleSam through GATK. P218 describes an aggregated BAM without naming a standalone Picard command.
 

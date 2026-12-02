@@ -1,0 +1,131 @@
+{
+  "profiles": {
+    "annotations": {
+      "result_records": 4,
+      "html_variant_comparisons": 4,
+      "gene_records_compared": 8,
+      "chromatin_records_compared": 198,
+      "blood_t_cell_core_states": {
+        "rs6751481": {
+          "7_Enh": 5,
+          "2_TssAFlnk": 5
+        },
+        "rs74258942": {
+          "7_Enh": 1
+        }
+      },
+      "live_and_snapshot_tables_equal": true
+    },
+    "eur": {
+      "result_records": 55,
+      "html_variant_comparisons": 55,
+      "gene_records_compared": 0,
+      "chromatin_records_compared": 0,
+      "blood_t_cell_core_states": {},
+      "pairs": [
+        {
+          "query_rsid": "rs10494217",
+          "partner_rsid": "rs61806199",
+          "population": "EUR",
+          "minimum_r2": "0.80",
+          "status": "reported",
+          "r2": "1",
+          "dprime": "1",
+          "distance_hg38_bp": "19086"
+        },
+        {
+          "query_rsid": "rs10494217",
+          "partner_rsid": "rs4659153",
+          "population": "EUR",
+          "minimum_r2": "0.80",
+          "status": "not-returned-over-250kb-on-hg38",
+          "r2": "",
+          "dprime": "",
+          "distance_hg38_bp": "304605"
+        }
+      ],
+      "live_and_snapshot_tables_equal": true
+    },
+    "afr": {
+      "result_records": 34,
+      "html_variant_comparisons": 34,
+      "gene_records_compared": 0,
+      "chromatin_records_compared": 0,
+      "blood_t_cell_core_states": {},
+      "live_and_snapshot_tables_equal": true
+    },
+    "asn": {
+      "result_records": 155,
+      "html_variant_comparisons": 155,
+      "gene_records_compared": 0,
+      "chromatin_records_compared": 0,
+      "blood_t_cell_core_states": {},
+      "pairs": [
+        {
+          "query_rsid": "rs6751481",
+          "partner_rsid": "rs74258942",
+          "population": "ASN",
+          "minimum_r2": "0.20",
+          "status": "reported",
+          "r2": "0.35",
+          "dprime": "0.91",
+          "distance_hg38_bp": "36158"
+        }
+      ],
+      "live_and_snapshot_tables_equal": true
+    },
+    "amr": {
+      "result_records": 14,
+      "html_variant_comparisons": 14,
+      "gene_records_compared": 0,
+      "chromatin_records_compared": 0,
+      "blood_t_cell_core_states": {},
+      "live_and_snapshot_tables_equal": true
+    }
+  },
+  "negative_controls": {
+    "forbidden": 3,
+    "absent": 3,
+    "wrong-threshold": 2,
+    "manifest-digest": 2,
+    "malformed-id": 2,
+    "partial-missing": 3,
+    "tampered": 2,
+    "changed-schema": 2,
+    "incorrect-id": 2
+  },
+  "missing_coordinate": {
+    "query_rsid": "rs6751481",
+    "variant": "rs201107526",
+    "chr_hg38": "",
+    "pos_hg38": "",
+    "ref": "AC",
+    "alt": "A",
+    "relationship": "proxy",
+    "r2": "0.34",
+    "dprime": "0.8",
+    "AFR": "0.62",
+    "AMR": "0.53",
+    "ASN": "0.68",
+    "EUR": "0.43",
+    "functional_annotation": "INT"
+  },
+  "jar_sha256": "9f57e2ba941c8d792b622529c0b633423b918c1a4e494583d0f8c0634e403e01",
+  "reference_objects": 26,
+  "java_regression": {
+    "tests": 2,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "source_sha256_lf": {
+    "src/main/java/org/jlinalg/cli/HaploRegToolsCli.java": "48993ce48e399e5bd2d91c39c93155a2b9a0cb48a6d498bdfe00fa19ade55fc6",
+    "src/main/java/org/jlinalg/cli/HaploRegSource.java": "741b15c108b1f4a0e97368321c27b117dcba46b15b7a136041753ac80b4350d1",
+    "src/test/java/org/jlinalg/cli/HaploRegToolsCliTest.java": "be180202d8f4f61e25714078ccbb495d99aa66353fa4ae5581eea3becb339fa7",
+    "tools/literature/haploreg/capture_public.py": "78558f1c3ad13683831878beba572cc85785c4991326a250faeb2d8ac59919ef",
+    "tools/literature/haploreg/compare_public.py": "ae38c15f2e3d0c2ef94adaf5216361f26731defdbac8f6bb9e866f073c371b2e",
+    "tools/literature/haploreg/epigenome_key.py": "ec0762401ceb6fd99a8575129a4aced2d4f5bf4509b9d212e3145c82e689a14a",
+    "tools/literature/haploreg/source_roles.py": "66e4a7d3962c1d55b32a244c38b007521cd4103c1eee4183b4016136affdc50f"
+  },
+  "scope": "HaploReg v4.2 through the Broad provider, including exact submitted population and threshold, independent HTML comparisons and byte-identical live and offline result tables. No v4.1 analysis or original cohort LD was validated."
+}

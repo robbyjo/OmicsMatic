@@ -8384,7 +8384,14 @@
       "use_summary": "Demultiplexed sequencing reads using bcl2fastq 2.20 before Trim Galore and custom-reference bwa-mem2 processing.",
       "implementation_scope_note": "No exact 2.20 patch, sample sheet, mismatch allowance or index-orientation policy is supplied. Trimming, alignment, duplicate removal, blacklist filtering and deepTools normalization are separate.",
       "version_reported_near_name": "2.20",
-      "supporting_evidence": []
+      "supporting_evidence": [
+        {
+          "section": "Methods / ChIP–seq",
+          "paragraph_index": 72,
+          "matched_text": "bcl2fastq",
+          "paragraph_sha256": "2ab7a0d3bda3a16f35369efbaae27bddcd7b038c065a055e3af7b24118d9f0fc"
+        }
+      ]
     },
     {
       "pmcid": "PMC10703679",
@@ -17299,7 +17306,7 @@
       "evidence_paragraph_sha256": "e46749808900228b1967ad237f84607d0bae5416bec6d8c66a64bb112160cc47",
       "version_reported_near_name": null,
       "usage_context": "resource-query-description",
-      "use_summary": "Examined HaploReg functional annotations for rs6751481 and rs74258942, reporting blood-specific promoter and enhancer overlaps respectively. The HaploReg release and full query settings are not reported at this anchor; coloc and SuSiE results in the paragraph are separate methods.",
+      "use_summary": "Used HaploReg to examine the regulatory chromatin at rs6751481 and rs74258942. Reported a blood-associated promoter and enhancer, respectively.",
       "reported_settings": {
         "variants": [
           "rs6751481",
@@ -17311,14 +17318,8 @@
         },
         "release": null
       },
-      "supporting_evidence": [
-        {
-          "paragraph_index": 21,
-          "section": "Results / trans-sQTLs are highly cell-type-specific",
-          "paragraph_sha256": "e46749808900228b1967ad237f84607d0bae5416bec6d8c66a64bb112160cc47"
-        }
-      ],
-      "implementation_scope_note": "Source-reviewed software/resource use only; no integration or runtime result is established for this family. Keep each reported release, data snapshot, analysis and data-reuse role distinct. Supply the exact permitted prerequisites before dependent analysis; SKIP3 skips unavailable/forbidden requirements and FAIL2 admits no complete result. No author input, setting or output is inferred.",
+      "supporting_evidence": [],
+      "implementation_scope_note": "The release and epigenome query settings are unspecified. The v4.2 comparison resolves individual epigenomes and both chromatin models. The paper's fine-mapping and LD estimates are separate evidence.",
       "uncertainties": [
         "Exact executed source/deployed server, complete author inputs and unreported caller settings remain unknown."
       ]
@@ -17333,19 +17334,13 @@
       "evidence_paragraph_sha256": "232c64703d45d46b578f47a31a6252c32c11565c6cce0f9925a60e214091be0c",
       "version_reported_near_name": "4.1",
       "usage_context": "resource-query-description",
-      "use_summary": "Obtained gene-distance information from HaploReg4.1 for candidate-gene evidence. The exact queried variant list and full lookup settings are not recovered.",
+      "use_summary": "Obtained gene distances from HaploReg 4.1 for the colorectal cancer effector-gene prioritization.",
       "reported_settings": {
         "information": "gene distance",
         "exact_query_settings": null
       },
-      "supporting_evidence": [
-        {
-          "paragraph_index": 49,
-          "section": "Methods / Gene evidence",
-          "paragraph_sha256": "232c64703d45d46b578f47a31a6252c32c11565c6cce0f9925a60e214091be0c"
-        }
-      ],
-      "implementation_scope_note": "Source-reviewed software/resource use only; no integration or runtime result is established for this family. Keep each reported release, data snapshot, analysis and data-reuse role distinct. Supply the exact permitted prerequisites before dependent analysis; SKIP3 skips unavailable/forbidden requirements and FAIL2 admits no complete result. No author input, setting or output is inferred.",
+      "supporting_evidence": [],
+      "implementation_scope_note": "The tested service is 4.2. A 4.1 distance table, the original query list, and the gene annotation choice are needed to reproduce the reported distances.",
       "uncertainties": [
         "Exact executed source/deployed server, complete author inputs and unreported caller settings remain unknown."
       ]
@@ -17360,7 +17355,7 @@
       "evidence_paragraph_sha256": "5da9723011711c6172aa1dedf3e48b059003168e6c8a65e7de05c3ccc627ad5f",
       "version_reported_near_name": "4.2",
       "usage_context": "resource-query-description",
-      "use_summary": "Used HaploReg4.2 for the reported R-squared=0 LD comparison between TBX15 rs10494217 and rs4659153. The Finns/METSIM R-squared=0.03 comparison and earlier Inuit selection results are distinct; they are not HaploReg outputs from the same population.",
+      "use_summary": "Reported HaploReg 4.2 r² of zero for rs10494217 and rs4659153. The study separately reported r² of 0.03 in its Finnish METSIM cohort.",
       "reported_settings": {
         "variants": [
           "rs10494217",
@@ -17370,14 +17365,8 @@
         "reported_METSIM_R_squared": 0.03,
         "HaploReg_reference_population": null
       },
-      "supporting_evidence": [
-        {
-          "paragraph_index": 54,
-          "section": "Discussion",
-          "paragraph_sha256": "5da9723011711c6172aa1dedf3e48b059003168e6c8a65e7de05c3ccc627ad5f"
-        }
-      ],
-      "implementation_scope_note": "Source-reviewed software/resource use only; no integration or runtime result is established for this family. Keep each reported release, data snapshot, analysis and data-reuse role distinct. Supply the exact permitted prerequisites before dependent analysis; SKIP3 skips unavailable/forbidden requirements and FAIL2 admits no complete result. No author input, setting or output is inferred.",
+      "supporting_evidence": [],
+      "implementation_scope_note": "The article does not give the HaploReg population. In the EUR control the variants are 304,605 bp apart on hg38 and the source returned no pair. The command leaves its r² missing.",
       "uncertainties": [
         "Exact executed source/deployed server, complete author inputs and unreported caller settings remain unknown."
       ]
@@ -42844,6 +42833,31 @@
       "evidence_paragraph_sha256": "209e8a8961cced5db214cc1e481243ff70faf79a983f23cf9d5d533970cd5306",
       "use_summary": "Removed duplicate reads after BWA alignment in the cucumber variant pipeline, before variant calling with GATK.",
       "implementation_scope_note": "The historical Picard edition and the downstream variant calls are separate validation targets.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC12823418",
+      "doi": "10.1038/s41586-025-09887-y",
+      "tool_id": "bcl2fastq",
+      "evidence_paragraph_sha256": "0cb6d76dcc92e6c109db0d80dcd45823d6975eda8372bd8f33bf7b6c97db04b8",
+      "use_summary": "Used Bcl2fastq2 2.17 to demultiplex a NovaSeq S2 run. A separate NovaSeq X Plus workflow named Bcl2fastq2 without an edition.",
+      "implementation_scope_note": "Keep the two instrument descriptions and edition attribution distinct. No licensed converter was executed.",
+      "supporting_evidence": [
+        {
+          "section": "Methods / Microglial bulk RNA-seq and analysis",
+          "paragraph_index": 62,
+          "matched_text": "Bcl2fastq2",
+          "paragraph_sha256": "c04dceb641cdf23cc5186092bff92c848a8dc59c4872088a000757fd4f6caad0"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC12823411",
+      "doi": "10.1038/s41586-025-09794-2",
+      "tool_id": "bcl2fastq",
+      "evidence_paragraph_sha256": "b2859aeaa2b70e3b9ff15715fd4aa81e09981b759f7d3fc879d448560d0823b6",
+      "use_summary": "Demultiplexed Illumina libraries with bcl2fastq2 2.20.0 before processing the resulting reads with fastp.",
+      "implementation_scope_note": "The run folder, sample sheet and licensed execution environment are unavailable for this review.",
       "supporting_evidence": []
     }
   ]
