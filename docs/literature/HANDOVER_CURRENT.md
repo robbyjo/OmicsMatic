@@ -37,7 +37,7 @@ The paper browser displays the reported edition and the available runtime for
 each. All 2,100 reviews preceding the GCTB checkpoint were preserved.
 [Paper-level records and warnings](omics-2023-2026/gctb-scoring-coverage.json)
 
-**Remaining work.** Review the remaining 642 paper–tool uses and implement the missing operations in order of impact. For P083, the scPoli atlas mapping and Mahalanobis uncertainty remain open. Verify the saved-reference model provenance for the three Alzheimer’s queries and the historical popV model ensemble before claiming study-specific results.
+**Remaining work.** Review the remaining 642 paper–tool uses and implement the missing operations in order of impact. GraphPad Prism has the largest missing-label paper count. Of its 47 paper records, three have an individual ledger review and 44 remain. Start with the [existing 47-paper Prism census](PRISM_SOURCE_CATALOG.md), identify which tests each paper attributes to Prism, and check those against the available native statistics. Keep unspecified model options explicit. For P083, the scPoli atlas mapping and Mahalanobis uncertainty remain open. Verify the saved-reference model provenance for the three Alzheimer’s queries and the historical popV model ensemble before claiming study-specific results.
 For DEPICT, the P035 annotation files, study-specific locus construction and
 P074's downstream clustering remain open. P105's GCTB 2.0 SBayesS
 genetic-architecture analysis needs separate qualification. The nf-core
