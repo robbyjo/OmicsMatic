@@ -1,0 +1,247 @@
+{
+  "P005": {
+    "tool_id": "harmony",
+    "edition": null,
+    "role": "Batch correction of mouse snRNA-seq",
+    "use_summary": "Harmony corrected batches after library normalization and log transformation. The retained dataset contained 230,620 nuclei from 35 samples for cell-type analysis.",
+    "scope": "The article leaves the engine and edition unspecified. This full dataset exceeds the current 100,000-observation command limit."
+  },
+  "P008": {
+    "tool_id": "harmony",
+    "edition": null,
+    "role": "Donor and species-specific embedding integration",
+    "use_summary": "Harmony integrated individual organs with theta zero, corrected donor or mouse effects separately by species, provided organoid embeddings for neighbourhood comparisons, and corrected donor effects in chromatin topic models.",
+    "scope": "Match the cell populations, donor variables and input representation for each analysis. The paper does not name the underlying package edition."
+  },
+  "P010": {
+    "tool_id": "harmony",
+    "edition": null,
+    "role": "Age-stratified T-cell integration in Seurat",
+    "use_summary": "The authors integrated blood T-cell samples within each age group using RunHarmony on PCs 1–20 with orig.ident. They used the resulting reduction for neighbours and UMAP and recalculated a T-cell subset embedding.",
+    "scope": "Use the Seurat grouping and PC range for each age group. The R package edition was unreported."
+  },
+  "P015": {
+    "tool_id": "harmony",
+    "edition": null,
+    "role": "Python integration by developmental stage and condition",
+    "use_summary": "The authors explicitly used harmonypy to integrate chick scRNA-seq across developmental stages and posterior neuruloid datasets across conditions before clustering.",
+    "scope": "The Python engine is identified. Its historical version, preprocessing and downstream clustering require separate inputs."
+  },
+  "P018": {
+    "tool_id": "harmony",
+    "edition": null,
+    "role": "Seurat integration of sequencing runs",
+    "use_summary": "Seurat IntegrateLayers used Harmony with the SCT assay to integrate runs before dimensional reduction and clustering.",
+    "scope": "Reproduce the SCT preprocessing and Seurat layer grouping before comparing with a supplied embedding."
+  },
+  "P021": {
+    "tool_id": "harmony",
+    "edition": "0.1 (first integration); Pegasus edition unreported",
+    "role": "Brain-bank and source correction",
+    "use_summary": "The authors describe Harmony 0.1 during atlas integration. In a separate Pegasus step they called pg.run_harmony on regressed PCs, grouped by Source, with 20 maximum iterations and 30 retained components.",
+    "scope": "The article describes the first analysis as canonical correlation analysis. Preserve that attribution; the separately specified Pegasus call has a distinct input and iteration setting."
+  },
+  "P024": {
+    "tool_id": "harmony",
+    "edition": null,
+    "role": "Sequencing-batch correction for hierarchical brain taxonomy",
+    "use_summary": "Harmony removed sequencing-batch effects. Corrected PCA embeddings supplied neighbourhood graphs across successive rounds of cell-class and subclass clustering.",
+    "scope": "Prepare HVGs and PCs for each clustering level. The paper leaves the Harmony release unspecified."
+  },
+  "P032": {
+    "tool_id": "harmony",
+    "edition": "0.1.1",
+    "role": "Donor correction of RNA and antibody data",
+    "use_summary": "Harmony corrected donor-associated variability after PCA of normalized RNA and antibody-derived tag data.",
+    "scope": "The paper specifies the historical package version. Match the modality and normalization before comparing coordinates."
+  },
+  "P039": {
+    "tool_id": "harmony",
+    "edition": "0.1.1",
+    "role": "Reference-based annotation of spatial cortical nuclei",
+    "use_summary": "The authors attributed label transfer from a published human cortex dataset to Harmony and plotted the resulting neuronal subtypes spatially.",
+    "scope": "Correction of supplied PCs alone does not perform the study’s reference label transfer."
+  },
+  "P040": {
+    "tool_id": "harmony",
+    "edition": "1.2.3",
+    "role": "Sample correction before lymph-node cell clustering",
+    "use_summary": "The authors used Harmony after PCA for sample batch correction and used the first 30 PCs in shared-nearest-neighbour clustering.",
+    "scope": "The reported release and the downstream clustering step require independent checks."
+  },
+  "P046": {
+    "tool_id": "harmony-imaging",
+    "edition": null,
+    "role": "Microscopy quantification of nuclear Ki67 puncta",
+    "use_summary": "Built-in Harmony software on the Opera Phenix Plus identified nuclei and quantified condensed Ki67 puncta in images.",
+    "scope": "This is Revvity high-content image analysis. The images, instrument workflow and applicable software are required."
+  },
+  "P048": {
+    "tool_id": "harmony",
+    "edition": null,
+    "role": "Sample-wise integration of tumour immune cells",
+    "use_summary": "The human scRNA-seq analysis used Scanpy’s Harmony implementation for sample-wise correction, followed by Leiden and UMAP. The mouse analysis repeated the human pipeline through Harmony correction.",
+    "scope": "Preserve the species-specific inputs. The underlying harmonypy version was unreported."
+  },
+  "P053": {
+    "tool_id": "harmony",
+    "edition": null,
+    "role": "Donor correction of neocortical multiome PCs",
+    "use_summary": "Harmony corrected donor effects in PCs from SCTransformed data. The first 20 PCs supplied a nearest-neighbour graph for Louvain clustering.",
+    "scope": "Provide the SCT-derived coordinates and donor labels. The graph and community detection follow integration."
+  },
+  "P064": {
+    "tool_id": "harmony",
+    "edition": null,
+    "role": "Alternative cross-species retinal integration",
+    "use_summary": "The authors repeated bipolar-cell orthotype analysis with Harmony, Liger and scVI as alternatives to Seurat, comparing shared and species-specific clusters.",
+    "scope": "This was a sensitivity analysis. Its historical parameters and edition were unspecified."
+  },
+  "P085": {
+    "tool_id": "harmony",
+    "edition": null,
+    "role": "Batch correction across four molecular analyses",
+    "use_summary": "The authors used Scanpy Harmony on snRNA-seq PCs, RunHarmony on sample-specific spatial-expression PCs, Harmony correction of module eigengenes by sequencing batch, and correction of protein-intensity PCs before clustering.",
+    "scope": "Keep the four representations and software contexts distinct. Module eigengene construction and spatial clustering have separate requirements."
+  },
+  "P087": {
+    "tool_id": "harmony",
+    "edition": "1.2.3 (human biopsy analysis)",
+    "role": "Integration of liver single-cell cohorts",
+    "use_summary": "Harmony integrated sketched human data before projection into the full dataset. A separate human biopsy analysis names R Harmony 1.2.3. Mouse data were reintegrated after ambient RNA removal and subsetting.",
+    "scope": "The version is explicit for the biopsy analysis. Sketch projection and mouse reanalysis require their corresponding upstream steps."
+  },
+  "P093": {
+    "tool_id": "harmony-pytorch",
+    "edition": "0.1.7",
+    "role": "Optional Harmony-PyTorch and kNN classifier",
+    "use_summary": "The authors used harmony.harmonize to embed query and reference cells jointly, followed by a kNN label classifier. They describe this GPU-enabled option as an addition to popV and explicitly limit its use across the manuscript.",
+    "scope": "Use Harmony-PyTorch 0.1.7 and the reference labels and classifier settings for the optional workflow."
+  },
+  "P094": {
+    "tool_id": "harmony",
+    "edition": null,
+    "role": "Correction of facial single-cell PCA embeddings",
+    "use_summary": "The authors corrected PCs with Harmony before constructing the neighbourhood graph, clustering with Leiden and visualizing the single-cell data.",
+    "scope": "The article names the algorithm without an edition. Neighbour graphs and clustering need separate reproduction."
+  },
+  "P100": {
+    "tool_id": "harmony",
+    "edition": null,
+    "role": "Liver single-cell integration before neighbourhood analysis",
+    "use_summary": "Within a Scanpy workflow the authors used 30 Harmony-corrected PCs to build neighbourhoods for Leiden clustering and UMAP.",
+    "scope": "The stated Scanpy version applies to the surrounding workflow. The Harmony engine version is unspecified."
+  },
+  "P104": {
+    "tool_id": "harmony",
+    "edition": null,
+    "role": "Hierarchical brain nucleus annotation",
+    "use_summary": "Harmony-corrected PCA embeddings provided neighbourhood graphs for hierarchical cell annotation. The investigators repeated the procedure after selecting variable genes within cell classes.",
+    "scope": "The article describes use of corrected representations. Recover the appropriate corrected PCs and annotations for each stage."
+  },
+  "P113": {
+    "tool_id": "harmony-imaging",
+    "edition": "4.8",
+    "role": "Image-based cytometry and nuclear segmentation",
+    "use_summary": "Harmony 4.8 quantified microscopy images from a Phenix screening microscope. The pipeline included background correction, nuclear segmentation and image measurements.",
+    "scope": "This is high-content image analysis. Its version number does not identify a single-cell batch-correction package."
+  },
+  "P117": {
+    "tool_id": "harmony",
+    "edition": "1.2.1",
+    "role": "Sex-stratified integration of adrenal spatial samples",
+    "use_summary": "Samples were merged, scaled and integrated within each sex group using Harmony 1.2.1. Fifteen corrected PCs were used for embedding and clustering.",
+    "scope": "Maintain the sex-specific analysis groups and recover the reported R edition for historical parity."
+  },
+  "P123": {
+    "tool_id": "harmony",
+    "edition": null,
+    "role": "PBMC integration for cell annotation in a GWAS follow-up",
+    "use_summary": "The authors applied Scanpy’s reported harmony_integrate function after expression PCA and used 30 adjusted components for dimensional reduction and PBMC annotation.",
+    "scope": "The article gives the wrapper spelling. Confirm its installed Scanpy and backend releases for exact replication."
+  },
+  "P145": {
+    "tool_id": "harmony",
+    "edition": "1.2.0",
+    "role": "Sample correction of neuronal-culture PCs",
+    "use_summary": "RunHarmony corrected sample-specific variability in PCs computed from residuals for 3,000 variable genes. The analysis used the leading corrected components downstream.",
+    "scope": "The source specifies the R package version and normalization. The current Python comparison uses its own implementation."
+  },
+  "P153": {
+    "tool_id": "harmony",
+    "edition": "1.2.0",
+    "role": "PBMC reference integration for cell-type annotation",
+    "use_summary": "The authors integrated PBMC cell-type information from the Healthy Hematopoiesis scRNA-seq reference using Harmony 1.2.0 before Seurat clustering.",
+    "scope": "The cited reference and labels are needed for annotation. The pancreatic-islet analysis is described separately."
+  },
+  "P161": {
+    "tool_id": "harmony",
+    "edition": "0.09 as printed",
+    "role": "Python batch correction in developing kidney cells",
+    "use_summary": "The paper reports HarmonyPy with default parameters in the Scanpy processing of developmental kidney scRNA-seq data.",
+    "scope": "The article prints version 0.09. Confirm the exact release before attempting a historical rerun."
+  },
+  "P165": {
+    "tool_id": "harmony",
+    "edition": null,
+    "role": "Integration of spatial transcriptomics slides",
+    "use_summary": "Harmony integrated individual slide objects into a merged Seurat representation before spatial clustering in the mouse colitis analysis.",
+    "scope": "Prepare the same slide and spot identities. The package edition and integration parameters are unspecified."
+  },
+  "P167": {
+    "tool_id": "harmony",
+    "edition": "0.1.1",
+    "role": "Lymphoma cell and spatial modality integration",
+    "use_summary": "R Harmony integrated samples in PCA space. A related analysis combined CosMx and single-nucleus data in a joint embedding and displayed both modalities together.",
+    "scope": "The PCA integration paragraph specifies 0.1.1. Cross-modality preparation and cell-state annotation are separate steps."
+  },
+  "P170": {
+    "tool_id": "harmony",
+    "edition": "0.1.0",
+    "role": "Joint correction for donor and batch",
+    "use_summary": "Harmony controlled donor and batch effects with a theta of one for each variable. The authors used the first 20 corrected PCs to derive continuous and cell-type-specific perturbation scores.",
+    "scope": "The reported implementation is historical R Harmony. Preserve both covariates and the subsequent regression model when reproducing the scores."
+  },
+  "P187": {
+    "tool_id": "harmony",
+    "edition": null,
+    "role": "Separate integration of RNA and chromatin embeddings",
+    "use_summary": "The authors integrated 50 RNA PCs with Harmony through Seurat IntegrateLayers and used Harmony on 50 LSI components for chromatin accessibility before weighted-nearest-neighbour integration.",
+    "scope": "Keep RNA PC and ATAC LSI inputs separate and preserve the study’s handling of the library-size-associated component."
+  },
+  "P192": {
+    "tool_id": "harmony",
+    "edition": "1.0.3",
+    "role": "Adipose nucleus batch integration",
+    "use_summary": "The authors integrated adipose nuclei by batch with Harmony before Louvain clustering using the first 30 corrected dimensions.",
+    "scope": "The article names 1.0.3 in a Seurat workflow. The tested Python release cannot establish that edition’s coordinates."
+  },
+  "P220": {
+    "tool_id": "harmony-imaging",
+    "edition": "4.9",
+    "role": "Adipocyte fluorescence image analysis",
+    "use_summary": "Revvity Harmony 4.9 on the Opera Phenix high-content platform quantified fluorescence intensity in adipocyte images for the obesity study.",
+    "scope": "Image quantification requires the instrument analysis settings and the underlying images."
+  },
+  "P225": {
+    "tool_id": "harmony",
+    "edition": "0.1.1",
+    "role": "Integration of brain multiome samples",
+    "use_summary": "Following Signac preprocessing, Harmony integrated multiome samples before annotation and subsequent accessibility analyses.",
+    "scope": "The study reports 0.1.1. The assay-specific preprocessing and annotation require their own validation."
+  },
+  "P228": {
+    "tool_id": "harmony",
+    "edition": null,
+    "role": "Seurat layer integration of neural sample replicates",
+    "use_summary": "After SCTransform normalization, the authors integrated individual samples with the HarmonyIntegration method. The first 15 PCs were used for UMAP.",
+    "scope": "The Seurat method is explicit. Recover the underlying release and layer definitions for an exact rerun."
+  },
+  "P233": {
+    "tool_id": "harmony",
+    "edition": null,
+    "role": "Correction of dataset origin in fibrous dysplasia cells",
+    "use_summary": "Harmony corrected PCA embeddings for dataset of origin. The authors used the leading ten Harmony dimensions for downstream cell clustering.",
+    "scope": "Use the same dataset labels and PC construction. The package release is unreported."
+  }
+}

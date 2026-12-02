@@ -1,11 +1,16 @@
 # Omics toolbox handover, 2026-12-02
 
 The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and
-AJHG (75). Of 2,758 paper–tool records, 2,284 have individually reviewed sources
-and 474 await review. There are **214 tool families with validated operations**,
+AJHG (75). Of 2,760 paper–tool records, 2,319 have individually reviewed sources
+and 441 await review. There are **214 tool families with validated operations**,
 including 41 native Java implementations and 173 upstream integrations.
-The inventory lists 457 named tool labels, including 224 missing labels.
-[Catalog and counts](omics-2023-2026/README.md) · [Effective registry](bwa-pairing/REGISTRY.json)
+The inventory lists 459 named tool labels, including 226 missing labels.
+[Catalog and counts](omics-2023-2026/README.md) · [Effective registry](harmony-embeddings/REGISTRY.json)
+
+The Harmony review identified 31 papers using software to integrate cell embeddings, three using Revvity microscope software, and one using Harmony-PyTorch in an optional popV classifier. Two cell-integration records were newly identified. The Linux Python adapter now runs harmonypy 2.1.0 with one or more batch covariates. Across three profiles, all 315,000 coordinates matched direct harmonypy. On the default profile, the minimum correlation across 30 components with the upstream R reference was 0.9984.
+[Command and required actions](../harmony-embeddings.md) · [Paper roles](harmony-embeddings/SOURCE-ROLES.json) · [Comparison results](harmony-embeddings/QUALIFICATION.json) · [GCS reference recovery](harmony-embeddings/REFERENCE-GCS.json)
+
+**If Harmony cannot run**, check the run’s `WARNINGS.md`. For a missing interpreter or incompatible package, use the documented private Linux installer or skip the analysis. Historical releases and the Seurat, Pegasus and Scanpy wrappers still require separate comparisons. The imaging and PyTorch tools remain pending.
 
 All 42 papers naming BWA have paper-specific alignment roles. Searching the expanded software name recovered five papers. P174 used BWA-meth for bisulfite data and now has its own pending tool entry. The BWA adapter supports the original 0.7.17-r1188 and 0.7.19-r1273 releases, including the paired insert distribution and split-read flag reported in P187’s liver caQTL study. All 16 direct comparisons matched the alignment records and tags. WASP remapping and the caQTL analysis remain separate work.
 [Command and warnings](../bwa-pairing.md) · [Paper roles](bwa-pairing/SOURCE-ROLES.json) · [Comparison results](bwa-pairing/QUALIFICATION.json)
@@ -64,7 +69,7 @@ The paper browser displays the reported edition and the available runtime for
 each. All 2,100 reviews preceding the GCTB checkpoint were preserved.
 [Paper-level records and warnings](omics-2023-2026/gctb-scoring-coverage.json)
 
-**Where to resume.** Harmony (33 outstanding), Picard (31), Bowtie 2 (28), Leiden (26), BCFtools (26) and GATK (24) account for 168 of the 474 remaining reviews. Among reviewed BEDTools uses, whole-feature exclusion recurs in P013, P046, P113, P124, P133 and P187. P047, P065 and P067 need genome window generation. P053 and P223 use multicov alignment counts. These are distinct from the delivered genome-wide depth operation. Within SAMtools, P146 needs on-target depth with explicit base- and mapping-quality criteria, P036 needs template-coordinate sorting, P108 needs paired FASTQ export and P159 needs reference-aware CRAM conversion and indexing. For LDstore, the remaining GWAS operation is generation of regional dosage LD with study-matched variant and sample selection. P136 supplies an archived BGEN-to-BCOR command.
+**Where to resume.** Picard (31), Bowtie 2 (28), Leiden (26), BCFtools (26), GATK (24) and FastQC (22) account for 157 of the 441 remaining reviews. Among reviewed BEDTools uses, whole-feature exclusion recurs in P013, P046, P113, P124, P133 and P187. P047, P065 and P067 need genome window generation. P053 and P223 use multicov alignment counts. These are distinct from the delivered genome-wide depth operation. Within SAMtools, P146 needs on-target depth with explicit base- and mapping-quality criteria, P036 needs template-coordinate sorting, P108 needs paired FASTQ export and P159 needs reference-aware CRAM conversion and indexing. For LDstore, the remaining GWAS operation is generation of regional dosage LD with study-matched variant and sample selection. P136 supplies an archived BGEN-to-BCOR command.
 
 For Prism, P038 reports ROUT outlier screening at Q = 1% and P145 names ROUT alongside other rules. Qualify the robust fit and multiple-testing procedure before using ROUT. P133’s two-phase binding fit also remains open. The [paper crosswalk](prism-columns/SOURCE-ROLES.json) records the available method and the missing inputs or operations for each paper. For P083, the scPoli atlas mapping and Mahalanobis uncertainty remain open. Verify the saved-reference model provenance for the three Alzheimer’s queries and the historical popV model ensemble before claiming study-specific results.
 For DEPICT, the P035 annotation files, study-specific locus construction and

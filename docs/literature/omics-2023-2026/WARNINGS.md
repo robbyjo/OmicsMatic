@@ -1,3 +1,17 @@
+# Harmony cell integration and high-content imaging
+
+250 papers · 214 validated tool families (41 native, 173 upstream) · 2,319 reviewed uses · 441 pending uses · 226 missing labels.
+
+Python harmonypy 2.1.0 corrects supplied cell embeddings on Linux using one or multiple categorical covariates, optional theta, clusters and iteration settings. The existing R Harmony 2.0.5 command remains available.
+
+**Warnings and required actions**
+
+Match the article’s package, embedding and batch variables. Check WARNINGS.md before using any output. Revvity Harmony microscopy and the optional Harmony-PyTorch classifier require separate software. The Linux Python comparison covers harmonypy 2.1.0.
+
+[Command and comparison results](../../harmony-embeddings.md)
+
+---
+
 # BWA alignment across 42 papers and the separate BWA-meth workflow
 
 250 papers · 214 validated tool families (41 native, 173 upstream) · 2,284 reviewed uses · 474 pending uses · 224 missing labels.

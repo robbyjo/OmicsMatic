@@ -20,7 +20,7 @@ final class CellEmbeddingCli {
     static int run(String[] arguments, PrintStream output, PrintStream error) {
         if (Arrays.asList(arguments).contains("--help")) { output.println(help()); return 0; }
         try {
-            Map<String, String> o = options(arguments, Set.of("method", "matrix", "nodes", "graph", "python", "out", "metadata", "batch", "neighbors", "components", "resolution", "min-dist", "seed", "timeout", "perplexity", "iterations", "learning-rate", "early-exaggeration", "exaggeration-iterations", "min-gradient-norm", "engine", "rscript", "r-library", "theta", "lambda", "sigma", "clusters", "early-stop"));
+            Map<String, String> o = options(arguments, Set.of("method", "matrix", "nodes", "graph", "python", "out", "metadata", "batch", "batch-columns", "neighbors", "components", "resolution", "min-dist", "seed", "timeout", "perplexity", "iterations", "learning-rate", "early-exaggeration", "exaggeration-iterations", "min-gradient-norm", "engine", "rscript", "r-library", "theta", "lambda", "sigma", "clusters", "early-stop"));
             String method = required(o, "method");
             boolean suppliedGraph = o.containsKey("nodes") || o.containsKey("graph");
             if (suppliedGraph && (!Set.of("leiden", "louvain").contains(method) || o.containsKey("matrix") || o.containsKey("neighbors")))
@@ -28,11 +28,13 @@ final class CellEmbeddingCli {
             if (o.containsKey("engine") && !method.equals("harmony")) throw new IllegalArgumentException("--engine applies only to Harmony");
             if (method.equals("harmony") && o.getOrDefault("engine", "python").equals("r")) return HarmonyRCli.run(o, output, error);
             if (o.containsKey("engine") && !o.get("engine").equals("python")) throw new IllegalArgumentException("Harmony engine must be python or r");
-            if (o.keySet().stream().anyMatch(Set.of("rscript", "r-library", "theta", "lambda", "sigma", "clusters", "early-stop")::contains)) throw new IllegalArgumentException("R Harmony options require --method harmony --engine r");
+            if (!method.equals("harmony") && o.keySet().stream().anyMatch(Set.of("theta", "clusters", "batch-columns")::contains)) throw new IllegalArgumentException("Batch correction options require Harmony");
+            if (o.keySet().stream().anyMatch(Set.of("rscript", "r-library", "lambda", "sigma", "early-stop")::contains)) throw new IllegalArgumentException("R Harmony options require --method harmony --engine r");
             if (method.equals("tsne")) return TsneEmbeddingCli.run(o, output, error);
             if (!Set.of("umap", "leiden", "louvain", "harmony").contains(method)) throw new IllegalArgumentException("Unknown cell embedding method");
-            if (o.keySet().stream().anyMatch(Set.of("perplexity", "iterations", "learning-rate", "early-exaggeration", "exaggeration-iterations", "min-gradient-norm")::contains))
+            if (o.keySet().stream().anyMatch(Set.of("perplexity", "learning-rate", "early-exaggeration", "exaggeration-iterations", "min-gradient-norm")::contains))
                 throw new IllegalArgumentException("t-SNE optimization options apply only to --method tsne");
+            if (o.containsKey("iterations") && !method.equals("harmony")) throw new IllegalArgumentException("--iterations requires t-SNE or Harmony");
             required(o, "python");
             Path input = Path.of(required(o, suppliedGraph ? "nodes" : "matrix")).toAbsolutePath().normalize();
             if (!Files.isRegularFile(input)) throw new IOException("Input does not exist: " + input);
@@ -40,7 +42,9 @@ final class CellEmbeddingCli {
             if (graph != null && !Files.isRegularFile(graph)) throw new IOException("Graph does not exist: " + graph);
             int timeout = integer(o, "timeout", 3600, 1, 86400);
             if (method.equals("harmony")) {
-                required(o, "metadata"); required(o, "batch");
+                required(o, "metadata");
+                if (o.containsKey("batch") == o.containsKey("batch-columns"))
+                    throw new IllegalArgumentException("Choose one of --batch COLUMN or --batch-columns COLUMN1,COLUMN2");
             } else if (o.containsKey("metadata") || o.containsKey("batch")) throw new IllegalArgumentException("metadata/batch apply only to Harmony");
             if (!method.equals("umap") && (o.containsKey("components") || o.containsKey("min-dist"))
                     || !Set.of("leiden", "louvain").contains(method) && o.containsKey("resolution"))
@@ -55,13 +59,15 @@ final class CellEmbeddingCli {
                 List<String> command = new ArrayList<>(List.of(executable(o.get("python")), "-X", "utf8", "-I", script.toAbsolutePath().toString(),
                     "--method", method, suppliedGraph ? "--nodes" : "--matrix", input.toString()));
                 if (graph != null) { command.add("--graph"); command.add(graph.toString()); }
-                for (String key : List.of("metadata", "batch", "neighbors", "components", "resolution", "min-dist", "seed")) if (o.containsKey(key)) {
+                for (String key : List.of("metadata", "batch", "batch-columns", "theta", "clusters", "iterations", "neighbors", "components", "resolution", "min-dist", "seed")) if (o.containsKey(key)) {
                     command.add("--" + key);
                     command.add(key.equals("metadata") ? Path.of(o.get(key)).toAbsolutePath().toString() : o.get(key));
                 }
                 manifest.put("command", command); manifest.put("adapter_sha256", hash(script));
                 if (suppliedGraph) { manifest.put("nodes_sha256", hash(input)); manifest.put("graph_sha256", hash(graph)); }
-                if (o.containsKey("metadata")) manifest.put("metadata_sha256", hash(Path.of(o.get("metadata"))));
+                String matrixHash = method.equals("harmony") ? hash(input) : null;
+                String metadataHash = o.containsKey("metadata") ? hash(Path.of(o.get("metadata"))) : null;
+                if (metadataHash != null) manifest.put("metadata_sha256", metadataHash);
                 Path python = Path.of(o.get("python"));
                 if (Files.isRegularFile(python)) manifest.put("python_executable_sha256", hash(python));
                 String processFailure = null;
@@ -69,10 +75,13 @@ final class CellEmbeddingCli {
                 catch (IOException failure) { processFailure = failure.getMessage(); }
                 Path statusFile = directory.resolve("analysis-status.json");
                 if (!Files.isRegularFile(statusFile)) {
-                    manifest.put("analysis_status", "failed"); manifest.put("error", processFailure == null ? "Adapter omitted status protocol" : processFailure);
-                    Files.writeString(directory.resolve("WARNINGS.md"), "# ANALYSIS FAILED\n\n" + manifest.get("error")
+                    boolean unavailable = method.equals("harmony") && processFailure != null && processFailure.startsWith("Cannot run program");
+                    manifest.put("analysis_status", unavailable ? "skipped-dependency-unavailable" : "failed"); manifest.put("error", processFailure == null ? "Adapter omitted status protocol" : processFailure);
+                    Files.writeString(directory.resolve("WARNINGS.md"), (unavailable ? "# SKIPPED ANALYSIS\n\n" : "# ANALYSIS FAILED\n\n") + manifest.get("error")
                         + "\n\nRequired action: supply a working Python and the pinned optional packages; inspect external.log and rerun to a new output directory. No successful analysis is published.\n");
-                    exit[0] = 2; return;
+                    exit[0] = unavailable ? 3 : 2;
+                    writeDependencyStatus(directory, unavailable);
+                    return;
                 }
                 Object parsed = SimpleJson.parse(Files.readString(statusFile));
                 if (!(parsed instanceof Map<?, ?> status)) throw new IOException("Invalid adapter status protocol");
@@ -82,6 +91,9 @@ final class CellEmbeddingCli {
                 if (state.equals("completed") && processFailure == null) {
                     try {
                         DelimitedData matrix = DelimitedData.read(input), results = DelimitedData.read(directory.resolve("results.tsv"));
+                        if (method.equals("harmony") && (!matrix.header().equals(results.header()) || !matrixHash.equals(hash(input))
+                                || !metadataHash.equals(hash(Path.of(o.get("metadata"))))))
+                            throw new IOException("Harmony input hashes or output component identities changed");
                         if (!results.header().get(0).equals("obs_id") || !results.rows().stream().map(r -> r[0]).toList().equals(matrix.rows().stream().map(r -> r[0]).toList()))
                             throw new IOException("Adapter changed observation identities/order");
                         for (String[] row : results.rows()) for (int i = 1; i < row.length; i++) finite(row[i], "adapter output");
@@ -106,6 +118,11 @@ final class CellEmbeddingCli {
             return exit[0];
         } catch (Exception failure) { error.println("jlinalg: " + failure.getMessage()); return 2; }
     }
+    private static void writeDependencyStatus(Path directory, boolean unavailable) throws IOException {
+        String state = unavailable ? "skipped-dependency-unavailable" : "failed";
+        Files.writeString(directory.resolve("analysis-status.json"), "{\"status\":\"" + state + "\",\"detail\":\"See WARNINGS.md\"}\n");
+    }
+
     static String help() { return """
         cell-embed --method tsne|umap|leiden|louvain|harmony --matrix pca.tsv --out NEW_DIR
         Matrix: obs_id, then supplied PCA component columns. Exact IDs and finite values required.
@@ -123,7 +140,9 @@ final class CellEmbeddingCli {
           At least one edge; <=100000 nodes, <=1000000 edges, <=128 MiB per input table.
           Supplied weights are used directly; graph.tsv records canonical node-order edges.
         Harmony: --metadata cells.tsv --batch COLUMN; >=2 batches, same obs_id universe.
-          Default --engine python uses harmonypy 2.1.0. Explicit --engine r uses R harmony 2.0.5:
+          Python harmonypy 2.1.0 accepts --batch COLUMN or --batch-columns COLUMN1,COLUMN2
+          [--theta WEIGHT_OR_COMMA_LIST --iterations MAX --clusters K]. Output preserves both axes.
+          Explicit --engine r uses R harmony 2.0.5:
           --rscript RSCRIPT --r-library PRIVATE_R_LIBRARY (no --python)
           [--theta 2 --lambda 1 --sigma 0.1 --clusters AUTO --iterations 10 --early-stop true --seed 1]
           Default R clusters=min(100,max(2,round(N/30))); ncores=1; fixed positive lambda.

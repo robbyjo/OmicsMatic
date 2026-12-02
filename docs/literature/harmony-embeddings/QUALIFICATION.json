@@ -1,0 +1,129 @@
+{
+  "controls": {
+    "official": {
+      "cells": 3500,
+      "components": 30,
+      "direct_coordinates_exact": 105000,
+      "axes_match": true,
+      "shuffled_metadata_restored": true,
+      "category_counts": {
+        "donor": 3
+      },
+      "clusters": 100,
+      "r_per_component_correlations": [
+        0.9999777003671726,
+        0.9998321324617166,
+        0.9998984782691279,
+        0.998803007727307,
+        0.9990441990438823,
+        0.9991446506782844,
+        0.9984749258877121,
+        0.999183854574863,
+        0.9988075483169175,
+        0.9991250507939312,
+        0.9992571124216281,
+        0.9984391934306912,
+        0.9990753939528455,
+        0.9985638097614459,
+        0.9990633371398533,
+        0.9989856070909533,
+        0.9994165881558693,
+        0.9993270556976008,
+        0.9990605018541654,
+        0.999188134740646,
+        0.9987838144076356,
+        0.9991684521094926,
+        0.9991279758407128,
+        0.9987976769555528,
+        0.9991465264526641,
+        0.9993494017431184,
+        0.9994300051810014,
+        0.9991466679945485,
+        0.9992267849636632,
+        0.9991649432602391
+      ],
+      "published_threshold": 0.99,
+      "minimum_r": 0.9984391934306912
+    },
+    "zero-theta": {
+      "cells": 3500,
+      "components": 30,
+      "direct_coordinates_exact": 105000,
+      "axes_match": true,
+      "shuffled_metadata_restored": true,
+      "category_counts": {
+        "donor": 3
+      },
+      "clusters": 100
+    },
+    "two-covariates": {
+      "cells": 3500,
+      "components": 30,
+      "direct_coordinates_exact": 105000,
+      "axes_match": true,
+      "shuffled_metadata_restored": true,
+      "category_counts": {
+        "donor": 3,
+        "split": 4
+      },
+      "clusters": 12
+    },
+    "square": {
+      "cells": 4,
+      "components": 4,
+      "direct_coordinates_exact": 16
+    }
+  },
+  "failed_with_action_and_no_result": [
+    "missing-column",
+    "duplicate-column",
+    "bad-theta",
+    "missing-cell",
+    "duplicate-cell",
+    "blank-label"
+  ],
+  "jar_sha256": "d5fb214d72f8d66418881e4b758d5ad661e702fbc9743e708471ff5f6585ae19",
+  "packages": {
+    "numpy": "2.5.5",
+    "harmonypy": "2.1.0"
+  },
+  "reference_sha256": {
+    "pbmc_3500_pcs_harmony2.tsv.gz": "0b79a269238b4468062b3490e0839d0716ad33eeb6c94af713da27402af4ec5b",
+    "pbmc_3500_meta.tsv.gz": "4154245890ab9bdb69b439d62d216331553570c1e87fb574ec575ece4c56f6e7",
+    "pbmc_3500_pcs.tsv.gz": "29a2c9640dfccebb59a2673ce07ed2a394530f287e518a15a11a35f00fd93d17"
+  },
+  "tests": {
+    "tests": 3,
+    "errors": 0,
+    "skipped": 0,
+    "failures": 0
+  },
+  "source_sha256_lf": {
+    "src/main/java/org/jlinalg/cli/CellEmbeddingCli.java": "47fa9b90b8c1507bfc0cd74bd9697937b083d09f9d68c961c6ef86cf51c52a36",
+    "src/main/resources/org/jlinalg/omics/cell_embedding.py": "684c76506261ece82a3cc910d2659139e487e5f9f5364aa85a33a99b5a7f448e",
+    "src/test/java/org/jlinalg/cli/CellEmbeddingCliTest.java": "012a42574e44e5dc977676d9f9d3628e73a4b2ba2e0ced2f11f04cc65e2811b4",
+    "tools/literature/install_cell_dependencies.py": "57ae89b5be1c1186386e54f4659cc73057bed0fa92b76a4f73194c307ec1169a",
+    "tools/literature/harmony_embeddings/compare_pbmc.py": "da9a5377b8a806237e9a126d3e09049fc715bdad1ed6d169070cd47e8134f5f2"
+  },
+  "wheels": {
+    "harmonypy": {
+      "version": "2.1.0",
+      "sha256": "d9ee215bdf93387ccbf88e2fcc80a0a5748eba55c3caece26f222da1809ad5d9",
+      "url": "https://files.pythonhosted.org/packages/c6/6b/b70139646ebc3fbf88b3013dc9d6385ca87e65019708f4d214e1c2b445e1/harmonypy-2.1.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+    },
+    "numpy": {
+      "version": "2.5.5",
+      "sha256": "704d819265e5d1064d932968e9ee85fff2103ccc78c05b878c06943ba27b8507",
+      "url": "https://files.pythonhosted.org/packages/99/61/522b973ba38987b22a4a71beaed2ea6ac9fd4f687baaa2bc9a45100625e0/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+    }
+  },
+  "dependency_checks": {
+    "declined_install_exit": 3,
+    "declined_install_created_environment": false,
+    "managed_environment_offline_recheck_exit": 0,
+    "missing_harmonypy_exit": 3,
+    "missing_harmonypy_successful_result": false
+  },
+  "pbmc_identity": "3500 donor:barcode identifiers. Two cell barcodes occur in more than one donor. The published coordinate files have no row ID and share the upstream metadata row order.",
+  "reference_source_commit": "19de40ddfb67d6733ea0ce969f0ede3e282198d8"
+}

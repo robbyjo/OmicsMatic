@@ -42033,6 +42033,453 @@
           "paragraph_sha256": "209e8a8961cced5db214cc1e481243ff70faf79a983f23cf9d5d533970cd5306"
         }
       ]
+    },
+    {
+      "pmcid": "PMC12823418",
+      "doi": "10.1038/s41586-025-09887-y",
+      "tool_id": "harmony",
+      "evidence_paragraph_sha256": "7ac5f6a26cce7418153e9a7403abfdf334f35322d4e7eff88683c015cdd32779",
+      "use_summary": "Harmony corrected batches after library normalization and log transformation. The retained dataset contained 230,620 nuclei from 35 samples for cell-type analysis.",
+      "implementation_scope_note": "The article leaves the engine and edition unspecified. This full dataset exceeds the current 100,000-observation command limit.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC12893920",
+      "doi": "10.1038/s41586-025-09875-2",
+      "tool_id": "harmony",
+      "evidence_paragraph_sha256": "d028cb04cb19bf8fa8f5ac893b69168e6fa048e020c974ac010ab3a9cdd868df",
+      "use_summary": "Harmony integrated individual organs with theta zero, corrected donor or mouse effects separately by species, provided organoid embeddings for neighbourhood comparisons, and corrected donor effects in chromatin topic models.",
+      "implementation_scope_note": "Match the cell populations, donor variables and input representation for each analysis. The paper does not name the underlying package edition.",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 76,
+          "section": "Methods / Analysis of scRNA-seq data / Human–mouse comparison of external genitalia",
+          "matched_text": "Harmony",
+          "paragraph_sha256": "1c858e6539a7e4f8d90e3ef6948e90422bb92f1aa65e47e1cbaef9f760dc7686"
+        },
+        {
+          "paragraph_index": 83,
+          "section": "Methods / Analysis of scRNA-seq data / In vivo–in vitro comparison",
+          "matched_text": "Harmony",
+          "paragraph_sha256": "7759aee54716f7389b46136279e74bccf8811d32ed943e2b6af1b8f3af4bfab6"
+        },
+        {
+          "paragraph_index": 89,
+          "section": "Methods / Analysis of scATAC–seq data / Integrative analysis of scRNA-seq and scATAC–seq data",
+          "matched_text": "Harmony",
+          "paragraph_sha256": "685a26e0c55eabc0cf8d6338cb734c1c60a118959533dc71b3308c71e590b2cc"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC12893904",
+      "doi": "10.1038/s41586-025-09873-4",
+      "tool_id": "harmony",
+      "evidence_paragraph_sha256": "a48716dba7c8cbed1c102b75ed4e77670350f5c65ec4739984750e2ac6b1021e",
+      "use_summary": "The authors integrated blood T-cell samples within each age group using RunHarmony on PCs 1–20 with orig.ident. They used the resulting reduction for neighbours and UMAP and recalculated a T-cell subset embedding.",
+      "implementation_scope_note": "Use the Seurat grouping and PC range for each age group. The R package edition was unreported.",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 91,
+          "section": "Methods / scRNA-seq analysis of circulating T cells",
+          "matched_text": "harmony",
+          "paragraph_sha256": "dcf59cffed0d035e1857a2d74c23d61fdb0b726aa39e04d74d3d7e9ec0e07bb2"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC11735409",
+      "doi": "10.1038/s41586-024-08332-w",
+      "tool_id": "harmony",
+      "evidence_paragraph_sha256": "12239a45a3a5102f500f3694d56993e0ac20c388839035b0f0e3b3fc38c6587b",
+      "use_summary": "The authors explicitly used harmonypy to integrate chick scRNA-seq across developmental stages and posterior neuruloid datasets across conditions before clustering.",
+      "implementation_scope_note": "The Python engine is identified. Its historical version, preprocessing and downstream clustering require separate inputs.",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 45,
+          "section": "Methods / Single-cell transcriptomics of posterior neuruloids",
+          "matched_text": "harmonypy",
+          "paragraph_sha256": "d4256b9f321ff9fffd046f692b0ab93ac63bd390980626b7f70513b8f13ac641"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC12823447",
+      "doi": "10.1038/s41586-025-09770-w",
+      "tool_id": "harmony",
+      "evidence_paragraph_sha256": "640fd9947697509518d9638fc7589e3e41beaa8491fb9e28b7e64cb0ed8df3e5",
+      "use_summary": "Seurat IntegrateLayers used Harmony with the SCT assay to integrate runs before dimensional reduction and clustering.",
+      "implementation_scope_note": "Reproduce the SCT preprocessing and Seurat layer grouping before comparing with a supplied embedding.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC13600939",
+      "doi": "10.1038/s41586-026-10271-7",
+      "tool_id": "harmony",
+      "evidence_paragraph_sha256": "9db3eebaf665daeb806c38479a34d2288c0be592c8bddcafd3e21e16c596fd5c",
+      "use_summary": "The authors describe Harmony 0.1 during atlas integration. In a separate Pegasus step they called pg.run_harmony on regressed PCs, grouped by Source, with 20 maximum iterations and 30 retained components.",
+      "implementation_scope_note": "The article describes the first analysis as canonical correlation analysis. Preserve that attribution; the separately specified Pegasus call has a distinct input and iteration setting.",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 61,
+          "section": "Methods / Preprocessing of the snRNA-seq dataset / UMAP",
+          "matched_text": "Harmony",
+          "paragraph_sha256": "22bf361a4d12ede1289f579c59ce78fbeb74fee60d9d8a8c1ee1a634892dc580"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC13600946",
+      "doi": "10.1038/s41586-025-09573-z",
+      "tool_id": "harmony",
+      "evidence_paragraph_sha256": "148def6cbc666892e6ae8ac2a25296ea124b9b553ae999112e32dd7b8783f66c",
+      "use_summary": "Harmony removed sequencing-batch effects. Corrected PCA embeddings supplied neighbourhood graphs across successive rounds of cell-class and subclass clustering.",
+      "implementation_scope_note": "Prepare HVGs and PCs for each clustering level. The paper leaves the Harmony release unspecified.",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 46,
+          "section": "Methods / Defining cellular taxonomy using iterative clustering / Hierarchical cellular taxonomy",
+          "matched_text": "harmony",
+          "paragraph_sha256": "f37e5dca9a45e4c5de4736884c2160f727c064e9b2280399db06ddbcd4a1bd4f"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC11754113",
+      "doi": "10.1038/s41586-024-08314-y",
+      "tool_id": "harmony",
+      "evidence_paragraph_sha256": "10ccff3f7fdefaf8be5b2b2919df5b86a482e65f7644faecb0730b42c5acdab1",
+      "use_summary": "Harmony corrected donor-associated variability after PCA of normalized RNA and antibody-derived tag data.",
+      "implementation_scope_note": "The paper specifies the historical package version. Match the modality and normalization before comparing coordinates.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC10764288",
+      "doi": "10.1038/s41586-023-06837-4",
+      "tool_id": "harmony",
+      "evidence_paragraph_sha256": "d845047e887ba21b7d9f6cb8e5e299b21f5db6b1ac6c078ba42a383311b079a2",
+      "use_summary": "The authors attributed label transfer from a published human cortex dataset to Harmony and plotted the resulting neuronal subtypes spatially.",
+      "implementation_scope_note": "Correction of supplied PCs alone does not perform the study’s reference label transfer.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC13645638",
+      "doi": "10.1038/s41586-026-10954-1",
+      "tool_id": "harmony",
+      "evidence_paragraph_sha256": "714e13f3eade8a9bd3141aebe398639274b0ecfa431812a78b7410f4a6756a5a",
+      "use_summary": "The authors used Harmony after PCA for sample batch correction and used the first 30 PCs in shared-nearest-neighbour clustering.",
+      "implementation_scope_note": "The reported release and the downstream clustering step require independent checks.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC13668669",
+      "doi": "10.1038/s41586-026-10987-6",
+      "tool_id": "harmony-imaging",
+      "evidence_paragraph_sha256": "93ca8a6ce25cd8f6ab7f8f1b2a29272f9501e2d0ad2304fe28495025dd7d710a",
+      "use_summary": "Built-in Harmony software on the Opera Phenix Plus identified nuclei and quantified condensed Ki67 puncta in images.",
+      "implementation_scope_note": "This is Revvity high-content image analysis. The images, instrument workflow and applicable software are required.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC11779626",
+      "doi": "10.1038/s41586-024-08290-3",
+      "tool_id": "harmony",
+      "evidence_paragraph_sha256": "37aa8e3a444db74b088259a6ef098cdee9021497bc23bf63d8f4622928d06eb5",
+      "use_summary": "The human scRNA-seq analysis used Scanpy’s Harmony implementation for sample-wise correction, followed by Leiden and UMAP. The mouse analysis repeated the human pipeline through Harmony correction.",
+      "implementation_scope_note": "Preserve the species-specific inputs. The underlying harmonypy version was unreported.",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 37,
+          "section": "Methods / Mouse scRNA-seq analysis",
+          "matched_text": "Harmony",
+          "paragraph_sha256": "86c82cc2624b79f2abea41bc22d0e74a059f8db8a83bd7f0b188d1cb64a15318"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC10719095",
+      "doi": "10.1038/s41586-023-06819-6",
+      "tool_id": "harmony",
+      "evidence_paragraph_sha256": "1ddf90b323b08a35cd16ea874ec51e81ae36b0475f6c39279d27cf9ec3cdc898",
+      "use_summary": "Harmony corrected donor effects in PCs from SCTransformed data. The first 20 PCs supplied a nearest-neighbour graph for Louvain clustering.",
+      "implementation_scope_note": "Provide the SCT-derived coordinates and donor labels. The graph and community detection follow integration.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC10719112",
+      "doi": "10.1038/s41586-023-06638-9",
+      "tool_id": "harmony",
+      "evidence_paragraph_sha256": "6d6cdae706aaffe9f2ac44ba1ad5b91a23d74b0384dd8ad0f478b17c6b28208b",
+      "use_summary": "The authors repeated bipolar-cell orthotype analysis with Harmony, Liger and scVI as alternatives to Seurat, comparing shared and species-specific clusters.",
+      "implementation_scope_note": "This was a sensitivity analysis. Its historical parameters and edition were unspecified.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC11631771",
+      "doi": "10.1038/s41588-024-01961-x",
+      "tool_id": "harmony",
+      "evidence_paragraph_sha256": "88e9de5ba53dbdfd71b23673969dd1e224b8164b4321527b0880b26d183ad290",
+      "use_summary": "The authors used Scanpy Harmony on snRNA-seq PCs, RunHarmony on sample-specific spatial-expression PCs, Harmony correction of module eigengenes by sequencing batch, and correction of protein-intensity PCs before clustering.",
+      "implementation_scope_note": "Keep the four representations and software contexts distinct. Module eigengene construction and spatial clustering have separate requirements.",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 35,
+          "section": "Methods / ST clustering analysis",
+          "matched_text": "Harmony",
+          "paragraph_sha256": "eb39cb504d1694f30ca613ec44b0612f100b5911f62e88102faf0304c75dd761"
+        },
+        {
+          "paragraph_index": 44,
+          "section": "Methods / Co-expression network analysis in mouse ST",
+          "matched_text": "Harmony",
+          "paragraph_sha256": "4ced7217abe829cd66958ebc77cd1c6c0be1ae634395a6008b03fe25ae822c17"
+        },
+        {
+          "paragraph_index": 49,
+          "section": "Methods / Spatial proteomics data analysis",
+          "matched_text": "Harmony",
+          "paragraph_sha256": "f90dc80226ca927bc9fc0235f771530733d1ae2e8cda7f453c31b0a5ef8b244d"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC13649586",
+      "doi": "10.1038/s41588-026-02774-w",
+      "tool_id": "harmony",
+      "evidence_paragraph_sha256": "16abb17721fa22b1f1f564ffdfb6c68e8d0f30ddb688e530c86de55acb7bfe3f",
+      "use_summary": "Harmony integrated sketched human data before projection into the full dataset. A separate human biopsy analysis names R Harmony 1.2.3. Mouse data were reintegrated after ambient RNA removal and subsetting.",
+      "implementation_scope_note": "The version is explicit for the biopsy analysis. Sketch projection and mouse reanalysis require their corresponding upstream steps.",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 59,
+          "section": "Methods / scRNA-seq analysis / Human biopsy scRNA-seq analysis",
+          "matched_text": "Harmony",
+          "paragraph_sha256": "599fad93cc6ccafabe60173ecabc2302ba72a9d2230b7e59664a1939fc28fb47"
+        },
+        {
+          "paragraph_index": 62,
+          "section": "Methods / scRNA-seq analysis / Mouse BDL scRNA-seq analysis",
+          "matched_text": "Harmony",
+          "paragraph_sha256": "9535b27b14a37823c84bce99f1e077ae05baf19332e6e76b60741c18794e718d"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC11631762",
+      "doi": "10.1038/s41588-024-01993-3",
+      "tool_id": "harmony-pytorch",
+      "evidence_paragraph_sha256": "86543236edfda9f9de24c5710da403bb099314e8a899b6d2c5788517ed87e3ed",
+      "use_summary": "The authors used harmony.harmonize to embed query and reference cells jointly, followed by a kNN label classifier. They describe this GPU-enabled option as an addition to popV and explicitly limit its use across the manuscript.",
+      "implementation_scope_note": "Use Harmony-PyTorch 0.1.7 and the reference labels and classifier settings for the optional workflow.",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 5,
+          "section": "Results / Overview of popV",
+          "matched_text": "Harmony",
+          "paragraph_sha256": "734d9e41d9142bfd0194843124e525951c94e0b79ee05b2049a81e87e3465d74"
+        },
+        {
+          "paragraph_index": 28,
+          "section": "Discussion",
+          "matched_text": "Harmony",
+          "paragraph_sha256": "62f4dfc1d330fa62cbb59629e9188856f7b2a6edb598f473ae2f38d49bbb6868"
+        },
+        {
+          "paragraph_index": 49,
+          "section": "Methods / Model parameters / Harmony",
+          "matched_text": "Harmony",
+          "paragraph_sha256": "f71ec233777d299afe5ad78beaf7813e71f657e6aed098122d5b8a7aadc0e34e"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC13649600",
+      "doi": "10.1038/s41588-026-02748-y",
+      "tool_id": "harmony",
+      "evidence_paragraph_sha256": "36079fb9996e20c59cdca6ef3487222406da317ebc33a61008f2f99c101e7c56",
+      "use_summary": "The authors corrected PCs with Harmony before constructing the neighbourhood graph, clustering with Leiden and visualizing the single-cell data.",
+      "implementation_scope_note": "The article names the algorithm without an edition. Neighbour graphs and clustering need separate reproduction.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC12695644",
+      "doi": "10.1038/s41588-025-02407-8",
+      "tool_id": "harmony",
+      "evidence_paragraph_sha256": "376256e40650b6c6e6953dbb0460538c8c5ec43679d8077c7c63f4cde82c02ad",
+      "use_summary": "Within a Scanpy workflow the authors used 30 Harmony-corrected PCs to build neighbourhoods for Leiden clustering and UMAP.",
+      "implementation_scope_note": "The stated Scanpy version applies to the surrounding workflow. The Harmony engine version is unspecified.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC13649572",
+      "doi": "10.1038/s41588-026-02733-5",
+      "tool_id": "harmony",
+      "evidence_paragraph_sha256": "b801b7a0a08757c10560ca7824bb1b403e79a63943a25347a7471f4202fd3080",
+      "use_summary": "Harmony-corrected PCA embeddings provided neighbourhood graphs for hierarchical cell annotation. The investigators repeated the procedure after selecting variable genes within cell classes.",
+      "implementation_scope_note": "The article describes use of corrected representations. Recover the appropriate corrected PCs and annotations for each stage.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC12695661",
+      "doi": "10.1038/s41588-025-02404-x",
+      "tool_id": "harmony-imaging",
+      "evidence_paragraph_sha256": "771560fdba4d95f74f4a2f33199be0b5f32bc4b15938a33c5ef11f8b7f3385ac",
+      "use_summary": "Harmony 4.8 quantified microscopy images from a Phenix screening microscope. The pipeline included background correction, nuclear segmentation and image measurements.",
+      "implementation_scope_note": "This is high-content image analysis. Its version number does not identify a single-cell batch-correction package.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC13553300",
+      "doi": "10.1038/s41588-026-02737-1",
+      "tool_id": "harmony",
+      "evidence_paragraph_sha256": "fc4c69f681e8017e2b83a5ca8204327f6787d2d22a232c79961db163767ef483",
+      "use_summary": "Samples were merged, scaled and integrated within each sex group using Harmony 1.2.1. Fifteen corrected PCs were used for embedding and clustering.",
+      "implementation_scope_note": "Maintain the sex-specific analysis groups and recover the reported R edition for historical parity.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC13553293",
+      "doi": "10.1038/s41588-026-02741-5",
+      "tool_id": "harmony",
+      "evidence_paragraph_sha256": "b55f72d8feffa1697c9019be3a6805b0c07526c83b97c3dcd771129946572480",
+      "use_summary": "The authors applied Scanpy’s reported harmony_integrate function after expression PCA and used 30 adjusted components for dimensional reduction and PBMC annotation.",
+      "implementation_scope_note": "The article gives the wrapper spelling. Confirm its installed Scanpy and backend releases for exact replication.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC13553309",
+      "doi": "10.1038/s41588-026-02709-5",
+      "tool_id": "harmony",
+      "evidence_paragraph_sha256": "5a68459b14a61bacf18f49843426f128574e63f9d63472a17768a9ec22003714",
+      "use_summary": "RunHarmony corrected sample-specific variability in PCs computed from residuals for 3,000 variable genes. The analysis used the leading corrected components downstream.",
+      "implementation_scope_note": "The source specifies the R package version and normalization. The current Python comparison uses its own implementation.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC13447104",
+      "doi": "10.1038/s41588-026-02695-8",
+      "tool_id": "harmony",
+      "evidence_paragraph_sha256": "15e9e3d8cbedba9c4feaef5e218f9d9373070da632c273c54483b3e8e6780cfe",
+      "use_summary": "The authors integrated PBMC cell-type information from the Healthy Hematopoiesis scRNA-seq reference using Harmony 1.2.0 before Seurat clustering.",
+      "implementation_scope_note": "The cited reference and labels are needed for annotation. The pancreatic-islet analysis is described separately.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC13447095",
+      "doi": "10.1038/s41588-026-02665-0",
+      "tool_id": "harmony",
+      "evidence_paragraph_sha256": "1a763dd458ff54f047f20b27389dc8fc67605fe3efea79a7f633969e825f045d",
+      "use_summary": "The paper reports HarmonyPy with default parameters in the Scanpy processing of developmental kidney scRNA-seq data.",
+      "implementation_scope_note": "The article prints version 0.09. Confirm the exact release before attempting a historical rerun.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC13447109",
+      "doi": "10.1038/s41588-026-02673-0",
+      "tool_id": "harmony",
+      "evidence_paragraph_sha256": "8508422b291e0baa49756cfbb3c8ae4e4a4852cb4fa35705d9bd4994224a96d9",
+      "use_summary": "Harmony integrated individual slide objects into a merged Seurat representation before spatial clustering in the mouse colitis analysis.",
+      "implementation_scope_note": "Prepare the same slide and spot identities. The package edition and integration parameters are unspecified.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC12597830",
+      "doi": "10.1038/s41588-025-02353-5",
+      "tool_id": "harmony",
+      "evidence_paragraph_sha256": "3e56f0e20cd820b7a6b21974d2e995a345bedb8c5879203cc2d3f83a92fcf3fc",
+      "use_summary": "R Harmony integrated samples in PCA space. A related analysis combined CosMx and single-nucleus data in a joint embedding and displayed both modalities together.",
+      "implementation_scope_note": "The PCA integration paragraph specifies 0.1.1. Cross-modality preparation and cell-state annotation are separate steps.",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 21,
+          "section": "Methods / CosMx data analysis / Cell type and state identification",
+          "matched_text": "Harmony",
+          "paragraph_sha256": "698fd9fec56b6907234c387a0a3da6a5b2b0325106abaecccc220407d460ea36"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC12597823",
+      "doi": "10.1038/s41588-025-02344-6",
+      "tool_id": "harmony",
+      "evidence_paragraph_sha256": "6cd248857d6e21b47badc5dcf8b82d30d30bc261e4db461f3c64d7ddd66d3e5c",
+      "use_summary": "Harmony controlled donor and batch effects with a theta of one for each variable. The authors used the first 20 corrected PCs to derive continuous and cell-type-specific perturbation scores.",
+      "implementation_scope_note": "The reported implementation is historical R Harmony. Preserve both covariates and the subsequent regression model when reproducing the scores.",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 32,
+          "section": "Methods / Estimating the continuous perturbation state of a cell",
+          "matched_text": "Harmony",
+          "paragraph_sha256": "7e5c75ef88c421f9b32c3ef1c98e3bf6bb65d6ee808265600081b2939bc1862e"
+        },
+        {
+          "paragraph_index": 36,
+          "section": "Methods / Cell-type-specific perturbation score",
+          "matched_text": "harmony",
+          "paragraph_sha256": "455c98e7d1b36922648bd7e87cf0a4fb95e65be4b996d61ab674f192b2ce7bc2"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC12805840",
+      "doi": "10.1016/j.ajhg.2025.11.009",
+      "tool_id": "harmony",
+      "evidence_paragraph_sha256": "58ac9792cf8896bfda3de1bf31e236c08c0b85816eaabaf7b072d5c650072460",
+      "use_summary": "The authors integrated 50 RNA PCs with Harmony through Seurat IntegrateLayers and used Harmony on 50 LSI components for chromatin accessibility before weighted-nearest-neighbour integration.",
+      "implementation_scope_note": "Keep RNA PC and ATAC LSI inputs separate and preserve the study’s handling of the library-size-associated component.",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 13,
+          "section": "Material and methods / Cell-type accessible chromatin regions",
+          "matched_text": "Harmony",
+          "paragraph_sha256": "e33d7ec8ad6ae76ece32e9918100a7ca31a20b6188307b4bc786291e39214726"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC11568758",
+      "doi": "10.1016/j.ajhg.2024.10.001",
+      "tool_id": "harmony",
+      "evidence_paragraph_sha256": "2c92aea1d107047b1c70418d68df1c2e8c27019042b99a4100be28d45010fb32",
+      "use_summary": "The authors integrated adipose nuclei by batch with Harmony before Louvain clustering using the first 30 corrected dimensions.",
+      "implementation_scope_note": "The article names 1.0.3 in a Seurat workflow. The tested Python release cannot establish that edition’s coordinates.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC12696503",
+      "doi": "10.1016/j.ajhg.2025.08.013",
+      "tool_id": "harmony-imaging",
+      "evidence_paragraph_sha256": "04f93fd29b0c37ec5150d467604865e3fc2822f7faa16dcb1a1edf647e1532cd",
+      "use_summary": "Revvity Harmony 4.9 on the Opera Phenix high-content platform quantified fluorescence intensity in adipocyte images for the obesity study.",
+      "implementation_scope_note": "Image quantification requires the instrument analysis settings and the underlying images.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC11339625",
+      "doi": "10.1016/j.ajhg.2024.07.002",
+      "tool_id": "harmony",
+      "evidence_paragraph_sha256": "ea6b96b238c9b348977788000db38a5572b4a14978855ca49cb5f4c8c029aead",
+      "use_summary": "Following Signac preprocessing, Harmony integrated multiome samples before annotation and subsequent accessibility analyses.",
+      "implementation_scope_note": "The study reports 0.1.1. The assay-specific preprocessing and annotation require their own validation.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC12696504",
+      "doi": "10.1016/j.ajhg.2025.07.020",
+      "tool_id": "harmony",
+      "evidence_paragraph_sha256": "9e7193eb474ac7e80e9dc1405924648b0235a0ed40749df1113df4fde07b735c",
+      "use_summary": "After SCTransform normalization, the authors integrated individual samples with the HarmonyIntegration method. The first 15 PCs were used for UMAP.",
+      "implementation_scope_note": "The Seurat method is explicit. Recover the underlying release and layer definitions for an exact rerun.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC12461018",
+      "doi": "10.1016/j.ajhg.2025.07.018",
+      "tool_id": "harmony",
+      "evidence_paragraph_sha256": "25dca0a4974557952240612051cb4112a0e1d18dbbefc5a1c766af404a5eb07d",
+      "use_summary": "Harmony corrected PCA embeddings for dataset of origin. The authors used the leading ten Harmony dimensions for downstream cell clustering.",
+      "implementation_scope_note": "Use the same dataset labels and PC construction. The package release is unreported.",
+      "supporting_evidence": []
     }
   ]
 }

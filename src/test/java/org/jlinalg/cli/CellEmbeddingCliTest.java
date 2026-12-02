@@ -46,6 +46,17 @@ class CellEmbeddingCliTest {
         assertTrue(Files.readString(directory.resolve("failed/manifest.yaml")).contains("analysis_status: failed"));
         assertFalse(Files.exists(directory.resolve("failed/results.tsv")));
     }
+
+    @Test void missingPythonHarmonyReturnsSkipAndNamesTheReport() throws Exception {
+        Path metadata = Files.writeString(directory.resolve("metadata.tsv"), "obs_id\tdonor\nC0\tA\n");
+        String missing = directory.resolve("no-such-python").toString();
+        assertEquals(3,run("harmony",missing,"missing-harmony","--metadata",metadata.toString(),"--batch","donor"),output);
+        assertTrue(output.contains("SKIPPED ANALYSIS"));
+        assertTrue(Files.readString(directory.resolve("missing-harmony/analysis-status.json")).contains("skipped-dependency-unavailable"));
+        assertTrue(Files.readString(directory.resolve("missing-harmony/WARNINGS.md")).contains("Required action"));
+        assertFalse(Files.exists(directory.resolve("missing-harmony/results.tsv")));
+        assertEquals(2,run("harmony",missing,"conflict","--metadata",metadata.toString(),"--batch","donor","--batch-columns","donor,day"));
+    }
     @Test void nativeTsneRunsWithoutPythonAndRecordsSeedObjectiveAndObservationOrder() throws Exception {
         Path matrix = directory.resolve("native.tsv");
         Random random = new Random(3807);

@@ -78,6 +78,10 @@ def main():
     parser.add_argument("--graph", type=Path)
     parser.add_argument("--metadata", type=Path)
     parser.add_argument("--batch")
+    parser.add_argument("--batch-columns")
+    parser.add_argument("--theta")
+    parser.add_argument("--clusters", type=int)
+    parser.add_argument("--iterations", type=int)
     parser.add_argument("--neighbors", type=int, default=15)
     parser.add_argument("--components", type=int, default=2)
     parser.add_argument("--resolution", type=float, default=1.0)
@@ -88,10 +92,11 @@ def main():
     try:
         engine = importlib.import_module(module)
         import numpy as np
-        import sklearn
+        if args.method != "harmony":
+            import sklearn
     except (ImportError, importlib.metadata.PackageNotFoundError) as error:
         return status("skipped-dependency-unavailable", f"{args.method} requires {PINS[args.method]} and its dependencies: {error}",
-            f"Use tools/literature/install_cell_dependencies.py --allow-install in an approved environment, then supply its Python with --python. Install {PINS[args.method]} in a supported OS/Python environment. Harmony 2.x publishes Linux/macOS wheels; this Windows environment may require an approved C++ build or Linux/WSL execution. Inspect external.log.")
+            f"Install {PINS[args.method]} and its dependencies in a permitted private environment and supply that interpreter with --python. For Harmony use --profile harmony with tools/literature/install_cell_dependencies.py on a supported Linux host. Inspect external.log.")
     package = PINS[args.method].split("==")[0]
     actual = importlib.metadata.version(package)
     expected = PINS[args.method].split("==")[1]
@@ -112,7 +117,7 @@ def main():
         with args.matrix.open(encoding="utf-8-sig", newline="") as stream:
             rows = list(csv.reader(stream, delimiter="\t"))
         ids, x = read_matrix(rows, np)
-    if not graph_input and not 2 <= args.neighbors < min(201, len(ids)):
+    if args.method != "harmony" and not graph_input and not 2 <= args.neighbors < min(201, len(ids)):
         raise ValueError("neighbors must be in [2,min(200,observations-1)]")
     if args.method == "umap" and not 2 <= args.components <= min(20, len(ids) - 2):
         raise ValueError("components must be in [2,min(20,observations-2)]")
@@ -120,7 +125,7 @@ def main():
         raise ValueError("resolution must be in (0,10]")
     if not math.isfinite(args.min_dist) or not 0 <= args.min_dist <= 1:
         raise ValueError("min-dist must be in [0,1]")
-    packages = ["numpy", "scipy", "scikit-learn", package]
+    packages = ["numpy", package] if args.method == "harmony" else ["numpy", "scipy", "scikit-learn", package]
     if args.method in {"leiden", "louvain"}:
         packages.append("igraph")
     versions = {p: importlib.metadata.version(p) for p in sorted(set(packages))}
@@ -160,21 +165,31 @@ def main():
         session["isolated_nodes"] = len(ids) - len({node for edge in ordered for node in edge})
         session["objective"] = "RB configuration modularity" if args.method == "leiden" else "multilevel modularity"
     else:
-        if args.metadata is None or not args.batch:
-            raise ValueError("Harmony requires metadata and an explicit batch column")
-        import pandas as pd
-        metadata = pd.read_csv(args.metadata, sep="\t", dtype=str, keep_default_na=False)
-        if "obs_id" not in metadata or args.batch not in metadata or metadata["obs_id"].duplicated().any():
-            raise ValueError("Metadata requires unique obs_id and the declared batch column")
-        if set(metadata["obs_id"]) != set(ids):
-            raise ValueError("Metadata obs_id universe differs from the matrix")
-        metadata = metadata.set_index("obs_id").loc[ids]
-        if metadata[args.batch].eq("").any() or metadata[args.batch].nunique() < 2:
-            raise ValueError("Harmony requires at least two explicitly labelled batches")
-        fitted = engine.run_harmony(x, metadata, args.batch, random_state=args.seed, ncores=1)
+        keys = [args.batch] if args.batch is not None else (args.batch_columns or "").split(",")
+        metadata = harmony_metadata(args.metadata, ids, keys, np)
+        settings = {}
+        if args.theta is not None:
+            theta = [float(v) for v in args.theta.split(",")]
+            if len(theta) not in {1,len(keys)} or not all(math.isfinite(v) and v >= 0 for v in theta):
+                raise ValueError("Supply one finite nonnegative theta or one per batch column, in order")
+            settings["theta"] = theta[0] if len(theta) == 1 else theta
+        clusters = args.clusters if args.clusters is not None else min(round(len(ids) / 30), 100)
+        if not 1 <= clusters <= len(ids) or clusters * len(ids) > 10000000:
+            raise ValueError("Choose --clusters between 1 and the cell count, with at most 10 million cell-cluster assignments")
+        if args.clusters is not None:
+            settings["nclust"] = clusters
+        if args.iterations is not None:
+            if not 1 <= args.iterations <= 1000:
+                raise ValueError("Harmony iterations must be between 1 and 1000")
+            settings["max_iter_harmony"] = args.iterations
+        # Upstream prefers dimensions by cells when both dimensions equal the cell count.
+        fitted = engine.run_harmony(x.T, metadata, keys, random_state=args.seed, ncores=1, **settings)
         result = np.asarray(fitted.Z_corr)
         columns = rows[0][1:]
-        session["scope"] = "Harmony 2.x batch adjustment of supplied PCA coordinates; no inference that batch is biologically ignorable"
+        session.update(scope="harmonypy 2.1.0 correction of supplied cell embeddings", batch_columns=keys,
+                       category_counts={key:len(set(metadata[key])) for key in keys},
+                       configured_parameters=settings, clusters=int(fitted.K), ncores=1,
+                       objective_harmony=[float(v) for v in fitted.objective_harmony])
     if result.shape != (len(ids), len(columns)) or not np.isfinite(result).all():
         raise ValueError("Upstream result has wrong dimensions or nonfinite values")
     with Path("results.tsv").open("w", newline="", encoding="utf-8") as stream:
@@ -183,6 +198,33 @@ def main():
         writer.writerows([id_] + [float(v) for v in row] for id_, row in zip(ids, result))
     Path("session.json").write_text(json.dumps(session, indent=2) + "\n", encoding="utf-8")
     return status("completed", session["scope"])
+
+
+def harmony_metadata(path, ids, keys, np):
+    if path is None or path.stat().st_size > 128 * 1024 * 1024:
+        raise ValueError("Harmony needs a metadata table of at most 128 MiB")
+    if len(keys) != len(set(keys)) or any(not key.strip() or key == "obs_id" for key in keys):
+        raise ValueError("Batch column names must be unique, nonblank and distinct from obs_id")
+    by_id = {}
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        reader = csv.reader(stream, delimiter="\t")
+        header = next(reader, [])
+        if len(header) != len(set(header)) or not {"obs_id", *keys}.issubset(header):
+            raise ValueError("Metadata needs unique headers, obs_id and all declared batch columns")
+        obs = header.index("obs_id")
+        indices = [header.index(key) for key in keys]
+        for row in reader:
+            if len(row) != len(header) or not row[obs].strip() or row[obs] in by_id:
+                raise ValueError("Invalid metadata row width, blank or repeated observation ID")
+            if any(not row[i].strip() for i in indices):
+                raise ValueError("Blank Harmony batch label")
+            by_id[row[obs]] = tuple(row[i] for i in indices)
+    if set(by_id) != set(ids):
+        raise ValueError("Metadata obs_id universe differs from the matrix")
+    result = {key:np.asarray([by_id[id_][i] for id_ in ids]) for i,key in enumerate(keys)}
+    if any(len(set(v)) < 2 for v in result.values()):
+        raise ValueError("Each requested batch column needs at least two distinct levels")
+    return result
 
 
 def read_matrix(rows, np):

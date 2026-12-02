@@ -1,3 +1,17 @@
+# Harmony cell integration and high-content imaging
+
+250 papers · 214 validated tool families (41 native, 173 upstream) · 2,319 reviewed uses · 441 pending uses · 226 missing labels.
+
+Python harmonypy 2.1.0 corrects supplied cell embeddings on Linux using one or multiple categorical covariates, optional theta, clusters and iteration settings. The existing R Harmony 2.0.5 command remains available.
+
+**Warnings and required actions**
+
+Match the article’s package, embedding and batch variables. Check WARNINGS.md before using any output. Revvity Harmony microscopy and the optional Harmony-PyTorch classifier require separate software. The Linux Python comparison covers harmonypy 2.1.0.
+
+[Command and comparison results](../../harmony-embeddings.md)
+
+---
+
 # BWA alignment across 42 papers and the separate BWA-meth workflow
 
 250 papers · 214 validated tool families (41 native, 173 upstream) · 2,284 reviewed uses · 474 pending uses · 224 missing labels.
@@ -829,7 +843,7 @@ Nature · 2025-12-17 · [DOI](https://doi.org/10.1038/s41586-025-09887-y) · [Pr
 | DIA-NN | Data-independent acquisition proteomic quantification. | Methods / CCN1 co-immunoprecipitation / Proteomic data analysis |
 | edgeR | Count-based differential expression analysis. | Methods / Astrocyte ribosome-associated mRNA isolation, RNA-seq and analysis |
 | Enrichr | Gene-set enrichment. | Methods / Astrocyte ribosome-associated mRNA isolation, RNA-seq and analysis |
-| Harmony | Batch integration of cell embeddings. | Methods / snRNA-seq data analysis |
+| Harmony | Harmony corrected batches after library normalization and log transformation. The retained dataset contained 230,620 nuclei from 35 samples for cell-type analysis. | Methods / snRNA-seq data analysis |
 | HTSeq | Used HT-seq 0.6.0 to determine RNA-seq read counts after STAR alignment to mouse mm10. Subsequent gene filtering and differential expression used separate expression criteria and edgeR. | Methods / Astrocyte ribosome-associated mRNA isolation, RNA-seq and analysis |
 | MetaboAnalyst | Metabolomic statistics and pathway analysis. | Methods / CCN1 co-immunoprecipitation / Proteomic data analysis |
 | NicheNet | Ligand-target communication modelling. | Methods / snRNA-seq data analysis |
@@ -889,7 +903,7 @@ Nature · 2025-12-17 · [DOI](https://doi.org/10.1038/s41586-025-09875-2) · [Pr
 | Cell Ranger | Processed scATAC-seq libraries with Cell Ranger ATAC v2 for read filtering, alignment, barcode counting and cell calling against the 10x GRCh38 reference v3.1.0. | Methods / Analysis of scATAC–seq data / Per-library analyses |
 | CellTypist | Reference-based cell-type classification. | Methods / Analysis of scRNA-seq data / In vivo–in vitro comparison |
 | Enrichr | Gene-set enrichment. | Methods / Analysis of scRNA-seq data / In vivo–in vitro comparison |
-| Harmony | Batch integration of cell embeddings. | Methods / Analysis of scRNA-seq data / Per-organ analyses |
+| Harmony | Harmony integrated individual organs with theta zero, corrected donor or mouse effects separately by species, provided organoid embeddings for neighbourhood comparisons, and corrected donor effects in chromatin topic models. | Methods / Analysis of scRNA-seq data / Per-organ analyses |
 | Leiden | Grouped observations into communities using a neighborhood graph. | Methods / Analysis of scRNA-seq data / Per-library analyses |
 | MACS | Called cell-type pseudobulk ATAC peaks with MACS2 through pycisTopic, then constructed consensus regions for topic modelling, donor correction and motif analyses. | Methods / Analysis of scATAC–seq data / Integrative analysis of scRNA-seq and scATAC–seq data |
 | Milo | Single-cell neighborhood differential abundance. | Methods / Analysis of scRNA-seq data / Human–mouse comparison of external genitalia |
@@ -937,7 +951,7 @@ Nature · 2025-12-17 · [DOI](https://doi.org/10.1038/s41586-025-09873-4) · [Pr
 | --- | --- | --- |
 | CellPhoneDB | Used the Squidpy integration of CellPhoneDB and OmniPath to evaluate time-dependent receptor–ligand shifts; related mean pair values to time with Spearman correlation and Bonferroni correction, then visualized increasing/decreasing interactions. | Methods / Receptor–ligand analysis |
 | Cell Ranger | Processed and aligned 5-prime single-cell sequencing reads to mouse GRCm39/mm39 using CellRanger v7.1.0 in the dissociated-cell and B16-OVA TIL experiments. | Methods / Dissociated scRNA-seq and data preprocessing |
-| Harmony | Batch integration of cell embeddings. | Methods / scRNA-seq analysis of circulating T cells |
+| Harmony | The authors integrated blood T-cell samples within each age group using RunHarmony on PCs 1–20 with orig.ident. They used the resulting reduction for neighbours and UMAP and recalculated a T-cell subset embedding. | Methods / scRNA-seq analysis of circulating T cells |
 | Scanpy | Used for expression normalization. | Methods / STARmap data analysis |
 | Seurat | Single-cell QC, normalization, integration, clustering or annotation. | Methods / scRNA-seq analysis of circulating T cells |
 | Squidpy | Spatial neighborhood and expression analysis. | Methods / Receptor–ligand analysis |
@@ -1033,7 +1047,7 @@ Nature · 2024-12-18 · [DOI](https://doi.org/10.1038/s41586-024-08332-w) · [Pr
 | --- | --- | --- |
 | Cell Ranger | Aligned chick reads to a custom GRCg6a.101 10x reference and posterior-neuruloid reads to human GRCh38-3.0.0 using CellRanger v4.0.0. | Methods / Chick scRNA-seq analysis |
 | DropEst | Generated chick droplet RNA counts using DropEst 0.8.6 in the preprocessing workflow. | Methods / Chick scRNA-seq analysis |
-| Harmony | Batch integration of cell embeddings. | Methods / Chick scRNA-seq analysis |
+| Harmony | The authors explicitly used harmonypy to integrate chick scRNA-seq across developmental stages and posterior neuruloid datasets across conditions before clustering. | Methods / Chick scRNA-seq analysis |
 | Leiden | Grouped observations into communities using a neighborhood graph. | Methods / Chick scRNA-seq analysis |
 | Louvain | Grouped observations into communities using a neighborhood graph. | Single-cell analysis of developing trunk |
 | Scanpy | Single-cell expression processing and analysis. | Methods / Chick scRNA-seq analysis |
@@ -1088,7 +1102,7 @@ Nature · 2025-12-17 · [DOI](https://doi.org/10.1038/s41586-025-09770-w) · [Pr
 | clusterProfiler | Performed bulk GSEA on genes ranked by descending log2 fold change against GO, Reactome and KEGG; bulk ORA used up/down DEG lists and genes with mean FPKM above one in at least one group. Applied BH-adjusted P below 0.05 and q below 0.01 for bulk ORA; separate nuclear enrichGO used 4.12.6. | Methods / Bulk RNA sequencing / Processing and analysis / Pathway analysis |
 | DESeq2 | Called DESeq2 1.14.1 through HOMER 4.10 getDiffExpression.pl, using the described default normalization and replicate-based dispersion handling. Selected differentially expressed genes at BH-adjusted P<0.05. | Methods / Bulk RNA sequencing / Processing and analysis / RNA-sequencing mapping, analysis and statistics |
 | GSEA | Ranked gene-set enrichment. | Methods / Bulk RNA sequencing / Processing and analysis / Pathway analysis |
-| Harmony | Batch integration of cell embeddings. | Methods / Single-nucleus RNA sequencing / Data preprocessing |
+| Harmony | Seurat IntegrateLayers used Harmony with the SCT assay to integrate runs before dimensional reduction and clustering. | Methods / Single-nucleus RNA sequencing / Data preprocessing |
 | MapMyCells | Reference-based cell annotation. | Methods / Single-nucleus RNA sequencing / Clustering using MapMyCells |
 | sctransform | Used Seurat 5.1 SCTransform defaults for clustering and visualization after CellRanger 8.0.1 aggregation; differential expression and other analyses used a separately NormalizeData-processed RNA layer. | Methods / Single-nucleus RNA sequencing / Data preprocessing |
 | Seurat | Single-cell QC, normalization, integration, clustering or annotation. | Methods / Single-nucleus RNA sequencing / Data preprocessing |
@@ -1151,7 +1165,7 @@ Nature · 2026-09-23 · [DOI](https://doi.org/10.1038/s41586-026-10271-7) · [Pr
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | Enrichr | Gene-set enrichment. | Methods / Age-associated transcriptomic changes |
-| Harmony | Batch integration of cell embeddings. | Methods / Preprocessing of the snRNA-seq dataset / Data integration |
+| Harmony | The authors describe Harmony 0.1 during atlas integration. In a separate Pegasus step they called pg.run_harmony on regressed PCs, grouped by Source, with 20 maximum iterations and 30 retained components. | Methods / Preprocessing of the snRNA-seq dataset / Data integration |
 | Leiden | Grouped observations into communities using a neighborhood graph. | Methods / Preprocessing of the snRNA-seq dataset / Data integration |
 | limma | Linear modelling and empirical-Bayes differential analysis. | Methods / Age-associated transcriptomic changes |
 | MAGMA | Used MAGMA gene z-scores to weight disease genes for scDRS1.0.1; scDRS used200 matched control sets and gene-specific technical-noise weighting. | Methods / Single-cell polygenic disease risk score |
@@ -1212,7 +1226,7 @@ Nature · 2026-09-23 · [DOI](https://doi.org/10.1038/s41586-025-09573-z) · [Pr
 | BCFtools | Variant manipulation, calling, normalization and filtering. | Methods / Processing of genotypes |
 | Beagle | Estimated haplotypes across the selected MAPT/17q21.31 genotypes after PCA and three-cluster haplotype grouping; the source reports one burn-in and 23 phasing iterations. | Methods / MAPT locus haplotyping |
 | CellBender | Checked possible ambient RNA contamination with CellBender within the snRNA-seq quality-control pipeline. | Methods / Processing of snRNA-seq data / QC |
-| Harmony | Batch integration of cell embeddings. | Methods / Processing of snRNA-seq data / Batch correction |
+| Harmony | Harmony removed sequencing-batch effects. Corrected PCA embeddings supplied neighbourhood graphs across successive rounds of cell-class and subclass clustering. | Methods / Processing of snRNA-seq data / Batch correction |
 | KING | Genetic kinship and relatedness estimation. | Methods / Processing of genotypes |
 | LDSC | Used for cross-trait genetic correlation. | Methods / Co-heritability analysis |
 | Leiden | Grouped observations into communities using a neighborhood graph. | Methods / Processing of snRNA-seq data / Doublet detection |
@@ -1366,7 +1380,7 @@ Nature · 2024-12-11 · [DOI](https://doi.org/10.1038/s41586-024-08314-y) · [Pr
 | featureCounts | Counted RNA-seq gene alignments with featureCounts in Subread 2.0.1 against GENCODE v41 basic, after Cutadapt/seqtk/STAR and UMI-tools 1.0.1 deduplication. | Methods / Bulk RNA-seq analysis |
 | GenomicRanges | Genomic-range containers and overlap operations in R. | Methods / CUT&RUN analysis |
 | GSVA | Per-sample gene-set activity scoring. | Methods / MED12 CAR activation scoring |
-| Harmony | Batch integration of cell embeddings. | Methods / Perturb-seq analysis |
+| Harmony | Harmony corrected donor-associated variability after PCA of normalized RNA and antibody-derived tag data. | Methods / Perturb-seq analysis |
 | MACS | Called CXXC1 and MED12 ChIP-seq peaks with MACS2 2.2.6 callpeak at q-value 0.05 on pooled AAVS1-knockout donor BAMs; used input samples for CXXC1 background and MED12-knockout samples for high-confidence MED12 background. | Methods / ChIP–seq analysis |
 | MaxQuant | Mass-spectrometry proteomic identification and quantification. | Methods / Mass spectrometry |
 | MSstats | Statistical proteomic differential analysis. | Methods / Mass spectrometry analysis |
@@ -1492,7 +1506,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06837-4) · [Pr
 | chromVAR | Calculated per-nucleus motif accessibility Z scores through Signac RunChromVAR with chromVAR1.16.0 after constructing motif annotations from human JASPAR2020 motifs. Correlated motif scores with mesenchymal-like scores using Pearson correlation and BH correction, then tested spatial autocorrelation with ape Moran.I and inverse-squared-distance weights. | Methods / Melanoma analysis / ATAC analysis |
 | clusterProfiler | Applied enrichGO with default parameters to spatially varying genes with Z above seven, using org.Hs.eg.db 3.16.0 biological-process annotations; selected displayed terms with adjusted P below 1e-8 in at least one cell type. | Methods / Human brain analysis / Identification of layers and layer-dependent gene expression |
 | Enrichr | Gene-set enrichment. | Methods / Melanoma analysis / Differential gene expression, differential chromatin gene scores and gene set enrichment analysis |
-| Harmony | Batch integration of cell embeddings. | Methods / Human brain analysis / Quality control and cell type assignment |
+| Harmony | The authors attributed label transfer from a published human cortex dataset to Harmony and plotted the resulting neuronal subtypes spatially. | Methods / Human brain analysis / Quality control and cell type assignment |
 | inferCNV | Expression-derived copy-number inference. | Methods / Melanoma analysis / Inferring CNV |
 | Louvain | Grouped observations into communities using a neighborhood graph. | Methods / Mouse brain analysis / Quality control and cell type assignment |
 | MACS | Recalled ATAC peaks across all cells with the Signac CallPeaks wrapper using MACS2 2.2.7.1, then mapped fragments to peaks/nuclei and removed nonstandard-chromosome and blacklist regions. | Methods / Melanoma analysis / Quality control and cell type assignment / Multiome ATAC and snRNA-seq data |
@@ -1516,7 +1530,7 @@ Nature · 2026-09-09 · [DOI](https://doi.org/10.1038/s41586-026-10954-1) · [Pr
 | clusterProfiler | Used GSEA with default settings against custom dendritic-cell, macrophage and CD8 T-cell signatures and applied BH correction. | Methods / GSEA |
 | DESeq2 | Used DESeq2 1.48.2 for bulk stimulated-T-cell expression differences from HOMER/RefSeq-derived counts, after an expression filter described using RPKM. Selected genes at adjusted P<0.05 and absolute log2FC>0.5. | Methods / Bulk RNA-seq of stimulated T cells |
 | GSEA | Ranked gene-set enrichment. | Methods / GSEA |
-| Harmony | Batch integration of cell embeddings. | Methods / Single-cell RNA-seq and data analysis |
+| Harmony | The authors used Harmony after PCA for sample batch correction and used the first 30 PCs in shared-nearest-neighbour clustering. | Methods / Single-cell RNA-seq and data analysis |
 | HOMER | Used HOMER 5.1 analyzeRepeats.pl to calculate raw exon counts and RPKM for RefSeq genes in stimulated CD8 T-cell bulk RNA-seq before DESeq2 1.48.2 differential expression. | Methods / Bulk RNA-seq of stimulated T cells |
 | RSEM | Reused log2(x + 1)-transformed RSEM-normalized TCGA counts and phenotype data downloaded from UCSC Xena. | Methods / Analyses of publicly available transcriptome data |
 | Seurat | Single-cell QC, normalization, integration, clustering or annotation. | Methods / Single-cell RNA-seq and data analysis |
@@ -1651,7 +1665,7 @@ Nature · 2026-09-02 · [DOI](https://doi.org/10.1038/s41586-026-10987-6) · [Pr
 | edgeR | Count-based differential expression analysis. | Methods / RNA-seq library creation and analysis |
 | fastp | Trimmed RNA-seq reads to 100 bp with fastp 0.22.0 before STAR/RSEM. | Methods / RNA-seq library creation and analysis |
 | FastQC | Sequencing read quality assessment. | Methods / WGBS library creation and analysis |
-| Harmony | Batch integration of cell embeddings. | Methods / Immunocytochemistry |
+| Revvity Harmony | Built-in Harmony software on the Opera Phenix Plus identified nuclei and quantified condensed Ki67 puncta in images. | Methods / Immunocytochemistry |
 | HOMER | Ran HOMER findMotifsGenome.pl on cell-type-specific cCREs and differentially accessible regions with -size given and otherwise stated defaults, then retained significant-motif TFs with matching-cell-type RPKM greater than 10. | Methods / TF motif enrichment analysis |
 | HPRep | Assessed biological-replicate concordance of chromatin-interaction data with HPRep after roughly ten-million-read sample matching. | Methods / PLAC-seq library creation and analysis |
 | LDSC | SNP heritability, genetic correlation or functional partitioning. | Methods / LDSC regression |
@@ -1698,7 +1712,7 @@ Nature · 2024-12-04 · [DOI](https://doi.org/10.1038/s41586-024-08290-3) · [Pr
 | --- | --- | --- |
 | CellBender | Processed raw human scRNA-seq gene-expression matrices with CellBender 0.1.0 to remove ambient RNA before DoubletDetection and SCANPY analysis. | Methods / Human scRNA-seq analysis |
 | Cell Ranger | Processed human scRNA-seq with Cell Ranger v3 against GRCh38 and mouse scRNA-seq with v5 against GRCm38 before separate matrix analysis. | Methods / Human scRNA-seq analysis |
-| Harmony | Batch integration of cell embeddings. | Methods / Human scRNA-seq analysis |
+| Harmony | The human scRNA-seq analysis used Scanpy’s Harmony implementation for sample-wise correction, followed by Leiden and UMAP. The mouse analysis repeated the human pipeline through Harmony correction. | Methods / Human scRNA-seq analysis |
 | Leiden | Grouped observations into communities using a neighborhood graph. | Methods / Human scRNA-seq analysis |
 | Scanpy | Single-cell expression processing and analysis. | Methods / Human scRNA-seq analysis |
 | UMAP | Produced an exploratory low-dimensional representation of the measured profiles. | Methods / Human scRNA-seq analysis |
@@ -1825,7 +1839,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06819-6) · [Pr
 | Enrichr | Gene-set enrichment. | Methods / Droplet paired-tag / GO enrichment analysis |
 | FIMO | Used FIMO 5.5.3 with JASPAR CORE vertebrate motifs to scan hg38 sequences of cCREs and differentially methylated regions. Averaged conservation, divergence or PhastCons scores at motif occurrences and used TFClass annotations. Later averaged motif PhastCons within each peak and weighted peak conservation by cell-type peak activity. | Methods / TF motif scanning |
 | gseapy | Used the GSEApy Enrichr module with GO biological process2021 and analysis-specific backgrounds: expressed genes, genes with ABC enhancers, genes tested for cell-type differential expression, or tested genes with an ABC link. | Methods / Droplet paired-tag / GO enrichment analysis |
-| Harmony | Batch integration of cell embeddings. | Methods / 10x multiome sequence data processing and clustering |
+| Harmony | Harmony corrected donor effects in PCs from SCTransformed data. The first 20 PCs supplied a nearest-neighbour graph for Louvain clustering. | Methods / 10x multiome sequence data processing and clustering |
 | HOMER | Used HOMER annotatePeaks.pl with hg38 to annotate transposable-element association and TSS proximity for human DMRs, peaks, loops and boundaries, and repeated TE annotation for mouse ATAC peaks with mm10. | Methods / Droplet paired-tag / Annotation of TEs and TSS proximity |
 | LDSC | Used for annotation-stratified genetic enrichment. | Methods / GWAS variant enrichment |
 | Louvain | Grouped observations into communities using a neighborhood graph. | Methods / 10x multiome sequence data processing and clustering |
@@ -2030,7 +2044,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06638-9) · [Pr
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | Cell Ranger | Reported Cell Ranger v4.0.0 demultiplexing/alignment for nuclei libraries and v7.0 alignment of scRNA/snRNA datasets to species-specific transcriptomes to obtain BAMs. | Methods / snRNA-seq / Library preparation |
-| Harmony | Batch integration of cell embeddings. | Methods / Statistics and reproducibility |
+| Harmony | The authors repeated bipolar-cell orthotype analysis with Harmony, Liger and scVI as alternatives to Seurat, comparing shared and species-specific clusters. | Methods / Statistics and reproducibility |
 | scVI | Repeated bipolar-cell orthotype analysis using scVI as an alternative to Seurat, alongside Harmony and Liger, and observed additional species-specific orthotypes and unresolved distinctions. | Methods / Statistics and reproducibility |
 | Seurat | Single-cell QC, normalization, integration, clustering or annotation. | Methods / Computational analysis |
 | UMAP | Produced an exploratory low-dimensional representation of the measured profiles. | Methods / Computational analysis / Integration and clustering to identify species-specific types for photoreceptors, horizontal cells, bipolar cells and RGCs |
@@ -2378,7 +2392,7 @@ Nature Genetics · 2024-11-22 · [DOI](https://doi.org/10.1038/s41588-024-01961-
 | CellBender | Quantified and corrected ambient RNA with CellBender 0.2.0 remove-background in Parse-derived snRNA-seq count matrices; also corrected ambient RNA per sample while uniformly reprocessing three published datasets quantified with kallisto bustools. | Methods / Preprocessing gene expression data |
 | CellChat | Used CellChat1.1.3 and CellChatDB.human on normalized single-cell expression with cell-type/CellTrek-region annotations, removing groups with fewer than30 cells. Separate condition objects underwent overexpression selection, PPI projection, communication inference/filtering, pathway aggregation and centrality, followed by merged functional/structural similarity, information-flow comparisons, mapped ligand/receptor differential expression and bubble plots. Extended Data Figure7d also requires joint functional pathway embedding and clustering. | Methods / Cell–cell signaling analysis |
 | Enrichr | Gene-set enrichment. | Methods / Differential gene expression analysis |
-| Harmony | Batch integration of cell embeddings. | Methods / Reprocessing publicly available single-nucleus gene expression datasets |
+| Harmony | The authors used Scanpy Harmony on snRNA-seq PCs, RunHarmony on sample-specific spatial-expression PCs, Harmony correction of module eigengenes by sequencing batch, and correction of protein-intensity PCs before clustering. | Methods / Reprocessing publicly available single-nucleus gene expression datasets |
 | kallisto | Used the count workflow from kallisto bustools to pseudoalign published Alzheimer snRNA-seq libraries against GRCh38 and obtain gene/UMI matrices. | Methods / Reprocessing publicly available single-nucleus gene expression datasets |
 | Leiden | Grouped observations into communities using a neighborhood graph. | Methods / Initial snRNA-seq data analysis |
 | Louvain | Grouped observations into communities using a neighborhood graph. | Methods / Spatial proteomics data analysis |
@@ -2420,7 +2434,7 @@ Nature Genetics · 2026-09-28 · [DOI](https://doi.org/10.1038/s41588-026-02774-
 | --- | --- | --- |
 | Cell Ranger | Generated human feature-barcode matrices with Cell Ranger v7.0.0/GRCh38-2020-A, including liver-biopsy processing. Mouse CCl4 data used v3.0.2/mm10-3.0.0, whereas mouse BDL data used v7.0.0/mm10-2020-A. | Methods / scRNA-seq analysis / Human data processing, QC and integration |
 | edgeR | Count-based differential expression analysis. | Methods / Human liver bulk RNA-seq analysis |
-| Harmony | Batch integration of cell embeddings. | Methods / scRNA-seq analysis / Human data processing, QC and integration |
+| Harmony | Harmony integrated sketched human data before projection into the full dataset. A separate human biopsy analysis names R Harmony 1.2.3. Mouse data were reintegrated after ambient RNA removal and subsetting. | Methods / scRNA-seq analysis / Human data processing, QC and integration |
 | scran | Single-cell normalization and variance modelling. | Methods / scRNA-seq analysis / Clustering, annotation and atlas construction |
 | sctransform | Applied standalone sctransform 0.4.2 vst() to bulk liver counts for PCA-based outlier detection. edgeR TMM/CPM and rank-based testing were separate. | Methods / Human liver bulk RNA-seq analysis |
 | Seurat | Single-cell QC, normalization, integration, clustering or annotation. | Methods / scRNA-seq analysis / Human data processing, QC and integration |
@@ -2549,7 +2563,7 @@ Nature Genetics · 2024-11-20 · [DOI](https://doi.org/10.1038/s41588-024-01993-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | CellTypist | Reference-based cell-type classification. | Methods |
-| Harmony | Batch integration of cell embeddings. | Methods |
+| Harmony-PyTorch | The authors used harmony.harmonize to embed query and reference cells jointly, followed by a kNN label classifier. They describe this GPU-enabled option as an addition to popV and explicitly limit its use across the manuscript. | Methods |
 | popV | Consensus single-cell type annotation. | Methods |
 | Scanpy | Single-cell expression processing and analysis. | Methods |
 | scArches | Single-cell reference transfer. | Methods / Model parameters / scVI |
@@ -2569,7 +2583,7 @@ Nature Genetics · 2026-09-24 · [DOI](https://doi.org/10.1038/s41588-026-02748-
 | CellTypist | Reference-based cell-type classification. | Methods / Visium and Stereo-seq sample preparation and data analysis |
 | cisTarget | Supplied precomputed human cisTarget ranking and score databases plus the SCENIC+ motif collection to the SCENIC+ eGRN pipeline with a2Mb search space on each side of gene TSSs. | Methods / SCENIC+ |
 | GenomicRanges | Used GenomicRanges subsetByOverlaps() and findOverlaps() to intersect accessible or linked peaks with SNPs and other regulatory datasets after hg38 coordinate harmonization. | Methods / Downstream multi-omic analysis and visualizations |
-| Harmony | Batch integration of cell embeddings. | Methods / Processing of scRNA-seq |
+| Harmony | The authors corrected PCs with Harmony before constructing the neighbourhood graph, clustering with Leiden and visualizing the single-cell data. | Methods / Processing of scRNA-seq |
 | IRanges | Used IRangesv2.40.0 with GenomicRanges overlap functions for regulatory-interval comparisons after lifting datasets to hg38. | Methods / Downstream multi-omic analysis and visualizations |
 | Leiden | Grouped observations into communities using a neighborhood graph. | Methods / Processing of scRNA-seq |
 | pycisTopic | Single-cell ATAC pseudobulk peaks and latent-Dirichlet-allocation topic modelling. | Methods / SCENIC+ |
@@ -2697,7 +2711,7 @@ Nature Genetics · 2025-11-24 · [DOI](https://doi.org/10.1038/s41588-025-02407-
 | CellChat | Used CellChat2.1.2 ligand-receptor communication inference to supply unique interactions/flows for downstream FlowSig0.1.2 analysis. | Methods / Computational analysis / Identifying differentially flowing signal variables |
 | CellPhoneDB | Used CellPhoneDB5.0.0 for scRNA-seq cluster interactions, requiring all interaction members in at least10% of relevant cells and permuting cell-cluster labels1000times to assess cell-type specificity of ligand–receptor expression means. Visualized pairs atP≤0.01 with CCplotR; spatial communication used COMMOT separately. | Methods / Computational analysis / Cell–cell interaction analysis |
 | cisTarget | Used pySCENIC0.12.1 with GRNBoost2 and ctx dropout masking, a1390-human-TF list, v9 human motif-to-TF annotations and the hg38 RefSeq-r80 mc9nr500bp-up/100bp-down ranking database, followed by AUCell. | Methods / Computational analysis / Analysis of GRNs |
-| Harmony | Batch integration of cell embeddings. | Methods / Computational analysis / scRNA-seq data processing |
+| Harmony | Within a Scanpy workflow the authors used 30 Harmony-corrected PCs to build neighbourhoods for Leiden clustering and UMAP. | Methods / Computational analysis / scRNA-seq data processing |
 | Leiden | Grouped observations into communities using a neighborhood graph. | Methods / Computational analysis / scRNA-seq data processing |
 | Milo | Single-cell neighborhood differential abundance. | Methods / Computational analysis / Differential abundance analysis |
 | Scanpy | Single-cell expression processing and analysis. | Methods / Computational analysis / scRNA-seq data processing |
@@ -2794,7 +2808,7 @@ Nature Genetics · 2026-09-23 · [DOI](https://doi.org/10.1038/s41588-026-02733-
 | CellBender | Initially assessed ambient RNA and random barcode-swapping contamination with CellBender 0.4.0 and reported no significant ambient contamination; a separate SoupX analysis supported that assessment. | Methods / Sample selection and preprocessing |
 | coloc | Shared-signal colocalization analysis. | Methods / Sample selection and preprocessing / Colocalization of genetic signals from regulatory and disease risk variants |
 | edgeR | Count-based differential expression analysis. | Methods / Sample selection and preprocessing / Analysis of genetic regulatory variants at the pseudobulk level |
-| Harmony | Batch integration of cell embeddings. | Methods / Sample selection and preprocessing / Cell annotation |
+| Harmony | Harmony-corrected PCA embeddings provided neighbourhood graphs for hierarchical cell annotation. The investigators repeated the procedure after selecting variable genes within cell classes. | Methods / Sample selection and preprocessing / Cell annotation |
 | KING | Genetic kinship and relatedness estimation. | Methods / Sample selection and preprocessing |
 | LDSC | Used for SNP heritability estimation; annotation-stratified genetic enrichment. | Methods / Sample selection and preprocessing / Partitioning heritability based on statistical fine-mapping |
 | Leiden | Grouped observations into communities using a neighborhood graph. | Methods / Sample selection and preprocessing / Cell annotation |
@@ -3001,7 +3015,7 @@ Nature Genetics · 2025-11-18 · [DOI](https://doi.org/10.1038/s41588-025-02404-
 | Cutadapt | Adapter trimming. | Methods / Processing of RNA-seq data |
 | deepTools | Used deepTools with UCSC bigWigMerge to generate gene-track bigWigs using scaling factors obtained from sense-transcript DESeq2 analysis. | Methods / Processing of EU-seq data |
 | DESeq2 | Used DESeq2 default median-abundance size factors and fold-change results for EU-seq, then subtracted the median fold change of expressed genes. Also normalized 12 replicates before matched treated/control ratios, log2 conversion, median adjustment and averaging over time points; size factors scaled genome-browser tracks. | Methods / Processing of EU-seq data |
-| Harmony | Batch integration of cell embeddings. | Methods / Microscopy and image-based cytometry |
+| Revvity Harmony | Harmony 4.8 quantified microscopy images from a Phenix screening microscope. The pipeline included background correction, nuclear segmentation and image measurements. | Methods / Microscopy and image-based cytometry |
 | HTSeq | Used HTSeq 0.11.1 to count exon-mapped RNA-seq reads by gene. A separate EU-seq workflow used HTSeq to count reads in defined gene-body regions with time-dependent extents of 30, 90 and 240 kb from the TSS. | Methods / Processing of RNA-seq data |
 | SAMtools | SAMtools removed alignments below MAPQ 10. BEDTools separately removed reads overlapping rRNA and tRNA regions. | Methods / Processing of EU-seq data |
 | STAR | Splice-aware bulk RNA read alignment and optional raw gene counts. | Methods / Processing of RNA-seq data |
@@ -3069,7 +3083,7 @@ Nature Genetics · 2026-09-08 · [DOI](https://doi.org/10.1038/s41588-026-02737-
 | DOSE | Used DOSE together with clusterProfiler to extend sexual-dimorphism GSEA to KEGG and WikiPathways after excluding mitochondrial, ribosomal and X/Y chromosome genes. | Methods / Sexual dimorphism analysis |
 | GSEA | Ranked gene-set enrichment. | Methods / Sexual dimorphism analysis |
 | GSVA | Per-sample gene-set activity scoring. | Methods / Cholesterol balance analysis in bulk scRNA-seq and Visium data |
-| Harmony | Batch integration of cell embeddings. | Methods / Tissue-pattern identification in high-resolution spatial transcriptomics data |
+| Harmony | Samples were merged, scaled and integrated within each sex group using Harmony 1.2.1. Fifteen corrected PCs were used for embedding and clustering. | Methods / Tissue-pattern identification in high-resolution spatial transcriptomics data |
 | Monocle | Constructed trajectories on selected transition regions with monocle3 1.3.3 learn_graph, varying ncenter across 130/140/150 and minimal_branch_len across 15/20, with close_loop=FALSE; ordered from a terminal node in the assumed transition direction. | Methods / Transition and velocity analysis |
 | Numbat | Single-cell copy-number inference. | Methods / Somatic CNV analysis |
 | RCTD | Spatial cell-type deconvolution. | Methods / Analysis of low-resolution Visium spatial transcriptomics data |
@@ -3176,7 +3190,7 @@ Nature Genetics · 2026-09-07 · [DOI](https://doi.org/10.1038/s41588-026-02741-
 | FUMA | Used FUMA 1.6.1 with reported default parameters to identify independent loci, calling a locus novel if no previously reported variant lay within 250 kb of its lead variant. | Methods / GWAS meta-analysis |
 | gsMap | Spatial mapping of genetic trait associations. | Methods / Spatially resolved mapping of regions associated with MS |
 | gwas-sumstats-harmoniser | Followed the GWAS Catalog harmonizer’s reference-strand consensus-rate procedure over nonpalindromic variants after build conversion. The paragraph does not specify direct command execution. | Methods / GWAS meta-analysis |
-| Harmony | Batch integration of cell embeddings. | Methods / Manual annotation of PBMC scRNA-seq data |
+| Harmony | The authors applied Scanpy’s reported harmony_integrate function after expression PCA and used 30 adjusted components for dimensional reduction and PBMC annotation. | Methods / Manual annotation of PBMC scRNA-seq data |
 | KING | Genetic kinship and relatedness estimation. | Methods / QC and imputation in the Japanese datasets |
 | LDSC | SNP heritability, genetic correlation or functional partitioning. | Methods / Spatially resolved mapping of regions associated with MS |
 | MAGMA | Calculated MAGMA gene P-values/z-scores from cross-population MS GWAS and selected the top1000 genes outside the chromosome6:25-34Mb MHC region for scDRS1.0.2. | Methods / Detection of cell types associated with MS |
@@ -3600,7 +3614,7 @@ Nature Genetics · 2026-08-14 · [DOI](https://doi.org/10.1038/s41588-026-02709-
 | CellChat | Used CellChat2.2.0 with CellChatDB.human excluding non-protein signaling. Replicates were pooled within each condition for default overexpression/communication inference, min.samples3/min.cells10 communication filtering, pathways and incoming/outgoing strengths. Strength differences above0.25 were followed by separate per-sample inference and Wilcoxon comparisons across conditions. | Methods / snRNA-seq of hNCs / Cell–cell communication |
 | Cell Ranger | Processed four multiplexed nuclei libraries using Cell Ranger multi in Multiplex Flex mode with GRCh38-2024-A and the v1.1.0_GRCh38-2024-A human probe set. | Methods / snRNA-seq of hNCs / snRNA-seq data preprocessing and annotation |
 | DESeq2 | Used DESeq2 1.40.2 on cell-type pseudobulk profiles from SoupX-corrected counts, estimating size factors on the unfiltered pseudobulk population before fitting filtered genes. Adjusted mitochondrial/ambient/batch covariates and selected FDR<0.05, absolute log2FC>0.5. A separate dementia comparison used 70 donors and eight covariates. | Methods / snRNA-seq of hNCs / Differential expression and pathway enrichment analysis |
-| Harmony | Batch integration of cell embeddings. | Methods / snRNA-seq of hNCs / snRNA-seq data preprocessing and annotation |
+| Harmony | RunHarmony corrected sample-specific variability in PCs computed from residuals for 3,000 variable genes. The analysis used the leading corrected components downstream. | Methods / snRNA-seq of hNCs / snRNA-seq data preprocessing and annotation |
 | Louvain | Grouped observations into communities using a neighborhood graph. | Methods / snRNA-seq of hNCs / snRNA-seq data preprocessing and annotation |
 | SCENIC | Single-cell regulatory network inference. | Methods / snRNA-seq of hNCs / Regulon analysis |
 | sctransform | Used Seurat 5.2.1 SCTransform with mitochondrial-percent regression, then top-3000 residual features, 20 principal components and Harmony. | Methods / snRNA-seq of hNCs / snRNA-seq data preprocessing and annotation |
@@ -3752,7 +3766,7 @@ Nature Genetics · 2026-08-03 · [DOI](https://doi.org/10.1038/s41588-026-02695-
 | --- | --- | --- |
 | Cell Ranger | Processed genomes/annotations with cellranger-arc mkref v2.0.2 and ran standard ARC pipelines to obtain multiome count matrices and fragments for public and newly generated datasets. | Methods / Collecting and preprocessing of 10x Multiome data |
 | FIMO | Quantified the effect of a variant on a transcription-factor motif using JASPAR motifs and FIMO 5.5.9 match scores. The results show TP73 MA0861.1 aligned to reference and alternative rs7696969 sequences and report log-odds-based motif-match P values. | Methods / Applying scE2G to prioritize causal genes and cell types for GWAS loci |
-| Harmony | Batch integration of cell embeddings. | Methods / Cell-type annotation |
+| Harmony | The authors integrated PBMC cell-type information from the Healthy Hematopoiesis scRNA-seq reference using Harmony 1.2.0 before Seurat clustering. | Methods / Cell-type annotation |
 | LDSC | Used for SNP heritability estimation; annotation-stratified genetic enrichment. | Methods / Applying scE2G to prioritize causal genes and cell types for GWAS loci |
 | MACS | Selected MACS2 2.2.9 peak regions overlapping ABC candidate elements, built/binarized ATAC count matrices and related accessibility to expression; merged cell-type peak resources for comparative predictor inputs. | Methods / Kendall correlation |
 | PoPS | Effector-gene prioritization using polygenic features. | Methods / GWAS benchmark |
@@ -3889,6 +3903,7 @@ Nature Genetics · 2026-07-30 · [DOI](https://doi.org/10.1038/s41588-026-02665-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| Harmony | The paper reports HarmonyPy with default parameters in the Scanpy processing of developmental kidney scRNA-seq data. | Methods / Bioinformatic analysis: scRNA-seq |
 | CellBender | Removed ambient RNA using CellBender 0.2.0 with expected cells 10,000, 50,000 included droplets, false-positive rate 0.01, 150 epochs and default learning rate; manually inspected per-sample learning curves. | Methods / Bioinformatic analysis: scRNA-seq |
 | CellPhoneDB | Used CellPhoneDB to identify spatially plausible interactions with each pathologist-annotated histologic neighborhood as a distinct microenvironment; Results report569such interactions. Used CytoSignal separately for a spatially resolved signaling analysis. | Methods / Histologic neighborhood annotation |
 | Cell Ranger | Aligned scRNA-seq samples with CellRanger v7.2.0 to generate the expression matrix used for annotation and connectivity. | Methods / Bioinformatic analysis: scRNA-seq |
@@ -3987,7 +4002,7 @@ Nature Genetics · 2026-07-28 · [DOI](https://doi.org/10.1038/s41588-026-02673-
 | DESeq2 | Used DESeq2 for bulk RNA-seq differential expression and ranked genes by descending log fold change for GSEA. | Methods / Bulk RNA sequencing |
 | dndscv | Applied dNdScv to independent-clone mutation counts using a custom GRCm39 reference whose trinucleotide substitution-consequence opportunities were restricted to the targeted genomic regions. | Methods / Quantifying selection using dN/dS |
 | GSVA | Per-sample gene-set activity scoring. | Methods / GSVA |
-| Harmony | Batch integration of cell embeddings. | Methods / Spatial transcriptomics |
+| Harmony | Harmony integrated individual slide objects into a merged Seurat representation before spatial clustering in the mouse colitis analysis. | Methods / Spatial transcriptomics |
 | sctransform | Applied SCTransform per Visium FFPE slide after SpaceRanger 3 processing, before Harmony and downstream clustering/markers. | Methods / Spatial transcriptomics |
 | Seurat | Single-cell QC, normalization, integration, clustering or annotation. | Methods / Spatial transcriptomics |
 | Space Ranger | Spatial transcriptomics read processing. | Methods / Spatial transcriptomics |
@@ -4014,7 +4029,7 @@ Nature Genetics · 2025-10-21 · [DOI](https://doi.org/10.1038/s41588-025-02353-
 | --- | --- | --- |
 | CellChat | Combined CellChat human database entries with CellPhoneDB2.0 and iTALK into4028 ligand-receptor pairs for CosMx neighborhood analysis; Spyrrow0.1 commu.cn.call computed adjacent-region activity as the square root of sender-ligand times receiver-receptor expression. | Methods / CosMx data analysis / Neighborhood-based cell–cell communication analysis |
 | CellPhoneDB | Reused a reported CellPhoneDB2.0 human ligand–receptor database alongside CellChat and iTALK resources to form a combined4028-pair set for spatial-neighborhood analysis performed by Spyrrow0.1 commu.cn.call. | Methods / CosMx data analysis / Neighborhood-based cell–cell communication analysis |
-| Harmony | Batch integration of cell embeddings. | Methods / CosMx data analysis / Data quality control and processing |
+| Harmony | R Harmony integrated samples in PCA space. A related analysis combined CosMx and single-nucleus data in a joint embedding and displayed both modalities together. | Methods / CosMx data analysis / Data quality control and processing |
 | Leiden | Grouped observations into communities using a neighborhood graph. | Methods / CODEX data analysis / Cell typing |
 | Louvain | Grouped observations into communities using a neighborhood graph. | Methods / CosMx data analysis / Data quality control and processing |
 | sctransform | Used Seurat 5.0.1 SCTransform and PCA on CosMx data before Harmony and Louvain; the dataset reports very sparse profiles. | Methods / CosMx data analysis / Data quality control and processing |
@@ -4077,7 +4092,7 @@ Nature Genetics · 2025-10-20 · [DOI](https://doi.org/10.1038/s41588-025-02344-
 | coloc | Shared-signal colocalization analysis. | Methods / Colocalization analysis |
 | FastQTL | Permutation-based molecular QTL mapping. | Methods / Prioritizing eQTLs in PBMCs bulk expression profiles |
 | fgsea | Computed gene–perturbation-score Pearson correlations among 3,000 variable genes, retained genes with correlation Q below 0.05, and ran fgsea on their correlation ranks with set sizes 15–500 and 100,000 permutations using Hallmark and C7 resources. | Methods / Gene pathway enrichment analysis |
-| Harmony | Batch integration of cell embeddings. | Methods / Single-cell mRNA quality control |
+| Harmony | Harmony controlled donor and batch effects with a theta of one for each variable. The authors used the first 20 corrected PCs to derive continuous and cell-type-specific perturbation scores. | Methods / Single-cell mRNA quality control |
 | PEER | Latent confounder estimation. | Methods / Prioritizing eQTLs in PBMCs bulk expression profiles |
 | Picard | Alignment QC, duplicates and sequence processing. | Methods / Genotype quality control |
 | PLINK | Used for genetic principal components. | Methods / Genotype quality control |
@@ -4396,7 +4411,7 @@ American Journal of Human Genetics · 2025-12-02 · [DOI](https://doi.org/10.101
 | FastQTL | Permutation-based molecular QTL mapping. | Material and methods / Mapping caQTL |
 | featureCounts | Counted ATAC pseudobulk BAM overlaps with merged cell-type peaks using featureCounts, before EDASeq GC correction and DESeq2 size-factor/marker analyses. | Material and methods / Cell-type marker ATAC-seq peaks |
 | GREAT | Regulatory-region functional enrichment. | Material and methods / Cell-type marker ATAC-seq peaks |
-| Harmony | Batch integration of cell embeddings. | Material and methods / Nuclei filtering and cell-type annotation |
+| Harmony | The authors integrated 50 RNA PCs with Harmony through Seurat IntegrateLayers and used Harmony on 50 LSI components for chromatin accessibility before weighted-nearest-neighbour integration. | Material and methods / Nuclei filtering and cell-type annotation |
 | HOMER | Tested liver cell-type marker ATAC peaks for enrichment of known TF motifs with HOMER 4.11, using -size 200 and all merged cell-type peaks as the background. | Material and methods / Cell-type marker ATAC-seq peaks |
 | LDSC | Used for SNP heritability estimation; annotation-stratified genetic enrichment. | Material and methods / Heritability enrichment in cell-type peaks |
 | Louvain | Grouped observations into communities using a neighborhood graph. | Material and methods / Nuclei filtering and cell-type annotation |
@@ -4488,7 +4503,7 @@ American Journal of Human Genetics · 2024-11-01 · [DOI](https://doi.org/10.101
 | Eagle | Used Eagle 2.4 for haplotype phasing in the Michigan Imputation Server workflow, followed by minimac4 imputation with HRC r1.1 2016. | Methods / Genotype quality control and imputation in KOBS, RYSA, and METSIM |
 | FastQC | Sequencing read quality assessment. | Methods / Processing of SAT snRNA-seq data in RYSA |
 | featureCounts | Generated gene counts using featureCounts for paired 75-bp SAT RNA-seq from BMI-discordant monozygotic twins after STAR two-pass mapping to hg38/Ensembl 104. | Methods / SAT bulk RNA-seq data from the BMI-discordant MZ twin cohort |
-| Harmony | Batch integration of cell embeddings. | Methods / Processing of SAT snRNA-seq data in RYSA |
+| Harmony | The authors integrated adipose nuclei by batch with Harmony before Louvain clustering using the first 30 corrected dimensions. | Methods / Processing of SAT snRNA-seq data in RYSA |
 | KING | Genetic kinship and relatedness estimation. | Methods / Study cohorts / Metabolic syndrome in men cohort |
 | LDSC | Used for SNP heritability estimation; annotation-stratified genetic enrichment. | Methods / Prioritizing adipose cell types based on enriched heritability of abdominal obesity |
 | Louvain | Grouped observations into communities using a neighborhood graph. | Methods / Processing of SAT snRNA-seq data in KOBS |
@@ -4956,7 +4971,7 @@ American Journal of Human Genetics · 2025-09-04 · [DOI](https://doi.org/10.101
 | GATK | Variant discovery and recalibration. | Material and methods / ES data QC / ES data QC summary |
 | GSEA | Ranked gene-set enrichment. | Material and methods / Wet lab methods / Pathway enrichment in CRISPR RNA-seq data |
 | Hail | Ran Hail sample_qc() for UKB exome sample QC, applying median-plus-or-minus-four-MAD exclusions within ancestry super-populations and separately by ES tranche. Separately obtained previously calculated Genebass gene-association summaries in Hail MatrixTable format. | Material and methods / ES data QC / Variant and sample-level QC |
-| Harmony | Batch integration of cell embeddings. | Material and methods / Wet lab methods / Lipid staining with BODIPY |
+| Revvity Harmony | Revvity Harmony 4.9 on the Opera Phenix high-content platform quantified fluorescence intensity in adipocyte images for the obesity study. | Material and methods / Wet lab methods / Lipid staining with BODIPY |
 | LDSC | Used for cross-trait genetic correlation. | Material and methods / Genetic correlation estimates |
 | LDstore | LDstore 2.0 calculated a separate LD matrix using the individuals included in each trait’s GWAS. FINEMAP 1.4 then performed shotgun stochastic search with up to ten causal SNPs per locus. | Material and methods / Common-variant association testing in imputed data / Fine-mapping |
 | LOFTEE | Used LOFTEE v1.04 GRCh38 with VEP105 for exome loss-of-function confidence before defining gene-testing categories, using MANE Select protein-coding transcripts and GENCODE v39 canonical fallback. | Material and methods / Variant consequence annotation |
@@ -5054,7 +5069,7 @@ American Journal of Human Genetics · 2024-07-29 · [DOI](https://doi.org/10.101
 | Cell Ranger | Reported Cell Ranger v6.1.1 in the snRNA-seq processing workflow against GRCh38-2020-A, and separately used CellRanger ARC v2.0.0 for multiome mapping to a reference labelled CRCh38-2020-A-2.0.0. | Material and methods / Bioinformatics analysis |
 | chromVAR | Computed per-cell motif activities with chromVAR, reported as1.5.0, within a multiome workflow that separately used Signac1.9.0 motif annotation/differential analysis and genomic visualization. | Material and methods / Bioinformatics analysis |
 | clusterProfiler | Performed GO enrichment after per-cluster single-nucleus differential-expression analysis and treated pathways with BH-adjusted P below 0.05 as enriched. | Material and methods / Bioinformatics analysis |
-| Harmony | Batch integration of cell embeddings. | Material and methods / Bioinformatics analysis |
+| Harmony | Following Signac preprocessing, Harmony integrated multiome samples before annotation and subsequent accessibility analyses. | Material and methods / Bioinformatics analysis |
 | inferCNV | Expression-derived copy-number inference. | Material and methods / Bioinformatics analysis |
 | scCODA | Compositional single-cell abundance analysis. | Material and methods / Bioinformatics analysis |
 | scds | Single-cell doublet detection. | Material and methods / Bioinformatics analysis |
@@ -5114,6 +5129,7 @@ American Journal of Human Genetics · 2025-08-28 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| Harmony | After SCTransform normalization, the authors integrated individual samples with the HarmonyIntegration method. The first 15 PCs were used for UMAP. | Material and methods / snRNA-seq and data analysis |
 | bcl2fastq | Converted NovaSeq BCL data to FASTQ and demultiplexed paired-end RNA-seq with bcl2fastq 2.20, allowing one index mismatch. | Material and methods / Bulk RNA-seq and RT-qPCR |
 | Bowtie 2 | Short-read alignment. | Material and methods / Hi-C and data analysis |
 | Cell Ranger | Used Cell Ranger count to align droplet reads to human GRCh38 and quantify annotated-gene transcripts per cell; its outputs also supplied later velocity counting. | Material and methods / snRNA-seq and data analysis |
@@ -5207,7 +5223,7 @@ American Journal of Human Genetics · 2025-08-22 · [DOI](https://doi.org/10.101
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | Cell Ranger | Processed scRNA-seq files with Cell Ranger v3.1.0 to generate expression matrices, and also ran Cell Ranger on targeted GNAS sequencing files before barcode intersection and genotype assignment. | Methods / scRNA-seq data analysis |
-| Harmony | Batch integration of cell embeddings. | Methods / scRNA-seq data analysis |
+| Harmony | Harmony corrected PCA embeddings for dataset of origin. The authors used the leading ten Harmony dimensions for downstream cell clustering. | Methods / scRNA-seq data analysis |
 | Monocle | Converted Seurat objects to cell_data_set objects through a wrapper and inferred Monocle 3 stromal trajectories after condition-specific FD/WT subsetting and reclustering. | Methods / scRNA-seq data analysis |
 | Seurat | Single-cell QC, normalization, integration, clustering or annotation. | Methods / scRNA-seq data analysis |
 | SingleR | Reference-based cell annotation. | Methods / scRNA-seq data analysis |

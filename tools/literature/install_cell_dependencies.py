@@ -5,6 +5,7 @@ are reported as skipped dependencies with remediation; never as passed analyses.
 """
 import argparse
 import datetime as dt
+import importlib.util
 import json
 from pathlib import Path
 import subprocess
@@ -32,15 +33,15 @@ def already_available(python, requirement):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--profile", choices=["cell", "sequence"], default="cell")
+    parser.add_argument("--profile", choices=["cell", "sequence", "harmony"], default="cell")
     parser.add_argument("--allow-install", action="store_true")
     parser.add_argument("--allow-source-build", action="store_true")
     parser.add_argument("--environment", type=Path)
     parser.add_argument("--report", type=Path)
     args = parser.parse_args()
-    pins = PINS if args.profile == "cell" else SEQUENCE_PINS
+    pins = {"cell": PINS, "sequence": SEQUENCE_PINS, "harmony": {"harmony": PINS["harmony"]}}[args.profile]
     environment = (args.environment or ROOT / ("build/omics-" + args.profile + "-tools-env")).resolve()
-    report = (args.report or ROOT / "build/literature-review" / ("dependencies" if args.profile == "cell" else "sequence-dependencies")).resolve()
+    report = (args.report or ROOT / "build/literature-review" / ("dependencies" if args.profile == "cell" else args.profile + "-dependencies")).resolve()
     report.mkdir(parents=True, exist_ok=True)
     marker = environment / (".jlinalg-" + args.profile + "-tools.json")
     python = environment / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
@@ -59,18 +60,20 @@ def main():
                    for method, package in pending.items()]
     elif pending:
         try:
+            host_pip = args.profile == "harmony" and importlib.util.find_spec("ensurepip") is None
             if not environment.exists():
-                venv.EnvBuilder(with_pip=True).create(environment)
+                venv.EnvBuilder(with_pip=not host_pip).create(environment)
                 marker.write_text(json.dumps({"owner": "JLinAlg literature " + args.profile + " adapters", "created_utc": dt.datetime.now(dt.timezone.utc).isoformat()}) + "\n")
             for method, package in pending.items():
-                command = [str(python), "-m", "pip", "install", "--only-binary=:all:", "--disable-pip-version-check",
+                pip = [sys.executable, "-m", "pip", "--python", str(python)] if host_pip else [str(python), "-m", "pip"]
+                command = [*pip, "install", "--no-cache-dir", "--only-binary=:all:", "--disable-pip-version-check",
                            "--report", str(report / (method + "-pip-report.json")), package]
                 log = report / (method + "-install.log")
                 with log.open("w", encoding="utf-8") as stream:
                     result = subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, timeout=900)
                 attempts = [{"command": command, "exit_code": result.returncode, "log": str(log)}]
                 if result.returncode and args.allow_source_build:
-                    command = [str(python), "-m", "pip", "install", "--disable-pip-version-check",
+                    command = [*pip, "install", "--no-cache-dir", "--disable-pip-version-check",
                                "--report", str(report / (method + "-source-pip-report.json")), package]
                     log = report / (method + "-source-install.log")
                     with log.open("w", encoding="utf-8") as stream:

@@ -1,3 +1,17 @@
+# Harmony cell integration and high-content imaging
+
+250 papers · 214 validated tool families (41 native, 173 upstream) · 2,319 reviewed uses · 441 pending uses · 226 missing labels.
+
+Python harmonypy 2.1.0 corrects supplied cell embeddings on Linux using one or multiple categorical covariates, optional theta, clusters and iteration settings. The existing R Harmony 2.0.5 command remains available.
+
+**Warnings and required actions**
+
+Match the article’s package, embedding and batch variables. Check WARNINGS.md before using any output. Revvity Harmony microscopy and the optional Harmony-PyTorch classifier require separate software. The Linux Python comparison covers harmonypy 2.1.0.
+
+[Command and comparison results](../../harmony-embeddings.md)
+
+---
+
 # BWA alignment across 42 papers and the separate BWA-meth workflow
 
 250 papers · 214 validated tool families (41 native, 173 upstream) · 2,284 reviewed uses · 474 pending uses · 224 missing labels.
@@ -760,7 +774,9 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | Ensembl VEP | 38 | existing-adapter | Scope limited to the existing adapter, lookup or export; upstream software is not bundled. |
 | Picard | 34 | upstream-adapter-validated | Official hash-pinned Picard 3.5.0 typed SortSam coordinate/queryname, MarkDuplicates mark/remove, ValidateSamFile and reference-based CollectAlignmentSummaryMetrics; real SAM/BAM order, duplicates, removal, index, QC errors and alignment counts validated. Other programs/old-version parity remain open |
 | Bowtie 2 | 33 | upstream-adapter-validated | Official Bowtie 2 2.5.5 direct small/large index/align binaries, explicit end-to-end/local presets, seeded ordered gzipped single/paired DNA reads and dovetail/insert settings. Sealed reference/index hashes and every primary mate/strand-adjusted sequence/quality checked. No automatic trimming, uniqueness, duplicate or splice processing; older paper versions remain separate checks |
-| Harmony | 33 | upstream-adapter-validated | Explicit R harmony 2.0.5 engine validated on Windows: seeded supplied-PCA batch correction, IDs/order and balanced batch/type fixture. Python harmonypy 2.1.0 remains unavailable on Windows after wheel/source failures; engines are not interchangeable coordinate references |
+| Harmony | 31 | upstream-adapter-validated | Python harmonypy 2.1.0 corrects supplied cell embeddings on Linux using one or multiple categorical covariates, optional theta, clusters and iteration settings. The existing R Harmony 2.0.5 command remains available. |
+| Revvity Harmony | 3 | missing | Microscope image quantification needs the applicable instrument software, image inputs and measurement settings. |
+| Harmony-PyTorch | 1 | missing | P093 describes an optional GPU-enabled joint embedding and kNN classifier. This historical implementation and classifier remain pending. |
 | MACS | 32 | native-subset-validated | Native track-peaks supplied-score threshold/gap/span and plateau-summit subset, checked against 129 actual MACS3 3.1.0 bdgpeakcall runs for positive float32 cutoffs. Explicit reference/missing/precision choices, 64-bit native bounds and actionable warnings. Alignment-based callpeak failed on Windows; HMMRATAC is unavailable. No background/PQ scoring, full old-version, zero/signed-summit or whole-pipeline equivalence |
 | GATK | 30 | upstream-adapter-validated | Official hash-pinned GATK 4.7.0.0 HaplotypeCaller with explicit uniform ploidy and Java kernels, CombineGVCFs, GenotypeGVCFs and typed SNP/indel VariantFiltration. Native exact FASTA metadata helper, strict BAM/read-group/reference/gVCF contracts, preserved sites/genotypes/prior filters and explicit missing-annotation policy. Legacy realignment, Mutect2/somatic, BQSR/VQSR, capture/ALT pipelines and old-version parity remain open |
 | Leiden | 27 | upstream-adapter-validated | leidenalg 0.12.0 RB configuration partition on explicit weighted union kNN or supplied undirected nodes/edges; seeded real fixtures, original weights and isolates validated |
