@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "status": "FROZEN_COMPLETE_ORIGINAL_MINFI158_SCALAR_REFERENCE_TABLES",
+  "generator": "tools/literature/minfi/reference_values.R",
+  "generator_sha256": "d57457433a60c42bad2a0c2a049d75332088e9f16a1a87b8625937428faaab78",
+  "original_report": {
+    "status": "PASS_COMPLETE_ORIGINAL_MINFI158_SCALAR_AND_DETECTION_REFERENCE_GRID",
+    "minfi": "1.58.0",
+    "R": "4.6.2",
+    "methylset_rows": 3456,
+    "ratio_transform_rows": 15,
+    "ratio_assay_rows": 168,
+    "detection_rows": 108,
+    "source_warnings": {
+      "NaNs produced": 1332
+    },
+    "raw_IDATs_decoded": false,
+    "array_normalization_executed": false,
+    "original140_namespace_loaded": false,
+    "whole_minfi_admitted": false,
+    "whole_goal_complete": false
+  },
+  "tables": {
+    "methylset.tsv": {
+      "bytes": 171679,
+      "sha256": "b0135faa2fa8b8efb8a4a51e04a8cab5728c7607f9aad4bb16572a11eb070cba"
+    },
+    "ratio-transforms.tsv": {
+      "bytes": 308,
+      "sha256": "f03ed227833562102b7fe75d65ffad184bc0a83acc1ce55c8e20d9438d632f41"
+    },
+    "ratio-assays.tsv": {
+      "bytes": 4259,
+      "sha256": "694b01cbe8add70fbb10cfd58230e45350ca8e7067498c4686b7bcd3db617747"
+    },
+    "detection.tsv": {
+      "bytes": 7398,
+      "sha256": "3a9a7b40978c94396e81fbb92b0c44651ee2ba7c5c7a4dc33ec8821a233bf78f"
+    }
+  },
+  "source_license": "minfi Artistic-2.0; computational reference outputs",
+  "raw_IDATs_or_array_normalization_validated": false,
+  "whole_minfi_admitted": false,
+  "whole_goal_complete": false,
+  "selected_140_158_arithmetic_AST_comparison": {
+    "status": "COMPARED_SELECTED_ORIGINAL140_AND_LOADED158_ARITHMETIC_AST",
+    "original_source": "minfi1.40.0",
+    "actually_loaded_minfi": "1.58.0",
+    "checks": {
+      ".betaFromMethUnmeth": {
+        "kind": "function",
+        "formals_identical": true,
+        "body_identical": true
+      },
+      "logit2": {
+        "kind": "function",
+        "formals_identical": true,
+        "body_identical": true
+      },
+      "ilogit2": {
+        "kind": "function",
+        "formals_identical": true,
+        "body_identical": true
+      },
+      "getBeta_MethylSet": {
+        "kind": "method",
+        "formals_identical": true,
+        "body_identical": true
+      },
+      "getM_MethylSet": {
+        "kind": "method",
+        "formals_identical": true,
+        "body_identical": true
+      },
+      "getCN_MethylSet": {
+        "kind": "method",
+        "formals_identical": true,
+        "body_identical": true
+      },
+      "getBeta_RatioSet": {
+        "kind": "method",
+        "formals_identical": true,
+        "body_identical": true
+      },
+      "getM_RatioSet": {
+        "kind": "method",
+        "formals_identical": true,
+        "body_identical": true
+      },
+      "detectionP_matrix": {
+        "kind": "method",
+        "formals_identical": true,
+        "body_identical": true
+      }
+    },
+    "all_selected_arithmetic_bodies_identical": true,
+    "original140_namespace_loaded": false,
+    "normalization_or_whole_package_compatibility_claimed": false,
+    "whole_goal_complete": false
+  },
+  "original_140_source_archive": {
+    "url": "https://bioconductor.org/packages/3.14/bioc/src/contrib/minfi_1.40.0.tar.gz",
+    "bytes": 505119,
+    "sha256": "dd1a4590c5e69ce25441d698a66a03e8168b00396ec30d0408f1713b2d10a234"
+  },
+  "reference_preparation_warning": "Literal NA strings were parsed through R as.numeric, producing preparation coercion warnings; no input or reference value was repaired. The original method NaN warnings were separately counted in original_report."
+}
