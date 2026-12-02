@@ -1,5 +1,13 @@
 # Omics toolbox handover, 2026-12-02
 
+**DEPICT validation in progress.** Pageant SSH and the Linux host's GCS
+credentials worked. All 510 DEPICT enrichment reference files were packed,
+uploaded and read back from generation `1796225319899157`. The 49-locus
+LDL tissue control returned all 209 terms in both the original and packaged
+runs. Full gene-set validation is still running. The 210-family count below
+is the last published catalog total. [Reference restore receipt](depict-rel194/REFERENCE-GCS.json) ·
+[Three distinct paper roles](depict-rel194/SOURCE-ROLES.json)
+
 The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and
 AJHG (75). Of 2,751 paper–tool uses, 2,103 have individually reviewed sources
 and 648 await review. There are **210 tool families with validated operations**,
