@@ -43846,23 +43846,24 @@
     "name": "bin2cell",
     "pattern": "(?<!\\w)bin2cell(?!\\w)",
     "role": "Cell reconstruction from Visium HD bins",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Visium HD bin-to-cell reconstruction; Mouse adrenal HD bin assignment. Original software comparison pending.",
-    "implementation_source": null,
-    "implementation_scope": "The two study-specific StarDist calls are available. Reconstruction of cell counts from spatial bins remains pending.",
-    "implementation_status": "missing",
-    "validation_note": "Study roles reviewed; execution pending.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/Bin2CellCli.java",
+    "coverage_note": "bin2cell 0.3.2 reconstructs lung cells using H&E and expression masks, volume-ratio expansion and secondary rescue. The 0.3.0 adrenal workflow supplies expanded labels to Java aggregation of the original raw UMIs and mean coordinates per sample.",
+    "implementation_source": "src/main/java/org/jlinalg/cli/Bin2CellCli.java",
+    "implementation_scope": "bin2cell 0.3.2 reconstructs lung cells using H&E and expression masks, volume-ratio expansion and secondary rescue. The 0.3.0 adrenal workflow supplies expanded labels to Java aggregation of the original raw UMIs and mean coordinates per sample.",
+    "implementation_status": "upstream-adapter-validated",
+    "validation_note": "Three registered study patches, whole-slide input checks and two independent R raw-count comparisons.",
     "paper_count": 2,
     "papers": [
       "P051",
       "P117"
     ],
     "paper_role_coverage": {
-      "P051": "The StarDist H&E and fluorescence calls run through bin2cell 0.3.2. Destriping, image generation, secondary labels, expansion and cell aggregation remain pending.",
-      "P117": "StarDist masks were compared on both adrenal slides using bin2cell 0.3.0. The notebook also expands the masks and combines the 2-micron bins, which remain pending."
+      "P051": "The original 0.3.2 spatial workflow was compared on a registered patch of the published TMA9 slide. The expression grid uses adjusted bin totals. Per-gene detection counts and whole-slide H&E geometry were checked against the released cell object. Polygon visualization and complete cell-by-cell cohort reproduction remain open.",
+      "P117": "Both deposited slides contributed registered count and image patches. Bin labels and destriped counts were compared with 0.3.0. Native raw-count sums and mean coordinates were compared with the released R operations, including its handling of missing label joins. Repeating the full study requires the original sample regions and coordinates."
     },
-    "source_role_qualification": "docs/literature/stardist/BIN2CELL-SOURCE-ROLES.json"
+    "source_role_qualification": "docs/literature/bin2cell/SOURCE-ROLES.json",
+    "workflow_qualification": "docs/literature/bin2cell/QUALIFICATION.json"
   },
   {
     "id": "stardist",
@@ -43885,11 +43886,11 @@
     ],
     "paper_role_coverage": {
       "P010": "Upstream 3D fitting and inference were tested on public annotated controls. Study-specific training images, preprocessing and fitted weights are required to repeat the field-of-view predictions.",
-      "P051": "Both Python image profiles used the original 0.3.2 wrapper and named models. Controls were a public adrenal H&E patch and a fluorescence image. The original lung expression image and the separate ImageJ DAPI workflow remain untested.",
-      "P117": "The archived notebook names the H&E model and probability threshold for both slides. Nucleus masks on one 1024-square patch per deposited slide were compared with direct StarDist. Full slides and HD bin assignment remain open.",
+      "P051": "The two Python models were compared through bin2cell 0.3.2 on a registered patch of the deposited TMA9 lung slide. The separate ImageJ DAPI workflow remains open.",
+      "P117": "Both H&E model calls and subsequent bin assignments were compared on registered patches from the two deposited slides. Whole-slide adrenal study reproduction still requires the original sample regions and inputs.",
       "P158": "The paper reports a custom dentate gyrus classifier. The linked Zenodo record returned HTTP 410 and the checked repository contains sequencing analyses. Obtain the classifier, labels and thresholds to reproduce this role."
     },
-    "source_role_qualification": "docs/literature/stardist/SOURCE-ROLES.json",
+    "source_role_qualification": "docs/literature/bin2cell/STARDIST-SOURCE-ROLES.json",
     "workflow_qualification": "docs/literature/stardist/QUALIFICATION.json"
   }
 ]

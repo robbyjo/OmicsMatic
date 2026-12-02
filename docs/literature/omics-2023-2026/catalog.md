@@ -1,3 +1,17 @@
+# bin2cell spatial bin assignment and cell counts
+
+250 papers · 221 validated tool families (42 native, 179 upstream) · 2,385 reviewed uses · 397 pending uses · 226 missing labels.
+
+bin2cell 0.3.2 reconstructs lung cells using H&E and expression masks, volume-ratio expansion and secondary rescue. The 0.3.0 adrenal workflow supplies expanded labels to Java aggregation of the original raw UMIs and mean coordinates per sample.
+
+**Warnings and required actions**
+
+Read WARNINGS.md. The lung profile sums destriped expression. For adrenal data, supply the original sample/barcode/x/y map and raw counts. Check any sample_Cell_NA groups before interpretation. Supplied masks must match the generated image frame.
+
+[Command and comparison results](../../bin2cell.md)
+
+---
+
 # StarDist nuclear segmentation
 
 250 papers · 220 validated tool families (42 native, 178 upstream) · 2,385 reviewed uses · 397 pending uses · 227 missing labels.
@@ -1877,7 +1891,7 @@ Nature · 2025-12-03 · [DOI](https://doi.org/10.1038/s41586-025-09807-0) · [Pr
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | StarDist | Invoked H&E and fluorescence StarDist models through bin2cell with 0.1 probability and NMS thresholds. A separate ImageJ plugin segmented DAPI in multiplexed imaging. | Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD |
-| bin2cell | Filtered HD bins, destriped the matrix, segmented H&E and smoothed expression images with StarDist, expanded labels and combined bins into cells. | Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD |
+| bin2cell | Reconstructed Visium HD lung cells with bin2cell 0.3.2. The study destriped the counts, expanded H&E nuclei by volume ratio, recovered additional cells from a smoothed expression image, then combined bins by joint label. | Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD |
 | Loupe Browser | Removed off-tissue spots before mouse mapping and manually selected human lung HD areas. Passed the exported registration JSON to Space Ranger 3.1.1. | Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD |
 | AUCell | Rank-based gene-set activity scoring. | Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD |
 | bcl2fastq | Reported bcl2fastq 2.20.0.422 for producing sample FASTQ files in a preprocessing description that also names CASAVA and RTA. | Methods / Bulk RNA sequencing of mice and human-derived neutrophils |
@@ -3192,7 +3206,7 @@ Nature Genetics · 2026-09-08 · [DOI](https://doi.org/10.1038/s41588-026-02737-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | StarDist | Segmented male and female adrenal Visium HD H&E images at 0.5 microns per pixel with bin2cell 0.3.0 and the 2D_versatile_he model. The archived notebook sets probability to 0.01 and uses the model's NMS default. | Methods / High-resolution spatial transcriptomics (10x Visium HD) of mouse adrenal glands |
-| bin2cell | Assigned 2-µm bins to cells with bin2cell and StarDist, summed constituent transcript counts and averaged their coordinates. | Methods / High-resolution spatial transcriptomics (10x Visium HD) of mouse adrenal glands |
+| bin2cell | Expanded nuclei on both adrenal slides with bin2cell 0.3.0. The accompanying R notebook joined the expanded labels by barcode and sample, summed the original Spatial.002um counts by cell and averaged the original x and y coordinates. | Methods / High-resolution spatial transcriptomics (10x Visium HD) of mouse adrenal glands |
 | AUCell | Rank-based gene-set activity scoring. | Methods / Cycling cell identification in high-resolution spatial transcriptomics data |
 | biomaRt | Used biomaRt when excluding mitochondrial,ribosomal and X/Y chromosome genes from the sexual-dimorphism pathway analysis. | Methods / Sexual dimorphism analysis |
 | clusterProfiler | Extended sexual-dimorphism GSEA to KEGG and WikiPathways with clusterProfiler 4.6.2 and DOSE 3.24.2, excluding mitochondrial, ribosomal and X/Y chromosome genes. | Methods / Sexual dimorphism analysis |

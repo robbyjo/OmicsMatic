@@ -1,0 +1,309 @@
+{
+  "jar_sha256": "4809be1c35d413e931bc611bb5f2f00db4d0573329f941aedfb4c6fb5a49647b",
+  "fresh_install_verified": true,
+  "python": "3.12.3",
+  "scanpy": "1.10.4",
+  "direct": {
+    "male": {
+      "destriped_bins": {
+        "shape": [
+          9415,
+          10578
+        ],
+        "nonzero": 411491,
+        "max_absolute_difference": 0
+      },
+      "destripe_adjusted_totals_max_difference": 0,
+      "crop_coordinate_difference": 0,
+      "assignment_fields": [
+        "labels_he",
+        "labels_he_expanded"
+      ],
+      "bins_compared": 9415,
+      "label_mismatches": 0,
+      "he_image_pixels": 303050
+    },
+    "female": {
+      "destriped_bins": {
+        "shape": [
+          9503,
+          9656
+        ],
+        "nonzero": 409311,
+        "max_absolute_difference": 0
+      },
+      "destripe_adjusted_totals_max_difference": 0,
+      "crop_coordinate_difference": 5.684341886080802e-14,
+      "assignment_fields": [
+        "labels_he",
+        "labels_he_expanded"
+      ],
+      "bins_compared": 9503,
+      "label_mismatches": 0,
+      "he_image_pixels": 304704
+    },
+    "lung": {
+      "destriped_bins": {
+        "shape": [
+          5836,
+          3820
+        ],
+        "nonzero": 28008,
+        "max_absolute_difference": 0
+      },
+      "destripe_adjusted_totals_max_difference": 0,
+      "crop_coordinate_difference": 0,
+      "assignment_fields": [
+        "labels_he",
+        "labels_he_expanded",
+        "labels_gex",
+        "labels_joint",
+        "labels_joint_source"
+      ],
+      "bins_compared": 5836,
+      "label_mismatches": 0,
+      "he_image_pixels": 343396,
+      "expression_image_pixels": 177241,
+      "cell_expression": {
+        "shape": [
+          504,
+          3820
+        ],
+        "nonzero": 20180,
+        "max_absolute_difference": 0
+      },
+      "rescued_cells": 3,
+      "primary_cells": 501
+    }
+  },
+  "raw_counts": {
+    "male": {
+      "features": 32285,
+      "cells": 573,
+      "assigned_bin_rows": 8270,
+      "nonzero": 306561,
+      "raw_umi": 378909,
+      "count_difference": 0,
+      "centroid_difference": 5.45696821063757e-12,
+      "missing_label_bins": 1,
+      "zero_label_bins": 1146,
+      "SparseArray": "1.12.2"
+    },
+    "female": {
+      "features": 32285,
+      "cells": 380,
+      "assigned_bin_rows": 7073,
+      "nonzero": 242983,
+      "raw_umi": 328398,
+      "count_difference": 0,
+      "centroid_difference": 7.27595761418343e-12,
+      "missing_label_bins": 0,
+      "zero_label_bins": 2430,
+      "SparseArray": "1.12.2"
+    }
+  },
+  "whole_slide": {
+    "whole_retained_bins": 3109381,
+    "whole_published_gene_ids": 17252,
+    "whole_equal_gene_detection_counts": 17252,
+    "whole_image_shape_yx": [
+      17153,
+      13928
+    ],
+    "whole_compared_rgb_pixels": 238906984,
+    "whole_different_rgb_pixels": 0
+  },
+  "centroid_comparison": {
+    "released_cells_in_inner_window": 270,
+    "local_cells_in_inner_window": 265,
+    "mutual_centroids_within_2um": 254,
+    "exact_centroids_within_1e_6_pixels": 28,
+    "median_nearest_centroid_distance_um": 0.6505441211653249,
+    "inner_window_xy": [
+      [
+        30720,
+        30208
+      ],
+      [
+        31232,
+        30720
+      ]
+    ]
+  },
+  "summaries": {
+    "male": {
+      "profile": "adrenal",
+      "versions": {
+        "stardist": "0.9.1",
+        "csbdeep": "0.8.2",
+        "keras": "3.5.0",
+        "tensorflow-cpu": "2.16.2",
+        "bin2cell": "0.3.0"
+      },
+      "input_bins": 9416,
+      "input_features": 32285,
+      "retained_bins": 9415,
+      "retained_features": 10578,
+      "mpp": 0.5,
+      "he_shape_yx": [
+        551,
+        550
+      ],
+      "he_nucleus_bins": 2580,
+      "he_expanded_bins": 8269,
+      "he_mask": "upstream StarDist",
+      "masked_inputs_require_registered_coordinate_frame": true
+    },
+    "female": {
+      "profile": "adrenal",
+      "versions": {
+        "stardist": "0.9.1",
+        "csbdeep": "0.8.2",
+        "keras": "3.5.0",
+        "tensorflow-cpu": "2.16.2",
+        "bin2cell": "0.3.0"
+      },
+      "input_bins": 9503,
+      "input_features": 32285,
+      "retained_bins": 9503,
+      "retained_features": 9656,
+      "mpp": 0.5,
+      "he_shape_yx": [
+        552,
+        552
+      ],
+      "he_nucleus_bins": 1925,
+      "he_expanded_bins": 7073,
+      "he_mask": "upstream StarDist",
+      "masked_inputs_require_registered_coordinate_frame": true
+    },
+    "lung": {
+      "profile": "lung",
+      "versions": {
+        "stardist": "0.9.1",
+        "csbdeep": "0.8.2",
+        "keras": "3.5.0",
+        "tensorflow-cpu": "2.16.2",
+        "bin2cell": "0.3.2"
+      },
+      "input_bins": 6155,
+      "input_features": 18085,
+      "retained_bins": 5836,
+      "retained_features": 3820,
+      "mpp": 0.38,
+      "he_shape_yx": [
+        586,
+        586
+      ],
+      "he_nucleus_bins": 2224,
+      "he_expanded_bins": 4598,
+      "he_mask": "upstream StarDist",
+      "masked_inputs_require_registered_coordinate_frame": true,
+      "expression_shape_yx": [
+        421,
+        421
+      ],
+      "array_shape": [
+        80,
+        80
+      ],
+      "cells": 504,
+      "secondary_cells": 3,
+      "expression_mask": "upstream StarDist",
+      "expression_value": "n_counts_adjusted",
+      "sigma": 5
+    }
+  },
+  "adrenal_geometry": [
+    {
+      "accession": "GSM8874474",
+      "absolute_image_origin_yx": [
+        6969,
+        12580
+      ],
+      "array_offset_rc": [
+        1702,
+        1780
+      ],
+      "array_shape": [
+        98,
+        97
+      ],
+      "raw_features": 32285,
+      "selected_bins": 9416,
+      "raw_nonzero": 414198,
+      "raw_umis": 432769,
+      "input_mpp": 0.2737468052295967
+    },
+    {
+      "accession": "GSM8874475",
+      "absolute_image_origin_yx": [
+        18193,
+        9776
+      ],
+      "array_offset_rc": [
+        2655,
+        1593
+      ],
+      "array_shape": [
+        98,
+        98
+      ],
+      "raw_features": 32285,
+      "selected_bins": 9503,
+      "raw_nonzero": 411783,
+      "raw_umis": 442580,
+      "input_mpp": 0.273714064523301
+    }
+  ],
+  "lung_geometry": {
+    "published_cells": 132864,
+    "published_genes": 17252,
+    "published_source_counts": {
+      "primary": 85890,
+      "secondary": 46974
+    },
+    "image_origin_xy": [
+      30464,
+      29952
+    ],
+    "array_offset_rc": [
+      180,
+      784
+    ],
+    "array_shape": [
+      80,
+      80
+    ],
+    "filtered_bins": 6155,
+    "raw_genes": 18085,
+    "raw_umi": 34926,
+    "selection": "Densest 512-square tile of deposited cell centroids; 1024-square image centered there, with 156-pixel inner margin for bins."
+  },
+  "reused_mask_nonzero_compared": 306561,
+  "missing_runtime_exit": 3,
+  "invalid_mask_exit": 2,
+  "reference": "Comparisons at 384-pixel blocks with overlap and context 64 on study patches. Original complete human lung cell output was used separately for whole-image, gene-panel, and registered centroid checks. Adrenal test partitions are defined specifically for the registered controls.",
+  "source_sha256_lf": {
+    "src/main/java/org/jlinalg/cli/Bin2CellCli.java": "47203d7be06907fe3a8bae655191f1c01c51c2bd99528cefc83c1b82f0b867bc",
+    "src/main/java/org/jlinalg/cli/Bin2CellCounts.java": "a9bfe3cb0691e50a6d0b589ad04746ec889e23838bec2f1beb6fed13bc86d17c",
+    "src/main/resources/org/jlinalg/omics/bin2cell_driver.py": "0843da867c3c88ea9109b3a49cd7181eee324a7eb390c855b81399f16affda12",
+    "src/main/resources/org/jlinalg/omics/stardist_driver.py": "ea4564c50f4e91ace0ab846582bc74d8777fedb7baf6552aae6cc89684d1436d",
+    "src/test/java/org/jlinalg/cli/Bin2CellCliTest.java": "f876402bea45da74671272904cc3d96f17fd271805be1c39dfa8e4c468543c79",
+    "tools/literature/stardist/install.py": "d42739f939adf7aefd774e88546121283aeeb67993646fb08ada81e61ae894c8",
+    "tools/literature/stardist/linux-cp312.lock": "d1b580edaea3dca747f74fa3fd3603549044a26338bd72c215dda03a036fe902",
+    "tools/literature/bin2cell/compare.py": "90561dadbdfc20bbd41dae24c03bdb66c94a65938a9138c4756c0eb7a0bd8d6f",
+    "tools/literature/bin2cell/compare_counts.R": "c991bb9d16648c3ec5b784e02247e64badb6fc68226b7380a8d1e83a08eb0f55",
+    "tools/literature/bin2cell/compare_deposit.py": "b819de7fd77cf441ca4c73fdc35e5ff987a77c84d351ab9b8e6807c08896e296",
+    "tools/literature/bin2cell/lung_references.py": "40126a2386ebad813b9d28ca649eafa25c72c0ca17ea8bd7ad2bffb91b7ec586",
+    "tools/literature/bin2cell/prepare_controls.py": "1753c15a1a5a8de3840c85c982651eb76c5c4126c29aea60ceda8f2c33bc3776",
+    "tools/literature/bin2cell/prepare_lung.py": "4e2f60414c362c95d5d725426ad04a3aa6f1778cc3dffeae57ff0aba2885cdbc",
+    "tools/literature/bin2cell/qualify.py": "13ecc9d92bec3a87af5546a470d62b1c4dfd18f9e0cc80c30c875f8b50113b85"
+  },
+  "java_tests": {
+    "tests": 3,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "checked": "2026-12-02",
+  "P051": {
+    "article": "https://doi.org/10.1038/s41586-025-09807-0",
+    "methods": "Spatial analysis of human lung specimens using Visium HD",
+    "accession": "GSM9021740",
+    "public_deposit": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9021nnn/GSM9021740/suppl/",
+    "bin2cell": "0.3.2",
+    "count_filters": {
+      "min_cells_per_gene": 3,
+      "min_counts_per_bin": 1
+    },
+    "microns_per_pixel": 0.38,
+    "morphology": "2D_versatile_he",
+    "expression": "2D_versatile_fluo",
+    "probability": 0.1,
+    "nms": 0.1,
+    "expansion": "volume_ratio",
+    "expression_sigma": 5,
+    "expression_value": "The article does not identify the grid_image value column. This profile uses n_counts_adjusted.",
+    "aggregation": "bin_to_cell on joint labels after destriping and secondary rescue",
+    "archived_spatial_keys": [
+      "spatial",
+      "spatial_cropped_150_buffer"
+    ],
+    "downstream": "Polygon construction with concaveman and biological annotation are separate."
+  },
+  "P117": {
+    "article": "https://doi.org/10.1038/s41588-026-02737-1",
+    "bin2cell": "0.3.0",
+    "slides": [
+      "GSM8874474",
+      "GSM8874475"
+    ],
+    "microns_per_pixel": 0.5,
+    "segmentation": {
+      "url": "https://gitlab.com/MaksimovDenis/adrenalglandscatlas/-/blob/5eb548cf9eaa330819fe6441bebefdacbb2dfbf1/Adrenal2/VisiumHD/CellSegmentation.ipynb",
+      "blob": "d407d527bb4ceeef8f8deec20e3ef59cfabe0791",
+      "bytes": 2266897,
+      "sha256": "669ac005a06833f97edd349d1ff7224faf8f542259dd23cee816703040f3ef34",
+      "settings": "Filters genes then bins, scales H&E, destripes, uses probability 0.01 with default NMS, inserts labels into spatial_cropped and expands at the 0.3.0 defaults."
+    },
+    "aggregation": {
+      "url": "https://gitlab.com/MaksimovDenis/adrenalglandscatlas/-/blob/5eb548cf9eaa330819fe6441bebefdacbb2dfbf1/Adrenal2/VisiumHD/CellSegmentationExpression_r.ipynb",
+      "blob": "732303fac0414718d0bc08bb895453df2b2a6042",
+      "bytes": 197567,
+      "sha256": "a2d64ef0dec5e65f216f6ea5dc66241dc4abc5df9b892ac637547095e4ef941f",
+      "settings": "Cells 4, 8, 9 and 13 construct per-sample expanded labels, drop zero labels, sum original Spatial.002um assay counts using SparseArray::rowsum, and average source metadata x and y. R paste turns missing label lookups into a literal sample_Cell_NA identifier."
+    },
+    "sample_coordinates": "Original Seurat centroid x/y and sample membership are supplied independently of the crop used for segmentation."
+  }
+}

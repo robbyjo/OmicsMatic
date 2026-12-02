@@ -1,3 +1,17 @@
+# bin2cell spatial bin assignment and cell counts
+
+250 papers · 221 validated tool families (42 native, 179 upstream) · 2,385 reviewed uses · 397 pending uses · 226 missing labels.
+
+bin2cell 0.3.2 reconstructs lung cells using H&E and expression masks, volume-ratio expansion and secondary rescue. The 0.3.0 adrenal workflow supplies expanded labels to Java aggregation of the original raw UMIs and mean coordinates per sample.
+
+**Warnings and required actions**
+
+Read WARNINGS.md. The lung profile sums destriped expression. For adrenal data, supply the original sample/barcode/x/y map and raw counts. Check any sample_Cell_NA groups before interpretation. Supplied masks must match the generated image frame.
+
+[Command and comparison results](../../bin2cell.md)
+
+---
+
 # StarDist nuclear segmentation
 
 250 papers · 220 validated tool families (42 native, 178 upstream) · 2,385 reviewed uses · 397 pending uses · 227 missing labels.
@@ -859,7 +873,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | Tool | Papers | Current implementation | Scope and remaining work |
 | --- | ---: | --- | --- |
 | StarDist | 4 | upstream-adapter-validated | Original StarDist 0.9.1 segments prepared H&E and expression images using the study-specific bin2cell releases. It can also fit a 3D model from annotated volumes and apply a supplied model. |
-| bin2cell | 2 | missing | The two study-specific StarDist calls are available. Reconstruction of cell counts from spatial bins remains pending. |
+| bin2cell | 2 | upstream-adapter-validated | bin2cell 0.3.2 reconstructs lung cells using H&E and expression masks, volume-ratio expansion and secondary rescue. The 0.3.0 adrenal workflow supplies expanded labels to Java aggregation of the original raw UMIs and mean coordinates per sample. |
 | BayesSpace | 3 | upstream-adapter-validated | BayesSpace 1.5.1 fits joint Harmony-adjusted spatial clusters, six subspots per Visium spot and XGBoost expression predictions. Java computes sample-weighted module means from supplied scores and labels. |
 | VisiumStitcher | 1 | missing | Affine stitching of three hindlimb capture areas. Original software comparison pending. |
 | LoupeR | 1 | missing | Loupe file creation. Original software comparison pending. |

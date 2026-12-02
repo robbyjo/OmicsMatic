@@ -2,24 +2,29 @@
 
 The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and
 AJHG (75). Of 2,782 paper–tool records, 2,385 have individually reviewed sources
-and 397 await review. There are **220 tool families with validated operations**,
-including 42 native Java implementations and 178 upstream integrations.
-The inventory lists 466 named tool labels, including 227 missing labels.
-[Catalog and counts](omics-2023-2026/README.md) · [Effective registry](stardist/REGISTRY.json)
+and 397 await review. There are **221 tool families with validated operations**,
+including 42 native Java implementations and 179 upstream integrations.
+The inventory lists 466 named tool labels, including 226 missing labels.
+[Catalog and counts](omics-2023-2026/README.md) · [Effective registry](bin2cell/REGISTRY.json)
+
+The bin2cell command reconstructs cells from Visium HD bins. P051 sums destriped counts after H&E and expression-image segmentation. P117 uses expanded H&E labels to sum raw counts and average coordinates per sample. On patches of the two original adrenal slides, the Java output agreed with the released R operations across 32,285 features and 953 cell groups. One bin absent after segmentation filtering became a literal missing-label group in the archived R workflow. The command retains it and issues a warning.
+[Usage and required actions](../bin2cell.md) · [Direct comparisons](bin2cell/QUALIFICATION.json) · [Study sources](bin2cell/STUDY-SOURCES.json) · [Reference generations](bin2cell/REFERENCE-GCS.json)
+
+For the original TMA9 lung slide, the whole-slide gene detection counts matched for all 17,252 genes, and all 238,906,984 RGB pixels in the published H&E render matched. The cell assignment comparisons used a registered tumor patch. For the next GWAS integration, the catalog lists FINEMAP in P136, P157 and P220. Check those study-specific inputs, priors, search options and release terms before qualifying a fine-mapping operation.
 
 StarDist supports H&E and expression-image segmentation through the original study-specific bin2cell wrappers, plus 3D training and inference. On two 1024 × 1024 patches from the deposited adrenal slides, the command detected 3,719 and 2,902 nuclei. For the lung profiles, validation used public microscopy controls. A low-range 16-bit fluorescence TIFF decoded to all zeros in the upstream wrapper. Storing the identical intensities in an 8-bit image yielded 120 detected objects. Confirm the decoded image range before interpreting an empty mask.
 [Command and input requirements](../stardist.md) · [Model and paper sources](stardist/STUDY-SOURCES.json) · [Qualification](stardist/QUALIFICATION.json) · [Reference recovery](stardist/REFERENCE-GCS.json)
 
 After publication, removal of the StarDist test environments, restored reference copies, compiled JAR and Gradle outputs increased free space by 6,170,394,624 bytes on Linux and 760,872,960 bytes on Windows. All 13 reusable references have checksum-verified GCS generations. [Cleanup receipt](stardist/CLEANUP.json)
 
-Next, implement bin2cell's slide-level bin assignment, label expansion and cell-count aggregation for P051 and P117 and compare them with the corresponding upstream releases. The P051 ImageJ DAPI workflow, P010 study-trained weights and P158 dentate gyrus classifier remain open. The underlying Python StarDist release was unspecified in all four studies.
+The separate P051 ImageJ DAPI workflow, P010 study-trained weights and P158 dentate gyrus classifier remain open. The underlying Python StarDist release was unspecified in all four studies.
 
 BayesSpace now supports the two joint clustering layouts, temporal-cortex subspot expression, and sample-weighted module means. The three archived analyses differ. P021 reused domain labels and averaged within samples first. P085 used separate human and mouse slide grids and selected q by anatomy. P096's methods report 100,000 iterations with 10,000 burn-in, while both released scripts use 10,000 with 1,000 burn-in for all four specimens. Script 29 also assigns marker names in a different order from its flattened expression matrix. Use the matrix-labelled gene predictions for marker interpretation.
 [Commands, profiles and required actions](../bayesspace.md) · [Archived study scripts](bayesspace/STUDY-SOURCES.json) · [Direct comparisons](bayesspace/QUALIFICATION.json) · [Study reference recovery](bayesspace/REFERENCE-GCS.json)
 
 The two iteration settings changed whether 661 of 5,184 gene predictions exceeded zero on the DH1a test patch. Across nine candidate cluster counts in the joint analysis, all 3,456 spot labels matched direct R fits. Cleanup increased free space by 12,698,927,104 bytes on Linux and 760,811,520 bytes on Windows. The recoverable GEO reference, source, environment lock and installer are retained. [Cleanup receipt](bayesspace/CLEANUP.json)
 
-The native Visium command reproduced a published filtered matrix from raw counts and recorded tissue calls. All 13,970,575 nonzero entries agreed. On a second study sample, it matched 17,278,793 deposited counts and retained 3,678 of 3,698 spots at the paper's thresholds. All ten Space Ranger records have paper-specific roles. Six additional tools accounted for 16 uses. Loupe Browser, LoupeR, VisiumStitcher and the downstream bin2cell reconstruction remain pending.
+The native Visium command reproduced a published filtered matrix from raw counts and recorded tissue calls. All 13,970,575 nonzero entries agreed. On a second study sample, it matched 17,278,793 deposited counts and retained 3,678 of 3,698 spots at the paper's thresholds. All ten Space Ranger records have paper-specific roles. Six additional tools accounted for 16 uses. Loupe Browser, LoupeR and VisiumStitcher remain pending.
 [Command and warnings](../visium-matrix.md) · [Numerical comparisons](visium-matrix/QUALIFICATION.json) · [Reference recovery](visium-matrix/REFERENCE-GCS.json)
 
 **Original Space Ranger count was skipped.** The Linux host needs a licensed executable for FASTQ and image processing. P094's linked mapping script invokes Cell Ranger although the paper names Space Ranger. P165 and its GEO description report 3.0.1, while all 32 deposited matrices report 2.1.0. Keep both versions when reusing those outputs. [Runtime check and required action](visium-matrix/ORIGINAL-RUNTIME.json) · [Ten paper roles](visium-matrix/SPACERANGER-SOURCE-ROLES.json) · [Deposited matrix headers](visium-matrix/P165-MATRIX-HEADERS.json)
