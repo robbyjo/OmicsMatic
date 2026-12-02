@@ -27,6 +27,13 @@ executable is retained in the private Linux workspace under
 `~/.cache/omicsmatic/gctb255-rc-20261202/provider/gctb`.
 [Reference and restore record](gctb255-validation/LD-GCS.json)
 
+After implementation commit `735d2dd3` reached GitHub main, cleanup removed
+23 Linux and seven Windows targets. The deleted files totaled 1,386,852,376
+bytes and measured free space increased by 1,402,675,200 bytes. The cleanup
+checks preserved the required runtime, 45 unrelated outer files, seven
+worktrees and four protected older files. [Linux receipt](gctb255-validation/LINUX-CLEANUP.json) ·
+[Windows receipt](gctb255-validation/WINDOWS-CLEANUP.json)
+
 Next, review sparse SBayesR evidence for P140/P240 and the remaining source
 exclusions before catalog admission. Treat P105's reported GCTB 2.0 SBayesS
 as a separate use. The current canonical total is 209 scoped families. This
