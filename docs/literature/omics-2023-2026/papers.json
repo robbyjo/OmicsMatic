@@ -48944,7 +48944,40 @@
             "section": "Results / Cell type specificity analysis using sc/snRNA-seq data from PBMCs and MS brain lesions",
             "paragraph_sha256": "7597f0febf0b856d6c85d13811f9b77fa0bd8f0240c2aed6a079d9728b33a696"
           }
-        ]
+        ],
+        "source_role_qualification": {
+          "paper_id": "P123",
+          "primary_anchors": [
+            {
+              "paragraph_index": 16,
+              "section": "Results / Cell type specificity analysis using sc/snRNA-seq data from PBMCs and MS brain lesions",
+              "paragraph_sha256": "7597f0febf0b856d6c85d13811f9b77fa0bd8f0240c2aed6a079d9728b33a696"
+            },
+            {
+              "paragraph_index": 47,
+              "section": "Methods / Manual annotation of PBMC scRNA-seq data",
+              "paragraph_sha256": "b55f72d8feffa1697c9019be3a6805b0c07526c83b97c3dcd771129946572480"
+            }
+          ],
+          "reported_operations": [
+            "reference-informed manual PBMC annotation"
+          ],
+          "reported_version": null,
+          "raw_version_reported_near_name": null,
+          "available_runtime_profiles": {
+            "0.5.1": "original-Azimuth051-Seurat601-native-R462-GSL28-v1"
+          },
+          "selected_runtime_edition": null,
+          "reported_edition_available_in_qualified_workflow": false,
+          "new_analysis_profile_requires_explicit_choice": true,
+          "historical_author_runtime_authenticated": false,
+          "historical_reference_or_panel_release_inferred": false,
+          "qualification": "docs/literature/azimuth051-runtime-validation/QUALIFICATION.json",
+          "source_review": "docs/literature/azimuth051-source-audit/SOURCE-REVIEW.json",
+          "exact_author_recipe_qualified": false,
+          "whole_paper_reproduced": false,
+          "remaining_scope": "Use qualified PBMC1.0.0 reference mapping and current locked marker panels to support reference-informed review. Azimuth edition, reference release and exact author command are unreported;0.5.1 is an explicit new-analysis choice. Manual major/fine annotation using marker genes and earlier studies remains a human/source-specific operation. Scanpy1.9.8 and Harmony preprocessing remain separate."
+        }
       },
       {
         "tool_id": "cellbender",
@@ -72599,7 +72632,35 @@
         "use_summary": "Used Azimuth in R with the supplied liver reference to transfer more granular annotations to gene-expression data after separate decontamination, Harmony integration and clustering.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12805840/ (section: Material and methods / Nuclei filtering and cell-type annotation)",
         "implementation_scope_note": "No Azimuth package version, liver reference release or complete mapping command is established. Prior Seurat IntegrateLayers/Harmony processing is separate. This source review does not qualify an Azimuth runtime or reproduce the liver analysis. This primary review does not admit a runtime, establish a complete author execution or reproduce a paper.",
-        "supporting_evidence": []
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "paper_id": "P187",
+          "primary_anchors": [
+            {
+              "paragraph_index": 11,
+              "section": "Material and methods / Nuclei filtering and cell-type annotation",
+              "paragraph_sha256": "58ac9792cf8896bfda3de1bf31e236c08c0b85816eaabaf7b072d5c650072460"
+            }
+          ],
+          "reported_operations": [
+            "liver-reference annotation transfer"
+          ],
+          "reported_version": null,
+          "raw_version_reported_near_name": null,
+          "available_runtime_profiles": {
+            "0.5.1": "original-Azimuth051-Seurat601-native-R462-GSL28-v1"
+          },
+          "selected_runtime_edition": null,
+          "reported_edition_available_in_qualified_workflow": false,
+          "new_analysis_profile_requires_explicit_choice": true,
+          "historical_author_runtime_authenticated": false,
+          "historical_reference_or_panel_release_inferred": false,
+          "qualification": "docs/literature/azimuth051-runtime-validation/QUALIFICATION.json",
+          "source_review": "docs/literature/azimuth051-source-audit/SOURCE-REVIEW.json",
+          "exact_author_recipe_qualified": false,
+          "whole_paper_reproduced": false,
+          "remaining_scope": "Use qualified liver1.0.0 reference RNA annotation transfer on explicitly supplied supported counts/Seurat inputs. Azimuth edition, liver release and exact command are unreported. The complete272867-cell pre-QC software control is not the author cohort. Actual decontamination, Harmony/IntegrateLayers processing, count suitability and the author recipe remain separate; no custom correction or filtering occurs."
+        }
       },
       {
         "tool_id": "bcftools",
@@ -80547,7 +80608,46 @@
             "section": "Results / Genes responsible for establishing immune cell-type identity are mostly distinct from those determining sex identity",
             "paragraph_sha256": "9526bc2a3219cf5b080e28aabb23898b67a72aba82e64a257fd424de46babd77"
           }
-        ]
+        ],
+        "source_role_qualification": {
+          "paper_id": "P213",
+          "primary_anchors": [
+            {
+              "paragraph_index": 8,
+              "section": "Methods / OneK1K data and cell-type classification",
+              "paragraph_sha256": "99ec8907e64001860c1085122ac81cc827a0c958e5ed0e38b16117f1fda38d9c"
+            },
+            {
+              "paragraph_index": 33,
+              "section": "Results / Single-cell data reveal cell-type proportion differences",
+              "paragraph_sha256": "4a66f18131bcd37f445923bb487bb5beb3e20225f4c0552c27d994bf1be27ae9"
+            },
+            {
+              "paragraph_index": 41,
+              "section": "Results / Genes responsible for establishing immune cell-type identity are mostly distinct from those determining sex identity",
+              "paragraph_sha256": "9526bc2a3219cf5b080e28aabb23898b67a72aba82e64a257fd424de46babd77"
+            }
+          ],
+          "reported_operations": [
+            "human-PBMC L1/L2 cell annotation",
+            "reference L2 marker-panel use"
+          ],
+          "reported_version": null,
+          "raw_version_reported_near_name": null,
+          "available_runtime_profiles": {
+            "0.5.1": "original-Azimuth051-Seurat601-native-R462-GSL28-v1"
+          },
+          "selected_runtime_edition": null,
+          "reported_edition_available_in_qualified_workflow": false,
+          "new_analysis_profile_requires_explicit_choice": true,
+          "historical_author_runtime_authenticated": false,
+          "historical_reference_or_panel_release_inferred": false,
+          "qualification": "docs/literature/azimuth051-runtime-validation/QUALIFICATION.json",
+          "source_review": "docs/literature/azimuth051-source-audit/SOURCE-REVIEW.json",
+          "exact_author_recipe_qualified": false,
+          "whole_paper_reproduced": false,
+          "remaining_scope": "Use qualified PBMC L1/L2 mapping and the complete locked L2 marker panel:300 ranked rows/215 unique genes, with exact case-sensitive gene membership. The original edition/release/panel identity is unreported; equal gene counts do not establish historical list identity. Seurat4.4.0 is adjacent preprocessing, not an Azimuth version. Dendritic-label merging, rare-cell exclusions, proportions, unique-gene overlap and enrichment tests remain separate."
+        }
       },
       {
         "tool_id": "cellranger",

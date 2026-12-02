@@ -1,9 +1,11 @@
-# Azimuth: implementation and qualification in progress
+# Azimuth: qualified original RNA mapping and native marker membership
 
-**PENDING:** original whole-query RNA mapping, fresh replay and complete packaged
-marker checks. The current authoritative catalog remains208 scoped families
-(38native,170upstream),2100 reviewed uses/651 pending,229 missing labels.
-No Azimuth family or new primary review has been admitted by this checkpoint.
+The catalog admits one scoped upstream Azimuth family:209 families (38native,
+171upstream),2100 reviewed uses/651 pending,228 missing labels. All2100 prior
+reviews remain byte-identical. No native-helper or new primary-review credit is
+added. Whole-package, author-recipe and biological validation remain open.
+See [catalog scope and remaining paper roles](azimuth-catalog.md) and the
+[complete six-job qualification](literature/azimuth051-runtime-validation/QUALIFICATION.json).
 
 Use standalone `org.jlinalg.cli.AzimuthToolsCli` for the original RNA workflow
 and `org.jlinalg.cli.AzimuthMarkersCli` for native literal marker membership.
@@ -27,9 +29,14 @@ validation and publication, with a cleanup receipt. Restore an object with
 generation in those receipts, then verify the complete declared SHA256/size.
 Do not change generations silently.
 
-The current whole-PBMC count profile has completed one original production and
-native audit; its fresh replay also passed all exported numeric/axis/label comparisons.
-Whole liver production and the remaining qualification checks stay pending.
+All six original whole-query jobs passed, forming three production/fresh-replay
+pairs:31021-cell PBMC counts,272867-cell liver counts and31021-cell PBMC trusted
+Seurat-object input. Every exported numeric value, axis and label matched in
+fresh replay; opaque serialized RDS pointers/timestamps remain separate. Three
+complete production bundles passed the identical JAR on Windows. Native audits
+scan29251468 score entries,1463720 label/maxima and1696295886 other numeric
+entries over669818 query-cell instances. These are public software controls;
+classification accuracy and each paper's actual biological recipe remain open.
 The explicit original Seurat constructor records21 liver underscore-to-dash
 feature changes and proves every numeric slot/cell unchanged. No custom repair
 or cell filtering occurs. Mapping-model L1 populations8(PBMC)/9(liver) differ
