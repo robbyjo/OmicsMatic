@@ -1,6 +1,6 @@
 # GCTB: source audit and provider preparation
 
-**Pending implementation and original model validation.** This checkpoint adds no family, source-review or observation credit. The authoritative catalog remains209 scoped families (38native,171upstream),2100 reviewed uses/651 pending,228 missing labels. The full250-paper implementation goal remains active.
+**The native sparse-sample component is implemented; complete original model workflows remain pending.** This checkpoint adds no family, source-review or observation credit. The authoritative catalog remains209 scoped families (38native,171upstream),2100 reviewed uses/651 pending,228 missing labels. The full250-paper implementation goal remains active.
 
 The [full frozen-source census](literature/gctb205-source-audit/SOURCE-REVIEW.json) checks every saved XML hash and DOI, including text outside the selected methods paragraphs and URL attributes. It distinguishes:
 
@@ -17,6 +17,37 @@ The original [GCTB download page](https://gctbhub.cloud.edu.au/software/gctb/) s
 
 **Observed error requiring an adapter gate:** the original binary rejects `--help`, writes `Error: invalid option`, and nevertheless returns exit0 with its normal `Analysis finished` footer. Neither exit0 nor that footer admits success. Preserve the original diagnostics and require complete scientifically valid outputs. A future adapter must map invalid/source/process/numerical/capacity failures to **FAIL2/exit2**, with no admitted prefix. Missing or forbidden exact prerequisites require **SKIP3/exit3**: skip the dependent analysis and complete separate permitted setup. Preserve original filtering, allele decisions, warnings and nonfinite values; never repair identifiers, substitute methods or truncate cohorts to pass.
 
-Next: implement a standalone Java workflow and complete native output audits; inspect exact source defaults and model-specific file formats before choosing controls. The2.05beta source defines five mixture components, while examples on the current website use other explicit mixtures; do not substitute documentation defaults. Qualify complete original R and RC controls, source filtering/population closure, posterior output checks, refusal contracts, identical-producing-JAR Windows verification and fresh original replay. SBayesS recovery and its reported2.0 edition need their own explicit scope and compatibility decision. Store any reusable public control references in the authorized GCS prefix with exact generations and full readback before retiring inactive local copies.
+The [native sparse MCMC reader](gctb205-native-samples.md) is implemented and
+[qualified as a component](literature/gctb205-source-audit/NATIVE-SAMPLES-QUALIFICATION.json):
+170 unchanged-source C++ cases,57570 sample cells,22138 sparse records and11925
+statistics; all three selected JUnit tests pass. The documented example runs
+against the actual packaged JAR. Three dense negative-zero signs cannot be
+recovered from sparse omission, and NaN payload bits are outside the contract.
+The format cannot prove chain completion or detect deletion of whole zero-like
+record tails; complete parameter traces/external captured integrity remain
+necessary. RC can use a separate original PIP parameter rather than empirical
+nonzero frequency. This helper adds no native/upstream family credit.
 
-Current private development workspace: `D:/projects/JLinAlg/build/fu-1/build/tool-audit-974`. Its small source archive is needed for the active implementation; no compiler, large reference or analysis outputs exist. Verified remote ZIP download caches were removed after checking the installed executable; their source/binary identities and original MIT notice remain. Preserve unrelated worktrees,45 outer tracked edits, four older protected files, required runtimes and original study inputs. Finish per-feature cleanup after validation and publication. Do not re-enable local WSL. The nf-core container runtime is separately skipped on the current host because user-namespace mapping is forbidden; use an allowed environment for those analyses.
+All eight complete immutable tutorial inputs are now create-only mirrored in GCS,
+with exact generations and full SHA256/MD5/CRC32C readback:
+[lock](literature/gctb205-source-audit/TUTORIAL-REFERENCE-LOCK.json) and
+[receipt](literature/gctb205-source-audit/TUTORIAL-REFERENCE-GCS.json).
+The original dataset has378 individuals and15938 SNPs; every original file/row
+is retained. No MAF filtering, simulation, LD calculation or model fitting has
+run. Local active references are in the provider's `tutorial-reference-v1/files`.
+Original tutorial preparation later applies its explicit MAF>=0.01 step; do not
+silently downsample or alter it. BEDMatrix is absent on this host; any required
+control-only R setup must use a new private library and preserve all shared/bound
+providers. It is not a GCTB analysis runtime requirement.
+
+Next: implement the standalone Java workflow and complete model-specific output
+audits. The2.05beta source defines five mixture components; do not substitute
+current website-example defaults. Its original internal robust-model restart
+and eigen-threshold tuning must remain explicit source behavior if executed,
+with complete errors/warnings and source changes preserved. Qualify complete
+original R and RC controls, source filtering/population closure, separate PIP
+semantics, refusal contracts, producing-JAR portable verification and fresh
+original replay. SBayesS recovery/reported2.0 needs its own explicit compatibility
+scope. Original raw near-name versions remain unchanged.
+
+Current private development workspace: `D:/projects/JLinAlg/build/fu-1/build/tool-audit-974`. Its small source archive and one current compiler/JAR workspace are needed for the active full-workflow implementation. Obsolete native-operator C++ and probe outputs are being retired separately; no original Bayesian model analysis has run. Verified remote ZIP download caches were removed after checking the installed executable; their source/binary identities and original MIT notice remain. Preserve unrelated worktrees,45 outer tracked edits, four older protected files, required runtimes and original study inputs. Finish per-feature cleanup after validation and publication. Do not re-enable local WSL. The nf-core container runtime is separately skipped on the current host because user-namespace mapping is forbidden; use an allowed environment for those analyses.

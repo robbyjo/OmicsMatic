@@ -82,26 +82,48 @@ protected older files. No software outputs were archived as study evidence.
 Rebuild published source and restore exact generation-pinned references to NEW
 paths to rerun; actual user-study producing JARs/results remain distinct.
 
-**Active next family: GCTB/SBayesR/RC source and provider phase.** Read
-[exact pending work and warnings](../gctb205-pending.md). The complete250-XML
+**Active family: GCTB/SBayesR/RC implementation.** Read
+[exact remaining work and warnings](../gctb205-pending.md). The complete250-XML
 census verifies three current R/RC memberships and a separate missed SBayesS
 use in P105; no reviews, observations or family are admitted. P140 reports
-GCTB v2.05beta_Linux; its original raw near-name null stays unchanged. P105
-reports2.0; R/RC/S operations and author editions must remain distinct.
-Private original2.05beta provider is prepared at
+GCTB v2.05beta_Linux; raw near-name null stays unchanged. P105 reports2.0;
+R/RC/S operations and author editions must remain distinct.
+
+Native `GctbPosteriorSamples` is implemented and component-qualified:170
+unchanged C++ sparse-operator cases,57570 cells,22138 records,11925 statistics,
+three passing JUnit tests and actual-JAR documented example. Read
+[NATIVE-SAMPLES-QUALIFICATION.json](gctb205-source-audit/NATIVE-SAMPLES-QUALIFICATION.json)
+and [API/limits](../gctb205-native-samples.md). Three dense negative-zero signs
+are absent from the sparse stream; NaN payloads are not compared. Whole-record
+tail deletion/chain completion and SNP-column/LD binding cannot be proved by
+that stream. RC's separate original PIP is not empirical nonzero probability.
+No model fitting, dense parameter auditing, family or review credit follows.
+
+Private original2.05beta provider:
 `/home/joehanesr/.cache/omicsmatic/gctb205-20261202`, executable SHA256
 feab142dccf914a992ad832c8111bc74980ee15d8b8861ae17c86023cff2fe7d.
-Its MIT source archive and33 files are locked; no references or original model
-analyses have run. Original invalid `--help` returns0 and a normal finished
-footer while emitting an error: require semantic/error and complete-output gates.
-The standalone Java adapter/native audits and all model controls remain pending.
-Private current source workspace `build/tool-audit-974` retains the small active
-source archive and setup helper. Remote verified download ZIP caches are retired;
-required binary, MIT notice and metadata remain. Do not recreate the provider
-root or count setup as scientific qualification. Finish implementation, full
-controls/replay, guarded catalog/source-role admission, publication and mandatory
-per-feature cleanup. Keep the current209-family authority as predecessor and
-preserve the fixed cohort, all prior reviews/raw fields, outer edits and runtimes.
+Its MIT source archive/33 files are locked. Invalid `--help` returns0 plus a
+normal finished footer while emitting an error: require semantic/error and
+complete-output gates. Shared libraries and WSL remain unchanged.
+All eight immutable tutorial references (378 individuals/15938 SNPs) have exact
+GCS generations and full readback under the approved prefix; see TUTORIAL-
+REFERENCE-LOCK/GCS.json in gctb205-source-audit. Local active source references:
+provider `tutorial-reference-v1/files`; no filtering, simulation or LD/model runs.
+Original tutorial uses an explicit MAF>=0.01 step; preserve its complete source
+population/selection and do not manually downsample. BEDMatrix is absent;
+prepare any control-only dependency in a NEW private library if needed, without
+changing R/Azimuth or system providers. Actual analysis need not depend on R.
+
+Current workspace `build/tool-audit-974` retains the source archive, unique setup
+helpers and one active compiler/JAR build for continued whole-workflow work.
+Current native-only JAR:245771906bytes, SHA256
+32647db25dc9eada202c172eba912e7247b4bafbc615228e970791c306da32e3.
+Native operator/probe disposable outputs must be cleaned after this component's
+publication; retain exact committed fixtures and frozen reference/source records.
+Next: implement the full standalone original workflow, whole model contracts,
+all controls/fresh replay, guarded source/candidate recovery/catalog admission,
+publication and full per-feature cleanup. Preserve current209-family authority,
+all prior reviews/raw fields,45 outer edits, seven worktrees and protected files.
 
 The previous minfi feature cleanup below is complete and must not be repeated.
 Old PID snapshots in historical checkpoints never authorize process actions.
