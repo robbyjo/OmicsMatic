@@ -1,4 +1,34 @@
-# GCTB sparse SBayesR and annotated SBayesRC handover (2026-12-02)
+# Omics toolbox handover, 2026-12-02
+
+The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and
+AJHG (75). Of 2,751 paper–tool uses, 2,103 have individually reviewed sources
+and 648 await review. There are **210 tool families with validated operations**,
+including 38 native Java implementations and 172 upstream integrations.
+The inventory still lists 227 missing tool labels.
+[Catalog and counts](omics-2023-2026/README.md) · [Effective registry](gctb-scoring-catalog/REGISTRY.json)
+
+The latest addition is one GCTB polygenic scoring family with three reviewed
+uses. P140 reports version 2.05beta for educational-field weights. P141 uses
+annotated SBayesRC for common-variant weights and P240 uses SBayesR for the
+major-depression score. The latter papers leave their editions unspecified.
+The paper browser displays the reported edition and the available runtime for
+each. All 2,100 preceding review entries were preserved. To verify the current
+catalog and its 1,017 checksum entries, run
+`python -B tools/literature/gctb_scoring_catalog.py` from the repository.
+[Paper-level records and warnings](omics-2023-2026/gctb-scoring-coverage.json)
+
+**Remaining work.** Review the remaining 648 uses and implement missing
+operations in order of impact and feasibility. DEPICT is an open three-paper
+GWAS candidate. Cross-check its exact analysis roles and versions against the
+frozen articles before choosing the implementation. P105's GCTB 2.0 SBayesS
+genetic-architecture analysis needs separate qualification. The nf-core
+workflows that need container UID mapping still require a Linux host where
+that mapping is permitted. The existing Pageant SSH connection can access
+the approved GCS reference prefix. Keep WSL disabled. Skip Cell Ranger, keep
+MaxQuant runtime analyses skipped and pending, and resolve the additional
+FINEMAP terms before installing it.
+
+## GCTB sparse SBayesR and annotated SBayesRC
 
 P140’s Zenodo code archive and the pinned GitHub script contain the same sparse
 SBayesR command. The authors fit ten educational fields by chromosome using
@@ -71,15 +101,13 @@ checks preserved the required runtime, 45 unrelated outer files, seven
 worktrees and four protected older files. [Linux receipt](gctb255-validation/LINUX-CLEANUP.json) ·
 [Windows receipt](gctb255-validation/WINDOWS-CLEANUP.json)
 
-Next, integrate the P140 archived recipe and the distinct P141/P240 primary
-roles into the canonical inventory and review ledger. Treat P105's reported GCTB 2.0 SBayesS
-as a separate use. The current canonical total is 209 scoped families. This
-2.5.5 component adds no family count or historical paper replication.
+The three scoring roles above now contribute one upstream family to the
+canonical inventory. Historical author-cohort reproduction remains open.
 
 ## Earlier SBayesR and Azimuth checkpoint
 
-The full250-paper goal remains active and incomplete. Current catalog authority
-is `tools/literature/azimuth_workflow_catalog.py`:209 scoped families (38native,
+At the preceding checkpoint, `tools/literature/azimuth_workflow_catalog.py`
+recorded 209 scoped families (38native,
 171upstream),2100 reviewed uses/651 pending,228 missing labels. All250 frozen
 papers,456 labels/495 providers/2751 observations and all2100 existing review
 bytes remain unchanged. Azimuth adds one upstream family and zero new reviews.

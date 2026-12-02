@@ -1,3 +1,17 @@
+# GCTB polygenic scoring
+
+250 papers · 210 scoped tool families (38 native, 172 upstream) · 2,103 reviewed uses · 648 pending uses · 227 missing labels.
+
+GCTB 2.05beta sparse and eigen SBayesR estimate SNP weights. GCTB 2.5.5 performs annotated SBayesRC. P140 supplies its sparse model settings in archived code. P141 and P240 leave the author edition unspecified. One original-tool family covers three reviewed uses. The native LD reader and posterior checks are components of these workflows.
+
+**Warnings and required actions**
+
+Exit 3: skip the dependent fit until the permitted Linux runtime and matched inputs are available. Exit 2: inspect FAILURE.json and original worker logs, correct the failure and retry in a new directory. Require successful saved verification. For P140 the public chromosome 22 control has five deficient mixture-count iterations. For P141 the tutorial has an undefined annotation SD. Use the explicit weights-only mode for scoring and exclude the affected parameter estimates from inference.
+
+[Sparse SBayesR](../../gctb-sparse-tools.md) · [R-eigen](../../gctb-tools.md) · [Annotated SBayesRC](../../gctb-rc-tools.md)
+
+---
+
 # Current original Azimuth RNA mapping and marker panels
 
 250 frozen papers;456 labels;495 providers;2751 observations;2100 reviewed uses and651 pending. There are209 scoped families (38 native,171 upstream) and228 missing labels. One Azimuth upstream family is added; all2100 existing reviews remain byte-identical, including its three previously reviewed roles. No new native/helper, primary-review, label or observation credit. Whole-goal completion remains open.

@@ -1,6 +1,6 @@
 # GCTB: source audit and provider preparation
 
-**The native sparse-sample component and scoped original R-eigen workflow are implemented; GCTB family admission remains pending.** See [commands, supported profile and prominent recovery actions](gctb-tools.md). This checkpoint adds no family, source-review or observation credit. The authoritative catalog remains209 scoped families (38native,171upstream),2100 reviewed uses/651 pending,228 missing labels. The full250-paper implementation goal remains active.
+**The catalog now includes the GCTB polygenic scoring family.** One upstream family covers three reviewed uses and brings the total to 210 families (38 native, 172 upstream). There are 2,103 reviewed uses, 648 pending reviews and 227 missing labels. The workflows support sparse SBayesR, eigen SBayesR and annotated SBayesRC. [Paper-specific coverage and warnings](literature/omics-2023-2026/gctb-scoring-coverage.json)
 
 The [full frozen-source census](literature/gctb205-source-audit/SOURCE-REVIEW.json) checks every saved XML hash and DOI, including text outside the selected methods paragraphs and URL attributes. It distinguishes:
 
@@ -11,7 +11,7 @@ The [full frozen-source census](literature/gctb205-source-audit/SOURCE-REVIEW.js
 | P240 | SBayesR generates an MDD score from meta-analysis statistics. | Provider edition, LD release and command are unreported. Four other scores use PGS Catalog weights; PC residualization, Z scoring and phenome scans are separate. |
 | P105 | SBayesS estimates heritability, polygenicity and the MAF–effect-size relationship for PUD. | GCTB v2.0 is reported. This is a separate missed named model/use, retained as an unadmitted recovery candidate. It is not an existing SBayesR scoring membership. |
 
-No raw paper text or new primary reviews are published by this census. Three existing membership review candidates and the separate SBayesS recovery remain unadmitted. Do not collapse R, RC and S into interchangeable operations or infer author versions from a new provider choice.
+The source census identified the three scoring roles now in the review ledger. P105's separate SBayesS genetic-architecture use awaits qualification. The original census below records the earlier stage of this work.
 
 The original [GCTB download page](https://gctbhub.cloud.edu.au/software/gctb/) supplies both the2.05beta source and Linux binary. The selected source archive has an MIT license; its complete archive and33 selected source-member identities are in [SOURCE-LOCK.json](../tools/literature/gctb205/SOURCE-LOCK.json). A separately prepared unmodified private provider is available at `/home/joehanesr/.cache/omicsmatic/gctb205-20261202` on the authorized Pageant SSH host. It needs no container or WSL. Shared libraries and system settings were not modified. See [initial provider probe and setup-cache cleanup](literature/gctb205-source-audit/PROVIDER-PREPARATION.json). Source and binary release names/hashes do not independently establish source-to-binary equivalence or execution authenticity.
 

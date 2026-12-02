@@ -35061,19 +35061,60 @@
     "name": "SBayesR",
     "pattern": "(?<![A-Za-z0-9_])(?:SBayesR|SBayesRC)(?![A-Za-z0-9_])",
     "role": "Bayesian mixture polygenic score estimation",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "No equivalent workflow identified in the current source inventory.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/GctbSparseToolsCli.java",
+    "coverage_note": "GCTB 2.05beta sparse and eigen SBayesR estimate SNP weights. GCTB 2.5.5 performs annotated SBayesRC. P140 supplies its sparse model settings in archived code. P141 and P240 leave the author edition unspecified. One original-tool family covers three reviewed uses. The native LD reader and posterior checks are components of these workflows.",
     "paper_count": 3,
     "papers": [
       "P140",
       "P141",
       "P240"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "No equivalent workflow identified in the current source inventory.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/GctbSparseToolsCli.java",
+    "implementation_scope": "GCTB 2.05beta sparse and eigen SBayesR estimate SNP weights. GCTB 2.5.5 performs annotated SBayesRC. P140 supplies its sparse model settings in archived code. P141 and P240 leave the author edition unspecified. One original-tool family covers three reviewed uses. The native LD reader and posterior checks are components of these workflows.",
+    "validation_note": "GCTB 2.05beta sparse and eigen SBayesR estimate SNP weights. GCTB 2.5.5 performs annotated SBayesRC. P140 supplies its sparse model settings in archived code. P141 and P240 leave the author edition unspecified. One original-tool family covers three reviewed uses. The native LD reader and posterior checks are components of these workflows.",
+    "workflow_qualification": "docs/literature/omics-2023-2026/gctb-scoring-coverage.json",
+    "source_review_qualification": "docs/literature/gctb205-source-audit/SOURCE-REVIEW.json",
+    "paper_role_qualification": {
+      "P140": {
+        "model": "SBayesR",
+        "reported_provider_edition": "2.05beta_Linux",
+        "available_runtime_edition": "2.05beta",
+        "source": "src/main/java/org/jlinalg/cli/GctbSparseToolsCli.java",
+        "qualification": "docs/literature/gctb205-sparse-validation/QUALIFICATION.json",
+        "primary_census": "docs/literature/gctb205-source-audit/SOURCE-REVIEW.json",
+        "remaining_scope": "Archived Lifelines code names GCTB 2.05beta, the band_ukb_10k_hm3 sparse LD reference, 22 chromosome-specific fits per field, four mixture components, 10000 iterations and 2000 burn-in. The archived workflow lacks the cleaned-summary conversion and weight-concatenation helpers. PLINK scoring, parental PGIs and the analysis in authorized Lifelines genotypes remain separate.",
+        "author_cohort_reproduced": false,
+        "author_code_manifest": "docs/literature/gctb205-sparse-validation/P140-SOURCES.json",
+        "source_command_anchored": true
+      },
+      "P141": {
+        "model": "SBayesRC",
+        "reported_provider_edition": null,
+        "available_runtime_edition": "2.5.5",
+        "source": "src/main/java/org/jlinalg/cli/GctbRcToolsCli.java",
+        "qualification": "docs/literature/gctb255-validation/QUALIFICATION.json",
+        "primary_census": "docs/literature/gctb205-source-audit/SOURCE-REVIEW.json",
+        "remaining_scope": "Keep SBayesRC distinct from SBayesR: the original edition, functional annotations, LD data and complete command are unreported. Code availability links SBayesRC to GCTB without establishing an edition. The 8:2 split, rare-gene P<2.5e-6 selection/top-ten fallback, RareEffect estimates, two burden constructions and composite-score regression are separate. SBayesRC does not establish that it estimated rare-variant effects. A new explicit provider/control does not reproduce the author cohort or prediction accuracy.",
+        "author_cohort_reproduced": false
+      },
+      "P240": {
+        "model": "SBayesR",
+        "reported_provider_edition": null,
+        "available_runtime_edition": "2.05beta",
+        "source": "src/main/java/org/jlinalg/cli/GctbToolsCli.java",
+        "qualification": "docs/literature/gctb205-source-audit/R-EIGEN-WORKFLOW-QUALIFICATION.json",
+        "primary_census": "docs/literature/gctb205-source-audit/SOURCE-REVIEW.json",
+        "remaining_scope": "The SBayesR/provider edition, LD release and exact command are unreported. Do not attribute the other four PGS Catalog scores to SBayesR. Residualizing scores on ten genetic PCs, Z scoring, weighted/unweighted sex-adjusted phenome scans and Bonferroni correction across1117 phecodes (reported4.44e-5) are separate steps. Predominantly European-ancestry discovery data are stated; do not silently select a different LD ancestry.",
+        "author_cohort_reproduced": false
+      }
+    },
+    "paper_role_coverage": {
+      "P140": "Archived Lifelines code names GCTB 2.05beta, the band_ukb_10k_hm3 sparse LD reference, 22 chromosome-specific fits per field, four mixture components, 10000 iterations and 2000 burn-in. The archived workflow lacks the cleaned-summary conversion and weight-concatenation helpers. PLINK scoring, parental PGIs and the analysis in authorized Lifelines genotypes remain separate.",
+      "P141": "Keep SBayesRC distinct from SBayesR: the original edition, functional annotations, LD data and complete command are unreported. Code availability links SBayesRC to GCTB without establishing an edition. The 8:2 split, rare-gene P<2.5e-6 selection/top-ten fallback, RareEffect estimates, two burden constructions and composite-score regression are separate. SBayesRC does not establish that it estimated rare-variant effects. A new explicit provider/control does not reproduce the author cohort or prediction accuracy.",
+      "P240": "The SBayesR/provider edition, LD release and exact command are unreported. Do not attribute the other four PGS Catalog scores to SBayesR. Residualizing scores on ten genetic PCs, Z scoring, weighted/unweighted sex-adjusted phenome scans and Bonferroni correction across1117 phecodes (reported4.44e-5) are separate steps. Predominantly European-ancestry discovery data are stated; do not silently select a different LD ancestry."
+    }
   },
   {
     "id": "verkko",

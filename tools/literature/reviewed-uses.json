@@ -39825,6 +39825,39 @@
       "use_summary": "Compared quantile and functional normalization with minfi on EPICv1 methylation data, then selected functional normalization for subsequent analysis after exploratory methylation PCA.",
       "implementation_scope_note": "The minfi edition, exact function arguments/control-PC count and author QC recipe are unreported. The source literally says to remove low detection p values p<0.001; retain this counterintuitive direction without reversing it. Bead-count, autosomal, SNP/cross-reactive-probe and sex-mismatch exclusions, bisulfite QC and PCA are separate operations. A default funnorm profile does not establish historical options or reproduce71 samples/678267 CpGs.",
       "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC12695639",
+      "doi": "10.1038/s41588-025-02391-z",
+      "tool_id": "sbayesr",
+      "evidence_paragraph_sha256": "b9b2360db6267a105c5d5b7ed93f1733c1d92a7aa90335339e407dd39bf934b7",
+      "use_summary": "Used SBayesR within GCTB v2.05beta_Linux to shrink field-specific GWAS SNP effects while accounting for LD, then constructed educational-field polygenic indices in independent Dutch Lifelines data.",
+      "implementation_scope_note": "Archived Lifelines code names GCTB 2.05beta, the band_ukb_10k_hm3 sparse LD reference, 22 chromosome-specific fits per field, four mixture components, 10000 iterations and 2000 burn-in. The archived workflow lacks the cleaned-summary conversion and weight-concatenation helpers. PLINK scoring, parental PGIs and the analysis in authorized Lifelines genotypes remain separate.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC13553284",
+      "doi": "10.1038/s41588-026-02705-9",
+      "tool_id": "sbayesr",
+      "evidence_paragraph_sha256": "2c4020bf555354e571be311f67c99fb37d6f4bd796e068131469ac67dea637df",
+      "use_summary": "Used SBayesRC to estimate common-variant weights for PRS, alongside PRS-CS, and combined common-variant scores with separately estimated RareEffect rare-variant scores to compare prediction.",
+      "implementation_scope_note": "Keep SBayesRC distinct from SBayesR: the original edition, functional annotations, LD data and complete command are unreported. Code availability links SBayesRC to GCTB without establishing an edition. The 8:2 split, rare-gene P<2.5e-6 selection/top-ten fallback, RareEffect estimates, two burden constructions and composite-score regression are separate. SBayesRC does not establish that it estimated rare-variant effects. A new explicit provider/control does not reproduce the author cohort or prediction accuracy.",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 12,
+          "section": "Results / UKB WES data analysis",
+          "paragraph_sha256": "10d564c384bcb0522f7f812bafba3ab0c6088166d2c2b1cad37a8dcbdc96dc18"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC13087405",
+      "doi": "10.1016/j.ajhg.2026.02.011",
+      "tool_id": "sbayesr",
+      "evidence_paragraph_sha256": "a862f1127ec1fe379c716ed70147d148a841ee36e7f6d04831a1c2f502efbf5b",
+      "use_summary": "Used SBayesR with MDD meta-analysis summary statistics to generate the MDD polygenic score; weights for four other traits were taken from the PGS Catalog.",
+      "implementation_scope_note": "The SBayesR/provider edition, LD release and exact command are unreported. Do not attribute the other four PGS Catalog scores to SBayesR. Residualizing scores on ten genetic PCs, Z scoring, weighted/unweighted sex-adjusted phenome scans and Bonferroni correction across1117 phecodes (reported4.44e-5) are separate steps. Predominantly European-ancestry discovery data are stated; do not silently select a different LD ancestry.",
+      "supporting_evidence": []
     }
   ]
 }
