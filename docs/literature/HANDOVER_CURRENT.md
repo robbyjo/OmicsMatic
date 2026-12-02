@@ -82,10 +82,27 @@ protected older files. No software outputs were archived as study evidence.
 Rebuild published source and restore exact generation-pinned references to NEW
 paths to rerun; actual user-study producing JARs/results remain distinct.
 
-Next: continue feasible high-impact missing families and the651 pending use
-reviews, using the current209-family authority as predecessor. Preserve the fixed
-cohort/window and every prior review/raw field. Scope original commands and
-source roles before implementation; no inferred author editions or biology.
+**Active next family: GCTB/SBayesR/RC source and provider phase.** Read
+[exact pending work and warnings](../gctb205-pending.md). The complete250-XML
+census verifies three current R/RC memberships and a separate missed SBayesS
+use in P105; no reviews, observations or family are admitted. P140 reports
+GCTB v2.05beta_Linux; its original raw near-name null stays unchanged. P105
+reports2.0; R/RC/S operations and author editions must remain distinct.
+Private original2.05beta provider is prepared at
+`/home/joehanesr/.cache/omicsmatic/gctb205-20261202`, executable SHA256
+feab142dccf914a992ad832c8111bc74980ee15d8b8861ae17c86023cff2fe7d.
+Its MIT source archive and33 files are locked; no references or original model
+analyses have run. Original invalid `--help` returns0 and a normal finished
+footer while emitting an error: require semantic/error and complete-output gates.
+The standalone Java adapter/native audits and all model controls remain pending.
+Private current source workspace `build/tool-audit-974` retains the small active
+source archive and setup helper. Remote verified download ZIP caches are retired;
+required binary, MIT notice and metadata remain. Do not recreate the provider
+root or count setup as scientific qualification. Finish implementation, full
+controls/replay, guarded catalog/source-role admission, publication and mandatory
+per-feature cleanup. Keep the current209-family authority as predecessor and
+preserve the fixed cohort, all prior reviews/raw fields, outer edits and runtimes.
+
 The previous minfi feature cleanup below is complete and must not be repeated.
 Old PID snapshots in historical checkpoints never authorize process actions.
 
