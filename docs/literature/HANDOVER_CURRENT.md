@@ -12,6 +12,8 @@ The native LDstore command extracts a signed regional matrix and its ordered all
 
 **Pending LDstore work.** Qualify dosage-to-BCOR generation on public or synthetic BGEN with explicit variant and sample selection. The current Java command starts from an existing BCOR. Private execution of the original binary is pending the LDstore-specific license decision. All four AGES reference files can be restored from verified GCS generations using the authorized SSH host. [Reference recovery commands](ldstore/REFERENCE-GCS.json)
 
+Cleanup removed the isolated LDstore build, comparison outputs and local reference copies. Free space increased by 772,079,616 bytes (772 MB). [Cleanup receipt](ldstore/CLEANUP.json)
+
 All 44 BEDTools papers now have paper-specific methods and scope. P124 used the spelling `bedtools2 intersect` and was newly added. Seven papers explicitly used genomecov or genomeCoverageBed. P111 reports per-base BEDTools depth without naming the command. The Java genomecov implementation matched the original 2.31.1 outputs on all 18 release tests and 16 further comparisons. One control had depth one million at each of 100 positions. The native command takes ordinary BED, SAM, BAM and reference-backed CRAM.
 [Command and warnings](../bedtools-genomecov.md) · [Paper roles](bedtools-genomecov/SOURCE-ROLES.json) · [Comparison evidence](bedtools-genomecov/QUALIFICATION.json)
 
