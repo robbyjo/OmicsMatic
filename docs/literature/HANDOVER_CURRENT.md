@@ -10,6 +10,8 @@ The inventory lists 457 named tool labels, including 224 missing labels.
 All 42 papers naming BWA have paper-specific alignment roles. Searching the expanded software name recovered five papers. P174 used BWA-meth for bisulfite data and now has its own pending tool entry. The BWA adapter supports the original 0.7.17-r1188 and 0.7.19-r1273 releases, including the paired insert distribution and split-read flag reported in P187’s liver caQTL study. All 16 direct comparisons matched the alignment records and tags. WASP remapping and the caQTL analysis remain separate work.
 [Command and warnings](../bwa-pairing.md) · [Paper roles](bwa-pairing/SOURCE-ROLES.json) · [Comparison results](bwa-pairing/QUALIFICATION.json)
 
+Cleanup recovered 760,369,152 bytes on Windows and 251,129,856 bytes on the Linux host. The pinned releases and generated controls can be rebuilt from the published source. [Cleanup receipt](bwa-pairing/CLEANUP.json)
+
 The native LDstore command extracts a signed regional matrix and its ordered allele list from BCOR v1.1. All 1,306,674 full-matrix values matched two published AGES protein GWAS loci. The catalog identifies the LD reference samples for all three LDstore papers, including the quantitative-traits study’s archived BDOSE/BCOR workflow.
 [Command and warnings](../ldstore.md) · [Paper roles](ldstore/SOURCE-ROLES.json) · [Matrix comparisons](ldstore/QUALIFICATION.json)
 
