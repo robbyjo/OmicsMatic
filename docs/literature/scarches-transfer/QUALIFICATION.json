@@ -1,0 +1,64 @@
+{
+  "source": "https://raw.githubusercontent.com/theislab/scarches/66deab332e60407ac70f84375ab849b08a5dfab9/scarches/utils/knn.py",
+  "source_sha256": "e8e13ace74a913179f30e6afc8bb2a722bfe9f52af44aa30e9fe0143513c5d2c",
+  "jar_sha256": "17858265ac6ae381794708dd90efcbd3b9ca971ec18dd0dc1049fac6e880ab59",
+  "dataset": "Scanpy pbmc68k_reduced (packaged PBMC control)",
+  "dataset_sha256": "e71d41e737c941559b7c57c9243bdb3d2c889c2adfdf00e3422ac6b46783676f",
+  "dataset_bytes": 1772368,
+  "reference_cells": 560,
+  "query_cells": 140,
+  "latent_axes": 50,
+  "annotations": [
+    "label_bulk_labels",
+    "label_phase",
+    "label_louvain"
+  ],
+  "dataset_has_shared_precomputed_pca": true,
+  "versions": {
+    "scanpy": "1.9.1",
+    "sklearn": "1.5.2",
+    "pandas": "1.5.3",
+    "numpy": "1.24.4",
+    "anndata": "0.8.0"
+  },
+  "runs": [
+    {
+      "k": 15,
+      "min_probability": null,
+      "neighbor_ids_and_ranks_matched": 2100,
+      "annotation_calls_matched": 420,
+      "max_uncertainty_error": 4.052314039881821e-15,
+      "max_distance_error": 2.6645352591003757e-14,
+      "unknown_calls": 0,
+      "original_stored_float32_vs_float64": {
+        "changed_neighbor_positions": 0,
+        "changed_annotation_calls": 0,
+        "max_uncertainty_difference": 2.002017128743816e-07
+      }
+    },
+    {
+      "k": 50,
+      "min_probability": 0.65,
+      "neighbor_ids_and_ranks_matched": 7000,
+      "annotation_calls_matched": 420,
+      "max_uncertainty_error": 1.8318679906315083e-15,
+      "max_distance_error": 2.6645352591003757e-14,
+      "unknown_calls": 127,
+      "original_stored_float32_vs_float64": {
+        "changed_neighbor_positions": 0,
+        "changed_annotation_calls": 0,
+        "max_uncertainty_difference": 2.8756777314953297e-07
+      }
+    }
+  ],
+  "source_sha256_lf": {
+    "src/main/java/org/jlinalg/singlecell/ScarchesTransfer.java": "2659383646cf7807074a603093ce68d72cb298459f8329cec1d706c4fbe20926",
+    "src/main/java/org/jlinalg/cli/ScarchesTransferCli.java": "06cfb640a55863ddecc6ec2733c112d2183392e46c2d1d10139673c964b474bf",
+    "src/test/java/org/jlinalg/cli/ScarchesTransferTest.java": "f68eac101c8c0c1cd4a08fb7e5c63a4219eff65f841e99be22f2e1df1dc09bf1",
+    "tools/literature/scarches/compare_original.py": "4ac847c1b4736437daa13ae5d8468c273128c57d533736e4485473da99483628",
+    "tools/literature/scarches/source_roles.py": "ef3aef327b8c5f5f6c255ba921b1fc9a9b78ab1c81d082db518bf73b88055965"
+  },
+  "focused_java_tests": 3,
+  "archmap_publication_date_caller": "https://github.com/theislab/archmap_data/blob/0bad86beb661d19fb0b635e26a4e2f54235bc9d9/mapping/scarches_api/uncert/uncert_metric.py",
+  "method_scope": "Euclidean label probabilities and uncertainties on supplied latent coordinates. The original ArchMap caller uses uncertainty independently of its chosen prediction classifier."
+}

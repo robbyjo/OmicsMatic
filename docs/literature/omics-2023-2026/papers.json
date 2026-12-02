@@ -32647,12 +32647,62 @@
         "matched_text": "scArches",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "1f7530a5be9d4a47c303383baf0439aaaaec126b1fd7472c3a11c5f5248cbac2",
-        "use_summary": "Single-cell reference transfer.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649598/ (section: Methods / Label transfer and uncertainty quantification)"
+        "use_summary": "ArchMap updated the atlas model for 100 query epochs. It used scArches distance-weighted votes on the 15 nearest reference cells in latent space to estimate uncertainty. A separate classifier supplied the label that ArchMap filtered at uncertainty above 0.5.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649598/ (section: Methods / Label transfer and uncertainty quantification)",
+        "implementation_scope_note": "The native command covers the Euclidean neighborhood and its votes. The atlas model, native or pretrained classifier, Mahalanobis uncertainty and online platform require separate qualification.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 7,
+            "section": "Main",
+            "paragraph_sha256": "f3070021e5bf974aeb73199e9114ceb5c964f241f26bf61139dfc6815d85536a"
+          },
+          {
+            "paragraph_index": 19,
+            "section": "Methods / Mapping procedure",
+            "paragraph_sha256": "69dcad096cc9988f29c7d397a0fa952897afa96a57c2a449a05ed580d391a252"
+          },
+          {
+            "paragraph_index": 20,
+            "section": "Methods / Mapping procedure",
+            "paragraph_sha256": "cbdcb1513a7499681109370627ac4fdec134c58c095e06b9690e6bcbb7faed5b"
+          },
+          {
+            "paragraph_index": 24,
+            "section": "Methods / Label transfer and uncertainty quantification",
+            "paragraph_sha256": "37a5e0598c58caed607f97b37b64f67a86855cf249e186394b58af3d397444a0"
+          },
+          {
+            "paragraph_index": 32,
+            "section": "Methods / Performance metrics",
+            "paragraph_sha256": "437516e8ac34e01ea7294019affac8fae967433398218a66e7686fb30798c512"
+          },
+          {
+            "paragraph_index": 44,
+            "section": "Methods / Access to scvi-hub atlases",
+            "paragraph_sha256": "8ddf270f7418f270176ef0a6d5eeb61e36e0936a074a7cb12ecfe62f96725942"
+          },
+          {
+            "paragraph_index": 46,
+            "section": "Methods / Framework architecture",
+            "paragraph_sha256": "9333b15899ca2547078b88e14f84bde1256e2deeb9b8f7d1ba172656f343821e"
+          },
+          {
+            "paragraph_index": 48,
+            "section": "Methods / Framework architecture / Software tools for analysis",
+            "paragraph_sha256": "b9b54b48d6a1abe38a559b63f95180e45c535e66165297f5aaaedb698459b015"
+          }
+        ],
+        "source_role_qualification": {
+          "operation": "atlas mapping and Euclidean uncertainty",
+          "reported_edition": "speed_improvement_merge (Git branch)",
+          "remaining_scope": "The native command covers the Euclidean neighborhood and its votes. The atlas model, native or pretrained classifier, Mahalanobis uncertainty and online platform require separate qualification.",
+          "native_vote_control_applies": true,
+          "author_cohort_reproduced": false
+        }
       },
       {
         "tool_id": "scvi",
@@ -33480,12 +33530,21 @@
         "matched_text": "scArches",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "5a1dc56c1f7d51a2e5f02d83d3a7b322890a7401eb7b30da0c78c2f5d70ba6f6",
-        "use_summary": "Single-cell reference transfer.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631771/ (section: Methods / Reference-based integration of snRNA-seq datasets)"
+        "use_summary": "The authors used their Alzheimer’s single-nucleus dataset as the reference. They fitted scANVI for 100 epochs separately for each of three published queries, extracted the latent coordinates and called model.predict for cell identities.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631771/ (section: Methods / Reference-based integration of snRNA-seq datasets)",
+        "implementation_scope_note": "Use the saved-reference scANVI workflow for a compatible model and environment. The paper's reference and three query fits have not been reproduced. Its predicted labels came from the model classifier.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "operation": "scANVI query mapping and model predictions",
+          "reported_edition": null,
+          "remaining_scope": "Use the saved-reference scANVI workflow for a compatible model and environment. The paper's reference and three query fits have not been reproduced. Its predicted labels came from the model classifier.",
+          "native_vote_control_applies": false,
+          "author_cohort_reproduced": false
+        }
       },
       {
         "tool_id": "scdrs",
@@ -37267,12 +37326,37 @@
         "matched_text": "scArches",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "4cb66ae4c1acf6e709fb83dcbe02622dd389653f360ca29ae241ef5d9b8df89b",
-        "use_summary": "Single-cell reference transfer.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631762/ (section: Methods / Model parameters / scVI)"
+        "use_summary": "popV mapped new cells to pretrained scVI and scANVI references. The scVI embedding fed a kNN classifier. The scANVI branch used its trained classifier. The paper reports scvi-tools 1.0.3 and popV 0.2.2.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631762/ (section: Methods / Model parameters / scVI)",
+        "implementation_scope_note": "The historical popV inference settings, model weights and ensemble remain open. The paper does not establish use of the ArchMap Euclidean uncertainty procedure.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 9,
+            "section": "Results / Overview of popV",
+            "paragraph_sha256": "bba2e2c8ed90920ea0069d1c4f4f4b9cea7b31a99beb19eb53ee75b73177af59"
+          },
+          {
+            "paragraph_index": 31,
+            "section": "Methods",
+            "paragraph_sha256": "86543236edfda9f9de24c5710da403bb099314e8a899b6d2c5788517ed87e3ed"
+          },
+          {
+            "paragraph_index": 44,
+            "section": "Methods / Model parameters / scANVI",
+            "paragraph_sha256": "da329af3b745c6cfc89e2edb15d1940e963c1277542e61db75f8d8efbb23046f"
+          }
+        ],
+        "source_role_qualification": {
+          "operation": "online mapping inside popV",
+          "reported_edition": null,
+          "remaining_scope": "The historical popV inference settings, model weights and ensemble remain open. The paper does not establish use of the ArchMap Euclidean uncertainty procedure.",
+          "native_vote_control_applies": false,
+          "author_cohort_reproduced": false
+        }
       },
       {
         "tool_id": "scvi",

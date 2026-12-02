@@ -1,13 +1,16 @@
 # Omics toolbox handover, 2026-12-02
 
 The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and
-AJHG (75). Of 2,751 paper–tool uses, 2,106 have individually reviewed sources
-and 645 await review. There are **211 tool families with validated operations**,
-including 38 native Java implementations and 173 upstream integrations.
-The inventory still lists 226 missing tool labels.
-[Catalog and counts](omics-2023-2026/README.md) · [Effective registry](depict-rel194/REGISTRY.json)
+AJHG (75). Of 2,751 paper–tool uses, 2,109 have individually reviewed sources
+and 642 await review. There are **212 tool families with validated operations**,
+including 39 native Java implementations and 173 upstream integrations.
+The inventory still lists 225 missing tool labels.
+[Catalog and counts](omics-2023-2026/README.md) · [Effective registry](scarches-transfer/REGISTRY.json)
 
-DEPICT v1 rel194 adds one upstream family. P074 used gene-set enrichment,
+The latest native command, `scarches-transfer`, computes cell labels and Euclidean uncertainty from shared latent coordinates. On a public PBMC control it matched all 9,100 neighbor identities and 840 label calls from the paper-cited scArches source. P083 used these uncertainty scores. P085 and P093 used scArches for model mapping and have separate classifier requirements.
+[Command, warnings and three reviewed paper roles](../scarches-transfer.md) · [PBMC comparison](scarches-transfer/QUALIFICATION.json)
+
+DEPICT v1 rel194 added one upstream family. P074 used gene-set enrichment,
 P162 used tissue and cell-type enrichment, and P035 reused DEPICT-derived
 annotations. The original and packaged software controls covered 10,968
 gene sets and 209 tissue or cell-type terms on 49 public LDL loci. The
@@ -20,8 +23,8 @@ The 510 reference files for the LDL example and 249,225 additional reference fil
 
 DEPICT cleanup recovered 21,018,750,976 bytes (21.02 GB) across Windows and Linux. The private Linux installation retains the provider, source, example and release manifest. Restore the pinned data generation before running the LDL example again. [Windows cleanup](depict-rel194/WINDOWS-CLEANUP.json) · [Linux cleanup](depict-rel194/LINUX-CLEANUP.json) · [Earlier upload-cache cleanup](depict-rel194/REFERENCE-CLEANUP.json)
 
-Run `python -B tools/literature/depict_catalog.py` to verify the current
-catalog and all 1,018 checksum entries. The preceding 2,103 primary reviews
+Run `python -B tools/literature/scarches_catalog.py` to verify the current
+catalog and all 1,019 checksum entries. The preceding 2,106 primary reviews
 survive byte for byte.
 
 The preceding addition was one GCTB polygenic scoring family with three reviewed
@@ -32,10 +35,7 @@ The paper browser displays the reported edition and the available runtime for
 each. All 2,100 reviews preceding the GCTB checkpoint were preserved.
 [Paper-level records and warnings](omics-2023-2026/gctb-scoring-coverage.json)
 
-**Remaining work.** Review the remaining 645 uses and implement missing
-operations in order of impact and feasibility. scArches is an open candidate
-in three papers covering reference-based single-cell annotation. Check P083,
-P085 and P093 for model type, query preparation, transfer and label assignment.
+**Remaining work.** Review the remaining 642 paper–tool uses and implement the missing operations in order of impact. For P083, the scPoli atlas mapping and Mahalanobis uncertainty remain open. Verify the saved-reference model provenance for the three Alzheimer’s queries and the historical popV model ensemble before claiming study-specific results.
 For DEPICT, the P035 annotation files, study-specific locus construction and
 P074's downstream clustering remain open. P105's GCTB 2.0 SBayesS
 genetic-architecture analysis needs separate qualification. The nf-core

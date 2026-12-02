@@ -34598,19 +34598,49 @@
     "name": "scArches",
     "pattern": "(?<![A-Za-z0-9_])(?:scArches)(?![A-Za-z0-9_])",
     "role": "Single-cell reference transfer",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/ScarchesTransferCli.java",
+    "coverage_note": "Native Java computes scArches weighted labels and Euclidean uncertainty on shared latent coordinates. The paper census distinguishes ArchMap uncertainty from scANVI model predictions and popV online mapping.",
     "paper_count": 3,
     "papers": [
       "P083",
       "P085",
       "P093"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/ScarchesTransferCli.java",
+    "implementation_scope": "Native Java computes scArches weighted labels and Euclidean uncertainty on shared latent coordinates. The paper census distinguishes ArchMap uncertainty from scANVI model predictions and popV online mapping.",
+    "validation_note": "The packaged command matched all 840 annotation calls and 9,100 neighbor identities in two PBMC runs.",
+    "workflow_qualification": "docs/literature/scarches-transfer/QUALIFICATION.json",
+    "source_review_qualification": "docs/literature/scarches-transfer/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P083": "The native command covers the Euclidean neighborhood and its votes. The atlas model, native or pretrained classifier, Mahalanobis uncertainty and online platform require separate qualification.",
+      "P085": "Use the saved-reference scANVI workflow for a compatible model and environment. The paper's reference and three query fits have not been reproduced. Its predicted labels came from the model classifier.",
+      "P093": "The historical popV inference settings, model weights and ensemble remain open. The paper does not establish use of the ArchMap Euclidean uncertainty procedure."
+    },
+    "paper_role_qualification": {
+      "P083": {
+        "operation": "atlas mapping and Euclidean uncertainty",
+        "reported_edition": "speed_improvement_merge (Git branch)",
+        "remaining_scope": "The native command covers the Euclidean neighborhood and its votes. The atlas model, native or pretrained classifier, Mahalanobis uncertainty and online platform require separate qualification.",
+        "native_vote_control_applies": true,
+        "author_cohort_reproduced": false
+      },
+      "P085": {
+        "operation": "scANVI query mapping and model predictions",
+        "reported_edition": null,
+        "remaining_scope": "Use the saved-reference scANVI workflow for a compatible model and environment. The paper's reference and three query fits have not been reproduced. Its predicted labels came from the model classifier.",
+        "native_vote_control_applies": false,
+        "author_cohort_reproduced": false
+      },
+      "P093": {
+        "operation": "online mapping inside popV",
+        "reported_edition": null,
+        "remaining_scope": "The historical popV inference settings, model weights and ensemble remain open. The paper does not establish use of the ArchMap Euclidean uncertainty procedure.",
+        "native_vote_control_applies": false,
+        "author_cohort_reproduced": false
+      }
+    }
   },
   {
     "id": "minfi",
