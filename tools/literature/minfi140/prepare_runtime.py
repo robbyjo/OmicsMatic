@@ -55,8 +55,13 @@ def inspect_plan():
     if docker:
         result = subprocess.run([docker, 'version', '--format', '{{.Server.Version}}'], capture_output=True, text=True, timeout=30)
         if result.returncode == 0: server = result.stdout.strip()
-    return dict(platform=sys.platform, docker=docker, docker_server_version=server,
-        cpus=os.cpu_count(), free_bytes=shutil.disk_usage(HERE).free, downloads_or_installs_executed=False,
+    memory = {}
+    if sys.platform == 'linux':
+        for line in Path('/proc/meminfo').read_text().splitlines():
+            fields = line.split()
+            if fields[0] in ('MemAvailable:', 'MemTotal:'): memory[fields[0][:-1]] = int(fields[1]) * 1024
+    return dict(platform=sys.platform, python_version=sys.version, python_executable=sys.executable, docker=docker, docker_server_version=server,
+        cpus=os.cpu_count(), available_memory_bytes=memory.get('MemAvailable'), total_memory_bytes=memory.get('MemTotal'), free_bytes=shutil.disk_usage(HERE).free, downloads_or_installs_executed=False,
         local_WSL_created_or_enabled=False, host_R_libraries_modified=False, analysis_executed=False)
 
 
@@ -66,6 +71,36 @@ def download(url, target, expected):
         for raw in iter(lambda: response.read(4194304), b''):
             size += len(raw); require(size <= expected['bytes'], 'Complete source object exceeds locked size'); stream.write(raw)
     require(pin(target) == {k: expected[k] for k in ['bytes', 'sha256']}, 'Complete source archive differs from lock')
+
+
+def library_inventory(runtime):
+    library = runtime / 'library'; declared = read(runtime / 'metadata/LIBRARY-LINKS.json')
+    require(isinstance(declared, dict), 'Explicit original package-link object required')
+    result = {}; seen = set()
+    for path in sorted(library.rglob('*')):
+        name = path.relative_to(library).as_posix()
+        if path.is_symlink():
+            seen.add(name); target = os.readlink(path); observed = declared.get(name)
+            require(observed and observed['target'] == target and observed['regular_target'] is True
+                and type(observed['bytes']) in (int, float) and 0 <= observed['bytes'] <= 2147483648 and int(observed['bytes']) == observed['bytes']
+                and re.fullmatch('[a-f0-9]{64}', observed['sha256']), 'Missing/invalid original package-link identity: ' + name + ' -> ' + target)
+            if name.endswith('/html/R.css') and target == '/usr/local/lib/R/doc/html/R.css':
+                # This target is in the exact immutable image, outside all writable mounts.
+                require(observed['resolved_inside_setup_image'].startswith('/usr/local/')
+                    and not observed['resolved_inside_setup_image'].startswith('/usr/local/lib/R/library/'), 'Unexpected original R CSS image path')
+                result[name] = dict(kind='exact-image-R-css-symlink', target=target, bytes=observed['bytes'], sha256=observed['sha256'])
+            elif not Path(target).is_absolute():
+                resolved = path.resolve(strict=True)
+                require(resolved.is_relative_to(library.resolve()) and resolved.is_file(), 'Relative package link escapes the private library: ' + name)
+                identity = pin(resolved)
+                require(identity == {k: observed[k] for k in ['bytes', 'sha256']}, 'Contained package-link target changed: ' + name)
+                result[name] = dict(kind='contained-relative-file-symlink', target=target,
+                    resolved_member=resolved.relative_to(library.resolve()).as_posix(), **identity)
+            else:
+                raise ValueError('Unsupported original package link requires an explicit reviewed provider: ' + name + ' -> ' + target)
+        elif path.is_file(): result[name] = dict(kind='regular-file', **pin(path))
+    require(seen == set(declared), 'Complete package-link census differs')
+    return result
 
 
 def prepare(args):
@@ -122,14 +157,14 @@ def prepare(args):
             else: require('No such object' in observed.stderr or 'No such container' in observed.stderr, 'Container observation failed; state remains indeterminate')
     loaded = read(out / 'metadata/ORIGINAL-RUNTIME-LOAD.json')
     require(loaded['R'] == '4.1.3' and loaded['packages']['minfi']['version'] == '1.40.0', 'Original legacy namespace did not load')
-    files = {}
-    for path in sorted((out / 'library').rglob('*')):
-        require(not path.is_symlink(), 'Unexpected package link requires explicit provider qualification')
-        if path.is_file(): files[path.relative_to(out / 'library').as_posix()] = pin(path)
+    files = library_inventory(out)
     write(out / 'metadata/LIBRARY-INVENTORY.json', files)
+    for folder in ['package-cache', 'source-cache']:
+        write(out / ('metadata/' + folder.upper() + '-ARCHIVES.json'), {p.name: pin(p) for p in sorted((out / folder).iterdir()) if p.is_file()})
     write(out / 'RUNTIME-COMPLETED.json', dict(status='COMPLETE_PRIVATE_ORIGINAL_MINFI140_RUNTIME_SETUP_ONLY',
         image=base['image'], config=base['config'], original_R='4.1.3', original_minfi='1.40.0',
-        library_files=len(files), library_bytes=sum(x['bytes'] for x in files.values()), library_inventory=pin(out / 'metadata/LIBRARY-INVENTORY.json'),
+        provider_profile='exact-original-image-with-contained-file-and-image-R-css-links-v1',
+        library_files=len(files), library_bytes=sum(x['bytes'] for x in files.values()), library_links=sum(v['kind'] != 'regular-file' for v in files.values()), library_inventory=pin(out / 'metadata/LIBRARY-INVENTORY.json'),
         references=pin(HERE / 'REFERENCES.json'), gcs_receipt=pin(HERE / 'REFERENCE-GCS.json'),
         host_R_libraries_modified=False, source_or_namespace_modified=False, scientific_analysis_executed=False, whole_goal_complete=False))
 

@@ -35,19 +35,43 @@ def validate(args):
             try:
                 for repetition in ['produce', 'replay']:
                     session = out / (key + '-' + repetition)
-                    command(out, key + '-' + repetition, [sys.executable, '-B', HERE / 'preprocess.py', '--runtime', runtime,
-                        '--idat-root', source, '--samples', sample_file, '--profile', profile, '--out', session], timeout=3700)
-                    completed = verify(session)
-                    command(out, key + '-' + repetition + '-native', [shutil.which('java'), '-Xmx2g', '-cp', args.audit_classpath,
-                        'org.jlinalg.omics.methylation.MinfiMatrixAudit', session], timeout=300)
-                    native = read(out / ('metadata/' + key + '-' + repetition + '-native.stdout'))
+                    if args.jar:
+                        if repetition == 'produce':
+                            invocation = [shutil.which('java'), '-Xmx2g', '-jar', args.jar, 'minfi-tools',
+                                '--runtime', str(runtime), '--idat-root', str(source), '--samples', str(sample_file),
+                                '--profile', profile, '--python', sys.executable, '--out', str(session)]
+                            if key == '450k-raw': invocation += ['--memory-gib','4','--cpus','1','--wall-seconds','1200','--workspace-gib','8','--file-gib','1']
+                        else:
+                            invocation = [shutil.which('java'), '-Xmx2g', '-jar', args.jar, 'minfi-tools',
+                                '--replay-original', str(out / (key + '-produce')), '--runtime', str(runtime),
+                                '--python', sys.executable, '--out', str(session)]
+                        command(out, key + '-' + repetition, invocation, timeout=4100)
+                        original_session = session / 'session'
+                        completed = verify(original_session)
+                        native = read(session / 'NATIVE-AUDIT.json')
+                        if repetition == 'produce':
+                            command(out, key + '-portable-verify', [shutil.which('java'), '-Xmx2g', '-jar', args.jar,
+                                'minfi-tools', '--verify', str(session)], timeout=600)
+                    else:
+                        command(out, key + '-' + repetition, [sys.executable, '-B', HERE / 'preprocess.py', '--runtime', runtime,
+                            '--idat-root', source, '--samples', sample_file, '--profile', profile, '--out', session], timeout=3700)
+                        original_session = session
+                        completed = verify(original_session)
+                        command(out, key + '-' + repetition + '-native', [shutil.which('java'), '-Xmx2g', '-cp', args.audit_classpath,
+                            'org.jlinalg.omics.methylation.MinfiMatrixAudit', session], timeout=300)
+                        native = read(out / ('metadata/' + key + '-' + repetition + '-native.stdout'))
+                    for name, stats in native.get('per_assay', {}).items():
+                        declared = read(original_session / 'assays' / name / 'MATRIX.json')
+                        require(all(declared[field] == value for field, value in stats.items()), 'Original/native complete matrix dimension or marker-count mismatch')
                     item['repetitions'].append(dict(original=completed['original'], native=native,
-                        complete_capture=pin(session / 'COMPLETED.json'),
+                        complete_capture=pin(session / 'COMPLETED.json'), original_capture=pin(original_session / 'COMPLETED.json'),
                         complete_assay_files={name: identity for name, identity in completed['files'].items() if name.startswith('assays/')}))
                     # Original warnings/errors remain in full compact validation metadata.
+                    if args.jar:
+                        shutil.copyfile(session / 'WARNINGS.md', out / 'metadata' / (key + '-' + repetition + '-JAVA-WARNINGS.md'))
                     for name in ['ORIGINAL-WARNINGS.txt', 'WARNINGS.md', 'ORIGINAL-COMPLETED.json', 'SESSION.txt',
                                  'metadata/original-preprocessing.stdout', 'metadata/original-preprocessing.stderr']:
-                        path = session / name
+                        path = original_session / name
                         if path.exists(): shutil.copyfile(path, out / 'metadata' / (key + '-' + repetition + '-' + name.replace('/', '--')))
                 require(item['repetitions'][0]['complete_assay_files'] == item['repetitions'][1]['complete_assay_files'],
                     'Fresh original normalization replay differs in complete axes/matrices/markers')
@@ -56,12 +80,13 @@ def validate(args):
                 failed = True; item['status'] = 'FAIL2'; item['error'] = str(error)
                 for repetition in ['produce', 'replay']:
                     session = out / (key + '-' + repetition)
-                    for name in ['FAILURE.json', 'metadata/original-preprocessing.stdout', 'metadata/original-preprocessing.stderr']:
-                        path = session / name
-                        if path.exists(): shutil.copyfile(path, out / 'metadata' / (key + '-' + repetition + '-' + name.replace('/', '--')))
+                    for prefix in ['', 'session/']:
+                        for name in ['FAILURE.json', 'process/process.stderr', 'metadata/original-preprocessing.stdout', 'metadata/original-preprocessing.stderr']:
+                            path = session / prefix / name
+                            if path.exists(): shutil.copyfile(path, out / 'metadata' / (key + '-' + repetition + '-' + (prefix + name).replace('/', '--')))
             write(out / ('metadata/' + key + '-RESULT.json'), item)
     write(out / 'metadata/CONTROL-RESULTS.json', dict(status='FAIL2' if failed else 'PASS_ALL_COMPLETE_MINFI140_CONTROL_GRAPHS',
-        controls=result, all_arrays_and_probes_selected=True, independent_normalization_refit=False,
+        controls=result, all_input_arrays_and_IDAT_addresses_selected=True, source_output_probe_counts_retained=True, independent_normalization_refit=False,
         author_cohort_or_paper_reproduced=False, whole_goal_complete=False))
     require(not failed, 'One or more original profiles failed; no whole family or paper admitted. Inspect every original profile error and remedy.')
 
@@ -69,6 +94,7 @@ def validate(args):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--runtime', type=Path, required=True); parser.add_argument('--out', type=Path, required=True)
-    parser.add_argument('--audit-classpath', required=True); args = parser.parse_args()
+    parser.add_argument('--audit-classpath'); parser.add_argument('--jar', type=lambda x: str(Path(x).resolve(strict=True))); args = parser.parse_args()
+    require(bool(args.jar) != bool(args.audit_classpath), 'Choose actual --jar or --audit-classpath')
     try: validate(args)
     except Exception as error: print('FAIL2: ' + str(error), file=sys.stderr); sys.exit(2)

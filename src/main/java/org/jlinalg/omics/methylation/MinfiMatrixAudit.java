@@ -76,25 +76,46 @@ public final class MinfiMatrixAudit {
         require(all.size() == 8 || all.size() == 10, "Unexpected complete assay set");
         List<String> names = all.stream().map(m -> m.root().getFileName().toString()).toList();
         var required = new HashSet<>(List.of("raw-red","raw-green","raw-meth","raw-unmeth","detection-p","beta","m-value","copy-number"));
-        boolean methyl = Files.exists(assays.resolve("meth"));
+        String profile = Files.readString(output.resolve("PROFILE.txt"), StandardCharsets.US_ASCII).trim();
+        require(List.of("raw","noob","illumina","quantile","funnorm","noob-quantile").contains(profile), "Unknown original profile");
+        boolean methyl = List.of("raw","noob","illumina").contains(profile);
+        require(Files.exists(assays.resolve("meth")) == methyl && Files.exists(assays.resolve("unmeth")) == methyl,
+            "Original profile requires its complete assay types; never omit native checks by removing Meth/Unmeth");
         if (methyl) required.addAll(List.of("meth","unmeth"));
         require(new HashSet<>(names).equals(required), "Complete assay names differ");
         Matrix beta = Matrix.open(assays.resolve("beta"));
         for (String name : List.of("m-value","copy-number")) {
             Matrix matrix = Matrix.open(assays.resolve(name)); require(matrix.rows().equals(beta.rows()), "Normalized probe order differs: " + name);
         }
+        Matrix red = Matrix.open(assays.resolve("raw-red")), green = Matrix.open(assays.resolve("raw-green"));
+        Matrix rawMeth = Matrix.open(assays.resolve("raw-meth")), rawUnmeth = Matrix.open(assays.resolve("raw-unmeth"));
+        Matrix detection = Matrix.open(assays.resolve("detection-p"));
+        require(red.rows().equals(green.rows()) && rawMeth.rows().equals(rawUnmeth.rows()), "Raw channel/intensity probe order differs");
+        var rawIds = new HashSet<>(rawMeth.rows());
+        require(rawIds.equals(new HashSet<>(detection.rows())) && rawIds.containsAll(beta.rows()), "Detection/normalized probes escape complete raw probes");
+        var perAssay = new StringBuilder("{");
         long scanned = 0, na = 0, nan = 0, inf = 0;
         for (Matrix matrix : all) {
+            String name = matrix.root().getFileName().toString();
+            boolean originalMean = name.equals("raw-red") || name.equals("raw-green");
+            long ownNA = 0, ownNaN = 0, ownPositive = 0, ownNegative = 0;
             try (var stream = matrix.stream()) {
                 for (long i=0;i<matrix.cells();i++) {
                     var value = next(stream); scanned++;
-                    if (value.na()) na++; else if (Double.isNaN(value.number())) nan++; else if (Double.isInfinite(value.number())) inf++;
-                    if (matrix.root().getFileName().toString().matches("raw-(red|green)"))
+                    if (value.na()) {na++; ownNA++;} else if (Double.isNaN(value.number())) {nan++; ownNaN++;}
+                    else if (Double.isInfinite(value.number())) {inf++; if (value.number() > 0) ownPositive++; else ownNegative++;}
+                    if (originalMean)
                         require(!value.na() && Double.isFinite(value.number()) && value.number() >= 0 && value.number() <= 65535 && value.number() == Math.rint(value.number()), "Invalid original unsigned IDAT mean");
                 }
                 require(stream.read() == -1, "Extra assay values");
             }
+            if (perAssay.length() > 1) perAssay.append(',');
+            perAssay.append('"').append(matrix.root().getFileName()).append("\":{\"rows\":").append(matrix.rows().size())
+                .append(",\"columns\":").append(matrix.columns().size()).append(",\"NA_count\":").append(ownNA)
+                .append(",\"NaN_count\":").append(ownNaN).append(",\"positive_infinity_count\":").append(ownPositive)
+                .append(",\"negative_infinity_count\":").append(ownNegative).append('}');
         }
+        perAssay.append('}');
         long comparisons = 0; double maximumError = 0;
         if (methyl) {
             Matrix meth = Matrix.open(assays.resolve("meth")), unmeth = Matrix.open(assays.resolve("unmeth"));
@@ -110,9 +131,24 @@ public final class MinfiMatrixAudit {
                 }
             }
         }
+        else {
+            // Original quantile stores only M; original funnorm stores only Beta
+            // (Illumina-offset conversion). Preserve that source assay precedence.
+            try (var bs=beta.stream();var ms=Matrix.open(assays.resolve("m-value")).stream()) {
+                for(long i=0;i<beta.cells();i++) {
+                    var b=next(bs);var m=next(ms);
+                    maximumError=Math.max(maximumError,profile.equals("funnorm")
+                        ?compare(m,MinfiValues.logit2(b),"RatioSet M from stored Beta",i)
+                        :compare(b,MinfiValues.inverseLogit2(m),"RatioSet Beta from stored M",i));
+                    comparisons++;
+                }
+            }
+        }
         return "{\"status\":\"PASS_COMPLETE_ASSAY_SCAN_AND_AVAILABLE_NATIVE_ACCESSORS\",\"assays\":"+all.size()
             +",\"cells_scanned\":"+scanned+",\"NA\":"+na+",\"NaN\":"+nan+",\"infinities\":"+inf
             +",\"native_accessor_comparisons\":"+comparisons+",\"maximum_absolute_error\":"+maximumError
+            +",\"input_addresses\":"+red.rows().size()+",\"raw_probes\":"+rawMeth.rows().size()
+            +",\"output_probes\":"+beta.rows().size()+",\"output_samples\":"+beta.columns().size()+",\"per_assay\":"+perAssay
             +",\"independent_normalization_refit\":false,\"whole_paper_reproduced\":false}";
     }
     public static void main(String[] args) throws Exception {

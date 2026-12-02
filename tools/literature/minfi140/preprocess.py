@@ -8,10 +8,11 @@ import os
 from pathlib import Path
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import uuid
-from prepare_runtime import HERE, Unavailable, command, inspect_plan, pin, read, require, write
+from prepare_runtime import HERE, Unavailable, command, inspect_plan, library_inventory, pin, read, require, write
 
 PROFILES = ('raw', 'noob', 'illumina', 'quantile', 'funnorm', 'noob-quantile')
 ACTION = ('SKIP3: supply the exact separately prepared allowed Linux Docker runtime and paired IDAT inputs; dependent analysis is skipped. '
@@ -37,12 +38,13 @@ def provider(runtime):
     regular(runtime / 'RUNTIME-COMPLETED.json')
     completed = read(runtime / 'RUNTIME-COMPLETED.json')
     require(completed['status'] == 'COMPLETE_PRIVATE_ORIGINAL_MINFI140_RUNTIME_SETUP_ONLY', 'Completed exact provider required')
+    require(completed.get('provider_profile') == 'exact-original-image-with-contained-file-and-image-R-css-links-v1', 'Exact reviewed package-link provider required')
     base = read(HERE / 'RUNTIME-BASE.json')
     require(completed['image'] == base['image'] and completed['config'] == base['config'], 'Exact original image differs')
     for field, name in [('references', 'REFERENCES.json'), ('gcs_receipt', 'REFERENCE-GCS.json')]:
         require(completed[field] == pin(HERE / name), 'Canonical complete reference identity differs')
     require(completed['library_inventory'] == pin(runtime / 'metadata/LIBRARY-INVENTORY.json'), 'Library inventory changed')
-    require(inventory(runtime / 'library') == read(runtime / 'metadata/LIBRARY-INVENTORY.json'), 'Complete installed runtime changed')
+    require(library_inventory(runtime) == read(runtime / 'metadata/LIBRARY-INVENTORY.json'), 'Complete installed runtime changed')
     return completed
 
 
@@ -58,8 +60,12 @@ def verify(out):
 
 def run(args):
     plan = inspect_plan()
+    require(1 <= args.cpus <= 256 and 1 <= args.memory_gib <= 1024 and 1 <= args.wall_seconds <= 604000, 'Explicit whole-cohort CPU/memory/time capacities out of range')
     if sys.platform != 'linux' or not plan['docker'] or not plan['docker_server_version']:
         raise Unavailable('Original execution requires an existing allowed Linux Docker daemon; --verify is portable')
+    if plan['available_memory_bytes'] is None: raise Unavailable('Native Linux MemAvailable capacity observation is required')
+    require(args.cpus <= plan['cpus'] and (args.memory_gib + 1) * 1024**3 <= plan['available_memory_bytes'],
+        'Insufficient currently available whole-cohort CPU/RAM for the declared limits plus1GiB host reserve; provision capacity or choose feasible explicit limits, never reduce input arrays')
     if args.runtime is None or args.samples is None or args.idat_root is None:
         raise Unavailable('--runtime, --samples and --idat-root must be supplied explicitly')
     if not args.runtime.is_dir() or not args.idat_root.is_dir():
@@ -70,9 +76,11 @@ def run(args):
     for path in [runtime, source_root, out]: require(not any(c in str(path) for c in ',:\r\n'), 'Mount separator in path')
     require(not (out.is_relative_to(runtime) or runtime.is_relative_to(out) or out.is_relative_to(source_root) or source_root.is_relative_to(out)), 'Runtime, input root and owned output must be disjoint')
     require(shutil.disk_usage(out.parent).free >= 8 * 1024**3, 'At least8GiB free complete-cohort output capacity required')
-    out.mkdir(); (out / 'metadata').mkdir()
+    out.mkdir(mode=0o700); (out / 'metadata').mkdir()
+    (out / 'PROFILE.txt').write_text(args.profile + '\n', encoding='ascii', newline='\n')
     completed = provider(runtime); write(out / 'metadata/PROVIDER.json', completed)
     write(out / 'metadata/RESOURCE-PLAN.json', plan)
+    write(out / 'metadata/ANALYSIS-LIMITS.json', dict(cpus=args.cpus, memory_gib=args.memory_gib, wall_seconds=args.wall_seconds, pids=256, all_supplied_arrays_selected=True))
     regular(args.samples)
     with args.samples.open(encoding='utf8', newline='') as stream:
         rows = list(csv.DictReader(stream, delimiter='\t'))
@@ -97,17 +105,24 @@ def run(args):
     write(out / 'metadata/INPUTS.json', identities)
     shutil.copyfile(HERE / 'preprocess.R', out / 'preprocess.R')
     base = read(HERE / 'RUNTIME-BASE.json'); docker = plan['docker']
-    command(out, 'inspect-provider-image', [docker, 'image', 'inspect', base['image']])
+    try: command(out, 'inspect-provider-image', [docker, 'image', 'inspect', base['image']])
+    except ValueError:
+        error = (out / 'metadata/inspect-provider-image.stderr').read_text(errors='replace')
+        if 'No such image' in error or 'No such object' in error:
+            raise Unavailable('Exact already-installed original Docker image missing; use separate allowed preparation or retain the skip') from None
+        raise
     observed = read(out / 'metadata/inspect-provider-image.stdout')
     require(len(observed) == 1 and observed[0]['Id'] == base['config']['digest'], 'Exact existing provider image required')
-    nonce = uuid.uuid4().hex; cid = out / 'container.cid'
-    command_line = [docker, 'run', '--rm', '--pull=never', '--network=none', '--read-only', '--cpus=2', '--memory=6g', '--pids-limit=256',
+    nonce = args.owner_token or uuid.uuid4().hex; cid = out / 'container.cid'
+    require(re.fullmatch('[0-9a-f]{32}', nonce), 'Literal 32-hex owned analysis token required')
+    write(out / 'metadata/CONTAINER-OWNER.json', dict(nonce=nonce, docker=str(docker), cid_file='container.cid'))
+    command_line = [docker, 'run', '--rm', '--pull=never', '--network=none', '--read-only', '--cpus=' + str(args.cpus), '--memory=' + str(args.memory_gib) + 'g', '--pids-limit=256',
         '--label', 'org.omicsmatic.minfi140.analysis=' + nonce, '--cidfile', str(cid), '--user', str(os.getuid()) + ':' + str(os.getgid()),
         '--tmpfs', '/tmp:rw,nosuid,nodev,noexec,size=1g', '--mount', 'type=bind,src=' + str(runtime) + ',dst=/runtime,readonly',
         '--mount', 'type=bind,src=' + str(out) + ',dst=/work', '--env', 'R_LIBS_USER=/runtime/library',
         '--env', 'OMP_NUM_THREADS=1', '--env', 'OPENBLAS_NUM_THREADS=1', '--env', 'MKL_NUM_THREADS=1', '--env', 'TZ=UTC',
         '--entrypoint', '/usr/local/bin/Rscript', base['image'], '--vanilla', '/work/preprocess.R', '/work', args.profile]
-    try: command(out, 'original-preprocessing', command_line, timeout=3600)
+    try: command(out, 'original-preprocessing', command_line, timeout=args.wall_seconds)
     finally:
         if cid.exists():
             owned = cid.read_text().strip(); require(re.fullmatch('[0-9a-f]{64}', owned), 'Invalid owned container ID')
@@ -137,11 +152,18 @@ def run(args):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--runtime', type=Path); parser.add_argument('--samples', type=Path); parser.add_argument('--idat-root', type=Path)
-    parser.add_argument('--profile', choices=PROFILES); parser.add_argument('--out', type=Path, required=True); parser.add_argument('--verify', action='store_true')
+    parser.add_argument('--memory-gib', type=int, default=6); parser.add_argument('--cpus', type=int, default=2)
+    parser.add_argument('--wall-seconds', type=int, default=3600)
+    parser.add_argument('--owner-token'); parser.add_argument('--profile', choices=PROFILES); parser.add_argument('--out', type=Path, required=True); parser.add_argument('--verify', action='store_true')
     args = parser.parse_args()
+    if hasattr(signal, 'SIGTERM'):
+        def interrupted(signum, frame): raise KeyboardInterrupt('Owned analysis interrupted; stop only its labeled container')
+        signal.signal(signal.SIGTERM, interrupted)
     try:
         if args.verify: verify(args.out); print('PASS_PORTABLE_COMPLETE_CAPTURE_HASHES')
-        else: require(args.profile is not None, '--profile required'); run(args)
+        else:
+            if sys.version_info[:2] != (3, 12): raise Unavailable('Original controller requires explicitly selected Python3.12')
+            require(args.profile is not None, '--profile required'); run(args)
     except Exception as error:
         code = 3 if isinstance(error, Unavailable) else 2
         print(('SKIP3' if code == 3 else 'FAIL2') + ': ' + str(error) + '. ' + ACTION, file=sys.stderr)

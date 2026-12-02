@@ -1028,3 +1028,12 @@ publishing {
         }
     }
 }
+
+// One authoritative maintained bridge source, embedded for the packaged minfi CLI.
+tasks.named('processResources') {
+    from('tools/literature/minfi140') {
+        include 'prepare_runtime.py', 'prepare_runtime.R', 'preprocess.py', 'preprocess.R',
+            'RUNTIME-BASE.json', 'REFERENCES.json', 'REFERENCE-GCS.json', 'README.md'
+        into 'org/jlinalg/omics/minfi140'
+    }
+}

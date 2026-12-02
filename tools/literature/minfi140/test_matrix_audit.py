@@ -10,6 +10,7 @@ import subprocess
 
 def check(args):
     args.out.mkdir(); fixture=args.out/'valid'; fixture.mkdir()
+    (fixture/'PROFILE.txt').write_text('noob\n',encoding='ascii')
     (fixture/'samples.tsv').write_text('sample_id\tbasename\nS1\tS1\n',encoding='utf8')
     # Literal independently known accessor values; the 3rd element is an R NA.
     na=struct.pack('<Q',0x7ff00000000007a2)
@@ -28,7 +29,7 @@ def check(args):
         assert (p.returncode==0)==success,(name,p.stdout,p.stderr)
         cases[name]=dict(exit=p.returncode,stdout=p.stdout,stderr=p.stderr)
     run('complete-valid-with-NA-and-infinity',fixture,True)
-    for name in ['wrong-accessor','truncated-assay','duplicate-probe','sample-order','NA-became-NaN','missing-assay']:
+    for name in ['wrong-accessor','truncated-assay','duplicate-probe','sample-order','NA-became-NaN','missing-assay','removed-MethylSet-assays']:
         path=args.out/name;shutil.copytree(fixture,path)
         beta=path/'assays/beta/values.f64le'
         if name=='wrong-accessor':beta.write_bytes(struct.pack('<d',.7)+beta.read_bytes()[8:])
@@ -37,9 +38,22 @@ def check(args):
         elif name=='sample-order':(path/'assays/beta/columns.txt').write_text('OTHER\n',encoding='utf8')
         elif name=='NA-became-NaN':beta.write_bytes(beta.read_bytes()[:16]+struct.pack('<Q',0x7ff8000000000000))
         elif name=='missing-assay':shutil.rmtree(path/'assays/copy-number')
+        elif name=='removed-MethylSet-assays':
+            shutil.rmtree(path/'assays/meth');shutil.rmtree(path/'assays/unmeth')
         run(name,path,False)
+    for profile in ['quantile','funnorm']:
+        path=args.out/('valid-'+profile);shutil.copytree(fixture,path)
+        shutil.rmtree(path/'assays/meth');shutil.rmtree(path/'assays/unmeth')
+        (path/'PROFILE.txt').write_text(profile+'\n',encoding='ascii')
+        if profile=='quantile':
+            beta=path/'assays/beta/values.f64le';beta.write_bytes(beta.read_bytes()[:8]+struct.pack('<Q',0x7ff8000000000000)+na)
+        run('complete-valid-'+profile+'-stored-assay',path,True)
+        broken=args.out/('wrong-'+profile+'-derived-assay');shutil.copytree(path,broken)
+        target=broken/'assays'/('beta' if profile=='quantile' else 'm-value')/'values.f64le'
+        target.write_bytes(struct.pack('<d',.7 if profile=='quantile' else 3.)+target.read_bytes()[8:])
+        run('wrong-'+profile+'-derived-assay',broken,False)
     (args.out/'RESULTS.json').write_text(json.dumps(cases,indent=2)+'\n',encoding='utf8')
-    print('PASS 1 complete native audit and 6 explicit malformed/changed assay rejections')
+    print('PASS 3 complete native audits and 9 explicit malformed/changed assay rejections')
 
 
 if __name__=='__main__':

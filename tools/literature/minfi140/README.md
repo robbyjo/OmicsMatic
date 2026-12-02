@@ -82,3 +82,20 @@ complete tables, source-marker counts and fresh-run byte equality. A failed
 profile remains failed and prevents whole-family admission. These source files
 alone do not claim a passed runtime, positive normalization result or minfi
 catalog credit; inspect the recorded actual qualification before using them.
+
+The packaged `minfi-tools` command exports this source, executes whole cohorts,
+performs native admission and supports portable verification and fresh original
+replay. See `docs/minfi-preprocessing.md` in the repository. Its Linux execution
+still needs actual qualification; local build/contract success supplies no
+normalization or catalog credit.
+
+Trial46799472634 successfully installed and loaded original minfi1.40.0 and
+all seven complete reference packages under R4.1.3. Provider finalization then
+rejected original package symlinks, so all normalization graphs were skipped.
+The revised provider records every original link without changing it. Only
+contained relative regular-file targets and exact-image `html/R.css` targets
+are supported; other links fail with their full path/target for review. Image
+CSS identities are measured inside the exact read-only original image; host
+paths are never substituted. Source-archive fingerprints and license declarations
+are also recorded. Runtime payloads are not exported to GitHub; CI retains only
+validation metadata. The full graph trial must pass before admission.

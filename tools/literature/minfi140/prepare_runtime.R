@@ -25,7 +25,7 @@ description<-as.list(descriptionMatrix[1L,])
 stopifnot(description[["Package"]]=="minfi",description[["Version"]]=="1.40.0")
 deps<-unique(trimws(sub("\\s*\\(.*$","",unlist(strsplit(paste(description[["Depends"]],description[["Imports"]],sep=","),",")))))
 deps<-setdiff(deps,c("R","methods","stats","grDevices","graphics","utils"))
-deps<-unique(c(deps,"jsonlite"))
+deps<-unique(c(deps,"jsonlite","digest"))
 BiocManager::install(deps,lib=lib,version="3.14",ask=FALSE,update=FALSE,Ncpus=2,destdir=cache)
 missing<-deps[!vapply(deps,requireNamespace,FUN.VALUE=logical(1),quietly=TRUE)]
 if(length(missing))stop(paste("EXACT_LEGACY_DEPENDENCIES_UNAVAILABLE:",paste(missing,collapse=",")))
@@ -44,12 +44,23 @@ refs<-c("IlluminaHumanMethylation450kmanifest","IlluminaHumanMethylationEPICmani
 stopifnot(all(vapply(refs,requireNamespace,FUN.VALUE=logical(1),quietly=TRUE)))
 stopifnot("Seqinfo" %in% getClasses(where=asNamespace("GenomeInfoDb")))
 ip<-installed.packages(lib.loc=.libPaths(),noCache=TRUE)
-write.table(ip[,c("Package","Version","LibPath","Built")],file.path(root,"metadata","INSTALLED-PACKAGES.tsv"),sep="\t",quote=FALSE,row.names=FALSE)
+write.table(ip[,c("Package","Version","LibPath","Built","License","License_is_FOSS","License_restricts_use")],file.path(root,"metadata","INSTALLED-PACKAGES.tsv"),sep="\t",quote=FALSE,row.names=FALSE)
 selected<-c("minfi",deps,refs)
 info<-setNames(lapply(unique(selected),function(p)list(version=as.character(packageVersion(p)),path=find.package(p))),unique(selected))
 jsonlite::write_json(list(status="PASS_ORIGINAL_MINFI140_NAMESPACE_AND_COMPLETE_REFERENCE_PACKAGES",
     R=as.character(getRversion()),Bioconductor=as.character(BiocManager::version()),packages=info,
     source_modified=FALSE,namespace_modified=FALSE,normalization_executed=FALSE,whole_goal_complete=FALSE),
     file.path(root,"metadata","ORIGINAL-RUNTIME-LOAD.json"),pretty=TRUE,auto_unbox=TRUE)
+# Preserve original package links and resolve their identities only inside the exact image.
+allMembers<-list.files(lib,recursive=TRUE,all.files=TRUE,include.dirs=TRUE,full.names=TRUE)
+linkTargets<-Sys.readlink(allMembers);linked<-which(!is.na(linkTargets)&nzchar(linkTargets))
+links<-setNames(lapply(linked,function(i) {
+    path<-allMembers[[i]];target<-normalizePath(path,mustWork=TRUE)
+    info<-file.info(path)
+    list(target=unname(linkTargets[[i]]),resolved_inside_setup_image=target,
+         regular_target=!info$isdir,bytes=unname(info$size),
+         sha256=if(!info$isdir)digest::digest(target,algo="sha256",file=TRUE) else NA_character_)
+}),substring(allMembers[linked],nchar(lib)+2L))
+jsonlite::write_json(links,file.path(root,"metadata","LIBRARY-LINKS.json"),pretty=TRUE,auto_unbox=TRUE)
 writeLines(capture.output(sessionInfo()),file.path(root,"metadata","SESSION-AFTER.txt"))
 cat("PASS_ORIGINAL_MINFI140_NAMESPACE_AND_COMPLETE_REFERENCE_PACKAGES\n")

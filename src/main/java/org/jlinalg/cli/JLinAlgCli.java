@@ -25,6 +25,8 @@ public final class JLinAlgCli {
     static int run(String[] arguments, PrintStream output,
             PrintStream errorOutput) {
         try {
+            if (arguments.length > 0 && arguments[0].equals("minfi-tools"))
+                return MinfiToolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("combat-native"))
                 return ComBatNativeCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("flashpca-tools"))
@@ -724,6 +726,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar metaxcan-tools --help
               java -jar omicsmatic-<version>.jar iq-tools --help
               java -jar omicsmatic-<version>.jar spectral-library-annotations --help
+              java -jar omicsmatic-<version>.jar minfi-tools --help
               java -jar omicsmatic-<version>.jar allcools-region-quantify --help
               java -jar omicsmatic-<version>.jar merqury-tools --help
               java -jar omicsmatic-<version>.jar diffbind-tools --help

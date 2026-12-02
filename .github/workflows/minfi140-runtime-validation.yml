@@ -14,8 +14,11 @@ jobs:
           filter: blob:none
           sparse-checkout: |
             tools/literature/minfi140
-            src/main/java/org/jlinalg/omics/methylation/MinfiValues.java
-            src/main/java/org/jlinalg/omics/methylation/MinfiMatrixAudit.java
+            src/main
+            src/test/java/org/jlinalg/omics/methylation/MinfiValuesTest.java
+            src/test/java/org/jlinalg/cli/MinfiToolsCliTest.java
+            src/test/resources/org/jlinalg/omics/minfi-values
+            gradle
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
@@ -25,24 +28,23 @@ jobs:
           java-version: '21'
       - name: Inspect allowed Linux Docker and complete-reference capacity
         run: python -B tools/literature/minfi140/prepare_runtime.py --plan
+      - name: Check package-link policy before the original installation
+        run: python -B tools/literature/minfi140/test_link_policy.py --out '${{ runner.temp }}/minfi-link-contracts'
       - name: Explicit isolated installation in the exact official legacy image
         run: >-
           python -B tools/literature/minfi140/prepare_runtime.py
           --out '${{ runner.temp }}/original-minfi140-runtime'
           --allow-install --allow-download
-      - name: Prepare native complete-matrix auditor with locked existing project dependency
+      - name: Build and check the actual packaged Java entry point
         run: |
-          mkdir -p "$RUNNER_TEMP/minfi-audit-classes"
-          curl --fail --location --retry 2 --output "$RUNNER_TEMP/jdistlib.jar" https://github.com/robbyjo/JDistlib/releases/download/v0.10.2/jdistlib-all-0.10.2.jar
-          echo '8b50aaa11d2cbd512525e0d74f8e609f40db9f4fc179ccb7a885a82257e0ac81  '"$RUNNER_TEMP/jdistlib.jar" | sha256sum --check
-          javac --release 17 -Xlint:all -Werror -cp "$RUNNER_TEMP/jdistlib.jar" -d "$RUNNER_TEMP/minfi-audit-classes" src/main/java/org/jlinalg/omics/methylation/MinfiValues.java src/main/java/org/jlinalg/omics/methylation/MinfiMatrixAudit.java
-          python -B tools/literature/minfi140/test_matrix_audit.py --classpath "$RUNNER_TEMP/minfi-audit-classes:$RUNNER_TEMP/jdistlib.jar" --out "$RUNNER_TEMP/minfi-audit-contracts"
-      - name: Execute and replay all six original profiles on both complete control cohorts
+          bash gradlew --no-daemon --max-workers=2 '-Dorg.gradle.jvmargs=-Xmx2g' test --tests org.jlinalg.omics.methylation.MinfiValuesTest --tests org.jlinalg.cli.MinfiToolsCliTest executableJar
+          python -B tools/literature/minfi140/test_matrix_audit.py --classpath build/cli/omicsmatic-0.4.1.jar --out "$RUNNER_TEMP/minfi-audit-contracts"
+      - name: Execute and replay all six original profiles through the packaged Java CLI on both complete control cohorts
         run: >-
           python -B tools/literature/minfi140/validate_controls.py
           --runtime '${{ runner.temp }}/original-minfi140-runtime'
           --out '${{ runner.temp }}/minfi140-complete-controls'
-          --audit-classpath '${{ runner.temp }}/minfi-audit-classes:${{ runner.temp }}/jdistlib.jar'
+          --jar '${{ github.workspace }}/build/cli/omicsmatic-0.4.1.jar'
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -1,0 +1,88 @@
+# Original minfi 1.40 preprocessing
+
+**Development qualification is pending.** Do not treat this source adapter as
+an admitted minfi family or a reproduced paper. The native prepared-value API
+has a separate [qualified scope](minfi-native-values.md). Current original
+runtime/control trials and their failures are recorded under
+[literature/minfi140-runtime-validation](literature/minfi140-runtime-validation).
+
+Use an allowed x86_64 Linux host with an existing Docker daemon, Python3.12 and
+Java17+. Keep local WSL disabled. Preparation installs into a new private
+runtime under the exact official Bioconductor3.14 image with R4.1.3 and the
+unchanged minfi1.40.0 archive. It never changes host R libraries. Reusable
+450K/EPIC manifests, annotations and complete original controls have
+[generation-pinned GCS copies](../tools/literature/minfi140/REFERENCE-GCS.json)
+under the approved `gs://fhs-data/joehanes/omicsmatic/` prefix, with full
+readback verification. Their exact public-origin bytes remain available for CI.
+
+```sh
+java -jar omicsmatic-0.4.1.jar minfi-tools --export-preparation /private/minfi-source
+python3.12 -B /private/minfi-source/prepare_runtime.py --out /private/minfi-runtime --allow-install --allow-download
+java -Xmx2g -jar omicsmatic-0.4.1.jar minfi-tools --runtime /private/minfi-runtime --samples samples.tsv --idat-root /data/arrays --profile noob --python /path/to/python3.12 --out /analysis/NEW
+java -Xmx2g -jar omicsmatic-0.4.1.jar minfi-tools --verify /analysis/NEW
+java -Xmx2g -jar omicsmatic-0.4.1.jar minfi-tools --replay-original /analysis/NEW --runtime /private/minfi-runtime --python /path/to/python3.12 --out /analysis/REPLAY
+```
+
+The TSV has exactly `sample_id` and `basename` columns. IDs must be unique
+literal letters/digits/periods/underscores/hyphens, starting with a letter or
+digit. Each relative basename must have complete `_Grn.idat` and `_Red.idat`
+files under the input root. All samples run together. The initial profile
+accepts uncompressed original IDATs and original450K/EPIC manifests; it does not
+silently select probes, downsample arrays, force array types or change settings.
+The [six450K](../examples/minfi-preprocessing/450k-samples.tsv) and
+[threeEPIC](../examples/minfi-preprocessing/epic-samples.tsv) sample sheets
+address the full original software controls installed in the private runtime.
+
+| Profile | Original minfi1.40 operation with original defaults |
+| --- | --- |
+| raw | preprocessRaw |
+| noob | preprocessNoob |
+| illumina | preprocessIllumina: background correction and control normalization |
+| quantile | preprocessQuantile |
+| funnorm | preprocessFunnorm: default2 control PCs and source background/dye options |
+| noob-quantile | preprocessNoob followed by preprocessQuantile on the MethylSet |
+
+The last profile is an explicit software chain. P086 names1.40.0/Noob and later
+quantile normalization without identifying that quantile function. P173 reports
+450K background/control normalization and EPIC quantile normalization without
+an edition. P185 chooses functional normalization over quantile without an
+edition. These defaults do not establish unreported author choices.
+
+**Warnings and required actions:** check the outer completion marker, exit code,
+`WARNINGS.md`, `FAILURE.json`, `session/ORIGINAL-WARNINGS.txt` and
+`session/metadata/original-preprocessing.stderr`. SKIP3/exit3 skips dependent
+analysis when the exact permitted runtime/capability is missing. Supply the named
+prerequisite through separate allowed setup, or retain the skip. FAIL2/exit2
+admits no complete result for input, integrity, process, capacity, interruption
+or numerical failure. Correct that cause and retry NEW paths. An inner R marker
+alone does not admit the Java adapter. No analysis command downloads/installs.
+P185 literally says to remove low detection P<0.001; this adapter does not
+reverse or apply that paper-specific condition. Supply an explicit author QC
+recipe before claiming that part of the analysis.
+
+The offline analysis container uses the exact existing image, read-only runtime
+and root filesystem, a256 PID limit and private scratch. Explicit capacities
+are `--memory-gib` (default6), `--cpus` (2), `--wall-seconds` (3600),
+`--workspace-gib` (32) and `--file-gib` (2). For larger cohorts, provision enough
+resources and increase these named limits, for example `--memory-gib 128 --cpus 8
+--wall-seconds 14400 --workspace-gib 512 --file-gib 64`. The controller requires
+the requested memory plus1GiB reserve to be currently available on the native
+Linux host. Replay inherits the captured capacities unless explicitly overridden.
+The Java monitor separately bounds the owned Python/client process and the
+complete output workspace. No capacity setting authorizes reducing the cohort. Only the recorded owned container
+ID with the invocation's exact random label may be stopped after interruption.
+
+Complete paired inputs, sample/probe axes, binary64 matrices with separate
+NA/NaN payloads, original R object, original warnings and producing JAR are
+captured. Portable verification requires that exact JAR and recomputes all
+captured file identities and native complete-assay checks. It scans every
+matrix cell and checks beta/M/CN accessors where Meth/Unmeth assays are available.
+For quantile profiles, it derives Beta from the original stored M assay,
+including overflowing inverse-logit NaN. For functional normalization, it derives
+M from the original stored Beta assay; the source uses Illumina-offset Beta
+conversion. These source profiles have different stored-assay precedence.
+It does not independently refit a normalization model, decode IDAT probe
+mapping, certify biological results or reproduce an author cohort. A fresh
+original replay additionally compares all assay axes/matrices/marker counts
+byte for byte on the exact provider. Retain actual study results according to
+the study's policy; software validation outputs remain disposable after use.

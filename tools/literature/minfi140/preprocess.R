@@ -53,7 +53,7 @@ withCallingHandlers({
  jsonlite::write_json(list(status="COMPLETE_ORIGINAL_MINFI140_PREPROCESSING",profile=profile,
    R=as.character(getRversion()),minfi=as.character(packageVersion("minfi")),class=class(object),
    array=as.list(ann),input_samples=ncol(rg),input_addresses=nrow(rg),raw_probes=nrow(raw),output_probes=nrow(object),
-   output_samples=ncol(object),output_sample_order=sampleNames(object),methyl_set=isMethyl,
+   output_samples=ncol(object),output_sample_order=sampleNames(object),methyl_set=isMethyl,stored_assays=assayNames(object),
    random_seed=20261201L,original_defaults=TRUE,source_or_namespace_modified=FALSE,
    author_cohort_or_paper_reproduced=FALSE,independent_normalization_refit=FALSE,whole_goal_complete=FALSE),
    file.path(root,"ORIGINAL-COMPLETED.json"),pretty=TRUE,auto_unbox=TRUE)
