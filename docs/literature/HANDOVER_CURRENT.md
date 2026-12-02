@@ -28,7 +28,10 @@ for absence of pthread creation/join. Historical author build flags are not
 inferred. Old threaded providers are explicitly unavailable for this profile;
 prepare NEW runtime/output paths. No minfi methods, namespace, array/probe
 selection, sex values or principal-component counts are patched or reduced.
-A fresh manual trial is required on the new source before qualification.
+Fresh manual trial[46816450796](https://github.com/robbyjo/OmicsMatic/actions/runs/46816450796)
+uses source0fdebb906880f1ccc4a70fccea593cb7bfd49d30. At2026-12-02
+05:22UTC it passed source, capacity and POSIX link checks and was installing
+the isolated runtime. Qualification still requires every full graph.
 
 The packaged entry point is standalone:
 `java -cp omicsmatic-0.4.1.jar org.jlinalg.cli.MinfiToolsCli --help`.
@@ -71,8 +74,12 @@ credentials and unrelated jobs remain intact. Existing
 [reference cleanup](minfi140-runtime-validation/REFERENCE-INTAKE-CLEANUP.json)
 and [intermediate cleanup](minfi140-runtime-validation/INTERMEDIATE-CLEANUP.json)
 receipts record exact paths, preservation, recovery and1888256 bytes of Windows
-free-space gain. Current builds/CI4 metadata remain active until this feature's
-qualification and publication; remove verified obsolete generated files then.
+free-space gain. After publishing trial4 semantics,33 obsolete local targets (611 files,
+6038715 logical bytes) were removed, recovering6598656 measured D-drive bytes.
+The trial4 metadata artifact was deleted with204/fresh404 verification.
+[Second intermediate cleanup receipt](minfi140-runtime-validation/INTERMEDIATE-CLEANUP-v2.json)
+records exact paths and preserved active work. The current build/JAR, source
+archives, unique helpers and trial5 remain active; retire them when obsolete.
 Automatic approval review rejected exporting the private installed runtime to
 GitHub. No payload was exported; continue fresh isolated setup and metadata-only
 artifacts without bypassing that rejection.
