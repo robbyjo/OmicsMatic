@@ -34,8 +34,22 @@ SSH host. They qualify no minfi method. Read
 [failed attempt3](minfi140-runtime-validation/FAILED-ATTEMPT-3.json) and retain
 all actual warning/failure semantics. Trials1/2 stopped at our DESCRIPTION-reader
 and setup-tmpfs execution problems; both corrections preserve original methods.
-A fresh manual CI trial must execute/replay all six profiles on all six450K and
+Fresh manual trial[46807706471](https://github.com/robbyjo/OmicsMatic/actions/runs/46807706471)
+uses exact source `2c991e55eee56c1828af77a2177772a28bb0f7fa`. At2026-12-02
+04:20:51UTC its public POSIX link-policy checks passed and original installation
+was in progress. It must execute/replay all six profiles on all six450K and
 threeEPIC arrays through the actual packaged CLI. No prefix earns admission.
+After publication,29 stale Windows output/download targets were removed:
+1117files,1599746 logical bytes and1888256 measured D-drive free-space gain.
+All three failed-run metadata artifacts were deleted (110515 compressed bytes),
+with204 responses and fresh404 readback. [Intermediate cleanup receipt](minfi140-runtime-validation/INTERMEDIATE-CLEANUP.json)
+records exact roots, preservation and recovery. Current development build/JAR,
+unique helpers, literature intake evidence, protected prior runtimes and the
+active trial remain retained. The local development JAR is245706141bytes,
+SHAb64ddb3d414d0b30b8fc1a0a7405e905e31a9d3e39b3f499d1bea2ae2f27e513;
+all9 Minfi class files and8 embedded bridge resources match compiled/source
+bytes. It is no release.
+
 Do not infer a currently running trial from this page: inspect the actual
 workflow ID/head before dispatching, and never blindly restart a live run.
 
