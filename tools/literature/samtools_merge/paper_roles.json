@@ -1,0 +1,460 @@
+{
+  "P002": {
+    "edition": "c1.12 (as printed)",
+    "role": "Ancient-DNA alignment filtering and pileup",
+    "use_summary": "The study used SAMtools to filter ancient alignments by mapping quality. Its separate human ancestry analysis used pileup output for downstream genotype sampling.",
+    "components": [
+      "view",
+      "mpileup"
+    ],
+    "scope": "The downstream genotype sampling and separate coverage analysis are outside these commands."
+  },
+  "P003": {
+    "edition": null,
+    "role": "CUT&Run and RNA-seq filtering",
+    "use_summary": "The authors used SAMtools for alignment quality filtering in both assays and for duplicate and blacklist filtering in CUT&Run. They attributed coverage calculations to other tools.",
+    "components": [
+      "view",
+      "markdup"
+    ],
+    "scope": "The paper does not specify the quality threshold or the interval-exclusion command."
+  },
+  "P004": {
+    "edition": "1.9; 1.3",
+    "role": "Duplicate marking and assay-specific quality filters",
+    "use_summary": "The first procedure marked duplicates with fixmate, sorting and markdup, then retained properly paired nonduplicate alignments with MAPQ at least 20. A separate procedure used a threshold of 12.",
+    "components": [
+      "sort",
+      "markdup",
+      "view"
+    ],
+    "scope": "The two thresholds and software editions belong to separate procedures."
+  },
+  "P013": {
+    "edition": null,
+    "role": "Merging replicates and MNase concentration groups",
+    "use_summary": "The authors sorted and converted alignments to BAM, merged sequencing replicates and separately combined alignments within each MNase concentration before nucleosome calling.",
+    "components": [
+      "sort",
+      "view",
+      "merge"
+    ],
+    "scope": "Construct one input list per reported replicate or concentration group. MNase and RNA-seq kept duplicates."
+  },
+  "P016": {
+    "edition": null,
+    "role": "MAPQ filtering and removal of marked duplicates",
+    "use_summary": "RNA-seq and ATAC-seq used a MAPQ threshold of 30. Picard identified PCR duplicates and SAMtools removed them in the latter workflow.",
+    "components": [
+      "view"
+    ],
+    "scope": "Preserve the aligner's MAPQ convention and the duplicate markings supplied by Picard."
+  },
+  "P025": {
+    "edition": "1.3.1",
+    "role": "Length and mapping-quality selection",
+    "use_summary": "The ancient human DNA libraries used a MAPQ threshold of 25 and library-specific length cutoffs obtained from a separate analysis.",
+    "components": [
+      "view"
+    ],
+    "scope": "The MAPQ component is available. The length and short-read indel criteria require additional selection."
+  },
+  "P027": {
+    "edition": "1.3.1",
+    "role": "Joint variant identification with BCFtools",
+    "use_summary": "The authors named SAMtools and BCFtools together for variant identification in C. elegans alignments.",
+    "components": [],
+    "scope": "The article does not allocate specific commands or calling options between the programs."
+  },
+  "P032": {
+    "edition": "1.9",
+    "role": "Mapped-read BAM generation",
+    "use_summary": "SAMtools view converted alignments to BAM while excluding reads with the unmapped flag. BEDTools performed the subsequent paired interval conversion.",
+    "components": [
+      "view"
+    ],
+    "scope": "The stated exclusion mask is 4."
+  },
+  "P036": {
+    "edition": "1.19.2",
+    "role": "Template-coordinate sorting before UMI grouping",
+    "use_summary": "SAMtools sorted reformatted BAM files in template-coordinate order before UMI grouping and duplex consensus calling.",
+    "components": [],
+    "scope": "Template-coordinate order is distinct from coordinate and query-name sorting."
+  },
+  "P045": {
+    "edition": "0.1.19 (merge); 1.3 (mpileup)",
+    "role": "Resequencing-library merge and Y-chromosome pileup",
+    "use_summary": "The authors merged resequenced human libraries before duplicate collapse. A separate Y-chromosome procedure used pileup for haplogroup assignment.",
+    "components": [
+      "merge",
+      "mpileup"
+    ],
+    "scope": "Duplicate collapse and haplogroup classification used separate rules. Historical versions differ between procedures."
+  },
+  "P050": {
+    "edition": "1.4; 1.4.1",
+    "role": "Alignment conversion and sorting",
+    "use_summary": "The methods describe conversion of SAM alignments to BAM and sorting, naming 1.4 and 1.4.1 in the same paragraph.",
+    "components": [
+      "view",
+      "sort"
+    ],
+    "scope": "The paragraph leaves the sort mode and assignment of editions to datasets unclear."
+  },
+  "P051": {
+    "edition": null,
+    "role": "Preparing BD Rhapsody alignments for velocyto",
+    "use_summary": "The adapted preprocessing removed antibody alignments and renamed the UMI tag from MA to UB before running velocyto.",
+    "components": [],
+    "scope": "Selecting the assay records and rewriting their tags requires the adapted procedure."
+  },
+  "P053": {
+    "edition": "1.9",
+    "role": "BAM processing and QC with Picard",
+    "use_summary": "The methylome workflow names SAMtools and Picard together for processing and QC of aligned BAM files.",
+    "components": [],
+    "scope": "The paper does not assign an individual QC command to SAMtools."
+  },
+  "P054": {
+    "edition": "1.16.1; 1.20",
+    "role": "Selecting and sorting mapped alignments",
+    "use_summary": "One workflow filtered flags and sorted short-read alignments. A second selected alignments by mapping quality and CIGAR-based query length.",
+    "components": [
+      "view",
+      "sort"
+    ],
+    "scope": "The typed view command covers the flag and MAPQ filters. Minimum query length is a separate requirement."
+  },
+  "P061": {
+    "edition": "1.9",
+    "role": "BAM processing and QC with Picard",
+    "use_summary": "The single-cell methylome workflow paired SAMtools 1.9 with Picard for BAM processing and quality control.",
+    "components": [],
+    "scope": "The text assigns the stage to both tools without an individual command."
+  },
+  "P065": {
+    "edition": "1.16.1",
+    "role": "Sorting, duplicate removal and blacklist filtering",
+    "use_summary": "The authors attributed sorting, deduplication and removal of blacklisted regions to SAMtools in two chromatin workflows.",
+    "components": [
+      "sort",
+      "markdup"
+    ],
+    "scope": "Blacklist interval exclusion and the authors' duplicate handling options need separate checks."
+  },
+  "P068": {
+    "edition": null,
+    "role": "Primary alignments at exact mapping quality",
+    "use_summary": "The authors excluded secondary and supplementary alignments and selected MAPQ exactly 60 before comparing haplotype mappings.",
+    "components": [
+      "view"
+    ],
+    "scope": "The flag filter is supported. A minimum MAPQ of 60 alone would also keep values above 60."
+  },
+  "P073": {
+    "edition": "1.16.1",
+    "role": "Donor-specific pseudobulk alignment merge",
+    "use_summary": "Custom scripts extracted cells by cell type and donor. SAMtools merge pooled the files from the same individual before junction quantification.",
+    "components": [
+      "merge"
+    ],
+    "scope": "Supply one donor-specific list of previously prepared files for each intended cell-type group."
+  },
+  "P080": {
+    "edition": "1.17",
+    "role": "SAM conversion, sorting and indexing",
+    "use_summary": "The authors explicitly named view, sort and index for the successive steps from SAM to a sorted indexed BAM. deepTools then generated normalized coverage.",
+    "components": [
+      "view",
+      "sort",
+      "index"
+    ],
+    "scope": "Coverage normalization belongs to the following deepTools step."
+  },
+  "P082": {
+    "edition": "1.3.1",
+    "role": "Declared software with unspecified operation",
+    "use_summary": "The authors listed SAMtools 1.3.1 twice among the software used. Neither occurrence identifies a SAMtools operation.",
+    "components": [],
+    "scope": "Software-use declaration only. No executable command or analysis result can be assigned from these mentions."
+  },
+  "P089": {
+    "edition": "1.2",
+    "role": "Coordinate sorting human alignments",
+    "use_summary": "BWA aligned the reads to hg38 and SAMtools sorted them by coordinate before Picard duplicate marking.",
+    "components": [
+      "sort"
+    ],
+    "scope": "Picard performed the following duplicate-marking step."
+  },
+  "P091": {
+    "edition": null,
+    "role": "Reference-matching bases and SAM export",
+    "use_summary": "SAMtools calmd represented reference-matching bases as equals signs. The resulting BAM alignments were exported to SAM with view for later R analysis.",
+    "components": [],
+    "scope": "The typed view command writes BAM. The calmd transformation and text SAM export remain separate operations."
+  },
+  "P095": {
+    "edition": null,
+    "role": "Reference sequence extraction for Xpresso",
+    "use_summary": "SAMtools extracted a strand-dependent genomic interval near each transcription start site before BCFtools applied variants. Negative-strand sequences were reverse complemented.",
+    "components": [],
+    "scope": "Building a FASTA index alone does not extract the requested interval."
+  },
+  "P102": {
+    "edition": "1.6",
+    "role": "Mapping-quality filters in DNA and RNA workflows",
+    "use_summary": "The authors discarded alignments below MAPQ 10. They also excluded nonunique and unmapped reads from RNA-seq.",
+    "components": [
+      "view"
+    ],
+    "scope": "The paper does not specify the complete nonunique-alignment predicate."
+  },
+  "P108": {
+    "edition": "1.14",
+    "role": "Name sorting and paired FASTQ conversion",
+    "use_summary": "RNA-seq alignments were name sorted and converted to paired FASTQ for Salmon quantification.",
+    "components": [
+      "sort"
+    ],
+    "scope": "The available name sort uses lexicographic ordering. The paper leaves its name comparator unspecified, and FASTQ reconstruction requires a separate operation."
+  },
+  "P110": {
+    "edition": null,
+    "role": "Merging and sorting modified-base alignments",
+    "use_summary": "The authors merged and sorted BAM files before modbam2bed extracted modification calls.",
+    "components": [
+      "merge",
+      "sort"
+    ],
+    "scope": "The coordinate merge requires sorted inputs. Check their order before combining them and keep modification tags intact."
+  },
+  "P111": {
+    "edition": "1.11",
+    "role": "Duplicate marking and filtered depth of coverage",
+    "use_summary": "SAMtools marked duplicates and calculated coverage after excluding unmapped, nonprimary, QC-failed and duplicate reads.",
+    "components": [
+      "markdup"
+    ],
+    "scope": "A dedicated depth calculation is required. Coverage rules cannot be inferred from flagstat totals."
+  },
+  "P113": {
+    "edition": "1.4",
+    "role": "MAPQ filtering of aligned reads",
+    "use_summary": "SAMtools removed alignments below MAPQ 10. BEDTools separately removed reads overlapping rRNA and tRNA regions.",
+    "components": [
+      "view"
+    ],
+    "scope": "Apply the interval exclusion as its separate downstream step."
+  },
+  "P121": {
+    "edition": "1.18",
+    "role": "BAM compression and indexing",
+    "use_summary": "The authors stored mapped reads as compressed BAM and indexed them before calling peaks.",
+    "components": [
+      "view",
+      "index"
+    ],
+    "scope": "BAI indexing requires coordinate-sorted BAM."
+  },
+  "P130": {
+    "edition": "1.10",
+    "role": "Postprocessing after imputation",
+    "use_summary": "SAMtools was listed alongside BCFtools, PLINK and R tools for postprocessing imputation results.",
+    "components": [],
+    "scope": "The paragraph does not identify a SAMtools subcommand."
+  },
+  "P133": {
+    "edition": "1.9 for conversion and sorting",
+    "role": "MAPQ filtering and alignment conversion",
+    "use_summary": "One assay removed alignments below MAPQ 30. A separate assay converted SAM to BAM and sorted it with version 1.9 before Picard duplicate marking.",
+    "components": [
+      "view",
+      "sort"
+    ],
+    "scope": "The article identifies the edition for conversion and sorting."
+  },
+  "P138": {
+    "edition": "1.9",
+    "role": "Combining biological replicate ATAC-seq files",
+    "use_summary": "The authors merged previously mapped day-11.5 mouse ATAC-seq biological replicates and called peaks on both individual and pooled alignments.",
+    "components": [
+      "merge"
+    ],
+    "scope": "Maintain separate input files for the individual replicate peak calls."
+  },
+  "P139": {
+    "edition": "1.9 for the first workflow",
+    "role": "Sorting and indexing chromatin and RNA alignments",
+    "use_summary": "One procedure sorted and indexed alignments before bigWig generation. A second sorted, indexed and deduplicated STAR alignments before Rsubread analysis.",
+    "components": [
+      "sort",
+      "index",
+      "markdup"
+    ],
+    "scope": "The RNA workflow leaves the duplicate algorithm and its settings unspecified."
+  },
+  "P144": {
+    "edition": null,
+    "role": "Pileup component of a custom mitochondrial caller",
+    "use_summary": "An in-house paired tumor–normal caller used SAMtools mpileup. The authors intersected its calls with mitochondrial-mode Mutect2 results.",
+    "components": [
+      "mpileup"
+    ],
+    "scope": "The in-house caller and callset intersection are additional steps."
+  },
+  "P146": {
+    "edition": "1.11",
+    "role": "On-target sequencing depth",
+    "use_summary": "SAMtools depth measured on-target coverage using bases and reads with quality scores reported as greater than 30.",
+    "components": [],
+    "scope": "Preserve the strict inequality and target definition when qualifying depth."
+  },
+  "P148": {
+    "edition": null,
+    "role": "Pileup generation following duplicate removal",
+    "use_summary": "The authors generated pileups after removing coordinate-duplicate read pairs, then applied separate somatic mutation criteria.",
+    "components": [
+      "mpileup"
+    ],
+    "scope": "The paragraph names SAMtools for pileup. It does not specify which program removed duplicates."
+  },
+  "P159": {
+    "edition": "1.3.1",
+    "role": "BAM-to-CRAM conversion and indexing",
+    "use_summary": "The authors converted BAM to CRAM and indexed the result before calling individual gVCFs with GATK.",
+    "components": [],
+    "scope": "CRAM encoding and indexing require the matching reference and a CRAM-capable command."
+  },
+  "P163": {
+    "edition": "1.9",
+    "role": "File-format conversion before NRSA",
+    "use_summary": "SAMtools converted the alignment file format before NRSA quantified gene-body changes in nascent RNA sequencing.",
+    "components": [],
+    "scope": "The source paragraph does not specify the input and output formats for this conversion."
+  },
+  "P164": {
+    "edition": "1.1; 1.10",
+    "role": "Alignment processing for inspection and inversion calling",
+    "use_summary": "One procedure used 1.1 to process alignments for IGV inspection. A separate procedure used 1.10 to sort and index BAM files for SyRI inversion detection.",
+    "components": [
+      "sort",
+      "index"
+    ],
+    "scope": "The first processing operation is unspecified. The second explicitly names sorting and indexing."
+  },
+  "P168": {
+    "edition": "1.11",
+    "role": "Component of a single-sample germline workflow",
+    "use_summary": "The exome workflow listed SAMtools, Picard and GATK HaplotypeCaller for preprocessing and calling.",
+    "components": [],
+    "scope": "The paper names the pipeline and dependency but leaves the specific SAMtools operation unstated."
+  },
+  "P171": {
+    "edition": "1.10",
+    "role": "Flag and MAPQ filtering before peak calling",
+    "use_summary": "The authors filtered alignments with exclusion mask 1804, required flag 2 and minimum MAPQ 30 before the MACS3 analysis.",
+    "components": [
+      "view"
+    ],
+    "scope": "The filter can be expressed with the typed masks and MAPQ threshold."
+  },
+  "P180": {
+    "edition": "1.16",
+    "role": "Filtering at MAPQ 20",
+    "use_summary": "After human alignment preprocessing, SAMtools applied the mapping-quality cutoff of 20 before variant calling with GATK.",
+    "components": [
+      "view"
+    ],
+    "scope": "The named SAMtools role is mapping-quality selection."
+  },
+  "P187": {
+    "edition": "1.15.1; 1.17",
+    "role": "STAR uniqueness filtering and within-cell-type pooling",
+    "use_summary": "The first procedure selected STAR alignments with MAPQ 255. A separate procedure removed flagged alignments, required qualifying pairs and pooled donor BAMs within cell type before peak calling.",
+    "components": [
+      "view",
+      "merge"
+    ],
+    "scope": "The paper reports nucleus-level duplicate removal before pooling. Keep donor and cell-type provenance in the merge inputs."
+  },
+  "P195": {
+    "edition": "1.9",
+    "role": "Preparing coordinate-indexable RNA alignments",
+    "use_summary": "SAMtools sorted HISAT2 output, converted it to BAM and indexed it for subsequent HTSeq counting.",
+    "components": [
+      "view",
+      "sort",
+      "index"
+    ],
+    "scope": "Counting and differential expression were downstream operations."
+  },
+  "P198": {
+    "edition": "1.11",
+    "role": "Pooling haploid-cell PAR alignments per donor",
+    "use_summary": "SAMtools combined pseudoautosomal-region alignments across cells of the same donor. Sambamba then marked duplicates and FreeBayes called variants.",
+    "components": [
+      "merge"
+    ],
+    "scope": "The article states the pooling operation and omits the exact SAMtools subcommand."
+  },
+  "P203": {
+    "edition": "1.29 as printed; edition unverified",
+    "role": "Removing low-MAPQ alignments",
+    "use_summary": "SAMtools removed human alignments below MAPQ 10. Picard performed duplicate removal.",
+    "components": [
+      "view"
+    ],
+    "scope": "The stated edition is retained verbatim. The adapter validates the current pinned runtime."
+  },
+  "P212": {
+    "edition": "1.9",
+    "role": "Quality control of human WGS alignments",
+    "use_summary": "SAMtools performed WGS quality checks before VerifyBamID compared sequencing and array data.",
+    "components": [],
+    "scope": "No individual BAM quality metric or SAMtools command is specified."
+  },
+  "P217": {
+    "edition": "1.9",
+    "role": "BAM generation for long-read alignments",
+    "use_summary": "SAMtools generated BAM files from minimap2 alignments for visualization in IGV.",
+    "components": [
+      "view"
+    ],
+    "scope": "The article identifies the format conversion and omits individual options."
+  },
+  "P223": {
+    "edition": null,
+    "role": "Duplicate removal from ATAC-seq alignments",
+    "use_summary": "SAMtools markdup identified and removed duplicates before MACS2 peak calling.",
+    "components": [
+      "markdup"
+    ],
+    "scope": "Use removal mode when comparing with the reported treatment of duplicates."
+  },
+  "P229": {
+    "edition": null,
+    "role": "Duplicate removal and lane-level BAM merging",
+    "use_summary": "The authors removed PCR duplicates and combined lane-level BAM files into one file per individual after adding read groups.",
+    "components": [
+      "merge",
+      "markdup"
+    ],
+    "scope": "The exact duplicate command is unspecified. Confirm lane read groups and per-individual grouping before merging."
+  },
+  "P235": {
+    "edition": "1.19",
+    "role": "Dependency of Locityper genotyping",
+    "use_summary": "SAMtools was named as a dependency of Locityper for MUC5AC and MUC5B genotyping.",
+    "components": [],
+    "scope": "The paper does not specify a separate SAMtools invocation."
+  },
+  "P247": {
+    "edition": "1.21",
+    "role": "Dependency in Locityper evaluations",
+    "use_summary": "The authors reported SAMtools among the dependencies used in their Locityper evaluations.",
+    "components": [],
+    "scope": "The cited edition belongs to the dependency. The pipeline is needed to assign its internal commands."
+  }
+}

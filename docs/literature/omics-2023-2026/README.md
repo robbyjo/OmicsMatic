@@ -1,3 +1,17 @@
+# SAMtools coordinate merge and paper review
+
+250 papers · 213 validated tool families (40 native, 173 upstream) · 2,199 reviewed uses · 553 pending uses · 224 missing labels.
+
+SAMtools 1.24 coordinate merge combines sorted SAM/BAM files and retains read-group and program provenance. Eight papers pooled alignments. One additional paper declares the software edition without identifying a command.
+
+**Warnings and required actions**
+
+List the input files for the intended donor, replicate or cell type. Check reference lengths and coordinate order. Inspect WARNINGS.md for tags dropped by SAMtools because their header entries are missing.
+
+[Command and controls](../../samtools-merge.md)
+
+---
+
 # Prism column normality
 
 250 papers · 213 validated tool families (40 native, 173 upstream) · 2,153 reviewed uses · 598 pending uses · 224 missing labels.

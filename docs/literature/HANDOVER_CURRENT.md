@@ -1,11 +1,14 @@
 # Omics toolbox handover, 2026-12-02
 
 The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and
-AJHG (75). Of 2,751 paper–tool uses, 2,153 have individually reviewed sources
-and 598 await review. There are **213 tool families with validated operations**,
+AJHG (75). Of 2,752 paper–tool records, 2,199 have individually reviewed sources
+and 553 await review. There are **213 tool families with validated operations**,
 including 40 native Java implementations and 173 upstream integrations.
 The inventory still lists 224 missing tool labels.
-[Catalog and counts](omics-2023-2026/README.md) · [Effective registry](prism-columns/REGISTRY.json)
+[Catalog and counts](omics-2023-2026/README.md) · [Effective registry](samtools-merge/REGISTRY.json)
+
+All 52 papers naming SAMtools have paper-specific roles. Of the 46 new reviews, one is a previously uncataloged software declaration in P082. It names version 1.3.1 and provides no subcommand. Eight papers pooled alignments. The new coordinate merge command passed the original SAMtools 1.24 regression on both SAM and BAM inputs. All 40 records, nine read-group headers and expected tag changes matched in each format. Check the donor, replicate and cell-type grouping before pooling. The command reports orphan read-group and program tags removed upstream.
+[Command and warnings](../samtools-merge.md) · [Paper methods](samtools-merge/SOURCE-ROLES.json) · [Official comparisons](samtools-merge/QUALIFICATION.json)
 
 The native `column-normality` command implements four normality tests used in Prism. Its statistics and reported probabilities matched all 12 comparisons in the Babraham Institute’s published Prism worked examples. Each of the 47 papers that used Prism now has a description of its specific use and the available operation. Forty-four reviews were added. Seven papers explicitly attributed a named normality test to Prism and two described normality testing alongside other software. Graphing, model fitting and outlier detection have separate entries in the paper crosswalk.
 [Command and reporting limits](../column-normality.md) · [Paper crosswalk](prism-columns/SOURCE-ROLES.json) · [Worked comparisons](prism-columns/QUALIFICATION.json) · [Reference recovery](prism-columns/REFERENCE-GCS.json)
@@ -30,8 +33,8 @@ The 510 reference files for the LDL example and 249,225 additional reference fil
 
 DEPICT cleanup recovered 21,018,750,976 bytes (21.02 GB) across Windows and Linux. The private Linux installation retains the provider, source, example and release manifest. Restore the pinned data generation before running the LDL example again. [Windows cleanup](depict-rel194/WINDOWS-CLEANUP.json) · [Linux cleanup](depict-rel194/LINUX-CLEANUP.json) · [Earlier upload-cache cleanup](depict-rel194/REFERENCE-CLEANUP.json)
 
-Run `python -B tools/literature/prism_columns_catalog.py` to verify the current
-catalog and all 1,020 checksum entries. The preceding 2,109 primary reviews
+Run `python -B tools/literature/samtools_merge_catalog.py` to verify the current
+catalog and all 1,021 checksum entries. The preceding 2,153 primary reviews
 survive byte for byte.
 
 The preceding addition was one GCTB polygenic scoring family with three reviewed
@@ -42,7 +45,7 @@ The paper browser displays the reported edition and the available runtime for
 each. All 2,100 reviews preceding the GCTB checkpoint were preserved.
 [Paper-level records and warnings](omics-2023-2026/gctb-scoring-coverage.json)
 
-**Where to resume.** Five families account for 185 of the 598 outstanding paper–tool reviews. Start with SAMtools (45 of 51 uses outstanding), BEDTools (41 of 43), BWA (35 of 38), Harmony (33 of 33) and Picard (31 of 34). These families already have some implementation coverage. For each paper, identify its subcommand or method and options before deciding which additional operations need code. For a missing GWAS family, LDstore appears in P105, P136 and P220. Review whether each study computed a cohort LD matrix, extracted a region or reused a reference before selecting a comparison for implementation.
+**Where to resume.** Five families account for 168 of the 553 outstanding paper–tool reviews. Start with BEDTools (41 of 43 uses outstanding), BWA (35 of 38), Harmony (33 of 33), Picard (31 of 34) and Bowtie 2 (28 of 33). Within the reviewed SAMtools papers, P111 and P146 need depth calculations with different filters. P036 needs template-coordinate sorting, P108 needs paired FASTQ export and P159 needs reference-aware CRAM conversion and indexing. For a missing GWAS family, LDstore appears in P105, P136 and P220. Review whether each study computed a cohort LD matrix, extracted a region or reused a reference before selecting a comparison for implementation.
 
 For Prism, P038 reports ROUT outlier screening at Q = 1% and P145 names ROUT alongside other rules. Qualify the robust fit and multiple-testing procedure before using ROUT. P133’s two-phase binding fit also remains open. The [paper crosswalk](prism-columns/SOURCE-ROLES.json) records the available method and the missing inputs or operations for each paper. For P083, the scPoli atlas mapping and Mahalanobis uncertainty remain open. Verify the saved-reference model provenance for the three Alzheimer’s queries and the historical popV model ensemble before claiming study-specific results.
 For DEPICT, the P035 annotation files, study-specific locus construction and

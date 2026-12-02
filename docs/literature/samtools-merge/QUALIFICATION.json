@@ -1,0 +1,72 @@
+{
+  "source_commit": "dc71c7274044d1050ccb64901731373ec7e915b6",
+  "source_url": "https://raw.githubusercontent.com/samtools/samtools/dc71c7274044d1050ccb64901731373ec7e915b6/test/",
+  "source_sha256": {
+    "dat/test_input_1_a.sam": "118cde86ba54fff6b3a45e35ae1d6d4f509e73c9e374bc7004c8e19353acfdeb",
+    "dat/test_input_1_b.sam": "9ea81d45c1722ab151300f4b78a484f188934ed996969b6f61fb97d931a6ad8e",
+    "dat/test_input_1_c.sam": "a46cf89c10fb019687a3bee87b8c5f55dbdcc77e53afefba8dfc71b2b30b28d8",
+    "dat/test_input_1_a.bam": "48308cf909d579c36c42b7fb253d1d9ecad3ac1fdcee8f1079c572981a8451e3",
+    "dat/test_input_1_b.bam": "ec7330d1c87843033915b56db30a7388614ca34638e9bf0a92c2cc87aff027bb",
+    "dat/test_input_1_c.bam": "020dfb45038f6695cbb919b0fb6f35a23cb175ebd70496168e6fb7850c5c81bc",
+    "merge/2.merge.expected.sam": "e7024530748e43ac81ffc73483a198c175fb9979783d2f346e37860da69d976d"
+  },
+  "runtime": [
+    "samtools 1.24",
+    "Using htslib 1.24"
+  ],
+  "cases": [
+    {
+      "format": "sam",
+      "matched_lines": 58,
+      "records": 40,
+      "source_read_groups": 9,
+      "orphan_program_tags_removed": 5,
+      "exact_upstream_comparison": true
+    },
+    {
+      "format": "bam",
+      "matched_lines": 58,
+      "records": 40,
+      "source_read_groups": 9,
+      "orphan_program_tags_removed": 5,
+      "exact_upstream_comparison": true
+    }
+  ],
+  "upstream_comparison": "Exact expected SAM lines after the original regression's @PG-header exclusion. Per-record RG/PG tags are compared.",
+  "jar_sha256": "92a837c719ac6b8018b98f7cdf85dca76bbd7e1ef538f1dc98edd045074c44df",
+  "test_suites": {
+    "org.jlinalg.cli.HtsToolsCliTest": {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "org.jlinalg.cli.NativeHtsCliTest": {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "org.jlinalg.cli.SamCoordinateMergeTest": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "source_sha256_lf": {
+    "src/main/java/org/jlinalg/cli/HtsToolsCli.java": "ec5b01cbabd5d542fb146c1b4c67f3ef6cd4bf555eafc79a24a19238c2b4ba94",
+    "src/main/java/org/jlinalg/cli/SamCoordinateMerge.java": "5cafba9b5f0a1cb4020de807103406774a205a2251eb842c64d74b3ccd6282ec",
+    "src/test/java/org/jlinalg/cli/SamCoordinateMergeTest.java": "ab0e3a2d3bee4f81795dbadcc7dc66fedc53f6880ea0f259f36978c791cec579",
+    "tools/literature/samtools_merge/compare_release.py": "99de42a949253287d1e7528f6be6f0ee979097cf576662f4d6ccd95b352ae7fc",
+    "tools/literature/samtools_merge/source_roles.py": "d68114ef24b4bdc06cdfea9dc88452f9dd0317708419988f09bbe42878ecf5cf",
+    "tools/literature/samtools_merge/paper_roles.json": "e2b524a19de5c309c559f6678d70901b8165b776cdbe02298809ae718b789572"
+  },
+  "runtime_executable_sha256": "03c6765324b36632e605838914fe743542cda28313bac5ba799473ef673a51f8",
+  "runtime_package_lock_sha256": "c8f282ebf03c288b9c261636be658bd45898d4a63d6bb0b3e8280cdd072586af",
+  "path_discovery": {
+    "available": "completed-with-warnings",
+    "unavailable": "skipped-dependency-unavailable",
+    "unavailable_exit_code": 3
+  }
+}

@@ -28,6 +28,7 @@ final class HtsToolsCli {
     private static final Set<String> COMMON = Set.of("method", "input", "samtools", "bcftools", "out", "threads", "timeout", "engine");
     private static final Map<String, Set<String>> SPECIFIC = Map.ofEntries(
         Map.entry("sam-view", Set.of("min-mapq", "require-flags", "exclude-flags", "region")),
+        Map.entry("sam-merge", Set.of("seed")),
         Map.entry("sam-sort", Set.of("sort-order", "memory-mb", "create-index", "max-records-in-ram")), Map.entry("sam-index", Set.of()), Map.entry("sam-flagstat", Set.of()),
         Map.entry("sam-markdup", Set.of("remove-duplicates", "memory-mb", "optical-distance")),
         Map.entry("sam-mpileup", Set.of("reference", "region", "min-mapq", "min-baseq", "max-depth", "baq", "exclude-flags")),
@@ -50,7 +51,7 @@ final class HtsToolsCli {
             if(engine.equals("native"))return NativeHtsCli.run(o,output,error);
             if(!engine.equals("upstream"))throw new IllegalArgumentException("engine must be native or upstream");
             if(o.containsKey("max-records-in-ram"))throw new IllegalArgumentException("max-records-in-ram requires --engine native");
-            required(o, tool);
+            String provider = method.equals("sam-merge") ? o.getOrDefault(tool, "samtools") : required(o, tool);
             if (o.containsKey("threads") && Set.of("sam-mpileup", "bcf-stats").contains(method)) throw new IllegalArgumentException("--threads does not apply to " + method);
             int threads = integer(o, "threads", 0, 0, 16), timeout = integer(o, "timeout", 3600, 1, 86400);
             int[] exit = {0};
@@ -59,7 +60,7 @@ final class HtsToolsCli {
                 session.put("scope", "Pinned SAMtools/BCFtools/HTSlib 1.24, typed local inputs only; no CRAM, remote reference/input, arbitrary expressions or plugins");
                 try {
                     Path input = file(o.get("input")); String beforeHash = hash(input);
-                    String executable = executable(o.get(tool));
+                    String executable = executable(provider);
                     Path binary = Path.of(executable); if (Files.isRegularFile(binary)) manifest.put("executable_sha256", hash(binary));
                     // Same-directory DLLs are relevant to private Windows packages; record exact bytes.
                     if (Files.isRegularFile(binary) && binary.toString().toLowerCase(Locale.ROOT).endsWith(".exe")) {
@@ -76,7 +77,8 @@ final class HtsToolsCli {
                             throw new IOException("Require " + tool + " " + VERSION + " and HTSlib " + VERSION + "; inspect version.log");
                     } catch (IOException failure) { throw new DependencyUnavailable(failure.getMessage()); }
                     var metrics = new LinkedHashMap<String, String>();
-                    if (sam) alignment(method, executable, input, o, directory, threads, timeout, session, metrics, manifest);
+                    if (method.equals("sam-merge")) SamCoordinateMerge.run(executable, input, directory, o, threads, timeout, session, metrics, manifest);
+                    else if (sam) alignment(method, executable, input, o, directory, threads, timeout, session, metrics, manifest);
                     else variants(method, executable, input, o, directory, threads, timeout, session, metrics, manifest);
                     if (!hash(input).equals(beforeHash)) throw new IOException("Input changed while analysis was running");
                     if (o.containsKey("reference") && (!hash(Path.of(o.get("reference"))).equals(manifest.get("reference_sha256"))
@@ -89,6 +91,8 @@ final class HtsToolsCli {
                                 .limit(100).forEach(line -> warnings.add(log.getFileName() + ": " + line)); }
                     }
                     if (metrics.getOrDefault("output_records", "1").equals("0")) warnings.add("The requested operation retained no records; check the selection and input coverage.");
+                    if (!metrics.getOrDefault("unresolved_input_rg_pg_tags", "0").equals("0"))
+                        warnings.add("SAMtools removed alignment tags that referred to missing @RG or @PG header entries. Inspect merge.log and the source headers before using group or program assignments.");
                     if (!warnings.isEmpty()) {
                         state = "completed-with-warnings"; session.put("upstream_warnings_first_100_per_log", warnings);
                         Files.writeString(directory.resolve("WARNINGS.md"), "# HTS ANALYSIS WARNINGS\n\n" + String.join("\n", warnings)
@@ -340,11 +344,11 @@ final class HtsToolsCli {
             if (!reader.getFileHeader().getSequenceDictionary().isEmpty()) reader.indexing().getIndex().getSpanOverlapping(0, 1, 1);
         }
     }
-    private static SamReaderFactory samFactory() {
+    static SamReaderFactory samFactory() {
         // Index memory mapping can keep newly produced .bai files locked on Windows after close.
         return SamReaderFactory.makeDefault().validationStringency(ValidationStringency.STRICT).enable(SamReaderFactory.Option.DONT_MEMORY_MAP_INDEX);
     }
-    private static void checked(List<String> command, Path dir, String log, Path stdout, int timeout, Map<String, Object> session) throws Exception {
+    static void checked(List<String> command, Path dir, String log, Path stdout, int timeout, Map<String, Object> session) throws Exception {
         int code = execute(command, dir, log, stdout, timeout, session); if (code != 0) throw new IOException("Upstream HTS process failed with status " + code + "; inspect " + log + ".log");
     }
     private static int execute(List<String> command, Path dir, String log, Path stdout, int timeout, Map<String, Object> session) throws Exception {
@@ -377,6 +381,11 @@ final class HtsToolsCli {
         fasta-index: native Java, no external executable; uncompressed FASTA -> ORIGINAL_NAME.fai.
           Indexes actual LF/CRLF byte widths. Existing source/index files are preserved.
         SAMtools methods require --samtools EXECUTABLE (version 1.24 with HTSlib 1.24):
+          sam-merge: --input UTF8_LIST, one coordinate-sorted SAM/BAM per line, relative to the list
+            or absolute. Merges all records into alignment.bam with upstream RG/PG collision handling.
+            With no --samtools argument this method looks up samtools on PATH.
+            Files must agree on reference lengths and produce a coherent coordinate order.
+            Optional --seed INTEGER makes the generated suffixes for header ID collisions reproducible.
           sam-view: SAM/BAM -> alignment.bam; --min-mapq 0 --require-flags 0 --exclude-flags 0
             Optional --region CHR:START-END requires indexed BAM; coordinates one-based inclusive.
           sam-sort: SAM/BAM -> alignment.bam; --sort-order coordinate|queryname --memory-mb 256

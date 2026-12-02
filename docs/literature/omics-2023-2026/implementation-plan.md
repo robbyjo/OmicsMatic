@@ -1,3 +1,17 @@
+# SAMtools coordinate merge and paper review
+
+250 papers · 213 validated tool families (40 native, 173 upstream) · 2,199 reviewed uses · 553 pending uses · 224 missing labels.
+
+SAMtools 1.24 coordinate merge combines sorted SAM/BAM files and retains read-group and program provenance. Eight papers pooled alignments. One additional paper declares the software edition without identifying a command.
+
+**Warnings and required actions**
+
+List the input files for the intended donor, replicate or cell type. Check reference lengths and coordinate order. Inspect WARNINGS.md for tags dropped by SAMtools because their header entries are missing.
+
+[Command and controls](../../samtools-merge.md)
+
+---
+
 # Prism column normality
 
 250 papers · 213 validated tool families (40 native, 173 upstream) · 2,153 reviewed uses · 598 pending uses · 224 missing labels.
@@ -692,7 +706,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | --- | ---: | --- | --- |
 | STAR | 53 | upstream-adapter-validated | STAR 2.7.11b typed bulk RNA index/alignment, raw GeneCounts and distinct Basic or supplied-junction two-pass workflows. Native exact-reference GTF/FASTQ checks, sealed index hashes, primary mate/base/quality audit and explicit strand/filter/overhang choices. Private Windows source build includes one documented transform.outQuant initialization fix; compiler warnings and failed attempts retained. BySJout uses bounded disk-backed SHA-256 content multisets because upstream disallows ordered output. STARsolo/WASP, UMI processing, fusions, legacy versions and full paper pipelines remain open |
 | PLINK | 52 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. Separately validated native genotype-score applies supplied weights to resolved diploid human autosomal BED hard calls. Explicit ea/oa and supplied effect-allele frequencies, error/mean-impute/omit policies, sum/average/observed versus denominator counts and all-missing unreportability. Java only. See GENOTYPE_SCORE_WORKFLOWS.md. Typed original GLM/QC/pruning/PCA subsets are available in the development candidate; the broader family retains method-overlap. |
-| SAMtools | 51 | upstream-adapter-validated | Native Java FASTA index generation/validation plus SAMtools/HTSlib 1.24 typed BAM selection, coordinate/lexicographic sort, BAI indexing, flagstat, name-sort/fixmate/position-sort/markdup pipeline and textual mpileup. Known selected records, boundary regions, QC counts, duplicate pairs and pileup bases/depths validated. Other commands and published versions remain open |
+| SAMtools | 52 | upstream-adapter-validated | No equivalent workflow identified in the current source inventory. SAMtools 1.24 coordinate merge combines sorted SAM/BAM files and retains read-group and program provenance. Eight papers pooled alignments. One additional paper declares the software edition without identifying a command. |
 | DESeq2 | 49 | upstream-adapter-validated | Main deseq2-normalize accepts native ratio/poscounts normalization; deseq2-tools accepts typed ANALYZE/VERIFY with exact R4.6.1/DESeq2 1.52.0 private runtime. Explicit factors/numeric covariates/interactions, paired designs, Wald/LRT, factor/coefficient/numeric contrasts, threshold tests, filtering/Cooks/alpha options, normal/apeglm/ashr shrinkage, VST/vst/rlog, explicit technical collapse and R_round, supplied size/normalization factors and all-input normalization before keep_genes. No automatic installation, count conversion, tximport/length-offset construction, pseudobulking, wrapper substitution or historical whole-package equivalence.49 reviewed records include recovered P082 unresolved software declaration and P088 normalization before limma-voom. Read DESEQ2_TOOLS.md and examples/deseq2-tools/README.md. |
 | Seurat | 49 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |
 | UMAP | 47 | upstream-adapter-validated | UMAP via umap-learn 0.5.12; supplied PCA coordinates; real seeded CLI fixture validated |

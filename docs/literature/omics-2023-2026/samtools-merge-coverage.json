@@ -1,0 +1,1396 @@
+{
+  "source_review": "docs/literature/samtools-merge/SOURCE-ROLES.json",
+  "workflow_qualification": "docs/literature/samtools-merge/QUALIFICATION.json",
+  "roles": {
+    "P002": {
+      "edition": "c1.12 (as printed)",
+      "role": "Ancient-DNA alignment filtering and pileup",
+      "use_summary": "The study used SAMtools to filter ancient alignments by mapping quality. Its separate human ancestry analysis used pileup output for downstream genotype sampling.",
+      "components": [
+        "view",
+        "mpileup"
+      ],
+      "scope": "The downstream genotype sampling and separate coverage analysis are outside these commands.",
+      "pmcid": "PMC11964931",
+      "doi": "10.1038/s41586-024-08515-5",
+      "xml_sha256": "7970057057eb527abb957f1fb9b21306dc3c3eeb89dcdc4aa3b874df7ee15965",
+      "primary": {
+        "paragraph_index": 32,
+        "section": "Methods / Human ancestry analyses",
+        "paragraph_sha256": "99934757bff8c500683f39336ea1cce9502bf5dff7d2f2a4df69f5195d1298f1"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 29,
+          "section": "Methods / Computational screening for T. pallidum DNA",
+          "paragraph_sha256": "1f645f2ce00682d71111e245d3ea612de2a76106f25d7db551d4f4c3e88b1501"
+        },
+        {
+          "paragraph_index": 32,
+          "section": "Methods / Human ancestry analyses",
+          "paragraph_sha256": "99934757bff8c500683f39336ea1cce9502bf5dff7d2f2a4df69f5195d1298f1"
+        },
+        {
+          "paragraph_index": 37,
+          "section": "Methods / Virulence factor analysis",
+          "paragraph_sha256": "722cb9ece32577a1369440037867ec4968d2a1a79a5fc4ba09b2a7bbd71a76c1"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P003": {
+      "edition": null,
+      "role": "CUT&Run and RNA-seq filtering",
+      "use_summary": "The authors used SAMtools for alignment quality filtering in both assays and for duplicate and blacklist filtering in CUT&Run. They attributed coverage calculations to other tools.",
+      "components": [
+        "view",
+        "markdup"
+      ],
+      "scope": "The paper does not specify the quality threshold or the interval-exclusion command.",
+      "pmcid": "PMC12804090",
+      "doi": "10.1038/s41586-025-09890-3",
+      "xml_sha256": "ba8bdba91bac062550a30b47fa2f0dba8a5caef915fedf15ee341d4c5bda6370",
+      "primary": {
+        "paragraph_index": 147,
+        "section": "Methods / Chromatin dataset processing",
+        "paragraph_sha256": "59e0974ce84fa4756e55758e0cb98349cec4def2996acfed153cafca2db4a347"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 147,
+          "section": "Methods / Chromatin dataset processing",
+          "paragraph_sha256": "59e0974ce84fa4756e55758e0cb98349cec4def2996acfed153cafca2db4a347"
+        },
+        {
+          "paragraph_index": 148,
+          "section": "Methods / IZ integration with chromatin and transcription",
+          "paragraph_sha256": "e7fedabbe565ad8ad84cc39f127cc54851d3ef44275178a71a0c2809118656c2"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P004": {
+      "edition": "1.9; 1.3",
+      "role": "Duplicate marking and assay-specific quality filters",
+      "use_summary": "The first procedure marked duplicates with fixmate, sorting and markdup, then retained properly paired nonduplicate alignments with MAPQ at least 20. A separate procedure used a threshold of 12.",
+      "components": [
+        "sort",
+        "markdup",
+        "view"
+      ],
+      "scope": "The two thresholds and software editions belong to separate procedures.",
+      "pmcid": "PMC10781638",
+      "doi": "10.1038/s41586-023-06872-1",
+      "xml_sha256": "4ecc5a42095be0ab3723128d5bf6bf892f2171c86abec4835ea0aa7bf64b6bfb",
+      "primary": {
+        "paragraph_index": 26,
+        "section": "Methods / Single-cell Repli-seq read alignment and quality control filtering",
+        "paragraph_sha256": "19f036b2d756ef371bb8c26bc7423210c241e5041b65faaa2fc7027e697b3709"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 26,
+          "section": "Methods / Single-cell Repli-seq read alignment and quality control filtering",
+          "paragraph_sha256": "19f036b2d756ef371bb8c26bc7423210c241e5041b65faaa2fc7027e697b3709"
+        },
+        {
+          "paragraph_index": 37,
+          "section": "Methods / Analysis of public chromatin datasets",
+          "paragraph_sha256": "d753c2907f7844e55b52c90dfc48eae362c057d65d545cc56bbb360b434f84e4"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P013": {
+      "edition": null,
+      "role": "Merging replicates and MNase concentration groups",
+      "use_summary": "The authors sorted and converted alignments to BAM, merged sequencing replicates and separately combined alignments within each MNase concentration before nucleosome calling.",
+      "components": [
+        "sort",
+        "view",
+        "merge"
+      ],
+      "scope": "Construct one input list per reported replicate or concentration group. MNase and RNA-seq kept duplicates.",
+      "pmcid": "PMC11798873",
+      "doi": "10.1038/s41586-024-08333-9",
+      "xml_sha256": "4787955e5434581fd5843e30b9ebacc89fb4cac5b4021de23d36ddfdd0d91eda",
+      "primary": {
+        "paragraph_index": 90,
+        "section": "Methods / Bioinformatics / Sequencing data processing and alignment",
+        "paragraph_sha256": "456abcca889769750470a055baca7c879545c935d36afb1f689d6e69c8d89585"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 90,
+          "section": "Methods / Bioinformatics / Sequencing data processing and alignment",
+          "paragraph_sha256": "456abcca889769750470a055baca7c879545c935d36afb1f689d6e69c8d89585"
+        },
+        {
+          "paragraph_index": 93,
+          "section": "Methods / Bioinformatics / MNase peak calling",
+          "paragraph_sha256": "f5d741ea47bc3e1f82da16cb2da6b9c468235d8c58f4b36000cdf37a814d9314"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P016": {
+      "edition": null,
+      "role": "MAPQ filtering and removal of marked duplicates",
+      "use_summary": "RNA-seq and ATAC-seq used a MAPQ threshold of 30. Picard identified PCR duplicates and SAMtools removed them in the latter workflow.",
+      "components": [
+        "view"
+      ],
+      "scope": "Preserve the aligner's MAPQ convention and the duplicate markings supplied by Picard.",
+      "pmcid": "PMC10765522",
+      "doi": "10.1038/s41586-023-06845-4",
+      "xml_sha256": "1d7aea455ed0d0bc55bf1eae2a7f006b8f0d1f980be46c5673479114bff121ee",
+      "primary": {
+        "paragraph_index": 25,
+        "section": "Methods / RNA-seq / RNA-seq data processing and analysis",
+        "paragraph_sha256": "b363ef5ce78e55af86ce9cd0a18c394c41a26727f355f5674e8848635f36d56a"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 25,
+          "section": "Methods / RNA-seq / RNA-seq data processing and analysis",
+          "paragraph_sha256": "b363ef5ce78e55af86ce9cd0a18c394c41a26727f355f5674e8848635f36d56a"
+        },
+        {
+          "paragraph_index": 27,
+          "section": "Methods / ATAC-seq / ATAC-seq data processing",
+          "paragraph_sha256": "e6b9a5addbea997bd8c8e393ce30362bb8606cd72b519d5c4af617479b892e79"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P025": {
+      "edition": "1.3.1",
+      "role": "Length and mapping-quality selection",
+      "use_summary": "The ancient human DNA libraries used a MAPQ threshold of 25 and library-specific length cutoffs obtained from a separate analysis.",
+      "components": [
+        "view"
+      ],
+      "scope": "The MAPQ component is available. The length and short-read indel criteria require additional selection.",
+      "pmcid": "PMC11839475",
+      "doi": "10.1038/s41586-024-08420-x",
+      "xml_sha256": "3dabca1b006902b4626ef32f25970a049a0a8db449693cab72232e96e8f80bdd",
+      "primary": {
+        "paragraph_index": 28,
+        "section": "Methods / Data processing, general filters and genotyping",
+        "paragraph_sha256": "3c19481d289c79d963a905a195f30d07e4f46e3c08a03bfdd24784d1e7996a60"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 28,
+          "section": "Methods / Data processing, general filters and genotyping",
+          "paragraph_sha256": "3c19481d289c79d963a905a195f30d07e4f46e3c08a03bfdd24784d1e7996a60"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P027": {
+      "edition": "1.3.1",
+      "role": "Joint variant identification with BCFtools",
+      "use_summary": "The authors named SAMtools and BCFtools together for variant identification in C. elegans alignments.",
+      "components": [],
+      "scope": "The article does not allocate specific commands or calling options between the programs.",
+      "pmcid": "PMC12779559",
+      "doi": "10.1038/s41586-025-09853-8",
+      "xml_sha256": "5c7736fa8079efb345b09556dc4290f29b89ffc1ea02f7c7026616798b8c6fa1",
+      "primary": {
+        "paragraph_index": 30,
+        "section": "Methods / EMS screening and whole-genome sequencing",
+        "paragraph_sha256": "661deaccffee209a92b7374aad468552936bc580044edf8b16c77ac3dd74f533"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 30,
+          "section": "Methods / EMS screening and whole-genome sequencing",
+          "paragraph_sha256": "661deaccffee209a92b7374aad468552936bc580044edf8b16c77ac3dd74f533"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P032": {
+      "edition": "1.9",
+      "role": "Mapped-read BAM generation",
+      "use_summary": "SAMtools view converted alignments to BAM while excluding reads with the unmapped flag. BEDTools performed the subsequent paired interval conversion.",
+      "components": [
+        "view"
+      ],
+      "scope": "The stated exclusion mask is 4.",
+      "pmcid": "PMC11754113",
+      "doi": "10.1038/s41586-024-08314-y",
+      "xml_sha256": "b69e9f3d24233ed51dabe954b63664dcbf8e15e7af5d419babb0018173e1ecb6",
+      "primary": {
+        "paragraph_index": 50,
+        "section": "Methods / CUT&RUN analysis",
+        "paragraph_sha256": "1fd25d43a407a6b8328a292bf7a1d8d9c50874ebe29c97e8d0f7f1566ee1b123"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 50,
+          "section": "Methods / CUT&RUN analysis",
+          "paragraph_sha256": "1fd25d43a407a6b8328a292bf7a1d8d9c50874ebe29c97e8d0f7f1566ee1b123"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P036": {
+      "edition": "1.19.2",
+      "role": "Template-coordinate sorting before UMI grouping",
+      "use_summary": "SAMtools sorted reformatted BAM files in template-coordinate order before UMI grouping and duplex consensus calling.",
+      "components": [],
+      "scope": "Template-coordinate order is distinct from coordinate and query-name sorting.",
+      "pmcid": "PMC13190248",
+      "doi": "10.1038/s41586-025-09792-4",
+      "xml_sha256": "31cdaf15cf7c4bbe58add2c4a6e8b0c2edecf1135a9a5c21e667c390351bbd8f",
+      "primary": {
+        "paragraph_index": 55,
+        "section": "Methods / Duplex sequencing bioinformatic analyses",
+        "paragraph_sha256": "0d504680db5acb03a605605beb81d9631092aca8f4963b76b729f02c75a805e5"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 55,
+          "section": "Methods / Duplex sequencing bioinformatic analyses",
+          "paragraph_sha256": "0d504680db5acb03a605605beb81d9631092aca8f4963b76b729f02c75a805e5"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P045": {
+      "edition": "0.1.19 (merge); 1.3 (mpileup)",
+      "role": "Resequencing-library merge and Y-chromosome pileup",
+      "use_summary": "The authors merged resequenced human libraries before duplicate collapse. A separate Y-chromosome procedure used pileup for haplogroup assignment.",
+      "components": [
+        "merge",
+        "mpileup"
+      ],
+      "scope": "Duplicate collapse and haplogroup classification used separate rules. Historical versions differ between procedures.",
+      "pmcid": "PMC12872451",
+      "doi": "10.1038/s41586-025-09811-4",
+      "xml_sha256": "7c8702baac1241ce1024443b7ab56c6377a83c2d6469598e3ce05a1d01224609",
+      "primary": {
+        "paragraph_index": 33,
+        "section": "Methods / Data processing and authentication",
+        "paragraph_sha256": "919e7e6b7c1734d5e9737114fd1b24563a1ab0a350d1a9e89bd1105346990866"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 33,
+          "section": "Methods / Data processing and authentication",
+          "paragraph_sha256": "919e7e6b7c1734d5e9737114fd1b24563a1ab0a350d1a9e89bd1105346990866"
+        },
+        {
+          "paragraph_index": 34,
+          "section": "Methods / Determining sex, uniparental haplogroups",
+          "paragraph_sha256": "e2f9a1305d6ab0bd61c78600c932bba0a826d91e0ccfad7485d4e6101858c14c"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P050": {
+      "edition": "1.4; 1.4.1",
+      "role": "Alignment conversion and sorting",
+      "use_summary": "The methods describe conversion of SAM alignments to BAM and sorting, naming 1.4 and 1.4.1 in the same paragraph.",
+      "components": [
+        "view",
+        "sort"
+      ],
+      "scope": "The paragraph leaves the sort mode and assignment of editions to datasets unclear.",
+      "pmcid": "PMC10781626",
+      "doi": "10.1038/s41586-023-06821-y",
+      "xml_sha256": "2fd4b3123b1b5930fcd5d6e8d5b6bc21edd6f3bcb572a76cbb50e802b77d2cef",
+      "primary": {
+        "paragraph_index": 46,
+        "section": "Methods / Nanopore direct RNA-seq",
+        "paragraph_sha256": "36f2b85a8e5742be0b7f4002f8e207d690551c65b67df18e59480a32619b02ff"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 46,
+          "section": "Methods / Nanopore direct RNA-seq",
+          "paragraph_sha256": "36f2b85a8e5742be0b7f4002f8e207d690551c65b67df18e59480a32619b02ff"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P051": {
+      "edition": null,
+      "role": "Preparing BD Rhapsody alignments for velocyto",
+      "use_summary": "The adapted preprocessing removed antibody alignments and renamed the UMI tag from MA to UB before running velocyto.",
+      "components": [],
+      "scope": "Selecting the assay records and rewriting their tags requires the adapted procedure.",
+      "pmcid": "PMC12823425",
+      "doi": "10.1038/s41586-025-09807-0",
+      "xml_sha256": "9182a4004117036e7be71b48cabb34755f397746ef0fe821dfad01f64fa2c129",
+      "primary": {
+        "paragraph_index": 85,
+        "section": "Methods / Single-cell transcriptomics on mouse neutrophils / Velocyto analysis",
+        "paragraph_sha256": "24c6a80edc36e9f617fd399177b5c7b1dd2152d0ee21a38e96d9fd87ff49644b"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 85,
+          "section": "Methods / Single-cell transcriptomics on mouse neutrophils / Velocyto analysis",
+          "paragraph_sha256": "24c6a80edc36e9f617fd399177b5c7b1dd2152d0ee21a38e96d9fd87ff49644b"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P053": {
+      "edition": "1.9",
+      "role": "BAM processing and QC with Picard",
+      "use_summary": "The methylome workflow names SAMtools and Picard together for processing and QC of aligned BAM files.",
+      "components": [],
+      "scope": "The paper does not assign an individual QC command to SAMtools.",
+      "pmcid": "PMC10719095",
+      "doi": "10.1038/s41586-023-06819-6",
+      "xml_sha256": "09ff276fa0ecc0e114a8e0f9af929fbb974a3124b01ef8ef205ed117198b41fe",
+      "primary": {
+        "paragraph_index": 52,
+        "section": "Methods / Data preprocessing / Mapping and quality control of snm3C-seq data",
+        "paragraph_sha256": "f66b63c75ffcaaeef259c84c9db24d0817264827d94f4f9e23b80c8a79131129"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 52,
+          "section": "Methods / Data preprocessing / Mapping and quality control of snm3C-seq data",
+          "paragraph_sha256": "f66b63c75ffcaaeef259c84c9db24d0817264827d94f4f9e23b80c8a79131129"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P054": {
+      "edition": "1.16.1; 1.20",
+      "role": "Selecting and sorting mapped alignments",
+      "use_summary": "One workflow filtered flags and sorted short-read alignments. A second selected alignments by mapping quality and CIGAR-based query length.",
+      "components": [
+        "view",
+        "sort"
+      ],
+      "scope": "The typed view command covers the flag and MAPQ filters. Minimum query length is a separate requirement.",
+      "pmcid": "PMC12823411",
+      "doi": "10.1038/s41586-025-09794-2",
+      "xml_sha256": "36f1b5bf78bf819751b8224a4d682ab83afc0e2e87a1f6a821a53d0a531e80b2",
+      "primary": {
+        "paragraph_index": 78,
+        "section": "Methods / Metagenomic assembly and binning",
+        "paragraph_sha256": "85fd4c76eea40fc30953e5f625d7bb431abf94462ebe1d4c3dc8b1d4a98c2aa5"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 78,
+          "section": "Methods / Metagenomic assembly and binning",
+          "paragraph_sha256": "85fd4c76eea40fc30953e5f625d7bb431abf94462ebe1d4c3dc8b1d4a98c2aa5"
+        },
+        {
+          "paragraph_index": 81,
+          "section": "Methods / Metagenomic assembly and binning",
+          "paragraph_sha256": "7690d6925c5976324b00de7b368be6ed185d9cd40885176b4ca4ab7423a74148"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P061": {
+      "edition": "1.9",
+      "role": "BAM processing and QC with Picard",
+      "use_summary": "The single-cell methylome workflow paired SAMtools 1.9 with Picard for BAM processing and quality control.",
+      "components": [],
+      "scope": "The text assigns the stage to both tools without an individual command.",
+      "pmcid": "PMC10719113",
+      "doi": "10.1038/s41586-023-06805-y",
+      "xml_sha256": "f95adca75114b3a845747d11afb578d29e9272a860b2b5161493c841a0f19107",
+      "primary": {
+        "paragraph_index": 53,
+        "section": "Methods / Mapping and primary QC",
+        "paragraph_sha256": "426501db083d7a32a4b53c2ae25a6fee06d11cfd8b7660316d5f13a47dc838a6"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 53,
+          "section": "Methods / Mapping and primary QC",
+          "paragraph_sha256": "426501db083d7a32a4b53c2ae25a6fee06d11cfd8b7660316d5f13a47dc838a6"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P065": {
+      "edition": "1.16.1",
+      "role": "Sorting, duplicate removal and blacklist filtering",
+      "use_summary": "The authors attributed sorting, deduplication and removal of blacklisted regions to SAMtools in two chromatin workflows.",
+      "components": [
+        "sort",
+        "markdup"
+      ],
+      "scope": "Blacklist interval exclusion and the authors' duplicate handling options need separate checks.",
+      "pmcid": "PMC10830415",
+      "doi": "10.1038/s41586-023-06936-2",
+      "xml_sha256": "644c378b160cecd1c5249fcf19e7cab7ce35e80822d0182a54998f83e8084a83",
+      "primary": {
+        "paragraph_index": 70,
+        "section": "Methods / OmniATAC-seq",
+        "paragraph_sha256": "3a035f26078e3a958e2dcb78ae008ae23f243e96006b2f1b2aecbdab7ea0b736"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 70,
+          "section": "Methods / OmniATAC-seq",
+          "paragraph_sha256": "3a035f26078e3a958e2dcb78ae008ae23f243e96006b2f1b2aecbdab7ea0b736"
+        },
+        {
+          "paragraph_index": 72,
+          "section": "Methods / ChIP–seq",
+          "paragraph_sha256": "2ab7a0d3bda3a16f35369efbaae27bddcd7b038c065a055e3af7b24118d9f0fc"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P068": {
+      "edition": null,
+      "role": "Primary alignments at exact mapping quality",
+      "use_summary": "The authors excluded secondary and supplementary alignments and selected MAPQ exactly 60 before comparing haplotype mappings.",
+      "components": [
+        "view"
+      ],
+      "scope": "The flag filter is supported. A minimum MAPQ of 60 alone would also keep values above 60.",
+      "pmcid": "PMC13600919",
+      "doi": "10.1038/s41586-026-10901-0",
+      "xml_sha256": "067d2aafd6add9be9d1fc8abda780d58cbe34a6fedd2efa34376d31c483e5159",
+      "primary": {
+        "paragraph_index": 46,
+        "section": "Methods / Read alignment",
+        "paragraph_sha256": "f5c96442b2c51af2089eddb46e486420cc4d29e3e309dee0e17a2b97e3e4d8f7"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 46,
+          "section": "Methods / Read alignment",
+          "paragraph_sha256": "f5c96442b2c51af2089eddb46e486420cc4d29e3e309dee0e17a2b97e3e4d8f7"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P073": {
+      "edition": "1.16.1",
+      "role": "Donor-specific pseudobulk alignment merge",
+      "use_summary": "Custom scripts extracted cells by cell type and donor. SAMtools merge pooled the files from the same individual before junction quantification.",
+      "components": [
+        "merge"
+      ],
+      "scope": "Supply one donor-specific list of previously prepared files for each intended cell-type group.",
+      "pmcid": "PMC11631754",
+      "doi": "10.1038/s41588-024-02019-8",
+      "xml_sha256": "1c5a9bc6f69280e434474ef1cb19729d0fb6bcbb8977c0daf6a68765553bdfe4",
+      "primary": {
+        "paragraph_index": 37,
+        "section": "Methods / Quantification of mRNA AS",
+        "paragraph_sha256": "4ae9976d4a574086ba91ac062e67a155601eff57803669e3b9874247f813449c"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 37,
+          "section": "Methods / Quantification of mRNA AS",
+          "paragraph_sha256": "4ae9976d4a574086ba91ac062e67a155601eff57803669e3b9874247f813449c"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P080": {
+      "edition": "1.17",
+      "role": "SAM conversion, sorting and indexing",
+      "use_summary": "The authors explicitly named view, sort and index for the successive steps from SAM to a sorted indexed BAM. deepTools then generated normalized coverage.",
+      "components": [
+        "view",
+        "sort",
+        "index"
+      ],
+      "scope": "Coverage normalization belongs to the following deepTools step.",
+      "pmcid": "PMC13649559",
+      "doi": "10.1038/s41588-026-02770-0",
+      "xml_sha256": "8e3555478014fd895189c529a597b248c887305b63ff1c6d00f3335f04bfa234",
+      "primary": {
+        "paragraph_index": 43,
+        "section": "Methods / Next-generation sequencing (NGS) and data analysis",
+        "paragraph_sha256": "63a56df8e22ab40251e3f600768182a2a693fdf13feebd9296f6dcf033fa1110"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 43,
+          "section": "Methods / Next-generation sequencing (NGS) and data analysis",
+          "paragraph_sha256": "63a56df8e22ab40251e3f600768182a2a693fdf13feebd9296f6dcf033fa1110"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P082": {
+      "edition": "1.3.1",
+      "role": "Declared software with unspecified operation",
+      "use_summary": "The authors listed SAMtools 1.3.1 twice among the software used. Neither occurrence identifies a SAMtools operation.",
+      "components": [],
+      "scope": "Software-use declaration only. No executable command or analysis result can be assigned from these mentions.",
+      "pmcid": "PMC11631769",
+      "doi": "10.1038/s41588-024-01999-x",
+      "xml_sha256": "c46b71277955179cdc573c3bf2131f9e385491f06ebfc680ddfce7143dc1077e",
+      "primary": {
+        "paragraph_index": 64,
+        "section": "Code availability",
+        "paragraph_sha256": "ca44d238ba149b628e05398ce1a466404ae438b1e859861e914d481d3a0e16b9"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 64,
+          "section": "Code availability",
+          "paragraph_sha256": "ca44d238ba149b628e05398ce1a466404ae438b1e859861e914d481d3a0e16b9"
+        },
+        {
+          "paragraph_index": 71,
+          "section": "Associated Data / Data Availability Statement",
+          "paragraph_sha256": "ca44d238ba149b628e05398ce1a466404ae438b1e859861e914d481d3a0e16b9"
+        }
+      ],
+      "attribution": "declared-software-only"
+    },
+    "P089": {
+      "edition": "1.2",
+      "role": "Coordinate sorting human alignments",
+      "use_summary": "BWA aligned the reads to hg38 and SAMtools sorted them by coordinate before Picard duplicate marking.",
+      "components": [
+        "sort"
+      ],
+      "scope": "Picard performed the following duplicate-marking step.",
+      "pmcid": "PMC10703697",
+      "doi": "10.1038/s41588-023-01561-1",
+      "xml_sha256": "797f72ef972809efe0e2165df2e1b17c3e883e9ddbc7451c15e9573fa77fadd9",
+      "primary": {
+        "paragraph_index": 30,
+        "section": "Methods / Preprocessing of WGS data",
+        "paragraph_sha256": "1b6deaf9e45ca54d6864b9629ab448f5f50e4247dca92f786a0d20ad640ad72f"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 30,
+          "section": "Methods / Preprocessing of WGS data",
+          "paragraph_sha256": "1b6deaf9e45ca54d6864b9629ab448f5f50e4247dca92f786a0d20ad640ad72f"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P091": {
+      "edition": null,
+      "role": "Reference-matching bases and SAM export",
+      "use_summary": "SAMtools calmd represented reference-matching bases as equals signs. The resulting BAM alignments were exported to SAM with view for later R analysis.",
+      "components": [],
+      "scope": "The typed view command writes BAM. The calmd transformation and text SAM export remain separate operations.",
+      "pmcid": "PMC12807871",
+      "doi": "10.1038/s41588-025-02431-8",
+      "xml_sha256": "7cf39be32673b003d9402dafbb2b43027233f9b4fb31c07518b564b0e1f682cb",
+      "primary": {
+        "paragraph_index": 51,
+        "section": "Methods / NGS analysis",
+        "paragraph_sha256": "42425973879a83cd9d18874797e0758e6c28eda1ff8aafb9e8d2d18a6c2a4173"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 51,
+          "section": "Methods / NGS analysis",
+          "paragraph_sha256": "42425973879a83cd9d18874797e0758e6c28eda1ff8aafb9e8d2d18a6c2a4173"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P095": {
+      "edition": null,
+      "role": "Reference sequence extraction for Xpresso",
+      "use_summary": "SAMtools extracted a strand-dependent genomic interval near each transcription start site before BCFtools applied variants. Negative-strand sequences were reverse complemented.",
+      "components": [],
+      "scope": "Building a FASTA index alone does not extract the requested interval.",
+      "pmcid": "PMC10703684",
+      "doi": "10.1038/s41588-023-01574-w",
+      "xml_sha256": "bc4b0bc8bde6e9a1ab0b70d6e4befeb1e91943bfe86a03c342b69a0ced96e2f4",
+      "primary": {
+        "paragraph_index": 13,
+        "section": "Methods / Constructing personalized input sequences",
+        "paragraph_sha256": "08906c70776ca25ef21cda4b2894d7b7fb731d75ad591962c14380d1dd092674"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 13,
+          "section": "Methods / Constructing personalized input sequences",
+          "paragraph_sha256": "08906c70776ca25ef21cda4b2894d7b7fb731d75ad591962c14380d1dd092674"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P102": {
+      "edition": "1.6",
+      "role": "Mapping-quality filters in DNA and RNA workflows",
+      "use_summary": "The authors discarded alignments below MAPQ 10. They also excluded nonunique and unmapped reads from RNA-seq.",
+      "components": [
+        "view"
+      ],
+      "scope": "The paper does not specify the complete nonunique-alignment predicate.",
+      "pmcid": "PMC11549052",
+      "doi": "10.1038/s41588-024-01957-7",
+      "xml_sha256": "425ec8beaa23c8950a7cdbc6ecc8f51be44208b47b20acfb8e7affecc0bd0a4e",
+      "primary": {
+        "paragraph_index": 34,
+        "section": "Methods / SNP/indel calling for B. napus accessions",
+        "paragraph_sha256": "41066a83f8d513d0890ef4b6d9cfddbdde091e2a3a81693ef42aca27b35f263e"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 34,
+          "section": "Methods / SNP/indel calling for B. napus accessions",
+          "paragraph_sha256": "41066a83f8d513d0890ef4b6d9cfddbdde091e2a3a81693ef42aca27b35f263e"
+        },
+        {
+          "paragraph_index": 39,
+          "section": "Methods / RNA-seq data analysis",
+          "paragraph_sha256": "2f774f50b6c37e42486d2ea61ddeaf003e9abf92af07a40a8aad47de1e970490"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P108": {
+      "edition": "1.14",
+      "role": "Name sorting and paired FASTQ conversion",
+      "use_summary": "RNA-seq alignments were name sorted and converted to paired FASTQ for Salmon quantification.",
+      "components": [
+        "sort"
+      ],
+      "scope": "The available name sort uses lexicographic ordering. The paper leaves its name comparator unspecified, and FASTQ reconstruction requires a separate operation.",
+      "pmcid": "PMC10703692",
+      "doi": "10.1038/s41588-023-01560-2",
+      "xml_sha256": "2b6379547edec29576319cbf8354701af40c7480514415c36d8657075449c182",
+      "primary": {
+        "paragraph_index": 51,
+        "section": "Methods / Adult brain reference panel processing and model training",
+        "paragraph_sha256": "a6b9a13816c441d5f6a6eaaa7ff1d33391502003ff0c6ffd8a70cfccdf40459a"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 51,
+          "section": "Methods / Adult brain reference panel processing and model training",
+          "paragraph_sha256": "a6b9a13816c441d5f6a6eaaa7ff1d33391502003ff0c6ffd8a70cfccdf40459a"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P110": {
+      "edition": null,
+      "role": "Merging and sorting modified-base alignments",
+      "use_summary": "The authors merged and sorted BAM files before modbam2bed extracted modification calls.",
+      "components": [
+        "merge",
+        "sort"
+      ],
+      "scope": "The coordinate merge requires sorted inputs. Check their order before combining them and keep modification tags intact.",
+      "pmcid": "PMC12695648",
+      "doi": "10.1038/s41588-025-02409-6",
+      "xml_sha256": "60ec7e72b2a2ec2bef4fe2a9695ce9668fb05548951d3f624c9865080509232b",
+      "primary": {
+        "paragraph_index": 41,
+        "section": "Methods / Nanopore sequencing, base calling and methylation analysis",
+        "paragraph_sha256": "9ab45546ac838a0d13bc2dde21e544bb90a23fff72113c563b551bc072f5267b"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 41,
+          "section": "Methods / Nanopore sequencing, base calling and methylation analysis",
+          "paragraph_sha256": "9ab45546ac838a0d13bc2dde21e544bb90a23fff72113c563b551bc072f5267b"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P111": {
+      "edition": "1.11",
+      "role": "Duplicate marking and filtered depth of coverage",
+      "use_summary": "SAMtools marked duplicates and calculated coverage after excluding unmapped, nonprimary, QC-failed and duplicate reads.",
+      "components": [
+        "markdup"
+      ],
+      "scope": "A dedicated depth calculation is required. Coverage rules cannot be inferred from flagstat totals.",
+      "pmcid": "PMC13649571",
+      "doi": "10.1038/s41588-026-02738-0",
+      "xml_sha256": "6f15acd2c2b4e39ed605d4f8a146f80c34601ad1ceeadd3931babb55174e310e",
+      "primary": {
+        "paragraph_index": 38,
+        "section": "Methods / DNA sequencing / Targeted sequencing",
+        "paragraph_sha256": "6d9bf2faa86fd58b098f7a8095e50a82281209e23b0b891357409f9e2e6c28df"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 38,
+          "section": "Methods / DNA sequencing / Targeted sequencing",
+          "paragraph_sha256": "6d9bf2faa86fd58b098f7a8095e50a82281209e23b0b891357409f9e2e6c28df"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P113": {
+      "edition": "1.4",
+      "role": "MAPQ filtering of aligned reads",
+      "use_summary": "SAMtools removed alignments below MAPQ 10. BEDTools separately removed reads overlapping rRNA and tRNA regions.",
+      "components": [
+        "view"
+      ],
+      "scope": "Apply the interval exclusion as its separate downstream step.",
+      "pmcid": "PMC12695661",
+      "doi": "10.1038/s41588-025-02404-x",
+      "xml_sha256": "2d4b5622d8bbbac3a8f7eab9653c9f66a3c6e393b0d7b912870ad4650873a4e0",
+      "primary": {
+        "paragraph_index": 78,
+        "section": "Methods / Processing of EU-seq data",
+        "paragraph_sha256": "8db076b3ef572ebe46f107de763eaf6b76dcb7191436828ada78765971e47864"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 78,
+          "section": "Methods / Processing of EU-seq data",
+          "paragraph_sha256": "8db076b3ef572ebe46f107de763eaf6b76dcb7191436828ada78765971e47864"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P121": {
+      "edition": "1.18",
+      "role": "BAM compression and indexing",
+      "use_summary": "The authors stored mapped reads as compressed BAM and indexed them before calling peaks.",
+      "components": [
+        "view",
+        "index"
+      ],
+      "scope": "BAI indexing requires coordinate-sorted BAM.",
+      "pmcid": "PMC10703691",
+      "doi": "10.1038/s41588-023-01565-x",
+      "xml_sha256": "2b5c9891a379642aacfce6ee39013edc58e16aaa0a788151acd7864c742fd680",
+      "primary": {
+        "paragraph_index": 41,
+        "section": "Methods / Chromatin immunoprecipitation / ChIP–seq analysis",
+        "paragraph_sha256": "724d6b3594d203149ed8a8f2ccc2db3e87ec7faf7d3b6070e1e1ebe37c89b7ba"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 41,
+          "section": "Methods / Chromatin immunoprecipitation / ChIP–seq analysis",
+          "paragraph_sha256": "724d6b3594d203149ed8a8f2ccc2db3e87ec7faf7d3b6070e1e1ebe37c89b7ba"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P130": {
+      "edition": "1.10",
+      "role": "Postprocessing after imputation",
+      "use_summary": "SAMtools was listed alongside BCFtools, PLINK and R tools for postprocessing imputation results.",
+      "components": [],
+      "scope": "The paragraph does not identify a SAMtools subcommand.",
+      "pmcid": "PMC11549054",
+      "doi": "10.1038/s41588-024-01939-9",
+      "xml_sha256": "42855fc8ef19d7ccdf79bee7cc0514baccf199463be2d5b85dfffed42f0fb4ee",
+      "primary": {
+        "paragraph_index": 47,
+        "section": "Methods / Genotype data and quality control",
+        "paragraph_sha256": "771cbda6deab4176e5328380dbc7cca3b3c89478fd63d5f137e183756043c47b"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 47,
+          "section": "Methods / Genotype data and quality control",
+          "paragraph_sha256": "771cbda6deab4176e5328380dbc7cca3b3c89478fd63d5f137e183756043c47b"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P133": {
+      "edition": "1.9 for conversion and sorting",
+      "role": "MAPQ filtering and alignment conversion",
+      "use_summary": "One assay removed alignments below MAPQ 30. A separate assay converted SAM to BAM and sorted it with version 1.9 before Picard duplicate marking.",
+      "components": [
+        "view",
+        "sort"
+      ],
+      "scope": "The article identifies the edition for conversion and sorting.",
+      "pmcid": "PMC12695660",
+      "doi": "10.1038/s41588-025-02388-8",
+      "xml_sha256": "f70438623e8599bd86e6c1b747ee584bd36e8afbc84d715badca1641edf29f25",
+      "primary": {
+        "paragraph_index": 38,
+        "section": "Methods / ChIP–seq data analyses",
+        "paragraph_sha256": "e60a4991640aa1e1f8a6baf8e44e6e22b35fc660bab56d02928d4696e8b2fb05"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 38,
+          "section": "Methods / ChIP–seq data analyses",
+          "paragraph_sha256": "e60a4991640aa1e1f8a6baf8e44e6e22b35fc660bab56d02928d4696e8b2fb05"
+        },
+        {
+          "paragraph_index": 40,
+          "section": "Methods / ATAC-seq data processing",
+          "paragraph_sha256": "93cde454fd755c9ea684a26686ae71ca8242d1882767aafcf3c66c345767d5f3"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P138": {
+      "edition": "1.9",
+      "role": "Combining biological replicate ATAC-seq files",
+      "use_summary": "The authors merged previously mapped day-11.5 mouse ATAC-seq biological replicates and called peaks on both individual and pooled alignments.",
+      "components": [
+        "merge"
+      ],
+      "scope": "Maintain separate input files for the individual replicate peak calls.",
+      "pmcid": "PMC13553301",
+      "doi": "10.1038/s41588-026-02729-1",
+      "xml_sha256": "6d21824b8b7b9eb63f2b3c49f6452b00ec2a3c5f1cf17b9cbe5dd5b6ee6cc5bf",
+      "primary": {
+        "paragraph_index": 15,
+        "section": "Methods / Processing of ATAC-seq chromatin accessibility data / Peak calling.",
+        "paragraph_sha256": "472c0e7941e4c606c1913beb19e4e773562fdb554ecc90f98947afb20c561906"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 15,
+          "section": "Methods / Processing of ATAC-seq chromatin accessibility data / Peak calling.",
+          "paragraph_sha256": "472c0e7941e4c606c1913beb19e4e773562fdb554ecc90f98947afb20c561906"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P139": {
+      "edition": "1.9 for the first workflow",
+      "role": "Sorting and indexing chromatin and RNA alignments",
+      "use_summary": "One procedure sorted and indexed alignments before bigWig generation. A second sorted, indexed and deduplicated STAR alignments before Rsubread analysis.",
+      "components": [
+        "sort",
+        "index",
+        "markdup"
+      ],
+      "scope": "The RNA workflow leaves the duplicate algorithm and its settings unspecified.",
+      "pmcid": "PMC11525195",
+      "doi": "10.1038/s41588-024-01892-7",
+      "xml_sha256": "3e30aea6621a602bcd402a2e1ced0d8f4d08f298749bb7a586c813a85872cae0",
+      "primary": {
+        "paragraph_index": 34,
+        "section": "Methods / GM12878 ATAC–seq processing and peak scoring",
+        "paragraph_sha256": "ed942db418e01b3ec5f86d4014cf52a5ee89a90be5eb844b621241175e94d1c5"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 34,
+          "section": "Methods / GM12878 ATAC–seq processing and peak scoring",
+          "paragraph_sha256": "ed942db418e01b3ec5f86d4014cf52a5ee89a90be5eb844b621241175e94d1c5"
+        },
+        {
+          "paragraph_index": 66,
+          "section": "Methods / Assessing BETi sensitivity in CMs",
+          "paragraph_sha256": "9c804d351001a066882385743b853f1cf791ea73b738aa9d0d496fc3c34221c3"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P144": {
+      "edition": null,
+      "role": "Pileup component of a custom mitochondrial caller",
+      "use_summary": "An in-house paired tumor–normal caller used SAMtools mpileup. The authors intersected its calls with mitochondrial-mode Mutect2 results.",
+      "components": [
+        "mpileup"
+      ],
+      "scope": "The in-house caller and callset intersection are additional steps.",
+      "pmcid": "PMC12597822",
+      "doi": "10.1038/s41588-025-02374-0",
+      "xml_sha256": "880d3a8bb266dbd6172236f4d27161feaf2e49a239b502d71822657893588723",
+      "primary": {
+        "paragraph_index": 25,
+        "section": "Methods / Somatic mitochondrial mutation calling",
+        "paragraph_sha256": "84847a5b4501887e430be8b79d0157e4b70c5984b2384dcb2e6807bdc261b26b"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 25,
+          "section": "Methods / Somatic mitochondrial mutation calling",
+          "paragraph_sha256": "84847a5b4501887e430be8b79d0157e4b70c5984b2384dcb2e6807bdc261b26b"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P146": {
+      "edition": "1.11",
+      "role": "On-target sequencing depth",
+      "use_summary": "SAMtools depth measured on-target coverage using bases and reads with quality scores reported as greater than 30.",
+      "components": [],
+      "scope": "Preserve the strict inequality and target definition when qualifying depth.",
+      "pmcid": "PMC10632143",
+      "doi": "10.1038/s41588-023-01545-1",
+      "xml_sha256": "bbf17164639a6bbbb9d2437e32807e743c69abae1be5d1e39a9d8d83dcbdf46d",
+      "primary": {
+        "paragraph_index": 36,
+        "section": "Methods / DNA sequencing / Whole-exome sequencing",
+        "paragraph_sha256": "b44ee95016e783df90e009ac970308689a6d75391f137d9e38f8a5ba15f2e742"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 36,
+          "section": "Methods / DNA sequencing / Whole-exome sequencing",
+          "paragraph_sha256": "b44ee95016e783df90e009ac970308689a6d75391f137d9e38f8a5ba15f2e742"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P148": {
+      "edition": null,
+      "role": "Pileup generation following duplicate removal",
+      "use_summary": "The authors generated pileups after removing coordinate-duplicate read pairs, then applied separate somatic mutation criteria.",
+      "components": [
+        "mpileup"
+      ],
+      "scope": "The paragraph names SAMtools for pileup. It does not specify which program removed duplicates.",
+      "pmcid": "PMC13553305",
+      "doi": "10.1038/s41588-026-02692-x",
+      "xml_sha256": "3e088144a4ff911be8ee86605fa795c24a7aa68fc0c04533d55ea445706bc287",
+      "primary": {
+        "paragraph_index": 47,
+        "section": "Methods / Mutation calling",
+        "paragraph_sha256": "e3a77d7e5bb3673fc0bf9f1ba7662379d27636b47b88d6e7469518366b05cb7f"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 47,
+          "section": "Methods / Mutation calling",
+          "paragraph_sha256": "e3a77d7e5bb3673fc0bf9f1ba7662379d27636b47b88d6e7469518366b05cb7f"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P159": {
+      "edition": "1.3.1",
+      "role": "BAM-to-CRAM conversion and indexing",
+      "use_summary": "The authors converted BAM to CRAM and indexed the result before calling individual gVCFs with GATK.",
+      "components": [],
+      "scope": "CRAM encoding and indexing require the matching reference and a CRAM-capable command.",
+      "pmcid": "PMC11525179",
+      "doi": "10.1038/s41588-024-01910-8",
+      "xml_sha256": "008c4b0ea8d309b4ba19c19cdd9e58124b44510ab62af2216e95ea2633ec7940",
+      "primary": {
+        "paragraph_index": 27,
+        "section": "Methods / Cohorts, sequencing, alignment and variant calling / GeneDx",
+        "paragraph_sha256": "7cd0d89d25d594c70384b731e7525dd319c5b34418cfe941264f15bf72f58fef"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 27,
+          "section": "Methods / Cohorts, sequencing, alignment and variant calling / GeneDx",
+          "paragraph_sha256": "7cd0d89d25d594c70384b731e7525dd319c5b34418cfe941264f15bf72f58fef"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P163": {
+      "edition": "1.9",
+      "role": "File-format conversion before NRSA",
+      "use_summary": "SAMtools converted the alignment file format before NRSA quantified gene-body changes in nascent RNA sequencing.",
+      "components": [],
+      "scope": "The source paragraph does not specify the input and output formats for this conversion.",
+      "pmcid": "PMC11525197",
+      "doi": "10.1038/s41588-024-01911-7",
+      "xml_sha256": "952a7f7cfb1744af6e4fc1a89ae6f063d4a0bab8d0ecb358d199f722e37b9ee6",
+      "primary": {
+        "paragraph_index": 63,
+        "section": "Methods / PRO–seq",
+        "paragraph_sha256": "f3ebfe9f02f9984a4e359a985d8fa25f40fd98ea4cd51b663b185372a9b04c2c"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 63,
+          "section": "Methods / PRO–seq",
+          "paragraph_sha256": "f3ebfe9f02f9984a4e359a985d8fa25f40fd98ea4cd51b663b185372a9b04c2c"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P164": {
+      "edition": "1.1; 1.10",
+      "role": "Alignment processing for inspection and inversion calling",
+      "use_summary": "One procedure used 1.1 to process alignments for IGV inspection. A separate procedure used 1.10 to sort and index BAM files for SyRI inversion detection.",
+      "components": [
+        "sort",
+        "index"
+      ],
+      "scope": "The first processing operation is unspecified. The second explicitly names sorting and indexing.",
+      "pmcid": "PMC12597820",
+      "doi": "10.1038/s41588-025-02367-z",
+      "xml_sha256": "0a78a7fb735b5d918f9351cd3f354dacb9cdc0e3a00dde991721c385fe79fb97",
+      "primary": {
+        "paragraph_index": 47,
+        "section": "Methods / PAR assembly using PacBio walking method",
+        "paragraph_sha256": "d2de244d20bb0239a1ebb29a918e595a1a55e71ec4a54995f36f28998978369e"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 47,
+          "section": "Methods / PAR assembly using PacBio walking method",
+          "paragraph_sha256": "d2de244d20bb0239a1ebb29a918e595a1a55e71ec4a54995f36f28998978369e"
+        },
+        {
+          "paragraph_index": 50,
+          "section": "Methods / Inversions methods",
+          "paragraph_sha256": "940fdc269f3ebb62351ae3f75a584d4d88817bc493b60ebfadba7245845222a4"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P168": {
+      "edition": "1.11",
+      "role": "Component of a single-sample germline workflow",
+      "use_summary": "The exome workflow listed SAMtools, Picard and GATK HaplotypeCaller for preprocessing and calling.",
+      "components": [],
+      "scope": "The paper names the pipeline and dependency but leaves the specific SAMtools operation unstated.",
+      "pmcid": "PMC13447103",
+      "doi": "10.1038/s41588-026-02697-6",
+      "xml_sha256": "e68251d7b700b83479ee28f992b07c396ca42e800acfa35436035248b1ffc149",
+      "primary": {
+        "paragraph_index": 40,
+        "section": "Methods / Whole-exome sequencing (WES)",
+        "paragraph_sha256": "e18bcc1a6bcfbf793512957cccf927e702fa8250efff1f7d1896de011fdaf09d"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 40,
+          "section": "Methods / Whole-exome sequencing (WES)",
+          "paragraph_sha256": "e18bcc1a6bcfbf793512957cccf927e702fa8250efff1f7d1896de011fdaf09d"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P171": {
+      "edition": "1.10",
+      "role": "Flag and MAPQ filtering before peak calling",
+      "use_summary": "The authors filtered alignments with exclusion mask 1804, required flag 2 and minimum MAPQ 30 before the MACS3 analysis.",
+      "components": [
+        "view"
+      ],
+      "scope": "The filter can be expressed with the typed masks and MAPQ threshold.",
+      "pmcid": "PMC13447107",
+      "doi": "10.1038/s41588-026-02678-9",
+      "xml_sha256": "ff3ca782d6de1cb39d389e91226f83dec87f7b14265fc75e264318f3724193fa",
+      "primary": {
+        "paragraph_index": 43,
+        "section": "Methods / Centromeric region identification",
+        "paragraph_sha256": "e809d39864f15851fa4029c748f747c0fd97b6faf263bde5141c13a50267ee20"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 43,
+          "section": "Methods / Centromeric region identification",
+          "paragraph_sha256": "e809d39864f15851fa4029c748f747c0fd97b6faf263bde5141c13a50267ee20"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P180": {
+      "edition": "1.16",
+      "role": "Filtering at MAPQ 20",
+      "use_summary": "After human alignment preprocessing, SAMtools applied the mapping-quality cutoff of 20 before variant calling with GATK.",
+      "components": [
+        "view"
+      ],
+      "scope": "The named SAMtools role is mapping-quality selection.",
+      "pmcid": "PMC11739871",
+      "doi": "10.1016/j.ajhg.2024.10.022",
+      "xml_sha256": "da52d87762688261114ecbab2ed96ddd482f7cf2c6ec4b1360e0df9f2051eb8a",
+      "primary": {
+        "paragraph_index": 9,
+        "section": "Material and methods / Data processing for population genomics analyses with WGS samples",
+        "paragraph_sha256": "a9eb34e6ac8ec1038683299390611f15a80c58f4c99141e2de761b9da648da2c"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 9,
+          "section": "Material and methods / Data processing for population genomics analyses with WGS samples",
+          "paragraph_sha256": "a9eb34e6ac8ec1038683299390611f15a80c58f4c99141e2de761b9da648da2c"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P187": {
+      "edition": "1.15.1; 1.17",
+      "role": "STAR uniqueness filtering and within-cell-type pooling",
+      "use_summary": "The first procedure selected STAR alignments with MAPQ 255. A separate procedure removed flagged alignments, required qualifying pairs and pooled donor BAMs within cell type before peak calling.",
+      "components": [
+        "view",
+        "merge"
+      ],
+      "scope": "The paper reports nucleus-level duplicate removal before pooling. Keep donor and cell-type provenance in the merge inputs.",
+      "pmcid": "PMC12805840",
+      "doi": "10.1016/j.ajhg.2025.11.009",
+      "xml_sha256": "7dbc798c9834346d9395498d85b3c5d4885248e7f15eb34d3c77ccc41fe234e5",
+      "primary": {
+        "paragraph_index": 8,
+        "section": "Material and methods / Identification of singlet droplets and donor deconvolution",
+        "paragraph_sha256": "10930e94020231fce7c7c1eb06cf932b7a2bd4d06f00d915e61fa3669c3500d5"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 8,
+          "section": "Material and methods / Identification of singlet droplets and donor deconvolution",
+          "paragraph_sha256": "10930e94020231fce7c7c1eb06cf932b7a2bd4d06f00d915e61fa3669c3500d5"
+        },
+        {
+          "paragraph_index": 12,
+          "section": "Material and methods / Cell-type accessible chromatin regions",
+          "paragraph_sha256": "0074612cc7a74564dbf53627ccae7292e6898d80a8b2e4160be83765d942b3de"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P195": {
+      "edition": "1.9",
+      "role": "Preparing coordinate-indexable RNA alignments",
+      "use_summary": "SAMtools sorted HISAT2 output, converted it to BAM and indexed it for subsequent HTSeq counting.",
+      "components": [
+        "view",
+        "sort",
+        "index"
+      ],
+      "scope": "Counting and differential expression were downstream operations.",
+      "pmcid": "PMC11639096",
+      "doi": "10.1016/j.ajhg.2024.10.003",
+      "xml_sha256": "4fccad7f6d187f3b1195ea7b65ab9b044a80d33440a548954e6787ac13b95da8",
+      "primary": {
+        "paragraph_index": 19,
+        "section": "Material and methods / Transcriptome analysis / Differential expression",
+        "paragraph_sha256": "8ddda8ff0a0ba20f4446cb7e64b248b42a9603c4399783fc07b9db826593b327"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 19,
+          "section": "Material and methods / Transcriptome analysis / Differential expression",
+          "paragraph_sha256": "8ddda8ff0a0ba20f4446cb7e64b248b42a9603c4399783fc07b9db826593b327"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P198": {
+      "edition": "1.11",
+      "role": "Pooling haploid-cell PAR alignments per donor",
+      "use_summary": "SAMtools combined pseudoautosomal-region alignments across cells of the same donor. Sambamba then marked duplicates and FreeBayes called variants.",
+      "components": [
+        "merge"
+      ],
+      "scope": "The article states the pooling operation and omits the exact SAMtools subcommand.",
+      "pmcid": "PMC11568759",
+      "doi": "10.1016/j.ajhg.2024.09.005",
+      "xml_sha256": "c00fe16d9e42a3dd58df478207b86b0fbe70bfee6a4d0609b637c4c22080e1af",
+      "primary": {
+        "paragraph_index": 15,
+        "section": "Methods / Single-sperm sequencing",
+        "paragraph_sha256": "8d8785c53a087ff98eba096f3e2f9e4a4f1c475127a0860b99e1c991d4c031fc"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 15,
+          "section": "Methods / Single-sperm sequencing",
+          "paragraph_sha256": "8d8785c53a087ff98eba096f3e2f9e4a4f1c475127a0860b99e1c991d4c031fc"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P203": {
+      "edition": "1.29 as printed; edition unverified",
+      "role": "Removing low-MAPQ alignments",
+      "use_summary": "SAMtools removed human alignments below MAPQ 10. Picard performed duplicate removal.",
+      "components": [
+        "view"
+      ],
+      "scope": "The stated edition is retained verbatim. The adapter validates the current pinned runtime.",
+      "pmcid": "PMC11568756",
+      "doi": "10.1016/j.ajhg.2024.09.001",
+      "xml_sha256": "2d035da198a42fbfd1067cedca09c0fc77b108e5269d02af3481cebd8bd1d644",
+      "primary": {
+        "paragraph_index": 8,
+        "section": "Subjects and methods / Variant identification",
+        "paragraph_sha256": "23fb1e04bb008482a0ac8e72508ce78e2e3f00e89699fff52dd2c677b8526680"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 8,
+          "section": "Subjects and methods / Variant identification",
+          "paragraph_sha256": "23fb1e04bb008482a0ac8e72508ce78e2e3f00e89699fff52dd2c677b8526680"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P212": {
+      "edition": "1.9",
+      "role": "Quality control of human WGS alignments",
+      "use_summary": "SAMtools performed WGS quality checks before VerifyBamID compared sequencing and array data.",
+      "components": [],
+      "scope": "No individual BAM quality metric or SAMtools command is specified.",
+      "pmcid": "PMC12614742",
+      "doi": "10.1016/j.ajhg.2025.09.003",
+      "xml_sha256": "92008590eafb6a68abea130c2562bd521c2a12802c66d58289643b773eed00aa",
+      "primary": {
+        "paragraph_index": 8,
+        "section": "Methods / Study cohorts / FUSION",
+        "paragraph_sha256": "bf24bc7f3d74a0be82207caa76c42babfb2e5bea13a70abeaa69308f5bae8a3b"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 8,
+          "section": "Methods / Study cohorts / FUSION",
+          "paragraph_sha256": "bf24bc7f3d74a0be82207caa76c42babfb2e5bea13a70abeaa69308f5bae8a3b"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P217": {
+      "edition": "1.9",
+      "role": "BAM generation for long-read alignments",
+      "use_summary": "SAMtools generated BAM files from minimap2 alignments for visualization in IGV.",
+      "components": [
+        "view"
+      ],
+      "scope": "The article identifies the format conversion and omits individual options.",
+      "pmcid": "PMC11393691",
+      "doi": "10.1016/j.ajhg.2024.07.020",
+      "xml_sha256": "9860f0d9499a3fd0e9a4fabda90c1a207535b40ba08dd29e5873f3809dbddeab",
+      "primary": {
+        "paragraph_index": 16,
+        "section": "Subjects and methods / Sequencing of TMEM216 transcript from blood samples of individuals with TMEM216 c.−69G>T",
+        "paragraph_sha256": "8c858c934a510c7b8d7c5696158a98bd48380195b3285108700bd5102695f284"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 16,
+          "section": "Subjects and methods / Sequencing of TMEM216 transcript from blood samples of individuals with TMEM216 c.−69G>T",
+          "paragraph_sha256": "8c858c934a510c7b8d7c5696158a98bd48380195b3285108700bd5102695f284"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P223": {
+      "edition": null,
+      "role": "Duplicate removal from ATAC-seq alignments",
+      "use_summary": "SAMtools markdup identified and removed duplicates before MACS2 peak calling.",
+      "components": [
+        "markdup"
+      ],
+      "scope": "Use removal mode when comparing with the reported treatment of duplicates.",
+      "pmcid": "PMC11339655",
+      "doi": "10.1016/j.ajhg.2024.06.018",
+      "xml_sha256": "12a39771e280e2ac90433d9881faae4b4b3d11bde9e35070997f405b2409a342",
+      "primary": {
+        "paragraph_index": 13,
+        "section": "Subjects, material, and methods / Assay for transposase-accessible chromatin with high-throughput sequencing (ATAC-seq)",
+        "paragraph_sha256": "33f2163d97d3cdb6e45c8a88bb46f1190e2a4cd814cebb9958c0fb7ce70dd9b8"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 13,
+          "section": "Subjects, material, and methods / Assay for transposase-accessible chromatin with high-throughput sequencing (ATAC-seq)",
+          "paragraph_sha256": "33f2163d97d3cdb6e45c8a88bb46f1190e2a4cd814cebb9958c0fb7ce70dd9b8"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P229": {
+      "edition": null,
+      "role": "Duplicate removal and lane-level BAM merging",
+      "use_summary": "The authors removed PCR duplicates and combined lane-level BAM files into one file per individual after adding read groups.",
+      "components": [
+        "merge",
+        "markdup"
+      ],
+      "scope": "The exact duplicate command is unspecified. Confirm lane read groups and per-individual grouping before merging.",
+      "pmcid": "PMC13078719",
+      "doi": "10.1016/j.ajhg.2026.02.023",
+      "xml_sha256": "9fd25a19989d361f91180bd6a64ce9e9c9506acabca080bef5ba1db23eb1877b",
+      "primary": {
+        "paragraph_index": 10,
+        "section": "Subjects and methods / Read mapping and variant calling",
+        "paragraph_sha256": "8450f01172d8f0c32e8c7778f4385f90bfccfd39d63d2e82bff47df516a89f89"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 10,
+          "section": "Subjects and methods / Read mapping and variant calling",
+          "paragraph_sha256": "8450f01172d8f0c32e8c7778f4385f90bfccfd39d63d2e82bff47df516a89f89"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P235": {
+      "edition": "1.19",
+      "role": "Dependency of Locityper genotyping",
+      "use_summary": "SAMtools was named as a dependency of Locityper for MUC5AC and MUC5B genotyping.",
+      "components": [],
+      "scope": "The paper does not specify a separate SAMtools invocation.",
+      "pmcid": "PMC11344006",
+      "doi": "10.1016/j.ajhg.2024.06.007",
+      "xml_sha256": "20c83444997cdaf2df0fa3c4774c3ff01f898ece45ec04463618a0ec5268ffe1",
+      "primary": {
+        "paragraph_index": 11,
+        "section": "Material and methods / Genotyping of MUC5AC haplogroups in 1KG populations using Locityper",
+        "paragraph_sha256": "33b3ab9ba6d9b12b141d88dd97c2d2d4ee1eb5462be7498393e47fbd3935561c"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 11,
+          "section": "Material and methods / Genotyping of MUC5AC haplogroups in 1KG populations using Locityper",
+          "paragraph_sha256": "33b3ab9ba6d9b12b141d88dd97c2d2d4ee1eb5462be7498393e47fbd3935561c"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P247": {
+      "edition": "1.21",
+      "role": "Dependency in Locityper evaluations",
+      "use_summary": "The authors reported SAMtools among the dependencies used in their Locityper evaluations.",
+      "components": [],
+      "scope": "The cited edition belongs to the dependency. The pipeline is needed to assign its internal commands.",
+      "pmcid": "PMC12597825",
+      "doi": "10.1038/s41588-025-02362-4",
+      "xml_sha256": "3424ff42c2a02975a58df7a566c74b39db78eecd4b194f35ce75c4ed4c3a450b",
+      "primary": {
+        "paragraph_index": 86,
+        "section": "Methods / Benchmarking Locityper",
+        "paragraph_sha256": "2bfdfdc2a5c9cdf4fb33b69f8f82c684fe313a448b8cdac132df7fff13c81102"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 86,
+          "section": "Methods / Benchmarking Locityper",
+          "paragraph_sha256": "2bfdfdc2a5c9cdf4fb33b69f8f82c684fe313a448b8cdac132df7fff13c81102"
+        }
+      ],
+      "attribution": "methods"
+    }
+  },
+  "individual_reviews_added": 46,
+  "newly_identified_declaration": "P082",
+  "merge_papers": [
+    "P013",
+    "P045",
+    "P073",
+    "P110",
+    "P138",
+    "P187",
+    "P198",
+    "P229"
+  ],
+  "totals": {
+    "papers": 250,
+    "named_labels": 456,
+    "provider_definitions": 495,
+    "observations": 2752,
+    "reviewed_uses": 2199,
+    "pending_uses": 553,
+    "scoped_families": 213,
+    "native": 40,
+    "upstream": 173,
+    "missing_labels": 224,
+    "whole_goal_complete": false
+  }
+}
