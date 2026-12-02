@@ -10,6 +10,8 @@ The inventory still lists 224 missing tool labels.
 The native `column-normality` command implements four normality tests used in Prism. Its statistics and reported probabilities matched all 12 comparisons in the Babraham Institute’s published Prism worked examples. Each of the 47 papers that used Prism now has a description of its specific use and the available operation. Forty-four reviews were added. Seven papers explicitly attributed a named normality test to Prism and two described normality testing alongside other software. Graphing, model fitting and outlier detection have separate entries in the paper crosswalk.
 [Command and reporting limits](../column-normality.md) · [Paper crosswalk](prism-columns/SOURCE-ROLES.json) · [Worked comparisons](prism-columns/QUALIFICATION.json) · [Reference recovery](prism-columns/REFERENCE-GCS.json)
 
+Removing the seven Prism build and validation entries increased free space by 760,283,136 bytes (760 MB). Both versioned reference workbooks were read back in full through the authorized Linux host. [Cleanup receipt](prism-columns/CLEANUP.json)
+
 The preceding native command, `scarches-transfer`, computes cell labels and Euclidean uncertainty from shared latent coordinates. On a public PBMC control it matched all 9,100 neighbor identities and 840 label calls from the paper-cited scArches source. P083 used these uncertainty scores. P085 and P093 used scArches for model mapping and have separate classifier requirements.
 [Command, warnings and three reviewed paper roles](../scarches-transfer.md) · [PBMC comparison](scarches-transfer/QUALIFICATION.json)
 
