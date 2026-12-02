@@ -56,15 +56,38 @@ authentication. Whole upstream package/author recipes/biological validation and
 full goal are not complete. First-attempt source-constructor refusal remains
 historical, with zero credit for that successful PBMC prefix.
 
-Next: finish catalog preservation/UI checks and nonforce publication to
-robbyjo/OmicsMatic main, then finish mandatory per-feature cleanup BEFORE starting
-the next tool. Remove obsolete compiler/test/log/control-copy/cache/reference
-stages after retained source and complete GCS generations are verified. Preserve
-required provider, all45 outer tracked edits, seven worktrees, four protected older
-files and unrelated jobs. The completed intermediate cleanup recovered2598621184
-Linux bytes and3866624 Windows bytes; see INTERMEDIATE-CLEANUP receipts. Full
-end-of-feature cleanup remains pending. Old PID snapshots in historical
-checkpoints must never authorize process actions.
+Catalog admission, all14 preservation tests, full250-source replay, all1015
+checksums and desktop/mobile rendered warnings passed. The exact selected source
+was published nonforce to robbyjo/OmicsMatic main at
+`b3cc6f1269e5eb9c29d07c640d6b8eca85708ade` (authenticated robbyjo).
+Development literature reports remain excluded by pages.yml; no release/tag.
+
+**Per-feature cleanup is complete.** Linux removed24 explicitly bounded targets,
+59617042486 logical bytes, with59620179968 measured free-space gain. Windows
+removed34 targets,23425361205 logical bytes, with23454728192 measured gain.
+Combined measured gain for final cleanup:83074908160bytes (83.1GB decimal), in
+addition to the earlier intermediate cleanup. Read
+[Linux receipt](azimuth051-runtime-validation/LINUX-FEATURE-CLEANUP.json) and
+[Windows receipt](azimuth051-runtime-validation/WINDOWS-FEATURE-CLEANUP.json).
+All obsolete Azimuth compiler outputs, portable control copies, complete original
+software-control runs, test/browser outputs, download caches, extracted query
+stages and inactive reference copies named in those receipts were removed.
+There are no active Azimuth mapping jobs. No process was stopped. All15 GCS
+reference generations were rechecked against prior complete readback before
+retirement; every local selected reference byte matched. Required private
+R/GSL and shared libraries remain unchanged, with full bound44330-file inventory
+verified before/after. Retain runtime/locks, small unique setup/SSH source helpers,
+frozen primary XML cache, all45 outer tracked edits, seven worktrees and four
+protected older files. No software outputs were archived as study evidence.
+Rebuild published source and restore exact generation-pinned references to NEW
+paths to rerun; actual user-study producing JARs/results remain distinct.
+
+Next: continue feasible high-impact missing families and the651 pending use
+reviews, using the current209-family authority as predecessor. Preserve the fixed
+cohort/window and every prior review/raw field. Scope original commands and
+source roles before implementation; no inferred author editions or biology.
+The previous minfi feature cleanup below is complete and must not be repeated.
+Old PID snapshots in historical checkpoints never authorize process actions.
 
 FINEMAP additional-license decision remains unresolved: do not download/run it.
 Cell Ranger/ARC remain excluded; MaxQuant runtime stays skipped/pending. No new

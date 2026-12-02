@@ -79,7 +79,15 @@ bytes/warnings remain retained. Actual study results require their producing JAR
 
 No release, tag or development literature Pages publication is part of this work.
 
-Intermediate cleanup removed verified obsolete stages/caches, recovering
-2598621184 measured bytes on Linux and3866624 bytes on Windows. No process
-was stopped; complete runtime binding, all outer changes and protected files
-remain intact. Full feature cleanup will follow complete validation/publication.
+Feature validation and publication are complete; mandatory final cleanup removed
+obsolete software build/test/control copies and inactive reference/download stages,
+recovering59620179968 measured bytes on Linux and23454728192 on Windows
+(83.1GB combined), in addition to prior intermediate cleanup. See
+[Linux cleanup receipt](literature/azimuth051-runtime-validation/LINUX-FEATURE-CLEANUP.json)
+and [Windows cleanup receipt](literature/azimuth051-runtime-validation/WINDOWS-FEATURE-CLEANUP.json).
+No process was stopped; required R/GSL provider, complete runtime binding, shared
+libraries, original study inputs, outer edits and protected files remain intact.
+All selected local reference payloads byte-matched exact immutable GCS generations
+whose prior full readback was rechecked. No active mapping jobs or obsolete test
+bundles remain. Rebuild retained source and restore exact GCS generations to NEW
+paths when rerunning public software controls; do not archive disposable outputs.
