@@ -40771,9 +40771,9 @@
     "name": "GraphPad Prism",
     "pattern": "(?:(?<![A-Za-z0-9_])(?:GraphPad(?:\\s*Prism)?|Prism\\s+(?:v\\.?\\s*|version\\s*)?\\d+(?:\\.\\d+)*)(?![A-Za-z0-9_])|(?<![A-Za-z0-9_])Prism(?![A-Za-z0-9_]))",
     "role": "Statistical analysis and figure generation",
-    "current_coverage": "missing",
-    "existing_source": "",
-    "coverage_note": "Source coverage includes the individually reviewed bare Prism mention in P215. Separate native Tukey-Kramer/Dunn components exist; remaining models, historical settings and whole Prism workflows are not established.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/ColumnNormalityCli.java",
+    "coverage_note": "Native Java runs four Prism-style column or residual normality tests. The 47 reviewed papers also report group comparisons, models and plots. Each paper lists its own method and scope.",
     "paper_count": 47,
     "papers": [
       "P001",
@@ -40824,15 +40824,629 @@
       "P230",
       "P232"
     ],
-    "implementation_status": "missing",
-    "implementation_source": "",
-    "implementation_scope": "Prism family remains missing: separate current-source native Tukey-Kramer and independent Dunn components do not supply all cited statistical models, historical defaults, GUI workflows or author analyses. P215 specifies two-sided unpaired tests on replicate-average measurements but no numeric Prism edition or variance assumption. Read PRISM_SOURCE_CATALOG.md.",
-    "validation_note": "All 250 frozen primary XML hashes checked; 47 Prism paper-family uses detected. One reviewed observation and four supporting P215 pointers are appended; every earlier observation/review and unrelated family are preserved. This is a source correction, not a new scientific-engine or vendor-runtime qualification.",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/ColumnNormalityCli.java",
+    "implementation_scope": "Native Java runs four Prism-style column or residual normality tests. The 47 reviewed papers also report group comparisons, models and plots. Each paper lists its own method and scope.",
+    "validation_note": "All four statistics and probabilities agreed with published Prism examples at display precision. The software control covers normality testing.",
     "source_roles_reviewed": 3,
     "new_scoped_integration_credit": 0,
     "whole_tool_qualified": false,
     "whole_paper_reproduced": false,
-    "paper_exact_unknown_settings_available": false
+    "paper_exact_unknown_settings_available": false,
+    "source_review_qualification": "docs/literature/prism-columns/SOURCE-ROLES.json",
+    "workflow_qualification": "docs/literature/prism-columns/QUALIFICATION.json",
+    "paper_role_coverage": {
+      "P001": "The Prism paragraph leaves the statistical test unspecified.",
+      "P005": "Identify the panel, paired observations and specific contrast family before selecting a test.",
+      "P006": "Panel-specific inputs and the chosen normality test are required. The paper also names t, Mann–Whitney, one- and two-way ANOVA and multiple-comparison alternatives. Native normality options for the named methods: dagostino, anderson, shapiro, lilliefors.",
+      "P012": "Match the reported edition and test to its assay. The general 9.0 statement does not resolve every panel.",
+      "P018": "The normality procedure is unnamed. The authors assign proportion tests to MATLAB and point to Supplementary Table 7 for individual analyses.",
+      "P020": "Recover the repeated observations, missingness and contrast definitions before reconstructing the longitudinal analysis.",
+      "P026": "Identify the panel and control group. The article reports more than one software edition.",
+      "P027": "The factorial model and its Tukey contrasts must be specified for each panel.",
+      "P029": "Retain the distinct input transformations and correction families. The general software list also includes Excel.",
+      "P031": "Keep panel-specific inference separate from graph production and from DESeq2.",
+      "P034": "Use participant matching and the stated repeated-measures correction when reconstructing multi-group comparisons.",
+      "P038": "Retain the distinction between regions of interest and biological replicates. The outlier procedure and its settings affect downstream tests.",
+      "P040": "The ABI Prism instrument is a different product. Preserve the preceding individual review.",
+      "P044": "The paragraph does not identify which program produced each test.",
+      "P048": "The figure legends determine the actual comparison and test. The numerical cutoff for choosing the normality test is unreported. Native normality options for the named methods: dagostino, shapiro.",
+      "P051": "This paragraph gives the vendor name without a product edition. Check figure-specific exceptions. Native normality options for the named methods: dagostino.",
+      "P052": "The Prism paragraph does not name a particular test or plotting specification.",
+      "P057": "The software statement leaves the precise statistical procedure unspecified.",
+      "P062": "The generalized estimating equations and separate linear regressions are attributed to Python packages. Preserve pairing for observations from the same subject. Native normality options for the named methods: shapiro.",
+      "P063": "The paper does not assign each test or graph to a single program. Native normality options for the named methods: shapiro.",
+      "P074": "Average or otherwise account for technical duplicates according to the original design before testing paired biological observations.",
+      "P075": "The program used for each individual test is unresolved. Preserve both pairing and the reported survival weighting. Native normality options for the named methods: shapiro.",
+      "P080": "Use the cited panel to choose the design, comparison and correction; the paper does not prescribe a single test across panels.",
+      "P081": "The reported Prism role is visualization. The bandwidth and original plot settings are unreported.",
+      "P082": "The list gives an edition but no uniquely attributed Prism operation. Preserve the preceding individual review.",
+      "P087": "BayesPrism deconvolution and its new.prism function are separate R operations. Retain the panel design when assigning subsequent tests. Native normality options for the named methods: shapiro.",
+      "P098": "The broader software list includes R, Python and Excel. Use the panel-specific Prism assignments.",
+      "P100": "Use the biological replicate definition supplied for the corresponding experiment.",
+      "P124": "The methods do not allocate those tests or plots to specific programs.",
+      "P133": "Fiji performed the densitometry. Reproducing the fit requires the input concentrations, signal, parameter constraints and objective; the ANOVA software is not separately identified.",
+      "P145": "The paragraph specifies dataset-dependent rules without assigning each routine to a program.",
+      "P151": "Keep the experiment identifier and the fixed versus random effects when combining experiments.",
+      "P158": "Normality was assumed. Figure legends and Supplementary Table 3 define the test and biological unit for each panel.",
+      "P163": "The software statement leaves individual test assignments open.",
+      "P172": "The methods give sidedness, independence and significance level without identifying a named test.",
+      "P174": "The survival methods name log-rank and a Breslow–Wilcoxon test together. Preserve the reported weighting ambiguity and the individual experiment units.",
+      "P188": "The program responsible for each comparison and the variance assumption for t tests are unspecified.",
+      "P189": "Keep independent samples distinct from repeat experiments. The source does not specify every follow-up contrast. Native normality options for the named methods: shapiro.",
+      "P196": "The multiple-comparison family within an analysis and the outer set of tests need separate definitions.",
+      "P197": "The software description does not identify the version or a distinct variance correction.",
+      "P215": "Biological replicate averages are the reported units. Preserve the preceding individual review and its supporting paragraphs.",
+      "P218": "Retain the within-experiment normalization and the original experimental units.",
+      "P223": "The software list does not determine which endpoints or plots were handled by Prism.",
+      "P226": "Match the edition, normalization and comparison family to the relevant panel. Some version 10 adjusted comparisons leave the adjustment unnamed. Native normality options for the named methods: shapiro.",
+      "P228": "Panel-specific exceptions and sample sizes must be retained. The paper does not state which normality test was used.",
+      "P230": "The Prism sentence does not identify its specific test. Keep the proteomics processing assigned to Perseus.",
+      "P232": "Prism provided the display. The prediction algorithm and its input processing belong to SignalP."
+    },
+    "paper_role_qualification": {
+      "P001": {
+        "operation": "Quantification",
+        "reported_edition": "unreported",
+        "named_normality_tests": [],
+        "attribution": null,
+        "candidate_method_components": [],
+        "remaining_scope": "The Prism paragraph leaves the statistical test unspecified.",
+        "author_data_reproduced": false
+      },
+      "P005": {
+        "operation": "Repeated measurements",
+        "reported_edition": "8",
+        "named_normality_tests": [],
+        "attribution": null,
+        "candidate_method_components": [
+          "wilcoxonRankSum"
+        ],
+        "remaining_scope": "Identify the panel, paired observations and specific contrast family before selecting a test.",
+        "author_data_reproduced": false
+      },
+      "P006": {
+        "operation": "Normality, comparisons and survival plots",
+        "reported_edition": "9",
+        "named_normality_tests": [
+          "dagostino",
+          "anderson",
+          "shapiro",
+          "lilliefors"
+        ],
+        "attribution": "direct or vendor-named",
+        "candidate_method_components": [
+          "studentT",
+          "oneWayAnova",
+          "wilcoxonRankSum",
+          "tukey",
+          "dunnett"
+        ],
+        "remaining_scope": "Panel-specific inputs and the chosen normality test are required. The paper also names t, Mann–Whitney, one- and two-way ANOVA and multiple-comparison alternatives. Native normality options for the named methods: dagostino, anderson, shapiro, lilliefors.",
+        "author_data_reproduced": false
+      },
+      "P012": {
+        "operation": "Multiple assay statistics",
+        "reported_edition": "8.4.3; 9.2.0; 9.0.0/9.0",
+        "named_normality_tests": [],
+        "attribution": null,
+        "candidate_method_components": [
+          "studentT"
+        ],
+        "remaining_scope": "Match the reported edition and test to its assay. The general 9.0 statement does not resolve every panel.",
+        "author_data_reproduced": false
+      },
+      "P018": {
+        "operation": "Group and nested analyses",
+        "reported_edition": "8.4.3 and 10",
+        "named_normality_tests": [],
+        "attribution": null,
+        "candidate_method_components": [
+          "wilcoxonSignedRank"
+        ],
+        "remaining_scope": "The normality procedure is unnamed. The authors assign proportion tests to MATLAB and point to Supplementary Table 7 for individual analyses.",
+        "author_data_reproduced": false
+      },
+      "P020": {
+        "operation": "Longitudinal comparisons",
+        "reported_edition": "10.4.1",
+        "named_normality_tests": [],
+        "attribution": null,
+        "candidate_method_components": [
+          "pairedT",
+          "oneWayAnova",
+          "wilcoxonSignedRank"
+        ],
+        "remaining_scope": "Recover the repeated observations, missingness and contrast definitions before reconstructing the longitudinal analysis.",
+        "author_data_reproduced": false
+      },
+      "P026": {
+        "operation": "Independent group comparisons",
+        "reported_edition": "9 and 10",
+        "named_normality_tests": [],
+        "attribution": null,
+        "candidate_method_components": [
+          "studentT",
+          "oneWayAnova",
+          "dunnett"
+        ],
+        "remaining_scope": "Identify the panel and control group. The article reports more than one software edition.",
+        "author_data_reproduced": false
+      },
+      "P027": {
+        "operation": "Group comparisons",
+        "reported_edition": "10",
+        "named_normality_tests": [],
+        "attribution": null,
+        "candidate_method_components": [
+          "studentT"
+        ],
+        "remaining_scope": "The factorial model and its Tukey contrasts must be specified for each panel.",
+        "author_data_reproduced": false
+      },
+      "P029": {
+        "operation": "Proteomic comparisons and group tests",
+        "reported_edition": "9 and 10.3.1",
+        "named_normality_tests": [],
+        "attribution": null,
+        "candidate_method_components": [
+          "studentT",
+          "oneWayAnova",
+          "dunnett"
+        ],
+        "remaining_scope": "Retain the distinct input transformations and correction families. The general software list also includes Excel.",
+        "author_data_reproduced": false
+      },
+      "P031": {
+        "operation": "Group comparisons and graphing",
+        "reported_edition": "7.04",
+        "named_normality_tests": [],
+        "attribution": null,
+        "candidate_method_components": [
+          "studentT",
+          "oneWayAnova"
+        ],
+        "remaining_scope": "Keep panel-specific inference separate from graph production and from DESeq2.",
+        "author_data_reproduced": false
+      },
+      "P034": {
+        "operation": "Repeated-measures and correlation tests",
+        "reported_edition": "10.1.2",
+        "named_normality_tests": [],
+        "attribution": null,
+        "candidate_method_components": [
+          "wilcoxonRankSum",
+          "correlation"
+        ],
+        "remaining_scope": "Use participant matching and the stated repeated-measures correction when reconstructing multi-group comparisons.",
+        "author_data_reproduced": false
+      },
+      "P038": {
+        "operation": "Welch tests, ANOVA and outliers",
+        "reported_edition": "10.4.0",
+        "named_normality_tests": [],
+        "attribution": null,
+        "candidate_method_components": [
+          "studentT"
+        ],
+        "remaining_scope": "Retain the distinction between regions of interest and biological replicates. The outlier procedure and its settings affect downstream tests.",
+        "author_data_reproduced": false
+      },
+      "P040": {
+        "operation": "Assay statistics and survival",
+        "reported_edition": "10",
+        "named_normality_tests": [],
+        "attribution": null,
+        "candidate_method_components": [
+          "studentT",
+          "pairedT",
+          "wilcoxonRankSum",
+          "wilcoxonSignedRank"
+        ],
+        "remaining_scope": "The ABI Prism instrument is a different product. Preserve the preceding individual review.",
+        "author_data_reproduced": false
+      },
+      "P044": {
+        "operation": "Shared statistical analysis",
+        "reported_edition": "9.5",
+        "named_normality_tests": [],
+        "attribution": null,
+        "candidate_method_components": [
+          "studentT",
+          "correlation"
+        ],
+        "remaining_scope": "The paragraph does not identify which program produced each test.",
+        "author_data_reproduced": false
+      },
+      "P048": {
+        "operation": "Normality and group comparisons",
+        "reported_edition": "10",
+        "named_normality_tests": [
+          "dagostino",
+          "shapiro"
+        ],
+        "attribution": "direct or vendor-named",
+        "candidate_method_components": [
+          "studentT",
+          "pairedT",
+          "oneWayAnova",
+          "wilcoxonRankSum",
+          "kruskalWallis",
+          "dunn"
+        ],
+        "remaining_scope": "The figure legends determine the actual comparison and test. The numerical cutoff for choosing the normality test is unreported. Native normality options for the named methods: dagostino, shapiro.",
+        "author_data_reproduced": false
+      },
+      "P051": {
+        "operation": "Normality and group comparisons",
+        "reported_edition": "unreported; article says GraphPad software",
+        "named_normality_tests": [
+          "dagostino"
+        ],
+        "attribution": "direct or vendor-named",
+        "candidate_method_components": [
+          "studentT",
+          "oneWayAnova",
+          "tukey"
+        ],
+        "remaining_scope": "This paragraph gives the vendor name without a product edition. Check figure-specific exceptions. Native normality options for the named methods: dagostino.",
+        "author_data_reproduced": false
+      },
+      "P052": {
+        "operation": "Numerical analysis and visualization",
+        "reported_edition": "unreported",
+        "named_normality_tests": [],
+        "attribution": null,
+        "candidate_method_components": [],
+        "remaining_scope": "The Prism paragraph does not name a particular test or plotting specification.",
+        "author_data_reproduced": false
+      },
+      "P057": {
+        "operation": "Visualization and assay statistics",
+        "reported_edition": "10.1.2",
+        "named_normality_tests": [],
+        "attribution": null,
+        "candidate_method_components": [],
+        "remaining_scope": "The software statement leaves the precise statistical procedure unspecified.",
+        "author_data_reproduced": false
+      },
+      "P062": {
+        "operation": "Normality and paired or independent comparisons",
+        "reported_edition": "10",
+        "named_normality_tests": [
+          "shapiro"
+        ],
+        "attribution": "direct or vendor-named",
+        "candidate_method_components": [
+          "studentT",
+          "pairedT",
+          "oneWayAnova",
+          "wilcoxonRankSum",
+          "tukey"
+        ],
+        "remaining_scope": "The generalized estimating equations and separate linear regressions are attributed to Python packages. Preserve pairing for observations from the same subject. Native normality options for the named methods: shapiro.",
+        "author_data_reproduced": false
+      },
+      "P063": {
+        "operation": "Shared statistical analysis and visualization",
+        "reported_edition": "10.4",
+        "named_normality_tests": [
+          "shapiro"
+        ],
+        "attribution": "shared software list",
+        "candidate_method_components": [
+          "wilcoxonSignedRank",
+          "correlation"
+        ],
+        "remaining_scope": "The paper does not assign each test or graph to a single program. Native normality options for the named methods: shapiro.",
+        "author_data_reproduced": false
+      },
+      "P074": {
+        "operation": "Paired comparisons",
+        "reported_edition": "10",
+        "named_normality_tests": [],
+        "attribution": null,
+        "candidate_method_components": [
+          "pairedT"
+        ],
+        "remaining_scope": "Average or otherwise account for technical duplicates according to the original design before testing paired biological observations.",
+        "author_data_reproduced": false
+      },
+      "P075": {
+        "operation": "Shared statistical analysis",
+        "reported_edition": "unreported",
+        "named_normality_tests": [
+          "shapiro"
+        ],
+        "attribution": "shared software list",
+        "candidate_method_components": [
+          "studentT",
+          "pairedT",
+          "wilcoxonRankSum",
+          "wilcoxonSignedRank"
+        ],
+        "remaining_scope": "The program used for each individual test is unresolved. Preserve both pairing and the reported survival weighting. Native normality options for the named methods: shapiro.",
+        "author_data_reproduced": false
+      },
+      "P080": {
+        "operation": "Figure-specific group comparisons",
+        "reported_edition": "11.0.2",
+        "named_normality_tests": [],
+        "attribution": null,
+        "candidate_method_components": [
+          "studentT",
+          "pairedT",
+          "oneWayAnova",
+          "dunnett"
+        ],
+        "remaining_scope": "Use the cited panel to choose the design, comparison and correction; the paper does not prescribe a single test across panels.",
+        "author_data_reproduced": false
+      },
+      "P081": {
+        "operation": "Violin plots",
+        "reported_edition": "9",
+        "named_normality_tests": [],
+        "attribution": null,
+        "candidate_method_components": [],
+        "remaining_scope": "The reported Prism role is visualization. The bandwidth and original plot settings are unreported.",
+        "author_data_reproduced": false
+      },
+      "P082": {
+        "operation": "Software inventory",
+        "reported_edition": "9.3.1",
+        "named_normality_tests": [],
+        "attribution": null,
+        "candidate_method_components": [],
+        "remaining_scope": "The list gives an edition but no uniquely attributed Prism operation. Preserve the preceding individual review.",
+        "author_data_reproduced": false
+      },
+      "P087": {
+        "operation": "Experimental statistics",
+        "reported_edition": "10",
+        "named_normality_tests": [
+          "shapiro"
+        ],
+        "attribution": "direct or vendor-named",
+        "candidate_method_components": [],
+        "remaining_scope": "BayesPrism deconvolution and its new.prism function are separate R operations. Retain the panel design when assigning subsequent tests. Native normality options for the named methods: shapiro.",
+        "author_data_reproduced": false
+      },
+      "P098": {
+        "operation": "Group and survival comparisons",
+        "reported_edition": "10",
+        "named_normality_tests": [],
+        "attribution": null,
+        "candidate_method_components": [
+          "studentT",
+          "oneWayAnova",
+          "tukey"
+        ],
+        "remaining_scope": "The broader software list includes R, Python and Excel. Use the panel-specific Prism assignments.",
+        "author_data_reproduced": false
+      },
+      "P100": {
+        "operation": "Group comparisons and plots",
+        "reported_edition": "10.4.2",
+        "named_normality_tests": [],
+        "attribution": null,
+        "candidate_method_components": [
+          "studentT"
+        ],
+        "remaining_scope": "Use the biological replicate definition supplied for the corresponding experiment.",
+        "author_data_reproduced": false
+      },
+      "P124": {
+        "operation": "Shared statistical analysis and visualization",
+        "reported_edition": "9.0.2",
+        "named_normality_tests": [],
+        "attribution": null,
+        "candidate_method_components": [],
+        "remaining_scope": "The methods do not allocate those tests or plots to specific programs.",
+        "author_data_reproduced": false
+      },
+      "P133": {
+        "operation": "Binding-curve fit",
+        "reported_edition": "unreported",
+        "named_normality_tests": [],
+        "attribution": null,
+        "candidate_method_components": [],
+        "remaining_scope": "Fiji performed the densitometry. Reproducing the fit requires the input concentrations, signal, parameter constraints and objective; the ANOVA software is not separately identified.",
+        "author_data_reproduced": false
+      },
+      "P145": {
+        "operation": "Shared statistical analysis and outlier screening",
+        "reported_edition": "11.0",
+        "named_normality_tests": [],
+        "attribution": null,
+        "candidate_method_components": [],
+        "remaining_scope": "The paragraph specifies dataset-dependent rules without assigning each routine to a program.",
+        "author_data_reproduced": false
+      },
+      "P151": {
+        "operation": "Single- and multiple-experiment comparisons",
+        "reported_edition": "unreported",
+        "named_normality_tests": [],
+        "attribution": null,
+        "candidate_method_components": [
+          "studentT"
+        ],
+        "remaining_scope": "Keep the experiment identifier and the fixed versus random effects when combining experiments.",
+        "author_data_reproduced": false
+      },
+      "P158": {
+        "operation": "Figure-specific statistics",
+        "reported_edition": "9",
+        "named_normality_tests": [],
+        "attribution": null,
+        "candidate_method_components": [
+          "studentT",
+          "oneWayAnova",
+          "tukey"
+        ],
+        "remaining_scope": "Normality was assumed. Figure legends and Supplementary Table 3 define the test and biological unit for each panel.",
+        "author_data_reproduced": false
+      },
+      "P163": {
+        "operation": "Shared statistical analysis",
+        "reported_edition": "9.5",
+        "named_normality_tests": [],
+        "attribution": null,
+        "candidate_method_components": [],
+        "remaining_scope": "The software statement leaves individual test assignments open.",
+        "author_data_reproduced": false
+      },
+      "P172": {
+        "operation": "Unpaired comparisons",
+        "reported_edition": "9",
+        "named_normality_tests": [],
+        "attribution": null,
+        "candidate_method_components": [],
+        "remaining_scope": "The methods give sidedness, independence and significance level without identifying a named test.",
+        "author_data_reproduced": false
+      },
+      "P174": {
+        "operation": "Behavioral, survival and group analyses",
+        "reported_edition": "6",
+        "named_normality_tests": [],
+        "attribution": null,
+        "candidate_method_components": [
+          "oneWayAnova"
+        ],
+        "remaining_scope": "The survival methods name log-rank and a Breslow–Wilcoxon test together. Preserve the reported weighting ambiguity and the individual experiment units.",
+        "author_data_reproduced": false
+      },
+      "P188": {
+        "operation": "Shared two-group comparisons",
+        "reported_edition": "unreported",
+        "named_normality_tests": [],
+        "attribution": null,
+        "candidate_method_components": [
+          "studentT",
+          "wilcoxonRankSum"
+        ],
+        "remaining_scope": "The program responsible for each comparison and the variance assumption for t tests are unspecified.",
+        "author_data_reproduced": false
+      },
+      "P189": {
+        "operation": "Normality and group comparisons",
+        "reported_edition": "9",
+        "named_normality_tests": [
+          "shapiro"
+        ],
+        "attribution": "direct or vendor-named",
+        "candidate_method_components": [
+          "studentT",
+          "oneWayAnova",
+          "wilcoxonRankSum",
+          "kruskalWallis"
+        ],
+        "remaining_scope": "Keep independent samples distinct from repeat experiments. The source does not specify every follow-up contrast. Native normality options for the named methods: shapiro.",
+        "author_data_reproduced": false
+      },
+      "P196": {
+        "operation": "Parametric and rank-based group tests",
+        "reported_edition": "10 for Windows",
+        "named_normality_tests": [],
+        "attribution": null,
+        "candidate_method_components": [
+          "studentT",
+          "oneWayAnova",
+          "wilcoxonRankSum",
+          "kruskalWallis",
+          "dunn"
+        ],
+        "remaining_scope": "The multiple-comparison family within an analysis and the outer set of tests need separate definitions.",
+        "author_data_reproduced": false
+      },
+      "P197": {
+        "operation": "Unpaired group comparisons",
+        "reported_edition": "unreported",
+        "named_normality_tests": [],
+        "attribution": null,
+        "candidate_method_components": [
+          "studentT"
+        ],
+        "remaining_scope": "The software description does not identify the version or a distinct variance correction.",
+        "author_data_reproduced": false
+      },
+      "P215": {
+        "operation": "Replicate-level t tests",
+        "reported_edition": "unreported; described as latest",
+        "named_normality_tests": [],
+        "attribution": null,
+        "candidate_method_components": [
+          "studentT"
+        ],
+        "remaining_scope": "Biological replicate averages are the reported units. Preserve the preceding individual review and its supporting paragraphs.",
+        "author_data_reproduced": false
+      },
+      "P218": {
+        "operation": "One-way group comparisons",
+        "reported_edition": "9",
+        "named_normality_tests": [],
+        "attribution": null,
+        "candidate_method_components": [
+          "oneWayAnova",
+          "tukey"
+        ],
+        "remaining_scope": "Retain the within-experiment normalization and the original experimental units.",
+        "author_data_reproduced": false
+      },
+      "P223": {
+        "operation": "Shared analysis and display",
+        "reported_edition": "10",
+        "named_normality_tests": [],
+        "attribution": null,
+        "candidate_method_components": [],
+        "remaining_scope": "The software list does not determine which endpoints or plots were handled by Prism.",
+        "author_data_reproduced": false
+      },
+      "P226": {
+        "operation": "Normality, group comparisons and plots",
+        "reported_edition": "8 and 10",
+        "named_normality_tests": [
+          "shapiro"
+        ],
+        "attribution": "direct or vendor-named",
+        "candidate_method_components": [
+          "oneWayAnova",
+          "tukey"
+        ],
+        "remaining_scope": "Match the edition, normalization and comparison family to the relevant panel. Some version 10 adjusted comparisons leave the adjustment unnamed. Native normality options for the named methods: shapiro.",
+        "author_data_reproduced": false
+      },
+      "P228": {
+        "operation": "Welch, rank and multi-group tests",
+        "reported_edition": "9.0",
+        "named_normality_tests": [],
+        "attribution": null,
+        "candidate_method_components": [
+          "studentT",
+          "oneWayAnova",
+          "wilcoxonRankSum"
+        ],
+        "remaining_scope": "Panel-specific exceptions and sample sizes must be retained. The paper does not state which normality test was used.",
+        "author_data_reproduced": false
+      },
+      "P230": {
+        "operation": "Experimental statistics",
+        "reported_edition": "9.5.0",
+        "named_normality_tests": [],
+        "attribution": null,
+        "candidate_method_components": [],
+        "remaining_scope": "The Prism sentence does not identify its specific test. Keep the proteomics processing assigned to Perseus.",
+        "author_data_reproduced": false
+      },
+      "P232": {
+        "operation": "Prediction visualization",
+        "reported_edition": "9.5.1",
+        "named_normality_tests": [],
+        "attribution": null,
+        "candidate_method_components": [],
+        "remaining_scope": "Prism provided the display. The prediction algorithm and its input processing belong to SignalP.",
+        "author_data_reproduced": false
+      }
+    }
   },
   {
     "id": "qupath",

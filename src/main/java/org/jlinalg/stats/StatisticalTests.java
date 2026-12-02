@@ -1000,6 +1000,13 @@ public final class StatisticalTests {
         if (x.length > 5000) {
             throw new IllegalArgumentException("Shapiro-Wilk supports 3 to 5000 observations");
         }
+        Arrays.sort(x);
+        if (x[0] == x[x.length - 1]) throw new IllegalArgumentException("Shapiro-Wilk requires distinct values");
+        // W is invariant to units and location. Normalize the private copy
+        // before JDistlib forms its range and sums the ordered observations.
+        int exponent = Math.getExponent(Math.max(Math.abs(x[0]), Math.abs(x[x.length - 1])));
+        double center = Math.scalb(x[x.length / 2], -exponent);
+        for (int i = 0; i < x.length; i++) x[i] = Math.scalb(x[i], -exponent) - center;
         double statistic = NormalityTest.shapiro_wilk_statistic(x);
         double pValue = NormalityTest.shapiro_wilk_pvalue(statistic, x.length);
         return result("Shapiro-Wilk normality test", "W", statistic, Map.of(),

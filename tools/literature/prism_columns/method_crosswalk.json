@@ -1,0 +1,166 @@
+{
+  "methods": {
+    "studentT": "StatisticalTests.studentT (one-sample or independent groups; declare equal variances or Welch for an independent contrast)",
+    "pairedT": "StatisticalTests.pairedT (requires original pairs)",
+    "oneWayAnova": "StatisticalTests.oneWayAnova (independent groups; ordinary or Welch, selected explicitly)",
+    "wilcoxonRankSum": "StatisticalTests.wilcoxonRankSum (independent groups)",
+    "wilcoxonSignedRank": "StatisticalTests.wilcoxonSignedRank (paired differences or one sample)",
+    "kruskalWallis": "StatisticalTests.kruskalWallis (independent groups)",
+    "correlation": "StatisticalTests.correlation (specify the reported correlation type)",
+    "dunn": "posthoc-tools dunn (independent pooled ranks; declare family and adjustment)",
+    "tukey": "posthoc-tools tukey (ordinary independent one-way comparisons)",
+    "dunnett": "posthoc-tools dunnett (ordinary independent one-way treatment-to-control comparisons; requires the qualified multcomp runtime)"
+  },
+  "paper_candidates": {
+    "P005": [
+      "wilcoxonRankSum"
+    ],
+    "P006": [
+      "studentT",
+      "oneWayAnova",
+      "wilcoxonRankSum",
+      "tukey",
+      "dunnett"
+    ],
+    "P012": [
+      "studentT"
+    ],
+    "P026": [
+      "studentT",
+      "oneWayAnova",
+      "dunnett"
+    ],
+    "P027": [
+      "studentT"
+    ],
+    "P029": [
+      "studentT",
+      "oneWayAnova",
+      "dunnett"
+    ],
+    "P031": [
+      "studentT",
+      "oneWayAnova"
+    ],
+    "P038": [
+      "studentT"
+    ],
+    "P040": [
+      "studentT",
+      "pairedT",
+      "wilcoxonRankSum",
+      "wilcoxonSignedRank"
+    ],
+    "P044": [
+      "studentT",
+      "correlation"
+    ],
+    "P048": [
+      "studentT",
+      "pairedT",
+      "oneWayAnova",
+      "wilcoxonRankSum",
+      "kruskalWallis",
+      "dunn"
+    ],
+    "P051": [
+      "studentT",
+      "oneWayAnova",
+      "tukey"
+    ],
+    "P062": [
+      "studentT",
+      "pairedT",
+      "oneWayAnova",
+      "wilcoxonRankSum",
+      "tukey"
+    ],
+    "P063": [
+      "wilcoxonSignedRank",
+      "correlation"
+    ],
+    "P075": [
+      "studentT",
+      "pairedT",
+      "wilcoxonRankSum",
+      "wilcoxonSignedRank"
+    ],
+    "P080": [
+      "studentT",
+      "pairedT",
+      "oneWayAnova",
+      "dunnett"
+    ],
+    "P098": [
+      "studentT",
+      "oneWayAnova",
+      "tukey"
+    ],
+    "P100": [
+      "studentT"
+    ],
+    "P151": [
+      "studentT"
+    ],
+    "P158": [
+      "studentT",
+      "oneWayAnova",
+      "tukey"
+    ],
+    "P188": [
+      "studentT",
+      "wilcoxonRankSum"
+    ],
+    "P189": [
+      "studentT",
+      "oneWayAnova",
+      "wilcoxonRankSum",
+      "kruskalWallis"
+    ],
+    "P196": [
+      "studentT",
+      "oneWayAnova",
+      "wilcoxonRankSum",
+      "kruskalWallis",
+      "dunn"
+    ],
+    "P197": [
+      "studentT"
+    ],
+    "P215": [
+      "studentT"
+    ],
+    "P228": [
+      "studentT",
+      "oneWayAnova",
+      "wilcoxonRankSum"
+    ],
+    "P018": [
+      "wilcoxonSignedRank"
+    ],
+    "P020": [
+      "pairedT",
+      "oneWayAnova",
+      "wilcoxonSignedRank"
+    ],
+    "P074": [
+      "pairedT"
+    ],
+    "P174": [
+      "oneWayAnova"
+    ],
+    "P218": [
+      "oneWayAnova",
+      "tukey"
+    ],
+    "P226": [
+      "oneWayAnova",
+      "tukey"
+    ],
+    "P034": [
+      "wilcoxonRankSum",
+      "correlation"
+    ]
+  },
+  "interpretation": "Method-level candidates. Verify the original experimental units, variance model, pairing and multiplicity before using a component. A paper listing multiple programs does not establish which performed a particular test."
+}

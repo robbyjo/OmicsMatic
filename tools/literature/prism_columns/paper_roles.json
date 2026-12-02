@@ -1,0 +1,324 @@
+{
+  "P001": {
+    "edition": "unreported",
+    "role": "Quantification",
+    "use_summary": "The authors analyzed loading-control-normalized band intensities in Prism after Image Studio densitometry.",
+    "scope": "The Prism paragraph leaves the statistical test unspecified."
+  },
+  "P005": {
+    "edition": "8",
+    "role": "Repeated measurements",
+    "use_summary": "Prism was used for repeated-measures one- or two-way ANOVA and reported follow-up alternatives including Holm–Šidák comparisons, rank-sum tests and t tests.",
+    "scope": "Identify the panel, paired observations and specific contrast family before selecting a test."
+  },
+  "P006": {
+    "edition": "9",
+    "role": "Normality, comparisons and survival plots",
+    "use_summary": "The authors used Prism for distribution checks, group tests and Kaplan–Meier curves. Their normality menu includes Kolmogorov–Smirnov, Anderson–Darling, D’Agostino–Pearson and Shapiro–Wilk. They exported instrument measurements into Prism. SPSS performed the survival log-rank test.",
+    "scope": "Panel-specific inputs and the chosen normality test are required. The paper also names t, Mann–Whitney, one- and two-way ANOVA and multiple-comparison alternatives.",
+    "normality_tests": [
+      "dagostino",
+      "anderson",
+      "shapiro",
+      "lilliefors"
+    ],
+    "normality_attribution": "direct or vendor-named"
+  },
+  "P012": {
+    "edition": "8.4.3; 9.2.0; 9.0.0/9.0",
+    "role": "Multiple assay statistics",
+    "use_summary": "Prism 8.4.3 analyzed spectral measurements. Separate analyses used 9.2.0 and 9.0.0; the latter included unpaired two-tailed t tests and graphs.",
+    "scope": "Match the reported edition and test to its assay. The general 9.0 statement does not resolve every panel."
+  },
+  "P018": {
+    "edition": "8.4.3 and 10",
+    "role": "Group and nested analyses",
+    "use_summary": "Most experiments used Prism. The authors evaluated normality and used two-sided tests, Tukey or Šidák comparisons after two-way ANOVA, Tukey comparisons for a nested design, and Dunn comparisons for nonparametric analyses.",
+    "scope": "The normality procedure is unnamed. The authors assign proportion tests to MATLAB and point to Supplementary Table 7 for individual analyses."
+  },
+  "P020": {
+    "edition": "10.4.1",
+    "role": "Longitudinal comparisons",
+    "use_summary": "The study names R and Prism for its overall analyses. It specifically assigns the longitudinal two-way analysis, mixed-effects fit in the presence of missing data, and subsequent contrasts to Prism.",
+    "scope": "Recover the repeated observations, missingness and contrast definitions before reconstructing the longitudinal analysis."
+  },
+  "P026": {
+    "edition": "9 and 10",
+    "role": "Independent group comparisons",
+    "use_summary": "Prism 9 was used for unpaired t tests or one-way ANOVA. The article also names Prism 9 or 10 for one-way ANOVA with Dunnett comparisons.",
+    "scope": "Identify the panel and control group. The article reports more than one software edition."
+  },
+  "P027": {
+    "edition": "10",
+    "role": "Group comparisons",
+    "use_summary": "Prism computed unpaired two-tailed Student t tests for two groups and two-way ANOVA with Tukey follow-up for multiple groups. Biological replicates supplied the test units.",
+    "scope": "The factorial model and its Tukey contrasts must be specified for each panel."
+  },
+  "P029": {
+    "edition": "9 and 10.3.1",
+    "role": "Proteomic comparisons and group tests",
+    "use_summary": "Prism 10.3.1 compared log intensities with unpaired t tests and Holm–Šidák adjustment; another intensity analysis used Benjamini–Hochberg. Prism 9 was used for additional ANOVA, Dunnett or t-test comparisons. Growth-curve fits used R.",
+    "scope": "Retain the distinct input transformations and correction families. The general software list also includes Excel."
+  },
+  "P031": {
+    "edition": "7.04",
+    "role": "Group comparisons and graphing",
+    "use_summary": "Prism generated graphs and was reported for two-group Student t tests and one-way ANOVA. The paper separately identifies negative-binomial Wald and Fisher tests for its volcano plots.",
+    "scope": "Keep panel-specific inference separate from graph production and from DESeq2."
+  },
+  "P034": {
+    "edition": "10.1.2",
+    "role": "Repeated-measures and correlation tests",
+    "use_summary": "Prism performed two-tailed Mann–Whitney comparisons, repeated-measures ANOVA with Geisser–Greenhouse and Dunnett corrections, and Spearman correlations with a 95% confidence interval.",
+    "scope": "Use participant matching and the stated repeated-measures correction when reconstructing multi-group comparisons."
+  },
+  "P038": {
+    "edition": "10.4.0",
+    "role": "Welch tests, ANOVA and outliers",
+    "use_summary": "Prism ran unpaired two-tailed Welch tests and one- or two-way ANOVA for different panels. ROUT screening used Q = 1% before the reported image-score comparisons.",
+    "scope": "Retain the distinction between regions of interest and biological replicates. The outlier procedure and its settings affect downstream tests."
+  },
+  "P040": {
+    "edition": "10",
+    "role": "Assay statistics and survival",
+    "use_summary": "The authors assigned flow cytometry, growth, survival and imaging statistics to Prism. The methods describe paired or unpaired t and Wilcoxon comparisons. Other analyses explicitly used rstatix or ggpubr.",
+    "scope": "The ABI Prism instrument is a different product. Preserve the preceding individual review."
+  },
+  "P044": {
+    "edition": "9.5",
+    "role": "Shared statistical analysis",
+    "use_summary": "R and Prism were used for statistical analysis. The methods list survival, Pearson correlation, unpaired Student and Wilcoxon tests and describe the summaries displayed in figures.",
+    "scope": "The paragraph does not identify which program produced each test."
+  },
+  "P048": {
+    "edition": "10",
+    "role": "Normality and group comparisons",
+    "use_summary": "Prism selected D’Agostino–Pearson or Shapiro–Wilk normality testing according to sample size. The authors report paired, unpaired and one-sample tests, Mann–Whitney, ANOVA with Šidák, Kruskal–Wallis with Dunn, regression, adjusted Wilcoxon tests and log-rank tests.",
+    "scope": "The figure legends determine the actual comparison and test. The numerical cutoff for choosing the normality test is unreported.",
+    "normality_tests": [
+      "dagostino",
+      "shapiro"
+    ],
+    "normality_attribution": "direct or vendor-named"
+  },
+  "P051": {
+    "edition": "unreported; article says GraphPad software",
+    "role": "Normality and group comparisons",
+    "use_summary": "The authors name GraphPad software for D’Agostino–Pearson normality testing, unpaired two-tailed t tests, one-way ANOVA with Tukey, two-way ANOVA and survival log-rank analysis. RNA-sequencing statistics are described separately.",
+    "scope": "This paragraph gives the vendor name without a product edition. Check figure-specific exceptions.",
+    "normality_tests": [
+      "dagostino"
+    ],
+    "normality_attribution": "direct or vendor-named"
+  },
+  "P052": {
+    "edition": "unreported",
+    "role": "Numerical analysis and visualization",
+    "use_summary": "Prism was used to perform tests of numerical data and generate graphical representations.",
+    "scope": "The Prism paragraph does not name a particular test or plotting specification."
+  },
+  "P057": {
+    "edition": "10.1.2",
+    "role": "Visualization and assay statistics",
+    "use_summary": "Prism produced figures and statistical summaries of biochemical assay measurements.",
+    "scope": "The software statement leaves the precise statistical procedure unspecified."
+  },
+  "P062": {
+    "edition": "10",
+    "role": "Normality and paired or independent comparisons",
+    "use_summary": "Prism used Shapiro–Wilk tests to assess normality. The authors describe t or Mann–Whitney comparisons, distinguish paired from independent measurements, and use Tukey follow-up after one- or two-way ANOVA.",
+    "scope": "The generalized estimating equations and separate linear regressions are attributed to Python packages. Preserve pairing for observations from the same subject.",
+    "normality_tests": [
+      "shapiro"
+    ],
+    "normality_attribution": "direct or vendor-named"
+  },
+  "P063": {
+    "edition": "10.4",
+    "role": "Shared statistical analysis and visualization",
+    "use_summary": "The study names Prism and R for Shapiro–Wilk tests, t tests, Wilcoxon signed-rank tests and Spearman correlation. Both programs are also listed with the illustration tools.",
+    "scope": "The paper does not assign each test or graph to a single program.",
+    "normality_tests": [
+      "shapiro"
+    ],
+    "normality_attribution": "shared software list"
+  },
+  "P074": {
+    "edition": "10",
+    "role": "Paired comparisons",
+    "use_summary": "Prism ran two-tailed paired Student t tests on two-group comparisons of experimental measurements. The authors distinguish biological replicates from technical duplicates.",
+    "scope": "Average or otherwise account for technical duplicates according to the original design before testing paired biological observations."
+  },
+  "P075": {
+    "edition": "unreported",
+    "role": "Shared statistical analysis",
+    "use_summary": "Prism and SciPy are listed together for Shapiro–Wilk testing, paired or independent Student tests, signed-rank or Mann–Whitney comparisons, and a weighted survival comparison.",
+    "scope": "The program used for each individual test is unresolved. Preserve both pairing and the reported survival weighting.",
+    "normality_tests": [
+      "shapiro"
+    ],
+    "normality_attribution": "shared software list"
+  },
+  "P080": {
+    "edition": "11.0.2",
+    "role": "Figure-specific group comparisons",
+    "use_summary": "The methods assign ten main or extended-data figure panels to Prism. Their captions identify one- or two-way ANOVA, Dunnett or Bonferroni correction, and paired or unpaired two-tailed t tests.",
+    "scope": "Use the cited panel to choose the design, comparison and correction; the paper does not prescribe a single test across panels."
+  },
+  "P081": {
+    "edition": "9",
+    "role": "Violin plots",
+    "use_summary": "Prism generated violin plots. The paper attributes profiles, heatmaps and correlation matrices to deepTools.",
+    "scope": "The reported Prism role is visualization. The bandwidth and original plot settings are unreported."
+  },
+  "P082": {
+    "edition": "9.3.1",
+    "role": "Software inventory",
+    "use_summary": "The article lists Prism among the programs used in its single-cell analyses. Two availability passages repeat the inventory.",
+    "scope": "The list gives an edition but no uniquely attributed Prism operation. Preserve the preceding individual review."
+  },
+  "P087": {
+    "edition": "10",
+    "role": "Experimental statistics",
+    "use_summary": "Prism analyzed nonbioinformatic measurements. The authors checked normality with Shapiro–Wilk and selected subsequent parametric or nonparametric tests. Graphs present group summaries.",
+    "scope": "BayesPrism deconvolution and its new.prism function are separate R operations. Retain the panel design when assigning subsequent tests.",
+    "normality_tests": [
+      "shapiro"
+    ],
+    "normality_attribution": "direct or vendor-named"
+  },
+  "P098": {
+    "edition": "10",
+    "role": "Group and survival comparisons",
+    "use_summary": "Prism was explicitly used for one-way ANOVA with Tukey, a two-tailed t test, two-way ANOVA on size measurements, and Mantel–Cox log-rank comparisons of survival.",
+    "scope": "The broader software list includes R, Python and Excel. Use the panel-specific Prism assignments."
+  },
+  "P100": {
+    "edition": "10.4.2",
+    "role": "Group comparisons and plots",
+    "use_summary": "Prism analyzed and visualized experimental data, using an unpaired two-sided Student t test and reporting means and standard deviations.",
+    "scope": "Use the biological replicate definition supplied for the corresponding experiment."
+  },
+  "P124": {
+    "edition": "9.0.2",
+    "role": "Shared statistical analysis and visualization",
+    "use_summary": "Prism, R and Python are named as alternatives for analysis and visualization. Figure legends identify the individual statistical tests.",
+    "scope": "The methods do not allocate those tests or plots to specific programs."
+  },
+  "P133": {
+    "edition": "unreported",
+    "role": "Binding-curve fit",
+    "use_summary": "The authors fitted a two-phase specific-binding model in Prism to densitometry measurements. They also report a two-way ANOVA in that paragraph.",
+    "scope": "Fiji performed the densitometry. Reproducing the fit requires the input concentrations, signal, parameter constraints and objective; the ANOVA software is not separately identified."
+  },
+  "P145": {
+    "edition": "11.0",
+    "role": "Shared statistical analysis and outlier screening",
+    "use_summary": "R or Prism was used for statistics. Different data sources used median absolute deviations, ROUT at Q = 1%, or interquartile-range fences to identify outliers.",
+    "scope": "The paragraph specifies dataset-dependent rules without assigning each routine to a program."
+  },
+  "P151": {
+    "edition": "unreported",
+    "role": "Single- and multiple-experiment comparisons",
+    "use_summary": "Prism analyzed a single experiment with unpaired Welch tests. With multiple experiments, the authors used a mixed model with genotype fixed and experiment random.",
+    "scope": "Keep the experiment identifier and the fixed versus random effects when combining experiments."
+  },
+  "P158": {
+    "edition": "9",
+    "role": "Figure-specific statistics",
+    "use_summary": "Prism analyzed experimental data, reported as means and standard errors. Main figure captions specify one- or two-tailed unpaired t tests and one- or two-way ANOVA with panel-specific Tukey, Šidák or Fisher comparisons.",
+    "scope": "Normality was assumed. Figure legends and Supplementary Table 3 define the test and biological unit for each panel."
+  },
+  "P163": {
+    "edition": "9.5",
+    "role": "Shared statistical analysis",
+    "use_summary": "The authors used RStudio or Prism for statistical tests.",
+    "scope": "The software statement leaves individual test assignments open."
+  },
+  "P172": {
+    "edition": "9",
+    "role": "Unpaired comparisons",
+    "use_summary": "Prism performed statistical analyses using unpaired, two-sided comparisons, generally on three independent biological replicates.",
+    "scope": "The methods give sidedness, independence and significance level without identifying a named test."
+  },
+  "P174": {
+    "edition": "6",
+    "role": "Behavioral, survival and group analyses",
+    "use_summary": "Prism analyzed movement velocities and other experimental measurements, computed Kaplan–Meier curves and survival comparisons, and used one-way ANOVA for severity scores.",
+    "scope": "The survival methods name log-rank and a Breslow–Wilcoxon test together. Preserve the reported weighting ambiguity and the individual experiment units."
+  },
+  "P188": {
+    "edition": "unreported",
+    "role": "Shared two-group comparisons",
+    "use_summary": "The authors used either Excel or Prism. They report Student t tests for normally distributed data and unpaired Wilcoxon/Mann–Whitney tests otherwise.",
+    "scope": "The program responsible for each comparison and the variance assumption for t tests are unspecified."
+  },
+  "P189": {
+    "edition": "9",
+    "role": "Normality and group comparisons",
+    "use_summary": "Prism used Shapiro–Wilk tests to assess distribution. For two groups the authors used unpaired Student or Mann–Whitney tests; for multiple groups they used one-way ANOVA or Kruskal–Wallis.",
+    "scope": "Keep independent samples distinct from repeat experiments. The source does not specify every follow-up contrast.",
+    "normality_tests": [
+      "shapiro"
+    ],
+    "normality_attribution": "direct or vendor-named"
+  },
+  "P196": {
+    "edition": "10 for Windows",
+    "role": "Parametric and rank-based group tests",
+    "use_summary": "Prism ran two-sided unpaired t or Mann–Whitney tests for two genotypes. For more groups it used one-way ANOVA with Bonferroni or Kruskal–Wallis with Dunn, with a further Bonferroni adjustment across tests where specified.",
+    "scope": "The multiple-comparison family within an analysis and the outer set of tests need separate definitions."
+  },
+  "P197": {
+    "edition": "unreported",
+    "role": "Unpaired group comparisons",
+    "use_summary": "Prism performed unpaired Student t tests on experiments with at least three biological replicates per group.",
+    "scope": "The software description does not identify the version or a distinct variance correction."
+  },
+  "P215": {
+    "edition": "unreported; described as latest",
+    "role": "Replicate-level t tests",
+    "use_summary": "Prism was used for two-tailed unpaired comparisons including replicate-average measurements and imaging outcomes. Other paragraphs list several programs for broader sequencing analyses.",
+    "scope": "Biological replicate averages are the reported units. Preserve the preceding individual review and its supporting paragraphs."
+  },
+  "P218": {
+    "edition": "9",
+    "role": "One-way group comparisons",
+    "use_summary": "Measurements were normalized to the unaffected controls within each experiment. Prism performed one-way ANOVA followed by Tukey multiple comparisons.",
+    "scope": "Retain the within-experiment normalization and the original experimental units."
+  },
+  "P223": {
+    "edition": "10",
+    "role": "Shared analysis and display",
+    "use_summary": "The study lists Excel, Prism or edgeR for data analysis and display, and names MAJIQ-CAT separately for splicing comparisons.",
+    "scope": "The software list does not determine which endpoints or plots were handled by Prism."
+  },
+  "P226": {
+    "edition": "8 and 10",
+    "role": "Normality, group comparisons and plots",
+    "use_summary": "Prism 8 ran one-way ANOVA with Tukey comparisons. Prism 10 tested normality with Shapiro–Wilk, compared fluorescence ratios to wild type at each time point and plotted cell percentages with one-way ANOVA.",
+    "scope": "Match the edition, normalization and comparison family to the relevant panel. Some version 10 adjusted comparisons leave the adjustment unnamed.",
+    "normality_tests": [
+      "shapiro"
+    ],
+    "normality_attribution": "direct or vendor-named"
+  },
+  "P228": {
+    "edition": "9.0",
+    "role": "Welch, rank and multi-group tests",
+    "use_summary": "Prism performed default two-sided Welch t tests for applicable two-group data, Mann–Whitney tests otherwise, and ANOVA for comparisons involving more groups. Legends supplied the test statistics.",
+    "scope": "Panel-specific exceptions and sample sizes must be retained. The paper does not state which normality test was used."
+  },
+  "P230": {
+    "edition": "9.5.0",
+    "role": "Experimental statistics",
+    "use_summary": "Prism is named for statistical analysis following ImageJ image quantification. The proteomic two-sample tests and imputation are explicitly assigned to Perseus.",
+    "scope": "The Prism sentence does not identify its specific test. Keep the proteomics processing assigned to Perseus."
+  },
+  "P232": {
+    "edition": "9.5.1",
+    "role": "Prediction visualization",
+    "use_summary": "Prism visualized signal-peptide prediction data generated by SignalP.",
+    "scope": "Prism provided the display. The prediction algorithm and its input processing belong to SignalP."
+  }
+}

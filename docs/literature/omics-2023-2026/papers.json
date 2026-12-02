@@ -156,12 +156,23 @@
         "matched_text": "GraphPad prism",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "e104873905a2f73581e17143a3af73cfa55536cc76117a537db52c6bdf6ccf4e",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13043293/ (section: Methods / In vitro translation in reconstituted eukaryotic system)"
+        "use_summary": "The authors analyzed loading-control-normalized band intensities in Prism after Image Studio densitometry.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13043293/ (section: Methods / In vitro translation in reconstituted eukaryotic system)",
+        "source_role_qualification": {
+          "operation": "Quantification",
+          "reported_edition": "unreported",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [],
+          "remaining_scope": "The Prism paragraph leaves the statistical test unspecified.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "The Prism paragraph leaves the statistical test unspecified.",
+        "supporting_evidence": []
       }
     ],
     "status": "extracted",
@@ -1726,12 +1737,25 @@
         "matched_text": "Prism 8",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "c8161e8db3042da7ff53bb991ab1edf7871172303dae11d8657567c64d9788a6",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823418/ (section: Methods / Statistics, transparency and reproducibility)"
+        "use_summary": "Prism was used for repeated-measures one- or two-way ANOVA and reported follow-up alternatives including Holm–Šidák comparisons, rank-sum tests and t tests.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823418/ (section: Methods / Statistics, transparency and reproducibility)",
+        "source_role_qualification": {
+          "operation": "Repeated measurements",
+          "reported_edition": "8",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [
+            "wilcoxonRankSum"
+          ],
+          "remaining_scope": "Identify the panel, paired observations and specific contrast family before selecting a test.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "Identify the panel, paired observations and specific contrast family before selecting a test.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "star",
@@ -1882,12 +1906,55 @@
         "matched_text": "Prism 9",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "4b54811e3719e0fe47b225ac77cd7a90ceeed0a1b77c4e31cf44cdd076947142",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12222023/ (section: Methods / Evaluation of lifespan and healthspan in nematodes)"
+        "use_summary": "The authors used Prism for distribution checks, group tests and Kaplan–Meier curves. Their normality menu includes Kolmogorov–Smirnov, Anderson–Darling, D’Agostino–Pearson and Shapiro–Wilk. They exported instrument measurements into Prism. SPSS performed the survival log-rank test.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12222023/ (section: Methods / Evaluation of lifespan and healthspan in nematodes)",
+        "source_role_qualification": {
+          "operation": "Normality, comparisons and survival plots",
+          "reported_edition": "9",
+          "named_normality_tests": [
+            "dagostino",
+            "anderson",
+            "shapiro",
+            "lilliefors"
+          ],
+          "attribution": "direct or vendor-named",
+          "candidate_method_components": [
+            "studentT",
+            "oneWayAnova",
+            "wilcoxonRankSum",
+            "tukey",
+            "dunnett"
+          ],
+          "remaining_scope": "Panel-specific inputs and the chosen normality test are required. The paper also names t, Mann–Whitney, one- and two-way ANOVA and multiple-comparison alternatives. Native normality options for the named methods: dagostino, anderson, shapiro, lilliefors.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "Panel-specific inputs and the chosen normality test are required. The paper also names t, Mann–Whitney, one- and two-way ANOVA and multiple-comparison alternatives. Native normality options for the named methods: dagostino, anderson, shapiro, lilliefors.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 45,
+            "section": "Methods / Evaluation of lifespan and healthspan of flies",
+            "paragraph_sha256": "213a65d6ab31f85fccd5b6930f1dd8804de488a0f3ecab4ab5a80926b9915be7"
+          },
+          {
+            "paragraph_index": 90,
+            "section": "Methods / Determination of OCRs",
+            "paragraph_sha256": "6fcb4b3028a9a61c59c102491101604a57172ca3cd3e969b1c2e51b6775b88a1"
+          },
+          {
+            "paragraph_index": 91,
+            "section": "Methods / Determination of OCRs",
+            "paragraph_sha256": "172be3c4c7608c97f1de9d706515e111704d98473dc49fd154282408e878b544"
+          },
+          {
+            "paragraph_index": 92,
+            "section": "Methods / Statistical analysis",
+            "paragraph_sha256": "28d1e83d566a8a6ff3065d46e396d990422f6e5dc4541a4b721f8c12de98f7f6"
+          }
+        ]
       }
     ],
     "status": "extracted",
@@ -4282,12 +4349,46 @@
         "matched_text": "GraphPad Prism",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "8.4.3",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "b0cd7714d9c75cb2254df8cd0b5ce1a0d6e4ad4feffc4cf675178071ac356bba",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10794152/ (section: Methods / Circular dichroism of cysteine-locked PfRH5)"
+        "use_summary": "Prism 8.4.3 analyzed spectral measurements. Separate analyses used 9.2.0 and 9.0.0; the latter included unpaired two-tailed t tests and graphs.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10794152/ (section: Methods / Circular dichroism of cysteine-locked PfRH5)",
+        "source_role_qualification": {
+          "operation": "Multiple assay statistics",
+          "reported_edition": "8.4.3; 9.2.0; 9.0.0/9.0",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [
+            "studentT"
+          ],
+          "remaining_scope": "Match the reported edition and test to its assay. The general 9.0 statement does not resolve every panel.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "Match the reported edition and test to its assay. The general 9.0 statement does not resolve every panel.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 57,
+            "section": "Methods / Flow cytometry analysis of PfRCR binding to erythrocytes",
+            "paragraph_sha256": "2906238f7718248de29b1ec2c842c45c2b7716b3aaf8917c43e6db41b87a4c53"
+          },
+          {
+            "paragraph_index": 60,
+            "section": "Methods / Haemolysis assay",
+            "paragraph_sha256": "fdc88a75a49acd7d96e4f9740512029c260b86ffc1192d341e6bb1bc0389fcef"
+          },
+          {
+            "paragraph_index": 73,
+            "section": "Methods / Parasite growth assay",
+            "paragraph_sha256": "e005fc9fa6d36d20a83366088460c09cf913053ca451c84d96b2b57f962723b0"
+          },
+          {
+            "paragraph_index": 74,
+            "section": "Methods / Live-cell imaging of calcium fluxes",
+            "paragraph_sha256": "185cffb9c5a49bc13ed2e408cd8a294d0112c034dba1790a58875e7fb9a561c9"
+          }
+        ]
       }
     ],
     "status": "extracted",
@@ -6341,12 +6442,25 @@
         "matched_text": "GraphPad Prism",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "8.4.3",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "f4e09b48e43a14d30b91663d71e07014829cee7e7843fc6dae01cc17763dc367",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823447/ (section: Methods / Statistical analysis and reproducibility)"
+        "use_summary": "Most experiments used Prism. The authors evaluated normality and used two-sided tests, Tukey or Šidák comparisons after two-way ANOVA, Tukey comparisons for a nested design, and Dunn comparisons for nonparametric analyses.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823447/ (section: Methods / Statistical analysis and reproducibility)",
+        "source_role_qualification": {
+          "operation": "Group and nested analyses",
+          "reported_edition": "8.4.3 and 10",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [
+            "wilcoxonSignedRank"
+          ],
+          "remaining_scope": "The normality procedure is unnamed. The authors assign proportion tests to MATLAB and point to Supplementary Table 7 for individual analyses.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "The normality procedure is unnamed. The authors assign proportion tests to MATLAB and point to Supplementary Table 7 for individual analyses.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "star",
@@ -7775,12 +7889,27 @@
         "matched_text": "GraphPad Prism",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "b878b8702e3dc0e62a8d0e19c8061abc5294dc8e0bade2d762606ce55062d0ba",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823405/ (section: Methods / Statistical analysis)"
+        "use_summary": "The study names R and Prism for its overall analyses. It specifically assigns the longitudinal two-way analysis, mixed-effects fit in the presence of missing data, and subsequent contrasts to Prism.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823405/ (section: Methods / Statistical analysis)",
+        "source_role_qualification": {
+          "operation": "Longitudinal comparisons",
+          "reported_edition": "10.4.1",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [
+            "pairedT",
+            "oneWayAnova",
+            "wilcoxonSignedRank"
+          ],
+          "remaining_scope": "Recover the repeated observations, missingness and contrast definitions before reconstructing the longitudinal analysis.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "Recover the repeated observations, missingness and contrast definitions before reconstructing the longitudinal analysis.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "qupath",
@@ -10250,12 +10379,33 @@
         "matched_text": "GraphPad",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "6faa7eeb2b9155da80fabad6d8de13f3665698203a7e9a9fdf3fb822320c64a3",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11946911/ (section: Methods / TIRF microscopy acquisition and data evaluation)"
+        "use_summary": "Prism 9 was used for unpaired t tests or one-way ANOVA. The article also names Prism 9 or 10 for one-way ANOVA with Dunnett comparisons.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11946911/ (section: Methods / TIRF microscopy acquisition and data evaluation)",
+        "source_role_qualification": {
+          "operation": "Independent group comparisons",
+          "reported_edition": "9 and 10",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [
+            "studentT",
+            "oneWayAnova",
+            "dunnett"
+          ],
+          "remaining_scope": "Identify the panel and control group. The article reports more than one software edition.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "Identify the panel and control group. The article reports more than one software edition.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 54,
+            "section": "Methods / Figure preparation",
+            "paragraph_sha256": "236df53a46a378a1d26627d7c7764a75502678240538d6aea88e9e01c1f0b06b"
+          }
+        ]
       },
       {
         "tool_id": "ilastik",
@@ -10757,12 +10907,25 @@
         "matched_text": "GraphPad Prism",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "10",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "52b1b4f9730cff30edef36ab791a3a11316ccc35d5825f48e0db690169d65657",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12779559/ (section: Methods / Statistics and reproducibility)"
+        "use_summary": "Prism computed unpaired two-tailed Student t tests for two groups and two-way ANOVA with Tukey follow-up for multiple groups. Biological replicates supplied the test units.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12779559/ (section: Methods / Statistics and reproducibility)",
+        "source_role_qualification": {
+          "operation": "Group comparisons",
+          "reported_edition": "10",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [
+            "studentT"
+          ],
+          "remaining_scope": "The factorial model and its Tukey contrasts must be specified for each panel.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "The factorial model and its Tukey contrasts must be specified for each panel.",
+        "supporting_evidence": []
       }
     ],
     "status": "extracted",
@@ -11102,12 +11265,43 @@
         "matched_text": "GraphPad Prism",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "2375e867de35f077c0c0e75f78556b265cfe402c4a17a7a12fe6bfc6c4af1d51",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7618714/ (section: Methods / RNA isolation and quantitative PCR)"
+        "use_summary": "Prism 10.3.1 compared log intensities with unpaired t tests and Holm–Šidák adjustment; another intensity analysis used Benjamini–Hochberg. Prism 9 was used for additional ANOVA, Dunnett or t-test comparisons. Growth-curve fits used R.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7618714/ (section: Methods / RNA isolation and quantitative PCR)",
+        "source_role_qualification": {
+          "operation": "Proteomic comparisons and group tests",
+          "reported_edition": "9 and 10.3.1",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [
+            "studentT",
+            "oneWayAnova",
+            "dunnett"
+          ],
+          "remaining_scope": "Retain the distinct input transformations and correction families. The general software list also includes Excel.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "Retain the distinct input transformations and correction families. The general software list also includes Excel.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 55,
+            "section": "Methods / Sample processing for Mass Spectrometry (MS) analysis",
+            "paragraph_sha256": "b0474843f6a2fae84d0ac82415507ce41a1fb6f71a1c4eb677a56985162148a2"
+          },
+          {
+            "paragraph_index": 60,
+            "section": "Methods / Growth Curve Analysis",
+            "paragraph_sha256": "239a62d721391c0d20dfb23d87785136d2759d1aba9da3915cb557c8136ea9c1"
+          },
+          {
+            "paragraph_index": 63,
+            "section": "Methods / Statistics and reproducibility",
+            "paragraph_sha256": "7e6a697fa1691cc09a744e0cd8697e4509ed08df0308291b88926c6dde3258fc"
+          }
+        ]
       }
     ],
     "status": "extracted",
@@ -11658,12 +11852,26 @@
         "matched_text": "Graphpad PRISM",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "7.04",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "a8647f2825fa21fa81895434600fc66573cdea3708988249613c07c21b204bfb",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12872457/ (section: Methods / Quantification and statistics analysis)"
+        "use_summary": "Prism generated graphs and was reported for two-group Student t tests and one-way ANOVA. The paper separately identifies negative-binomial Wald and Fisher tests for its volcano plots.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12872457/ (section: Methods / Quantification and statistics analysis)",
+        "source_role_qualification": {
+          "operation": "Group comparisons and graphing",
+          "reported_edition": "7.04",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [
+            "studentT",
+            "oneWayAnova"
+          ],
+          "remaining_scope": "Keep panel-specific inference separate from graph production and from DESeq2.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "Keep panel-specific inference separate from graph production and from DESeq2.",
+        "supporting_evidence": []
       }
     ],
     "status": "extracted",
@@ -12695,12 +12903,26 @@
         "matched_text": "GraphPad Prism",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "b6ed63bd66bcb055c7d2a86a1e4806fc2c876588330af03757fda68f6bace902",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11779642/ (section: Methods / Statistical analysis)"
+        "use_summary": "Prism performed two-tailed Mann–Whitney comparisons, repeated-measures ANOVA with Geisser–Greenhouse and Dunnett corrections, and Spearman correlations with a 95% confidence interval.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11779642/ (section: Methods / Statistical analysis)",
+        "source_role_qualification": {
+          "operation": "Repeated-measures and correlation tests",
+          "reported_edition": "10.1.2",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [
+            "wilcoxonRankSum",
+            "correlation"
+          ],
+          "remaining_scope": "Use participant matching and the stated repeated-measures correction when reconstructing multi-group comparisons.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "Use participant matching and the stated repeated-measures correction when reconstructing multi-group comparisons.",
+        "supporting_evidence": []
       }
     ],
     "status": "extracted",
@@ -13979,12 +14201,25 @@
         "matched_text": "GraphPad Prism",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "10.4.0",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "fd1b3eae3c1b25fca6c42f889ad0ca2f1a216df93a869f32cbca98ada9c49419",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13581589/ (section: Methods / Statistics and reproducibility)"
+        "use_summary": "Prism ran unpaired two-tailed Welch tests and one- or two-way ANOVA for different panels. ROUT screening used Q = 1% before the reported image-score comparisons.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13581589/ (section: Methods / Statistics and reproducibility)",
+        "source_role_qualification": {
+          "operation": "Welch tests, ANOVA and outliers",
+          "reported_edition": "10.4.0",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [
+            "studentT"
+          ],
+          "remaining_scope": "Retain the distinction between regions of interest and biological replicates. The outlier procedure and its settings affect downstream tests.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "Retain the distinction between regions of interest and biological replicates. The outlier procedure and its settings affect downstream tests.",
+        "supporting_evidence": []
       }
     ],
     "status": "extracted",
@@ -15144,7 +15379,21 @@
         "use_summary": "Used Prism10 for statistical analyses of flow cytometry, tumor growth, survival and IHC/immunofluorescence. The paragraph states paired/unpaired t-tests and Wilcoxon comparisons where appropriate but does not recover every figure-specific Prism procedure or project.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13645638/ (section: Methods / Statistical analysis)",
         "implementation_scope_note": "No new implementation or original runtime is qualified by this source review. Retain exact labels, reported versions, acquisition/data-reuse distinctions and unresolved functions/settings. Skip only dependent analyses if a required permitted licensed runtime, installation or execution cannot be supplied.",
-        "supporting_evidence": []
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "operation": "Assay statistics and survival",
+          "reported_edition": "10",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [
+            "studentT",
+            "pairedT",
+            "wilcoxonRankSum",
+            "wilcoxonSignedRank"
+          ],
+          "remaining_scope": "The ABI Prism instrument is a different product. Preserve the preceding individual review.",
+          "author_data_reproduced": false
+        }
       },
       {
         "tool_id": "ilastik",
@@ -16987,12 +17236,26 @@
         "matched_text": "GraphPad Prism",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "9.5",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "d05b135ea8110847161933dccb7534fc826dc5a9e68a2386d20aec5b54a4f8bf",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11711094/ (section: Methods / Statistics)"
+        "use_summary": "R and Prism were used for statistical analysis. The methods list survival, Pearson correlation, unpaired Student and Wilcoxon tests and describe the summaries displayed in figures.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11711094/ (section: Methods / Statistics)",
+        "source_role_qualification": {
+          "operation": "Shared statistical analysis",
+          "reported_edition": "9.5",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [
+            "studentT",
+            "correlation"
+          ],
+          "remaining_scope": "The paragraph does not identify which program produced each test.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "The paragraph does not identify which program produced each test.",
+        "supporting_evidence": []
       }
     ],
     "status": "extracted",
@@ -18866,12 +19129,33 @@
         "matched_text": "GraphPad",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "2c12326f446970d67bf46073e9d12c50bcf752e40240526265080024f22a89de",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11779626/ (section: Methods / Statistical analysis)"
+        "use_summary": "Prism selected D’Agostino–Pearson or Shapiro–Wilk normality testing according to sample size. The authors report paired, unpaired and one-sample tests, Mann–Whitney, ANOVA with Šidák, Kruskal–Wallis with Dunn, regression, adjusted Wilcoxon tests and log-rank tests.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11779626/ (section: Methods / Statistical analysis)",
+        "source_role_qualification": {
+          "operation": "Normality and group comparisons",
+          "reported_edition": "10",
+          "named_normality_tests": [
+            "dagostino",
+            "shapiro"
+          ],
+          "attribution": "direct or vendor-named",
+          "candidate_method_components": [
+            "studentT",
+            "pairedT",
+            "oneWayAnova",
+            "wilcoxonRankSum",
+            "kruskalWallis",
+            "dunn"
+          ],
+          "remaining_scope": "The figure legends determine the actual comparison and test. The numerical cutoff for choosing the normality test is unreported. Native normality options for the named methods: dagostino, shapiro.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "The figure legends determine the actual comparison and test. The numerical cutoff for choosing the normality test is unreported. Native normality options for the named methods: dagostino, shapiro.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "enrichr",
@@ -21167,12 +21451,29 @@
         "matched_text": "GraphPad",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "a752f46d50c8fca06f15874a7770d1d9812fb0232c84f01e498a61e7a8271dad",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823425/ (section: Methods / Quantification and statistical analysis)"
+        "use_summary": "The authors name GraphPad software for D’Agostino–Pearson normality testing, unpaired two-tailed t tests, one-way ANOVA with Tukey, two-way ANOVA and survival log-rank analysis. RNA-sequencing statistics are described separately.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823425/ (section: Methods / Quantification and statistical analysis)",
+        "source_role_qualification": {
+          "operation": "Normality and group comparisons",
+          "reported_edition": "unreported; article says GraphPad software",
+          "named_normality_tests": [
+            "dagostino"
+          ],
+          "attribution": "direct or vendor-named",
+          "candidate_method_components": [
+            "studentT",
+            "oneWayAnova",
+            "tukey"
+          ],
+          "remaining_scope": "This paragraph gives the vendor name without a product edition. Check figure-specific exceptions. Native normality options for the named methods: dagostino.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "This paragraph gives the vendor name without a product edition. Check figure-specific exceptions. Native normality options for the named methods: dagostino.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "celldex",
@@ -21710,12 +22011,23 @@
         "matched_text": "GraphPad Prism",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "8926fe8349b2a23fd004ae5b9fb65cefff4d3c615a91dc77ba7bf0035c93c9f7",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668671/ (section: Methods / Statistical analysis and reproducibility)"
+        "use_summary": "Prism was used to perform tests of numerical data and generate graphical representations.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668671/ (section: Methods / Statistical analysis and reproducibility)",
+        "source_role_qualification": {
+          "operation": "Numerical analysis and visualization",
+          "reported_edition": "unreported",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [],
+          "remaining_scope": "The Prism paragraph does not name a particular test or plotting specification.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "The Prism paragraph does not name a particular test or plotting specification.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "star",
@@ -23733,12 +24045,23 @@
         "matched_text": "GraphPad Prism",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "10.1.2",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "f93c6a5773580ffd095c9f50942a6bee5989c8cd79c75a1c2473851a7cf83653",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13645618/ (section: Methods / Helicase activity assay)"
+        "use_summary": "Prism produced figures and statistical summaries of biochemical assay measurements.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13645618/ (section: Methods / Helicase activity assay)",
+        "source_role_qualification": {
+          "operation": "Visualization and assay statistics",
+          "reported_edition": "10.1.2",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [],
+          "remaining_scope": "The software statement leaves the precise statistical procedure unspecified.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "The software statement leaves the precise statistical procedure unspecified.",
+        "supporting_evidence": []
       }
     ],
     "status": "extracted",
@@ -26592,12 +26915,31 @@
         "matched_text": "GraphPad Prism",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "8d1a1f4b1d20238eb5f0a1238ae5f191a8907870b9ac428bf8cfe5b444bc34ca",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668712/ (section: Methods / Software and statistical analysis)"
+        "use_summary": "Prism used Shapiro–Wilk tests to assess normality. The authors describe t or Mann–Whitney comparisons, distinguish paired from independent measurements, and use Tukey follow-up after one- or two-way ANOVA.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668712/ (section: Methods / Software and statistical analysis)",
+        "source_role_qualification": {
+          "operation": "Normality and paired or independent comparisons",
+          "reported_edition": "10",
+          "named_normality_tests": [
+            "shapiro"
+          ],
+          "attribution": "direct or vendor-named",
+          "candidate_method_components": [
+            "studentT",
+            "pairedT",
+            "oneWayAnova",
+            "wilcoxonRankSum",
+            "tukey"
+          ],
+          "remaining_scope": "The generalized estimating equations and separate linear regressions are attributed to Python packages. Preserve pairing for observations from the same subject. Native normality options for the named methods: shapiro.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "The generalized estimating equations and separate linear regressions are attributed to Python packages. Preserve pairing for observations from the same subject. Native normality options for the named methods: shapiro.",
+        "supporting_evidence": []
       }
     ],
     "status": "extracted",
@@ -26833,12 +27175,28 @@
         "matched_text": "GraphPad Prism",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "10.4",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "789428ae651bc5a65e34d849498aef6c4269b1217b0d99779b393ee45d4de69c",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12872466/ (section: Methods / Statistical analyses, reproducibility and figure preparation)"
+        "use_summary": "The study names Prism and R for Shapiro–Wilk tests, t tests, Wilcoxon signed-rank tests and Spearman correlation. Both programs are also listed with the illustration tools.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12872466/ (section: Methods / Statistical analyses, reproducibility and figure preparation)",
+        "source_role_qualification": {
+          "operation": "Shared statistical analysis and visualization",
+          "reported_edition": "10.4",
+          "named_normality_tests": [
+            "shapiro"
+          ],
+          "attribution": "shared software list",
+          "candidate_method_components": [
+            "wilcoxonSignedRank",
+            "correlation"
+          ],
+          "remaining_scope": "The paper does not assign each test or graph to a single program. Native normality options for the named methods: shapiro.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "The paper does not assign each test or graph to a single program. Native normality options for the named methods: shapiro.",
+        "supporting_evidence": []
       }
     ],
     "status": "extracted",
@@ -30564,12 +30922,25 @@
         "matched_text": "Prism 10",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "b6a138b6e85163346f799f78482330f1bfd057867de8b71df1a2a61a4d9f8571",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12807872/ (section: Methods / Gene silencing and calcification detection in human VICs)"
+        "use_summary": "Prism ran two-tailed paired Student t tests on two-group comparisons of experimental measurements. The authors distinguish biological replicates from technical duplicates.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12807872/ (section: Methods / Gene silencing and calcification detection in human VICs)",
+        "source_role_qualification": {
+          "operation": "Paired comparisons",
+          "reported_edition": "10",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [
+            "pairedT"
+          ],
+          "remaining_scope": "Average or otherwise account for technical duplicates according to the original design before testing paired biological observations.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "Average or otherwise account for technical duplicates according to the original design before testing paired biological observations.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "peer",
@@ -30814,12 +31185,30 @@
         "matched_text": "GraphPad Prism",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "75d3d76b47f57b8b2df3e47702f40664f156edcb92bbac11314e871856aa7c53",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649568/ (section: Methods / Statistics and reproducibility)"
+        "use_summary": "Prism and SciPy are listed together for Shapiro–Wilk testing, paired or independent Student tests, signed-rank or Mann–Whitney comparisons, and a weighted survival comparison.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649568/ (section: Methods / Statistics and reproducibility)",
+        "source_role_qualification": {
+          "operation": "Shared statistical analysis",
+          "reported_edition": "unreported",
+          "named_normality_tests": [
+            "shapiro"
+          ],
+          "attribution": "shared software list",
+          "candidate_method_components": [
+            "studentT",
+            "pairedT",
+            "wilcoxonRankSum",
+            "wilcoxonSignedRank"
+          ],
+          "remaining_scope": "The program used for each individual test is unresolved. Preserve both pairing and the reported survival weighting. Native normality options for the named methods: shapiro.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "The program used for each individual test is unresolved. Preserve both pairing and the reported survival weighting. Native normality options for the named methods: shapiro.",
+        "supporting_evidence": []
       }
     ],
     "status": "extracted",
@@ -31927,12 +32316,28 @@
         "matched_text": "GraphPad Prism",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "11.0.2",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "13c0a9acd6e5702d1fe99b06f7c6d62b36619dc63cde4bba770b606a973092ed",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649559/ (section: Methods / Statistics and reproducibility)"
+        "use_summary": "The methods assign ten main or extended-data figure panels to Prism. Their captions identify one- or two-way ANOVA, Dunnett or Bonferroni correction, and paired or unpaired two-tailed t tests.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649559/ (section: Methods / Statistics and reproducibility)",
+        "source_role_qualification": {
+          "operation": "Figure-specific group comparisons",
+          "reported_edition": "11.0.2",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [
+            "studentT",
+            "pairedT",
+            "oneWayAnova",
+            "dunnett"
+          ],
+          "remaining_scope": "Use the cited panel to choose the design, comparison and correction; the paper does not prescribe a single test across panels.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "Use the cited panel to choose the design, comparison and correction; the paper does not prescribe a single test across panels.",
+        "supporting_evidence": []
       }
     ],
     "status": "extracted",
@@ -32060,12 +32465,23 @@
         "matched_text": "GraphPad Prism",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "befe4dbba3d0bc9856b20b4100aacd8c979f6b166d722d9c486d7b2d613f8de7",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10786724/ (section: Methods / Sequencing, data processing, data analysis and data visualization)"
+        "use_summary": "Prism generated violin plots. The paper attributes profiles, heatmaps and correlation matrices to deepTools.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10786724/ (section: Methods / Sequencing, data processing, data analysis and data visualization)",
+        "source_role_qualification": {
+          "operation": "Violin plots",
+          "reported_edition": "9",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [],
+          "remaining_scope": "The reported Prism role is visualization. The bandwidth and original plot settings are unreported.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "The reported Prism role is visualization. The bandwidth and original plot settings are unreported.",
+        "supporting_evidence": []
       }
     ],
     "status": "extracted",
@@ -32483,7 +32899,16 @@
         "use_summary": "Explicitly listed by the authors among software used in this study; the availability statement does not establish particular Prism statistical functions.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631769/ (section: Code availability)",
         "implementation_scope_note": "No new implementation or original runtime is qualified by this source review. Retain exact labels, reported versions, acquisition/data-reuse distinctions and unresolved functions/settings. Skip only dependent analyses if a required permitted licensed runtime, installation or execution cannot be supplied.",
-        "supporting_evidence": []
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "operation": "Software inventory",
+          "reported_edition": "9.3.1",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [],
+          "remaining_scope": "The list gives an edition but no uniquely attributed Prism operation. Preserve the preceding individual review.",
+          "author_data_reproduced": false
+        }
       },
       {
         "tool_id": "sambamba",
@@ -34273,12 +34698,25 @@
         "matched_text": "GraphPad Prism",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "8d6d3da5c005efe70791fdeaf55e013fec5d368e58edf7fad201eb5992fdcafd",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649586/ (section: Methods / Statistics and reproducibility)"
+        "use_summary": "Prism analyzed nonbioinformatic measurements. The authors checked normality with Shapiro–Wilk and selected subsequent parametric or nonparametric tests. Graphs present group summaries.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649586/ (section: Methods / Statistics and reproducibility)",
+        "source_role_qualification": {
+          "operation": "Experimental statistics",
+          "reported_edition": "10",
+          "named_normality_tests": [
+            "shapiro"
+          ],
+          "attribution": "direct or vendor-named",
+          "candidate_method_components": [],
+          "remaining_scope": "BayesPrism deconvolution and its new.prism function are separate R operations. Retain the panel design when assigning subsequent tests. Native normality options for the named methods: shapiro.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "BayesPrism deconvolution and its new.prism function are separate R operations. Retain the panel design when assigning subsequent tests. Native normality options for the named methods: shapiro.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "harmony",
@@ -39623,12 +40061,43 @@
         "matched_text": "GraphPad Prism",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "10",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "3a5a7128bc0dbf9737db6c14939b52babc270e3cb6dc073766f21123ce5d478d",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649585/ (section: Methods / In vitro competition assay)"
+        "use_summary": "Prism was explicitly used for one-way ANOVA with Tukey, a two-tailed t test, two-way ANOVA on size measurements, and Mantel–Cox log-rank comparisons of survival.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649585/ (section: Methods / In vitro competition assay)",
+        "source_role_qualification": {
+          "operation": "Group and survival comparisons",
+          "reported_edition": "10",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [
+            "studentT",
+            "oneWayAnova",
+            "tukey"
+          ],
+          "remaining_scope": "The broader software list includes R, Python and Excel. Use the panel-specific Prism assignments.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "The broader software list includes R, Python and Excel. Use the panel-specific Prism assignments.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 64,
+            "section": "Methods / In vivo competition assay",
+            "paragraph_sha256": "c39c81b8eb22bba1480254b9f7469990777931a7c3ca8ed1c2c13c8f2530d8de"
+          },
+          {
+            "paragraph_index": 69,
+            "section": "Methods / In vivo dTAG treatment",
+            "paragraph_sha256": "fe04b082a1adf628058f9d2baefe2054a49b44628c2a06c759449fee704a1002"
+          },
+          {
+            "paragraph_index": 75,
+            "section": "Methods / Statistics and reproducibility",
+            "paragraph_sha256": "93d5150846551f55cee5679d8c7fb3cdd1cd1fc6ed0d3efd7ccedb4608bab530"
+          }
+        ]
       },
       {
         "tool_id": "qupath",
@@ -40794,12 +41263,25 @@
         "matched_text": "GraphPad",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "067c241781777ddb5bb207f0921601f5db3c1f4e3e8217cf7f93dec083ca3874",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695644/ (section: Methods / Statistics and reproducibility)"
+        "use_summary": "Prism analyzed and visualized experimental data, using an unpaired two-sided Student t test and reporting means and standard deviations.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695644/ (section: Methods / Statistics and reproducibility)",
+        "source_role_qualification": {
+          "operation": "Group comparisons and plots",
+          "reported_edition": "10.4.2",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [
+            "studentT"
+          ],
+          "remaining_scope": "Use the biological replicate definition supplied for the corresponding experiment.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "Use the biological replicate definition supplied for the corresponding experiment.",
+        "supporting_evidence": []
       }
     ],
     "status": "extracted",
@@ -50073,12 +50555,23 @@
         "matched_text": "Graphpad Prism",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "9.0.2",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "2e7a8507d7a1614c4db9eb507b9b686c8ced9521d0de3394cd3e4edee4928f1f",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703699/ (section: Methods / Statistics and reproducibility)"
+        "use_summary": "Prism, R and Python are named as alternatives for analysis and visualization. Figure legends identify the individual statistical tests.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703699/ (section: Methods / Statistics and reproducibility)",
+        "source_role_qualification": {
+          "operation": "Shared statistical analysis and visualization",
+          "reported_edition": "9.0.2",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [],
+          "remaining_scope": "The methods do not allocate those tests or plots to specific programs.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "The methods do not allocate those tests or plots to specific programs.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "star",
@@ -53585,12 +54078,23 @@
         "matched_text": "GraphPad Prism",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "14549be768b5e92745c35c948b30b02b708c8e1fb0d1489298ac438918bd02fa",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695660/ (section: Methods / DNA-binding assays)"
+        "use_summary": "The authors fitted a two-phase specific-binding model in Prism to densitometry measurements. They also report a two-way ANOVA in that paragraph.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695660/ (section: Methods / DNA-binding assays)",
+        "source_role_qualification": {
+          "operation": "Binding-curve fit",
+          "reported_edition": "unreported",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [],
+          "remaining_scope": "Fiji performed the densitometry. Reproducing the fit requires the input concentrations, signal, parameter constraints and objective; the ANOVA software is not separately identified.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "Fiji performed the densitometry. Reproducing the fit requires the input concentrations, signal, parameter constraints and objective; the ANOVA software is not separately identified.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "gsea",
@@ -57254,12 +57758,23 @@
         "matched_text": "GraphPad Prism",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "11.0",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "0e7118a29b988f458558f60935fd7b4805f4deb4a0a288ef9576e91fd674b067",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553309/ (section: Methods / Statistics and reproducibility)"
+        "use_summary": "R or Prism was used for statistics. Different data sources used median absolute deviations, ROUT at Q = 1%, or interquartile-range fences to identify outliers.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553309/ (section: Methods / Statistics and reproducibility)",
+        "source_role_qualification": {
+          "operation": "Shared statistical analysis and outlier screening",
+          "reported_edition": "11.0",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [],
+          "remaining_scope": "The paragraph specifies dataset-dependent rules without assigning each routine to a program.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "The paragraph specifies dataset-dependent rules without assigning each routine to a program.",
+        "supporting_evidence": []
       }
     ],
     "status": "extracted",
@@ -59765,12 +60280,25 @@
         "matched_text": "GraphPad Prism",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "368f358e050c7e1d992db1ae5fbed862021524a3003c28f9b5af64ce3ed25ac0",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447110/ (section: Methods / Enzyme-linked immunosorbent assay)"
+        "use_summary": "Prism analyzed a single experiment with unpaired Welch tests. With multiple experiments, the authors used a mixed model with genotype fixed and experiment random.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447110/ (section: Methods / Enzyme-linked immunosorbent assay)",
+        "source_role_qualification": {
+          "operation": "Single- and multiple-experiment comparisons",
+          "reported_edition": "unreported",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [
+            "studentT"
+          ],
+          "remaining_scope": "Keep the experiment identifier and the fixed versus random effects when combining experiments.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "Keep the experiment identifier and the fixed versus random effects when combining experiments.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "gsea",
@@ -62376,12 +62904,27 @@
         "matched_text": "Prism 9",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "5ba8a5f3a91f891d435b3a27091adeed7725859d6994cf43908956db1721765a",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597831/ (section: Methods / Statistics and reproducibility)"
+        "use_summary": "Prism analyzed experimental data, reported as means and standard errors. Main figure captions specify one- or two-tailed unpaired t tests and one- or two-way ANOVA with panel-specific Tukey, Šidák or Fisher comparisons.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597831/ (section: Methods / Statistics and reproducibility)",
+        "source_role_qualification": {
+          "operation": "Figure-specific statistics",
+          "reported_edition": "9",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [
+            "studentT",
+            "oneWayAnova",
+            "tukey"
+          ],
+          "remaining_scope": "Normality was assumed. Figure legends and Supplementary Table 3 define the test and biological unit for each panel.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "Normality was assumed. Figure legends and Supplementary Table 3 define the test and biological unit for each panel.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "qupath",
@@ -64481,12 +65024,23 @@
         "matched_text": "GraphPad Prism",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "9.5",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "a703d97ccb5a6ee63c745dc7afff184bd3beec47be22f6cfa851377944d6d903",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525197/ (section: Methods / Statistics and reproducibility)"
+        "use_summary": "The authors used RStudio or Prism for statistical tests.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525197/ (section: Methods / Statistics and reproducibility)",
+        "source_role_qualification": {
+          "operation": "Shared statistical analysis",
+          "reported_edition": "9.5",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [],
+          "remaining_scope": "The software statement leaves individual test assignments open.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "The software statement leaves individual test assignments open.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "gsea",
@@ -68233,12 +68787,23 @@
         "matched_text": "Prism 9",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "57894003aa5b75bc087fa3b4feec25d8d07a99f4be9c9fcf987bd1c313787c76",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10806738/ (section: Subjects and methods / Statistical analyses)"
+        "use_summary": "Prism performed statistical analyses using unpaired, two-sided comparisons, generally on three independent biological replicates.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10806738/ (section: Subjects and methods / Statistical analyses)",
+        "source_role_qualification": {
+          "operation": "Unpaired comparisons",
+          "reported_edition": "9",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [],
+          "remaining_scope": "The methods give sidedness, independence and significance level without identifying a named test.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "The methods give sidedness, independence and significance level without identifying a named test.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "pymol",
@@ -68524,12 +69089,41 @@
         "matched_text": "GraphPad Prism",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "dfbc3836128c79a1aefa51ab06cbfcab0cb6d9c66e0c1abbf3a2b3b6e42ba252",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824617/ (section: Subjects and methods / Climbing assay)"
+        "use_summary": "Prism analyzed movement velocities and other experimental measurements, computed Kaplan–Meier curves and survival comparisons, and used one-way ANOVA for severity scores.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824617/ (section: Subjects and methods / Climbing assay)",
+        "source_role_qualification": {
+          "operation": "Behavioral, survival and group analyses",
+          "reported_edition": "6",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [
+            "oneWayAnova"
+          ],
+          "remaining_scope": "The survival methods name log-rank and a Breslow–Wilcoxon test together. Preserve the reported weighting ambiguity and the individual experiment units.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "The survival methods name log-rank and a Breslow–Wilcoxon test together. Preserve the reported weighting ambiguity and the individual experiment units.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 9,
+            "section": "Subjects and methods / Lifespan assay",
+            "paragraph_sha256": "e280c391db13d3a29ed9b40f8d9c32e582a4909592d050312b9dc70abc6e353f"
+          },
+          {
+            "paragraph_index": 10,
+            "section": "Subjects and methods / Eye severity experiments in Drosophila",
+            "paragraph_sha256": "de9bb062c69d6855ce79d5f64f70f7f9bb38c777e7a49ee289cf58770bb6ee2e"
+          },
+          {
+            "paragraph_index": 13,
+            "section": "Subjects and methods / Western blotting / Drosophila",
+            "paragraph_sha256": "df32034852edc3ba2830ee0b291501a83607d820997711d175e477d50fd1816f"
+          }
+        ]
       }
     ],
     "status": "extracted",
@@ -73497,12 +74091,26 @@
         "matched_text": "GraphPad",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "e9259fe501a2a91961db2c5d79e4187958ebf5b394c6c2b191ac91bfe77099ca",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12808985/ (section: Subjects and methods / Statistics)"
+        "use_summary": "The authors used either Excel or Prism. They report Student t tests for normally distributed data and unpaired Wilcoxon/Mann–Whitney tests otherwise.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12808985/ (section: Subjects and methods / Statistics)",
+        "source_role_qualification": {
+          "operation": "Shared two-group comparisons",
+          "reported_edition": "unreported",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [
+            "studentT",
+            "wilcoxonRankSum"
+          ],
+          "remaining_scope": "The program responsible for each comparison and the variance assumption for t tests are unspecified.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "The program responsible for each comparison and the variance assumption for t tests are unspecified.",
+        "supporting_evidence": []
       }
     ],
     "status": "extracted",
@@ -73831,12 +74439,30 @@
         "matched_text": "GraphPad Prism",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "c6c1da4949f0bc7e12ab5c8701021f3804e3bf616af5d6cad5aabc38d4ee07d9",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11639085/ (section: Material and methods / Statistical analysis)"
+        "use_summary": "Prism used Shapiro–Wilk tests to assess distribution. For two groups the authors used unpaired Student or Mann–Whitney tests; for multiple groups they used one-way ANOVA or Kruskal–Wallis.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11639085/ (section: Material and methods / Statistical analysis)",
+        "source_role_qualification": {
+          "operation": "Normality and group comparisons",
+          "reported_edition": "9",
+          "named_normality_tests": [
+            "shapiro"
+          ],
+          "attribution": "direct or vendor-named",
+          "candidate_method_components": [
+            "studentT",
+            "oneWayAnova",
+            "wilcoxonRankSum",
+            "kruskalWallis"
+          ],
+          "remaining_scope": "Keep independent samples distinct from repeat experiments. The source does not specify every follow-up contrast. Native normality options for the named methods: shapiro.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "Keep independent samples distinct from repeat experiments. The source does not specify every follow-up contrast. Native normality options for the named methods: shapiro.",
+        "supporting_evidence": []
       }
     ],
     "status": "extracted",
@@ -76193,12 +76819,29 @@
         "matched_text": "GraphPad Prism",
         "extraction_score": 10,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "10",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "fb8d32c2faca9b2121debe71c71537ab03aa8b2d97a688291fd4c1382d06044e",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13504347/ (section: Subjects and methods / Sleep monitoring and analysis)"
+        "use_summary": "Prism ran two-sided unpaired t or Mann–Whitney tests for two genotypes. For more groups it used one-way ANOVA with Bonferroni or Kruskal–Wallis with Dunn, with a further Bonferroni adjustment across tests where specified.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13504347/ (section: Subjects and methods / Sleep monitoring and analysis)",
+        "source_role_qualification": {
+          "operation": "Parametric and rank-based group tests",
+          "reported_edition": "10 for Windows",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [
+            "studentT",
+            "oneWayAnova",
+            "wilcoxonRankSum",
+            "kruskalWallis",
+            "dunn"
+          ],
+          "remaining_scope": "The multiple-comparison family within an analysis and the outer set of tests need separate definitions.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "The multiple-comparison family within an analysis and the outer set of tests need separate definitions.",
+        "supporting_evidence": []
       }
     ],
     "status": "extracted",
@@ -76467,12 +77110,25 @@
         "matched_text": "GraphPad Prism",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "60a8b1e1783ce8946a5eedff29c95f73927112a226c157facc453cefc89df134",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568763/ (section: Material and methods / Statistical analysis)"
+        "use_summary": "Prism performed unpaired Student t tests on experiments with at least three biological replicates per group.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568763/ (section: Material and methods / Statistical analysis)",
+        "source_role_qualification": {
+          "operation": "Unpaired group comparisons",
+          "reported_edition": "unreported",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [
+            "studentT"
+          ],
+          "remaining_scope": "The software description does not identify the version or a distinct variance correction.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "The software description does not identify the version or a distinct variance correction.",
+        "supporting_evidence": []
       }
     ],
     "status": "extracted",
@@ -81633,7 +82289,18 @@
             "paragraph_sha256": "df0e559349c18a87e56f2cb2e12cf44ba1903712f1ad5d54bb7f81561bb43264",
             "section": "Material and methods / In vivo IHC analysis"
           }
-        ]
+        ],
+        "source_role_qualification": {
+          "operation": "Replicate-level t tests",
+          "reported_edition": "unreported; described as latest",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [
+            "studentT"
+          ],
+          "remaining_scope": "Biological replicate averages are the reported units. Preserve the preceding individual review and its supporting paragraphs.",
+          "author_data_reproduced": false
+        }
       }
     ],
     "status": "extracted",
@@ -82148,12 +82815,26 @@
         "matched_text": "GraphPad Prism",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "1ecdb02214b8c8a56d03fc8b1a0b408a92f7ed7ce93639d14a2c33edc10bd8f9",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12500174/ (section: Material and methods / Statistical analysis)"
+        "use_summary": "Measurements were normalized to the unaffected controls within each experiment. Prism performed one-way ANOVA followed by Tukey multiple comparisons.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12500174/ (section: Material and methods / Statistical analysis)",
+        "source_role_qualification": {
+          "operation": "One-way group comparisons",
+          "reported_edition": "9",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [
+            "oneWayAnova",
+            "tukey"
+          ],
+          "remaining_scope": "Retain the within-experiment normalization and the original experimental units.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "Retain the within-experiment normalization and the original experimental units.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "star",
@@ -84438,12 +85119,23 @@
         "matched_text": "GraphPad Prism",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "5cd2149dffa2937a450071323fb7ed1a95aa63ba50090d1f6c9eb81f153cf66f",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339655/ (section: Subjects, material, and methods / Data resources and analysis)"
+        "use_summary": "The study lists Excel, Prism or edgeR for data analysis and display, and names MAJIQ-CAT separately for splicing comparisons.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339655/ (section: Subjects, material, and methods / Data resources and analysis)",
+        "source_role_qualification": {
+          "operation": "Shared analysis and display",
+          "reported_edition": "10",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [],
+          "remaining_scope": "The software list does not determine which endpoints or plots were handled by Prism.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "The software list does not determine which endpoints or plots were handled by Prism.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "guppy",
@@ -85447,12 +86139,44 @@
         "matched_text": "GraphPad prism",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "8",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "35a2670873c7085f4d125cab56eb92359af73dea06762012d05a6f571c4090aa",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12440709/ (section: Subjects, material, and methods / RT-qPCR analysis of human TMEM184B transcript in zebrafish embryos)"
+        "use_summary": "Prism 8 ran one-way ANOVA with Tukey comparisons. Prism 10 tested normality with Shapiro–Wilk, compared fluorescence ratios to wild type at each time point and plotted cell percentages with one-way ANOVA.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12440709/ (section: Subjects, material, and methods / RT-qPCR analysis of human TMEM184B transcript in zebrafish embryos)",
+        "source_role_qualification": {
+          "operation": "Normality, group comparisons and plots",
+          "reported_edition": "8 and 10",
+          "named_normality_tests": [
+            "shapiro"
+          ],
+          "attribution": "direct or vendor-named",
+          "candidate_method_components": [
+            "oneWayAnova",
+            "tukey"
+          ],
+          "remaining_scope": "Match the edition, normalization and comparison family to the relevant panel. Some version 10 adjusted comparisons leave the adjustment unnamed. Native normality options for the named methods: shapiro.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "Match the edition, normalization and comparison family to the relevant panel. Some version 10 adjusted comparisons leave the adjustment unnamed. Native normality options for the named methods: shapiro.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 16,
+            "section": "Subjects, material, and methods / Statistical analysis of zebrafish morphometrics",
+            "paragraph_sha256": "81917b9f7d4ec4c6ae300906fa4c4726f299d989eb532a7041c45ccf96d7deec"
+          },
+          {
+            "paragraph_index": 24,
+            "section": "Subjects, material, and methods / Image analysis",
+            "paragraph_sha256": "1dff70c3cc2f53ddd594ff6e57cafc0ec5ea36c406235d8d8ebf0cafe06a8b5e"
+          },
+          {
+            "paragraph_index": 25,
+            "section": "Subjects, material, and methods / Zombie Violet cell-death assay",
+            "paragraph_sha256": "09d343e27aaa5375a5df7f4f5ecdb61499ce970146a9c055db1ea02636c4cd9c"
+          }
+        ]
       },
       {
         "tool_id": "pymol",
@@ -86861,12 +87585,27 @@
         "matched_text": "GraphPad Prism",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "ba6b637d479ff12ed767c6f922a9b95b24602ab1eb17d7915ad11fae95bf01fc",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696504/ (section: Material and methods / Statistical analyses)"
+        "use_summary": "Prism performed default two-sided Welch t tests for applicable two-group data, Mann–Whitney tests otherwise, and ANOVA for comparisons involving more groups. Legends supplied the test statistics.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696504/ (section: Material and methods / Statistical analyses)",
+        "source_role_qualification": {
+          "operation": "Welch, rank and multi-group tests",
+          "reported_edition": "9.0",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [
+            "studentT",
+            "oneWayAnova",
+            "wilcoxonRankSum"
+          ],
+          "remaining_scope": "Panel-specific exceptions and sample sizes must be retained. The paper does not state which normality test was used.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "Panel-specific exceptions and sample sizes must be retained. The paper does not state which normality test was used.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "velociraptor",
@@ -87620,12 +88359,23 @@
         "matched_text": "GraphPad Prism",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "9.5.0",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "5db4b31691e065dd7b5c88ad5caec55c5946d15333959976f6e5726f788b1ddf",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339613/ (section: Subjects and methods / Statistical analysis)"
+        "use_summary": "Prism is named for statistical analysis following ImageJ image quantification. The proteomic two-sample tests and imputation are explicitly assigned to Perseus.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339613/ (section: Subjects and methods / Statistical analysis)",
+        "source_role_qualification": {
+          "operation": "Experimental statistics",
+          "reported_edition": "9.5.0",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [],
+          "remaining_scope": "The Prism sentence does not identify its specific test. Keep the proteomics processing assigned to Perseus.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "The Prism sentence does not identify its specific test. Keep the proteomics processing assigned to Perseus.",
+        "supporting_evidence": []
       }
     ],
     "status": "extracted",
@@ -88040,12 +88790,23 @@
         "matched_text": "GraphPad Prism",
         "extraction_score": 10,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "4c94a69998e064ce6d49049d1688ea3f84dc35881602d28d0e4ca3e2f4a6d182",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339624/ (section: Material and methods / Structural modeling)"
+        "use_summary": "Prism visualized signal-peptide prediction data generated by SignalP.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339624/ (section: Material and methods / Structural modeling)",
+        "source_role_qualification": {
+          "operation": "Prediction visualization",
+          "reported_edition": "9.5.1",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [],
+          "remaining_scope": "Prism provided the display. The prediction algorithm and its input processing belong to SignalP.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "Prism provided the display. The prediction algorithm and its input processing belong to SignalP.",
+        "supporting_evidence": []
       }
     ],
     "status": "extracted",

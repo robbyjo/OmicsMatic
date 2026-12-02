@@ -1,13 +1,16 @@
 # Omics toolbox handover, 2026-12-02
 
 The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and
-AJHG (75). Of 2,751 paper–tool uses, 2,109 have individually reviewed sources
-and 642 await review. There are **212 tool families with validated operations**,
-including 39 native Java implementations and 173 upstream integrations.
-The inventory still lists 225 missing tool labels.
-[Catalog and counts](omics-2023-2026/README.md) · [Effective registry](scarches-transfer/REGISTRY.json)
+AJHG (75). Of 2,751 paper–tool uses, 2,153 have individually reviewed sources
+and 598 await review. There are **213 tool families with validated operations**,
+including 40 native Java implementations and 173 upstream integrations.
+The inventory still lists 224 missing tool labels.
+[Catalog and counts](omics-2023-2026/README.md) · [Effective registry](prism-columns/REGISTRY.json)
 
-The latest native command, `scarches-transfer`, computes cell labels and Euclidean uncertainty from shared latent coordinates. On a public PBMC control it matched all 9,100 neighbor identities and 840 label calls from the paper-cited scArches source. P083 used these uncertainty scores. P085 and P093 used scArches for model mapping and have separate classifier requirements.
+The native `column-normality` command implements four normality tests used in Prism. Its statistics and reported probabilities matched all 12 comparisons in the Babraham Institute’s published Prism worked examples. Each of the 47 papers that used Prism now has a description of its specific use and the available operation. Forty-four reviews were added. Seven papers explicitly attributed a named normality test to Prism and two described normality testing alongside other software. Graphing, model fitting and outlier detection have separate entries in the paper crosswalk.
+[Command and reporting limits](../column-normality.md) · [Paper crosswalk](prism-columns/SOURCE-ROLES.json) · [Worked comparisons](prism-columns/QUALIFICATION.json) · [Reference recovery](prism-columns/REFERENCE-GCS.json)
+
+The preceding native command, `scarches-transfer`, computes cell labels and Euclidean uncertainty from shared latent coordinates. On a public PBMC control it matched all 9,100 neighbor identities and 840 label calls from the paper-cited scArches source. P083 used these uncertainty scores. P085 and P093 used scArches for model mapping and have separate classifier requirements.
 [Command, warnings and three reviewed paper roles](../scarches-transfer.md) · [PBMC comparison](scarches-transfer/QUALIFICATION.json)
 
 The scArches build and validation cleanup recovered 1,398,935,552 bytes (1.40 GB). The complete PBMC reference generation was read back before removal. [Cleanup receipt](scarches-transfer/CLEANUP.json) · [Reference restore](scarches-transfer/REFERENCE-GCS.json)
@@ -25,8 +28,8 @@ The 510 reference files for the LDL example and 249,225 additional reference fil
 
 DEPICT cleanup recovered 21,018,750,976 bytes (21.02 GB) across Windows and Linux. The private Linux installation retains the provider, source, example and release manifest. Restore the pinned data generation before running the LDL example again. [Windows cleanup](depict-rel194/WINDOWS-CLEANUP.json) · [Linux cleanup](depict-rel194/LINUX-CLEANUP.json) · [Earlier upload-cache cleanup](depict-rel194/REFERENCE-CLEANUP.json)
 
-Run `python -B tools/literature/scarches_catalog.py` to verify the current
-catalog and all 1,019 checksum entries. The preceding 2,106 primary reviews
+Run `python -B tools/literature/prism_columns_catalog.py` to verify the current
+catalog and all 1,020 checksum entries. The preceding 2,109 primary reviews
 survive byte for byte.
 
 The preceding addition was one GCTB polygenic scoring family with three reviewed
@@ -37,7 +40,7 @@ The paper browser displays the reported edition and the available runtime for
 each. All 2,100 reviews preceding the GCTB checkpoint were preserved.
 [Paper-level records and warnings](omics-2023-2026/gctb-scoring-coverage.json)
 
-**Remaining work.** Review the remaining 642 paper–tool uses and implement the missing operations in order of impact. GraphPad Prism has the largest missing-label paper count. Of its 47 paper records, three have an individual ledger review and 44 remain. Start with the [existing 47-paper Prism census](PRISM_SOURCE_CATALOG.md), identify which tests each paper attributes to Prism, and check those against the available native statistics. Keep unspecified model options explicit. For P083, the scPoli atlas mapping and Mahalanobis uncertainty remain open. Verify the saved-reference model provenance for the three Alzheimer’s queries and the historical popV model ensemble before claiming study-specific results.
+**Remaining work.** Review the remaining 598 paper–tool uses and prioritize operations shared by multiple studies. For Prism, P038 reports ROUT outlier screening at Q = 1% and P145 names ROUT alongside other rules. Qualify the robust fit and multiple-testing procedure before using ROUT. P133’s two-phase binding fit also remains open. The [paper crosswalk](prism-columns/SOURCE-ROLES.json) records the available method and the missing inputs or operations for each paper. For P083, the scPoli atlas mapping and Mahalanobis uncertainty remain open. Verify the saved-reference model provenance for the three Alzheimer’s queries and the historical popV model ensemble before claiming study-specific results.
 For DEPICT, the P035 annotation files, study-specific locus construction and
 P074's downstream clustering remain open. P105's GCTB 2.0 SBayesS
 genetic-architecture analysis needs separate qualification. The nf-core
