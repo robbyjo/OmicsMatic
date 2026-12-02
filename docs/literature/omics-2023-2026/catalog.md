@@ -1,3 +1,17 @@
+# AutoComplete and SoftImpute phenotype imputation
+
+250 papers · 216 validated tool families (41 native, 175 upstream) · 2,359 reviewed uses · 407 pending uses · 225 missing labels.
+
+AutoComplete 1.0.0 fits a copy-masked autoencoder on numeric phenotypes. Each bootstrap draw retains its own imputed table and portable model. Java applies the trained model offline.
+
+**Warnings and required actions**
+
+Read WARNINGS.md before interpreting binary scores. Install the pinned private CPU runtime to fit models. If unavailable, skip training. SoftImpute remains pending.
+
+[Command and comparison results](../../autocomplete.md)
+
+---
+
 # HaploReg variant annotation and linkage disequilibrium
 
 250 papers · 215 validated tool families (41 native, 174 upstream) · 2,353 reviewed uses · 410 pending uses · 225 missing labels.
@@ -3077,7 +3091,8 @@ Nature Genetics · 2023-11-20 · [DOI](https://doi.org/10.1038/s41588-023-01559-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| AutoComplete | Deep learning-based phenotype imputation. | Methods / GWASs on observed or imputed phenotypes |
+| SoftImpute | Fit the alternating least-squares method on 217 depression-related phenotypes, selected the nuclear-norm penalty by cross-validation and used the latent factors and imputed LifetimeMDD in downstream analyses. | Methods / Phenotype imputation with SoftImpute |
+| AutoComplete | Used the nonlinear autoencoder to impute LifetimeMDD, tuned hyperparameters on realistic held-out data and compared GWAS using observed, imputed-only and combined phenotypes. | Methods / Phenotype imputation with AutoComplete |
 | FlashPCA | Genetic principal components. | Methods / GWASs on observed or imputed phenotypes |
 | LDSC | Used for SNP heritability estimation; cross-trait genetic correlation. | Methods / SNP-based heritability and genetic correlation |
 | METASOFT | Meta-analysis and heterogeneity assessment. | Methods / GWASs on observed or imputed phenotypes |
@@ -3136,7 +3151,8 @@ Nature Genetics · 2023-11-20 · [DOI](https://doi.org/10.1038/s41588-023-01558-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| AutoComplete | Deep learning-based phenotype imputation. | Results / Methods overview |
+| SoftImpute | Compared SoftImpute with the nonlinear autoencoder for missing phenotypes. Used fivefold cross-validation to tune the nuclear-norm penalty. | Methods / Hyperparameter tuning |
+| AutoComplete | Developed AutoComplete for continuous and binary phenotypes. Trained on resampled participants for ten imputations, ran associations separately, then pooled the estimates with Rubin’s rules. | Results / Methods overview |
 | FlashPCA | Genetic principal components. | Methods / Details of GWAS analysis |
 | LDSC | SNP heritability, genetic correlation or functional partitioning. | Methods / Additional analysis of imputed phenotypes |
 | PLINK 2 | Used PLINK v.2 for GWAS of observed UKBB phenotypes with 5776313 imputed SNPs after MAF>5% and INFO>0.9 selection. Chose logistic or linear regression according to the observed phenotype type; GWAS of imputed phenotypes used linear regression. | Methods / GWAS on AutoComplete-imputed phenotypes |
@@ -3680,7 +3696,8 @@ Nature Genetics · 2025-11-03 · [DOI](https://doi.org/10.1038/s41588-025-02370-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| AutoComplete | Deep learning-based phenotype imputation. | Methods / Missing value handling in EHR data |
+| SoftImpute | Imputed missing targets using nontarget phenotypes. Selected lambda by tenfold cross-validation using mean squared error between imputed and observed values. | Methods / SoftImpute |
+| AutoComplete | Described AutoComplete as a nonlinear imputation approach. The study selected SoftImpute for its empirical comparison with LTPI. | Methods / Missing value handling in EHR data |
 | LDSC | Used for SNP heritability estimation. | Methods / Liability threshold model / Extension to multiple traits |
 | LTPI | Liability-threshold phenotype imputation. | Methods / Estimation of posterior mean genetic liability |
 | PLINK | Used for genotype quality control. | Methods / GWAS association tests |

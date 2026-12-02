@@ -1,0 +1,157 @@
+{
+  "release": "Zenodo 8243106",
+  "reference_sha256": "477b123b00f58be96ad835529bfadabc7152a49f9b214bb79fde487f4f2b09f9",
+  "packaged_jar_sha256": "1635ab6696f5f45bab3dc0318408ee719cbbe661b804a53f638aef9bdb899b63",
+  "fit_rows": 200000,
+  "target_rows": 100000,
+  "traits": 15,
+  "target_cells": 1500000,
+  "imputed_cells": 467400,
+  "deliberately_hidden": 10414,
+  "upstream_max_absolute_error": 0.0,
+  "native_max_absolute_error": 5.364418029923934e-07,
+  "native_relative_tolerance": 2e-05,
+  "native_absolute_tolerance": 3e-06,
+  "seed": 17,
+  "mask_seed": 12345,
+  "epochs": 1,
+  "masked_trait_scores": {
+    "age": {
+      "deliberately_hidden": 0,
+      "r_squared": null,
+      "upstream_bootstrap_mean": null,
+      "upstream_bootstrap_sd": null
+    },
+    "sex": {
+      "deliberately_hidden": 0,
+      "r_squared": null,
+      "upstream_bootstrap_mean": null,
+      "upstream_bootstrap_sd": null
+    },
+    "insomnia.baseline": {
+      "deliberately_hidden": 6,
+      "r_squared": 0.013478567290955014,
+      "upstream_bootstrap_mean": 0.3541200764864374,
+      "upstream_bootstrap_sd": 0.3822580587959647
+    },
+    "alcoholuse.baseline": {
+      "deliberately_hidden": 8,
+      "r_squared": 0.044981400217267466,
+      "upstream_bootstrap_mean": 0.1800919874082755,
+      "upstream_bootstrap_sd": 0.2355324765213186
+    },
+    "alcoholfreq.baseline": {
+      "deliberately_hidden": 8,
+      "r_squared": 0.3783612117224987,
+      "upstream_bootstrap_mean": 0.4728422022940874,
+      "upstream_bootstrap_sd": 0.2898060912738475
+    },
+    "neuroticismscore.baseline": {
+      "deliberately_hidden": 1073,
+      "r_squared": 0.0194702650720244,
+      "upstream_bootstrap_mean": 0.0211480925740025,
+      "upstream_bootstrap_sd": 0.00804255007463
+    },
+    "anxietysocialphobia.diagnosis": {
+      "deliberately_hidden": 1531,
+      "r_squared": 0.0006914207772026953,
+      "upstream_bootstrap_mean": 0.0013360229411389,
+      "upstream_bootstrap_sd": 0.0013858754180283
+    },
+    "happiness.baseline": {
+      "deliberately_hidden": 1516,
+      "r_squared": 0.08871284822289477,
+      "upstream_bootstrap_mean": 0.0885608186474263,
+      "upstream_bootstrap_sd": 0.0131815539850946
+    },
+    "cannabis.evertaken": {
+      "deliberately_hidden": 1528,
+      "r_squared": 0.024285451655376527,
+      "upstream_bootstrap_mean": 0.0243892808413651,
+      "upstream_bootstrap_sd": 0.0069300202319
+    },
+    "cannabis.maxfreq": {
+      "deliberately_hidden": 409,
+      "r_squared": 0.011273005254935195,
+      "upstream_bootstrap_mean": 0.0131945543055525,
+      "upstream_bootstrap_sd": 0.0102094675805298
+    },
+    "LifetimeMDD": {
+      "deliberately_hidden": 1099,
+      "r_squared": 0.06322849680153003,
+      "upstream_bootstrap_mean": 0.063071379862912,
+      "upstream_bootstrap_sd": 0.013812079411654
+    },
+    "GPpsy": {
+      "deliberately_hidden": 100,
+      "r_squared": 0.055068356718611856,
+      "upstream_bootstrap_mean": 0.0670935649464452,
+      "upstream_bootstrap_sd": 0.0448012977032896
+    },
+    "Psypsy": {
+      "deliberately_hidden": 77,
+      "r_squared": 0.017268519963642287,
+      "upstream_bootstrap_mean": 0.030397438340088,
+      "upstream_bootstrap_sd": 0.0346362400965795
+    },
+    "SelfRepDep": {
+      "deliberately_hidden": 1381,
+      "r_squared": 0.10585401600139394,
+      "upstream_bootstrap_mean": 0.1101449144077338,
+      "upstream_bootstrap_sd": 0.0185987496279981
+    },
+    "ICD10Dep": {
+      "deliberately_hidden": 1678,
+      "r_squared": 0.02833542798038242,
+      "upstream_bootstrap_mean": 0.027798107505619,
+      "upstream_bootstrap_sd": 0.0079151149337836
+    }
+  },
+  "upstream_score_resamples": 100,
+  "separate_bootstrap_draws": 10,
+  "bootstrap_participants": 2048,
+  "bootstrap_direct_comparisons": 10,
+  "negative_controls": {
+    "missing-runtime": "skipped-dependency-unavailable",
+    "model-training-conflict": "failed",
+    "duplicate": "failed",
+    "nonfinite": "failed",
+    "wrong-traits": "failed",
+    "constant-fit": "failed",
+    "truncated-model": "failed"
+  },
+  "binary_score_above_one_verified": true,
+  "tuned_profile": {
+    "upstream_max_absolute_error": 0.0,
+    "java_max_absolute_error": 5.960464477539063e-08,
+    "epochs": 3,
+    "participants": 2048,
+    "traits": 15,
+    "depth": 2,
+    "encoding_ratio": 0.5,
+    "copy_mask": 0.8,
+    "batch_size": 96,
+    "learning_rate": 0.05,
+    "momentum": 0.75,
+    "train_fraction": 0.7,
+    "seed": 23,
+    "exact_training_losses": true,
+    "jar_sha256": "1635ab6696f5f45bab3dc0318408ee719cbbe661b804a53f638aef9bdb899b63"
+  },
+  "java_regression": {
+    "tests": 2,
+    "errors": 0,
+    "skipped": 0,
+    "failures": 0
+  },
+  "source_sha256_lf": {
+    "src/main/java/org/jlinalg/cli/AutoCompleteCli.java": "bcd89429e9a130a4db3be7704ae707d8542a97e6b3a7965ce2c09e0fbbccdcf6",
+    "src/main/java/org/jlinalg/cli/AutoCompleteModel.java": "80b5ddcdceb484a027a52851f5259eaaa82b39cfd10a1fbfd6140a3b017ae8f2",
+    "src/main/resources/org/jlinalg/cli/autocomplete_driver.py": "fd98db275328cf8652f738fb12a59b3fa270014cce0e067a24cb7fba9b64f473",
+    "src/test/java/org/jlinalg/cli/AutoCompleteCliTest.java": "3e423004c570f9d835ff4494fad593bd5bec71a902660dbf1d6ec1631df0eb64",
+    "tools/literature/install_autocomplete.py": "33134a32c0c7633e4ab7394ddeeb2ac2c8c6a684a35e6096b10bdbd218f3833a",
+    "tools/literature/autocomplete/qualify.py": "fe28cacb4af698f7e3716c5cdb344b80cff6fd81d10bf9f3cfe292470c55b2c8",
+    "tools/literature/autocomplete/qualify_tuning.py": "f661ebb8133e10ac0cead81bbc0935ee3f70b21562e48975017f394acb2acae5"
+  },
+  "interpretation": "Correlations describe the public simulated data and this one-epoch fit. Null marks undefined correlation or no held-out observations. Upstream bootstrap estimates use its nanmean and nanstd across resamples; small denominators can yield large uncertainty."
+}

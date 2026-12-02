@@ -35068,19 +35068,26 @@
     "name": "AutoComplete",
     "pattern": "(?<![A-Za-z0-9_])(?:(?-i:AutoComplete))(?![A-Za-z0-9_])",
     "role": "Deep learning-based phenotype imputation",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/AutoCompleteCli.java",
+    "coverage_note": "AutoComplete 1.0.0 fits a copy-masked autoencoder on numeric phenotypes. Each bootstrap draw retains its own imputed table and portable model. Java applies the trained model offline.",
     "paper_count": 3,
     "papers": [
       "P115",
       "P118",
       "P147"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/AutoCompleteCli.java",
+    "implementation_scope": "AutoComplete 1.0.0 fits a copy-masked autoencoder on numeric phenotypes. Each bootstrap draw retains its own imputed table and portable model. Java applies the trained model offline.",
+    "validation_note": "Archived training and held-out prediction compared on 100,000 simulated participants. All ten bootstrap draws matched separate direct runs.",
+    "workflow_qualification": "docs/literature/autocomplete/QUALIFICATION.json",
+    "paper_role_coverage": {
+      "P115": "Training and held-out imputation are supported. The individual-level depression phenome and its GWAS were not rerun.",
+      "P118": "The public simulated phenotype tutorial and ten independent bootstrap draws are qualified. The UK Biobank fits, GWAS and hyperparameter search were not reproduced.",
+      "P147": "The paper supplies no AutoComplete execution or tuning parameters."
+    },
+    "source_role_qualification": "docs/literature/autocomplete/AUTOCOMPLETE-SOURCE-ROLES.json"
   },
   {
     "id": "bolt-lmm",
@@ -43695,5 +43702,30 @@
     "paper_role_coverage": {
       "P093": "Use Harmony-PyTorch 0.1.7 and the reference labels and classifier settings for the optional workflow."
     }
+  },
+  {
+    "id": "softimpute",
+    "name": "SoftImpute",
+    "pattern": "(?<!\\w)soft[- ]?impute(?!\\w)",
+    "role": "Regularized low-rank phenotype imputation",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "SoftImpute was used for regularized low-rank phenotype imputation in three papers. The ALS solver and paper-specific penalty tuning remain pending.",
+    "implementation_source": null,
+    "implementation_scope": "SoftImpute was used for regularized low-rank phenotype imputation in three papers. The ALS solver and paper-specific penalty tuning remain pending.",
+    "implementation_status": "missing",
+    "validation_note": "Awaiting solver and tuning comparisons.",
+    "paper_count": 3,
+    "papers": [
+      "P115",
+      "P118",
+      "P147"
+    ],
+    "paper_role_coverage": {
+      "P115": "The ALS fit, missingness-pattern validation and latent factors require separate comparisons.",
+      "P118": "The comparator and its fivefold tuning profile remain pending.",
+      "P147": "The SoftImpute fit and tenfold parameter selection remain pending."
+    },
+    "source_role_qualification": "docs/literature/autocomplete/SOFTIMPUTE-SOURCE-ROLES.json"
   }
 ]

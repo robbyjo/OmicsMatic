@@ -1,3 +1,17 @@
+# AutoComplete and SoftImpute phenotype imputation
+
+250 papers · 216 validated tool families (41 native, 175 upstream) · 2,359 reviewed uses · 407 pending uses · 225 missing labels.
+
+AutoComplete 1.0.0 fits a copy-masked autoencoder on numeric phenotypes. Each bootstrap draw retains its own imputed table and portable model. Java applies the trained model offline.
+
+**Warnings and required actions**
+
+Read WARNINGS.md before interpreting binary scores. Install the pinned private CPU runtime to fit models. If unavailable, skip training. SoftImpute remains pending.
+
+[Command and comparison results](../../autocomplete.md)
+
+---
+
 # HaploReg variant annotation and linkage disequilibrium
 
 250 papers · 215 validated tool families (41 native, 174 upstream) · 2,353 reviewed uses · 410 pending uses · 225 missing labels.

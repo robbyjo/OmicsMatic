@@ -1,3 +1,17 @@
+# AutoComplete and SoftImpute phenotype imputation
+
+250 papers · 216 validated tool families (41 native, 175 upstream) · 2,359 reviewed uses · 407 pending uses · 225 missing labels.
+
+AutoComplete 1.0.0 fits a copy-masked autoencoder on numeric phenotypes. Each bootstrap draw retains its own imputed table and portable model. Java applies the trained model offline.
+
+**Warnings and required actions**
+
+Read WARNINGS.md before interpreting binary scores. Install the pinned private CPU runtime to fit models. If unavailable, skip training. SoftImpute remains pending.
+
+[Command and comparison results](../../autocomplete.md)
+
+---
+
 # HaploReg variant annotation and linkage disequilibrium
 
 250 papers · 215 validated tool families (41 native, 174 upstream) · 2,353 reviewed uses · 410 pending uses · 225 missing labels.
@@ -788,6 +802,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 
 | Tool | Papers | Current implementation | Scope and remaining work |
 | --- | ---: | --- | --- |
+| SoftImpute | 3 | missing | SoftImpute was used for regularized low-rank phenotype imputation in three papers. The ALS solver and paper-specific penalty tuning remain pending. |
 | HaploReg | 3 | upstream-adapter-validated | HaploReg v4.2 supplies variant annotations, chromatin states, gene distances and population-specific LD through the Broad service or a verified saved response. Unreported LD pairs retain missing values. |
 | STAR | 53 | upstream-adapter-validated | STAR 2.7.11b typed bulk RNA index/alignment, raw GeneCounts and distinct Basic or supplied-junction two-pass workflows. Native exact-reference GTF/FASTQ checks, sealed index hashes, primary mate/base/quality audit and explicit strand/filter/overhang choices. Private Windows source build includes one documented transform.outQuant initialization fix; compiler warnings and failed attempts retained. BySJout uses bounded disk-backed SHA-256 content multisets because upstream disallows ordered output. STARsolo/WASP, UMI processing, fusions, legacy versions and full paper pipelines remain open |
 | PLINK | 52 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. Separately validated native genotype-score applies supplied weights to resolved diploid human autosomal BED hard calls. Explicit ea/oa and supplied effect-allele frequencies, error/mean-impute/omit policies, sum/average/observed versus denominator counts and all-missing unreportability. Java only. See GENOTYPE_SCORE_WORKFLOWS.md. Typed original GLM/QC/pruning/PCA subsets are available in the development candidate; the broader family retains method-overlap. |
@@ -989,7 +1004,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | minfi | 3 | missing | No equivalent workflow identified in the current source inventory. |
 | InterProScan | 3 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
 | LDstore | 3 | native-subset-validated | Native Java extracts ordered, signed regional correlation matrices and allele metadata from existing LDstore 2.0 BCOR v1.1 files. Generating BCOR from imputed dosages remains pending. |
-| AutoComplete | 3 | missing | Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending. |
+| AutoComplete | 3 | upstream-adapter-validated | AutoComplete 1.0.0 fits a copy-masked autoencoder on numeric phenotypes. Each bootstrap draw retains its own imputed table and portable model. Java applies the trained model offline. |
 | BOLT-LMM | 3 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |
 | FINEMAP | 3 | missing | No equivalent workflow identified in the current source inventory. |
 | SBayesR | 3 | missing | No equivalent workflow identified in the current source inventory. |

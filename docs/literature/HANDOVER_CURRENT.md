@@ -1,11 +1,14 @@
 # Omics toolbox handover, 2026-12-02
 
 The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and
-AJHG (75). Of 2,763 paper–tool records, 2,353 have individually reviewed sources
-and 410 await review. There are **215 tool families with validated operations**,
-including 41 native Java implementations and 174 upstream integrations.
-The inventory lists 459 named tool labels, including 225 missing labels.
-[Catalog and counts](omics-2023-2026/README.md) · [Effective registry](haploreg/REGISTRY.json)
+AJHG (75). Of 2,766 paper–tool records, 2,359 have individually reviewed sources
+and 407 await review. There are **216 tool families with validated operations**,
+including 41 native Java implementations and 175 upstream integrations.
+The inventory lists 460 named tool labels, including 225 missing labels.
+[Catalog and counts](omics-2023-2026/README.md) · [Effective registry](autocomplete/REGISTRY.json)
+
+AutoComplete 1.0.0 can now fit phenotype imputations, retain separate bootstrap draws and export numeric models for reuse in Java. The direct comparison used 200,000 simulated participants for fitting and 100,000 for prediction. Across the 15 target traits, 467,400 cells needed imputation. Two studies ran AutoComplete. The LTPI paper discussed it and ran SoftImpute. SoftImpute has three source-reviewed uses and awaits implementation. Next qualify its ALS solver and the fivefold and tenfold penalty-selection profiles. Permission to use the Pageant SSH key provides access to the reference bucket. The four AutoComplete source references have generation-specific full readbacks.
+[Command and warnings](../autocomplete.md) · [Comparisons](autocomplete/QUALIFICATION.json) · [Reference restore](autocomplete/REFERENCE-GCS.json)
 
 The HaploReg v4.2 command supports live and offline GWAS annotation, gene distance and LD lookup. All 262 returned variant records matched separate Broad HTML views. The P073 splicing variants have different chromatin annotations across blood epigenomes. The P192 pair was absent from the EUR output at the tested threshold, so its numeric LD remains missing. The historical v4.1 gene-distance lookup in P169 is still open. Two additional papers using the Bcl2fastq2 spelling bring that converter to 12 reviewed papers. The Illumina runtime remains skipped pending eligible inputs and infrastructure.
 [HaploReg guide and required actions](../haploreg.md) · [Validation](haploreg/QUALIFICATION.json) · [Reference recovery](haploreg/REFERENCE-GCS.json) · [Illumina converter status](BCL2FASTQ_RUNTIME_STATUS.md)
