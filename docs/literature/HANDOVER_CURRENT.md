@@ -65,10 +65,18 @@ redundant SSH reference stage was removed after verification, recovering55171891
 measured bytes. Prior intermediate cleanups recovered1888256+6598656 measured
 Windows bytes and retired the four superseded metadata artifacts. Their exact
 paths/recovery/preservation are in the reference and intermediate cleanup receipts.
-The current compiler/browser/artifact outputs are disposable after this checkpoint
-is published; finish their measured cleanup before starting the next feature.
-Preserve unique source helpers, actual paper XML inputs, approved reference restore
-metadata and protected older runtimes/JARs. Keep unrelated worktrees/jobs intact.
+After publishing the implementation/catalog at92ec08372f7ff1708427a8dbb90fa09a68c1f19c,
+feature cleanup removed57 explicit targets/14815 files,
+1019435168 logical bytes and1050218496 measured D-drive
+free-space gain. This includes obsolete compiler/test/dependency copies, the private
+browser runtime, extracted artifact, ZIP, logs, draft copies and cleanup controls.
+The successful metadata artifact15576232935 was retired (1390223 compressed bytes)
+with204/fresh404 verification after its canonical results were published. Read the
+[feature cleanup receipt](minfi140-runtime-validation/FEATURE-CLEANUP.json).
+Only ten small unique source/restore helpers remain in tool-audit-972 (60592 bytes).
+All protected older runtimes/JARs, actual paper XML inputs, original scientific
+inputs, seven worktrees,45 outer tracked changes and unrelated jobs remain intact.
+No local validation job remains active. The next feature may now start.
 
 Continue the full goal after feature cleanup. Prioritize high-impact eligible
 missing workflows and source reviews; the broader nf-core family remains open
