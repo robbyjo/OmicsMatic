@@ -1,4 +1,38 @@
-# Current checkpoint: original GCTB R-eigen component qualified; family pending (2026-12-02)
+# GCTB common-variant scoring handover (2026-12-02)
+
+P141 used annotated SBayesRC to obtain common-variant weights. Its reported
+GCTB edition is unknown. OmicsMatic offers GCTB 2.5.5 for this scoring operation
+with `org.jlinalg.cli.GctbRcToolsCli --fit-weights`. The matched chromosome 22
+control covers 15,878 GWAS SNPs, 26 LD blocks and 378 people. Of those SNPs,
+8,480 have a printed zero effect and positive posterior inclusion probability.
+[Command guide](../gctb-rc-tools.md) · [Independent tutorial check](gctb255-validation/TUTORIAL-CHECKS.json)
+
+The upstream command, packaged scoring run and fresh replay produced identical
+bytes for all five scientific outputs. Windows verified the saved run with the
+same JAR and rejected changes to the last SNP, its PIP, the recorded result
+scope and the undefined-SD warning. All three focused Java regression tests
+passed. [Linux qualification](gctb255-validation/QUALIFICATION.json) ·
+[Windows checks](gctb255-validation/WINDOWS-CHECKS.json)
+
+**Warning.** The original provider returned an undefined SD for
+`AnnoCondProb_p4 / Intercept`. The strict full-fit command returns exit 2.
+The weights-only mode reports the affected estimate and checks the entire SNP
+output. Exclude the undefined estimate from annotation inference. For a
+missing or disallowed runtime, skip the dependent analysis (exit 3).
+
+The reusable matched LD bundle has a verified generation in the approved GCS
+prefix. Restore the exact generation and check the archive before extraction.
+The Linux Pageant connection has working GCS access. The installed 2.5.5
+executable is retained in the private Linux workspace under
+`~/.cache/omicsmatic/gctb255-rc-20261202/provider/gctb`.
+[Reference and restore record](gctb255-validation/LD-GCS.json)
+
+Next, review sparse SBayesR evidence for P140/P240 and the remaining source
+exclusions before catalog admission. Treat P105's reported GCTB 2.0 SBayesS
+as a separate use. The current canonical total is 209 scoped families. This
+2.5.5 component adds no family count or historical paper replication.
+
+## Earlier SBayesR and Azimuth checkpoint
 
 The full250-paper goal remains active and incomplete. Current catalog authority
 is `tools/literature/azimuth_workflow_catalog.py`:209 scoped families (38native,
@@ -139,8 +173,8 @@ refusals after test-only hash resealing pass. One dense omitted negative-zero
 sign remains unrecoverable; raw tokens remain captured. Parameter summaries,
 LD decomposition, convergence and biology are not independently validated.
 
-Next: resolve RC with an explicit separate provider/control and separate PIP
-semantics; qualify sparse R/source exclusions; review three existing paper
+The RC scoring workflow and its remaining numerical limitation are documented
+above. Qualify sparse R/source exclusions and review three existing paper
 memberships before guarded family/catalog admission. SBayesS2.0 recovery is
 separate. Keep current209-family authority and all prior reviews/raw fields.
 The R component is published at36d7c41cd9a1486c8d75846e89c966ac14962bdd;

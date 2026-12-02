@@ -1,0 +1,33 @@
+{
+  "exact_producer_jar": {
+    "bytes": 245851593,
+    "sha256": "d15d5796d8148bcbc24fb9a1392a2234b9045f43f7f57d5e93e3da37ca87a03d"
+  },
+  "tests": [
+    "rejectsReorderedColumnsAndNonfiniteEffect()",
+    "zeroPrintedEffectCanHaveNonzeroPosteriorInclusion()",
+    "acceptsReversedSummaryAllelesAndRequiresAnnotationMembership()"
+  ],
+  "saved_fit_and_controls": {
+    "complete": {
+      "exit": 0,
+      "message": "Verified the complete saved RC SNP weights."
+    },
+    "last_row_unsealed": {
+      "exit": 2,
+      "message": "FAIL2: java.io.IOException: Saved RC file inventory differs"
+    },
+    "last_row_resealed": {
+      "exit": 2,
+      "message": "FAIL2: java.io.IOException: Mixture probabilities disagree for rs28729663"
+    },
+    "weight_result_relabelled_full_fit": {
+      "exit": 2,
+      "message": "FAIL2: java.io.IOException: Undefined posterior standard deviation in fit.parSetRes AnnoCondProb_p4 Intercept SD=-nan"
+    },
+    "concealed_undefined_sd_warning": {
+      "exit": 2,
+      "message": "FAIL2: java.io.IOException: Missing SNP-weight scope warning"
+    }
+  }
+}

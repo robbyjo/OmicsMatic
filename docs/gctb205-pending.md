@@ -62,9 +62,12 @@ The standalone workflow qualifies only one-thread/single-chain R-eigen with
 default original five-component priors and scaled genotypes. It retains original
 eigen-threshold tuning. Requested RC/S/sparse, prior overrides, explicit robust
 and actual restarted chains remain unadmitted, rather than silently substituted.
-Next: resolve RC with a separately declared permitted edition/control and its
-distinct PIP semantics; qualify sparse R and source exclusions where possible;
-review the three paper memberships individually before guarded catalog admission.
+The [annotated SBayesRC workflow](gctb-rc-tools.md) uses a separately declared
+2.5.5 runtime and a matched eigen reference. Its scoring profile checks every
+SNP weight and its original PIP semantics. The complete-parameter tutorial fit
+fails because one annotation standard deviation is undefined. Sparse R and
+source exclusions remain open. Review the three paper memberships individually
+before guarded catalog admission.
 SBayesS recovery/reported2.0 needs its own explicit compatibility scope. Original
 raw near-name versions and all existing review bytes remain unchanged.
 

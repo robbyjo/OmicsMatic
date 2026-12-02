@@ -1,0 +1,226 @@
+{
+  "profile": "GCTB 2.5.5 Linux x86_64 annotated SBayesRC, original defaults, tutorial chromosome 22, SNP weights only",
+  "controls": {
+    "fit": {
+      "arguments": [
+        "--fit-weights",
+        "/home/joehanesr/.cache/omicsmatic/gctb255-rc-20261202/provider/gctb",
+        "/home/joehanesr/.cache/omicsmatic/gctb255-rc-20261202/tutorial/ldm",
+        "/home/joehanesr/.cache/omicsmatic/gctb255-rc-20261202/tutorial/data/sim.ma",
+        "/home/joehanesr/.cache/omicsmatic/gctb255-rc-20261202/tutorial/data/causal_anno.txt",
+        "/home/joehanesr/.cache/omicsmatic/gctb255-rc-20261202/weights"
+      ],
+      "exit": 0,
+      "console": {
+        "bytes": 322,
+        "sha256": "03790dcf76979243b61f6bd82259f724456f13831c37f774b170c33b92a741f5"
+      }
+    },
+    "strict_full_fit_refused": {
+      "arguments": [
+        "--fit",
+        "/home/joehanesr/.cache/omicsmatic/gctb255-rc-20261202/provider/gctb",
+        "/home/joehanesr/.cache/omicsmatic/gctb255-rc-20261202/tutorial/ldm",
+        "/home/joehanesr/.cache/omicsmatic/gctb255-rc-20261202/tutorial/data/sim.ma",
+        "/home/joehanesr/.cache/omicsmatic/gctb255-rc-20261202/tutorial/data/causal_anno.txt",
+        "/home/joehanesr/.cache/omicsmatic/gctb255-rc-20261202/strict-final"
+      ],
+      "exit": 2,
+      "console": {
+        "bytes": 533,
+        "sha256": "3f0ac4887cb2a51ae1259bd7654f7b0208c4a54c886dd8fbab64f2831cc57dd0"
+      }
+    },
+    "verify": {
+      "arguments": [
+        "--verify",
+        "/home/joehanesr/.cache/omicsmatic/gctb255-rc-20261202/weights"
+      ],
+      "exit": 0,
+      "console": {
+        "bytes": 259,
+        "sha256": "729c3a43d480608bfa5c4cb473cd58b7d2b8413cc37f7eb26c4fa433410187d3"
+      }
+    },
+    "replay": {
+      "arguments": [
+        "--replay",
+        "/home/joehanesr/.cache/omicsmatic/gctb255-rc-20261202/weights",
+        "/home/joehanesr/.cache/omicsmatic/gctb255-rc-20261202/provider/gctb",
+        "/home/joehanesr/.cache/omicsmatic/gctb255-rc-20261202/replay"
+      ],
+      "exit": 0,
+      "console": {
+        "bytes": 321,
+        "sha256": "f530cb147c7f0e2d78f2598a6be0fc99211a141f9ab0bdeee0cad23a7a07e6af"
+      }
+    },
+    "verify_replay": {
+      "arguments": [
+        "--verify",
+        "/home/joehanesr/.cache/omicsmatic/gctb255-rc-20261202/replay"
+      ],
+      "exit": 0,
+      "console": {
+        "bytes": 259,
+        "sha256": "729c3a43d480608bfa5c4cb473cd58b7d2b8413cc37f7eb26c4fa433410187d3"
+      }
+    },
+    "existing_directory": {
+      "arguments": [
+        "--fit-weights",
+        "/home/joehanesr/.cache/omicsmatic/gctb255-rc-20261202/provider/gctb",
+        "/home/joehanesr/.cache/omicsmatic/gctb255-rc-20261202/tutorial/ldm",
+        "/home/joehanesr/.cache/omicsmatic/gctb255-rc-20261202/tutorial/data/sim.ma",
+        "/home/joehanesr/.cache/omicsmatic/gctb255-rc-20261202/tutorial/data/causal_anno.txt",
+        "/home/joehanesr/.cache/omicsmatic/gctb255-rc-20261202/weights"
+      ],
+      "exit": 2,
+      "console": {
+        "bytes": 526,
+        "sha256": "7ba46e0618f78dd731db229ec3d2dff7a23aaa20e8516e37c2913882f4ec507d"
+      }
+    },
+    "missing_provider": {
+      "arguments": [
+        "--fit",
+        "/home/joehanesr/.cache/omicsmatic/gctb255-rc-20261202/missing-executable",
+        "/home/joehanesr/.cache/omicsmatic/gctb255-rc-20261202/tutorial/ldm",
+        "/home/joehanesr/.cache/omicsmatic/gctb255-rc-20261202/tutorial/data/sim.ma",
+        "/home/joehanesr/.cache/omicsmatic/gctb255-rc-20261202/tutorial/data/causal_anno.txt",
+        "/home/joehanesr/.cache/omicsmatic/gctb255-rc-20261202/skip-provider"
+      ],
+      "exit": 3,
+      "console": {
+        "bytes": 516,
+        "sha256": "3b5e995969371d5bb9dc0b7389675807f68af0a9bc506c240e14d36dff5f4ca6"
+      }
+    },
+    "missing_input": {
+      "arguments": [
+        "--fit-weights",
+        "/home/joehanesr/.cache/omicsmatic/gctb255-rc-20261202/provider/gctb",
+        "/home/joehanesr/.cache/omicsmatic/gctb255-rc-20261202/tutorial/ldm",
+        "/home/joehanesr/.cache/omicsmatic/gctb255-rc-20261202/missing.ma",
+        "/home/joehanesr/.cache/omicsmatic/gctb255-rc-20261202/tutorial/data/causal_anno.txt",
+        "/home/joehanesr/.cache/omicsmatic/gctb255-rc-20261202/skip-input"
+      ],
+      "exit": 3,
+      "console": {
+        "bytes": 550,
+        "sha256": "12aef1fb754d62b58fdd788277c94c8df3e8dd0c65c1e1b112033c72456d0ed5"
+      }
+    }
+  },
+  "provider": {
+    "bytes": 5518608,
+    "sha256": "649123c2fefacc23aa71c6537c9226b5a69f06f6045863672118009cbe680346"
+  },
+  "jar": {
+    "bytes": 245851593,
+    "sha256": "d15d5796d8148bcbc24fb9a1392a2234b9045f43f7f57d5e93e3da37ca87a03d"
+  },
+  "identical_scientific_files": {
+    "fit.snpRes": {
+      "bytes": 3286953,
+      "sha256": "980ad7ee043ae6b3a310aaf939ae0bf9eb98ab1a80c88c2321f6dd6195ff5b47"
+    },
+    "fit.parRes": {
+      "bytes": 644,
+      "sha256": "28f39ff8d475723ea4800c2874100e845cbc14a83f765b71c25bc98e5b3ad826"
+    },
+    "fit.parSetRes": {
+      "bytes": 5068,
+      "sha256": "454ed80350518c0446481d9ac0f2ad0fd500f54af540ef32213b30bd16d04502"
+    },
+    "fit.enrich": {
+      "bytes": 684,
+      "sha256": "26d9aff7ed54885658f36a4acfe01e9209e50bc04e6404f6f36fad31ff889f77"
+    },
+    "fit.skepticalSNPs": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "first_strict_attempt": {
+    "jar": {
+      "bytes": 245850144,
+      "sha256": "fff6dcfd07b9f69899611cf6fb8af3dccc92e899a9d1b8e0bae1a549332f7bde"
+    },
+    "failure": {
+      "error": "FAIL2: java.lang.NumberFormatException: For input string: \"-nan\"",
+      "exit": 2,
+      "required_action": "SKIP3 (exit 3): skip the analysis. Supply the permitted GCTB 2.5.5 Linux x86_64 executable and the required inputs.\nFAIL2 (exit 2): discard partial results. Read FAILURE.json, worker/stdout.log and worker/stderr.log.\nCorrect the input, capacity or numerical cause and rerun into a fresh directory.\nRequire COMPLETED.json and --verify before using worker/fit.snpRes. Check study-specific LD and allele orientation.\n"
+    }
+  },
+  "original_tutorial_driver": {
+    "bytes": 5609,
+    "sha256": "1cd0c0021fbaef7a211a6f9fbca375f60906c4e01e2ff0ee420f62da9ba12d74"
+  },
+  "scope_warning": "SNP WEIGHTS ONLY. Use worker/fit.snpRes for the scored SNP estimates.\nWARNING: GCTB reported undefined annotation uncertainty. Exclude these estimates from inference:\nfit.parSetRes AnnoCondProb_p4 Intercept SD=-nan\n",
+  "independent_original_steps": {
+    "block": {
+      "arguments": [
+        "--bfile",
+        "data/1000G_eur_chr22",
+        "--make-block-ldm",
+        "--block-info",
+        "data/ref_b37_1588blocks.pos",
+        "--out",
+        "ldm"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout_sha256": "790bb3994c248f8e848a9d84c17730efbe938074192b405d2b1fcdc1f8b5b09e"
+    },
+    "eigen": {
+      "arguments": [
+        "--ldm",
+        "ldm",
+        "--gwas-summary",
+        "data/sim.ma",
+        "--make-ldm-eigen",
+        "--out",
+        "ldm"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout_sha256": "74a711dbf95d3e9432a96bb7073a66ff6bf9b1366547cfdb8639687e94ff0e99"
+    },
+    "fit": {
+      "arguments": [
+        "--gwas-summary",
+        "data/sim.ma",
+        "--ldm-eigen",
+        "ldm",
+        "--sbayes",
+        "RC",
+        "--annot",
+        "data/causal_anno.txt",
+        "--out",
+        "fit"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout_sha256": "44077115e97d09f21a689f143507bb85a692be5834bbaf7febfce2a1985e7e58"
+    }
+  },
+  "adapter_audit": {
+    "annotation_names": [
+      "Intercept",
+      "Anno"
+    ],
+    "annotation_rows": 15938,
+    "gwas_rows": 15878,
+    "maximum_printed_pip_error": 5.000000000438681e-07,
+    "numeric_fields_per_snp": 11,
+    "snps": 15878,
+    "undefined_annotation_sd": [
+      "fit.parSetRes AnnoCondProb_p4 Intercept SD=-nan"
+    ]
+  },
+  "tutorial_reference_generation": "1796215364869980",
+  "paper_edition_inferred": false,
+  "individual_paper_replication": false,
+  "whole_goal_complete": false
+}
