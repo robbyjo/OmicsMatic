@@ -103,7 +103,7 @@ def prepare(args):
     nonce = uuid.uuid4().hex; cid = out / 'container.cid'
     args_container = [docker, 'run', '--rm', '--pull=never', '--read-only', '--cpus=2', '--memory=12g', '--pids-limit=256',
         '--label', 'org.omicsmatic.minfi140.setup=' + nonce, '--cidfile', cid,
-        '--user', str(os.getuid()) + ':' + str(os.getgid()), '--tmpfs', '/tmp:rw,size=2g',
+        '--user', str(os.getuid()) + ':' + str(os.getgid()), '--tmpfs', '/tmp:rw,exec,nosuid,nodev,size=2g',
         '--mount', 'type=bind,src=' + str(out) + ',dst=/work',
         '--env', 'R_LIBS_USER=/work/library', '--env', 'OMP_NUM_THREADS=1', '--env', 'OPENBLAS_NUM_THREADS=1',
         '--env', 'MKL_NUM_THREADS=1', '--env', 'TZ=UTC', '--entrypoint', '/usr/local/bin/Rscript', base['image'],

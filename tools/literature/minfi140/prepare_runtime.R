@@ -8,6 +8,12 @@ stopifnot(dir.exists(lib),dir.exists(cache),length(list.files(lib,all.files=FALS
 options(timeout=300,Ncpus=2,warn=1,repos=c(CRAN="https://packagemanager.posit.co/cran/2022-04-13"))
 Sys.setenv(OMP_NUM_THREADS="1",OPENBLAS_NUM_THREADS="1",MKL_NUM_THREADS="1")
 writeLines(capture.output(sessionInfo()),file.path(root,"metadata","SESSION-BEFORE.txt"))
+# Source installation must execute original configure scripts on private temporary storage.
+probe<-file.path(tempdir(),"omicsmatic-configure-exec-probe")
+writeLines(c("#!/bin/sh","exit 0"),probe);Sys.chmod(probe,"0700")
+stopifnot(file.access(probe,1L)==0L,system2(probe)==0L)
+unlink(probe)
+writeLines(readLines("/proc/self/mountinfo"),file.path(root,"metadata","CONTAINER-MOUNTS.txt"))
 stopifnot(requireNamespace("BiocManager",quietly=TRUE))
 repos<-BiocManager::repositories(version="3.14")
 repos[["CRAN"]]<-"https://packagemanager.posit.co/cran/2022-04-13"

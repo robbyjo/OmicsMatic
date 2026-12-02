@@ -43,3 +43,42 @@ skip. **FAIL2:** no complete result for invalid data, source/integrity, process
 or capacity failures. Read metadata traces and original R stderr, preserve the
 failure cause and use NEW paths. Never reduce arrays/probes, alter an original
 method, silently switch editions or restart a live/indeterminate attempt.
+
+## Complete-cohort preprocessing controller (qualification pending)
+
+Supply a TSV with exactly `sample_id` and `basename` columns. Each relative
+basename under `--idat-root` must have both `_Grn.idat` and `_Red.idat` files.
+Files and sample IDs are captured without coercion; compressed or encrypted
+IDAT editions are outside this explicit first profile. Every supplied sample
+is processed together. No array, probe, chromosome or author-specific QC subset
+is silently selected.
+
+```text
+python -B tools/literature/minfi140/preprocess.py --runtime /private/COMPLETED_RUNTIME --idat-root /data/arrays --samples /data/samples.tsv --profile noob --out /analysis/NEW_RESULT
+python -B tools/literature/minfi140/preprocess.py --verify --out /analysis/NEW_RESULT
+java -cp omicsmatic.jar org.jlinalg.omics.methylation.MinfiMatrixAudit /analysis/NEW_RESULT
+```
+
+Profiles are `raw`, `noob`, `illumina`, `quantile`, `funnorm` and explicit
+`noob-quantile`. They call the named original1.40 functions with their original
+default arguments. The last profile chains the two original operations; it is
+an explicit software profile, not an inferred author function choice. Analysis
+uses an existing exact image with `--pull=never`, `--network=none`, read-only
+runtime and root filesystem, a new owned output mount and a private temporary
+filesystem. Only the separately authorized setup can download/install packages.
+
+Outputs retain the original R object, complete paired inputs, sample/probe axes,
+full binary64 column-major assays, separate R NA/NaN payloads, original warnings,
+source/runtime identities and command traces. `--verify` checks the complete
+captured bytes without Docker. The Java auditor scans every assay cell and
+checks the available MethylSet beta/M/CN accessors against native Java methods.
+It does not independently refit a Noob, quantile or functional-normalization
+model, or reconstruct probe intensities from raw IDAT bytes. RatioSet output
+fits remain original R results.
+
+The manual CI job now prepares the original runtime and executes/replays all
+six profiles on all six450K and all threeEPIC original control arrays. It audits
+complete tables, source-marker counts and fresh-run byte equality. A failed
+profile remains failed and prevents whole-family admission. These source files
+alone do not claim a passed runtime, positive normalization result or minfi
+catalog credit; inspect the recorded actual qualification before using them.

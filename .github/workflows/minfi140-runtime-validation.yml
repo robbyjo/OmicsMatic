@@ -14,9 +14,15 @@ jobs:
           filter: blob:none
           sparse-checkout: |
             tools/literature/minfi140
+            src/main/java/org/jlinalg/omics/methylation/MinfiValues.java
+            src/main/java/org/jlinalg/omics/methylation/MinfiMatrixAudit.java
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
       - name: Inspect allowed Linux Docker and complete-reference capacity
         run: python -B tools/literature/minfi140/prepare_runtime.py --plan
       - name: Explicit isolated installation in the exact official legacy image
@@ -24,6 +30,19 @@ jobs:
           python -B tools/literature/minfi140/prepare_runtime.py
           --out '${{ runner.temp }}/original-minfi140-runtime'
           --allow-install --allow-download
+      - name: Prepare native complete-matrix auditor with locked existing project dependency
+        run: |
+          mkdir -p "$RUNNER_TEMP/minfi-audit-classes"
+          curl --fail --location --retry 2 --output "$RUNNER_TEMP/jdistlib.jar" https://github.com/robbyjo/JDistlib/releases/download/v0.10.2/jdistlib-all-0.10.2.jar
+          echo '8b50aaa11d2cbd512525e0d74f8e609f40db9f4fc179ccb7a885a82257e0ac81  '"$RUNNER_TEMP/jdistlib.jar" | sha256sum --check
+          javac --release 17 -Xlint:all -Werror -cp "$RUNNER_TEMP/jdistlib.jar" -d "$RUNNER_TEMP/minfi-audit-classes" src/main/java/org/jlinalg/omics/methylation/MinfiValues.java src/main/java/org/jlinalg/omics/methylation/MinfiMatrixAudit.java
+          python -B tools/literature/minfi140/test_matrix_audit.py --classpath "$RUNNER_TEMP/minfi-audit-classes:$RUNNER_TEMP/jdistlib.jar" --out "$RUNNER_TEMP/minfi-audit-contracts"
+      - name: Execute and replay all six original profiles on both complete control cohorts
+        run: >-
+          python -B tools/literature/minfi140/validate_controls.py
+          --runtime '${{ runner.temp }}/original-minfi140-runtime'
+          --out '${{ runner.temp }}/minfi140-complete-controls'
+          --audit-classpath '${{ runner.temp }}/minfi-audit-classes:${{ runner.temp }}/jdistlib.jar'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -33,3 +52,4 @@ jobs:
           path: |
             ${{ runner.temp }}/original-minfi140-runtime/metadata/
             ${{ runner.temp }}/original-minfi140-runtime/RUNTIME-COMPLETED.json
+            ${{ runner.temp }}/minfi140-complete-controls/metadata/

@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "status": "RETAINED_FAILED_SETUP_NONEXECUTABLE_PRIVATE_TMPFS_NO_ANALYSIS",
+  "run_id": 46797043433,
+  "source_commit": "2eb5478012d5ba6a9493304871e750dd7386b26d",
+  "recorded_utc": "2026-12-02T02:53:03.600849+00:00",
+  "failure": {
+    "status": "FAIL2",
+    "error": "install-exact-legacy-packages failed; inspect full metadata command traces",
+    "analysis_admitted": false,
+    "whole_goal_complete": false
+  },
+  "original_compile_failures": [
+    "ERROR: 'configure' exists but is not executable -- see the 'R Installation and Administration Manual'",
+    "ERROR: 'configure' exists but is not executable -- see the 'R Installation and Administration Manual'",
+    "ERROR: 'configure' exists but is not executable -- see the 'R Installation and Administration Manual'",
+    "ERROR: 'configure' exists but is not executable -- see the 'R Installation and Administration Manual'",
+    "ERROR: 'configure' exists but is not executable -- see the 'R Installation and Administration Manual'",
+    "ERROR: 'configure' exists but is not executable -- see the 'R Installation and Administration Manual'",
+    "ERROR: 'configure' exists but is not executable -- see the 'R Installation and Administration Manual'"
+  ],
+  "install_command": {
+    "command": [
+      "/usr/bin/docker",
+      "run",
+      "--rm",
+      "--pull=never",
+      "--read-only",
+      "--cpus=2",
+      "--memory=12g",
+      "--pids-limit=256",
+      "--label",
+      "org.omicsmatic.minfi140.setup=8dea05c756fe40739e425d4903ec2d96",
+      "--cidfile",
+      "/home/runner/work/_temp/original-minfi140-runtime/container.cid",
+      "--user",
+      "1001:1001",
+      "--tmpfs",
+      "/tmp:rw,size=2g",
+      "--mount",
+      "type=bind,src=/home/runner/work/_temp/original-minfi140-runtime,dst=/work",
+      "--env",
+      "R_LIBS_USER=/work/library",
+      "--env",
+      "OMP_NUM_THREADS=1",
+      "--env",
+      "OPENBLAS_NUM_THREADS=1",
+      "--env",
+      "MKL_NUM_THREADS=1",
+      "--env",
+      "TZ=UTC",
+      "--entrypoint",
+      "/usr/local/bin/Rscript",
+      "bioconductor/bioconductor_docker@sha256:432247fd1c323b649db4edc28dedf1684c4eefdb3f0d83fb246daacadce38328",
+      "--vanilla",
+      "/work/prepare_runtime.R",
+      "/work",
+      "ALLOW_INSTALL_AND_DOWNLOAD"
+    ],
+    "exit": 1,
+    "seconds": 342.08612986599996,
+    "stdout": {
+      "bytes": 138909,
+      "sha256": "98c6a1d8242c9e883bde2a68138148a9c9dc91d882b9848814bf372de9559930"
+    },
+    "stderr": {
+      "bytes": 23604,
+      "sha256": "a39a419ce2c56a9bb283aaa86e7c335fadd6c9af0e6133c7892d8bb15b16091f"
+    }
+  },
+  "cause": "Our private Docker tmpfs omitted exec. R rejected original configure scripts as not executable.",
+  "correction": "Allow exec only on the owned setup container temporary tmpfs, retaining nosuid and nodev, and test an owned temporary configure probe before package downloads. The original scientific source and host security settings remain unchanged.",
+  "official_mount_documentation": "https://github.com/docker/cli/blob/master/man/docker-run.1.md",
+  "private_dependency_installation_started": true,
+  "scientific_analysis_executed": false,
+  "complete_runtime_or_tool_admitted": false,
+  "whole_goal_complete": false,
+  "original_R_stderr_failure_tail": "make: *** [Makefile:54: zlibbioc.ts] Error 1\nmake: *** [Makefile:79: XML.ts] Error 1\nmake: *** [Makefile:134: Rhdf5lib.ts] Error 1\nmake: *** [Makefile:174: preprocessCore.ts] Error 1\nmake: *** [Makefile:199: data.table.ts] Error 1\nmake: *** [Makefile:239: RCurl.ts] Error 1\nmake: *** [Makefile:269: BiocParallel.ts] Error 1\nmake: Target 'all' not remade because of errors.\ncat: Rhtslib.out: No such file or directory\ncat: rhdf5filters.out: No such file or directory\ncat: restfulr.out: No such file or directory\ncat: rhdf5.out: No such file or directory\ncat: XVector.out: No such file or directory\ncat: GenomeInfoDb.out: No such file or directory\ncat: GenomicRanges.out: No such file or directory\ncat: Biostrings.out: No such file or directory\ncat: GEOquery.out: No such file or directory\ncat: HDF5Array.out: No such file or directory\ncat: Rsamtools.out: No such file or directory\ncat: KEGGREST.out: No such file or directory\ncat: SummarizedExperiment.out: No such file or directory\ncat: GenomicAlignments.out: No such file or directory\ncat: AnnotationDbi.out: No such file or directory\ncat: rtracklayer.out: No such file or directory\ncat: biomaRt.out: No such file or directory\ncat: annotate.out: No such file or directory\ncat: GenomicFeatures.out: No such file or directory\ncat: genefilter.out: No such file or directory\ncat: bumphunter.out: No such file or directory\nWarning in .inet_warning(msg) :\n  installation of one or more packages failed,\n  probably \u2018zlibbioc\u2019, \u2018XML\u2019, \u2018Rhdf5lib\u2019, \u2018preprocessCore\u2019, \u2018data.table\u2019, \u2018Rhtslib\u2019, \u2018RCurl\u2019, \u2018rhdf5filters\u2019, \u2018BiocParallel\u2019, \u2018restfulr\u2019, \u2018rhdf5\u2019, \u2018XVector\u2019, \u2018GenomeInfoDb\u2019, \u2018GenomicRanges\u2019, \u2018Biostrings\u2019, \u2018GEOquery\u2019, \u2018HDF5Array\u2019, \u2018Rsamtools\u2019, \u2018KEGGREST\u2019, \u2018SummarizedExperiment\u2019, \u2018GenomicAlignments\u2019, \u2018AnnotationDbi\u2019, \u2018rtracklayer\u2019, \u2018biomaRt\u2019, \u2018annotate\u2019, \u2018GenomicFeatures\u2019, \u2018genefilter\u2019, \u2018bumphunter\u2019\nError: EXACT_LEGACY_DEPENDENCIES_UNAVAILABLE: GenomicRanges,SummarizedExperiment,Biostrings,bumphunter,GenomeInfoDb,preprocessCore,genefilter,data.table,GEOquery,HDF5Array,BiocParallel\nExecution halted\n"
+}
