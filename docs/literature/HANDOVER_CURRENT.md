@@ -12,6 +12,8 @@ The Harmony review identified 31 papers using software to integrate cell embeddi
 
 **If Harmony cannot run**, check the run’s `WARNINGS.md`. For a missing interpreter or incompatible package, use the documented private Linux installer or skip the analysis. Historical releases and the Seurat, Pegasus and Scanpy wrappers still require separate comparisons. The imaging and PyTorch tools remain pending.
 
+Cleanup recovered 760,598,528 bytes on Windows and 510,017,536 bytes on Linux. The three PBMC reference files can be restored from their verified GCS generations. [Cleanup receipt](harmony-embeddings/CLEANUP.json)
+
 All 42 papers naming BWA have paper-specific alignment roles. Searching the expanded software name recovered five papers. P174 used BWA-meth for bisulfite data and now has its own pending tool entry. The BWA adapter supports the original 0.7.17-r1188 and 0.7.19-r1273 releases, including the paired insert distribution and split-read flag reported in P187’s liver caQTL study. All 16 direct comparisons matched the alignment records and tags. WASP remapping and the caQTL analysis remain separate work.
 [Command and warnings](../bwa-pairing.md) · [Paper roles](bwa-pairing/SOURCE-ROLES.json) · [Comparison results](bwa-pairing/QUALIFICATION.json)
 
