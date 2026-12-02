@@ -12,7 +12,7 @@ import signal
 import subprocess
 import sys
 import uuid
-from prepare_runtime import HERE, Unavailable, command, inspect_plan, library_inventory, pin, read, require, write
+from prepare_runtime import HERE, PROVIDER_PROFILE, Unavailable, command, inspect_plan, library_inventory, pin, read, require, write
 
 PROFILES = ('raw', 'noob', 'illumina', 'quantile', 'funnorm', 'noob-quantile')
 ACTION = ('SKIP3: supply the exact separately prepared allowed Linux Docker runtime and paired IDAT inputs; dependent analysis is skipped. '
@@ -38,8 +38,11 @@ def provider(runtime):
     regular(runtime / 'RUNTIME-COMPLETED.json')
     completed = read(runtime / 'RUNTIME-COMPLETED.json')
     require(completed['status'] == 'COMPLETE_PRIVATE_ORIGINAL_MINFI140_RUNTIME_SETUP_ONLY', 'Completed exact provider required')
-    require(completed.get('provider_profile') == 'exact-original-image-with-contained-file-and-image-R-css-links-v1', 'Exact reviewed package-link provider required')
+    if completed.get('provider_profile') != PROVIDER_PROFILE:
+        raise Unavailable('Current full preprocessing requires the explicit preprocessCore1.56 supported serial build; separately prepare a NEW permitted runtime, retaining the prior threaded failure')
     base = read(HERE / 'RUNTIME-BASE.json')
+    require(completed['preprocessCore_serial_source'] == base['serial_dependency'] and completed['preprocessCore_serial_binary'] == pin(runtime / 'library/preprocessCore/libs/preprocessCore.so')
+        and completed['preprocessCore_serial_symbol_audit'] == pin(runtime / 'metadata/verify-preprocessCore-supported-serial-symbols.stdout'), 'Exact supported serial dependency source/binary/symbol evidence differs')
     require(completed['image'] == base['image'] and completed['config'] == base['config'], 'Exact original image differs')
     for field, name in [('references', 'REFERENCES.json'), ('gcs_receipt', 'REFERENCE-GCS.json')]:
         require(completed[field] == pin(HERE / name), 'Canonical complete reference identity differs')

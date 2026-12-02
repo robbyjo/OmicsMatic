@@ -26,6 +26,11 @@ stopifnot(description[["Package"]]=="minfi",description[["Version"]]=="1.40.0")
 deps<-unique(trimws(sub("\\s*\\(.*$","",unlist(strsplit(paste(description[["Depends"]],description[["Imports"]],sep=","),",")))))
 deps<-setdiff(deps,c("R","methods","stats","grDevices","graphics","utils"))
 deps<-unique(c(deps,"jsonlite","digest"))
+# Explicit supported build profile for the unchanged original dependency source.
+# Preserve the failed pthread-enabled attempt; do not patch minfi or a namespace.
+install.packages(file.path(root,"source-cache","preprocessCore_1.56.0.tar.gz"),lib=lib,repos=NULL,type="source",configure.args="--disable-threading")
+stopifnot(requireNamespace("preprocessCore",quietly=TRUE),as.character(packageVersion("preprocessCore"))=="1.56.0",
+          normalizePath(find.package("preprocessCore"))==normalizePath(file.path(lib,"preprocessCore")))
 BiocManager::install(deps,lib=lib,version="3.14",ask=FALSE,update=FALSE,Ncpus=2,destdir=cache)
 missing<-deps[!vapply(deps,requireNamespace,FUN.VALUE=logical(1),quietly=TRUE)]
 if(length(missing))stop(paste("EXACT_LEGACY_DEPENDENCIES_UNAVAILABLE:",paste(missing,collapse=",")))
@@ -49,6 +54,7 @@ selected<-c("minfi",deps,refs)
 info<-setNames(lapply(unique(selected),function(p)list(version=as.character(packageVersion(p)),path=find.package(p))),unique(selected))
 jsonlite::write_json(list(status="PASS_ORIGINAL_MINFI140_NAMESPACE_AND_COMPLETE_REFERENCE_PACKAGES",
     R=as.character(getRversion()),Bioconductor=as.character(BiocManager::version()),packages=info,
+    preprocessCore_build=list(version="1.56.0",configure_args="--disable-threading",upstream_source_modified=FALSE,namespace_modified=FALSE,historical_author_flags_inferred=FALSE),
     source_modified=FALSE,namespace_modified=FALSE,normalization_executed=FALSE,whole_goal_complete=FALSE),
     file.path(root,"metadata","ORIGINAL-RUNTIME-LOAD.json"),pretty=TRUE,auto_unbox=TRUE)
 # Preserve original package links and resolve their identities only inside the exact image.

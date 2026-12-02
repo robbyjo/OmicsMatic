@@ -1,0 +1,4253 @@
+{
+  "schema_version": 1,
+  "status": "RETAINED_PARTIAL_ORIGINAL_MINFI140_CONTROL_TRIAL_WITH_UPSTREAM_PTHREAD_FAILURE_NO_FAMILY_ADMISSION",
+  "run_id": 46807706471,
+  "source_commit": "2c991e55eee56c1828af77a2177772a28bb0f7fa",
+  "actual_runtime_setup": {
+    "status": "COMPLETE_PRIVATE_ORIGINAL_MINFI140_RUNTIME_SETUP_ONLY",
+    "image": "bioconductor/bioconductor_docker@sha256:432247fd1c323b649db4edc28dedf1684c4eefdb3f0d83fb246daacadce38328",
+    "config": {
+      "mediaType": "application/vnd.docker.container.image.v1+json",
+      "size": 15987,
+      "digest": "sha256:81f1db9693dc6b2e5393a9ad9f538adf2a9ebbf8489b07d1502c30351d70b649"
+    },
+    "original_R": "4.1.3",
+    "original_minfi": "1.40.0",
+    "provider_profile": "exact-original-image-with-contained-file-and-image-R-css-links-v1",
+    "library_files": 17132,
+    "library_bytes": 1476604341,
+    "library_links": 1,
+    "library_inventory": {
+      "bytes": 3201999,
+      "sha256": "572c4402a4025a06d2a73b1b149ff3775138d419396542872a08cc16a9507598"
+    },
+    "references": {
+      "bytes": 7206,
+      "sha256": "01e95ee8a3e627d4c0fee1ef052da202c285425cd1f45df984e161ffb86676e2"
+    },
+    "gcs_receipt": {
+      "bytes": 5333,
+      "sha256": "08d8d6f2c401b3154ecd029f5205aeb4d4059b056272126b27f1d102fa4fd734"
+    },
+    "host_R_libraries_modified": false,
+    "source_or_namespace_modified": false,
+    "scientific_analysis_executed": false,
+    "whole_goal_complete": false
+  },
+  "complete_control_results": {
+    "status": "FAIL2",
+    "controls": {
+      "450k-raw": {
+        "expected_samples": 6,
+        "full_input_IDATs": {
+          "5723646052/5723646052_R02C02_Grn.idat": {
+            "bytes": 8091452,
+            "sha256": "252d696e617a2a56d82eecf17baca08e5fddd8ecb61a6f0590102c9eddbe2137"
+          },
+          "5723646052/5723646052_R02C02_Red.idat": {
+            "bytes": 8091452,
+            "sha256": "c4c0260571caad67de3f9635fc162df26e568b852556dd00ce9ddcb4f58f2a9e"
+          },
+          "5723646052/5723646052_R04C01_Grn.idat": {
+            "bytes": 8091452,
+            "sha256": "109810bb682d10d3253cf0763e1e7210a00aa7e4cdbea53e3088ef27e3cbc75d"
+          },
+          "5723646052/5723646052_R04C01_Red.idat": {
+            "bytes": 8091452,
+            "sha256": "d40b5804bf82d253a85d2667297c7af6f488611f4523d0ec9ac0727de2fd016c"
+          },
+          "5723646052/5723646052_R05C02_Grn.idat": {
+            "bytes": 8091452,
+            "sha256": "a4225686c843da80dc4ee0d49c69388686a41e23995341a3f9e18281a8bf0564"
+          },
+          "5723646052/5723646052_R05C02_Red.idat": {
+            "bytes": 8091452,
+            "sha256": "fa77fec4adcaeaeb4fe3496b30a10e53f303917ccfb9c85050f2a60a324ed06e"
+          },
+          "5723646053/5723646053_R04C02_Grn.idat": {
+            "bytes": 8091452,
+            "sha256": "d8a79919bfdb79ddcaa1cf4386f9bca21ce262e29647cd1cfda72566a4661176"
+          },
+          "5723646053/5723646053_R04C02_Red.idat": {
+            "bytes": 8091452,
+            "sha256": "42f2eb6c54fbf79f0046dc1e480c19684f79316976db45192f9b8887f8c4a20e"
+          },
+          "5723646053/5723646053_R05C02_Grn.idat": {
+            "bytes": 8091452,
+            "sha256": "a4fb91981e2b7d32c820e900cd23dc200f3e864a36b2ac9b53712bb431aa9e68"
+          },
+          "5723646053/5723646053_R05C02_Red.idat": {
+            "bytes": 8091452,
+            "sha256": "8a29c6d20497031fafe2ee9ae8c56c02dfc608be0a4e7f02f106c12a6fceb733"
+          },
+          "5723646053/5723646053_R06C02_Grn.idat": {
+            "bytes": 8091452,
+            "sha256": "91c3b00df642b996018bccbcd5b916682a5f481b600f63660966a2ea70f2937a"
+          },
+          "5723646053/5723646053_R06C02_Red.idat": {
+            "bytes": 8091452,
+            "sha256": "4a07aa73c5b9f5434dc34ded9f947af74fc8077d741397f506d5ca84fc4621f0"
+          }
+        },
+        "profile": "raw",
+        "repetitions": [
+          {
+            "original": {
+              "status": "COMPLETE_ORIGINAL_MINFI140_PREPROCESSING",
+              "profile": "raw",
+              "R": "4.1.3",
+              "minfi": "1.40.0",
+              "class": "MethylSet",
+              "array": {
+                "array": "IlluminaHumanMethylation450k",
+                "annotation": "ilmn12.hg19"
+              },
+              "input_samples": 6,
+              "input_addresses": 622399,
+              "raw_probes": 485512,
+              "output_probes": 485512,
+              "output_samples": 6,
+              "output_sample_order": [
+                "5723646052_R02C02",
+                "5723646052_R04C01",
+                "5723646052_R05C02",
+                "5723646053_R04C02",
+                "5723646053_R05C02",
+                "5723646053_R06C02"
+              ],
+              "methyl_set": true,
+              "stored_assays": [
+                "Meth",
+                "Unmeth"
+              ],
+              "random_seed": 20261201,
+              "original_defaults": true,
+              "source_or_namespace_modified": false,
+              "author_cohort_or_paper_reproduced": false,
+              "independent_normalization_refit": false,
+              "whole_goal_complete": false
+            },
+            "native": {
+              "NA": 0,
+              "NaN": 24,
+              "assays": 10,
+              "cells_scanned": 30773364,
+              "independent_normalization_refit": false,
+              "infinities": 30,
+              "input_addresses": 622399,
+              "maximum_absolute_error": 3.552713678800501e-15,
+              "native_accessor_comparisons": 8739216,
+              "output_probes": 485512,
+              "output_samples": 6,
+              "per_assay": {
+                "beta": {
+                  "NA_count": 0,
+                  "NaN_count": 12,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                },
+                "copy-number": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 12,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                },
+                "detection-p": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                },
+                "m-value": {
+                  "NA_count": 0,
+                  "NaN_count": 12,
+                  "columns": 6,
+                  "negative_infinity_count": 10,
+                  "positive_infinity_count": 8,
+                  "rows": 485512
+                },
+                "meth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                },
+                "raw-green": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 622399
+                },
+                "raw-meth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                },
+                "raw-red": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 622399
+                },
+                "raw-unmeth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                },
+                "unmeth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                }
+              },
+              "raw_probes": 485512,
+              "status": "PASS_COMPLETE_ASSAY_SCAN_AND_AVAILABLE_NATIVE_ACCESSORS",
+              "whole_paper_reproduced": false
+            },
+            "complete_capture": {
+              "bytes": 11795,
+              "sha256": "a6f3d459d845fb95d7ff68e0be21a1f32472ea6fd4839498f7b369e288a031ea"
+            },
+            "original_capture": {
+              "bytes": 11946,
+              "sha256": "373e57db2bd0ccfb3c967541d69c23ab05374d8d4ec542bab0fcdcb8e7f6c306"
+            },
+            "complete_assay_files": {
+              "assays/beta/MATRIX.json": {
+                "bytes": 246,
+                "sha256": "3ef7060757f00f2a93404f0827264b3cb476f2a3be2b9d3094c53ca83f516406"
+              },
+              "assays/beta/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/beta/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/beta/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "a0cd8b01a3bab8dbe38dd496b571f682038264d9e315e0a1e90a496e3ece893f"
+              },
+              "assays/copy-number/MATRIX.json": {
+                "bytes": 246,
+                "sha256": "d46206f9e5d708c747f5a1e951f15dac9fbf6ee51ff07708dcb3198206bf1354"
+              },
+              "assays/copy-number/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/copy-number/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/copy-number/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "cd166c697867cb64b89d5d868eb4e27155885e1e5809ae245921071b4cccdb15"
+              },
+              "assays/detection-p/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "78c2674a17f58301564330ecabfc3c925128f66a6300bf661910fa6760b9bc61"
+              },
+              "assays/detection-p/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/detection-p/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/detection-p/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "78a4e48ee55efed9df624a725ac0572c2030d326c0008efed48f200b987acfa8"
+              },
+              "assays/m-value/MATRIX.json": {
+                "bytes": 247,
+                "sha256": "72aa822f574676c4d9869c8594bb52fbd19ee2491148b91527b0fda3759a6c55"
+              },
+              "assays/m-value/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/m-value/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/m-value/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "01a08e137ec8674ea7bfe2b59af01f6b085d9d57b454e03e2371313737ba7bfd"
+              },
+              "assays/meth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "78c2674a17f58301564330ecabfc3c925128f66a6300bf661910fa6760b9bc61"
+              },
+              "assays/meth/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/meth/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/meth/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "75ec6211829c3f4ef1190b8cb86eb5fd6a913524e4f4d20def79c967d11ae7f4"
+              },
+              "assays/raw-green/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "e94fdb6b74c05a7703f30059fcbf78c751c2d0e185cf77a1c7f386c614a9bff5"
+              },
+              "assays/raw-green/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/raw-green/rows.txt": {
+                "bytes": 5601591,
+                "sha256": "65633c70bf9668a904a83ac82bac3006940a85e4cde3c36e1347d282bcb7e467"
+              },
+              "assays/raw-green/values.f64le": {
+                "bytes": 29875152,
+                "sha256": "bf8dd9ac0803884d2289afa0cfcdaa0209e60e8aab8b9d1b59351be952b26e8e"
+              },
+              "assays/raw-meth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "78c2674a17f58301564330ecabfc3c925128f66a6300bf661910fa6760b9bc61"
+              },
+              "assays/raw-meth/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/raw-meth/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/raw-meth/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "75ec6211829c3f4ef1190b8cb86eb5fd6a913524e4f4d20def79c967d11ae7f4"
+              },
+              "assays/raw-red/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "e94fdb6b74c05a7703f30059fcbf78c751c2d0e185cf77a1c7f386c614a9bff5"
+              },
+              "assays/raw-red/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/raw-red/rows.txt": {
+                "bytes": 5601591,
+                "sha256": "65633c70bf9668a904a83ac82bac3006940a85e4cde3c36e1347d282bcb7e467"
+              },
+              "assays/raw-red/values.f64le": {
+                "bytes": 29875152,
+                "sha256": "68cb272a4295baf9486d9264fa3cf2e7381c7b8a48479ee6ead668414d6bea48"
+              },
+              "assays/raw-unmeth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "78c2674a17f58301564330ecabfc3c925128f66a6300bf661910fa6760b9bc61"
+              },
+              "assays/raw-unmeth/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/raw-unmeth/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/raw-unmeth/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "e84a168c88cb5039c97a663c175ebcd708d6e51662ef9f0d5587a5574b8d15d2"
+              },
+              "assays/unmeth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "78c2674a17f58301564330ecabfc3c925128f66a6300bf661910fa6760b9bc61"
+              },
+              "assays/unmeth/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/unmeth/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/unmeth/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "e84a168c88cb5039c97a663c175ebcd708d6e51662ef9f0d5587a5574b8d15d2"
+              }
+            }
+          },
+          {
+            "original": {
+              "status": "COMPLETE_ORIGINAL_MINFI140_PREPROCESSING",
+              "profile": "raw",
+              "R": "4.1.3",
+              "minfi": "1.40.0",
+              "class": "MethylSet",
+              "array": {
+                "array": "IlluminaHumanMethylation450k",
+                "annotation": "ilmn12.hg19"
+              },
+              "input_samples": 6,
+              "input_addresses": 622399,
+              "raw_probes": 485512,
+              "output_probes": 485512,
+              "output_samples": 6,
+              "output_sample_order": [
+                "5723646052_R02C02",
+                "5723646052_R04C01",
+                "5723646052_R05C02",
+                "5723646053_R04C02",
+                "5723646053_R05C02",
+                "5723646053_R06C02"
+              ],
+              "methyl_set": true,
+              "stored_assays": [
+                "Meth",
+                "Unmeth"
+              ],
+              "random_seed": 20261201,
+              "original_defaults": true,
+              "source_or_namespace_modified": false,
+              "author_cohort_or_paper_reproduced": false,
+              "independent_normalization_refit": false,
+              "whole_goal_complete": false
+            },
+            "native": {
+              "NA": 0,
+              "NaN": 24,
+              "assays": 10,
+              "cells_scanned": 30773364,
+              "independent_normalization_refit": false,
+              "infinities": 30,
+              "input_addresses": 622399,
+              "maximum_absolute_error": 3.552713678800501e-15,
+              "native_accessor_comparisons": 8739216,
+              "output_probes": 485512,
+              "output_samples": 6,
+              "per_assay": {
+                "beta": {
+                  "NA_count": 0,
+                  "NaN_count": 12,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                },
+                "copy-number": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 12,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                },
+                "detection-p": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                },
+                "m-value": {
+                  "NA_count": 0,
+                  "NaN_count": 12,
+                  "columns": 6,
+                  "negative_infinity_count": 10,
+                  "positive_infinity_count": 8,
+                  "rows": 485512
+                },
+                "meth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                },
+                "raw-green": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 622399
+                },
+                "raw-meth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                },
+                "raw-red": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 622399
+                },
+                "raw-unmeth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                },
+                "unmeth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                }
+              },
+              "raw_probes": 485512,
+              "status": "PASS_COMPLETE_ASSAY_SCAN_AND_AVAILABLE_NATIVE_ACCESSORS",
+              "whole_paper_reproduced": false
+            },
+            "complete_capture": {
+              "bytes": 11908,
+              "sha256": "ab21add60ff22dcad3bd21216ee1456f45c77d5c1c9bad0c55110edb191e8fc4"
+            },
+            "original_capture": {
+              "bytes": 11946,
+              "sha256": "e71e8c786fdce32fac010675f4f3d4265af0b16210953c761d4b9ff2421e5173"
+            },
+            "complete_assay_files": {
+              "assays/beta/MATRIX.json": {
+                "bytes": 246,
+                "sha256": "3ef7060757f00f2a93404f0827264b3cb476f2a3be2b9d3094c53ca83f516406"
+              },
+              "assays/beta/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/beta/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/beta/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "a0cd8b01a3bab8dbe38dd496b571f682038264d9e315e0a1e90a496e3ece893f"
+              },
+              "assays/copy-number/MATRIX.json": {
+                "bytes": 246,
+                "sha256": "d46206f9e5d708c747f5a1e951f15dac9fbf6ee51ff07708dcb3198206bf1354"
+              },
+              "assays/copy-number/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/copy-number/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/copy-number/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "cd166c697867cb64b89d5d868eb4e27155885e1e5809ae245921071b4cccdb15"
+              },
+              "assays/detection-p/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "78c2674a17f58301564330ecabfc3c925128f66a6300bf661910fa6760b9bc61"
+              },
+              "assays/detection-p/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/detection-p/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/detection-p/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "78a4e48ee55efed9df624a725ac0572c2030d326c0008efed48f200b987acfa8"
+              },
+              "assays/m-value/MATRIX.json": {
+                "bytes": 247,
+                "sha256": "72aa822f574676c4d9869c8594bb52fbd19ee2491148b91527b0fda3759a6c55"
+              },
+              "assays/m-value/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/m-value/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/m-value/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "01a08e137ec8674ea7bfe2b59af01f6b085d9d57b454e03e2371313737ba7bfd"
+              },
+              "assays/meth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "78c2674a17f58301564330ecabfc3c925128f66a6300bf661910fa6760b9bc61"
+              },
+              "assays/meth/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/meth/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/meth/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "75ec6211829c3f4ef1190b8cb86eb5fd6a913524e4f4d20def79c967d11ae7f4"
+              },
+              "assays/raw-green/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "e94fdb6b74c05a7703f30059fcbf78c751c2d0e185cf77a1c7f386c614a9bff5"
+              },
+              "assays/raw-green/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/raw-green/rows.txt": {
+                "bytes": 5601591,
+                "sha256": "65633c70bf9668a904a83ac82bac3006940a85e4cde3c36e1347d282bcb7e467"
+              },
+              "assays/raw-green/values.f64le": {
+                "bytes": 29875152,
+                "sha256": "bf8dd9ac0803884d2289afa0cfcdaa0209e60e8aab8b9d1b59351be952b26e8e"
+              },
+              "assays/raw-meth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "78c2674a17f58301564330ecabfc3c925128f66a6300bf661910fa6760b9bc61"
+              },
+              "assays/raw-meth/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/raw-meth/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/raw-meth/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "75ec6211829c3f4ef1190b8cb86eb5fd6a913524e4f4d20def79c967d11ae7f4"
+              },
+              "assays/raw-red/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "e94fdb6b74c05a7703f30059fcbf78c751c2d0e185cf77a1c7f386c614a9bff5"
+              },
+              "assays/raw-red/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/raw-red/rows.txt": {
+                "bytes": 5601591,
+                "sha256": "65633c70bf9668a904a83ac82bac3006940a85e4cde3c36e1347d282bcb7e467"
+              },
+              "assays/raw-red/values.f64le": {
+                "bytes": 29875152,
+                "sha256": "68cb272a4295baf9486d9264fa3cf2e7381c7b8a48479ee6ead668414d6bea48"
+              },
+              "assays/raw-unmeth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "78c2674a17f58301564330ecabfc3c925128f66a6300bf661910fa6760b9bc61"
+              },
+              "assays/raw-unmeth/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/raw-unmeth/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/raw-unmeth/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "e84a168c88cb5039c97a663c175ebcd708d6e51662ef9f0d5587a5574b8d15d2"
+              },
+              "assays/unmeth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "78c2674a17f58301564330ecabfc3c925128f66a6300bf661910fa6760b9bc61"
+              },
+              "assays/unmeth/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/unmeth/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/unmeth/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "e84a168c88cb5039c97a663c175ebcd708d6e51662ef9f0d5587a5574b8d15d2"
+              }
+            }
+          }
+        ],
+        "status": "PASS_FULL_COHORT_ORIGINAL_REPLAY_AND_NATIVE_COMPLETE_ASSAY_AUDIT"
+      },
+      "450k-noob": {
+        "expected_samples": 6,
+        "full_input_IDATs": {
+          "5723646052/5723646052_R02C02_Grn.idat": {
+            "bytes": 8091452,
+            "sha256": "252d696e617a2a56d82eecf17baca08e5fddd8ecb61a6f0590102c9eddbe2137"
+          },
+          "5723646052/5723646052_R02C02_Red.idat": {
+            "bytes": 8091452,
+            "sha256": "c4c0260571caad67de3f9635fc162df26e568b852556dd00ce9ddcb4f58f2a9e"
+          },
+          "5723646052/5723646052_R04C01_Grn.idat": {
+            "bytes": 8091452,
+            "sha256": "109810bb682d10d3253cf0763e1e7210a00aa7e4cdbea53e3088ef27e3cbc75d"
+          },
+          "5723646052/5723646052_R04C01_Red.idat": {
+            "bytes": 8091452,
+            "sha256": "d40b5804bf82d253a85d2667297c7af6f488611f4523d0ec9ac0727de2fd016c"
+          },
+          "5723646052/5723646052_R05C02_Grn.idat": {
+            "bytes": 8091452,
+            "sha256": "a4225686c843da80dc4ee0d49c69388686a41e23995341a3f9e18281a8bf0564"
+          },
+          "5723646052/5723646052_R05C02_Red.idat": {
+            "bytes": 8091452,
+            "sha256": "fa77fec4adcaeaeb4fe3496b30a10e53f303917ccfb9c85050f2a60a324ed06e"
+          },
+          "5723646053/5723646053_R04C02_Grn.idat": {
+            "bytes": 8091452,
+            "sha256": "d8a79919bfdb79ddcaa1cf4386f9bca21ce262e29647cd1cfda72566a4661176"
+          },
+          "5723646053/5723646053_R04C02_Red.idat": {
+            "bytes": 8091452,
+            "sha256": "42f2eb6c54fbf79f0046dc1e480c19684f79316976db45192f9b8887f8c4a20e"
+          },
+          "5723646053/5723646053_R05C02_Grn.idat": {
+            "bytes": 8091452,
+            "sha256": "a4fb91981e2b7d32c820e900cd23dc200f3e864a36b2ac9b53712bb431aa9e68"
+          },
+          "5723646053/5723646053_R05C02_Red.idat": {
+            "bytes": 8091452,
+            "sha256": "8a29c6d20497031fafe2ee9ae8c56c02dfc608be0a4e7f02f106c12a6fceb733"
+          },
+          "5723646053/5723646053_R06C02_Grn.idat": {
+            "bytes": 8091452,
+            "sha256": "91c3b00df642b996018bccbcd5b916682a5f481b600f63660966a2ea70f2937a"
+          },
+          "5723646053/5723646053_R06C02_Red.idat": {
+            "bytes": 8091452,
+            "sha256": "4a07aa73c5b9f5434dc34ded9f947af74fc8077d741397f506d5ca84fc4621f0"
+          }
+        },
+        "profile": "noob",
+        "repetitions": [
+          {
+            "original": {
+              "status": "COMPLETE_ORIGINAL_MINFI140_PREPROCESSING",
+              "profile": "noob",
+              "R": "4.1.3",
+              "minfi": "1.40.0",
+              "class": "MethylSet",
+              "array": {
+                "array": "IlluminaHumanMethylation450k",
+                "annotation": "ilmn12.hg19"
+              },
+              "input_samples": 6,
+              "input_addresses": 622399,
+              "raw_probes": 485512,
+              "output_probes": 485512,
+              "output_samples": 6,
+              "output_sample_order": [
+                "5723646052_R02C02",
+                "5723646052_R04C01",
+                "5723646052_R05C02",
+                "5723646053_R04C02",
+                "5723646053_R05C02",
+                "5723646053_R06C02"
+              ],
+              "methyl_set": true,
+              "stored_assays": [
+                "Meth",
+                "Unmeth"
+              ],
+              "random_seed": 20261201,
+              "original_defaults": true,
+              "source_or_namespace_modified": false,
+              "author_cohort_or_paper_reproduced": false,
+              "independent_normalization_refit": false,
+              "whole_goal_complete": false
+            },
+            "native": {
+              "NA": 0,
+              "NaN": 0,
+              "assays": 10,
+              "cells_scanned": 30773364,
+              "independent_normalization_refit": false,
+              "infinities": 0,
+              "input_addresses": 622399,
+              "maximum_absolute_error": 3.552713678800501e-15,
+              "native_accessor_comparisons": 8739216,
+              "output_probes": 485512,
+              "output_samples": 6,
+              "per_assay": {
+                "beta": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                },
+                "copy-number": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                },
+                "detection-p": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                },
+                "m-value": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                },
+                "meth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                },
+                "raw-green": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 622399
+                },
+                "raw-meth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                },
+                "raw-red": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 622399
+                },
+                "raw-unmeth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                },
+                "unmeth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                }
+              },
+              "raw_probes": 485512,
+              "status": "PASS_COMPLETE_ASSAY_SCAN_AND_AVAILABLE_NATIVE_ACCESSORS",
+              "whole_paper_reproduced": false
+            },
+            "complete_capture": {
+              "bytes": 11796,
+              "sha256": "8f0a427e314df4f28f075b0abc2e32426922f289d7d90dc80c76d4bbc8b327f9"
+            },
+            "original_capture": {
+              "bytes": 11948,
+              "sha256": "ed8df7b28f26730569e3434897bbc12ae8ebd989c502a20710e2c67b3f96f20a"
+            },
+            "complete_assay_files": {
+              "assays/beta/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "78c2674a17f58301564330ecabfc3c925128f66a6300bf661910fa6760b9bc61"
+              },
+              "assays/beta/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/beta/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/beta/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "9b0c3e40152efffd51e2a555259d151cf95bd1b1568b2003e802d250ca866bd1"
+              },
+              "assays/copy-number/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "78c2674a17f58301564330ecabfc3c925128f66a6300bf661910fa6760b9bc61"
+              },
+              "assays/copy-number/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/copy-number/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/copy-number/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "688bf709a24908e5e32f79954811455ee23f75db8b741e8ebafb47f9c53226b7"
+              },
+              "assays/detection-p/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "78c2674a17f58301564330ecabfc3c925128f66a6300bf661910fa6760b9bc61"
+              },
+              "assays/detection-p/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/detection-p/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/detection-p/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "78a4e48ee55efed9df624a725ac0572c2030d326c0008efed48f200b987acfa8"
+              },
+              "assays/m-value/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "78c2674a17f58301564330ecabfc3c925128f66a6300bf661910fa6760b9bc61"
+              },
+              "assays/m-value/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/m-value/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/m-value/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "7723f8cf99bb131b0ab39b1f6914d3512e2334ee603590c0f8e35d27a4840d75"
+              },
+              "assays/meth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "78c2674a17f58301564330ecabfc3c925128f66a6300bf661910fa6760b9bc61"
+              },
+              "assays/meth/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/meth/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/meth/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "74bed795c2734abaf40ea32a66286c8e51f7109d58d255ca22c99045f4c10b37"
+              },
+              "assays/raw-green/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "e94fdb6b74c05a7703f30059fcbf78c751c2d0e185cf77a1c7f386c614a9bff5"
+              },
+              "assays/raw-green/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/raw-green/rows.txt": {
+                "bytes": 5601591,
+                "sha256": "65633c70bf9668a904a83ac82bac3006940a85e4cde3c36e1347d282bcb7e467"
+              },
+              "assays/raw-green/values.f64le": {
+                "bytes": 29875152,
+                "sha256": "bf8dd9ac0803884d2289afa0cfcdaa0209e60e8aab8b9d1b59351be952b26e8e"
+              },
+              "assays/raw-meth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "78c2674a17f58301564330ecabfc3c925128f66a6300bf661910fa6760b9bc61"
+              },
+              "assays/raw-meth/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/raw-meth/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/raw-meth/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "75ec6211829c3f4ef1190b8cb86eb5fd6a913524e4f4d20def79c967d11ae7f4"
+              },
+              "assays/raw-red/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "e94fdb6b74c05a7703f30059fcbf78c751c2d0e185cf77a1c7f386c614a9bff5"
+              },
+              "assays/raw-red/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/raw-red/rows.txt": {
+                "bytes": 5601591,
+                "sha256": "65633c70bf9668a904a83ac82bac3006940a85e4cde3c36e1347d282bcb7e467"
+              },
+              "assays/raw-red/values.f64le": {
+                "bytes": 29875152,
+                "sha256": "68cb272a4295baf9486d9264fa3cf2e7381c7b8a48479ee6ead668414d6bea48"
+              },
+              "assays/raw-unmeth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "78c2674a17f58301564330ecabfc3c925128f66a6300bf661910fa6760b9bc61"
+              },
+              "assays/raw-unmeth/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/raw-unmeth/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/raw-unmeth/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "e84a168c88cb5039c97a663c175ebcd708d6e51662ef9f0d5587a5574b8d15d2"
+              },
+              "assays/unmeth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "78c2674a17f58301564330ecabfc3c925128f66a6300bf661910fa6760b9bc61"
+              },
+              "assays/unmeth/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/unmeth/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/unmeth/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "94fc19990f02b990cac429e27b9de86db4425e7ef6e52104dd1a6eb00a0d963a"
+              }
+            }
+          },
+          {
+            "original": {
+              "status": "COMPLETE_ORIGINAL_MINFI140_PREPROCESSING",
+              "profile": "noob",
+              "R": "4.1.3",
+              "minfi": "1.40.0",
+              "class": "MethylSet",
+              "array": {
+                "array": "IlluminaHumanMethylation450k",
+                "annotation": "ilmn12.hg19"
+              },
+              "input_samples": 6,
+              "input_addresses": 622399,
+              "raw_probes": 485512,
+              "output_probes": 485512,
+              "output_samples": 6,
+              "output_sample_order": [
+                "5723646052_R02C02",
+                "5723646052_R04C01",
+                "5723646052_R05C02",
+                "5723646053_R04C02",
+                "5723646053_R05C02",
+                "5723646053_R06C02"
+              ],
+              "methyl_set": true,
+              "stored_assays": [
+                "Meth",
+                "Unmeth"
+              ],
+              "random_seed": 20261201,
+              "original_defaults": true,
+              "source_or_namespace_modified": false,
+              "author_cohort_or_paper_reproduced": false,
+              "independent_normalization_refit": false,
+              "whole_goal_complete": false
+            },
+            "native": {
+              "NA": 0,
+              "NaN": 0,
+              "assays": 10,
+              "cells_scanned": 30773364,
+              "independent_normalization_refit": false,
+              "infinities": 0,
+              "input_addresses": 622399,
+              "maximum_absolute_error": 3.552713678800501e-15,
+              "native_accessor_comparisons": 8739216,
+              "output_probes": 485512,
+              "output_samples": 6,
+              "per_assay": {
+                "beta": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                },
+                "copy-number": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                },
+                "detection-p": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                },
+                "m-value": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                },
+                "meth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                },
+                "raw-green": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 622399
+                },
+                "raw-meth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                },
+                "raw-red": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 622399
+                },
+                "raw-unmeth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                },
+                "unmeth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                }
+              },
+              "raw_probes": 485512,
+              "status": "PASS_COMPLETE_ASSAY_SCAN_AND_AVAILABLE_NATIVE_ACCESSORS",
+              "whole_paper_reproduced": false
+            },
+            "complete_capture": {
+              "bytes": 11909,
+              "sha256": "3cd9525cd7636bd1b2e11a893b3ed70c29285841b156589c54050f450b5efc20"
+            },
+            "original_capture": {
+              "bytes": 11948,
+              "sha256": "d2b59a96775777fbcb94dc7604c09d0341dc856e59caf3de50523222014a37e5"
+            },
+            "complete_assay_files": {
+              "assays/beta/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "78c2674a17f58301564330ecabfc3c925128f66a6300bf661910fa6760b9bc61"
+              },
+              "assays/beta/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/beta/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/beta/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "9b0c3e40152efffd51e2a555259d151cf95bd1b1568b2003e802d250ca866bd1"
+              },
+              "assays/copy-number/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "78c2674a17f58301564330ecabfc3c925128f66a6300bf661910fa6760b9bc61"
+              },
+              "assays/copy-number/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/copy-number/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/copy-number/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "688bf709a24908e5e32f79954811455ee23f75db8b741e8ebafb47f9c53226b7"
+              },
+              "assays/detection-p/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "78c2674a17f58301564330ecabfc3c925128f66a6300bf661910fa6760b9bc61"
+              },
+              "assays/detection-p/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/detection-p/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/detection-p/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "78a4e48ee55efed9df624a725ac0572c2030d326c0008efed48f200b987acfa8"
+              },
+              "assays/m-value/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "78c2674a17f58301564330ecabfc3c925128f66a6300bf661910fa6760b9bc61"
+              },
+              "assays/m-value/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/m-value/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/m-value/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "7723f8cf99bb131b0ab39b1f6914d3512e2334ee603590c0f8e35d27a4840d75"
+              },
+              "assays/meth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "78c2674a17f58301564330ecabfc3c925128f66a6300bf661910fa6760b9bc61"
+              },
+              "assays/meth/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/meth/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/meth/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "74bed795c2734abaf40ea32a66286c8e51f7109d58d255ca22c99045f4c10b37"
+              },
+              "assays/raw-green/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "e94fdb6b74c05a7703f30059fcbf78c751c2d0e185cf77a1c7f386c614a9bff5"
+              },
+              "assays/raw-green/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/raw-green/rows.txt": {
+                "bytes": 5601591,
+                "sha256": "65633c70bf9668a904a83ac82bac3006940a85e4cde3c36e1347d282bcb7e467"
+              },
+              "assays/raw-green/values.f64le": {
+                "bytes": 29875152,
+                "sha256": "bf8dd9ac0803884d2289afa0cfcdaa0209e60e8aab8b9d1b59351be952b26e8e"
+              },
+              "assays/raw-meth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "78c2674a17f58301564330ecabfc3c925128f66a6300bf661910fa6760b9bc61"
+              },
+              "assays/raw-meth/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/raw-meth/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/raw-meth/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "75ec6211829c3f4ef1190b8cb86eb5fd6a913524e4f4d20def79c967d11ae7f4"
+              },
+              "assays/raw-red/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "e94fdb6b74c05a7703f30059fcbf78c751c2d0e185cf77a1c7f386c614a9bff5"
+              },
+              "assays/raw-red/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/raw-red/rows.txt": {
+                "bytes": 5601591,
+                "sha256": "65633c70bf9668a904a83ac82bac3006940a85e4cde3c36e1347d282bcb7e467"
+              },
+              "assays/raw-red/values.f64le": {
+                "bytes": 29875152,
+                "sha256": "68cb272a4295baf9486d9264fa3cf2e7381c7b8a48479ee6ead668414d6bea48"
+              },
+              "assays/raw-unmeth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "78c2674a17f58301564330ecabfc3c925128f66a6300bf661910fa6760b9bc61"
+              },
+              "assays/raw-unmeth/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/raw-unmeth/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/raw-unmeth/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "e84a168c88cb5039c97a663c175ebcd708d6e51662ef9f0d5587a5574b8d15d2"
+              },
+              "assays/unmeth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "78c2674a17f58301564330ecabfc3c925128f66a6300bf661910fa6760b9bc61"
+              },
+              "assays/unmeth/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/unmeth/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/unmeth/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "94fc19990f02b990cac429e27b9de86db4425e7ef6e52104dd1a6eb00a0d963a"
+              }
+            }
+          }
+        ],
+        "status": "PASS_FULL_COHORT_ORIGINAL_REPLAY_AND_NATIVE_COMPLETE_ASSAY_AUDIT"
+      },
+      "450k-illumina": {
+        "expected_samples": 6,
+        "full_input_IDATs": {
+          "5723646052/5723646052_R02C02_Grn.idat": {
+            "bytes": 8091452,
+            "sha256": "252d696e617a2a56d82eecf17baca08e5fddd8ecb61a6f0590102c9eddbe2137"
+          },
+          "5723646052/5723646052_R02C02_Red.idat": {
+            "bytes": 8091452,
+            "sha256": "c4c0260571caad67de3f9635fc162df26e568b852556dd00ce9ddcb4f58f2a9e"
+          },
+          "5723646052/5723646052_R04C01_Grn.idat": {
+            "bytes": 8091452,
+            "sha256": "109810bb682d10d3253cf0763e1e7210a00aa7e4cdbea53e3088ef27e3cbc75d"
+          },
+          "5723646052/5723646052_R04C01_Red.idat": {
+            "bytes": 8091452,
+            "sha256": "d40b5804bf82d253a85d2667297c7af6f488611f4523d0ec9ac0727de2fd016c"
+          },
+          "5723646052/5723646052_R05C02_Grn.idat": {
+            "bytes": 8091452,
+            "sha256": "a4225686c843da80dc4ee0d49c69388686a41e23995341a3f9e18281a8bf0564"
+          },
+          "5723646052/5723646052_R05C02_Red.idat": {
+            "bytes": 8091452,
+            "sha256": "fa77fec4adcaeaeb4fe3496b30a10e53f303917ccfb9c85050f2a60a324ed06e"
+          },
+          "5723646053/5723646053_R04C02_Grn.idat": {
+            "bytes": 8091452,
+            "sha256": "d8a79919bfdb79ddcaa1cf4386f9bca21ce262e29647cd1cfda72566a4661176"
+          },
+          "5723646053/5723646053_R04C02_Red.idat": {
+            "bytes": 8091452,
+            "sha256": "42f2eb6c54fbf79f0046dc1e480c19684f79316976db45192f9b8887f8c4a20e"
+          },
+          "5723646053/5723646053_R05C02_Grn.idat": {
+            "bytes": 8091452,
+            "sha256": "a4fb91981e2b7d32c820e900cd23dc200f3e864a36b2ac9b53712bb431aa9e68"
+          },
+          "5723646053/5723646053_R05C02_Red.idat": {
+            "bytes": 8091452,
+            "sha256": "8a29c6d20497031fafe2ee9ae8c56c02dfc608be0a4e7f02f106c12a6fceb733"
+          },
+          "5723646053/5723646053_R06C02_Grn.idat": {
+            "bytes": 8091452,
+            "sha256": "91c3b00df642b996018bccbcd5b916682a5f481b600f63660966a2ea70f2937a"
+          },
+          "5723646053/5723646053_R06C02_Red.idat": {
+            "bytes": 8091452,
+            "sha256": "4a07aa73c5b9f5434dc34ded9f947af74fc8077d741397f506d5ca84fc4621f0"
+          }
+        },
+        "profile": "illumina",
+        "repetitions": [
+          {
+            "original": {
+              "status": "COMPLETE_ORIGINAL_MINFI140_PREPROCESSING",
+              "profile": "illumina",
+              "R": "4.1.3",
+              "minfi": "1.40.0",
+              "class": "MethylSet",
+              "array": {
+                "array": "IlluminaHumanMethylation450k",
+                "annotation": "ilmn12.hg19"
+              },
+              "input_samples": 6,
+              "input_addresses": 622399,
+              "raw_probes": 485512,
+              "output_probes": 485512,
+              "output_samples": 6,
+              "output_sample_order": [
+                "5723646052_R02C02",
+                "5723646052_R04C01",
+                "5723646052_R05C02",
+                "5723646053_R04C02",
+                "5723646053_R05C02",
+                "5723646053_R06C02"
+              ],
+              "methyl_set": true,
+              "stored_assays": [
+                "Meth",
+                "Unmeth"
+              ],
+              "random_seed": 20261201,
+              "original_defaults": true,
+              "source_or_namespace_modified": false,
+              "author_cohort_or_paper_reproduced": false,
+              "independent_normalization_refit": false,
+              "whole_goal_complete": false
+            },
+            "native": {
+              "NA": 0,
+              "NaN": 284,
+              "assays": 10,
+              "cells_scanned": 30773364,
+              "independent_normalization_refit": false,
+              "infinities": 51981,
+              "input_addresses": 622399,
+              "maximum_absolute_error": 3.552713678800501e-15,
+              "native_accessor_comparisons": 8739216,
+              "output_probes": 485512,
+              "output_samples": 6,
+              "per_assay": {
+                "beta": {
+                  "NA_count": 0,
+                  "NaN_count": 142,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                },
+                "copy-number": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 142,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                },
+                "detection-p": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                },
+                "m-value": {
+                  "NA_count": 0,
+                  "NaN_count": 142,
+                  "columns": 6,
+                  "negative_infinity_count": 24578,
+                  "positive_infinity_count": 27261,
+                  "rows": 485512
+                },
+                "meth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                },
+                "raw-green": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 622399
+                },
+                "raw-meth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                },
+                "raw-red": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 622399
+                },
+                "raw-unmeth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                },
+                "unmeth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                }
+              },
+              "raw_probes": 485512,
+              "status": "PASS_COMPLETE_ASSAY_SCAN_AND_AVAILABLE_NATIVE_ACCESSORS",
+              "whole_paper_reproduced": false
+            },
+            "complete_capture": {
+              "bytes": 11800,
+              "sha256": "92736a0d7d08772e8c0c1f01e7f0ee48ded87a5912ab173c0fa8783bd1ff7eb9"
+            },
+            "original_capture": {
+              "bytes": 11956,
+              "sha256": "8d3c50031025b3d3d04b9d0c1aec45138222563c31f1ad2c367204f86fac35a0"
+            },
+            "complete_assay_files": {
+              "assays/beta/MATRIX.json": {
+                "bytes": 247,
+                "sha256": "89833a1b6a4d1e4354d06fa8dbbc1da8b7d5087dfd0ce9f0461292a831a17fdb"
+              },
+              "assays/beta/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/beta/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/beta/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "798a7fda2d94533b8d5c41a037a844f0c73819bf4b2c1b2c460d00154ebd0b14"
+              },
+              "assays/copy-number/MATRIX.json": {
+                "bytes": 247,
+                "sha256": "8fcc29d80d10322f01664a1959ef39b0297cc8139366a43abe0302c6e7a086c1"
+              },
+              "assays/copy-number/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/copy-number/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/copy-number/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "dbdea6843c08f58ab4bd51c43442140a0037f025d202066975b34cf690e91ec7"
+              },
+              "assays/detection-p/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "78c2674a17f58301564330ecabfc3c925128f66a6300bf661910fa6760b9bc61"
+              },
+              "assays/detection-p/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/detection-p/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/detection-p/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "78a4e48ee55efed9df624a725ac0572c2030d326c0008efed48f200b987acfa8"
+              },
+              "assays/m-value/MATRIX.json": {
+                "bytes": 255,
+                "sha256": "a808f1a535670e63aea4ced6d70dc18806ad69b3b3f0858d6087c59f198e4683"
+              },
+              "assays/m-value/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/m-value/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/m-value/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "e56e0ebc717cc933230cba8e36546ea37d6d2764e579221c7730fb4879894041"
+              },
+              "assays/meth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "78c2674a17f58301564330ecabfc3c925128f66a6300bf661910fa6760b9bc61"
+              },
+              "assays/meth/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/meth/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/meth/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "31f30d11e66825810b80e0f5ebd3c43734949c28314805bff81ec2d923b20cc6"
+              },
+              "assays/raw-green/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "e94fdb6b74c05a7703f30059fcbf78c751c2d0e185cf77a1c7f386c614a9bff5"
+              },
+              "assays/raw-green/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/raw-green/rows.txt": {
+                "bytes": 5601591,
+                "sha256": "65633c70bf9668a904a83ac82bac3006940a85e4cde3c36e1347d282bcb7e467"
+              },
+              "assays/raw-green/values.f64le": {
+                "bytes": 29875152,
+                "sha256": "bf8dd9ac0803884d2289afa0cfcdaa0209e60e8aab8b9d1b59351be952b26e8e"
+              },
+              "assays/raw-meth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "78c2674a17f58301564330ecabfc3c925128f66a6300bf661910fa6760b9bc61"
+              },
+              "assays/raw-meth/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/raw-meth/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/raw-meth/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "75ec6211829c3f4ef1190b8cb86eb5fd6a913524e4f4d20def79c967d11ae7f4"
+              },
+              "assays/raw-red/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "e94fdb6b74c05a7703f30059fcbf78c751c2d0e185cf77a1c7f386c614a9bff5"
+              },
+              "assays/raw-red/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/raw-red/rows.txt": {
+                "bytes": 5601591,
+                "sha256": "65633c70bf9668a904a83ac82bac3006940a85e4cde3c36e1347d282bcb7e467"
+              },
+              "assays/raw-red/values.f64le": {
+                "bytes": 29875152,
+                "sha256": "68cb272a4295baf9486d9264fa3cf2e7381c7b8a48479ee6ead668414d6bea48"
+              },
+              "assays/raw-unmeth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "78c2674a17f58301564330ecabfc3c925128f66a6300bf661910fa6760b9bc61"
+              },
+              "assays/raw-unmeth/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/raw-unmeth/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/raw-unmeth/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "e84a168c88cb5039c97a663c175ebcd708d6e51662ef9f0d5587a5574b8d15d2"
+              },
+              "assays/unmeth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "78c2674a17f58301564330ecabfc3c925128f66a6300bf661910fa6760b9bc61"
+              },
+              "assays/unmeth/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/unmeth/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/unmeth/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "5a588c9d50ddd3d188de9a59d2f1cc4cfa9eda6908dda4fe8d660fd5be752271"
+              }
+            }
+          },
+          {
+            "original": {
+              "status": "COMPLETE_ORIGINAL_MINFI140_PREPROCESSING",
+              "profile": "illumina",
+              "R": "4.1.3",
+              "minfi": "1.40.0",
+              "class": "MethylSet",
+              "array": {
+                "array": "IlluminaHumanMethylation450k",
+                "annotation": "ilmn12.hg19"
+              },
+              "input_samples": 6,
+              "input_addresses": 622399,
+              "raw_probes": 485512,
+              "output_probes": 485512,
+              "output_samples": 6,
+              "output_sample_order": [
+                "5723646052_R02C02",
+                "5723646052_R04C01",
+                "5723646052_R05C02",
+                "5723646053_R04C02",
+                "5723646053_R05C02",
+                "5723646053_R06C02"
+              ],
+              "methyl_set": true,
+              "stored_assays": [
+                "Meth",
+                "Unmeth"
+              ],
+              "random_seed": 20261201,
+              "original_defaults": true,
+              "source_or_namespace_modified": false,
+              "author_cohort_or_paper_reproduced": false,
+              "independent_normalization_refit": false,
+              "whole_goal_complete": false
+            },
+            "native": {
+              "NA": 0,
+              "NaN": 284,
+              "assays": 10,
+              "cells_scanned": 30773364,
+              "independent_normalization_refit": false,
+              "infinities": 51981,
+              "input_addresses": 622399,
+              "maximum_absolute_error": 3.552713678800501e-15,
+              "native_accessor_comparisons": 8739216,
+              "output_probes": 485512,
+              "output_samples": 6,
+              "per_assay": {
+                "beta": {
+                  "NA_count": 0,
+                  "NaN_count": 142,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                },
+                "copy-number": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 142,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                },
+                "detection-p": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                },
+                "m-value": {
+                  "NA_count": 0,
+                  "NaN_count": 142,
+                  "columns": 6,
+                  "negative_infinity_count": 24578,
+                  "positive_infinity_count": 27261,
+                  "rows": 485512
+                },
+                "meth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                },
+                "raw-green": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 622399
+                },
+                "raw-meth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                },
+                "raw-red": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 622399
+                },
+                "raw-unmeth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                },
+                "unmeth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 6,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 485512
+                }
+              },
+              "raw_probes": 485512,
+              "status": "PASS_COMPLETE_ASSAY_SCAN_AND_AVAILABLE_NATIVE_ACCESSORS",
+              "whole_paper_reproduced": false
+            },
+            "complete_capture": {
+              "bytes": 11913,
+              "sha256": "8d1bc9f35007773647e4bc10c20252e289546674aa4ed464fe22d23377166328"
+            },
+            "original_capture": {
+              "bytes": 11956,
+              "sha256": "46b9b4bea64a3214c6e904ab0fcdc7f91fb4cc3ef3d04e8f84ed882345e153d4"
+            },
+            "complete_assay_files": {
+              "assays/beta/MATRIX.json": {
+                "bytes": 247,
+                "sha256": "89833a1b6a4d1e4354d06fa8dbbc1da8b7d5087dfd0ce9f0461292a831a17fdb"
+              },
+              "assays/beta/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/beta/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/beta/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "798a7fda2d94533b8d5c41a037a844f0c73819bf4b2c1b2c460d00154ebd0b14"
+              },
+              "assays/copy-number/MATRIX.json": {
+                "bytes": 247,
+                "sha256": "8fcc29d80d10322f01664a1959ef39b0297cc8139366a43abe0302c6e7a086c1"
+              },
+              "assays/copy-number/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/copy-number/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/copy-number/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "dbdea6843c08f58ab4bd51c43442140a0037f025d202066975b34cf690e91ec7"
+              },
+              "assays/detection-p/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "78c2674a17f58301564330ecabfc3c925128f66a6300bf661910fa6760b9bc61"
+              },
+              "assays/detection-p/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/detection-p/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/detection-p/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "78a4e48ee55efed9df624a725ac0572c2030d326c0008efed48f200b987acfa8"
+              },
+              "assays/m-value/MATRIX.json": {
+                "bytes": 255,
+                "sha256": "a808f1a535670e63aea4ced6d70dc18806ad69b3b3f0858d6087c59f198e4683"
+              },
+              "assays/m-value/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/m-value/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/m-value/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "e56e0ebc717cc933230cba8e36546ea37d6d2764e579221c7730fb4879894041"
+              },
+              "assays/meth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "78c2674a17f58301564330ecabfc3c925128f66a6300bf661910fa6760b9bc61"
+              },
+              "assays/meth/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/meth/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/meth/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "31f30d11e66825810b80e0f5ebd3c43734949c28314805bff81ec2d923b20cc6"
+              },
+              "assays/raw-green/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "e94fdb6b74c05a7703f30059fcbf78c751c2d0e185cf77a1c7f386c614a9bff5"
+              },
+              "assays/raw-green/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/raw-green/rows.txt": {
+                "bytes": 5601591,
+                "sha256": "65633c70bf9668a904a83ac82bac3006940a85e4cde3c36e1347d282bcb7e467"
+              },
+              "assays/raw-green/values.f64le": {
+                "bytes": 29875152,
+                "sha256": "bf8dd9ac0803884d2289afa0cfcdaa0209e60e8aab8b9d1b59351be952b26e8e"
+              },
+              "assays/raw-meth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "78c2674a17f58301564330ecabfc3c925128f66a6300bf661910fa6760b9bc61"
+              },
+              "assays/raw-meth/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/raw-meth/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/raw-meth/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "75ec6211829c3f4ef1190b8cb86eb5fd6a913524e4f4d20def79c967d11ae7f4"
+              },
+              "assays/raw-red/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "e94fdb6b74c05a7703f30059fcbf78c751c2d0e185cf77a1c7f386c614a9bff5"
+              },
+              "assays/raw-red/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/raw-red/rows.txt": {
+                "bytes": 5601591,
+                "sha256": "65633c70bf9668a904a83ac82bac3006940a85e4cde3c36e1347d282bcb7e467"
+              },
+              "assays/raw-red/values.f64le": {
+                "bytes": 29875152,
+                "sha256": "68cb272a4295baf9486d9264fa3cf2e7381c7b8a48479ee6ead668414d6bea48"
+              },
+              "assays/raw-unmeth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "78c2674a17f58301564330ecabfc3c925128f66a6300bf661910fa6760b9bc61"
+              },
+              "assays/raw-unmeth/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/raw-unmeth/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/raw-unmeth/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "e84a168c88cb5039c97a663c175ebcd708d6e51662ef9f0d5587a5574b8d15d2"
+              },
+              "assays/unmeth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "78c2674a17f58301564330ecabfc3c925128f66a6300bf661910fa6760b9bc61"
+              },
+              "assays/unmeth/columns.txt": {
+                "bytes": 108,
+                "sha256": "ce3cb983d1e0c56ce263a5baf1bfe34ef6827221e3370f48109d7ad916ca13af"
+              },
+              "assays/unmeth/rows.txt": {
+                "bytes": 5352271,
+                "sha256": "3066a898a22e0b0b75e6c5666af2764980b189d091bf76677044d4778a2ceb6e"
+              },
+              "assays/unmeth/values.f64le": {
+                "bytes": 23304576,
+                "sha256": "5a588c9d50ddd3d188de9a59d2f1cc4cfa9eda6908dda4fe8d660fd5be752271"
+              }
+            }
+          }
+        ],
+        "status": "PASS_FULL_COHORT_ORIGINAL_REPLAY_AND_NATIVE_COMPLETE_ASSAY_AUDIT"
+      },
+      "450k-quantile": {
+        "expected_samples": 6,
+        "full_input_IDATs": {
+          "5723646052/5723646052_R02C02_Grn.idat": {
+            "bytes": 8091452,
+            "sha256": "252d696e617a2a56d82eecf17baca08e5fddd8ecb61a6f0590102c9eddbe2137"
+          },
+          "5723646052/5723646052_R02C02_Red.idat": {
+            "bytes": 8091452,
+            "sha256": "c4c0260571caad67de3f9635fc162df26e568b852556dd00ce9ddcb4f58f2a9e"
+          },
+          "5723646052/5723646052_R04C01_Grn.idat": {
+            "bytes": 8091452,
+            "sha256": "109810bb682d10d3253cf0763e1e7210a00aa7e4cdbea53e3088ef27e3cbc75d"
+          },
+          "5723646052/5723646052_R04C01_Red.idat": {
+            "bytes": 8091452,
+            "sha256": "d40b5804bf82d253a85d2667297c7af6f488611f4523d0ec9ac0727de2fd016c"
+          },
+          "5723646052/5723646052_R05C02_Grn.idat": {
+            "bytes": 8091452,
+            "sha256": "a4225686c843da80dc4ee0d49c69388686a41e23995341a3f9e18281a8bf0564"
+          },
+          "5723646052/5723646052_R05C02_Red.idat": {
+            "bytes": 8091452,
+            "sha256": "fa77fec4adcaeaeb4fe3496b30a10e53f303917ccfb9c85050f2a60a324ed06e"
+          },
+          "5723646053/5723646053_R04C02_Grn.idat": {
+            "bytes": 8091452,
+            "sha256": "d8a79919bfdb79ddcaa1cf4386f9bca21ce262e29647cd1cfda72566a4661176"
+          },
+          "5723646053/5723646053_R04C02_Red.idat": {
+            "bytes": 8091452,
+            "sha256": "42f2eb6c54fbf79f0046dc1e480c19684f79316976db45192f9b8887f8c4a20e"
+          },
+          "5723646053/5723646053_R05C02_Grn.idat": {
+            "bytes": 8091452,
+            "sha256": "a4fb91981e2b7d32c820e900cd23dc200f3e864a36b2ac9b53712bb431aa9e68"
+          },
+          "5723646053/5723646053_R05C02_Red.idat": {
+            "bytes": 8091452,
+            "sha256": "8a29c6d20497031fafe2ee9ae8c56c02dfc608be0a4e7f02f106c12a6fceb733"
+          },
+          "5723646053/5723646053_R06C02_Grn.idat": {
+            "bytes": 8091452,
+            "sha256": "91c3b00df642b996018bccbcd5b916682a5f481b600f63660966a2ea70f2937a"
+          },
+          "5723646053/5723646053_R06C02_Red.idat": {
+            "bytes": 8091452,
+            "sha256": "4a07aa73c5b9f5434dc34ded9f947af74fc8077d741397f506d5ca84fc4621f0"
+          }
+        },
+        "profile": "quantile",
+        "repetitions": [],
+        "status": "FAIL2",
+        "error": "450k-quantile-produce failed; inspect full metadata command traces"
+      },
+      "450k-funnorm": {
+        "expected_samples": 6,
+        "full_input_IDATs": {
+          "5723646052/5723646052_R02C02_Grn.idat": {
+            "bytes": 8091452,
+            "sha256": "252d696e617a2a56d82eecf17baca08e5fddd8ecb61a6f0590102c9eddbe2137"
+          },
+          "5723646052/5723646052_R02C02_Red.idat": {
+            "bytes": 8091452,
+            "sha256": "c4c0260571caad67de3f9635fc162df26e568b852556dd00ce9ddcb4f58f2a9e"
+          },
+          "5723646052/5723646052_R04C01_Grn.idat": {
+            "bytes": 8091452,
+            "sha256": "109810bb682d10d3253cf0763e1e7210a00aa7e4cdbea53e3088ef27e3cbc75d"
+          },
+          "5723646052/5723646052_R04C01_Red.idat": {
+            "bytes": 8091452,
+            "sha256": "d40b5804bf82d253a85d2667297c7af6f488611f4523d0ec9ac0727de2fd016c"
+          },
+          "5723646052/5723646052_R05C02_Grn.idat": {
+            "bytes": 8091452,
+            "sha256": "a4225686c843da80dc4ee0d49c69388686a41e23995341a3f9e18281a8bf0564"
+          },
+          "5723646052/5723646052_R05C02_Red.idat": {
+            "bytes": 8091452,
+            "sha256": "fa77fec4adcaeaeb4fe3496b30a10e53f303917ccfb9c85050f2a60a324ed06e"
+          },
+          "5723646053/5723646053_R04C02_Grn.idat": {
+            "bytes": 8091452,
+            "sha256": "d8a79919bfdb79ddcaa1cf4386f9bca21ce262e29647cd1cfda72566a4661176"
+          },
+          "5723646053/5723646053_R04C02_Red.idat": {
+            "bytes": 8091452,
+            "sha256": "42f2eb6c54fbf79f0046dc1e480c19684f79316976db45192f9b8887f8c4a20e"
+          },
+          "5723646053/5723646053_R05C02_Grn.idat": {
+            "bytes": 8091452,
+            "sha256": "a4fb91981e2b7d32c820e900cd23dc200f3e864a36b2ac9b53712bb431aa9e68"
+          },
+          "5723646053/5723646053_R05C02_Red.idat": {
+            "bytes": 8091452,
+            "sha256": "8a29c6d20497031fafe2ee9ae8c56c02dfc608be0a4e7f02f106c12a6fceb733"
+          },
+          "5723646053/5723646053_R06C02_Grn.idat": {
+            "bytes": 8091452,
+            "sha256": "91c3b00df642b996018bccbcd5b916682a5f481b600f63660966a2ea70f2937a"
+          },
+          "5723646053/5723646053_R06C02_Red.idat": {
+            "bytes": 8091452,
+            "sha256": "4a07aa73c5b9f5434dc34ded9f947af74fc8077d741397f506d5ca84fc4621f0"
+          }
+        },
+        "profile": "funnorm",
+        "repetitions": [],
+        "status": "FAIL2",
+        "error": "450k-funnorm-produce failed; inspect full metadata command traces"
+      },
+      "450k-noob-quantile": {
+        "expected_samples": 6,
+        "full_input_IDATs": {
+          "5723646052/5723646052_R02C02_Grn.idat": {
+            "bytes": 8091452,
+            "sha256": "252d696e617a2a56d82eecf17baca08e5fddd8ecb61a6f0590102c9eddbe2137"
+          },
+          "5723646052/5723646052_R02C02_Red.idat": {
+            "bytes": 8091452,
+            "sha256": "c4c0260571caad67de3f9635fc162df26e568b852556dd00ce9ddcb4f58f2a9e"
+          },
+          "5723646052/5723646052_R04C01_Grn.idat": {
+            "bytes": 8091452,
+            "sha256": "109810bb682d10d3253cf0763e1e7210a00aa7e4cdbea53e3088ef27e3cbc75d"
+          },
+          "5723646052/5723646052_R04C01_Red.idat": {
+            "bytes": 8091452,
+            "sha256": "d40b5804bf82d253a85d2667297c7af6f488611f4523d0ec9ac0727de2fd016c"
+          },
+          "5723646052/5723646052_R05C02_Grn.idat": {
+            "bytes": 8091452,
+            "sha256": "a4225686c843da80dc4ee0d49c69388686a41e23995341a3f9e18281a8bf0564"
+          },
+          "5723646052/5723646052_R05C02_Red.idat": {
+            "bytes": 8091452,
+            "sha256": "fa77fec4adcaeaeb4fe3496b30a10e53f303917ccfb9c85050f2a60a324ed06e"
+          },
+          "5723646053/5723646053_R04C02_Grn.idat": {
+            "bytes": 8091452,
+            "sha256": "d8a79919bfdb79ddcaa1cf4386f9bca21ce262e29647cd1cfda72566a4661176"
+          },
+          "5723646053/5723646053_R04C02_Red.idat": {
+            "bytes": 8091452,
+            "sha256": "42f2eb6c54fbf79f0046dc1e480c19684f79316976db45192f9b8887f8c4a20e"
+          },
+          "5723646053/5723646053_R05C02_Grn.idat": {
+            "bytes": 8091452,
+            "sha256": "a4fb91981e2b7d32c820e900cd23dc200f3e864a36b2ac9b53712bb431aa9e68"
+          },
+          "5723646053/5723646053_R05C02_Red.idat": {
+            "bytes": 8091452,
+            "sha256": "8a29c6d20497031fafe2ee9ae8c56c02dfc608be0a4e7f02f106c12a6fceb733"
+          },
+          "5723646053/5723646053_R06C02_Grn.idat": {
+            "bytes": 8091452,
+            "sha256": "91c3b00df642b996018bccbcd5b916682a5f481b600f63660966a2ea70f2937a"
+          },
+          "5723646053/5723646053_R06C02_Red.idat": {
+            "bytes": 8091452,
+            "sha256": "4a07aa73c5b9f5434dc34ded9f947af74fc8077d741397f506d5ca84fc4621f0"
+          }
+        },
+        "profile": "noob-quantile",
+        "repetitions": [],
+        "status": "FAIL2",
+        "error": "450k-noob-quantile-produce failed; inspect full metadata command traces"
+      },
+      "EPIC-raw": {
+        "expected_samples": 3,
+        "full_input_IDATs": {
+          "200144450018/200144450018_R04C01_Grn.idat": {
+            "bytes": 13687019,
+            "sha256": "0d1afea73898f7abb4cd1502797debdb779cbda357c45ea88fafb9b0ef95806b"
+          },
+          "200144450018/200144450018_R04C01_Red.idat": {
+            "bytes": 13687019,
+            "sha256": "8d645a52271a8b2007cdfceec2eeda9669568cd83c76ff12152df54fed95b64e"
+          },
+          "200144450019/200144450019_R07C01_Grn.idat": {
+            "bytes": 13687019,
+            "sha256": "127bdfe7a7af198df6c21efcd64abe418a837cab29daa698c715004919057fdf"
+          },
+          "200144450019/200144450019_R07C01_Red.idat": {
+            "bytes": 13687019,
+            "sha256": "17633064825c6b506790a3c066eed1e0ec212d7ca65d3ee1f800a63a1676af7f"
+          },
+          "200144450021/200144450021_R05C01_Grn.idat": {
+            "bytes": 13687019,
+            "sha256": "9f5ca73b0cb286428977919fbda2974d4ee524cc7d74ab79acd791b83d362370"
+          },
+          "200144450021/200144450021_R05C01_Red.idat": {
+            "bytes": 13687019,
+            "sha256": "e677ad94d30a46ec19f32aed0ed406906dbb10b054c24bf901ffc39fbe36c427"
+          }
+        },
+        "profile": "raw",
+        "repetitions": [
+          {
+            "original": {
+              "status": "COMPLETE_ORIGINAL_MINFI140_PREPROCESSING",
+              "profile": "raw",
+              "R": "4.1.3",
+              "minfi": "1.40.0",
+              "class": "MethylSet",
+              "array": {
+                "array": "IlluminaHumanMethylationEPIC",
+                "annotation": "ilm10b4.hg19"
+              },
+              "input_samples": 3,
+              "input_addresses": 1052641,
+              "raw_probes": 866836,
+              "output_probes": 866836,
+              "output_samples": 3,
+              "output_sample_order": [
+                "200144450018_R04C01",
+                "200144450019_R07C01",
+                "200144450021_R05C01"
+              ],
+              "methyl_set": true,
+              "stored_assays": [
+                "Meth",
+                "Unmeth"
+              ],
+              "random_seed": 20261201,
+              "original_defaults": true,
+              "source_or_namespace_modified": false,
+              "author_cohort_or_paper_reproduced": false,
+              "independent_normalization_refit": false,
+              "whole_goal_complete": false
+            },
+            "native": {
+              "NA": 0,
+              "NaN": 224,
+              "assays": 10,
+              "cells_scanned": 27119910,
+              "independent_normalization_refit": false,
+              "infinities": 265,
+              "input_addresses": 1052641,
+              "maximum_absolute_error": 3.552713678800501e-15,
+              "native_accessor_comparisons": 7801524,
+              "output_probes": 866836,
+              "output_samples": 3,
+              "per_assay": {
+                "beta": {
+                  "NA_count": 0,
+                  "NaN_count": 112,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                },
+                "copy-number": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 112,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                },
+                "detection-p": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                },
+                "m-value": {
+                  "NA_count": 0,
+                  "NaN_count": 112,
+                  "columns": 3,
+                  "negative_infinity_count": 84,
+                  "positive_infinity_count": 69,
+                  "rows": 866836
+                },
+                "meth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                },
+                "raw-green": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 1052641
+                },
+                "raw-meth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                },
+                "raw-red": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 1052641
+                },
+                "raw-unmeth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                },
+                "unmeth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                }
+              },
+              "raw_probes": 866836,
+              "status": "PASS_COMPLETE_ASSAY_SCAN_AND_AVAILABLE_NATIVE_ACCESSORS",
+              "whole_paper_reproduced": false
+            },
+            "complete_capture": {
+              "bytes": 10975,
+              "sha256": "2de881c38265cd4fdd848727f7d9f11da700405d37116e28d8c3bf20a6039850"
+            },
+            "original_capture": {
+              "bytes": 10939,
+              "sha256": "3ee1d35312428b4339f55649af58bd65e40a4c39b4456770ad92313a168d2d63"
+            },
+            "complete_assay_files": {
+              "assays/beta/MATRIX.json": {
+                "bytes": 247,
+                "sha256": "7ecc6f081da04c5c440ddc8087b86e9fa133ce34a9fe598fd861eeea5905da03"
+              },
+              "assays/beta/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/beta/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/beta/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "02f9b3e023111ec2945b47cd59939146b2a794f1253338787c6debbd5753da1c"
+              },
+              "assays/copy-number/MATRIX.json": {
+                "bytes": 247,
+                "sha256": "a11d7f7be2a9363792312d933129005740b36797c0f4fc470486233c53a9a2e5"
+              },
+              "assays/copy-number/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/copy-number/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/copy-number/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "b36b4621b6f7d49a83afdddada11e65feb931dbee148c7b75568053344898c59"
+              },
+              "assays/detection-p/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "134b01255e434b4c83be0e57a58ed0d59a955d1acb23d7fa40a2b4ef3e9c81e6"
+              },
+              "assays/detection-p/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/detection-p/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/detection-p/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "1d8f3d51b4cae331e496b0a89b2d7985a53a63c47b1951d0e9db7b033a726316"
+              },
+              "assays/m-value/MATRIX.json": {
+                "bytes": 249,
+                "sha256": "cde9f7cbd1c2c19eb7db1ce50ba1ccbf2abad6de019e34069063a9d8c228d38c"
+              },
+              "assays/m-value/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/m-value/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/m-value/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "5e7008d7f5053be5f7b308601997800422f11d29c6578efb4dd6e6ae6727da07"
+              },
+              "assays/meth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "134b01255e434b4c83be0e57a58ed0d59a955d1acb23d7fa40a2b4ef3e9c81e6"
+              },
+              "assays/meth/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/meth/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/meth/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "9590e96e7121cf5881cb89349839557e6e405f0e0d28460c06c7986cb00ed9a4"
+              },
+              "assays/raw-green/MATRIX.json": {
+                "bytes": 246,
+                "sha256": "c599dce4570a1a306a10522b15903877789af13b34ed9e9ea7b570cff89a8e0c"
+              },
+              "assays/raw-green/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/raw-green/rows.txt": {
+                "bytes": 9351143,
+                "sha256": "21405390e1e8192095647acb5f80aaa5883898f7ef533f7e1eeb37cb0bb43aa9"
+              },
+              "assays/raw-green/values.f64le": {
+                "bytes": 25263384,
+                "sha256": "647e2f25b94f74d36b60b7c006c204a254c31ea25d9da3c4daa7f33a55be35fb"
+              },
+              "assays/raw-meth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "134b01255e434b4c83be0e57a58ed0d59a955d1acb23d7fa40a2b4ef3e9c81e6"
+              },
+              "assays/raw-meth/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/raw-meth/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/raw-meth/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "9590e96e7121cf5881cb89349839557e6e405f0e0d28460c06c7986cb00ed9a4"
+              },
+              "assays/raw-red/MATRIX.json": {
+                "bytes": 246,
+                "sha256": "c599dce4570a1a306a10522b15903877789af13b34ed9e9ea7b570cff89a8e0c"
+              },
+              "assays/raw-red/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/raw-red/rows.txt": {
+                "bytes": 9351143,
+                "sha256": "21405390e1e8192095647acb5f80aaa5883898f7ef533f7e1eeb37cb0bb43aa9"
+              },
+              "assays/raw-red/values.f64le": {
+                "bytes": 25263384,
+                "sha256": "605bf876b99b6885314d3cc825a8047790661e34d5f5493c48c5e5aee631b587"
+              },
+              "assays/raw-unmeth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "134b01255e434b4c83be0e57a58ed0d59a955d1acb23d7fa40a2b4ef3e9c81e6"
+              },
+              "assays/raw-unmeth/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/raw-unmeth/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/raw-unmeth/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "a01066d192abc597c3ef0161fbc02240fcab4bab57de47763ce4bc0a0c6515d3"
+              },
+              "assays/unmeth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "134b01255e434b4c83be0e57a58ed0d59a955d1acb23d7fa40a2b4ef3e9c81e6"
+              },
+              "assays/unmeth/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/unmeth/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/unmeth/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "a01066d192abc597c3ef0161fbc02240fcab4bab57de47763ce4bc0a0c6515d3"
+              }
+            }
+          },
+          {
+            "original": {
+              "status": "COMPLETE_ORIGINAL_MINFI140_PREPROCESSING",
+              "profile": "raw",
+              "R": "4.1.3",
+              "minfi": "1.40.0",
+              "class": "MethylSet",
+              "array": {
+                "array": "IlluminaHumanMethylationEPIC",
+                "annotation": "ilm10b4.hg19"
+              },
+              "input_samples": 3,
+              "input_addresses": 1052641,
+              "raw_probes": 866836,
+              "output_probes": 866836,
+              "output_samples": 3,
+              "output_sample_order": [
+                "200144450018_R04C01",
+                "200144450019_R07C01",
+                "200144450021_R05C01"
+              ],
+              "methyl_set": true,
+              "stored_assays": [
+                "Meth",
+                "Unmeth"
+              ],
+              "random_seed": 20261201,
+              "original_defaults": true,
+              "source_or_namespace_modified": false,
+              "author_cohort_or_paper_reproduced": false,
+              "independent_normalization_refit": false,
+              "whole_goal_complete": false
+            },
+            "native": {
+              "NA": 0,
+              "NaN": 224,
+              "assays": 10,
+              "cells_scanned": 27119910,
+              "independent_normalization_refit": false,
+              "infinities": 265,
+              "input_addresses": 1052641,
+              "maximum_absolute_error": 3.552713678800501e-15,
+              "native_accessor_comparisons": 7801524,
+              "output_probes": 866836,
+              "output_samples": 3,
+              "per_assay": {
+                "beta": {
+                  "NA_count": 0,
+                  "NaN_count": 112,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                },
+                "copy-number": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 112,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                },
+                "detection-p": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                },
+                "m-value": {
+                  "NA_count": 0,
+                  "NaN_count": 112,
+                  "columns": 3,
+                  "negative_infinity_count": 84,
+                  "positive_infinity_count": 69,
+                  "rows": 866836
+                },
+                "meth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                },
+                "raw-green": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 1052641
+                },
+                "raw-meth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                },
+                "raw-red": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 1052641
+                },
+                "raw-unmeth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                },
+                "unmeth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                }
+              },
+              "raw_probes": 866836,
+              "status": "PASS_COMPLETE_ASSAY_SCAN_AND_AVAILABLE_NATIVE_ACCESSORS",
+              "whole_paper_reproduced": false
+            },
+            "complete_capture": {
+              "bytes": 11088,
+              "sha256": "8774749af9fdd09dabe22ec69276ff0ddf750838cc053d13e2b0091f33058a8c"
+            },
+            "original_capture": {
+              "bytes": 10939,
+              "sha256": "0bf138efc1b346beed6539036430cf1591ecf9c4b6e9a1093c35897b1bd8a93b"
+            },
+            "complete_assay_files": {
+              "assays/beta/MATRIX.json": {
+                "bytes": 247,
+                "sha256": "7ecc6f081da04c5c440ddc8087b86e9fa133ce34a9fe598fd861eeea5905da03"
+              },
+              "assays/beta/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/beta/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/beta/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "02f9b3e023111ec2945b47cd59939146b2a794f1253338787c6debbd5753da1c"
+              },
+              "assays/copy-number/MATRIX.json": {
+                "bytes": 247,
+                "sha256": "a11d7f7be2a9363792312d933129005740b36797c0f4fc470486233c53a9a2e5"
+              },
+              "assays/copy-number/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/copy-number/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/copy-number/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "b36b4621b6f7d49a83afdddada11e65feb931dbee148c7b75568053344898c59"
+              },
+              "assays/detection-p/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "134b01255e434b4c83be0e57a58ed0d59a955d1acb23d7fa40a2b4ef3e9c81e6"
+              },
+              "assays/detection-p/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/detection-p/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/detection-p/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "1d8f3d51b4cae331e496b0a89b2d7985a53a63c47b1951d0e9db7b033a726316"
+              },
+              "assays/m-value/MATRIX.json": {
+                "bytes": 249,
+                "sha256": "cde9f7cbd1c2c19eb7db1ce50ba1ccbf2abad6de019e34069063a9d8c228d38c"
+              },
+              "assays/m-value/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/m-value/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/m-value/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "5e7008d7f5053be5f7b308601997800422f11d29c6578efb4dd6e6ae6727da07"
+              },
+              "assays/meth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "134b01255e434b4c83be0e57a58ed0d59a955d1acb23d7fa40a2b4ef3e9c81e6"
+              },
+              "assays/meth/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/meth/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/meth/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "9590e96e7121cf5881cb89349839557e6e405f0e0d28460c06c7986cb00ed9a4"
+              },
+              "assays/raw-green/MATRIX.json": {
+                "bytes": 246,
+                "sha256": "c599dce4570a1a306a10522b15903877789af13b34ed9e9ea7b570cff89a8e0c"
+              },
+              "assays/raw-green/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/raw-green/rows.txt": {
+                "bytes": 9351143,
+                "sha256": "21405390e1e8192095647acb5f80aaa5883898f7ef533f7e1eeb37cb0bb43aa9"
+              },
+              "assays/raw-green/values.f64le": {
+                "bytes": 25263384,
+                "sha256": "647e2f25b94f74d36b60b7c006c204a254c31ea25d9da3c4daa7f33a55be35fb"
+              },
+              "assays/raw-meth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "134b01255e434b4c83be0e57a58ed0d59a955d1acb23d7fa40a2b4ef3e9c81e6"
+              },
+              "assays/raw-meth/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/raw-meth/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/raw-meth/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "9590e96e7121cf5881cb89349839557e6e405f0e0d28460c06c7986cb00ed9a4"
+              },
+              "assays/raw-red/MATRIX.json": {
+                "bytes": 246,
+                "sha256": "c599dce4570a1a306a10522b15903877789af13b34ed9e9ea7b570cff89a8e0c"
+              },
+              "assays/raw-red/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/raw-red/rows.txt": {
+                "bytes": 9351143,
+                "sha256": "21405390e1e8192095647acb5f80aaa5883898f7ef533f7e1eeb37cb0bb43aa9"
+              },
+              "assays/raw-red/values.f64le": {
+                "bytes": 25263384,
+                "sha256": "605bf876b99b6885314d3cc825a8047790661e34d5f5493c48c5e5aee631b587"
+              },
+              "assays/raw-unmeth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "134b01255e434b4c83be0e57a58ed0d59a955d1acb23d7fa40a2b4ef3e9c81e6"
+              },
+              "assays/raw-unmeth/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/raw-unmeth/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/raw-unmeth/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "a01066d192abc597c3ef0161fbc02240fcab4bab57de47763ce4bc0a0c6515d3"
+              },
+              "assays/unmeth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "134b01255e434b4c83be0e57a58ed0d59a955d1acb23d7fa40a2b4ef3e9c81e6"
+              },
+              "assays/unmeth/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/unmeth/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/unmeth/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "a01066d192abc597c3ef0161fbc02240fcab4bab57de47763ce4bc0a0c6515d3"
+              }
+            }
+          }
+        ],
+        "status": "PASS_FULL_COHORT_ORIGINAL_REPLAY_AND_NATIVE_COMPLETE_ASSAY_AUDIT"
+      },
+      "EPIC-noob": {
+        "expected_samples": 3,
+        "full_input_IDATs": {
+          "200144450018/200144450018_R04C01_Grn.idat": {
+            "bytes": 13687019,
+            "sha256": "0d1afea73898f7abb4cd1502797debdb779cbda357c45ea88fafb9b0ef95806b"
+          },
+          "200144450018/200144450018_R04C01_Red.idat": {
+            "bytes": 13687019,
+            "sha256": "8d645a52271a8b2007cdfceec2eeda9669568cd83c76ff12152df54fed95b64e"
+          },
+          "200144450019/200144450019_R07C01_Grn.idat": {
+            "bytes": 13687019,
+            "sha256": "127bdfe7a7af198df6c21efcd64abe418a837cab29daa698c715004919057fdf"
+          },
+          "200144450019/200144450019_R07C01_Red.idat": {
+            "bytes": 13687019,
+            "sha256": "17633064825c6b506790a3c066eed1e0ec212d7ca65d3ee1f800a63a1676af7f"
+          },
+          "200144450021/200144450021_R05C01_Grn.idat": {
+            "bytes": 13687019,
+            "sha256": "9f5ca73b0cb286428977919fbda2974d4ee524cc7d74ab79acd791b83d362370"
+          },
+          "200144450021/200144450021_R05C01_Red.idat": {
+            "bytes": 13687019,
+            "sha256": "e677ad94d30a46ec19f32aed0ed406906dbb10b054c24bf901ffc39fbe36c427"
+          }
+        },
+        "profile": "noob",
+        "repetitions": [
+          {
+            "original": {
+              "status": "COMPLETE_ORIGINAL_MINFI140_PREPROCESSING",
+              "profile": "noob",
+              "R": "4.1.3",
+              "minfi": "1.40.0",
+              "class": "MethylSet",
+              "array": {
+                "array": "IlluminaHumanMethylationEPIC",
+                "annotation": "ilm10b4.hg19"
+              },
+              "input_samples": 3,
+              "input_addresses": 1052641,
+              "raw_probes": 866836,
+              "output_probes": 866836,
+              "output_samples": 3,
+              "output_sample_order": [
+                "200144450018_R04C01",
+                "200144450019_R07C01",
+                "200144450021_R05C01"
+              ],
+              "methyl_set": true,
+              "stored_assays": [
+                "Meth",
+                "Unmeth"
+              ],
+              "random_seed": 20261201,
+              "original_defaults": true,
+              "source_or_namespace_modified": false,
+              "author_cohort_or_paper_reproduced": false,
+              "independent_normalization_refit": false,
+              "whole_goal_complete": false
+            },
+            "native": {
+              "NA": 0,
+              "NaN": 0,
+              "assays": 10,
+              "cells_scanned": 27119910,
+              "independent_normalization_refit": false,
+              "infinities": 0,
+              "input_addresses": 1052641,
+              "maximum_absolute_error": 3.552713678800501e-15,
+              "native_accessor_comparisons": 7801524,
+              "output_probes": 866836,
+              "output_samples": 3,
+              "per_assay": {
+                "beta": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                },
+                "copy-number": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                },
+                "detection-p": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                },
+                "m-value": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                },
+                "meth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                },
+                "raw-green": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 1052641
+                },
+                "raw-meth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                },
+                "raw-red": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 1052641
+                },
+                "raw-unmeth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                },
+                "unmeth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                }
+              },
+              "raw_probes": 866836,
+              "status": "PASS_COMPLETE_ASSAY_SCAN_AND_AVAILABLE_NATIVE_ACCESSORS",
+              "whole_paper_reproduced": false
+            },
+            "complete_capture": {
+              "bytes": 10976,
+              "sha256": "49f0370bec12960aa0e3ecce497cefeeb890bfc6434cd1d8de522fced35c5a8a"
+            },
+            "original_capture": {
+              "bytes": 10941,
+              "sha256": "2c550d9d2dd2f41f21d8a78b9f0cff4fadb946f4da3d7c039ab6d4450c14f0b7"
+            },
+            "complete_assay_files": {
+              "assays/beta/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "134b01255e434b4c83be0e57a58ed0d59a955d1acb23d7fa40a2b4ef3e9c81e6"
+              },
+              "assays/beta/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/beta/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/beta/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "403d1f443146aadf02fe45fbba6a48c809e4c11e7b00726c2aeef4f68ea06874"
+              },
+              "assays/copy-number/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "134b01255e434b4c83be0e57a58ed0d59a955d1acb23d7fa40a2b4ef3e9c81e6"
+              },
+              "assays/copy-number/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/copy-number/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/copy-number/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "5f8e12acf2cc65b3cdb08aea8a52cb72d54376bee52a7c4952d2817e1ce98ad5"
+              },
+              "assays/detection-p/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "134b01255e434b4c83be0e57a58ed0d59a955d1acb23d7fa40a2b4ef3e9c81e6"
+              },
+              "assays/detection-p/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/detection-p/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/detection-p/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "1d8f3d51b4cae331e496b0a89b2d7985a53a63c47b1951d0e9db7b033a726316"
+              },
+              "assays/m-value/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "134b01255e434b4c83be0e57a58ed0d59a955d1acb23d7fa40a2b4ef3e9c81e6"
+              },
+              "assays/m-value/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/m-value/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/m-value/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "2dd2e4f78bf0f169c3e50528f52a6d1a32f95d8450ef4424a5349907d4ada598"
+              },
+              "assays/meth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "134b01255e434b4c83be0e57a58ed0d59a955d1acb23d7fa40a2b4ef3e9c81e6"
+              },
+              "assays/meth/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/meth/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/meth/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "62ba9cbd6b25c91e0189a415a19005c18e67440471d2b47cc2dacf77f93a27c8"
+              },
+              "assays/raw-green/MATRIX.json": {
+                "bytes": 246,
+                "sha256": "c599dce4570a1a306a10522b15903877789af13b34ed9e9ea7b570cff89a8e0c"
+              },
+              "assays/raw-green/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/raw-green/rows.txt": {
+                "bytes": 9351143,
+                "sha256": "21405390e1e8192095647acb5f80aaa5883898f7ef533f7e1eeb37cb0bb43aa9"
+              },
+              "assays/raw-green/values.f64le": {
+                "bytes": 25263384,
+                "sha256": "647e2f25b94f74d36b60b7c006c204a254c31ea25d9da3c4daa7f33a55be35fb"
+              },
+              "assays/raw-meth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "134b01255e434b4c83be0e57a58ed0d59a955d1acb23d7fa40a2b4ef3e9c81e6"
+              },
+              "assays/raw-meth/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/raw-meth/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/raw-meth/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "9590e96e7121cf5881cb89349839557e6e405f0e0d28460c06c7986cb00ed9a4"
+              },
+              "assays/raw-red/MATRIX.json": {
+                "bytes": 246,
+                "sha256": "c599dce4570a1a306a10522b15903877789af13b34ed9e9ea7b570cff89a8e0c"
+              },
+              "assays/raw-red/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/raw-red/rows.txt": {
+                "bytes": 9351143,
+                "sha256": "21405390e1e8192095647acb5f80aaa5883898f7ef533f7e1eeb37cb0bb43aa9"
+              },
+              "assays/raw-red/values.f64le": {
+                "bytes": 25263384,
+                "sha256": "605bf876b99b6885314d3cc825a8047790661e34d5f5493c48c5e5aee631b587"
+              },
+              "assays/raw-unmeth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "134b01255e434b4c83be0e57a58ed0d59a955d1acb23d7fa40a2b4ef3e9c81e6"
+              },
+              "assays/raw-unmeth/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/raw-unmeth/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/raw-unmeth/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "a01066d192abc597c3ef0161fbc02240fcab4bab57de47763ce4bc0a0c6515d3"
+              },
+              "assays/unmeth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "134b01255e434b4c83be0e57a58ed0d59a955d1acb23d7fa40a2b4ef3e9c81e6"
+              },
+              "assays/unmeth/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/unmeth/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/unmeth/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "2d10dd5a532faa58beaa095e37369a026372daf207fa696cd9ca5316184cbe0f"
+              }
+            }
+          },
+          {
+            "original": {
+              "status": "COMPLETE_ORIGINAL_MINFI140_PREPROCESSING",
+              "profile": "noob",
+              "R": "4.1.3",
+              "minfi": "1.40.0",
+              "class": "MethylSet",
+              "array": {
+                "array": "IlluminaHumanMethylationEPIC",
+                "annotation": "ilm10b4.hg19"
+              },
+              "input_samples": 3,
+              "input_addresses": 1052641,
+              "raw_probes": 866836,
+              "output_probes": 866836,
+              "output_samples": 3,
+              "output_sample_order": [
+                "200144450018_R04C01",
+                "200144450019_R07C01",
+                "200144450021_R05C01"
+              ],
+              "methyl_set": true,
+              "stored_assays": [
+                "Meth",
+                "Unmeth"
+              ],
+              "random_seed": 20261201,
+              "original_defaults": true,
+              "source_or_namespace_modified": false,
+              "author_cohort_or_paper_reproduced": false,
+              "independent_normalization_refit": false,
+              "whole_goal_complete": false
+            },
+            "native": {
+              "NA": 0,
+              "NaN": 0,
+              "assays": 10,
+              "cells_scanned": 27119910,
+              "independent_normalization_refit": false,
+              "infinities": 0,
+              "input_addresses": 1052641,
+              "maximum_absolute_error": 3.552713678800501e-15,
+              "native_accessor_comparisons": 7801524,
+              "output_probes": 866836,
+              "output_samples": 3,
+              "per_assay": {
+                "beta": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                },
+                "copy-number": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                },
+                "detection-p": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                },
+                "m-value": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                },
+                "meth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                },
+                "raw-green": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 1052641
+                },
+                "raw-meth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                },
+                "raw-red": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 1052641
+                },
+                "raw-unmeth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                },
+                "unmeth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                }
+              },
+              "raw_probes": 866836,
+              "status": "PASS_COMPLETE_ASSAY_SCAN_AND_AVAILABLE_NATIVE_ACCESSORS",
+              "whole_paper_reproduced": false
+            },
+            "complete_capture": {
+              "bytes": 11089,
+              "sha256": "faa5bf4921e9f543cd3990a49e23401551f543e9548cd86b5e106500191949b4"
+            },
+            "original_capture": {
+              "bytes": 10941,
+              "sha256": "c54f0989958512bed4c667ddd1440730d5f4df52352b235086821466e59bc920"
+            },
+            "complete_assay_files": {
+              "assays/beta/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "134b01255e434b4c83be0e57a58ed0d59a955d1acb23d7fa40a2b4ef3e9c81e6"
+              },
+              "assays/beta/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/beta/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/beta/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "403d1f443146aadf02fe45fbba6a48c809e4c11e7b00726c2aeef4f68ea06874"
+              },
+              "assays/copy-number/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "134b01255e434b4c83be0e57a58ed0d59a955d1acb23d7fa40a2b4ef3e9c81e6"
+              },
+              "assays/copy-number/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/copy-number/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/copy-number/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "5f8e12acf2cc65b3cdb08aea8a52cb72d54376bee52a7c4952d2817e1ce98ad5"
+              },
+              "assays/detection-p/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "134b01255e434b4c83be0e57a58ed0d59a955d1acb23d7fa40a2b4ef3e9c81e6"
+              },
+              "assays/detection-p/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/detection-p/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/detection-p/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "1d8f3d51b4cae331e496b0a89b2d7985a53a63c47b1951d0e9db7b033a726316"
+              },
+              "assays/m-value/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "134b01255e434b4c83be0e57a58ed0d59a955d1acb23d7fa40a2b4ef3e9c81e6"
+              },
+              "assays/m-value/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/m-value/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/m-value/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "2dd2e4f78bf0f169c3e50528f52a6d1a32f95d8450ef4424a5349907d4ada598"
+              },
+              "assays/meth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "134b01255e434b4c83be0e57a58ed0d59a955d1acb23d7fa40a2b4ef3e9c81e6"
+              },
+              "assays/meth/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/meth/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/meth/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "62ba9cbd6b25c91e0189a415a19005c18e67440471d2b47cc2dacf77f93a27c8"
+              },
+              "assays/raw-green/MATRIX.json": {
+                "bytes": 246,
+                "sha256": "c599dce4570a1a306a10522b15903877789af13b34ed9e9ea7b570cff89a8e0c"
+              },
+              "assays/raw-green/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/raw-green/rows.txt": {
+                "bytes": 9351143,
+                "sha256": "21405390e1e8192095647acb5f80aaa5883898f7ef533f7e1eeb37cb0bb43aa9"
+              },
+              "assays/raw-green/values.f64le": {
+                "bytes": 25263384,
+                "sha256": "647e2f25b94f74d36b60b7c006c204a254c31ea25d9da3c4daa7f33a55be35fb"
+              },
+              "assays/raw-meth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "134b01255e434b4c83be0e57a58ed0d59a955d1acb23d7fa40a2b4ef3e9c81e6"
+              },
+              "assays/raw-meth/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/raw-meth/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/raw-meth/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "9590e96e7121cf5881cb89349839557e6e405f0e0d28460c06c7986cb00ed9a4"
+              },
+              "assays/raw-red/MATRIX.json": {
+                "bytes": 246,
+                "sha256": "c599dce4570a1a306a10522b15903877789af13b34ed9e9ea7b570cff89a8e0c"
+              },
+              "assays/raw-red/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/raw-red/rows.txt": {
+                "bytes": 9351143,
+                "sha256": "21405390e1e8192095647acb5f80aaa5883898f7ef533f7e1eeb37cb0bb43aa9"
+              },
+              "assays/raw-red/values.f64le": {
+                "bytes": 25263384,
+                "sha256": "605bf876b99b6885314d3cc825a8047790661e34d5f5493c48c5e5aee631b587"
+              },
+              "assays/raw-unmeth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "134b01255e434b4c83be0e57a58ed0d59a955d1acb23d7fa40a2b4ef3e9c81e6"
+              },
+              "assays/raw-unmeth/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/raw-unmeth/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/raw-unmeth/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "a01066d192abc597c3ef0161fbc02240fcab4bab57de47763ce4bc0a0c6515d3"
+              },
+              "assays/unmeth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "134b01255e434b4c83be0e57a58ed0d59a955d1acb23d7fa40a2b4ef3e9c81e6"
+              },
+              "assays/unmeth/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/unmeth/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/unmeth/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "2d10dd5a532faa58beaa095e37369a026372daf207fa696cd9ca5316184cbe0f"
+              }
+            }
+          }
+        ],
+        "status": "PASS_FULL_COHORT_ORIGINAL_REPLAY_AND_NATIVE_COMPLETE_ASSAY_AUDIT"
+      },
+      "EPIC-illumina": {
+        "expected_samples": 3,
+        "full_input_IDATs": {
+          "200144450018/200144450018_R04C01_Grn.idat": {
+            "bytes": 13687019,
+            "sha256": "0d1afea73898f7abb4cd1502797debdb779cbda357c45ea88fafb9b0ef95806b"
+          },
+          "200144450018/200144450018_R04C01_Red.idat": {
+            "bytes": 13687019,
+            "sha256": "8d645a52271a8b2007cdfceec2eeda9669568cd83c76ff12152df54fed95b64e"
+          },
+          "200144450019/200144450019_R07C01_Grn.idat": {
+            "bytes": 13687019,
+            "sha256": "127bdfe7a7af198df6c21efcd64abe418a837cab29daa698c715004919057fdf"
+          },
+          "200144450019/200144450019_R07C01_Red.idat": {
+            "bytes": 13687019,
+            "sha256": "17633064825c6b506790a3c066eed1e0ec212d7ca65d3ee1f800a63a1676af7f"
+          },
+          "200144450021/200144450021_R05C01_Grn.idat": {
+            "bytes": 13687019,
+            "sha256": "9f5ca73b0cb286428977919fbda2974d4ee524cc7d74ab79acd791b83d362370"
+          },
+          "200144450021/200144450021_R05C01_Red.idat": {
+            "bytes": 13687019,
+            "sha256": "e677ad94d30a46ec19f32aed0ed406906dbb10b054c24bf901ffc39fbe36c427"
+          }
+        },
+        "profile": "illumina",
+        "repetitions": [
+          {
+            "original": {
+              "status": "COMPLETE_ORIGINAL_MINFI140_PREPROCESSING",
+              "profile": "illumina",
+              "R": "4.1.3",
+              "minfi": "1.40.0",
+              "class": "MethylSet",
+              "array": {
+                "array": "IlluminaHumanMethylationEPIC",
+                "annotation": "ilm10b4.hg19"
+              },
+              "input_samples": 3,
+              "input_addresses": 1052641,
+              "raw_probes": 866836,
+              "output_probes": 866836,
+              "output_samples": 3,
+              "output_sample_order": [
+                "200144450018_R04C01",
+                "200144450019_R07C01",
+                "200144450021_R05C01"
+              ],
+              "methyl_set": true,
+              "stored_assays": [
+                "Meth",
+                "Unmeth"
+              ],
+              "random_seed": 20261201,
+              "original_defaults": true,
+              "source_or_namespace_modified": false,
+              "author_cohort_or_paper_reproduced": false,
+              "independent_normalization_refit": false,
+              "whole_goal_complete": false
+            },
+            "native": {
+              "NA": 0,
+              "NaN": 354,
+              "assays": 10,
+              "cells_scanned": 27119910,
+              "independent_normalization_refit": false,
+              "infinities": 6933,
+              "input_addresses": 1052641,
+              "maximum_absolute_error": 3.552713678800501e-15,
+              "native_accessor_comparisons": 7801524,
+              "output_probes": 866836,
+              "output_samples": 3,
+              "per_assay": {
+                "beta": {
+                  "NA_count": 0,
+                  "NaN_count": 177,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                },
+                "copy-number": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 177,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                },
+                "detection-p": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                },
+                "m-value": {
+                  "NA_count": 0,
+                  "NaN_count": 177,
+                  "columns": 3,
+                  "negative_infinity_count": 3880,
+                  "positive_infinity_count": 2876,
+                  "rows": 866836
+                },
+                "meth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                },
+                "raw-green": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 1052641
+                },
+                "raw-meth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                },
+                "raw-red": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 1052641
+                },
+                "raw-unmeth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                },
+                "unmeth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                }
+              },
+              "raw_probes": 866836,
+              "status": "PASS_COMPLETE_ASSAY_SCAN_AND_AVAILABLE_NATIVE_ACCESSORS",
+              "whole_paper_reproduced": false
+            },
+            "complete_capture": {
+              "bytes": 10980,
+              "sha256": "b36ef339e9984079cdfeef65252ed528037189ef5e3e655cd9df18974eb5e73a"
+            },
+            "original_capture": {
+              "bytes": 10949,
+              "sha256": "6ad9b3ca3d43063a026776befc7b55f9a95fc03a043a49c4bb8ff1d85c49191a"
+            },
+            "complete_assay_files": {
+              "assays/beta/MATRIX.json": {
+                "bytes": 247,
+                "sha256": "3778b03c9784d5362a39361f98d79be81554f4ae7d93e4f34b64bcfcc8a35c94"
+              },
+              "assays/beta/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/beta/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/beta/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "1d466131b918f8689dc42292644c7db7bd48509c74c98fe54804d8077224c3d7"
+              },
+              "assays/copy-number/MATRIX.json": {
+                "bytes": 247,
+                "sha256": "efd9534b4993708ae6c68a32ec9b5f31e4394d909db48f0c3bd0e660cd9dfe88"
+              },
+              "assays/copy-number/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/copy-number/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/copy-number/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "2aaf5b8c2c0b9cadeb95d16d2a843918675bfc871634a194aab604b2965034a9"
+              },
+              "assays/detection-p/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "134b01255e434b4c83be0e57a58ed0d59a955d1acb23d7fa40a2b4ef3e9c81e6"
+              },
+              "assays/detection-p/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/detection-p/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/detection-p/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "1d8f3d51b4cae331e496b0a89b2d7985a53a63c47b1951d0e9db7b033a726316"
+              },
+              "assays/m-value/MATRIX.json": {
+                "bytes": 253,
+                "sha256": "93f983554b00fdd8a306202064371798ec67fed543de6dafad8ea3985d9a5a6f"
+              },
+              "assays/m-value/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/m-value/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/m-value/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "af6679ccdd4a440136d31b1d5128df243effe9d8d986f0c119ac7c3c5b8f0151"
+              },
+              "assays/meth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "134b01255e434b4c83be0e57a58ed0d59a955d1acb23d7fa40a2b4ef3e9c81e6"
+              },
+              "assays/meth/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/meth/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/meth/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "7c4e5d387c15e8b8a357f3132740f3992d7998a74d86e941fd29ce4c47a83d0b"
+              },
+              "assays/raw-green/MATRIX.json": {
+                "bytes": 246,
+                "sha256": "c599dce4570a1a306a10522b15903877789af13b34ed9e9ea7b570cff89a8e0c"
+              },
+              "assays/raw-green/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/raw-green/rows.txt": {
+                "bytes": 9351143,
+                "sha256": "21405390e1e8192095647acb5f80aaa5883898f7ef533f7e1eeb37cb0bb43aa9"
+              },
+              "assays/raw-green/values.f64le": {
+                "bytes": 25263384,
+                "sha256": "647e2f25b94f74d36b60b7c006c204a254c31ea25d9da3c4daa7f33a55be35fb"
+              },
+              "assays/raw-meth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "134b01255e434b4c83be0e57a58ed0d59a955d1acb23d7fa40a2b4ef3e9c81e6"
+              },
+              "assays/raw-meth/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/raw-meth/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/raw-meth/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "9590e96e7121cf5881cb89349839557e6e405f0e0d28460c06c7986cb00ed9a4"
+              },
+              "assays/raw-red/MATRIX.json": {
+                "bytes": 246,
+                "sha256": "c599dce4570a1a306a10522b15903877789af13b34ed9e9ea7b570cff89a8e0c"
+              },
+              "assays/raw-red/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/raw-red/rows.txt": {
+                "bytes": 9351143,
+                "sha256": "21405390e1e8192095647acb5f80aaa5883898f7ef533f7e1eeb37cb0bb43aa9"
+              },
+              "assays/raw-red/values.f64le": {
+                "bytes": 25263384,
+                "sha256": "605bf876b99b6885314d3cc825a8047790661e34d5f5493c48c5e5aee631b587"
+              },
+              "assays/raw-unmeth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "134b01255e434b4c83be0e57a58ed0d59a955d1acb23d7fa40a2b4ef3e9c81e6"
+              },
+              "assays/raw-unmeth/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/raw-unmeth/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/raw-unmeth/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "a01066d192abc597c3ef0161fbc02240fcab4bab57de47763ce4bc0a0c6515d3"
+              },
+              "assays/unmeth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "134b01255e434b4c83be0e57a58ed0d59a955d1acb23d7fa40a2b4ef3e9c81e6"
+              },
+              "assays/unmeth/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/unmeth/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/unmeth/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "f5572a4b7424475a28acbdb5515dd8ebff5f722eaa62ab2c71e3971769d22180"
+              }
+            }
+          },
+          {
+            "original": {
+              "status": "COMPLETE_ORIGINAL_MINFI140_PREPROCESSING",
+              "profile": "illumina",
+              "R": "4.1.3",
+              "minfi": "1.40.0",
+              "class": "MethylSet",
+              "array": {
+                "array": "IlluminaHumanMethylationEPIC",
+                "annotation": "ilm10b4.hg19"
+              },
+              "input_samples": 3,
+              "input_addresses": 1052641,
+              "raw_probes": 866836,
+              "output_probes": 866836,
+              "output_samples": 3,
+              "output_sample_order": [
+                "200144450018_R04C01",
+                "200144450019_R07C01",
+                "200144450021_R05C01"
+              ],
+              "methyl_set": true,
+              "stored_assays": [
+                "Meth",
+                "Unmeth"
+              ],
+              "random_seed": 20261201,
+              "original_defaults": true,
+              "source_or_namespace_modified": false,
+              "author_cohort_or_paper_reproduced": false,
+              "independent_normalization_refit": false,
+              "whole_goal_complete": false
+            },
+            "native": {
+              "NA": 0,
+              "NaN": 354,
+              "assays": 10,
+              "cells_scanned": 27119910,
+              "independent_normalization_refit": false,
+              "infinities": 6933,
+              "input_addresses": 1052641,
+              "maximum_absolute_error": 3.552713678800501e-15,
+              "native_accessor_comparisons": 7801524,
+              "output_probes": 866836,
+              "output_samples": 3,
+              "per_assay": {
+                "beta": {
+                  "NA_count": 0,
+                  "NaN_count": 177,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                },
+                "copy-number": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 177,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                },
+                "detection-p": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                },
+                "m-value": {
+                  "NA_count": 0,
+                  "NaN_count": 177,
+                  "columns": 3,
+                  "negative_infinity_count": 3880,
+                  "positive_infinity_count": 2876,
+                  "rows": 866836
+                },
+                "meth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                },
+                "raw-green": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 1052641
+                },
+                "raw-meth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                },
+                "raw-red": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 1052641
+                },
+                "raw-unmeth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                },
+                "unmeth": {
+                  "NA_count": 0,
+                  "NaN_count": 0,
+                  "columns": 3,
+                  "negative_infinity_count": 0,
+                  "positive_infinity_count": 0,
+                  "rows": 866836
+                }
+              },
+              "raw_probes": 866836,
+              "status": "PASS_COMPLETE_ASSAY_SCAN_AND_AVAILABLE_NATIVE_ACCESSORS",
+              "whole_paper_reproduced": false
+            },
+            "complete_capture": {
+              "bytes": 11093,
+              "sha256": "d1a0bafa8e2f47050c1b52f939446599a0465b8d4f0bea16ffe40bcae288dd76"
+            },
+            "original_capture": {
+              "bytes": 10949,
+              "sha256": "d080fb77da3ce986338f30c6baa483afba31d5ae0a32d835ac955eeaa52691eb"
+            },
+            "complete_assay_files": {
+              "assays/beta/MATRIX.json": {
+                "bytes": 247,
+                "sha256": "3778b03c9784d5362a39361f98d79be81554f4ae7d93e4f34b64bcfcc8a35c94"
+              },
+              "assays/beta/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/beta/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/beta/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "1d466131b918f8689dc42292644c7db7bd48509c74c98fe54804d8077224c3d7"
+              },
+              "assays/copy-number/MATRIX.json": {
+                "bytes": 247,
+                "sha256": "efd9534b4993708ae6c68a32ec9b5f31e4394d909db48f0c3bd0e660cd9dfe88"
+              },
+              "assays/copy-number/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/copy-number/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/copy-number/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "2aaf5b8c2c0b9cadeb95d16d2a843918675bfc871634a194aab604b2965034a9"
+              },
+              "assays/detection-p/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "134b01255e434b4c83be0e57a58ed0d59a955d1acb23d7fa40a2b4ef3e9c81e6"
+              },
+              "assays/detection-p/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/detection-p/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/detection-p/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "1d8f3d51b4cae331e496b0a89b2d7985a53a63c47b1951d0e9db7b033a726316"
+              },
+              "assays/m-value/MATRIX.json": {
+                "bytes": 253,
+                "sha256": "93f983554b00fdd8a306202064371798ec67fed543de6dafad8ea3985d9a5a6f"
+              },
+              "assays/m-value/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/m-value/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/m-value/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "af6679ccdd4a440136d31b1d5128df243effe9d8d986f0c119ac7c3c5b8f0151"
+              },
+              "assays/meth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "134b01255e434b4c83be0e57a58ed0d59a955d1acb23d7fa40a2b4ef3e9c81e6"
+              },
+              "assays/meth/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/meth/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/meth/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "7c4e5d387c15e8b8a357f3132740f3992d7998a74d86e941fd29ce4c47a83d0b"
+              },
+              "assays/raw-green/MATRIX.json": {
+                "bytes": 246,
+                "sha256": "c599dce4570a1a306a10522b15903877789af13b34ed9e9ea7b570cff89a8e0c"
+              },
+              "assays/raw-green/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/raw-green/rows.txt": {
+                "bytes": 9351143,
+                "sha256": "21405390e1e8192095647acb5f80aaa5883898f7ef533f7e1eeb37cb0bb43aa9"
+              },
+              "assays/raw-green/values.f64le": {
+                "bytes": 25263384,
+                "sha256": "647e2f25b94f74d36b60b7c006c204a254c31ea25d9da3c4daa7f33a55be35fb"
+              },
+              "assays/raw-meth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "134b01255e434b4c83be0e57a58ed0d59a955d1acb23d7fa40a2b4ef3e9c81e6"
+              },
+              "assays/raw-meth/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/raw-meth/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/raw-meth/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "9590e96e7121cf5881cb89349839557e6e405f0e0d28460c06c7986cb00ed9a4"
+              },
+              "assays/raw-red/MATRIX.json": {
+                "bytes": 246,
+                "sha256": "c599dce4570a1a306a10522b15903877789af13b34ed9e9ea7b570cff89a8e0c"
+              },
+              "assays/raw-red/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/raw-red/rows.txt": {
+                "bytes": 9351143,
+                "sha256": "21405390e1e8192095647acb5f80aaa5883898f7ef533f7e1eeb37cb0bb43aa9"
+              },
+              "assays/raw-red/values.f64le": {
+                "bytes": 25263384,
+                "sha256": "605bf876b99b6885314d3cc825a8047790661e34d5f5493c48c5e5aee631b587"
+              },
+              "assays/raw-unmeth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "134b01255e434b4c83be0e57a58ed0d59a955d1acb23d7fa40a2b4ef3e9c81e6"
+              },
+              "assays/raw-unmeth/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/raw-unmeth/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/raw-unmeth/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "a01066d192abc597c3ef0161fbc02240fcab4bab57de47763ce4bc0a0c6515d3"
+              },
+              "assays/unmeth/MATRIX.json": {
+                "bytes": 245,
+                "sha256": "134b01255e434b4c83be0e57a58ed0d59a955d1acb23d7fa40a2b4ef3e9c81e6"
+              },
+              "assays/unmeth/columns.txt": {
+                "bytes": 60,
+                "sha256": "930b98e0a407996f7d786f0a732139e35321e468773e02a297413ba61ea27f42"
+              },
+              "assays/unmeth/rows.txt": {
+                "bytes": 9546237,
+                "sha256": "e2b76f74f48610d262d7bfb166ac4d58538f1595833547f2167773b282746e6b"
+              },
+              "assays/unmeth/values.f64le": {
+                "bytes": 20804064,
+                "sha256": "f5572a4b7424475a28acbdb5515dd8ebff5f722eaa62ab2c71e3971769d22180"
+              }
+            }
+          }
+        ],
+        "status": "PASS_FULL_COHORT_ORIGINAL_REPLAY_AND_NATIVE_COMPLETE_ASSAY_AUDIT"
+      },
+      "EPIC-quantile": {
+        "expected_samples": 3,
+        "full_input_IDATs": {
+          "200144450018/200144450018_R04C01_Grn.idat": {
+            "bytes": 13687019,
+            "sha256": "0d1afea73898f7abb4cd1502797debdb779cbda357c45ea88fafb9b0ef95806b"
+          },
+          "200144450018/200144450018_R04C01_Red.idat": {
+            "bytes": 13687019,
+            "sha256": "8d645a52271a8b2007cdfceec2eeda9669568cd83c76ff12152df54fed95b64e"
+          },
+          "200144450019/200144450019_R07C01_Grn.idat": {
+            "bytes": 13687019,
+            "sha256": "127bdfe7a7af198df6c21efcd64abe418a837cab29daa698c715004919057fdf"
+          },
+          "200144450019/200144450019_R07C01_Red.idat": {
+            "bytes": 13687019,
+            "sha256": "17633064825c6b506790a3c066eed1e0ec212d7ca65d3ee1f800a63a1676af7f"
+          },
+          "200144450021/200144450021_R05C01_Grn.idat": {
+            "bytes": 13687019,
+            "sha256": "9f5ca73b0cb286428977919fbda2974d4ee524cc7d74ab79acd791b83d362370"
+          },
+          "200144450021/200144450021_R05C01_Red.idat": {
+            "bytes": 13687019,
+            "sha256": "e677ad94d30a46ec19f32aed0ed406906dbb10b054c24bf901ffc39fbe36c427"
+          }
+        },
+        "profile": "quantile",
+        "repetitions": [],
+        "status": "FAIL2",
+        "error": "EPIC-quantile-produce failed; inspect full metadata command traces"
+      },
+      "EPIC-funnorm": {
+        "expected_samples": 3,
+        "full_input_IDATs": {
+          "200144450018/200144450018_R04C01_Grn.idat": {
+            "bytes": 13687019,
+            "sha256": "0d1afea73898f7abb4cd1502797debdb779cbda357c45ea88fafb9b0ef95806b"
+          },
+          "200144450018/200144450018_R04C01_Red.idat": {
+            "bytes": 13687019,
+            "sha256": "8d645a52271a8b2007cdfceec2eeda9669568cd83c76ff12152df54fed95b64e"
+          },
+          "200144450019/200144450019_R07C01_Grn.idat": {
+            "bytes": 13687019,
+            "sha256": "127bdfe7a7af198df6c21efcd64abe418a837cab29daa698c715004919057fdf"
+          },
+          "200144450019/200144450019_R07C01_Red.idat": {
+            "bytes": 13687019,
+            "sha256": "17633064825c6b506790a3c066eed1e0ec212d7ca65d3ee1f800a63a1676af7f"
+          },
+          "200144450021/200144450021_R05C01_Grn.idat": {
+            "bytes": 13687019,
+            "sha256": "9f5ca73b0cb286428977919fbda2974d4ee524cc7d74ab79acd791b83d362370"
+          },
+          "200144450021/200144450021_R05C01_Red.idat": {
+            "bytes": 13687019,
+            "sha256": "e677ad94d30a46ec19f32aed0ed406906dbb10b054c24bf901ffc39fbe36c427"
+          }
+        },
+        "profile": "funnorm",
+        "repetitions": [],
+        "status": "FAIL2",
+        "error": "EPIC-funnorm-produce failed; inspect full metadata command traces"
+      },
+      "EPIC-noob-quantile": {
+        "expected_samples": 3,
+        "full_input_IDATs": {
+          "200144450018/200144450018_R04C01_Grn.idat": {
+            "bytes": 13687019,
+            "sha256": "0d1afea73898f7abb4cd1502797debdb779cbda357c45ea88fafb9b0ef95806b"
+          },
+          "200144450018/200144450018_R04C01_Red.idat": {
+            "bytes": 13687019,
+            "sha256": "8d645a52271a8b2007cdfceec2eeda9669568cd83c76ff12152df54fed95b64e"
+          },
+          "200144450019/200144450019_R07C01_Grn.idat": {
+            "bytes": 13687019,
+            "sha256": "127bdfe7a7af198df6c21efcd64abe418a837cab29daa698c715004919057fdf"
+          },
+          "200144450019/200144450019_R07C01_Red.idat": {
+            "bytes": 13687019,
+            "sha256": "17633064825c6b506790a3c066eed1e0ec212d7ca65d3ee1f800a63a1676af7f"
+          },
+          "200144450021/200144450021_R05C01_Grn.idat": {
+            "bytes": 13687019,
+            "sha256": "9f5ca73b0cb286428977919fbda2974d4ee524cc7d74ab79acd791b83d362370"
+          },
+          "200144450021/200144450021_R05C01_Red.idat": {
+            "bytes": 13687019,
+            "sha256": "e677ad94d30a46ec19f32aed0ed406906dbb10b054c24bf901ffc39fbe36c427"
+          }
+        },
+        "profile": "noob-quantile",
+        "repetitions": [],
+        "status": "FAIL2",
+        "error": "EPIC-noob-quantile-produce failed; inspect full metadata command traces"
+      }
+    },
+    "all_input_arrays_and_IDAT_addresses_selected": true,
+    "source_output_probe_counts_retained": true,
+    "independent_normalization_refit": false,
+    "author_cohort_or_paper_reproduced": false,
+    "whole_goal_complete": false
+  },
+  "complete_original_jobs": 12,
+  "failed_original_jobs": 6,
+  "native_accessor_comparisons": 99244440,
+  "exported_cells_scanned": 347359644,
+  "maximum_native_absolute_error": 3.552713678800501e-15,
+  "failed_original_stderr": {
+    "450k-quantile": "Setting options('download.file.method.GEOquery'='auto')\nSetting options('GEOquery.inmemory.gpl'=FALSE)\n[read.metharray] Reading 5723646052_R02C02_Grn.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 5723646052_R04C01_Grn.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 5723646052_R05C02_Grn.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 5723646053_R04C02_Grn.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 5723646053_R05C02_Grn.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 5723646053_R06C02_Grn.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 5723646052_R02C02_Red.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 5723646052_R04C01_Red.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 5723646052_R05C02_Red.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 5723646053_R04C02_Red.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 5723646053_R05C02_Red.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 5723646053_R06C02_Red.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Read idat files in 1.1 seconds\n[read.metharray] Creating data matrices ... done in 6.9 seconds\n[read.metharray] Instantiating final object ... done in 0.1 seconds\nLoading required package: IlluminaHumanMethylation450kmanifest\n[preprocessQuantile] Mapping to genome.\nLoading required package: IlluminaHumanMethylation450kanno.ilmn12.hg19\n[preprocessQuantile] Fixing outliers.\n[preprocessQuantile] Quantile normalizing.\nError in normalize.quantiles(mat[Index2, ]) : \n  ERROR; return code from pthread_create() is 22\nCalls: withCallingHandlers ... .qnormStratified -> .qnormStratifiedHelper -> normalize.quantiles\nExecution halted\n",
+    "450k-funnorm": "Setting options('download.file.method.GEOquery'='auto')\nSetting options('GEOquery.inmemory.gpl'=FALSE)\n[read.metharray] Reading 5723646052_R02C02_Grn.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 5723646052_R04C01_Grn.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 5723646052_R05C02_Grn.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 5723646053_R04C02_Grn.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 5723646053_R05C02_Grn.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 5723646053_R06C02_Grn.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 5723646052_R02C02_Red.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 5723646052_R04C01_Red.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 5723646052_R05C02_Red.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 5723646053_R04C02_Red.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 5723646053_R05C02_Red.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 5723646053_R06C02_Red.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Read idat files in 1.1 seconds\n[read.metharray] Creating data matrices ... done in 6.9 seconds\n[read.metharray] Instantiating final object ... done in 0.1 seconds\nLoading required package: IlluminaHumanMethylation450kmanifest\n[preprocessFunnorm] Background and dye bias correction with noob\nLoading required package: IlluminaHumanMethylation450kanno.ilmn12.hg19\n[preprocessFunnorm] Mapping to genome\n[preprocessFunnorm] Quantile extraction\n[preprocessFunnorm] Normalization\nError in preprocessCore::normalize.quantiles.use.target(matrix(crtColumn.reduced),  : \n  ERROR; return code from pthread_create() is 22\nCalls: withCallingHandlers ... .normalizeMatrix -> sapply -> sapply -> lapply -> FUN -> <Anonymous>\nExecution halted\n",
+    "450k-noob-quantile": "Setting options('download.file.method.GEOquery'='auto')\nSetting options('GEOquery.inmemory.gpl'=FALSE)\n[read.metharray] Reading 5723646052_R02C02_Grn.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 5723646052_R04C01_Grn.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 5723646052_R05C02_Grn.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 5723646053_R04C02_Grn.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 5723646053_R05C02_Grn.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 5723646053_R06C02_Grn.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 5723646052_R02C02_Red.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 5723646052_R04C01_Red.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 5723646052_R05C02_Red.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 5723646053_R04C02_Red.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 5723646053_R05C02_Red.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 5723646053_R06C02_Red.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Read idat files in 1.1 seconds\n[read.metharray] Creating data matrices ... done in 7.2 seconds\n[read.metharray] Instantiating final object ... done in 0.1 seconds\nLoading required package: IlluminaHumanMethylation450kmanifest\nLoading required package: IlluminaHumanMethylation450kanno.ilmn12.hg19\nWarning in minfi::preprocessQuantile(minfi::preprocessNoob(rg)) :\n  preprocessQuantile has only been tested with 'preprocessRaw'\n[preprocessQuantile] Mapping to genome.\n[preprocessQuantile] Fixing outliers.\n[preprocessQuantile] Quantile normalizing.\nError in normalize.quantiles(mat[Index2, ]) : \n  ERROR; return code from pthread_create() is 22\nCalls: withCallingHandlers ... .qnormStratified -> .qnormStratifiedHelper -> normalize.quantiles\nExecution halted\n",
+    "EPIC-quantile": "Setting options('download.file.method.GEOquery'='auto')\nSetting options('GEOquery.inmemory.gpl'=FALSE)\n[read.metharray] Reading 200144450018_R04C01_Grn.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 200144450019_R07C01_Grn.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 200144450021_R05C01_Grn.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 200144450018_R04C01_Red.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 200144450019_R07C01_Red.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 200144450021_R05C01_Red.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Read idat files in 1.1 seconds\n[read.metharray] Creating data matrices ... done in 7.5 seconds\n[read.metharray] Instantiating final object ... done in 0.1 seconds\nLoading required package: IlluminaHumanMethylationEPICmanifest\n[preprocessQuantile] Mapping to genome.\nLoading required package: IlluminaHumanMethylationEPICanno.ilm10b4.hg19\nWarning in .getSex(CN = CN, xIndex = xIndex, yIndex = yIndex, cutoff = cutoff) :\n  An inconsistency was encountered while determining sex. One possibility is that only one sex is present. We recommend further checks, for example with the plotSex function.\n[preprocessQuantile] Fixing outliers.\n[preprocessQuantile] Quantile normalizing.\nError in normalize.quantiles(mat[Index2, ]) : \n  ERROR; return code from pthread_create() is 22\nCalls: withCallingHandlers ... .qnormStratified -> .qnormStratifiedHelper -> normalize.quantiles\nExecution halted\n",
+    "EPIC-funnorm": "Setting options('download.file.method.GEOquery'='auto')\nSetting options('GEOquery.inmemory.gpl'=FALSE)\n[read.metharray] Reading 200144450018_R04C01_Grn.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 200144450019_R07C01_Grn.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 200144450021_R05C01_Grn.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 200144450018_R04C01_Red.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 200144450019_R07C01_Red.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 200144450021_R05C01_Red.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Read idat files in 1.1 seconds\n[read.metharray] Creating data matrices ... done in 7.3 seconds\n[read.metharray] Instantiating final object ... done in 0.1 seconds\nLoading required package: IlluminaHumanMethylationEPICmanifest\n[preprocessFunnorm] Background and dye bias correction with noob\nLoading required package: IlluminaHumanMethylationEPICanno.ilm10b4.hg19\n[preprocessFunnorm] Mapping to genome\n[preprocessFunnorm] Quantile extraction\nWarning in .getSex(CN = CN, xIndex = xIndex, yIndex = yIndex, cutoff = cutoff) :\n  An inconsistency was encountered while determining sex. One possibility is that only one sex is present. We recommend further checks, for example with the plotSex function.\n[preprocessFunnorm] Normalization\nError in preprocessCore::normalize.quantiles.use.target(matrix(crtColumn.reduced),  : \n  ERROR; return code from pthread_create() is 22\nCalls: withCallingHandlers ... .normalizeMatrix -> sapply -> sapply -> lapply -> FUN -> <Anonymous>\nExecution halted\n",
+    "EPIC-noob-quantile": "Setting options('download.file.method.GEOquery'='auto')\nSetting options('GEOquery.inmemory.gpl'=FALSE)\n[read.metharray] Reading 200144450018_R04C01_Grn.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 200144450019_R07C01_Grn.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 200144450021_R05C01_Grn.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 200144450018_R04C01_Red.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 200144450019_R07C01_Red.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Reading 200144450021_R05C01_Red.idat\nWarning in readChar(con, nchars = n) :\n  truncating string with embedded nuls\n[read.metharray] Read idat files in 1.1 seconds\n[read.metharray] Creating data matrices ... done in 7.4 seconds\n[read.metharray] Instantiating final object ... done in 0.1 seconds\nLoading required package: IlluminaHumanMethylationEPICmanifest\nLoading required package: IlluminaHumanMethylationEPICanno.ilm10b4.hg19\nWarning in minfi::preprocessQuantile(minfi::preprocessNoob(rg)) :\n  preprocessQuantile has only been tested with 'preprocessRaw'\n[preprocessQuantile] Mapping to genome.\nWarning in .getSex(CN = CN, xIndex = xIndex, yIndex = yIndex, cutoff = cutoff) :\n  An inconsistency was encountered while determining sex. One possibility is that only one sex is present. We recommend further checks, for example with the plotSex function.\n[preprocessQuantile] Fixing outliers.\n[preprocessQuantile] Quantile normalizing.\nError in normalize.quantiles(mat[Index2, ]) : \n  ERROR; return code from pthread_create() is 22\nCalls: withCallingHandlers ... .qnormStratified -> .qnormStratifiedHelper -> normalize.quantiles\nExecution halted\n"
+  },
+  "cause": "Original preprocessCore1.56 pthread-enabled normalization returned pthread_create error22 in both complete cohorts. Raw/Noob/Illumina processing and fresh full-assay replay passed. No quantile, functional or chained result was admitted.",
+  "next_provider": "Explicit unchanged preprocessCore1.56 source built with its supported --disable-threading option; no minfi function/namespace patch, array/probe reduction or automatic fallback.",
+  "supported_flag_source": "https://github.com/bmbolstad/preprocessCore/issues/1",
+  "warnings": [
+    "Original illuminaio readChar embedded-NUL metadata warnings are retained; raw IDAT bytes and numeric assay values were not repaired.",
+    "EPIC functional normalization also emitted the original sex-inference inconsistency warning; no sex override or PC reduction was applied.",
+    "The actual Linux producing-JAR fingerprint/full captured manifest was not copied into the validation artifact by this harness version. This partial baseline does not assert that missing binary fingerprint; future harness versions retain metadata-only producer/manifests."
+  ],
+  "full_minfi_family_admitted": false,
+  "primary_reviews_admitted": 0,
+  "whole_goal_complete": false
+}

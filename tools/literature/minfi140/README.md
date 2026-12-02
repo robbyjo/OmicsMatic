@@ -83,7 +83,7 @@ profile remains failed and prevents whole-family admission. These source files
 alone do not claim a passed runtime, positive normalization result or minfi
 catalog credit; inspect the recorded actual qualification before using them.
 
-The packaged `minfi-tools` command exports this source, executes whole cohorts,
+The packaged standalone `org.jlinalg.cli.MinfiToolsCli` command exports this source, executes whole cohorts,
 performs native admission and supports portable verification and fresh original
 replay. See `docs/minfi-preprocessing.md` in the repository. Its Linux execution
 still needs actual qualification; local build/contract success supplies no
@@ -99,3 +99,24 @@ CSS identities are measured inside the exact read-only original image; host
 paths are never substituted. Source-archive fingerprints and license declarations
 are also recorded. Runtime payloads are not exported to GitHub; CI retains only
 validation metadata. The full graph trial must pass before admission.
+
+
+The original pthread-enabled preprocessCore1.56 build failed in both complete
+cohorts with pthread_create error22 during quantile/functional normalization.
+Raw, Noob and Illumina-control profiles passed twelve complete original jobs
+including fresh replay; this supplies no whole-minfi family credit. The next
+explicit provider keeps minfi1.40 and the dependency source unchanged, compiling
+preprocessCore1.56 with its upstream-supported `--disable-threading` option.
+Preparation records the exact archive, configure flag and resulting library,
+and checks the library's direct symbols for absence of pthread creation/join.
+These build flags are a new-analysis choice, not inferred historical author
+flags. Use NEW runtime/output paths; never patch a namespace, suppress the
+original failure, reduce input arrays/probes or silently switch providers.
+
+The packaged entry point is standalone, consistent with the earlier BOLT/GWAMA
+workflows: `java -cp omicsmatic-0.4.1.jar org.jlinalg.cli.MinfiToolsCli --help`.
+The shared root dispatcher and build file stay byte-identical to their earlier
+catalog-qualified sources. Maintained bridge sources are mirrored byte for byte
+in normal packaged resources; contributors check with
+`python -B tools/literature/minfi140/sync_resources.py --check` and explicitly
+synchronize reviewed source edits with `--write`.

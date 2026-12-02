@@ -16,11 +16,11 @@ under the approved `gs://fhs-data/joehanes/omicsmatic/` prefix, with full
 readback verification. Their exact public-origin bytes remain available for CI.
 
 ```sh
-java -jar omicsmatic-0.4.1.jar minfi-tools --export-preparation /private/minfi-source
+java -cp omicsmatic-0.4.1.jar org.jlinalg.cli.MinfiToolsCli --export-preparation /private/minfi-source
 python3.12 -B /private/minfi-source/prepare_runtime.py --out /private/minfi-runtime --allow-install --allow-download
-java -Xmx2g -jar omicsmatic-0.4.1.jar minfi-tools --runtime /private/minfi-runtime --samples samples.tsv --idat-root /data/arrays --profile noob --python /path/to/python3.12 --out /analysis/NEW
-java -Xmx2g -jar omicsmatic-0.4.1.jar minfi-tools --verify /analysis/NEW
-java -Xmx2g -jar omicsmatic-0.4.1.jar minfi-tools --replay-original /analysis/NEW --runtime /private/minfi-runtime --python /path/to/python3.12 --out /analysis/REPLAY
+java -Xmx2g -cp omicsmatic-0.4.1.jar org.jlinalg.cli.MinfiToolsCli --runtime /private/minfi-runtime --samples samples.tsv --idat-root /data/arrays --profile noob --python /path/to/python3.12 --out /analysis/NEW
+java -Xmx2g -cp omicsmatic-0.4.1.jar org.jlinalg.cli.MinfiToolsCli --verify /analysis/NEW
+java -Xmx2g -cp omicsmatic-0.4.1.jar org.jlinalg.cli.MinfiToolsCli --replay-original /analysis/NEW --runtime /private/minfi-runtime --python /path/to/python3.12 --out /analysis/REPLAY
 ```
 
 The TSV has exactly `sample_id` and `basename` columns. IDs must be unique
@@ -86,3 +86,24 @@ mapping, certify biological results or reproduce an author cohort. A fresh
 original replay additionally compares all assay axes/matrices/marker counts
 byte for byte on the exact provider. Retain actual study results according to
 the study's policy; software validation outputs remain disposable after use.
+
+
+The original pthread-enabled preprocessCore1.56 build failed in both complete
+cohorts with pthread_create error22 during quantile/functional normalization.
+Raw, Noob and Illumina-control profiles passed twelve complete original jobs
+including fresh replay; this supplies no whole-minfi family credit. The next
+explicit provider keeps minfi1.40 and the dependency source unchanged, compiling
+preprocessCore1.56 with its upstream-supported `--disable-threading` option.
+Preparation records the exact archive, configure flag and resulting library,
+and checks the library's direct symbols for absence of pthread creation/join.
+These build flags are a new-analysis choice, not inferred historical author
+flags. Use NEW runtime/output paths; never patch a namespace, suppress the
+original failure, reduce input arrays/probes or silently switch providers.
+
+The packaged entry point is standalone, consistent with the earlier BOLT/GWAMA
+workflows: `java -cp omicsmatic-0.4.1.jar org.jlinalg.cli.MinfiToolsCli --help`.
+The shared root dispatcher and build file stay byte-identical to their earlier
+catalog-qualified sources. Maintained bridge sources are mirrored byte for byte
+in normal packaged resources; contributors check with
+`python -B tools/literature/minfi140/sync_resources.py --check` and explicitly
+synchronize reviewed source edits with `--write`.

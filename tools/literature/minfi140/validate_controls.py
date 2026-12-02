@@ -7,6 +7,8 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import zipfile
+import hashlib
 from prepare_runtime import HERE, command, pin, read, require, write
 from preprocess import PROFILES, provider, verify
 
@@ -15,6 +17,17 @@ def validate(args):
     runtime = args.runtime.resolve(strict=True); provider(runtime)
     out = args.out.resolve(); require(not out.exists() and out.parent.is_dir(), 'NEW validation output required')
     out.mkdir(); (out / 'metadata').mkdir()
+    if args.jar:
+        command(out, 'producing-java-version', [shutil.which('java'), '-version'])
+        with zipfile.ZipFile(args.jar) as jar:
+            members = [name for name in jar.namelist() if name.startswith('org/jlinalg/') and
+                ((Path(name).name.startswith('Minfi') and name.endswith('.class')) or name == 'org/jlinalg/cli/JLinAlgCli.class'
+                 or name.startswith('org/jlinalg/omics/minfi140/')) and not name.endswith('/')]
+            payloads = {name: dict(bytes=len(jar.read(name)), sha256=hashlib.sha256(jar.read(name)).hexdigest()) for name in sorted(members)}
+        write(out / 'metadata/PRODUCING-JAR.json', dict(jar=pin(Path(args.jar)), entries=payloads,
+            workflow_run=os.environ.get('GITHUB_RUN_ID'), workflow_source_commit=os.environ.get('GITHUB_SHA'),
+            runtime_payload_or_jar_binary_exported=False))
+
     refs = read(HERE / 'REFERENCES.json')['files']; result = {}; failed = False
     for archive, count, label in [('minfiData_0.40.0.tar.gz', 6, '450k'), ('minfiDataEPIC_1.20.0.tar.gz', 3, 'EPIC')]:
         reference = refs[archive]; package = reference['package']; source = runtime / 'library' / package / 'extdata'
@@ -37,21 +50,24 @@ def validate(args):
                     session = out / (key + '-' + repetition)
                     if args.jar:
                         if repetition == 'produce':
-                            invocation = [shutil.which('java'), '-Xmx2g', '-jar', args.jar, 'minfi-tools',
+                            invocation = [shutil.which('java'), '-Xmx2g', '-cp', args.jar, 'org.jlinalg.cli.MinfiToolsCli',
                                 '--runtime', str(runtime), '--idat-root', str(source), '--samples', str(sample_file),
                                 '--profile', profile, '--python', sys.executable, '--out', str(session)]
                             if key == '450k-raw': invocation += ['--memory-gib','4','--cpus','1','--wall-seconds','1200','--workspace-gib','8','--file-gib','1']
                         else:
-                            invocation = [shutil.which('java'), '-Xmx2g', '-jar', args.jar, 'minfi-tools',
+                            invocation = [shutil.which('java'), '-Xmx2g', '-cp', args.jar, 'org.jlinalg.cli.MinfiToolsCli',
                                 '--replay-original', str(out / (key + '-produce')), '--runtime', str(runtime),
                                 '--python', sys.executable, '--out', str(session)]
                         command(out, key + '-' + repetition, invocation, timeout=4100)
                         original_session = session / 'session'
                         completed = verify(original_session)
                         native = read(session / 'NATIVE-AUDIT.json')
+                        for name in ['COMPLETED.json', 'NATIVE-AUDIT.json', 'request.json', 'process/process.json']:
+                            shutil.copyfile(session / name, out / 'metadata' / (key + '-' + repetition + '-JAVA-' + name.replace('/', '--')))
+                        shutil.copyfile(original_session / 'COMPLETED.json', out / 'metadata' / (key + '-' + repetition + '-ORIGINAL-CAPTURE.json'))
                         if repetition == 'produce':
-                            command(out, key + '-portable-verify', [shutil.which('java'), '-Xmx2g', '-jar', args.jar,
-                                'minfi-tools', '--verify', str(session)], timeout=600)
+                            command(out, key + '-portable-verify', [shutil.which('java'), '-Xmx2g', '-cp', args.jar,
+                                'org.jlinalg.cli.MinfiToolsCli', '--verify', str(session)], timeout=600)
                     else:
                         command(out, key + '-' + repetition, [sys.executable, '-B', HERE / 'preprocess.py', '--runtime', runtime,
                             '--idat-root', source, '--samples', sample_file, '--profile', profile, '--out', session], timeout=3700)

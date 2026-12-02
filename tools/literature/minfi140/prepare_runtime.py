@@ -15,6 +15,7 @@ import urllib.request
 import uuid
 
 HERE = Path(__file__).resolve().parent
+PROVIDER_PROFILE = 'exact-original-minfi140-preprocessCore156-supported-serial-v2'
 
 
 class Unavailable(Exception):
@@ -108,6 +109,8 @@ def prepare(args):
     if sys.platform != 'linux' or not plan['docker'] or not plan['docker_server_version']:
         raise Unavailable('Use an allowed Linux host with an existing permitted Docker daemon; keep local WSL disabled')
     if not args.allow_install or not args.allow_download: raise Unavailable('Separate preparation requires explicit --allow-install --allow-download')
+    symbols = shutil.which('readelf')
+    if symbols is None: raise Unavailable('readelf is required to verify the supported serial dependency binary before installation and analysis')
     out = args.out.resolve(); require(not out.exists() and out.parent.is_dir(), 'NEW canonical owned output required')
     require(str(out) == str(args.out.absolute()) and not any(c in str(out) for c in ',:\n\r'), 'Canonical path without mount separators required')
     out.mkdir(); (out / 'metadata').mkdir(); write(out / 'metadata/RESOURCE-PLAN.json', plan)
@@ -121,6 +124,7 @@ def prepare(args):
     for folder in ['library', 'package-cache', 'source-cache', 'reference-cache']: (out / folder).mkdir()
     source = base['source_archive']; archive = out / 'source-cache/minfi_1.40.0.tar.gz'
     download(source['url'], archive, source)
+    serial = base['serial_dependency']; download(serial['url'], out / 'source-cache' / serial['filename'], serial)
     with tarfile.open(archive) as tar:
         raw = tar.extractfile('minfi/DESCRIPTION').read(65537); require(len(raw) <= 65536, 'Source DESCRIPTION capacity exceeded')
         (out / 'source-DESCRIPTION').write_bytes(raw)
@@ -157,13 +161,18 @@ def prepare(args):
             else: require('No such object' in observed.stderr or 'No such container' in observed.stderr, 'Container observation failed; state remains indeterminate')
     loaded = read(out / 'metadata/ORIGINAL-RUNTIME-LOAD.json')
     require(loaded['R'] == '4.1.3' and loaded['packages']['minfi']['version'] == '1.40.0', 'Original legacy namespace did not load')
+    serial_library = out / 'library/preprocessCore/libs/preprocessCore.so'
+    command(out, 'verify-preprocessCore-supported-serial-symbols', [symbols, '--wide', '--dyn-syms', serial_library])
+    symbol_text = (out / 'metadata/verify-preprocessCore-supported-serial-symbols.stdout').read_text()
+    require(re.search(r'\bUND\b[^\n]*\bpthread_(?:create|join)\b', symbol_text) is None, 'Serial dependency still imports pthread creation/join; no provider admitted')
     files = library_inventory(out)
     write(out / 'metadata/LIBRARY-INVENTORY.json', files)
     for folder in ['package-cache', 'source-cache']:
         write(out / ('metadata/' + folder.upper() + '-ARCHIVES.json'), {p.name: pin(p) for p in sorted((out / folder).iterdir()) if p.is_file()})
     write(out / 'RUNTIME-COMPLETED.json', dict(status='COMPLETE_PRIVATE_ORIGINAL_MINFI140_RUNTIME_SETUP_ONLY',
         image=base['image'], config=base['config'], original_R='4.1.3', original_minfi='1.40.0',
-        provider_profile='exact-original-image-with-contained-file-and-image-R-css-links-v1',
+        provider_profile=PROVIDER_PROFILE, preprocessCore_serial_source=base['serial_dependency'],
+        preprocessCore_serial_binary=pin(serial_library), preprocessCore_serial_symbol_audit=pin(out / 'metadata/verify-preprocessCore-supported-serial-symbols.stdout'),
         library_files=len(files), library_bytes=sum(x['bytes'] for x in files.values()), library_links=sum(v['kind'] != 'regular-file' for v in files.values()), library_inventory=pin(out / 'metadata/LIBRARY-INVENTORY.json'),
         references=pin(HERE / 'REFERENCES.json'), gcs_receipt=pin(HERE / 'REFERENCE-GCS.json'),
         host_R_libraries_modified=False, source_or_namespace_modified=False, scientific_analysis_executed=False, whole_goal_complete=False))

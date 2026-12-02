@@ -26,6 +26,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - name: Check maintained and packaged source bytes
+        run: python -B tools/literature/minfi140/sync_resources.py --check
       - name: Inspect allowed Linux Docker and complete-reference capacity
         run: python -B tools/literature/minfi140/prepare_runtime.py --plan
       - name: Check package-link policy before the original installation

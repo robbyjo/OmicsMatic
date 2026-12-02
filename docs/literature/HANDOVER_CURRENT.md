@@ -1,57 +1,57 @@
-# Current checkpoint: complete minfi1.40 preprocessing adapter development (2026-12-01)
+# Current checkpoint: minfi1.40 full preprocessing, explicit serial provider (2026-12-02)
 
 The full250-paper goal remains active and incomplete:207 scoped families
 (38native,169upstream),2097 reviewed uses,654 pending and230 missing labels.
-Minfi still adds zero family/source-review credit. Catalog authority remains
-`tools/literature/bolt_lmm_workflow_catalog.py`.
+The complete prior catalog audit passes after restoring its exact shared build
+and root dispatcher source identities. Authority remains
+`tools/literature/bolt_lmm_workflow_catalog.py`. Minfi adds zero family/review
+credit until every required original graph passes.
 
-The complete original default worker/control trial was published at
-`9ff883d6eed8fa374148c7a5cd0485456677c1fe`. The accompanying development source
-adds packaged `minfi-tools`, complete-assay Java admission, fresh original
-replay, profile-bound required assay types and per-matrix missing/nonfinite
-marker counts. Explicit CPU/RAM/wall/file/workspace bounds support larger whole
-cohorts; replay inherits captured bounds. All six profiles have native accessor
-checks: Meth/Unmeth-derived values, stored-M-to-Beta quantile conversion and
-stored-Beta-to-M functional conversion, with original overflow semantics. Nine selected Java tests pass, including all3747 scalar reference
-cases. The packaged matrix contract suite additionally rejects altered accessors,
-truncation, duplicate axes, wrong sample order, NA-to-NaN changes, missing tables
-and removal of Meth/Unmeth to bypass native checks. All12 matrix contracts pass.
-All9 maintained POSIX link contracts and the own-R metadata helper pass, with
-their disposable remote fixture roots removed. These are development
-checks; actual Linux CLI and normalization qualification remain required.
-See [usage and actions](../minfi-preprocessing.md).
+**Partial original success, thread-dependent profiles failed.**
+Trial[46807706471](https://github.com/robbyjo/OmicsMatic/actions/runs/46807706471)
+(source2c991e55) is terminal, not running. Exact original R4.1.3/minfi1.40.0 and
+all seven full references installed and loaded. Raw, Noob and Illumina-control
+profiles passed on both complete cohorts, including fresh replay:12 original
+jobs, all six450K arrays/485512 probes and all threeEPIC arrays/866836 probes,
+99244440 native accessor comparisons, maximum absolute error3.56e-15.
+All six quantile/funnorm/noob-quantile cohort/profile pairs failed with original
+`pthread_create()` error22 and earned no prefix admission. Preserve the original
+embedded-NUL IDAT warnings and functional-normalization sex warning. The old
+artifact omitted the actual Linux producing-JAR pin; do not invent it.
+[Failed attempt4](minfi140-runtime-validation/FAILED-ATTEMPT-4.json) retains the
+actual runtime, complete per-profile table/native metadata and original errors.
 
-**Actual legacy namespace success; original preprocessing still pending.**
-Trial[46799472634](https://github.com/robbyjo/OmicsMatic/actions/runs/46799472634)
-used source9ff883d6 and the exact official Bioconductor3.14 image/R4.1.3. All
-unchanged minfi1.40.0 and seven complete reference packages installed/loaded.
-Our host-side inventory then rejected an original package link, before any
-normalization. The new provider records actual link paths/targets and complete
-resolved-file identities inside the exact image; it supports contained relative
-regular-file links and image-owned R.css links, preserving every original link.
-Ten synthetic link-policy/own-R-metadata-helper checks pass on the authorized
-SSH host. They qualify no minfi method. Read
-[failed attempt3](minfi140-runtime-validation/FAILED-ATTEMPT-3.json) and retain
-all actual warning/failure semantics. Trials1/2 stopped at our DESCRIPTION-reader
-and setup-tmpfs execution problems; both corrections preserve original methods.
-Fresh manual trial[46807706471](https://github.com/robbyjo/OmicsMatic/actions/runs/46807706471)
-uses exact source `2c991e55eee56c1828af77a2177772a28bb0f7fa`. At2026-12-02
-04:20:51UTC its public POSIX link-policy checks passed and original installation
-was in progress. It must execute/replay all six profiles on all six450K and
-threeEPIC arrays through the actual packaged CLI. No prefix earns admission.
-After publication,29 stale Windows output/download targets were removed:
-1117files,1599746 logical bytes and1888256 measured D-drive free-space gain.
-All three failed-run metadata artifacts were deleted (110515 compressed bytes),
-with204 responses and fresh404 readback. [Intermediate cleanup receipt](minfi140-runtime-validation/INTERMEDIATE-CLEANUP.json)
-records exact roots, preservation and recovery. Current development build/JAR,
-unique helpers, literature intake evidence, protected prior runtimes and the
-active trial remain retained. The local development JAR is245706141bytes,
-SHAb64ddb3d414d0b30b8fc1a0a7405e905e31a9d3e39b3f499d1bea2ae2f27e513;
-all9 Minfi class files and8 embedded bridge resources match compiled/source
-bytes. It is no release.
+The new explicit provider compiles unchanged original preprocessCore1.56.0
+with its maintainer-supported `--disable-threading` option. It retains exact
+archive/configure identities and checks the resulting library's imported symbols
+for absence of pthread creation/join. Historical author build flags are not
+inferred. Old threaded providers are explicitly unavailable for this profile;
+prepare NEW runtime/output paths. No minfi methods, namespace, array/probe
+selection, sex values or principal-component counts are patched or reduced.
+A fresh manual trial is required on the new source before qualification.
 
-Do not infer a currently running trial from this page: inspect the actual
-workflow ID/head before dispatching, and never blindly restart a live run.
+The packaged entry point is standalone:
+`java -cp omicsmatic-0.4.1.jar org.jlinalg.cli.MinfiToolsCli --help`.
+The shared root dispatcher does not expose `minfi-tools`. Ordinary packaged
+resources contain eight byte-identical maintained bridge files; check
+`tools/literature/minfi140/sync_resources.py --check`. Nine selected JUnit tests
+and12 complete-matrix contracts pass. All nine classes/eight resources match the
+245707616-byte Windows development JAR,
+SHAbb803103b13965660e0c9e6e1c6fecbd70a52c580b85af9041607f29681d82bb.
+Actual help/export pass and Windows original execution is SKIP3 with no output
+created. This is no release or original serial-runtime qualification. The next
+CI artifact captures actual Linux producing-JAR/class/resource identities and
+complete outer/inner admission metadata; no runtime or JAR binary is exported.
+See [usage and required actions](../minfi-preprocessing.md) and
+[development checks](minfi140-runtime-validation/PACKAGED-DEVELOPMENT.json).
+
+The next run must execute/replay all six profiles on both complete control
+cohorts through that actual JAR, including portable verification. Native Java
+scans every assay cell and checks source accessors/assay precedence. It does
+not independently refit normalization or decode raw IDAT probe mapping. No
+source-specific author QC recipe, historical edition or biological reproduction
+is inferred. Inspect the current actual workflow ID/head before dispatching;
+never blindly restart a live run.
 
 The [full frozen250-XML source census](minfi140-source-audit/SOURCE-REVIEW.json)
 finds four minfi method paragraphs in three papers. P086 reports1.40.0/Noob;
@@ -59,22 +59,23 @@ P173 has separate450K background/control and whole-cohort EPIC intensity,
 detection/quantile roles; P185 selects functional over quantile normalization.
 Unreported editions/functions/options and all author QC recipes remain open.
 Preserve P185's literal low-detection-P removal p<0.001. P092's minfi citation
-supports the separately named bumphunter1.36 matchGenes operation, not a minfi
-preprocessing role. The census produces three review candidates and changes no
-catalog counts or review ledger.
+supports separately named bumphunter1.36 matchGenes, not minfi preprocessing.
+Three source-review candidates remain uncredited.
 
 All seven full reference archives are in the approved GCS prefix
 `gs://fhs-data/joehanes/omicsmatic/references/minfi-1.40.0/bioconductor-3.14/`,
-with exact generations and complete SHA256/MD5/CRC readback in
-`tools/literature/minfi140/REFERENCE-GCS.json`. The redundant SSH-host reference
-stage is now removed after fresh exact-generation metadata confirmation:
-551747596 logical bytes,551763968 allocated file bytes,551718912 measured
-shared-filesystem free-space gain. [Cleanup receipt](minfi140-runtime-validation/REFERENCE-INTAKE-CLEANUP.json)
-records recovery paths and preservation checks. Shared R libraries, gcloud
-credentials and unrelated jobs remain intact. CI uses its own complete locked
-public-origin copies. Runtime export to a GitHub artifact was rejected by
-automatic approval review; no runtime payload was uploaded. Continue fresh
-isolated setup and metadata-only artifacts; do not bypass that rejection.
+with exact generations and full SHA256/MD5/CRC readback in
+`tools/literature/minfi140/REFERENCE-GCS.json`. The redundant SSH reference stage
+was removed after verification:551718912 measured bytes recovered. Shared R,
+credentials and unrelated jobs remain intact. Existing
+[reference cleanup](minfi140-runtime-validation/REFERENCE-INTAKE-CLEANUP.json)
+and [intermediate cleanup](minfi140-runtime-validation/INTERMEDIATE-CLEANUP.json)
+receipts record exact paths, preservation, recovery and1888256 bytes of Windows
+free-space gain. Current builds/CI4 metadata remain active until this feature's
+qualification and publication; remove verified obsolete generated files then.
+Automatic approval review rejected exporting the private installed runtime to
+GitHub. No payload was exported; continue fresh isolated setup and metadata-only
+artifacts without bypassing that rejection.
 
 ## Previously qualified native prepared-value component
 

@@ -39,16 +39,16 @@ public final class MinfiToolsCli {
     private static final String STATUS = "COMPLETE_SCOPED_ORIGINAL_MINFI140_PREPROCESSING_AND_NATIVE_ASSAY_AUDIT";
     private static final String ACTION = "SKIP3/exit3: exact allowed Linux Docker/Python/runtime capability unavailable; skip dependent analysis and complete separate permitted setup. "
         + "FAIL2/exit2: no complete result for invalid/changed input, source/integrity, process, interruption, numerical or capacity failure. "
-        + "Read outer WARNINGS.md/FAILURE.json, session/metadata/original-preprocessing.stderr and all ORIGINAL-WARNINGS.txt messages. Require the outer COMPLETED.json and successful minfi-tools --verify. "
+        + "Read outer WARNINGS.md/FAILURE.json, session/metadata/original-preprocessing.stderr and all ORIGINAL-WARNINGS.txt messages. Require the outer COMPLETED.json and successful MinfiToolsCli --verify. "
         + "An inner R completion marker does not admit the complete adapter result. Correct the named cause using NEW paths; provision whole-cohort resources and increase the named --memory-gib/--cpus/--wall-seconds/--workspace-gib/--file-gib capacity when needed. No analysis command downloads or installs. "
         + "Use original defaults on the entire explicitly supplied cohort; no author-specific probe exclusions, sex/QC recipe, edition or biological result is inferred. "
         + "The Java audit scans all assays, checks MethylSet accessors and source-profile RatioSet assay precedence; it does not independently refit normalization or decode IDAT probe mappings. "
         + "Fresh replay compares all original assay bytes on the same exact provider. Hashes establish saved integrity, not authenticity. Keep local WSL disabled.";
-    private static final String HELP = "java -jar omicsmatic.jar minfi-tools --export-preparation NEW\n"
-        + "java -jar omicsmatic.jar minfi-tools --runtime EXACT_RUNTIME --samples SAMPLES.tsv --idat-root IDATS --profile raw|noob|illumina|quantile|funnorm|noob-quantile --python PYTHON312 --out NEW\n"
+    private static final String HELP = "java -cp omicsmatic.jar org.jlinalg.cli.MinfiToolsCli --export-preparation NEW\n"
+        + "java -cp omicsmatic.jar org.jlinalg.cli.MinfiToolsCli --runtime EXACT_RUNTIME --samples SAMPLES.tsv --idat-root IDATS --profile raw|noob|illumina|quantile|funnorm|noob-quantile --python PYTHON312 --out NEW\n"
         + "Optional whole-cohort capacities: --memory-gib 6 --cpus 2 --wall-seconds 3600 --workspace-gib 32 --file-gib 2\n"
-        + "java -jar omicsmatic.jar minfi-tools --verify SAVED\n"
-        + "java -jar omicsmatic.jar minfi-tools --replay-original SAVED --runtime EXACT_RUNTIME --python PYTHON312 --out NEW";
+        + "java -cp omicsmatic.jar org.jlinalg.cli.MinfiToolsCli --verify SAVED\n"
+        + "java -cp omicsmatic.jar org.jlinalg.cli.MinfiToolsCli --replay-original SAVED --runtime EXACT_RUNTIME --python PYTHON312 --out NEW";
 
     public static void main(String[] args) { System.exit(run(args,System.out,System.err)); }
     public static int run(String[] args, PrintStream out, PrintStream err) {
