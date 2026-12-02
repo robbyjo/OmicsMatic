@@ -1,0 +1,84 @@
+{
+  "assemblies": [
+    "hg19",
+    "hg38"
+  ],
+  "chromosome": "chr22",
+  "accessions": [
+    "NC_000022.10",
+    "NC_000022.11"
+  ],
+  "files": {
+    "hg19.chr22.fa.gz": {
+      "source": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/chromosomes/chr22.fa.gz",
+      "bytes": 11327826,
+      "sha256": "4a5a0049b23232b163e575bf506b8af86e7d563fa9990311fb9fa3346d6865ec",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/picard/3.1.1/chr22-liftover-20261202/hg19.chr22.fa.gz",
+      "generation": "1796238942710508",
+      "md5": "K6q0d+vMWg9BY2COyT5HRA==",
+      "crc32c": "52lbug==",
+      "full_generation_readback": true
+    },
+    "hg38.chr22.fa.gz": {
+      "source": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/chromosomes/chr22.fa.gz",
+      "bytes": 12255678,
+      "sha256": "05f9d97d6fbfd08a44ca45b50837ca2ae9c471f35ba79dffec04d2cb5eaaf695",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/picard/3.1.1/chr22-liftover-20261202/hg38.chr22.fa.gz",
+      "generation": "1796238944992249",
+      "md5": "QbR84cwhtVhAnBm4kuHA0Q==",
+      "crc32c": "pA7t9g==",
+      "full_generation_readback": true
+    },
+    "hg19ToHg38.over.chain.gz": {
+      "source": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/liftOver/hg19ToHg38.over.chain.gz",
+      "bytes": 227698,
+      "sha256": "5c0598e500ceb5a78c73086929e8ef993aec309bcafb595139b53d440b125a1d",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/picard/3.1.1/chr22-liftover-20261202/hg19ToHg38.over.chain.gz",
+      "generation": "1796238946265471",
+      "md5": "NYh/c/5eIjFlZQTR9kMJAA==",
+      "crc32c": "IZpFWg==",
+      "full_generation_readback": true
+    },
+    "hg38ToHg19.over.chain.gz": {
+      "source": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/liftOver/hg38ToHg19.over.chain.gz",
+      "bytes": 1246411,
+      "sha256": "14a712e8e147d9fc8e9d87d51977b46f6f8ddb93efbe5d0843d86b6205f587b1",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/picard/3.1.1/chr22-liftover-20261202/hg38ToHg19.over.chain.gz",
+      "generation": "1796238947594770",
+      "md5": "/zAx2TeS9Mu4avRAVe/ZAw==",
+      "crc32c": "xLKfhA==",
+      "full_generation_readback": true
+    },
+    "rs4680.json": {
+      "source": "https://api.ncbi.nlm.nih.gov/variation/v0/refsnp/4680",
+      "bytes": 120374,
+      "sha256": "a09b6038305b9bf6ccd93e8f90b6bd7da935cdabe8b4211aa1c2e013e81414e2",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/picard/3.1.1/chr22-liftover-20261202/rs4680.json",
+      "generation": "1796238947998574",
+      "md5": "OsDMnkoiN864yVuLkaklSA==",
+      "crc32c": "KgBsfg==",
+      "full_generation_readback": true
+    },
+    "rs73885319.json": {
+      "source": "https://api.ncbi.nlm.nih.gov/variation/v0/refsnp/73885319",
+      "bytes": 66665,
+      "sha256": "f9ccffd89c0bb600d0e7f47f5e4041a4cfba8b47756dcccd578b7df90e25e02d",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/picard/3.1.1/chr22-liftover-20261202/rs73885319.json",
+      "generation": "1796238948375010",
+      "md5": "/t4BIq6IxEN5Jh1b7RgBIg==",
+      "crc32c": "mR0TyQ==",
+      "full_generation_readback": true
+    },
+    "rs60910145.json": {
+      "source": "https://api.ncbi.nlm.nih.gov/variation/v0/refsnp/60910145",
+      "bytes": 73716,
+      "sha256": "08ee9ee6f5cf2c45bdc73a670077b0f98a1359856d66f3cd55b352c7ca2835c2",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/picard/3.1.1/chr22-liftover-20261202/rs60910145.json",
+      "generation": "1796238948765313",
+      "md5": "K1YmtVCqO7kNUlhbonohpg==",
+      "crc32c": "hCoPnQ==",
+      "full_generation_readback": true
+    }
+  },
+  "restore": "gcloud storage cp 'URI#GENERATION' LOCAL_FILENAME; verify the restored SHA-256 before use."
+}

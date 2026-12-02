@@ -37,8 +37,10 @@ final class AlignmentToolsCli {
         if (Arrays.asList(arguments).contains("--help")) { output.println(help()); return 0; }
         try {
             var allowed = new java.util.HashSet<>(COMMON); SPECIFIC.values().forEach(allowed::addAll);
+            allowed.addAll(PicardLiftoverCli.EXTRA);
             Map<String, String> o = options(arguments, allowed);
             String method = required(o, "method");
+            if (method.equals("liftover-vcf")) return PicardLiftoverCli.run(o, output, error);
             if (!SPECIFIC.containsKey(method)) throw new IllegalArgumentException("Unknown alignment method: " + method);
             for (String key : o.keySet()) if (!COMMON.contains(key) && !SPECIFIC.get(method).contains(key))
                 throw new IllegalArgumentException("--" + key + " does not apply to " + method);
@@ -181,7 +183,7 @@ final class AlignmentToolsCli {
         if (!Files.isRegularFile(file)) throw new IOException(label + " does not exist: " + file);
         return file;
     }
-    private static Path dictionary(Path fasta) {
+    static Path dictionary(Path fasta) {
         String name = fasta.getFileName().toString(); int dot = name.lastIndexOf('.');
         return fasta.resolveSibling((dot > 0 ? name.substring(0, dot) : name) + ".dict");
     }
@@ -223,7 +225,7 @@ final class AlignmentToolsCli {
             }
         }
     }
-    private static int execute(List<String> command, Path directory, String log, int timeout, Map<String, Object> session) throws Exception {
+    static int execute(List<String> command, Path directory, String log, int timeout, Map<String, Object> session) throws Exception {
         session.put(log + "_command", List.copyOf(command));
         ProcessBuilder builder = new ProcessBuilder(command).directory(directory.toFile()).redirectErrorStream(true).redirectOutput(directory.resolve(log).toFile());
         List<String> suppressed = List.of("JAVA_TOOL_OPTIONS", "_JAVA_OPTIONS", "JDK_JAVA_OPTIONS").stream().filter(builder.environment()::containsKey).toList();
@@ -257,6 +259,12 @@ final class AlignmentToolsCli {
         Setup where permitted: python tools/literature/install_picard.py --allow-download
           then --picard build/omics-picard/picard.jar. Missing/incorrect dependency: skip status 3;
           other failure: 2, actionable WARNINGS.md, quarantined partial outputs, no results.tsv.
-        SAM/BAM only; no CRAM, RNA metrics, read-group changes or whole-Picard parity claim.
+        Variant liftover: --method liftover-vcf --input VCF --chain SOURCE_TO_TARGET.chain
+          --reference TARGET.fa --picard PICARD_3.1.1.jar --out NEW_DIR [--create-index true]
+          [--recover-swapped false --original-position false --original-alleles false --min-match 1]
+          [--same-contig-only true --require-rsid true] optionally partition lifted records into
+          study.vcf and study-excluded.vcf using the original contig or an existing rs identifier.
+          Supply the matching TARGET.dict. Read rejected.vcf and WARNINGS.md before using lifted.vcf.
+          Setup: python tools/literature/install_picard.py --version 3.1.1 --allow-download
         """; }
 }

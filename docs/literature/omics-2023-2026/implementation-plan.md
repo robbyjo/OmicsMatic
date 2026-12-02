@@ -1,3 +1,17 @@
+# Picard variant liftover and alignment workflows
+
+250 papers · 214 validated tool families (41 native, 173 upstream) · 2,351 reviewed uses · 410 pending uses · 226 missing labels.
+
+Picard 3.5.0 sorts alignments, marks or removes duplicates, validates SAM/BAM, and collects alignment summary metrics. Picard 3.1.1 converts VCFs with a source-to-target chain and target FASTA. Optional filters select variants with an unchanged chromosome name or an existing rsID.
+
+**Warnings and required actions**
+
+Inspect rejected.vcf, study-excluded.vcf when requested, and WARNINGS.md before using converted variants. Confirm the chain direction and allele annotations. Obtain the pinned 3.1.1 JAR where installation is permitted, or skip liftover.
+
+[Command and comparison results](../../picard-liftover.md)
+
+---
+
 # Harmony cell integration and high-content imaging
 
 250 papers · 214 validated tool families (41 native, 173 upstream) · 2,319 reviewed uses · 441 pending uses · 226 missing labels.
@@ -772,7 +786,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | BWA | 42 | upstream-adapter-validated | BWA 0.7.17-r1188 and 0.7.19-r1273 support indexed MEM and backtrack alignment. Paired MEM supports a supplied forward–reverse insert distribution, including the liver caQTL study’s -M -I 250,150. |
 | BWA-meth | 1 | missing | Bisulfite-aware reference conversion, mapping and strand handling require a separate BWA-meth workflow. |
 | Ensembl VEP | 38 | existing-adapter | Scope limited to the existing adapter, lookup or export; upstream software is not bundled. |
-| Picard | 34 | upstream-adapter-validated | Official hash-pinned Picard 3.5.0 typed SortSam coordinate/queryname, MarkDuplicates mark/remove, ValidateSamFile and reference-based CollectAlignmentSummaryMetrics; real SAM/BAM order, duplicates, removal, index, QC errors and alignment counts validated. Other programs/old-version parity remain open |
+| Picard | 35 | upstream-adapter-validated | Picard 3.5.0 sorts alignments, marks or removes duplicates, validates SAM/BAM, and collects alignment summary metrics. Picard 3.1.1 converts VCFs with a source-to-target chain and target FASTA. Optional filters select variants with an unchanged chromosome name or an existing rsID. |
 | Bowtie 2 | 33 | upstream-adapter-validated | Official Bowtie 2 2.5.5 direct small/large index/align binaries, explicit end-to-end/local presets, seeded ordered gzipped single/paired DNA reads and dovetail/insert settings. Sealed reference/index hashes and every primary mate/strand-adjusted sequence/quality checked. No automatic trimming, uniqueness, duplicate or splice processing; older paper versions remain separate checks |
 | Harmony | 31 | upstream-adapter-validated | Python harmonypy 2.1.0 corrects supplied cell embeddings on Linux using one or multiple categorical covariates, optional theta, clusters and iteration settings. The existing R Harmony 2.0.5 command remains available. |
 | Revvity Harmony | 3 | missing | Microscope image quantification needs the applicable instrument software, image inputs and measurement settings. |

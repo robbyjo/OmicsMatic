@@ -160,8 +160,9 @@
       "doi": "10.1038/s41586-023-06805-y",
       "tool_id": "picard",
       "evidence_paragraph_sha256": "426501db083d7a32a4b53c2ae25a6fee06d11cfd8b7660316d5f13a47dc838a6",
-      "use_summary": "Processed and quality-checked alignment files within the mapping pipeline.",
-      "implementation_scope_note": "Exact Picard subcommands should be traced in the published cemba-data/YAP workflow before replication."
+      "use_summary": "Used Picard with SAMtools for BAM processing and QC before methylome profile generation and chromatin contact calling.",
+      "implementation_scope_note": "The source names the release and workflow stage. The individual Picard commands are unspecified.",
+      "supporting_evidence": []
     },
     {
       "pmcid": "PMC10719113",
@@ -576,9 +577,18 @@
       "doi": "10.1038/s41586-026-11053-x",
       "tool_id": "picard",
       "evidence_paragraph_sha256": "3c15a8c0afc45aba419bab6d3d724cffd850ab776f85e9e81a35e31ed0676d00",
-      "use_summary": "Removed PCR duplicates with Picard MarkDuplicates 3.0.0 after GRCh38 Bowtie2 alignment of paired-end chondrocyte ATAC-seq/CUT&Tag reads, before MACS3 peak calling.",
+      "use_summary": "Removed duplicate ATAC-seq and CUT&Tag reads with MarkDuplicates 3.0.0. The allele-specific expression analysis used Picard 2.18.27 with RANDOM duplicate scoring.",
       "version_reported_near_name": "3.0.0",
-      "implementation_scope_note": "Use coordinate-sorted SAM/BAM and explicit --remove-duplicates true. The validated adapter pins current Picard 3.5.0; version 3.0.0 parity, assay-specific duplicate interpretation, upstream alignment and downstream peaks remain separate checks."
+      "implementation_scope_note": "The mark/remove adapter uses 3.5.0. RANDOM scoring and both historical editions need separate comparisons.",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 88,
+          "section": "Methods / Identification of gene expression differences",
+          "matched_text": "Picard",
+          "commands": [],
+          "paragraph_sha256": "c521a5e0e4b40b666a83fdc436e5f47a2abe1d8c63b7a0ff93160aad98faa0d4"
+        }
+      ]
     },
     {
       "pmcid": "PMC11964931",
@@ -1959,13 +1969,29 @@
       "doi": "10.1038/s41588-024-01911-7",
       "tool_id": "picard",
       "evidence_paragraph_sha256": "dd9471627cf3a97d0098e670796ea158acaa0ef0f4e2fab5add1968c373b7d3f",
-      "use_summary": "Generated CUT&Tag FASTQ files with Picard tools 2.17.1. Separately removed classical ChIP duplicates with Picard before Drosophila-ratio BAM subsampling.",
-      "implementation_scope_note": "The FASTQ-generation subprogram is not identified and is outside the current typed sort/markdup/validate/metrics subset. Modern duplicate marking does not perform the separate spike-in ratio calculation or subsampling automatically.",
+      "use_summary": "Used Picard tools 2.17.1 to generate FASTQs. A separate classical ChIP workflow used Picard to remove duplicates before spike-in normalization.",
+      "implementation_scope_note": "The source does not name the FASTQ-generation subcommand or the duplicate-removal edition.",
       "version_reported_near_name": "2.17.1 (FASTQ generation); unspecified (ChIP duplicate removal)",
       "supporting_evidence": [
         {
+          "paragraph_index": 45,
+          "section": "Methods / Classical PU.1 ChIP",
+          "matched_text": "Picard tools",
+          "commands": [],
+          "paragraph_sha256": "a035b66043b6f949c867dc7973f2ff2dd48a781018c5c991c359b8fe7f0d6b8a"
+        },
+        {
+          "paragraph_index": 47,
+          "section": "Methods / Omni-ATAC–sequencing",
+          "matched_text": "Picard tools",
+          "commands": [],
+          "paragraph_sha256": "fdf461e5a3275906682f4680f62ece1e17ad330637745f89cf7a00eefe550f53"
+        },
+        {
           "paragraph_index": 68,
           "section": "Methods / Data processing",
+          "matched_text": "Picard",
+          "commands": [],
           "paragraph_sha256": "972e0ef3e8f1843802cbdd5df9dfc7313d141c00b609b3d6260b72e9e5b63c40"
         }
       ]
@@ -42479,6 +42505,345 @@
       "evidence_paragraph_sha256": "25dca0a4974557952240612051cb4112a0e1d18dbbefc5a1c766af404a5eb07d",
       "use_summary": "Harmony corrected PCA embeddings for dataset of origin. The authors used the leading ten Harmony dimensions for downstream cell clustering.",
       "implementation_scope_note": "Use the same dataset labels and PC construction. The package release is unreported.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC11798873",
+      "doi": "10.1038/s41586-024-08333-9",
+      "tool_id": "picard",
+      "evidence_paragraph_sha256": "456abcca889769750470a055baca7c879545c935d36afb1f689d6e69c8d89585",
+      "use_summary": "Applied MarkDuplicates to remove duplicate reads, retaining duplicates for the MNase-seq and RNA-seq assays. SAMtools merged replicates.",
+      "implementation_scope_note": "Apply removal only to assays for which the authors removed duplicates.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC10765522",
+      "doi": "10.1038/s41586-023-06845-4",
+      "tool_id": "picard",
+      "evidence_paragraph_sha256": "e6b9a5addbea997bd8c8e393ce30362bb8606cd72b519d5c4af617479b892e79",
+      "use_summary": "Identified PCR duplicates with Picard. SAMtools removed the marked reads and applied the mapping-quality filter.",
+      "implementation_scope_note": "The two programs have separate roles. The Picard edition and command were unreported.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC12823405",
+      "doi": "10.1038/s41586-025-09869-0",
+      "tool_id": "picard",
+      "evidence_paragraph_sha256": "334c8a0bcdd40e364ae28321e67dee44a2e3fdaa3b8016130857842f48c97112",
+      "use_summary": "Marked duplicates with MarkDuplicates after BWA alignment and a MAPQ threshold of 20, before peak calling.",
+      "implementation_scope_note": "Peak calling and the mapping-quality filter are separate operations.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC12779559",
+      "doi": "10.1038/s41586-025-09853-8",
+      "tool_id": "picard",
+      "evidence_paragraph_sha256": "c1b487914e2beb6b7e8dc4326a06744068f5f47e9157a09cdafc0a1f37294760",
+      "use_summary": "Removed PCR duplicates with MarkDuplicates after STAR alignment.",
+      "implementation_scope_note": "The source gives the historical edition. The 3.5.0 adapter covers coordinate-sorted inputs.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC11711094",
+      "doi": "10.1038/s41586-024-08307-x",
+      "tool_id": "picard",
+      "evidence_paragraph_sha256": "d9b46780a9031df1d2d25a0533c8b38ae7038e232075603177507fbdfce3b833",
+      "use_summary": "Removed duplicate alignments after Bowtie 2 mapping, before deepTools coverage tracks and MACS2 peaks.",
+      "implementation_scope_note": "The paper gives the edition and purpose. The Picard subcommand is unspecified.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC12872451",
+      "doi": "10.1038/s41586-025-09811-4",
+      "tool_id": "picard",
+      "evidence_paragraph_sha256": "a130ec425519a650acdc03c1638620849129433e42e1b9e23befc2a39795a3e0",
+      "use_summary": "Lifted per-chromosome, dbSNP-annotated human variants using LiftoverVcf and the UCSC hg19ToHg38 chain. Removed positions that changed chromosomes.",
+      "implementation_scope_note": "Use the source-to-target chain and matching target FASTA. The optional same-contig filter compares literal contig names and retains excluded records for inspection.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC10781626",
+      "doi": "10.1038/s41586-023-06821-y",
+      "tool_id": "picard",
+      "evidence_paragraph_sha256": "e12f052ce57697b8e37d8ec7c8a80fa989609538f6306ff7fa68796b68b05b62",
+      "use_summary": "Attributed duplicate processing and merged BAMs to Picard within an nf-core workflow.",
+      "implementation_scope_note": "The edition, subcommands and merge or duplicate settings are unspecified.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC10719095",
+      "doi": "10.1038/s41586-023-06819-6",
+      "tool_id": "picard",
+      "evidence_paragraph_sha256": "f66b63c75ffcaaeef259c84c9db24d0817264827d94f4f9e23b80c8a79131129",
+      "use_summary": "Listed Picard alongside SAMtools for alignment-file processing and quality control in the cross-species methylome pipeline.",
+      "implementation_scope_note": "The paragraph does not assign individual QC subcommands to Picard.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC11631754",
+      "doi": "10.1038/s41588-024-02019-8",
+      "tool_id": "picard",
+      "evidence_paragraph_sha256": "9f6c246887074018f9ce6843b74ec7bf793ec92d6333afe27f1e3cb73c305c53",
+      "use_summary": "Used MarkDuplicates with cell barcodes and UMI tags for splicing quantification after STARsolo and WASP filtering.",
+      "implementation_scope_note": "The paper does not give tag names or full flags. Coordinate-only marking does not establish this barcode-aware workflow.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC10703697",
+      "doi": "10.1038/s41588-023-01561-1",
+      "tool_id": "picard",
+      "evidence_paragraph_sha256": "1b6deaf9e45ca54d6864b9629ab448f5f50e4247dca92f786a0d20ad640ad72f",
+      "use_summary": "Marked duplicates in coordinate-sorted, human-aligned reads to prepare BAMs for mutation identification.",
+      "implementation_scope_note": "The reported version and downstream mutation workflow require separate validation.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC11549052",
+      "doi": "10.1038/s41588-024-01957-7",
+      "tool_id": "picard",
+      "evidence_paragraph_sha256": "408b1e04e340147969fc92507e3b9a5c419f0e1ba08a5d068fac763d7c1affc3",
+      "use_summary": "Removed PCR duplicates from reads mapped to two plant genomes before ATAC-seq and ChIP-seq peak calling.",
+      "implementation_scope_note": "The source gives the release as 2.19. Peak calling used MACS2.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC13649558",
+      "doi": "10.1038/s41588-026-02713-9",
+      "tool_id": "picard",
+      "evidence_paragraph_sha256": "9dd47e15762e7e52cd3ee8d305da7a21f156a081d8582baa73e891255f224d7f",
+      "use_summary": "After VEP 112 assigned rsIDs, used LiftoverVcf 3.1.1 to lift variants to GRCh37. Removed variants without an rsID or a successful conversion before FUMA.",
+      "implementation_scope_note": "Lift with the chain directed toward GRCh37. The optional rsID filter checks identifiers already present in the VCF. VEP annotation and FUMA remain separate.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC10703699",
+      "doi": "10.1038/s41588-023-01554-0",
+      "tool_id": "picard",
+      "evidence_paragraph_sha256": "9da5cf123f884f9c7a732f03d64e8a75cbd3ae28a3b3cda287b5eed08f511941",
+      "use_summary": "Excluded duplicate reads with MarkDuplicates after removal of alignments overlapping the ENCODE blacklist.",
+      "implementation_scope_note": "Genome blacklist exclusion was a BEDTools operation. The historical Picard edition is unqualified.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC10703693",
+      "doi": "10.1038/s41588-023-01555-z",
+      "tool_id": "picard",
+      "evidence_paragraph_sha256": "c9b845769eaf58382866217b49afa0547a2087943380e0331b9408886b375143",
+      "use_summary": "Marked duplicates with 2.20.3 before GATK base recalibration in one workflow. A separate workflow removed duplicates with 1.117 after alignment and indel realignment.",
+      "implementation_scope_note": "Keep cohorts, versions, and mark versus remove decisions distinct.",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 41,
+          "section": "Methods / WGS for CH case definition / ISL",
+          "matched_text": "Picard",
+          "commands": [
+            "MarkDuplicates"
+          ],
+          "paragraph_sha256": "63152489365d9d8a633fdc87405061da5cf1ff0c2ee930d556135771d1f287a4"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC12695660",
+      "doi": "10.1038/s41588-025-02388-8",
+      "tool_id": "picard",
+      "evidence_paragraph_sha256": "e60a4991640aa1e1f8a6baf8e44e6e22b35fc660bab56d02928d4696e8b2fb05",
+      "use_summary": "Removed duplicates with MarkDuplicates 2.25.1 in one chromatin workflow. Another explicitly set REMOVE_DUPLICATES=true after SAMtools sorting.",
+      "implementation_scope_note": "The published switch requests physical removal. The second paragraph does not give an edition.",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 40,
+          "section": "Methods / ATAC-seq data processing",
+          "matched_text": "Picard",
+          "commands": [
+            "MarkDuplicates"
+          ],
+          "paragraph_sha256": "93cde454fd755c9ea684a26686ae71ca8242d1882767aafcf3c66c345767d5f3"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC12695633",
+      "doi": "10.1038/s41588-025-02349-1",
+      "tool_id": "picard",
+      "evidence_paragraph_sha256": "7ec371fd9586c0904f830e9c506556138ac11a00f295557bd961d4169e4541a8",
+      "use_summary": "Exported FASTQs with SamToFastq and restored the unmapped BAM metadata using MergeBamAlignment after BWA-MEM alignment and before fgbio UMI grouping.",
+      "implementation_scope_note": "Both original Picard operations and the fgbio grouping step remain distinct from mark/remove and liftover.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC11525195",
+      "doi": "10.1038/s41588-024-01892-7",
+      "tool_id": "picard",
+      "evidence_paragraph_sha256": "b547f38d406669403dfb25d5b78f103fc09529f2de66b075b60a567dfb5d2476",
+      "use_summary": "Marked duplicates after BWA-MEM alignment on GRCh37, before allele counts were obtained with FreeBayes.",
+      "implementation_scope_note": "Picard supplied duplicate marking. FreeBayes supplied allele counts.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC10632143",
+      "doi": "10.1038/s41588-023-01545-1",
+      "tool_id": "picard",
+      "evidence_paragraph_sha256": "b44ee95016e783df90e009ac970308689a6d75391f137d9e38f8a5ba15f2e742",
+      "use_summary": "Computed duplicate statistics with Picard after biobambam marked PCR duplicates. A second passage cited the Picard SAM flag reference when explaining filters.",
+      "implementation_scope_note": "The statistical command was unspecified. Reading the flag documentation adds no separate Picard execution.",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 39,
+          "section": "Methods / Somatic mutation calling / Mutation calling in whole exomes",
+          "matched_text": "picard",
+          "commands": [],
+          "paragraph_sha256": "ad2c97c7ca631bb6adf77d4025307135b504e068d684f00808dd0446582f1cde"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC11525179",
+      "doi": "10.1038/s41588-024-01910-8",
+      "tool_id": "picard",
+      "evidence_paragraph_sha256": "a54341b680c365745ac5ac8cb691eaad3d7cf5c3f0b4b697394e7430348b1484",
+      "use_summary": "Used MarkDuplicates 1.98 and 1.114 alongside GATK IndelRealigner during sample-level alignment processing against hs37d5.",
+      "implementation_scope_note": "Exact per-sample version assignments and duplicate settings require additional evidence.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC13447103",
+      "doi": "10.1038/s41588-026-02697-6",
+      "tool_id": "picard",
+      "evidence_paragraph_sha256": "e18bcc1a6bcfbf793512957cccf927e702fa8250efff1f7d1896de011fdaf09d",
+      "use_summary": "Listed Picard 2.23.8 in the Broad Exome Germline Single Sample 3.0.0 workflow alongside GATK and SAMtools.",
+      "implementation_scope_note": "The source provides the pipeline and software versions without individual Picard commands.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC12597823",
+      "doi": "10.1038/s41588-025-02344-6",
+      "tool_id": "picard",
+      "evidence_paragraph_sha256": "7f401c840c57d107aa621f9035137e345adb82741b864d548f8d6dc54c7a53c7",
+      "use_summary": "Used Picard tools to lift QC-passing variants to hg38 for eQTL mapping.",
+      "implementation_scope_note": "The edition, command and chain are unspecified. Use study-matched references before attributing a specific conversion.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC12824617",
+      "doi": "10.1016/j.ajhg.2025.12.004",
+      "tool_id": "picard",
+      "evidence_paragraph_sha256": "aa438b83247dc4e9027eed95bac31e377950ff29521eac9d6a0c9ea4968b1611",
+      "use_summary": "Marked duplicates using MarkDuplicates on human bisulfite alignments before methylation calling.",
+      "implementation_scope_note": "BWA-meth produced the alignments and MethylDackel extracted methylation calls separately.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC12824618",
+      "doi": "10.1016/j.ajhg.2025.12.002",
+      "tool_id": "picard",
+      "evidence_paragraph_sha256": "9c34e8d7a1ec32cb029bfd323fa091e6779210382156409f2523d963004eb42d",
+      "use_summary": "Used CollectHsMetrics to assess target exome coverage. Required at least 70% of the exome to reach 10-fold coverage for inclusion.",
+      "implementation_scope_note": "The original capture panel and target intervals matter. Alignment summary metrics do not implement CollectHsMetrics.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC11739871",
+      "doi": "10.1016/j.ajhg.2024.10.022",
+      "tool_id": "picard",
+      "evidence_paragraph_sha256": "a9eb34e6ac8ec1038683299390611f15a80c58f4c99141e2de761b9da648da2c",
+      "use_summary": "Marked duplicates with Picard after BWA alignment and clonal-read removal with samblaster.",
+      "implementation_scope_note": "The source assigns clonal-read removal to samblaster and marking to Picard.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC11639091",
+      "doi": "10.1016/j.ajhg.2024.10.019",
+      "tool_id": "picard",
+      "evidence_paragraph_sha256": "519f224c8489e92e951812f943dfe4087329c8e8fff25bdb3bc55c6660c2f382",
+      "use_summary": "Reported optical duplicate marking with Picard Tools and dupRadar during RNA-seq QC.",
+      "implementation_scope_note": "Read-name conventions and instrument pixel distance are necessary to interpret optical counts. The paper omits the edition and settings.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC12805840",
+      "doi": "10.1016/j.ajhg.2025.11.009",
+      "tool_id": "picard",
+      "evidence_paragraph_sha256": "10930e94020231fce7c7c1eb06cf932b7a2bd4d06f00d915e61fa3669c3500d5",
+      "use_summary": "Used ReorderSam to align chromosome order in filtered BAMs to the VCF order before genotype-based donor assignment.",
+      "implementation_scope_note": "Dictionary reordering and coordinate sorting are distinct operations. ReorderSam remains pending.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC11568758",
+      "doi": "10.1016/j.ajhg.2024.10.001",
+      "tool_id": "picard",
+      "evidence_paragraph_sha256": "50727a5bc9a35437750f943b06e65cd054a4c2acb8951f2686e62f9b78ae4151",
+      "use_summary": "Obtained RNA-seq QC metrics with Picard. Converted UK Biobank genotypes from hg19 to hg38 for LD and haplotype analyses, including a chromosome 1 analysis.",
+      "implementation_scope_note": "The source names neither a QC subcommand nor the liftover edition or chain. Eagle phasing followed the conversion.",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 25,
+          "section": "Methods / Investigating LD structure around the TBX15 abdominal obesity GWAS variant",
+          "matched_text": "Picard Tools",
+          "commands": [],
+          "paragraph_sha256": "f5e54dc8f30fb620ee5ce86836deec69976e8603463fe89844f739fcec8bcd21"
+        },
+        {
+          "paragraph_index": 28,
+          "section": "Methods / Quality control and phasing of UKB genotype data for iHS calculations",
+          "matched_text": "Picard Tools",
+          "commands": [],
+          "paragraph_sha256": "0e1c629c38d29778c296bcc01c13795b34dab1224c901baa48656ec34c28106c"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC11568756",
+      "doi": "10.1016/j.ajhg.2024.09.001",
+      "tool_id": "picard",
+      "evidence_paragraph_sha256": "23fb1e04bb008482a0ac8e72508ce78e2e3f00e89699fff52dd2c677b8526680",
+      "use_summary": "Used PicardTools 1.1 to remove duplicate genomic reads. Used PicardTools 1.139 with STAR and RNA-SeQC to collect technical covariates for expression analysis.",
+      "implementation_scope_note": "The two printed editions apply to different workflows. The RNA QC subcommands are unspecified.",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 13,
+          "section": "Subjects and methods / Covariate selection",
+          "matched_text": "PicardTools",
+          "commands": [],
+          "paragraph_sha256": "458f755a94ee5edbf4c8bcf45ad655e0ac95e8908a616ddae825919b2db1383f"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC13277689",
+      "doi": "10.1016/j.ajhg.2026.04.005",
+      "tool_id": "picard",
+      "evidence_paragraph_sha256": "ec6107efab7811468f7bfdba5290fd71851862bedfce1195b5c21fdc244deeb8",
+      "use_summary": "Marked duplicate reads with Picard during genome processing before GATK base-quality recalibration and variant calling.",
+      "implementation_scope_note": "The source describes a separate lift for one cohort without attributing that lift to Picard.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC12696490",
+      "doi": "10.1016/j.ajhg.2025.08.016",
+      "tool_id": "picard",
+      "evidence_paragraph_sha256": "5b4bb544f73d57554570db7f3a8e4e89b3fefd70cffaf29340ff1dba89cb78d0",
+      "use_summary": "Ran DownsampleSam through GATK 4.4.0.0 on exome CRAMs at three retention fractions. Picard appears in the linked tool documentation.",
+      "implementation_scope_note": "Credit this execution to the GATK host. A standalone Picard run is unconfirmed.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC12500174",
+      "doi": "10.1016/j.ajhg.2025.08.015",
+      "tool_id": "picard",
+      "evidence_paragraph_sha256": "6322174f2610156c46c7fa40e3099235c108df62880cb698e11591d7997f8a0a",
+      "use_summary": "Described demultiplexed RNA-seq data aggregated into one Picard BAM per sample before visualization.",
+      "implementation_scope_note": "This is a file and workflow description. The paper names no executable or merge subcommand.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC13447089",
+      "doi": "10.1038/s41588-026-02682-z",
+      "tool_id": "picard",
+      "evidence_paragraph_sha256": "209e8a8961cced5db214cc1e481243ff70faf79a983f23cf9d5d533970cd5306",
+      "use_summary": "Removed duplicate reads after BWA alignment in the cucumber variant pipeline, before variant calling with GATK.",
+      "implementation_scope_note": "The historical Picard edition and the downstream variant calls are separate validation targets.",
       "supporting_evidence": []
     }
   ]

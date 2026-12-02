@@ -1,0 +1,218 @@
+{
+  "cases": {
+    "BiallelicIndels": {
+      "input": 5,
+      "accepted": 5,
+      "rejected": 0,
+      "direct_headers_and_records_equal": true,
+      "published_expected_pair": null,
+      "filter_counts": {}
+    },
+    "MultiallelicIndels": {
+      "input": 2,
+      "accepted": 2,
+      "rejected": 0,
+      "direct_headers_and_records_equal": true,
+      "published_expected_pair": null,
+      "filter_counts": {}
+    },
+    "FailingVariants": {
+      "input": 3,
+      "accepted": 3,
+      "rejected": 0,
+      "direct_headers_and_records_equal": true,
+      "published_expected_pair": null,
+      "filter_counts": {}
+    },
+    "MixedVariants": {
+      "input": 4,
+      "accepted": 4,
+      "rejected": 0,
+      "direct_headers_and_records_equal": true,
+      "published_expected_pair": "vcfWithMixed",
+      "filter_counts": {}
+    },
+    "MismatchingSnps": {
+      "input": 4,
+      "accepted": 3,
+      "rejected": 1,
+      "direct_headers_and_records_equal": true,
+      "published_expected_pair": "vcfWithFlippedAllelesNegativeChain",
+      "filter_counts": {
+        "MismatchedRefAllele": 1
+      }
+    },
+    "two-block": {
+      "input": 4,
+      "accepted": 2,
+      "rejected": 2,
+      "direct_headers_and_records_equal": true,
+      "published_expected_pair": "vcfWithFlippedAlleles",
+      "filter_counts": {
+        "MismatchedRefAllele": 2
+      }
+    },
+    "default": {
+      "input": 4,
+      "accepted": 3,
+      "rejected": 1,
+      "direct_headers_and_records_equal": true,
+      "published_expected_pair": null,
+      "filter_counts": {
+        "MismatchedRefAllele": 1
+      }
+    },
+    "original-annotations": {
+      "input": 5,
+      "accepted": 5,
+      "rejected": 0,
+      "direct_headers_and_records_equal": true,
+      "published_expected_pair": null,
+      "filter_counts": {}
+    },
+    "positive-chain": {
+      "input": 4,
+      "accepted": 0,
+      "rejected": 4,
+      "direct_headers_and_records_equal": true,
+      "published_expected_pair": null,
+      "filter_counts": {
+        "MismatchedRefAllele": 4
+      }
+    },
+    "all-rejected": {
+      "input": 4,
+      "accepted": 0,
+      "rejected": 4,
+      "direct_headers_and_records_equal": true,
+      "published_expected_pair": null,
+      "filter_counts": {
+        "NoTarget": 4
+      }
+    }
+  },
+  "study_filters": {
+    "same-contig": {
+      "accepted_identifiers": [
+        "custom;rs1",
+        "."
+      ],
+      "excluded_count": 2
+    },
+    "has-rsid": {
+      "accepted_identifiers": [
+        "custom;rs1",
+        "rs2"
+      ],
+      "excluded_count": 2
+    },
+    "combined": {
+      "accepted_identifiers": [
+        "custom;rs1"
+      ],
+      "excluded_count": 3
+    }
+  },
+  "negative_controls": {
+    "missing-runtime": 3,
+    "wrong-runtime": 3,
+    "missing-java": 3,
+    "missing-target-contig": 2,
+    "missing-reference": 2,
+    "invalid-min-match": 2
+  },
+  "jar_sha256": "b8a186d56391042098911d204398402bc471e3e6245f0994bcec990b47680860",
+  "picard_sha256": "15c79f51fd0ac001049f9dd7b9bac1dbdf759dcb0230a89c7f6d1f246e8bbab4",
+  "source_commit": "7c65e3c25ffb82673d4b1e702fd2d27ae940e48d",
+  "reference_files_verified": 21,
+  "upstream_test": "src/test/java/picard/util/LiftoverVcfTest.java",
+  "public_chr22": {
+    "hg19ToHg38": {
+      "records": {
+        "rs4680": {
+          "source_position": 19951271,
+          "target_position": 19963748,
+          "ref": "G",
+          "alt": [
+            "A"
+          ]
+        },
+        "rs73885319": {
+          "source_position": 36661906,
+          "target_position": 36265860,
+          "ref": "A",
+          "alt": [
+            "G"
+          ]
+        },
+        "rs60910145": {
+          "source_position": 36662034,
+          "target_position": 36265988,
+          "ref": "T",
+          "alt": [
+            "C",
+            "G"
+          ]
+        }
+      },
+      "dbsnp_matches": 3,
+      "direct_matches": 3,
+      "rejections": 0
+    },
+    "hg38ToHg19": {
+      "records": {
+        "rs4680": {
+          "source_position": 19963748,
+          "target_position": 19951271,
+          "ref": "G",
+          "alt": [
+            "A"
+          ]
+        },
+        "rs73885319": {
+          "source_position": 36265860,
+          "target_position": 36661906,
+          "ref": "A",
+          "alt": [
+            "G"
+          ]
+        },
+        "rs60910145": {
+          "source_position": 36265988,
+          "target_position": 36662034,
+          "ref": "T",
+          "alt": [
+            "C",
+            "G"
+          ]
+        }
+      },
+      "dbsnp_matches": 3,
+      "direct_matches": 3,
+      "rejections": 0
+    }
+  },
+  "alignment_regression": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "installer_policy_tests": 3,
+  "scope": "Original Picard 3.1.1 LiftoverVcf with optional post-lift filters. Two UCSC directions checked with public chromosome 22 data, independent NCBI placements and the original executable. No study cohort was run.",
+  "source_sha256_lf": {
+    "src/main/java/org/jlinalg/cli/AlignmentToolsCli.java": "5e3ac9bc1623e3d355392bb3d013f9fe2710849989ca889d65840ad5ade9825a",
+    "src/main/java/org/jlinalg/cli/PicardLiftoverCli.java": "7be2522c84ff7e5ac01112cf660708d74b48ff94bbb83b35a7f31702f1cad1ca",
+    "tools/literature/install_picard.py": "fb036d7030eb750823fe71a14ff799b33e72050718a11fc63b34ff07f95ecd11",
+    "tools/literature/picard_liftover/compare_release.py": "6d268051c964f42fbe9ae21cbd6dff31881aa753081af0f009cc7b73eb19223d",
+    "tools/literature/picard_liftover/compare_chr22.py": "d727b99cf94ee818c0d72873fb292da57e68aeaa28efe36e27d8fc51454c083e",
+    "tools/literature/picard_liftover/source_roles.py": "5e2442cf190dafcc0253a789651038f3bdf6127a2c88d53e692df48b208932fb",
+    "tools/literature/picard_liftover/paper_roles.json": "b6a0b300baa3a76559e4f6247224ec95c2c32e46a6aac86472f1dc10cc3113a3"
+  },
+  "dependency_checks": {
+    "install-report": "installed-not-yet-analysis-validated",
+    "no-download": "skipped-install-not-permitted",
+    "reuse": "available-not-yet-analysis-validated"
+  },
+  "observed_windows_warning": "Picard logged an unavailable optional native GKL compression DLL during successful Windows comparisons. Inspect external.log and the accepted and rejected VCFs."
+}

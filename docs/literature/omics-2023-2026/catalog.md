@@ -1,3 +1,17 @@
+# Picard variant liftover and alignment workflows
+
+250 papers · 214 validated tool families (41 native, 173 upstream) · 2,351 reviewed uses · 410 pending uses · 226 missing labels.
+
+Picard 3.5.0 sorts alignments, marks or removes duplicates, validates SAM/BAM, and collects alignment summary metrics. Picard 3.1.1 converts VCFs with a source-to-target chain and target FASTA. Optional filters select variants with an unchanged chromosome name or an existing rsID.
+
+**Warnings and required actions**
+
+Inspect rejected.vcf, study-excluded.vcf when requested, and WARNINGS.md before using converted variants. Confirm the chain direction and allele annotations. Obtain the pinned 3.1.1 JAR where installation is permitted, or skip liftover.
+
+[Command and comparison results](../../picard-liftover.md)
+
+---
+
 # Harmony cell integration and high-content imaging
 
 250 papers · 214 validated tool families (41 native, 173 upstream) · 2,319 reviewed uses · 441 pending uses · 226 missing labels.
@@ -882,7 +896,7 @@ Nature · 2026-09-23 · [DOI](https://doi.org/10.1038/s41586-026-11053-x) · [Pr
 | Hornet | Ran the Hornet modified-WASP workflow linked by the paper to filter allele-swapped reads for stable remapping positions in hybrid human/chimpanzee or human/gorilla expression analysis. | Methods / Identification of gene expression differences |
 | MACS | Called ATAC-seq and CUT&Tag peaks using MACS3 3.0.1 on GRCh38 paired-end alignments after fastp, Bowtie2 and Picard duplicate removal; reported BAMPE, human genome shortcut, nomodel and q-value 0.05. | Methods / Chondrocyte ATAC-seq and CUT&Tag |
 | MEME | Downloaded JASPAR 2024 CORE vertebrate nonredundant frequency matrices in MEME format. Chose one representative per TF by assay provenance, then original nsites and motif length. | Methods / TF-binding sites / Predicted-motif-based approach (FIMO) |
-| Picard | Removed PCR duplicates with Picard MarkDuplicates 3.0.0 after GRCh38 Bowtie2 alignment of paired-end chondrocyte ATAC-seq/CUT&Tag reads, before MACS3 peak calling. | Methods / Chondrocyte ATAC-seq and CUT&Tag |
+| Picard | Removed duplicate ATAC-seq and CUT&Tag reads with MarkDuplicates 3.0.0. The allele-specific expression analysis used Picard 2.18.27 with RANDOM duplicate scoring. | Methods / Chondrocyte ATAC-seq and CUT&Tag |
 | RepeatMasker | Excluded candidate human substitutions overlapping low-complexity, simple and satellite RepeatMasker regions downloaded from UCSC, alongside separate TRF and ENCODE region filters. | Methods / MPRA design / Library design |
 | STAR | Aligned hybrid-cell reads independently against the human/chimpanzee or human/gorilla references using STAR 2.7.11b, MD/NH tags, unique mapping, GTF junctions and sjdbOverhang 149. Repeated mapping with first-round splice junctions before separate duplicate removal and allele-swap mapping-bias controls. | Methods / Identification of gene expression differences |
 | UCSC liftOver | Converted coordinates between genome assemblies during MPRA library design; GRCh37 was otherwise the stated reference. | Methods / MPRA design / Library design |
@@ -1018,7 +1032,7 @@ Nature · 2024-12-18 · [DOI](https://doi.org/10.1038/s41586-024-08333-9) · [Pr
 | MEME | Used a local Linux MEME-ChIP workflow on central 200-bp ChIP-seq peak sequences, with 200-bp background regions 1 kb upstream, blacklist filtering, a Markov model and JASPAR motifs. MEME and DREME discovered motifs, CentriMo checked central enrichment, and Tomtom compared known motifs. Reused discovered PWMs in separate nucleosome scans and positional summaries. | Methods / Bioinformatics / Motif discovery |
 | MEME-ChIP | Ran meme-chip on central 200-bp ChIP-seq sequences with upstream background regions, a Markov model and JASPAR. Reported -nmeme 600, -meme-mod zoops, -meme-minw 6, -meme-maxw 18, -meme-maxsize 50000000, -dreme-e 0.00001 and -dreme-m 20. Reused the discovered PWM for nucleosome motif scans. | Methods / Bioinformatics / Motif discovery |
 | Nextflow | Used the Nextflow distiller-nf pipeline for mm9 Micro-C alignment and processing, with make_pairsam=False, drop_readid=False, --add-columns mapq --walks-policy mask and max_mismatch_bp=1. Produced balanced multi-resolution cooler files at the listed100bp–10Mb resolutions; merged15U/20U libraries with pairtools. | Methods / Bioinformatics / Sequencing data processing and alignment |
-| Picard | Alignment QC, duplicates and sequence processing. | Methods / Bioinformatics / Sequencing data processing and alignment |
+| Picard | Applied MarkDuplicates to remove duplicate reads, retaining duplicates for the MNase-seq and RNA-seq assays. SAMtools merged replicates. | Methods / Bioinformatics / Sequencing data processing and alignment |
 | PyMOL | Visualized a mononucleosome based on PDB5NL0 with PyMOL v3.0; separately aligned the predicted MYC/MAX-TFAP2C complex to PDB8J0K with align and calculated electrostatic surface charge using the APBS plugin. | Methods / Bioinformatics / Protein structure visualization |
 | Rsubread | Used the Rsubread featureCounts function with an mm9 UCSC-gene GTF, choosing paired- or single-end settings for each sample, before combining the count tables with cbind and performing separate DESeq2 analysis. | Methods / Bioinformatics / Gene expression analysis |
 | SAMtools | The authors sorted and converted alignments to BAM, merged sequencing replicates and separately combined alignments within each MNase concentration before nucleosome calling. | Methods / Bioinformatics / Sequencing data processing and alignment |
@@ -1070,7 +1084,7 @@ Nature · 2023-12-20 · [DOI](https://doi.org/10.1038/s41586-023-06845-4) · [Pr
 | DESeq2 | Used DESeq2-normalized RNA-seq gene counts for expression comparisons and MA plots between control and knockout mice, identifying changes at adjusted P<0.05. Normalized counts also supported gene-expression displays; PCA excluded Olfr genes. | Methods / RNA-seq / RNA-seq data processing and analysis |
 | HOMER | Called mm10 ATAC open-chromatin regions with HOMER region mode, a 150-bp fragment size and 300-bp peak size; generated replicate-merged 1-bp signal tracks normalized to ten million reads, with the reported 4-bp upstream Tn5 shift and paired-end fragment extension. | Methods / ATAC-seq / ATAC-seq data processing |
 | Nextflow | Used the distiller Nextflow pipeline to align Hi-C/HiChIP reads to mm10, retain uniquely mapped reads with MAPQ>30 and remove duplicates, then bin contacts with cooler. The source lists Java8, Nextflow and Docker requirements and pools two to three replicates after individual-replicate comparison. | Methods / In situ Hi-C, liquid Hi-C and H3K27ac HiChIP / In situ Hi-C, liquid Hi-C and HiChIP alignment and data preprocessing |
-| Picard | Alignment QC, duplicates and sequence processing. | Methods / ATAC-seq / ATAC-seq data processing |
+| Picard | Identified PCR duplicates with Picard. SAMtools removed the marked reads and applied the mapping-quality filter. | Methods / ATAC-seq / ATAC-seq data processing |
 | PyMOL | Reported three-dimensional reconstruction of Dip-C models in PyMOL v2.5.3, following a cited prior procedure. | Methods / Dip-C generation / Dip-C and data preprocessing |
 | SAMtools | RNA-seq and ATAC-seq used a MAPQ threshold of 30. Picard identified PCR duplicates and SAMtools removed them in the latter workflow. | Methods / RNA-seq / RNA-seq data processing and analysis |
 | Seurat | Single-cell QC, normalization, integration, clustering or annotation. | Methods / Multiome generation / Generation of aligned multiome data |
@@ -1154,7 +1168,7 @@ Nature · 2025-12-10 · [DOI](https://doi.org/10.1038/s41586-025-09869-0) · [Pr
 | HISAT2 | Mapped paired 51-bp MCF7 xenograft RNA-seq reads to hg38/GRCh38 using HISAT2 2.1.0 before HTSeq count 0.5.3 and DESeq2 1.22.2 differential expression. | Methods / RNA-seq analyses |
 | HTSeq | Used HTSeq count 0.5.3 to calculate gene-level read counts after HISAT2 alignment to human hg38/GRCh38. DESeq2 and downstream gene-set analyses were separate. | Methods / RNA-seq analyses |
 | MACS | Used MACS2 2.1.2 in the ChIP_Zwart 0.1.2 workflow to call peaks over input ChIP-seq controls and retain q-values below 0.01, before differential binding and annotation. | Methods / ChIP–seq |
-| Picard | Alignment QC, duplicates and sequence processing. | Methods / ChIP–seq |
+| Picard | Marked duplicates with MarkDuplicates after BWA alignment and a MAPQ threshold of 20, before peak calling. | Methods / ChIP–seq |
 
 XML SHA-256: `a49fb2508352ef4d9c68d4f91f317ce500811d59680d824c9ce5b602219becc4`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 
@@ -1295,7 +1309,7 @@ Nature · 2025-12-10 · [DOI](https://doi.org/10.1038/s41586-025-09853-8) · [Pr
 | minimap2 | Aligned ONT reads for splicing analyses using minimap2 2.22--r1109dirty: -ax splice -C 0 for SOS, and default -ax splice for hybrid/SOS/F19B2.5.2 UTR analyses. | Methods / Long-read nanopore sequencing and SOS splicing analysis |
 | Nextflow | Used Nextflow24.04.4 with nf-core/rnasplice1.0.4 to orchestrate FastQC0.12.1, TrimGalore0.6.7, STAR2.7.9a and rMATS4.1.2 against C.elegans WBcel235/ce11. Differential splicing uses absolute delta-PSI>=0.05 and P<0.05, followed by boxplots. | Methods / Illumina sequencing and alternative splicing analysis |
 | nf-core | Reusable sequencing analysis pipelines. | Methods / Illumina sequencing and alternative splicing analysis |
-| Picard | Alignment QC, duplicates and sequence processing. | Methods / RIP–seq |
+| Picard | Removed PCR duplicates with MarkDuplicates after STAR alignment. | Methods / RIP–seq |
 | PyMOL | Illustrated the selected highest-scoring AlphaFold3 multimer/docking prediction using PyMOL v2.5.8. | Methods / AlphaFold3 multimer prediction |
 | rMATS | Differential alternative splicing. | Methods / Illumina sequencing and alternative splicing analysis |
 | SAMtools | The authors named SAMtools and BCFtools together for variant identification in C. elegans alignments. | Methods / EMS screening and whole-genome sequencing |
@@ -1621,7 +1635,7 @@ Nature · 2024-12-04 · [DOI](https://doi.org/10.1038/s41586-024-08307-x) · [Pr
 | HTSeq | Used HTSeq-count 0.13.5 with GENCODE mouse vM25 annotation to assign HISAT2-aligned reads to genes. Converted the resulting counts to FPKM and log(FPKM+1) for sample-similarity analysis. | Methods / RNA-seq and analysis |
 | Integrative Genomics Viewer (IGV) | Visualized deepTools bamCoverage-normalized ATAC-seq signal in IGV v2.7.0 after mm10 alignment,filtering and strand-specific Tn5 shifts. | Methods / ATAC-seq data processing |
 | MACS | Called mouse ATAC peaks with MACS2 2.2.6 after Tn5 offsets using BAM, mouse genome shortcut, no model, shift -100 and extension 200; also used MACS2 2.2.6 for separate CUT&Tag analyses. | Methods / ATAC-seq data processing |
-| Picard | Alignment QC, duplicates and sequence processing. | Methods / Cut&Tag data processing |
+| Picard | Removed duplicate alignments after Bowtie 2 mapping, before deepTools coverage tracks and MACS2 peaks. | Methods / Cut&Tag data processing |
 | Spectronaut | Data-independent acquisition proteomic quantification. | Methods / Mass spectrometry analysis |
 | Trim Galore | Used TrimGalore 0.6.7 for ATAC-seq adapter removal before BWA. A separate RNA-seq workflow explicitly used quality 20, FastQC, minimum length 20 and stringency 1 before HISAT2 and HTSeq quantification. | Methods / ATAC-seq data processing |
 
@@ -1636,7 +1650,7 @@ Nature · 2025-12-03 · [DOI](https://doi.org/10.1038/s41586-025-09811-4) · [Pr
 | ADMIXTURE | Used unsupervised ADMIXTURE 1.3.0 to estimate ancestry components from pseudohaploidized data for K=2..10, reporting 25 iterations for each K. | Methods / Analysis of pseudohaploidized data |
 | BCFtools | Variant manipulation, calling, normalization and filtering. | Methods / Analysis of complete genomes |
 | BWA | The study used bwa aln against hs37d5. SAMtools merged resequenced libraries before PCR duplicate handling. | Methods / Data processing and authentication |
-| Picard | Alignment QC, duplicates and sequence processing. | Methods / Analysis of complete genomes |
+| Picard | Lifted per-chromosome, dbSNP-annotated human variants using LiftoverVcf and the UCSC hg19ToHg38 chain. Removed positions that changed chromosomes. | Methods / Analysis of complete genomes |
 | PLINK | Used for genotype quality control; LD-based variant selection. | Methods / Analysis of pseudohaploidized data |
 | SAMtools | The authors merged resequenced human libraries before duplicate collapse. A separate Y-chromosome procedure used pileup for haplogroup assignment. | Methods / Data processing and authentication |
 | smartpca | Genetic ancestry principal components. | Methods / Analysis of pseudohaploidized data |
@@ -1760,7 +1774,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06821-y) · [Pr
 | minimap2 | Mapped ONT direct-RNA reads using minimap2 before SAMtools conversion/sorting in the Toxoplasma study. | Methods / Nanopore direct RNA-seq |
 | MultiQC | Aggregation of QC reports. | Methods / RNA-seq and sequence alignment |
 | nf-core | Reusable sequencing analysis pipelines. | Methods / ChIP coupled with Illumina sequencing / Library preparation, sequencing and data analysis (Arraystar) |
-| Picard | Alignment QC, duplicates and sequence processing. | Methods / ATAC–seq |
+| Picard | Attributed duplicate processing and merged BAMs to Picard within an nf-core workflow. | Methods / ATAC–seq |
 | SAMtools | The methods describe conversion of SAM alignments to BAM and sorting, naming 1.4 and 1.4.1 in the same paragraph. | Methods / Nanopore direct RNA-seq |
 | Subread suite | Aligned Toxoplasma RNA-seq to ME49/ToxoDB49 with Subread 2.0.1 using -d 50 -D 600 --sortReadsByCoordinates before featureCounts. | Methods / RNA-seq and sequence alignment |
 | TPMCalculator | Expression-count and TPM normalization workflow. | Methods / RNA-seq and sequence alignment |
@@ -1844,7 +1858,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06819-6) · [Pr
 | LDSC | Used for annotation-stratified genetic enrichment. | Methods / GWAS variant enrichment |
 | Louvain | Grouped observations into communities using a neighborhood graph. | Methods / 10x multiome sequence data processing and clustering |
 | MACS | Called cross-species pseudobulk ATAC peaks with MACS2, reporting BAMPE, shift -75, extension 150, q-value 0.1, bedGraph/SPMR and summits. Extended summits to 500 bases, applied score-per-million at least 2 and excluded blacklist/low-mappability regions before comparative analysis. | Methods / ATAC–seq peak calling and filtering |
-| Picard | Alignment QC, duplicates and sequence processing. | Methods / Data preprocessing / Mapping and quality control of snm3C-seq data |
+| Picard | Listed Picard alongside SAMtools for alignment-file processing and quality control in the cross-species methylome pipeline. | Methods / Data preprocessing / Mapping and quality control of snm3C-seq data |
 | SAMtools | The methylome workflow names SAMtools and Picard together for processing and QC of aligned BAM files. | Methods / Data preprocessing / Mapping and quality control of snm3C-seq data |
 | scHiCluster | Single-cell chromosome-conformation imputation and analysis. | Methods / Cell- and cluster-level 3D genome analysis / Generating the chromatin contact matrix and imputation |
 | sctransform | Used Seurat 4 SCTransform with 3000 highly variable genes; DoubletFinder removed the top ten percent per sample and Harmony/orthologue/RPCA integration followed. | Methods / 10x multiome sequence data processing and clustering |
@@ -1989,7 +2003,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06805-y) · [Pr
 | Enrichr | Tested GO enrichment for genes overlapping selected chromatin bins. | Methods / Cell and cluster-level chromatin conformation analysis / Compartment score and mC fraction correlation |
 | kallisto | Quantified SMART-seq at isoform level with kallisto using the same GTF-backed transcript models as the transcriptome/methylome analysis,then calculated cell-group TPM and exon PSI from transcript counts. | Methods / Intragenic epigenetic and transcriptomic isoform analysis / Integration and isoform quantification of the SMART-seq dataset |
 | Leiden | Biclustered methylome/RNA clusters from a weighted confusion-matrix graph. | Methods / Atlas-level data integration and cluster annotation / Integration between snmC-seq and scRNA-seq or SMART-seq datasets |
-| Picard | Processed and quality-checked alignment files within the mapping pipeline. | Methods / Mapping and primary QC |
+| Picard | Used Picard with SAMtools for BAM processing and QC before methylome profile generation and chromatin contact calling. | Methods / Mapping and primary QC |
 | qnorm | Used qnorm0.8.0 to quantile-normalize transcript-body methylation fractions and25kb boundary probabilities along cell subclasses before differential/Pearson analyses. | Methods / Cell and cluster-level chromatin conformation analysis / Domain boundary probability and transcript body mC fraction correlation |
 | SAMtools | The single-cell methylome workflow paired SAMtools 1.9 with Picard for BAM processing and quality control. | Methods / Mapping and primary QC |
 | Scanpy | Supported iterative Leiden clustering at reported low resolutions. | Methods / Methylome clustering analysis / Methylome clustering |
@@ -2201,7 +2215,7 @@ Nature Genetics · 2024-12-03 · [DOI](https://doi.org/10.1038/s41588-024-02019-
 | LDSC | Used for SNP heritability estimation; annotation-stratified genetic enrichment. | Methods / Complex trait associations |
 | LeafCutter | Quantified pseudobulk intron usage with LeafCutter0.2.9 and prepared sQTL phenotypes with its prepare_phenotype_table.py script, filtering introns with zero counts in more than40% of samples or SD below0.005. Separately used LeafCutter0.2.7 for sex-biased differential splicing and LeafCutter for pairwise ancestry comparisons. | Methods / Quantification of mRNA AS |
 | mashr | mashr0.2.79 learns empirical correlation from 20,000 random cis-sQTL tests and data-driven covariances from strong minimum-P tests per gene, then predicts posterior means and LFSR for the strong targets. | Methods / cis-sQTL mapping |
-| Picard | Alignment QC, duplicates and sequence processing. | Methods / Quantification of mRNA AS |
+| Picard | Used MarkDuplicates with cell barcodes and UMI tags for splicing quantification after STARsolo and WASP filtering. | Methods / Quantification of mRNA AS |
 | PLINK | Genotype QC, association, relatedness, LD or score calculations. | Methods / Genotype data processing and QC |
 | QTLtools | Molecular QTL mapping and QC. | Methods / cis-sQTL mapping |
 | SAMtools | Custom scripts extracted cells by cell type and donor. SAMtools merge pooled the files from the same individual before junction quantification. | Methods / Quantification of mRNA AS |
@@ -2483,7 +2497,7 @@ Nature Genetics · 2023-12-04 · [DOI](https://doi.org/10.1038/s41588-023-01561-
 | featureCounts | Reported FeatureCounts 2.0.0 for read quantification alongside STAR 2.7.3a in the study software methods. | Methods / Additional software used |
 | Integrative Genomics Viewer (IGV) | Manually screened default-filtered Manta structural-variant calls involving BCL2 and MYC using Integrative Genomics Viewer v2.7.2. | Methods / Structural variant (SV) identification |
 | Manta | Structural variant detection. | Methods / Structural variant (SV) identification |
-| Picard | Alignment QC, duplicates and sequence processing. | Methods / Preprocessing of WGS data |
+| Picard | Marked duplicates in coordinate-sorted, human-aligned reads to prepare BAMs for mutation identification. | Methods / Preprocessing of WGS data |
 | ProteinPaint | Genomic result and molecular-data visualization. | Methods / Additional software used |
 | SAMtools | BWA aligned the reads to hg38 and SAMtools sorted them by coordinate before Picard duplicate marking. | Methods / Preprocessing of WGS data |
 | STAR | Splice-aware bulk RNA read alignment and optional raw gene counts. | Methods / Additional software used |
@@ -2774,7 +2788,7 @@ Nature Genetics · 2024-11-05 · [DOI](https://doi.org/10.1038/s41588-024-01957-
 | HISAT2 | Mapped cleaned RNA-seq reads to ZS11 with reported HISAT2 2.1.2 defaults before SAMtools filtering of MAPQ<10, nonunique and unmapped reads. | Methods / RNA-seq data analysis |
 | Juicer | Hi-C read processing and contact maps. | Methods / Anchoring and validation of B. napus cv. ZY821 assembly |
 | MACS | Called Brassica ATAC and histone ChIP peaks with MACS2 2.1.3.3 against accession-specific genomes at effective size 9.6e8. Reported ATAC shift -100, extension 200, literal --board and bedGraph output; ChIP used bedGraph output and the same declared effective size. | Methods / Analyses of ChIP–seq and ATAC–seq |
-| Picard | Alignment QC, duplicates and sequence processing. | Methods / Analyses of ChIP–seq and ATAC–seq |
+| Picard | Removed PCR duplicates from reads mapped to two plant genomes before ATAC-seq and ChIP-seq peak calling. | Methods / Analyses of ChIP–seq and ATAC–seq |
 | SAMtools | The authors discarded alignments below MAPQ 10. They also excluded nonunique and unmapped reads from RNA-seq. | Methods / SNP/indel calling for B. napus accessions |
 | Sniffles | Called long-read structural variants with Sniffles 1.0.7 after NGMLR mapping to ZS11, applied the stated quality/support/size/duplicate filters, and used the Sniffles population-calling workflow after separate SURVIVOR merging. | Methods / SV identification and pan-SV library construction |
 | StringTie | Calculated gene or transcript TPM with StringTie 1.3.6 defaults after HISAT2 alignment and separate SAMtools filtering of low-MAPQ, nonunique and unmapped reads. | Methods / RNA-seq data analysis |
@@ -2880,7 +2894,7 @@ Nature Genetics · 2026-09-14 · [DOI](https://doi.org/10.1038/s41588-026-02713-
 | HEIDI | Screened SMR results from the APOE-stratified MetaBrain analyses at HEIDI P>0.01 and retained only outputs with nsnp_HEIDI>3. | Methods / SMR |
 | MAGMA | Used MAGMA1.08 through FUMA1.6.1 separately per meta-analysis stratum with0kb and35kb-upstream/10kb-downstream windows, after VEP rsID assignment and Picard build37 liftover. | Methods / Pathway analysis |
 | METAL | GWAS meta-analysis. | Methods / GWAS analysis |
-| Picard | Alignment QC, duplicates and sequence processing. | Methods / Pathway analysis |
+| Picard | After VEP 112 assigned rsIDs, used LiftoverVcf 3.1.1 to lift variants to GRCh37. Removed variants without an rsID or a successful conversion before FUMA. | Methods / Pathway analysis |
 | PLINK 2 | Used for genetic principal components. | Methods / GWAS analysis |
 | REGENIE | Used REGENIE with genotype dosages and Firth regression for cohort-specific additive Alzheimer case-control GWAS, alongside other cohorts using SNPTEST or PLINK2. Applied effect/SE/P, absolute-effect, INFO and imbalance-aware MAC-info QC before METAL meta-analysis. | Methods / GWAS analysis |
 | SMR | Applied SMR to APOE-stratified GWAS and five MetaBrain brain regions, using multi-SNP P<6.12e-6 for8166 unique genes and requiring HEIDI P>0.01 with reported nsnp_HEIDI>3. | Methods / SMR |
@@ -3229,7 +3243,7 @@ Nature Genetics · 2023-11-09 · [DOI](https://doi.org/10.1038/s41588-023-01554-
 | featureCounts | Generated gene counts with featureCounts in Subread 1.4.6-p4 against GENCODE v22 comprehensive GRCh38 after Trimmomatic and STAR 2.4.1a. | Methods / RNA sequencing |
 | HOMER | Used HOMER 4.11 to identify TF-binding motifs associated with chromatin-accessibility changes in BATF3-overexpressing versus control CD8 T cells. | Methods / ATAC-seq |
 | MACS | Called ATAC narrow peaks with MACS2 and retained reported adjusted-P values at most 0.001, merged calls across samples, and used peak counts for DESeq2 differential analysis and annotation. | Methods / ATAC-seq |
-| Picard | Alignment QC, duplicates and sequence processing. | Methods / ATAC-seq |
+| Picard | Excluded duplicate reads with MarkDuplicates after removal of alignments overlapping the ENCODE blacklist. | Methods / ATAC-seq |
 | Seurat | Single-cell QC, normalization, integration, clustering or annotation. | Methods / Processing and analyzing scRNA-seq |
 | STAR | Splice-aware bulk RNA read alignment and optional raw gene counts. | Methods / RNA sequencing |
 | Trimmomatic | Removed RNA-seq adapters with Trimmomatic0.32 before STAR GRCh38 alignment, featureCounts and DESeq2. A separate ATAC-seq paragraph also reports Trimmomatic adapter trimming before Bowtie1 and peak analysis. | Methods / RNA sequencing |
@@ -3372,7 +3386,7 @@ Nature Genetics · 2023-11-06 · [DOI](https://doi.org/10.1038/s41588-023-01555-
 | Graphtyper | Graph-based genotyping. | Methods / CH GWAS / Genotyping, WGS and imputation |
 | kallisto | Estimated transcript abundances with kallisto after the study's personalized-genome RNA-seq workflow,then used BOLT-LMM for additive cis-eQTL tests with artifact/demographic/blood-cell/100LOCO-PC adjustment. | Methods / CH GWAS / RNA eQTL and sQTL analysis |
 | LeafCutter | Used LeafCutter0.2.6 to quantify RNA alternative splicing before additive genetic association tests on quantile-normalized junction PSI phenotypes. | Methods / CH GWAS / RNA eQTL and sQTL analysis |
-| Picard | Alignment QC, duplicates and sequence processing. | Methods / WGS for CH case definition / UKB |
+| Picard | Marked duplicates with 2.20.3 before GATK base recalibration in one workflow. A separate workflow removed duplicates with 1.117 after alignment and indel realignment. | Methods / WGS for CH case definition / UKB |
 | SKAT-O | Adaptive burden/kernel rare-variant testing. | Methods / Somatic genetics / Gene-based somatic mutation burden testing |
 | STAR | Splice-aware bulk RNA read alignment and optional raw gene counts. | Methods / CH GWAS / RNA eQTL and sQTL analysis |
 | Strelka2 | Somatic SNV and short-indel calling. | Methods / WGS for CH case definition / Definition of CPLD-CH |
@@ -3401,7 +3415,7 @@ Nature Genetics · 2025-11-05 · [DOI](https://doi.org/10.1038/s41588-025-02388-
 | MACS | Called ChIP peaks with MACS3 3.0.0 at Q-value 0.01. In a separate ATAC pipeline, called MACS2 2.2.5 BAMPE narrow peaks at q-value 0.05 with no model, bedGraph, keep-all duplicates and summits after Tn5 correction. | Methods / ChIP–seq data analyses |
 | MEME | Discovered motifs de novo in differentially accessible ATAC-seq peaks assigned to promoter/intergenic regions, then used Tomtom to annotate similarities to known JASPAR motifs. | Methods / ATAC-seq data processing / Over-representation analysis / TF binding analysis |
 | MetaboAnalyst | Metabolomic statistics and pathway analysis. | Methods / Mass spectrometry |
-| Picard | Alignment QC, duplicates and sequence processing. | Methods / ChIP–seq data analyses |
+| Picard | Removed duplicates with MarkDuplicates 2.25.1 in one chromatin workflow. Another explicitly set REMOVE_DUPLICATES=true after SAMtools sorting. | Methods / ChIP–seq data analyses |
 | PyMOL | Performed structural alignments and figure rendering of experimental/AlphaFold3 AR-PTGES3 complex models with PyMOL. | Methods / Structural modeling of AR–PTGES3 complexes |
 | Rsubread | Used the Rsubread counting interface for uniquely mapped single-end RNA-seq exon-to-gene counts with junction reporting, and separately for paired-end ATAC counts over shared nonoverlapping peak regions. | Methods / RNA sequencing |
 | SAMtools | One assay removed alignments below MAPQ 30. A separate assay converted SAM to BAM and sorted it with version 1.9 before Picard duplicate marking. | Methods / ChIP–seq data analyses |
@@ -3487,7 +3501,7 @@ Nature Genetics · 2025-11-05 · [DOI](https://doi.org/10.1038/s41588-025-02349-
 | DESeq2 | Used DESeq2 variance stabilization for between-sample comparisons of the same gene. TPM was described separately for constitutive gene-expression comparisons; an EPICC 2.Rmd script was referenced. | Methods / Processing of sequencing data |
 | GenomicRanges | Genomic-range containers and overlap operations in R. | Methods / SCAA and SCAA loss analysis / TF analysis |
 | Mutect2 | Somatic SNV and short-indel calling. | Methods / Processing of sequencing data |
-| Picard | Alignment QC, duplicates and sequence processing. | Methods / Processing of sequencing data |
+| Picard | Exported FASTQs with SamToFastq and restored the unmapped BAM metadata using MergeBamAlignment after BWA-MEM alignment and before fgbio UMI grouping. | Methods / Processing of sequencing data |
 | Strelka2 | Somatic SNV and short-indel calling. | Methods / Immune escape prediction / Mutations in HLA |
 
 XML SHA-256: `d88f004ec6aaa0a27733fb9485e793fa9dc4672b5af4d3154b970485b90de81a`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -3517,7 +3531,7 @@ Nature Genetics · 2024-10-03 · [DOI](https://doi.org/10.1038/s41588-024-01892-
 | deepTools | Converted sorted/indexed GM12878 ATAC BAMs to bigWig with deepTools3.5.0 bamCoverage; downstream enhancer accessibility summed counts in±350bp around peak centers. | Methods / GM12878 ATAC–seq processing and peak scoring |
 | DESeq2 | Used DESeq2 for expression changes in BET-inhibitor-treated cardiomyocytes, keeping genes with at least 10 counts across replicates before differential analysis. | Methods / Assessing BETi sensitivity in CMs |
 | MEME | Named MEME Suite as the provider of Tomtom for motif-similarity comparisons. Hierarchically clustered similarities and summarized TF-class motif pairs passing q < 0.1. | Methods / Analysis of TF BS syntax |
-| Picard | Alignment QC, duplicates and sequence processing. | Methods / ASA in GM12878 |
+| Picard | Marked duplicates after BWA-MEM alignment on GRCh37, before allele counts were obtained with FreeBayes. | Methods / ASA in GM12878 |
 | Rsubread | Used Rsubread to load the processed paired-end RNA-seq data into R after separate STAR alignment and SAMtools sorting, indexing and deduplication, before DESeq2 testing. | Methods / Assessing BETi sensitivity in CMs |
 | SAMtools | One procedure sorted and indexed alignments before bigWig generation. A second sorted, indexed and deduplicated STAR alignments before Rsubread analysis. | Methods / GM12878 ATAC–seq processing and peak scoring |
 | STAR | Splice-aware bulk RNA read alignment and optional raw gene counts. | Methods / Assessing BETi sensitivity in CMs |
@@ -3636,7 +3650,7 @@ Nature Genetics · 2023-10-26 · [DOI](https://doi.org/10.1038/s41588-023-01545-
 | BEDTools | BEDTools intersect counted mutations overlapping annotated genes in each bin. | Methods / Mutational signatures / Characterization of the psoralen signature |
 | BWA | BWA-MEM aligned paired-end exome reads to hg38 before on-target coverage and somatic analyses. | Methods / DNA sequencing / Whole-exome sequencing |
 | dndscv | Estimated gene-level dN/dS across lesional and nonlesional skin and global selection for11 predefined gene sets; the figure description identifies a pentanucleotide model for pathway-level estimates. | Methods / Selection and driver analyses / Exome-wide driver discovery |
-| Picard | Alignment QC, duplicates and sequence processing. | Methods / DNA sequencing / Whole-exome sequencing |
+| Picard | Computed duplicate statistics with Picard after biobambam marked PCR duplicates. A second passage cited the Picard SAM flag reference when explaining filters. | Methods / DNA sequencing / Whole-exome sequencing |
 | SAMtools | SAMtools depth measured on-target coverage using bases and reads with quality scores reported as greater than 30. | Methods / DNA sequencing / Whole-exome sequencing |
 | ConstructASCATFiles | Extracts coverage and BAF for common dbSNP150 GRCh38p7 sites inside the exome panel. | Supplementary PDF, physical page 7; https://pmc-oa-opendata.s3.amazonaws.com/PMC10632143.1/41588_2023_1545_MOESM1_ESM.pdf?md5=1404318e1881cb07856cda7892f268d2 |
 | PREASCAT | Performs coverage QC/PCA and generates normalized logR and BAF before ASCAT fitting. | Supplementary PDF, physical page 7; https://pmc-oa-opendata.s3.amazonaws.com/PMC10632143.1/41588_2023_1545_MOESM1_ESM.pdf?md5=1404318e1881cb07856cda7892f268d2 |
@@ -3877,7 +3891,7 @@ Nature Genetics · 2024-09-23 · [DOI](https://doi.org/10.1038/s41588-024-01910-
 | GATK | Variant discovery and recalibration. | Methods / Cohorts, sequencing, alignment and variant calling / DDD |
 | GCTA | Used for genetic principal components. | Methods / Ancestry assignment / Assigning broad-scale GIA groups |
 | LOFTEE | Included LOFTEE with VEP94.5 and classified canonical-transcript variants using high-confidence LoF calls; placed low-confidence LoF calls in the separate functional-variant category. | Methods / Variant filtering and annotation / Variant annotation |
-| Picard | Alignment QC, duplicates and sequence processing. | Methods / Cohorts, sequencing, alignment and variant calling / DDD |
+| Picard | Used MarkDuplicates 1.98 and 1.114 alongside GATK IndelRealigner during sample-level alignment processing against hs37d5. | Methods / Cohorts, sequencing, alignment and variant calling / DDD |
 | PLINK | Used for LD-based variant selection. | Methods / Ancestry assignment / Assigning broad-scale GIA groups |
 | SAMtools | The authors converted BAM to CRAM and indexed the result before calling individual gVCFs with GATK. | Methods / Cohorts, sequencing, alignment and variant calling / GeneDx |
 | SpliceAI | Variant splice-impact prediction. | Methods / Variant filtering and annotation / Variant annotation |
@@ -3958,7 +3972,7 @@ Nature Genetics · 2024-09-18 · [DOI](https://doi.org/10.1038/s41588-024-01911-
 | Integrative Genomics Viewer (IGV) | Visualized CUT&Tag bigWig tracks in IGV 2.4.15 and separately used IGV for classical ChIP bigWig visualization. | Methods / Data processing |
 | MACS | Called peaks from already normalized CUT&Tag bedGraph with MACS2 2.1.0 bdgpeakcall using minimum length 100 and raw signal cutoff 2. Separately compared replicate MACS2 peak scores to input for CLICK scores and used normalized ChIP alignments for another peak-calling workflow. | Methods / Data processing |
 | Nascent RNA Sequencing Analysis (NRSA) | Determined PRO-seq gene-body changes with the Nascent RNA Sequencing Analysis pipeline after Cutadapt, Bowtie2 and SAMtools format conversion. | Methods / PRO–seq |
-| Picard | Generated CUT&Tag FASTQ files with Picard tools 2.17.1. Separately removed classical ChIP duplicates with Picard before Drosophila-ratio BAM subsampling. | Methods / CUT&Tag |
+| Picard | Used Picard tools 2.17.1 to generate FASTQs. A separate classical ChIP workflow used Picard to remove duplicates before spike-in normalization. | Methods / CUT&Tag |
 | SAMtools | SAMtools converted the alignment file format before NRSA quantified gene-body changes in nascent RNA sequencing. | Methods / PRO–seq |
 | STAR | Mapped RNA-seq reads to the hg38 transcriptome using STAR before raw-count normalization and differential expression with DESeq2. | Methods / Data processing |
 | Trim Galore | Used TrimGalore 0.3.7 for adapter removal in CUT&Tag, ChIP-seq and Omni-ATAC-seq workflows after FASTQ generation, with separate FastQC assessment before downstream mapping and peak analysis. | Methods / CUT&Tag |
@@ -4052,7 +4066,7 @@ Nature Genetics · 2026-07-24 · [DOI](https://doi.org/10.1038/s41588-026-02697-
 | Hail | Used HAIL alongside GATK GenotypeGVCFs in the Broad Joint Genotyping pipeline for the WES callset before downstream ancestry and sample/genotype/variant quality control. | Methods / Whole-exome sequencing (WES) |
 | KING | Genetic kinship and relatedness estimation. | Methods / Genotyping and imputation |
 | limma | Linear modelling and empirical-Bayes differential analysis. | Methods / Proteomic profiling / Seer Proteograph |
-| Picard | Alignment QC, duplicates and sequence processing. | Methods / Whole-exome sequencing (WES) |
+| Picard | Listed Picard 2.23.8 in the Broad Exome Germline Single Sample 3.0.0 workflow alongside GATK and SAMtools. | Methods / Whole-exome sequencing (WES) |
 | REGENIE | Ran REGENIE 4.0 pQTL GWAS for 5768 protein groups using separate imputed/WES step-2 sets. Step 1 used common high-coverage genotyped or sequenced markers with stated LD pruning, and sex/age/ancestry/20-PC covariates. | Methods / Genome-wide association analysis |
 | SAMtools | The exome workflow listed SAMtools, Picard and GATK HaplotypeCaller for preprocessing and calling. | Methods / Whole-exome sequencing (WES) |
 | SuSiE | Bayesian fine-mapping and credible sets. | Methods / Integrated statistical fine-mapping and novelty assignment |
@@ -4094,7 +4108,7 @@ Nature Genetics · 2025-10-20 · [DOI](https://doi.org/10.1038/s41588-025-02344-
 | fgsea | Computed gene–perturbation-score Pearson correlations among 3,000 variable genes, retained genes with correlation Q below 0.05, and ran fgsea on their correlation ranks with set sizes 15–500 and 100,000 permutations using Hallmark and C7 resources. | Methods / Gene pathway enrichment analysis |
 | Harmony | Harmony controlled donor and batch effects with a theta of one for each variable. The authors used the first 20 corrected PCs to derive continuous and cell-type-specific perturbation scores. | Methods / Single-cell mRNA quality control |
 | PEER | Latent confounder estimation. | Methods / Prioritizing eQTLs in PBMCs bulk expression profiles |
-| Picard | Alignment QC, duplicates and sequence processing. | Methods / Genotype quality control |
+| Picard | Used Picard tools to lift QC-passing variants to hg38 for eQTL mapping. | Methods / Genotype quality control |
 | PLINK | Used for genetic principal components. | Methods / Genotype quality control |
 | SNPRelate | Genotype principal component analysis on508883 variants previously selected with PLINK indep-pairwise in the IAV perturbation cohort. Genotype principal component analysis on292681 variants previously selected with PLINK indep-pairwise in the CA/PA/MTB perturbation cohort. | Methods / Genotype quality control |
 
@@ -4173,7 +4187,7 @@ American Journal of Human Genetics · 2025-12-29 · [DOI](https://doi.org/10.101
 | CADD | Variant deleteriousness annotation. | Subjects and methods / In silico prediction |
 | Cutadapt | Adapter trimming. | Subjects and methods / Methylome analysis and episignature |
 | FastQC | Sequencing read quality assessment. | Subjects and methods / Methylome analysis and episignature |
-| Picard | Alignment QC, duplicates and sequence processing. | Subjects and methods / Methylome analysis and episignature |
+| Picard | Marked duplicates using MarkDuplicates on human bisulfite alignments before methylation calling. | Subjects and methods / Methylome analysis and episignature |
 | REVEL | Missense variant effect prediction. | Subjects and methods / In silico prediction |
 
 XML SHA-256: `3297efcf4433f0becf763eb048427d5928cc3c7d18aef51e55d7d9c5318f3a67`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -4199,7 +4213,7 @@ American Journal of Human Genetics · 2025-12-23 · [DOI](https://doi.org/10.101
 | DESeq2 | Used DESeq2 median-of-ratios normalization before estimating unwanted technical variation with SVA and residualizing expression values. | Subjects, material, and methods / RNA-sequencing analysis |
 | GATK | Variant discovery and recalibration. | Subjects, material, and methods / Whole-exome sequencing |
 | GEMMA | Mixed-model association or variance components. | Subjects, material, and methods / Single-variant analysis |
-| Picard | Alignment QC, duplicates and sequence processing. | Subjects, material, and methods / Whole-exome sequencing |
+| Picard | Used CollectHsMetrics to assess target exome coverage. Required at least 70% of the exome to reach 10-fold coverage for inclusion. | Subjects, material, and methods / Whole-exome sequencing |
 | PLINK | Used Plink v.1.9.0 to QC previously generated genome-wide SNV genotypes in 163 samples: --geno<=0.02, --mind<=0.02, MAF>=0.01 and a heterozygosity deviation rule. The retained variants underwent a separate GEMMA mixed-model GWAS. | Subjects, material, and methods / Genome-wide association analysis |
 | PLINK 2 | Used Plink v.2.0.0 to subset and QC exome SNVs. Common-variant QC reports --mind<=0.1, --geno<=0.05, HWE=1e-6, MAF>=0.01 and a heterozygosity deviation rule. Rare-SNV QC uses the same missingness limits and MAF<0.01 before separate gene-based analysis. | Subjects, material, and methods / Whole-exome sequencing |
 | SKAT-O | Adaptive burden/kernel rare-variant testing. | Subjects, material, and methods / Gene-based association analysis |
@@ -4258,7 +4272,7 @@ American Journal of Human Genetics · 2024-11-25 · [DOI](https://doi.org/10.101
 | GATK | Variant discovery and recalibration. | Material and methods / Data processing for population genomics analyses with WGS samples |
 | IMPUTE | Genotype imputation. | Material and methods / Imputation |
 | KING | Genetic kinship and relatedness estimation. | Material and methods / Data processing for population genomics analyses with WGS samples |
-| Picard | Alignment QC, duplicates and sequence processing. | Material and methods / Data processing for population genomics analyses with WGS samples |
+| Picard | Marked duplicates with Picard after BWA alignment and clonal-read removal with samblaster. | Material and methods / Data processing for population genomics analyses with WGS samples |
 | PLINK | Used for genotype quality control. | Material and methods / Population genomic analyses |
 | SAMtools | After human alignment preprocessing, SAMtools applied the mapping-quality cutoff of 20 before variant calling with GATK. | Material and methods / Data processing for population genomics analyses with WGS samples |
 | SHAPEIT | Used SHAPEIT5 with 1000 Genomes phase3 haplotypes for MSMC demographic analyses. Separately used phase_common_static with that reference before CHROMOPAINTER, and common-marker phasing of Armenian genomes before the IMPUTE5 imputation benchmark. | Material and methods / Population genomic analyses |
@@ -4305,7 +4319,7 @@ American Journal of Human Genetics · 2024-11-22 · [DOI](https://doi.org/10.101
 | limma | Linear modelling and empirical-Bayes differential analysis. | Methods / Power estimation of differential gene expression between osteoarthritis cartilage tissue grades |
 | Louvain | Grouped observations into communities using a neighborhood graph. | Methods / scRNA-seq of fetal tissues and preprocessing |
 | MAGMA | Used MAGMA1.10 gene-set enrichment of coexpression modules against osteoarthritis GWAS,with GRCh37 and35kb-upstream/10kb-downstream windows; applied FDR across modules and traits. | Methods / Functional characterization of co-expression modules |
-| Picard | Alignment QC, duplicates and sequence processing. | Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing |
+| Picard | Reported optical duplicate marking with Picard Tools and dupRadar during RNA-seq QC. | Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing |
 | RSEM | Described RSEM processing of STAR alignment files against the transcriptome and aggregation of RSEM gene-level results with the GTEx aggregate_rsem_results.py workflow. | Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing |
 | RSeQC | RNA-seq quality metrics. | Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing |
 | Scanpy | Used for marker or differential-expression analysis; cell annotation; exploratory representation. | Methods / scRNA-seq data from osteoarthritis cartilage |
@@ -4416,7 +4430,7 @@ American Journal of Human Genetics · 2025-12-02 · [DOI](https://doi.org/10.101
 | LDSC | Used for SNP heritability estimation; annotation-stratified genetic enrichment. | Material and methods / Heritability enrichment in cell-type peaks |
 | Louvain | Grouped observations into communities using a neighborhood graph. | Material and methods / Nuclei filtering and cell-type annotation |
 | MACS | Called cell-type ATAC peaks with the dated MACS2 2016-02-15 release on merged donor pseudobulk BED reads using no model, shift -100, extension 200, q-value 0.05 and keep-all duplicates. The paper explicitly retained same-location reads from different nuclei after prior nucleus-level deduplication. | Material and methods / Cell-type accessible chromatin regions |
-| Picard | Alignment QC, duplicates and sequence processing. | Material and methods / Identification of singlet droplets and donor deconvolution |
+| Picard | Used ReorderSam to align chromosome order in filtered BAMs to the VCF order before genotype-based donor assignment. | Material and methods / Identification of singlet droplets and donor deconvolution |
 | SAMtools | The first procedure selected STAR alignments with MAPQ 255. A separate procedure removed flagged alignments, required qualifying pairs and pooled donor BAMs within cell type before peak calling. | Material and methods / Identification of singlet droplets and donor deconvolution |
 | Seurat | Single-cell QC, normalization, integration, clustering or annotation. | Material and methods / Nuclei filtering and cell-type annotation |
 | Signac | Used Signac to quantify accessibility over bulk ATAC-derived peaks in 138 individuals and to support nuclei QC, including fragments in peaks and TSS enrichment using EnsDb.Hsapiens.v86 annotations. | Material and methods / Nuclei filtering and cell-type annotation |
@@ -4508,7 +4522,7 @@ American Journal of Human Genetics · 2024-11-01 · [DOI](https://doi.org/10.101
 | LDSC | Used for SNP heritability estimation; annotation-stratified genetic enrichment. | Methods / Prioritizing adipose cell types based on enriched heritability of abdominal obesity |
 | Louvain | Grouped observations into communities using a neighborhood graph. | Methods / Processing of SAT snRNA-seq data in KOBS |
 | Minimac | Used Michigan Imputation Server/Eagle 2.4/Minimac4 with HRC r1.1 (2016) for KOBS genotype imputation after allele/duplicate checks; separate METSIM data usedTOPMed server/Eagle 2.4/Minimac4 with TOPMed r2. Post-imputation QC excluded R2 < 0.3. | Methods / Genotype quality control and imputation in KOBS, RYSA, and METSIM |
-| Picard | Alignment QC, duplicates and sequence processing. | Methods / SAT bulk RNA-seq data from the BMI-discordant MZ twin cohort |
+| Picard | Obtained RNA-seq QC metrics with Picard. Converted UK Biobank genotypes from hg19 to hg38 for LD and haplotype analyses, including a chromosome 1 analysis. | Methods / SAT bulk RNA-seq data from the BMI-discordant MZ twin cohort |
 | PLINK | Used for genotype quality control. | Methods / Genotype quality control and imputation in KOBS, RYSA, and METSIM |
 | Seurat | Single-cell QC, normalization, integration, clustering or annotation. | Methods / Processing of SAT snRNA-seq data in KOBS |
 | SIFT | Read SIFT deleteriousness predictions for rs10494217 through the VEP-based transcript interpretation, including a low-confidence prediction for one transcript. | Results / Identification of an abdominal obesity GWAS missense variant within a unique adipocyte marker gene |
@@ -4685,6 +4699,7 @@ American Journal of Human Genetics · 2024-10-02 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| Picard | Used PicardTools 1.1 to remove duplicate genomic reads. Used PicardTools 1.139 with STAR and RNA-SeQC to collect technical covariates for expression analysis. | Subjects and methods / Variant identification |
 | BWA | BWA-MEM mapped cleaned DNA reads to hg19/GRCh37 before mapping-quality and duplicate filtering for variant identification. | Subjects and methods / Variant identification |
 | coloc | Shared-signal colocalization analysis. | Subjects and methods / Colocalization |
 | FastQC | Sequencing read quality assessment. | Subjects and methods / Data quality control |
@@ -4796,7 +4811,7 @@ American Journal of Human Genetics · 2026-05-01 · [DOI](https://doi.org/10.101
 | GATK | Variant discovery and recalibration. | Methods / Variant calling |
 | Hail | Reports ES/WGS processing using GATK or Hail; the outlined pipeline separately names BWA-MEM alignment, Picard duplicate marking and GATK recalibration, gVCF calling, joint genotyping and VQSR. | Methods / Variant calling |
 | LOFTEE | Used LOFTEE v1.04 with VEP105 to classify protein-truncating variants as high- or low-confidence loss-of-function calls before hierarchical variant categorization. | Methods / Variant annotation |
-| Picard | Alignment QC, duplicates and sequence processing. | Methods / Variant calling |
+| Picard | Marked duplicate reads with Picard during genome processing before GATK base-quality recalibration and variant calling. | Methods / Variant calling |
 | REGENIE | Used SAIGE or REGENIE to test ancestry-stratified recessive gene burdens with age/sex/interactions/PC covariates, RINT quantitative traits and Firth correction below P=0.01 for binary traits. Gene-phenotype tests required at least five bi-allelic carriers; matching additive tests used the same available gene universe. | Methods / Association analysis |
 | REVEL | Missense variant effect prediction. | Methods / Variant annotation |
 | SAIGE | Tested supplied recessive burdens with SAIGE or REGENIE per ancestry/subcohort,and subsequently tested additive burdens for genes with available recessive summaries. | Methods / Association analysis |
@@ -4904,7 +4919,7 @@ American Journal of Human Genetics · 2025-09-11 · [DOI](https://doi.org/10.101
 | GCTA-COJO | LD-adjusted conditional or joint GWAS analysis. | Subjects and methods / Genetic validation: GWAS |
 | GATK | Variant discovery and recalibration. | Subjects and methods / Other mLOY estimation methods in TCGA |
 | GCTA | Used for LD-based variant selection; genetic association analysis; conditional or joint association analysis. | Subjects and methods / Genetic validation: GWAS |
-| Picard | Alignment QC, duplicates and sequence processing. | Subjects and methods / Exome coverage downsampling |
+| Picard | Ran DownsampleSam through GATK 4.4.0.0 on exome CRAMs at three retention fractions. Picard appears in the linked tool documentation. | Subjects and methods / Exome coverage downsampling |
 | PLINK 2 | Used for LD-based variant selection. | Subjects and methods / Genetic validation: GWAS |
 | REGENIE | Ran REGENIE in two steps: ridge whole-genome predictors on 611713 variants, then association on 9607831 imputed variants with age, ever-smoking, batch, WES release and ten PCs. | Subjects and methods / Genetic validation: GWAS |
 | SNPRelate | snpgdsLDpruning generated a set of 149605 SNPs used by PLINK2 for principal components in European-ancestry men. | Subjects and methods / Genetic validation: GWAS |
@@ -4933,7 +4948,7 @@ American Journal of Human Genetics · 2025-09-09 · [DOI](https://doi.org/10.101
 | --- | --- | --- |
 | Integrative Genomics Viewer (IGV) | Visualized fibroblast RNA-seq alignments in IGV after STAR alignment to GRCh38/hg38 and aggregation into a Picard BAM file,including cultures with and without cycloheximide treatment. | Material and methods / RNA sequencing of human fibroblasts (family B) |
 | Leiden | Grouped observations into communities using a neighborhood graph. | Material and methods / Ascertainment, ES or GS, and bioinformatic analysis |
-| Picard | Alignment QC, duplicates and sequence processing. | Material and methods / RNA sequencing of human fibroblasts (family B) |
+| Picard | Described demultiplexed RNA-seq data aggregated into one Picard BAM per sample before visualization. | Material and methods / RNA sequencing of human fibroblasts (family B) |
 | STAR | Splice-aware bulk RNA read alignment and optional raw gene counts. | Material and methods / RNA sequencing of human fibroblasts (family B) |
 
 XML SHA-256: `64d88796d3092074bbe981603650af6fe01a645bbd7dadd282c7e13b8600aeb2`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -5461,7 +5476,7 @@ Nature Genetics · 2026-07-21 · [DOI](https://doi.org/10.1038/s41588-026-02682-
 | minimap2 | Aligned high-quality long reads to cucumber genome assemblies with minimap2 2.17-r941 as an assembly-integrity assessment. | Methods / Long-read sequencing, assembly and quality assessment |
 | PAL2NAL | Used PAL2NAL with ClustalW2 to prepare homolog-pair alignments for PAML CODEML Ka/Ks analysis within syntenic gene families. | Methods / Syntenic gene family analyses |
 | pbmm2 | PacBio read alignment. | Methods / SV-based graph pangenome construction and SV genotyping |
-| Picard | Alignment QC, duplicates and sequence processing. | Methods / SNP and InDel calling of 422 accessions |
+| Picard | Removed duplicate reads after BWA alignment in the cucumber variant pipeline, before variant calling with GATK. | Methods / SNP and InDel calling of 422 accessions |
 | PLINK | Used for LD-based variant selection. | Methods / RNA-seq, eQTL and TWAS analysis |
 | RepeatMasker | Annotated genome repeats using RepeatMasker4.1.2-p1 with homology evidence from RepBase20180823 after RepeatModeler2.0.3 library construction; downstream gene annotation filtered transcripts overlapping repeats by more than20%. | Methods / Repeat and protein-coding gene annotations |
 | Sniffles | Called structural variants with Sniffles 2.3.2 on minimap2 alignments of HiFi and CLR accessions, as one of four read-based callers in an SV graph-pangenome workflow. | Methods / SV-based graph pangenome construction and SV genotyping |

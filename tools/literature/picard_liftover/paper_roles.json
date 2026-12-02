@@ -1,0 +1,212 @@
+{
+  "P007": {
+    "role": "Duplicate removal in two assays",
+    "edition": "3.0.0 and 2.18.27",
+    "use_summary": "Removed duplicate ATAC-seq and CUT&Tag reads with MarkDuplicates 3.0.0. The allele-specific expression analysis used Picard 2.18.27 with RANDOM duplicate scoring.",
+    "scope": "The mark/remove adapter uses 3.5.0. RANDOM scoring and both historical editions need separate comparisons."
+  },
+  "P013": {
+    "role": "Assay-specific removal of duplicates",
+    "edition": null,
+    "use_summary": "Applied MarkDuplicates to remove duplicate reads, retaining duplicates for the MNase-seq and RNA-seq assays. SAMtools merged replicates.",
+    "scope": "Apply removal only to assays for which the authors removed duplicates."
+  },
+  "P016": {
+    "role": "Flag duplicates for SAMtools",
+    "edition": null,
+    "use_summary": "Identified PCR duplicates with Picard. SAMtools removed the marked reads and applied the mapping-quality filter.",
+    "scope": "The two programs have separate roles. The Picard edition and command were unreported."
+  },
+  "P020": {
+    "role": "ChIP-seq duplicate marking",
+    "edition": "2.19.0",
+    "use_summary": "Marked duplicates with MarkDuplicates after BWA alignment and a MAPQ threshold of 20, before peak calling.",
+    "scope": "Peak calling and the mapping-quality filter are separate operations."
+  },
+  "P027": {
+    "role": "RNA alignment deduplication",
+    "edition": "2.18.7",
+    "use_summary": "Removed PCR duplicates with MarkDuplicates after STAR alignment.",
+    "scope": "The source gives the historical edition. The 3.5.0 adapter covers coordinate-sorted inputs."
+  },
+  "P044": {
+    "role": "CUT&Tag duplicate removal",
+    "edition": "2.25.5",
+    "use_summary": "Removed duplicate alignments after Bowtie 2 mapping, before deepTools coverage tracks and MACS2 peaks.",
+    "scope": "The paper gives the edition and purpose. The Picard subcommand is unspecified."
+  },
+  "P045": {
+    "role": "Variant liftover to GRCh38",
+    "edition": "3.1.1",
+    "use_summary": "Lifted per-chromosome, dbSNP-annotated human variants using LiftoverVcf and the UCSC hg19ToHg38 chain. Removed positions that changed chromosomes.",
+    "scope": "Use the source-to-target chain and matching target FASTA. The optional same-contig filter compares literal contig names and retains excluded records for inspection."
+  },
+  "P050": {
+    "role": "Alignment processing in a sequencer workflow",
+    "edition": null,
+    "use_summary": "Attributed duplicate processing and merged BAMs to Picard within an nf-core workflow.",
+    "scope": "The edition, subcommands and merge or duplicate settings are unspecified."
+  },
+  "P053": {
+    "role": "Methylome BAM processing and QC",
+    "edition": "3.0.0",
+    "use_summary": "Listed Picard alongside SAMtools for alignment-file processing and quality control in the cross-species methylome pipeline.",
+    "scope": "The paragraph does not assign individual QC subcommands to Picard."
+  },
+  "P061": {
+    "role": "Mouse-brain methylome BAM QC",
+    "edition": "3.0.0",
+    "use_summary": "Used Picard with SAMtools for BAM processing and QC before methylome profile generation and chromatin contact calling.",
+    "scope": "The source names the release and workflow stage. The individual Picard commands are unspecified."
+  },
+  "P073": {
+    "role": "Cell-barcode and UMI deduplication",
+    "edition": null,
+    "use_summary": "Used MarkDuplicates with cell barcodes and UMI tags for splicing quantification after STARsolo and WASP filtering.",
+    "scope": "The paper does not give tag names or full flags. Coordinate-only marking does not establish this barcode-aware workflow."
+  },
+  "P089": {
+    "role": "Mutation-analysis duplicate marking",
+    "edition": "2.23.9",
+    "use_summary": "Marked duplicates in coordinate-sorted, human-aligned reads to prepare BAMs for mutation identification.",
+    "scope": "The reported version and downstream mutation workflow require separate validation."
+  },
+  "P102": {
+    "role": "Plant chromatin-read deduplication",
+    "edition": "2.19",
+    "use_summary": "Removed PCR duplicates from reads mapped to two plant genomes before ATAC-seq and ChIP-seq peak calling.",
+    "scope": "The source gives the release as 2.19. Peak calling used MACS2."
+  },
+  "P107": {
+    "role": "Variant liftover to GRCh37 for FUMA",
+    "edition": "3.1.1",
+    "use_summary": "After VEP 112 assigned rsIDs, used LiftoverVcf 3.1.1 to lift variants to GRCh37. Removed variants without an rsID or a successful conversion before FUMA.",
+    "scope": "Lift with the chain directed toward GRCh37. The optional rsID filter checks identifiers already present in the VCF. VEP annotation and FUMA remain separate."
+  },
+  "P124": {
+    "role": "Exclude duplicate chromatin alignments",
+    "edition": "1.130",
+    "use_summary": "Excluded duplicate reads with MarkDuplicates after removal of alignments overlapping the ENCODE blacklist.",
+    "scope": "Genome blacklist exclusion was a BEDTools operation. The historical Picard edition is unqualified."
+  },
+  "P132": {
+    "role": "Cohort-specific duplicate processing",
+    "edition": "2.20.3 and 1.117",
+    "use_summary": "Marked duplicates with 2.20.3 before GATK base recalibration in one workflow. A separate workflow removed duplicates with 1.117 after alignment and indel realignment.",
+    "scope": "Keep cohorts, versions, and mark versus remove decisions distinct."
+  },
+  "P133": {
+    "role": "Chromatin mark and remove duplicates",
+    "edition": "2.25.1 in one workflow",
+    "use_summary": "Removed duplicates with MarkDuplicates 2.25.1 in one chromatin workflow. Another explicitly set REMOVE_DUPLICATES=true after SAMtools sorting.",
+    "scope": "The published switch requests physical removal. The second paragraph does not give an edition."
+  },
+  "P137": {
+    "role": "Unmapped BAM conversion and alignment merge",
+    "edition": "2.20.3",
+    "use_summary": "Exported FASTQs with SamToFastq and restored the unmapped BAM metadata using MergeBamAlignment after BWA-MEM alignment and before fgbio UMI grouping.",
+    "scope": "Both original Picard operations and the fgbio grouping step remain distinct from mark/remove and liftover."
+  },
+  "P139": {
+    "role": "Mark duplicates before allele counting",
+    "edition": "2.17.8",
+    "use_summary": "Marked duplicates after BWA-MEM alignment on GRCh37, before allele counts were obtained with FreeBayes.",
+    "scope": "Picard supplied duplicate marking. FreeBayes supplied allele counts."
+  },
+  "P146": {
+    "role": "Duplication statistics after biobambam",
+    "edition": "1.131",
+    "use_summary": "Computed duplicate statistics with Picard after biobambam marked PCR duplicates. A second passage cited the Picard SAM flag reference when explaining filters.",
+    "scope": "The statistical command was unspecified. Reading the flag documentation adds no separate Picard execution."
+  },
+  "P159": {
+    "role": "Sample-level alignment processing",
+    "edition": "1.98 and 1.114",
+    "use_summary": "Used MarkDuplicates 1.98 and 1.114 alongside GATK IndelRealigner during sample-level alignment processing against hs37d5.",
+    "scope": "Exact per-sample version assignments and duplicate settings require additional evidence."
+  },
+  "P163": {
+    "role": "FASTQ generation and ChIP duplicate removal",
+    "edition": "2.17.1 for FASTQ generation",
+    "use_summary": "Used Picard tools 2.17.1 to generate FASTQs. A separate classical ChIP workflow used Picard to remove duplicates before spike-in normalization.",
+    "scope": "The source does not name the FASTQ-generation subcommand or the duplicate-removal edition."
+  },
+  "P168": {
+    "role": "Exome pipeline preprocessing",
+    "edition": "2.23.8",
+    "use_summary": "Listed Picard 2.23.8 in the Broad Exome Germline Single Sample 3.0.0 workflow alongside GATK and SAMtools.",
+    "scope": "The source provides the pipeline and software versions without individual Picard commands."
+  },
+  "P170": {
+    "role": "Genotype coordinate conversion to hg38",
+    "edition": null,
+    "use_summary": "Used Picard tools to lift QC-passing variants to hg38 for eQTL mapping.",
+    "scope": "The edition, command and chain are unspecified. Use study-matched references before attributing a specific conversion."
+  },
+  "P174": {
+    "role": "Bisulfite alignment duplicate marking",
+    "edition": null,
+    "use_summary": "Marked duplicates using MarkDuplicates on human bisulfite alignments before methylation calling.",
+    "scope": "BWA-meth produced the alignments and MethylDackel extracted methylation calls separately."
+  },
+  "P176": {
+    "role": "Exome hybrid-selection coverage",
+    "edition": null,
+    "use_summary": "Used CollectHsMetrics to assess target exome coverage. Required at least 70% of the exome to reach 10-fold coverage for inclusion.",
+    "scope": "The original capture panel and target intervals matter. Alignment summary metrics do not implement CollectHsMetrics."
+  },
+  "P180": {
+    "role": "Mark duplicates in population sequencing",
+    "edition": "2.12.1",
+    "use_summary": "Marked duplicates with Picard after BWA alignment and clonal-read removal with samblaster.",
+    "scope": "The source assigns clonal-read removal to samblaster and marking to Picard."
+  },
+  "P182": {
+    "role": "Optical duplicate assessment in cartilage RNA-seq",
+    "edition": null,
+    "use_summary": "Reported optical duplicate marking with Picard Tools and dupRadar during RNA-seq QC.",
+    "scope": "Read-name conventions and instrument pixel distance are necessary to interpret optical counts. The paper omits the edition and settings."
+  },
+  "P187": {
+    "role": "Reorder chromosome dictionary for donor assignment",
+    "edition": null,
+    "use_summary": "Used ReorderSam to align chromosome order in filtered BAMs to the VCF order before genotype-based donor assignment.",
+    "scope": "Dictionary reordering and coordinate sorting are distinct operations. ReorderSam remains pending."
+  },
+  "P192": {
+    "role": "RNA QC and genotype coordinate conversion",
+    "edition": null,
+    "use_summary": "Obtained RNA-seq QC metrics with Picard. Converted UK Biobank genotypes from hg19 to hg38 for LD and haplotype analyses, including a chromosome 1 analysis.",
+    "scope": "The source names neither a QC subcommand nor the liftover edition or chain. Eagle phasing followed the conversion."
+  },
+  "P203": {
+    "role": "Brain-QTL duplicate removal and RNA QC",
+    "edition": "1.1 and 1.139 as printed",
+    "use_summary": "Used PicardTools 1.1 to remove duplicate genomic reads. Used PicardTools 1.139 with STAR and RNA-SeQC to collect technical covariates for expression analysis.",
+    "scope": "The two printed editions apply to different workflows. The RNA QC subcommands are unspecified."
+  },
+  "P210": {
+    "role": "Biobank duplicate marking",
+    "edition": null,
+    "use_summary": "Marked duplicate reads with Picard during genome processing before GATK base-quality recalibration and variant calling.",
+    "scope": "The source describes a separate lift for one cohort without attributing that lift to Picard."
+  },
+  "P216": {
+    "role": "GATK-hosted DownsampleSam",
+    "edition": "GATK 4.4.0.0",
+    "use_summary": "Ran DownsampleSam through GATK 4.4.0.0 on exome CRAMs at three retention fractions. Picard appears in the linked tool documentation.",
+    "scope": "Credit this execution to the GATK host. A standalone Picard run is unconfirmed."
+  },
+  "P218": {
+    "role": "Aggregated sample BAM description",
+    "edition": null,
+    "use_summary": "Described demultiplexed RNA-seq data aggregated into one Picard BAM per sample before visualization.",
+    "scope": "This is a file and workflow description. The paper names no executable or merge subcommand."
+  },
+  "P248": {
+    "role": "Cucumber duplicate read removal",
+    "edition": "1.118",
+    "use_summary": "Removed duplicate reads after BWA alignment in the cucumber variant pipeline, before variant calling with GATK.",
+    "scope": "The historical Picard edition and the downstream variant calls are separate validation targets."
+  }
+}
