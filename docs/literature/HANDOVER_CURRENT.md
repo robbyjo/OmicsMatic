@@ -2,12 +2,17 @@
 
 The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and
 AJHG (75). Of 2,766 paper–tool records, 2,359 have individually reviewed sources
-and 407 await review. There are **216 tool families with validated operations**,
-including 41 native Java implementations and 175 upstream integrations.
-The inventory lists 460 named tool labels, including 225 missing labels.
-[Catalog and counts](omics-2023-2026/README.md) · [Effective registry](autocomplete/REGISTRY.json)
+and 407 await review. There are **217 tool families with validated operations**,
+including 41 native Java implementations and 176 upstream integrations.
+The inventory lists 460 named tool labels, including 224 missing labels.
+[Catalog and counts](omics-2023-2026/README.md) · [Effective registry](softimpute/REGISTRY.json)
 
-AutoComplete 1.0.0 can now fit phenotype imputations, retain separate bootstrap draws and export numeric models for reuse in Java. The direct comparison used 200,000 simulated participants for fitting and 100,000 for prediction. Across the 15 target traits, 467,400 cells needed imputation. Two studies ran AutoComplete. The LTPI paper discussed it and ran SoftImpute. SoftImpute has three source-reviewed uses and awaits implementation. Next qualify its ALS solver and the fivefold and tenfold penalty-selection profiles. Permission to use the Pageant SSH key provides access to the reference bucket. The four AutoComplete source references have generation-specific full readbacks.
+SoftImpute supports the depression study’s archived ALS wrapper, fivefold and tenfold penalty selection and fixed-penalty fits. The original tenfold fit across 100 penalties matched the study wrapper on 160 simulated participants. The native Java SVD matched direct CRAN predictions on a second panel of 5,000 participants and 15 traits. The family counts once among upstream integrations because the study’s ALS workflow uses R. For GWAS, check the output scale and read the rank and convergence warnings. The private study matrices and the original participant-level associations remain outstanding.
+[Command and required actions](../softimpute.md) · [Comparisons](softimpute/QUALIFICATION.json) · [Three study roles](softimpute/SOURCE-ROLES.json)
+
+For the next high-impact review, resolve the ten Space Ranger paper records against the authors’ actual commands, releases and data reuse. Check current upstream availability before selecting an execution profile. The 17 FACSDiva and 12 bcl2fastq records already have documented instrument or runtime dependencies.
+
+AutoComplete 1.0.0 can fit phenotype imputations, retain separate bootstrap draws and export numeric models for reuse in Java. The direct comparison used 200,000 simulated participants for fitting and 100,000 for prediction. Across the 15 target traits, 467,400 cells needed imputation. Two studies ran AutoComplete. The LTPI paper discussed it and ran SoftImpute. Permission to use the Pageant SSH key provides access to the reference bucket. The four AutoComplete source references have generation-specific full readbacks.
 [Command and warnings](../autocomplete.md) · [Comparisons](autocomplete/QUALIFICATION.json) · [Reference restore](autocomplete/REFERENCE-GCS.json)
 
 Removing the AutoComplete build, private validation runtime, generated fits and verified local reference copies increased free space by 2,442,104,832 bytes. The installer, numeric model reader, comparison scripts and generation-specific recovery instructions are on GitHub. [Cleanup receipt](autocomplete/CLEANUP.json)

@@ -43708,13 +43708,13 @@
     "name": "SoftImpute",
     "pattern": "(?<!\\w)soft[- ]?impute(?!\\w)",
     "role": "Regularized low-rank phenotype imputation",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "SoftImpute was used for regularized low-rank phenotype imputation in three papers. The ALS solver and paper-specific penalty tuning remain pending.",
-    "implementation_source": null,
-    "implementation_scope": "SoftImpute was used for regularized low-rank phenotype imputation in three papers. The ALS solver and paper-specific penalty tuning remain pending.",
-    "implementation_status": "missing",
-    "validation_note": "Awaiting solver and tuning comparisons.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/SoftImputeCli.java",
+    "coverage_note": "The original depression-study ALS wrapper, fivefold and tenfold observed-cell tuning, fixed-penalty R fits, and native Java soft-thresholded SVD are available.",
+    "implementation_source": "src/main/java/org/jlinalg/cli/SoftImputeCli.java",
+    "implementation_scope": "The original depression-study ALS wrapper, fivefold and tenfold observed-cell tuning, fixed-penalty R fits, and native Java soft-thresholded SVD are available.",
+    "implementation_status": "upstream-adapter-validated",
+    "validation_note": "The 100-penalty study fit, two outer masking experiments and fivefold and tenfold held-out comparisons matched original R software. The native SVD was independently compared on the public panel.",
     "paper_count": 3,
     "papers": [
       "P115",
@@ -43722,10 +43722,11 @@
       "P147"
     ],
     "paper_role_coverage": {
-      "P115": "The ALS fit, missingness-pattern validation and latent factors require separate comparisons.",
-      "P118": "The comparator and its fivefold tuning profile remain pending.",
-      "P147": "The SoftImpute fit and tenfold parameter selection remain pending."
+      "P115": "The published ALS wrapper, adaptive penalty path, standardized latent factors and outer copy or random masks were compared on public simulated traits. The private 217-trait matrix, factor interpretation and GWAS remain open.",
+      "P118": "Fivefold penalty tuning and the reported fixed lambda of 108 are supported. The study did not give the complete grid or fold assignments. The comparison used public simulated participants.",
+      "P147": "Tenfold observed-cell mean squared error tuning was compared with direct R fits. The cited repository contains PRS analyses. The LTPI study’s original fold assignments, penalties and EHR cohorts remain unavailable here."
     },
-    "source_role_qualification": "docs/literature/autocomplete/SOFTIMPUTE-SOURCE-ROLES.json"
+    "source_role_qualification": "docs/literature/softimpute/SOURCE-ROLES.json",
+    "workflow_qualification": "docs/literature/softimpute/QUALIFICATION.json"
   }
 ]

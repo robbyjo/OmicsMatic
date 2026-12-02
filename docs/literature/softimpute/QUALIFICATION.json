@@ -1,0 +1,176 @@
+{
+  "packaged_jar_sha256": "c55820d9752a61c9daf5f152edd737f5c0da7ee814df4700b973100915505e63",
+  "wrapper_sha256": "958f8728841d886581c7852e48a526b4323e3f39058605f31e0155049a04c775",
+  "reference_sha256": "477b123b00f58be96ad835529bfadabc7152a49f9b214bb79fde487f4f2b09f9",
+  "public_simulated_participants": 160,
+  "traits": [
+    "age",
+    "sex",
+    "neuroticismscore.baseline",
+    "LifetimeMDD",
+    "GPpsy",
+    "SelfRepDep",
+    "ICD10Dep"
+  ],
+  "comparisons": {
+    "mdd": {
+      "cells": 1120,
+      "selected_lambda": 2.3108173814584205,
+      "filled": 270,
+      "rank": 6,
+      "max_absolute_completed_error": 0.0,
+      "max_absolute_factor_product_error": 0.0,
+      "penalties": 100,
+      "max_absolute_loss_curve_error": 0.0
+    },
+    "copy": {
+      "cells": 1120,
+      "selected_lambda": 13.983960467020195,
+      "filled": 348,
+      "rank": 0,
+      "max_absolute_completed_error": 0.0,
+      "max_absolute_factor_product_error": 0.0,
+      "penalties": 8,
+      "max_absolute_loss_curve_error": 0.0,
+      "outer_hidden": 78
+    },
+    "random": {
+      "cells": 1120,
+      "selected_lambda": 14.21224978375838,
+      "filled": 297,
+      "rank": 0,
+      "max_absolute_completed_error": 0.0,
+      "max_absolute_factor_product_error": 0.0,
+      "penalties": 8,
+      "max_absolute_loss_curve_error": 0.0,
+      "outer_hidden": 27
+    },
+    "cv5": {
+      "cells": 1120,
+      "selected_lambda": 2.0,
+      "filled": 270,
+      "rank": 3,
+      "max_absolute_completed_error": 0.0,
+      "max_absolute_factor_product_error": 0.0,
+      "penalties": 4,
+      "max_absolute_loss_curve_error": 0.0,
+      "folds": 5,
+      "heldout_observations": 850
+    },
+    "cv10": {
+      "cells": 1120,
+      "selected_lambda": 2.0,
+      "filled": 270,
+      "rank": 3,
+      "max_absolute_completed_error": 0.0,
+      "max_absolute_factor_product_error": 0.0,
+      "penalties": 4,
+      "max_absolute_loss_curve_error": 0.0,
+      "folds": 10,
+      "heldout_observations": 850
+    },
+    "cv5scaled": {
+      "cells": 1120,
+      "selected_lambda": 8.0,
+      "filled": 270,
+      "rank": 3,
+      "max_absolute_completed_error": 0.0,
+      "max_absolute_factor_product_error": 0.0,
+      "penalties": 4,
+      "max_absolute_loss_curve_error": 0.0,
+      "folds": 5,
+      "heldout_observations": 850,
+      "fold_specific_scales_compared": 35
+    },
+    "als-fixed": {
+      "cells": 1120,
+      "selected_lambda": 108.0,
+      "filled": 270,
+      "rank": 0,
+      "max_absolute_completed_error": 0.0,
+      "max_absolute_factor_product_error": 0.0
+    },
+    "svd-plain": {
+      "cells": 1120,
+      "selected_lambda": 2.0,
+      "filled": 270,
+      "rank": 3,
+      "max_absolute_completed_error": 5.551115123125783e-15,
+      "max_absolute_factor_product_error": 1.176836406102666e-14
+    },
+    "svd-scaled": {
+      "cells": 1120,
+      "selected_lambda": 0.3,
+      "filled": 270,
+      "rank": 4,
+      "max_absolute_completed_error": 3.5083047578154947e-14,
+      "max_absolute_factor_product_error": 3.6415315207705135e-14
+    },
+    "svd-zero": {
+      "cells": 1120,
+      "selected_lambda": 1000000.0,
+      "filled": 270,
+      "rank": 0,
+      "max_absolute_completed_error": 4.884981308350689e-15,
+      "max_absolute_factor_product_error": 0.0
+    },
+    "svd-capped": {
+      "cells": 1120,
+      "selected_lambda": 1.0,
+      "filled": 270,
+      "rank": 6,
+      "max_absolute_completed_error": 5.564992910933597e-15,
+      "max_absolute_factor_product_error": 1.2656542480726785e-14
+    },
+    "larger-panel-svd": {
+      "cells": 75000,
+      "selected_lambda": 5.0,
+      "filled": 22767,
+      "rank": 4,
+      "max_absolute_completed_error": 5.465072838717333e-14,
+      "max_absolute_factor_product_error": 1.3100631690576847e-13
+    }
+  },
+  "negative_controls": {
+    "no-r": "skipped-dependency-unavailable",
+    "no-library": "skipped-dependency-unavailable",
+    "bad-profile-option": "failed",
+    "duplicate-lambda": "failed",
+    "invalid-scale": "failed",
+    "nonfinite-svd-java": "failed",
+    "nonfinite-fixed": "failed",
+    "repeat-id-svd-java": "failed",
+    "repeat-id-fixed": "failed",
+    "constant-svd-java": "failed",
+    "constant-fixed": "failed"
+  },
+  "r_runtime": [
+    "R version 4.6.1 (2026-06-24 ucrt)",
+    "softImpute 1.4.3",
+    "Matrix 1.7.5"
+  ],
+  "java_regression": {
+    "tests": 2,
+    "skipped": 0,
+    "errors": 0,
+    "failures": 0
+  },
+  "package_install": {
+    "windows_binary_sha256": "7080d323afc23bdaf199df8601a836ca43034c6bc489eca354e3c3e5f0645e37",
+    "cran_source_sha256": "3695447450e7b37980886d092135191d35ba1d719bcdd3a88164fd04c81eceb4",
+    "unavailable_status": "skipped-dependency-unavailable",
+    "compilation_qualified": false
+  },
+  "source_sha256_lf": {
+    "src/main/java/org/jlinalg/cli/SoftImputeCli.java": "d54fb20c4c02d0dad44a1e01050e4fe61ed1479d02a67406afd415bec4d6e6de",
+    "src/main/java/org/jlinalg/cli/SoftImputeSvd.java": "83652e84cc4b9c0d1f85498f011f79ea8ff07296937f445b7d261d6b137f5005",
+    "src/main/resources/org/jlinalg/omics/softimpute/driver.R": "e55b141ee8aa5f5f614e95f88ea729d1cf7cabc1615ed4e0578138b125b32b6f",
+    "src/main/resources/org/jlinalg/omics/softimpute/my_softImpute.R": "958f8728841d886581c7852e48a526b4323e3f39058605f31e0155049a04c775",
+    "src/test/java/org/jlinalg/cli/SoftImputeCliTest.java": "4dde55ad77a6a57c6925c4ecdc732954b3ce6f4b8f0f523691df0fc5f8984a2f",
+    "tools/literature/install_softimpute.py": "09341e966de52a79efe40b55b19e1ca9ea087668fa437ebf9cfc9ca806872700",
+    "tools/literature/softimpute/qualify.py": "9157a1912eb33c5cf50a2d0df79faf4b26282bdbe6abe73cb7aa6fad254bd390",
+    "tools/literature/softimpute/reference_fit.R": "dd74ca6e56315c976c233abde3ddf58e7041aa433e3ce18d86bcc7800397f8f8"
+  },
+  "cohort_scope": "The public simulated phenotype matrix supplies 160 participants across seven traits for the paper profiles and 5,000 participants across 15 traits for the larger native comparison. No private cohort or downstream association results were used.",
+  "qualify_environment": "Windows x64, Java 21 and R 4.6.1; the CRAN binary reports it was built under R 4.6.2."
+}

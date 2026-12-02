@@ -265,6 +265,8 @@ public final class JLinAlgCli {
             return SequenceToolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("sequence-tools"))
             return SequenceUtilsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("softimpute"))
+            return SoftImputeCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("autocomplete"))
             return AutoCompleteCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("haploreg"))
@@ -623,6 +625,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar sequence-qc --help
               java -jar omicsmatic-<version>.jar sequence-tools --help
               java -jar omicsmatic-<version>.jar alignment-tools --help
+              java -jar omicsmatic-<version>.jar softimpute --help
               java -jar omicsmatic-<version>.jar autocomplete --help
               java -jar omicsmatic-<version>.jar haploreg --help
               java -jar omicsmatic-<version>.jar hts-tools --help

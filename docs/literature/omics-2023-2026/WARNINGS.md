@@ -1,3 +1,17 @@
+# SoftImpute phenotype matrix completion
+
+250 papers · 217 validated tool families (41 native, 176 upstream) · 2,359 reviewed uses · 407 pending uses · 224 missing labels.
+
+The original depression-study ALS wrapper, fivefold and tenfold observed-cell tuning, fixed-penalty R fits, and native Java soft-thresholded SVD are available.
+
+**Warnings and required actions**
+
+Read WARNINGS.md. The study wrapper exports standardized phenotypes. Check the scale, upstream rank warnings and held-out cell counts before association testing. Skip R fits if the dependency cannot be installed.
+
+[Command and comparison results](../../softimpute.md)
+
+---
+
 # AutoComplete and SoftImpute phenotype imputation
 
 250 papers · 216 validated tool families (41 native, 175 upstream) · 2,359 reviewed uses · 407 pending uses · 225 missing labels.

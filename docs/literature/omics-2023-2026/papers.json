@@ -48919,7 +48919,7 @@
         "version_reported_near_name": null,
         "analysis_role": "Regularized low-rank phenotype imputation",
         "use_summary": "Fit the alternating least-squares method on 217 depression-related phenotypes, selected the nuclear-norm penalty by cross-validation and used the latent factors and imputed LifetimeMDD in downstream analyses.",
-        "implementation_scope_note": "The ALS fit, missingness-pattern validation and latent factors require separate comparisons.",
+        "implementation_scope_note": "The published ALS wrapper, adaptive penalty path, standardized latent factors and outer copy or random masks were compared on public simulated traits. The private 217-trait matrix, factor interpretation and GWAS remain open.",
         "supporting_evidence": [
           {
             "section": "Results / Phenotype imputation increases effective sample size",
@@ -50268,7 +50268,7 @@
         "version_reported_near_name": null,
         "analysis_role": "Regularized low-rank phenotype imputation",
         "use_summary": "Compared SoftImpute with the nonlinear autoencoder for missing phenotypes. Used fivefold cross-validation to tune the nuclear-norm penalty.",
-        "implementation_scope_note": "The comparator and its fivefold tuning profile remain pending.",
+        "implementation_scope_note": "Fivefold penalty tuning and the reported fixed lambda of 108 are supported. The study did not give the complete grid or fold assignments. The comparison used public simulated participants.",
         "supporting_evidence": [
           {
             "section": "Main",
@@ -60617,7 +60617,7 @@
         "version_reported_near_name": null,
         "analysis_role": "Regularized low-rank phenotype imputation",
         "use_summary": "Imputed missing targets using nontarget phenotypes. Selected lambda by tenfold cross-validation using mean squared error between imputed and observed values.",
-        "implementation_scope_note": "The SoftImpute fit and tenfold parameter selection remain pending.",
+        "implementation_scope_note": "Tenfold observed-cell mean squared error tuning was compared with direct R fits. The cited repository contains PRS analyses. The LTPI study’s original fold assignments, penalties and EHR cohorts remain unavailable here.",
         "supporting_evidence": [
           {
             "section": "Main",
