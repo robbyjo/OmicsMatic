@@ -17,11 +17,11 @@ import static org.jlinalg.cli.FollowupSupport.*;
 final class ReadAlignmentCli {
     private ReadAlignmentCli() { }
     private static final Set<String> COMMON=Set.of("method","out","timeout");
-    private static final Set<String> RUNTIME=Set.of("bowtie-home","bwa");
+    private static final Set<String> RUNTIME=Set.of("bowtie-home","bwa","bwa-version");
     private static final Set<String> INDEX=Set.of("reference","index-mode","algorithm");
     private static final Set<String> READS=Set.of("index","reads","reads2","sample","read-group","library","threads");
     private static final Set<String> BOWTIE=Set.of("mode","preset","seed","min-insert","max-insert","dovetail","mixed","discordant");
-    private static final Set<String> MEM=Set.of("seed-length","minimum-score","mark-shorter-split-secondary");
+    private static final Set<String> MEM=Set.of("seed-length","minimum-score","mark-shorter-split-secondary","insert-size");
     private static final Set<String> BACKTRACK=Set.of("seed-length","max-differences");
 
     static int run(String[] arguments,PrintStream output,PrintStream error) {
@@ -32,9 +32,15 @@ final class ReadAlignmentCli {
             boolean bowtie=method.startsWith("bowtie2"),indexing=method.endsWith("-index");
             if(!Set.of("bowtie2-index","bowtie2","bwa-index","bwa-mem","bwa-backtrack").contains(method))throw new IllegalArgumentException("Unknown read-align method");
             var applicable=new HashSet<>(COMMON);applicable.add(bowtie?"bowtie-home":"bwa");
+            if (!bowtie) applicable.add("bwa-version");
             if(indexing){applicable.add("reference");applicable.add(bowtie?"index-mode":"algorithm");}
             else {applicable.addAll(READS);applicable.addAll(bowtie?BOWTIE:method.equals("bwa-mem")?MEM:BACKTRACK);}
             for(String key:o.keySet())if(!applicable.contains(key))throw new IllegalArgumentException("--"+key+" does not apply to "+method);
+            if (!bowtie) bwaVersion(o);
+            if (o.containsKey("insert-size")) {
+                if (!o.containsKey("reads2")) throw new IllegalArgumentException("--insert-size requires paired reads (--reads2)");
+                validateInsertSize(o.get("insert-size"));
+            }
             int timeout=integer(o,"timeout",3600,1,86400);required(o,bowtie?"bowtie-home":"bwa");
             if(indexing)required(o,"reference");else{required(o,"index");required(o,"reads");required(o,"sample");}
             int[] exit={0};
@@ -60,7 +66,7 @@ final class ReadAlignmentCli {
                     exit[0]=failure instanceof DependencyUnavailable?3:2;manifest.put("analysis_status",exit[0]==3?"skipped-dependency-unavailable":"failed");manifest.put("error",String.valueOf(failure.getMessage()));
                     quarantine(directory);
                     Files.writeString(directory.resolve("WARNINGS.md"),"# "+(exit[0]==3?"ANALYSIS SKIPPED - ALIGNER UNAVAILABLE":"ALIGNMENT FAILED")+"\n\n"+failure.getMessage()
-                        +"\n\nRequired action: "+(exit[0]==3?"Where permitted run python tools/literature/install_aligner_dependencies.py --profile "+(bowtie?"bowtie2 --allow-download":"bwa --allow-download --allow-source-build")+" and supply the resulting runtime. If installation/building is forbidden, skip the dependent analysis until an administrator supplies the pinned program. Existing unmanaged runtimes are preserved.":"Inspect native logs and input/index contracts, correct the named cause and rerun to a new output directory.")
+                        +"\n\nRequired action: "+(exit[0]==3?installationAction(o,bowtie):"Inspect native logs and input/index contracts, correct the named cause and rerun to a new output directory.")
                         +" Partial artifacts are retained under partial/. No successful results.tsv is published.\n");
                 }
                 Files.writeString(directory.resolve("analysis-status.json"),"{\"status\":\""+manifest.get("analysis_status")+"\"}\n");
@@ -84,10 +90,10 @@ final class ReadAlignmentCli {
             mode=o.getOrDefault("index-mode","auto");if(!Set.of("auto","small","large").contains(mode))throw new IllegalArgumentException("index-mode must be auto, small or large");
             if(mode.equals("auto"))mode=bases>=4_000_000_000L?"large":"small";
             if(mode.equals("small")&&bases>=4_000_000_000L)throw new IllegalArgumentException("Small Bowtie index is limited to references below 4 billion bases; use large");
-            String binary=bowtieBinary(o,"build",mode);probe(binary,true,dir,session);
+            String binary=bowtieBinary(o,"build",mode);probe(binary,true,"2.5.5",dir,session);
             command=List.of(binary,"--wrapper","jlinalg-typed-1","-f",reference.toString(),dir.resolve("reference").toString());
         }else{
-            String binary=bwaBinary(o);probe(binary,false,dir,session);String algorithm=o.getOrDefault("algorithm","auto");
+            String binary=bwaBinary(o);probe(binary,false,bwaVersion(o),dir,session);String algorithm=o.getOrDefault("algorithm","auto");
             if(!Set.of("auto","is","bwtsw").contains(algorithm))throw new IllegalArgumentException("algorithm must be auto, is or bwtsw");
             if(algorithm.equals("is")&&bases>=Integer.MAX_VALUE)throw new IllegalArgumentException("BWA IS indexing is limited to references below 2 GiB; use auto or bwtsw");
             var c=new ArrayList<>(List.of(binary,"index","-p",dir.resolve("reference").toString()));if(!algorithm.equals("auto"))c.addAll(List.of("-a",algorithm));c.add(reference.toString());command=c;
@@ -98,7 +104,7 @@ final class ReadAlignmentCli {
             Path path=dir.resolve(name);if(!Files.isRegularFile(path)||Files.size(path)==0)throw new IOException("Aligner omitted index component "+name);hashes.put(name,hash(path));
         }
         if(!before.equals(hash(reference)))throw new IOException("Reference changed during indexing");
-        var index=new LinkedHashMap<String,Object>();index.put("schema_version",1);index.put("engine",bowtie?"bowtie2":"bwa");index.put("version",bowtie?"2.5.5":"0.7.19-r1273");
+        var index=new LinkedHashMap<String,Object>();index.put("schema_version",1);index.put("engine",bowtie?"bowtie2":"bwa");index.put("version",bowtie?"2.5.5":bwaVersion(o));
         index.put("mode",mode);index.put("prefix","reference");index.put("reference_sha256",before);index.put("reference_sequences",sequences);index.put("index_sha256",hashes);
         Files.writeString(dir.resolve("aligner-index.json"),json(index)+"\n");fasta.write(dir.resolve("reference.fai"));
         table(dir.resolve("results.tsv"),List.of("metric","value"),List.of(new String[]{"reference_sequences",Integer.toString(sequences.size())},new String[]{"reference_bases",Long.toString(bases)},new String[]{"index_mode",mode}));
@@ -109,7 +115,7 @@ final class ReadAlignmentCli {
         Path indexDir=Path.of(required(o,"index")).toAbsolutePath().normalize(),metadata=file(indexDir.resolve("aligner-index.json").toString());
         if(Files.size(metadata)>64*1024*1024)throw new IOException("Index manifest exceeds 64 MiB");
         Object parsed=SimpleJson.parse(Files.readString(metadata));if(!(parsed instanceof Map<?,?> index))throw new IOException("Invalid aligner index manifest");
-        if(!(index.get("schema_version") instanceof Number schema)||schema.intValue()!=1||!Objects.equals(index.get("engine"),bowtie?"bowtie2":"bwa")||!Objects.equals(index.get("version"),bowtie?"2.5.5":"0.7.19-r1273")||!Objects.equals(index.get("prefix"),"reference"))throw new IOException("Index engine/version/schema differs from this adapter");
+        if(!(index.get("schema_version") instanceof Number schema)||schema.intValue()!=1||!Objects.equals(index.get("engine"),bowtie?"bowtie2":"bwa")||!Objects.equals(index.get("version"),bowtie?"2.5.5":bwaVersion(o))||!Objects.equals(index.get("prefix"),"reference"))throw new IOException("Index engine/version/schema differs from this adapter");
         String mode=String.valueOf(index.get("mode"));if(!(bowtie?Set.of("small","large"):Set.of("bwa")).contains(mode))throw new IOException("Invalid index family");
         if(!(index.get("reference_sha256") instanceof String referenceHash)||!referenceHash.matches("[0-9a-f]{64}"))throw new IOException("Index omits a valid reference SHA-256");
         verifyIndex(indexDir,index,bowtie,mode);String indexHash=hash(metadata);manifest.put("aligner_index_manifest_sha256",indexHash);manifest.put("reference_sha256",index.get("reference_sha256"));
@@ -117,7 +123,7 @@ final class ReadAlignmentCli {
         var inputHashes=new LinkedHashMap<String,String>();inputHashes.put(reads.toString(),hash(reads));if(reads2!=null)inputHashes.put(reads2.toString(),hash(reads2));manifest.put("reads_sha256",inputHashes);
         var inspection=FastqIO.inspect(reads,reads2);if(inspection.read1().reads()==0)throw new IOException("Input FASTQ is empty; inspect upstream trimming/QC");
         String sample=identifier(required(o,"sample")),group=identifier(o.getOrDefault("read-group","JL1"));String library=o.containsKey("library")?identifier(o.get("library")):null;
-        int threads=integer(o,"threads",1,1,64);String binary=bowtie?bowtieBinary(o,"align",mode):bwaBinary(o);probe(binary,bowtie,dir,session);
+        int threads=integer(o,"threads",1,1,64);String binary=bowtie?bowtieBinary(o,"align",mode):bwaBinary(o);probe(binary,bowtie,bowtie?"2.5.5":bwaVersion(o),dir,session);
         String prefix=indexDir.resolve("reference").toString();Path sam=dir.resolve("alignment.sam");
         if(bowtie){
             String alignmentMode=o.getOrDefault("mode","end-to-end"),preset=o.getOrDefault("preset","sensitive");
@@ -136,7 +142,12 @@ final class ReadAlignmentCli {
             String rg="@RG\\tID:"+group+"\\tSM:"+sample+"\\tPL:ILLUMINA"+(library==null?"":"\\tLB:"+library);
             if(method.equals("bwa-mem")){
                 var command=new ArrayList<>(List.of(binary,"mem","-t",Integer.toString(threads),"-k",Integer.toString(integer(o,"seed-length",19,1,10000000)),"-T",Integer.toString(integer(o,"minimum-score",30,0,10000000)),"-R",rg));
-                if(bool(o,"mark-shorter-split-secondary",false))command.add("-M");command.add(prefix);command.add(reads.toString());if(reads2!=null)command.add(reads2.toString());checked(command,dir,"alignment",sam,timeout,session);
+                if(bool(o,"mark-shorter-split-secondary",false))command.add("-M");
+                if (o.containsKey("insert-size")) {
+                    command.addAll(List.of("-I", o.get("insert-size")));
+                    session.put("forward_reverse_insert_distribution", o.get("insert-size"));
+                }
+                command.add(prefix);command.add(reads.toString());if(reads2!=null)command.add(reads2.toString());checked(command,dir,"alignment",sam,timeout,session);
             }else{
                 Path sai1=dir.resolve("reads1.sai"),sai2=dir.resolve("reads2.sai");
                 var base=new ArrayList<>(List.of(binary,"aln","-t",Integer.toString(threads),"-l",Integer.toString(integer(o,"seed-length",32,1,10000000))));
@@ -196,14 +207,51 @@ final class ReadAlignmentCli {
     private static String bowtieBinary(Map<String,String> o,String program,String mode)throws IOException{return runtime(Path.of(required(o,"bowtie-home")).resolve("bowtie2-"+program+"-"+(mode.equals("large")?"l":"s")+(windows()?".exe":"")));}
     private static String bwaBinary(Map<String,String> o)throws IOException{return runtime(Path.of(required(o,"bwa")));}
     private static String runtime(Path path)throws IOException{path=path.toAbsolutePath().normalize();if(!Files.isRegularFile(path))throw new DependencyUnavailable("Aligner executable is unavailable: "+path);return path.toString();}
+    private static String installationAction(Map<String,String> options, boolean bowtie) {
+        String action;
+        if (bowtie) action = "On Windows run python tools/literature/install_aligner_dependencies.py --profile bowtie2 --allow-download, or supply a matching Bowtie 2 runtime.";
+        else if (windows() && bwaVersion(options).equals("0.7.19-r1273"))
+            action = "Run python tools/literature/install_aligner_dependencies.py --profile bwa --allow-download --allow-source-build, or supply a matching executable.";
+        else action = "On permitted Linux run python3 tools/literature/bwa_pairing/install_linux.py --version " + bwaVersion(options)
+                + " --environment NEW_PRIVATE_DIR --allow-download --allow-source-build, or supply a matching native executable.";
+        return action + " If installation is unavailable, skip the dependent analysis until the requested edition is available.";
+    }
+
+    private static String bwaVersion(Map<String,String> options) {
+        String v = options.getOrDefault("bwa-version", "0.7.19-r1273");
+        if (!Set.of("0.7.19-r1273", "0.7.17-r1188").contains(v))
+            throw new IllegalArgumentException("--bwa-version must be 0.7.17-r1188 or 0.7.19-r1273");
+        return v;
+    }
+
+    static void validateInsertSize(String value) {
+        String[] fields = value.split(",", -1);
+        if (fields.length > 4) throw new IllegalArgumentException("Use --insert-size MEAN[,SD[,MAX[,MIN]]]");
+        double[] values = new double[4];
+        for (int i = 0; i < fields.length; i++) {
+            if (!fields[i].matches("[0-9]+(?:\\.[0-9]*)?(?:[eE][+-]?[0-9]+)?"))
+                throw new IllegalArgumentException("Invalid numeric field in --insert-size");
+            values[i] = Double.parseDouble(fields[i]);
+            if (!Double.isFinite(values[i]) || values[i] <= 0 || values[i] > Integer.MAX_VALUE - 1.0)
+                throw new IllegalArgumentException("Insert-size fields must be finite, positive and within the upstream integer range");
+        }
+        double sd = fields.length > 1 ? values[1] : values[0] * 0.1;
+        double derivedMax = values[0] + 4 * sd + 0.499;
+        if (derivedMax > Integer.MAX_VALUE) throw new IllegalArgumentException("Derived insert-size maximum exceeds upstream integer range");
+        int max = fields.length > 2 ? (int)(values[2] + 0.499) : (int)derivedMax;
+        int min = fields.length > 3 ? (int)(values[3] + 0.499) : Math.max(1, (int)(values[0] - 4 * sd + 0.499));
+        if (min < 1 || max < min) throw new IllegalArgumentException("Insert-size limits must satisfy 1 <= MIN <= MAX after upstream rounding");
+    }
+
     private static boolean windows(){return System.getProperty("os.name").toLowerCase(Locale.ROOT).contains("win");}
-    private static void probe(String binary,boolean bowtie,Path dir,Map<String,Object> session)throws Exception{
+    private static void probe(String binary,boolean bowtie,String expected,Path dir,Map<String,Object> session)throws Exception{
+        session.put("requested_version",expected);
         session.put("executable_sha256",hash(Path.of(binary)));var dlls=new TreeMap<String,String>();
         try(var files=Files.list(Path.of(binary).getParent())){for(Path p:files.filter(p->p.toString().toLowerCase(Locale.ROOT).endsWith(".dll")).toList())dlls.put(p.getFileName().toString(),hash(p));}session.put("runtime_dll_sha256",dlls);
         try{
             int code=execute(bowtie?List.of(binary,"--version"):List.of(binary),dir,"version",null,30,session);
             String text=Files.readString(dir.resolve("version.log")).replace("\r\n","\n");
-            if(bowtie?(code!=0||!text.contains(" version 2.5.5\n")):(code!=1||!text.contains("Version: 0.7.19-r1273\n")))throw new IOException("Runtime version differs from the pinned adapter");
+            if(bowtie?(code!=0||!text.contains(" version 2.5.5\n")):(code!=1||!text.contains("Version: "+expected+"\n")))throw new IOException("Runtime version differs from the requested "+expected);
         }catch(IOException failure){throw new DependencyUnavailable(failure.getMessage());}
     }
     private static void checked(List<String> c,Path dir,String log,Path stdout,int timeout,Map<String,Object> session)throws Exception{if(execute(c,dir,log,stdout,timeout,session)!=0)throw new IOException("Upstream aligner failed; inspect "+log+".log");}
@@ -223,7 +271,7 @@ final class ReadAlignmentCli {
     }
     static String help(){return"""
         read-align --method bowtie2-index|bowtie2|bwa-index|bwa-mem|bwa-backtrack --out NEW_DIR
-        Runtime: --bowtie-home DIRECTORY (direct 2.5.5 align/build binaries) or --bwa EXE (0.7.19-r1273).
+        Runtime: --bowtie-home DIRECTORY (direct 2.5.5 align/build binaries) or --bwa EXE [--bwa-version 0.7.19-r1273|0.7.17-r1188]. Index and alignment must use the same edition.
         Index methods: --reference UNCOMPRESSED.fa; native FASTA validation, reference hash/dictionary
           and every index-file hash retained in aligner-index.json. Bowtie [--index-mode auto|small|large],
           auto selects large at >=4 billion bases. BWA [--algorithm auto|is|bwtsw].
@@ -235,6 +283,7 @@ final class ReadAlignmentCli {
           paired: --min-insert 0 --max-insert 500 --dovetail false --mixed true --discordant true.
           Direct binaries, explicit small/large family, gzip and --reorder; no Perl/Python wrapper needed.
         BWA-MEM: --seed-length 19 --minimum-score 30 --mark-shorter-split-secondary false.
+        Paired BWA-MEM: --insert-size MEAN[,SD[,MAX[,MIN]]] sets the forward-reverse insert distribution (-I).
         BWA-backtrack: aln then samse/sampe; --seed-length 32 [--max-differences INTEGER].
           Select the actual algorithm explicitly; old papers that only name BWA do not identify it.
         Output alignment.sam retains unmapped records; exactly one primary per input mate is checked,

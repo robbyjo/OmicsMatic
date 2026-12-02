@@ -1,3 +1,17 @@
+# BWA alignment across 42 papers and the separate BWA-meth workflow
+
+250 papers · 214 validated tool families (41 native, 173 upstream) · 2,284 reviewed uses · 474 pending uses · 224 missing labels.
+
+BWA 0.7.17-r1188 and 0.7.19-r1273 support indexed MEM and backtrack alignment. Paired MEM supports a supplied forward–reverse insert distribution, including the liver caQTL study’s -M -I 250,150.
+
+**Warnings and required actions**
+
+Check WARNINGS.md and select the paper’s edition, reference, algorithm and library pairing. BWA-meth for bisulfite data remains pending. Confirm the unusual release identifiers in P203 and P248 before rerunning them.
+
+[Command and comparisons](../../bwa-pairing.md)
+
+---
+
 # LDstore regional matrices and study reference cohorts
 
 250 papers · 214 validated tool families (41 native, 173 upstream) · 2,244 reviewed uses · 509 pending uses · 223 missing labels.

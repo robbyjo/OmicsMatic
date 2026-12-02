@@ -1,3 +1,17 @@
+# BWA alignment across 42 papers and the separate BWA-meth workflow
+
+250 papers · 214 validated tool families (41 native, 173 upstream) · 2,284 reviewed uses · 474 pending uses · 224 missing labels.
+
+BWA 0.7.17-r1188 and 0.7.19-r1273 support indexed MEM and backtrack alignment. Paired MEM supports a supplied forward–reverse insert distribution, including the liver caQTL study’s -M -I 250,150.
+
+**Warnings and required actions**
+
+Check WARNINGS.md and select the paper’s edition, reference, algorithm and library pairing. BWA-meth for bisulfite data remains pending. Confirm the unusual release identifiers in P203 and P248 before rerunning them.
+
+[Command and comparisons](../../bwa-pairing.md)
+
+---
+
 # LDstore regional matrices and study reference cohorts
 
 250 papers · 214 validated tool families (41 native, 173 upstream) · 2,244 reviewed uses · 509 pending uses · 223 missing labels.
@@ -751,7 +765,7 @@ Nature · 2024-12-18 · [DOI](https://doi.org/10.1038/s41586-024-08515-5) · [Pr
 | AdmixturePlotter | Used AdmixturePlotter alongside ADMIXTURE to compare cross-validation errors and handle ancestry-component results for continental and Indigenous-American panels, both reporting K=5. | Methods / Human ancestry analyses |
 | BEAST | Bayesian phylogenetic inference and divergence analysis. | Methods / Molecular dating |
 | BEDTools | The authors summarized the fraction of each investigated gene covered and plotted the gene-level results. | Methods / Virulence factor analysis |
-| BWA | Mapped preprocessed ancient-DNA shotgun/capture reads to GRCh37 with BWA 0.7.12 and seed length 32 inside nf-core/eager. | Methods / Human ancestry analyses |
+| BWA | The human ancestry analysis mapped preprocessed reads to GRCh37 with BWA 0.7.12 and a seed length of 32. A separate historical screening workflow lists BWA 0.7.17. | Methods / Human ancestry analyses |
 | HOPS | Used the HOPS workflow to assess pathogen candidates from MALT screening and damage-related profiles. Candidates with too few reads to assess remained unassessable; this did not establish absence. | Methods / Computational screening for T. pallidum DNA |
 | MALT | Used MALT within eager/HOPS for ancient-pathogen screening against a stated 2017 database. Separately built a 91-spirochete custom index and screened 36214 sequencing datasets with MALT 0.5.2, BlastN/SemiGlobal, identity 90%, up to 25 alignments per query and 100000 per reference, followed by target extraction and a separate bacterial rescreen. | Methods / Computational screening for T. pallidum DNA |
 | MaltExtract | Used MaltExtract on custom-screening RMA6 output to identify Treponema pallidum subsp. pallidum candidates. Extraction was followed by manual summary/damage assessment and a separate screen against 7508 bacterial genomes. | Supplementary information / 3.3 Candidate identification and RMA extraction; supplementary DOCX: https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2Fs41586-024-08515-5/MediaObjects/41586_2024_8515_MOESM1_ESM.docx |
@@ -941,7 +955,7 @@ Nature · 2026-09-23 · [DOI](https://doi.org/10.1038/s41586-026-11048-8) · [Pr
 | BAMscale | Generated reads-per-million-normalized coverage tracks for END-seq visualization/downstream analysis using BAMscale. | Methods / END-seq analysis |
 | BEDTools | The authors converted BAM files to BED, intersected END-seq peaks with simple repeats and intersected tumor junctions with TA-rich repeats. | Methods / END-seq analysis |
 | Bowtie 2 | Short-read alignment. | Methods / END-seq analysis |
-| BWA | Aligned DLP+ single-cell whole-genome reads with BWA-MEM as part of Mondrian processing within Isabl, before joint DeStruct structural-variant analysis. | Methods / Direct library preparation |
+| BWA | Mondrian aligned DLP+ single-cell whole-genome reads with BWA-MEM in Isabl before DeStruct called structural variants jointly across samples. | Methods / Direct library preparation |
 | DeStruct | Called structural variants jointly across four DLP+ populations with DeStruct, then retained sample-specific events and required at least three supporting reads outside specified amplicon chromosomes. | Methods / Direct library preparation |
 | ICE Analysis | Estimated CRISPR-Cas9 FANCM knockout efficiency using ICE Analysis version 3 on Sanger sequencing of the targeted cut site, with weekly monitoring. | Methods / Direct library preparation |
 | Isabl | Used the Isabl platform to host/orchestrate the Mondrian single-cell DNA analysis workflow. | Methods / Direct library preparation |
@@ -1036,7 +1050,7 @@ Nature · 2023-12-20 · [DOI](https://doi.org/10.1038/s41586-023-06845-4) · [Pr
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | Bowtie 2 | Short-read alignment. | Methods / ATAC-seq / ATAC-seq data processing |
-| BWA | DNA read alignment. | Methods / Dip-C generation / Dip-C and data preprocessing |
+| BWA | BWA aligned trimmed Dip-C libraries before the dip-c package generated haplotype-imputed single-cell contacts. | Methods / Dip-C generation / Dip-C and data preprocessing |
 | Cell Ranger | Demultiplexed multiome data with cellranger-arc mkfastq, built an mm10 reference with extended olfactory-receptor GTF annotations using mkref, and aligned with count. | Methods / Multiome generation / Generation of aligned multiome data |
 | Cutadapt | Adapter trimming. | Methods / ATAC-seq / ATAC-seq data processing |
 | DESeq2 | Used DESeq2-normalized RNA-seq gene counts for expression comparisons and MA plots between control and knockout mice, identifying changes at adjusted P<0.05. Normalized counts also supported gene-expression displays; PCA excluded Olfr genes. | Methods / RNA-seq / RNA-seq data processing and analysis |
@@ -1113,7 +1127,7 @@ Nature · 2025-12-10 · [DOI](https://doi.org/10.1038/s41586-025-09869-0) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BWA | DNA read alignment. | Methods / ChIP–seq |
+| BWA | BWA aligned xenograft ChIP-seq reads to GRCh38. The authors subsequently filtered by mapping quality, marked duplicates and called peaks. | Methods / ChIP–seq |
 | ChIP_Zwart | Processed ChIP-seq through ChIP_Zwart 0.1.2, including alignment, MAPQ/duplicates, input-controlled MACS2 peaks and downstream signal/differential/annotation analyses. | Methods / ChIP–seq |
 | ChIPseeker | Annotated genomic locations of ChIP-seq peaks with ChIPseeker 1.26.2, defining promoters from 2 kb upstream to 1 kb downstream of the transcription start site. | Methods / ChIP–seq |
 | clusterProfiler | Ran GSEA on xenograft DEGs ranked by log2 fold change using Hallmark, GR and PR signatures, with pvalueCutoff 0.05 and BH correction. The clinical post/pre analysis instead ranked by absolute log10 P times the fold-change sign and used permutation inference. | Methods / RNA-seq analyses |
@@ -1228,7 +1242,7 @@ Nature · 2024-12-12 · [DOI](https://doi.org/10.1038/s41586-024-08420-x) · [Pr
 | --- | --- | --- |
 | BEDTools | The study overlapped inferred Neanderthal segments with the shared intervals of published Neanderthal and Denisovan ancestry deserts. | Methods / Neanderthal ancestry |
 | Bowtie 2 | Short-read alignment. | Methods / Y-chromosome and phenotypes |
-| BWA | DNA read alignment. | Methods / DNA extraction and sequencing |
+| BWA | A named network-aware BWA fork aligned demultiplexed ancient reads to hg19 with study-specific mismatch, gap and seed settings. Library duplicates were handled separately. | Methods / DNA extraction and sequencing |
 | GATK | Realigned indels with GATK 1.3-14 before error-profile-aware genotype calling of high-coverage ancient genomes with snpAD; subsequent site/depth/coverage and repeat filters were separate. | Methods / Data processing, general filters and genotyping |
 | SAMtools | The ancient human DNA libraries used a MAPQ threshold of 25 and library-specific length cutoffs obtained from a separate analysis. | Methods / Data processing, general filters and genotyping |
 | snpAD | Estimated ancient-DNA substitution-error profiles and genotype frequencies, then called the most likely genotype per site/chromosome in the Zlaty kun and Ranis13 high-coverage genomes. | Methods / Data processing, general filters and genotyping |
@@ -1258,7 +1272,7 @@ Nature · 2025-12-10 · [DOI](https://doi.org/10.1038/s41586-025-09853-8) · [Pr
 | AlphaFold | Used predicted protein structures in the study's structural analysis. | Methods / AlphaFold3 multimer prediction |
 | BCFtools | Identified variants together with SAMtools after BWA alignment of pooled C. elegans mutant-lineage whole-genome reads; mapping SNPs were subsequently genotyped with GATK. | Methods / EMS screening and whole-genome sequencing |
 | Bowtie 2 | Short-read alignment. | Methods / RIP–seq |
-| BWA | Aligned pooled C. elegans mutant-lineage whole-genome reads to WBcel235/ce11 with BWA-MEM 0.7.17-r1188 before SAMtools/BCFtools variant discovery and GATK mapping-SNP genotyping. | Methods / EMS screening and whole-genome sequencing |
+| BWA | BWA-MEM aligned C. elegans whole-genome sequencing reads to WBcel235/ce11 before SAMtools and BCFtools variant analysis. | Methods / EMS screening and whole-genome sequencing |
 | CLAPAnalysis | Processed paired RIP-seq through a Snakemake workflow based on CLAPAnalysis with modified alignment parameters: Trim Galore/FastQC, Bowtie2 repetitive-RNA subtraction, STAR genomic alignment and Picard duplicate removal. | Methods / RIP–seq |
 | FastQC | Sequencing read quality assessment. | Methods / RIP–seq |
 | GATK | Genotyped mapping SNPs in pooled C. elegans mutant lineages after BWA-MEM alignment and SAMtools/BCFtools variant identification. | Methods / EMS screening and whole-genome sequencing |
@@ -1341,7 +1355,7 @@ Nature · 2024-12-11 · [DOI](https://doi.org/10.1038/s41586-024-08314-y) · [Pr
 | bcl2fastq | Generated CUT&RUN FASTQ files with bcl2fastq 2.19 and the explicit --minimum-trimmed-read-length 8 setting. | Methods / CUT&RUN analysis |
 | BEDTools | The authors converted paired BAM reads to BEDPE, filtered same-chromosome short pairs and used genomecov -bg to generate input tracks for SEACR. | Methods / CUT&RUN analysis |
 | Bowtie 2 | Short-read alignment. | Methods / CUT&RUN analysis |
-| BWA | DNA read alignment. | Methods / ChIP–seq analysis |
+| BWA | The nf-core ChIP-seq workflow used BWA to align trimmed reads to hg38 and mm10 before duplicate, quality and problematic-region filtering. | Methods / ChIP–seq analysis |
 | Cell Ranger | Counted Perturb-seq GEX, guide and antibody libraries using cellranger count v7.1.0, expect-cells=45000 and chemistry=SC5P-R2; aggr combined counts across wells. | Methods / Perturb-seq analysis |
 | clusterProfiler | Ran GSEA with all human gene sets obtained through msigdbr 7.5.1 in the bulk RNA-seq analysis. | Methods / Bulk RNA-seq analysis |
 | Cutadapt | Adapter trimming. | Methods / Bulk RNA-seq analysis |
@@ -1423,7 +1437,7 @@ Nature · 2025-12-10 · [DOI](https://doi.org/10.1038/s41586-025-09792-4) · [Pr
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | AlphaMissense | Missense variant pathogenicity prediction. | Methods / Duplex sequencing bioinformatic analyses |
-| BWA | DNA read alignment. | Methods / Duplex sequencing bioinformatic analyses |
+| BWA | BWA-MEM aligned reads after UMI extraction to a GRCh38 reference without alternate contigs. Duplex consensus processing followed separately. | Methods / Duplex sequencing bioinformatic analyses |
 | dndscv | Estimated positive and negative selection using a bespoke coding reference for the sequencing panel, with the192-channel opportunity matrix adjusted by per-gene median coverage for each sample, tissue and cohort and zero coverage at blacklisted sites. | Methods / Positive selection analyses |
 | NanoSeq | Low-error somatic mutation sequencing analysis. | Methods / NanoSeq libraries |
 | Nextflow | Used a bespoke Nextflow DuplexPipe workflow for duplex FASTQ processing with fgbio2.2.1, UMI extraction using FastqToBam and bwa-mem0.7.17 alignment. The reference is GRCh38 GCA_000001405.15 without alternate contigs and with a U2FA1 mapping patch. | Methods / Duplex sequencing bioinformatic analyses |
@@ -1540,7 +1554,7 @@ Nature · 2025-12-03 · [DOI](https://doi.org/10.1038/s41586-025-09812-3) · [Pr
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | BCFtools | Variant manipulation, calling, normalization and filtering. | Methods / Genomic analysis and interpretation |
-| BWA | DNA read alignment. | Methods / Genomic analysis and interpretation |
+| BWA | BWA-MEM aligned breast cancer whole-genome reads to GRCh38 for subsequent genomic analysis. | Methods / Genomic analysis and interpretation |
 | CancerVision | Ran whole-genome cancer analysis and interpretation through the CancerVision platform, including mapping, preprocessing and somatic calling. | Methods / Genomic analysis and interpretation |
 | DELLY | Structural variant discovery. | Methods / Genomic analysis and interpretation |
 | dndscv | Used dNdSCV as one of seven components in IntOGen2023 for protein-coding driver discovery, and used its missense and nonsense selection ratios for a separate driver-role classification. | Methods / Identification of protein-coding driver genes |
@@ -1558,7 +1572,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06824-9) · [Pr
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | BEDTools | The authors combined peaks across cell clusters and used shuffleBed to select genomic background regions outside DNase-hypersensitive sites. | Methods / Identification of reproducible peak sets in each cell cluster |
-| BWA | DNA read alignment. | Methods / Processing and alignment of sequencing reads |
+| BWA | BWA aligned demultiplexed cell-indexed reads to mm10. SnapATAC2 subsequently built fragments for accessibility analysis. | Methods / Processing and alignment of sequencing reads |
 | ChIPseeker | Used ChIPseeker 1.34.1 for the genomic-location strategy linking TE-derived candidate cis-regulatory elements to genes within 3 kb flanking regions; cCRE-gene correlation was a separate strategy. | Methods / TE analysis |
 | clusterProfiler | Performed GO enrichment with analysis-specific background genes, Fisher exact P values and BH multiple-comparison correction. | Methods / GO enrichment |
 | Leiden | Grouped observations into communities using a neighborhood graph. | Methods / Iterative cell clustering / Graph-based clustering |
@@ -1582,7 +1596,7 @@ Nature · 2024-12-04 · [DOI](https://doi.org/10.1038/s41586-024-08307-x) · [Pr
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | Bowtie 2 | Short-read alignment. | Methods / Cut&Tag data processing |
-| BWA | DNA read alignment. | Methods / ATAC-seq data processing |
+| BWA | BWA-MEM mapped trimmed ATAC-seq reads and mouse HSPC whole-genome reads to mm10 in separate analyses. | Methods / ATAC-seq data processing |
 | ChIPseeker | Annotated the genomic distribution of CUT&Tag peaks with ChIPseeker 1.22.1 after mm10 alignment and MACS2 peak calling. | Methods / Cut&Tag data processing |
 | clusterProfiler | Performed Gene Ontology enrichment in the R-loop Cut&Tag analysis after alignment, signal generation, peak calling and peak annotation. | Methods / R-loop Cut&Tag data processing |
 | deepTools | Used deepTools3.5.1 bamCoverage for ATAC/CUT&Tag tracks and separate correlation analysis. R-loop CUT&Tag tracks were normalized as reads per million before metaplots; the ATAC pipeline separately applied strand-specificTn5 shifts. | Methods / ATAC-seq data processing |
@@ -1607,7 +1621,7 @@ Nature · 2025-12-03 · [DOI](https://doi.org/10.1038/s41586-025-09811-4) · [Pr
 | --- | --- | --- |
 | ADMIXTURE | Used unsupervised ADMIXTURE 1.3.0 to estimate ancestry components from pseudohaploidized data for K=2..10, reporting 25 iterations for each K. | Methods / Analysis of pseudohaploidized data |
 | BCFtools | Variant manipulation, calling, normalization and filtering. | Methods / Analysis of complete genomes |
-| BWA | DNA read alignment. | Methods / Data processing and authentication |
+| BWA | The study used bwa aln against hs37d5. SAMtools merged resequenced libraries before PCR duplicate handling. | Methods / Data processing and authentication |
 | Picard | Alignment QC, duplicates and sequence processing. | Methods / Analysis of complete genomes |
 | PLINK | Used for genotype quality control; LD-based variant selection. | Methods / Analysis of pseudohaploidized data |
 | SAMtools | The authors merged resequenced human libraries before duplicate collapse. A separate Y-chromosome procedure used pileup for haplogroup assignment. | Methods / Data processing and authentication |
@@ -1626,7 +1640,7 @@ Nature · 2026-09-02 · [DOI](https://doi.org/10.1038/s41586-026-10987-6) · [Pr
 | BEDTools | The authors merged H3K4me3 anchors, classified regulatory elements by shared or exclusive overlap, linked accessible VISTA elements to genes and filtered variants against accessible regions. | Methods / PLAC-seq library creation and analysis |
 | Bismark | Bisulfite sequencing alignment and methylation calling. | Methods / WGBS library creation and analysis |
 | Bowtie 2 | Short-read alignment. | Methods / WGBS library creation and analysis |
-| BWA | DNA read alignment. | Methods / PLAC-seq library creation and analysis |
+| BWA | BWA-MEM aligned raw PLAC-seq reads to hg38 before MAPS contact analysis and alignment-quality filtering. | Methods / PLAC-seq library creation and analysis |
 | CellBender | Removed ambient RNA from pooled gel bead-in-emulsions with CellBender 0.3.2 remove-background before downstream oRG scRNA-seq analysis. | Methods / scRNA-seq analysis of oRG |
 | Cell Ranger | Used Cell Ranger v9.0.1 multi for cell-barcode calling, read alignment and quality assessment with a custom GRCh38 GENCODE32/Ensembl98 reference containing eGFP. | Methods / scRNA-seq analysis of oRG |
 | CIBERSORT | Cell-type deconvolution. | Methods / Characterizing bulk RNA-seq with scRNA-seq |
@@ -1876,7 +1890,7 @@ Nature · 2025-12-03 · [DOI](https://doi.org/10.1038/s41586-025-09762-w) · [Pr
 | --- | --- | --- |
 | bcl2fastq | Converted NovaSeq 6000 raw sequencing data to FASTQ using the two reported bcl2fastq versions 2.19.1.403 and 2.20.0.422 within the HOLMES workflow. | Methods / INCISE adenoma tissue processing and DNA sequencing |
 | biobambam2 | Used biobambam2v2.0.79 for adapter clipping and PCR-duplicate marking in hybrid-capture tumor/normal sequencing. | Methods / Hybridization capture panel sequencing |
-| BWA | DNA read alignment. | Methods / Hybridization capture panel sequencing |
+| BWA | The authors used BWA for mouse capture, GRCm39 amplicon and shallow mm10 genome data. They separately report 0.7.15 for INCISE human adenoma sequencing. QDNAseq used the shallow genome alignments for copy-number analysis. | Methods / Hybridization capture panel sequencing |
 | dndscv | Identified genes under positive or negative selection using a supplied mm10_Ens96_dNdScv.rda reference, with both per-gene-per-sample and coding-per-sample mutation limits set to Inf. | Methods / Identification of driver genes |
 | UCSC liftOver | Mapped capture-bait coordinates to mouse GRCm38 before assessing target-gene coverage and downstream tumor/normal variant analysis. | Methods / Hybridization capture panel sequencing |
 | Ensembl VEP | Variant consequence annotation. | Methods / Hybridization capture sequencing variant calling and filtering |
@@ -2131,7 +2145,7 @@ Nature · 2025-11-26 · [DOI](https://doi.org/10.1038/s41586-025-09799-x) · [Pr
 | --- | --- | --- |
 | ADMIXTURE | Estimated individual ancestry using selected present-day comparison populations and 597,573 LD-pruned SNPs. Tested K=2..10 with ten different-seed runs per K and chose K by the lowest CV error. | Methods / Population structure analysis |
 | ancIBD | Identity-by-descent detection in ancient genomes. | Methods / Relatedness analyses |
-| BWA | DNA read alignment. | Methods / Read alignment and variant calling |
+| BWA | The bam2bam workflow used BWA to map merged reads, with treatment-specific alignment settings for samples without UDG. | Methods / Read alignment and variant calling |
 | GLIMPSE | Low-coverage sequence genotype imputation. | Methods / Relatedness analyses |
 | PLINK | Used for genotype quality control; LD-based variant selection. | Methods / Population structure analysis |
 | smartpca | Genetic ancestry principal components. | Methods / Population structure analysis |
@@ -2308,6 +2322,7 @@ Nature Genetics · 2024-11-25 · [DOI](https://doi.org/10.1038/s41588-024-01999-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| BWA | The Burrows–Wheeler alignment algorithm mapped paired-end Strand-seq reads to GRCh38 before duplicate marking and structural variant analysis. The code-availability section identifies BWA 0.7.15. | Methods / Strand-seq-based structural variant discovery |
 | SAMtools | The authors listed SAMtools 1.3.1 twice among the software used. Neither occurrence identifies a SAMtools operation. | Code availability |
 | Arriba | RNA-seq gene-fusion detection. | Methods / Fusion transcript detection from bulk RNA-seq |
 | AUCell | Rank-based gene-set activity scoring. | Methods / scNOVA–CITE workflow / Molecular phenotype analysis in gene sets |
@@ -2448,7 +2463,7 @@ Nature Genetics · 2023-12-04 · [DOI](https://doi.org/10.1038/s41588-023-01561-
 | AlphaFold | Used predicted protein structures in the study's structural analysis. | Main / DHL-specific mutations occur within SE-embedded promoters / PAX5/ZCCHC7 alterations affect pre-rRNA processing |
 | Arriba | RNA-seq gene-fusion detection. | Methods / Additional software used |
 | BEDTools | The authors assigned genome annotation to BEDTools among the tools used in their RNA-seq analysis. | Methods / Additional software used |
-| BWA | DNA read alignment. | Methods / Preprocessing of WGS data |
+| BWA | BWA mapped cleaned whole-genome reads to hg38. SAMtools then sorted the alignments by coordinate. | Methods / Preprocessing of WGS data |
 | clusterProfiler | Used clusterProfiler for gene set enrichment analysis in the study’s additional-software workflow. | Methods / Additional software used |
 | fastp | Used fastp v0.23 for WGS preprocessing, removing adapters and reads with over 40% Q<15 bases, then retaining clean reads of at least 45 bp before BWA/SAMtools/Picard. | Methods / Preprocessing of WGS data |
 | featureCounts | Reported FeatureCounts 2.0.0 for read quantification alongside STAR 2.7.3a in the study software methods. | Methods / Additional software used |
@@ -2496,7 +2511,7 @@ Nature Genetics · 2025-12-08 · [DOI](https://doi.org/10.1038/s41588-025-02431-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BWA | DNA read alignment. | Methods / NGS analysis |
+| BWA | The authors used Galaxy’s BWA-MEM mapping step to align trimmed sequencing reads to the corresponding wild-type FGFR reference segment. | Methods / NGS analysis |
 | Cutadapt | Adapter trimming. | Methods / NGS analysis |
 | FastQC | Sequencing read quality assessment. | Methods / NGS analysis |
 | FLASH | In the Galaxy NGS workflow, applied Trimmomatic HEADCROP 10 to the forward read only, then merged that trimmed forward read and the reverse read using FLASH with minimum overlap 10, maximum overlap 200 and maximum mismatch density 0.25. Cutadapt demultiplexing, BWA-MEM mapping, Samtools formatting and custom R/Excel variant-frequency/enrichment calculations followed. | Methods / NGS analysis |
@@ -2706,7 +2721,7 @@ Nature Genetics · 2023-11-30 · [DOI](https://doi.org/10.1038/s41588-023-01571-
 | Beagle | Imputed missing SNP calls before the millet SNP GWAS on 43 phenotypes; SNP QC used MAF at least 0.05 and missingness at most 0.1. | Methods / SNP-based and PAV-based GWAS |
 | BEDTools | The study compared sweep regions obtained from XP-CLR, a nucleotide-diversity ratio and FST using BEDTools. | Methods / Identification of selective sweeps |
 | BlastKOALA | KEGG orthology and pathway functional annotation. | Methods / RNA-seq and differential gene expression analysis |
-| BWA | DNA read alignment. | Methods / Short-read sequencing, Hi-C sequencing and data processing |
+| BWA | SpeedSeq used BWA-MEM to align filtered short reads to the Longmi4 reference. The CPU Juicer workflow separately used BWA for Hi-C data. | Methods / Short-read sequencing, Hi-C sequencing and data processing |
 | clusterProfiler | Applied hypergeometric enrichment to GO and KEGG annotations of wild-versus-domesticated millet population DEGs, with P at most 0.05. | Methods / RNA-seq and differential gene expression analysis |
 | DESeq2 | Used DESeq2 1.32.0 for wild-versus-domesticated gene-expression differences after featureCounts quantification, with adjusted P<=0.05 and a reported absolute fold-change cutoff>=1.5. | Methods / RNA-seq and differential gene expression analysis |
 | featureCounts | Used featureCounts 2.0.1 after Subjunc 2.0.1 mapping to the Longmi4 millet genome; the source describes read counts and FPKM expression. | Methods / RNA-seq and differential gene expression analysis |
@@ -2737,7 +2752,7 @@ Nature Genetics · 2024-11-05 · [DOI](https://doi.org/10.1038/s41588-024-01957-
 | --- | --- | --- |
 | Beagle | Imputed and phased variants selected at MAF above 0.05 within each of two Brassica napus subpopulations before GEMMA GWAS. | Methods / GWASs |
 | BEDTools | IntersectBed found common regions of ATAC-seq and H3K27ac peaks. The authors excluded regions around genes and assessed overlap with structural variants. | Methods / SV annotation (regulatory effect annotation of eSVs) |
-| BWA | DNA read alignment. | Methods / Genome assembling |
+| BWA | BWA-MEM mapped short reads to contigs for Pilon polishing, Hi-C reads to polished contigs for anchoring, and accession reads to the ZS11 reference for variant calling. | Methods / Genome assembling |
 | clusterProfiler | Tested GO enrichment of Brassica napus genes regulated by 495 trans-eQTL hotspots using Arabidopsis ortholog-derived GO annotations and FDR 0.01. | Methods / Gene set enrichment analysis on trans-eQTL hotspots |
 | coloc | Shared-signal colocalization analysis. | Methods / Colocalization analysis of GWASs and eQTLs |
 | GATK | Variant discovery and recalibration. | Methods / SNP/indel calling for B. napus accessions |
@@ -2949,6 +2964,7 @@ Nature Genetics · 2026-09-11 · [DOI](https://doi.org/10.1038/s41588-026-02738-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| BWA | The authors report Burrows–Wheeler Aligner-MEM mapping to GRCh37d5 before filtering targeted oesophageal sequencing alignments and calculating depth. | Methods / DNA sequencing / Targeted sequencing |
 | ASCAT | Allele-specific tumor copy-number analysis. | Methods / DNA sequencing / Copy number calling |
 | BEDTools | BEDTools calculated per-base depth after the authors applied separate alignment-quality and duplicate filters. Coverage also informed sample exclusion. | Methods / DNA sequencing / Targeted sequencing |
 | dndscv | Applied the previously described dN/dS analysis using dNdScv; the statistics paragraph used global q<0.01 and a separate filter for genes with no synonymous mutations and few nonsynonymous mutations. | Methods / DNA sequencing / Calculations of percentage mutant epithelia |
@@ -3279,7 +3295,7 @@ Nature Genetics · 2023-11-09 · [DOI](https://doi.org/10.1038/s41588-023-01540-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | ASCAT | Allele-specific tumor copy-number analysis. | Methods / Short-read whole-genome sequencing |
-| BWA | DNA read alignment. | Methods / Nominating NAHR junctions |
+| BWA | BWA realignment assessed tumour and normal read support for contigs. Separate BWA-MEM self-alignments in GRCh37 and T2T-CHM13 examined homologous sites relevant to rearrangements. | Methods / Nominating NAHR junctions |
 | minimap2 | Mapped ONT tumor/normal reads to GRCh37 using minimap2 2.17 before multiple structural-variant callers and consensus selection. | Methods / Long-read whole-genome sequencing |
 | Sniffles | Called structural variants with Sniffles2 2.0.7 on tumor and normal ONT alignments separately, contributing to a two-of-four-caller consensus. | Methods / Long-read whole-genome sequencing |
 
@@ -3336,7 +3352,7 @@ Nature Genetics · 2023-11-06 · [DOI](https://doi.org/10.1038/s41588-023-01555-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | BOLT-LMM | Linear mixed-model GWAS. | Methods / CH GWAS / CH GWAS, association testing and meta-analysis |
-| BWA | DNA read alignment. | Methods / WGS for CH case definition / UKB |
+| BWA | The UK Biobank analysis used BWA-MEM with a GRCh38 reference containing alternate, decoy and HLA sequence. Icelandic NovaSeq data used 0.7.10 with hg38 before indel realignment. | Methods / WGS for CH case definition / UKB |
 | coloc | Shared-signal colocalization analysis. | Methods / CH GWAS / RNA eQTL and sQTL analysis |
 | GATK | Variant discovery and recalibration. | Methods / WGS for CH case definition / UKB |
 | Graphtyper | Graph-based genotyping. | Methods / CH GWAS / Genotyping, WGS and imputation |
@@ -3359,7 +3375,7 @@ Nature Genetics · 2025-11-05 · [DOI](https://doi.org/10.1038/s41588-025-02388-
 | AlphaFold | Used predicted protein structures in the study's structural analysis. | Methods / Structural modeling of AR–PTGES3 complexes |
 | BEDTools | The authors used BEDTools to exclude ENCODE blacklist intervals from alignments after mapping-quality filtering. | Methods / ChIP–seq data analyses |
 | Bowtie 2 | Short-read alignment. | Methods / ATAC-seq data processing |
-| BWA | DNA read alignment. | Methods / ChIP–seq data analyses |
+| BWA | BWA-MEM aligned trimmed ChIP-seq reads to hg38 for the study’s chromatin analyses. | Methods / ChIP–seq data analyses |
 | ChIPseeker | Annotated ATAC-seq peaks with ChIPseeker using hg38 GENCODE version 30 annotations after the reported alignment, filtering, peak-calling and DESeq2 workflow. | Methods / ATAC-seq data processing |
 | Cutadapt | Adapter trimming. | Methods / RNA sequencing |
 | deepTools | Used deepTools3.5.4 bamCoverage with RPGC for ChIP-seq and computeMatrix/plotHeatmap around genomic features. Separate ATAC preprocessing used alignmentSieve ATACshift in deepTools3.3.2, applying+4/-5 read-start shifts. | Methods / ChIP–seq data analyses |
@@ -3430,6 +3446,7 @@ Nature Genetics · 2024-10-03 · [DOI](https://doi.org/10.1038/s41588-024-01913-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| BWA | The Burrows–Wheeler Aligner mapped whole-genome reads to hg19 during construction of the imputation reference panel. Duplicate removal followed alignment. | Methods / WGS and creation of the imputation reference panel |
 | BOLT-LMM | Linear mixed-model GWAS. | Methods / Quantitative phenotype curation, QC and normalization |
 | FINEMAP | Bayesian fine-mapping of association loci. | Methods / Statistical fine-mapping |
 | GATK | Variant discovery and recalibration. | Methods / WGS and creation of the imputation reference panel |
@@ -3452,7 +3469,7 @@ Nature Genetics · 2025-11-05 · [DOI](https://doi.org/10.1038/s41588-025-02349-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BWA | DNA read alignment. | Methods / Processing of sequencing data |
+| BWA | Picard produced FASTQ from unmapped BAM. BWA-MEM aligned the reads to GRCh38/hg38 before downstream analysis. | Methods / Processing of sequencing data |
 | DESeq2 | Used DESeq2 variance stabilization for between-sample comparisons of the same gene. TPM was described separately for constitutive gene-expression comparisons; an EPICC 2.Rmd script was referenced. | Methods / Processing of sequencing data |
 | GenomicRanges | Genomic-range containers and overlap operations in R. | Methods / SCAA and SCAA loss analysis / TF analysis |
 | Mutect2 | Somatic SNV and short-indel calling. | Methods / Processing of sequencing data |
@@ -3481,7 +3498,7 @@ Nature Genetics · 2024-10-03 · [DOI](https://doi.org/10.1038/s41588-024-01892-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BWA | DNA read alignment. | Methods / GM12878 ATAC–seq processing and peak scoring |
+| BWA | BWA-MEM aligned GM12878 ATAC-seq reads to Ensembl GRCh37 release 75. A separate allele-specific analysis reports the BWA revision before Picard duplicate marking and FreeBayes allele counting. | Methods / GM12878 ATAC–seq processing and peak scoring |
 | ChIPseeker | Applied ChIPseeker annotatePeak with TxDb.Hsapiens.UCSC.hg19.knownGene annotations to retain enhancers for caQTL/no-effect SNP sets. Separately sampled 25,000 reference peaks and retained distal/intron categories, yielding approximately 21,000 putative reference enhancers. | Methods / Defining enhancer categories |
 | deepTools | Converted sorted/indexed GM12878 ATAC BAMs to bigWig with deepTools3.5.0 bamCoverage; downstream enhancer accessibility summed counts in±350bp around peak centers. | Methods / GM12878 ATAC–seq processing and peak scoring |
 | DESeq2 | Used DESeq2 for expression changes in BET-inhibitor-treated cardiomyocytes, keeping genes with at least 10 counts across replicates before differential analysis. | Methods / Assessing BETi sensitivity in CMs |
@@ -3603,7 +3620,7 @@ Nature Genetics · 2023-10-26 · [DOI](https://doi.org/10.1038/s41588-023-01545-
 | --- | --- | --- |
 | ASCAT | Allele-specific tumor copy-number analysis. | Methods / Somatic mutation calling / Structural variant calling in the exome data with allele-specific copy number analysis of tumors |
 | BEDTools | BEDTools intersect counted mutations overlapping annotated genes in each bin. | Methods / Mutational signatures / Characterization of the psoralen signature |
-| BWA | DNA read alignment. | Methods / DNA sequencing / Whole-exome sequencing |
+| BWA | BWA-MEM aligned paired-end exome reads to hg38 before on-target coverage and somatic analyses. | Methods / DNA sequencing / Whole-exome sequencing |
 | dndscv | Estimated gene-level dN/dS across lesional and nonlesional skin and global selection for11 predefined gene sets; the figure description identifies a pentanucleotide model for pathway-level estimates. | Methods / Selection and driver analyses / Exome-wide driver discovery |
 | Picard | Alignment QC, duplicates and sequence processing. | Methods / DNA sequencing / Whole-exome sequencing |
 | SAMtools | SAMtools depth measured on-target coverage using bases and reads with quality scores reported as greater than 30. | Methods / DNA sequencing / Whole-exome sequencing |
@@ -3635,7 +3652,7 @@ Nature Genetics · 2026-08-10 · [DOI](https://doi.org/10.1038/s41588-026-02692-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | Bowtie 2 | Short-read alignment. | Methods / Metagenomic sequencing quality control and taxonomic profiling |
-| BWA | DNA read alignment. | Methods / Mutation calling |
+| BWA | BWA-MEM mapped paired-end reads to GRCh37 before somatic mutation analysis. | Methods / Mutation calling |
 | CIBERSORT | Cell-type deconvolution. | Methods / Decomposition of tumor immune environments |
 | Cutadapt | Adapter trimming. | Methods / Metagenomic sequencing quality control and taxonomic profiling |
 | dndscv | Used dNdScv alongside activation-bias and inactivation-bias methods to find significantly mutated genes, admitting a gene if any method yielded q<0.1. | Methods / Significantly mutated gene analysis |
@@ -3842,7 +3859,7 @@ Nature Genetics · 2024-09-23 · [DOI](https://doi.org/10.1038/s41588-024-01910-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | BCFtools | Variant manipulation, calling, normalization and filtering. | Methods / Runs of homozygosity |
-| BWA | DNA read alignment. | Methods / Cohorts, sequencing, alignment and variant calling / DDD |
+| BWA | DDD used bwa aln and bwa mem with different editions against hs37d5. GeneDx used historical BWA releases selected by sequencing date against hg19/GRCh37. | Methods / Cohorts, sequencing, alignment and variant calling / DDD |
 | GATK | Variant discovery and recalibration. | Methods / Cohorts, sequencing, alignment and variant calling / DDD |
 | GCTA | Used for genetic principal components. | Methods / Ancestry assignment / Assigning broad-scale GIA groups |
 | LOFTEE | Included LOFTEE with VEP94.5 and classified canonical-transcript variants using high-confidence LoF calls; placed low-confidence LoF calls in the separate functional-variant category. | Methods / Variant filtering and annotation / Variant annotation |
@@ -4013,7 +4030,7 @@ Nature Genetics · 2026-07-24 · [DOI](https://doi.org/10.1038/s41588-026-02697-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BWA | DNA read alignment. | Methods / Whole-exome sequencing (WES) |
+| BWA | The Broad germline exome workflow used BWA-MEM to map paired-end reads to hg38 with ALT contigs. Subsequent processing produced individual CRAM and gVCF files. | Methods / Whole-exome sequencing (WES) |
 | DIA-NN | Data-independent acquisition proteomic quantification. | Methods / Proteomic profiling / Seer Proteograph |
 | Exome Germline Single Sample | Used the Exome Germline Single Sample 3.0.0 pipeline to preprocess reads and produce per-individual exome gVCFs/CRAMs with Picard, GATK HaplotypeCaller and SAMtools. | Methods / Whole-exome sequencing (WES) |
 | GATK | Generated single-individual exome gVCFs with GATK 4.2.2.0 HaplotypeCaller in Exome Germline Single Sample 3.0.0. The pipeline omitted chrY/MT and called chrX diploid in both sexes. | Methods / Whole-exome sequencing (WES) |
@@ -4137,7 +4154,7 @@ American Journal of Human Genetics · 2025-12-29 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BWA | DNA read alignment. | Subjects and methods / Methylome analysis and episignature |
+| BWA-meth | BWA-meth mapped trimmed blood methylome reads to GRCh38. Picard marked duplicates and MethylDackel subsequently extracted methylation calls. | Subjects and methods / Methylome analysis and episignature |
 | CADD | Variant deleteriousness annotation. | Subjects and methods / In silico prediction |
 | Cutadapt | Adapter trimming. | Subjects and methods / Methylome analysis and episignature |
 | FastQC | Sequencing read quality assessment. | Subjects and methods / Methylome analysis and episignature |
@@ -4221,7 +4238,7 @@ American Journal of Human Genetics · 2024-11-25 · [DOI](https://doi.org/10.101
 | --- | --- | --- |
 | ADMIXTURE | Estimated ancestry proportions with ADMIXTURE 1.3 after LD pruning in Armenian-only, comparative-modern and combined-ancient/modern datasets, using 199,955, 203,863 and 289,247 SNPs respectively. Ran each analysis five times and passed membership-coefficient matrices to CLUMPP. | Material and methods / Population genomic analyses |
 | BCFtools | Variant manipulation, calling, normalization and filtering. | Material and methods / Variant annotation |
-| BWA | DNA read alignment. | Material and methods / Data processing for population genomics analyses with WGS samples |
+| BWA | BWA aligned whole-genome reads to hs37d5 before clonal-read removal with SAMBLASTER. | Material and methods / Data processing for population genomics analyses with WGS samples |
 | CLUMPP | Analyzed cluster-membership coefficient matrices from five ADMIXTURE runs with CLUMPP. | Material and methods / Population genomic analyses |
 | GATK | Variant discovery and recalibration. | Material and methods / Data processing for population genomics analyses with WGS samples |
 | IMPUTE | Genotype imputation. | Material and methods / Imputation |
@@ -4297,7 +4314,7 @@ American Journal of Human Genetics · 2025-12-16 · [DOI](https://doi.org/10.101
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | Bowtie 2 | Short-read alignment. | Material and methods / Identification and quantification of circRNAs in the 10 primary brain RNA-seq datasets |
-| BWA | DNA read alignment. | Material and methods / Identification and quantification of circRNAs in the 10 primary brain RNA-seq datasets |
+| BWA | BWA-MEM aligned ten brain RNA-seq datasets to hg19 for subsequent CIRI2 detection. The paper reports four threads, score threshold 19 and an A option without its argument. | Material and methods / Identification and quantification of circRNAs in the 10 primary brain RNA-seq datasets |
 | CIRI2 | Used CIRI2-reported back-splice junction counts for circRNA quantification in the single-end MSBB cohort. | Material and methods / Identification and quantification of circRNAs in the 10 primary brain RNA-seq datasets |
 | CIRIquant | Constructed pseudo-circular circRNA references and realigned RNA-seq through HISAT2 for CIRIquant circRNA expression and circular-to-linear ratios. | Material and methods / Identification and quantification of circRNAs in the 10 primary brain RNA-seq datasets |
 | coloc | Shared-signal colocalization analysis. | Material and methods / Integrative analysis of GWAS and eQTL data |
@@ -4372,7 +4389,7 @@ American Journal of Human Genetics · 2025-12-02 · [DOI](https://doi.org/10.101
 | Azimuth | Reference mapping and cell annotation. | Material and methods / Nuclei filtering and cell-type annotation |
 | BCFtools | Variant manipulation, calling, normalization and filtering. | Material and methods / Genotyping and imputation |
 | BEDTools | The authors used BEDTools for variant and read overlaps, BAM-to-BED conversion, blacklist exclusion, union peak sets and comparisons between cell-type and bulk peaks. They also used annotations to compare variants with repressor motifs. | Material and methods / Identification of singlet droplets and donor deconvolution |
-| BWA | DNA read alignment. | Material and methods / Mapping caQTL |
+| BWA | The authors remapped ATAC-seq reads per cell type and donor in WASP using BWA-MEM 0.7.17 with -M and a forward–reverse insert distribution of 250,150. They then counted peaks by donor. | Material and methods / Mapping caQTL |
 | Cell Ranger | Aligned multiome reads with CellRanger-ARC count v2 against GRCh38-2020-A with filtered GENCODE32 annotations, supplying BAMs, barcodes and reference annotations for later donor/cell-type analyses. | Material and methods / 10× multiome assays |
 | demuxlet | Genotype-based cell assignment and doublet identification. | Material and methods / Identification of singlet droplets and donor deconvolution |
 | DESeq2 | Used EDASeq GC correction and DESeq2 size factors for cell-type ATAC marker comparisons, retaining mean counts>=10 and differential peaks at FDR<0.05. Additional caQTL/eQTL workflows used DESeq2 normalization/VST before inverse-normal transformation and FastQTL. | Material and methods / Cell-type marker ATAC-seq peaks |
@@ -4524,7 +4541,7 @@ American Journal of Human Genetics · 2024-10-30 · [DOI](https://doi.org/10.101
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | BEDTools | The authors compared compartment signs with brain H3K27ac using Jaccard similarity, intersected features and used reldist, closest and window to examine boundaries around differentially expressed genes. | Material and methods / Transcriptome analysis / Differential expression |
-| BWA | DNA read alignment. | Material and methods / Hi-C contact maps |
+| BWA | The authors list BWA as a dependency of Juicer 1.6 CPU for building human Hi-C contact maps with hg38 coordinates. | Material and methods / Hi-C contact maps |
 | ChIPseeker | Analyzed Hi-C loop-anchor coordinates with ChIPseeker using the reported UCSC.hg38.knownGene annotations after Juicer contact-map processing and resolution/long-range-contact quality checks. | Material and methods / Hi-C contact maps |
 | HISAT2 | Mapped RNA-seq to the stated no-alt-plus-hs38d1 hg38 reference with HISAT2 2.1.0 --rna-strandness RF --downstream-transcriptome-assembly. | Material and methods / Transcriptome analysis / Differential expression |
 | HTSeq | Used the HTSeq count function, reported as version 0.13, to prepare a count table after HISAT2 alignment to hg38 and SAMtools sorting/conversion. Differential expression used limma with voom transformation. | Material and methods / Transcriptome analysis / Differential expression |
@@ -4643,7 +4660,7 @@ American Journal of Human Genetics · 2025-10-14 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BWA | DNA read alignment. | Subjects, material, and methods / Sequencing data analysis |
+| BWA | BWA aligned biopsy sequence data to GRCh37 in a bespoke examination of ploidy. FreeBayes subsequently identified variants. | Subjects, material, and methods / Sequencing data analysis |
 
 XML SHA-256: `b7f481c36d061c0258e1e1741805793fb19acb9077119e713e4b14f508c63a69`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 
@@ -4653,7 +4670,7 @@ American Journal of Human Genetics · 2024-10-02 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BWA | DNA read alignment. | Subjects and methods / Variant identification |
+| BWA | BWA-MEM mapped cleaned DNA reads to hg19/GRCh37 before mapping-quality and duplicate filtering for variant identification. | Subjects and methods / Variant identification |
 | coloc | Shared-signal colocalization analysis. | Subjects and methods / Colocalization |
 | FastQC | Sequencing read quality assessment. | Subjects and methods / Data quality control |
 | GATK | Variant discovery and recalibration. | Subjects and methods / Variant identification |
@@ -4759,7 +4776,7 @@ American Journal of Human Genetics · 2026-05-01 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BWA | DNA read alignment. | Methods / Variant calling |
+| BWA | The workflow aligned reads with BWA-MEM to GRCh38DH, or to GRCh37D5 followed by coordinate liftover for BBJ, before harmonized variant analysis. | Methods / Variant calling |
 | CADD | Variant deleteriousness annotation. | Methods / Variant annotation |
 | GATK | Variant discovery and recalibration. | Methods / Variant calling |
 | Hail | Reports ES/WGS processing using GATK or Hail; the outlined pipeline separately names BWA-MEM alignment, Picard duplicate marking and GATK recalibration, gVCF calling, joint genotyping and VQSR. | Methods / Variant calling |
@@ -4847,6 +4864,7 @@ American Journal of Human Genetics · 2024-09-02 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| BWA | The authors used the MEM algorithm of the Burrows–Wheeler Alignment tool to align trimmed ChIP-seq and ATAC-seq reads to hg19 before filtering and peak analysis. | Material and methods / ChIP- and ATAC-seq analysis |
 | BEDTools | The study names BEDTools in its software lists and explicitly assigns FASTA generation from genomic intervals to it. | Material and methods / RNA-sequencing analysis |
 | deepTools | Listed deepTools among statistical-analysis software after Kallisto quantification and DESeq2; the paragraph does not identify a deepTools command or settings. | Material and methods / RNA-sequencing analysis |
 | DESeq2 | Used raw gene counts from Kallisto as DESeq2 inputs for control-versus-CSS expression differences, reporting P<0.05 and FDR<5%. TPM values were used separately in violin plots. | Material and methods / RNA-sequencing analysis |
@@ -5075,7 +5093,7 @@ American Journal of Human Genetics · 2024-07-24 · [DOI](https://doi.org/10.101
 | BEDTools | The authors measured both read count and the fraction of bases covered between a gene and an SV breakpoint, with strand matching and split BAM entries. | Subjects and methods / Selection and characterization of transcriptional readthrough candidate SVs |
 | BiocFileCache | Listed BiocFileCache1.10.2 among the R packages applied with tximport to obtain count matrices from Salmon1.1.0 quantifications. | Subjects and methods / Salmon transcript quantification |
 | BiocGenerics | Listed BiocGenerics0.32.0 among supporting R packages applied with tximport,AnnotationHub and BiocFileCache for transcript/gene count matrices. | Subjects and methods / Salmon transcript quantification |
-| BWA | DNA read alignment. | Subjects and methods / WGS |
+| BWA | BWA MEM aligned paired-end whole-genome reads to GRCh38 with decoy sequences (HS38DH) before GATK variant calling. | Subjects and methods / WGS |
 | CADD | Variant deleteriousness annotation. | Subjects and methods / SV properties |
 | FastQC | Sequencing read quality assessment. | Subjects and methods / RNA-seq alignment |
 | featureCounts | Generated exon-based raw gene counts with featureCounts 2.0.0 for 60,617 genes and 4,778 samples after a Nextflow/STAR 2.7.3.a two-pass RNA-seq workflow. | Subjects and methods / RNA-seq alignment |
@@ -5129,7 +5147,7 @@ American Journal of Human Genetics · 2026-03-24 · [DOI](https://doi.org/10.101
 | ADMIXTURE | Ran ADMIXTURE 1.3.0 for K=4..11 with 10-fold CV and 100 bootstrap replicates after reference merging, complete-genotype filtering and LD pruning. CV favored K=8, with K=5 having similar error; component outputs also supplied downstream summary statistics for ABC. | Subjects and methods / Global ancestry inference and principal-component analysis |
 | BCFtools | Variant manipulation, calling, normalization and filtering. | Subjects and methods / Global ancestry inference and principal-component analysis |
 | BEDTools | Genomecov provided coverage after removing unmapped, duplicate, nonprimary and low-MAPQ alignments. The study compared chromosomes 7 and X for a sex check. | Subjects and methods / Read mapping and variant calling |
-| BWA | DNA read alignment. | Subjects and methods / Read mapping and variant calling |
+| BWA | BWA-MEM aligned raw reads to the specified GRCh38 no-alt analysis set. Coverage and variant calling used separately filtered and merged alignments. | Subjects and methods / Read mapping and variant calling |
 | Eagle | Phased Omani genotypes with Eagle 2.4.1 and a GRCh38 genetic map before RFMix2 local-ancestry inference. | Subjects and methods / Local ancestry inference with RFMix v.2 |
 | GATK | Variant discovery and recalibration. | Subjects and methods / Read mapping and variant calling |
 | muscat | Sample-aware single-cell differential state. | Subjects and methods / Sample collection |
@@ -5406,6 +5424,7 @@ Nature Genetics · 2026-07-21 · [DOI](https://doi.org/10.1038/s41588-026-02682-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| BWA | The Burrows–Wheeler Aligner mapped short reads back to cucumber assemblies for quality assessment. The MEM algorithm subsequently aligned resequencing reads for SNP and indel calling against CLv4.0. | Methods / Long-read sequencing, assembly and quality assessment |
 | ADMIXTURE | Assessed cucumber population structure with ADMIXTURE 1.3.0 for K=2..12 using 18,600 fourfold-degenerate third-codon transversion sites from 422 accessions. | Methods / Phylogeny and population structure |
 | Beagle | Imputed missing SNP genotypes before cucumber GEMMA GWAS with the explicitly reported 21Jan17.6cc Beagle build. | Methods / SNP- and SV-based GWAS |
 | BEDTools | The authors used BLASTN and BEDTools to identify cucumber regions enriched in a centromere-associated satellite repeat. | Methods / Centromere and telomere identification |

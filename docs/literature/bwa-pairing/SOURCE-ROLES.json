@@ -1,0 +1,1142 @@
+{
+  "checked_papers": 250,
+  "named_paragraphs": 60,
+  "papers": {
+    "P002": {
+      "tool_id": "bwa",
+      "edition": "0.7.12 (human ancestry); 0.7.17 (screening)",
+      "role": "Ancient human read alignment",
+      "use_summary": "The human ancestry analysis mapped preprocessed reads to GRCh37 with BWA 0.7.12 and a seed length of 32. A separate historical screening workflow lists BWA 0.7.17.",
+      "scope": "The human analysis requires its historical edition and reference.",
+      "pmcid": "PMC11964931",
+      "doi": "10.1038/s41586-024-08515-5",
+      "xml_sha256": "7970057057eb527abb957f1fb9b21306dc3c3eeb89dcdc4aa3b874df7ee15965",
+      "primary": {
+        "paragraph_index": 32,
+        "section": "Methods / Human ancestry analyses",
+        "matched_text": "BWA",
+        "paragraph_sha256": "99934757bff8c500683f39336ea1cce9502bf5dff7d2f2a4df69f5195d1298f1"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 29,
+          "section": "Methods / Computational screening for T. pallidum DNA",
+          "matched_text": "bwa",
+          "paragraph_sha256": "1f645f2ce00682d71111e245d3ea612de2a76106f25d7db551d4f4c3e88b1501"
+        },
+        {
+          "paragraph_index": 32,
+          "section": "Methods / Human ancestry analyses",
+          "matched_text": "BWA",
+          "paragraph_sha256": "99934757bff8c500683f39336ea1cce9502bf5dff7d2f2a4df69f5195d1298f1"
+        }
+      ]
+    },
+    "P011": {
+      "tool_id": "bwa",
+      "edition": null,
+      "role": "Single-cell whole-genome alignment",
+      "use_summary": "Mondrian aligned DLP+ single-cell whole-genome reads with BWA-MEM in Isabl before DeStruct called structural variants jointly across samples.",
+      "scope": "The exact BWA edition and the complete Mondrian workflow remain unspecified or unqualified.",
+      "pmcid": "PMC13645644",
+      "doi": "10.1038/s41586-026-11048-8",
+      "xml_sha256": "d726c83286905d60fbca3f0c218db7c67a575dc6b8922a05c04ff2fda2b3886e",
+      "primary": {
+        "paragraph_index": 62,
+        "section": "Methods / Direct library preparation",
+        "matched_text": "bwa-mem",
+        "paragraph_sha256": "2bbad4d2026119391c56c3cff03a86e02a84e9ec8cfb7a5f8db2a35cd95f01d6"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 62,
+          "section": "Methods / Direct library preparation",
+          "matched_text": "bwa-mem",
+          "paragraph_sha256": "2bbad4d2026119391c56c3cff03a86e02a84e9ec8cfb7a5f8db2a35cd95f01d6"
+        }
+      ]
+    },
+    "P016": {
+      "tool_id": "bwa",
+      "edition": "0.7.17",
+      "role": "Dip-C read alignment",
+      "use_summary": "BWA aligned trimmed Dip-C libraries before the dip-c package generated haplotype-imputed single-cell contacts.",
+      "scope": "The authors give the release and leave the BWA subcommand unspecified.",
+      "pmcid": "PMC10765522",
+      "doi": "10.1038/s41586-023-06845-4",
+      "xml_sha256": "1d7aea455ed0d0bc55bf1eae2a7f006b8f0d1f980be46c5673479114bff121ee",
+      "primary": {
+        "paragraph_index": 28,
+        "section": "Methods / Dip-C generation / Dip-C and data preprocessing",
+        "matched_text": "BWA",
+        "paragraph_sha256": "23918e998c3c0e4556f5017f5ca784b53b04c7ea882274a5cc5d1556e6b6ccd7"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 28,
+          "section": "Methods / Dip-C generation / Dip-C and data preprocessing",
+          "matched_text": "BWA",
+          "paragraph_sha256": "23918e998c3c0e4556f5017f5ca784b53b04c7ea882274a5cc5d1556e6b6ccd7"
+        }
+      ]
+    },
+    "P020": {
+      "tool_id": "bwa",
+      "edition": "0.5.10",
+      "role": "Tumour ChIP-seq alignment",
+      "use_summary": "BWA aligned xenograft ChIP-seq reads to GRCh38. The authors subsequently filtered by mapping quality, marked duplicates and called peaks.",
+      "scope": "The named 0.5.10 runtime and the study's downstream peak workflow require separate qualification.",
+      "pmcid": "PMC12823405",
+      "doi": "10.1038/s41586-025-09869-0",
+      "xml_sha256": "a49fb2508352ef4d9c68d4f91f317ce500811d59680d824c9ce5b602219becc4",
+      "primary": {
+        "paragraph_index": 28,
+        "section": "Methods / ChIP–seq",
+        "matched_text": "Burrows-Wheeler Aligner",
+        "paragraph_sha256": "334c8a0bcdd40e364ae28321e67dee44a2e3fdaa3b8016130857842f48c97112"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 28,
+          "section": "Methods / ChIP–seq",
+          "matched_text": "Burrows-Wheeler Aligner",
+          "paragraph_sha256": "334c8a0bcdd40e364ae28321e67dee44a2e3fdaa3b8016130857842f48c97112"
+        }
+      ]
+    },
+    "P025": {
+      "tool_id": "bwa",
+      "edition": "0.5.10-evan.9-1-g44db244",
+      "role": "Ancient human genome alignment",
+      "use_summary": "A named network-aware BWA fork aligned demultiplexed ancient reads to hg19 with study-specific mismatch, gap and seed settings. Library duplicates were handled separately.",
+      "scope": "Reproduction requires the specified fork and study filters.",
+      "pmcid": "PMC11839475",
+      "doi": "10.1038/s41586-024-08420-x",
+      "xml_sha256": "3dabca1b006902b4626ef32f25970a049a0a8db449693cab72232e96e8f80bdd",
+      "primary": {
+        "paragraph_index": 26,
+        "section": "Methods / DNA extraction and sequencing",
+        "matched_text": "BWA",
+        "paragraph_sha256": "fbed36bc066eb215885ac48870c1f8d3bd26fb6dd5f1e13146af197422465ef5"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 26,
+          "section": "Methods / DNA extraction and sequencing",
+          "matched_text": "BWA",
+          "paragraph_sha256": "fbed36bc066eb215885ac48870c1f8d3bd26fb6dd5f1e13146af197422465ef5"
+        },
+        {
+          "paragraph_index": 27,
+          "section": "Methods / DNA extraction and sequencing",
+          "matched_text": "BWA",
+          "paragraph_sha256": "7bd6265f50c4cbbceab42cc9c63533f438fe4d5e228a1c2d8d7a8b8561e45d56"
+        }
+      ]
+    },
+    "P027": {
+      "tool_id": "bwa",
+      "edition": "0.7.17-r1188",
+      "role": "Worm whole-genome read alignment",
+      "use_summary": "BWA-MEM aligned C. elegans whole-genome sequencing reads to WBcel235/ce11 before SAMtools and BCFtools variant analysis.",
+      "scope": "Select the tagged aligner and WBcel235/ce11 reference for this mapping step.",
+      "pmcid": "PMC12779559",
+      "doi": "10.1038/s41586-025-09853-8",
+      "xml_sha256": "5c7736fa8079efb345b09556dc4290f29b89ffc1ea02f7c7026616798b8c6fa1",
+      "primary": {
+        "paragraph_index": 30,
+        "section": "Methods / EMS screening and whole-genome sequencing",
+        "matched_text": "BWA-MEM",
+        "paragraph_sha256": "661deaccffee209a92b7374aad468552936bc580044edf8b16c77ac3dd74f533"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 30,
+          "section": "Methods / EMS screening and whole-genome sequencing",
+          "matched_text": "BWA-MEM",
+          "paragraph_sha256": "661deaccffee209a92b7374aad468552936bc580044edf8b16c77ac3dd74f533"
+        }
+      ]
+    },
+    "P032": {
+      "tool_id": "bwa",
+      "edition": "0.7.17-r1188",
+      "role": "ChIP-seq alignment in human and mouse",
+      "use_summary": "The nf-core ChIP-seq workflow used BWA to align trimmed reads to hg38 and mm10 before duplicate, quality and problematic-region filtering.",
+      "scope": "Reference selection is assay-specific. The paper names BWA without its subcommand.",
+      "pmcid": "PMC11754113",
+      "doi": "10.1038/s41586-024-08314-y",
+      "xml_sha256": "b69e9f3d24233ed51dabe954b63664dcbf8e15e7af5d419babb0018173e1ecb6",
+      "primary": {
+        "paragraph_index": 53,
+        "section": "Methods / ChIP–seq analysis",
+        "matched_text": "bwa",
+        "paragraph_sha256": "b026c4fa4db8c3fbbe890f3ee900314fd06bd1f4593b5d630a041398dab09c64"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 53,
+          "section": "Methods / ChIP–seq analysis",
+          "matched_text": "bwa",
+          "paragraph_sha256": "b026c4fa4db8c3fbbe890f3ee900314fd06bd1f4593b5d630a041398dab09c64"
+        }
+      ]
+    },
+    "P036": {
+      "tool_id": "bwa",
+      "edition": "0.7.17",
+      "role": "Duplex read alignment",
+      "use_summary": "BWA-MEM aligned reads after UMI extraction to a GRCh38 reference without alternate contigs. Duplex consensus processing followed separately.",
+      "scope": "Preserve UMI associations and the study’s reference composition through preprocessing.",
+      "pmcid": "PMC13190248",
+      "doi": "10.1038/s41586-025-09792-4",
+      "xml_sha256": "31cdaf15cf7c4bbe58add2c4a6e8b0c2edecf1135a9a5c21e667c390351bbd8f",
+      "primary": {
+        "paragraph_index": 54,
+        "section": "Methods / Duplex sequencing bioinformatic analyses",
+        "matched_text": "bwa-mem",
+        "paragraph_sha256": "40f0ddf2f78f202430b1a08848488c4d7da6a11a270256a7a70863cb3232b7c7"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 54,
+          "section": "Methods / Duplex sequencing bioinformatic analyses",
+          "matched_text": "bwa-mem",
+          "paragraph_sha256": "40f0ddf2f78f202430b1a08848488c4d7da6a11a270256a7a70863cb3232b7c7"
+        }
+      ]
+    },
+    "P042": {
+      "tool_id": "bwa",
+      "edition": "0.7.17-r1188",
+      "role": "Breast cancer whole-genome alignment",
+      "use_summary": "BWA-MEM aligned breast cancer whole-genome reads to GRCh38 for subsequent genomic analysis.",
+      "scope": "The mapping command covers alignment. Somatic calls and cohort-specific processing need their own controls.",
+      "pmcid": "PMC12851938",
+      "doi": "10.1038/s41586-025-09812-3",
+      "xml_sha256": "0b77101ea70ebffaaff42dbf7f46f28824a2ea9bf42e71af721cd20d561ef992",
+      "primary": {
+        "paragraph_index": 41,
+        "section": "Methods / Genomic analysis and interpretation",
+        "matched_text": "bwa-mem",
+        "paragraph_sha256": "aacd72d2bd81b7ee155172312afe11e99fde21be57e193383aa86d902a2ba31d"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 41,
+          "section": "Methods / Genomic analysis and interpretation",
+          "matched_text": "bwa-mem",
+          "paragraph_sha256": "aacd72d2bd81b7ee155172312afe11e99fde21be57e193383aa86d902a2ba31d"
+        }
+      ]
+    },
+    "P043": {
+      "tool_id": "bwa",
+      "edition": null,
+      "role": "Single-cell accessibility read alignment",
+      "use_summary": "BWA aligned demultiplexed cell-indexed reads to mm10. SnapATAC2 subsequently built fragments for accessibility analysis.",
+      "scope": "Retain cell identifiers through alignment. The paper leaves the BWA release and subcommand unspecified.",
+      "pmcid": "PMC10719105",
+      "doi": "10.1038/s41586-023-06824-9",
+      "xml_sha256": "f8770e7b1232faedccba9e6bc4ddb1fb4db75a536adeff8473458534dab4d5a1",
+      "primary": {
+        "paragraph_index": 29,
+        "section": "Methods / Processing and alignment of sequencing reads",
+        "matched_text": "bwa",
+        "paragraph_sha256": "a6ba6e8f25056652e8ba745457186780663a05cf202be2c6480a9601a18ab36b"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 29,
+          "section": "Methods / Processing and alignment of sequencing reads",
+          "matched_text": "bwa",
+          "paragraph_sha256": "a6ba6e8f25056652e8ba745457186780663a05cf202be2c6480a9601a18ab36b"
+        }
+      ]
+    },
+    "P044": {
+      "tool_id": "bwa",
+      "edition": null,
+      "role": "Mouse ATAC-seq and whole-genome alignment",
+      "use_summary": "BWA-MEM mapped trimmed ATAC-seq reads and mouse HSPC whole-genome reads to mm10 in separate analyses.",
+      "scope": "Keep the ATAC and whole-genome libraries separate and verify their downstream filters.",
+      "pmcid": "PMC11711094",
+      "doi": "10.1038/s41586-024-08307-x",
+      "xml_sha256": "7cfc75f5377145a3602c71ac043dc0370798e2104cb290f87cc20a67bd36e46b",
+      "primary": {
+        "paragraph_index": 50,
+        "section": "Methods / ATAC-seq data processing",
+        "matched_text": "Burrows-Wheeler Aligner",
+        "paragraph_sha256": "24f8c8760dd04591de9d4a4207f99e65800fd02cd5d244854d3073c88a99b3c9"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 50,
+          "section": "Methods / ATAC-seq data processing",
+          "matched_text": "Burrows-Wheeler Aligner",
+          "paragraph_sha256": "24f8c8760dd04591de9d4a4207f99e65800fd02cd5d244854d3073c88a99b3c9"
+        },
+        {
+          "paragraph_index": 58,
+          "section": "Methods / Whole-genome sequencing of mouse HSPCs",
+          "matched_text": "BWA-MEM",
+          "paragraph_sha256": "ae4ddbb94eb1871c91f6cadab9a9b58d104ee34005a036535b3c7e714db6e3fa"
+        }
+      ]
+    },
+    "P045": {
+      "tool_id": "bwa",
+      "edition": null,
+      "role": "Ancient human backtrack alignment",
+      "use_summary": "The study used bwa aln against hs37d5. SAMtools merged resequenced libraries before PCR duplicate handling.",
+      "scope": "Use the backtrack algorithm and the matching hs37d5 reference. The exact release is unreported.",
+      "pmcid": "PMC12872451",
+      "doi": "10.1038/s41586-025-09811-4",
+      "xml_sha256": "7c8702baac1241ce1024443b7ab56c6377a83c2d6469598e3ce05a1d01224609",
+      "primary": {
+        "paragraph_index": 33,
+        "section": "Methods / Data processing and authentication",
+        "matched_text": "bwa",
+        "paragraph_sha256": "919e7e6b7c1734d5e9737114fd1b24563a1ab0a350d1a9e89bd1105346990866"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 33,
+          "section": "Methods / Data processing and authentication",
+          "matched_text": "bwa",
+          "paragraph_sha256": "919e7e6b7c1734d5e9737114fd1b24563a1ab0a350d1a9e89bd1105346990866"
+        }
+      ]
+    },
+    "P046": {
+      "tool_id": "bwa",
+      "edition": null,
+      "role": "PLAC-seq contact alignment",
+      "use_summary": "BWA-MEM aligned raw PLAC-seq reads to hg38 before MAPS contact analysis and alignment-quality filtering.",
+      "scope": "Contact classification and MAPS significance testing occur after the alignment.",
+      "pmcid": "PMC13668669",
+      "doi": "10.1038/s41586-026-10987-6",
+      "xml_sha256": "06059f0f86607700494cb0b2477f8a9c03605b8c2089576e3b913baac4036be2",
+      "primary": {
+        "paragraph_index": 37,
+        "section": "Methods / PLAC-seq library creation and analysis",
+        "matched_text": "BWA-MEM",
+        "paragraph_sha256": "be45e1d92e47a160bc97cc21a6cdc81a0884080aa2c028d7350532bdcf9e2471"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 37,
+          "section": "Methods / PLAC-seq library creation and analysis",
+          "matched_text": "BWA-MEM",
+          "paragraph_sha256": "be45e1d92e47a160bc97cc21a6cdc81a0884080aa2c028d7350532bdcf9e2471"
+        }
+      ]
+    },
+    "P056": {
+      "tool_id": "bwa",
+      "edition": "0.7.17; 0.7.15 (INCISE)",
+      "role": "Capture, amplicon and shallow genome alignment",
+      "use_summary": "The authors used BWA for mouse capture, GRCm39 amplicon and shallow mm10 genome data. They separately report 0.7.15 for INCISE human adenoma sequencing. QDNAseq used the shallow genome alignments for copy-number analysis.",
+      "scope": "Preserve each assay’s assembly and software edition. The INCISE edition requires separate qualification.",
+      "pmcid": "PMC12804087",
+      "doi": "10.1038/s41586-025-09762-w",
+      "xml_sha256": "43adc653ca98d1d5fb7e866c3e0a89012be1b89f976d820602daa093783ac737",
+      "primary": {
+        "paragraph_index": 42,
+        "section": "Methods / Hybridization capture panel sequencing",
+        "matched_text": "BWA-MEM",
+        "paragraph_sha256": "5cd3a47a6c961938591425cbc3485938aa1df1b9667fac154c20104867a65b8e"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 42,
+          "section": "Methods / Hybridization capture panel sequencing",
+          "matched_text": "BWA-MEM",
+          "paragraph_sha256": "5cd3a47a6c961938591425cbc3485938aa1df1b9667fac154c20104867a65b8e"
+        },
+        {
+          "paragraph_index": 46,
+          "section": "Methods / Targeted amplicon sequencing variant calling and filtering",
+          "matched_text": "bwamem",
+          "paragraph_sha256": "1ce0d87c76d168220e2d9908b186cef3e57db1a769852bf0c4caccf720ef47b1"
+        },
+        {
+          "paragraph_index": 49,
+          "section": "Methods / Copy-number analysis",
+          "matched_text": "BWA",
+          "paragraph_sha256": "6bc32f77fd7e782451a46cb9df8cebd48f5e3efd89aa718d8ed3dff6095e6054"
+        },
+        {
+          "paragraph_index": 54,
+          "section": "Methods / INCISE adenoma tissue processing and DNA sequencing",
+          "matched_text": "Burrows–Wheeler Alignment",
+          "paragraph_sha256": "0b3c503dccf440245f908fbb98e94ec29c2cdba1c9f306c800633d8b361b1f02"
+        }
+      ]
+    },
+    "P071": {
+      "tool_id": "bwa",
+      "edition": "0.5.10",
+      "role": "Ancient human read alignment by treatment group",
+      "use_summary": "The bam2bam workflow used BWA to map merged reads, with treatment-specific alignment settings for samples without UDG.",
+      "scope": "The historical runtime, wrapper and treatment rules are needed for an exact rerun.",
+      "pmcid": "PMC12711557",
+      "doi": "10.1038/s41586-025-09799-x",
+      "xml_sha256": "0706316643483beae85d52dd959c6615e3f3f1ece9778a7d5b712e6126db9772",
+      "primary": {
+        "paragraph_index": 20,
+        "section": "Methods / Read alignment and variant calling",
+        "matched_text": "BWA",
+        "paragraph_sha256": "415fc0600af8550496807313ac27c42dfa1be9d561164df9059bda2bef529b04"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 20,
+          "section": "Methods / Read alignment and variant calling",
+          "matched_text": "BWA",
+          "paragraph_sha256": "415fc0600af8550496807313ac27c42dfa1be9d561164df9059bda2bef529b04"
+        }
+      ]
+    },
+    "P082": {
+      "tool_id": "bwa",
+      "edition": "0.7.15",
+      "role": "Strand-seq read alignment",
+      "use_summary": "The Burrows–Wheeler alignment algorithm mapped paired-end Strand-seq reads to GRCh38 before duplicate marking and structural variant analysis. The code-availability section identifies BWA 0.7.15.",
+      "scope": "The release is identified in the software list. The mapping paragraph leaves the subcommand unspecified.",
+      "pmcid": "PMC11631769",
+      "doi": "10.1038/s41588-024-01999-x",
+      "xml_sha256": "c46b71277955179cdc573c3bf2131f9e385491f06ebfc680ddfce7143dc1077e",
+      "primary": {
+        "paragraph_index": 33,
+        "section": "Methods / Strand-seq-based structural variant discovery",
+        "matched_text": "Burrows–Wheeler alignment",
+        "paragraph_sha256": "2fe98c71fa6dc25d87e2d6e38423825514676d3802b134dfaf39d336a7d6adf4"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 33,
+          "section": "Methods / Strand-seq-based structural variant discovery",
+          "matched_text": "Burrows–Wheeler alignment",
+          "paragraph_sha256": "2fe98c71fa6dc25d87e2d6e38423825514676d3802b134dfaf39d336a7d6adf4"
+        },
+        {
+          "paragraph_index": 64,
+          "section": "Code availability",
+          "matched_text": "BWA",
+          "paragraph_sha256": "ca44d238ba149b628e05398ce1a466404ae438b1e859861e914d481d3a0e16b9"
+        },
+        {
+          "paragraph_index": 71,
+          "section": "Associated Data / Data Availability Statement",
+          "matched_text": "BWA",
+          "paragraph_sha256": "ca44d238ba149b628e05398ce1a466404ae438b1e859861e914d481d3a0e16b9"
+        }
+      ]
+    },
+    "P089": {
+      "tool_id": "bwa",
+      "edition": "0.7.15",
+      "role": "Whole-genome alignment to hg38",
+      "use_summary": "BWA mapped cleaned whole-genome reads to hg38. SAMtools then sorted the alignments by coordinate.",
+      "scope": "The named release requires separate qualification.",
+      "pmcid": "PMC10703697",
+      "doi": "10.1038/s41588-023-01561-1",
+      "xml_sha256": "797f72ef972809efe0e2165df2e1b17c3e883e9ddbc7451c15e9573fa77fadd9",
+      "primary": {
+        "paragraph_index": 30,
+        "section": "Methods / Preprocessing of WGS data",
+        "matched_text": "BWA",
+        "paragraph_sha256": "1b6deaf9e45ca54d6864b9629ab448f5f50e4247dca92f786a0d20ad640ad72f"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 30,
+          "section": "Methods / Preprocessing of WGS data",
+          "matched_text": "BWA",
+          "paragraph_sha256": "1b6deaf9e45ca54d6864b9629ab448f5f50e4247dca92f786a0d20ad640ad72f"
+        }
+      ]
+    },
+    "P091": {
+      "tool_id": "bwa",
+      "edition": null,
+      "role": "Targeted FGFR read alignment",
+      "use_summary": "The authors used Galaxy’s BWA-MEM mapping step to align trimmed sequencing reads to the corresponding wild-type FGFR reference segment.",
+      "scope": "The project command accepts prepared reads and a supplied reference. The Galaxy wrapper edition remains unspecified.",
+      "pmcid": "PMC12807871",
+      "doi": "10.1038/s41588-025-02431-8",
+      "xml_sha256": "7cf39be32673b003d9402dafbb2b43027233f9b4fb31c07518b564b0e1f682cb",
+      "primary": {
+        "paragraph_index": 51,
+        "section": "Methods / NGS analysis",
+        "matched_text": "BWA-MEM",
+        "paragraph_sha256": "42425973879a83cd9d18874797e0758e6c28eda1ff8aafb9e8d2d18a6c2a4173"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 51,
+          "section": "Methods / NGS analysis",
+          "matched_text": "BWA-MEM",
+          "paragraph_sha256": "42425973879a83cd9d18874797e0758e6c28eda1ff8aafb9e8d2d18a6c2a4173"
+        }
+      ]
+    },
+    "P101": {
+      "tool_id": "bwa",
+      "edition": null,
+      "role": "Millet resequencing and Hi-C alignment",
+      "use_summary": "SpeedSeq used BWA-MEM to align filtered short reads to the Longmi4 reference. The CPU Juicer workflow separately used BWA for Hi-C data.",
+      "scope": "SpeedSeq 0.0.2 and Juicer 1.6 are wrapper versions. The paper leaves the BWA edition unspecified.",
+      "pmcid": "PMC10703678",
+      "doi": "10.1038/s41588-023-01571-z",
+      "xml_sha256": "ce1d3127ae8ceee02365eba3cae0c946505b733d66ae78d41eaa565177a6a98e",
+      "primary": {
+        "paragraph_index": 28,
+        "section": "Methods / Short-read sequencing, Hi-C sequencing and data processing",
+        "matched_text": "Burrows–Wheeler Aligner",
+        "paragraph_sha256": "154d09686df6d38edf03b3da185a425ed4b4c3d73d28186df8bc173a7e2652fc"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 28,
+          "section": "Methods / Short-read sequencing, Hi-C sequencing and data processing",
+          "matched_text": "Burrows–Wheeler Aligner",
+          "paragraph_sha256": "154d09686df6d38edf03b3da185a425ed4b4c3d73d28186df8bc173a7e2652fc"
+        },
+        {
+          "paragraph_index": 29,
+          "section": "Methods / Short-read sequencing, Hi-C sequencing and data processing",
+          "matched_text": "BWA",
+          "paragraph_sha256": "a3d487cf3beb64c5ee529f2cd7333cb510d1138eda3f8b8d600797eb3b1898e3"
+        }
+      ]
+    },
+    "P102": {
+      "tool_id": "bwa",
+      "edition": "0.7.15-r1140 (contig polishing)",
+      "role": "Crop assembly and variation alignment",
+      "use_summary": "BWA-MEM mapped short reads to contigs for Pilon polishing, Hi-C reads to polished contigs for anchoring, and accession reads to the ZS11 reference for variant calling.",
+      "scope": "The polishing paragraph names the release. The other steps have different references and purposes.",
+      "pmcid": "PMC11549052",
+      "doi": "10.1038/s41588-024-01957-7",
+      "xml_sha256": "425ec8beaa23c8950a7cdbc6ecc8f51be44208b47b20acfb8e7affecc0bd0a4e",
+      "primary": {
+        "paragraph_index": 32,
+        "section": "Methods / Genome assembling",
+        "matched_text": "BWA-MEM",
+        "paragraph_sha256": "4db3eedc35bce7590a7b7d19a03f72346aab9d70e547f1bf1815b8e41cc7d552"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 32,
+          "section": "Methods / Genome assembling",
+          "matched_text": "BWA-MEM",
+          "paragraph_sha256": "4db3eedc35bce7590a7b7d19a03f72346aab9d70e547f1bf1815b8e41cc7d552"
+        },
+        {
+          "paragraph_index": 33,
+          "section": "Methods / Anchoring and validation of B. napus cv. ZY821 assembly",
+          "matched_text": "Burrows–Wheeler Alignment",
+          "paragraph_sha256": "61ff595798fa3962b433d36d1943172fc3d581f55b92859e6c9b29de7be7ca04"
+        },
+        {
+          "paragraph_index": 34,
+          "section": "Methods / SNP/indel calling for B. napus accessions",
+          "matched_text": "BWA-MEM",
+          "paragraph_sha256": "41066a83f8d513d0890ef4b6d9cfddbdde091e2a3a81693ef42aca27b35f263e"
+        }
+      ]
+    },
+    "P111": {
+      "tool_id": "bwa",
+      "edition": "0.7.17",
+      "role": "Targeted human sequencing alignment",
+      "use_summary": "The authors report Burrows–Wheeler Aligner-MEM mapping to GRCh37d5 before filtering targeted oesophageal sequencing alignments and calculating depth.",
+      "scope": "Supply the appropriate upstream reads and reference. The study describes its input as BAM.",
+      "pmcid": "PMC13649571",
+      "doi": "10.1038/s41588-026-02738-0",
+      "xml_sha256": "6f15acd2c2b4e39ed605d4f8a146f80c34601ad1ceeadd3931babb55174e310e",
+      "primary": {
+        "paragraph_index": 38,
+        "section": "Methods / DNA sequencing / Targeted sequencing",
+        "matched_text": "Burrows–Wheeler Aligner",
+        "paragraph_sha256": "6d9bf2faa86fd58b098f7a8095e50a82281209e23b0b891357409f9e2e6c28df"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 38,
+          "section": "Methods / DNA sequencing / Targeted sequencing",
+          "matched_text": "Burrows–Wheeler Aligner",
+          "paragraph_sha256": "6d9bf2faa86fd58b098f7a8095e50a82281209e23b0b891357409f9e2e6c28df"
+        }
+      ]
+    },
+    "P129": {
+      "tool_id": "bwa",
+      "edition": null,
+      "role": "Structural variant and genome self-alignment",
+      "use_summary": "BWA realignment assessed tumour and normal read support for contigs. Separate BWA-MEM self-alignments in GRCh37 and T2T-CHM13 examined homologous sites relevant to rearrangements.",
+      "scope": "Exhaustive self-alignment and contig support are separate from the ordinary short-read pairing control.",
+      "pmcid": "PMC10703688",
+      "doi": "10.1038/s41588-023-01540-6",
+      "xml_sha256": "1f2e71d123a957c43821e96ac278e379a344577931404eb2d4f7c57fb4f2a7b8",
+      "primary": {
+        "paragraph_index": 50,
+        "section": "Methods / Nominating NAHR junctions",
+        "matched_text": "BWA-mem",
+        "paragraph_sha256": "2d0360a2d0f9f4f94cd0240710d87a01406b10c242551fc56ddae605ff748ff4"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 48,
+          "section": "Methods / Loose end classification",
+          "matched_text": "BWA",
+          "paragraph_sha256": "a292fbe25b6544d9e7e114ad1e175cbbe770568064b87c438330c8423db77058"
+        },
+        {
+          "paragraph_index": 50,
+          "section": "Methods / Nominating NAHR junctions",
+          "matched_text": "BWA-mem",
+          "paragraph_sha256": "2d0360a2d0f9f4f94cd0240710d87a01406b10c242551fc56ddae605ff748ff4"
+        },
+        {
+          "paragraph_index": 54,
+          "section": "Methods / Identifying NAHR-eligible sites in T2T CHM13 v2",
+          "matched_text": "BWA-mem",
+          "paragraph_sha256": "dce86305bf1f3dc0e3f105dd5e728451c35d875068a64ef2414fdfb49f5295dc"
+        }
+      ]
+    },
+    "P132": {
+      "tool_id": "bwa",
+      "edition": "0.7.17 (UKB); 0.7.10 (ISL NovaSeq)",
+      "role": "Cohort-specific human genome alignment",
+      "use_summary": "The UK Biobank analysis used BWA-MEM with a GRCh38 reference containing alternate, decoy and HLA sequence. Icelandic NovaSeq data used 0.7.10 with hg38 before indel realignment.",
+      "scope": "Preserve the cohort-specific release and reference. Alternate-contig annotation and the older edition need separate checks.",
+      "pmcid": "PMC10703693",
+      "doi": "10.1038/s41588-023-01555-z",
+      "xml_sha256": "3c71952c0b5cda7ed9b9aa4b719e22be08396c5943cafef6973884971326911f",
+      "primary": {
+        "paragraph_index": 36,
+        "section": "Methods / WGS for CH case definition / UKB",
+        "matched_text": "bwa mem",
+        "paragraph_sha256": "c9b845769eaf58382866217b49afa0547a2087943380e0331b9408886b375143"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 36,
+          "section": "Methods / WGS for CH case definition / UKB",
+          "matched_text": "bwa mem",
+          "paragraph_sha256": "c9b845769eaf58382866217b49afa0547a2087943380e0331b9408886b375143"
+        },
+        {
+          "paragraph_index": 41,
+          "section": "Methods / WGS for CH case definition / ISL",
+          "matched_text": "bwa mem",
+          "paragraph_sha256": "63152489365d9d8a633fdc87405061da5cf1ff0c2ee930d556135771d1f287a4"
+        }
+      ]
+    },
+    "P133": {
+      "tool_id": "bwa",
+      "edition": "0.7.17",
+      "role": "Human ChIP-seq read alignment",
+      "use_summary": "BWA-MEM aligned trimmed ChIP-seq reads to hg38 for the study’s chromatin analyses.",
+      "scope": "Supply the prepared reads and hg38; trimming and downstream ChIP-seq analyses are separate.",
+      "pmcid": "PMC12695660",
+      "doi": "10.1038/s41588-025-02388-8",
+      "xml_sha256": "f70438623e8599bd86e6c1b747ee584bd36e8afbc84d715badca1641edf29f25",
+      "primary": {
+        "paragraph_index": 38,
+        "section": "Methods / ChIP–seq data analyses",
+        "matched_text": "Burrows–Wheeler Aligner",
+        "paragraph_sha256": "e60a4991640aa1e1f8a6baf8e44e6e22b35fc660bab56d02928d4696e8b2fb05"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 38,
+          "section": "Methods / ChIP–seq data analyses",
+          "matched_text": "Burrows–Wheeler Aligner",
+          "paragraph_sha256": "e60a4991640aa1e1f8a6baf8e44e6e22b35fc660bab56d02928d4696e8b2fb05"
+        }
+      ]
+    },
+    "P136": {
+      "tool_id": "bwa",
+      "edition": null,
+      "role": "Japanese imputation panel read alignment",
+      "use_summary": "The Burrows–Wheeler Aligner mapped whole-genome reads to hg19 during construction of the imputation reference panel. Duplicate removal followed alignment.",
+      "scope": "Panel construction includes variant calling and processing beyond mapping. The paper leaves the release and subcommand unspecified.",
+      "pmcid": "PMC11525193",
+      "doi": "10.1038/s41588-024-01913-5",
+      "xml_sha256": "e6075d2ebd3679fe39ea74b8d4c15e1c5e8d7d1a206c4cd4ba5227d13fb7880f",
+      "primary": {
+        "paragraph_index": 29,
+        "section": "Methods / WGS and creation of the imputation reference panel",
+        "matched_text": "Burrows–Wheeler Aligner",
+        "paragraph_sha256": "e6fdbfcda82b69e2c72e531ee80afa92a2febc5150fc70640d64bb69fe9fe360"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 29,
+          "section": "Methods / WGS and creation of the imputation reference panel",
+          "matched_text": "Burrows–Wheeler Aligner",
+          "paragraph_sha256": "e6fdbfcda82b69e2c72e531ee80afa92a2febc5150fc70640d64bb69fe9fe360"
+        }
+      ]
+    },
+    "P137": {
+      "tool_id": "bwa",
+      "edition": "0.7.17",
+      "role": "Colorectal sequencing read alignment",
+      "use_summary": "Picard produced FASTQ from unmapped BAM. BWA-MEM aligned the reads to GRCh38/hg38 before downstream analysis.",
+      "scope": "The adapter begins with reads supplied in FASTQ; preserve the upstream library information.",
+      "pmcid": "PMC12695633",
+      "doi": "10.1038/s41588-025-02349-1",
+      "xml_sha256": "d88f004ec6aaa0a27733fb9485e793fa9dc4672b5af4d3154b970485b90de81a",
+      "primary": {
+        "paragraph_index": 45,
+        "section": "Methods / Processing of sequencing data",
+        "matched_text": "Burrows–Wheeler Aligner",
+        "paragraph_sha256": "7ec371fd9586c0904f830e9c506556138ac11a00f295557bd961d4169e4541a8"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 45,
+          "section": "Methods / Processing of sequencing data",
+          "matched_text": "Burrows–Wheeler Aligner",
+          "paragraph_sha256": "7ec371fd9586c0904f830e9c506556138ac11a00f295557bd961d4169e4541a8"
+        }
+      ]
+    },
+    "P139": {
+      "tool_id": "bwa",
+      "edition": "0.7.17-r1188 (allele-specific analysis)",
+      "role": "ATAC-seq alignment and allele counting preparation",
+      "use_summary": "BWA-MEM aligned GM12878 ATAC-seq reads to Ensembl GRCh37 release 75. A separate allele-specific analysis reports the BWA revision before Picard duplicate marking and FreeBayes allele counting.",
+      "scope": "Read combination and allele counting require the study’s own input preparation.",
+      "pmcid": "PMC11525195",
+      "doi": "10.1038/s41588-024-01892-7",
+      "xml_sha256": "3e30aea6621a602bcd402a2e1ced0d8f4d08f298749bb7a586c813a85872cae0",
+      "primary": {
+        "paragraph_index": 34,
+        "section": "Methods / GM12878 ATAC–seq processing and peak scoring",
+        "matched_text": "BWA-MEM",
+        "paragraph_sha256": "ed942db418e01b3ec5f86d4014cf52a5ee89a90be5eb844b621241175e94d1c5"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 34,
+          "section": "Methods / GM12878 ATAC–seq processing and peak scoring",
+          "matched_text": "BWA-MEM",
+          "paragraph_sha256": "ed942db418e01b3ec5f86d4014cf52a5ee89a90be5eb844b621241175e94d1c5"
+        },
+        {
+          "paragraph_index": 44,
+          "section": "Methods / ASA in GM12878",
+          "matched_text": "BWA-MEM",
+          "paragraph_sha256": "b547f38d406669403dfb25d5b78f103fc09529f2de66b075b60a567dfb5d2476"
+        }
+      ]
+    },
+    "P146": {
+      "tool_id": "bwa",
+      "edition": null,
+      "role": "Human skin exome alignment",
+      "use_summary": "BWA-MEM aligned paired-end exome reads to hg38 before on-target coverage and somatic analyses.",
+      "scope": "Use paired reads. Coverage thresholds and somatic calls are downstream operations.",
+      "pmcid": "PMC10632143",
+      "doi": "10.1038/s41588-023-01545-1",
+      "xml_sha256": "bbf17164639a6bbbb9d2437e32807e743c69abae1be5d1e39a9d8d83dcbdf46d",
+      "primary": {
+        "paragraph_index": 36,
+        "section": "Methods / DNA sequencing / Whole-exome sequencing",
+        "matched_text": "BWA-MEM",
+        "paragraph_sha256": "b44ee95016e783df90e009ac970308689a6d75391f137d9e38f8a5ba15f2e742"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 36,
+          "section": "Methods / DNA sequencing / Whole-exome sequencing",
+          "matched_text": "BWA-MEM",
+          "paragraph_sha256": "b44ee95016e783df90e009ac970308689a6d75391f137d9e38f8a5ba15f2e742"
+        }
+      ]
+    },
+    "P148": {
+      "tool_id": "bwa",
+      "edition": null,
+      "role": "Human genome alignment for mutation calling",
+      "use_summary": "BWA-MEM mapped paired-end reads to GRCh37 before somatic mutation analysis.",
+      "scope": "The paper names the algorithm and assembly but leaves the edition unspecified.",
+      "pmcid": "PMC13553305",
+      "doi": "10.1038/s41588-026-02692-x",
+      "xml_sha256": "3e088144a4ff911be8ee86605fa795c24a7aa68fc0c04533d55ea445706bc287",
+      "primary": {
+        "paragraph_index": 47,
+        "section": "Methods / Mutation calling",
+        "matched_text": "BWA-MEM",
+        "paragraph_sha256": "e3a77d7e5bb3673fc0bf9f1ba7662379d27636b47b88d6e7469518366b05cb7f"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 47,
+          "section": "Methods / Mutation calling",
+          "matched_text": "BWA-MEM",
+          "paragraph_sha256": "e3a77d7e5bb3673fc0bf9f1ba7662379d27636b47b88d6e7469518366b05cb7f"
+        }
+      ]
+    },
+    "P159": {
+      "tool_id": "bwa",
+      "edition": "0.5.10/0.7.12 (DDD); 0.5.8–0.7.8 (GeneDx)",
+      "role": "Cohort- and date-specific diagnostic read alignment",
+      "use_summary": "DDD used bwa aln and bwa mem with different editions against hs37d5. GeneDx used historical BWA releases selected by sequencing date against hg19/GRCh37.",
+      "scope": "Recover cohort, sequencing date, algorithm and historical executable for exact reproduction.",
+      "pmcid": "PMC11525179",
+      "doi": "10.1038/s41588-024-01910-8",
+      "xml_sha256": "008c4b0ea8d309b4ba19c19cdd9e58124b44510ab62af2216e95ea2633ec7940",
+      "primary": {
+        "paragraph_index": 25,
+        "section": "Methods / Cohorts, sequencing, alignment and variant calling / DDD",
+        "matched_text": "Burrows–Wheeler Aligner",
+        "paragraph_sha256": "a54341b680c365745ac5ac8cb691eaad3d7cf5c3f0b4b697394e7430348b1484"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 25,
+          "section": "Methods / Cohorts, sequencing, alignment and variant calling / DDD",
+          "matched_text": "Burrows–Wheeler Aligner",
+          "paragraph_sha256": "a54341b680c365745ac5ac8cb691eaad3d7cf5c3f0b4b697394e7430348b1484"
+        },
+        {
+          "paragraph_index": 27,
+          "section": "Methods / Cohorts, sequencing, alignment and variant calling / GeneDx",
+          "matched_text": "BWA",
+          "paragraph_sha256": "7cd0d89d25d594c70384b731e7525dd319c5b34418cfe941264f15bf72f58fef"
+        }
+      ]
+    },
+    "P168": {
+      "tool_id": "bwa",
+      "edition": null,
+      "role": "Exome alignment in a germline calling workflow",
+      "use_summary": "The Broad germline exome workflow used BWA-MEM to map paired-end reads to hg38 with ALT contigs. Subsequent processing produced individual CRAM and gVCF files.",
+      "scope": "ALT-aware reference metadata, CRAM production and variant calling require separate qualification.",
+      "pmcid": "PMC13447103",
+      "doi": "10.1038/s41588-026-02697-6",
+      "xml_sha256": "e68251d7b700b83479ee28f992b07c396ca42e800acfa35436035248b1ffc149",
+      "primary": {
+        "paragraph_index": 40,
+        "section": "Methods / Whole-exome sequencing (WES)",
+        "matched_text": "BWA-MEM",
+        "paragraph_sha256": "e18bcc1a6bcfbf793512957cccf927e702fa8250efff1f7d1896de011fdaf09d"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 40,
+          "section": "Methods / Whole-exome sequencing (WES)",
+          "matched_text": "BWA-MEM",
+          "paragraph_sha256": "e18bcc1a6bcfbf793512957cccf927e702fa8250efff1f7d1896de011fdaf09d"
+        }
+      ]
+    },
+    "P180": {
+      "tool_id": "bwa",
+      "edition": "0.7.16",
+      "role": "Armenian population whole-genome alignment",
+      "use_summary": "BWA aligned whole-genome reads to hs37d5 before clonal-read removal with SAMBLASTER.",
+      "scope": "The paper names 0.7.16 without a subcommand. That historical edition remains unqualified.",
+      "pmcid": "PMC11739871",
+      "doi": "10.1016/j.ajhg.2024.10.022",
+      "xml_sha256": "da52d87762688261114ecbab2ed96ddd482f7cf2c6ec4b1360e0df9f2051eb8a",
+      "primary": {
+        "paragraph_index": 9,
+        "section": "Material and methods / Data processing for population genomics analyses with WGS samples",
+        "matched_text": "Burrows-Wheeler Aligner",
+        "paragraph_sha256": "a9eb34e6ac8ec1038683299390611f15a80c58f4c99141e2de761b9da648da2c"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 9,
+          "section": "Material and methods / Data processing for population genomics analyses with WGS samples",
+          "matched_text": "Burrows-Wheeler Aligner",
+          "paragraph_sha256": "a9eb34e6ac8ec1038683299390611f15a80c58f4c99141e2de761b9da648da2c"
+        }
+      ]
+    },
+    "P183": {
+      "tool_id": "bwa",
+      "edition": null,
+      "role": "Brain RNA-seq alignment for circRNA detection",
+      "use_summary": "BWA-MEM aligned ten brain RNA-seq datasets to hg19 for subsequent CIRI2 detection. The paper reports four threads, score threshold 19 and an A option without its argument.",
+      "scope": "Verify the missing match-score argument before reproducing the reported command. CIRI2 interprets split alignments downstream.",
+      "pmcid": "PMC12824624",
+      "doi": "10.1016/j.ajhg.2025.11.012",
+      "xml_sha256": "f712738d2996e5a02826e4d939365bf1889c12ba08f9f65621cecc07798abedc",
+      "primary": {
+        "paragraph_index": 9,
+        "section": "Material and methods / Identification and quantification of circRNAs in the 10 primary brain RNA-seq datasets",
+        "matched_text": "bwa-mem",
+        "paragraph_sha256": "3931b6ae310516a409623cddae330d1f939c6ca2af60fb46d593cbcd8b0cb0c3"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 9,
+          "section": "Material and methods / Identification and quantification of circRNAs in the 10 primary brain RNA-seq datasets",
+          "matched_text": "bwa-mem",
+          "paragraph_sha256": "3931b6ae310516a409623cddae330d1f939c6ca2af60fb46d593cbcd8b0cb0c3"
+        }
+      ]
+    },
+    "P187": {
+      "tool_id": "bwa",
+      "edition": "0.7.17",
+      "role": "Liver ATAC-seq remapping for caQTL analysis",
+      "use_summary": "The authors remapped ATAC-seq reads per cell type and donor in WASP using BWA-MEM 0.7.17 with -M and a forward–reverse insert distribution of 250,150. They then counted peaks by donor.",
+      "scope": "The paired alignment options are exercised against the original release. WASP bias filtering and the downstream caQTL model remain separate.",
+      "pmcid": "PMC12805840",
+      "doi": "10.1016/j.ajhg.2025.11.009",
+      "xml_sha256": "7dbc798c9834346d9395498d85b3c5d4885248e7f15eb34d3c77ccc41fe234e5",
+      "primary": {
+        "paragraph_index": 18,
+        "section": "Material and methods / Mapping caQTL",
+        "matched_text": "BWA-mem",
+        "paragraph_sha256": "45cd41caa4c044909016b52cd2262f086615e118d7fdefd3ef3579494d047f3d"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 18,
+          "section": "Material and methods / Mapping caQTL",
+          "matched_text": "BWA-mem",
+          "paragraph_sha256": "45cd41caa4c044909016b52cd2262f086615e118d7fdefd3ef3579494d047f3d"
+        }
+      ]
+    },
+    "P195": {
+      "tool_id": "bwa",
+      "edition": "0.7.17",
+      "role": "Hi-C alignment within Juicer",
+      "use_summary": "The authors list BWA as a dependency of Juicer 1.6 CPU for building human Hi-C contact maps with hg38 coordinates.",
+      "scope": "The software declaration gives the BWA release. The paper leaves the subcommand unspecified.",
+      "pmcid": "PMC11639096",
+      "doi": "10.1016/j.ajhg.2024.10.003",
+      "xml_sha256": "4fccad7f6d187f3b1195ea7b65ab9b044a80d33440a548954e6787ac13b95da8",
+      "primary": {
+        "paragraph_index": 10,
+        "section": "Material and methods / Hi-C contact maps",
+        "matched_text": "bwa",
+        "paragraph_sha256": "c73e2708825baa55267577a0d739723d76c386c5933d99bac84d45e4a43bba70"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 10,
+          "section": "Material and methods / Hi-C contact maps",
+          "matched_text": "bwa",
+          "paragraph_sha256": "c73e2708825baa55267577a0d739723d76c386c5933d99bac84d45e4a43bba70"
+        }
+      ]
+    },
+    "P202": {
+      "tool_id": "bwa",
+      "edition": null,
+      "role": "Embryo biopsy alignment for variant identification",
+      "use_summary": "BWA aligned biopsy sequence data to GRCh37 in a bespoke examination of ploidy. FreeBayes subsequently identified variants.",
+      "scope": "The article describes BAM input and leaves the BWA subcommand unspecified.",
+      "pmcid": "PMC12808983",
+      "doi": "10.1016/j.ajhg.2025.09.014",
+      "xml_sha256": "b7f481c36d061c0258e1e1741805793fb19acb9077119e713e4b14f508c63a69",
+      "primary": {
+        "paragraph_index": 11,
+        "section": "Subjects, material, and methods / Sequencing data analysis",
+        "matched_text": "BWA",
+        "paragraph_sha256": "c20c6c4a184b3469faf52da0f826b4acf29e6784a9d84cb9fb59664331abe4e6"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 11,
+          "section": "Subjects, material, and methods / Sequencing data analysis",
+          "matched_text": "BWA",
+          "paragraph_sha256": "c20c6c4a184b3469faf52da0f826b4acf29e6784a9d84cb9fb59664331abe4e6"
+        }
+      ]
+    },
+    "P203": {
+      "tool_id": "bwa",
+      "edition": "0.7.128 as printed",
+      "role": "Brain QTL genome alignment",
+      "use_summary": "BWA-MEM mapped cleaned DNA reads to hg19/GRCh37 before mapping-quality and duplicate filtering for variant identification.",
+      "scope": "The original article prints 0.7.128. Confirm that identifier before substituting a tagged release.",
+      "pmcid": "PMC11568756",
+      "doi": "10.1016/j.ajhg.2024.09.001",
+      "xml_sha256": "2d035da198a42fbfd1067cedca09c0fc77b108e5269d02af3481cebd8bd1d644",
+      "primary": {
+        "paragraph_index": 8,
+        "section": "Subjects and methods / Variant identification",
+        "matched_text": "BWA-MEM",
+        "paragraph_sha256": "23fb1e04bb008482a0ac8e72508ce78e2e3f00e89699fff52dd2c677b8526680"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 8,
+          "section": "Subjects and methods / Variant identification",
+          "matched_text": "BWA-MEM",
+          "paragraph_sha256": "23fb1e04bb008482a0ac8e72508ce78e2e3f00e89699fff52dd2c677b8526680"
+        }
+      ]
+    },
+    "P210": {
+      "tool_id": "bwa",
+      "edition": null,
+      "role": "Multi-biobank sequencing alignment",
+      "use_summary": "The workflow aligned reads with BWA-MEM to GRCh38DH, or to GRCh37D5 followed by coordinate liftover for BBJ, before harmonized variant analysis.",
+      "scope": "Use the cohort-specific assembly. Liftover and duplicate marking are downstream steps.",
+      "pmcid": "PMC13277689",
+      "doi": "10.1016/j.ajhg.2026.04.005",
+      "xml_sha256": "3f6fcfe1b9243e9970791a2f6799682576114a1b5d8f05b9572c6e4b12b9b31b",
+      "primary": {
+        "paragraph_index": 13,
+        "section": "Methods / Variant calling",
+        "matched_text": "BWA-MEM",
+        "paragraph_sha256": "ec6107efab7811468f7bfdba5290fd71851862bedfce1195b5c21fdc244deeb8"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 13,
+          "section": "Methods / Variant calling",
+          "matched_text": "BWA-MEM",
+          "paragraph_sha256": "ec6107efab7811468f7bfdba5290fd71851862bedfce1195b5c21fdc244deeb8"
+        }
+      ]
+    },
+    "P215": {
+      "tool_id": "bwa",
+      "edition": null,
+      "role": "Chromatin sequencing alignment to hg19",
+      "use_summary": "The authors used the MEM algorithm of the Burrows–Wheeler Alignment tool to align trimmed ChIP-seq and ATAC-seq reads to hg19 before filtering and peak analysis.",
+      "scope": "ATAC cut-site offsets, filtering and peak calling follow the mapping step.",
+      "pmcid": "PMC11480806",
+      "doi": "10.1016/j.ajhg.2024.07.022",
+      "xml_sha256": "2c2eadf4d1372a82a1c0a402917e9eb2434b4d634407b33cf24117b39a3abd6f",
+      "primary": {
+        "paragraph_index": 20,
+        "section": "Material and methods / ChIP- and ATAC-seq analysis",
+        "matched_text": "Burrows-Wheeler Alignment tool",
+        "paragraph_sha256": "4cea8991c2e42352c184ec312a5a9672e8f5e10eeb15b1e9a58105d2a21348d7"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 20,
+          "section": "Material and methods / ChIP- and ATAC-seq analysis",
+          "matched_text": "Burrows-Wheeler Alignment tool",
+          "paragraph_sha256": "4cea8991c2e42352c184ec312a5a9672e8f5e10eeb15b1e9a58105d2a21348d7"
+        }
+      ]
+    },
+    "P227": {
+      "tool_id": "bwa",
+      "edition": null,
+      "role": "Whole-genome alignment for misexpression genetics",
+      "use_summary": "BWA MEM aligned paired-end whole-genome reads to GRCh38 with decoy sequences (HS38DH) before GATK variant calling.",
+      "scope": "Use the specified decoy reference and the correct paired libraries.",
+      "pmcid": "PMC11339615",
+      "doi": "10.1016/j.ajhg.2024.06.017",
+      "xml_sha256": "13a02fb8730969fc33caee388001ecaad9df350a92c96439ca7db88ca49636f8",
+      "primary": {
+        "paragraph_index": 6,
+        "section": "Subjects and methods / WGS",
+        "matched_text": "BWA MEM",
+        "paragraph_sha256": "56f1794a8837d682dc6361b042796fc7ea84c33265b6c53c78a0905aad5c49c1"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 6,
+          "section": "Subjects and methods / WGS",
+          "matched_text": "BWA MEM",
+          "paragraph_sha256": "56f1794a8837d682dc6361b042796fc7ea84c33265b6c53c78a0905aad5c49c1"
+        }
+      ]
+    },
+    "P229": {
+      "tool_id": "bwa",
+      "edition": null,
+      "role": "Population genome alignment and coverage preparation",
+      "use_summary": "BWA-MEM aligned raw reads to the specified GRCh38 no-alt analysis set. Coverage and variant calling used separately filtered and merged alignments.",
+      "scope": "Use the named reference including hs38d1 decoys. Apply the study’s coverage filters downstream.",
+      "pmcid": "PMC13078719",
+      "doi": "10.1016/j.ajhg.2026.02.023",
+      "xml_sha256": "9fd25a19989d361f91180bd6a64ce9e9c9506acabca080bef5ba1db23eb1877b",
+      "primary": {
+        "paragraph_index": 10,
+        "section": "Subjects and methods / Read mapping and variant calling",
+        "matched_text": "BWA-MEM",
+        "paragraph_sha256": "8450f01172d8f0c32e8c7778f4385f90bfccfd39d63d2e82bff47df516a89f89"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 10,
+          "section": "Subjects and methods / Read mapping and variant calling",
+          "matched_text": "BWA-MEM",
+          "paragraph_sha256": "8450f01172d8f0c32e8c7778f4385f90bfccfd39d63d2e82bff47df516a89f89"
+        }
+      ]
+    },
+    "P248": {
+      "tool_id": "bwa",
+      "edition": "0.7.17-r1198 as printed",
+      "role": "Cucumber assembly assessment and variant alignment",
+      "use_summary": "The Burrows–Wheeler Aligner mapped short reads back to cucumber assemblies for quality assessment. The MEM algorithm subsequently aligned resequencing reads for SNP and indel calling against CLv4.0.",
+      "scope": "The paper prints revision r1198. The upstream 0.7.17 tag reports r1188; confirm the executable for an exact rerun.",
+      "pmcid": "PMC13447089",
+      "doi": "10.1038/s41588-026-02682-z",
+      "xml_sha256": "6d73b939291dc5f2f13f1da8a89a7835c4195e4b38553c6c08410107d61400e5",
+      "primary": {
+        "paragraph_index": 42,
+        "section": "Methods / Long-read sequencing, assembly and quality assessment",
+        "matched_text": "Burrows–Wheeler Aligner",
+        "paragraph_sha256": "8eeb7abb3dd4996d7da34a18adbda943771a8aa08bd6f3e99e683f1ea55305ed"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 42,
+          "section": "Methods / Long-read sequencing, assembly and quality assessment",
+          "matched_text": "Burrows–Wheeler Aligner",
+          "paragraph_sha256": "8eeb7abb3dd4996d7da34a18adbda943771a8aa08bd6f3e99e683f1ea55305ed"
+        },
+        {
+          "paragraph_index": 48,
+          "section": "Methods / SNP and InDel calling of 422 accessions",
+          "matched_text": "Burrows–Wheeler Aligner",
+          "paragraph_sha256": "209e8a8961cced5db214cc1e481243ff70faf79a983f23cf9d5d533970cd5306"
+        }
+      ]
+    }
+  },
+  "bwa_meth": {
+    "P174": {
+      "tool_id": "bwa-meth",
+      "edition": null,
+      "role": "Bisulfite read alignment for methylation",
+      "use_summary": "BWA-meth mapped trimmed blood methylome reads to GRCh38. Picard marked duplicates and MethylDackel subsequently extracted methylation calls.",
+      "scope": "Use a bisulfite-aware BWA-meth workflow. Ordinary BWA-MEM alone does not reproduce the conversion and strand handling.",
+      "pmcid": "PMC12824617",
+      "doi": "10.1016/j.ajhg.2025.12.004",
+      "xml_sha256": "3297efcf4433f0becf763eb048427d5928cc3c7d18aef51e55d7d9c5318f3a67",
+      "primary": {
+        "paragraph_index": 19,
+        "section": "Subjects and methods / Methylome analysis and episignature",
+        "matched_text": "BWA-meth",
+        "paragraph_sha256": "aa438b83247dc4e9027eed95bac31e377950ff29521eac9d6a0c9ea4968b1611"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 19,
+          "section": "Subjects and methods / Methylome analysis and episignature",
+          "matched_text": "BWA-meth",
+          "paragraph_sha256": "aa438b83247dc4e9027eed95bac31e377950ff29521eac9d6a0c9ea4968b1611"
+        }
+      ]
+    }
+  }
+}

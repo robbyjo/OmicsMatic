@@ -41,7 +41,9 @@ async function check() {
     }
     await page.locator('#coverage').selectOption(tool.implementation_status);
     await page.locator('#query').fill(tool.name);
-    assert.equal(await cards.getByRole('heading',{name:tool.name+' ('+Object.keys(roles).length+' papers)',exact:true}).count(),1);
+    const roleCount = Object.keys(roles).length;
+    const heading = tool.name+' ('+roleCount+(roleCount===1?' paper)':' papers)');
+    assert.equal(await cards.getByRole('heading',{name:heading,exact:true}).count(),1);
     await page.locator('#coverage').selectOption('');
     await page.locator('#papers-tab').click();
     for(const record of Object.values(roles)) {

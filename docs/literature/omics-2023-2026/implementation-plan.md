@@ -1,3 +1,17 @@
+# BWA alignment across 42 papers and the separate BWA-meth workflow
+
+250 papers · 214 validated tool families (41 native, 173 upstream) · 2,284 reviewed uses · 474 pending uses · 224 missing labels.
+
+BWA 0.7.17-r1188 and 0.7.19-r1273 support indexed MEM and backtrack alignment. Paired MEM supports a supplied forward–reverse insert distribution, including the liver caQTL study’s -M -I 250,150.
+
+**Warnings and required actions**
+
+Check WARNINGS.md and select the paper’s edition, reference, algorithm and library pairing. BWA-meth for bisulfite data remains pending. Confirm the unusual release identifiers in P203 and P248 before rerunning them.
+
+[Command and comparisons](../../bwa-pairing.md)
+
+---
+
 # LDstore regional matrices and study reference cohorts
 
 250 papers · 214 validated tool families (41 native, 173 upstream) · 2,244 reviewed uses · 509 pending uses · 223 missing labels.
@@ -741,7 +755,8 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | Cell Ranger | 44 | excluded-by-user | Excluded from implementation at the user's explicit request on 2026-10-26 after reviewing the restricted 10x license. No Cell Ranger, ARC or ATAC runtime was downloaded, installed or executed. Its 44 source roles remain catalogued, with GEX, ARC, ATAC, mkfastq-only, reused resources and downstream analyses distinguished. This exclusion is not an implemented integration or a failed scientific result. No installation action is required; leave the tool skipped unless the user explicitly reopens it. See CELLRANGER_SOURCE_REVIEW.md. |
 | BEDTools | 44 | native-subset-validated | No equivalent workflow identified in the current source inventory.. Native Java genomecov produces bedGraph, per-base depth and histograms. Seven papers name genomecov or genomeCoverageBed and an eighth describes per-base depth without naming the subcommand. |
 | LDSC | 41 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |
-| BWA | 38 | upstream-adapter-validated | BWA 0.7.19-r1273 index, MEM and backtrack aln/samse/sampe with explicit seeds, sample/RG and paired inputs. Unmodified upstream source built privately on Windows with a pinned MSYS2 toolchain. Known coordinates, strands, qualities, pairs and split-read reporting validated. BWA-MEM2 is a separate missing implementation; old-version and complete study-pipeline parity remain open |
+| BWA | 42 | upstream-adapter-validated | BWA 0.7.17-r1188 and 0.7.19-r1273 support indexed MEM and backtrack alignment. Paired MEM supports a supplied forward–reverse insert distribution, including the liver caQTL study’s -M -I 250,150. |
+| BWA-meth | 1 | missing | Bisulfite-aware reference conversion, mapping and strand handling require a separate BWA-meth workflow. |
 | Ensembl VEP | 38 | existing-adapter | Scope limited to the existing adapter, lookup or export; upstream software is not bundled. |
 | Picard | 34 | upstream-adapter-validated | Official hash-pinned Picard 3.5.0 typed SortSam coordinate/queryname, MarkDuplicates mark/remove, ValidateSamFile and reference-based CollectAlignmentSummaryMetrics; real SAM/BAM order, duplicates, removal, index, QC errors and alignment counts validated. Other programs/old-version parity remain open |
 | Bowtie 2 | 33 | upstream-adapter-validated | Official Bowtie 2 2.5.5 direct small/large index/align binaries, explicit end-to-end/local presets, seeded ordered gzipped single/paired DNA reads and dovetail/insert settings. Sealed reference/index hashes and every primary mate/strand-adjusted sequence/quality checked. No automatic trimming, uniqueness, duplicate or splice processing; older paper versions remain separate checks |

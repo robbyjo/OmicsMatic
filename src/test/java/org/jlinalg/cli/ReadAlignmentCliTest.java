@@ -17,6 +17,14 @@ import org.junit.jupiter.api.io.TempDir;
 class ReadAlignmentCliTest {
     @TempDir Path dir;
     String output,chr1,chr2;
+    @Test void validatesForwardReverseInsertDistributionAndEdition() {
+        for (String s : List.of("250","250,150","250,150,700","250,150,700,100","286.5,2.5e1"))
+            assertDoesNotThrow(() -> ReadAlignmentCli.validateInsertSize(s));
+        for (String s : List.of("", "250,", "250,NaN", "250,0", "250,-2","250,24,120,200","250,15,350,0","250,30,400,100,5","2e12","250,1e20"))
+            assertThrows(IllegalArgumentException.class, () -> ReadAlignmentCli.validateInsertSize(s));
+        assertEquals(2, ReadAlignmentCli.run(new String[]{"--method","bwa-mem","--bwa-version","0.7.17-r1198"},System.out,System.err));
+        assertEquals(2, ReadAlignmentCli.run(new String[]{"--method","bwa-mem","--insert-size","250,150"},System.out,System.err));
+    }
     private String bowtie(){String x=System.getenv("JLINALG_BOWTIE2_HOME");assumeTrue(x!=null,"Set JLINALG_BOWTIE2_HOME for real upstream checks");return x;}
     private String bwa(){String x=System.getenv("JLINALG_BWA");assumeTrue(x!=null,"Set JLINALG_BWA for real upstream checks");return x;}
     private int run(String name,String... arguments)throws Exception{

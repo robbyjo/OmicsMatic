@@ -1,11 +1,14 @@
 # Omics toolbox handover, 2026-12-02
 
 The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and
-AJHG (75). Of 2,753 paper–tool records, 2,244 have individually reviewed sources
-and 509 await review. There are **214 tool families with validated operations**,
+AJHG (75). Of 2,758 paper–tool records, 2,284 have individually reviewed sources
+and 474 await review. There are **214 tool families with validated operations**,
 including 41 native Java implementations and 173 upstream integrations.
-The inventory still lists 223 missing tool labels.
-[Catalog and counts](omics-2023-2026/README.md) · [Effective registry](ldstore/REGISTRY.json)
+The inventory lists 457 named tool labels, including 224 missing labels.
+[Catalog and counts](omics-2023-2026/README.md) · [Effective registry](bwa-pairing/REGISTRY.json)
+
+All 42 papers naming BWA have paper-specific alignment roles. Searching the expanded software name recovered five papers. P174 used BWA-meth for bisulfite data and now has its own pending tool entry. The BWA adapter supports the original 0.7.17-r1188 and 0.7.19-r1273 releases, including the paired insert distribution and split-read flag reported in P187’s liver caQTL study. All 16 direct comparisons matched the alignment records and tags. WASP remapping and the caQTL analysis remain separate work.
+[Command and warnings](../bwa-pairing.md) · [Paper roles](bwa-pairing/SOURCE-ROLES.json) · [Comparison results](bwa-pairing/QUALIFICATION.json)
 
 The native LDstore command extracts a signed regional matrix and its ordered allele list from BCOR v1.1. All 1,306,674 full-matrix values matched two published AGES protein GWAS loci. The catalog identifies the LD reference samples for all three LDstore papers, including the quantitative-traits study’s archived BDOSE/BCOR workflow.
 [Command and warnings](../ldstore.md) · [Paper roles](ldstore/SOURCE-ROLES.json) · [Matrix comparisons](ldstore/QUALIFICATION.json)
@@ -59,7 +62,7 @@ The paper browser displays the reported edition and the available runtime for
 each. All 2,100 reviews preceding the GCTB checkpoint were preserved.
 [Paper-level records and warnings](omics-2023-2026/gctb-scoring-coverage.json)
 
-**Where to resume.** BWA (35 outstanding), Harmony (33), Picard (31), Bowtie 2 (28), Leiden (26) and BCFtools (26) account for 179 of the 509 remaining reviews. Among reviewed BEDTools uses, whole-feature exclusion recurs in P013, P046, P113, P124, P133 and P187. P047, P065 and P067 need genome window generation. P053 and P223 use multicov alignment counts. These are distinct from the delivered genome-wide depth operation. Within SAMtools, P146 needs on-target depth with explicit base- and mapping-quality criteria, P036 needs template-coordinate sorting, P108 needs paired FASTQ export and P159 needs reference-aware CRAM conversion and indexing. For LDstore, the remaining GWAS operation is generation of regional dosage LD with study-matched variant and sample selection. P136 supplies an archived BGEN-to-BCOR command.
+**Where to resume.** Harmony (33 outstanding), Picard (31), Bowtie 2 (28), Leiden (26), BCFtools (26) and GATK (24) account for 168 of the 474 remaining reviews. Among reviewed BEDTools uses, whole-feature exclusion recurs in P013, P046, P113, P124, P133 and P187. P047, P065 and P067 need genome window generation. P053 and P223 use multicov alignment counts. These are distinct from the delivered genome-wide depth operation. Within SAMtools, P146 needs on-target depth with explicit base- and mapping-quality criteria, P036 needs template-coordinate sorting, P108 needs paired FASTQ export and P159 needs reference-aware CRAM conversion and indexing. For LDstore, the remaining GWAS operation is generation of regional dosage LD with study-matched variant and sample selection. P136 supplies an archived BGEN-to-BCOR command.
 
 For Prism, P038 reports ROUT outlier screening at Q = 1% and P145 names ROUT alongside other rules. Qualify the robust fit and multiple-testing procedure before using ROUT. P133’s two-phase binding fit also remains open. The [paper crosswalk](prism-columns/SOURCE-ROLES.json) records the available method and the missing inputs or operations for each paper. For P083, the scPoli atlas mapping and Mahalanobis uncertainty remain open. Verify the saved-reference model provenance for the three Alzheimer’s queries and the historical popV model ensemble before claiming study-specific results.
 For DEPICT, the P035 annotation files, study-specific locus construction and
