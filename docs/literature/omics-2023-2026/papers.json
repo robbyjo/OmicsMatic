@@ -3950,7 +3950,7 @@
         "version_reported_near_name": null,
         "analysis_role": "Nucleus and cell segmentation from microscopy images",
         "use_summary": "Trained a StarDist 3D model on manually labelled composite images, then predicted segmentations for each field of view.",
-        "implementation_scope_note": "Training inputs, fitted weights and image-level predictions remain pending.",
+        "implementation_scope_note": "Upstream 3D fitting and inference were tested on public annotated controls. Study-specific training images, preprocessing and fitted weights are required to repeat the field-of-view predictions.",
         "supporting_evidence": [],
         "evidence_section": "Methods / STARmap data analysis",
         "evidence_paragraph_index": 78,
@@ -3964,7 +3964,8 @@
           "attribution": "reviewed study text"
         },
         "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
-        "evidence_selection": "individually-reviewed-complete-named-context-census"
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "study_code_evidence": "docs/literature/stardist/STUDY-SOURCES.json"
       },
       {
         "tool_id": "umap",
@@ -21190,7 +21191,7 @@
         "version_reported_near_name": "0.3.2",
         "analysis_role": "Cell reconstruction from Visium HD bins",
         "use_summary": "Filtered HD bins, destriped the matrix, segmented H&E and smoothed expression images with StarDist, expanded labels and combined bins into cells.",
-        "implementation_scope_note": "The segmentation models, secondary labels and cell aggregation remain pending.",
+        "implementation_scope_note": "The StarDist H&E and fluorescence calls run through bin2cell 0.3.2. Destriping, image generation, secondary labels, expansion and cell aggregation remain pending.",
         "supporting_evidence": [
           {
             "section": "Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD",
@@ -21211,7 +21212,8 @@
           "attribution": "reviewed study text"
         },
         "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
-        "evidence_selection": "individually-reviewed-complete-named-context-census"
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "study_code_evidence": "docs/literature/stardist/STUDY-SOURCES.json"
       },
       {
         "tool_id": "chromvar",
@@ -22133,7 +22135,7 @@
         "version_reported_near_name": null,
         "analysis_role": "Nucleus and cell segmentation from microscopy images",
         "use_summary": "Invoked H&E and fluorescence StarDist models through bin2cell with 0.1 probability and NMS thresholds. A separate ImageJ plugin segmented DAPI in multiplexed imaging.",
-        "implementation_scope_note": "The bin2cell edition and StarDist model names do not establish a StarDist package version. Both image workflows remain pending.",
+        "implementation_scope_note": "Both Python image profiles used the original 0.3.2 wrapper and named models. Controls were a public adrenal H&E patch and a fluorescence image. The original lung expression image and the separate ImageJ DAPI workflow remain untested.",
         "supporting_evidence": [
           {
             "section": "Methods / MACSima imaging cyclic staining / Data analysis and visualization",
@@ -22154,7 +22156,8 @@
           "attribution": "reviewed study text"
         },
         "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
-        "evidence_selection": "individually-reviewed-complete-named-context-census"
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "study_code_evidence": "docs/literature/stardist/STUDY-SOURCES.json"
       },
       {
         "tool_id": "umap",
@@ -49861,7 +49864,7 @@
         "version_reported_near_name": "0.3.0",
         "analysis_role": "Cell reconstruction from Visium HD bins",
         "use_summary": "Assigned 2-µm bins to cells with bin2cell and StarDist, summed constituent transcript counts and averaged their coordinates.",
-        "implementation_scope_note": "Cell-level aggregation and original segmentation remain pending.",
+        "implementation_scope_note": "StarDist masks were compared on both adrenal slides using bin2cell 0.3.0. The notebook also expands the masks and combines the 2-micron bins, which remain pending.",
         "supporting_evidence": [],
         "evidence_section": "Methods / High-resolution spatial transcriptomics (10x Visium HD) of mouse adrenal glands",
         "evidence_paragraph_index": 51,
@@ -49875,7 +49878,8 @@
           "attribution": "reviewed study text"
         },
         "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
-        "evidence_selection": "individually-reviewed-complete-named-context-census"
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "study_code_evidence": "docs/literature/stardist/STUDY-SOURCES.json"
       },
       {
         "tool_id": "biomart",
@@ -50306,8 +50310,8 @@
         "extraction_score": null,
         "version_reported_near_name": null,
         "analysis_role": "Nucleus and cell segmentation from microscopy images",
-        "use_summary": "Used bin2cell 0.3.0 as a wrapper around StarDist for adrenal HD bin-to-cell assignments.",
-        "implementation_scope_note": "The underlying StarDist edition and model are unspecified.",
+        "use_summary": "Segmented male and female adrenal Visium HD H&E images at 0.5 microns per pixel with bin2cell 0.3.0 and the 2D_versatile_he model. The archived notebook sets probability to 0.01 and uses the model's NMS default.",
+        "implementation_scope_note": "The archived notebook names the H&E model and probability threshold for both slides. Nucleus masks on one 1024-square patch per deposited slide were compared with direct StarDist. Full slides and HD bin assignment remain open.",
         "supporting_evidence": [],
         "evidence_section": "Methods / High-resolution spatial transcriptomics (10x Visium HD) of mouse adrenal glands",
         "evidence_paragraph_index": 51,
@@ -50321,7 +50325,8 @@
           "attribution": "reviewed study text"
         },
         "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
-        "evidence_selection": "individually-reviewed-complete-named-context-census"
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "study_code_evidence": "docs/literature/stardist/STUDY-SOURCES.json"
       },
       {
         "tool_id": "umap",
@@ -65691,7 +65696,7 @@
         "version_reported_near_name": null,
         "analysis_role": "Nucleus and cell segmentation from microscopy images",
         "use_summary": "Used an in-house machine-learning procedure based on StarDist to classify detected nuclei in the dentate gyrus before intensity thresholding.",
-        "implementation_scope_note": "The in-house classifier and training material remain pending.",
+        "implementation_scope_note": "The paper reports a custom dentate gyrus classifier. The linked Zenodo record returned HTTP 410 and the checked repository contains sequencing analyses. Obtain the classifier, labels and thresholds to reproduce this role.",
         "supporting_evidence": [],
         "evidence_section": "Methods / Confocal images acquisition and analysis",
         "evidence_paragraph_index": 30,
@@ -65705,7 +65710,8 @@
           "attribution": "reviewed study text"
         },
         "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
-        "evidence_selection": "individually-reviewed-complete-named-context-census"
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "study_code_evidence": "docs/literature/stardist/STUDY-SOURCES.json"
       },
       {
         "tool_id": "trailmaker",

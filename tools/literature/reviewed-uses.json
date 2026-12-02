@@ -43604,7 +43604,7 @@
       "tool_id": "bin2cell",
       "evidence_paragraph_sha256": "5bf456076453f7a0bdc577076e9989937f960f98cc02210b184ee65e9ce8e258",
       "use_summary": "Filtered HD bins, destriped the matrix, segmented H&E and smoothed expression images with StarDist, expanded labels and combined bins into cells.",
-      "implementation_scope_note": "The segmentation models, secondary labels and cell aggregation remain pending.",
+      "implementation_scope_note": "The StarDist H&E and fluorescence calls run through bin2cell 0.3.2. Destriping, image generation, secondary labels, expansion and cell aggregation remain pending.",
       "supporting_evidence": [
         {
           "section": "Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD",
@@ -43612,7 +43612,8 @@
           "matched_text": "Bin2cell",
           "paragraph_sha256": "857cf8e06bcc599ecad70104b1605f092e4a93ca796c820fe89aacb180e6ec80"
         }
-      ]
+      ],
+      "study_code_evidence": "docs/literature/stardist/STUDY-SOURCES.json"
     },
     {
       "pmcid": "PMC13553300",
@@ -43620,8 +43621,9 @@
       "tool_id": "bin2cell",
       "evidence_paragraph_sha256": "8a5098bd8fa2cdb31a3c078c52bfebd4dc59836cc28976c42c9bec68130ab1ab",
       "use_summary": "Assigned 2-µm bins to cells with bin2cell and StarDist, summed constituent transcript counts and averaged their coordinates.",
-      "implementation_scope_note": "Cell-level aggregation and original segmentation remain pending.",
-      "supporting_evidence": []
+      "implementation_scope_note": "StarDist masks were compared on both adrenal slides using bin2cell 0.3.0. The notebook also expands the masks and combines the 2-micron bins, which remain pending.",
+      "supporting_evidence": [],
+      "study_code_evidence": "docs/literature/stardist/STUDY-SOURCES.json"
     },
     {
       "pmcid": "PMC12893904",
@@ -43629,8 +43631,9 @@
       "tool_id": "stardist",
       "evidence_paragraph_sha256": "3bdcd3b2ac502fc5ea1ec7795c83e41ed85ab12299b24d586a8e9bc3cbb6c6fb",
       "use_summary": "Trained a StarDist 3D model on manually labelled composite images, then predicted segmentations for each field of view.",
-      "implementation_scope_note": "Training inputs, fitted weights and image-level predictions remain pending.",
-      "supporting_evidence": []
+      "implementation_scope_note": "Upstream 3D fitting and inference were tested on public annotated controls. Study-specific training images, preprocessing and fitted weights are required to repeat the field-of-view predictions.",
+      "supporting_evidence": [],
+      "study_code_evidence": "docs/literature/stardist/STUDY-SOURCES.json"
     },
     {
       "pmcid": "PMC12823425",
@@ -43638,7 +43641,7 @@
       "tool_id": "stardist",
       "evidence_paragraph_sha256": "5bf456076453f7a0bdc577076e9989937f960f98cc02210b184ee65e9ce8e258",
       "use_summary": "Invoked H&E and fluorescence StarDist models through bin2cell with 0.1 probability and NMS thresholds. A separate ImageJ plugin segmented DAPI in multiplexed imaging.",
-      "implementation_scope_note": "The bin2cell edition and StarDist model names do not establish a StarDist package version. Both image workflows remain pending.",
+      "implementation_scope_note": "Both Python image profiles used the original 0.3.2 wrapper and named models. Controls were a public adrenal H&E patch and a fluorescence image. The original lung expression image and the separate ImageJ DAPI workflow remain untested.",
       "supporting_evidence": [
         {
           "section": "Methods / MACSima imaging cyclic staining / Data analysis and visualization",
@@ -43646,16 +43649,18 @@
           "matched_text": "StarDist",
           "paragraph_sha256": "dab1ccc4b3e8db319a997dea12dc28d16f4b4ba1cc66729dc857ab3871e802a8"
         }
-      ]
+      ],
+      "study_code_evidence": "docs/literature/stardist/STUDY-SOURCES.json"
     },
     {
       "pmcid": "PMC13553300",
       "doi": "10.1038/s41588-026-02737-1",
       "tool_id": "stardist",
       "evidence_paragraph_sha256": "8a5098bd8fa2cdb31a3c078c52bfebd4dc59836cc28976c42c9bec68130ab1ab",
-      "use_summary": "Used bin2cell 0.3.0 as a wrapper around StarDist for adrenal HD bin-to-cell assignments.",
-      "implementation_scope_note": "The underlying StarDist edition and model are unspecified.",
-      "supporting_evidence": []
+      "use_summary": "Segmented male and female adrenal Visium HD H&E images at 0.5 microns per pixel with bin2cell 0.3.0 and the 2D_versatile_he model. The archived notebook sets probability to 0.01 and uses the model's NMS default.",
+      "implementation_scope_note": "The archived notebook names the H&E model and probability threshold for both slides. Nucleus masks on one 1024-square patch per deposited slide were compared with direct StarDist. Full slides and HD bin assignment remain open.",
+      "supporting_evidence": [],
+      "study_code_evidence": "docs/literature/stardist/STUDY-SOURCES.json"
     },
     {
       "pmcid": "PMC12597831",
@@ -43663,8 +43668,9 @@
       "tool_id": "stardist",
       "evidence_paragraph_sha256": "12e819aa929fc00b463417e6cbe086ef649f679ba0fc1437db0966e1c01c5eb4",
       "use_summary": "Used an in-house machine-learning procedure based on StarDist to classify detected nuclei in the dentate gyrus before intensity thresholding.",
-      "implementation_scope_note": "The in-house classifier and training material remain pending.",
-      "supporting_evidence": []
+      "implementation_scope_note": "The paper reports a custom dentate gyrus classifier. The linked Zenodo record returned HTTP 410 and the checked repository contains sequencing analyses. Obtain the classifier, labels and thresholds to reproduce this role.",
+      "supporting_evidence": [],
+      "study_code_evidence": "docs/literature/stardist/STUDY-SOURCES.json"
     }
   ]
 }

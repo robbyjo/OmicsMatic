@@ -1,0 +1,59 @@
+{
+  "checked": "2026-12-02",
+  "upstream": {
+    "version": "0.9.1",
+    "source": "https://github.com/stardist/stardist/tree/66064075cea8b9f653df90180a02ea48c7cfa2c0",
+    "release_selection": "Selected comparison release. The four articles do not give a StarDist Python version."
+  },
+  "papers": {
+    "P010": {
+      "doi": "10.1038/s41586-025-09873-4",
+      "role": "Trained and applied a three-dimensional nuclei model to image composites. Contrast adjustment and manual annotation precede model fitting.",
+      "repositories": [
+        "https://github.com/wanglab-broad/hepatic_recon/tree/d02bbb61067f802ed846856c14f0ea41652fbad7",
+        "https://github.com/immunoliugy/aging_mouse_thymus/tree/ca4d6a5a840c2f429c34ee8373d52145c9c1da76"
+      ],
+      "deposits": [
+        "https://zenodo.org/records/13858686",
+        "https://zenodo.org/records/17525729",
+        "https://zenodo.org/records/17385897"
+      ],
+      "limitation": "No authenticated fitted StarDist model identified in the checked sources. RCTD weights describe cell-type decomposition."
+    },
+    "P051": {
+      "doi": "10.1038/s41586-025-09807-0",
+      "wrapper": "bin2cell 0.3.2",
+      "resolution_microns_per_pixel": 0.38,
+      "expression_smoothing_sigma": 5,
+      "he_model": "2D_versatile_he",
+      "expression_model": "2D_versatile_fluo",
+      "probability": 0.1,
+      "nms": 0.1,
+      "limitation": "Separate multiplex DAPI segmentation used the ImageJ plugin. Its output and downstream analyses require separate validation."
+    },
+    "P117": {
+      "doi": "10.1038/s41588-026-02737-1",
+      "notebook": "https://gitlab.com/MaksimovDenis/adrenalglandscatlas/-/blob/5eb548cf9eaa330819fe6441bebefdacbb2dfbf1/Adrenal2/VisiumHD/CellSegmentation.ipynb",
+      "raw": "https://gitlab.com/api/v4/projects/MaksimovDenis%2Fadrenalglandscatlas/repository/blobs/d407d527bb4ceeef8f8deec20e3ef59cfabe0791/raw",
+      "bytes": 2266897,
+      "sha256": "669ac005a06833f97edd349d1ff7224faf8f542259dd23cee816703040f3ef34",
+      "slides": [
+        "GSM8874474",
+        "GSM8874475"
+      ],
+      "wrapper": "bin2cell 0.3.0",
+      "model": "2D_versatile_he",
+      "resolution_microns_per_pixel": 0.5,
+      "bin_um": 2,
+      "probability": 0.01,
+      "nms_override": null
+    },
+    "P158": {
+      "doi": "10.1038/s41588-025-02368-y",
+      "repository": "https://github.com/allie-burns/2025_Coda_NatureGenetics/tree/e6c89c050201953754baa1536d4b8a3e60bfe700",
+      "deposit": "https://zenodo.org/api/records/16834059",
+      "deposit_http_status": 410,
+      "limitation": "The cited record was deleted and the checked repository contains sequencing analyses. The dentate gyrus layer classifier and its training material were not located."
+    }
+  }
+}

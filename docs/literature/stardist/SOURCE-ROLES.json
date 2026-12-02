@@ -1,0 +1,106 @@
+{
+  "checked_papers": 250,
+  "named_papers": 4,
+  "papers": {
+    "P010": {
+      "edition": null,
+      "role": "Custom three-dimensional nuclei segmentation",
+      "use_summary": "Trained a StarDist 3D model on manually labelled composite images, then predicted segmentations for each field of view.",
+      "scope": "Upstream 3D fitting and inference were tested on public annotated controls. Study-specific training images, preprocessing and fitted weights are required to repeat the field-of-view predictions.",
+      "pmcid": "PMC12893904",
+      "doi": "10.1038/s41586-025-09873-4",
+      "xml_sha256": "0a03a6d37c2754eeac3b5b2b5f04972b65fff7a274e54f3648db9ea255942a5e",
+      "primary": {
+        "section": "Methods / STARmap data analysis",
+        "paragraph_index": 78,
+        "matched_text": "StarDist",
+        "paragraph_sha256": "3bdcd3b2ac502fc5ea1ec7795c83e41ed85ab12299b24d586a8e9bc3cbb6c6fb"
+      },
+      "paragraphs": [
+        {
+          "section": "Methods / STARmap data analysis",
+          "paragraph_index": 78,
+          "matched_text": "StarDist",
+          "paragraph_sha256": "3bdcd3b2ac502fc5ea1ec7795c83e41ed85ab12299b24d586a8e9bc3cbb6c6fb"
+        }
+      ]
+    },
+    "P051": {
+      "edition": null,
+      "role": "HD and multiplex-image nuclear segmentation",
+      "use_summary": "Invoked H&E and fluorescence StarDist models through bin2cell with 0.1 probability and NMS thresholds. A separate ImageJ plugin segmented DAPI in multiplexed imaging.",
+      "scope": "Both Python image profiles used the original 0.3.2 wrapper and named models. Controls were a public adrenal H&E patch and a fluorescence image. The original lung expression image and the separate ImageJ DAPI workflow remain untested.",
+      "pmcid": "PMC12823425",
+      "doi": "10.1038/s41586-025-09807-0",
+      "xml_sha256": "9182a4004117036e7be71b48cabb34755f397746ef0fe821dfad01f64fa2c129",
+      "primary": {
+        "section": "Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD",
+        "paragraph_index": 123,
+        "matched_text": "stardist",
+        "paragraph_sha256": "5bf456076453f7a0bdc577076e9989937f960f98cc02210b184ee65e9ce8e258"
+      },
+      "paragraphs": [
+        {
+          "section": "Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD",
+          "paragraph_index": 123,
+          "matched_text": "stardist",
+          "paragraph_sha256": "5bf456076453f7a0bdc577076e9989937f960f98cc02210b184ee65e9ce8e258"
+        },
+        {
+          "section": "Methods / MACSima imaging cyclic staining / Data analysis and visualization",
+          "paragraph_index": 129,
+          "matched_text": "StarDist",
+          "paragraph_sha256": "dab1ccc4b3e8db319a997dea12dc28d16f4b4ba1cc66729dc857ab3871e802a8"
+        }
+      ]
+    },
+    "P117": {
+      "edition": null,
+      "role": "Nuclear segmentation within bin2cell",
+      "use_summary": "Segmented male and female adrenal Visium HD H&E images at 0.5 microns per pixel with bin2cell 0.3.0 and the 2D_versatile_he model. The archived notebook sets probability to 0.01 and uses the model's NMS default.",
+      "scope": "The archived notebook names the H&E model and probability threshold for both slides. Nucleus masks on one 1024-square patch per deposited slide were compared with direct StarDist. Full slides and HD bin assignment remain open.",
+      "pmcid": "PMC13553300",
+      "doi": "10.1038/s41588-026-02737-1",
+      "xml_sha256": "e4853ce47676f59ccb1964304954bffadbc36e267dfb8fcb54030f8de728b91a",
+      "primary": {
+        "section": "Methods / High-resolution spatial transcriptomics (10x Visium HD) of mouse adrenal glands",
+        "paragraph_index": 51,
+        "matched_text": "StarDist",
+        "paragraph_sha256": "8a5098bd8fa2cdb31a3c078c52bfebd4dc59836cc28976c42c9bec68130ab1ab"
+      },
+      "paragraphs": [
+        {
+          "section": "Methods / High-resolution spatial transcriptomics (10x Visium HD) of mouse adrenal glands",
+          "paragraph_index": 51,
+          "matched_text": "StarDist",
+          "paragraph_sha256": "8a5098bd8fa2cdb31a3c078c52bfebd4dc59836cc28976c42c9bec68130ab1ab"
+        }
+      ]
+    },
+    "P158": {
+      "edition": null,
+      "role": "Nuclear classification in confocal images",
+      "use_summary": "Used an in-house machine-learning procedure based on StarDist to classify detected nuclei in the dentate gyrus before intensity thresholding.",
+      "scope": "The paper reports a custom dentate gyrus classifier. The linked Zenodo record returned HTTP 410 and the checked repository contains sequencing analyses. Obtain the classifier, labels and thresholds to reproduce this role.",
+      "pmcid": "PMC12597831",
+      "doi": "10.1038/s41588-025-02368-y",
+      "xml_sha256": "43ad08ecc1cfa9a6ddc89d82679dcf2b5e69d29c23bdcea15009587bddf2b53a",
+      "primary": {
+        "section": "Methods / Confocal images acquisition and analysis",
+        "paragraph_index": 30,
+        "matched_text": "StarDist",
+        "paragraph_sha256": "12e819aa929fc00b463417e6cbe086ef649f679ba0fc1437db0966e1c01c5eb4"
+      },
+      "paragraphs": [
+        {
+          "section": "Methods / Confocal images acquisition and analysis",
+          "paragraph_index": 30,
+          "matched_text": "StarDist",
+          "paragraph_sha256": "12e819aa929fc00b463417e6cbe086ef649f679ba0fc1437db0966e1c01c5eb4"
+        }
+      ]
+    }
+  },
+  "excluded": [],
+  "study_scripts": "docs/literature/stardist/STUDY-SOURCES.json"
+}

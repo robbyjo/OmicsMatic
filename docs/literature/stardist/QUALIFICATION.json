@@ -1,0 +1,348 @@
+{
+  "edition": "0.9.1",
+  "jar_sha256": "6d9721e45a54aab5f76084b9b83a95ce3f82c8c8da607f0647c388a9644d69c3",
+  "python": "3.12.3",
+  "wrapper_versions": [
+    "0.3.0",
+    "0.3.2"
+  ],
+  "fresh_install_verified": true,
+  "linux_lock_sha256": "d1b580edaea3dca747f74fa3fd3603549044a26338bd72c215dda03a036fe902",
+  "runtime": "CPU, Linux x86_64",
+  "comparisons": {
+    "adrenal-male": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "compared": 1048576,
+      "mismatches": 0,
+      "objects": 3719,
+      "foreground": 296682,
+      "probability": 0.01,
+      "nms": 0.3,
+      "block_size": 1024
+    },
+    "adrenal-female": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "compared": 1048576,
+      "mismatches": 0,
+      "objects": 2902,
+      "foreground": 248645,
+      "probability": 0.01,
+      "nms": 0.3,
+      "block_size": 1024
+    },
+    "lung-he": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "compared": 1048576,
+      "mismatches": 0,
+      "objects": 1898,
+      "foreground": 278392,
+      "probability": 0.1,
+      "nms": 0.1,
+      "block_size": 768
+    },
+    "lung-gex": {
+      "shape": [
+        512,
+        512
+      ],
+      "compared": 262144,
+      "mismatches": 0,
+      "objects": 120,
+      "foreground": 55863,
+      "probability": 0.1,
+      "nms": 0.1,
+      "block_size": 512,
+      "ground_truth_iou_0_5": {
+        "criterion": "iou",
+        "thresh": 0.5,
+        "fp": 1,
+        "tp": 119,
+        "fn": 6,
+        "precision": 0.9916666666666667,
+        "recall": 0.952,
+        "accuracy": 0.9444444444444444,
+        "f1": 0.9714285714285714,
+        "n_true": 125,
+        "n_pred": 120,
+        "mean_true_score": 0.8091920166015625,
+        "mean_matched_score": 0.8499916140772715,
+        "panoptic_quality": 0.8257061393893494
+      }
+    },
+    "demo": {
+      "shape": [
+        31,
+        61,
+        57
+      ],
+      "compared": 107787,
+      "mismatches": 0,
+      "objects": 30,
+      "foreground": 32902,
+      "max_detection_difference": {
+        "points": 0,
+        "dist": 0,
+        "prob": 0
+      },
+      "ground_truth_iou_0_5": {
+        "criterion": "iou",
+        "thresh": 0.5,
+        "fp": 0,
+        "tp": 30,
+        "fn": 21,
+        "precision": 1,
+        "recall": 0.5882352941176471,
+        "accuracy": 0.5882352941176471,
+        "f1": 0.7407407407407407,
+        "n_true": 51,
+        "n_pred": 30,
+        "mean_true_score": 0.4694327934115541,
+        "mean_matched_score": 0.7980357487996419,
+        "panoptic_quality": 0.5911375917034385
+      }
+    },
+    "custom": {
+      "shape": [
+        31,
+        61,
+        57
+      ],
+      "compared": 107787,
+      "mismatches": 0,
+      "objects": 87696,
+      "foreground": 87696,
+      "max_detection_difference": {
+        "points": 0,
+        "dist": 0,
+        "prob": 0
+      },
+      "ground_truth_iou_0_5": {
+        "criterion": "iou",
+        "thresh": 0.5,
+        "fp": 87696,
+        "tp": 0,
+        "fn": 51,
+        "precision": 0,
+        "recall": 0,
+        "accuracy": 0,
+        "f1": 0,
+        "n_true": 51,
+        "n_pred": 87696,
+        "mean_true_score": 0,
+        "mean_matched_score": 0,
+        "panoptic_quality": 0
+      }
+    },
+    "train": {
+      "training_and_validation_epochs": 2,
+      "history": {
+        "dist_dist_iou_metric": [
+          9.000007707982149e-7,
+          9.433363175048726e-7
+        ],
+        "dist_loss": [
+          0.8002526760101318,
+          0.7508522272109985
+        ],
+        "dist_relevant_mae": [
+          4.001263618469238,
+          3.754261016845703
+        ],
+        "dist_relevant_mse": [
+          22.41175079345703,
+          19.417030334472656
+        ],
+        "loss": [
+          1.4936809539794922,
+          1.44148588180542
+        ],
+        "prob_kld": [
+          0.5091760158538818,
+          0.524112343788147
+        ],
+        "prob_loss": [
+          0.6934282779693604,
+          0.6906336545944214
+        ],
+        "val_dist_dist_iou_metric": [
+          8.005075642358861e-7,
+          0.0000014324893982120557
+        ],
+        "val_dist_loss": [
+          0.7908377051353455,
+          0.7906174659729004
+        ],
+        "val_dist_relevant_mae": [
+          3.954188346862793,
+          3.953087329864502
+        ],
+        "val_dist_relevant_mse": [
+          21.047510147094727,
+          21.03832244873047
+        ],
+        "val_loss": [
+          1.4822733402252197,
+          1.4788100719451904
+        ],
+        "val_prob_kld": [
+          0.4808542728424072,
+          0.47761106491088867
+        ],
+        "val_prob_loss": [
+          0.691435694694519,
+          0.68819260597229
+        ],
+        "learning_rate": [
+          0.0003000000142492354,
+          0.0003000000142492354
+        ]
+      },
+      "volumes": [
+        {
+          "split": "train",
+          "image_sha256": "1d10bce77732a804c1cf4b6ff63f0352fa2cb43481697b401a305127e04ac70b",
+          "labels_sha256": "df4004b8904f050a999907a14a2ef3bfb78a2bf74990da7c45d491110a4d07a0"
+        },
+        {
+          "split": "validation",
+          "image_sha256": "f4d1efac85c7372e41565a8d3509d2ad21f7a3a4f27d509c06077b9fe9ae9c3c",
+          "labels_sha256": "affb87b604512df8cc97b6e1165fc435dbe1129ed166ef119ca382f05ebfb3ff"
+        }
+      ]
+    }
+  },
+  "training_comparison": {
+    "probability": {
+      "compared": 54777,
+      "max_absolute_difference": 0,
+      "range": [
+        0.4898281395435333,
+        0.498121976852417
+      ]
+    },
+    "distances": {
+      "compared": 1314648,
+      "max_absolute_difference": 0,
+      "range": [
+        0.0010000000474974513,
+        0.03545919433236122
+      ]
+    }
+  },
+  "crop_geometry": [
+    {
+      "file": "GSM8874474-0.5.png",
+      "sha256": "a5104cca1e4603f1629a4c8b84fe350e6aa93230ebabbad9ce834945310f3579",
+      "source": "GSM8874474_Mouse_adult_adrenal_VisHDA1_Male_image.btf.gz",
+      "original_mpp": 0.2737468052295967,
+      "target_mpp": 0.5,
+      "raw_shape_yx": [
+        17541,
+        26320
+      ],
+      "scaled_shape_yx": [
+        9603,
+        14410
+      ],
+      "crop_origin_yx": [
+        3584,
+        6656
+      ],
+      "shape_yx": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "GSM8874474-0.38.png",
+      "sha256": "742f54777cc5dd2abc709de4031daf09479acb63a381e9d8ba5aef6665e73b11",
+      "source": "GSM8874474_Mouse_adult_adrenal_VisHDA1_Male_image.btf.gz",
+      "original_mpp": 0.2737468052295967,
+      "target_mpp": 0.38,
+      "raw_shape_yx": [
+        17541,
+        26320
+      ],
+      "scaled_shape_yx": [
+        12636,
+        18960
+      ],
+      "crop_origin_yx": [
+        10240,
+        10240
+      ],
+      "shape_yx": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "GSM8874475-0.5.png",
+      "sha256": "0ca305355508c37589f2a54eb548328b2b17e62d5b141711837b1de008fe120f",
+      "source": "GSM8874475_Mouse_adult_adrenal_VisHDD1_Female_image.btf.gz",
+      "original_mpp": 0.273714064523301,
+      "target_mpp": 0.5,
+      "raw_shape_yx": [
+        20442,
+        19810
+      ],
+      "scaled_shape_yx": [
+        11190,
+        10844
+      ],
+      "crop_origin_yx": [
+        9728,
+        5120
+      ],
+      "shape_yx": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "skip_dependency_exit": 3,
+  "invalid_geometry_exit": 2,
+  "disabled_install": "skipped-dependency-unavailable",
+  "zero_object_control": {
+    "raw_fixture": "img2d.tif",
+    "dtype": "uint16",
+    "range": [
+      0,
+      235
+    ],
+    "decoded_uint8_range": [
+      0,
+      0
+    ],
+    "objects": 0,
+    "warning_verified": true,
+    "lossless_uint8_sha256": "88922921c8e1a9c831618a35361d8f53ec626efd5922ca6f047473dea1dabf60"
+  },
+  "interpretation": "Adrenal data are patches from both study slides. The lung profiles used microscopy controls. The short 3D fit verifies numerical training and inference behavior; its predictions are highly fragmented. It does not establish study-model performance.",
+  "source_sha256_lf": {
+    "src/main/java/org/jlinalg/cli/StarDistCli.java": "be897faa00917518455ade76ef32f67352d2be142a98cb5dc4d124414a4a2975",
+    "src/main/resources/org/jlinalg/omics/stardist_driver.py": "ea4564c50f4e91ace0ab846582bc74d8777fedb7baf6552aae6cc89684d1436d",
+    "src/test/java/org/jlinalg/cli/StarDistCliTest.java": "52bd343087897064546ae51c7d72987bed5320c20a734556d2e20c4dd0f701ba",
+    "tools/literature/stardist/prepare_controls.py": "9503be7bdb03b3ef0a7e8cec1ee25a692c94f081ee2f14f91d2ec27fbc99bd9c",
+    "tools/literature/stardist/compare.py": "3dc4d353fc485c8ba74af2f3e0cd701c507b802460fa30fd4f55c83266658398",
+    "tools/literature/stardist/compare_training.py": "b58d96159fe54998dac781966ca68c38df231a66f281d42ba687b2e545163c82",
+    "tools/literature/stardist/install.py": "d42739f939adf7aefd774e88546121283aeeb67993646fb08ada81e61ae894c8",
+    "tools/literature/stardist/linux-cp312.lock": "d1b580edaea3dca747f74fa3fd3603549044a26338bd72c215dda03a036fe902",
+    "tools/literature/stardist/qualify.py": "73853e31e3f7658233bafe10a583968c69525c1b76fc2cd717dcace73f984cf1"
+  },
+  "java_tests": {
+    "tests": 5,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  }
+}

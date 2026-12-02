@@ -43850,7 +43850,7 @@
     "existing_source": null,
     "coverage_note": "Visium HD bin-to-cell reconstruction; Mouse adrenal HD bin assignment. Original software comparison pending.",
     "implementation_source": null,
-    "implementation_scope": "Visium HD bin-to-cell reconstruction; Mouse adrenal HD bin assignment. Original software comparison pending.",
+    "implementation_scope": "The two study-specific StarDist calls are available. Reconstruction of cell counts from spatial bins remains pending.",
     "implementation_status": "missing",
     "validation_note": "Study roles reviewed; execution pending.",
     "paper_count": 2,
@@ -43859,23 +43859,23 @@
       "P117"
     ],
     "paper_role_coverage": {
-      "P051": "The segmentation models, secondary labels and cell aggregation remain pending.",
-      "P117": "Cell-level aggregation and original segmentation remain pending."
+      "P051": "The StarDist H&E and fluorescence calls run through bin2cell 0.3.2. Destriping, image generation, secondary labels, expansion and cell aggregation remain pending.",
+      "P117": "StarDist masks were compared on both adrenal slides using bin2cell 0.3.0. The notebook also expands the masks and combines the 2-micron bins, which remain pending."
     },
-    "source_role_qualification": "docs/literature/visium-matrix/BIN2CELL-SOURCE-ROLES.json"
+    "source_role_qualification": "docs/literature/stardist/BIN2CELL-SOURCE-ROLES.json"
   },
   {
     "id": "stardist",
     "name": "StarDist",
     "pattern": "(?<!\\w)StarDist(?!\\w)",
     "role": "Nucleus and cell segmentation from microscopy images",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Custom three-dimensional nuclei segmentation; HD and multiplex-image nuclear segmentation; Nuclear segmentation within bin2cell; Nuclear classification in confocal images. Original software comparison pending.",
-    "implementation_source": null,
-    "implementation_scope": "Custom three-dimensional nuclei segmentation; HD and multiplex-image nuclear segmentation; Nuclear segmentation within bin2cell; Nuclear classification in confocal images. Original software comparison pending.",
-    "implementation_status": "missing",
-    "validation_note": "Study roles reviewed; execution pending.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/StarDistCli.java",
+    "coverage_note": "Original StarDist 0.9.1 segments prepared H&E and expression images using the study-specific bin2cell releases. It can also fit a 3D model from annotated volumes and apply a supplied model.",
+    "implementation_source": "src/main/java/org/jlinalg/cli/StarDistCli.java",
+    "implementation_scope": "Original StarDist 0.9.1 segments prepared H&E and expression images using the study-specific bin2cell releases. It can also fit a 3D model from annotated volumes and apply a supplied model.",
+    "implementation_status": "upstream-adapter-validated",
+    "validation_note": "Exact 2D and 3D comparisons with upstream on public controls. The custom P158 classifier is pending.",
     "paper_count": 4,
     "papers": [
       "P010",
@@ -43884,11 +43884,12 @@
       "P158"
     ],
     "paper_role_coverage": {
-      "P010": "Training inputs, fitted weights and image-level predictions remain pending.",
-      "P051": "The bin2cell edition and StarDist model names do not establish a StarDist package version. Both image workflows remain pending.",
-      "P117": "The underlying StarDist edition and model are unspecified.",
-      "P158": "The in-house classifier and training material remain pending."
+      "P010": "Upstream 3D fitting and inference were tested on public annotated controls. Study-specific training images, preprocessing and fitted weights are required to repeat the field-of-view predictions.",
+      "P051": "Both Python image profiles used the original 0.3.2 wrapper and named models. Controls were a public adrenal H&E patch and a fluorescence image. The original lung expression image and the separate ImageJ DAPI workflow remain untested.",
+      "P117": "The archived notebook names the H&E model and probability threshold for both slides. Nucleus masks on one 1024-square patch per deposited slide were compared with direct StarDist. Full slides and HD bin assignment remain open.",
+      "P158": "The paper reports a custom dentate gyrus classifier. The linked Zenodo record returned HTTP 410 and the checked repository contains sequencing analyses. Obtain the classifier, labels and thresholds to reproduce this role."
     },
-    "source_role_qualification": "docs/literature/visium-matrix/STARDIST-SOURCE-ROLES.json"
+    "source_role_qualification": "docs/literature/stardist/SOURCE-ROLES.json",
+    "workflow_qualification": "docs/literature/stardist/QUALIFICATION.json"
   }
 ]

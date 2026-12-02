@@ -1,3 +1,17 @@
+# StarDist nuclear segmentation
+
+250 papers · 220 validated tool families (42 native, 178 upstream) · 2,385 reviewed uses · 397 pending uses · 227 missing labels.
+
+Original StarDist 0.9.1 segments prepared H&E and expression images using the study-specific bin2cell releases. It can also fit a 3D model from annotated volumes and apply a supplied model.
+
+**Warnings and required actions**
+
+Read WARNINGS.md. Confirm image resolution and model identity. The adrenal slides use 0.5 microns per pixel and probability 0.01. The lung study uses 0.38 and both thresholds 0.1. Obtain the original custom model for P010 or the in-house classifier for P158 before interpreting study-specific results.
+
+[Command and comparison results](../../stardist.md)
+
+---
+
 # BayesSpace spatial clustering and subspot expression
 
 250 papers · 219 validated tool families (42 native, 177 upstream) · 2,385 reviewed uses · 397 pending uses · 228 missing labels.
@@ -3177,7 +3191,7 @@ Nature Genetics · 2026-09-08 · [DOI](https://doi.org/10.1038/s41588-026-02737-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| StarDist | Used bin2cell 0.3.0 as a wrapper around StarDist for adrenal HD bin-to-cell assignments. | Methods / High-resolution spatial transcriptomics (10x Visium HD) of mouse adrenal glands |
+| StarDist | Segmented male and female adrenal Visium HD H&E images at 0.5 microns per pixel with bin2cell 0.3.0 and the 2D_versatile_he model. The archived notebook sets probability to 0.01 and uses the model's NMS default. | Methods / High-resolution spatial transcriptomics (10x Visium HD) of mouse adrenal glands |
 | bin2cell | Assigned 2-µm bins to cells with bin2cell and StarDist, summed constituent transcript counts and averaged their coordinates. | Methods / High-resolution spatial transcriptomics (10x Visium HD) of mouse adrenal glands |
 | AUCell | Rank-based gene-set activity scoring. | Methods / Cycling cell identification in high-resolution spatial transcriptomics data |
 | biomaRt | Used biomaRt when excluding mitochondrial,ribosomal and X/Y chromosome genes from the sexual-dimorphism pathway analysis. | Methods / Sexual dimorphism analysis |

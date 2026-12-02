@@ -1,3 +1,17 @@
+# StarDist nuclear segmentation
+
+250 papers · 220 validated tool families (42 native, 178 upstream) · 2,385 reviewed uses · 397 pending uses · 227 missing labels.
+
+Original StarDist 0.9.1 segments prepared H&E and expression images using the study-specific bin2cell releases. It can also fit a 3D model from annotated volumes and apply a supplied model.
+
+**Warnings and required actions**
+
+Read WARNINGS.md. Confirm image resolution and model identity. The adrenal slides use 0.5 microns per pixel and probability 0.01. The lung study uses 0.38 and both thresholds 0.1. Obtain the original custom model for P010 or the in-house classifier for P158 before interpreting study-specific results.
+
+[Command and comparison results](../../stardist.md)
+
+---
+
 # BayesSpace spatial clustering and subspot expression
 
 250 papers · 219 validated tool families (42 native, 177 upstream) · 2,385 reviewed uses · 397 pending uses · 228 missing labels.
@@ -844,8 +858,8 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 
 | Tool | Papers | Current implementation | Scope and remaining work |
 | --- | ---: | --- | --- |
-| StarDist | 4 | missing | Custom three-dimensional nuclei segmentation; HD and multiplex-image nuclear segmentation; Nuclear segmentation within bin2cell; Nuclear classification in confocal images. Original software comparison pending. |
-| bin2cell | 2 | missing | Visium HD bin-to-cell reconstruction; Mouse adrenal HD bin assignment. Original software comparison pending. |
+| StarDist | 4 | upstream-adapter-validated | Original StarDist 0.9.1 segments prepared H&E and expression images using the study-specific bin2cell releases. It can also fit a 3D model from annotated volumes and apply a supplied model. |
+| bin2cell | 2 | missing | The two study-specific StarDist calls are available. Reconstruction of cell counts from spatial bins remains pending. |
 | BayesSpace | 3 | upstream-adapter-validated | BayesSpace 1.5.1 fits joint Harmony-adjusted spatial clusters, six subspots per Visium spot and XGBoost expression predictions. Java computes sample-weighted module means from supplied scores and labels. |
 | VisiumStitcher | 1 | missing | Affine stitching of three hindlimb capture areas. Original software comparison pending. |
 | LoupeR | 1 | missing | Loupe file creation. Original software comparison pending. |
