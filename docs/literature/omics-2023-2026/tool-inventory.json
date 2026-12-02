@@ -17636,11 +17636,11 @@
   {
     "id": "spaceranger",
     "name": "Space Ranger",
-    "pattern": "(?<![A-Za-z0-9_])(?:Space\\s*Ranger)(?![A-Za-z0-9_])",
+    "pattern": "(?<!\\w)Space[-\\s]*Ranger(?!\\w)",
     "role": "Spatial transcriptomics read processing",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "No equivalent workflow identified in the current source inventory.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/VisiumMatrixCli.java",
+    "coverage_note": "Java filters classic Visium gene-expression MEX by the recorded tissue calls and feature panel, computes spot QC and image coordinates, and reports per-gene UMI, detection and normalized averages. The licensed FASTQ and image pipeline is skipped.",
     "paper_count": 10,
     "papers": [
       "P005",
@@ -17654,10 +17654,24 @@
       "P117",
       "P165"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "No equivalent workflow identified in the current source inventory.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/VisiumMatrixCli.java",
+    "implementation_scope": "Java filters classic Visium gene-expression MEX by the recorded tissue calls and feature panel, computes spot QC and image coordinates, and reports per-gene UMI, detection and normalized averages. The licensed FASTQ and image pipeline is skipped.",
+    "validation_note": "Filtered 1.3.0 MEX counts matched a separate original matrix; a deposited study sample supplied HDF5 and gene-level numerical checks. Original count execution was skipped.",
+    "workflow_qualification": "docs/literature/visium-matrix/QUALIFICATION.json",
+    "paper_role_coverage": {
+      "P005": "The native matrix workflow consumes the existing spot calls. The original read alignment and anatomical registration remain unverified.",
+      "P008": "Native filtering uses completed position calls. Image registration and tissue classification require the original runtime.",
+      "P051": "Classic RNA count-matrix processing is supported. Original read processing, manual registration and HD bin counting remain open.",
+      "P070": "The native command preserves each capture area's coordinates. Cross-section transforms and read alignment are separate operations.",
+      "P085": "Counts and tissue calls can be consumed directly. The original clustering, species-specific alignments and subsequent cluster-based exclusions remain open.",
+      "P094": "The linked mapping script invokes Cell Ranger count. Its flags cannot establish a Space Ranger command or edition. The original processing remains unresolved.",
+      "P096": "Native output filtering and count summaries are available. Original fiducial detection, read mapping and subspot prediction require distinct comparisons.",
+      "P100": "The paper omits a full Space Ranger command and assay settings. Native CSV positions and MEX require a completed compatible count run.",
+      "P117": "The classic matrix workflow applies to compatible human outputs. HD bin assignment, cell segmentation and the original pipelines remain open.",
+      "P165": "All 32 deposited MEX files identify 2.1.0. SITSC11 HDF5 confirms it. Native filtering was compared on that sample; the producing runtime and the paper's attribution remain distinct."
+    },
+    "source_role_qualification": "docs/literature/visium-matrix/SPACERANGER-SOURCE-ROLES.json"
   },
   {
     "id": "signac",
@@ -43728,5 +43742,152 @@
     },
     "source_role_qualification": "docs/literature/softimpute/SOURCE-ROLES.json",
     "workflow_qualification": "docs/literature/softimpute/QUALIFICATION.json"
+  },
+  {
+    "id": "loupe-browser",
+    "name": "Loupe Browser",
+    "pattern": "(?<!\\w)Loupe(?:\\s*Browser)?(?!\\w)",
+    "role": "Interactive spatial spot selection and image alignment",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "Manual spinal-cord spot annotation; Tissue masking and HD image registration; Fluorescence-guided tissue spot selection; Visium Manual Alignment Wizard; Biopsy-specific spot export. Original software comparison pending.",
+    "disambiguation": "A Loupe file alone does not establish browser use; P087 credits LoupeR for export.",
+    "implementation_source": null,
+    "implementation_scope": "Manual spinal-cord spot annotation; Tissue masking and HD image registration; Fluorescence-guided tissue spot selection; Visium Manual Alignment Wizard; Biopsy-specific spot export. Original software comparison pending.",
+    "implementation_status": "missing",
+    "validation_note": "Study roles reviewed; execution pending.",
+    "paper_count": 5,
+    "papers": [
+      "P005",
+      "P051",
+      "P085",
+      "P096",
+      "P165"
+    ],
+    "paper_role_coverage": {
+      "P005": "Manual anatomical annotations and the original application remain pending.",
+      "P051": "An existing tissue mask can be consumed; creating or editing Loupe registration files remains pending.",
+      "P085": "The interactive fluorescence annotation remains pending.",
+      "P096": "The historical desktop wizard remains pending.",
+      "P165": "The original biopsy selections and GUI export remain pending."
+    },
+    "source_role_qualification": "docs/literature/visium-matrix/LOUPE-BROWSER-SOURCE-ROLES.json"
+  },
+  {
+    "id": "louper",
+    "name": "LoupeR",
+    "pattern": "(?<!\\w)LoupeR(?!\\w)",
+    "role": "Export of single-cell analysis to Loupe format",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "Loupe file creation. Original software comparison pending.",
+    "implementation_source": null,
+    "implementation_scope": "Loupe file creation. Original software comparison pending.",
+    "implementation_status": "missing",
+    "validation_note": "Study roles reviewed; execution pending.",
+    "paper_count": 1,
+    "papers": [
+      "P087"
+    ],
+    "paper_role_coverage": {
+      "P087": "LoupeR export remains pending. File creation does not establish a Loupe Browser run."
+    },
+    "source_role_qualification": "docs/literature/visium-matrix/LOUPER-SOURCE-ROLES.json"
+  },
+  {
+    "id": "visiumstitcher",
+    "name": "VisiumStitcher",
+    "pattern": "(?<!\\w)VisiumStitcher(?!\\w)",
+    "role": "Multi-section Visium image and spot registration",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "Affine stitching of three hindlimb capture areas. Original software comparison pending.",
+    "implementation_source": null,
+    "implementation_scope": "Affine stitching of three hindlimb capture areas. Original software comparison pending.",
+    "implementation_status": "missing",
+    "validation_note": "Study roles reviewed; execution pending.",
+    "paper_count": 1,
+    "papers": [
+      "P070"
+    ],
+    "paper_role_coverage": {
+      "P070": "The authors linked separate image- and RNA-stitching notebooks. Native within-slide coordinates do not reproduce those transforms."
+    },
+    "source_role_qualification": "docs/literature/visium-matrix/VISIUMSTITCHER-SOURCE-ROLES.json"
+  },
+  {
+    "id": "bayesspace",
+    "name": "BayesSpace",
+    "pattern": "(?<!\\w)BayesSpace(?!\\w)",
+    "role": "Spatial clustering and subspot expression enhancement",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "Spatially clustered module visualization; Joint spatial clustering of cortical samples; Subspot expression regression. Original software comparison pending.",
+    "implementation_source": null,
+    "implementation_scope": "Spatially clustered module visualization; Joint spatial clustering of cortical samples; Subspot expression regression. Original software comparison pending.",
+    "implementation_status": "missing",
+    "validation_note": "Study roles reviewed; execution pending.",
+    "paper_count": 3,
+    "papers": [
+      "P021",
+      "P085",
+      "P096"
+    ],
+    "paper_role_coverage": {
+      "P021": "The cluster label use is documented. This paragraph does not specify who fit the clustering model.",
+      "P085": "The joint clustering and anatomical selection remain pending.",
+      "P096": "The historical subspot model and gene-level comparisons remain pending."
+    },
+    "source_role_qualification": "docs/literature/visium-matrix/BAYESSPACE-SOURCE-ROLES.json"
+  },
+  {
+    "id": "bin2cell",
+    "name": "bin2cell",
+    "pattern": "(?<!\\w)bin2cell(?!\\w)",
+    "role": "Cell reconstruction from Visium HD bins",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "Visium HD bin-to-cell reconstruction; Mouse adrenal HD bin assignment. Original software comparison pending.",
+    "implementation_source": null,
+    "implementation_scope": "Visium HD bin-to-cell reconstruction; Mouse adrenal HD bin assignment. Original software comparison pending.",
+    "implementation_status": "missing",
+    "validation_note": "Study roles reviewed; execution pending.",
+    "paper_count": 2,
+    "papers": [
+      "P051",
+      "P117"
+    ],
+    "paper_role_coverage": {
+      "P051": "The segmentation models, secondary labels and cell aggregation remain pending.",
+      "P117": "Cell-level aggregation and original segmentation remain pending."
+    },
+    "source_role_qualification": "docs/literature/visium-matrix/BIN2CELL-SOURCE-ROLES.json"
+  },
+  {
+    "id": "stardist",
+    "name": "StarDist",
+    "pattern": "(?<!\\w)StarDist(?!\\w)",
+    "role": "Nucleus and cell segmentation from microscopy images",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "Custom three-dimensional nuclei segmentation; HD and multiplex-image nuclear segmentation; Nuclear segmentation within bin2cell; Nuclear classification in confocal images. Original software comparison pending.",
+    "implementation_source": null,
+    "implementation_scope": "Custom three-dimensional nuclei segmentation; HD and multiplex-image nuclear segmentation; Nuclear segmentation within bin2cell; Nuclear classification in confocal images. Original software comparison pending.",
+    "implementation_status": "missing",
+    "validation_note": "Study roles reviewed; execution pending.",
+    "paper_count": 4,
+    "papers": [
+      "P010",
+      "P051",
+      "P117",
+      "P158"
+    ],
+    "paper_role_coverage": {
+      "P010": "Training inputs, fitted weights and image-level predictions remain pending.",
+      "P051": "The bin2cell edition and StarDist model names do not establish a StarDist package version. Both image workflows remain pending.",
+      "P117": "The underlying StarDist edition and model are unspecified.",
+      "P158": "The in-house classifier and training material remain pending."
+    },
+    "source_role_qualification": "docs/literature/visium-matrix/STARDIST-SOURCE-ROLES.json"
   }
 ]

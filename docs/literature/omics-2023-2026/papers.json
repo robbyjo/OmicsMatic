@@ -1704,6 +1704,29 @@
         "supporting_evidence": []
       },
       {
+        "tool_id": "loupe-browser",
+        "tool": "Loupe Browser",
+        "extraction_score": null,
+        "version_reported_near_name": null,
+        "analysis_role": "Interactive spatial spot selection and image alignment",
+        "use_summary": "Used Loupe to annotate spots lying on tissue before Space Ranger processing.",
+        "implementation_scope_note": "Manual anatomical annotations and the original application remain pending.",
+        "supporting_evidence": [],
+        "evidence_section": "Methods / Spatial transcriptomics analysis",
+        "evidence_paragraph_index": 60,
+        "matched_text": "Loupe",
+        "evidence_paragraph_sha256": "c6639e8338a0058e466f6893d99c09e0c5756151696cc803a24f955e6650d729",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823418/ (section: Methods / Spatial transcriptomics analysis)",
+        "usage_context": "analysis-method-description",
+        "source_role_qualification": {
+          "operation": "Manual spinal-cord spot annotation",
+          "reported_edition": null,
+          "attribution": "reviewed study text"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census"
+      },
+      {
         "tool_id": "metaboanalyst",
         "tool": "MetaboAnalyst",
         "analysis_role": "Metabolomic statistics and pathway analysis",
@@ -1761,12 +1784,19 @@
         "matched_text": "spaceranger",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "c6639e8338a0058e466f6893d99c09e0c5756151696cc803a24f955e6650d729",
-        "use_summary": "Spatial transcriptomics read processing.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823418/ (section: Methods / Spatial transcriptomics analysis)"
+        "use_summary": "Processed manually annotated tissue spots and aligned mouse spinal-cord reads against mm10-2020-A. Loupe supplied the initial spot annotation.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823418/ (section: Methods / Spatial transcriptomics analysis)",
+        "implementation_scope_note": "The native matrix workflow consumes the existing spot calls. The original read alignment and anatomical registration remain unverified.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "operation": "Mouse spinal-cord Visium processing",
+          "reported_edition": "1.3.0",
+          "attribution": "reviewed study text"
+        }
       },
       {
         "tool_id": "umap",
@@ -3071,12 +3101,19 @@
         "matched_text": "Space Ranger",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "2.0.0",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "ee50729482fbc2b15337c6646d222a8405a2523ac6486d34ac2546b76244ecf4",
-        "use_summary": "Spatial transcriptomics read processing.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12893920/ (section: Methods / Analysis of 10x Visium data / Per-library analyses)"
+        "use_summary": "Aligned the Visium barcode grid to each human H&E capture image and classified spots as tissue or background. The resulting abundance matrix went to Squidpy.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12893920/ (section: Methods / Analysis of 10x Visium data / Per-library analyses)",
+        "implementation_scope_note": "Native filtering uses completed position calls. Image registration and tissue classification require the original runtime.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "operation": "Capture-area image registration and tissue detection",
+          "reported_edition": "2.0.0",
+          "attribution": "reviewed study text"
+        }
       },
       {
         "tool_id": "squidpy",
@@ -3905,6 +3942,29 @@
           "whole_paper_reproduced": false,
           "original_author_environment_reproduced": false
         }
+      },
+      {
+        "tool_id": "stardist",
+        "tool": "StarDist",
+        "extraction_score": null,
+        "version_reported_near_name": null,
+        "analysis_role": "Nucleus and cell segmentation from microscopy images",
+        "use_summary": "Trained a StarDist 3D model on manually labelled composite images, then predicted segmentations for each field of view.",
+        "implementation_scope_note": "Training inputs, fitted weights and image-level predictions remain pending.",
+        "supporting_evidence": [],
+        "evidence_section": "Methods / STARmap data analysis",
+        "evidence_paragraph_index": 78,
+        "matched_text": "StarDist",
+        "evidence_paragraph_sha256": "3bdcd3b2ac502fc5ea1ec7795c83e41ed85ab12299b24d586a8e9bc3cbb6c6fb",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12893904/ (section: Methods / STARmap data analysis)",
+        "usage_context": "analysis-method-description",
+        "source_role_qualification": {
+          "operation": "Custom three-dimensional nuclei segmentation",
+          "reported_edition": null,
+          "attribution": "reviewed study text"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census"
       },
       {
         "tool_id": "umap",
@@ -8364,6 +8424,29 @@
       "https://github.com/DiseaseNeuroGenomics/DLPFC_Lifespan_Atlas"
     ],
     "tools": [
+      {
+        "tool_id": "bayesspace",
+        "tool": "BayesSpace",
+        "extraction_score": null,
+        "version_reported_near_name": null,
+        "analysis_role": "Spatial clustering and subspot expression enhancement",
+        "use_summary": "Averaged each module's spot-level PC1 score over nine BayesSpace-defined spatial clusters for visualization.",
+        "implementation_scope_note": "The cluster label use is documented. This paragraph does not specify who fit the clustering model.",
+        "supporting_evidence": [],
+        "evidence_section": "Methods / Validation of traDEG modules with spatial transcriptomics",
+        "evidence_paragraph_index": 105,
+        "matched_text": "BayesSpace",
+        "evidence_paragraph_sha256": "5aa9493f65b936dcc31b70f5f3f74e09d0a16c3554bc2fde5c373cd8a3212944",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13600939/ (section: Methods / Validation of traDEG modules with spatial transcriptomics)",
+        "usage_context": "analysis-method-description",
+        "source_role_qualification": {
+          "operation": "Spatially clustered module visualization",
+          "reported_edition": null,
+          "attribution": "reviewed study text"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census"
+      },
       {
         "tool_id": "enrichr",
         "tool": "Enrichr",
@@ -21100,6 +21183,36 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823425/ (section: Methods / Single-cell transcriptomics on mouse neutrophils / scRNA-seq of sorted tissue neutrophils)"
       },
       {
+        "tool_id": "bin2cell",
+        "tool": "bin2cell",
+        "extraction_score": null,
+        "version_reported_near_name": "0.3.2",
+        "analysis_role": "Cell reconstruction from Visium HD bins",
+        "use_summary": "Filtered HD bins, destriped the matrix, segmented H&E and smoothed expression images with StarDist, expanded labels and combined bins into cells.",
+        "implementation_scope_note": "The segmentation models, secondary labels and cell aggregation remain pending.",
+        "supporting_evidence": [
+          {
+            "section": "Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD",
+            "paragraph_index": 124,
+            "matched_text": "Bin2cell",
+            "paragraph_sha256": "857cf8e06bcc599ecad70104b1605f092e4a93ca796c820fe89aacb180e6ec80"
+          }
+        ],
+        "evidence_section": "Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD",
+        "evidence_paragraph_index": 123,
+        "matched_text": "Bin2cell",
+        "evidence_paragraph_sha256": "5bf456076453f7a0bdc577076e9989937f960f98cc02210b184ee65e9ce8e258",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823425/ (section: Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD)",
+        "usage_context": "analysis-method-description",
+        "source_role_qualification": {
+          "operation": "Visium HD bin-to-cell reconstruction",
+          "reported_edition": "0.3.2",
+          "attribution": "reviewed study text"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census"
+      },
+      {
         "tool_id": "chromvar",
         "tool": "chromVAR",
         "analysis_role": "Chromatin motif accessibility deviation scores",
@@ -21438,6 +21551,36 @@
           "whole_tool_qualified": false,
           "whole_paper_reproduced": false
         }
+      },
+      {
+        "tool_id": "loupe-browser",
+        "tool": "Loupe Browser",
+        "extraction_score": null,
+        "version_reported_near_name": null,
+        "analysis_role": "Interactive spatial spot selection and image alignment",
+        "use_summary": "Removed off-tissue spots before mouse mapping and manually selected human lung HD areas. Passed the exported registration JSON to Space Ranger 3.1.1.",
+        "implementation_scope_note": "An existing tissue mask can be consumed; creating or editing Loupe registration files remains pending.",
+        "supporting_evidence": [
+          {
+            "section": "Methods / Single-cell transcriptomics on human neutrophils / Quality control and data normalization",
+            "paragraph_index": 111,
+            "matched_text": "Loupe Browser",
+            "paragraph_sha256": "fccfe54e550f868858b7b6818b7b172d24fef0535391773780bcc40a2ca0550e"
+          }
+        ],
+        "evidence_section": "Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD",
+        "evidence_paragraph_index": 122,
+        "matched_text": "Loupe Browser",
+        "evidence_paragraph_sha256": "d2230ebf024265478ce8f478515248a564dfbd60ccb26c7f7343a8c34b397859",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823425/ (section: Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD)",
+        "usage_context": "analysis-method-description",
+        "source_role_qualification": {
+          "operation": "Tissue masking and HD image registration",
+          "reported_edition": null,
+          "attribution": "reviewed study text"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census"
       },
       {
         "tool_id": "louvain",
@@ -21944,17 +22087,73 @@
         "tool_id": "spaceranger",
         "tool": "Space Ranger",
         "analysis_role": "Spatial transcriptomics read processing",
-        "evidence_section": "Methods / Single-cell transcriptomics on human neutrophils / Data pre-processing",
-        "evidence_paragraph_index": 110,
-        "matched_text": "SpaceRanger",
+        "evidence_section": "Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD",
+        "evidence_paragraph_index": 122,
+        "matched_text": "Space Ranger",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "f7dabcf56d656a164409bf3d1b1228962d9f26dd922cd6b14210adc26c421b77",
-        "use_summary": "Spatial transcriptomics read processing.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823425/ (section: Methods / Single-cell transcriptomics on human neutrophils / Data pre-processing)"
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "evidence_paragraph_sha256": "d2230ebf024265478ce8f478515248a564dfbd60ccb26c7f7343a8c34b397859",
+        "use_summary": "Generated a filtered mm10 expression matrix for mouse samples with 1.3.0. For human lung HD data, supplied GRCh38-2020-A, the human v2 probe set, Loupe registration JSON, H&E and CytAssist images to count 3.1.1.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823425/ (section: Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD)",
+        "implementation_scope_note": "Classic RNA count-matrix processing is supported. Original read processing, manual registration and HD bin counting remain open.",
+        "supporting_evidence": [
+          {
+            "section": "Methods / Single-cell transcriptomics on human neutrophils / Data pre-processing",
+            "paragraph_index": 110,
+            "matched_text": "SpaceRanger",
+            "paragraph_sha256": "f7dabcf56d656a164409bf3d1b1228962d9f26dd922cd6b14210adc26c421b77"
+          },
+          {
+            "section": "Methods / Single-cell transcriptomics on human neutrophils / Quality control and data normalization",
+            "paragraph_index": 111,
+            "matched_text": "SpaceRanger",
+            "paragraph_sha256": "fccfe54e550f868858b7b6818b7b172d24fef0535391773780bcc40a2ca0550e"
+          },
+          {
+            "section": "Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD",
+            "paragraph_index": 121,
+            "matched_text": "Space Ranger",
+            "paragraph_sha256": "d8f06dff31549c102419455a2715acd7dda746f3143140348cfc98f505c1b7b8"
+          }
+        ],
+        "source_role_qualification": {
+          "operation": "Mouse Visium counting and human Visium HD registration",
+          "reported_edition": "1.3.0 (mouse); 3.1.1 (human HD)",
+          "attribution": "reviewed study text"
+        }
+      },
+      {
+        "tool_id": "stardist",
+        "tool": "StarDist",
+        "extraction_score": null,
+        "version_reported_near_name": null,
+        "analysis_role": "Nucleus and cell segmentation from microscopy images",
+        "use_summary": "Invoked H&E and fluorescence StarDist models through bin2cell with 0.1 probability and NMS thresholds. A separate ImageJ plugin segmented DAPI in multiplexed imaging.",
+        "implementation_scope_note": "The bin2cell edition and StarDist model names do not establish a StarDist package version. Both image workflows remain pending.",
+        "supporting_evidence": [
+          {
+            "section": "Methods / MACSima imaging cyclic staining / Data analysis and visualization",
+            "paragraph_index": 129,
+            "matched_text": "StarDist",
+            "paragraph_sha256": "dab1ccc4b3e8db319a997dea12dc28d16f4b4ba1cc66729dc857ab3871e802a8"
+          }
+        ],
+        "evidence_section": "Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD",
+        "evidence_paragraph_index": 123,
+        "matched_text": "stardist",
+        "evidence_paragraph_sha256": "5bf456076453f7a0bdc577076e9989937f960f98cc02210b184ee65e9ce8e258",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823425/ (section: Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD)",
+        "usage_context": "analysis-method-description",
+        "source_role_qualification": {
+          "operation": "HD and multiplex-image nuclear segmentation",
+          "reported_edition": null,
+          "attribution": "reviewed study text"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census"
       },
       {
         "tool_id": "umap",
@@ -29895,12 +30094,26 @@
         "matched_text": "Space Ranger",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "d35ff9c5c5ba56c62e4bcbcecd553bc3762ba10e9bf407b3705fcd3b667913cd",
-        "use_summary": "Spatial transcriptomics read processing.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616500/ (section: Methods / Alignment and quantification of human Visium data)"
+        "use_summary": "Processed sample FASTQs and histology with the GRCh38-3.0.0 reference and the reported internal STAR 2.5.1b. Spot positions from three capture areas were later transformed and stitched.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616500/ (section: Methods / Alignment and quantification of human Visium data)",
+        "implementation_scope_note": "The native command preserves each capture area's coordinates. Cross-section transforms and read alignment are separate operations.",
+        "supporting_evidence": [
+          {
+            "section": "Methods / Alignment and merging of multiple Visium sections using VisiumStitcher",
+            "paragraph_index": 40,
+            "matched_text": "SpaceRanger",
+            "paragraph_sha256": "eea4d66ee8cc3332aa23659ee6386e6e65791be811cc380bf3dce5fd6436a42e"
+          }
+        ],
+        "source_role_qualification": {
+          "operation": "Embryonic limb Visium alignment and quantification",
+          "reported_edition": "1.1.0",
+          "attribution": "reviewed study text"
+        }
       },
       {
         "tool_id": "umap",
@@ -29997,6 +30210,44 @@
         "use_summary": "Used Space Ranger1.1.0 to process human Visium data, with its reported embedded STAR 2.5.1b52 aligner against the Cell Ranger GRCh38-3.0.0 reference.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616500/ (section: Methods / Alignment and quantification of human Visium data)",
         "implementation_scope_note": "STAR is a component of the stated Space Ranger workflow, not evidence that a standalone bulk adapter supplies image handling or spatial barcode quantification. Retain the reported embedded release literally; neither Space Ranger nor the full spatial pipeline is qualified by current STAR alignment."
+      },
+      {
+        "tool_id": "visiumstitcher",
+        "tool": "VisiumStitcher",
+        "extraction_score": null,
+        "version_reported_near_name": null,
+        "analysis_role": "Multi-section Visium image and spot registration",
+        "use_summary": "Aligned the peripheral capture areas to the central image, applied exported affine transforms to spot positions, kept spots in overlapping regions and assembled one AnnData object.",
+        "implementation_scope_note": "The authors linked separate image- and RNA-stitching notebooks. Native within-slide coordinates do not reproduce those transforms.",
+        "supporting_evidence": [
+          {
+            "section": "Methods / Alignment and merging of multiple Visium sections using VisiumStitcher",
+            "paragraph_index": 39,
+            "matched_text": "VisiumStitcher",
+            "paragraph_sha256": "4c97a745fcaf1980c655a7611ee144bad02e57d83754363eb7f7f8e7935730d2",
+            "name_location": "section title"
+          },
+          {
+            "section": "Methods / Alignment and merging of multiple Visium sections using VisiumStitcher",
+            "paragraph_index": 40,
+            "matched_text": "VisiumStitcher",
+            "paragraph_sha256": "eea4d66ee8cc3332aa23659ee6386e6e65791be811cc380bf3dce5fd6436a42e",
+            "name_location": "section title"
+          }
+        ],
+        "evidence_section": "Main",
+        "evidence_paragraph_index": 2,
+        "matched_text": "VisiumStitcher",
+        "evidence_paragraph_sha256": "16f22e8277c9e2ed4dc8048e3c11e7a1e57bffd1d7da56a8b4d6a07e34e519c5",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616500/ (section: Main)",
+        "usage_context": "analysis-method-description",
+        "source_role_qualification": {
+          "operation": "Affine stitching of three hindlimb capture areas",
+          "reported_edition": null,
+          "attribution": "reviewed study text"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census"
       }
     ],
     "status": "extracted",
@@ -34664,6 +34915,29 @@
     ],
     "tools": [
       {
+        "tool_id": "bayesspace",
+        "tool": "BayesSpace",
+        "extraction_score": null,
+        "version_reported_near_name": null,
+        "analysis_role": "Spatial clustering and subspot expression enhancement",
+        "use_summary": "Offset coordinates across slides, ran spatialPreprocess, applied Harmony by sample and selected nine human and fifteen mouse clusters after comparing anatomy.",
+        "implementation_scope_note": "The joint clustering and anatomical selection remain pending.",
+        "supporting_evidence": [],
+        "evidence_section": "Methods / ST clustering analysis",
+        "evidence_paragraph_index": 35,
+        "matched_text": "BayesSpace",
+        "evidence_paragraph_sha256": "eb39cb504d1694f30ca613ec44b0612f100b5911f62e88102faf0304c75dd761",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631771/ (section: Methods / ST clustering analysis)",
+        "usage_context": "analysis-method-description",
+        "source_role_qualification": {
+          "operation": "Joint spatial clustering of cortical samples",
+          "reported_edition": null,
+          "attribution": "reviewed study text"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census"
+      },
+      {
         "tool_id": "cellbender",
         "tool": "CellBender",
         "analysis_role": "Ambient count background removal",
@@ -34858,6 +35132,29 @@
         "evidence_paragraph_sha256": "9fe5fc303a9bdeb4919c1ab76eadd169e3bb6702e7de68d0b32f2e42a994e29e",
         "use_summary": "Grouped observations into communities using a neighborhood graph.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631771/ (section: Methods / Initial snRNA-seq data analysis)"
+      },
+      {
+        "tool_id": "loupe-browser",
+        "tool": "Loupe Browser",
+        "extraction_score": null,
+        "version_reported_near_name": null,
+        "analysis_role": "Interactive spatial spot selection and image alignment",
+        "use_summary": "Used the Loupe image alignment tool to identify Visium spots intersecting tissue in fluorescence images.",
+        "implementation_scope_note": "The interactive fluorescence annotation remains pending.",
+        "supporting_evidence": [],
+        "evidence_section": "Methods / Preprocessing gene expression data",
+        "evidence_paragraph_index": 31,
+        "matched_text": "Loupe Browser",
+        "evidence_paragraph_sha256": "c555eddbae93817be45d596fd433168dd275b582da112f1df8b7538e53255578",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631771/ (section: Methods / Preprocessing gene expression data)",
+        "usage_context": "analysis-method-description",
+        "source_role_qualification": {
+          "operation": "Fluorescence-guided tissue spot selection",
+          "reported_edition": null,
+          "attribution": "reviewed study text"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census"
       },
       {
         "tool_id": "louvain",
@@ -35170,12 +35467,19 @@
         "matched_text": "Spaceranger",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "1.2.1",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "c555eddbae93817be45d596fd433168dd275b582da112f1df8b7538e53255578",
-        "use_summary": "Spatial transcriptomics read processing.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631771/ (section: Methods / Preprocessing gene expression data)"
+        "use_summary": "Selected on-tissue spots from fluorescence images in Loupe, then used count for read alignment, expression quantification and preliminary clustering against GRCh38 and mm10.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631771/ (section: Methods / Preprocessing gene expression data)",
+        "implementation_scope_note": "Counts and tissue calls can be consumed directly. The original clustering, species-specific alignments and subsequent cluster-based exclusions remain open.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "operation": "Human and mouse cortex expression counting",
+          "reported_edition": "1.2.1",
+          "attribution": "reviewed study text"
+        }
       },
       {
         "tool_id": "splitpipe",
@@ -35838,6 +36142,29 @@
           "reported_edition": "1.2.3 (human biopsy analysis)",
           "attribution": "methods"
         }
+      },
+      {
+        "tool_id": "louper",
+        "tool": "LoupeR",
+        "extraction_score": null,
+        "version_reported_near_name": "1.1.4",
+        "analysis_role": "Export of single-cell analysis to Loupe format",
+        "use_summary": "Generated a Loupe-format file using LoupeR 1.1.4 alongside a separate ShinyCell application.",
+        "implementation_scope_note": "LoupeR export remains pending. File creation does not establish a Loupe Browser run.",
+        "supporting_evidence": [],
+        "evidence_section": "Methods / scRNA-seq analysis / Clustering, annotation and atlas construction",
+        "evidence_paragraph_index": 56,
+        "matched_text": "LoupeR",
+        "evidence_paragraph_sha256": "ad3e5fc9ffdb64bc3386c263ca18c02fa6f3a6d5598db975d6d49fcde0623c52",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649586/ (section: Methods / scRNA-seq analysis / Clustering, annotation and atlas construction)",
+        "usage_context": "analysis-method-description",
+        "source_role_qualification": {
+          "operation": "Loupe file creation",
+          "reported_edition": "1.1.4",
+          "attribution": "reviewed study text"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census"
       },
       {
         "tool_id": "milo",
@@ -39672,12 +39999,19 @@
         "matched_text": "Space Ranger",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "ce20a8a20782741dc47d580a5b267b40dc16e3ad3865c0d8302c02e2f7b9eb55",
-        "use_summary": "Spatial transcriptomics read processing.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649600/ (section: Methods / Visium and Stereo-seq sample preparation and data analysis)"
+        "use_summary": "The article attributes Visium read processing to Space Ranger. It used normalized raw counts for GWAS enrichment and restricted denoised counts to neighborhood graphs and spot clustering.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649600/ (section: Methods / Visium and Stereo-seq sample preparation and data analysis)",
+        "implementation_scope_note": "The linked mapping script invokes Cell Ranger count. Its flags cannot establish a Space Ranger command or edition. The original processing remains unresolved.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "operation": "Facial-development Visium processing",
+          "reported_edition": null,
+          "attribution": "reviewed study text"
+        }
       },
       {
         "tool_id": "squidpy",
@@ -40018,6 +40352,36 @@
       "https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html#why-are-some-p-values-set-to-na"
     ],
     "tools": [
+      {
+        "tool_id": "bayesspace",
+        "tool": "BayesSpace",
+        "extraction_score": null,
+        "version_reported_near_name": "1.5.1",
+        "analysis_role": "Spatial clustering and subspot expression enhancement",
+        "use_summary": "Used regression to project higher-resolution principal components into gene expression. The model used seven PCs, eight clusters, 100,000 iterations and a 10,000-iteration burn-in.",
+        "implementation_scope_note": "The historical subspot model and gene-level comparisons remain pending.",
+        "supporting_evidence": [
+          {
+            "section": "Results / Enriched developmental gene expression in pediatric samples",
+            "paragraph_index": 16,
+            "matched_text": "BayesSpace",
+            "paragraph_sha256": "bdc79e08ed8025bfc38f1a65109985d17fea9b66db4af5b4c5d7863c6e6d63b8"
+          }
+        ],
+        "evidence_section": "Methods / BayesSpace analysis of Visium datasets",
+        "evidence_paragraph_index": 54,
+        "matched_text": "BayesSpace",
+        "evidence_paragraph_sha256": "b5b75d7c8a9a7890c60bb1e11280a6387c6e3a8c2cbe8afa103f20194873ce52",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631765/ (section: Methods / BayesSpace analysis of Visium datasets)",
+        "usage_context": "analysis-method-description",
+        "source_role_qualification": {
+          "operation": "Subspot expression regression",
+          "reported_edition": "1.5.1",
+          "attribution": "reviewed study text"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census"
+      },
       {
         "tool_id": "cell2location",
         "tool": "cell2location",
@@ -40402,6 +40766,29 @@
         ]
       },
       {
+        "tool_id": "loupe-browser",
+        "tool": "Loupe Browser",
+        "extraction_score": null,
+        "version_reported_near_name": "4.0",
+        "analysis_role": "Interactive spatial spot selection and image alignment",
+        "use_summary": "Used the Loupe 4.0 wizard on H&E images before cortical Visium counting.",
+        "implementation_scope_note": "The historical desktop wizard remains pending.",
+        "supporting_evidence": [],
+        "evidence_section": "Methods / Visium read alignment and gene expression quantification",
+        "evidence_paragraph_index": 52,
+        "matched_text": "Loupe Browser",
+        "evidence_paragraph_sha256": "9e34af6a0d9b6b81efe08c2b63a065663b0cdaec68767771d595d6615010d51b",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631765/ (section: Methods / Visium read alignment and gene expression quantification)",
+        "usage_context": "analysis-method-description",
+        "source_role_qualification": {
+          "operation": "Visium Manual Alignment Wizard",
+          "reported_edition": "4.0",
+          "attribution": "reviewed study text"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census"
+      },
+      {
         "tool_id": "ns-forest",
         "tool": "NS-Forest",
         "analysis_role": "Random-forest cell-type marker selection",
@@ -40528,12 +40915,32 @@
         "matched_text": "Space Ranger",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "9e34af6a0d9b6b81efe08c2b63a065663b0cdaec68767771d595d6615010d51b",
-        "use_summary": "Spatial transcriptomics read processing.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631765/ (section: Methods / Visium read alignment and gene expression quantification)"
+        "use_summary": "Used Loupe's alignment wizard with H&E images, then aligned FASTQs against GRCh38, detected tissue and fiducials, and counted barcodes and UMIs with count. Matrices fed cell2location and BayesSpace.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631765/ (section: Methods / Visium read alignment and gene expression quantification)",
+        "implementation_scope_note": "Native output filtering and count summaries are available. Original fiducial detection, read mapping and subspot prediction require distinct comparisons.",
+        "supporting_evidence": [
+          {
+            "section": "Methods / cell2location analysis of Visium datasets",
+            "paragraph_index": 53,
+            "matched_text": "Space Ranger",
+            "paragraph_sha256": "6c32d1dc2db157c1d27583caffbd31649b8f39641e382c96ab4a39b57fe689c0"
+          },
+          {
+            "section": "Methods / BayesSpace analysis of Visium datasets",
+            "paragraph_index": 54,
+            "matched_text": "Space Ranger",
+            "paragraph_sha256": "b5b75d7c8a9a7890c60bb1e11280a6387c6e3a8c2cbe8afa103f20194873ce52"
+          }
+        ],
+        "source_role_qualification": {
+          "operation": "Cortical Visium fiducial detection and UMI counting",
+          "reported_edition": "1.3.0",
+          "attribution": "reviewed study text"
+        }
       },
       {
         "tool_id": "umap",
@@ -42386,12 +42793,19 @@
         "matched_text": "Space Ranger",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "3.1.1",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "9307de1afc73c021c44f0abb2846c2a817b5df1ad3bca782d885d7d3965e4623",
-        "use_summary": "Spatial transcriptomics read processing.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695644/ (section: Methods / Computational analysis / Mapping of the gene expression libraries)"
+        "use_summary": "Processed spatial libraries with the stated default settings and the 10x GRCh38 reference. The paper assigned the single-cell libraries to Celescope.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695644/ (section: Methods / Computational analysis / Mapping of the gene expression libraries)",
+        "implementation_scope_note": "The paper omits a full Space Ranger command and assay settings. Native CSV positions and MEX require a completed compatible count run.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "operation": "Liver spatial-expression preprocessing",
+          "reported_edition": "3.1.1",
+          "attribution": "reviewed study text"
+        }
       },
       {
         "tool_id": "umap",
@@ -49438,6 +49852,29 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553300/ (section: Methods / Cycling cell identification in high-resolution spatial transcriptomics data)"
       },
       {
+        "tool_id": "bin2cell",
+        "tool": "bin2cell",
+        "extraction_score": null,
+        "version_reported_near_name": "0.3.0",
+        "analysis_role": "Cell reconstruction from Visium HD bins",
+        "use_summary": "Assigned 2-µm bins to cells with bin2cell and StarDist, summed constituent transcript counts and averaged their coordinates.",
+        "implementation_scope_note": "Cell-level aggregation and original segmentation remain pending.",
+        "supporting_evidence": [],
+        "evidence_section": "Methods / High-resolution spatial transcriptomics (10x Visium HD) of mouse adrenal glands",
+        "evidence_paragraph_index": 51,
+        "matched_text": "bin2cell",
+        "evidence_paragraph_sha256": "8a5098bd8fa2cdb31a3c078c52bfebd4dc59836cc28976c42c9bec68130ab1ab",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553300/ (section: Methods / High-resolution spatial transcriptomics (10x Visium HD) of mouse adrenal glands)",
+        "usage_context": "analysis-method-description",
+        "source_role_qualification": {
+          "operation": "Mouse adrenal HD bin assignment",
+          "reported_edition": "0.3.0",
+          "attribution": "reviewed study text"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census"
+      },
+      {
         "tool_id": "biomart",
         "tool": "biomaRt",
         "analysis_role": "Programmatic BioMart annotation/data retrieval through the named R package; BioMart web/database names are not execution evidence",
@@ -49839,12 +50276,49 @@
         "matched_text": "spaceranger",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "2.0.0",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "ff4116379bbb854736c47bfc159de06f08bc0449a4926edc8df384ad639bda54",
-        "use_summary": "Spatial transcriptomics read processing.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553300/ (section: Methods / Low-resolution spatial transcriptomics (10x Visium) of human adrenal glands)"
+        "use_summary": "Processed human Visium data with GRCh38-2020-A and 2.0.0. Mouse HD data used 3.0.1, mm10-2020-A and mouse v2 probes before bin2cell assigned 2-µm bins to cells.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553300/ (section: Methods / Low-resolution spatial transcriptomics (10x Visium) of human adrenal glands)",
+        "implementation_scope_note": "The classic matrix workflow applies to compatible human outputs. HD bin assignment, cell segmentation and the original pipelines remain open.",
+        "supporting_evidence": [
+          {
+            "section": "Methods / High-resolution spatial transcriptomics (10x Visium HD) of mouse adrenal glands",
+            "paragraph_index": 51,
+            "matched_text": "spaceranger",
+            "paragraph_sha256": "8a5098bd8fa2cdb31a3c078c52bfebd4dc59836cc28976c42c9bec68130ab1ab"
+          }
+        ],
+        "source_role_qualification": {
+          "operation": "Human adrenal Visium and mouse adrenal Visium HD",
+          "reported_edition": "2.0.0 (human); 3.0.1 (mouse HD)",
+          "attribution": "reviewed study text"
+        }
+      },
+      {
+        "tool_id": "stardist",
+        "tool": "StarDist",
+        "extraction_score": null,
+        "version_reported_near_name": null,
+        "analysis_role": "Nucleus and cell segmentation from microscopy images",
+        "use_summary": "Used bin2cell 0.3.0 as a wrapper around StarDist for adrenal HD bin-to-cell assignments.",
+        "implementation_scope_note": "The underlying StarDist edition and model are unspecified.",
+        "supporting_evidence": [],
+        "evidence_section": "Methods / High-resolution spatial transcriptomics (10x Visium HD) of mouse adrenal glands",
+        "evidence_paragraph_index": 51,
+        "matched_text": "StarDist",
+        "evidence_paragraph_sha256": "8a5098bd8fa2cdb31a3c078c52bfebd4dc59836cc28976c42c9bec68130ab1ab",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553300/ (section: Methods / High-resolution spatial transcriptomics (10x Visium HD) of mouse adrenal glands)",
+        "usage_context": "analysis-method-description",
+        "source_role_qualification": {
+          "operation": "Nuclear segmentation within bin2cell",
+          "reported_edition": null,
+          "attribution": "reviewed study text"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census"
       },
       {
         "tool_id": "umap",
@@ -65208,6 +65682,29 @@
         "supporting_evidence": []
       },
       {
+        "tool_id": "stardist",
+        "tool": "StarDist",
+        "extraction_score": null,
+        "version_reported_near_name": null,
+        "analysis_role": "Nucleus and cell segmentation from microscopy images",
+        "use_summary": "Used an in-house machine-learning procedure based on StarDist to classify detected nuclei in the dentate gyrus before intensity thresholding.",
+        "implementation_scope_note": "The in-house classifier and training material remain pending.",
+        "supporting_evidence": [],
+        "evidence_section": "Methods / Confocal images acquisition and analysis",
+        "evidence_paragraph_index": 30,
+        "matched_text": "StarDist",
+        "evidence_paragraph_sha256": "12e819aa929fc00b463417e6cbe086ef649f679ba0fc1437db0966e1c01c5eb4",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597831/ (section: Methods / Confocal images acquisition and analysis)",
+        "usage_context": "analysis-method-description",
+        "source_role_qualification": {
+          "operation": "Nuclear classification in confocal images",
+          "reported_edition": null,
+          "attribution": "reviewed study text"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census"
+      },
+      {
         "tool_id": "trailmaker",
         "tool": "Trailmaker",
         "analysis_role": "Parse read processing and reference quantification",
@@ -68261,6 +68758,29 @@
         }
       },
       {
+        "tool_id": "loupe-browser",
+        "tool": "Loupe Browser",
+        "extraction_score": null,
+        "version_reported_near_name": null,
+        "analysis_role": "Interactive spatial spot selection and image alignment",
+        "use_summary": "Extracted spot barcodes assigned to each 2-mm biopsy for pseudo-bulk comparison with the DNA samples.",
+        "implementation_scope_note": "The original biopsy selections and GUI export remain pending.",
+        "supporting_evidence": [],
+        "evidence_section": "Methods / Spatial transcriptomics",
+        "evidence_paragraph_index": 54,
+        "matched_text": "LoupeBrowser",
+        "evidence_paragraph_sha256": "8508422b291e0baa49756cfbb3c8ae4e4a4852cb4fa35705d9bd4994224a96d9",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447109/ (section: Methods / Spatial transcriptomics)",
+        "usage_context": "analysis-method-description",
+        "source_role_qualification": {
+          "operation": "Biopsy-specific spot export",
+          "reported_edition": null,
+          "attribution": "reviewed study text"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census"
+      },
+      {
         "tool_id": "sctransform",
         "tool": "sctransform",
         "analysis_role": "Regularized single-cell variance normalization",
@@ -68364,12 +68884,19 @@
         "matched_text": "Spaceranger",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "8508422b291e0baa49756cfbb3c8ae4e4a4852cb4fa35705d9bd4994224a96d9",
-        "use_summary": "Spatial transcriptomics read processing.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447109/ (section: Methods / Spatial transcriptomics)"
+        "use_summary": "Reported mapping mouse Visium reads against mm10 using 3.0.1. Kept spots with at least 500 counts and 200 detected features before Seurat analysis. Loupe supplied biopsy spot assignments.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447109/ (section: Methods / Spatial transcriptomics)",
+        "implementation_scope_note": "All 32 deposited MEX files identify 2.1.0. SITSC11 HDF5 confirms it. Native filtering was compared on that sample; the producing runtime and the paper's attribution remain distinct.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "operation": "Mouse FFPE gene counts and per-spot QC",
+          "reported_edition": "3.0.1 (reported); 2.1.0 (deposited MEX)",
+          "attribution": "reviewed study text"
+        }
       },
       {
         "tool_id": "umap",

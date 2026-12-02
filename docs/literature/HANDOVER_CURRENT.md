@@ -1,18 +1,23 @@
 # Omics toolbox handover, 2026-12-02
 
 The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and
-AJHG (75). Of 2,766 paper–tool records, 2,359 have individually reviewed sources
-and 407 await review. There are **217 tool families with validated operations**,
-including 41 native Java implementations and 176 upstream integrations.
-The inventory lists 460 named tool labels, including 224 missing labels.
-[Catalog and counts](omics-2023-2026/README.md) · [Effective registry](softimpute/REGISTRY.json)
+AJHG (75). Of 2,782 paper–tool records, 2,385 have individually reviewed sources
+and 397 await review. There are **218 tool families with validated operations**,
+including 42 native Java implementations and 176 upstream integrations.
+The inventory lists 466 named tool labels, including 229 missing labels.
+[Catalog and counts](omics-2023-2026/README.md) · [Effective registry](visium-matrix/REGISTRY.json)
+
+The native Visium command reproduced a published filtered matrix from raw counts and recorded tissue calls. All 13,970,575 nonzero entries agreed. On a second study sample, it matched 17,278,793 deposited counts and retained 3,678 of 3,698 spots at the paper's thresholds. All ten Space Ranger records now have paper-specific roles. Six newly identified tools account for 16 additional uses. Loupe Browser, LoupeR, VisiumStitcher, BayesSpace, bin2cell and StarDist await implementation.
+[Command and warnings](../visium-matrix.md) · [Numerical comparisons](visium-matrix/QUALIFICATION.json) · [Reference recovery](visium-matrix/REFERENCE-GCS.json)
+
+**Original Space Ranger count was skipped.** The Linux host needs a licensed executable for FASTQ and image processing. P094's linked mapping script invokes Cell Ranger although the paper names Space Ranger. P165 and its GEO description report 3.0.1, while all 32 deposited matrices report 2.1.0. Keep both versions when reusing those outputs. [Runtime check and required action](visium-matrix/ORIGINAL-RUNTIME.json) · [Ten paper roles](visium-matrix/SPACERANGER-SOURCE-ROLES.json) · [Deposited matrix headers](visium-matrix/P165-MATRIX-HEADERS.json)
 
 SoftImpute supports the depression study’s archived ALS wrapper, fivefold and tenfold penalty selection and fixed-penalty fits. The original tenfold fit across 100 penalties matched the study wrapper on 160 simulated participants. The native Java SVD matched direct CRAN predictions on a second panel of 5,000 participants and 15 traits. The family counts once among upstream integrations because the study’s ALS workflow uses R. For GWAS, check the output scale and read the rank and convergence warnings. The private study matrices and the original participant-level associations remain outstanding.
 [Command and required actions](../softimpute.md) · [Comparisons](softimpute/QUALIFICATION.json) · [Three study roles](softimpute/SOURCE-ROLES.json)
 
 Removing the 18 SoftImpute build, library and validation entries increased available disk space by 816,795,648 bytes. The public phenotype matrix was read back in full from its pinned GCS generation before its local copy was removed. [Cleanup receipt](softimpute/CLEANUP.json) · [Reference recovery](softimpute/REFERENCE-GCS.json)
 
-For the next high-impact review, resolve the ten Space Ranger paper records against the authors’ actual commands, releases and data reuse. Check current upstream availability before selecting an execution profile. The 17 FACSDiva and 12 bcl2fastq records already have documented instrument or runtime dependencies.
+For the next spatial analysis, compare BayesSpace clustering and subspot enhancement against the three reviewed studies. For HD bins, the two bin2cell papers identify the releases and image inputs. The 17 FACSDiva and 12 bcl2fastq records already have documented instrument or runtime dependencies. [BayesSpace study roles](visium-matrix/BAYESSPACE-SOURCE-ROLES.json) · [bin2cell study roles](visium-matrix/BIN2CELL-SOURCE-ROLES.json)
 
 AutoComplete 1.0.0 can fit phenotype imputations, retain separate bootstrap draws and export numeric models for reuse in Java. The direct comparison used 200,000 simulated participants for fitting and 100,000 for prediction. Across the 15 target traits, 467,400 cells needed imputation. Two studies ran AutoComplete. The LTPI paper discussed it and ran SoftImpute. Permission to use the Pageant SSH key provides access to the reference bucket. The four AutoComplete source references have generation-specific full readbacks.
 [Command and warnings](../autocomplete.md) · [Comparisons](autocomplete/QUALIFICATION.json) · [Reference restore](autocomplete/REFERENCE-GCS.json)

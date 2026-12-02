@@ -1,0 +1,86 @@
+{
+  "jar_sha256": "bf9bbbdc85799c4d1774a349af6203b06b9c932df8a981d7c66c4bc1be7f07a7",
+  "reference_h5py": "3.16.0",
+  "raw_probe_matrix": {
+    "expected_shape": [
+      17943,
+      4729
+    ],
+    "all_nonzero_counts_compared": 13970575,
+    "summary": {
+      "input_entries": 15937959,
+      "input_version": "Cell Ranger 4",
+      "matrix_barcodes": 4992,
+      "median_umi": 4437.0,
+      "output_entries": 13970575,
+      "raw_features_in_input": 36945,
+      "reported_version": null,
+      "retained_spots": 4729,
+      "selected_features": 17943,
+      "spatial_barcodes": 4992,
+      "tissue_barcodes_in_matrix": 4729
+    },
+    "panel_source": "GSM9066289",
+    "matrix_source": "GSM9066294"
+  },
+  "study_GSM9779857": {
+    "published": {
+      "summary": {
+        "input_entries": 17278793,
+        "input_version": "spaceranger-2.1.0",
+        "matrix_barcodes": 3698,
+        "median_umi": 11767.5,
+        "output_entries": 17278793,
+        "raw_features_in_input": 19465,
+        "reported_version": "3.0.1",
+        "retained_spots": 3698,
+        "selected_features": 19465,
+        "spatial_barcodes": 14336,
+        "tissue_barcodes_in_matrix": 3698
+      },
+      "all_nonzero_counts_compared": 17278793,
+      "spot_qc_and_coordinates_compared": 3698,
+      "gene_summaries_compared": 19465,
+      "vendor_feature_rows": 19355,
+      "max_absolute_normalized_difference": 5.684341886080801e-13
+    },
+    "paper-qc": {
+      "summary": {
+        "input_entries": 17278793,
+        "input_version": "spaceranger-2.1.0",
+        "matrix_barcodes": 3698,
+        "median_umi": 11876.0,
+        "output_entries": 17273664,
+        "raw_features_in_input": 19465,
+        "reported_version": "3.0.1",
+        "retained_spots": 3678,
+        "selected_features": 19465,
+        "spatial_barcodes": 14336,
+        "tissue_barcodes_in_matrix": 3698
+      },
+      "all_nonzero_counts_compared": 17273664,
+      "spot_qc_and_coordinates_compared": 3698,
+      "gene_summaries_compared": 19465
+    }
+  },
+  "java_regression": {
+    "tests": 5,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "source_sha256_lf": {
+    "src/main/java/org/jlinalg/cli/VisiumInputs.java": "bfa239efa842cdc189268268c1c60b9273fa8be4fbc5e38a2970aa7fdf7e0724",
+    "src/main/java/org/jlinalg/cli/VisiumMatrixCli.java": "5704ea37313357c2bdb947020c7ed99715622bf1a35cd9739ec5281d7a9b1250",
+    "src/test/java/org/jlinalg/cli/VisiumMatrixCliTest.java": "459b14c99bcd02565fcf68da11a8dc4b82266d205d71814ddbfa752ba4e36814",
+    "tools/literature/visium_matrix/qualify.py": "00113615735e88f55f66eb41eaa7916d7a6f64e559c814149373ee864d1fdd3e",
+    "tools/literature/visium_matrix/audit_versions.py": "8d066ef0d88495cee17fe619c0355c3de8dadc2955d1dd453e8780a3ff599142",
+    "tools/literature/visium_matrix/check_runtime.py": "7da7a3a34159088d7ec2b1d6a5f1f05a4afb77762cc397e92474afe7ccbfafe6",
+    "tools/literature/visium_matrix/source_roles.py": "9ff7c1677b5a281a262c102795c66bbe9a9c6e73d08f7836403bfa883a77f5b9"
+  },
+  "scope": [
+    "Classic Visium RNA count matrices and recorded spot coordinates.",
+    "The independent feature panel for the raw probe-based comparison came from another sample. The target filtered matrix served as the reference output.",
+    "The licensed read and image pipeline was skipped. The comparisons cover deposited counts, spatial coordinates, spot QC and gene summaries. No image processing, manual biopsy selection, spatial autocorrelation or study-wide realignment was performed."
+  ]
+}

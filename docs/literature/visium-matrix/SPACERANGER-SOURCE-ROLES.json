@@ -1,0 +1,284 @@
+{
+  "checked_papers": 250,
+  "named_papers": 10,
+  "papers": {
+    "P005": {
+      "edition": "1.3.0",
+      "role": "Mouse spinal-cord Visium processing",
+      "use_summary": "Processed manually annotated tissue spots and aligned mouse spinal-cord reads against mm10-2020-A. Loupe supplied the initial spot annotation.",
+      "scope": "The native matrix workflow consumes the existing spot calls. The original read alignment and anatomical registration remain unverified.",
+      "pmcid": "PMC12823418",
+      "doi": "10.1038/s41586-025-09887-y",
+      "xml_sha256": "e77488573a78e002932ba5dd67336204b01eed1e60235a00b4e57c442179e74e",
+      "primary": {
+        "section": "Methods / Spatial transcriptomics analysis",
+        "paragraph_index": 60,
+        "matched_text": "spaceranger",
+        "paragraph_sha256": "c6639e8338a0058e466f6893d99c09e0c5756151696cc803a24f955e6650d729"
+      },
+      "paragraphs": [
+        {
+          "section": "Methods / Spatial transcriptomics analysis",
+          "paragraph_index": 60,
+          "matched_text": "spaceranger",
+          "paragraph_sha256": "c6639e8338a0058e466f6893d99c09e0c5756151696cc803a24f955e6650d729"
+        }
+      ]
+    },
+    "P008": {
+      "edition": "2.0.0",
+      "role": "Capture-area image registration and tissue detection",
+      "use_summary": "Aligned the Visium barcode grid to each human H&E capture image and classified spots as tissue or background. The resulting abundance matrix went to Squidpy.",
+      "scope": "Native filtering uses completed position calls. Image registration and tissue classification require the original runtime.",
+      "pmcid": "PMC12893920",
+      "doi": "10.1038/s41586-025-09875-2",
+      "xml_sha256": "792ff0b362991b7300468688b3d8e83c611b8c0848de179549300764e829fd0a",
+      "primary": {
+        "section": "Methods / Analysis of 10x Visium data / Per-library analyses",
+        "paragraph_index": 91,
+        "matched_text": "Space Ranger",
+        "paragraph_sha256": "ee50729482fbc2b15337c6646d222a8405a2523ac6486d34ac2546b76244ecf4"
+      },
+      "paragraphs": [
+        {
+          "section": "Methods / Analysis of 10x Visium data / Per-library analyses",
+          "paragraph_index": 91,
+          "matched_text": "Space Ranger",
+          "paragraph_sha256": "ee50729482fbc2b15337c6646d222a8405a2523ac6486d34ac2546b76244ecf4"
+        }
+      ]
+    },
+    "P051": {
+      "edition": "1.3.0 (mouse); 3.1.1 (human HD)",
+      "role": "Mouse Visium counting and human Visium HD registration",
+      "use_summary": "Generated a filtered mm10 expression matrix for mouse samples with 1.3.0. For human lung HD data, supplied GRCh38-2020-A, the human v2 probe set, Loupe registration JSON, H&E and CytAssist images to count 3.1.1.",
+      "scope": "Classic RNA count-matrix processing is supported. Original read processing, manual registration and HD bin counting remain open.",
+      "pmcid": "PMC12823425",
+      "doi": "10.1038/s41586-025-09807-0",
+      "xml_sha256": "9182a4004117036e7be71b48cabb34755f397746ef0fe821dfad01f64fa2c129",
+      "primary": {
+        "section": "Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD",
+        "paragraph_index": 122,
+        "matched_text": "Space Ranger",
+        "paragraph_sha256": "d2230ebf024265478ce8f478515248a564dfbd60ccb26c7f7343a8c34b397859"
+      },
+      "paragraphs": [
+        {
+          "section": "Methods / Single-cell transcriptomics on human neutrophils / Data pre-processing",
+          "paragraph_index": 110,
+          "matched_text": "SpaceRanger",
+          "paragraph_sha256": "f7dabcf56d656a164409bf3d1b1228962d9f26dd922cd6b14210adc26c421b77"
+        },
+        {
+          "section": "Methods / Single-cell transcriptomics on human neutrophils / Quality control and data normalization",
+          "paragraph_index": 111,
+          "matched_text": "SpaceRanger",
+          "paragraph_sha256": "fccfe54e550f868858b7b6818b7b172d24fef0535391773780bcc40a2ca0550e"
+        },
+        {
+          "section": "Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD",
+          "paragraph_index": 121,
+          "matched_text": "Space Ranger",
+          "paragraph_sha256": "d8f06dff31549c102419455a2715acd7dda746f3143140348cfc98f505c1b7b8"
+        },
+        {
+          "section": "Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD",
+          "paragraph_index": 122,
+          "matched_text": "Space Ranger",
+          "paragraph_sha256": "d2230ebf024265478ce8f478515248a564dfbd60ccb26c7f7343a8c34b397859"
+        }
+      ]
+    },
+    "P070": {
+      "edition": "1.1.0",
+      "role": "Embryonic limb Visium alignment and quantification",
+      "use_summary": "Processed sample FASTQs and histology with the GRCh38-3.0.0 reference and the reported internal STAR 2.5.1b. Spot positions from three capture areas were later transformed and stitched.",
+      "scope": "The native command preserves each capture area's coordinates. Cross-section transforms and read alignment are separate operations.",
+      "pmcid": "PMC7616500",
+      "doi": "10.1038/s41586-023-06806-x",
+      "xml_sha256": "95a862241ab6a0d94e137e32fdddf4cf5e54469a860271c361cca3ce01a0578f",
+      "primary": {
+        "section": "Methods / Alignment and quantification of human Visium data",
+        "paragraph_index": 34,
+        "matched_text": "Space Ranger",
+        "paragraph_sha256": "d35ff9c5c5ba56c62e4bcbcecd553bc3762ba10e9bf407b3705fcd3b667913cd"
+      },
+      "paragraphs": [
+        {
+          "section": "Methods / Alignment and quantification of human Visium data",
+          "paragraph_index": 34,
+          "matched_text": "Space Ranger",
+          "paragraph_sha256": "d35ff9c5c5ba56c62e4bcbcecd553bc3762ba10e9bf407b3705fcd3b667913cd"
+        },
+        {
+          "section": "Methods / Alignment and merging of multiple Visium sections using VisiumStitcher",
+          "paragraph_index": 40,
+          "matched_text": "SpaceRanger",
+          "paragraph_sha256": "eea4d66ee8cc3332aa23659ee6386e6e65791be811cc380bf3dce5fd6436a42e"
+        }
+      ]
+    },
+    "P085": {
+      "edition": "1.2.1",
+      "role": "Human and mouse cortex expression counting",
+      "use_summary": "Selected on-tissue spots from fluorescence images in Loupe, then used count for read alignment, expression quantification and preliminary clustering against GRCh38 and mm10.",
+      "scope": "Counts and tissue calls can be consumed directly. The original clustering, species-specific alignments and subsequent cluster-based exclusions remain open.",
+      "pmcid": "PMC11631771",
+      "doi": "10.1038/s41588-024-01961-x",
+      "xml_sha256": "059ce76dfa2d2ef1d510a2364803cd1b61962a88aa5a5a0b66fe67de32ccd8e5",
+      "primary": {
+        "section": "Methods / Preprocessing gene expression data",
+        "paragraph_index": 31,
+        "matched_text": "Spaceranger",
+        "paragraph_sha256": "c555eddbae93817be45d596fd433168dd275b582da112f1df8b7538e53255578"
+      },
+      "paragraphs": [
+        {
+          "section": "Methods / Preprocessing gene expression data",
+          "paragraph_index": 31,
+          "matched_text": "Spaceranger",
+          "paragraph_sha256": "c555eddbae93817be45d596fd433168dd275b582da112f1df8b7538e53255578"
+        }
+      ]
+    },
+    "P094": {
+      "edition": null,
+      "role": "Facial-development Visium processing",
+      "use_summary": "The article attributes Visium read processing to Space Ranger. It used normalized raw counts for GWAS enrichment and restricted denoised counts to neighborhood graphs and spot clustering.",
+      "scope": "The linked mapping script invokes Cell Ranger count. Its flags cannot establish a Space Ranger command or edition. The original processing remains unresolved.",
+      "pmcid": "PMC13649600",
+      "doi": "10.1038/s41588-026-02748-y",
+      "xml_sha256": "ebd1e6a9559b288607109df25a9ef952fa78b93f938a81cb3f954c7678a8af35",
+      "primary": {
+        "section": "Methods / Visium and Stereo-seq sample preparation and data analysis",
+        "paragraph_index": 30,
+        "matched_text": "Space Ranger",
+        "paragraph_sha256": "ce20a8a20782741dc47d580a5b267b40dc16e3ad3865c0d8302c02e2f7b9eb55"
+      },
+      "paragraphs": [
+        {
+          "section": "Methods / Visium and Stereo-seq sample preparation and data analysis",
+          "paragraph_index": 30,
+          "matched_text": "Space Ranger",
+          "paragraph_sha256": "ce20a8a20782741dc47d580a5b267b40dc16e3ad3865c0d8302c02e2f7b9eb55"
+        }
+      ]
+    },
+    "P096": {
+      "edition": "1.3.0",
+      "role": "Cortical Visium fiducial detection and UMI counting",
+      "use_summary": "Used Loupe's alignment wizard with H&E images, then aligned FASTQs against GRCh38, detected tissue and fiducials, and counted barcodes and UMIs with count. Matrices fed cell2location and BayesSpace.",
+      "scope": "Native output filtering and count summaries are available. Original fiducial detection, read mapping and subspot prediction require distinct comparisons.",
+      "pmcid": "PMC11631765",
+      "doi": "10.1038/s41588-024-01990-6",
+      "xml_sha256": "bdf8a7d606e062789c6bd24ca84dcc7c8bc02b0271255e367f45d220d57369f9",
+      "primary": {
+        "section": "Methods / Visium read alignment and gene expression quantification",
+        "paragraph_index": 52,
+        "matched_text": "Space Ranger",
+        "paragraph_sha256": "9e34af6a0d9b6b81efe08c2b63a065663b0cdaec68767771d595d6615010d51b"
+      },
+      "paragraphs": [
+        {
+          "section": "Methods / Visium read alignment and gene expression quantification",
+          "paragraph_index": 52,
+          "matched_text": "Space Ranger",
+          "paragraph_sha256": "9e34af6a0d9b6b81efe08c2b63a065663b0cdaec68767771d595d6615010d51b"
+        },
+        {
+          "section": "Methods / cell2location analysis of Visium datasets",
+          "paragraph_index": 53,
+          "matched_text": "Space Ranger",
+          "paragraph_sha256": "6c32d1dc2db157c1d27583caffbd31649b8f39641e382c96ab4a39b57fe689c0"
+        },
+        {
+          "section": "Methods / BayesSpace analysis of Visium datasets",
+          "paragraph_index": 54,
+          "matched_text": "Space Ranger",
+          "paragraph_sha256": "b5b75d7c8a9a7890c60bb1e11280a6387c6e3a8c2cbe8afa103f20194873ce52"
+        }
+      ]
+    },
+    "P100": {
+      "edition": "3.1.1",
+      "role": "Liver spatial-expression preprocessing",
+      "use_summary": "Processed spatial libraries with the stated default settings and the 10x GRCh38 reference. The paper assigned the single-cell libraries to Celescope.",
+      "scope": "The paper omits a full Space Ranger command and assay settings. Native CSV positions and MEX require a completed compatible count run.",
+      "pmcid": "PMC12695644",
+      "doi": "10.1038/s41588-025-02407-8",
+      "xml_sha256": "26ab3e5a8e6387851333b9f42f11e590cd4d7f0e73ba15689752650febdd414e",
+      "primary": {
+        "section": "Methods / Computational analysis / Mapping of the gene expression libraries",
+        "paragraph_index": 42,
+        "matched_text": "Space Ranger",
+        "paragraph_sha256": "9307de1afc73c021c44f0abb2846c2a817b5df1ad3bca782d885d7d3965e4623"
+      },
+      "paragraphs": [
+        {
+          "section": "Methods / Computational analysis / Mapping of the gene expression libraries",
+          "paragraph_index": 42,
+          "matched_text": "Space Ranger",
+          "paragraph_sha256": "9307de1afc73c021c44f0abb2846c2a817b5df1ad3bca782d885d7d3965e4623"
+        }
+      ]
+    },
+    "P117": {
+      "edition": "2.0.0 (human); 3.0.1 (mouse HD)",
+      "role": "Human adrenal Visium and mouse adrenal Visium HD",
+      "use_summary": "Processed human Visium data with GRCh38-2020-A and 2.0.0. Mouse HD data used 3.0.1, mm10-2020-A and mouse v2 probes before bin2cell assigned 2-µm bins to cells.",
+      "scope": "The classic matrix workflow applies to compatible human outputs. HD bin assignment, cell segmentation and the original pipelines remain open.",
+      "pmcid": "PMC13553300",
+      "doi": "10.1038/s41588-026-02737-1",
+      "xml_sha256": "e4853ce47676f59ccb1964304954bffadbc36e267dfb8fcb54030f8de728b91a",
+      "primary": {
+        "section": "Methods / Low-resolution spatial transcriptomics (10x Visium) of human adrenal glands",
+        "paragraph_index": 49,
+        "matched_text": "spaceranger",
+        "paragraph_sha256": "ff4116379bbb854736c47bfc159de06f08bc0449a4926edc8df384ad639bda54"
+      },
+      "paragraphs": [
+        {
+          "section": "Methods / Low-resolution spatial transcriptomics (10x Visium) of human adrenal glands",
+          "paragraph_index": 49,
+          "matched_text": "spaceranger",
+          "paragraph_sha256": "ff4116379bbb854736c47bfc159de06f08bc0449a4926edc8df384ad639bda54"
+        },
+        {
+          "section": "Methods / High-resolution spatial transcriptomics (10x Visium HD) of mouse adrenal glands",
+          "paragraph_index": 51,
+          "matched_text": "spaceranger",
+          "paragraph_sha256": "8a5098bd8fa2cdb31a3c078c52bfebd4dc59836cc28976c42c9bec68130ab1ab"
+        }
+      ]
+    },
+    "P165": {
+      "edition": "3.0.1 (reported); 2.1.0 (deposited MEX)",
+      "role": "Mouse FFPE gene counts and per-spot QC",
+      "use_summary": "Reported mapping mouse Visium reads against mm10 using 3.0.1. Kept spots with at least 500 counts and 200 detected features before Seurat analysis. Loupe supplied biopsy spot assignments.",
+      "scope": "All 32 deposited MEX files identify 2.1.0. SITSC11 HDF5 confirms it. Native filtering was compared on that sample; the producing runtime and the paper's attribution remain distinct.",
+      "pmcid": "PMC13447109",
+      "doi": "10.1038/s41588-026-02673-0",
+      "xml_sha256": "386edeb2a738e47e95aac498040d22bc7ce1b5ae2c0b6e3f151d81aede695a1b",
+      "primary": {
+        "section": "Methods / Spatial transcriptomics",
+        "paragraph_index": 54,
+        "matched_text": "Spaceranger",
+        "paragraph_sha256": "8508422b291e0baa49756cfbb3c8ae4e4a4852cb4fa35705d9bd4994224a96d9"
+      },
+      "paragraphs": [
+        {
+          "section": "Methods / Spatial transcriptomics",
+          "paragraph_index": 54,
+          "matched_text": "Spaceranger",
+          "paragraph_sha256": "8508422b291e0baa49756cfbb3c8ae4e4a4852cb4fa35705d9bd4994224a96d9"
+        }
+      ]
+    }
+  },
+  "excluded": [],
+  "external_evidence": {
+    "P165": "docs/literature/visium-matrix/P165-MATRIX-HEADERS.json",
+    "P094_script": "https://github.com/TBouderlique/human_face_development/blob/ea1a5fcc81495d889c3d4252f62d658ce53df0b2/spatial/visium/00_mapping/00_cellranger.sh",
+    "P094_script_sha256": "592041733c88e62e4aaa863440adda07169807a91e0170bd9f9a851904ac100e"
+  }
+}

@@ -1,3 +1,17 @@
+# Space Ranger matrix processing and spatial software
+
+250 papers · 218 validated tool families (42 native, 176 upstream) · 2,385 reviewed uses · 397 pending uses · 229 missing labels.
+
+Java filters classic Visium gene-expression MEX by the recorded tissue calls and feature panel, computes spot QC and image coordinates, and reports per-gene UMI, detection and normalized averages. The licensed FASTQ and image pipeline is skipped.
+
+**Warnings and required actions**
+
+Read WARNINGS.md. P165 reports 3.0.1 while all 32 deposited MEX headers say 2.1.0. P094 names Space Ranger while the linked mapping script invokes Cell Ranger. Original Space Ranger count needs a licensed private Linux installation.
+
+[Command and comparison results](../../visium-matrix.md)
+
+---
+
 # SoftImpute phenotype matrix completion
 
 250 papers · 217 validated tool families (41 native, 176 upstream) · 2,359 reviewed uses · 407 pending uses · 224 missing labels.
@@ -894,6 +908,7 @@ Nature · 2025-12-17 · [DOI](https://doi.org/10.1038/s41586-025-09887-y) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| Loupe Browser | Used Loupe to annotate spots lying on tissue before Space Ranger processing. | Methods / Spatial transcriptomics analysis |
 | bcl2fastq | Used Bcl2fastq2 2.17 to demultiplex a NovaSeq S2 run. A separate NovaSeq X Plus workflow named Bcl2fastq2 without an edition. | Methods / Astrocyte ribosome-associated mRNA isolation, RNA-seq and analysis |
 | cell2location | Spatial cell-type deconvolution. | Methods / Spatial transcriptomics analysis |
 | Cell Ranger | Aligned sample snRNA-seq FASTQs with CellRanger against mm10-2020-A before independent cell/gene QC and analysis. | Methods / snRNA-seq data analysis |
@@ -905,7 +920,7 @@ Nature · 2025-12-17 · [DOI](https://doi.org/10.1038/s41586-025-09887-y) · [Pr
 | MetaboAnalyst | Metabolomic statistics and pathway analysis. | Methods / CCN1 co-immunoprecipitation / Proteomic data analysis |
 | NicheNet | Ligand-target communication modelling. | Methods / snRNA-seq data analysis |
 | Scrublet | Removed predicted doublets independently per sample, after mitochondrial/count and gene-prevalence QC; concatenation, normalization to 10000, logarithm and Harmony followed. | Methods / snRNA-seq data analysis |
-| Space Ranger | Spatial transcriptomics read processing. | Methods / Spatial transcriptomics analysis |
+| Space Ranger | Processed manually annotated tissue spots and aligned mouse spinal-cord reads against mm10-2020-A. Loupe supplied the initial spot annotation. | Methods / Spatial transcriptomics analysis |
 | STAR | Splice-aware bulk RNA read alignment and optional raw gene counts. | Methods / Astrocyte ribosome-associated mRNA isolation, RNA-seq and analysis |
 | UMAP | Produced an exploratory low-dimensional representation of the measured profiles. | Methods / Spatial transcriptomics analysis |
 
@@ -975,7 +990,7 @@ Nature · 2025-12-17 · [DOI](https://doi.org/10.1038/s41586-025-09875-2) · [Pr
 | Slingshot | Lineage and pseudotime inference. | Methods / Analysis of scRNA-seq data / Trajectory inference and differential expression along trajectories |
 | souporcell | Genotype-based cell demultiplexing. | Methods / Analysis of scRNA-seq data / Per-library analyses |
 | SoupX | TF-IDF marker ranking identified genes characteristic of each cluster. | Methods / Analysis of scRNA-seq data / Per-library analyses |
-| Space Ranger | Spatial transcriptomics read processing. | Methods / Analysis of 10x Visium data / Per-library analyses |
+| Space Ranger | Aligned the Visium barcode grid to each human H&E capture image and classified spots as tissue or background. The resulting abundance matrix went to Squidpy. | Methods / Analysis of 10x Visium data / Per-library analyses |
 | Squidpy | Spatial neighborhood and expression analysis. | Methods / Analysis of 10x Visium data / Per-library analyses |
 | STARsolo | Aligned each single-cell RNA-seq library to human GRCh38 2020-A and generated initial mRNA quantification/QC with default STARsolo, before CellBender ambient-RNA subtraction, Souporcell donor assignment and Scrublet doublet calling. | Methods / Analysis of scRNA-seq data / Per-library analyses |
 | tradeSeq | Trajectory-dependent differential expression. | Methods / Analysis of scRNA-seq data / Trajectory inference and differential expression along trajectories |
@@ -1006,6 +1021,7 @@ Nature · 2025-12-17 · [DOI](https://doi.org/10.1038/s41586-025-09873-4) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| StarDist | Trained a StarDist 3D model on manually labelled composite images, then predicted segmentations for each field of view. | Methods / STARmap data analysis |
 | CellPhoneDB | Used the Squidpy integration of CellPhoneDB and OmniPath to evaluate time-dependent receptor–ligand shifts; related mean pair values to time with Spearman correlation and Bonferroni correction, then visualized increasing/decreasing interactions. | Methods / Receptor–ligand analysis |
 | Cell Ranger | Processed and aligned 5-prime single-cell sequencing reads to mouse GRCm39/mm39 using CellRanger v7.1.0 in the dissociated-cell and B16-OVA TIL experiments. | Methods / Dissociated scRNA-seq and data preprocessing |
 | Harmony | The authors integrated blood T-cell samples within each age group using RunHarmony on PCs 1–20 with orig.ident. They used the resulting reduction for neighbours and UMAP and recalculated a T-cell subset embedding. | Methods / scRNA-seq analysis of circulating T cells |
@@ -1221,6 +1237,7 @@ Nature · 2026-09-23 · [DOI](https://doi.org/10.1038/s41586-026-10271-7) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| BayesSpace | Averaged each module's spot-level PC1 score over nine BayesSpace-defined spatial clusters for visualization. | Methods / Validation of traDEG modules with spatial transcriptomics |
 | Enrichr | Gene-set enrichment. | Methods / Age-associated transcriptomic changes |
 | Harmony | The authors describe Harmony 0.1 during atlas integration. In a separate Pegasus step they called pg.run_harmony on regressed PCs, grouped by Source, with 20 maximum iterations and 30 retained components. | Methods / Preprocessing of the snRNA-seq dataset / Data integration |
 | Leiden | Grouped observations into communities using a neighborhood graph. | Methods / Preprocessing of the snRNA-seq dataset / Data integration |
@@ -1831,6 +1848,9 @@ Nature · 2025-12-03 · [DOI](https://doi.org/10.1038/s41586-025-09807-0) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| StarDist | Invoked H&E and fluorescence StarDist models through bin2cell with 0.1 probability and NMS thresholds. A separate ImageJ plugin segmented DAPI in multiplexed imaging. | Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD |
+| bin2cell | Filtered HD bins, destriped the matrix, segmented H&E and smoothed expression images with StarDist, expanded labels and combined bins into cells. | Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD |
+| Loupe Browser | Removed off-tissue spots before mouse mapping and manually selected human lung HD areas. Passed the exported registration JSON to Space Ranger 3.1.1. | Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD |
 | AUCell | Rank-based gene-set activity scoring. | Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD |
 | bcl2fastq | Reported bcl2fastq 2.20.0.422 for producing sample FASTQ files in a preprocessing description that also names CASAVA and RTA. | Methods / Bulk RNA sequencing of mice and human-derived neutrophils |
 | BCLConvert | Sequencer BCL demultiplexing and FASTQ conversion. | Methods / Single-cell transcriptomics on mouse neutrophils / scRNA-seq of sorted tissue neutrophils |
@@ -1855,7 +1875,7 @@ Nature · 2025-12-03 · [DOI](https://doi.org/10.1038/s41586-025-09807-0) · [Pr
 | Seurat | Single-cell QC, normalization, integration, clustering or annotation. | Methods / Single-cell transcriptomics on mouse neutrophils / Construction of NeuMap and projection of external data |
 | Signac | Used Signac 1.14.0 with Seurat for multiome QC and ATAC annotations. Quantified a common peak set with FeatureMatrix, called group-specific peaks with MACS2 2.2.9.1, then applied RunTFIDF, FindTopFeatures with count cutoff 5, and RunSVD. | Methods / Data processing / Initial quality control and cell filtering |
 | SingleR | Reference-based cell annotation. | Methods / Single-cell transcriptomics on mouse neutrophils / Construction of NeuMap and projection of external data |
-| Space Ranger | Spatial transcriptomics read processing. | Methods / Single-cell transcriptomics on human neutrophils / Data pre-processing |
+| Space Ranger | Generated a filtered mm10 expression matrix for mouse samples with 1.3.0. For human lung HD data, supplied GRCh38-2020-A, the human v2 probe set, Loupe registration JSON, H&E and CytAssist images to count 3.1.1. | Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD |
 | UMAP | Produced an exploratory low-dimensional representation of the measured profiles. | Methods / In vitro mouse neutrophil culture and analysis |
 | velocyto | Spliced/unspliced counting and RNA velocity. | Methods / Single-cell transcriptomics on mouse neutrophils / Velocyto analysis |
 
@@ -2193,6 +2213,7 @@ Nature · 2023-12-06 · [DOI](https://doi.org/10.1038/s41586-023-06806-x) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| VisiumStitcher | Aligned the peripheral capture areas to the central image, applied exported affine transforms to spot positions, kept spots in overlapping regions and assembled one AnnData object. | Main |
 | AUCell | Rank-based gene-set activity scoring. | Methods / Regulon analysis of transcription factors |
 | cell2location | Spatial cell-type deconvolution. | Methods / Deconvolution of human Visium data using cell2location |
 | CellPhoneDB | Used CellPhoneDB.org2.1.4 separately for development-stage-matched scRNA-seq datasets; stage-matched Visium data checked spatial distance and expression patterns of ligand–receptor interactions significant atP<0.05. | Methods / Cell–cell communication analysis of human scRNA-seq data |
@@ -2203,7 +2224,7 @@ Nature · 2023-12-06 · [DOI](https://doi.org/10.1038/s41586-023-06806-x) · [Pr
 | SCENIC | Single-cell regulatory network inference. | Methods / Regulon analysis of transcription factors |
 | Scrublet | Computed Scrublet scores per 10x lane, then replaced scores by medians within Scanpy clusters/reclusters and used a right-tail normal approximation, MAD-derived spread and BH adjustment; marker review removed further clusters. | Methods / Doublet detection of scRNA-seq data |
 | scVelo | RNA velocity analysis. | Methods / RNA velocity calculations for mesenchymal compartment |
-| Space Ranger | Spatial transcriptomics read processing. | Methods / Alignment and quantification of human Visium data |
+| Space Ranger | Processed sample FASTQs and histology with the GRCh38-3.0.0 reference and the reported internal STAR 2.5.1b. Spot positions from three capture areas were later transformed and stitched. | Methods / Alignment and quantification of human Visium data |
 | STAR | Splice-aware bulk RNA read alignment and optional raw gene counts. | Methods / Alignment and quantification of human Visium data |
 | UMAP | Produced an exploratory low-dimensional representation of the measured profiles. | Methods / Data preprocessing and integration of scRNA-seq data |
 
@@ -2448,6 +2469,8 @@ Nature Genetics · 2024-11-22 · [DOI](https://doi.org/10.1038/s41588-024-01961-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| BayesSpace | Offset coordinates across slides, ran spatialPreprocess, applied Harmony by sample and selected nine human and fifteen mouse clusters after comparing anatomy. | Methods / ST clustering analysis |
+| Loupe Browser | Used the Loupe image alignment tool to identify Visium spots intersecting tissue in fluorescence images. | Methods / Preprocessing gene expression data |
 | CellBender | Quantified and corrected ambient RNA with CellBender 0.2.0 remove-background in Parse-derived snRNA-seq count matrices; also corrected ambient RNA per sample while uniformly reprocessing three published datasets quantified with kallisto bustools. | Methods / Preprocessing gene expression data |
 | CellChat | Used CellChat1.1.3 and CellChatDB.human on normalized single-cell expression with cell-type/CellTrek-region annotations, removing groups with fewer than30 cells. Separate condition objects underwent overexpression selection, PPI projection, communication inference/filtering, pathway aggregation and centrality, followed by merged functional/structural similarity, information-flow comparisons, mapped ligand/receptor differential expression and bubble plots. Extended Data Figure7d also requires joint functional pathway embedding and clustering. | Methods / Cell–cell signaling analysis |
 | Enrichr | Gene-set enrichment. | Methods / Differential gene expression analysis |
@@ -2463,7 +2486,7 @@ Nature Genetics · 2024-11-22 · [DOI](https://doi.org/10.1038/s41588-024-01961-
 | Scrublet | Applied Scrublet 0.2.3 with defaults per experiment after splitpipe and CellBender 0.2.0; percentile-based doublet/count/mitochondrial QC followed. | Methods / Preprocessing gene expression data |
 | scVI | Trained scVI for 50 epochs with two 128-node hidden layers,30 latent dimensions and dropout 0.1, adjusting the reported batch and continuous/categorical sample, diagnosis, region, age, mitochondrial, UMI, PMI and RIN covariates before Scanpy clustering. | Methods / Initial snRNA-seq data analysis |
 | Seurat | Single-cell QC, normalization, integration, clustering or annotation. | Methods / ST clustering analysis |
-| Space Ranger | Spatial transcriptomics read processing. | Methods / Preprocessing gene expression data |
+| Space Ranger | Selected on-tissue spots from fluorescence images in Loupe, then used count for read alignment, expression quantification and preliminary clustering against GRCh38 and mm10. | Methods / Preprocessing gene expression data |
 | splitpipe | Processed single-cell reads with splitpipe before CellBender and per-experiment doublet detection. | Methods / Preprocessing gene expression data |
 | UCell | Rank-based single-cell gene-set scoring. | Methods / Co-expression network analysis in mouse ST |
 | UMAP | Produced an exploratory low-dimensional representation of the measured profiles. | Methods / Initial snRNA-seq data analysis |
@@ -2491,6 +2514,7 @@ Nature Genetics · 2026-09-28 · [DOI](https://doi.org/10.1038/s41588-026-02774-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| LoupeR | Generated a Loupe-format file using LoupeR 1.1.4 alongside a separate ShinyCell application. | Methods / scRNA-seq analysis / Clustering, annotation and atlas construction |
 | Cell Ranger | Generated human feature-barcode matrices with Cell Ranger v7.0.0/GRCh38-2020-A, including liver-biopsy processing. Mouse CCl4 data used v3.0.2/mm10-3.0.0, whereas mouse BDL data used v7.0.0/mm10-2020-A. | Methods / scRNA-seq analysis / Human data processing, QC and integration |
 | edgeR | Count-based differential expression analysis. | Methods / Human liver bulk RNA-seq analysis |
 | Harmony | Harmony integrated sketched human data before projection into the full dataset. A separate human biopsy analysis names R Harmony 1.2.3. Mouse data were reintegrated after ambient RNA removal and subsetting. | Methods / scRNA-seq analysis / Human data processing, QC and integration |
@@ -2653,7 +2677,7 @@ Nature Genetics · 2026-09-24 · [DOI](https://doi.org/10.1038/s41588-026-02748-
 | sctransform | Applied SCTransform and PCA in the merged Seurat RNA workflow, which also describes NormalizeData/ScaleData and a literal nFeature_RNA less-than-1000 AND less-than-5000 filter. | Methods / Preprocessing and normalization of joint snRNA/ATAC–seq data |
 | Seurat | Single-cell QC, normalization, integration, clustering or annotation. | Methods / Preprocessing and normalization of joint snRNA/ATAC–seq data |
 | Signac | Used Signac 1.14.0 with Seurat 5.0 for preprocessing and normalization of joint snRNA/ATAC-seq count matrices produced by Cell Ranger ARC. | Methods / Preprocessing and normalization of joint snRNA/ATAC–seq data |
-| Space Ranger | Spatial transcriptomics read processing. | Methods / Visium and Stereo-seq sample preparation and data analysis |
+| Space Ranger | The article attributes Visium read processing to Space Ranger. It used normalized raw counts for GWAS enrichment and restricted denoised counts to neighborhood graphs and spot clustering. | Methods / Visium and Stereo-seq sample preparation and data analysis |
 | Squidpy | Spatial neighborhood and expression analysis. | Methods / Spatial codes analysis |
 | Tangram | Mapping single-cell expression to spatial measurements. | Methods / Visium and Stereo-seq sample preparation and data analysis |
 | tradeSeq | Trajectory-dependent differential expression. | Methods / Visium and Stereo-seq sample preparation and data analysis |
@@ -2684,6 +2708,8 @@ Nature Genetics · 2024-11-20 · [DOI](https://doi.org/10.1038/s41588-024-01990-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| BayesSpace | Used regression to project higher-resolution principal components into gene expression. The model used seven PCs, eight clusters, 100,000 iterations and a 10,000-iteration burn-in. | Methods / BayesSpace analysis of Visium datasets |
+| Loupe Browser | Used the Loupe 4.0 wizard on H&E images before cortical Visium counting. | Methods / Visium read alignment and gene expression quantification |
 | cell2location | Spatial cell-type deconvolution. | Methods / cell2location analysis of Visium datasets |
 | Cell Ranger | Used Cell Ranger count v6.1.1 to align snRNA FASTQs to GRCh38, quantify gene expression with introns included and automatically filter very low-UMI background barcodes. | Methods / snRNA-seq read alignment and gene expression quantification |
 | DESeq2 | Used DESeq2 1.40.1 for age-dependent single-nucleus expression analysis. The supplement sums raw counts by cluster/sample, collapses technical replicates, filters genes expressed in>10% of nuclei and uses design single_cell_chemistry+age_group with a Wald test and BH adjustment. Positive fold changes indicate paediatric expression. | Methods / DESeq2 age-dependent differential gene expression analysis of snRNA-seq datasets |
@@ -2694,7 +2720,7 @@ Nature Genetics · 2024-11-20 · [DOI](https://doi.org/10.1038/s41588-024-01990-
 | Scrublet | Combined dataset-tuned Scrublet 0.0.2, DoubletDecon 1.1.5 and DoubletFinder 3 calls: removed all DoubletFinder calls or the intersection of DoubletDecon and Scrublet calls. | Methods / snRNA-seq quality control |
 | sctransform | Repeated SCTransform and integration using NS-Forest-selected marker anchors versus random anchors for comparison. | Methods / NS-Forest machine learning marker analysis of snRNA-seq datasets |
 | Seurat | Single-cell QC, normalization, integration, clustering or annotation. | Methods / snRNA-seq quality control |
-| Space Ranger | Spatial transcriptomics read processing. | Methods / Visium read alignment and gene expression quantification |
+| Space Ranger | Used Loupe's alignment wizard with H&E images, then aligned FASTQs against GRCh38, detected tissue and fiducials, and counted barcodes and UMIs with count. Matrices fed cell2location and BayesSpace. | Methods / Visium read alignment and gene expression quantification |
 | UMAP | Produced an exploratory low-dimensional representation of the measured profiles. | Methods / snRNA-seq data normalization, integration and clustering |
 
 XML SHA-256: `bdf8a7d606e062789c6bd24ca84dcc7c8bc02b0271255e367f45d220d57369f9`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -2776,7 +2802,7 @@ Nature Genetics · 2025-11-24 · [DOI](https://doi.org/10.1038/s41588-025-02407-
 | Scanpy | Single-cell expression processing and analysis. | Methods / Computational analysis / scRNA-seq data processing |
 | SCENIC | Single-cell regulatory network inference. | Methods / Computational analysis / Analysis of GRNs |
 | Scrublet | Used default Scrublet during Scanpy 1.10.3 preprocessing and also manually removed clusters expressing mixed-lineage markers. | Methods / Computational analysis / scRNA-seq data processing |
-| Space Ranger | Spatial transcriptomics read processing. | Methods / Computational analysis / Mapping of the gene expression libraries |
+| Space Ranger | Processed spatial libraries with the stated default settings and the 10x GRCh38 reference. The paper assigned the single-cell libraries to Celescope. | Methods / Computational analysis / Mapping of the gene expression libraries |
 | UMAP | Produced an exploratory low-dimensional representation of the measured profiles. | Methods / Computational analysis / scRNA-seq data processing |
 | COMMOT | Applied COMMOT0.0.3 with reported default parameters to spatial transcriptomics communication analysis, separately from CellPhoneDB permutation analysis on scRNA-seq. | Methods / Computational analysis / Cell–cell interaction analysis |
 | CCplotR | Visualized CellPhoneDB ligand–receptor pairs with P≤0.01 using CCplotR0.99.3. | Methods / Computational analysis / Cell–cell interaction analysis |
@@ -3137,6 +3163,8 @@ Nature Genetics · 2026-09-08 · [DOI](https://doi.org/10.1038/s41588-026-02737-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| StarDist | Used bin2cell 0.3.0 as a wrapper around StarDist for adrenal HD bin-to-cell assignments. | Methods / High-resolution spatial transcriptomics (10x Visium HD) of mouse adrenal glands |
+| bin2cell | Assigned 2-µm bins to cells with bin2cell and StarDist, summed constituent transcript counts and averaged their coordinates. | Methods / High-resolution spatial transcriptomics (10x Visium HD) of mouse adrenal glands |
 | AUCell | Rank-based gene-set activity scoring. | Methods / Cycling cell identification in high-resolution spatial transcriptomics data |
 | biomaRt | Used biomaRt when excluding mitochondrial,ribosomal and X/Y chromosome genes from the sexual-dimorphism pathway analysis. | Methods / Sexual dimorphism analysis |
 | clusterProfiler | Extended sexual-dimorphism GSEA to KEGG and WikiPathways with clusterProfiler 4.6.2 and DOSE 3.24.2, excluding mitochondrial, ribosomal and X/Y chromosome genes. | Methods / Sexual dimorphism analysis |
@@ -3150,7 +3178,7 @@ Nature Genetics · 2026-09-08 · [DOI](https://doi.org/10.1038/s41588-026-02737-
 | sctransform | Applied SCTransform to RCTD-derived cell-type expression estimates, including summed adrenocortical/mesenchymal estimates and a spot-total filter of at least 1500. | Methods / Analysis of low-resolution Visium spatial transcriptomics data |
 | scVelo | RNA velocity analysis. | Methods / Transition and velocity analysis |
 | Seurat | Single-cell QC, normalization, integration, clustering or annotation. | Methods / High-resolution spatial transcriptomics (Stereo-seq) of human adrenal glands |
-| Space Ranger | Spatial transcriptomics read processing. | Methods / Low-resolution spatial transcriptomics (10x Visium) of human adrenal glands |
+| Space Ranger | Processed human Visium data with GRCh38-2020-A and 2.0.0. Mouse HD data used 3.0.1, mm10-2020-A and mouse v2 probes before bin2cell assigned 2-µm bins to cells. | Methods / Low-resolution spatial transcriptomics (10x Visium) of human adrenal glands |
 | STAR | Splice-aware bulk RNA read alignment and optional raw gene counts. | Methods / Cholesterol balance analysis in bulk scRNA-seq and Visium data |
 | UMAP | Produced an exploratory low-dimensional representation of the measured profiles. | Methods / Somatic CNV analysis |
 | velocyto | Spliced/unspliced counting and RNA velocity. | Methods / Transition and velocity analysis |
@@ -3914,6 +3942,7 @@ Nature Genetics · 2025-10-29 · [DOI](https://doi.org/10.1038/s41588-025-02368-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| StarDist | Used an in-house machine-learning procedure based on StarDist to classify detected nuclei in the dentate gyrus before intensity thresholding. | Methods / Confocal images acquisition and analysis |
 | BCLConvert | Sequencer BCL demultiplexing and FASTQ conversion. | Methods / ChIP–seq library preparation and analysis |
 | Bowtie 2 | Short-read alignment. | Methods / ChIP–seq library preparation and analysis |
 | Cell Ranger | Aligned scATAC-seq reads and counted features with cellranger-atac count using reported default parameters. | Methods / scATAC-seq and scRNA-seq library preparation and analyses |
@@ -4061,13 +4090,14 @@ Nature Genetics · 2026-07-28 · [DOI](https://doi.org/10.1038/s41588-026-02673-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| Loupe Browser | Extracted spot barcodes assigned to each 2-mm biopsy for pseudo-bulk comparison with the DNA samples. | Methods / Spatial transcriptomics |
 | DESeq2 | Used DESeq2 for bulk RNA-seq differential expression and ranked genes by descending log fold change for GSEA. | Methods / Bulk RNA sequencing |
 | dndscv | Applied dNdScv to independent-clone mutation counts using a custom GRCm39 reference whose trinucleotide substitution-consequence opportunities were restricted to the targeted genomic regions. | Methods / Quantifying selection using dN/dS |
 | GSVA | Per-sample gene-set activity scoring. | Methods / GSVA |
 | Harmony | Harmony integrated individual slide objects into a merged Seurat representation before spatial clustering in the mouse colitis analysis. | Methods / Spatial transcriptomics |
 | sctransform | Applied SCTransform per Visium FFPE slide after SpaceRanger 3 processing, before Harmony and downstream clustering/markers. | Methods / Spatial transcriptomics |
 | Seurat | Single-cell QC, normalization, integration, clustering or annotation. | Methods / Spatial transcriptomics |
-| Space Ranger | Spatial transcriptomics read processing. | Methods / Spatial transcriptomics |
+| Space Ranger | Reported mapping mouse Visium reads against mm10 using 3.0.1. Kept spots with at least 500 counts and 200 detected features before Seurat analysis. Loupe supplied biopsy spot assignments. | Methods / Spatial transcriptomics |
 | UMAP | Produced an exploratory low-dimensional representation of the measured profiles. | Methods / Spatial transcriptomics |
 
 XML SHA-256: `386edeb2a738e47e95aac498040d22bc7ce1b5ae2c0b6e3f151d81aede695a1b`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
