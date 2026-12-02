@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "status": "RETAINED_FAILED_SETUP_METADATA_READER_NO_ANALYSIS",
+  "run_id": 46796621307,
+  "source_commit": "ae8449b382f4270af92948a4e169e44bd3f84757",
+  "recorded_utc": "2026-12-02T02:41:48.874256+00:00",
+  "failure": {
+    "status": "FAIL2",
+    "error": "install-exact-legacy-packages failed; inspect full metadata command traces",
+    "analysis_admitted": false,
+    "whole_goal_complete": false
+  },
+  "original_R_stderr": "'getOption(\"repos\")' replaces Bioconductor standard repositories, see\n'?repositories' for details\n\nreplacement repositories:\n    CRAN: https://packagemanager.posit.co/cran/2022-04-13\n\nError in description[[\"Package\"]] : subscript out of bounds\nCalls: stopifnot\nExecution halted\n",
+  "resource_plan": {
+    "platform": "linux",
+    "docker": "/usr/bin/docker",
+    "docker_server_version": "28.0.4",
+    "cpus": 4,
+    "free_bytes": 92414668800,
+    "downloads_or_installs_executed": false,
+    "local_WSL_created_or_enabled": false,
+    "host_R_libraries_modified": false,
+    "analysis_executed": false
+  },
+  "install_command": {
+    "command": [
+      "/usr/bin/docker",
+      "run",
+      "--rm",
+      "--pull=never",
+      "--read-only",
+      "--cpus=2",
+      "--memory=12g",
+      "--pids-limit=256",
+      "--label",
+      "org.omicsmatic.minfi140.setup=e44de1ea0fc6432396597ed9e877b4dc",
+      "--cidfile",
+      "/home/runner/work/_temp/original-minfi140-runtime/container.cid",
+      "--user",
+      "1001:1001",
+      "--tmpfs",
+      "/tmp:rw,size=2g",
+      "--mount",
+      "type=bind,src=/home/runner/work/_temp/original-minfi140-runtime,dst=/work",
+      "--env",
+      "R_LIBS_USER=/work/library",
+      "--env",
+      "OMP_NUM_THREADS=1",
+      "--env",
+      "OPENBLAS_NUM_THREADS=1",
+      "--env",
+      "MKL_NUM_THREADS=1",
+      "--env",
+      "TZ=UTC",
+      "--entrypoint",
+      "/usr/local/bin/Rscript",
+      "bioconductor/bioconductor_docker@sha256:432247fd1c323b649db4edc28dedf1684c4eefdb3f0d83fb246daacadce38328",
+      "--vanilla",
+      "/work/prepare_runtime.R",
+      "/work",
+      "ALLOW_INSTALL_AND_DOWNLOAD"
+    ],
+    "exit": 1,
+    "seconds": 0.8190319559999892,
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "bytes": 278,
+      "sha256": "399686556bfdd0ac0bac9e49ab45de95d8325e268461912998b3f10416def4d9"
+    }
+  },
+  "cause": "Our installer treated the one-row read.dcf matrix as a named list. It stopped before any R package installation or normalization.",
+  "correction": "Validate one DESCRIPTION row and convert it to a named list before selecting fields. The exact image, source, references and all scientific methods stay unchanged.",
+  "source_image_and_R_4_1_3_probes_passed": true,
+  "private_package_installation_started": false,
+  "scientific_analysis_executed": false,
+  "complete_runtime_or_tool_admitted": false,
+  "whole_goal_complete": false
+}
