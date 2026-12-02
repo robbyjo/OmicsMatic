@@ -33409,19 +33409,58 @@
     "name": "DEPICT",
     "pattern": "(?-i:(?<![A-Za-z0-9_])(?:DEPICT)(?![A-Za-z0-9_]))",
     "role": "Gene-set and tissue enrichment of GWAS loci",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "No equivalent workflow identified in the current source inventory.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/DepictToolsCli.java",
+    "coverage_note": "DEPICT v1 rel194 provides original gene-set and tissue/cell enrichment on prepared GWAS loci. Two papers ran enrichment and one reused annotations. The 49-locus public control covers all 10,968 sets and 209 terms.",
     "paper_count": 3,
     "papers": [
       "P035",
       "P074",
       "P162"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "No equivalent workflow identified in the current source inventory.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/DepictToolsCli.java",
+    "implementation_scope": "DEPICT v1 rel194 provides original gene-set and tissue/cell enrichment on prepared GWAS loci. Two papers ran enrichment and one reused annotations. The 49-locus public control covers all 10,968 sets and 209 terms.",
+    "validation_note": "The original and packaged runs cover the full term populations. Each term retained its annotations and ten reported gene-score fields. See the qualification for the observed P and FDR differences.",
+    "workflow_qualification": "docs/literature/depict-rel194/QUALIFICATION.json",
+    "source_review_qualification": "docs/literature/depict-rel194/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P035": "Annotation reuse in stratified Genomic SEM. The exact annotation files and their preparation remain unverified. Running enrichment would answer a different question.",
+      "P074": "The available release 194 model tests all 10,968 gene sets from prepared loci. The paper reports v1 without a release number. Apply the paper-specific threshold to suitably precise results. Its downstream Jaccard matrix, affinity propagation and Enrichr operations are separate.",
+      "P162": "The available v1 rel194 model uses DEPICT gene assignment and tests 209 MeSH tissue or cell-type terms. The published edition matches. The author cohort, locus files, matched background and exact options remain unverified."
+    },
+    "paper_role_qualification": {
+      "P035": {
+        "operation": "annotation reuse",
+        "reported_edition": null,
+        "available_edition": null,
+        "original_execution_reported": false,
+        "remaining_scope": "Annotation reuse in stratified Genomic SEM. The exact annotation files and their preparation remain unverified. Running enrichment would answer a different question.",
+        "source": "docs/literature/depict-rel194/SOURCE-ROLES.json",
+        "qualification": null,
+        "author_cohort_reproduced": false
+      },
+      "P074": {
+        "operation": "gene-set enrichment",
+        "reported_edition": "v1",
+        "available_edition": "v1 rel194",
+        "original_execution_reported": true,
+        "remaining_scope": "The available release 194 model tests all 10,968 gene sets from prepared loci. The paper reports v1 without a release number. Apply the paper-specific threshold to suitably precise results. Its downstream Jaccard matrix, affinity propagation and Enrichr operations are separate.",
+        "source": "docs/literature/depict-rel194/SOURCE-ROLES.json",
+        "qualification": "docs/literature/depict-rel194/QUALIFICATION.json",
+        "author_cohort_reproduced": false
+      },
+      "P162": {
+        "operation": "tissue and cell-type enrichment",
+        "reported_edition": "v1 rel194",
+        "available_edition": "v1 rel194",
+        "original_execution_reported": true,
+        "remaining_scope": "The available v1 rel194 model uses DEPICT gene assignment and tests 209 MeSH tissue or cell-type terms. The published edition matches. The author cohort, locus files, matched background and exact options remain unverified.",
+        "source": "docs/literature/depict-rel194/SOURCE-ROLES.json",
+        "qualification": "docs/literature/depict-rel194/QUALIFICATION.json",
+        "author_cohort_reproduced": false
+      }
+    }
   },
   {
     "id": "mutect2",

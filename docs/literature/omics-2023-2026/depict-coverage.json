@@ -1,0 +1,53 @@
+{
+  "roles": {
+    "P035": {
+      "operation": "annotation reuse",
+      "reported_edition": null,
+      "available_edition": null,
+      "original_execution_reported": false,
+      "remaining_scope": "Annotation reuse in stratified Genomic SEM. The exact annotation files and their preparation remain unverified. Running enrichment would answer a different question.",
+      "source": "docs/literature/depict-rel194/SOURCE-ROLES.json",
+      "qualification": null,
+      "author_cohort_reproduced": false
+    },
+    "P074": {
+      "operation": "gene-set enrichment",
+      "reported_edition": "v1",
+      "available_edition": "v1 rel194",
+      "original_execution_reported": true,
+      "remaining_scope": "The available release 194 model tests all 10,968 gene sets from prepared loci. The paper reports v1 without a release number. Apply the paper-specific threshold to suitably precise results. Its downstream Jaccard matrix, affinity propagation and Enrichr operations are separate.",
+      "source": "docs/literature/depict-rel194/SOURCE-ROLES.json",
+      "qualification": "docs/literature/depict-rel194/QUALIFICATION.json",
+      "author_cohort_reproduced": false
+    },
+    "P162": {
+      "operation": "tissue and cell-type enrichment",
+      "reported_edition": "v1 rel194",
+      "available_edition": "v1 rel194",
+      "original_execution_reported": true,
+      "remaining_scope": "The available v1 rel194 model uses DEPICT gene assignment and tests 209 MeSH tissue or cell-type terms. The published edition matches. The author cohort, locus files, matched background and exact options remain unverified.",
+      "source": "docs/literature/depict-rel194/SOURCE-ROLES.json",
+      "qualification": "docs/literature/depict-rel194/QUALIFICATION.json",
+      "author_cohort_reproduced": false
+    }
+  },
+  "qualification": "docs/literature/depict-rel194/QUALIFICATION.json",
+  "source_census": "docs/literature/depict-rel194/SOURCE-ROLES.json",
+  "upstream_families_added": 1,
+  "direct_software_roles": 2,
+  "annotation_resource_roles": 1,
+  "totals": {
+    "papers": 250,
+    "named_labels": 456,
+    "provider_definitions": 495,
+    "observations": 2751,
+    "reviewed_uses": 2106,
+    "pending_uses": 645,
+    "scoped_families": 211,
+    "native": 38,
+    "upstream": 173,
+    "missing_labels": 226,
+    "whole_goal_complete": false
+  },
+  "warnings": "Exit 3 means skip the dependent analysis and supply the permitted runtime and matched inputs. For exit 2, inspect FAILURE.json and both worker logs, correct the cause, and retry in a new directory. Use completed, verified results. Unseeded background sampling changed the number of gene sets below 1% FDR from 66 to zero between the two public control runs. Preserve the run used for reporting and assess the stability of threshold-based conclusions."
+}

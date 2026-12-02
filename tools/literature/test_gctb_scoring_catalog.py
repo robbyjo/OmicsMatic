@@ -12,10 +12,11 @@ class GctbScoringCatalogTest(unittest.TestCase):
     def setUpClass(cls):
         cls.before, cls.registry = catalog.predecessor(catalog.ROOT)
         cls.roles, cls.reviews = catalog.paper_roles(catalog.ROOT, None)
+        cls.snapshot = catalog.transition(catalog.ROOT, cls.before, cls.registry, cls.roles, cls.reviews)
 
     def test_all_rows_and_raw_fields(self):
         prior = json.loads(self.before[catalog.META[0]])
-        current = catalog.read(catalog.ROOT/catalog.META[0])
+        current = json.loads(self.snapshot[catalog.META[0]])
         fields = {'use_summary', 'implementation_scope_note', 'supporting_evidence', 'review_status',
                   'evidence_selection', 'source_role_qualification'}
         changes = []
@@ -32,12 +33,12 @@ class GctbScoringCatalogTest(unittest.TestCase):
 
     def test_ledger_and_registry(self):
         old = json.loads(self.before[catalog.META[7]])['reviews']
-        new = catalog.read(catalog.ROOT/catalog.META[7])['reviews']
+        new = json.loads(self.snapshot[catalog.META[7]])['reviews']
         self.assertEqual(len(old), 2100)
         self.assertEqual(new, old+self.reviews)
         self.assertEqual([r['doi'] for r in new[-3:]], ['10.1038/s41588-025-02391-z','10.1038/s41588-026-02705-9','10.1016/j.ajhg.2026.02.011'])
-        for predecessor, current in [(self.registry,catalog.read(catalog.ROOT/catalog.REGISTRY)),
-                (json.loads(self.before[catalog.META[1]]),catalog.read(catalog.ROOT/catalog.META[1]))]:
+        for predecessor, current in [(self.registry,json.loads(self.snapshot[catalog.REGISTRY])),
+                (json.loads(self.before[catalog.META[1]]),json.loads(self.snapshot[catalog.META[1]]))]:
             changed = [(a,b) for a,b in zip(predecessor,current,strict=True) if a!=b]
             self.assertEqual(len(changed),1)
             a,b=changed[0]
@@ -59,11 +60,11 @@ class GctbScoringCatalogTest(unittest.TestCase):
             catalog.transition(catalog.ROOT,self.before,self.registry,self.roles,rows)
 
     def test_browser_payload_matches_published_data(self):
-        page=(catalog.ROOT/catalog.META[8]).read_text(encoding='utf8')
+        page=self.snapshot[catalog.META[8]].decode('utf8')
         match=re.search(r'<script id="review-data" type="application/json">(.*?)</script>',page,re.S)
         data=json.loads(match[1])
         for i,key in enumerate(['papers','tools','summary']):
-            self.assertEqual(data[key],catalog.read(catalog.ROOT/catalog.META[i]))
+            self.assertEqual(data[key],json.loads(self.snapshot[catalog.META[i]]))
         self.assertEqual((data['summary']['reviewed_tool_uses'],data['summary']['pending_tool_use_reviews']), (2103,648))
 
 

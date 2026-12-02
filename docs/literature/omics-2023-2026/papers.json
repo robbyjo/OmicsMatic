@@ -12748,12 +12748,24 @@
         "matched_text": "DEPICT",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "cc6526cc447d53a9aad54f7e6bd35e00b34ccbcc547c5eb02350d7aabd46b36d",
-        "use_summary": "Gene-set and tissue enrichment of GWAS loci.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12779569/ (section: Methods / Genomic SEM / Stratified genomic SEM)"
+        "use_summary": "Tissue-specific gene-expression annotations derived from GTEx and DEPICT entered the stratified Genomic SEM analysis. The paper reports using the resulting annotations.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12779569/ (section: Methods / Genomic SEM / Stratified genomic SEM)",
+        "implementation_scope_note": "Annotation reuse in stratified Genomic SEM. The exact annotation files and their preparation remain unverified. Running enrichment would answer a different question.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "operation": "annotation reuse",
+          "reported_edition": null,
+          "available_edition": null,
+          "original_execution_reported": false,
+          "remaining_scope": "Annotation reuse in stratified Genomic SEM. The exact annotation files and their preparation remain unverified. Running enrichment would answer a different question.",
+          "source": "docs/literature/depict-rel194/SOURCE-ROLES.json",
+          "qualification": null,
+          "author_cohort_reproduced": false
+        }
       },
       {
         "tool_id": "ewce",
@@ -29924,12 +29936,35 @@
         "matched_text": "DEPICT",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "1",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "2481f6fc065be25432cc690ad04053518716611fe0812b0a2bb10f63f67c94db",
-        "use_summary": "Gene-set and tissue enrichment of GWAS loci.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12807872/ (section: Methods / Gene-set enrichment)"
+        "use_summary": "DEPICT tested gene sets in the multi-ancestry aortic stenosis GWAS. The reported significance rule is P < 0.05 / 10968. The authors then used Jaccard similarities and R apcluster 1.4.11 to group sets. Enrichr supplied a separate annotation.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12807872/ (section: Methods / Gene-set enrichment)",
+        "implementation_scope_note": "The available release 194 model tests all 10,968 gene sets from prepared loci. The paper reports v1 without a release number. Apply the paper-specific threshold to suitably precise results. Its downstream Jaccard matrix, affinity propagation and Enrichr operations are separate.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 9,
+            "section": "Results / Prioritization of candidate causal genes",
+            "paragraph_sha256": "06d46814e0e314f21da6551d3012fe5518458821084650797d58bcde9a7fd0b9"
+          },
+          {
+            "paragraph_index": 68,
+            "section": "Code availability",
+            "paragraph_sha256": "002257e696ef36f9d35543759534a5477765d35d67c2b0d8ce1f35a3b2b0a4a7"
+          }
+        ],
+        "source_role_qualification": {
+          "operation": "gene-set enrichment",
+          "reported_edition": "v1",
+          "available_edition": "v1 rel194",
+          "original_execution_reported": true,
+          "remaining_scope": "The available release 194 model tests all 10,968 gene sets from prepared loci. The paper reports v1 without a release number. Apply the paper-specific threshold to suitably precise results. Its downstream Jaccard matrix, affinity propagation and Enrichr operations are separate.",
+          "source": "docs/literature/depict-rel194/SOURCE-ROLES.json",
+          "qualification": "docs/literature/depict-rel194/QUALIFICATION.json",
+          "author_cohort_reproduced": false
+        }
       },
       {
         "tool_id": "enrichr",
@@ -63429,12 +63464,30 @@
         "matched_text": "DEPICT",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "1",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "c942128675f11fb3a9ffc8d6152e0f1f88729516eb5d68ecb7864dbfa646e14b",
-        "use_summary": "Gene-set and tissue enrichment of GWAS loci.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447099/ (section: Methods / Functional enrichment and tissue expression analysis)"
+        "use_summary": "DEPICT assigned genes and tested tissue and cell-type enrichment in the Hashimoto thyroiditis GWAS. MAGMA supplied the companion analysis.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447099/ (section: Methods / Functional enrichment and tissue expression analysis)",
+        "implementation_scope_note": "The available v1 rel194 model uses DEPICT gene assignment and tests 209 MeSH tissue or cell-type terms. The published edition matches. The author cohort, locus files, matched background and exact options remain unverified.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 15,
+            "section": "Results / Gene pathway and tissue expression enrichment analyses",
+            "paragraph_sha256": "04f53cff87aa578198a59a31d245a19b123cde52b43ff6f560314bb2d019412a"
+          }
+        ],
+        "source_role_qualification": {
+          "operation": "tissue and cell-type enrichment",
+          "reported_edition": "v1 rel194",
+          "available_edition": "v1 rel194",
+          "original_execution_reported": true,
+          "remaining_scope": "The available v1 rel194 model uses DEPICT gene assignment and tests 209 MeSH tissue or cell-type terms. The published edition matches. The author cohort, locus files, matched background and exact options remain unverified.",
+          "source": "docs/literature/depict-rel194/SOURCE-ROLES.json",
+          "qualification": "docs/literature/depict-rel194/QUALIFICATION.json",
+          "author_cohort_reproduced": false
+        }
       },
       {
         "tool_id": "easyqc",

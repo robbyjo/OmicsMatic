@@ -1,34 +1,40 @@
 # Omics toolbox handover, 2026-12-02
 
-**DEPICT validation in progress.** Pageant SSH and the Linux host's GCS
-credentials worked. All 510 DEPICT enrichment reference files were packed,
-uploaded and read back from generation `1796225319899157`. The 49-locus
-LDL tissue control returned all 209 terms in both the original and packaged
-runs. Full gene-set validation is still running. The 210-family count below
-is the last published catalog total. [Reference restore receipt](depict-rel194/REFERENCE-GCS.json) ·
-[Three distinct paper roles](depict-rel194/SOURCE-ROLES.json)
-
 The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and
-AJHG (75). Of 2,751 paper–tool uses, 2,103 have individually reviewed sources
-and 648 await review. There are **210 tool families with validated operations**,
-including 38 native Java implementations and 172 upstream integrations.
-The inventory still lists 227 missing tool labels.
-[Catalog and counts](omics-2023-2026/README.md) · [Effective registry](gctb-scoring-catalog/REGISTRY.json)
+AJHG (75). Of 2,751 paper–tool uses, 2,106 have individually reviewed sources
+and 645 await review. There are **211 tool families with validated operations**,
+including 38 native Java implementations and 173 upstream integrations.
+The inventory still lists 226 missing tool labels.
+[Catalog and counts](omics-2023-2026/README.md) · [Effective registry](depict-rel194/REGISTRY.json)
 
-The latest addition is one GCTB polygenic scoring family with three reviewed
+DEPICT v1 rel194 adds one upstream family. P074 used gene-set enrichment,
+P162 used tissue and cell-type enrichment, and P035 reused DEPICT-derived
+annotations. The original and packaged software controls covered 10,968
+gene sets and 209 tissue or cell-type terms on 49 public LDL loci. The
+unseeded random sampling produces measurable differences in P values and
+FDR bands. The private Linux runtime is available through Pageant SSH.
+The 510 reference files have a fully verified GCS generation.
+[Commands and warnings](../depict-tools.md) · [Observed comparisons](depict-rel194/QUALIFICATION.json) ·
+[Reference recovery](depict-rel194/REFERENCE-GCS.json)
+
+Run `python -B tools/literature/depict_catalog.py` to verify the current
+catalog and all 1,018 checksum entries. The preceding 2,103 primary reviews
+survive byte for byte.
+
+The preceding addition was one GCTB polygenic scoring family with three reviewed
 uses. P140 reports version 2.05beta for educational-field weights. P141 uses
 annotated SBayesRC for common-variant weights and P240 uses SBayesR for the
 major-depression score. The latter papers leave their editions unspecified.
 The paper browser displays the reported edition and the available runtime for
-each. All 2,100 preceding review entries were preserved. To verify the current
-catalog and its 1,017 checksum entries, run
-`python -B tools/literature/gctb_scoring_catalog.py` from the repository.
+each. All 2,100 reviews preceding the GCTB checkpoint were preserved.
 [Paper-level records and warnings](omics-2023-2026/gctb-scoring-coverage.json)
 
-**Remaining work.** Review the remaining 648 uses and implement missing
-operations in order of impact and feasibility. DEPICT is an open three-paper
-GWAS candidate. Cross-check its exact analysis roles and versions against the
-frozen articles before choosing the implementation. P105's GCTB 2.0 SBayesS
+**Remaining work.** Review the remaining 645 uses and implement missing
+operations in order of impact and feasibility. scArches is an open candidate
+in three papers covering reference-based single-cell annotation. Check P083,
+P085 and P093 for model type, query preparation, transfer and label assignment.
+For DEPICT, the P035 annotation files, study-specific locus construction and
+P074's downstream clustering remain open. P105's GCTB 2.0 SBayesS
 genetic-architecture analysis needs separate qualification. The nf-core
 workflows that need container UID mapping still require a Linux host where
 that mapping is permitted. The existing Pageant SSH connection can access

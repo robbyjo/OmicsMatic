@@ -1,6 +1,6 @@
 # GCTB: source audit and provider preparation
 
-**The catalog now includes the GCTB polygenic scoring family.** One upstream family covers three reviewed uses and brings the total to 210 families (38 native, 172 upstream). There are 2,103 reviewed uses, 648 pending reviews and 227 missing labels. The workflows support sparse SBayesR, eigen SBayesR and annotated SBayesRC. [Paper-specific coverage and warnings](literature/omics-2023-2026/gctb-scoring-coverage.json)
+**The catalog includes the GCTB polygenic scoring family.** One upstream family covers three reviewed uses. Its admission brought the total to 210 families (38 native, 172 upstream), with 2,103 reviewed uses, 648 pending reviews and 227 missing labels at that checkpoint. The workflows support sparse SBayesR, eigen SBayesR and annotated SBayesRC. [Paper-specific coverage and warnings](literature/omics-2023-2026/gctb-scoring-coverage.json) · [Current totals](literature/HANDOVER_CURRENT.md)
 
 The [full frozen-source census](literature/gctb205-source-audit/SOURCE-REVIEW.json) checks every saved XML hash and DOI, including text outside the selected methods paragraphs and URL attributes. It distinguishes:
 
