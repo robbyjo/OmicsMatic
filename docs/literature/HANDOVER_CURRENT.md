@@ -13,7 +13,8 @@ annotations. The original and packaged software controls covered 10,968
 gene sets and 209 tissue or cell-type terms on 49 public LDL loci. The
 unseeded random sampling produces measurable differences in P values and
 FDR bands. The private Linux runtime is available through Pageant SSH.
-The 510 reference files have a fully verified GCS generation.
+The 510 reference files for the LDL example and 249,225 additional reference files have fully verified GCS generations. Of 509 released background directories, two are empty and six more have fewer than the required 450 tables. Workflows that use the optional GTEx pilot profile need three files from outside the release.
+[Additional reference recovery](depict-rel194/ADDITIONAL-REFERENCE-GCS.json)
 [Commands and warnings](../depict-tools.md) · [Observed comparisons](depict-rel194/QUALIFICATION.json) ·
 [Reference recovery](depict-rel194/REFERENCE-GCS.json)
 

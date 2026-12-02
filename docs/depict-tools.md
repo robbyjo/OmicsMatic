@@ -54,6 +54,10 @@ cd restored
 python3 -c 'import json; m=json.load(open("reference-manifest.json")); print("\n".join(r["sha256"]+"  "+n for n,r in m["files"].items()))' | sha256sum --check --quiet
 ```
 
+**Other locus counts and the GTEx profile.** Release 194 names 509 background directories. Two, for 7 and 757 loci, contain no prepared permutation tables. Six more contain fewer than the 450 required by the released configuration. Check the actual files for your locus count before fitting. The release also contains three absolute links to GTEx pilot files on the authors' filesystem. Supply the coexpression matrix, expression table and mapping table separately for workflows that require them. The validated 209-term MeSH workflow uses the included GPL570 files.
+
+The additional GCS bundle holds 249,225 reference files, including prepared backgrounds for 506 other locus counts, null GWAS, genotype panels and the LD collection. To recover these data, copy generation `1796229264130548` using the versioned URI in the receipt, verify the bundle SHA-256, then check every extracted file against `reference-members.tsv`. The receipt lists the eight underfilled or empty directories and identifies the three external GTEx links. [Additional reference generation and member verification](literature/depict-rel194/ADDITIONAL-REFERENCE-GCS.json)
+
 ## How the papers used DEPICT
 
 | Paper | Reviewed role |
