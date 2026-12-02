@@ -369,6 +369,8 @@ public final class JLinAlgCli {
             return MashToolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("fastp-tools"))
             return FastpToolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("ldstore-tools"))
+            return LdstoreToolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("mafft-tools"))
             return MafftToolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("iqtree-tools"))
@@ -750,7 +752,8 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar bigwig-tools --help
               java -jar omicsmatic-<version>.jar stringtie-tools --help
               java -jar omicsmatic-<version>.jar fastp-tools --help
-              java -jar omicsmatic-<version>.jar mafft-tools --help
+                java -jar omicsmatic-<version>.jar mafft-tools --help
+                java -jar omicsmatic-<version>.jar ldstore-tools --help
               java -jar omicsmatic-<version>.jar iqtree-tools --help
               java -jar omicsmatic-<version>.jar repeat-tools --help
               java -jar omicsmatic-<version>.jar minimac-tools --help

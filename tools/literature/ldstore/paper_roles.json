@@ -1,0 +1,19 @@
+{
+  "P105": {
+    "role": "In-sample dosage LD for peptic ulcer fine-mapping",
+    "use_summary": "LDstore 2.0 computed regional LD from imputed dosages in 171,085 unrelated BBJ1-180K participants. KING supplied the kinship cutoff of 0.0884. SuSiE then fine-mapped each locus, allowing up to ten putative causal variants.",
+    "scope": "Use the same unrelated BBJ1-180K reference members and imputed alleles to regenerate LD. The study does not specify its matrix file format."
+  },
+  "P136": {
+    "role": "Ancestry-specific dosage LD for quantitative traits",
+    "use_summary": "LDstore 2.0 used dosages from the first BioBank Japan cohort for fine-mapping the Japanese meta-analysis and dosages from White British UK Biobank participants for the UK analysis. The archived script writes BDOSE and BCOR and passes BCOR to FINEMAP 1.4.",
+    "scope": "The Java command can read the BCOR intermediate named in the study script. To regenerate it, supply the corresponding regional BGEN, index, ordered Z variants and study sample count for each cohort.",
+    "study_script": "https://zenodo.org/records/10934238/files/finemap.sh?download=1",
+    "study_script_md5": "393d80bc14ed77ea5e177b0d4ca9f4f1"
+  },
+  "P220": {
+    "role": "Trait-specific in-sample LD for obesity fine-mapping",
+    "use_summary": "LDstore 2.0 calculated a separate LD matrix using the individuals included in each trait’s GWAS. FINEMAP 1.4 then performed shotgun stochastic search with up to ten causal SNPs per locus.",
+    "scope": "Match each trait’s GWAS participant set before generating its matrix. The paper does not report a matrix file format."
+  }
+}

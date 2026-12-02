@@ -34899,21 +34899,28 @@
   {
     "id": "ldstore",
     "name": "LDstore",
-    "pattern": "(?<![A-Za-z0-9_])(?:LDstore2?)(?![A-Za-z0-9_])",
+    "pattern": "(?<![A-Za-z0-9_])(?:LD\\s*store2?)(?![A-Za-z0-9_])",
     "role": "Linkage disequilibrium matrix calculation",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/LdstoreToolsCli.java",
+    "coverage_note": "Native Java extracts ordered, signed regional correlation matrices and allele metadata from existing LDstore 2.0 BCOR v1.1 files. Generating BCOR from imputed dosages remains pending.",
     "paper_count": 3,
     "papers": [
       "P105",
       "P136",
       "P220"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/LdstoreToolsCli.java",
+    "implementation_scope": "Native Java extracts ordered, signed regional correlation matrices and allele metadata from existing LDstore 2.0 BCOR v1.1 files. Generating BCOR from imputed dosages remains pending.",
+    "validation_note": "Two published LDstore2 matrices and their allele lists matched the packaged Java extraction.",
+    "source_role_qualification": "docs/literature/ldstore/SOURCE-ROLES.json",
+    "workflow_qualification": "docs/literature/ldstore/QUALIFICATION.json",
+    "paper_role_coverage": {
+      "P105": "Use the same unrelated BBJ1-180K reference members and imputed alleles to regenerate LD. The study does not specify its matrix file format.",
+      "P136": "The Java command can read the BCOR intermediate named in the study script. To regenerate it, supply the corresponding regional BGEN, index, ordered Z variants and study sample count for each cohort.",
+      "P220": "Match each trait’s GWAS participant set before generating its matrix. The paper does not report a matrix file format."
+    }
   },
   {
     "id": "autocomplete",

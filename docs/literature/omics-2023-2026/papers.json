@@ -44090,12 +44090,19 @@
         "matched_text": "LDstore",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "2.0",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "c0a90a202b816ba02745e80d6f491f5c4d37c216e82f9492925f6b35cf86da16",
-        "use_summary": "Linkage disequilibrium matrix calculation.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703676/ (section: Methods / Fine-mapping and variant annotation)"
+        "use_summary": "LDstore 2.0 computed regional LD from imputed dosages in 171,085 unrelated BBJ1-180K participants. KING supplied the kinship cutoff of 0.0884. SuSiE then fine-mapped each locus, allowing up to ten putative causal variants.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703676/ (section: Methods / Fine-mapping and variant annotation)",
+        "implementation_scope_note": "Use the same unrelated BBJ1-180K reference members and imputed alleles to regenerate LD. The study does not specify its matrix file format.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "operation": "In-sample dosage LD for peptic ulcer fine-mapping",
+          "reported_edition": "2.0",
+          "attribution": "methods"
+        }
       },
       {
         "tool_id": "magma",
@@ -56121,12 +56128,30 @@
         "matched_text": "Ldstore",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "d446b307e75397dfca56f81357d2da349ad0d6bb9fb508131c824e136d7ac7dc",
-        "use_summary": "Linkage disequilibrium matrix calculation.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525193/ (section: Methods / Statistical fine-mapping)"
+        "use_summary": "LDstore 2.0 used dosages from the first BioBank Japan cohort for fine-mapping the Japanese meta-analysis and dosages from White British UK Biobank participants for the UK analysis. The archived script writes BDOSE and BCOR and passes BCOR to FINEMAP 1.4.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525193/ (section: Methods / Statistical fine-mapping)",
+        "implementation_scope_note": "The Java command can read the BCOR intermediate named in the study script. To regenerate it, supply the corresponding regional BGEN, index, ordered Z variants and study sample count for each cohort.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 58,
+            "section": "Code availability",
+            "paragraph_sha256": "d6f23aa2bc247b52d4520d0f33da6711a946427ff8a6acbf1e9714cfb5a8f0ea"
+          },
+          {
+            "paragraph_index": 64,
+            "section": "Associated Data / Data Availability Statement",
+            "paragraph_sha256": "d6f23aa2bc247b52d4520d0f33da6711a946427ff8a6acbf1e9714cfb5a8f0ea"
+          }
+        ],
+        "source_role_qualification": {
+          "operation": "Ancestry-specific dosage LD for quantitative traits",
+          "reported_edition": "2.0",
+          "attribution": "methods"
+        }
       },
       {
         "tool_id": "metal",
@@ -84965,12 +84990,19 @@
         "matched_text": "LDstore",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "2.0",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "f43fc009567acd99e8d92803c59fe9663b8eca43ca8a59b3dcf6f78356698d5c",
-        "use_summary": "Linkage disequilibrium matrix calculation.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696503/ (section: Material and methods / Common-variant association testing in imputed data / Fine-mapping)"
+        "use_summary": "LDstore 2.0 calculated a separate LD matrix using the individuals included in each trait’s GWAS. FINEMAP 1.4 then performed shotgun stochastic search with up to ten causal SNPs per locus.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696503/ (section: Material and methods / Common-variant association testing in imputed data / Fine-mapping)",
+        "implementation_scope_note": "Match each trait’s GWAS participant set before generating its matrix. The paper does not report a matrix file format.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "operation": "Trait-specific in-sample LD for obesity fine-mapping",
+          "reported_edition": "2.0",
+          "attribution": "methods"
+        }
       },
       {
         "tool_id": "loftee",

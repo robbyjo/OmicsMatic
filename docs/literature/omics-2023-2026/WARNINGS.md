@@ -1,3 +1,17 @@
+# LDstore regional matrices and study reference cohorts
+
+250 papers · 214 validated tool families (41 native, 173 upstream) · 2,244 reviewed uses · 509 pending uses · 223 missing labels.
+
+Native Java extracts ordered, signed regional correlation matrices and allele metadata from existing LDstore 2.0 BCOR v1.1 files. Generating BCOR from imputed dosages remains pending.
+
+**Warnings and required actions**
+
+Check WARNINGS.md for missing correlations. Match the GWAS cohort, variant order and alleles before fine-mapping. If only BGEN is available, supply a matched BCOR or skip the dependent analysis.
+
+[Command and controls](../../ldstore.md)
+
+---
+
 # BEDTools genome coverage and paper methods
 
 250 papers · 213 validated tool families (40 native, 173 upstream) · 2,241 reviewed uses · 512 pending uses · 224 missing labels.

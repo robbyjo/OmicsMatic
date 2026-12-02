@@ -1,3 +1,17 @@
+# LDstore regional matrices and study reference cohorts
+
+250 papers · 214 validated tool families (41 native, 173 upstream) · 2,244 reviewed uses · 509 pending uses · 223 missing labels.
+
+Native Java extracts ordered, signed regional correlation matrices and allele metadata from existing LDstore 2.0 BCOR v1.1 files. Generating BCOR from imputed dosages remains pending.
+
+**Warnings and required actions**
+
+Check WARNINGS.md for missing correlations. Match the GWAS cohort, variant order and alleles before fine-mapping. If only BGEN is available, supply a matched BCOR or skip the dependent analysis.
+
+[Command and controls](../../ldstore.md)
+
+---
+
 # BEDTools genome coverage and paper methods
 
 250 papers · 213 validated tool families (40 native, 173 upstream) · 2,241 reviewed uses · 512 pending uses · 224 missing labels.
@@ -914,7 +928,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | scArches | 3 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
 | minfi | 3 | missing | No equivalent workflow identified in the current source inventory. |
 | InterProScan | 3 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
-| LDstore | 3 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
+| LDstore | 3 | native-subset-validated | Native Java extracts ordered, signed regional correlation matrices and allele metadata from existing LDstore 2.0 BCOR v1.1 files. Generating BCOR from imputed dosages remains pending. |
 | AutoComplete | 3 | missing | Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending. |
 | BOLT-LMM | 3 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |
 | FINEMAP | 3 | missing | No equivalent workflow identified in the current source inventory. |

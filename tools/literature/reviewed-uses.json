@@ -41528,6 +41528,44 @@
       "use_summary": "The authors used BLASTN and BEDTools to identify cucumber regions enriched in a centromere-associated satellite repeat.",
       "implementation_scope_note": "The BEDTools command and the enrichment threshold are unspecified.",
       "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC10703676",
+      "doi": "10.1038/s41588-023-01569-7",
+      "tool_id": "ldstore",
+      "evidence_paragraph_sha256": "c0a90a202b816ba02745e80d6f491f5c4d37c216e82f9492925f6b35cf86da16",
+      "use_summary": "LDstore 2.0 computed regional LD from imputed dosages in 171,085 unrelated BBJ1-180K participants. KING supplied the kinship cutoff of 0.0884. SuSiE then fine-mapped each locus, allowing up to ten putative causal variants.",
+      "implementation_scope_note": "Use the same unrelated BBJ1-180K reference members and imputed alleles to regenerate LD. The study does not specify its matrix file format.",
+      "supporting_evidence": []
+    },
+    {
+      "pmcid": "PMC11525193",
+      "doi": "10.1038/s41588-024-01913-5",
+      "tool_id": "ldstore",
+      "evidence_paragraph_sha256": "d446b307e75397dfca56f81357d2da349ad0d6bb9fb508131c824e136d7ac7dc",
+      "use_summary": "LDstore 2.0 used dosages from the first BioBank Japan cohort for fine-mapping the Japanese meta-analysis and dosages from White British UK Biobank participants for the UK analysis. The archived script writes BDOSE and BCOR and passes BCOR to FINEMAP 1.4.",
+      "implementation_scope_note": "The Java command can read the BCOR intermediate named in the study script. To regenerate it, supply the corresponding regional BGEN, index, ordered Z variants and study sample count for each cohort.",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 58,
+          "section": "Code availability",
+          "paragraph_sha256": "d6f23aa2bc247b52d4520d0f33da6711a946427ff8a6acbf1e9714cfb5a8f0ea"
+        },
+        {
+          "paragraph_index": 64,
+          "section": "Associated Data / Data Availability Statement",
+          "paragraph_sha256": "d6f23aa2bc247b52d4520d0f33da6711a946427ff8a6acbf1e9714cfb5a8f0ea"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC12696503",
+      "doi": "10.1016/j.ajhg.2025.08.013",
+      "tool_id": "ldstore",
+      "evidence_paragraph_sha256": "f43fc009567acd99e8d92803c59fe9663b8eca43ca8a59b3dcf6f78356698d5c",
+      "use_summary": "LDstore 2.0 calculated a separate LD matrix using the individuals included in each trait’s GWAS. FINEMAP 1.4 then performed shotgun stochastic search with up to ten causal SNPs per locus.",
+      "implementation_scope_note": "Match each trait’s GWAS participant set before generating its matrix. The paper does not report a matrix file format.",
+      "supporting_evidence": []
     }
   ]
 }

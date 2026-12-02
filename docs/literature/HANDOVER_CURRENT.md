@@ -1,11 +1,16 @@
 # Omics toolbox handover, 2026-12-02
 
 The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and
-AJHG (75). Of 2,753 paper–tool records, 2,241 have individually reviewed sources
-and 512 await review. There are **213 tool families with validated operations**,
-including 40 native Java implementations and 173 upstream integrations.
-The inventory still lists 224 missing tool labels.
-[Catalog and counts](omics-2023-2026/README.md) · [Effective registry](bedtools-genomecov/REGISTRY.json)
+AJHG (75). Of 2,753 paper–tool records, 2,244 have individually reviewed sources
+and 509 await review. There are **214 tool families with validated operations**,
+including 41 native Java implementations and 173 upstream integrations.
+The inventory still lists 223 missing tool labels.
+[Catalog and counts](omics-2023-2026/README.md) · [Effective registry](ldstore/REGISTRY.json)
+
+The native LDstore command extracts a signed regional matrix and its ordered allele list from BCOR v1.1. All 1,306,674 full-matrix values matched two published AGES protein GWAS loci. The catalog identifies the LD reference samples for all three LDstore papers, including the quantitative-traits study’s archived BDOSE/BCOR workflow.
+[Command and warnings](../ldstore.md) · [Paper roles](ldstore/SOURCE-ROLES.json) · [Matrix comparisons](ldstore/QUALIFICATION.json)
+
+**Pending LDstore work.** Qualify dosage-to-BCOR generation on public or synthetic BGEN with explicit variant and sample selection. The current Java command starts from an existing BCOR. Private execution of the original binary is pending the LDstore-specific license decision. All four AGES reference files can be restored from verified GCS generations using the authorized SSH host. [Reference recovery commands](ldstore/REFERENCE-GCS.json)
 
 All 44 BEDTools papers now have paper-specific methods and scope. P124 used the spelling `bedtools2 intersect` and was newly added. Seven papers explicitly used genomecov or genomeCoverageBed. P111 reports per-base BEDTools depth without naming the command. The Java genomecov implementation matched the original 2.31.1 outputs on all 18 release tests and 16 further comparisons. One control had depth one million at each of 100 positions. The native command takes ordinary BED, SAM, BAM and reference-backed CRAM.
 [Command and warnings](../bedtools-genomecov.md) · [Paper roles](bedtools-genomecov/SOURCE-ROLES.json) · [Comparison evidence](bedtools-genomecov/QUALIFICATION.json)

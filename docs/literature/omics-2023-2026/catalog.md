@@ -1,3 +1,17 @@
+# LDstore regional matrices and study reference cohorts
+
+250 papers · 214 validated tool families (41 native, 173 upstream) · 2,244 reviewed uses · 509 pending uses · 223 missing labels.
+
+Native Java extracts ordered, signed regional correlation matrices and allele metadata from existing LDstore 2.0 BCOR v1.1 files. Generating BCOR from imputed dosages remains pending.
+
+**Warnings and required actions**
+
+Check WARNINGS.md for missing correlations. Match the GWAS cohort, variant order and alleles before fine-mapping. If only BGEN is available, supply a matched BCOR or skip the dependent analysis.
+
+[Command and controls](../../ldstore.md)
+
+---
+
 # BEDTools genome coverage and paper methods
 
 250 papers · 213 validated tool families (40 native, 173 upstream) · 2,241 reviewed uses · 512 pending uses · 224 missing labels.
@@ -2795,7 +2809,7 @@ Nature Genetics · 2023-11-30 · [DOI](https://doi.org/10.1038/s41588-023-01569-
 | GWAMA | GWAS meta-analysis. | Methods / Replication of significant associations and EAS-specific meta-analysis |
 | KING | Genetic kinship and relatedness estimation. | Methods / Blood group and secretor status interaction analysis |
 | LDSC | Used for annotation-stratified genetic enrichment; association inflation assessment. | Methods / LDSC |
-| LDstore | Linkage disequilibrium matrix calculation. | Methods / Fine-mapping and variant annotation |
+| LDstore | LDstore 2.0 computed regional LD from imputed dosages in 171,085 unrelated BBJ1-180K participants. KING supplied the kinship cutoff of 0.0884. SuSiE then fine-mapped each locus, allowing up to ten putative causal variants. | Methods / Fine-mapping and variant annotation |
 | MAGMA | Used MAGMA1.08 through FUMA1.3.8 with a1000Genomes EastAsian LD panel,19033 protein-coding genes and15485 MSigDB7 gene sets; compared analyses across annotation-window choices. | Methods / Gene-based analysis and pathway analyses |
 | METAL | GWAS meta-analysis. | Methods / Genome-wide association analysis |
 | Minimac | Prephased with Eagle2 2.4.1 and imputed using Minimac4 1.0.2 against1000 Genomes Phase3 v5 ALL; BBJ1-12K/BBJ2-42K also used the GRCh38 high-coverage 1000 Genomes panel. Chromosome X was phased and imputed separately in men and women; association excluded R2 < 0.3. | Methods / Genotyping and imputation |
@@ -3421,7 +3435,7 @@ Nature Genetics · 2024-10-03 · [DOI](https://doi.org/10.1038/s41588-024-01913-
 | GATK | Variant discovery and recalibration. | Methods / WGS and creation of the imputation reference panel |
 | IMPUTE | Genotype imputation. | Methods / WGS and creation of the imputation reference panel |
 | LDSC | Used for association inflation assessment. | Methods / LD Score regression |
-| LDstore | Linkage disequilibrium matrix calculation. | Methods / Statistical fine-mapping |
+| LDstore | LDstore 2.0 used dosages from the first BioBank Japan cohort for fine-mapping the Japanese meta-analysis and dosages from White British UK Biobank participants for the UK analysis. The archived script writes BDOSE and BCOR and passes BCOR to FINEMAP 1.4. | Methods / Statistical fine-mapping |
 | METAL | GWAS meta-analysis. | Methods / Quantitative and case-control association analysis and meta-analysis |
 | Minimac | Separately prephased BBJ first cohort with SHAPEIT2 2.837 and BBJ second/NCGG cohorts with EAGLE2 2.39, then performed genome-wide imputation using Minimac4 1.0.0 after sample overlap and variant concordance/QC exclusions. | Methods / Haplotype phasing and imputation |
 | PLINK 2 | Used for genetic association analysis. | Methods / Quantitative and case-control association analysis and meta-analysis |
@@ -4926,7 +4940,7 @@ American Journal of Human Genetics · 2025-09-04 · [DOI](https://doi.org/10.101
 | Hail | Ran Hail sample_qc() for UKB exome sample QC, applying median-plus-or-minus-four-MAD exclusions within ancestry super-populations and separately by ES tranche. Separately obtained previously calculated Genebass gene-association summaries in Hail MatrixTable format. | Material and methods / ES data QC / Variant and sample-level QC |
 | Harmony | Batch integration of cell embeddings. | Material and methods / Wet lab methods / Lipid staining with BODIPY |
 | LDSC | Used for cross-trait genetic correlation. | Material and methods / Genetic correlation estimates |
-| LDstore | Linkage disequilibrium matrix calculation. | Material and methods / Common-variant association testing in imputed data / Fine-mapping |
+| LDstore | LDstore 2.0 calculated a separate LD matrix using the individuals included in each trait’s GWAS. FINEMAP 1.4 then performed shotgun stochastic search with up to ten causal SNPs per locus. | Material and methods / Common-variant association testing in imputed data / Fine-mapping |
 | LOFTEE | Used LOFTEE v1.04 GRCh38 with VEP105 for exome loss-of-function confidence before defining gene-testing categories, using MANE Select protein-coding transcripts and GENCODE v39 canonical fallback. | Material and methods / Variant consequence annotation |
 | PLINK | Used for LD-based variant selection. | Material and methods / Genetic association testing |
 | PoPS | Effector-gene prioritization using polygenic features. | Material and methods / Common-variant gene prioritization scores |

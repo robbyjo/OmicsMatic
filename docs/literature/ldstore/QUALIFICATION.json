@@ -1,0 +1,75 @@
+{
+  "operation": "BCOR v1.1 signed correlation and allele-axis extraction",
+  "comparisons": {
+    "loc_1_96": [
+      {
+        "mode": "full",
+        "variants": 285,
+        "compared_cells": 81225,
+        "unique_off_diagonal": 40470,
+        "negative_pairs": 23517,
+        "missing_pairs": 0,
+        "both_axes_match_z": true,
+        "all_values_equal": true,
+        "samples": 5656
+      },
+      {
+        "mode": "selected",
+        "variants": 4,
+        "compared_cells": 16,
+        "unique_off_diagonal": 6,
+        "negative_pairs": 1,
+        "missing_pairs": 0,
+        "both_axes_match_z": true,
+        "all_values_equal": true,
+        "samples": 5656
+      }
+    ],
+    "loc_1_1": [
+      {
+        "mode": "full",
+        "variants": 1107,
+        "compared_cells": 1225449,
+        "unique_off_diagonal": 612171,
+        "negative_pairs": 251532,
+        "missing_pairs": 0,
+        "both_axes_match_z": true,
+        "all_values_equal": true,
+        "samples": 5656
+      },
+      {
+        "mode": "selected",
+        "variants": 4,
+        "compared_cells": 16,
+        "unique_off_diagonal": 6,
+        "negative_pairs": 3,
+        "missing_pairs": 0,
+        "both_axes_match_z": true,
+        "all_values_equal": true,
+        "samples": 5656
+      }
+    ]
+  },
+  "test_suite": {
+    "name": "org.jlinalg.cli.LdstoreToolsCliTest",
+    "tests": "3",
+    "skipped": "0",
+    "failures": "0",
+    "errors": "0"
+  },
+  "format": "http://www.christianbenner.com/bcor_v1.1.html",
+  "source_sha256_lf": {
+    "src/main/java/org/jlinalg/cli/LdstoreToolsCli.java": "ba2c554834412acf867c9229a746bea730bf165d85da2c4962c064399ff5450a",
+    "src/main/java/org/jlinalg/genetics/BcorMatrix.java": "b399e59342977713303040c55f33746359e85509e34009004222b0f1c9db8662",
+    "src/test/java/org/jlinalg/cli/LdstoreToolsCliTest.java": "5938f7bf0cc62ab49e342ae6e313519a6a9786446e7e29b246b14b9f7fffe469",
+    "tools/literature/ldstore/compare_ages.py": "6d1ad1f80df24b71d3468da80b32c8f1e172815e583d73d32ce1c830484c6c29"
+  },
+  "reference_sha256": {
+    "loc_1_96.bcor": "4b5f3b374f363b6a2e306a49eba1d7551b00ab0650aa3a76b8aafab2b4f04189",
+    "loc_1_96.z": "fd2094c634bc4e823ff23851ffe3ed419178eabf70dfce059a4449c168b4a2c6",
+    "loc_1_1.bcor": "23cef9466d96a04981039078845d63c1225d32cc9e6872f06b7e4f2acf45a2f3",
+    "loc_1_1.z": "e5486842ee82c4428a1d52c10d5a4e31e130c8f95c067ec207494b6534689dac"
+  },
+  "scope": "Two original LDstore2-generated AGES loci. Independent sequential decoding of every matrix value and comparison with both published Z variant lists. Synthetic controls cover all four precision widths, missing pairs, ordered subsets and malformed records. Dosage-to-BCOR execution and the three papers’ fine-mapping analyses remain pending.",
+  "jar_sha256": "66226ea5d64813a25f9db18fcc7dba502d72474df6ee914caab3a018cc7bf7a7"
+}
