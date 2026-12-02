@@ -118,8 +118,13 @@ Current workspace `build/tool-audit-974` retains the source archive, unique setu
 helpers and one active compiler/JAR build for continued whole-workflow work.
 Current native-only JAR:245771906bytes, SHA256
 32647db25dc9eada202c172eba912e7247b4bafbc615228e970791c306da32e3.
-Native operator/probe disposable outputs must be cleaned after this component's
-publication; retain exact committed fixtures and frozen reference/source records.
+Native component cleanup after publication is complete: Linux removed two C++
+work directories (1144683 logical bytes;2367488 measured gain); Windows removed
+eight explicit logs/probe/report targets (318869 logical;348160 measured gain).
+See NATIVE-LINUX/WINDOWS-CLEANUP.json in gctb205-source-audit. No process was
+stopped; exact fixtures, active full tutorial inputs, providers and all protected
+work remain. Keep only the current build for active whole-workflow work; retire
+it when superseded. Full GCTB end-of-feature cleanup remains pending.
 Next: implement the full standalone original workflow, whole model contracts,
 all controls/fresh replay, guarded source/candidate recovery/catalog admission,
 publication and full per-feature cleanup. Preserve current209-family authority,
