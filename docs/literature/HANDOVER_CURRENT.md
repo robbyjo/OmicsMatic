@@ -42,13 +42,18 @@ The paper browser displays the reported edition and the available runtime for
 each. All 2,100 reviews preceding the GCTB checkpoint were preserved.
 [Paper-level records and warnings](omics-2023-2026/gctb-scoring-coverage.json)
 
-**Remaining work.** Review the remaining 598 paper–tool uses and prioritize operations shared by multiple studies. For Prism, P038 reports ROUT outlier screening at Q = 1% and P145 names ROUT alongside other rules. Qualify the robust fit and multiple-testing procedure before using ROUT. P133’s two-phase binding fit also remains open. The [paper crosswalk](prism-columns/SOURCE-ROLES.json) records the available method and the missing inputs or operations for each paper. For P083, the scPoli atlas mapping and Mahalanobis uncertainty remain open. Verify the saved-reference model provenance for the three Alzheimer’s queries and the historical popV model ensemble before claiming study-specific results.
+**Where to resume.** Five families account for 185 of the 598 outstanding paper–tool reviews. Start with SAMtools (45 of 51 uses outstanding), BEDTools (41 of 43), BWA (35 of 38), Harmony (33 of 33) and Picard (31 of 34). These families already have some implementation coverage. For each paper, identify its subcommand or method and options before deciding which additional operations need code. For a missing GWAS family, LDstore appears in P105, P136 and P220. Review whether each study computed a cohort LD matrix, extracted a region or reused a reference before selecting a comparison for implementation.
+
+For Prism, P038 reports ROUT outlier screening at Q = 1% and P145 names ROUT alongside other rules. Qualify the robust fit and multiple-testing procedure before using ROUT. P133’s two-phase binding fit also remains open. The [paper crosswalk](prism-columns/SOURCE-ROLES.json) records the available method and the missing inputs or operations for each paper. For P083, the scPoli atlas mapping and Mahalanobis uncertainty remain open. Verify the saved-reference model provenance for the three Alzheimer’s queries and the historical popV model ensemble before claiming study-specific results.
 For DEPICT, the P035 annotation files, study-specific locus construction and
 P074's downstream clustering remain open. P105's GCTB 2.0 SBayesS
 genetic-architecture analysis needs separate qualification. The nf-core
 workflows that need container UID mapping still require a Linux host where
-that mapping is permitted. The existing Pageant SSH connection can access
-the approved GCS reference prefix. Keep WSL disabled. Skip Cell Ranger, keep
+that mapping is permitted. Pageant SSH provided working access to the approved
+GCS prefix. On December 2 all five pinned nf-core Hi-C control objects were
+read in full again. Each matched its generation, byte count, SHA-256, MD5 and
+stored CRC32C. [Object generations and restore notes](../../tools/literature/nfcore_hic210/REFERENCE-GCS.json)
+Keep WSL disabled. Skip Cell Ranger, keep
 MaxQuant runtime analyses skipped and pending, and resolve the additional
 FINEMAP terms before installing it.
 
