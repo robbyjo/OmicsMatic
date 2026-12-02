@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "status": "PASS_NATIVE_PREPARED_MINFI_VALUES_COMPONENT_ONLY",
+  "recorded_utc": "2026-12-02T01:57:48.671491+00:00",
+  "source_commit": "a25b040eddce7afdb19cc0cf00837595f5319634",
+  "source_files": {
+    "examples/minfi-values/MinfiValuesExample.java": {
+      "bytes": 873,
+      "sha256": "ce24df0f9a3669ba631c68bb58e066464f0792dbb8ed2f4550f5456e3ec9c9bf"
+    },
+    "src/main/java/org/jlinalg/omics/methylation/MinfiValues.java": {
+      "bytes": 8814,
+      "sha256": "0e9f76d770b4f609879d94cffc611dbb464b054b7bfbb1a27f2470fc8892658b"
+    },
+    "src/test/java/org/jlinalg/omics/methylation/MinfiValuesTest.java": {
+      "bytes": 5126,
+      "sha256": "97b4e41813e420eb25f77aba270e5c688230c7be8af255589db86e2d6d107203"
+    },
+    "src/test/resources/org/jlinalg/omics/minfi-values/.gitattributes": {
+      "bytes": 25,
+      "sha256": "4b17c98bf107598ec94edc196a0990813457f24d6b00f9aeb8ee290ad3d17c35"
+    },
+    "src/test/resources/org/jlinalg/omics/minfi-values/SOURCE.json": {
+      "bytes": 3582,
+      "sha256": "b8c95692e7d3fd094c5f56364fd8348c35bf62e8be0adc322379732ff5ecf211"
+    },
+    "src/test/resources/org/jlinalg/omics/minfi-values/detection.tsv": {
+      "bytes": 7398,
+      "sha256": "3a9a7b40978c94396e81fbb92b0c44651ee2ba7c5c7a4dc33ec8821a233bf78f"
+    },
+    "src/test/resources/org/jlinalg/omics/minfi-values/methylset.tsv": {
+      "bytes": 171679,
+      "sha256": "b0135faa2fa8b8efb8a4a51e04a8cab5728c7607f9aad4bb16572a11eb070cba"
+    },
+    "src/test/resources/org/jlinalg/omics/minfi-values/ratio-assays.tsv": {
+      "bytes": 4259,
+      "sha256": "694b01cbe8add70fbb10cfd58230e45350ca8e7067498c4686b7bcd3db617747"
+    },
+    "src/test/resources/org/jlinalg/omics/minfi-values/ratio-transforms.tsv": {
+      "bytes": 308,
+      "sha256": "f03ed227833562102b7fe75d65ffad184bc0a83acc1ce55c8e20d9438d632f41"
+    },
+    "tools/literature/minfi/check_source_140.R": {
+      "bytes": 3355,
+      "sha256": "d185fc64f159d638edf11f2c8e0476e1a2c5775d3fbf2fe9a0ce6660f64634cc"
+    },
+    "tools/literature/minfi/reference_values.R": {
+      "bytes": 6222,
+      "sha256": "d57457433a60c42bad2a0c2a049d75332088e9f16a1a87b8625937428faaab78"
+    }
+  },
+  "production_classes_and_jar": {
+    "jar": {
+      "bytes": 245658696,
+      "sha256": "bcb03d27001caf94bb2f75567271498cbb62a63b7f1d1ddfff227127f6a32ed6"
+    },
+    "compiled_classes_matching_actual_jar": {
+      "org/jlinalg/omics/methylation/MinfiValues$Background.class": {
+        "bytes": 2052,
+        "sha256": "e3dc7344115cebec29749b4599096b85e8e512951173b01e46517181afff7cfa"
+      },
+      "org/jlinalg/omics/methylation/MinfiValues$BetaOptions.class": {
+        "bytes": 2385,
+        "sha256": "8141eb409347086805ac3897b8c0398dc26df357f33a6f1199166fcf5c20ebb1"
+      },
+      "org/jlinalg/omics/methylation/MinfiValues$ProbeType.class": {
+        "bytes": 1392,
+        "sha256": "ddfb564ee5bdef69bfeecc3daf9d4fdaddecdf6b327f506edcd93d13b70ecf21"
+      },
+      "org/jlinalg/omics/methylation/MinfiValues$Value.class": {
+        "bytes": 3230,
+        "sha256": "63497fc833ad7b9754f375045ffa9be51f23078c08889cbf60ab455da749f0d3"
+      },
+      "org/jlinalg/omics/methylation/MinfiValues.class": {
+        "bytes": 8022,
+        "sha256": "35da703067e5c00494f29ae61fe3420edb3ea8915ec545d14c727c773cd1b4e9"
+      }
+    },
+    "junit": {
+      "name": "org.jlinalg.omics.methylation.MinfiValuesTest",
+      "tests": "5",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-02T01:48:04.303Z",
+      "hostname": "USER-PC",
+      "time": "0.249"
+    },
+    "test_cases": [
+      "invalidScalarOptionsAndAmbiguousNumericTokensAreRejected()",
+      "everyOriginalIntensityRowAndSourceMarkerMatches()",
+      "originalStoredAssayPrecedenceNeverRepairsMissingOrInconsistentValues()",
+      "originalRatioTransformsKeepOverflowAndBoundaryValues()",
+      "allOriginalDetectionProbeTypesAndControlSummariesMatch()"
+    ]
+  },
+  "actual_reference_namespace": {
+    "minfi": "1.58.0",
+    "R": "4.6.2",
+    "host_platform": "Linux",
+    "matrixStats": "1.5.0",
+    "DelayedMatrixStats": "1.34.0",
+    "original_namespace_modified": false,
+    "namespace_loaded_for_component_reference_explicitly_selected": true,
+    "source_body_compatibility": {
+      "status": "COMPARED_SELECTED_ORIGINAL140_AND_LOADED158_ARITHMETIC_AST",
+      "original_source": "minfi1.40.0",
+      "actually_loaded_minfi": "1.58.0",
+      "checks": {
+        ".betaFromMethUnmeth": {
+          "kind": "function",
+          "formals_identical": true,
+          "body_identical": true
+        },
+        "logit2": {
+          "kind": "function",
+          "formals_identical": true,
+          "body_identical": true
+        },
+        "ilogit2": {
+          "kind": "function",
+          "formals_identical": true,
+          "body_identical": true
+        },
+        "getBeta_MethylSet": {
+          "kind": "method",
+          "formals_identical": true,
+          "body_identical": true
+        },
+        "getM_MethylSet": {
+          "kind": "method",
+          "formals_identical": true,
+          "body_identical": true
+        },
+        "getCN_MethylSet": {
+          "kind": "method",
+          "formals_identical": true,
+          "body_identical": true
+        },
+        "getBeta_RatioSet": {
+          "kind": "method",
+          "formals_identical": true,
+          "body_identical": true
+        },
+        "getM_RatioSet": {
+          "kind": "method",
+          "formals_identical": true,
+          "body_identical": true
+        },
+        "detectionP_matrix": {
+          "kind": "method",
+          "formals_identical": true,
+          "body_identical": true
+        }
+      },
+      "all_selected_arithmetic_bodies_identical": true,
+      "original140_namespace_loaded": false,
+      "normalization_or_whole_package_compatibility_claimed": false,
+      "whole_goal_complete": false
+    }
+  },
+  "reference": {
+    "schema_version": 1,
+    "status": "FROZEN_COMPLETE_ORIGINAL_MINFI158_SCALAR_REFERENCE_TABLES",
+    "generator": "tools/literature/minfi/reference_values.R",
+    "generator_sha256": "d57457433a60c42bad2a0c2a049d75332088e9f16a1a87b8625937428faaab78",
+    "original_report": {
+      "status": "PASS_COMPLETE_ORIGINAL_MINFI158_SCALAR_AND_DETECTION_REFERENCE_GRID",
+      "minfi": "1.58.0",
+      "R": "4.6.2",
+      "methylset_rows": 3456,
+      "ratio_transform_rows": 15,
+      "ratio_assay_rows": 168,
+      "detection_rows": 108,
+      "source_warnings": {
+        "NaNs produced": 1332
+      },
+      "raw_IDATs_decoded": false,
+      "array_normalization_executed": false,
+      "original140_namespace_loaded": false,
+      "whole_minfi_admitted": false,
+      "whole_goal_complete": false
+    },
+    "tables": {
+      "methylset.tsv": {
+        "bytes": 171679,
+        "sha256": "b0135faa2fa8b8efb8a4a51e04a8cab5728c7607f9aad4bb16572a11eb070cba"
+      },
+      "ratio-transforms.tsv": {
+        "bytes": 308,
+        "sha256": "f03ed227833562102b7fe75d65ffad184bc0a83acc1ce55c8e20d9438d632f41"
+      },
+      "ratio-assays.tsv": {
+        "bytes": 4259,
+        "sha256": "694b01cbe8add70fbb10cfd58230e45350ca8e7067498c4686b7bcd3db617747"
+      },
+      "detection.tsv": {
+        "bytes": 7398,
+        "sha256": "3a9a7b40978c94396e81fbb92b0c44651ee2ba7c5c7a4dc33ec8821a233bf78f"
+      }
+    },
+    "source_license": "minfi Artistic-2.0; computational reference outputs",
+    "raw_IDATs_or_array_normalization_validated": false,
+    "whole_minfi_admitted": false,
+    "whole_goal_complete": false,
+    "selected_140_158_arithmetic_AST_comparison": {
+      "status": "COMPARED_SELECTED_ORIGINAL140_AND_LOADED158_ARITHMETIC_AST",
+      "original_source": "minfi1.40.0",
+      "actually_loaded_minfi": "1.58.0",
+      "checks": {
+        ".betaFromMethUnmeth": {
+          "kind": "function",
+          "formals_identical": true,
+          "body_identical": true
+        },
+        "logit2": {
+          "kind": "function",
+          "formals_identical": true,
+          "body_identical": true
+        },
+        "ilogit2": {
+          "kind": "function",
+          "formals_identical": true,
+          "body_identical": true
+        },
+        "getBeta_MethylSet": {
+          "kind": "method",
+          "formals_identical": true,
+          "body_identical": true
+        },
+        "getM_MethylSet": {
+          "kind": "method",
+          "formals_identical": true,
+          "body_identical": true
+        },
+        "getCN_MethylSet": {
+          "kind": "method",
+          "formals_identical": true,
+          "body_identical": true
+        },
+        "getBeta_RatioSet": {
+          "kind": "method",
+          "formals_identical": true,
+          "body_identical": true
+        },
+        "getM_RatioSet": {
+          "kind": "method",
+          "formals_identical": true,
+          "body_identical": true
+        },
+        "detectionP_matrix": {
+          "kind": "method",
+          "formals_identical": true,
+          "body_identical": true
+        }
+      },
+      "all_selected_arithmetic_bodies_identical": true,
+      "original140_namespace_loaded": false,
+      "normalization_or_whole_package_compatibility_claimed": false,
+      "whole_goal_complete": false
+    },
+    "original_140_source_archive": {
+      "url": "https://bioconductor.org/packages/3.14/bioc/src/contrib/minfi_1.40.0.tar.gz",
+      "bytes": 505119,
+      "sha256": "dd1a4590c5e69ce25441d698a66a03e8168b00396ec30d0408f1713b2d10a234"
+    },
+    "reference_preparation_warning": "Literal NA strings were parsed through R as.numeric, producing preparation coercion warnings; no input or reference value was repaired. The original method NaN warnings were separately counted in original_report."
+  },
+  "full_reference_cases": 3747,
+  "complete_numeric_or_marker_comparisons": 14298,
+  "junit_test_count": 5,
+  "original_R_method_NaN_warnings_count": 1332,
+  "reference_preparation_warning": "Literal NA strings were parsed through R as.numeric, producing preparation coercion warnings; no input or reference value was repaired. The original method NaN warnings were separately counted in original_report.",
+  "native_execution_platform": "Windows",
+  "native_Java_version": "Eclipse Temurin21.0.4+7",
+  "source_compatibility_release": 17,
+  "gradle_version": "9.7.1",
+  "actual_packaged_example": {
+    "exit_code": 0,
+    "beta": "0.2",
+    "raw_M": "-1.5849625007211563",
+    "beta_derived_M": "-2.0",
+    "original_overflow": "NaN"
+  },
+  "retained_development_failure": {
+    "status": "RETAINED_ORIGINAL_REFERENCE_PARITY_FAILURE_BEFORE_QUALIFICATION",
+    "suite": {
+      "name": "org.jlinalg.omics.methylation.MinfiValuesTest",
+      "tests": "5",
+      "skipped": "0",
+      "failures": "1",
+      "errors": "0",
+      "timestamp": "2026-12-02T01:45:40.388Z",
+      "hostname": "USER-PC",
+      "time": "0.302"
+    },
+    "failures": [
+      {
+        "test": "allOriginalDetectionProbeTypesAndControlSummariesMatch()",
+        "message": "org.opentest4j.AssertionFailedError: missing,TYPE_I_RED,NaN,2,3,4,NA,NA,6,2.9651999999999998,NA NA marker ==> expected: <true> but was: <false>"
+      }
+    ],
+    "source_sha256": "c0515d0610d1a3d2f39ef6f8b2aeebd22ee905e4e3af769920c6bf0bcc62c561",
+    "cause": "R pnorm wrapper gives any NA input precedence over NaN; the initial native CDF path incorrectly reused arithmetic first-missing precedence.",
+    "reference_fixtures_changed": false,
+    "normalization_analysis_admitted": false
+  },
+  "legacy_reference_install_attempts": [
+    {
+      "platform": "Windows",
+      "R": "4.6.1",
+      "GenomeInfoDb": "1.50.0",
+      "minfi_source": "1.40.0",
+      "setup_exit": 1,
+      "cause": "class Seqinfo is not exported by namespace GenomeInfoDb",
+      "user_analysis_executed": false,
+      "shared_libraries_updated": false
+    },
+    {
+      "platform": "Linux",
+      "R": "4.6.2",
+      "GenomeInfoDb": "1.48.0",
+      "minfi_source": "1.40.0",
+      "setup_exit": 1,
+      "cause": "class Seqinfo is not exported by namespace GenomeInfoDb",
+      "user_analysis_executed": false,
+      "shared_libraries_updated": false,
+      "existing_shared_minfi": "1.58.0",
+      "existing_shared_minfi_preserved": true
+    }
+  ],
+  "legacy_140_namespace_qualified": false,
+  "IDAT_decode_or_normalization_qualified": false,
+  "Noob_Illumina_quantile_functional_normalization_pending": true,
+  "entire_minfi_or_paper_qualified": false,
+  "new_catalog_family_credit": 0,
+  "new_source_reviews": 0,
+  "catalog_totals": {
+    "papers": 250,
+    "scoped_families": 207,
+    "native": 38,
+    "upstream": 169,
+    "reviewed_uses": 2097,
+    "pending_uses": 654,
+    "missing_labels": 230
+  },
+  "whole_goal_complete": false,
+  "required_action": "Use MinfiValues only for prepared scalar values/control summaries. Retain NA, NaN, signed zero and infinities; select later QC policies explicitly. Raw IDAT input and original minfi normalization adapters remain pending. Legacy1.40 needs a compatible separately qualified R/Bioconductor environment; do not patch its namespace, update shared libraries or silently substitute1.58. The two actual legacy setups failed before analysis. Read WARNINGS.md and the native API guide. Source/fixture pins establish integrity, not execution authenticity."
+}

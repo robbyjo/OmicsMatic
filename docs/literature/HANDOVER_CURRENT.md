@@ -1,3 +1,83 @@
+# Current checkpoint: native minfi prepared values (2026-12-01)
+
+The full250-paper implementation goal remains active and incomplete. Counts
+remain207 scoped families (38native,169upstream),2097 reviewed uses,654 pending
+and230 missing labels. This native helper adds zero family or source-review
+credit; minfi preprocessing and its three paper roles remain open. The current
+catalog authority remains `tools/literature/bolt_lmm_workflow_catalog.py`.
+
+Source commit `a25b040eddce7afdb19cc0cf00837595f5319634` adds the public Java
+`org.jlinalg.omics.methylation.MinfiValues` API and a runnable Java example.
+It implements prepared-intensity beta/M/CN arithmetic, stored RatioSet assay
+precedence, source logit/inverse-logit and detection probabilities from already
+computed channel medians/MADs. It preserves NA versus NaN, signed zeros,
+infinities, raw-M versus beta-derived-M differences and original overflow.
+See [the API guide](../minfi-native-values.md), [qualification](minfi-values-validation/QUALIFICATION.json)
+and [warnings/actions](minfi-values-validation/WARNINGS.md).
+
+All3747 original minfi1.58 reference cases pass14298 numeric/marker comparisons:
+3456 intensity cases,15 transforms,168 assay-presence cases and108 detection
+cases. All5 Java tests pass on Windows, compiled for Java17 under JDK21. All5
+native class files match the assembled245658696-byte JAR, SHA256
+bcb03d27001caf94bb2f75567271498cbb62a63b7f1d1ddfff227127f6a32ed6.
+The actual packaged Java example also passes. The original reference ran on the
+user-authorized SSH host with unchanged shared minfi1.58.0/R4.6.2; nine selected
+method/helper ASTs match the archived1.40.0 source exactly. Original method NaN
+warnings and reference-preparation coercion warnings remain explicit. The initial
+native CDF missing-marker mismatch was caught and corrected without changing
+any numeric fixture. This is no IDAT, normalization, manifest, whole-package or
+biological reproduction claim. No compiled development JAR is a release.
+
+**Legacy runtime gap:** both actual minfi1.40 installs failed before analysis
+because GenomeInfoDb no longer exports the required Seqinfo class. Windows
+used R4.6.1/GenomeInfoDb1.50.0; the SSH host used R4.6.2/GenomeInfoDb1.48.0.
+Do not repeat those combinations, silently substitute1.58, patch namespaces,
+or update shared R libraries. Existing shared1.58 remains intact. A compatible
+legacy R/Bioconductor profile, or an explicitly distinct supported modern
+profile, needs its own complete workflow qualification. The remote host has no
+Docker, Podman or Apptainer on PATH; do not infer availability. It has96 logical
+CPUs with other live work; reference checks used nice15 and single-threaded BLAS.
+Keep unrelated jobs intact. Current private reference staging is
+`/home/joehanesr/.cache/omicsmatic/minfi-reference-20261201`; remove only that
+owned stage after qualification publication and full local fixture verification.
+Local development files are under `build/tool-audit-971` until cleanup closure.
+
+## Next work toward the full goal
+
+1. Finish a real minfi preprocessing adapter using complete IDAT/cohort and
+   manifest inputs, with original Noob, control/background, quantile and
+   functional-normalization choices. Reuse the native value API for appropriate
+   full-output checks; it does not independently refit normalization. P086
+   reports1.40.0/Noob. P173 has separate450K background/control and EPIC quantile
+   roles with no reported edition. P185 selects functional normalization over
+   quantile and literally says to remove detection P<0.001; preserve that
+   contradiction pending the author recipe. No source reviews were admitted yet.
+2. Continue consolidated nf-core branch admission. Current source checks mostly
+   match historical ChIP/ATAC and RNA scientific components; differences include
+   CLI wiring and the shared container-set extension. Historical source pins
+   must not be refreshed indiscriminately. EAGER's maintained capture controller
+   still lacks a positive qualified execution; its historical SIF pins refer to
+   the removed Linux environment. Qualify exact restoration or a distinct
+   explicit provider without recreating local WSL. Its screening/ancestry roles
+   and complete FASTQ/BAM contracts remain open. Both full current-source Hi-C
+   controls are already complete; do not repeat or re-credit them.
+3. Keep the full456-label/495-provider/2751-observation cohort in scope; prioritize
+   high-impact missing tools and remaining654 semantic reviews. Cell Ranger/ARC
+   remain excluded, MaxQuant/Andromeda/MaxDIA pending with runtime analyses
+   skipped, and FINEMAP's additional terms unanswered. GATK3.8 acceptance does
+   not establish GATK3.5 permission. No release/tag or development Pages rollout.
+
+Preserve the outer45 tracked edits, all7 worktrees, four protected files,
+GenomicDeepSHAP/Cluster-Buster/GWAMA runtimes and credentials. Use
+`build/tool-audit-955/publication.py preserve`. Mandatory minfi feature cleanup
+will remove stale compiler/dependency copies, failed temporary R installation,
+reference-run outputs and private SSH staging after publication, keeping the
+committed source/fixtures and scoped failure/qualification summaries.
+
+The preceding checkpoint below is retained history.
+
+---
+
 # Current checkpoint: GCS-backed complete Hi-C controls (2026-12-01)
 
 The full 250-paper implementation goal remains incomplete. Catalog totals are
