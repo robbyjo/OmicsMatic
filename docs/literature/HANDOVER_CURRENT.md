@@ -18,6 +18,8 @@ The 510 reference files for the LDL example and 249,225 additional reference fil
 [Commands and warnings](../depict-tools.md) · [Observed comparisons](depict-rel194/QUALIFICATION.json) ·
 [Reference recovery](depict-rel194/REFERENCE-GCS.json)
 
+DEPICT cleanup recovered 21,018,750,976 bytes (21.02 GB) across Windows and Linux. The private Linux installation retains the provider, source, example and release manifest. Restore the pinned data generation before running the LDL example again. [Windows cleanup](depict-rel194/WINDOWS-CLEANUP.json) · [Linux cleanup](depict-rel194/LINUX-CLEANUP.json) · [Earlier upload-cache cleanup](depict-rel194/REFERENCE-CLEANUP.json)
+
 Run `python -B tools/literature/depict_catalog.py` to verify the current
 catalog and all 1,018 checksum entries. The preceding 2,103 primary reviews
 survive byte for byte.
