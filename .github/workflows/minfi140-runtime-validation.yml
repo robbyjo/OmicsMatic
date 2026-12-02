@@ -1,0 +1,35 @@
+name: Validate compatible original minfi 1.40 runtime
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  runtime:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout: |
+            tools/literature/minfi140
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Inspect allowed Linux Docker and complete-reference capacity
+        run: python -B tools/literature/minfi140/prepare_runtime.py --plan
+      - name: Explicit isolated installation in the exact official legacy image
+        run: >-
+          python -B tools/literature/minfi140/prepare_runtime.py
+          --out '${{ runner.temp }}/original-minfi140-runtime'
+          --allow-install --allow-download
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minfi140-runtime-${{ github.run_id }}
+          retention-days: 1
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/original-minfi140-runtime/metadata/
+            ${{ runner.temp }}/original-minfi140-runtime/RUNTIME-COMPLETED.json
