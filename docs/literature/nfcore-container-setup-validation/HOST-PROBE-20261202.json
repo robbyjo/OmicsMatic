@@ -1,0 +1,42 @@
+{
+  "recorded_utc": "2026-12-02T10:33:51.251798+00:00",
+  "system": "Linux-6.17.0-1010-gcp-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "uid": 1001,
+  "existing_tools": {
+    "java": "/usr/bin/java",
+    "python3": "/usr/bin/python3",
+    "apptainer": null,
+    "singularity": null,
+    "docker": null,
+    "podman": null,
+    "nextflow": null,
+    "go": null,
+    "rpm2cpio": null,
+    "cpio": "/usr/bin/cpio",
+    "unshare": "/usr/bin/unshare",
+    "unsquashfs": "/usr/bin/unsquashfs"
+  },
+  "probe": {
+    "argv": [
+      "/usr/bin/unshare",
+      "--user",
+      "--map-root-user",
+      "true"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "unshare: write failed /proc/self/uid_map: Operation not permitted\n"
+  },
+  "status": "SKIP3_NFCORE_RUNTIME_SETUP_AND_DEPENDENT_ANALYSES_ON_THIS_HOST",
+  "host": "joehanesr@35.245.68.177",
+  "software_downloaded_or_installed": false,
+  "namespace_policy_changed": false,
+  "WSL_created_or_enabled": false,
+  "processes_stopped": false,
+  "result_admitted": false,
+  "new_family_credit": 0,
+  "new_primary_review_credit": 0,
+  "whole_goal_complete": false,
+  "required_action": "Use an authorized host with permitted unprivileged user namespaces and the exact admitted runtime; the earlier Ubuntu22.04 CI profile is validated. Do not change host security policy or enable local WSL to make the check pass. Prepare missing extraction tools/runtime separately only where permitted. Existing original controls and their scoped qualifications are unchanged."
+}

@@ -89,6 +89,16 @@ source roles before implementation; no inferred author editions or biology.
 The previous minfi feature cleanup below is complete and must not be repeated.
 Old PID snapshots in historical checkpoints never authorize process actions.
 
+**Current nf-core host warning (2026-12-02):** the authorized native Linux host
+has no existing Apptainer/Singularity/container engine or Nextflow, and its
+unmodified `unshare --user --map-root-user true` probe fails with
+`write failed /proc/self/uid_map: Operation not permitted`. Runtime installation
+and dependent analyses are SKIP3 on this host; no software was installed or
+security policy changed. Use a permitted host such as the validated Ubuntu22.04
+runner profile, retaining exact runtime/source/image contracts. Keep WSL disabled.
+See [actual capability report](nfcore-container-setup-validation/HOST-PROBE-20261202.json).
+This adds no family/review credit and does not invalidate earlier passing controls.
+
 FINEMAP additional-license decision remains unresolved: do not download/run it.
 Cell Ranger/ARC remain excluded; MaxQuant runtime stays skipped/pending. No new
 license or sign-in question is pending. No release/tag or development literature
