@@ -10,6 +10,8 @@ The inventory still lists 225 missing tool labels.
 The latest native command, `scarches-transfer`, computes cell labels and Euclidean uncertainty from shared latent coordinates. On a public PBMC control it matched all 9,100 neighbor identities and 840 label calls from the paper-cited scArches source. P083 used these uncertainty scores. P085 and P093 used scArches for model mapping and have separate classifier requirements.
 [Command, warnings and three reviewed paper roles](../scarches-transfer.md) · [PBMC comparison](scarches-transfer/QUALIFICATION.json)
 
+The scArches build and validation cleanup recovered 1,398,935,552 bytes (1.40 GB). The complete PBMC reference generation was read back before removal. [Cleanup receipt](scarches-transfer/CLEANUP.json) · [Reference restore](scarches-transfer/REFERENCE-GCS.json)
+
 DEPICT v1 rel194 added one upstream family. P074 used gene-set enrichment,
 P162 used tissue and cell-type enrichment, and P035 reused DEPICT-derived
 annotations. The original and packaged software controls covered 10,968
