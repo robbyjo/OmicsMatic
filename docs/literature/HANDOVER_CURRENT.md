@@ -143,9 +143,20 @@ Next: resolve RC with an explicit separate provider/control and separate PIP
 semantics; qualify sparse R/source exclusions; review three existing paper
 memberships before guarded family/catalog admission. SBayesS2.0 recovery is
 separate. Keep current209-family authority and all prior reviews/raw fields.
-Current R-component cleanup follows publication; remove obsolete software
-builds/controls and verified inactive reference copies, preserve required
-provider, unique source,45 outer edits, seven worktrees and protected files.
+The R component is published at36d7c41cd9a1486c8d75846e89c966ac14962bdd;
+**per-component cleanup is complete**, with receipts published next. Linux
+removed25 bounded targets/1653722325 logical bytes/1655590912 measured free
+gain; Windows removed21 targets/1002518333 logical/1031540736 measured gain.
+Combined measured recovery2687131648bytes (2.69GB decimal). Read
+[Linux receipt](gctb205-source-audit/R-EIGEN-LINUX-CLEANUP.json) and
+[Windows receipt](gctb205-source-audit/R-EIGEN-WINDOWS-CLEANUP.json).
+All compiler/JAR/test/control copies and inactive local references are removed;
+do not expect `build/tool-audit-974/project-build` or previous remote control
+paths to exist. Rebuild source and restore exact GCS generations to NEW paths
+for further work. Required GCTB executable/libraries, source/fixtures/metadata,
+small unique local helpers,45 outer edits, seven worktrees and four older
+protected files remain unchanged. No process stopped; no user study data were
+involved. Whole GCTB/250-paper work remains active and incomplete.
 
 The previous minfi feature cleanup below is complete and must not be repeated.
 Old PID snapshots in historical checkpoints never authorize process actions.

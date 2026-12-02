@@ -76,10 +76,19 @@ Each original job audits15938 SNPs,26 blocks and79690 final numeric fields.
 Current private development workspace: `D:/projects/JLinAlg/build/fu-1/build/tool-audit-974`.
 The earlier native component cleanup removed two Linux C++ work directories
 and eight Windows diagnostic/probe/report targets after publication,1463552
-logical bytes with2715648 measured free-space gain. Current workflow controls,
-superseded builds and inactive reference copies must be retired after this
-component's final validation/publication, preserving exact GCS references,
-required providers, unique source, all45 outer edits and seven worktrees.
+logical bytes with2715648 measured free-space gain. R-eigen component
+validation/publication and cleanup are now complete:25 Linux targets and21
+Windows targets removed,2656240658 logical bytes and2687131648bytes measured
+free-space gain (2.69GB decimal). Removed compiler/JAR outputs, all disposable
+control bundles/traces, inactive local reference payloads, private control-only
+R dependencies, logs and the reproducible source ZIP were not archived.
+All68 original/derived references have verified GCS replacements. The original
+GCTB executable/libraries, exact committed fixtures/source, qualification/restore
+metadata and small unique local source helpers remain. All45 outer edits,
+seven worktrees and four protected older files are unchanged. No process was
+stopped. Read exact paths/preservation/recovery/free-space checks in
+[Linux receipt](literature/gctb205-source-audit/R-EIGEN-LINUX-CLEANUP.json) and
+[Windows receipt](literature/gctb205-source-audit/R-EIGEN-WINDOWS-CLEANUP.json).
 No original user study data were analyzed. Do not re-enable WSL. The nf-core
 container runtime is separately skipped on this host because user-namespace
 mapping is forbidden; use an allowed environment for those analyses.
