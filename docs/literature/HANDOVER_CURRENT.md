@@ -12,6 +12,8 @@ The native Visium command reproduced a published filtered matrix from raw counts
 
 **Original Space Ranger count was skipped.** The Linux host needs a licensed executable for FASTQ and image processing. P094's linked mapping script invokes Cell Ranger although the paper names Space Ranger. P165 and its GEO description report 3.0.1, while all 32 deposited matrices report 2.1.0. Keep both versions when reusing those outputs. [Runtime check and required action](visium-matrix/ORIGINAL-RUNTIME.json) · [Ten paper roles](visium-matrix/SPACERANGER-SOURCE-ROLES.json) · [Deposited matrix headers](visium-matrix/P165-MATRIX-HEADERS.json)
 
+Removing the eight Visium build, validation and download entries increased available disk space by 1,254,965,248 bytes. Each of the 13 public reference files has a verified GCS generation and a recorded SHA-256 for recovery. [Cleanup receipt](visium-matrix/CLEANUP.json)
+
 SoftImpute supports the depression study’s archived ALS wrapper, fivefold and tenfold penalty selection and fixed-penalty fits. The original tenfold fit across 100 penalties matched the study wrapper on 160 simulated participants. The native Java SVD matched direct CRAN predictions on a second panel of 5,000 participants and 15 traits. The family counts once among upstream integrations because the study’s ALS workflow uses R. For GWAS, check the output scale and read the rank and convergence warnings. The private study matrices and the original participant-level associations remain outstanding.
 [Command and required actions](../softimpute.md) · [Comparisons](softimpute/QUALIFICATION.json) · [Three study roles](softimpute/SOURCE-ROLES.json)
 
