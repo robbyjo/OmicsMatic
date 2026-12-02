@@ -34551,19 +34551,127 @@
     "name": "minfi",
     "pattern": "(?<![A-Za-z0-9_])(?:minfi)(?![A-Za-z0-9_])",
     "role": "Methylation-array preprocessing",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "No equivalent workflow identified in the current source inventory.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/MinfiToolsCli.java",
+    "coverage_note": "Original minfi1.40 methylation-array preprocessing is available through a standalone Java workflow. All six explicit original default profiles run on whole paired-IDAT cohorts: raw, Noob, Illumina-control, quantile, functional and Noob-then-quantile. The complete six-array450K and three-arrayEPIC original controls require24 original production/replay jobs and every exported assay cell; no successful prefix is admitted. The unchanged preprocessCore1.56 source uses its maintainer-supported serial build after the original threaded provider failed; this is an explicit new-analysis choice, not inferred historical build flags. Native Java audits complete axes, population and missing/nonfinite markers and all available source accessors; it does not independently refit normalization or decode IDAT probe mapping. P086 reports1.40.0/Noob; P173 and P185 editions/options remain unreported. One upstream family and three source-role reviews add no helper/native family credit. Author-specific QC recipes, whole-package functionality and biological reproduction remain open.",
     "paper_count": 3,
     "papers": [
       "P086",
       "P173",
       "P185"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "No equivalent workflow identified in the current source inventory.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/MinfiToolsCli.java",
+    "implementation_scope": "Original minfi1.40 methylation-array preprocessing is available through a standalone Java workflow. All six explicit original default profiles run on whole paired-IDAT cohorts: raw, Noob, Illumina-control, quantile, functional and Noob-then-quantile. The complete six-array450K and three-arrayEPIC original controls require24 original production/replay jobs and every exported assay cell; no successful prefix is admitted. The unchanged preprocessCore1.56 source uses its maintainer-supported serial build after the original threaded provider failed; this is an explicit new-analysis choice, not inferred historical build flags. Native Java audits complete axes, population and missing/nonfinite markers and all available source accessors; it does not independently refit normalization or decode IDAT probe mapping. P086 reports1.40.0/Noob; P173 and P185 editions/options remain unreported. One upstream family and three source-role reviews add no helper/native family credit. Author-specific QC recipes, whole-package functionality and biological reproduction remain open.",
+    "validation_note": "Original minfi1.40 methylation-array preprocessing is available through a standalone Java workflow. All six explicit original default profiles run on whole paired-IDAT cohorts: raw, Noob, Illumina-control, quantile, functional and Noob-then-quantile. The complete six-array450K and three-arrayEPIC original controls require24 original production/replay jobs and every exported assay cell; no successful prefix is admitted. The unchanged preprocessCore1.56 source uses its maintainer-supported serial build after the original threaded provider failed; this is an explicit new-analysis choice, not inferred historical build flags. Native Java audits complete axes, population and missing/nonfinite markers and all available source accessors; it does not independently refit normalization or decode IDAT probe mapping. P086 reports1.40.0/Noob; P173 and P185 editions/options remain unreported. One upstream family and three source-role reviews add no helper/native family credit. Author-specific QC recipes, whole-package functionality and biological reproduction remain open.",
+    "native_component_family_credit": 0,
+    "workflow_qualification": "docs/literature/minfi140-runtime-validation/QUALIFICATION.json",
+    "source_review_qualification": "docs/literature/minfi140-source-audit/SOURCE-REVIEW.json",
+    "paper_role_coverage": {
+      "P086": "The Noob edition is reported. The later quantile function, its exact options and confounding-CpG list are unreported; noob-quantile is an explicit software profile, not an inferred author function chain. Reference-cohort selection, CpG exclusions/variability ranking, cross-species mapping,675-overlap selection and UMAP are separate author-recipe operations.",
+      "P173": "The minfi edition and exact preprocessing/quantile function options are unreported. Original default Illumina-control, intensity/detection and quantile profiles are explicit new-analysis choices. LBC set/cohort/duplicate/call-rate and sex-chromosome selection, HELIOS scanning/sex/duplicate exclusions and the author-specific full QC recipe remain separate. Do not normalize ethnic subgroups separately when reproducing the reported HELIOS whole-cohort step.",
+      "P185": "The minfi edition, exact function arguments/control-PC count and author QC recipe are unreported. The source literally says to remove low detection p values p<0.001; retain this counterintuitive direction without reversing it. Bead-count, autosomal, SNP/cross-reactive-probe and sex-mismatch exclusions, bisulfite QC and PCA are separate operations. A default funnorm profile does not establish historical options or reproduce71 samples/678267 CpGs."
+    },
+    "paper_role_qualification": {
+      "P086": {
+        "index": 40,
+        "reported_version": "1.40.0",
+        "supporting_indices": [],
+        "reported_operations": [
+          "Human-reference Noob preprocessing",
+          "Subsequent quantile normalization; function unreported"
+        ],
+        "reported_populations": {
+          "reference_accession": "GSE109381",
+          "classes": 91,
+          "maximum_samples_per_class": 20,
+          "variable_CpGs": 15000,
+          "human_mouse_overlap_CpGs": 675
+        },
+        "use_summary": "Used minfi1.40.0/Noob to preprocess the human brain-tumor methylation reference from GSE109381. Subsequent steps excluded confounding CpGs, applied quantile normalization and selected15000 variable CpGs before comparison with mouse orthologs.",
+        "implementation_scope_note": "The Noob edition is reported. The later quantile function, its exact options and confounding-CpG list are unreported; noob-quantile is an explicit software profile, not an inferred author function chain. Reference-cohort selection, CpG exclusions/variability ranking, cross-species mapping,675-overlap selection and UMAP are separate author-recipe operations.",
+        "raw_version_reported_near_name": "1.40.0",
+        "primary_paragraph_sha256": "7c3ea28bf048c09186f69855ee3fadc8bdc697be9573128a61b3e6663d4f68af",
+        "available_runtime_profiles": {
+          "1.40.0": "exact-original-minfi140-preprocessCore156-supported-serial-v2"
+        },
+        "selected_runtime_edition": "1.40.0",
+        "reported_edition_available_in_qualified_workflow": true,
+        "new_analysis_profile_requires_explicit_choice": true,
+        "historical_author_runtime_authenticated": false,
+        "historical_author_build_flags_inferred": false,
+        "qualification": "docs/literature/minfi140-runtime-validation/QUALIFICATION.json",
+        "exact_author_recipe_qualified": false,
+        "whole_paper_reproduced": false,
+        "remaining_scope": "The Noob edition is reported. The later quantile function, its exact options and confounding-CpG list are unreported; noob-quantile is an explicit software profile, not an inferred author function chain. Reference-cohort selection, CpG exclusions/variability ranking, cross-species mapping,675-overlap selection and UMAP are separate author-recipe operations."
+      },
+      "P173": {
+        "index": 8,
+        "reported_version": null,
+        "supporting_indices": [
+          9
+        ],
+        "reported_operations": [
+          "450K background correction and normalization to controls",
+          "EPIC bead intensities/detection calling and whole-cohort quantile normalization"
+        ],
+        "reported_populations": {
+          "LBC1936_samples": 861,
+          "LBC1936_CpGs": 459310,
+          "HELIOS_samples": 2445,
+          "HELIOS_CpGs": 837722
+        },
+        "reported_detection_rule": "HELIOS marker call p<0.02; exclude probe call rates<95%.",
+        "use_summary": "Used minfi for background/control normalization of LBC1936 whole-blood450K data and bead-intensity extraction/detection calling in HELIOS EPIC data. HELIOS used whole-cohort quantile normalization, detection p<0.02 for marker calling and exclusion of probes with call rates<95%.",
+        "implementation_scope_note": "The minfi edition and exact preprocessing/quantile function options are unreported. Original default Illumina-control, intensity/detection and quantile profiles are explicit new-analysis choices. LBC set/cohort/duplicate/call-rate and sex-chromosome selection, HELIOS scanning/sex/duplicate exclusions and the author-specific full QC recipe remain separate. Do not normalize ethnic subgroups separately when reproducing the reported HELIOS whole-cohort step.",
+        "raw_version_reported_near_name": null,
+        "primary_paragraph_sha256": "b013749514287194a273a69dcb7accb52fa71014b8c8530de0449cbd51254def",
+        "available_runtime_profiles": {
+          "1.40.0": "exact-original-minfi140-preprocessCore156-supported-serial-v2"
+        },
+        "selected_runtime_edition": null,
+        "reported_edition_available_in_qualified_workflow": false,
+        "new_analysis_profile_requires_explicit_choice": true,
+        "historical_author_runtime_authenticated": false,
+        "historical_author_build_flags_inferred": false,
+        "qualification": "docs/literature/minfi140-runtime-validation/QUALIFICATION.json",
+        "exact_author_recipe_qualified": false,
+        "whole_paper_reproduced": false,
+        "remaining_scope": "The minfi edition and exact preprocessing/quantile function options are unreported. Original default Illumina-control, intensity/detection and quantile profiles are explicit new-analysis choices. LBC set/cohort/duplicate/call-rate and sex-chromosome selection, HELIOS scanning/sex/duplicate exclusions and the author-specific full QC recipe remain separate. Do not normalize ethnic subgroups separately when reproducing the reported HELIOS whole-cohort step."
+      },
+      "P185": {
+        "index": 8,
+        "reported_version": null,
+        "supporting_indices": [],
+        "reported_operations": [
+          "Compare quantile and functional normalization",
+          "Select functional normalization for subsequent analysis"
+        ],
+        "reported_populations": {
+          "input_EPIC_v1_samples": 72,
+          "retained_samples": 71,
+          "retained_CpGs": 678267
+        },
+        "literal_detection_removal_rule": "Remove low detection p values (p<0.001).",
+        "use_summary": "Compared quantile and functional normalization with minfi on EPICv1 methylation data, then selected functional normalization for subsequent analysis after exploratory methylation PCA.",
+        "implementation_scope_note": "The minfi edition, exact function arguments/control-PC count and author QC recipe are unreported. The source literally says to remove low detection p values p<0.001; retain this counterintuitive direction without reversing it. Bead-count, autosomal, SNP/cross-reactive-probe and sex-mismatch exclusions, bisulfite QC and PCA are separate operations. A default funnorm profile does not establish historical options or reproduce71 samples/678267 CpGs.",
+        "raw_version_reported_near_name": null,
+        "primary_paragraph_sha256": "e365003709007005c2df20ba27caf7de6cb194060b32f6babf8999e6356c522a",
+        "available_runtime_profiles": {
+          "1.40.0": "exact-original-minfi140-preprocessCore156-supported-serial-v2"
+        },
+        "selected_runtime_edition": null,
+        "reported_edition_available_in_qualified_workflow": false,
+        "new_analysis_profile_requires_explicit_choice": true,
+        "historical_author_runtime_authenticated": false,
+        "historical_author_build_flags_inferred": false,
+        "qualification": "docs/literature/minfi140-runtime-validation/QUALIFICATION.json",
+        "exact_author_recipe_qualified": false,
+        "whole_paper_reproduced": false,
+        "remaining_scope": "The minfi edition, exact function arguments/control-PC count and author QC recipe are unreported. The source literally says to remove low detection p values p<0.001; retain this counterintuitive direction without reversing it. Bead-count, autosomal, SNP/cross-reactive-probe and sex-mismatch exclusions, bisulfite QC and PCA are separate operations. A default funnorm profile does not establish historical options or reproduce71 samples/678267 CpGs."
+      }
+    },
+    "source_review_status": "complete-frozen-primary-source-census; scoped-original-140-default-preprocessing-qualified; author-recipes-open"
   },
   {
     "id": "interproscan",

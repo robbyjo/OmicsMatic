@@ -1,0 +1,46 @@
+{
+  "status": "PASS_RENDERED_MINFI_CATALOG_PRIMARY_ROLES_AND_CURRENT_REMEDIES",
+  "browser": "151.0.7922.34",
+  "checks": [
+    "All250 papers and current208-family counts render; minfi remedies precede collapsed intact catalog history",
+    "minfi is one upstream family;170 upstream,6 remaining method overlaps and229 missing labels match complete inventory",
+    "Three distinct minfi roles preserve reported/unreported editions, full supporting methods and literal QC directions",
+    "All38 native families and the preceding BOLT-LMM family and its unreported-edition limitation remain available",
+    "Mobile dark catalog has no horizontal overflow and displays exact-runtime, skip and failure remedies first",
+    "Mobile warnings show actionable SKIP3/FAIL2 and explicit serial-provider remedies before collapsed history"
+  ],
+  "screenshots": [
+    "catalog-desktop.png",
+    "catalog-mobile-dark.png",
+    "warnings-mobile-dark.png"
+  ],
+  "paper_tool_labels": {
+    "10.1038/s41588-025-02419-4": "minfi\nreported 1.40.0",
+    "10.1016/j.ajhg.2024.11.012": "minfi",
+    "10.1016/j.ajhg.2024.10.017": "minfi"
+  },
+  "console_errors": [],
+  "source_files": {
+    "site/literature-review.html": {
+      "bytes": 8101382,
+      "sha256": "3bafd2dab98c63d81e067967973593be5148bc73ec196001aa7e3f38e0c84634"
+    },
+    "site/literature-warnings.html": {
+      "bytes": 690139,
+      "sha256": "1b6ff0ed84ebf0c560b3ca62e30d68603338ff50adf18bc11cb890644fc098eb"
+    },
+    "tools/literature/minfi140/check_catalog_ui.cjs": {
+      "bytes": 9144,
+      "sha256": "74b4dd5f7471ece0e848b31370aaa65dd0700044f7d1b641820f810d73e6eb8e"
+    }
+  },
+  "original_runtime_reexecuted": false,
+  "new_family_credit": 0,
+  "whole_goal_complete": false,
+  "visual_review": "Desktop and mobile images inspected. Current required actions are fully visible and the accessible theme label no longer overlaps collapsed history.",
+  "development_corrections": [
+    "The initial row selector expected whitespace after minfi, but BR textContent joins the following reported-version label. The maintained selector now matches the name prefix and separately asserts the exact visible reported/unreported edition. No paper data changed.",
+    "A pre-existing header span reused skip-link styling and visibly covered mobile history. The current report style visually hides only that accessible label span; the select keeps its aria-label and the actual skip link is unchanged."
+  ],
+  "screenshots_disposition": "Disposable software validation images; inspected before cleanup. Rerun the maintained script to regenerate."
+}

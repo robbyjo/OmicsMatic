@@ -1,10 +1,27 @@
 # Original minfi 1.40 preprocessing
 
-**Development qualification is pending.** Do not treat this source adapter as
-an admitted minfi family or a reproduced paper. The native prepared-value API
-has a separate [qualified scope](minfi-native-values.md). Current original
-runtime/control trials and their failures are recorded under
-[literature/minfi140-runtime-validation](literature/minfi140-runtime-validation).
+**Qualified scoped original preprocessing; author recipes remain open.**
+The [complete original-control qualification](literature/minfi140-runtime-validation/QUALIFICATION.json)
+passed24 production/replay jobs on all six450K and threeEPIC arrays, with
+628503570 scanned assay cells and132308334 native accessor comparisons.
+All12 producing-JAR portable verifications passed. This is no independent
+normalization refit, whole-package, author-cohort or biological validation.
+The native prepared-value API has its separate
+[qualified scope](minfi-native-values.md). Read the
+[catalog roles and remaining work](minfi-catalog.md).
+
+The embedded bridge README retains the producing source0fdebb90 snapshot,
+written before the control run finished. This guide and its linked qualification
+provide the current status; pending language in that embedded record is historical.
+
+**Original warnings require review:** embedded-NUL IDAT strings, inferred-sex
+inconsistency and source NA/NaN/Inf values remain visible and unchanged.
+Upstream warns preprocessQuantile has only been tested with preprocessRaw;
+the explicit Noob-to-quantile chain's execution pass does not establish its
+statistical suitability or the unreported P086 quantile function. Review method
+choice before using that chain. Original EPIC genomic profiles output865859
+probes from866836 raw probes through source mapping; all arrays/raw probes were
+supplied, and source output populations remain explicit.
 
 Use an allowed x86_64 Linux host with an existing Docker daemon, Python3.12 and
 Java17+. Keep local WSL disabled. Preparation installs into a new private
@@ -91,7 +108,7 @@ the study's policy; software validation outputs remain disposable after use.
 The original pthread-enabled preprocessCore1.56 build failed in both complete
 cohorts with pthread_create error22 during quantile/functional normalization.
 Raw, Noob and Illumina-control profiles passed twelve complete original jobs
-including fresh replay; this supplies no whole-minfi family credit. The next
+including fresh replay; this supplies no whole-minfi family credit. The qualified
 explicit provider keeps minfi1.40 and the dependency source unchanged, compiling
 preprocessCore1.56 with its upstream-supported `--disable-threading` option.
 Preparation records the exact archive, configure flag and resulting library,
