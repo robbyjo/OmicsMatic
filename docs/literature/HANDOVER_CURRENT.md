@@ -34,8 +34,9 @@ full SHA256/MD5/CRC readback under the exact authorized
 Runner `/home/joehanesr/.cache/omicsmatic/azimuth051-runner-20261202`.
 Current producing `omicsmatic-azimuth051-v2.jar` has the SHA above.
 The whole31021-cell PBMC production `runs/pbmc-produce-v2` completed its outer
-native admission. Fresh replay `runs/pbmc-replay-v2` is running: JavaPID1239578,
-start_ticks131787087,owner1001; local waiting session88598. Complete272867-cell
+native admission. Fresh replay `runs/pbmc-replay-v2` completed exit0; all exported numeric values,
+axes and labels matched exactly. Its retired JavaPID1239578,
+start_ticks131787087,owner1001; local wait88598 is terminal. Complete272867-cell
 liver production `runs/liver-produce-v2` is running: JavaPID1200297,
 start_ticks131729923,owner1001; RPID1205401,start_ticks131737801. Local combined
 production wait25735 has already reported PBMC exit0 and still waits for liver.
@@ -58,7 +59,8 @@ Original feature-intersection, score-feature-name sanitation, absent-layer,
 key, reference-model and UMAP-neighbour warnings remain original source outputs.
 Unexpected nonfinite final scores/projections withhold completion.
 
-Next: finish current productions and fresh whole-query replay pairs; qualify the
+Next: finish liver production and its fresh whole-query replay; the current
+PBMC counts-profile pair is complete. Qualify the
 trusted-Seurat input branch or explicitly retain it as pending; perform actual
 producing-JAR portable verification and meaningful refusal/corruption contracts.
 Only complete controls may support a new family authority extending minfi:
@@ -70,7 +72,14 @@ push authorized task changes nonforce to robbyjo/OmicsMatic main, then finish
 mandatory feature cleanup with exact targets, ownership/Git/worktree/reparse
 checks and measured free-space receipt. Do not start the next feature first.
 
-Cleanup is pending for the active Azimuth feature: retain required provider and
+Intermediate component cleanup is complete: Linux removed five verified obsolete
+preparation/cache paths(2582262289 logical bytes), with2598621184 measured
+free-space gain; Windows removed11 explicit temporary targets/184 files, with
+3866624 measured free-space gain. The original runtime binding passed complete
+before/after verification, all archive generations still matched their prior full
+GCS readback and no process was stopped. Read the Linux/Windows INTERMEDIATE-CLEANUP
+receipts in the current runtime-validation folder. Full end-of-feature cleanup
+remains pending for the active Azimuth feature: retain required provider and
 active inputs/JARs; remove verified obsolete compiler/test/log/archive/query
 stages after their replacements are validated and published. Software control
 outputs are disposable; do not archive obsolete builds as scientific evidence.

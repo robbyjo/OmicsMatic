@@ -1,0 +1,54 @@
+{
+  "status": "PASS_INTERMEDIATE_AZIMUTH_SOFTWARE_STAGE_RETIREMENT_ONLY",
+  "recorded_utc": "2026-12-02T09:04:49.656279+00:00",
+  "removed": [
+    {
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-queries-20261202",
+      "files": 5,
+      "logical_bytes": 1521185870
+    },
+    {
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/native-build",
+      "files": 6466,
+      "logical_bytes": 241059758
+    },
+    {
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/package-cache/BSgenome.Hsapiens.UCSC.hg38_1.4.5.tar.gz",
+      "files": 1,
+      "logical_bytes": 731245539
+    },
+    {
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/package-cache/EnsDb.Hsapiens.v86_2.99.0.tar.gz",
+      "files": 1,
+      "logical_bytes": 78178992
+    },
+    {
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/package-cache/JASPAR2020_0.99.10.tar.gz",
+      "files": 1,
+      "logical_bytes": 10592130
+    }
+  ],
+  "logical_bytes_removed": 2582262289,
+  "free_bytes_before": 1921009332224,
+  "free_bytes_after": 1923607953408,
+  "measured_free_space_delta": 2598621184,
+  "full_original_runtime_binding_verified_before_and_after": true,
+  "accessible_user_process_descriptors_checked": true,
+  "no_process_stopped": true,
+  "source_recovery": {
+    "source_commit": "2353a9e5c3ccdfbadc762be31fb54efa026fc6f2",
+    "failed_query_stage": "Every file byte-matched current complete queries-v2 stage before retirement",
+    "references": "Complete immutable generations in BIOC-REFERENCE-GCS.json; current generation metadata matched full-readback receipt before deletion",
+    "GSL": "Unmodified source archive/lock and required installed native/gsl-2.8 runtime retained"
+  },
+  "retained": [
+    "all active complete queries-v2 counts RDS",
+    "all active mapping/homology reference payloads",
+    "current and previous producing JARs needed until replacement qualification",
+    "current original production/replay outputs",
+    "all private installed R/GSL files and every shared library",
+    "unrelated processes and all other project stages"
+  ],
+  "whole_feature_complete": false,
+  "whole_goal_complete": false
+}

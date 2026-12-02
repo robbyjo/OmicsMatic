@@ -28,7 +28,8 @@ generation in those receipts, then verify the complete declared SHA256/size.
 Do not change generations silently.
 
 The current whole-PBMC count profile has completed one original production and
-native audit; its fresh replay and whole liver production remain pending.
+native audit; its fresh replay also passed all exported numeric/axis/label comparisons.
+Whole liver production and the remaining qualification checks stay pending.
 The explicit original Seurat constructor records21 liver underscore-to-dash
 feature changes and proves every numeric slot/cell unchanged. No custom repair
 or cell filtering occurs. Mapping-model L1 populations8(PBMC)/9(liver) differ
@@ -70,3 +71,8 @@ nonfinite final scores/projections withhold completion while their original
 bytes/warnings remain retained. Actual study results require their producing JAR.
 
 No release, tag or development literature Pages publication is part of this work.
+
+Intermediate cleanup removed verified obsolete stages/caches, recovering
+2598621184 measured bytes on Linux and3866624 bytes on Windows. No process
+was stopped; complete runtime binding, all outer changes and protected files
+remain intact. Full feature cleanup will follow complete validation/publication.
