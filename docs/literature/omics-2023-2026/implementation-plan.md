@@ -1,3 +1,17 @@
+# BEDTools genome coverage and paper methods
+
+250 papers · 213 validated tool families (40 native, 173 upstream) · 2,241 reviewed uses · 512 pending uses · 224 missing labels.
+
+Native Java genomecov produces bedGraph, per-base depth and histograms. Seven papers name genomecov or genomeCoverageBed and an eighth describes per-base depth without naming the subcommand.
+
+**Warnings and required actions**
+
+Confirm the assembly, coordinate convention and scale denominator. Apply the study's alignment filters before calculating depth. Check WARNINGS.md for empty coverage or invalid inputs.
+
+[Command and controls](../../bedtools-genomecov.md)
+
+---
+
 # SAMtools coordinate merge and paper review
 
 250 papers · 213 validated tool families (40 native, 173 upstream) · 2,199 reviewed uses · 553 pending uses · 224 missing labels.
@@ -711,7 +725,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | Seurat | 49 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |
 | UMAP | 47 | upstream-adapter-validated | UMAP via umap-learn 0.5.12; supplied PCA coordinates; real seeded CLI fixture validated |
 | Cell Ranger | 44 | excluded-by-user | Excluded from implementation at the user's explicit request on 2026-10-26 after reviewing the restricted 10x license. No Cell Ranger, ARC or ATAC runtime was downloaded, installed or executed. Its 44 source roles remain catalogued, with GEX, ARC, ATAC, mkfastq-only, reused resources and downstream analyses distinguished. This exclusion is not an implemented integration or a failed scientific result. No installation action is required; leave the tool skipped unless the user explicitly reopens it. See CELLRANGER_SOURCE_REVIEW.md. |
-| BEDTools | 43 | native-subset-validated | Intersection, merge, subtraction, union coverage; canonical headered TSV, half-open coordinates |
+| BEDTools | 44 | native-subset-validated | No equivalent workflow identified in the current source inventory.. Native Java genomecov produces bedGraph, per-base depth and histograms. Seven papers name genomecov or genomeCoverageBed and an eighth describes per-base depth without naming the subcommand. |
 | LDSC | 41 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |
 | BWA | 38 | upstream-adapter-validated | BWA 0.7.19-r1273 index, MEM and backtrack aln/samse/sampe with explicit seeds, sample/RG and paired inputs. Unmodified upstream source built privately on Windows with a pinned MSYS2 toolchain. Known coordinates, strands, qualities, pairs and split-read reporting validated. BWA-MEM2 is a separate missing implementation; old-version and complete study-pipeline parity remain open |
 | Ensembl VEP | 38 | existing-adapter | Scope limited to the existing adapter, lookup or export; upstream software is not bundled. |

@@ -21,8 +21,13 @@ final class GenomicIntervalCli {
     static int run(String[] arguments, PrintStream output, PrintStream error) {
         if (Arrays.asList(arguments).contains("--help")) { output.println(help()); return 0; }
         try {
-            Map<String, String> o = options(arguments, Set.of("method", "input", "mask", "genome-build", "out", "same-strand", "max-gap", "min-fraction-a", "min-fraction-b"));
+            Set<String> intervalOptions = Set.of("method", "input", "mask", "genome-build", "out", "same-strand", "max-gap", "min-fraction-a", "min-fraction-b");
+            var allowed = new HashSet<>(intervalOptions);
+            allowed.addAll(GenomeCoverageCli.OPTIONS);
+            Map<String, String> o = options(arguments, allowed);
             String method = required(o, "method");
+            if (method.equals("genomecov")) return GenomeCoverageCli.run(o, output, error);
+            for (String key : o.keySet()) if (!intervalOptions.contains(key)) throw new IllegalArgumentException("Unknown option: --" + key);
             if (!Set.of("intersect", "merge", "subtract", "coverage").contains(method)) throw new IllegalArgumentException("Unknown interval method");
             if (required(o, "genome-build").isBlank()) throw new IllegalArgumentException("Require declared genome assembly");
             boolean stranded = bool(o, "same-strand", false);
@@ -89,6 +94,12 @@ final class GenomicIntervalCli {
     }
 
     static String help() { return """
+        intervals --method genomecov --input features.bed --sizes chrom.sizes --genome-build ASSEMBLY --out NEW_DIR
+          SAM/BAM use their sequence dictionary. CRAM also requires --reference LOCAL.fa with its .fai.
+          --report hist|bg|bga|d|dz; --scale NUMBER for bedGraph or per-base output; --max-depth INTEGER.
+          --strand +|-; --split true; --end 3|5. Alignment options include --count-deletions true,
+          --paired-fragment true, --fragment-size N and --flip-mate2-strand true.
+          Output is histogram.tsv, coverage.bedgraph or depth.tsv. BED input is ordinary headerless BED.
         intervals --method intersect|merge|subtract|coverage --input intervals.tsv --genome-build ASSEMBLY --out NEW_DIR
           [--mask intervals.tsv] [--same-strand true|false]
         Headered TSV: chrom,start,end,id [strand]; zero-based half-open, nonempty intervals, unique IDs.

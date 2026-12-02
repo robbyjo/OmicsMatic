@@ -1,3 +1,17 @@
+# BEDTools genome coverage and paper methods
+
+250 papers · 213 validated tool families (40 native, 173 upstream) · 2,241 reviewed uses · 512 pending uses · 224 missing labels.
+
+Native Java genomecov produces bedGraph, per-base depth and histograms. Seven papers name genomecov or genomeCoverageBed and an eighth describes per-base depth without naming the subcommand.
+
+**Warnings and required actions**
+
+Confirm the assembly, coordinate convention and scale denominator. Apply the study's alignment filters before calculating depth. Check WARNINGS.md for empty coverage or invalid inputs.
+
+[Command and controls](../../bedtools-genomecov.md)
+
+---
+
 # SAMtools coordinate merge and paper review
 
 250 papers · 213 validated tool families (40 native, 173 upstream) · 2,199 reviewed uses · 553 pending uses · 224 missing labels.
@@ -722,7 +736,7 @@ Nature · 2024-12-18 · [DOI](https://doi.org/10.1038/s41586-024-08515-5) · [Pr
 | ADMIXTURE | Estimated ancestry-component proportions for ancient human individuals using continental reference populations and, separately, Indigenous American reference populations; both panel analyses selected K=5 by minimum cross-validation error. | Methods / Human ancestry analyses |
 | AdmixturePlotter | Used AdmixturePlotter alongside ADMIXTURE to compare cross-validation errors and handle ancestry-component results for continental and Indigenous-American panels, both reporting K=5. | Methods / Human ancestry analyses |
 | BEAST | Bayesian phylogenetic inference and divergence analysis. | Methods / Molecular dating |
-| BEDTools | Genomic interval manipulation and overlap. | Methods / Virulence factor analysis |
+| BEDTools | The authors summarized the fraction of each investigated gene covered and plotted the gene-level results. | Methods / Virulence factor analysis |
 | BWA | Mapped preprocessed ancient-DNA shotgun/capture reads to GRCh37 with BWA 0.7.12 and seed length 32 inside nf-core/eager. | Methods / Human ancestry analyses |
 | HOPS | Used the HOPS workflow to assess pathogen candidates from MALT screening and damage-related profiles. Candidates with too few reads to assess remained unassessable; this did not establish absence. | Methods / Computational screening for T. pallidum DNA |
 | MALT | Used MALT within eager/HOPS for ancient-pathogen screening against a stated 2017 database. Separately built a 91-spirochete custom index and screened 36214 sequencing datasets with MALT 0.5.2, BlastN/SemiGlobal, identity 90%, up to 25 alignments per query and 100000 per reference, followed by target extraction and a separate bacterial rescreen. | Methods / Computational screening for T. pallidum DNA |
@@ -743,7 +757,7 @@ Nature · 2025-12-17 · [DOI](https://doi.org/10.1038/s41586-025-09890-3) · [Pr
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | Avocado | Reused downloaded Avocado-imputed epigenomic P-value tracks from the 4D Nucleome portal for comparisons with SPIN states. | Methods / Processing other epigenomic data |
-| BEDTools | Genomic interval manipulation and overlap. | Methods / GAM methods and data processing / GAM data window calling and sample quality control |
+| BEDTools | BEDTools measured signal across genomic bins, intersected binding sites with cell-type-specific boundaries and shuffled initiation zones within replication-timing strata. Other comparisons summarized insulation, accessibility and expression signal at the zones. | Methods / GAM methods and data processing / GAM data window calling and sample quality control |
 | Bowtie 2 | Mapped GAM-library reads to GRCh38/hg38 using Bowtie 2 2.3.4.3 defaults; nonunique reads, MAPQ below 20 and PCR duplicates were excluded afterward. | Methods / GAM methods and data processing / GAM data sequence alignment |
 | cooltools | Chromosome conformation analysis. | Methods / Compartment analysis |
 | CrossMap | Genome-assembly coordinate conversion with format-specific interval, alignment and variant handling. | Methods / Consensus chromatin-state annotations for H1 and HFFc6 cells |
@@ -768,7 +782,7 @@ Nature · 2023-12-20 · [DOI](https://doi.org/10.1038/s41586-023-06872-1) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BEDTools | Genomic interval manipulation and overlap. | Methods / Single-cell Repli-seq read alignment and quality control filtering |
+| BEDTools | The authors used bamtobed to extract read coordinates and intersect to count reads in contiguous 50-kb windows in two procedures. | Methods / Single-cell Repli-seq read alignment and quality control filtering |
 | Bowtie 2 | Mapped sequencing reads to mm10 with Bowtie 2 2.3.5 local alignment, before SAMtools duplicate marking/MAPQ selection and BEDTools genomic-bin counting. | Methods / Single-cell Repli-seq read alignment and quality control filtering |
 | Cutadapt | Adapter trimming. | Methods / Analysis of public chromatin datasets |
 | DESeq2 | Used DESeq2 1.34.0 to compare ATAC-seq accessibility in 50-kb bins between alpha-amanitin-treated and untreated samples, retaining bins with adjusted P<0.05. The same analysis describes CPM/log-transformed profiles separately. | Methods / Analysis of public chromatin datasets |
@@ -817,7 +831,7 @@ Nature · 2026-09-23 · [DOI](https://doi.org/10.1038/s41586-026-11053-x) · [Pr
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | BCFtools | Variant manipulation, calling, normalization and filtering. | Methods / MPRA design / Library design |
-| BEDTools | Genomic interval manipulation and overlap. | Methods / MPRA design / Library design |
+| BEDTools | BEDTools, VCFtools and BCFtools were named together for analyses conducted primarily on GRCh37. UCSC liftOver handled changes of assembly. | Methods / MPRA design / Library design |
 | Bowtie 2 | Aligned paired-end chondrocyte ATAC-seq/CUT&Tag reads to GRCh38 using Bowtie 2 2.5.1 very-sensitive alignment with dovetail allowed and insert bounds 0 to 700, before Picard duplicate removal and MACS3 peaks. | Methods / Chondrocyte ATAC-seq and CUT&Tag |
 | DESeq2 | Tested expression differences using a DESeq2 likelihood-ratio model including cell condition and species. Repeated analysis after aligning to human and ape references, adjusted P values by BH and described fold-change shrinkage. Cross-reference agreement and direction filters selected final genes. | Methods / Identification of gene expression differences |
 | fastp | Removed adapters and described quality trimming of 80-bp paired-end ATAC-seq/CUT&Tag reads with fastp 1.0.1 defaults before Bowtie2 mapping. | Methods / Chondrocyte ATAC-seq and CUT&Tag |
@@ -911,7 +925,7 @@ Nature · 2026-09-23 · [DOI](https://doi.org/10.1038/s41586-026-11048-8) · [Pr
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | BAMscale | Generated reads-per-million-normalized coverage tracks for END-seq visualization/downstream analysis using BAMscale. | Methods / END-seq analysis |
-| BEDTools | Genomic interval manipulation and overlap. | Methods / END-seq analysis |
+| BEDTools | The authors converted BAM files to BED, intersected END-seq peaks with simple repeats and intersected tumor junctions with TA-rich repeats. | Methods / END-seq analysis |
 | Bowtie 2 | Short-read alignment. | Methods / END-seq analysis |
 | BWA | Aligned DLP+ single-cell whole-genome reads with BWA-MEM as part of Mondrian processing within Isabl, before joint DeStruct structural-variant analysis. | Methods / Direct library preparation |
 | DeStruct | Called structural variants jointly across four DLP+ populations with DeStruct, then retained sample-specific events and required at least three supporting reads outside specified amplicon chromosomes. | Methods / Direct library preparation |
@@ -944,7 +958,7 @@ Nature · 2024-12-18 · [DOI](https://doi.org/10.1038/s41586-024-08333-9) · [Pr
 | AlphaFold | Used predicted protein structures in the study's structural analysis. | Methods / Bioinformatics / Protein structure visualization |
 | APBS | Calculated protein electrostatic surface charge with the APBS plugin in PyMOL after separate structure prediction and alignment steps. | Methods / Bioinformatics / Protein structure visualization |
 | BEDOPS | Converted signal from WIG to BED with wig2bed and used bedmap to quantify RPGC-normalized tag density in 301-base windows around MACS2 summits. | Methods / Bioinformatics / Read density analysis |
-| BEDTools | Genomic interval manipulation and overlap. | Methods / Bioinformatics / ChIP–seq peak calling |
+| BEDTools | One-base Micro-C junctions became a genomecov bedGraph. Other analyses excluded blacklist overlaps, extended summits, measured Jaccard similarity, merged labeled peaks, found nearby peaks and extracted foreground and background sequences. | Methods / Bioinformatics / ChIP–seq peak calling |
 | Bowtie 2 | Short-read alignment. | Methods / Bioinformatics / Sequencing data processing and alignment |
 | CentriMo | Used CentriMo after MEME/DREME discovery to check whether the enriched motifs were centrally enriched relative to the described background sequences. | Methods / Bioinformatics / Motif discovery |
 | Cutadapt | Adapter trimming. | Methods / Bioinformatics / Sequencing data processing and alignment |
@@ -1143,7 +1157,7 @@ Nature · 2025-12-10 · [DOI](https://doi.org/10.1038/s41586-025-09866-3) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BEDTools | Genomic interval manipulation and overlap. | Methods / Pathway enrichment analysis of GWAS and LoF top hits / Clumping of GWAS top variants. |
+| BEDTools | The closest module assigned lead variants to an overlapping gene or to a gene with the nearest transcription start or end. The authors separately excluded HLA genes. | Methods / Pathway enrichment analysis of GWAS and LoF top hits / Clumping of GWAS top variants. |
 | Bowtie 2 | Short-read alignment. | Methods / Linkage disequilibrium score regression |
 | clusterProfiler | Used enrichGO and enricher to compare GO and Hallmark enrichment among MCH GWAS and loss-of-function hits, with GO sets of 20–2,000 genes. Also tested the top 200 Perturb-seq genes using genes expressed in K562 cells as background. | Methods / Pathway enrichment analysis of GWAS and LoF top hits / Pathway enrichment analysis. |
 | FlashPCA | Genetic principal components. | Methods / LoF burden test in the All of Us cohort |
@@ -1198,7 +1212,7 @@ Nature · 2024-12-12 · [DOI](https://doi.org/10.1038/s41586-024-08420-x) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BEDTools | Genomic interval manipulation and overlap. | Methods / Neanderthal ancestry |
+| BEDTools | The study overlapped inferred Neanderthal segments with the shared intervals of published Neanderthal and Denisovan ancestry deserts. | Methods / Neanderthal ancestry |
 | Bowtie 2 | Short-read alignment. | Methods / Y-chromosome and phenotypes |
 | BWA | DNA read alignment. | Methods / DNA extraction and sequencing |
 | GATK | Realigned indels with GATK 1.3-14 before error-profile-aware genotype calling of high-coverage ancient genomes with snpAD; subsequent site/depth/coverage and repeat filters were separate. | Methods / Data processing, general filters and genotyping |
@@ -1311,7 +1325,7 @@ Nature · 2024-12-11 · [DOI](https://doi.org/10.1038/s41586-024-08314-y) · [Pr
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | bcl2fastq | Generated CUT&RUN FASTQ files with bcl2fastq 2.19 and the explicit --minimum-trimmed-read-length 8 setting. | Methods / CUT&RUN analysis |
-| BEDTools | Genomic interval manipulation and overlap. | Methods / CUT&RUN analysis |
+| BEDTools | The authors converted paired BAM reads to BEDPE, filtered same-chromosome short pairs and used genomecov -bg to generate input tracks for SEACR. | Methods / CUT&RUN analysis |
 | Bowtie 2 | Short-read alignment. | Methods / CUT&RUN analysis |
 | BWA | DNA read alignment. | Methods / ChIP–seq analysis |
 | Cell Ranger | Counted Perturb-seq GEX, guide and antibody libraries using cellranger count v7.1.0, expect-cells=45000 and chemistry=SC5P-R2; aggr combined counts across wells. | Methods / Perturb-seq analysis |
@@ -1349,7 +1363,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06842-7) · [Pr
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | BCFtools | Variant manipulation, calling, normalization and filtering. | Methods / Analysis of STRs |
-| BEDTools | Genomic interval manipulation and overlap. | Methods / Analysis of large CNVs |
+| BEDTools | BEDTools intersect required full containment of the gene interval in a CNV with an overlap fraction of 1.0. | Methods / Analysis of large CNVs |
 | BWA-MEM2 | Mapped matched Illumina short-read libraries to hg38 and T2T-chm13 with BWA-MEM2 2.2.1 and -Y, using sex-specific reference genomes while comparing long-read mappings separately. | Methods / Alignment to reference genome |
 | Guppy | Nanopore basecalling; distinguish the fish name. | Methods / ONT data processing |
 | minimap2 | Mapped ONT reads with minimap2 2.22 using -x map-ont -a --secondary=no --MD to sex-specific XY/XO hg38 or T2T-CHM13 references. | Methods / Alignment to reference genome |
@@ -1529,7 +1543,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06824-9) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BEDTools | Genomic interval manipulation and overlap. | Methods / Identification of reproducible peak sets in each cell cluster |
+| BEDTools | The authors combined peaks across cell clusters and used shuffleBed to select genomic background regions outside DNase-hypersensitive sites. | Methods / Identification of reproducible peak sets in each cell cluster |
 | BWA | DNA read alignment. | Methods / Processing and alignment of sequencing reads |
 | ChIPseeker | Used ChIPseeker 1.34.1 for the genomic-location strategy linking TE-derived candidate cis-regulatory elements to genes within 3 kb flanking regions; cCRE-gene correlation was a separate strategy. | Methods / TE analysis |
 | clusterProfiler | Performed GO enrichment with analysis-specific background genes, Fisher exact P values and BH multiple-comparison correction. | Methods / GO enrichment |
@@ -1595,7 +1609,7 @@ Nature · 2026-09-02 · [DOI](https://doi.org/10.1038/s41586-026-10987-6) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BEDTools | Genomic interval manipulation and overlap. | Methods / PLAC-seq library creation and analysis |
+| BEDTools | The authors merged H3K4me3 anchors, classified regulatory elements by shared or exclusive overlap, linked accessible VISTA elements to genes and filtered variants against accessible regions. | Methods / PLAC-seq library creation and analysis |
 | Bismark | Bisulfite sequencing alignment and methylation calling. | Methods / WGBS library creation and analysis |
 | Bowtie 2 | Short-read alignment. | Methods / WGBS library creation and analysis |
 | BWA | DNA read alignment. | Methods / PLAC-seq library creation and analysis |
@@ -1637,7 +1651,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06823-w) · [Pr
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | ALLCools | Methylome datasets, clustering, integration and differential methylation. | Methods / Mapping and preprocessing |
-| BEDTools | Genomic interval manipulation and overlap. | Methods / Mapping and preprocessing |
+| BEDTools | BEDTools created 100-kb genome windows. ALLCools counted methylated and total observations per window. | Methods / Mapping and preprocessing |
 | cisTarget | Applied recovery-curve cisTarget motif enrichment to cluster hypo-DMRs, normalized motif AUC against the motif collection, and selected motifs with AUC>0.01 and NES>3. | Methods / TF motif enrichment |
 | Cluster-Buster | Clustered DNA motif scanning. | Methods / TF motif enrichment |
 | Leiden | Grouped observations into communities using a neighborhood graph. | Methods / Integration between snmC-seq, epi-retro-seq and scRNA-seq |
@@ -1771,7 +1785,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06819-6) · [Pr
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | ALLCools | Methylome datasets, clustering, integration and differential methylation. | Methods / Methylome clustering |
-| BEDTools | Genomic interval manipulation and overlap. | Methods / Droplet paired-tag / Identification of human level 1 (tissue conserved) and level 2 (cell type conserved) CREs |
+| BEDTools | The authors intersected orthologous intervals with human elements to define conservation and used multicov to count reads at peaks and nearby 4-kb windows. | Methods / Droplet paired-tag / Identification of human level 1 (tissue conserved) and level 2 (cell type conserved) CREs |
 | Bismark | Bisulfite sequencing alignment and methylation calling. | Methods / Data preprocessing / Mapping and quality control of snm3C-seq data |
 | Bowtie 2 | Short-read alignment. | Methods / Data preprocessing / Mapping and quality control of snm3C-seq data |
 | Cell Ranger | Used cellranger-arc for multiome processing and sense intronic/exonic RNA UMI matrices. Separately, paired-tag libraries used ARC v2.0.0 mkfastq, ATAC v2.0.0 for DNA and GEX v6.1.2 for RNA, followed by manual barcode pairing. | Methods / 10x multiome sequence data processing and clustering |
@@ -1922,7 +1936,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06805-y) · [Pr
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | ALLCools | Merged ALLC profiles, built BaseDS tensors and called differential methylation. | Methods / Cluster-level DNA methylome analysis |
-| BEDTools | Merged adjacent/overlapping DMR calls into a non-overlapping catalogue. | Methods / Cluster-level DNA methylome analysis |
+| BEDTools | The study merged overlapping or bookended differentially methylated regions using merge -d 0 before downstream analysis. | Methods / Cluster-level DNA methylome analysis |
 | Bismark | Mapped bisulfite reads in single-cell methylome/chromatin-contact workflows. | Methods / Mapping and primary QC |
 | Bowtie 2 | Provided short-read alignment within the bisulfite-mapping pipeline. | Methods / Mapping and primary QC |
 | cemba-data / YAP | Ran the YAP single-cell methylome/chromatin-contact mapping pipeline. | Methods / Mapping and primary QC |
@@ -2003,7 +2017,7 @@ Nature · 2023-12-12 · [DOI](https://doi.org/10.1038/s41586-023-06936-2) · [Pr
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | bcl2fastq | Demultiplexed sequencing reads using bcl2fastq 2.20 before Trim Galore and custom-reference bwa-mem2 processing. | Methods / OmniATAC-seq |
-| BEDTools | Genomic interval manipulation and overlap. | Methods / Motif annotation |
+| BEDTools | BEDTools merged overlapping Cluster-Buster motif hits and generated 500-bp windows every 50 bp across dm6. | Methods / Motif annotation |
 | BWA-MEM2 | Mapped trimmed reads to custom hg38 augmented with integrated sequences as extra chromosomes using BWA-MEM2 2.2.1, before SAMtools cleanup and deepTools RPGC tracks. | Methods / OmniATAC-seq |
 | cisTarget | Compared TF-Modisco patterns with the cisTarget motif collection using Tomtom to identify similar TF binding sites. | Methods / Motif annotation |
 | Cluster-Buster | Clustered DNA motif scanning. | Methods / Motif annotation |
@@ -2037,7 +2051,7 @@ Nature · 2023-12-12 · [DOI](https://doi.org/10.1038/s41586-023-06905-9) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BEDTools | Genomic interval manipulation and overlap. | Methods / Deep learning sequence-to-accessibility models / Prediction on full Drosophila genome |
+| BEDTools | The authors generated 1,001-bp windows at 20-bp intervals across dm6 and extracted the corresponding FASTA sequences. | Methods / Deep learning sequence-to-accessibility models / Prediction on full Drosophila genome |
 | DeepSTARR | Sequence-based neural prediction of regulatory activity. | Methods / Deep learning sequence-to-accessibility models / Model architecture and training |
 | MACS | Called tissue pseudobulk Drosophila sci-ATAC peaks with MACS2 using no model, keep all duplicates, extension 200, shift -100, fly effective-genome shortcut and bedGraph output. | Methods / Processing of pseudo-bulk DNA accessibility data |
 | Tomtom | Matched TF-Modisco-derived PWMs to the linked motif-clustering database with tomtom -dist kullback -motif-pseudo 0.1 -text -min-overlap 1. The upstream patterns were trimmed at flanking information content below 0.4. | Methods / Deep learning sequence-to-accessibility models / Motif discovery using TF-Modisco |
@@ -2137,7 +2151,7 @@ Nature Genetics · 2024-12-03 · [DOI](https://doi.org/10.1038/s41588-024-02019-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | BCFtools | Variant manipulation, calling, normalization and filtering. | Methods / Genotype data processing and QC |
-| BEDTools | Genomic interval manipulation and overlap. | Methods / Quantification of mRNA AS |
+| BEDTools | Overlapping exons were merged before calculating the percentage of exonic bases covered by sequencing reads. | Methods / Quantification of mRNA AS |
 | Cell Ranger | Reported Cell Ranger v7.0.1 in the initial pooled 5-prime RNA-seq processing/QC workflow with DRAGEN and Freemuxlet, using GRCh38/GENCODE32. A Cell Ranger barcode whitelist was reused for separate STARsolo splicing alignment. | Methods / scRNA-seq data processing and QC |
 | coloc | Shared-signal colocalization analysis. | Methods / Complex trait associations |
 | deepTools | Used deepTools3.5.1 to visualize read distribution after STARsolo two-pass/WASP alignment, barcode/UMI-aware duplicate handling and selection of unique proper pairs passing WASP. | Methods / Quantification of mRNA AS |
@@ -2268,7 +2282,7 @@ Nature Genetics · 2023-12-04 · [DOI](https://doi.org/10.1038/s41588-023-01603-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BEDTools | Genomic interval manipulation and overlap. | Methods / Sequencing, data processing, data analysis and data visualization |
+| BEDTools | Genomecov -bg produced coverage runs. The authors used total counts for CUTAC and CUT&RUN.ChIP and spike-in counts for CUT&Tag. | Methods / Sequencing, data processing, data analysis and data visualization |
 | Bowtie 2 | Short-read alignment. | Methods / Sequencing, data processing, data analysis and data visualization |
 | deepTools | Used deepTools3.5.1 for profiles,heatmaps and correlation matrices; supplied scores were averaged in nonoverlapping50bp reference-point bins and plotted as means. | Methods / Sequencing, data processing, data analysis and data visualization |
 
@@ -2419,7 +2433,7 @@ Nature Genetics · 2023-12-04 · [DOI](https://doi.org/10.1038/s41588-023-01561-
 | --- | --- | --- |
 | AlphaFold | Used predicted protein structures in the study's structural analysis. | Main / DHL-specific mutations occur within SE-embedded promoters / PAX5/ZCCHC7 alterations affect pre-rRNA processing |
 | Arriba | RNA-seq gene-fusion detection. | Methods / Additional software used |
-| BEDTools | Genomic interval manipulation and overlap. | Methods / Additional software used |
+| BEDTools | The authors assigned genome annotation to BEDTools among the tools used in their RNA-seq analysis. | Methods / Additional software used |
 | BWA | DNA read alignment. | Methods / Preprocessing of WGS data |
 | clusterProfiler | Used clusterProfiler for gene set enrichment analysis in the study’s additional-software workflow. | Methods / Additional software used |
 | fastp | Used fastp v0.23 for WGS preprocessing, removing adapters and reads with over 40% Q<15 bases, then retaining clean reads of at least 45 bp before BWA/SAMtools/Picard. | Methods / Preprocessing of WGS data |
@@ -2605,7 +2619,7 @@ Nature Genetics · 2026-09-24 · [DOI](https://doi.org/10.1038/s41588-026-02745-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BEDTools | Genomic interval manipulation and overlap. | Methods / Chromatin segmentation |
+| BEDTools | BamToBed supplied initial alignment intervals. In a separate analysis, grouped chromatin-state BED files were converted to bedGraph with genomeCoverageBed and divided by the number of samples. | Methods / Chromatin segmentation |
 | Cytoscape | Network visualization and analysis. | Methods / Functional annotation and pathway enrichment |
 | DAVID | Gene functional enrichment. | Methods / Functional annotation and pathway enrichment |
 | deepTools | Used deepTools3.5.0 bamCoverage for browser tracks and reference-point promoter profiles overTSS±5kb with skipZeros disabled. State bedGraphs were divided by sample number to represent chromatin-state percentages. | Methods / Genomic coordinates and gene annotation |
@@ -2623,7 +2637,7 @@ Nature Genetics · 2023-11-30 · [DOI](https://doi.org/10.1038/s41588-023-01572-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | bcl2fastq | Converted base calls to FASTQ and demultiplexed them with bcl2fastq 2.19.0.316 while allowing one mismatched barcode base. | Methods / Data processing for EasySci-ATAC |
-| BEDTools | Genomic interval manipulation and overlap. | Methods / Differential accessible peak analysis |
+| BEDTools | Peak summits were expanded by 250 bp to either side and merged with BEDTools after score filtering. | Methods / Differential accessible peak analysis |
 | cell2location | Spatial cell-type deconvolution. | Methods / Integration analysis with external datasets and to locate the spatial distributions of main cell types and subtypes |
 | Cell Ranger | Processed subsampled commercial 10x Chromium data with Cell Ranger as the comparator in an EasySci-RNA detection-depth benchmark. | Methods / Computational procedures for processing EasySci-RNA libraries |
 | chromVAR | Used chromVAR1.16.0 with cisBP motif sets from chromVARmotifs0.2.0. For main cell types, subsampled5000 cells and used Signac RunChromVAR, rescaled per-cell deviations to0–10, aggregated by type and correlated scaled motif activity with TF expression. For subclusters, retained peaks present in>20 cells and cells with>500 peak reads, resized peaks to500bp, scanned with motifmatchr1.16.0 and called computeDeviations before the reported rescaling/aggregation/correlation. | Methods / Transcription factor motif analysis |
@@ -2676,7 +2690,7 @@ Nature Genetics · 2023-11-30 · [DOI](https://doi.org/10.1038/s41588-023-01571-
 | ADMIXTURE | Ran ADMIXTURE 1.3.0 for K=2..15 on 57,930 LD-pruned broomcorn-millet SNPs and compared inferred groups with DAPC, fastSTRUCTURE and STRUCTURE before summarizing four population clusters. | Methods / Phylogeny and population structure |
 | ANNOVAR | Variant functional annotation. | Methods / Phylogeny and population structure |
 | Beagle | Imputed missing SNP calls before the millet SNP GWAS on 43 phenotypes; SNP QC used MAF at least 0.05 and missingness at most 0.1. | Methods / SNP-based and PAV-based GWAS |
-| BEDTools | Genomic interval manipulation and overlap. | Methods / Identification of selective sweeps |
+| BEDTools | The study compared sweep regions obtained from XP-CLR, a nucleotide-diversity ratio and FST using BEDTools. | Methods / Identification of selective sweeps |
 | BlastKOALA | KEGG orthology and pathway functional annotation. | Methods / RNA-seq and differential gene expression analysis |
 | BWA | DNA read alignment. | Methods / Short-read sequencing, Hi-C sequencing and data processing |
 | clusterProfiler | Applied hypergeometric enrichment to GO and KEGG annotations of wild-versus-domesticated millet population DEGs, with P at most 0.05. | Methods / RNA-seq and differential gene expression analysis |
@@ -2708,7 +2722,7 @@ Nature Genetics · 2024-11-05 · [DOI](https://doi.org/10.1038/s41588-024-01957-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | Beagle | Imputed and phased variants selected at MAF above 0.05 within each of two Brassica napus subpopulations before GEMMA GWAS. | Methods / GWASs |
-| BEDTools | Genomic interval manipulation and overlap. | Methods / SV annotation (regulatory effect annotation of eSVs) |
+| BEDTools | IntersectBed found common regions of ATAC-seq and H3K27ac peaks. The authors excluded regions around genes and assessed overlap with structural variants. | Methods / SV annotation (regulatory effect annotation of eSVs) |
 | BWA | DNA read alignment. | Methods / Genome assembling |
 | clusterProfiler | Tested GO enrichment of Brassica napus genes regulated by 495 trans-eQTL hotspots using Arabidopsis ortholog-derived GO annotations and FDR 0.01. | Methods / Gene set enrichment analysis on trans-eQTL hotspots |
 | coloc | Shared-signal colocalization analysis. | Methods / Colocalization analysis of GWASs and eQTLs |
@@ -2895,7 +2909,7 @@ Nature Genetics · 2025-11-18 · [DOI](https://doi.org/10.1038/s41588-025-02409-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BEDTools | Genomic interval manipulation and overlap. | Methods / Nanopore sequencing, base calling and methylation analysis |
+| BEDTools | BEDTools recovered one upstream and two downstream bases around each target position for a four-nucleotide context reported in strand orientation. | Methods / Nanopore sequencing, base calling and methylation analysis |
 | Bowtie 2 | Short-read alignment. | Methods / ChIP–seq library preparation and analysis |
 | deepTools | Used DeepTools2 version3.5.0 to visualize average methylation around genes,TSS and transposable elements from bigWig tracks stratified by dinucleotide context, after Guppy/Rerio modified-base calling and modbam2bed. | Methods / Nanopore sequencing, base calling and methylation analysis |
 | DESeq2 | Used DESeq2 on Kallisto est_counts RNA-seq quantifications, selecting differential expression at adjusted P<0.01. | Methods / RNA-seq preparation and analysis |
@@ -2922,7 +2936,7 @@ Nature Genetics · 2026-09-11 · [DOI](https://doi.org/10.1038/s41588-026-02738-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | ASCAT | Allele-specific tumor copy-number analysis. | Methods / DNA sequencing / Copy number calling |
-| BEDTools | Genomic interval manipulation and overlap. | Methods / DNA sequencing / Targeted sequencing |
+| BEDTools | BEDTools calculated per-base depth after the authors applied separate alignment-quality and duplicate filters. Coverage also informed sample exclusion. | Methods / DNA sequencing / Targeted sequencing |
 | dndscv | Applied the previously described dN/dS analysis using dNdScv; the statistics paragraph used global q<0.01 and a separate filter for genes with no synonymous mutations and few nonsynonymous mutations. | Methods / DNA sequencing / Calculations of percentage mutant epithelia |
 | NanoSeq | Low-error somatic mutation sequencing analysis. | Methods / DNA sequencing / NanoSeq |
 | SAMtools | SAMtools marked duplicates and calculated coverage after excluding unmapped, nonprimary, QC-failed and duplicate reads. | Methods / DNA sequencing / Targeted sequencing |
@@ -2952,7 +2966,7 @@ Nature Genetics · 2025-11-18 · [DOI](https://doi.org/10.1038/s41588-025-02404-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BEDTools | Genomic interval manipulation and overlap. | Methods / Processing of RNA-seq data |
+| BEDTools | The authors excluded alignments overlapping rRNA and tRNA loci, including UCSC annotations in their second processing description. | Methods / Processing of RNA-seq data |
 | BWA-MEME | Aligned EU-seq reads to mm10 with BWA-MEME 1.0.4 and soft clipping of supplementary alignments. Subsequently filtered mapping quality below 10 with SAMtools, removed rRNA/tRNA overlaps with BEDTools and counted gene-body reads with HTSeq. | Methods / Processing of EU-seq data |
 | Cutadapt | Adapter trimming. | Methods / Processing of RNA-seq data |
 | deepTools | Used deepTools with UCSC bigWigMerge to generate gene-track bigWigs using scaling factors obtained from sense-transcript DESeq2 analysis. | Methods / Processing of EU-seq data |
@@ -3093,7 +3107,7 @@ Nature Genetics · 2023-11-16 · [DOI](https://doi.org/10.1038/s41588-023-01565-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BEDTools | Genomic interval manipulation and overlap. | Methods / Chromatin immunoprecipitation / ChIP–seq analysis |
+| BEDTools | The authors used BEDTools with pybedtools to select overlaps meeting a 50% threshold on either feature. They also used BEDTools fisher for subfamily-specific enrichment. | Methods / Chromatin immunoprecipitation / ChIP–seq analysis |
 | Bowtie 2 | Short-read alignment. | Methods / Chromatin immunoprecipitation / ChIP–seq analysis |
 | DESeq2 | Used DESeq2 1.30.1 on explicitly rounded RSEM counts with a paired experimental-replicate/genotype design and three replicates. Used adjacent-stage information for dispersion estimation, disabled independent filtering for reported contrasts and selected changes at FDR<0.05 and fold change>1.25. | Methods / Gene expression analysis by RNA-seq |
 | Enrichr | Gene-set enrichment. | Methods / Gene expression analysis by RNA-seq |
@@ -3159,6 +3173,7 @@ Nature Genetics · 2023-11-09 · [DOI](https://doi.org/10.1038/s41588-023-01554-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| BEDTools | The authors used bedtools2 intersect to remove alignments overlapping ENCODE hg38 blacklist intervals before Picard duplicate removal. | Methods / ATAC-seq |
 | Bowtie 2 | Short-read alignment. | Methods / Processing gRNA sequencing and gRNA analysis for FACS-based screens |
 | Cell Ranger | Processed/demultiplexed scRNA-seq and generated transcript and guide-RNA UMI counts per cell barcode using CellRanger v6.0.1. | Methods / Processing and analyzing scRNA-seq |
 | ChIPseeker | Used ChIPseeker to annotate genomic regions and retrieve the nearest gene around each ATAC-seq peak in the hg38 analysis; peak calling, union-peak counting and DESeq2 testing were separate steps. | Methods / ATAC-seq |
@@ -3285,7 +3300,7 @@ Nature Genetics · 2026-08-26 · [DOI](https://doi.org/10.1038/s41588-026-02735-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | ACAT | Cauchy aggregation of association evidence. | Methods / Biological annotations / Gene expression of second-order factors |
-| BEDTools | Genomic interval manipulation and overlap. | Methods / Multivariate GWAS / Independent loci and QSNP heterogeneity |
+| BEDTools | The authors intersected independent loci across factors and classified a locus as unique when it had no overlap with any other factor. | Methods / Multivariate GWAS / Independent loci and QSNP heterogeneity |
 | CAUSE | Causal inference with correlated pleiotropy. | Methods / Gastrointestinal factor follow-up analysis / CAUSE |
 | coloc | Shared-signal colocalization analysis. | Methods / Biological annotations / Gene expression of second-order factors |
 | FUMA | Used FUMA 1.5.2 on multivariate genomic SEM results to clump loci with a 1000 Genomes Phase 3 European reference and the reported r-squared > 0.6 and LD-block distance > 250 kb rules. Later combined FUMA/MAGMA gene associations mapped with 10 kb windows at P < 0.05/19154 with gsMAP expression correlations above 0.50. | Methods / Multivariate GWAS / Independent loci and QSNP heterogeneity |
@@ -3328,7 +3343,7 @@ Nature Genetics · 2025-11-05 · [DOI](https://doi.org/10.1038/s41588-025-02388-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | AlphaFold | Used predicted protein structures in the study's structural analysis. | Methods / Structural modeling of AR–PTGES3 complexes |
-| BEDTools | Genomic interval manipulation and overlap. | Methods / ChIP–seq data analyses |
+| BEDTools | The authors used BEDTools to exclude ENCODE blacklist intervals from alignments after mapping-quality filtering. | Methods / ChIP–seq data analyses |
 | Bowtie 2 | Short-read alignment. | Methods / ATAC-seq data processing |
 | BWA | DNA read alignment. | Methods / ChIP–seq data analyses |
 | ChIPseeker | Annotated ATAC-seq peaks with ChIPseeker using hg38 GENCODE version 30 annotations after the reported alignment, filtering, peak-calling and DESeq2 workflow. | Methods / ATAC-seq data processing |
@@ -3573,7 +3588,7 @@ Nature Genetics · 2023-10-26 · [DOI](https://doi.org/10.1038/s41588-023-01545-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | ASCAT | Allele-specific tumor copy-number analysis. | Methods / Somatic mutation calling / Structural variant calling in the exome data with allele-specific copy number analysis of tumors |
-| BEDTools | Genomic interval manipulation and overlap. | Methods / Mutational signatures / Characterization of the psoralen signature |
+| BEDTools | BEDTools intersect counted mutations overlapping annotated genes in each bin. | Methods / Mutational signatures / Characterization of the psoralen signature |
 | BWA | DNA read alignment. | Methods / DNA sequencing / Whole-exome sequencing |
 | dndscv | Estimated gene-level dN/dS across lesional and nonlesional skin and global selection for11 predefined gene sets; the figure description identifies a pentanucleotide model for pathway-level estimates. | Methods / Selection and driver analyses / Exome-wide driver discovery |
 | Picard | Alignment QC, duplicates and sequence processing. | Methods / DNA sequencing / Whole-exome sequencing |
@@ -3884,7 +3899,7 @@ Nature Genetics · 2024-09-18 · [DOI](https://doi.org/10.1038/s41588-024-01911-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BEDTools | Generated CUT&Tag bedGraph coverage with BEDTools genomecov and a scaling factor based on one million divided by total human reads before supplied-track threshold peak calling. | Methods / Data processing |
+| BEDTools | The authors used genomecov to create normalized CUT&Tag bedGraphs from human alignments before peak calling and visualization. | Methods / Data processing |
 | Bowtie 2 | Mapped CUT&Tag to hg38 using Bowtie2 2.2.3, end-to-end/very-sensitive, no-mixed/no-discordant, Phred33 and insert bounds 10–700. Classical ChIP used 2.2.3 against hg38/dm3; PRO-seq separately used 2.5.1. | Methods / Data processing |
 | Cutadapt | Trimmed PRO-seq adapters with Cutadapt 1.18 before Bowtie2 2.5.1 alignment and NRSA gene-body analysis. | Methods / PRO–seq |
 | DESeq2 | Used DESeq2 for RNA-seq normalization/differential expression and Wald-based gene ranking, and VST for ATAC-seq clustering. For chromatin comparisons with n>2, DiffBind 3.12 used DESEQ2 at FDR<0.1; n=1 comparisons used a different Goodpeaks script. | Methods / Data processing |
@@ -3912,7 +3927,7 @@ Nature Genetics · 2025-10-21 · [DOI](https://doi.org/10.1038/s41588-025-02367-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | BCFtools | Variant manipulation, calling, normalization and filtering. | Methods / Assembly polishing |
-| BEDTools | Genomic interval manipulation and overlap. | Methods / Repetitive sequence annotation / Centromere accuracy |
+| BEDTools | The authors converted PAF alignments to BED and ran genomecov for per-base depth in centromere analyses. A separate flank command obtained 1-kb regions next to inversion breakpoints. | Methods / Repetitive sequence annotation / Centromere accuracy |
 | hifiasm | Generated mouse haplotype assemblies using hifiasm 0.19.5 in trio-binning mode with HiFi and ONT reads and strain-specific parental k-mer databases made with Yak 0.1-r66-dirty; RagTag subsequently anchored the contigs. | Methods / Genome assembly |
 | Integrative Genomics Viewer (IGV) | Visualized Minimap2/SAMtools-processed PacBio HiFi seed alignments in IGV v2.8.13 during iterative pseudoautosomal-region assembly walking and manually selected reads matching the seed over4kb. | Methods / PAR assembly using PacBio walking method |
 | MashMap | Mapped unplaced telomere/centromere-bearing contigs to chromosome scaffolds with --pi 95 -f one-to-one and compared cumulative alignment lengths for assignment. | Methods / Assembly curation |
@@ -4048,7 +4063,7 @@ Nature Genetics · 2026-07-22 · [DOI](https://doi.org/10.1038/s41588-026-02678-
 | ADMIXTURE | Estimated ancestry coefficients with ADMIXTURE 1.3.0 in the wheat pangenome study, initially testing K=2..20 and subsequently choosing K=10. | Methods / Phylogenetic tree and population structure analysis |
 | BCFtools | Variant manipulation, calling, normalization and filtering. | Methods / Graph-based pangenome construction |
 | Beagle | Imputed the filtered wheat VCFs using the reported Beagle 5.4 defaults after retaining biallelic SVs and excluding variants with more than 20 percent missing calls. | Methods / Variant calling and filtering |
-| BEDTools | Genomic interval manipulation and overlap. | Methods / Genomic selective-sweeping analysis |
+| BEDTools | BEDTools extracted candidate genes after the study identified selection regions in wheat. | Methods / Genomic selective-sweeping analysis |
 | Bowtie 2 | Short-read alignment. | Methods / Centromeric region identification |
 | BWA-MEM2 | Mapped cleaned whole-genome reads from new and published accessions to the Kronos genome using BWA-MEM2 2.3 defaults before LUSH-DNASeq SNP/short-indel genotyping and biallelic quality filtering. | Methods / Variant calling and filtering |
 | deepTools | Converted filtered CENH3 ChIP-seq BAMs to normalized bigWig with deepTools3.5.5 defaults for visualization. | Methods / Centromeric region identification |
@@ -4308,7 +4323,7 @@ American Journal of Human Genetics · 2024-11-22 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BEDTools | Genomic interval manipulation and overlap. | Methods / Differential methylation and differential methylated region analyses |
+| BEDTools | BEDTools intersect compared differentially methylated regions with fetal knee ATAC regions and Roadmap chondrocyte chromatin states. | Methods / Differential methylation and differential methylated region analyses |
 | coloc | Shared-signal colocalization analysis. | Methods / Colocalization analysis |
 | limma | Linear modelling and empirical-Bayes differential analysis. | Methods / Differential methylation and differential methylated region analyses |
 | Matrix eQTL | Matrix-based QTL association. | Methods / mQTL analysis |
@@ -4342,7 +4357,7 @@ American Journal of Human Genetics · 2025-12-02 · [DOI](https://doi.org/10.101
 | ataqv | Computed pseudobulk ATAC quality metrics including TSS enrichment and the percentage of reads overlapping peaks using ataqv 1.0.0. | Material and methods / Cell-type accessible chromatin regions |
 | Azimuth | Reference mapping and cell annotation. | Material and methods / Nuclei filtering and cell-type annotation |
 | BCFtools | Variant manipulation, calling, normalization and filtering. | Material and methods / Genotyping and imputation |
-| BEDTools | Genomic interval manipulation and overlap. | Material and methods / Identification of singlet droplets and donor deconvolution |
+| BEDTools | The authors used BEDTools for variant and read overlaps, BAM-to-BED conversion, blacklist exclusion, union peak sets and comparisons between cell-type and bulk peaks. They also used annotations to compare variants with repressor motifs. | Material and methods / Identification of singlet droplets and donor deconvolution |
 | BWA | DNA read alignment. | Material and methods / Mapping caQTL |
 | Cell Ranger | Aligned multiome reads with CellRanger-ARC count v2 against GRCh38-2020-A with filtered GENCODE32 annotations, supplying BAMs, barcodes and reference annotations for later donor/cell-type analyses. | Material and methods / 10× multiome assays |
 | demuxlet | Genotype-based cell assignment and doublet identification. | Material and methods / Identification of singlet droplets and donor deconvolution |
@@ -4494,7 +4509,7 @@ American Journal of Human Genetics · 2024-10-30 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BEDTools | Genomic interval manipulation and overlap. | Material and methods / Transcriptome analysis / Differential expression |
+| BEDTools | The authors compared compartment signs with brain H3K27ac using Jaccard similarity, intersected features and used reldist, closest and window to examine boundaries around differentially expressed genes. | Material and methods / Transcriptome analysis / Differential expression |
 | BWA | DNA read alignment. | Material and methods / Hi-C contact maps |
 | ChIPseeker | Analyzed Hi-C loop-anchor coordinates with ChIPseeker using the reported UCSC.hg38.knownGene annotations after Juicer contact-map processing and resolution/long-range-contact quality checks. | Material and methods / Hi-C contact maps |
 | HISAT2 | Mapped RNA-seq to the stated no-alt-plus-hs38d1 hg38 reference with HISAT2 2.1.0 --rna-strandness RF --downstream-transcriptome-assembly. | Material and methods / Transcriptome analysis / Differential expression |
@@ -4818,7 +4833,7 @@ American Journal of Human Genetics · 2024-09-02 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BEDTools | Genomic interval manipulation and overlap. | Material and methods / RNA-sequencing analysis |
+| BEDTools | The study names BEDTools in its software lists and explicitly assigns FASTA generation from genomic intervals to it. | Material and methods / RNA-sequencing analysis |
 | deepTools | Listed deepTools among statistical-analysis software after Kallisto quantification and DESeq2; the paragraph does not identify a deepTools command or settings. | Material and methods / RNA-sequencing analysis |
 | DESeq2 | Used raw gene counts from Kallisto as DESeq2 inputs for control-versus-CSS expression differences, reporting P<0.05 and FDR<5%. TPM values were used separately in violin plots. | Material and methods / RNA-sequencing analysis |
 | FastQC | Sequencing read quality assessment. | Material and methods / RNA-sequencing analysis |
@@ -4882,7 +4897,7 @@ American Journal of Human Genetics · 2024-08-12 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BEDTools | Genomic interval manipulation and overlap. | Material and methods / Genomic and functional enrichment of meQTL-CpG pairs |
+| BEDTools | BEDTools helped define CpG islands, shores, shelves and open seas and annotate genic features. TF binding BED files were merged across samples before LOLA enrichment. | Material and methods / Genomic and functional enrichment of meQTL-CpG pairs |
 | GCTA-COJO | LD-adjusted conditional or joint GWAS analysis. | Material and methods / Identification of skin meQTLs |
 | coloc | Shared-signal colocalization analysis. | Material and methods / Sharing of skin meQTLs and skin eQTLs |
 | Eagle | Used Eagle 2.3 phased genotypes within Michigan Imputation Server imputation with HRC r1.1 2016 and the European population setting. | Material and methods / Genotypes |
@@ -4964,7 +4979,7 @@ American Journal of Human Genetics · 2024-07-30 · [DOI](https://doi.org/10.101
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | Ballgown | Transcript expression analysis with assembled RNA transcripts. | Subjects, material, and methods / Short-read RNA-seq |
-| BEDTools | Genomic interval manipulation and overlap. | Subjects, material, and methods / Assay for transposase-accessible chromatin with high-throughput sequencing (ATAC-seq) |
+| BEDTools | The authors intersected ATAC peaks with regions within 2 kb of promoters and ran multicov to count alignments in promoter peaks. | Subjects, material, and methods / Assay for transposase-accessible chromatin with high-throughput sequencing (ATAC-seq) |
 | biomaRt | Assigned Ensembl identifiers to gene symbols with biomaRt for short-read RNA-seq differential-expression analysis using edgeR. | Subjects, material, and methods / Short-read RNA-seq |
 | Bowtie 2 | Short-read alignment. | Subjects, material, and methods / Assay for transposase-accessible chromatin with high-throughput sequencing (ATAC-seq) |
 | Cell Ranger | Processed targeted scRNA-seq and guide-RNA sequencing files with cellranger v7.1.0 before integrating their count matrices in Seurat. | Subjects, material, and methods / scRNA-seq |
@@ -5043,7 +5058,7 @@ American Journal of Human Genetics · 2024-07-24 · [DOI](https://doi.org/10.101
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | AnnotationHub | Used AnnotationHub2.18.0 with tximport1.14.2,BiocFileCache and BiocGenerics to obtain transcript- or gene-level count matrices after Salmon1.1.0 quantification. | Subjects and methods / Salmon transcript quantification |
-| BEDTools | Genomic interval manipulation and overlap. | Subjects and methods / Selection and characterization of transcriptional readthrough candidate SVs |
+| BEDTools | The authors measured both read count and the fraction of bases covered between a gene and an SV breakpoint, with strand matching and split BAM entries. | Subjects and methods / Selection and characterization of transcriptional readthrough candidate SVs |
 | BiocFileCache | Listed BiocFileCache1.10.2 among the R packages applied with tximport to obtain count matrices from Salmon1.1.0 quantifications. | Subjects and methods / Salmon transcript quantification |
 | BiocGenerics | Listed BiocGenerics0.32.0 among supporting R packages applied with tximport,AnnotationHub and BiocFileCache for transcript/gene count matrices. | Subjects and methods / Salmon transcript quantification |
 | BWA | DNA read alignment. | Subjects and methods / WGS |
@@ -5099,7 +5114,7 @@ American Journal of Human Genetics · 2026-03-24 · [DOI](https://doi.org/10.101
 | --- | --- | --- |
 | ADMIXTURE | Ran ADMIXTURE 1.3.0 for K=4..11 with 10-fold CV and 100 bootstrap replicates after reference merging, complete-genotype filtering and LD pruning. CV favored K=8, with K=5 having similar error; component outputs also supplied downstream summary statistics for ABC. | Subjects and methods / Global ancestry inference and principal-component analysis |
 | BCFtools | Variant manipulation, calling, normalization and filtering. | Subjects and methods / Global ancestry inference and principal-component analysis |
-| BEDTools | Genomic interval manipulation and overlap. | Subjects and methods / Read mapping and variant calling |
+| BEDTools | Genomecov provided coverage after removing unmapped, duplicate, nonprimary and low-MAPQ alignments. The study compared chromosomes 7 and X for a sex check. | Subjects and methods / Read mapping and variant calling |
 | BWA | DNA read alignment. | Subjects and methods / Read mapping and variant calling |
 | Eagle | Phased Omani genotypes with Eagle 2.4.1 and a GRCh38 genetic map before RFMix2 local-ancestry inference. | Subjects and methods / Local ancestry inference with RFMix v.2 |
 | GATK | Variant discovery and recalibration. | Subjects and methods / Read mapping and variant calling |
@@ -5379,7 +5394,7 @@ Nature Genetics · 2026-07-21 · [DOI](https://doi.org/10.1038/s41588-026-02682-
 | --- | --- | --- |
 | ADMIXTURE | Assessed cucumber population structure with ADMIXTURE 1.3.0 for K=2..12 using 18,600 fourfold-degenerate third-codon transversion sites from 422 accessions. | Methods / Phylogeny and population structure |
 | Beagle | Imputed missing SNP genotypes before cucumber GEMMA GWAS with the explicitly reported 21Jan17.6cc Beagle build. | Methods / SNP- and SV-based GWAS |
-| BEDTools | Genomic interval manipulation and overlap. | Methods / Centromere and telomere identification |
+| BEDTools | The authors used BLASTN and BEDTools to identify cucumber regions enriched in a centromere-associated satellite repeat. | Methods / Centromere and telomere identification |
 | clusterProfiler | Performed GO enrichment following the RNA-seq/eQTL/TWAS analysis and differential-gene selection with adjusted P below 0.05 and absolute log2 fold change at least one. | Methods / RNA-seq, eQTL and TWAS analysis |
 | coloc | Shared-signal colocalization analysis. | Methods / RNA-seq, eQTL and TWAS analysis |
 | DESeq2 | Used DESeq2 R package 1.30.1 for RNA-seq differential expression, selecting adjusted P<0.05 and absolute log2FC>=1. FPKM/TPM quantifications were described separately in the broader expression/QTL workflow. | Methods / RNA-seq, eQTL and TWAS analysis |

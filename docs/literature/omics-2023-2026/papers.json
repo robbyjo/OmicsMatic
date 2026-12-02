@@ -279,12 +279,22 @@
         "matched_text": "BEDtools",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "722cb9ece32577a1369440037867ec4968d2a1a79a5fc4ba09b2a7bbd71a76c1",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11964931/ (section: Methods / Virulence factor analysis)"
+        "use_summary": "The authors summarized the fraction of each investigated gene covered and plotted the gene-level results.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11964931/ (section: Methods / Virulence factor analysis)",
+        "source_role_qualification": {
+          "operation": "Per-gene breadth of coverage",
+          "reported_edition": null,
+          "components": [
+            "coverage"
+          ],
+          "attribution": "methods"
+        },
+        "implementation_scope_note": "Use the gene interval as the denominator. A genome-wide depth histogram has a different denominator. Related interval commands: coverage.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "bwa",
@@ -631,12 +641,33 @@
         "matched_text": "bedtools",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "1fbd8c1f57798178a79ccdcd188bc045c80828f6b2ecdb139e9f4ab9de0d5182",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12804090/ (section: Methods / GAM methods and data processing / GAM data window calling and sample quality control)"
+        "use_summary": "BEDTools measured signal across genomic bins, intersected binding sites with cell-type-specific boundaries and shuffled initiation zones within replication-timing strata. Other comparisons summarized insulation, accessibility and expression signal at the zones.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12804090/ (section: Methods / GAM methods and data processing / GAM data window calling and sample quality control)",
+        "source_role_qualification": {
+          "operation": "Coverage, feature intersections and matched background regions",
+          "reported_edition": null,
+          "components": [
+            "intersect"
+          ],
+          "attribution": "methods"
+        },
+        "implementation_scope_note": "The signal summaries require their tracks and aggregation rules. The shuffle must respect the replication-timing strata. Related interval commands: intersect.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 148,
+            "section": "Methods / IZ integration with chromatin and transcription",
+            "paragraph_sha256": "e7fedabbe565ad8ad84cc39f127cc54851d3ef44275178a71a0c2809118656c2"
+          },
+          {
+            "paragraph_index": 150,
+            "section": "Methods / Methods for predicting Hi-C maps from sequence (Akita)",
+            "paragraph_sha256": "8c27ac6634145aed8ca7a5182cd01a7504ac0f1613f8ebd1ea32cdaf528dc33e"
+          }
+        ]
       },
       {
         "tool_id": "bowtie2",
@@ -1164,12 +1195,28 @@
         "matched_text": "BEDtools",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "2.29.0",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "19f036b2d756ef371bb8c26bc7423210c241e5041b65faaa2fc7027e697b3709",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10781638/ (section: Methods / Single-cell Repli-seq read alignment and quality control filtering)"
+        "use_summary": "The authors used bamtobed to extract read coordinates and intersect to count reads in contiguous 50-kb windows in two procedures.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10781638/ (section: Methods / Single-cell Repli-seq read alignment and quality control filtering)",
+        "source_role_qualification": {
+          "operation": "BAM conversion and read counts in 50-kb bins",
+          "reported_edition": "2.29.0",
+          "components": [
+            "intersect"
+          ],
+          "attribution": "methods"
+        },
+        "implementation_scope_note": "Window overlap pairs are available. Counts must retain zero-hit windows and handle multiple reads separately. Related interval commands: intersect.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 31,
+            "section": "Methods / Allele-specific analyses",
+            "paragraph_sha256": "43bacc9add14354de78753b2924a4bb1dd5bfaa48475ab43f267f89dfa8b43bd"
+          }
+        ]
       },
       {
         "tool_id": "bowtie2",
@@ -2068,12 +2115,20 @@
         "matched_text": "BEDTools",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "6e7cace1a736145e38c93a4b01eab362a698e554a60a12cf746ab85567308be0",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668659/ (section: Methods / MPRA design / Library design)"
+        "use_summary": "BEDTools, VCFtools and BCFtools were named together for analyses conducted primarily on GRCh37. UCSC liftOver handled changes of assembly.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668659/ (section: Methods / MPRA design / Library design)",
+        "source_role_qualification": {
+          "operation": "Tools used for genomic analyses",
+          "reported_edition": null,
+          "components": [],
+          "attribution": "methods"
+        },
+        "implementation_scope_note": "The paragraph gives no BEDTools command or operation-specific options.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "bowtie2",
@@ -3961,12 +4016,28 @@
         "matched_text": "bedtools",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "2.31.1",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "d659c392dba8858a03fef54b2d1f5f3bd47b9d02300e9d2beb14707f9717b98c",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13645644/ (section: Methods / END-seq analysis)"
+        "use_summary": "The authors converted BAM files to BED, intersected END-seq peaks with simple repeats and intersected tumor junctions with TA-rich repeats.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13645644/ (section: Methods / END-seq analysis)",
+        "source_role_qualification": {
+          "operation": "Repeat overlaps at peaks and junctions",
+          "reported_edition": "2.31.1",
+          "components": [
+            "intersect"
+          ],
+          "attribution": "methods"
+        },
+        "implementation_scope_note": "Use the reference-matched repeat annotation for each tumor dataset. The conversion is a separate step. Related interval commands: intersect.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 64,
+            "section": "Methods / Sequence analysis of the breakpoint of rearrangement junctions in human tumours",
+            "paragraph_sha256": "d3d7cbdb12c841726e540fb2671c42352a0f39fecd93da8ce10cb4a0ad7eb127"
+          }
+        ]
       },
       {
         "tool_id": "bowtie2",
@@ -4539,12 +4610,65 @@
         "matched_text": "bedtools",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "b4d84d4150f3d1ab42148b1327c496f1019e756aa8f98d7f1f78a785e8bdac22",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11798873/ (section: Methods / Bioinformatics / ChIP–seq peak calling)"
+        "use_summary": "One-base Micro-C junctions became a genomecov bedGraph. Other analyses excluded blacklist overlaps, extended summits, measured Jaccard similarity, merged labeled peaks, found nearby peaks and extracted foreground and background sequences.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11798873/ (section: Methods / Bioinformatics / ChIP–seq peak calling)",
+        "source_role_qualification": {
+          "operation": "Coverage of contact junctions and chromatin interval operations",
+          "reported_edition": null,
+          "components": [
+            "genomecov",
+            "intersect",
+            "merge"
+          ],
+          "attribution": "methods"
+        },
+        "implementation_scope_note": "Coverage begins with the prepared junction BED. Label aggregation, inverse intersection, slop, shift, window, Jaccard and sequence extraction have distinct output requirements. Related interval commands: genomecov, intersect, merge.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 94,
+            "section": "Methods / Bioinformatics / Read density analysis",
+            "paragraph_sha256": "de60df5598dcaca617024e268242ed5fd87f39dc5f4b0e5814f3982beeab84db"
+          },
+          {
+            "paragraph_index": 98,
+            "section": "Methods / Bioinformatics / Read density analysis",
+            "paragraph_sha256": "66fbdf07ac7992071578948c265ab0bc2b3c4939ea5970e609261f874db8d450"
+          },
+          {
+            "paragraph_index": 99,
+            "section": "Methods / Bioinformatics / Genomic intervals",
+            "paragraph_sha256": "2e099048c5d3551cc12655b2f279d9fa08759b7227bf4b7b037dc1094f6b48aa"
+          },
+          {
+            "paragraph_index": 100,
+            "section": "Methods / Bioinformatics / Genomic intervals",
+            "paragraph_sha256": "565a84f0edb06b3035e6e475cebca4d74cf3c9b1f5df3995c04f03120cfe4d8c"
+          },
+          {
+            "paragraph_index": 101,
+            "section": "Methods / Bioinformatics / Genomic intervals",
+            "paragraph_sha256": "d3a3626ffdff93252c38655e5bb4197c4e2bfd6df701af3e7541d41d77687ea1"
+          },
+          {
+            "paragraph_index": 102,
+            "section": "Methods / Bioinformatics / Motif discovery",
+            "paragraph_sha256": "ece83a9dd5146cbec4a91176d0f49aed72ed8a2eef36952bca272c604754c709"
+          },
+          {
+            "paragraph_index": 108,
+            "section": "Methods / Bioinformatics / Identifying TF-bound nucleosomes",
+            "paragraph_sha256": "9b03b7d997214b3efbbf40eee3504a2e5dcd460a0d92843f1d48aaa4d358e9ad"
+          },
+          {
+            "paragraph_index": 112,
+            "section": "Methods / Bioinformatics / Identifying TF-bound nucleosome arrays",
+            "paragraph_sha256": "9d6c8e023d7cd3c5268cdd41d23d2ae53c972dff66c48e845726b262c546fd56"
+          }
+        ]
       },
       {
         "tool_id": "bowtie2",
@@ -8988,12 +9112,20 @@
         "matched_text": "bedtools",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "2.30.0",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "88e5bd85c4d77fb9d6ae521aa8f1b3280537c7ef0d13dc94be5b1a3f50ea0661",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12893915/ (section: Methods / Pathway enrichment analysis of GWAS and LoF top hits / Clumping of GWAS top variants.)"
+        "use_summary": "The closest module assigned lead variants to an overlapping gene or to a gene with the nearest transcription start or end. The authors separately excluded HLA genes.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12893915/ (section: Methods / Pathway enrichment analysis of GWAS and LoF top hits / Clumping of GWAS top variants.)",
+        "source_role_qualification": {
+          "operation": "Assigning GWAS signals to nearby protein-coding genes",
+          "reported_edition": "2.30.0",
+          "components": [],
+          "attribution": "methods"
+        },
+        "implementation_scope_note": "Preserve the gene definitions and upstream variant selection. Closest-gene distances and ties need separate qualification.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "bowtie2",
@@ -10147,12 +10279,22 @@
         "matched_text": "BEDTools",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "bf752adf1c9e5c19c5d86e5991d15503fde07550f5e6b759083b6e8e4ebb3217",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11839475/ (section: Methods / Neanderthal ancestry)"
+        "use_summary": "The study overlapped inferred Neanderthal segments with the shared intervals of published Neanderthal and Denisovan ancestry deserts.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11839475/ (section: Methods / Neanderthal ancestry)",
+        "source_role_qualification": {
+          "operation": "Intersecting archaic ancestry segments with deserts",
+          "reported_edition": null,
+          "components": [
+            "intersect"
+          ],
+          "attribution": "methods"
+        },
+        "implementation_scope_note": "The previously published desert definitions and their intersection are required inputs. Related interval commands: intersect.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "bowtie2",
@@ -12036,12 +12178,22 @@
         "matched_text": "bedtools",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "2.30.0",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "1fd25d43a407a6b8328a292bf7a1d8d9c50874ebe29c97e8d0f7f1566ee1b123",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754113/ (section: Methods / CUT&RUN analysis)"
+        "use_summary": "The authors converted paired BAM reads to BEDPE, filtered same-chromosome short pairs and used genomecov -bg to generate input tracks for SEACR.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754113/ (section: Methods / CUT&RUN analysis)",
+        "source_role_qualification": {
+          "operation": "Fragment selection and bedGraph generation",
+          "reported_edition": "2.30.0",
+          "components": [
+            "genomecov"
+          ],
+          "attribution": "methods"
+        },
+        "implementation_scope_note": "Use the intended single-span BED intervals for coverage. The paper prints a BEDPE filtering command and omits an explicit conversion to three-column fragment spans. Related interval commands: genomecov.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "bowtie2",
@@ -12816,12 +12968,22 @@
         "matched_text": "bedtools",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "0e5742509fd943372923bf57b3bbb959a4c5368dbed09b867e16915f133c3d63",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10733147/ (section: Methods / Analysis of large CNVs)"
+        "use_summary": "BEDTools intersect required full containment of the gene interval in a CNV with an overlap fraction of 1.0.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10733147/ (section: Methods / Analysis of large CNVs)",
+        "source_role_qualification": {
+          "operation": "Finding protein-coding genes completely contained in CNVs",
+          "reported_edition": null,
+          "components": [
+            "intersect"
+          ],
+          "attribution": "methods"
+        },
+        "implementation_scope_note": "Use genes as the query for the fraction-of-query criterion. Related interval commands: intersect.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "bwa-mem2",
@@ -16513,12 +16675,28 @@
         "matched_text": "BEDtools",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "10aa05aa5407712690ec143ca88aae2d05f0eac786716bccb7da7a2fe17a017e",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719105/ (section: Methods / Identification of reproducible peak sets in each cell cluster)"
+        "use_summary": "The authors combined peaks across cell clusters and used shuffleBed to select genomic background regions outside DNase-hypersensitive sites.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719105/ (section: Methods / Identification of reproducible peak sets in each cell cluster)",
+        "source_role_qualification": {
+          "operation": "Union of peak sets and shuffled non-DHS controls",
+          "reported_edition": null,
+          "components": [
+            "merge"
+          ],
+          "attribution": "methods"
+        },
+        "implementation_scope_note": "Pooling peak coordinates and drawing matched background intervals are separate operations. Related interval commands: merge.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 46,
+            "section": "Methods / Identification of reproducible peak sets in each cell cluster",
+            "paragraph_sha256": "057a0faa2cb58d71e6f0df06d0b813301a933214c027d1dd6d7e3bea6c3315e0"
+          }
+        ]
       },
       {
         "tool_id": "bwa",
@@ -17692,12 +17870,39 @@
         "matched_text": "Bedtools",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "be45e1d92e47a160bc97cc21a6cdc81a0884080aa2c028d7350532bdcf9e2471",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668669/ (section: Methods / PLAC-seq library creation and analysis)"
+        "use_summary": "The authors merged H3K4me3 anchors, classified regulatory elements by shared or exclusive overlap, linked accessible VISTA elements to genes and filtered variants against accessible regions.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668669/ (section: Methods / PLAC-seq library creation and analysis)",
+        "source_role_qualification": {
+          "operation": "Chromatin anchor unions, accessibility and gene annotation",
+          "reported_edition": null,
+          "components": [
+            "merge",
+            "intersect"
+          ],
+          "attribution": "methods"
+        },
+        "implementation_scope_note": "Exclusive elements require whole-feature exclusion. The VISTA-to-gene assignment and variant extension have additional rules. Related interval commands: merge, intersect.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 38,
+            "section": "Methods / Defining cCREs",
+            "paragraph_sha256": "d7ae37bfb415eec12ee0fd39e3bff3e397fedb3a240251df93917b0ec80f9a9b"
+          },
+          {
+            "paragraph_index": 43,
+            "section": "Methods / VISTA elements enrichment",
+            "paragraph_sha256": "0f1eb6df839fe02bc583e0582461d013b2e843fc2a1f1aa120c54f495815880b"
+          },
+          {
+            "paragraph_index": 51,
+            "section": "Methods / In silico testing of variants",
+            "paragraph_sha256": "5c0cfa1af4660959f92a784ea127e75340af50a8b2abd4a0b0d27fb2b30e09e9"
+          }
+        ]
       },
       {
         "tool_id": "bismark",
@@ -18602,12 +18807,20 @@
         "matched_text": "bedtools",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "a88b2bbdab964641a2d4b0dae557d3cf1b1f2b6653128f2a44ab55f520d9bd03",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719087/ (section: Methods / Mapping and preprocessing)"
+        "use_summary": "BEDTools created 100-kb genome windows. ALLCools counted methylated and total observations per window.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719087/ (section: Methods / Mapping and preprocessing)",
+        "source_role_qualification": {
+          "operation": "Constructing fixed-width methylation bins",
+          "reported_edition": null,
+          "components": [],
+          "attribution": "methods"
+        },
+        "implementation_scope_note": "Use the same chromosome sizes and terminal window boundaries before counting.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "cistarget",
@@ -22411,12 +22624,28 @@
         "matched_text": "bedtools",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "a52ffdd0bfaf5c45ec3a3faac33a768a056b5427096cd023512e21c8428b077c",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719095/ (section: Methods / Droplet paired-tag / Identification of human level 1 (tissue conserved) and level 2 (cell type conserved) CREs)"
+        "use_summary": "The authors intersected orthologous intervals with human elements to define conservation and used multicov to count reads at peaks and nearby 4-kb windows.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719095/ (section: Methods / Droplet paired-tag / Identification of human level 1 (tissue conserved) and level 2 (cell type conserved) CREs)",
+        "source_role_qualification": {
+          "operation": "Cross-species feature overlap and alignment counting",
+          "reported_edition": null,
+          "components": [
+            "intersect"
+          ],
+          "attribution": "methods"
+        },
+        "implementation_scope_note": "Count each qualifying human element once for conservation. Alignment counts for multiple BAMs require multicov semantics. Related interval commands: intersect.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 94,
+            "section": "Methods / Analysis of region mappability",
+            "paragraph_sha256": "7bf81c16f6e878e4747f71277a3090b038359f40f9007b2d2062e8f3dfd6e5a7"
+          }
+        ]
       },
       {
         "tool_id": "bismark",
@@ -26114,13 +26343,22 @@
         "matched_text": "bedtools",
         "extraction_score": 10,
         "usage_context": "analysis-method-description",
-        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "dc5a6c85ce0b2cad59686dcaf348be1ae7adb0ae553c5cbb6496928ccb89b93c",
-        "use_summary": "Merged adjacent/overlapping DMR calls into a non-overlapping catalogue.",
+        "use_summary": "The study merged overlapping or bookended differentially methylated regions using merge -d 0 before downstream analysis.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719113/ (section: Methods / Cluster-level DNA methylome analysis)",
-        "implementation_scope_note": "Native merge supports the coordinate operation; the study-scale dataset and required input coordinate contract still need a paper-specific check."
+        "implementation_scope_note": "A maximum merge gap of zero preserves the stated adjacency rule. Related interval commands: merge.",
+        "source_role_qualification": {
+          "operation": "Producing a nonoverlapping DMR list",
+          "reported_edition": null,
+          "components": [
+            "merge"
+          ],
+          "attribution": "methods"
+        },
+        "supporting_evidence": []
       },
       {
         "tool_id": "bismark",
@@ -27714,12 +27952,28 @@
         "matched_text": "BEDTools",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "2.30.0",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "536330d3563d371a28e84c4b3fcbaff37c14a8b77abbd0fb163a98a3cbc251df",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10830415/ (section: Methods / Motif annotation)"
+        "use_summary": "BEDTools merged overlapping Cluster-Buster motif hits and generated 500-bp windows every 50 bp across dm6.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10830415/ (section: Methods / Motif annotation)",
+        "source_role_qualification": {
+          "operation": "Merging motif hits and tiling the fly genome",
+          "reported_edition": "2.30.0",
+          "components": [
+            "merge"
+          ],
+          "attribution": "methods"
+        },
+        "implementation_scope_note": "The genome tiling step requires the dm6 chromosome sizes and overlapping windows. Related interval commands: merge.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 45,
+            "section": "Methods / Scoring the fly genome",
+            "paragraph_sha256": "b8cde79721f66778f5c803ee17af6a7bb4873d6b58e17c5c6e5fd9c03df2a7da"
+          }
+        ]
       },
       {
         "tool_id": "bwa-mem2",
@@ -28141,12 +28395,20 @@
         "matched_text": "bedtools",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "cc305ea892b1474fc821f29dee7e06caf4fafa1a9340ee63390cbcf7da617cae",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10830412/ (section: Methods / Deep learning sequence-to-accessibility models / Prediction on full Drosophila genome)"
+        "use_summary": "The authors generated 1,001-bp windows at 20-bp intervals across dm6 and extracted the corresponding FASTA sequences.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10830412/ (section: Methods / Deep learning sequence-to-accessibility models / Prediction on full Drosophila genome)",
+        "source_role_qualification": {
+          "operation": "Tiling genomic sequence windows",
+          "reported_edition": null,
+          "components": [],
+          "attribution": "methods"
+        },
+        "implementation_scope_note": "Window generation and reference sequence extraction are separate steps.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "deepstarr",
@@ -29878,12 +30140,22 @@
         "matched_text": "BEDTools",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "2.27.1",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "9f6c246887074018f9ce6843b74ec7bf793ec92d6333afe27f1e3cb73c305c53",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631754/ (section: Methods / Quantification of mRNA AS)"
+        "use_summary": "Overlapping exons were merged before calculating the percentage of exonic bases covered by sequencing reads.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631754/ (section: Methods / Quantification of mRNA AS)",
+        "source_role_qualification": {
+          "operation": "Merging exons for RNA coverage estimates",
+          "reported_edition": "2.27.1",
+          "components": [
+            "merge"
+          ],
+          "attribution": "methods"
+        },
+        "implementation_scope_note": "The merged exons define the denominator. The paper names BEDTools for that merge. Related interval commands: merge.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "cellranger",
@@ -32617,12 +32889,22 @@
         "matched_text": "bedtools",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "2.30.0",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "befe4dbba3d0bc9856b20b4100aacd8c979f6b166d722d9c486d7b2d613f8de7",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10786724/ (section: Methods / Sequencing, data processing, data analysis and data visualization)"
+        "use_summary": "Genomecov -bg produced coverage runs. The authors used total counts for CUTAC and CUT&RUN.ChIP and spike-in counts for CUT&Tag.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10786724/ (section: Methods / Sequencing, data processing, data analysis and data visualization)",
+        "source_role_qualification": {
+          "operation": "Normalized CUTAC, CUT&RUN and CUT&Tag coverage tracks",
+          "reported_edition": "2.30.0",
+          "components": [
+            "genomecov"
+          ],
+          "attribution": "methods"
+        },
+        "implementation_scope_note": "Supply the assay-specific denominator. The program accepts the scale factor and does not infer it from read depth. Related interval commands: genomecov.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "bowtie2",
@@ -36222,12 +36504,20 @@
         "matched_text": "Bedtools",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "2.26.0",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "08358f96726de9538e3090a1930de2e7f8cde49a900d080a918a5dbc06e159d8",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703697/ (section: Methods / Additional software used)"
+        "use_summary": "The authors assigned genome annotation to BEDTools among the tools used in their RNA-seq analysis.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703697/ (section: Methods / Additional software used)",
+        "source_role_qualification": {
+          "operation": "Genome annotation",
+          "reported_edition": "2.26.0",
+          "components": [],
+          "attribution": "methods"
+        },
+        "implementation_scope_note": "The article does not specify the feature or command used for annotation.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "bwa",
@@ -40021,12 +40311,28 @@
         "matched_text": "bedtools",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "2.24.0",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "84a39e46a37cee8514f7c58f9ae0facc40c2a096314848b30f994721b0d56258",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649585/ (section: Methods / Chromatin segmentation)"
+        "use_summary": "BamToBed supplied initial alignment intervals. In a separate analysis, grouped chromatin-state BED files were converted to bedGraph with genomeCoverageBed and divided by the number of samples.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649585/ (section: Methods / Chromatin segmentation)",
+        "source_role_qualification": {
+          "operation": "Aggregating chromatin-state intervals into group coverage tracks",
+          "reported_edition": "2.24.0",
+          "components": [
+            "genomecov"
+          ],
+          "attribution": "methods"
+        },
+        "implementation_scope_note": "Use the grouped BED inputs and the number of contributing samples for the requested subgroup. Related interval commands: genomecov.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 36,
+            "section": "Methods / Characterization of EnhBiv and TssBiv in promoters",
+            "paragraph_sha256": "2ef7689fc8b5d7e80451073c04ee38b9608b0230d2f5d1ce58dc0aca68c081f7"
+          }
+        ]
       },
       {
         "tool_id": "cytoscape",
@@ -40541,12 +40847,22 @@
         "matched_text": "bedtools",
         "extraction_score": 10,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "f6031bf90bb192da0f0ece685e181b55502b4e22eee8b918f9a525ada643b8f3",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703679/ (section: Methods / Differential accessible peak analysis)"
+        "use_summary": "Peak summits were expanded by 250 bp to either side and merged with BEDTools after score filtering.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703679/ (section: Methods / Differential accessible peak analysis)",
+        "source_role_qualification": {
+          "operation": "Merging extended accessibility peaks",
+          "reported_edition": "2.30.0",
+          "components": [
+            "merge"
+          ],
+          "attribution": "methods"
+        },
+        "implementation_scope_note": "The merging component takes the already extended peaks. Related interval commands: merge.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "cell2location",
@@ -41683,12 +41999,22 @@
         "matched_text": "BEDTools",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "2.29.1",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "6b6836bde8f80cf17ed2a5b69bbe42cc8c9f0a050786a5687f79d2e71f105470",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703678/ (section: Methods / Identification of selective sweeps)"
+        "use_summary": "The study compared sweep regions obtained from XP-CLR, a nucleotide-diversity ratio and FST using BEDTools.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703678/ (section: Methods / Identification of selective sweeps)",
+        "source_role_qualification": {
+          "operation": "Intersecting three selective-sweep signals",
+          "reported_edition": "2.29.1",
+          "components": [
+            "intersect"
+          ],
+          "attribution": "methods"
+        },
+        "implementation_scope_note": "Retain the three source sets and state the required combination of overlaps. Related interval commands: intersect.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "blastkoala",
@@ -42238,12 +42564,22 @@
         "matched_text": "BEDtools",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "2.26.0-114-g4c407ce",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "d0351acaeb0186a286ba7b50b25ef1c2c7cf1c5a45d6c68dedbde32f6d803250",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11549052/ (section: Methods / SV annotation (regulatory effect annotation of eSVs))"
+        "use_summary": "IntersectBed found common regions of ATAC-seq and H3K27ac peaks. The authors excluded regions around genes and assessed overlap with structural variants.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11549052/ (section: Methods / SV annotation (regulatory effect annotation of eSVs))",
+        "source_role_qualification": {
+          "operation": "Constructing enhancer intervals",
+          "reported_edition": "2.26.0-114-g4c407ce",
+          "components": [
+            "intersect"
+          ],
+          "attribution": "methods"
+        },
+        "implementation_scope_note": "Retain the stated gene exclusions and use the resulting enhancer intervals for variant overlap. Related interval commands: intersect.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "bwa",
@@ -46047,12 +46383,20 @@
         "matched_text": "BEDTools",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "9ab45546ac838a0d13bc2dde21e544bb90a23fff72113c563b551bc072f5267b",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695648/ (section: Methods / Nanopore sequencing, base calling and methylation analysis)"
+        "use_summary": "BEDTools recovered one upstream and two downstream bases around each target position for a four-nucleotide context reported in strand orientation.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695648/ (section: Methods / Nanopore sequencing, base calling and methylation analysis)",
+        "source_role_qualification": {
+          "operation": "Extracting strand-aware nucleotide context",
+          "reported_edition": null,
+          "components": [],
+          "attribution": "methods"
+        },
+        "implementation_scope_note": "This requires strand-aware sequence retrieval from the matching reference genome.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "bowtie2",
@@ -46508,12 +46852,22 @@
         "matched_text": "BEDTools",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "2.23.0",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "6d9bf2faa86fd58b098f7a8095e50a82281209e23b0b891357409f9e2e6c28df",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649571/ (section: Methods / DNA sequencing / Targeted sequencing)"
+        "use_summary": "BEDTools calculated per-base depth after the authors applied separate alignment-quality and duplicate filters. Coverage also informed sample exclusion.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649571/ (section: Methods / DNA sequencing / Targeted sequencing)",
+        "source_role_qualification": {
+          "operation": "Per-base alignment depth across samples",
+          "reported_edition": "2.23.0",
+          "components": [
+            "genomecov"
+          ],
+          "attribution": "depth-operation-command-unspecified"
+        },
+        "implementation_scope_note": "The authors name per-base depth but leave the BEDTools subcommand unspecified. Choose the coordinate convention and use the prefiltered reads. Related interval commands: genomecov.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "dndscv",
@@ -47053,12 +47407,28 @@
         "matched_text": "Bedtools",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "2.23",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "3d32c0d1bd4e0f62b0379527f1255a335449bfde0f40d42ebc38f2788c4303d6",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695661/ (section: Methods / Processing of RNA-seq data)"
+        "use_summary": "The authors excluded alignments overlapping rRNA and tRNA loci, including UCSC annotations in their second processing description.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695661/ (section: Methods / Processing of RNA-seq data)",
+        "source_role_qualification": {
+          "operation": "Removing reads from annotated RNA regions",
+          "reported_edition": "2.23",
+          "components": [
+            "intersect"
+          ],
+          "attribution": "methods"
+        },
+        "implementation_scope_note": "This is whole-alignment exclusion. Trimming overlapping bases would change the operation. Related interval commands: intersect.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 78,
+            "section": "Methods / Processing of EU-seq data",
+            "paragraph_sha256": "8db076b3ef572ebe46f107de763eaf6b76dcb7191436828ada78765971e47864"
+          }
+        ]
       },
       {
         "tool_id": "bwa-meme",
@@ -49431,12 +49801,28 @@
         "matched_text": "bedtools",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "724d6b3594d203149ed8a8f2ccc2db3e87ec7faf7d3b6070e1e1ebe37c89b7ba",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703691/ (section: Methods / Chromatin immunoprecipitation / ChIP–seq analysis)"
+        "use_summary": "The authors used BEDTools with pybedtools to select overlaps meeting a 50% threshold on either feature. They also used BEDTools fisher for subfamily-specific enrichment.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703691/ (section: Methods / Chromatin immunoprecipitation / ChIP–seq analysis)",
+        "source_role_qualification": {
+          "operation": "Fractional overlaps and enrichment of MER11 elements",
+          "reported_edition": "2.30.0",
+          "components": [
+            "intersect"
+          ],
+          "attribution": "methods"
+        },
+        "implementation_scope_note": "The existing pairwise filter combines the two thresholds with AND. The reported either-side rule, unique feature selection and Fisher table require explicit handling. Related interval commands: intersect.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 42,
+            "section": "Methods / Chromatin immunoprecipitation / ChIP–seq analysis",
+            "paragraph_sha256": "00449031bae2cf7167d4d0e0d5aa71b887a5353c7eeac4d774ff9e3dd506f4cf"
+          }
+        ]
       },
       {
         "tool_id": "bowtie2",
@@ -50492,6 +50878,32 @@
     ],
     "software_links_for_completeness_review": [],
     "tools": [
+      {
+        "tool_id": "bedtools",
+        "tool": "BEDTools",
+        "analysis_role": "Genomic interval manipulation and overlap",
+        "evidence_section": "Methods / ATAC-seq",
+        "evidence_paragraph_index": 55,
+        "matched_text": "bedtools2",
+        "extraction_score": null,
+        "usage_context": "analysis-method-description",
+        "version_reported_near_name": "2.25.0",
+        "evidence_paragraph_sha256": "9da5cf123f884f9c7a732f03d64e8a75cbd3ae28a3b3cda287b5eed08f511941",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703699/ (section: Methods / ATAC-seq)",
+        "source_role_qualification": {
+          "operation": "Excluding blacklisted ATAC-seq alignments",
+          "reported_edition": "2.25.0",
+          "components": [
+            "intersect"
+          ],
+          "attribution": "methods"
+        },
+        "use_summary": "The authors used bedtools2 intersect to remove alignments overlapping ENCODE hg38 blacklist intervals before Picard duplicate removal.",
+        "implementation_scope_note": "This requires excluding whole reads overlapping the assembly-matched blacklist. Related interval commands: intersect.",
+        "supporting_evidence": [],
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census"
+      },
       {
         "tool_id": "bowtie2",
         "tool": "Bowtie 2",
@@ -53042,12 +53454,22 @@
         "matched_text": "bedtools",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "af1453591edf0b68df5b1eb9ec115ea39ba95352cd5b60fb48e0edd8d3063be2",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553304/ (section: Methods / Multivariate GWAS / Independent loci and QSNP heterogeneity)"
+        "use_summary": "The authors intersected independent loci across factors and classified a locus as unique when it had no overlap with any other factor.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553304/ (section: Methods / Multivariate GWAS / Independent loci and QSNP heterogeneity)",
+        "source_role_qualification": {
+          "operation": "Identifying loci unique to a disease–MDD factor",
+          "reported_edition": null,
+          "components": [
+            "intersect"
+          ],
+          "attribution": "methods"
+        },
+        "implementation_scope_note": "Retain the original locus identity and test against all other factors. Related interval commands: intersect.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "cause",
@@ -54042,12 +54464,22 @@
         "matched_text": "BEDTools",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "2.31.0",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "e60a4991640aa1e1f8a6baf8e44e6e22b35fc660bab56d02928d4696e8b2fb05",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695660/ (section: Methods / ChIP–seq data analyses)"
+        "use_summary": "The authors used BEDTools to exclude ENCODE blacklist intervals from alignments after mapping-quality filtering.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695660/ (section: Methods / ChIP–seq data analyses)",
+        "source_role_qualification": {
+          "operation": "ENCODE blacklist exclusion",
+          "reported_edition": "2.31.0",
+          "components": [
+            "intersect"
+          ],
+          "attribution": "methods"
+        },
+        "implementation_scope_note": "Whole-alignment exclusion needs the correct blacklist assembly. Related interval commands: intersect.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "bowtie2",
@@ -58357,12 +58789,22 @@
         "matched_text": "Bedtools",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "7ee61104d9ce2803d5d4c9f566ceb6a779082e2201ea05948346cbcc6a4dac7b",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10632143/ (section: Methods / Mutational signatures / Characterization of the psoralen signature)"
+        "use_summary": "BEDTools intersect counted mutations overlapping annotated genes in each bin.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10632143/ (section: Methods / Mutational signatures / Characterization of the psoralen signature)",
+        "source_role_qualification": {
+          "operation": "Counting mutations overlapping genes",
+          "reported_edition": "2.18",
+          "components": [
+            "intersect"
+          ],
+          "attribution": "methods"
+        },
+        "implementation_scope_note": "Resolve the unit being counted where one mutation overlaps multiple gene records. Related interval commands: intersect.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "bwa",
@@ -64860,13 +65302,22 @@
         "matched_text": "bedtools",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "b7c4273d16d9c388e975990c42dd98f2966f691674eca94a1b99786ea0834757",
-        "use_summary": "Generated CUT&Tag bedGraph coverage with BEDTools genomecov and a scaling factor based on one million divided by total human reads before supplied-track threshold peak calling.",
+        "use_summary": "The authors used genomecov to create normalized CUT&Tag bedGraphs from human alignments before peak calling and visualization.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525197/ (section: Methods / Data processing)",
-        "implementation_scope_note": "Native signal summaries and interval coverage do not yet generate BAM coverage or reconstruct the stated human-read denominator. The XML contains an anomalous oo. token in that factor; reconcile the exact denominator before full reproduction."
+        "implementation_scope_note": "Supply the documented human-read denominator; the native command applies an explicit multiplier. Related interval commands: genomecov.",
+        "source_role_qualification": {
+          "operation": "Library-size-normalized coverage",
+          "reported_edition": null,
+          "components": [
+            "genomecov"
+          ],
+          "attribution": "methods"
+        },
+        "supporting_evidence": []
       },
       {
         "tool_id": "bowtie2",
@@ -65648,12 +66099,28 @@
         "matched_text": "bedtools",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "a07fa38c76f7600f2d1d1c890899e8f1859066ad6ff0f0e3f4a972d68974f330",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597820/ (section: Methods / Repetitive sequence annotation / Centromere accuracy)"
+        "use_summary": "The authors converted PAF alignments to BED and ran genomecov for per-base depth in centromere analyses. A separate flank command obtained 1-kb regions next to inversion breakpoints.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597820/ (section: Methods / Repetitive sequence annotation / Centromere accuracy)",
+        "source_role_qualification": {
+          "operation": "Per-base depth and inversion flanks",
+          "reported_edition": "2.29.1 for flank",
+          "components": [
+            "genomecov"
+          ],
+          "attribution": "methods"
+        },
+        "implementation_scope_note": "The per-base track starts from the converted BED intervals. The paper reports the edition for flank. Related interval commands: genomecov.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 51,
+            "section": "Methods / Inversions methods",
+            "paragraph_sha256": "2676cc787d5cf43e39c5ba131053c1924fb5ad04cce08c5ec9cc79ab45cced52"
+          }
+        ]
       },
       {
         "tool_id": "hifiasm",
@@ -68515,12 +68982,20 @@
         "matched_text": "BEDTools",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "2.31.1",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "db5a184b4d806965a8c269be1fc6895dcb738cbdd3c648bf1c5c978b0d517aeb",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447107/ (section: Methods / Genomic selective-sweeping analysis)"
+        "use_summary": "BEDTools extracted candidate genes after the study identified selection regions in wheat.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447107/ (section: Methods / Genomic selective-sweeping analysis)",
+        "source_role_qualification": {
+          "operation": "Extracting candidate genes in selection analyses",
+          "reported_edition": "2.31.1",
+          "components": [],
+          "attribution": "methods"
+        },
+        "implementation_scope_note": "The source does not specify a subcommand or fractional-overlap rule.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "bowtie2",
@@ -73351,12 +73826,22 @@
         "matched_text": "bedtools",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "34d5d80dc378c483d2b971292af4f0f349fb7fa4327cd3d93758a2d0022f5fec",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11639090/ (section: Methods / Differential methylation and differential methylated region analyses)"
+        "use_summary": "BEDTools intersect compared differentially methylated regions with fetal knee ATAC regions and Roadmap chondrocyte chromatin states.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11639090/ (section: Methods / Differential methylation and differential methylated region analyses)",
+        "source_role_qualification": {
+          "operation": "Intersecting DMRs with regulatory annotations",
+          "reported_edition": "2.31.1",
+          "components": [
+            "intersect"
+          ],
+          "attribution": "methods"
+        },
+        "implementation_scope_note": "Keep the accessibility and chromatin-state annotation sets separate. Related interval commands: intersect.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "coloc",
@@ -73955,12 +74440,39 @@
         "matched_text": "BEDTools",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "2.29",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "10930e94020231fce7c7c1eb06cf932b7a2bd4d06f00d915e61fa3669c3500d5",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12805840/ (section: Material and methods / Identification of singlet droplets and donor deconvolution)"
+        "use_summary": "The authors used BEDTools for variant and read overlaps, BAM-to-BED conversion, blacklist exclusion, union peak sets and comparisons between cell-type and bulk peaks. They also used annotations to compare variants with repressor motifs.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12805840/ (section: Material and methods / Identification of singlet droplets and donor deconvolution)",
+        "source_role_qualification": {
+          "operation": "Intersecting variants and alignments and merging liver peak sets",
+          "reported_edition": "2.29",
+          "components": [
+            "intersect",
+            "merge"
+          ],
+          "attribution": "methods"
+        },
+        "implementation_scope_note": "The bulk caPeak comparison requires at least one shared base. File conversion, whole-read exclusion and coordinate lifting need their own processing. Related interval commands: intersect, merge.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 12,
+            "section": "Material and methods / Cell-type accessible chromatin regions",
+            "paragraph_sha256": "0074612cc7a74564dbf53627ccae7292e6898d80a8b2e4160be83765d942b3de"
+          },
+          {
+            "paragraph_index": 20,
+            "section": "Material and methods / Cell-type caQTLs shared with bulk GTEx eQTLs and repressor motifs",
+            "paragraph_sha256": "ef878746bff3d6dab56d1f3fbc7027f66751cc2929aecffbe720c1ab1a9af60b"
+          },
+          {
+            "paragraph_index": 27,
+            "section": "Material and methods / Annotating bulk caQTLs with cell-type peaks",
+            "paragraph_sha256": "a255a6a039a61efad2cadc1663b3d7fc651807182fe740a8e51ebcec9e0803bb"
+          }
+        ]
       },
       {
         "tool_id": "bwa",
@@ -76879,12 +77391,38 @@
         "matched_text": "BEDTools",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "8ddda8ff0a0ba20f4446cb7e64b248b42a9603c4399783fc07b9db826593b327",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11639096/ (section: Material and methods / Transcriptome analysis / Differential expression)"
+        "use_summary": "The authors compared compartment signs with brain H3K27ac using Jaccard similarity, intersected features and used reldist, closest and window to examine boundaries around differentially expressed genes.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11639096/ (section: Material and methods / Transcriptome analysis / Differential expression)",
+        "source_role_qualification": {
+          "operation": "Compartment similarity, gene overlaps and boundary distances",
+          "reported_edition": "2.26.0 for Jaccard and relative distance",
+          "components": [
+            "intersect"
+          ],
+          "attribution": "methods"
+        },
+        "implementation_scope_note": "Selecting the most significant boundary within 1 Mb uses the window candidates and the study's significance ranking. Related interval commands: intersect.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 14,
+            "section": "Material and methods / Hi-C contact maps / Compartments",
+            "paragraph_sha256": "cfb0409a755b2569bef900508b98330f4c9f70bb8c895cf01a10d4d1fb5e12db"
+          },
+          {
+            "paragraph_index": 22,
+            "section": "Material and methods / Association between differential boundaries and differential expression",
+            "paragraph_sha256": "07310d460de7beff8873204c188926431f6bf2245b2e67fa06c88aaadfd80f13"
+          },
+          {
+            "paragraph_index": 30,
+            "section": "Results / Boundary strength differences between MB subgroups",
+            "paragraph_sha256": "fea5ce0f3f44ee30b51467f705562d4d4d7685a92ce852fcb61c43eac7c0c6f2"
+          }
+        ]
       },
       {
         "tool_id": "bwa",
@@ -82486,12 +83024,36 @@
         "matched_text": "BEDTools",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "d889e62159d6760124cda41f201bc1616e9572b6f7e82aa7674447511f6abd27",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11480806/ (section: Material and methods / RNA-sequencing analysis)"
+        "use_summary": "The study names BEDTools in its software lists and explicitly assigns FASTA generation from genomic intervals to it.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11480806/ (section: Material and methods / RNA-sequencing analysis)",
+        "source_role_qualification": {
+          "operation": "Generating FASTA from selected genomic coordinates",
+          "reported_edition": "latest versions reported; numeric edition unspecified",
+          "components": [],
+          "attribution": "methods"
+        },
+        "implementation_scope_note": "The source does not identify a numeric version or options for sequence extraction.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 20,
+            "section": "Material and methods / ChIP- and ATAC-seq analysis",
+            "paragraph_sha256": "4cea8991c2e42352c184ec312a5a9672e8f5e10eeb15b1e9a58105d2a21348d7"
+          },
+          {
+            "paragraph_index": 21,
+            "section": "Material and methods / Motif analysis",
+            "paragraph_sha256": "1337721e46591bcb0eea3afb4ffe48a6ffcd1ff531a45306bcc2b1604884a80a"
+          },
+          {
+            "paragraph_index": 26,
+            "section": "Material and methods / Statistical and genomic analysis",
+            "paragraph_sha256": "994ed11cecf896246324198d60cbb37363e6d1045ea73dc3aef06a9b0ce703e7"
+          }
+        ]
       },
       {
         "tool_id": "deeptools",
@@ -83467,12 +84029,28 @@
         "matched_text": "BEDTools",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "2.27.1",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "3524ec542115ab38e427fcb784ea5542cf88122c1060cac8dd66e0fe21cca436",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11393713/ (section: Material and methods / Genomic and functional enrichment of meQTL-CpG pairs)"
+        "use_summary": "BEDTools helped define CpG islands, shores, shelves and open seas and annotate genic features. TF binding BED files were merged across samples before LOLA enrichment.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11393713/ (section: Material and methods / Genomic and functional enrichment of meQTL-CpG pairs)",
+        "source_role_qualification": {
+          "operation": "Constructing CpG annotations and combining TF binding regions",
+          "reported_edition": "2.27.1",
+          "components": [
+            "merge"
+          ],
+          "attribution": "methods"
+        },
+        "implementation_scope_note": "CpG flank construction, annotation precedence and downstream enrichment are separate operations. Related interval commands: merge.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 24,
+            "section": "Material and methods / Genomic and functional enrichment of meQTL-CpG pairs",
+            "paragraph_sha256": "3f5c19295a3573acc6b5f0dee80e05cf087f3ffbdbdcb6c4aec5d20239831ee8"
+          }
+        ]
       },
       {
         "tool_id": "cojo",
@@ -85542,12 +86120,22 @@
         "matched_text": "bedtools",
         "extraction_score": 10,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "33f2163d97d3cdb6e45c8a88bb46f1190e2a4cd814cebb9958c0fb7ce70dd9b8",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339655/ (section: Subjects, material, and methods / Assay for transposase-accessible chromatin with high-throughput sequencing (ATAC-seq))"
+        "use_summary": "The authors intersected ATAC peaks with regions within 2 kb of promoters and ran multicov to count alignments in promoter peaks.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339655/ (section: Subjects, material, and methods / Assay for transposase-accessible chromatin with high-throughput sequencing (ATAC-seq))",
+        "source_role_qualification": {
+          "operation": "Promoter peak overlap and multi-BAM counts",
+          "reported_edition": null,
+          "components": [
+            "intersect"
+          ],
+          "attribution": "methods"
+        },
+        "implementation_scope_note": "Multicov counts features per alignment file. Genome-wide depth is a different quantity. Related interval commands: intersect.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "biomart",
@@ -86949,12 +87537,22 @@
         "matched_text": "BedTools",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "54caea050cee5f5b832500a696d1e3eeeb12e705824fdb6f6c15857f0c499a6a",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339615/ (section: Subjects and methods / Selection and characterization of transcriptional readthrough candidate SVs)"
+        "use_summary": "The authors measured both read count and the fraction of bases covered between a gene and an SV breakpoint, with strand matching and split BAM entries.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339615/ (section: Subjects and methods / Selection and characterization of transcriptional readthrough candidate SVs)",
+        "source_role_qualification": {
+          "operation": "Stranded split-alignment coverage in readthrough regions",
+          "reported_edition": null,
+          "components": [
+            "coverage"
+          ],
+          "attribution": "methods"
+        },
+        "implementation_scope_note": "The per-region count and breadth after splitting are required together. A genome-wide depth result alone does not provide the reported table. Related interval commands: coverage.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "biocfilecache",
@@ -88473,12 +89071,22 @@
         "matched_text": "bedtools",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "8450f01172d8f0c32e8c7778f4385f90bfccfd39d63d2e82bff47df516a89f89",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13078719/ (section: Subjects and methods / Read mapping and variant calling)"
+        "use_summary": "Genomecov provided coverage after removing unmapped, duplicate, nonprimary and low-MAPQ alignments. The study compared chromosomes 7 and X for a sex check.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13078719/ (section: Subjects and methods / Read mapping and variant calling)",
+        "source_role_qualification": {
+          "operation": "Depth calculations on filtered human WGS alignments",
+          "reported_edition": null,
+          "components": [
+            "genomecov"
+          ],
+          "attribution": "methods"
+        },
+        "implementation_scope_note": "Apply the study filters first. Genomecov counts mapped records in the supplied input. Related interval commands: genomecov.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "bwa",
@@ -92978,12 +93586,20 @@
         "matched_text": "BEDTools",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "2.30.0",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "ca253985e5137fb3871006f1c60466414028a1018d86c08394941ac6321c460c",
-        "use_summary": "Genomic interval manipulation and overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447089/ (section: Methods / Centromere and telomere identification)"
+        "use_summary": "The authors used BLASTN and BEDTools to identify cucumber regions enriched in a centromere-associated satellite repeat.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447089/ (section: Methods / Centromere and telomere identification)",
+        "source_role_qualification": {
+          "operation": "Identifying candidate centromeric regions",
+          "reported_edition": "2.30.0",
+          "components": [],
+          "attribution": "methods"
+        },
+        "implementation_scope_note": "The BEDTools command and the enrichment threshold are unspecified.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "clusterprofiler",

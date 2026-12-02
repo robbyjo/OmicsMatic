@@ -1,0 +1,1253 @@
+{
+  "checked_papers": 250,
+  "named_papers": 44,
+  "named_paragraphs": 76,
+  "papers": {
+    "P002": {
+      "edition": null,
+      "role": "Per-gene breadth of coverage",
+      "use_summary": "The authors summarized the fraction of each investigated gene covered and plotted the gene-level results.",
+      "components": [
+        "coverage"
+      ],
+      "scope": "Use the gene interval as the denominator. A genome-wide depth histogram has a different denominator.",
+      "pmcid": "PMC11964931",
+      "doi": "10.1038/s41586-024-08515-5",
+      "xml_sha256": "7970057057eb527abb957f1fb9b21306dc3c3eeb89dcdc4aa3b874df7ee15965",
+      "primary": {
+        "paragraph_index": 37,
+        "section": "Methods / Virulence factor analysis",
+        "paragraph_sha256": "722cb9ece32577a1369440037867ec4968d2a1a79a5fc4ba09b2a7bbd71a76c1"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 37,
+          "section": "Methods / Virulence factor analysis",
+          "paragraph_sha256": "722cb9ece32577a1369440037867ec4968d2a1a79a5fc4ba09b2a7bbd71a76c1"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P003": {
+      "edition": null,
+      "role": "Coverage, feature intersections and matched background regions",
+      "use_summary": "BEDTools measured signal across genomic bins, intersected binding sites with cell-type-specific boundaries and shuffled initiation zones within replication-timing strata. Other comparisons summarized insulation, accessibility and expression signal at the zones.",
+      "components": [
+        "intersect"
+      ],
+      "scope": "The signal summaries require their tracks and aggregation rules. The shuffle must respect the replication-timing strata.",
+      "pmcid": "PMC12804090",
+      "doi": "10.1038/s41586-025-09890-3",
+      "xml_sha256": "ba8bdba91bac062550a30b47fa2f0dba8a5caef915fedf15ee341d4c5bda6370",
+      "primary": {
+        "paragraph_index": 70,
+        "section": "Methods / GAM methods and data processing / GAM data window calling and sample quality control",
+        "paragraph_sha256": "1fbd8c1f57798178a79ccdcd188bc045c80828f6b2ecdb139e9f4ab9de0d5182"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 70,
+          "section": "Methods / GAM methods and data processing / GAM data window calling and sample quality control",
+          "paragraph_sha256": "1fbd8c1f57798178a79ccdcd188bc045c80828f6b2ecdb139e9f4ab9de0d5182"
+        },
+        {
+          "paragraph_index": 148,
+          "section": "Methods / IZ integration with chromatin and transcription",
+          "paragraph_sha256": "e7fedabbe565ad8ad84cc39f127cc54851d3ef44275178a71a0c2809118656c2"
+        },
+        {
+          "paragraph_index": 150,
+          "section": "Methods / Methods for predicting Hi-C maps from sequence (Akita)",
+          "paragraph_sha256": "8c27ac6634145aed8ca7a5182cd01a7504ac0f1613f8ebd1ea32cdaf528dc33e"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P004": {
+      "edition": "2.29.0",
+      "role": "BAM conversion and read counts in 50-kb bins",
+      "use_summary": "The authors used bamtobed to extract read coordinates and intersect to count reads in contiguous 50-kb windows in two procedures.",
+      "components": [
+        "intersect"
+      ],
+      "scope": "Window overlap pairs are available. Counts must retain zero-hit windows and handle multiple reads separately.",
+      "pmcid": "PMC10781638",
+      "doi": "10.1038/s41586-023-06872-1",
+      "xml_sha256": "4ecc5a42095be0ab3723128d5bf6bf892f2171c86abec4835ea0aa7bf64b6bfb",
+      "primary": {
+        "paragraph_index": 26,
+        "section": "Methods / Single-cell Repli-seq read alignment and quality control filtering",
+        "paragraph_sha256": "19f036b2d756ef371bb8c26bc7423210c241e5041b65faaa2fc7027e697b3709"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 26,
+          "section": "Methods / Single-cell Repli-seq read alignment and quality control filtering",
+          "paragraph_sha256": "19f036b2d756ef371bb8c26bc7423210c241e5041b65faaa2fc7027e697b3709"
+        },
+        {
+          "paragraph_index": 31,
+          "section": "Methods / Allele-specific analyses",
+          "paragraph_sha256": "43bacc9add14354de78753b2924a4bb1dd5bfaa48475ab43f267f89dfa8b43bd"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P007": {
+      "edition": null,
+      "role": "Tools used for genomic analyses",
+      "use_summary": "BEDTools, VCFtools and BCFtools were named together for analyses conducted primarily on GRCh37. UCSC liftOver handled changes of assembly.",
+      "components": [],
+      "scope": "The paragraph gives no BEDTools command or operation-specific options.",
+      "pmcid": "PMC13668659",
+      "doi": "10.1038/s41586-026-11053-x",
+      "xml_sha256": "43d758034dbfdfb6c544ff9c48b4fea6d41503aac53586732200e568af88c25c",
+      "primary": {
+        "paragraph_index": 37,
+        "section": "Methods / MPRA design / Library design",
+        "paragraph_sha256": "6e7cace1a736145e38c93a4b01eab362a698e554a60a12cf746ab85567308be0"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 37,
+          "section": "Methods / MPRA design / Library design",
+          "paragraph_sha256": "6e7cace1a736145e38c93a4b01eab362a698e554a60a12cf746ab85567308be0"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P011": {
+      "edition": "2.31.1",
+      "role": "Repeat overlaps at peaks and junctions",
+      "use_summary": "The authors converted BAM files to BED, intersected END-seq peaks with simple repeats and intersected tumor junctions with TA-rich repeats.",
+      "components": [
+        "intersect"
+      ],
+      "scope": "Use the reference-matched repeat annotation for each tumor dataset. The conversion is a separate step.",
+      "pmcid": "PMC13645644",
+      "doi": "10.1038/s41586-026-11048-8",
+      "xml_sha256": "d726c83286905d60fbca3f0c218db7c67a575dc6b8922a05c04ff2fda2b3886e",
+      "primary": {
+        "paragraph_index": 61,
+        "section": "Methods / END-seq analysis",
+        "paragraph_sha256": "d659c392dba8858a03fef54b2d1f5f3bd47b9d02300e9d2beb14707f9717b98c"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 61,
+          "section": "Methods / END-seq analysis",
+          "paragraph_sha256": "d659c392dba8858a03fef54b2d1f5f3bd47b9d02300e9d2beb14707f9717b98c"
+        },
+        {
+          "paragraph_index": 64,
+          "section": "Methods / Sequence analysis of the breakpoint of rearrangement junctions in human tumours",
+          "paragraph_sha256": "d3d7cbdb12c841726e540fb2671c42352a0f39fecd93da8ce10cb4a0ad7eb127"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P013": {
+      "edition": null,
+      "role": "Coverage of contact junctions and chromatin interval operations",
+      "use_summary": "One-base Micro-C junctions became a genomecov bedGraph. Other analyses excluded blacklist overlaps, extended summits, measured Jaccard similarity, merged labeled peaks, found nearby peaks and extracted foreground and background sequences.",
+      "components": [
+        "genomecov",
+        "intersect",
+        "merge"
+      ],
+      "scope": "Coverage begins with the prepared junction BED. Label aggregation, inverse intersection, slop, shift, window, Jaccard and sequence extraction have distinct output requirements.",
+      "pmcid": "PMC11798873",
+      "doi": "10.1038/s41586-024-08333-9",
+      "xml_sha256": "4787955e5434581fd5843e30b9ebacc89fb4cac5b4021de23d36ddfdd0d91eda",
+      "primary": {
+        "paragraph_index": 92,
+        "section": "Methods / Bioinformatics / ChIP–seq peak calling",
+        "paragraph_sha256": "b4d84d4150f3d1ab42148b1327c496f1019e756aa8f98d7f1f78a785e8bdac22"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 92,
+          "section": "Methods / Bioinformatics / ChIP–seq peak calling",
+          "paragraph_sha256": "b4d84d4150f3d1ab42148b1327c496f1019e756aa8f98d7f1f78a785e8bdac22"
+        },
+        {
+          "paragraph_index": 94,
+          "section": "Methods / Bioinformatics / Read density analysis",
+          "paragraph_sha256": "de60df5598dcaca617024e268242ed5fd87f39dc5f4b0e5814f3982beeab84db"
+        },
+        {
+          "paragraph_index": 98,
+          "section": "Methods / Bioinformatics / Read density analysis",
+          "paragraph_sha256": "66fbdf07ac7992071578948c265ab0bc2b3c4939ea5970e609261f874db8d450"
+        },
+        {
+          "paragraph_index": 99,
+          "section": "Methods / Bioinformatics / Genomic intervals",
+          "paragraph_sha256": "2e099048c5d3551cc12655b2f279d9fa08759b7227bf4b7b037dc1094f6b48aa"
+        },
+        {
+          "paragraph_index": 100,
+          "section": "Methods / Bioinformatics / Genomic intervals",
+          "paragraph_sha256": "565a84f0edb06b3035e6e475cebca4d74cf3c9b1f5df3995c04f03120cfe4d8c"
+        },
+        {
+          "paragraph_index": 101,
+          "section": "Methods / Bioinformatics / Genomic intervals",
+          "paragraph_sha256": "d3a3626ffdff93252c38655e5bb4197c4e2bfd6df701af3e7541d41d77687ea1"
+        },
+        {
+          "paragraph_index": 102,
+          "section": "Methods / Bioinformatics / Motif discovery",
+          "paragraph_sha256": "ece83a9dd5146cbec4a91176d0f49aed72ed8a2eef36952bca272c604754c709"
+        },
+        {
+          "paragraph_index": 108,
+          "section": "Methods / Bioinformatics / Identifying TF-bound nucleosomes",
+          "paragraph_sha256": "9b03b7d997214b3efbbf40eee3504a2e5dcd460a0d92843f1d48aaa4d358e9ad"
+        },
+        {
+          "paragraph_index": 112,
+          "section": "Methods / Bioinformatics / Identifying TF-bound nucleosome arrays",
+          "paragraph_sha256": "9d6c8e023d7cd3c5268cdd41d23d2ae53c972dff66c48e845726b262c546fd56"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P023": {
+      "edition": "2.30.0",
+      "role": "Assigning GWAS signals to nearby protein-coding genes",
+      "use_summary": "The closest module assigned lead variants to an overlapping gene or to a gene with the nearest transcription start or end. The authors separately excluded HLA genes.",
+      "components": [],
+      "scope": "Preserve the gene definitions and upstream variant selection. Closest-gene distances and ties need separate qualification.",
+      "pmcid": "PMC12893915",
+      "doi": "10.1038/s41586-025-09866-3",
+      "xml_sha256": "6e73911d0eb7e9d54023ecc3c0d216106778b58c3bc62c8248c9f3232abb4c70",
+      "primary": {
+        "paragraph_index": 78,
+        "section": "Methods / Pathway enrichment analysis of GWAS and LoF top hits / Clumping of GWAS top variants.",
+        "paragraph_sha256": "88e5bd85c4d77fb9d6ae521aa8f1b3280537c7ef0d13dc94be5b1a3f50ea0661"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 78,
+          "section": "Methods / Pathway enrichment analysis of GWAS and LoF top hits / Clumping of GWAS top variants.",
+          "paragraph_sha256": "88e5bd85c4d77fb9d6ae521aa8f1b3280537c7ef0d13dc94be5b1a3f50ea0661"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P025": {
+      "edition": null,
+      "role": "Intersecting archaic ancestry segments with deserts",
+      "use_summary": "The study overlapped inferred Neanderthal segments with the shared intervals of published Neanderthal and Denisovan ancestry deserts.",
+      "components": [
+        "intersect"
+      ],
+      "scope": "The previously published desert definitions and their intersection are required inputs.",
+      "pmcid": "PMC11839475",
+      "doi": "10.1038/s41586-024-08420-x",
+      "xml_sha256": "3dabca1b006902b4626ef32f25970a049a0a8db449693cab72232e96e8f80bdd",
+      "primary": {
+        "paragraph_index": 40,
+        "section": "Methods / Neanderthal ancestry",
+        "paragraph_sha256": "bf752adf1c9e5c19c5d86e5991d15503fde07550f5e6b759083b6e8e4ebb3217"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 40,
+          "section": "Methods / Neanderthal ancestry",
+          "paragraph_sha256": "bf752adf1c9e5c19c5d86e5991d15503fde07550f5e6b759083b6e8e4ebb3217"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P032": {
+      "edition": "2.30.0",
+      "role": "Fragment selection and bedGraph generation",
+      "use_summary": "The authors converted paired BAM reads to BEDPE, filtered same-chromosome short pairs and used genomecov -bg to generate input tracks for SEACR.",
+      "components": [
+        "genomecov"
+      ],
+      "scope": "Use the intended single-span BED intervals for coverage. The paper prints a BEDPE filtering command and omits an explicit conversion to three-column fragment spans.",
+      "pmcid": "PMC11754113",
+      "doi": "10.1038/s41586-024-08314-y",
+      "xml_sha256": "b69e9f3d24233ed51dabe954b63664dcbf8e15e7af5d419babb0018173e1ecb6",
+      "primary": {
+        "paragraph_index": 50,
+        "section": "Methods / CUT&RUN analysis",
+        "paragraph_sha256": "1fd25d43a407a6b8328a292bf7a1d8d9c50874ebe29c97e8d0f7f1566ee1b123"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 50,
+          "section": "Methods / CUT&RUN analysis",
+          "paragraph_sha256": "1fd25d43a407a6b8328a292bf7a1d8d9c50874ebe29c97e8d0f7f1566ee1b123"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P033": {
+      "edition": null,
+      "role": "Finding protein-coding genes completely contained in CNVs",
+      "use_summary": "BEDTools intersect required full containment of the gene interval in a CNV with an overlap fraction of 1.0.",
+      "components": [
+        "intersect"
+      ],
+      "scope": "Use genes as the query for the fraction-of-query criterion.",
+      "pmcid": "PMC10733147",
+      "doi": "10.1038/s41586-023-06842-7",
+      "xml_sha256": "8c03b8a89cf60855e270dd75a5c5cfa6fe4d9ca7cbcf0e64cfe471e50db97249",
+      "primary": {
+        "paragraph_index": 60,
+        "section": "Methods / Analysis of large CNVs",
+        "paragraph_sha256": "0e5742509fd943372923bf57b3bbb959a4c5368dbed09b867e16915f133c3d63"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 60,
+          "section": "Methods / Analysis of large CNVs",
+          "paragraph_sha256": "0e5742509fd943372923bf57b3bbb959a4c5368dbed09b867e16915f133c3d63"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P043": {
+      "edition": null,
+      "role": "Union of peak sets and shuffled non-DHS controls",
+      "use_summary": "The authors combined peaks across cell clusters and used shuffleBed to select genomic background regions outside DNase-hypersensitive sites.",
+      "components": [
+        "merge"
+      ],
+      "scope": "Pooling peak coordinates and drawing matched background intervals are separate operations.",
+      "pmcid": "PMC10719105",
+      "doi": "10.1038/s41586-023-06824-9",
+      "xml_sha256": "f8770e7b1232faedccba9e6bc4ddb1fb4db75a536adeff8473458534dab4d5a1",
+      "primary": {
+        "paragraph_index": 45,
+        "section": "Methods / Identification of reproducible peak sets in each cell cluster",
+        "paragraph_sha256": "10aa05aa5407712690ec143ca88aae2d05f0eac786716bccb7da7a2fe17a017e"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 45,
+          "section": "Methods / Identification of reproducible peak sets in each cell cluster",
+          "paragraph_sha256": "10aa05aa5407712690ec143ca88aae2d05f0eac786716bccb7da7a2fe17a017e"
+        },
+        {
+          "paragraph_index": 46,
+          "section": "Methods / Identification of reproducible peak sets in each cell cluster",
+          "paragraph_sha256": "057a0faa2cb58d71e6f0df06d0b813301a933214c027d1dd6d7e3bea6c3315e0"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P046": {
+      "edition": null,
+      "role": "Chromatin anchor unions, accessibility and gene annotation",
+      "use_summary": "The authors merged H3K4me3 anchors, classified regulatory elements by shared or exclusive overlap, linked accessible VISTA elements to genes and filtered variants against accessible regions.",
+      "components": [
+        "merge",
+        "intersect"
+      ],
+      "scope": "Exclusive elements require whole-feature exclusion. The VISTA-to-gene assignment and variant extension have additional rules.",
+      "pmcid": "PMC13668669",
+      "doi": "10.1038/s41586-026-10987-6",
+      "xml_sha256": "06059f0f86607700494cb0b2477f8a9c03605b8c2089576e3b913baac4036be2",
+      "primary": {
+        "paragraph_index": 37,
+        "section": "Methods / PLAC-seq library creation and analysis",
+        "paragraph_sha256": "be45e1d92e47a160bc97cc21a6cdc81a0884080aa2c028d7350532bdcf9e2471"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 37,
+          "section": "Methods / PLAC-seq library creation and analysis",
+          "paragraph_sha256": "be45e1d92e47a160bc97cc21a6cdc81a0884080aa2c028d7350532bdcf9e2471"
+        },
+        {
+          "paragraph_index": 38,
+          "section": "Methods / Defining cCREs",
+          "paragraph_sha256": "d7ae37bfb415eec12ee0fd39e3bff3e397fedb3a240251df93917b0ec80f9a9b"
+        },
+        {
+          "paragraph_index": 43,
+          "section": "Methods / VISTA elements enrichment",
+          "paragraph_sha256": "0f1eb6df839fe02bc583e0582461d013b2e843fc2a1f1aa120c54f495815880b"
+        },
+        {
+          "paragraph_index": 51,
+          "section": "Methods / In silico testing of variants",
+          "paragraph_sha256": "5c0cfa1af4660959f92a784ea127e75340af50a8b2abd4a0b0d27fb2b30e09e9"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P047": {
+      "edition": null,
+      "role": "Constructing fixed-width methylation bins",
+      "use_summary": "BEDTools created 100-kb genome windows. ALLCools counted methylated and total observations per window.",
+      "components": [],
+      "scope": "Use the same chromosome sizes and terminal window boundaries before counting.",
+      "pmcid": "PMC10719087",
+      "doi": "10.1038/s41586-023-06823-w",
+      "xml_sha256": "894cd1e454d83639da755f2847f9dbf66d198fa33e25e2c1903c71a04f8de01e",
+      "primary": {
+        "paragraph_index": 41,
+        "section": "Methods / Mapping and preprocessing",
+        "paragraph_sha256": "a88b2bbdab964641a2d4b0dae557d3cf1b1f2b6653128f2a44ab55f520d9bd03"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 41,
+          "section": "Methods / Mapping and preprocessing",
+          "paragraph_sha256": "a88b2bbdab964641a2d4b0dae557d3cf1b1f2b6653128f2a44ab55f520d9bd03"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P053": {
+      "edition": null,
+      "role": "Cross-species feature overlap and alignment counting",
+      "use_summary": "The authors intersected orthologous intervals with human elements to define conservation and used multicov to count reads at peaks and nearby 4-kb windows.",
+      "components": [
+        "intersect"
+      ],
+      "scope": "Count each qualifying human element once for conservation. Alignment counts for multiple BAMs require multicov semantics.",
+      "pmcid": "PMC10719095",
+      "doi": "10.1038/s41586-023-06819-6",
+      "xml_sha256": "09ff276fa0ecc0e114a8e0f9af929fbb974a3124b01ef8ef205ed117198b41fe",
+      "primary": {
+        "paragraph_index": 65,
+        "section": "Methods / Droplet paired-tag / Identification of human level 1 (tissue conserved) and level 2 (cell type conserved) CREs",
+        "paragraph_sha256": "a52ffdd0bfaf5c45ec3a3faac33a768a056b5427096cd023512e21c8428b077c"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 65,
+          "section": "Methods / Droplet paired-tag / Identification of human level 1 (tissue conserved) and level 2 (cell type conserved) CREs",
+          "paragraph_sha256": "a52ffdd0bfaf5c45ec3a3faac33a768a056b5427096cd023512e21c8428b077c"
+        },
+        {
+          "paragraph_index": 94,
+          "section": "Methods / Analysis of region mappability",
+          "paragraph_sha256": "7bf81c16f6e878e4747f71277a3090b038359f40f9007b2d2062e8f3dfd6e5a7"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P061": {
+      "edition": null,
+      "role": "Producing a nonoverlapping DMR list",
+      "use_summary": "The study merged overlapping or bookended differentially methylated regions using merge -d 0 before downstream analysis.",
+      "components": [
+        "merge"
+      ],
+      "scope": "A maximum merge gap of zero preserves the stated adjacency rule.",
+      "pmcid": "PMC10719113",
+      "doi": "10.1038/s41586-023-06805-y",
+      "xml_sha256": "f95adca75114b3a845747d11afb578d29e9272a860b2b5161493c841a0f19107",
+      "primary": {
+        "paragraph_index": 65,
+        "section": "Methods / Cluster-level DNA methylome analysis",
+        "paragraph_sha256": "dc5a6c85ce0b2cad59686dcaf348be1ae7adb0ae553c5cbb6496928ccb89b93c"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 65,
+          "section": "Methods / Cluster-level DNA methylome analysis",
+          "paragraph_sha256": "dc5a6c85ce0b2cad59686dcaf348be1ae7adb0ae553c5cbb6496928ccb89b93c"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P065": {
+      "edition": "2.30.0",
+      "role": "Merging motif hits and tiling the fly genome",
+      "use_summary": "BEDTools merged overlapping Cluster-Buster motif hits and generated 500-bp windows every 50 bp across dm6.",
+      "components": [
+        "merge"
+      ],
+      "scope": "The genome tiling step requires the dm6 chromosome sizes and overlapping windows.",
+      "pmcid": "PMC10830415",
+      "doi": "10.1038/s41586-023-06936-2",
+      "xml_sha256": "644c378b160cecd1c5249fcf19e7cab7ce35e80822d0182a54998f83e8084a83",
+      "primary": {
+        "paragraph_index": 43,
+        "section": "Methods / Motif annotation",
+        "paragraph_sha256": "536330d3563d371a28e84c4b3fcbaff37c14a8b77abbd0fb163a98a3cbc251df"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 43,
+          "section": "Methods / Motif annotation",
+          "paragraph_sha256": "536330d3563d371a28e84c4b3fcbaff37c14a8b77abbd0fb163a98a3cbc251df"
+        },
+        {
+          "paragraph_index": 45,
+          "section": "Methods / Scoring the fly genome",
+          "paragraph_sha256": "b8cde79721f66778f5c803ee17af6a7bb4873d6b58e17c5c6e5fd9c03df2a7da"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P067": {
+      "edition": null,
+      "role": "Tiling genomic sequence windows",
+      "use_summary": "The authors generated 1,001-bp windows at 20-bp intervals across dm6 and extracted the corresponding FASTA sequences.",
+      "components": [],
+      "scope": "Window generation and reference sequence extraction are separate steps.",
+      "pmcid": "PMC10830412",
+      "doi": "10.1038/s41586-023-06905-9",
+      "xml_sha256": "535a141b0d00e993c45d6476f4d80ef675e0155b45778a2bba9c0f732ea0aecf",
+      "primary": {
+        "paragraph_index": 23,
+        "section": "Methods / Deep learning sequence-to-accessibility models / Prediction on full Drosophila genome",
+        "paragraph_sha256": "cc305ea892b1474fc821f29dee7e06caf4fafa1a9340ee63390cbcf7da617cae"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 23,
+          "section": "Methods / Deep learning sequence-to-accessibility models / Prediction on full Drosophila genome",
+          "paragraph_sha256": "cc305ea892b1474fc821f29dee7e06caf4fafa1a9340ee63390cbcf7da617cae"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P073": {
+      "edition": "2.27.1",
+      "role": "Merging exons for RNA coverage estimates",
+      "use_summary": "Overlapping exons were merged before calculating the percentage of exonic bases covered by sequencing reads.",
+      "components": [
+        "merge"
+      ],
+      "scope": "The merged exons define the denominator. The paper names BEDTools for that merge.",
+      "pmcid": "PMC11631754",
+      "doi": "10.1038/s41588-024-02019-8",
+      "xml_sha256": "1c5a9bc6f69280e434474ef1cb19729d0fb6bcbb8977c0daf6a68765553bdfe4",
+      "primary": {
+        "paragraph_index": 36,
+        "section": "Methods / Quantification of mRNA AS",
+        "paragraph_sha256": "9f6c246887074018f9ce6843b74ec7bf793ec92d6333afe27f1e3cb73c305c53"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 36,
+          "section": "Methods / Quantification of mRNA AS",
+          "paragraph_sha256": "9f6c246887074018f9ce6843b74ec7bf793ec92d6333afe27f1e3cb73c305c53"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P081": {
+      "edition": "2.30.0",
+      "role": "Normalized CUTAC, CUT&RUN and CUT&Tag coverage tracks",
+      "use_summary": "Genomecov -bg produced coverage runs. The authors used total counts for CUTAC and CUT&RUN.ChIP and spike-in counts for CUT&Tag.",
+      "components": [
+        "genomecov"
+      ],
+      "scope": "Supply the assay-specific denominator. The program accepts the scale factor and does not infer it from read depth.",
+      "pmcid": "PMC10786724",
+      "doi": "10.1038/s41588-023-01603-8",
+      "xml_sha256": "49acd066c651ad9ccf081aa7344fbbd5d93769ed5dfac7d8854cda90ef8f7f63",
+      "primary": {
+        "paragraph_index": 29,
+        "section": "Methods / Sequencing, data processing, data analysis and data visualization",
+        "paragraph_sha256": "befe4dbba3d0bc9856b20b4100aacd8c979f6b166d722d9c486d7b2d613f8de7"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 29,
+          "section": "Methods / Sequencing, data processing, data analysis and data visualization",
+          "paragraph_sha256": "befe4dbba3d0bc9856b20b4100aacd8c979f6b166d722d9c486d7b2d613f8de7"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P089": {
+      "edition": "2.26.0",
+      "role": "Genome annotation",
+      "use_summary": "The authors assigned genome annotation to BEDTools among the tools used in their RNA-seq analysis.",
+      "components": [],
+      "scope": "The article does not specify the feature or command used for annotation.",
+      "pmcid": "PMC10703697",
+      "doi": "10.1038/s41588-023-01561-1",
+      "xml_sha256": "797f72ef972809efe0e2165df2e1b17c3e883e9ddbc7451c15e9573fa77fadd9",
+      "primary": {
+        "paragraph_index": 38,
+        "section": "Methods / Additional software used",
+        "paragraph_sha256": "08358f96726de9538e3090a1930de2e7f8cde49a900d080a918a5dbc06e159d8"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 38,
+          "section": "Methods / Additional software used",
+          "paragraph_sha256": "08358f96726de9538e3090a1930de2e7f8cde49a900d080a918a5dbc06e159d8"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P098": {
+      "edition": "2.24.0",
+      "role": "Aggregating chromatin-state intervals into group coverage tracks",
+      "use_summary": "BamToBed supplied initial alignment intervals. In a separate analysis, grouped chromatin-state BED files were converted to bedGraph with genomeCoverageBed and divided by the number of samples.",
+      "components": [
+        "genomecov"
+      ],
+      "scope": "Use the grouped BED inputs and the number of contributing samples for the requested subgroup.",
+      "pmcid": "PMC13649585",
+      "doi": "10.1038/s41588-026-02745-1",
+      "xml_sha256": "49f9874fb22a1e420c6cfbf330d7623514fe91d1d983d9dcc8940967836b7214",
+      "primary": {
+        "paragraph_index": 32,
+        "section": "Methods / Chromatin segmentation",
+        "paragraph_sha256": "84a39e46a37cee8514f7c58f9ae0facc40c2a096314848b30f994721b0d56258"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 32,
+          "section": "Methods / Chromatin segmentation",
+          "paragraph_sha256": "84a39e46a37cee8514f7c58f9ae0facc40c2a096314848b30f994721b0d56258"
+        },
+        {
+          "paragraph_index": 36,
+          "section": "Methods / Characterization of EnhBiv and TssBiv in promoters",
+          "paragraph_sha256": "2ef7689fc8b5d7e80451073c04ee38b9608b0230d2f5d1ce58dc0aca68c081f7"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P099": {
+      "edition": "2.30.0",
+      "role": "Merging extended accessibility peaks",
+      "use_summary": "Peak summits were expanded by 250 bp to either side and merged with BEDTools after score filtering.",
+      "components": [
+        "merge"
+      ],
+      "scope": "The merging component takes the already extended peaks.",
+      "pmcid": "PMC10703679",
+      "doi": "10.1038/s41588-023-01572-y",
+      "xml_sha256": "eb2af1feea6cbbccd75e0e99e1a39b2be97ea787209a11a517023a41e02429d5",
+      "primary": {
+        "paragraph_index": 45,
+        "section": "Methods / Differential accessible peak analysis",
+        "paragraph_sha256": "f6031bf90bb192da0f0ece685e181b55502b4e22eee8b918f9a525ada643b8f3"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 45,
+          "section": "Methods / Differential accessible peak analysis",
+          "paragraph_sha256": "f6031bf90bb192da0f0ece685e181b55502b4e22eee8b918f9a525ada643b8f3"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P101": {
+      "edition": "2.29.1",
+      "role": "Intersecting three selective-sweep signals",
+      "use_summary": "The study compared sweep regions obtained from XP-CLR, a nucleotide-diversity ratio and FST using BEDTools.",
+      "components": [
+        "intersect"
+      ],
+      "scope": "Retain the three source sets and state the required combination of overlaps.",
+      "pmcid": "PMC10703678",
+      "doi": "10.1038/s41588-023-01571-z",
+      "xml_sha256": "ce1d3127ae8ceee02365eba3cae0c946505b733d66ae78d41eaa565177a6a98e",
+      "primary": {
+        "paragraph_index": 32,
+        "section": "Methods / Identification of selective sweeps",
+        "paragraph_sha256": "6b6836bde8f80cf17ed2a5b69bbe42cc8c9f0a050786a5687f79d2e71f105470"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 32,
+          "section": "Methods / Identification of selective sweeps",
+          "paragraph_sha256": "6b6836bde8f80cf17ed2a5b69bbe42cc8c9f0a050786a5687f79d2e71f105470"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P102": {
+      "edition": "2.26.0-114-g4c407ce",
+      "role": "Constructing enhancer intervals",
+      "use_summary": "IntersectBed found common regions of ATAC-seq and H3K27ac peaks. The authors excluded regions around genes and assessed overlap with structural variants.",
+      "components": [
+        "intersect"
+      ],
+      "scope": "Retain the stated gene exclusions and use the resulting enhancer intervals for variant overlap.",
+      "pmcid": "PMC11549052",
+      "doi": "10.1038/s41588-024-01957-7",
+      "xml_sha256": "425ec8beaa23c8950a7cdbc6ecc8f51be44208b47b20acfb8e7affecc0bd0a4e",
+      "primary": {
+        "paragraph_index": 47,
+        "section": "Methods / SV annotation (regulatory effect annotation of eSVs)",
+        "paragraph_sha256": "d0351acaeb0186a286ba7b50b25ef1c2c7cf1c5a45d6c68dedbde32f6d803250"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 47,
+          "section": "Methods / SV annotation (regulatory effect annotation of eSVs)",
+          "paragraph_sha256": "d0351acaeb0186a286ba7b50b25ef1c2c7cf1c5a45d6c68dedbde32f6d803250"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P110": {
+      "edition": null,
+      "role": "Extracting strand-aware nucleotide context",
+      "use_summary": "BEDTools recovered one upstream and two downstream bases around each target position for a four-nucleotide context reported in strand orientation.",
+      "components": [],
+      "scope": "This requires strand-aware sequence retrieval from the matching reference genome.",
+      "pmcid": "PMC12695648",
+      "doi": "10.1038/s41588-025-02409-6",
+      "xml_sha256": "60ec7e72b2a2ec2bef4fe2a9695ce9668fb05548951d3f624c9865080509232b",
+      "primary": {
+        "paragraph_index": 41,
+        "section": "Methods / Nanopore sequencing, base calling and methylation analysis",
+        "paragraph_sha256": "9ab45546ac838a0d13bc2dde21e544bb90a23fff72113c563b551bc072f5267b"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 41,
+          "section": "Methods / Nanopore sequencing, base calling and methylation analysis",
+          "paragraph_sha256": "9ab45546ac838a0d13bc2dde21e544bb90a23fff72113c563b551bc072f5267b"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P111": {
+      "edition": "2.23.0",
+      "role": "Per-base alignment depth across samples",
+      "use_summary": "BEDTools calculated per-base depth after the authors applied separate alignment-quality and duplicate filters. Coverage also informed sample exclusion.",
+      "components": [
+        "genomecov"
+      ],
+      "scope": "The authors name per-base depth but leave the BEDTools subcommand unspecified. Choose the coordinate convention and use the prefiltered reads.",
+      "pmcid": "PMC13649571",
+      "doi": "10.1038/s41588-026-02738-0",
+      "xml_sha256": "6f15acd2c2b4e39ed605d4f8a146f80c34601ad1ceeadd3931babb55174e310e",
+      "primary": {
+        "paragraph_index": 38,
+        "section": "Methods / DNA sequencing / Targeted sequencing",
+        "paragraph_sha256": "6d9bf2faa86fd58b098f7a8095e50a82281209e23b0b891357409f9e2e6c28df"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 38,
+          "section": "Methods / DNA sequencing / Targeted sequencing",
+          "paragraph_sha256": "6d9bf2faa86fd58b098f7a8095e50a82281209e23b0b891357409f9e2e6c28df"
+        }
+      ],
+      "attribution": "depth-operation-command-unspecified"
+    },
+    "P113": {
+      "edition": "2.23",
+      "role": "Removing reads from annotated RNA regions",
+      "use_summary": "The authors excluded alignments overlapping rRNA and tRNA loci, including UCSC annotations in their second processing description.",
+      "components": [
+        "intersect"
+      ],
+      "scope": "This is whole-alignment exclusion. Trimming overlapping bases would change the operation.",
+      "pmcid": "PMC12695661",
+      "doi": "10.1038/s41588-025-02404-x",
+      "xml_sha256": "2d4b5622d8bbbac3a8f7eab9653c9f66a3c6e393b0d7b912870ad4650873a4e0",
+      "primary": {
+        "paragraph_index": 77,
+        "section": "Methods / Processing of RNA-seq data",
+        "paragraph_sha256": "3d32c0d1bd4e0f62b0379527f1255a335449bfde0f40d42ebc38f2788c4303d6"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 77,
+          "section": "Methods / Processing of RNA-seq data",
+          "paragraph_sha256": "3d32c0d1bd4e0f62b0379527f1255a335449bfde0f40d42ebc38f2788c4303d6"
+        },
+        {
+          "paragraph_index": 78,
+          "section": "Methods / Processing of EU-seq data",
+          "paragraph_sha256": "8db076b3ef572ebe46f107de763eaf6b76dcb7191436828ada78765971e47864"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P121": {
+      "edition": "2.30.0",
+      "role": "Fractional overlaps and enrichment of MER11 elements",
+      "use_summary": "The authors used BEDTools with pybedtools to select overlaps meeting a 50% threshold on either feature. They also used BEDTools fisher for subfamily-specific enrichment.",
+      "components": [
+        "intersect"
+      ],
+      "scope": "The existing pairwise filter combines the two thresholds with AND. The reported either-side rule, unique feature selection and Fisher table require explicit handling.",
+      "pmcid": "PMC10703691",
+      "doi": "10.1038/s41588-023-01565-x",
+      "xml_sha256": "2b5c9891a379642aacfce6ee39013edc58e16aaa0a788151acd7864c742fd680",
+      "primary": {
+        "paragraph_index": 41,
+        "section": "Methods / Chromatin immunoprecipitation / ChIP–seq analysis",
+        "paragraph_sha256": "724d6b3594d203149ed8a8f2ccc2db3e87ec7faf7d3b6070e1e1ebe37c89b7ba"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 41,
+          "section": "Methods / Chromatin immunoprecipitation / ChIP–seq analysis",
+          "paragraph_sha256": "724d6b3594d203149ed8a8f2ccc2db3e87ec7faf7d3b6070e1e1ebe37c89b7ba"
+        },
+        {
+          "paragraph_index": 42,
+          "section": "Methods / Chromatin immunoprecipitation / ChIP–seq analysis",
+          "paragraph_sha256": "00449031bae2cf7167d4d0e0d5aa71b887a5353c7eeac4d774ff9e3dd506f4cf"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P124": {
+      "edition": "2.25.0",
+      "role": "Excluding blacklisted ATAC-seq alignments",
+      "use_summary": "The authors used bedtools2 intersect to remove alignments overlapping ENCODE hg38 blacklist intervals before Picard duplicate removal.",
+      "components": [
+        "intersect"
+      ],
+      "scope": "This requires excluding whole reads overlapping the assembly-matched blacklist.",
+      "pmcid": "PMC10703699",
+      "doi": "10.1038/s41588-023-01554-0",
+      "xml_sha256": "28ca67729ea914e96b6e7973efa90054a63834a5f18772413ad3708a2e1b172c",
+      "primary": {
+        "paragraph_index": 55,
+        "section": "Methods / ATAC-seq",
+        "paragraph_sha256": "9da5cf123f884f9c7a732f03d64e8a75cbd3ae28a3b3cda287b5eed08f511941"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 55,
+          "section": "Methods / ATAC-seq",
+          "paragraph_sha256": "9da5cf123f884f9c7a732f03d64e8a75cbd3ae28a3b3cda287b5eed08f511941"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P131": {
+      "edition": null,
+      "role": "Identifying loci unique to a disease–MDD factor",
+      "use_summary": "The authors intersected independent loci across factors and classified a locus as unique when it had no overlap with any other factor.",
+      "components": [
+        "intersect"
+      ],
+      "scope": "Retain the original locus identity and test against all other factors.",
+      "pmcid": "PMC13553304",
+      "doi": "10.1038/s41588-026-02735-3",
+      "xml_sha256": "d8f120704e4700fbb26e76704600acdde4e7ea6822c8c8dabe7a04d1e5b47353",
+      "primary": {
+        "paragraph_index": 38,
+        "section": "Methods / Multivariate GWAS / Independent loci and QSNP heterogeneity",
+        "paragraph_sha256": "af1453591edf0b68df5b1eb9ec115ea39ba95352cd5b60fb48e0edd8d3063be2"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 38,
+          "section": "Methods / Multivariate GWAS / Independent loci and QSNP heterogeneity",
+          "paragraph_sha256": "af1453591edf0b68df5b1eb9ec115ea39ba95352cd5b60fb48e0edd8d3063be2"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P133": {
+      "edition": "2.31.0",
+      "role": "ENCODE blacklist exclusion",
+      "use_summary": "The authors used BEDTools to exclude ENCODE blacklist intervals from alignments after mapping-quality filtering.",
+      "components": [
+        "intersect"
+      ],
+      "scope": "Whole-alignment exclusion needs the correct blacklist assembly.",
+      "pmcid": "PMC12695660",
+      "doi": "10.1038/s41588-025-02388-8",
+      "xml_sha256": "f70438623e8599bd86e6c1b747ee584bd36e8afbc84d715badca1641edf29f25",
+      "primary": {
+        "paragraph_index": 38,
+        "section": "Methods / ChIP–seq data analyses",
+        "paragraph_sha256": "e60a4991640aa1e1f8a6baf8e44e6e22b35fc660bab56d02928d4696e8b2fb05"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 38,
+          "section": "Methods / ChIP–seq data analyses",
+          "paragraph_sha256": "e60a4991640aa1e1f8a6baf8e44e6e22b35fc660bab56d02928d4696e8b2fb05"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P146": {
+      "edition": "2.18",
+      "role": "Counting mutations overlapping genes",
+      "use_summary": "BEDTools intersect counted mutations overlapping annotated genes in each bin.",
+      "components": [
+        "intersect"
+      ],
+      "scope": "Resolve the unit being counted where one mutation overlaps multiple gene records.",
+      "pmcid": "PMC10632143",
+      "doi": "10.1038/s41588-023-01545-1",
+      "xml_sha256": "bbf17164639a6bbbb9d2437e32807e743c69abae1be5d1e39a9d8d83dcbdf46d",
+      "primary": {
+        "paragraph_index": 54,
+        "section": "Methods / Mutational signatures / Characterization of the psoralen signature",
+        "paragraph_sha256": "7ee61104d9ce2803d5d4c9f566ceb6a779082e2201ea05948346cbcc6a4dac7b"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 54,
+          "section": "Methods / Mutational signatures / Characterization of the psoralen signature",
+          "paragraph_sha256": "7ee61104d9ce2803d5d4c9f566ceb6a779082e2201ea05948346cbcc6a4dac7b"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P163": {
+      "edition": null,
+      "role": "Library-size-normalized coverage",
+      "use_summary": "The authors used genomecov to create normalized CUT&Tag bedGraphs from human alignments before peak calling and visualization.",
+      "components": [
+        "genomecov"
+      ],
+      "scope": "Supply the documented human-read denominator; the native command applies an explicit multiplier.",
+      "pmcid": "PMC11525197",
+      "doi": "10.1038/s41588-024-01911-7",
+      "xml_sha256": "952a7f7cfb1744af6e4fc1a89ae6f063d4a0bab8d0ecb358d199f722e37b9ee6",
+      "primary": {
+        "paragraph_index": 65,
+        "section": "Methods / Data processing",
+        "paragraph_sha256": "b7c4273d16d9c388e975990c42dd98f2966f691674eca94a1b99786ea0834757"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 65,
+          "section": "Methods / Data processing",
+          "paragraph_sha256": "b7c4273d16d9c388e975990c42dd98f2966f691674eca94a1b99786ea0834757"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P164": {
+      "edition": "2.29.1 for flank",
+      "role": "Per-base depth and inversion flanks",
+      "use_summary": "The authors converted PAF alignments to BED and ran genomecov for per-base depth in centromere analyses. A separate flank command obtained 1-kb regions next to inversion breakpoints.",
+      "components": [
+        "genomecov"
+      ],
+      "scope": "The per-base track starts from the converted BED intervals. The paper reports the edition for flank.",
+      "pmcid": "PMC12597820",
+      "doi": "10.1038/s41588-025-02367-z",
+      "xml_sha256": "0a78a7fb735b5d918f9351cd3f354dacb9cdc0e3a00dde991721c385fe79fb97",
+      "primary": {
+        "paragraph_index": 43,
+        "section": "Methods / Repetitive sequence annotation / Centromere accuracy",
+        "paragraph_sha256": "a07fa38c76f7600f2d1d1c890899e8f1859066ad6ff0f0e3f4a972d68974f330"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 43,
+          "section": "Methods / Repetitive sequence annotation / Centromere accuracy",
+          "paragraph_sha256": "a07fa38c76f7600f2d1d1c890899e8f1859066ad6ff0f0e3f4a972d68974f330"
+        },
+        {
+          "paragraph_index": 51,
+          "section": "Methods / Inversions methods",
+          "paragraph_sha256": "2676cc787d5cf43e39c5ba131053c1924fb5ad04cce08c5ec9cc79ab45cced52"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P171": {
+      "edition": "2.31.1",
+      "role": "Extracting candidate genes in selection analyses",
+      "use_summary": "BEDTools extracted candidate genes after the study identified selection regions in wheat.",
+      "components": [],
+      "scope": "The source does not specify a subcommand or fractional-overlap rule.",
+      "pmcid": "PMC13447107",
+      "doi": "10.1038/s41588-026-02678-9",
+      "xml_sha256": "ff3ca782d6de1cb39d389e91226f83dec87f7b14265fc75e264318f3724193fa",
+      "primary": {
+        "paragraph_index": 54,
+        "section": "Methods / Genomic selective-sweeping analysis",
+        "paragraph_sha256": "db5a184b4d806965a8c269be1fc6895dcb738cbdd3c648bf1c5c978b0d517aeb"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 54,
+          "section": "Methods / Genomic selective-sweeping analysis",
+          "paragraph_sha256": "db5a184b4d806965a8c269be1fc6895dcb738cbdd3c648bf1c5c978b0d517aeb"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P185": {
+      "edition": "2.31.1",
+      "role": "Intersecting DMRs with regulatory annotations",
+      "use_summary": "BEDTools intersect compared differentially methylated regions with fetal knee ATAC regions and Roadmap chondrocyte chromatin states.",
+      "components": [
+        "intersect"
+      ],
+      "scope": "Keep the accessibility and chromatin-state annotation sets separate.",
+      "pmcid": "PMC11639090",
+      "doi": "10.1016/j.ajhg.2024.10.017",
+      "xml_sha256": "48dbc40e346a8d65e1a814b418469c3c669ec7721c44428623df05ba82d85848",
+      "primary": {
+        "paragraph_index": 11,
+        "section": "Methods / Differential methylation and differential methylated region analyses",
+        "paragraph_sha256": "34d5d80dc378c483d2b971292af4f0f349fb7fa4327cd3d93758a2d0022f5fec"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 11,
+          "section": "Methods / Differential methylation and differential methylated region analyses",
+          "paragraph_sha256": "34d5d80dc378c483d2b971292af4f0f349fb7fa4327cd3d93758a2d0022f5fec"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P187": {
+      "edition": "2.29",
+      "role": "Intersecting variants and alignments and merging liver peak sets",
+      "use_summary": "The authors used BEDTools for variant and read overlaps, BAM-to-BED conversion, blacklist exclusion, union peak sets and comparisons between cell-type and bulk peaks. They also used annotations to compare variants with repressor motifs.",
+      "components": [
+        "intersect",
+        "merge"
+      ],
+      "scope": "The bulk caPeak comparison requires at least one shared base. File conversion, whole-read exclusion and coordinate lifting need their own processing.",
+      "pmcid": "PMC12805840",
+      "doi": "10.1016/j.ajhg.2025.11.009",
+      "xml_sha256": "7dbc798c9834346d9395498d85b3c5d4885248e7f15eb34d3c77ccc41fe234e5",
+      "primary": {
+        "paragraph_index": 8,
+        "section": "Material and methods / Identification of singlet droplets and donor deconvolution",
+        "paragraph_sha256": "10930e94020231fce7c7c1eb06cf932b7a2bd4d06f00d915e61fa3669c3500d5"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 8,
+          "section": "Material and methods / Identification of singlet droplets and donor deconvolution",
+          "paragraph_sha256": "10930e94020231fce7c7c1eb06cf932b7a2bd4d06f00d915e61fa3669c3500d5"
+        },
+        {
+          "paragraph_index": 12,
+          "section": "Material and methods / Cell-type accessible chromatin regions",
+          "paragraph_sha256": "0074612cc7a74564dbf53627ccae7292e6898d80a8b2e4160be83765d942b3de"
+        },
+        {
+          "paragraph_index": 20,
+          "section": "Material and methods / Cell-type caQTLs shared with bulk GTEx eQTLs and repressor motifs",
+          "paragraph_sha256": "ef878746bff3d6dab56d1f3fbc7027f66751cc2929aecffbe720c1ab1a9af60b"
+        },
+        {
+          "paragraph_index": 27,
+          "section": "Material and methods / Annotating bulk caQTLs with cell-type peaks",
+          "paragraph_sha256": "a255a6a039a61efad2cadc1663b3d7fc651807182fe740a8e51ebcec9e0803bb"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P195": {
+      "edition": "2.26.0 for Jaccard and relative distance",
+      "role": "Compartment similarity, gene overlaps and boundary distances",
+      "use_summary": "The authors compared compartment signs with brain H3K27ac using Jaccard similarity, intersected features and used reldist, closest and window to examine boundaries around differentially expressed genes.",
+      "components": [
+        "intersect"
+      ],
+      "scope": "Selecting the most significant boundary within 1 Mb uses the window candidates and the study's significance ranking.",
+      "pmcid": "PMC11639096",
+      "doi": "10.1016/j.ajhg.2024.10.003",
+      "xml_sha256": "4fccad7f6d187f3b1195ea7b65ab9b044a80d33440a548954e6787ac13b95da8",
+      "primary": {
+        "paragraph_index": 19,
+        "section": "Material and methods / Transcriptome analysis / Differential expression",
+        "paragraph_sha256": "8ddda8ff0a0ba20f4446cb7e64b248b42a9603c4399783fc07b9db826593b327"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 14,
+          "section": "Material and methods / Hi-C contact maps / Compartments",
+          "paragraph_sha256": "cfb0409a755b2569bef900508b98330f4c9f70bb8c895cf01a10d4d1fb5e12db"
+        },
+        {
+          "paragraph_index": 19,
+          "section": "Material and methods / Transcriptome analysis / Differential expression",
+          "paragraph_sha256": "8ddda8ff0a0ba20f4446cb7e64b248b42a9603c4399783fc07b9db826593b327"
+        },
+        {
+          "paragraph_index": 22,
+          "section": "Material and methods / Association between differential boundaries and differential expression",
+          "paragraph_sha256": "07310d460de7beff8873204c188926431f6bf2245b2e67fa06c88aaadfd80f13"
+        },
+        {
+          "paragraph_index": 30,
+          "section": "Results / Boundary strength differences between MB subgroups",
+          "paragraph_sha256": "fea5ce0f3f44ee30b51467f705562d4d4d7685a92ce852fcb61c43eac7c0c6f2"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P215": {
+      "edition": "latest versions reported; numeric edition unspecified",
+      "role": "Generating FASTA from selected genomic coordinates",
+      "use_summary": "The study names BEDTools in its software lists and explicitly assigns FASTA generation from genomic intervals to it.",
+      "components": [],
+      "scope": "The source does not identify a numeric version or options for sequence extraction.",
+      "pmcid": "PMC11480806",
+      "doi": "10.1016/j.ajhg.2024.07.022",
+      "xml_sha256": "2c2eadf4d1372a82a1c0a402917e9eb2434b4d634407b33cf24117b39a3abd6f",
+      "primary": {
+        "paragraph_index": 11,
+        "section": "Material and methods / RNA-sequencing analysis",
+        "paragraph_sha256": "d889e62159d6760124cda41f201bc1616e9572b6f7e82aa7674447511f6abd27"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 11,
+          "section": "Material and methods / RNA-sequencing analysis",
+          "paragraph_sha256": "d889e62159d6760124cda41f201bc1616e9572b6f7e82aa7674447511f6abd27"
+        },
+        {
+          "paragraph_index": 20,
+          "section": "Material and methods / ChIP- and ATAC-seq analysis",
+          "paragraph_sha256": "4cea8991c2e42352c184ec312a5a9672e8f5e10eeb15b1e9a58105d2a21348d7"
+        },
+        {
+          "paragraph_index": 21,
+          "section": "Material and methods / Motif analysis",
+          "paragraph_sha256": "1337721e46591bcb0eea3afb4ffe48a6ffcd1ff531a45306bcc2b1604884a80a"
+        },
+        {
+          "paragraph_index": 26,
+          "section": "Material and methods / Statistical and genomic analysis",
+          "paragraph_sha256": "994ed11cecf896246324198d60cbb37363e6d1045ea73dc3aef06a9b0ce703e7"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P219": {
+      "edition": "2.27.1",
+      "role": "Constructing CpG annotations and combining TF binding regions",
+      "use_summary": "BEDTools helped define CpG islands, shores, shelves and open seas and annotate genic features. TF binding BED files were merged across samples before LOLA enrichment.",
+      "components": [
+        "merge"
+      ],
+      "scope": "CpG flank construction, annotation precedence and downstream enrichment are separate operations.",
+      "pmcid": "PMC11393713",
+      "doi": "10.1016/j.ajhg.2024.07.010",
+      "xml_sha256": "e4fadb062adf4cc95728affb2ee19c5e59af94b50cce138a693a6dbb5f073112",
+      "primary": {
+        "paragraph_index": 22,
+        "section": "Material and methods / Genomic and functional enrichment of meQTL-CpG pairs",
+        "paragraph_sha256": "3524ec542115ab38e427fcb784ea5542cf88122c1060cac8dd66e0fe21cca436"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 22,
+          "section": "Material and methods / Genomic and functional enrichment of meQTL-CpG pairs",
+          "paragraph_sha256": "3524ec542115ab38e427fcb784ea5542cf88122c1060cac8dd66e0fe21cca436"
+        },
+        {
+          "paragraph_index": 24,
+          "section": "Material and methods / Genomic and functional enrichment of meQTL-CpG pairs",
+          "paragraph_sha256": "3f5c19295a3573acc6b5f0dee80e05cf087f3ffbdbdcb6c4aec5d20239831ee8"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P223": {
+      "edition": null,
+      "role": "Promoter peak overlap and multi-BAM counts",
+      "use_summary": "The authors intersected ATAC peaks with regions within 2 kb of promoters and ran multicov to count alignments in promoter peaks.",
+      "components": [
+        "intersect"
+      ],
+      "scope": "Multicov counts features per alignment file. Genome-wide depth is a different quantity.",
+      "pmcid": "PMC11339655",
+      "doi": "10.1016/j.ajhg.2024.06.018",
+      "xml_sha256": "12a39771e280e2ac90433d9881faae4b4b3d11bde9e35070997f405b2409a342",
+      "primary": {
+        "paragraph_index": 13,
+        "section": "Subjects, material, and methods / Assay for transposase-accessible chromatin with high-throughput sequencing (ATAC-seq)",
+        "paragraph_sha256": "33f2163d97d3cdb6e45c8a88bb46f1190e2a4cd814cebb9958c0fb7ce70dd9b8"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 13,
+          "section": "Subjects, material, and methods / Assay for transposase-accessible chromatin with high-throughput sequencing (ATAC-seq)",
+          "paragraph_sha256": "33f2163d97d3cdb6e45c8a88bb46f1190e2a4cd814cebb9958c0fb7ce70dd9b8"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P227": {
+      "edition": null,
+      "role": "Stranded split-alignment coverage in readthrough regions",
+      "use_summary": "The authors measured both read count and the fraction of bases covered between a gene and an SV breakpoint, with strand matching and split BAM entries.",
+      "components": [
+        "coverage"
+      ],
+      "scope": "The per-region count and breadth after splitting are required together. A genome-wide depth result alone does not provide the reported table.",
+      "pmcid": "PMC11339615",
+      "doi": "10.1016/j.ajhg.2024.06.017",
+      "xml_sha256": "13a02fb8730969fc33caee388001ecaad9df350a92c96439ca7db88ca49636f8",
+      "primary": {
+        "paragraph_index": 33,
+        "section": "Subjects and methods / Selection and characterization of transcriptional readthrough candidate SVs",
+        "paragraph_sha256": "54caea050cee5f5b832500a696d1e3eeeb12e705824fdb6f6c15857f0c499a6a"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 33,
+          "section": "Subjects and methods / Selection and characterization of transcriptional readthrough candidate SVs",
+          "paragraph_sha256": "54caea050cee5f5b832500a696d1e3eeeb12e705824fdb6f6c15857f0c499a6a"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P229": {
+      "edition": null,
+      "role": "Depth calculations on filtered human WGS alignments",
+      "use_summary": "Genomecov provided coverage after removing unmapped, duplicate, nonprimary and low-MAPQ alignments. The study compared chromosomes 7 and X for a sex check.",
+      "components": [
+        "genomecov"
+      ],
+      "scope": "Apply the study filters first. Genomecov counts mapped records in the supplied input.",
+      "pmcid": "PMC13078719",
+      "doi": "10.1016/j.ajhg.2026.02.023",
+      "xml_sha256": "9fd25a19989d361f91180bd6a64ce9e9c9506acabca080bef5ba1db23eb1877b",
+      "primary": {
+        "paragraph_index": 10,
+        "section": "Subjects and methods / Read mapping and variant calling",
+        "paragraph_sha256": "8450f01172d8f0c32e8c7778f4385f90bfccfd39d63d2e82bff47df516a89f89"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 10,
+          "section": "Subjects and methods / Read mapping and variant calling",
+          "paragraph_sha256": "8450f01172d8f0c32e8c7778f4385f90bfccfd39d63d2e82bff47df516a89f89"
+        }
+      ],
+      "attribution": "methods"
+    },
+    "P248": {
+      "edition": "2.30.0",
+      "role": "Identifying candidate centromeric regions",
+      "use_summary": "The authors used BLASTN and BEDTools to identify cucumber regions enriched in a centromere-associated satellite repeat.",
+      "components": [],
+      "scope": "The BEDTools command and the enrichment threshold are unspecified.",
+      "pmcid": "PMC13447089",
+      "doi": "10.1038/s41588-026-02682-z",
+      "xml_sha256": "6d73b939291dc5f2f13f1da8a89a7835c4195e4b38553c6c08410107d61400e5",
+      "primary": {
+        "paragraph_index": 46,
+        "section": "Methods / Centromere and telomere identification",
+        "paragraph_sha256": "ca253985e5137fb3871006f1c60466414028a1018d86c08394941ac6321c460c"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 46,
+          "section": "Methods / Centromere and telomere identification",
+          "paragraph_sha256": "ca253985e5137fb3871006f1c60466414028a1018d86c08394941ac6321c460c"
+        }
+      ],
+      "attribution": "methods"
+    }
+  }
+}

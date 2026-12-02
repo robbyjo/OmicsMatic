@@ -1,3 +1,17 @@
+# BEDTools genome coverage and paper methods
+
+250 papers · 213 validated tool families (40 native, 173 upstream) · 2,241 reviewed uses · 512 pending uses · 224 missing labels.
+
+Native Java genomecov produces bedGraph, per-base depth and histograms. Seven papers name genomecov or genomeCoverageBed and an eighth describes per-base depth without naming the subcommand.
+
+**Warnings and required actions**
+
+Confirm the assembly, coordinate convention and scale denominator. Apply the study's alignment filters before calculating depth. Check WARNINGS.md for empty coverage or invalid inputs.
+
+[Command and controls](../../bedtools-genomecov.md)
+
+---
+
 # SAMtools coordinate merge and paper review
 
 250 papers · 213 validated tool families (40 native, 173 upstream) · 2,199 reviewed uses · 553 pending uses · 224 missing labels.

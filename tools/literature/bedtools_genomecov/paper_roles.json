@@ -1,0 +1,384 @@
+{
+  "P002": {
+    "edition": null,
+    "role": "Per-gene breadth of coverage",
+    "use_summary": "The authors summarized the fraction of each investigated gene covered and plotted the gene-level results.",
+    "components": [
+      "coverage"
+    ],
+    "scope": "Use the gene interval as the denominator. A genome-wide depth histogram has a different denominator."
+  },
+  "P003": {
+    "edition": null,
+    "role": "Coverage, feature intersections and matched background regions",
+    "use_summary": "BEDTools measured signal across genomic bins, intersected binding sites with cell-type-specific boundaries and shuffled initiation zones within replication-timing strata. Other comparisons summarized insulation, accessibility and expression signal at the zones.",
+    "components": [
+      "intersect"
+    ],
+    "scope": "The signal summaries require their tracks and aggregation rules. The shuffle must respect the replication-timing strata."
+  },
+  "P004": {
+    "edition": "2.29.0",
+    "role": "BAM conversion and read counts in 50-kb bins",
+    "use_summary": "The authors used bamtobed to extract read coordinates and intersect to count reads in contiguous 50-kb windows in two procedures.",
+    "components": [
+      "intersect"
+    ],
+    "scope": "Window overlap pairs are available. Counts must retain zero-hit windows and handle multiple reads separately."
+  },
+  "P007": {
+    "edition": null,
+    "role": "Tools used for genomic analyses",
+    "use_summary": "BEDTools, VCFtools and BCFtools were named together for analyses conducted primarily on GRCh37. UCSC liftOver handled changes of assembly.",
+    "components": [],
+    "scope": "The paragraph gives no BEDTools command or operation-specific options."
+  },
+  "P011": {
+    "edition": "2.31.1",
+    "role": "Repeat overlaps at peaks and junctions",
+    "use_summary": "The authors converted BAM files to BED, intersected END-seq peaks with simple repeats and intersected tumor junctions with TA-rich repeats.",
+    "components": [
+      "intersect"
+    ],
+    "scope": "Use the reference-matched repeat annotation for each tumor dataset. The conversion is a separate step."
+  },
+  "P013": {
+    "edition": null,
+    "role": "Coverage of contact junctions and chromatin interval operations",
+    "use_summary": "One-base Micro-C junctions became a genomecov bedGraph. Other analyses excluded blacklist overlaps, extended summits, measured Jaccard similarity, merged labeled peaks, found nearby peaks and extracted foreground and background sequences.",
+    "components": [
+      "genomecov",
+      "intersect",
+      "merge"
+    ],
+    "scope": "Coverage begins with the prepared junction BED. Label aggregation, inverse intersection, slop, shift, window, Jaccard and sequence extraction have distinct output requirements."
+  },
+  "P023": {
+    "edition": "2.30.0",
+    "role": "Assigning GWAS signals to nearby protein-coding genes",
+    "use_summary": "The closest module assigned lead variants to an overlapping gene or to a gene with the nearest transcription start or end. The authors separately excluded HLA genes.",
+    "components": [],
+    "scope": "Preserve the gene definitions and upstream variant selection. Closest-gene distances and ties need separate qualification."
+  },
+  "P025": {
+    "edition": null,
+    "role": "Intersecting archaic ancestry segments with deserts",
+    "use_summary": "The study overlapped inferred Neanderthal segments with the shared intervals of published Neanderthal and Denisovan ancestry deserts.",
+    "components": [
+      "intersect"
+    ],
+    "scope": "The previously published desert definitions and their intersection are required inputs."
+  },
+  "P032": {
+    "edition": "2.30.0",
+    "role": "Fragment selection and bedGraph generation",
+    "use_summary": "The authors converted paired BAM reads to BEDPE, filtered same-chromosome short pairs and used genomecov -bg to generate input tracks for SEACR.",
+    "components": [
+      "genomecov"
+    ],
+    "scope": "Use the intended single-span BED intervals for coverage. The paper prints a BEDPE filtering command and omits an explicit conversion to three-column fragment spans."
+  },
+  "P033": {
+    "edition": null,
+    "role": "Finding protein-coding genes completely contained in CNVs",
+    "use_summary": "BEDTools intersect required full containment of the gene interval in a CNV with an overlap fraction of 1.0.",
+    "components": [
+      "intersect"
+    ],
+    "scope": "Use genes as the query for the fraction-of-query criterion."
+  },
+  "P043": {
+    "edition": null,
+    "role": "Union of peak sets and shuffled non-DHS controls",
+    "use_summary": "The authors combined peaks across cell clusters and used shuffleBed to select genomic background regions outside DNase-hypersensitive sites.",
+    "components": [
+      "merge"
+    ],
+    "scope": "Pooling peak coordinates and drawing matched background intervals are separate operations."
+  },
+  "P046": {
+    "edition": null,
+    "role": "Chromatin anchor unions, accessibility and gene annotation",
+    "use_summary": "The authors merged H3K4me3 anchors, classified regulatory elements by shared or exclusive overlap, linked accessible VISTA elements to genes and filtered variants against accessible regions.",
+    "components": [
+      "merge",
+      "intersect"
+    ],
+    "scope": "Exclusive elements require whole-feature exclusion. The VISTA-to-gene assignment and variant extension have additional rules."
+  },
+  "P047": {
+    "edition": null,
+    "role": "Constructing fixed-width methylation bins",
+    "use_summary": "BEDTools created 100-kb genome windows. ALLCools counted methylated and total observations per window.",
+    "components": [],
+    "scope": "Use the same chromosome sizes and terminal window boundaries before counting."
+  },
+  "P053": {
+    "edition": null,
+    "role": "Cross-species feature overlap and alignment counting",
+    "use_summary": "The authors intersected orthologous intervals with human elements to define conservation and used multicov to count reads at peaks and nearby 4-kb windows.",
+    "components": [
+      "intersect"
+    ],
+    "scope": "Count each qualifying human element once for conservation. Alignment counts for multiple BAMs require multicov semantics."
+  },
+  "P061": {
+    "edition": null,
+    "role": "Producing a nonoverlapping DMR list",
+    "use_summary": "The study merged overlapping or bookended differentially methylated regions using merge -d 0 before downstream analysis.",
+    "components": [
+      "merge"
+    ],
+    "scope": "A maximum merge gap of zero preserves the stated adjacency rule."
+  },
+  "P065": {
+    "edition": "2.30.0",
+    "role": "Merging motif hits and tiling the fly genome",
+    "use_summary": "BEDTools merged overlapping Cluster-Buster motif hits and generated 500-bp windows every 50 bp across dm6.",
+    "components": [
+      "merge"
+    ],
+    "scope": "The genome tiling step requires the dm6 chromosome sizes and overlapping windows."
+  },
+  "P067": {
+    "edition": null,
+    "role": "Tiling genomic sequence windows",
+    "use_summary": "The authors generated 1,001-bp windows at 20-bp intervals across dm6 and extracted the corresponding FASTA sequences.",
+    "components": [],
+    "scope": "Window generation and reference sequence extraction are separate steps."
+  },
+  "P073": {
+    "edition": "2.27.1",
+    "role": "Merging exons for RNA coverage estimates",
+    "use_summary": "Overlapping exons were merged before calculating the percentage of exonic bases covered by sequencing reads.",
+    "components": [
+      "merge"
+    ],
+    "scope": "The merged exons define the denominator. The paper names BEDTools for that merge."
+  },
+  "P081": {
+    "edition": "2.30.0",
+    "role": "Normalized CUTAC, CUT&RUN and CUT&Tag coverage tracks",
+    "use_summary": "Genomecov -bg produced coverage runs. The authors used total counts for CUTAC and CUT&RUN.ChIP and spike-in counts for CUT&Tag.",
+    "components": [
+      "genomecov"
+    ],
+    "scope": "Supply the assay-specific denominator. The program accepts the scale factor and does not infer it from read depth."
+  },
+  "P089": {
+    "edition": "2.26.0",
+    "role": "Genome annotation",
+    "use_summary": "The authors assigned genome annotation to BEDTools among the tools used in their RNA-seq analysis.",
+    "components": [],
+    "scope": "The article does not specify the feature or command used for annotation."
+  },
+  "P098": {
+    "edition": "2.24.0",
+    "role": "Aggregating chromatin-state intervals into group coverage tracks",
+    "use_summary": "BamToBed supplied initial alignment intervals. In a separate analysis, grouped chromatin-state BED files were converted to bedGraph with genomeCoverageBed and divided by the number of samples.",
+    "components": [
+      "genomecov"
+    ],
+    "scope": "Use the grouped BED inputs and the number of contributing samples for the requested subgroup."
+  },
+  "P099": {
+    "edition": "2.30.0",
+    "role": "Merging extended accessibility peaks",
+    "use_summary": "Peak summits were expanded by 250 bp to either side and merged with BEDTools after score filtering.",
+    "components": [
+      "merge"
+    ],
+    "scope": "The merging component takes the already extended peaks."
+  },
+  "P101": {
+    "edition": "2.29.1",
+    "role": "Intersecting three selective-sweep signals",
+    "use_summary": "The study compared sweep regions obtained from XP-CLR, a nucleotide-diversity ratio and FST using BEDTools.",
+    "components": [
+      "intersect"
+    ],
+    "scope": "Retain the three source sets and state the required combination of overlaps."
+  },
+  "P102": {
+    "edition": "2.26.0-114-g4c407ce",
+    "role": "Constructing enhancer intervals",
+    "use_summary": "IntersectBed found common regions of ATAC-seq and H3K27ac peaks. The authors excluded regions around genes and assessed overlap with structural variants.",
+    "components": [
+      "intersect"
+    ],
+    "scope": "Retain the stated gene exclusions and use the resulting enhancer intervals for variant overlap."
+  },
+  "P110": {
+    "edition": null,
+    "role": "Extracting strand-aware nucleotide context",
+    "use_summary": "BEDTools recovered one upstream and two downstream bases around each target position for a four-nucleotide context reported in strand orientation.",
+    "components": [],
+    "scope": "This requires strand-aware sequence retrieval from the matching reference genome."
+  },
+  "P111": {
+    "edition": "2.23.0",
+    "role": "Per-base alignment depth across samples",
+    "use_summary": "BEDTools calculated per-base depth after the authors applied separate alignment-quality and duplicate filters. Coverage also informed sample exclusion.",
+    "components": [
+      "genomecov"
+    ],
+    "scope": "The authors name per-base depth but leave the BEDTools subcommand unspecified. Choose the coordinate convention and use the prefiltered reads."
+  },
+  "P113": {
+    "edition": "2.23",
+    "role": "Removing reads from annotated RNA regions",
+    "use_summary": "The authors excluded alignments overlapping rRNA and tRNA loci, including UCSC annotations in their second processing description.",
+    "components": [
+      "intersect"
+    ],
+    "scope": "This is whole-alignment exclusion. Trimming overlapping bases would change the operation."
+  },
+  "P121": {
+    "edition": "2.30.0",
+    "role": "Fractional overlaps and enrichment of MER11 elements",
+    "use_summary": "The authors used BEDTools with pybedtools to select overlaps meeting a 50% threshold on either feature. They also used BEDTools fisher for subfamily-specific enrichment.",
+    "components": [
+      "intersect"
+    ],
+    "scope": "The existing pairwise filter combines the two thresholds with AND. The reported either-side rule, unique feature selection and Fisher table require explicit handling."
+  },
+  "P124": {
+    "edition": "2.25.0",
+    "role": "Excluding blacklisted ATAC-seq alignments",
+    "use_summary": "The authors used bedtools2 intersect to remove alignments overlapping ENCODE hg38 blacklist intervals before Picard duplicate removal.",
+    "components": [
+      "intersect"
+    ],
+    "scope": "This requires excluding whole reads overlapping the assembly-matched blacklist."
+  },
+  "P131": {
+    "edition": null,
+    "role": "Identifying loci unique to a disease–MDD factor",
+    "use_summary": "The authors intersected independent loci across factors and classified a locus as unique when it had no overlap with any other factor.",
+    "components": [
+      "intersect"
+    ],
+    "scope": "Retain the original locus identity and test against all other factors."
+  },
+  "P133": {
+    "edition": "2.31.0",
+    "role": "ENCODE blacklist exclusion",
+    "use_summary": "The authors used BEDTools to exclude ENCODE blacklist intervals from alignments after mapping-quality filtering.",
+    "components": [
+      "intersect"
+    ],
+    "scope": "Whole-alignment exclusion needs the correct blacklist assembly."
+  },
+  "P146": {
+    "edition": "2.18",
+    "role": "Counting mutations overlapping genes",
+    "use_summary": "BEDTools intersect counted mutations overlapping annotated genes in each bin.",
+    "components": [
+      "intersect"
+    ],
+    "scope": "Resolve the unit being counted where one mutation overlaps multiple gene records."
+  },
+  "P163": {
+    "edition": null,
+    "role": "Library-size-normalized coverage",
+    "use_summary": "The authors used genomecov to create normalized CUT&Tag bedGraphs from human alignments before peak calling and visualization.",
+    "components": [
+      "genomecov"
+    ],
+    "scope": "Supply the documented human-read denominator; the native command applies an explicit multiplier."
+  },
+  "P164": {
+    "edition": "2.29.1 for flank",
+    "role": "Per-base depth and inversion flanks",
+    "use_summary": "The authors converted PAF alignments to BED and ran genomecov for per-base depth in centromere analyses. A separate flank command obtained 1-kb regions next to inversion breakpoints.",
+    "components": [
+      "genomecov"
+    ],
+    "scope": "The per-base track starts from the converted BED intervals. The paper reports the edition for flank."
+  },
+  "P171": {
+    "edition": "2.31.1",
+    "role": "Extracting candidate genes in selection analyses",
+    "use_summary": "BEDTools extracted candidate genes after the study identified selection regions in wheat.",
+    "components": [],
+    "scope": "The source does not specify a subcommand or fractional-overlap rule."
+  },
+  "P185": {
+    "edition": "2.31.1",
+    "role": "Intersecting DMRs with regulatory annotations",
+    "use_summary": "BEDTools intersect compared differentially methylated regions with fetal knee ATAC regions and Roadmap chondrocyte chromatin states.",
+    "components": [
+      "intersect"
+    ],
+    "scope": "Keep the accessibility and chromatin-state annotation sets separate."
+  },
+  "P187": {
+    "edition": "2.29",
+    "role": "Intersecting variants and alignments and merging liver peak sets",
+    "use_summary": "The authors used BEDTools for variant and read overlaps, BAM-to-BED conversion, blacklist exclusion, union peak sets and comparisons between cell-type and bulk peaks. They also used annotations to compare variants with repressor motifs.",
+    "components": [
+      "intersect",
+      "merge"
+    ],
+    "scope": "The bulk caPeak comparison requires at least one shared base. File conversion, whole-read exclusion and coordinate lifting need their own processing."
+  },
+  "P195": {
+    "edition": "2.26.0 for Jaccard and relative distance",
+    "role": "Compartment similarity, gene overlaps and boundary distances",
+    "use_summary": "The authors compared compartment signs with brain H3K27ac using Jaccard similarity, intersected features and used reldist, closest and window to examine boundaries around differentially expressed genes.",
+    "components": [
+      "intersect"
+    ],
+    "scope": "Selecting the most significant boundary within 1 Mb uses the window candidates and the study's significance ranking."
+  },
+  "P215": {
+    "edition": "latest versions reported; numeric edition unspecified",
+    "role": "Generating FASTA from selected genomic coordinates",
+    "use_summary": "The study names BEDTools in its software lists and explicitly assigns FASTA generation from genomic intervals to it.",
+    "components": [],
+    "scope": "The source does not identify a numeric version or options for sequence extraction."
+  },
+  "P219": {
+    "edition": "2.27.1",
+    "role": "Constructing CpG annotations and combining TF binding regions",
+    "use_summary": "BEDTools helped define CpG islands, shores, shelves and open seas and annotate genic features. TF binding BED files were merged across samples before LOLA enrichment.",
+    "components": [
+      "merge"
+    ],
+    "scope": "CpG flank construction, annotation precedence and downstream enrichment are separate operations."
+  },
+  "P223": {
+    "edition": null,
+    "role": "Promoter peak overlap and multi-BAM counts",
+    "use_summary": "The authors intersected ATAC peaks with regions within 2 kb of promoters and ran multicov to count alignments in promoter peaks.",
+    "components": [
+      "intersect"
+    ],
+    "scope": "Multicov counts features per alignment file. Genome-wide depth is a different quantity."
+  },
+  "P227": {
+    "edition": null,
+    "role": "Stranded split-alignment coverage in readthrough regions",
+    "use_summary": "The authors measured both read count and the fraction of bases covered between a gene and an SV breakpoint, with strand matching and split BAM entries.",
+    "components": [
+      "coverage"
+    ],
+    "scope": "The per-region count and breadth after splitting are required together. A genome-wide depth result alone does not provide the reported table."
+  },
+  "P229": {
+    "edition": null,
+    "role": "Depth calculations on filtered human WGS alignments",
+    "use_summary": "Genomecov provided coverage after removing unmapped, duplicate, nonprimary and low-MAPQ alignments. The study compared chromosomes 7 and X for a sex check.",
+    "components": [
+      "genomecov"
+    ],
+    "scope": "Apply the study filters first. Genomecov counts mapped records in the supplied input."
+  },
+  "P248": {
+    "edition": "2.30.0",
+    "role": "Identifying candidate centromeric regions",
+    "use_summary": "The authors used BLASTN and BEDTools to identify cucumber regions enriched in a centromere-associated satellite repeat.",
+    "components": [],
+    "scope": "The BEDTools command and the enrichment threshold are unspecified."
+  }
+}

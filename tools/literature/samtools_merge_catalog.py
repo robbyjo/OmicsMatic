@@ -3,16 +3,15 @@ import argparse
 import hashlib
 import html
 import json
-import os
 from pathlib import Path
 import re
 import subprocess
-from tempfile import TemporaryDirectory
 
 import prism_columns_catalog as prior
 from ascat_catalog import checksums, verify_sums
 from catalog_count_invariants import validate
 from samtools_merge.source_roles import collect
+from paper_role_publication import add_paper_rows, update_outputs
 
 ROOT, META, DATA, SUMS = prior.ROOT, prior.META, prior.DATA, prior.SUMS
 BASE = "2af5b873f66fc5ba4da5d6307d737e2ca106ab70"
@@ -43,27 +42,6 @@ def qualification():
     refs=read(ROOT/FOLDER/"REFERENCE-GCS.json")["files"]
     require(q["source_sha256"]=={n:r["sha256"] for n,r in refs.items() if r["full_generation_readback"]},"Reference files changed")
     return s["papers"]
-
-
-def paper_catalog(body, roles):
-    sections=re.split(r"(?m)(?=^## P\d{3}:)",body)
-    seen=set()
-    for index,section in enumerate(sections):
-        pid=section[3:7]
-        if pid not in roles:continue
-        role=roles[pid]
-        row="| SAMtools | "+role["use_summary"]+" | "+role["primary"]["section"]+" |"
-        section,n=re.subn(r"(?m)^\| SAMtools \|[^\r\n]*",lambda _:row,section)
-        if n==0:
-            anchor=re.search(r"(?m)^\| --- \| --- \| --- \|\r?$",section)
-            require(anchor is not None,"Missing Markdown table: "+pid)
-            pos=anchor.end()
-            section=section[:pos]+"\n"+row+section[pos:]
-        require(n<=1,"Duplicate Markdown row: "+pid)
-        sections[index]=section
-        seen.add(pid)
-    require(seen==roles.keys(),"Missing paper sections in Markdown")
-    return "".join(sections)
 
 
 def transition():
@@ -116,7 +94,7 @@ def transition():
     notice="# SAMtools coordinate merge and paper review\n\n"+NOTICE+".\n\n"+NOTE+"\n\n**Warnings and required actions**\n\n"+ACTION+"\n\n[Command and controls](../../samtools-merge.md)\n\n---\n\n"
     for n in META[3:7]:
         body=before[n].decode()
-        if n==META[5]:body=paper_catalog(body,roles)
+        if n==META[5]:body=add_paper_rows(body,"SAMtools",roles)
         if n==META[6]:
             body,num=re.subn(r"(?m)^\| SAMtools \| 51 \|[^\r\n]*",lambda _:"| SAMtools | 52 | upstream-adapter-validated | "+tool["implementation_scope"]+" |",body)
             require(num==1,"Missing implementation-plan row")
@@ -148,18 +126,7 @@ def run(cache,apply):
     if cache:require(collect(cache)==read(ROOT/SOURCE),"Paper evidence differs")
     if apply and not cache:raise ValueError("--apply requires --xml-cache")
     before,after=transition()
-    def current(n):return (ROOT/n).read_bytes() if (ROOT/n).exists() else None
-    if apply:
-        for n,raw in after.items():require(current(n) in (raw,before.get(n)),"Concurrent edit: "+n)
-        verify_sums(ROOT,{n:d for n,d in checksums(before[SUMS]).items() if DATA+"/"+n not in after})
-        for n,raw in after.items():
-            if current(n)==raw:continue
-            with TemporaryDirectory(dir=(ROOT/n).parent) as tmp:
-                f=Path(tmp)/"candidate";f.write_bytes(raw)
-                require(current(n)==before.get(n),"Concurrent edit: "+n)
-                os.replace(f,ROOT/n)
-    require(all(current(n)==raw for n,raw in after.items()),"Catalog differs from verified transition")
-    verify_sums(ROOT,checksums(after[SUMS]))
+    update_outputs(ROOT,DATA,SUMS,before,after,apply)
     return totals()
 
 

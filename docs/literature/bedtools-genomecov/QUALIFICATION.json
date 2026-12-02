@@ -1,0 +1,398 @@
+{
+  "version": "bedtools v2.31.1",
+  "samtools_version": "samtools 1.19.2",
+  "source_commit": "705ccfdf2c9a77d71560c8adcece0663c2f5e18e",
+  "source_sha256": {
+    "one_block.sam": "b6b6c0ee4f9b6d37ab59bf42733e218918b1ff786820a0f36043972e6c155f97",
+    "two_blocks.sam": "e3f0a4b087efd795bc2661a1d07bd244d36dc5363b0e4ade8b4bccb5bad1ecc0",
+    "three_blocks.sam": "347d2e52d63e443481270486805323042c0e40216af28e47cf7ca1e7fe88ff09",
+    "sam-w-del.sam": "18ccb886722789d2d7be296ad063d6b6b7f43a6d4d066daad3d7878eb374ddf3",
+    "pair-chip.sam": "d69f03227a4a78c06b92d521fe156d74dbd6fe7592978d412caeb8f06ec15f06",
+    "chip.sam": "279b6495c41de2bf38633c65389131ba1f75af2ec632fdb1819a5d245ef1b297",
+    "empty.bam": "e415c05849547c8010cfc37a1572ee8caf0d14c0040f59fcd9fc355f02251641",
+    "empty.cram": "a6ba607bb16fa9615425dd816700ddb935baa3111f2a5d0ad7be93923f9e24a3",
+    "genome.txt": "9e3ac0938251fc9e5718ac751ebb6e78a82744783db7e0bd696c69b58e0ed12a",
+    "mk-deep.py": "c75d2592d754ae1b28fc15ffc18126c192914ad206d9e57c0166f47a676e9880",
+    "test-genomecov.sh": "cca4d77ff67872b2263786fbe6f43419353d3b90878e2d2a344b56de63c826b2",
+    "test_ref.fa": "06d151fe2d4539e2a9321fd48c5adfe05eadf49c1e0999af5b5157d46d1dfcf6",
+    "test_ref.fa.fai": "1e0f25037559573876176be92e07973c5293e8a88423ea1211205ab7cd1d02d1",
+    "y.bam": "7dcac9280b8c0974a173c2c5151b6f71663fb7b23f73210201e3a3b48767722e",
+    "y.bed": "448cc977fac50b9843151ab32bd5effa33cb72979d850a0c5f7c83202d5988c6"
+  },
+  "cases": [
+    {
+      "case": 1,
+      "file": "three_blocks.bam",
+      "options": "-bg",
+      "output_sha256": "e23c1179a80245e05f66038351305efa4462ae1abecf52f4ce6d16529e25beae",
+      "lines": 1,
+      "bytes": 12,
+      "official_test": 1,
+      "native_exact_match": true
+    },
+    {
+      "case": 2,
+      "file": "three_blocks.bam",
+      "options": "-bg -split",
+      "output_sha256": "5bf6ef841f8da1f74edd30148313938754d70a5f22f6e34fbee486585edc94f8",
+      "lines": 3,
+      "bytes": 38,
+      "official_test": 2,
+      "native_exact_match": true
+    },
+    {
+      "case": 3,
+      "file": "three_blocks.bam",
+      "options": "-bga -split",
+      "output_sha256": "cb554727f7c77a9a88751b01c55c01717e8c49dbac749cd036e6b40b168cf551",
+      "lines": 6,
+      "bytes": 79,
+      "official_test": 3,
+      "native_exact_match": true
+    },
+    {
+      "case": 4,
+      "file": "merged.bam",
+      "options": "-bga",
+      "output_sha256": "e2558d5afb9759ff8ac46ae2a6027dd8eb064861ee81c0bf41e70d9c8995e04c",
+      "lines": 4,
+      "bytes": 53,
+      "official_test": 4,
+      "native_exact_match": true
+    },
+    {
+      "case": 5,
+      "file": "merged.bam",
+      "options": "-bga -split",
+      "output_sha256": "3383ba87e69cdfb763334893492a021307e0b77495763820abe7aefec9ce9e2d",
+      "lines": 7,
+      "bytes": 92,
+      "official_test": 5,
+      "native_exact_match": true
+    },
+    {
+      "case": 6,
+      "file": "three_blocks.bam",
+      "options": "-dz -split",
+      "output_sha256": "a7bd45bb690eb045544af28605373d6fdac6ed072c9f3e300da45f2498ba6ba3",
+      "lines": 30,
+      "bytes": 290,
+      "official_test": 6,
+      "native_exact_match": true
+    },
+    {
+      "case": 7,
+      "file": "sam-w-del.bam",
+      "options": "-bg",
+      "output_sha256": "9e2e69b4b1b9caa58d5bc2e172193cb8bd1a2a2f8d8cf2d52f9113d313516b53",
+      "lines": 2,
+      "bytes": 25,
+      "official_test": 7,
+      "native_exact_match": true
+    },
+    {
+      "case": 8,
+      "file": "y.bam",
+      "options": "",
+      "output_sha256": "06f90ce573ed9f9eb0f365554a3bff294137b29c12a1991633479b0beb066f48",
+      "lines": 8,
+      "bytes": 145,
+      "official_test": 8,
+      "native_exact_match": true
+    },
+    {
+      "case": 9,
+      "file": "y.bam",
+      "options": "-bg",
+      "output_sha256": "d752cc99220d37cace08efc236d4d7b42a01b8bd6ddb8710c964d3e607f2a014",
+      "lines": 3,
+      "bytes": 30,
+      "official_test": 9,
+      "native_exact_match": true
+    },
+    {
+      "case": 10,
+      "file": "y.bam",
+      "options": "-bga",
+      "output_sha256": "1b2d0a65c7e82e3a95427745afa45f07f0e41a2c850c2a243191a17af2f53086",
+      "lines": 7,
+      "bytes": 70,
+      "official_test": 10,
+      "native_exact_match": true
+    },
+    {
+      "case": 11,
+      "file": "y.bed",
+      "options": "",
+      "output_sha256": "06f90ce573ed9f9eb0f365554a3bff294137b29c12a1991633479b0beb066f48",
+      "lines": 8,
+      "bytes": 145,
+      "official_test": 11,
+      "native_exact_match": true
+    },
+    {
+      "case": 12,
+      "file": "y.bed",
+      "options": "-bg",
+      "output_sha256": "d752cc99220d37cace08efc236d4d7b42a01b8bd6ddb8710c964d3e607f2a014",
+      "lines": 3,
+      "bytes": 30,
+      "official_test": 12,
+      "native_exact_match": true
+    },
+    {
+      "case": 13,
+      "file": "y.bed",
+      "options": "-bga",
+      "output_sha256": "1b2d0a65c7e82e3a95427745afa45f07f0e41a2c850c2a243191a17af2f53086",
+      "lines": 7,
+      "bytes": 70,
+      "official_test": 13,
+      "native_exact_match": true
+    },
+    {
+      "case": 14,
+      "file": "pair-chip.bam",
+      "options": "-bg -pc",
+      "output_sha256": "f666cc9df31738df6a16658e4b6d3094c4296ae72c67a389d2442c190f12cdd7",
+      "lines": 1,
+      "bytes": 13,
+      "official_test": 14,
+      "native_exact_match": true
+    },
+    {
+      "case": 15,
+      "file": "chip.bam",
+      "options": "-bg -fs 100",
+      "output_sha256": "16528439114c0e4f1c1792e4471edb8a2052aa874124d5a91d3bc549833ae5f4",
+      "lines": 2,
+      "bytes": 28,
+      "official_test": 15,
+      "native_exact_match": true
+    },
+    {
+      "case": 16,
+      "file": "empty.bam",
+      "options": "",
+      "output_sha256": "64e8fb8dae46b93ed50c946475645e635ca775ea3f4ba320ffaede823a72aff1",
+      "lines": 4,
+      "bytes": 61,
+      "official_test": 16,
+      "native_exact_match": true
+    },
+    {
+      "case": 17,
+      "file": "empty.cram",
+      "options": "",
+      "output_sha256": "a6b871b49a705c1d9c6a8917f47ee5b94533ca8b734df9aaa2fca3a72baed544",
+      "lines": 2,
+      "bytes": 44,
+      "official_test": 17,
+      "native_exact_match": true
+    },
+    {
+      "case": 18,
+      "file": "deep.sam",
+      "options": "-d",
+      "output_sha256": "9cb5c79530508d06fb3e1e91ed039a942b3f2544b879b1946060911531f25b90",
+      "lines": 100,
+      "bytes": 1392,
+      "official_test": 18,
+      "native_exact_match": true
+    },
+    {
+      "case": 19,
+      "file": "blocks.bed",
+      "options": "-bga -split -scale 0.33333333",
+      "output_sha256": "be7882b6a31f57e2fd3d5502b977442dbcb08413fe8e1235f5fc7f07ebae6105",
+      "lines": 8,
+      "bytes": 100,
+      "official_test": null,
+      "native_exact_match": true
+    },
+    {
+      "case": 20,
+      "file": "blocks.bed",
+      "options": "-dz -split -strand -",
+      "output_sha256": "1d4a797c1611bb220147cac29916ef3c0926d11a98eb85b2a16712260619b3d0",
+      "lines": 100,
+      "bytes": 691,
+      "official_test": null,
+      "native_exact_match": true
+    },
+    {
+      "case": 21,
+      "file": "blocks.bed",
+      "options": "-d -strand + -5",
+      "output_sha256": "940da28e0662c8fffde882a8f306237bb7f89488a7154d364148be116ab68aac",
+      "lines": 300,
+      "bytes": 2076,
+      "official_test": null,
+      "native_exact_match": true
+    },
+    {
+      "case": 22,
+      "file": "blocks.bed",
+      "options": "-bga -strand - -3",
+      "output_sha256": "1cf0b0bee328caf69f9f7221cf0ef5639bfb1fadff514b56eba390205251592d",
+      "lines": 7,
+      "bytes": 62,
+      "official_test": null,
+      "native_exact_match": true
+    },
+    {
+      "case": 23,
+      "file": "blocks.bed",
+      "options": "-max 1",
+      "output_sha256": "0b157b0d82efe7714ca3a20d1a174b788b6370be549653baada8e0dfceae436e",
+      "lines": 6,
+      "bytes": 112,
+      "official_test": null,
+      "native_exact_match": true
+    },
+    {
+      "case": 24,
+      "file": "blocks.bed",
+      "options": "-bga -max 1",
+      "output_sha256": "dcda9b8169932cbcbf7c659987aa4b5a02fa8d5fa88a64a83379829ddada4965",
+      "lines": 8,
+      "bytes": 74,
+      "official_test": null,
+      "native_exact_match": true
+    },
+    {
+      "case": 25,
+      "file": "sam-w-del.bam",
+      "options": "-bg -ignoreD",
+      "output_sha256": "df2208bc4e27362214da0952d2a8e469921eb4ad21316b9e1d12df87ce295249",
+      "lines": 1,
+      "bytes": 12,
+      "official_test": null,
+      "native_exact_match": true
+    },
+    {
+      "case": 26,
+      "file": "pair-chip.bam",
+      "options": "-dz -du -strand -",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lines": 0,
+      "bytes": 0,
+      "official_test": null,
+      "native_exact_match": true
+    },
+    {
+      "case": 27,
+      "file": "chip.bam",
+      "options": "-bg -5",
+      "output_sha256": "9d5ce1e68a793da94293204cb4cebfdb61f9d1044d020d468a8224be4d3fcb9d",
+      "lines": 2,
+      "bytes": 26,
+      "official_test": null,
+      "native_exact_match": true
+    },
+    {
+      "case": 28,
+      "file": "chip.bam",
+      "options": "-bg -3",
+      "output_sha256": "2791f806a5f520a65d6b98a8644a06fa082e1b2338215db080f1f3599047a5fb",
+      "lines": 2,
+      "bytes": 28,
+      "official_test": null,
+      "native_exact_match": true
+    },
+    {
+      "case": 29,
+      "file": "pair-chip.bam",
+      "options": "-bg -pc -scale 1000000",
+      "output_sha256": "e5bcdbb02da85ce68a884ce64b87696351442364537103643cb59723562a1345",
+      "lines": 1,
+      "bytes": 17,
+      "official_test": null,
+      "native_exact_match": true
+    },
+    {
+      "case": 30,
+      "file": "points.bed",
+      "options": "-bga",
+      "output_sha256": "7a15fb18f8dd54796c02fae0d42f689781c87ff08cfff24fa7f3697275df6bc6",
+      "lines": 6,
+      "bytes": 58,
+      "official_test": null,
+      "native_exact_match": true
+    },
+    {
+      "case": 31,
+      "file": "blocks.bed",
+      "options": "-d -scale 0.00000125",
+      "output_sha256": "b4bd2ceeb244fc38e9445c7462a737409524c413fd7340f1800dab1fba949c19",
+      "lines": 300,
+      "bytes": 2757,
+      "official_test": null,
+      "native_exact_match": true
+    },
+    {
+      "case": 32,
+      "file": "aligned.cram",
+      "options": "-bg",
+      "output_sha256": "b358d646983934a77bf597e5b116ab6433013d04cda3129c9d596c1314eea673",
+      "lines": 1,
+      "bytes": 11,
+      "official_test": null,
+      "native_exact_match": true
+    },
+    {
+      "case": 33,
+      "file": "blocks.bed",
+      "options": "-bga -scale -0.5",
+      "output_sha256": "aa06e7f1f9d53b0883e05e9e68a55e1addc0181850d2d8f7cb3025a917c60731",
+      "lines": 8,
+      "bytes": 88,
+      "official_test": null,
+      "native_exact_match": true
+    },
+    {
+      "case": 34,
+      "file": "overlaps.bed",
+      "options": "-bga",
+      "output_sha256": "e4e20833563794177c99885be7e0d7b651274856a2bb1a81940d0353bead3c41",
+      "lines": 288,
+      "bytes": 3132,
+      "official_test": null,
+      "native_exact_match": true
+    }
+  ],
+  "jar_sha256": "74cc5221844c52e0bd259cbdc32839d499683f8d981c5e8ab0f97bc6af0937f1",
+  "test_suites": {
+    "org.jlinalg.cli.GenomeCoverageCliTest": {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "org.jlinalg.cli.GenomicIntervalCliTest": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "org.jlinalg.genetics.GenomicIntervalsTest": {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "source_sha256_lf": {
+    "src/main/java/org/jlinalg/cli/GenomicIntervalCli.java": "e98c8ae3f273916cde7235f22b39d32e0328b1314fc8818d1672ba6be7de56f4",
+    "src/main/java/org/jlinalg/cli/GenomeCoverageCli.java": "b31f76fe49ce928db37bf389ed3fed8901de5ca56bcae921215460b04c14672a",
+    "src/main/java/org/jlinalg/genetics/GenomeDepth.java": "40e09ec85520ee03af1c5991c5d60709b775376c57413c80b22901c127a44cd7",
+    "src/test/java/org/jlinalg/cli/GenomeCoverageCliTest.java": "26551faf767e86b5b0c9c04aaee8ff8d0802501a6d16c2c75d69910be54974de",
+    "tools/literature/bedtools_genomecov/source_roles.py": "2f1ad0792f2f2d5fd1844ebe8a393e0b8ea701b5c8002cbec4e36626b413f2b2",
+    "tools/literature/bedtools_genomecov/paper_roles.json": "141016c9e1a020dcf73ada4be485d3ea211f1f19f35d2d435c2fecd388151cc2",
+    "tools/literature/bedtools_genomecov/release_controls.py": "edd9a5370ac7960ac3887b58174b5e8fbe1dc1afbd06c948c1ea007cc00194c3"
+  },
+  "official_tests_matched": 18,
+  "additional_comparisons": 16,
+  "compared_output_lines": 1236,
+  "comparison": "Complete native output bytes compared with independent Linux BEDTools runs. All 18 upstream expected outputs were also checked according to the release test script. The depth-one-million case compared all 100 positions."
+}
