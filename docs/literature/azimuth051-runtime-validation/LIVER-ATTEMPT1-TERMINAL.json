@@ -1,0 +1,48 @@
+{
+  "profile": "liver",
+  "pid": 1144101,
+  "start_ticks": "131637589",
+  "owner_uid": 1001,
+  "nonce": "3c5efbc0cd2a4213b2438510a61f76cd",
+  "command": [
+    "nice",
+    "-n",
+    "15",
+    "/usr/bin/java",
+    "-Xmx4g",
+    "-cp",
+    "/home/joehanesr/.cache/omicsmatic/azimuth051-runner-20261202/omicsmatic-azimuth051.jar",
+    "org.jlinalg.cli.AzimuthToolsCli",
+    "--request",
+    "/home/joehanesr/.cache/omicsmatic/azimuth051-runner-20261202/requests/liver-produce-v1.json",
+    "--python",
+    "/usr/bin/python3.12",
+    "--out",
+    "/home/joehanesr/.cache/omicsmatic/azimuth051-runner-20261202/runs/liver-produce-v1"
+  ],
+  "request": {
+    "runtime": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202",
+    "runtime_binding": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/metadata/BOUND-RUNTIME-v2.json",
+    "query_rds": "/home/joehanesr/.cache/omicsmatic/azimuth051-queries-v2-20261202/liver-counts.rds",
+    "reference_dir": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/references/prepared-v1/liver",
+    "homolog_table_rds": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/references/prepared-v1/homologs.rds",
+    "random_seed": 20261202,
+    "allow_reference_network": true,
+    "limits": {
+      "memory_gib": 256,
+      "wall_seconds": 172800,
+      "workspace_gib": 256,
+      "file_gib": 128,
+      "cpus": 2
+    }
+  },
+  "started_utc": "2026-12-02T08:25:23.073249+00:00",
+  "producing_jar": {
+    "bytes": 245763893,
+    "sha256": "4dc6c9524b2dcd31dcf0c942562c1f8a08c08b6b461ad98c76f8df7c7f4fbdd5"
+  },
+  "all_query_cells_selected": true,
+  "all_reference_cells_selected": true,
+  "exit": 2,
+  "finished_utc": "2026-12-02T08:32:48.008144+00:00"
+}

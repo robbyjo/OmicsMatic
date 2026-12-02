@@ -1,0 +1,49 @@
+{
+  "profile": "pbmc",
+  "pid": 1200296,
+  "start_ticks": "131729922",
+  "owner_uid": 1001,
+  "nonce": "3b182bfa3a774f7eb53db0ae292ec233",
+  "command": [
+    "nice",
+    "-n",
+    "15",
+    "/usr/bin/java",
+    "-Xmx4g",
+    "-cp",
+    "/home/joehanesr/.cache/omicsmatic/azimuth051-runner-20261202/omicsmatic-azimuth051-v2.jar",
+    "org.jlinalg.cli.AzimuthToolsCli",
+    "--request",
+    "/home/joehanesr/.cache/omicsmatic/azimuth051-runner-20261202/requests/pbmc-produce-v2.json",
+    "--python",
+    "/usr/bin/python3.12",
+    "--out",
+    "/home/joehanesr/.cache/omicsmatic/azimuth051-runner-20261202/runs/pbmc-produce-v2"
+  ],
+  "request": {
+    "runtime": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202",
+    "runtime_binding": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/metadata/BOUND-RUNTIME-v2.json",
+    "query_rds": "/home/joehanesr/.cache/omicsmatic/azimuth051-queries-v2-20261202/pbmc-counts.rds",
+    "reference_dir": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/references/prepared-v1/pbmc",
+    "homolog_table_rds": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/references/prepared-v1/homologs.rds",
+    "random_seed": 20261202,
+    "allow_reference_network": true,
+    "input_profile": "counts-dgC-original-constructor",
+    "limits": {
+      "memory_gib": 64,
+      "wall_seconds": 86400,
+      "workspace_gib": 64,
+      "file_gib": 32,
+      "cpus": 2
+    }
+  },
+  "started_utc": "2026-12-02T08:40:46.409534+00:00",
+  "producing_jar": {
+    "bytes": 245765615,
+    "sha256": "e69258ad76f7914b88ca8921037ca97ebd396016d35bf86c945b8e5f770b72e6"
+  },
+  "all_query_cells_selected": true,
+  "all_reference_cells_selected": true,
+  "exit": 0,
+  "finished_utc": "2026-12-02T08:47:45.491311+00:00"
+}

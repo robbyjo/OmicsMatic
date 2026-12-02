@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "status": "VALIDATED_NATIVE_COMPONENTS_ORIGINAL_AZIMUTH_FULL_QUALIFICATION_PENDING",
+  "recorded_utc": "2026-12-02T08:54:18.746037+00:00",
+  "producing_jar": {
+    "bytes": 245765615,
+    "sha256": "e69258ad76f7914b88ca8921037ca97ebd396016d35bf86c945b8e5f770b72e6"
+  },
+  "junit": {
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "operator_reference": {
+    "weighted_cases": 132,
+    "score_cells": 4576,
+    "which_max_cases": 12,
+    "Matrix_versions": [
+      "1.7.5",
+      "1.7.6"
+    ],
+    "both_complete_numeric_fixtures_identical": true,
+    "whole_Seurat_TransferData_executed": false
+  },
+  "packaged_marker_commands": {
+    "Windows": 15,
+    "Linux": 15,
+    "full_rows_per_OS": 1246,
+    "source_levels_per_OS": 5
+  },
+  "original_PBMC_production": "COMPLETE_FIRST_FULL_CURRENT_COUNTS_PROFILE_NOT_YET_FRESH_REPLAY_QUALIFIED",
+  "original_PBMC_native_audit": {
+    "annotation_levels": [
+      "celltype.l1",
+      "celltype.l2",
+      "celltype.l3"
+    ],
+    "input_profile": "counts-dgC-original-constructor",
+    "label_maximum_checks": 93063,
+    "native_anchor_to_reference_binding_available": false,
+    "native_recomputes_anchor_weights_SCT_UMAP_or_homology": false,
+    "original_constructor_feature_names_changed": 0,
+    "other_numeric_entries_scanned": 58310661,
+    "query_cells": 31021,
+    "reference_cells": 36433,
+    "score_cells_checked": 2946995,
+    "status": "PASS_COMPLETE_AZIMUTH_EXPORTED_POPULATIONS_SCORES_AND_PROJECTIONS",
+    "unassigned_label_mass_query_levels": 0,
+    "whole_goal_complete": false,
+    "zero_weight_queries": 0
+  },
+  "original_liver_production": "RUNNING_COMPLETE272867_CELL_INPUT_WITH21_ORIGINAL_CONSTRUCTOR_RENAMES",
+  "latest_PBMC_produce": {
+    "profile": "pbmc",
+    "pid": 1200296,
+    "start_ticks": "131729922",
+    "owner_uid": 1001,
+    "nonce": "3b182bfa3a774f7eb53db0ae292ec233",
+    "command": [
+      "nice",
+      "-n",
+      "15",
+      "/usr/bin/java",
+      "-Xmx4g",
+      "-cp",
+      "/home/joehanesr/.cache/omicsmatic/azimuth051-runner-20261202/omicsmatic-azimuth051-v2.jar",
+      "org.jlinalg.cli.AzimuthToolsCli",
+      "--request",
+      "/home/joehanesr/.cache/omicsmatic/azimuth051-runner-20261202/requests/pbmc-produce-v2.json",
+      "--python",
+      "/usr/bin/python3.12",
+      "--out",
+      "/home/joehanesr/.cache/omicsmatic/azimuth051-runner-20261202/runs/pbmc-produce-v2"
+    ],
+    "request": {
+      "runtime": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202",
+      "runtime_binding": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/metadata/BOUND-RUNTIME-v2.json",
+      "query_rds": "/home/joehanesr/.cache/omicsmatic/azimuth051-queries-v2-20261202/pbmc-counts.rds",
+      "reference_dir": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/references/prepared-v1/pbmc",
+      "homolog_table_rds": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/references/prepared-v1/homologs.rds",
+      "random_seed": 20261202,
+      "allow_reference_network": true,
+      "input_profile": "counts-dgC-original-constructor",
+      "limits": {
+        "memory_gib": 64,
+        "wall_seconds": 86400,
+        "workspace_gib": 64,
+        "file_gib": 32,
+        "cpus": 2
+      }
+    },
+    "started_utc": "2026-12-02T08:40:46.409534+00:00",
+    "producing_jar": {
+      "bytes": 245765615,
+      "sha256": "e69258ad76f7914b88ca8921037ca97ebd396016d35bf86c945b8e5f770b72e6"
+    },
+    "all_query_cells_selected": true,
+    "all_reference_cells_selected": true
+  },
+  "latest_liver_produce": {
+    "profile": "liver",
+    "pid": 1200297,
+    "start_ticks": "131729923",
+    "owner_uid": 1001,
+    "nonce": "10240f8523e44111870fec207aeecfef",
+    "command": [
+      "nice",
+      "-n",
+      "15",
+      "/usr/bin/java",
+      "-Xmx4g",
+      "-cp",
+      "/home/joehanesr/.cache/omicsmatic/azimuth051-runner-20261202/omicsmatic-azimuth051-v2.jar",
+      "org.jlinalg.cli.AzimuthToolsCli",
+      "--request",
+      "/home/joehanesr/.cache/omicsmatic/azimuth051-runner-20261202/requests/liver-produce-v2.json",
+      "--python",
+      "/usr/bin/python3.12",
+      "--out",
+      "/home/joehanesr/.cache/omicsmatic/azimuth051-runner-20261202/runs/liver-produce-v2"
+    ],
+    "request": {
+      "runtime": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202",
+      "runtime_binding": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/metadata/BOUND-RUNTIME-v2.json",
+      "query_rds": "/home/joehanesr/.cache/omicsmatic/azimuth051-queries-v2-20261202/liver-counts.rds",
+      "reference_dir": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/references/prepared-v1/liver",
+      "homolog_table_rds": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/references/prepared-v1/homologs.rds",
+      "random_seed": 20261202,
+      "allow_reference_network": true,
+      "input_profile": "counts-dgC-original-constructor",
+      "limits": {
+        "memory_gib": 256,
+        "wall_seconds": 172800,
+        "workspace_gib": 256,
+        "file_gib": 128,
+        "cpus": 2
+      }
+    },
+    "started_utc": "2026-12-02T08:40:46.412817+00:00",
+    "producing_jar": {
+      "bytes": 245765615,
+      "sha256": "e69258ad76f7914b88ca8921037ca97ebd396016d35bf86c945b8e5f770b72e6"
+    },
+    "all_query_cells_selected": true,
+    "all_reference_cells_selected": true
+  },
+  "PBMC_fresh_replay": {
+    "pid": 1239578,
+    "start_ticks": "131787087",
+    "owner_uid": 1001,
+    "nonce": "e1cb514abd8f43f889c2faff067ad2bb",
+    "command": [
+      "nice",
+      "-n",
+      "15",
+      "/usr/bin/java",
+      "-Xmx4g",
+      "-cp",
+      "/home/joehanesr/.cache/omicsmatic/azimuth051-runner-20261202/omicsmatic-azimuth051-v2.jar",
+      "org.jlinalg.cli.AzimuthToolsCli",
+      "--replay-original",
+      "/home/joehanesr/.cache/omicsmatic/azimuth051-runner-20261202/runs/pbmc-produce-v2",
+      "--python",
+      "/usr/bin/python3.12",
+      "--out",
+      "/home/joehanesr/.cache/omicsmatic/azimuth051-runner-20261202/runs/pbmc-replay-v2"
+    ],
+    "started_utc": "2026-12-02T08:50:18.055331+00:00",
+    "complete_original_query_replay": true
+  },
+  "warnings": [
+    "Read every original warning; no complete family is admitted by a successful prefix.",
+    "Original count-matrix constructor changes21 liver feature names; every count/CSC slot and every cell remains identical. This is the explicit original-constructor input profile, not custom alias repair.",
+    "Whole liver pre-QC controls, all full replay/portable/refusal checks and catalog admission remain pending.",
+    "Current portal marker panels and mapping models have different L1 populations; never drop classes to make them match."
+  ],
+  "GCS_reference_objects": 15,
+  "current_catalog": {
+    "papers": 250,
+    "scoped_families": 208,
+    "native": 38,
+    "upstream": 170,
+    "reviewed_uses": 2100,
+    "pending_uses": 651,
+    "missing_labels": 229
+  },
+  "source_census": {
+    "papers": 250,
+    "positive_software_papers": 3,
+    "named_paragraphs": 8,
+    "background_only": 1,
+    "angular_only": 1,
+    "raw_ledger_modified": false
+  },
+  "source_or_namespace_patched": false,
+  "runtime_payload_exported": false,
+  "local_WSL_created_or_enabled": false,
+  "study_or_biological_accuracy_validated": false,
+  "new_primary_review_credit": 0,
+  "new_family_credit": 0,
+  "whole_goal_complete": false
+}

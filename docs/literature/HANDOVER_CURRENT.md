@@ -1,3 +1,91 @@
+# Current checkpoint: Azimuth native components; full RNA qualification running (2026-12-02)
+
+The full250-paper goal remains active and incomplete. Catalog authority and counts
+remain unchanged: `tools/literature/minfi_workflow_catalog.py`,208 scoped families
+(38native,170upstream),2100 reviewed uses/651 pending and229 missing labels.
+All250 frozen papers,456 labels/495 providers/2751 observations and every prior
+review remain unchanged. No Azimuth family or new primary review is admitted.
+
+See [current scoped commands/warnings](../azimuth-tools.md) and
+[dated component checkpoint](azimuth051-runtime-validation/CHECKPOINT.json).
+Native `ReferenceLabelScores` passes132 original R operator cases/4576 score
+cells and12 which.max edge cases on Matrix1.7.5 and1.7.6, identical complete
+numeric fixtures. `ReferenceMarkerPanel` provides literal marker membership.
+All5 selected JUnit tests and15 packaged marker/setup/refusal commands per
+Windows/Linux pass on the current245765615-byte JAR,
+SHA256e69258ad76f7914b88ca8921037ca97ebd396016d35bf86c945b8e5f770b72e6.
+Each OS compares all1246 original marker rows across five levels/two references;
+empty queries retain566 L3 nonmatches. Original shorter lists and spellings stay
+unchanged. Helpers earn no extra native family. Full Seurat TransferData fitting
+is not executed by the independent operator reference.
+
+Use the already-authorized Pageant SSH connection in local
+`build/tool-audit-973/remote.py`; do not reopen the superseded local Google login.
+Private native Linux runtime:
+`/home/joehanesr/.cache/omicsmatic/azimuth051-20261202`.
+R4.6.2,Azimuth0.5.1,Seurat6.0.1,SeuratObject5.4.0,GSL2.8 are bound by44330
+provider files/13 links/5060967031 bytes. No shared R/system library or WSL change.
+GSL was missing initially; private unmodified setup and make check succeeded.
+All15 public reusable reference objects have create-only GCS generation-pinned
+full SHA256/MD5/CRC readback under the exact authorized
+`gs://fhs-data/joehanes/omicsmatic/` prefix. No installed runtime payload is exported.
+
+**Active current controls; do not restart or delete their inputs/runtimes.**
+Runner `/home/joehanesr/.cache/omicsmatic/azimuth051-runner-20261202`.
+Current producing `omicsmatic-azimuth051-v2.jar` has the SHA above.
+The whole31021-cell PBMC production `runs/pbmc-produce-v2` completed its outer
+native admission. Fresh replay `runs/pbmc-replay-v2` is running: JavaPID1239578,
+start_ticks131787087,owner1001; local waiting session88598. Complete272867-cell
+liver production `runs/liver-produce-v2` is running: JavaPID1200297,
+start_ticks131729923,owner1001; RPID1205401,start_ticks131737801. Local combined
+production wait25735 has already reported PBMC exit0 and still waits for liver.
+Read fresh LAUNCH/PROCESS/TERMINAL files and actual command lines before acting;
+these PIDs are dated snapshots and must never be trusted without start-time checks.
+Keep both complete query RDS files in sibling `azimuth051-queries-v2-20261202`.
+PBMC is33694 genes/27557749 stored entries; liver32738 genes/351710660 entries.
+Use original CPU/memory/time capacities; no manual cell/feature/dimension reduction.
+
+The first controller passed whole PBMC production but refused liver before
+RunAzimuth because original Seurat construction changes underscores to dashes.
+The explicit current `counts-dgC-original-constructor` input profile records all
+supplied/constructed IDs and requires every numeric CSC slot and cell unchanged.
+Liver reports21 original name changes, zero collisions. No custom renaming or
+upstream namespace patch occurs. First-attempt failure and positive-prefix
+semantics remain separate and earn no family credit. Current mapping references
+have PBMC L1/L2/L3 populations8/30/57 and liver9/23; portal marker panels have
+7/30/57 and8/23. Do not drop model classes or invent marker lists to align them.
+Original feature-intersection, score-feature-name sanitation, absent-layer,
+key, reference-model and UMAP-neighbour warnings remain original source outputs.
+Unexpected nonfinite final scores/projections withhold completion.
+
+Next: finish current productions and fresh whole-query replay pairs; qualify the
+trusted-Seurat input branch or explicitly retain it as pending; perform actual
+producing-JAR portable verification and meaningful refusal/corruption contracts.
+Only complete controls may support a new family authority extending minfi:
+one upstream family, zero new reviews ->209 families(38native171upstream),
+2100 reviewed/651 pending,228 missing labels. Preserve every existing review/raw
+field and all prior family sources/checksums. Do not pre-admit this transition.
+Update this handover and prominent warnings, validate selected current sources,
+push authorized task changes nonforce to robbyjo/OmicsMatic main, then finish
+mandatory feature cleanup with exact targets, ownership/Git/worktree/reparse
+checks and measured free-space receipt. Do not start the next feature first.
+
+Cleanup is pending for the active Azimuth feature: retain required provider and
+active inputs/JARs; remove verified obsolete compiler/test/log/archive/query
+stages after their replacements are validated and published. Software control
+outputs are disposable; do not archive obsolete builds as scientific evidence.
+Original public reference payloads must have complete exact-generation GCS copies
+before local retirement. Preserve all45 outer tracked changes, seven worktrees,
+four protected older files and unrelated jobs. The complete previous minfi
+feature cleanup below remains valid and is not to be repeated.
+
+FINEMAP still needs its additional license decision; do not download/run it.
+Cell Ranger/ARC stay excluded; MaxQuant runtime stays skipped/pending. No new
+license question or local sign-in is pending. No release/tag or development
+literature Pages publication is requested.
+
+---
+
 # Current checkpoint: qualified minfi preprocessing and catalog admission (2026-12-02)
 
 The full250-paper goal remains active and incomplete:208 scoped families

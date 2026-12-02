@@ -1,0 +1,882 @@
+{
+  "schema_version": 1,
+  "status": "BOUND_ORIGINAL_PRIVATE_RUNTIME_SETUP_ONLY_NOT_MAPPING_QUALIFICATION",
+  "profile": "original-Azimuth051-Seurat601-native-R462-GSL28-v1",
+  "R": "4.6.2",
+  "commits": {
+    "Azimuth": "ad5929686e005ae91d8452187a3a1d8c0563fdd5",
+    "presto": "b5df6ee6097eb62522f2e557aa93ac21bab2d05f",
+    "SeuratData": "3e51f44303069b64f5dc4d68e6a3d4a343f55c39",
+    "SeuratDisk": "877d4e18ab38c686f5db54f8cd290274ccdbe295"
+  },
+  "loaded_packages": [
+    {
+      "name": "methods",
+      "version": "4.6.2",
+      "path": "/usr/lib/R/library/methods"
+    },
+    {
+      "name": "RcppAnnoy",
+      "version": "0.0.23",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/RcppAnnoy"
+    },
+    {
+      "name": "later",
+      "version": "1.4.8",
+      "path": "/usr/local/lib/R/site-library/later"
+    },
+    {
+      "name": "BiocIO",
+      "version": "1.22.0",
+      "path": "/usr/local/lib/R/site-library/BiocIO"
+    },
+    {
+      "name": "bitops",
+      "version": "1.0.9",
+      "path": "/usr/local/lib/R/site-library/bitops"
+    },
+    {
+      "name": "tibble",
+      "version": "3.3.1",
+      "path": "/usr/local/lib/R/site-library/tibble"
+    },
+    {
+      "name": "cellranger",
+      "version": "1.1.0",
+      "path": "/usr/local/lib/R/site-library/cellranger"
+    },
+    {
+      "name": "XML",
+      "version": "3.99.0.23",
+      "path": "/usr/local/lib/R/site-library/XML"
+    },
+    {
+      "name": "DirichletMultinomial",
+      "version": "1.54.1",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/DirichletMultinomial"
+    },
+    {
+      "name": "fastDummies",
+      "version": "1.7.6",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/fastDummies"
+    },
+    {
+      "name": "lifecycle",
+      "version": "1.0.5",
+      "path": "/usr/local/lib/R/site-library/lifecycle"
+    },
+    {
+      "name": "pwalign",
+      "version": "1.8.0",
+      "path": "/usr/local/lib/R/site-library/pwalign"
+    },
+    {
+      "name": "stats",
+      "version": "4.6.2",
+      "path": "/usr/lib/R/library/stats"
+    },
+    {
+      "name": "globals",
+      "version": "0.20.0",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/globals"
+    },
+    {
+      "name": "lattice",
+      "version": "0.22.9",
+      "path": "/usr/local/lib/R/site-library/lattice"
+    },
+    {
+      "name": "ensembldb",
+      "version": "2.36.0",
+      "path": "/usr/local/lib/R/site-library/ensembldb"
+    },
+    {
+      "name": "hdf5r",
+      "version": "1.3.16",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/hdf5r"
+    },
+    {
+      "name": "MASS",
+      "version": "7.3.65",
+      "path": "/usr/local/lib/R/site-library/MASS"
+    },
+    {
+      "name": "magrittr",
+      "version": "2.0.5",
+      "path": "/usr/local/lib/R/site-library/magrittr"
+    },
+    {
+      "name": "plotly",
+      "version": "4.12.1",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/plotly"
+    },
+    {
+      "name": "utils",
+      "version": "4.6.2",
+      "path": "/usr/lib/R/library/utils"
+    },
+    {
+      "name": "yaml",
+      "version": "2.3.12",
+      "path": "/usr/local/lib/R/site-library/yaml"
+    },
+    {
+      "name": "BSgenome.Hsapiens.UCSC.hg38",
+      "version": "1.4.5",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/BSgenome.Hsapiens.UCSC.hg38"
+    },
+    {
+      "name": "shinyBS",
+      "version": "0.65.0",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/shinyBS"
+    },
+    {
+      "name": "httpuv",
+      "version": "1.6.17",
+      "path": "/usr/local/lib/R/site-library/httpuv"
+    },
+    {
+      "name": "otel",
+      "version": "0.2.0",
+      "path": "/usr/local/lib/R/site-library/otel"
+    },
+    {
+      "name": "Seurat",
+      "version": "6.0.1",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/Seurat"
+    },
+    {
+      "name": "sctransform",
+      "version": "0.4.3",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/sctransform"
+    },
+    {
+      "name": "spam",
+      "version": "2.11.4",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/spam"
+    },
+    {
+      "name": "sp",
+      "version": "2.2.1",
+      "path": "/usr/local/lib/R/site-library/sp"
+    },
+    {
+      "name": "cowplot",
+      "version": "1.2.0",
+      "path": "/usr/local/lib/R/site-library/cowplot"
+    },
+    {
+      "name": "pbapply",
+      "version": "1.7.4",
+      "path": "/usr/local/lib/R/site-library/pbapply"
+    },
+    {
+      "name": "DBI",
+      "version": "1.3.0",
+      "path": "/usr/local/lib/R/site-library/DBI"
+    },
+    {
+      "name": "RColorBrewer",
+      "version": "1.1.3",
+      "path": "/usr/local/lib/R/site-library/RColorBrewer"
+    },
+    {
+      "name": "abind",
+      "version": "1.4.8",
+      "path": "/usr/local/lib/R/site-library/abind"
+    },
+    {
+      "name": "Rtsne",
+      "version": "0.17",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/Rtsne"
+    },
+    {
+      "name": "GenomicRanges",
+      "version": "1.64.0",
+      "path": "/usr/local/lib/R/site-library/GenomicRanges"
+    },
+    {
+      "name": "purrr",
+      "version": "1.2.2",
+      "path": "/usr/local/lib/R/site-library/purrr"
+    },
+    {
+      "name": "presto",
+      "version": "1.1.0",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/presto"
+    },
+    {
+      "name": "AnnotationFilter",
+      "version": "1.36.0",
+      "path": "/usr/local/lib/R/site-library/AnnotationFilter"
+    },
+    {
+      "name": "BiocGenerics",
+      "version": "0.58.1",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/BiocGenerics"
+    },
+    {
+      "name": "RCurl",
+      "version": "1.98.1.18",
+      "path": "/usr/local/lib/R/site-library/RCurl"
+    },
+    {
+      "name": "rappdirs",
+      "version": "0.3.4",
+      "path": "/usr/local/lib/R/site-library/rappdirs"
+    },
+    {
+      "name": "IRanges",
+      "version": "2.46.0",
+      "path": "/usr/local/lib/R/site-library/IRanges"
+    },
+    {
+      "name": "S4Vectors",
+      "version": "0.50.3",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/S4Vectors"
+    },
+    {
+      "name": "ggrepel",
+      "version": "0.9.8",
+      "path": "/usr/local/lib/R/site-library/ggrepel"
+    },
+    {
+      "name": "irlba",
+      "version": "2.4.1",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/irlba"
+    },
+    {
+      "name": "listenv",
+      "version": "1.1.0",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/listenv"
+    },
+    {
+      "name": "seqLogo",
+      "version": "1.78.0",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/seqLogo"
+    },
+    {
+      "name": "RSpectra",
+      "version": "0.16.2",
+      "path": "/usr/local/lib/R/site-library/RSpectra"
+    },
+    {
+      "name": "parallelly",
+      "version": "1.50.0",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/parallelly"
+    },
+    {
+      "name": "codetools",
+      "version": "0.2.20",
+      "path": "/usr/local/lib/R/site-library/codetools"
+    },
+    {
+      "name": "DelayedArray",
+      "version": "0.38.1",
+      "path": "/usr/local/lib/R/site-library/DelayedArray"
+    },
+    {
+      "name": "RcppRoll",
+      "version": "0.4.0",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/RcppRoll"
+    },
+    {
+      "name": "DT",
+      "version": "0.34.0",
+      "path": "/usr/local/lib/R/site-library/DT"
+    },
+    {
+      "name": "tidyselect",
+      "version": "1.2.1",
+      "path": "/usr/local/lib/R/site-library/tidyselect"
+    },
+    {
+      "name": "UCSC.utils",
+      "version": "1.8.0",
+      "path": "/usr/local/lib/R/site-library/UCSC.utils"
+    },
+    {
+      "name": "farver",
+      "version": "2.1.2",
+      "path": "/usr/local/lib/R/site-library/farver"
+    },
+    {
+      "name": "matrixStats",
+      "version": "1.5.0",
+      "path": "/usr/local/lib/R/site-library/matrixStats"
+    },
+    {
+      "name": "stats4",
+      "version": "4.6.2",
+      "path": "/usr/lib/R/library/stats4"
+    },
+    {
+      "name": "Seqinfo",
+      "version": "1.2.0",
+      "path": "/usr/local/lib/R/site-library/Seqinfo"
+    },
+    {
+      "name": "googledrive",
+      "version": "2.2.0",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/googledrive"
+    },
+    {
+      "name": "GenomicAlignments",
+      "version": "1.48.0",
+      "path": "/usr/local/lib/R/site-library/GenomicAlignments"
+    },
+    {
+      "name": "jsonlite",
+      "version": "2.0.0",
+      "path": "/usr/local/lib/R/site-library/jsonlite"
+    },
+    {
+      "name": "progressr",
+      "version": "1.1.0",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/progressr"
+    },
+    {
+      "name": "ggridges",
+      "version": "0.5.7",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/ggridges"
+    },
+    {
+      "name": "tools",
+      "version": "4.6.2",
+      "path": "/usr/lib/R/library/tools"
+    },
+    {
+      "name": "TFMPvalue",
+      "version": "1.0.0",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/TFMPvalue"
+    },
+    {
+      "name": "ica",
+      "version": "1.0.3",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/ica"
+    },
+    {
+      "name": "Rcpp",
+      "version": "1.1.2",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/Rcpp"
+    },
+    {
+      "name": "glue",
+      "version": "1.8.1",
+      "path": "/usr/local/lib/R/site-library/glue"
+    },
+    {
+      "name": "gridExtra",
+      "version": "2.3",
+      "path": "/usr/local/lib/R/site-library/gridExtra"
+    },
+    {
+      "name": "SparseArray",
+      "version": "1.12.2",
+      "path": "/usr/local/lib/R/site-library/SparseArray"
+    },
+    {
+      "name": "MatrixGenerics",
+      "version": "1.24.0",
+      "path": "/usr/local/lib/R/site-library/MatrixGenerics"
+    },
+    {
+      "name": "GenomeInfoDb",
+      "version": "1.48.0",
+      "path": "/usr/local/lib/R/site-library/GenomeInfoDb"
+    },
+    {
+      "name": "dplyr",
+      "version": "1.2.1",
+      "path": "/usr/local/lib/R/site-library/dplyr"
+    },
+    {
+      "name": "shinydashboard",
+      "version": "0.7.3",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/shinydashboard"
+    },
+    {
+      "name": "withr",
+      "version": "3.0.3",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/withr"
+    },
+    {
+      "name": "fastmap",
+      "version": "1.2.0",
+      "path": "/usr/local/lib/R/site-library/fastmap"
+    },
+    {
+      "name": "rhdf5filters",
+      "version": "1.24.0",
+      "path": "/usr/local/lib/R/site-library/rhdf5filters"
+    },
+    {
+      "name": "shinyjs",
+      "version": "2.1.1",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/shinyjs"
+    },
+    {
+      "name": "caTools",
+      "version": "1.18.3",
+      "path": "/usr/local/lib/R/site-library/caTools"
+    },
+    {
+      "name": "digest",
+      "version": "0.6.39",
+      "path": "/usr/local/lib/R/site-library/digest"
+    },
+    {
+      "name": "mime",
+      "version": "0.13",
+      "path": "/usr/local/lib/R/site-library/mime"
+    },
+    {
+      "name": "R6",
+      "version": "2.6.1",
+      "path": "/usr/local/lib/R/site-library/R6"
+    },
+    {
+      "name": "scattermore",
+      "version": "1.2",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/scattermore"
+    },
+    {
+      "name": "gtools",
+      "version": "3.9.5",
+      "path": "/usr/local/lib/R/site-library/gtools"
+    },
+    {
+      "name": "dichromat",
+      "version": "2.0.0.1",
+      "path": "/usr/local/lib/R/site-library/dichromat"
+    },
+    {
+      "name": "base",
+      "version": "4.6.2",
+      "path": "/usr/lib/R/library/base"
+    },
+    {
+      "name": "RSQLite",
+      "version": "2.4.6",
+      "path": "/usr/local/lib/R/site-library/RSQLite"
+    },
+    {
+      "name": "cigarillo",
+      "version": "1.2.0",
+      "path": "/usr/local/lib/R/site-library/cigarillo"
+    },
+    {
+      "name": "googlesheets4",
+      "version": "1.1.3",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/googlesheets4"
+    },
+    {
+      "name": "tidyr",
+      "version": "1.3.2",
+      "path": "/usr/local/lib/R/site-library/tidyr"
+    },
+    {
+      "name": "generics",
+      "version": "0.1.4",
+      "path": "/usr/local/lib/R/site-library/generics"
+    },
+    {
+      "name": "pls",
+      "version": "2.9.0",
+      "path": "/usr/local/lib/R/site-library/pls"
+    },
+    {
+      "name": "data.table",
+      "version": "1.18.99",
+      "path": "/usr/local/lib/R/site-library/data.table"
+    },
+    {
+      "name": "rtracklayer",
+      "version": "1.72.0",
+      "path": "/usr/local/lib/R/site-library/rtracklayer"
+    },
+    {
+      "name": "httr",
+      "version": "1.4.9",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/httr"
+    },
+    {
+      "name": "htmlwidgets",
+      "version": "1.6.4",
+      "path": "/usr/local/lib/R/site-library/htmlwidgets"
+    },
+    {
+      "name": "S4Arrays",
+      "version": "1.12.0",
+      "path": "/usr/local/lib/R/site-library/S4Arrays"
+    },
+    {
+      "name": "TFBSTools",
+      "version": "1.50.0",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/TFBSTools"
+    },
+    {
+      "name": "uwot",
+      "version": "0.2.5",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/uwot"
+    },
+    {
+      "name": "pkgconfig",
+      "version": "2.0.3",
+      "path": "/usr/local/lib/R/site-library/pkgconfig"
+    },
+    {
+      "name": "gtable",
+      "version": "0.3.6",
+      "path": "/usr/local/lib/R/site-library/gtable"
+    },
+    {
+      "name": "blob",
+      "version": "1.3.0",
+      "path": "/usr/local/lib/R/site-library/blob"
+    },
+    {
+      "name": "S7",
+      "version": "0.2.2",
+      "path": "/usr/local/lib/R/site-library/S7"
+    },
+    {
+      "name": "XVector",
+      "version": "0.52.0",
+      "path": "/usr/local/lib/R/site-library/XVector"
+    },
+    {
+      "name": "htmltools",
+      "version": "0.5.9",
+      "path": "/usr/local/lib/R/site-library/htmltools"
+    },
+    {
+      "name": "grDevices",
+      "version": "4.6.2",
+      "path": "/usr/lib/R/library/grDevices"
+    },
+    {
+      "name": "dotCall64",
+      "version": "1.2",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/dotCall64"
+    },
+    {
+      "name": "ProtGenerics",
+      "version": "1.44.0",
+      "path": "/usr/local/lib/R/site-library/ProtGenerics"
+    },
+    {
+      "name": "SeuratObject",
+      "version": "5.4.0",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/SeuratObject"
+    },
+    {
+      "name": "scales",
+      "version": "1.4.0",
+      "path": "/usr/local/lib/R/site-library/scales"
+    },
+    {
+      "name": "Biobase",
+      "version": "2.72.0",
+      "path": "/usr/local/lib/R/site-library/Biobase"
+    },
+    {
+      "name": "SeuratData",
+      "version": "0.2.2.9002",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/SeuratData"
+    },
+    {
+      "name": "png",
+      "version": "0.1.9",
+      "path": "/usr/local/lib/R/site-library/png"
+    },
+    {
+      "name": "Signac",
+      "version": "1.17.1",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/Signac"
+    },
+    {
+      "name": "reshape2",
+      "version": "1.4.5",
+      "path": "/usr/local/lib/R/site-library/reshape2"
+    },
+    {
+      "name": "rjson",
+      "version": "0.2.23",
+      "path": "/usr/local/lib/R/site-library/rjson"
+    },
+    {
+      "name": "curl",
+      "version": "7.1.0",
+      "path": "/usr/local/lib/R/site-library/curl"
+    },
+    {
+      "name": "cachem",
+      "version": "1.1.0",
+      "path": "/usr/local/lib/R/site-library/cachem"
+    },
+    {
+      "name": "rhdf5",
+      "version": "2.56.1",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/rhdf5"
+    },
+    {
+      "name": "stringr",
+      "version": "1.6.0",
+      "path": "/usr/local/lib/R/site-library/stringr"
+    },
+    {
+      "name": "KernSmooth",
+      "version": "2.23.26",
+      "path": "/usr/local/lib/R/site-library/KernSmooth"
+    },
+    {
+      "name": "parallel",
+      "version": "4.6.2",
+      "path": "/usr/lib/R/library/parallel"
+    },
+    {
+      "name": "AnnotationDbi",
+      "version": "1.74.0",
+      "path": "/usr/local/lib/R/site-library/AnnotationDbi"
+    },
+    {
+      "name": "restfulr",
+      "version": "0.0.16",
+      "path": "/usr/local/lib/R/site-library/restfulr"
+    },
+    {
+      "name": "pillar",
+      "version": "1.11.1",
+      "path": "/usr/local/lib/R/site-library/pillar"
+    },
+    {
+      "name": "grid",
+      "version": "4.6.2",
+      "path": "/usr/lib/R/library/grid"
+    },
+    {
+      "name": "vctrs",
+      "version": "0.7.3",
+      "path": "/usr/local/lib/R/site-library/vctrs"
+    },
+    {
+      "name": "RANN",
+      "version": "2.6.3",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/RANN"
+    },
+    {
+      "name": "promises",
+      "version": "1.5.0",
+      "path": "/usr/local/lib/R/site-library/promises"
+    },
+    {
+      "name": "JASPAR2020",
+      "version": "0.99.10",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/JASPAR2020"
+    },
+    {
+      "name": "EnsDb.Hsapiens.v86",
+      "version": "2.99.0",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/EnsDb.Hsapiens.v86"
+    },
+    {
+      "name": "xtable",
+      "version": "1.8.8",
+      "path": "/usr/local/lib/R/site-library/xtable"
+    },
+    {
+      "name": "cluster",
+      "version": "2.1.8.2",
+      "path": "/usr/local/lib/R/site-library/cluster"
+    },
+    {
+      "name": "SeuratDisk",
+      "version": "0.0.0.9021",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/SeuratDisk"
+    },
+    {
+      "name": "GenomicFeatures",
+      "version": "1.64.0",
+      "path": "/usr/local/lib/R/site-library/GenomicFeatures"
+    },
+    {
+      "name": "cli",
+      "version": "3.6.6",
+      "path": "/usr/local/lib/R/site-library/cli"
+    },
+    {
+      "name": "compiler",
+      "version": "4.6.2",
+      "path": "/usr/lib/R/library/compiler"
+    },
+    {
+      "name": "Rsamtools",
+      "version": "2.28.0",
+      "path": "/usr/local/lib/R/site-library/Rsamtools"
+    },
+    {
+      "name": "rlang",
+      "version": "1.3.0",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/rlang"
+    },
+    {
+      "name": "crayon",
+      "version": "1.5.3",
+      "path": "/usr/local/lib/R/site-library/crayon"
+    },
+    {
+      "name": "future.apply",
+      "version": "1.21.0",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/future.apply"
+    },
+    {
+      "name": "plyr",
+      "version": "1.8.9",
+      "path": "/usr/local/lib/R/site-library/plyr"
+    },
+    {
+      "name": "fs",
+      "version": "2.1.0",
+      "path": "/usr/local/lib/R/site-library/fs"
+    },
+    {
+      "name": "stringi",
+      "version": "1.8.9",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/stringi"
+    },
+    {
+      "name": "viridisLite",
+      "version": "0.4.3",
+      "path": "/usr/local/lib/R/site-library/viridisLite"
+    },
+    {
+      "name": "datasets",
+      "version": "4.6.2",
+      "path": "/usr/lib/R/library/datasets"
+    },
+    {
+      "name": "BiocParallel",
+      "version": "1.46.0",
+      "path": "/usr/local/lib/R/site-library/BiocParallel"
+    },
+    {
+      "name": "Biostrings",
+      "version": "2.80.0",
+      "path": "/usr/local/lib/R/site-library/Biostrings"
+    },
+    {
+      "name": "graphics",
+      "version": "4.6.2",
+      "path": "/usr/lib/R/library/graphics"
+    },
+    {
+      "name": "lazyeval",
+      "version": "0.2.3",
+      "path": "/usr/local/lib/R/site-library/lazyeval"
+    },
+    {
+      "name": "Matrix",
+      "version": "1.7.6",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/Matrix"
+    },
+    {
+      "name": "RcppHNSW",
+      "version": "0.7.0",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/RcppHNSW"
+    },
+    {
+      "name": "BSgenome",
+      "version": "1.80.0",
+      "path": "/usr/local/lib/R/site-library/BSgenome"
+    },
+    {
+      "name": "patchwork",
+      "version": "1.3.2",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/patchwork"
+    },
+    {
+      "name": "sparseMatrixStats",
+      "version": "1.24.0",
+      "path": "/usr/local/lib/R/site-library/sparseMatrixStats"
+    },
+    {
+      "name": "bit64",
+      "version": "4.8.0",
+      "path": "/usr/local/lib/R/site-library/bit64"
+    },
+    {
+      "name": "future",
+      "version": "1.82.0",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/future"
+    },
+    {
+      "name": "ggplot2",
+      "version": "4.0.4",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/ggplot2"
+    },
+    {
+      "name": "Rhdf5lib",
+      "version": "2.0.0",
+      "path": "/usr/local/lib/R/site-library/Rhdf5lib"
+    },
+    {
+      "name": "KEGGREST",
+      "version": "1.52.0",
+      "path": "/usr/local/lib/R/site-library/KEGGREST"
+    },
+    {
+      "name": "shiny",
+      "version": "1.15.0",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/shiny"
+    },
+    {
+      "name": "SummarizedExperiment",
+      "version": "1.42.0",
+      "path": "/usr/local/lib/R/site-library/SummarizedExperiment"
+    },
+    {
+      "name": "gargle",
+      "version": "1.7.0",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/gargle"
+    },
+    {
+      "name": "igraph",
+      "version": "2.3.1",
+      "path": "/usr/local/lib/R/site-library/igraph"
+    },
+    {
+      "name": "memoise",
+      "version": "2.0.1",
+      "path": "/usr/local/lib/R/site-library/memoise"
+    },
+    {
+      "name": "fastmatch",
+      "version": "1.1.8",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/fastmatch"
+    },
+    {
+      "name": "Azimuth",
+      "version": "0.5.1",
+      "path": "/home/joehanesr/.cache/omicsmatic/azimuth051-20261202/library/Azimuth"
+    },
+    {
+      "name": "bit",
+      "version": "4.6.0",
+      "path": "/usr/local/lib/R/site-library/bit"
+    }
+  ],
+  "provider_files": 44330,
+  "provider_links": 13,
+  "provider_bytes": 5060967031,
+  "private_binding_identity": {
+    "bytes": 12038454,
+    "sha256": "4ec736ecf823c7826ca07fbebd74b3c5054fb16c83e06dcd85411702674e8998"
+  },
+  "original_package_source_or_namespace_patched": false,
+  "host_shared_libraries_modified": false,
+  "runtime_payload_exported": false,
+  "scientific_mapping_qualified": false,
+  "new_family_credit": 0,
+  "whole_goal_complete": false
+}
