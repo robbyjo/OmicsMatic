@@ -1,0 +1,52 @@
+{
+  "exact_producer_jar": {
+    "bytes": 245876443,
+    "sha256": "46104a9d2ead236a42b64edd00682f04d735d9dfeecfe8f6db03e79d2f9c26db"
+  },
+  "checks": {
+    "public_chr22": {
+      "exit": 0,
+      "console": [
+        "Verified the complete selected chromosome set and original SNP weights.",
+        "SNP WEIGHTS ONLY.",
+        "WARNING: chromosome 22 has incomplete mixture counts. Exclude affected counts from inference. Zero-based iteration and deficit: {\"112\":1,\"2306\":1,\"3836\":1,\"4609\":1,\"5596\":1}"
+      ]
+    },
+    "all_22": {
+      "exit": 0,
+      "console": [
+        "Verified the complete selected chromosome set and original SNP weights.",
+        "Strict mixture-count verification passed."
+      ]
+    },
+    "hidden_deficit_warning": {
+      "exit": 2,
+      "console": [
+        "FAIL2 java.io.IOException: Missing mixture-count warning or result scope",
+        "SKIP3 (exit 3). Skip the dependent analysis until the permitted GCTB 2.05beta Linux runtime, prepared summary and requested chromosome LD files are available.",
+        "FAIL2 (exit 2). Inspect FAILURE.json and chr*/worker/stdout.log and stderr.log. Fix data, integrity, capacity or numerical problems and retry into a new directory."
+      ]
+    },
+    "changed_final_chr22_weight": {
+      "exit": 2,
+      "console": [
+        "FAIL2 java.io.IOException: Saved sparse-fit inventory differs",
+        "SKIP3 (exit 3). Skip the dependent analysis until the permitted GCTB 2.05beta Linux runtime, prepared summary and requested chromosome LD files are available.",
+        "FAIL2 (exit 2). Inspect FAILURE.json and chr*/worker/stdout.log and stderr.log. Fix data, integrity, capacity or numerical problems and retry into a new directory."
+      ]
+    },
+    "resealed_false_weight": {
+      "exit": 2,
+      "console": [
+        "FAIL2 java.io.IOException: Original SNP output differs from the posterior samples: 4.000000 vs 1.1697812442434952E-4",
+        "SKIP3 (exit 3). Skip the dependent analysis until the permitted GCTB 2.05beta Linux runtime, prepared summary and requested chromosome LD files are available.",
+        "FAIL2 (exit 2). Inspect FAILURE.json and chr*/worker/stdout.log and stderr.log. Fix data, integrity, capacity or numerical problems and retry into a new directory."
+      ]
+    }
+  },
+  "passed_junit": [
+    "preservesOffChromosomeRowsAndRejectsAmbiguousMatchedIds()",
+    "multipliesSignedSparseCorrelationsInReferenceOrder()",
+    "rejectsBrokenLastIndexAndTruncatedFile()"
+  ]
+}

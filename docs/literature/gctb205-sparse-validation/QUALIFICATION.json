@@ -1,0 +1,1069 @@
+{
+  "jar": {
+    "bytes": 245876443,
+    "sha256": "46104a9d2ead236a42b64edd00682f04d735d9dfeecfe8f6db03e79d2f9c26db"
+  },
+  "upstream_binary": {
+    "bytes": 2535280,
+    "sha256": "feab142dccf914a992ad832c8111bc74980ee15d8b8861ae17c86023cff2fe7d"
+  },
+  "source_script_sha256": "5adfee23e187786503ad5f4fb65b20ac5bcb27b4dc6491d94d07a320b35df096",
+  "original_chr22_attempt": {
+    "exit": 0,
+    "argv": [
+      "/home/joehanesr/.cache/omicsmatic/gctb205-20261202/bin/gctb",
+      "--sbayes",
+      "R",
+      "--ldm",
+      "/home/joehanesr/.cache/omicsmatic/gctb205-p140-20261202/reference/band_chr22.ldm.sparse",
+      "--pi",
+      "0.95,0.02,0.02,0.01",
+      "--gamma",
+      "0.0,0.01,0.1,1",
+      "--gwas-summary",
+      "/home/joehanesr/.cache/omicsmatic/gctb205-p140-20261202/simulation.ma",
+      "--chain-length",
+      "10000",
+      "--burn-in",
+      "2000",
+      "--out-freq",
+      "10",
+      "--out",
+      "weights"
+    ],
+    "subject_data_used": false,
+    "complete_chromosome_snps": 16734,
+    "nonzero_standardized_coefficients": {
+      "984": -0.041,
+      "1968": 0.047,
+      "2953": -0.035,
+      "3937": 0.041,
+      "4921": -0.047,
+      "5906": 0.035,
+      "6890": -0.041,
+      "7874": 0.047,
+      "8859": -0.035,
+      "9843": 0.041,
+      "10827": -0.047,
+      "11812": 0.035,
+      "12796": -0.041,
+      "13780": 0.047,
+      "14765": -0.035,
+      "15749": 0.041
+    },
+    "simulated_summary": true
+  },
+  "prepared_chr22_summary": {
+    "bytes": 1246406,
+    "sha256": "df82fd34082be11180a40e3527070566e19dc99db1f492bb8ab442402de4c6dc"
+  },
+  "all_synthetic_summary": {
+    "bytes": 269847,
+    "sha256": "1b2b34f1db43402964e705cfd17fea044f79dfae89a9b3dcc68e5366aeb5fc46"
+  },
+  "complete_chr22": {
+    "fit": {
+      "exit": 0,
+      "console": {
+        "bytes": 371,
+        "sha256": "493204fea32f628763db9c650640dad2fbef4db55c85781c28c5c5ee1f49b49b"
+      }
+    },
+    "verify": {
+      "exit": 0,
+      "console": {
+        "bytes": 264,
+        "sha256": "60cb3c3da98cd4f72eb36d1ef58c53052d23ca09b35d73fa9851f7bc7c75cc8a"
+      }
+    },
+    "replay": {
+      "exit": 0,
+      "console": {
+        "bytes": 374,
+        "sha256": "65bc4ecf33a53270bc262137f2adc663a347c161766e4fb92fa88837d1daeaa3"
+      }
+    },
+    "verify_replay": {
+      "exit": 0,
+      "console": {
+        "bytes": 264,
+        "sha256": "60cb3c3da98cd4f72eb36d1ef58c53052d23ca09b35d73fa9851f7bc7c75cc8a"
+      }
+    },
+    "audit": {
+      "22": {
+        "chromosome": 22,
+        "flipped_output_alleles": 0,
+        "mixture_count_deficits_by_zero_based_iteration": {
+          "112": 1,
+          "2306": 1,
+          "3836": 1,
+          "4609": 1,
+          "5596": 1
+        },
+        "posterior_samples": 800,
+        "reference_entries": 31103176,
+        "reference_ids_in_summary": 16734,
+        "reference_ids_with_summary_excluded": 0,
+        "reference_snps": 16734,
+        "retained_snps": 16734,
+        "source_records": 60795,
+        "summary_rows": 16734
+      }
+    },
+    "scientific": {
+      "22": {
+        "weights.covRes": {
+          "bytes": 47,
+          "sha256": "6b8f3957b1b3f69f3f5577a66a77a4d05fb43aadd7b330ffad8504ef28eae06b"
+        },
+        "weights.parRes": {
+          "bytes": 414,
+          "sha256": "8e2239eb61b70ba91788b8bdae22f9a8662d049928865de1c3dce9acd69c4e0a"
+        },
+        "weights.snpRes": {
+          "bytes": 2192285,
+          "sha256": "b29c7aec5cd4ee984ec136499d5af8d697080bbbaf14d44e66d59749b26697b7"
+        },
+        "weights.mcmcsamples/CoreParameters.mcmcsamples.txt": {
+          "bytes": 1180118,
+          "sha256": "e61915a06f00697e798f6e8116007583324117acacab4d99ce3a58aca54c4e2f"
+        },
+        "weights.mcmcsamples/CovEffects.mcmcsamples.txt": {
+          "bytes": 20000,
+          "sha256": "aa7e035ac5f29775076628e6fddd71a9edaa62e970002d633900babd63ea358f"
+        },
+        "weights.mcmcsamples/SnpEffects.mcmcsamples.bin": {
+          "bytes": 729552,
+          "sha256": "40b28327c4f26ff370830ca8a5689946954baab8f7865ab141e83be4adb69a49"
+        }
+      }
+    }
+  },
+  "complete_synthetic_autosomes": {
+    "fit": {
+      "exit": 0,
+      "console": {
+        "bytes": 1030,
+        "sha256": "3f0b0a063e9ba2f7cb181a414a9f916d5bcb159821e3499ee64ab86c08e2e029"
+      }
+    },
+    "verify": {
+      "exit": 0,
+      "console": {
+        "bytes": 114,
+        "sha256": "0754df24b0e75e0901e30579a0833bd7798e37b849429b5b880a39e027aa958d"
+      }
+    },
+    "replay": {
+      "exit": 0,
+      "console": {
+        "bytes": 1033,
+        "sha256": "1c09c8c9fe2a67a9fb65de5f29523d9f8bed9061326305cf7401634cadef0958"
+      }
+    },
+    "verify_replay": {
+      "exit": 0,
+      "console": {
+        "bytes": 114,
+        "sha256": "0754df24b0e75e0901e30579a0833bd7798e37b849429b5b880a39e027aa958d"
+      }
+    },
+    "audit": {
+      "1": {
+        "chromosome": 1,
+        "flipped_output_alleles": 85,
+        "mixture_count_deficits_by_zero_based_iteration": {},
+        "posterior_samples": 800,
+        "reference_entries": 256,
+        "reference_ids_in_summary": 255,
+        "reference_ids_with_summary_excluded": 1,
+        "reference_snps": 256,
+        "retained_snps": 254,
+        "source_records": 13915,
+        "summary_rows": 5610
+      },
+      "10": {
+        "chromosome": 10,
+        "flipped_output_alleles": 85,
+        "mixture_count_deficits_by_zero_based_iteration": {},
+        "posterior_samples": 800,
+        "reference_entries": 256,
+        "reference_ids_in_summary": 255,
+        "reference_ids_with_summary_excluded": 1,
+        "reference_snps": 256,
+        "retained_snps": 254,
+        "source_records": 13915,
+        "summary_rows": 5610
+      },
+      "11": {
+        "chromosome": 11,
+        "flipped_output_alleles": 85,
+        "mixture_count_deficits_by_zero_based_iteration": {},
+        "posterior_samples": 800,
+        "reference_entries": 256,
+        "reference_ids_in_summary": 255,
+        "reference_ids_with_summary_excluded": 1,
+        "reference_snps": 256,
+        "retained_snps": 254,
+        "source_records": 13915,
+        "summary_rows": 5610
+      },
+      "12": {
+        "chromosome": 12,
+        "flipped_output_alleles": 85,
+        "mixture_count_deficits_by_zero_based_iteration": {},
+        "posterior_samples": 800,
+        "reference_entries": 256,
+        "reference_ids_in_summary": 255,
+        "reference_ids_with_summary_excluded": 1,
+        "reference_snps": 256,
+        "retained_snps": 254,
+        "source_records": 13915,
+        "summary_rows": 5610
+      },
+      "13": {
+        "chromosome": 13,
+        "flipped_output_alleles": 85,
+        "mixture_count_deficits_by_zero_based_iteration": {},
+        "posterior_samples": 800,
+        "reference_entries": 256,
+        "reference_ids_in_summary": 255,
+        "reference_ids_with_summary_excluded": 1,
+        "reference_snps": 256,
+        "retained_snps": 254,
+        "source_records": 13915,
+        "summary_rows": 5610
+      },
+      "14": {
+        "chromosome": 14,
+        "flipped_output_alleles": 85,
+        "mixture_count_deficits_by_zero_based_iteration": {},
+        "posterior_samples": 800,
+        "reference_entries": 256,
+        "reference_ids_in_summary": 255,
+        "reference_ids_with_summary_excluded": 1,
+        "reference_snps": 256,
+        "retained_snps": 254,
+        "source_records": 13915,
+        "summary_rows": 5610
+      },
+      "15": {
+        "chromosome": 15,
+        "flipped_output_alleles": 85,
+        "mixture_count_deficits_by_zero_based_iteration": {},
+        "posterior_samples": 800,
+        "reference_entries": 256,
+        "reference_ids_in_summary": 255,
+        "reference_ids_with_summary_excluded": 1,
+        "reference_snps": 256,
+        "retained_snps": 254,
+        "source_records": 13915,
+        "summary_rows": 5610
+      },
+      "16": {
+        "chromosome": 16,
+        "flipped_output_alleles": 85,
+        "mixture_count_deficits_by_zero_based_iteration": {},
+        "posterior_samples": 800,
+        "reference_entries": 256,
+        "reference_ids_in_summary": 255,
+        "reference_ids_with_summary_excluded": 1,
+        "reference_snps": 256,
+        "retained_snps": 254,
+        "source_records": 13915,
+        "summary_rows": 5610
+      },
+      "17": {
+        "chromosome": 17,
+        "flipped_output_alleles": 85,
+        "mixture_count_deficits_by_zero_based_iteration": {},
+        "posterior_samples": 800,
+        "reference_entries": 256,
+        "reference_ids_in_summary": 255,
+        "reference_ids_with_summary_excluded": 1,
+        "reference_snps": 256,
+        "retained_snps": 254,
+        "source_records": 13915,
+        "summary_rows": 5610
+      },
+      "18": {
+        "chromosome": 18,
+        "flipped_output_alleles": 85,
+        "mixture_count_deficits_by_zero_based_iteration": {},
+        "posterior_samples": 800,
+        "reference_entries": 256,
+        "reference_ids_in_summary": 255,
+        "reference_ids_with_summary_excluded": 1,
+        "reference_snps": 256,
+        "retained_snps": 254,
+        "source_records": 13915,
+        "summary_rows": 5610
+      },
+      "19": {
+        "chromosome": 19,
+        "flipped_output_alleles": 85,
+        "mixture_count_deficits_by_zero_based_iteration": {},
+        "posterior_samples": 800,
+        "reference_entries": 256,
+        "reference_ids_in_summary": 255,
+        "reference_ids_with_summary_excluded": 1,
+        "reference_snps": 256,
+        "retained_snps": 254,
+        "source_records": 13915,
+        "summary_rows": 5610
+      },
+      "2": {
+        "chromosome": 2,
+        "flipped_output_alleles": 85,
+        "mixture_count_deficits_by_zero_based_iteration": {},
+        "posterior_samples": 800,
+        "reference_entries": 256,
+        "reference_ids_in_summary": 255,
+        "reference_ids_with_summary_excluded": 1,
+        "reference_snps": 256,
+        "retained_snps": 254,
+        "source_records": 13915,
+        "summary_rows": 5610
+      },
+      "20": {
+        "chromosome": 20,
+        "flipped_output_alleles": 85,
+        "mixture_count_deficits_by_zero_based_iteration": {},
+        "posterior_samples": 800,
+        "reference_entries": 256,
+        "reference_ids_in_summary": 255,
+        "reference_ids_with_summary_excluded": 1,
+        "reference_snps": 256,
+        "retained_snps": 254,
+        "source_records": 13915,
+        "summary_rows": 5610
+      },
+      "21": {
+        "chromosome": 21,
+        "flipped_output_alleles": 85,
+        "mixture_count_deficits_by_zero_based_iteration": {},
+        "posterior_samples": 800,
+        "reference_entries": 256,
+        "reference_ids_in_summary": 255,
+        "reference_ids_with_summary_excluded": 1,
+        "reference_snps": 256,
+        "retained_snps": 254,
+        "source_records": 13915,
+        "summary_rows": 5610
+      },
+      "22": {
+        "chromosome": 22,
+        "flipped_output_alleles": 85,
+        "mixture_count_deficits_by_zero_based_iteration": {},
+        "posterior_samples": 800,
+        "reference_entries": 256,
+        "reference_ids_in_summary": 255,
+        "reference_ids_with_summary_excluded": 1,
+        "reference_snps": 256,
+        "retained_snps": 254,
+        "source_records": 13915,
+        "summary_rows": 5610
+      },
+      "3": {
+        "chromosome": 3,
+        "flipped_output_alleles": 85,
+        "mixture_count_deficits_by_zero_based_iteration": {},
+        "posterior_samples": 800,
+        "reference_entries": 256,
+        "reference_ids_in_summary": 255,
+        "reference_ids_with_summary_excluded": 1,
+        "reference_snps": 256,
+        "retained_snps": 254,
+        "source_records": 13915,
+        "summary_rows": 5610
+      },
+      "4": {
+        "chromosome": 4,
+        "flipped_output_alleles": 85,
+        "mixture_count_deficits_by_zero_based_iteration": {},
+        "posterior_samples": 800,
+        "reference_entries": 256,
+        "reference_ids_in_summary": 255,
+        "reference_ids_with_summary_excluded": 1,
+        "reference_snps": 256,
+        "retained_snps": 254,
+        "source_records": 13915,
+        "summary_rows": 5610
+      },
+      "5": {
+        "chromosome": 5,
+        "flipped_output_alleles": 85,
+        "mixture_count_deficits_by_zero_based_iteration": {},
+        "posterior_samples": 800,
+        "reference_entries": 256,
+        "reference_ids_in_summary": 255,
+        "reference_ids_with_summary_excluded": 1,
+        "reference_snps": 256,
+        "retained_snps": 254,
+        "source_records": 13915,
+        "summary_rows": 5610
+      },
+      "6": {
+        "chromosome": 6,
+        "flipped_output_alleles": 85,
+        "mixture_count_deficits_by_zero_based_iteration": {},
+        "posterior_samples": 800,
+        "reference_entries": 256,
+        "reference_ids_in_summary": 255,
+        "reference_ids_with_summary_excluded": 1,
+        "reference_snps": 256,
+        "retained_snps": 254,
+        "source_records": 13915,
+        "summary_rows": 5610
+      },
+      "7": {
+        "chromosome": 7,
+        "flipped_output_alleles": 85,
+        "mixture_count_deficits_by_zero_based_iteration": {},
+        "posterior_samples": 800,
+        "reference_entries": 256,
+        "reference_ids_in_summary": 255,
+        "reference_ids_with_summary_excluded": 1,
+        "reference_snps": 256,
+        "retained_snps": 254,
+        "source_records": 13915,
+        "summary_rows": 5610
+      },
+      "8": {
+        "chromosome": 8,
+        "flipped_output_alleles": 85,
+        "mixture_count_deficits_by_zero_based_iteration": {},
+        "posterior_samples": 800,
+        "reference_entries": 256,
+        "reference_ids_in_summary": 255,
+        "reference_ids_with_summary_excluded": 1,
+        "reference_snps": 256,
+        "retained_snps": 254,
+        "source_records": 13915,
+        "summary_rows": 5610
+      },
+      "9": {
+        "chromosome": 9,
+        "flipped_output_alleles": 85,
+        "mixture_count_deficits_by_zero_based_iteration": {},
+        "posterior_samples": 800,
+        "reference_entries": 256,
+        "reference_ids_in_summary": 255,
+        "reference_ids_with_summary_excluded": 1,
+        "reference_snps": 256,
+        "retained_snps": 254,
+        "source_records": 13915,
+        "summary_rows": 5610
+      }
+    },
+    "scientific": {
+      "1": {
+        "weights.covRes": {
+          "bytes": 47,
+          "sha256": "6b8f3957b1b3f69f3f5577a66a77a4d05fb43aadd7b330ffad8504ef28eae06b"
+        },
+        "weights.parRes": {
+          "bytes": 414,
+          "sha256": "42a677b98e4f58cbfa23a71bbfc5d8625f62d265434bb8480f2c3f68a2f96ce5"
+        },
+        "weights.snpRes": {
+          "bytes": 33405,
+          "sha256": "ee29b0234925b16828f18e3c3ac0f671dd0678862bfd76b8a9cc48cdf3e86ded"
+        },
+        "weights.mcmcsamples/CoreParameters.mcmcsamples.txt": {
+          "bytes": 1180118,
+          "sha256": "5ca2ea144cd153f5b5c625794870712b05c9fc443fa61b5bb2361faea28077d6"
+        },
+        "weights.mcmcsamples/CovEffects.mcmcsamples.txt": {
+          "bytes": 20000,
+          "sha256": "aa7e035ac5f29775076628e6fddd71a9edaa62e970002d633900babd63ea358f"
+        },
+        "weights.mcmcsamples/SnpEffects.mcmcsamples.bin": {
+          "bytes": 166992,
+          "sha256": "21c3bb97a5ba6aafc1d20166864639c51f1b605fb124d5b992dd83fdfab2ba16"
+        }
+      },
+      "2": {
+        "weights.covRes": {
+          "bytes": 47,
+          "sha256": "6b8f3957b1b3f69f3f5577a66a77a4d05fb43aadd7b330ffad8504ef28eae06b"
+        },
+        "weights.parRes": {
+          "bytes": 414,
+          "sha256": "42a677b98e4f58cbfa23a71bbfc5d8625f62d265434bb8480f2c3f68a2f96ce5"
+        },
+        "weights.snpRes": {
+          "bytes": 33405,
+          "sha256": "e8ecb23e818b449f875610d82bd6ddba09921280dd0b5a5b1f544dd31740724c"
+        },
+        "weights.mcmcsamples/CoreParameters.mcmcsamples.txt": {
+          "bytes": 1180118,
+          "sha256": "5ca2ea144cd153f5b5c625794870712b05c9fc443fa61b5bb2361faea28077d6"
+        },
+        "weights.mcmcsamples/CovEffects.mcmcsamples.txt": {
+          "bytes": 20000,
+          "sha256": "aa7e035ac5f29775076628e6fddd71a9edaa62e970002d633900babd63ea358f"
+        },
+        "weights.mcmcsamples/SnpEffects.mcmcsamples.bin": {
+          "bytes": 166992,
+          "sha256": "21c3bb97a5ba6aafc1d20166864639c51f1b605fb124d5b992dd83fdfab2ba16"
+        }
+      },
+      "3": {
+        "weights.covRes": {
+          "bytes": 47,
+          "sha256": "6b8f3957b1b3f69f3f5577a66a77a4d05fb43aadd7b330ffad8504ef28eae06b"
+        },
+        "weights.parRes": {
+          "bytes": 414,
+          "sha256": "42a677b98e4f58cbfa23a71bbfc5d8625f62d265434bb8480f2c3f68a2f96ce5"
+        },
+        "weights.snpRes": {
+          "bytes": 33405,
+          "sha256": "08e2e5eb6ed79f139f80d649b4852343c68433f3e67dfd245570fdee2a2a2e6e"
+        },
+        "weights.mcmcsamples/CoreParameters.mcmcsamples.txt": {
+          "bytes": 1180118,
+          "sha256": "5ca2ea144cd153f5b5c625794870712b05c9fc443fa61b5bb2361faea28077d6"
+        },
+        "weights.mcmcsamples/CovEffects.mcmcsamples.txt": {
+          "bytes": 20000,
+          "sha256": "aa7e035ac5f29775076628e6fddd71a9edaa62e970002d633900babd63ea358f"
+        },
+        "weights.mcmcsamples/SnpEffects.mcmcsamples.bin": {
+          "bytes": 166992,
+          "sha256": "21c3bb97a5ba6aafc1d20166864639c51f1b605fb124d5b992dd83fdfab2ba16"
+        }
+      },
+      "4": {
+        "weights.covRes": {
+          "bytes": 47,
+          "sha256": "6b8f3957b1b3f69f3f5577a66a77a4d05fb43aadd7b330ffad8504ef28eae06b"
+        },
+        "weights.parRes": {
+          "bytes": 414,
+          "sha256": "42a677b98e4f58cbfa23a71bbfc5d8625f62d265434bb8480f2c3f68a2f96ce5"
+        },
+        "weights.snpRes": {
+          "bytes": 33405,
+          "sha256": "b75e3add9ad1f9d3a527686859b93dced5b3cf15978994da0f365a3d7edecf4c"
+        },
+        "weights.mcmcsamples/CoreParameters.mcmcsamples.txt": {
+          "bytes": 1180118,
+          "sha256": "5ca2ea144cd153f5b5c625794870712b05c9fc443fa61b5bb2361faea28077d6"
+        },
+        "weights.mcmcsamples/CovEffects.mcmcsamples.txt": {
+          "bytes": 20000,
+          "sha256": "aa7e035ac5f29775076628e6fddd71a9edaa62e970002d633900babd63ea358f"
+        },
+        "weights.mcmcsamples/SnpEffects.mcmcsamples.bin": {
+          "bytes": 166992,
+          "sha256": "21c3bb97a5ba6aafc1d20166864639c51f1b605fb124d5b992dd83fdfab2ba16"
+        }
+      },
+      "5": {
+        "weights.covRes": {
+          "bytes": 47,
+          "sha256": "6b8f3957b1b3f69f3f5577a66a77a4d05fb43aadd7b330ffad8504ef28eae06b"
+        },
+        "weights.parRes": {
+          "bytes": 414,
+          "sha256": "42a677b98e4f58cbfa23a71bbfc5d8625f62d265434bb8480f2c3f68a2f96ce5"
+        },
+        "weights.snpRes": {
+          "bytes": 33405,
+          "sha256": "a3c8dd360a12bc92a21cb60bc2727b2a1c1d45341324bb7d34c285775285274c"
+        },
+        "weights.mcmcsamples/CoreParameters.mcmcsamples.txt": {
+          "bytes": 1180118,
+          "sha256": "5ca2ea144cd153f5b5c625794870712b05c9fc443fa61b5bb2361faea28077d6"
+        },
+        "weights.mcmcsamples/CovEffects.mcmcsamples.txt": {
+          "bytes": 20000,
+          "sha256": "aa7e035ac5f29775076628e6fddd71a9edaa62e970002d633900babd63ea358f"
+        },
+        "weights.mcmcsamples/SnpEffects.mcmcsamples.bin": {
+          "bytes": 166992,
+          "sha256": "21c3bb97a5ba6aafc1d20166864639c51f1b605fb124d5b992dd83fdfab2ba16"
+        }
+      },
+      "6": {
+        "weights.covRes": {
+          "bytes": 47,
+          "sha256": "6b8f3957b1b3f69f3f5577a66a77a4d05fb43aadd7b330ffad8504ef28eae06b"
+        },
+        "weights.parRes": {
+          "bytes": 414,
+          "sha256": "42a677b98e4f58cbfa23a71bbfc5d8625f62d265434bb8480f2c3f68a2f96ce5"
+        },
+        "weights.snpRes": {
+          "bytes": 33405,
+          "sha256": "9b2d0c8108fb48b4925f8d41e4fa46e635a36a476aaa248befbdf0edd8fe2eed"
+        },
+        "weights.mcmcsamples/CoreParameters.mcmcsamples.txt": {
+          "bytes": 1180118,
+          "sha256": "5ca2ea144cd153f5b5c625794870712b05c9fc443fa61b5bb2361faea28077d6"
+        },
+        "weights.mcmcsamples/CovEffects.mcmcsamples.txt": {
+          "bytes": 20000,
+          "sha256": "aa7e035ac5f29775076628e6fddd71a9edaa62e970002d633900babd63ea358f"
+        },
+        "weights.mcmcsamples/SnpEffects.mcmcsamples.bin": {
+          "bytes": 166992,
+          "sha256": "21c3bb97a5ba6aafc1d20166864639c51f1b605fb124d5b992dd83fdfab2ba16"
+        }
+      },
+      "7": {
+        "weights.covRes": {
+          "bytes": 47,
+          "sha256": "6b8f3957b1b3f69f3f5577a66a77a4d05fb43aadd7b330ffad8504ef28eae06b"
+        },
+        "weights.parRes": {
+          "bytes": 414,
+          "sha256": "42a677b98e4f58cbfa23a71bbfc5d8625f62d265434bb8480f2c3f68a2f96ce5"
+        },
+        "weights.snpRes": {
+          "bytes": 33405,
+          "sha256": "f153e57c5a1b6c8ddb19e59ad95d353f2ea9715513323fc1cd99b67f6f0814c1"
+        },
+        "weights.mcmcsamples/CoreParameters.mcmcsamples.txt": {
+          "bytes": 1180118,
+          "sha256": "5ca2ea144cd153f5b5c625794870712b05c9fc443fa61b5bb2361faea28077d6"
+        },
+        "weights.mcmcsamples/CovEffects.mcmcsamples.txt": {
+          "bytes": 20000,
+          "sha256": "aa7e035ac5f29775076628e6fddd71a9edaa62e970002d633900babd63ea358f"
+        },
+        "weights.mcmcsamples/SnpEffects.mcmcsamples.bin": {
+          "bytes": 166992,
+          "sha256": "21c3bb97a5ba6aafc1d20166864639c51f1b605fb124d5b992dd83fdfab2ba16"
+        }
+      },
+      "8": {
+        "weights.covRes": {
+          "bytes": 47,
+          "sha256": "6b8f3957b1b3f69f3f5577a66a77a4d05fb43aadd7b330ffad8504ef28eae06b"
+        },
+        "weights.parRes": {
+          "bytes": 414,
+          "sha256": "42a677b98e4f58cbfa23a71bbfc5d8625f62d265434bb8480f2c3f68a2f96ce5"
+        },
+        "weights.snpRes": {
+          "bytes": 33405,
+          "sha256": "2c3053bc36f3a6d7b0d9e8af628ae4b778d82eabe4200213aa93d8854d70ee04"
+        },
+        "weights.mcmcsamples/CoreParameters.mcmcsamples.txt": {
+          "bytes": 1180118,
+          "sha256": "5ca2ea144cd153f5b5c625794870712b05c9fc443fa61b5bb2361faea28077d6"
+        },
+        "weights.mcmcsamples/CovEffects.mcmcsamples.txt": {
+          "bytes": 20000,
+          "sha256": "aa7e035ac5f29775076628e6fddd71a9edaa62e970002d633900babd63ea358f"
+        },
+        "weights.mcmcsamples/SnpEffects.mcmcsamples.bin": {
+          "bytes": 166992,
+          "sha256": "21c3bb97a5ba6aafc1d20166864639c51f1b605fb124d5b992dd83fdfab2ba16"
+        }
+      },
+      "9": {
+        "weights.covRes": {
+          "bytes": 47,
+          "sha256": "6b8f3957b1b3f69f3f5577a66a77a4d05fb43aadd7b330ffad8504ef28eae06b"
+        },
+        "weights.parRes": {
+          "bytes": 414,
+          "sha256": "42a677b98e4f58cbfa23a71bbfc5d8625f62d265434bb8480f2c3f68a2f96ce5"
+        },
+        "weights.snpRes": {
+          "bytes": 33405,
+          "sha256": "7fbd88ad46345ec4ce95d6dadc3619066c2bf7296e9d2f36a84cefc5011c3662"
+        },
+        "weights.mcmcsamples/CoreParameters.mcmcsamples.txt": {
+          "bytes": 1180118,
+          "sha256": "5ca2ea144cd153f5b5c625794870712b05c9fc443fa61b5bb2361faea28077d6"
+        },
+        "weights.mcmcsamples/CovEffects.mcmcsamples.txt": {
+          "bytes": 20000,
+          "sha256": "aa7e035ac5f29775076628e6fddd71a9edaa62e970002d633900babd63ea358f"
+        },
+        "weights.mcmcsamples/SnpEffects.mcmcsamples.bin": {
+          "bytes": 166992,
+          "sha256": "21c3bb97a5ba6aafc1d20166864639c51f1b605fb124d5b992dd83fdfab2ba16"
+        }
+      },
+      "10": {
+        "weights.covRes": {
+          "bytes": 47,
+          "sha256": "6b8f3957b1b3f69f3f5577a66a77a4d05fb43aadd7b330ffad8504ef28eae06b"
+        },
+        "weights.parRes": {
+          "bytes": 414,
+          "sha256": "42a677b98e4f58cbfa23a71bbfc5d8625f62d265434bb8480f2c3f68a2f96ce5"
+        },
+        "weights.snpRes": {
+          "bytes": 33405,
+          "sha256": "c0a14325e500c82ec38399f46cae2b642db8c5f507168e31249a42efecb04281"
+        },
+        "weights.mcmcsamples/CoreParameters.mcmcsamples.txt": {
+          "bytes": 1180118,
+          "sha256": "5ca2ea144cd153f5b5c625794870712b05c9fc443fa61b5bb2361faea28077d6"
+        },
+        "weights.mcmcsamples/CovEffects.mcmcsamples.txt": {
+          "bytes": 20000,
+          "sha256": "aa7e035ac5f29775076628e6fddd71a9edaa62e970002d633900babd63ea358f"
+        },
+        "weights.mcmcsamples/SnpEffects.mcmcsamples.bin": {
+          "bytes": 166992,
+          "sha256": "21c3bb97a5ba6aafc1d20166864639c51f1b605fb124d5b992dd83fdfab2ba16"
+        }
+      },
+      "11": {
+        "weights.covRes": {
+          "bytes": 47,
+          "sha256": "6b8f3957b1b3f69f3f5577a66a77a4d05fb43aadd7b330ffad8504ef28eae06b"
+        },
+        "weights.parRes": {
+          "bytes": 414,
+          "sha256": "42a677b98e4f58cbfa23a71bbfc5d8625f62d265434bb8480f2c3f68a2f96ce5"
+        },
+        "weights.snpRes": {
+          "bytes": 33405,
+          "sha256": "422a9e594cacaf65435f3fad8bea80baba09cf744dac902840632e33b8a09ebf"
+        },
+        "weights.mcmcsamples/CoreParameters.mcmcsamples.txt": {
+          "bytes": 1180118,
+          "sha256": "5ca2ea144cd153f5b5c625794870712b05c9fc443fa61b5bb2361faea28077d6"
+        },
+        "weights.mcmcsamples/CovEffects.mcmcsamples.txt": {
+          "bytes": 20000,
+          "sha256": "aa7e035ac5f29775076628e6fddd71a9edaa62e970002d633900babd63ea358f"
+        },
+        "weights.mcmcsamples/SnpEffects.mcmcsamples.bin": {
+          "bytes": 166992,
+          "sha256": "21c3bb97a5ba6aafc1d20166864639c51f1b605fb124d5b992dd83fdfab2ba16"
+        }
+      },
+      "12": {
+        "weights.covRes": {
+          "bytes": 47,
+          "sha256": "6b8f3957b1b3f69f3f5577a66a77a4d05fb43aadd7b330ffad8504ef28eae06b"
+        },
+        "weights.parRes": {
+          "bytes": 414,
+          "sha256": "42a677b98e4f58cbfa23a71bbfc5d8625f62d265434bb8480f2c3f68a2f96ce5"
+        },
+        "weights.snpRes": {
+          "bytes": 33405,
+          "sha256": "6bd30fe03f2dfeeb28c840300c7d8304a585ae5150560467b625a4203ff71bac"
+        },
+        "weights.mcmcsamples/CoreParameters.mcmcsamples.txt": {
+          "bytes": 1180118,
+          "sha256": "5ca2ea144cd153f5b5c625794870712b05c9fc443fa61b5bb2361faea28077d6"
+        },
+        "weights.mcmcsamples/CovEffects.mcmcsamples.txt": {
+          "bytes": 20000,
+          "sha256": "aa7e035ac5f29775076628e6fddd71a9edaa62e970002d633900babd63ea358f"
+        },
+        "weights.mcmcsamples/SnpEffects.mcmcsamples.bin": {
+          "bytes": 166992,
+          "sha256": "21c3bb97a5ba6aafc1d20166864639c51f1b605fb124d5b992dd83fdfab2ba16"
+        }
+      },
+      "13": {
+        "weights.covRes": {
+          "bytes": 47,
+          "sha256": "6b8f3957b1b3f69f3f5577a66a77a4d05fb43aadd7b330ffad8504ef28eae06b"
+        },
+        "weights.parRes": {
+          "bytes": 414,
+          "sha256": "42a677b98e4f58cbfa23a71bbfc5d8625f62d265434bb8480f2c3f68a2f96ce5"
+        },
+        "weights.snpRes": {
+          "bytes": 33405,
+          "sha256": "d260bb237ab7ade1d8c1068d6bcb92a32c9041b9c3f206e48288060857ad1e93"
+        },
+        "weights.mcmcsamples/CoreParameters.mcmcsamples.txt": {
+          "bytes": 1180118,
+          "sha256": "5ca2ea144cd153f5b5c625794870712b05c9fc443fa61b5bb2361faea28077d6"
+        },
+        "weights.mcmcsamples/CovEffects.mcmcsamples.txt": {
+          "bytes": 20000,
+          "sha256": "aa7e035ac5f29775076628e6fddd71a9edaa62e970002d633900babd63ea358f"
+        },
+        "weights.mcmcsamples/SnpEffects.mcmcsamples.bin": {
+          "bytes": 166992,
+          "sha256": "21c3bb97a5ba6aafc1d20166864639c51f1b605fb124d5b992dd83fdfab2ba16"
+        }
+      },
+      "14": {
+        "weights.covRes": {
+          "bytes": 47,
+          "sha256": "6b8f3957b1b3f69f3f5577a66a77a4d05fb43aadd7b330ffad8504ef28eae06b"
+        },
+        "weights.parRes": {
+          "bytes": 414,
+          "sha256": "42a677b98e4f58cbfa23a71bbfc5d8625f62d265434bb8480f2c3f68a2f96ce5"
+        },
+        "weights.snpRes": {
+          "bytes": 33405,
+          "sha256": "925b0df1c96b5f26c73f75ed02100ddf92c92b0c018226db23ab89ad03682609"
+        },
+        "weights.mcmcsamples/CoreParameters.mcmcsamples.txt": {
+          "bytes": 1180118,
+          "sha256": "5ca2ea144cd153f5b5c625794870712b05c9fc443fa61b5bb2361faea28077d6"
+        },
+        "weights.mcmcsamples/CovEffects.mcmcsamples.txt": {
+          "bytes": 20000,
+          "sha256": "aa7e035ac5f29775076628e6fddd71a9edaa62e970002d633900babd63ea358f"
+        },
+        "weights.mcmcsamples/SnpEffects.mcmcsamples.bin": {
+          "bytes": 166992,
+          "sha256": "21c3bb97a5ba6aafc1d20166864639c51f1b605fb124d5b992dd83fdfab2ba16"
+        }
+      },
+      "15": {
+        "weights.covRes": {
+          "bytes": 47,
+          "sha256": "6b8f3957b1b3f69f3f5577a66a77a4d05fb43aadd7b330ffad8504ef28eae06b"
+        },
+        "weights.parRes": {
+          "bytes": 414,
+          "sha256": "42a677b98e4f58cbfa23a71bbfc5d8625f62d265434bb8480f2c3f68a2f96ce5"
+        },
+        "weights.snpRes": {
+          "bytes": 33405,
+          "sha256": "2abdc812f773f07d59db426ee635729d354ba9e54016686ef610af1b59e52aba"
+        },
+        "weights.mcmcsamples/CoreParameters.mcmcsamples.txt": {
+          "bytes": 1180118,
+          "sha256": "5ca2ea144cd153f5b5c625794870712b05c9fc443fa61b5bb2361faea28077d6"
+        },
+        "weights.mcmcsamples/CovEffects.mcmcsamples.txt": {
+          "bytes": 20000,
+          "sha256": "aa7e035ac5f29775076628e6fddd71a9edaa62e970002d633900babd63ea358f"
+        },
+        "weights.mcmcsamples/SnpEffects.mcmcsamples.bin": {
+          "bytes": 166992,
+          "sha256": "21c3bb97a5ba6aafc1d20166864639c51f1b605fb124d5b992dd83fdfab2ba16"
+        }
+      },
+      "16": {
+        "weights.covRes": {
+          "bytes": 47,
+          "sha256": "6b8f3957b1b3f69f3f5577a66a77a4d05fb43aadd7b330ffad8504ef28eae06b"
+        },
+        "weights.parRes": {
+          "bytes": 414,
+          "sha256": "42a677b98e4f58cbfa23a71bbfc5d8625f62d265434bb8480f2c3f68a2f96ce5"
+        },
+        "weights.snpRes": {
+          "bytes": 33405,
+          "sha256": "99d71fffa5b07101bd156efe0fafcf5ee1dfeb8d4218114ea8ba4d0e3b6416e3"
+        },
+        "weights.mcmcsamples/CoreParameters.mcmcsamples.txt": {
+          "bytes": 1180118,
+          "sha256": "5ca2ea144cd153f5b5c625794870712b05c9fc443fa61b5bb2361faea28077d6"
+        },
+        "weights.mcmcsamples/CovEffects.mcmcsamples.txt": {
+          "bytes": 20000,
+          "sha256": "aa7e035ac5f29775076628e6fddd71a9edaa62e970002d633900babd63ea358f"
+        },
+        "weights.mcmcsamples/SnpEffects.mcmcsamples.bin": {
+          "bytes": 166992,
+          "sha256": "21c3bb97a5ba6aafc1d20166864639c51f1b605fb124d5b992dd83fdfab2ba16"
+        }
+      },
+      "17": {
+        "weights.covRes": {
+          "bytes": 47,
+          "sha256": "6b8f3957b1b3f69f3f5577a66a77a4d05fb43aadd7b330ffad8504ef28eae06b"
+        },
+        "weights.parRes": {
+          "bytes": 414,
+          "sha256": "42a677b98e4f58cbfa23a71bbfc5d8625f62d265434bb8480f2c3f68a2f96ce5"
+        },
+        "weights.snpRes": {
+          "bytes": 33405,
+          "sha256": "a83e468a19443033c56d66e0557029c82651ffb74e422b58066dd0cf430801f8"
+        },
+        "weights.mcmcsamples/CoreParameters.mcmcsamples.txt": {
+          "bytes": 1180118,
+          "sha256": "5ca2ea144cd153f5b5c625794870712b05c9fc443fa61b5bb2361faea28077d6"
+        },
+        "weights.mcmcsamples/CovEffects.mcmcsamples.txt": {
+          "bytes": 20000,
+          "sha256": "aa7e035ac5f29775076628e6fddd71a9edaa62e970002d633900babd63ea358f"
+        },
+        "weights.mcmcsamples/SnpEffects.mcmcsamples.bin": {
+          "bytes": 166992,
+          "sha256": "21c3bb97a5ba6aafc1d20166864639c51f1b605fb124d5b992dd83fdfab2ba16"
+        }
+      },
+      "18": {
+        "weights.covRes": {
+          "bytes": 47,
+          "sha256": "6b8f3957b1b3f69f3f5577a66a77a4d05fb43aadd7b330ffad8504ef28eae06b"
+        },
+        "weights.parRes": {
+          "bytes": 414,
+          "sha256": "42a677b98e4f58cbfa23a71bbfc5d8625f62d265434bb8480f2c3f68a2f96ce5"
+        },
+        "weights.snpRes": {
+          "bytes": 33405,
+          "sha256": "db8df1ee09dceb3eddb6b4e41d1a4a1065da602c51ddf12e04ad017a7e42b635"
+        },
+        "weights.mcmcsamples/CoreParameters.mcmcsamples.txt": {
+          "bytes": 1180118,
+          "sha256": "5ca2ea144cd153f5b5c625794870712b05c9fc443fa61b5bb2361faea28077d6"
+        },
+        "weights.mcmcsamples/CovEffects.mcmcsamples.txt": {
+          "bytes": 20000,
+          "sha256": "aa7e035ac5f29775076628e6fddd71a9edaa62e970002d633900babd63ea358f"
+        },
+        "weights.mcmcsamples/SnpEffects.mcmcsamples.bin": {
+          "bytes": 166992,
+          "sha256": "21c3bb97a5ba6aafc1d20166864639c51f1b605fb124d5b992dd83fdfab2ba16"
+        }
+      },
+      "19": {
+        "weights.covRes": {
+          "bytes": 47,
+          "sha256": "6b8f3957b1b3f69f3f5577a66a77a4d05fb43aadd7b330ffad8504ef28eae06b"
+        },
+        "weights.parRes": {
+          "bytes": 414,
+          "sha256": "42a677b98e4f58cbfa23a71bbfc5d8625f62d265434bb8480f2c3f68a2f96ce5"
+        },
+        "weights.snpRes": {
+          "bytes": 33405,
+          "sha256": "9f5b6c84132c5ccbddc5a4be47ea04285d50cc07342b44b9595207046ef71e74"
+        },
+        "weights.mcmcsamples/CoreParameters.mcmcsamples.txt": {
+          "bytes": 1180118,
+          "sha256": "5ca2ea144cd153f5b5c625794870712b05c9fc443fa61b5bb2361faea28077d6"
+        },
+        "weights.mcmcsamples/CovEffects.mcmcsamples.txt": {
+          "bytes": 20000,
+          "sha256": "aa7e035ac5f29775076628e6fddd71a9edaa62e970002d633900babd63ea358f"
+        },
+        "weights.mcmcsamples/SnpEffects.mcmcsamples.bin": {
+          "bytes": 166992,
+          "sha256": "21c3bb97a5ba6aafc1d20166864639c51f1b605fb124d5b992dd83fdfab2ba16"
+        }
+      },
+      "20": {
+        "weights.covRes": {
+          "bytes": 47,
+          "sha256": "6b8f3957b1b3f69f3f5577a66a77a4d05fb43aadd7b330ffad8504ef28eae06b"
+        },
+        "weights.parRes": {
+          "bytes": 414,
+          "sha256": "42a677b98e4f58cbfa23a71bbfc5d8625f62d265434bb8480f2c3f68a2f96ce5"
+        },
+        "weights.snpRes": {
+          "bytes": 33405,
+          "sha256": "048d25e0dddb4bd065a60db3b7a751fb4f7cb4be2c85ce3bb50013bb0716321b"
+        },
+        "weights.mcmcsamples/CoreParameters.mcmcsamples.txt": {
+          "bytes": 1180118,
+          "sha256": "5ca2ea144cd153f5b5c625794870712b05c9fc443fa61b5bb2361faea28077d6"
+        },
+        "weights.mcmcsamples/CovEffects.mcmcsamples.txt": {
+          "bytes": 20000,
+          "sha256": "aa7e035ac5f29775076628e6fddd71a9edaa62e970002d633900babd63ea358f"
+        },
+        "weights.mcmcsamples/SnpEffects.mcmcsamples.bin": {
+          "bytes": 166992,
+          "sha256": "21c3bb97a5ba6aafc1d20166864639c51f1b605fb124d5b992dd83fdfab2ba16"
+        }
+      },
+      "21": {
+        "weights.covRes": {
+          "bytes": 47,
+          "sha256": "6b8f3957b1b3f69f3f5577a66a77a4d05fb43aadd7b330ffad8504ef28eae06b"
+        },
+        "weights.parRes": {
+          "bytes": 414,
+          "sha256": "42a677b98e4f58cbfa23a71bbfc5d8625f62d265434bb8480f2c3f68a2f96ce5"
+        },
+        "weights.snpRes": {
+          "bytes": 33405,
+          "sha256": "631aa57153fa8789f9ef69aa07f946bfdeba81cff2aec187cd8b7a6555481fcb"
+        },
+        "weights.mcmcsamples/CoreParameters.mcmcsamples.txt": {
+          "bytes": 1180118,
+          "sha256": "5ca2ea144cd153f5b5c625794870712b05c9fc443fa61b5bb2361faea28077d6"
+        },
+        "weights.mcmcsamples/CovEffects.mcmcsamples.txt": {
+          "bytes": 20000,
+          "sha256": "aa7e035ac5f29775076628e6fddd71a9edaa62e970002d633900babd63ea358f"
+        },
+        "weights.mcmcsamples/SnpEffects.mcmcsamples.bin": {
+          "bytes": 166992,
+          "sha256": "21c3bb97a5ba6aafc1d20166864639c51f1b605fb124d5b992dd83fdfab2ba16"
+        }
+      },
+      "22": {
+        "weights.covRes": {
+          "bytes": 47,
+          "sha256": "6b8f3957b1b3f69f3f5577a66a77a4d05fb43aadd7b330ffad8504ef28eae06b"
+        },
+        "weights.parRes": {
+          "bytes": 414,
+          "sha256": "42a677b98e4f58cbfa23a71bbfc5d8625f62d265434bb8480f2c3f68a2f96ce5"
+        },
+        "weights.snpRes": {
+          "bytes": 33405,
+          "sha256": "3b3f92ab73fb7d062957b6fdb66f02483e2b9f03a2f2625a70cb73f4bbbfeadd"
+        },
+        "weights.mcmcsamples/CoreParameters.mcmcsamples.txt": {
+          "bytes": 1180118,
+          "sha256": "5ca2ea144cd153f5b5c625794870712b05c9fc443fa61b5bb2361faea28077d6"
+        },
+        "weights.mcmcsamples/CovEffects.mcmcsamples.txt": {
+          "bytes": 20000,
+          "sha256": "aa7e035ac5f29775076628e6fddd71a9edaa62e970002d633900babd63ea358f"
+        },
+        "weights.mcmcsamples/SnpEffects.mcmcsamples.bin": {
+          "bytes": 166992,
+          "sha256": "21c3bb97a5ba6aafc1d20166864639c51f1b605fb124d5b992dd83fdfab2ba16"
+        }
+      }
+    }
+  },
+  "all_scientific_files_equal_across_independent_original_production_and_replay": true,
+  "refusals": {
+    "strict_public_reference": {
+      "exit": 2,
+      "console": {
+        "bytes": 621,
+        "sha256": "9e65240d45ee7217d70167cc1fb345e1324ca5a44215c47fac90d0bdb939d5e3"
+      }
+    },
+    "missing_autosome_ld": {
+      "exit": 3,
+      "console": {
+        "bytes": 686,
+        "sha256": "e64131251d99e0839b7282920833e4421608a17fb4bf5f2eddcf93dae0e4410a"
+      }
+    },
+    "missing_runtime": {
+      "exit": 3,
+      "console": {
+        "bytes": 668,
+        "sha256": "2d8c58d839b8f056d72dffc3a45a50a4e16e139ab89d9075f751f791e6f99e32"
+      }
+    },
+    "existing_output": {
+      "exit": 2,
+      "console": {
+        "bytes": 634,
+        "sha256": "15289cf8b88b464fc00b3afab207a0f4acf2a3fd41a039742534563efbffa041"
+      }
+    }
+  },
+  "exact_chromosome_22_reference": true,
+  "all_22_real_chromosomes_validated": false,
+  "author_cohort_or_phenotype_used": false
+}

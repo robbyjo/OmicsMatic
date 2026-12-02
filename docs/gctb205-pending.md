@@ -6,7 +6,7 @@ The [full frozen-source census](literature/gctb205-source-audit/SOURCE-REVIEW.js
 
 | Paper | Reported operation | Version and remaining scope |
 |---|---|---|
-| P140 | SBayesR estimates educational-field SNP effects for Lifelines PGIs. | GCTB v2.05beta_Linux is explicitly reported; the extractor's original near-name version remains null. Exact UKB LD release, command and MCMC options remain unreported. Parental PGI/snipar adjustment is separate. |
+| P140 | SBayesR estimates educational-field SNP effects for Lifelines PGIs. | The article specifies GCTB v2.05beta_Linux. Its archived code identifies the banded UKB 10k HapMap3 sparse reference, chromosome-wise command, four-component priors and chain settings. The original extraction's near-name version remains null. Parental PGI/snipar adjustment is separate. [Source and workflow](gctb-sparse-tools.md). |
 | P141 | SBayesRC supplies common-variant weights, alongside PRS-CS, for combination with rare-variant scores. | Code availability links GCTB without an edition. Exact annotations, LD, command and release remain unreported. RareEffect/SAIGE-GENE+ gene selection, rare-variant estimation, burden comparisons and prediction modeling remain separate. |
 | P240 | SBayesR generates an MDD score from meta-analysis statistics. | Provider edition, LD release and command are unreported. Four other scores use PGS Catalog weights; PC residualization, Z scoring and phenome scans are separate. |
 | P105 | SBayesS estimates heritability, polygenicity and the MAF–effect-size relationship for PUD. | GCTB v2.0 is reported. This is a separate missed named model/use, retained as an unadmitted recovery candidate. It is not an existing SBayesR scoring membership. |
@@ -65,8 +65,9 @@ and actual restarted chains remain unadmitted, rather than silently substituted.
 The [annotated SBayesRC workflow](gctb-rc-tools.md) uses a separately declared
 2.5.5 runtime and a matched eigen reference. Its scoring profile checks every
 SNP weight and its original PIP semantics. The complete-parameter tutorial fit
-fails because one annotation standard deviation is undefined. Sparse R and
-source exclusions remain open. Review the three paper memberships individually
+fails because one annotation standard deviation is undefined. The
+[sparse R workflow](gctb-sparse-tools.md) uses the P140 authors' archived
+settings and records the reference and retained populations. Review the three paper memberships individually
 before guarded catalog admission.
 SBayesS recovery/reported2.0 needs its own explicit compatibility scope. Original
 raw near-name versions and all existing review bytes remain unchanged.

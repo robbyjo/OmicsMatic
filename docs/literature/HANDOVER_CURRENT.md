@@ -1,4 +1,34 @@
-# GCTB common-variant scoring handover (2026-12-02)
+# GCTB sparse SBayesR and annotated SBayesRC handover (2026-12-02)
+
+P140’s Zenodo code archive and the pinned GitHub script contain the same sparse
+SBayesR command. The authors fit ten educational fields by chromosome using
+GCTB 2.05beta, the UKB 10k HapMap3 banded reference, four mixture components
+and 10,000 iterations. The archived code identifies the command and reference
+that the primary-text extraction left unspecified. Use
+`org.jlinalg.cli.GctbSparseToolsCli` for the sparse fit with a prepared summary.
+[Source manifest](gctb205-sparse-validation/P140-SOURCES.json) ·
+[Commands, required inputs and scoring limits](../gctb-sparse-tools.md)
+
+**Warning.** On the complete public chromosome 22 LD reference and simulated
+summary, five trace rows have a mixture-count total one below the 16,734 fitted
+SNPs. The full-fit check fails. The explicit weights-only mode retains the
+original trace, lists each deficit, and verifies all SNP estimates against the
+posterior samples. The archived paper code omits its summary-preparation and
+weight-concatenation helpers. The software controls do not use Lifelines data.
+
+Both chromosome 22 reference files have verified GCS generations. The native
+LD product read all 31,103,176 entries and agreed with an independent
+calculation on every one of the 16,734 output values (maximum absolute
+difference 1.802 × 10⁻¹³).
+[Restore receipt](gctb205-sparse-validation/CHR22-GCS.json) ·
+[Operator check](gctb205-sparse-validation/LD-PRODUCT.json)
+
+Independent original fits, packaged runs and fresh replays had identical
+scientific files on the public chromosome 22 control and all 22 synthetic
+chromosomes. The latter retained 5,588 SNPs including 1,870 reversed allele
+pairs. Windows verified both saved runs and rejected altered weights and
+suppressed warnings. [Linux qualification](gctb205-sparse-validation/QUALIFICATION.json) ·
+[Windows checks](gctb205-sparse-validation/WINDOWS-CHECKS.json)
 
 P141 used annotated SBayesRC to obtain common-variant weights. Its reported
 GCTB edition is unknown. OmicsMatic offers GCTB 2.5.5 for this scoring operation
@@ -34,8 +64,8 @@ checks preserved the required runtime, 45 unrelated outer files, seven
 worktrees and four protected older files. [Linux receipt](gctb255-validation/LINUX-CLEANUP.json) ·
 [Windows receipt](gctb255-validation/WINDOWS-CLEANUP.json)
 
-Next, review sparse SBayesR evidence for P140/P240 and the remaining source
-exclusions before catalog admission. Treat P105's reported GCTB 2.0 SBayesS
+Next, integrate the P140 archived recipe and the distinct P141/P240 primary
+roles into the canonical inventory and review ledger. Treat P105's reported GCTB 2.0 SBayesS
 as a separate use. The current canonical total is 209 scoped families. This
 2.5.5 component adds no family count or historical paper replication.
 
