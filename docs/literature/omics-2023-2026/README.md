@@ -1,3 +1,17 @@
+# BayesSpace spatial clustering and subspot expression
+
+250 papers · 219 validated tool families (42 native, 177 upstream) · 2,385 reviewed uses · 397 pending uses · 228 missing labels.
+
+BayesSpace 1.5.1 fits joint Harmony-adjusted spatial clusters, six subspots per Visium spot and XGBoost expression predictions. Java computes sample-weighted module means from supplied scores and labels.
+
+**Warnings and required actions**
+
+Read WARNINGS.md. The temporal-cortex article and archived scripts use different iteration counts. Script 29 also attaches marker names in a different order from its flattened expression values. Check the profile and output labels. Skip upstream fits if the private R runtime is unavailable.
+
+[Command and comparison results](../../bayesspace.md)
+
+---
+
 # Space Ranger matrix processing and spatial software
 
 250 papers · 218 validated tool families (42 native, 176 upstream) · 2,385 reviewed uses · 397 pending uses · 229 missing labels.

@@ -43820,13 +43820,13 @@
     "name": "BayesSpace",
     "pattern": "(?<!\\w)BayesSpace(?!\\w)",
     "role": "Spatial clustering and subspot expression enhancement",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Spatially clustered module visualization; Joint spatial clustering of cortical samples; Subspot expression regression. Original software comparison pending.",
-    "implementation_source": null,
-    "implementation_scope": "Spatially clustered module visualization; Joint spatial clustering of cortical samples; Subspot expression regression. Original software comparison pending.",
-    "implementation_status": "missing",
-    "validation_note": "Study roles reviewed; execution pending.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/BayesSpaceCli.java",
+    "coverage_note": "BayesSpace 1.5.1 fits joint Harmony-adjusted spatial clusters, six subspots per Visium spot and XGBoost expression predictions. Java computes sample-weighted module means from supplied scores and labels.",
+    "implementation_source": "src/main/java/org/jlinalg/cli/BayesSpaceCli.java",
+    "implementation_scope": "BayesSpace 1.5.1 fits joint Harmony-adjusted spatial clusters, six subspots per Visium spot and XGBoost expression predictions. Java computes sample-weighted module means from supplied scores and labels.",
+    "implementation_status": "upstream-adapter-validated",
+    "validation_note": "Four direct upstream profiles and one native sample-weighting comparison used public human cortex counts. Full retrospective study execution remains open.",
     "paper_count": 3,
     "papers": [
       "P021",
@@ -43834,11 +43834,12 @@
       "P096"
     ],
     "paper_role_coverage": {
-      "P021": "The cluster label use is documented. This paragraph does not specify who fit the clustering model.",
-      "P085": "The joint clustering and anatomical selection remain pending.",
-      "P096": "The historical subspot model and gene-level comparisons remain pending."
+      "P021": "The Java module-means profile reproduces the two-stage mean from supplied spot scores, sample identities and domain labels. The notebook reuses the spatialDLPFC labels. Upstream per-module PC1 construction and the cohort visualizations remain separate.",
+      "P085": "The joint profiles reproduce the two slide-offset layouts, sample Harmony and archived candidate counts with upstream BayesSpace. The comparison used four human reference sections. The paper did not specify the BayesSpace release. Anatomical selection and original study specimens require independent review.",
+      "P096": "Both iteration profiles were compared with direct BayesSpace 1.5.1 on an adjacent patch of the released DH1a section. The adapter provides matrix-labelled gene predictions and a separately labelled reconstruction of script 29's positive-value export. A full four-section analysis remains open."
     },
-    "source_role_qualification": "docs/literature/visium-matrix/BAYESSPACE-SOURCE-ROLES.json"
+    "source_role_qualification": "docs/literature/bayesspace/SOURCE-ROLES.json",
+    "workflow_qualification": "docs/literature/bayesspace/QUALIFICATION.json"
   },
   {
     "id": "bin2cell",

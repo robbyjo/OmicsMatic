@@ -1,0 +1,160 @@
+{
+  "edition": "1.5.1",
+  "upstream_commit": "cd2c155f457b3bf05986b2961fa8f4d2937769fe",
+  "xgboost": "1.7.6.1",
+  "harmony": "1.2.3",
+  "R": "4.3",
+  "public_study": "GSE280570",
+  "selection": "96 centrally located spots from each of DH1a, DH2a, DH3a and DH4a. Both subspot fits used only the 96 DH1a spots. Joint mouse-layout controls used human study counts. The twelve-image grid control preserves four biological sample IDs.",
+  "profiles": {
+    "joint-human": {
+      "spots": 384,
+      "cluster_counts": [
+        "q5",
+        "q6",
+        "q7",
+        "q8",
+        "q9",
+        "q10"
+      ],
+      "labels_compared": 2304,
+      "harmony_components": 50,
+      "maximum_harmony_difference": 4.973799150320701e-14
+    },
+    "joint-mouse": {
+      "spots": 384,
+      "cluster_counts": [
+        "q15",
+        "q10",
+        "q20"
+      ],
+      "labels_compared": 1152,
+      "harmony_components": 50,
+      "maximum_harmony_difference": 4.973799150320701e-14
+    },
+    "subspot-script": {
+      "spots": 96,
+      "subspots": 576,
+      "genes": 9,
+      "predictions_compared": 5184,
+      "spot_pc_difference": 4.973799150320701e-14,
+      "subspot_pc_difference": 4.973799150320701e-14,
+      "coordinate_difference": 4.092726157978177e-12,
+      "expression_difference": 3.774758283725532e-15,
+      "positive_values": 4867,
+      "positive_values_with_script29_label_mismatch": 4328
+    },
+    "subspot-paper": {
+      "spots": 96,
+      "subspots": 576,
+      "genes": 9,
+      "predictions_compared": 5184,
+      "spot_pc_difference": 4.973799150320701e-14,
+      "subspot_pc_difference": 4.973799150320701e-14,
+      "coordinate_difference": 4.092726157978177e-12,
+      "expression_difference": 4.6629367034256575e-15,
+      "positive_values": 4436,
+      "positive_values_with_script29_label_mismatch": 3945
+    }
+  },
+  "module_means": {
+    "score_rows": 768,
+    "sample_means": 22,
+    "cluster_means": 14,
+    "max_abs_sample_difference": 3.608224830031759e-16,
+    "max_abs_cluster_difference": 2.220446049250313e-16
+  },
+  "offset_grids": {
+    "joint-human": {
+      "checked_spots": 384,
+      "technical_images": 12,
+      "biological_batches": 4,
+      "occupied_grid_rows": 3,
+      "all_offsets_matched": true
+    },
+    "joint-mouse": {
+      "checked_spots": 384,
+      "technical_images": 12,
+      "biological_batches": 4,
+      "occupied_grid_rows": 2,
+      "all_offsets_matched": true
+    }
+  },
+  "classic_visium": {
+    "spots": 96,
+    "subspots": 576,
+    "genes": 9,
+    "predictions_compared": 5184,
+    "spot_pc_difference": 4.973799150320701e-14,
+    "subspot_pc_difference": 4.973799150320701e-14,
+    "coordinate_difference": 4.092726157978177e-12,
+    "expression_difference": 3.774758283725532e-15,
+    "positive_values": 4867,
+    "positive_values_with_script29_label_mismatch": 4328
+  },
+  "fresh_install_verified": true,
+  "study_iteration_difference": {
+    "spots": 96,
+    "subspots": 576,
+    "predictions": 5184,
+    "spot_adjusted_Rand": 0.38117662275054826,
+    "subspot_adjusted_Rand": 0.021695601960819946,
+    "median_absolute_prediction_difference": 0.04538191482424736,
+    "max_absolute_prediction_difference": 0.9046246837824583,
+    "expression_values_switching_positive": 661
+  },
+  "iteration_profiles": {
+    "joint-human": {
+      "iterations": 5000,
+      "burn": 1000
+    },
+    "joint-mouse": {
+      "iterations": 5000,
+      "burn": {
+        "q15": 1000,
+        "q10": 500,
+        "q20": 500
+      }
+    },
+    "subspot-script": {
+      "iterations": 10000,
+      "burn": 1000
+    },
+    "subspot-paper": {
+      "iterations": 100000,
+      "burn": 10000
+    }
+  },
+  "jar_sha256": "8d63dde975a59d935e20ff4401ef198c3cd78769552538f9caa16c0268b05bf0",
+  "java_tests": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "controls_sha256": {
+    "controls/DH1a.rds": "be1234ede89d3273381244fe4d16bba9c21a65dbc9b7455afcc0b58706754b9c",
+    "controls/joint.rds": "c5f036ce0174b4e7f1b1dfc548a17f707f643fef2151e2fa73e253fc9c1bc1f0",
+    "controls/spot-selection.tsv": "4a2aef6e4fdb36313158a81119e7a9fd2e9ad65e7816d521a7a01cee5f7c373a"
+  },
+  "source_sha256_lf": {
+    "src/main/java/org/jlinalg/cli/BayesSpaceCli.java": "f05d2c5f72dff73a0a14164211a4632b28c44b2205d2180169bc93bd7d1e0899",
+    "src/main/java/org/jlinalg/cli/SpatialModuleMeans.java": "e9b346ea5658814d45e7c42a53ce9cbb3bf94175fc420aeb13f20640bc62d046",
+    "src/main/resources/org/jlinalg/omics/bayesspace.R": "dbf4ff38e88091682164fe5b08186e0aed74dfaa9f2f522ebd4fe0b8cefba5ef",
+    "tools/literature/bayesspace/check_fit.R": "67504203c5a65306db6978070c9265907fb20f547f4b23e0edc80d42ebe2628d",
+    "tools/literature/bayesspace/check_module_means.R": "df7d2621f1edd4ad56cbd4544b33309346de06c5a1365cf5167ac56dfb2b98e1",
+    "tools/literature/bayesspace/check_offsets.R": "5140076dc1766c33d3998e2d2da5be08d538234247b5ca6921c9dd3d458645f2",
+    "tools/literature/bayesspace/check_visium_input.R": "c431730ec7eb45bbf028db6109852b84edb4fb00004afda8502290424be75b90",
+    "tools/literature/bayesspace/compare_iterations.R": "561f0c29196ca99cde4d10c2e9bb8f712986ca659570c852cd40150ac100755e",
+    "tools/literature/bayesspace/install.py": "204af23ae61e140887b3a8231fcb282e9e6cbf511d95ba42d2b8e85c7194598b",
+    "tools/literature/bayesspace/linux-64.lock": "4cb3860a63ef6e598a59dc7c4001073257a4195172559796527af00dd2866287",
+    "tools/literature/bayesspace/reference_fits.R": "80383d4f88bc066e1a007117a02e1b0adfdbdac532d63aeb39e56b8d2e5cb575",
+    "tools/literature/bayesspace/study_controls.R": "83d69e3700b80572c940c70c1e8fcef4111507ff0f8c9917528ae98dba165c44",
+    "tools/literature/bayesspace/study_sources.py": "823dbd389f6df2cafd56c05c4f37fc224ecf2e5ff4a93be82e6f8e8193574573"
+  },
+  "status_controls": {
+    "missing_R_executable": 3,
+    "duplicate_spot": 2,
+    "inapplicable_profile_option": 2
+  }
+}

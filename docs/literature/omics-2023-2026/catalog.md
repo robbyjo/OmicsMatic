@@ -1,3 +1,17 @@
+# BayesSpace spatial clustering and subspot expression
+
+250 papers · 219 validated tool families (42 native, 177 upstream) · 2,385 reviewed uses · 397 pending uses · 228 missing labels.
+
+BayesSpace 1.5.1 fits joint Harmony-adjusted spatial clusters, six subspots per Visium spot and XGBoost expression predictions. Java computes sample-weighted module means from supplied scores and labels.
+
+**Warnings and required actions**
+
+Read WARNINGS.md. The temporal-cortex article and archived scripts use different iteration counts. Script 29 also attaches marker names in a different order from its flattened expression values. Check the profile and output labels. Skip upstream fits if the private R runtime is unavailable.
+
+[Command and comparison results](../../bayesspace.md)
+
+---
+
 # Space Ranger matrix processing and spatial software
 
 250 papers · 218 validated tool families (42 native, 176 upstream) · 2,385 reviewed uses · 397 pending uses · 229 missing labels.
@@ -1237,7 +1251,7 @@ Nature · 2026-09-23 · [DOI](https://doi.org/10.1038/s41586-026-10271-7) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BayesSpace | Averaged each module's spot-level PC1 score over nine BayesSpace-defined spatial clusters for visualization. | Methods / Validation of traDEG modules with spatial transcriptomics |
+| BayesSpace | Loaded nine published spatial domain labels, averaged module PC1 within each sample and domain, then averaged the available sample means within each domain. | Methods / Validation of traDEG modules with spatial transcriptomics |
 | Enrichr | Gene-set enrichment. | Methods / Age-associated transcriptomic changes |
 | Harmony | The authors describe Harmony 0.1 during atlas integration. In a separate Pegasus step they called pg.run_harmony on regressed PCs, grouped by Source, with 20 maximum iterations and 30 retained components. | Methods / Preprocessing of the snRNA-seq dataset / Data integration |
 | Leiden | Grouped observations into communities using a neighborhood graph. | Methods / Preprocessing of the snRNA-seq dataset / Data integration |
@@ -2469,7 +2483,7 @@ Nature Genetics · 2024-11-22 · [DOI](https://doi.org/10.1038/s41588-024-01961-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BayesSpace | Offset coordinates across slides, ran spatialPreprocess, applied Harmony by sample and selected nine human and fifteen mouse clusters after comparing anatomy. | Methods / ST clustering analysis |
+| BayesSpace | Offset slides in a grid, computed 50 PCs, corrected by sample with Harmony and selected nine human and fifteen mouse spatial clusters by anatomy. The archived human script tests five through ten clusters. Mouse code explicitly fits fifteen, ten and twenty. | Methods / ST clustering analysis |
 | Loupe Browser | Used the Loupe image alignment tool to identify Visium spots intersecting tissue in fluorescence images. | Methods / Preprocessing gene expression data |
 | CellBender | Quantified and corrected ambient RNA with CellBender 0.2.0 remove-background in Parse-derived snRNA-seq count matrices; also corrected ambient RNA per sample while uniformly reprocessing three published datasets quantified with kallisto bustools. | Methods / Preprocessing gene expression data |
 | CellChat | Used CellChat1.1.3 and CellChatDB.human on normalized single-cell expression with cell-type/CellTrek-region annotations, removing groups with fewer than30 cells. Separate condition objects underwent overexpression selection, PPI projection, communication inference/filtering, pathway aggregation and centrality, followed by merged functional/structural similarity, information-flow comparisons, mapped ligand/receptor differential expression and bubble plots. Extended Data Figure7d also requires joint functional pathway embedding and clustering. | Methods / Cell–cell signaling analysis |
@@ -2708,7 +2722,7 @@ Nature Genetics · 2024-11-20 · [DOI](https://doi.org/10.1038/s41588-024-01990-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BayesSpace | Used regression to project higher-resolution principal components into gene expression. The model used seven PCs, eight clusters, 100,000 iterations and a 10,000-iteration burn-in. | Methods / BayesSpace analysis of Visium datasets |
+| BayesSpace | Used seven PCs and eight clusters to infer six subspots per Visium spot, then fit gene-specific XGBoost models. The paper reports 100000 iterations and 10000 burn-in. Both archived scripts use 10000 and 1000 across four samples. | Methods / BayesSpace analysis of Visium datasets |
 | Loupe Browser | Used the Loupe 4.0 wizard on H&E images before cortical Visium counting. | Methods / Visium read alignment and gene expression quantification |
 | cell2location | Spatial cell-type deconvolution. | Methods / cell2location analysis of Visium datasets |
 | Cell Ranger | Used Cell Ranger count v6.1.1 to align snRNA FASTQs to GRCh38, quantify gene expression with introns included and automatically filter very low-UMI background barcodes. | Methods / snRNA-seq read alignment and gene expression quantification |

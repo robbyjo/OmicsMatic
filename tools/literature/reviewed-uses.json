@@ -43566,26 +43566,28 @@
       "doi": "10.1038/s41586-026-10271-7",
       "tool_id": "bayesspace",
       "evidence_paragraph_sha256": "5aa9493f65b936dcc31b70f5f3f74e09d0a16c3554bc2fde5c373cd8a3212944",
-      "use_summary": "Averaged each module's spot-level PC1 score over nine BayesSpace-defined spatial clusters for visualization.",
-      "implementation_scope_note": "The cluster label use is documented. This paragraph does not specify who fit the clustering model.",
-      "supporting_evidence": []
+      "use_summary": "Loaded nine published spatial domain labels, averaged module PC1 within each sample and domain, then averaged the available sample means within each domain.",
+      "implementation_scope_note": "The Java module-means profile reproduces the two-stage mean from supplied spot scores, sample identities and domain labels. The notebook reuses the spatialDLPFC labels. Upstream per-module PC1 construction and the cohort visualizations remain separate.",
+      "supporting_evidence": [],
+      "study_code_evidence": "docs/literature/bayesspace/STUDY-SOURCES.json"
     },
     {
       "pmcid": "PMC11631771",
       "doi": "10.1038/s41588-024-01961-x",
       "tool_id": "bayesspace",
       "evidence_paragraph_sha256": "eb39cb504d1694f30ca613ec44b0612f100b5911f62e88102faf0304c75dd761",
-      "use_summary": "Offset coordinates across slides, ran spatialPreprocess, applied Harmony by sample and selected nine human and fifteen mouse clusters after comparing anatomy.",
-      "implementation_scope_note": "The joint clustering and anatomical selection remain pending.",
-      "supporting_evidence": []
+      "use_summary": "Offset slides in a grid, computed 50 PCs, corrected by sample with Harmony and selected nine human and fifteen mouse spatial clusters by anatomy. The archived human script tests five through ten clusters. Mouse code explicitly fits fifteen, ten and twenty.",
+      "implementation_scope_note": "The joint profiles reproduce the two slide-offset layouts, sample Harmony and archived candidate counts with upstream BayesSpace. The comparison used four human reference sections. The paper did not specify the BayesSpace release. Anatomical selection and original study specimens require independent review.",
+      "supporting_evidence": [],
+      "study_code_evidence": "docs/literature/bayesspace/STUDY-SOURCES.json"
     },
     {
       "pmcid": "PMC11631765",
       "doi": "10.1038/s41588-024-01990-6",
       "tool_id": "bayesspace",
       "evidence_paragraph_sha256": "b5b75d7c8a9a7890c60bb1e11280a6387c6e3a8c2cbe8afa103f20194873ce52",
-      "use_summary": "Used regression to project higher-resolution principal components into gene expression. The model used seven PCs, eight clusters, 100,000 iterations and a 10,000-iteration burn-in.",
-      "implementation_scope_note": "The historical subspot model and gene-level comparisons remain pending.",
+      "use_summary": "Used seven PCs and eight clusters to infer six subspots per Visium spot, then fit gene-specific XGBoost models. The paper reports 100000 iterations and 10000 burn-in. Both archived scripts use 10000 and 1000 across four samples.",
+      "implementation_scope_note": "Both iteration profiles were compared with direct BayesSpace 1.5.1 on an adjacent patch of the released DH1a section. The adapter provides matrix-labelled gene predictions and a separately labelled reconstruction of script 29's positive-value export. A full four-section analysis remains open.",
       "supporting_evidence": [
         {
           "section": "Results / Enriched developmental gene expression in pediatric samples",
@@ -43593,7 +43595,8 @@
           "matched_text": "BayesSpace",
           "paragraph_sha256": "bdc79e08ed8025bfc38f1a65109985d17fea9b66db4af5b4c5d7863c6e6d63b8"
         }
-      ]
+      ],
+      "study_code_evidence": "docs/literature/bayesspace/STUDY-SOURCES.json"
     },
     {
       "pmcid": "PMC12823425",

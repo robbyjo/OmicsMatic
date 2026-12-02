@@ -1,3 +1,17 @@
+# BayesSpace spatial clustering and subspot expression
+
+250 papers · 219 validated tool families (42 native, 177 upstream) · 2,385 reviewed uses · 397 pending uses · 228 missing labels.
+
+BayesSpace 1.5.1 fits joint Harmony-adjusted spatial clusters, six subspots per Visium spot and XGBoost expression predictions. Java computes sample-weighted module means from supplied scores and labels.
+
+**Warnings and required actions**
+
+Read WARNINGS.md. The temporal-cortex article and archived scripts use different iteration counts. Script 29 also attaches marker names in a different order from its flattened expression values. Check the profile and output labels. Skip upstream fits if the private R runtime is unavailable.
+
+[Command and comparison results](../../bayesspace.md)
+
+---
+
 # Space Ranger matrix processing and spatial software
 
 250 papers · 218 validated tool families (42 native, 176 upstream) · 2,385 reviewed uses · 397 pending uses · 229 missing labels.
@@ -832,7 +846,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | --- | ---: | --- | --- |
 | StarDist | 4 | missing | Custom three-dimensional nuclei segmentation; HD and multiplex-image nuclear segmentation; Nuclear segmentation within bin2cell; Nuclear classification in confocal images. Original software comparison pending. |
 | bin2cell | 2 | missing | Visium HD bin-to-cell reconstruction; Mouse adrenal HD bin assignment. Original software comparison pending. |
-| BayesSpace | 3 | missing | Spatially clustered module visualization; Joint spatial clustering of cortical samples; Subspot expression regression. Original software comparison pending. |
+| BayesSpace | 3 | upstream-adapter-validated | BayesSpace 1.5.1 fits joint Harmony-adjusted spatial clusters, six subspots per Visium spot and XGBoost expression predictions. Java computes sample-weighted module means from supplied scores and labels. |
 | VisiumStitcher | 1 | missing | Affine stitching of three hindlimb capture areas. Original software comparison pending. |
 | LoupeR | 1 | missing | Loupe file creation. Original software comparison pending. |
 | Loupe Browser | 5 | missing | Manual spinal-cord spot annotation; Tissue masking and HD image registration; Fluorescence-guided tissue spot selection; Visium Manual Alignment Wizard; Biopsy-specific spot export. Original software comparison pending. |
