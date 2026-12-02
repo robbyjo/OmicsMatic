@@ -1,4 +1,4 @@
-# Current checkpoint: Azimuth original RNA and marker roles qualified (2026-12-02)
+# Current checkpoint: original GCTB R-eigen component qualified; family pending (2026-12-02)
 
 The full250-paper goal remains active and incomplete. Current catalog authority
 is `tools/literature/azimuth_workflow_catalog.py`:209 scoped families (38native,
@@ -82,7 +82,7 @@ protected older files. No software outputs were archived as study evidence.
 Rebuild published source and restore exact generation-pinned references to NEW
 paths to rerun; actual user-study producing JARs/results remain distinct.
 
-**Active family: GCTB/SBayesR/RC implementation.** Read
+**Active family: GCTB/SBayesR/RC implementation, still unadmitted.** Read
 [exact remaining work and warnings](../gctb205-pending.md). The complete250-XML
 census verifies three current R/RC memberships and a separate missed SBayesS
 use in P105; no reviews, observations or family are admitted. P140 reports
@@ -97,7 +97,7 @@ and [API/limits](../gctb205-native-samples.md). Three dense negative-zero signs
 are absent from the sparse stream; NaN payloads are not compared. Whole-record
 tail deletion/chain completion and SNP-column/LD binding cannot be proved by
 that stream. RC's separate original PIP is not empirical nonzero probability.
-No model fitting, dense parameter auditing, family or review credit follows.
+The native helper alone grants no model, family or review credit.
 
 Private original2.05beta provider:
 `/home/joehanesr/.cache/omicsmatic/gctb205-20261202`, executable SHA256
@@ -105,30 +105,47 @@ feab142dccf914a992ad832c8111bc74980ee15d8b8861ae17c86023cff2fe7d.
 Its MIT source archive/33 files are locked. Invalid `--help` returns0 plus a
 normal finished footer while emitting an error: require semantic/error and
 complete-output gates. Shared libraries and WSL remain unchanged.
-All eight immutable tutorial references (378 individuals/15938 SNPs) have exact
-GCS generations and full readback under the approved prefix; see TUTORIAL-
-REFERENCE-LOCK/GCS.json in gctb205-source-audit. Local active source references:
-provider `tutorial-reference-v1/files`; no filtering, simulation or LD/model runs.
-Original tutorial uses an explicit MAF>=0.01 step; preserve its complete source
-population/selection and do not manually downsample. BEDMatrix is absent;
-prepare any control-only dependency in a NEW private library if needed, without
-changing R/Azimuth or system providers. Actual analysis need not depend on R.
+All eight original tutorial references and60 complete derived reference files
+have exact GCS generations/full SHA256/MD5/CRC32C readback under the approved
+prefix; see TUTORIAL-REFERENCE and TUTORIAL-DERIVED-REFERENCE LOCK/GCS receipts
+in gctb205-source-audit. Derived files total79259681bytes. Restore exact
+`URI#GENERATION` objects to NEW paths and verify every SHA256/size. Source URLs
+on derived entries identify derivation code, not direct payload downloads.
+No installed runtime/library or model-fit traces were exported.
 
-Current workspace `build/tool-audit-974` retains the source archive, unique setup
-helpers and one active compiler/JAR build for continued whole-workflow work.
-Current native-only JAR:245771906bytes, SHA256
-32647db25dc9eada202c172eba912e7247b4bafbc615228e970791c306da32e3.
-Native component cleanup after publication is complete: Linux removed two C++
-work directories (1144683 logical bytes;2367488 measured gain); Windows removed
-eight explicit logs/probe/report targets (318869 logical;348160 measured gain).
-See NATIVE-LINUX/WINDOWS-CLEANUP.json in gctb205-source-audit. No process was
-stopped; exact fixtures, active full tutorial inputs, providers and all protected
-work remain. Keep only the current build for active whole-workflow work; retire
-it when superseded. Full GCTB end-of-feature cleanup remains pending.
-Next: implement the full standalone original workflow, whole model contracts,
-all controls/fresh replay, guarded source/candidate recovery/catalog admission,
-publication and full per-feature cleanup. Preserve current209-family authority,
-all prior reviews/raw fields,45 outer edits, seven worktrees and protected files.
+The unchanged tutorial chunks ran on all378 subjects; original MAF>=0.01
+selection retained15878/excluded60 of15938 SNPs. Separate private control-only
+BEDMatrix2.0.4/crochet2.3.0 setup preserved R/Azimuth/system providers. Original
+sparse/block/eigen LD and explicit summary imputation completed. No manual
+subsampling/repair occurred. See TUTORIAL-PREPARED-INPUTS/TUTORIAL-LD-PREPARED.
+Six independent model attempts include five failures: negative-variance sparse
+R/robust R, incomplete-summary eigen R/RC memory-corruption aborts, and imputed
+RC zero-SNP-effect failure including original restart. Only imputed R-eigen
+completed; crashes' root cause is not established. Retain ORIGINAL-CONTROL-ATTEMPTS.
+
+Standalone `org.jlinalg.cli.GctbToolsCli` now runs/binds/verifies/replays the
+qualified one-thread/single-chain/default-prior/scaled R-eigen profile only.
+Read [commands and prominent recovery actions](../gctb-tools.md) and
+[qualification](gctb205-source-audit/R-EIGEN-WORKFLOW-QUALIFICATION.json).
+Final245832639-byte JAR SHA256
+6ab6a2794f8a2cc183e0db6eefd0fed464f32350ddff06f6d4cb246b40aedd12:
+complete original production plus fresh replay, all7 scientific files and3
+native files byte-identical; all7 scientific files also match the independent
+original baseline. Per job:15938SNPs/26blocks/4781400 sampled cells/1696155
+sparse records/186000 full-iteration parameter cells/79690 final numeric values.
+Windows identical-JAR portable verification,7 JUnit tests,5 actual Linux
+prerequisite/profile/input/capacity/owned-timeout refusals and6 native corruption
+refusals after test-only hash resealing pass. One dense omitted negative-zero
+sign remains unrecoverable; raw tokens remain captured. Parameter summaries,
+LD decomposition, convergence and biology are not independently validated.
+
+Next: resolve RC with an explicit separate provider/control and separate PIP
+semantics; qualify sparse R/source exclusions; review three existing paper
+memberships before guarded family/catalog admission. SBayesS2.0 recovery is
+separate. Keep current209-family authority and all prior reviews/raw fields.
+Current R-component cleanup follows publication; remove obsolete software
+builds/controls and verified inactive reference copies, preserve required
+provider, unique source,45 outer edits, seven worktrees and protected files.
 
 The previous minfi feature cleanup below is complete and must not be repeated.
 Old PID snapshots in historical checkpoints never authorize process actions.

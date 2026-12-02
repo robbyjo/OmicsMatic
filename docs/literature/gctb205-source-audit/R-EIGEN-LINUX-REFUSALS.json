@@ -1,0 +1,68 @@
+{
+  "status": "PASS_ACTUAL_LINUX_PREREQUISITE_PROFILE_POPULATION_CAPACITY_AND_TIMEOUT_REFUSALS",
+  "cases": [
+    {
+      "case": "missing-runtime",
+      "exit": 3,
+      "status": "SKIP3",
+      "failure": "org.jlinalg.cli.GctbWorkflowRuntime$Unavailable: Original GCTB runtime binding is missing; separately prepare/bind the exact permitted executable",
+      "completed": false,
+      "original_process_started": false,
+      "owned_processes": [],
+      "stdout_bytes": 0,
+      "stderr_bytes": 2524
+    },
+    {
+      "case": "pending-RC",
+      "exit": 3,
+      "status": "SKIP3",
+      "failure": "org.jlinalg.cli.GctbWorkflowRuntime$Unavailable: Only the complete original R-eigen single-chain workflow is currently qualified. RC, S and sparse workflows remain pending; no model/LD substitution.",
+      "completed": false,
+      "original_process_started": false,
+      "owned_processes": [],
+      "stdout_bytes": 0,
+      "stderr_bytes": 2577
+    },
+    {
+      "case": "incomplete-summary",
+      "exit": 3,
+      "status": "SKIP3",
+      "failure": "org.jlinalg.cli.GctbWorkflowRuntime$Unavailable: Low-rank workflow requires every LD SNP in the supplied effective summary. Run the permitted original --impute-summary step explicitly when appropriate, retain its original and imputed files, then retry NEW output; no Java padding or implicit imputation.",
+      "completed": false,
+      "original_process_started": false,
+      "owned_processes": [],
+      "stdout_bytes": 0,
+      "stderr_bytes": 2682
+    },
+    {
+      "case": "member-capacity",
+      "exit": 2,
+      "status": "FAIL2",
+      "failure": "java.io.IOException: Nonregular or oversized Nextflow file: /home/joehanesr/.cache/omicsmatic/gctb205-20261202/summary-imputation-v1/imputed.imputed.ma",
+      "completed": false,
+      "original_process_started": false,
+      "owned_processes": [],
+      "stdout_bytes": 0,
+      "stderr_bytes": 2532
+    },
+    {
+      "case": "owned-timeout",
+      "exit": 2,
+      "status": "FAIL2",
+      "failure": "java.io.IOException: Original GCTB worker timed out;owned root and observed children are being closed",
+      "completed": false,
+      "original_process_started": true,
+      "owned_processes": [
+        {
+          "pid": 2087457,
+          "same_identity_alive": false,
+          "start": "2026-12-02T12:23:42.990Z"
+        }
+      ],
+      "stdout_bytes": 0,
+      "stderr_bytes": 2482
+    }
+  ],
+  "new_family_credit": 0,
+  "whole_goal_complete": false
+}

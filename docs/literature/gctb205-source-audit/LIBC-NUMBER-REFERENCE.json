@@ -1,0 +1,105 @@
+{
+  "source": "Actual unmodified platform libc atof followed by float32 assignment",
+  "platform": "Linux-6.17.0-1010-gcp-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "libc": [
+    "glibc",
+    "2.39"
+  ],
+  "locale": "C",
+  "generator": {
+    "bytes": 1340,
+    "sha256": "e4ed5a89ff2b599110bab94539222165ad8aac4bd2eb87ca403a2a5752b3e997"
+  },
+  "cases": [
+    {
+      "token": "0",
+      "float32_bits_hex": "00000000"
+    },
+    {
+      "token": "-0",
+      "float32_bits_hex": "80000000"
+    },
+    {
+      "token": "0.066138",
+      "float32_bits_hex": "3d87735c"
+    },
+    {
+      "token": "1.23456789",
+      "float32_bits_hex": "3f9e0652"
+    },
+    {
+      "token": "NA",
+      "float32_bits_hex": "00000000"
+    },
+    {
+      "token": "-NA",
+      "float32_bits_hex": "00000000"
+    },
+    {
+      "token": "1e-3junk",
+      "float32_bits_hex": "3a83126f"
+    },
+    {
+      "token": "1e+",
+      "float32_bits_hex": "3f800000"
+    },
+    {
+      "token": "0x1.8p2",
+      "float32_bits_hex": "40c00000"
+    },
+    {
+      "token": "-0x1.8",
+      "float32_bits_hex": "bfc00000"
+    },
+    {
+      "token": "0x",
+      "float32_bits_hex": "00000000"
+    },
+    {
+      "token": "inf",
+      "float32_bits_hex": "7f800000"
+    },
+    {
+      "token": "-Infinity",
+      "float32_bits_hex": "ff800000"
+    },
+    {
+      "token": "NaN",
+      "float32_bits_hex": "7fc00000"
+    },
+    {
+      "token": "-nan(payload)",
+      "float32_bits_hex": "ffc00000"
+    },
+    {
+      "token": "1e400",
+      "float32_bits_hex": "7f800000"
+    },
+    {
+      "token": "-1e-400",
+      "float32_bits_hex": "80000000"
+    },
+    {
+      "token": "+",
+      "float32_bits_hex": "00000000"
+    },
+    {
+      "token": ".5x",
+      "float32_bits_hex": "3f000000"
+    },
+    {
+      "token": "123,456",
+      "float32_bits_hex": "42f60000"
+    },
+    {
+      "token": "0x1p",
+      "float32_bits_hex": "3f800000"
+    },
+    {
+      "token": "0x1.2p-3tail",
+      "float32_bits_hex": "3e100000"
+    }
+  ],
+  "scope": "Hexadecimal 32-bit words. C-locale prefix conversion only; no full GWAS reader or Bayesian model executed. NaN payload/sign not portable."
+}

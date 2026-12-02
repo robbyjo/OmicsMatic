@@ -1,0 +1,20 @@
+{
+  "status": "FAIL2_WRAPPER_TUTORIAL_WORKING_DIRECTORY_LAYOUT",
+  "upstream_GCTB_model_executed": false,
+  "original_tutorial_patched": false,
+  "input_data_repaired_or_subsampled": false,
+  "script": {
+    "bytes": 4354,
+    "sha256": "38c2628dfd3ffc38b88a51911e8175cb40dd2b91b0becbb054005bd50abb4bd1"
+  },
+  "helper": {
+    "bytes": 9317,
+    "sha256": "75e988ee34484f272adc64647a6bee5ec43d1a35b9f97287de96eb0150ce970c"
+  },
+  "original_stdout": "",
+  "original_stderr": "Error in file(file, \"rt\") : cannot open the connection\nCalls: read.table -> file\nIn addition: Warning message:\nIn file(file, \"rt\") :\n  cannot open file 'tutorial/data/1000G_eur_chr22.fam': No such file or directory\nExecution halted\n",
+  "cause": "Initial wrapper ran from the wrong cwd; original first chunk chooses relative tutorial/data or data from getwd(). Existing complete source files were supplied in a different layout.",
+  "correction": "Use NEW control paths with cwd basename tutorial and original data/results subdirectories. Keep every original tutorial chunk unchanged and reuse separately installed exact private packages.",
+  "new_family_credit": 0,
+  "whole_goal_complete": false
+}

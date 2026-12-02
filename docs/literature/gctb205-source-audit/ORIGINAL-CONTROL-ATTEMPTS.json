@@ -1,0 +1,369 @@
+{
+  "status": "COMPLETE_ORIGINAL_PROGRAM_CONTROL_ATTEMPT_CENSUS_NOT_JAVA_QUALIFICATION",
+  "original_executable": {
+    "bytes": 2535280,
+    "sha256": "feab142dccf914a992ad832c8111bc74980ee15d8b8861ae17c86023cff2fe7d"
+  },
+  "original_subjects": 378,
+  "original_ld_snps": 15938,
+  "source_summary_snps": 15878,
+  "chain_length": 3000,
+  "burnin": 1000,
+  "thin": 10,
+  "seed": 20261202,
+  "threads": 1,
+  "manual_subsampling_or_repair": false,
+  "cases": [
+    {
+      "case": "R-sparse",
+      "version": 1,
+      "terminal": {
+        "pid": 1951241,
+        "start_ticks": "132867199",
+        "owner_uid": 1001,
+        "started_utc": "2026-12-02T11:50:19.175246+00:00",
+        "argv": [
+          "/home/joehanesr/.cache/omicsmatic/gctb205-20261202/bin/gctb",
+          "--sbayes",
+          "R",
+          "--gwas-summary",
+          "/home/joehanesr/.cache/omicsmatic/gctb205-20261202/control-inputs-v2/tutorial/data/sim.ma",
+          "--ldm",
+          "/home/joehanesr/.cache/omicsmatic/gctb205-20261202/ld-preparation-v1/sparse/reference.ldm.sparse",
+          "--chain-length",
+          "3000",
+          "--burn-in",
+          "1000",
+          "--thin",
+          "10",
+          "--seed",
+          "20261202",
+          "--thread",
+          "1",
+          "--out",
+          "result"
+        ],
+        "cwd": "/home/joehanesr/.cache/omicsmatic/gctb205-20261202/original-baselines-v1/R-sparse",
+        "exit": 0,
+        "finished_utc": "2026-12-02T11:50:29.181186+00:00"
+      },
+      "stdout": {
+        "bytes": 4963,
+        "sha256": "69b48111f37b05bf2b616e49715ed3e7736e5032869f04b78b7fa5211a4dfa37"
+      },
+      "stderr": {
+        "bytes": 249,
+        "sha256": "e291e19a1990018446d16d7b2565606f73bcdcf7d7fbcbf8c929779995d5e34e"
+      },
+      "original_stderr": "\n\nError: Residual variance is negative (-1.177956). This may indicate that effect sizes are \"blowing up\" likely due to a convergence problem. If SigmaSq variable is increasing with MCMC iterations, then this further indicates MCMC may not converge.\n",
+      "original_stdout_markers": [
+        "15878 matched SNPs in the GWAS summary data (in total 15878 SNPs).",
+        "15878 SNPs on 1 chromosomes are included.",
+        "Error: Residual variance is negative (-0.064956). This may indicate that effect sizes are \"blowing up\" likely due to a convergence problem. If SigmaSq variable is increasing with MCMC iterations, then this further indicates MCMC may not converge.",
+        "Restarting MCMC with a more robust parameterisation for SBayesR ..."
+      ],
+      "final_snp_result_exists": false,
+      "admitted_by_java_workflow": false,
+      "new_family_credit": 0
+    },
+    {
+      "case": "R-sparse-robust",
+      "version": 2,
+      "terminal": {
+        "pid": 1964291,
+        "start_ticks": "132889337",
+        "owner_uid": 1001,
+        "started_utc": "2026-12-02T11:54:00.559544+00:00",
+        "argv": [
+          "/home/joehanesr/.cache/omicsmatic/gctb205-20261202/bin/gctb",
+          "--sbayes",
+          "R",
+          "--gwas-summary",
+          "/home/joehanesr/.cache/omicsmatic/gctb205-20261202/control-inputs-v2/tutorial/data/sim.ma",
+          "--ldm",
+          "/home/joehanesr/.cache/omicsmatic/gctb205-20261202/ld-preparation-v1/sparse/reference.ldm.sparse",
+          "--chain-length",
+          "3000",
+          "--burn-in",
+          "1000",
+          "--thin",
+          "10",
+          "--seed",
+          "20261202",
+          "--thread",
+          "1",
+          "--out",
+          "result",
+          "--robust"
+        ],
+        "cwd": "/home/joehanesr/.cache/omicsmatic/gctb205-20261202/original-baselines-v2/R-sparse-robust",
+        "exit": 1,
+        "finished_utc": "2026-12-02T11:54:12.565680+00:00"
+      },
+      "stdout": {
+        "bytes": 4405,
+        "sha256": "4ff23ebdb5516233bf8269d9c45bb2e4dfe3aa44730ce23773688bf68ec329ec"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_stderr": "",
+      "original_stdout_markers": [
+        "15878 matched SNPs in the GWAS summary data (in total 15878 SNPs).",
+        "15878 SNPs on 1 chromosomes are included.",
+        "Error: Residual variance is negative (-0.704436). This may indicate that effect sizes are \"blowing up\" likely due to a convergence problem. If SigmaSq variable is increasing with MCMC iterations, then this further indicates MCMC may not converge."
+      ],
+      "final_snp_result_exists": false,
+      "admitted_by_java_workflow": false,
+      "new_family_credit": 0
+    },
+    {
+      "case": "R-eigen",
+      "version": 2,
+      "terminal": {
+        "pid": 1965169,
+        "start_ticks": "132890566",
+        "owner_uid": 1001,
+        "started_utc": "2026-12-02T11:54:12.846691+00:00",
+        "argv": [
+          "/home/joehanesr/.cache/omicsmatic/gctb205-20261202/bin/gctb",
+          "--sbayes",
+          "R",
+          "--gwas-summary",
+          "/home/joehanesr/.cache/omicsmatic/gctb205-20261202/control-inputs-v2/tutorial/data/sim.ma",
+          "--ldm-eigen",
+          "/home/joehanesr/.cache/omicsmatic/gctb205-20261202/ld-preparation-v2/ldm",
+          "--chain-length",
+          "3000",
+          "--burn-in",
+          "1000",
+          "--thin",
+          "10",
+          "--seed",
+          "20261202",
+          "--thread",
+          "1",
+          "--out",
+          "result"
+        ],
+        "cwd": "/home/joehanesr/.cache/omicsmatic/gctb205-20261202/original-baselines-v2/R-eigen",
+        "exit": -6,
+        "finished_utc": "2026-12-02T11:54:14.848322+00:00"
+      },
+      "stdout": {
+        "bytes": 1596,
+        "sha256": "43192f8dd2cc12a0cd53549f704a984a531aa0fb0dded305221bc5b8dbf83d25"
+      },
+      "stderr": {
+        "bytes": 32,
+        "sha256": "ad7d25253d0821de30d58bc35ecdf0639ea0de6186822d2afb0780c325917dbe"
+      },
+      "original_stderr": "double free or corruption (out)\n",
+      "original_stdout_markers": [
+        "15878 matched SNPs in the GWAS summary data (in total 15878 SNPs).",
+        "15878 SNPs on 1 chromosomes are included."
+      ],
+      "final_snp_result_exists": false,
+      "admitted_by_java_workflow": false,
+      "new_family_credit": 0
+    },
+    {
+      "case": "RC-eigen",
+      "version": 2,
+      "terminal": {
+        "pid": 1965264,
+        "start_ticks": "132890794",
+        "owner_uid": 1001,
+        "started_utc": "2026-12-02T11:54:15.130674+00:00",
+        "argv": [
+          "/home/joehanesr/.cache/omicsmatic/gctb205-20261202/bin/gctb",
+          "--sbayes",
+          "RC",
+          "--gwas-summary",
+          "/home/joehanesr/.cache/omicsmatic/gctb205-20261202/control-inputs-v2/tutorial/data/sim.ma",
+          "--ldm-eigen",
+          "/home/joehanesr/.cache/omicsmatic/gctb205-20261202/ld-preparation-v2/ldm",
+          "--chain-length",
+          "3000",
+          "--burn-in",
+          "1000",
+          "--thin",
+          "10",
+          "--seed",
+          "20261202",
+          "--thread",
+          "1",
+          "--out",
+          "result",
+          "--annot",
+          "/home/joehanesr/.cache/omicsmatic/gctb205-20261202/control-inputs-v2/tutorial/data/causal_anno.txt"
+        ],
+        "cwd": "/home/joehanesr/.cache/omicsmatic/gctb205-20261202/original-baselines-v2/RC-eigen",
+        "exit": -6,
+        "finished_utc": "2026-12-02T11:54:17.132604+00:00"
+      },
+      "stdout": {
+        "bytes": 1935,
+        "sha256": "9f475b5c54513253e74d697a4b9a61ede6773f1bed32e437c3b9152238202579"
+      },
+      "stderr": {
+        "bytes": 32,
+        "sha256": "ad7d25253d0821de30d58bc35ecdf0639ea0de6186822d2afb0780c325917dbe"
+      },
+      "original_stderr": "double free or corruption (out)\n",
+      "original_stdout_markers": [
+        "15878 matched SNPs in the GWAS summary data (in total 15878 SNPs).",
+        "15878 SNPs on 1 chromosomes are included."
+      ],
+      "final_snp_result_exists": false,
+      "admitted_by_java_workflow": false,
+      "new_family_credit": 0
+    },
+    {
+      "case": "R-eigen-imputed",
+      "version": 3,
+      "terminal": {
+        "pid": 1985270,
+        "start_ticks": "132921905",
+        "owner_uid": 1001,
+        "started_utc": "2026-12-02T11:59:26.238215+00:00",
+        "argv": [
+          "/home/joehanesr/.cache/omicsmatic/gctb205-20261202/bin/gctb",
+          "--sbayes",
+          "R",
+          "--gwas-summary",
+          "/home/joehanesr/.cache/omicsmatic/gctb205-20261202/summary-imputation-v1/imputed.imputed.ma",
+          "--ldm-eigen",
+          "/home/joehanesr/.cache/omicsmatic/gctb205-20261202/ld-preparation-v2/ldm",
+          "--chain-length",
+          "3000",
+          "--burn-in",
+          "1000",
+          "--thin",
+          "10",
+          "--seed",
+          "20261202",
+          "--thread",
+          "1",
+          "--out",
+          "result"
+        ],
+        "cwd": "/home/joehanesr/.cache/omicsmatic/gctb205-20261202/original-baselines-v3/R-eigen-imputed",
+        "exit": 0,
+        "finished_utc": "2026-12-02T11:59:58.258726+00:00"
+      },
+      "stdout": {
+        "bytes": 7702,
+        "sha256": "484aa096361a3ab14334203be4509a560748a1fadf1dbad683258c186870073f"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_stderr": "",
+      "original_stdout_markers": [
+        "15938 matched SNPs in the GWAS summary data (in total 15938 SNPs).",
+        "15938 SNPs on 1 chromosomes are included.",
+        "0.995 is selected to be the eigen cutoff to continue the analysis (time used: 0:0:4).",
+        "MCMC cycles completed."
+      ],
+      "final_snp_result_exists": true,
+      "admitted_by_java_workflow": false,
+      "new_family_credit": 0
+    },
+    {
+      "case": "RC-eigen-imputed",
+      "version": 3,
+      "terminal": {
+        "pid": 1987667,
+        "start_ticks": "132925144",
+        "owner_uid": 1001,
+        "started_utc": "2026-12-02T11:59:58.631695+00:00",
+        "argv": [
+          "/home/joehanesr/.cache/omicsmatic/gctb205-20261202/bin/gctb",
+          "--sbayes",
+          "RC",
+          "--gwas-summary",
+          "/home/joehanesr/.cache/omicsmatic/gctb205-20261202/summary-imputation-v1/imputed.imputed.ma",
+          "--ldm-eigen",
+          "/home/joehanesr/.cache/omicsmatic/gctb205-20261202/ld-preparation-v2/ldm",
+          "--chain-length",
+          "3000",
+          "--burn-in",
+          "1000",
+          "--thin",
+          "10",
+          "--seed",
+          "20261202",
+          "--thread",
+          "1",
+          "--out",
+          "result",
+          "--annot",
+          "/home/joehanesr/.cache/omicsmatic/gctb205-20261202/control-inputs-v2/tutorial/data/causal_anno.txt"
+        ],
+        "cwd": "/home/joehanesr/.cache/omicsmatic/gctb205-20261202/original-baselines-v3/RC-eigen-imputed",
+        "exit": 0,
+        "finished_utc": "2026-12-02T12:00:10.642892+00:00"
+      },
+      "stdout": {
+        "bytes": 3736,
+        "sha256": "9f215dff2ad8aaff1dff2bf5020a216442c2c12fcf79b61b01c959b852a78121"
+      },
+      "stderr": {
+        "bytes": 64,
+        "sha256": "7bd3c07177b1356d0a7109566b7b103b7f851ce8768a6e5e21dfa584dc23156b"
+      },
+      "original_stderr": "\nError: Zero SNP effect in the model for 100 cycles of sampling\n",
+      "original_stdout_markers": [
+        "15938 matched SNPs in the GWAS summary data (in total 15938 SNPs).",
+        "15938 SNPs on 1 chromosomes are included.",
+        "0.995 is selected to be the eigen cutoff to continue the analysis (time used: 0:0:6).",
+        "Error: Zero SNP effect in the model for 100 cycles of sampling",
+        "Restarting MCMC with a more robust parameterisation for SBayesRC ..."
+      ],
+      "final_snp_result_exists": false,
+      "admitted_by_java_workflow": false,
+      "new_family_credit": 0
+    }
+  ],
+  "explicit_original_summary_imputation": {
+    "terminal": {
+      "pid": 1981895,
+      "start_ticks": "132916369",
+      "owner_uid": 1001,
+      "argv": [
+        "/home/joehanesr/.cache/omicsmatic/gctb205-20261202/bin/gctb",
+        "--ldm-eigen",
+        "/home/joehanesr/.cache/omicsmatic/gctb205-20261202/ld-preparation-v2/ldm",
+        "--gwas-summary",
+        "/home/joehanesr/.cache/omicsmatic/gctb205-20261202/control-inputs-v2/tutorial/data/sim.ma",
+        "--impute-summary",
+        "--out",
+        "imputed",
+        "--thread",
+        "1"
+      ],
+      "cwd": "/home/joehanesr/.cache/omicsmatic/gctb205-20261202/summary-imputation-v1",
+      "started_utc": "2026-12-02T11:58:30.874436+00:00",
+      "exit": 0,
+      "finished_utc": "2026-12-02T11:58:35.112812+00:00"
+    },
+    "source": {
+      "bytes": 1435894,
+      "sha256": "a2beed0744082ba602b4b95f4798a0fcf2e0f801fd18871973716e2c4c95becc"
+    },
+    "output": {
+      "bytes": 1880802,
+      "sha256": "c188f2f5e598b7c1762b7d3f45c7420e3dabea732be954a3ffcab53a5154c185"
+    },
+    "output_rows": 15938,
+    "additional_rows": 60,
+    "original_stderr": "",
+    "official_manual": "https://gctbhub.cloud.edu.au/software/gctb/#SBayesRCTutorial"
+  },
+  "scope": "One original R-eigen baseline completed after explicit original imputation. Sparse/robust R and RC failed and remain unadmitted. The earlier incomplete-summary eigen crashes do not establish their root cause. No convergence, author-recipe or family admission. Raw software-control traces remain disposable after qualification metadata and source are published.",
+  "new_family_credit": 0,
+  "whole_goal_complete": false
+}

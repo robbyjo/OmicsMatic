@@ -1,6 +1,6 @@
 # GCTB: source audit and provider preparation
 
-**The native sparse-sample component is implemented; complete original model workflows remain pending.** This checkpoint adds no family, source-review or observation credit. The authoritative catalog remains209 scoped families (38native,171upstream),2100 reviewed uses/651 pending,228 missing labels. The full250-paper implementation goal remains active.
+**The native sparse-sample component and scoped original R-eigen workflow are implemented; GCTB family admission remains pending.** See [commands, supported profile and prominent recovery actions](gctb-tools.md). This checkpoint adds no family, source-review or observation credit. The authoritative catalog remains209 scoped families (38native,171upstream),2100 reviewed uses/651 pending,228 missing labels. The full250-paper implementation goal remains active.
 
 The [full frozen-source census](literature/gctb205-source-audit/SOURCE-REVIEW.json) checks every saved XML hash and DOI, including text outside the selected methods paragraphs and URL attributes. It distinguishes:
 
@@ -13,9 +13,9 @@ The [full frozen-source census](literature/gctb205-source-audit/SOURCE-REVIEW.js
 
 No raw paper text or new primary reviews are published by this census. Three existing membership review candidates and the separate SBayesS recovery remain unadmitted. Do not collapse R, RC and S into interchangeable operations or infer author versions from a new provider choice.
 
-The original [GCTB download page](https://gctbhub.cloud.edu.au/software/gctb/) supplies both the2.05beta source and Linux binary. The selected source archive has an MIT license; its complete archive and33 selected source-member identities are in [SOURCE-LOCK.json](../tools/literature/gctb205/SOURCE-LOCK.json). A separately prepared unmodified private provider is available at `/home/joehanesr/.cache/omicsmatic/gctb205-20261202` on the authorized Pageant SSH host. It needs no container or WSL. Shared libraries and system settings were not modified; no omics reference or scientific model analysis was run. See [actual provider probe and setup-cache cleanup](literature/gctb205-source-audit/PROVIDER-PREPARATION.json). Source and binary release names/hashes do not independently establish source-to-binary equivalence or execution authenticity.
+The original [GCTB download page](https://gctbhub.cloud.edu.au/software/gctb/) supplies both the2.05beta source and Linux binary. The selected source archive has an MIT license; its complete archive and33 selected source-member identities are in [SOURCE-LOCK.json](../tools/literature/gctb205/SOURCE-LOCK.json). A separately prepared unmodified private provider is available at `/home/joehanesr/.cache/omicsmatic/gctb205-20261202` on the authorized Pageant SSH host. It needs no container or WSL. Shared libraries and system settings were not modified. See [initial provider probe and setup-cache cleanup](literature/gctb205-source-audit/PROVIDER-PREPARATION.json). Source and binary release names/hashes do not independently establish source-to-binary equivalence or execution authenticity.
 
-**Observed error requiring an adapter gate:** the original binary rejects `--help`, writes `Error: invalid option`, and nevertheless returns exit0 with its normal `Analysis finished` footer. Neither exit0 nor that footer admits success. Preserve the original diagnostics and require complete scientifically valid outputs. A future adapter must map invalid/source/process/numerical/capacity failures to **FAIL2/exit2**, with no admitted prefix. Missing or forbidden exact prerequisites require **SKIP3/exit3**: skip the dependent analysis and complete separate permitted setup. Preserve original filtering, allele decisions, warnings and nonfinite values; never repair identifiers, substitute methods or truncate cohorts to pass.
+**Observed errors requiring the implemented gates:** the original binary rejects `--help` yet returns exit0 with a normal finished footer. Original controls also returned0 after negative residual variance or zero SNP effects. Neither exit0 nor that footer admits success. The scoped adapter requires complete outputs, traces and native projection; scientific/source/process/numerical/capacity failures become **FAIL2/exit2**, with no admitted prefix. Missing/forbidden exact prerequisites and unsupported profiles require **SKIP3/exit3**: skip dependent analysis and supply permitted prerequisites separately. Preserve original filtering, allele decisions, warnings and nonfinite failures; never repair identifiers, substitute methods or truncate cohorts to pass.
 
 The [native sparse MCMC reader](gctb205-native-samples.md) is implemented and
 [qualified as a component](literature/gctb205-source-audit/NATIVE-SAMPLES-QUALIFICATION.json):
@@ -33,23 +33,55 @@ with exact generations and full SHA256/MD5/CRC32C readback:
 [lock](literature/gctb205-source-audit/TUTORIAL-REFERENCE-LOCK.json) and
 [receipt](literature/gctb205-source-audit/TUTORIAL-REFERENCE-GCS.json).
 The original dataset has378 individuals and15938 SNPs; every original file/row
-is retained. No MAF filtering, simulation, LD calculation or model fitting has
-run. Local active references are in the provider's `tutorial-reference-v1/files`.
-Original tutorial preparation later applies its explicit MAF>=0.01 step; do not
-silently downsample or alter it. BEDMatrix is absent on this host; any required
-control-only R setup must use a new private library and preserve all shared/bound
-providers. It is not a GCTB analysis runtime requirement.
+is retained in GCS. The unchanged original simulation, GWAS and annotation
+chunks ran on all378 subjects. Their source MAF>=0.01 selection retained15878
+SNPs/excluded60; no manual downsampling or repair occurred. Control-only
+BEDMatrix2.0.4/crochet2.3.0 used a separate private library, preserving system
+and bound Azimuth providers. R is not a GCTB fit runtime prerequisite.
+See [input preparation](literature/gctb205-source-audit/TUTORIAL-PREPARED-INPUTS.json)
+and [complete original LD preparation](literature/gctb205-source-audit/TUTORIAL-LD-PREPARED.json).
 
-Next: implement the standalone Java workflow and complete model-specific output
-audits. The2.05beta source defines five mixture components; do not substitute
-current website-example defaults. Its original internal robust-model restart
-and eigen-threshold tuning must remain explicit source behavior if executed,
-with complete errors/warnings and source changes preserved. Qualify complete
-original R and RC controls, source filtering/population closure, separate PIP
-semantics, refusal contracts, producing-JAR portable verification and fresh
-original replay. SBayesS recovery/reported2.0 needs its own explicit compatibility
-scope. Original raw near-name versions remain unchanged.
+The original sparse R and robust R controls failed with negative residual
+variance. Incomplete-summary R/RC eigen attempts aborted with memory corruption.
+The documented original summary-imputation operation explicitly added the60
+missing reference SNPs; R-eigen then completed on all15938 SNPs, while RC still
+failed with zero SNP effects, including its original robust restart. All six
+independent attempts are [recorded](literature/gctb205-source-audit/ORIGINAL-CONTROL-ATTEMPTS.json).
+The incomplete-summary crashes do not establish their root cause. No failed
+prefix gets credit, and an R pass does not qualify RC or historical sparse R.
 
-Current private development workspace: `D:/projects/JLinAlg/build/fu-1/build/tool-audit-974`. Its small source archive and one current compiler/JAR workspace are needed for the active full-workflow implementation. Native component cleanup is complete: two Linux C++ work directories and eight Windows diagnostic/probe/report targets were removed after publication,1463552 logical bytes with2715648 measured free-space gain. No process was stopped. One current compiler/JAR workspace, exact committed fixtures, active references, required providers and small unique helpers remain for the ongoing full workflow. No original Bayesian model analysis has run. Verified remote ZIP download caches were removed after checking the installed executable; their source/binary identities and original MIT notice remain. Preserve unrelated worktrees,45 outer tracked edits, four older protected files, required runtimes and original study inputs. Finish per-feature cleanup after validation and publication. Do not re-enable local WSL. The nf-core container runtime is separately skipped on the current host because user-namespace mapping is forbidden; use an allowed environment for those analyses.
+All60 complete derived reference files have create-only GCS generations and
+full SHA256/MD5/CRC32C readback:
+[lock](literature/gctb205-source-audit/TUTORIAL-DERIVED-REFERENCE-LOCK.json) and
+[receipt](literature/gctb205-source-audit/TUTORIAL-DERIVED-REFERENCE-GCS.json).
+Restore exact `URI#GENERATION` objects to NEW paths and verify every SHA256/size;
+the lock's `source_url` identifies derivation source, not direct payload download.
+No installed runtime/library payload or model-fit trace was exported to GCS.
+
+The standalone workflow qualifies only one-thread/single-chain R-eigen with
+default original five-component priors and scaled genotypes. It retains original
+eigen-threshold tuning. Requested RC/S/sparse, prior overrides, explicit robust
+and actual restarted chains remain unadmitted, rather than silently substituted.
+Next: resolve RC with a separately declared permitted edition/control and its
+distinct PIP semantics; qualify sparse R and source exclusions where possible;
+review the three paper memberships individually before guarded catalog admission.
+SBayesS recovery/reported2.0 needs its own explicit compatibility scope. Original
+raw near-name versions and all existing review bytes remain unchanged.
+
+[Actual R-eigen workflow qualification](literature/gctb205-source-audit/R-EIGEN-WORKFLOW-QUALIFICATION.json)
+records complete final-JAR production/fresh replay, portable Windows native
+verification,7 JUnit tests,5 Linux refusals and6 native corruption refusals.
+Each original job audits15938 SNPs,26 blocks and79690 final numeric fields.
+
+Current private development workspace: `D:/projects/JLinAlg/build/fu-1/build/tool-audit-974`.
+The earlier native component cleanup removed two Linux C++ work directories
+and eight Windows diagnostic/probe/report targets after publication,1463552
+logical bytes with2715648 measured free-space gain. Current workflow controls,
+superseded builds and inactive reference copies must be retired after this
+component's final validation/publication, preserving exact GCS references,
+required providers, unique source, all45 outer edits and seven worktrees.
+No original user study data were analyzed. Do not re-enable WSL. The nf-core
+container runtime is separately skipped on this host because user-namespace
+mapping is forbidden; use an allowed environment for those analyses.
 
 [Linux native-component cleanup](literature/gctb205-source-audit/NATIVE-LINUX-CLEANUP.json) and [Windows native-component cleanup](literature/gctb205-source-audit/NATIVE-WINDOWS-CLEANUP.json) record exact targets, preservation and recovery. These receipts do not mark the entire GCTB feature or goal complete.

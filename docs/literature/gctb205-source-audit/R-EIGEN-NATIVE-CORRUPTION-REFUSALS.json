@@ -1,0 +1,55 @@
+{
+  "status": "PASS_COMPLETE_NATIVE_CORRUPTION_REFUSALS_AFTER_TEST_ONLY_RESEALING",
+  "producer": {
+    "bytes": 245832639,
+    "sha256": "6ab6a2794f8a2cc183e0db6eefd0fed464f32350ddff06f6d4cb246b40aedd12"
+  },
+  "cases": [
+    {
+      "case": "last-SNP-identifier",
+      "exit": 2,
+      "original_reexecuted": false,
+      "test_only_manifests_resealed": true,
+      "error": "FAIL2 NO RESULT ADMITTED: java.io.IOException: Final SNP ID/position/order differs"
+    },
+    {
+      "case": "last-SNP-PIP",
+      "exit": 2,
+      "original_reexecuted": false,
+      "test_only_manifests_resealed": true,
+      "error": "FAIL2 NO RESULT ADMITTED: java.io.IOException: Original final printed value differs from native float projection: 0.12345678 vs 0.4100000262260437"
+    },
+    {
+      "case": "last-core-iteration-removed",
+      "exit": 2,
+      "original_reexecuted": false,
+      "test_only_manifests_resealed": true,
+      "error": "FAIL2 NO RESULT ADMITTED: java.io.IOException: Original parameter trace ended before the complete chain"
+    },
+    {
+      "case": "whole-sparse-tail-record-removed",
+      "exit": 2,
+      "original_reexecuted": false,
+      "test_only_manifests_resealed": true,
+      "error": "FAIL2 NO RESULT ADMITTED: java.io.IOException: Original final printed value differs from native float projection: 0.000591 vs 5.428107688203454E-4"
+    },
+    {
+      "case": "last-eigen-value-NaN",
+      "exit": 2,
+      "original_reexecuted": false,
+      "test_only_manifests_resealed": true,
+      "error": "FAIL2 NO RESULT ADMITTED: java.io.IOException: Nonfinite original binary reference value; no repair"
+    },
+    {
+      "case": "source-exit0-scientific-error",
+      "exit": 2,
+      "original_reexecuted": false,
+      "test_only_manifests_resealed": true,
+      "error": "FAIL2 NO RESULT ADMITTED: java.io.IOException: Original reported an error/nonfinite state or incomplete chain even if exit code is zero; inspect every original trace"
+    }
+  ],
+  "original_bundle_unchanged": true,
+  "test_copy_fully_restored": true,
+  "new_family_credit": 0,
+  "whole_goal_complete": false
+}
