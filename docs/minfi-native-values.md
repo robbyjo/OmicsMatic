@@ -70,3 +70,10 @@ Do not silently reverse it or substitute an FDR rule. None of these biological
 cohorts, normalization fits, author recipes or complete paper uses is reproduced
 by this component. Missing prerequisites skip dependent analysis; invalid data,
 integrity, capacity or numerical failures admit no complete result.
+
+Mandatory cleanup removed the development JAR, compiler/test outputs, failed
+private Windows R installation, download cache and duplicate reference-run
+files after qualification publication. The owned SSH stage is also removed.
+See [local cleanup/recovery](literature/minfi-values-validation/CLEANUP-20261201.json)
+and [remote cleanup](literature/minfi-values-validation/REMOTE-CLEANUP-20261201.json).
+Committed source/fixtures, shared R libraries and required existing runtimes remain.

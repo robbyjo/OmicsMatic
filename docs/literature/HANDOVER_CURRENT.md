@@ -37,17 +37,22 @@ legacy R/Bioconductor profile, or an explicitly distinct supported modern
 profile, needs its own complete workflow qualification. The remote host has no
 Docker, Podman or Apptainer on PATH; do not infer availability. It has96 logical
 CPUs with other live work; reference checks used nice15 and single-threaded BLAS.
-Keep unrelated jobs intact. Current private reference staging is
-`/home/joehanesr/.cache/omicsmatic/minfi-reference-20261201`; remove only that
-owned stage after qualification publication and full local fixture verification.
-Local development files are under `build/tool-audit-971` until cleanup closure.
+Keep unrelated jobs intact. The private reference stage
+`/home/joehanesr/.cache/omicsmatic/minfi-reference-20261201` is now removed after
+publication and verification of all four frozen tables and both maintained R
+reference scripts. Only four small unique private source helpers remain under
+`build/tool-audit-971`; its compiler outputs, JAR, failed R installation, download
+cache, duplicate reference tables, extracted upstream copies and logs are gone.
 
 ## Next work toward the full goal
 
 1. Finish a real minfi preprocessing adapter using complete IDAT/cohort and
    manifest inputs, with original Noob, control/background, quantile and
    functional-normalization choices. Reuse the native value API for appropriate
-   full-output checks; it does not independently refit normalization. P086
+   full-output checks; it does not independently refit normalization. Store
+   reusable array manifests, annotations and software-control references in the
+   approved GCS prefix, with full exact-generation readback before local removal.
+   P086
    reports1.40.0/Noob. P173 has separate450K background/control and EPIC quantile
    roles with no reported edition. P185 selects functional normalization over
    quantile and literally says to remove detection P<0.001; preserve that
@@ -69,10 +74,15 @@ Local development files are under `build/tool-audit-971` until cleanup closure.
 
 Preserve the outer45 tracked edits, all7 worktrees, four protected files,
 GenomicDeepSHAP/Cluster-Buster/GWAMA runtimes and credentials. Use
-`build/tool-audit-955/publication.py preserve`. Mandatory minfi feature cleanup
-will remove stale compiler/dependency copies, failed temporary R installation,
-reference-run outputs and private SSH staging after publication, keeping the
-committed source/fixtures and scoped failure/qualification summaries.
+`build/tool-audit-955/publication.py preserve`. Mandatory minfi component cleanup
+is complete:35 local generated targets/33340 files,1476294191 logical bytes,
+and1529741312 measured D: bytes recovered. The own remote stage contained19
+files/713132 logical bytes; measured remote recovery was778240 bytes. Volume
+measurements include unrelated concurrent activity. See [local cleanup/recovery](minfi-values-validation/CLEANUP-20261201.json)
+and [remote cleanup](minfi-values-validation/REMOTE-CLEANUP-20261201.json).
+Source, committed fixtures, scoped qualifications and failure summaries remain.
+No build-output archive or release was created; the development JAR was removed
+as disposable software output after its packaged checks and publication.
 
 The preceding checkpoint below is retained history.
 
