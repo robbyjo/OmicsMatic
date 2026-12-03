@@ -11,6 +11,8 @@ MAJIQ and VOILA are installed privately on the authorized Linux host using Pytho
 
 **Preserve sample order and PSI coverage batching.** Two-thread upstream PSI runs lost entire sample columns despite successful exits. PSI coverage and PSI quantification now run with one thread, and the command checks every sample before publishing results. Changing the coverage batch layout preserved raw PSI in this comparison but changed bootstrap uncertainties.
 
+After publication, cleanup recovered 761,479,168 bytes on Windows and 872,022,016 bytes on Linux. MAJIQ and VOILA both passed version checks after cleanup, and pip reported no broken requirements. The registered license remains private. [Cleanup receipt](majiq/CLEANUP.json)
+
 MAJIQTL (P190) and the MAJIQ-CAT portal (P223) now have separate pending entries. MAJIQTL needs a downstream association and effect-estimation comparison. The portal lists grouped exports, but its downloads returned HTML challenge pages on the authorized host. To reproduce P223, recover the historical gene list and the tissue export for its 2,484 expressed neurological genes. [MAJIQTL study](https://doi.org/10.1016/j.ajhg.2025.10.012) · [MAJIQ-CAT study](https://doi.org/10.1016/j.ajhg.2024.06.018) · [Public portal](https://tools.biociphers.org/majiq-cat/)
 
 A next open three-paper target is Jalview. P028, P029 and P235 report uses in protein or mucin sequence analysis. Check their exact operations and editions before selecting a reference alignment. Retain the documented nf-core host limitation and the user-directed MaxQuant and Cell Ranger decisions.
