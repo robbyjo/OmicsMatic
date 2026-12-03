@@ -1,3 +1,17 @@
+# Native BCL-to-FASTQ conversion
+
+250 papers · 233 validated tool families (44 native, 189 upstream) · 2,414 reviewed uses · 374 pending uses · 216 missing labels.
+
+Java converts classic per-tile BCL or four-bin CBCL v1 to untrimmed FASTQ, applies passing filters and demultiplexes one or two literal sample indexes. The twelve paper roles retain their published editions and settings.
+
+**Warnings and required actions**
+
+Confirm the run layout, literal indexes and i5 orientation. Inspect undetermined counts. Adapter trimming, aggregated BCL and historical vendor runs require separate handling. Original bcl2fastq execution remains skipped.
+
+[Command and comparison results](../../bcl-fastq.md)
+
+---
+
 # ArchR single-cell chromatin QC and doublet filtering
 
 250 papers · 232 validated tool families (43 native, 189 upstream) · 2,414 reviewed uses · 374 pending uses · 217 missing labels.

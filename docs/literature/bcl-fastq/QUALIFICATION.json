@@ -1,0 +1,275 @@
+{
+  "comparisons": {
+    "miseq": {
+      "complete_decompressed_fastq_md5": "0675fb6365322eaafb33c0f8e862b54b",
+      "reference_digest_equal": true
+    },
+    "hiseq-exact": {
+      "clusters": 2136539,
+      "sample_counts": {
+        "E3_1": 132300,
+        "E3_2": 42728,
+        "E3_3": 253517,
+        "E3_4": 57888,
+        "F3_1": 250039,
+        "F3_2": 131556,
+        "F3_3": 69221,
+        "F3_4": 69142,
+        "G3_1": 38441,
+        "G3_2": 216521,
+        "G3_3": 179653,
+        "G3_4": 112199,
+        "H3_1": 85414,
+        "H3_2": 91890,
+        "H3_3": 221156,
+        "H3_4": 111698,
+        "Undetermined": 73176
+      },
+      "bases_qualities_observed_indexes_and_order_equal": true,
+      "unexplained_coordinate_differences": 0,
+      "picard_coordinate_rounding_differences": 0,
+      "all_native_coordinates_checked_against_original_locs": false
+    },
+    "hiseq-one": {
+      "clusters": 2136539,
+      "sample_counts": {
+        "E3_1": 133441,
+        "E3_2": 43071,
+        "E3_3": 255343,
+        "E3_4": 58451,
+        "F3_1": 251748,
+        "F3_2": 132515,
+        "F3_3": 69799,
+        "F3_4": 69788,
+        "G3_1": 38841,
+        "G3_2": 218257,
+        "G3_3": 180925,
+        "G3_4": 113059,
+        "H3_1": 86044,
+        "H3_2": 92839,
+        "H3_3": 222589,
+        "H3_4": 112791,
+        "Undetermined": 57038
+      },
+      "bases_qualities_observed_indexes_and_order_equal": true,
+      "unexplained_coordinate_differences": 0,
+      "picard_coordinate_rounding_differences": 0,
+      "all_native_coordinates_checked_against_original_locs": false
+    },
+    "nova-pairs": {
+      "clusters": 3405706,
+      "sample_counts": {
+        "Pair1": 12857,
+        "Pair2": 12177,
+        "Pair3": 10494,
+        "Pair4": 11034,
+        "Undetermined": 3359144
+      },
+      "bases_qualities_observed_indexes_and_order_equal": true,
+      "unexplained_coordinate_differences": 0,
+      "picard_coordinate_rounding_differences": 3994,
+      "all_native_coordinates_checked_against_original_locs": false
+    },
+    "nova-sheet": {
+      "clusters": 3405706,
+      "sample_counts": {
+        "Sample1": 0,
+        "Sample23": 0,
+        "SampleA": 0,
+        "Undetermined": 3405706,
+        "sampletest": 0
+      },
+      "bases_qualities_observed_indexes_and_order_equal": true,
+      "unexplained_coordinate_differences": 0,
+      "picard_coordinate_rounding_differences": 3994,
+      "all_native_coordinates_checked_against_original_locs": true
+    }
+  },
+  "tile_yields": {
+    "miseq": {
+      "lane": "1",
+      "tile": "1101",
+      "raw_clusters": "673257",
+      "passing_clusters": "617038",
+      "assigned": "617038",
+      "undetermined": "0",
+      "filter": "measured"
+    },
+    "hiseq-exact": {
+      "lane": "1",
+      "tile": "1101",
+      "raw_clusters": "2136539",
+      "passing_clusters": "2136539",
+      "assigned": "2063363",
+      "undetermined": "73176",
+      "filter": "assumed-pass"
+    },
+    "hiseq-one": {
+      "lane": "1",
+      "tile": "1101",
+      "raw_clusters": "2136539",
+      "passing_clusters": "2136539",
+      "assigned": "2079501",
+      "undetermined": "57038",
+      "filter": "assumed-pass"
+    },
+    "nova-pairs": {
+      "lane": "1",
+      "tile": "2101",
+      "raw_clusters": "4091904",
+      "passing_clusters": "3405706",
+      "assigned": "46562",
+      "undetermined": "3359144",
+      "filter": "measured"
+    },
+    "nova-sheet": {
+      "lane": "1",
+      "tile": "2101",
+      "raw_clusters": "4091904",
+      "passing_clusters": "3405706",
+      "assigned": "0",
+      "undetermined": "3405706",
+      "filter": "measured"
+    }
+  },
+  "negative_controls": {
+    "adapter": {
+      "exit_code": 2,
+      "results_withheld": true,
+      "warning": "BCL-FASTQ FAILED. Unsupported sample-sheet setting: AdapterRead1. Supply a sheet for untrimmed reads.. Check the run layout and sample sheet, then retry in a new directory."
+    },
+    "filter": {
+      "exit_code": 2,
+      "results_withheld": true,
+      "warning": "BCL-FASTQ FAILED. Missing filter for s_1_1101. PF-only CBCL requires its original filter. For other known filter-free inputs, set --assume-pass true explicitly.. Check the run layout and sample sheet, then retry in a new directory."
+    },
+    "tile": {
+      "exit_code": 2,
+      "results_withheld": true,
+      "warning": "BCL-FASTQ FAILED. Incomplete tile population in lane 1. Use --tiles only for an intentional subset.. Check the run layout and sample sheet, then retry in a new directory."
+    }
+  },
+  "packaged_jar_sha256": "df2da52440902fa31512fff6c4433d48bd2415a89ec8b9f2f8622e20eb79b865",
+  "comparator": "Picard 3.4.0",
+  "comparator_jar_sha256": "e76128c283889fc583c9dea33a3b7448974c067d102c9e35be152642d4d5f901",
+  "all_release_output_hashes": {
+    "miseq": {
+      "tiles.tsv": "bfa8a56d17353e4334bfdc50ade085af2858f227b39c556f52b005f7f214f30d",
+      "Sample1_S1_L001_R1_001.fastq.gz": "3f9b7bff812c7ebd3a9c7f03d27320e17b845614415a5e06a45247a51297ed82",
+      "samples.tsv": "895e88a20f6bcfae6107746b9885024de51308ee1a7fe820b607375961ae0f50"
+    },
+    "hiseq-exact": {
+      "tiles.tsv": "b1d9259c8ea567891c6771bb403287bd133d2e6feaf8cf5c03e3f3e9292c6b02",
+      "Undetermined_S0_L001_R1_001.fastq.gz": "0809cc23232e332a4c748c2cda4cb9642d0e2b38ddab176c700e7e0ad19078da",
+      "E3_1_S1_L001_R2_001.fastq.gz": "164b171ac38613b21efa083eb171636cdbb7d5c3732c6c4cb53fd97d5cb26160",
+      "E3_2_S2_L001_R1_001.fastq.gz": "f6e5f28f7dff2f90cff3a3cd556dafdb92cb91223cacaf22b7d248630800e79a",
+      "G3_3_S11_L001_R2_001.fastq.gz": "6c6e8216071a731c61eed9da9e123ed92ac2e6b29d73aa3797f616d989edcea3",
+      "E3_3_S3_L001_R1_001.fastq.gz": "ce23ae9d65e568fd356d12579c20563767b1e54c5def236380f20aa5bc3b74a4",
+      "H3_1_S13_L001_R1_001.fastq.gz": "95147be2765deeb704453ac545b6122b19c12d95526e52b02e4505046d9f1b91",
+      "F3_2_S6_L001_R1_001.fastq.gz": "76979590f0cde15d82d4930985fa603fd077d98ae6187a9c04e9fa8838cd92da",
+      "G3_2_S10_L001_R2_001.fastq.gz": "f85f4deec70cc21e6d445bf560183d4ac4a1e6a008ca7a8a4b9b989c7cb2fa20",
+      "H3_3_S15_L001_R1_001.fastq.gz": "f3cdfe96c9d65c31d3983d83d7c9ee96157168713139d143c30f901b520c86a4",
+      "E3_2_S2_L001_R2_001.fastq.gz": "29de672a5a31d5ab8b586e8390b61435770045a1875e2e739200b2ff2bb03504",
+      "F3_4_S8_L001_R1_001.fastq.gz": "c16270e28f33939f48b2a7f3efd858efa935d3f8b0846e4bcb18608e915de91c",
+      "E3_4_S4_L001_R1_001.fastq.gz": "92d1a3dd9401cc4a2d64a002480a4150b3e922ef6f351f4f6dda88bf9422fb5f",
+      "F3_4_S8_L001_R2_001.fastq.gz": "97ec63b91e7e674e6c9e84194d52aaadfaf2380cf22d45176a616baf34ba8e7a",
+      "G3_1_S9_L001_R2_001.fastq.gz": "a276fae0c78989a11b28e58f39a3d58ff1fe38008795410fe05f4b3b653eb7bc",
+      "E3_3_S3_L001_R2_001.fastq.gz": "07e6c57c44482d215135aea29ad743b09c930d1537c2b724b14fdc225be22ee9",
+      "H3_1_S13_L001_R2_001.fastq.gz": "d38117b0dd1e4023fb14dfd1bedd1397878ffcdb3b7c5380204d671fc9043b4f",
+      "E3_1_S1_L001_R1_001.fastq.gz": "f582dd5eac3ee6e4548e00c1cb4eaf4ad5b9f0d2ccbc027dcd85b4e6cb20dfe7",
+      "F3_2_S6_L001_R2_001.fastq.gz": "d1a87df2ab4d06bffc19eb97f3e12858c1fb6310d443e293214de3f710d054fc",
+      "H3_4_S16_L001_R2_001.fastq.gz": "3762841858153e44ff8341d8f33b01a48bcf5cd4e6b2b2d3280b9af8313074a8",
+      "F3_3_S7_L001_R2_001.fastq.gz": "1669f43350e22d4aa76bf547fe40bcab820581e6dd70afce68a0d480066dee48",
+      "F3_3_S7_L001_R1_001.fastq.gz": "bf42de159493217e2e7d53ab895b050ceb683fc3b20b5cd4d555ac9d368106d3",
+      "E3_4_S4_L001_R2_001.fastq.gz": "74a268998164fdc2310b37767053425360f8c01710e427e921ef172b4073e5d3",
+      "F3_1_S5_L001_R2_001.fastq.gz": "93ab4a387cb450cce11584cb531795640dda649bbfd5c8ba193924924ddfda80",
+      "G3_4_S12_L001_R2_001.fastq.gz": "ba6e556edae7e371095a6d8b069c7f98025846c25ecaad838b5b17d7fdacccb9",
+      "G3_4_S12_L001_R1_001.fastq.gz": "ef5647ba61707652784f84f4538f18781bcc51fa09441522417ad2482386e844",
+      "H3_3_S15_L001_R2_001.fastq.gz": "b9a2b718ff190b1f806b09095137bb05a6834c018fccae07dd2a4f5ff8f4d6dc",
+      "G3_3_S11_L001_R1_001.fastq.gz": "3a99a463bcbf06d061c5b10b2eb7af94bfeeba7159188bd5c238c7adff15793b",
+      "samples.tsv": "72a685f63c1dabc7250bdf682974a6a0b4e0a160208077d3fca4abc288192a6d",
+      "H3_4_S16_L001_R1_001.fastq.gz": "c41b5569fe73891319f136d9fa2d8c6e0bbf1202a52cd5cc387e6649dfdae9bc",
+      "F3_1_S5_L001_R1_001.fastq.gz": "6a378098afd1d7283ee424f17c98a7d0feb815a05bebb1b5f7b69c6b5c818ca0",
+      "H3_2_S14_L001_R1_001.fastq.gz": "56f9cccb6bda219c45048be75eb9fc1f864395ce0dd6dff6a74efe99ffcbc636",
+      "G3_1_S9_L001_R1_001.fastq.gz": "3ecd8a8a7477a404674c43fd52e9ae4c28b6ef50459cc2ff7e87297c105b7f8c",
+      "Undetermined_S0_L001_R2_001.fastq.gz": "259410a44ce7ad134ec99f689a966a90d8f8bc1808d96cea642c7a0bdf5d1edd",
+      "H3_2_S14_L001_R2_001.fastq.gz": "e3d8a518999f005be2922b321642f259058be82d924812c917aedd0b27f7abe0",
+      "G3_2_S10_L001_R1_001.fastq.gz": "cb635685a3e3c9f9faa3a4fef030e583090bff6825f4095d3ce23e25a2581da9"
+    },
+    "hiseq-one": {
+      "tiles.tsv": "a95627cc8427f4ea65f3c8a62082537f3be658c2303baea149f31fea603c44b9",
+      "Undetermined_S0_L001_R1_001.fastq.gz": "37851941de05ed63bdca7043bec13457f82ee20d2ed2aaa4e60976b8b8f25c0d",
+      "E3_1_S1_L001_R2_001.fastq.gz": "8494af9803068621f335f702a8720870dd385a8d2a5a8cbf9773a7da77deff68",
+      "E3_2_S2_L001_R1_001.fastq.gz": "e4a7e3c4db7cf9e0293b822e064bac315c67d78bc8ec809fcb68b32dc4d0a413",
+      "G3_3_S11_L001_R2_001.fastq.gz": "93bdfbccb54e15c981146388150215786614069317ed9981f70e49063a094467",
+      "E3_3_S3_L001_R1_001.fastq.gz": "7342c668b004185c51009648e8291a69828f46732796b78bdc1e08aa0c1b7269",
+      "H3_1_S13_L001_R1_001.fastq.gz": "d4f0d2417948ef4942fe236930c7c99b6424ee2ca498c3ae0b6b92daa240e780",
+      "F3_2_S6_L001_R1_001.fastq.gz": "e4bf857b45e6e8dbbc9f900913b89dd2a050bc44d5a2bb10fe70cdb2377606f8",
+      "G3_2_S10_L001_R2_001.fastq.gz": "e40f5cd707a2c3dcb82bb2c37cb6313105d86a325ffd605b7e73004cad1d0d77",
+      "H3_3_S15_L001_R1_001.fastq.gz": "52d192903ebb0fbacc0cf3e5fb5a292538978ad7f78e9015a736406ec9e164e7",
+      "E3_2_S2_L001_R2_001.fastq.gz": "af76f8612fd619bc82d0661a4182b70743dceb105878a065b4ea86af01b4585b",
+      "F3_4_S8_L001_R1_001.fastq.gz": "73d334a74ac4a5d8abefb6edfac98ddf6d0489e14f79770c6d6883d82b26547a",
+      "E3_4_S4_L001_R1_001.fastq.gz": "3c13b830533bba9f2d555a1050679761a8b44444e1bdd1ccaaab6b347b749b81",
+      "F3_4_S8_L001_R2_001.fastq.gz": "a8b35b474bccc07733c7420eaf8e8a36092df2317e4311db9dff27ba540f4cbd",
+      "G3_1_S9_L001_R2_001.fastq.gz": "991e409ab6d06437d32fd83867aea7ff4c1c8190cd352ee78d10c9d71742e6fd",
+      "E3_3_S3_L001_R2_001.fastq.gz": "6f899cc23929916f77e87671e5d4bf09a96c81c1c105955a01853d6d77a28fdc",
+      "H3_1_S13_L001_R2_001.fastq.gz": "956374b54fe5fac9cd20d73823eec6f3d27af0513825c8add44c687a62ecb689",
+      "E3_1_S1_L001_R1_001.fastq.gz": "e64f31d35d81b852bc6522f41abf23e7f2a26febc1712f0d2f6e2ab12a917dfe",
+      "F3_2_S6_L001_R2_001.fastq.gz": "e1bfd50f2cff274069bd21a1e3966b04cfb0246d4001292c75bb7909e22bbb2d",
+      "H3_4_S16_L001_R2_001.fastq.gz": "bfe5021f9718ed84e688cc2ddf194e8ce25e0841ee9242cd709d0c30eaa5dcd4",
+      "F3_3_S7_L001_R2_001.fastq.gz": "3151d68bfac775248762b563753695faeff8ef44cce1583545fe035f532d07a5",
+      "F3_3_S7_L001_R1_001.fastq.gz": "11ab8b083734db5658822ad1e18ee7def6728c31a043497c594d4b36c8f3c492",
+      "E3_4_S4_L001_R2_001.fastq.gz": "fde239d67b1e2ff919d1cdae99d07dbedc39bd0739d4a57b040d28d881b2e7bc",
+      "F3_1_S5_L001_R2_001.fastq.gz": "c684a2526a4b743425ca922ebb5e05e19a6342f04270dcfd05f418f53d743212",
+      "G3_4_S12_L001_R2_001.fastq.gz": "13a21179edba9b5739453871fc1790e4cdeb44a1b26661831feac8f35ac4680a",
+      "G3_4_S12_L001_R1_001.fastq.gz": "5af14ea89c0fbb45b6befb5e4470fb54e3ca7007b61fa78cd34549bf070c7250",
+      "H3_3_S15_L001_R2_001.fastq.gz": "157eea98a94330165f716c63b3388b2c1a11627bf48e7a2a478664e9ffd1638f",
+      "G3_3_S11_L001_R1_001.fastq.gz": "9a08a9e16f9334d2c14acd5ab4120cf3aa85935561b346951081cc2f3526e7db",
+      "samples.tsv": "3f8c62ee75d52664425f1c87f7fc6e481f9f58e5cde957a87a0c9d397b483ed2",
+      "H3_4_S16_L001_R1_001.fastq.gz": "19bcd49e0739baaf3b7a2f2b89ee20078cd90bc155cbaad77c5d5dadcf83209d",
+      "F3_1_S5_L001_R1_001.fastq.gz": "03a548ef315b984a58318cca1847ed2631604039f6a95a71f7b180ba77f50ebb",
+      "H3_2_S14_L001_R1_001.fastq.gz": "57a0bf05bb6ca8815d917f825c1dd598a684e33cbbb6ae4e80b12c867a58ebad",
+      "G3_1_S9_L001_R1_001.fastq.gz": "bfbe042d86297d95afcadbc51918c1e2d7e9f493b787ceb9840ec76c41c83c6e",
+      "Undetermined_S0_L001_R2_001.fastq.gz": "14c0eb205bca0ae5055807d0bd98d81129eb843c14fb1af74716e446cac67ff2",
+      "H3_2_S14_L001_R2_001.fastq.gz": "5701492a52f33e914f78675cd0946995bc60c73ec24e7e1778d0e50716cfd093",
+      "G3_2_S10_L001_R1_001.fastq.gz": "e660b27876e7686bd734a8ad6c0f16a8f83ee85b528fb40e710f37d23431cc8e"
+    },
+    "nova-pairs": {
+      "tiles.tsv": "3e5176b6423c06f6f7b5902e49496cfd1c0ab93b9eb37740fc232ccd1bf06bc8",
+      "Pair3_S3_L001_R1_001.fastq.gz": "3466f1b491ac1f2c8452353d49a9cec6cd8273f381caccd98e1d5d875a69dca8",
+      "Undetermined_S0_L001_R1_001.fastq.gz": "63f21c930c0a685a4feb846622f07987487576fb2886914c63413c69623398a3",
+      "Pair4_S4_L001_R1_001.fastq.gz": "fe3c90540647ca5f388fe6d2966ef3aeda3d9bf4de52f7f88ccc61b76c85e5a5",
+      "Pair2_S2_L001_R1_001.fastq.gz": "e068acb1934401eeb5f702591e3f195c7e39b8fa130f86b3946d6c3098a0cb14",
+      "Pair1_S1_L001_R1_001.fastq.gz": "24a4785341668dfa20c7a43e8d2e81f9264f931f9d6b1ea39326648c4330adb8",
+      "samples.tsv": "b6da26e71ca2e080af6d6eee243a4fdf223cc7da646ca4656312d9d7000e0d90"
+    },
+    "nova-sheet": {
+      "tiles.tsv": "9c80aa21edd8abdda6509c38b9f4ff3a9dcbf95ed5233089d75c1cdd907f9497",
+      "Undetermined_S0_L001_R1_001.fastq.gz": "09f097d853a442ae44a99265d928c8518b18ee0a87af9c1882f276432062c51c",
+      "samples.tsv": "247a61079b9491f5d4b8aac0727173e090f8ed9d567598bb989833d34cb4636c"
+    }
+  },
+  "scope": {
+    "vendor_runtime": "Skipped. Unindexed MiSeq compared with a published bcl2fastq 2.20.0.422 digest. Indexed controls use Picard.",
+    "hiseq": "Original filter absent. Native explicit all-pass. Picard received a separate all-pass filter. EAMSS disabled for raw quality comparisons.",
+    "sparse_hiseq_diagnostic": "Four SI-P03-C9 codes yielded 1, 2, 7 and 78 native assignments with one mismatch. A permissive Picard diagnostic allowing 8 no-calls returned 643, 123, 506 and 664. The primary one-mismatch comparator uses independent N-as-mismatch rules.",
+    "nova": "Released sheet adapter setting rejected. Untrimmed subset used for the negative assignment control. Four deliberately selected observed pairs tested positive routing. Both runs used exact matching and reverse-complement i5.",
+    "historical_editions": "Per-paper raw instrument folders and settings were unavailable."
+  },
+  "java_tests": {
+    "tests": 4,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "source_sha256_lf": {
+    "src/main/java/org/jlinalg/cli/BclCbcl.java": "8d4f98445d1b4da29e4f32a760b152a957f737c016495de8b72bf5a6a33fe825",
+    "src/main/java/org/jlinalg/cli/BclFastqCli.java": "00cff69cd3150283b1427505dcea46c42b70301ede69a95cf85c1dc29c1b780f",
+    "src/main/java/org/jlinalg/cli/BclRun.java": "3b1966c18c9ff2d9c60f2cb4aa3bf23e5fc25608115aa73f8ed2c1684f452edd",
+    "src/main/java/org/jlinalg/cli/BclSampleSheet.java": "3c24874b6963bb61a23ed86b8e749ddd8dda422483c6dac0c6b245aa2537ce69",
+    "src/main/java/org/jlinalg/cli/BclTile.java": "9cfc2dd49754219c486a10ebc3f13a2546c701f4148f9c3d59984b9a590f06a7",
+    "src/test/java/org/jlinalg/cli/BclFastqCliTest.java": "8fa4b22d7c85d6fd0d689380c3f16e6d80b6010bcbe673e42a363863c6ba2bd9",
+    "tools/literature/bcl_fastq_compare.py": "570f799534d17295f5eb57142e497250dfeeede5a92ea406f8757b5a50d7cfd1",
+    "tools/literature/bcl_fastq_controls.py": "f7b76e2ce09b4ed58d5669df901e30eb6e6372aa958cd13f71c86050a30207ba"
+  }
+}

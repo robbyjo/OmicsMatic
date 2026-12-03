@@ -1,3 +1,17 @@
+# Native BCL-to-FASTQ conversion
+
+250 papers · 233 validated tool families (44 native, 189 upstream) · 2,414 reviewed uses · 374 pending uses · 216 missing labels.
+
+Java converts classic per-tile BCL or four-bin CBCL v1 to untrimmed FASTQ, applies passing filters and demultiplexes one or two literal sample indexes. The twelve paper roles retain their published editions and settings.
+
+**Warnings and required actions**
+
+Confirm the run layout, literal indexes and i5 orientation. Inspect undetermined counts. Adapter trimming, aggregated BCL and historical vendor runs require separate handling. Original bcl2fastq execution remains skipped.
+
+[Command and comparison results](../../bcl-fastq.md)
+
+---
+
 # ArchR single-cell chromatin QC and doublet filtering
 
 250 papers · 232 validated tool families (43 native, 189 upstream) · 2,414 reviewed uses · 374 pending uses · 217 missing labels.
@@ -1105,7 +1119,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | Space Ranger | 10 | native-subset-validated | Java filters classic Visium gene-expression MEX by the recorded tissue calls and feature panel, computes spot QC and image coordinates, and reports per-gene UMI, detection and normalized averages. The licensed FASTQ and image pipeline is skipped. |
 | Signac | 10 | upstream-adapter-validated | signac-tools provides 11 explicit workflows: Java RunTFIDF methods 1-4 and FindTopFeatures, fragment/FeatureMatrix/nucleosome counts, TSS/GeneActivity, supplied-population motif enrichment and coverage; guarded original SVD, motif scanning/construction, LinkPeaks backgrounds, current Seurat Wilcoxon/LR and MACS2 peak calling. Existing chromvar-tools is routed without duplicate credit. Native normalization retains complete sparse geometry and explicit selection; selection uses the current 1.17.1 assay-wrapper contract. R/package profiles, references/motifs, exact private MACS/Python and author settings stay explicit. Historical extracted functions on current dependencies do not reproduce whole historical environments. Broader Signac features, custom paper transforms/models, integration and biological interpretation remain outside scope. Read SIGNAC_TOOLS.md. |
 | SHAPEIT | 10 | upstream-adapter-validated | Original pinned SHAPEIT5 c34d (banner 5.1.1) ordinary diploid-GT cohort/reference/scaffold common phasing through shapeit-tools. Indexed BGZF BCF2.2 with supplied CSI, complete raw-record/original-join census, source selection, native genetic-map and genotype checks, private 32-member runtime/loader, owned process limits and full output audits. Explicit declared-count and missing-call policies; original reference-assisted AN is preserved with separately verified target AC/AN. The source checkout provides a pinned download/source builder feeding the exact-member adopter; reserve 8 GiB build disk and use Linux Python 3.11+, dpkg-deb, setsid and prlimit. Explicit download/build/install permissions are required. The JAR export still adopts existing permitted exact members. Linux x86_64 AVX2/FMA Java is required for analysis. SKIP3 unavailable/forbidden runtime or unsupported capability; FAIL2 invalid input,integrity,execution,capacity or finalization. Read SHAPEIT_COMMON_WORKFLOW.md and SHAPEIT_DEVELOPMENT.md. SHAPEIT2/4, historical 5.0.0/local-contig posterior,VCF/bare-BCF conversion,binary,pedigree/haploid/phase-set,rare/ligation,phase accuracy and whole-paper reconstruction remain unfinished. |
-| bcl2fastq | 12 | missing | Twelve papers name bcl2fastq or Bcl2fastq2. Original converter execution is skipped. Supply an eligible licensed installation, an instrument run folder and its sample sheet before conversion. |
+| bcl2fastq | 12 | native-subset-validated | Java converts classic per-tile BCL or four-bin CBCL v1 to untrimmed FASTQ, applies passing filters and demultiplexes one or two literal sample indexes. The twelve paper roles retain their published editions and settings. |
 | SIFT | 10 | existing-lookup | Scope limited to the existing adapter, lookup or export; upstream software is not bundled. |
 | AUCell | 10 | native-subset-validated | Normalized recovery AUC; deterministic input-order ties differ from randomized R ties |
 | SpliceAI | 10 | existing-lookup | Scope limited to the existing adapter, lookup or export; upstream software is not bundled. |

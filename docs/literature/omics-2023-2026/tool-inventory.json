@@ -17779,9 +17779,9 @@
     "name": "bcl2fastq",
     "pattern": "(?<!\\w)bcl[-_ ]?2[-_ ]?fastq(?:2)?(?!\\w)",
     "role": "Base-call conversion and sample demultiplexing",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Twelve papers name bcl2fastq or Bcl2fastq2. Original converter execution is skipped. Supply an eligible licensed installation, an instrument run folder and its sample sheet before conversion.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/BclFastqCli.java",
+    "coverage_note": "Java converts classic per-tile BCL or four-bin CBCL v1 to untrimmed FASTQ, applies passing filters and demultiplexes one or two literal sample indexes. The twelve paper roles retain their published editions and settings.",
     "paper_count": 12,
     "papers": [
       "P005",
@@ -17797,19 +17797,19 @@
       "P169",
       "P228"
     ],
-    "implementation_status": "missing",
+    "implementation_status": "native-subset-validated",
     "project_adapter_available": false,
     "canonical_adapter_available": false,
     "source_roles_reviewed": 10,
     "source_role_coverage": "quantification-role-coverage.json",
     "whole_paper_reproduced": false,
-    "implementation_source": null,
+    "implementation_source": "src/main/java/org/jlinalg/cli/BclFastqCli.java",
     "native_helper_source": null,
     "runtime_admission_available": false,
     "runtime_analysis_status": "skipped-license-and-instrument-requirements-unresolved",
     "workflow_validation": "bcl2fastq-runtime-policy.json",
-    "implementation_scope": "Twelve papers name bcl2fastq or Bcl2fastq2. Original converter execution is skipped. Supply an eligible licensed installation, an instrument run folder and its sample sheet before conversion.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
+    "implementation_scope": "Java converts classic per-tile BCL or four-bin CBCL v1 to untrimmed FASTQ, applies passing filters and demultiplexes one or two literal sample indexes. The twelve paper roles retain their published editions and settings.",
+    "validation_note": "Complete MiSeq vendor digest and independent HiSeq and NovaSeq Picard comparisons on public instrument data.",
     "source_role_qualification": "docs/literature/haploreg/BCL2FASTQ-SOURCE-ROLES.json",
     "paper_role_coverage": {
       "P005": "Keep the two instrument descriptions and edition attribution distinct. No licensed converter was executed.",
@@ -17824,7 +17824,8 @@
       "P099": "The paper describes the allowance as edit distance less than two; that wording does not establish insertion/deletion matching semantics. Cell selection, read subsampling, peak calling and HTSeq-based peak-count construction are separate downstream steps.",
       "P169": "The release and conversion/index settings are unstated. Library-adapter editing, perfect-match probe association, barcode filtering and MPRAnalyze statistical models are separate from bcl2fastq.",
       "P228": "Image analysis/base calling is separately attributed to NovaSeq Control software. The exact bcl2fastq patch, sample sheet, orientation and cycle masks are unstated. Trimming, STAR alignment, featureCounts, DESeq2 and g:Profiler are separate."
-    }
+    },
+    "workflow_qualification": "docs/literature/bcl-fastq/QUALIFICATION.json"
   },
   {
     "id": "sift",
