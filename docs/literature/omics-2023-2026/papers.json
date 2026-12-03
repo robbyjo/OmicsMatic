@@ -57673,7 +57673,7 @@
       {
         "tool_id": "finemap",
         "tool": "FINEMAP",
-        "analysis_role": "Bayesian fine-mapping of association loci",
+        "analysis_role": "Dosage-LD fine-mapping across BBJ and UKB",
         "evidence_section": "Methods / Statistical fine-mapping",
         "evidence_paragraph_index": 37,
         "matched_text": "FINEMAP",
@@ -57683,9 +57683,9 @@
         "version_reported_near_name": "1.4",
         "evidence_selection": "individually-reviewed-expanded-primary-source-census",
         "evidence_paragraph_sha256": "d446b307e75397dfca56f81357d2da349ad0d6bb9fb508131c824e136d7ac7dc",
-        "use_summary": "Applied FINEMAP 1.4 to genome-wide significant loci using primary Japanese meta-analysis statistics and dosage LD from the first BBJ cohort via LDstore 2.0. Started with at most 10 causal variants and reran with 20 when the reported estimated count reached 10; used marginal PPI. Also fine-mapped 37 corresponding UKB traits with White British dosage LD. Reported 3,309 completed loci of 3,390, excluding 48 MHC-overlapping loci and 16 loci unsupported by conditional analysis.",
+        "use_summary": "Fine-mapped significant BBJ and corresponding UKB loci using FINEMAP 1.4. The released script uses the largest GWAS sample count at a locus, reads the dosage BCOR panel, allows the sample counts to differ and runs causal caps of both 10 and 20. The paper describes refitting loci that reach 10 inferred signals.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525193/ (section: Methods / Statistical fine-mapping)",
-        "implementation_scope_note": "The exact estimate triggering 10-to-20 refitting, further locus accounting and author preparation need Supplementary Note 3/author code; do not infer the trigger from a generic output field. The stated MHC coordinates alone do not establish assembly. Original LDstore/dosage preparation, conditional QC, adaptive refitting and historical author inputs are distinct from a supplied-LD FINEMAP run. This review does not admit a runtime, establish an executed author command or reproduce a complete paper.",
+        "implementation_scope_note": "Both original cap searches were compared on supplied BCOR with a different LD-panel sample size. Choosing the fit for downstream marginal PPI, generating the dosage panel and repeating conditional locus exclusions require additional study inputs.",
         "supporting_evidence": [
           {
             "paragraph_index": 58,
@@ -57697,7 +57697,13 @@
             "paragraph_sha256": "d6f23aa2bc247b52d4520d0f33da6711a946427ff8a6acbf1e9714cfb5a8f0ea",
             "section": "Associated Data / Data Availability Statement"
           }
-        ]
+        ],
+        "study_code_evidence": "docs/literature/finemap/STUDY-SOURCES.json",
+        "source_role_qualification": {
+          "operation": "Dosage-LD fine-mapping across BBJ and UKB",
+          "reported_edition": "1.4",
+          "attribution": "reviewed study methods and released analysis code"
+        }
       },
       {
         "tool_id": "gatk",
@@ -64795,7 +64801,7 @@
       {
         "tool_id": "finemap",
         "tool": "FINEMAP",
-        "analysis_role": "Bayesian fine-mapping of association loci",
+        "analysis_role": "Host QTL fitting and cross-method minimum PIP",
         "evidence_section": "Methods / eQTL and sQTL fine-mapping",
         "evidence_paragraph_index": 43,
         "matched_text": "FINEMAP",
@@ -64805,9 +64811,9 @@
         "version_reported_near_name": "1.3.1",
         "evidence_selection": "individually-reviewed-expanded-primary-source-census",
         "evidence_paragraph_sha256": "637081bbf0db0e7963c99c73e43f4a62588f84d69796296c9cf712a8b72af0bd",
-        "use_summary": "Fine-mapped eQTLs and other QTLs with FINEMAP 1.3.1 and susieR 0.11.43 using summary statistics and in-sample covariate-adjusted LD. The paper reports default FINEMAP parameters and reduces SuSiE effects from 10 to 5. It fits all genes regardless of minimum P, defines consensus PIP as the minimum from both programs and calls putative causal QTLs above 0.9. Downstream CLPP uses these consensus PIPs; functional enrichment also reuses GTEx minimum-PIP results.",
+        "use_summary": "Fine-mapped human eQTLs, sQTLs and pQTLs using FINEMAP 1.3.1 defaults and in-sample covariate-adjusted LD. The companion SuSiE analysis uses five effects. The authors take the lower of the two marginal PIPs and call a putative causal variant above 0.9.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525184/ (section: Methods / eQTL and sQTL fine-mapping)",
-        "implementation_scope_note": "The SuSiE effects change is not evidence for an additional FINEMAP command override. FINEMAP fitting, SuSiE fitting, minimum-PIP consensus, colocalization/CLPP, external GTEx reuse and author low/missing-pQTL zero-filling remain separate. Do not silently use later FINEMAP/susieR editions, fill ordinary FINEMAP omissions with zero or treat an original FINEMAP PIP as the published consensus. This review does not admit a runtime, establish an executed author command or reproduce a complete paper.",
+        "implementation_scope_note": "The supplied-LD fit was compared with the original 1.3.1 executable. Java matched R on all 7,129 published ALDH2 and ABO eQTL and pQTL pairs. Original participant LD preparation, historical SuSiE model fitting and downstream CLPP remain separate operations.",
         "supporting_evidence": [
           {
             "paragraph_index": 58,
@@ -64829,7 +64835,13 @@
             "paragraph_sha256": "0b0cc3122806c5d4f9a36985a6f22667adb18baa3db9827cf03f6a7476bedc98",
             "section": "Associated Data / Data Availability Statement"
           }
-        ]
+        ],
+        "study_code_evidence": "docs/literature/finemap/STUDY-SOURCES.json",
+        "source_role_qualification": {
+          "operation": "Host QTL fitting and cross-method minimum PIP",
+          "reported_edition": "1.3.1",
+          "attribution": "reviewed study methods and released analysis code"
+        }
       },
       {
         "tool_id": "gatk",
@@ -87072,7 +87084,7 @@
       {
         "tool_id": "finemap",
         "tool": "FINEMAP",
-        "analysis_role": "Bayesian fine-mapping of association loci",
+        "analysis_role": "Common-variant GWAS shotgun stochastic search",
         "evidence_section": "Material and methods / Common-variant association testing in imputed data / Fine-mapping",
         "evidence_paragraph_index": 23,
         "matched_text": "FINEMAP",
@@ -87082,10 +87094,16 @@
         "version_reported_near_name": "1.4",
         "evidence_selection": "individually-reviewed-expanded-primary-source-census",
         "evidence_paragraph_sha256": "f43fc009567acd99e8d92803c59fe9663b8eca43ca8a59b3dcf6f78356698d5c",
-        "use_summary": "Fine-mapped common-variant GWAS loci with FINEMAP 1.4 using shotgun stochastic search and at most 10 causal SNPs per locus. LDstore 2.0 computed LD using the same individuals used for each trait GWAS.",
+        "use_summary": "Ran FINEMAP 1.4 shotgun stochastic search with a cap of 10 causal variants per common-variant locus. The UKB researchers used LDstore 2.0 to estimate LD in the participants for each trait. Their BMRC script selects a single master-file dataset per array task.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696503/ (section: Material and methods / Common-variant association testing in imputed data / Fine-mapping)",
-        "implementation_scope_note": "The paragraph does not establish an author random seed, full CLI command, genome/allele preparation or a covariate-residualization procedure for LD. Same-participant LD is an author preparation requirement; a supplied LD matrix alone cannot certify that correspondence. Historical input/model parity and full paper reproduction remain unqualified. This review does not admit a runtime, establish an executed author command or reproduce a complete paper.",
-        "supporting_evidence": []
+        "implementation_scope_note": "The one-locus 1.4 fit was compared with a direct single-dataset BMRC-style invocation. Original UKB participant membership and cohort-wide statistics are required to reproduce the published loci. The separate cloud script names another edition.",
+        "supporting_evidence": [],
+        "study_code_evidence": "docs/literature/finemap/STUDY-SOURCES.json",
+        "source_role_qualification": {
+          "operation": "Common-variant GWAS shotgun stochastic search",
+          "reported_edition": "1.4",
+          "attribution": "reviewed study methods and released analysis code"
+        }
       },
       {
         "tool_id": "gatk",

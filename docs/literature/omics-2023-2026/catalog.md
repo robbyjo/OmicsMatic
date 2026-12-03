@@ -1,3 +1,17 @@
+# FINEMAP locus searches and QTL consensus
+
+250 papers · 222 validated tool families (42 native, 180 upstream) · 2,385 reviewed uses · 397 pending uses · 225 missing labels.
+
+FINEMAP 1.4 runs the BBJ two-cap and UKB ten-causal-variant searches. FINEMAP 1.3.1 fits supplied QTL statistics and adjusted LD. Java combines same-locus FINEMAP and SuSiE PIPs by variant.
+
+**Warnings and required actions**
+
+Read WARNINGS.md. Install the required private academic edition for fitting. Confirm LD and allele alignment. Select the appropriate BBJ fit. For QTL consensus, supply both PIP tables for the same gene, assay and locus.
+
+[Command and comparison results](../../finemap.md)
+
+---
+
 # bin2cell spatial bin assignment and cell counts
 
 250 papers · 221 validated tool families (42 native, 179 upstream) · 2,385 reviewed uses · 397 pending uses · 226 missing labels.
@@ -3593,7 +3607,7 @@ Nature Genetics · 2024-10-03 · [DOI](https://doi.org/10.1038/s41588-024-01913-
 | --- | --- | --- |
 | BWA | The Burrows–Wheeler Aligner mapped whole-genome reads to hg19 during construction of the imputation reference panel. Duplicate removal followed alignment. | Methods / WGS and creation of the imputation reference panel |
 | BOLT-LMM | Linear mixed-model GWAS. | Methods / Quantitative phenotype curation, QC and normalization |
-| FINEMAP | Bayesian fine-mapping of association loci. | Methods / Statistical fine-mapping |
+| FINEMAP | Fine-mapped significant BBJ and corresponding UKB loci using FINEMAP 1.4. The released script uses the largest GWAS sample count at a locus, reads the dosage BCOR panel, allows the sample counts to differ and runs causal caps of both 10 and 20. The paper describes refitting loci that reach 10 inferred signals. | Methods / Statistical fine-mapping |
 | GATK | Variant discovery and recalibration. | Methods / WGS and creation of the imputation reference panel |
 | IMPUTE | Genotype imputation. | Methods / WGS and creation of the imputation reference panel |
 | LDSC | Used for association inflation assessment. | Methods / LD Score regression |
@@ -3965,7 +3979,7 @@ Nature Genetics · 2024-09-24 · [DOI](https://doi.org/10.1038/s41588-024-01896-
 | --- | --- | --- |
 | coloc | Shared-signal colocalization analysis. | Methods / Defining shared and specific QTLs |
 | FastQTL | Permutation-based molecular QTL mapping. | Methods / eQTL and sQTL fine-mapping |
-| FINEMAP | Bayesian fine-mapping of association loci. | Methods / eQTL and sQTL fine-mapping |
+| FINEMAP | Fine-mapped human eQTLs, sQTLs and pQTLs using FINEMAP 1.3.1 defaults and in-sample covariate-adjusted LD. The companion SuSiE analysis uses five effects. The authors take the lower of the two marginal PIPs and call a putative causal variant above 0.9. | Methods / eQTL and sQTL fine-mapping |
 | GATK | Variant discovery and recalibration. | Methods / Genotyping, RNA-seq and protein expression measurement |
 | LeafCutter | Quantified splicing levels using LeafCutter0.2.7 for an sQTL calling/fine-mapping pipeline that included15 PEER factors. | Methods / eQTL and sQTL fine-mapping |
 | PEER | Latent confounder estimation. | Methods / eQTL and sQTL fine-mapping |
@@ -5104,7 +5118,7 @@ American Journal of Human Genetics · 2025-09-04 · [DOI](https://doi.org/10.101
 | BCFtools | Variant manipulation, calling, normalization and filtering. | Material and methods / Variant consequence annotation |
 | CADD | Variant deleteriousness annotation. | Material and methods / Variant consequence annotation |
 | DESeq2 | Used DESeq2 1.42.0 to normalize RSEM transcript counts in adipose cells. In CRISPR adipocyte RNA-seq, removed raw counts below 10 and compared with the Cas9 empty baseline. A separate pathway analysis used regularized-log-transformed counts for GSEA. | Material and methods / Wet lab methods / RNA-seq of human white adipose tissue cells |
-| FINEMAP | Bayesian fine-mapping of association loci. | Material and methods / Common-variant association testing in imputed data / Fine-mapping |
+| FINEMAP | Ran FINEMAP 1.4 shotgun stochastic search with a cap of 10 causal variants per common-variant locus. The UKB researchers used LDstore 2.0 to estimate LD in the participants for each trait. Their BMRC script selects a single master-file dataset per array task. | Material and methods / Common-variant association testing in imputed data / Fine-mapping |
 | GATK | Variant discovery and recalibration. | Material and methods / ES data QC / ES data QC summary |
 | GSEA | Ranked gene-set enrichment. | Material and methods / Wet lab methods / Pathway enrichment in CRISPR RNA-seq data |
 | Hail | Ran Hail sample_qc() for UKB exome sample QC, applying median-plus-or-minus-four-MAD exclusions within ancestry super-populations and separately by ES tranche. Separately obtained previously calculated Genebass gene-association summaries in Hail MatrixTable format. | Material and methods / ES data QC / Variant and sample-level QC |

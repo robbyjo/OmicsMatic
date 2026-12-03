@@ -1,3 +1,17 @@
+# FINEMAP locus searches and QTL consensus
+
+250 papers · 222 validated tool families (42 native, 180 upstream) · 2,385 reviewed uses · 397 pending uses · 225 missing labels.
+
+FINEMAP 1.4 runs the BBJ two-cap and UKB ten-causal-variant searches. FINEMAP 1.3.1 fits supplied QTL statistics and adjusted LD. Java combines same-locus FINEMAP and SuSiE PIPs by variant.
+
+**Warnings and required actions**
+
+Read WARNINGS.md. Install the required private academic edition for fitting. Confirm LD and allele alignment. Select the appropriate BBJ fit. For QTL consensus, supply both PIP tables for the same gene, assay and locus.
+
+[Command and comparison results](../../finemap.md)
+
+---
+
 # bin2cell spatial bin assignment and cell counts
 
 250 papers · 221 validated tool families (42 native, 179 upstream) · 2,385 reviewed uses · 397 pending uses · 226 missing labels.
@@ -1082,7 +1096,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | LDstore | 3 | native-subset-validated | Native Java extracts ordered, signed regional correlation matrices and allele metadata from existing LDstore 2.0 BCOR v1.1 files. Generating BCOR from imputed dosages remains pending. |
 | AutoComplete | 3 | upstream-adapter-validated | AutoComplete 1.0.0 fits a copy-masked autoencoder on numeric phenotypes. Each bootstrap draw retains its own imputed table and portable model. Java applies the trained model offline. |
 | BOLT-LMM | 3 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |
-| FINEMAP | 3 | missing | No equivalent workflow identified in the current source inventory. |
+| FINEMAP | 3 | upstream-adapter-validated | FINEMAP 1.4 runs the BBJ two-cap and UKB ten-causal-variant searches. FINEMAP 1.3.1 fits supplied QTL statistics and adjusted LD. Java combines same-locus FINEMAP and SuSiE PIPs by variant. |
 | SBayesR | 3 | missing | No equivalent workflow identified in the current source inventory. |
 | Verkko | 3 | missing | Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending. |
 | MAJIQ | 3 | missing | No equivalent workflow identified in the current source inventory. |

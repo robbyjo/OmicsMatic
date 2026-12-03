@@ -1,0 +1,26 @@
+{
+  "type": "Published variant probabilities extracted per gene and QTL type",
+  "files": {
+    "ALDH2": {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/finemap/japan-omics-browser/ALDH2/b445846cd0ea76b7da5fb0c21e7d1ac5226816dcec267bb4e0c367b78f7d79f1.tsv",
+      "generation": "1796311129329743",
+      "bytes": 128381,
+      "sha256": "b445846cd0ea76b7da5fb0c21e7d1ac5226816dcec267bb4e0c367b78f7d79f1",
+      "crc32c": "QiCRFQ==",
+      "full_generation_readback": true,
+      "source": "https://japan-omics.jp/gene/JCTF?input_value=ALDH2",
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/finemap/japan-omics-browser/ALDH2/b445846cd0ea76b7da5fb0c21e7d1ac5226816dcec267bb4e0c367b78f7d79f1.tsv#1796311129329743' 'ALDH2.tsv'"
+    },
+    "ABO": {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/finemap/japan-omics-browser/ABO/6cea635259e27fcb1aa2bbce9e941d269b199fa3b420548b18bc929e561e7c17.tsv",
+      "generation": "1796311137271653",
+      "bytes": 110847,
+      "sha256": "6cea635259e27fcb1aa2bbce9e941d269b199fa3b420548b18bc929e561e7c17",
+      "crc32c": "+Q9zOA==",
+      "full_generation_readback": true,
+      "source": "https://japan-omics.jp/gene/JCTF?input_value=ABO",
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/finemap/japan-omics-browser/ABO/6cea635259e27fcb1aa2bbce9e941d269b199fa3b420548b18bc929e561e7c17.tsv#1796311137271653' 'ABO.tsv'"
+    }
+  },
+  "derivation": "tools/literature/finemap/study_pips.py extracts the displayed per-method PIPs with GRCh38 allele keys and QTL types. These GCS objects preserve the canonical rows used in the comparison."
+}

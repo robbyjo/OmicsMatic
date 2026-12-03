@@ -1,18 +1,22 @@
-# Omics toolbox handover, 2026-12-02
+# Omics toolbox handover, 2026-12-03
 
 The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and
 AJHG (75). Of 2,782 paper–tool records, 2,385 have individually reviewed sources
-and 397 await review. There are **221 tool families with validated operations**,
-including 42 native Java implementations and 179 upstream integrations.
-The inventory lists 466 named tool labels, including 226 missing labels.
-[Catalog and counts](omics-2023-2026/README.md) · [Effective registry](bin2cell/REGISTRY.json)
+and 397 await review. There are **222 tool families with validated operations**,
+including 42 native Java implementations and 180 upstream integrations.
+The inventory lists 466 named tool labels, including 225 missing labels.
+[Catalog and counts](omics-2023-2026/README.md) · [Effective registry](finemap/REGISTRY.json)
+
+FINEMAP covers three human genetics papers. The BBJ profile retains both released cap searches. The UKB profile uses the ten-variant cap. The QTL profile uses 1.3.1 defaults and Java computes the lower FINEMAP/SuSiE PIP. The original study comparison covers 7,129 publicly displayed ALDH2 and ABO eQTL/pQTL records. Each minimum PIP and threshold call agreed with R. Original cohort LD, complete locus selection and historical SuSiE fits remain open. [Command and actions](../finemap.md) · [Qualification](finemap/QUALIFICATION.json) · [Source scripts](finemap/STUDY-SOURCES.json) · [Reference recovery](finemap/REFERENCE-GCS.json)
+
+Next, review the three Subread suite labels against the existing featureCounts operation and the 15 featureCounts paper records. Distinguish counting from alignment and examine cited versions and author options before adding coverage. Higher-frequency pending labels also include bcl2fastq, nf-core and MaxQuant. Cell Ranger is excluded by request.
 
 The bin2cell command reconstructs cells from Visium HD bins. P051 sums destriped counts after H&E and expression-image segmentation. P117 uses expanded H&E labels to sum raw counts and average coordinates per sample. On patches of the two original adrenal slides, the Java output agreed with the released R operations across 32,285 features and 953 cell groups. One bin absent after segmentation filtering became a literal missing-label group in the archived R workflow. The command retains it and issues a warning.
 [Usage and required actions](../bin2cell.md) · [Direct comparisons](bin2cell/QUALIFICATION.json) · [Study sources](bin2cell/STUDY-SOURCES.json) · [Reference generations](bin2cell/REFERENCE-GCS.json)
 
 After publication, cleanup increased free space by 22,090,833,920 bytes on Linux and 761,561,088 bytes on Windows. The nine newly mirrored GEO objects and eight reused StarDist reference files were checked against their recorded GCS generations before local removal. [Cleanup receipt and restore instructions](bin2cell/CLEANUP.json)
 
-For the original TMA9 lung slide, the whole-slide gene detection counts matched for all 17,252 genes, and all 238,906,984 RGB pixels in the published H&E render matched. The cell assignment comparisons used a registered tumor patch. For the next GWAS integration, the catalog lists FINEMAP in P136, P157 and P220. Check those study-specific inputs, priors, search options and release terms before qualifying a fine-mapping operation.
+For the original TMA9 lung slide, the whole-slide gene detection counts matched for all 17,252 genes, and all 238,906,984 RGB pixels in the published H&E render matched. The cell assignment comparisons used a registered tumor patch.
 
 StarDist supports H&E and expression-image segmentation through the original study-specific bin2cell wrappers, plus 3D training and inference. On two 1024 × 1024 patches from the deposited adrenal slides, the command detected 3,719 and 2,902 nuclei. For the lung profiles, validation used public microscopy controls. A low-range 16-bit fluorescence TIFF decoded to all zeros in the upstream wrapper. Storing the identical intensities in an 8-bit image yielded 120 detected objects. Confirm the decoded image range before interpreting an empty mask.
 [Command and input requirements](../stardist.md) · [Model and paper sources](stardist/STUDY-SOURCES.json) · [Qualification](stardist/QUALIFICATION.json) · [Reference recovery](stardist/REFERENCE-GCS.json)
@@ -133,8 +137,7 @@ GCS prefix. On December 2 all five pinned nf-core Hi-C control objects were
 read in full again. Each matched its generation, byte count, SHA-256, MD5 and
 stored CRC32C. [Object generations and restore notes](../../tools/literature/nfcore_hic210/REFERENCE-GCS.json)
 Keep WSL disabled. Skip Cell Ranger, keep
-MaxQuant runtime analyses skipped and pending, and resolve the additional
-FINEMAP terms before installing it.
+MaxQuant runtime analyses skipped and pending. The user approved FINEMAP 1.3.1 and 1.4 for private academic use.
 
 ## GCTB sparse SBayesR and annotated SBayesRC
 
@@ -385,7 +388,7 @@ runner profile, retaining exact runtime/source/image contracts. Keep WSL disable
 See [actual capability report](nfcore-container-setup-validation/HOST-PROBE-20261202.json).
 This adds no family/review credit and does not invalidate earlier passing controls.
 
-FINEMAP additional-license decision remains unresolved: do not download/run it.
+The FINEMAP license decision recorded at this earlier checkpoint was superseded by approval for private academic use of 1.3.1 and 1.4.
 Cell Ranger/ARC remain excluded; MaxQuant runtime stays skipped/pending. No new
 license or sign-in question is pending. No release/tag or development literature
 Pages publication is part of this work. Prior minfi cleanup below is complete

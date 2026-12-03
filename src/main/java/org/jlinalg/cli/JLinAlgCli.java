@@ -265,6 +265,8 @@ public final class JLinAlgCli {
             return SequenceToolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("sequence-tools"))
             return SequenceUtilsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("finemap"))
+            return FinemapCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("bin2cell"))
             return Bin2CellCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("stardist"))
@@ -636,6 +638,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar visium-matrix --help
               java -jar omicsmatic-<version>.jar bayesspace --help
               java -jar omicsmatic-<version>.jar stardist --help
+              java -jar omicsmatic-<version>.jar finemap --help
               java -jar omicsmatic-<version>.jar bin2cell --help
               java -jar omicsmatic-<version>.jar softimpute --help
               java -jar omicsmatic-<version>.jar autocomplete --help
