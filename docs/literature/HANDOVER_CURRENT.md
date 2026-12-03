@@ -4,6 +4,8 @@ The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJ
 
 Classic Visium tissue and biopsy editing is available through the offline browser and Java. On two public cortex slides all 9,984 original tissue flags matched Space Ranger. On those slides and the colorectal study’s GSM9066294 sample, all edited regions matched an independent calculation. The lung HD registration and original colorectal biopsy outlines remain outstanding. [Command and warnings](../loupe-tools.md) · [Qualification](loupe-tools/QUALIFICATION.json) · [Reference recovery](loupe-tools/REFERENCE-GCS.json)
 
+Visium cleanup recovered 796.4 MiB of measured free space across Windows and Linux. All ten public references have verified, generation-pinned recovery commands. [Cleanup receipt](loupe-tools/CLEANUP.json)
+
 FACSDiva exports now support saved tube statistics, native linear scatter gating and optional CytoML replay. On the public 19,090-event tube, both native scatter memberships matched direct CytoML for either scatter ordering. Recorded ordering retained 17,511 events after two gates, compared with 17,543 saved by the vendor. All 58 saved population rows across 13 tubes were checked. Acquisition and sorting still require the instrument. [Commands and warnings](../facsdiva.md) · [Qualification](facsdiva/QUALIFICATION.json) · [Paper roles](facsdiva/SOURCE-ROLES.json)
 
 FACSDiva cleanup recovered 2.88 GiB of measured free space across Windows and Linux. The four public references have generation-pinned recovery commands. CytoML and flowWorkspace loaded successfully after removal of the comparison directory and installation cache. [Cleanup receipt](facsdiva/CLEANUP.json)
