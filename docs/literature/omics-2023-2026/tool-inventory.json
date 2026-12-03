@@ -43777,14 +43777,14 @@
     "name": "Loupe Browser",
     "pattern": "(?<!\\w)Loupe(?:\\s*Browser)?(?!\\w)",
     "role": "Interactive spatial spot selection and image alignment",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Manual spinal-cord spot annotation; Tissue masking and HD image registration; Fluorescence-guided tissue spot selection; Visium Manual Alignment Wizard; Biopsy-specific spot export. Original software comparison pending.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/LoupeToolsCli.java",
+    "coverage_note": "Native classic Visium image editor for tissue masks, fiducial refitting and biopsy barcode export. The browser and Java produced identical region files on three public slides.",
     "disambiguation": "A Loupe file alone does not establish browser use; P087 credits LoupeR for export.",
-    "implementation_source": null,
-    "implementation_scope": "Manual spinal-cord spot annotation; Tissue masking and HD image registration; Fluorescence-guided tissue spot selection; Visium Manual Alignment Wizard; Biopsy-specific spot export. Original software comparison pending.",
-    "implementation_status": "missing",
-    "validation_note": "Study roles reviewed; execution pending.",
+    "implementation_source": "src/main/java/org/jlinalg/cli/LoupeToolsCli.java",
+    "implementation_scope": "Native classic Visium image editor for tissue masks, fiducial refitting and biopsy barcode export. The browser and Java produced identical region files on three public slides.",
+    "implementation_status": "native-subset-validated",
+    "validation_note": "14,976 spots checked. Browser and Java region exports matched on three slides. Two saved Loupe masks and landmark reconstructions were independently checked.",
     "paper_count": 5,
     "papers": [
       "P005",
@@ -43794,13 +43794,23 @@
       "P165"
     ],
     "paper_role_coverage": {
-      "P005": "Manual anatomical annotations and the original application remain pending.",
-      "P051": "An existing tissue mask can be consumed; creating or editing Loupe registration files remains pending.",
-      "P085": "The interactive fluorescence annotation remains pending.",
-      "P096": "The historical desktop wizard remains pending.",
-      "P165": "The original biopsy selections and GUI export remain pending."
+      "P005": "Classic spot-level tissue annotation is available. The authors’ spinal-cord annotations were unavailable for comparison.",
+      "P051": "Classic off-tissue editing is available. The human lung HD registration requires its original workflow.",
+      "P085": "Fluorescence-guided tissue selection is available on a registered classic slide. The comparison used an independent cortex slide.",
+      "P096": "Classic H&E tissue selection and landmark refitting are available. The historical 4.0 desktop wizard and original study registrations were untested.",
+      "P165": "The barcode export was checked on the study’s GSM9066294 image and positions with technical regions. The original 2-mm biopsy assignments remain unavailable."
     },
-    "source_role_qualification": "docs/literature/visium-matrix/LOUPE-BROWSER-SOURCE-ROLES.json"
+    "source_role_qualification": "docs/literature/visium-matrix/LOUPE-BROWSER-SOURCE-ROLES.json",
+    "native_component_available": true,
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "source_build_required": true,
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0,
+    "current_documentation": "docs/loupe-tools.md",
+    "current_qualification": "docs/literature/loupe-tools/QUALIFICATION.json",
+    "current_paper_role_limits": "Inspect the slide overlay and scale. Use the original workflow for HD or dual-image CytAssist registration. Reproducing the colorectal study assignments requires its original biopsy boundaries or barcode lists."
   },
   {
     "id": "louper",

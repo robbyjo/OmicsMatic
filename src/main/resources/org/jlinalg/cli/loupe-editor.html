@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>Visium spot editor · OmicsMatic</title>
+<style>
+:root{color-scheme:light;font:15px/1.45 "Segoe UI",system-ui,sans-serif;color:#192923;background:#faf9f4}
+*{box-sizing:border-box}body{margin:0}header{padding:14px 24px;background:#143e38;color:#f9fcf6;display:flex;align-items:baseline;gap:20px}h1{font-size:22px;margin:0;font-weight:600}#slide{color:#bcddd5}main{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:calc(100vh - 60px)}
+aside{padding:16px 18px;background:#f4f4ec;border-right:1px solid #c2d0c8;display:flex;flex-direction:column;gap:12px}label{display:block;font-weight:600}select,input:not([type=checkbox]),button{font:inherit;border:1px solid #9aac9f;border-radius:4px;padding:7px 9px;color:#193c31;background:white}select,input:not([type=checkbox]){width:100%;margin-top:3px}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #d27828}button.primary{color:white;background:#136459;border-color:#136459;font-weight:600}.row{display:flex;gap:6px;flex-wrap:wrap}#hint{margin:0;font-size:13px;color:#43584e}#view{padding:12px;display:flex;min-width:0;flex-direction:column;gap:8px}#frame{flex:1;min-height:440px;position:relative;background:#222c2a;overflow:hidden}canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}#status{margin:0;min-height:22px}.legend{display:flex;gap:16px;font-size:13px}.key::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:var(--c)}[hidden]{display:none!important}@media(max-width:720px){main{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr}#frame{min-height:65vh}header{padding:10px}}
+</style></head><body><header><h1>Visium spot editor</h1><span id="slide"></span></header>
+<main><aside aria-label="Spot selection tools">
+<label>Selection shape<select id="shape"><option value="spots">Single spot</option><option value="polygon">Polygon</option><option value="circle">Circle</option><option value="pan">Pan image</option><option value="landmark">Match fiducials</option></select></label>
+<label id="opbox">Action<select id="op"><option value="include">Include in tissue</option><option value="exclude">Exclude from tissue</option><option value="region">Assign region</option><option value="clear-region">Clear region</option></select></label>
+<label id="namebox" hidden>Region name<input id="region" autocomplete="off" placeholder="Biopsy A"></label>
+<p id="hint"></p><div class="row"><button id="finish" hidden>Finish polygon</button><button id="cancel" hidden>Cancel drawing</button><button id="undo">Undo</button></div>
+<label><input type="checkbox" id="overlay" checked> Show spots</label><div class="row"><button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="fit">Fit image</button></div>
+<button id="save" class="primary">Save selection JSON</button><button id="csv">Export region barcodes</button><button id="land" hidden>Export matched landmarks</button>
+</aside><section id="view" aria-label="Microscopy image and tissue selections"><div id="frame"><canvas id="map" tabindex="0" aria-label="Slide image. Use the selection tools to mark spots or pair fiducials."></canvas></div><div class="legend"><span class="key" style="--c:#13cba6">In tissue</span><span class="key" style="--c:#aaaeb4">Off tissue</span><span class="key" style="--c:#ffb44d">In a region</span></div><p id="status" role="status"></p></section></main>
+<script type="application/json" id="slide-data">@@DATA@@</script>
+<script>
+'use strict';
+const data=JSON.parse(document.querySelector('#slide-data').textContent), el=id=>document.getElementById(id);
+const canvas=el('map'), ctx=canvas.getContext('2d'), image=new Image(), pts=data.spots;
+const byId=new Map(pts.map((p,i)=>[p[0],i])), actions=data.actions.slice(), landmarks=new Map();
+let tissue,regions,vertices=[],picked=null,history=[],zoom=1,ox=0,oy=0,drag=null,ready=false;
+el('slide').textContent=data.slide;
+if(!data.fiducials.length) el('shape').querySelector('[value=landmark]').remove();
+function inside(p,v){
+ let hit=false;
+ for(let i=0,j=v.length-1;i<v.length;j=i++){
+  const a=v[j],b=v[i],cross=(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]);
+  if(cross===0&&p[0]>=Math.min(a[0],b[0])&&p[0]<=Math.max(a[0],b[0])&&p[1]>=Math.min(a[1],b[1])&&p[1]<=Math.max(a[1],b[1]))return true;
+  if((a[1]>p[1])!==(b[1]>p[1])&&((cross>0)===(b[1]>a[1])))hit=!hit;
+ }
+ return hit;
+}
+function replay(){
+ tissue=pts.map(p=>p[4]); regions=pts.map(()=>'');
+ for(const a of actions){
+  const ids=a.kind==='spots'?a.barcodes.map(id=>byId.get(id)):pts.map((_,i)=>i);
+  for(const i of ids){
+   const p=pts[i],xy=[p[1],p[2]];
+   if(a.kind==='polygon'&&!inside(xy,a.points))continue;
+   if(a.kind==='circle'&&Math.hypot(xy[0]-a.center[0],xy[1]-a.center[1])>a.radius)continue;
+   if(a.op==='include')tissue[i]=true;
+   else if(a.op==='exclude'){tissue[i]=false;regions[i]='';}
+   else if(a.op==='region'&&tissue[i])regions[i]=a.label;
+   else if(a.op==='clear-region')regions[i]='';
+  }
+ }
+}
+function note(msg=''){
+ el('status').textContent=(msg?msg+'  ':'')+tissue.filter(Boolean).length.toLocaleString()+' / '+pts.length.toLocaleString()+' spots in tissue · '+regions.filter(Boolean).length.toLocaleString()+' assigned to regions · '+actions.length+' edits';
+}
+function fit(){
+ const w=canvas.clientWidth,h=canvas.clientHeight;
+ zoom=Math.min(w/data.width,h/data.height);ox=(w-data.width*zoom)/2;oy=(h-data.height*zoom)/2;draw();
+}
+function screen(x,y){return [ox+x*data.scale*zoom,oy+y*data.scale*zoom];}
+function world(x,y){return [(x-ox)/(zoom*data.scale),(y-oy)/(zoom*data.scale)];}
+function draw(){
+ const w=canvas.clientWidth,h=canvas.clientHeight,dpr=window.devicePixelRatio||1;
+ if(!w||!h)return;
+ canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+ if(ready) ctx.drawImage(image,ox,oy,data.width*zoom,data.height*zoom);
+ if(el('overlay').checked){
+  for(let i=0;i<pts.length;i++){
+   const p=pts[i],[x,y]=screen(p[1],p[2]),r=Math.max(.7,p[3]*data.scale*zoom/2);
+   if(x+r<0||y+r<0||x-r>w||y-r>h)continue;
+   ctx.strokeStyle=regions[i]?'#ffb44d':tissue[i]?'#13cba6':'#aeb2b7';ctx.globalAlpha=tissue[i] ? 0.9 : 0.5;
+   ctx.lineWidth=regions[i]?2:1;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke();
+  }
+  ctx.globalAlpha=1;
+ }
+ if(el('shape').value==='landmark'){
+  ctx.strokeStyle='#ffdf6e';for(const f of data.fiducials){const [x,y]=screen(f[2],f[3]);ctx.strokeRect(x-2,y-2,4,4);}
+  for(const [i,t] of landmarks){const f=data.fiducials[i],a=screen(f[2],f[3]),b=screen(...t);ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke();ctx.strokeRect(b[0]-4,b[1]-4,8,8);}
+ }
+ if(vertices.length){ctx.strokeStyle='#ffdf6e';ctx.lineWidth=2;ctx.beginPath();vertices.forEach((v,i)=>{const xy=screen(...v);if(i)ctx.lineTo(...xy);else ctx.moveTo(...xy);});ctx.stroke();for(const v of vertices){const [x,y]=screen(...v);ctx.fillStyle='#ffdf6e';ctx.fillRect(x-2,y-2,5,5);}}
+ el('finish').disabled=vertices.length<3;el('cancel').hidden=!vertices.length&&picked===null;
+ el('save').disabled=el('csv').disabled=vertices.length>0||picked!==null;
+ el('undo').disabled=history.length===0&&actions.length===0;el('land').hidden=landmarks.size<2;
+}
+function tools(){
+ vertices=[];picked=null;const shape=el('shape').value;
+ el('opbox').hidden=['pan','landmark'].includes(shape);el('namebox').hidden=el('opbox').hidden||el('op').value!=='region';
+ el('finish').hidden=shape!=='polygon';
+ el('hint').textContent={spots:'Click a spot to apply the selected action.',polygon:'Click the polygon vertices, then finish the polygon.',circle:'Click the center, then a point on the perimeter.',pan:'Drag to move the image. Scroll to zoom.',landmark:'Click a fiducial outline, then its measured center in the image. Export two or more matches for a landmark fit.'}[shape];
+ canvas.style.cursor=shape==='pan'?'grab':'crosshair';draw();
+}
+function add(a){
+ const op=el('op').value,label=el('region').value.trim();
+ if(op==='region'&&(!label||/[\u0000-\u001f\u007f]/.test(label))){note('Enter a single-line region name.');return;}
+ a.op=op;if(op==='region')a.label=label;actions.push(a);history.push({type:'action'});vertices=[];replay();draw();note();
+}
+function nearest(list,xi,yi,q,limit){
+ let found=-1,best=Infinity;
+ for(let i=0;i<list.length;i++){const d=Math.hypot(list[i][xi]-q[0],list[i][yi]-q[1]);if(d<best&&d<=limit(list[i])){found=i;best=d;}}
+ return found;
+}
+function clickAt(x,y){
+ if(!ready)return;
+ const q=world(x,y),shape=el('shape').value;
+ if(shape==='spots'){
+  const i=nearest(pts,1,2,q,p=>Math.max(p[3]/2,3/(data.scale*zoom)));
+  if(i>=0)add({kind:'spots',barcodes:[pts[i][0]]});else note('No spot at that position.');
+ }else if(shape==='polygon'){vertices.push(q);draw();}
+ else if(shape==='circle'){if(!vertices.length){vertices=[q];draw();}else{const radius=Math.hypot(q[0]-vertices[0][0],q[1]-vertices[0][1]);if(radius>0)add({kind:'circle',center:vertices[0],radius});}}
+ else if(shape==='landmark'){
+  if(picked===null){
+   const i=nearest(data.fiducials,2,3,q,()=>12/(data.scale*zoom));if(i>=0){picked=i;vertices=[[data.fiducials[i][2],data.fiducials[i][3]]];draw();note('Click the measured center.');}
+  }else{
+   history.push({type:'landmark',i:picked,old:landmarks.get(picked)});landmarks.set(picked,q);picked=null;vertices=[];draw();note(landmarks.size+' matched fiducials.');
+  }
+ }
+}
+function scaleAt(x,y,m){
+ const before=world(x,y);zoom=Math.min(100,Math.max(.005,zoom*m));ox=x-before[0]*data.scale*zoom;oy=y-before[1]*data.scale*zoom;draw();
+}
+canvas.onpointerdown=e=>{
+ if(el('shape').value==='pan'){drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);}
+ else {const box=canvas.getBoundingClientRect();clickAt(e.clientX-box.left,e.clientY-box.top);}
+};
+canvas.onpointermove=e=>{if(drag){ox+=e.clientX-drag[0];oy+=e.clientY-drag[1];drag=[e.clientX,e.clientY];draw();}};
+canvas.onpointerup=canvas.onpointercancel=()=>{drag=null;};
+canvas.addEventListener('wheel',e=>{e.preventDefault();const b=canvas.getBoundingClientRect();scaleAt(e.clientX-b.left,e.clientY-b.top,e.deltaY<0?1.2:1/1.2);},{passive:false});
+el('finish').onclick=()=>{if(vertices.length>=3)add({kind:'polygon',points:vertices.slice()});};
+el('cancel').onclick=()=>{vertices=[];picked=null;draw();note();};
+el('undo').onclick=()=>{const h=history.pop();if(h?.type==='landmark'){if(h.old)landmarks.set(h.i,h.old);else landmarks.delete(h.i);}else actions.pop();vertices=[];picked=null;replay();draw();note();};
+el('shape').onchange=el('op').onchange=tools;el('overlay').onchange=draw;el('fit').onclick=fit;
+el('zoomIn').onclick=()=>scaleAt(canvas.clientWidth/2,canvas.clientHeight/2,1.4);el('zoomOut').onclick=()=>scaleAt(canvas.clientWidth/2,canvas.clientHeight/2,1/1.4);
+function download(name,type,value){const url=URL.createObjectURL(new Blob([value],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+el('save').onclick=()=>download('selection.json','application/json',JSON.stringify({format:data.format,source:data.source,actions},null,2)+'\n');
+const csv=s=>/[",\r\n]/.test(s)?'"'+s.replaceAll('"','""')+'"':s;
+el('csv').onclick=()=>download('barcode-regions.csv','text/csv','Barcode,Region\n'+pts.flatMap((p,i)=>regions[i]?[csv(p[0])+','+csv(regions[i])+'\n']:[]).join(''));
+el('land').onclick=()=>download('landmarks.tsv','text/tab-separated-values','row\tcol\timage_x\timage_y\n'+Array.from(landmarks,([i,q])=>[...data.fiducials[i].slice(0,2),...q].join('\t')+'\n').join(''));
+image.onload=()=>{ready=true;fit();note();};image.onerror=()=>note('Image unavailable. Keep the preview beside editor.html.');
+replay();tools();note();image.src='@@MIME@@'==='image/png'?'preview.png':'preview.jpg';new ResizeObserver(fit).observe(el('frame'));
+</script></body></html>

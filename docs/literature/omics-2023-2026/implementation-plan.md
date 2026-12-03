@@ -1,3 +1,17 @@
+# Classic Visium tissue selections and biopsy barcodes
+
+250 papers · 235 validated tool families (46 native, 189 upstream) · 2,414 reviewed uses · 374 pending uses · 214 missing labels.
+
+Native classic Visium image editor for tissue masks, fiducial refitting and biopsy barcode export. The browser and Java produced identical region files on three public slides.
+
+**Warnings and required actions**
+
+Inspect the slide overlay and scale. Use the original workflow for HD or dual-image CytAssist registration. Reproducing the colorectal study assignments requires its original biopsy boundaries or barcode lists.
+
+[Command and comparison results](../../loupe-tools.md)
+
+---
+
 # FACSDiva saved populations and event replay
 
 250 papers · 234 validated tool families (45 native, 189 upstream) · 2,414 reviewed uses · 374 pending uses · 215 missing labels.
@@ -1064,7 +1078,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | BayesSpace | 3 | upstream-adapter-validated | BayesSpace 1.5.1 fits joint Harmony-adjusted spatial clusters, six subspots per Visium spot and XGBoost expression predictions. Java computes sample-weighted module means from supplied scores and labels. |
 | VisiumStitcher | 1 | missing | Affine stitching of three hindlimb capture areas. Original software comparison pending. |
 | LoupeR | 1 | missing | Loupe file creation. Original software comparison pending. |
-| Loupe Browser | 5 | missing | Manual spinal-cord spot annotation; Tissue masking and HD image registration; Fluorescence-guided tissue spot selection; Visium Manual Alignment Wizard; Biopsy-specific spot export. Original software comparison pending. |
+| Loupe Browser | 5 | native-subset-validated | Native classic Visium image editor for tissue masks, fiducial refitting and biopsy barcode export. The browser and Java produced identical region files on three public slides. |
 | SoftImpute | 3 | upstream-adapter-validated | The original depression-study ALS wrapper, fivefold and tenfold observed-cell tuning, fixed-penalty R fits, and native Java soft-thresholded SVD are available. |
 | HaploReg | 3 | upstream-adapter-validated | HaploReg v4.2 supplies variant annotations, chromatin states, gene distances and population-specific LD through the Broad service or a verified saved response. Unreported LD pairs retain missing values. |
 | STAR | 53 | upstream-adapter-validated | STAR 2.7.11b typed bulk RNA index/alignment, raw GeneCounts and distinct Basic or supplied-junction two-pass workflows. Native exact-reference GTF/FASTQ checks, sealed index hashes, primary mate/base/quality audit and explicit strand/filter/overhang choices. Private Windows source build includes one documented transform.outQuant initialization fix; compiler warnings and failed attempts retained. BySJout uses bounded disk-backed SHA-256 content multisets because upstream disallows ordered output. STARsolo/WASP, UMI processing, fusions, legacy versions and full paper pipelines remain open |

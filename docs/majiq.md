@@ -4,7 +4,7 @@ The `majiq` command runs the original licensed MAJIQ v3 build, PSI coverage and 
 
 ## Install and verify
 
-Use an authorized Linux host with Python 3.12, a C++ compiler supporting OpenMP, HTSlib development headers and library, zlib and zstd. Obtain a license through the academic or commercial download appropriate to your use. Store the license in a private directory. The upstream academic revision is labeled 3.0.24, and its MAJIQ executable reports `3.0.25.dev1+g5dd09f4b`. The installer uses Git history to compute this version. [Registration](https://majiq.biociphers.org/app_download/) · [Upstream installation guide](https://biociphers.bitbucket.io/majiq-docs/getting-started-guide/installing.html)
+Use an authorized Linux host with Python 3.12, a C++17 compiler supporting OpenMP, HTSlib development headers and library, zlib and zstd. Obtain a license through the academic or commercial download appropriate to your use. Store the license in a private directory. The upstream academic revision is labeled 3.0.24, and its MAJIQ executable reports `3.0.25.dev1+g5dd09f4b`. The installer uses Git history to compute this version. [Registration](https://majiq.biociphers.org/app_download/) · [Upstream installation guide](https://biociphers.bitbucket.io/majiq-docs/getting-started-guide/installing.html)
 
 ```sh
 python3.12 -m venv "$HOME/majiq-academic"

@@ -1,3 +1,17 @@
+# Classic Visium tissue selections and biopsy barcodes
+
+250 papers · 235 validated tool families (46 native, 189 upstream) · 2,414 reviewed uses · 374 pending uses · 214 missing labels.
+
+Native classic Visium image editor for tissue masks, fiducial refitting and biopsy barcode export. The browser and Java produced identical region files on three public slides.
+
+**Warnings and required actions**
+
+Inspect the slide overlay and scale. Use the original workflow for HD or dual-image CytAssist registration. Reproducing the colorectal study assignments requires its original biopsy boundaries or barcode lists.
+
+[Command and comparison results](../../loupe-tools.md)
+
+---
+
 # FACSDiva saved populations and event replay
 
 250 papers · 234 validated tool families (45 native, 189 upstream) · 2,414 reviewed uses · 374 pending uses · 215 missing labels.
