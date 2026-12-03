@@ -35383,19 +35383,26 @@
     "name": "Verkko",
     "pattern": "(?<![A-Za-z0-9_])(?:Verkko)(?![A-Za-z0-9_])",
     "role": "Genome assembly",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/VerkkoCli.java",
+    "coverage_note": "Verkko 1.3.1 and 2.0 hybrid assembly uses HiFi and nanopore reads. The native Java command summarizes scaffolds and gap-split contigs from plain or compressed FASTA.",
     "paper_count": 3,
     "papers": [
       "P164",
       "P171",
       "P235"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/VerkkoCli.java",
+    "implementation_scope": "Verkko 1.3.1 and 2.0 hybrid assembly uses HiFi and nanopore reads. The native Java command summarizes scaffolds and gap-split contigs from plain or compressed FASTA.",
+    "validation_note": "Public hybrid assembly control for both editions, separate diploid mouse phasing control, and native contiguity statistics on both complete deposited mouse assemblies.",
+    "workflow_qualification": "docs/literature/verkko/QUALIFICATION.json",
+    "source_role_qualification": "docs/literature/verkko/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P164": "The release-matched hybrid workflow and parental k-mer mode were tested separately on public reads and a chromosome 19 diploid control. Native FASTA statistics were compared with the deposited final mouse assemblies. The original read subsets, full genome assembly, curation and polishing remain outside this comparison.",
+      "P171": "The 2.0 hybrid read workflow was exercised on the upstream public read set. The wheat read selection, polyploid assembly integration, chromosome scaffolding and pangenome statistics remain open.",
+      "P235": "This is reuse of externally generated assemblies. The 2.0 hybrid operation was tested independently. The project has not reconstructed those primate assemblies or the mucin-locus analyses."
+    }
   },
   {
     "id": "majiq",

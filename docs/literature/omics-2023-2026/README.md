@@ -1,3 +1,17 @@
+# Verkko hybrid assembly and FASTA statistics
+
+250 papers · 228 validated tool families (43 native, 185 upstream) · 2,406 reviewed uses · 380 pending uses · 220 missing labels.
+
+Verkko 1.3.1 and 2.0 hybrid assembly uses HiFi and nanopore reads. The native Java command summarizes scaffolds and gap-split contigs from plain or compressed FASTA.
+
+**Warnings and required actions**
+
+Select the study release and supply distinct HiFi and nanopore libraries. For trio phasing, provide both parental homopolymer-compressed k-mer databases. Inspect assembly coverage, identity and haplotype assignments before biological interpretation.
+
+[Command and comparison results](../../verkko.md)
+
+---
+
 # SyRI assembly comparison and inversion filtering
 
 250 papers · 227 validated tool families (43 native, 184 upstream) · 2,404 reviewed uses · 382 pending uses · 221 missing labels.

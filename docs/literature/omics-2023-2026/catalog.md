@@ -1,3 +1,17 @@
+# Verkko hybrid assembly and FASTA statistics
+
+250 papers · 228 validated tool families (43 native, 185 upstream) · 2,406 reviewed uses · 380 pending uses · 220 missing labels.
+
+Verkko 1.3.1 and 2.0 hybrid assembly uses HiFi and nanopore reads. The native Java command summarizes scaffolds and gap-split contigs from plain or compressed FASTA.
+
+**Warnings and required actions**
+
+Select the study release and supply distinct HiFi and nanopore libraries. For trio phasing, provide both parental homopolymer-compressed k-mer databases. Inspect assembly coverage, identity and haplotype assignments before biological interpretation.
+
+[Command and comparison results](../../verkko.md)
+
+---
+
 # SyRI assembly comparison and inversion filtering
 
 250 papers · 227 validated tool families (43 native, 184 upstream) · 2,404 reviewed uses · 382 pending uses · 221 missing labels.
@@ -4223,7 +4237,7 @@ Nature Genetics · 2025-10-21 · [DOI](https://doi.org/10.1038/s41588-025-02367-
 | Sniffles | Used default Sniffles 2.0.7 SV calls from HiFi and ONT alignments for assembly evaluation and a hybrid assembly-correction workflow, with the technologies called independently. | Methods / Assembly evaluation |
 | STAR | Splice-aware bulk RNA read alignment and optional raw gene counts. | Methods / Gene prediction and annotation |
 | SyRI | The authors aligned C57BL/6J and CAST/EiJ assemblies with minimap2 2.21, sorted and indexed BAMs using samtools 1.10 and called inversions with SyRI 1.6.3. They screened repetitive calls, reviewed dotplots and excluded inversions covered at least 95% by L1 models. | Methods / Inversions methods |
-| Verkko | Generated the selected base haplotype-separated assemblies before manual chromosome curation. | Methods / Assembly evaluation |
+| Verkko | The authors assembled HiFi and nanopore reads in Verkko 1.3.1 with parental haplotype-specific k-mers prepared using Merqury in homopolymer-compressed space. They compared read subsets and assembly quality before selecting base assemblies for subsequent curation. | Methods / Assembly evaluation |
 | Winnowmap | Compared chromosome assemblies and required HiFi/ONT reads spanning manual sequence integration boundaries to support assembly curation. | Methods / Assembly evaluation |
 | Yak | Ran trioeval against parental Illumina k-mer spectra to estimate haplotype switch and Hamming errors. | Methods / Assembly evaluation |
 
@@ -4372,7 +4386,7 @@ Nature Genetics · 2026-07-22 · [DOI](https://doi.org/10.1038/s41588-026-02678-
 | STAR | Splice-aware bulk RNA read alignment and optional raw gene counts. | Methods / Genome annotation |
 | StringTie | Assembled STAR RNA-seq alignments with StringTie3.0.0 using reported -m150 -t -f0.3 -rf; also merged RNA-seq/Iso-seq transcript assemblies and later combined transcriptome-derived/homology annotation evidence. | Methods / Genome annotation |
 | Trimmomatic | Used Trimmomatic0.39 on CENH3 ChIP-seq in the literal reported order ILLUMINACLIP:adapter.fa:2:30:10, MINLEN36, SLIDINGWINDOW4:20, before Bowtie2 and MACS3 BAMPE peaks. | Methods / Centromeric region identification |
-| Verkko | Genome assembly. | Methods / Genome assembly / Step 1. Contig construction |
+| Verkko | The authors used Verkko 2.0 and hifiasm for hybrid assembly with HiFi and ultra-long nanopore reads longer than 100 kb and above QV 10. Their chromosome-by-chromosome strategy applied to NextDenovo. | Methods / Genome assembly / Step 1. Contig construction |
 
 XML SHA-256: `ff3ca782d6de1cb39d389e91226f83dec87f7b14265fc75e264318f3724193fa`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 
@@ -5509,7 +5523,7 @@ American Journal of Human Genetics · 2024-07-10 · [DOI](https://doi.org/10.101
 | STREME | Detected H3-associated k-mers in intronic MUC5AC VNTR sequences with STREME from MEME Suite 5.5.4. | Material and methods / NHP allele alignments and intronic VNTR analysis |
 | Strobealign | Short-read DNA mapping. | Material and methods / Genotyping of MUC5AC haplogroups in 1KG populations using Locityper |
 | SuSiE | Bayesian fine-mapping and credible sets. | Material and methods / Long-read sequence assembly and QC |
-| Verkko | Genome assembly. | Material and methods / Long-read sequence assembly and QC |
+| Verkko | The mucin study used six previously generated Primate T2T assemblies built with Verkko 2.0 from HiFi and ultra-long nanopore reads. These assemblies supplied sequence for comparison of the mucin region. | Material and methods / Long-read sequence assembly and QC |
 | Yak | K-mer-based haplotype separation error evaluation. | Material and methods / Long-read sequence assembly and QC |
 
 XML SHA-256: `20c83444997cdaf2df0fa3c4774c3ff01f898ece45ec04463618a0ec5268ffe1`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).

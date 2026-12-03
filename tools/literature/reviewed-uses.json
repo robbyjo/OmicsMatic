@@ -950,8 +950,28 @@
       "doi": "10.1038/s41588-025-02367-z",
       "tool_id": "verkko",
       "evidence_paragraph_sha256": "14a8612088dcc201bc185212a340718bdf9ac066ce748ef61a829e46b4be7f67",
-      "use_summary": "Generated the selected base haplotype-separated assemblies before manual chromosome curation.",
-      "implementation_scope_note": "The exact upstream method, reference inputs and assembly curation decisions remain pending; native sequence transformations alone do not implement this workflow."
+      "use_summary": "The authors assembled HiFi and nanopore reads in Verkko 1.3.1 with parental haplotype-specific k-mers prepared using Merqury in homopolymer-compressed space. They compared read subsets and assembly quality before selecting base assemblies for subsequent curation.",
+      "implementation_scope_note": "The release-matched hybrid workflow and parental k-mer mode were tested separately on public reads and a chromosome 19 diploid control. Native FASTA statistics were compared with the deposited final mouse assemblies. The original read subsets, full genome assembly, curation and polishing remain outside this comparison.",
+      "analysis_role": "Hybrid assembly of two mouse subspecies with parental k-mer phasing",
+      "supporting_evidence": [
+        {
+          "section": "Results",
+          "paragraph_index": 4,
+          "matched_text": "Verkko",
+          "paragraph_sha256": "3e2e5d11513b4d90cc526f744625bb127cb8d8e976ade2d5cdf1601c93b07108"
+        },
+        {
+          "section": "Methods / Genome assembly",
+          "paragraph_index": 33,
+          "matched_text": "Verkko",
+          "paragraph_sha256": "64d2da3af732ac6969d2aa2527798634f27aa16fefefbfc1aaad2848b3a28884"
+        }
+      ],
+      "source_role_qualification": {
+        "operation": "Hybrid assembly of two mouse subspecies with parental k-mer phasing",
+        "reported_edition": "1.3.1",
+        "attribution": "reviewed study methods"
+      }
     },
     {
       "pmcid": "PMC12597820",
@@ -44602,6 +44622,36 @@
       "source_role_qualification": {
         "operation": "Inversion calling and curation in T2T mouse genomes",
         "reported_edition": "1.6.3",
+        "attribution": "reviewed study methods"
+      }
+    },
+    {
+      "tool_id": "verkko",
+      "doi": "10.1038/s41588-026-02678-9",
+      "pmcid": "PMC13447107",
+      "analysis_role": "Hybrid read assembly for the tetraploid wheat pangenome",
+      "use_summary": "The authors used Verkko 2.0 and hifiasm for hybrid assembly with HiFi and ultra-long nanopore reads longer than 100 kb and above QV 10. Their chromosome-by-chromosome strategy applied to NextDenovo.",
+      "implementation_scope_note": "The 2.0 hybrid read workflow was exercised on the upstream public read set. The wheat read selection, polyploid assembly integration, chromosome scaffolding and pangenome statistics remain open.",
+      "evidence_paragraph_sha256": "17bc688647c86ad1322520f6f21e4bbc195ea5ac37e3239e39f4ef2d7f917045",
+      "supporting_evidence": [],
+      "source_role_qualification": {
+        "operation": "Hybrid read assembly for the tetraploid wheat pangenome",
+        "reported_edition": "2.0",
+        "attribution": "reviewed study methods"
+      }
+    },
+    {
+      "tool_id": "verkko",
+      "doi": "10.1016/j.ajhg.2024.06.007",
+      "pmcid": "PMC11344006",
+      "analysis_role": "Reuse of six primate assemblies generated with Verkko",
+      "use_summary": "The mucin study used six previously generated Primate T2T assemblies built with Verkko 2.0 from HiFi and ultra-long nanopore reads. These assemblies supplied sequence for comparison of the mucin region.",
+      "implementation_scope_note": "This is reuse of externally generated assemblies. The 2.0 hybrid operation was tested independently. The project has not reconstructed those primate assemblies or the mucin-locus analyses.",
+      "evidence_paragraph_sha256": "76bb0d8d5cc7c3c669c1bff79a8fd9284beb97acb19e54e331155a4ef97c5647",
+      "supporting_evidence": [],
+      "source_role_qualification": {
+        "operation": "Reuse of six primate assemblies generated with Verkko",
+        "reported_edition": "2.0",
         "attribution": "reviewed study methods"
       }
     }
