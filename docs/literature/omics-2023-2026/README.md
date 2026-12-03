@@ -1,3 +1,17 @@
+# InterProScan protein annotation and GO summaries
+
+250 papers · 229 validated tool families (43 native, 186 upstream) · 2,409 reviewed uses · 377 pending uses · 219 missing labels.
+
+InterProScan 5 annotates crop proteins against member signature databases. Native Java summarizes protein domains, Pfam occurrences and Gene Ontology terms, including the wheat repository's separate score-string selection.
+
+**Warnings and required actions**
+
+Use the matching release and complete signature data. Supply the original protein FASTA to count proteins without matches. Check the run log and named applications before comparing annotation coverage or interpreting missing hits.
+
+[Command and comparison results](../../interproscan.md)
+
+---
+
 # Verkko hybrid assembly and FASTA statistics
 
 250 papers · 228 validated tool families (43 native, 185 upstream) · 2,406 reviewed uses · 380 pending uses · 220 missing labels.

@@ -43325,18 +43325,32 @@
       {
         "tool_id": "interproscan",
         "tool": "InterProScan",
-        "analysis_role": "Protein domain and functional annotation",
+        "analysis_role": "Protein-coding gene annotation and GO/Pfam annotation of population DEGs",
         "evidence_section": "Methods / Gene and transposable element annotation",
         "evidence_paragraph_index": 35,
         "matched_text": "InterProScan",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "5.52-86.0",
         "evidence_selection": "highest-scored-eligible-method-sentence",
         "evidence_paragraph_sha256": "c55c77a96ef7517b8bd678bbff6f001825b9525e05b670dd40995b389c87275d",
-        "use_summary": "Protein domain and functional annotation.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703678/ (section: Methods / Gene and transposable element annotation)"
+        "use_summary": "The authors used InterProScan 5.52-86.0 for functional annotation of protein-coding genes and for GO and Pfam annotations of population differentially expressed genes. KEGG assignments and enrichment testing used separate tools.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703678/ (section: Methods / Gene and transposable element annotation)",
+        "implementation_scope_note": "Validation uses translated coding sequences from deposited BC264 models. The full accession panels, differential-expression selection, KEGG and enrichment steps remain separate.",
+        "supporting_evidence": [
+          {
+            "section": "Methods / RNA-seq and differential gene expression analysis",
+            "paragraph_index": 40,
+            "matched_text": "InterProScan",
+            "paragraph_sha256": "d4a8574e9cb30d87c993a41916bd33966ce218ac691428df8cb329653b8061f3"
+          }
+        ],
+        "source_role_qualification": {
+          "operation": "Protein-coding gene annotation and GO/Pfam annotation of population DEGs",
+          "reported_edition": "5.52-86.0",
+          "attribution": "reviewed study methods"
+        }
       },
       {
         "tool_id": "iqtree",
@@ -71520,18 +71534,32 @@
       {
         "tool_id": "interproscan",
         "tool": "InterProScan",
-        "analysis_role": "Protein domain and functional annotation",
+        "analysis_role": "High-confidence wheat gene annotation and domain prediction",
         "evidence_section": "Methods / Genome annotation",
         "evidence_paragraph_index": 42,
         "matched_text": "InterProScan",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "5.73",
         "evidence_selection": "highest-scored-eligible-method-sentence",
         "evidence_paragraph_sha256": "44254404f4fbe7096952be6464b01f9017dcc1bfb2200a1b5ed51e4d334dec82",
-        "use_summary": "Protein domain and functional annotation.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447107/ (section: Methods / Genome annotation)"
+        "use_summary": "The authors used InterProScan 5.73 to annotate high-confidence proteins with GO, InterPro and pathway options, disabling precomputed matches. They also used domain predictions in classifying NLR genes. The public workflow includes an example match table and a score-string rule for selecting GO terms.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447107/ (section: Methods / Genome annotation)",
+        "implementation_scope_note": "The 5.73-104.0 distribution corresponds to the named software series. The native import is checked against the complete released example table and both original selection functions. The example's 2023 date does not establish that it came from the study's wheat scans. All-accession annotation and gene family classification remain open.",
+        "supporting_evidence": [
+          {
+            "section": "Methods / NLR genes identification and classification",
+            "paragraph_index": 48,
+            "matched_text": "InterProScan",
+            "paragraph_sha256": "1473fdf5d8aa625f4f3fc094bf68881fcf3ee02a6cdde8915e125b26a49ee7cc"
+          }
+        ],
+        "source_role_qualification": {
+          "operation": "High-confidence wheat gene annotation and domain prediction",
+          "reported_edition": "5.73",
+          "attribution": "reviewed study methods"
+        }
       },
       {
         "tool_id": "iqtree",
@@ -97215,18 +97243,25 @@
       {
         "tool_id": "interproscan",
         "tool": "InterProScan",
-        "analysis_role": "Protein domain and functional annotation",
+        "analysis_role": "Domain annotation of cucumber gene models",
         "evidence_section": "Methods / Reannotation and classification of nucleotide-binding resistance genes",
         "evidence_paragraph_index": 58,
         "matched_text": "InterProScan",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
         "evidence_selection": "highest-scored-eligible-method-sentence",
         "evidence_paragraph_sha256": "bf8dad9b015aa90c31625c29453fe5b982388fa946555ddd80e6e22921345c01",
-        "use_summary": "Protein domain and functional annotation.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447089/ (section: Methods / Reannotation and classification of nucleotide-binding resistance genes)"
+        "use_summary": "The authors initially identified nucleotide-binding resistance genes among EVidenceModeler annotations using InterProScan 5.59_91.0. Their subsequent genomic search and gene-model annotation used NLR-Annotator and BRAKER2.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447089/ (section: Methods / Reannotation and classification of nucleotide-binding resistance genes)",
+        "implementation_scope_note": "The matching distribution is 5.59-91.0. The public 9930 reference protein panel is an independent input. The complete EVidenceModeler inputs, study-specific domain selection and reannotation remain open.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "operation": "Domain annotation of cucumber gene models",
+          "reported_edition": "5.59_91.0",
+          "attribution": "reviewed study methods"
+        }
       },
       {
         "tool_id": "iqtree",

@@ -1,3 +1,17 @@
+# InterProScan protein annotation and GO summaries
+
+250 papers · 229 validated tool families (43 native, 186 upstream) · 2,409 reviewed uses · 377 pending uses · 219 missing labels.
+
+InterProScan 5 annotates crop proteins against member signature databases. Native Java summarizes protein domains, Pfam occurrences and Gene Ontology terms, including the wheat repository's separate score-string selection.
+
+**Warnings and required actions**
+
+Use the matching release and complete signature data. Supply the original protein FASTA to count proteins without matches. Check the run log and named applications before comparing annotation coverage or interpreting missing hits.
+
+[Command and comparison results](../../interproscan.md)
+
+---
+
 # Verkko hybrid assembly and FASTA statistics
 
 250 papers · 228 validated tool families (43 native, 185 upstream) · 2,406 reviewed uses · 380 pending uses · 220 missing labels.
@@ -1193,7 +1207,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | MetaXcan | 3 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
 | scArches | 3 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
 | minfi | 3 | missing | No equivalent workflow identified in the current source inventory. |
-| InterProScan | 3 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
+| InterProScan | 3 | upstream-adapter-validated | InterProScan 5 annotates crop proteins against member signature databases. Native Java summarizes protein domains, Pfam occurrences and Gene Ontology terms, including the wheat repository's separate score-string selection. |
 | LDstore | 3 | native-subset-validated | Native Java extracts ordered, signed regional correlation matrices and allele metadata from existing LDstore 2.0 BCOR v1.1 files. Generating BCOR from imputed dosages remains pending. |
 | AutoComplete | 3 | upstream-adapter-validated | AutoComplete 1.0.0 fits a copy-masked autoencoder on numeric phenotypes. Each bootstrap draw retains its own imputed table and portable model. Java applies the trained model offline. |
 | BOLT-LMM | 3 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |

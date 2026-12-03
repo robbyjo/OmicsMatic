@@ -35078,19 +35078,26 @@
     "name": "InterProScan",
     "pattern": "(?<![A-Za-z0-9_])(?:InterProScan)(?![A-Za-z0-9_])",
     "role": "Protein domain and functional annotation",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/InterproscanCli.java",
+    "coverage_note": "InterProScan 5 annotates crop proteins against member signature databases. Native Java summarizes protein domains, Pfam occurrences and Gene Ontology terms, including the wheat repository's separate score-string selection.",
     "paper_count": 3,
     "papers": [
       "P101",
       "P171",
       "P248"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/InterproscanCli.java",
+    "implementation_scope": "InterProScan 5 annotates crop proteins against member signature databases. Native Java summarizes protein domains, Pfam occurrences and Gene Ontology terms, including the wheat repository's separate score-string selection.",
+    "validation_note": "Direct original scan comparisons on three crop protein panels and exact comparison with the published GO-selection example.",
+    "workflow_qualification": "docs/literature/interproscan/QUALIFICATION.json",
+    "source_role_qualification": "docs/literature/interproscan/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P101": "Validation uses translated coding sequences from deposited BC264 models. The full accession panels, differential-expression selection, KEGG and enrichment steps remain separate.",
+      "P171": "The 5.73-104.0 distribution corresponds to the named software series. The native import is checked against the complete released example table and both original selection functions. The example's 2023 date does not establish that it came from the study's wheat scans. All-accession annotation and gene family classification remain open.",
+      "P248": "The matching distribution is 5.59-91.0. The public 9930 reference protein panel is an independent input. The complete EVidenceModeler inputs, study-specific domain selection and reannotation remain open."
+    }
   },
   {
     "id": "ldstore",

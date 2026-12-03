@@ -1,3 +1,17 @@
+# InterProScan protein annotation and GO summaries
+
+250 papers · 229 validated tool families (43 native, 186 upstream) · 2,409 reviewed uses · 377 pending uses · 219 missing labels.
+
+InterProScan 5 annotates crop proteins against member signature databases. Native Java summarizes protein domains, Pfam occurrences and Gene Ontology terms, including the wheat repository's separate score-string selection.
+
+**Warnings and required actions**
+
+Use the matching release and complete signature data. Supply the original protein FASTA to count proteins without matches. Check the run log and named applications before comparing annotation coverage or interpreting missing hits.
+
+[Command and comparison results](../../interproscan.md)
+
+---
+
 # Verkko hybrid assembly and FASTA statistics
 
 250 papers · 228 validated tool families (43 native, 185 upstream) · 2,406 reviewed uses · 380 pending uses · 220 missing labels.
@@ -2986,7 +3000,7 @@ Nature Genetics · 2023-11-30 · [DOI](https://doi.org/10.1038/s41588-023-01571-
 | hifiasm | Assembled HiFi reads from 32 broomcorn millet accessions into raw contigs using hifiasm 0.14.2-r315 with -l2 -u, before separate RagTag 2.0.1 reference anchoring and orientation. | Methods / Long-read sequencing, assembly and quality assessment |
 | HISAT2 | Mapped plant RNA-seq evidence to millet genomes with HISAT2 2.1.0 using --min-intronlen 20 --max-intronlen 15000, followed by StringTie2 2.1.7 transcript assembly. | Methods / Gene and transposable element annotation |
 | Integrative Genomics Viewer (IGV) | Manually inspected Minimap2-aligned HiFi reads at structural-variant breakpoints with IGV v2.9.2 while evaluating32 accession assemblies at304 loci. | Methods / Long-read sequencing, assembly and quality assessment |
-| InterProScan | Protein domain and functional annotation. | Methods / Gene and transposable element annotation |
+| InterProScan | The authors used InterProScan 5.52-86.0 for functional annotation of protein-coding genes and for GO and Pfam annotations of population differentially expressed genes. KEGG assignments and enrichment testing used separate tools. | Methods / Gene and transposable element annotation |
 | IQ-TREE | Inferred a maximum-likelihood population tree for 516 millet accessions using GTR+R10 on 8,164 fourfold-degenerate transversion SNPs. | Methods / Phylogeny and population structure |
 | Juicer | Hi-C read processing and contact maps. | Methods / Short-read sequencing, Hi-C sequencing and data processing |
 | KofamKOALA | Profile-HMM KEGG orthology annotation. | Methods / RNA-seq and differential gene expression analysis |
@@ -4369,7 +4383,7 @@ Nature Genetics · 2026-07-22 · [DOI](https://doi.org/10.1038/s41588-026-02678-
 | GCTA | Used for genetic principal components. | Methods / Phylogenetic tree and population structure analysis |
 | GEMMA | Mixed-model association or variance components. | Methods / Genome-wide association studies |
 | hifiasm | Used hifiasm 0.22.0-r689 for hybrid HiFi plus ONT ultra-long contig construction and a separate ONT-only assembly in wheat; the hybrid-derived assembly later served as the reference framework for independent scaffolding and iterative gap filling. | Methods / Genome assembly / Step 1. Contig construction |
-| InterProScan | Protein domain and functional annotation. | Methods / Genome annotation |
+| InterProScan | The authors used InterProScan 5.73 to annotate high-confidence proteins with GO, InterPro and pathway options, disabling precomputed matches. They also used domain predictions in classifying NLR genes. The public workflow includes an example match table and a score-string rule for selecting GO terms. | Methods / Genome annotation |
 | IQ-TREE | Used IQ-TREE as an OrthoFinder tree-inference backend with no executable edition specified. A separate direct 2.3.5 analysis inferred single-copy protein trees with the literal -AUTO option before downstream ASTRAL inference. | Methods / Pangenome analysis |
 | LDAK | SNP heritability and polygenic modelling. | Methods / Heritability estimation |
 | LUSH-DNASeq-pipeline | Genotyped SNPs and indels shorter than 50 bp with LUSH-DNASeq-pipeline 2.2.0 after BWA-MEM2 mapping, then kept biallelic variants and applied separate SNP/indel annotation thresholds. | Methods / Variant calling and filtering |
@@ -5711,7 +5725,7 @@ Nature Genetics · 2026-07-21 · [DOI](https://doi.org/10.1038/s41588-026-02682-
 | HiC-Pro | Hi-C read processing. | Methods / Chromatin interaction analysis |
 | hifiasm | Assembled cucumber HiFi reads into contigs with hifiasm 0.19.5 at reported default parameters; RagTag 2.1.0 subsequently anchored those contigs to chromosomes. | Methods / Long-read sequencing, assembly and quality assessment |
 | HISAT2 | Aligned strand-specific RNA-seq from 29 reference-cultivar tissues to each of 125 cucumber assemblies with HISAT2 2.2.1. | Methods / Repeat and protein-coding gene annotations |
-| InterProScan | Protein domain and functional annotation. | Methods / Reannotation and classification of nucleotide-binding resistance genes |
+| InterProScan | The authors initially identified nucleotide-binding resistance genes among EVidenceModeler annotations using InterProScan 5.59_91.0. Their subsequent genomic search and gene-model annotation used NLR-Annotator and BRAKER2. | Methods / Reannotation and classification of nucleotide-binding resistance genes |
 | IQ-TREE | Inferred a GTR+R10 maximum-likelihood phylogeny of 422 cucumber accessions from 18,600 fourfold-degenerate transversion SNPs. | Methods / Phylogeny and population structure |
 | Merqury | Assembly k-mer completeness assessment. | Methods / Long-read sequencing, assembly and quality assessment |
 | minimap2 | Aligned high-quality long reads to cucumber genome assemblies with minimap2 2.17-r941 as an assembly-integrity assessment. | Methods / Long-read sequencing, assembly and quality assessment |
