@@ -10943,18 +10943,32 @@
       {
         "tool_id": "ilastik",
         "tool": "ilastik",
-        "analysis_role": "Supervised image pixel classification",
+        "analysis_role": "Microscopy focus and cell-area detection",
         "evidence_section": "Methods / TIRF microscopy acquisition and data evaluation",
         "evidence_paragraph_index": 50,
         "matched_text": "ilastik",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
         "evidence_selection": "highest-scored-eligible-method-sentence",
         "evidence_paragraph_sha256": "6faa7eeb2b9155da80fabad6d8de13f3665698203a7e9a9fdf3fb822320c64a3",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11946911/ (section: Methods / TIRF microscopy acquisition and data evaluation)"
+        "use_summary": "The authors used ilastik for detecting microscopy foci and segmenting cell areas in time-lapse images.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11946911/ (section: Methods / TIRF microscopy acquisition and data evaluation)",
+        "implementation_scope_note": "Software attribution only. The study's microscopy analysis was not rerun.",
+        "supporting_evidence": [
+          {
+            "section": "Methods / Time-lapse microscopy and data evaluation",
+            "paragraph_index": 51,
+            "matched_text": "ilastik",
+            "paragraph_sha256": "3e6c70febcd19cc84951843baf778789cac99fd7c3444a773690904342c57459"
+          }
+        ],
+        "source_role_qualification": {
+          "operation": "Microscopy focus and cell-area detection",
+          "reported_edition": null,
+          "attribution": "reviewed study methods"
+        }
       },
       {
         "tool_id": "bleach_correction",
@@ -16063,20 +16077,25 @@
       {
         "tool_id": "ilastik",
         "tool": "ilastik",
-        "analysis_role": "Supervised image pixel classification",
+        "analysis_role": "Supervised pixel classification of IMC images",
         "evidence_section": "Methods / Cell segmentation",
         "evidence_paragraph_index": 27,
         "matched_text": "Ilastik",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "1.4.0",
         "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "eb90fab4e947873c1a35b61104244efcbac4d78b77e5c50abbadfebad4edb1da",
-        "use_summary": "Supervised pixel classification of nucleus, cytoplasm and background from selected IMC markers, trained on cropped images from multiple patient ROIs; its stacks were upscaled before segmentation.",
+        "use_summary": "The authors trained ilastik with annotated image crops to classify nucleus, cytoplasm and background. CellProfiler subsequently used the pixel classifications to construct cell masks and extract intensities.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13645638/ (section: Methods / Cell segmentation)",
-        "implementation_scope_note": "No new implementation or original runtime is qualified by this source review. Retain exact labels, reported versions, acquisition/data-reuse distinctions and unresolved functions/settings. Skip only dependent analyses if a required permitted licensed runtime, installation or execution cannot be supplied.",
-        "supporting_evidence": []
+        "implementation_scope_note": "The upstream reference pipeline supplies an independent trained model and original example images. The study's own CellProfiler projects document the surrounding processing. Its patient-specific ilastik model was not identified in the released files.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "operation": "Supervised pixel classification of IMC images",
+          "reported_edition": "1.4.0",
+          "attribution": "reviewed study methods"
+        }
       },
       {
         "tool_id": "imc_segmentation",
@@ -30227,18 +30246,25 @@
       {
         "tool_id": "ilastik",
         "tool": "ilastik",
-        "analysis_role": "Supervised image pixel classification",
+        "analysis_role": "RNA-ISH pixel classification and conditional colocalization",
         "evidence_section": "Methods / RNA-ISH colocalization analysis",
         "evidence_paragraph_index": 48,
         "matched_text": "ilastik",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
         "evidence_selection": "highest-scored-eligible-method-sentence",
         "evidence_paragraph_sha256": "55fda6ba2ec96576b026f6c9cca5c597a2a59271fbbe10cb13dd661c5fc5c234",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616500/ (section: Methods / RNA-ISH colocalization analysis)"
+        "use_summary": "The authors trained an ilastik pixel classifier to identify expressed genes on RNA-ISH images. They counted dual-positive pixels and divided by the number positive for the conditioning gene.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616500/ (section: Methods / RNA-ISH colocalization analysis)",
+        "implementation_scope_note": "Prediction requires a supplied project. Native Java calculates the reported directed statistic on registered label masks. The paper gives rounded pixel totals. Its original fitted project and paired RNA-ISH masks were not identified in the checked deposits.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "operation": "RNA-ISH pixel classification and conditional colocalization",
+          "reported_edition": null,
+          "attribution": "reviewed study methods"
+        }
       },
       {
         "tool_id": "star",

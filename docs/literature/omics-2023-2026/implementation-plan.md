@@ -1,3 +1,17 @@
+# ilastik microscopy pixel classification and colocalization
+
+250 papers · 223 validated tool families (42 native, 181 upstream) · 2,392 reviewed uses · 393 pending uses · 223 missing labels.
+
+Run the original ilastik 1.4.0 pixel classifier on supplied images, export class probabilities or labels and refit annotated projects. Java computes directed colocalization on paired registered label masks.
+
+**Warnings and required actions**
+
+Read WARNINGS.md. Supply a matching trained pixel classifier and correctly ordered channels. Retraining requires the original annotated project and training images. Supply masks on the same grid for conditional colocalization.
+
+[Command and comparison results](../../ilastik.md)
+
+---
+
 # Subread featureCounts historical releases and gene-hit tables
 
 250 papers · 222 validated tool families (42 native, 180 upstream) · 2,390 reviewed uses · 395 pending uses · 224 missing labels.
@@ -900,6 +914,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 
 | Tool | Papers | Current implementation | Scope and remaining work |
 | --- | ---: | --- | --- |
+| ilastik | 3 | upstream-adapter-validated | Run the original ilastik 1.4.0 pixel classifier on supplied images, export class probabilities or labels and refit annotated projects. Java computes directed colocalization on paired registered label masks. |
 | StarDist | 4 | upstream-adapter-validated | Original StarDist 0.9.1 segments prepared H&E and expression images using the study-specific bin2cell releases. It can also fit a 3D model from annotated volumes and apply a supplied model. |
 | bin2cell | 2 | upstream-adapter-validated | bin2cell 0.3.2 reconstructs lung cells using H&E and expression masks, volume-ratio expansion and secondary rescue. The 0.3.0 adrenal workflow supplies expanded labels to Java aggregation of the original raw UMIs and mean coordinates per sample. |
 | BayesSpace | 3 | upstream-adapter-validated | BayesSpace 1.5.1 fits joint Harmony-adjusted spatial clusters, six subspots per Visium spot and XGBoost expression predictions. Java computes sample-weighted module means from supplied scores and labels. |

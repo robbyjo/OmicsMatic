@@ -13048,11 +13048,17 @@
       "doi": "10.1038/s41586-026-10954-1",
       "tool_id": "ilastik",
       "evidence_paragraph_sha256": "eb90fab4e947873c1a35b61104244efcbac4d78b77e5c50abbadfebad4edb1da",
-      "use_summary": "Supervised pixel classification of nucleus, cytoplasm and background from selected IMC markers, trained on cropped images from multiple patient ROIs; its stacks were upscaled before segmentation.",
-      "implementation_scope_note": "No new implementation or original runtime is qualified by this source review. Retain exact labels, reported versions, acquisition/data-reuse distinctions and unresolved functions/settings. Skip only dependent analyses if a required permitted licensed runtime, installation or execution cannot be supplied.",
+      "use_summary": "The authors trained ilastik with annotated image crops to classify nucleus, cytoplasm and background. CellProfiler subsequently used the pixel classifications to construct cell masks and extract intensities.",
+      "implementation_scope_note": "The upstream reference pipeline supplies an independent trained model and original example images. The study's own CellProfiler projects document the surrounding processing. Its patient-specific ilastik model was not identified in the released files.",
       "version_reported_near_name": "1.4.0",
       "usage_context": "analysis-method-description",
-      "supporting_evidence": []
+      "supporting_evidence": [],
+      "analysis_role": "Supervised pixel classification of IMC images",
+      "source_role_qualification": {
+        "operation": "Supervised pixel classification of IMC images",
+        "reported_edition": "1.4.0",
+        "attribution": "reviewed study methods"
+      }
     },
     {
       "pmcid": "PMC13645638",
@@ -43837,6 +43843,43 @@
       "source_role_qualification": {
         "operation": "Unique exonic gene-hit counting",
         "reported_edition": "1.5.2",
+        "attribution": "reviewed study methods"
+      }
+    },
+    {
+      "tool_id": "ilastik",
+      "doi": "10.1038/s41586-024-08493-8",
+      "pmcid": "PMC11946911",
+      "analysis_role": "Microscopy focus and cell-area detection",
+      "use_summary": "The authors used ilastik for detecting microscopy foci and segmenting cell areas in time-lapse images.",
+      "implementation_scope_note": "Software attribution only. The study's microscopy analysis was not rerun.",
+      "evidence_paragraph_sha256": "6faa7eeb2b9155da80fabad6d8de13f3665698203a7e9a9fdf3fb822320c64a3",
+      "supporting_evidence": [
+        {
+          "section": "Methods / Time-lapse microscopy and data evaluation",
+          "paragraph_index": 51,
+          "matched_text": "ilastik",
+          "paragraph_sha256": "3e6c70febcd19cc84951843baf778789cac99fd7c3444a773690904342c57459"
+        }
+      ],
+      "source_role_qualification": {
+        "operation": "Microscopy focus and cell-area detection",
+        "reported_edition": null,
+        "attribution": "reviewed study methods"
+      }
+    },
+    {
+      "tool_id": "ilastik",
+      "doi": "10.1038/s41586-023-06806-x",
+      "pmcid": "PMC7616500",
+      "analysis_role": "RNA-ISH pixel classification and conditional colocalization",
+      "use_summary": "The authors trained an ilastik pixel classifier to identify expressed genes on RNA-ISH images. They counted dual-positive pixels and divided by the number positive for the conditioning gene.",
+      "implementation_scope_note": "Prediction requires a supplied project. Native Java calculates the reported directed statistic on registered label masks. The paper gives rounded pixel totals. Its original fitted project and paired RNA-ISH masks were not identified in the checked deposits.",
+      "evidence_paragraph_sha256": "55fda6ba2ec96576b026f6c9cca5c597a2a59271fbbe10cb13dd661c5fc5c234",
+      "supporting_evidence": [],
+      "source_role_qualification": {
+        "operation": "RNA-ISH pixel classification and conditional colocalization",
+        "reported_edition": null,
         "attribution": "reviewed study methods"
       }
     }

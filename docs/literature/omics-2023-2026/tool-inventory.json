@@ -39502,24 +39502,31 @@
     "name": "ilastik",
     "pattern": "(?<![A-Za-z0-9_])ilastik(?![A-Za-z0-9_])",
     "role": "Supervised image pixel classification",
-    "current_coverage": "missing",
-    "existing_source": "",
-    "coverage_note": "New primary-source census; no original runtime or paper-specific implementation credit is established.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/IlastikCli.java",
+    "coverage_note": "Run the original ilastik 1.4.0 pixel classifier on supplied images, export class probabilities or labels and refit annotated projects. Java computes directed colocalization on paired registered label masks.",
     "paper_count": 3,
     "papers": [
       "P026",
       "P040",
       "P070"
     ],
-    "implementation_status": "missing",
-    "implementation_source": "",
-    "implementation_scope": "Named source roles are catalogued; no original runtime or source-qualified implementation is established here. Acquisition/data-reuse roles and unresolved versions/functions remain explicit. Read P040_SOFTWARE_REVIEW.md.",
-    "validation_note": "All 250 exact primary XML sources were searched for this name. Existing use records were preserved. New name detection is not executable, whole-tool, whole-paper or biological validation.",
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/IlastikCli.java",
+    "implementation_scope": "Run the original ilastik 1.4.0 pixel classifier on supplied images, export class probabilities or labels and refit annotated projects. Java computes directed colocalization on paired registered label masks.",
+    "validation_note": "Original ilastik runtime and public microscopy projects. See qualification for prediction, retraining and mask comparisons.",
     "source_roles_reviewed": 1,
     "new_scoped_integration_credit": 0,
     "whole_tool_qualified": false,
     "whole_paper_reproduced": false,
-    "paper_exact_unknown_settings_available": false
+    "paper_exact_unknown_settings_available": false,
+    "workflow_qualification": "docs/literature/ilastik/QUALIFICATION.json",
+    "source_role_qualification": "docs/literature/ilastik/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P026": "Software attribution only. The study's microscopy analysis was not rerun.",
+      "P040": "The upstream reference pipeline supplies an independent trained model and original example images. The study's own CellProfiler projects document the surrounding processing. Its patient-specific ilastik model was not identified in the released files.",
+      "P070": "Prediction requires a supplied project. Native Java calculates the reported directed statistic on registered label masks. The paper gives rounded pixel totals. Its original fitted project and paired RNA-ISH masks were not identified in the checked deposits."
+    }
   },
   {
     "id": "steinbock",

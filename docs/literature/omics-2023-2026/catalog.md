@@ -1,3 +1,17 @@
+# ilastik microscopy pixel classification and colocalization
+
+250 papers · 223 validated tool families (42 native, 181 upstream) · 2,392 reviewed uses · 393 pending uses · 223 missing labels.
+
+Run the original ilastik 1.4.0 pixel classifier on supplied images, export class probabilities or labels and refit annotated projects. Java computes directed colocalization on paired registered label masks.
+
+**Warnings and required actions**
+
+Read WARNINGS.md. Supply a matching trained pixel classifier and correctly ordered channels. Retraining requires the original annotated project and training images. Supply masks on the same grid for conditional colocalization.
+
+[Command and comparison results](../../ilastik.md)
+
+---
+
 # Subread featureCounts historical releases and gene-hit tables
 
 250 papers · 222 validated tool families (42 native, 180 upstream) · 2,390 reviewed uses · 395 pending uses · 224 missing labels.
@@ -1413,6 +1427,7 @@ Nature · 2024-12-11 · [DOI](https://doi.org/10.1038/s41586-024-08493-8) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| ilastik | The authors used ilastik for detecting microscopy foci and segmenting cell areas in time-lapse images. | Methods / TIRF microscopy acquisition and data evaluation |
 | AlphaFold | Used predicted protein structures in the study's structural analysis. | Methods / Model building and validation |
 | APBS | Generated electrostatic maps with the APBS electrostatics plugin in PyMOL for structural figure preparation. | Methods / Figure preparation |
 | ChimeraX | Molecular structure visualization and model building. | Methods / Model building and validation |
@@ -1671,6 +1686,7 @@ Nature · 2026-09-09 · [DOI](https://doi.org/10.1038/s41586-026-10954-1) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| ilastik | The authors trained ilastik with annotated image crops to classify nucleus, cytoplasm and background. CellProfiler subsequently used the pixel classifications to construct cell masks and extract intensities. | Methods / Cell segmentation |
 | Cell Ranger | Aligned and quantified GEM-X Universal 3-prime v4 on-chip-multiplexed mouse libraries against GRCm39-2024-A with CellRanger, reported as v9.01. | Methods / Single-cell RNA-seq and data analysis |
 | clusterProfiler | Used GSEA with default settings against custom dendritic-cell, macrophage and CD8 T-cell signatures and applied BH correction. | Methods / GSEA |
 | DESeq2 | Used DESeq2 1.48.2 for bulk stimulated-T-cell expression differences from HOMER/RefSeq-derived counts, after an expression filter described using RPKM. Selected genes at adjusted P<0.05 and absolute log2FC>0.5. | Methods / Bulk RNA-seq of stimulated T cells |
@@ -2284,6 +2300,7 @@ Nature · 2023-12-06 · [DOI](https://doi.org/10.1038/s41586-023-06806-x) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| ilastik | The authors trained an ilastik pixel classifier to identify expressed genes on RNA-ISH images. They counted dual-positive pixels and divided by the number positive for the conditioning gene. | Methods / RNA-ISH colocalization analysis |
 | VisiumStitcher | Aligned the peripheral capture areas to the central image, applied exported affine transforms to spot positions, kept spots in overlapping regions and assembled one AnnData object. | Main |
 | AUCell | Rank-based gene-set activity scoring. | Methods / Regulon analysis of transcription factors |
 | cell2location | Spatial cell-type deconvolution. | Methods / Deconvolution of human Visium data using cell2location |

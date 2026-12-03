@@ -1,11 +1,13 @@
 # Omics toolbox handover, 2026-12-03
 
 The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and
-AJHG (75). Of 2,785 paper–tool records, 2,390 have individually reviewed sources
-and 395 await review. There are **222 tool families with validated operations**,
-including 42 native Java implementations and 180 upstream integrations.
-The inventory lists 466 named tool labels, including 224 missing labels.
-[Catalog and counts](omics-2023-2026/README.md) · [Effective registry](subread/REGISTRY.json)
+AJHG (75). Of 2,785 paper–tool records, 2,392 have individually reviewed sources
+and 393 await review. There are **223 tool families with validated operations**,
+including 42 native Java implementations and 181 upstream integrations.
+The inventory lists 466 named tool labels, including 223 missing labels.
+[Catalog and counts](omics-2023-2026/README.md) · [Effective registry](ilastik/REGISTRY.json)
+
+Three papers used ilastik for microscopy. The packaged classifier matched direct ilastik on all 4,320,000 16-bit probability values for a human IMC reference image. Against the archived 16-bit map, 30 values differed and one pixel changed its winning class. Refitting on all 14 restored training crops produced a saved forest whose 1,440,000 class labels matched an independent ilastik run. The authors' patient-specific classifier and the human limb atlas RNA-ISH masks remain unavailable in the checked deposits. [Commands and warnings](../ilastik.md) · [Qualification](ilastik/QUALIFICATION.json) · [Sources](ilastik/STUDY-SOURCES.json) · [Reference recovery](ilastik/REFERENCE-GCS.json)
 
 Sixteen papers name featureCounts and five explicitly identify the Subread distribution. Seven historical releases were checked alongside existing Subread 2.1.1 support. A native Java merge of eight Smith–Magenis study hit tables matched all 464,408 values in the authors' combined matrix. Their input tables also contain 92 ERCC controls. The study's exact original counting unit and strand settings remain unresolved. [Counting and merge instructions](../subread-counts.md) · [Qualification](subread/QUALIFICATION.json) · [Reference recovery](subread/REFERENCE-GCS.json)
 
@@ -15,7 +17,7 @@ FINEMAP covers three human genetics papers. The BBJ profile retains both release
 
 FINEMAP cleanup recovered 761,880,576 bytes on Windows and 298,479,616 bytes on Linux. Both original licensed releases remain installed privately on the authorized Linux host. The published QTL reference tables can be restored from their recorded GCS generations. [Cleanup and runtime locations](finemap/CLEANUP.json)
 
-Next, review the three ilastik imaging records against the authors' image inputs and project files. The higher-frequency FACSDiva and bcl2fastq records have documented instrument or runtime dependencies. The nf-core Hi-C container workflow still needs permitted UID mapping. MaxQuant runtime analyses are skipped pending a licensed archive. Cell Ranger is excluded by request.
+Next, review Locityper across its methods paper and the two human studies of mucin genes and sequence-resolved copy-number variation. Identify versions, locus databases and independently comparable genotype outputs. The higher-frequency FACSDiva and bcl2fastq records have documented instrument or runtime dependencies. The nf-core Hi-C container workflow still needs permitted UID mapping. MaxQuant runtime analyses are skipped pending a licensed archive. Cell Ranger is excluded by request.
 
 The bin2cell command reconstructs cells from Visium HD bins. P051 sums destriped counts after H&E and expression-image segmentation. P117 uses expanded H&E labels to sum raw counts and average coordinates per sample. On patches of the two original adrenal slides, the Java output agreed with the released R operations across 32,285 features and 953 cell groups. One bin absent after segmentation filtering became a literal missing-label group in the archived R workflow. The command retains it and issues a warning.
 [Usage and required actions](../bin2cell.md) · [Direct comparisons](bin2cell/QUALIFICATION.json) · [Study sources](bin2cell/STUDY-SOURCES.json) · [Reference generations](bin2cell/REFERENCE-GCS.json)

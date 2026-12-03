@@ -1,0 +1,104 @@
+{
+  "comparison": {
+    "imc_direct": {
+      "values": 4320000,
+      "different": 0,
+      "maximum": 0.0,
+      "mean": 0.0
+    },
+    "imc_deposited": {
+      "values": 4320000,
+      "different": 30,
+      "maximum": 656.0,
+      "mean": 0.004550925925925926,
+      "argmax_label_disagreements": 1
+    },
+    "legacy_0_6_project": {
+      "original_failed": true,
+      "packaged_exit": 2,
+      "reason": "Stored label ROIs do not intersect in ilastik 1.4.0",
+      "successful_outputs": 0
+    },
+    "imc_float_direct": {
+      "values": 4320000,
+      "different": 13,
+      "maximum": 5.960464477539063e-08,
+      "mean": 1.5866977197152597e-13
+    },
+    "retrained_labels": {
+      "values": 1440000,
+      "different": 0,
+      "maximum": 0.0,
+      "mean": 0.0
+    },
+    "training_lanes": 14,
+    "native_mask_counts": {
+      "pixels": 1376256,
+      "given_positive": 37744,
+      "target_positive": 38647,
+      "dual_positive": 32999
+    }
+  },
+  "path_controls": {
+    "mapped_lanes": 14,
+    "crop": {
+      "values": 250000,
+      "different": 0,
+      "maximum": 0.0,
+      "mean": 0.0
+    },
+    "missing_training_images_exit": 2,
+    "missing_runtime_exit": 3
+  },
+  "installation": {
+    "release": "1.4.0",
+    "source": "https://files.ilastik.org/ilastik-1.4.0-Linux.tar.bz2",
+    "archive_sha256": "b4520f1e90b82c6824df941878e62df320f4e9815d00ee4444feed370b9e2574",
+    "version_output": "1.4.0",
+    "omitted_absolute_build_links": [
+      {
+        "name": "ilastik-1.4.0-Linux/lib/libGurobiJni95.so",
+        "target": "/opt/gurobi951/linux64/lib/libGurobiJni95.so"
+      }
+    ],
+    "status": "installed",
+    "exit": 0
+  },
+  "installer_exit_controls": {
+    "permission": 3,
+    "checksum": 2
+  },
+  "jar_sha256": "b55bbca0b0b0d2e9a3cea7463ebdcfc5b4e19815bcbe37f62017d532229ede59",
+  "cli_warnings": {
+    "imc": true,
+    "imc-float": true,
+    "imc-refit": true,
+    "legacy-project": true
+  },
+  "deposited_reference_sha256": {
+    "IMCWorkflow.ilp": "6960661be6aae2217069562f421711e0605e8be5500df4551ebcab55002c9679",
+    "analysis/ilastik/Patient1_s0_a1_ac_ilastik_s2.h5": "b82cafb2931764185a1adeef3a19b1fbe60e8ce74da2d4817903ae6f36b45311",
+    "analysis/ilastik/Patient1_s0_a1_ac_ilastik_s2_Probabilities.tiff": "a3f1822d166402e6ec03a2609c12a39a9ee3c8b12faafba5b580d77d90a10cf3",
+    "pixelClassification.ilp": "5d83daa890eb7e166215e4a2222dda78c3e7e7a2c0e75124e882c074d31b9c5d",
+    "mitocheck_94570_2D+t_01-53_export.h5": "7bab2b355ec9caad9f413be2e608f0d6672da3a979f81c1406092842d8f9ee42"
+  },
+  "java_tests": {
+    "tests": 3,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "retrieved_references": 8,
+  "passed_package_checks": true,
+  "scope": "Original ilastik Pixel Classification 1.4.0 and native conditional mask overlap. The classifier and 14 images belong to the cited human IMC reference pipeline. Its 16-bit TIFF is an independent deposit. The 0.6 MitoCheck project reproduces an upstream loading failure. Its deposited probability maps provide independent frames for the native overlap check.",
+  "source_sha256_lf": {
+    "src/main/java/org/jlinalg/cli/IlastikCli.java": "4a387b9b94e0348047a77420d025c1141a67cf9f5a5245a47432df8b7d65105c",
+    "src/main/java/org/jlinalg/cli/IlastikColocalization.java": "a62e74118e7918df348a77deb8d5323c969eafb0917f867855b1c1f38fa5d009",
+    "src/main/resources/org/jlinalg/omics/ilastik_driver.py": "491d7c9ad7a6542bd3778e86689947aa3bf0253607fcce95c74fa308093d9f55",
+    "src/test/java/org/jlinalg/cli/IlastikCliTest.java": "a8aca304185bdcf0527fd35dcc4d78f71784348d05da0b08095be6defad2c2ed",
+    "tools/literature/ilastik/compare.py": "278240120539404dbed14ec24318dbc707aa0789ff9c74d968f92e74d3f05575",
+    "tools/literature/ilastik/prepare.py": "5a29400248e68371637611d4dcdf22a14f8de51c2e85f77fe406595f344bc465",
+    "tools/literature/ilastik/check_paths.py": "667c0fa47ff48e22c0d27610260469794e0c6b0da319ab5f4909e75819eb577e",
+    "tools/literature/ilastik/install.py": "b695ad7072852169fc6ef52270e5fe4be96f0ef6c2e2096b2f099f412cd4ab1f"
+  }
+}
