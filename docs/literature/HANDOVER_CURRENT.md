@@ -11,7 +11,13 @@ Locityper now supports paired-read genotyping with 0.10.9, indexed-BAM genotypin
 
 Locityper cleanup recovered 762,388,480 bytes on Windows and 8,777,834,496 bytes on Linux. The two reusable genotyper runtimes remain installed. The reference manifest records 12 verified GCS generations. [Cleanup receipt](locityper/CLEANUP.json)
 
-The next broadly applicable target is MAJIQ, reported in P181, P190 and P223. Check each study’s junction model, annotation and edition before qualifying an RNA splicing workflow. Keep the existing nf-core UID-mapping limitation and the user-directed MaxQuant and Cell Ranger skips visible.
+**MAJIQ runtime analysis is skipped pending a licensed installation.** The academic download requires an individual name, institution, academic email and license. No project-managed runtime was found on the authorized Linux host. To resume, supply a local path to a licensed installation or archive. The author papers support three distinct tasks.
+
+- P181 used MAJIQ v3 for intron retention in Geuvadis. It reports 34,752 retained introns and 10,502 matching at least one residual RNA phenotype at the paper’s correlation and FDR thresholds. [Paper](https://doi.org/10.1016/j.ajhg.2026.06.005) · [Study code](https://github.com/daniel-munro/laddr-paper/tree/d3686c40d8b2b778111ab64accb599eace8e3cf3)
+- P190 used MAJIQ local splicing variation quantifications as inputs to MAJIQTL. The quantifier and the downstream sQTL model need separate validation. [Paper](https://doi.org/10.1016/j.ajhg.2025.10.012) · [MAJIQTL code](https://bitbucket.org/majiqtl/majiqtl/src/master/)
+- P223 used the MAJIQ-CAT portal to compare splicing for 2,484 expressed neurological genes across clinically accessible and relevant tissues. The portal lists gene- and tissue-grouped exports. Both download endpoints returned HTML challenge pages on the authorized host. Check the paper’s supplementary tables and a user-exported TSV before implementing this separate comparison. [Paper](https://doi.org/10.1016/j.ajhg.2024.06.018) · [MAJIQ-CAT portal](https://tools.biociphers.org/majiq-cat/)
+
+The MAJIQ intake adds no implementation credit. [Academic registration](https://majiq.biociphers.org/app_download/)
 
 Three papers used ilastik for microscopy. The packaged classifier matched direct ilastik on all 4,320,000 16-bit probability values for a human IMC reference image. Against the archived 16-bit map, 30 values differed and one pixel changed its winning class. Refitting on all 14 restored training crops produced a saved forest whose 1,440,000 class labels matched an independent ilastik run. The authors' patient-specific classifier and the human limb atlas RNA-ISH masks remain unavailable in the checked deposits. [Commands and warnings](../ilastik.md) · [Qualification](ilastik/QUALIFICATION.json) · [Sources](ilastik/STUDY-SOURCES.json) · [Reference recovery](ilastik/REFERENCE-GCS.json)
 
