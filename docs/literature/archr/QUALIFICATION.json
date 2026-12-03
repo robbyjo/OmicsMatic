@@ -1,0 +1,180 @@
+{
+  "deposited": {
+    "early": {
+      "cells": 65932,
+      "tss_below_8": 0,
+      "tss_below_10": 4943
+    },
+    "females_late": {
+      "cells": 102323,
+      "tss_below_8": 0,
+      "tss_below_10": 1845
+    },
+    "males_late": {
+      "cells": 58413,
+      "tss_below_8": 0,
+      "tss_below_10": 1211
+    },
+    "intestinal": {
+      "cells": 178030,
+      "fragments_below_5000": 0,
+      "tss_below_6": 0,
+      "passing_both": 178030
+    }
+  },
+  "comparisons": {
+    "intestinal": {
+      "input_cells": 768,
+      "failed_qc": 0,
+      "removed_doublets": 11,
+      "retained": 757,
+      "order_and_membership_equal": true
+    },
+    "reproductive-notebook": {
+      "input_cells": 605,
+      "failed_qc": 98,
+      "removed_doublets": 0,
+      "retained": 507,
+      "order_and_membership_equal": true
+    },
+    "reproductive-paper": {
+      "input_cells": 605,
+      "failed_qc": 323,
+      "removed_doublets": 0,
+      "retained": 282,
+      "order_and_membership_equal": true
+    }
+  },
+  "released_cell_metrics": {
+    "intestinal": {
+      "scored_cells": 768,
+      "present_in_released_metadata": 768,
+      "tss_exact": 768,
+      "max_absolute_tss_difference": 0.0,
+      "tss_within_0_005": 768,
+      "fragments_compared": 768,
+      "fragments_exact": 768
+    },
+    "reproductive-notebook": {
+      "scored_cells": 605,
+      "present_in_released_metadata": 481,
+      "tss_exact": 481,
+      "max_absolute_tss_difference": 0.0,
+      "tss_within_0_005": 481,
+      "fragments_compared": 0,
+      "fragments_exact": 0
+    }
+  },
+  "panels": {
+    "intestinal": {
+      "candidates": 5137,
+      "selected": 768,
+      "fragment_records": 10337330,
+      "sha256": "dc8ef5758f9c140202de1a84ad6fd64220a3c0cd72999f9fb3cb3ff51c291903"
+    },
+    "reproductive": {
+      "candidates": 6595,
+      "selected": 768,
+      "fragment_records": 3184405,
+      "sha256": "7574709d504da5e16974c28bc2e3add9650ea40986f8d80aabc91459a7ab8850"
+    }
+  },
+  "runtime": [
+    {
+      "name": "bioconductor-bsgenome.hsapiens.ucsc.hg38",
+      "version": "1.4.5",
+      "build": "r44hdfd78af_3",
+      "url": "https://conda.anaconda.org/bioconda/noarch/bioconductor-bsgenome.hsapiens.ucsc.hg38-1.4.5-r44hdfd78af_3.tar.bz2",
+      "sha256": "932cadd217f6167990fff51e45061d8946f941e18abb1ba95d78b8f8ef6d4cdd"
+    },
+    {
+      "name": "r-archr",
+      "version": "1.0.3",
+      "build": "r44h503566f_4",
+      "url": "https://conda.anaconda.org/bioconda/linux-64/r-archr-1.0.3-r44h503566f_4.conda",
+      "sha256": "d18c8c0a9b3accfcb03b0063d7f55a6a127e9231d7edfda8712272ebd6669f87"
+    },
+    {
+      "name": "r-base",
+      "version": "4.4.3",
+      "build": "hd767689_13",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/r-base-4.4.3-hd767689_13.conda",
+      "sha256": "ac9af4c90b8f7c8bf3f82f6ffc62695d5a928d965df5fae4463a4684d8973394"
+    },
+    {
+      "name": "r-seurat",
+      "version": "5.5.1",
+      "build": "r44h3697838_0",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/r-seurat-5.5.1-r44h3697838_0.conda",
+      "sha256": "13638a5dd2eb0824ccfef3f2c11b9b6c9f812aa40a6dd65cda3f70b868a99397"
+    },
+    {
+      "name": "r-uwot",
+      "version": "0.2.5",
+      "build": "r44hfa9885e_0",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/r-uwot-0.2.5-r44hfa9885e_0.conda",
+      "sha256": "795d29e2e3395eb841586d9bd5792abfdc67bec1549027bf5464dbefc63a21ea"
+    }
+  ],
+  "edge_retained": {
+    "1": 1131,
+    "2": 1126
+  },
+  "scores": {
+    "intestinal": {
+      "rows": 768,
+      "negative_enrichment": 0,
+      "unique_enrichment": 305,
+      "arrow_bytes": 327566074
+    },
+    "reproductive-notebook": {
+      "rows": 605,
+      "negative_enrichment": 605,
+      "unique_enrichment": 1,
+      "arrow_bytes": 224748734
+    }
+  },
+  "packaged_jar_sha256": "7d7a6969199a1516314143c278e01d07defb6619d8798ae03084d25faa735ce3",
+  "intestinal_independent_repeat": {
+    "same_ids": true,
+    "metric_mismatches": {
+      "nFrags": 0,
+      "TSSEnrichment": 0,
+      "DoubletEnrichment": 0,
+      "DoubletScore": 0
+    },
+    "retained_order_equal": true
+  },
+  "java_tests": {
+    "tests": 3,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "source_sha256_lf": {
+    "src/main/java/org/jlinalg/cli/ArchrCli.java": "54aaed1d6c94efb80d09029a0ebb337003b1f1a8bdc09ff65a8fee56786590bf",
+    "src/main/java/org/jlinalg/cli/ArchrFilter.java": "ad32648dd4248d071b80d42efd9bb89e40ccfed24fe0a45e5048a5632d6daeda",
+    "src/main/resources/org/jlinalg/cli/archr.R": "fd123473dc24424a3815f99c4129ac3c8b7aeca16d32536849934de26983cade",
+    "src/test/java/org/jlinalg/cli/ArchrCliTest.java": "5d62f78bde29b31659985991b4aa019b772223db42a5aa71c1d6a79d37902054",
+    "tools/literature/archr_compare.py": "e9530aec2008dc3f48cc93bb44a2a0a2ef2f05c58bea2d28221819f4527e2c97",
+    "tools/literature/archr_verify.R": "dc1523b029466007af1fbe02e751a4ea20ea7cbe169fd0bc3a82db380fe0266d",
+    "tools/literature/archr_filter_control.R": "d5c3e2b37aa446f204433ebb41a51f2b910ceba45a1167fb4d40b6184ba97aa3",
+    "tools/literature/archr_panels.py": "a5261cc88d186955f1bb4c01230553e0b4f3495fab18346ff8bcf23453e04c85"
+  },
+  "reproductive_doublet_warning": {
+    "projection_r_squared": 0.68814,
+    "archr_cutoff": 0.9,
+    "all_scores_fallback": true,
+    "interpretation": "Retained reproductive panel membership measures QC only. Use original full library to reassess doublets."
+  },
+  "date": "2026-12-03",
+  "controls": {
+    "missing_rscript": 3,
+    "missing_r_packages": 3,
+    "malformed_fragments": 2,
+    "duplicate_cell": 2,
+    "all_four_withheld_results": true
+  },
+  "upstream_source": "https://github.com/GreenleafLab/ArchR/tree/eda96f593dc5b57c9f23fcc00419e6f74cf66e55",
+  "scope": "Original per-library hg38 Arrow creation, tile and gene scores, doublet scoring and post-QC filter. Human study panel selections depend on source barcodes. The reproductive paper and notebook apply different QC cutoffs. The 1.0.2 enhancer-gene benchmark, embedding, annotation, later regulatory analyses and complete cohort reconstruction remain open."
+}

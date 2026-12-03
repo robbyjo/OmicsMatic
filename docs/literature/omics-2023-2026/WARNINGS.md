@@ -1,3 +1,17 @@
+# ArchR single-cell chromatin QC and doublet filtering
+
+250 papers · 232 validated tool families (43 native, 189 upstream) · 2,414 reviewed uses · 374 pending uses · 217 missing labels.
+
+ArchR creates scored human hg38 Arrow files with tile and gene-score matrices. Java filters scored cell metadata with the study-specific QC cutoffs and original per-sample doublet quota.
+
+**Warnings and required actions**
+
+Choose the reproductive paper or notebook thresholds explicitly. Inspect negative or missing doublet scores and use pre-doublet cells in their original order.
+
+[Command and comparison results](../../archr.md)
+
+---
+
 # rtracklayer and GenomicAlignments
 
 250 papers · 231 validated tool families (43 native, 188 upstream) · 2,411 reviewed uses · 376 pending uses · 218 missing labels.

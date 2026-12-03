@@ -1,3 +1,17 @@
+# ArchR single-cell chromatin QC and doublet filtering
+
+250 papers · 232 validated tool families (43 native, 189 upstream) · 2,414 reviewed uses · 374 pending uses · 217 missing labels.
+
+ArchR creates scored human hg38 Arrow files with tile and gene-score matrices. Java filters scored cell metadata with the study-specific QC cutoffs and original per-sample doublet quota.
+
+**Warnings and required actions**
+
+Choose the reproductive paper or notebook thresholds explicitly. Inspect negative or missing doublet scores and use pre-doublet cells in their original order.
+
+[Command and comparison results](../../archr.md)
+
+---
+
 # rtracklayer and GenomicAlignments
 
 250 papers · 231 validated tool families (43 native, 188 upstream) · 2,411 reviewed uses · 376 pending uses · 218 missing labels.
@@ -1236,7 +1250,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | TreeAnnotator | 2 | missing | Specific named workflow recovered from primary methods. GATK germline calling does not supply this distinct caller/model, platform or complete pipeline; integration and upstream validation remain pending. |
 | MAPS | 2 | missing | The specific MAPS chromatin-contact pipeline and its AND/XOR/background model remain missing. |
 | MetaboAnalyst | 2 | missing | No equivalent workflow identified in the current source inventory. |
-| ArchR | 2 | missing | No equivalent workflow identified in the current source inventory. |
+| ArchR | 3 | upstream-adapter-validated | ArchR creates scored human hg38 Arrow files with tile and gene-score matrices. Java filters scored cell metadata with the study-specific QC cutoffs and original per-sample doublet quota. |
 | pycisTopic | 2 | missing | Full pycisTopic orchestration, topic selection, consensus peaks and cell-state handling remain missing. |
 | souporcell | 2 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
 | tradeSeq | 2 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |

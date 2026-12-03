@@ -1,3 +1,17 @@
+# ArchR single-cell chromatin QC and doublet filtering
+
+250 papers · 232 validated tool families (43 native, 189 upstream) · 2,414 reviewed uses · 374 pending uses · 217 missing labels.
+
+ArchR creates scored human hg38 Arrow files with tile and gene-score matrices. Java filters scored cell metadata with the study-specific QC cutoffs and original per-sample doublet quota.
+
+**Warnings and required actions**
+
+Choose the reproductive paper or notebook thresholds explicitly. Inspect negative or missing doublet scores and use pre-doublet cells in their original order.
+
+[Command and comparison results](../../archr.md)
+
+---
+
 # rtracklayer and GenomicAlignments
 
 250 papers · 231 validated tool families (43 native, 188 upstream) · 2,411 reviewed uses · 376 pending uses · 218 missing labels.
@@ -1150,7 +1164,7 @@ Nature · 2025-12-17 · [DOI](https://doi.org/10.1038/s41586-025-09875-2) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| ArchR | Single-cell ATAC-seq analysis. | Methods / Analysis of scATAC–seq data / Per-library analyses |
+| ArchR | The authors built tile and gene-score matrices, scored doublets and used ArchR for per-library QC, iterative LSI, clustering and embedding before annotation. The paper specifies at least 3,500 fragments and TSS enrichment 10. The notebook applies log10(nFrags) >= 3.25 and TSS enrichment >= 8 followed by the default doublet filter. | Methods / Analysis of scATAC–seq data / Per-library analyses |
 | cell2location | Spatial cell-type deconvolution. | Methods / Analysis of 10x Visium data / Estimation of cell-type abundances per Visium spot using matched scRNA-seq data |
 | CellBender | Inferred and subtracted ambient RNA contamination from each scRNA-seq expression matrix using CellBender after STARsolo alignment and quantification. | Methods / Analysis of scRNA-seq data / Per-library analyses |
 | CellPhoneDB | Used reported CellphoneDB5.1 method3 with Seurat positive cell-type/sex markers and an at-least10% expression criterion, restricting mesenchymal corpus-spongiosum–urethral-epithelium pairs to same-sex microenvironments at8–14PCW. Also used method3 for four Wolffian/Müllerian cell types at6–8PCW in one microenvironment. | Methods / Analysis of scRNA-seq data / Cell–cell interaction analysis from scRNA-seq data |
@@ -2810,7 +2824,7 @@ Nature Genetics · 2026-09-25 · [DOI](https://doi.org/10.1038/s41588-026-02755-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| ArchR | Single-cell ATAC-seq analysis. | Methods / ScATAC data preprocessing and data analysis |
+| ArchR | ArchR created 500 bp tile and gene-score matrices, scored doublets after filtering at 5,000 fragments and TSS enrichment 6, and supported iterative LSI, clustering, RNA label transfer, pseudobulk peak calling, marker peaks, motif enrichment, footprints, peak-promoter coactivity and insertion counts for downstream caQTL mapping. | Methods / ScATAC data preprocessing and data analysis |
 | Cell Ranger | Aligned scATAC-seq reads with Cell Ranger ATAC; the paragraph points to a Supplementary Note for preprocessing details. | Methods / ScATAC data preprocessing and data analysis |
 | chromVAR | Reported per-cell chromVAR-style TF activity scores through ArchR addDeviationsMatrix after CisBP motif annotation with addMotifAnnotations and accessibility/GC-controlled background preparation with addBgdPeaks. Aggregated cells by type, location and inflammation and correlated integrated gene scores with TF activity; prioritized positive regulators and separately tested motif enrichment by a hypergeometric test. | Methods / TF motif enrichment |
 | clusterProfiler | Called GSEA on topic-specific gene scores built from distance-weighted chromatin accessibility and normalized by the weights’ L2 norm, using MSigDB Hallmark, curated C2 and ontology C5 collections retrieved with msigdbr 7.5.1. | Methods / Topic modeling and pathway enrichment |
@@ -4042,6 +4056,7 @@ Nature Genetics · 2026-08-03 · [DOI](https://doi.org/10.1038/s41588-026-02695-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| ArchR | The authors ran ArchR across all cell types within each dataset and used addPeak2GeneLinks to correlate log-normalized peak accessibility and gene expression across aggregated cells. The uniform benchmark allowed up to one megabase between a peak and transcription start site. | Results / Benchmarking of scE2G models |
 | Cell Ranger | Processed genomes/annotations with cellranger-arc mkref v2.0.2 and ran standard ARC pipelines to obtain multiome count matrices and fragments for public and newly generated datasets. | Methods / Collecting and preprocessing of 10x Multiome data |
 | FIMO | Quantified the effect of a variant on a transcription-factor motif using JASPAR motifs and FIMO 5.5.9 match scores. The results show TP73 MA0861.1 aligned to reference and alternative rs7696969 sequences and report log-odds-based motif-match P values. | Methods / Applying scE2G to prioritize causal genes and cell types for GWAS loci |
 | Harmony | The authors integrated PBMC cell-type information from the Healthy Hematopoiesis scRNA-seq reference using Harmony 1.2.0 before Seurat clustering. | Methods / Cell-type annotation |

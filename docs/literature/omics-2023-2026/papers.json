@@ -2501,18 +2501,25 @@
       {
         "tool_id": "archr",
         "tool": "ArchR",
-        "analysis_role": "Single-cell ATAC-seq analysis",
+        "analysis_role": "Per-library single-cell chromatin preprocessing",
         "evidence_section": "Methods / Analysis of scATAC–seq data / Per-library analyses",
         "evidence_paragraph_index": 85,
         "matched_text": "ArchR",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
         "evidence_selection": "highest-scored-eligible-method-sentence",
         "evidence_paragraph_sha256": "cb4d8e4d7e2df08dc7c4e0ed0ff513241ebce2cfb5c49d0987bed9d3b18b251a",
-        "use_summary": "Single-cell ATAC-seq analysis.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12893920/ (section: Methods / Analysis of scATAC–seq data / Per-library analyses)"
+        "use_summary": "The authors built tile and gene-score matrices, scored doublets and used ArchR for per-library QC, iterative LSI, clustering and embedding before annotation. The paper specifies at least 3,500 fragments and TSS enrichment 10. The notebook applies log10(nFrags) >= 3.25 and TSS enrichment >= 8 followed by the default doublet filter.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12893920/ (section: Methods / Analysis of scATAC–seq data / Per-library analyses)",
+        "implementation_scope_note": "Original Arrow creation, doublet scoring and both QC interpretations are supported. Public final metadata support comparison of TSS only. ArchR returned negative fallback scores on the reproductive panel, so its retained sets measure QC only. Integration, annotation, dimensionality reduction and embedding remain separate.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "operation": "Per-library single-cell chromatin preprocessing",
+          "reported_edition": "unreported",
+          "attribution": "reviewed study methods and pinned author code"
+        }
       },
       {
         "tool_id": "cell2location",
@@ -38805,18 +38812,68 @@
       {
         "tool_id": "archr",
         "tool": "ArchR",
-        "analysis_role": "Single-cell ATAC-seq analysis",
+        "analysis_role": "Intestinal chromatin QC, clustering, regulatory peaks and cell-type analysis",
         "evidence_section": "Methods / ScATAC data preprocessing and data analysis",
         "evidence_paragraph_index": 41,
         "matched_text": "ArchR",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
         "evidence_selection": "highest-scored-eligible-method-sentence",
         "evidence_paragraph_sha256": "f03b180c0bb7ef1bd8bb5e11e58a1f41a238117d32d75c4f4746786f4601233c",
-        "use_summary": "Single-cell ATAC-seq analysis.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649587/ (section: Methods / ScATAC data preprocessing and data analysis)"
+        "use_summary": "ArchR created 500 bp tile and gene-score matrices, scored doublets after filtering at 5,000 fragments and TSS enrichment 6, and supported iterative LSI, clustering, RNA label transfer, pseudobulk peak calling, marker peaks, motif enrichment, footprints, peak-promoter coactivity and insertion counts for downstream caQTL mapping.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649587/ (section: Methods / ScATAC data preprocessing and data analysis)",
+        "implementation_scope_note": "The fragment workflow runs the original study scoring settings and the script's filterRatio=2. The Supplementary Note describes a maximum of ten percent predicted doublets. Subsequent manual cluster removal, RNA integration, peak and motif analysis, and association mapping remain separate.",
+        "supporting_evidence": [
+          {
+            "section": "Results / A regulatory atlas of the intestinal mucosa",
+            "paragraph_index": 6,
+            "matched_text": "ArchR",
+            "paragraph_sha256": "8d326dd93b07b0466af060142ff45eaffbf43d4e7ac2aae1565f251f41dcfa95"
+          },
+          {
+            "section": "Methods / Accessible chromatin peak calling",
+            "paragraph_index": 42,
+            "matched_text": "ArchR",
+            "paragraph_sha256": "263651d3d90897dd8b41f96c00e9bb92a4d143873c1f258b426006fc2f03b66b"
+          },
+          {
+            "section": "Methods / Cell-type-specific DAR analysis",
+            "paragraph_index": 43,
+            "matched_text": "ArchR",
+            "paragraph_sha256": "efdc6e814bb2fac5619707918e36cc4d54d649030443e7ec280a3f7626ff7d55"
+          },
+          {
+            "section": "Methods / TF motif enrichment",
+            "paragraph_index": 49,
+            "matched_text": "ArchR",
+            "paragraph_sha256": "a823d19148becde12f4c2f3bd4395e14336edcd5dcfd8f91173ec5fed6c76b6a"
+          },
+          {
+            "section": "Methods / TF motif enrichment",
+            "paragraph_index": 50,
+            "matched_text": "ArchR",
+            "paragraph_sha256": "a9588f24089833b7f246cd3e59a46cc7319e3904da22bcb2d4f152a901977c5a"
+          },
+          {
+            "section": "Methods / CaQTL calling",
+            "paragraph_index": 52,
+            "matched_text": "ArchR",
+            "paragraph_sha256": "142db300edff5c8a874870572ef4b4416cff5bb462a2be02600b1a818a2c52a9"
+          },
+          {
+            "section": "Supplementary information",
+            "paragraph_index": 66,
+            "matched_text": "ArchR",
+            "paragraph_sha256": "f83560cd8ca9fd890b679429e2fd2af27f4e54d33f16df36f5dea1b28799d096"
+          }
+        ],
+        "source_role_qualification": {
+          "operation": "Intestinal chromatin QC, clustering, regulatory peaks and cell-type analysis",
+          "reported_edition": "1.0.3",
+          "attribution": "reviewed study methods and pinned author code"
+        }
       },
       {
         "tool_id": "cellranger",
@@ -64198,6 +64255,29 @@
           "reported_version_contexts": [],
           "analysis_status_distinct_from_source_review": true
         }
+      },
+      {
+        "tool_id": "archr",
+        "tool": "ArchR",
+        "extraction_score": null,
+        "version_reported_near_name": null,
+        "evidence_section": "Results / Benchmarking of scE2G models",
+        "evidence_paragraph_index": 11,
+        "matched_text": "ArchR",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447104/ (section: Results / Benchmarking of scE2G models)",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "usage_context": "analysis-method-description",
+        "analysis_role": "Benchmark of enhancer-gene link predictions across cell types",
+        "use_summary": "The authors ran ArchR across all cell types within each dataset and used addPeak2GeneLinks to correlate log-normalized peak accessibility and gene expression across aggregated cells. The uniform benchmark allowed up to one megabase between a peak and transcription start site.",
+        "implementation_scope_note": "The 1.0.2 peak-to-gene benchmark uses paired expression and chromatin data. Its prediction and benchmark statistics remain open.",
+        "evidence_paragraph_sha256": "982b9594921e574708548f68ef487768de203287109f977eca113bae66c2e28f",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "operation": "Benchmark of enhancer-gene link predictions across cell types",
+          "reported_edition": "1.0.2",
+          "attribution": "reviewed study methods and pinned author code"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open"
       }
     ],
     "status": "extracted",

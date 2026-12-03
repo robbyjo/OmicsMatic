@@ -35594,18 +35594,26 @@
     "name": "ArchR",
     "pattern": "(?<![A-Za-z0-9_])(?:ArchR)(?![A-Za-z0-9_])",
     "role": "Single-cell ATAC-seq analysis",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "No equivalent workflow identified in the current source inventory.",
-    "paper_count": 2,
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/ArchrCli.java",
+    "coverage_note": "ArchR creates scored human hg38 Arrow files with tile and gene-score matrices. Java filters scored cell metadata with the study-specific QC cutoffs and original per-sample doublet quota.",
+    "paper_count": 3,
     "papers": [
       "P008",
-      "P092"
+      "P092",
+      "P153"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "No equivalent workflow identified in the current source inventory.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/ArchrCli.java",
+    "implementation_scope": "ArchR creates scored human hg38 Arrow files with tile and gene-score matrices. Java filters scored cell metadata with the study-specific QC cutoffs and original per-sample doublet quota.",
+    "validation_note": "Checked on deposited human fragment panels, original ArchR filterDoublets and released cell metadata.",
+    "workflow_qualification": "docs/literature/archr/QUALIFICATION.json",
+    "source_role_qualification": "docs/literature/archr/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P008": "Original Arrow creation, doublet scoring and both QC interpretations are supported. Public final metadata support comparison of TSS only. ArchR returned negative fallback scores on the reproductive panel, so its retained sets measure QC only. Integration, annotation, dimensionality reduction and embedding remain separate.",
+      "P092": "The fragment workflow runs the original study scoring settings and the script's filterRatio=2. The Supplementary Note describes a maximum of ten percent predicted doublets. Subsequent manual cluster removal, RNA integration, peak and motif analysis, and association mapping remain separate.",
+      "P153": "The 1.0.2 peak-to-gene benchmark uses paired expression and chromatin data. Its prediction and benchmark statistics remain open."
+    }
   },
   {
     "id": "pycistopic",
