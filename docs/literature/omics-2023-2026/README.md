@@ -1,3 +1,17 @@
+# Jalview alignment conservation and visualization
+
+250 papers · 226 validated tool families (43 native, 183 upstream) · 2,401 reviewed uses · 385 pending uses · 222 missing labels.
+
+Native Java computes Jalview 2.11.3.2 protein conservation and centered window means. The original release renders protein or DNA alignments to SVG for inspection.
+
+**Warnings and required actions**
+
+Use an aligned FASTA. Rendering requires the pinned 2.11.3.2 executable JAR. Supply original alignment inputs and a recorded column mask to reproduce manual curation.
+
+[Command and comparison results](../../jalview.md)
+
+---
+
 # MAJIQ splicing quantification and retained-intron extraction
 
 250 papers · 225 validated tool families (42 native, 183 upstream) · 2,399 reviewed uses · 387 pending uses · 223 missing labels.

@@ -1,3 +1,17 @@
+# Jalview alignment conservation and visualization
+
+250 papers · 226 validated tool families (43 native, 183 upstream) · 2,401 reviewed uses · 385 pending uses · 222 missing labels.
+
+Native Java computes Jalview 2.11.3.2 protein conservation and centered window means. The original release renders protein or DNA alignments to SVG for inspection.
+
+**Warnings and required actions**
+
+Use an aligned FASTA. Rendering requires the pinned 2.11.3.2 executable JAR. Supply original alignment inputs and a recorded column mask to reproduce manual curation.
+
+[Command and comparison results](../../jalview.md)
+
+---
+
 # MAJIQ splicing quantification and retained-intron extraction
 
 250 papers · 225 validated tool families (42 native, 183 upstream) · 2,399 reviewed uses · 387 pending uses · 223 missing labels.
@@ -1499,7 +1513,7 @@ Nature · 2024-12-11 · [DOI](https://doi.org/10.1038/s41586-024-08467-w) · [Pr
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | ChimeraX | Molecular structure visualization and model building. | Methods / Cryo-electron microscopy / Data processing |
-| Jalview | Alignment visualization and manual inspection. | Methods / Sequence analysis |
+| Jalview | UniProt BLAST produced the apoB100 alignment. The authors used Jalview to display it. | Methods / Sequence analysis |
 
 XML SHA-256: `6b3c7c80d635ca977fcf37f0707536890bcbb3498345dca7c16d332002d5a6be`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 
@@ -1514,7 +1528,7 @@ Nature · 2025-12-10 · [DOI](https://doi.org/10.1038/s41586-025-09834-x) · [Pr
 | DIA-NN | Data-independent acquisition proteomic quantification. | Methods / Sample processing for Mass Spectrometry (MS) analysis |
 | DRAGEN | Sequencing alignment, variant or RNA processing platform; named workflow must be identified. | Methods / Gene expression analysis |
 | featureCounts | Quantified yeast RNA-seq against R64-1-1 using Rsubread featureCounts after BCLConvert demultiplexing and DRAGEN RNA processing. The paragraph reports Rsubread 2.23.2 with R 4.4.1. | Methods / Gene expression analysis |
-| Jalview | Alignment visualization and manual inspection. | Methods / Evolutionary analysis |
+| Jalview | The authors aligned yeast Mge1 orthologs with MAFFT, calculated conservation and viewed the alignment in Jalview 2.11.3.2. Figure 5a shows a five-residue window and Extended Data Fig. 7a shows column scores. | Methods / Evolutionary analysis |
 | MAFFT | Aligned Saccharomyces MGE1 homolog protein sequences with 7.505 using local pairwise alignment and a 1,000-iteration maximum; Jalview then calculated conservation and displayed the alignment. | Methods / Evolutionary analysis |
 | Rsubread | Quantified yeast gene-level reads using Rsubread featureCounts, reporting Rsubread 2.23.2 and R 4.4.1 after separate BCL Convert and DRAGEN RNA processing. | Methods / Gene expression analysis |
 
@@ -5469,7 +5483,7 @@ American Journal of Human Genetics · 2024-07-10 · [DOI](https://doi.org/10.101
 | ggtree | Constructed plotted phylogenetic trees in R from the inferred alignments/trees. | Material and methods / Sequence extractions and phylogenetic analyses |
 | hifiasm | Reused published HPRC trio-hifiasm assemblies, assembled 54 HGSVC samples with hifiasm 0.16.1 into pseudo-haplotypes, and assembled three HGSVC trios with hifiasm 0.15.1 and Yak 0.1 parental databases; a neighboring paragraph describes reused hifiasm 0.15.1 nonhuman-primate assemblies. | Material and methods / Long-read sequence assembly and QC |
 | IQ-TREE | Used 1.6.12 for maximum-likelihood tree inference with automatic model selection and 1,000 bootstraps. Separately used iqtree2 for coalescence-time estimation with a 6.4-million-year chimpanzee calibration. | Material and methods / Sequence extractions and phylogenetic analyses |
-| Jalview | Visually inspected multiple sequence alignment quality before manually removing misaligned segments. | Material and methods / Sequence extractions and phylogenetic analyses |
+| Jalview | The authors inspected MAFFT alignments of intronic and intergenic mucin sequences in Jalview, removed segments they judged misaligned, and passed the curated sequences to IQ-TREE. | Material and methods / Sequence extractions and phylogenetic analyses |
 | Locityper | The authors built CHM13 mucin panels from 99 diploid genomes, assessed leave-one-out predictions and genotyped short-read cohorts using Locityper 0.10.9. They compared haplogroup calls with tagging variants. | Material and methods / Genotyping of MUC5AC haplogroups in 1KG populations using Locityper |
 | MAFFT | Aligned recombination-aware intronic/intergenic genomic sequences with 7.487 global pairwise alignment and a reported 100-iteration setting, followed by Jalview inspection, manual removal of misaligned segments and phylogenetic inference. | Material and methods / Sequence extractions and phylogenetic analyses |
 | MEME | Used STREME from MEME Suite 5.5.4 to detect H3-associated k-mers in an intronic MUC5AC VNTR analysis. | Material and methods / NHP allele alignments and intronic VNTR analysis |

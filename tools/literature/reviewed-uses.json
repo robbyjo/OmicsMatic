@@ -1020,9 +1020,16 @@
       "doi": "10.1016/j.ajhg.2024.06.007",
       "tool_id": "jalview",
       "evidence_paragraph_sha256": "603ed5ee462591bf08f64c382cfb605df41ccd5e6831097dcb15144f453e40b7",
-      "use_summary": "Visually inspected multiple sequence alignment quality before manually removing misaligned segments.",
-      "implementation_scope_note": "This phylogenetic software use has no validated integration yet; native extraction does not establish alignment/tree/visualization equivalence.",
-      "version_reported_near_name": "9.0.5"
+      "use_summary": "The authors inspected MAFFT alignments of intronic and intergenic mucin sequences in Jalview, removed segments they judged misaligned, and passed the curated sequences to IQ-TREE.",
+      "implementation_scope_note": "The adapter renders a DNA alignment for inspection. The paper reports Jalview 9.0.5, an edition we could not match in the upstream archive. Its removal coordinates and exact curated alignments remain unresolved.",
+      "version_reported_near_name": "9.0.5",
+      "analysis_role": "Manual assessment and trimming of mucin DNA alignments",
+      "supporting_evidence": [],
+      "source_role_qualification": {
+        "operation": "Manual assessment and trimming of mucin DNA alignments",
+        "reported_edition": "9.0.5 (as printed; release unresolved)",
+        "attribution": "reviewed study methods"
+      }
     },
     {
       "pmcid": "PMC11344006",
@@ -44514,6 +44521,36 @@
         "operation": "Tissue representation of neurological gene splicing",
         "reported_edition": null,
         "attribution": "reviewed primary paper source"
+      }
+    },
+    {
+      "tool_id": "jalview",
+      "doi": "10.1038/s41586-024-08467-w",
+      "pmcid": "PMC11839476",
+      "analysis_role": "Visualization of the apoB100 multiple sequence alignment",
+      "use_summary": "UniProt BLAST produced the apoB100 alignment. The authors used Jalview to display it.",
+      "implementation_scope_note": "The headless visualizer was tested on an independent receptor alignment. The paper did not specify a Jalview edition, and its listed analysis repository did not supply the displayed alignment.",
+      "evidence_paragraph_sha256": "0112d18163c9322c42b52bd4e356109e74ab76efab1533347417fc20ebbf379f",
+      "supporting_evidence": [],
+      "source_role_qualification": {
+        "operation": "Visualization of the apoB100 multiple sequence alignment",
+        "reported_edition": null,
+        "attribution": "reviewed study methods"
+      }
+    },
+    {
+      "tool_id": "jalview",
+      "doi": "10.1038/s41586-025-09834-x",
+      "pmcid": "PMC7618714",
+      "analysis_role": "Mge1 protein alignment visualization and conservation scoring",
+      "use_summary": "The authors aligned yeast Mge1 orthologs with MAFFT, calculated conservation and viewed the alignment in Jalview 2.11.3.2. Figure 5a shows a five-residue window and Extended Data Fig. 7a shows column scores.",
+      "implementation_scope_note": "All 19 checked columns in the ten-sequence figure excerpt matched the published bars and original scorer. Reproducing the full-length alignment and Figure 5a curve remains open.",
+      "evidence_paragraph_sha256": "5c86889218bcafdf08e0361a30739059a133ebc34e813159d60af1f66fab3178",
+      "supporting_evidence": [],
+      "source_role_qualification": {
+        "operation": "Mge1 protein alignment visualization and conservation scoring",
+        "reported_edition": "2.11.3.2",
+        "attribution": "reviewed study methods"
       }
     }
   ]

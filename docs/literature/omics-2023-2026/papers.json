@@ -11543,18 +11543,25 @@
       {
         "tool_id": "jalview",
         "tool": "Jalview",
-        "analysis_role": "Alignment visualization and manual inspection",
+        "analysis_role": "Visualization of the apoB100 multiple sequence alignment",
         "evidence_section": "Methods / Sequence analysis",
         "evidence_paragraph_index": 27,
         "matched_text": "Jalview",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
         "evidence_selection": "highest-scored-eligible-method-sentence",
         "evidence_paragraph_sha256": "0112d18163c9322c42b52bd4e356109e74ab76efab1533347417fc20ebbf379f",
-        "use_summary": "Alignment visualization and manual inspection.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11839476/ (section: Methods / Sequence analysis)"
+        "use_summary": "UniProt BLAST produced the apoB100 alignment. The authors used Jalview to display it.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11839476/ (section: Methods / Sequence analysis)",
+        "implementation_scope_note": "The headless visualizer was tested on an independent receptor alignment. The paper did not specify a Jalview edition, and its listed analysis repository did not supply the displayed alignment.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "operation": "Visualization of the apoB100 multiple sequence alignment",
+          "reported_edition": null,
+          "attribution": "reviewed study methods"
+        }
       }
     ],
     "status": "extracted",
@@ -11736,18 +11743,25 @@
       {
         "tool_id": "jalview",
         "tool": "Jalview",
-        "analysis_role": "Alignment visualization and manual inspection",
+        "analysis_role": "Mge1 protein alignment visualization and conservation scoring",
         "evidence_section": "Methods / Evolutionary analysis",
         "evidence_paragraph_index": 61,
         "matched_text": "Jalview",
         "extraction_score": 10,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "2.11.3.2",
         "evidence_selection": "highest-scored-eligible-method-sentence",
         "evidence_paragraph_sha256": "5c86889218bcafdf08e0361a30739059a133ebc34e813159d60af1f66fab3178",
-        "use_summary": "Alignment visualization and manual inspection.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7618714/ (section: Methods / Evolutionary analysis)"
+        "use_summary": "The authors aligned yeast Mge1 orthologs with MAFFT, calculated conservation and viewed the alignment in Jalview 2.11.3.2. Figure 5a shows a five-residue window and Extended Data Fig. 7a shows column scores.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7618714/ (section: Methods / Evolutionary analysis)",
+        "implementation_scope_note": "All 19 checked columns in the ten-sequence figure excerpt matched the published bars and original scorer. Reproducing the full-length alignment and Figure 5a curve remains open.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "operation": "Mge1 protein alignment visualization and conservation scoring",
+          "reported_edition": "2.11.3.2",
+          "attribution": "reviewed study methods"
+        }
       },
       {
         "tool_id": "mafft",
@@ -93446,19 +93460,25 @@
       {
         "tool_id": "jalview",
         "tool": "Jalview",
-        "analysis_role": "Alignment visualization and manual inspection",
+        "analysis_role": "Manual assessment and trimming of mucin DNA alignments",
         "evidence_section": "Material and methods / Sequence extractions and phylogenetic analyses",
         "evidence_paragraph_index": 6,
         "matched_text": "Jalview",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "9.0.5",
         "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "603ed5ee462591bf08f64c382cfb605df41ccd5e6831097dcb15144f453e40b7",
-        "use_summary": "Visually inspected multiple sequence alignment quality before manually removing misaligned segments.",
+        "use_summary": "The authors inspected MAFFT alignments of intronic and intergenic mucin sequences in Jalview, removed segments they judged misaligned, and passed the curated sequences to IQ-TREE.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11344006/ (section: Material and methods / Sequence extractions and phylogenetic analyses)",
-        "implementation_scope_note": "This phylogenetic software use has no validated integration yet; native extraction does not establish alignment/tree/visualization equivalence."
+        "implementation_scope_note": "The adapter renders a DNA alignment for inspection. The paper reports Jalview 9.0.5, an edition we could not match in the upstream archive. Its removal coordinates and exact curated alignments remain unresolved.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "operation": "Manual assessment and trimming of mucin DNA alignments",
+          "reported_edition": "9.0.5 (as printed; release unresolved)",
+          "attribution": "reviewed study methods"
+        }
       },
       {
         "tool_id": "locityper",

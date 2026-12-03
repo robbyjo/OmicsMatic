@@ -1,3 +1,17 @@
+# Jalview alignment conservation and visualization
+
+250 papers · 226 validated tool families (43 native, 183 upstream) · 2,401 reviewed uses · 385 pending uses · 222 missing labels.
+
+Native Java computes Jalview 2.11.3.2 protein conservation and centered window means. The original release renders protein or DNA alignments to SVG for inspection.
+
+**Warnings and required actions**
+
+Use an aligned FASTA. Rendering requires the pinned 2.11.3.2 executable JAR. Supply original alignment inputs and a recorded column mask to reproduce manual curation.
+
+[Command and comparison results](../../jalview.md)
+
+---
+
 # MAJIQ splicing quantification and retained-intron extraction
 
 250 papers · 225 validated tool families (42 native, 183 upstream) · 2,399 reviewed uses · 387 pending uses · 223 missing labels.
@@ -1132,7 +1146,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | STARsolo | 3 | missing | Distinct single-cell barcode/UMI workflow; the bulk STAR adapter does not implement STARsolo. |
 | UCell | 3 | native-subset-validated | Positive UCell signatures; no negative suffixes or smoothing |
 | MungeSumstats | 3 | missing | Paper-specific formatting, allele/strand/reference rules and R workflow orchestration require separate integration; coordinate mapping alone does not implement this package. |
-| Jalview | 3 | missing | Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending. |
+| Jalview | 3 | native-subset-validated | Native Java computes Jalview 2.11.3.2 protein conservation and centered window means. The original release renders protein or DNA alignments to SVG for inspection. |
 | BCLConvert | 3 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
 | BWA-MEM2 | 3 | missing | Separate upstream implementation; the BWA 0.7.19 adapter does not supply or establish equivalence with BWA-MEM2. Typed integration and real upstream validation remain pending. |
 | DEPICT | 3 | missing | No equivalent workflow identified in the current source inventory. |

@@ -33626,19 +33626,26 @@
     "name": "Jalview",
     "pattern": "(?<![A-Za-z0-9_])(?:Jalview)(?![A-Za-z0-9_])",
     "role": "Alignment visualization and manual inspection",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/JalviewCli.java",
+    "coverage_note": "Native Java computes Jalview 2.11.3.2 protein conservation and centered window means. The original release renders protein or DNA alignments to SVG for inspection.",
     "paper_count": 3,
     "papers": [
       "P028",
       "P029",
       "P235"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/JalviewCli.java",
+    "implementation_scope": "Native Java computes Jalview 2.11.3.2 protein conservation and centered window means. The original release renders protein or DNA alignments to SVG for inspection.",
+    "validation_note": "Published yeast conservation bars, direct Jalview API comparisons and original protein and DNA SVG exports.",
+    "workflow_qualification": "docs/literature/jalview/QUALIFICATION.json",
+    "source_role_qualification": "docs/literature/jalview/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P028": "The headless visualizer was tested on an independent receptor alignment. The paper did not specify a Jalview edition, and its listed analysis repository did not supply the displayed alignment.",
+      "P029": "All 19 checked columns in the ten-sequence figure excerpt matched the published bars and original scorer. Reproducing the full-length alignment and Figure 5a curve remains open.",
+      "P235": "The adapter renders a DNA alignment for inspection. The paper reports Jalview 9.0.5, an edition we could not match in the upstream archive. Its removal coordinates and exact curated alignments remain unresolved."
+    }
   },
   {
     "id": "bclconvert",
