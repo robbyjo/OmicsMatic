@@ -6,6 +6,8 @@ SyRI 1.6.3 now compares chromosome-level assemblies or accepts aligned SAM/BAM. 
 
 **SyRI alignment warning.** The published minimap2 profile missed both known rearrangements in a two-chromosome control. Exact input blocks recovered the 60-kb inversion and 65-kb chromosome transfer. Inspect split alignments before interpreting absent calls. The CLI reports a warning when it receives no inverted alignment blocks.
 
+SyRI cleanup recovered 761,667,584 bytes on Windows and 3,786,846,208 bytes on Linux. The installed three-tool runtime passed its version checks after cleanup. Twelve public reference files have verified GCS restore records. [Cleanup receipt](syri/CLEANUP.json)
+
 Jalview has native protein conservation scoring and an original 2.11.3.2 headless renderer for protein and DNA alignments. The scores matched all 19 published Mge1 columns checked across ten yeast sequences, and the 932-column receptor comparison matched upstream. Three SVGs were byte-identical to direct exports. The full Mge1 curve, apoB100 alignment and original mucin trimming coordinates remain open. [Commands and warnings](../jalview.md) · [Qualification](jalview/QUALIFICATION.json) · [Study roles](jalview/SOURCE-ROLES.json)
 
 Jalview cleanup recovered 767,946,752 bytes on Windows and 531,709,952 bytes on Linux. All four public references have verified GCS restore records. The retained upstream JAR matched its qualified hash after cleanup. [Cleanup receipt](jalview/CLEANUP.json)
