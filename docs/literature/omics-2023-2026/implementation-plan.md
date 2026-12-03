@@ -1,3 +1,17 @@
+# FACSDiva saved populations and event replay
+
+250 papers · 234 validated tool families (45 native, 189 upstream) · 2,414 reviewed uses · 374 pending uses · 215 missing labels.
+
+Native Java reads saved FACSDiva tube populations and replays a selected hierarchy of linear scatter gates from FCS. The optional CytoML operation recomputes the complete supported tube gate tree and reports discrepancies with saved counts.
+
+**Warnings and required actions**
+
+Confirm the scatter height/width convention and inspect the saved and recomputed gate counts. Cytometer acquisition and sorting require the original instrument. The 17 paper methods retain their individual attributions.
+
+[Command and comparison results](../../facsdiva.md)
+
+---
+
 # Native BCL-to-FASTQ conversion
 
 250 papers · 233 validated tool families (44 native, 189 upstream) · 2,414 reviewed uses · 374 pending uses · 216 missing labels.
@@ -1040,6 +1054,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 
 | Tool | Papers | Current implementation | Scope and remaining work |
 | --- | ---: | --- | --- |
+| BD FACSDiva | 17 | native-subset-validated | Native Java reads saved FACSDiva tube populations and replays a selected hierarchy of linear scatter gates from FCS. The optional CytoML operation recomputes the complete supported tube gate tree and reports discrepancies with saved counts. |
 | GenomicAlignments | 1 | upstream-adapter-validated | Compared per-gene counts and pausing indices with the released function on a deposited Pol II CTD track. Donor averaging, expression selection and downstream tests remain separate. |
 | MAJIQ-CAT | 1 | missing | The historical gene list and portal export require separate validation. An automated request for each grouped TSV returned an HTML challenge page. |
 | MAJIQTL | 1 | missing | The complete MAJIQTL association and effect-estimation workflow is pending. |

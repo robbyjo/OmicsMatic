@@ -32,7 +32,7 @@ import java.util.Objects;
  */
 public final class FcsReader implements AutoCloseable {
     /** Explicit vendor TEXT-space-padding support; the original file/segment offsets remain unchanged. */
-    public enum TextPolicy { EXACT, ALLOW_TRAILING_SPACE_PADDING }
+    public enum TextPolicy { EXACT, ALLOW_TRAILING_SPACE_PADDING, FACSDIVA_EXPORT }
     /** Explicit numeric-token formatting interpretation; names and original metadata remain unchanged. */
     public enum NumericPolicy { EXACT, ALLOW_ASCII_SPACE_PADDING }
     /** A capability outside this reader profile; callers should skip the dependent analysis. */
@@ -228,7 +228,7 @@ public final class FcsReader implements AutoCloseable {
     private static void parseText(byte[] raw, Charset charset, List<Keyword> keywords, Map<String, String> lookup,
                                   TextPolicy textPolicy, List<String> warnings, String signature) throws IOException {
         int delimiter = raw[0] & 255;
-        if (textPolicy == TextPolicy.ALLOW_TRAILING_SPACE_PADDING && delimiter != 32) {
+        if (textPolicy != TextPolicy.EXACT && delimiter != 32) {
             int length = raw.length;
             while (length > 1 && raw[length-1] == 32) length--;
             if (length != raw.length) {
@@ -252,7 +252,12 @@ public final class FcsReader implements AutoCloseable {
             String key = new String(parts.get(i), StandardCharsets.US_ASCII), value;
             try { value = charset.newDecoder().onMalformedInput(CodingErrorAction.REPORT).onUnmappableCharacter(CodingErrorAction.REPORT).decode(ByteBuffer.wrap(parts.get(i+1))).toString(); }
             catch (CharacterCodingException error) { throw new IOException("FCS value does not match its explicitly selected text encoding", error); }
-            if (lookup.putIfAbsent(key.toUpperCase(Locale.ROOT), value) != null) throw new IOException("Duplicate case-insensitive FCS keyword: " + key);
+            String prior = lookup.putIfAbsent(key.toUpperCase(Locale.ROOT), value);
+            if (prior != null) {
+                if (textPolicy != TextPolicy.FACSDIVA_EXPORT || !key.equalsIgnoreCase("FCSversion") || !prior.equals(value))
+                    throw new IOException("Duplicate case-insensitive FCS keyword: " + key);
+                warnings.add("The FACSDiva export repeats FCSversion with an identical value. Both keyword entries were retained.");
+            }
             keywords.add(new Keyword(key, value));
         }
     }

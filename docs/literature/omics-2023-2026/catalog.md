@@ -1,3 +1,17 @@
+# FACSDiva saved populations and event replay
+
+250 papers · 234 validated tool families (45 native, 189 upstream) · 2,414 reviewed uses · 374 pending uses · 215 missing labels.
+
+Native Java reads saved FACSDiva tube populations and replays a selected hierarchy of linear scatter gates from FCS. The optional CytoML operation recomputes the complete supported tube gate tree and reports discrepancies with saved counts.
+
+**Warnings and required actions**
+
+Confirm the scatter height/width convention and inspect the saved and recomputed gate counts. Cytometer acquisition and sorting require the original instrument. The 17 paper methods retain their individual attributions.
+
+[Command and comparison results](../../facsdiva.md)
+
+---
+
 # Native BCL-to-FASTQ conversion
 
 250 papers · 233 validated tool families (44 native, 189 upstream) · 2,414 reviewed uses · 374 pending uses · 216 missing labels.
@@ -1269,6 +1283,7 @@ Nature · 2023-12-20 · [DOI](https://doi.org/10.1038/s41586-023-06856-1) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| BD FACSDiva | LSRFortessa acquisition associated with erythrocyte/singlet/infection gates for parasite-growth assays. | Methods / Parasite growth assay |
 | AlphaFold | Used predicted protein structures in the study's structural analysis. | Methods / Model building and refinement |
 | ChimeraX | Molecular structure visualization and model building. | Methods / Model building and refinement |
 
@@ -1447,6 +1462,7 @@ Nature · 2026-09-23 · [DOI](https://doi.org/10.1038/s41586-026-10271-7) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| BD FACSDiva | Collection during fluorescence-activated sorting of frozen-brain nuclei for downstream profiling. | Methods / FANS protocol and snRNA-seq hashing from frozen brain tissue |
 | BayesSpace | Loaded nine published spatial domain labels, averaged module PC1 within each sample and domain, then averaged the available sample means within each domain. | Methods / Validation of traDEG modules with spatial transcriptomics |
 | Enrichr | Gene-set enrichment. | Methods / Age-associated transcriptomic changes |
 | Harmony | The authors describe Harmony 0.1 during atlas integration. In a separate Pegasus step they called pg.run_harmony on regressed PCs, grouped by Source, with 20 maximum iterations and 30 retained components. | Methods / Preprocessing of the snRNA-seq dataset / Data integration |
@@ -1507,6 +1523,7 @@ Nature · 2026-09-23 · [DOI](https://doi.org/10.1038/s41586-025-09573-z) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| BD FACSDiva | FANS collection of frozen-brain nuclei for downstream profiling. | Methods / Isolation and FANS of nuclei from frozen brain specimens with hashing |
 | BCFtools | Variant manipulation, calling, normalization and filtering. | Methods / Processing of genotypes |
 | Beagle | Estimated haplotypes across the selected MAPT/17q21.31 genotypes after PCA and three-cluster haplotype grouping; the source reports one burn-in and 23 phasing iterations. | Methods / MAPT locus haplotyping |
 | CellBender | Checked possible ambient RNA contamination with CellBender within the snRNA-seq quality-control pipeline. | Methods / Processing of snRNA-seq data / QC |
@@ -1635,6 +1652,7 @@ Nature · 2025-12-10 · [DOI](https://doi.org/10.1038/s41586-025-09829-8) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| BD FACSDiva | Analysis and display jointly assigned with FlowJo in organoid flow-cytometry experiments. | Methods / Flow cytometry analysis |
 | clusterProfiler | Performed mature-M-cell versus enterocyte GSEA using log2 fold changes and KEGG/all-GO gene sets version 7.4. | Methods / Bulk RNA sequencing of M cell organoids |
 | DESeq2 | Used DESeq2 1.26.0 on raw counts in human M-cell single-cell analysis and on mouse M-cell/enterocyte comparisons, and separately analyzed bulk M-cell organoid RNA-seq. Reported context-specific fold-change/P cutoffs; the statistics section describes a two-sided negative-binomial Wald test. | Methods / Re-analysis of primary human intestinal scRNA-seq datasets |
 | Enrichr | Gene-set enrichment. | Methods / Re-analysis of primary human intestinal scRNA-seq datasets |
@@ -1776,6 +1794,7 @@ Nature · 2026-09-09 · [DOI](https://doi.org/10.1038/s41586-026-10993-8) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| BD FACSDiva | FACSAria II fluorescence-based selection of astrocyte/PDX stable cell lines. | Methods / Stable cell line generation using lentiviral transduction for imaging |
 | AlphaFold | Used predicted protein structures in the study's structural analysis. | Methods / Downloading the AF2 v.4 dataset |
 | Cytoscape | Network visualization and analysis. | Methods / Software used |
 | PyMOL | Listed PyMOL v3.4.19 among the software used in the study. | Methods / Software used |
@@ -1813,6 +1832,7 @@ Nature · 2026-09-09 · [DOI](https://doi.org/10.1038/s41586-026-10954-1) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| BD FACSDiva | FACSymphony A5 cytometry acquisition after staining thawed tumor-draining lymph-node cells. | Methods / Flow-cytometry analysis |
 | ilastik | The authors trained ilastik with annotated image crops to classify nucleus, cytoplasm and background. CellProfiler subsequently used the pixel classifications to construct cell masks and extract intensities. | Methods / Cell segmentation |
 | Cell Ranger | Aligned and quantified GEM-X Universal 3-prime v4 on-chip-multiplexed mouse libraries against GRCm39-2024-A with CellRanger, reported as v9.01. | Methods / Single-cell RNA-seq and data analysis |
 | clusterProfiler | Used GSEA with default settings against custom dendritic-cell, macrophage and CD8 T-cell signatures and applied BH correction. | Methods / GSEA |
@@ -1897,6 +1917,7 @@ Nature · 2024-12-04 · [DOI](https://doi.org/10.1038/s41586-024-08307-x) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| BD FACSDiva | FACSAria III collection/sorting of human Lin-negative CD34-positive and mouse stem/progenitor populations. | Methods / Isolation of human HSPCs |
 | Bowtie 2 | Short-read alignment. | Methods / Cut&Tag data processing |
 | BWA | BWA-MEM mapped trimmed ATAC-seq reads and mouse HSPC whole-genome reads to mm10 in separate analyses. | Methods / ATAC-seq data processing |
 | ChIPseeker | Annotated the genomic distribution of CUT&Tag peaks with ChIPseeker 1.22.1 after mm10 alignment and MACS2 peak calling. | Methods / Cut&Tag data processing |
@@ -1998,6 +2019,7 @@ Nature · 2024-12-04 · [DOI](https://doi.org/10.1038/s41586-024-08290-3) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| BD FACSDiva | LSRFortessa X50 acquisition and FACSAria Fusion purification. | Methods / Flow cytometric analysis |
 | CellBender | Processed raw human scRNA-seq gene-expression matrices with CellBender 0.1.0 to remove ambient RNA before DoubletDetection and SCANPY analysis. | Methods / Human scRNA-seq analysis |
 | Cell Ranger | Processed human scRNA-seq with Cell Ranger v3 against GRCh38 and mouse scRNA-seq with v5 against GRCm38 before separate matrix analysis. | Methods / Human scRNA-seq analysis |
 | Harmony | The human scRNA-seq analysis used Scanpy’s Harmony implementation for sample-wise correction, followed by Leiden and UMAP. The mouse analysis repeated the human pipeline through Harmony correction. | Methods / Human scRNA-seq analysis |
@@ -2013,6 +2035,7 @@ Nature · 2026-09-02 · [DOI](https://doi.org/10.1038/s41586-026-10981-y) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| BD FACSDiva | FACSAria III sorting of NeuN/RBPMS-positive nuclei for RNA sequencing. | Methods / Human tissue / Nucleus isolation and library preparation |
 | AUCell | Rank-based gene-set activity scoring. | Methods / Human tissue / Analysis of resilient and susceptible RGC subtypes |
 | biomaRt | Annotated gene lists with biomaRt2.60.1 in neuronal Cfh-cKO culture RNA-seq analysis. | Methods / Cell culture / RNA-seq analysis of neuronal Cfh-cKO cultures |
 | CellBender | Removed ambient RNA and other background from Cell Ranger count matrices with CellBender 0.3.0 using 150 epochs, false-positive rate 0.01 and learning rate 0.0001. | Methods / Human tissue / Data preprocessing and quality control |
@@ -2101,6 +2124,7 @@ Nature · 2026-09-02 · [DOI](https://doi.org/10.1038/s41586-026-10952-3) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| BD FACSDiva | Living-single-cell fluorescence analysis jointly assigned with FlowJo after FACSAria III measurements. | Methods / Validation of STV-mediated transfer of EGFP mRNA by flow cytometry |
 | AlphaFold | Used predicted protein structures in the study's structural analysis. | Methods / Sequence and structural alignments of the structure-mined membrane-binding domains |
 | DESeq2 | Reported Azenta RNA-seq differential-expression analysis using DESeq2 after aligning STV-C8 RNA reads to the human transcriptome with STAR. | Methods / Characterization of STV-C8 RNA content |
 | g:Profiler | Functional gene-set enrichment. | Methods / RNA and protein gene set enrichment analysis |
@@ -2239,6 +2263,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06812-z) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| BD FACSDiva | FACSAria II live-cell/neuron single-cell sorting with a 130-micrometer nozzle. | Methods / scRNA-seq / Single-cell isolation |
 | Cell Ranger | Aligned scRNA-seq to M21/GRCm38.p6 using CellRanger v6.1.1 and processed separate 10x Multiome libraries with ARC v2.0 using GRCm38 v98 FASTA and GENCODE M23 GTF references. | Methods / scRNA-seq / Sequencing data processing and QC |
 | DoubletFinder | Single-cell doublet detection. | Methods / scRNA-seq / Sequencing data processing and QC |
 | Leiden | Grouped observations into communities using a neighborhood graph. | Methods / scRNA-seq / Joint clustering 10xv2 and 10xv3 datasets |
@@ -2322,6 +2347,7 @@ Nature · 2025-12-01 · [DOI](https://doi.org/10.1038/s41586-025-09932-w) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| BD FACSDiva | FACSymphony A5 acquisition for phenotypic and peptide-HLA tetramer cytometry. | Methods / Phenotypic cytometry |
 | AUCell | Rank-based gene-set activity scoring. | Methods / Single-cell multiomics |
 | bcl2fastq | Reported bcl2fastq upstream of Cell Ranger multi processing for GEX, antibody-capture and VDJ libraries. | Methods / Single-cell multiomics |
 | Cell Ranger | Used Cell Ranger multi v9.0.0 with GEX GRCh38-2020-A and VDJ GRCh38-alts-ensembl-5.0.0 references for GEX, antibody capture and TCR libraries; surface/hashtag barcodes were Antibody Capture features. | Methods / Single-cell multiomics |
@@ -2335,6 +2361,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06638-9) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| BD FACSDiva | Sorting NEUN/CHX10-positive nuclei for downstream profiling. | Methods / snRNA-seq / Nuclei isolation and sorting |
 | Cell Ranger | Reported Cell Ranger v4.0.0 demultiplexing/alignment for nuclei libraries and v7.0 alignment of scRNA/snRNA datasets to species-specific transcriptomes to obtain BAMs. | Methods / snRNA-seq / Library preparation |
 | Harmony | The authors repeated bipolar-cell orthotype analysis with Harmony, Liger and scVI as alternatives to Seurat, comparing shared and species-specific clusters. | Methods / Statistics and reproducibility |
 | scVI | Repeated bipolar-cell orthotype analysis using scVI as an alternative to Seurat, alongside Harmony and Liger, and observed additional species-specific orthotypes and unresolved distinctions. | Methods / Statistics and reproducibility |
@@ -2631,6 +2658,7 @@ Nature Genetics · 2024-11-25 · [DOI](https://doi.org/10.1038/s41588-024-01999-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| BD FACSDiva | Named in the code-availability software list; no local FACSDiva analysis step is specified there. | Code availability |
 | BWA | The Burrows–Wheeler alignment algorithm mapped paired-end Strand-seq reads to GRCh38 before duplicate marking and structural variant analysis. The code-availability section identifies BWA 0.7.15. | Methods / Strand-seq-based structural variant discovery |
 | SAMtools | The authors listed SAMtools 1.3.1 twice among the software used. Neither occurrence identifies a SAMtools operation. | Code availability |
 | Arriba | RNA-seq gene-fusion detection. | Methods / Fusion transcript detection from bulk RNA-seq |
@@ -2772,6 +2800,7 @@ Nature Genetics · 2023-12-04 · [DOI](https://doi.org/10.1038/s41588-023-01561-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| BD FACSDiva | SORP FACSAria instrument-associated live/singlet fluorescence analysis in overexpression experiments. | Methods / Generation of Exosc10-overexpressing SUDHL10 cells |
 | AlphaFold | Used predicted protein structures in the study's structural analysis. | Main / DHL-specific mutations occur within SE-embedded promoters / PAX5/ZCCHC7 alterations affect pre-rRNA processing |
 | Arriba | RNA-seq gene-fusion detection. | Methods / Additional software used |
 | BEDTools | The authors assigned genome annotation to BEDTools among the tools used in their RNA-seq analysis. | Methods / Additional software used |
@@ -3422,6 +3451,7 @@ Nature Genetics · 2024-10-18 · [DOI](https://doi.org/10.1038/s41588-024-01948-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| BD FACSDiva | FACSDiva acquisition followed by FlowJo 10 or FCS Express 7 analysis. | Methods / Flow cytometry |
 | BCFtools | Variant manipulation, calling, normalization and filtering. | Methods / Amplicon sequencing |
 | PyMOL | Visualized crystal structures using PyMOL v2.4.1 in the PARP-trapping study. | Methods / PARP trapping assays |
 
@@ -4253,6 +4283,7 @@ Nature Genetics · 2024-09-18 · [DOI](https://doi.org/10.1038/s41588-024-01911-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| BD FACSDiva | BD LSRII cytometry acquisition before FlowJo marker analysis. | Methods / Flow cytometry |
 | BEDTools | The authors used genomecov to create normalized CUT&Tag bedGraphs from human alignments before peak calling and visualization. | Methods / Data processing |
 | Bowtie 2 | Mapped CUT&Tag to hg38 using Bowtie2 2.2.3, end-to-end/very-sensitive, no-mixed/no-discordant, Phred33 and insert bounds 10–700. Classical ChIP used 2.2.3 against hg38/dm3; PRO-seq separately used 2.5.1. | Methods / Data processing |
 | Cutadapt | Trimmed PRO-seq adapters with Cutadapt 1.18 before Bowtie2 2.5.1 alignment and NRSA gene-body analysis. | Methods / PRO–seq |

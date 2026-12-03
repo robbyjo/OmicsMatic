@@ -41822,9 +41822,9 @@
     "name": "BD FACSDiva",
     "pattern": "(?<![A-Za-z0-9_])FACS\\s*Diva(?![A-Za-z0-9_])",
     "role": "Flow-cytometry acquisition and instrument-associated data handling",
-    "current_coverage": "missing",
-    "existing_source": "",
-    "coverage_note": "FACSDiva source roles are reviewed; its instrument acquisition/sorting and unresolved jointly attributed analysis are not implemented. Offline native FCS/workspace computation is a separate capability and does not replace the instrument software. No native/upstream integration credit is assigned to FACSDiva.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/FacsDivaCli.java",
+    "coverage_note": "Native Java reads saved FACSDiva tube populations and replays a selected hierarchy of linear scatter gates from FCS. The optional CytoML operation recomputes the complete supported tube gate tree and reports discrepancies with saved counts.",
     "paper_count": 17,
     "papers": [
       "P012",
@@ -41845,25 +41845,25 @@
       "P119",
       "P163"
     ],
-    "implementation_status": "missing",
-    "implementation_source": "",
-    "implementation_scope": "FACSDiva source roles are reviewed; its instrument acquisition/sorting and unresolved jointly attributed analysis are not implemented. Offline native FCS/workspace computation is a separate capability and does not replace the instrument software. No native/upstream integration credit is assigned to FACSDiva.",
-    "validation_note": "Seventeen roles reviewed; acquisition/sorting, original instrument software and unresolved joint analyses remain unimplemented.",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/FacsDivaCli.java",
+    "implementation_scope": "Native Java reads saved FACSDiva tube populations and replays a selected hierarchy of linear scatter gates from FCS. The optional CytoML operation recomputes the complete supported tube gate tree and reports discrepancies with saved counts.",
+    "validation_note": "58 saved population rows. Native scatter and optional CytoML replay checked event by event; vendor differences reported.",
     "source_roles_reviewed": 17,
-    "new_scoped_integration_credit": 0,
+    "new_scoped_integration_credit": 1,
     "whole_tool_qualified": false,
     "whole_paper_reproduced": false,
     "paper_exact_unknown_settings_available": false,
-    "current_documentation": "docs/literature/CYTOMETRY_CATALOG_WORKFLOWS.md",
-    "current_qualification": null,
+    "current_documentation": "docs/facsdiva.md",
+    "current_qualification": "docs/literature/facsdiva/QUALIFICATION.json",
     "upstream_runtime_adapter_required": false,
-    "native_component_available": false,
-    "public_CLI_available": false,
-    "global_CLI_dispatch_available": false,
-    "source_build_required": false,
+    "native_component_available": true,
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "source_build_required": true,
     "released_binary_contains_workflow": false,
     "whole_goal_complete": false,
-    "new_native_family_credit": 0,
+    "new_native_family_credit": 1,
     "new_upstream_family_credit": 0,
     "source_role_coverage": "cytometry-source-role-coverage.json",
     "paper_role_qualification": {
@@ -41892,7 +41892,11 @@
         "exact_historical_commands_available": false,
         "required_original_inputs_available": false,
         "vendor_statistics_qualified": false,
-        "available_profiles": [],
+        "available_profiles": [
+          "exported-tube-counts",
+          "native-linear-scatter",
+          "cytoml-tube-replay"
+        ],
         "historical_analysis_status": "SKIP3_FACSDIVA_ACQUISITION_OR_UNRESOLVED_ANALYSIS_NOT_IMPLEMENTED",
         "role_kind": "acquisition-sorting-or-instrument-associated",
         "profile_availability_is_not_paper_reproduction": true
@@ -41922,7 +41926,11 @@
         "exact_historical_commands_available": false,
         "required_original_inputs_available": false,
         "vendor_statistics_qualified": false,
-        "available_profiles": [],
+        "available_profiles": [
+          "exported-tube-counts",
+          "native-linear-scatter",
+          "cytoml-tube-replay"
+        ],
         "historical_analysis_status": "SKIP3_FACSDIVA_ACQUISITION_OR_UNRESOLVED_ANALYSIS_NOT_IMPLEMENTED",
         "role_kind": "acquisition-sorting-or-instrument-associated",
         "profile_availability_is_not_paper_reproduction": true
@@ -41952,7 +41960,11 @@
         "exact_historical_commands_available": false,
         "required_original_inputs_available": false,
         "vendor_statistics_qualified": false,
-        "available_profiles": [],
+        "available_profiles": [
+          "exported-tube-counts",
+          "native-linear-scatter",
+          "cytoml-tube-replay"
+        ],
         "historical_analysis_status": "SKIP3_FACSDIVA_ACQUISITION_OR_UNRESOLVED_ANALYSIS_NOT_IMPLEMENTED",
         "role_kind": "acquisition-sorting-or-instrument-associated",
         "profile_availability_is_not_paper_reproduction": true
@@ -41982,7 +41994,11 @@
         "exact_historical_commands_available": false,
         "required_original_inputs_available": false,
         "vendor_statistics_qualified": false,
-        "available_profiles": [],
+        "available_profiles": [
+          "exported-tube-counts",
+          "native-linear-scatter",
+          "cytoml-tube-replay"
+        ],
         "historical_analysis_status": "SKIP3_FACSDIVA_ACQUISITION_OR_UNRESOLVED_ANALYSIS_NOT_IMPLEMENTED",
         "role_kind": "jointly-attributed-analysis-display",
         "profile_availability_is_not_paper_reproduction": true
@@ -42012,7 +42028,11 @@
         "exact_historical_commands_available": false,
         "required_original_inputs_available": false,
         "vendor_statistics_qualified": false,
-        "available_profiles": [],
+        "available_profiles": [
+          "exported-tube-counts",
+          "native-linear-scatter",
+          "cytoml-tube-replay"
+        ],
         "historical_analysis_status": "SKIP3_FACSDIVA_ACQUISITION_OR_UNRESOLVED_ANALYSIS_NOT_IMPLEMENTED",
         "role_kind": "acquisition-sorting-or-instrument-associated",
         "profile_availability_is_not_paper_reproduction": true
@@ -42042,7 +42062,11 @@
         "exact_historical_commands_available": false,
         "required_original_inputs_available": false,
         "vendor_statistics_qualified": false,
-        "available_profiles": [],
+        "available_profiles": [
+          "exported-tube-counts",
+          "native-linear-scatter",
+          "cytoml-tube-replay"
+        ],
         "historical_analysis_status": "SKIP3_FACSDIVA_ACQUISITION_OR_UNRESOLVED_ANALYSIS_NOT_IMPLEMENTED",
         "role_kind": "acquisition-sorting-or-instrument-associated",
         "profile_availability_is_not_paper_reproduction": true
@@ -42077,7 +42101,11 @@
         "exact_historical_commands_available": false,
         "required_original_inputs_available": false,
         "vendor_statistics_qualified": false,
-        "available_profiles": [],
+        "available_profiles": [
+          "exported-tube-counts",
+          "native-linear-scatter",
+          "cytoml-tube-replay"
+        ],
         "historical_analysis_status": "SKIP3_FACSDIVA_ACQUISITION_OR_UNRESOLVED_ANALYSIS_NOT_IMPLEMENTED",
         "role_kind": "acquisition-sorting-or-instrument-associated",
         "profile_availability_is_not_paper_reproduction": true
@@ -42112,7 +42140,11 @@
         "exact_historical_commands_available": false,
         "required_original_inputs_available": false,
         "vendor_statistics_qualified": false,
-        "available_profiles": [],
+        "available_profiles": [
+          "exported-tube-counts",
+          "native-linear-scatter",
+          "cytoml-tube-replay"
+        ],
         "historical_analysis_status": "SKIP3_FACSDIVA_ACQUISITION_OR_UNRESOLVED_ANALYSIS_NOT_IMPLEMENTED",
         "role_kind": "acquisition-sorting-or-instrument-associated",
         "profile_availability_is_not_paper_reproduction": true
@@ -42142,7 +42174,11 @@
         "exact_historical_commands_available": false,
         "required_original_inputs_available": false,
         "vendor_statistics_qualified": false,
-        "available_profiles": [],
+        "available_profiles": [
+          "exported-tube-counts",
+          "native-linear-scatter",
+          "cytoml-tube-replay"
+        ],
         "historical_analysis_status": "SKIP3_FACSDIVA_ACQUISITION_OR_UNRESOLVED_ANALYSIS_NOT_IMPLEMENTED",
         "role_kind": "acquisition-sorting-or-instrument-associated",
         "profile_availability_is_not_paper_reproduction": true
@@ -42172,7 +42208,11 @@
         "exact_historical_commands_available": false,
         "required_original_inputs_available": false,
         "vendor_statistics_qualified": false,
-        "available_profiles": [],
+        "available_profiles": [
+          "exported-tube-counts",
+          "native-linear-scatter",
+          "cytoml-tube-replay"
+        ],
         "historical_analysis_status": "SKIP3_FACSDIVA_ACQUISITION_OR_UNRESOLVED_ANALYSIS_NOT_IMPLEMENTED",
         "role_kind": "jointly-attributed-analysis-display",
         "profile_availability_is_not_paper_reproduction": true
@@ -42202,7 +42242,11 @@
         "exact_historical_commands_available": false,
         "required_original_inputs_available": false,
         "vendor_statistics_qualified": false,
-        "available_profiles": [],
+        "available_profiles": [
+          "exported-tube-counts",
+          "native-linear-scatter",
+          "cytoml-tube-replay"
+        ],
         "historical_analysis_status": "SKIP3_FACSDIVA_ACQUISITION_OR_UNRESOLVED_ANALYSIS_NOT_IMPLEMENTED",
         "role_kind": "acquisition-sorting-or-instrument-associated",
         "profile_availability_is_not_paper_reproduction": true
@@ -42232,7 +42276,11 @@
         "exact_historical_commands_available": false,
         "required_original_inputs_available": false,
         "vendor_statistics_qualified": false,
-        "available_profiles": [],
+        "available_profiles": [
+          "exported-tube-counts",
+          "native-linear-scatter",
+          "cytoml-tube-replay"
+        ],
         "historical_analysis_status": "SKIP3_FACSDIVA_ACQUISITION_OR_UNRESOLVED_ANALYSIS_NOT_IMPLEMENTED",
         "role_kind": "acquisition-sorting-or-instrument-associated",
         "profile_availability_is_not_paper_reproduction": true
@@ -42262,7 +42310,11 @@
         "exact_historical_commands_available": false,
         "required_original_inputs_available": false,
         "vendor_statistics_qualified": false,
-        "available_profiles": [],
+        "available_profiles": [
+          "exported-tube-counts",
+          "native-linear-scatter",
+          "cytoml-tube-replay"
+        ],
         "historical_analysis_status": "SKIP3_FACSDIVA_ACQUISITION_OR_UNRESOLVED_ANALYSIS_NOT_IMPLEMENTED",
         "role_kind": "acquisition-sorting-or-instrument-associated",
         "profile_availability_is_not_paper_reproduction": true
@@ -42297,7 +42349,11 @@
         "exact_historical_commands_available": false,
         "required_original_inputs_available": false,
         "vendor_statistics_qualified": false,
-        "available_profiles": [],
+        "available_profiles": [
+          "exported-tube-counts",
+          "native-linear-scatter",
+          "cytoml-tube-replay"
+        ],
         "historical_analysis_status": "SKIP3_FACSDIVA_ACQUISITION_OR_UNRESOLVED_ANALYSIS_NOT_IMPLEMENTED",
         "role_kind": "software-declaration",
         "profile_availability_is_not_paper_reproduction": true
@@ -42327,7 +42383,11 @@
         "exact_historical_commands_available": false,
         "required_original_inputs_available": false,
         "vendor_statistics_qualified": false,
-        "available_profiles": [],
+        "available_profiles": [
+          "exported-tube-counts",
+          "native-linear-scatter",
+          "cytoml-tube-replay"
+        ],
         "historical_analysis_status": "SKIP3_FACSDIVA_ACQUISITION_OR_UNRESOLVED_ANALYSIS_NOT_IMPLEMENTED",
         "role_kind": "acquisition-sorting-or-instrument-associated",
         "profile_availability_is_not_paper_reproduction": true
@@ -42357,7 +42417,11 @@
         "exact_historical_commands_available": false,
         "required_original_inputs_available": false,
         "vendor_statistics_qualified": false,
-        "available_profiles": [],
+        "available_profiles": [
+          "exported-tube-counts",
+          "native-linear-scatter",
+          "cytoml-tube-replay"
+        ],
         "historical_analysis_status": "SKIP3_FACSDIVA_ACQUISITION_OR_UNRESOLVED_ANALYSIS_NOT_IMPLEMENTED",
         "role_kind": "acquisition-sorting-or-instrument-associated",
         "profile_availability_is_not_paper_reproduction": true
@@ -42387,13 +42451,18 @@
         "exact_historical_commands_available": false,
         "required_original_inputs_available": false,
         "vendor_statistics_qualified": false,
-        "available_profiles": [],
+        "available_profiles": [
+          "exported-tube-counts",
+          "native-linear-scatter",
+          "cytoml-tube-replay"
+        ],
         "historical_analysis_status": "SKIP3_FACSDIVA_ACQUISITION_OR_UNRESOLVED_ANALYSIS_NOT_IMPLEMENTED",
         "role_kind": "acquisition-sorting-or-instrument-associated",
         "profile_availability_is_not_paper_reproduction": true
       }
     },
-    "current_paper_role_limits": "Forty-four roles cover 27 FlowJo and 17 FACSDiva paper/tool pairs. P032/P084 intensity statistics remain distinct from unbinned summaries; P084 vendor binning/off-scale rules are unresolved. P051 FlowSOM, UMAP and ClusterExplorer plugins/image-event import remain gaps. P121 reports FlowJo 9; P122 Dean-Jett-Fox and P228 Watson Pragmatic fits are not gate counts. P031/P052 jointly attribute analysis without a package-specific split. P119 retains FlowJo 10 OR FCS Express 7. P082 FACSDiva is a software-only declaration; P064 literal FACSDiva 8.02 remains unchanged. Reported versions are source summaries; raw near-name captures remain unmodified. No paper cohort or original vendor analysis is reproduced."
+    "current_paper_role_limits": "Confirm the scatter height/width convention and inspect the saved and recomputed gate counts. Cytometer acquisition and sorting require the original instrument. The 17 paper methods retain their individual attributions.",
+    "source_role_qualification": "docs/literature/facsdiva/SOURCE-ROLES.json"
   },
   {
     "id": "cytof_software",

@@ -4549,7 +4549,7 @@
         "evidence_paragraph_sha256": "e005fc9fa6d36d20a83366088460c09cf913053ca451c84d96b2b57f962723b0",
         "use_summary": "LSRFortessa acquisition associated with erythrocyte/singlet/infection gates for parasite-growth assays.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10794152/ (section: Methods / Parasite growth assay)",
-        "implementation_scope_note": "FlowJo analysis and GraphPad tests are separately described. FACSDiva source roles are reviewed; its instrument acquisition/sorting and unresolved jointly attributed analysis are not implemented. Offline native FCS/workspace computation is a separate capability and does not replace the instrument software. No native/upstream integration credit is assigned to FACSDiva.",
+        "implementation_scope_note": "FlowJo analysis and GraphPad tests are separately described. The offline profiles apply to exported data. Original study execution remains unverified.",
         "supporting_evidence": [],
         "source_role_qualification": {
           "paper_id": "P012",
@@ -4576,7 +4576,11 @@
           "exact_historical_commands_available": false,
           "required_original_inputs_available": false,
           "vendor_statistics_qualified": false,
-          "available_profiles": [],
+          "available_profiles": [
+            "exported-tube-counts",
+            "native-linear-scatter",
+            "cytoml-tube-replay"
+          ],
           "historical_analysis_status": "SKIP3_FACSDIVA_ACQUISITION_OR_UNRESOLVED_ANALYSIS_NOT_IMPLEMENTED",
           "role_kind": "acquisition-sorting-or-instrument-associated",
           "profile_availability_is_not_paper_reproduction": true
@@ -9178,7 +9182,7 @@
         "evidence_paragraph_sha256": "db7a64bf291b063d57689b560d6c0b3982b6783d271ae0543f9e9c4d29590083",
         "use_summary": "Collection during fluorescence-activated sorting of frozen-brain nuclei for downstream profiling.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13600939/ (section: Methods / FANS protocol and snRNA-seq hashing from frozen brain tissue)",
-        "implementation_scope_note": "Instrument operation and sample collection are not offline FCS analysis. FACSDiva source roles are reviewed; its instrument acquisition/sorting and unresolved jointly attributed analysis are not implemented. Offline native FCS/workspace computation is a separate capability and does not replace the instrument software. No native/upstream integration credit is assigned to FACSDiva.",
+        "implementation_scope_note": "Instrument operation and sample collection are not offline FCS analysis. The offline profiles apply to exported data. Original study execution remains unverified.",
         "supporting_evidence": [],
         "source_role_qualification": {
           "paper_id": "P021",
@@ -9205,7 +9209,11 @@
           "exact_historical_commands_available": false,
           "required_original_inputs_available": false,
           "vendor_statistics_qualified": false,
-          "available_profiles": [],
+          "available_profiles": [
+            "exported-tube-counts",
+            "native-linear-scatter",
+            "cytoml-tube-replay"
+          ],
           "historical_analysis_status": "SKIP3_FACSDIVA_ACQUISITION_OR_UNRESOLVED_ANALYSIS_NOT_IMPLEMENTED",
           "role_kind": "acquisition-sorting-or-instrument-associated",
           "profile_availability_is_not_paper_reproduction": true
@@ -10386,7 +10394,7 @@
         "evidence_paragraph_sha256": "c5b49cf350cea73f7551bccd55b54398f3cf094b79a54c9f5f8135448dfc5170",
         "use_summary": "FANS collection of frozen-brain nuclei for downstream profiling.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13600946/ (section: Methods / Isolation and FANS of nuclei from frozen brain specimens with hashing)",
-        "implementation_scope_note": "No downstream statistical computation is attributed to this acquisition step. FACSDiva source roles are reviewed; its instrument acquisition/sorting and unresolved jointly attributed analysis are not implemented. Offline native FCS/workspace computation is a separate capability and does not replace the instrument software. No native/upstream integration credit is assigned to FACSDiva.",
+        "implementation_scope_note": "No downstream statistical computation is attributed to this acquisition step. The offline profiles apply to exported data. Original study execution remains unverified.",
         "supporting_evidence": [],
         "source_role_qualification": {
           "paper_id": "P024",
@@ -10413,7 +10421,11 @@
           "exact_historical_commands_available": false,
           "required_original_inputs_available": false,
           "vendor_statistics_qualified": false,
-          "available_profiles": [],
+          "available_profiles": [
+            "exported-tube-counts",
+            "native-linear-scatter",
+            "cytoml-tube-replay"
+          ],
           "historical_analysis_status": "SKIP3_FACSDIVA_ACQUISITION_OR_UNRESOLVED_ANALYSIS_NOT_IMPLEMENTED",
           "role_kind": "acquisition-sorting-or-instrument-associated",
           "profile_availability_is_not_paper_reproduction": true
@@ -12348,7 +12360,7 @@
         "evidence_paragraph_sha256": "bd37ef05b05313fc814a02d77c3dc69c14b996edb5c4f262f4921aecef7cc295",
         "use_summary": "Analysis and display jointly assigned with FlowJo in organoid flow-cytometry experiments.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12872457/ (section: Methods / Flow cytometry analysis)",
-        "implementation_scope_note": "Do not infer a package-specific division of the jointly assigned operations. FACSDiva source roles are reviewed; its instrument acquisition/sorting and unresolved jointly attributed analysis are not implemented. Offline native FCS/workspace computation is a separate capability and does not replace the instrument software. No native/upstream integration credit is assigned to FACSDiva.",
+        "implementation_scope_note": "Do not infer a package-specific division of the jointly assigned operations. The offline profiles apply to exported data. Original study execution remains unverified.",
         "supporting_evidence": [],
         "source_role_qualification": {
           "paper_id": "P031",
@@ -12375,7 +12387,11 @@
           "exact_historical_commands_available": false,
           "required_original_inputs_available": false,
           "vendor_statistics_qualified": false,
-          "available_profiles": [],
+          "available_profiles": [
+            "exported-tube-counts",
+            "native-linear-scatter",
+            "cytoml-tube-replay"
+          ],
           "historical_analysis_status": "SKIP3_FACSDIVA_ACQUISITION_OR_UNRESOLVED_ANALYSIS_NOT_IMPLEMENTED",
           "role_kind": "jointly-attributed-analysis-display",
           "profile_availability_is_not_paper_reproduction": true
@@ -14843,7 +14859,7 @@
         "evidence_paragraph_sha256": "61e2a2f09be107e423e3bb5152283cde49cbf096d9a5d936ef5b8f6cad3a6293",
         "use_summary": "FACSAria II fluorescence-based selection of astrocyte/PDX stable cell lines.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13581589/ (section: Methods / Stable cell line generation using lentiviral transduction for imaging)",
-        "implementation_scope_note": "Instrument sorting/selection is outside offline native computation. FACSDiva source roles are reviewed; its instrument acquisition/sorting and unresolved jointly attributed analysis are not implemented. Offline native FCS/workspace computation is a separate capability and does not replace the instrument software. No native/upstream integration credit is assigned to FACSDiva.",
+        "implementation_scope_note": "Instrument sorting/selection is outside offline native computation. The offline profiles apply to exported data. Original study execution remains unverified.",
         "supporting_evidence": [],
         "source_role_qualification": {
           "paper_id": "P038",
@@ -14870,7 +14886,11 @@
           "exact_historical_commands_available": false,
           "required_original_inputs_available": false,
           "vendor_statistics_qualified": false,
-          "available_profiles": [],
+          "available_profiles": [
+            "exported-tube-counts",
+            "native-linear-scatter",
+            "cytoml-tube-replay"
+          ],
           "historical_analysis_status": "SKIP3_FACSDIVA_ACQUISITION_OR_UNRESOLVED_ANALYSIS_NOT_IMPLEMENTED",
           "role_kind": "acquisition-sorting-or-instrument-associated",
           "profile_availability_is_not_paper_reproduction": true
@@ -15921,7 +15941,7 @@
         "evidence_paragraph_sha256": "1712cbc53a915f79560df1c993e7e3cc724433c454d9f48fee560de42ff4378c",
         "use_summary": "FACSymphony A5 cytometry acquisition after staining thawed tumor-draining lymph-node cells.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13645638/ (section: Methods / Flow-cytometry analysis)",
-        "implementation_scope_note": "The source spells the software name FACS Diva; the spaced-name anchor is retained. FACSDiva source roles are reviewed; its instrument acquisition/sorting and unresolved jointly attributed analysis are not implemented. Offline native FCS/workspace computation is a separate capability and does not replace the instrument software. No native/upstream integration credit is assigned to FACSDiva.",
+        "implementation_scope_note": "The source spells the software name FACS Diva; the spaced-name anchor is retained. The offline profiles apply to exported data. Original study execution remains unverified.",
         "supporting_evidence": [],
         "source_role_qualification": {
           "paper_id": "P040",
@@ -15948,7 +15968,11 @@
           "exact_historical_commands_available": false,
           "required_original_inputs_available": false,
           "vendor_statistics_qualified": false,
-          "available_profiles": [],
+          "available_profiles": [
+            "exported-tube-counts",
+            "native-linear-scatter",
+            "cytoml-tube-replay"
+          ],
           "historical_analysis_status": "SKIP3_FACSDIVA_ACQUISITION_OR_UNRESOLVED_ANALYSIS_NOT_IMPLEMENTED",
           "role_kind": "acquisition-sorting-or-instrument-associated",
           "profile_availability_is_not_paper_reproduction": true
@@ -17846,7 +17870,7 @@
         "evidence_paragraph_sha256": "0d776ec276c064b1df07cffd9d2fc4a888c52a94b1bfa2d79117f9a136e7253b",
         "use_summary": "FACSAria III collection/sorting of human Lin-negative CD34-positive and mouse stem/progenitor populations.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11711094/ (section: Methods / Isolation of human HSPCs)",
-        "implementation_scope_note": "Separate FlowJo downstream assays are not reassigned to acquisition software. FACSDiva source roles are reviewed; its instrument acquisition/sorting and unresolved jointly attributed analysis are not implemented. Offline native FCS/workspace computation is a separate capability and does not replace the instrument software. No native/upstream integration credit is assigned to FACSDiva.",
+        "implementation_scope_note": "Separate FlowJo downstream assays are not reassigned to acquisition software. The offline profiles apply to exported data. Original study execution remains unverified.",
         "supporting_evidence": [
           {
             "paragraph_index": 37,
@@ -17884,7 +17908,11 @@
           "exact_historical_commands_available": false,
           "required_original_inputs_available": false,
           "vendor_statistics_qualified": false,
-          "available_profiles": [],
+          "available_profiles": [
+            "exported-tube-counts",
+            "native-linear-scatter",
+            "cytoml-tube-replay"
+          ],
           "historical_analysis_status": "SKIP3_FACSDIVA_ACQUISITION_OR_UNRESOLVED_ANALYSIS_NOT_IMPLEMENTED",
           "role_kind": "acquisition-sorting-or-instrument-associated",
           "profile_availability_is_not_paper_reproduction": true
@@ -19874,7 +19902,7 @@
         "evidence_paragraph_sha256": "7dee3eacf326d9c6ac25bb8b075824171d5e4e4d7378f7f57d9dfb99be78f7a0",
         "use_summary": "LSRFortessa X50 acquisition and FACSAria Fusion purification.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11779626/ (section: Methods / Flow cytometric analysis)",
-        "implementation_scope_note": "FlowJo 10.10.0 is explicitly assigned postacquisition data analysis. FACSDiva source roles are reviewed; its instrument acquisition/sorting and unresolved jointly attributed analysis are not implemented. Offline native FCS/workspace computation is a separate capability and does not replace the instrument software. No native/upstream integration credit is assigned to FACSDiva.",
+        "implementation_scope_note": "FlowJo 10.10.0 is explicitly assigned postacquisition data analysis. The offline profiles apply to exported data. Original study execution remains unverified.",
         "supporting_evidence": [
           {
             "paragraph_index": 23,
@@ -19912,7 +19940,11 @@
           "exact_historical_commands_available": false,
           "required_original_inputs_available": false,
           "vendor_statistics_qualified": false,
-          "available_profiles": [],
+          "available_profiles": [
+            "exported-tube-counts",
+            "native-linear-scatter",
+            "cytoml-tube-replay"
+          ],
           "historical_analysis_status": "SKIP3_FACSDIVA_ACQUISITION_OR_UNRESOLVED_ANALYSIS_NOT_IMPLEMENTED",
           "role_kind": "acquisition-sorting-or-instrument-associated",
           "profile_availability_is_not_paper_reproduction": true
@@ -20504,7 +20536,7 @@
         "evidence_paragraph_sha256": "e52b26d95bfec543b5cc2348bd9c6a57d431668809246833811662d07557a845",
         "use_summary": "FACSAria III sorting of NeuN/RBPMS-positive nuclei for RNA sequencing.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668678/ (section: Methods / Human tissue / Nucleus isolation and library preparation)",
-        "implementation_scope_note": "Separate immune-cell FlowJo analysis is a distinct role. FACSDiva source roles are reviewed; its instrument acquisition/sorting and unresolved jointly attributed analysis are not implemented. Offline native FCS/workspace computation is a separate capability and does not replace the instrument software. No native/upstream integration credit is assigned to FACSDiva.",
+        "implementation_scope_note": "Separate immune-cell FlowJo analysis is a distinct role. The offline profiles apply to exported data. Original study execution remains unverified.",
         "supporting_evidence": [],
         "source_role_qualification": {
           "paper_id": "P049",
@@ -20531,7 +20563,11 @@
           "exact_historical_commands_available": false,
           "required_original_inputs_available": false,
           "vendor_statistics_qualified": false,
-          "available_profiles": [],
+          "available_profiles": [
+            "exported-tube-counts",
+            "native-linear-scatter",
+            "cytoml-tube-replay"
+          ],
           "historical_analysis_status": "SKIP3_FACSDIVA_ACQUISITION_OR_UNRESOLVED_ANALYSIS_NOT_IMPLEMENTED",
           "role_kind": "acquisition-sorting-or-instrument-associated",
           "profile_availability_is_not_paper_reproduction": true
@@ -22934,7 +22970,7 @@
         "evidence_paragraph_sha256": "309d73465f53de103a08bb58af8c8522b418f15d1a4f5baad27d01574fec307f",
         "use_summary": "Living-single-cell fluorescence analysis jointly assigned with FlowJo after FACSAria III measurements.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668671/ (section: Methods / Validation of STV-mediated transfer of EGFP mRNA by flow cytometry)",
-        "implementation_scope_note": "The source does not resolve the division of analysis between these tools. FACSDiva source roles are reviewed; its instrument acquisition/sorting and unresolved jointly attributed analysis are not implemented. Offline native FCS/workspace computation is a separate capability and does not replace the instrument software. No native/upstream integration credit is assigned to FACSDiva.",
+        "implementation_scope_note": "The source does not resolve the division of analysis between these tools. The offline profiles apply to exported data. Original study execution remains unverified.",
         "supporting_evidence": [],
         "source_role_qualification": {
           "paper_id": "P052",
@@ -22961,7 +22997,11 @@
           "exact_historical_commands_available": false,
           "required_original_inputs_available": false,
           "vendor_statistics_qualified": false,
-          "available_profiles": [],
+          "available_profiles": [
+            "exported-tube-counts",
+            "native-linear-scatter",
+            "cytoml-tube-replay"
+          ],
           "historical_analysis_status": "SKIP3_FACSDIVA_ACQUISITION_OR_UNRESOLVED_ANALYSIS_NOT_IMPLEMENTED",
           "role_kind": "jointly-attributed-analysis-display",
           "profile_availability_is_not_paper_reproduction": true
@@ -26108,7 +26148,7 @@
         "evidence_paragraph_sha256": "e9f6b5f1c096e12ad8ec2fe9f3bfc995dd60a13b529405419c3250f58f08840e",
         "use_summary": "FACSAria II live-cell/neuron single-cell sorting with a 130-micrometer nozzle.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719114/ (section: Methods / scRNA-seq / Single-cell isolation)",
-        "implementation_scope_note": "Physical sorting is not replaced by an offline data adapter. FACSDiva source roles are reviewed; its instrument acquisition/sorting and unresolved jointly attributed analysis are not implemented. Offline native FCS/workspace computation is a separate capability and does not replace the instrument software. No native/upstream integration credit is assigned to FACSDiva.",
+        "implementation_scope_note": "Physical sorting is not replaced by an offline data adapter. The offline profiles apply to exported data. Original study execution remains unverified.",
         "supporting_evidence": [],
         "source_role_qualification": {
           "paper_id": "P059",
@@ -26135,7 +26175,11 @@
           "exact_historical_commands_available": false,
           "required_original_inputs_available": false,
           "vendor_statistics_qualified": false,
-          "available_profiles": [],
+          "available_profiles": [
+            "exported-tube-counts",
+            "native-linear-scatter",
+            "cytoml-tube-replay"
+          ],
           "historical_analysis_status": "SKIP3_FACSDIVA_ACQUISITION_OR_UNRESOLVED_ANALYSIS_NOT_IMPLEMENTED",
           "role_kind": "acquisition-sorting-or-instrument-associated",
           "profile_availability_is_not_paper_reproduction": true
@@ -28273,7 +28317,7 @@
         "evidence_paragraph_sha256": "8ebc50de6ee5cb26aa8502dbe46e38229718472034dc7b98a5f132c903cea8e2",
         "use_summary": "FACSymphony A5 acquisition for phenotypic and peptide-HLA tetramer cytometry.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12872466/ (section: Methods / Phenotypic cytometry)",
-        "implementation_scope_note": "FlowJo downstream analysis is separately attributed. FACSDiva source roles are reviewed; its instrument acquisition/sorting and unresolved jointly attributed analysis are not implemented. Offline native FCS/workspace computation is a separate capability and does not replace the instrument software. No native/upstream integration credit is assigned to FACSDiva.",
+        "implementation_scope_note": "FlowJo downstream analysis is separately attributed. The offline profiles apply to exported data. Original study execution remains unverified.",
         "supporting_evidence": [],
         "source_role_qualification": {
           "paper_id": "P063",
@@ -28300,7 +28344,11 @@
           "exact_historical_commands_available": false,
           "required_original_inputs_available": false,
           "vendor_statistics_qualified": false,
-          "available_profiles": [],
+          "available_profiles": [
+            "exported-tube-counts",
+            "native-linear-scatter",
+            "cytoml-tube-replay"
+          ],
           "historical_analysis_status": "SKIP3_FACSDIVA_ACQUISITION_OR_UNRESOLVED_ANALYSIS_NOT_IMPLEMENTED",
           "role_kind": "acquisition-sorting-or-instrument-associated",
           "profile_availability_is_not_paper_reproduction": true
@@ -28627,7 +28675,7 @@
         "evidence_paragraph_sha256": "150ee67dcfe97658a1ef02cb26845c3551a1fb7466d47178b6cec00ccdd63fa9",
         "use_summary": "Sorting NEUN/CHX10-positive nuclei for downstream profiling.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719112/ (section: Methods / snRNA-seq / Nuclei isolation and sorting)",
-        "implementation_scope_note": "The literal reported version 8.02 is preserved rather than normalized to 8.0.2. FACSDiva source roles are reviewed; its instrument acquisition/sorting and unresolved jointly attributed analysis are not implemented. Offline native FCS/workspace computation is a separate capability and does not replace the instrument software. No native/upstream integration credit is assigned to FACSDiva.",
+        "implementation_scope_note": "The literal reported version 8.02 is preserved rather than normalized to 8.0.2. The offline profiles apply to exported data. Original study execution remains unverified.",
         "supporting_evidence": [],
         "source_role_qualification": {
           "paper_id": "P064",
@@ -28654,7 +28702,11 @@
           "exact_historical_commands_available": false,
           "required_original_inputs_available": false,
           "vendor_statistics_qualified": false,
-          "available_profiles": [],
+          "available_profiles": [
+            "exported-tube-counts",
+            "native-linear-scatter",
+            "cytoml-tube-replay"
+          ],
           "historical_analysis_status": "SKIP3_FACSDIVA_ACQUISITION_OR_UNRESOLVED_ANALYSIS_NOT_IMPLEMENTED",
           "role_kind": "acquisition-sorting-or-instrument-associated",
           "profile_availability_is_not_paper_reproduction": true
@@ -34299,7 +34351,7 @@
         "evidence_paragraph_sha256": "ca44d238ba149b628e05398ce1a466404ae438b1e859861e914d481d3a0e16b9",
         "use_summary": "Named in the code-availability software list; no local FACSDiva analysis step is specified there.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631769/ (section: Code availability)",
-        "implementation_scope_note": "A software declaration does not justify inferring acquisition or analysis settings. FACSDiva source roles are reviewed; its instrument acquisition/sorting and unresolved jointly attributed analysis are not implemented. Offline native FCS/workspace computation is a separate capability and does not replace the instrument software. No native/upstream integration credit is assigned to FACSDiva.",
+        "implementation_scope_note": "A software declaration does not justify inferring acquisition or analysis settings. The offline profiles apply to exported data. Original study execution remains unverified.",
         "supporting_evidence": [],
         "source_role_qualification": {
           "paper_id": "P082",
@@ -34331,7 +34383,11 @@
           "exact_historical_commands_available": false,
           "required_original_inputs_available": false,
           "vendor_statistics_qualified": false,
-          "available_profiles": [],
+          "available_profiles": [
+            "exported-tube-counts",
+            "native-linear-scatter",
+            "cytoml-tube-replay"
+          ],
           "historical_analysis_status": "SKIP3_FACSDIVA_ACQUISITION_OR_UNRESOLVED_ANALYSIS_NOT_IMPLEMENTED",
           "role_kind": "software-declaration",
           "profile_availability_is_not_paper_reproduction": true
@@ -37756,7 +37812,7 @@
         "evidence_paragraph_sha256": "7a8f7d5cf2d4ed887d2d16d3bc81e70bb726af98a74154ed43136e579f48713a",
         "use_summary": "SORP FACSAria instrument-associated live/singlet fluorescence analysis in overexpression experiments.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703697/ (section: Methods / Generation of Exosc10-overexpressing SUDHL10 cells)",
-        "implementation_scope_note": "Original acquisition/gating settings and data remain required. FACSDiva source roles are reviewed; its instrument acquisition/sorting and unresolved jointly attributed analysis are not implemented. Offline native FCS/workspace computation is a separate capability and does not replace the instrument software. No native/upstream integration credit is assigned to FACSDiva.",
+        "implementation_scope_note": "Original acquisition/gating settings and data remain required. The offline profiles apply to exported data. Original study execution remains unverified.",
         "supporting_evidence": [],
         "source_role_qualification": {
           "paper_id": "P089",
@@ -37783,7 +37839,11 @@
           "exact_historical_commands_available": false,
           "required_original_inputs_available": false,
           "vendor_statistics_qualified": false,
-          "available_profiles": [],
+          "available_profiles": [
+            "exported-tube-counts",
+            "native-linear-scatter",
+            "cytoml-tube-replay"
+          ],
           "historical_analysis_status": "SKIP3_FACSDIVA_ACQUISITION_OR_UNRESOLVED_ANALYSIS_NOT_IMPLEMENTED",
           "role_kind": "acquisition-sorting-or-instrument-associated",
           "profile_availability_is_not_paper_reproduction": true
@@ -51110,7 +51170,7 @@
         "evidence_paragraph_sha256": "8a6b9354d82ceadb75dab4dfe2e4b029eed6ac39bc4d97a7b9d834b472c55deb",
         "use_summary": "FACSDiva acquisition followed by FlowJo 10 or FCS Express 7 analysis.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11549056/ (section: Methods / Flow cytometry)",
-        "implementation_scope_note": "Preserve the downstream alternative instead of assigning both analysis packages to every sample. FACSDiva source roles are reviewed; its instrument acquisition/sorting and unresolved jointly attributed analysis are not implemented. Offline native FCS/workspace computation is a separate capability and does not replace the instrument software. No native/upstream integration credit is assigned to FACSDiva.",
+        "implementation_scope_note": "Preserve the downstream alternative instead of assigning both analysis packages to every sample. The offline profiles apply to exported data. Original study execution remains unverified.",
         "supporting_evidence": [],
         "source_role_qualification": {
           "paper_id": "P119",
@@ -51137,7 +51197,11 @@
           "exact_historical_commands_available": false,
           "required_original_inputs_available": false,
           "vendor_statistics_qualified": false,
-          "available_profiles": [],
+          "available_profiles": [
+            "exported-tube-counts",
+            "native-linear-scatter",
+            "cytoml-tube-replay"
+          ],
           "historical_analysis_status": "SKIP3_FACSDIVA_ACQUISITION_OR_UNRESOLVED_ANALYSIS_NOT_IMPLEMENTED",
           "role_kind": "acquisition-sorting-or-instrument-associated",
           "profile_availability_is_not_paper_reproduction": true
@@ -68146,7 +68210,7 @@
         "evidence_paragraph_sha256": "2c126b7438b49d492ee8dbcbbc687147370c35ebe1e6cc924c299c886bbceac0",
         "use_summary": "BD LSRII cytometry acquisition before FlowJo marker analysis.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525197/ (section: Methods / Flow cytometry)",
-        "implementation_scope_note": "Log10 plots and downstream FlowJo processing are distinct. FACSDiva source roles are reviewed; its instrument acquisition/sorting and unresolved jointly attributed analysis are not implemented. Offline native FCS/workspace computation is a separate capability and does not replace the instrument software. No native/upstream integration credit is assigned to FACSDiva.",
+        "implementation_scope_note": "Log10 plots and downstream FlowJo processing are distinct. The offline profiles apply to exported data. Original study execution remains unverified.",
         "supporting_evidence": [],
         "source_role_qualification": {
           "paper_id": "P163",
@@ -68173,7 +68237,11 @@
           "exact_historical_commands_available": false,
           "required_original_inputs_available": false,
           "vendor_statistics_qualified": false,
-          "available_profiles": [],
+          "available_profiles": [
+            "exported-tube-counts",
+            "native-linear-scatter",
+            "cytoml-tube-replay"
+          ],
           "historical_analysis_status": "SKIP3_FACSDIVA_ACQUISITION_OR_UNRESOLVED_ANALYSIS_NOT_IMPLEMENTED",
           "role_kind": "acquisition-sorting-or-instrument-associated",
           "profile_availability_is_not_paper_reproduction": true
