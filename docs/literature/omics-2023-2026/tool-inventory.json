@@ -34418,19 +34418,26 @@
     "name": "SyRI",
     "pattern": "(?<![A-Za-z0-9_])(?:(?-i:SyRI))(?![A-Za-z0-9_])",
     "role": "Assembly-to-assembly structural rearrangement analysis",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/SyriCli.java",
+    "coverage_note": "SyRI 1.6.3 calls rearrangements and local variation from aligned assemblies. The Java inversion filter converts reference coordinates to BED, calculates union coverage by L1 models and applies recorded review decisions.",
     "paper_count": 3,
     "papers": [
       "P066",
       "P109",
       "P164"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/SyriCli.java",
+    "implementation_scope": "SyRI 1.6.3 calls rearrangements and local variation from aligned assemblies. The Java inversion filter converts reference coordinates to BED, calculates union coverage by L1 models and applies recorded review decisions.",
+    "validation_note": "Release-matched whole-chromosome mouse and grape calls, native BED coverage compared with bedtools, and published ST19 coordinates.",
+    "workflow_qualification": "docs/literature/syri/QUALIFICATION.json",
+    "source_role_qualification": "docs/literature/syri/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P066": "The assembly and BAM operations were tested on mouse and grape chromosomes. The authors did not report a SyRI version. The bat autosome masks and reported genome-wide counts were not reproduced.",
+      "P109": "Two deposited WGT2T haplotypes were compared on the complete chromosome 19 with the reported SyRI release. The alignment settings used for this qualification are explicit. The complete multi-accession comparison and plotsr graphics remain open.",
+      "P164": "The release-matched workflow was compared on chromosome 19, including the native L1-coverage calculation. The text reports 131 inversions and cites Table 12. The deposited ST19 has 133 distinct CAST-versus-C57 intervals. Genome-wide calls, the authors’ exact masks and manual review remain open."
+    }
   },
   {
     "id": "glimpse",

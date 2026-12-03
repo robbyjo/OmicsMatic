@@ -1,3 +1,17 @@
+# SyRI assembly comparison and inversion filtering
+
+250 papers · 227 validated tool families (43 native, 184 upstream) · 2,404 reviewed uses · 382 pending uses · 221 missing labels.
+
+SyRI 1.6.3 calls rearrangements and local variation from aligned assemblies. The Java inversion filter converts reference coordinates to BED, calculates union coverage by L1 models and applies recorded review decisions.
+
+**Warnings and required actions**
+
+Supply matching chromosome assemblies or EQX alignments. For inversion filtering, check the reference assembly, repeat-model annotation and manual review decisions before comparing study counts.
+
+[Command and comparison results](../../syri.md)
+
+---
+
 # Jalview alignment conservation and visualization
 
 250 papers · 226 validated tool families (43 native, 183 upstream) · 2,401 reviewed uses · 385 pending uses · 222 missing labels.

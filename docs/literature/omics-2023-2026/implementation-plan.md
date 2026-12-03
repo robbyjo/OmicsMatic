@@ -1,3 +1,17 @@
+# SyRI assembly comparison and inversion filtering
+
+250 papers · 227 validated tool families (43 native, 184 upstream) · 2,404 reviewed uses · 382 pending uses · 221 missing labels.
+
+SyRI 1.6.3 calls rearrangements and local variation from aligned assemblies. The Java inversion filter converts reference coordinates to BED, calculates union coverage by L1 models and applies recorded review decisions.
+
+**Warnings and required actions**
+
+Supply matching chromosome assemblies or EQX alignments. For inversion filtering, check the reference assembly, repeat-model annotation and manual review decisions before comparing study counts.
+
+[Command and comparison results](../../syri.md)
+
+---
+
 # Jalview alignment conservation and visualization
 
 250 papers · 226 validated tool families (43 native, 183 upstream) · 2,401 reviewed uses · 385 pending uses · 222 missing labels.
@@ -1158,7 +1172,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | Subread suite | 5 | validated-family-alias | The Subread suite name identifies the featureCounts gene or peak counter in these five papers. The CLI supports historical counting editions and native merging of gene-hit tables. |
 | scran | 3 | missing | No equivalent workflow identified in the current source inventory. |
 | SHAP | 3 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
-| SyRI | 3 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
+| SyRI | 3 | upstream-adapter-validated | SyRI 1.6.3 calls rearrangements and local variation from aligned assemblies. The Java inversion filter converts reference coordinates to BED, calculates union coverage by L1 models and applies recorded review decisions. |
 | GLIMPSE | 3 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
 | MR-MEGA | 3 | native-subset-validated | Native Java MR-MEGA0.2 quantitative/binary GWAS file workflow through mrmega-tools: source-ordered allele alignment, exact float32 frequencies/effects/SE/weights, inferred or supplied ancestry axes, residual-scaled covariance, association/ancestry/residual heterogeneity tests, lnBF and input/output genomic control. Native stable survival probabilities are explicitly named and retain separate original approximation fields in validation. No original MR-MEGA or R installation is needed for analysis. Read MRMEGA_INTEGRATION.md and all warnings. Locus posterior/credible-set construction, CrossMap/METAL/PLINK/SuSiEx, unstated paper inputs/options and whole-paper reproduction remain separate. |
 | GWAMA | 3 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |

@@ -1,3 +1,17 @@
+# SyRI assembly comparison and inversion filtering
+
+250 papers · 227 validated tool families (43 native, 184 upstream) · 2,404 reviewed uses · 382 pending uses · 221 missing labels.
+
+SyRI 1.6.3 calls rearrangements and local variation from aligned assemblies. The Java inversion filter converts reference coordinates to BED, calculates union coverage by L1 models and applies recorded review decisions.
+
+**Warnings and required actions**
+
+Supply matching chromosome assemblies or EQX alignments. For inversion filtering, check the reference assembly, repeat-model annotation and manual review decisions before comparing study counts.
+
+[Command and comparison results](../../syri.md)
+
+---
+
 # Jalview alignment conservation and visualization
 
 250 papers · 226 validated tool families (43 native, 183 upstream) · 2,401 reviewed uses · 385 pending uses · 222 missing labels.
@@ -2290,7 +2304,7 @@ Nature · 2026-08-26 · [DOI](https://doi.org/10.1038/s41586-026-10932-7) · [Pr
 | IQ-TREE | Inferred mammalian species and gene trees across 536 genomes with reported GTR+F3x4+R6, 1,000 ultrafast and SH-aLRT replicates, BNNI, safe mode and saved best-model NEXUS. The inferred species tree was then used in a separate MCMCtree/PAML dating analysis. | Methods / Phylogenetics |
 | minimap2 | Aligned masked bat genomes at the assembly level with minimap2 before SyRI structural comparison and plotsr visualization. | Methods / Structural variation |
 | plotsr | Synteny and structural-rearrangement visualization. | Methods / Structural variation |
-| SyRI | Assembly-to-assembly structural rearrangement analysis. | Methods / Structural variation |
+| SyRI | The authors aligned oriented, repeat-masked autosomes with minimap2, called structural variation with SyRI and visualized the calls with plotsr. | Methods / Structural variation |
 
 XML SHA-256: `b688f442bff972b85dc77f7c9b9899dac740bfc5bac0f7382dddbcd6994e5bb0`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 
@@ -3156,7 +3170,7 @@ Nature Genetics · 2024-11-04 · [DOI](https://doi.org/10.1038/s41588-024-01967-
 | selscan | Haplotype-based selection scans. | Methods / Population genetic analyses |
 | STAR | Splice-aware bulk RNA read alignment and optional raw gene counts. | Methods / Transcriptome and GO enrichment analyses |
 | StringTie | Reported using StringTie 1.3.0 to extract mapping states after HISAT2 RNA-seq alignment during annotation of repeat-masked grape haplotypes. | Methods / The annotation of genome assemblies |
-| SyRI | Assembly-to-assembly structural rearrangement analysis. | Methods / Comparative genomics |
+| SyRI | The authors compared assemblies from 27 grape haplotypes and an outgroup using SyRI 1.6.3 and visualized the resulting alignments in plotsr 1.0.0. | Methods / Comparative genomics |
 | UMAP | Used a two-component UMAP representation to explore 29 grapevine agronomic traits and group differences, then mapped normalized trait values onto that representation. | Results / GWAS of complex agronomic traits and the importance of SVs |
 
 XML SHA-256: `7aaea692a224ee167d84331b0b2ed24c870a03734bd568252deba2a156e78a4e`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -4208,7 +4222,7 @@ Nature Genetics · 2025-10-21 · [DOI](https://doi.org/10.1038/s41588-025-02367-
 | seqtk | Detected canonical terminal telomeric repeats with telo to assess assembly ends and locate candidate unplaced telomere-bearing contigs. Also used seqtk in manually supported assembly curation to incorporate missing terminal sequence and introduce 100-bp model gaps. | Methods / Assembly evaluation |
 | Sniffles | Used default Sniffles 2.0.7 SV calls from HiFi and ONT alignments for assembly evaluation and a hybrid assembly-correction workflow, with the technologies called independently. | Methods / Assembly evaluation |
 | STAR | Splice-aware bulk RNA read alignment and optional raw gene counts. | Methods / Gene prediction and annotation |
-| SyRI | Assembly-to-assembly structural rearrangement analysis. | Methods / Inversions methods |
+| SyRI | The authors aligned C57BL/6J and CAST/EiJ assemblies with minimap2 2.21, sorted and indexed BAMs using samtools 1.10 and called inversions with SyRI 1.6.3. They screened repetitive calls, reviewed dotplots and excluded inversions covered at least 95% by L1 models. | Methods / Inversions methods |
 | Verkko | Generated the selected base haplotype-separated assemblies before manual chromosome curation. | Methods / Assembly evaluation |
 | Winnowmap | Compared chromosome assemblies and required HiFi/ONT reads spanning manual sequence integration boundaries to support assembly curation. | Methods / Assembly evaluation |
 | Yak | Ran trioeval against parental Illumina k-mer spectra to estimate haplotype switch and Hamming errors. | Methods / Assembly evaluation |

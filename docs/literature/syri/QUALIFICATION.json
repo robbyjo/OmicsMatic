@@ -1,0 +1,280 @@
+{
+  "runtime": {
+    "syri": "1.6.3",
+    "syri_tag_commit": "ebd0f832e0df33398306f1b65f86801090c1ed49",
+    "minimap2": "2.21-r1071",
+    "samtools": "1.10",
+    "htslib": "1.21",
+    "python": "3.9.9",
+    "bedtools_comparator": "2.31.1",
+    "platform": "Linux x86-64",
+    "pinned_packages": 79
+  },
+  "comparison": {
+    "original": {
+      "grape": {
+        "table_equal": true,
+        "syri.out_sha256": "5ea622c6546eed011b82706dc3263913b33b6af38813a5af3c1f5a70d8384a86",
+        "vcf_records_equal": true,
+        "syri.vcf_sha256": "5fc638ebd4e664d99be7b7564e0ee687d38e56526305a8430fa8f55910ccf99e",
+        "summary_equal": true,
+        "syri.summary_sha256": "f54fc6873fc8e6968fd7385ad950da50b8a65fb5b3ed59b93fff2c247a189a34",
+        "rows": 92543,
+        "variant_types": {
+          "NOTAL": 29,
+          "SYN": 9,
+          "SYNAL": 547,
+          "SNP": 79863,
+          "INS": 5770,
+          "DEL": 5770,
+          "DUP": 2,
+          "DUPAL": 5,
+          "HDR": 528,
+          "CPG": 3,
+          "TRANS": 2,
+          "TRANSAL": 2,
+          "CPL": 4,
+          "INV": 3,
+          "INVAL": 3,
+          "INVTR": 1,
+          "INVTRAL": 2
+        }
+      },
+      "grape-sam": {
+        "table_equal": true,
+        "syri.out_sha256": "5ea622c6546eed011b82706dc3263913b33b6af38813a5af3c1f5a70d8384a86",
+        "vcf_records_equal": true,
+        "syri.vcf_sha256": "5fc638ebd4e664d99be7b7564e0ee687d38e56526305a8430fa8f55910ccf99e",
+        "summary_equal": true,
+        "syri.summary_sha256": "f54fc6873fc8e6968fd7385ad950da50b8a65fb5b3ed59b93fff2c247a189a34",
+        "rows": 92543,
+        "variant_types": {
+          "NOTAL": 29,
+          "SYN": 9,
+          "SYNAL": 547,
+          "SNP": 79863,
+          "INS": 5770,
+          "DEL": 5770,
+          "DUP": 2,
+          "DUPAL": 5,
+          "HDR": 528,
+          "CPG": 3,
+          "TRANS": 2,
+          "TRANSAL": 2,
+          "CPL": 4,
+          "INV": 3,
+          "INVAL": 3,
+          "INVTR": 1,
+          "INVTRAL": 2
+        }
+      },
+      "mouse": {
+        "table_equal": true,
+        "syri.out_sha256": "070f240306bd69b0c14f558f738ba25b3a8e15b1d09dffedd34a593e0d4e6f82",
+        "vcf_records_equal": true,
+        "syri.vcf_sha256": "f9b23133978e0f52833595fbdc5e63912df231320aae4268a801efd5c31930a7",
+        "summary_equal": true,
+        "syri.summary_sha256": "6d855347d453e16bba8abd30e7c7f6a84a84851123ffab093822882c7cd810a3",
+        "rows": 544693,
+        "variant_types": {
+          "NOTAL": 417,
+          "SYN": 68,
+          "SYNAL": 2253,
+          "INS": 42743,
+          "DEL": 40899,
+          "TDM": 21,
+          "SNP": 455032,
+          "HDR": 2192,
+          "CPG": 50,
+          "DUP": 209,
+          "DUPAL": 302,
+          "TRANS": 33,
+          "TRANSAL": 67,
+          "INV": 13,
+          "INVAL": 122,
+          "INVDP": 104,
+          "INVDPAL": 127,
+          "CPL": 41
+        }
+      }
+    },
+    "controls": {
+      "missing": 3,
+      "invalid_alignment": 2
+    },
+    "synthetic_multichromosome": {
+      "exact_block_input_events": {
+        "INV": {
+          "reference": [
+            "chrA",
+            100001,
+            160000
+          ],
+          "query": [
+            "chrA",
+            100001,
+            160000
+          ]
+        },
+        "TRANS": {
+          "reference": [
+            "chrA",
+            450001,
+            515000
+          ],
+          "query": [
+            "chrB",
+            400001,
+            465000
+          ]
+        }
+      },
+      "max_breakpoint_tolerance_bp": 10,
+      "direct_table_equal": true,
+      "mapper_input_events": {
+        "INV": 0,
+        "TRANS": 0
+      }
+    },
+    "mouse_filter": {
+      "bedtools_exact": true,
+      "raw_inversions": 13,
+      "decisions": {
+        "keep": 6,
+        "length,L1": 1,
+        "length": 6
+      },
+      "repeat_intervals": 16470
+    },
+    "mouse_table": {
+      "deposited_genomewide_rows": 133,
+      "deposited_chr19_rows": 4,
+      "reported_text_count": 131,
+      "coordinate_comparison": [
+        {
+          "start": 14094911,
+          "end": 14096984,
+          "exact_as_printed": false,
+          "matches_if_reported_start_is_bed": false,
+          "reciprocal_95_percent": [],
+          "overlapping_raw_calls": []
+        },
+        {
+          "start": 15120798,
+          "end": 15126034,
+          "exact_as_printed": false,
+          "matches_if_reported_start_is_bed": false,
+          "reciprocal_95_percent": [
+            [
+              15120810,
+              15125950
+            ]
+          ],
+          "overlapping_raw_calls": [
+            {
+              "id": "INV72",
+              "start": 15120810,
+              "end": 15125950,
+              "retained": true,
+              "fraction_of_call": 1.0,
+              "fraction_of_reported": 0.9816688944051938
+            }
+          ]
+        },
+        {
+          "start": 34778777,
+          "end": 34779965,
+          "exact_as_printed": true,
+          "matches_if_reported_start_is_bed": false,
+          "reciprocal_95_percent": [
+            [
+              34778777,
+              34779965
+            ]
+          ],
+          "overlapping_raw_calls": [
+            {
+              "id": "INV74",
+              "start": 34778777,
+              "end": 34779965,
+              "retained": true,
+              "fraction_of_call": 1.0,
+              "fraction_of_reported": 1.0
+            }
+          ]
+        },
+        {
+          "start": 47746866,
+          "end": 47748431,
+          "exact_as_printed": false,
+          "matches_if_reported_start_is_bed": false,
+          "reciprocal_95_percent": [],
+          "overlapping_raw_calls": [
+            {
+              "id": "INV78",
+              "start": 47746866,
+              "end": 47748269,
+              "retained": true,
+              "fraction_of_call": 1.0,
+              "fraction_of_reported": 0.896551724137931
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "inputs": {
+    "mouse-ref.fa": {
+      "sequence_id": "chr19",
+      "bases": 67670321,
+      "sequence_md5_upper": "e2aec7e5c130024afccf75126f529ce6",
+      "fasta_sha256": "2ab298864fb063a7b1853ee3c69b10ca9b8cd33347f8d02f53b52ec394a7dd94",
+      "ena_sequence_md5_verified": true,
+      "ena_checksum_source": "https://www.ebi.ac.uk/ena/portal/api/search?result=sequence&query=accession%3D%22OZ077260%22+OR+accession%3D%22OZ077279%22&fields=accession%2Cbase_count%2Csequence_md5&format=tsv",
+      "accession": "OZ077260.1"
+    },
+    "mouse-query.fa": {
+      "sequence_id": "chr19",
+      "bases": 71075251,
+      "sequence_md5_upper": "90950bcc4bba652086735e70408297ce",
+      "fasta_sha256": "d67843a123a1a53f9f32c9c378125a090accff091cb8cc390bfdb445436ace6b",
+      "ena_sequence_md5_verified": true,
+      "ena_checksum_source": "https://www.ebi.ac.uk/ena/portal/api/search?result=sequence&query=accession%3D%22OZ077260%22+OR+accession%3D%22OZ077279%22&fields=accession%2Cbase_count%2Csequence_md5&format=tsv",
+      "accession": "OZ077279.1"
+    },
+    "grape-ref.fa": {
+      "sequence_id": "chr19",
+      "bases": 29786210,
+      "sequence_md5_upper": "1aaff55181221e3516e5c094c6df3d2a",
+      "fasta_sha256": "89767378e381b3f8b1af9f2f74407d0fff75c1e7cd197acfe454aeac454e688d"
+    },
+    "grape-query.fa": {
+      "sequence_id": "chr19",
+      "bases": 28926842,
+      "sequence_md5_upper": "54da38d2ac8448d1af70761924caea01",
+      "fasta_sha256": "3202083c40b13c1e4fbb1e9169e56909bf68c5ed5cd0be520bc33d644181bf97"
+    }
+  },
+  "java_tests": {
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "source_sha256_lf": {
+    "src/main/java/org/jlinalg/cli/SyriCli.java": "f07feab75d97d231f3e65eca51500a080ad5b64eb1aae4e0aa6aacd5e964eb33",
+    "src/main/java/org/jlinalg/cli/SyriInversions.java": "89f786fc39325589e61a56f89e05ed9386a496ac6d65fb08534be087b0345847",
+    "src/test/java/org/jlinalg/cli/SyriCliTest.java": "54edd4f7d2a59c8f98c5e4bc5e416410b482032bf2ba31448c680fa01b37ae88",
+    "tools/literature/validate_syri.py": "ae2ea72db7bb0cef9e89f546a1e9ce32e0a9b7aed216e9e804bf64d9ce7d326c",
+    "tools/literature/syri_study_inputs.py": "2df44d24b3a0e4c1c6a249bbcd8ec906df5cd566d57d305c104518ec2d2becbd",
+    "docs/literature/syri/environment-linux-64.explicit": "f8c730effabfbc4e51d514c39f3e856856a8157e8b4cd7e8d58790890a50930f"
+  },
+  "package_sha256": "b38118a47f2ef7734e394c6971d5663860f5d2ff894b71225d6a026ecb3bb5e6",
+  "limits": [
+    "Two published chromosome pairs; a genome-wide study was not repeated.",
+    "Grape assembly input and mouse aligned-BAM input were each compared with a separate direct call. A grape SAM comparison checked the alternative input format.",
+    "The matching mouse L1 map is from UCSC. Exact author repeat masks, repeat composition screening and manual dotplot selections remain unresolved.",
+    "The published table and manuscript disagree. All 133 distinct rows were retained.",
+    "The synthetic test with the paper aligner missed both planted events. Given verified blocks, the original caller recovered both."
+  ]
+}

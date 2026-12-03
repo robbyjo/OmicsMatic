@@ -29076,18 +29076,32 @@
       {
         "tool_id": "syri",
         "tool": "SyRI",
-        "analysis_role": "Assembly-to-assembly structural rearrangement analysis",
+        "analysis_role": "Host autosomal structural variation between assemblies",
         "evidence_section": "Methods / Structural variation",
         "evidence_paragraph_index": 29,
         "matched_text": "SyRI",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
         "evidence_selection": "highest-scored-eligible-method-sentence",
         "evidence_paragraph_sha256": "321b6f816decf1b2f9d2968aad6b95ffc270a9fbafb240721f5750acd6079309",
-        "use_summary": "Assembly-to-assembly structural rearrangement analysis.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13626957/ (section: Methods / Structural variation)"
+        "use_summary": "The authors aligned oriented, repeat-masked autosomes with minimap2, called structural variation with SyRI and visualized the calls with plotsr.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13626957/ (section: Methods / Structural variation)",
+        "implementation_scope_note": "The assembly and BAM operations were tested on mouse and grape chromosomes. The authors did not report a SyRI version. The bat autosome masks and reported genome-wide counts were not reproduced.",
+        "supporting_evidence": [
+          {
+            "section": "Abundant structural variation in Myotis",
+            "paragraph_index": 5,
+            "matched_text": "SyRI",
+            "paragraph_sha256": "bc7a5e92e1cffc007d8db9b7d7ee80c6ad736377a4a8ab4c6569f328f08f50dc"
+          }
+        ],
+        "source_role_qualification": {
+          "operation": "Host autosomal structural variation between assemblies",
+          "reported_edition": null,
+          "attribution": "reviewed study methods"
+        }
       }
     ],
     "status": "extracted",
@@ -47484,18 +47498,25 @@
       {
         "tool_id": "syri",
         "tool": "SyRI",
-        "analysis_role": "Assembly-to-assembly structural rearrangement analysis",
+        "analysis_role": "Synteny and structural rearrangements among grape haplotypes",
         "evidence_section": "Methods / Comparative genomics",
         "evidence_paragraph_index": 29,
         "matched_text": "SyRI",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "1.6.3",
         "evidence_selection": "highest-scored-eligible-method-sentence",
         "evidence_paragraph_sha256": "a4b448dd307024e948455a6010c45b4fc6f0729cb1a5fca72fc654544bfc2e31",
-        "use_summary": "Assembly-to-assembly structural rearrangement analysis.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631756/ (section: Methods / Comparative genomics)"
+        "use_summary": "The authors compared assemblies from 27 grape haplotypes and an outgroup using SyRI 1.6.3 and visualized the resulting alignments in plotsr 1.0.0.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631756/ (section: Methods / Comparative genomics)",
+        "implementation_scope_note": "Two deposited WGT2T haplotypes were compared on the complete chromosome 19 with the reported SyRI release. The alignment settings used for this qualification are explicit. The complete multi-accession comparison and plotsr graphics remain open.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "operation": "Synteny and structural rearrangements among grape haplotypes",
+          "reported_edition": "1.6.3",
+          "attribution": "reviewed study methods"
+        }
       },
       {
         "tool_id": "umap",
@@ -68586,18 +68607,25 @@
       {
         "tool_id": "syri",
         "tool": "SyRI",
-        "analysis_role": "Assembly-to-assembly structural rearrangement analysis",
+        "analysis_role": "Inversion calling and curation in T2T mouse genomes",
         "evidence_section": "Methods / Inversions methods",
         "evidence_paragraph_index": 50,
         "matched_text": "SyRI",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "1.6.3",
         "evidence_selection": "highest-scored-eligible-method-sentence",
         "evidence_paragraph_sha256": "940fdc269f3ebb62351ae3f75a584d4d88817bc493b60ebfadba7245845222a4",
-        "use_summary": "Assembly-to-assembly structural rearrangement analysis.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597820/ (section: Methods / Inversions methods)"
+        "use_summary": "The authors aligned C57BL/6J and CAST/EiJ assemblies with minimap2 2.21, sorted and indexed BAMs using samtools 1.10 and called inversions with SyRI 1.6.3. They screened repetitive calls, reviewed dotplots and excluded inversions covered at least 95% by L1 models.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597820/ (section: Methods / Inversions methods)",
+        "implementation_scope_note": "The release-matched workflow was compared on chromosome 19, including the native L1-coverage calculation. The text reports 131 inversions and cites Table 12. The deposited ST19 has 133 distinct CAST-versus-C57 intervals. Genome-wide calls, the authors’ exact masks and manual review remain open.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "operation": "Inversion calling and curation in T2T mouse genomes",
+          "reported_edition": "1.6.3",
+          "attribution": "reviewed study methods"
+        }
       },
       {
         "tool_id": "verkko",
