@@ -1,3 +1,17 @@
+# Locityper haplotype genotyping and trio concordance
+
+250 papers · 224 validated tool families (42 native, 182 upstream) · 2,395 reviewed uses · 390 pending uses · 222 missing labels.
+
+Original Locityper 0.18.0 indexed-BAM genotyping and panel alignment, original 0.10.9 paired-FASTQ genotyping, and native Java diploid trio concordance using panel edit distances.
+
+**Warnings and required actions**
+
+Use a matching edition, locus panel and sample background. Inspect WARNINGS.md for missing dependencies, discarded reads or incomplete trios. Restore the pinned inputs before repeating the TNNT1 comparison.
+
+[Command and comparison results](../../locityper.md)
+
+---
+
 # ilastik microscopy pixel classification and colocalization
 
 250 papers · 223 validated tool families (42 native, 181 upstream) · 2,392 reviewed uses · 393 pending uses · 223 missing labels.
@@ -5441,7 +5455,7 @@ American Journal of Human Genetics · 2024-07-10 · [DOI](https://doi.org/10.101
 | hifiasm | Reused published HPRC trio-hifiasm assemblies, assembled 54 HGSVC samples with hifiasm 0.16.1 into pseudo-haplotypes, and assembled three HGSVC trios with hifiasm 0.15.1 and Yak 0.1 parental databases; a neighboring paragraph describes reused hifiasm 0.15.1 nonhuman-primate assemblies. | Material and methods / Long-read sequence assembly and QC |
 | IQ-TREE | Used 1.6.12 for maximum-likelihood tree inference with automatic model selection and 1,000 bootstraps. Separately used iqtree2 for coalescence-time estimation with a 6.4-million-year chimpanzee calibration. | Material and methods / Sequence extractions and phylogenetic analyses |
 | Jalview | Visually inspected multiple sequence alignment quality before manually removing misaligned segments. | Material and methods / Sequence extractions and phylogenetic analyses |
-| Locityper | Read recruitment and probabilistic WGS locus/haplotype genotyping. | Material and methods / Genotyping of MUC5AC haplogroups in 1KG populations using Locityper |
+| Locityper | The authors built CHM13 mucin panels from 99 diploid genomes, assessed leave-one-out predictions and genotyped short-read cohorts using Locityper 0.10.9. They compared haplogroup calls with tagging variants. | Material and methods / Genotyping of MUC5AC haplogroups in 1KG populations using Locityper |
 | MAFFT | Aligned recombination-aware intronic/intergenic genomic sequences with 7.487 global pairwise alignment and a reported 100-iteration setting, followed by Jalview inspection, manual removal of misaligned segments and phylogenetic inference. | Material and methods / Sequence extractions and phylogenetic analyses |
 | MEME | Used STREME from MEME Suite 5.5.4 to detect H3-associated k-mers in an intronic MUC5AC VNTR analysis. | Material and methods / NHP allele alignments and intronic VNTR analysis |
 | minimap2 | Aligned phased HPRC/HGSVC/NHP assemblies to CHM13 using minimap2 2.24 with CIGAR inclusion, secondary alignments suppressed, stated divergence <10% and minimum peak alignment score 25,000. | Material and methods / Sequence extractions and phylogenetic analyses |
@@ -5610,7 +5624,7 @@ Nature Genetics · 2025-10-17 · [DOI](https://doi.org/10.1038/s41588-025-02362-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | BCFtools | Variant manipulation, calling, normalization and filtering. | Methods / Benchmarking Locityper |
-| Locityper | Read recruitment and probabilistic WGS locus/haplotype genotyping. | Results / Locityper accurately genotypes challenging loci / Locityper outperforms variant calling pipelines |
+| Locityper | The authors constructed panels for complex loci, recruited reads, estimated diploid genotypes, compared full and leave-one-out reference panels and measured family transmission by sequence edit distance. The methods report 0.18.0. The released 3,202-sample Illumina calls and trio data are labelled 0.17.3. | Results / Locityper accurately genotypes challenging loci / Locityper outperforms variant calling pipelines |
 | minimap2 | Used minimap2 for long-read mapping within Locityper WGS preprocessing against a predefined background region for insert-size, error-profile and read-depth modeling. | Methods / WGS dataset preprocessing |
 | SAMtools | The authors reported SAMtools among the dependencies used in their Locityper evaluations. | Methods / Benchmarking Locityper |
 | Sniffles | Generated phased structural variants with Sniffles 2.4 from HiFi reads haplotagged after WhatsHap phasing, for comparison with Locityper and a Sniffles-plus-DeepVariant call set. | Results / Locityper accurately genotypes challenging loci / Locityper outperforms variant calling pipelines |
@@ -5662,7 +5676,7 @@ Nature Genetics · 2025-10-17 · [DOI](https://doi.org/10.1038/s41588-025-02346-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | DESeq2 | Described correction of raw TPM values across tissues with the default DESeq2 function before pangenome-derived allele expression comparisons. | Methods / Expression analysis of pangenome-derived alleles / Expression correction |
-| Locityper | Read recruitment and probabilistic WGS locus/haplotype genotyping. | Methods / Benchmarking of genotyping / Comparison of genotyping results to pangenome assemblies |
+| Locityper | The authors compared ctyper with Locityper on HLA and challenging medically relevant loci and used the alignment method distributed with Locityper for unmasked sequences. Their comparison code reads the released leave-one-out Illumina QV table. | Methods / Benchmarking of genotyping / Comparison of genotyping results to pangenome assemblies |
 | PEER | Latent confounder estimation. | Methods / Expression analysis of pangenome-derived alleles / Expression correction |
 | PLINK 2 | Computed genetic PCs for GEUVADIS samples using PLINK version 2 with default settings on chromosome-1 genotypes, then used those PCs in expression correction. | Methods / Expression analysis of pangenome-derived alleles / Expression correction |
 

@@ -1,11 +1,15 @@
 # Omics toolbox handover, 2026-12-03
 
 The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and
-AJHG (75). Of 2,785 paper–tool records, 2,392 have individually reviewed sources
-and 393 await review. There are **223 tool families with validated operations**,
-including 42 native Java implementations and 181 upstream integrations.
-The inventory lists 466 named tool labels, including 223 missing labels.
-[Catalog and counts](omics-2023-2026/README.md) · [Effective registry](ilastik/REGISTRY.json)
+AJHG (75). Of 2,785 paper–tool records, 2,395 have individually reviewed sources
+and 390 await review. There are **224 tool families with validated operations**,
+including 42 native Java implementations and 182 upstream integrations.
+The inventory lists 466 named tool labels, including 222 missing labels.
+[Catalog and counts](omics-2023-2026/README.md) · [Effective registry](locityper/REGISTRY.json)
+
+Locityper now supports paired-read genotyping with 0.10.9, indexed-BAM genotyping and panel alignment with 0.18.0, and native Java trio concordance. Both original runtimes called the published TNNT1 haplotype pair for HG00096. All 1,806 transmitted-haplotype and genotype rows across 602 trios matched the authors’ deposit. The 0.10.9 validation used a reconstructed GRCh38 TNNT1 panel. The AJHG study’s original CHM13 mucin panel and the full ctyper benchmark remain open. [Commands and warnings](../locityper.md) · [Qualification](locityper/QUALIFICATION.json) · [Source roles](locityper/SOURCE-ROLES.json) · [Reference recovery](locityper/REFERENCE-GCS.json)
+
+The next broadly applicable target is MAJIQ, reported in P181, P190 and P223. Check each study’s junction model, annotation and edition before qualifying an RNA splicing workflow. Keep the existing nf-core UID-mapping limitation and the user-directed MaxQuant and Cell Ranger skips visible.
 
 Three papers used ilastik for microscopy. The packaged classifier matched direct ilastik on all 4,320,000 16-bit probability values for a human IMC reference image. Against the archived 16-bit map, 30 values differed and one pixel changed its winning class. Refitting on all 14 restored training crops produced a saved forest whose 1,440,000 class labels matched an independent ilastik run. The authors' patient-specific classifier and the human limb atlas RNA-ISH masks remain unavailable in the checked deposits. [Commands and warnings](../ilastik.md) · [Qualification](ilastik/QUALIFICATION.json) · [Sources](ilastik/STUDY-SOURCES.json) · [Reference recovery](ilastik/REFERENCE-GCS.json)
 
@@ -18,8 +22,6 @@ Subread cleanup recovered 989,966,336 bytes on Windows and 1,300,426,752 bytes o
 FINEMAP covers three human genetics papers. The BBJ profile retains both released cap searches. The UKB profile uses the ten-variant cap. The QTL profile uses 1.3.1 defaults and Java computes the lower FINEMAP/SuSiE PIP. The original study comparison covers 7,129 publicly displayed ALDH2 and ABO eQTL/pQTL records. Each minimum PIP and threshold call agreed with R. Original cohort LD, complete locus selection and historical SuSiE fits remain open. [Command and actions](../finemap.md) · [Qualification](finemap/QUALIFICATION.json) · [Source scripts](finemap/STUDY-SOURCES.json) · [Reference recovery](finemap/REFERENCE-GCS.json)
 
 FINEMAP cleanup recovered 761,880,576 bytes on Windows and 298,479,616 bytes on Linux. Both original licensed releases remain installed privately on the authorized Linux host. The published QTL reference tables can be restored from their recorded GCS generations. [Cleanup and runtime locations](finemap/CLEANUP.json)
-
-Locityper is the next implementation target. The mucin study genotyped MUC5AC and MUC5B with version 0.10.9 and a reference panel of 198 haplotypes. The methods paper benchmarked version 0.18.0. The ctyper comparison reports leave-one-out HLA and CMR performance and separately uses a pairwise alignment method distributed with Locityper on unmasked sequences. Check the historical executables, locus databases and released comparison results for these distinct operations. [Mucin study](https://doi.org/10.1016/j.ajhg.2024.06.007) · [Locityper methods](https://doi.org/10.1038/s41588-025-02362-4) · [ctyper comparison](https://doi.org/10.1038/s41588-025-02346-4)
 
 The higher-frequency FACSDiva and bcl2fastq records have documented instrument or runtime dependencies. The nf-core Hi-C container workflow still needs permitted UID mapping. MaxQuant runtime analyses are skipped pending a licensed archive. Cell Ranger is excluded by request.
 

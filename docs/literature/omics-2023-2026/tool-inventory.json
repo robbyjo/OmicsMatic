@@ -35467,19 +35467,26 @@
     "name": "Locityper",
     "pattern": "(?<![A-Za-z0-9_])(?:Locityper)(?![A-Za-z0-9_])",
     "role": "Read recruitment and probabilistic WGS locus/haplotype genotyping",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/LocityperCli.java",
+    "coverage_note": "Original Locityper 0.18.0 indexed-BAM genotyping and panel alignment, original 0.10.9 paired-FASTQ genotyping, and native Java diploid trio concordance using panel edit distances.",
     "paper_count": 3,
     "papers": [
       "P235",
       "P247",
       "P249"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/LocityperCli.java",
+    "implementation_scope": "Original Locityper 0.18.0 indexed-BAM genotyping and panel alignment, original 0.10.9 paired-FASTQ genotyping, and native Java diploid trio concordance using panel edit distances.",
+    "validation_note": "Public TNNT1 genotype, complete pairwise panel alignments and IGSR pedigree comparisons. See qualification for editions and differences.",
+    "workflow_qualification": "docs/literature/locityper/QUALIFICATION.json",
+    "source_role_qualification": "docs/literature/locityper/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P235": "The historical paired-read genotyper was exercised on public human TNNT1 data. The original 198-haplotype mucin panel, high-accuracy WFA panel construction and controlled All of Us analyses remain outside the validation.",
+      "P247": "For TNNT1 the wrapped 0.18.0 genotyper matched the deposited HG00096 call. All 1,806 Java trio output rows were checked against the original calculation and the deposit. Other loci, technologies and study-wide performance measures remain open.",
+      "P249": "The 0.18.0 pairwise alignment workflow was tested on an unmasked human panel. The paper does not specify the Locityper edition or complete alignment command. Reproducing the ctyper benchmark and its masked-sequence alignments remains open."
+    }
   },
   {
     "id": "beast2",

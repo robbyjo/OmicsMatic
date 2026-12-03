@@ -1,3 +1,17 @@
+# Locityper haplotype genotyping and trio concordance
+
+250 papers · 224 validated tool families (42 native, 182 upstream) · 2,395 reviewed uses · 390 pending uses · 222 missing labels.
+
+Original Locityper 0.18.0 indexed-BAM genotyping and panel alignment, original 0.10.9 paired-FASTQ genotyping, and native Java diploid trio concordance using panel edit distances.
+
+**Warnings and required actions**
+
+Use a matching edition, locus panel and sample background. Inspect WARNINGS.md for missing dependencies, discarded reads or incomplete trios. Restore the pinned inputs before repeating the TNNT1 comparison.
+
+[Command and comparison results](../../locityper.md)
+
+---
+
 # ilastik microscopy pixel classification and colocalization
 
 250 papers · 223 validated tool families (42 native, 181 upstream) · 2,392 reviewed uses · 393 pending uses · 223 missing labels.

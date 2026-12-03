@@ -1,0 +1,78 @@
+{
+  "comparison": {
+    "packaged_jar_sha256": "9753b2b26254619276799ab88f8e4cec3159e6bde41bd1e08e8faf783b26d6e2",
+    "editions": {
+      "0.18.0": {
+        "genotype": "CHM13,HG01123.2",
+        "quality": 43.2174129477409,
+        "total_reads": 1682,
+        "original_result_equal": true
+      },
+      "0.10.9": {
+        "genotype": "CHM13,HG01123.2",
+        "quality": 30.67253393431048,
+        "total_reads": null,
+        "original_result_equal": true
+      }
+    },
+    "deposited": {
+      "edition": "0.17.3",
+      "genotype": "CHM13,HG01123.2",
+      "quality": 6.6,
+      "total_reads": 1687
+    },
+    "panel_sequences": 86,
+    "paf_rows": 3655,
+    "paf_exact_rows": true,
+    "cohort_calls": 3202,
+    "trios": 602,
+    "missing_trios": 39,
+    "trio_rows": 1806,
+    "upstream_trio_exact": true,
+    "deposited_trio_exact": true
+  },
+  "java_tests": {
+    "tests": 3,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "controls": {
+    "runtime_skip": 3,
+    "wrong_edition": 3,
+    "missing_pair": 2,
+    "permission_skip": 3
+  },
+  "reference_objects": 12,
+  "reference_bytes": 845887703,
+  "sources": {
+    "modern": "https://github.com/tprodanov/locityper/tree/a052a50c63d504f8e92dfc0cc5214b51d71a4b87",
+    "legacy": "https://github.com/tprodanov/locityper/tree/62085def7ea9016a806b9e24265e52433cf5fad9",
+    "benchmark": "https://zenodo.org/records/15879519",
+    "pedigree": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/technical/working/20130606_sample_info/20130606_g1k.ped",
+    "ctyper_comparison": "https://github.com/Walfred-MA/CNVAnalyze/blob/425d0f5870e9f383e971f7d2deeec8cd81107c2a/Benchmarking/comparetoLocityper/compareto_loci_eachgene.py"
+  },
+  "installation": {
+    "0.10.9": "Reconstructed original 2023 revision. The documented no-default-features build omits WFA panel construction. The first build failed with hts-sys 2.2.1. The qualified resolver lock uses the rust-htslib dependency minimum hts-sys 2.1.1, Rust 1.88, SAMtools 1.19.2, Jellyfish 2.3.0 and Strobealign 0.11.0. The paper specifies SAMtools 1.19.",
+    "0.18.0": "The 54-package explicit lock was installed from scratch and verified. The re-genotyping used the published panel and background, SAMtools 1.21, Strobealign 0.13.0 and Minimap2 2.26-r1175. Jellyfish was not invoked for the modern panel. The paper reports Jellyfish 2.2.10; this separate executable was verified. The modern conda environment includes Jellyfish 2.3.1."
+  },
+  "reproducibility": "reproduce.md",
+  "limits": [
+    "One public sample at one autosomal locus. GRCh38 chromosome 19 interval 55112698-55169206 from indexed ERR3240114. The modern run discarded 153 unpaired reads. Its genotype quality and recruited-read count differ from the deposited 0.17.3 call.",
+    "Legacy paired FASTQ conversion processed 15,847 primary reads and excluded 295 singletons. This test rebuilt the TNNT1 panel with chromosome-19 k-mer counts and alignment level zero and used the deposited sample background. The old indexed-BAM path asserted and the modern database lacked the all-haplotypes file required by the historical engine.",
+    "Java trio results exactly match the ordered released and original-script rows for 602 complete trios at TNNT1. Missing calls excluded 39 pedigree trios. Genotype truth was not independently measured. Other loci, technologies and the complete study benchmarks remain open.",
+    "The AJHG mucin study used a different 198-haplotype CHM13 panel and high-accuracy construction. Supplementary Table S5 gives published concordance, including 94/99 complete MUC5AC haplogroup matches. Original cohort and controlled All of Us analyses were not rerun.",
+    "The ctyper paper's Locityper edition and exact alignment settings remain unreported. Its comparison script reads the published loo_illumina table. The qualified all-pairs alignment uses 0.18.0 defaults."
+  ],
+  "source_sha256_lf": {
+    "src/main/java/org/jlinalg/cli/LocityperCli.java": "7808f0399b0dab465ca8f38c2c663d207616389ff3fc0fc854231bdcccfa64d6",
+    "src/main/java/org/jlinalg/cli/LocityperTrio.java": "50e4468e7c099a2d8d37fb34e180106f498a1fcf4c7f415d0b6eb8f4d14e9469",
+    "src/test/java/org/jlinalg/cli/LocityperCliTest.java": "2d2520f669f6f0bc4118f01a3f7391cd799e2e9ba152e5b8209cba6f5728f038",
+    "tools/literature/locityper/compare.py": "238ff4830678166a40bcaa86b2a96f77de833260e1ac9e02f808e98d06620a85",
+    "tools/literature/locityper/install.py": "5c9d4a0189f63841bb4efd18c6a3ea292edde443ab7dfde53f27c94ee387b52a",
+    "tools/literature/locityper/legacy-Cargo.lock": "e2e877817734bed7e0ee743cbca2a4804aff29fe02951ea0db7f44a2aaeb7f9b",
+    "tools/literature/locityper/legacy-deps.explicit": "b64fe36a7b6eb58dd2bfbcd528f42d1ebed309d558b17871e9ba6502ec80413e",
+    "tools/literature/locityper/linux-64.explicit": "5bd94679dc565b89fd8232de85d878c003e291119c14aedfa783cc9ad1304cf2",
+    "tools/literature/locityper/rust-build.explicit": "cd6bc51630c0d50d0853d81bd75380838d343b6528e19cb4ab8877ec22bd9a7d"
+  }
+}
