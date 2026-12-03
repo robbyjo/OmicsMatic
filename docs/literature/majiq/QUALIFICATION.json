@@ -1,0 +1,145 @@
+{
+  "comparison": {
+    "packaged_jar_sha256": "4a320666484c25979fa7307c2bba423bd78815ba9d96346e872c24f98a283b23",
+    "experiments": 19,
+    "event_rows": 347,
+    "output_columns": 149,
+    "raw": {
+      "raw_coverage": {
+        "compared": 6593,
+        "missing": 0,
+        "different": 0
+      },
+      "raw_psi_mean": {
+        "compared": 5428,
+        "missing": 1165,
+        "different": 0
+      },
+      "raw_psi_std": {
+        "compared": 5428,
+        "missing": 1165,
+        "different": 0
+      }
+    },
+    "equal_same_layout_cells": 51703,
+    "independent_builds_same_single_batch_equal": true,
+    "same_build_different_batch_layout_equal": false,
+    "bootstrap_and_quantiles": {
+      "bootstrap_psi_std": {
+        "different": 2301,
+        "compared": 5428,
+        "maximum_absolute": 0.032299999999999995
+      },
+      "psi_quantile_0.025": {
+        "different": 1792,
+        "compared": 5428,
+        "maximum_absolute": 0.11220000000000002
+      },
+      "psi_quantile_0.500": {
+        "different": 2015,
+        "compared": 5428,
+        "maximum_absolute": 0.07339999999999991
+      },
+      "psi_quantile_0.975": {
+        "different": 2329,
+        "compared": 5428,
+        "maximum_absolute": 0.11260000000000003
+      }
+    },
+    "missing_masks_equal": true,
+    "annotated_fields_equal": 16,
+    "native_public": {
+      "retained_introns": 60,
+      "columns": 35,
+      "sample_columns": 19,
+      "author_table_equal": true
+    },
+    "native_SRSF4": {
+      "retained_introns": 4,
+      "columns": 22,
+      "sample_columns": 6,
+      "author_table_equal": true
+    },
+    "multithreaded_upstream_diagnostics": {
+      "public-direct/calls.tsv": {
+        "finite": 4826,
+        "entirely_missing_samples": 2
+      },
+      "public-direct-batch10/psi.tsv": {
+        "finite": 5158,
+        "entirely_missing_samples": 1
+      },
+      "public-package/results/psi.tsv": {
+        "finite": 5151,
+        "entirely_missing_samples": 1
+      }
+    }
+  },
+  "java_tests": {
+    "tests": 4,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "controls": {
+    "missing_runtime": 3,
+    "missing_license": 3,
+    "invalid_input": 2
+  },
+  "runtime": {
+    "academic_source": "https://bitbucket.org/biociphers/majiq_academic.git",
+    "revision": "5dd09f4b6f22c6c1b1623abecc6feaa371d3cbec",
+    "academic_release_label": "3.0.24",
+    "reported_majiq": "3.0.25.dev1+g5dd09f4b",
+    "reported_voila": "3.0.25.dev1+g5dd09f4b6",
+    "python": "3.12.3",
+    "gcc": "13.3.0",
+    "htslib": "1.21",
+    "pip_check": "No broken requirements found",
+    "packages": "RUNTIME-VERSIONS.json"
+  },
+  "dataset": {
+    "public_vignette": "https://majiq.biociphers.org/data/majiq_het_vignette.zip",
+    "organism": "Homo sapiens",
+    "annotation": "Ensembl GRCh38 release 94 subset",
+    "bam_count": 19,
+    "public_restore_manifest": "REFERENCE-GCS.json",
+    "private_secondary_control": "Six bundled SRSF4 example BAMs and GFF3 from the licensed academic source revision; restore privately from the authorized vendor distribution."
+  },
+  "parameters": {
+    "all_introns": true,
+    "min_experiments": 0.01,
+    "build_threads": 2,
+    "psi_coverage_threads": 1,
+    "psi_threads": 1,
+    "qualified_batches": [
+      10,
+      9
+    ],
+    "single_batch_control": [
+      19
+    ],
+    "quantiles": [
+      0.025,
+      0.5,
+      0.975
+    ]
+  },
+  "primary_code": {
+    "workflow": "https://github.com/daniel-munro/laddr-cluster/blob/262444ecbeeddef1cf4a43ebbfe9727e720a9be9/majiq/Snakefile",
+    "extractor": "https://github.com/daniel-munro/laddr-cluster/blob/262444ecbeeddef1cf4a43ebbfe9727e720a9be9/majiq/scripts/extract_ir_psi.py",
+    "extractor_sha256": "baa4ca4c62ce908a3d55046b1e5afee1e3112d7b226352f502c25699613680a5"
+  },
+  "warnings": [
+    "Three two-thread PSI test runs exited successfully but lost all raw PSI for one or two of the 19 samples. The qualified Java workflow uses one thread in both PSI stages, verifies per-sample raw coverage and PSI, and preserves missing individual estimates.",
+    "With matching coverage batches all 51,703 cells of the direct and packaged tables agreed. With the same splice graph, changing coverage batches preserved raw values but changed bootstrap uncertainties. Repeating the single-batch setting on independent builds yielded exactly the same complete output.",
+    "No Geuvadis cohort reconstruction, MAJIQTL association run or MAJIQ-CAT reproduction. P223 supplementary tables list study gene and expression resources. The public portal lists grouped exports, but direct downloads from this host returned HTML challenge pages.",
+    "The academic download, source and license are private runtime dependencies. Only version metadata, independent Java and public study/reference pointers are published."
+  ],
+  "source_sha256_lf": {
+    "src/main/java/org/jlinalg/cli/MajiqCli.java": "2ca64d1a10a05ec69198cd28da21dec3094904c5b2cfa28def507d0bd0876bb2",
+    "src/main/java/org/jlinalg/cli/MajiqIntrons.java": "e9c7ff5a947b09d0216a23c32eb4d2caabe4c4381dd8bfe0b93640dadd5a41ae",
+    "src/test/java/org/jlinalg/cli/MajiqCliTest.java": "120fe3dfc2f3ee9d235d6258f6cd168843c49eab549fd9e3b2558b3aed7aaf29",
+    "tools/literature/majiq/compare.py": "2dcc86e4370b4a0b02e298a18a8fa80444a01582243c1e2052e1c97bb7ac25aa"
+  }
+}

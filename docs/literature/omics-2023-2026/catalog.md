@@ -1,3 +1,17 @@
+# MAJIQ splicing quantification and retained-intron extraction
+
+250 papers · 225 validated tool families (42 native, 183 upstream) · 2,399 reviewed uses · 387 pending uses · 223 missing labels.
+
+Licensed MAJIQ V3 builds splice graphs and quantifies per-sample PSI. Java extracts retained-intron identifiers and PSI following the Geuvadis study script. MAJIQTL and the MAJIQ-CAT portal have separate pending records.
+
+**Warnings and required actions**
+
+Supply a registered private runtime, annotation and sample sheet. Preserve PSI coverage batch membership. PSI stages run with one thread after parallel upstream runs produced incomplete sample columns. Read WARNINGS.md.
+
+[Command and comparison results](../../majiq.md)
+
+---
+
 # Locityper haplotype genotyping and trio concordance
 
 250 papers · 224 validated tool families (42 native, 182 upstream) · 2,395 reviewed uses · 390 pending uses · 222 missing labels.
@@ -4474,7 +4488,7 @@ American Journal of Human Genetics · 2026-07-01 · [DOI](https://doi.org/10.101
 | eCAVIAR | Fine-mapping and colocalization. | Methods / Colocalization between xQTLs and FinnGen GWAS |
 | FUSION | Transcriptome-wide association and conditional follow-up. | Methods / TWAS |
 | LaDDR | Ran LaDDR again on each truncated/subsampled read dataset before mapping cis-QTLs with tensorQTL, using the same main-pipeline procedure. | Methods / Read-length and -depth simulations |
-| MAJIQ | Splicing quantification and differential analysis. | Methods / Intron retention quantification using MAJIQ |
+| MAJIQ | The authors ran MAJIQ v3 with intron retention enabled, quantified sample PSI and compared retained-intron phenotypes with RNA phenotypes by Spearman correlation. | Methods / Intron retention quantification using MAJIQ |
 | pyBigWig | Summarized base-level coverage into per-bin sample means with pyBigWig, then depth-scaled relative to the median sample, added pseudocount8 by default and log2-transformed for LaDDR phenotypes. | Methods / LaDDR phenotyping |
 | seqtk | Used trimfq to truncate paired 75-bp RNA-seq reads to 50 bp, then sample to create 50% and 25% depth datasets with a fixed seed shared across mates before rerunning alignment, coverage analysis, LaDDR and tensorQTL. | Methods / Read-length and -depth simulations |
 | Snakemake | Analysis workflow execution. | Methods / Method and parameter comparisons |
@@ -4656,10 +4670,11 @@ American Journal of Human Genetics · 2025-11-12 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| MAJIQTL | MAJIQTL integrated splicing and isoform-ratio phenotypes, weighted multiple tests for sGene discovery and modeled variant effects. This is a distinct downstream tool. | Results / MAJIQTL offers a robust and powerful statistical framework for sQTL discovery and analysis |
 | ACAT | Cauchy aggregation of association evidence. | Results / Analysis of GTEx tissues points to potential improvement for sQTL modeling |
 | coloc | Used COLOC to compare MAJIQTL-derived splicing QTLs with Alzheimer and Parkinson GWAS summary statistics and retained colocalized signals at PPH4>0.5. | Results / MAJIQTL improves sQTL enrichment in functional annotation and identifies sQTLs that explain the GWAS signal for neurodegenerative disorders |
 | LeafCutter | Used LeafCutter intron-cluster splicing quantification as one molecular representation in the standard sQTL benchmark across five GTEx tissues, comparing it with MAJIQ LSVs and normalized Salmon isoform expression. | Results / Analysis of GTEx tissues points to potential improvement for sQTL modeling |
-| MAJIQ | Splicing quantification and differential analysis. | Results / Analysis of GTEx tissues points to potential improvement for sQTL modeling |
+| MAJIQ | The authors used MAJIQ local splicing variation measurements to represent junction use in their sQTL analysis and integrated this information with isoform ratios. | Results / Analysis of GTEx tissues points to potential improvement for sQTL modeling |
 | QTLtools | Molecular QTL mapping and QC. | Results / Analysis of GTEx tissues points to potential improvement for sQTL modeling |
 | rMATS | Differential alternative splicing. | Results / MAJIQTL offers a robust and powerful statistical framework for sQTL discovery and analysis |
 | Salmon | Used Salmon transcript TPM and normalized isoform abundance within each gene to form percentage phenotypes for sQTL comparisons. MAJIQTL combines these isoform representations with MAJIQ splice-junction/event quantifications. | Results / Analysis of GTEx tissues points to potential improvement for sQTL modeling |
@@ -5235,7 +5250,7 @@ American Journal of Human Genetics · 2024-07-30 · [DOI](https://doi.org/10.101
 | HISAT2 | Used the HISAT2/StringTie/Ballgown short-read RNA-seq workflow to map paired 150-bp reads to GRCh38/hg38. | Subjects, material, and methods / Short-read RNA-seq |
 | Integrative Genomics Viewer (IGV) | Visualized GRCh38-mapped Oxford Nanopore amplicon reads in IGV;the supporting data-analysis paragraph also reports genome visualization with IGV and UCSC Genome Browser. | Subjects, material, and methods / Oxford nanopore amplicon sequencing |
 | MACS | Called MACS2 ATAC peaks after hg38 mapping, mitochondrial/exclusion-list removal and SAMtools markdup using no model, extension 150, shift -75, human genome shortcut and keep-all duplicates; intersected promoter windows and normalized promoter counts. | Subjects, material, and methods / Assay for transposase-accessible chromatin with high-throughput sequencing (ATAC-seq) |
-| MAJIQ | Splicing quantification and differential analysis. | Subjects, material, and methods / Data resources and analysis |
+| MAJIQ-CAT | The authors used the MAJIQ-CAT portal to compare splicing of 2,484 expressed neurological genes in clinically accessible and clinically relevant tissues. | Subjects, material, and methods / Data resources and analysis |
 | Rsubread | Used Rsubread featureCounts with junction-count reporting and custom GENCODE transcript annotations to extract junction reads; seqinr supplied a separate biological-sequence role. | Subjects, material, and methods / Short-read RNA-seq |
 | Salmon | Used Salmon to generate read-count estimates from short-read RNA-seq in a workflow that also used HISAT2, StringTie and Ballgown. Performed differential expression with edgeR and gene-symbol assignment with biomaRt. | Subjects, material, and methods / Short-read RNA-seq |
 | SAMtools | SAMtools markdup identified and removed duplicates before MACS2 peak calling. | Subjects, material, and methods / Assay for transposase-accessible chromatin with high-throughput sequencing (ATAC-seq) |

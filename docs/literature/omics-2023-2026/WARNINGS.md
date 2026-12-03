@@ -1,3 +1,17 @@
+# MAJIQ splicing quantification and retained-intron extraction
+
+250 papers · 225 validated tool families (42 native, 183 upstream) · 2,399 reviewed uses · 387 pending uses · 223 missing labels.
+
+Licensed MAJIQ V3 builds splice graphs and quantifies per-sample PSI. Java extracts retained-intron identifiers and PSI following the Geuvadis study script. MAJIQTL and the MAJIQ-CAT portal have separate pending records.
+
+**Warnings and required actions**
+
+Supply a registered private runtime, annotation and sample sheet. Preserve PSI coverage batch membership. PSI stages run with one thread after parallel upstream runs produced incomplete sample columns. Read WARNINGS.md.
+
+[Command and comparison results](../../majiq.md)
+
+---
+
 # Locityper haplotype genotyping and trio concordance
 
 250 papers · 224 validated tool families (42 native, 182 upstream) · 2,395 reviewed uses · 390 pending uses · 222 missing labels.

@@ -1,3 +1,17 @@
+# MAJIQ splicing quantification and retained-intron extraction
+
+250 papers · 225 validated tool families (42 native, 183 upstream) · 2,399 reviewed uses · 387 pending uses · 223 missing labels.
+
+Licensed MAJIQ V3 builds splice graphs and quantifies per-sample PSI. Java extracts retained-intron identifiers and PSI following the Geuvadis study script. MAJIQTL and the MAJIQ-CAT portal have separate pending records.
+
+**Warnings and required actions**
+
+Supply a registered private runtime, annotation and sample sheet. Preserve PSI coverage batch membership. PSI stages run with one thread after parallel upstream runs produced incomplete sample columns. Read WARNINGS.md.
+
+[Command and comparison results](../../majiq.md)
+
+---
+
 # Locityper haplotype genotyping and trio concordance
 
 250 papers · 224 validated tool families (42 native, 182 upstream) · 2,395 reviewed uses · 390 pending uses · 222 missing labels.
@@ -928,6 +942,8 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 
 | Tool | Papers | Current implementation | Scope and remaining work |
 | --- | ---: | --- | --- |
+| MAJIQ-CAT | 1 | missing | The historical gene list and portal export require separate validation. An automated request for each grouped TSV returned an HTML challenge page. |
+| MAJIQTL | 1 | missing | The complete MAJIQTL association and effect-estimation workflow is pending. |
 | ilastik | 3 | upstream-adapter-validated | Run the original ilastik 1.4.0 pixel classifier on supplied images, export class probabilities or labels and refit annotated projects. Java computes directed colocalization on paired registered label masks. |
 | StarDist | 4 | upstream-adapter-validated | Original StarDist 0.9.1 segments prepared H&E and expression images using the study-specific bin2cell releases. It can also fit a 3D model from annotated volumes and apply a supplied model. |
 | bin2cell | 2 | upstream-adapter-validated | bin2cell 0.3.2 reconstructs lung cells using H&E and expression masks, volume-ratio expansion and secondary rescue. The 0.3.0 adrenal workflow supplies expanded labels to Java aggregation of the original raw UMIs and mean coordinates per sample. |
@@ -1142,7 +1158,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | FINEMAP | 3 | upstream-adapter-validated | FINEMAP 1.4 runs the BBJ two-cap and UKB ten-causal-variant searches. FINEMAP 1.3.1 fits supplied QTL statistics and adjusted LD. Java combines same-locus FINEMAP and SuSiE PIPs by variant. |
 | SBayesR | 3 | missing | No equivalent workflow identified in the current source inventory. |
 | Verkko | 3 | missing | Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending. |
-| MAJIQ | 3 | missing | No equivalent workflow identified in the current source inventory. |
+| MAJIQ | 2 | upstream-adapter-validated | Licensed MAJIQ V3 builds splice graphs and quantifies per-sample PSI. Java extracts retained-intron identifiers and PSI following the Geuvadis study script. MAJIQTL and the MAJIQ-CAT portal have separate pending records. |
 | WhatsHap | 3 | missing | Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending. |
 | Locityper | 3 | upstream-adapter-validated | Original Locityper 0.18.0 indexed-BAM genotyping and panel alignment, original 0.10.9 paired-FASTQ genotyping, and native Java diploid trio concordance using panel edit distances. |
 | BEAST | 2 | missing | Specific named workflow recovered from primary methods. GATK germline calling does not supply this distinct caller/model, platform or complete pipeline; integration and upstream validation remain pending. |

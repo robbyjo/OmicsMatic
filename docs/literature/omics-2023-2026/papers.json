@@ -73968,18 +73968,38 @@
       {
         "tool_id": "majiq",
         "tool": "MAJIQ",
-        "analysis_role": "Splicing quantification and differential analysis",
+        "analysis_role": "Retained-intron quantification in Geuvadis",
         "evidence_section": "Methods / Intron retention quantification using MAJIQ",
         "evidence_paragraph_index": 23,
         "matched_text": "MAJIQ",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "3",
         "evidence_selection": "highest-scored-eligible-method-sentence",
         "evidence_paragraph_sha256": "95a3080b57305e73c63e8e757bc55ab55dd8b41419851ae7fcea9e417b08f1ee",
-        "use_summary": "Splicing quantification and differential analysis.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13361010/ (section: Methods / Intron retention quantification using MAJIQ)"
+        "use_summary": "The authors ran MAJIQ v3 with intron retention enabled, quantified sample PSI and compared retained-intron phenotypes with RNA phenotypes by Spearman correlation.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13361010/ (section: Methods / Intron retention quantification using MAJIQ)",
+        "implementation_scope_note": "The released command sequence and native extraction were tested on public human RNA-seq data. Repeating the 34,752-intron Geuvadis analysis and downstream associations remains open.",
+        "supporting_evidence": [
+          {
+            "section": "Results / LaDDR phenotypes can complement knowledge-driven phenotypes for genetic discovery",
+            "paragraph_index": 35,
+            "matched_text": "MAJIQ",
+            "paragraph_sha256": "e412295f3d5f3460ceaca57a71920acbdd064b4ed3afb54193fd83b8a8320a51"
+          },
+          {
+            "section": "Results / LaDDR phenotypes can complement knowledge-driven phenotypes for genetic discovery",
+            "paragraph_index": 39,
+            "matched_text": "MAJIQ",
+            "paragraph_sha256": "6eade3405cb5631abfb624a26c6a735fab33f781197e77795437c2a4637fabe9"
+          }
+        ],
+        "source_role_qualification": {
+          "operation": "Retained-intron quantification in Geuvadis",
+          "reported_edition": "3",
+          "attribution": "reviewed primary paper source"
+        }
       },
       {
         "tool_id": "pybigwig",
@@ -74031,6 +74051,30 @@
         "use_summary": "Used Snakemake benchmark reports to compare LaDDR and Pantry resource use for 100 Geuvadis samples: summed cpu_time and took maximum max_rss per pipeline.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13361010/ (section: Methods / Method and parameter comparisons)",
         "implementation_scope_note": "Original Snakemake 9.27.1 local workflow execution, complete captured workflow/data/configuration, declared target/output contracts, independent directory/ZIP verification and genuine replay. Selected preinstalled, Conda 26.9.4, Apptainer 1.5.5 and combined deployment; explicit installation permission, immutable borrowed caches and owned shadow staging. Native Java benchmark aggregation sums recorded cpu_time and takes maximum max_rss for explicit pipeline/replicate assignments. Selected versions do not establish author versions or environments. Cloud provisioning, remote executors, downstream biological tools and whole-paper reproduction remain separate. Missing/forbidden prerequisites mean SKIP3 and dependent analysis skipped; FAIL2 admits no complete result. Retain diagnostics and retry NEW output after resolving the named cause. The native aggregator consumes recorded metrics; it does not measure jobs, recreate the 100-sample experiment, infer repeat assignment, or estimate concurrent whole-pipeline peak memory."
+      },
+      {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Methods / RNA-seq datasets",
+        "evidence_paragraph_index": 11,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "2.7.11b",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "ff5b53eaf36cd13c262be957f9cf17882d3cafa927abcdd10843a4102fa7a981",
+        "use_summary": "Aligned Geuvadis RNA-seq to GRCh38 with STAR 2.7.11b using Pantry pipeline parameters before one-base-bin bamCoverage tracks; the same alignment/coverage workflow was applied to read-length/depth simulations.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13361010/ (section: Methods / RNA-seq datasets)",
+        "implementation_scope_note": "The exact Pantry STAR option vector is referenced but not enumerated in these paragraphs. Recount3 GTEx/TCGA coverage was downloaded separately, not newly aligned here; seqtk subsampling, bamCoverage, LaDDR/Pantry phenotyping and tensorQTL remain distinct operations.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 17,
+            "section": "Methods / Read-length and -depth simulations",
+            "paragraph_sha256": "b9c2a99b91e2b12dbfe072c676b7003f388bc33404c79e6dffabc8b70445ee98"
+          }
+        ]
       },
       {
         "tool_id": "susie",
@@ -74134,30 +74178,6 @@
             "section": "Results / LaDDR phenotypes encode multimodal genetic regulatory variation",
             "paragraph_sha256": "1181c540028d648cb0ed8087bd5dfbdfb4f7c94abebf98f93c259c52f04931ba",
             "matching_text_sha256": "256679264a509f8259d72d69338ab59fd18636d7719ebb6a6bebdda86bd8b1d0"
-          }
-        ]
-      },
-      {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Methods / RNA-seq datasets",
-        "evidence_paragraph_index": 11,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
-        "version_reported_near_name": "2.7.11b",
-        "evidence_selection": "individually-reviewed-paragraph",
-        "evidence_paragraph_sha256": "ff5b53eaf36cd13c262be957f9cf17882d3cafa927abcdd10843a4102fa7a981",
-        "use_summary": "Aligned Geuvadis RNA-seq to GRCh38 with STAR 2.7.11b using Pantry pipeline parameters before one-base-bin bamCoverage tracks; the same alignment/coverage workflow was applied to read-length/depth simulations.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13361010/ (section: Methods / RNA-seq datasets)",
-        "implementation_scope_note": "The exact Pantry STAR option vector is referenced but not enumerated in these paragraphs. Recount3 GTEx/TCGA coverage was downloaded separately, not newly aligned here; seqtk subsampling, bamCoverage, LaDDR/Pantry phenotyping and tensorQTL remain distinct operations.",
-        "supporting_evidence": [
-          {
-            "paragraph_index": 17,
-            "section": "Methods / Read-length and -depth simulations",
-            "paragraph_sha256": "b9c2a99b91e2b12dbfe072c676b7003f388bc33404c79e6dffabc8b70445ee98"
           }
         ]
       }
@@ -77978,18 +77998,194 @@
       {
         "tool_id": "majiq",
         "tool": "MAJIQ",
-        "analysis_role": "Splicing quantification and differential analysis",
+        "analysis_role": "Local splicing variation phenotypes for sQTL mapping",
         "evidence_section": "Results / Analysis of GTEx tissues points to potential improvement for sQTL modeling",
         "evidence_paragraph_index": 32,
         "matched_text": "MAJIQ",
         "extraction_score": 5,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
         "evidence_selection": "highest-scored-eligible-method-sentence",
         "evidence_paragraph_sha256": "e5fb732dfe9d57e3ddf0660860e3997982e3b0547736b22f05b456212de651bd",
-        "use_summary": "Splicing quantification and differential analysis.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12626415/ (section: Results / Analysis of GTEx tissues points to potential improvement for sQTL modeling)"
+        "use_summary": "The authors used MAJIQ local splicing variation measurements to represent junction use in their sQTL analysis and integrated this information with isoform ratios.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12626415/ (section: Results / Analysis of GTEx tissues points to potential improvement for sQTL modeling)",
+        "implementation_scope_note": "The qualified v3 profile produces a local splicing PSI table. The edition and exact study configurations require additional evidence.",
+        "supporting_evidence": [
+          {
+            "section": "Introduction",
+            "paragraph_index": 2,
+            "matched_text": "MAJIQ",
+            "paragraph_sha256": "1944ffdf3e66b9ebae6a92fc5e1fa081dcfa83239af1b2df4d69c7b730812fe6"
+          },
+          {
+            "section": "Introduction",
+            "paragraph_index": 6,
+            "matched_text": "MAJIQ",
+            "paragraph_sha256": "930210c94203064d87dbd61b306fbebacf9bbd608002f03bc618e2ce2d9ad282"
+          },
+          {
+            "section": "Results / Analysis of GTEx tissues points to potential improvement for sQTL modeling",
+            "paragraph_index": 33,
+            "matched_text": "MAJIQ",
+            "paragraph_sha256": "339562a73968a30b18d9f87934afc920dc3ffbbc309a624996d3f4468710a443"
+          },
+          {
+            "section": "Results / MAJIQTL offers a robust and powerful statistical framework for sQTL discovery and analysis",
+            "paragraph_index": 36,
+            "matched_text": "MAJIQ",
+            "paragraph_sha256": "aeeedf2d98046bac35acd758d44ccb7d466340c41679e531caaddb88ff933c56"
+          },
+          {
+            "section": "Results / MAJIQTL offers a robust and powerful statistical framework for sQTL discovery and analysis",
+            "paragraph_index": 37,
+            "matched_text": "MAJIQ",
+            "paragraph_sha256": "e6b6599b5970704ceb3b5d17ca195aae035eb28deac6038d715be0cd028b1cc2"
+          },
+          {
+            "section": "Results / MAJIQTL offers a robust and powerful statistical framework for sQTL discovery and analysis",
+            "paragraph_index": 42,
+            "matched_text": "MAJIQ",
+            "paragraph_sha256": "5a227eda1136161fa12fa5c35cf2042ad4dbdc4e88d5d2ae561286ea31ef71d1"
+          },
+          {
+            "section": "Results / MAJIQTL refines variant prioritization and effect-size inference",
+            "paragraph_index": 50,
+            "matched_text": "MAJIQ",
+            "paragraph_sha256": "1a669bc50fe95fcfb85b8f7ad08e70f3d9cf9ee7a4030a94818b3c4bea3a63dd"
+          },
+          {
+            "section": "Discussion",
+            "paragraph_index": 62,
+            "matched_text": "MAJIQ",
+            "paragraph_sha256": "209d74e5ebdabcde3f16662058e46432a01ce03e00e8558cae535fe3c2e72f0d"
+          },
+          {
+            "section": "Author contributions",
+            "paragraph_index": 65,
+            "matched_text": "MAJIQ",
+            "paragraph_sha256": "21617d34baaab0bc99ee7cbb405d837dc87b98dd5a371e17cc322e80d905e5ae"
+          },
+          {
+            "section": "Declaration of interests",
+            "paragraph_index": 66,
+            "matched_text": "MAJIQ",
+            "paragraph_sha256": "31470169977fb691b9d47ae93cdb4023b090a99733dfa021e5090d584a9a0246"
+          }
+        ],
+        "source_role_qualification": {
+          "operation": "Local splicing variation phenotypes for sQTL mapping",
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source"
+        }
+      },
+      {
+        "tool_id": "majiqtl",
+        "tool": "MAJIQTL",
+        "analysis_role": "Splicing QTL discovery and effect estimation",
+        "evidence_section": "Results / MAJIQTL offers a robust and powerful statistical framework for sQTL discovery and analysis",
+        "evidence_paragraph_index": 36,
+        "matched_text": "MAJIQTL",
+        "extraction_score": 0,
+        "usage_context": "analysis-method-description",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": null,
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12626415/ (section: Results / MAJIQTL offers a robust and powerful statistical framework for sQTL discovery and analysis)",
+        "use_summary": "MAJIQTL integrated splicing and isoform-ratio phenotypes, weighted multiple tests for sGene discovery and modeled variant effects. This is a distinct downstream tool.",
+        "implementation_scope_note": "The complete MAJIQTL association and effect-estimation workflow is pending.",
+        "evidence_paragraph_sha256": "aeeedf2d98046bac35acd758d44ccb7d466340c41679e531caaddb88ff933c56",
+        "supporting_evidence": [
+          {
+            "section": "Introduction",
+            "paragraph_index": 6,
+            "matched_text": "MAJIQTL",
+            "paragraph_sha256": "930210c94203064d87dbd61b306fbebacf9bbd608002f03bc618e2ce2d9ad282"
+          },
+          {
+            "section": "Results / Analysis of GTEx tissues points to potential improvement for sQTL modeling",
+            "paragraph_index": 32,
+            "matched_text": "MAJIQTL",
+            "paragraph_sha256": "e5fb732dfe9d57e3ddf0660860e3997982e3b0547736b22f05b456212de651bd"
+          },
+          {
+            "section": "Results / MAJIQTL offers a robust and powerful statistical framework for sQTL discovery and analysis",
+            "paragraph_index": 37,
+            "matched_text": "MAJIQTL",
+            "paragraph_sha256": "e6b6599b5970704ceb3b5d17ca195aae035eb28deac6038d715be0cd028b1cc2"
+          },
+          {
+            "section": "Results / MAJIQTL offers a robust and powerful statistical framework for sQTL discovery and analysis",
+            "paragraph_index": 38,
+            "matched_text": "MAJIQTL",
+            "paragraph_sha256": "8a647a62b0103013c2acceb53acdbd3b59318a7ff5f43cb38e7eb646e1e947bf"
+          },
+          {
+            "section": "Results / MAJIQTL offers a robust and powerful statistical framework for sQTL discovery and analysis",
+            "paragraph_index": 39,
+            "matched_text": "MAJIQTL",
+            "paragraph_sha256": "0cb5b0d7bd63bed8c596ad48c135871692ed23db1016fc5d9066912138342035"
+          },
+          {
+            "section": "Results / MAJIQTL offers a robust and powerful statistical framework for sQTL discovery and analysis",
+            "paragraph_index": 40,
+            "matched_text": "MAJIQTL",
+            "paragraph_sha256": "6454f5cf80cdf542d52685bb30806e0577910604598a67730e6718e284413817"
+          },
+          {
+            "section": "Results / MAJIQTL offers a robust and powerful statistical framework for sQTL discovery and analysis",
+            "paragraph_index": 42,
+            "matched_text": "MAJIQTL",
+            "paragraph_sha256": "5a227eda1136161fa12fa5c35cf2042ad4dbdc4e88d5d2ae561286ea31ef71d1"
+          },
+          {
+            "section": "Results / MAJIQTL weighted multiple testing improves sGene discovery power",
+            "paragraph_index": 43,
+            "matched_text": "MAJIQTL",
+            "paragraph_sha256": "b31d25deb5faa06c2c880dc1263f381f11edf75e55499e24ca3e783f59fcbf7f"
+          },
+          {
+            "section": "Results / MAJIQTL improves sQTL enrichment in functional annotation and identifies sQTLs that explain the GWAS signal for neurodegenerative disorders",
+            "paragraph_index": 55,
+            "matched_text": "MAJIQTL",
+            "paragraph_sha256": "37f97453dc6ec20c3c61be5beda54df1775a0b3845fab39e3b355846023eb59e"
+          },
+          {
+            "section": "Results / MAJIQTL improves sQTL enrichment in functional annotation and identifies sQTLs that explain the GWAS signal for neurodegenerative disorders",
+            "paragraph_index": 56,
+            "matched_text": "MAJIQTL",
+            "paragraph_sha256": "577f90b93e21a97535befde303c65c69f137c4c085fd3eb64d9e3ab3c44006a5"
+          },
+          {
+            "section": "Discussion",
+            "paragraph_index": 58,
+            "matched_text": "MAJIQTL",
+            "paragraph_sha256": "98c41ea64bddedf02a3a2abd93534881d80ee838a99ea3fa8c34d5c6d3f6300e"
+          },
+          {
+            "section": "Discussion",
+            "paragraph_index": 61,
+            "matched_text": "MAJIQTL",
+            "paragraph_sha256": "0f9fc08a000cb9b21bd4d91a66761d388315128da921653219a46426f08da96d"
+          },
+          {
+            "section": "Discussion",
+            "paragraph_index": 62,
+            "matched_text": "MAJIQTL",
+            "paragraph_sha256": "209d74e5ebdabcde3f16662058e46432a01ce03e00e8558cae535fe3c2e72f0d"
+          },
+          {
+            "section": "Data and code availability",
+            "paragraph_index": 63,
+            "matched_text": "MAJIQTL",
+            "paragraph_sha256": "6f727a57e81a73afb5aff6c10c152c66b7f6252498d40e0762b8da5e2795b23d"
+          }
+        ],
+        "source_role_qualification": {
+          "operation": "Splicing QTL discovery and effect estimation",
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source"
+        }
       },
       {
         "tool_id": "qtltools",
@@ -88852,20 +89048,27 @@
         "implementation_scope_note": "MACS3 callpeak scientific validation failed on the private Windows runtime (access violation); the project adapter remains missing. Use a supported, scientifically validated runtime or skip affected analyses. Old-version and whole-pipeline equivalence is not established. Promoter intersection, multicov counts and library/peak-width normalization remain separate; the caller version and significance cutoff are not stated in this paragraph."
       },
       {
-        "tool_id": "majiq",
-        "tool": "MAJIQ",
-        "analysis_role": "Splicing quantification and differential analysis",
+        "tool_id": "majiq-cat",
+        "tool": "MAJIQ-CAT",
+        "analysis_role": "Tissue representation of neurological gene splicing",
         "evidence_section": "Subjects, material, and methods / Data resources and analysis",
         "evidence_paragraph_index": 15,
-        "matched_text": "MAJIQ",
+        "matched_text": "MAJIQ-CAT",
         "extraction_score": 15,
         "usage_context": "benchmark-or-comparison",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
         "evidence_selection": "highest-scored-eligible-method-sentence",
         "evidence_paragraph_sha256": "5cd2149dffa2937a450071323fb7ed1a95aa63ba50090d1f6c9eb81f153cf66f",
-        "use_summary": "Splicing quantification and differential analysis.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339655/ (section: Subjects, material, and methods / Data resources and analysis)"
+        "use_summary": "The authors used the MAJIQ-CAT portal to compare splicing of 2,484 expressed neurological genes in clinically accessible and clinically relevant tissues.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339655/ (section: Subjects, material, and methods / Data resources and analysis)",
+        "implementation_scope_note": "The historical gene list and portal export require separate validation. An automated request for each grouped TSV returned an HTML challenge page.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "operation": "Tissue representation of neurological gene splicing",
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source"
+        }
       },
       {
         "tool_id": "rsubread",

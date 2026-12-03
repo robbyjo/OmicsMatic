@@ -1,23 +1,23 @@
 # Omics toolbox handover, 2026-12-03
 
 The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and
-AJHG (75). Of 2,785 paper–tool records, 2,395 have individually reviewed sources
-and 390 await review. There are **224 tool families with validated operations**,
-including 42 native Java implementations and 182 upstream integrations.
-The inventory lists 466 named tool labels, including 222 missing labels.
-[Catalog and counts](omics-2023-2026/README.md) · [Effective registry](locityper/REGISTRY.json)
+AJHG (75). Of 2,786 paper–tool records, 2,399 have individually reviewed sources
+and 387 await review. There are **225 tool families with validated operations**,
+including 42 native Java implementations and 183 upstream integrations.
+The inventory lists 468 named tool labels, including 223 missing labels.
+[Catalog and counts](omics-2023-2026/README.md) · [Effective registry](majiq/REGISTRY.json)
+
+MAJIQ and VOILA are installed privately on the authorized Linux host using Python 3.12 and the academic revision labeled 3.0.24. The packaged workflow builds splice graphs, quantifies PSI and extracts retained-intron matrices in Java. All 51,703 cells in the 19-sample comparison agreed with direct MAJIQ under matching settings. The 60 retained-intron rows agreed with the Geuvadis authors’ Python extractor. [Commands and warnings](../majiq.md) · [Qualification](majiq/QUALIFICATION.json) · [Source roles](majiq/SOURCE-ROLES.json) · [Public reference recovery](majiq/REFERENCE-GCS.json)
+
+**Preserve sample order and PSI coverage batching.** Two-thread upstream PSI runs lost entire sample columns despite successful exits. PSI coverage and PSI quantification now run with one thread, and the command checks every sample before publishing results. Changing the coverage batch layout preserved raw PSI in this comparison but changed bootstrap uncertainties.
+
+MAJIQTL (P190) and the MAJIQ-CAT portal (P223) now have separate pending entries. MAJIQTL needs a downstream association and effect-estimation comparison. The portal lists grouped exports, but its downloads returned HTML challenge pages on the authorized host. To reproduce P223, recover the historical gene list and the tissue export for its 2,484 expressed neurological genes. [MAJIQTL study](https://doi.org/10.1016/j.ajhg.2025.10.012) · [MAJIQ-CAT study](https://doi.org/10.1016/j.ajhg.2024.06.018) · [Public portal](https://tools.biociphers.org/majiq-cat/)
+
+A next open three-paper target is Jalview. P028, P029 and P235 report uses in protein or mucin sequence analysis. Check their exact operations and editions before selecting a reference alignment. Retain the documented nf-core host limitation and the user-directed MaxQuant and Cell Ranger decisions.
 
 Locityper now supports paired-read genotyping with 0.10.9, indexed-BAM genotyping and panel alignment with 0.18.0, and native Java trio concordance. Both original runtimes called the published TNNT1 haplotype pair for HG00096. All 1,806 transmitted-haplotype and genotype rows across 602 trios matched the authors’ deposit. The 0.10.9 validation used a reconstructed GRCh38 TNNT1 panel. The AJHG study’s original CHM13 mucin panel and the full ctyper benchmark remain open. [Commands and warnings](../locityper.md) · [Qualification](locityper/QUALIFICATION.json) · [Source roles](locityper/SOURCE-ROLES.json) · [Reference recovery](locityper/REFERENCE-GCS.json)
 
 Locityper cleanup recovered 762,388,480 bytes on Windows and 8,777,834,496 bytes on Linux. The two reusable genotyper runtimes remain installed. The reference manifest records 12 verified GCS generations. [Cleanup receipt](locityper/CLEANUP.json)
-
-**MAJIQ runtime analysis is skipped pending a licensed installation.** The academic download requires an individual name, institution, academic email and license. No project-managed runtime was found on the authorized Linux host. To resume, supply a local path to a licensed installation or archive. The author papers support three distinct tasks.
-
-- P181 used MAJIQ v3 for intron retention in Geuvadis. It reports 34,752 retained introns and 10,502 matching at least one residual RNA phenotype at the paper’s correlation and FDR thresholds. [Paper](https://doi.org/10.1016/j.ajhg.2026.06.005) · [Study code](https://github.com/daniel-munro/laddr-paper/tree/d3686c40d8b2b778111ab64accb599eace8e3cf3)
-- P190 used MAJIQ local splicing variation quantifications as inputs to MAJIQTL. The quantifier and the downstream sQTL model need separate validation. [Paper](https://doi.org/10.1016/j.ajhg.2025.10.012) · [MAJIQTL code](https://bitbucket.org/majiqtl/majiqtl/src/master/)
-- P223 used the MAJIQ-CAT portal to compare splicing for 2,484 expressed neurological genes across clinically accessible and relevant tissues. The portal lists gene- and tissue-grouped exports. Both download endpoints returned HTML challenge pages on the authorized host. Check the paper’s supplementary tables and a user-exported TSV before implementing this separate comparison. [Paper](https://doi.org/10.1016/j.ajhg.2024.06.018) · [MAJIQ-CAT portal](https://tools.biociphers.org/majiq-cat/)
-
-The MAJIQ intake adds no implementation credit. [Academic registration](https://majiq.biociphers.org/app_download/)
 
 Three papers used ilastik for microscopy. The packaged classifier matched direct ilastik on all 4,320,000 16-bit probability values for a human IMC reference image. Against the archived 16-bit map, 30 values differed and one pixel changed its winning class. Refitting on all 14 restored training crops produced a saved forest whose 1,440,000 class labels matched an independent ilastik run. The authors' patient-specific classifier and the human limb atlas RNA-ISH masks remain unavailable in the checked deposits. [Commands and warnings](../ilastik.md) · [Qualification](ilastik/QUALIFICATION.json) · [Sources](ilastik/STUDY-SOURCES.json) · [Reference recovery](ilastik/REFERENCE-GCS.json)
 

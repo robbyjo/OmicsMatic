@@ -35386,21 +35386,22 @@
   {
     "id": "majiq",
     "name": "MAJIQ",
-    "pattern": "(?<![A-Za-z0-9_])(?:MAJIQ)(?![A-Za-z0-9_])",
+    "pattern": "(?<![A-Za-z0-9_])MAJIQ(?![A-Za-z0-9_]|[- ]CAT\\b)",
     "role": "Splicing quantification and differential analysis",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "No equivalent workflow identified in the current source inventory.",
-    "paper_count": 3,
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/MajiqCli.java",
+    "coverage_note": "Licensed MAJIQ V3 builds splice graphs and quantifies per-sample PSI. Java extracts retained-intron identifiers and PSI following the Geuvadis study script. MAJIQTL and the MAJIQ-CAT portal have separate pending records.",
+    "paper_count": 2,
     "papers": [
       "P181",
-      "P190",
-      "P223"
+      "P190"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "No equivalent workflow identified in the current source inventory.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/MajiqCli.java",
+    "implementation_scope": "Licensed MAJIQ V3 builds splice graphs and quantifies per-sample PSI. Java extracts retained-intron identifiers and PSI following the Geuvadis study script. MAJIQTL and the MAJIQ-CAT portal have separate pending records.",
+    "validation_note": "Licensed MAJIQ V3 builds splice graphs and quantifies per-sample PSI. Java extracts retained-intron identifiers and PSI following the Geuvadis study script. MAJIQTL and the MAJIQ-CAT portal have separate pending records.",
+    "source_role_qualification": "docs/literature/majiq/SOURCE-ROLES.json",
+    "workflow_qualification": "docs/literature/majiq/QUALIFICATION.json"
   },
   {
     "id": "whatshap",
@@ -43808,5 +43809,41 @@
     },
     "source_role_qualification": "docs/literature/bin2cell/STARDIST-SOURCE-ROLES.json",
     "workflow_qualification": "docs/literature/stardist/QUALIFICATION.json"
+  },
+  {
+    "id": "majiqtl",
+    "name": "MAJIQTL",
+    "pattern": "(?<![A-Za-z0-9_])MAJIQTL(?![A-Za-z0-9_])",
+    "role": "Splicing QTL discovery and effect estimation",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "The complete MAJIQTL association and effect-estimation workflow is pending.",
+    "paper_count": 1,
+    "papers": [
+      "P190"
+    ],
+    "implementation_status": "missing",
+    "implementation_source": null,
+    "implementation_scope": "The complete MAJIQTL association and effect-estimation workflow is pending.",
+    "validation_note": "The complete MAJIQTL association and effect-estimation workflow is pending.",
+    "source_role_qualification": "docs/literature/majiq/SOURCE-ROLES.json"
+  },
+  {
+    "id": "majiq-cat",
+    "name": "MAJIQ-CAT",
+    "pattern": "(?<![A-Za-z0-9_])MAJIQ[- ]CAT(?![A-Za-z0-9_])",
+    "role": "Tissue representation of neurological gene splicing",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "The historical gene list and portal export require separate validation. An automated request for each grouped TSV returned an HTML challenge page.",
+    "paper_count": 1,
+    "papers": [
+      "P223"
+    ],
+    "implementation_status": "missing",
+    "implementation_source": null,
+    "implementation_scope": "The historical gene list and portal export require separate validation. An automated request for each grouped TSV returned an HTML challenge page.",
+    "validation_note": "The historical gene list and portal export require separate validation. An automated request for each grouped TSV returned an HTML challenge page.",
+    "source_role_qualification": "docs/literature/majiq/SOURCE-ROLES.json"
   }
 ]
