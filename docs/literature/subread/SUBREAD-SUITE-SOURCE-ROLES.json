@@ -1,0 +1,129 @@
+{
+  "checked_papers": 250,
+  "named_papers": 5,
+  "papers": {
+    "P032": {
+      "pmcid": "PMC11754113",
+      "doi": "10.1038/s41586-024-08314-y",
+      "xml_sha256": "b69e9f3d24233ed51dabe954b63664dcbf8e15e7af5d419babb0018173e1ecb6",
+      "role": "RNA-seq gene counting",
+      "edition": "2.0.1",
+      "use_summary": "Used featureCounts from Subread 2.0.1 to count deduplicated alignments against GENCODE v41 basic.",
+      "scope": "Gene counting on supplied alignments is supported. Original UMI deduplication is upstream of this command.",
+      "primary": {
+        "paragraph_index": 40,
+        "section": "Methods / Bulk RNA-seq analysis",
+        "paragraph_sha256": "d86fe889bf7856122a191a6dbe3b46502b83898d6070445a1be0d05c76e0d79f",
+        "matched_text": "subread"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 40,
+          "section": "Methods / Bulk RNA-seq analysis",
+          "paragraph_sha256": "d86fe889bf7856122a191a6dbe3b46502b83898d6070445a1be0d05c76e0d79f",
+          "matched_text": "subread"
+        }
+      ]
+    },
+    "P050": {
+      "pmcid": "PMC10781626",
+      "doi": "10.1038/s41586-023-06821-y",
+      "xml_sha256": "2fd4b3123b1b5930fcd5d6e8d5b6bc21edd6f3bcb572a76cbb50e802b77d2cef",
+      "role": "Counting software attribution",
+      "edition": "2.0.1",
+      "use_summary": "Attributed gene-level sequencing counts to featureCounts in the Subread distribution.",
+      "scope": "This record identifies the software distribution. It confers no additional family credit.",
+      "primary": {
+        "paragraph_index": 45,
+        "section": "Methods / RNA-seq and sequence alignment",
+        "paragraph_sha256": "57c44a55cc007a9521bd21d67f94f8eebda2fe6ab80afe7fe9bbb5f9cb4a719a",
+        "matched_text": "Subread"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 45,
+          "section": "Methods / RNA-seq and sequence alignment",
+          "paragraph_sha256": "57c44a55cc007a9521bd21d67f94f8eebda2fe6ab80afe7fe9bbb5f9cb4a719a",
+          "matched_text": "Subread"
+        }
+      ]
+    },
+    "P124": {
+      "pmcid": "PMC10703699",
+      "doi": "10.1038/s41588-023-01554-0",
+      "xml_sha256": "28ca67729ea914e96b6e7973efa90054a63834a5f18772413ad3708a2e1b172c",
+      "role": "Gene and peak counting",
+      "edition": "1.4.6-p4 (RNA); 1.4.6 (ATAC)",
+      "use_summary": "Used featureCounts 1.4.6-p4 for RNA gene counts against GENCODE v22 comprehensive. The separate ATAC section reports 1.4.6 for counting reads in peaks.",
+      "scope": "The RNA and peak-count operations take supplied features and alignments. The article gives different version strings in the two sections. Their original command lines and study-wide counts remain unverified.",
+      "primary": {
+        "paragraph_index": 53,
+        "section": "Methods / RNA sequencing",
+        "paragraph_sha256": "bed9893784bf97e8c78c0b3f7feb17b9da53d04caa203443ef281f36ca95b6e2",
+        "matched_text": "subread"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 53,
+          "section": "Methods / RNA sequencing",
+          "paragraph_sha256": "bed9893784bf97e8c78c0b3f7feb17b9da53d04caa203443ef281f36ca95b6e2",
+          "matched_text": "subread"
+        },
+        {
+          "paragraph_index": 55,
+          "section": "Methods / ATAC-seq",
+          "paragraph_sha256": "9da5cf123f884f9c7a732f03d64e8a75cbd3ae28a3b3cda287b5eed08f511941",
+          "matched_text": "subread"
+        }
+      ]
+    },
+    "P182": {
+      "pmcid": "PMC11639091",
+      "doi": "10.1016/j.ajhg.2024.10.019",
+      "xml_sha256": "a341dce0f9805f735191516ad0178a8a44ec98248dba13a9941f0a2a8178224e",
+      "role": "Cartilage RNA-seq gene counting",
+      "edition": "2.0.3",
+      "use_summary": "Counted STAR alignments at the gene level with featureCounts from Subread 2.0.3. Separately, the study aggregated RSEM estimates. The released filtering notebook identifies RSEM expected counts as its input.",
+      "scope": "The original featureCounts edition was checked with human RNA-seq alignments. RSEM estimates, cohort QC and preprocessing remain distinct. The public code share contains downstream notebooks.",
+      "primary": {
+        "paragraph_index": 12,
+        "section": "Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing",
+        "paragraph_sha256": "519f224c8489e92e951812f943dfe4087329c8e8fff25bdb3bc55c6660c2f382",
+        "matched_text": "Subread"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 12,
+          "section": "Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing",
+          "paragraph_sha256": "519f224c8489e92e951812f943dfe4087329c8e8fff25bdb3bc55c6660c2f382",
+          "matched_text": "Subread"
+        }
+      ]
+    },
+    "P228": {
+      "pmcid": "PMC12696504",
+      "doi": "10.1016/j.ajhg.2025.07.020",
+      "xml_sha256": "c548343d1317fbd6fcf857ffcd429bb3b2cc4bdc89d0f77206c0589eb4c35ee2",
+      "role": "Unique exonic gene-hit counting",
+      "edition": "1.5.2",
+      "use_summary": "Summarized uniquely mapped exonic reads to gene_id with Subread featureCounts 1.5.2. The released report describes strand-aware counting for strand-specific libraries. Eight deposited single-sample hit tables can be compared with the combined raw counts and two DESeq2 input matrices.",
+      "scope": "The original binary was tested for read and fragment units. Native merging uses all eight published hit tables. Original study BAMs, strand settings and the exact counting invocation were unavailable in the deposit.",
+      "primary": {
+        "paragraph_index": 14,
+        "section": "Material and methods / Bulk RNA-seq and RT-qPCR",
+        "paragraph_sha256": "01517774821f1b2b595af4e11306edaf2d8d84b7b27e4c8259c79df66d3df8e2",
+        "matched_text": "Subread"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 14,
+          "section": "Material and methods / Bulk RNA-seq and RT-qPCR",
+          "paragraph_sha256": "01517774821f1b2b595af4e11306edaf2d8d84b7b27e4c8259c79df66d3df8e2",
+          "matched_text": "Subread"
+        }
+      ]
+    }
+  },
+  "census": "docs/literature/subread/CENSUS.json",
+  "study_evidence": "docs/literature/subread/QUALIFICATION.json"
+}

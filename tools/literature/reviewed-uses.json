@@ -2799,16 +2799,30 @@
       "doi": "10.1038/s41586-024-08314-y",
       "tool_id": "featurecounts",
       "evidence_paragraph_sha256": "d86fe889bf7856122a191a6dbe3b46502b83898d6070445a1be0d05c76e0d79f",
-      "use_summary": "Counted RNA-seq gene alignments with featureCounts in Subread 2.0.1 against GENCODE v41 basic, after Cutadapt/seqtk/STAR and UMI-tools 1.0.1 deduplication.",
-      "implementation_scope_note": "Typed pinned upstream adapter and native validation cover explicitly tested operations; historical-version and full-paper parity remain unvalidated. The prior UMI deduplication must be explicit; featureCounts does not perform it. DESeq2 donor adjustment and subsequent enrichment are separate."
+      "use_summary": "Used featureCounts from Subread 2.0.1 to count deduplicated alignments against GENCODE v41 basic.",
+      "implementation_scope_note": "Gene counting on supplied alignments is supported. Original UMI deduplication is upstream of this command.",
+      "analysis_role": "RNA-seq gene counting",
+      "supporting_evidence": [],
+      "source_role_qualification": {
+        "operation": "RNA-seq gene counting",
+        "reported_edition": "2.0.1",
+        "attribution": "reviewed study methods"
+      }
     },
     {
       "pmcid": "PMC13668678",
       "doi": "10.1038/s41586-026-10981-y",
       "tool_id": "featurecounts",
       "evidence_paragraph_sha256": "97c437bfab311b1f7d3a64a6715c124c3193eb5a2c91869ae24abdf17c855313",
-      "use_summary": "Generated mouse mm10 gene-overlap counts using featureCounts 1.5.1 after STAR 2.5.2b alignment.",
-      "implementation_scope_note": "Typed pinned upstream adapter and native validation cover explicitly tested operations; historical-version and full-paper parity remain unvalidated. A stranded library description does not establish the exact featureCounts -s option. DESeq2, biomaRt, AUCell and enrichment remain separate."
+      "use_summary": "Counted alignments overlapping annotated mouse gene loci with featureCounts 1.5.1 before differential expression analysis.",
+      "implementation_scope_note": "The original edition operates on supplied alignments and annotation. The original BAMs and complete study flags were unavailable.",
+      "analysis_role": "RNA-seq gene-overlap counting",
+      "supporting_evidence": [],
+      "source_role_qualification": {
+        "operation": "RNA-seq gene-overlap counting",
+        "reported_edition": "1.5.1",
+        "attribution": "reviewed study methods"
+      }
     },
     {
       "pmcid": "PMC10781626",
@@ -2823,8 +2837,15 @@
       "doi": "10.1038/s41588-023-01561-1",
       "tool_id": "featurecounts",
       "evidence_paragraph_sha256": "08358f96726de9538e3090a1930de2e7f8cde49a900d080a918a5dbc06e159d8",
-      "use_summary": "Reported FeatureCounts 2.0.0 for read quantification alongside STAR 2.7.3a in the study software methods.",
-      "implementation_scope_note": "Typed pinned upstream adapter and native validation cover explicitly tested operations; historical-version and full-paper parity remain unvalidated. The paragraph lists software; exact annotation, strand, units and counting filters are unspecified. Do not infer all settings from the STAR version or neighboring software list."
+      "use_summary": "The software methods name featureCounts 2.0.0 for measuring gene expression after STAR alignment.",
+      "implementation_scope_note": "The release is supported for supplied-alignment gene counting. The software list gives no complete counting command.",
+      "analysis_role": "RNA-seq gene quantification",
+      "supporting_evidence": [],
+      "source_role_qualification": {
+        "operation": "RNA-seq gene quantification",
+        "reported_edition": "2.0.0",
+        "attribution": "reviewed study methods"
+      }
     },
     {
       "pmcid": "PMC10703678",
@@ -2847,16 +2868,37 @@
       "doi": "10.1038/s41588-023-01554-0",
       "tool_id": "featurecounts",
       "evidence_paragraph_sha256": "bed9893784bf97e8c78c0b3f7feb17b9da53d04caa203443ef281f36ca95b6e2",
-      "use_summary": "Generated gene counts with featureCounts in Subread 1.4.6-p4 against GENCODE v22 comprehensive GRCh38 after Trimmomatic and STAR 2.4.1a.",
-      "implementation_scope_note": "Typed pinned upstream adapter and native validation cover explicitly tested operations; historical-version and full-paper parity remain unvalidated. Legacy featureCounts paired -p semantics differ from Subread >=2.0.2. DESeq2 Wald testing and EnrichR are separate."
+      "use_summary": "Used featureCounts 1.4.6-p4 for RNA gene counts against GENCODE v22 comprehensive. The separate ATAC section reports 1.4.6 for counting reads in peaks.",
+      "implementation_scope_note": "The RNA and peak-count operations take supplied features and alignments. The article gives different version strings in the two sections. Their original command lines and study-wide counts remain unverified.",
+      "analysis_role": "Gene and peak counting",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 55,
+          "section": "Methods / ATAC-seq",
+          "paragraph_sha256": "9da5cf123f884f9c7a732f03d64e8a75cbd3ae28a3b3cda287b5eed08f511941",
+          "matched_text": "featureCounts"
+        }
+      ],
+      "source_role_qualification": {
+        "operation": "Gene and peak counting",
+        "reported_edition": "1.4.6-p4 (RNA); 1.4.6 (ATAC)",
+        "attribution": "reviewed study methods"
+      }
     },
     {
       "pmcid": "PMC11639091",
       "doi": "10.1016/j.ajhg.2024.10.019",
       "tool_id": "featurecounts",
       "evidence_paragraph_sha256": "519f224c8489e92e951812f943dfe4087329c8e8fff25bdb3bc55c6660c2f382",
-      "use_summary": "Counted genes/biotypes using featureCounts in Subread 2.0.3 after STAR 2.7.9a alignment with the stated GRCh38/Ensembl 105 reference.",
-      "implementation_scope_note": "Typed pinned upstream adapter and native validation cover explicitly tested operations; historical-version and full-paper parity remain unvalidated. A separate RSEM projection and aggregation generated another count matrix; do not merge the two quantifier provenances. Picard, dupRadar, RSeQC and Snakemake QC remain separate."
+      "use_summary": "Counted STAR alignments at the gene level with featureCounts from Subread 2.0.3. Separately, the study aggregated RSEM estimates. The released filtering notebook identifies RSEM expected counts as its input.",
+      "implementation_scope_note": "The original featureCounts edition was checked with human RNA-seq alignments. RSEM estimates, cohort QC and preprocessing remain distinct. The public code share contains downstream notebooks.",
+      "analysis_role": "Cartilage RNA-seq gene counting",
+      "supporting_evidence": [],
+      "source_role_qualification": {
+        "operation": "Cartilage RNA-seq gene counting",
+        "reported_edition": "2.0.3",
+        "attribution": "reviewed study methods"
+      }
     },
     {
       "pmcid": "PMC12805840",
@@ -2887,8 +2929,22 @@
       "doi": "10.1016/j.ajhg.2024.06.017",
       "tool_id": "featurecounts",
       "evidence_paragraph_sha256": "eec2cfcb8edf92f9ac6d6990c9b6cdf9a0e24c717ebeac983cead8e2839e59a3",
-      "use_summary": "Generated exon-based raw gene counts with featureCounts 2.0.0 for 60,617 genes and 4,778 samples after a Nextflow/STAR 2.7.3.a two-pass RNA-seq workflow.",
-      "implementation_scope_note": "Typed pinned upstream adapter and native validation cover explicitly tested operations; historical-version and full-paper parity remain unvalidated. Merged splice junctions, Ensembl 97 GRCh38 and STAR sjdbOverhang 75 belong to the alignment contract. This old version predates the modern separation of -p and --countReadPairs."
+      "use_summary": "Counted exonic reads at gene level with featureCounts 2.0.0. The study reports 60,617 genes and 4,778 samples and used assigned read depth during sample QC.",
+      "implementation_scope_note": "The released executable was compared on two public human RNA-seq alignments. The complete blood cohort and its downstream sample QC were outside that comparison.",
+      "analysis_role": "Human blood exonic read counting and sample QC",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 10,
+          "section": "Subjects and methods / Quality control of RNA-seq samples",
+          "paragraph_sha256": "4fb32fa5e20cf14774c6d46f8538007ec10ed7e76716f7d726d0891225f89bf2",
+          "matched_text": "featureCounts"
+        }
+      ],
+      "source_role_qualification": {
+        "operation": "Human blood exonic read counting and sample QC",
+        "reported_edition": "2.0.0",
+        "attribution": "reviewed study methods"
+      }
     },
     {
       "pmcid": "PMC13087474",
@@ -3152,8 +3208,15 @@
       "doi": "10.1038/s41586-023-06821-y",
       "tool_id": "subread-suite",
       "evidence_paragraph_sha256": "57c44a55cc007a9521bd21d67f94f8eebda2fe6ab80afe7fe9bbb5f9cb4a719a",
-      "use_summary": "Aligned Toxoplasma RNA-seq to ME49/ToxoDB49 with Subread 2.0.1 using -d 50 -D 600 --sortReadsByCoordinates before featureCounts.",
-      "implementation_scope_note": "The Subread aligner is a different executable and algorithm from HISAT2, STAR and the featureCounts counter; not implemented by those adapters."
+      "use_summary": "Attributed gene-level sequencing counts to featureCounts in the Subread distribution.",
+      "implementation_scope_note": "This record identifies the software distribution. It confers no additional family credit.",
+      "analysis_role": "Counting software attribution",
+      "supporting_evidence": [],
+      "source_role_qualification": {
+        "operation": "Counting software attribution",
+        "reported_edition": "2.0.1",
+        "attribution": "reviewed study methods"
+      }
     },
     {
       "pmcid": "PMC10703678",
@@ -43694,6 +43757,88 @@
       "implementation_scope_note": "The paper reports a custom dentate gyrus classifier. The linked Zenodo record returned HTTP 410 and the checked repository contains sequencing analyses. Obtain the classifier, labels and thresholds to reproduce this role.",
       "supporting_evidence": [],
       "study_code_evidence": "docs/literature/stardist/STUDY-SOURCES.json"
+    },
+    {
+      "pmcid": "PMC11754113",
+      "doi": "10.1038/s41586-024-08314-y",
+      "tool_id": "subread-suite",
+      "analysis_role": "RNA-seq gene counting",
+      "use_summary": "Used featureCounts from Subread 2.0.1 to count deduplicated alignments against GENCODE v41 basic.",
+      "implementation_scope_note": "Gene counting on supplied alignments is supported. Original UMI deduplication is upstream of this command.",
+      "evidence_paragraph_sha256": "d86fe889bf7856122a191a6dbe3b46502b83898d6070445a1be0d05c76e0d79f",
+      "supporting_evidence": [],
+      "source_role_qualification": {
+        "operation": "RNA-seq gene counting",
+        "reported_edition": "2.0.1",
+        "attribution": "reviewed study methods"
+      }
+    },
+    {
+      "pmcid": "PMC10703699",
+      "doi": "10.1038/s41588-023-01554-0",
+      "tool_id": "subread-suite",
+      "analysis_role": "Gene and peak counting",
+      "use_summary": "Used featureCounts 1.4.6-p4 for RNA gene counts against GENCODE v22 comprehensive. The separate ATAC section reports 1.4.6 for counting reads in peaks.",
+      "implementation_scope_note": "The RNA and peak-count operations take supplied features and alignments. The article gives different version strings in the two sections. Their original command lines and study-wide counts remain unverified.",
+      "evidence_paragraph_sha256": "bed9893784bf97e8c78c0b3f7feb17b9da53d04caa203443ef281f36ca95b6e2",
+      "supporting_evidence": [
+        {
+          "paragraph_index": 55,
+          "section": "Methods / ATAC-seq",
+          "paragraph_sha256": "9da5cf123f884f9c7a732f03d64e8a75cbd3ae28a3b3cda287b5eed08f511941",
+          "matched_text": "subread"
+        }
+      ],
+      "source_role_qualification": {
+        "operation": "Gene and peak counting",
+        "reported_edition": "1.4.6-p4 (RNA); 1.4.6 (ATAC)",
+        "attribution": "reviewed study methods"
+      }
+    },
+    {
+      "pmcid": "PMC11639091",
+      "doi": "10.1016/j.ajhg.2024.10.019",
+      "tool_id": "subread-suite",
+      "analysis_role": "Cartilage RNA-seq gene counting",
+      "use_summary": "Counted STAR alignments at the gene level with featureCounts from Subread 2.0.3. Separately, the study aggregated RSEM estimates. The released filtering notebook identifies RSEM expected counts as its input.",
+      "implementation_scope_note": "The original featureCounts edition was checked with human RNA-seq alignments. RSEM estimates, cohort QC and preprocessing remain distinct. The public code share contains downstream notebooks.",
+      "evidence_paragraph_sha256": "519f224c8489e92e951812f943dfe4087329c8e8fff25bdb3bc55c6660c2f382",
+      "supporting_evidence": [],
+      "source_role_qualification": {
+        "operation": "Cartilage RNA-seq gene counting",
+        "reported_edition": "2.0.3",
+        "attribution": "reviewed study methods"
+      }
+    },
+    {
+      "pmcid": "PMC12696504",
+      "doi": "10.1016/j.ajhg.2025.07.020",
+      "tool_id": "subread-suite",
+      "analysis_role": "Unique exonic gene-hit counting",
+      "use_summary": "Summarized uniquely mapped exonic reads to gene_id with Subread featureCounts 1.5.2. The released report describes strand-aware counting for strand-specific libraries. Eight deposited single-sample hit tables can be compared with the combined raw counts and two DESeq2 input matrices.",
+      "implementation_scope_note": "The original binary was tested for read and fragment units. Native merging uses all eight published hit tables. Original study BAMs, strand settings and the exact counting invocation were unavailable in the deposit.",
+      "evidence_paragraph_sha256": "01517774821f1b2b595af4e11306edaf2d8d84b7b27e4c8259c79df66d3df8e2",
+      "supporting_evidence": [],
+      "source_role_qualification": {
+        "operation": "Unique exonic gene-hit counting",
+        "reported_edition": "1.5.2",
+        "attribution": "reviewed study methods"
+      }
+    },
+    {
+      "pmcid": "PMC12696504",
+      "doi": "10.1016/j.ajhg.2025.07.020",
+      "tool_id": "featurecounts",
+      "analysis_role": "Unique exonic gene-hit counting",
+      "use_summary": "Summarized uniquely mapped exonic reads to gene_id with Subread featureCounts 1.5.2. The released report describes strand-aware counting for strand-specific libraries. Eight deposited single-sample hit tables can be compared with the combined raw counts and two DESeq2 input matrices.",
+      "implementation_scope_note": "The original binary was tested for read and fragment units. Native merging uses all eight published hit tables. Original study BAMs, strand settings and the exact counting invocation were unavailable in the deposit.",
+      "evidence_paragraph_sha256": "01517774821f1b2b595af4e11306edaf2d8d84b7b27e4c8259c79df66d3df8e2",
+      "supporting_evidence": [],
+      "source_role_qualification": {
+        "operation": "Unique exonic gene-hit counting",
+        "reported_edition": "1.5.2",
+        "attribution": "reviewed study methods"
+      }
     }
   ]
 }

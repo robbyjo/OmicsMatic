@@ -41,7 +41,7 @@ async function check() {
     }
     await page.locator('#coverage').selectOption(tool.implementation_status);
     await page.locator('#query').fill(tool.name);
-    const roleCount = Object.keys(roles).length;
+    const roleCount = tool.paper_count;
     const heading = tool.name+' ('+roleCount+(roleCount===1?' paper)':' papers)');
     assert.equal(await cards.getByRole('heading',{name:heading,exact:true}).count(),1);
     await page.locator('#coverage').selectOption('');

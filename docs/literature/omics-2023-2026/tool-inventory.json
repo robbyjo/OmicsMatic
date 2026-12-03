@@ -14497,8 +14497,8 @@
     "role": "Read assignment to genes/features",
     "current_coverage": "missing",
     "existing_source": null,
-    "coverage_note": "No equivalent workflow identified in the current source inventory.",
-    "paper_count": 15,
+    "coverage_note": "Historical Subread count profiles and a native gene-hit table merge are now available alongside the existing 2.1.1 workflow. Check the version, assay and units for each study.",
+    "paper_count": 16,
     "papers": [
       "P013",
       "P029",
@@ -14514,13 +14514,25 @@
       "P192",
       "P223",
       "P227",
+      "P228",
       "P237"
     ],
     "implementation_status": "upstream-adapter-validated",
-    "implementation_scope": "Subread featureCounts 2.1.1 typed gene/peak/junction meta-feature counting. Explicit single/paired and read/fragment units, per-sample strand, NH missing-tag policy, overlap/multimapping/fraction/primary/duplicate filters and exact dictionaries. Native GTF/SAF, union lengths, splice and TPM/RPKM/FPKM helpers; raw annotation retained upstream. --primary disables NH fractional weighting upstream and is prominently warned. No Rsubread/custom juncCounts API, UMI, EDASeq/DE or historical/full-paper parity",
+    "implementation_scope": "Subread featureCounts 2.1.1 typed gene/peak/junction meta-feature counting. Explicit single/paired and read/fragment units, per-sample strand, NH missing-tag policy, overlap/multimapping/fraction/primary/duplicate filters and exact dictionaries. Native GTF/SAF, union lengths, splice and TPM/RPKM/FPKM helpers; raw annotation retained upstream. --primary disables NH fractional weighting upstream and is prominently warned. No Rsubread/custom juncCounts API, UMI, EDASeq/DE or historical/full-paper parity Historical Subread count profiles and a native gene-hit table merge are now available alongside the existing 2.1.1 workflow. Check the version, assay and units for each study.",
     "implementation_source": "src/main/java/org/jlinalg/cli/FeatureCountsCli.java",
-    "validation_note": "Real official Windows 2.1.1 adapter recovered independent gene/peak/splice-junction counts, reads versus fragments, both strand directions, ambiguous/multimapping fractional allocations, primary-weighting behavior, duplicate filtering and multiple sample identities. Native union/splice/normalization fixtures and explicit zero/invalid input/runtime failures passed. Rsubread API and old-version workflows remain separate. See RNA_ALIGNMENT_COUNTING_WORKFLOWS.md; complete paper/version parity is unvalidated.",
-    "native_helper_source": "src/main/java/org/jlinalg/sequence/GeneFeatures.java"
+    "validation_note": "Real official Windows 2.1.1 adapter recovered independent gene/peak/splice-junction counts, reads versus fragments, both strand directions, ambiguous/multimapping fractional allocations, primary-weighting behavior, duplicate filtering and multiple sample identities. Native union/splice/normalization fixtures and explicit zero/invalid input/runtime failures passed. Rsubread API and old-version workflows remain separate. See RNA_ALIGNMENT_COUNTING_WORKFLOWS.md; complete paper/version parity is unvalidated. Older releases were checked against their original Linux executables and the native merge against published raw matrices.",
+    "native_helper_source": "src/main/java/org/jlinalg/sequence/GeneFeatures.java",
+    "source_role_qualification": "docs/literature/subread/FEATURECOUNTS-SOURCE-ROLES.json",
+    "historical_count_qualification": "docs/literature/subread/QUALIFICATION.json",
+    "paper_role_coverage": {
+      "P032": "Gene counting on supplied alignments is supported. Original UMI deduplication is upstream of this command.",
+      "P049": "The original edition operates on supplied alignments and annotation. The original BAMs and complete study flags were unavailable.",
+      "P089": "The release is supported for supplied-alignment gene counting. The software list gives no complete counting command.",
+      "P124": "The RNA and peak-count operations take supplied features and alignments. The article gives different version strings in the two sections. Their original command lines and study-wide counts remain unverified.",
+      "P182": "The original featureCounts edition was checked with human RNA-seq alignments. RSEM estimates, cohort QC and preprocessing remain distinct. The public code share contains downstream notebooks.",
+      "P227": "The released executable was compared on two public human RNA-seq alignments. The complete blood cohort and its downstream sample QC were outside that comparison.",
+      "P228": "The original binary was tested for read and fragment units. Native merging uses all eight published hit tables. Original study BAMs, strand settings and the exact counting invocation were unavailable in the deposit."
+    }
   },
   {
     "id": "king",
@@ -34187,19 +34199,34 @@
     "name": "Subread suite",
     "pattern": "(?<![A-Za-z0-9_])(?:(?-i:Subread|SubRead|subread-(?:align|buildindex)))(?![A-Za-z0-9_])",
     "role": "Named Subread suite or explicit Subread alignment/index program; distinguish counting-library attribution",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending.",
-    "paper_count": 3,
+    "current_coverage": "validated-family-alias",
+    "existing_source": "src/main/java/org/jlinalg/cli/FeatureCountsCli.java",
+    "coverage_note": "The Subread suite name identifies the featureCounts gene or peak counter in these five papers. The CLI supports historical counting editions and native merging of gene-hit tables.",
+    "paper_count": 5,
     "papers": [
+      "P032",
       "P050",
+      "P124",
       "P182",
       "P228"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "validated-family-alias",
+    "implementation_source": "src/main/java/org/jlinalg/cli/FeatureCountsCli.java",
+    "implementation_scope": "The Subread suite name identifies the featureCounts gene or peak counter in these five papers. The CLI supports historical counting editions and native merging of gene-hit tables.",
+    "validation_note": "The original gene counter was compared on human RNA-seq alignments. One study also supplied eight original hit tables for a direct comparison with its published matrices.",
+    "family_alias_of": "featurecounts",
+    "implementation_family_id": "featurecounts",
+    "upstream_family_credit_added": 0,
+    "native_family_credit_added": 0,
+    "source_role_qualification": "docs/literature/subread/SUBREAD-SUITE-SOURCE-ROLES.json",
+    "historical_count_qualification": "docs/literature/subread/QUALIFICATION.json",
+    "paper_role_coverage": {
+      "P032": "Gene counting on supplied alignments is supported. Original UMI deduplication is upstream of this command.",
+      "P050": "This record identifies the software distribution. It confers no additional family credit.",
+      "P124": "The RNA and peak-count operations take supplied features and alignments. The article gives different version strings in the two sections. Their original command lines and study-wide counts remain unverified.",
+      "P182": "The original featureCounts edition was checked with human RNA-seq alignments. RSEM estimates, cohort QC and preprocessing remain distinct. The public code share contains downstream notebooks.",
+      "P228": "The original binary was tested for read and fragment units. Native merging uses all eight published hit tables. Original study BAMs, strand settings and the exact counting invocation were unavailable in the deposit."
+    }
   },
   {
     "id": "scran",

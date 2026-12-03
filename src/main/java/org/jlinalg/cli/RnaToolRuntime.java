@@ -28,11 +28,18 @@ final class RnaToolRuntime {
         Unavailable(String message, Exception cause) { super(message,cause); }
     }
     RnaToolRuntime(Path home, String profile, Path directory, Map<String,Object> session) throws Exception {
+        this(home,profile,VERSIONS.get(profile),directory,session);
+    }
+    RnaToolRuntime(Path home, String profile,String edition,Path directory,Map<String,Object> session) throws Exception {
         this.home = home.toAbsolutePath().normalize(); this.profile = profile; this.session = session;
         try {
             if (!VERSIONS.containsKey(profile)) throw new IllegalArgumentException("Unknown RNA runtime");
+            boolean historical=!VERSIONS.get(profile).equals(edition);
+            if (historical && (!profile.equals("featurecounts") || !FeatureCountsCli.EDITIONS.contains(edition)))
+                throw new IllegalArgumentException("Unsupported "+profile+" edition "+edition);
             Path marker = this.home.resolve(".jlinalg-rna-aligner.json");
             if (Files.exists(marker) || RegenieRuntime.windows()) {
+                if (historical) throw new IOException("Use a native Linux installation of Subread "+edition);
                 var metadata = RegenieRuntime.object(marker);
                 if (!java.util.Objects.equals(metadata.get("identity"),ARCHIVES.get(profile)+":windows-x86_64:build-protocol-1")
                         || !(metadata.get("files") instanceof Map<?,?> files) || files.isEmpty() || !RegenieRuntime.windows()) throw new IOException("Managed runtime identity/platform differs from this adapter");
@@ -61,12 +68,12 @@ final class RnaToolRuntime {
             execute(List.of(program,profile.equals("featurecounts")?"-v":"--version"),directory,"version",null,30);
             String text = Files.readString(directory.resolve("version.log")).replace("\r\n","\n");
             boolean valid = switch (profile) {
-                case "featurecounts" -> text.strip().equals("featureCounts v2.1.1");
+                case "featurecounts" -> text.strip().equals("featureCounts v"+edition);
                 case "minimap2" -> text.strip().equals("2.31-r1302");
                 default -> text.lines().anyMatch(line -> line.endsWith(" version 2.2.3"));
             };
-            if (!valid) throw new IOException("Runtime version differs from "+VERSIONS.get(profile));
-            session.put("engine",profile); session.put("engine_version",VERSIONS.get(profile));
+            if (!valid) throw new IOException("Runtime version differs from "+edition);
+            session.put("engine",profile); session.put("engine_version",edition);
         } catch (IOException|IllegalArgumentException failure) {
             throw new Unavailable(profile+" unavailable or changed: "+failure.getMessage(),failure);
         }

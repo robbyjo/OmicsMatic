@@ -1,0 +1,181 @@
+{
+  "checked_papers": 250,
+  "named_papers": 16,
+  "papers": {
+    "P032": {
+      "pmcid": "PMC11754113",
+      "doi": "10.1038/s41586-024-08314-y",
+      "xml_sha256": "b69e9f3d24233ed51dabe954b63664dcbf8e15e7af5d419babb0018173e1ecb6",
+      "role": "RNA-seq gene counting",
+      "edition": "2.0.1",
+      "use_summary": "Used featureCounts from Subread 2.0.1 to count deduplicated alignments against GENCODE v41 basic.",
+      "scope": "Gene counting on supplied alignments is supported. Original UMI deduplication is upstream of this command.",
+      "primary": {
+        "paragraph_index": 40,
+        "section": "Methods / Bulk RNA-seq analysis",
+        "paragraph_sha256": "d86fe889bf7856122a191a6dbe3b46502b83898d6070445a1be0d05c76e0d79f",
+        "matched_text": "featureCounts"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 40,
+          "section": "Methods / Bulk RNA-seq analysis",
+          "paragraph_sha256": "d86fe889bf7856122a191a6dbe3b46502b83898d6070445a1be0d05c76e0d79f",
+          "matched_text": "featureCounts"
+        }
+      ]
+    },
+    "P049": {
+      "pmcid": "PMC13668678",
+      "doi": "10.1038/s41586-026-10981-y",
+      "xml_sha256": "732746565cfe445be1f1e2f1ce3b459964fc9f5ea28f7147c0b3a26f4f8d18c3",
+      "role": "RNA-seq gene-overlap counting",
+      "edition": "1.5.1",
+      "use_summary": "Counted alignments overlapping annotated mouse gene loci with featureCounts 1.5.1 before differential expression analysis.",
+      "scope": "The original edition operates on supplied alignments and annotation. The original BAMs and complete study flags were unavailable.",
+      "primary": {
+        "paragraph_index": 57,
+        "section": "Methods / Cell culture / RNA-seq analysis of neuronal Cfh-cKO cultures",
+        "paragraph_sha256": "97c437bfab311b1f7d3a64a6715c124c3193eb5a2c91869ae24abdf17c855313",
+        "matched_text": "featureCounts"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 57,
+          "section": "Methods / Cell culture / RNA-seq analysis of neuronal Cfh-cKO cultures",
+          "paragraph_sha256": "97c437bfab311b1f7d3a64a6715c124c3193eb5a2c91869ae24abdf17c855313",
+          "matched_text": "featureCounts"
+        }
+      ]
+    },
+    "P089": {
+      "pmcid": "PMC10703697",
+      "doi": "10.1038/s41588-023-01561-1",
+      "xml_sha256": "797f72ef972809efe0e2165df2e1b17c3e883e9ddbc7451c15e9573fa77fadd9",
+      "role": "RNA-seq gene quantification",
+      "edition": "2.0.0",
+      "use_summary": "The software methods name featureCounts 2.0.0 for measuring gene expression after STAR alignment.",
+      "scope": "The release is supported for supplied-alignment gene counting. The software list gives no complete counting command.",
+      "primary": {
+        "paragraph_index": 38,
+        "section": "Methods / Additional software used",
+        "paragraph_sha256": "08358f96726de9538e3090a1930de2e7f8cde49a900d080a918a5dbc06e159d8",
+        "matched_text": "FeatureCounts"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 38,
+          "section": "Methods / Additional software used",
+          "paragraph_sha256": "08358f96726de9538e3090a1930de2e7f8cde49a900d080a918a5dbc06e159d8",
+          "matched_text": "FeatureCounts"
+        }
+      ]
+    },
+    "P124": {
+      "pmcid": "PMC10703699",
+      "doi": "10.1038/s41588-023-01554-0",
+      "xml_sha256": "28ca67729ea914e96b6e7973efa90054a63834a5f18772413ad3708a2e1b172c",
+      "role": "Gene and peak counting",
+      "edition": "1.4.6-p4 (RNA); 1.4.6 (ATAC)",
+      "use_summary": "Used featureCounts 1.4.6-p4 for RNA gene counts against GENCODE v22 comprehensive. The separate ATAC section reports 1.4.6 for counting reads in peaks.",
+      "scope": "The RNA and peak-count operations take supplied features and alignments. The article gives different version strings in the two sections. Their original command lines and study-wide counts remain unverified.",
+      "primary": {
+        "paragraph_index": 53,
+        "section": "Methods / RNA sequencing",
+        "paragraph_sha256": "bed9893784bf97e8c78c0b3f7feb17b9da53d04caa203443ef281f36ca95b6e2",
+        "matched_text": "featureCounts"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 53,
+          "section": "Methods / RNA sequencing",
+          "paragraph_sha256": "bed9893784bf97e8c78c0b3f7feb17b9da53d04caa203443ef281f36ca95b6e2",
+          "matched_text": "featureCounts"
+        },
+        {
+          "paragraph_index": 55,
+          "section": "Methods / ATAC-seq",
+          "paragraph_sha256": "9da5cf123f884f9c7a732f03d64e8a75cbd3ae28a3b3cda287b5eed08f511941",
+          "matched_text": "featureCounts"
+        }
+      ]
+    },
+    "P182": {
+      "pmcid": "PMC11639091",
+      "doi": "10.1016/j.ajhg.2024.10.019",
+      "xml_sha256": "a341dce0f9805f735191516ad0178a8a44ec98248dba13a9941f0a2a8178224e",
+      "role": "Cartilage RNA-seq gene counting",
+      "edition": "2.0.3",
+      "use_summary": "Counted STAR alignments at the gene level with featureCounts from Subread 2.0.3. Separately, the study aggregated RSEM estimates. The released filtering notebook identifies RSEM expected counts as its input.",
+      "scope": "The original featureCounts edition was checked with human RNA-seq alignments. RSEM estimates, cohort QC and preprocessing remain distinct. The public code share contains downstream notebooks.",
+      "primary": {
+        "paragraph_index": 12,
+        "section": "Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing",
+        "paragraph_sha256": "519f224c8489e92e951812f943dfe4087329c8e8fff25bdb3bc55c6660c2f382",
+        "matched_text": "featureCounts"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 12,
+          "section": "Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing",
+          "paragraph_sha256": "519f224c8489e92e951812f943dfe4087329c8e8fff25bdb3bc55c6660c2f382",
+          "matched_text": "featureCounts"
+        }
+      ]
+    },
+    "P227": {
+      "pmcid": "PMC11339615",
+      "doi": "10.1016/j.ajhg.2024.06.017",
+      "xml_sha256": "13a02fb8730969fc33caee388001ecaad9df350a92c96439ca7db88ca49636f8",
+      "role": "Human blood exonic read counting and sample QC",
+      "edition": "2.0.0",
+      "use_summary": "Counted exonic reads at gene level with featureCounts 2.0.0. The study reports 60,617 genes and 4,778 samples and used assigned read depth during sample QC.",
+      "scope": "The released executable was compared on two public human RNA-seq alignments. The complete blood cohort and its downstream sample QC were outside that comparison.",
+      "primary": {
+        "paragraph_index": 9,
+        "section": "Subjects and methods / RNA-seq alignment",
+        "paragraph_sha256": "eec2cfcb8edf92f9ac6d6990c9b6cdf9a0e24c717ebeac983cead8e2839e59a3",
+        "matched_text": "featureCounts"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 9,
+          "section": "Subjects and methods / RNA-seq alignment",
+          "paragraph_sha256": "eec2cfcb8edf92f9ac6d6990c9b6cdf9a0e24c717ebeac983cead8e2839e59a3",
+          "matched_text": "featureCounts"
+        },
+        {
+          "paragraph_index": 10,
+          "section": "Subjects and methods / Quality control of RNA-seq samples",
+          "paragraph_sha256": "4fb32fa5e20cf14774c6d46f8538007ec10ed7e76716f7d726d0891225f89bf2",
+          "matched_text": "featureCounts"
+        }
+      ]
+    },
+    "P228": {
+      "pmcid": "PMC12696504",
+      "doi": "10.1016/j.ajhg.2025.07.020",
+      "xml_sha256": "c548343d1317fbd6fcf857ffcd429bb3b2cc4bdc89d0f77206c0589eb4c35ee2",
+      "role": "Unique exonic gene-hit counting",
+      "edition": "1.5.2",
+      "use_summary": "Summarized uniquely mapped exonic reads to gene_id with Subread featureCounts 1.5.2. The released report describes strand-aware counting for strand-specific libraries. Eight deposited single-sample hit tables can be compared with the combined raw counts and two DESeq2 input matrices.",
+      "scope": "The original binary was tested for read and fragment units. Native merging uses all eight published hit tables. Original study BAMs, strand settings and the exact counting invocation were unavailable in the deposit.",
+      "primary": {
+        "paragraph_index": 14,
+        "section": "Material and methods / Bulk RNA-seq and RT-qPCR",
+        "paragraph_sha256": "01517774821f1b2b595af4e11306edaf2d8d84b7b27e4c8259c79df66d3df8e2",
+        "matched_text": "feature Counts"
+      },
+      "paragraphs": [
+        {
+          "paragraph_index": 14,
+          "section": "Material and methods / Bulk RNA-seq and RT-qPCR",
+          "paragraph_sha256": "01517774821f1b2b595af4e11306edaf2d8d84b7b27e4c8259c79df66d3df8e2",
+          "matched_text": "feature Counts"
+        }
+      ]
+    }
+  },
+  "census": "docs/literature/subread/CENSUS.json",
+  "study_evidence": "docs/literature/subread/QUALIFICATION.json"
+}

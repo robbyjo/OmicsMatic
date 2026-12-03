@@ -19,24 +19,27 @@ import org.jlinalg.sequence.ExpressionNormalization;
 import org.jlinalg.sequence.GeneFeatures;
 import static org.jlinalg.cli.FollowupSupport.*;
 
-/** Typed featureCounts 2.1.1 counting plus native annotation/normalization helpers. */
+/** Typed featureCounts counting plus native annotation/normalization helpers. */
 final class FeatureCountsCli {
+    static final List<String> EDITIONS = List.of("1.4.6", "1.4.6-p4", "1.5.1", "1.5.2", "2.0.0", "2.0.1", "2.0.3", "2.1.1");
     private FeatureCountsCli() { }
     private static final Set<String> BASE = Set.of("method","out");
     private static final Set<String> ANNOTATION = Set.of("annotation","format","feature-type","group-attribute");
-    private static final Set<String> COUNT = Set.of("home","inputs","library","unit","nh-policy","multimapping","overlap","fraction","primary-only","ignore-duplicates","mapq","min-overlap","overlap-fraction","feature-overlap-fraction","split","junctions","reference","both-ends","exclude-chimeric","check-distance","min-fragment","max-fragment","long-reads","threads","timeout");
+    private static final Set<String> COUNT = Set.of("home","edition","inputs","library","unit","nh-policy","multimapping","overlap","fraction","primary-only","ignore-duplicates","mapq","min-overlap","overlap-fraction","feature-overlap-fraction","split","junctions","reference","both-ends","exclude-chimeric","check-distance","min-fragment","max-fragment","long-reads","threads","timeout");
     private record Sample(String id, Path alignment, int strand) { }
     static int run(String[] args, PrintStream output, PrintStream error) {
         if (Arrays.asList(args).contains("--help")) { output.println(help()); return 0; }
         try {
             var allowed = new HashSet<>(BASE); allowed.addAll(ANNOTATION); allowed.addAll(COUNT); allowed.addAll(Set.of("minimum-intron","counts","normalization","library-units"));
             var o = options(args,allowed); String method = required(o,"method");
-            if (!Set.of("count","annotation","splice-sites","normalize").contains(method)) throw new IllegalArgumentException("Unknown feature-counts method");
+            if (!Set.of("count","merge","annotation","splice-sites","normalize").contains(method)) throw new IllegalArgumentException("Unknown feature-counts method");
             var applicable = new HashSet<>(BASE);
             if (method.equals("normalize")) applicable.addAll(Set.of("counts","normalization","library-units"));
+            else if (method.equals("merge")) applicable.add("inputs");
             else { applicable.addAll(ANNOTATION); applicable.add("reference"); if (method.equals("count")) applicable.addAll(COUNT); if (method.equals("splice-sites")) applicable.add("minimum-intron"); }
             for (String key : o.keySet()) if (!applicable.contains(key)) throw new IllegalArgumentException("--"+key+" does not apply to "+method);
             if (method.equals("count")) validateOptions(o);
+            else if (method.equals("merge")) required(o,"inputs");
             else if (method.equals("normalize")) { required(o,"counts"); required(o,"normalization"); }
             else { required(o,"annotation"); required(o,"reference"); }
             int[] code = {0};
@@ -45,6 +48,7 @@ final class FeatureCountsCli {
                 session.put("scope","Raw meta-feature counts or explicitly requested native helpers. Gene union lengths are genomic, not inferred transcript effective lengths; no UMI deduplication, differential expression, automatic strand inference or Rsubread API parity.");
                 try {
                     if (method.equals("count")) count(o,dir,manifest,session,warnings);
+                    else if (method.equals("merge")) FeatureCountsMerge.run(Path.of(required(o,"inputs")),dir,manifest);
                     else if (method.equals("normalize")) normalize(o,dir,manifest);
                     else annotation(o,method,dir,manifest);
                     warnings.addAll(RnaToolRuntime.warnings(dir)); manifest.put("analysis_status",warnings.isEmpty()?"completed":"completed-with-warnings");
@@ -52,7 +56,7 @@ final class FeatureCountsCli {
                 } catch (Exception failure) {
                     code[0] = failure instanceof RnaToolRuntime.Unavailable?3:2; manifest.put("analysis_status",code[0]==3?"skipped-dependency-unavailable":"failed"); manifest.put("error",String.valueOf(failure.getMessage()));
                     RnaToolRuntime.quarantine(dir);
-                    Files.writeString(dir.resolve("WARNINGS.md"),"# "+(code[0]==3?"ANALYSIS SKIPPED - FEATURECOUNTS UNAVAILABLE":"COUNTING / ANNOTATION FAILED")+"\n\n"+failure.getMessage()+"\n\nRequired action: "+(code[0]==3?RnaToolRuntime.setup("featurecounts"):"Correct the named input/option cause and inspect retained native logs. Rerun to a new output directory.")+" Partial artifacts are retained under partial/; no successful counts/results table is published.\n");
+                    Files.writeString(dir.resolve("WARNINGS.md"),"# "+(code[0]==3?"ANALYSIS SKIPPED - FEATURECOUNTS UNAVAILABLE":"COUNTING / ANNOTATION FAILED")+"\n\n"+failure.getMessage()+"\n\nRequired action: "+(code[0]==3?setup(o):"Correct the named input/option cause and inspect retained native logs. Rerun to a new output directory.")+" Partial artifacts are retained under partial/; no successful counts/results table is published.\n");
                 }
                 session.put("warnings",warnings); Files.writeString(dir.resolve("session.yaml"),new org.yaml.snakeyaml.Yaml().dump(session));
                 Files.writeString(dir.resolve("analysis-status.json"),RegenieRuntime.json(Map.of("status",manifest.get("analysis_status")))+"\n");
@@ -61,9 +65,15 @@ final class FeatureCountsCli {
             if (code[0]==0) output.println("Feature/count operation completed: "+o.get("out")); return code[0];
         } catch (Exception failure) { error.println("jlinalg: "+failure.getMessage()); return 2; }
     }
+    private static String edition(Map<String,String> o) { return o.getOrDefault("edition",RnaToolRuntime.VERSIONS.get("featurecounts")); }
+    private static String setup(Map<String,String> o) {
+        if (edition(o).equals("2.1.1")) return RnaToolRuntime.setup("featurecounts");
+        return "Install Subread "+edition(o)+" on a permitted Linux x86_64 system using tools/literature/subread/install.py and supply --home. If installation is unavailable, skip the analysis.";
+    }
     private static void validateOptions(Map<String,String> o) {
         for (String key : List.of("home","inputs","annotation","library","unit")) required(o,key);
         String library=required(o,"library"),unit=required(o,"unit");
+        if (!EDITIONS.contains(edition(o))) throw new IllegalArgumentException("Select a supported Subread release: "+String.join(", ", EDITIONS));
         if (!Set.of("single","paired").contains(library) || !Set.of("reads","fragments").contains(unit) || library.equals("single")&&unit.equals("fragments")) throw new IllegalArgumentException("Require library single|paired and unit reads|fragments; fragments require paired data");
         if (!Set.of("require","assume-unique").contains(o.getOrDefault("nh-policy","require"))) throw new IllegalArgumentException("nh-policy must be require or assume-unique");
         if (!Set.of("exclude","include").contains(o.getOrDefault("multimapping","exclude")) || !Set.of("unique","all","largest").contains(o.getOrDefault("overlap","unique")) || !Set.of("all","split","non-split").contains(o.getOrDefault("split","all"))) throw new IllegalArgumentException("Invalid multimapping, overlap or split policy");
@@ -138,7 +148,11 @@ final class FeatureCountsCli {
         session.put("input_"+sample.id(),Map.of("records",records,"mapped_records",mapped,"mapped_without_nh",missing,"strand",sample.strand())); return dict;
     }
     private static void count(Map<String,String> o,Path dir,Map<String,Object> manifest,Map<String,Object> session,List<String> warnings) throws Exception {
-        var runtime=new RnaToolRuntime(Path.of(required(o,"home")),"featurecounts",dir,session);
+        String edition=edition(o);
+        boolean early=edition.startsWith("1.4.");
+        boolean singleStrandOption=edition.startsWith("1.");
+        boolean separatePairOption=edition.equals("2.0.3") || edition.equals("2.1.1");
+        var runtime=new RnaToolRuntime(Path.of(required(o,"home")),"featurecounts",edition,dir,session);
         Path input=RnaToolRuntime.file(required(o,"inputs")),source=RnaToolRuntime.file(required(o,"annotation"));
         var hashes=new LinkedHashMap<Path,String>(); hashes.put(input,hash(input)); hashes.put(source,hash(source));
         var samples=samples(input); Map<String,Long> dictionary=null;
@@ -148,17 +162,38 @@ final class FeatureCountsCli {
             if (dictionary==null) dictionary=d; else if (!dictionary.equals(d)) throw new IOException("Input alignments have different exact reference names/lengths");
         }
         var annotation=load(o,dictionary); GeneFeatures.writeSaf(annotation,dir.resolve("features.saf"));
-        var command=new ArrayList<>(List.of(runtime.binary("featureCounts"),"-F",o.getOrDefault("format","GTF"),"-a",source.toString(),"-o",dir.resolve("raw-counts.tsv").toString(),"-T",Integer.toString(integer(o,"threads",1,1,64)),"-s",String.join(",",samples.stream().map(s->Integer.toString(s.strand())).toList()),"-Q",Integer.toString(integer(o,"mapq",0,0,255)),"--minOverlap",Integer.toString(integer(o,"min-overlap",1,1,10_000_000)),"--fracOverlap",Double.toString(number(o,"overlap-fraction",0)),"--fracOverlapFeature",Double.toString(number(o,"feature-overlap-fraction",0)),"--tmpDir",dir.toString()));
+        double featureFraction=number(o,"feature-overlap-fraction",0);
+        if (singleStrandOption && (featureFraction != 0 || bool(o,"long-reads",false) || o.getOrDefault("feature-type","exon").contains(",")))
+            throw new IOException("Subread "+edition+" supports one feature type per call and lacks feature-fraction and long-read options");
+        if (!separatePairOption && o.get("unit").equals("reads") && (bool(o,"both-ends",false)||bool(o,"exclude-chimeric",false)||bool(o,"check-distance",false)))
+            throw new IOException("Subread "+edition+" applies paired filters only during fragment counting");
+        if (early && (number(o,"overlap-fraction",0)!=0 || bool(o,"junctions",false) || o.getOrDefault("overlap","unique").equals("largest") || o.getOrDefault("split","all").equals("non-split")))
+            throw new IOException("Subread "+edition+" lacks the requested overlap, junction, or non-split option");
+        if (early && bool(o,"fraction",false) && (edition.equals("1.4.6") || !o.getOrDefault("multimapping","exclude").equals("include") || o.getOrDefault("overlap","unique").equals("all")))
+            throw new IOException("Subread 1.4.6 has no fractional mode. The p4 release supports fractional multi-mapping with unique feature assignment.");
+        var strands=samples.stream().map(s->Integer.toString(s.strand())).toList();
+        if (singleStrandOption && new HashSet<>(strands).size()>1)
+            throw new IOException("Subread "+edition+" accepts one strand setting per invocation. Count each strand group separately and combine the hit tables with --method merge");
+        String strand=singleStrandOption?strands.get(0):String.join(",",strands);
+        var command=new ArrayList<>(List.of(runtime.binary("featureCounts"),"-F",o.getOrDefault("format","GTF"),"-a",source.toString(),"-o",dir.resolve("raw-counts.tsv").toString(),"-T",Integer.toString(integer(o,"threads",1,1,64)),"-s",strand,"-Q",Integer.toString(integer(o,"mapq",0,0,255))));
+        int minOverlap=integer(o,"min-overlap",1,1,10_000_000);
+        if (minOverlap!=1) command.addAll(List.of(early?"--minReadOverlap":"--minOverlap",Integer.toString(minOverlap)));
+        double overlapFraction=number(o,"overlap-fraction",0);
+        if (overlapFraction!=0) command.addAll(List.of("--fracOverlap",Double.toString(overlapFraction)));
+        if (featureFraction!=0) command.addAll(List.of("--fracOverlapFeature",Double.toString(featureFraction)));
+        if (!early && !edition.equals("1.5.1")) command.addAll(List.of("--tmpDir",dir.toString()));
         // Keep the original GTF for upstream junction/transcript annotation; SAF is an audit export.
         if (o.getOrDefault("format","GTF").equals("GTF")) command.addAll(List.of("-t",o.getOrDefault("feature-type","exon"),"-g",o.getOrDefault("group-attribute","gene_id")));
         // -p alone has not counted fragments since Subread 2.0.2.
-        if (o.get("library").equals("paired")) command.add("-p"); if (o.get("unit").equals("fragments")) command.add("--countReadPairs");
+        boolean fragments=o.get("unit").equals("fragments");
+        if (separatePairOption?o.get("library").equals("paired"):fragments) command.add("-p");
+        if (separatePairOption && fragments) command.add("--countReadPairs");
         if (o.getOrDefault("multimapping","exclude").equals("include")) command.add("-M");
-        if (bool(o,"primary-only",false)&&bool(o,"fraction",false)&&o.getOrDefault("multimapping","exclude").equals("include")) warnings.add("PRIMARY/FRACTION POLICY: upstream Subread 2.1.1 disables NH-based fractional weighting with --primary; retained primary alignments receive whole mapping weight. Fractional allocation across overlapping meta-features still applies with -O.");
+        if (edition.equals("2.1.1")&&bool(o,"primary-only",false)&&bool(o,"fraction",false)&&o.getOrDefault("multimapping","exclude").equals("include")) warnings.add("PRIMARY/FRACTION POLICY: upstream Subread 2.1.1 disables NH-based fractional weighting with --primary; retained primary alignments receive whole mapping weight. Fractional allocation across overlapping meta-features still applies with -O.");
         if (o.getOrDefault("overlap","unique").equals("all")) command.add("-O"); if (o.getOrDefault("overlap","unique").equals("largest")) command.add("--largestOverlap");
         for (var entry:Map.of("fraction","--fraction","primary-only","--primary","ignore-duplicates","--ignoreDup","junctions","-J","both-ends","-B","exclude-chimeric","-C","long-reads","-L").entrySet()) if (bool(o,entry.getKey(),false)) command.add(entry.getValue());
         if (bool(o,"check-distance",false)) command.addAll(List.of("-P","-d",o.getOrDefault("min-fragment","50"),"-D",o.getOrDefault("max-fragment","600")));
-        String split=o.getOrDefault("split","all"); if (!split.equals("all")) command.add(split.equals("split")?"--splitOnly":"--nonSplitOnly");
+        String split=o.getOrDefault("split","all"); if (!split.equals("all")) command.add(early?"--countSplitAlignmentsOnly":split.equals("split")?"--splitOnly":"--nonSplitOnly");
         if (o.containsKey("reference")) {
             Path reference=RnaToolRuntime.file(o.get("reference")); hashes.put(reference,hash(reference));
             if (!RnaToolRuntime.dictionary(reference).equals(dictionary)) throw new IOException("Junction FASTA dictionary differs from the alignments"); command.addAll(List.of("-G",reference.toString()));
@@ -170,7 +205,7 @@ final class FeatureCountsCli {
         if (bool(o,"junctions",false)) {
             Path junctions=dir.resolve("raw-counts.tsv.jcounts");
             if (!Files.isRegularFile(junctions)) throw new IOException("Upstream omitted requested junction counts");
-            parseJunctions(junctions,dir.resolve("junction-counts.tsv"),samples,dictionary);
+            parseJunctions(junctions,dir.resolve("junction-counts.tsv"),samples,dictionary,edition);
             session.put("junction_table","raw-counts.tsv.jcounts; upstream coordinates/strand and sample columns retained");
         }
         manifest.put("source_sha256",stringHashes(hashes)); session.put("library",o.get("library")); session.put("count_unit",o.get("unit")); session.put("meta_features",annotation.unionLengths().size());
@@ -210,23 +245,26 @@ final class FeatureCountsCli {
         }
         if (!seen.contains("Assigned")) throw new IOException("Summary omits Assigned units"); var header=new ArrayList<>(List.of("status")); samples.forEach(s->header.add(s.id())); table(output,header,rows);
     }
-    private static void parseJunctions(Path input,Path output,List<Sample> samples,Map<String,Long> dictionary) throws IOException {
+    private static void parseJunctions(Path input,Path output,List<Sample> samples,Map<String,Long> dictionary,String edition) throws IOException {
         var rows=new ArrayList<String[]>(); String[] header;
         try (var reader=Files.newBufferedReader(input)) {
             String line=reader.readLine(); if (line==null) throw new IOException("Missing junction header"); header=line.split("\t",-1);
             String prefix="Gene_SP1\tGene_SP2\tTranscript\tStatus\tDonor\tAcceptor\tChr_SP1\tLocation_SP1\tStrand_SP1\tChr_SP2\tLocation_SP2\tStrand_SP2\tNearestExonBoundary_SP1\tNearestExonBoundary_SP2";
-            if (header.length!=14+samples.size()||!String.join("\t",Arrays.copyOf(header,14)).equals(prefix)) throw new IOException("Unexpected Subread 2.1.1 junction header");
-            verifySampleColumns(header,14,samples);
+            boolean current=edition.equals("2.1.1");
+            if (!current) prefix="PrimaryGene\tSecondaryGenes\tSite1_chr\tSite1_location\tSite1_strand\tSite2_chr\tSite2_location\tSite2_strand";
+            int offset=current?14:8;
+            if (header.length!=offset+samples.size()||!String.join("\t",Arrays.copyOf(header,offset)).equals(prefix)) throw new IOException("Unexpected Subread "+edition+" junction header");
+            verifySampleColumns(header,offset,samples);
             while ((line=reader.readLine())!=null) {
                 String[] f=line.split("\t",-1); if (f.length!=header.length) throw new IOException("Invalid junction columns");
-                for (int col:List.of(6,9)) {
+                for (int col:current?List.of(6,9):List.of(2,5)) {
                     Long length=dictionary.get(f[col]); long p=Long.parseLong(f[col+1]);
                     if (length==null||p<1||p>length||!Set.of("+","-","NA",".").contains(f[col+2])) throw new IOException("Junction differs from the exact reference/strand contract");
                 }
-                for (int i=14;i<f.length;i++) value(f[i]); rows.add(f);
+                for (int i=offset;i<f.length;i++) value(f[i]); rows.add(f);
             }
         }
-        for (int i=0;i<samples.size();i++) header[14+i]=samples.get(i).id(); table(output,List.of(header),rows);
+        for (int i=0;i<samples.size();i++) header[header.length-samples.size()+i]=samples.get(i).id(); table(output,List.of(header),rows);
     }
     private static double value(String text) throws IOException {
         try { double x=Double.parseDouble(text); if (!Double.isFinite(x)||x<0) throw new NumberFormatException(); return x; }
@@ -256,8 +294,11 @@ final class FeatureCountsCli {
     }
     private static Map<String,String> stringHashes(Map<Path,String> hashes) { var result=new LinkedHashMap<String,String>(); hashes.forEach((p,h)->result.put(p.toString(),h)); return result; }
     static String help() { return """
-        feature-counts --method count|annotation|splice-sites|normalize --out NEW_DIR
-        count: --home HOME (bin/featureCounts 2.1.1) --inputs samples.tsv --annotation FILE
+        feature-counts --method count|merge|annotation|splice-sites|normalize --out NEW_DIR
+        merge: --inputs tables.tsv. Tab-separated header: sample, table, column. Select each sample
+          by its literal upstream count column. The output counts.tsv retains raw values, sample
+          order and gene union lengths. All selected tables must cover the same gene annotations.
+        count: --home HOME --edition 1.4.6|1.4.6-p4|1.5.1|1.5.2|2.0.0|2.0.1|2.0.3|2.1.1 (default 2.1.1) --inputs samples.tsv --annotation FILE
           --library single|paired --unit reads|fragments. Inputs exact TSV header:
           sample<TAB>alignment<TAB>strand (0 unstranded, 1 same, 2 reverse); relative SAM/BAM
           paths resolve beside the TSV. Explicit library units prevent the post-2.0.2 -p ambiguity.

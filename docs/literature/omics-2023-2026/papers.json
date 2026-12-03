@@ -12681,19 +12681,25 @@
       {
         "tool_id": "featurecounts",
         "tool": "featureCounts",
-        "analysis_role": "Read assignment to genes/features",
+        "analysis_role": "RNA-seq gene counting",
         "evidence_section": "Methods / Bulk RNA-seq analysis",
         "evidence_paragraph_index": 40,
         "matched_text": "featureCounts",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "d86fe889bf7856122a191a6dbe3b46502b83898d6070445a1be0d05c76e0d79f",
-        "use_summary": "Counted RNA-seq gene alignments with featureCounts in Subread 2.0.1 against GENCODE v41 basic, after Cutadapt/seqtk/STAR and UMI-tools 1.0.1 deduplication.",
+        "use_summary": "Used featureCounts from Subread 2.0.1 to count deduplicated alignments against GENCODE v41 basic.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754113/ (section: Methods / Bulk RNA-seq analysis)",
-        "implementation_scope_note": "Typed pinned upstream adapter and native validation cover explicitly tested operations; historical-version and full-paper parity remain unvalidated. The prior UMI deduplication must be explicit; featureCounts does not perform it. DESeq2 donor adjustment and subsequent enrichment are separate."
+        "implementation_scope_note": "Gene counting on supplied alignments is supported. Original UMI deduplication is upstream of this command.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "operation": "RNA-seq gene counting",
+          "reported_edition": "2.0.1",
+          "attribution": "reviewed study methods"
+        }
       },
       {
         "tool_id": "genomicranges",
@@ -13114,6 +13120,29 @@
         "use_summary": "Aligned adapter/quality-trimmed bulk RNA-seq reads to GRCh38 with STAR 2.7.10a before UMI-tools counting/deduplication and featureCounts quantification using GENCODE v41.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754113/ (section: Methods / Bulk RNA-seq analysis)",
         "implementation_scope_note": "Alignment/index validation is separate from the UMI-tools/featureCounts/DESeq2 workflow. STAR built-in GeneCounts does not establish featureCounts or UMI-deduplication equivalence."
+      },
+      {
+        "tool_id": "subread-suite",
+        "tool": "Subread suite",
+        "extraction_score": null,
+        "version_reported_near_name": null,
+        "analysis_role": "RNA-seq gene counting",
+        "use_summary": "Used featureCounts from Subread 2.0.1 to count deduplicated alignments against GENCODE v41 basic.",
+        "implementation_scope_note": "Gene counting on supplied alignments is supported. Original UMI deduplication is upstream of this command.",
+        "evidence_paragraph_sha256": "d86fe889bf7856122a191a6dbe3b46502b83898d6070445a1be0d05c76e0d79f",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "operation": "RNA-seq gene counting",
+          "reported_edition": "2.0.1",
+          "attribution": "reviewed study methods"
+        },
+        "evidence_paragraph_index": 40,
+        "evidence_section": "Methods / Bulk RNA-seq analysis",
+        "matched_text": "subread",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754113/ (section: Methods / Bulk RNA-seq analysis)",
+        "usage_context": "analysis-method-description",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census"
       },
       {
         "tool_id": "umi-tools",
@@ -20151,19 +20180,25 @@
       {
         "tool_id": "featurecounts",
         "tool": "featureCounts",
-        "analysis_role": "Read assignment to genes/features",
+        "analysis_role": "RNA-seq gene-overlap counting",
         "evidence_section": "Methods / Cell culture / RNA-seq analysis of neuronal Cfh-cKO cultures",
         "evidence_paragraph_index": 57,
         "matched_text": "featureCounts",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "1.5.1",
-        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "97c437bfab311b1f7d3a64a6715c124c3193eb5a2c91869ae24abdf17c855313",
-        "use_summary": "Generated mouse mm10 gene-overlap counts using featureCounts 1.5.1 after STAR 2.5.2b alignment.",
+        "use_summary": "Counted alignments overlapping annotated mouse gene loci with featureCounts 1.5.1 before differential expression analysis.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668678/ (section: Methods / Cell culture / RNA-seq analysis of neuronal Cfh-cKO cultures)",
-        "implementation_scope_note": "Typed pinned upstream adapter and native validation cover explicitly tested operations; historical-version and full-paper parity remain unvalidated. A stranded library description does not establish the exact featureCounts -s option. DESeq2, biomaRt, AUCell and enrichment remain separate."
+        "implementation_scope_note": "The original edition operates on supplied alignments and annotation. The original BAMs and complete study flags were unavailable.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "operation": "RNA-seq gene-overlap counting",
+          "reported_edition": "1.5.1",
+          "attribution": "reviewed study methods"
+        }
       },
       {
         "tool_id": "gsea",
@@ -20981,19 +21016,25 @@
       {
         "tool_id": "subread-suite",
         "tool": "Subread suite",
-        "analysis_role": "Named Subread suite or explicit Subread alignment/index program; distinguish counting-library attribution",
+        "analysis_role": "Counting software attribution",
         "evidence_section": "Methods / RNA-seq and sequence alignment",
         "evidence_paragraph_index": 45,
         "matched_text": "Subread",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "2.0.1",
-        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "57c44a55cc007a9521bd21d67f94f8eebda2fe6ab80afe7fe9bbb5f9cb4a719a",
-        "use_summary": "Aligned Toxoplasma RNA-seq to ME49/ToxoDB49 with Subread 2.0.1 using -d 50 -D 600 --sortReadsByCoordinates before featureCounts.",
+        "use_summary": "Attributed gene-level sequencing counts to featureCounts in the Subread distribution.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10781626/ (section: Methods / RNA-seq and sequence alignment)",
-        "implementation_scope_note": "The Subread aligner is a different executable and algorithm from HISAT2, STAR and the featureCounts counter; not implemented by those adapters."
+        "implementation_scope_note": "This record identifies the software distribution. It confers no additional family credit.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "operation": "Counting software attribution",
+          "reported_edition": "2.0.1",
+          "attribution": "reviewed study methods"
+        }
       },
       {
         "tool_id": "tpmcalculator",
@@ -37466,19 +37507,25 @@
       {
         "tool_id": "featurecounts",
         "tool": "featureCounts",
-        "analysis_role": "Read assignment to genes/features",
+        "analysis_role": "RNA-seq gene quantification",
         "evidence_section": "Methods / Additional software used",
         "evidence_paragraph_index": 38,
         "matched_text": "FeatureCounts",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "2.0.0",
-        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "08358f96726de9538e3090a1930de2e7f8cde49a900d080a918a5dbc06e159d8",
-        "use_summary": "Reported FeatureCounts 2.0.0 for read quantification alongside STAR 2.7.3a in the study software methods.",
+        "use_summary": "The software methods name featureCounts 2.0.0 for measuring gene expression after STAR alignment.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703697/ (section: Methods / Additional software used)",
-        "implementation_scope_note": "Typed pinned upstream adapter and native validation cover explicitly tested operations; historical-version and full-paper parity remain unvalidated. The paragraph lists software; exact annotation, strand, units and counting filters are unspecified. Do not infer all settings from the STAR version or neighboring software list."
+        "implementation_scope_note": "The release is supported for supplied-alignment gene counting. The software list gives no complete counting command.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "operation": "RNA-seq gene quantification",
+          "reported_edition": "2.0.0",
+          "attribution": "reviewed study methods"
+        }
       },
       {
         "tool_id": "igv",
@@ -52751,19 +52798,32 @@
       {
         "tool_id": "featurecounts",
         "tool": "featureCounts",
-        "analysis_role": "Read assignment to genes/features",
+        "analysis_role": "Gene and peak counting",
         "evidence_section": "Methods / RNA sequencing",
         "evidence_paragraph_index": 53,
         "matched_text": "featureCounts",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "bed9893784bf97e8c78c0b3f7feb17b9da53d04caa203443ef281f36ca95b6e2",
-        "use_summary": "Generated gene counts with featureCounts in Subread 1.4.6-p4 against GENCODE v22 comprehensive GRCh38 after Trimmomatic and STAR 2.4.1a.",
+        "use_summary": "Used featureCounts 1.4.6-p4 for RNA gene counts against GENCODE v22 comprehensive. The separate ATAC section reports 1.4.6 for counting reads in peaks.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703699/ (section: Methods / RNA sequencing)",
-        "implementation_scope_note": "Typed pinned upstream adapter and native validation cover explicitly tested operations; historical-version and full-paper parity remain unvalidated. Legacy featureCounts paired -p semantics differ from Subread >=2.0.2. DESeq2 Wald testing and EnrichR are separate."
+        "implementation_scope_note": "The RNA and peak-count operations take supplied features and alignments. The article gives different version strings in the two sections. Their original command lines and study-wide counts remain unverified.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 55,
+            "section": "Methods / ATAC-seq",
+            "paragraph_sha256": "9da5cf123f884f9c7a732f03d64e8a75cbd3ae28a3b3cda287b5eed08f511941",
+            "matched_text": "featureCounts"
+          }
+        ],
+        "source_role_qualification": {
+          "operation": "Gene and peak counting",
+          "reported_edition": "1.4.6-p4 (RNA); 1.4.6 (ATAC)",
+          "attribution": "reviewed study methods"
+        }
       },
       {
         "tool_id": "homer",
@@ -52875,6 +52935,36 @@
         "exact_author_settings_established": false,
         "author_runtime_executed": false,
         "whole_paper_reproduced": false
+      },
+      {
+        "tool_id": "subread-suite",
+        "tool": "Subread suite",
+        "extraction_score": null,
+        "version_reported_near_name": null,
+        "analysis_role": "Gene and peak counting",
+        "use_summary": "Used featureCounts 1.4.6-p4 for RNA gene counts against GENCODE v22 comprehensive. The separate ATAC section reports 1.4.6 for counting reads in peaks.",
+        "implementation_scope_note": "The RNA and peak-count operations take supplied features and alignments. The article gives different version strings in the two sections. Their original command lines and study-wide counts remain unverified.",
+        "evidence_paragraph_sha256": "bed9893784bf97e8c78c0b3f7feb17b9da53d04caa203443ef281f36ca95b6e2",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 55,
+            "section": "Methods / ATAC-seq",
+            "paragraph_sha256": "9da5cf123f884f9c7a732f03d64e8a75cbd3ae28a3b3cda287b5eed08f511941",
+            "matched_text": "subread"
+          }
+        ],
+        "source_role_qualification": {
+          "operation": "Gene and peak counting",
+          "reported_edition": "1.4.6-p4 (RNA); 1.4.6 (ATAC)",
+          "attribution": "reviewed study methods"
+        },
+        "evidence_paragraph_index": 53,
+        "evidence_section": "Methods / RNA sequencing",
+        "matched_text": "subread",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703699/ (section: Methods / RNA sequencing)",
+        "usage_context": "analysis-method-description",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census"
       },
       {
         "tool_id": "trimmomatic",
@@ -74241,19 +74331,25 @@
       {
         "tool_id": "featurecounts",
         "tool": "featureCounts",
-        "analysis_role": "Read assignment to genes/features",
+        "analysis_role": "Cartilage RNA-seq gene counting",
         "evidence_section": "Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing",
         "evidence_paragraph_index": 12,
         "matched_text": "featureCounts",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "519f224c8489e92e951812f943dfe4087329c8e8fff25bdb3bc55c6660c2f382",
-        "use_summary": "Counted genes/biotypes using featureCounts in Subread 2.0.3 after STAR 2.7.9a alignment with the stated GRCh38/Ensembl 105 reference.",
+        "use_summary": "Counted STAR alignments at the gene level with featureCounts from Subread 2.0.3. Separately, the study aggregated RSEM estimates. The released filtering notebook identifies RSEM expected counts as its input.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11639091/ (section: Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing)",
-        "implementation_scope_note": "Typed pinned upstream adapter and native validation cover explicitly tested operations; historical-version and full-paper parity remain unvalidated. A separate RSEM projection and aggregation generated another count matrix; do not merge the two quantifier provenances. Picard, dupRadar, RSeQC and Snakemake QC remain separate."
+        "implementation_scope_note": "The original featureCounts edition was checked with human RNA-seq alignments. RSEM estimates, cohort QC and preprocessing remain distinct. The public code share contains downstream notebooks.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "operation": "Cartilage RNA-seq gene counting",
+          "reported_edition": "2.0.3",
+          "attribution": "reviewed study methods"
+        }
       },
       {
         "tool_id": "fgsea",
@@ -74625,18 +74721,25 @@
       {
         "tool_id": "subread-suite",
         "tool": "Subread suite",
-        "analysis_role": "Named Subread suite or explicit Subread alignment/index program; distinguish counting-library attribution",
+        "analysis_role": "Cartilage RNA-seq gene counting",
         "evidence_section": "Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing",
         "evidence_paragraph_index": 12,
         "matched_text": "Subread",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "519f224c8489e92e951812f943dfe4087329c8e8fff25bdb3bc55c6660c2f382",
-        "use_summary": "Named Subread suite or explicit Subread alignment/index program; distinguish counting-library attribution.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11639091/ (section: Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing)"
+        "use_summary": "Counted STAR alignments at the gene level with featureCounts from Subread 2.0.3. Separately, the study aggregated RSEM estimates. The released filtering notebook identifies RSEM expected counts as its input.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11639091/ (section: Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing)",
+        "implementation_scope_note": "The original featureCounts edition was checked with human RNA-seq alignments. RSEM estimates, cohort QC and preprocessing remain distinct. The public code share contains downstream notebooks.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "operation": "Cartilage RNA-seq gene counting",
+          "reported_edition": "2.0.3",
+          "attribution": "reviewed study methods"
+        }
       },
       {
         "tool_id": "twosamplemr",
@@ -90019,19 +90122,32 @@
       {
         "tool_id": "featurecounts",
         "tool": "featureCounts",
-        "analysis_role": "Read assignment to genes/features",
+        "analysis_role": "Human blood exonic read counting and sample QC",
         "evidence_section": "Subjects and methods / RNA-seq alignment",
         "evidence_paragraph_index": 9,
         "matched_text": "featureCounts",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "2.0.0",
-        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "eec2cfcb8edf92f9ac6d6990c9b6cdf9a0e24c717ebeac983cead8e2839e59a3",
-        "use_summary": "Generated exon-based raw gene counts with featureCounts 2.0.0 for 60,617 genes and 4,778 samples after a Nextflow/STAR 2.7.3.a two-pass RNA-seq workflow.",
+        "use_summary": "Counted exonic reads at gene level with featureCounts 2.0.0. The study reports 60,617 genes and 4,778 samples and used assigned read depth during sample QC.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339615/ (section: Subjects and methods / RNA-seq alignment)",
-        "implementation_scope_note": "Typed pinned upstream adapter and native validation cover explicitly tested operations; historical-version and full-paper parity remain unvalidated. Merged splice junctions, Ensembl 97 GRCh38 and STAR sjdbOverhang 75 belong to the alignment contract. This old version predates the modern separation of -p and --countReadPairs."
+        "implementation_scope_note": "The released executable was compared on two public human RNA-seq alignments. The complete blood cohort and its downstream sample QC were outside that comparison.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 10,
+            "section": "Subjects and methods / Quality control of RNA-seq samples",
+            "paragraph_sha256": "4fb32fa5e20cf14774c6d46f8538007ec10ed7e76716f7d726d0891225f89bf2",
+            "matched_text": "featureCounts"
+          }
+        ],
+        "source_role_qualification": {
+          "operation": "Human blood exonic read counting and sample QC",
+          "reported_edition": "2.0.0",
+          "attribution": "reviewed study methods"
+        }
       },
       {
         "tool_id": "gatk",
@@ -90663,6 +90779,29 @@
         }
       },
       {
+        "tool_id": "featurecounts",
+        "tool": "featureCounts",
+        "extraction_score": null,
+        "version_reported_near_name": null,
+        "analysis_role": "Unique exonic gene-hit counting",
+        "use_summary": "Summarized uniquely mapped exonic reads to gene_id with Subread featureCounts 1.5.2. The released report describes strand-aware counting for strand-specific libraries. Eight deposited single-sample hit tables can be compared with the combined raw counts and two DESeq2 input matrices.",
+        "implementation_scope_note": "The original binary was tested for read and fragment units. Native merging uses all eight published hit tables. Original study BAMs, strand settings and the exact counting invocation were unavailable in the deposit.",
+        "evidence_paragraph_sha256": "01517774821f1b2b595af4e11306edaf2d8d84b7b27e4c8259c79df66d3df8e2",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "operation": "Unique exonic gene-hit counting",
+          "reported_edition": "1.5.2",
+          "attribution": "reviewed study methods"
+        },
+        "evidence_paragraph_index": 14,
+        "evidence_section": "Material and methods / Bulk RNA-seq and RT-qPCR",
+        "matched_text": "feature Counts",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696504/ (section: Material and methods / Bulk RNA-seq and RT-qPCR)",
+        "usage_context": "analysis-method-description",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census"
+      },
+      {
         "tool_id": "fgsea",
         "tool": "fgsea",
         "analysis_role": "Fast ranked gene-set enrichment",
@@ -90991,18 +91130,25 @@
       {
         "tool_id": "subread-suite",
         "tool": "Subread suite",
-        "analysis_role": "Named Subread suite or explicit Subread alignment/index program; distinguish counting-library attribution",
+        "analysis_role": "Unique exonic gene-hit counting",
         "evidence_section": "Material and methods / Bulk RNA-seq and RT-qPCR",
         "evidence_paragraph_index": 14,
         "matched_text": "Subread",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "01517774821f1b2b595af4e11306edaf2d8d84b7b27e4c8259c79df66d3df8e2",
-        "use_summary": "Named Subread suite or explicit Subread alignment/index program; distinguish counting-library attribution.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696504/ (section: Material and methods / Bulk RNA-seq and RT-qPCR)"
+        "use_summary": "Summarized uniquely mapped exonic reads to gene_id with Subread featureCounts 1.5.2. The released report describes strand-aware counting for strand-specific libraries. Eight deposited single-sample hit tables can be compared with the combined raw counts and two DESeq2 input matrices.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696504/ (section: Material and methods / Bulk RNA-seq and RT-qPCR)",
+        "implementation_scope_note": "The original binary was tested for read and fragment units. Native merging uses all eight published hit tables. Original study BAMs, strand settings and the exact counting invocation were unavailable in the deposit.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "operation": "Unique exonic gene-hit counting",
+          "reported_edition": "1.5.2",
+          "attribution": "reviewed study methods"
+        }
       },
       {
         "tool_id": "umap",

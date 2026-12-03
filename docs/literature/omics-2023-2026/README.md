@@ -1,3 +1,17 @@
+# Subread featureCounts historical releases and gene-hit tables
+
+250 papers · 222 validated tool families (42 native, 180 upstream) · 2,390 reviewed uses · 395 pending uses · 224 missing labels.
+
+The Subread suite name identifies the featureCounts gene or peak counter in these five papers. The CLI supports historical counting editions and native merging of gene-hit tables.
+
+**Warnings and required actions**
+
+Read WARNINGS.md. Select the reported edition, identify the counting unit and specify strand explicitly. The authors' combined raw table omits 92 ERCC controls present in their individual hit tables.
+
+[Command and comparison results](../../subread-counts.md)
+
+---
+
 # FINEMAP locus searches and QTL consensus
 
 250 papers · 222 validated tool families (42 native, 180 upstream) · 2,385 reviewed uses · 397 pending uses · 225 missing labels.

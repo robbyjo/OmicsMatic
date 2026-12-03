@@ -1,3 +1,17 @@
+# Subread featureCounts historical releases and gene-hit tables
+
+250 papers · 222 validated tool families (42 native, 180 upstream) · 2,390 reviewed uses · 395 pending uses · 224 missing labels.
+
+The Subread suite name identifies the featureCounts gene or peak counter in these five papers. The CLI supports historical counting editions and native merging of gene-hit tables.
+
+**Warnings and required actions**
+
+Read WARNINGS.md. Select the reported edition, identify the counting unit and specify strand explicitly. The authors' combined raw table omits 92 ERCC controls present in their individual hit tables.
+
+[Command and comparison results](../../subread-counts.md)
+
+---
+
 # FINEMAP locus searches and QTL consensus
 
 250 papers · 222 validated tool families (42 native, 180 upstream) · 2,385 reviewed uses · 397 pending uses · 225 missing labels.
@@ -1496,6 +1510,7 @@ Nature · 2024-12-11 · [DOI](https://doi.org/10.1038/s41586-024-08314-y) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| Subread suite | Used featureCounts from Subread 2.0.1 to count deduplicated alignments against GENCODE v41 basic. | Methods / Bulk RNA-seq analysis |
 | bcl2fastq | Generated CUT&RUN FASTQ files with bcl2fastq 2.19 and the explicit --minimum-trimmed-read-length 8 setting. | Methods / CUT&RUN analysis |
 | BEDTools | The authors converted paired BAM reads to BEDPE, filtered same-chromosome short pairs and used genomecov -bg to generate input tracks for SEACR. | Methods / CUT&RUN analysis |
 | Bowtie 2 | Short-read alignment. | Methods / CUT&RUN analysis |
@@ -1507,7 +1522,7 @@ Nature · 2024-12-11 · [DOI](https://doi.org/10.1038/s41586-024-08314-y) · [Pr
 | deepTools | Used deepTools3.5.5 computeMatrix scale-regions with3kb upstream/downstream,5kb scaled gene bodies and skipZeros, followed by plotProfile perGroup, on scaled STAT5A ChIP-seq bigWigs and expressed-gene BED regions. | Methods / CUT&RUN and ChIP–seq visualization |
 | DESeq2 | Used DESeq2 1.32.0 for donor-adjusted RNA/ADT pseudobulk perturbation comparisons. Separate uses include bulk RNA-seq with size factors estimated across all samples, CUT&RUN mark differences and size-factor-scaled tracks, and variance stabilization for activation-gene selection before GSVA scoring. | Methods / Perturb-seq analysis |
 | FastQC | Sequencing read quality assessment. | Methods / Bulk RNA-seq analysis |
-| featureCounts | Counted RNA-seq gene alignments with featureCounts in Subread 2.0.1 against GENCODE v41 basic, after Cutadapt/seqtk/STAR and UMI-tools 1.0.1 deduplication. | Methods / Bulk RNA-seq analysis |
+| featureCounts | Used featureCounts from Subread 2.0.1 to count deduplicated alignments against GENCODE v41 basic. | Methods / Bulk RNA-seq analysis |
 | GenomicRanges | Genomic-range containers and overlap operations in R. | Methods / CUT&RUN analysis |
 | GSVA | Per-sample gene-set activity scoring. | Methods / MED12 CAR activation scoring |
 | Harmony | Harmony corrected donor-associated variability after PCA of normalized RNA and antibody-derived tag data. | Methods / Perturb-seq analysis |
@@ -1861,7 +1876,7 @@ Nature · 2026-09-02 · [DOI](https://doi.org/10.1038/s41586-026-10981-y) · [Pr
 | Cell Ranger | Generated sample count matrices with Cell Ranger v7.0.1 against human GRCh38-2020-A, including exonic and intronic reads. | Methods / Human tissue / Data preprocessing and quality control |
 | clusterProfiler | Used GSEA of ranked healthy-control cluster markers against top-50 marker sets from three reference retinal datasets for cell annotation. Separately used 4.12.6 for biological-theme enrichment of pseudobulk DEGs and GO analysis of six resilience/susceptibility expression modules. | Methods / Human tissue / Clustering and cell type annotation |
 | DESeq2 | Reported DESeq2 1.44 for human retinal pseudobulk comparisons. Additional calls compared resilient/susceptible RGC groups, normalized and regularized-log-transformed five bootstrap populations of 100 nuclei for resilience regression, reanalyzed EAE mouse RNA-seq and analyzed neuronal Cfh-knockout cultures. | Methods / Human tissue / Differential gene expression analysis |
-| featureCounts | Generated mouse mm10 gene-overlap counts using featureCounts 1.5.1 after STAR 2.5.2b alignment. | Methods / Cell culture / RNA-seq analysis of neuronal Cfh-cKO cultures |
+| featureCounts | Counted alignments overlapping annotated mouse gene loci with featureCounts 1.5.1 before differential expression analysis. | Methods / Cell culture / RNA-seq analysis of neuronal Cfh-cKO cultures |
 | GSEA | Ranked gene-set enrichment. | Methods / Human tissue / Clustering and cell type annotation |
 | Leiden | Grouped observations into communities using a neighborhood graph. | Methods / Human tissue / Data preprocessing and quality control |
 | scDblFinder | Single-cell doublet detection. | Methods / Human tissue / Data preprocessing and quality control |
@@ -1892,7 +1907,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06821-y) · [Pr
 | nf-core | Reusable sequencing analysis pipelines. | Methods / ChIP coupled with Illumina sequencing / Library preparation, sequencing and data analysis (Arraystar) |
 | Picard | Attributed duplicate processing and merged BAMs to Picard within an nf-core workflow. | Methods / ATAC–seq |
 | SAMtools | The methods describe conversion of SAM alignments to BAM and sorting, naming 1.4 and 1.4.1 in the same paragraph. | Methods / Nanopore direct RNA-seq |
-| Subread suite | Aligned Toxoplasma RNA-seq to ME49/ToxoDB49 with Subread 2.0.1 using -d 50 -D 600 --sortReadsByCoordinates before featureCounts. | Methods / RNA-seq and sequence alignment |
+| Subread suite | Attributed gene-level sequencing counts to featureCounts in the Subread distribution. | Methods / RNA-seq and sequence alignment |
 | TPMCalculator | Expression-count and TPM normalization workflow. | Methods / RNA-seq and sequence alignment |
 | UCSC bedGraphToBigWig | Sorted MACS2 ChIP-seq pileup bedGraph with sort -k1,1 -k2,2n, then converted it with BedGraphToBigWig for genome-browser visualization and downstream deepTools gene-centred analysis. | Methods / ChIP coupled with Illumina sequencing / Library preparation, sequencing and data analysis (Arraystar) |
 
@@ -2619,7 +2634,7 @@ Nature Genetics · 2023-12-04 · [DOI](https://doi.org/10.1038/s41588-023-01561-
 | BWA | BWA mapped cleaned whole-genome reads to hg38. SAMtools then sorted the alignments by coordinate. | Methods / Preprocessing of WGS data |
 | clusterProfiler | Used clusterProfiler for gene set enrichment analysis in the study’s additional-software workflow. | Methods / Additional software used |
 | fastp | Used fastp v0.23 for WGS preprocessing, removing adapters and reads with over 40% Q<15 bases, then retaining clean reads of at least 45 bp before BWA/SAMtools/Picard. | Methods / Preprocessing of WGS data |
-| featureCounts | Reported FeatureCounts 2.0.0 for read quantification alongside STAR 2.7.3a in the study software methods. | Methods / Additional software used |
+| featureCounts | The software methods name featureCounts 2.0.0 for measuring gene expression after STAR alignment. | Methods / Additional software used |
 | Integrative Genomics Viewer (IGV) | Manually screened default-filtered Manta structural-variant calls involving BCL2 and MYC using Integrative Genomics Viewer v2.7.2. | Methods / Structural variant (SV) identification |
 | Manta | Structural variant detection. | Methods / Structural variant (SV) identification |
 | Picard | Marked duplicates in coordinate-sorted, human-aligned reads to prepare BAMs for mutation identification. | Methods / Preprocessing of WGS data |
@@ -3362,6 +3377,7 @@ Nature Genetics · 2023-11-09 · [DOI](https://doi.org/10.1038/s41588-023-01554-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| Subread suite | Used featureCounts 1.4.6-p4 for RNA gene counts against GENCODE v22 comprehensive. The separate ATAC section reports 1.4.6 for counting reads in peaks. | Methods / RNA sequencing |
 | BEDTools | The authors used bedtools2 intersect to remove alignments overlapping ENCODE hg38 blacklist intervals before Picard duplicate removal. | Methods / ATAC-seq |
 | Bowtie 2 | Short-read alignment. | Methods / Processing gRNA sequencing and gRNA analysis for FACS-based screens |
 | Cell Ranger | Processed/demultiplexed scRNA-seq and generated transcript and guide-RNA UMI counts per cell barcode using CellRanger v6.0.1. | Methods / Processing and analyzing scRNA-seq |
@@ -3371,7 +3387,7 @@ Nature Genetics · 2023-11-09 · [DOI](https://doi.org/10.1038/s41588-023-01554-
 | DoubletFinder | Single-cell doublet detection. | Methods / Processing and analyzing scRNA-seq |
 | Enrichr | Gene-set enrichment. | Methods / Processing and analyzing scRNA-seq |
 | FastQC | Sequencing read quality assessment. | Methods / ATAC-seq |
-| featureCounts | Generated gene counts with featureCounts in Subread 1.4.6-p4 against GENCODE v22 comprehensive GRCh38 after Trimmomatic and STAR 2.4.1a. | Methods / RNA sequencing |
+| featureCounts | Used featureCounts 1.4.6-p4 for RNA gene counts against GENCODE v22 comprehensive. The separate ATAC section reports 1.4.6 for counting reads in peaks. | Methods / RNA sequencing |
 | HOMER | Used HOMER 4.11 to identify TF-binding motifs associated with chromatin-accessibility changes in BATF3-overexpressing versus control CD8 T cells. | Methods / ATAC-seq |
 | MACS | Called ATAC narrow peaks with MACS2 and retained reported adjusted-P values at most 0.001, merged calls across samples, and used peak counts for DESeq2 differential analysis and annotation. | Methods / ATAC-seq |
 | Picard | Excluded duplicate reads with MarkDuplicates after removal of alignments overlapping the ENCODE blacklist. | Methods / ATAC-seq |
@@ -4448,7 +4464,7 @@ American Journal of Human Genetics · 2024-11-22 · [DOI](https://doi.org/10.101
 | dupRadar | RNA-seq duplication and expression-dependent duplicate QC. | Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing |
 | edgeR | Count-based differential expression analysis. | Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing |
 | Enrichr | Gene-set enrichment. | Methods / Enrichment analyses |
-| featureCounts | Counted genes/biotypes using featureCounts in Subread 2.0.3 after STAR 2.7.9a alignment with the stated GRCh38/Ensembl 105 reference. | Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing |
+| featureCounts | Counted STAR alignments at the gene level with featureCounts from Subread 2.0.3. Separately, the study aggregated RSEM estimates. The released filtering notebook identifies RSEM expected counts as its input. | Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing |
 | fgsea | Performed fgsea on differential-expression genes ranked by log2 fold-change effect size, using Reactome/Hallmark resources, set sizes 10–1,500 and FDR-adjusted P below 0.05. | Methods / Enrichment analyses |
 | LDSC | Used for SNP heritability estimation; annotation-stratified genetic enrichment. | Methods / Functional characterization of co-expression modules |
 | limma | Linear modelling and empirical-Bayes differential analysis. | Methods / Power estimation of differential gene expression between osteoarthritis cartilage tissue grades |
@@ -4463,7 +4479,7 @@ American Journal of Human Genetics · 2024-11-22 · [DOI](https://doi.org/10.101
 | Snakemake | Analysis workflow execution. | Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing |
 | SoupX | Estimated and removed cell-free mRNA from Cell Ranger count matrices using SoupX1.3.0 before Seurat analysis. | Methods / scRNA-seq of fetal tissues and preprocessing |
 | STAR | Splice-aware bulk RNA read alignment and optional raw gene counts. | Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing |
-| Subread suite | Named Subread suite or explicit Subread alignment/index program; distinguish counting-library attribution. | Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing |
+| Subread suite | Counted STAR alignments at the gene level with featureCounts from Subread 2.0.3. Separately, the study aggregated RSEM estimates. The released filtering notebook identifies RSEM expected counts as its input. | Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing |
 | TwoSampleMR | Instrument harmonization and two-sample Mendelian randomization. | Methods / Causal inference analysis |
 | UMAP | Produced an exploratory low-dimensional representation of the measured profiles. | Methods / scRNA-seq data from osteoarthritis cartilage |
 | voom | Mean-variance weights for expression linear models. | Methods / Power estimation of differential gene expression between osteoarthritis cartilage tissue grades |
@@ -5262,7 +5278,7 @@ American Journal of Human Genetics · 2024-07-24 · [DOI](https://doi.org/10.101
 | BWA | BWA MEM aligned paired-end whole-genome reads to GRCh38 with decoy sequences (HS38DH) before GATK variant calling. | Subjects and methods / WGS |
 | CADD | Variant deleteriousness annotation. | Subjects and methods / SV properties |
 | FastQC | Sequencing read quality assessment. | Subjects and methods / RNA-seq alignment |
-| featureCounts | Generated exon-based raw gene counts with featureCounts 2.0.0 for 60,617 genes and 4,778 samples after a Nextflow/STAR 2.7.3.a two-pass RNA-seq workflow. | Subjects and methods / RNA-seq alignment |
+| featureCounts | Counted exonic reads at gene level with featureCounts 2.0.0. The study reports 60,617 genes and 4,778 samples and used assigned read depth during sample QC. | Subjects and methods / RNA-seq alignment |
 | GATK | Variant discovery and recalibration. | Subjects and methods / WGS |
 | g:Profiler | Functional gene-set enrichment. | Subjects and methods / Gene-level features |
 | Nextflow | Used the linked rna_seq_interval_5591 Nextflow workflow for RNA-seq QC, STAR and Salmon alignment. Describes FastQC0.11.8, STAR2.7.3a with GRCh38/Ensembl97 and sjdbOverhang75, pooled-junction two-pass alignment and featureCounts2.0.0 exon read counts. | Subjects and methods / RNA-seq alignment |
@@ -5280,6 +5296,7 @@ American Journal of Human Genetics · 2025-08-28 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| featureCounts | Summarized uniquely mapped exonic reads to gene_id with Subread featureCounts 1.5.2. The released report describes strand-aware counting for strand-specific libraries. Eight deposited single-sample hit tables can be compared with the combined raw counts and two DESeq2 input matrices. | Material and methods / Bulk RNA-seq and RT-qPCR |
 | Harmony | After SCTransform normalization, the authors integrated individual samples with the HarmonyIntegration method. The first 15 PCs were used for UMAP. | Material and methods / snRNA-seq and data analysis |
 | bcl2fastq | Converted NovaSeq BCL data to FASTQ and demultiplexed paired-end RNA-seq with bcl2fastq 2.20, allowing one index mismatch. | Material and methods / Bulk RNA-seq and RT-qPCR |
 | Bowtie 2 | Short-read alignment. | Material and methods / Hi-C and data analysis |
@@ -5299,7 +5316,7 @@ American Journal of Human Genetics · 2025-08-28 · [DOI](https://doi.org/10.101
 | scVelo | RNA velocity analysis. | Material and methods / snRNA-seq and data analysis |
 | Seurat | Single-cell QC, normalization, integration, clustering or annotation. | Material and methods / snRNA-seq and data analysis |
 | STAR | Splice-aware bulk RNA read alignment and optional raw gene counts. | Material and methods / Bulk RNA-seq and RT-qPCR |
-| Subread suite | Named Subread suite or explicit Subread alignment/index program; distinguish counting-library attribution. | Material and methods / Bulk RNA-seq and RT-qPCR |
+| Subread suite | Summarized uniquely mapped exonic reads to gene_id with Subread featureCounts 1.5.2. The released report describes strand-aware counting for strand-specific libraries. Eight deposited single-sample hit tables can be compared with the combined raw counts and two DESeq2 input matrices. | Material and methods / Bulk RNA-seq and RT-qPCR |
 | UMAP | Produced an exploratory low-dimensional representation of the measured profiles. | Material and methods / snRNA-seq and data analysis |
 | velocyto | Spliced/unspliced counting and RNA velocity. | Material and methods / snRNA-seq and data analysis |
 

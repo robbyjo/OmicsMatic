@@ -1,3 +1,17 @@
+# Subread featureCounts historical releases and gene-hit tables
+
+250 papers · 222 validated tool families (42 native, 180 upstream) · 2,390 reviewed uses · 395 pending uses · 224 missing labels.
+
+The Subread suite name identifies the featureCounts gene or peak counter in these five papers. The CLI supports historical counting editions and native merging of gene-hit tables.
+
+**Warnings and required actions**
+
+Read WARNINGS.md. Select the reported edition, identify the counting unit and specify strand explicitly. The authors' combined raw table omits 92 ERCC controls present in their individual hit tables.
+
+[Command and comparison results](../../subread-counts.md)
+
+---
+
 # FINEMAP locus searches and QTL consensus
 
 250 papers · 222 validated tool families (42 native, 180 upstream) · 2,385 reviewed uses · 397 pending uses · 225 missing labels.
@@ -939,7 +953,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | limma | 16 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |
 | SAIGE | 16 | upstream-adapter-validated | SAIGE has a bounded original PLINK single-association integration; SAIGE-GENE and Meta-SAIGE remain missing. Nineteen reviewed roles distinguish 16 SAIGE, 2 SAIGE-GENE(+) and 1 Meta-SAIGE uses; P147 published-summary reuse is retained. Direct association, framework reuse, gene tests, LD and external-summary reuse remain distinct. An admitted runtime and explicit installer now support original unmodified SAIGE 1.5.2/R4.5.2 typed development sparse-grm and fit-null operations. Sparse/full GRM, quantitative IRNT, 22 LOCO models and categorical variance-ratio fitting are validated; PLINK single association is now validated; BGEN/VCF, gene/conditional/LD and Meta-SAIGE project analyses must still be skipped. Read SAIGE_NUMERICAL_FINDINGS.md, SAIGE_ASSOCIATION_WORKFLOWS.md and saige-numerical-validation.json for current scope. The separate native unrelated-select component in candidate 9786ba29 requires only Java. It applies explicit phenotype eligibility, ties and complete additive-GRM graph assertions. Its result is maximal, not guaranteed largest; it does not calculate a GRM, fit SAIGE or run association tests. |
 | AlphaFold | 15 | existing-lookup | Scope limited to the existing adapter, lookup or export; upstream software is not bundled. |
-| featureCounts | 15 | upstream-adapter-validated | Subread featureCounts 2.1.1 typed gene/peak/junction meta-feature counting. Explicit single/paired and read/fragment units, per-sample strand, NH missing-tag policy, overlap/multimapping/fraction/primary/duplicate filters and exact dictionaries. Native GTF/SAF, union lengths, splice and TPM/RPKM/FPKM helpers; raw annotation retained upstream. --primary disables NH fractional weighting upstream and is prominently warned. No Rsubread/custom juncCounts API, UMI, EDASeq/DE or historical/full-paper parity |
+| featureCounts | 16 | upstream-adapter-validated | Subread featureCounts 2.1.1 typed gene/peak/junction meta-feature counting. Explicit single/paired and read/fragment units, per-sample strand, NH missing-tag policy, overlap/multimapping/fraction/primary/duplicate filters and exact dictionaries. Native GTF/SAF, union lengths, splice and TPM/RPKM/FPKM helpers; raw annotation retained upstream. --primary disables NH fractional weighting upstream and is prominently warned. No Rsubread/custom juncCounts API, UMI, EDASeq/DE or historical/full-paper parity Historical Subread count profiles and a native gene-hit table merge are now available alongside the existing 2.1.1 workflow. Check the version, assay and units for each study. |
 | KING | 15 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |
 | PEER | 15 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |
 | minimap2 | 15 | upstream-adapter-validated | minimap2 2.31-r1302 explicit ONT/HiFi/splice/sr/assembly presets, canonical FASTQ SAM or FASTA/FASTQ PAF, secondary/MD/cs/eqx and noncanonical/minimum-DP-score options. Native exact PAF/CIGAR/query geometry and complete primary name/mate/base/quality audits. MD overrides cs upstream; smaller split indexes require both tags disabled. Target-span BED includes introns. No SV/variant calling, paftools, assembly filtering, old-version or full-paper parity |
@@ -1082,7 +1096,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | Bismark | 3 | missing | No equivalent workflow identified in the current source inventory. |
 | scDblFinder | 3 | missing | No equivalent workflow identified in the current source inventory. |
 | Cluster-Buster | 3 | missing | Individually identified in primary Methods during completeness review; scientific role, resource-only use and runtime requirements must be checked per paper; integration pending. |
-| Subread suite | 3 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
+| Subread suite | 5 | validated-family-alias | The Subread suite name identifies the featureCounts gene or peak counter in these five papers. The CLI supports historical counting editions and native merging of gene-hit tables. |
 | scran | 3 | missing | No equivalent workflow identified in the current source inventory. |
 | SHAP | 3 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
 | SyRI | 3 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
