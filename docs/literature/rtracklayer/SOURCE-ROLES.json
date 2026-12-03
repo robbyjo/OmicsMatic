@@ -1,0 +1,81 @@
+{
+  "checked_papers": 250,
+  "tools": {
+    "rtracklayer": {
+      "P032": {
+        "doi": "10.1038/s41586-024-08314-y",
+        "pmcid": "PMC11754113",
+        "xml_sha256": "b69e9f3d24233ed51dabe954b63664dcbf8e15e7af5d419babb0018173e1ecb6",
+        "edition": "1.62.0",
+        "use_summary": "Imported spike-in-scaled RNA polymerase II CTD BigWigs for pausing analysis and read scaled tracks for visualization with ggplot2.",
+        "scope": "Qualified interval import and the track input to the pausing workflow. Smoothing, plots and upstream spike-in normalization are separate.",
+        "paragraphs": [
+          {
+            "section": "Methods / Polymerase pausing analysis",
+            "paragraph_index": 54,
+            "matched_text": "Rtracklayer",
+            "paragraph_sha256": "c6546d912164c231559ca416d74c043737b033a573bf3ba8f0c412d323334a8c"
+          },
+          {
+            "section": "Methods / CUT&RUN and ChIP–seq visualization",
+            "paragraph_index": 55,
+            "matched_text": "rtracklayer",
+            "paragraph_sha256": "359c147f35924074b573e5aa4b763b658697598f0536d11ea394a13b8862332f"
+          }
+        ],
+        "primary": {
+          "section": "Methods / Polymerase pausing analysis",
+          "paragraph_index": 54,
+          "matched_text": "Rtracklayer",
+          "paragraph_sha256": "c6546d912164c231559ca416d74c043737b033a573bf3ba8f0c412d323334a8c"
+        }
+      },
+      "P094": {
+        "doi": "10.1038/s41588-026-02748-y",
+        "pmcid": "PMC13649600",
+        "xml_sha256": "ebd1e6a9559b288607109df25a9ef952fa78b93f938a81cb3f954c7678a8af35",
+        "edition": "unreported",
+        "use_summary": "Converted regulatory and association coordinates to hg38 with liftOver. The authors’ White facial GWAS notebook retains one-result SNPs and left-joins by rsID.",
+        "scope": "Checked original split, reverse and absent mappings, plus the notebook join on public White study SNPs. The exact package version, historical chain bytes and the authors’ filtered input tables are unreported or unavailable.",
+        "paragraphs": [
+          {
+            "section": "Methods / Downstream multi-omic analysis and visualizations",
+            "paragraph_index": 35,
+            "matched_text": "rtracklayer",
+            "paragraph_sha256": "8d8039d76f85ce3a753874fa3ddad5534ac0dcad00f3e609d59aef0dcd83cc74"
+          }
+        ],
+        "primary": {
+          "section": "Methods / Downstream multi-omic analysis and visualizations",
+          "paragraph_index": 35,
+          "matched_text": "rtracklayer",
+          "paragraph_sha256": "8d8039d76f85ce3a753874fa3ddad5534ac0dcad00f3e609d59aef0dcd83cc74"
+        }
+      }
+    },
+    "genomicalignments": {
+      "P032": {
+        "doi": "10.1038/s41586-024-08314-y",
+        "pmcid": "PMC11754113",
+        "xml_sha256": "b69e9f3d24233ed51dabe954b63664dcbf8e15e7af5d419babb0018173e1ecb6",
+        "edition": "1.38.2",
+        "use_summary": "Counted imported BigWig intervals separately over TSS and gene-body features with summarizeOverlaps in IntersectionNotEmpty mode. The released function adds one to each count and divides each by its inclusive region width.",
+        "scope": "Compared per-gene counts and pausing indices with the released function on a deposited Pol II CTD track. Donor averaging, expression selection and downstream tests remain separate.",
+        "paragraphs": [
+          {
+            "section": "Methods / Polymerase pausing analysis",
+            "paragraph_index": 54,
+            "matched_text": "GenomicAlignments",
+            "paragraph_sha256": "c6546d912164c231559ca416d74c043737b033a573bf3ba8f0c412d323334a8c"
+          }
+        ],
+        "primary": {
+          "section": "Methods / Polymerase pausing analysis",
+          "paragraph_index": 54,
+          "matched_text": "GenomicAlignments",
+          "paragraph_sha256": "c6546d912164c231559ca416d74c043737b033a573bf3ba8f0c412d323334a8c"
+        }
+      }
+    }
+  }
+}

@@ -35950,18 +35950,24 @@
     "name": "rtracklayer",
     "pattern": "(?<![A-Za-z0-9_])rtracklayer(?![A-Za-z0-9_])",
     "role": "R genomic-track import/export and chain-based GRanges coordinate mapping",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Specific R functions, split/multiple GRanges semantics, file formats and published versions require their own integration.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/RtracklayerCli.java",
+    "coverage_note": "Qualified interval import and the track input to the pausing workflow. Smoothing, plots and upstream spike-in normalization are separate. Checked original split, reverse and absent mappings, plus the notebook join on public White study SNPs. The exact package version, historical chain bytes and the authors’ filtered input tables are unreported or unavailable.",
     "paper_count": 2,
     "papers": [
       "P032",
       "P094"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Specific R functions, split/multiple GRanges semantics, file formats and published versions require their own integration.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/RtracklayerCli.java",
+    "implementation_scope": "Qualified interval import and the track input to the pausing workflow. Smoothing, plots and upstream spike-in normalization are separate. Checked original split, reverse and absent mappings, plus the notebook join on public White study SNPs. The exact package version, historical chain bytes and the authors’ filtered input tables are unreported or unavailable.",
+    "validation_note": "Original R execution and independent comparison with the authors’ released code.",
+    "workflow_qualification": "docs/literature/rtracklayer/QUALIFICATION.json",
+    "source_role_qualification": "docs/literature/rtracklayer/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P032": "Qualified interval import and the track input to the pausing workflow. Smoothing, plots and upstream spike-in normalization are separate.",
+      "P094": "Checked original split, reverse and absent mappings, plus the notebook join on public White study SNPs. The exact package version, historical chain bytes and the authors’ filtered input tables are unreported or unavailable."
+    }
   },
   {
     "id": "umi-tools",
@@ -43873,5 +43879,27 @@
     "implementation_scope": "The historical gene list and portal export require separate validation. An automated request for each grouped TSV returned an HTML challenge page.",
     "validation_note": "The historical gene list and portal export require separate validation. An automated request for each grouped TSV returned an HTML challenge page.",
     "source_role_qualification": "docs/literature/majiq/SOURCE-ROLES.json"
+  },
+  {
+    "id": "genomicalignments",
+    "name": "GenomicAlignments",
+    "pattern": "(?<![A-Za-z0-9_])GenomicAlignments(?![A-Za-z0-9_])",
+    "role": "Counting imported signal intervals with summarizeOverlaps",
+    "existing_source": "src/main/java/org/jlinalg/cli/RtracklayerCli.java",
+    "current_coverage": "upstream-adapter-validated",
+    "coverage_note": "Compared per-gene counts and pausing indices with the released function on a deposited Pol II CTD track. Donor averaging, expression selection and downstream tests remain separate.",
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/RtracklayerCli.java",
+    "implementation_scope": "Compared per-gene counts and pausing indices with the released function on a deposited Pol II CTD track. Donor averaging, expression selection and downstream tests remain separate.",
+    "workflow_qualification": "docs/literature/rtracklayer/QUALIFICATION.json",
+    "source_role_qualification": "docs/literature/rtracklayer/SOURCE-ROLES.json",
+    "papers": [
+      "P032"
+    ],
+    "paper_count": 1,
+    "paper_role_coverage": {
+      "P032": "Compared per-gene counts and pausing indices with the released function on a deposited Pol II CTD track. Donor averaging, expression selection and downstream tests remain separate."
+    },
+    "validation_note": "Original R execution and independent comparison with the authors’ released code."
   }
 ]

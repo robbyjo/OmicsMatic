@@ -1,3 +1,17 @@
+# rtracklayer and GenomicAlignments
+
+250 papers · 231 validated tool families (43 native, 188 upstream) · 2,411 reviewed uses · 376 pending uses · 218 missing labels.
+
+rtracklayer imports BigWig signal and lifts genomic intervals, retaining every result per query. GenomicAlignments counts overlapping intervals for the paper’s native Java pausing-index calculation.
+
+**Warnings and required actions**
+
+Use the specified R editions. Check WARNINGS.md, zero or multiple mappings and repeated rsID joins. Interval counts and signal-weighted coverage answer different questions.
+
+[Command and comparison results](../../rtracklayer.md)
+
+---
+
 # InterProScan protein annotation and GO summaries
 
 250 papers · 229 validated tool families (43 native, 186 upstream) · 2,409 reviewed uses · 377 pending uses · 219 missing labels.
@@ -998,6 +1012,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 
 | Tool | Papers | Current implementation | Scope and remaining work |
 | --- | ---: | --- | --- |
+| GenomicAlignments | 1 | upstream-adapter-validated | Compared per-gene counts and pausing indices with the released function on a deposited Pol II CTD track. Donor averaging, expression selection and downstream tests remain separate. |
 | MAJIQ-CAT | 1 | missing | The historical gene list and portal export require separate validation. An automated request for each grouped TSV returned an HTML challenge page. |
 | MAJIQTL | 1 | missing | The complete MAJIQTL association and effect-estimation workflow is pending. |
 | ilastik | 3 | upstream-adapter-validated | Run the original ilastik 1.4.0 pixel classifier on supplied images, export class probabilities or labels and refit annotated projects. Java computes directed colocalization on paired registered label masks. |
@@ -1239,7 +1254,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | rMATS | 2 | missing | No equivalent workflow identified in the current source inventory. |
 | MultiQC | 2 | upstream-adapter-validated | MultiQC 1.35 aggregation of explicit FastQC ZIP/Cutadapt JSON inputs; exact sample naming and raw read totals checked across colliding original basenames; AI/version checks/uploads disabled |
 | RSeQC | 2 | missing | Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending. |
-| rtracklayer | 2 | missing | Specific R functions, split/multiple GRanges semantics, file formats and published versions require their own integration. |
+| rtracklayer | 2 | upstream-adapter-validated | Qualified interval import and the track input to the pausing workflow. Smoothing, plots and upstream spike-in normalization are separate. Checked original split, reverse and absent mappings, plus the notebook join on public White study SNPs. The exact package version, historical chain bytes and the authors’ filtered input tables are unreported or unavailable. |
 | UMI-tools | 2 | missing | Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending. |
 | NanoSeq | 2 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
 | ggtree | 2 | missing | Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending. |

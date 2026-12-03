@@ -267,6 +267,8 @@ public final class JLinAlgCli {
             return SequenceUtilsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("finemap"))
             return FinemapCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("rtracklayer"))
+            return RtracklayerCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("interproscan"))
             return InterproscanCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("verkko"))
@@ -655,7 +657,8 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar locityper --help
               java -jar omicsmatic-<version>.jar majiq --help
               java -jar omicsmatic-<version>.jar jalview --help
-              java -jar omicsmatic-<version>.jar interproscan --help
+                java -jar omicsmatic-<version>.jar interproscan --help
+                java -jar omicsmatic-<version>.jar rtracklayer --help
               java -jar omicsmatic-<version>.jar verkko --help
               java -jar omicsmatic-<version>.jar syri --help
               java -jar omicsmatic-<version>.jar stardist --help

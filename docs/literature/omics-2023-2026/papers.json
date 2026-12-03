@@ -12986,18 +12986,32 @@
       {
         "tool_id": "rtracklayer",
         "tool": "rtracklayer",
-        "analysis_role": "R genomic-track import/export and chain-based GRanges coordinate mapping",
+        "analysis_role": "BigWig signal import and chain-based coordinate conversion",
         "evidence_section": "Methods / Polymerase pausing analysis",
         "evidence_paragraph_index": 54,
         "matched_text": "Rtracklayer",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "1.62.0",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "c6546d912164c231559ca416d74c043737b033a573bf3ba8f0c412d323334a8c",
-        "use_summary": "R genomic-track import/export and chain-based GRanges coordinate mapping.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754113/ (section: Methods / Polymerase pausing analysis)"
+        "use_summary": "Imported spike-in-scaled RNA polymerase II CTD BigWigs for pausing analysis and read scaled tracks for visualization with ggplot2.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754113/ (section: Methods / Polymerase pausing analysis)",
+        "implementation_scope_note": "Qualified interval import and the track input to the pausing workflow. Smoothing, plots and upstream spike-in normalization are separate.",
+        "supporting_evidence": [
+          {
+            "section": "Methods / CUT&RUN and ChIP–seq visualization",
+            "paragraph_index": 55,
+            "matched_text": "rtracklayer",
+            "paragraph_sha256": "359c147f35924074b573e5aa4b763b658697598f0536d11ea394a13b8862332f"
+          }
+        ],
+        "source_role_qualification": {
+          "operation": "BigWig signal import and chain-based coordinate conversion",
+          "reported_edition": "1.62.0",
+          "attribution": "reviewed study methods and authors’ code"
+        }
       },
       {
         "tool_id": "samtools",
@@ -13293,6 +13307,29 @@
         "named_anchor_classification": {
           "56": "analysis-role"
         }
+      },
+      {
+        "tool_id": "genomicalignments",
+        "tool": "GenomicAlignments",
+        "extraction_score": null,
+        "version_reported_near_name": "1.38.2",
+        "analysis_role": "Counting imported signal intervals with summarizeOverlaps",
+        "use_summary": "Counted imported BigWig intervals separately over TSS and gene-body features with summarizeOverlaps in IntersectionNotEmpty mode. The released function adds one to each count and divides each by its inclusive region width.",
+        "implementation_scope_note": "Compared per-gene counts and pausing indices with the released function on a deposited Pol II CTD track. Donor averaging, expression selection and downstream tests remain separate.",
+        "evidence_paragraph_sha256": "c6546d912164c231559ca416d74c043737b033a573bf3ba8f0c412d323334a8c",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "operation": "Counting imported signal intervals with summarizeOverlaps",
+          "reported_edition": "1.38.2",
+          "attribution": "reviewed study methods and authors’ code"
+        },
+        "evidence_section": "Methods / Polymerase pausing analysis",
+        "evidence_paragraph_index": 54,
+        "matched_text": "GenomicAlignments",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754113/ (section: Methods / Polymerase pausing analysis)",
+        "usage_context": "analysis-method-description",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census"
       }
     ],
     "status": "extracted",
@@ -39752,19 +39789,25 @@
       {
         "tool_id": "rtracklayer",
         "tool": "rtracklayer",
-        "analysis_role": "R genomic-track import/export and chain-based GRanges coordinate mapping",
+        "analysis_role": "BigWig signal import and chain-based coordinate conversion",
         "evidence_section": "Methods / Downstream multi-omic analysis and visualizations",
         "evidence_paragraph_index": 35,
         "matched_text": "rtracklayer",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "8d8039d76f85ce3a753874fa3ddad5534ac0dcad00f3e609d59aef0dcd83cc74",
-        "use_summary": "Used the rtracklayer liftOver interface to harmonize heterogeneous regulatory/epigenomic data coordinates to hg38 before overlap and peak-to-gene analyses.",
+        "use_summary": "Converted regulatory and association coordinates to hg38 with liftOver. The authors’ White facial GWAS notebook retains one-result SNPs and left-joins by rsID.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649600/ (section: Methods / Downstream multi-omic analysis and visualizations)",
-        "implementation_scope_note": "R GRanges, split/multiple mappings and metadata behavior require explicit handling. Native basic single-result interval mapping does not establish rtracklayer package or whole-study equivalence."
+        "implementation_scope_note": "Checked original split, reverse and absent mappings, plus the notebook join on public White study SNPs. The exact package version, historical chain bytes and the authors’ filtered input tables are unreported or unavailable.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "operation": "BigWig signal import and chain-based coordinate conversion",
+          "reported_edition": "unreported",
+          "attribution": "reviewed study methods and authors’ code"
+        }
       },
       {
         "tool_id": "scanpy",

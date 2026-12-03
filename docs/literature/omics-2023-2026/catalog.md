@@ -1,3 +1,17 @@
+# rtracklayer and GenomicAlignments
+
+250 papers · 231 validated tool families (43 native, 188 upstream) · 2,411 reviewed uses · 376 pending uses · 218 missing labels.
+
+rtracklayer imports BigWig signal and lifts genomic intervals, retaining every result per query. GenomicAlignments counts overlapping intervals for the paper’s native Java pausing-index calculation.
+
+**Warnings and required actions**
+
+Use the specified R editions. Check WARNINGS.md, zero or multiple mappings and repeated rsID joins. Interval counts and signal-weighted coverage answer different questions.
+
+[Command and comparison results](../../rtracklayer.md)
+
+---
+
 # InterProScan protein annotation and GO summaries
 
 250 papers · 229 validated tool families (43 native, 186 upstream) · 2,409 reviewed uses · 377 pending uses · 219 missing labels.
@@ -1609,6 +1623,7 @@ Nature · 2024-12-11 · [DOI](https://doi.org/10.1038/s41586-024-08314-y) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| GenomicAlignments | Counted imported BigWig intervals separately over TSS and gene-body features with summarizeOverlaps in IntersectionNotEmpty mode. The released function adds one to each count and divides each by its inclusive region width. | Methods / Polymerase pausing analysis |
 | Subread suite | Used featureCounts from Subread 2.0.1 to count deduplicated alignments against GENCODE v41 basic. | Methods / Bulk RNA-seq analysis |
 | bcl2fastq | Generated CUT&RUN FASTQ files with bcl2fastq 2.19 and the explicit --minimum-trimmed-read-length 8 setting. | Methods / CUT&RUN analysis |
 | BEDTools | The authors converted paired BAM reads to BEDPE, filtered same-chromosome short pairs and used genomecov -bg to generate input tracks for SEACR. | Methods / CUT&RUN analysis |
@@ -1631,7 +1646,7 @@ Nature · 2024-12-11 · [DOI](https://doi.org/10.1038/s41586-024-08314-y) · [Pr
 | MultiQC | Aggregation of QC reports. | Methods / Bulk RNA-seq analysis |
 | nf-core | Reusable sequencing analysis pipelines. | Methods / ChIP–seq analysis |
 | RSeQC | Generated per-sample RNA-seq quality-control metrics alongside FastQC and MultiQC. | Methods / Bulk RNA-seq analysis |
-| rtracklayer | R genomic-track import/export and chain-based GRanges coordinate mapping. | Methods / Polymerase pausing analysis |
+| rtracklayer | Imported spike-in-scaled RNA polymerase II CTD BigWigs for pausing analysis and read scaled tracks for visualization with ggplot2. | Methods / Polymerase pausing analysis |
 | SAMtools | SAMtools view converted alignments to BAM while excluding reads with the unmapped flag. BEDTools performed the subsequent paired interval conversion. | Methods / CUT&RUN analysis |
 | sctransform | Applied Seurat 4.3.0.1 SCTransform while regressing S.Score and G2M.Score. ADT CLR normalization, HTODemux, Harmony and WNN were separate. | Methods / Perturb-seq analysis |
 | seqtk | Trimmed low-quality bases from bulk RNA-seq reads after Cutadapt adapter removal and before STAR GRCh38 alignment. The paper reports seqtk v0.5.0 without a trimming command or quality threshold. | Methods / Bulk RNA-seq analysis |
@@ -2842,7 +2857,7 @@ Nature Genetics · 2026-09-24 · [DOI](https://doi.org/10.1038/s41588-026-02748-
 | IRanges | Used IRangesv2.40.0 with GenomicRanges overlap functions for regulatory-interval comparisons after lifting datasets to hg38. | Methods / Downstream multi-omic analysis and visualizations |
 | Leiden | Grouped observations into communities using a neighborhood graph. | Methods / Processing of scRNA-seq |
 | pycisTopic | Single-cell ATAC pseudobulk peaks and latent-Dirichlet-allocation topic modelling. | Methods / SCENIC+ |
-| rtracklayer | Used the rtracklayer liftOver interface to harmonize heterogeneous regulatory/epigenomic data coordinates to hg38 before overlap and peak-to-gene analyses. | Methods / Downstream multi-omic analysis and visualizations |
+| rtracklayer | Converted regulatory and association coordinates to hg38 with liftOver. The authors’ White facial GWAS notebook retains one-result SNPs and left-joins by rsID. | Methods / Downstream multi-omic analysis and visualizations |
 | Scanpy | Single-cell expression processing and analysis. | Methods / Processing of scRNA-seq |
 | SCENIC+ | Multiomic regulatory-network tools and motif reference resources. | Methods / SCENIC+ |
 | Scrublet | Called doublets independently per sample with Scrublet score threshold 0.15 before joining 295141 cells and subsequent normalization, regression and Harmony. | Methods / Processing of scRNA-seq |

@@ -1,3 +1,17 @@
+# rtracklayer and GenomicAlignments
+
+250 papers · 231 validated tool families (43 native, 188 upstream) · 2,411 reviewed uses · 376 pending uses · 218 missing labels.
+
+rtracklayer imports BigWig signal and lifts genomic intervals, retaining every result per query. GenomicAlignments counts overlapping intervals for the paper’s native Java pausing-index calculation.
+
+**Warnings and required actions**
+
+Use the specified R editions. Check WARNINGS.md, zero or multiple mappings and repeated rsID joins. Interval counts and signal-weighted coverage answer different questions.
+
+[Command and comparison results](../../rtracklayer.md)
+
+---
+
 # InterProScan protein annotation and GO summaries
 
 250 papers · 229 validated tool families (43 native, 186 upstream) · 2,409 reviewed uses · 377 pending uses · 219 missing labels.
