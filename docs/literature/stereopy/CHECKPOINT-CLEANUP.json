@@ -1,0 +1,30 @@
+{
+  "scope": "Stereopy 0.12.1 diagnostic patch compilation, tests and temporary runtime comparison outputs.",
+  "published_on_main": "127074e73ad0a331909dcc67a78a15d790e8a220",
+  "status": "completed",
+  "removed_path": "/tmp/omicsmatic-stereopy-warning-validation",
+  "start_utc": "2026-12-04T19:25:42.395352+00:00",
+  "end_utc": "2026-12-04T19:25:42.516943+00:00",
+  "regular_files": 37,
+  "subdirectories": 17,
+  "logical_bytes": 500496386,
+  "available_bytes_before": 1807476809728,
+  "available_bytes_after": 1807977447424,
+  "measured_change_bytes": 500637696,
+  "exists_after": false,
+  "checks": [
+    "Canonical task-owned path below /tmp; all files and directories owned by the authorized account.",
+    "No symlinks, mount points, Git metadata or special entries; confirmed stable path, inode, size and modification time.",
+    "No task process had an open file, executable, working directory or argument referencing the root.",
+    "Verified both published Java source hashes and the complete qualified patch JAR checksum.",
+    "Other Stereopy cleanups paused during the filesystem measurement."
+  ],
+  "retained": {
+    "permanent_stereopy_0_12_1_python": "/home/joehanesr/.local/opt/omicsmatic/stereopy/0.12.1/bin/python",
+    "python_executable_sha256": "684d1a86246eb3d56e16c5cfd1d417f7c639d1bc52d60863cf3e8ca8e363e1f7",
+    "unchanged": true,
+    "qualification": "CHECKPOINT-WARNING.json",
+    "windows_cleanup": "BUILD-CLEANUP.json"
+  },
+  "restore": "Use the published source and regression test with JDK 21 and Java --release 17. Reusable GEF fixture preparation and the original Stereopy environment profiles remain in the project."
+}
