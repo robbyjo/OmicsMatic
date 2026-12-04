@@ -1,3 +1,17 @@
+# Bowtie 2 alignment workflows across 33 papers
+
+250 papers · 243 validated tool families (46 native, 197 upstream) · 2,551 reviewed observations · 244 pending observations · 210 missing labels.
+
+Bowtie 2 supports exact historical editions, multiple placements, alignment-score functions, fragment geometry, mapped-only SAM and individual unmapped-mate FASTQ export.
+
+**Warnings and required actions**
+
+Choose the assay-specific reference and edition. Resolve conflicting versions, fragment constraints and mate-selection rules before study replication.
+
+[Command and comparison results](../../bowtie2-studies.md)
+
+---
+
 # Historical BCFtools workflows across 27 papers
 
 250 papers · 243 validated tool families (46 native, 197 upstream) · 2,523 reviewed observations · 272 pending observations · 210 missing labels.
@@ -1234,7 +1248,7 @@ Nature · 2025-12-17 · [DOI](https://doi.org/10.1038/s41586-025-09890-3) · [Pr
 | --- | --- | --- |
 | Avocado | Reused downloaded Avocado-imputed epigenomic P-value tracks from the 4D Nucleome portal for comparisons with SPIN states. | Methods / Processing other epigenomic data |
 | BEDTools | BEDTools measured signal across genomic bins, intersected binding sites with cell-type-specific boundaries and shuffled initiation zones within replication-timing strata. Other comparisons summarized insulation, accessibility and expression signal at the zones. | Methods / GAM methods and data processing / GAM data window calling and sample quality control |
-| Bowtie 2 | Mapped GAM-library reads to GRCh38/hg38 using Bowtie 2 2.3.4.3 defaults; nonunique reads, MAPQ below 20 and PCR duplicates were excluded afterward. | Methods / GAM methods and data processing / GAM data sequence alignment |
+| Bowtie 2 | Mapped GAM libraries to hg38 with defaults and removed low-quality, nonunique and duplicate alignments. A separate ChIP/CUT&RUN analysis used 2.2.9 defaults. Two further CUT&RUN analyses used local alignment. | Methods / GAM methods and data processing / GAM data sequence alignment |
 | cooltools | Chromosome conformation analysis. | Methods / Compartment analysis |
 | CrossMap | Genome-assembly coordinate conversion with format-specific interval, alignment and variant handling. | Methods / Consensus chromatin-state annotations for H1 and HFFc6 cells |
 | Cutadapt | Adapter trimming. | Methods / Chromatin dataset processing |
@@ -1259,7 +1273,7 @@ Nature · 2023-12-20 · [DOI](https://doi.org/10.1038/s41586-023-06872-1) · [Pr
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | BEDTools | The authors used bamtobed to extract read coordinates and intersect to count reads in contiguous 50-kb windows in two procedures. | Methods / Single-cell Repli-seq read alignment and quality control filtering |
-| Bowtie 2 | Mapped sequencing reads to mm10 with Bowtie 2 2.3.5 local alignment, before SAMtools duplicate marking/MAPQ selection and BEDTools genomic-bin counting. | Methods / Single-cell Repli-seq read alignment and quality control filtering |
+| Bowtie 2 | Mapped embryonic reads locally to mm10. A separate GRCm38 analysis used very-sensitive end-to-end paired alignment, retained mapped reads and required concordance with inserts of 10–500 bp. | Methods / Single-cell Repli-seq read alignment and quality control filtering |
 | Cutadapt | Adapter trimming. | Methods / Analysis of public chromatin datasets |
 | DESeq2 | Used DESeq2 1.34.0 to compare ATAC-seq accessibility in 50-kb bins between alpha-amanitin-treated and untreated samples, retaining bins with adjusted P<0.05. The same analysis describes CPM/log-transformed profiles separately. | Methods / Analysis of public chromatin datasets |
 | SAMtools | The first procedure marked duplicates with fixmate, sorting and markdup, then retained properly paired nonduplicate alignments with MAPQ at least 20. A separate procedure used a threshold of 12. | Methods / Single-cell Repli-seq read alignment and quality control filtering |
@@ -1310,7 +1324,7 @@ Nature · 2026-09-23 · [DOI](https://doi.org/10.1038/s41586-026-11053-x) · [Pr
 | --- | --- | --- |
 | BCFtools | Listed BCFtools alongside BEDTools and VCFtools in largely GRCh37 analyses of skeletal regulatory variation. The paper assigns coordinate conversion to liftOver. | Methods / MPRA design / Library design |
 | BEDTools | BEDTools, VCFtools and BCFtools were named together for analyses conducted primarily on GRCh37. UCSC liftOver handled changes of assembly. | Methods / MPRA design / Library design |
-| Bowtie 2 | Aligned paired-end chondrocyte ATAC-seq/CUT&Tag reads to GRCh38 using Bowtie 2 2.5.1 very-sensitive alignment with dovetail allowed and insert bounds 0 to 700, before Picard duplicate removal and MACS3 peaks. | Methods / Chondrocyte ATAC-seq and CUT&Tag |
+| Bowtie 2 | Used very-sensitive alignment in two reporter-library analyses. The first required proper pairs on the same test sequence and MAPQ ≥6 for either mate. The second required proper pairs, MAPQ ≥20 for both mates and a perfect 15M CIGAR and MD 15. Separately mapped chromatin reads to GRCh38 with dovetailing and inserts up to 700 bp. | Methods / Chondrocyte ATAC-seq and CUT&Tag |
 | DESeq2 | Tested expression differences using a DESeq2 likelihood-ratio model including cell condition and species. Repeated analysis after aligning to human and ape references, adjusted P values by BH and described fold-change shrinkage. Cross-reference agreement and direction filters selected final genes. | Methods / Identification of gene expression differences |
 | fastp | Removed adapters and described quality trimming of 80-bp paired-end ATAC-seq/CUT&Tag reads with fastp 1.0.1 defaults before Bowtie2 mapping. | Methods / Chondrocyte ATAC-seq and CUT&Tag |
 | FastQC | Checked the quality of paired-end chondrocyte ATAC-seq and CUT&Tag reads before fastp trimming. | Methods / Chondrocyte ATAC-seq and CUT&Tag |
@@ -1405,7 +1419,7 @@ Nature · 2026-09-23 · [DOI](https://doi.org/10.1038/s41586-026-11048-8) · [Pr
 | --- | --- | --- |
 | BAMscale | Generated reads-per-million-normalized coverage tracks for END-seq visualization/downstream analysis using BAMscale. | Methods / END-seq analysis |
 | BEDTools | The authors converted BAM files to BED, intersected END-seq peaks with simple repeats and intersected tumor junctions with TA-rich repeats. | Methods / END-seq analysis |
-| Bowtie 2 | Short-read alignment. | Methods / END-seq analysis |
+| Bowtie 2 | Aligned trimmed reads to hg19. Subsequent processing excluded mitochondrial and ENCODE blacklist alignments. | Methods / END-seq analysis |
 | BWA | Mondrian aligned DLP+ single-cell whole-genome reads with BWA-MEM in Isabl before DeStruct called structural variants jointly across samples. | Methods / Direct library preparation |
 | DeStruct | Called structural variants jointly across four DLP+ populations with DeStruct, then retained sample-specific events and required at least three supporting reads outside specified amplicon chromosomes. | Methods / Direct library preparation |
 | ICE Analysis | Estimated CRISPR-Cas9 FANCM knockout efficiency using ICE Analysis version 3 on Sanger sequencing of the targeted cut site, with weekly monitoring. | Methods / Direct library preparation |
@@ -1439,7 +1453,7 @@ Nature · 2024-12-18 · [DOI](https://doi.org/10.1038/s41586-024-08333-9) · [Pr
 | APBS | Calculated protein electrostatic surface charge with the APBS plugin in PyMOL after separate structure prediction and alignment steps. | Methods / Bioinformatics / Protein structure visualization |
 | BEDOPS | Converted signal from WIG to BED with wig2bed and used bedmap to quantify RPGC-normalized tag density in 301-base windows around MACS2 summits. | Methods / Bioinformatics / Read density analysis |
 | BEDTools | One-base Micro-C junctions became a genomecov bedGraph. Other analyses excluded blacklist overlaps, extended summits, measured Jaccard similarity, merged labeled peaks, found nearby peaks and extracted foreground and background sequences. | Methods / Bioinformatics / ChIP–seq peak calling |
-| Bowtie 2 | Short-read alignment. | Methods / Bioinformatics / Sequencing data processing and alignment |
+| Bowtie 2 | Mapped ChIP-seq, ATAC-seq and MNase-seq to mm9 using the very-sensitive preset and single- or paired-end input appropriate to each library. | Methods / Bioinformatics / Sequencing data processing and alignment |
 | CentriMo | Used CentriMo after MEME/DREME discovery to check whether the enriched motifs were centrally enriched relative to the described background sequences. | Methods / Bioinformatics / Motif discovery |
 | Cutadapt | Adapter trimming. | Methods / Bioinformatics / Sequencing data processing and alignment |
 | deepTools | Generated RPGC1x tracks with bamCoverage,10bp bins and extendReads, excluding chromosomeX from normalization. Used center-referenced10bp matrix bins over±1kb, original region order, missing-as-zero and per-bin sums; plotHeatmap/plotProfile rendered matrices. bigwigCompare subtracted RPGC input from H1 signal. | Methods / Bioinformatics / Gene expression analysis |
@@ -1501,7 +1515,7 @@ Nature · 2023-12-20 · [DOI](https://doi.org/10.1038/s41586-023-06845-4) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| Bowtie 2 | Short-read alignment. | Methods / ATAC-seq / ATAC-seq data processing |
+| Bowtie 2 | Mapped adapter-trimmed reads to mm10 with defaults, extending the maximum fragment size to 1,000 bp for ATAC-seq. | Methods / ATAC-seq / ATAC-seq data processing |
 | BWA | BWA aligned trimmed Dip-C libraries before the dip-c package generated haplotype-imputed single-cell contacts. | Methods / Dip-C generation / Dip-C and data preprocessing |
 | Cell Ranger | Demultiplexed multiome data with cellranger-arc mkfastq, built an mm10 reference with extended olfactory-receptor GTF annotations using mkref, and aligned with count. | Methods / Multiome generation / Generation of aligned multiome data |
 | Cutadapt | Adapter trimming. | Methods / ATAC-seq / ATAC-seq data processing |
@@ -1640,7 +1654,7 @@ Nature · 2025-12-10 · [DOI](https://doi.org/10.1038/s41586-025-09866-3) · [Pr
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | BEDTools | The closest module assigned lead variants to an overlapping gene or to a gene with the nearest transcription start or end. The authors separately excluded HLA genes. | Methods / Pathway enrichment analysis of GWAS and LoF top hits / Clumping of GWAS top variants. |
-| Bowtie 2 | Short-read alignment. | Methods / Linkage disequilibrium score regression |
+| Bowtie 2 | Aligned trimmed ATAC-seq reads to hg19 for peak analysis, including Jurkat data. | Methods / Linkage disequilibrium score regression |
 | clusterProfiler | Used enrichGO and enricher to compare GO and Hallmark enrichment among MCH GWAS and loss-of-function hits, with GO sets of 20–2,000 genes. Also tested the top 200 Perturb-seq genes using genes expressed in K562 cells as background. | Methods / Pathway enrichment analysis of GWAS and LoF top hits / Pathway enrichment analysis. |
 | FlashPCA | Genetic principal components. | Methods / LoF burden test in the All of Us cohort |
 | HMMRATAC | Used MACS3 3.0.3 hmmratac to call ATAC narrow peaks for RPE1/Jurkat after preprocessing and duplicate filtering. | Methods / Linkage disequilibrium score regression |
@@ -1696,7 +1710,7 @@ Nature · 2024-12-12 · [DOI](https://doi.org/10.1038/s41586-024-08420-x) · [Pr
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | BEDTools | The study overlapped inferred Neanderthal segments with the shared intervals of published Neanderthal and Denisovan ancestry deserts. | Methods / Neanderthal ancestry |
-| Bowtie 2 | Short-read alignment. | Methods / Y-chromosome and phenotypes |
+| Bowtie 2 | Aligned merged reads of at least 30 bp to an HLA reference in local mode. Investigators inspected unambiguous alignments and reconstructed haplotype consensus sequences. | Methods / Y-chromosome and phenotypes |
 | BWA | A named network-aware BWA fork aligned demultiplexed ancient reads to hg19 with study-specific mismatch, gap and seed settings. Library duplicates were handled separately. | Methods / DNA extraction and sequencing |
 | GATK | Realigned indels with GATK 1.3-14 before error-profile-aware genotype calling of high-coverage ancient genomes with snpAD; subsequent site/depth/coverage and repeat filters were separate. | Methods / Data processing, general filters and genotyping |
 | SAMtools | The ancient human DNA libraries used a MAPQ threshold of 25 and library-specific length cutoffs obtained from a separate analysis. | Methods / Data processing, general filters and genotyping |
@@ -1727,7 +1741,7 @@ Nature · 2025-12-10 · [DOI](https://doi.org/10.1038/s41586-025-09853-8) · [Pr
 | --- | --- | --- |
 | AlphaFold | Used predicted protein structures in the study's structural analysis. | Methods / AlphaFold3 multimer prediction |
 | BCFtools | Used SAMtools and BCFtools 1.13 for variant identification after aligning C. elegans reads. GATK subsequently genotyped the mapping SNPs. | Methods / EMS screening and whole-genome sequencing |
-| Bowtie 2 | Short-read alignment. | Methods / RIP–seq |
+| Bowtie 2 | Mapped reads to a combined repetitive and structural RNA reference. Unaligned reads were passed to STAR for alignment to the C. elegans genome. | Methods / RIP–seq |
 | BWA | BWA-MEM aligned C. elegans whole-genome sequencing reads to WBcel235/ce11 before SAMtools and BCFtools variant analysis. | Methods / EMS screening and whole-genome sequencing |
 | CLAPAnalysis | Processed paired RIP-seq through a Snakemake workflow based on CLAPAnalysis with modified alignment parameters: Trim Galore/FastQC, Bowtie2 repetitive-RNA subtraction, STAR genomic alignment and Picard duplicate removal. | Methods / RIP–seq |
 | FastQC | Used 0.11.8 for paired-end RIP-seq quality assessment and 0.12.1 in the separate nf-core RNA splicing workflow. Trim Galore handled trimming in both. | Methods / RIP–seq |
@@ -1813,7 +1827,7 @@ Nature · 2024-12-11 · [DOI](https://doi.org/10.1038/s41586-024-08314-y) · [Pr
 | Subread suite | Used featureCounts from Subread 2.0.1 to count deduplicated alignments against GENCODE v41 basic. | Methods / Bulk RNA-seq analysis |
 | bcl2fastq | Generated CUT&RUN FASTQ files with bcl2fastq 2.19 and the explicit --minimum-trimmed-read-length 8 setting. | Methods / CUT&RUN analysis |
 | BEDTools | The authors converted paired BAM reads to BEDPE, filtered same-chromosome short pairs and used genomecov -bg to generate input tracks for SEACR. | Methods / CUT&RUN analysis |
-| Bowtie 2 | Short-read alignment. | Methods / CUT&RUN analysis |
+| Bowtie 2 | Mapped human T-cell reads to GRCh38 with dovetailing. Calibration used a separate reference and disabled both overlap and dovetailing. Both alignments reported 10–700 bp inserts, eight threads, local mode and the literal very-sensitive preset. | Methods / CUT&RUN analysis |
 | BWA | The nf-core ChIP-seq workflow used BWA to align trimmed reads to hg38 and mm10 before duplicate, quality and problematic-region filtering. | Methods / ChIP–seq analysis |
 | Cell Ranger | Counted Perturb-seq GEX, guide and antibody libraries using cellranger count v7.1.0, expect-cells=45000 and chemistry=SC5P-R2; aggr combined counts across wells. | Methods / Perturb-seq analysis |
 | clusterProfiler | Ran GSEA with all human gene sets obtained through msigdbr 7.5.1 in the bulk RNA-seq analysis. | Methods / Bulk RNA-seq analysis |
@@ -1911,7 +1925,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06838-3) · [Pr
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | bcl2fastq | Demultiplexed pooled NovaSeq 6000 paired-end shotgun metagenomic reads with bcl2fastq. | Methods / MAGs / Short-read shotgun sequencing |
-| Bowtie 2 | Short-read alignment. | Methods / MAGs / Short-read shotgun sequencing |
+| Bowtie 2 | Aligned trimmed metagenomic read pairs to human hg19 before removing host-derived sequences. | Methods / MAGs / Short-read shotgun sequencing |
 | DESeq2 | Used DESeq2 1.34.0 variance stabilization on the unfiltered Kallisto count population before retaining 837 MAGs selected using TPM>5 in more than 40% of 707 samples. Transformed abundances then entered linear mixed models relating MAGs to WLZ. | Methods / Defining the relationship between MAG abundances and WLZ |
 | DIAMOND | Aligned predicted MAG proteins and separately predicted gene fragments against a curated protein database with DIAMOND2.0.0; used the50 highest bit-score hits for subsequent domain-boundary clustering and annotation. | Methods / Subsystem-based annotation and prediction of functional capabilities (inferred metabolic phenotypes) of MAGs and cultured P. copri strains |
 | edgeR | Count-based differential expression analysis. | Methods / Microbial RNA-seq analysis of MAG gene expression |
@@ -2058,7 +2072,7 @@ Nature · 2024-12-04 · [DOI](https://doi.org/10.1038/s41586-024-08307-x) · [Pr
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | BD FACSDiva | FACSAria III collection/sorting of human Lin-negative CD34-positive and mouse stem/progenitor populations. | Methods / Isolation of human HSPCs |
-| Bowtie 2 | Short-read alignment. | Methods / Cut&Tag data processing |
+| Bowtie 2 | Mapped paired CUT&Tag reads to mm10 with very-sensitive end-to-end alignment, no mixed or discordant pairs and 10–700 bp inserts. A second description refers to unique reads and at most two mismatches. | Methods / Cut&Tag data processing |
 | BWA | BWA-MEM mapped trimmed ATAC-seq reads and mouse HSPC whole-genome reads to mm10 in separate analyses. | Methods / ATAC-seq data processing |
 | ChIPseeker | Annotated the genomic distribution of CUT&Tag peaks with ChIPseeker 1.22.1 after mm10 alignment and MACS2 peak calling. | Methods / Cut&Tag data processing |
 | clusterProfiler | Performed Gene Ontology enrichment in the R-loop Cut&Tag analysis after alignment, signal generation, peak calling and peak annotation. | Methods / R-loop Cut&Tag data processing |
@@ -2102,7 +2116,7 @@ Nature · 2026-09-02 · [DOI](https://doi.org/10.1038/s41586-026-10987-6) · [Pr
 | --- | --- | --- |
 | BEDTools | The authors merged H3K4me3 anchors, classified regulatory elements by shared or exclusive overlap, linked accessible VISTA elements to genes and filtered variants against accessible regions. | Methods / PLAC-seq library creation and analysis |
 | Bismark | Bisulfite sequencing alignment and methylation calling. | Methods / WGBS library creation and analysis |
-| Bowtie 2 | Short-read alignment. | Methods / WGBS library creation and analysis |
+| Bowtie 2 | Bismark 0.16.2 used Bowtie 2 to map trimmed methylome reads to hg38, with a separate conversion control. | Methods / WGBS library creation and analysis |
 | BWA | BWA-MEM aligned raw PLAC-seq reads to hg38 before MAPS contact analysis and alignment-quality filtering. | Methods / PLAC-seq library creation and analysis |
 | CellBender | Removed ambient RNA from pooled gel bead-in-emulsions with CellBender 0.3.2 remove-background before downstream oRG scRNA-seq analysis. | Methods / scRNA-seq analysis of oRG |
 | Cell Ranger | Used Cell Ranger v9.0.1 multi for cell-barcode calling, read alignment and quality assessment with a custom GRCh38 GENCODE32/Ensembl98 reference containing eGFP. | Methods / scRNA-seq analysis of oRG |
@@ -2284,7 +2298,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06819-6) · [Pr
 | ALLCools | Methylome datasets, clustering, integration and differential methylation. | Methods / Methylome clustering |
 | BEDTools | The authors intersected orthologous intervals with human elements to define conservation and used multicov to count reads at peaks and nearby 4-kb windows. | Methods / Droplet paired-tag / Identification of human level 1 (tissue conserved) and level 2 (cell type conserved) CREs |
 | Bismark | Bisulfite sequencing alignment and methylation calling. | Methods / Data preprocessing / Mapping and quality control of snm3C-seq data |
-| Bowtie 2 | Short-read alignment. | Methods / Data preprocessing / Mapping and quality control of snm3C-seq data |
+| Bowtie 2 | Bismark 0.20 used Bowtie 2 during one-pass snmC and two-pass snm3C mapping in four mammalian species. | Methods / Data preprocessing / Mapping and quality control of snm3C-seq data |
 | Cell Ranger | Used cellranger-arc for multiome processing and sense intronic/exonic RNA UMI matrices. Separately, paired-tag libraries used ARC v2.0.0 mkfastq, ATAC v2.0.0 for DNA and GEX v6.1.2 for RNA, followed by manual barcode pairing. | Methods / 10x multiome sequence data processing and clustering |
 | cemba-data / YAP | Single-cell methylome and chromatin-contact read mapping workflow. | Methods / Data preprocessing / Mapping and quality control of snm3C-seq data |
 | cooltools | Chromosome conformation analysis. | Methods / Domain boundary analysis |
@@ -2437,7 +2451,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06805-y) · [Pr
 | ALLCools | Merged ALLC profiles, built BaseDS tensors and called differential methylation. | Methods / Cluster-level DNA methylome analysis |
 | BEDTools | The study merged overlapping or bookended differentially methylated regions using merge -d 0 before downstream analysis. | Methods / Cluster-level DNA methylome analysis |
 | Bismark | Mapped bisulfite reads in single-cell methylome/chromatin-contact workflows. | Methods / Mapping and primary QC |
-| Bowtie 2 | Provided short-read alignment within the bisulfite-mapping pipeline. | Methods / Mapping and primary QC |
+| Bowtie 2 | Used Bowtie 2 within Bismark 0.20 for one-pass snmC and two-pass snm3C mapping in single-cell mouse brain data. | Methods / Mapping and primary QC |
 | cemba-data / YAP | Ran the YAP single-cell methylome/chromatin-contact mapping pipeline. | Methods / Mapping and primary QC |
 | cisTarget | Ran cisTarget separately on positively and negatively correlated DMR sets for each TF, selected motifs at NES>3, and used leading-edge analysis to assign motif occurrence from Cluster-Buster scores. | Methods / GRN analysis / DMR motif scan and TF motif enrichment analysis |
 | Cluster-Buster | Scanned grouped motif PWMs over DMRs with hidden Markov models. | Methods / GRN analysis / DMR motif scan and TF motif enrichment analysis |
@@ -2707,7 +2721,7 @@ Nature Genetics · 2026-10-02 · [DOI](https://doi.org/10.1038/s41588-026-02776-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | BCFtools | Custom scripts used mpileup for allelic-skew analysis. A second analysis used mpileup with allele-split alignments to call junctions for locus-specific phasing. | Methods / Allele-specific RNA-seq analysis |
-| Bowtie 2 | Short-read alignment. | Methods / Single-allele MCC analysis |
+| Bowtie 2 | Aligned per-capture FASTQs to hg38 and used separate alternate-genome mappings with Bowtie 2 and BLAT to address mapping bias. | Methods / Single-allele MCC analysis |
 | FLASH | After adapter removal with Trim Galore 0.3.1, reconstructed full paired reads using FLASH 1.2.11 in single-allele MCC analysis. Subsequent stages used BLAT 35 on capture-site mini-chromosomes, custom splitting and Bowtie2 alignment, allele assignment and ligation-junction analysis. | Methods / Single-allele MCC analysis |
 | Trim Galore | Removed sequencing adapters with Trim Galore 0.3.1 before FLASH 1.2.11 paired-read reconstruction in single-allele MCC analysis; BLAT and custom SNP/ligation-junction analysis followed. | Methods / Single-allele MCC analysis |
 
@@ -2776,7 +2790,7 @@ Nature Genetics · 2026-10-01 · [DOI](https://doi.org/10.1038/s41588-026-02770-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| Bowtie 2 | Short-read alignment. | Methods / Next-generation sequencing (NGS) and data analysis |
+| Bowtie 2 | Aligned reads to mm10 or hg38 with up to two reported alignments per read and four threads. SAMtools handled conversion and sorting. | Methods / Next-generation sequencing (NGS) and data analysis |
 | deepTools | Normalized sorted/indexed ATAC-seq and ChIPmentation BAMs as RPKM and converted them to bigWig with deepTools3.5.6 for UCSC browser views. | Methods / Next-generation sequencing (NGS) and data analysis |
 | FastQC | Verified sequencing quality in the chromatin profiling workflow before mapping ATAC-seq and ChIPmentation reads. | Methods / Next-generation sequencing (NGS) and data analysis |
 | SAMtools | The authors explicitly named view, sort and index for the successive steps from SAM to a sorted indexed BAM. deepTools then generated normalized coverage. | Methods / Next-generation sequencing (NGS) and data analysis |
@@ -2790,7 +2804,7 @@ Nature Genetics · 2023-12-04 · [DOI](https://doi.org/10.1038/s41588-023-01603-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | BEDTools | Genomecov -bg produced coverage runs. The authors used total counts for CUTAC and CUT&RUN.ChIP and spike-in counts for CUT&Tag. | Methods / Sequencing, data processing, data analysis and data visualization |
-| Bowtie 2 | Short-read alignment. | Methods / Sequencing, data processing, data analysis and data visualization |
+| Bowtie 2 | Mapped mouse CUT&Tag pairs locally to mm10 with soft-clipped TLEN handling and dovetailing up to 1,000 bp. CUT&RUN/ChIP used end-to-end alignment up to 700 bp. | Methods / Sequencing, data processing, data analysis and data visualization |
 | deepTools | Used deepTools3.5.1 for profiles,heatmaps and correlation matrices; supplied scores were averaged in nonoverlapping50bp reference-point bins and plotted as means. | Methods / Sequencing, data processing, data analysis and data visualization |
 
 XML SHA-256: `49acd066c651ad9ccf081aa7344fbbd5d93769ed5dfac7d8854cda90ef8f7f63`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -3425,7 +3439,7 @@ Nature Genetics · 2025-11-18 · [DOI](https://doi.org/10.1038/s41588-025-02409-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | BEDTools | BEDTools recovered one upstream and two downstream bases around each target position for a four-nucleotide context reported in strand orientation. | Methods / Nanopore sequencing, base calling and methylation analysis |
-| Bowtie 2 | Short-read alignment. | Methods / ChIP–seq library preparation and analysis |
+| Bowtie 2 | Reported Bowtie 2 v1.2 and described a maximum fragment of 2,000 bp while giving -I 2000, the minimum-insert option. | Methods / ChIP–seq library preparation and analysis |
 | deepTools | Used DeepTools2 version3.5.0 to visualize average methylation around genes,TSS and transposable elements from bigWig tracks stratified by dinucleotide context, after Guppy/Rerio modified-base calling and modbam2bed. | Methods / Nanopore sequencing, base calling and methylation analysis |
 | DESeq2 | Used DESeq2 on Kallisto est_counts RNA-seq quantifications, selecting differential expression at adjusted P<0.01. | Methods / RNA-seq preparation and analysis |
 | fastp | Used fastp to trim ChIP-seq reads before Bowtie2 mapping and downstream Sambamba, deepTools, IGV and MACS3 analysis. | Methods / ChIP–seq library preparation and analysis |
@@ -3629,7 +3643,7 @@ Nature Genetics · 2023-11-16 · [DOI](https://doi.org/10.1038/s41588-023-01565-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | BEDTools | The authors used BEDTools with pybedtools to select overlaps meeting a 50% threshold on either feature. They also used BEDTools fisher for subfamily-specific enrichment. | Methods / Chromatin immunoprecipitation / ChIP–seq analysis |
-| Bowtie 2 | Short-read alignment. | Methods / Chromatin immunoprecipitation / ChIP–seq analysis |
+| Bowtie 2 | Mapped libraries to hg19 with very-sensitive-local. Peaks were subsequently excluded when average read MAPQ was below 20. | Methods / Chromatin immunoprecipitation / ChIP–seq analysis |
 | DESeq2 | Used DESeq2 1.30.1 on explicitly rounded RSEM counts with a paired experimental-replicate/genotype design and three replicates. Used adjacent-stage information for dispersion estimation, disabled independent filtering for reported contrasts and selected changes at FDR<0.05 and fold change>1.25. | Methods / Gene expression analysis by RNA-seq |
 | Enrichr | Gene-set enrichment. | Methods / Gene expression analysis by RNA-seq |
 | GATK | Variant discovery and recalibration. | Methods / Genetic analysis |
@@ -3647,7 +3661,7 @@ Nature Genetics · 2025-11-14 · [DOI](https://doi.org/10.1038/s41588-025-02406-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| Bowtie 2 | Short-read alignment. | Methods / Experimental methods / Capture Micro-C |
+| Bowtie 2 | HiC-Pro 3.1.0 used Bowtie 2 to map trimmed human Micro-C reads. Valid contacts were passed to regional filtering and Cooler. | Methods / Experimental methods / Capture Micro-C |
 | Cutadapt | The Capture Micro-C methods describe trimming raw reads to 50 bases with the wording "TrimGalore (Cutadapt, v0.6.10)" before HiC-Pro mapping. | Methods / Experimental methods / Capture Micro-C |
 | FastQC | Checked raw Capture Micro-C data from BGI before fixed-length trimming. The authors reported no irregularities among the replicates. | Methods / Experimental methods / Capture Micro-C |
 | HiC-Pro | Hi-C read processing. | Methods / Experimental methods / Capture Micro-C |
@@ -3696,7 +3710,7 @@ Nature Genetics · 2023-11-09 · [DOI](https://doi.org/10.1038/s41588-023-01554-
 | --- | --- | --- |
 | Subread suite | Used featureCounts 1.4.6-p4 for RNA gene counts against GENCODE v22 comprehensive. The separate ATAC section reports 1.4.6 for counting reads in peaks. | Methods / RNA sequencing |
 | BEDTools | The authors used bedtools2 intersect to remove alignments overlapping ENCODE hg38 blacklist intervals before Picard duplicate removal. | Methods / ATAC-seq |
-| Bowtie 2 | Short-read alignment. | Methods / Processing gRNA sequencing and gRNA analysis for FACS-based screens |
+| Bowtie 2 | Built a custom index for each human screen library and aligned its reads before counting guides and testing enrichment. | Methods / Processing gRNA sequencing and gRNA analysis for FACS-based screens |
 | Cell Ranger | Processed/demultiplexed scRNA-seq and generated transcript and guide-RNA UMI counts per cell barcode using CellRanger v6.0.1. | Methods / Processing and analyzing scRNA-seq |
 | ChIPseeker | Used ChIPseeker to annotate genomic regions and retrieve the nearest gene around each ATAC-seq peak in the hg38 analysis; peak calling, union-peak counting and DESeq2 testing were separate steps. | Methods / ATAC-seq |
 | deepTools | Generated CPM-normalized ATAC-seq bigWigs with deepTools3.0.1 bamCoverage after Bowtie1,blacklist and duplicate filtering. | Methods / ATAC-seq |
@@ -3866,7 +3880,7 @@ Nature Genetics · 2025-11-05 · [DOI](https://doi.org/10.1038/s41588-025-02388-
 | --- | --- | --- |
 | AlphaFold | Used predicted protein structures in the study's structural analysis. | Methods / Structural modeling of AR–PTGES3 complexes |
 | BEDTools | The authors used BEDTools to exclude ENCODE blacklist intervals from alignments after mapping-quality filtering. | Methods / ChIP–seq data analyses |
-| Bowtie 2 | Short-read alignment. | Methods / ATAC-seq data processing |
+| Bowtie 2 | Aligned trimmed ATAC-seq reads to GRCh38decoy using very-sensitive mode and selected uniquely mapped alignments. | Methods / ATAC-seq data processing |
 | BWA | BWA-MEM aligned trimmed ChIP-seq reads to hg38 for the study’s chromatin analyses. | Methods / ChIP–seq data analyses |
 | ChIPseeker | Annotated ATAC-seq peaks with ChIPseeker using hg38 GENCODE version 30 annotations after the reported alignment, filtering, peak-calling and DESeq2 workflow. | Methods / ATAC-seq data processing |
 | Cutadapt | Adapter trimming. | Methods / RNA sequencing |
@@ -4144,7 +4158,7 @@ Nature Genetics · 2026-08-10 · [DOI](https://doi.org/10.1038/s41588-026-02692-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| Bowtie 2 | Short-read alignment. | Methods / Metagenomic sequencing quality control and taxonomic profiling |
+| Bowtie 2 | Identified sequencing-control reads with a fast-local reference alignment and removed them before downstream processing. | Methods / Metagenomic sequencing quality control and taxonomic profiling |
 | BWA | BWA-MEM mapped paired-end reads to GRCh37 before somatic mutation analysis. | Methods / Mutation calling |
 | CIBERSORT | Cell-type deconvolution. | Methods / Decomposition of tumor immune environments |
 | Cutadapt | Adapter trimming. | Methods / Metagenomic sequencing quality control and taxonomic profiling |
@@ -4209,7 +4223,7 @@ Nature Genetics · 2026-08-04 · [DOI](https://doi.org/10.1038/s41588-026-02681-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| Bowtie 2 | Short-read alignment. | Methods / PCHi-C data preprocessing and detection of significant interactions |
+| Bowtie 2 | Aligned three ILC3 PCHi-C replicates to hg38 before HiCUP quality control and CHiCAGO interaction analysis. | Methods / PCHi-C data preprocessing and detection of significant interactions |
 | DESeq2 | Imported Salmon quantification through tximport and used DESeq2 contrasts across baseline/stimulation and targeting/scrambled conditions, separately for CRISPR activation/inhibition, after low-count filtering with alpha=0.05. Also reanalyzed TL1A gene counts. | Methods / RNA-seq data analysis |
 | LDSC | Used for annotation-stratified genetic enrichment. | Methods / RELI analysis |
 | Salmon | Mapped human and mouse RNA-seq reads to transcripts associated with hg38 and mm10 using Salmon. Imported transcript counts and collapsed to gene counts with tximport for separate DESeq2 differential analyses. | Methods / RNA-seq data analysis |
@@ -4284,7 +4298,7 @@ Nature Genetics · 2025-10-30 · [DOI](https://doi.org/10.1038/s41588-025-02389-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| Bowtie 2 | Short-read alignment. | Methods / ChIP–seq analyses |
+| Bowtie 2 | Mapped 50-bp single-end reads to hg38 and excluded reads below MAPQ 5 before combining replicates for peak calling. | Methods / ChIP–seq analyses |
 | Cytoscape | Network visualization and analysis. | Methods / ChIP–seq enrichment near regulated genes |
 | DESeq2 | Used DESeq2 for RNA-seq expression analysis; the paragraph attaches version 1.14.1 to wording that mentions both the DESeq2 package and R. | Methods / RNA-seq analyses |
 | DiffBind | Differential binding or accessibility across peak-count libraries. | Methods / ChIP–seq analyses |
@@ -4334,7 +4348,7 @@ Nature Genetics · 2025-10-29 · [DOI](https://doi.org/10.1038/s41588-025-02368-
 | --- | --- | --- |
 | StarDist | Used an in-house machine-learning procedure based on StarDist to classify detected nuclei in the dentate gyrus before intensity thresholding. | Methods / Confocal images acquisition and analysis |
 | BCLConvert | Sequencer BCL demultiplexing and FASTQ conversion. | Methods / ChIP–seq library preparation and analysis |
-| Bowtie 2 | Short-read alignment. | Methods / ChIP–seq library preparation and analysis |
+| Bowtie 2 | Aligned demultiplexed paired reads to mm10 with defaults before csaw peak analysis. | Methods / ChIP–seq library preparation and analysis |
 | Cell Ranger | Aligned scATAC-seq reads and counted features with cellranger-atac count using reported default parameters. | Methods / scATAC-seq and scRNA-seq library preparation and analyses |
 | edgeR | Count-based differential expression analysis. | Methods / ChIP–seq library preparation and analysis |
 | GenomicRanges | Genomic-range containers and overlap operations in R. | Methods / ChIP–seq library preparation and analysis |
@@ -4428,7 +4442,7 @@ Nature Genetics · 2024-09-18 · [DOI](https://doi.org/10.1038/s41588-024-01911-
 | --- | --- | --- |
 | BD FACSDiva | BD LSRII cytometry acquisition before FlowJo marker analysis. | Methods / Flow cytometry |
 | BEDTools | The authors used genomecov to create normalized CUT&Tag bedGraphs from human alignments before peak calling and visualization. | Methods / Data processing |
-| Bowtie 2 | Mapped CUT&Tag to hg38 using Bowtie2 2.2.3, end-to-end/very-sensitive, no-mixed/no-discordant, Phred33 and insert bounds 10–700. Classical ChIP used 2.2.3 against hg38/dm3; PRO-seq separately used 2.5.1. | Methods / Data processing |
+| Bowtie 2 | Mapped trimmed nascent RNA reads with 2.5.1. CUT&Tag used 2.2.3 on hg38 with very-sensitive end-to-end concordant alignment and 10–700 bp fragments. Classical ChIP used 2.2.3 on hg38 or dm3. | Methods / Data processing |
 | Cutadapt | Trimmed PRO-seq adapters with Cutadapt 1.18 before Bowtie2 2.5.1 alignment and NRSA gene-body analysis. | Methods / PRO–seq |
 | DESeq2 | Used DESeq2 for RNA-seq normalization/differential expression and Wald-based gene ranking, and VST for ATAC-seq clustering. For chromatin comparisons with n>2, DiffBind 3.12 used DESEQ2 at FDR<0.1; n=1 comparisons used a different Goodpeaks script. | Methods / Data processing |
 | DiffBind | Used DiffBind 3.12.0 with DESeq2 when n > 2 and FDR cutoff 0.1; displayed technical variability in PCA/heatmaps and randomized vehicle/DB2115 pairs as a null comparison. Used a custom script when n = 1. | Methods / Data processing |
@@ -4594,7 +4608,7 @@ Nature Genetics · 2026-07-22 · [DOI](https://doi.org/10.1038/s41588-026-02678-
 | BCFtools | Merged VCFs after alignment conversion and again after Paragraph SV genotyping using 1.20. The study retained biallelic SVs; separate tools handled left alignment, graph construction, annotation and imputation. | Methods / Graph-based pangenome construction |
 | Beagle | Imputed the filtered wheat VCFs using the reported Beagle 5.4 defaults after retaining biallelic SVs and excluding variants with more than 20 percent missing calls. | Methods / Variant calling and filtering |
 | BEDTools | BEDTools extracted candidate genes after the study identified selection regions in wheat. | Methods / Genomic selective-sweeping analysis |
-| Bowtie 2 | Short-read alignment. | Methods / Centromeric region identification |
+| Bowtie 2 | Aligned ChIP reads to each wheat genome with very-sensitive mode, up to ten placements and a 1,000-bp maximum fragment. Mixed and discordant alignments were disabled. | Methods / Centromeric region identification |
 | BWA-MEM2 | Mapped cleaned whole-genome reads from new and published accessions to the Kronos genome using BWA-MEM2 2.3 defaults before LUSH-DNASeq SNP/short-indel genotyping and biallelic quality filtering. | Methods / Variant calling and filtering |
 | deepTools | Converted filtered CENH3 ChIP-seq BAMs to normalized bigWig with deepTools3.5.5 defaults for visualization. | Methods / Centromeric region identification |
 | DIAMOND | Compared predicted proteins with UniMag, UniPoa and PTREP using DIAMOND2.1.8 as evidence for high-confidence, low-confidence and transposon-related gene-model classifications. | Methods / Genome annotation |
@@ -4814,7 +4828,7 @@ American Journal of Human Genetics · 2025-12-16 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| Bowtie 2 | Short-read alignment. | Material and methods / Identification and quantification of circRNAs in the 10 primary brain RNA-seq datasets |
+| Bowtie 2 | Mapped human brain RNA reads to hg19 and sent unmapped reads to find_circ in ten datasets. | Material and methods / Identification and quantification of circRNAs in the 10 primary brain RNA-seq datasets |
 | BWA | BWA-MEM aligned ten brain RNA-seq datasets to hg19 for subsequent CIRI2 detection. The paper reports four threads, score threshold 19 and an A option without its argument. | Material and methods / Identification and quantification of circRNAs in the 10 primary brain RNA-seq datasets |
 | CIRI2 | Used CIRI2-reported back-splice junction counts for circRNA quantification in the single-end MSBB cohort. | Material and methods / Identification and quantification of circRNAs in the 10 primary brain RNA-seq datasets |
 | CIRIquant | Constructed pseudo-circular circRNA references and realigned RNA-seq through HISAT2 for CIRIquant circRNA expression and circular-to-linear ratios. | Material and methods / Identification and quantification of circRNAs in the 10 primary brain RNA-seq datasets |
@@ -5097,7 +5111,7 @@ American Journal of Human Genetics · 2024-10-14 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| Bowtie 2 | Short-read alignment. | Methods / Single-sperm sequencing |
+| Bowtie 2 | Mapped human haploid-cell reads to hg38 with the chrY pseudoautosomal region masked before donor-level alignment aggregation and genotyping. | Methods / Single-sperm sequencing |
 | RepeatMasker | Masked simple repeats in Y-chromosome assemblies with RepeatMasker4.1.5 before separate tandem-repeat masking with TRF4.09 and progressiveMauve alignment for clock-model comparisons. | Methods / Reanalysis of Y chromosomes sequenced by Hallast and colleagues |
 | Sambamba | Alignment processing and duplicate removal. | Methods / Single-sperm sequencing |
 | SAMtools | SAMtools combined pseudoautosomal-region alignments across cells of the same donor. Sambamba then marked duplicates and FreeBayes called variants. | Methods / Single-sperm sequencing |
@@ -5519,7 +5533,7 @@ American Journal of Human Genetics · 2024-07-30 · [DOI](https://doi.org/10.101
 | Ballgown | Transcript expression analysis with assembled RNA transcripts. | Subjects, material, and methods / Short-read RNA-seq |
 | BEDTools | The authors intersected ATAC peaks with regions within 2 kb of promoters and ran multicov to count alignments in promoter peaks. | Subjects, material, and methods / Assay for transposase-accessible chromatin with high-throughput sequencing (ATAC-seq) |
 | biomaRt | Assigned Ensembl identifiers to gene symbols with biomaRt for short-read RNA-seq differential-expression analysis using edgeR. | Subjects, material, and methods / Short-read RNA-seq |
-| Bowtie 2 | Short-read alignment. | Subjects, material, and methods / Assay for transposase-accessible chromatin with high-throughput sequencing (ATAC-seq) |
+| Bowtie 2 | Aligned trimmed reads to hg38 with GNU parallel before mitochondrial and exclusion-list filtering, duplicate removal and peak calling. | Subjects, material, and methods / Assay for transposase-accessible chromatin with high-throughput sequencing (ATAC-seq) |
 | Cell Ranger | Processed targeted scRNA-seq and guide-RNA sequencing files with cellranger v7.1.0 before integrating their count matrices in Seurat. | Subjects, material, and methods / scRNA-seq |
 | edgeR | Count-based differential expression analysis. | Subjects, material, and methods / Short-read RNA-seq |
 | fastp | Applied fastp standard adapter/quality trimming to ATAC-seq reads before Bowtie2 mapping and subsequent read/peak/promoter processing. | Subjects, material, and methods / Assay for transposase-accessible chromatin with high-throughput sequencing (ATAC-seq) |
@@ -5623,7 +5637,7 @@ American Journal of Human Genetics · 2025-08-28 · [DOI](https://doi.org/10.101
 | featureCounts | Summarized uniquely mapped exonic reads to gene_id with Subread featureCounts 1.5.2. The released report describes strand-aware counting for strand-specific libraries. Eight deposited single-sample hit tables can be compared with the combined raw counts and two DESeq2 input matrices. | Material and methods / Bulk RNA-seq and RT-qPCR |
 | Harmony | After SCTransform normalization, the authors integrated individual samples with the HarmonyIntegration method. The first 15 PCs were used for UMAP. | Material and methods / snRNA-seq and data analysis |
 | bcl2fastq | Converted NovaSeq BCL data to FASTQ and demultiplexed paired-end RNA-seq with bcl2fastq 2.20, allowing one index mismatch. | Material and methods / Bulk RNA-seq and RT-qPCR |
-| Bowtie 2 | Short-read alignment. | Material and methods / Hi-C and data analysis |
+| Bowtie 2 | HiC-Pro 3.1.0 mapped human replicates with very-sensitive end-to-end alignment, a 30-base seed, linear minimum score L,-0.6,-0.2 and reordered output. | Material and methods / Hi-C and data analysis |
 | Cell Ranger | Used Cell Ranger count to align droplet reads to human GRCh38 and quantify annotated-gene transcripts per cell; its outputs also supplied later velocity counting. | Material and methods / snRNA-seq and data analysis |
 | cooltools | Chromosome conformation analysis. | Material and methods / Hi-C and data analysis |
 | DESeq2 | Used DESeq2 Wald testing with adjusted P<0.1 and removed Y-chromosome genes downstream. A separate comparison collapsed technical replicates with collapseReplicates and described a one-sided Wald test for SMS downregulation versus control. | Material and methods / Bulk RNA-seq and RT-qPCR |

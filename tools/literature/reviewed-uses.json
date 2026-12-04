@@ -111,8 +111,18 @@
       "doi": "10.1038/s41586-023-06805-y",
       "tool_id": "bowtie2",
       "evidence_paragraph_sha256": "426501db083d7a32a4b53c2ae25a6fee06d11cfd8b7660316d5f13a47dc838a6",
-      "use_summary": "Provided short-read alignment within the bisulfite-mapping pipeline.",
-      "implementation_scope_note": "Bowtie 2 alignment/reference-index integration remains pending; this is distinct from Bowtie 1."
+      "use_summary": "Used Bowtie 2 within Bismark 0.20 for one-pass snmC and two-pass snm3C mapping in single-cell mouse brain data.",
+      "implementation_scope_note": "Recover the precise patch release and the cited workflow for bisulfite mapping and contact processing.",
+      "analysis_role": "Mouse methylome alignment engine",
+      "evidence_section": "Methods / Mapping and primary QC",
+      "evidence_paragraph_index": 53,
+      "matched_text": "bowtie2",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719113/ (section: Methods / Mapping and primary QC)",
+      "source_role_qualification": {
+        "record": "docs/literature/bowtie2-studies/SOURCE-ROLES.json",
+        "reported_edition": "2.3 (abbreviated)",
+        "attribution": "study text"
+      }
     },
     {
       "pmcid": "PMC10719113",
@@ -690,27 +700,57 @@
       "doi": "10.1038/s41586-025-09890-3",
       "tool_id": "bowtie2",
       "evidence_paragraph_sha256": "0985c2273e7b7078245bca4ee4d9de7b1a757adf9159ba149f8e43b094183d29",
-      "use_summary": "Mapped GAM-library reads to GRCh38/hg38 using Bowtie 2 2.3.4.3 defaults; nonunique reads, MAPQ below 20 and PCR duplicates were excluded afterward.",
-      "implementation_scope_note": "The pinned 2.5.5 end-to-end sensitive mode exposes alignment; uniqueness criteria, MAPQ selection and PCR duplicate handling are distinct downstream steps, not automatically inferred from one reported alignment.",
-      "version_reported_near_name": "2.3.4.3"
+      "use_summary": "Mapped GAM libraries to hg38 with defaults and removed low-quality, nonunique and duplicate alignments. A separate ChIP/CUT&RUN analysis used 2.2.9 defaults. Two further CUT&RUN analyses used local alignment.",
+      "implementation_scope_note": "Separate the four contexts. The GAM uniqueness and MAPQ filters and downstream peak calling require additional operations.",
+      "version_reported_near_name": "2.3.4.3",
+      "analysis_role": "GAM and chromatin alignment",
+      "evidence_section": "Methods / GAM methods and data processing / GAM data sequence alignment",
+      "evidence_paragraph_index": 69,
+      "matched_text": "bowtie2",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12804090/ (section: Methods / GAM methods and data processing / GAM data sequence alignment)",
+      "source_role_qualification": {
+        "record": "docs/literature/bowtie2-studies/SOURCE-ROLES.json",
+        "reported_edition": "2.3.4.3 (GAM), 2.2.9 (ChIP/CUT&RUN), unspecified (local CUT&RUN)",
+        "attribution": "study text"
+      }
     },
     {
       "pmcid": "PMC10781638",
       "doi": "10.1038/s41586-023-06872-1",
       "tool_id": "bowtie2",
       "evidence_paragraph_sha256": "19f036b2d756ef371bb8c26bc7423210c241e5041b65faaa2fc7027e697b3709",
-      "use_summary": "Mapped sequencing reads to mm10 with Bowtie 2 2.3.5 local alignment, before SAMtools duplicate marking/MAPQ selection and BEDTools genomic-bin counting.",
-      "implementation_scope_note": "Use bowtie2 --mode local with an explicitly chosen preset. The 2.5.5 adapter does not establish 2.3.5 parity or perform bin counting/chromosome-imbalance cell selection.",
-      "version_reported_near_name": "2.3.5"
+      "use_summary": "Mapped embryonic reads locally to mm10. A separate GRCm38 analysis used very-sensitive end-to-end paired alignment, retained mapped reads and required concordance with inserts of 10–500 bp.",
+      "implementation_scope_note": "Keep the two alignment modes separate. SAMtools performed duplicate handling and the later MAPQ filtering.",
+      "version_reported_near_name": "2.3.5",
+      "analysis_role": "Mouse embryo read alignment",
+      "evidence_section": "Methods / Single-cell Repli-seq read alignment and quality control filtering",
+      "evidence_paragraph_index": 26,
+      "matched_text": "bowtie2",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10781638/ (section: Methods / Single-cell Repli-seq read alignment and quality control filtering)",
+      "source_role_qualification": {
+        "record": "docs/literature/bowtie2-studies/SOURCE-ROLES.json",
+        "reported_edition": "2.3.5",
+        "attribution": "study text"
+      }
     },
     {
       "pmcid": "PMC13668659",
       "doi": "10.1038/s41586-026-11053-x",
       "tool_id": "bowtie2",
       "evidence_paragraph_sha256": "3c15a8c0afc45aba419bab6d3d724cffd850ab776f85e9e81a35e31ed0676d00",
-      "use_summary": "Aligned paired-end chondrocyte ATAC-seq/CUT&Tag reads to GRCh38 using Bowtie 2 2.5.1 very-sensitive alignment with dovetail allowed and insert bounds 0 to 700, before Picard duplicate removal and MACS3 peaks.",
-      "implementation_scope_note": "Use --preset very-sensitive --dovetail true --min-insert 0 --max-insert 700 with paired reads. Runtime is pinned 2.5.5; version parity, upstream fastp and downstream peaks remain open. The paper also has separate MPRA barcode-mapping Bowtie evidence requiring additional-use review.",
-      "version_reported_near_name": "2.5.1"
+      "use_summary": "Used very-sensitive alignment in two reporter-library analyses. The first required proper pairs on the same test sequence and MAPQ ≥6 for either mate. The second required proper pairs, MAPQ ≥20 for both mates and a perfect 15M CIGAR and MD 15. Separately mapped chromatin reads to GRCh38 with dovetailing and inserts up to 700 bp.",
+      "implementation_scope_note": "The chromatin version applies only to the GRCh38 step. Reconstructing reporter counts requires both library references, distinct pair filters and the barcode linkage.",
+      "version_reported_near_name": "2.5.1",
+      "analysis_role": "Reporter-library and chromatin alignments",
+      "evidence_section": "Methods / Chondrocyte ATAC-seq and CUT&Tag",
+      "evidence_paragraph_index": 51,
+      "matched_text": "bowtie2",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668659/ (section: Methods / Chondrocyte ATAC-seq and CUT&Tag)",
+      "source_role_qualification": {
+        "record": "docs/literature/bowtie2-studies/SOURCE-ROLES.json",
+        "reported_edition": "2.5.1 (chromatin), unspecified (two reporter-library mappings)",
+        "attribution": "study text"
+      }
     },
     {
       "pmcid": "PMC10733147",
@@ -1872,8 +1912,8 @@
       "doi": "10.1038/s41588-024-01911-7",
       "tool_id": "bowtie2",
       "evidence_paragraph_sha256": "b7c4273d16d9c388e975990c42dd98f2966f691674eca94a1b99786ea0834757",
-      "use_summary": "Mapped CUT&Tag to hg38 using Bowtie2 2.2.3, end-to-end/very-sensitive, no-mixed/no-discordant, Phred33 and insert bounds 10–700. Classical ChIP used 2.2.3 against hg38/dm3; PRO-seq separately used 2.5.1.",
-      "implementation_scope_note": "Typed modern Bowtie2 supports these bulk paired choices, but the three assay/reference/version contracts remain distinct. Spike-in normalization and nascent-transcription quantification are separate stages.",
+      "use_summary": "Mapped trimmed nascent RNA reads with 2.5.1. CUT&Tag used 2.2.3 on hg38 with very-sensitive end-to-end concordant alignment and 10–700 bp fragments. Classical ChIP used 2.2.3 on hg38 or dm3.",
+      "implementation_scope_note": "Keep the assays and genome builds distinct. NRSA, coverage normalization and peak calling followed alignment.",
       "version_reported_near_name": "2.2.3 (CUT&Tag/ChIP); 2.5.1 (PRO-seq)",
       "supporting_evidence": [
         {
@@ -1886,7 +1926,17 @@
           "section": "Methods / Data processing",
           "paragraph_sha256": "972e0ef3e8f1843802cbdd5df9dfc7313d141c00b609b3d6260b72e9e5b63c40"
         }
-      ]
+      ],
+      "analysis_role": "Assay-specific human chromatin and RNA alignment",
+      "evidence_section": "Methods / Data processing",
+      "evidence_paragraph_index": 65,
+      "matched_text": "bowtie2",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525197/ (section: Methods / Data processing)",
+      "source_role_qualification": {
+        "record": "docs/literature/bowtie2-studies/SOURCE-ROLES.json",
+        "reported_edition": "2.5.1 (nascent RNA), 2.2.3 (CUT&Tag and ChIP)",
+        "attribution": "study text"
+      }
     },
     {
       "pmcid": "PMC11525197",
@@ -47340,6 +47390,510 @@
       "source_role_qualification": {
         "record": "docs/literature/bcftools-studies/SOURCE-ROLES.json",
         "reported_edition": "1.21",
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC13645644",
+      "doi": "10.1038/s41586-026-11048-8",
+      "tool_id": "bowtie2",
+      "analysis_role": "Chromatin read alignment",
+      "use_summary": "Aligned trimmed reads to hg19. Subsequent processing excluded mitochondrial and ENCODE blacklist alignments.",
+      "implementation_scope_note": "Exact runtime unresolved. Obtain the executable identity or analysis environment before reproducing this edition.",
+      "evidence_section": "Methods / END-seq analysis",
+      "evidence_paragraph_index": 61,
+      "evidence_paragraph_sha256": "d659c392dba8858a03fef54b2d1f5f3bd47b9d02300e9d2beb14707f9717b98c",
+      "matched_text": "Bowtie2",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13645644/ (section: Methods / END-seq analysis)",
+      "source_role_qualification": {
+        "record": "docs/literature/bowtie2-studies/SOURCE-ROLES.json",
+        "reported_edition": "2.2.5.1 (as reported, unresolved)",
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC11798873",
+      "doi": "10.1038/s41586-024-08333-9",
+      "tool_id": "bowtie2",
+      "analysis_role": "Multi-assay chromatin alignment",
+      "use_summary": "Mapped ChIP-seq, ATAC-seq and MNase-seq to mm9 using the very-sensitive preset and single- or paired-end input appropriate to each library.",
+      "implementation_scope_note": "SAMtools sorted the alignments. RNA-seq used STAR.",
+      "evidence_section": "Methods / Bioinformatics / Sequencing data processing and alignment",
+      "evidence_paragraph_index": 90,
+      "evidence_paragraph_sha256": "456abcca889769750470a055baca7c879545c935d36afb1f689d6e69c8d89585",
+      "matched_text": "Bowtie2",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11798873/ (section: Methods / Bioinformatics / Sequencing data processing and alignment)",
+      "source_role_qualification": {
+        "record": "docs/literature/bowtie2-studies/SOURCE-ROLES.json",
+        "reported_edition": "2.3.4.1",
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC10765522",
+      "doi": "10.1038/s41586-023-06845-4",
+      "tool_id": "bowtie2",
+      "analysis_role": "Mouse chromatin alignment",
+      "use_summary": "Mapped adapter-trimmed reads to mm10 with defaults, extending the maximum fragment size to 1,000 bp for ATAC-seq.",
+      "implementation_scope_note": "Obtain the edition for historical reproduction. Picard and SAMtools handled duplicates and mapping-quality selection.",
+      "evidence_section": "Methods / ATAC-seq / ATAC-seq data processing",
+      "evidence_paragraph_index": 27,
+      "evidence_paragraph_sha256": "e6b9a5addbea997bd8c8e393ce30362bb8606cd72b519d5c4af617479b892e79",
+      "matched_text": "Bowtie2",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10765522/ (section: Methods / ATAC-seq / ATAC-seq data processing)",
+      "source_role_qualification": {
+        "record": "docs/literature/bowtie2-studies/SOURCE-ROLES.json",
+        "reported_edition": null,
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC12893915",
+      "doi": "10.1038/s41586-025-09866-3",
+      "tool_id": "bowtie2",
+      "analysis_role": "Public ATAC-seq read alignment",
+      "use_summary": "Aligned trimmed ATAC-seq reads to hg19 for peak analysis, including Jurkat data.",
+      "implementation_scope_note": "Duplicate handling and narrow peak calling were assigned to MACS3.",
+      "evidence_section": "Methods / Linkage disequilibrium score regression",
+      "evidence_paragraph_index": 64,
+      "evidence_paragraph_sha256": "5f0d5f51a732f50c13a5cc691a1ef600519252540110e9d0a67c219ddfa356b7",
+      "matched_text": "Bowtie2",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12893915/ (section: Methods / Linkage disequilibrium score regression)",
+      "source_role_qualification": {
+        "record": "docs/literature/bowtie2-studies/SOURCE-ROLES.json",
+        "reported_edition": "2.3.4.1",
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC11839475",
+      "doi": "10.1038/s41586-024-08420-x",
+      "tool_id": "bowtie2",
+      "analysis_role": "Ancient human HLA alignment",
+      "use_summary": "Aligned merged reads of at least 30 bp to an HLA reference in local mode. Investigators inspected unambiguous alignments and reconstructed haplotype consensus sequences.",
+      "implementation_scope_note": "Obtain the HLA reference and manual decisions to reproduce the allele assignments.",
+      "evidence_section": "Methods / Y-chromosome and phenotypes",
+      "evidence_paragraph_index": 43,
+      "evidence_paragraph_sha256": "b7eef073d278a8ecd330f1b405faa713c1d29d9204f2c32efa27cd34276ae74f",
+      "matched_text": "Bowtie2",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11839475/ (section: Methods / Y-chromosome and phenotypes)",
+      "source_role_qualification": {
+        "record": "docs/literature/bowtie2-studies/SOURCE-ROLES.json",
+        "reported_edition": "2.2.6",
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC12779559",
+      "doi": "10.1038/s41586-025-09853-8",
+      "tool_id": "bowtie2",
+      "analysis_role": "Structural-RNA depletion before splice alignment",
+      "use_summary": "Mapped reads to a combined repetitive and structural RNA reference. Unaligned reads were passed to STAR for alignment to the C. elegans genome.",
+      "implementation_scope_note": "Recover the study reference and rule for retaining paired mates. The individual-mate FASTQ export supplies explicitly defined unaligned reads.",
+      "evidence_section": "Methods / RIP–seq",
+      "evidence_paragraph_index": 36,
+      "evidence_paragraph_sha256": "c1b487914e2beb6b7e8dc4326a06744068f5f47e9157a09cdafc0a1f37294760",
+      "matched_text": "Bowtie2",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12779559/ (section: Methods / RIP–seq)",
+      "source_role_qualification": {
+        "record": "docs/literature/bowtie2-studies/SOURCE-ROLES.json",
+        "reported_edition": "2.5.1",
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC11754113",
+      "doi": "10.1038/s41586-024-08314-y",
+      "tool_id": "bowtie2",
+      "analysis_role": "Human chromatin alignment and spike-in calibration",
+      "use_summary": "Mapped human T-cell reads to GRCh38 with dovetailing. Calibration used a separate reference and disabled both overlap and dovetailing. Both alignments reported 10–700 bp inserts, eight threads, local mode and the literal very-sensitive preset.",
+      "implementation_scope_note": "Use separate reference bundles and preserve the reported flag order and overlap/dovetail settings for each alignment.",
+      "evidence_section": "Methods / CUT&RUN analysis",
+      "evidence_paragraph_index": 50,
+      "evidence_paragraph_sha256": "1fd25d43a407a6b8328a292bf7a1d8d9c50874ebe29c97e8d0f7f1566ee1b123",
+      "matched_text": "Bowtie2",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754113/ (section: Methods / CUT&RUN analysis)",
+      "source_role_qualification": {
+        "record": "docs/literature/bowtie2-studies/SOURCE-ROLES.json",
+        "reported_edition": "2.2.5",
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC10764277",
+      "doi": "10.1038/s41586-023-06838-3",
+      "tool_id": "bowtie2",
+      "analysis_role": "Human sequence removal",
+      "use_summary": "Aligned trimmed metagenomic read pairs to human hg19 before removing host-derived sequences.",
+      "implementation_scope_note": "The study omits the exact mate-level removal rule.",
+      "evidence_section": "Methods / MAGs / Short-read shotgun sequencing",
+      "evidence_paragraph_index": 33,
+      "evidence_paragraph_sha256": "f3ac61ba81f4432914e6822f88683da73381bb40bb9d09d9173c8c9a8f3cb25c",
+      "matched_text": "bowtie2",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10764277/ (section: Methods / MAGs / Short-read shotgun sequencing)",
+      "source_role_qualification": {
+        "record": "docs/literature/bowtie2-studies/SOURCE-ROLES.json",
+        "reported_edition": "2.3.4.1",
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC11711094",
+      "doi": "10.1038/s41586-024-08307-x",
+      "tool_id": "bowtie2",
+      "analysis_role": "Mouse CUT&Tag alignment",
+      "use_summary": "Mapped paired CUT&Tag reads to mm10 with very-sensitive end-to-end alignment, no mixed or discordant pairs and 10–700 bp inserts. A second description refers to unique reads and at most two mismatches.",
+      "implementation_scope_note": "The second description needs its full-read mismatch and uniqueness rule. A seed mismatch setting alone cannot reproduce it.",
+      "evidence_section": "Methods / Cut&Tag data processing",
+      "evidence_paragraph_index": 54,
+      "evidence_paragraph_sha256": "d9b46780a9031df1d2d25a0533c8b38ae7038e232075603177507fbdfce3b833",
+      "matched_text": "Bowtie2",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11711094/ (section: Methods / Cut&Tag data processing)",
+      "source_role_qualification": {
+        "record": "docs/literature/bowtie2-studies/SOURCE-ROLES.json",
+        "reported_edition": "2.3.5.1",
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC13668669",
+      "doi": "10.1038/s41586-026-10987-6",
+      "tool_id": "bowtie2",
+      "analysis_role": "Alignment engine for bisulfite sequencing",
+      "use_summary": "Bismark 0.16.2 used Bowtie 2 to map trimmed methylome reads to hg38, with a separate conversion control.",
+      "implementation_scope_note": "Study reproduction requires Bismark's converted references and methylation workflows.",
+      "evidence_section": "Methods / WGBS library creation and analysis",
+      "evidence_paragraph_index": 34,
+      "evidence_paragraph_sha256": "8b114fa46ccefa7bcfd120e53b7af58588daf384aafec031e9973f21345ce704",
+      "matched_text": "Bowtie2",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668669/ (section: Methods / WGBS library creation and analysis)",
+      "source_role_qualification": {
+        "record": "docs/literature/bowtie2-studies/SOURCE-ROLES.json",
+        "reported_edition": "2.4.1",
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC10719095",
+      "doi": "10.1038/s41586-023-06819-6",
+      "tool_id": "bowtie2",
+      "analysis_role": "Single-cell methylome alignment engine",
+      "use_summary": "Bismark 0.20 used Bowtie 2 during one-pass snmC and two-pass snm3C mapping in four mammalian species.",
+      "implementation_scope_note": "Recover the precise patch release, converted references and multi-pass Bismark pipeline.",
+      "evidence_section": "Methods / Data preprocessing / Mapping and quality control of snm3C-seq data",
+      "evidence_paragraph_index": 52,
+      "evidence_paragraph_sha256": "f66b63c75ffcaaeef259c84c9db24d0817264827d94f4f9e23b80c8a79131129",
+      "matched_text": "bowtie2",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719095/ (section: Methods / Data preprocessing / Mapping and quality control of snm3C-seq data)",
+      "source_role_qualification": {
+        "record": "docs/literature/bowtie2-studies/SOURCE-ROLES.json",
+        "reported_edition": "2.3 (abbreviated)",
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC13649568",
+      "doi": "10.1038/s41588-026-02776-8",
+      "tool_id": "bowtie2",
+      "analysis_role": "Allele-specific capture alignment",
+      "use_summary": "Aligned per-capture FASTQs to hg38 and used separate alternate-genome mappings with Bowtie 2 and BLAT to address mapping bias.",
+      "implementation_scope_note": "Obtain the study-specific alternate references, splitting scripts, and edition for donor-level reconstruction.",
+      "evidence_section": "Methods / Single-allele MCC analysis",
+      "evidence_paragraph_index": 52,
+      "evidence_paragraph_sha256": "9d74bc876abbc8b62e19ae7cd101d4542c33e519ca818b9f6e9b8fda1932ee2d",
+      "matched_text": "Bowtie2",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649568/ (section: Methods / Single-allele MCC analysis)",
+      "source_role_qualification": {
+        "record": "docs/literature/bowtie2-studies/SOURCE-ROLES.json",
+        "reported_edition": null,
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC13649559",
+      "doi": "10.1038/s41588-026-02770-0",
+      "tool_id": "bowtie2",
+      "analysis_role": "Chromatin read alignment with multiple placements",
+      "use_summary": "Aligned reads to mm10 or hg38 with up to two reported alignments per read and four threads. SAMtools handled conversion and sorting.",
+      "implementation_scope_note": "Retain secondary alignments. Coverage normalization used deepTools.",
+      "evidence_section": "Methods / Next-generation sequencing (NGS) and data analysis",
+      "evidence_paragraph_index": 43,
+      "evidence_paragraph_sha256": "63a56df8e22ab40251e3f600768182a2a693fdf13feebd9296f6dcf033fa1110",
+      "matched_text": "Bowtie 2",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649559/ (section: Methods / Next-generation sequencing (NGS) and data analysis)",
+      "source_role_qualification": {
+        "record": "docs/literature/bowtie2-studies/SOURCE-ROLES.json",
+        "reported_edition": "2.4.2",
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC10786724",
+      "doi": "10.1038/s41588-023-01603-8",
+      "tool_id": "bowtie2",
+      "analysis_role": "CUT&Tag and CUT&RUN/ChIP alignment",
+      "use_summary": "Mapped mouse CUT&Tag pairs locally to mm10 with soft-clipped TLEN handling and dovetailing up to 1,000 bp. CUT&RUN/ChIP used end-to-end alignment up to 700 bp.",
+      "implementation_scope_note": "The spike-in description names E. coli and the yeast assembly R64-1-1. Resolve the actual reference and aligner edition before reproducing calibration.",
+      "evidence_section": "Methods / Sequencing, data processing, data analysis and data visualization",
+      "evidence_paragraph_index": 29,
+      "evidence_paragraph_sha256": "befe4dbba3d0bc9856b20b4100aacd8c979f6b166d722d9c486d7b2d613f8de7",
+      "matched_text": "Bowtie2",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10786724/ (section: Methods / Sequencing, data processing, data analysis and data visualization)",
+      "source_role_qualification": {
+        "record": "docs/literature/bowtie2-studies/SOURCE-ROLES.json",
+        "reported_edition": null,
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC12695648",
+      "doi": "10.1038/s41588-025-02409-6",
+      "tool_id": "bowtie2",
+      "analysis_role": "ChIP-seq alignment with conflicting fragment limits",
+      "use_summary": "Reported Bowtie 2 v1.2 and described a maximum fragment of 2,000 bp while giving -I 2000, the minimum-insert option.",
+      "implementation_scope_note": "Obtain the original executable and command before selecting a version or fragment constraint.",
+      "evidence_section": "Methods / ChIP–seq library preparation and analysis",
+      "evidence_paragraph_index": 49,
+      "evidence_paragraph_sha256": "b8ee0c2ce8208e736b6d8dae2555d90e7ca85b56630e720797d3b31eb7b9e5be",
+      "matched_text": "bowtie2",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695648/ (section: Methods / ChIP–seq library preparation and analysis)",
+      "source_role_qualification": {
+        "record": "docs/literature/bowtie2-studies/SOURCE-ROLES.json",
+        "reported_edition": "1.2 (as reported, unresolved)",
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC10703691",
+      "doi": "10.1038/s41588-023-01565-x",
+      "tool_id": "bowtie2",
+      "analysis_role": "Local chromatin read alignment",
+      "use_summary": "Mapped libraries to hg19 with very-sensitive-local. Peaks were subsequently excluded when average read MAPQ was below 20.",
+      "implementation_scope_note": "Apply the reported threshold at the peak level when reproducing downstream results.",
+      "evidence_section": "Methods / Chromatin immunoprecipitation / ChIP–seq analysis",
+      "evidence_paragraph_index": 41,
+      "evidence_paragraph_sha256": "724d6b3594d203149ed8a8f2ccc2db3e87ec7faf7d3b6070e1e1ebe37c89b7ba",
+      "matched_text": "Bowtie2",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703691/ (section: Methods / Chromatin immunoprecipitation / ChIP–seq analysis)",
+      "source_role_qualification": {
+        "record": "docs/literature/bowtie2-studies/SOURCE-ROLES.json",
+        "reported_edition": "2.4.4",
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC12695666",
+      "doi": "10.1038/s41588-025-02406-9",
+      "tool_id": "bowtie2",
+      "analysis_role": "Alignment within HiC-Pro",
+      "use_summary": "HiC-Pro 3.1.0 used Bowtie 2 to map trimmed human Micro-C reads. Valid contacts were passed to regional filtering and Cooler.",
+      "implementation_scope_note": "Reproducing valid contacts requires HiC-Pro pairing and filtering.",
+      "evidence_section": "Methods / Experimental methods / Capture Micro-C",
+      "evidence_paragraph_index": 58,
+      "evidence_paragraph_sha256": "0b01738130baaf6560e81e4b80026b742bddc0bffc51e1e83f6bf736b50884c7",
+      "matched_text": "Bowtie2",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695666/ (section: Methods / Experimental methods / Capture Micro-C)",
+      "source_role_qualification": {
+        "record": "docs/literature/bowtie2-studies/SOURCE-ROLES.json",
+        "reported_edition": "2.4.4",
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC10703699",
+      "doi": "10.1038/s41588-023-01554-0",
+      "tool_id": "bowtie2",
+      "analysis_role": "Library-specific read alignment",
+      "use_summary": "Built a custom index for each human screen library and aligned its reads before counting guides and testing enrichment.",
+      "implementation_scope_note": "Library definitions, counting logic and DESeq2 model are separate requirements for the published enrichment analysis.",
+      "evidence_section": "Methods / Processing gRNA sequencing and gRNA analysis for FACS-based screens",
+      "evidence_paragraph_index": 46,
+      "evidence_paragraph_sha256": "bd3d000148ce9590a715a7b72ed16a55df463ee50e475c3b6de7b5c53519f435",
+      "matched_text": "bowtie2",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703699/ (section: Methods / Processing gRNA sequencing and gRNA analysis for FACS-based screens)",
+      "source_role_qualification": {
+        "record": "docs/literature/bowtie2-studies/SOURCE-ROLES.json",
+        "reported_edition": null,
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC12695660",
+      "doi": "10.1038/s41588-025-02388-8",
+      "tool_id": "bowtie2",
+      "analysis_role": "Human ATAC-seq alignment",
+      "use_summary": "Aligned trimmed ATAC-seq reads to GRCh38decoy using very-sensitive mode and selected uniquely mapped alignments.",
+      "implementation_scope_note": "Recover the exact decoy reference and unique-read filter for replication.",
+      "evidence_section": "Methods / ATAC-seq data processing",
+      "evidence_paragraph_index": 40,
+      "evidence_paragraph_sha256": "93cde454fd755c9ea684a26686ae71ca8242d1882767aafcf3c66c345767d5f3",
+      "matched_text": "Bowtie2",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695660/ (section: Methods / ATAC-seq data processing)",
+      "source_role_qualification": {
+        "record": "docs/literature/bowtie2-studies/SOURCE-ROLES.json",
+        "reported_edition": "2.3.5.1",
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC13553305",
+      "doi": "10.1038/s41588-026-02692-x",
+      "tool_id": "bowtie2",
+      "analysis_role": "Sequencing-control read filtering",
+      "use_summary": "Identified sequencing-control reads with a fast-local reference alignment and removed them before downstream processing.",
+      "implementation_scope_note": "Recover the control reference revision and mate-retention rule.",
+      "evidence_section": "Methods / Metagenomic sequencing quality control and taxonomic profiling",
+      "evidence_paragraph_index": 43,
+      "evidence_paragraph_sha256": "bbe484f755e17cdbf827668e34c9b04a0cc15a44edfadb332f0644443e6abed0",
+      "matched_text": "Bowtie2",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553305/ (section: Methods / Metagenomic sequencing quality control and taxonomic profiling)",
+      "source_role_qualification": {
+        "record": "docs/literature/bowtie2-studies/SOURCE-ROLES.json",
+        "reported_edition": "2.2.9",
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC13447110",
+      "doi": "10.1038/s41588-026-02681-0",
+      "tool_id": "bowtie2",
+      "analysis_role": "Promoter capture Hi-C alignment",
+      "use_summary": "Aligned three ILC3 PCHi-C replicates to hg38 before HiCUP quality control and CHiCAGO interaction analysis.",
+      "implementation_scope_note": "Obtain the aligner edition and downstream contact workflow for reproduction.",
+      "evidence_section": "Methods / PCHi-C data preprocessing and detection of significant interactions",
+      "evidence_paragraph_index": 41,
+      "evidence_paragraph_sha256": "8d9de704caabb4e6ee7ece0fc28f5ff18b01395785be96f0e6161ffa2c2a29be",
+      "matched_text": "Bowtie2",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447110/ (section: Methods / PCHi-C data preprocessing and detection of significant interactions)",
+      "source_role_qualification": {
+        "record": "docs/literature/bowtie2-studies/SOURCE-ROLES.json",
+        "reported_edition": null,
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC12695649",
+      "doi": "10.1038/s41588-025-02389-7",
+      "tool_id": "bowtie2",
+      "analysis_role": "Human single-end ChIP alignment",
+      "use_summary": "Mapped 50-bp single-end reads to hg38 and excluded reads below MAPQ 5 before combining replicates for peak calling.",
+      "implementation_scope_note": "The MAPQ filter and MACS2 call follow alignment.",
+      "evidence_section": "Methods / ChIP–seq analyses",
+      "evidence_paragraph_index": 36,
+      "evidence_paragraph_sha256": "f5e3d657abf9b0084401b62b9e83fdd8ca00ed0169e348fdb0ec40847fa3a976",
+      "matched_text": "bowtie2",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695649/ (section: Methods / ChIP–seq analyses)",
+      "source_role_qualification": {
+        "record": "docs/literature/bowtie2-studies/SOURCE-ROLES.json",
+        "reported_edition": "2.2.6",
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC12597831",
+      "doi": "10.1038/s41588-025-02368-y",
+      "tool_id": "bowtie2",
+      "analysis_role": "Mouse paired-end chromatin alignment",
+      "use_summary": "Aligned demultiplexed paired reads to mm10 with defaults before csaw peak analysis.",
+      "implementation_scope_note": "Recover the same reference and downstream normalization for study-level peak calls.",
+      "evidence_section": "Methods / ChIP–seq library preparation and analysis",
+      "evidence_paragraph_index": 23,
+      "evidence_paragraph_sha256": "e1b791cf00909101476ae2171f3ce9188f7cfb639792d500f95aae8262bc200b",
+      "matched_text": "bowtie2",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597831/ (section: Methods / ChIP–seq library preparation and analysis)",
+      "source_role_qualification": {
+        "record": "docs/literature/bowtie2-studies/SOURCE-ROLES.json",
+        "reported_edition": "2.4.5",
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC13447107",
+      "doi": "10.1038/s41588-026-02678-9",
+      "tool_id": "bowtie2",
+      "analysis_role": "Wheat CENH3 ChIP alignment",
+      "use_summary": "Aligned ChIP reads to each wheat genome with very-sensitive mode, up to ten placements and a 1,000-bp maximum fragment. Mixed and discordant alignments were disabled.",
+      "implementation_scope_note": "Secondary placement reporting precedes SAMtools flag and MAPQ filtering and MACS3 peak calling.",
+      "evidence_section": "Methods / Centromeric region identification",
+      "evidence_paragraph_index": 43,
+      "evidence_paragraph_sha256": "e809d39864f15851fa4029c748f747c0fd97b6faf263bde5141c13a50267ee20",
+      "matched_text": "Bowtie2",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447107/ (section: Methods / Centromeric region identification)",
+      "source_role_qualification": {
+        "record": "docs/literature/bowtie2-studies/SOURCE-ROLES.json",
+        "reported_edition": "2.5.1",
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC12824624",
+      "doi": "10.1016/j.ajhg.2025.11.012",
+      "tool_id": "bowtie2",
+      "analysis_role": "Unmapped reads for circular RNA discovery",
+      "use_summary": "Mapped human brain RNA reads to hg19 and sent unmapped reads to find_circ in ten datasets.",
+      "implementation_scope_note": "Recover the aligner edition, mate-selection convention and find_circ configuration for circRNA calls.",
+      "evidence_section": "Material and methods / Identification and quantification of circRNAs in the 10 primary brain RNA-seq datasets",
+      "evidence_paragraph_index": 11,
+      "evidence_paragraph_sha256": "03bee5791747cdcfae0b632943912d3f25e0bedc273417807e481503173b0165",
+      "matched_text": "Bowtie2",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824624/ (section: Material and methods / Identification and quantification of circRNAs in the 10 primary brain RNA-seq datasets)",
+      "source_role_qualification": {
+        "record": "docs/literature/bowtie2-studies/SOURCE-ROLES.json",
+        "reported_edition": null,
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC11568759",
+      "doi": "10.1016/j.ajhg.2024.09.005",
+      "tool_id": "bowtie2",
+      "analysis_role": "Pseudoautosomal read alignment",
+      "use_summary": "Mapped human haploid-cell reads to hg38 with the chrY pseudoautosomal region masked before donor-level alignment aggregation and genotyping.",
+      "implementation_scope_note": "Supply the masked study reference. Donor aggregation, duplicate handling and variant calling require additional operations.",
+      "evidence_section": "Methods / Single-sperm sequencing",
+      "evidence_paragraph_index": 15,
+      "evidence_paragraph_sha256": "8d8785c53a087ff98eba096f3e2f9e4a4f1c475127a0860b99e1c991d4c031fc",
+      "matched_text": "Bowtie2",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568759/ (section: Methods / Single-sperm sequencing)",
+      "source_role_qualification": {
+        "record": "docs/literature/bowtie2-studies/SOURCE-ROLES.json",
+        "reported_edition": "2.4.2",
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC11339655",
+      "doi": "10.1016/j.ajhg.2024.06.018",
+      "tool_id": "bowtie2",
+      "analysis_role": "Human ATAC-seq alignment",
+      "use_summary": "Aligned trimmed reads to hg38 with GNU parallel before mitochondrial and exclusion-list filtering, duplicate removal and peak calling.",
+      "implementation_scope_note": "Recover the historical edition and reference. The exclusion list and SAMtools duplicate handling act after mapping.",
+      "evidence_section": "Subjects, material, and methods / Assay for transposase-accessible chromatin with high-throughput sequencing (ATAC-seq)",
+      "evidence_paragraph_index": 13,
+      "evidence_paragraph_sha256": "33f2163d97d3cdb6e45c8a88bb46f1190e2a4cd814cebb9958c0fb7ce70dd9b8",
+      "matched_text": "bowtie2",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339655/ (section: Subjects, material, and methods / Assay for transposase-accessible chromatin with high-throughput sequencing (ATAC-seq))",
+      "source_role_qualification": {
+        "record": "docs/literature/bowtie2-studies/SOURCE-ROLES.json",
+        "reported_edition": null,
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC12696504",
+      "doi": "10.1016/j.ajhg.2025.07.020",
+      "tool_id": "bowtie2",
+      "analysis_role": "Alignment within HiC-Pro",
+      "use_summary": "HiC-Pro 3.1.0 mapped human replicates with very-sensitive end-to-end alignment, a 30-base seed, linear minimum score L,-0.6,-0.2 and reordered output.",
+      "implementation_scope_note": "HiC-Pro valid-pair processing, MAPQ filtering, Cooler matrices and TAD calls are additional workflow steps.",
+      "evidence_section": "Material and methods / Hi-C and data analysis",
+      "evidence_paragraph_index": 9,
+      "evidence_paragraph_sha256": "1b4fceedd203637c30a26e70d3136361ce540e2adfa1676b69ef55a42f1a9b8e",
+      "matched_text": "bowtie2",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696504/ (section: Material and methods / Hi-C and data analysis)",
+      "source_role_qualification": {
+        "record": "docs/literature/bowtie2-studies/SOURCE-ROLES.json",
+        "reported_edition": null,
         "attribution": "study text"
       }
     }

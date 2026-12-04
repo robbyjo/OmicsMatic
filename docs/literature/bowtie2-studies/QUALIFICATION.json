@@ -1,0 +1,208 @@
+{
+  "jar_sha256": "3f179df74ed3cc89e68490fd3d829a495d7ad2b2b69b103fc69b9ef429b044c4",
+  "read_pairs": 1024,
+  "runs": {
+    "2.2.3-baseline": {
+      "records": 2048,
+      "mapped": 1689,
+      "secondary": 0,
+      "direct_records_exact": true,
+      "unmapped_fastq_1": 169,
+      "unmapped_fastq_2": 190
+    },
+    "2.2.3-cut-tag": {
+      "records": 2048,
+      "mapped": 1286,
+      "secondary": 0,
+      "direct_records_exact": true
+    },
+    "2.2.5-baseline": {
+      "records": 2048,
+      "mapped": 1689,
+      "secondary": 0,
+      "direct_records_exact": true,
+      "unmapped_fastq_1": 169,
+      "unmapped_fastq_2": 190
+    },
+    "2.2.5-literal-local": {
+      "records": 2048,
+      "mapped": 1200,
+      "secondary": 0,
+      "direct_records_exact": true
+    },
+    "2.2.6-baseline": {
+      "records": 2048,
+      "mapped": 1689,
+      "secondary": 0,
+      "direct_records_exact": true,
+      "unmapped_fastq_1": 169,
+      "unmapped_fastq_2": 190
+    },
+    "2.2.9-baseline": {
+      "records": 2048,
+      "mapped": 1689,
+      "secondary": 0,
+      "direct_records_exact": true,
+      "unmapped_fastq_1": 169,
+      "unmapped_fastq_2": 190
+    },
+    "2.2.9-fast-local": {
+      "records": 2048,
+      "mapped": 2029,
+      "secondary": 0,
+      "direct_records_exact": true
+    },
+    "2.3.4.1-baseline": {
+      "records": 2048,
+      "mapped": 1689,
+      "secondary": 0,
+      "direct_records_exact": true,
+      "unmapped_fastq_1": 169,
+      "unmapped_fastq_2": 190
+    },
+    "2.3.4.3-baseline": {
+      "records": 2048,
+      "mapped": 1689,
+      "secondary": 0,
+      "direct_records_exact": true,
+      "unmapped_fastq_1": 169,
+      "unmapped_fastq_2": 190
+    },
+    "2.3.5-baseline": {
+      "records": 2048,
+      "mapped": 1689,
+      "secondary": 0,
+      "direct_records_exact": true,
+      "unmapped_fastq_1": 169,
+      "unmapped_fastq_2": 190
+    },
+    "2.3.5-mapped-only": {
+      "records": 1164,
+      "mapped": 1164,
+      "secondary": 0,
+      "direct_records_exact": true
+    },
+    "2.3.5.1-baseline": {
+      "records": 2048,
+      "mapped": 1689,
+      "secondary": 0,
+      "direct_records_exact": true,
+      "unmapped_fastq_1": 169,
+      "unmapped_fastq_2": 190
+    },
+    "2.4.1-baseline": {
+      "records": 2048,
+      "mapped": 1689,
+      "secondary": 0,
+      "direct_records_exact": true,
+      "unmapped_fastq_1": 169,
+      "unmapped_fastq_2": 190
+    },
+    "2.4.2-baseline": {
+      "records": 2048,
+      "mapped": 1689,
+      "secondary": 0,
+      "direct_records_exact": true,
+      "unmapped_fastq_1": 169,
+      "unmapped_fastq_2": 190
+    },
+    "2.4.2-multiple": {
+      "records": 2062,
+      "mapped": 1703,
+      "secondary": 14,
+      "direct_records_exact": true
+    },
+    "2.4.4-baseline": {
+      "records": 2048,
+      "mapped": 1689,
+      "secondary": 0,
+      "direct_records_exact": true,
+      "unmapped_fastq_1": 169,
+      "unmapped_fastq_2": 190
+    },
+    "2.4.4-score": {
+      "records": 2048,
+      "mapped": 1506,
+      "secondary": 0,
+      "direct_records_exact": true
+    },
+    "2.4.5-baseline": {
+      "records": 2048,
+      "mapped": 1689,
+      "secondary": 0,
+      "direct_records_exact": true,
+      "unmapped_fastq_1": 169,
+      "unmapped_fastq_2": 190
+    },
+    "2.5.1-baseline": {
+      "records": 2048,
+      "mapped": 1689,
+      "secondary": 0,
+      "direct_records_exact": true,
+      "unmapped_fastq_1": 169,
+      "unmapped_fastq_2": 190
+    },
+    "2.5.1-soft-clips": {
+      "records": 2048,
+      "mapped": 1888,
+      "secondary": 0,
+      "direct_records_exact": true
+    },
+    "2.5.1-ten-placements": {
+      "records": 2078,
+      "mapped": 1364,
+      "secondary": 30,
+      "direct_records_exact": true
+    },
+    "2.5.1-single-unmapped": {
+      "records": 1024,
+      "mapped": 854,
+      "secondary": 0,
+      "direct_records_exact": true,
+      "unmapped_fastq_1": 170
+    }
+  },
+  "controls": {
+    "wrong-runtime": 3,
+    "absent-runtime": 3,
+    "cross-version-index": 2
+  },
+  "windows_tests": {
+    "tested_default_bowtie_version": "2.5.5",
+    "passed": [
+      "realBowtieSmallAndLargeIndexesMapGzipReadsAtKnownPositions()",
+      "realBowtieLocalSoftClipsAndPairedDovetailSettingsPreserveMates()",
+      "missingRuntimeAndInvalidTimeoutHaveDistinctActionableOutcomes()",
+      "indexCorruptionAndMismatchedPairsFailBeforePublishingAlignment()",
+      "validatesForwardReverseInsertDistributionAndEdition()",
+      "validatesBowtieScoreFunctionsAndExactEditions()"
+    ],
+    "skipped_without_windows_bwa": [
+      "realBwaMemAndBacktrackMapKnownSingleReadsFromUnmodifiedBuild()",
+      "realBwaPairedMemAndSampeRetainReadPairsAndKnownOrigins()",
+      "realBwaSplitReadAndPicardCompatibilityHaveExplicitSecondaryStatus()"
+    ]
+  },
+  "linux_bwa_regression": {
+    "version": "0.7.19-r1273",
+    "primary_each": 2048,
+    "bwa_mem_mapped": 2048,
+    "bwa_backtrack_mapped": 1734,
+    "build_warnings": 9
+  },
+  "linux_installer": {
+    "fresh_release": "2.4.2",
+    "archive_and_four_binaries_verified": true,
+    "offline_reuse": true,
+    "absent_without_download_exit": 3
+  },
+  "comparison_scope": "First 1,024 synchronized read pairs from the pinned public ERR188383 chromosome X subset. All non-header SAM lines compared in order against independent index builds and direct upstream invocations. Mate-specific exported FASTQs compared to original reads selected by direct primary SAM flags.",
+  "source_sha256_lf": {
+    "src/main/java/org/jlinalg/cli/ReadAlignmentCli.java": "b5c8f754376b71f186b9bb17d30e1b7a408e8a532db0b6a26bb76cb31eae66fe",
+    "src/test/java/org/jlinalg/cli/ReadAlignmentCliTest.java": "3f4b375ddf27cb5a4eebb5d444701ea818e181c09e0b18bb1b2bad360a2b09ad",
+    "tools/literature/bowtie2_studies/qualify.py": "181cc394cb25787a95a47c23a2bd91fe476c8e37c84ca85104fe2e66e221f5c8",
+    "tools/literature/bowtie2_studies/install_linux.py": "e18b21a920c8f76c8ac5c5a2cb3d11f4076f04bdfaf1fec871af8ecae22868d7",
+    "docs/literature/bowtie2-studies/RUNTIMES.json": "01689fe1e0d5da24b7f66b00552eb38ccd5b80864906a77849149a3ddcd9d78c",
+    "tools/literature/bowtie2_studies/study_roles.json": "903d9fc7da371c6d8743510a3d0031f62c6f3685bb8018a036aca4eefaf8727f"
+  }
+}

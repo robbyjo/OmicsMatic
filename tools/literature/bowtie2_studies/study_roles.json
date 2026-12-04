@@ -1,0 +1,341 @@
+{
+  "P003": {
+    "paragraphs": [
+      69,
+      109,
+      147,
+      148
+    ],
+    "primary": 69,
+    "version": "2.3.4.3 (GAM), 2.2.9 (ChIP/CUT&RUN), unspecified (local CUT&RUN)",
+    "role": "GAM and chromatin alignment",
+    "use": "Mapped GAM libraries to hg38 with defaults and removed low-quality, nonunique and duplicate alignments. A separate ChIP/CUT&RUN analysis used 2.2.9 defaults. Two further CUT&RUN analyses used local alignment.",
+    "scope": "Separate the four contexts. The GAM uniqueness and MAPQ filters and downstream peak calling require additional operations."
+  },
+  "P004": {
+    "paragraphs": [
+      26,
+      37
+    ],
+    "primary": 26,
+    "version": "2.3.5",
+    "role": "Mouse embryo read alignment",
+    "use": "Mapped embryonic reads locally to mm10. A separate GRCm38 analysis used very-sensitive end-to-end paired alignment, retained mapped reads and required concordance with inserts of 10–500 bp.",
+    "scope": "Keep the two alignment modes separate. SAMtools performed duplicate handling and the later MAPQ filtering."
+  },
+  "P007": {
+    "paragraphs": [
+      41,
+      44,
+      51
+    ],
+    "primary": 51,
+    "version": "2.5.1 (chromatin), unspecified (two reporter-library mappings)",
+    "role": "Reporter-library and chromatin alignments",
+    "use": "Used very-sensitive alignment in two reporter-library analyses. The first required proper pairs on the same test sequence and MAPQ ≥6 for either mate. The second required proper pairs, MAPQ ≥20 for both mates and a perfect 15M CIGAR and MD 15. Separately mapped chromatin reads to GRCh38 with dovetailing and inserts up to 700 bp.",
+    "scope": "The chromatin version applies only to the GRCh38 step. Reconstructing reporter counts requires both library references, distinct pair filters and the barcode linkage."
+  },
+  "P011": {
+    "paragraphs": [
+      61
+    ],
+    "primary": 61,
+    "version": "2.2.5.1 (as reported, unresolved)",
+    "role": "Chromatin read alignment",
+    "use": "Aligned trimmed reads to hg19. Subsequent processing excluded mitochondrial and ENCODE blacklist alignments.",
+    "scope": "Exact runtime unresolved. Obtain the executable identity or analysis environment before reproducing this edition."
+  },
+  "P013": {
+    "paragraphs": [
+      90
+    ],
+    "primary": 90,
+    "version": "2.3.4.1",
+    "role": "Multi-assay chromatin alignment",
+    "use": "Mapped ChIP-seq, ATAC-seq and MNase-seq to mm9 using the very-sensitive preset and single- or paired-end input appropriate to each library.",
+    "scope": "SAMtools sorted the alignments. RNA-seq used STAR."
+  },
+  "P016": {
+    "paragraphs": [
+      27
+    ],
+    "primary": 27,
+    "version": null,
+    "role": "Mouse chromatin alignment",
+    "use": "Mapped adapter-trimmed reads to mm10 with defaults, extending the maximum fragment size to 1,000 bp for ATAC-seq.",
+    "scope": "Obtain the edition for historical reproduction. Picard and SAMtools handled duplicates and mapping-quality selection."
+  },
+  "P023": {
+    "paragraphs": [
+      64
+    ],
+    "primary": 64,
+    "version": "2.3.4.1",
+    "role": "Public ATAC-seq read alignment",
+    "use": "Aligned trimmed ATAC-seq reads to hg19 for peak analysis, including Jurkat data.",
+    "scope": "Duplicate handling and narrow peak calling were assigned to MACS3."
+  },
+  "P025": {
+    "paragraphs": [
+      43
+    ],
+    "primary": 43,
+    "version": "2.2.6",
+    "role": "Ancient human HLA alignment",
+    "use": "Aligned merged reads of at least 30 bp to an HLA reference in local mode. Investigators inspected unambiguous alignments and reconstructed haplotype consensus sequences.",
+    "scope": "Obtain the HLA reference and manual decisions to reproduce the allele assignments."
+  },
+  "P027": {
+    "paragraphs": [
+      36
+    ],
+    "primary": 36,
+    "version": "2.5.1",
+    "role": "Structural-RNA depletion before splice alignment",
+    "use": "Mapped reads to a combined repetitive and structural RNA reference. Unaligned reads were passed to STAR for alignment to the C. elegans genome.",
+    "scope": "Recover the study reference and rule for retaining paired mates. The individual-mate FASTQ export supplies explicitly defined unaligned reads."
+  },
+  "P032": {
+    "paragraphs": [
+      50
+    ],
+    "primary": 50,
+    "version": "2.2.5",
+    "role": "Human chromatin alignment and spike-in calibration",
+    "use": "Mapped human T-cell reads to GRCh38 with dovetailing. Calibration used a separate reference and disabled both overlap and dovetailing. Both alignments reported 10–700 bp inserts, eight threads, local mode and the literal very-sensitive preset.",
+    "scope": "Use separate reference bundles and preserve the reported flag order and overlap/dovetail settings for each alignment."
+  },
+  "P037": {
+    "paragraphs": [
+      33
+    ],
+    "primary": 33,
+    "version": "2.3.4.1",
+    "role": "Human sequence removal",
+    "use": "Aligned trimmed metagenomic read pairs to human hg19 before removing host-derived sequences.",
+    "scope": "The study omits the exact mate-level removal rule."
+  },
+  "P044": {
+    "paragraphs": [
+      54,
+      57
+    ],
+    "primary": 54,
+    "version": "2.3.5.1",
+    "role": "Mouse CUT&Tag alignment",
+    "use": "Mapped paired CUT&Tag reads to mm10 with very-sensitive end-to-end alignment, no mixed or discordant pairs and 10–700 bp inserts. A second description refers to unique reads and at most two mismatches.",
+    "scope": "The second description needs its full-read mismatch and uniqueness rule. A seed mismatch setting alone cannot reproduce it."
+  },
+  "P046": {
+    "paragraphs": [
+      34
+    ],
+    "primary": 34,
+    "version": "2.4.1",
+    "role": "Alignment engine for bisulfite sequencing",
+    "use": "Bismark 0.16.2 used Bowtie 2 to map trimmed methylome reads to hg38, with a separate conversion control.",
+    "scope": "Study reproduction requires Bismark's converted references and methylation workflows."
+  },
+  "P053": {
+    "paragraphs": [
+      52
+    ],
+    "primary": 52,
+    "version": "2.3 (abbreviated)",
+    "role": "Single-cell methylome alignment engine",
+    "use": "Bismark 0.20 used Bowtie 2 during one-pass snmC and two-pass snm3C mapping in four mammalian species.",
+    "scope": "Recover the precise patch release, converted references and multi-pass Bismark pipeline."
+  },
+  "P061": {
+    "paragraphs": [
+      53
+    ],
+    "primary": 53,
+    "version": "2.3 (abbreviated)",
+    "role": "Mouse methylome alignment engine",
+    "use": "Used Bowtie 2 within Bismark 0.20 for one-pass snmC and two-pass snm3C mapping in single-cell mouse brain data.",
+    "scope": "Recover the precise patch release and the cited workflow for bisulfite mapping and contact processing."
+  },
+  "P075": {
+    "paragraphs": [
+      52
+    ],
+    "primary": 52,
+    "version": null,
+    "role": "Allele-specific capture alignment",
+    "use": "Aligned per-capture FASTQs to hg38 and used separate alternate-genome mappings with Bowtie 2 and BLAT to address mapping bias.",
+    "scope": "Obtain the study-specific alternate references, splitting scripts, and edition for donor-level reconstruction."
+  },
+  "P080": {
+    "paragraphs": [
+      43
+    ],
+    "primary": 43,
+    "version": "2.4.2",
+    "role": "Chromatin read alignment with multiple placements",
+    "use": "Aligned reads to mm10 or hg38 with up to two reported alignments per read and four threads. SAMtools handled conversion and sorting.",
+    "scope": "Retain secondary alignments. Coverage normalization used deepTools."
+  },
+  "P081": {
+    "paragraphs": [
+      29
+    ],
+    "primary": 29,
+    "version": null,
+    "role": "CUT&Tag and CUT&RUN/ChIP alignment",
+    "use": "Mapped mouse CUT&Tag pairs locally to mm10 with soft-clipped TLEN handling and dovetailing up to 1,000 bp. CUT&RUN/ChIP used end-to-end alignment up to 700 bp.",
+    "scope": "The spike-in description names E. coli and the yeast assembly R64-1-1. Resolve the actual reference and aligner edition before reproducing calibration."
+  },
+  "P110": {
+    "paragraphs": [
+      49
+    ],
+    "primary": 49,
+    "version": "1.2 (as reported, unresolved)",
+    "role": "ChIP-seq alignment with conflicting fragment limits",
+    "use": "Reported Bowtie 2 v1.2 and described a maximum fragment of 2,000 bp while giving -I 2000, the minimum-insert option.",
+    "scope": "Obtain the original executable and command before selecting a version or fragment constraint."
+  },
+  "P121": {
+    "paragraphs": [
+      41
+    ],
+    "primary": 41,
+    "version": "2.4.4",
+    "role": "Local chromatin read alignment",
+    "use": "Mapped libraries to hg19 with very-sensitive-local. Peaks were subsequently excluded when average read MAPQ was below 20.",
+    "scope": "Apply the reported threshold at the peak level when reproducing downstream results."
+  },
+  "P122": {
+    "paragraphs": [
+      58
+    ],
+    "primary": 58,
+    "version": "2.4.4",
+    "role": "Alignment within HiC-Pro",
+    "use": "HiC-Pro 3.1.0 used Bowtie 2 to map trimmed human Micro-C reads. Valid contacts were passed to regional filtering and Cooler.",
+    "scope": "Reproducing valid contacts requires HiC-Pro pairing and filtering."
+  },
+  "P124": {
+    "paragraphs": [
+      46
+    ],
+    "primary": 46,
+    "version": null,
+    "role": "Library-specific read alignment",
+    "use": "Built a custom index for each human screen library and aligned its reads before counting guides and testing enrichment.",
+    "scope": "Library definitions, counting logic and DESeq2 model are separate requirements for the published enrichment analysis."
+  },
+  "P133": {
+    "paragraphs": [
+      40
+    ],
+    "primary": 40,
+    "version": "2.3.5.1",
+    "role": "Human ATAC-seq alignment",
+    "use": "Aligned trimmed ATAC-seq reads to GRCh38decoy using very-sensitive mode and selected uniquely mapped alignments.",
+    "scope": "Recover the exact decoy reference and unique-read filter for replication."
+  },
+  "P148": {
+    "paragraphs": [
+      43
+    ],
+    "primary": 43,
+    "version": "2.2.9",
+    "role": "Sequencing-control read filtering",
+    "use": "Identified sequencing-control reads with a fast-local reference alignment and removed them before downstream processing.",
+    "scope": "Recover the control reference revision and mate-retention rule."
+  },
+  "P151": {
+    "paragraphs": [
+      41
+    ],
+    "primary": 41,
+    "version": null,
+    "role": "Promoter capture Hi-C alignment",
+    "use": "Aligned three ILC3 PCHi-C replicates to hg38 before HiCUP quality control and CHiCAGO interaction analysis.",
+    "scope": "Obtain the aligner edition and downstream contact workflow for reproduction."
+  },
+  "P155": {
+    "paragraphs": [
+      36
+    ],
+    "primary": 36,
+    "version": "2.2.6",
+    "role": "Human single-end ChIP alignment",
+    "use": "Mapped 50-bp single-end reads to hg38 and excluded reads below MAPQ 5 before combining replicates for peak calling.",
+    "scope": "The MAPQ filter and MACS2 call follow alignment."
+  },
+  "P158": {
+    "paragraphs": [
+      23
+    ],
+    "primary": 23,
+    "version": "2.4.5",
+    "role": "Mouse paired-end chromatin alignment",
+    "use": "Aligned demultiplexed paired reads to mm10 with defaults before csaw peak analysis.",
+    "scope": "Recover the same reference and downstream normalization for study-level peak calls."
+  },
+  "P163": {
+    "paragraphs": [
+      63,
+      65,
+      68
+    ],
+    "primary": 65,
+    "version": "2.5.1 (nascent RNA), 2.2.3 (CUT&Tag and ChIP)",
+    "role": "Assay-specific human chromatin and RNA alignment",
+    "use": "Mapped trimmed nascent RNA reads with 2.5.1. CUT&Tag used 2.2.3 on hg38 with very-sensitive end-to-end concordant alignment and 10–700 bp fragments. Classical ChIP used 2.2.3 on hg38 or dm3.",
+    "scope": "Keep the assays and genome builds distinct. NRSA, coverage normalization and peak calling followed alignment."
+  },
+  "P171": {
+    "paragraphs": [
+      43
+    ],
+    "primary": 43,
+    "version": "2.5.1",
+    "role": "Wheat CENH3 ChIP alignment",
+    "use": "Aligned ChIP reads to each wheat genome with very-sensitive mode, up to ten placements and a 1,000-bp maximum fragment. Mixed and discordant alignments were disabled.",
+    "scope": "Secondary placement reporting precedes SAMtools flag and MAPQ filtering and MACS3 peak calling."
+  },
+  "P183": {
+    "paragraphs": [
+      11
+    ],
+    "primary": 11,
+    "version": null,
+    "role": "Unmapped reads for circular RNA discovery",
+    "use": "Mapped human brain RNA reads to hg19 and sent unmapped reads to find_circ in ten datasets.",
+    "scope": "Recover the aligner edition, mate-selection convention and find_circ configuration for circRNA calls."
+  },
+  "P198": {
+    "paragraphs": [
+      15
+    ],
+    "primary": 15,
+    "version": "2.4.2",
+    "role": "Pseudoautosomal read alignment",
+    "use": "Mapped human haploid-cell reads to hg38 with the chrY pseudoautosomal region masked before donor-level alignment aggregation and genotyping.",
+    "scope": "Supply the masked study reference. Donor aggregation, duplicate handling and variant calling require additional operations."
+  },
+  "P223": {
+    "paragraphs": [
+      13
+    ],
+    "primary": 13,
+    "version": null,
+    "role": "Human ATAC-seq alignment",
+    "use": "Aligned trimmed reads to hg38 with GNU parallel before mitochondrial and exclusion-list filtering, duplicate removal and peak calling.",
+    "scope": "Recover the historical edition and reference. The exclusion list and SAMtools duplicate handling act after mapping."
+  },
+  "P228": {
+    "paragraphs": [
+      9
+    ],
+    "primary": 9,
+    "version": null,
+    "role": "Alignment within HiC-Pro",
+    "use": "HiC-Pro 3.1.0 mapped human replicates with very-sensitive end-to-end alignment, a 30-base seed, linear minimum score L,-0.6,-0.2 and reordered output.",
+    "scope": "HiC-Pro valid-pair processing, MAPQ filtering, Cooler matrices and TAD calls are additional workflow steps."
+  }
+}

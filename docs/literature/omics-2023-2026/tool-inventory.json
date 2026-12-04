@@ -4944,9 +4944,9 @@
     "name": "Bowtie 2",
     "pattern": "(?<![A-Za-z0-9_])(?:Bowtie\\s*2)(?![A-Za-z0-9_])",
     "role": "Short-read alignment",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "No equivalent workflow identified in the current source inventory.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/ReadAlignmentCli.java",
+    "coverage_note": "Bowtie 2 supports exact historical editions, multiple placements, alignment-score functions, fragment geometry, mapped-only SAM and individual unmapped-mate FASTQ export.",
     "paper_count": 33,
     "papers": [
       "P003",
@@ -4984,9 +4984,20 @@
       "P228"
     ],
     "implementation_status": "upstream-adapter-validated",
-    "implementation_scope": "Official Bowtie 2 2.5.5 direct small/large index/align binaries, explicit end-to-end/local presets, seeded ordered gzipped single/paired DNA reads and dovetail/insert settings. Sealed reference/index hashes and every primary mate/strand-adjusted sequence/quality checked. No automatic trimming, uniqueness, duplicate or splice processing; older paper versions remain separate checks",
+    "implementation_scope": "Bowtie 2 supports exact historical editions, multiple placements, alignment-score functions, fragment geometry, mapped-only SAM and individual unmapped-mate FASTQ export.",
     "implementation_source": "src/main/java/org/jlinalg/cli/ReadAlignmentCli.java",
-    "validation_note": "Real upstream fixtures validate reference-index families/hashes, gzipped input, known coordinates/strands/mismatches, complete primary mates and original qualities, local soft clips and split-read flags. BWA uses unmodified tagged source, not a guessed substitute or BWA-MEM2. Native logs and source/compiler/package identities retained. Full paper preprocessing/model/version reconciliation remains open."
+    "validation_note": "Thirteen historical editions, independent index construction and direct SAM record comparisons on public human reads, with original unmapped mates checked against direct flags.",
+    "prior_scope": "Official Bowtie 2 2.5.5 direct small/large index/align binaries, explicit end-to-end/local presets, seeded ordered gzipped single/paired DNA reads and dovetail/insert settings. Sealed reference/index hashes and every primary mate/strand-adjusted sequence/quality checked. No automatic trimming, uniqueness, duplicate or splice processing; older paper versions remain separate checks",
+    "prior_implementation_source": "src/main/java/org/jlinalg/cli/ReadAlignmentCli.java",
+    "prior_validation": "Real upstream fixtures validate reference-index families/hashes, gzipped input, known coordinates/strands/mismatches, complete primary mates and original qualities, local soft clips and split-read flags. BWA uses unmodified tagged source, not a guessed substitute or BWA-MEM2. Native logs and source/compiler/package identities retained. Full paper preprocessing/model/version reconciliation remains open.",
+    "current_qualification": "docs/literature/bowtie2-studies/QUALIFICATION.json",
+    "current_documentation": "docs/bowtie2-studies.md",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "source_role_qualification": "docs/literature/bowtie2-studies/SOURCE-ROLES.json",
+    "new_scoped_integration_credit": 0,
+    "new_upstream_family_credit": 0,
+    "new_native_family_credit": 0
   },
   {
     "id": "harmony",

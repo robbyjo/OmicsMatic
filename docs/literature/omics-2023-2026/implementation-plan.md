@@ -1,3 +1,17 @@
+# Bowtie 2 alignment workflows across 33 papers
+
+250 papers · 243 validated tool families (46 native, 197 upstream) · 2,551 reviewed observations · 244 pending observations · 210 missing labels.
+
+Bowtie 2 supports exact historical editions, multiple placements, alignment-score functions, fragment geometry, mapped-only SAM and individual unmapped-mate FASTQ export.
+
+**Warnings and required actions**
+
+Choose the assay-specific reference and edition. Resolve conflicting versions, fragment constraints and mate-selection rules before study replication.
+
+[Command and comparison results](../../bowtie2-studies.md)
+
+---
+
 # Historical BCFtools workflows across 27 papers
 
 250 papers · 243 validated tool families (46 native, 197 upstream) · 2,523 reviewed observations · 272 pending observations · 210 missing labels.
@@ -1225,7 +1239,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | BWA-meth | 1 | missing | Bisulfite-aware reference conversion, mapping and strand handling require a separate BWA-meth workflow. |
 | Ensembl VEP | 38 | existing-adapter | Scope limited to the existing adapter, lookup or export; upstream software is not bundled. |
 | Picard | 35 | upstream-adapter-validated | Picard 3.5.0 sorts alignments, marks or removes duplicates, validates SAM/BAM, and collects alignment summary metrics. Picard 3.1.1 converts VCFs with a source-to-target chain and target FASTA. Optional filters select variants with an unchanged chromosome name or an existing rsID. |
-| Bowtie 2 | 33 | upstream-adapter-validated | Official Bowtie 2 2.5.5 direct small/large index/align binaries, explicit end-to-end/local presets, seeded ordered gzipped single/paired DNA reads and dovetail/insert settings. Sealed reference/index hashes and every primary mate/strand-adjusted sequence/quality checked. No automatic trimming, uniqueness, duplicate or splice processing; older paper versions remain separate checks |
+| Bowtie 2 | 33 | upstream-adapter-validated | Bowtie 2 supports exact historical editions, multiple placements, alignment-score functions, fragment geometry, mapped-only SAM and individual unmapped-mate FASTQ export. |
 | Harmony | 31 | upstream-adapter-validated | Python harmonypy 2.1.0 corrects supplied cell embeddings on Linux using one or multiple categorical covariates, optional theta, clusters and iteration settings. The existing R Harmony 2.0.5 command remains available. |
 | Revvity Harmony | 3 | missing | Microscope image quantification needs the applicable instrument software, image inputs and measurement settings. |
 | Harmony-PyTorch | 1 | missing | P093 describes an optional GPU-enabled joint embedding and kNN classifier. This historical implementation and classifier remain pending. |

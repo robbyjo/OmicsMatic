@@ -1,3 +1,17 @@
+# Bowtie 2 alignment workflows across 33 papers
+
+250 papers · 243 validated tool families (46 native, 197 upstream) · 2,551 reviewed observations · 244 pending observations · 210 missing labels.
+
+Bowtie 2 supports exact historical editions, multiple placements, alignment-score functions, fragment geometry, mapped-only SAM and individual unmapped-mate FASTQ export.
+
+**Warnings and required actions**
+
+Choose the assay-specific reference and edition. Resolve conflicting versions, fragment constraints and mate-selection rules before study replication.
+
+[Command and comparison results](../../bowtie2-studies.md)
+
+---
+
 # Historical BCFtools workflows across 27 papers
 
 250 papers · 243 validated tool families (46 native, 197 upstream) · 2,523 reviewed observations · 272 pending observations · 210 missing labels.

@@ -17,10 +17,11 @@ import static org.jlinalg.cli.FollowupSupport.*;
 final class ReadAlignmentCli {
     private ReadAlignmentCli() { }
     private static final Set<String> COMMON=Set.of("method","out","timeout");
-    private static final Set<String> RUNTIME=Set.of("bowtie-home","bwa","bwa-version");
+    private static final Set<String> RUNTIME=Set.of("bowtie-home","bowtie-version","bwa","bwa-version");
     private static final Set<String> INDEX=Set.of("reference","index-mode","algorithm");
     private static final Set<String> READS=Set.of("index","reads","reads2","sample","read-group","library","threads");
-    private static final Set<String> BOWTIE=Set.of("mode","preset","seed","min-insert","max-insert","dovetail","mixed","discordant");
+    private static final Set<String> BOWTIE=Set.of("mode","preset","seed","min-insert","max-insert","dovetail","mixed","discordant",
+            "seed-length","score-min","max-alignments","overlap","soft-clipped-unmapped-tlen","preset-style","unmapped-fastq","omit-unaligned");
     private static final Set<String> MEM=Set.of("seed-length","minimum-score","mark-shorter-split-secondary","insert-size");
     private static final Set<String> BACKTRACK=Set.of("seed-length","max-differences");
 
@@ -32,11 +33,11 @@ final class ReadAlignmentCli {
             boolean bowtie=method.startsWith("bowtie2"),indexing=method.endsWith("-index");
             if(!Set.of("bowtie2-index","bowtie2","bwa-index","bwa-mem","bwa-backtrack").contains(method))throw new IllegalArgumentException("Unknown read-align method");
             var applicable=new HashSet<>(COMMON);applicable.add(bowtie?"bowtie-home":"bwa");
-            if (!bowtie) applicable.add("bwa-version");
+            applicable.add(bowtie ? "bowtie-version" : "bwa-version");
             if(indexing){applicable.add("reference");applicable.add(bowtie?"index-mode":"algorithm");}
             else {applicable.addAll(READS);applicable.addAll(bowtie?BOWTIE:method.equals("bwa-mem")?MEM:BACKTRACK);}
             for(String key:o.keySet())if(!applicable.contains(key))throw new IllegalArgumentException("--"+key+" does not apply to "+method);
-            if (!bowtie) bwaVersion(o);
+            if (bowtie) bowtieVersion(o); else bwaVersion(o);
             if (o.containsKey("insert-size")) {
                 if (!o.containsKey("reads2")) throw new IllegalArgumentException("--insert-size requires paired reads (--reads2)");
                 validateInsertSize(o.get("insert-size"));
@@ -90,7 +91,7 @@ final class ReadAlignmentCli {
             mode=o.getOrDefault("index-mode","auto");if(!Set.of("auto","small","large").contains(mode))throw new IllegalArgumentException("index-mode must be auto, small or large");
             if(mode.equals("auto"))mode=bases>=4_000_000_000L?"large":"small";
             if(mode.equals("small")&&bases>=4_000_000_000L)throw new IllegalArgumentException("Small Bowtie index is limited to references below 4 billion bases; use large");
-            String binary=bowtieBinary(o,"build",mode);probe(binary,true,"2.5.5",dir,session);
+            String binary=bowtieBinary(o,"build",mode);probe(binary,true,bowtieVersion(o),dir,session);
             command=List.of(binary,"--wrapper","jlinalg-typed-1","-f",reference.toString(),dir.resolve("reference").toString());
         }else{
             String binary=bwaBinary(o);probe(binary,false,bwaVersion(o),dir,session);String algorithm=o.getOrDefault("algorithm","auto");
@@ -104,7 +105,7 @@ final class ReadAlignmentCli {
             Path path=dir.resolve(name);if(!Files.isRegularFile(path)||Files.size(path)==0)throw new IOException("Aligner omitted index component "+name);hashes.put(name,hash(path));
         }
         if(!before.equals(hash(reference)))throw new IOException("Reference changed during indexing");
-        var index=new LinkedHashMap<String,Object>();index.put("schema_version",1);index.put("engine",bowtie?"bowtie2":"bwa");index.put("version",bowtie?"2.5.5":bwaVersion(o));
+        var index=new LinkedHashMap<String,Object>();index.put("schema_version",1);index.put("engine",bowtie?"bowtie2":"bwa");index.put("version",bowtie?bowtieVersion(o):bwaVersion(o));
         index.put("mode",mode);index.put("prefix","reference");index.put("reference_sha256",before);index.put("reference_sequences",sequences);index.put("index_sha256",hashes);
         Files.writeString(dir.resolve("aligner-index.json"),json(index)+"\n");fasta.write(dir.resolve("reference.fai"));
         table(dir.resolve("results.tsv"),List.of("metric","value"),List.of(new String[]{"reference_sequences",Integer.toString(sequences.size())},new String[]{"reference_bases",Long.toString(bases)},new String[]{"index_mode",mode}));
@@ -115,7 +116,7 @@ final class ReadAlignmentCli {
         Path indexDir=Path.of(required(o,"index")).toAbsolutePath().normalize(),metadata=file(indexDir.resolve("aligner-index.json").toString());
         if(Files.size(metadata)>64*1024*1024)throw new IOException("Index manifest exceeds 64 MiB");
         Object parsed=SimpleJson.parse(Files.readString(metadata));if(!(parsed instanceof Map<?,?> index))throw new IOException("Invalid aligner index manifest");
-        if(!(index.get("schema_version") instanceof Number schema)||schema.intValue()!=1||!Objects.equals(index.get("engine"),bowtie?"bowtie2":"bwa")||!Objects.equals(index.get("version"),bowtie?"2.5.5":bwaVersion(o))||!Objects.equals(index.get("prefix"),"reference"))throw new IOException("Index engine/version/schema differs from this adapter");
+        if(!(index.get("schema_version") instanceof Number schema)||schema.intValue()!=1||!Objects.equals(index.get("engine"),bowtie?"bowtie2":"bwa")||!Objects.equals(index.get("version"),bowtie?bowtieVersion(o):bwaVersion(o))||!Objects.equals(index.get("prefix"),"reference"))throw new IOException("Index engine/version/schema differs from this adapter");
         String mode=String.valueOf(index.get("mode"));if(!(bowtie?Set.of("small","large"):Set.of("bwa")).contains(mode))throw new IOException("Invalid index family");
         if(!(index.get("reference_sha256") instanceof String referenceHash)||!referenceHash.matches("[0-9a-f]{64}"))throw new IOException("Index omits a valid reference SHA-256");
         verifyIndex(indexDir,index,bowtie,mode);String indexHash=hash(metadata);manifest.put("aligner_index_manifest_sha256",indexHash);manifest.put("reference_sha256",index.get("reference_sha256"));
@@ -123,20 +124,33 @@ final class ReadAlignmentCli {
         var inputHashes=new LinkedHashMap<String,String>();inputHashes.put(reads.toString(),hash(reads));if(reads2!=null)inputHashes.put(reads2.toString(),hash(reads2));manifest.put("reads_sha256",inputHashes);
         var inspection=FastqIO.inspect(reads,reads2);if(inspection.read1().reads()==0)throw new IOException("Input FASTQ is empty; inspect upstream trimming/QC");
         String sample=identifier(required(o,"sample")),group=identifier(o.getOrDefault("read-group","JL1"));String library=o.containsKey("library")?identifier(o.get("library")):null;
-        int threads=integer(o,"threads",1,1,64);String binary=bowtie?bowtieBinary(o,"align",mode):bwaBinary(o);probe(binary,bowtie,bowtie?"2.5.5":bwaVersion(o),dir,session);
+        int threads=integer(o,"threads",1,1,64);String binary=bowtie?bowtieBinary(o,"align",mode):bwaBinary(o);probe(binary,bowtie,bowtie?bowtieVersion(o):bwaVersion(o),dir,session);
         String prefix=indexDir.resolve("reference").toString();Path sam=dir.resolve("alignment.sam");
         if(bowtie){
             String alignmentMode=o.getOrDefault("mode","end-to-end"),preset=o.getOrDefault("preset","sensitive");
             if(!Set.of("end-to-end","local").contains(alignmentMode)||!Set.of("very-fast","fast","sensitive","very-sensitive").contains(preset))throw new IllegalArgumentException("Invalid Bowtie mode/preset");
             int minimum=integer(o,"min-insert",0,0,1000000),maximum=integer(o,"max-insert",500,0,1000000);if(maximum<minimum)throw new IllegalArgumentException("max-insert must be >= min-insert");
-            if(reads2==null&&o.keySet().stream().anyMatch(Set.of("min-insert","max-insert","dovetail","mixed","discordant")::contains))throw new IllegalArgumentException("Paired alignment options require --reads2");
-            var command=new ArrayList<>(List.of(binary,"--wrapper","jlinalg-typed-1","-x",prefix,"-q","--phred33","--reorder","-p",Integer.toString(threads),"--seed",Integer.toString(integer(o,"seed",1,0,Integer.MAX_VALUE)),"--"+alignmentMode,"--"+preset+(alignmentMode.equals("local")?"-local":""),"--rg-id",group,"--rg","SM:"+sample,"--rg","PL:ILLUMINA"));
+            if(reads2==null&&o.keySet().stream().anyMatch(Set.of("min-insert","max-insert","dovetail","mixed","discordant","overlap","soft-clipped-unmapped-tlen")::contains))throw new IllegalArgumentException("Paired alignment options require --reads2");
+            String style = o.getOrDefault("preset-style", "mode-specific");
+            if (!Set.of("mode-specific","literal").contains(style)) throw new IllegalArgumentException("Invalid --preset-style");
+            String presetFlag = "--" + preset + (alignmentMode.equals("local") && style.equals("mode-specific") ? "-local" : "");
+            var command=new ArrayList<>(List.of(binary,"--wrapper","jlinalg-typed-1","-x",prefix,"-q","--phred33","--reorder","-p",Integer.toString(threads),"--seed",Integer.toString(integer(o,"seed",1,0,Integer.MAX_VALUE)),"--"+alignmentMode,presetFlag,"--rg-id",group,"--rg","SM:"+sample,"--rg","PL:ILLUMINA"));
             if(library!=null)command.addAll(List.of("--rg","LB:"+library));
-            if(reads2==null)command.addAll(List.of("-U",reads.toString()));else{
-                command.addAll(List.of("-1",reads.toString(),"-2",reads2.toString(),"-I",Integer.toString(minimum),"-X",Integer.toString(maximum)));
+            if (o.containsKey("max-alignments")) command.addAll(List.of("-k", Integer.toString(integer(o,"max-alignments",1,1,Integer.MAX_VALUE))));
+            if (o.containsKey("seed-length")) command.addAll(List.of("-L", Integer.toString(integer(o,"seed-length",22,1,32))));
+            if (o.containsKey("score-min")) command.addAll(List.of("--score-min", scoreMinimum(o.get("score-min"))));
+            Path input1 = bowtieInput(reads, bowtieVersion(o), dir.resolve("input1.fastq"));
+            Path input2 = reads2 == null ? null : bowtieInput(reads2, bowtieVersion(o), dir.resolve("input2.fastq"));
+            if(reads2==null)command.addAll(List.of("-U",input1.toString()));else{
+                command.addAll(List.of("-1",input1.toString(),"-2",input2.toString(),"-I",Integer.toString(minimum),"-X",Integer.toString(maximum)));
+                if (!bool(o,"overlap",true)) command.add("--no-overlap");
+                if (bool(o,"soft-clipped-unmapped-tlen",false)) command.add("--soft-clipped-unmapped-tlen");
                 if(bool(o,"dovetail",false))command.add("--dovetail");if(!bool(o,"mixed",true))command.add("--no-mixed");if(!bool(o,"discordant",true))command.add("--no-discordant");
             }
             command.addAll(List.of("-S",sam.toString()));checked(command,dir,"alignment",null,timeout,session);
+            if (!input1.equals(reads)) Files.delete(input1);
+            if (input2 != null && !input2.equals(reads2)) Files.delete(input2);
+            session.put("preset_flag",presetFlag);
             session.put("alignment_mode",alignmentMode);session.put("sensitivity_preset",preset);session.put("seed",integer(o,"seed",1,0,Integer.MAX_VALUE));
         }else{
             String rg="@RG\\tID:"+group+"\\tSM:"+sample+"\\tPL:ILLUMINA"+(library==null?"":"\\tLB:"+library);
@@ -159,38 +173,48 @@ final class ReadAlignmentCli {
             }
             session.put("seed_length",integer(o,"seed-length",method.equals("bwa-mem")?19:32,1,10000000));
         }
-        inspectOutput(sam,reads,reads2,index,group,sample,session);
+        boolean exportUnmapped = bowtie && bool(o,"unmapped-fastq",false);
+        inspectOutput(sam,reads,reads2,index,group,sample,session,exportUnmapped);
+        if (bowtie && bool(o,"omit-unaligned",false)) omitUnaligned(sam);
         for(var entry:inputHashes.entrySet())if(!entry.getValue().equals(hash(Path.of(entry.getKey()))))throw new IOException("FASTQ input changed during alignment");
         if(!indexHash.equals(hash(metadata)))throw new IOException("Index manifest changed during alignment");verifyIndex(indexDir,index,bowtie,mode);
         var rows=new ArrayList<String[]>();for(String key:List.of("primary_records","mapped_primary_records","proper_pair_records","secondary_records","supplementary_records"))rows.add(new String[]{key,session.get(key).toString()});
         rows.add(new String[]{"input_reads_or_pairs",Long.toString(inspection.read1().reads())});table(dir.resolve("results.tsv"),List.of("metric","value"),rows);
     }
 
-    private static void inspectOutput(Path sam,Path reads,Path reads2,Map<?,?> index,String group,String sample,Map<String,Object> session)throws Exception{
+    private static void inspectOutput(Path sam,Path reads,Path reads2,Map<?,?> index,String group,String sample,Map<String,Object> session,boolean exportUnmapped)throws Exception{
         if(!(index.get("reference_sequences") instanceof List<?> sequences)||sequences.isEmpty())throw new IOException("Index omits reference dictionary");
         long primary=0,mapped=0,proper=0,secondary=0,supplementary=0;
         try(var input1=new FastqIO.Reader(reads);var input2=reads2==null?null:new FastqIO.Reader(reads2);
+            var unmapped1=exportUnmapped?new FastqIO.Writer(sam.resolveSibling("unmapped-1.fastq.gz")):null;
+            var unmapped2=exportUnmapped&&reads2!=null?new FastqIO.Writer(sam.resolveSibling("unmapped-2.fastq.gz")):null;
             var reader=SamReaderFactory.makeDefault().validationStringency(ValidationStringency.STRICT).open(sam);var records=reader.iterator()){
             var dictionary=reader.getFileHeader().getSequenceDictionary();if(dictionary.size()!=sequences.size())throw new IOException("Alignment changed reference dictionary size");
             for(int i=0;i<sequences.size();i++){
                 if(!(sequences.get(i) instanceof Map<?,?> expected)||!(expected.get("length") instanceof Number n)||!dictionary.getSequence(i).getSequenceName().equals(expected.get("name"))||dictionary.getSequence(i).getSequenceLength()!=n.longValue())throw new IOException("Alignment changed reference names/lengths/order");
             }
             var rg=reader.getFileHeader().getReadGroup(group);if(rg==null||!sample.equals(rg.getSample()))throw new IOException("Aligner changed explicit read group/sample");
-            FastqIO.Read first=null,second=null;boolean nextPair=true,expectSecond=false;
+            FastqIO.Read first=null,second=null;boolean nextPair=true,seenFirst=false,seenSecond=false;
             while(records.hasNext()){
                 SAMRecord record=records.next();
                 if(record.isSecondaryAlignment()){secondary++;continue;}if(record.getSupplementaryAlignmentFlag()){supplementary++;continue;}
                 if(nextPair){first=input1.next();second=input2==null?null:input2.next();if(first==null||(input2!=null&&second==null))throw new IOException("Aligner emitted extra primary reads");nextPair=false;}
-                FastqIO.Read expected=expectSecond?second:first;
+                boolean secondMate = input2!=null && record.getReadPairedFlag() && record.getSecondOfPairFlag();
+                FastqIO.Read expected=secondMate?second:first;
                 if(!record.getReadName().replaceFirst("/[12]$","").equals(expected.pairId())||record.getReadPairedFlag()!=(input2!=null)||!group.equals(record.getStringAttribute("RG")))throw new IOException("Aligner changed read identities/order, pairing or read group");
-                if(input2!=null&&(record.getFirstOfPairFlag()==expectSecond||record.getSecondOfPairFlag()!=expectSecond))throw new IOException("Aligner changed mate flags");
+                if (input2 != null) {
+                    if (record.getFirstOfPairFlag() == secondMate || (secondMate ? seenSecond : seenFirst))
+                        throw new IOException("Aligner emitted missing, duplicated or contradictory primary mate flags");
+                    if (secondMate) seenSecond=true; else seenFirst=true;
+                }
                 String bases=expected.sequence().toUpperCase(Locale.ROOT);if(!bases.matches("[ACGTN]+"))throw new IOException("Alignment contract requires canonical DNA A/C/G/T/N bases");
                 String qualities=expected.quality();if(record.getReadNegativeStrandFlag()){bases=reverseComplement(bases);qualities=new StringBuilder(qualities).reverse().toString();}
                 if(!bases.equals(record.getReadString())||!qualities.equals(record.getBaseQualityString()))throw new IOException("Aligner changed primary sequence/qualities beyond strand orientation");
+                if (exportUnmapped && record.getReadUnmappedFlag()) (secondMate ? unmapped2 : unmapped1).write(expected);
                 primary++;if(!record.getReadUnmappedFlag())mapped++;if(record.getReadPairedFlag()&&record.getProperPairFlag())proper++;
-                if(input2==null||expectSecond){nextPair=true;expectSecond=false;}else expectSecond=true;
+                if (input2==null || (seenFirst && seenSecond)) { nextPair=true; seenFirst=false; seenSecond=false; }
             }
-            if(expectSecond||!nextPair||input1.next()!=null||(input2!=null&&input2.next()!=null))throw new IOException("Aligner omitted primary reads/mates");
+            if(!nextPair||input1.next()!=null||(input2!=null&&input2.next()!=null))throw new IOException("Aligner omitted primary reads/mates");
         }
         session.put("primary_records",primary);session.put("mapped_primary_records",mapped);session.put("proper_pair_records",proper);session.put("secondary_records",secondary);session.put("supplementary_records",supplementary);
     }
@@ -209,12 +233,56 @@ final class ReadAlignmentCli {
     private static String runtime(Path path)throws IOException{path=path.toAbsolutePath().normalize();if(!Files.isRegularFile(path))throw new DependencyUnavailable("Aligner executable is unavailable: "+path);return path.toString();}
     private static String installationAction(Map<String,String> options, boolean bowtie) {
         String action;
-        if (bowtie) action = "On Windows run python tools/literature/install_aligner_dependencies.py --profile bowtie2 --allow-download, or supply a matching Bowtie 2 runtime.";
+        if (bowtie && !bowtieVersion(options).equals("2.5.5")) action = "Supply the exact Bowtie 2 " + bowtieVersion(options) + " align/build binaries via --bowtie-home. See docs/bowtie2-studies.md for release and checksum records.";
+        else if (bowtie) action = "On Windows run python tools/literature/install_aligner_dependencies.py --profile bowtie2 --allow-download, or supply a matching Bowtie 2 runtime.";
         else if (windows() && bwaVersion(options).equals("0.7.19-r1273"))
             action = "Run python tools/literature/install_aligner_dependencies.py --profile bwa --allow-download --allow-source-build, or supply a matching executable.";
         else action = "On permitted Linux run python3 tools/literature/bwa_pairing/install_linux.py --version " + bwaVersion(options)
                 + " --environment NEW_PRIVATE_DIR --allow-download --allow-source-build, or supply a matching native executable.";
         return action + " If installation is unavailable, skip the dependent analysis until the requested edition is available.";
+    }
+
+    private static String bowtieVersion(Map<String,String> options) {
+        String version = options.getOrDefault("bowtie-version", "2.5.5");
+        if (!Set.of("2.2.3","2.2.5","2.2.6","2.2.9","2.3.4.1","2.3.4.3","2.3.5","2.3.5.1",
+                "2.4.1","2.4.2","2.4.4","2.4.5","2.5.1","2.5.5").contains(version))
+            throw new IllegalArgumentException("Unqualified --bowtie-version " + version + ". Check the exact edition in docs/bowtie2-studies.md.");
+        return version;
+    }
+
+    private static Path bowtieInput(Path reads, String version, Path plain) throws IOException {
+        if (!version.startsWith("2.2.") || !reads.toString().toLowerCase(Locale.ROOT).endsWith(".gz")) return reads;
+        try (var input = new java.util.zip.GZIPInputStream(Files.newInputStream(reads))) {
+            Files.copy(input, plain);
+        }
+        return plain;
+    }
+
+    static String scoreMinimum(String spec) {
+        String[] parts = spec.split(",", -1);
+        if (parts.length != 3 || !Set.of("C","L","S","G").contains(parts[0]))
+            throw new IllegalArgumentException("--score-min requires TYPE,INTERCEPT,SLOPE with TYPE C, L, S or G");
+        for (int i=1; i<parts.length; i++)
+            if (!parts[i].matches("[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?") || !Double.isFinite(Double.parseDouble(parts[i])))
+                throw new IllegalArgumentException("Nonfinite or malformed --score-min coefficient");
+        return spec;
+    }
+
+    private static void omitUnaligned(Path sam) throws IOException {
+        Path filtered = sam.resolveSibling("mapped.sam");
+        try (var input = Files.newBufferedReader(sam); var output = Files.newBufferedWriter(filtered)) {
+            String line;
+            while ((line=input.readLine()) != null) {
+                if (!line.startsWith("@")) {
+                    int flagStart = line.indexOf('\t')+1;
+                    int flagEnd = line.indexOf('\t',flagStart);
+                    if ((Integer.parseInt(line,flagStart,flagEnd,10) & 4) != 0) continue;
+                }
+                output.write(line);
+                output.write('\n');
+            }
+        }
+        Files.move(filtered,sam,java.nio.file.StandardCopyOption.REPLACE_EXISTING);
     }
 
     private static String bwaVersion(Map<String,String> options) {
@@ -251,7 +319,7 @@ final class ReadAlignmentCli {
         try{
             int code=execute(bowtie?List.of(binary,"--version"):List.of(binary),dir,"version",null,30,session);
             String text=Files.readString(dir.resolve("version.log")).replace("\r\n","\n");
-            if(bowtie?(code!=0||!text.contains(" version 2.5.5\n")):(code!=1||!text.contains("Version: "+expected+"\n")))throw new IOException("Runtime version differs from the requested "+expected);
+            if(bowtie?(code!=0||!text.contains(" version "+expected+"\n")):(code!=1||!text.contains("Version: "+expected+"\n")))throw new IOException("Runtime version differs from the requested "+expected);
         }catch(IOException failure){throw new DependencyUnavailable(failure.getMessage());}
     }
     private static void checked(List<String> c,Path dir,String log,Path stdout,int timeout,Map<String,Object> session)throws Exception{if(execute(c,dir,log,stdout,timeout,session)!=0)throw new IOException("Upstream aligner failed; inspect "+log+".log");}
@@ -271,7 +339,7 @@ final class ReadAlignmentCli {
     }
     static String help(){return"""
         read-align --method bowtie2-index|bowtie2|bwa-index|bwa-mem|bwa-backtrack --out NEW_DIR
-        Runtime: --bowtie-home DIRECTORY (direct 2.5.5 align/build binaries) or --bwa EXE [--bwa-version 0.7.19-r1273|0.7.17-r1188]. Index and alignment must use the same edition.
+        Runtime: --bowtie-home DIRECTORY [--bowtie-version VERSION] (default 2.5.5) or --bwa EXE [--bwa-version 0.7.19-r1273|0.7.17-r1188]. Index and alignment must use the same edition.
         Index methods: --reference UNCOMPRESSED.fa; native FASTA validation, reference hash/dictionary
           and every index-file hash retained in aligner-index.json. Bowtie [--index-mode auto|small|large],
           auto selects large at >=4 billion bases. BWA [--algorithm auto|is|bwtsw].
@@ -281,12 +349,16 @@ final class ReadAlignmentCli {
           strict four-line FASTQ; pair IDs/order must match after terminal /1 or /2 removal.
         Bowtie: --mode end-to-end|local --preset very-fast|fast|sensitive|very-sensitive --seed 1;
           paired: --min-insert 0 --max-insert 500 --dovetail false --mixed true --discordant true.
+          Optional: --max-alignments N (-k), --seed-length 1..32 (-L), --score-min TYPE,INTERCEPT,SLOPE,
+          --preset-style mode-specific|literal, --overlap true|false, --soft-clipped-unmapped-tlen true|false.
+          --unmapped-fastq true exports individual unmapped primary mates in input orientation and order.
+          --omit-unaligned true removes FLAG 4 SAM records after verification. Counts describe all input records.
           Direct binaries, explicit small/large family, gzip and --reorder; no Perl/Python wrapper needed.
         BWA-MEM: --seed-length 19 --minimum-score 30 --mark-shorter-split-secondary false.
         Paired BWA-MEM: --insert-size MEAN[,SD[,MAX[,MIN]]] sets the forward-reverse insert distribution (-I).
         BWA-backtrack: aln then samse/sampe; --seed-length 32 [--max-differences INTEGER].
           Select the actual algorithm explicitly; old papers that only name BWA do not identify it.
-        Output alignment.sam retains unmapped records; exactly one primary per input mate is checked,
+        By default alignment.sam retains unmapped records; exactly one primary per input mate is checked,
           including strand-adjusted bases/qualities, sample/RG and reference dictionary. No automatic
           trimming, uniqueness, duplicate filtering, splice alignment, ALT-aware postprocessing or BAM sort.
         Full index/read hashes are checked before/after use. Logs, effective options and DLL hashes retained.

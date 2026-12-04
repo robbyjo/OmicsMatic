@@ -17,6 +17,15 @@ import org.junit.jupiter.api.io.TempDir;
 class ReadAlignmentCliTest {
     @TempDir Path dir;
     String output,chr1,chr2;
+    @Test void validatesBowtieScoreFunctionsAndExactEditions() {
+        for (String value : List.of("C,0,0", "L,-0.6,-0.2", "S,.5,2e-1", "G,20,8"))
+            assertEquals(value, ReadAlignmentCli.scoreMinimum(value));
+        for (String value : List.of("L,0", "X,0,0", "G,NaN,2", "C,0,1e500", "L,0,0,-1"))
+            assertThrows(IllegalArgumentException.class, () -> ReadAlignmentCli.scoreMinimum(value));
+        for (String version : List.of("1.2","2.3","2.2.5.1"))
+            assertEquals(2, ReadAlignmentCli.run(new String[]{"--method","bowtie2","--bowtie-version",version},System.out,System.err));
+    }
+
     @Test void validatesForwardReverseInsertDistributionAndEdition() {
         for (String s : List.of("250","250,150","250,150,700","250,150,700,100","286.5,2.5e1"))
             assertDoesNotThrow(() -> ReadAlignmentCli.validateInsertSize(s));
