@@ -1,0 +1,41 @@
+{
+  "package": "1.3.3",
+  "R": "R version 4.2.3 (2023-03-15)",
+  "source": "P039-INPUTS.json",
+  "checkpoint": "14_invert_log_transformHMMi6.infercnv_obj",
+  "scope": "Original, unmodified inferCNV after reference adjustment, chromosome smoothing and inverse log transformation. These values precede HMM decoding, Bayesian filtering and final denoising.",
+  "metric": "Mean across retained chromosome 6 genes and all fitted cells in each annotated tumour cluster.",
+  "reported_comparison": "Figure 4d and Extended Data Figure 8f show lower relative expression in tumour-1. P039-FIGURES.json records the displayed direction from the original paper.",
+  "analyses": {
+    "SCP2171": {
+      "stage_object_sha256": "5cd8fe461984ba94580579c363814c8b5ebf8d39b7c52a6022e0fba42f0a8b4e",
+      "genes": 6733,
+      "cells": 4804,
+      "chr6_genes": 358,
+      "tumour_cells": {
+        "tumour-1": 812,
+        "tumour-2": 87
+      },
+      "mean": {
+        "tumour-1": 0.97364941600828381,
+        "tumour-2": 0.99916590412547246
+      },
+      "tumour1_minus_tumour2": -0.025516488117188652
+    },
+    "SCP2176": {
+      "stage_object_sha256": "f977f2294854913ff7e9c7090aae833cd1a09634548ed519b19f71d61b3a2357",
+      "genes": 10160,
+      "cells": 2535,
+      "chr6_genes": 571,
+      "tumour_cells": {
+        "tumour-1": 561,
+        "tumour-2": 272
+      },
+      "mean": {
+        "tumour-1": 0.96320902080041804,
+        "tumour-2": 0.99584685915812854
+      },
+      "tumour1_minus_tumour2": -0.032637838357710502
+    }
+  }
+}

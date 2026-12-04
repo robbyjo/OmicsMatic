@@ -30,7 +30,8 @@ ROLES = {
         role="Decompose Visium spots and iteratively annotate segmented high-resolution adrenal cells",
         use_summary="The authors used spacexr 2.2.1 in full mode to estimate cell-type proportions for low-resolution Visium spots and derive expected cell-type-specific expression. In high-resolution tissue they used doublet mode on segmented cells above 100 UMIs, then refined their annotations with progressively finer reference labels. The three human samples were analyzed independently.",
         scope="The low-resolution proportions, subsequent expression calculation and high-resolution classifications are distinct outputs. The authors pooled mouse samples on one slide for the platform-effect estimate.",
-        version_reported="2.2.1", named=[67,75], source_code="https://github.com/artem-artemov/adrenal",
+        version_reported="2.2.1", named=[67,75], source_code="https://gitlab.com/MaksimovDenis/adrenalglandscatlas",
+        archived_code="https://doi.org/10.5281/zenodo.20258071",
         analysis_modes=["full","doublet"])
 }
 
@@ -62,6 +63,11 @@ def census(cache):
         record = dict(info, pmcid=paper["pmcid"], doi=paper["doi"], xml_sha256=paper["xml_sha256"],
                       named_paragraphs=anchors, review_disposition="direct")
         if pid == "P117":
+            code_links = [link.attrib.get("{http://www.w3.org/1999/xlink}href", "")
+                          for section in tree.iter("sec") if section.findtext("title", "").lower() == "code availability"
+                          for link in section.iter("ext-link")]
+            require(record["source_code"] in code_links and any("10.5281/zenodo.20258071" in u for u in code_links),
+                    "Primary Code Availability links changed")
             references = [e for e in tree.iter("p") if e.text and "spacexr v2.2.1" in "".join(e.itertext())]
             confirmed = 0
             for para in references:
