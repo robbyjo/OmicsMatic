@@ -4,6 +4,8 @@ The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJ
 
 CAUSE 1.2.0 now fits nuisance, sharing and causal models for paired GWAS summary statistics. Five public LDL/CAD model fits matched direct original-package comparisons. The chromosome 22 workflow selected the same 13 SNPs as PLINK. Java replay reproduced all six cardiomyopathy P values and all 18 depression/gastrointestinal Z scores from the published source tables. The original disease-cohort fits remain unverified. New fits require loo 2.4.1. [Commands and warnings](../cause-mr.md) · [Study roles](cause-studies/SOURCE-ROLES.json) · [Qualification](cause-studies/QUALIFICATION.json) · [Public reference recovery](cause-studies/REFERENCE-GCS.json)
 
+CAUSE cleanup recovered 763,727,872 bytes on Windows and 381,091,840 bytes on Linux. All five benchmark inputs and three LD panel files passed generation-specific cloud readback. The retained installation passed checks for all 68 packages and recomputed three model comparisons across 13 SNPs. [Cleanup receipt](cause-studies/CLEANUP.json)
+
 Native Java conversion now supports NextSeq 500/550 lane-aggregated BCL. All 617,038 passing reads in a re-encoded public run agreed with Picard on sequence, quality and order. The middle-tile subset agreed on all 193,903 records. The P158 study’s original data and vendor settings remain unverified. [Native command](../bcl-fastq.md) · [Comparison](bcl-fastq/NEXTSEQ-LANE.json)
 
 NextSeq build and comparison cleanup recovered 763,473,920 bytes on Windows and 523,767,808 bytes on Linux. All three public inputs passed full generation-specific cloud readback. [Cleanup receipt](bcl-fastq/NEXTSEQ-CLEANUP.json)
