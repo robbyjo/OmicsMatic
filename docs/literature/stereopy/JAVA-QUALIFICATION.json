@@ -1,0 +1,105 @@
+{
+  "scope": "Packaged Java GEM binning, original-version conversion dispatch, GEF integrity safeguards, and public command entry points.",
+  "qualification_date_utc": "2026-12-04",
+  "rebuild_command": "gradlew.bat test --tests org.jlinalg.cli.StereopyCliTest executableJar",
+  "build": {
+    "java": "openjdk version \"21.0.4\" 2024-07-16 LTS",
+    "gradle": "9.7.1",
+    "focused_test_class": "org.jlinalg.cli.StereopyCliTest",
+    "test_cases": [
+      "invalidGeneTablePublishesFailureWithoutScientificResults()",
+      "missingVersionedRuntimeSkipsCellAndTissueConversionProminently()",
+      "refusesIncompatibleFlagsAndRetainsPreviousOutputs()",
+      "sparseTissueGemsRespectReferenceOrderIdentifiersMissingRowsAndInt32()",
+      "sumsAcrossSpillBoundariesAndSortsNumericGenes()"
+    ],
+    "passed": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "final_package": {
+    "file": "omicsmatic-0.4.1.jar",
+    "version": "0.4.1",
+    "main_class": "org.jlinalg.cli.JLinAlgCli",
+    "bytes": 248365253,
+    "sha256": "896d5ab82b1510cbe2e581dee94fee13440ea5173a19947b34611d7c180a09f0",
+    "checksum_verified_on": [
+      "Windows build host",
+      "Linux qualification host"
+    ],
+    "packaged_help_exit_codes": {
+      "stereopy-bin-gem": 0,
+      "stereopy-convert": 0,
+      "stereopy-seurat": 0,
+      "gsmap-cauchy": 0,
+      "variant-annotate": 0
+    }
+  },
+  "checkout_file_sha256": {
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "ffb3ed61fc5fe00f934811e359912caae4299488de80ccc35d9d0f495cb75379",
+    "src/main/java/org/jlinalg/cli/StereopyCli.java": "5b5c54e41a0b8645e37b9ce970784c3554e23e91f51adef1d1a963f6fe7f11f3",
+    "src/main/java/org/jlinalg/cli/StereopyGem.java": "52a73a2f30477620f9993969079f7034d82542c2c3f4cf929a57cd566dc7c813",
+    "src/main/java/org/jlinalg/cli/StereopySeuratCli.java": "5884a80a54889feef77a5de632ca75e47e09358aece3d11845cc2adf98b0e3ce",
+    "src/main/resources/org/jlinalg/omics/stereopy/STEREOPY-LICENSE.txt": "9f0900a9eccd59f81f2716c886d4d41d0032d57e999c6b99a7ec4c500b3e7624",
+    "src/main/resources/org/jlinalg/omics/stereopy/stereopy_cell_counts.py": "8f69fb386b57fe0e1cdba2b4ee6c711add4facf45dd6433a639f24f4cc2b8541",
+    "src/main/resources/org/jlinalg/omics/stereopy/stereopy_convert.py": "562d4cee67ff8382b18de938cd6e6ea5714c66c17fcf540e768a6dfd62268603",
+    "src/main/resources/org/jlinalg/cli/stereopy_seurat.R": "98b223c373545357292dc41c761b34f021b24490508a40f5294ad4a4b821faf0",
+    "src/test/java/org/jlinalg/cli/StereopyCliTest.java": "1542b2392db86792011a45a2d80102671dee37e6cc42dda7e93372cdf73d1145"
+  },
+  "packaged_resource_sha256": {
+    "org/jlinalg/omics/stereopy/STEREOPY-LICENSE.txt": "9f0900a9eccd59f81f2716c886d4d41d0032d57e999c6b99a7ec4c500b3e7624",
+    "org/jlinalg/omics/stereopy/stereopy_cell_counts.py": "8f69fb386b57fe0e1cdba2b4ee6c711add4facf45dd6433a639f24f4cc2b8541",
+    "org/jlinalg/omics/stereopy/stereopy_convert.py": "562d4cee67ff8382b18de938cd6e6ea5714c66c17fcf540e768a6dfd62268603",
+    "org/jlinalg/cli/stereopy_seurat.R": "98b223c373545357292dc41c761b34f021b24490508a40f5294ad4a4b821faf0"
+  },
+  "packaged_class_sha256": {
+    "org/jlinalg/cli/StereopyGem$Codec.class": "e82d614c14d2df57142d0c8843cda444954655f7263ff33b408ec3cbbfbba9b9",
+    "org/jlinalg/cli/StereopyGem$Entry.class": "6eac336e52374a32d6c3e29f7b3a97c4c7cd33e03b62c203b82d3a1a74d778b0",
+    "org/jlinalg/cli/StereopyGem$Gene.class": "7ecee4e63c4bc9b87d76d0634d26b7106e36a3c0c27568a368d9ccb5f903cdf3",
+    "org/jlinalg/cli/StereopyGem$Occurrence.class": "e3b51c891cb62432fd9c9dee2b910470af33c2be1e9771442cb4d6f25b931861",
+    "org/jlinalg/cli/StereopyGem.class": "8b77be4a3ee3e69ae3dadf4a7a6f7b214afa8e8a2286c19cb7531536f7019e7f",
+    "org/jlinalg/cli/StereopyCli.class": "2caf513d040694a3d8d57b32634c560cd8b7e78d12de723a9ce9bd3792cf80a9",
+    "org/jlinalg/cli/StereopySeuratCli.class": "c728a552c12b25a1effd661907d5d656d4c58a4c2c3015e4ea5fdc3902f0f826",
+    "org/jlinalg/cli/JLinAlgCli.class": "500a687cf13de56c69c9b4fccbc8e402d6e933bbd0d1af1d7a3599b69bc64bd9"
+  },
+  "interim_comparison": {
+    "interim_package_sha256": "8fddc29d5e26f7e8e02260c42f6f9b5ccc5a4f8bd7791708120d08e14cf0cdac",
+    "byte_identical_entries": [
+      "org/jlinalg/cli/StereopyGem$Codec.class",
+      "org/jlinalg/cli/StereopyGem$Entry.class",
+      "org/jlinalg/cli/StereopyGem$Gene.class",
+      "org/jlinalg/cli/StereopyGem$Occurrence.class",
+      "org/jlinalg/cli/StereopyGem.class",
+      "org/jlinalg/cli/JLinAlgCli.class",
+      "org/jlinalg/cli/stereopy_seurat.R"
+    ],
+    "differences": [
+      "GEF source integrity checks and associated Java dispatch.",
+      "R command promotes only section.rds and runtime.json."
+    ]
+  },
+  "native_adrenal_excerpt": {
+    "accession": "GSM8874478",
+    "reference_receipt": "ADRENAL-REFERENCE-GCS.json",
+    "input": "Original header, comments and first 4,096 data rows of the public tissue GEM.",
+    "compressed_excerpt_sha256": "a951720ee571c95c8726527ac05a911e151d7cd6aab2dd21d289f3b29c3f8db3",
+    "original": "Linux Stereopy 1.1.0 read_gem, bin_size=40, cal_qc, raw_checkpoint, Seurat-flavor AnnData",
+    "native": "Windows final packaged stereopy-bin-gem, bin size 40",
+    "spot_count": 3982,
+    "gene_count": 16,
+    "nonzeros": 4058,
+    "molecules": 6505,
+    "equal_canonical_sha256": {
+      "ordered_spot_id_x_y": "05c73481d9c9b1e6128ba86972644109c789f2bc831d5366f9c032825eaec26a",
+      "ordered_gene_ids": "ff2268982636a67f6d9ecea5d71713c0c691d05413308de9d7c24c2ebdeae6aa",
+      "ordered_spot_id_gene_id_count": "7af045bbad8e6a76cdae8dd3369ba3da9b6bab1c189856fbb53c73041d5f4182"
+    },
+    "canonicalization": "UTF-8, LF after each row, no header, fields separated by TAB. Spot coordinates and gene names follow stored axis order. Sparse entries are sorted lexically by (spot ID, gene ID), with the exact decimal integer count."
+  },
+  "safeguards": {
+    "segmented_gef": "Verifies every persisted H5AD X entry against cellBin/cellExp via source centroids and gene IDs or symbols, along with cell.expCount totals. Known faulty Stereopy 1.1.0 with GEFpy 1.1.1 rejected. One true gene count of 147 became 1,832,910,995 in the observed faulty H5AD. A row-total-preserving +1/-1 perturbation also failed. Three correct v2/v4 controls each matched three cells, three genes, nine stored records and 1,300 molecules.",
+    "tissue_gef": "Checks each ordered primary feature identifier in a physically stored geneExp/binN/gene table. Seven original v2/v4 outputs passed. The faulty GEFpy 1.1.1 v2 output contained control characters and an empty primary gene name and failed. If the original reader synthesizes a bin with no requested gene table, runtime.json records this check as unverified.",
+    "failure": "An integrity mismatch exits 2, publishes WARNINGS.md and the upstream log, and withholds results. Missing runtime exits 3 and names the required version."
+  }
+}

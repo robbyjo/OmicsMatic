@@ -1,0 +1,61 @@
+{
+  "jar_sha256": "896d5ab82b1510cbe2e581dee94fee13440ea5173a19947b34611d7c180a09f0",
+  "cases": [
+    {
+      "case": "bad-old-required-ids",
+      "stereopy": "1.1.0",
+      "input_sha256": "9f1124a8ad9bd3baf2347bb5140c10f079191b133c06fecbc943ebcac71ccba2",
+      "source_id_field": "gene",
+      "physical_genes": 3,
+      "direct_h5ad_available": true,
+      "original_primary_ids_matching_input": 0,
+      "packaged_exit": 2,
+      "h5ad_admitted": false
+    },
+    {
+      "case": "fixed-legacy",
+      "stereopy": "1.1.0",
+      "input_sha256": "9f1124a8ad9bd3baf2347bb5140c10f079191b133c06fecbc943ebcac71ccba2",
+      "source_id_field": "gene",
+      "physical_genes": 3,
+      "direct_h5ad_available": true,
+      "original_primary_ids_matching_input": 3,
+      "packaged_exit": 0,
+      "h5ad_admitted": true
+    },
+    {
+      "case": "v4-fixed-110",
+      "stereopy": "1.1.0",
+      "input_sha256": "5789ec58aa60dc580aeb9f7bd8d48dc2b74dd16103a4584946b3590dc88620eb",
+      "source_id_field": "geneID",
+      "physical_genes": 3,
+      "direct_h5ad_available": true,
+      "original_primary_ids_matching_input": 3,
+      "packaged_exit": 0,
+      "h5ad_admitted": true
+    },
+    {
+      "case": "v4-151",
+      "stereopy": "1.5.1",
+      "input_sha256": "5789ec58aa60dc580aeb9f7bd8d48dc2b74dd16103a4584946b3590dc88620eb",
+      "source_id_field": "geneID",
+      "physical_genes": 3,
+      "direct_h5ad_available": true,
+      "original_primary_ids_matching_input": 3,
+      "packaged_exit": 0,
+      "h5ad_admitted": true
+    },
+    {
+      "case": "v4-old-0121",
+      "stereopy": "0.12.1",
+      "input_sha256": "5789ec58aa60dc580aeb9f7bd8d48dc2b74dd16103a4584946b3590dc88620eb",
+      "source_id_field": "geneID",
+      "physical_genes": 3,
+      "direct_h5ad_available": false,
+      "original_primary_ids_matching_input": 0,
+      "packaged_exit": 2,
+      "h5ad_admitted": false
+    }
+  ],
+  "interpretation": "On the v2 legacy tissue fixture Stereopy 1.1.0 with GEFpy 1.1.1 could produce invalid primary gene identifiers, even though the symbols existed in a separate column. The original 0.12.1/0.6.24 invocation on v4 input failed while reading gene strings. The corrected profiles and source-HDF checks preserve genuine identifiers. Counts and formats are from software fixtures."
+}

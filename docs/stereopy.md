@@ -31,3 +31,32 @@ The original facial H5AD and two source-derived comparison inputs have verified,
 gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/stereopy/facial-bin50-excerpt-v1/counts/retained-bin50-excerpt.gem.gz#1796410302579507' retained-bin50-excerpt.gem.gz
 gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/stereopy/facial-bin50-excerpt-v1/data-derived/face-bin50.gef#1796410312376875' face-bin50.gef
 ```
+
+## Running the conversions
+
+The native Java command reads plain or gzip-compressed tissue GEM and writes a sparse Matrix Market count matrix with spot and gene tables. It implements the default 1.1.0 tissue-binning rules. In the public facial excerpt, the native output and both packaged upstream profiles matched all 409,755 retained spot–gene counts and every coordinate. The upstream outputs also preserved the raw checkpoint. [Packaged comparison](literature/stereopy/FACE-PACKAGED.json)
+
+```sh
+java -jar omicsmatic.jar stereopy-bin-gem --input tissue.gem.gz --bin-size 40 --out new-bin40
+java -jar omicsmatic.jar stereopy-convert --input tissue.gef --format gef --version 1.1.0 --bin-size 40 --cal-qc --raw-checkpoint --flavor seurat --python /path/to/python --out new-tissue
+java -jar omicsmatic.jar stereopy-convert --input adjusted.cellbin.gef --format gef --version 1.1.0 --bin-type cell_bins --flavor seurat --python /path/to/python --out new-cells
+```
+
+The adrenal notebook invokes `docs/source/_static/h5ad2rds.R` by filename. The Python 1.1.0 tag contains a differently named `annh5ad2rds.R` that failed on the public cell-bin file. For the named script we pinned the last upstream change to that path before the notebook appeared. Its exact SHA-256 is `509cf94a0aca7065533476d4389410b97ca86788e50a144bfc823a71c9ac0565`. The paper does not specify the authors' R script commit. [Named upstream R script](https://github.com/STOmics/Stereopy/blob/562aa735af849ef3753a38acd701a91ef78969ca/docs/source/_static/h5ad2rds.R) · [Study notebook](https://gitlab.com/MaksimovDenis/adrenalglandscatlas/-/blob/5eb548cf9eaa330819fe6441bebefdacbb2dfbf1/Adrenal2/StereoSeq/DataConversion_to_Seurat_h5.ipynb)
+
+```sh
+curl -fL https://raw.githubusercontent.com/STOmics/Stereopy/562aa735af849ef3753a38acd701a91ef78969ca/docs/source/_static/h5ad2rds.R -o h5ad2rds.R
+java -jar omicsmatic.jar stereopy-seurat --input section.h5ad --script h5ad2rds.R --rscript /path/to/Rscript --out new-seurat
+```
+
+**If conversion is skipped**, inspect `WARNINGS.md` in the output directory. Select the required Python or R environment and rerun in a new directory. The R command validates the script digest before execution. The tested R environment used R 4.3.3, Seurat 4.4.0, SeuratObject 4.1.4, SeuratDisk 0.0.0.9021 and Bioconductor rhdf5 2.46.1. The original script’s dependencies also include dplyr, rjson, ggplot2, argparser, hdf5r and stringr. The OmicsMatic runtime report uses jsonlite.
+
+The public adrenal cell file yielded a Seurat object with 147,301 cells, 30,048 genes and 22,558,910 molecules. All 13,344,526 nonzero counts, the ordered cell and gene axes, 294,602 coordinate values and six deposited metadata fields agreed with the original H5AD. The directly invoked upstream script and the packaged command produced identical count and assay-data matrices. This input contains no tissue image. Five controls covered missing or mismatched scripts, a missing R executable, an incompatible R environment and an invalid H5AD. [Complete comparison](literature/stereopy/ADRENAL-RDS.json) · [Runtime and controls](literature/stereopy/RDS-QUALIFICATION.json)
+
+A Linux x86-64 installation can be restored using the exact package lock. The dedicated host's working installation is `~/.local/opt/omicsmatic/stereopy-seurat/4.4.0/bin/Rscript`. The same complete RDS comparison passed after reinstalling the locked packages at this location. [Runtime lock](../tools/literature/stereopy/seurat-linux-64.explicit.txt)
+
+```sh
+micromamba create -y -p "$HOME/.local/opt/omicsmatic/stereopy-seurat/4.4.0" --file tools/literature/stereopy/seurat-linux-64.explicit.txt
+```
+
+**GEF integrity warning.** Stereopy 1.1.0 with GEFpy 1.1.1 returned erroneous expression counts on a segmented GEF and erroneous primary gene identifiers on a legacy tissue GEF. The adapter checks segmented cell–gene counts and available source tissue gene identifiers before publishing an H5AD. An inconsistent result produces an error and a warning file. Use the validated GEFpy 1.1.20 profile for those 1.1.0 conversions. For a dynamically generated bin without a stored gene table, inspect the explicitly unverified gene-axis status in `runtime.json`. [Java safeguards and source comparison](literature/stereopy/JAVA-QUALIFICATION.json)
