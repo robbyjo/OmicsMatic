@@ -1,0 +1,155 @@
+{
+  "methods": {
+    "blood-reference": {
+      "operation": "demuxlet",
+      "rows": 375,
+      "exact_direct_tables": true,
+      "native_singlets_equal": true,
+      "classes": {
+        "AMB": 361,
+        "SNG": 14
+      }
+    },
+    "blood-pileup": {
+      "operation": "dsc-pileup",
+      "exact_direct_tables": true,
+      "counts": {
+        ".var.gz": 5758,
+        ".cel.gz": 383,
+        ".plp.gz": 2029
+      }
+    },
+    "blood-pileup-reference": {
+      "operation": "demuxlet",
+      "rows": 375,
+      "exact_direct_tables": true,
+      "native_singlets_equal": true,
+      "classes": {
+        "AMB": 361,
+        "SNG": 14
+      }
+    },
+    "blood-free": {
+      "operation": "freemuxlet",
+      "rows": 383,
+      "exact_direct_tables": true,
+      "native_singlets_equal": true,
+      "classes": {
+        "AMB": 334,
+        "SNG": 49
+      },
+      "cluster_genotype_rows": 391
+    },
+    "liver-settings": {
+      "operation": "demuxlet",
+      "rows": 28,
+      "exact_direct_tables": true,
+      "native_singlets_equal": true,
+      "classes": {
+        "SNG": 24,
+        "DBL": 3,
+        "AMB": 1
+      }
+    },
+    "pooled-GP": {
+      "operation": "demuxlet",
+      "rows": 30,
+      "exact_direct_tables": true,
+      "native_singlets_equal": true,
+      "classes": {
+        "SNG": 26,
+        "DBL": 3,
+        "AMB": 1
+      }
+    },
+    "pooled-PL": {
+      "operation": "demuxlet",
+      "rows": 30,
+      "exact_direct_tables": true,
+      "native_singlets_equal": true,
+      "classes": {
+        "SNG": 26,
+        "DBL": 3,
+        "AMB": 1
+      }
+    },
+    "planted-pileup": {
+      "operation": "dsc-pileup",
+      "exact_direct_tables": true,
+      "counts": {
+        ".var.gz": 102,
+        ".cel.gz": 31,
+        ".plp.gz": 3061
+      }
+    },
+    "known-free": {
+      "operation": "freemuxlet",
+      "rows": 31,
+      "exact_direct_tables": true,
+      "native_singlets_equal": true,
+      "classes": {
+        "SNG": 27,
+        "DBL": 3,
+        "AMB": 1
+      },
+      "cluster_genotype_rows": 102
+    }
+  },
+  "controls": {
+    "published_full_data_comparison": {
+      "prespecified_barcodes": 384,
+      "reported": 375,
+      "missing": 9,
+      "slice_singlets": 14,
+      "same_named_full_data_singlets": 12,
+      "classification_cross_tab": {
+        "AMB/DBL": 15,
+        "AMB/SNG": 346,
+        "SNG/SNG": 14
+      }
+    },
+    "known_mixtures": {
+      "true_singlets": 24,
+      "true_doublets": 3,
+      "true_ambiguous": 1,
+      "all_named_donors_and_pairs_correct": true,
+      "free_clusters_checked_up_to_label_permutation": true,
+      "p187_umi_boundary_and_bq_mq_mac_callrate_checked": true
+    },
+    "missing_GP": {
+      "upstream_exit": 0,
+      "packaged_exit": 2,
+      "nonfinite_singlet_posteriors": 29,
+      "diagnostics_match_upstream": true
+    },
+    "incompatible_pileup_and_absent_runtime": [
+      2,
+      3
+    ]
+  },
+  "jar_sha256": "6562ba4aed9ca565e52622e99ac7ebd972b0748e429df4c484e8d492ab87b1da",
+  "binary_sha256": "ec0bf61cf63963ecc7f73b1b63cb85e34b947d21f9738cac2822364ecf2c832c",
+  "public_panel_sha256": "c5adf282dbbcf107bca85f0be14f58c146521b77f7da01c3e596658b37ad5038",
+  "public_panel_alignments": 600174,
+  "runtime": {
+    "source_revision": "7b141e3033d5739e474cf3a7eab000504852ed8f",
+    "htslib": "1.9",
+    "htslib_archive_sha256": "e04b877057e8b3b8425d957f057b42f0e8509173621d3eccaedd0da607d9929a",
+    "popscle_source_sha256": "60755f3cf09b273e5e1757f176007686ea0a34a34d53c2b2df91d8c052e89c10"
+  },
+  "java_tests": {
+    "tests": 3,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "source_sha256_lf": {
+    "src/main/java/org/jlinalg/cli/PopscleCli.java": "4d8c03954d6a64ec431d0419becb9d0c07f93d23aaaf01072adc5658fa5f277f",
+    "src/main/java/org/jlinalg/cli/PopscleTables.java": "cf5eafedefe85b8471e87edaf29926648767cd14309bf40848a6ace8b9687992",
+    "src/test/java/org/jlinalg/cli/PopscleCliTest.java": "23fbb9a695fd2001b2ab17638ec830f561492a027e502a96a54c611669266f23",
+    "tools/literature/install_popscle.py": "4540425883a73aed7be4056d2dc257f8aa459f8568ecdb04fdba6086fde6fdbb",
+    "tools/literature/popscle_fixture.py": "e89af5aabbc978f3176fdeca97be7566accf726e0d2fe6767343d8a71cb3f74a",
+    "tools/literature/popscle_compare.py": "723a941662ed9c6e4932ed628f40a25be6f7c5e48673f02392ca542f3a9a6373",
+    "tools/literature/popscle_real_panel.py": "ac35f14bc41e534120a8f9aa1b5699369827caeeb7bc4276c99f901e329551e9"
+  }
+}

@@ -36967,23 +36967,30 @@
     "name": "demuxlet",
     "pattern": "(?<![A-Za-z0-9_])(?:demuxlet)(?![A-Za-z0-9_])",
     "role": "Reference-genotype assignment and doublet detection per droplet",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The popscle demuxlet likelihood workflow, paper-specific alignment filters and paper cohort donor calls remain pending.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/PopscleCli.java",
+    "coverage_note": "Original popscle demuxlet matches BAM or pileup evidence to GT, GP or PL donor genotypes. Study profiles cover candidate donors, RNA UMI filtering, read qualities, MAC and call rate. Native Java selects upstream singlets.",
     "paper_count": 2,
     "papers": [
       "P187",
       "P192"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The popscle demuxlet likelihood workflow, paper-specific alignment filters and paper cohort donor calls remain pending.",
-    "validation_note": "The popscle demuxlet likelihood workflow, paper-specific alignment filters and paper cohort donor calls remain pending.",
-    "source_role_qualification": "docs/literature/vireo/SOURCE-ROLES.json",
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/PopscleCli.java",
+    "implementation_scope": "Original popscle demuxlet matches BAM or pileup evidence to GT, GP or PL donor genotypes. Study profiles cover candidate donors, RNA UMI filtering, read qualities, MAC and call rate. Native Java selects upstream singlets.",
+    "validation_note": "Original popscle demuxlet matches BAM or pileup evidence to GT, GP or PL donor genotypes. Study profiles cover candidate donors, RNA UMI filtering, read qualities, MAC and call rate. Native Java selects upstream singlets.",
+    "source_role_qualification": "docs/literature/popscle/SOURCE-ROLES.json",
     "paper_role_coverage": {
-      "P187": "The popscle demuxlet likelihood workflow, paper-specific alignment filters and paper cohort donor calls remain pending.",
-      "P192": "The popscle demuxlet likelihood workflow, paper-specific alignment filters and paper cohort donor calls remain pending."
-    }
+      "P187": "The 1,000 RNA UMI rule, 40 candidate donors, GT, base quality 20, mapping quality 30, MAC 4 and call rate 0.95 were exercised together on labeled controls. The liver cohort's original wells and candidate genotypes were not available for comparison.",
+      "P192": "Minimum mapping quality 30 and singlet selection are supported. Complete GP and PL controls recover the known pool. The article does not specify the imputed genotype field. Original participant assignments remain unverified."
+    },
+    "current_qualification": "docs/literature/popscle/QUALIFICATION.json",
+    "current_documentation": "docs/popscle.md",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "new_scoped_integration_credit": 1,
+    "new_upstream_family_credit": 1,
+    "new_native_family_credit": 0
   },
   {
     "id": "strobealign",
@@ -44151,45 +44158,63 @@
     "name": "freemuxlet",
     "pattern": "(?<!\\w)freemuxlet(?!\\w)",
     "role": "Genotype-free donor deconvolution and doublet detection",
-    "current_coverage": "missing",
-    "coverage_note": "The popscle freemuxlet genotype-free workflow and original blood pool calls remain pending.",
-    "existing_source": null,
+    "current_coverage": "upstream-adapter-validated",
+    "coverage_note": "Original popscle v0.1-beta generates cell/SNP pileups, detects doublets, clusters cells without external donor genotypes and emits cluster genotypes.",
+    "existing_source": "src/main/java/org/jlinalg/cli/PopscleCli.java",
     "papers": [
       "P073"
     ],
     "paper_count": 1,
-    "implementation_status": "missing",
-    "implementation_scope": "The popscle freemuxlet genotype-free workflow and original blood pool calls remain pending.",
-    "implementation_source": null,
-    "validation_note": "The popscle freemuxlet genotype-free workflow and original blood pool calls remain pending.",
-    "source_role_qualification": "docs/literature/vireo/SOURCE-ROLES.json",
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_scope": "Original popscle v0.1-beta generates cell/SNP pileups, detects doublets, clusters cells without external donor genotypes and emits cluster genotypes.",
+    "implementation_source": "src/main/java/org/jlinalg/cli/PopscleCli.java",
+    "validation_note": "Original popscle v0.1-beta generates cell/SNP pileups, detects doublets, clusters cells without external donor genotypes and emits cluster genotypes.",
+    "source_role_qualification": "docs/literature/popscle/SOURCE-ROLES.json",
     "paper_role_coverage": {
-      "P073": "The popscle freemuxlet genotype-free workflow and original blood pool calls remain pending."
-    }
+      "P073": "The tagged freemuxlet and dsc-pileup commands are validated on pooled human reads and known mixtures. The original blood cohort and its other preprocessing tools were not rerun."
+    },
+    "current_qualification": "docs/literature/popscle/QUALIFICATION.json",
+    "current_documentation": "docs/popscle.md",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "new_scoped_integration_credit": 1,
+    "new_upstream_family_credit": 1,
+    "new_native_family_credit": 0
   },
   {
     "id": "popscle",
     "name": "popscle",
     "pattern": "(?<!\\w)popscle(?!\\w)",
     "role": "Suite providing demuxlet and freemuxlet for pooled single-cell data",
-    "current_coverage": "missing",
-    "coverage_note": "The population-scale suite's demuxlet and freemuxlet operations remain pending.",
-    "existing_source": null,
+    "current_coverage": "validated-family-alias",
+    "coverage_note": "The suite provides dsc-pileup and the validated demuxlet and freemuxlet workflows. Its name earns no additional integration-family credit.",
+    "existing_source": "src/main/java/org/jlinalg/cli/PopscleCli.java",
     "papers": [
       "P073",
       "P187",
       "P192"
     ],
     "paper_count": 3,
-    "implementation_status": "missing",
-    "implementation_scope": "The population-scale suite's demuxlet and freemuxlet operations remain pending.",
-    "implementation_source": null,
-    "validation_note": "The population-scale suite's demuxlet and freemuxlet operations remain pending.",
-    "source_role_qualification": "docs/literature/vireo/SOURCE-ROLES.json",
+    "implementation_status": "validated-family-alias",
+    "implementation_scope": "The suite provides dsc-pileup and the validated demuxlet and freemuxlet workflows. Its name earns no additional integration-family credit.",
+    "implementation_source": "src/main/java/org/jlinalg/cli/PopscleCli.java",
+    "validation_note": "The suite provides dsc-pileup and the validated demuxlet and freemuxlet workflows. Its name earns no additional integration-family credit.",
+    "source_role_qualification": "docs/literature/popscle/SOURCE-ROLES.json",
     "paper_role_coverage": {
-      "P073": "The population-scale suite's demuxlet and freemuxlet operations remain pending.",
-      "P187": "The population-scale suite's demuxlet and freemuxlet operations remain pending.",
-      "P192": "The population-scale suite's demuxlet and freemuxlet operations remain pending."
-    }
+      "P073": "The tagged freemuxlet and dsc-pileup commands are validated on pooled human reads and known mixtures. The original blood cohort and its other preprocessing tools were not rerun.",
+      "P187": "The 1,000 RNA UMI rule, 40 candidate donors, GT, base quality 20, mapping quality 30, MAC 4 and call rate 0.95 were exercised together on labeled controls. The liver cohort's original wells and candidate genotypes were not available for comparison.",
+      "P192": "Minimum mapping quality 30 and singlet selection are supported. Complete GP and PL controls recover the known pool. The article does not specify the imputed genotype field. Original participant assignments remain unverified."
+    },
+    "current_qualification": "docs/literature/popscle/QUALIFICATION.json",
+    "current_documentation": "docs/popscle.md",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "new_scoped_integration_credit": 0,
+    "new_upstream_family_credit": 0,
+    "new_native_family_credit": 0,
+    "validated_family_members": [
+      "demuxlet",
+      "freemuxlet"
+    ]
   }
 ]

@@ -46165,7 +46165,7 @@
       "tool_id": "demuxlet",
       "analysis_role": "Reference-genotype assignment and doublet detection per droplet",
       "use_summary": "Ran popscle demuxlet for each multiome well on barcodes with at least 1,000 RNA UMIs. Used GT, base quality 20, mapping quality 30, MAC 4 and call rate 0.95. Tested all 40 donors to identify sample swaps and retained the best-matched singlets.",
-      "implementation_scope_note": "The popscle demuxlet likelihood workflow, paper-specific alignment filters and paper cohort donor calls remain pending.",
+      "implementation_scope_note": "The 1,000 RNA UMI rule, 40 candidate donors, GT, base quality 20, mapping quality 30, MAC 4 and call rate 0.95 were exercised together on labeled controls. The liver cohort's original wells and candidate genotypes were not available for comparison.",
       "evidence_section": "Material and methods / Identification of singlet droplets and donor deconvolution",
       "evidence_paragraph_sha256": "10930e94020231fce7c7c1eb06cf932b7a2bd4d06f00d915e61fa3669c3500d5",
       "evidence_paragraph_index": 8,
@@ -46174,7 +46174,7 @@
       "source_role_qualification": {
         "attribution": "reviewed study methods",
         "reported_edition": null,
-        "record": "docs/literature/vireo/SOURCE-ROLES.json"
+        "record": "docs/literature/popscle/SOURCE-ROLES.json"
       }
     },
     {
@@ -46183,7 +46183,7 @@
       "tool_id": "demuxlet",
       "analysis_role": "Reference-genotype assignment and doublet detection per droplet",
       "use_summary": "Demultiplexed an eight-sample pool with donor genotypes and minimum mapping quality 30. Excluded doublets and ambiguous droplets. In a separate nuclei workflow, used imputed genotypes, retained best-matched singlets and followed with DoubletFinder.",
-      "implementation_scope_note": "The popscle demuxlet likelihood workflow, paper-specific alignment filters and paper cohort donor calls remain pending.",
+      "implementation_scope_note": "Minimum mapping quality 30 and singlet selection are supported. Complete GP and PL controls recover the known pool. The article does not specify the imputed genotype field. Original participant assignments remain unverified.",
       "evidence_section": "Methods / Processing of SAT snRNA-seq data in KOBS",
       "evidence_paragraph_sha256": "84c324d009ef5dd98dccadf06b183b42f7a465b32f13aa8d5292a5eae87dc9a0",
       "evidence_paragraph_index": 16,
@@ -46199,7 +46199,7 @@
       "source_role_qualification": {
         "attribution": "reviewed study methods",
         "reported_edition": null,
-        "record": "docs/literature/vireo/SOURCE-ROLES.json"
+        "record": "docs/literature/popscle/SOURCE-ROLES.json"
       }
     },
     {
@@ -46208,7 +46208,7 @@
       "tool_id": "freemuxlet",
       "analysis_role": "Genotype-free donor deconvolution and doublet detection",
       "use_summary": "Used freemuxlet within the blood single-cell study’s preprocessing and doublet/donor demultiplexing workflow alongside DRAGEN and Cell Ranger. The methods identify the popscle v0.1-beta repository.",
-      "implementation_scope_note": "The popscle freemuxlet genotype-free workflow and original blood pool calls remain pending.",
+      "implementation_scope_note": "The tagged freemuxlet and dsc-pileup commands are validated on pooled human reads and known mixtures. The original blood cohort and its other preprocessing tools were not rerun.",
       "evidence_section": "Methods / scRNA-seq data processing and QC",
       "evidence_paragraph_sha256": "6c5a15c7768c481e5a275ef4be3b2c912c16b389c4b9382f102a505518cdc8db",
       "evidence_paragraph_index": 35,
@@ -46217,7 +46217,7 @@
       "source_role_qualification": {
         "attribution": "reviewed study methods",
         "reported_edition": "v0.1-beta (popscle)",
-        "record": "docs/literature/vireo/SOURCE-ROLES.json"
+        "record": "docs/literature/popscle/SOURCE-ROLES.json"
       }
     },
     {
@@ -46226,7 +46226,7 @@
       "tool_id": "popscle",
       "analysis_role": "Suite providing demuxlet and freemuxlet for pooled single-cell data",
       "use_summary": "Identified popscle v0.1-beta as the source of freemuxlet in blood single-cell preprocessing and donor demultiplexing.",
-      "implementation_scope_note": "The population-scale suite's demuxlet and freemuxlet operations remain pending.",
+      "implementation_scope_note": "The tagged freemuxlet and dsc-pileup commands are validated on pooled human reads and known mixtures. The original blood cohort and its other preprocessing tools were not rerun.",
       "evidence_section": "Methods / scRNA-seq data processing and QC",
       "evidence_paragraph_sha256": "6c5a15c7768c481e5a275ef4be3b2c912c16b389c4b9382f102a505518cdc8db",
       "evidence_paragraph_index": 35,
@@ -46235,7 +46235,7 @@
       "source_role_qualification": {
         "attribution": "reviewed study methods",
         "reported_edition": "v0.1-beta",
-        "record": "docs/literature/vireo/SOURCE-ROLES.json"
+        "record": "docs/literature/popscle/SOURCE-ROLES.json"
       }
     },
     {
@@ -46244,7 +46244,7 @@
       "tool_id": "popscle",
       "analysis_role": "Suite providing demuxlet and freemuxlet for pooled single-cell data",
       "use_summary": "Used the popscle implementation of demuxlet to find singlets and match against all 40 candidate donors per liver multiome well.",
-      "implementation_scope_note": "The population-scale suite's demuxlet and freemuxlet operations remain pending.",
+      "implementation_scope_note": "The 1,000 RNA UMI rule, 40 candidate donors, GT, base quality 20, mapping quality 30, MAC 4 and call rate 0.95 were exercised together on labeled controls. The liver cohort's original wells and candidate genotypes were not available for comparison.",
       "evidence_section": "Material and methods / Identification of singlet droplets and donor deconvolution",
       "evidence_paragraph_sha256": "10930e94020231fce7c7c1eb06cf932b7a2bd4d06f00d915e61fa3669c3500d5",
       "evidence_paragraph_index": 8,
@@ -46253,7 +46253,7 @@
       "source_role_qualification": {
         "attribution": "reviewed study methods",
         "reported_edition": null,
-        "record": "docs/literature/vireo/SOURCE-ROLES.json"
+        "record": "docs/literature/popscle/SOURCE-ROLES.json"
       }
     },
     {
@@ -46262,7 +46262,7 @@
       "tool_id": "popscle",
       "analysis_role": "Suite providing demuxlet and freemuxlet for pooled single-cell data",
       "use_summary": "Used popscle demuxlet with donor genotypes for pooled droplets and imputed genotypes for nuclei, selecting best-matched singlets with minimum mapping quality 30.",
-      "implementation_scope_note": "The population-scale suite's demuxlet and freemuxlet operations remain pending.",
+      "implementation_scope_note": "Minimum mapping quality 30 and singlet selection are supported. Complete GP and PL controls recover the known pool. The article does not specify the imputed genotype field. Original participant assignments remain unverified.",
       "evidence_section": "Methods / Processing of SAT snRNA-seq data in KOBS",
       "evidence_paragraph_sha256": "84c324d009ef5dd98dccadf06b183b42f7a465b32f13aa8d5292a5eae87dc9a0",
       "evidence_paragraph_index": 16,
@@ -46278,7 +46278,7 @@
       "source_role_qualification": {
         "attribution": "reviewed study methods",
         "reported_edition": null,
-        "record": "docs/literature/vireo/SOURCE-ROLES.json"
+        "record": "docs/literature/popscle/SOURCE-ROLES.json"
       }
     }
   ]

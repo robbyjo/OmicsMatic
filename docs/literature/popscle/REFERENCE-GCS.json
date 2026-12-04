@@ -1,0 +1,71 @@
+{
+  "name": "demuxlet-blood-panel.tar.gz",
+  "uri": "gs://fhs-data/joehanes/omicsmatic/references/popscle/c5adf282dbbcf107/demuxlet-blood-panel.tar.gz",
+  "generation": "1796346313169172",
+  "bytes": 77432002,
+  "sha256": "c5adf282dbbcf107bca85f0be14f58c146521b77f7da01c3e596658b37ad5038",
+  "crc32c": "z5aB3Q==",
+  "full_generation_readback": true,
+  "bam_source": "https://sra-pub-src-1.s3.amazonaws.com/SRR5398235/A.merged.bam.1",
+  "bam_etag": "688304b5c2a6b973b33312b0509de7ab-2586",
+  "assembly": "GRCh37",
+  "selection": "First 50 Mb of chromosome 1, 384 published barcodes selected by ascending SHA-256. All alignments with these CB tags were retained. Separate sites VCF recomputes AC, AN, and AF across the original genotype panel.",
+  "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/popscle/c5adf282dbbcf107/demuxlet-blood-panel.tar.gz#1796346313169172' 'demuxlet-blood-panel.tar.gz'",
+  "files": {
+    "author.best": {
+      "bytes": 586204,
+      "sha256": "497db18bb7d09800fab00b2c14550ac6c0c3288538b5525ae2cd9b6d881801b1",
+      "source": "https://raw.githubusercontent.com/yelabucsf/demuxlet_paper_code/ec493d3a4fdb78a1141588c196358dfab1030935/fig2/jy-a.seqaggr.eagle.10.sm.best"
+    },
+    "author.vcf.gz": {
+      "bytes": 16049435,
+      "sha256": "e5feafef21c695e1ea7b54f375b05541df76b2df73186265670c1697bf47777b",
+      "source": "https://raw.githubusercontent.com/yelabucsf/demuxlet_paper_code/ec493d3a4fdb78a1141588c196358dfab1030935/fig2/b1.b2.b3.merged_32.eagle.hrc.imputed.autosomes.dose.mac1.exon.recode.vcf.gz"
+    },
+    "barcodes.tsv": {
+      "bytes": 61863,
+      "sha256": "f25e5152b39a6c76d982ea7edcc8e04d318cc0de40ddc0c0265c07106fe7ba48",
+      "source": "https://raw.githubusercontent.com/yelabucsf/demuxlet_paper_code/ec493d3a4fdb78a1141588c196358dfab1030935/fig2/jya.barcodes.tsv"
+    },
+    "panel.bam": {
+      "bytes": 60191837,
+      "sha256": "ebb44316eed1793307c5bf27db1d0242935878002c0b8a277fdf01cf36b8db80",
+      "source": "derived using tools/literature/popscle_real_panel.py"
+    },
+    "panel.bam.bai": {
+      "bytes": 50616,
+      "sha256": "6429ee8672d6195dd104fbcd32c0182fc2ed2cf3f34361ef572c5326f0c421e9",
+      "source": "derived using tools/literature/popscle_real_panel.py"
+    },
+    "panel.barcodes.tsv": {
+      "bytes": 6528,
+      "sha256": "d96fe8d923d19a0706ee130fcba15b87a94a2be87fd42552d06ecee9f829d810",
+      "source": "derived using tools/literature/popscle_real_panel.py"
+    },
+    "panel.original.tsv": {
+      "bytes": 10186,
+      "sha256": "030a04b2f68262534d26a1fcc0639761b3ea6758978319d5a9d61d76aa3d1ff9",
+      "source": "derived using tools/literature/popscle_real_panel.py"
+    },
+    "panel.sites.vcf.gz": {
+      "bytes": 498550,
+      "sha256": "7b78eb40a8cc35822d40fd6654dc619c0f804b93bf88dcc5f1e8b8719d638ba2",
+      "source": "derived using tools/literature/popscle_real_panel.py"
+    },
+    "panel.sites.vcf.gz.tbi": {
+      "bytes": 10523,
+      "sha256": "dedaf70931f7a686245805fc6f14bb73d741fef7eaa16ac8dbd705fee0350b39",
+      "source": "derived using tools/literature/popscle_real_panel.py"
+    },
+    "panel.vcf.gz": {
+      "bytes": 481307,
+      "sha256": "a2ec034e12603c4a364b579af7272a3848a8fe1cc92b186b034555b2223eea1c",
+      "source": "derived using tools/literature/popscle_real_panel.py"
+    },
+    "panel.vcf.gz.tbi": {
+      "bytes": 10523,
+      "sha256": "8377882467754559790de0630dfee15f30def48d057fd21020012c667dcf8182",
+      "source": "derived using tools/literature/popscle_real_panel.py"
+    }
+  }
+}

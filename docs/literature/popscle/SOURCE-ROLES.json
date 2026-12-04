@@ -1,0 +1,155 @@
+{
+  "checked_papers": 250,
+  "roles": {
+    "demuxlet": {
+      "P187": {
+        "pmcid": "PMC12805840",
+        "doi": "10.1016/j.ajhg.2025.11.009",
+        "xml_sha256": "7dbc798c9834346d9395498d85b3c5d4885248e7f15eb34d3c77ccc41fe234e5",
+        "edition": null,
+        "primary": {
+          "section": "Material and methods / Identification of singlet droplets and donor deconvolution",
+          "paragraph_index": 8,
+          "matched_text": "demuxlet",
+          "paragraph_sha256": "10930e94020231fce7c7c1eb06cf932b7a2bd4d06f00d915e61fa3669c3500d5"
+        },
+        "paragraphs": [
+          {
+            "section": "Material and methods / Identification of singlet droplets and donor deconvolution",
+            "paragraph_index": 8,
+            "matched_text": "demuxlet",
+            "paragraph_sha256": "10930e94020231fce7c7c1eb06cf932b7a2bd4d06f00d915e61fa3669c3500d5"
+          }
+        ],
+        "use_summary": "Ran popscle demuxlet for each multiome well on barcodes with at least 1,000 RNA UMIs. Used GT, base quality 20, mapping quality 30, MAC 4 and call rate 0.95. Tested all 40 donors to identify sample swaps and retained the best-matched singlets.",
+        "scope": "The 1,000 RNA UMI rule, 40 candidate donors, GT, base quality 20, mapping quality 30, MAC 4 and call rate 0.95 were exercised together on labeled controls. The liver cohort's original wells and candidate genotypes were not available for comparison."
+      },
+      "P192": {
+        "pmcid": "PMC11568758",
+        "doi": "10.1016/j.ajhg.2024.10.001",
+        "xml_sha256": "6d8f96c90682633e9bbb02269e6cf2d94690dfe31e6f72d9c68770825e1ef658",
+        "edition": null,
+        "primary": {
+          "section": "Methods / Processing of SAT snRNA-seq data in KOBS",
+          "paragraph_index": 16,
+          "matched_text": "demuxlet",
+          "paragraph_sha256": "84c324d009ef5dd98dccadf06b183b42f7a465b32f13aa8d5292a5eae87dc9a0"
+        },
+        "paragraphs": [
+          {
+            "section": "Methods / Processing of SAT snRNA-seq data in KOBS",
+            "paragraph_index": 16,
+            "matched_text": "demuxlet",
+            "paragraph_sha256": "84c324d009ef5dd98dccadf06b183b42f7a465b32f13aa8d5292a5eae87dc9a0"
+          },
+          {
+            "section": "Methods / Processing of SAT snRNA-seq data in RYSA",
+            "paragraph_index": 17,
+            "matched_text": "demuxlet",
+            "paragraph_sha256": "fffe209282f6856d24158ab0affad17c980d668868fac3ca31170a36fe3ec193"
+          }
+        ],
+        "use_summary": "Demultiplexed an eight-sample pool with donor genotypes and minimum mapping quality 30. Excluded doublets and ambiguous droplets. In a separate nuclei workflow, used imputed genotypes, retained best-matched singlets and followed with DoubletFinder.",
+        "scope": "Minimum mapping quality 30 and singlet selection are supported. Complete GP and PL controls recover the known pool. The article does not specify the imputed genotype field. Original participant assignments remain unverified."
+      }
+    },
+    "freemuxlet": {
+      "P073": {
+        "pmcid": "PMC11631754",
+        "doi": "10.1038/s41588-024-02019-8",
+        "xml_sha256": "1c5a9bc6f69280e434474ef1cb19729d0fb6bcbb8977c0daf6a68765553bdfe4",
+        "edition": "v0.1-beta (popscle)",
+        "primary": {
+          "section": "Methods / scRNA-seq data processing and QC",
+          "paragraph_index": 35,
+          "matched_text": "Freemuxlet",
+          "paragraph_sha256": "6c5a15c7768c481e5a275ef4be3b2c912c16b389c4b9382f102a505518cdc8db"
+        },
+        "paragraphs": [
+          {
+            "section": "Methods / scRNA-seq data processing and QC",
+            "paragraph_index": 35,
+            "matched_text": "Freemuxlet",
+            "paragraph_sha256": "6c5a15c7768c481e5a275ef4be3b2c912c16b389c4b9382f102a505518cdc8db"
+          }
+        ],
+        "use_summary": "Used freemuxlet within the blood single-cell study’s preprocessing and doublet/donor demultiplexing workflow alongside DRAGEN and Cell Ranger. The methods identify the popscle v0.1-beta repository.",
+        "scope": "The tagged freemuxlet and dsc-pileup commands are validated on pooled human reads and known mixtures. The original blood cohort and its other preprocessing tools were not rerun."
+      }
+    },
+    "popscle": {
+      "P073": {
+        "pmcid": "PMC11631754",
+        "doi": "10.1038/s41588-024-02019-8",
+        "xml_sha256": "1c5a9bc6f69280e434474ef1cb19729d0fb6bcbb8977c0daf6a68765553bdfe4",
+        "edition": "v0.1-beta",
+        "primary": {
+          "section": "Methods / scRNA-seq data processing and QC",
+          "paragraph_index": 35,
+          "matched_text": "popscle",
+          "paragraph_sha256": "6c5a15c7768c481e5a275ef4be3b2c912c16b389c4b9382f102a505518cdc8db"
+        },
+        "paragraphs": [
+          {
+            "section": "Methods / scRNA-seq data processing and QC",
+            "paragraph_index": 35,
+            "matched_text": "popscle",
+            "paragraph_sha256": "6c5a15c7768c481e5a275ef4be3b2c912c16b389c4b9382f102a505518cdc8db"
+          }
+        ],
+        "use_summary": "Identified popscle v0.1-beta as the source of freemuxlet in blood single-cell preprocessing and donor demultiplexing.",
+        "scope": "The tagged freemuxlet and dsc-pileup commands are validated on pooled human reads and known mixtures. The original blood cohort and its other preprocessing tools were not rerun."
+      },
+      "P187": {
+        "pmcid": "PMC12805840",
+        "doi": "10.1016/j.ajhg.2025.11.009",
+        "xml_sha256": "7dbc798c9834346d9395498d85b3c5d4885248e7f15eb34d3c77ccc41fe234e5",
+        "edition": null,
+        "primary": {
+          "section": "Material and methods / Identification of singlet droplets and donor deconvolution",
+          "paragraph_index": 8,
+          "matched_text": "popscle",
+          "paragraph_sha256": "10930e94020231fce7c7c1eb06cf932b7a2bd4d06f00d915e61fa3669c3500d5"
+        },
+        "paragraphs": [
+          {
+            "section": "Material and methods / Identification of singlet droplets and donor deconvolution",
+            "paragraph_index": 8,
+            "matched_text": "popscle",
+            "paragraph_sha256": "10930e94020231fce7c7c1eb06cf932b7a2bd4d06f00d915e61fa3669c3500d5"
+          }
+        ],
+        "use_summary": "Used the popscle implementation of demuxlet to find singlets and match against all 40 candidate donors per liver multiome well.",
+        "scope": "The 1,000 RNA UMI rule, 40 candidate donors, GT, base quality 20, mapping quality 30, MAC 4 and call rate 0.95 were exercised together on labeled controls. The liver cohort's original wells and candidate genotypes were not available for comparison."
+      },
+      "P192": {
+        "pmcid": "PMC11568758",
+        "doi": "10.1016/j.ajhg.2024.10.001",
+        "xml_sha256": "6d8f96c90682633e9bbb02269e6cf2d94690dfe31e6f72d9c68770825e1ef658",
+        "edition": null,
+        "primary": {
+          "section": "Methods / Processing of SAT snRNA-seq data in KOBS",
+          "paragraph_index": 16,
+          "matched_text": "popscle",
+          "paragraph_sha256": "84c324d009ef5dd98dccadf06b183b42f7a465b32f13aa8d5292a5eae87dc9a0"
+        },
+        "paragraphs": [
+          {
+            "section": "Methods / Processing of SAT snRNA-seq data in KOBS",
+            "paragraph_index": 16,
+            "matched_text": "popscle",
+            "paragraph_sha256": "84c324d009ef5dd98dccadf06b183b42f7a465b32f13aa8d5292a5eae87dc9a0"
+          },
+          {
+            "section": "Methods / Processing of SAT snRNA-seq data in RYSA",
+            "paragraph_index": 17,
+            "matched_text": "popscle",
+            "paragraph_sha256": "fffe209282f6856d24158ab0affad17c980d668868fac3ca31170a36fe3ec193"
+          }
+        ],
+        "use_summary": "Used popscle demuxlet with donor genotypes for pooled droplets and imputed genotypes for nuclei, selecting best-matched singlets with minimum mapping quality 30.",
+        "scope": "Minimum mapping quality 30 and singlet selection are supported. Complete GP and PL controls recover the known pool. The article does not specify the imputed genotype field. Original participant assignments remain unverified."
+      }
+    }
+  }
+}

@@ -1,3 +1,17 @@
+# Demuxlet and freemuxlet donor assignment
+
+250 papers · 240 validated tool families (46 native, 194 upstream) · 2,471 reviewed uses · 324 pending uses · 213 missing labels.
+
+Original popscle demuxlet matches BAM or pileup evidence to GT, GP or PL donor genotypes. Study profiles cover candidate donors, RNA UMI filtering, read qualities, MAC and call rate. Native Java selects upstream singlets. Original popscle v0.1-beta generates cell/SNP pileups, detects doublets, clusters cells without external donor genotypes and emits cluster genotypes.
+
+**Warnings and required actions**
+
+Inspect non-finite results, the historical BEST.POSTERIOR scale, the supplied donor field and the raw RNA UMI count used for eligibility. Check study-specific input availability before interpreting assignments.
+
+[Command and comparison results](../../popscle.md)
+
+---
+
 # Genotype demultiplexing of pooled single-cell data
 
 250 papers · 238 validated tool families (46 native, 192 upstream) · 2,471 reviewed uses · 324 pending uses · 216 missing labels.
@@ -1110,8 +1124,8 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 
 | Tool | Papers | Current implementation | Scope and remaining work |
 | --- | ---: | --- | --- |
-| popscle | 3 | missing | The population-scale suite's demuxlet and freemuxlet operations remain pending. |
-| freemuxlet | 1 | missing | The popscle freemuxlet genotype-free workflow and original blood pool calls remain pending. |
+| popscle | 3 | validated-family-alias | The suite provides dsc-pileup and the validated demuxlet and freemuxlet workflows. Its name earns no additional integration-family credit. |
+| freemuxlet | 1 | upstream-adapter-validated | Original popscle v0.1-beta generates cell/SNP pileups, detects doublets, clusters cells without external donor genotypes and emits cluster genotypes. |
 | HapNe-IBD | 1 | missing | Demographic inference from regional IBD summaries remains pending. Detection and the paper’s 3 cM input filtering are available. |
 | ibd-ends | 1 | upstream-adapter-validated | Original ibd-ends quantile and sampled endpoint estimation, cohort-specific mismatch rates, error diagnostics and source-tested effective population size. |
 | LOVD | 2 | missing | Historical APC database merging and JAG1 control ascertainment need the original exports and curation records. No LOVD workflow has been validated. |
@@ -1398,7 +1412,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | Yak | 2 | missing | Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending. |
 | Exome Germline Single Sample | 2 | missing | Specific named workflow recovered from primary methods. GATK germline calling does not supply this distinct caller/model, platform or complete pipeline; integration and upstream validation remain pending. |
 | hap-ibd | 4 | upstream-adapter-validated | Original hap-ibd detection from phased genotypes and a genetic map, paper-specific parameter profiles, and native filtering on reported cM. |
-| demuxlet | 2 | missing | The popscle demuxlet likelihood workflow, paper-specific alignment filters and paper cohort donor calls remain pending. |
+| demuxlet | 2 | upstream-adapter-validated | Original popscle demuxlet matches BAM or pileup evidence to GT, GP or PL donor genotypes. Study profiles cover candidate donors, RNA UMI filtering, read qualities, MAC and call rate. Native Java selects upstream singlets. |
 | Strobealign | 2 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
 | Bowtie 1 | 1 | missing | Primary-methods software recovered during citation-boundary and per-paper completeness review; implementation and upstream validation pending. |
 | FASTX-Toolkit | 1 | native-subset-validated | Native fixed-span FASTQ trimming with one-based inclusive positions, matching clipped qualities and synchronized paired filtering; post-adapter stage; independent actual Cutadapt reference fixtures; other FASTX programs/FASTA/Phred64 not implemented |
