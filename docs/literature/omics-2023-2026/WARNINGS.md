@@ -1,3 +1,17 @@
+# Heat-map and optical-mapping software in two studies
+
+250 papers · 269 validated tool families (55 native, 214 upstream) · 2,726 reviewed observations · 103 pending observations · 197 missing labels.
+
+The review identifies NGCHM, infercnvNGCHM, Bionano Solve and Bionano Access across six paper uses.
+
+**Warnings and required actions**
+
+These four programs still need runtime validation. The guide identifies the source, historical version and comparison needed for each.
+
+[Study roles and validation needs](../../literature/infercnv/COMPANION-TOOLS.md)
+
+---
+
 # How two human studies used inferCNV
 
 250 papers · 269 validated tool families (55 native, 214 upstream) · 2,720 reviewed observations · 103 pending observations · 193 missing labels.

@@ -35650,6 +35650,52 @@
         "use_summary": "Aligned bulk RNA-seq to a GRCh38 STAR index using STAR 2.5.3a in two-pass mode with chimeric-read detection, providing alignment and chimeric outputs for Arriba fusion prediction.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631769/ (section: Methods / Fusion transcript detection from bulk RNA-seq)",
         "implementation_scope_note": "The exact chimeric/two-pass option vector is unstated. Existing typed bulk alignment and two-pass support does not certify this legacy fusion recipe, Chimeric.out.sam production or Arriba filtering; a code-availability listing adds no missing execution settings."
+      },
+      {
+        "tool_id": "bionano-solve",
+        "analysis_role": "Optical genome map alignment, assembly, and structural and copy-number variant calling",
+        "use_summary": "The study used the Bionano Solve rare-variant analysis on leukemia optical maps. Molecules and consensus maps were aligned to GRCh38. Normalization against healthy controls, segmentation and normalized label coverage supported fractional somatic copy-number analysis.",
+        "version_reported_near_name": "3.7",
+        "evidence_section": "Methods / Optical genome mapping",
+        "usage_context": "analysis-method-description",
+        "implementation_scope_note": "Qualify the study release on optical-map input with matching reference and mask files.",
+        "evidence_source_kind": "primary-jats",
+        "source_role_qualification": {
+          "record": "docs/literature/infercnv/COMPANION-ROLES.json",
+          "operation": "Optical genome map alignment, assembly, and structural and copy-number variant calling",
+          "reported_edition": "3.7"
+        },
+        "evidence_paragraph_index": 51,
+        "evidence_paragraph_sha256": "44c78d92c378d8fca06facde4c48d13b3e68d02e42440a5662d09187b18009fd",
+        "matched_text": "Bionano Solve",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631769/ (section: Methods / Optical genome mapping)",
+        "tool": "Bionano Solve",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null
+      },
+      {
+        "tool_id": "bionano-access",
+        "analysis_role": "Review and filter optical-map variant calls in Bionano Access",
+        "use_summary": "The study lists Bionano Access 1.7.1 in its software inventory. Its methods attribute optical-map alignment and fractional copy-number analysis to Bionano Solve. The authors do not specify which Access screens, filters or exports they used.",
+        "version_reported_near_name": "1.7.1",
+        "evidence_section": "Code availability",
+        "usage_context": "software-inventory-attribution",
+        "implementation_scope_note": "Compare a study-version Access project, applied filters and exported calls to the original reviewed output.",
+        "evidence_source_kind": "primary-jats",
+        "source_role_qualification": {
+          "record": "docs/literature/infercnv/COMPANION-ROLES.json",
+          "operation": "Review and filter optical-map variant calls in Bionano Access",
+          "reported_edition": "1.7.1"
+        },
+        "evidence_paragraph_index": 64,
+        "evidence_paragraph_sha256": "ca44d238ba149b628e05398ce1a466404ae438b1e859861e914d481d3a0e16b9",
+        "matched_text": "Bionano Access",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631769/ (section: Code availability)",
+        "tool": "Bionano Access",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null
       }
     ],
     "status": "extracted",
@@ -92848,6 +92894,166 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339625/ (section: Material and methods / Bioinformatics analysis)",
         "implementation_scope_note": "The SoupX version and functions are not reported. scds doublet assessment and later manual removal of an ambient-signature cluster are distinct steps and are not implemented by a SoupX correction call.",
         "supporting_evidence": []
+      },
+      {
+        "tool_id": "ngchm",
+        "analysis_role": "Next-generation clustered heat-map creation and interactive inspection",
+        "use_summary": "The authors used NGCHM 0.13.0 alongside the infercnvNGCHM adapter to produce clustered heat-map files and inspected the data in the NGCHM interactive viewer. The reported version belongs to the R package. The viewer version is unspecified.",
+        "version_reported_near_name": "0.13.0",
+        "evidence_section": "Material and methods / Bioinformatics analysis",
+        "usage_context": "analysis-method-description",
+        "implementation_scope_note": "Generate and open an original .ngchm export with a matched viewer to validate this workflow.",
+        "evidence_source_kind": "primary-jats",
+        "source_role_qualification": {
+          "record": "docs/literature/infercnv/COMPANION-ROLES.json",
+          "operation": "Next-generation clustered heat-map creation and interactive inspection",
+          "reported_edition": "0.13.0"
+        },
+        "evidence_paragraph_index": 10,
+        "evidence_paragraph_sha256": "ac73081c32bab98660869758d3d534d3aa298587102d10c8dabe63405d80b4ba",
+        "matched_text": "NGCHM",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339625/ (section: Material and methods / Bioinformatics analysis)",
+        "tool": "NGCHM",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null
+      },
+      {
+        "tool_id": "infercnvngchm",
+        "analysis_role": "Convert inferCNV analysis output into NGCHM visualization files",
+        "use_summary": "The authors used the infercnvNGCHM 0.1.1 R adapter with NGCHM to generate interactive heat-map files from inferCNV data.",
+        "version_reported_near_name": "0.1.1",
+        "evidence_section": "Material and methods / Bioinformatics analysis",
+        "usage_context": "analysis-method-description",
+        "implementation_scope_note": "Validate the original converter on an inferCNV result and compare its exported matrix and annotations.",
+        "evidence_source_kind": "primary-jats",
+        "source_role_qualification": {
+          "record": "docs/literature/infercnv/COMPANION-ROLES.json",
+          "operation": "Convert inferCNV analysis output into NGCHM visualization files",
+          "reported_edition": "0.1.1"
+        },
+        "evidence_paragraph_index": 10,
+        "evidence_paragraph_sha256": "ac73081c32bab98660869758d3d534d3aa298587102d10c8dabe63405d80b4ba",
+        "matched_text": "infercnvNGCHM",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339625/ (section: Material and methods / Bioinformatics analysis)",
+        "tool": "infercnvNGCHM",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null
+      },
+      {
+        "tool_id": "bionano-solve",
+        "analysis_role": "Optical genome map alignment, assembly, and structural and copy-number variant calling",
+        "use_summary": "Bionano Solve 3.6.1 analyzed optical maps from human postmortem brain. The rare-variant pipeline aligned molecules to GRCh38 and realigned consensus maps. A separate de novo assembly used downsampled molecules to build haplotype maps. Reference coverage supported copy-number assessment in both workflows.",
+        "version_reported_near_name": "3.6.1",
+        "evidence_section": "Supplemental methods / Optical mapping, Document S1, physical PDF page 15",
+        "usage_context": "analysis-method-description",
+        "implementation_scope_note": "Qualify the study release on optical-map input with matching reference and mask files.",
+        "evidence_source_kind": "supplementary-pdf",
+        "source_role_qualification": {
+          "record": "docs/literature/infercnv/COMPANION-ROLES.json",
+          "operation": "Optical genome map alignment, assembly, and structural and copy-number variant calling",
+          "reported_edition": "3.6.1"
+        },
+        "evidence_pdf": {
+          "source_kind": "supplementary-pdf",
+          "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11339625.1/mmc1.pdf",
+          "article_version": 1,
+          "source_identity": {
+            "bytes": 4315947,
+            "sha256": "51b8ce65fb55d295df5fc868c8dcf705761b34672dc7c4e66b26415b2cea7135"
+          },
+          "page_number": 15,
+          "page_count": 15,
+          "page_text_sha256": "9d679f94125671b0f16d49c7ed5b7b3c7cfbfdbe64c2444b081fd9ca969245c7",
+          "text_extractor": {
+            "library": "pypdf",
+            "version": "6.21.4",
+            "method": "PageObject.extract_text",
+            "extraction_mode": "plain",
+            "strict": true,
+            "normalization": "none"
+          },
+          "named_tool": "Bionano Solve",
+          "named_occurrences": [
+            {
+              "start": 1598,
+              "end": 1611
+            },
+            {
+              "start": 2029,
+              "end": 2042
+            }
+          ],
+          "parser_diagnostics": [
+            {
+              "level": "WARNING",
+              "message_sha256": "ed5ef4ada3bd1852e9620758ea7ae3a40f865bc80f1f8f5b4bc3b37f595fb679",
+              "count": 1
+            }
+          ]
+        },
+        "evidence_source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11339625.1/mmc1.pdf",
+        "evidence_locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11339625.1/mmc1.pdf#page=15",
+        "tool": "Bionano Solve",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-supplementary-PDF-page",
+        "extraction_score": null
+      },
+      {
+        "tool_id": "bionano-access",
+        "analysis_role": "Review and filter optical-map variant calls in Bionano Access",
+        "use_summary": "The authors reviewed optical-map results in Bionano Access 1.6.1, applied masks for difficult GRCh38 regions, filtered calls by prevalence in healthy controls and event-type confidence, then curated the remaining events.",
+        "version_reported_near_name": "1.6.1",
+        "evidence_section": "Supplemental methods / Optical mapping, Document S1, physical PDF page 15",
+        "usage_context": "analysis-method-description",
+        "implementation_scope_note": "Compare a study-version Access project, applied filters and exported calls to the original reviewed output.",
+        "evidence_source_kind": "supplementary-pdf",
+        "source_role_qualification": {
+          "record": "docs/literature/infercnv/COMPANION-ROLES.json",
+          "operation": "Review and filter optical-map variant calls in Bionano Access",
+          "reported_edition": "1.6.1"
+        },
+        "evidence_pdf": {
+          "source_kind": "supplementary-pdf",
+          "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11339625.1/mmc1.pdf",
+          "article_version": 1,
+          "source_identity": {
+            "bytes": 4315947,
+            "sha256": "51b8ce65fb55d295df5fc868c8dcf705761b34672dc7c4e66b26415b2cea7135"
+          },
+          "page_number": 15,
+          "page_count": 15,
+          "page_text_sha256": "9d679f94125671b0f16d49c7ed5b7b3c7cfbfdbe64c2444b081fd9ca969245c7",
+          "text_extractor": {
+            "library": "pypdf",
+            "version": "6.21.4",
+            "method": "PageObject.extract_text",
+            "extraction_mode": "plain",
+            "strict": true,
+            "normalization": "none"
+          },
+          "named_tool": "Bionano Access",
+          "named_occurrences": [
+            {
+              "start": 2412,
+              "end": 2426
+            }
+          ],
+          "parser_diagnostics": [
+            {
+              "level": "WARNING",
+              "message_sha256": "ed5ef4ada3bd1852e9620758ea7ae3a40f865bc80f1f8f5b4bc3b37f595fb679",
+              "count": 1
+            }
+          ]
+        },
+        "evidence_source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11339625.1/mmc1.pdf",
+        "evidence_locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11339625.1/mmc1.pdf#page=15",
+        "tool": "Bionano Access",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-supplementary-PDF-page",
+        "extraction_score": null
       }
     ],
     "status": "extracted",

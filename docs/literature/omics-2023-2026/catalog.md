@@ -1,3 +1,17 @@
+# Heat-map and optical-mapping software in two studies
+
+250 papers · 269 validated tool families (55 native, 214 upstream) · 2,726 reviewed observations · 103 pending observations · 197 missing labels.
+
+The review identifies NGCHM, infercnvNGCHM, Bionano Solve and Bionano Access across six paper uses.
+
+**Warnings and required actions**
+
+These four programs still need runtime validation. The guide identifies the source, historical version and comparison needed for each.
+
+[Study roles and validation needs](../../literature/infercnv/COMPANION-TOOLS.md)
+
+---
+
 # How two human studies used inferCNV
 
 250 papers · 269 validated tool families (55 native, 214 upstream) · 2,720 reviewed observations · 103 pending observations · 193 missing labels.
@@ -3291,6 +3305,8 @@ Nature Genetics · 2024-11-25 · [DOI](https://doi.org/10.1038/s41588-024-01999-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| Bionano Access | The study lists Bionano Access 1.7.1 in its software inventory. Its methods attribute optical-map alignment and fractional copy-number analysis to Bionano Solve. The authors do not specify which Access screens, filters or exports they used. | Code availability |
+| Bionano Solve | The study used the Bionano Solve rare-variant analysis on leukemia optical maps. Molecules and consensus maps were aligned to GRCh38. Normalization against healthy controls, segmentation and normalized label coverage supported fractional somatic copy-number analysis. | Methods / Optical genome mapping |
 | BD FACSDiva | Named in the code-availability software list; no local FACSDiva analysis step is specified there. | Code availability |
 | BWA | The Burrows–Wheeler alignment algorithm mapped paired-end Strand-seq reads to GRCh38 before duplicate marking and structural variant analysis. The code-availability section identifies BWA 0.7.15. | Methods / Strand-seq-based structural variant discovery |
 | SAMtools | The authors listed SAMtools 1.3.1 twice among the software used. Neither occurrence identifies a SAMtools operation. | Code availability |
@@ -6063,6 +6079,10 @@ American Journal of Human Genetics · 2024-07-29 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| Bionano Access | The authors reviewed optical-map results in Bionano Access 1.6.1, applied masks for difficult GRCh38 regions, filtered calls by prevalence in healthy controls and event-type confidence, then curated the remaining events. | Supplemental methods / Optical mapping, Document S1, physical PDF page 15 |
+| Bionano Solve | Bionano Solve 3.6.1 analyzed optical maps from human postmortem brain. The rare-variant pipeline aligned molecules to GRCh38 and realigned consensus maps. A separate de novo assembly used downsampled molecules to build haplotype maps. Reference coverage supported copy-number assessment in both workflows. | Supplemental methods / Optical mapping, Document S1, physical PDF page 15 |
+| infercnvNGCHM | The authors used the infercnvNGCHM 0.1.1 R adapter with NGCHM to generate interactive heat-map files from inferCNV data. | Material and methods / Bioinformatics analysis |
+| NGCHM | The authors used NGCHM 0.13.0 alongside the infercnvNGCHM adapter to produce clustered heat-map files and inspected the data in the NGCHM interactive viewer. The reported version belongs to the R package. The viewer version is unspecified. | Material and methods / Bioinformatics analysis |
 | Cell Ranger | Reported Cell Ranger v6.1.1 in the snRNA-seq processing workflow against GRCh38-2020-A, and separately used CellRanger ARC v2.0.0 for multiome mapping to a reference labelled CRCh38-2020-A-2.0.0. | Material and methods / Bioinformatics analysis |
 | chromVAR | Computed per-cell motif activities with chromVAR, reported as1.5.0, within a multiome workflow that separately used Signac1.9.0 motif annotation/differential analysis and genomic visualization. | Material and methods / Bioinformatics analysis |
 | clusterProfiler | Performed GO enrichment after per-cluster single-nucleus differential-expression analysis and treated pathways with BH-adjusted P below 0.05 as enriched. | Material and methods / Bioinformatics analysis |

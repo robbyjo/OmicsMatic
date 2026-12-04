@@ -1,3 +1,17 @@
+# Heat-map and optical-mapping software in two studies
+
+250 papers · 269 validated tool families (55 native, 214 upstream) · 2,726 reviewed observations · 103 pending observations · 197 missing labels.
+
+The review identifies NGCHM, infercnvNGCHM, Bionano Solve and Bionano Access across six paper uses.
+
+**Warnings and required actions**
+
+These four programs still need runtime validation. The guide identifies the source, historical version and comparison needed for each.
+
+[Study roles and validation needs](../../literature/infercnv/COMPANION-TOOLS.md)
+
+---
+
 # How two human studies used inferCNV
 
 250 papers · 269 validated tool families (55 native, 214 upstream) · 2,720 reviewed observations · 103 pending observations · 193 missing labels.
@@ -1670,6 +1684,10 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 
 | Tool | Papers | Current implementation | Scope and remaining work |
 | --- | ---: | --- | --- |
+| Bionano Access | 2 | missing | Compare a study-version Access project, applied filters and exported calls to the original reviewed output. |
+| Bionano Solve | 2 | missing | Qualify the study release on optical-map input with matching reference and mask files. |
+| infercnvNGCHM | 1 | missing | Validate the original converter on an inferCNV result and compare its exported matrix and annotations. |
+| NGCHM | 1 | missing | Generate and open an original .ngchm export with a matched viewer to validate this workflow. |
 | corto | 1 | native-subset-validated | Native unweighted corto 1.2.2/1.2.4 ssGSEA with cohort gene scaling, average ranks, inverse-normal scores and minimum measured signature size. |
 | PredictDB | 2 | upstream-adapter-validated | Original PredictDB v7 nested-CV elastic-net training, TSS-centered windows, covariance and selected SQLite export. Native Java model selection applies ancestry-wide BH or deposited q values to original PredictDB performance tables. |
 | crumblr | 2 | native-subset-validated | Native historical and modern centered log ratios, precision weights and variance stabilization, with upstream weighted models and covariate-adjusted age trends. |

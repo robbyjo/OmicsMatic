@@ -1,6 +1,8 @@
 # Omics toolbox handover, 2026-12-04
 
-The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **269 tool families** have validated operations, including 55 native Java families and 214 upstream integrations. Of 2,823 paper–tool observations, 2,720 have individually reviewed sources and 103 await review. The inventory lists 483 named tools, including 193 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](gsva/REGISTRY.json)
+The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **269 tool families** have validated operations, including 55 native Java families and 214 upstream integrations. Of 2,829 paper–tool observations, 2,726 have individually reviewed sources and 103 await review. The inventory lists 487 named tools, including 197 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](infercnv/COMPANION-REGISTRY.json)
+
+Four additional tools were identified in the heatmap and optical-mapping methods. NGCHM, infercnvNGCHM, Bionano Solve and Bionano Access account for six newly reviewed paper uses. Runtime validation remains open for these four. [Study roles, versions and source locators](infercnv/COMPANION-TOOLS.md)
 
 **inferCNV paper review.** The melanoma and dup15q studies use distinct package versions and reference groups. For the cortical study, the reported six-state HMM requires an explicit option beyond the documented package defaults. Its original supplementary heatmap is available for independent comparison. [Study roles and evidence](../infercnv-studies.md)
 
