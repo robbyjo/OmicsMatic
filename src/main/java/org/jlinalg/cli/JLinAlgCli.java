@@ -337,6 +337,8 @@ public final class JLinAlgCli {
             return SyriCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("jalview"))
             return JalviewCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("majiq-cat"))
+            return MajiqCatCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("majiq"))
             return MajiqCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("locityper"))
@@ -716,6 +718,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar ilastik --help
               java -jar omicsmatic-<version>.jar locityper --help
               java -jar omicsmatic-<version>.jar majiq --help
+              java -jar omicsmatic-<version>.jar majiq-cat --help
               java -jar omicsmatic-<version>.jar jalview --help
                 java -jar omicsmatic-<version>.jar interproscan --help
                 java -jar omicsmatic-<version>.jar rtracklayer --help

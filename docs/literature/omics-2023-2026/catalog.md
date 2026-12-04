@@ -1,3 +1,17 @@
+# MAJIQ-CAT comparison of neurological gene splicing
+
+250 papers · 263 validated tool families (53 native, 210 upstream) · 2,625 reviewed observations · 186 pending observations · 198 missing labels.
+
+Native comparison of consistent and inadequately represented splicing events across tissues, with study-specific gene filters, per-tissue denominators and any/all accessible tissue counts.
+
+**Warnings and required actions**
+
+Recover the original public event tables and check symbols without consistent events. The historical AJHG panel was recovered. Percentages from the public event tables differ from the historical portal figure.
+
+[Command and comparison results](../../majiq-cat.md)
+
+---
+
 # Crumblr cell-composition models
 
 250 papers · 262 validated tool families (52 native, 210 upstream) · 2,625 reviewed observations · 186 pending observations · 199 missing labels.

@@ -1,3 +1,17 @@
+# MAJIQ-CAT comparison of neurological gene splicing
+
+250 papers · 263 validated tool families (53 native, 210 upstream) · 2,625 reviewed observations · 186 pending observations · 198 missing labels.
+
+Native comparison of consistent and inadequately represented splicing events across tissues, with study-specific gene filters, per-tissue denominators and any/all accessible tissue counts.
+
+**Warnings and required actions**
+
+Recover the original public event tables and check symbols without consistent events. The historical AJHG panel was recovered. Percentages from the public event tables differ from the historical portal figure.
+
+[Command and comparison results](../../majiq-cat.md)
+
+---
+
 # Crumblr cell-composition models
 
 250 papers · 262 validated tool families (52 native, 210 upstream) · 2,625 reviewed observations · 186 pending observations · 199 missing labels.
@@ -1517,7 +1531,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | LOVD | 2 | missing | Historical APC database merging and JAG1 control ascertainment need the original exports and curation records. No LOVD workflow has been validated. |
 | BD FACSDiva | 17 | native-subset-validated | Native Java reads saved FACSDiva tube populations and replays a selected hierarchy of linear scatter gates from FCS. The optional CytoML operation recomputes the complete supported tube gate tree and reports discrepancies with saved counts. |
 | GenomicAlignments | 1 | upstream-adapter-validated | Compared per-gene counts and pausing indices with the released function on a deposited Pol II CTD track. Donor averaging, expression selection and downstream tests remain separate. |
-| MAJIQ-CAT | 1 | missing | The historical gene list and portal export require separate validation. An automated request for each grouped TSV returned an HTML challenge page. |
+| MAJIQ-CAT | 1 | native-subset-validated | Native comparison of consistent and inadequately represented splicing events across tissues, with study-specific gene filters, per-tissue denominators and any/all accessible tissue counts. |
 | MAJIQTL | 1 | missing | The complete MAJIQTL association and effect-estimation workflow is pending. |
 | ilastik | 3 | upstream-adapter-validated | Run the original ilastik 1.4.0 pixel classifier on supplied images, export class probabilities or labels and refit annotated projects. Java computes directed colocalization on paired registered label masks. |
 | StarDist | 4 | upstream-adapter-validated | Original StarDist 0.9.1 segments prepared H&E and expression images using the study-specific bin2cell releases. It can also fit a 3D model from annotated volumes and apply a supplied model. |

@@ -44225,18 +44225,24 @@
     "name": "MAJIQ-CAT",
     "pattern": "(?<![A-Za-z0-9_])MAJIQ[- ]CAT(?![A-Za-z0-9_])",
     "role": "Tissue representation of neurological gene splicing",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The historical gene list and portal export require separate validation. An automated request for each grouped TSV returned an HTML challenge page.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/MajiqCatCli.java",
+    "coverage_note": "Native comparison of consistent and inadequately represented splicing events across tissues, with study-specific gene filters, per-tissue denominators and any/all accessible tissue counts.",
     "paper_count": 1,
     "papers": [
       "P223"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The historical gene list and portal export require separate validation. An automated request for each grouped TSV returned an HTML challenge page.",
-    "validation_note": "The historical gene list and portal export require separate validation. An automated request for each grouped TSV returned an HTML challenge page.",
-    "source_role_qualification": "docs/literature/majiq/SOURCE-ROLES.json"
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/MajiqCatCli.java",
+    "implementation_scope": "Native comparison of consistent and inadequately represented splicing events across tissues, with study-specific gene filters, per-tissue denominators and any/all accessible tissue counts.",
+    "validation_note": "All 54,051 native tissue flags agreed with the independent SQL join.",
+    "source_role_qualification": "docs/literature/majiq/SOURCE-ROLES.json",
+    "current_documentation": "docs/majiq-cat.md",
+    "current_qualification": "docs/literature/majiq-cat/QUALIFICATION.json",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1
   },
   {
     "id": "genomicalignments",
