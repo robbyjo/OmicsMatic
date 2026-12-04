@@ -1,0 +1,54 @@
+{
+  "feature": "PredictDB training and deposited expression-model evaluation",
+  "date_utc": "2026-12-04",
+  "published_feature_commit": "59ea7aafa89a8b5eedd0fcd52c42e3d97c21f635",
+  "windows": {
+    "removed": "D:/projects/JLinAlg/build/fu-1/build/predictdb-validation",
+    "children": [
+      "cache",
+      "isolated.gradle",
+      "output"
+    ],
+    "regular_files": 14164,
+    "logical_bytes": 735058419,
+    "free_before": 3570953572352,
+    "free_after": 3571715883008,
+    "free_change": 762310656,
+    "process_reparse_git_and_file_stability_checks": true
+  },
+  "linux": {
+    "removed": "/tmp/omicsmatic-predictdb-validation",
+    "absence_verified_after_resume": true,
+    "free_before": null,
+    "free_after": null,
+    "free_change": null,
+    "measurement_limit": "The cleanup process printed its immediate before/after measurements to a terminal session that expired during the pause. The cleanup directory was independently confirmed absent.",
+    "separate_filesystem_observations": {
+      "before_cleanup_free_bytes": 1793361838080,
+      "after_resume_free_bytes": 1841096146944,
+      "observed_difference_bytes": 47734308864,
+      "attribution": "The measurements span other activity on this shared filesystem. The difference cannot be attributed to PredictDB alone."
+    },
+    "retained_training_runtime": "~/.local/opt/omicsmatic/predictdb/54dad648/gtex_v7_nested_cv_elnet.R",
+    "sha256_after_removal": "feff22265fd7bdd286ecdd9d1b715595cbfa5978f82e5789a3e901d571b41ec1",
+    "packages_loaded_after_removal": {
+      "glmnet": "5.0",
+      "dplyr": "1.2.1",
+      "reshape2": "1.4.5",
+      "RSQLite": "2.4.6"
+    }
+  },
+  "total_free_change_bytes": null,
+  "recovery": {
+    "source_and_replay": "GitHub main at published_feature_commit.",
+    "public_inputs_and_comparison_tables": "REFERENCE-GCS.json records 12 individually verified generation-specific objects, SHA-256 digests, byte sizes and restore commands. The study-comparisons archive contains the gene-level and figure comparisons.",
+    "private_runtime": "QUALIFICATION.json gives the pinned original source and its SHA-256."
+  },
+  "preservation": {
+    "outer_head": "653afaa99f6a64b59206791aea20592a89e90729",
+    "outer_tracked_changes": 45,
+    "protected_files_checked": 4,
+    "worktrees_preserved": true,
+    "merge_state_clear": true
+  }
+}
