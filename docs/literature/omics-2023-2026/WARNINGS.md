@@ -1,3 +1,17 @@
+# seqMINER mouse transcription-start coordinates and Seqminer2 genotype preprocessing
+
+250 papers · 255 validated tool families (50 native, 205 upstream) · 2,606 reviewed observations · 190 pending observations · 200 missing labels.
+
+P013 used a historical mm9 coordinate list. P106 cited a separate genotype reader for a rare-variant benchmark.
+
+**Warnings and required actions**
+
+Supply exact gene symbols or RefSeq transcript identifiers for the mouse lookup. The Seqminer2 genotype integration is pending.
+
+[Command and comparison results](../../seqminer-tss.md)
+
+---
+
 # MetaSTAAR rare-variant meta-analysis
 
 250 papers · 254 validated tool families (49 native, 205 upstream) · 2,604 reviewed observations · 190 pending observations · 199 missing labels.

@@ -44377,5 +44377,55 @@
       "demuxlet",
       "freemuxlet"
     ]
+  },
+  {
+    "id": "seqminer-tss",
+    "name": "seqMINER",
+    "pattern": "\\b(?-i:seqMINER)\\b",
+    "role": "Historical mouse transcription-start coordinates",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/SeqMinerTssCli.java",
+    "coverage_note": "The native command performs this exact-ID coordinate join. Deposited gene lists from expression matrices qualify the lookup. The final differential gene lists, downstream profiles and seqMINER GUI are outside the comparison.",
+    "paper_count": 1,
+    "papers": [
+      "P013"
+    ],
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/SeqMinerTssCli.java",
+    "implementation_scope": "The native command performs this exact-ID coordinate join. Deposited gene lists from expression matrices qualify the lookup. The final differential gene lists, downstream profiles and seqMINER GUI are outside the comparison.",
+    "current_documentation": "docs/seqminer-tss.md",
+    "source_roles_reviewed": 1,
+    "source_role_qualification": "docs/literature/seqminer-studies/SOURCE-ROLES.json",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0,
+    "current_qualification": "docs/literature/seqminer-studies/QUALIFICATION.json",
+    "validation_note": "Exact BED, source mapping and unmatched rows against an independent R join."
+  },
+  {
+    "id": "seqminer2",
+    "name": "Seqminer2",
+    "pattern": "\\b(?:seqminer2|(?-i:seqminer))\\b",
+    "role": "Genotype input for a rare-variant benchmark",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "The installed version, input file format and exact reader calls are unreported. The benchmark cohort requires controlled access.",
+    "paper_count": 1,
+    "papers": [
+      "P106"
+    ],
+    "implementation_status": "missing",
+    "implementation_source": null,
+    "implementation_scope": "The installed version, input file format and exact reader calls are unreported. The benchmark cohort requires controlled access.",
+    "current_documentation": "docs/seqminer-tss.md",
+    "source_roles_reviewed": 1,
+    "source_role_qualification": "docs/literature/seqminer-studies/SOURCE-ROLES.json",
+    "public_CLI_available": false,
+    "global_CLI_dispatch_available": false,
+    "new_scoped_integration_credit": 0,
+    "new_native_family_credit": 0,
+    "new_upstream_family_credit": 0
   }
 ]

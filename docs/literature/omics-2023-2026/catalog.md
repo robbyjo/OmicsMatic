@@ -1,3 +1,17 @@
+# seqMINER mouse transcription-start coordinates and Seqminer2 genotype preprocessing
+
+250 papers · 255 validated tool families (50 native, 205 upstream) · 2,606 reviewed observations · 190 pending observations · 200 missing labels.
+
+P013 used a historical mm9 coordinate list. P106 cited a separate genotype reader for a rare-variant benchmark.
+
+**Warnings and required actions**
+
+Supply exact gene symbols or RefSeq transcript identifiers for the mouse lookup. The Seqminer2 genotype integration is pending.
+
+[Command and comparison results](../../seqminer-tss.md)
+
+---
+
 # MetaSTAAR rare-variant meta-analysis
 
 250 papers · 254 validated tool families (49 native, 205 upstream) · 2,604 reviewed observations · 190 pending observations · 199 missing labels.
@@ -1645,6 +1659,7 @@ Nature · 2024-12-18 · [DOI](https://doi.org/10.1038/s41586-024-08333-9) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| seqMINER | Joined differential gene IDs to the UCSC refGene mm9 TSS list distributed by seqMINER and exported BED coordinates for TF enrichment profiles. The authors reported that 4–5% of each gene set had no match. | Methods / Bioinformatics / Gene expression analysis |
 | AlphaFold | Used predicted protein structures in the study's structural analysis. | Methods / Bioinformatics / Protein structure visualization |
 | APBS | Calculated protein electrostatic surface charge with the APBS plugin in PyMOL after separate structure prediction and alignment steps. | Methods / Bioinformatics / Protein structure visualization |
 | BEDOPS | Converted signal from WIG to BED with wig2bed and used bedmap to quantify RPGC-normalized tag density in 301-base windows around MACS2 summits. | Methods / Bioinformatics / Read density analysis |
@@ -3542,6 +3557,7 @@ Nature Genetics · 2025-11-20 · [DOI](https://doi.org/10.1038/s41588-025-02403-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| Seqminer2 | Read genotypes for the MetaSTAAR preprocessing stage of the Meta-SAIGE comparison. The study benchmarked TTN and MSH6. The cited reader is Seqminer2. | Results / Computational cost evaluation |
 | LOFTEE | Annotated variants pooled from UKB and All of Us with VEP105 and reported LOFTEE GRCh38 v.1.04, grouping them as loss-of-function, missense or synonymous before constructing the LD matrix. | Methods / UKB and All of Us WES data meta-analysis |
 | Meta-SAIGE | Combined cohort summaries with Meta-SAIGE,compared results against individual-level SAIGE-GENE+,and analyzed ancestry-specific UKB/All of Us rare-variant data. | Methods / Comparison of Meta-SAIGE and SAIGE-GENE+ |
 | MetaSTAAR | The authors ran MetaSTAAR and Meta-SAIGE in three UK Biobank subcohorts at four total sample sizes and measured runtime and memory across null fitting, per-variant scores, covariance construction and meta-analysis. They used seqminer for genotype preprocessing and included TTN and MSH6. | Methods / Computational cost evaluation |

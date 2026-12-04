@@ -1,3 +1,17 @@
+# seqMINER mouse transcription-start coordinates and Seqminer2 genotype preprocessing
+
+250 papers · 255 validated tool families (50 native, 205 upstream) · 2,606 reviewed observations · 190 pending observations · 200 missing labels.
+
+P013 used a historical mm9 coordinate list. P106 cited a separate genotype reader for a rare-variant benchmark.
+
+**Warnings and required actions**
+
+Supply exact gene symbols or RefSeq transcript identifiers for the mouse lookup. The Seqminer2 genotype integration is pending.
+
+[Command and comparison results](../../seqminer-tss.md)
+
+---
+
 # MetaSTAAR rare-variant meta-analysis
 
 250 papers · 254 validated tool families (49 native, 205 upstream) · 2,604 reviewed observations · 190 pending observations · 199 missing labels.
@@ -1404,6 +1418,8 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 
 | Tool | Papers | Current implementation | Scope and remaining work |
 | --- | ---: | --- | --- |
+| Seqminer2 | 1 | missing | The installed version, input file format and exact reader calls are unreported. The benchmark cohort requires controlled access. |
+| seqMINER | 1 | native-subset-validated | The native command performs this exact-ID coordinate join. Deposited gene lists from expression matrices qualify the lookup. The final differential gene lists, downstream profiles and seqMINER GUI are outside the comparison. |
 | popscle | 3 | validated-family-alias | The suite provides dsc-pileup and the validated demuxlet and freemuxlet workflows. Its name earns no additional integration-family credit. |
 | freemuxlet | 1 | upstream-adapter-validated | Original popscle v0.1-beta generates cell/SNP pileups, detects doublets, clusters cells without external donor genotypes and emits cluster genotypes. |
 | HapNe-IBD | 1 | missing | Demographic inference from regional IBD summaries remains pending. Detection and the paper’s 3 cM input filtering are available. |
