@@ -4,6 +4,8 @@ The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJ
 
 P106 used Seqminer2 to read genotypes for the MetaSTAAR benchmark. The native indexed VCF reader agreed with seqminer 9.7 on all 7,334,216 GT cells from TTN and MSH6 in 2,504 public samples. Use the original assembly, inspect allele rows at duplicate positions and convert the −9 missing value before statistical analysis. The authors' exact UK Biobank inputs, reader options and deployed version remain unavailable. [Command and warnings](../seqminer2.md) · [Validation](seqminer2/QUALIFICATION.json) · [Reference recovery](seqminer2/REFERENCE-GCS.json)
 
+Seqminer2 cleanup recovered 763,813,888 bytes on Windows and 285,675,520 bytes on Linux. The historical R toolchain passed post-cleanup verification. [Cleanup receipt](seqminer2/CLEANUP.json)
+
 P013 used the seqMINER mm9 transcription-start coordinates. The Java lookup reproduced every BED, mapping and unmatched row from an independent R join on two GEO tables and all 29,585 distinct reference transcripts. Check identifier type and inspect unmatched rows before downstream profiling. [Command and warnings](../seqminer-tss.md) · [Validation](seqminer-studies/QUALIFICATION.json) · [Reference recovery](seqminer-studies/REFERENCE-GCS.json)
 
 Cleanup recovered 763,895,808 bytes on Windows and 261,435,392 bytes on Linux. All three public inputs passed full generation-pinned readback. [Cleanup receipt](seqminer-studies/CLEANUP.json)
