@@ -3098,18 +3098,25 @@
       {
         "tool_id": "souporcell",
         "tool": "souporcell",
-        "analysis_role": "Genotype-based cell demultiplexing",
+        "analysis_role": "Genotype clustering of pooled cells and cross-well donor matching",
         "evidence_section": "Methods / Analysis of scRNA-seq data / Per-library analyses",
         "evidence_paragraph_index": 69,
         "matched_text": "Souporcell",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "e618fddb7cadf8878d9449a2f3fc241ecf62f2e72679dc026770f098df054dda",
-        "use_summary": "Genotype-based cell demultiplexing.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12893920/ (section: Methods / Analysis of scRNA-seq data / Per-library analyses)"
+        "use_summary": "Deconvolved genotypes in multiplexed developmental libraries and assigned cells to donors after ambient RNA correction. Scrublet handled a separate doublet screen.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12893920/ (section: Methods / Analysis of scRNA-seq data / Per-library analyses)",
+        "implementation_scope_note": "The separate souporcell BAM-to-cluster pipeline and cross-well donor comparison remain pending.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "attribution": "reviewed study methods",
+          "reported_edition": null,
+          "record": "docs/literature/vireo/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "soupx",
@@ -10406,18 +10413,25 @@
       {
         "tool_id": "vireo",
         "tool": "Vireo",
-        "analysis_role": "Genotype-based cell demultiplexing",
+        "analysis_role": "Probabilistic donor assignment and doublet detection in pooled single-cell data",
         "evidence_section": "Methods / Processing of snRNA-seq data / Alignment",
         "evidence_paragraph_index": 41,
         "matched_text": "vireoSNP",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "d30641c2bd2c45e17216901a2b9993be14e14c1bc56cd71dc8f807c6937fc4bb",
-        "use_summary": "Genotype-based cell demultiplexing.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13600946/ (section: Methods / Processing of snRNA-seq data / Alignment)"
+        "use_summary": "Matched genotypes to demultiplex pooled human brain nuclei after STARsolo alignment to hg38 and before aggregating per-library cell counts.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13600946/ (section: Methods / Processing of snRNA-seq data / Alignment)",
+        "implementation_scope_note": "Original Vireo 0.5.8 genotype matching is available on public and labeled controls. Study-specific pooled allele matrices, donor genotypes, genotype tags and resulting atlas assignments remain unverified.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "attribution": "reviewed study methods",
+          "reported_edition": null,
+          "record": "docs/literature/vireo/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "py-monocle",
@@ -13232,18 +13246,25 @@
       {
         "tool_id": "souporcell",
         "tool": "souporcell",
-        "analysis_role": "Genotype-based cell demultiplexing",
+        "analysis_role": "Genotype clustering of pooled cells and cross-well donor matching",
         "evidence_section": "Methods / Perturb-seq analysis",
         "evidence_paragraph_index": 35,
         "matched_text": "Souporcell",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "8471b5286b1615535d672cbffdfc3580f43ce23d7efe3bb09e52a52514c41b7e",
-        "use_summary": "Genotype-based cell demultiplexing.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754113/ (section: Methods / Perturb-seq analysis)"
+        "use_summary": "Ran souporcell_pipeline.py for each well using BAMs, barcodes and reference FASTA. Used shared_samples.py on output VCFs to match donors across wells.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754113/ (section: Methods / Perturb-seq analysis)",
+        "implementation_scope_note": "The separate souporcell BAM-to-cluster pipeline and cross-well donor comparison remain pending.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "attribution": "reviewed study methods",
+          "reported_edition": null,
+          "record": "docs/literature/vireo/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "star",
@@ -31514,6 +31535,52 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631754/ (section: Methods / scRNA-seq data processing and QC)"
       },
       {
+        "tool_id": "freemuxlet",
+        "tool": "freemuxlet",
+        "analysis_role": "Genotype-free donor deconvolution and doublet detection",
+        "use_summary": "Used freemuxlet within the blood single-cell study’s preprocessing and doublet/donor demultiplexing workflow alongside DRAGEN and Cell Ranger. The methods identify the popscle v0.1-beta repository.",
+        "implementation_scope_note": "The popscle freemuxlet genotype-free workflow and original blood pool calls remain pending.",
+        "evidence_section": "Methods / scRNA-seq data processing and QC",
+        "evidence_paragraph_sha256": "6c5a15c7768c481e5a275ef4be3b2c912c16b389c4b9382f102a505518cdc8db",
+        "evidence_paragraph_index": 35,
+        "matched_text": "Freemuxlet",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "attribution": "reviewed study methods",
+          "reported_edition": "v0.1-beta (popscle)",
+          "record": "docs/literature/vireo/SOURCE-ROLES.json"
+        },
+        "usage_context": "analysis-method-description",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631754/ (section: Methods / scRNA-seq data processing and QC)",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null,
+        "version_reported_near_name": "v0.1-beta (popscle)"
+      },
+      {
+        "tool_id": "haploreg",
+        "tool": "HaploReg",
+        "analysis_role": "Variant functional annotation, gene-distance lookup and LD resource queries",
+        "evidence_section": "Results / trans-sQTLs are highly cell-type-specific",
+        "evidence_paragraph_index": 21,
+        "matched_text": "HaploReg",
+        "extraction_score": 15,
+        "usage_context": "resource-query-description",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "evidence_paragraph_sha256": "e46749808900228b1967ad237f84607d0bae5416bec6d8c66a64bb112160cc47",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631754/ (section: Results / trans-sQTLs are highly cell-type-specific)",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": null,
+        "use_summary": "Used HaploReg to examine the regulatory chromatin at rs6751481 and rs74258942. Reported a blood-associated promoter and enhancer, respectively.",
+        "implementation_scope_note": "The release and epigenome query settings are unspecified. The v4.2 comparison resolves individual epigenomes and both chromatin models. The paper's fine-mapping and LD estimates are separate evidence.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "operation": "Splicing-QTL chromatin annotation",
+          "reported_edition": null,
+          "attribution": "methods"
+        }
+      },
+      {
         "tool_id": "ldsc",
         "tool": "LDSC",
         "analysis_role": "Reviewed LD-score method or explicitly reused resource",
@@ -31649,6 +31716,29 @@
           "complete_author_workflow_qualified": false,
           "whole_paper_reproduced": false
         }
+      },
+      {
+        "tool_id": "popscle",
+        "tool": "popscle",
+        "analysis_role": "Suite providing demuxlet and freemuxlet for pooled single-cell data",
+        "use_summary": "Identified popscle v0.1-beta as the source of freemuxlet in blood single-cell preprocessing and donor demultiplexing.",
+        "implementation_scope_note": "The population-scale suite's demuxlet and freemuxlet operations remain pending.",
+        "evidence_section": "Methods / scRNA-seq data processing and QC",
+        "evidence_paragraph_sha256": "6c5a15c7768c481e5a275ef4be3b2c912c16b389c4b9382f102a505518cdc8db",
+        "evidence_paragraph_index": 35,
+        "matched_text": "popscle",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "attribution": "reviewed study methods",
+          "reported_edition": "v0.1-beta",
+          "record": "docs/literature/vireo/SOURCE-ROLES.json"
+        },
+        "usage_context": "analysis-method-description",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631754/ (section: Methods / scRNA-seq data processing and QC)",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null,
+        "version_reported_near_name": "v0.1-beta"
       },
       {
         "tool_id": "qtltools",
@@ -31845,46 +31935,6 @@
         "implementation_scope_note": "Single-cell barcode/whitelist/UMI and variant-aware WASP modes remain missing. The bulk STAR adapter does not implement STARsolo or establish this workflow; built-in GeneCounts is a different quantifier."
       },
       {
-        "tool_id": "wasp",
-        "tool": "WASP",
-        "analysis_role": "Allele-swapped read remapping for allelic mapping-bias filtering",
-        "evidence_section": "Methods / Quantification of mRNA AS",
-        "evidence_paragraph_index": 36,
-        "matched_text": "WASP",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "individually-reviewed-paragraph",
-        "evidence_paragraph_sha256": "9f6c246887074018f9ce6843b74ec7bf793ec92d6333afe27f1e3cb73c305c53",
-        "use_summary": "Applied STARsolo waspOutputMode using each sample's post-QC VCF to reduce allelic mapping bias before retaining unique proper pairs that passed WASP filtering.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631754/ (section: Methods / Quantification of mRNA AS)",
-        "implementation_scope_note": "The typed bulk STAR adapter does not expose WASP or infer a suitable sample VCF. Variant alignment, allele swapping/filter validation and barcode/UMI context remain missing."
-      },
-      {
-        "tool_id": "haploreg",
-        "tool": "HaploReg",
-        "analysis_role": "Variant functional annotation, gene-distance lookup and LD resource queries",
-        "evidence_section": "Results / trans-sQTLs are highly cell-type-specific",
-        "evidence_paragraph_index": 21,
-        "matched_text": "HaploReg",
-        "extraction_score": 15,
-        "usage_context": "resource-query-description",
-        "evidence_selection": "individually-reviewed-complete-named-context-census",
-        "evidence_paragraph_sha256": "e46749808900228b1967ad237f84607d0bae5416bec6d8c66a64bb112160cc47",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631754/ (section: Results / trans-sQTLs are highly cell-type-specific)",
-        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
-        "version_reported_near_name": null,
-        "use_summary": "Used HaploReg to examine the regulatory chromatin at rs6751481 and rs74258942. Reported a blood-associated promoter and enhancer, respectively.",
-        "implementation_scope_note": "The release and epigenome query settings are unspecified. The v4.2 comparison resolves individual epigenomes and both chromatin models. The paper's fine-mapping and LD estimates are separate evidence.",
-        "supporting_evidence": [],
-        "source_role_qualification": {
-          "operation": "Splicing-QTL chromatin annotation",
-          "reported_edition": null,
-          "attribution": "methods"
-        }
-      },
-      {
         "tool_id": "susie",
         "tool": "SuSiE",
         "analysis_role": "Fine-mapping",
@@ -31926,6 +31976,23 @@
           "author_runtime_executed": false,
           "whole_paper_reproduced": false
         }
+      },
+      {
+        "tool_id": "wasp",
+        "tool": "WASP",
+        "analysis_role": "Allele-swapped read remapping for allelic mapping-bias filtering",
+        "evidence_section": "Methods / Quantification of mRNA AS",
+        "evidence_paragraph_index": 36,
+        "matched_text": "WASP",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": null,
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "9f6c246887074018f9ce6843b74ec7bf793ec92d6333afe27f1e3cb73c305c53",
+        "use_summary": "Applied STARsolo waspOutputMode using each sample's post-QC VCF to reduce allelic mapping bias before retaining unique proper pairs that passed WASP filtering.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631754/ (section: Methods / Quantification of mRNA AS)",
+        "implementation_scope_note": "The typed bulk STAR adapter does not expose WASP or infer a suitable sample VCF. Variant alignment, allele swapping/filter validation and barcode/UMI context remain missing."
       }
     ],
     "status": "extracted",
@@ -45413,18 +45480,25 @@
       {
         "tool_id": "vireo",
         "tool": "Vireo",
-        "analysis_role": "Genotype-based cell demultiplexing",
+        "analysis_role": "Probabilistic donor assignment and doublet detection in pooled single-cell data",
         "evidence_section": "Methods / Sample selection and preprocessing",
         "evidence_paragraph_index": 29,
         "matched_text": "Vireo",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "0.5.8",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "fdb73306b39ca1d0f4f74a02d89a3478512204d4a04ae3ce3f98e5a5e6ad8984",
-        "use_summary": "Genotype-based cell demultiplexing.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649572/ (section: Methods / Sample selection and preprocessing)"
+        "use_summary": "Matched genotypes with Vireo 0.5.8 after STARsolo hg38 alignment to assign nuclei from pooled brain libraries; Pegasus and Scanpy handled downstream processing.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649572/ (section: Methods / Sample selection and preprocessing)",
+        "implementation_scope_note": "Original Vireo 0.5.8 genotype matching is available on public and labeled controls. Study-specific pooled allele matrices, donor genotypes, genotype tags and resulting atlas assignments remain unverified.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "attribution": "reviewed study methods",
+          "reported_edition": "0.5.8",
+          "record": "docs/literature/vireo/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "starsolo",
@@ -77677,18 +77751,25 @@
       {
         "tool_id": "demuxlet",
         "tool": "demuxlet",
-        "analysis_role": "Genotype-based cell assignment and doublet identification",
+        "analysis_role": "Reference-genotype assignment and doublet detection per droplet",
         "evidence_section": "Material and methods / Identification of singlet droplets and donor deconvolution",
         "evidence_paragraph_index": 8,
         "matched_text": "demuxlet",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "10930e94020231fce7c7c1eb06cf932b7a2bd4d06f00d915e61fa3669c3500d5",
-        "use_summary": "Genotype-based cell assignment and doublet identification.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12805840/ (section: Material and methods / Identification of singlet droplets and donor deconvolution)"
+        "use_summary": "Ran popscle demuxlet for each multiome well on barcodes with at least 1,000 RNA UMIs. Used GT, base quality 20, mapping quality 30, MAC 4 and call rate 0.95. Tested all 40 donors to identify sample swaps and retained the best-matched singlets.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12805840/ (section: Material and methods / Identification of singlet droplets and donor deconvolution)",
+        "implementation_scope_note": "The popscle demuxlet likelihood workflow, paper-specific alignment filters and paper cohort donor calls remain pending.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "attribution": "reviewed study methods",
+          "reported_edition": null,
+          "record": "docs/literature/vireo/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "deseq2",
@@ -77992,6 +78073,29 @@
         }
       },
       {
+        "tool_id": "popscle",
+        "tool": "popscle",
+        "analysis_role": "Suite providing demuxlet and freemuxlet for pooled single-cell data",
+        "use_summary": "Used the popscle implementation of demuxlet to find singlets and match against all 40 candidate donors per liver multiome well.",
+        "implementation_scope_note": "The population-scale suite's demuxlet and freemuxlet operations remain pending.",
+        "evidence_section": "Material and methods / Identification of singlet droplets and donor deconvolution",
+        "evidence_paragraph_sha256": "10930e94020231fce7c7c1eb06cf932b7a2bd4d06f00d915e61fa3669c3500d5",
+        "evidence_paragraph_index": 8,
+        "matched_text": "popscle",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "attribution": "reviewed study methods",
+          "reported_edition": null,
+          "record": "docs/literature/vireo/SOURCE-ROLES.json"
+        },
+        "usage_context": "analysis-method-description",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12805840/ (section: Material and methods / Identification of singlet droplets and donor deconvolution)",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null,
+        "version_reported_near_name": null
+      },
+      {
         "tool_id": "samtools",
         "tool": "SAMtools",
         "analysis_role": "Alignment manipulation and QC",
@@ -78102,6 +78206,31 @@
         "supporting_evidence": []
       },
       {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Material and methods / Identification of singlet droplets and donor deconvolution",
+        "evidence_paragraph_index": 8,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "10930e94020231fce7c7c1eb06cf932b7a2bd4d06f00d915e61fa3669c3500d5",
+        "use_summary": "Identified STAR-derived MAPQ255 alignments for SAMtools selection before SNP-overlap filtering, chromosome reordering and demuxlet donor assignment; the preceding assay workflow used CellRanger-ARC Count2 to align reads and quantify genes.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12805840/ (section: Material and methods / Identification of singlet droplets and donor deconvolution)",
+        "implementation_scope_note": "This documents the alignment provenance/MAPQ convention of an existing multiome BAM, not a separately specified standalone STAR run. No STAR release or independent command is given. CellRanger-ARC, SNP filtering and genotype deconvolution are separate capabilities.",
+        "workflow_context_evidence": [
+          {
+            "paragraph_index": 7,
+            "section": "Material and methods / 10× multiome assays",
+            "paragraph_sha256": "775f8fa53f5b757f93e7bd0c322aadf73a8c5ebbc5c9e31e2ec4f5e0ea9aa690",
+            "relation": "preceding-assay-alignment-provenance"
+          }
+        ]
+      },
+      {
         "tool_id": "ucsc-liftover",
         "tool": "UCSC liftOver",
         "analysis_role": "Chain-based genome-assembly coordinate mapping",
@@ -78183,31 +78312,6 @@
           "whole_paper_reproduced": false,
           "already_reviewed_preserved": false
         }
-      },
-      {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Material and methods / Identification of singlet droplets and donor deconvolution",
-        "evidence_paragraph_index": 8,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
-        "version_reported_near_name": "",
-        "evidence_selection": "individually-reviewed-paragraph",
-        "evidence_paragraph_sha256": "10930e94020231fce7c7c1eb06cf932b7a2bd4d06f00d915e61fa3669c3500d5",
-        "use_summary": "Identified STAR-derived MAPQ255 alignments for SAMtools selection before SNP-overlap filtering, chromosome reordering and demuxlet donor assignment; the preceding assay workflow used CellRanger-ARC Count2 to align reads and quantify genes.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12805840/ (section: Material and methods / Identification of singlet droplets and donor deconvolution)",
-        "implementation_scope_note": "This documents the alignment provenance/MAPQ convention of an existing multiome BAM, not a separately specified standalone STAR run. No STAR release or independent command is given. CellRanger-ARC, SNP filtering and genotype deconvolution are separate capabilities.",
-        "workflow_context_evidence": [
-          {
-            "paragraph_index": 7,
-            "section": "Material and methods / 10× multiome assays",
-            "paragraph_sha256": "775f8fa53f5b757f93e7bd0c322aadf73a8c5ebbc5c9e31e2ec4f5e0ea9aa690",
-            "relation": "preceding-assay-alignment-provenance"
-          }
-        ]
       }
     ],
     "status": "extracted",
@@ -79664,18 +79768,32 @@
       {
         "tool_id": "demuxlet",
         "tool": "demuxlet",
-        "analysis_role": "Genotype-based cell assignment and doublet identification",
+        "analysis_role": "Reference-genotype assignment and doublet detection per droplet",
         "evidence_section": "Methods / Processing of SAT snRNA-seq data in KOBS",
         "evidence_paragraph_index": 16,
         "matched_text": "demuxlet",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "84c324d009ef5dd98dccadf06b183b42f7a465b32f13aa8d5292a5eae87dc9a0",
-        "use_summary": "Genotype-based cell assignment and doublet identification.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568758/ (section: Methods / Processing of SAT snRNA-seq data in KOBS)"
+        "use_summary": "Demultiplexed an eight-sample pool with donor genotypes and minimum mapping quality 30. Excluded doublets and ambiguous droplets. In a separate nuclei workflow, used imputed genotypes, retained best-matched singlets and followed with DoubletFinder.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568758/ (section: Methods / Processing of SAT snRNA-seq data in KOBS)",
+        "implementation_scope_note": "The popscle demuxlet likelihood workflow, paper-specific alignment filters and paper cohort donor calls remain pending.",
+        "supporting_evidence": [
+          {
+            "section": "Methods / Processing of SAT snRNA-seq data in RYSA",
+            "paragraph_index": 17,
+            "matched_text": "demuxlet",
+            "paragraph_sha256": "fffe209282f6856d24158ab0affad17c980d668868fac3ca31170a36fe3ec193"
+          }
+        ],
+        "source_role_qualification": {
+          "attribution": "reviewed study methods",
+          "reported_edition": null,
+          "record": "docs/literature/vireo/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "doubletfinder",
@@ -79780,6 +79898,68 @@
         "use_summary": "Generated gene counts using featureCounts for paired 75-bp SAT RNA-seq from BMI-discordant monozygotic twins after STAR two-pass mapping to hg38/Ensembl 104.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568758/ (section: Methods / SAT bulk RNA-seq data from the BMI-discordant MZ twin cohort)",
         "implementation_scope_note": "Typed pinned upstream adapter and native validation cover explicitly tested operations; historical-version and full-paper parity remain unvalidated. Paired sequencing does not specify whether the reported counts are reads or fragments, or the featureCounts strand/filter settings. Picard QC and downstream models remain separate."
+      },
+      {
+        "tool_id": "fiji_imagej",
+        "tool": "Fiji/ImageJ",
+        "analysis_role": "Composite image generation, processing and quantification",
+        "evidence_section": "Methods / Adipocyte size measurements in the BMI-discordant MZ twin cohort",
+        "evidence_paragraph_index": 21,
+        "matched_text": "ImageJ",
+        "usage_context": "Individually read all named primary image-analysis paragraphs; software components, human decisions and downstream analyses remain distinct.",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "unreported; analysis reused existing measurements",
+        "evidence_selection": "individually-reviewed-first-named-primary-anchor",
+        "evidence_paragraph_sha256": "032ef976e668aa7a20f8b0e4fbfd641a378318bf2a2fff51af78ff4b785c2d3c",
+        "use_summary": "Reused an existing adipocyte-size dataset whose earlier custom ImageJ algorithm inferred fat-cell diameters from light-microscopy photographs.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568758/ (section: Methods / Adipocyte size measurements in the BMI-discordant MZ twin cohort)",
+        "source_extraction_before_review": {
+          "tool_id": "fiji_imagej",
+          "tool": "Fiji/ImageJ",
+          "analysis_role": "Composite image generation, processing and quantification",
+          "evidence_section": "Methods / Adipocyte size measurements in the BMI-discordant MZ twin cohort",
+          "evidence_paragraph_index": 21,
+          "matched_text": "ImageJ",
+          "extraction_score": 15,
+          "usage_context": "analysis-method-description",
+          "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+          "version_reported_near_name": null,
+          "evidence_selection": "highest-scored-eligible-method-sentence",
+          "evidence_paragraph_sha256": "032ef976e668aa7a20f8b0e4fbfd641a378318bf2a2fff51af78ff4b785c2d3c",
+          "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
+          "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568758/ (section: Methods / Adipocyte size measurements in the BMI-discordant MZ twin cohort)"
+        },
+        "implementation_scope_note": "This is a data-reuse/provenance statement, not evidence of re-executing the algorithm in the current paper. The custom algorithm and original image inputs remain separate.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 21,
+            "paragraph_sha256": "032ef976e668aa7a20f8b0e4fbfd641a378318bf2a2fff51af78ff4b785c2d3c",
+            "section": "Methods / Adipocyte size measurements in the BMI-discordant MZ twin cohort"
+          }
+        ]
+      },
+      {
+        "tool_id": "haploreg",
+        "tool": "HaploReg",
+        "analysis_role": "Variant functional annotation, gene-distance lookup and LD resource queries",
+        "evidence_section": "Discussion",
+        "evidence_paragraph_index": 54,
+        "matched_text": "HaploReg",
+        "extraction_score": 15,
+        "usage_context": "resource-query-description",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "evidence_paragraph_sha256": "5da9723011711c6172aa1dedf3e48b059003168e6c8a65e7de05c3ccc627ad5f",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568758/ (section: Discussion)",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "4.2",
+        "use_summary": "Reported HaploReg 4.2 r² of zero for rs10494217 and rs4659153. The study separately reported r² of 0.03 in its Finnish METSIM cohort.",
+        "implementation_scope_note": "The article does not give the HaploReg population. In the EUR control the variants are 304,605 bp apart on hg38 and the source returned no pair. The command leaves its r² missing.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "operation": "Linkage disequilibrium between two variants",
+          "reported_edition": "4.2",
+          "attribution": "methods"
+        }
       },
       {
         "tool_id": "harmony",
@@ -80026,6 +80206,36 @@
         }
       },
       {
+        "tool_id": "popscle",
+        "tool": "popscle",
+        "analysis_role": "Suite providing demuxlet and freemuxlet for pooled single-cell data",
+        "use_summary": "Used popscle demuxlet with donor genotypes for pooled droplets and imputed genotypes for nuclei, selecting best-matched singlets with minimum mapping quality 30.",
+        "implementation_scope_note": "The population-scale suite's demuxlet and freemuxlet operations remain pending.",
+        "evidence_section": "Methods / Processing of SAT snRNA-seq data in KOBS",
+        "evidence_paragraph_sha256": "84c324d009ef5dd98dccadf06b183b42f7a465b32f13aa8d5292a5eae87dc9a0",
+        "evidence_paragraph_index": 16,
+        "matched_text": "popscle",
+        "supporting_evidence": [
+          {
+            "section": "Methods / Processing of SAT snRNA-seq data in RYSA",
+            "paragraph_index": 17,
+            "matched_text": "popscle",
+            "paragraph_sha256": "fffe209282f6856d24158ab0affad17c980d668868fac3ca31170a36fe3ec193"
+          }
+        ],
+        "source_role_qualification": {
+          "attribution": "reviewed study methods",
+          "reported_edition": null,
+          "record": "docs/literature/vireo/SOURCE-ROLES.json"
+        },
+        "usage_context": "analysis-method-description",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568758/ (section: Methods / Processing of SAT snRNA-seq data in KOBS)",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null,
+        "version_reported_near_name": null
+      },
+      {
         "tool_id": "seurat",
         "tool": "Seurat",
         "analysis_role": "direct-package-analysis",
@@ -80161,86 +80371,6 @@
         ]
       },
       {
-        "tool_id": "vep",
-        "tool": "Ensembl VEP",
-        "analysis_role": "Variant consequence annotation",
-        "evidence_section": "Results / Identification of an abdominal obesity GWAS missense variant within a unique adipocyte marker gene",
-        "evidence_paragraph_index": 37,
-        "matched_text": "Variant Effect Predictor",
-        "extraction_score": 5,
-        "usage_context": "analysis-method-description",
-        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "individually-reviewed-expanded-primary-source-census",
-        "evidence_paragraph_sha256": "a1753100f03f4434030ca478d8d3bb501cc04db514336a14d133d744f0b3a95c",
-        "use_summary": "VEP supplied transcript-specific SIFT annotations for the TBX15 rs10494217 missense variant. PANTHER and the paper-named CADD-SV score were separate prediction evidence.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568758/ (section: Results / Identification of an abdominal obesity GWAS missense variant within a unique adipocyte marker gene)",
-        "implementation_scope_note": "Preserve the reported predictor names rather than rewriting them as PolyPhen or a different CADD product. This expands an existing reviewed use and earns no duplicate source-review count. Source review does not establish an executed author recipe or whole-paper reproduction.",
-        "supporting_evidence": []
-      },
-      {
-        "tool_id": "fiji_imagej",
-        "tool": "Fiji/ImageJ",
-        "analysis_role": "Composite image generation, processing and quantification",
-        "evidence_section": "Methods / Adipocyte size measurements in the BMI-discordant MZ twin cohort",
-        "evidence_paragraph_index": 21,
-        "matched_text": "ImageJ",
-        "usage_context": "Individually read all named primary image-analysis paragraphs; software components, human decisions and downstream analyses remain distinct.",
-        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
-        "version_reported_near_name": "unreported; analysis reused existing measurements",
-        "evidence_selection": "individually-reviewed-first-named-primary-anchor",
-        "evidence_paragraph_sha256": "032ef976e668aa7a20f8b0e4fbfd641a378318bf2a2fff51af78ff4b785c2d3c",
-        "use_summary": "Reused an existing adipocyte-size dataset whose earlier custom ImageJ algorithm inferred fat-cell diameters from light-microscopy photographs.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568758/ (section: Methods / Adipocyte size measurements in the BMI-discordant MZ twin cohort)",
-        "source_extraction_before_review": {
-          "tool_id": "fiji_imagej",
-          "tool": "Fiji/ImageJ",
-          "analysis_role": "Composite image generation, processing and quantification",
-          "evidence_section": "Methods / Adipocyte size measurements in the BMI-discordant MZ twin cohort",
-          "evidence_paragraph_index": 21,
-          "matched_text": "ImageJ",
-          "extraction_score": 15,
-          "usage_context": "analysis-method-description",
-          "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-          "version_reported_near_name": null,
-          "evidence_selection": "highest-scored-eligible-method-sentence",
-          "evidence_paragraph_sha256": "032ef976e668aa7a20f8b0e4fbfd641a378318bf2a2fff51af78ff4b785c2d3c",
-          "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-          "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568758/ (section: Methods / Adipocyte size measurements in the BMI-discordant MZ twin cohort)"
-        },
-        "implementation_scope_note": "This is a data-reuse/provenance statement, not evidence of re-executing the algorithm in the current paper. The custom algorithm and original image inputs remain separate.",
-        "supporting_evidence": [
-          {
-            "paragraph_index": 21,
-            "paragraph_sha256": "032ef976e668aa7a20f8b0e4fbfd641a378318bf2a2fff51af78ff4b785c2d3c",
-            "section": "Methods / Adipocyte size measurements in the BMI-discordant MZ twin cohort"
-          }
-        ]
-      },
-      {
-        "tool_id": "haploreg",
-        "tool": "HaploReg",
-        "analysis_role": "Variant functional annotation, gene-distance lookup and LD resource queries",
-        "evidence_section": "Discussion",
-        "evidence_paragraph_index": 54,
-        "matched_text": "HaploReg",
-        "extraction_score": 15,
-        "usage_context": "resource-query-description",
-        "evidence_selection": "individually-reviewed-complete-named-context-census",
-        "evidence_paragraph_sha256": "5da9723011711c6172aa1dedf3e48b059003168e6c8a65e7de05c3ccc627ad5f",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568758/ (section: Discussion)",
-        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
-        "version_reported_near_name": "4.2",
-        "use_summary": "Reported HaploReg 4.2 r² of zero for rs10494217 and rs4659153. The study separately reported r² of 0.03 in its Finnish METSIM cohort.",
-        "implementation_scope_note": "The article does not give the HaploReg population. In the EUR control the variants are 304,605 bp apart on hg38 and the source returned no pair. The command leaves its r² missing.",
-        "supporting_evidence": [],
-        "source_role_qualification": {
-          "operation": "Linkage disequilibrium between two variants",
-          "reported_edition": "4.2",
-          "attribution": "methods"
-        }
-      },
-      {
         "tool_id": "star",
         "tool": "STAR",
         "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
@@ -80303,6 +80433,24 @@
             "relation_note": "The following RYSA single-nucleus cohort explicitly uses the same named GeneFull option described for STARsolo in the KOBS cohort; assemblies and releases remain separate."
           }
         ]
+      },
+      {
+        "tool_id": "vep",
+        "tool": "Ensembl VEP",
+        "analysis_role": "Variant consequence annotation",
+        "evidence_section": "Results / Identification of an abdominal obesity GWAS missense variant within a unique adipocyte marker gene",
+        "evidence_paragraph_index": 37,
+        "matched_text": "Variant Effect Predictor",
+        "extraction_score": 5,
+        "usage_context": "analysis-method-description",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": null,
+        "evidence_selection": "individually-reviewed-expanded-primary-source-census",
+        "evidence_paragraph_sha256": "a1753100f03f4434030ca478d8d3bb501cc04db514336a14d133d744f0b3a95c",
+        "use_summary": "VEP supplied transcript-specific SIFT annotations for the TBX15 rs10494217 missense variant. PANTHER and the paper-named CADD-SV score were separate prediction evidence.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568758/ (section: Results / Identification of an abdominal obesity GWAS missense variant within a unique adipocyte marker gene)",
+        "implementation_scope_note": "Preserve the reported predictor names rather than rewriting them as PolyPhen or a different CADD product. This expands an existing reviewed use and earns no duplicate source-review count. Source review does not establish an executed author recipe or whole-paper reproduction.",
+        "supporting_evidence": []
       }
     ],
     "status": "extracted",

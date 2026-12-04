@@ -35684,10 +35684,10 @@
     "id": "souporcell",
     "name": "souporcell",
     "pattern": "(?<![A-Za-z0-9_])(?:souporcell)(?![A-Za-z0-9_])",
-    "role": "Genotype-based cell demultiplexing",
+    "role": "Genotype clustering of pooled cells and cross-well donor matching",
     "current_coverage": "missing",
     "existing_source": null,
-    "coverage_note": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
+    "coverage_note": "The separate souporcell BAM-to-cluster pipeline and cross-well donor comparison remain pending.",
     "paper_count": 2,
     "papers": [
       "P008",
@@ -35695,8 +35695,13 @@
     ],
     "implementation_status": "missing",
     "implementation_source": null,
-    "implementation_scope": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_scope": "The separate souporcell BAM-to-cluster pipeline and cross-well donor comparison remain pending.",
+    "validation_note": "The separate souporcell BAM-to-cluster pipeline and cross-well donor comparison remain pending.",
+    "source_role_qualification": "docs/literature/vireo/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P008": "The separate souporcell BAM-to-cluster pipeline and cross-well donor comparison remain pending.",
+      "P032": "The separate souporcell BAM-to-cluster pipeline and cross-well donor comparison remain pending."
+    }
   },
   {
     "id": "tradeseq",
@@ -35880,19 +35885,31 @@
     "id": "vireo",
     "name": "Vireo",
     "pattern": "(?<![A-Za-z0-9_])(?:vireo(?:SNP)?)(?![A-Za-z0-9_])",
-    "role": "Genotype-based cell demultiplexing",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
+    "role": "Probabilistic donor assignment and doublet detection in pooled single-cell data",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/VireoCli.java",
+    "coverage_note": "Original Vireo 0.5.8 estimates donor and doublet probabilities from pooled allele counts, with a complete, partial or absent donor reference. Java exports its singlets with the original barcode suffixes.",
     "paper_count": 2,
     "papers": [
       "P024",
       "P104"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/VireoCli.java",
+    "implementation_scope": "Original Vireo 0.5.8 estimates donor and doublet probabilities from pooled allele counts, with a complete, partial or absent donor reference. Java exports its singlets with the original barcode suffixes.",
+    "validation_note": "Original Vireo 0.5.8 estimates donor and doublet probabilities from pooled allele counts, with a complete, partial or absent donor reference. Java exports its singlets with the original barcode suffixes.",
+    "source_role_qualification": "docs/literature/vireo/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P024": "Original Vireo 0.5.8 genotype matching is available on public and labeled controls. Study-specific pooled allele matrices, donor genotypes, genotype tags and resulting atlas assignments remain unverified.",
+      "P104": "Original Vireo 0.5.8 genotype matching is available on public and labeled controls. Study-specific pooled allele matrices, donor genotypes, genotype tags and resulting atlas assignments remain unverified."
+    },
+    "current_qualification": "docs/literature/vireo/QUALIFICATION.json",
+    "current_documentation": "docs/vireo.md",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "new_scoped_integration_credit": 1,
+    "new_upstream_family_credit": 1,
+    "new_native_family_credit": 0
   },
   {
     "id": "palantir",
@@ -36949,10 +36966,10 @@
     "id": "demuxlet",
     "name": "demuxlet",
     "pattern": "(?<![A-Za-z0-9_])(?:demuxlet)(?![A-Za-z0-9_])",
-    "role": "Genotype-based cell assignment and doublet identification",
+    "role": "Reference-genotype assignment and doublet detection per droplet",
     "current_coverage": "missing",
     "existing_source": null,
-    "coverage_note": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
+    "coverage_note": "The popscle demuxlet likelihood workflow, paper-specific alignment filters and paper cohort donor calls remain pending.",
     "paper_count": 2,
     "papers": [
       "P187",
@@ -36960,8 +36977,13 @@
     ],
     "implementation_status": "missing",
     "implementation_source": null,
-    "implementation_scope": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_scope": "The popscle demuxlet likelihood workflow, paper-specific alignment filters and paper cohort donor calls remain pending.",
+    "validation_note": "The popscle demuxlet likelihood workflow, paper-specific alignment filters and paper cohort donor calls remain pending.",
+    "source_role_qualification": "docs/literature/vireo/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P187": "The popscle demuxlet likelihood workflow, paper-specific alignment filters and paper cohort donor calls remain pending.",
+      "P192": "The popscle demuxlet likelihood workflow, paper-specific alignment filters and paper cohort donor calls remain pending."
+    }
   },
   {
     "id": "strobealign",
@@ -44122,6 +44144,52 @@
     "source_role_qualification": "docs/literature/ibd-tools/SOURCE-ROLES.json",
     "paper_role_coverage": {
       "P180": "Requires the HapNe-IBD demographic inference engine and the study’s region-specific input summaries. The thresholded segment file is available as an upstream input."
+    }
+  },
+  {
+    "id": "freemuxlet",
+    "name": "freemuxlet",
+    "pattern": "(?<!\\w)freemuxlet(?!\\w)",
+    "role": "Genotype-free donor deconvolution and doublet detection",
+    "current_coverage": "missing",
+    "coverage_note": "The popscle freemuxlet genotype-free workflow and original blood pool calls remain pending.",
+    "existing_source": null,
+    "papers": [
+      "P073"
+    ],
+    "paper_count": 1,
+    "implementation_status": "missing",
+    "implementation_scope": "The popscle freemuxlet genotype-free workflow and original blood pool calls remain pending.",
+    "implementation_source": null,
+    "validation_note": "The popscle freemuxlet genotype-free workflow and original blood pool calls remain pending.",
+    "source_role_qualification": "docs/literature/vireo/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P073": "The popscle freemuxlet genotype-free workflow and original blood pool calls remain pending."
+    }
+  },
+  {
+    "id": "popscle",
+    "name": "popscle",
+    "pattern": "(?<!\\w)popscle(?!\\w)",
+    "role": "Suite providing demuxlet and freemuxlet for pooled single-cell data",
+    "current_coverage": "missing",
+    "coverage_note": "The population-scale suite's demuxlet and freemuxlet operations remain pending.",
+    "existing_source": null,
+    "papers": [
+      "P073",
+      "P187",
+      "P192"
+    ],
+    "paper_count": 3,
+    "implementation_status": "missing",
+    "implementation_scope": "The population-scale suite's demuxlet and freemuxlet operations remain pending.",
+    "implementation_source": null,
+    "validation_note": "The population-scale suite's demuxlet and freemuxlet operations remain pending.",
+    "source_role_qualification": "docs/literature/vireo/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P073": "The population-scale suite's demuxlet and freemuxlet operations remain pending.",
+      "P187": "The population-scale suite's demuxlet and freemuxlet operations remain pending.",
+      "P192": "The population-scale suite's demuxlet and freemuxlet operations remain pending."
     }
   }
 ]

@@ -1,3 +1,17 @@
+# Genotype demultiplexing of pooled single-cell data
+
+250 papers · 238 validated tool families (46 native, 192 upstream) · 2,471 reviewed uses · 324 pending uses · 216 missing labels.
+
+Original Vireo 0.5.8 estimates donor and doublet probabilities from pooled allele counts, with a complete, partial or absent donor reference. Java exports its singlets with the original barcode suffixes.
+
+**Warnings and required actions**
+
+Check genome build, allele overlap, genotype tag and donor labels. Keep doublets and unassigned cells visible in donor_ids.tsv. The souporcell and popscle workflows and the two atlases’ original donor assignments remain open.
+
+[Command and comparison results](../../vireo.md)
+
+---
+
 # IBD segment detection and endpoint refinement
 
 250 papers · 237 validated tool families (46 native, 191 upstream) · 2,461 reviewed uses · 330 pending uses · 215 missing labels.
@@ -1254,7 +1268,7 @@ Nature · 2025-12-17 · [DOI](https://doi.org/10.1038/s41586-025-09875-2) · [Pr
 | scVI | Applied scVI to three integrated developmental views using 7,500 highly variable genes, 30 latent variables and two hidden layers to mitigate donor batch effects. | Methods / Analysis of scRNA-seq data / Integration of scRNA-seq libraries |
 | Seurat | Used for cell clustering; marker or differential-expression analysis; cell annotation. | Methods / Analysis of scRNA-seq data / Cell–cell interaction analysis from scRNA-seq data |
 | Slingshot | Lineage and pseudotime inference. | Methods / Analysis of scRNA-seq data / Trajectory inference and differential expression along trajectories |
-| souporcell | Genotype-based cell demultiplexing. | Methods / Analysis of scRNA-seq data / Per-library analyses |
+| souporcell | Deconvolved genotypes in multiplexed developmental libraries and assigned cells to donors after ambient RNA correction. Scrublet handled a separate doublet screen. | Methods / Analysis of scRNA-seq data / Per-library analyses |
 | SoupX | TF-IDF marker ranking identified genes characteristic of each cluster. | Methods / Analysis of scRNA-seq data / Per-library analyses |
 | Space Ranger | Aligned the Visium barcode grid to each human H&E capture image and classified spots as tissue or background. The resulting abundance matrix went to Squidpy. | Methods / Analysis of 10x Visium data / Per-library analyses |
 | Squidpy | Spatial neighborhood and expression analysis. | Methods / Analysis of 10x Visium data / Per-library analyses |
@@ -1585,7 +1599,7 @@ Nature · 2026-09-23 · [DOI](https://doi.org/10.1038/s41586-025-09573-z) · [Pr
 | Squidpy | Spatial neighborhood and expression analysis. | Methods / Spatial validation of cellular taxonomy / Definition of rough laminar layers within tissue |
 | STAR | Splice-aware bulk RNA read alignment and optional raw gene counts. | Methods / Processing of snRNA-seq data / Alignment |
 | UMAP | Produced an exploratory low-dimensional representation of the measured profiles. | Methods / Defining cellular taxonomy using iterative clustering / Hierarchical cellular taxonomy |
-| Vireo | Genotype-based cell demultiplexing. | Methods / Processing of snRNA-seq data / Alignment |
+| Vireo | Matched genotypes to demultiplex pooled human brain nuclei after STARsolo alignment to hg38 and before aggregating per-library cell counts. | Methods / Processing of snRNA-seq data / Alignment |
 | py-monocle | Computed pseudotime using py-monocle for the Monocle3/Palantir comparison, with 200 eligible roots and selection by Braak-stage correlation. | Methods / Trajectory analysis using neural network models / Comparison to traditional trajectory inference methods |
 | Palantir | Ran Palantir as a trajectory-inference comparator on the microglial subset, excluding adaptive and perivascular macrophage cells. In each of200 repeats, a starting cell was sampled among donors with Braak stage0, CERAD score1 and no dementia or mild cognitive impairment. The starting cell yielding the highest Pearson correlation between inferred pseudotime and observed Braak stage was retained for the reported comparison with the neural-network predictions. | Methods / Trajectory analysis using neural network models / Comparison to traditional trajectory inference methods |
 
@@ -1739,7 +1753,7 @@ Nature · 2024-12-11 · [DOI](https://doi.org/10.1038/s41586-024-08314-y) · [Pr
 | sctransform | Applied Seurat 4.3.0.1 SCTransform while regressing S.Score and G2M.Score. ADT CLR normalization, HTODemux, Harmony and WNN were separate. | Methods / Perturb-seq analysis |
 | seqtk | Trimmed low-quality bases from bulk RNA-seq reads after Cutadapt adapter removal and before STAR GRCh38 alignment. The paper reports seqtk v0.5.0 without a trimming command or quality threshold. | Methods / Bulk RNA-seq analysis |
 | Seurat | Single-cell QC, normalization, integration, clustering or annotation. | Methods / Perturb-seq analysis |
-| souporcell | Genotype-based cell demultiplexing. | Methods / Perturb-seq analysis |
+| souporcell | Ran souporcell_pipeline.py for each well using BAMs, barcodes and reference FASTA. Used shared_samples.py on output VCFs to match donors across wells. | Methods / Perturb-seq analysis |
 | STAR | Aligned adapter/quality-trimmed bulk RNA-seq reads to GRCh38 with STAR 2.7.10a before UMI-tools counting/deduplication and featureCounts quantification using GENCODE v41. | Methods / Bulk RNA-seq analysis |
 | UMI-tools | Counted unique molecular identifiers and deduplicated bulk RNA-seq reads before featureCounts gene quantification. | Methods / Bulk RNA-seq analysis |
 
@@ -2555,6 +2569,8 @@ Nature Genetics · 2024-12-03 · [DOI](https://doi.org/10.1038/s41588-024-02019-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| popscle | Identified popscle v0.1-beta as the source of freemuxlet in blood single-cell preprocessing and donor demultiplexing. | Methods / scRNA-seq data processing and QC |
+| freemuxlet | Used freemuxlet within the blood single-cell study’s preprocessing and doublet/donor demultiplexing workflow alongside DRAGEN and Cell Ranger. The methods identify the popscle v0.1-beta repository. | Methods / scRNA-seq data processing and QC |
 | HaploReg | Used HaploReg to examine the regulatory chromatin at rs6751481 and rs74258942. Reported a blood-associated promoter and enhancer, respectively. | Results / trans-sQTLs are highly cell-type-specific |
 | BCFtools | Variant manipulation, calling, normalization and filtering. | Methods / Genotype data processing and QC |
 | BEDTools | Overlapping exons were merged before calculating the percentage of exonic bases covered by sequencing reads. | Methods / Quantification of mRNA AS |
@@ -3191,7 +3207,7 @@ Nature Genetics · 2026-09-23 · [DOI](https://doi.org/10.1038/s41588-026-02733-
 | SoupX | Used SoupX1.6.2 as a secondary check that significant ambient RNA effects were absent, after a CellBender assessment. | Methods / Sample selection and preprocessing |
 | STAR | Splice-aware bulk RNA read alignment and optional raw gene counts. | Methods / Sample selection and preprocessing |
 | UMAP | Produced an exploratory low-dimensional representation of the measured profiles. | Methods / Sample selection and preprocessing / Cell annotation |
-| Vireo | Genotype-based cell demultiplexing. | Methods / Sample selection and preprocessing |
+| Vireo | Matched genotypes with Vireo 0.5.8 after STARsolo hg38 alignment to assign nuclei from pooled brain libraries; Pegasus and Scanpy handled downstream processing. | Methods / Sample selection and preprocessing |
 
 XML SHA-256: `d92b674fe5e2053354f2693a2409628e5e729bd59cd613a8f76558e48860c248`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 
@@ -4786,13 +4802,14 @@ American Journal of Human Genetics · 2025-12-02 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| popscle | Used the popscle implementation of demuxlet to find singlets and match against all 40 candidate donors per liver multiome well. | Material and methods / Identification of singlet droplets and donor deconvolution |
 | ataqv | Computed pseudobulk ATAC quality metrics including TSS enrichment and the percentage of reads overlapping peaks using ataqv 1.0.0. | Material and methods / Cell-type accessible chromatin regions |
 | Azimuth | Reference mapping and cell annotation. | Material and methods / Nuclei filtering and cell-type annotation |
 | BCFtools | Variant manipulation, calling, normalization and filtering. | Material and methods / Genotyping and imputation |
 | BEDTools | The authors used BEDTools for variant and read overlaps, BAM-to-BED conversion, blacklist exclusion, union peak sets and comparisons between cell-type and bulk peaks. They also used annotations to compare variants with repressor motifs. | Material and methods / Identification of singlet droplets and donor deconvolution |
 | BWA | The authors remapped ATAC-seq reads per cell type and donor in WASP using BWA-MEM 0.7.17 with -M and a forward–reverse insert distribution of 250,150. They then counted peaks by donor. | Material and methods / Mapping caQTL |
 | Cell Ranger | Aligned multiome reads with CellRanger-ARC count v2 against GRCh38-2020-A with filtered GENCODE32 annotations, supplying BAMs, barcodes and reference annotations for later donor/cell-type analyses. | Material and methods / 10× multiome assays |
-| demuxlet | Genotype-based cell assignment and doublet identification. | Material and methods / Identification of singlet droplets and donor deconvolution |
+| demuxlet | Ran popscle demuxlet for each multiome well on barcodes with at least 1,000 RNA UMIs. Used GT, base quality 20, mapping quality 30, MAC 4 and call rate 0.95. Tested all 40 donors to identify sample swaps and retained the best-matched singlets. | Material and methods / Identification of singlet droplets and donor deconvolution |
 | DESeq2 | Used EDASeq GC correction and DESeq2 size factors for cell-type ATAC marker comparisons, retaining mean counts>=10 and differential peaks at FDR<0.05. Additional caQTL/eQTL workflows used DESeq2 normalization/VST before inverse-normal transformation and FastQTL. | Material and methods / Cell-type marker ATAC-seq peaks |
 | FastQTL | Permutation-based molecular QTL mapping. | Material and methods / Mapping caQTL |
 | featureCounts | Counted ATAC pseudobulk BAM overlaps with merged cell-type peaks using featureCounts, before EDASeq GC correction and DESeq2 size-factor/marker analyses. | Material and methods / Cell-type marker ATAC-seq peaks |
@@ -4882,11 +4899,12 @@ American Journal of Human Genetics · 2024-11-01 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| popscle | Used popscle demuxlet with donor genotypes for pooled droplets and imputed genotypes for nuclei, selecting best-matched singlets with minimum mapping quality 30. | Methods / Processing of SAT snRNA-seq data in KOBS |
 | HaploReg | Reported HaploReg 4.2 r² of zero for rs10494217 and rs4659153. The study separately reported r² of 0.03 in its Finnish METSIM cohort. | Discussion |
 | CADD | Reported a database-derived value of 25.7 for rs10494217, labeled CADD-SV in the source, as one component of TBX15 variant interpretation. | Results / Identification of an abdominal obesity GWAS missense variant within a unique adipocyte marker gene |
 | CELLECT | Cell-type enrichment of GWAS. | Methods / Prioritizing adipose cell types based on enriched heritability of abdominal obesity |
 | CELLEX | Cell expression specificity estimation. | Methods / Prioritizing adipose cell types based on enriched heritability of abdominal obesity |
-| demuxlet | Genotype-based cell assignment and doublet identification. | Methods / Processing of SAT snRNA-seq data in KOBS |
+| demuxlet | Demultiplexed an eight-sample pool with donor genotypes and minimum mapping quality 30. Excluded doublets and ambiguous droplets. In a separate nuclei workflow, used imputed genotypes, retained best-matched singlets and followed with DoubletFinder. | Methods / Processing of SAT snRNA-seq data in KOBS |
 | DoubletFinder | Single-cell doublet detection. | Methods / Processing of SAT snRNA-seq data in RYSA |
 | Eagle | Used Eagle 2.4 for haplotype phasing in the Michigan Imputation Server workflow, followed by minimac4 imputation with HRC r1.1 2016. | Methods / Genotype quality control and imputation in KOBS, RYSA, and METSIM |
 | FastQC | Sequencing read quality assessment. | Methods / Processing of SAT snRNA-seq data in RYSA |

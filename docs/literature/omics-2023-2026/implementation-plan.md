@@ -1,3 +1,17 @@
+# Genotype demultiplexing of pooled single-cell data
+
+250 papers · 238 validated tool families (46 native, 192 upstream) · 2,471 reviewed uses · 324 pending uses · 216 missing labels.
+
+Original Vireo 0.5.8 estimates donor and doublet probabilities from pooled allele counts, with a complete, partial or absent donor reference. Java exports its singlets with the original barcode suffixes.
+
+**Warnings and required actions**
+
+Check genome build, allele overlap, genotype tag and donor labels. Keep doublets and unassigned cells visible in donor_ids.tsv. The souporcell and popscle workflows and the two atlases’ original donor assignments remain open.
+
+[Command and comparison results](../../vireo.md)
+
+---
+
 # IBD segment detection and endpoint refinement
 
 250 papers · 237 validated tool families (46 native, 191 upstream) · 2,461 reviewed uses · 330 pending uses · 215 missing labels.
@@ -1096,6 +1110,8 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 
 | Tool | Papers | Current implementation | Scope and remaining work |
 | --- | ---: | --- | --- |
+| popscle | 3 | missing | The population-scale suite's demuxlet and freemuxlet operations remain pending. |
+| freemuxlet | 1 | missing | The popscle freemuxlet genotype-free workflow and original blood pool calls remain pending. |
 | HapNe-IBD | 1 | missing | Demographic inference from regional IBD summaries remains pending. Detection and the paper’s 3 cM input filtering are available. |
 | ibd-ends | 1 | upstream-adapter-validated | Original ibd-ends quantile and sampled endpoint estimation, cohort-specific mismatch rates, error diagnostics and source-tested effective population size. |
 | LOVD | 2 | missing | Historical APC database merging and JAG1 control ascertainment need the original exports and curation records. No LOVD workflow has been validated. |
@@ -1326,7 +1342,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | MetaboAnalyst | 2 | missing | No equivalent workflow identified in the current source inventory. |
 | ArchR | 3 | upstream-adapter-validated | ArchR creates scored human hg38 Arrow files with tile and gene-score matrices. Java filters scored cell metadata with the study-specific QC cutoffs and original per-sample doublet quota. |
 | pycisTopic | 2 | missing | Full pycisTopic orchestration, topic selection, consensus peaks and cell-state handling remain missing. |
-| souporcell | 2 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
+| souporcell | 2 | missing | The separate souporcell BAM-to-cluster pipeline and cross-well donor comparison remain pending. |
 | tradeSeq | 2 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
 | Tangram | 2 | missing | No equivalent workflow identified in the current source inventory. |
 | OmniPath | 2 | missing | Primary P010 uses OmniPath through Squidpy; this resource use does not establish standalone CellPhoneDB, OmniPath client or generic Java interaction parity. |
@@ -1336,7 +1352,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | HyPhy | 2 | missing | Distinct named program identified during primary-text completeness review. Parent suite mentions, another program or resource format do not supply this implementation; source-specific integration and original validation pending. |
 | MapMyCells | 2 | missing | No validated equivalent workflow identified in the current source inventory. |
 | variancePartition | 2 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
-| Vireo | 2 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
+| Vireo | 2 | upstream-adapter-validated | Original Vireo 0.5.8 estimates donor and doublet probabilities from pooled allele counts, with a complete, partial or absent donor reference. Java exports its singlets with the original barcode suffixes. |
 | Palantir | 2 | upstream-adapter-validated | Original Palantir1.4.4/1.4.6 diffusion maps, trajectory and combined coordinate workflows with explicit float64 PCA/multiscale inputs, DataFrame versus coordinate-only AnnData interface, roots, terminal/waypoint policies, backend, scientific parameters and seeds. Native Java audits observed kernel equations, transition/eigenpair residuals, exact native multiscale coordinates, scaling, version-specific weights, Markov/absorption equations, projection, preclip entropy, original below0.01 clipping and complete TSV exports. Neighbors, ARPACK, RNG, graph/waypoint/root/terminal selection and trajectory fitting remain original upstream, not an independent refit. No expression normalization/HVG/PCA fitting, gene trends, unreported paper edition/options or whole-paper reproduction. P024 selects a maximum correlation over200 roots; P094 uses diffusion space upstream of scFates, not a demonstrated Palantir fate workflow. Read PALANTIR_WORKFLOW_DEVELOPMENT.md. |
 | snpAD | 2 | missing | Specific named workflow recovered from primary methods. GATK germline calling does not supply this distinct caller/model, platform or complete pipeline; integration and upstream validation remain pending. |
 | rMATS | 2 | missing | No equivalent workflow identified in the current source inventory. |
@@ -1382,7 +1398,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | Yak | 2 | missing | Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending. |
 | Exome Germline Single Sample | 2 | missing | Specific named workflow recovered from primary methods. GATK germline calling does not supply this distinct caller/model, platform or complete pipeline; integration and upstream validation remain pending. |
 | hap-ibd | 4 | upstream-adapter-validated | Original hap-ibd detection from phased genotypes and a genetic map, paper-specific parameter profiles, and native filtering on reported cM. |
-| demuxlet | 2 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
+| demuxlet | 2 | missing | The popscle demuxlet likelihood workflow, paper-specific alignment filters and paper cohort donor calls remain pending. |
 | Strobealign | 2 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
 | Bowtie 1 | 1 | missing | Primary-methods software recovered during citation-boundary and per-paper completeness review; implementation and upstream validation pending. |
 | FASTX-Toolkit | 1 | native-subset-validated | Native fixed-span FASTQ trimming with one-based inclusive positions, matching clipped qualities and synchronized paired filtering; post-adapter stage; independent actual Cutadapt reference fixtures; other FASTX programs/FASTA/Phred64 not implemented |

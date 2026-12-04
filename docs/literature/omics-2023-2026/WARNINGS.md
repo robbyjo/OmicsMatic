@@ -1,3 +1,17 @@
+# Genotype demultiplexing of pooled single-cell data
+
+250 papers · 238 validated tool families (46 native, 192 upstream) · 2,471 reviewed uses · 324 pending uses · 216 missing labels.
+
+Original Vireo 0.5.8 estimates donor and doublet probabilities from pooled allele counts, with a complete, partial or absent donor reference. Java exports its singlets with the original barcode suffixes.
+
+**Warnings and required actions**
+
+Check genome build, allele overlap, genotype tag and donor labels. Keep doublets and unassigned cells visible in donor_ids.tsv. The souporcell and popscle workflows and the two atlases’ original donor assignments remain open.
+
+[Command and comparison results](../../vireo.md)
+
+---
+
 # IBD segment detection and endpoint refinement
 
 250 papers · 237 validated tool families (46 native, 191 upstream) · 2,461 reviewed uses · 330 pending uses · 215 missing labels.
