@@ -1,0 +1,142 @@
+{
+  "feature": "P196 LDB1 and P232 JAG1 variant annotation lookups",
+  "published_commit": "28b409bc5038b9cb2fd47cf363aac8f8dd000e3a",
+  "published_remote": "https://github.com/robbyjo/OmicsMatic",
+  "windows": {
+    "removed": [
+      {
+        "path": "D:\\projects\\JLinAlg\\build\\fu-1\\build\\ldb1-variant-lookup",
+        "regular_files": 20,
+        "logical_bytes": 18156,
+        "available_before_bytes": 3568425226240,
+        "available_after_bytes": 3568425267200,
+        "observed_change_bytes": 40960
+      },
+      {
+        "path": "D:\\projects\\JLinAlg\\build\\fu-1\\build\\variant-annotation-studies-jag1-v1",
+        "regular_files": 8,
+        "logical_bytes": 522758,
+        "available_before_bytes": 3568425267200,
+        "available_after_bytes": 3568425807872,
+        "observed_change_bytes": 540672
+      },
+      {
+        "path": "D:\\projects\\JLinAlg\\build\\fu-1\\build\\variant-annotation-studies-jag1-v2",
+        "regular_files": 9,
+        "logical_bytes": 525359,
+        "available_before_bytes": 3568425807872,
+        "available_after_bytes": 3568426352640,
+        "observed_change_bytes": 544768
+      },
+      {
+        "path": "D:\\projects\\JLinAlg\\build\\fu-1\\build\\variant-annotation-studies-jag1-v3",
+        "regular_files": 12,
+        "logical_bytes": 2039700,
+        "available_before_bytes": 3568426352640,
+        "available_after_bytes": 3568428417024,
+        "observed_change_bytes": 2064384
+      },
+      {
+        "path": "D:\\projects\\JLinAlg\\build\\fu-1\\build\\variant-annotation-studies-jag1-v4",
+        "regular_files": 10,
+        "logical_bytes": 527863,
+        "available_before_bytes": 3568428417024,
+        "available_after_bytes": 3568428965888,
+        "observed_change_bytes": 548864
+      },
+      {
+        "path": "D:\\projects\\JLinAlg\\build\\fu-1\\build\\variant-annotation-regression-replay",
+        "regular_files": 19,
+        "logical_bytes": 46824,
+        "available_before_bytes": 3568428965888,
+        "available_after_bytes": 3568429047808,
+        "observed_change_bytes": 81920
+      }
+    ],
+    "free_before_bytes": 3568425226240,
+    "free_after_bytes": 3568429047808,
+    "free_change_bytes": 3821568,
+    "preservation": {
+      "main_before": {
+        "head": "653afaa99f6a64b59206791aea20592a89e90729",
+        "tracked_status_count": 46,
+        "diff_sha256": "9c4f1529ac39c1aeaa6ad10c50cddc2cf66bc45f6a82adb28b0c076ebaf3d342"
+      },
+      "main_after": {
+        "head": "653afaa99f6a64b59206791aea20592a89e90729",
+        "tracked_status_count": 46,
+        "diff_sha256": "9c4f1529ac39c1aeaa6ad10c50cddc2cf66bc45f6a82adb28b0c076ebaf3d342"
+      },
+      "isolated_before": {
+        "head": "28b409bc5038b9cb2fd47cf363aac8f8dd000e3a",
+        "tracked_status_count": 0,
+        "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "isolated_after": {
+        "head": "28b409bc5038b9cb2fd47cf363aac8f8dd000e3a",
+        "tracked_status_count": 0,
+        "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "git_worktree_count": 7,
+      "worktrees_unchanged": true,
+      "qualified_jar_sha256": "779c429e313e195c11445ecae01be8c2a04c094d5d28e277b0ef089705634471",
+      "qualified_jar_unchanged": true
+    },
+    "checks": [
+      "All six resolved paths were explicit children of the feature build directory; checked ancestors and every entry for reparse points.",
+      "Each tree was ignored, held no tracked files, Git metadata or nested worktrees. Both checkouts had no merge in progress.",
+      "No external command line using named targets; each file exclusively opened, hashed twice, and checked for stable file identity, size and timestamp.",
+      "All six removed paths were verified absent."
+    ]
+  },
+  "linux": {
+    "removed": [
+      {
+        "path": "/tmp/omicsmatic-ldb1-reference-publication",
+        "regular_files": 9,
+        "logical_bytes": 8185
+      },
+      {
+        "path": "/tmp/omicsmatic-variant-annotation-refs",
+        "regular_files": 9,
+        "logical_bytes": 3295174
+      }
+    ],
+    "free_before_bytes": 1834126184448,
+    "free_after_bytes": 1834129551360,
+    "free_change_bytes": 3366912,
+    "readback_generations_rechecked": 8,
+    "checks": [
+      "Same-user process command lines, working directories and open file descriptors clear.",
+      "Both private paths matched literal allowlist and had stable inventories; entries owned by caller, regular files and directories only, no Git metadata, symlinks, or mounts.",
+      "All eight source and readback pairs matched the pinned-object SHA-256 and recorded generation.",
+      "Both named roots absent after removal."
+    ]
+  },
+  "recovery": {
+    "lookup_qualification": [
+      "LDB1-LOOKUP.json",
+      "JAG1-LOOKUP.json",
+      "../missense-predictors/LOOKUP.json"
+    ],
+    "reference_restore": [
+      "LDB1-REFERENCE-GCS.json",
+      "JAG1-REFERENCE-GCS.json"
+    ],
+    "reference_object_count": 8,
+    "replay_scripts": [
+      "tools/literature/ldb1_annotation_lookup.py",
+      "tools/literature/jag1_annotation_lookup.py",
+      "tools/literature/missense_predictors_lookup.py"
+    ],
+    "jag1_comparison": "All four JAG1 runs returned identical joined table and annotation output bytes. Online and offline comparison fields match in the retained qualification.",
+    "jag1_joined_tsv_sha256": "814c2b20ccbdf1c2e03313a3bc7558b69f6af158a9478fb7308fb66e7dd36ee5",
+    "jag1_annotation_output_sha256": "a56ce9c7a418b4f563a9d837b388dd54d229449b685f8bee24ed39a334183628",
+    "ldb1_comparison": "The generated LDB1-LOOKUP.json matched the retained receipt byte for byte.",
+    "earlier_regression": "P180/P222 regenerated lookup receipt matched the published ../missense-predictors/LOOKUP.json after JSON parsing."
+  },
+  "space_measurement": "Logical sizes sum removed regular-file contents. Volume free-space changes measure all activity on the volume during deletion.",
+  "date_utc": "2026-12-04",
+  "total_removed_regular_files": 96,
+  "total_removed_logical_bytes": 6984019
+}

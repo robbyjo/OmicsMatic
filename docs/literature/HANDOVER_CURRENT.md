@@ -6,6 +6,8 @@ The ANNOVAR, REVEL and AlphaMissense review verified 30 direct uses across 25 pa
 
 The existing Java lookup reproduced four paired LDB1 REVEL and AlphaMissense scores and all 2,194 JAG1 missense-allele lookups. LDB1 requires two genome builds. For JAG1 Figure 5B, the worksheet gives 439 abnormal or likely abnormal alleles and the article reports 435. The plotted list is needed to resolve the difference. [Numerical comparisons and recovery commands](../variant-annotation-studies.md#checking-published-variant-scores)
 
+After publication and full readback of all eight JAG1 and LDB1 reference objects, cleanup recovered 3,821,568 bytes on Windows and 3,366,912 bytes on Linux. [Cleanup receipt](variant-annotation-studies/CLEANUP.json)
+
 SIFT and PolyPhen source review identified 22 direct uses in 12 human-genetics papers. Four reported uses in the MAX and Armenian population studies were missing from the catalog. The researchers used different rules, including either-predictor or both-predictor agreement, separate HDIV and HVAR votes, and transcript-specific scores. The existing annotation lookup covers precomputed scores. [Study methods and warnings](../missense-predictors.md) · [Source paragraphs](missense-predictors/SOURCE-ROLES.json)
 
 The packaged Java annotation lookup matched all 73 rows for 49 PRKCI alleles and all 31 scored MEFV rows for nine alleles. It retained missing scores and returned `not_found` for both absent-allele controls. These runs used the published annotations. [Study comparison](missense-predictors/LOOKUP.json) · [Variant-only reference recovery](missense-predictors/REFERENCE-GCS.json)
