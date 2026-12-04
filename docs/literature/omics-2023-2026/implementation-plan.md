@@ -1,3 +1,17 @@
+# ChimeraX visualization and PAE domain analysis
+
+250 papers · 264 validated tool families (53 native, 211 upstream) · 2,630 reviewed observations · 182 pending observations · 197 missing labels.
+
+Original ChimeraX 1.6.1 offscreen protein cartoons, map overlays, per-residue density sampling and AlphaFold PAE-domain assignment. Qualified on deposited human LDL structures and a human MTTP prediction.
+
+**Warnings and required actions**
+
+Use a licensed private runtime and check the offscreen graphics dependencies. The authors' apoB prediction-error matrix and original camera settings remain unavailable. Domain validation used a separately identified human MTTP control.
+
+[Command and comparison results](../../chimerax.md)
+
+---
+
 # MAJIQ-CAT comparison of neurological gene splicing
 
 250 papers · 263 validated tool families (53 native, 210 upstream) · 2,625 reviewed observations · 186 pending observations · 198 missing labels.
@@ -1692,7 +1706,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | cooltools | 4 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
 | CrossMap | 4 | missing | Independent CrossMap execution/input/output validation is required; a related Java interval mapper is not full CrossMap parity. |
 | WASP | 4 | missing | Named allelic mapping-bias method remains missing; bulk STAR alignment and gene counts do not implement the required variant-aware filtering. |
-| ChimeraX | 4 | missing | Discovered during per-paper completeness review; integration and independent validation pending. |
+| ChimeraX | 5 | upstream-adapter-validated | Original ChimeraX 1.6.1 offscreen protein cartoons, map overlays, per-residue density sampling and AlphaFold PAE-domain assignment. Qualified on deposited human LDL structures and a human MTTP prediction. |
 | Azimuth | 4 | missing | No equivalent workflow identified in the current source inventory. |
 | PrediXcan | 4 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |
 | DiffBind | 4 | missing | The exact replicate/design/count/filter/statistical workflow remains missing. |

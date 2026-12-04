@@ -1,0 +1,138 @@
+{
+  "qualified_on": "2026-12-04",
+  "packaged_jar_sha256": "69dbd1101fc2e5e62058567153835bc47186fb63393b941bc64deb8de3fe1220",
+  "runtime": "UCSF ChimeraX 1.6.1, 2023-05-09",
+  "academic_distribution_sha256": "a63ece02f4318c743e8cb715dc61625c159a695feb429043ea5dc0c356ce7bc7",
+  "p028_doi": "10.1038/s41586-024-08467-w",
+  "emdb": "EMD-47801",
+  "scenes": {
+    "primary": {
+      "structure": "9EA7.cif.gz",
+      "density_map": "emd_47801.map.gz",
+      "coordinate_sets": 1,
+      "residues": 4526,
+      "compared_ca": 4526,
+      "compared_density": 4526,
+      "max_coordinate_difference_angstrom": 5.684341886080802e-14,
+      "max_density_difference": 3.904104232788086e-06,
+      "contours": [
+        0.182
+      ],
+      "resolution_of_contour": "explicit",
+      "nonbackground_pixels": 167812
+    },
+    "alternative": {
+      "structure": "9EAG.cif.gz",
+      "density_map": "emd_47801_additional_1.map.gz",
+      "coordinate_sets": 1,
+      "residues": 4526,
+      "compared_ca": 4526,
+      "compared_density": 4526,
+      "max_coordinate_difference_angstrom": 5.684341886080802e-14,
+      "max_density_difference": 5.580484867095947e-06,
+      "contours": [
+        0.0822123909386436
+      ],
+      "resolution_of_contour": "ChimeraX automatic",
+      "nonbackground_pixels": 184103
+    },
+    "focused": {
+      "structure": "9E9R.cif.gz",
+      "density_map": "emd_47801_additional_2.map.gz",
+      "coordinate_sets": 1,
+      "residues": 3715,
+      "compared_ca": 3715,
+      "compared_density": 3715,
+      "max_coordinate_difference_angstrom": 5.684341886080802e-14,
+      "max_density_difference": 1.0222196578979492e-05,
+      "contours": [
+        0.09831821963642584
+      ],
+      "resolution_of_contour": "ChimeraX automatic",
+      "nonbackground_pixels": 185511
+    },
+    "model-only": {
+      "structure": "9EA7.cif.gz",
+      "density_map": null,
+      "coordinate_sets": 1,
+      "residues": 4526,
+      "compared_ca": 4526,
+      "compared_density": 0,
+      "max_coordinate_difference_angstrom": 5.684341886080802e-14,
+      "max_density_difference": 0.0,
+      "contours": null,
+      "resolution_of_contour": null,
+      "nonbackground_pixels": 98895
+    }
+  },
+  "pae_control": {
+    "protein": "Human microsomal triglyceride transfer protein",
+    "uniprot": "P55157",
+    "alphafold_entry": "AF-P55157-F1",
+    "version": 6,
+    "profiles": {
+      "default": {
+        "residues": 894,
+        "domains": 2,
+        "sizes": [
+          882,
+          12
+        ],
+        "unassigned": 0,
+        "membership_differences": 0,
+        "cutoff_angstrom": 5,
+        "resolution": 0.5,
+        "min_size": 10,
+        "nonbackground_pixels": 37615
+      },
+      "custom": {
+        "residues": 894,
+        "domains": 5,
+        "sizes": [
+          335,
+          297,
+          171,
+          29,
+          25
+        ],
+        "unassigned": 37,
+        "membership_differences": 0,
+        "cutoff_angstrom": 3,
+        "resolution": 1,
+        "min_size": 20,
+        "nonbackground_pixels": 37614
+      }
+    }
+  },
+  "independent_libraries": {
+    "gemmi": "0.7.3",
+    "networkx": "2.8.8"
+  },
+  "remaining": "The paper-specific 1\u20131820 apoB prediction-error matrix, selected ColabFold model and original camera/session settings were not in the cited deposits. The MTTP control verifies PAE segmentation; the domains of apoB Extended Data Fig. 9c remain unverified.",
+  "runtime_distribution": {
+    "official_release_index": "https://www.rbvi.ucsf.edu/chimerax/older_releases.html",
+    "archive": "1.6/ubuntu-22.04/ucsf-chimerax_1.6.1ubuntu22.04_amd64.deb",
+    "bytes": 389641238,
+    "private_academic_installation": true,
+    "graphics_packages": [
+      "libegl1 1.7.0-1build1",
+      "libglu1-mesa 9.0.2-1.1build1",
+      "libopengl0 1.7.0-1build1",
+      "libosmesa6 25.1.7-1ubuntu2~24.04.2"
+    ]
+  },
+  "failure_paths": {
+    "missing-graphics": {
+      "exit": 3,
+      "manifest_status": "skipped",
+      "prominent_warning": true,
+      "partial_results_published": false
+    },
+    "mismatched": {
+      "exit": 2,
+      "manifest_status": "failed",
+      "prominent_warning": true,
+      "partial_results_published": false
+    }
+  }
+}

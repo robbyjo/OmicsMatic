@@ -1,3 +1,17 @@
+# ChimeraX visualization and PAE domain analysis
+
+250 papers · 264 validated tool families (53 native, 211 upstream) · 2,630 reviewed observations · 182 pending observations · 197 missing labels.
+
+Original ChimeraX 1.6.1 offscreen protein cartoons, map overlays, per-residue density sampling and AlphaFold PAE-domain assignment. Qualified on deposited human LDL structures and a human MTTP prediction.
+
+**Warnings and required actions**
+
+Use a licensed private runtime and check the offscreen graphics dependencies. The authors' apoB prediction-error matrix and original camera settings remain unavailable. Domain validation used a separately identified human MTTP control.
+
+[Command and comparison results](../../chimerax.md)
+
+---
+
 # MAJIQ-CAT comparison of neurological gene splicing
 
 250 papers · 263 validated tool families (53 native, 210 upstream) · 2,625 reviewed observations · 186 pending observations · 198 missing labels.
@@ -1747,7 +1761,7 @@ Nature · 2023-12-20 · [DOI](https://doi.org/10.1038/s41586-023-06856-1) · [Pr
 | --- | --- | --- |
 | BD FACSDiva | LSRFortessa acquisition associated with erythrocyte/singlet/infection gates for parasite-growth assays. | Methods / Parasite growth assay |
 | AlphaFold | Used predicted protein structures in the study's structural analysis. | Methods / Model building and refinement |
-| ChimeraX | Molecular structure visualization and model building. | Methods / Model building and refinement |
+| ChimeraX | Used ChimeraX for structural visualization, inspection and model comparisons. | Methods / Model building and refinement |
 
 XML SHA-256: `b9d8f60a2730819b0468fc9db5395368cd55566e731b211338ab87120ccff876`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 
@@ -2041,7 +2055,7 @@ Nature · 2024-12-11 · [DOI](https://doi.org/10.1038/s41586-024-08493-8) · [Pr
 | ilastik | The authors used ilastik for detecting microscopy foci and segmenting cell areas in time-lapse images. | Methods / TIRF microscopy acquisition and data evaluation |
 | AlphaFold | Used predicted protein structures in the study's structural analysis. | Methods / Model building and validation |
 | APBS | Generated electrostatic maps with the APBS electrostatics plugin in PyMOL for structural figure preparation. | Methods / Figure preparation |
-| ChimeraX | Molecular structure visualization and model building. | Methods / Model building and validation |
+| ChimeraX | Used ChimeraX during structural model analysis and for comparison figures. | Methods / Model building and validation |
 | MaxQuant | Mass-spectrometry proteomic identification and quantification. | Methods / MS data analysis |
 | PyMOL | Manually adjusted ZorA-tail conformations in PyMOL v2.5, inspected predicted structures with v2.5.4 to identify tail starts, prepared figures with v2.5.4/v3.0.2 and calculated electrostatic maps with the APBS plugin. | Methods / Model building and validation |
 
@@ -2084,7 +2098,7 @@ Nature · 2024-12-11 · [DOI](https://doi.org/10.1038/s41586-024-08467-w) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| ChimeraX | Molecular structure visualization and model building. | Methods / Cryo-electron microscopy / Data processing |
+| ChimeraX | Visualized human LDL cryo-EM maps and models with ChimeraX 1.6.1 and clustered the N-terminal domain by its AlphaFold prediction-error matrix. | Methods / Cryo-electron microscopy / Data processing |
 | Jalview | UniProt BLAST produced the apoB100 alignment. The authors used Jalview to display it. | Methods / Sequence analysis |
 
 XML SHA-256: `6b3c7c80d635ca977fcf37f0707536890bcbb3498345dca7c16d332002d5a6be`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -2113,7 +2127,7 @@ Nature · 2023-12-14 · [DOI](https://doi.org/10.1038/s41586-023-06933-5) · [Pr
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | AlphaFold | Used predicted protein structures in the study's structural analysis. | Methods / Model building and refinement |
-| ChimeraX | Molecular structure visualization and model building. | Methods / Model building and refinement |
+| ChimeraX | Used ChimeraX for model visualization, structural alignment and comparison. | Methods / Model building and refinement |
 
 XML SHA-256: `520c2fca114e60be3cab04225f3fcd0d843f29ad217fe67ea696541939aab4cc`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 
@@ -2705,6 +2719,7 @@ Nature · 2026-09-02 · [DOI](https://doi.org/10.1038/s41586-026-10937-2) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| ChimeraX | Named UCSF Chimera X alongside PyMOL for preparation of structure figures. | Methods / Model building, refinement and figure generation |
 | PyMOL | Generated replisome structural figures with PyMOL v2.5.4 alongside UCSF ChimeraX. | Methods / Model building, refinement and figure generation |
 
 XML SHA-256: `675976b3e545a787dc4b1e4fc4680056a08534b9a45ab494b7fa826dc26bac6a`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
