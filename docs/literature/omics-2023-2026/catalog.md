@@ -1,3 +1,17 @@
+# PolyFun priors and fine-mapping for human GWAS
+
+250 papers · 253 validated tool families (49 native, 204 upstream) · 2,602 reviewed observations · 192 pending observations · 200 missing labels.
+
+Native lookup of the dated PolyFun priors and original 22-chromosome calibration and SuSiE 0.11.92 fine-mapping.
+
+**Warnings and required actions**
+
+Use aligned Z-scores for fine-mapping. Exact cohort LD and the reported CRC PolyFun edition remain unresolved. Six deposited credible-set assignments fall below the stated individual PIP threshold.
+
+[Command and comparison results](../../polyfun.md)
+
+---
+
 # tradeSeq gene expression along developmental lineages and spatial axes
 
 250 papers · 252 validated tool families (49 native, 203 upstream) · 2,600 reviewed observations · 194 pending observations · 201 missing labels.
@@ -3161,7 +3175,7 @@ Nature Genetics · 2024-11-21 · [DOI](https://doi.org/10.1038/s41588-024-01952-
 | MTAG | Combined the primary DCM GWAS with cardiac-MRI GWASs selected by absolute genetic correlation \|rg\|>0.7 after separate LDSC screening of ten traits. The paragraph explicitly reports MTAG 1.0.8 and maxFDR 2.7%. | Methods / Discovery GWAS and multitrait analysis of GWAS |
 | MultiXcan | Joint tissue predicted expression association. | Methods / Transcriptome-wide association study |
 | PLINK | Genotype QC, association, relatedness, LD or score calculations. | Methods / Polygenic risk score generation and testing |
-| PolyFun | Functional-prior fine-mapping. | Methods / Functionally informed fine-mapping of genomic loci |
+| PolyFun | The authors used precomputed per-SNP priors derived from 15 UK Biobank traits for their GWAS and MTAG analyses. SuSiE 0.11.92 used European-ancestry LD from 10,000 UK Biobank participants, up to five causal effects and 95% credible sets. | Methods / Functionally informed fine-mapping of genomic loci |
 | PoPS | Effector-gene prioritization using polygenic features. | Methods / Functionally informed fine-mapping of genomic loci / Prioritization of effector genes at DCM loci |
 | PRS-CS | Inferred dilated-cardiomyopathy PRS weights with PRS-CS-auto and a European 1000 Genomes phase3 LD panel after UKB-excluded GWAS/MTAG analysis; PLINK1.9 applied the resulting SNP weights. | Methods / Polygenic risk score generation and testing |
 | REGENIE | Used REGENIE 3.2.4 whole-genome predictors and conditional PTV burden tests for binary cardiomyopathy/heart-failure and quantitative CMR outcomes. PTV MAF < 0.001; UKB required MAC >=20 for binary and >=3 for quantitative traits, GeL >=3; binary tests used Firth correction. | Methods / ABC model / Rare variant gene-based association testing |
@@ -4739,7 +4753,7 @@ Nature Genetics · 2024-09-16 · [DOI](https://doi.org/10.1038/s41588-024-01900-
 | Matrix eQTL | Matrix-based QTL association. | Methods / eQTLs and SMR |
 | Nextflow | Processed ChIPmentation with nf-core/chipseq1.2.1 and Omni-ATAC with nf-core/atacseq1.2.1, both as Nextflow pipelines with reported default parameters. | Methods / ChIPmentation |
 | nf-core | Reusable sequencing analysis pipelines. | Methods / ChIPmentation |
-| PolyFun | Functional-prior fine-mapping. | Methods / Fine-mapping of risk loci |
+| PolyFun | Baseline-LF v2.2 and CRC-specific chromatin annotations informed nonparametric per-SNP heritability estimates. The authors used LD from 45,498 Genomics England controls and susieR 0.11.92 in 1-Mb regions, with two effects for single signals and the independent-signal count otherwise. | Methods / Fine-mapping of risk loci |
 | Presto | Fast single-cell marker testing. | Methods / Gene evidence |
 | SMR | Ran SMR1.3.1 on meta-analyzed SOCCS/GTEx colon eQTL and colorectal-cancer GWAS summaries, corrected SMR P within each risk locus and retained corrected P<0.05 with HEIDI P>0.05; repeated the workflow for meta-analyzed tumor eQTL summaries. | Methods / eQTLs and SMR |
 | SuSiE | Bayesian fine-mapping and credible sets. | Methods / Fine-mapping of risk loci |

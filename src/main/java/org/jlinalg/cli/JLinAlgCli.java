@@ -92,6 +92,8 @@ public final class JLinAlgCli {
                 return PopsOriginalCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("tomtom-tools"))
                 return TomtomToolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+            if (arguments.length > 0 && arguments[0].equals("polyfun"))
+                return PolyfunCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("tradeseq"))
                 return TradeSeqCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("sesame-array"))
@@ -850,6 +852,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar contact-insulation --help
               java -jar omicsmatic-<version>.jar diann-tools --help
               java -jar omicsmatic-<version>.jar crossmap-tools --help
+              java -jar omicsmatic-<version>.jar polyfun --help
               java -jar omicsmatic-<version>.jar tradeseq --help
               java -jar omicsmatic-<version>.jar sesame-array --help
               java -jar omicsmatic-<version>.jar strobealign --help

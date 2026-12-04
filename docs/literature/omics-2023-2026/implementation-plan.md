@@ -1,3 +1,17 @@
+# PolyFun priors and fine-mapping for human GWAS
+
+250 papers · 253 validated tool families (49 native, 204 upstream) · 2,602 reviewed observations · 192 pending observations · 200 missing labels.
+
+Native lookup of the dated PolyFun priors and original 22-chromosome calibration and SuSiE 0.11.92 fine-mapping.
+
+**Warnings and required actions**
+
+Use aligned Z-scores for fine-mapping. Exact cohort LD and the reported CRC PolyFun edition remain unresolved. Six deposited credible-set assignments fall below the stated individual PIP threshold.
+
+[Command and comparison results](../../polyfun.md)
+
+---
+
 # tradeSeq gene expression along developmental lineages and spatial axes
 
 250 papers · 252 validated tool families (49 native, 203 upstream) · 2,600 reviewed observations · 194 pending observations · 201 missing labels.
@@ -1646,7 +1660,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | Arriba | 2 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
 | SeSAMe | 1 | upstream-adapter-validated | Original SeSAMe 1.12.9 MM285 quality metrics and normalized methylation, explicit three-metric sample QC, and mouse segmentation with user-specified normal controls. |
 | CAUSE | 2 | upstream-adapter-validated | CAUSE 1.2.0 nuisance estimation and Bayesian sharing/causal model fitting, with native LD clumping, paired ELPD checks and directional replay of reported results. |
-| PolyFun | 2 | missing | No equivalent workflow identified in the current source inventory. |
+| PolyFun | 2 | upstream-adapter-validated | Native lookup of the dated PolyFun priors and original 22-chromosome calibration and SuSiE 0.11.92 fine-mapping. |
 | COMMOT | 2 | missing | Primary P100 explicitly uses COMMOT0.0.3 for spatial communication; CellPhoneDB permutations and generic spatial helpers do not establish this transport analysis. |
 | SAW | 2 | missing | Uppercase SAW is the named Stereo-seq pipeline. P117 reports7.0.0/GRCh38; P094 leaves its edition unstated. Source, license and runtime require separate review before permitted installation. |
 | Stereopy | 2 | missing | P094 reports0.12.1 h5ad conversion; P117 reports1.1.0 GEF-to-AnnData plus a separate R script for Seurat. These editions, schemas and conversion stages are not interchangeable. |
