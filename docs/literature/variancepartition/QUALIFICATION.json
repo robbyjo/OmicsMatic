@@ -1,0 +1,164 @@
+{
+  "samples": 350,
+  "participants": 117,
+  "visits": [
+    0,
+    4,
+    12
+  ],
+  "native": {
+    "features": 837,
+    "terms": [
+      "log2(age_at_sampling + 1)",
+      "Residuals"
+    ],
+    "fraction_cells": 1674,
+    "max_absolute_difference": 1.1102230246251565e-15
+  },
+  "fractions": {
+    "features": 96,
+    "terms": [
+      "PID",
+      "study_week",
+      "Residuals"
+    ],
+    "fraction_cells": 288,
+    "max_absolute_difference": 5.551115123125783e-16
+  },
+  "weighted": {
+    "features": 96,
+    "terms": [
+      "log2(age_at_sampling + 1)",
+      "Residuals"
+    ],
+    "fraction_cells": 192,
+    "max_absolute_difference": 4.85722573273506e-16
+  },
+  "dream": {
+    "study_armX": {
+      "features": 96,
+      "fields": [
+        "logFC",
+        "AveExpr",
+        "t",
+        "P.Value",
+        "adj.P.Val",
+        "z.std"
+      ],
+      "cells": 576,
+      "max_absolute_difference": 4.973799150320701e-14
+    },
+    "study_armX:study_week": {
+      "features": 96,
+      "fields": [
+        "logFC",
+        "AveExpr",
+        "t",
+        "P.Value",
+        "adj.P.Val",
+        "z.std"
+      ],
+      "cells": 576,
+      "max_absolute_difference": 4.973799150320701e-14
+    }
+  },
+  "voom_weights": {
+    "cells": 33600,
+    "max_absolute_difference": 4.996003610813204e-16
+  },
+  "cortex_expression": {
+    "rows": 1295294,
+    "subclass_age_cells": 104,
+    "genes": 27228,
+    "maximum_fraction_sum_error": 2.6645352591003757e-15,
+    "groups": [
+      {
+        "AGE_group": "Developmental",
+        "subclasses": 26,
+        "rows": 328991,
+        "equal_subclass_mean": 0.040684349386549884,
+        "pooled_mean": 0.04159072482169231
+      },
+      {
+        "AGE_group": "Young_Adulthood",
+        "subclasses": 26,
+        "rows": 333471,
+        "equal_subclass_mean": 0.017044807717131037,
+        "pooled_mean": 0.014205263604387805
+      },
+      {
+        "AGE_group": "Middle_Adulthood",
+        "subclasses": 26,
+        "rows": 340084,
+        "equal_subclass_mean": 0.009549126421212022,
+        "pooled_mean": 0.008192862450402702
+      },
+      {
+        "AGE_group": "Late_Adulthood",
+        "subclasses": 26,
+        "rows": 292748,
+        "equal_subclass_mean": 0.02040414594609177,
+        "pooled_mean": 0.016570232781162098
+      }
+    ]
+  },
+  "cortex_composition_rows": [
+    26,
+    26,
+    26,
+    26,
+    26
+  ],
+  "published_MAG": {
+    "treatment": {
+      "rows": 837,
+      "nominal_p_lt_005": 28,
+      "adjusted_p_lt_005": 0,
+      "max_BH_difference": 3.6637359812630166e-15
+    },
+    "interaction": {
+      "rows": 837,
+      "nominal_p_lt_005": 46,
+      "adjusted_p_lt_005": 0,
+      "max_BH_difference": 2.886579864025407e-15
+    }
+  },
+  "runtime": {
+    "packaged_jar_sha256": "f6de052cc1666d6b8fee726a139a3d88d3a7c0f6df3dd76a496ade42ef0da972",
+    "r": "R version 4.6.2 (2026-10-29)",
+    "1.24.0": {
+      "source": "https://bioconductor.org/packages/3.14/bioc/src/contrib/Archive/variancePartition/variancePartition_1.24.0.tar.gz",
+      "source_sha256": "7cc3154dbf402d05c5916951f6574ec422d5f747a1c66bcf46b9f27f5b30be38",
+      "package_versions": {
+        "lme4": "2.0-1",
+        "limma": "3.68.1",
+        "variancePartition": "1.24.0",
+        "BiocParallel": "1.46.0",
+        "edgeR": "4.10.0"
+      }
+    },
+    "1.33.11": {
+      "source": "https://github.com/DiseaseNeuroGenomics/variancePartition/commit/697a51094134fc5d16c481bd6f5229c0a1b799d9",
+      "historical_lme4_source": "https://cran.r-project.org/src/contrib/Archive/lme4/lme4_1.1-35.1.tar.gz",
+      "lme4_source_sha256": "e4a411396f68bf93751dfd01c8cd431e2d4658340186c47d164ebb2b840afb5b",
+      "package_versions": {
+        "lme4": "1.1-35.1",
+        "limma": "3.68.1",
+        "variancePartition": "1.33.11",
+        "BiocParallel": "1.46.0"
+      }
+    }
+  },
+  "controls": {
+    "unsupported_formula_exit": 2,
+    "missing_library_exit": 3,
+    "withheld_partial_results": true,
+    "native_undefined_and_reordered_samples_test": true
+  },
+  "limitations": [
+    "PsychAD pseudobulk and composition input is controlled. The 1,295,294 gene-level fractions were checked from the public results. Supplementary Table 3 reports distinct crumblr effect estimates.",
+    "The Zenodo code deposit contains a transformed 837-MAG matrix and transcript counts. The raw MAG matrix used for Supplementary Table 4 is referenced under a personal Box path. Validation uses genuine trial transcript counts for voom and both study coefficient tests.",
+    "The 96-transcript count subset was selected by evenly spaced rank in deposited row order among transcripts nonzero in at least 70% of the 350 matched samples. Subsetting features changes library sizes and normalization.",
+    "On R 4.6.2, version 1.24.0 fails when its timing logger calls format(digits=0). Its documented quiet option runs the original fit without that message. Under 1.33.11, lme4 2.0.1 generated a migration warning that the original fitter treated as a failure; the validated library uses lme4 1.1-35.1."
+  ]
+}

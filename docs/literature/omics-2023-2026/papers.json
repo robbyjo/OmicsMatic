@@ -7892,6 +7892,27 @@
           "whole_tool_qualified": false,
           "historical_analysis_status": "Not rerun; prepared summary controls only. Training remains missing."
         }
+      },
+      {
+        "tool_id": "dreamlet",
+        "tool": "dreamlet",
+        "usage_context": "analysis-method-description",
+        "evidence_paragraph_sha256": "66cadcb23dd6db7ece0c5fe1382beb0ee5fa8b75676d0b173afc2c3d7c998a77",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13600940/ (section: Methods / Training of snTIMs / Genotype and gene expression quality control for TIM training / Gene expression quality control)",
+        "analysis_role": "Pseudobulk and precision-weighted analysis",
+        "use_summary": "Aggregated nuclei by individual and cell type and fitted precision-weighted expression models to obtain Pearson residuals for transcriptome-wide association analyses.",
+        "implementation_scope_note": "Original dreamlet workflow remains pending. The variancePartition command implements component models.",
+        "evidence_paragraph_index": 36,
+        "evidence_section": "Methods / Training of snTIMs / Genotype and gene expression quality control for TIM training / Gene expression quality control",
+        "matched_text": "dreamlet",
+        "version_reported_near_name": "unspecified",
+        "source_role_qualification": {
+          "record": "docs/literature/variancepartition/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null
       }
     ],
     "status": "extracted",
@@ -9229,18 +9250,23 @@
       {
         "tool_id": "variancepartition",
         "tool": "variancePartition",
-        "analysis_role": "Expression variance partitioning",
+        "analysis_role": "Variance explained by age",
         "evidence_section": "Methods / Quantification of variance in age",
         "evidence_paragraph_index": 67,
         "matched_text": "VariancePartition",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "1.33.11 for fitExtractVarPartModel",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "253e731993c45309c48cd37df7646647acd44003a4716711768a2497cd67c345",
-        "use_summary": "Expression variance partitioning.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13600939/ (section: Methods / Quantification of variance in age)"
+        "use_summary": "Estimated age-associated variance in subclass-specific cortical expression and normalized nucleus counts across four age groups. The expression analysis called dreamlet fitVarPart. The composition code fits log2(age + 1) to residuals from a covariate model.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13600939/ (section: Methods / Quantification of variance in age)",
+        "implementation_scope_note": "The fitted residual matrix and donor-level pseudobulk require PsychAD access. Public Supplementary Data 3 contains the original gene-level variance estimates.",
+        "source_role_qualification": {
+          "record": "docs/literature/variancepartition/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "voom",
@@ -9461,6 +9487,48 @@
           "77": "image-analysis-role",
           "78": "downstream-output-table-analysis"
         }
+      },
+      {
+        "tool_id": "dreamlet",
+        "tool": "dreamlet",
+        "usage_context": "analysis-method-description",
+        "evidence_paragraph_sha256": "1922ff2ddb2339613b9114846e87d7ab5844f76f82189e04ceea217d1eec6f1f",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13600939/ (section: Remodelling of the DLPFC across the lifespan)",
+        "analysis_role": "Pseudobulk and precision-weighted analysis",
+        "use_summary": "Aggregated donor-by-subclass pseudobulks and used voom processing, fitVarPart and differential expression models across age groups in the lifespan cortex atlas.",
+        "implementation_scope_note": "Original dreamlet workflow remains pending. The variancePartition command implements component models.",
+        "evidence_paragraph_index": 9,
+        "evidence_section": "Remodelling of the DLPFC across the lifespan",
+        "matched_text": "dreamlet",
+        "version_reported_near_name": "1.1.17",
+        "source_role_qualification": {
+          "record": "docs/literature/variancepartition/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null
+      },
+      {
+        "tool_id": "crumblr",
+        "tool": "crumblr",
+        "usage_context": "analysis-method-description",
+        "evidence_paragraph_sha256": "9aeee2b23e01f6c9999883b5efcd0a2f77da71e2ccc3e4d2dc035f4fa52a4ec6",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13600939/ (section: Age-related changes in nucleus composition)",
+        "analysis_role": "Cell composition modeling",
+        "use_summary": "Modeled subclass nucleus abundance across the lifespan after transforming counts and estimating precision weights. Used covariate-adjusted fits for age effects and within-age-group variance analysis.",
+        "implementation_scope_note": "Original crumblr transformation, precision weights and downstream composition models remain pending.",
+        "evidence_paragraph_index": 6,
+        "evidence_section": "Age-related changes in nucleus composition",
+        "matched_text": "crumblr",
+        "version_reported_near_name": "not specified in the named methods passages",
+        "source_role_qualification": {
+          "record": "docs/literature/variancepartition/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null
       }
     ],
     "status": "extracted",
@@ -10721,6 +10789,48 @@
         "use_summary": "Aligned paired-end single-nucleus RNA libraries to hg38 using the source's spaced name STAR solo, before genotype-based Vireo demultiplexing and aggregation of per-library count matrices.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13600946/ (section: Methods / Processing of snRNA-seq data / Alignment)",
         "implementation_scope_note": "This names the STARsolo workflow, rather than bulk STAR alignment. No STARsolo release, barcode design or UMI options are reported here. Pegasus and Scanpy carry out separate downstream processing; bulk STAR qualification does not supply this workflow."
+      },
+      {
+        "tool_id": "dreamlet",
+        "tool": "dreamlet",
+        "usage_context": "analysis-method-description",
+        "evidence_paragraph_sha256": "3efa679e20c1c873f68913de6c3f88e72d92698e17a934d4e8633e6001809634",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13600946/ (section: Cross-disorder variation of gene expression)",
+        "analysis_role": "Pseudobulk and precision-weighted analysis",
+        "use_summary": "Stacked subclass pseudobulk assays, partitioned gene-expression variance, tested differential expression across brain disorders and combined estimates across brain sources with meta_analysis.",
+        "implementation_scope_note": "Original dreamlet workflow remains pending. The variancePartition command implements component models.",
+        "evidence_paragraph_index": 16,
+        "evidence_section": "Cross-disorder variation of gene expression",
+        "matched_text": "dreamlet",
+        "version_reported_near_name": "not specified in the named methods passages",
+        "source_role_qualification": {
+          "record": "docs/literature/variancepartition/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null
+      },
+      {
+        "tool_id": "crumblr",
+        "tool": "crumblr",
+        "usage_context": "analysis-method-description",
+        "evidence_paragraph_sha256": "5461868b0ca8ccb650952901d43fb8ec83091ff2f5609a9c4509cfa5a42f951f",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13600946/ (section: Methods / Compositional variation analysis using crumblr)",
+        "analysis_role": "Cell composition modeling",
+        "use_summary": "Applied precision-weighted centered log-ratio compositional analysis to disease-associated shifts in cell fractions, evaluated replication and used fractions in mediation analyses.",
+        "implementation_scope_note": "Original crumblr transformation, precision weights and downstream composition models remain pending.",
+        "evidence_paragraph_index": 68,
+        "evidence_section": "Methods / Compositional variation analysis using crumblr",
+        "matched_text": "crumblr",
+        "version_reported_near_name": "not specified in the named methods passages",
+        "source_role_qualification": {
+          "record": "docs/literature/variancepartition/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null
       }
     ],
     "status": "extracted",
@@ -15123,18 +15233,23 @@
       {
         "tool_id": "variancepartition",
         "tool": "variancePartition",
-        "analysis_role": "Expression variance partitioning",
+        "analysis_role": "Repeated-measures differential abundance",
         "evidence_section": "Methods / Determining the effects of MDCF-2 supplementation on the abundances of WLZ-associated MAGs",
         "evidence_paragraph_index": 44,
         "matched_text": "variancePartition",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "1.24.0",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "c645934d216b11d3e203b5b981fa45598a4fac77587294f34b93efd0de4fc138",
-        "use_summary": "Expression variance partitioning.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10764277/ (section: Methods / Determining the effects of MDCF-2 supplementation on the abundances of WLZ-associated MAGs)"
+        "use_summary": "Used TMM normalization, voomWithDreamWeights and dream to estimate treatment and treatment-by-week effects on MAG abundance, with a participant random intercept. The authors used span 0.8 and tested both coefficients with BH adjustment.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10764277/ (section: Methods / Determining the effects of MDCF-2 supplementation on the abundances of WLZ-associated MAGs)",
+        "implementation_scope_note": "Supplementary Table 4 contains the original MAG statistics. The code deposit also includes VST MAGs, raw transcript counts and metadata. Its transcript counts exercise the model on different features.",
+        "source_role_qualification": {
+          "record": "docs/literature/variancepartition/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       }
     ],
     "status": "extracted",
@@ -40209,6 +40324,27 @@
             "section": "Methods / Topic modeling and pathway enrichment"
           }
         ]
+      },
+      {
+        "tool_id": "dreamlet",
+        "tool": "dreamlet",
+        "usage_context": "analysis-method-description",
+        "evidence_paragraph_sha256": "f86b5d6a2304f1a38e905819b6a465f9e1197da8c8e6efcd9e2cbd374f79a7d5",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649587/ (section: Methods / Pairwise DAR identification between different inflammation conditions)",
+        "analysis_role": "Pseudobulk and precision-weighted analysis",
+        "use_summary": "Aggregated intestinal chromatin-accessibility counts and fitted peak-by-cell-cluster models comparing inflammation conditions with age and sex covariates.",
+        "implementation_scope_note": "Original dreamlet workflow remains pending. The variancePartition command implements component models.",
+        "evidence_paragraph_index": 44,
+        "evidence_section": "Methods / Pairwise DAR identification between different inflammation conditions",
+        "matched_text": "dreamlet",
+        "version_reported_near_name": "0.99.6",
+        "source_role_qualification": {
+          "record": "docs/literature/variancepartition/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null
       }
     ],
     "status": "extracted",
@@ -46013,6 +46149,27 @@
         "use_summary": "Aligned paired-end single-nucleus RNA libraries to hg38 using the source's spaced name STAR solo, before Vireo 0.5.8 genotype demultiplexing and separate Pegasus/Scanpy processing of per-library counts.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649572/ (section: Methods / Sample selection and preprocessing)",
         "implementation_scope_note": "This is STARsolo alignment rather than a bulk STAR recipe. No STARsolo release, barcode/UMI design or complete command is given; Vireo's release must not be assigned to STARsolo, and donor demultiplexing remains a separate method."
+      },
+      {
+        "tool_id": "dreamlet",
+        "tool": "dreamlet",
+        "usage_context": "analysis-method-description",
+        "evidence_paragraph_sha256": "4a59f0364755a9fc3953c594e98a66066265463d7ba18c59019706c52fe83471",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649572/ (section: Methods / Sample selection and preprocessing / Normalization of gene expression)",
+        "analysis_role": "Pseudobulk and precision-weighted analysis",
+        "use_summary": "Aggregated reads by individual and cell type and fitted precision-weighted expression models to generate Pearson residuals for eQTL mapping.",
+        "implementation_scope_note": "Original dreamlet workflow remains pending. The variancePartition command implements component models.",
+        "evidence_paragraph_index": 33,
+        "evidence_section": "Methods / Sample selection and preprocessing / Normalization of gene expression",
+        "matched_text": "dreamlet",
+        "version_reported_near_name": "1.4.1",
+        "source_role_qualification": {
+          "record": "docs/literature/variancepartition/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null
       }
     ],
     "status": "extracted",

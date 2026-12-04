@@ -1,3 +1,17 @@
+# Variance partitioning and repeated-measures tests
+
+250 papers · 260 validated tool families (51 native, 209 upstream) · 2,625 reviewed observations · 186 pending observations · 201 missing labels.
+
+Native single-predictor fractions, variancePartition 1.33.11 mixed and weighted models, and the original 1.24.0 repeated-measures dream count workflow.
+
+**Warnings and required actions**
+
+Check the measurement scale and reference level before fitting. The original cortical raw pseudobulk requires access, and the nutrition archive provides transformed MAGs and raw transcript counts. Read stage warnings before interpretation.
+
+[Command and comparison results](../../variance-partition.md)
+
+---
+
 # PeptideProphet and ProteinProphet identification workflows
 
 250 papers · 259 validated tool families (51 native, 208 upstream) · 2,616 reviewed observations · 188 pending observations · 200 missing labels.
@@ -1460,6 +1474,8 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 
 | Tool | Papers | Current implementation | Scope and remaining work |
 | --- | ---: | --- | --- |
+| crumblr | 2 | missing | Original-runtime integration pending. See the independently reviewed study roles and distinguish these tools from variancePartition. |
+| dreamlet | 5 | missing | Original-runtime integration pending. See the independently reviewed study roles and distinguish these tools from variancePartition. |
 | ProteinProphet | 1 | upstream-adapter-validated | Original ProteinProphet infers protein groups from fitted peptide models and supports sequential and razor filtering. |
 | PeptideProphet | 2 | upstream-adapter-validated | Original PeptideProphet fits and filters MSFragger pepXML using separate or pooled models. |
 | MSFragger | 3 | missing | Original-runtime integration pending. See the source-reviewed proteomics workflows. |
@@ -1707,7 +1723,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | IRanges | 2 | method-overlap | Related native interval arithmetic exists; R IntegerRanges/Rle, grouping and package-specific metadata/recycling semantics require separate work. |
 | HyPhy | 2 | missing | Distinct named program identified during primary-text completeness review. Parent suite mentions, another program or resource format do not supply this implementation; source-specific integration and original validation pending. |
 | MapMyCells | 2 | missing | No validated equivalent workflow identified in the current source inventory. |
-| variancePartition | 2 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
+| variancePartition | 2 | upstream-adapter-validated | Native single-predictor fractions, variancePartition 1.33.11 mixed and weighted models, and the original 1.24.0 repeated-measures dream count workflow. |
 | Vireo | 2 | upstream-adapter-validated | Original Vireo 0.5.8 estimates donor and doublet probabilities from pooled allele counts, with a complete, partial or absent donor reference. Java exports its singlets with the original barcode suffixes. |
 | Palantir | 2 | upstream-adapter-validated | Original Palantir1.4.4/1.4.6 diffusion maps, trajectory and combined coordinate workflows with explicit float64 PCA/multiscale inputs, DataFrame versus coordinate-only AnnData interface, roots, terminal/waypoint policies, backend, scientific parameters and seeds. Native Java audits observed kernel equations, transition/eigenpair residuals, exact native multiscale coordinates, scaling, version-specific weights, Markov/absorption equations, projection, preclip entropy, original below0.01 clipping and complete TSV exports. Neighbors, ARPACK, RNG, graph/waypoint/root/terminal selection and trajectory fitting remain original upstream, not an independent refit. No expression normalization/HVG/PCA fitting, gene trends, unreported paper edition/options or whole-paper reproduction. P024 selects a maximum correlation over200 roots; P094 uses diffusion space upstream of scFates, not a demonstrated Palantir fate workflow. Read PALANTIR_WORKFLOW_DEVELOPMENT.md. |
 | snpAD | 2 | missing | Specific named workflow recovered from primary methods. GATK germline calling does not supply this distinct caller/model, platform or complete pipeline; integration and upstream validation remain pending. |

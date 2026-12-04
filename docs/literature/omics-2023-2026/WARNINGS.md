@@ -1,3 +1,17 @@
+# Variance partitioning and repeated-measures tests
+
+250 papers · 260 validated tool families (51 native, 209 upstream) · 2,625 reviewed observations · 186 pending observations · 201 missing labels.
+
+Native single-predictor fractions, variancePartition 1.33.11 mixed and weighted models, and the original 1.24.0 repeated-measures dream count workflow.
+
+**Warnings and required actions**
+
+Check the measurement scale and reference level before fitting. The original cortical raw pseudobulk requires access, and the nutrition archive provides transformed MAGs and raw transcript counts. Read stage warnings before interpretation.
+
+[Command and comparison results](../../variance-partition.md)
+
+---
+
 # PeptideProphet and ProteinProphet identification workflows
 
 250 papers · 259 validated tool families (51 native, 208 upstream) · 2,616 reviewed observations · 188 pending observations · 200 missing labels.

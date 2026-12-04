@@ -1,3 +1,17 @@
+# Variance partitioning and repeated-measures tests
+
+250 papers · 260 validated tool families (51 native, 209 upstream) · 2,625 reviewed observations · 186 pending observations · 201 missing labels.
+
+Native single-predictor fractions, variancePartition 1.33.11 mixed and weighted models, and the original 1.24.0 repeated-measures dream count workflow.
+
+**Warnings and required actions**
+
+Check the measurement scale and reference level before fitting. The original cortical raw pseudobulk requires access, and the nutrition archive provides transformed MAGs and raw transcript counts. Read stage warnings before interpretation.
+
+[Command and comparison results](../../variance-partition.md)
+
+---
+
 # PeptideProphet and ProteinProphet identification workflows
 
 250 papers · 259 validated tool families (51 native, 208 upstream) · 2,616 reviewed observations · 188 pending observations · 200 missing labels.
@@ -1823,6 +1837,7 @@ Nature · 2026-09-23 · [DOI](https://doi.org/10.1038/s41586-026-10836-6) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| dreamlet | Aggregated nuclei by individual and cell type and fitted precision-weighted expression models to obtain Pearson residuals for transcriptome-wide association analyses. | Methods / Training of snTIMs / Genotype and gene expression quality control for TIM training / Gene expression quality control |
 | FastQTL | Permutation-based molecular QTL mapping. | Methods / Training of snTIMs / Genotype and gene expression quality control for TIM training / Gene expression quality control |
 | FUMA | Used FUMA SNP2GENE/MAGMA to define previously known gene-trait associations alongside bulk DLPFC S-TWAS. The known set is their union after FDR correction across traits. Set gene type to all, custom MHC coordinates 28477797–33448354 and symmetric 50 kb windows after GRCh37 liftover. | Methods / Enrichment of novel genes |
 | KING | Genetic kinship and relatedness estimation. | Methods / I-TWAS and snGReX-PheWAS in MVP / MVP genotype quality control |
@@ -1869,6 +1884,8 @@ Nature · 2026-09-23 · [DOI](https://doi.org/10.1038/s41586-026-10271-7) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| crumblr | Modeled subclass nucleus abundance across the lifespan after transforming counts and estimating precision weights. Used covariate-adjusted fits for age effects and within-age-group variance analysis. | Age-related changes in nucleus composition |
+| dreamlet | Aggregated donor-by-subclass pseudobulks and used voom processing, fitVarPart and differential expression models across age groups in the lifespan cortex atlas. | Remodelling of the DLPFC across the lifespan |
 | BD FACSDiva | Collection during fluorescence-activated sorting of frozen-brain nuclei for downstream profiling. | Methods / FANS protocol and snRNA-seq hashing from frozen brain tissue |
 | BayesSpace | Loaded nine published spatial domain labels, averaged module PC1 within each sample and domain, then averaged the available sample means within each domain. | Methods / Validation of traDEG modules with spatial transcriptomics |
 | Enrichr | Gene-set enrichment. | Methods / Age-associated transcriptomic changes |
@@ -1885,7 +1902,7 @@ Nature · 2026-09-23 · [DOI](https://doi.org/10.1038/s41586-026-10271-7) · [Pr
 | scVI | Used scvi-tools 1.2.0 to transfer class and subclass annotations from an in-house reference cohort after multi-dataset snRNA-seq preprocessing. | Methods / Integrated analysis of lifespan replication dataset / Integration and annotation |
 | STARsolo | Aligned pooled multiplexed single-nucleus RNA-seq reads to hg38 using STARsolo 2.7.9a before genotype-based donor demultiplexing and concordance checks. | Methods / Preprocessing of the snRNA-seq dataset / Computational processing and demultiplexing |
 | UMAP | Produced an exploratory low-dimensional representation of the measured profiles. | Methods / Preprocessing of the snRNA-seq dataset / UMAP |
-| variancePartition | Expression variance partitioning. | Methods / Quantification of variance in age |
+| variancePartition | Estimated age-associated variance in subclass-specific cortical expression and normalized nucleus counts across four age groups. The expression analysis called dreamlet fitVarPart. The composition code fits log2(age + 1) to residuals from a covariate model. | Methods / Quantification of variance in age |
 | voom | Mean-variance weights for expression linear models. | Methods / Pseudobulk data aggregation and covariate selection |
 
 XML SHA-256: `d6e691fbafe8e1c42b7a5dbfab7d06ad9e456f833141e7d1b54c2cba9107b1cd`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -1930,6 +1947,8 @@ Nature · 2026-09-23 · [DOI](https://doi.org/10.1038/s41586-025-09573-z) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| crumblr | Applied precision-weighted centered log-ratio compositional analysis to disease-associated shifts in cell fractions, evaluated replication and used fractions in mediation analyses. | Methods / Compositional variation analysis using crumblr |
+| dreamlet | Stacked subclass pseudobulk assays, partitioned gene-expression variance, tested differential expression across brain disorders and combined estimates across brain sources with meta_analysis. | Cross-disorder variation of gene expression |
 | BD FACSDiva | FANS collection of frozen-brain nuclei for downstream profiling. | Methods / Isolation and FANS of nuclei from frozen brain specimens with hashing |
 | BCFtools | Merged study genotypes with GRCh38 v2a 1000 Genomes genotypes for ancestry assignment. PLINK 2 performed filtering, LD pruning and PCA. | Methods / Processing of genotypes |
 | Beagle | Estimated haplotypes across the selected MAPT/17q21.31 genotypes after PCA and three-cluster haplotype grouping; the source reports one burn-in and 23 phasing iterations. | Methods / MAPT locus haplotyping |
@@ -2194,7 +2213,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06838-3) · [Pr
 | MAFFT | Aligned concatenated nucleotide sequences of 142 core genes from 34 Bifidobacterium MAGs and 14 reference genomes with 7.313 before microseq trimming and IQ-TREE phylogenetic classification. | Methods / MAGs / MAG taxonomy |
 | MetaBAT2 | Metagenomic assembly binning and read-depth processing. | Methods / MAGs / Short-read shotgun sequencing |
 | Trim Galore | Removed adapters and low-quality sequence using TrimGalore 0.6.4 for shotgun microbial DNA and RNA. Discarded the entire paired observation if either mate was shorter than 50 bases for DNA or 100 bases for RNA; used separate pre/post FastQC checks. | Methods / MAGs / Short-read shotgun sequencing |
-| variancePartition | Expression variance partitioning. | Methods / Determining the effects of MDCF-2 supplementation on the abundances of WLZ-associated MAGs |
+| variancePartition | Used TMM normalization, voomWithDreamWeights and dream to estimate treatment and treatment-by-week effects on MAG abundance, with a participant random intercept. The authors used span 0.8 and tested both coefficients with BH adjustment. | Methods / Determining the effects of MDCF-2 supplementation on the abundances of WLZ-associated MAGs |
 
 XML SHA-256: `812e36432230a2cb9fdad7c98df03a2ab9131acdee41ba0847b8aa9c9aa312f7`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 
@@ -3281,6 +3300,7 @@ Nature Genetics · 2026-09-25 · [DOI](https://doi.org/10.1038/s41588-026-02755-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| dreamlet | Aggregated intestinal chromatin-accessibility counts and fitted peak-by-cell-cluster models comparing inflammation conditions with age and sex covariates. | Methods / Pairwise DAR identification between different inflammation conditions |
 | ArchR | ArchR created 500 bp tile and gene-score matrices, scored doublets after filtering at 5,000 fragments and TSS enrichment 6, and supported iterative LSI, clustering, RNA label transfer, pseudobulk peak calling, marker peaks, motif enrichment, footprints, peak-promoter coactivity and insertion counts for downstream caQTL mapping. | Methods / ScATAC data preprocessing and data analysis |
 | Cell Ranger | Aligned scATAC-seq reads with Cell Ranger ATAC; the paragraph points to a Supplementary Note for preprocessing details. | Methods / ScATAC data preprocessing and data analysis |
 | chromVAR | Reported per-cell chromVAR-style TF activity scores through ArchR addDeviationsMatrix after CisBP motif annotation with addMotifAnnotations and accessibility/GC-controlled background preparation with addBgdPeaks. Aggregated cells by type, location and inflammation and correlated integrated gene scores with TF activity; prioritized positive regulators and separately tested motif enrichment by a hypergeometric test. | Methods / TF motif enrichment |
@@ -3547,6 +3567,7 @@ Nature Genetics · 2026-09-23 · [DOI](https://doi.org/10.1038/s41588-026-02733-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| dreamlet | Aggregated reads by individual and cell type and fitted precision-weighted expression models to generate Pearson residuals for eQTL mapping. | Methods / Sample selection and preprocessing / Normalization of gene expression |
 | CAVIAR | Fine-mapping credible variants. | Methods / Sample selection and preprocessing / Fine-mapping of cis-eQTLs |
 | CellBender | Initially assessed ambient RNA and random barcode-swapping contamination with CellBender 0.4.0 and reported no significant ambient contamination; a separate SoupX analysis supported that assessment. | Methods / Sample selection and preprocessing |
 | coloc | Shared-signal colocalization analysis. | Methods / Sample selection and preprocessing / Colocalization of genetic signals from regulatory and disease risk variants |
