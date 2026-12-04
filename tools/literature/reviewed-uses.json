@@ -845,9 +845,19 @@
       "doi": "10.1038/s41586-024-08314-y",
       "tool_id": "umi-tools",
       "evidence_paragraph_sha256": "d86fe889bf7856122a191a6dbe3b46502b83898d6070445a1be0d05c76e0d79f",
-      "use_summary": "Counted unique molecular identifiers and deduplicated bulk RNA-seq reads before featureCounts gene quantification.",
-      "implementation_scope_note": "This named RNA/UMI workflow is not supplied by generic duplicate marking or FASTQ QC; exact upstream integration remains pending.",
-      "version_reported_near_name": "1.0.1"
+      "use_summary": "Counted UMIs and removed duplicate alignments in bulk human RNA-seq with UMI-tools 1.0.1. The authors then used featureCounts for gene expression.",
+      "implementation_scope_note": "Original BAM deduplication and UMI counting were compared against direct execution. The RNA-seq paper omits the UMI storage, network and paired-read settings. Its cohort count matrix has not been reproduced.",
+      "version_reported_near_name": "1.0.1",
+      "analysis_role": "Counting, deduplication and clustering of molecular identifiers",
+      "evidence_section": "Methods / Bulk RNA-seq analysis",
+      "evidence_paragraph_index": 40,
+      "matched_text": "umi_tools",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754113/ (section: Methods / Bulk RNA-seq analysis)",
+      "source_role_qualification": {
+        "record": "docs/literature/umi-tools/SOURCE-ROLES.json",
+        "reported_edition": "1.0.1",
+        "attribution": "study methods"
+      }
     },
     {
       "pmcid": "PMC11754113",
@@ -46769,6 +46779,24 @@
           "0.11.8"
         ],
         "attribution": "reviewed study methods"
+      }
+    },
+    {
+      "pmcid": "PMC13553295",
+      "doi": "10.1038/s41588-026-02714-8",
+      "tool_id": "umi-tools",
+      "analysis_role": "Counting, deduplication and clustering of molecular identifiers",
+      "use_summary": "Collapsed similar lineage barcodes in the pooled libraries across time points and cell lines, allowing at most three mismatches. The reference barcode list supported assignment of cells to lineages.",
+      "implementation_scope_note": "Native and original clustering are qualified on counted barcodes. Neither the article nor its supplementary methods identify the network rule or tie policy. The study's original pooled UMI-BC frequencies and assignments remain unverified.",
+      "evidence_section": "Methods / Single-cell lineage tracing",
+      "evidence_paragraph_index": 47,
+      "evidence_paragraph_sha256": "484121c484a018bbd57fb37c9e14246e9de716435039b5167502387eb4ba0345",
+      "matched_text": "UMI-tools",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553295/ (section: Methods / Single-cell lineage tracing)",
+      "source_role_qualification": {
+        "record": "docs/literature/umi-tools/SOURCE-ROLES.json",
+        "reported_edition": null,
+        "attribution": "study methods"
       }
     }
   ]

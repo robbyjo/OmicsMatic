@@ -1,0 +1,57 @@
+{
+  "checked_papers": 250,
+  "roles": {
+    "umi-tools": {
+      "P032": {
+        "pmcid": "PMC11754113",
+        "doi": "10.1038/s41586-024-08314-y",
+        "xml_sha256": "b69e9f3d24233ed51dabe954b63664dcbf8e15e7af5d419babb0018173e1ecb6",
+        "primary": {
+          "section": "Methods / Bulk RNA-seq analysis",
+          "paragraph_index": 40,
+          "matched_text": "umi_tools",
+          "paragraph_sha256": "d86fe889bf7856122a191a6dbe3b46502b83898d6070445a1be0d05c76e0d79f"
+        },
+        "use_summary": "Counted UMIs and removed duplicate alignments in bulk human RNA-seq with UMI-tools 1.0.1. The authors then used featureCounts for gene expression.",
+        "scope": "Original BAM deduplication and UMI counting were compared against direct execution. The RNA-seq paper omits the UMI storage, network and paired-read settings. Its cohort count matrix has not been reproduced.",
+        "version": "1.0.1"
+      },
+      "P134": {
+        "pmcid": "PMC13553295",
+        "doi": "10.1038/s41588-026-02714-8",
+        "xml_sha256": "6d2d8ed42a631cd6643f540253101197fc76f8b489be13e2a9e6c32a2ee99c8c",
+        "primary": {
+          "section": "Methods / Single-cell lineage tracing",
+          "paragraph_index": 47,
+          "matched_text": "UMI-tools",
+          "paragraph_sha256": "484121c484a018bbd57fb37c9e14246e9de716435039b5167502387eb4ba0345"
+        },
+        "use_summary": "Collapsed similar lineage barcodes in the pooled libraries across time points and cell lines, allowing at most three mismatches. The reference barcode list supported assignment of cells to lineages.",
+        "scope": "Native and original clustering are qualified on counted barcodes. Neither the article nor its supplementary methods identify the network rule or tie policy. The study's original pooled UMI-BC frequencies and assignments remain unverified.",
+        "version": null
+      }
+    }
+  },
+  "excluded_label_matches": {
+    "P073": {
+      "pmcid": "PMC11631754",
+      "doi": "10.1038/s41588-024-02019-8",
+      "xml_sha256": "1c5a9bc6f69280e434474ef1cb19729d0fb6bcbb8977c0daf6a68765553bdfe4",
+      "primary": {
+        "section": "Methods / Quantification of mRNA AS",
+        "paragraph_index": 36,
+        "matched_text": "UMItools",
+        "paragraph_sha256": "9f6c246887074018f9ce6843b74ec7bf793ec92d6333afe27f1e3cb73c305c53"
+      },
+      "reason": "STARsolo deduplication setting. The study did not attribute this operation to the UMI-tools executable."
+    }
+  },
+  "supplementary_evidence": {
+    "P134": {
+      "page": 12,
+      "file": "lineage-methods.pdf",
+      "sha256": "8073d2bc0d0d240bc47366df4926b678323b5a4c5070a814b5cea38a2b21d266",
+      "interpretation": "Supplementary Methods repeat the pooled UMI-BC grouping and mismatch threshold. The network algorithm is unspecified."
+    }
+  }
+}

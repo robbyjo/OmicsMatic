@@ -1,3 +1,17 @@
+# UMI counting and lineage barcode grouping
+
+250 papers · 241 validated tool families (46 native, 195 upstream) · 2,494 reviewed uses · 301 pending uses · 212 missing labels.
+
+Original UMI-tools 1.0.1 BAM deduplication and gene/cell counting, plus pooled barcode grouping by the original networks and native Java connected components.
+
+**Warnings and required actions**
+
+Use the UMI source and pair policies appropriate for the library. Inspect missing tags and both mate counts. The lineage paper reports at most three mismatches and leaves the network rule unspecified.
+
+[Command and comparison results](../../umi-tools.md)
+
+---
+
 # FastQC versions, raw reads and mapped alignments
 
 250 papers · 240 validated tool families (46 native, 194 upstream) · 2,493 reviewed uses · 302 pending uses · 213 missing labels.
@@ -1387,7 +1401,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | MultiQC | 2 | upstream-adapter-validated | MultiQC 1.35 aggregation of explicit FastQC ZIP/Cutadapt JSON inputs; exact sample naming and raw read totals checked across colliding original basenames; AI/version checks/uploads disabled |
 | RSeQC | 2 | missing | Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending. |
 | rtracklayer | 2 | upstream-adapter-validated | Qualified interval import and the track input to the pausing workflow. Smoothing, plots and upstream spike-in normalization are separate. Checked original split, reverse and absent mappings, plus the notebook join on public White study SNPs. The exact package version, historical chain bytes and the authors’ filtered input tables are unreported or unavailable. |
-| UMI-tools | 2 | missing | Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending. |
+| UMI-tools | 2 | upstream-adapter-validated | Original UMI-tools 1.0.1 BAM deduplication and gene/cell counting, plus pooled barcode grouping by the original networks and native Java connected components. |
 | NanoSeq | 2 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
 | ggtree | 2 | missing | Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending. |
 | MetaBAT2 | 2 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |

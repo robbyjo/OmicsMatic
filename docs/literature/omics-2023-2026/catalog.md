@@ -1,3 +1,17 @@
+# UMI counting and lineage barcode grouping
+
+250 papers · 241 validated tool families (46 native, 195 upstream) · 2,494 reviewed uses · 301 pending uses · 212 missing labels.
+
+Original UMI-tools 1.0.1 BAM deduplication and gene/cell counting, plus pooled barcode grouping by the original networks and native Java connected components.
+
+**Warnings and required actions**
+
+Use the UMI source and pair policies appropriate for the library. Inspect missing tags and both mate counts. The lineage paper reports at most three mismatches and leaves the network rule unspecified.
+
+[Command and comparison results](../../umi-tools.md)
+
+---
+
 # FastQC versions, raw reads and mapped alignments
 
 250 papers · 240 validated tool families (46 native, 194 upstream) · 2,493 reviewed uses · 302 pending uses · 213 missing labels.
@@ -1783,7 +1797,7 @@ Nature · 2024-12-11 · [DOI](https://doi.org/10.1038/s41586-024-08314-y) · [Pr
 | Seurat | Single-cell QC, normalization, integration, clustering or annotation. | Methods / Perturb-seq analysis |
 | souporcell | Ran souporcell_pipeline.py for each well using BAMs, barcodes and reference FASTA. Used shared_samples.py on output VCFs to match donors across wells. | Methods / Perturb-seq analysis |
 | STAR | Aligned adapter/quality-trimmed bulk RNA-seq reads to GRCh38 with STAR 2.7.10a before UMI-tools counting/deduplication and featureCounts quantification using GENCODE v41. | Methods / Bulk RNA-seq analysis |
-| UMI-tools | Counted unique molecular identifiers and deduplicated bulk RNA-seq reads before featureCounts gene quantification. | Methods / Bulk RNA-seq analysis |
+| UMI-tools | Counted UMIs and removed duplicate alignments in bulk human RNA-seq with UMI-tools 1.0.1. The authors then used featureCounts for gene expression. | Methods / Bulk RNA-seq analysis |
 
 XML SHA-256: `b69e9f3d24233ed51dabe954b63664dcbf8e15e7af5d419babb0018173e1ecb6`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 
@@ -3852,7 +3866,7 @@ Nature Genetics · 2026-08-26 · [DOI](https://doi.org/10.1038/s41588-026-02714-
 | ShortRead | Assessed each PLATE-seq sample's sequencing-data quality with the ShortRead package. | Methods / Drug perturbation assays |
 | Signac | Reported differential accessible peaks from logistic regression implemented in Signac in the Figure 5g analysis of lineage-associated states. | Results / Barcode lineage tracing reveals mutation-independent plasticity |
 | tximport | Used tximport with kallisto0.44.0 and biomaRt to quantify GRCh38 mRNA/ncRNA gene expression from drug-perturbed pancreatic-cell PLATE-seq libraries. | Methods / Drug perturbation assays |
-| UMI-tools | UMI counting and duplicate handling. | Methods / Single-cell lineage tracing |
+| UMI-tools | Collapsed similar lineage barcodes in the pooled libraries across time points and cell lines, allowing at most three mismatches. The reference barcode list supported assignment of cells to lineages. | Methods / Single-cell lineage tracing |
 | VIPER | Used Student’s t-test implemented in the VIPER package on normalized unperturbed GLS-versus-MOS cell-line expression profiles to construct a differential-expression signature; metaVIPER then converted that signature to protein activities. | Methods / TF overexpression assay (PLATE-seq) |
 
 XML SHA-256: `6d2d8ed42a631cd6643f540253101197fc76f8b489be13e2a9e6c32a2ee99c8c`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).

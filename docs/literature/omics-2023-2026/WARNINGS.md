@@ -1,3 +1,17 @@
+# UMI counting and lineage barcode grouping
+
+250 papers · 241 validated tool families (46 native, 195 upstream) · 2,494 reviewed uses · 301 pending uses · 212 missing labels.
+
+Original UMI-tools 1.0.1 BAM deduplication and gene/cell counting, plus pooled barcode grouping by the original networks and native Java connected components.
+
+**Warnings and required actions**
+
+Use the UMI source and pair policies appropriate for the library. Inspect missing tags and both mate counts. The lineage paper reports at most three mismatches and leaves the network rule unspecified.
+
+[Command and comparison results](../../umi-tools.md)
+
+---
+
 # FastQC versions, raw reads and mapped alignments
 
 250 papers · 240 validated tool families (46 native, 194 upstream) · 2,493 reviewed uses · 302 pending uses · 213 missing labels.

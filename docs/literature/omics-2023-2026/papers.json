@@ -13350,19 +13350,24 @@
       {
         "tool_id": "umi-tools",
         "tool": "UMI-tools",
-        "analysis_role": "UMI counting and duplicate handling",
+        "analysis_role": "Counting, deduplication and clustering of molecular identifiers",
         "evidence_section": "Methods / Bulk RNA-seq analysis",
         "evidence_paragraph_index": 40,
         "matched_text": "umi_tools",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "1.0.1",
-        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "d86fe889bf7856122a191a6dbe3b46502b83898d6070445a1be0d05c76e0d79f",
-        "use_summary": "Counted unique molecular identifiers and deduplicated bulk RNA-seq reads before featureCounts gene quantification.",
+        "use_summary": "Counted UMIs and removed duplicate alignments in bulk human RNA-seq with UMI-tools 1.0.1. The authors then used featureCounts for gene expression.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754113/ (section: Methods / Bulk RNA-seq analysis)",
-        "implementation_scope_note": "This named RNA/UMI workflow is not supplied by generic duplicate marking or FASTQ QC; exact upstream integration remains pending."
+        "implementation_scope_note": "Original BAM deduplication and UMI counting were compared against direct execution. The RNA-seq paper omits the UMI storage, network and paired-read settings. Its cohort count matrix has not been reproduced.",
+        "source_role_qualification": {
+          "record": "docs/literature/umi-tools/SOURCE-ROLES.json",
+          "reported_edition": "1.0.1",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "flowjo",
@@ -58074,18 +58079,24 @@
       {
         "tool_id": "umi-tools",
         "tool": "UMI-tools",
-        "analysis_role": "UMI counting and duplicate handling",
+        "analysis_role": "Counting, deduplication and clustering of molecular identifiers",
         "evidence_section": "Methods / Single-cell lineage tracing",
         "evidence_paragraph_index": 47,
         "matched_text": "UMI-tools",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "484121c484a018bbd57fb37c9e14246e9de716435039b5167502387eb4ba0345",
-        "use_summary": "UMI counting and duplicate handling.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553295/ (section: Methods / Single-cell lineage tracing)"
+        "use_summary": "Collapsed similar lineage barcodes in the pooled libraries across time points and cell lines, allowing at most three mismatches. The reference barcode list supported assignment of cells to lineages.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553295/ (section: Methods / Single-cell lineage tracing)",
+        "implementation_scope_note": "Native and original clustering are qualified on counted barcodes. Neither the article nor its supplementary methods identify the network rule or tie policy. The study's original pooled UMI-BC frequencies and assignments remain unverified.",
+        "source_role_qualification": {
+          "record": "docs/literature/umi-tools/SOURCE-ROLES.json",
+          "reported_edition": null,
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "viper",

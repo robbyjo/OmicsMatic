@@ -36051,18 +36051,26 @@
     "name": "UMI-tools",
     "pattern": "(?<![A-Za-z0-9_])(?:UMI[_ -]?tools)(?![A-Za-z0-9_])",
     "role": "UMI counting and duplicate handling",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/UmiToolsCli.java",
+    "coverage_note": "Original UMI-tools 1.0.1 BAM deduplication and gene/cell counting, plus pooled barcode grouping by the original networks and native Java connected components.",
     "paper_count": 2,
     "papers": [
       "P032",
       "P134"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/UmiToolsCli.java",
+    "implementation_scope": "Original UMI-tools 1.0.1 BAM deduplication and gene/cell counting, plus pooled barcode grouping by the original networks and native Java connected components.",
+    "validation_note": "Complete direct BAM record and gene or cell count comparisons, plus pooled native and upstream barcode partitions.",
+    "current_qualification": "docs/literature/umi-tools/QUALIFICATION.json",
+    "current_documentation": "docs/umi-tools.md",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "source_role_qualification": "docs/literature/umi-tools/SOURCE-ROLES.json",
+    "new_scoped_integration_credit": 1,
+    "new_upstream_family_credit": 1,
+    "new_native_family_credit": 0
   },
   {
     "id": "nanoseq",
