@@ -1,3 +1,17 @@
+# MetaboAnalyst protein abundance comparisons
+
+250 papers · 257 validated tool families (51 native, 206 upstream) · 2,616 reviewed observations · 188 pending observations · 202 missing labels.
+
+Native two-group protein t-tests and published-table threshold checks, with an upstream MetaboAnalyst workflow for imputation, normalization and release-specific test behavior.
+
+**Warnings and required actions**
+
+Record the variance assumption, missing-value policy and group labels. The mouse study's two thresholds disagree for SNAA. The prostate study's published p-values differ from Welch tests on its deposited normalized matrix.
+
+[Command and comparison results](../../metaboanalyst.md)
+
+---
+
 # Seqminer2 genotype preprocessing for the Meta-SAIGE benchmark
 
 250 papers · 256 validated tool families (51 native, 205 upstream) · 2,606 reviewed observations · 190 pending observations · 199 missing labels.
@@ -1519,7 +1533,7 @@ Nature · 2025-12-17 · [DOI](https://doi.org/10.1038/s41586-025-09887-y) · [Pr
 | Enrichr | Gene-set enrichment. | Methods / Astrocyte ribosome-associated mRNA isolation, RNA-seq and analysis |
 | Harmony | Harmony corrected batches after library normalization and log transformation. The retained dataset contained 230,620 nuclei from 35 samples for cell-type analysis. | Methods / snRNA-seq data analysis |
 | HTSeq | Used HT-seq 0.6.0 to determine RNA-seq read counts after STAR alignment to mouse mm10. Subsequent gene filtering and differential expression used separate expression criteria and edgeR. | Methods / Astrocyte ribosome-associated mRNA isolation, RNA-seq and analysis |
-| MetaboAnalyst | Metabolomic statistics and pathway analysis. | Methods / CCN1 co-immunoprecipitation / Proteomic data analysis |
+| MetaboAnalyst | Compared DIA-NN protein groups from CCN1 and control co-immunoprecipitates with unadjusted two-sided t-tests in MetaboAnalyst 6.0. The two reported significance thresholds select different proteins in Supplementary Data 5. | Methods / CCN1 co-immunoprecipitation / Proteomic data analysis |
 | NicheNet | Ligand-target communication modelling. | Methods / snRNA-seq data analysis |
 | Scrublet | Removed predicted doublets independently per sample, after mitochondrial/count and gene-prevalence QC; concatenation, normalization to 10000, logarithm and Harmony followed. | Methods / snRNA-seq data analysis |
 | Space Ranger | Processed manually annotated tissue spots and aligned mouse spinal-cord reads against mm10-2020-A. Loupe supplied the initial spot annotation. | Methods / Spatial transcriptomics analysis |
@@ -1964,6 +1978,9 @@ Nature · 2025-12-10 · [DOI](https://doi.org/10.1038/s41586-025-09853-8) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| PeptideProphet | Filtered peptide hits to 1% false discovery rate in the FragPipe workflow. | Methods / IP–MS |
+| MSFragger | Searched the human SwissProt database for proteins co-immunoprecipitating with CAAP1. The study specified 10 ppm precursor and 0.04 Da product mass tolerances and its digestion and modification rules. | Methods / IP–MS |
+| FragPipe | Used FragPipe 18.0 to run the search and postprocess spectra from the CAAP1 co-immunoprecipitation experiment. | Methods / IP–MS |
 | AlphaFold | Used predicted protein structures in the study's structural analysis. | Methods / AlphaFold3 multimer prediction |
 | BCFtools | Used SAMtools and BCFtools 1.13 for variant identification after aligning C. elegans reads. GATK subsequently genotyped the mapping SNPs. | Methods / EMS screening and whole-genome sequencing |
 | Bowtie 2 | Mapped reads to a combined repetitive and structural RNA reference. Unaligned reads were passed to STAR for alignment to the C. elegans genome. | Methods / RIP–seq |
@@ -2173,6 +2190,7 @@ Nature · 2026-09-09 · [DOI](https://doi.org/10.1038/s41586-026-10993-8) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| MSFragger | Searched human SwissProt using the collision-induced dissociation spectra collected in the experiment. | Methods / MS data acquisition and analysis from gel |
 | BD FACSDiva | FACSAria II fluorescence-based selection of astrocyte/PDX stable cell lines. | Methods / Stable cell line generation using lentiviral transduction for imaging |
 | AlphaFold | Used predicted protein structures in the study's structural analysis. | Methods / Downloading the AF2 v.4 dataset |
 | Cytoscape | Network visualization and analysis. | Methods / Software used |
@@ -4104,6 +4122,10 @@ Nature Genetics · 2025-11-05 · [DOI](https://doi.org/10.1038/s41588-025-02388-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| ProteinProphet | Mapped validated peptides to proteins in the reported 1% FDR workflow before label-free intensity analysis. | Methods / Mass spectrometry |
+| PeptideProphet | Statistically validated peptide identification results before protein inference in the reported 1% FDR workflow. | Methods / Mass spectrometry |
+| MSFragger | Searched the human UniProt sequence database within FragPipe using the reported default label-free quantification settings. | Methods / Mass spectrometry |
+| FragPipe | Used the FragPipe label-free quantification workflow with human UniProt, adding contaminants and decoys, to produce intensities for the downstream comparison. | Methods / Mass spectrometry |
 | AlphaFold | Used predicted protein structures in the study's structural analysis. | Methods / Structural modeling of AR–PTGES3 complexes |
 | BEDTools | The authors used BEDTools to exclude ENCODE blacklist intervals from alignments after mapping-quality filtering. | Methods / ChIP–seq data analyses |
 | Bowtie 2 | Aligned trimmed ATAC-seq reads to GRCh38decoy using very-sensitive mode and selected uniquely mapped alignments. | Methods / ATAC-seq data processing |
@@ -4118,7 +4140,7 @@ Nature Genetics · 2025-11-05 · [DOI](https://doi.org/10.1038/s41588-025-02388-
 | Integrative Genomics Viewer (IGV) | Obtained ChIP-seq visualization snapshots with IGV v2.19.1 from RPGC-normalized BigWig tracks generated by deepTools bamCoverage. | Methods / ChIP–seq data analyses |
 | MACS | Called ChIP peaks with MACS3 3.0.0 at Q-value 0.01. In a separate ATAC pipeline, called MACS2 2.2.5 BAMPE narrow peaks at q-value 0.05 with no model, bedGraph, keep-all duplicates and summits after Tn5 correction. | Methods / ChIP–seq data analyses |
 | MEME | Discovered motifs de novo in differentially accessible ATAC-seq peaks assigned to promoter/intergenic regions, then used Tomtom to annotate similarities to known JASPAR motifs. | Methods / ATAC-seq data processing / Over-representation analysis / TF binding analysis |
-| MetaboAnalyst | Metabolomic statistics and pathway analysis. | Methods / Mass spectrometry |
+| MetaboAnalyst | Compared FragPipe protein intensities between sgPTGES3 and control after filtering features with more than 50% missing values, KNN imputation, log transformation and normalization. The methods report two-sided Welch tests and raw p < 0.05, and jointly attribute statistics and visualization to RStudio and MetaboAnalyst 5.0. | Methods / Mass spectrometry |
 | Picard | Removed duplicates with MarkDuplicates 2.25.1 in one chromatin workflow. Another explicitly set REMOVE_DUPLICATES=true after SAMtools sorting. | Methods / ChIP–seq data analyses |
 | PyMOL | Performed structural alignments and figure rendering of experimental/AlphaFold3 AR-PTGES3 complex models with PyMOL. | Methods / Structural modeling of AR–PTGES3 complexes |
 | Rsubread | Used the Rsubread counting interface for uniquely mapped single-end RNA-seq exon-to-gene counts with junction reporting, and separately for paired-end ATAC counts over shared nonoverlapping peak regions. | Methods / RNA sequencing |

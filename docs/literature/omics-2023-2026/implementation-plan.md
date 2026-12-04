@@ -1,3 +1,17 @@
+# MetaboAnalyst protein abundance comparisons
+
+250 papers · 257 validated tool families (51 native, 206 upstream) · 2,616 reviewed observations · 188 pending observations · 202 missing labels.
+
+Native two-group protein t-tests and published-table threshold checks, with an upstream MetaboAnalyst workflow for imputation, normalization and release-specific test behavior.
+
+**Warnings and required actions**
+
+Record the variance assumption, missing-value policy and group labels. The mouse study's two thresholds disagree for SNAA. The prostate study's published p-values differ from Welch tests on its deposited normalized matrix.
+
+[Command and comparison results](../../metaboanalyst.md)
+
+---
+
 # Seqminer2 genotype preprocessing for the Meta-SAIGE benchmark
 
 250 papers · 256 validated tool families (51 native, 205 upstream) · 2,606 reviewed observations · 190 pending observations · 199 missing labels.
@@ -1432,6 +1446,10 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 
 | Tool | Papers | Current implementation | Scope and remaining work |
 | --- | ---: | --- | --- |
+| ProteinProphet | 1 | missing | Original-runtime integration pending. See the source-reviewed proteomics workflows. |
+| PeptideProphet | 2 | missing | Original-runtime integration pending. See the source-reviewed proteomics workflows. |
+| MSFragger | 3 | missing | Original-runtime integration pending. See the source-reviewed proteomics workflows. |
+| FragPipe | 2 | missing | Original-runtime integration pending. See the source-reviewed proteomics workflows. |
 | Seqminer2 | 1 | native-subset-validated | Native indexed VCF range extraction for biallelic hard calls, validated against seqminer 9.7. |
 | seqMINER | 1 | native-subset-validated | The native command performs this exact-ID coordinate join. Deposited gene lists from expression matrices qualify the lookup. The final differential gene lists, downstream profiles and seqMINER GUI are outside the comparison. |
 | popscle | 3 | validated-family-alias | The suite provides dsc-pileup and the validated demuxlet and freemuxlet workflows. Its name earns no additional integration-family credit. |
@@ -1663,7 +1681,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | BEAST | 2 | missing | Specific named workflow recovered from primary methods. GATK germline calling does not supply this distinct caller/model, platform or complete pipeline; integration and upstream validation remain pending. |
 | TreeAnnotator | 2 | missing | Specific named workflow recovered from primary methods. GATK germline calling does not supply this distinct caller/model, platform or complete pipeline; integration and upstream validation remain pending. |
 | MAPS | 2 | missing | The specific MAPS chromatin-contact pipeline and its AND/XOR/background model remain missing. |
-| MetaboAnalyst | 2 | missing | No equivalent workflow identified in the current source inventory. |
+| MetaboAnalyst | 2 | upstream-adapter-validated | Native two-group protein t-tests and published-table threshold checks, with an upstream MetaboAnalyst workflow for imputation, normalization and release-specific test behavior. |
 | ArchR | 3 | upstream-adapter-validated | ArchR creates scored human hg38 Arrow files with tile and gene-score matrices. Java filters scored cell metadata with the study-specific QC cutoffs and original per-sample doublet quota. |
 | pycisTopic | 2 | missing | Full pycisTopic orchestration, topic selection, consensus peaks and cell-state handling remain missing. |
 | souporcell | 2 | missing | The separate souporcell BAM-to-cluster pipeline and cross-well donor comparison remain pending. |

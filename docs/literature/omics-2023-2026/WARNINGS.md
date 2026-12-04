@@ -1,3 +1,17 @@
+# MetaboAnalyst protein abundance comparisons
+
+250 papers · 257 validated tool families (51 native, 206 upstream) · 2,616 reviewed observations · 188 pending observations · 202 missing labels.
+
+Native two-group protein t-tests and published-table threshold checks, with an upstream MetaboAnalyst workflow for imputation, normalization and release-specific test behavior.
+
+**Warnings and required actions**
+
+Record the variance assumption, missing-value policy and group labels. The mouse study's two thresholds disagree for SNAA. The prostate study's published p-values differ from Welch tests on its deposited normalized matrix.
+
+[Command and comparison results](../../metaboanalyst.md)
+
+---
+
 # Seqminer2 genotype preprocessing for the Meta-SAIGE benchmark
 
 250 papers · 256 validated tool families (51 native, 205 upstream) · 2,606 reviewed observations · 190 pending observations · 199 missing labels.

@@ -1,0 +1,195 @@
+{
+  "checked_papers": 250,
+  "roles": {
+    "metaboanalyst": {
+      "P005": {
+        "pmcid": "PMC12823418",
+        "doi": "10.1038/s41586-025-09887-y",
+        "xml_sha256": "e77488573a78e002932ba5dd67336204b01eed1e60235a00b4e57c442179e74e",
+        "role": "Exploratory mouse CCN1 co-immunoprecipitation protein abundance comparison",
+        "use_summary": "Compared DIA-NN protein groups from CCN1 and control co-immunoprecipitates with unadjusted two-sided t-tests in MetaboAnalyst 6.0. The two reported significance thresholds select different proteins in Supplementary Data 5.",
+        "scope": "The supplementary table contains published effects and raw p-values. Replicate-level DIA-NN intensities and the variance assumption were not supplied in that table.",
+        "version_reported": "6.0",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 73,
+            "section": "Methods / CCN1 co-immunoprecipitation / Proteomic data analysis",
+            "matched_text": "MetaboAnalyst",
+            "paragraph_sha256": "27236f8b6e4654da64472e0114a20dd45041b8a69d779cd2245bcca5e16b2ce0"
+          }
+        ]
+      },
+      "P133": {
+        "pmcid": "PMC12695660",
+        "doi": "10.1038/s41588-025-02388-8",
+        "xml_sha256": "f70438623e8599bd86e6c1b747ee584bd36e8afbc84d715badca1641edf29f25",
+        "role": "Two-group differential protein abundance in prostate cancer cells",
+        "use_summary": "Compared FragPipe protein intensities between sgPTGES3 and control after filtering features with more than 50% missing values, KNN imputation, log transformation and normalization. The methods report two-sided Welch tests and raw p < 0.05, and jointly attribute statistics and visualization to RStudio and MetaboAnalyst 5.0.",
+        "scope": "The authors’ code quantile-normalizes a processed matrix and applies Welch tests. The figure and normalized-matrix sheets allow an independent comparison. PRIDE provides numeric sample IDs, and the study does not specify KNN orientation.",
+        "version_reported": "5.0",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 29,
+            "section": "Methods / Mass spectrometry",
+            "matched_text": "MetaboAnalyst",
+            "paragraph_sha256": "977b932e4463c915150cdc272809613c2bc2899b16941a8dc9ae62d46e8a0f01"
+          }
+        ]
+      }
+    },
+    "fragpipe": {
+      "P027": {
+        "pmcid": "PMC12779559",
+        "doi": "10.1038/s41586-025-09853-8",
+        "xml_sha256": "5c7736fa8079efb345b09556dc4290f29b89ffc1ea02f7c7026616798b8c6fa1",
+        "role": "Proteomics workflow orchestration",
+        "use_summary": "Used FragPipe 18.0 to run the search and postprocess spectra from the CAAP1 co-immunoprecipitation experiment.",
+        "scope": "The MetaboAnalyst comparison starts downstream from this tool. Its own original-runtime integration is pending.",
+        "version_reported": "18.0",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 49,
+            "section": "Methods / IP–MS",
+            "matched_text": "FragPipe",
+            "paragraph_sha256": "37665a75df2e8b9ddc641b1d610fcc57e31dc0f2cc46912098cbeddfa491ccba"
+          }
+        ]
+      },
+      "P133": {
+        "pmcid": "PMC12695660",
+        "doi": "10.1038/s41588-025-02388-8",
+        "xml_sha256": "f70438623e8599bd86e6c1b747ee584bd36e8afbc84d715badca1641edf29f25",
+        "role": "Proteomics workflow orchestration",
+        "use_summary": "Used the FragPipe label-free quantification workflow with human UniProt, adding contaminants and decoys, to produce intensities for the downstream comparison.",
+        "scope": "The MetaboAnalyst comparison starts downstream from this tool. Its own original-runtime integration is pending.",
+        "version_reported": null,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 29,
+            "section": "Methods / Mass spectrometry",
+            "matched_text": "FragPipe",
+            "paragraph_sha256": "977b932e4463c915150cdc272809613c2bc2899b16941a8dc9ae62d46e8a0f01"
+          }
+        ]
+      }
+    },
+    "msfragger": {
+      "P027": {
+        "pmcid": "PMC12779559",
+        "doi": "10.1038/s41586-025-09853-8",
+        "xml_sha256": "5c7736fa8079efb345b09556dc4290f29b89ffc1ea02f7c7026616798b8c6fa1",
+        "role": "Tandem mass spectrum database search",
+        "use_summary": "Searched the human SwissProt database for proteins co-immunoprecipitating with CAAP1. The study specified 10 ppm precursor and 0.04 Da product mass tolerances and its digestion and modification rules.",
+        "scope": "The MetaboAnalyst comparison starts downstream from this tool. Its own original-runtime integration is pending.",
+        "version_reported": null,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 49,
+            "section": "Methods / IP–MS",
+            "matched_text": "MSFragger",
+            "paragraph_sha256": "37665a75df2e8b9ddc641b1d610fcc57e31dc0f2cc46912098cbeddfa491ccba"
+          }
+        ]
+      },
+      "P038": {
+        "pmcid": "PMC13581589",
+        "doi": "10.1038/s41586-026-10993-8",
+        "xml_sha256": "ccafee9b75be7412b12beb07f4a3ac0883682a5b40f0389d3c96f6f09d5e909a",
+        "role": "Tandem mass spectrum database search",
+        "use_summary": "Searched human SwissProt using the collision-induced dissociation spectra collected in the experiment.",
+        "scope": "The MetaboAnalyst comparison starts downstream from this tool. Its own original-runtime integration is pending.",
+        "version_reported": null,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 100,
+            "section": "Methods / MS data acquisition and analysis from gel",
+            "matched_text": "MSFragger",
+            "paragraph_sha256": "bc90f858b7a426ed534340f52ebc116c85ba02a49847c9193299fc57c80c7474"
+          }
+        ]
+      },
+      "P133": {
+        "pmcid": "PMC12695660",
+        "doi": "10.1038/s41588-025-02388-8",
+        "xml_sha256": "f70438623e8599bd86e6c1b747ee584bd36e8afbc84d715badca1641edf29f25",
+        "role": "Tandem mass spectrum database search",
+        "use_summary": "Searched the human UniProt sequence database within FragPipe using the reported default label-free quantification settings.",
+        "scope": "The MetaboAnalyst comparison starts downstream from this tool. Its own original-runtime integration is pending.",
+        "version_reported": null,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 29,
+            "section": "Methods / Mass spectrometry",
+            "matched_text": "MSFragger",
+            "paragraph_sha256": "977b932e4463c915150cdc272809613c2bc2899b16941a8dc9ae62d46e8a0f01"
+          }
+        ]
+      }
+    },
+    "peptideprophet": {
+      "P027": {
+        "pmcid": "PMC12779559",
+        "doi": "10.1038/s41586-025-09853-8",
+        "xml_sha256": "5c7736fa8079efb345b09556dc4290f29b89ffc1ea02f7c7026616798b8c6fa1",
+        "role": "Statistical validation of peptide identifications",
+        "use_summary": "Filtered peptide hits to 1% false discovery rate in the FragPipe workflow.",
+        "scope": "The MetaboAnalyst comparison starts downstream from this tool. Its own original-runtime integration is pending.",
+        "version_reported": null,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 49,
+            "section": "Methods / IP–MS",
+            "matched_text": "PeptideProphet",
+            "paragraph_sha256": "37665a75df2e8b9ddc641b1d610fcc57e31dc0f2cc46912098cbeddfa491ccba"
+          }
+        ]
+      },
+      "P133": {
+        "pmcid": "PMC12695660",
+        "doi": "10.1038/s41588-025-02388-8",
+        "xml_sha256": "f70438623e8599bd86e6c1b747ee584bd36e8afbc84d715badca1641edf29f25",
+        "role": "Statistical validation of peptide identifications",
+        "use_summary": "Statistically validated peptide identification results before protein inference in the reported 1% FDR workflow.",
+        "scope": "The MetaboAnalyst comparison starts downstream from this tool. Its own original-runtime integration is pending.",
+        "version_reported": null,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 29,
+            "section": "Methods / Mass spectrometry",
+            "matched_text": "PeptideProphet",
+            "paragraph_sha256": "977b932e4463c915150cdc272809613c2bc2899b16941a8dc9ae62d46e8a0f01"
+          }
+        ]
+      }
+    },
+    "proteinprophet": {
+      "P133": {
+        "pmcid": "PMC12695660",
+        "doi": "10.1038/s41588-025-02388-8",
+        "xml_sha256": "f70438623e8599bd86e6c1b747ee584bd36e8afbc84d715badca1641edf29f25",
+        "role": "Protein inference from identified peptides",
+        "use_summary": "Mapped validated peptides to proteins in the reported 1% FDR workflow before label-free intensity analysis.",
+        "scope": "The MetaboAnalyst comparison starts downstream from this tool. Its own original-runtime integration is pending.",
+        "version_reported": null,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 29,
+            "section": "Methods / Mass spectrometry",
+            "matched_text": "ProteinProphet",
+            "paragraph_sha256": "977b932e4463c915150cdc272809613c2bc2899b16941a8dc9ae62d46e8a0f01"
+          }
+        ]
+      }
+    }
+  },
+  "author_code_dependencies": [
+    {
+      "paper_id": "P133",
+      "name": "aroma.light",
+      "function": "normalizeQuantile",
+      "scope": "Explicit call in analysis code, used by the workflow for quantile normalization.",
+      "url": "https://github.com/haolongli87/ptges3_resources/blob/3aeb503348e52b1f0b88d47839427380250c0ea5/masspec_post_process_sgPTGES3/scripts/01_prepare_data.R",
+      "sha256": "ce7f761c8614dabda75528726770ffd6ce6613c2c908122d6c705d665bfce2f8"
+    }
+  ]
+}

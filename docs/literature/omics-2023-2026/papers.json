@@ -1746,18 +1746,23 @@
       {
         "tool_id": "metaboanalyst",
         "tool": "MetaboAnalyst",
-        "analysis_role": "Metabolomic statistics and pathway analysis",
+        "analysis_role": "Exploratory mouse CCN1 co-immunoprecipitation protein abundance comparison",
         "evidence_section": "Methods / CCN1 co-immunoprecipitation / Proteomic data analysis",
         "evidence_paragraph_index": 73,
         "matched_text": "MetaboAnalyst",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "6.0",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "27236f8b6e4654da64472e0114a20dd45041b8a69d779cd2245bcca5e16b2ce0",
-        "use_summary": "Metabolomic statistics and pathway analysis.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823418/ (section: Methods / CCN1 co-immunoprecipitation / Proteomic data analysis)"
+        "use_summary": "Compared DIA-NN protein groups from CCN1 and control co-immunoprecipitates with unadjusted two-sided t-tests in MetaboAnalyst 6.0. The two reported significance thresholds select different proteins in Supplementary Data 5.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823418/ (section: Methods / CCN1 co-immunoprecipitation / Proteomic data analysis)",
+        "implementation_scope_note": "The supplementary table contains published effects and raw p-values. Replicate-level DIA-NN intensities and the variance assumption were not supplied in that table.",
+        "source_role_qualification": {
+          "record": "docs/literature/metaboanalyst-proteomics/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "nichenet",
@@ -11750,6 +11755,69 @@
         },
         "implementation_scope_note": "The factorial model and its Tukey contrasts must be specified for each panel.",
         "supporting_evidence": []
+      },
+      {
+        "tool_id": "fragpipe",
+        "tool": "FragPipe",
+        "usage_context": "analysis-method-description",
+        "evidence_paragraph_sha256": "37665a75df2e8b9ddc641b1d610fcc57e31dc0f2cc46912098cbeddfa491ccba",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12779559/ (section: Methods / IP–MS)",
+        "analysis_role": "Proteomics workflow orchestration",
+        "use_summary": "Used FragPipe 18.0 to run the search and postprocess spectra from the CAAP1 co-immunoprecipitation experiment.",
+        "implementation_scope_note": "The MetaboAnalyst comparison starts downstream from this tool. Its own original-runtime integration is pending.",
+        "evidence_paragraph_index": 49,
+        "evidence_section": "Methods / IP–MS",
+        "matched_text": "FragPipe",
+        "version_reported_near_name": "18.0",
+        "source_role_qualification": {
+          "record": "docs/literature/metaboanalyst-proteomics/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null
+      },
+      {
+        "tool_id": "msfragger",
+        "tool": "MSFragger",
+        "usage_context": "analysis-method-description",
+        "evidence_paragraph_sha256": "37665a75df2e8b9ddc641b1d610fcc57e31dc0f2cc46912098cbeddfa491ccba",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12779559/ (section: Methods / IP–MS)",
+        "analysis_role": "Tandem mass spectrum database search",
+        "use_summary": "Searched the human SwissProt database for proteins co-immunoprecipitating with CAAP1. The study specified 10 ppm precursor and 0.04 Da product mass tolerances and its digestion and modification rules.",
+        "implementation_scope_note": "The MetaboAnalyst comparison starts downstream from this tool. Its own original-runtime integration is pending.",
+        "evidence_paragraph_index": 49,
+        "evidence_section": "Methods / IP–MS",
+        "matched_text": "MSFragger",
+        "version_reported_near_name": null,
+        "source_role_qualification": {
+          "record": "docs/literature/metaboanalyst-proteomics/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null
+      },
+      {
+        "tool_id": "peptideprophet",
+        "tool": "PeptideProphet",
+        "usage_context": "analysis-method-description",
+        "evidence_paragraph_sha256": "37665a75df2e8b9ddc641b1d610fcc57e31dc0f2cc46912098cbeddfa491ccba",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12779559/ (section: Methods / IP–MS)",
+        "analysis_role": "Statistical validation of peptide identifications",
+        "use_summary": "Filtered peptide hits to 1% false discovery rate in the FragPipe workflow.",
+        "implementation_scope_note": "The MetaboAnalyst comparison starts downstream from this tool. Its own original-runtime integration is pending.",
+        "evidence_paragraph_index": 49,
+        "evidence_section": "Methods / IP–MS",
+        "matched_text": "PeptideProphet",
+        "version_reported_near_name": null,
+        "source_role_qualification": {
+          "record": "docs/literature/metaboanalyst-proteomics/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null
       }
     ],
     "status": "extracted",
@@ -15268,6 +15336,27 @@
         },
         "implementation_scope_note": "Retain the distinction between regions of interest and biological replicates. The outlier procedure and its settings affect downstream tests.",
         "supporting_evidence": []
+      },
+      {
+        "tool_id": "msfragger",
+        "tool": "MSFragger",
+        "usage_context": "analysis-method-description",
+        "evidence_paragraph_sha256": "bc90f858b7a426ed534340f52ebc116c85ba02a49847c9193299fc57c80c7474",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13581589/ (section: Methods / MS data acquisition and analysis from gel)",
+        "analysis_role": "Tandem mass spectrum database search",
+        "use_summary": "Searched human SwissProt using the collision-induced dissociation spectra collected in the experiment.",
+        "implementation_scope_note": "The MetaboAnalyst comparison starts downstream from this tool. Its own original-runtime integration is pending.",
+        "evidence_paragraph_index": 100,
+        "evidence_section": "Methods / MS data acquisition and analysis from gel",
+        "matched_text": "MSFragger",
+        "version_reported_near_name": null,
+        "source_role_qualification": {
+          "record": "docs/literature/metaboanalyst-proteomics/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null
       }
     ],
     "status": "extracted",
@@ -57789,18 +57878,23 @@
       {
         "tool_id": "metaboanalyst",
         "tool": "MetaboAnalyst",
-        "analysis_role": "Metabolomic statistics and pathway analysis",
+        "analysis_role": "Two-group differential protein abundance in prostate cancer cells",
         "evidence_section": "Methods / Mass spectrometry",
         "evidence_paragraph_index": 29,
         "matched_text": "MetaboAnalyst",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "5.0",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "977b932e4463c915150cdc272809613c2bc2899b16941a8dc9ae62d46e8a0f01",
-        "use_summary": "Metabolomic statistics and pathway analysis.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695660/ (section: Methods / Mass spectrometry)"
+        "use_summary": "Compared FragPipe protein intensities between sgPTGES3 and control after filtering features with more than 50% missing values, KNN imputation, log transformation and normalization. The methods report two-sided Welch tests and raw p < 0.05, and jointly attribute statistics and visualization to RStudio and MetaboAnalyst 5.0.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695660/ (section: Methods / Mass spectrometry)",
+        "implementation_scope_note": "The authors’ code quantile-normalizes a processed matrix and applies Welch tests. The figure and normalized-matrix sheets allow an independent comparison. PRIDE provides numeric sample IDs, and the study does not specify KNN orientation.",
+        "source_role_qualification": {
+          "record": "docs/literature/metaboanalyst-proteomics/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "picard",
@@ -58085,6 +58179,90 @@
         "use_summary": "Aligned single-end QuantSeq RNA reads to GRCh38decoy with STAR 2.7.1a and GENCODE 30, specifying Basic two-pass mapping, coordinate-sorted BAM, retained unmapped reads, unique MAPQ50, sjdbOverhang65 and chimSegmentMin12.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695660/ (section: Methods / RNA sequencing)",
         "implementation_scope_note": "Rsubread performed the separately parameterized exon/gene/junction counting. The source option string has adjacent formatting without separators; retain its declared settings without claiming an exact runnable reconstruction. Current bulk two-pass support does not qualify the legacy chimeric configuration or the downstream DESeq2 workflow."
+      },
+      {
+        "tool_id": "fragpipe",
+        "tool": "FragPipe",
+        "usage_context": "analysis-method-description",
+        "evidence_paragraph_sha256": "977b932e4463c915150cdc272809613c2bc2899b16941a8dc9ae62d46e8a0f01",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695660/ (section: Methods / Mass spectrometry)",
+        "analysis_role": "Proteomics workflow orchestration",
+        "use_summary": "Used the FragPipe label-free quantification workflow with human UniProt, adding contaminants and decoys, to produce intensities for the downstream comparison.",
+        "implementation_scope_note": "The MetaboAnalyst comparison starts downstream from this tool. Its own original-runtime integration is pending.",
+        "evidence_paragraph_index": 29,
+        "evidence_section": "Methods / Mass spectrometry",
+        "matched_text": "FragPipe",
+        "version_reported_near_name": null,
+        "source_role_qualification": {
+          "record": "docs/literature/metaboanalyst-proteomics/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null
+      },
+      {
+        "tool_id": "msfragger",
+        "tool": "MSFragger",
+        "usage_context": "analysis-method-description",
+        "evidence_paragraph_sha256": "977b932e4463c915150cdc272809613c2bc2899b16941a8dc9ae62d46e8a0f01",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695660/ (section: Methods / Mass spectrometry)",
+        "analysis_role": "Tandem mass spectrum database search",
+        "use_summary": "Searched the human UniProt sequence database within FragPipe using the reported default label-free quantification settings.",
+        "implementation_scope_note": "The MetaboAnalyst comparison starts downstream from this tool. Its own original-runtime integration is pending.",
+        "evidence_paragraph_index": 29,
+        "evidence_section": "Methods / Mass spectrometry",
+        "matched_text": "MSFragger",
+        "version_reported_near_name": null,
+        "source_role_qualification": {
+          "record": "docs/literature/metaboanalyst-proteomics/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null
+      },
+      {
+        "tool_id": "peptideprophet",
+        "tool": "PeptideProphet",
+        "usage_context": "analysis-method-description",
+        "evidence_paragraph_sha256": "977b932e4463c915150cdc272809613c2bc2899b16941a8dc9ae62d46e8a0f01",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695660/ (section: Methods / Mass spectrometry)",
+        "analysis_role": "Statistical validation of peptide identifications",
+        "use_summary": "Statistically validated peptide identification results before protein inference in the reported 1% FDR workflow.",
+        "implementation_scope_note": "The MetaboAnalyst comparison starts downstream from this tool. Its own original-runtime integration is pending.",
+        "evidence_paragraph_index": 29,
+        "evidence_section": "Methods / Mass spectrometry",
+        "matched_text": "PeptideProphet",
+        "version_reported_near_name": null,
+        "source_role_qualification": {
+          "record": "docs/literature/metaboanalyst-proteomics/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null
+      },
+      {
+        "tool_id": "proteinprophet",
+        "tool": "ProteinProphet",
+        "usage_context": "analysis-method-description",
+        "evidence_paragraph_sha256": "977b932e4463c915150cdc272809613c2bc2899b16941a8dc9ae62d46e8a0f01",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695660/ (section: Methods / Mass spectrometry)",
+        "analysis_role": "Protein inference from identified peptides",
+        "use_summary": "Mapped validated peptides to proteins in the reported 1% FDR workflow before label-free intensity analysis.",
+        "implementation_scope_note": "The MetaboAnalyst comparison starts downstream from this tool. Its own original-runtime integration is pending.",
+        "evidence_paragraph_index": 29,
+        "evidence_section": "Methods / Mass spectrometry",
+        "matched_text": "ProteinProphet",
+        "version_reported_near_name": null,
+        "source_role_qualification": {
+          "record": "docs/literature/metaboanalyst-proteomics/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null
       }
     ],
     "status": "extracted",
