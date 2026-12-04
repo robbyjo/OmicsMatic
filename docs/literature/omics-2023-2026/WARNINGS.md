@@ -1,3 +1,17 @@
+# tradeSeq gene expression along developmental lineages and spatial axes
+
+250 papers · 252 validated tool families (49 native, 203 upstream) · 2,600 reviewed observations · 194 pending observations · 201 missing labels.
+
+Original tradeSeq 1.16.0 and 1.0.1 trajectory and receiver-signal association tests, original smoothers, and native Java filtering using the developmental atlas notebooks.
+
+**Warnings and required actions**
+
+Supply gene-filtered counts and matching lineage weights or receiver scores. Check unavailable statistics and convergence. The released epididymis table yields 338 genes where the saved notebook reports 485.
+
+[Command and comparison results](../../tradeseq.md)
+
+---
+
 # Mouse methylation-array quality, normalization and copy number
 
 250 papers · 251 validated tool families (49 native, 202 upstream) · 2,598 reviewed observations · 196 pending observations · 202 missing labels.

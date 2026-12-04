@@ -1,3 +1,17 @@
+# tradeSeq gene expression along developmental lineages and spatial axes
+
+250 papers · 252 validated tool families (49 native, 203 upstream) · 2,600 reviewed observations · 194 pending observations · 201 missing labels.
+
+Original tradeSeq 1.16.0 and 1.0.1 trajectory and receiver-signal association tests, original smoothers, and native Java filtering using the developmental atlas notebooks.
+
+**Warnings and required actions**
+
+Supply gene-filtered counts and matching lineage weights or receiver scores. Check unavailable statistics and convergence. The released epididymis table yields 338 genes where the saved notebook reports 485.
+
+[Command and comparison results](../../tradeseq.md)
+
+---
+
 # Mouse methylation-array quality, normalization and copy number
 
 250 papers · 251 validated tool families (49 native, 202 upstream) · 2,598 reviewed observations · 196 pending observations · 202 missing labels.
@@ -1595,7 +1609,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | ArchR | 3 | upstream-adapter-validated | ArchR creates scored human hg38 Arrow files with tile and gene-score matrices. Java filters scored cell metadata with the study-specific QC cutoffs and original per-sample doublet quota. |
 | pycisTopic | 2 | missing | Full pycisTopic orchestration, topic selection, consensus peaks and cell-state handling remain missing. |
 | souporcell | 2 | missing | The separate souporcell BAM-to-cluster pipeline and cross-well donor comparison remain pending. |
-| tradeSeq | 2 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
+| tradeSeq | 2 | upstream-adapter-validated | Original tradeSeq 1.16.0 and 1.0.1 trajectory and receiver-signal association tests, original smoothers, and native Java filtering using the developmental atlas notebooks. |
 | Tangram | 2 | missing | No equivalent workflow identified in the current source inventory. |
 | OmniPath | 2 | missing | Primary P010 uses OmniPath through Squidpy; this resource use does not establish standalone CellPhoneDB, OmniPath client or generic Java interaction parity. |
 | APBS | 2 | upstream-adapter-validated | Validated development original APBS3.5.0 solver via apbs-tools in apbs-workflow-candidate-3 (SHA-256 begins b1c26fa4),plus typed original PDB2PQR3.8.0 preparation and actual PyMOL3.1.0 potential-surface. Windows x86_64 prepares/solves;Linux Java in WSL renders. Every potential node,grid and raw energy is audited;raw total energy includes self-energy and is NOT solvation/binding free energy. Source-PQR zero radii remain. Explicit units,protonation,force field,grid,model,radius policy and ramp are required. Analysis never installs;missing,changed or forbidden dependencies skip3 with recovery;input/process/audit failures return2 and quarantine partials. Native electrostatic-grid needs only Java. Original DX long-token exponent truncation is prevented by canonical short float32 delivery with a complete exact float32 field hash;raw DX retained. Read APBS_WORKFLOWS.md,PDB2PQR_WORKFLOWS.md,POTENTIAL_SURFACE_WORKFLOWS.md and APBS_SOURCE_REVIEW.md. Historical/paper-specific reconstruction remains open;canonical a104 is unchanged. |

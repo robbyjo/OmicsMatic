@@ -1,3 +1,17 @@
+# tradeSeq gene expression along developmental lineages and spatial axes
+
+250 papers · 252 validated tool families (49 native, 203 upstream) · 2,600 reviewed observations · 194 pending observations · 201 missing labels.
+
+Original tradeSeq 1.16.0 and 1.0.1 trajectory and receiver-signal association tests, original smoothers, and native Java filtering using the developmental atlas notebooks.
+
+**Warnings and required actions**
+
+Supply gene-filtered counts and matching lineage weights or receiver scores. Check unavailable statistics and convergence. The released epididymis table yields 338 genes where the saved notebook reports 485.
+
+[Command and comparison results](../../tradeseq.md)
+
+---
+
 # Mouse methylation-array quality, normalization and copy number
 
 250 papers · 251 validated tool families (49 native, 202 upstream) · 2,598 reviewed observations · 196 pending observations · 202 missing labels.
@@ -1525,7 +1539,7 @@ Nature · 2025-12-17 · [DOI](https://doi.org/10.1038/s41586-025-09875-2) · [Pr
 | Space Ranger | Aligned the Visium barcode grid to each human H&E capture image and classified spots as tissue or background. The resulting abundance matrix went to Squidpy. | Methods / Analysis of 10x Visium data / Per-library analyses |
 | Squidpy | Spatial neighborhood and expression analysis. | Methods / Analysis of 10x Visium data / Per-library analyses |
 | STARsolo | Aligned each single-cell RNA-seq library to human GRCh38 2020-A and generated initial mRNA quantification/QC with default STARsolo, before CellBender ambient-RNA subtraction, Souporcell donor assignment and Scrublet doublet calling. | Methods / Analysis of scRNA-seq data / Per-library analyses |
-| tradeSeq | Trajectory-dependent differential expression. | Methods / Analysis of scRNA-seq data / Trajectory inference and differential expression along trajectories |
+| tradeSeq | Fit gene-expression GAMs to Slingshot pseudotimes and lineage weights during duct emergence and to measured or imputed anatomical axes. Tested association within lineages and selected tissue-specific spatial genes. | Methods / Analysis of scRNA-seq data / Trajectory inference and differential expression along trajectories |
 | UMAP | Produced an exploratory low-dimensional representation of the measured profiles. | Methods / Analysis of scRNA-seq data / Per-library analyses |
 
 XML SHA-256: `792ff0b362991b7300468688b3d8e83c611b8c0848de179549300764e829fd0a`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -3235,7 +3249,7 @@ Nature Genetics · 2026-09-24 · [DOI](https://doi.org/10.1038/s41588-026-02748-
 | Space Ranger | The article attributes Visium read processing to Space Ranger. It used normalized raw counts for GWAS enrichment and restricted denoised counts to neighborhood graphs and spot clustering. | Methods / Visium and Stereo-seq sample preparation and data analysis |
 | Squidpy | Spatial neighborhood and expression analysis. | Methods / Spatial codes analysis |
 | Tangram | Mapping single-cell expression to spatial measurements. | Methods / Visium and Stereo-seq sample preparation and data analysis |
-| tradeSeq | Trajectory-dependent differential expression. | Methods / Visium and Stereo-seq sample preparation and data analysis |
+| tradeSeq | The modified COMMOT routine used tradeSeq to fit counts against receiver signals, test individual genes and obtain scaled smoothers. The authors used those curves to identify positive gene activation across samples. | Methods / Visium and Stereo-seq sample preparation and data analysis |
 | UMAP | Produced an exploratory low-dimensional representation of the measured profiles. | Methods / Developmental trajectory inference from scRNA-seq data |
 | COMMOT | Applied COMMOT across the spatial datasets to infer signaling pathways and obtain pathway-associated gene activations. The described target analysis uses tradeSeq associationTest and fitted smooth expression curves, retains positive associations, selects50 gene–pathway activations per sample, removes genes contributing to the pathway score, and retains the largest association per pathway–gene pair across samples. | Methods / Visium and Stereo-seq sample preparation and data analysis |
 | Palantir | Used Palantir to obtain a multiscale diffusion space after PCA of the count-matrix subset containing1,500 highly variable genes, then generated an embedding from that space. The described principal trees and cell pseudotime were fitted downstream with scFates. | Methods / Developmental trajectory inference from scRNA-seq data |

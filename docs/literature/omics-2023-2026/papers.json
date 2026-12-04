@@ -3249,18 +3249,23 @@
       {
         "tool_id": "tradeseq",
         "tool": "tradeSeq",
-        "analysis_role": "Trajectory-dependent differential expression",
+        "analysis_role": "Trajectory and spatial-axis gene expression associations",
         "evidence_section": "Methods / Analysis of scRNA-seq data / Trajectory inference and differential expression along trajectories",
         "evidence_paragraph_index": 80,
         "matched_text": "TradeSeq",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "3fbb22910a2949b4faa22ec5fc9d75705dde7423d482284272ecae19f540f91f",
-        "use_summary": "Trajectory-dependent differential expression.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12893920/ (section: Methods / Analysis of scRNA-seq data / Trajectory inference and differential expression along trajectories)"
+        "use_summary": "Fit gene-expression GAMs to Slingshot pseudotimes and lineage weights during duct emergence and to measured or imputed anatomical axes. Tested association within lineages and selected tissue-specific spatial genes.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12893920/ (section: Methods / Analysis of scRNA-seq data / Trajectory inference and differential expression along trajectories)",
+        "implementation_scope_note": "Three-lineage association and atlas-specific spatial selections from the archived notebooks. The notebook filters and deposited tables disagree for some results. The paper does not specify the installed tradeSeq edition.",
+        "source_role_qualification": {
+          "record": "docs/literature/tradeseq-studies/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "umap",
@@ -41143,18 +41148,23 @@
       {
         "tool_id": "tradeseq",
         "tool": "tradeSeq",
-        "analysis_role": "Trajectory-dependent differential expression",
+        "analysis_role": "Gene associations with incoming spatial pathway signals",
         "evidence_section": "Methods / Visium and Stereo-seq sample preparation and data analysis",
         "evidence_paragraph_index": 30,
         "matched_text": "tradeSeq",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "ce20a8a20782741dc47d580a5b267b40dc16e3ad3865c0d8302c02e2f7b9eb55",
-        "use_summary": "Trajectory-dependent differential expression.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649600/ (section: Methods / Visium and Stereo-seq sample preparation and data analysis)"
+        "use_summary": "The modified COMMOT routine used tradeSeq to fit counts against receiver signals, test individual genes and obtain scaled smoothers. The authors used those curves to identify positive gene activation across samples.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649600/ (section: Methods / Visium and Stereo-seq sample preparation and data analysis)",
+        "implementation_scope_note": "The published historical tradeSeq tests and clustering-derived smoothers start with prepared counts and COMMOT receiver signals. The original facial inputs, upstream communication inference and across-sample top-gene plots are separate.",
+        "source_role_qualification": {
+          "record": "docs/literature/tradeseq-studies/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "umap",
