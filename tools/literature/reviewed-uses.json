@@ -48457,6 +48457,40 @@
         "record": "docs/literature/prscsx-studies/SOURCE-ROLES.json",
         "attribution": "study methods"
       }
+    },
+    {
+      "pmcid": "PMC11798873",
+      "doi": "10.1038/s41586-024-08333-9",
+      "tool_id": "great",
+      "analysis_role": "Mouse ChIP peak assignment to the nearest transcription start site",
+      "use_summary": "The study assigned mouse ChIP peaks to genes with GREAT's mm9 single-nearest-gene rule and a 1,000-kb cap. The authors intersected the resulting target gene identifiers with differential expression lists.",
+      "implementation_scope_note": "The original paper leaves its GREAT release and curation settings unspecified. Computational gene domains were compared against original GREAT, and region assignment was checked on a cited mm9 ChIP peak set. The deposited signal tracks do not establish the exact summit-to-DEG result.",
+      "evidence_paragraph_sha256": "2e099048c5d3551cc12655b2f279d9fa08759b7227bf4b7b037dc1094f6b48aa",
+      "evidence_paragraph_index": 99,
+      "evidence_section": "Methods / Bioinformatics / Genomic intervals",
+      "matched_text": "GREAT",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/great-studies/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      }
+    },
+    {
+      "pmcid": "PMC12805840",
+      "doi": "10.1016/j.ajhg.2025.11.009",
+      "tool_id": "great",
+      "analysis_role": "GO Biological Process enrichment of liver cell-type marker peaks",
+      "use_summary": "The authors tested marker peaks for functional enrichment using GREAT, the GO Biological Process ontology and all merged cell-type peaks as background. The marker analysis used downsampled hepatocyte data.",
+      "implementation_scope_note": "All 100 published raw probabilities were reproduced from the reported term counts and inferred background size. Table S3 contains selected terms only. The GEO full-depth universe differs from the background implicit in the table; the exact downsampled region membership and full ontology correction remain unverified.",
+      "evidence_paragraph_sha256": "9375703648833ca55a6583408e12b99bc095f3d34b8fa7d51bb93b5bc55da53a",
+      "evidence_paragraph_index": 16,
+      "evidence_section": "Material and methods / Cell-type marker ATAC-seq peaks",
+      "matched_text": "GREAT",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/great-studies/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      }
     }
   ]
 }

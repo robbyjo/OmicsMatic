@@ -1,3 +1,17 @@
+# GREAT gene assignments and region enrichment in mouse ChIP and human liver
+
+250 papers · 247 validated tool families (49 native, 198 upstream) · 2,580 reviewed observations · 215 pending observations · 206 missing labels.
+
+Native GREAT regulatory domains, peak-to-gene assignments and explicit-background region enrichment, with a separate count-table replay for published results.
+
+**Warnings and required actions**
+
+Use assembly-matched TSS or curated domains and a foreground contained in the exact background BED. The published liver hits imply 254,979 background regions; the full-depth GEO release contains 306,706.
+
+[Command and comparison results](../../great-studies.md)
+
+---
+
 # PRS-CSx ancestry-specific weights and polygenic scores
 
 250 papers · 246 validated tool families (48 native, 198 upstream) · 2,578 reviewed observations · 217 pending observations · 207 missing labels.

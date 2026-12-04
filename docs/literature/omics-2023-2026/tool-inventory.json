@@ -35834,18 +35834,26 @@
     "name": "GREAT",
     "pattern": "(?-i:(?<![A-Za-z0-9_])(?:GREAT)(?![A-Za-z0-9_]))",
     "role": "Regulatory-region functional enrichment",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "No equivalent workflow identified in the current source inventory.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/GreatCli.java",
+    "coverage_note": "Native GREAT regulatory domains, peak-to-gene assignments and explicit-background region enrichment, with a separate count-table replay for published results.",
     "paper_count": 2,
     "papers": [
       "P013",
       "P187"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "No equivalent workflow identified in the current source inventory.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/GreatCli.java",
+    "implementation_scope": "Native GREAT regulatory domains, peak-to-gene assignments and explicit-background region enrichment, with a separate count-table replay for published results.",
+    "validation_note": "All six assembly/rule domain files matched original GREAT. Independent BEDTools and R checks covered mouse assignments and all terms in the human full-depth sensitivity analysis. Replayed the 100 reported liver raw p-values from counts.",
+    "current_qualification": "docs/literature/great-studies/QUALIFICATION.json",
+    "current_documentation": "docs/great-studies.md",
+    "source_role_qualification": "docs/literature/great-studies/SOURCE-ROLES.json",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "iranges",

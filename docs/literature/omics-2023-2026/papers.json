@@ -5165,18 +5165,23 @@
       {
         "tool_id": "great",
         "tool": "GREAT",
-        "analysis_role": "Regulatory-region functional enrichment",
+        "analysis_role": "Mouse ChIP peak assignment to the nearest transcription start site",
         "evidence_section": "Methods / Bioinformatics / Genomic intervals",
         "evidence_paragraph_index": 99,
         "matched_text": "GREAT",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "2e099048c5d3551cc12655b2f279d9fa08759b7227bf4b7b037dc1094f6b48aa",
-        "use_summary": "Regulatory-region functional enrichment.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11798873/ (section: Methods / Bioinformatics / Genomic intervals)"
+        "use_summary": "The study assigned mouse ChIP peaks to genes with GREAT's mm9 single-nearest-gene rule and a 1,000-kb cap. The authors intersected the resulting target gene identifiers with differential expression lists.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11798873/ (section: Methods / Bioinformatics / Genomic intervals)",
+        "implementation_scope_note": "The original paper leaves its GREAT release and curation settings unspecified. Computational gene domains were compared against original GREAT, and region assignment was checked on a cited mm9 ChIP peak set. The deposited signal tracks do not establish the exact summit-to-DEG result.",
+        "source_role_qualification": {
+          "record": "docs/literature/great-studies/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "igv",
@@ -78568,18 +78573,23 @@
       {
         "tool_id": "great",
         "tool": "GREAT",
-        "analysis_role": "Regulatory-region functional enrichment",
+        "analysis_role": "GO Biological Process enrichment of liver cell-type marker peaks",
         "evidence_section": "Material and methods / Cell-type marker ATAC-seq peaks",
         "evidence_paragraph_index": 16,
         "matched_text": "GREAT",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "9375703648833ca55a6583408e12b99bc095f3d34b8fa7d51bb93b5bc55da53a",
-        "use_summary": "Regulatory-region functional enrichment.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12805840/ (section: Material and methods / Cell-type marker ATAC-seq peaks)"
+        "use_summary": "The authors tested marker peaks for functional enrichment using GREAT, the GO Biological Process ontology and all merged cell-type peaks as background. The marker analysis used downsampled hepatocyte data.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12805840/ (section: Material and methods / Cell-type marker ATAC-seq peaks)",
+        "implementation_scope_note": "All 100 published raw probabilities were reproduced from the reported term counts and inferred background size. Table S3 contains selected terms only. The GEO full-depth universe differs from the background implicit in the table; the exact downsampled region membership and full ontology correction remain unverified.",
+        "source_role_qualification": {
+          "record": "docs/literature/great-studies/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "harmony",

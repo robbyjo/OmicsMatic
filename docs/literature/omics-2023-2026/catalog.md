@@ -1,3 +1,17 @@
+# GREAT gene assignments and region enrichment in mouse ChIP and human liver
+
+250 papers · 247 validated tool families (49 native, 198 upstream) · 2,580 reviewed observations · 215 pending observations · 206 missing labels.
+
+Native GREAT regulatory domains, peak-to-gene assignments and explicit-background region enrichment, with a separate count-table replay for published results.
+
+**Warnings and required actions**
+
+Use assembly-matched TSS or curated domains and a foreground contained in the exact background BED. The published liver hits imply 254,979 background regions; the full-depth GEO release contains 306,706.
+
+[Command and comparison results](../../great-studies.md)
+
+---
+
 # PRS-CSx ancestry-specific weights and polygenic scores
 
 250 papers · 246 validated tool families (48 native, 198 upstream) · 2,578 reviewed observations · 217 pending observations · 207 missing labels.
@@ -1519,7 +1533,7 @@ Nature · 2024-12-18 · [DOI](https://doi.org/10.1038/s41586-024-08333-9) · [Pr
 | featureCounts | Used the R featureCounts interface in RsubRead to quantify mouse RNA-seq against UCSC mm9 GTF, combining single- and paired-end count tables. | Methods / Bioinformatics / Gene expression analysis |
 | FitHiChIP | Peak-anchored chromatin interaction calling. | Methods / Bioinformatics / Micro-C loop calling and cis-interactions between ChIP–seq peaks |
 | GenomicRanges | Genomic-range containers and overlap operations in R. | Methods / Bioinformatics / Motif analysis on TF-bound nucleosome arrays |
-| GREAT | Regulatory-region functional enrichment. | Methods / Bioinformatics / Genomic intervals |
+| GREAT | The study assigned mouse ChIP peaks to genes with GREAT's mm9 single-nearest-gene rule and a 1,000-kb cap. The authors intersected the resulting target gene identifiers with differential expression lists. | Methods / Bioinformatics / Genomic intervals |
 | Integrative Genomics Viewer (IGV) | Generated genome-track screenshots in Integrative Genomics Viewer from genome-coverage-normalized(RPGC) data. | Methods / Bioinformatics / Genome tracks visualizations |
 | IRanges | Integer-range containers and overlap operations in R. | Methods / Bioinformatics / Motif position analysis on TF-bound nucleosomes |
 | MACS | Called ChIP-seq narrow peaks/summits against input DNA at q-value 0.01 and broad TF peaks with bedGraph output, broad cutoff 0.1, no model and extension 200. Used MACS2 summits for subsequent fixed-width signal aggregation. | Methods / Bioinformatics / ChIP–seq peak calling |
@@ -4967,7 +4981,7 @@ American Journal of Human Genetics · 2025-12-02 · [DOI](https://doi.org/10.101
 | DESeq2 | Used EDASeq GC correction and DESeq2 size factors for cell-type ATAC marker comparisons, retaining mean counts>=10 and differential peaks at FDR<0.05. Additional caQTL/eQTL workflows used DESeq2 normalization/VST before inverse-normal transformation and FastQTL. | Material and methods / Cell-type marker ATAC-seq peaks |
 | FastQTL | Permutation-based molecular QTL mapping. | Material and methods / Mapping caQTL |
 | featureCounts | Counted ATAC pseudobulk BAM overlaps with merged cell-type peaks using featureCounts, before EDASeq GC correction and DESeq2 size-factor/marker analyses. | Material and methods / Cell-type marker ATAC-seq peaks |
-| GREAT | Regulatory-region functional enrichment. | Material and methods / Cell-type marker ATAC-seq peaks |
+| GREAT | The authors tested marker peaks for functional enrichment using GREAT, the GO Biological Process ontology and all merged cell-type peaks as background. The marker analysis used downsampled hepatocyte data. | Material and methods / Cell-type marker ATAC-seq peaks |
 | Harmony | The authors integrated 50 RNA PCs with Harmony through Seurat IntegrateLayers and used Harmony on 50 LSI components for chromatin accessibility before weighted-nearest-neighbour integration. | Material and methods / Nuclei filtering and cell-type annotation |
 | HOMER | Tested liver cell-type marker ATAC peaks for enrichment of known TF motifs with HOMER 4.11, using -size 200 and all merged cell-type peaks as the background. | Material and methods / Cell-type marker ATAC-seq peaks |
 | LDSC | Used for SNP heritability estimation; annotation-stratified genetic enrichment. | Material and methods / Heritability enrichment in cell-type peaks |
