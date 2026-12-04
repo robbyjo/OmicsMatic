@@ -41,3 +41,12 @@ OMIX lists all 35 spatial samples under controlled accession `OMIX010136-02`. It
 ## Upstream runtime check
 
 On the four-spot example from the release, both ligand–receptor matrices had one nonzero edge from spot 0 to spot 2. The values were 0.600000000000005 for the receptor complex and 0.9000000000039632 for the single receptor. The pathway and overall totals both equaled 1.5000000000039682. All sender and receiver totals agreed with the corresponding matrix sums. The Linux environment uses Python 3.7.12. The craniofacial authors specified Python 3.7.16, and the tested runtime matched their COMMOT, AnnData, Scanpy, NumPy, SciPy and POT versions. [Published release](https://pypi.org/project/commot/0.0.3/) · [Authors’ package versions](https://github.com/TBouderlique/human_face_development/blob/ea1a5fcc81495d889c3d4252f62d658ce53df0b2/spatial/commot.yml)
+
+## Reproduce the full craniofacial section
+
+Restore `C01939A4.h5ad` with the generation-specific command and run the study replay using the isolated COMMOT Python interpreter. It prepares every spot, runs the original solver independently and compares all transport matrices and per-spot sender and receiver totals against the packaged command. Both solvers compute distances on the full section. [Reference recovery](literature/commot/REFERENCE-GCS.json) · [Replay script](../tools/literature/commot/replay_full_section.sh)
+
+```sh
+bash tools/literature/commot/replay_full_section.sh C01939A4.h5ad omicsmatic.jar \
+  ~/.local/opt/omicsmatic/commot/0.0.3/bin/python new-section-run
+```
