@@ -1,3 +1,17 @@
+# SIFT and PolyPhen missense annotations in 12 human studies
+
+250 papers · 265 validated tool families (53 native, 212 upstream) · 2,651 reviewed observations · 165 pending observations · 196 missing labels.
+
+The 12 SIFT and ten PolyPhen uses include VEP lookups, transcript-specific predictions and paper-specific damaging-variant filters.
+
+**Warnings and required actions**
+
+Preserve transcript, model and confidence information. Use each paper’s own rules to interpret the annotation. Standalone predictor execution remains unverified.
+
+[Study annotations and interpretation](../../missense-predictors.md)
+
+---
+
 # PredictDB training and brain-model selection
 
 250 papers · 265 validated tool families (53 native, 212 upstream) · 2,630 reviewed observations · 182 pending observations · 196 missing labels.
@@ -2359,10 +2373,10 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06831-w) · [Pr
 | GATK | Called mitochondrial variants with HaplotypeCaller at ploidy one. The study used maternal parent–offspring concordance among its validation checks. | Methods / Mitochondrial genetic structure and diversity |
 | KING | Genetic kinship and relatedness estimation. | Methods / Kinship inference |
 | PLINK | Used for genotype quality control. | Methods / Genomic variation |
-| PolyPhen-2 | Missense variant effect annotation. | Methods / Genomic variation |
+| PolyPhen-2 | Requested PolyPhen scores and predictions from VEP on masked and unmasked data and compared the predicted functional burden of coding variants across populations. | Methods / Genomic variation |
 | RFMix | Local ancestry inference. | Methods / Ancestry inference |
 | SHAPEIT | Phased genomes with the reported ShapeIT v2.12 at default parameters, using the low-coverage 1000 Genomes reference panel and phase-informative reads. Linked reads were used to estimate switch error rates and select a phasing strategy. | Methods / Haplotype inference |
-| SIFT | Missense variant effect annotation. | Methods / Genomic variation |
+| SIFT | Requested SIFT scores and predictions from VEP on masked and unmasked data. Counted homozygous nonreference substitutions with SIFT scores below 0.05 per individual and compared populations. | Methods / Genomic variation |
 | smartpca | Genetic ancestry principal components. | Methods / Ancestry inference |
 | TreeAnnotator | Produced maximum clade credibility tree summaries from the BEAST mitochondrial phylogenetic analysis. | Methods / Mitochondrial genetic structure and diversity |
 | UMAP | Produced an exploratory low-dimensional representation of the measured profiles. | Methods / Population structure |
@@ -3052,13 +3066,13 @@ Nature Genetics · 2025-12-19 · [DOI](https://doi.org/10.1038/s41588-025-02417-
 | LDpred | LD-aware Bayesian polygenic score construction. | Methods / Development of an AS PRS |
 | LDSC | Used for association inflation assessment. | Methods / Meta-analysis |
 | MetaXcan | Predicted expression association. | Methods / Transcriptome-wide association analysis |
-| PolyPhen-2 | Missense variant effect annotation. | Methods / Causal gene prioritization |
+| PolyPhen-2 | Annotated a missense variant as damaging when either PolyPhen-2 called it probably damaging or SIFT called it deleterious. The prioritization used protein-coding variants in LD with the lead variant (r² > 0.8). | Methods / Causal gene prioritization |
 | PrediXcan | Genetically predicted expression association. | Methods / Transcriptome-wide association analysis |
 | PRS-CS | Inferred ankylosing-spondylitis PRS weights from UKB/MGBB-excluded GWAS with matched-population 1000 Genomes LD panels; the multi-ancestry GWAS used a European panel. PRS-CS evaluated phi=1e-6,1e-4,1e-2,1 with a=1,b=0.5 before separate MGBB tuning. | Methods / Development of an AS PRS |
 | QTLtools | Molecular QTL mapping and QC. | Methods / Transcriptome-wide association analysis |
 | REGENIE | Participating aortic-stenosis studies ran ancestry-stratified autosomal GWAS with either SAIGE or REGENIE; sex-stratified analyses also included the X chromosome after cohort-specific QC/imputation. | Methods / Study populations and phenotyping |
 | SAIGE | Participating aortic-stenosis consortium studies used SAIGE or REGENIE for ancestry-stratified autosomal GWAS and sex-stratified autosomal/X-chromosome analyses. | Methods / Study populations and phenotyping |
-| SIFT | Missense variant effect annotation. | Methods / Causal gene prioritization |
+| SIFT | Annotated a missense variant as damaging when either SIFT called it deleterious or PolyPhen-2 called it probably damaging. The prioritization used protein-coding variants in LD with the lead variant (r² > 0.8). | Methods / Causal gene prioritization |
 | UCSC liftOver | Converted cohort GWAS summary-statistic coordinates from hg19 to hg38 using reported LiftOverv1.04.00 before consortium meta-analysis. | Methods / Meta-analysis |
 
 XML SHA-256: `d4b68aa51027857906d62e3b78dd5a1668cfc73303794a8f813059da6613cabb`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -4122,9 +4136,9 @@ Nature Genetics · 2025-11-12 · [DOI](https://doi.org/10.1038/s41588-025-02390-
 | ACAT | Cauchy aggregation of association evidence. | Methods / Computing gene-based tests from summary statistics |
 | GCTA-COJO | LD-adjusted conditional or joint GWAS analysis. | Methods / Conditional analysis |
 | MetaSTAAR | The REMETA authors benchmarked MetaSTAAR 0.9.6.3 on chromosome 20 exome variants in UK Biobank subsets of 25,000 to 200,000 people. They simulated a standard normal quantitative trait without covariates and measured single-core time, peak memory and stored matrix size. | Methods / Computing gene-based tests from summary statistics |
-| PolyPhen-2 | Missense variant effect annotation. | Methods / Variant annotations and gene sets |
+| PolyPhen-2 | Counted PolyPhen2 HDIV and HVAR as separate votes alongside SIFT, LRT and MutationTaster. The paper defines all five, at least one and zero deleterious calls for its gene-based missense masks. | Methods / Variant annotations and gene sets |
 | REGENIE | Fit REGENIE step 1 on array genotypes and step 2 on WES variants for multiple traits, retaining all polymorphic variants without a MAC exclusion and emitting HTP statistics for downstream REMETA gene tests. | Results / Methods overview / Single-variant association testing |
-| SIFT | Missense variant effect annotation. | Methods / Variant annotations and gene sets |
+| SIFT | Used SIFT as one of five votes on variants from canonical transcripts. All five deleterious calls defined the deleterious mask and at least one defined the possibly deleterious mask. The authors describe a zero-vote group within their missense categories. | Methods / Variant annotations and gene sets |
 | SuSiE | Bayesian fine-mapping and credible sets. | Results / Conditional analysis |
 | Ensembl VEP | Variant consequence annotation. | Methods / Variant annotations and gene sets |
 
@@ -4599,9 +4613,9 @@ Nature Genetics · 2024-09-25 · [DOI](https://doi.org/10.1038/s41588-024-01930-
 | ACAT | Cauchy aggregation of association evidence. | Methods / Association analyses / Gene-based associations |
 | GATK | The population sequencing workflow used HaplotypeCaller and Graphtyper after GRCh38 alignment. Two code-availability passages identify GATK 4.0.12 for data preparation. | Methods / UKB data preparation / Genome sequencing |
 | Graphtyper | Graph-based genotyping. | Methods / UKB data preparation / Genome sequencing |
-| PolyPhen-2 | Missense variant effect annotation. | Methods / Gene and variant annotation |
+| PolyPhen-2 | Counted PolyPhen2 HDIV and HVAR separately alongside SIFT, LRT and MutationTaster in a 0–5 missense score. Five, at least one and zero deleterious calls defined the stated categories. | Methods / Gene and variant annotation |
 | REGENIE | Ran REGENIE 3.1.1 for 100 traits: step 1 used QCed observed array genotypes; step 2 added age, age squared, sex, age-by-sex and ten PCs with the step-1 predictions. Analyses included autosomes and chromosome X. | Methods / Association analyses |
-| SIFT | Missense variant effect annotation. | Methods / Gene and variant annotation |
+| SIFT | Used SIFT as one vote in a 0–5 missense deleteriousness score for canonical protein-coding transcripts. Five votes met the likely deleterious definition, at least one met the possibly deleterious definition and zero met the likely benign definition. | Methods / Gene and variant annotation |
 | SKAT | Rare-variant sequence-kernel association. | Methods / Association analyses / Gene-based associations |
 | Ensembl VEP | Variant consequence annotation. | Methods / Gene and variant annotation |
 
@@ -4638,9 +4652,9 @@ Nature Genetics · 2024-09-25 · [DOI](https://doi.org/10.1038/s41588-024-01919-
 | CADD | Variant deleteriousness annotation. | Methods / Variant annotations / MAF thresholds |
 | DeepRVAT | Deep-learning rare-variant association. | Methods / DeepRVAT model / Hyperparameters and software |
 | PLINK | Used for genotype quality control; LD-based variant selection; genetic association analysis. | Methods / Conditional association tests |
-| PolyPhen-2 | Missense variant effect annotation. | Methods / Alternative RVAT methods / STAAR |
+| PolyPhen-2 | Used PolyPhen2 as a DeepRVAT input. For the STAAR comparator, a disruptive missense variant required a probably damaging PolyPhen2 call together with a deleterious SIFT call. | Methods / Alternative RVAT methods / STAAR |
 | REGENIE | Compared REGENIE burden and SKAT tests using missense and pLoF masks. Burden used the maximum alternate-allele count across sites; approximate Firth applied below P=0.01 and SKAT used Beta(MAF;1,25) weights. | Methods / Alternative RVAT methods / REGENIE |
-| SIFT | Missense variant effect annotation. | Methods / Phenotype prediction using DeepRVAT and alternative rare variant scores / Burden and gene impairment scores |
+| SIFT | Used SIFT as a DeepRVAT input. The STAAR comparator required both a deleterious SIFT call and a probably damaging PolyPhen2 call for disruptive missense variants. The alternative gene burden took the minimum SIFT value across an individual's variants in each gene. | Methods / Phenotype prediction using DeepRVAT and alternative rare variant scores / Burden and gene impairment scores |
 | SKAT | Rare-variant sequence-kernel association. | Methods / DeepRVAT model / Ensembling and CV scheme |
 | SpliceAI | Variant splice-impact prediction. | Methods / Variant annotations / SpliceAI |
 | STAAR | Annotation-informed rare-variant set tests. | Methods / Alternative RVAT methods / STAAR |
@@ -4998,6 +5012,8 @@ American Journal of Human Genetics · 2023-12-22 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| PolyPhen-2 | Reported a pathogenicity prediction for the recurrent de novo MAX p.Arg60Gln variant from PolyPhen2. All five assessments in Figure 1C were concordant. | Results / Identification of the recurrent MAX p.Arg60Gln de novo variant in two independent datasets |
+| SIFT | Reported a pathogenicity prediction for the recurrent de novo MAX p.Arg60Gln variant from SIFT. All five assessments in Figure 1C were concordant. | Results / Identification of the recurrent MAX p.Arg60Gln de novo variant in two independent datasets |
 | Cutadapt | Adapter trimming. | Subjects and methods / mRNA sequencing |
 | DESeq2 | Used DESeq2 on Rsubread gene/exon read counts for wild-type versus MAX Arg60Gln transcriptome comparisons. The results describe filtering genes with fewer than five reads in all samples, retaining 20,868 genes and selecting adjusted P<0.05. | Subjects and methods / mRNA sequencing |
 | FastQC | Checked cutadapt-trimmed mRNA-seq FASTQ files before aligning reads passing quality control. | Subjects and methods / mRNA sequencing |
@@ -5105,6 +5121,8 @@ American Journal of Human Genetics · 2024-11-25 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| PolyPhen-2 | Reported 10,442 variants annotated by PolyPhen as damaging or potentially damaging, including 7,472 shared with SIFT. A novel MEFV missense variant had a PolyPhen score of 0.998. | Results / Variants statistics for modern Armenian dataset |
+| SIFT | Reported 12,172 variants annotated by SIFT as damaging or potentially damaging at varying confidence levels. Of these, 7,472 also had a damaging or potentially damaging PolyPhen annotation. | Results / Variants statistics for modern Armenian dataset |
 | HapNe-IBD | Inferred changes in population size from the distribution of retained identity-by-descent segments of at least 3 cM. | Material and methods / Population genomic analyses |
 | hap-ibd | Called IBD segments and discarded reported segments shorter than 3 cM before inferring population size histories with HapNe-IBD. | Material and methods / Population genomic analyses |
 | ADMIXTURE | Estimated ancestry proportions with ADMIXTURE 1.3 after LD pruning in Armenian-only, comparative-modern and combined-ancient/modern datasets, using 199,955, 203,863 and 289,247 SNPs respectively. Ran each analysis five times and passed membership-coefficient matrices to CLUMPP. | Material and methods / Population genomic analyses |
@@ -5437,7 +5455,7 @@ American Journal of Human Genetics · 2026-06-19 · [DOI](https://doi.org/10.101
 | AlphaMissense | Missense variant pathogenicity prediction. | Subjects and methods / In silico analysis |
 | CADD | Variant deleteriousness annotation. | Subjects and methods / In silico analysis |
 | REVEL | Missense variant effect prediction. | Subjects and methods / In silico analysis |
-| SIFT | Missense variant effect annotation. | Subjects and methods / In silico analysis |
+| SIFT | Used SIFT alongside CADD, REVEL, AlphaMissense and PrimateAI to assess LDB1 missense variant pathogenicity. | Subjects and methods / In silico analysis |
 | SpliceAI | Variant splice-impact prediction. | Subjects and methods / In silico analysis |
 
 XML SHA-256: `95faa1a0d1c00735514e9c2c97c83e61f5a6b83865b373e6f129842ccd286299`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -5453,10 +5471,10 @@ American Journal of Human Genetics · 2024-10-16 · [DOI](https://doi.org/10.101
 | clusterProfiler | Used clusterProfiler GO analysis and GSEA for genes meeting the RNA-seq differential-expression criteria P below 0.05 and absolute log2 fold change above 1.5. | Material and methods / RNA sequencing |
 | DESeq2 | Reported DESeq2 normalization and differential expression after Salmon transcriptome quantification, with P<0.05 and absolute log2FC>1.5 selection. The paragraph states R 4.2.2. | Material and methods / RNA sequencing |
 | GSEA | Ranked gene-set enrichment. | Material and methods / RNA sequencing |
-| PolyPhen-2 | Missense variant effect annotation. | Material and methods / Detection of MARK2 variants |
+| PolyPhen-2 | Counted the PolyPhen2 call together with SIFT, CADD and REVEL when filtering MARK2 missense variants. At least three of the four had to predict a deleterious effect. | Material and methods / Detection of MARK2 variants |
 | REVEL | Missense variant effect prediction. | Material and methods / Detection of MARK2 variants |
 | Salmon | Used Salmon 1.0.0 in the reported SAF Pattern workflow to map paired-end 150 bp RNA-seq reads against GRCh38 genome/transcriptome resources before DESeq2 differential expression. | Material and methods / RNA sequencing |
-| SIFT | Missense variant effect annotation. | Material and methods / Detection of MARK2 variants |
+| SIFT | Counted the SIFT call among four predictors used to screen MARK2 missense variants. Inclusion required deleterious predictions from more than two of the four. | Material and methods / Detection of MARK2 variants |
 
 XML SHA-256: `88e5e37c9ddcd71c7aaa2429af134c25a7260edde6981956f685345e73b87082`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 
@@ -5572,9 +5590,9 @@ American Journal of Human Genetics · 2025-10-13 · [DOI](https://doi.org/10.101
 | --- | --- | --- |
 | Hail | Used Hail0.2.116 for UKB WES preprocessing and QC, including the LD-pruned high-confidence sample-QC set and QC metrics residualized on20 genotype PCs. Hail with Python also calculated per-gene LD matrices and per-variant MAFs reused by COAST-SS. | Material and methods / Preparation of UKB data / Quality control |
 | LOFTEE | Filtered low-confidence LOFTEE calls from protein-truncating variants annotated with VEP109.3, then retained the most severe consequence per variant-gene pair. | Material and methods / Preparation of UKB data / Whole-exome sequencing data |
-| PolyPhen-2 | Missense variant effect annotation. | Material and methods / Preparation of UKB data / Whole-exome sequencing data |
+| PolyPhen-2 | Required probably or possibly damaging PolyPhen together with deleterious SIFT for the damaging mask, and benign PolyPhen together with tolerated SIFT for the benign mask. Both SIFT conditions included their low-confidence labels. | Material and methods / Preparation of UKB data / Whole-exome sequencing data |
 | SAIGE | Calculated per-variant lipid-trait effects and standard errors with SAIGE1.3.0 among390,865UKB participants,using inverse-normalized traits and a sparse GRM. | Material and methods / Preparation of UKB data / Association analysis |
-| SIFT | Missense variant effect annotation. | Material and methods / Preparation of UKB data / Whole-exome sequencing data |
+| SIFT | Required deleterious SIFT, including low-confidence deleterious, together with probably or possibly damaging PolyPhen for the damaging mask. Tolerated SIFT, including low-confidence tolerated, together with benign PolyPhen defined the benign mask. | Material and methods / Preparation of UKB data / Whole-exome sequencing data |
 | SKAT | Rare-variant sequence-kernel association. | Material and methods / COAST from summary statistics |
 | Ensembl VEP | Variant consequence annotation. | Material and methods / Preparation of UKB data / Whole-exome sequencing data |
 
@@ -5873,9 +5891,9 @@ American Journal of Human Genetics · 2025-09-02 · [DOI](https://doi.org/10.101
 | ANNOVAR | Variant functional annotation. | Material and methods / Sample preparation and whole-genome sequencing / Variant filtering and annotation |
 | DRAGEN | Used BaseSpace DRAGEN Germline 3.7.5 for alignment, calling and QC, reporting single-sample VCFs. For de novo analysis the authors separately joint-called gVCFs with trio pedigrees to generate candidate tags. | Material and methods / Sample preparation and whole-genome sequencing / VWS and CPSeq cohorts |
 | GATK | Attributed hg38 sequencing analysis and GATK variant calling to the Broad Institute, referring to a separate publication for harmonization details. | Material and methods / Sample preparation and whole-genome sequencing / GMKF |
-| PolyPhen-2 | Missense variant effect annotation. | Material and methods / Sample preparation and whole-genome sequencing / Variant filtering and annotation |
+| PolyPhen-2 | Used PolyPhen-2, SIFT and AlphaMissense to assess rare protein-altering PRKCI variants. Figure 1B colored variants by the number of predictors calling them damaging, from zero to three. | Material and methods / Sample preparation and whole-genome sequencing / Variant filtering and annotation |
 | PyMOL | Modelled PRKCI variants from PDB1ZRZ with a backbone-independent rotamer in PyMOL and measured them with the Wizard Measurement tool. | Material and methods / Protein 3D structure modeling |
-| SIFT | Missense variant effect annotation. | Material and methods / Sample preparation and whole-genome sequencing / Variant filtering and annotation |
+| SIFT | Used SIFT, PolyPhen-2 and AlphaMissense to assess rare protein-altering PRKCI variants. Figure 1B colored variants by the number of predictors calling them damaging, from zero to three. | Material and methods / Sample preparation and whole-genome sequencing / Variant filtering and annotation |
 
 XML SHA-256: `61ee16460af7c0e99cc2cb7c0a5c008929f32efa3863efb62d910f55bf8e648f`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 

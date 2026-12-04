@@ -1,0 +1,587 @@
+{
+  "checked_papers": 250,
+  "paragraph_indexing": "One-based collect_omics_review.paragraphs() traversal of the archived JATS.",
+  "version_reporting": "version_reported records an explicit predictor software release. PolyPhen-2 and its HDIV/HVAR model names are retained separately where named.",
+  "roles": {
+    "sift": {
+      "P041": {
+        "pmcid": "PMC10733150",
+        "doi": "10.1038/s41586-023-06831-w",
+        "xml_sha256": "ae9b254ed9a0725706c14c83dc1242fc7281e48d89adfaa79e2b9032e1ed199d",
+        "review_disposition": "direct",
+        "role": "Amino-acid substitutions in Indigenous Australian genomes",
+        "use_summary": "Requested SIFT scores and predictions from VEP on masked and unmasked data. Counted homozygous nonreference substitutions with SIFT scores below 0.05 per individual and compared populations.",
+        "scope": "For the per-individual homozygous-site count, the paper specifies a strict SIFT threshold of 0.05. It gives no corresponding PolyPhen cutoff.",
+        "version_reported": null,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 12,
+            "section": "Australian variation in a global context",
+            "paragraph_sha256": "2d5a3eb103cd3d3dc14ee6158f46812ad7a1ee27c911530b6ec5ead891868e1f",
+            "matched_text": "SIFT"
+          },
+          {
+            "paragraph_index": 15,
+            "section": "Australian variation in a global context",
+            "paragraph_sha256": "422c17f5f46bad96e4978d581f173a6437974c57f7c2bb387685947c90a8eb24",
+            "matched_text": "SIFT"
+          },
+          {
+            "paragraph_index": 64,
+            "section": "Methods / Genomic variation",
+            "paragraph_sha256": "d59e334ce981ba872002d1710316fe7aa88c40f1114210982670b4c3226d768c",
+            "matched_text": "sift"
+          }
+        ],
+        "reported_model_names": [],
+        "primary_paragraph_index": 64
+      },
+      "P074": {
+        "pmcid": "PMC12807872",
+        "doi": "10.1038/s41588-025-02417-6",
+        "xml_sha256": "d4b68aa51027857906d62e3b78dd5a1668cfc73303794a8f813059da6613cabb",
+        "review_disposition": "direct",
+        "role": "Protein-altering evidence for aortic stenosis gene prioritization",
+        "use_summary": "Annotated a missense variant as damaging when either SIFT called it deleterious or PolyPhen-2 called it probably damaging. The prioritization used protein-coding variants in LD with the lead variant (r² > 0.8).",
+        "scope": "Protein-truncating variants also counted as damaging. The prediction rule covered missense variants.",
+        "version_reported": null,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 49,
+            "section": "Methods / Causal gene prioritization",
+            "paragraph_sha256": "01125e298f4614ca97b5fdb84884a5d5b6be2a45a593c8bd83c14ddb4ffbac40",
+            "matched_text": "SIFT"
+          }
+        ],
+        "reported_model_names": [],
+        "primary_paragraph_index": 49
+      },
+      "P091": {
+        "pmcid": "PMC12807871",
+        "doi": "10.1038/s41588-025-02431-8",
+        "xml_sha256": "7cf39be32673b003d9402dafbb2b43027233f9b4fb31c07518b564b0e1f682cb",
+        "review_disposition": "embedded",
+        "role": "Constituent of the REVEL ensemble",
+        "use_summary": "Named SIFT among the component predictors that contribute to REVEL when describing REVEL scores for FGFR variants.",
+        "scope": "The paper evaluated the ensemble score. The paragraph supplies no independent SIFT or PolyPhen analysis.",
+        "version_reported": null,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 18,
+            "section": "Results / Prediction scores are insufficient to classify FGFR mutations",
+            "paragraph_sha256": "d44f6146cb0c36d091fa58e3fd78c9a3dd1d41bf5568a1f161348deb85d6c58e",
+            "matched_text": "SIFT"
+          }
+        ],
+        "reported_model_names": [],
+        "primary_paragraph_index": 18
+      },
+      "P127": {
+        "pmcid": "PMC12695653",
+        "doi": "10.1038/s41588-025-02390-0",
+        "xml_sha256": "77606c71ec8c2a524b62e37c7a59014631d5196648c30bd11737ba55d7ac15e5",
+        "review_disposition": "direct",
+        "role": "Five-predictor missense masks for gene-based tests",
+        "use_summary": "Used SIFT as one of five votes on variants from canonical transcripts. All five deleterious calls defined the deleterious mask and at least one defined the possibly deleterious mask. The authors describe a zero-vote group within their missense categories.",
+        "scope": "HDIV and HVAR are distinct model outputs. The paper phrases the five-vote and at-least-one definitions inclusively.",
+        "version_reported": null,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 71,
+            "section": "Methods / Variant annotations and gene sets",
+            "paragraph_sha256": "e424463e81684b340414d29586065cc12b43a0995a37c446e4f8400bd01d8942",
+            "matched_text": "SIFT"
+          }
+        ],
+        "reported_model_names": [],
+        "primary_paragraph_index": 71
+      },
+      "P152": {
+        "pmcid": "PMC11549045",
+        "doi": "10.1038/s41588-024-01930-4",
+        "xml_sha256": "9ec1cfa7238a892b8bae50169f30e8e9062215f392cb02a7914cbad6a8ea956b",
+        "review_disposition": "direct",
+        "role": "Deleteriousness votes for UK Biobank gene-based association",
+        "use_summary": "Used SIFT as one vote in a 0–5 missense deleteriousness score for canonical protein-coding transcripts. Five votes met the likely deleterious definition, at least one met the possibly deleterious definition and zero met the likely benign definition.",
+        "scope": "Retain both PolyPhen2 model annotations and the authors' thresholds when interpreting these burden masks.",
+        "version_reported": null,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 38,
+            "section": "Methods / Gene and variant annotation",
+            "paragraph_sha256": "7236e7815734828697af30d67f15be648b7c11b3c12bfa702cc0ebafc05c5a31",
+            "matched_text": "SIFT"
+          }
+        ],
+        "reported_model_names": [],
+        "primary_paragraph_index": 38
+      },
+      "P154": {
+        "pmcid": "PMC11525182",
+        "doi": "10.1038/s41588-024-01919-z",
+        "xml_sha256": "fc8f4f7a20372c8d7efbb1645cda3008e9a3472b0768fcae0105772b0472351d",
+        "review_disposition": "direct",
+        "role": "DeepRVAT missense features and comparator burdens",
+        "use_summary": "Used SIFT as a DeepRVAT input. The STAAR comparator required both a deleterious SIFT call and a probably damaging PolyPhen2 call for disruptive missense variants. The alternative gene burden took the minimum SIFT value across an individual's variants in each gene.",
+        "scope": "DeepRVAT model inputs, the STAAR comparison masks and the alternative gene burdens were separate analyses.",
+        "version_reported": null,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 11,
+            "section": "Results / DeepRVAT improves RVAT yield and replication in UKBB",
+            "paragraph_sha256": "721971f89d07a782ce804028bc4a07638045f70e703d290ee06678f83717f85f",
+            "matched_text": "SIFT"
+          },
+          {
+            "paragraph_index": 40,
+            "section": "Methods / Alternative RVAT methods / STAAR",
+            "paragraph_sha256": "4f928fa8ee557d339fc9b2b6d1f0a19e93004aa7daab88eedbbc9d9240159f4b",
+            "matched_text": "SIFT"
+          },
+          {
+            "paragraph_index": 66,
+            "section": "Methods / Phenotype prediction using DeepRVAT and alternative rare variant scores / Burden and gene impairment scores",
+            "paragraph_sha256": "0f7279091db212f4b56633bed135b5946aee9696ad61cad2cea76dfb1e1827ad",
+            "matched_text": "SIFT"
+          }
+        ],
+        "reported_model_names": [],
+        "primary_paragraph_index": 66
+      },
+      "P172": {
+        "pmcid": "PMC10806738",
+        "doi": "10.1016/j.ajhg.2023.11.010",
+        "xml_sha256": "7b28cbb7dd78fa4950da9634c7c42ba8548c7580c229037c06f752c9b0b1431c",
+        "review_disposition": "direct",
+        "role": "Concordant predictions for a recurrent MAX substitution",
+        "use_summary": "Reported a pathogenicity prediction for the recurrent de novo MAX p.Arg60Gln variant from SIFT. All five assessments in Figure 1C were concordant.",
+        "scope": "The article reports the predictions in Results and Figure 1C. It gives no standalone predictor version or invocation.",
+        "version_reported": null,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 15,
+            "section": "Results / Identification of the recurrent MAX p.Arg60Gln de novo variant in two independent datasets",
+            "paragraph_sha256": "36ea8127b4f62267d5de972d8c6212e277d9ef14c95bc000c777933ae4d66e26",
+            "matched_text": "SIFT"
+          }
+        ],
+        "reported_model_names": [],
+        "primary_paragraph_index": 15
+      },
+      "P180": {
+        "pmcid": "PMC11739871",
+        "doi": "10.1016/j.ajhg.2024.10.022",
+        "xml_sha256": "da52d87762688261114ecbab2ed96ddd482f7cf2c6ec4b1360e0df9f2051eb8a",
+        "review_disposition": "direct",
+        "role": "Damaging calls in 36 Armenian genomes",
+        "use_summary": "Reported 12,172 variants annotated by SIFT as damaging or potentially damaging at varying confidence levels. Of these, 7,472 also had a damaging or potentially damaging PolyPhen annotation.",
+        "scope": "The genome-wide counts cover the 36 modern samples. The individual MEFV example gives a numeric PolyPhen score.",
+        "version_reported": null,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 31,
+            "section": "Results / Variants statistics for modern Armenian dataset",
+            "paragraph_sha256": "194a09c3b5d65325cf64d89bf1e8069b4243d670712bfc36c72df60e0b7255dc",
+            "matched_text": "SIFT"
+          }
+        ],
+        "reported_model_names": [],
+        "primary_paragraph_index": 31
+      },
+      "P192": {
+        "pmcid": "PMC11568758",
+        "doi": "10.1016/j.ajhg.2024.10.001",
+        "xml_sha256": "6d8f96c90682633e9bbb02269e6cf2d94690dfe31e6f72d9c68770825e1ef658",
+        "review_disposition": "direct",
+        "role": "Transcript-specific missense annotations for TBX15",
+        "use_summary": "Read SIFT predictions from VEP for TBX15 rs10494217. ENST00000369429 carried a deleterious prediction and ENST00000207157 a deleterious low-confidence prediction.",
+        "scope": "Keep transcript identifiers and confidence labels together. This SIFT observation was reviewed earlier.",
+        "version_reported": null,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 37,
+            "section": "Results / Identification of an abdominal obesity GWAS missense variant within a unique adipocyte marker gene",
+            "paragraph_sha256": "a1753100f03f4434030ca478d8d3bb501cc04db514336a14d133d744f0b3a95c",
+            "matched_text": "SIFT"
+          }
+        ],
+        "reported_model_names": [],
+        "primary_paragraph_index": 37
+      },
+      "P196": {
+        "pmcid": "PMC13504347",
+        "doi": "10.1016/j.ajhg.2026.05.012",
+        "xml_sha256": "95faa1a0d1c00735514e9c2c97c83e61f5a6b83865b373e6f129842ccd286299",
+        "review_disposition": "direct",
+        "role": "Missense pathogenicity assessment of LDB1 variants",
+        "use_summary": "Used SIFT alongside CADD, REVEL, AlphaMissense and PrimateAI to assess LDB1 missense variant pathogenicity.",
+        "scope": "The study names five tools but specifies no combined voting threshold in this paragraph.",
+        "version_reported": null,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 6,
+            "section": "Subjects and methods / In silico analysis",
+            "paragraph_sha256": "13ebaa0366fa64badde41d50876cf16365964dea45024b44b6c049296ace047f",
+            "matched_text": "SIFT"
+          }
+        ],
+        "reported_model_names": [],
+        "primary_paragraph_index": 6
+      },
+      "P197": {
+        "pmcid": "PMC11568763",
+        "doi": "10.1016/j.ajhg.2024.09.006",
+        "xml_sha256": "88e5e37c9ddcd71c7aaa2429af134c25a7260edde6981956f685345e73b87082",
+        "review_disposition": "direct",
+        "role": "Eligibility filter for MARK2 missense variants",
+        "use_summary": "Counted the SIFT call among four predictors used to screen MARK2 missense variants. Inclusion required deleterious predictions from more than two of the four.",
+        "scope": "The stated threshold is strictly greater than two. The predictor screen is separate from the study's other eligibility criteria.",
+        "version_reported": null,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 6,
+            "section": "Material and methods / Detection of MARK2 variants",
+            "paragraph_sha256": "f06728f77d6f627338897388572f9bd523a5961b1629451b85f8081886ff8b5f",
+            "matched_text": "SIFT"
+          }
+        ],
+        "reported_model_names": [],
+        "primary_paragraph_index": 6
+      },
+      "P204": {
+        "pmcid": "PMC12808971",
+        "doi": "10.1016/j.ajhg.2025.09.012",
+        "xml_sha256": "19095a8cf795209c6a2cfb83096a9dddd3cecfe3915390f841d2ff5f7ed6d4cf",
+        "review_disposition": "direct",
+        "role": "Concordant calls for UK Biobank allelic-series masks",
+        "use_summary": "Required deleterious SIFT, including low-confidence deleterious, together with probably or possibly damaging PolyPhen for the damaging mask. Tolerated SIFT, including low-confidence tolerated, together with benign PolyPhen defined the benign mask.",
+        "scope": "The authors applied VEP v109.3 consequences and retained the most severe consequence per variant–gene pair. The quantitative alternative predictors were a separate analysis.",
+        "version_reported": null,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 33,
+            "section": "Material and methods / Preparation of UKB data / Whole-exome sequencing data",
+            "paragraph_sha256": "a1caeaf182d001dfaa1b30f60d2658b5480b530a2ee7a399ea2ccf33b4efe5a0",
+            "matched_text": "SIFT"
+          },
+          {
+            "paragraph_index": 46,
+            "section": "Results / Alternate annotation and weighting schemes provide consistent results",
+            "paragraph_sha256": "a61f9dad2d8ee000beac0fd05803b9cb3f7f7afd87544c11e7006b6263039f71",
+            "matched_text": "SIFT"
+          }
+        ],
+        "reported_model_names": [],
+        "primary_paragraph_index": 33
+      },
+      "P222": {
+        "pmcid": "PMC12510259",
+        "doi": "10.1016/j.ajhg.2025.08.008",
+        "xml_sha256": "61ee16460af7c0e99cc2cb7c0a5c008929f32efa3863efb62d910f55bf8e648f",
+        "review_disposition": "direct",
+        "role": "Predicted damaging votes for rare PRKCI variants",
+        "use_summary": "Used SIFT, PolyPhen-2 and AlphaMissense to assess rare protein-altering PRKCI variants. Figure 1B colored variants by the number of predictors calling them damaging, from zero to three.",
+        "scope": "The paper reports individual predictions as well as a three-tool count. Functional testing has its own outcome column.",
+        "version_reported": null,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 11,
+            "section": "Material and methods / Sample preparation and whole-genome sequencing / Variant filtering and annotation",
+            "paragraph_sha256": "07851b965bf9be832d6f7bca20cdf7ca71f7b215eb91666e120b836648d29367",
+            "matched_text": "SIFT"
+          },
+          {
+            "paragraph_index": 27,
+            "section": "Results / PRKCI is enriched for de novo variants in VWS and OFC phenotypes",
+            "paragraph_sha256": "ad31a58195d8e87d0203d8b762d4b358eb5f23e7059c6378c5cd7a43e52c0967",
+            "matched_text": "SIFT"
+          },
+          {
+            "paragraph_index": 45,
+            "section": "Discussion",
+            "paragraph_sha256": "4c2fc3fe5f4c886d163cc42d61279d60f0a31af2d16f3105c5017d51634448d8",
+            "matched_text": "SIFT"
+          }
+        ],
+        "reported_model_names": [],
+        "primary_paragraph_index": 11
+      }
+    },
+    "polyphen": {
+      "P041": {
+        "pmcid": "PMC10733150",
+        "doi": "10.1038/s41586-023-06831-w",
+        "xml_sha256": "ae9b254ed9a0725706c14c83dc1242fc7281e48d89adfaa79e2b9032e1ed199d",
+        "review_disposition": "direct",
+        "role": "Amino-acid substitutions in Indigenous Australian genomes",
+        "use_summary": "Requested PolyPhen scores and predictions from VEP on masked and unmasked data and compared the predicted functional burden of coding variants across populations.",
+        "scope": "For the per-individual homozygous-site count, the paper specifies a strict SIFT threshold of 0.05. It gives no corresponding PolyPhen cutoff.",
+        "version_reported": null,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 15,
+            "section": "Australian variation in a global context",
+            "paragraph_sha256": "422c17f5f46bad96e4978d581f173a6437974c57f7c2bb387685947c90a8eb24",
+            "matched_text": "PolyPhen"
+          },
+          {
+            "paragraph_index": 64,
+            "section": "Methods / Genomic variation",
+            "paragraph_sha256": "d59e334ce981ba872002d1710316fe7aa88c40f1114210982670b4c3226d768c",
+            "matched_text": "polyphen"
+          }
+        ],
+        "reported_model_names": [],
+        "primary_paragraph_index": 64
+      },
+      "P074": {
+        "pmcid": "PMC12807872",
+        "doi": "10.1038/s41588-025-02417-6",
+        "xml_sha256": "d4b68aa51027857906d62e3b78dd5a1668cfc73303794a8f813059da6613cabb",
+        "review_disposition": "direct",
+        "role": "Protein-altering evidence for aortic stenosis gene prioritization",
+        "use_summary": "Annotated a missense variant as damaging when either PolyPhen-2 called it probably damaging or SIFT called it deleterious. The prioritization used protein-coding variants in LD with the lead variant (r² > 0.8).",
+        "scope": "Protein-truncating variants also counted as damaging. The prediction rule covered missense variants.",
+        "version_reported": null,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 49,
+            "section": "Methods / Causal gene prioritization",
+            "paragraph_sha256": "01125e298f4614ca97b5fdb84884a5d5b6be2a45a593c8bd83c14ddb4ffbac40",
+            "matched_text": "PolyPhen-2"
+          }
+        ],
+        "reported_model_names": [
+          "PolyPhen-2"
+        ],
+        "primary_paragraph_index": 49
+      },
+      "P091": {
+        "pmcid": "PMC12807871",
+        "doi": "10.1038/s41588-025-02431-8",
+        "xml_sha256": "7cf39be32673b003d9402dafbb2b43027233f9b4fb31c07518b564b0e1f682cb",
+        "review_disposition": "embedded",
+        "role": "Constituent of the REVEL ensemble",
+        "use_summary": "Named PolyPhen among the component predictors that contribute to REVEL when describing REVEL scores for FGFR variants.",
+        "scope": "The paper evaluated the ensemble score. The paragraph supplies no independent SIFT or PolyPhen analysis.",
+        "version_reported": null,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 18,
+            "section": "Results / Prediction scores are insufficient to classify FGFR mutations",
+            "paragraph_sha256": "d44f6146cb0c36d091fa58e3fd78c9a3dd1d41bf5568a1f161348deb85d6c58e",
+            "matched_text": "PolyPhen"
+          }
+        ],
+        "reported_model_names": [],
+        "primary_paragraph_index": 18
+      },
+      "P127": {
+        "pmcid": "PMC12695653",
+        "doi": "10.1038/s41588-025-02390-0",
+        "xml_sha256": "77606c71ec8c2a524b62e37c7a59014631d5196648c30bd11737ba55d7ac15e5",
+        "review_disposition": "direct",
+        "role": "Five-predictor missense masks for gene-based tests",
+        "use_summary": "Counted PolyPhen2 HDIV and HVAR as separate votes alongside SIFT, LRT and MutationTaster. The paper defines all five, at least one and zero deleterious calls for its gene-based missense masks.",
+        "scope": "HDIV and HVAR are distinct model outputs. The paper phrases the five-vote and at-least-one definitions inclusively.",
+        "version_reported": null,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 71,
+            "section": "Methods / Variant annotations and gene sets",
+            "paragraph_sha256": "e424463e81684b340414d29586065cc12b43a0995a37c446e4f8400bd01d8942",
+            "matched_text": "PolyPhen2"
+          }
+        ],
+        "reported_model_names": [
+          "PolyPhen2 HDIV",
+          "PolyPhen2 HVAR"
+        ],
+        "primary_paragraph_index": 71
+      },
+      "P152": {
+        "pmcid": "PMC11549045",
+        "doi": "10.1038/s41588-024-01930-4",
+        "xml_sha256": "9ec1cfa7238a892b8bae50169f30e8e9062215f392cb02a7914cbad6a8ea956b",
+        "review_disposition": "direct",
+        "role": "Deleteriousness votes for UK Biobank gene-based association",
+        "use_summary": "Counted PolyPhen2 HDIV and HVAR separately alongside SIFT, LRT and MutationTaster in a 0–5 missense score. Five, at least one and zero deleterious calls defined the stated categories.",
+        "scope": "Retain both PolyPhen2 model annotations and the authors' thresholds when interpreting these burden masks.",
+        "version_reported": null,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 38,
+            "section": "Methods / Gene and variant annotation",
+            "paragraph_sha256": "7236e7815734828697af30d67f15be648b7c11b3c12bfa702cc0ebafc05c5a31",
+            "matched_text": "PolyPhen2"
+          }
+        ],
+        "reported_model_names": [
+          "PolyPhen2 HDIV",
+          "PolyPhen2 HVAR"
+        ],
+        "primary_paragraph_index": 38
+      },
+      "P154": {
+        "pmcid": "PMC11525182",
+        "doi": "10.1038/s41588-024-01919-z",
+        "xml_sha256": "fc8f4f7a20372c8d7efbb1645cda3008e9a3472b0768fcae0105772b0472351d",
+        "review_disposition": "direct",
+        "role": "DeepRVAT missense features and comparator burdens",
+        "use_summary": "Used PolyPhen2 as a DeepRVAT input. For the STAAR comparator, a disruptive missense variant required a probably damaging PolyPhen2 call together with a deleterious SIFT call.",
+        "scope": "DeepRVAT model inputs, the STAAR comparison masks and the alternative gene burdens were separate analyses.",
+        "version_reported": null,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 11,
+            "section": "Results / DeepRVAT improves RVAT yield and replication in UKBB",
+            "paragraph_sha256": "721971f89d07a782ce804028bc4a07638045f70e703d290ee06678f83717f85f",
+            "matched_text": "PolyPhen2"
+          },
+          {
+            "paragraph_index": 40,
+            "section": "Methods / Alternative RVAT methods / STAAR",
+            "paragraph_sha256": "4f928fa8ee557d339fc9b2b6d1f0a19e93004aa7daab88eedbbc9d9240159f4b",
+            "matched_text": "PolyPhen2"
+          }
+        ],
+        "reported_model_names": [
+          "PolyPhen-2"
+        ],
+        "primary_paragraph_index": 40
+      },
+      "P172": {
+        "pmcid": "PMC10806738",
+        "doi": "10.1016/j.ajhg.2023.11.010",
+        "xml_sha256": "7b28cbb7dd78fa4950da9634c7c42ba8548c7580c229037c06f752c9b0b1431c",
+        "review_disposition": "direct",
+        "role": "Concordant predictions for a recurrent MAX substitution",
+        "use_summary": "Reported a pathogenicity prediction for the recurrent de novo MAX p.Arg60Gln variant from PolyPhen2. All five assessments in Figure 1C were concordant.",
+        "scope": "The article reports the predictions in Results and Figure 1C. It gives no standalone predictor version or invocation.",
+        "version_reported": null,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 15,
+            "section": "Results / Identification of the recurrent MAX p.Arg60Gln de novo variant in two independent datasets",
+            "paragraph_sha256": "36ea8127b4f62267d5de972d8c6212e277d9ef14c95bc000c777933ae4d66e26",
+            "matched_text": "PolyPhen2"
+          }
+        ],
+        "reported_model_names": [
+          "PolyPhen-2"
+        ],
+        "primary_paragraph_index": 15
+      },
+      "P180": {
+        "pmcid": "PMC11739871",
+        "doi": "10.1016/j.ajhg.2024.10.022",
+        "xml_sha256": "da52d87762688261114ecbab2ed96ddd482f7cf2c6ec4b1360e0df9f2051eb8a",
+        "review_disposition": "direct",
+        "role": "Damaging calls in 36 Armenian genomes",
+        "use_summary": "Reported 10,442 variants annotated by PolyPhen as damaging or potentially damaging, including 7,472 shared with SIFT. A novel MEFV missense variant had a PolyPhen score of 0.998.",
+        "scope": "The genome-wide counts cover the 36 modern samples. The individual MEFV example gives a numeric PolyPhen score.",
+        "version_reported": null,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 31,
+            "section": "Results / Variants statistics for modern Armenian dataset",
+            "paragraph_sha256": "194a09c3b5d65325cf64d89bf1e8069b4243d670712bfc36c72df60e0b7255dc",
+            "matched_text": "PolyPhen"
+          },
+          {
+            "paragraph_index": 32,
+            "section": "Results / Variants statistics for modern Armenian dataset",
+            "paragraph_sha256": "4554c07a706be10d6e51e48a9a6caa05fc4c2eb48f69e3851ca11ed7027af1be",
+            "matched_text": "PolyPhen"
+          }
+        ],
+        "reported_model_names": [],
+        "primary_paragraph_index": 31
+      },
+      "P197": {
+        "pmcid": "PMC11568763",
+        "doi": "10.1016/j.ajhg.2024.09.006",
+        "xml_sha256": "88e5e37c9ddcd71c7aaa2429af134c25a7260edde6981956f685345e73b87082",
+        "review_disposition": "direct",
+        "role": "Eligibility filter for MARK2 missense variants",
+        "use_summary": "Counted the PolyPhen2 call together with SIFT, CADD and REVEL when filtering MARK2 missense variants. At least three of the four had to predict a deleterious effect.",
+        "scope": "The stated threshold is strictly greater than two. The predictor screen is separate from the study's other eligibility criteria.",
+        "version_reported": null,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 6,
+            "section": "Material and methods / Detection of MARK2 variants",
+            "paragraph_sha256": "f06728f77d6f627338897388572f9bd523a5961b1629451b85f8081886ff8b5f",
+            "matched_text": "PolyPhen2"
+          }
+        ],
+        "reported_model_names": [
+          "PolyPhen-2"
+        ],
+        "primary_paragraph_index": 6
+      },
+      "P204": {
+        "pmcid": "PMC12808971",
+        "doi": "10.1016/j.ajhg.2025.09.012",
+        "xml_sha256": "19095a8cf795209c6a2cfb83096a9dddd3cecfe3915390f841d2ff5f7ed6d4cf",
+        "review_disposition": "direct",
+        "role": "Concordant calls for UK Biobank allelic-series masks",
+        "use_summary": "Required probably or possibly damaging PolyPhen together with deleterious SIFT for the damaging mask, and benign PolyPhen together with tolerated SIFT for the benign mask. Both SIFT conditions included their low-confidence labels.",
+        "scope": "The authors applied VEP v109.3 consequences and retained the most severe consequence per variant–gene pair. The quantitative alternative predictors were a separate analysis.",
+        "version_reported": null,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 33,
+            "section": "Material and methods / Preparation of UKB data / Whole-exome sequencing data",
+            "paragraph_sha256": "a1caeaf182d001dfaa1b30f60d2658b5480b530a2ee7a399ea2ccf33b4efe5a0",
+            "matched_text": "PolyPhen"
+          },
+          {
+            "paragraph_index": 46,
+            "section": "Results / Alternate annotation and weighting schemes provide consistent results",
+            "paragraph_sha256": "a61f9dad2d8ee000beac0fd05803b9cb3f7f7afd87544c11e7006b6263039f71",
+            "matched_text": "PolyPhen-2"
+          }
+        ],
+        "reported_model_names": [
+          "PolyPhen-2"
+        ],
+        "primary_paragraph_index": 33
+      },
+      "P222": {
+        "pmcid": "PMC12510259",
+        "doi": "10.1016/j.ajhg.2025.08.008",
+        "xml_sha256": "61ee16460af7c0e99cc2cb7c0a5c008929f32efa3863efb62d910f55bf8e648f",
+        "review_disposition": "direct",
+        "role": "Predicted damaging votes for rare PRKCI variants",
+        "use_summary": "Used PolyPhen-2, SIFT and AlphaMissense to assess rare protein-altering PRKCI variants. Figure 1B colored variants by the number of predictors calling them damaging, from zero to three.",
+        "scope": "The paper reports individual predictions as well as a three-tool count. Functional testing has its own outcome column.",
+        "version_reported": null,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 11,
+            "section": "Material and methods / Sample preparation and whole-genome sequencing / Variant filtering and annotation",
+            "paragraph_sha256": "07851b965bf9be832d6f7bca20cdf7ca71f7b215eb91666e120b836648d29367",
+            "matched_text": "PolyPhen-2"
+          },
+          {
+            "paragraph_index": 27,
+            "section": "Results / PRKCI is enriched for de novo variants in VWS and OFC phenotypes",
+            "paragraph_sha256": "ad31a58195d8e87d0203d8b762d4b358eb5f23e7059c6378c5cd7a43e52c0967",
+            "matched_text": "PolyPhen2"
+          },
+          {
+            "paragraph_index": 45,
+            "section": "Discussion",
+            "paragraph_sha256": "4c2fc3fe5f4c886d163cc42d61279d60f0a31af2d16f3105c5017d51634448d8",
+            "matched_text": "PolyPhen2"
+          }
+        ],
+        "reported_model_names": [
+          "PolyPhen-2"
+        ],
+        "primary_paragraph_index": 11
+      }
+    }
+  }
+}

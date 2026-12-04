@@ -1,3 +1,17 @@
+# SIFT and PolyPhen missense annotations in 12 human studies
+
+250 papers · 265 validated tool families (53 native, 212 upstream) · 2,651 reviewed observations · 165 pending observations · 196 missing labels.
+
+The 12 SIFT and ten PolyPhen uses include VEP lookups, transcript-specific predictions and paper-specific damaging-variant filters.
+
+**Warnings and required actions**
+
+Preserve transcript, model and confidence information. Use each paper’s own rules to interpret the annotation. Standalone predictor execution remains unverified.
+
+[Study annotations and interpretation](../../missense-predictors.md)
+
+---
+
 # PredictDB training and brain-model selection
 
 250 papers · 265 validated tool families (53 native, 212 upstream) · 2,630 reviewed observations · 182 pending observations · 196 missing labels.
