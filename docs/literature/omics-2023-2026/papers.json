@@ -8494,11 +8494,12 @@
         "evidence_paragraph_sha256": "94d387bc55a72ef306a33a08e4442c2ac0aebf21bc4189f396c77956275ad8e4",
         "use_summary": "Estimated single-sample pathway activities with GSVA, compared paired post- and pretreatment tumors with Wilcoxon tests, and correlated glucocorticoid-receptor and Hallmark signatures across samples.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823405/ (section: Methods / RNA-seq analyses)",
-        "implementation_scope_note": "The authors identify GSVA without specifying its package version or kernel. They also run a separate ranked-list GSEA with clusterProfiler.",
+        "implementation_scope_note": "The breast cancer study used paired tumor pathway scores. Published figures give the GR–E2F and GR–G2M Spearman correlations and the paired GR and PR comparisons. Patient-level expression requires EGA access.",
         "source_role_qualification": {
           "record": "docs/literature/corto/SOURCE-ROLES.json",
           "attribution": "study methods"
-        }
+        },
+        "additional_study_evidence": "docs/literature/gsva/QUALIFICATION.json"
       },
       {
         "tool_id": "hisat2",
@@ -13403,11 +13404,12 @@
         "evidence_paragraph_sha256": "e15c2e914e8ed16d6546c345fb35deaa7008091d0927a9ed21fe14e90ab629d7",
         "use_summary": "Used GSVA 1.40.1 on a SummarizedExperiment of normalized public RNA-seq counts and a 797-gene activation signature, with a Poisson kernel and gene-set size limits of 10 and 6,000.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754113/ (section: Methods / MED12 CAR activation scoring)",
-        "implementation_scope_note": "The named gsva function and Poisson kernel differ from the raw ssGSEA walk available in the original signature-score command.",
+        "implementation_scope_note": "The archived analysis passed a variance-stabilized count assay to GSVA 1.40.1 with a Poisson kernel. The packaged command and original R fit recovered the 797-gene signature and reproduced all 12 published scores to nine decimal places.",
         "source_role_qualification": {
           "record": "docs/literature/corto/SOURCE-ROLES.json",
           "attribution": "study methods"
-        }
+        },
+        "additional_study_evidence": "docs/literature/gsva/QUALIFICATION.json"
       },
       {
         "tool_id": "harmony",
@@ -37548,7 +37550,7 @@
         "usage_context": "reported-figure-analysis",
         "analysis_role": "Comparing macrophage expression signatures across conditions",
         "use_summary": "Figure 7c reports GSVA scores across 67 monocyte or macrophage conditions to compare their transcriptional profiles with two liver scar-associated macrophage signatures.",
-        "implementation_scope_note": "The figure identifies the method. The package release, kernel and complete numeric scores are unspecified.",
+        "implementation_scope_note": "The archived human liver study used the modern gsvaParam interface. GSVA 2.6.15 was tested on its two signatures across 67 conditions. The authors did not pin a version or deposit the exact score or row-order tables.",
         "matched_text": "GSVA",
         "version_reported_near_name": null,
         "source_role_qualification": {
@@ -37557,7 +37559,8 @@
         },
         "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "evidence_selection": "individually-reviewed-complete-named-context-census",
-        "extraction_score": null
+        "extraction_score": null,
+        "additional_study_evidence": "docs/literature/gsva/QUALIFICATION.json"
       },
       {
         "tool_id": "harmony",
@@ -71162,11 +71165,12 @@
         "evidence_paragraph_sha256": "1cbfade64022331db7b021d099ae38c0a762099c06fd618ca937d4bd98b1452a",
         "use_summary": "Applied GSVA to SCT-normalized spot expression using mouse Hallmark gene sets with at least five members. The authors scaled pathway scores before comparing each neighborhood with the others.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447109/ (section: Methods / GSVA)",
-        "implementation_scope_note": "The authors exclude genes expressed in at most one spot. The package version and scoring kernel are unspecified.",
+        "implementation_scope_note": "The mouse colitis study ran GSVA on SCT-normalized expression with mouse Hallmark sets. Supplementary Table 2 reports downstream cluster contrasts. Exact reproduction of spot scores requires the authors’ preprocessing, gene sets, package version and kernel.",
         "source_role_qualification": {
           "record": "docs/literature/corto/SOURCE-ROLES.json",
           "attribution": "study methods"
-        }
+        },
+        "additional_study_evidence": "docs/literature/gsva/QUALIFICATION.json"
       },
       {
         "tool_id": "harmony",

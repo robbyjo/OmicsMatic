@@ -30478,9 +30478,9 @@
     "name": "GSVA",
     "pattern": "(?<![A-Za-z0-9_])gsva(?![A-Za-z0-9_])",
     "role": "Per-sample gene-set activity scoring",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Existing Java raw ssGSEA integrated-walk scoring. The reviewed papers report GSVA pathway analysis, including a Poisson kernel in P032; these kernel workflows still require separate qualification.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/enrichment/SignatureScores.java",
+    "coverage_note": "Native raw ssGSEA integrated-walk scores and upstream GSVA kernel-based pathway scores. The packaged R adapter supports the historical 1.40.1 gsva interface and the modern 2.6.15 gsvaParam interface.",
     "paper_count": 4,
     "papers": [
       "P020",
@@ -30490,10 +30490,18 @@
     ],
     "implementation_status": "native-subset-validated",
     "implementation_source": "src/main/java/org/jlinalg/enrichment/SignatureScores.java",
-    "implementation_scope": "Existing Java raw ssGSEA integrated-walk scoring. The reviewed papers report GSVA pathway analysis, including a Poisson kernel in P032; these kernel workflows still require separate qualification.",
+    "implementation_scope": "Native raw ssGSEA integrated-walk scores and upstream GSVA kernel-based pathway scores. The packaged R adapter supports the historical 1.40.1 gsva interface and the modern 2.6.15 gsvaParam interface.",
     "validation_note": "New native subset has reference/property/CLI tests; complete upstream software parity is not claimed.",
     "source_roles_reviewed": 4,
-    "source_role_qualification": "docs/literature/corto/SOURCE-ROLES.json"
+    "source_role_qualification": "docs/literature/corto/SOURCE-ROLES.json",
+    "upstream_implementation_source": "src/main/java/org/jlinalg/cli/GsvaScoreCli.java",
+    "upstream_qualification": "docs/literature/gsva/QUALIFICATION.json",
+    "upstream_documentation": "docs/gsva-score.md",
+    "current_qualification": "docs/literature/gsva/QUALIFICATION.json",
+    "current_documentation": "docs/gsva-score.md",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "new_scoped_integration_credit": 0
   },
   {
     "id": "flashpca",

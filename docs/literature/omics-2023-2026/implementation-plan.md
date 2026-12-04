@@ -1,3 +1,17 @@
+# GSVA pathway scoring in four expression studies
+
+250 papers · 269 validated tool families (55 native, 214 upstream) · 2,718 reviewed observations · 105 pending observations · 193 missing labels.
+
+Historical GSVA reproduced 12 published T-cell scores to nine decimal places. The liver study used a different GSVA interface.
+
+**Warnings and required actions**
+
+Select the package version, expression scale and kernel used by the study. The liver heatmap omits its row-order file and numeric source table.
+
+[Command and comparison results](../../gsva-studies.md)
+
+---
+
 # Adrenal signature scoring with corto
 
 250 papers · 269 validated tool families (55 native, 214 upstream) · 2,718 reviewed observations · 105 pending observations · 193 missing labels.
@@ -1824,7 +1838,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | Azimuth | 4 | missing | No equivalent workflow identified in the current source inventory. |
 | PrediXcan | 4 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |
 | DiffBind | 4 | missing | The exact replicate/design/count/filter/statistical workflow remains missing. |
-| GSVA | 4 | native-subset-validated | Existing Java raw ssGSEA integrated-walk scoring. The reviewed papers report GSVA pathway analysis, including a Poisson kernel in P032; these kernel workflows still require separate qualification. |
+| GSVA | 4 | native-subset-validated | Native raw ssGSEA integrated-walk scores and upstream GSVA kernel-based pathway scores. The packaged R adapter supports the historical 1.40.1 gsva interface and the modern 2.6.15 gsvaParam interface. |
 | FlashPCA | 4 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |
 | DRAGEN | 4 | missing | Four studies report BaseSpace RNA alignment, jointly attributed single-cell preprocessing or germline/trio calling. Vendor execution is skipped pending a compatible licensed platform and inputs. |
 | Popcorn | 4 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |

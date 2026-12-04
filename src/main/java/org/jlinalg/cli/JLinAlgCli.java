@@ -285,6 +285,8 @@ public final class JLinAlgCli {
 
     private static int dispatch(String[] arguments, PrintStream output,
             PrintStream errorOutput) {
+        if (arguments.length > 0 && arguments[0].equals("gsva-score"))
+            return GsvaScoreCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("signature-score"))
             return SignatureScoreCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("intervals"))
@@ -722,6 +724,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar plot --help
               java -jar omicsmatic-<version>.jar study --help
               java -jar omicsmatic-<version>.jar signature-score --help
+              java -jar omicsmatic-<version>.jar gsva-score --help
               java -jar omicsmatic-<version>.jar intervals --help
               java -jar omicsmatic-<version>.jar scvi-tools --help
               java -jar omicsmatic-<version>.jar scarches-transfer --help

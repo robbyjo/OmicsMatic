@@ -1,3 +1,17 @@
+# GSVA pathway scoring in four expression studies
+
+250 papers · 269 validated tool families (55 native, 214 upstream) · 2,718 reviewed observations · 105 pending observations · 193 missing labels.
+
+Historical GSVA reproduced 12 published T-cell scores to nine decimal places. The liver study used a different GSVA interface.
+
+**Warnings and required actions**
+
+Select the package version, expression scale and kernel used by the study. The liver heatmap omits its row-order file and numeric source table.
+
+[Command and comparison results](../../gsva-studies.md)
+
+---
+
 # Adrenal signature scoring with corto
 
 250 papers · 269 validated tool families (55 native, 214 upstream) · 2,718 reviewed observations · 105 pending observations · 193 missing labels.
