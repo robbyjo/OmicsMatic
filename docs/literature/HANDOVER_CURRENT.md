@@ -4,6 +4,8 @@ The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJ
 
 scds now scores doublets per capture. Java computes CXDS co-expression scores, and the original scds 1.18.0 runtime supplies boosted scores, hybrid scores and estimated calls. Across 10,876 public cells and nuclei all estimated calls matched independent original-package runs. The two catalog papers leave the scds calling mode and cutoff unspecified. Their original barcode-level decisions remain unverified. [Commands and warnings](../scds-studies.md) · [Paper uses](scds-studies/SOURCE-ROLES.json) · [Qualification](scds-studies/QUALIFICATION.json) · [Reference recovery](scds-studies/REFERENCE-GCS.json)
 
+scds cleanup recovered 774,520,832 bytes on Windows and 2,941,403,136 bytes on Linux. The three benchmark objects passed full GCS readback and the retained scds runtime scored 256 cells after cleanup. [Cleanup receipt](scds-studies/CLEANUP.json)
+
 GREAT now assigns peaks to genes and tests region enrichment against a supplied background in Java. Its three domain rules matched original GREAT on both study assemblies. The liver paper’s 100 reported raw p-values reproduced with an inferred background of 254,979 peaks. Its public full-depth BED has 306,706 peaks. Only 239 of 516 NK-T markers match that BED exactly. Preserve this distinction and the gene-set version when rerunning the analysis. [Commands and recovery](../great-studies.md) · [Paper uses](great-studies/SOURCE-ROLES.json) · [Qualification](great-studies/QUALIFICATION.json)
 
 GREAT cleanup recovered 762,167,296 bytes on Windows and 857,387,008 bytes on Linux. The 11-member reference archive passed complete generation-specific GCS readback. [Cleanup receipt](great-studies/CLEANUP.json)
