@@ -1,3 +1,17 @@
+# Differential splicing from aligned reads and deposited P027 results
+
+250 papers · 243 validated tool families (46 native, 197 upstream) · 2,497 reviewed observations · 298 pending observations · 210 missing labels.
+
+Original rMATS-Turbo 4.1.2 BAM counting and independent-group fits for five alternative-splicing event types, with native Java selection for JC and JCEC result sets.
+
+**Warnings and required actions**
+
+Check used reads for each BAM and keep JC and JCEC counts separate. Review NA rows, use the declared biological group order, and preserve the paper's strict raw P and inclusive absolute delta PSI thresholds.
+
+[Command and comparison results](../../rmats-fit.md)
+
+---
+
 # GWAS variant filters and cohort diagnostics
 
 250 papers · 242 validated tool families (46 native, 196 upstream) · 2,495 reviewed uses · 300 pending uses · 211 missing labels.
@@ -1711,7 +1725,7 @@ Nature · 2025-12-10 · [DOI](https://doi.org/10.1038/s41586-025-09853-8) · [Pr
 | nf-core | Reusable sequencing analysis pipelines. | Methods / Illumina sequencing and alternative splicing analysis |
 | Picard | Removed PCR duplicates with MarkDuplicates after STAR alignment. | Methods / RIP–seq |
 | PyMOL | Illustrated the selected highest-scoring AlphaFold3 multimer/docking prediction using PyMOL v2.5.8. | Methods / AlphaFold3 multimer prediction |
-| rMATS | Differential alternative splicing. | Methods / Illumina sequencing and alternative splicing analysis |
+| rMATS | Used rMATS 4.1.2 after STAR alignment of C. elegans reads to quantify alternative splicing events. Selected events with absolute delta PSI at least 0.05 and raw P below 0.05. | Methods / Illumina sequencing and alternative splicing analysis |
 | SAMtools | The authors named SAMtools and BCFtools together for variant identification in C. elegans alignments. | Methods / EMS screening and whole-genome sequencing |
 | Snakemake | Analysis workflow execution. | Methods / RIP–seq |
 | STAR | Aligned paired RIP-seq reads remaining after Bowtie2 repetitive-RNA removal to C. elegans ce11 using STAR 2.7.9a, local ends, minimum matched bases/score 100, unique mapping, noncanonical-junction removal, BySJout filtering and retained unmapped reads. | Methods / RIP–seq |
@@ -4925,7 +4939,7 @@ American Journal of Human Genetics · 2025-11-12 · [DOI](https://doi.org/10.101
 | LeafCutter | Used LeafCutter intron-cluster splicing quantification as one molecular representation in the standard sQTL benchmark across five GTEx tissues, comparing it with MAJIQ LSVs and normalized Salmon isoform expression. | Results / Analysis of GTEx tissues points to potential improvement for sQTL modeling |
 | MAJIQ | The authors used MAJIQ local splicing variation measurements to represent junction use in their sQTL analysis and integrated this information with isoform ratios. | Results / Analysis of GTEx tissues points to potential improvement for sQTL modeling |
 | QTLtools | Molecular QTL mapping and QC. | Results / Analysis of GTEx tissues points to potential improvement for sQTL modeling |
-| rMATS | Differential alternative splicing. | Results / MAJIQTL offers a robust and powerful statistical framework for sQTL discovery and analysis |
+| rMATS | Discussed rMATS as an example of event-based splicing quantification and described compatibility with MAJIQTL. The study does not establish that the authors ran rMATS. | Results / MAJIQTL offers a robust and powerful statistical framework for sQTL discovery and analysis |
 | Salmon | Used Salmon transcript TPM and normalized isoform abundance within each gene to form percentage phenotypes for sQTL comparisons. MAJIQTL combines these isoform representations with MAJIQ splice-junction/event quantifications. | Results / Analysis of GTEx tissues points to potential improvement for sQTL modeling |
 | SpliceAI | Defined splice-site-disrupting sQTL annotations using SpliceAI delta scores>0.2 at the relevant 5-prime or 3-prime junction site, then compared their enrichment among discovered sQTLs. | Results / MAJIQTL improves sQTL enrichment in functional annotation and identifies sQTLs that explain the GWAS signal for neurodegenerative disorders |
 

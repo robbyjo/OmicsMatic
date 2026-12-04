@@ -1,3 +1,17 @@
+# Differential splicing from aligned reads and deposited P027 results
+
+250 papers · 243 validated tool families (46 native, 197 upstream) · 2,497 reviewed observations · 298 pending observations · 210 missing labels.
+
+Original rMATS-Turbo 4.1.2 BAM counting and independent-group fits for five alternative-splicing event types, with native Java selection for JC and JCEC result sets.
+
+**Warnings and required actions**
+
+Check used reads for each BAM and keep JC and JCEC counts separate. Review NA rows, use the declared biological group order, and preserve the paper's strict raw P and inclusive absolute delta PSI thresholds.
+
+[Command and comparison results](../../rmats-fit.md)
+
+---
+
 # GWAS variant filters and cohort diagnostics
 
 250 papers · 242 validated tool families (46 native, 196 upstream) · 2,495 reviewed uses · 300 pending uses · 211 missing labels.

@@ -1,0 +1,152 @@
+{
+  "runtime": "4.1.2",
+  "direct_output_files_exact": 36,
+  "read_outcomes_exact": true,
+  "reads_used_per_bam": [
+    89059,
+    88284,
+    88609,
+    86027
+  ],
+  "event_tables": {
+    "human": {
+      "SE-JC": {
+        "rows": 197,
+        "selected": 15,
+        "unassessable": 0
+      },
+      "SE-JCEC": {
+        "rows": 205,
+        "selected": 17,
+        "unassessable": 0
+      },
+      "MXE-JC": {
+        "rows": 17,
+        "selected": 4,
+        "unassessable": 0
+      },
+      "MXE-JCEC": {
+        "rows": 17,
+        "selected": 3,
+        "unassessable": 0
+      },
+      "A3SS-JC": {
+        "rows": 46,
+        "selected": 8,
+        "unassessable": 0
+      },
+      "A3SS-JCEC": {
+        "rows": 47,
+        "selected": 10,
+        "unassessable": 0
+      },
+      "A5SS-JC": {
+        "rows": 36,
+        "selected": 6,
+        "unassessable": 0
+      },
+      "A5SS-JCEC": {
+        "rows": 39,
+        "selected": 5,
+        "unassessable": 0
+      },
+      "RI-JC": {
+        "rows": 47,
+        "selected": 3,
+        "unassessable": 0
+      },
+      "RI-JCEC": {
+        "rows": 55,
+        "selected": 6,
+        "unassessable": 0
+      }
+    },
+    "deposited": {
+      "SE-JC": {
+        "rows": 5757,
+        "selected": 191,
+        "unassessable": 18
+      },
+      "SE-JCEC": {
+        "rows": 5769,
+        "selected": 246,
+        "unassessable": 15
+      },
+      "MXE-JC": {
+        "rows": 686,
+        "selected": 36,
+        "unassessable": 0
+      },
+      "MXE-JCEC": {
+        "rows": 687,
+        "selected": 31,
+        "unassessable": 0
+      },
+      "A3SS-JC": {
+        "rows": 922,
+        "selected": 54,
+        "unassessable": 4
+      },
+      "A3SS-JCEC": {
+        "rows": 923,
+        "selected": 53,
+        "unassessable": 4
+      },
+      "A5SS-JC": {
+        "rows": 550,
+        "selected": 44,
+        "unassessable": 5
+      },
+      "A5SS-JCEC": {
+        "rows": 551,
+        "selected": 44,
+        "unassessable": 4
+      },
+      "RI-JC": {
+        "rows": 460,
+        "selected": 49,
+        "unassessable": 2
+      },
+      "RI-JCEC": {
+        "rows": 461,
+        "selected": 46,
+        "unassessable": 2
+      }
+    }
+  },
+  "controls": {
+    "missing_runtime": 3,
+    "zero_read_support": 2,
+    "incomplete_tables": 2
+  },
+  "jar_sha256": "558518b59bccec5976df4570148de394c7676c9703e3ecf116cebb40e2e2a19b",
+  "tests": {
+    "org.jlinalg.cli.RmatsFitCliTest": 2,
+    "org.jlinalg.cli.RmatsResultsCliTest": 4,
+    "org.jlinalg.splicing.RmatsResultScannerTest": 3
+  },
+  "upstream_source": "https://github.com/Xinglab/rmats-turbo/tree/de501b85b97e8276d5d9f7e5f8a5b85ebdc99c28",
+  "preparation_threads": {
+    "tested_2": {
+      "status": "failed",
+      "exit": 139,
+      "result_admitted": false
+    },
+    "tested_1": {
+      "status": "completed",
+      "admitted": true
+    }
+  },
+  "scope": "Independent original BAM fit on four human chromosome-X libraries. Exact paper-rule selection on ten P027 author-deposited statistical tables. Original P027 FASTQs and BAMs were not refit. P190 discusses interoperability.",
+  "source_sha256_lf": {
+    "src/main/java/org/jlinalg/cli/RmatsFitCli.java": "c3acfe0b9ee16194ea2458de94aaedea498c5dfdf1764b6b56ffa9ecb4854d1c",
+    "src/main/java/org/jlinalg/cli/RmatsEventTables.java": "e35bebaffa9713882a3eb966958557c013fb8e4010faf17b5b40354b8eedcaba",
+    "src/main/resources/org/jlinalg/cli/rmats_fit.py": "4c9721e0b2ead761fbb830035978111c08f8a8c214b6aea0d2499584e3184240",
+    "src/test/java/org/jlinalg/cli/RmatsFitCliTest.java": "49a8e7db640db87dd6d5f90df5ac009083c615d1300c8958caf82d5b7ff64ffd",
+    "src/main/java/org/jlinalg/splicing/RmatsResults.java": "ac7efec3e6d4403e8a583fe5279372e4702b93695dffc1a67518b1f33b315498",
+    "src/main/java/org/jlinalg/splicing/RmatsResultScanner.java": "cde1453fc0ca347bcef51bbf30e2ef46a5bbfe53240286659431d1f90c915bf4",
+    "tools/literature/rmats/public_reference.py": "9c07d2b3455aafaf854ed47179becde1a459727520f51b90e2570c1292ceb163",
+    "tools/literature/rmats/qualify.py": "45745cf8575aabb919e9481b83cfa615591a6f955c1a9190c19f3701e81bb00a",
+    "docs/literature/rmats/linux-64.lock": "912968fc764a11e36a95a922db9a4b0512c5ce19f7bb95ee1f1e7e3bbb56dadc"
+  }
+}
