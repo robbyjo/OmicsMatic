@@ -124,6 +124,56 @@ def paragraphs(root):
     return result
 
 
+def list_item_paragraphs(root):
+    """Yield separately addressable JATS list paragraphs, preserving the section paragraph numbering."""
+    body = root.find("body")
+    if body is None:
+        return
+    parents = {child: parent for parent in body.iter() for child in parent}
+    for ordinal, node in enumerate(body.findall(".//list-item/p"), 1):
+        ancestors = []
+        current = parents[node]
+        while current is not body:
+            ancestors.append(current)
+            current = parents[current]
+        if any(a.tag in {"ref-list", "supplementary-material", "table-wrap", "fig"} for a in ancestors):
+            continue
+        section = " / ".join(words(a.find("title")) for a in reversed(ancestors)
+                             if a.tag == "sec" and a.find("title") is not None)
+        row = dict(section=section, text=words(node), match_text=matching_words(node),
+                   anchor_kind="jats-list-item-paragraph", list_paragraph_ordinal=ordinal)
+        if node.get("id"):
+            row.update(xml_id=node.get("id"), xpath=".//body//list-item/p[@id='" + node.get("id") + "']")
+        yield row
+
+
+def evidence_pointer(paragraph):
+    if "paragraph_index" in paragraph:
+        return {"evidence_paragraph_index": paragraph["paragraph_index"]}
+    return {"evidence_" + key: paragraph[key] for key in ("anchor_kind", "list_paragraph_ordinal", "xml_id", "xpath")}
+
+
+def reviewed_list_paragraphs(root, reviews):
+    """Resolve explicitly reviewed list anchors without opening all lists to keyword extraction."""
+    selected = [review for review in reviews if review.get("evidence_anchor_kind") == "jats-list-item-paragraph"]
+    if not selected:
+        return []
+    rows = list(list_item_paragraphs(root))
+    result = {}
+    for review in selected:
+        xml_id = review["evidence_xml_id"]
+        matches = [p for p in rows if p.get("xml_id") == xml_id]
+        if len(matches) != 1:
+            raise ValueError("Ambiguous or missing reviewed JATS list paragraph: " + xml_id)
+        p = matches[0]
+        if (any(review.get(k) != v for k, v in evidence_pointer(p).items()) or
+                "evidence_paragraph_index" in review or review["evidence_section"] != p["section"] or
+                review["evidence_paragraph_sha256"] != hashlib.sha256(p["text"].encode("utf-8")).hexdigest()):
+            raise ValueError("Reviewed JATS list paragraph differs: " + xml_id)
+        result[xml_id] = p
+    return list(result.values())
+
+
 def validate_supporting_evidence(paragraphs_, reviews, registry=None):
     """Guard paragraph identity and, with a registry, explicit named or linked method support."""
     by_index = {p["paragraph_index"]: p for p in paragraphs_}
@@ -221,7 +271,7 @@ def tool_matches(paragraphs_, registry, preferred_evidence=None):
             continue
         paragraph_hash = hashlib.sha256(paragraph["text"].encode("utf-8")).hexdigest()
         for tool in registry:
-            if not eligible_section and preferred_evidence.get(tool["id"]) != paragraph_hash:
+            if (not eligible_section or "anchor_kind" in paragraph) and preferred_evidence.get(tool["id"]) != paragraph_hash:
                 continue
             searchable = paragraph.get("match_text", paragraph["text"])
             match = named_tool_match(tool, searchable)
@@ -244,7 +294,7 @@ def tool_matches(paragraphs_, registry, preferred_evidence=None):
             candidate = {"tool_id": tool["id"], "tool": tool["name"],
                          "analysis_role": tool["role"],
                          "evidence_section": paragraph["section"],
-                         "evidence_paragraph_index": paragraph["paragraph_index"],
+                         **evidence_pointer(paragraph),
                          "evidence_text": paragraph["text"],
                          "evidence_sentence": sentence,
                          "matched_text": match.group(), "extraction_score": score,
@@ -335,6 +385,8 @@ def publication_record(paper, reviewed_uses=None):
             if purposes:
                 tool["use_summary"] = "Used for " + "; ".join(purposes) + "."
         tool["evidence_locator"] = paper["fulltext_url"] + " (section: " + tool["evidence_section"] + ")"
+        if tool.get("evidence_anchor_kind") == "jats-list-item-paragraph":
+            tool["evidence_locator"] = paper["fulltext_url"].rstrip("/") + "/#" + tool["evidence_xml_id"]
         tool["review_status"] = "source-evidence-extracted; semantic-completeness-review-open"
         review = usage_reviews.get((paper["pmcid"], tool["tool_id"]))
         if review is not None:
@@ -381,9 +433,10 @@ def process(record, registry, retry_failures=False):
         ps = paragraphs(root)
         review_file = Path(__file__).with_name("reviewed-uses.json")
         reviews = json.loads(review_file.read_text(encoding="utf-8"))["reviews"] if review_file.exists() else []
-        validate_supporting_evidence(ps, [r for r in reviews if r["pmcid"] == pmcid], {t["id"]: t for t in registry})
-        preferred = {r["tool_id"]: r["evidence_paragraph_sha256"] for r in reviews if r["pmcid"] == pmcid}
-        tools = tool_matches(ps, registry, preferred)
+        paper_reviews = [r for r in reviews if r["pmcid"] == pmcid]
+        validate_supporting_evidence(ps, paper_reviews, {t["id"]: t for t in registry})
+        preferred = {r["tool_id"]: r["evidence_paragraph_sha256"] for r in paper_reviews}
+        tools = tool_matches(ps + reviewed_list_paragraphs(root, paper_reviews), registry, preferred)
         licenses = [words(el) for el in root.findall("front/article-meta/permissions/license")]
         code_links = []
         for element in root.iter("ext-link"):

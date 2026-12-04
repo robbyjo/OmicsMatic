@@ -1,3 +1,17 @@
+# Variant annotation in 25 studies
+
+250 papers · 265 validated tool families (53 native, 212 upstream) · 2,681 reviewed observations · 141 pending observations · 196 missing labels.
+
+Ten studies used ANNOVAR, ten used REVEL and ten used AlphaMissense. These overlapping groups span 24 human studies and one broomcorn millet study.
+
+**Warnings and required actions**
+
+Use the paper’s build, transcript, database release and threshold for each comparison. In P196, the Table S4 GRCh37 heading conflicts with the chromosome accession for Thr359Pro. Resolve the assembly before matching this variant by coordinate.
+
+[Study annotations, cutoffs and source evidence](../../variant-annotation-studies.md)
+
+---
+
 # SIFT and PolyPhen missense annotations in 12 human studies
 
 250 papers · 265 validated tool families (53 native, 212 upstream) · 2,651 reviewed observations · 165 pending observations · 196 missing labels.
@@ -2269,7 +2283,7 @@ Nature · 2025-12-10 · [DOI](https://doi.org/10.1038/s41586-025-09792-4) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| AlphaMissense | Missense variant pathogenicity prediction. | Methods / Duplex sequencing bioinformatic analyses |
+| AlphaMissense | Annotated duplex-sequencing mutations with AlphaMissense and classified scores strictly above 0.56 as putative drivers. The study reported 14 distinct putative BRAF driver mutations across 11 samples from one person. | Methods / Duplex sequencing bioinformatic analyses |
 | BWA | BWA-MEM aligned reads after UMI extraction to a GRCh38 reference without alternate contigs. Duplex consensus processing followed separately. | Methods / Duplex sequencing bioinformatic analyses |
 | dndscv | Estimated positive and negative selection using a bespoke coding reference for the sequencing panel, with the192-channel opportunity matrix adjusted by per-gene median coverage for each sample, tissue and cohort and zero coverage at blacklisted sites. | Methods / Positive selection analyses |
 | NanoSeq | Low-error somatic mutation sequencing analysis. | Methods / NanoSeq libraries |
@@ -3009,7 +3023,7 @@ Nature Genetics · 2023-12-28 · [DOI](https://doi.org/10.1038/s41588-023-01584-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| ANNOVAR | Variant functional annotation. | Methods / Functional annotation and GSEA |
+| ANNOVAR | Used FUMA 1.3.8 to annotate Parkinson’s disease discovery summary statistics with ANNOVAR functional annotations. | Methods / Functional annotation and GSEA |
 | CADD | Variant deleteriousness annotation. | Fine-mapping identifies six credible sets with single variants |
 | CrossMap | Genome-assembly coordinate conversion with format-specific interval, alignment and variant handling. | Methods / MAMA |
 | Eagle | Phased 23andMe genotypes using Finch or Eagle2 before Minimac3 imputation with combined 1000 Genomes Phase III and UK10K reference data. | Methods / 23andMe diverse ancestry data |
@@ -3083,6 +3097,7 @@ Nature Genetics · 2026-10-02 · [DOI](https://doi.org/10.1038/s41588-026-02776-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| ANNOVAR | Ran ANNOVAR with default settings on hg38 to label nonsynonymous variants. Prioritized 3′-UTR variants by intersecting ANNOVAR’s UTR labels with known microRNA-binding sites. | Methods / GWAS variant prioritization |
 | BCFtools | Custom scripts used mpileup for allelic-skew analysis. A second analysis used mpileup with allele-split alignments to call junctions for locus-specific phasing. | Methods / Allele-specific RNA-seq analysis |
 | Bowtie 2 | Aligned per-capture FASTQs to hg38 and used separate alternate-genome mappings with Bowtie 2 and BLAT to address mapping bias. | Methods / Single-allele MCC analysis |
 | FLASH | After adapter removal with Trim Galore 0.3.1, reconstructed full paired reads using FLASH 1.2.11 in single-allele MCC analysis. Subsequent stages used BLAT 35 on capture-site mini-chromosomes, custom splitting and Bowtie2 alignment, allele assignment and ligation-junction analysis. | Methods / Single-allele MCC analysis |
@@ -3294,7 +3309,7 @@ Nature Genetics · 2024-11-21 · [DOI](https://doi.org/10.1038/s41588-024-01975-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| ANNOVAR | Variant functional annotation. | Methods / Locus definitions, variant annotation and gene prioritization / Functional mapping and annotation processing and annotation |
+| ANNOVAR | Annotated variants and their LD partners with ANNOVAR through FUMA. The prioritization examined whether lead variants tagged protein-altering coding variants at r² > 0.65. | Methods / Locus definitions, variant annotation and gene prioritization / Functional mapping and annotation processing and annotation |
 | CAUSE | Tested selected exposure-to-DCM and DCM-to-outcome pairs after discovery and MR-Egger filtering. CAUSE 1.2.0 estimated nuisance parameters from one million random markers and compared causal and sharing models at exposure P < 0.001 after LD pruning at r² < 0.0005 over 10 Mb. | Methods / MR for DCM |
 | CellBender | Reused published DCM-versus-control differential-expression results derived from CellBender-adjusted counts, requiring adjusted two-sided P below 0.05 and absence of the published background-contamination flag for that source dataset. | Methods / Single-cell expression and DE |
 | coloc | Shared-signal colocalization analysis. | Methods / Locus definitions, variant annotation and gene prioritization / MR and colocalization for eQTLs and pQTLs |
@@ -3344,7 +3359,7 @@ Nature Genetics · 2024-11-21 · [DOI](https://doi.org/10.1038/s41588-024-01952-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| ANNOVAR | Variant functional annotation. | Methods / Functionally informed fine-mapping of genomic loci |
+| ANNOVAR | Combined the dilated cardiomyopathy GWAS and MTAG credible sets, then used ANNOVAR and Open Targets Genetics to annotate nearest genes, genic functions and CADD Phred scores. | Methods / Functionally informed fine-mapping of genomic loci |
 | CellChat | Used CellChatv1.0 with default settings in R4.0.3 to infer cell-type communication in DCM/control single-nucleus data from the curated ligand-receptor database and law-of-mass-action model; endocardial cells were distinguished from other endothelial cells. | Methods / Pathway enrichment analysis of effector genes, DEGs and intercellular communication in DCM single-nucleus transcriptomics |
 | coloc | Shared-signal colocalization analysis. | Methods / Colocalization with gene expression |
 | edgeR | Count-based differential expression analysis. | Methods / Tissue, cell type and cell state heritability enrichment |
@@ -3372,6 +3387,8 @@ Nature Genetics · 2025-12-08 · [DOI](https://doi.org/10.1038/s41588-025-02431-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| AlphaMissense | Compared AlphaMissense scores with FGFR functional enrichment. The scores correlated negatively with depleted variants and only weakly positively with enriched variants. | Results / Prediction scores are insufficient to classify FGFR mutations |
+| REVEL | Compared REVEL scores with median enrichment in the FGFR functional screen. Enriched variants showed only a weak positive correlation with the score. | Results / Prediction scores are insufficient to classify FGFR mutations |
 | BWA | The authors used Galaxy’s BWA-MEM mapping step to align trimmed sequencing reads to the corresponding wild-type FGFR reference segment. | Methods / NGS analysis |
 | Cutadapt | Adapter trimming. | Methods / NGS analysis |
 | FastQC | Reviewed each sample from one sequencing run in Galaxy before trimming forward reads and merging the pairs. | Methods / NGS analysis |
@@ -3581,7 +3598,7 @@ Nature Genetics · 2023-11-30 · [DOI](https://doi.org/10.1038/s41588-023-01571-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | ADMIXTURE | Ran ADMIXTURE 1.3.0 for K=2..15 on 57,930 LD-pruned broomcorn-millet SNPs and compared inferred groups with DAPC, fastSTRUCTURE and STRUCTURE before summarizing four population clusters. | Methods / Phylogeny and population structure |
-| ANNOVAR | Variant functional annotation. | Methods / Phylogeny and population structure |
+| ANNOVAR | Used ANNOVAR on the millet SNP VCF and a separate extraction script to obtain 12,816 fourfold-degenerate transversion sites across 516 accessions. | Methods / Phylogeny and population structure |
 | Beagle | Imputed missing SNP calls before the millet SNP GWAS on 43 phenotypes; SNP QC used MAF at least 0.05 and missingness at most 0.1. | Methods / SNP-based and PAV-based GWAS |
 | BEDTools | The study compared sweep regions obtained from XP-CLR, a nucleotide-diversity ratio and FST using BEDTools. | Methods / Identification of selective sweeps |
 | BlastKOALA | KEGG orthology and pathway functional annotation. | Methods / RNA-seq and differential gene expression analysis |
@@ -3638,11 +3655,11 @@ Nature Genetics · 2025-11-24 · [DOI](https://doi.org/10.1038/s41588-025-02400-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| AlphaMissense | Missense variant pathogenicity prediction. | Results / Method development / popEVE shows limited to no population bias |
+| AlphaMissense | Benchmarked AlphaMissense against popEVE in severity comparisons and case recall. At 50% recall of diagnosed developmental-disorder cases, the corresponding AlphaMissense cutoff flagged 44% of the UK Biobank comparison population. | Results / popEVE captures variant severity and pathogenicity / Recovering cases without overpredicting severity |
 | DAVID | Gene functional enrichment. | Methods / Structural and functional analysis of deleterious mutations / Functional similarity of novel and known DD genes |
 | popEVE | Proteome-scale variant effect modelling. | Methods / Structural and functional analysis of deleterious mutations / Functional network |
 | PyMOL | Calculated listed distances with the PyMOL distance function during manual inspection of resolved experimental structures for highly deleterious popEVE mutations. | Methods / Structural and functional analysis of deleterious mutations / Manual structure analysis |
-| REVEL | Missense variant effect prediction. | Results / Method development / popEVE shows limited to no population bias |
+| REVEL | Compared REVEL with popEVE for distinguishing variants associated with severe early clinical outcomes from variants associated with milder outcomes. | Results / popEVE captures variant severity and pathogenicity / Distinguishing pathogenic variants based on phenotype severity |
 | SPARK | Spatially variable gene testing. | Methods / Statistics and reproducibility |
 | Ensembl VEP | Variant consequence annotation. | Methods / Human variation data |
 
@@ -3680,7 +3697,7 @@ Nature Genetics · 2023-11-30 · [DOI](https://doi.org/10.1038/s41588-023-01569-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| ANNOVAR | Variant functional annotation. | Methods / Fine-mapping and variant annotation |
+| ANNOVAR | Annotated GWAS variants using the refGene, avsnp150 and clinvar_20200316 ANNOVAR protocols. | Methods / Fine-mapping and variant annotation |
 | GCTA-COJO | LD-adjusted conditional or joint GWAS analysis. | Methods / Conditional analysis by COJO |
 | coloc | Shared-signal colocalization analysis. | Methods / HP-stratified analysis |
 | Eagle | Pre-phased with Eagle2 2.4.1 before Minimac4 1.0.2 imputation; chromosome-X haplotypes and sex-specific imputation are described separately. | Methods / Genotyping and imputation |
@@ -4303,7 +4320,7 @@ Nature Genetics · 2023-11-02 · [DOI](https://doi.org/10.1038/s41588-023-01527-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| ANNOVAR | Variant functional annotation. | Methods / Functional annotation |
+| ANNOVAR | Within the FUMA analysis, used ANNOVAR to categorize coding or splicing consequences for forearm-fracture association signals and correlated SNPs at r² > 0.8. | Methods / Functional annotation |
 | CADD | Variant deleteriousness annotation. | Methods / Functional annotation |
 | GCTA-COJO | LD-adjusted conditional or joint GWAS analysis. | Methods / Multi-SNP-based conditional and joint association analysis |
 | FUMA | Used FUMA to integrate forearm-fracture lead variants and correlated variants at r-squared > 0.8 with ANNOVAR coding/splicing annotation and GTEx 8 cis-eQTLs. SNP2GENE-mapped genes were used for enrichment; follow-up also considered CADD 1.4 and RegulomeDB 1.1 annotations. | Methods / Functional annotation |
@@ -4411,7 +4428,7 @@ Nature Genetics · 2026-08-17 · [DOI](https://doi.org/10.1038/s41588-026-02705-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| AlphaMissense | Missense variant pathogenicity prediction. | Methods / Rare variant PRS calculation |
+| AlphaMissense | Compared AlphaMissense-based rare variant polygenic scores with RareEffect, PrimateAI-3D and DeepRVAT in the UK Biobank exome analysis. | Methods / Rare variant PRS calculation |
 | DeepRVAT | Deep-learning rare-variant association. | Methods / Rare variant PRS calculation |
 | PRS-CS | Used PRS-CS as an alternative method for the common-variant PRS component when comparing and combining it with separately estimated rare-variant scores. | Methods / Rare variant PRS calculation |
 | SAIGE | Used the SAIGE step1 average-information null-GLMM fitting approach and SAIGE two-sided single-variant score-test P values in the RareEffect analyses. | Methods / Fitting the null generalized mixed model (step 1) |
@@ -4427,7 +4444,7 @@ Nature Genetics · 2023-10-30 · [DOI](https://doi.org/10.1038/s41588-023-01553-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| ANNOVAR | Variant functional annotation. | Methods / Association analyses |
+| ANNOVAR | Used ANNOVAR annotations to select exonic and potentially splice-affecting variants for ATM and MPL association analyses. | Methods / Association analyses |
 | LOFTEE | Used high-confidence LOFTEE loss-of-function predictions in the coding_filter1 rare-variant mask, with separate qualifying missense variants; retained the coding set when adding regulatory variants for coding_noncoding_filter1. | Methods / Association analyses |
 | RFMix | Local ancestry inference. | Methods / Estimation of genetic ancestry proportions |
 | Ensembl VEP | Variant consequence annotation. | Methods / Association analyses |
@@ -4648,6 +4665,7 @@ Nature Genetics · 2024-09-25 · [DOI](https://doi.org/10.1038/s41588-024-01919-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| AlphaMissense | Used AlphaMissense as one of 34 annotations supplied to DeepRVAT for UK Biobank exome variants. Separately compared phenotype predictions with a rare-variant model based on AlphaMissense alone. | Results / DeepRVAT improves RVAT yield and replication in UKBB |
 | BCFtools | Used 1.10.2 on UK Biobank exome pVCFs, applying SNP/indel-specific depth and allelic-balance requirements, missingness and HWE filters, and a cohort-wide coverage criterion. | Methods / UKBB WES data / Variant data and quality control (QC) |
 | CADD | Variant deleteriousness annotation. | Methods / Variant annotations / MAF thresholds |
 | DeepRVAT | Deep-learning rare-variant association. | Methods / DeepRVAT model / Hyperparameters and software |
@@ -5012,6 +5030,7 @@ American Journal of Human Genetics · 2023-12-22 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| REVEL | Reported REVEL among five in silico approaches that predicted pathogenicity for the recurrent MAX p.Arg60Gln variant. | Results / Identification of the recurrent MAX p.Arg60Gln de novo variant in two independent datasets |
 | PolyPhen-2 | Reported a pathogenicity prediction for the recurrent de novo MAX p.Arg60Gln variant from PolyPhen2. All five assessments in Figure 1C were concordant. | Results / Identification of the recurrent MAX p.Arg60Gln de novo variant in two independent datasets |
 | SIFT | Reported a pathogenicity prediction for the recurrent de novo MAX p.Arg60Gln variant from SIFT. All five assessments in Figure 1C were concordant. | Results / Identification of the recurrent MAX p.Arg60Gln de novo variant in two independent datasets |
 | Cutadapt | Adapter trimming. | Subjects and methods / mRNA sequencing |
@@ -5044,7 +5063,7 @@ American Journal of Human Genetics · 2025-12-29 · [DOI](https://doi.org/10.101
 | Cutadapt | Adapter trimming. | Subjects and methods / Methylome analysis and episignature |
 | FastQC | Inspected raw methylome sequencing reads before cutadapt trimming and bisulfite-aware alignment. | Subjects and methods / Methylome analysis and episignature |
 | Picard | Marked duplicates using MarkDuplicates on human bisulfite alignments before methylation calling. | Subjects and methods / Methylome analysis and episignature |
-| REVEL | Missense variant effect prediction. | Subjects and methods / In silico prediction |
+| REVEL | Assessed missense variants with REVEL as one of five prediction tools, using published deleteriousness cutoffs and reporting the results in Table S2. | Subjects and methods / In silico prediction |
 
 XML SHA-256: `3297efcf4433f0becf763eb048427d5928cc3c7d18aef51e55d7d9c5318f3a67`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 
@@ -5419,7 +5438,7 @@ American Journal of Human Genetics · 2026-06-22 · [DOI](https://doi.org/10.101
 | LOFTEE | Used LOFTEE v.1.04_GRCh38 with VEP105 to annotate exome loss-of-function confidence, selecting MANE Select protein-coding transcripts with GENCODE v39 canonical fallback for downstream variant categories. | Methods / Variant consequence annotation |
 | PLINK | Used for genotype quality control. | Methods / Burden testing on phenotype misalignment |
 | REGENIE | Used REGENIE 4.1 for MAF <0.1% pLoF and damaging-missense gene tests of phenotype misalignment. Step 1 used QCed array genotypes and sequencing tranche; misaligned-status tests used binary mode, while original continuous-trait comparisons used apply-rint. | Methods / Burden testing on phenotype misalignment |
-| REVEL | Missense variant effect prediction. | Methods / Variant consequence annotation |
+| REVEL | Read REVEL scores through VEP 105 and the dbNSFP 4.3 plugin. For eligible protein-altering consequences, REVEL ≥ 0.773 or CADD ≥ 28.1 supported the damaging category. | Methods / Variant consequence annotation |
 | SAIGE | Used a SAIGE array-genotype GRM as input to phenotype-specific greedy maximal-unrelated-set selection,excluding third-degree-or-closer relationships with G>2^-3.5. | Methods / Misaligned phenotype classification / Filtering to unrelated individuals |
 | SpliceAI | Variant splice-impact prediction. | Methods / Variant consequence annotation |
 | Ensembl VEP | Variant consequence annotation. | Methods / Variant consequence annotation |
@@ -5452,9 +5471,9 @@ American Journal of Human Genetics · 2026-06-19 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| AlphaMissense | Missense variant pathogenicity prediction. | Subjects and methods / In silico analysis |
+| AlphaMissense | Used AlphaMissense among five missense predictors for LDB1. The p.Arg181Gln variant had the lowest reported AlphaMissense score, 0.59. | Subjects and methods / In silico analysis |
 | CADD | Variant deleteriousness annotation. | Subjects and methods / In silico analysis |
-| REVEL | Missense variant effect prediction. | Subjects and methods / In silico analysis |
+| REVEL | Compared LDB1 missense variants using REVEL and four other predictors. The p.Arg181Gln variant had the lowest reported REVEL score, 0.53. | Subjects and methods / In silico analysis |
 | SIFT | Used SIFT alongside CADD, REVEL, AlphaMissense and PrimateAI to assess LDB1 missense variant pathogenicity. | Subjects and methods / In silico analysis |
 | SpliceAI | Variant splice-impact prediction. | Subjects and methods / In silico analysis |
 
@@ -5472,7 +5491,7 @@ American Journal of Human Genetics · 2024-10-16 · [DOI](https://doi.org/10.101
 | DESeq2 | Reported DESeq2 normalization and differential expression after Salmon transcriptome quantification, with P<0.05 and absolute log2FC>1.5 selection. The paragraph states R 4.2.2. | Material and methods / RNA sequencing |
 | GSEA | Ranked gene-set enrichment. | Material and methods / RNA sequencing |
 | PolyPhen-2 | Counted the PolyPhen2 call together with SIFT, CADD and REVEL when filtering MARK2 missense variants. At least three of the four had to predict a deleterious effect. | Material and methods / Detection of MARK2 variants |
-| REVEL | Missense variant effect prediction. | Material and methods / Detection of MARK2 variants |
+| REVEL | Counted deleterious predictions from REVEL, PolyPhen2, SIFT and CADD. The study retained missense variants supported by more than two of the four tools. | Material and methods / Detection of MARK2 variants |
 | Salmon | Used Salmon 1.0.0 in the reported SAF Pattern workflow to map paired-end 150 bp RNA-seq reads against GRCh38 genome/transcriptome resources before DESeq2 differential expression. | Material and methods / RNA sequencing |
 | SIFT | Counted the SIFT call among four predictors used to screen MARK2 missense variants. Inclusion required deleterious predictions from more than two of the four. | Material and methods / Detection of MARK2 variants |
 
@@ -5588,6 +5607,7 @@ American Journal of Human Genetics · 2025-10-13 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| AlphaMissense | Obtained quantitative AlphaMissense scores from dbNSFP v4. Tested missense categories based on genome-wide score tertiles and, separately, gene-specific category weights based on mean scores. | Results / Alternate annotation and weighting schemes provide consistent results |
 | Hail | Used Hail0.2.116 for UKB WES preprocessing and QC, including the LD-pruned high-confidence sample-QC set and QC metrics residualized on20 genotype PCs. Hail with Python also calculated per-gene LD matrices and per-variant MAFs reused by COAST-SS. | Material and methods / Preparation of UKB data / Quality control |
 | LOFTEE | Filtered low-confidence LOFTEE calls from protein-truncating variants annotated with VEP109.3, then retained the most severe consequence per variant-gene pair. | Material and methods / Preparation of UKB data / Whole-exome sequencing data |
 | PolyPhen-2 | Required probably or possibly damaging PolyPhen together with deleterious SIFT for the damaging mask, and benign PolyPhen together with tolerated SIFT for the benign mask. Both SIFT conditions included their low-confidence labels. | Material and methods / Preparation of UKB data / Whole-exome sequencing data |
@@ -5645,7 +5665,7 @@ American journal of human genetics · 2025-10-06 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| ANNOVAR | Variant functional annotation. | Subjects and methods / Variant annotation |
+| ANNOVAR | Annotated de novo variants with ANNOVAR and selected the exonic and splicing classes for analysis of protein-altering variants in cleft-palate trios. | Subjects and methods / Variant annotation |
 | DRAGEN | Used BaseSpace DRAGEN Germline 3.7.5 for alignment, calling and QC of CPSeq trios. The aligner and variant caller produced gVCFs, and the joint caller combined them with pedigree data to flag potential de novo variants in trio VCFs. | Subjects and methods / WGS |
 | GATK | Attributed hg38 alignment and GATK variant calling to the Broad Institute for the cleft-palate cohorts. The paper lists controlled study accessions. | Subjects and methods / WGS |
 | g:Profiler | Functional gene-set enrichment. | Subjects and methods / Enrichment analyses and creation of gene sets |
@@ -5678,7 +5698,7 @@ American Journal of Human Genetics · 2026-05-01 · [DOI](https://doi.org/10.101
 | LOFTEE | Used LOFTEE v1.04 with VEP105 to classify protein-truncating variants as high- or low-confidence loss-of-function calls before hierarchical variant categorization. | Methods / Variant annotation |
 | Picard | Marked duplicate reads with Picard during genome processing before GATK base-quality recalibration and variant calling. | Methods / Variant calling |
 | REGENIE | Used SAIGE or REGENIE to test ancestry-stratified recessive gene burdens with age/sex/interactions/PC covariates, RINT quantitative traits and Firth correction below P=0.01 for binary traits. Gene-phenotype tests required at least five bi-allelic carriers; matching additive tests used the same available gene universe. | Methods / Association analysis |
-| REVEL | Missense variant effect prediction. | Methods / Variant annotation |
+| REVEL | Read REVEL v7 through dbNSFP 4.3 and VEP 105 to classify missense and protein-altering variants. A REVEL score ≥ 0.773 was one route into the damaging category. | Methods / Variant annotation |
 | SAIGE | Tested supplied recessive burdens with SAIGE or REGENIE per ancestry/subcohort,and subsequently tested additive burdens for genes with available recessive summaries. | Methods / Association analysis |
 | SHAPEIT | Used a Snakemake SHAPEIT5 wrapper for chromosome chunks in G&H, BBJ and BioMe, combining exome and array genotypes with exome variants prioritized at overlaps. Common variants, described as MAF>0.001, formed the scaffold for rare-variant phasing; the UKB expansion used a similar two-stage procedure. Downstream compound-heterozygote analyses retained PP>0.90. | Methods / Statistical phasing and recessive burden calculation |
 | Snakemake | Analysis workflow execution. | Methods / Statistical phasing and recessive burden calculation |
@@ -5855,7 +5875,7 @@ American Journal of Human Genetics · 2025-09-04 · [DOI](https://doi.org/10.101
 | LOFTEE | Used LOFTEE v1.04 GRCh38 with VEP105 for exome loss-of-function confidence before defining gene-testing categories, using MANE Select protein-coding transcripts and GENCODE v39 canonical fallback. | Material and methods / Variant consequence annotation |
 | PLINK | Used for LD-based variant selection. | Material and methods / Genetic association testing |
 | PoPS | Effector-gene prioritization using polygenic features. | Material and methods / Common-variant gene prioritization scores |
-| REVEL | Missense variant effect prediction. | Material and methods / Variant consequence annotation |
+| REVEL | Annotated exome variants with VEP 105 and dbNSFP 4.3. For eligible protein-altering variants, REVEL ≥ 0.773 or CADD ≥ 28.1 contributed to the damaging category. | Material and methods / Variant consequence annotation |
 | RSEM | Estimated transcript quantities using RSEM 1.3.2 after STAR 2.7.10b alignment of paired-end human adipocyte RNA-seq. | Material and methods / Wet lab methods / RNA-seq of human white adipose tissue cells |
 | SAIGE | Ran SAIGE common-variant association with1.1.6.3 and exome variant/gene tests with container1.1.9,using sparse-GRM null models,categorical variance ratios and quantitative inverse-normal transformation. | Material and methods / Genetic association testing |
 | SKAT-O | Adaptive burden/kernel rare-variant testing. | Material and methods / Rare-variant and gene-level testing in ES data / Obesity and fat distribution trait-gene-level association tests |
@@ -5887,8 +5907,8 @@ American Journal of Human Genetics · 2025-09-02 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| AlphaMissense | Missense variant pathogenicity prediction. | Material and methods / Sample preparation and whole-genome sequencing / Variant filtering and annotation |
-| ANNOVAR | Variant functional annotation. | Material and methods / Sample preparation and whole-genome sequencing / Variant filtering and annotation |
+| AlphaMissense | Used AlphaMissense, SIFT and PolyPhen-2 to assess rare protein-altering variants. Figure 1B groups variants by how many of the three tools predicted a deleterious effect. | Material and methods / Sample preparation and whole-genome sequencing / Variant filtering and annotation |
+| ANNOVAR | Annotated variants with ANNOVAR, retained rare protein-altering variants and removed synonymous variants in the orofacial-cleft analysis. | Material and methods / Sample preparation and whole-genome sequencing / Variant filtering and annotation |
 | DRAGEN | Used BaseSpace DRAGEN Germline 3.7.5 for alignment, calling and QC, reporting single-sample VCFs. For de novo analysis the authors separately joint-called gVCFs with trio pedigrees to generate candidate tags. | Material and methods / Sample preparation and whole-genome sequencing / VWS and CPSeq cohorts |
 | GATK | Attributed hg38 sequencing analysis and GATK variant calling to the Broad Institute, referring to a separate publication for harmonization details. | Material and methods / Sample preparation and whole-genome sequencing / GMKF |
 | PolyPhen-2 | Used PolyPhen-2, SIFT and AlphaMissense to assess rare protein-altering PRKCI variants. Figure 1B colored variants by the number of predictors calling them damaging, from zero to three. | Material and methods / Sample preparation and whole-genome sequencing / Variant filtering and annotation |
@@ -5965,12 +5985,12 @@ American Journal of Human Genetics · 2025-08-29 · [DOI](https://doi.org/10.101
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | AlphaFold | Used predicted protein structures in the study's structural analysis. | Subjects, material, and methods / Structure prediction |
-| AlphaMissense | Missense variant pathogenicity prediction. | Subjects, material, and methods / Genome sequencing and analysis |
+| AlphaMissense | Compared AlphaMissense predictions across missense variants on transcript NM_012264.5. Three coding variants had scores above 0.8 and two fell in an intermediate range. | Subjects, material, and methods / Genome sequencing and analysis |
 | CADD | Variant deleteriousness annotation. | Subjects, material, and methods / Genome sequencing and analysis |
 | DESeq2 | Reported Salmon TPM quantification followed by differential expression with DESeq2 through Galaxy. | Subjects, material, and methods / RNA and transcriptomic analysis |
 | FastQC | Inspected raw iPSC RNA-seq reads before adapter trimming and transcript abundance estimation. | Subjects, material, and methods / RNA and transcriptomic analysis |
 | PyMOL | Created native/variant TMEM184B structure visualizations and overlays using PyMOL v2.6. | Subjects, material, and methods / Structure prediction |
-| REVEL | Missense variant effect prediction. | Subjects, material, and methods / Genome sequencing and analysis |
+| REVEL | Scored missense changes on NM_012264.5. Two of five coding variants had REVEL scores above 0.77 and three were between 0.3 and 0.63. | Subjects, material, and methods / Genome sequencing and analysis |
 | Salmon | After FastQC and Trimmomatic 0.39, mapped trimmed RNA-seq reads to a human v38 transcriptome index with Salmon 1.8.0 for transcriptomic analysis of TMEM184B. | Subjects, material, and methods / RNA and transcriptomic analysis |
 | Trimmomatic | Removed adapters with Trimmomatic0.39 after FastQC, then quantified against a human v38 transcriptome using Salmon1.8.0. The source describes TPM-form transcript counts analyzed with DESeq2 in Galaxy. | Subjects, material, and methods / RNA and transcriptomic analysis |
 
@@ -6085,7 +6105,7 @@ American Journal of Human Genetics · 2024-07-22 · [DOI](https://doi.org/10.101
 | --- | --- | --- |
 | LOVD | Used LOVD to supplement JAG1 control variants with two benign or likely benign and six pathogenic or likely pathogenic entries. | Material and methods / Curation of benign and pathogenic JAG1 variant control set |
 | AlphaFold | Used predicted protein structures in the study's structural analysis. | Material and methods / Structural modeling |
-| AlphaMissense | Missense variant pathogenicity prediction. | Material and methods / AlphaMissense and CADD analysis |
+| AlphaMissense | Downloaded JAG1 AlphaMissense scores and compared them with measured membrane expression. The analysis included 435 missense variants with abnormal or likely abnormal expression and 2,194 missense variants overall. | Material and methods / AlphaMissense and CADD analysis |
 | CADD | Variant deleteriousness annotation. | Material and methods / Bioinformatic analysis |
 | GATK | Used DepthOfCoverage for per-position read depth and allele counts in JAG1 exons 1–7 before variant annotation and downstream abundance filtering. | Material and methods / Bioinformatic analysis |
 | pbmm2 | PacBio read alignment. | Material and methods / Bioinformatic analysis |

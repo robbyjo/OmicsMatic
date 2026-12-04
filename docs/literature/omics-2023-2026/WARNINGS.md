@@ -1,3 +1,17 @@
+# Variant annotation in 25 studies
+
+250 papers · 265 validated tool families (53 native, 212 upstream) · 2,681 reviewed observations · 141 pending observations · 196 missing labels.
+
+Ten studies used ANNOVAR, ten used REVEL and ten used AlphaMissense. These overlapping groups span 24 human studies and one broomcorn millet study.
+
+**Warnings and required actions**
+
+Use the paper’s build, transcript, database release and threshold for each comparison. In P196, the Table S4 GRCh37 heading conflicts with the chromosome accession for Thr359Pro. Resolve the assembly before matching this variant by coordinate.
+
+[Study annotations, cutoffs and source evidence](../../variant-annotation-studies.md)
+
+---
+
 # SIFT and PolyPhen missense annotations in 12 human studies
 
 250 papers · 265 validated tool families (53 native, 212 upstream) · 2,651 reviewed observations · 165 pending observations · 196 missing labels.

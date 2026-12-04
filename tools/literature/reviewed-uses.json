@@ -49738,6 +49738,579 @@
         "record": "docs/literature/missense-predictors/SOURCE-ROLES.json",
         "attribution": "Material and methods / Sample preparation and whole-genome sequencing / Variant filtering and annotation"
       }
+    },
+    {
+      "pmcid": "PMC10786718",
+      "doi": "10.1038/s41588-023-01584-8",
+      "tool_id": "annovar",
+      "analysis_role": "GWAS variant annotation through FUMA",
+      "use_summary": "Used FUMA 1.3.8 to annotate Parkinson’s disease discovery summary statistics with ANNOVAR functional annotations.",
+      "implementation_scope_note": "The reported version belongs to FUMA. MAGMA supplied the gene and gene-set analyses.",
+      "evidence_paragraph_sha256": "e0dad4c9303653ce749ebed9bb25a6bb4810b1dd60834504eda69235180286c6",
+      "evidence_section": "Methods / Functional annotation and GSEA",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10786718/ (section: Methods / Functional annotation and GSEA)",
+      "evidence_paragraph_index": 24,
+      "matched_text": "ANNOVAR",
+      "usage_context": "analysis-method-description",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/variant-annotation-studies/SOURCE-ROLES.json",
+        "attribution": "Methods / Functional annotation and GSEA"
+      }
+    },
+    {
+      "pmcid": "PMC13649568",
+      "doi": "10.1038/s41588-026-02776-8",
+      "tool_id": "annovar",
+      "analysis_role": "Coding and untranslated-region variant prioritization",
+      "use_summary": "Ran ANNOVAR with default settings on hg38 to label nonsynonymous variants. Prioritized 3′-UTR variants by intersecting ANNOVAR’s UTR labels with known microRNA-binding sites.",
+      "implementation_scope_note": "Both assignments appear in the enumerated Methods criteria. The other criteria used separate splicing and regulatory annotations.",
+      "evidence_paragraph_sha256": "04a2b5ebfa9ae2d24b48b87b4b4115c69adf8cb3ceffb955966a5bd07b823471",
+      "evidence_section": "Methods / GWAS variant prioritization",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649568/#Par51",
+      "evidence_anchor_kind": "jats-list-item-paragraph",
+      "evidence_list_paragraph_ordinal": 1,
+      "evidence_xml_id": "Par51",
+      "evidence_xpath": ".//body//list-item/p[@id='Par51']",
+      "matched_text": "ANNOVAR",
+      "usage_context": "analysis-method-description",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/variant-annotation-studies/SOURCE-ROLES.json",
+        "attribution": "Methods / GWAS variant prioritization"
+      }
+    },
+    {
+      "pmcid": "PMC11631763",
+      "doi": "10.1038/s41588-024-01975-5",
+      "tool_id": "annovar",
+      "analysis_role": "Annotation of dilated cardiomyopathy loci and LD partners",
+      "use_summary": "Annotated variants and their LD partners with ANNOVAR through FUMA. The prioritization examined whether lead variants tagged protein-altering coding variants at r² > 0.65.",
+      "implementation_scope_note": "Open Targets supplied a separate closest-protein-coding-gene criterion.",
+      "evidence_paragraph_sha256": "f0a190fbf38ffea904446a863bca1c69e91d21273b664c27ea6beaa2c337b373",
+      "evidence_section": "Methods / Locus definitions, variant annotation and gene prioritization / Functional mapping and annotation processing and annotation",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631763/ (section: Methods / Locus definitions, variant annotation and gene prioritization / Functional mapping and annotation processing and annotation)",
+      "evidence_paragraph_index": 28,
+      "matched_text": "ANNOVAR",
+      "usage_context": "analysis-method-description",
+      "version_reported_near_name": "2017-07-17",
+      "source_role_qualification": {
+        "record": "docs/literature/variant-annotation-studies/SOURCE-ROLES.json",
+        "attribution": "Methods / Locus definitions, variant annotation and gene prioritization / Functional mapping and annotation processing and annotation"
+      }
+    },
+    {
+      "pmcid": "PMC11631752",
+      "doi": "10.1038/s41588-024-01952-y",
+      "tool_id": "annovar",
+      "analysis_role": "Functional annotation of fine-mapped credible sets",
+      "use_summary": "Combined the dilated cardiomyopathy GWAS and MTAG credible sets, then used ANNOVAR and Open Targets Genetics to annotate nearest genes, genic functions and CADD Phred scores.",
+      "implementation_scope_note": "The paper attributes the set of annotations jointly to the two resources. PolyFun and SuSiE produced the credible sets.",
+      "evidence_paragraph_sha256": "e1cd916bf21b9caa0a870c92892e39042d6e3d3713f5836a5e46bda62a19712f",
+      "evidence_section": "Methods / Functionally informed fine-mapping of genomic loci",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631752/ (section: Methods / Functionally informed fine-mapping of genomic loci)",
+      "evidence_paragraph_index": 26,
+      "matched_text": "ANNOVAR",
+      "usage_context": "analysis-method-description",
+      "version_reported_near_name": "2020-06-07",
+      "source_role_qualification": {
+        "record": "docs/literature/variant-annotation-studies/SOURCE-ROLES.json",
+        "attribution": "Methods / Functionally informed fine-mapping of genomic loci"
+      }
+    },
+    {
+      "pmcid": "PMC10703678",
+      "doi": "10.1038/s41588-023-01571-z",
+      "tool_id": "annovar",
+      "analysis_role": "Annotation for fourfold-degenerate transversion sites in broomcorn millet",
+      "use_summary": "Used ANNOVAR on the millet SNP VCF and a separate extraction script to obtain 12,816 fourfold-degenerate transversion sites across 516 accessions.",
+      "implementation_scope_note": "This agricultural genetics study used the sites downstream in phylogeny and PCA. The source attributes site selection jointly to ANNOVAR and the extraction script.",
+      "evidence_paragraph_sha256": "b35bd15167f5996ea887ed6dba0f5bf9f709e7ed655b348dbe9eb53b06c0dcdf",
+      "evidence_section": "Methods / Phylogeny and population structure",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703678/ (section: Methods / Phylogeny and population structure)",
+      "evidence_paragraph_index": 30,
+      "matched_text": "ANNOVAR",
+      "usage_context": "analysis-method-description",
+      "version_reported_near_name": "2020-06-08",
+      "source_role_qualification": {
+        "record": "docs/literature/variant-annotation-studies/SOURCE-ROLES.json",
+        "attribution": "Methods / Phylogeny and population structure"
+      }
+    },
+    {
+      "pmcid": "PMC10703676",
+      "doi": "10.1038/s41588-023-01569-7",
+      "tool_id": "annovar",
+      "analysis_role": "Peptic ulcer GWAS variant annotation",
+      "use_summary": "Annotated GWAS variants using the refGene, avsnp150 and clinvar_20200316 ANNOVAR protocols.",
+      "implementation_scope_note": "The dated ClinVar database is part of the reported annotation configuration. Mucosal chromatin annotations came from Roadmap Epigenomics.",
+      "evidence_paragraph_sha256": "f9d613521c8c8b470561cc9a3fb09c797c98f321ec4e873f781368e2cf1813ed",
+      "evidence_section": "Methods / Fine-mapping and variant annotation",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703676/ (section: Methods / Fine-mapping and variant annotation)",
+      "evidence_paragraph_index": 52,
+      "matched_text": "ANNOVAR",
+      "usage_context": "analysis-method-description",
+      "version_reported_near_name": "2020-06-07",
+      "source_role_qualification": {
+        "record": "docs/literature/variant-annotation-studies/SOURCE-ROLES.json",
+        "attribution": "Methods / Fine-mapping and variant annotation"
+      }
+    },
+    {
+      "pmcid": "PMC10632131",
+      "doi": "10.1038/s41588-023-01527-3",
+      "tool_id": "annovar",
+      "analysis_role": "Coding and splicing consequence annotation",
+      "use_summary": "Within the FUMA analysis, used ANNOVAR to categorize coding or splicing consequences for forearm-fracture association signals and correlated SNPs at r² > 0.8.",
+      "implementation_scope_note": "The GTEx and bone-cell eQTL analyses used separate resources.",
+      "evidence_paragraph_sha256": "695f621e755400564ca6f6a8b541b4ce0b0e858c209a09843e96187dda81396c",
+      "evidence_section": "Methods / Functional annotation",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10632131/ (section: Methods / Functional annotation)",
+      "evidence_paragraph_index": 34,
+      "matched_text": "ANNOVAR",
+      "usage_context": "analysis-method-description",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/variant-annotation-studies/SOURCE-ROLES.json",
+        "attribution": "Methods / Functional annotation"
+      }
+    },
+    {
+      "pmcid": "PMC10632132",
+      "doi": "10.1038/s41588-023-01553-1",
+      "tool_id": "annovar",
+      "analysis_role": "Functional filtering for ATM and MPL association tests",
+      "use_summary": "Used ANNOVAR annotations to select exonic and potentially splice-affecting variants for ATM and MPL association analyses.",
+      "implementation_scope_note": "The study also tested variants within six bases of exon boundaries and evaluated less-canonical splice sites using SPIDEX.",
+      "evidence_paragraph_sha256": "932991d4d921bc12f596c80a6237fbdd83e93e99e46d81657790ddc355eee573",
+      "evidence_section": "Methods / Association analyses",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10632132/ (section: Methods / Association analyses)",
+      "evidence_paragraph_index": 33,
+      "matched_text": "ANNOVAR",
+      "usage_context": "analysis-method-description",
+      "version_reported_near_name": "2019-10-24",
+      "source_role_qualification": {
+        "record": "docs/literature/variant-annotation-studies/SOURCE-ROLES.json",
+        "attribution": "Methods / Association analyses"
+      }
+    },
+    {
+      "pmcid": "PMC12808955",
+      "doi": "10.1016/j.ajhg.2025.09.009",
+      "tool_id": "annovar",
+      "analysis_role": "Coding consequence filtering in cleft-palate trios",
+      "use_summary": "Annotated de novo variants with ANNOVAR and selected the exonic and splicing classes for analysis of protein-altering variants in cleft-palate trios.",
+      "implementation_scope_note": "Population frequency filters used gnomAD. Preserve the release string as written in the paper.",
+      "evidence_paragraph_sha256": "1bb246fcf05d45d1f810342884f28ef541b2e86b8c8b00ec439f7695a39fcec8",
+      "evidence_section": "Subjects and methods / Variant annotation",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12808955/ (section: Subjects and methods / Variant annotation)",
+      "evidence_paragraph_index": 10,
+      "matched_text": "ANNOVAR",
+      "usage_context": "analysis-method-description",
+      "version_reported_near_name": "201910",
+      "source_role_qualification": {
+        "record": "docs/literature/variant-annotation-studies/SOURCE-ROLES.json",
+        "attribution": "Subjects and methods / Variant annotation"
+      }
+    },
+    {
+      "pmcid": "PMC12510259",
+      "doi": "10.1016/j.ajhg.2025.08.008",
+      "tool_id": "annovar",
+      "analysis_role": "PRKCI and exome-wide variant consequence filtering",
+      "use_summary": "Annotated variants with ANNOVAR, retained rare protein-altering variants and removed synonymous variants in the orofacial-cleft analysis.",
+      "implementation_scope_note": "The study assessed rarity using gnomAD and predicted pathogenicity using three separate missense scores.",
+      "evidence_paragraph_sha256": "07851b965bf9be832d6f7bca20cdf7ca71f7b215eb91666e120b836648d29367",
+      "evidence_section": "Material and methods / Sample preparation and whole-genome sequencing / Variant filtering and annotation",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12510259/ (section: Material and methods / Sample preparation and whole-genome sequencing / Variant filtering and annotation)",
+      "evidence_paragraph_index": 11,
+      "matched_text": "Annovar",
+      "usage_context": "analysis-method-description",
+      "version_reported_near_name": "201707",
+      "source_role_qualification": {
+        "record": "docs/literature/variant-annotation-studies/SOURCE-ROLES.json",
+        "attribution": "Material and methods / Sample preparation and whole-genome sequencing / Variant filtering and annotation"
+      }
+    },
+    {
+      "pmcid": "PMC12807871",
+      "doi": "10.1038/s41588-025-02431-8",
+      "tool_id": "revel",
+      "analysis_role": "Benchmark against FGFR functional measurements",
+      "use_summary": "Compared REVEL scores with median enrichment in the FGFR functional screen. Enriched variants showed only a weak positive correlation with the score.",
+      "implementation_scope_note": "The authors also selected examples where predicted pathogenicity and measured activation disagreed. Scores were evaluated as predictions.",
+      "evidence_paragraph_sha256": "d44f6146cb0c36d091fa58e3fd78c9a3dd1d41bf5568a1f161348deb85d6c58e",
+      "evidence_section": "Results / Prediction scores are insufficient to classify FGFR mutations",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12807871/ (section: Results / Prediction scores are insufficient to classify FGFR mutations)",
+      "evidence_paragraph_index": 18,
+      "matched_text": "Rare Exome Variant Ensemble Learner",
+      "usage_context": "benchmark-or-comparison",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/variant-annotation-studies/SOURCE-ROLES.json",
+        "attribution": "Results / Prediction scores are insufficient to classify FGFR mutations"
+      }
+    },
+    {
+      "pmcid": "PMC12695638",
+      "doi": "10.1038/s41588-025-02400-1",
+      "tool_id": "revel",
+      "analysis_role": "Comparator for clinical variant-severity discrimination",
+      "use_summary": "Compared REVEL with popEVE for distinguishing variants associated with severe early clinical outcomes from variants associated with milder outcomes.",
+      "implementation_scope_note": "Paragraph 8 reports the study’s own severity benchmark. The ancestry-bias comparison in paragraph 7 cites an independent study.",
+      "evidence_paragraph_sha256": "259ddfaafcf58ad8b8598a09e69c4cbd9812c3360c1201900c1397d003cb359e",
+      "evidence_section": "Results / popEVE captures variant severity and pathogenicity / Distinguishing pathogenic variants based on phenotype severity",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695638/ (section: Results / popEVE captures variant severity and pathogenicity / Distinguishing pathogenic variants based on phenotype severity)",
+      "evidence_paragraph_index": 8,
+      "matched_text": "REVEL",
+      "usage_context": "benchmark-or-comparison",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/variant-annotation-studies/SOURCE-ROLES.json",
+        "attribution": "Results / popEVE captures variant severity and pathogenicity / Distinguishing pathogenic variants based on phenotype severity"
+      }
+    },
+    {
+      "pmcid": "PMC10806738",
+      "doi": "10.1016/j.ajhg.2023.11.010",
+      "tool_id": "revel",
+      "analysis_role": "Missense prediction for recurrent MAX p.Arg60Gln",
+      "use_summary": "Reported REVEL among five in silico approaches that predicted pathogenicity for the recurrent MAX p.Arg60Gln variant.",
+      "implementation_scope_note": "The reported score use supports variant interpretation. The clinical and functional analyses constitute additional evidence.",
+      "evidence_paragraph_sha256": "36ea8127b4f62267d5de972d8c6212e277d9ef14c95bc000c777933ae4d66e26",
+      "evidence_section": "Results / Identification of the recurrent MAX p.Arg60Gln de novo variant in two independent datasets",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10806738/ (section: Results / Identification of the recurrent MAX p.Arg60Gln de novo variant in two independent datasets)",
+      "evidence_paragraph_index": 15,
+      "matched_text": "REVEL",
+      "usage_context": "reported-annotation",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/variant-annotation-studies/SOURCE-ROLES.json",
+        "attribution": "Results / Identification of the recurrent MAX p.Arg60Gln de novo variant in two independent datasets"
+      }
+    },
+    {
+      "pmcid": "PMC12824617",
+      "doi": "10.1016/j.ajhg.2025.12.004",
+      "tool_id": "revel",
+      "analysis_role": "KDM2A missense interpretation",
+      "use_summary": "Assessed missense variants with REVEL as one of five prediction tools, using published deleteriousness cutoffs and reporting the results in Table S2.",
+      "implementation_scope_note": "The cited 1.6 release applies to CADD. Each predictor used its own threshold.",
+      "evidence_paragraph_sha256": "e3910f3dfbc8c3db980ba371e8dbaa3d3d400344af04d32476d77a35fa9fe28a",
+      "evidence_section": "Subjects and methods / In silico prediction",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824617/ (section: Subjects and methods / In silico prediction)",
+      "evidence_paragraph_index": 6,
+      "matched_text": "REVEL",
+      "usage_context": "analysis-method-description",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/variant-annotation-studies/SOURCE-ROLES.json",
+        "attribution": "Subjects and methods / In silico prediction"
+      }
+    },
+    {
+      "pmcid": "PMC13504349",
+      "doi": "10.1016/j.ajhg.2026.05.013",
+      "tool_id": "revel",
+      "analysis_role": "Damaging missense and protein-altering burden masks",
+      "use_summary": "Read REVEL scores through VEP 105 and the dbNSFP 4.3 plugin. For eligible protein-altering consequences, REVEL ≥ 0.773 or CADD ≥ 28.1 supported the damaging category.",
+      "implementation_scope_note": "LOFTEE and SpliceAI supplied other qualifying routes. The main burden analyses used predicted loss-of-function and damaging missense groups.",
+      "evidence_paragraph_sha256": "4dd2fea53a74ce8159b72f6ca742e9e59dfccc3bf76d5276e1cee4aa3f053f35",
+      "evidence_section": "Methods / Variant consequence annotation",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13504349/ (section: Methods / Variant consequence annotation)",
+      "evidence_paragraph_index": 10,
+      "matched_text": "Rare Exome Variant Ensemble Learner",
+      "usage_context": "analysis-method-description",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/variant-annotation-studies/SOURCE-ROLES.json",
+        "attribution": "Methods / Variant consequence annotation"
+      }
+    },
+    {
+      "pmcid": "PMC13504347",
+      "doi": "10.1016/j.ajhg.2026.05.012",
+      "tool_id": "revel",
+      "analysis_role": "LDB1 missense variant interpretation",
+      "use_summary": "Compared LDB1 missense variants using REVEL and four other predictors. The p.Arg181Gln variant had the lowest reported REVEL score, 0.53.",
+      "implementation_scope_note": "For coordinate-based comparisons, Table S4 labels positions GRCh37 but identifies Thr359Pro as NC_000010.11:g.102,108,254T>G. Preserve the build/accession conflict until resolved.",
+      "evidence_paragraph_sha256": "13ebaa0366fa64badde41d50876cf16365964dea45024b44b6c049296ace047f",
+      "evidence_section": "Subjects and methods / In silico analysis",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13504347/ (section: Subjects and methods / In silico analysis)",
+      "evidence_paragraph_index": 6,
+      "matched_text": "REVEL",
+      "usage_context": "analysis-method-description",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/variant-annotation-studies/SOURCE-ROLES.json",
+        "attribution": "Subjects and methods / In silico analysis"
+      }
+    },
+    {
+      "pmcid": "PMC11568763",
+      "doi": "10.1016/j.ajhg.2024.09.006",
+      "tool_id": "revel",
+      "analysis_role": "MARK2 missense filtering",
+      "use_summary": "Counted deleterious predictions from REVEL, PolyPhen2, SIFT and CADD. The study retained missense variants supported by more than two of the four tools.",
+      "implementation_scope_note": "This rule requires at least three positive calls; a REVEL call alone does not meet the study criterion.",
+      "evidence_paragraph_sha256": "f06728f77d6f627338897388572f9bd523a5961b1629451b85f8081886ff8b5f",
+      "evidence_section": "Material and methods / Detection of MARK2 variants",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568763/ (section: Material and methods / Detection of MARK2 variants)",
+      "evidence_paragraph_index": 6,
+      "matched_text": "REVEL",
+      "usage_context": "analysis-method-description",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/variant-annotation-studies/SOURCE-ROLES.json",
+        "attribution": "Material and methods / Detection of MARK2 variants"
+      }
+    },
+    {
+      "pmcid": "PMC13277689",
+      "doi": "10.1016/j.ajhg.2026.04.005",
+      "tool_id": "revel",
+      "analysis_role": "Hierarchical coding-variant masks for recessive association tests",
+      "use_summary": "Read REVEL v7 through dbNSFP 4.3 and VEP 105 to classify missense and protein-altering variants. A REVEL score ≥ 0.773 was one route into the damaging category.",
+      "implementation_scope_note": "The same category also admitted low-confidence loss-of-function, CADD-Phred ≥ 28.1 or qualifying splice predictions. Prefer the MANE Select transcript when available, as in this study.",
+      "evidence_paragraph_sha256": "f98490f9d82ada57e55183590446194de62f14d04a82ea48b6fddcc434b109b0",
+      "evidence_section": "Methods / Variant annotation",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13277689/ (section: Methods / Variant annotation)",
+      "evidence_paragraph_index": 18,
+      "matched_text": "REVEL",
+      "usage_context": "analysis-method-description",
+      "version_reported_near_name": "7",
+      "source_role_qualification": {
+        "record": "docs/literature/variant-annotation-studies/SOURCE-ROLES.json",
+        "attribution": "Methods / Variant annotation"
+      }
+    },
+    {
+      "pmcid": "PMC12696503",
+      "doi": "10.1016/j.ajhg.2025.08.013",
+      "tool_id": "revel",
+      "analysis_role": "Missense classification for obesity and fat-distribution burden tests",
+      "use_summary": "Annotated exome variants with VEP 105 and dbNSFP 4.3. For eligible protein-altering variants, REVEL ≥ 0.773 or CADD ≥ 28.1 contributed to the damaging category.",
+      "implementation_scope_note": "Splicing and high-confidence loss-of-function had additional routes into the rare-variant tests. The source distinguishes the consequence-specific branches.",
+      "evidence_paragraph_sha256": "3559c0474d7a63fd54a28fa3004e5a9aa7df69074de24d73aea2b73164db61de",
+      "evidence_section": "Material and methods / Variant consequence annotation",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696503/ (section: Material and methods / Variant consequence annotation)",
+      "evidence_paragraph_index": 14,
+      "matched_text": "Rare Exome Variant Ensemble Learner",
+      "usage_context": "analysis-method-description",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/variant-annotation-studies/SOURCE-ROLES.json",
+        "attribution": "Material and methods / Variant consequence annotation"
+      }
+    },
+    {
+      "pmcid": "PMC12440709",
+      "doi": "10.1016/j.ajhg.2025.08.004",
+      "tool_id": "revel",
+      "analysis_role": "TMEM184B missense pathogenicity scoring",
+      "use_summary": "Scored missense changes on NM_012264.5. Two of five coding variants had REVEL scores above 0.77 and three were between 0.3 and 0.63.",
+      "implementation_scope_note": "These ranges describe the authors’ observed variants and evidence categories. The other reported scores came from AlphaMissense, CADD and GERP.",
+      "evidence_paragraph_sha256": "18b5ecc6b21f70451cffe759d0a4ebabe5a3c13c5a15558d39909a5c94c385b6",
+      "evidence_section": "Subjects, material, and methods / Genome sequencing and analysis",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12440709/ (section: Subjects, material, and methods / Genome sequencing and analysis)",
+      "evidence_paragraph_index": 7,
+      "matched_text": "REVEL",
+      "usage_context": "analysis-method-description",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/variant-annotation-studies/SOURCE-ROLES.json",
+        "attribution": "Subjects, material, and methods / Genome sequencing and analysis"
+      }
+    },
+    {
+      "pmcid": "PMC13190248",
+      "doi": "10.1038/s41586-025-09792-4",
+      "tool_id": "alphamissense",
+      "analysis_role": "Somatic missense driver annotation",
+      "use_summary": "Annotated duplex-sequencing mutations with AlphaMissense and classified scores strictly above 0.56 as putative drivers. The study reported 14 distinct putative BRAF driver mutations across 11 samples from one person.",
+      "implementation_scope_note": "The threshold defines a putative driver in this analysis. VEP 109 was a separate variant annotation step.",
+      "evidence_paragraph_sha256": "6a89edf5cc4cc834bb74c9678e9282ae3adf133c97f9d88ba7164eb5cc9fc35b",
+      "evidence_section": "Methods / Duplex sequencing bioinformatic analyses",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190248/ (section: Methods / Duplex sequencing bioinformatic analyses)",
+      "evidence_paragraph_index": 61,
+      "matched_text": "AlphaMissense",
+      "usage_context": "analysis-method-description",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/variant-annotation-studies/SOURCE-ROLES.json",
+        "attribution": "Methods / Duplex sequencing bioinformatic analyses"
+      }
+    },
+    {
+      "pmcid": "PMC12807871",
+      "doi": "10.1038/s41588-025-02431-8",
+      "tool_id": "alphamissense",
+      "analysis_role": "Benchmark against FGFR functional measurements",
+      "use_summary": "Compared AlphaMissense scores with FGFR functional enrichment. The scores correlated negatively with depleted variants and only weakly positively with enriched variants.",
+      "implementation_scope_note": "The comparison evaluates how well predicted pathogenicity reflects the measured functional phenotype.",
+      "evidence_paragraph_sha256": "d44f6146cb0c36d091fa58e3fd78c9a3dd1d41bf5568a1f161348deb85d6c58e",
+      "evidence_section": "Results / Prediction scores are insufficient to classify FGFR mutations",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12807871/ (section: Results / Prediction scores are insufficient to classify FGFR mutations)",
+      "evidence_paragraph_index": 18,
+      "matched_text": "AlphaMissense",
+      "usage_context": "benchmark-or-comparison",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/variant-annotation-studies/SOURCE-ROLES.json",
+        "attribution": "Results / Prediction scores are insufficient to classify FGFR mutations"
+      }
+    },
+    {
+      "pmcid": "PMC12695638",
+      "doi": "10.1038/s41588-025-02400-1",
+      "tool_id": "alphamissense",
+      "analysis_role": "Comparator for variant severity and case recall",
+      "use_summary": "Benchmarked AlphaMissense against popEVE in severity comparisons and case recall. At 50% recall of diagnosed developmental-disorder cases, the corresponding AlphaMissense cutoff flagged 44% of the UK Biobank comparison population.",
+      "implementation_scope_note": "The case-versus-population comparison is the authors’ analysis. Ancestry bias in paragraph 7 refers to an independent analysis.",
+      "evidence_paragraph_sha256": "b746bb17fee34b90a9e9fda0e179973f7ce0773afb62f42407147ec7759b834c",
+      "evidence_section": "Results / popEVE captures variant severity and pathogenicity / Recovering cases without overpredicting severity",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695638/ (section: Results / popEVE captures variant severity and pathogenicity / Recovering cases without overpredicting severity)",
+      "evidence_paragraph_index": 11,
+      "matched_text": "AlphaMissense",
+      "usage_context": "benchmark-or-comparison",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/variant-annotation-studies/SOURCE-ROLES.json",
+        "attribution": "Results / popEVE captures variant severity and pathogenicity / Recovering cases without overpredicting severity"
+      }
+    },
+    {
+      "pmcid": "PMC13553284",
+      "doi": "10.1038/s41588-026-02705-9",
+      "tool_id": "alphamissense",
+      "analysis_role": "Rare variant polygenic score benchmarking",
+      "use_summary": "Compared AlphaMissense-based rare variant polygenic scores with RareEffect, PrimateAI-3D and DeepRVAT in the UK Biobank exome analysis.",
+      "implementation_scope_note": "The paper refers to Supplementary Note 2 for the score-construction details.",
+      "evidence_paragraph_sha256": "07e10f9a77343e1fc3cabf16ea53b2b03866bfc5764ff40ac32752685dceddbb",
+      "evidence_section": "Methods / Rare variant PRS calculation",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553284/ (section: Methods / Rare variant PRS calculation)",
+      "evidence_paragraph_index": 58,
+      "matched_text": "AlphaMissense",
+      "usage_context": "benchmark-or-comparison",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/variant-annotation-studies/SOURCE-ROLES.json",
+        "attribution": "Methods / Rare variant PRS calculation"
+      }
+    },
+    {
+      "pmcid": "PMC11525182",
+      "doi": "10.1038/s41588-024-01919-z",
+      "tool_id": "alphamissense",
+      "analysis_role": "DeepRVAT input and single-annotation comparator",
+      "use_summary": "Used AlphaMissense as one of 34 annotations supplied to DeepRVAT for UK Biobank exome variants. Separately compared phenotype predictions with a rare-variant model based on AlphaMissense alone.",
+      "implementation_scope_note": "The paper distinguishes the multi-annotation model from the single-score comparison in its Results.",
+      "evidence_paragraph_sha256": "721971f89d07a782ce804028bc4a07638045f70e703d290ee06678f83717f85f",
+      "evidence_section": "Results / DeepRVAT improves RVAT yield and replication in UKBB",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525182/ (section: Results / DeepRVAT improves RVAT yield and replication in UKBB)",
+      "evidence_paragraph_index": 11,
+      "matched_text": "AlphaMissense",
+      "usage_context": "benchmark-or-comparison",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/variant-annotation-studies/SOURCE-ROLES.json",
+        "attribution": "Results / DeepRVAT improves RVAT yield and replication in UKBB"
+      }
+    },
+    {
+      "pmcid": "PMC13504347",
+      "doi": "10.1016/j.ajhg.2026.05.012",
+      "tool_id": "alphamissense",
+      "analysis_role": "LDB1 missense variant interpretation",
+      "use_summary": "Used AlphaMissense among five missense predictors for LDB1. The p.Arg181Gln variant had the lowest reported AlphaMissense score, 0.59.",
+      "implementation_scope_note": "Table S4 labels positions GRCh37 but gives the Thr359Pro allele as NC_000010.11:g.102,108,254T>G. Preserve the build/accession conflict for coordinate comparisons.",
+      "evidence_paragraph_sha256": "13ebaa0366fa64badde41d50876cf16365964dea45024b44b6c049296ace047f",
+      "evidence_section": "Subjects and methods / In silico analysis",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13504347/ (section: Subjects and methods / In silico analysis)",
+      "evidence_paragraph_index": 6,
+      "matched_text": "AlphaMissense",
+      "usage_context": "analysis-method-description",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/variant-annotation-studies/SOURCE-ROLES.json",
+        "attribution": "Subjects and methods / In silico analysis"
+      }
+    },
+    {
+      "pmcid": "PMC12808971",
+      "doi": "10.1016/j.ajhg.2025.09.012",
+      "tool_id": "alphamissense",
+      "analysis_role": "Alternative allelic-series category and weighting benchmarks",
+      "use_summary": "Obtained quantitative AlphaMissense scores from dbNSFP v4. Tested missense categories based on genome-wide score tertiles and, separately, gene-specific category weights based on mean scores.",
+      "implementation_scope_note": "Protein-truncating variants entered category 3 in the first analysis and were assigned score 1 in the weighting analysis. Baseline labels came from VEP, SIFT and PolyPhen-2.",
+      "evidence_paragraph_sha256": "a61f9dad2d8ee000beac0fd05803b9cb3f7f7afd87544c11e7006b6263039f71",
+      "evidence_section": "Results / Alternate annotation and weighting schemes provide consistent results",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12808971/ (section: Results / Alternate annotation and weighting schemes provide consistent results)",
+      "evidence_paragraph_index": 46,
+      "matched_text": "AlphaMissense",
+      "usage_context": "benchmark-or-comparison",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/variant-annotation-studies/SOURCE-ROLES.json",
+        "attribution": "Results / Alternate annotation and weighting schemes provide consistent results"
+      }
+    },
+    {
+      "pmcid": "PMC12510259",
+      "doi": "10.1016/j.ajhg.2025.08.008",
+      "tool_id": "alphamissense",
+      "analysis_role": "PRKCI missense pathogenicity vote",
+      "use_summary": "Used AlphaMissense, SIFT and PolyPhen-2 to assess rare protein-altering variants. Figure 1B groups variants by how many of the three tools predicted a deleterious effect.",
+      "implementation_scope_note": "The source also reports individual scores. A count of predictions has a different interpretation from a numeric sum of the score values.",
+      "evidence_paragraph_sha256": "07851b965bf9be832d6f7bca20cdf7ca71f7b215eb91666e120b836648d29367",
+      "evidence_section": "Material and methods / Sample preparation and whole-genome sequencing / Variant filtering and annotation",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12510259/ (section: Material and methods / Sample preparation and whole-genome sequencing / Variant filtering and annotation)",
+      "evidence_paragraph_index": 11,
+      "matched_text": "AlphaMissense",
+      "usage_context": "analysis-method-description",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/variant-annotation-studies/SOURCE-ROLES.json",
+        "attribution": "Material and methods / Sample preparation and whole-genome sequencing / Variant filtering and annotation"
+      }
+    },
+    {
+      "pmcid": "PMC12440709",
+      "doi": "10.1016/j.ajhg.2025.08.004",
+      "tool_id": "alphamissense",
+      "analysis_role": "TMEM184B missense pathogenicity scoring",
+      "use_summary": "Compared AlphaMissense predictions across missense variants on transcript NM_012264.5. Three coding variants had scores above 0.8 and two fell in an intermediate range.",
+      "implementation_scope_note": "The reported 0.8 bound describes the findings for this set of variants. Other analyses supplied functional and clinical evidence.",
+      "evidence_paragraph_sha256": "18b5ecc6b21f70451cffe759d0a4ebabe5a3c13c5a15558d39909a5c94c385b6",
+      "evidence_section": "Subjects, material, and methods / Genome sequencing and analysis",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12440709/ (section: Subjects, material, and methods / Genome sequencing and analysis)",
+      "evidence_paragraph_index": 7,
+      "matched_text": "AlphaMissense",
+      "usage_context": "analysis-method-description",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/variant-annotation-studies/SOURCE-ROLES.json",
+        "attribution": "Subjects, material, and methods / Genome sequencing and analysis"
+      }
+    },
+    {
+      "pmcid": "PMC11339624",
+      "doi": "10.1016/j.ajhg.2024.06.011",
+      "tool_id": "alphamissense",
+      "analysis_role": "JAG1 functional assay benchmark",
+      "use_summary": "Downloaded JAG1 AlphaMissense scores and compared them with measured membrane expression. The analysis included 435 missense variants with abnormal or likely abnormal expression and 2,194 missense variants overall.",
+      "implementation_scope_note": "The authors report obtaining scores from the Hege Lab resource. The 435 count refers to missense variants with abnormal or likely abnormal expression.",
+      "evidence_paragraph_sha256": "467d16e0fb0f96bfc3d103319a7bd0bfcb6624c4802220ecb3a9a613c5c1d376",
+      "evidence_section": "Material and methods / AlphaMissense and CADD analysis",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339624/ (section: Material and methods / AlphaMissense and CADD analysis)",
+      "evidence_paragraph_index": 26,
+      "matched_text": "AlphaMissense",
+      "usage_context": "benchmark-or-comparison",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/variant-annotation-studies/SOURCE-ROLES.json",
+        "attribution": "Material and methods / AlphaMissense and CADD analysis"
+      }
     }
   ]
 }

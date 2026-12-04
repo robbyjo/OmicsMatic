@@ -4,7 +4,7 @@ import hashlib
 from pathlib import Path
 import unittest
 import xml.etree.ElementTree as ET
-from collect_omics_review import paragraphs, tool_matches, publication_record, validate_supporting_evidence
+from collect_omics_review import paragraphs, tool_matches, publication_record, reviewed_list_paragraphs, validate_supporting_evidence
 
 REGISTRY = json.loads(Path(__file__).with_name("tool-registry.json").read_text(encoding="utf-8"))
 
@@ -12,6 +12,27 @@ REGISTRY = json.loads(Path(__file__).with_name("tool-registry.json").read_text(e
 class EvidenceExtractionTest(unittest.TestCase):
     def extract(self, text, section="Methods / Analysis"):
         return {t["tool_id"] for t in tool_matches([{"section": section, "text": text, "paragraph_index": 1}], REGISTRY)}
+
+    def test_reviewed_list_item_preserves_distinct_address_and_tool_scope(self):
+        text = "We annotated the variants with ANNOVAR and compared them with REVEL scores."
+        tree = ET.fromstring("<article><body><sec><title>Methods</title><list><list-item>"
+                             "<p id='Par51'>" + text + "</p></list-item></list><p>A sufficiently long "
+                             "ordinary section paragraph follows the list.</p></sec></body></article>")
+        sha = hashlib.sha256(text.encode()).hexdigest()
+        pointer = dict(evidence_anchor_kind="jats-list-item-paragraph", evidence_xml_id="Par51",
+                       evidence_list_paragraph_ordinal=1, evidence_section="Methods", evidence_paragraph_sha256=sha,
+                       evidence_xpath=".//body//list-item/p[@id='Par51']")
+        self.assertEqual([1], [p["paragraph_index"] for p in paragraphs(tree)])
+        listed = reviewed_list_paragraphs(tree, [pointer])
+        self.assertEqual([], tool_matches(listed, REGISTRY))
+        found = tool_matches(listed, REGISTRY, {"annovar": sha})
+        self.assertEqual(["annovar"], [r["tool_id"] for r in found])
+        self.assertNotIn("evidence_paragraph_index", found[0])
+        self.assertEqual("Par51", found[0]["evidence_xml_id"])
+        for changes in ({"evidence_list_paragraph_ordinal": 2}, {"evidence_paragraph_index": 1},
+                        {"evidence_paragraph_sha256": "0" * 64}, {"evidence_xml_id": "Par53"}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                reviewed_list_paragraphs(tree, [dict(pointer, **changes)])
 
     def test_saige_attached_dotted_version_is_named_without_accepting_arbitrary_identifiers(self):
         for name in ['SAIGE','SAIGE1.3.6','SAIGE0.44','SAIGE1.5.2']:
