@@ -1,0 +1,148 @@
+{
+  "qualified_on": "2026-12-04",
+  "packaged_jar_sha256": "c8a4077b10fc5edea2d202b1e1bcd632f5026739d3aa7fac1d9ed062605929c8",
+  "runtime_versions": {
+    "0.99.6": {
+      "dreamlet_commit": "17619584e40f2e676aa0cec4094c46933d24105b",
+      "source": "https://github.com/DiseaseNeuroGenomics/dreamlet/tree/17619584e40f2e676aa0cec4094c46933d24105b",
+      "variancePartition": "1.33.11",
+      "limma": "3.68.1",
+      "edgeR": "4.10.0",
+      "R": "R version 4.6.2 (2026-10-29)"
+    },
+    "1.1.17": {
+      "dreamlet_commit": "8019df842c4fe6a66c8aba7b6272d58ad1cb754c",
+      "source": "https://github.com/DiseaseNeuroGenomics/dreamlet/tree/8019df842c4fe6a66c8aba7b6272d58ad1cb754c",
+      "variancePartition": "1.33.11",
+      "limma": "3.68.1",
+      "edgeR": "4.10.0",
+      "R": "R version 4.6.2 (2026-10-29)"
+    },
+    "1.4.1": {
+      "dreamlet_commit": "10983545ad8f04dc8047a6946b6c14c56c23cf88",
+      "source": "https://github.com/DiseaseNeuroGenomics/dreamlet/tree/10983545ad8f04dc8047a6946b6c14c56c23cf88",
+      "variancePartition": "1.36.3",
+      "limma": "3.62.2",
+      "edgeR": "4.4.2",
+      "R": "R version 4.6.2 (2026-10-29)"
+    }
+  },
+  "runtime_version_note": "The 0.99.6 tag was used. The 1.1.17 and 1.4.1 upstream revisions carry the reported version labels. The articles do not establish the authors' exact commit or complete dependency lock.",
+  "source_specific_limitations": [
+    "P092 pair four on 192 chromosome 22 peaks uses the source mixed formula, TMM and published filtering thresholds. Alternative age/sex-adjusted contrasts and the whole-cohort discovery list were not replayed.",
+    "P019/P104 donor cortical expression is controlled. The residual comparison uses independent public human PBMC counts.",
+    "P021 raw donor counts require access. The 1.1.17 fitVarPart comparison uses an observed biopsy design with a numeric inflammation indicator and patient random intercept.",
+    "P024 public Supplementary Table 6 reports pooled results at published precision. Its bank-level input and cross-bank discovery results were not reproduced. Stacked assays and cross-disorder mashr inference are outside this comparison."
+  ],
+  "diagnostic_history": [
+    "The initial genome-wide byte windows had no within-patient replication in the best-covered epithelial population. A second, biopsy-stratified subset included both conditions for P5 and P8 in the terminal ileum.",
+    "The historical fit writes weights to its formula environment. The adapter supplies a writable environment with a validated formula.",
+    "Original dreamlet 1.4.1 with variancePartition 1.36.1 recursed in eBayes on the fixed-effect PBMC model. The original 1.36.3 maintenance release completed with Bioconductor 3.20 limma and edgeR. A four-sample donor-random-intercept PBMC check lacked sufficient replication after weighting; no estimates from that failed check were admitted."
+  ],
+  "inputs": {
+    "peak_aggregation": {
+      "peaks": 11239,
+      "cells": 2423,
+      "sparse_coordinates": 494263,
+      "biopsies": 41,
+      "patients": 29,
+      "populations": 29,
+      "sha256": {
+        "cells.tsv": "c211030e224e172906ae86b3600cb05fdb8ede04adfc83765d5f50c03e771a32",
+        "features.tsv": "2905d093cdb140edff147994b90ff0e0c3fddaa96eae6a23f01445d8b3c7baf3",
+        "matrix.mtx": "0b8b0712e67c7512ae6bd48ae114b84dbacac271f70ec0f6ec5166b277f1f21a",
+        "ranges.json": "a45edb3dce65ae45e9dce9fbfc7be2909aa4889a8b690d29f239e925f89a7b89"
+      }
+    },
+    "paired_ileum": {
+      "peaks": 11239,
+      "cells": 4553,
+      "sparse_coordinates": 609495,
+      "biopsies": 17,
+      "patients": 15,
+      "populations": 25,
+      "sha256": {
+        "cells.tsv": "1b4188f9d1021be2afc129d5c482fe49cb6cf04df92c75fa5c1384a81ccdd0e6",
+        "features.tsv": "2905d093cdb140edff147994b90ff0e0c3fddaa96eae6a23f01445d8b3c7baf3",
+        "matrix.mtx": "6ff4f4e2ce7c769e2945ed6db28a4b086c25134c68770b20e1482e19caf01d39",
+        "ranges.json": "b2c7a8f234aa7963ecba2ec2fa8fb2381d7d2dbf12842e52b369bd01fe8b902e"
+      }
+    },
+    "tested_ileum_population": {
+      "name": "Early_Enterocyte",
+      "cells": 880,
+      "biopsies": 17,
+      "patients": 15,
+      "patients_with_both_conditions": 2,
+      "selected_peaks": 192
+    },
+    "public_PBMC": {
+      "features": 1267,
+      "cells": 1556,
+      "samples": 4,
+      "donors": 2,
+      "cell_types": 5,
+      "origin": "muscat example_sce, Kang et al."
+    }
+  },
+  "native_pseudobulk": {
+    "compared_count_sums": 25340,
+    "cells": 1556,
+    "groups": 20,
+    "different": 0
+  },
+  "upstream_pseudobulk": {
+    "peaks": {
+      "compared_feature_counts": 13363171,
+      "compared_group_sizes": 1189,
+      "identical": true
+    },
+    "rna": {
+      "compared_feature_counts": 25340,
+      "compared_group_sizes": 20,
+      "identical": true
+    }
+  },
+  "model_tables": {
+    "chromatin": {
+      "rows": 192,
+      "columns": 9,
+      "identical": true,
+      "sha256": "43d445004772dc6a4f9cb7bf6fdbb2114e9581697bdb9fe7542ad084de39602f"
+    },
+    "PBMC": {
+      "rows": 5290,
+      "columns": 9,
+      "identical": true,
+      "sha256": "f9e565647d40e0932015ece6207100b447deabc2eb0196d1dd4803914efaaf9b"
+    },
+    "fractions": {
+      "rows": 192,
+      "columns": 5,
+      "identical": true,
+      "sha256": "7c50c6cb07ac7e1a30a45984715f6dd287979e09420b2665ffcbe52b17a6857f"
+    }
+  },
+  "pearson_residuals": {
+    "values": 21160,
+    "identical": true,
+    "response_residuals_also_identical": true
+  },
+  "native_meta": {
+    "groups": 320,
+    "published_singletons": 256,
+    "multistudy_arithmetic_controls": 64,
+    "max_absolute_p_difference": 6.661338147750939e-16,
+    "max_absolute_differences": {
+      "estimate": 5.551115123125783e-15,
+      "std.error": 4.6629367034256575e-15,
+      "statistic": 4.440892098500626e-14,
+      "p.value": 6.661338147750939e-16
+    }
+  },
+  "controls": {
+    "missing_runtime": 3,
+    "duplicate_study": 2,
+    "partial_results": false
+  }
+}

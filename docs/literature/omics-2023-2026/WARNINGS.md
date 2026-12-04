@@ -1,3 +1,17 @@
+# Dreamlet single-cell and multi-study models
+
+250 papers · 261 validated tool families (51 native, 210 upstream) · 2,625 reviewed observations · 186 pending observations · 200 missing labels.
+
+Sample-by-cell-type count aggregation, precision-weighted differential models, Pearson residuals, variance fractions and native fixed-effect meta-analysis of study coefficients.
+
+**Warnings and required actions**
+
+Preserve donor and biopsy identities, examine assay-level model warnings, and keep one contrast per meta-analysis. The public cortical summary contains pooled effects. Reproducing the original three-bank fit requires bank-level inputs.
+
+[Command and comparison results](../../dreamlet.md)
+
+---
+
 # Variance partitioning and repeated-measures tests
 
 250 papers · 260 validated tool families (51 native, 209 upstream) · 2,625 reviewed observations · 186 pending observations · 201 missing labels.
