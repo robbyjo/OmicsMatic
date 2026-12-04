@@ -12,6 +12,8 @@ Removed the 22 temporary lookup files after verifying both GCS generations. [Cle
 
 The new `commot-direction` command computes per-spot sender and receiver vectors from completed transport results. For the liver study, two published figure sheets contain the same counts and positions for 1,406 spots. We verified the RSPO3–LGR6 pair at two explicit grid radii in each biopsy. All 11,248 direction components agreed with the original package and an independent calculation. The published tables omit the full interaction set, historical radius and numerical receiver vectors. [Liver maps and limitations](../commot.md) · [Direction controls](commot/DIRECTION-CONTROLS.json) · [Recovery](commot/LIVER-REFERENCE-GCS.json)
 
+The two Windows validation builds were removed after their published JARs matched the copies in use on Linux. The measured increase in free disk space was 1,528,922,112 bytes. [Cleanup receipt](commot/WINDOWS-CLEANUP.json)
+
 The active study runs are in `/tmp/omicsmatic-commot-study` on the authorized Linux host. Inspect `direct-full.log`, `packaged-full.log`, `full-verification.log` and `archive-results.log`. Once the verifier writes `FULL-SECTION.json` and the result archive has a verified GCS generation, publish the full-section comparison and refresh the catalog. The runtime and study scratch directories are in use.
 
 **December 2026 validation.** Run builds and tests locally or on the authorized Linux host. Use `[skip ci]` on each publication commit and leave GitHub Actions workflows undispatched for the rest of the month.
