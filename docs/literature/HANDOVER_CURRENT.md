@@ -38,6 +38,8 @@ The published craniofacial NRG panel most closely matches specimen C01939B2, and
 
 The original craniofacial expression matrix, full-section transport, direction vectors and liver maps have verified, generation-specific GCS copies. Restore the deposited expression and derived transport using the first receipt. The second gives the complete direction table and checks on all four archives. [Expression and transport recovery](commot/REFERENCE-GCS.json) · [Direction recovery](commot/FULL-DIRECTION-GCS.json)
 
+After publication, cleanup of the completed COMMOT study and installer scratch recovered 3,746,131,968 bytes on the authorized Linux host. The installed COMMOT interpreter and both analysis commands passed their post-cleanup checks. [Cleanup and recovery](commot/FULL-STUDY-CLEANUP.json)
+
 **December 2026 validation.** Run builds and tests locally or on the authorized Linux host. Use `[skip ci]` on each publication commit and leave GitHub Actions workflows undispatched for the rest of the month.
 
 PredictDB adds one upstream family. On a 445-donor GEUVADIS control, the packaged v7 trainer matched the original output for 33 SNP weights and 445 covariance entries. Independent R checks agreed with every Java decision across 1,101,534 gene-model pairs in 94 deposited brain models for both FDR modes. The ancestry-wide selection and published gene tables shared 211,080 pairs. Java selected another 8,330 pairs, including 8,250 in three OPC models absent from those tables. The tables listed 18 additional pairs. [Command and model comparisons](../predictdb.md) · [Qualification](predictdb/QUALIFICATION.json) · [Archived tables and recovery](predictdb/REFERENCE-GCS.json)
