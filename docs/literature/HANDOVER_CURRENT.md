@@ -4,6 +4,8 @@ The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJ
 
 The source review identified 24 Leiden clustering papers, 16 Louvain papers and two LOVD variant curation papers. Two institutional references and a database name were removed from the clustering count. The new Leiden Constant Potts Model sweep matched the original atlas function on all 3,500 assignments across five resolutions of a 700-cell public blood graph. LOVD historical curation, the original mouse atlas tree and one conflicting chick clustering attribution remain open. [Commands and warnings](../community-clustering.md) · [Paper roles](community-clustering/SOURCE-ROLES.json) · [Qualification](community-clustering/QUALIFICATION.json)
 
+Clustering cleanup recovered 1025.7 MiB of measured free space. The private Windows Leiden runtime passed its post-cleanup check. The public blood graph was reread from its recorded GCS generation before removal. [Cleanup receipt](community-clustering/CLEANUP.json)
+
 Classic Visium tissue and biopsy editing is available through the offline browser and Java. On two public cortex slides all 9,984 original tissue flags matched Space Ranger. On those slides and the colorectal study’s GSM9066294 sample, all edited regions matched an independent calculation. The lung HD registration and original colorectal biopsy outlines remain outstanding. [Command and warnings](../loupe-tools.md) · [Qualification](loupe-tools/QUALIFICATION.json) · [Reference recovery](loupe-tools/REFERENCE-GCS.json)
 
 Visium cleanup recovered 796.4 MiB of measured free space across Windows and Linux. All ten public references have verified, generation-pinned recovery commands. [Cleanup receipt](loupe-tools/CLEANUP.json)
