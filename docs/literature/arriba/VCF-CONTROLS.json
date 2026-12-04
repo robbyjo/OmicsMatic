@@ -1,0 +1,81 @@
+{
+  "original_script_sha256": "66d53f014ac43f26187e702fb48fe68e586def4424e0092c776bac6b76c76c5b",
+  "jar_sha256": "2554b8ddf249192268f00754ec50c1cac8c0827f60a78cb7c018926f2d20759d",
+  "samtools": "1.19.2+htslib-1.19",
+  "results": {
+    "plain_no_index": {
+      "input_sha256": "182a95b8931cfc6a188791b57109ffe9aaa02c76c3afa4dabd5708c6998dc448",
+      "rows": 32,
+      "breakend_records": 64,
+      "equal_vcf_sha256": "d16317660ca88a9de8521d7700365e6d95353062c1983b762c739e161c593061",
+      "bytes": 5956,
+      "native_sidecars_unchanged": true
+    },
+    "plain_indexed": {
+      "input_sha256": "182a95b8931cfc6a188791b57109ffe9aaa02c76c3afa4dabd5708c6998dc448",
+      "rows": 32,
+      "breakend_records": 64,
+      "equal_vcf_sha256": "d16317660ca88a9de8521d7700365e6d95353062c1983b762c739e161c593061",
+      "bytes": 5956,
+      "native_sidecars_unchanged": true
+    },
+    "bgzf_no_indices": {
+      "input_sha256": "182a95b8931cfc6a188791b57109ffe9aaa02c76c3afa4dabd5708c6998dc448",
+      "rows": 32,
+      "breakend_records": 64,
+      "equal_vcf_sha256": "d16317660ca88a9de8521d7700365e6d95353062c1983b762c739e161c593061",
+      "bytes": 5956,
+      "native_sidecars_unchanged": true
+    },
+    "bgzf_fai_only": {
+      "input_sha256": "182a95b8931cfc6a188791b57109ffe9aaa02c76c3afa4dabd5708c6998dc448",
+      "rows": 32,
+      "breakend_records": 64,
+      "equal_vcf_sha256": "d16317660ca88a9de8521d7700365e6d95353062c1983b762c739e161c593061",
+      "bytes": 5956,
+      "native_sidecars_unchanged": true
+    },
+    "bgzf_gzi_only": {
+      "input_sha256": "182a95b8931cfc6a188791b57109ffe9aaa02c76c3afa4dabd5708c6998dc448",
+      "rows": 32,
+      "breakend_records": 64,
+      "equal_vcf_sha256": "d16317660ca88a9de8521d7700365e6d95353062c1983b762c739e161c593061",
+      "bytes": 5956,
+      "native_sidecars_unchanged": true
+    },
+    "bgzf_indexed": {
+      "input_sha256": "182a95b8931cfc6a188791b57109ffe9aaa02c76c3afa4dabd5708c6998dc448",
+      "rows": 32,
+      "breakend_records": 64,
+      "equal_vcf_sha256": "d16317660ca88a9de8521d7700365e6d95353062c1983b762c739e161c593061",
+      "bytes": 5956,
+      "native_sidecars_unchanged": true
+    }
+  },
+  "source": "https://github.com/suhrig/arriba/blob/v2.3.0/scripts/convert_fusions_to_vcf.sh",
+  "method": "Original shell executed with samtools faidx, compared with Java by SHA-256 over every output byte including headers, newlines and record order.",
+  "control_design": {
+    "origin": "Deterministic software controls, generated using the exact 2.3.0 release TSV header.",
+    "matrix": "All 4 breakpoint direction combinations, 2 first-partner fusion strands and 4 intergenic annotation states. Inserts include lowercase, ambiguous symbols, empty, and several pipes. Two synthetic reference sequences with mixed bases span multiple BGZF blocks.",
+    "calls_sha256": "182a95b8931cfc6a188791b57109ffe9aaa02c76c3afa4dabd5708c6998dc448",
+    "fasta_sha256": "145403a20ac54219eea23f1230203af52d153cf74748414b46bc6a216fd8cd99",
+    "rows_per_case": 32,
+    "breakends_per_case": 64
+  },
+  "empty_passing_table": {
+    "input_sha256": "23558d8ae800da5537962c0d11032ce21e85b3b7d2b0f83f72497ab8ec96ccfd",
+    "rows": 0,
+    "breakend_records": 0,
+    "equal_vcf_sha256": "93a1308db4f541c82bec33902caf0a098fdbc9bd8a66fb607d8c4ffc35f61c9e",
+    "bytes": 388
+  },
+  "ordinary_gzip": {
+    "source_exit": 1,
+    "source_partial_vcf_lines": 6,
+    "java_exit": 2,
+    "java_results_published": false,
+    "java_warning": "Use plain or BGZF FASTA. Ordinary gzip does not support indexed breakpoint lookup."
+  },
+  "replay_script": "tools/literature/arriba/qualify_vcf.py",
+  "scope": "Software controls for the original Arriba 2.3.0 fusion-table conversion. Public input comparisons are recorded separately as completed."
+}

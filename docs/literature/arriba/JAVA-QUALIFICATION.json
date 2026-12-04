@@ -1,0 +1,100 @@
+{
+  "date_utc": "2026-12-04",
+  "scope": "Original Arriba 1.2.0 and 2.3.0 caller dispatch and native Arriba 2.3.0 VCF export. Caller and VCF scientific comparisons have separate records.",
+  "rebuild": "gradlew.bat test --tests org.jlinalg.cli.ArribaCliTest --tests org.jlinalg.cli.ArribaVcfCliTest executableJar",
+  "package": {
+    "name": "omicsmatic-0.4.1.jar",
+    "version": "0.4.1",
+    "bytes": 248387122,
+    "sha256": "2554b8ddf249192268f00754ec50c1cac8c0827f60a78cb7c018926f2d20759d",
+    "verified_on": [
+      "Windows build host",
+      "Linux original-tool qualification host"
+    ],
+    "class_sha256": {
+      "ArribaCli": "04765bbf8648b63a74bce271dda81f844e314b9eff3ec1fbfc884d4e4c449537",
+      "ArribaVcfCli": "dac06c861c09b4e0cf961b0f71d46db70f49769361d59137d21f60be37885601",
+      "JLinAlgCli": "a21a7901321e314a1f2e02f10a30ac3b75ec8fb5f23839f423f148f1d1ab25d8"
+    },
+    "help_returned_zero": [
+      "arriba-call",
+      "arriba-vcf",
+      "stereopy-convert",
+      "gsmap-cauchy"
+    ]
+  },
+  "source_sha256": {
+    "src/main/java/org/jlinalg/cli/ArribaCli.java": "cba283fe666d0c0f1adf789b42404755389c7ba2016d160b63a4a200da6f1308",
+    "src/main/java/org/jlinalg/cli/ArribaVcfCli.java": "fdc3fe71587fb885cd01a4e2e3bfc30d54430594a3b1ae4d682603422fc01678",
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "2807e00220f8a5321db0f202025bbf5f8f9c588a34b8d58259f184efa266669b",
+    "src/test/java/org/jlinalg/cli/ArribaCliTest.java": "92eac9a6d223c599d6bd4391a145d281ab5977943ad545366047cd227474f4ac",
+    "src/test/java/org/jlinalg/cli/ArribaVcfCliTest.java": "2674fe32fef8222405dfe38caf209823327658a2e753ec33a6e99650cdd07a0b",
+    "src/main/resources/org/jlinalg/omics/arriba/NOTICE.txt": "a031692ba644bf68503834089ebc3376d3e626b1d34ee8bfb708997e8c1a08f3"
+  },
+  "focused_tests": [
+    {
+      "test_class": "org.jlinalg.cli.ArribaCliTest",
+      "methods": [
+        "distinguishesModernAnnotationsFromHistoricalSwitchesAndPreservesDefaults()",
+        "missingRuntimeSkipsWithReleaseAndActionAndPreservesExistingOutput()",
+        "readsEvidenceByHeaderAndAcceptsAnOriginalHeaderOnlyReport()",
+        "mapsHistoricalSeparateReadsAndVersionSpecificSequenceSwitches()"
+      ],
+      "total": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "test_class": "org.jlinalg.cli.ArribaVcfCliTest",
+      "methods": [
+        "matchesUpstreamOrientationConfidenceIntergenicAndInsertedBases()",
+        "noCallsAndMalformedLateCallHaveDifferentOutcomes()"
+      ],
+      "total": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "package_identity": {
+    "earlier_sha256": "ad5986ccb9c56afed8be98fd6f6828c11d946f1571c9fa80f223804f3087907b",
+    "earlier_entries": 27192,
+    "final_entries": 27194,
+    "unchanged_entries": 27192,
+    "differences": [
+      "org/jlinalg/omics/arriba/",
+      "org/jlinalg/omics/arriba/NOTICE.txt"
+    ],
+    "method": "Compared full uncompressed contents of every archive entry. The final package adds only the original MIT/Expat credit."
+  },
+  "actual_caller_negative_controls": {
+    "package": "Earlier JAR with byte-identical caller, dispatcher and all scientific resources.",
+    "wrong_version": {
+      "requested": "1.2.0",
+      "actual": "2.3.0",
+      "probe_exit": 0,
+      "cli_exit": 3,
+      "results_published": false,
+      "warning": "Names both versions, matching original release URL and --executable."
+    },
+    "missing_executable": {
+      "requested": "2.3.0",
+      "cli_exit": 3,
+      "results_published": false,
+      "warning": "Names the missing runtime, the original release URL and --executable."
+    },
+    "invalid_alignment": {
+      "version": "2.3.0",
+      "upstream_exit": 1,
+      "cli_exit": 2,
+      "results_published": false,
+      "upstream_diagnostic": "failed to read SAM header",
+      "warning": "Promotes the original diagnostic to WARNINGS.md, alongside STAR chimeric mode and reference advice."
+    }
+  },
+  "cleanup_scope": [
+    "D:/projects/JLinAlg/build/fu-1/build/arriba-validation",
+    "/tmp/omicsmatic-arriba-package"
+  ]
+}

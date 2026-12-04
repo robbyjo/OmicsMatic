@@ -337,6 +337,10 @@ public final class JLinAlgCli {
             return SyriCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("jalview"))
             return JalviewCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("arriba-call"))
+            return ArribaCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("arriba-vcf"))
+            return ArribaVcfCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("stereopy-seurat"))
             return StereopySeuratCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && (arguments[0].equals("stereopy-convert") || arguments[0].equals("stereopy-bin-gem")))
@@ -734,6 +738,8 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar majiq --help
               java -jar omicsmatic-<version>.jar majiq-cat --help
               java -jar omicsmatic-<version>.jar stereopy-convert --help
+              java -jar omicsmatic-<version>.jar arriba-call --help
+              java -jar omicsmatic-<version>.jar arriba-vcf --help
               java -jar omicsmatic-<version>.jar stereopy-bin-gem --help
               java -jar omicsmatic-<version>.jar stereopy-seurat --help
               java -jar omicsmatic-<version>.jar gsmap-cauchy --help
