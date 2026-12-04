@@ -1,3 +1,17 @@
+# RSeQC alignment and strandness quality control in human RNA sequencing
+
+250 papers · 245 validated tool families (48 native, 197 upstream) · 2,576 reviewed observations · 219 pending observations · 208 missing labels.
+
+Native RNA alignment counts, library strandness inference and read-distribution QC independently compared with RSeQC 3.0.1 and 4.0.0.
+
+**Warnings and required actions**
+
+Use a gene model matching the alignment reference. Check the usable-read denominator and read layout before applying a strandness threshold. The other cartilage exclusion criteria require their own measurements.
+
+[Command and comparison results](../../rseqc-studies.md)
+
+---
+
 # Native pyBigWig means for fly accessibility and human RNA coverage
 
 250 papers · 244 validated tool families (47 native, 197 upstream) · 2,575 reviewed observations · 220 pending observations · 209 missing labels.
@@ -1483,7 +1497,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | snpAD | 2 | missing | Specific named workflow recovered from primary methods. GATK germline calling does not supply this distinct caller/model, platform or complete pipeline; integration and upstream validation remain pending. |
 | rMATS | 2 | upstream-adapter-validated | Original rMATS-Turbo 4.1.2 BAM counting and independent-group fits for five alternative-splicing event types, with native Java selection for JC and JCEC result sets. |
 | MultiQC | 2 | upstream-adapter-validated | MultiQC 1.35 aggregation of explicit FastQC ZIP/Cutadapt JSON inputs; exact sample naming and raw read totals checked across colliding original basenames; AI/version checks/uploads disabled |
-| RSeQC | 2 | missing | Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending. |
+| RSeQC | 2 | native-subset-validated | Native RNA alignment counts, library strandness inference and read-distribution QC independently compared with RSeQC 3.0.1 and 4.0.0. |
 | rtracklayer | 2 | upstream-adapter-validated | Qualified interval import and the track input to the pausing workflow. Smoothing, plots and upstream spike-in normalization are separate. Checked original split, reverse and absent mappings, plus the notebook join on public White study SNPs. The exact package version, historical chain bytes and the authors’ filtered input tables are unreported or unavailable. |
 | UMI-tools | 2 | upstream-adapter-validated | Original UMI-tools 1.0.1 BAM deduplication and gene/cell counting, plus pooled barcode grouping by the original networks and native Java connected components. |
 | NanoSeq | 2 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |

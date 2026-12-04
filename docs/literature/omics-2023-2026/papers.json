@@ -13214,19 +13214,23 @@
       {
         "tool_id": "rseqc",
         "tool": "RSeQC",
-        "analysis_role": "RNA-seq quality metrics",
+        "analysis_role": "Per-sample RNA sequencing quality control",
         "evidence_section": "Methods / Bulk RNA-seq analysis",
         "evidence_paragraph_index": 40,
         "matched_text": "rseqc",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "3.0.1",
-        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "d86fe889bf7856122a191a6dbe3b46502b83898d6070445a1be0d05c76e0d79f",
-        "use_summary": "Generated per-sample RNA-seq quality-control metrics alongside FastQC and MultiQC.",
+        "use_summary": "The authors generated sample QC metrics with RSeQC 3.0.1 alongside FastQC and MultiQC after UMI deduplication of human T-cell RNA alignments.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754113/ (section: Methods / Bulk RNA-seq analysis)",
-        "implementation_scope_note": "This named RNA/UMI workflow is not supplied by generic duplicate marking or FASTQ QC; exact upstream integration remains pending."
+        "implementation_scope_note": "The passage identifies the package and version. It leaves the individual RSeQC modules and parameters unspecified.",
+        "source_role_qualification": {
+          "record": "docs/literature/rseqc-studies/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "rtracklayer",
@@ -76090,18 +76094,23 @@
       {
         "tool_id": "rseqc",
         "tool": "RSeQC",
-        "analysis_role": "RNA-seq quality metrics",
+        "analysis_role": "RNA alignment QC and cartilage sample exclusion",
         "evidence_section": "Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing",
         "evidence_paragraph_index": 12,
         "matched_text": "RseQC",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "4.0.0",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "519f224c8489e92e951812f943dfe4087329c8e8fff25bdb3bc55c6660c2f382",
-        "use_summary": "RNA-seq quality metrics.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11639091/ (section: Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing)"
+        "use_summary": "The authors used RSeQC 4.0.0 and excluded cartilage samples when over 30% of reads failed the strandness check, alongside other RNA integrity, mapping and library size criteria.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11639091/ (section: Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing)",
+        "implementation_scope_note": "The command exposes an explicit strict threshold for the unrounded RSeQC failed-to-determine fraction. The article leaves the command line and denominator details unspecified. Intronic tag counts and the other exclusions have separate definitions.",
+        "source_role_qualification": {
+          "record": "docs/literature/rseqc-studies/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "scanpy",

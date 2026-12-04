@@ -1,0 +1,30 @@
+{
+  "derived_bed": {
+    "uri": "gs://fhs-data/joehanes/omicsmatic/references/rseqc-studies/af322fc05e982c58/chrX.bed",
+    "generation": "1796360710941903",
+    "sha256": "af322fc05e982c585d33fa00f0f2d085e8401c743711765124e7af0c0ec84a20",
+    "bytes": 688114,
+    "crc32c": "li4v8w==",
+    "transcripts": 6001,
+    "assembly": "GRCh37",
+    "chromosome": "X",
+    "source": "genes_chrX.gtf",
+    "conversion": "tools/literature/rseqc_studies/qualify.py:convert_gtf"
+  },
+  "original_bundle": {
+    "uri": "gs://fhs-data/joehanes/omicsmatic/references/rmats/b8e478eb1a377e09/rmats-human-bams-and-p027-tables.tar.gz",
+    "generation": "1796354619624654",
+    "sha256": "b8e478eb1a377e09603b4e8ddf95b1654ae2bc6c256a6cd007aa7e04c725b609",
+    "bytes": 28643570,
+    "files": {
+      "ERR188383.Aligned.out.bam": "88bd6d4eec11e09012617d058f25a91ec88dad1485288bde3922e24f599ec57d",
+      "ERR188428.Aligned.out.bam": "d4cee1f1e9cc8418083907bb7afc473fba3984ea7f5e9fef760a58d7a4bdbc68",
+      "ERR188454.Aligned.out.bam": "ea8ea6c456b1cd4074d9b59f1a3b12178165c655fc51c46f144d9d042e1f1b0b",
+      "ERR204916.Aligned.out.bam": "c87931e6ab3fb2d44ddcc307c5d5810e5afd1becda04a2a6507300f50649f356",
+      "genes_chrX.gtf": "5e0a93a0ffbf4662abbb5b7b078a1e4fd8b483664201fced5d7bcc8f97093b41"
+    },
+    "manifest": "../rmats/REFERENCE-GCS.json"
+  },
+  "full_generation_readback": true,
+  "restore": "Use gcloud storage cp 'URI#GENERATION' FILENAME for both records and verify the SHA-256 digests. Extract the four named BAMs and genes_chrX.gtf from the original bundle."
+}

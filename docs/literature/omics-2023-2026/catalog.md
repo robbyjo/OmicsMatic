@@ -1,3 +1,17 @@
+# RSeQC alignment and strandness quality control in human RNA sequencing
+
+250 papers · 245 validated tool families (48 native, 197 upstream) · 2,576 reviewed observations · 219 pending observations · 208 missing labels.
+
+Native RNA alignment counts, library strandness inference and read-distribution QC independently compared with RSeQC 3.0.1 and 4.0.0.
+
+**Warnings and required actions**
+
+Use a gene model matching the alignment reference. Check the usable-read denominator and read layout before applying a strandness threshold. The other cartilage exclusion criteria require their own measurements.
+
+[Command and comparison results](../../rseqc-studies.md)
+
+---
+
 # Native pyBigWig means for fly accessibility and human RNA coverage
 
 250 papers · 244 validated tool families (47 native, 197 upstream) · 2,575 reviewed observations · 220 pending observations · 209 missing labels.
@@ -1873,7 +1887,7 @@ Nature · 2024-12-11 · [DOI](https://doi.org/10.1038/s41586-024-08314-y) · [Pr
 | MSstats | Statistical proteomic differential analysis. | Methods / Mass spectrometry analysis |
 | MultiQC | Aggregation of QC reports. | Methods / Bulk RNA-seq analysis |
 | nf-core | Reusable sequencing analysis pipelines. | Methods / ChIP–seq analysis |
-| RSeQC | Generated per-sample RNA-seq quality-control metrics alongside FastQC and MultiQC. | Methods / Bulk RNA-seq analysis |
+| RSeQC | The authors generated sample QC metrics with RSeQC 3.0.1 alongside FastQC and MultiQC after UMI deduplication of human T-cell RNA alignments. | Methods / Bulk RNA-seq analysis |
 | rtracklayer | Imported spike-in-scaled RNA polymerase II CTD BigWigs for pausing analysis and read scaled tracks for visualization with ggplot2. | Methods / Polymerase pausing analysis |
 | SAMtools | SAMtools view converted alignments to BAM while excluding reads with the unmapped flag. BEDTools performed the subsequent paired interval conversion. | Methods / CUT&RUN analysis |
 | sctransform | Applied Seurat 4.3.0.1 SCTransform while regressing S.Score and G2M.Score. ADT CLR normalization, HTODemux, Harmony and WNN were separate. | Methods / Perturb-seq analysis |
@@ -4835,7 +4849,7 @@ American Journal of Human Genetics · 2024-11-22 · [DOI](https://doi.org/10.101
 | MAGMA | Used MAGMA1.10 gene-set enrichment of coexpression modules against osteoarthritis GWAS,with GRCh37 and35kb-upstream/10kb-downstream windows; applied FDR across modules and traits. | Methods / Functional characterization of co-expression modules |
 | Picard | Reported optical duplicate marking with Picard Tools and dupRadar during RNA-seq QC. | Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing |
 | RSEM | Described RSEM processing of STAR alignment files against the transcriptome and aggregation of RSEM gene-level results with the GTEx aggregate_rsem_results.py workflow. | Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing |
-| RSeQC | RNA-seq quality metrics. | Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing |
+| RSeQC | The authors used RSeQC 4.0.0 and excluded cartilage samples when over 30% of reads failed the strandness check, alongside other RNA integrity, mapping and library size criteria. | Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing |
 | Scanpy | Used for marker or differential-expression analysis; cell annotation; exploratory representation. | Methods / scRNA-seq data from osteoarthritis cartilage |
 | Scrublet | Ran Scrublet separately per sequencing run after CellRanger 3.0.2 and SoupX 1.3, before Seurat 3 analysis. | Methods / scRNA-seq of fetal tissues and preprocessing |
 | Seurat | Single-cell QC, normalization, integration, clustering or annotation. | Methods / scRNA-seq of fetal tissues and preprocessing |

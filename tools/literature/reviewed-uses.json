@@ -914,9 +914,17 @@
       "doi": "10.1038/s41586-024-08314-y",
       "tool_id": "rseqc",
       "evidence_paragraph_sha256": "d86fe889bf7856122a191a6dbe3b46502b83898d6070445a1be0d05c76e0d79f",
-      "use_summary": "Generated per-sample RNA-seq quality-control metrics alongside FastQC and MultiQC.",
-      "implementation_scope_note": "This named RNA/UMI workflow is not supplied by generic duplicate marking or FASTQ QC; exact upstream integration remains pending.",
-      "version_reported_near_name": "3.0.1"
+      "use_summary": "The authors generated sample QC metrics with RSeQC 3.0.1 alongside FastQC and MultiQC after UMI deduplication of human T-cell RNA alignments.",
+      "implementation_scope_note": "The passage identifies the package and version. It leaves the individual RSeQC modules and parameters unspecified.",
+      "version_reported_near_name": "3.0.1",
+      "analysis_role": "Per-sample RNA sequencing quality control",
+      "evidence_paragraph_index": 40,
+      "evidence_section": "Methods / Bulk RNA-seq analysis",
+      "matched_text": "rseqc",
+      "source_role_qualification": {
+        "record": "docs/literature/rseqc-studies/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      }
     },
     {
       "pmcid": "PMC12597820",
@@ -48397,6 +48405,23 @@
         "record": "docs/literature/gatk-germline-studies/SOURCE-ROLES.json",
         "reported_edition": "4.3 (abbreviated)",
         "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC11639091",
+      "doi": "10.1016/j.ajhg.2024.10.019",
+      "tool_id": "rseqc",
+      "analysis_role": "RNA alignment QC and cartilage sample exclusion",
+      "use_summary": "The authors used RSeQC 4.0.0 and excluded cartilage samples when over 30% of reads failed the strandness check, alongside other RNA integrity, mapping and library size criteria.",
+      "implementation_scope_note": "The command exposes an explicit strict threshold for the unrounded RSeQC failed-to-determine fraction. The article leaves the command line and denominator details unspecified. Intronic tag counts and the other exclusions have separate definitions.",
+      "evidence_paragraph_sha256": "519f224c8489e92e951812f943dfe4087329c8e8fff25bdb3bc55c6660c2f382",
+      "evidence_paragraph_index": 12,
+      "evidence_section": "Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing",
+      "matched_text": "RseQC",
+      "version_reported_near_name": "4.0.0",
+      "source_role_qualification": {
+        "record": "docs/literature/rseqc-studies/SOURCE-ROLES.json",
+        "attribution": "study methods"
       }
     }
   ]

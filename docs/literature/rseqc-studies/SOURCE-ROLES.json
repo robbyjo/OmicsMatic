@@ -1,0 +1,35 @@
+{
+  "checked_papers": 250,
+  "roles": {
+    "rseqc": {
+      "P032": {
+        "pmcid": "PMC11754113",
+        "doi": "10.1038/s41586-024-08314-y",
+        "xml_sha256": "b69e9f3d24233ed51dabe954b63664dcbf8e15e7af5d419babb0018173e1ecb6",
+        "role": "Per-sample RNA sequencing quality control",
+        "primary": {
+          "section": "Methods / Bulk RNA-seq analysis",
+          "paragraph_index": 40,
+          "matched_text": "rseqc",
+          "paragraph_sha256": "d86fe889bf7856122a191a6dbe3b46502b83898d6070445a1be0d05c76e0d79f"
+        },
+        "use_summary": "The authors generated sample QC metrics with RSeQC 3.0.1 alongside FastQC and MultiQC after UMI deduplication of human T-cell RNA alignments.",
+        "scope": "The passage identifies the package and version. It leaves the individual RSeQC modules and parameters unspecified."
+      },
+      "P182": {
+        "pmcid": "PMC11639091",
+        "doi": "10.1016/j.ajhg.2024.10.019",
+        "xml_sha256": "a341dce0f9805f735191516ad0178a8a44ec98248dba13a9941f0a2a8178224e",
+        "role": "RNA alignment QC and cartilage sample exclusion",
+        "primary": {
+          "section": "Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing",
+          "paragraph_index": 12,
+          "matched_text": "RseQC",
+          "paragraph_sha256": "519f224c8489e92e951812f943dfe4087329c8e8fff25bdb3bc55c6660c2f382"
+        },
+        "use_summary": "The authors used RSeQC 4.0.0 and excluded cartilage samples when over 30% of reads failed the strandness check, alongside other RNA integrity, mapping and library size criteria.",
+        "scope": "The command exposes an explicit strict threshold for the unrounded RSeQC failed-to-determine fraction. The article leaves the command line and denominator details unspecified. Intronic tag counts and the other exclusions have separate definitions."
+      }
+    }
+  }
+}

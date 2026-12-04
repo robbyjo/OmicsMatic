@@ -1,3 +1,17 @@
+# RSeQC alignment and strandness quality control in human RNA sequencing
+
+250 papers · 245 validated tool families (48 native, 197 upstream) · 2,576 reviewed observations · 219 pending observations · 208 missing labels.
+
+Native RNA alignment counts, library strandness inference and read-distribution QC independently compared with RSeQC 3.0.1 and 4.0.0.
+
+**Warnings and required actions**
+
+Use a gene model matching the alignment reference. Check the usable-read denominator and read layout before applying a strandness threshold. The other cartilage exclusion criteria require their own measurements.
+
+[Command and comparison results](../../rseqc-studies.md)
+
+---
+
 # Native pyBigWig means for fly accessibility and human RNA coverage
 
 250 papers · 244 validated tool families (47 native, 197 upstream) · 2,575 reviewed observations · 220 pending observations · 209 missing labels.

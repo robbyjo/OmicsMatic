@@ -1,6 +1,8 @@
-# Omics toolbox handover, 2026-12-03
+# Omics toolbox handover, 2026-12-04
 
-The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **244 tool families** have validated operations, including 47 native Java implementations and 197 upstream integrations. Across 2,795 paper–tool observations, 2,575 have individually reviewed sources and 220 await review. The inventory lists 474 named tool labels, including 209 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](pybigwig-studies/REGISTRY.json)
+The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **245 tool families** have validated operations, including 48 native Java implementations and 197 upstream integrations. Across 2,795 paper–tool observations, 2,576 have individually reviewed sources and 219 await review. The inventory lists 474 named tool labels, including 208 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](rseqc-studies/REGISTRY.json)
+
+RSeQC is available in Java for alignment counts, library strandness inference and read distribution. All three operations agreed with RSeQC 3.0.1 and 4.0.0 across four public human chromosome X RNA samples containing 402,538 alignment records. P032 names the software but leaves its individual modules unspecified. P182 reports a strict 30% failed-strandness threshold alongside several other exclusion criteria. [Commands and warnings](../rseqc-studies.md) · [Study roles](rseqc-studies/SOURCE-ROLES.json) · [Qualification](rseqc-studies/QUALIFICATION.json)
 
 Java now calculates pyBigWig default zoom and exact covered-base means. On the deposited γ-KC track it scored all 2,750,893 fly windows. Each mode matched 2,773 upstream comparisons. On two Geuvadis participants, all 1,280 values matched the authors’ unstranded LaDDR v1.0.0 matrix preparation within 3.56 × 10⁻¹⁵. The fly study leaves its exact flag unspecified. [Commands and warnings](../pybigwig-studies.md) · [Paper-specific roles](pybigwig-studies/SOURCE-ROLES.json) · [Qualification](pybigwig-studies/QUALIFICATION.json)
 
