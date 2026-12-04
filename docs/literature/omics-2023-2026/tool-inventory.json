@@ -26854,8 +26854,13 @@
     ],
     "implementation_status": "missing",
     "implementation_source": null,
-    "implementation_scope": "Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_scope": "Java selects reads by Guppy-reported Q scores from basecalled summaries and FASTQs. Guppy signal-to-sequence basecalling remains pending.",
+    "validation_note": "The native filter matched vendor pass/fail decisions on two public runs and retained the original FASTQ at an exact cutoff. Basecalling is skipped.",
+    "source_role_qualification": "docs/literature/guppy-studies/SOURCE-ROLES.json",
+    "current_documentation": "docs/nanopore-qscore.md",
+    "native_helper_source": "src/main/java/org/jlinalg/cli/NanoporeQscoreCli.java",
+    "source_roles_reviewed": 5,
+    "downstream_quality_filter_qualification": "docs/literature/guppy-studies/QUALIFICATION.json"
   },
   {
     "id": "genomicsem",

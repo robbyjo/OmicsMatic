@@ -41,6 +41,14 @@ final class FollowupSupport {
         String value=o.getOrDefault(key,Boolean.toString(fallback));
         if(!value.equals("true") && !value.equals("false")) throw new IllegalArgumentException(key+" must be true or false"); return Boolean.parseBoolean(value);
     }
+    static BufferedReader textReader(Path file) throws IOException {
+        InputStream raw=Files.newInputStream(file);
+        try {
+            InputStream stream=file.toString().endsWith(".gz") ? new java.util.zip.GZIPInputStream(raw) : raw;
+            return new BufferedReader(new InputStreamReader(stream,StandardCharsets.UTF_8));
+        } catch (IOException e) { raw.close(); throw e; }
+    }
+
     static String hash(Path path) throws IOException {
         try {
             MessageDigest digest=MessageDigest.getInstance("SHA-256");

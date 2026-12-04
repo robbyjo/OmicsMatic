@@ -2,10 +2,8 @@
 package org.jlinalg.cli;
 
 import java.io.*;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.util.*;
-import java.util.zip.GZIPInputStream;
 
 /** Extract sample PSI for retained introns following the Geuvadis LaDDR study's released transformation. */
 final class MajiqIntrons {
@@ -15,11 +13,7 @@ final class MajiqIntrons {
             "ref_exon_end","other_exon_start","other_exon_end");
 
     static BufferedReader reader(Path file) throws IOException {
-        InputStream raw=Files.newInputStream(file);
-        try {
-            InputStream stream=file.toString().endsWith(".gz") ? new GZIPInputStream(raw) : raw;
-            return new BufferedReader(new InputStreamReader(stream,StandardCharsets.UTF_8));
-        } catch (IOException e) { raw.close(); throw e; }
+        return FollowupSupport.textReader(file);
     }
 
     private static boolean intron(String text) throws IOException {

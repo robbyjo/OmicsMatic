@@ -1,3 +1,17 @@
+# Guppy basecalling in five studies and native read-quality selection
+
+250 papers · 249 validated tool families (49 native, 200 upstream) · 2,595 reviewed observations · 200 pending observations · 204 missing labels.
+
+Java selects reads by Guppy-reported Q scores from basecalled summaries and FASTQs. Guppy signal-to-sequence basecalling remains pending.
+
+**Warnings and required actions**
+
+Use ge for inclusive and gt for strict thresholds. Supply existing basecalled files. Guppy execution is skipped pending a properly authorized installation, inputs and matching models.
+
+[Command and comparison results](../../nanopore-qscore.md)
+
+---
+
 # CAUSE model comparison in two human GWAS studies
 
 250 papers · 249 validated tool families (49 native, 200 upstream) · 2,590 reviewed observations · 205 pending observations · 204 missing labels.
@@ -1469,7 +1483,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | Snakemake | 5 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
 | Cytoscape | 5 | existing-export | Scope limited to the existing adapter, lookup or export; upstream software is not bundled. |
 | seqtk | 5 | native-subset-validated | Native MT19937-64 fractional/2-pass count sampling with synchronized mates, seqtk trimfq Mott/fallback or fixed length/cuts, exact-reference BED3 extraction and terminal motif-rotation scoring. Chunked FASTA access; preserved qualities, old indexes and strict bounds. Explicit warnings for poor-quality fallback, empty reads/no hits. No whole-tool, dirty-build, assembly editing or full paper-pipeline parity |
-| Guppy | 5 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
+| Guppy | 5 | missing | Java selects reads by Guppy-reported Q scores from basecalled summaries and FASTQs. Guppy signal-to-sequence basecalling remains pending. |
 | Genomic SEM | 5 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |
 | chromVAR | 5 | upstream-adapter-validated | Public chromvar-tools --request UTF8_JSON routes BACKGROUND, native DEVIATIONS and portable VERIFY. Native sparse count preparation, canonical-base reference GC, supplied annotation/background scoring, expectation/group/value-kind contracts and fraction metadata; original source/background public-interface replay requires exact R4.6.1/chromVAR1.34.1 dependencies and explicit seed/iteration/bandwidth/bin limits. Request profiles remain1.16.0-source/1.34.1-package. Retained1.28.0 and pre-publication upstream1.5.0 core functions match; historical whole packages and P225 exact commit are not reconstructed. Complete checked reference-to-background-to-deviation example; typed bias route and native prepared-background-only mode. No automatic installation, reference/motif acquisition, filtering, imputation, historical substitution, whole Signac/ArchR workflow, downstream rescaling/aggregation/correlation or biological certification. Read CHROMVAR_TOOLS.md and examples/chromvar-tools/README.md. |
 | tximport | 5 | native-subset-validated | Native Java dense point-estimate import of Salmon quant.sf,kallisto abundance.tsv,RSEM isoforms.results or canonical TSV; transcript/gene output,no/scaledTPM/lengthScaledTPM and transcript dtuScaledTPM. Exact ordered IDs,fractional estimates,explicit annotation/unmapped/uncertainty choices,zero-expression length fallback and library totals. 204actual original R1.40.0cases/15615values and44packaged workflow calls. No R runtime needed. RSEM gene files,HDF5,sparse/alevin,inferential draws,quantification,DE,old-version and full-paper parity remain open. See TXIMPORT_WORKFLOWS.md |

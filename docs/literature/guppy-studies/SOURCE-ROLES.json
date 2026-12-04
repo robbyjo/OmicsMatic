@@ -1,0 +1,110 @@
+{
+  "checked_papers": 250,
+  "roles": {
+    "guppy": {
+      "P033": {
+        "pmcid": "PMC10733147",
+        "doi": "10.1038/s41586-023-06842-7",
+        "xml_sha256": "8c03b8a89cf60855e270dd75a5c5cfa6fe4d9ca7cbcf0e64cfe471e50db97249",
+        "role": "High-accuracy human long-read DNA basecalling",
+        "use_summary": "Called human genomic reads with Guppy 6.0.1 through Buttery-eel after the instrument data were converted to BLOW5. Excluding reads below mean Q7 retained reads at the cutoff.",
+        "scope": "The paper names high-accuracy mode. The model configuration file and original cohort run are unverified.",
+        "version_reported": "6.0.1",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 41,
+            "section": "Methods / ONT data processing",
+            "paragraph_sha256": "9105471154721515520a2258ee793dd3402873495a48f7f2116e83d4d6d5ea48",
+            "matched_text": "Guppy"
+          }
+        ]
+      },
+      "P050": {
+        "pmcid": "PMC10781626",
+        "doi": "10.1038/s41586-023-06821-y",
+        "xml_sha256": "2fd4b3123b1b5930fcd5d6e8d5b6bc21edd6f3bcb572a76cbb50e802b77d2cef",
+        "role": "High-accuracy direct-RNA basecalling",
+        "use_summary": "Used Guppy high-accuracy basecalling for direct RNA and specified read Q strictly above 7 before long-read alignment.",
+        "scope": "The authors report a lower bound on the version. A unique executable or model revision cannot be inferred.",
+        "version_reported": ">5.0.1",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 46,
+            "section": "Methods / Nanopore direct RNA-seq",
+            "paragraph_sha256": "36f2b85a8e5742be0b7f4002f8e207d690551c65b67df18e59480a32619b02ff",
+            "matched_text": "Guppy"
+          }
+        ]
+      },
+      "P054": {
+        "pmcid": "PMC12823411",
+        "doi": "10.1038/s41586-025-09794-2",
+        "xml_sha256": "36f1b5bf78bf819751b8224a4d682ab83afc0e2e87a1f6a821a53d0a531e80b2",
+        "role": "Basecalling environmental 16S amplicons",
+        "use_summary": "Used super-accurate Guppy 5.0.11 for GridION amplicon reads. A separate UMI consensus workflow produced the downstream consensus sequences.",
+        "scope": "The downstream consensus coverage thresholds describe consensus accuracy. The paper gives no per-read Guppy Q cutoff.",
+        "version_reported": "5.0.11",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 52,
+            "section": "Methods / Nearly full-length bacterial 16S rRNA gene amplicon library preparation, sequencing and processing",
+            "paragraph_sha256": "dbec42997c65df9aa4c1375372a640ba1b31c22354da1e2445afe3a427856658",
+            "matched_text": "Guppy"
+          }
+        ]
+      },
+      "P110": {
+        "pmcid": "PMC12695648",
+        "doi": "10.1038/s41588-025-02409-6",
+        "xml_sha256": "60ec7e72b2a2ec2bef4fe2a9695ce9668fb05548951d3f624c9865080509232b",
+        "role": "Modified-base calling and conventional DNA basecalling",
+        "use_summary": "Used Guppy 6.5.7 with the Rerio all-context model and reference alignment to call DNA modifications, then exported methylation tracks with separate tools. Conventional super-accurate Guppy calls with read splitting also supplied two genome assemblies. An R10.4.1 experiment used Dorado.",
+        "scope": "The 6.5.7 version is explicit for the Rerio workflow. The authors give no separate version for the assembly calls.",
+        "version_reported": "6.5.7",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 7,
+            "section": "Results / 6mA correlates with transcription in AMT1-encoding species",
+            "paragraph_sha256": "4680afe729aadec9c9b44a7780a353f0fafd39ddedfdf6efda813ef23e2ba8a4",
+            "matched_text": "Guppy"
+          },
+          {
+            "paragraph_index": 41,
+            "section": "Methods / Nanopore sequencing, base calling and methylation analysis",
+            "paragraph_sha256": "9ab45546ac838a0d13bc2dde21e544bb90a23fff72113c563b551bc072f5267b",
+            "matched_text": "Guppy"
+          },
+          {
+            "paragraph_index": 42,
+            "section": "Methods / Nanopore sequencing, base calling and methylation analysis",
+            "paragraph_sha256": "2091c889657c73631a46cd16bc161df515cc5727b211719e8e7c0102702c9f9f",
+            "matched_text": "Guppy"
+          },
+          {
+            "paragraph_index": 56,
+            "section": "Methods / Genome assembly and re-annotation",
+            "paragraph_sha256": "056f56e9861eb7006a6cd696653f43647954e76a8eb1c45137fdf1625f9e06b6",
+            "matched_text": "Guppy"
+          }
+        ]
+      },
+      "P223": {
+        "pmcid": "PMC11339655",
+        "doi": "10.1016/j.ajhg.2024.06.018",
+        "xml_sha256": "12a39771e280e2ac90433d9881faae4b4b3d11bde9e35070997f405b2409a342",
+        "role": "Human spliced-amplicon basecalling",
+        "use_summary": "Basecalled human amplicons in super-accuracy mode using Guppy 7.1.4 inside MinKNOW 23.07.12. Spliced alignment to GRCh38 and read visualization followed separately.",
+        "scope": "The authors name no Guppy read-score threshold or exact model file.",
+        "version_reported": "7.1.4",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 11,
+            "section": "Subjects, material, and methods / Oxford nanopore amplicon sequencing",
+            "paragraph_sha256": "210553ca9398098e8c2cbe5178c15ec9152d922bf9f385347b36e96f0f062c5a",
+            "matched_text": "Guppy"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,3 +1,17 @@
+# Guppy basecalling in five studies and native read-quality selection
+
+250 papers · 249 validated tool families (49 native, 200 upstream) · 2,595 reviewed observations · 200 pending observations · 204 missing labels.
+
+Java selects reads by Guppy-reported Q scores from basecalled summaries and FASTQs. Guppy signal-to-sequence basecalling remains pending.
+
+**Warnings and required actions**
+
+Use ge for inclusive and gt for strict thresholds. Supply existing basecalled files. Guppy execution is skipped pending a properly authorized installation, inputs and matching models.
+
+[Command and comparison results](../../nanopore-qscore.md)
+
+---
+
 # CAUSE model comparison in two human GWAS studies
 
 250 papers · 249 validated tool families (49 native, 200 upstream) · 2,590 reviewed observations · 205 pending observations · 204 missing labels.
