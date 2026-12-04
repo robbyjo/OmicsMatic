@@ -35,3 +35,22 @@ for c in miseq hiseq-exact hiseq-one nova-pairs nova-sheet; do python3 bcl_fastq
 ```
 
 Run the shell examples with Bash. Picard’s default EAMSS end masking changes HiSeq quality strings. Disable it for the untrimmed quality comparison. With one mismatch, compare the complete unsplit Picard stream against independently enumerated Hamming neighborhoods that count N as a difference. Picard’s permissive no-call matching produced different counts on the original sparse named-index control. The NovaSeq coordinate comparison separately accounts for Picard’s single-precision rounding and checks every native cluster position against the instrument LOCS and filter. The vendor checksum is the nf-core real-run snapshot. [Comparison and control results](QUALIFICATION.json)
+
+## NextSeq lane layout
+
+Start in an empty working directory. Restore `flowcell.tar.gz`, `flowcell_samplesheet.csv` and `vendor-snapshot.json` with the generation-specific commands in the reference manifest. Name the sample sheet `sheet.csv` and the snapshot `vendor.json`. Set `BENCH` to the project’s `tools/literature/nextseq_lane_benchmark.py`, `OMICS` to the packaged OmicsMatic JAR, and `PICARD` to Picard 3.4.0. The benchmark checksums all three inputs before generating the lane layout. [Reference manifest](REFERENCE-GCS.json) · [Picard release](https://github.com/broadinstitute/picard/releases/tag/3.4.0)
+
+```sh
+python3 -B "$BENCH" prepare
+java -jar "$OMICS" bcl-fastq --run run --sample-sheet sheet.csv --out full
+java -jar "$OMICS" bcl-fastq --run run --sample-sheet sheet.csv --tiles 1102 --out subset
+mkdir picard-pf
+java -Xmx2g -jar "$PICARD" IlluminaBasecallsToFastq \
+  -BASECALLS_DIR run/Data/Intensities/BaseCalls -LANE 1 -READ_STRUCTURE 110T \
+  -RUN_BARCODE 222 -FLOWCELL_BARCODE 000000000-K9H97 -MACHINE_NAME M11111 \
+  -READ_NAME_FORMAT CASAVA_1_8 -SORT false -NUM_PROCESSORS 1 -COMPRESS_OUTPUTS true \
+  -APPLY_EAMSS_FILTER false -INCLUDE_NON_PF_READS false -OUTPUT_PREFIX picard-pf/control
+python3 -B "$BENCH" compare --picard-fastq picard-pf/control.1.fastq.gz
+```
+
+Use the explicit passing-filter setting when comparing Picard with OmicsMatic. Picard’s default includes failed clusters. The comparison also checks tile membership against the original filter and the complete FASTQ against the published vendor digest after restoring the source tile ID. [Expected results](NEXTSEQ-LANE.json)

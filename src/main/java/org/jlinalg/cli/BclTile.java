@@ -18,7 +18,7 @@ final class BclTile implements AutoCloseable {
     DataInputStream filter,positions;
     int clusters, bins, bin=-1, left;
     boolean compact;
-    private BclTile(int cycles){calls=new byte[cycles][BLOCK];}
+    BclTile(int cycles){calls=new byte[cycles][BLOCK];}
 
     static BclTile open(BclRun run,BclRun.Tile tile,boolean allowMissingFilter,Map<Path,String> hashes,BclCbcl cbcl) throws IOException {
         BclTile t=new BclTile(run.cycles());
@@ -64,7 +64,7 @@ final class BclTile implements AutoCloseable {
             return t;
         } catch(IOException|RuntimeException e){t.close();throw e;}
     }
-    private static Path select(Path path,boolean required) throws IOException {
+    static Path select(Path path,boolean required) throws IOException {
         Path gz=Path.of(path+".gz");
         if(Files.isRegularFile(path) && Files.isRegularFile(gz)) throw new IOException("Both compressed and uncompressed copies present: "+path);
         if(Files.isRegularFile(path)) return path;
@@ -72,11 +72,15 @@ final class BclTile implements AutoCloseable {
         if(required) throw new IOException("Missing base-call file: "+path);
         return null;
     }
-    private DataInputStream openFile(Path p,Map<Path,String> hashes) throws IOException {
+    DataInputStream openFile(Path p,Map<Path,String> hashes) throws IOException {
         hashes.put(p,FollowupSupport.hash(p));
         InputStream raw=new BufferedInputStream(Files.newInputStream(p),65536);
         try {
-            if(p.toString().endsWith(".gz")) raw=new GZIPInputStream(raw,32768);
+            if (p.toString().endsWith(".bgzf")) {
+                var bgzf = new htsjdk.samtools.util.BlockCompressedInputStream(raw);
+                bgzf.setCheckCrcs(true);
+                raw = bgzf;
+            } else if(p.toString().endsWith(".gz")) raw=new GZIPInputStream(raw,32768);
             var stream=new DataInputStream(raw);opened.add(stream);return stream;
         } catch(IOException e){raw.close();throw e;}
     }

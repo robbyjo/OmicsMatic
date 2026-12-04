@@ -1,0 +1,47 @@
+{
+  "source": "Public MiSeq run re-encoded as a NextSeq-style aggregated lane",
+  "raw_clusters": 673257,
+  "passing_clusters": 617038,
+  "per_tile_passing": [
+    178823,
+    193903,
+    244312
+  ],
+  "subset_exact_matches": 193903,
+  "cycles": 110,
+  "vendor_restored_tile_fastq_md5": "0675fb6365322eaafb33c0f8e862b54b",
+  "picard_equal_bases_qualities_and_order": 617038,
+  "picard_coordinate_rounding_differences": 832,
+  "implementation": "bcl-fastq (native Java), lane-aggregated BCL with a lane BCI, version 3 FILTER and LOCS",
+  "input_layout": "A public MiSeq run repartitioned into three NextSeq-layout tiles; no original study run folders or vendor BCL Convert outputs were available.",
+  "jar_sha256": "8f28f7bc9529262bbc963acc8faa59511f009212085e39a44a21d71bffd4e2e9",
+  "bench_script": "tools/literature/nextseq_lane_benchmark.py",
+  "picard": {
+    "version": "3.4.0",
+    "sha256": "e76128c283889fc583c9dea33a3b7448974c067d102c9e35be152642d4d5f901",
+    "sort": false,
+    "include_non_pf_reads": false,
+    "apply_eamss_filter": false,
+    "coordinate_max_absolute_difference": 1,
+    "qualification_note": "An initial comparison used Picard's default inclusion of failed-filter reads. Matching PF selection produced the reported comparison. The preinstalled Picard 2.23.3 does not accept the 3.4.0 unsorted command."
+  },
+  "windows_tests": {
+    "BclFastqCliTest": 4,
+    "BclLaneInputTest": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "packaged_invalid_tile": {
+    "exit_code": 2,
+    "prominent_warning": true,
+    "published_results": false
+  },
+  "reference_manifest": "REFERENCE-GCS.json",
+  "reference_files": [
+    "flowcell.tar.gz",
+    "flowcell_samplesheet.csv",
+    "vendor-snapshot.json"
+  ],
+  "study_implementation_credit": 0
+}

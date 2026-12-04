@@ -17,7 +17,7 @@ final class BclFastqCli {
                     bcl-fastq --run RUN_FOLDER --sample-sheet V1.csv --out NEW_DIR
                       [--lanes 1,2] [--tiles 1101,1102] [--mismatches 0|1|2]
                       [--i5-orientation sequenced|reverse-complement] [--assume-pass true|false]
-                    Native untrimmed conversion of classic per-tile BCL and two-bit quality CBCL v1.
+                    Native untrimmed conversion of per-tile BCL, NextSeq aggregated BCL and two-bit quality CBCL v1.
                     Dual-index runs require an explicit i5 orientation. See docs/bcl-fastq.md.
                     """);return 0;
         }
@@ -40,24 +40,23 @@ final class BclFastqCli {
                     BclRun run=BclRun.open(root);
                     var samples=new BclSampleSheet(sheet,run,mismatch,o.get("i5-orientation"));
                     BclCbcl cbcl=new BclCbcl();
-                    List<BclRun.Tile> tiles=run.select(o.get("lanes"),o.get("tiles"),cbcl,sources);
+                    var aggregated = new HashMap<Integer,BclLaneInput>();
+                    List<BclRun.Tile> tiles=run.select(o.get("lanes"),o.get("tiles"),cbcl,sources,aggregated);
                     List<String> warnings=new ArrayList<>();
                     Map<String,Long> sampleYield=new TreeMap<>();
                     try(var tileStats=Files.newBufferedWriter(pending.resolve("tiles.tsv"));var outputs=new Outputs(pending)) {
                         tileStats.write("lane\ttile\traw_clusters\tpassing_clusters\tassigned\tundetermined\tfilter\n");
-                        for(var tile:tiles) {
+                        BclLaneInput.readSelected(run, tiles, aggregated, assume, sources, cbcl, (tile,input) -> {
                             List<BclSampleSheet.Entry> entries=samples.lanes.get(tile.lane());
                             if(entries==null) throw new IOException("No sample-sheet rows apply to lane "+tile.lane());
                             for(var e:entries) sampleYield.putIfAbsent(tile.lane()+"\t"+e.sample().id(),0L);
                             sampleYield.putIfAbsent(tile.lane()+"\tUndetermined",0L);
-                            try(var input=BclTile.open(run,tile,assume,sources,cbcl)) {
-                                long[] count=convert(run,tile,input,samples,entries,outputs,sampleYield);
-                                String pf=input.filter==null?"assumed-pass":"measured";
-                                if(input.filter==null) warnings.add("Lane "+tile.lane()+", tile "+tile.number()+": missing filter. All "+input.clusters+" clusters were treated as passing.");
-                                tileStats.write(tile.lane()+"\t"+tile.number()+"\t"+input.clusters+"\t"+count[0]+"\t"+(count[0]-count[1])+"\t"+count[1]+"\t"+pf+"\n");
-                                if(count[0]==0) warnings.add("No passing clusters in lane "+tile.lane()+", tile "+tile.number()+". Check the filter.");
-                            }
-                        }
+                            long[] count=convert(run,tile,input,samples,entries,outputs,sampleYield);
+                            String pf=input.filter==null?"assumed-pass":"measured";
+                            if(input.filter==null) warnings.add("Lane "+tile.lane()+", tile "+tile.number()+": missing filter. All "+input.clusters+" clusters were treated as passing.");
+                            tileStats.write(tile.lane()+"\t"+tile.number()+"\t"+input.clusters+"\t"+count[0]+"\t"+(count[0]-count[1])+"\t"+count[1]+"\t"+pf+"\n");
+                            if(count[0]==0) warnings.add("No passing clusters in lane "+tile.lane()+", tile "+tile.number()+". Check the filter.");
+                        });
                     }
                     try(var report=Files.newBufferedWriter(pending.resolve("samples.tsv"))) {
                         report.write("lane\tsample_id\tpassing_clusters\n");
@@ -116,7 +115,6 @@ final class BclFastqCli {
             }
             start+=block;
         }
-        input.verifyEnd();
         for(var e:perSample.entrySet()) counts.merge(tile.lane()+"\t"+e.getKey().id(),e.getValue(),Long::sum);
         return new long[]{pass,unknown};
     }

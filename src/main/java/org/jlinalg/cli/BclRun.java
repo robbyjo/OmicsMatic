@@ -71,24 +71,30 @@ record BclRun(Path root, String prefix, List<Read> reads, int lanes, int tilesPe
         }
         return List.copyOf(result);
     }
-    List<Tile> select(String selectedLanes,String selectedTiles,BclCbcl cbcl,Map<Path,String> hashes) throws IOException {
+    List<Tile> select(String selectedLanes,String selectedTiles,BclCbcl cbcl,Map<Path,String> hashes,Map<Integer,BclLaneInput> aggregated) throws IOException {
         List<Integer> requested=selectedLanes==null ? java.util.stream.IntStream.rangeClosed(1,lanes).boxed().toList() : numbers(selectedLanes);
         List<Tile> result=new ArrayList<>();
         for(int l:requested) {
             if(l>lanes) throw new IOException("Lane outside RunInfo: "+l);
             Path first=lane(new Tile(l,0)).resolve("C1.1");
-            if(!Files.isDirectory(first)) throw new IOException("Missing cycle directory. Aggregated NextSeq BCL is unsupported: "+first);
             SortedSet<Integer> present=new TreeSet<>();
-            var pattern=Pattern.compile("s_"+l+"_(\\d+)\\.bcl(?:\\.gz)?");
-            try(var files=Files.list(first)) {
-                for(Path f:files.toList()) {
-                    Matcher m=pattern.matcher(f.getFileName().toString());
-                    if(m.matches() && !present.add(Integer.parseInt(m.group(1)))) throw new IOException("Duplicate tile in "+first);
+            BclLaneInput layout = BclLaneInput.discover(l, first.getParent(), hashes);
+            if (layout != null) {
+                aggregated.put(l, layout);
+                present.addAll(layout.tiles());
+            } else {
+                if (!Files.isDirectory(first)) throw new IOException("Missing cycle directory or aggregated lane BCI: " + first);
+                var pattern=Pattern.compile("s_"+l+"_(\\d+)\\.bcl(?:\\.gz)?");
+                try(var files=Files.list(first)) {
+                    for(Path f:files.toList()) {
+                        Matcher m=pattern.matcher(f.getFileName().toString());
+                        if(m.matches() && !present.add(Integer.parseInt(m.group(1)))) throw new IOException("Duplicate tile in "+first);
+                    }
                 }
+                var blocks=cbcl.blocks(first,hashes);
+                if(!blocks.isEmpty() && !present.isEmpty()) throw new IOException("Mixed classic BCL and CBCL in "+first);
+                present.addAll(blocks.keySet());
             }
-            var blocks=cbcl.blocks(first,hashes);
-            if(!blocks.isEmpty() && !present.isEmpty()) throw new IOException("Mixed classic BCL and CBCL in "+first);
-            present.addAll(blocks.keySet());
             List<Integer> chosen=selectedTiles==null ? List.copyOf(present) : numbers(selectedTiles);
             if(chosen.isEmpty() || !present.containsAll(chosen)) throw new IOException("Requested tile absent in lane "+l);
             if(selectedTiles==null) {

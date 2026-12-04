@@ -12,7 +12,7 @@
 
 **To run the vendor conversion**, supply the applicable BCL Convert installation, matching instrument run folder and sample sheet. Illumina lists both historical releases. Its published standalone license requires prior acceptance and limits processing to data from an Illumina instrument solely owned and operated by the licensee, under specified internal-use conditions. The project has no identified qualifying run with its original sheet. A public FASTQ contains reads that have already been converted. [Downloads](https://support.illumina.com/sequencing/sequencing_software/bcl-convert/downloads.html) · [Standalone license](https://support.illumina.com/content/dam/illumina-support/documents/downloads/software/BCLConvert/release-notes/200056934_00_BCLConvert_Standalone_EULA.pdf)
 
-OmicsMatic already offers native conversion for particular MiSeq, HiSeq and NovaSeq layouts. Its existing validation does not cover the NextSeq run layouts and releases above. [Native command and supported formats](bcl-fastq.md)
+OmicsMatic supports the NextSeq 500/550 lane-aggregated layout in Java. A public re-encoded run matched Picard on all passing sequences, qualities and order. The original P158 BCL Convert settings and the P029/P051 NextSeq 2000 runs remain unverified. [Native command and supported formats](bcl-fastq.md)
 
 ## DRAGEN
 
