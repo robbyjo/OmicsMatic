@@ -22,5 +22,32 @@
   "liver_comparisons": "LIVER-DIRECTIONS.json",
   "invalid_selector_exit": 2,
   "missing_upstream_exit": 3,
-  "partial_direction_outputs_on_failure": false
+  "partial_direction_outputs_on_failure": false,
+  "liver_replay": {
+    "script": "tools/literature/commot/replay_liver_maps.sh",
+    "script_sha256": "a1c70aea8ba2e91613b2daa5661ba7cbd57e9274c4e10cfe61f6122380970df2",
+    "public_inputs": "LIVER-REFERENCE-GCS.json",
+    "samples": [
+      "MASH-3096",
+      "MASH-9136"
+    ],
+    "radii_in_lattice_spacings": [
+      1.25,
+      2.25
+    ],
+    "ligand": "RSPO3",
+    "receptor": "LGR6",
+    "k": 5,
+    "completed_runs": 4,
+    "transport_matrices_compared": 12,
+    "direction_components_compared": 11248,
+    "max_absolute_transport_difference": 0.0,
+    "max_absolute_marginal_difference": 0.0,
+    "max_absolute_direction_difference_independent_and_upstream": 0.0,
+    "matching_augmented_input_and_direction_tsv_digests": 4,
+    "combined_report_byte_identical": true,
+    "combined_report_sha256": "c3ca7b8272b0eb944e9c1535b92f85b52ad781f7abfddd8ad872382d64bca2fe",
+    "wall_seconds": 117.02,
+    "maximum_resident_set_kib": 329576
+  }
 }

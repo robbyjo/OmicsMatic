@@ -20,3 +20,14 @@ java -Xmx2g -jar "$jar" commot --input prepared/C01939A4-spatial.h5ad --python "
 "$python" -B "$scripts/verify_spatial.py" verify --upstream-result direct-full/augmented.h5ad \
     --upstream-pairs direct-full/filtered-pairs.tsv --input prepared/C01939A4-spatial.h5ad --distance 500 \
     --spatial-key spatial --results packaged-full/results --report FULL-SECTION.json
+mkdir directions
+augmented=packaged-full/results/augmented.h5ad
+direction="directions/full-face-k5"
+selection=(--database-name cellchat --spatial-key spatial --k 5)
+for pathway in BMP IGF MK PDGF PERIOSTIN PTN SEMA3 SPP1; do
+    selection+=(--pathway "$pathway")
+done
+java -Xmx2g -jar "$jar" commot-direction --input "$augmented" --python "$python" \
+    "${selection[@]}" --out "$direction"
+"$python" -B "$scripts/verify_direction.py" verify --input "$augmented" "${selection[@]}" \
+    --results "$direction/results" --report "$direction.json"
