@@ -1,3 +1,17 @@
+# Cytoscape network methods in five human studies
+
+250 papers · 269 validated tool families (55 native, 214 upstream) · 2,731 reviewed observations · 98 pending observations · 197 missing labels.
+
+The studies imported pathway, protein-similarity, transcription-factor and enrichment graphs. One used the STRING app, and another shared three interactive desktop sessions.
+
+**Warnings and required actions**
+
+Select the network input and version documented for each study. Use the original STRING app or session when the reported display depends on those features.
+
+[Study inputs, versions and reported endpoints](../../cytoscape-studies.md)
+
+---
+
 # Heat-map and optical-mapping software in two studies
 
 250 papers · 269 validated tool families (55 native, 214 upstream) · 2,726 reviewed observations · 103 pending observations · 197 missing labels.
@@ -2318,7 +2332,7 @@ Nature · 2024-12-11 · [DOI](https://doi.org/10.1038/s41586-024-08314-y) · [Pr
 | Cell Ranger | Counted Perturb-seq GEX, guide and antibody libraries using cellranger count v7.1.0, expect-cells=45000 and chemistry=SC5P-R2; aggr combined counts across wells. | Methods / Perturb-seq analysis |
 | clusterProfiler | Ran GSEA with all human gene sets obtained through msigdbr 7.5.1 in the bulk RNA-seq analysis. | Methods / Bulk RNA-seq analysis |
 | Cutadapt | Cutadapt 2.10 trimmed adapters from bulk RNA-seq FASTQs before separate seqtk quality trimming and STAR alignment. Cutadapt 1.18 trimmed CUT&RUN FASTQs before Bowtie 2 alignment. | Methods / Bulk RNA-seq analysis |
-| Cytoscape | Network visualization and analysis. | Methods / Bulk RNA-seq analysis |
+| Cytoscape | The bulk RNA-seq Methods name Cytoscape 3.8.2 for displaying the apoptosis pathway after pathway enrichment. In the mass-spectrometry analysis the authors also used Cytoscape to show candidate protein interactions, adding links from STRING. They selected interactions using SAINTexpress and quantified changes with MSstats. | Methods / Bulk RNA-seq analysis |
 | deepTools | Used deepTools3.5.5 computeMatrix scale-regions with3kb upstream/downstream,5kb scaled gene bodies and skipZeros, followed by plotProfile perGroup, on scaled STAT5A ChIP-seq bigWigs and expressed-gene BED regions. | Methods / CUT&RUN and ChIP–seq visualization |
 | DESeq2 | Used DESeq2 1.32.0 for donor-adjusted RNA/ADT pseudobulk perturbation comparisons. Separate uses include bulk RNA-seq with size factors estimated across all samples, CUT&RUN mark differences and size-factor-scaled tracks, and variance stabilization for activation-gene selection before GSVA scoring. | Methods / Perturb-seq analysis |
 | FastQC | Generated per-sample bulk RNA-seq quality metrics alongside RSeQC and MultiQC. | Methods / Bulk RNA-seq analysis |
@@ -2437,7 +2451,7 @@ Nature · 2026-09-09 · [DOI](https://doi.org/10.1038/s41586-026-10993-8) · [Pr
 | MSFragger | Searched human SwissProt using the collision-induced dissociation spectra collected in the experiment. | Methods / MS data acquisition and analysis from gel |
 | BD FACSDiva | FACSAria II fluorescence-based selection of astrocyte/PDX stable cell lines. | Methods / Stable cell line generation using lentiviral transduction for imaging |
 | AlphaFold | Used predicted protein structures in the study's structural analysis. | Methods / Downloading the AF2 v.4 dataset |
-| Cytoscape | Network visualization and analysis. | Methods / Software used |
+| Cytoscape | The authors generated reduced node and edge tables from BLASTp protein-similarity graphs for display in Cytoscape 3.10.3. Supplementary Data 1–3 contain interactive Cytoscape sessions, including a graph of 2,029 human proteins coloured by bitscore, and two views of 2,000 proteins coloured by bitscore and depth or by superkingdom. | Methods / Software used |
 | PyMOL | Listed PyMOL v3.4.19 among the software used in the study. | Methods / Software used |
 
 XML SHA-256: `ccafee9b75be7412b12beb07f4a3ac0883682a5b40f0389d3c96f6f09d5e909a`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -2608,7 +2622,7 @@ Nature · 2026-09-02 · [DOI](https://doi.org/10.1038/s41586-026-10987-6) · [Pr
 | CellBender | Removed ambient RNA from pooled gel bead-in-emulsions with CellBender 0.3.2 remove-background before downstream oRG scRNA-seq analysis. | Methods / scRNA-seq analysis of oRG |
 | Cell Ranger | Used Cell Ranger v9.0.1 multi for cell-barcode calling, read alignment and quality assessment with a custom GRCh38 GENCODE32/Ensembl98 reference containing eGFP. | Methods / scRNA-seq analysis of oRG |
 | CIBERSORT | Cell-type deconvolution. | Methods / Characterizing bulk RNA-seq with scRNA-seq |
-| Cytoscape | Network visualization and analysis. | Methods / TOBIAS footprinting analysis and network analysis |
+| Cytoscape | The authors used cell-type-specific footprint predictions and mapped target genes for each transcription factor. They displayed each factor's network in Cytoscape, restricting the display to differentially expressed genes. | Methods / TOBIAS footprinting analysis and network analysis |
 | deepTools | Used deepTools3.5.1 multiBamSummary to summarize reads in a merged peak universe across four ATAC-seq cell types, then clustered samples using Spearman correlations. | Methods / ATAC-seq library creation and analysis |
 | DESeq2 | Used DESeq2 for multifactor RNA-seq differential expression accounting for genotype and individual, and regularized-log transformation for clustering. Separately used DiffBind 3.4.11 with DESeq2 for differential accessibility at FDR<0.01. | Methods / RNA-seq library creation and analysis |
 | DiffBind | Differential binding or accessibility across peak-count libraries. | Methods / ATAC-seq library creation and analysis |
@@ -3645,7 +3659,7 @@ Nature Genetics · 2026-09-24 · [DOI](https://doi.org/10.1038/s41588-026-02745-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | BEDTools | BamToBed supplied initial alignment intervals. In a separate analysis, grouped chromatin-state BED files were converted to bedGraph with genomeCoverageBed and divided by the number of samples. | Methods / Chromatin segmentation |
-| Cytoscape | Network visualization and analysis. | Methods / Functional annotation and pathway enrichment |
+| Cytoscape | The authors imported node and edge tables into Cytoscape 3.9 for Gene Ontology biological processes from their ten highest-ranked clusters. Edges connected terms with Jaccard similarity greater than 0.5. Edge width encoded similarity, and larger nodes indicated stronger enrichment by adjusted P value. | Methods / Functional annotation and pathway enrichment |
 | DAVID | Gene functional enrichment. | Methods / Functional annotation and pathway enrichment |
 | deepTools | Used deepTools3.5.0 bamCoverage for browser tracks and reference-point promoter profiles overTSS±5kb with skipZeros disabled. State bedGraphs were divided by sample number to represent chromatin-state percentages. | Methods / Genomic coordinates and gene annotation |
 | DESeq2 | Used DESeq2 1.40.2 median-of-ratios normalization, pairwise two-sided Wald tests, BH correction and fold-change shrinkage, with adjusted P<0.05 and absolute log2FC>1 selection. Used VST across all samples for individual-gene comparisons. | Methods / Gene expression analysis |
@@ -4802,7 +4816,7 @@ Nature Genetics · 2025-10-30 · [DOI](https://doi.org/10.1038/s41588-025-02389-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | Bowtie 2 | Mapped 50-bp single-end reads to hg38 and excluded reads below MAPQ 5 before combining replicates for peak calling. | Methods / ChIP–seq analyses |
-| Cytoscape | Network visualization and analysis. | Methods / ChIP–seq enrichment near regulated genes |
+| Cytoscape | The authors used the STRING application within Cytoscape 3.10.3 for network analysis of predicted associations among genes in their ChIP-seq and regulated-gene analysis. They used the R package circlize for a separate circular display. | Methods / ChIP–seq enrichment near regulated genes |
 | DESeq2 | Used DESeq2 for RNA-seq expression analysis; the paragraph attaches version 1.14.1 to wording that mentions both the DESeq2 package and R. | Methods / RNA-seq analyses |
 | DiffBind | Differential binding or accessibility across peak-count libraries. | Methods / ChIP–seq analyses |
 | HiC-Pro | Hi-C read processing. | Methods / Hi-ChIP data processing |

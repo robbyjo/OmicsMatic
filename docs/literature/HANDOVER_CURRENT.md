@@ -1,6 +1,8 @@
 # Omics toolbox handover, 2026-12-04
 
-The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **269 tool families** have validated operations, including 55 native Java families and 214 upstream integrations. Of 2,829 paper–tool observations, 2,726 have individually reviewed sources and 103 await review. The inventory lists 487 named tools, including 197 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](infercnv/COMPANION-REGISTRY.json)
+The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **269 tool families** have validated operations, including 55 native Java families and 214 upstream integrations. Of 2,829 paper–tool observations, 2,731 have individually reviewed sources and 98 await review. The inventory lists 487 named tools, including 197 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](infercnv/COMPANION-REGISTRY.json)
+
+**Cytoscape paper review.** Five human studies used Cytoscape for pathway, protein interaction, transcription-factor or functional enrichment networks. P038 deposited three desktop sessions. P155 used the STRING app. OmicsMatic currently exports GraphML. [Study-specific roles and versions](../cytoscape-studies.md)
 
 Four additional tools were identified in the heatmap and optical-mapping methods. NGCHM, infercnvNGCHM, Bionano Solve and Bionano Access account for six newly reviewed paper uses. Runtime validation remains open for these four. [Study roles, versions and source locators](infercnv/COMPANION-TOOLS.md)
 

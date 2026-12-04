@@ -51188,6 +51188,91 @@
       "evidence_locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11339625.1/mmc1.pdf#page=15",
       "pmcid": "PMC11339625",
       "doi": "10.1016/j.ajhg.2024.07.002"
+    },
+    {
+      "pmcid": "PMC11754113",
+      "doi": "10.1038/s41586-024-08314-y",
+      "tool_id": "cytoscape",
+      "analysis_role": "Apoptosis-pathway and protein-interaction visualization in human T cells",
+      "use_summary": "The bulk RNA-seq Methods name Cytoscape 3.8.2 for displaying the apoptosis pathway after pathway enrichment. In the mass-spectrometry analysis the authors also used Cytoscape to show candidate protein interactions, adding links from STRING. They selected interactions using SAINTexpress and quantified changes with MSstats.",
+      "implementation_scope_note": "The stated Cytoscape version accompanies the apoptosis display. The interaction display does not report its Cytoscape version, complete styling, or layout.",
+      "evidence_paragraph_sha256": "57a1e150ea166e83ace8561535c39aa4873586c63d01852034497e705f0ec51c",
+      "evidence_paragraph_index": 42,
+      "evidence_section": "Methods / Bulk RNA-seq analysis",
+      "matched_text": "Cytoscape",
+      "version_reported_near_name": "3.8.2",
+      "source_role_qualification": {
+        "record": "docs/literature/cytoscape/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      }
+    },
+    {
+      "pmcid": "PMC13581589",
+      "doi": "10.1038/s41586-026-10993-8",
+      "tool_id": "cytoscape",
+      "analysis_role": "Interactive views of seven-transmembrane protein similarity networks",
+      "use_summary": "The authors generated reduced node and edge tables from BLASTp protein-similarity graphs for display in Cytoscape 3.10.3. Supplementary Data 1–3 contain interactive Cytoscape sessions, including a graph of 2,029 human proteins coloured by bitscore, and two views of 2,000 proteins coloured by bitscore and depth or by superkingdom.",
+      "implementation_scope_note": "The study's graph construction, traversal and pruning preceded the Cytoscape displays. Importable tables, saved sessions and the similarity-search pipeline are distinct artifacts.",
+      "evidence_paragraph_sha256": "ed3d8806c6a5c9adbea830688193b8848c260aee2ff54847c54ef8f969300e14",
+      "evidence_paragraph_index": 63,
+      "evidence_section": "Methods / Software used",
+      "matched_text": "Cytoscape",
+      "version_reported_near_name": "3.10.3",
+      "source_role_qualification": {
+        "record": "docs/literature/cytoscape/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      }
+    },
+    {
+      "pmcid": "PMC13668669",
+      "doi": "10.1038/s41586-026-10987-6",
+      "tool_id": "cytoscape",
+      "analysis_role": "Display of predicted transcription-factor target networks in developing human glia",
+      "use_summary": "The authors used cell-type-specific footprint predictions and mapped target genes for each transcription factor. They displayed each factor's network in Cytoscape, restricting the display to differentially expressed genes.",
+      "implementation_scope_note": "No Cytoscape version, layout or saved network is specified in the named Methods paragraph. The binding and target predictions were made upstream.",
+      "evidence_paragraph_sha256": "3eb91c055b7e8300735d89a5b90238f325cf72c667d78028963fcd76762d96bc",
+      "evidence_paragraph_index": 45,
+      "evidence_section": "Methods / TOBIAS footprinting analysis and network analysis",
+      "matched_text": "Cytoscape",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/cytoscape/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      }
+    },
+    {
+      "pmcid": "PMC13649585",
+      "doi": "10.1038/s41588-026-02745-1",
+      "tool_id": "cytoscape",
+      "analysis_role": "Visualization of overlap between enriched biological processes in medulloblastoma",
+      "use_summary": "The authors imported node and edge tables into Cytoscape 3.9 for Gene Ontology biological processes from their ten highest-ranked clusters. Edges connected terms with Jaccard similarity greater than 0.5. Edge width encoded similarity, and larger nodes indicated stronger enrichment by adjusted P value.",
+      "implementation_scope_note": "The overlap calculation and term selection preceded import. The Methods describe the display encodings but do not give a complete numerical size mapping or layout.",
+      "evidence_paragraph_sha256": "e5568a6dfdcde114d2cc38d9c674725524ea69df2a5acee67d4cca929618e49b",
+      "evidence_paragraph_index": 41,
+      "evidence_section": "Methods / Functional annotation and pathway enrichment",
+      "matched_text": "Cytoscape",
+      "version_reported_near_name": "3.9",
+      "source_role_qualification": {
+        "record": "docs/literature/cytoscape/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      }
+    },
+    {
+      "pmcid": "PMC12695649",
+      "doi": "10.1038/s41588-025-02389-7",
+      "tool_id": "cytoscape",
+      "analysis_role": "STRING app analysis of predicted gene associations in pancreatic cancer",
+      "use_summary": "The authors used the STRING application within Cytoscape 3.10.3 for network analysis of predicted associations among genes in their ChIP-seq and regulated-gene analysis. They used the R package circlize for a separate circular display.",
+      "implementation_scope_note": "The Methods do not report a STRING app version or settings. A Cytoscape-compatible graph export alone does not execute the STRING app.",
+      "evidence_paragraph_sha256": "4d310f4fd6cb91a03aba0d5629f8df7367b93243ea91e3bd2b3bed696ce8d129",
+      "evidence_paragraph_index": 37,
+      "evidence_section": "Methods / ChIP–seq enrichment near regulated genes",
+      "matched_text": "Cytoscape",
+      "version_reported_near_name": "3.10.3",
+      "source_role_qualification": {
+        "record": "docs/literature/cytoscape/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      }
     }
   ]
 }

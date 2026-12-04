@@ -1,3 +1,17 @@
+# Cytoscape network methods in five human studies
+
+250 papers · 269 validated tool families (55 native, 214 upstream) · 2,731 reviewed observations · 98 pending observations · 197 missing labels.
+
+The studies imported pathway, protein-similarity, transcription-factor and enrichment graphs. One used the STRING app, and another shared three interactive desktop sessions.
+
+**Warnings and required actions**
+
+Select the network input and version documented for each study. Use the original STRING app or session when the reported display depends on those features.
+
+[Study inputs, versions and reported endpoints](../../cytoscape-studies.md)
+
+---
+
 # Heat-map and optical-mapping software in two studies
 
 250 papers · 269 validated tool families (55 native, 214 upstream) · 2,726 reviewed observations · 103 pending observations · 197 missing labels.
