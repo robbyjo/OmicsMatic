@@ -1,0 +1,35 @@
+{
+  "checked_papers": 250,
+  "roles": {
+    "pybigwig": {
+      "P065": {
+        "pmcid": "PMC10830415",
+        "doi": "10.1038/s41586-023-06936-2",
+        "xml_sha256": "644c378b160cecd1c5249fcf19e7cab7ce35e80822d0182a54998f83e8084a83",
+        "role": "Genome-wide chromatin accessibility",
+        "primary": {
+          "section": "Methods / Scoring the fly genome",
+          "paragraph_index": 45,
+          "matched_text": "pyBigWig",
+          "paragraph_sha256": "b8cde79721f66778f5c803ee17af6a7bb4873d6b58e17c5c6e5fd9c03df2a7da"
+        },
+        "use_summary": "The authors scored γ-KC accessibility with pyBigWig stats in 2,750,893 full 500-base fly-genome windows at 50-base steps.",
+        "scope": "The deposited track reproduces the window count on seven major dm6 chromosome arms. The paper leaves the pyBigWig version and exact flag unspecified."
+      },
+      "P181": {
+        "pmcid": "PMC13361010",
+        "doi": "10.1016/j.ajhg.2026.06.005",
+        "xml_sha256": "1bf57e8fc7856dd285a55fcae868bd9496d7940ada31f88b80a86897fe0af37b",
+        "role": "Unstranded RNA coverage matrix preparation",
+        "primary": {
+          "section": "Methods / LaDDR phenotyping",
+          "paragraph_index": 7,
+          "matched_text": "pyBigWig",
+          "paragraph_sha256": "01965a1dfd607b407f493b5695d85ff9c8eb5ec42ea3608ada322c521b946254"
+        },
+        "use_summary": "The authors used pyBigWig to compute mean RNA coverage per sample and bin, then scaled it by relative sample depth, added eight and took log₂.",
+        "scope": "LaDDR v1.0.0 pins pyBigWig 0.3.23 and requests exact means. It uses whole-track header depths and assigns zero to uncovered bins. Later regression and phenotyping are separate."
+      }
+    }
+  }
+}

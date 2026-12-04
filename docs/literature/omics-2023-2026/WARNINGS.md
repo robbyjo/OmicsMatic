@@ -1,3 +1,17 @@
+# Native pyBigWig means for fly accessibility and human RNA coverage
+
+250 papers · 244 validated tool families (47 native, 197 upstream) · 2,575 reviewed observations · 220 pending observations · 209 missing labels.
+
+Native indexed BigWig means with raw and zoom access, full-width sliding windows and unstranded LaDDR v1.0.0 depth-scaled coverage.
+
+**Warnings and required actions**
+
+Match the track chromosome names and lengths. Choose default zoom or exact means explicitly for the fly comparison. Check uncovered bins and supply the original median for cohorts above 1,024.
+
+[Command and comparison results](../../pybigwig-studies.md)
+
+---
+
 # GATK germline workflows and attribution across 30 papers
 
 250 papers · 243 validated tool families (46 native, 197 upstream) · 2,575 reviewed observations · 220 pending observations · 210 missing labels.

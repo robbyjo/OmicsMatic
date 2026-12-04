@@ -1,3 +1,17 @@
+# Native pyBigWig means for fly accessibility and human RNA coverage
+
+250 papers · 244 validated tool families (47 native, 197 upstream) · 2,575 reviewed observations · 220 pending observations · 209 missing labels.
+
+Native indexed BigWig means with raw and zoom access, full-width sliding windows and unstranded LaDDR v1.0.0 depth-scaled coverage.
+
+**Warnings and required actions**
+
+Match the track chromosome names and lengths. Choose default zoom or exact means explicitly for the fly comparison. Check uncovered bins and supply the original median for cohorts above 1,024.
+
+[Command and comparison results](../../pybigwig-studies.md)
+
+---
+
 # GATK germline workflows and attribution across 30 papers
 
 250 papers · 243 validated tool families (46 native, 197 upstream) · 2,575 reviewed observations · 220 pending observations · 210 missing labels.
@@ -1483,7 +1497,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | cemba-data / YAP | 2 | missing | Individually identified in primary Methods during completeness review; scientific role, resource-only use and runtime requirements must be checked per paper; integration pending. |
 | scHiCluster | 2 | missing | Individually identified in primary Methods during completeness review; scientific role, resource-only use and runtime requirements must be checked per paper; integration pending. |
 | RCTD | 2 | missing | No equivalent workflow identified in the current source inventory. |
-| pyBigWig | 2 | missing | Distinct source-named library/program; integration and independent scientific validation pending. |
+| pyBigWig | 2 | native-subset-validated | Native indexed BigWig means with raw and zoom access, full-width sliding windows and unstranded LaDDR v1.0.0 depth-scaled coverage. |
 | plotsr | 2 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
 | DeepSTARR | 2 | missing | Neural architecture, training/evaluation splits and exact model inference remain missing. |
 | ancIBD | 2 | missing | Discovered during per-paper completeness review; integration and independent validation pending. |

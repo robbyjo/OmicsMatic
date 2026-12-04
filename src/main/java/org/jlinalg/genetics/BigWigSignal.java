@@ -35,8 +35,8 @@ public final class BigWigSignal {
             Reader reader=new Reader(channel,maximumBytes,maximumRecords,maximumBlockBytes);return reader.read();
         }catch(ArithmeticException|IllegalArgumentException failure){throw new IOException("Invalid BigWig geometry/numeric structure:"+failure.getMessage(),failure);}
     }
-    private record Chromosome(String name,long length) { }
-    private static final class Reader {
+    record Chromosome(String name,long length) { }
+    static final class Reader {
         final FileChannel channel;final long size;final int maximumRecords,maximumBlockBytes;
         ByteOrder order;long dataOffset,indexOffset;int inflateBound,treeBlock,keySize,valueSize;long chromosomesExpected;
         final Map<Integer,Chromosome> chromosomes=new TreeMap<>();final Set<Long> visited=new HashSet<>();
@@ -45,16 +45,24 @@ public final class BigWigSignal {
             this.channel=channel;size=channel.size();this.maximumRecords=maximumRecords;this.maximumBlockBytes=maximumBlockBytes;
             require(size>=64&&size<=maximumBytes,"BigWig is missing/truncated or exceeds maximum bytes");
         }
-        Data read()throws IOException {
+        Map<String,Long> readDictionary()throws IOException {
             ByteBuffer header=bytes(0,64);int magic=header.order(ByteOrder.LITTLE_ENDIAN).getInt(0);
             if(magic==0x888ffc26)order=ByteOrder.LITTLE_ENDIAN;else if(magic==Integer.reverseBytes(0x888ffc26))order=ByteOrder.BIG_ENDIAN;else throw new IOException("Not a binary BigWig file");
             header.order(order);int version=Short.toUnsignedInt(header.getShort(4)),zooms=Short.toUnsignedInt(header.getShort(6));require(version==4,"Native BigWig profile requires version4");
             long chromosomeOffset=positive(header.getLong(8));dataOffset=positive(header.getLong(16));indexOffset=positive(header.getLong(24));long autoSql=header.getLong(36),summary=header.getLong(44),extension=header.getLong(56);
-            require(chromosomeOffset>=64L+24L*zooms&&chromosomeOffset<dataOffset&&dataOffset+8<=indexOffset&&indexOffset+48<=size,"Invalid BigWig primary offsets");
+            boolean empty = indexOffset == 0 && zooms == 0 && dataOffset <= size - 8 && bytes(dataOffset,8).getLong() == 0;
+            require(chromosomeOffset >= 64L + 24L * zooms && chromosomeOffset < dataOffset
+                    && (empty || (dataOffset + 8 <= indexOffset && indexOffset <= size - 48)), "Invalid BigWig primary offsets");
             require(header.getShort(32)==0&&header.getShort(34)==0&&autoSql==0,"BigWig field/schema declarations unsupported");require(summary>=0&&summary<size&&extension>=0&&extension<size,"Invalid BigWig optional offsets");
             long buffer=Integer.toUnsignedLong(header.getInt(52));require(buffer<=maximumBlockBytes,"BigWig declared decompression buffer exceeds bound");inflateBound=(int)buffer;
             ByteBuffer tree=bytes(chromosomeOffset,32);require(tree.getInt()==0x78ca8c91,"Invalid chromosome B+tree magic");treeBlock=bounded(tree.getInt(),1,65535);keySize=bounded(tree.getInt(),1,2048);valueSize=tree.getInt();require(valueSize==8,"BigWig chromosome value size must be8");chromosomesExpected=tree.getLong();require(chromosomesExpected>0&&chromosomesExpected<=100000,"Invalid BigWig chromosome count");
             chromosomeNode(chromosomeOffset+32,0);require(chromosomes.size()==chromosomesExpected,"Chromosome dictionary count differs");var dictionary=new LinkedHashMap<String,Long>();for(var entry:chromosomes.entrySet()){var chr=entry.getValue();require(dictionary.put(chr.name,chr.length)==null,"Duplicate chromosome name");}
+            return Collections.unmodifiableMap(dictionary);
+        }
+
+        Data read()throws IOException {
+            Map<String,Long> dictionary=readDictionary();
+            if (indexOffset == 0) return new Data(dictionary,List.of(),0,0,Set.of(),inflateBound!=0,order);
             visited.clear();treeNodes=0;ByteBuffer rtree=bytes(indexOffset,48);require(rtree.getInt()==0x2468ace0,"Invalid raw-data R-tree magic");treeBlock=bounded(rtree.getInt(),1,65535);long indexedItems=rtree.getLong();require(indexedItems>=0&&indexedItems<=maximumRecords,"Excessive R-tree item count");rawNode(indexOffset+48,0);
             long priorEnd=dataOffset+8;for(var block:blocks.entrySet()){require(block.getKey()>=priorEnd&&block.getValue()>0&&block.getKey()<=indexOffset-block.getValue(),"Overlapping/escaping raw data blocks");priorEnd=block.getKey()+block.getValue();}
             long expectedSections=bytes(dataOffset,8).getLong();require(expectedSections>=0&&expectedSections<=maximumRecords,"Invalid raw section count");int sections=0;var types=new HashSet<Integer>();var values=new ArrayList<BedGraphSignals.Segment>();

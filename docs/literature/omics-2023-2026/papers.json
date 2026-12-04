@@ -29498,7 +29498,7 @@
       {
         "tool_id": "pybigwig",
         "tool": "pyBigWig",
-        "analysis_role": "Indexed bigWig/bigBed library access and interval summaries",
+        "analysis_role": "Genome-wide chromatin accessibility",
         "evidence_section": "Methods / Scoring the fly genome",
         "evidence_paragraph_index": 45,
         "matched_text": "pyBigWig",
@@ -29508,9 +29508,13 @@
         "version_reported_near_name": null,
         "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "b8cde79721f66778f5c803ee17af6a7bb4873d6b58e17c5c6e5fd9c03df2a7da",
-        "use_summary": "Used pyBigWig stats to obtain mean fly-genome accessibility for500bp windows at50bp stride when comparing DeepFlyBrain predictions with measured accessibility.",
+        "use_summary": "The authors scored γ-KC accessibility with pyBigWig stats in 2,750,893 full 500-base fly-genome windows at 50-base steps.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10830415/ (section: Methods / Scoring the fly genome)",
-        "implementation_scope_note": "The source names deeptools/pyBigWig as the library repository. Exact-versus-zoom summaries and missing-base handling are unspecified; do not assume zero-filled exact means or a deepTools stats CLI."
+        "implementation_scope_note": "The deposited track reproduces the window count on seven major dm6 chromosome arms. The paper leaves the pyBigWig version and exact flag unspecified.",
+        "source_role_qualification": {
+          "record": "docs/literature/pybigwig-studies/SOURCE-ROLES.json",
+          "attribution": "study text and linked software"
+        }
       },
       {
         "tool_id": "samtools",
@@ -75482,7 +75486,7 @@
       {
         "tool_id": "pybigwig",
         "tool": "pyBigWig",
-        "analysis_role": "Indexed bigWig/bigBed library access and interval summaries",
+        "analysis_role": "Unstranded RNA coverage matrix preparation",
         "evidence_section": "Methods / LaDDR phenotyping",
         "evidence_paragraph_index": 7,
         "matched_text": "pyBigWig",
@@ -75492,9 +75496,13 @@
         "version_reported_near_name": null,
         "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "01965a1dfd607b407f493b5695d85ff9c8eb5ec42ea3608ada322c521b946254",
-        "use_summary": "Summarized base-level coverage into per-bin sample means with pyBigWig, then depth-scaled relative to the median sample, added pseudocount8 by default and log2-transformed for LaDDR phenotypes.",
+        "use_summary": "The authors used pyBigWig to compute mean RNA coverage per sample and bin, then scaled it by relative sample depth, added eight and took log₂.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13361010/ (section: Methods / LaDDR phenotyping)",
-        "implementation_scope_note": "Library interval summaries are distinct from the downstream median-depth scaling, log transform and LaDDR model; the exact access/missing-data policy must be reconstructed separately."
+        "implementation_scope_note": "LaDDR v1.0.0 pins pyBigWig 0.3.23 and requests exact means. It uses whole-track header depths and assigns zero to uncovered bins. Later regression and phenotyping are separate.",
+        "source_role_qualification": {
+          "record": "docs/literature/pybigwig-studies/SOURCE-ROLES.json",
+          "attribution": "study text and linked software"
+        }
       },
       {
         "tool_id": "seqtk",

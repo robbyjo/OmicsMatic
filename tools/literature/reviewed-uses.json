@@ -4535,16 +4535,26 @@
       "doi": "10.1038/s41586-023-06936-2",
       "tool_id": "pybigwig",
       "evidence_paragraph_sha256": "b8cde79721f66778f5c803ee17af6a7bb4873d6b58e17c5c6e5fd9c03df2a7da",
-      "use_summary": "Used pyBigWig stats to obtain mean fly-genome accessibility for500bp windows at50bp stride when comparing DeepFlyBrain predictions with measured accessibility.",
-      "implementation_scope_note": "The source names deeptools/pyBigWig as the library repository. Exact-versus-zoom summaries and missing-base handling are unspecified; do not assume zero-filled exact means or a deepTools stats CLI."
+      "use_summary": "The authors scored γ-KC accessibility with pyBigWig stats in 2,750,893 full 500-base fly-genome windows at 50-base steps.",
+      "implementation_scope_note": "The deposited track reproduces the window count on seven major dm6 chromosome arms. The paper leaves the pyBigWig version and exact flag unspecified.",
+      "analysis_role": "Genome-wide chromatin accessibility",
+      "source_role_qualification": {
+        "record": "docs/literature/pybigwig-studies/SOURCE-ROLES.json",
+        "attribution": "study text and linked software"
+      }
     },
     {
       "pmcid": "PMC13361010",
       "doi": "10.1016/j.ajhg.2026.06.005",
       "tool_id": "pybigwig",
       "evidence_paragraph_sha256": "01965a1dfd607b407f493b5695d85ff9c8eb5ec42ea3608ada322c521b946254",
-      "use_summary": "Summarized base-level coverage into per-bin sample means with pyBigWig, then depth-scaled relative to the median sample, added pseudocount8 by default and log2-transformed for LaDDR phenotypes.",
-      "implementation_scope_note": "Library interval summaries are distinct from the downstream median-depth scaling, log transform and LaDDR model; the exact access/missing-data policy must be reconstructed separately."
+      "use_summary": "The authors used pyBigWig to compute mean RNA coverage per sample and bin, then scaled it by relative sample depth, added eight and took log₂.",
+      "implementation_scope_note": "LaDDR v1.0.0 pins pyBigWig 0.3.23 and requests exact means. It uses whole-track header depths and assigns zero to uncovered bins. Later regression and phenotyping are separate.",
+      "analysis_role": "Unstranded RNA coverage matrix preparation",
+      "source_role_qualification": {
+        "record": "docs/literature/pybigwig-studies/SOURCE-ROLES.json",
+        "attribution": "study text and linked software"
+      }
     },
     {
       "pmcid": "PMC10719113",

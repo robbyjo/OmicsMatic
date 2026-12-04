@@ -1,3 +1,17 @@
+# Native pyBigWig means for fly accessibility and human RNA coverage
+
+250 papers · 244 validated tool families (47 native, 197 upstream) · 2,575 reviewed observations · 220 pending observations · 209 missing labels.
+
+Native indexed BigWig means with raw and zoom access, full-width sliding windows and unstranded LaDDR v1.0.0 depth-scaled coverage.
+
+**Warnings and required actions**
+
+Match the track chromosome names and lengths. Choose default zoom or exact means explicitly for the fly comparison. Check uncovered bins and supply the original median for cohorts above 1,024.
+
+[Command and comparison results](../../pybigwig-studies.md)
+
+---
+
 # GATK germline workflows and attribution across 30 papers
 
 250 papers · 243 validated tool families (46 native, 197 upstream) · 2,575 reviewed observations · 220 pending observations · 210 missing labels.
@@ -2552,7 +2566,7 @@ Nature · 2023-12-12 · [DOI](https://doi.org/10.1038/s41586-023-06936-2) · [Pr
 | Cluster-Buster | Clustered DNA motif scanning. | Methods / Motif annotation |
 | deepTools | Generated RPGC-normalized ATAC and ChIP bigWigs with deepTools3.5.0 bamCoverage after BWA-MEM2 alignment to ordinary/custom hg38 and SAMtools cleanup. A different paragraph uses the pyBigWig stats library for fly-window means. | Methods / OmniATAC-seq |
 | MACS | Called peaks with MACS2 2.1.2.1 callpeak after bwa-mem2 alignment, SAMtools sorting/deduplication and blacklist removal; generated separate RPGC-normalized bigWig tracks with deepTools. | Methods / ChIP–seq |
-| pyBigWig | Used pyBigWig stats to obtain mean fly-genome accessibility for500bp windows at50bp stride when comparing DeepFlyBrain predictions with measured accessibility. | Methods / Scoring the fly genome |
+| pyBigWig | The authors scored γ-KC accessibility with pyBigWig stats in 2,750,893 full 500-base fly-genome windows at 50-base steps. | Methods / Scoring the fly genome |
 | SAMtools | The authors attributed sorting, deduplication and removal of blacklisted regions to SAMtools in two chromatin workflows. | Methods / OmniATAC-seq |
 | SHAP | Model feature attribution. | Methods / Nucleotide contribution scores |
 | Tomtom | Matched TF-Modisco patterns to similar TF-binding motifs with Tomtom using the cisTarget motif collection. | Methods / Motif annotation |
@@ -4793,7 +4807,7 @@ American Journal of Human Genetics · 2026-07-01 · [DOI](https://doi.org/10.101
 | FUSION | Transcriptome-wide association and conditional follow-up. | Methods / TWAS |
 | LaDDR | Ran LaDDR again on each truncated/subsampled read dataset before mapping cis-QTLs with tensorQTL, using the same main-pipeline procedure. | Methods / Read-length and -depth simulations |
 | MAJIQ | The authors ran MAJIQ v3 with intron retention enabled, quantified sample PSI and compared retained-intron phenotypes with RNA phenotypes by Spearman correlation. | Methods / Intron retention quantification using MAJIQ |
-| pyBigWig | Summarized base-level coverage into per-bin sample means with pyBigWig, then depth-scaled relative to the median sample, added pseudocount8 by default and log2-transformed for LaDDR phenotypes. | Methods / LaDDR phenotyping |
+| pyBigWig | The authors used pyBigWig to compute mean RNA coverage per sample and bin, then scaled it by relative sample depth, added eight and took log₂. | Methods / LaDDR phenotyping |
 | seqtk | Used trimfq to truncate paired 75-bp RNA-seq reads to 50 bp, then sample to create 50% and 25% depth datasets with a fixed seed shared across mates before rerunning alignment, coverage analysis, LaDDR and tensorQTL. | Methods / Read-length and -depth simulations |
 | Snakemake | Analysis workflow execution. | Methods / Method and parameter comparisons |
 | STAR | Splice-aware bulk RNA read alignment and optional raw gene counts. | Methods / RNA-seq datasets |
