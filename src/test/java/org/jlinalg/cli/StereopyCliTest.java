@@ -80,6 +80,27 @@ class StereopyCliTest {
         assertTrue(output.toString().contains("SKIPPED."));
     }
 
+    @Test void runtimeWarningPreservesThePythonCauseAfterBufferedNativeStatus() throws Exception {
+        Path log = dir.resolve("stereopy.log");
+        Files.writeString(log, "Traceback (most recent call last):\n"
+                + "Exception: convert to AnnData should have raw data\npath:/tmp/section.gef bin:30\n");
+        String warning = StereopyCli.failureMessage(log, "0.12.1", 2, "Select the runtime.");
+        assertTrue(warning.contains("Exception: convert to AnnData should have raw data"));
+        assertTrue(warning.contains("--raw-checkpoint"));
+        assertFalse(StereopyCli.failureMessage(log, "1.1.0", 2, "Select the runtime.").contains("--raw-checkpoint"));
+
+        Files.writeString(log, "KeyError: first\nValueError: invalid gene index\npath:/tmp/section.gef bin:30\n");
+        warning = StereopyCli.failureMessage(log, "0.12.1", 2, "Select the runtime.");
+        assertTrue(warning.startsWith("ValueError: invalid gene index"));
+        assertFalse(warning.contains("--raw-checkpoint"));
+
+        Files.writeString(log, "The Stereopy runtime or its native libraries could not load: missing gefpy\nfinished bailout\n");
+        warning = StereopyCli.failureMessage(log, "0.12.1", 3, "Select the runtime.");
+        assertTrue(warning.contains("missing gefpy"));
+        assertTrue(warning.contains("Select the runtime."));
+        assertFalse(warning.contains("--raw-checkpoint"));
+    }
+
     @Test void refusesIncompatibleFlagsAndRetainsPreviousOutputs() throws Exception {
         Path input = Files.writeString(dir.resolve("data.gef"), "probe");
         assertEquals(2, run("stereopy-convert", input, "bad", "--format", "gef", "--version", "1.1.0",

@@ -1,0 +1,56 @@
+{
+  "scope": "Stereopy original-runtime error reporting in the Java command.",
+  "baseline_commit": "9ac9a0410285501e215e2ea9b6e6014102ad7343",
+  "date_utc": "2026-12-04",
+  "source_sha256": {
+    "src/main/java/org/jlinalg/cli/StereopyCli.java": "c9ada8bc349ab879a11ba292df9e3a3e0cd6cd4f97ac866d63a043b1b6435710",
+    "src/test/java/org/jlinalg/cli/StereopyCliTest.java": "9d271498c0e2be4f807cd82141fe37938befce4082823c3d30950cc5e564368e"
+  },
+  "package_comparison": {
+    "original_sha256": "896d5ab82b1510cbe2e581dee94fee13440ea5173a19947b34611d7c180a09f0",
+    "original_bytes": 248365253,
+    "patch_sha256": "1bd80e0ac9b3a321ee4fbc35d78bc31877014202a8229d6626d5728e676501d1",
+    "patch_bytes": 248364795,
+    "uncompressed_entries_compared": 27189,
+    "byte_identical_entries": 27188,
+    "changed_entry": "org/jlinalg/cli/StereopyCli.class",
+    "class_sha256_before": "2caf513d040694a3d8d57b32634c560cd8b7e78d12de723a9ce9bd3792cf80a9",
+    "class_sha256_after": "31a4d4e602a6823be4de61eb34474c7c3457270261d3db31e03a7f05676e2ed5",
+    "method": "Compiled this command class with javac 21.0.13.1 --release 17 -encoding UTF-8 -Xlint:all -Werror against the qualified baseline. Updated its sole ZIP entry in a new copy of that JAR. Verified the complete set and contents of both archives."
+  },
+  "tests": {
+    "test_class": "org.jlinalg.cli.StereopyCliTest",
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "new_case": "runtimeWarningPreservesThePythonCauseAfterBufferedNativeStatus()",
+    "runner": "JUnit Platform Console Standalone 1.13.4",
+    "runner_sha256": "3fdfc37e29744a9a67dd5365e81467e26fbde0b7aa204e6f8bbe79eeaa7ae892",
+    "packaged_help_exit": 0
+  },
+  "original_ref": "Original GEFpy 1.1.1 writer qualification.gef with physical bin30. Comparison H5AD from direct Stereopy 0.12.1 read_gef(bin_size=30), raw_checkpoint(), and stereo_to_anndata(flavor=\"scanpy\"). The upstream profile is recorded in UPSTREAM-RUNTIMES.json.",
+  "skipped_checkpoint": {
+    "command": "stereopy-convert --format gef --version 0.12.1 --bin-size 30 --flavor scanpy",
+    "exit": 2,
+    "analysis_status": "failed",
+    "published_results": false,
+    "last_buffered_native_line": "path:<source GEF> bin:30",
+    "warning_in_stderr_and_WARNINGS_md": "ERROR. Exception: convert to AnnData should have raw data. Rerun with --raw-checkpoint to supply the raw data required by Stereopy 0.12.1."
+  },
+  "supplied_checkpoint": {
+    "extra_argument": "--raw-checkpoint",
+    "exit": 0,
+    "spots": 8,
+    "genes": 3,
+    "nonzeros": 22,
+    "molecules": 1303,
+    "raw_nonzeros": 22,
+    "raw_molecules": 1303,
+    "matching_original": [
+      "X and raw.X shape, dtype and every entry",
+      "obs, var, raw.var with full ordered identifiers",
+      "obsm keys and every spatial coordinate"
+    ],
+    "verified_source_feature_dataset": "geneExp/bin30/gene"
+  }
+}

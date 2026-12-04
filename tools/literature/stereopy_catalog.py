@@ -38,7 +38,7 @@ def qualification():
              "RDS-QUALIFICATION.json", "RDS-REFERENCE-GCS.json", "FACE-DIRECT.json", "FACE-PACKAGED.json",
              "FACE-COUNTS.json", "FACE-REFERENCE-GCS.json", "JAVA-QUALIFICATION.json", "UPSTREAM-CONTROLS.json",
              "UPSTREAM-CELLBIN.json", "UPSTREAM-TISSUE-AXES.json", "UPSTREAM-NATIVE.json",
-             "UPSTREAM-RUNTIMES.json", "UPSTREAM-DEPLOYMENT.json"]
+             "UPSTREAM-RUNTIMES.json", "UPSTREAM-DEPLOYMENT.json", "CHECKPOINT-WARNING.json"]
     receipts = {name: read(directory / name) for name in names}
     study = receipts["ADRENAL-STUDY.json"]
     sections = study["cases"]
@@ -76,7 +76,15 @@ def qualification():
             "A pinned installation failed independent replay")
     require(len(receipts["RDS-QUALIFICATION.json"]["negative_controls"]) == 5 and
             receipts["RDS-REFERENCE-GCS.json"]["files"]["section.rds"]["full_generation_readback_verified"], "RDS controls or recovery missing")
-    return dict(jar_sha256=jar, final_jar_verified=True, source_profiles=versions,
+    warning = receipts["CHECKPOINT-WARNING.json"]
+    comparison = warning["package_comparison"]
+    require(comparison["original_sha256"] == jar and comparison["changed_entry"] == "org/jlinalg/cli/StereopyCli.class"
+            and comparison["uncompressed_entries_compared"] == comparison["byte_identical_entries"] + 1
+            and warning["skipped_checkpoint"]["exit"] == 2 and warning["skipped_checkpoint"]["published_results"] is False
+            and warning["supplied_checkpoint"]["exit"] == 0 and warning["tests"]["passed"] == 6,
+            "The checkpoint diagnostic update changed scientific code or failed its original-release repeat")
+    return dict(jar_sha256=jar, diagnostic_update_jar_sha256=comparison["patch_sha256"], final_jar_verified=True,
+                source_profiles=versions,
                 source_role_census_papers=250, directly_attributed_papers=["P094", "P117"],
                 whole_adrenal_tissue_samples_compared=3, native_whole_sample_counts_equal=True,
                 packaged_whole_sample_counts_equal=True, adrenal_totals=expected_totals,

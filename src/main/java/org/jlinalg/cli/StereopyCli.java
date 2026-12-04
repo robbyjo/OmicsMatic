@@ -138,15 +138,39 @@ final class StereopyCli {
         }
         manifest.put("runtime_exit_code", exit);
         if (exit != 0) {
-            String last;
-            try (var lines = Files.lines(log)) { last = lines.filter(x -> !x.isBlank()).reduce((a,b) -> b).orElse("No runtime message."); }
-            return report(dir, manifest, err, exit == 3 ? 3 : 2, last + (exit == 3 ? " " + setup : " Verify the input type, bin availability and source schema."));
+            return report(dir, manifest, err, exit == 3 ? 3 : 2, failureMessage(log, ver, exit, setup));
         }
         Path output = results.resolve("section.h5ad");
         if (!Files.isRegularFile(output, LinkOption.NOFOLLOW_LINKS) || Files.size(output) == 0
                 || !ver.equals(RegenieRuntime.object(results.resolve("runtime.json")).get("stereopy_version")))
             throw new IOException("Conversion did not produce a verified H5AD and version record.");
         return 0;
+    }
+
+    private static final java.util.regex.Pattern PYTHON_EXCEPTION = java.util.regex.Pattern.compile(
+            "(?:[A-Za-z_][A-Za-z0-9_]*\\.)*[A-Za-z0-9_]*(?:Error|Exception)(?::.*)?");
+
+    static String failureMessage(Path log, String version, int exit, String setup) throws IOException {
+        String last = "No runtime message.";
+        String cause = null;
+        try (var reader = Files.newBufferedReader(log)) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                if (line.isBlank()) continue;
+                last = line;
+                // A native reader can flush ordinary status lines after Python prints its exception.
+                if (PYTHON_EXCEPTION.matcher(line).matches()
+                        || line.startsWith("Select a Python environment with stereopy==")
+                        || line.startsWith("The Stereopy runtime or its native libraries could not load:")) {
+                    cause = line;
+                }
+            }
+        }
+        String message = cause == null ? last : cause;
+        if (exit == 3) return message + " " + setup;
+        if (version.equals("0.12.1") && message.equals("Exception: convert to AnnData should have raw data"))
+            return message + ". Rerun with --raw-checkpoint to supply the raw data required by Stereopy 0.12.1.";
+        return message + " Verify the input type, bin availability and source schema.";
     }
 
     private static Path copyBridge(Path work, String name) throws IOException {

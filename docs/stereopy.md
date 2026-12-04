@@ -59,6 +59,8 @@ A Linux x86-64 installation can be restored using the exact package lock. The de
 micromamba create -y -p "$HOME/.local/opt/omicsmatic/stereopy-seurat/4.4.0" --file tools/literature/stereopy/seurat-linux-64.explicit.txt
 ```
 
+**Stereopy 0.12.1 requires a raw checkpoint for AnnData conversion.** Add `--raw-checkpoint` when using this release. Without it the command returns exit 2, displays the original exception and writes the required flag to `WARNINGS.md`. The successful repeat reproduced both the matrix and its raw counts. [Warning and positive control](literature/stereopy/CHECKPOINT-WARNING.json)
+
 **GEF integrity warning.** Stereopy 1.1.0 with GEFpy 1.1.1 returned erroneous expression counts on a segmented GEF and erroneous primary gene identifiers on a legacy tissue GEF. The adapter checks segmented cell–gene counts and available source tissue gene identifiers before publishing an H5AD. An inconsistent result produces an error and a warning file. Use the validated GEFpy 1.1.20 profile for those 1.1.0 conversions. For a dynamically generated bin without a stored gene table, inspect the explicitly unverified gene-axis status in `runtime.json`. [Java safeguards and source comparison](literature/stereopy/JAVA-QUALIFICATION.json)
 
 The final public adrenal RDS is available at GCS generation `1796411558760151`, with 76,690,670 bytes and SHA-256 `18992fdbb8ae9123132a94e2472743a1c4a436b905ca1cfe2ab4088ff209d8cf`. The permanent Linux R runtime keeps the pinned converter at `share/omicsmatic/h5ad2rds.R` under its installation prefix. [Full generation readback](literature/stereopy/RDS-REFERENCE-GCS.json)
