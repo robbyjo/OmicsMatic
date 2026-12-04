@@ -92,6 +92,8 @@ public final class JLinAlgCli {
                 return PopsOriginalCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("tomtom-tools"))
                 return TomtomToolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+            if (arguments.length > 0 && arguments[0].equals("crumblr"))
+                return CrumblrCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("dreamlet"))
                 return DreamletCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("variance-partition"))
@@ -866,6 +868,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar contact-insulation --help
               java -jar omicsmatic-<version>.jar diann-tools --help
               java -jar omicsmatic-<version>.jar crossmap-tools --help
+              java -jar omicsmatic-<version>.jar crumblr --help
               java -jar omicsmatic-<version>.jar dreamlet --help
               java -jar omicsmatic-<version>.jar variance-partition --help
               java -jar omicsmatic-<version>.jar prophet --help

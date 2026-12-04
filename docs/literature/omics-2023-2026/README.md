@@ -1,3 +1,17 @@
+# Crumblr cell-composition models
+
+250 papers · 262 validated tool families (52 native, 210 upstream) · 2,625 reviewed observations · 186 pending observations · 199 missing labels.
+
+Native historical and modern centered log ratios, precision weights and variance stabilization, with upstream weighted models and covariate-adjusted age trends.
+
+**Warnings and required actions**
+
+Use 0.99.6 for the lifespan paper. Review the paired effect tables before drawing study conclusions. Cohort-level numerical agreement with upstream software exceeds agreement with the published effects. Internal-node, MERFISH and mediation analyses remain open.
+
+[Command and comparison results](../../crumblr.md)
+
+---
+
 # Dreamlet single-cell and multi-study models
 
 250 papers · 261 validated tool families (51 native, 210 upstream) · 2,625 reviewed observations · 186 pending observations · 200 missing labels.

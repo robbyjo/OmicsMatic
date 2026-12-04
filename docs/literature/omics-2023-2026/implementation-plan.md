@@ -1,3 +1,17 @@
+# Crumblr cell-composition models
+
+250 papers · 262 validated tool families (52 native, 210 upstream) · 2,625 reviewed observations · 186 pending observations · 199 missing labels.
+
+Native historical and modern centered log ratios, precision weights and variance stabilization, with upstream weighted models and covariate-adjusted age trends.
+
+**Warnings and required actions**
+
+Use 0.99.6 for the lifespan paper. Review the paired effect tables before drawing study conclusions. Cohort-level numerical agreement with upstream software exceeds agreement with the published effects. Internal-node, MERFISH and mediation analyses remain open.
+
+[Command and comparison results](../../crumblr.md)
+
+---
+
 # Dreamlet single-cell and multi-study models
 
 250 papers · 261 validated tool families (51 native, 210 upstream) · 2,625 reviewed observations · 186 pending observations · 200 missing labels.
@@ -1488,7 +1502,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 
 | Tool | Papers | Current implementation | Scope and remaining work |
 | --- | ---: | --- | --- |
-| crumblr | 2 | missing | Original-runtime integration pending. See the independently reviewed study roles and distinguish these tools from variancePartition. |
+| crumblr | 2 | native-subset-validated | Native historical and modern centered log ratios, precision weights and variance stabilization, with upstream weighted models and covariate-adjusted age trends. |
 | dreamlet | 5 | upstream-adapter-validated | Sample-by-cell-type count aggregation, precision-weighted differential models, Pearson residuals, variance fractions and native fixed-effect meta-analysis of study coefficients. |
 | ProteinProphet | 1 | upstream-adapter-validated | Original ProteinProphet infers protein groups from fitted peptide models and supports sequential and razor filtering. |
 | PeptideProphet | 2 | upstream-adapter-validated | Original PeptideProphet fits and filters MSFragger pepXML using separate or pooled models. |
