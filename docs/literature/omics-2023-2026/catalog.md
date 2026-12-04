@@ -1,3 +1,17 @@
+# GWAS variant filters and cohort diagnostics
+
+250 papers · 242 validated tool families (46 native, 196 upstream) · 2,495 reviewed uses · 300 pending uses · 211 missing labels.
+
+EasyQC 23.8 allele harmonization with GRCh37 SNP filters, native Wald P, EAF and cohort SE diagnostics, and optional signed positive controls.
+
+**Warnings and required actions**
+
+Supply a matched positive-strand reference and report INFO availability. For P162, supply known associations to enable the positive-control check. Use each study's reported sample size.
+
+[Command and comparison results](../../easyqc.md)
+
+---
+
 # UMI counting and lineage barcode grouping
 
 250 papers · 241 validated tool families (46 native, 195 upstream) · 2,494 reviewed uses · 301 pending uses · 212 missing labels.
@@ -4141,7 +4155,7 @@ Nature Genetics · 2024-09-30 · [DOI](https://doi.org/10.1038/s41588-024-01933-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | GCTA-COJO | LD-adjusted conditional or joint GWAS analysis. | Methods / MetS multivariate GWAS with Genomic SEM |
-| EasyQC | Used EasyQCv23.8 to QC GWAS summaries against European1000G phase3, excluding invalid/reference-mismatched alleles, monomorphic/rare/duplicate/multiallelic variants, INFO<0.9 when available and variants absent from the reference. | Methods / Quality control of GWAS |
+| EasyQC | Used EasyQC 23.8 to filter GWAS summary variants against the European 1000 Genomes Phase 3 panel. Removed incompatible, monomorphic, low-frequency, duplicate and multiallelic variants and used the INFO threshold when available. | Methods / Quality control of GWAS |
 | FUMA | Used FUMA 1.4.1 for two-step clumping with the literal P < 0.05/r-squared ≥ 0.6 and lead P < 5e-8/r-squared ≥ 0.1 rules, and positional/eQTL/chromatin mapping. Its MAGMA 1.08 SNP-wise-mean analysis used European 1000 Genomes Phase 3 LD and 17674 Ensembl 85 protein-coding genes with Bonferroni threshold 2.83e-6. | Methods / MetS multivariate GWAS with Genomic SEM |
 | GCTA | Used for genetic association analysis; conditional or joint association analysis. | Methods / MetS multivariate GWAS with Genomic SEM |
 | Genomic SEM | Genetic covariance and structural equation modelling. | Methods / Parallel analysis |
@@ -4366,7 +4380,7 @@ Nature Genetics · 2026-07-29 · [DOI](https://doi.org/10.1038/s41588-026-02704-
 | --- | --- | --- |
 | biomaRt | Filtered hypothyroid/cis-eQTL colocalization results to protein-coding genes according to gene IDs using the biomaRt R package. | Methods / Colocalization of hypothyroid and cis-eQTL associations |
 | DEPICT | Gene-set and tissue enrichment of GWAS loci. | Methods / Functional enrichment and tissue expression analysis |
-| EasyQC | GWAS summary-statistic QC against reference variants. | Methods / Meta-analyses of individual cohort results |
+| EasyQC | Checked individual cohort summary statistics before meta-analysis, including duplicates, missing values, SNP and indel harmonization, P-Z plots, allele frequencies, SE-N plots and known hypothyroidism associations. | Methods / Meta-analyses of individual cohort results |
 | FUMA | Used MAGMA within FUMA 1.3.7 for gene-set and tissue-expression enrichment across 54 GTEx 8 tissues; independent-variant selection used r-squared 0.05. | Methods / Functional enrichment and tissue expression analysis |
 | LDSC | Used for association inflation assessment. | Methods / Meta-analyses of individual cohort results |
 | MAGMA | Used MAGMA within FUMA1.3.7 for gene-set and tissue-expression enrichment across54GTEx8 tissues; independent-variant selection used FUMA r-squared0.05. | Methods / Functional enrichment and tissue expression analysis |

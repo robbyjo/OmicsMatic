@@ -36892,18 +36892,26 @@
     "name": "EasyQC",
     "pattern": "(?<![A-Za-z0-9_])EasyQC(?![A-Za-z0-9_])",
     "role": "GWAS summary-statistic QC against reference variants",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Exact source filtering, reference/allele/duplicate/INFO rules and published version require a tested profile.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/EasyQcCli.java",
+    "coverage_note": "EasyQC 23.8 allele harmonization with GRCh37 SNP filters, native Wald P, EAF and cohort SE diagnostics, and optional signed positive controls.",
     "paper_count": 2,
     "papers": [
       "P150",
       "P162"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Exact source filtering, reference/allele/duplicate/INFO rules and published version require a tested profile.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/EasyQcCli.java",
+    "implementation_scope": "EasyQC 23.8 allele harmonization with GRCh37 SNP filters, native Wald P, EAF and cohort SE diagnostics, and optional signed positive controls.",
+    "validation_note": "Two real GWAS summary slices and two profiles were checked independently for allele orientation, Wald probabilities, frequencies, exclusions and SE-N coordinates.",
+    "current_qualification": "docs/literature/easyqc/QUALIFICATION.json",
+    "current_documentation": "docs/easyqc.md",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "source_role_qualification": "docs/literature/easyqc/SOURCE-ROLES.json",
+    "new_scoped_integration_credit": 1,
+    "new_upstream_family_credit": 1,
+    "new_native_family_credit": 0
   },
   {
     "id": "yak",

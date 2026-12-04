@@ -1,0 +1,63 @@
+{
+  "uri": "gs://fhs-data/joehanes/omicsmatic/references/easyqc/ac1c79e8d8147c6e/easyqc-gwas-reference.tar.gz",
+  "generation": "1796353733827878",
+  "sha256": "ac1c79e8d8147c6e716f89af7d7c2da2a46e1d40177e8cc6aa6a6ebe3e7b5e17",
+  "bytes": 78842,
+  "crc32c": "DnUsoQ==",
+  "full_generation_readback": true,
+  "files": {
+    "GCST90444487-meta.yaml": {
+      "bytes": 722,
+      "sha256": "d35857e852816c8a50fa41f3326101f41d3606a2741276d3f7a18cf93b5bb7cb"
+    },
+    "GCST90444487.tsv": {
+      "bytes": 84118,
+      "sha256": "fa41a30a41f8845f8d7757acef146d6f26fdea0d97eb81f4ad8adb4bd7a1a4ca"
+    },
+    "GCST90444488-meta.yaml": {
+      "bytes": 722,
+      "sha256": "cacd52b42938be9797564e96ac0f0918dd2314e0b9b6868ed321af999e83ac00"
+    },
+    "GCST90444488.tsv": {
+      "bytes": 83895,
+      "sha256": "bdb484f7233d3931896b78a86fe327fe8de10bb42f0fb4cd05d68bf1b2209a57"
+    },
+    "origins.json": {
+      "bytes": 1322,
+      "sha256": "911725ea57cae177763cf0a3acfbf5454cbc98ed896650d20dcc3d812e6da22e"
+    },
+    "reference.tsv": {
+      "bytes": 21878,
+      "sha256": "9fe4d67e4617e5fb257773a2985325b90bd7c9b87c2b590033f23daf6d222163"
+    },
+    "studies.tsv": {
+      "bytes": 169,
+      "sha256": "8082f7b255b55e9710296496caaa144343fb28a045f34cdb84c55f4b73ab6124"
+    }
+  },
+  "origins": {
+    "GCST90444487": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90444001-GCST90445000/GCST90444487/GCST90444487.tsv",
+      "range_bytes": "0-131071",
+      "range_sha256": "5bda9bd31ddb9723a54ff6714254cd61171f3f648d1117fc7ab3f7fad6390368",
+      "rows": 900,
+      "metadata_url": "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90444001-GCST90445000/GCST90444487/GCST90444487.tsv-meta.yaml"
+    },
+    "GCST90444488": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90444001-GCST90445000/GCST90444488/GCST90444488.tsv",
+      "range_bytes": "0-131071",
+      "range_sha256": "cbb6b78998961f4bf348cd7b1fd1a0d96f656eada4ca6ea599b3e97d4dd4e281",
+      "rows": 900,
+      "metadata_url": "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90444001-GCST90445000/GCST90444488/GCST90444488.tsv-meta.yaml"
+    },
+    "reference": {
+      "url": "https://1000genomes.s3.amazonaws.com/release/20130502/ALL.wgs.phase3_shapeit2_mvncall_integrated_v5b.20130502.sites.vcf.gz",
+      "region": "1:723819-3305016",
+      "range_sha256": "79593c4727850716d9d9db6e7c4cb71c4a67acc05d430eb5b797c1b2e362a228",
+      "range_bytes": 4194304,
+      "field": "EUR_AF (alternate allele frequency)",
+      "reference_sites": "Only submitted study positions"
+    }
+  },
+  "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/easyqc/ac1c79e8d8147c6e/easyqc-gwas-reference.tar.gz#1796353733827878' ."
+}

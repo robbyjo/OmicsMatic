@@ -1,3 +1,17 @@
+# GWAS variant filters and cohort diagnostics
+
+250 papers · 242 validated tool families (46 native, 196 upstream) · 2,495 reviewed uses · 300 pending uses · 211 missing labels.
+
+EasyQC 23.8 allele harmonization with GRCh37 SNP filters, native Wald P, EAF and cohort SE diagnostics, and optional signed positive controls.
+
+**Warnings and required actions**
+
+Supply a matched positive-strand reference and report INFO availability. For P162, supply known associations to enable the positive-control check. Use each study's reported sample size.
+
+[Command and comparison results](../../easyqc.md)
+
+---
+
 # UMI counting and lineage barcode grouping
 
 250 papers · 241 validated tool families (46 native, 195 upstream) · 2,494 reviewed uses · 301 pending uses · 212 missing labels.
@@ -1436,7 +1450,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | gsMap | 2 | missing | Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending. |
 | scds | 2 | missing | No validated equivalent workflow identified in the current source inventory. |
 | DeepRVAT | 2 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
-| EasyQC | 2 | missing | Exact source filtering, reference/allele/duplicate/INFO rules and published version require a tested profile. |
+| EasyQC | 2 | upstream-adapter-validated | EasyQC 23.8 allele harmonization with GRCh37 SNP filters, native Wald P, EAF and cohort SE diagnostics, and optional signed positive controls. |
 | Yak | 2 | missing | Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending. |
 | Exome Germline Single Sample | 2 | missing | Specific named workflow recovered from primary methods. GATK germline calling does not supply this distinct caller/model, platform or complete pipeline; integration and upstream validation remain pending. |
 | hap-ibd | 4 | upstream-adapter-validated | Original hap-ibd detection from phased genotypes and a genetic map, paper-specific parameter profiles, and native filtering on reported cM. |

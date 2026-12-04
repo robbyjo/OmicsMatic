@@ -63043,19 +63043,24 @@
       {
         "tool_id": "easyqc",
         "tool": "EasyQC",
-        "analysis_role": "GWAS summary-statistic QC against reference variants",
+        "analysis_role": "GWAS summary-statistic quality control and allele harmonization",
         "evidence_section": "Methods / Quality control of GWAS",
         "evidence_paragraph_index": 43,
         "matched_text": "EasyQC",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "23.8",
-        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "2bf38637934f510f249aec77f5118934d6b18ba230200c07355c0e7e47fb56db",
-        "use_summary": "Used EasyQCv23.8 to QC GWAS summaries against European1000G phase3, excluding invalid/reference-mismatched alleles, monomorphic/rare/duplicate/multiallelic variants, INFO<0.9 when available and variants absent from the reference.",
+        "use_summary": "Used EasyQC 23.8 to filter GWAS summary variants against the European 1000 Genomes Phase 3 panel. Removed incompatible, monomorphic, low-frequency, duplicate and multiallelic variants and used the INFO threshold when available.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11549047/ (section: Methods / Quality control of GWAS)",
-        "implementation_scope_note": "Exact reference matching, missing-INFO handling and ordered filters need a tested profile. FinnGen build conversion is a separate stage; no whole EasyQC equivalence is claimed."
+        "implementation_scope_note": "The GRCh37 filter and alignment were validated on public aggregate summary slices and boundary controls. Source-cohort counts before filtering remain unavailable.",
+        "source_role_qualification": {
+          "record": "docs/literature/easyqc/SOURCE-ROLES.json",
+          "reported_edition": "23.8",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "fuma",
@@ -68048,18 +68053,24 @@
       {
         "tool_id": "easyqc",
         "tool": "EasyQC",
-        "analysis_role": "GWAS summary-statistic QC against reference variants",
+        "analysis_role": "GWAS summary-statistic quality control and allele harmonization",
         "evidence_section": "Methods / Meta-analyses of individual cohort results",
         "evidence_paragraph_index": 33,
         "matched_text": "EasyQC",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "3a1ddda69e2fd730f6e91eaab698f2baa0848ae4f9a268b84ff2f9cf0cf9f41e",
-        "use_summary": "GWAS summary-statistic QC against reference variants.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447099/ (section: Methods / Meta-analyses of individual cohort results)"
+        "use_summary": "Checked individual cohort summary statistics before meta-analysis, including duplicates, missing values, SNP and indel harmonization, P-Z plots, allele frequencies, SE-N plots and known hypothyroidism associations.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447099/ (section: Methods / Meta-analyses of individual cohort results)",
+        "implementation_scope_note": "The published checks have executable counterparts. The original cohort files, exact reference, positive-control list and EasyQC release were unspecified or unavailable. Plots use the supplied harmonized cohort data.",
+        "source_role_qualification": {
+          "record": "docs/literature/easyqc/SOURCE-ROLES.json",
+          "reported_edition": null,
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "fuma",

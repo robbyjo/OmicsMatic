@@ -2803,8 +2803,18 @@
       "doi": "10.1038/s41588-024-01933-1",
       "tool_id": "easyqc",
       "evidence_paragraph_sha256": "2bf38637934f510f249aec77f5118934d6b18ba230200c07355c0e7e47fb56db",
-      "use_summary": "Used EasyQCv23.8 to QC GWAS summaries against European1000G phase3, excluding invalid/reference-mismatched alleles, monomorphic/rare/duplicate/multiallelic variants, INFO<0.9 when available and variants absent from the reference.",
-      "implementation_scope_note": "Exact reference matching, missing-INFO handling and ordered filters need a tested profile. FinnGen build conversion is a separate stage; no whole EasyQC equivalence is claimed."
+      "use_summary": "Used EasyQC 23.8 to filter GWAS summary variants against the European 1000 Genomes Phase 3 panel. Removed incompatible, monomorphic, low-frequency, duplicate and multiallelic variants and used the INFO threshold when available.",
+      "implementation_scope_note": "The GRCh37 filter and alignment were validated on public aggregate summary slices and boundary controls. Source-cohort counts before filtering remain unavailable.",
+      "analysis_role": "GWAS summary-statistic quality control and allele harmonization",
+      "evidence_section": "Methods / Quality control of GWAS",
+      "evidence_paragraph_index": 43,
+      "matched_text": "EasyQC",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11549047/ (section: Methods / Quality control of GWAS)",
+      "source_role_qualification": {
+        "record": "docs/literature/easyqc/SOURCE-ROLES.json",
+        "reported_edition": "23.8",
+        "attribution": "study methods"
+      }
     },
     {
       "pmcid": "PMC13078710",
@@ -46795,6 +46805,24 @@
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553295/ (section: Methods / Single-cell lineage tracing)",
       "source_role_qualification": {
         "record": "docs/literature/umi-tools/SOURCE-ROLES.json",
+        "reported_edition": null,
+        "attribution": "study methods"
+      }
+    },
+    {
+      "pmcid": "PMC13447099",
+      "doi": "10.1038/s41588-026-02704-w",
+      "tool_id": "easyqc",
+      "analysis_role": "GWAS summary-statistic quality control and allele harmonization",
+      "use_summary": "Checked individual cohort summary statistics before meta-analysis, including duplicates, missing values, SNP and indel harmonization, P-Z plots, allele frequencies, SE-N plots and known hypothyroidism associations.",
+      "implementation_scope_note": "The published checks have executable counterparts. The original cohort files, exact reference, positive-control list and EasyQC release were unspecified or unavailable. Plots use the supplied harmonized cohort data.",
+      "evidence_section": "Methods / Meta-analyses of individual cohort results",
+      "evidence_paragraph_index": 33,
+      "evidence_paragraph_sha256": "3a1ddda69e2fd730f6e91eaab698f2baa0848ae4f9a268b84ff2f9cf0cf9f41e",
+      "matched_text": "EasyQC",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447099/ (section: Methods / Meta-analyses of individual cohort results)",
+      "source_role_qualification": {
+        "record": "docs/literature/easyqc/SOURCE-ROLES.json",
         "reported_edition": null,
         "attribution": "study methods"
       }

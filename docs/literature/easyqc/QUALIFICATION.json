@@ -1,0 +1,111 @@
+{
+  "original_package": {
+    "name": "EasyQC",
+    "version": "23.8",
+    "source": "https://homepages.uni-regensburg.de/~wit59712/easyqc/EasyQC_23.8.tar.gz",
+    "sha256": "cf09f8ee47df993ae9df59c8f45041b859b0fc4548c846466f5fe3101545225c",
+    "r_version": "4.6.1",
+    "dependencies": {
+      "Cairo": "1.7.0",
+      "plotrix": "3.8.14",
+      "data.table": "1.18.2.1",
+      "forestplot": "3.2.0"
+    }
+  },
+  "comparison": {
+    "P150": {
+      "public": [
+        {
+          "study": "MetS87",
+          "input": 900,
+          "retained": 900,
+          "swapped": 236,
+          "excluded": {},
+          "allele_and_statistic_comparison": "passed"
+        },
+        {
+          "study": "MetS88",
+          "input": 900,
+          "retained": 900,
+          "swapped": 236,
+          "excluded": {},
+          "allele_and_statistic_comparison": "passed"
+        }
+      ],
+      "controls": [
+        {
+          "study": "controls",
+          "input": 24,
+          "retained": 9,
+          "swapped": 1,
+          "excluded": {
+            "maf_below_0.005": 1,
+            "monomorphic": 1,
+            "invalid_or_low_info": 2,
+            "absent_reference": 1,
+            "allele_mismatch": 1,
+            "invalid_statistics": 2,
+            "non_biallelic_snp": 3,
+            "duplicate_or_multiallelic": 4
+          },
+          "allele_and_statistic_comparison": "passed"
+        }
+      ]
+    },
+    "P162": {
+      "public": [
+        {
+          "study": "MetS87",
+          "input": 900,
+          "retained": 900,
+          "swapped": 236,
+          "excluded": {},
+          "allele_and_statistic_comparison": "passed"
+        },
+        {
+          "study": "MetS88",
+          "input": 900,
+          "retained": 900,
+          "swapped": 236,
+          "excluded": {},
+          "allele_and_statistic_comparison": "passed"
+        }
+      ],
+      "controls": [
+        {
+          "study": "controls",
+          "input": 24,
+          "retained": 17,
+          "swapped": 3,
+          "excluded": {
+            "absent_reference": 1,
+            "allele_mismatch": 1,
+            "invalid_statistics": 2,
+            "unsupported_equal_length_substitution": 1,
+            "duplicate_variant": 2
+          },
+          "allele_and_statistic_comparison": "passed"
+        }
+      ]
+    }
+  },
+  "tests": 3,
+  "failure_controls": {
+    "missing_runtime": 3,
+    "mismatched_build": 2
+  },
+  "edge_retained": {
+    "single": 1,
+    "empty": 0
+  },
+  "source_sha256_lf": {
+    "src/main/java/org/jlinalg/cli/EasyQcCli.java": "1f1c80ea1fcaad2bfde0c64ca2da38e3706a8ecdb428ba6b2ee37b4babcf2deb",
+    "src/main/java/org/jlinalg/cli/EasyQcDiagnostics.java": "f529ed5861bf6b0a036529ed49c6baebebb46fe9de47a1ffe6ed2b63b555e6a5",
+    "src/main/resources/org/jlinalg/cli/easyqc.R": "32c6531afb293e169f7b3efd987f3c630b259d0b4ff4127e28379ecb4952090a",
+    "src/test/java/org/jlinalg/cli/EasyQcCliTest.java": "f049e7f1ea8e650fd36b0d5bb93a3488949c1c70ca0719bcd9af7b08e3c90681",
+    "tools/literature/easyqc/qualify.py": "d38bce625174de35edc471b46831f15cb9e6e11717a87b87cc6cd88de6592ca8",
+    "tools/literature/easyqc_public_panel.py": "4b7df2b58b350fcb3f06ac9dce0e135d82049f41e5ac09a9f8a4b88660107163"
+  },
+  "jar_sha256": "cac366b65456c4992d20a47bfe1711f89fdf07ae1b1946f4aa77719630edc516",
+  "scope": "Original ADJUSTALLELES on two public, previously filtered GWAS slices. Independent expected allele, signed effect, EAF, Wald P and SE-N checks on each retained row. Each public slice has 900 variants and omits INFO. Plots and positive controls use the P162 profile. Source-cohort analyses remain unverified."
+}

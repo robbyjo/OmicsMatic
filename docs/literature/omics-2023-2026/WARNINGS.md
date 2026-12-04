@@ -1,3 +1,17 @@
+# GWAS variant filters and cohort diagnostics
+
+250 papers · 242 validated tool families (46 native, 196 upstream) · 2,495 reviewed uses · 300 pending uses · 211 missing labels.
+
+EasyQC 23.8 allele harmonization with GRCh37 SNP filters, native Wald P, EAF and cohort SE diagnostics, and optional signed positive controls.
+
+**Warnings and required actions**
+
+Supply a matched positive-strand reference and report INFO availability. For P162, supply known associations to enable the positive-control check. Use each study's reported sample size.
+
+[Command and comparison results](../../easyqc.md)
+
+---
+
 # UMI counting and lineage barcode grouping
 
 250 papers · 241 validated tool families (46 native, 195 upstream) · 2,494 reviewed uses · 301 pending uses · 212 missing labels.
