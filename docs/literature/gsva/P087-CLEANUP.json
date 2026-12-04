@@ -1,0 +1,103 @@
+{
+  "scope": "P087 macrophage expression scoring, modern GSVA parameter API and Figure 7c digitization",
+  "publication": {
+    "commit": "77cb4d61d9ec1f34ba941d03a3234a78f89b7fa6",
+    "main_before": "77cb4d61d9ec1f34ba941d03a3234a78f89b7fa6",
+    "main_after": "77cb4d61d9ec1f34ba941d03a3234a78f89b7fa6",
+    "published_file_sha256": {
+      "docs/literature/gsva/P087-STUDY.json": "6706f8ef575336fcd9bd209ef81f5830813bec24485d276c8c805616f9659fa8",
+      "docs/literature/gsva/P087-REFERENCES-GCS.json": "6660f7c11753181e073d7064ddc72a38e1b02d45fb4526f7f1b1e6d332b41d05",
+      "docs/literature/gsva/P087-PRIVATE-RESULTS.json": "38cb8b1daaf75fa4a24a2ddc83de861f7ada86e1dd9d9e0e737e399d82e3ed5c",
+      "tools/literature/gsva/p087_study.py": "6d827667bc649590848079005304d75f733f837f8fe727d32527b3b42cb3cf77",
+      "tools/literature/gsva/p087_prepare.R": "1ee29ad3dc7c4b3621e5b849c6c6303b0a04eb9668b6d5ece5caecd8725a6ad0",
+      "tools/literature/gsva/p087_original.R": "c3520faed700da5c8231b80ab865ab4ed1db3e69983866f964955de51cfb06ab",
+      "tools/literature/gsva/p087_figure.py": "e2d74aa80817aaff4474030f57cf8eba13515a30bc17ff55337a9bac9685cd49"
+    }
+  },
+  "recovery": {
+    "references": "P087-REFERENCES-GCS.json pins six public source generations and complete readback hashes with restore commands.",
+    "results": "P087-PRIVATE-RESULTS.json lists separate private-host backups of exact scored and graphical results, including every row of the published heatmap and its graphical comparisons. Rechecked the full byte counts and SHA-256 hashes of all ten retained files before removal.",
+    "software": "P087-STUDY.json and tools/literature/gsva/p087_study.py document the human study replay using the original 2.6.15 runtime and final OmicsMatic adapter."
+  },
+  "cleanup": {
+    "removed_utc": "2026-12-04T21:32:05.356363+00:00",
+    "removed_absolute_root": "/tmp/omicsmatic-gsva-p087",
+    "all_removed_top_level_entries": [
+      "P087-FIGURE-7C-COMPARISON.json",
+      "P087-PRELIMINARY.json",
+      "P087-PRIVATE-RESULTS.json",
+      "P087-REFERENCES-GCS.json",
+      "P087-STUDY.json",
+      "figure-comparison.json",
+      "figure-tiles.json",
+      "human-samac-signatures.gmt",
+      "macrophage-expression.tsv.gz",
+      "original-input.rds",
+      "original-modern",
+      "original-modern.log",
+      "p087_figure.py",
+      "p087_original.R",
+      "p087_prepare.R",
+      "p087_study.py",
+      "packaged-final",
+      "packaged-final.log",
+      "packaged-modern",
+      "packaged-modern.log",
+      "preparation.json",
+      "prepare.log",
+      "sources"
+    ],
+    "disk_free_before_bytes": 1535930511360,
+    "disk_free_after_bytes": 1536063008768,
+    "measured_free_change_bytes": 132497408,
+    "tree_allocated_bytes": 132497408,
+    "stable_inventory_sha256": "3fa077a21ae0d8e2f7ac68bd9d7df5fe30760bf814af5759c43628d5a161e2d9",
+    "file_counts": {
+      "regular_files": 47,
+      "directories": 7,
+      "symlinks": 0
+    },
+    "verified_symlinks_unlinked": {},
+    "root_absent": true,
+    "same_owner_study_file_users": 0,
+    "noninspectable_session_helpers": [
+      "(sd-pam)",
+      "sshd",
+      "systemd"
+    ],
+    "nested_git_worktrees": 0,
+    "exact_original_source_generations_current": 6,
+    "retained_private_result_files_full_byte_hashes_reverified": 10,
+    "recovery_paths": "/home/joehanesr/.local/share/omicsmatic/studies/gsva/P087-figure7c-v1"
+  },
+  "git_preservation": {
+    "concurrent_change": "The only additional feature-checkout entry between the snapshots was the independently generated docs/literature/gsva/BUILD-CLEANUP.json. Removing its name from the post-check status reproduces the preceding status fingerprint. The main checkout status remained identical.",
+    "outer_pre_cleanup": {
+      "head": "653afaa99f6a64b59206791aea20592a89e90729",
+      "status_entries": 97,
+      "status_sha256": "69f5be637793be7141e35d72f80c3ad75320942b8b1b9601f4e39acd7f39d3af",
+      "merge_head": false
+    },
+    "outer_post_cleanup": {
+      "head": "653afaa99f6a64b59206791aea20592a89e90729",
+      "status_entries": 97,
+      "status_sha256": "69f5be637793be7141e35d72f80c3ad75320942b8b1b9601f4e39acd7f39d3af",
+      "merge_head": false
+    },
+    "feature_pre_cleanup": {
+      "head": "77cb4d61d9ec1f34ba941d03a3234a78f89b7fa6",
+      "status_entries": 8,
+      "status_sha256": "8bb5321c37d71672cc325312509e0296ff8debeda8b78a23309dc72b30f68184",
+      "merge_head": false
+    },
+    "feature_post_cleanup": {
+      "head": "77cb4d61d9ec1f34ba941d03a3234a78f89b7fa6",
+      "status_entries": 9,
+      "status_sha256": "e513fbf6ba1e9ac0925277c580d8d3eb44b404c062f18bff8da3c4a92554fa61",
+      "merge_head": false
+    },
+    "worktree_count_before": 7,
+    "worktree_count_after": 7
+  },
+  "retained": "The private results directory, all six archived original sources, validated runtimes and unrelated active P089 RNA-seq jobs were outside the removed root."
+}

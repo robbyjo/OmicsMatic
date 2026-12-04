@@ -1,0 +1,89 @@
+{
+  "feature": "GSVA P032 historical expression scoring",
+  "published": "77cb4d61d9ec1f34ba941d03a3234a78f89b7fa6",
+  "target": "/tmp/omicsmatic-gsva-p032",
+  "private_results": "/home/joehanesr/.local/share/omicsmatic/results/gsva/P032-ED10a-v1",
+  "private_results_verified": 18,
+  "private_restore_manifest_sha256": "9f47314f626877bc811e34aeeaef9248e8adf221f93a6a5c4dbef90c7c8841c8",
+  "source_archive_verification": [
+    {
+      "file": "GSE174279_raw_counts_GRCh38.p13_NCBI.tsv.gz",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/gsva/p032-published-v1/GSE174279_raw_counts_GRCh38.p13_NCBI.tsv.gz#1796418370699976",
+      "bytes": 980403,
+      "sha256": "92e6c10d5003b998e6458b7c5e4c7701d52dec324156f7e74bb8d716948c2833",
+      "full_pinned_readback": true
+    },
+    {
+      "file": "P032-ED10.xlsx",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/gsva/p032-published-v1/P032-ED10.xlsx#1796418379680220",
+      "bytes": 23255,
+      "sha256": "2f8aedb0245a1d5ee3f25da63420862dfa323155e765f43a83eb5040ee57746c",
+      "full_pinned_readback": true
+    },
+    {
+      "file": "Main_figure_scripts.zip",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/gsva/p032-published-v1/Main_figure_scripts.zip#1796418391725124",
+      "bytes": 54404,
+      "sha256": "f2c74e65c0f6dc980ac47c0f4ce9ac4ab30c96b8e427754d4191840454038ee3",
+      "full_pinned_readback": true
+    },
+    {
+      "file": "Required_public_data.zip",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/gsva/p032-published-v1/Required_public_data.zip#1796418434276780",
+      "bytes": 70397846,
+      "sha256": "27605bf2dd1f85ca40d5586bb529ae78407794b41e459efa385b8eb1986de16c",
+      "full_pinned_readback": true
+    },
+    {
+      "file": "P087-table.xlsx",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/gsva/P087-human-macrophage-v1/P087-table.xlsx#1796418577361806",
+      "bytes": 35205718,
+      "sha256": "7faa87f98ed18770d8981538c42edfaa5087070dfad01122237c1bac649b0725",
+      "full_pinned_readback": true
+    },
+    {
+      "file": "P087-figures.xlsx",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/gsva/P087-human-macrophage-v1/P087-figures.xlsx#1796418573826714",
+      "bytes": 50265,
+      "sha256": "edb0336ea0096dc70e242955698a5fddaeb2d331e9cd98d249110587c279ec42",
+      "full_pinned_readback": true
+    }
+  ],
+  "software_scripts_verified_against_published_commit": {
+    "p032_sources.py": "982359d9ad6aebc3bc7677964498c3932526ffc473abdaaf8b145172986e7f18",
+    "verify_p032.py": "b735f9484715a17eb42a680fb986d9610d295a0683b40148a8bacd046815f785",
+    "p032_gsva.R": "d53779581058c306f334895686a06505f5cae17b6941b0d3a2728b262f7600d5",
+    "reference_gcs.py": "54ed78680b3d1c9a28d23dcbb281f3f573b7fc915f6f69ed779b0668e82f06c3"
+  },
+  "normalized_expression_recovery": "Restore original inputs using P032-REFERENCE-GCS.json and replay p032_gsva.R in the versioned historical R installation. The final normalized matrix checksum is recorded in P032-COMPARISON.json.",
+  "verified_utc": "2026-12-04T21:29:15.658179+00:00",
+  "completed_utc": "2026-12-04T21:32:48.159393+00:00",
+  "removed": "/tmp/omicsmatic-gsva-p032",
+  "removed_top_level_entries": [
+    "P032-COMPARISON.json",
+    "P032-FINAL.json",
+    "P032-HISTORICAL.json",
+    "final-v1401",
+    "final-v1401.log",
+    "historical",
+    "historical.log",
+    "p032_gsva.R",
+    "p032_sources.py",
+    "packaged-v1401",
+    "packaged-v1401.log",
+    "prepared",
+    "reference-receipt.json",
+    "reference_gcs.py",
+    "source-lock.json",
+    "sources",
+    "verify_p032.py"
+  ],
+  "owned_entries": 47,
+  "allocated_bytes": 112234496,
+  "free_bytes_before": 1535623843840,
+  "free_bytes_after": 1535736016896,
+  "measured_free_space_gain": 112173056,
+  "root_absent": true,
+  "nested_git_and_mounts": 0,
+  "active_references": []
+}
