@@ -1,0 +1,315 @@
+{
+  "P049": {
+    "role": "Retinal ganglion-cell resilience scoring in donor pseudobulks and a separate neuronal culture signature",
+    "use_summary": "AUCell scored normalized human retinal ganglion-cell pseudobulks by donor and condition, including four vulnerability groups and 27 subtypes. Modules A–E supplied the signatures. The paper also reports AUCell v1.26 for a distinct mouse neuronal bulk RNA-seq excitotoxicity signature across four culture conditions.",
+    "scope": "The human analysis gives a top-200 rule. Extended Data Fig. 3 specifies all 91 available genes for module D and all 27 for module E. The v1.26 notation belongs to the mouse culture branch; the human methods do not identify the AUCell edition.",
+    "input": "Normalized human donor/condition or donor/subtype pseudobulk expression and differential-expression-derived modules. The mouse arm used bulk expression and a transcriptional excitotoxicity signature.",
+    "output": "Module scores for vulnerability groups and subtypes; a distinct signature score for mouse culture conditions.",
+    "primary": 37,
+    "versions": {
+      "57": "AUCell 1.26 (mouse culture)"
+    },
+    "kind": "standalone AUCell signature scoring",
+    "contexts": {
+      "9": "result_with_method",
+      "37": "primary_method",
+      "57": "additional_method"
+    },
+    "refnums": [
+      67
+    ],
+    "ids": [
+      [
+        "PRJEB102624",
+        "Human retina raw snRNA-seq"
+      ],
+      [
+        "10.6084/m9.figshare.33075182",
+        "Processed human retinal snRNA-seq counts and metadata"
+      ],
+      [
+        "GRCh38",
+        "Human 10x Genomics 2020-A reference"
+      ],
+      [
+        "GSE332759",
+        "Mouse bulk RNA-seq branch"
+      ]
+    ]
+  },
+  "P051": {
+    "role": "Signature scoring of human lung Visium HD observations",
+    "use_summary": "AUCell 1.28.0 ranked gene expression per cell with AUCell_buildRankings and calculated AUC with AUCell_calcAUC. Signatures came from human MSigDB Hallmark sets and adult lung C8 cell-type signatures. The study averaged the scores by cluster with scuttle for visualization.",
+    "scope": "Average cluster scores and cluster annotations are downstream operations. The adult lung restriction applies to the C8 signatures; the study does not report an AUC rank cutoff here.",
+    "input": "Human lung spatial expression and human Hallmark and C8 adult lung signatures.",
+    "output": "Per-cell AUC scores summarized as cluster means for visualization.",
+    "primary": 125,
+    "versions": {
+      "125": "AUCell 1.28.0"
+    },
+    "kind": "standalone AUCell signature scoring",
+    "contexts": {
+      "125": "primary_method"
+    },
+    "refnums": [
+      87
+    ],
+    "ids": [
+      [
+        "GSE266680",
+        "Study-wide transcriptomics super-series; no specific Visium HD sample is identified here"
+      ],
+      [
+        "HRA013413",
+        "Human neutrophil atlas study deposit, distinct from an identified AUCell input"
+      ]
+    ]
+  },
+  "P058": {
+    "role": "Per-cell regulon activity in mouse spinal-projecting neuron populations",
+    "use_summary": "The study used SCENIC’s aucell step to score motif-pruned transcription-factor regulons in individual PONS- and MED-enriched spinal-projecting neurons, starting from a merged Seurat count matrix. It averaged and scaled regulon activity within clusters for visualization.",
+    "scope": "The reported motif and minimum-gene settings belong to the preceding ctx stage. The study does not give an AUCell or pySCENIC version. Its transcription-factor references are mouse resources.",
+    "input": "Single-cell expression from the merged object and regulons identified by the preceding SCENIC steps.",
+    "output": "Per-cell regulon activities and subsequent cluster summaries.",
+    "primary": 55,
+    "versions": {},
+    "kind": "SCENIC workflow component",
+    "contexts": {
+      "55": "primary_method"
+    },
+    "refnums": [
+      60,
+      61
+    ],
+    "ids": [
+      [
+        "GSE247602",
+        "Mouse study data"
+      ]
+    ]
+  },
+  "P063": {
+    "role": "Human CD8 T-cell expression signatures used to characterize cell clusters",
+    "use_summary": "The study used AUCell on host single-cell expression to quantify metabolic, immune-response and follicular CD8 T-cell signatures. It used bubble or violin plots to compare signatures across clusters; Fig. 4k presents the follicular signature.",
+    "scope": "The paper cites AUCell without a version. CERNO pathway analysis and gene-set network analysis were separate operations.",
+    "input": "Host single-cell expression and named pathway or cell-state gene sets.",
+    "output": "Cluster-associated signature scores, including a single-cell score distribution in Fig. 4k.",
+    "primary": 24,
+    "versions": {},
+    "kind": "standalone AUCell signature scoring",
+    "contexts": {
+      "9": "results_figure_caption",
+      "24": "primary_method"
+    },
+    "refnums": [
+      39,
+      65
+    ],
+    "ids": [
+      [
+        "GSE294440",
+        "Study single-cell multiomics"
+      ],
+      [
+        "GCA_000001405.15",
+        "Human GRCh38 genome reference"
+      ],
+      [
+        "WP4628",
+        "Aerobic glycolysis gene set"
+      ],
+      [
+        "M12919",
+        "Oxidative phosphorylation gene set"
+      ],
+      [
+        "M5911",
+        "Interferon-alpha response gene set"
+      ],
+      [
+        "M2810",
+        "T-cell activation gene set"
+      ]
+    ]
+  },
+  "P070": {
+    "role": "Regulon activity scoring in the embryonic limb cell atlas",
+    "use_summary": "In the pySCENIC 0.10.3 workflow, the authors filtered expression by cell cluster, inferred coexpression modules and assessed motif enrichment before quantifying regulon activity with pyscenic aucell.",
+    "scope": "The paper reports a pySCENIC version. It does not separately version AUCell or provide an AUCell-specific threshold. The 10% expression criterion is upstream of scoring.",
+    "input": "Expression after cluster-wise detection filtering and motif-enriched regulons.",
+    "output": "Regulon activity in the limb atlas.",
+    "primary": 44,
+    "versions": {
+      "44": "pySCENIC 0.10.3 (parent workflow)"
+    },
+    "kind": "pySCENIC workflow component",
+    "contexts": {
+      "44": "primary_method"
+    },
+    "refnums": [
+      91
+    ],
+    "ids": [
+      [
+        "E-MTAB-8813",
+        "New human single-cell RNA-seq"
+      ],
+      [
+        "E-MTAB-10367",
+        "Study human Visium resource; the named scoring paragraph does not attribute the score to Visium"
+      ],
+      [
+        "E-MTAB-10514",
+        "New mouse single-cell RNA-seq in the same atlas"
+      ]
+    ]
+  },
+  "P082": {
+    "role": "Hallmark expression-signature comparisons between human leukemia subclones",
+    "use_summary": "The scNOVA–CITE analysis used AUCell with default parameters to calculate MSigDB Hallmark signature scores between subclones. The code-availability list reports the literal AUCell version 1.2.2.0.",
+    "scope": "The methods distinguish the separate stemness mean-expression score and clusterProfiler over-representation tests. The version is transcribed as printed in the software inventory and is not independently resolved to an installation.",
+    "input": "Subclone-associated expression profiles and MSigDB Hallmark gene sets.",
+    "output": "Signature scores compared between subclones.",
+    "primary": 47,
+    "versions": {
+      "64": "AUCell 1.2.2.0 as printed in the software inventory",
+      "71": "Duplicate software inventory, same literal version"
+    },
+    "kind": "standalone AUCell signature scoring",
+    "contexts": {
+      "47": "primary_method",
+      "64": "software_inventory",
+      "71": "repeated_software_inventory"
+    },
+    "refnums": [
+      55,
+      56
+    ],
+    "ids": [
+      [
+        "EGAS00001007436",
+        "Controlled human-derived Strand-seq and CITE-seq study data"
+      ],
+      [
+        "GRCh38",
+        "Human reference assembly"
+      ],
+      [
+        "E-MTAB-14420",
+        "Separate bulk RNA-seq study deposit"
+      ]
+    ]
+  },
+  "P100": {
+    "role": "Per-cell regulon scoring in human liver single-cell RNA-seq",
+    "use_summary": "The human liver study used pyscenic aucell with default parameters within pySCENIC 0.12.1. It scored motif-pruned regulon activity per cell following sampling by broad cell type. It subsequently compared regulons and computed cell-type specificity.",
+    "scope": "The 5% cell sampling, GRNBoost2 inference and motif pruning precede the AUCell operation. RSS, Wilcoxon tests and network visualization are downstream. No standalone AUCell package version is reported.",
+    "input": "Liver single-cell expression and motif-pruned transcription-factor regulons.",
+    "output": "Per-cell regulon activity scores.",
+    "primary": 48,
+    "versions": {
+      "48": "pySCENIC 0.12.1 (parent workflow)"
+    },
+    "kind": "pySCENIC workflow component",
+    "contexts": {
+      "48": "primary_method"
+    },
+    "refnums": [
+      60,
+      61
+    ],
+    "ids": [
+      [
+        "HRA007511",
+        "Human raw single-cell and spatial datasets"
+      ],
+      [
+        "OMIX010136",
+        "Processed single-cell and Visium data"
+      ],
+      [
+        "hg38__refseq-r80__500bp_up_and_100bp_down_tss.mc9nr.genes_vs_motifs.rankings.feather",
+        "Human ranking database used during upstream regulon pruning"
+      ]
+    ]
+  },
+  "P117": {
+    "role": "Cycling-cell classification in adrenal high-resolution spatial transcriptomics",
+    "use_summary": "AUCell 1.24.0 ranked spatial expression, calculated AUC for adrenal cell-cycle signatures and assigned cycling observations by thresholding. The authors set aucMaxRank to 2,600 for Stereo-seq and 850 for Visium HD, then used AUCell_exploreThresholds with thrP 0.01 and assignCells enabled.",
+    "scope": "Species-specific signatures contained 214 human and 202 mouse genes. The subsequent binomial model and between-sex comparisons used the cycling labels as inputs and were separate from AUCell.",
+    "input": "Spatial count matrices after removal of the reported mitochondrial, ribosomal and hemoglobin gene set, plus species-specific cycling signatures.",
+    "output": "Score and assigned G2/M- or S-phase cycling status for spatial observations.",
+    "primary": 76,
+    "versions": {
+      "76": "AUCell 1.24.0"
+    },
+    "kind": "standalone ranking, scoring and thresholding",
+    "contexts": {
+      "76": "primary_method",
+      "77": "downstream_use_of_assignments"
+    },
+    "refnums": [
+      73
+    ],
+    "ids": [
+      [
+        "GSE253852",
+        "Deposited processed counts and spatial study materials"
+      ],
+      [
+        "EGAC00001003383",
+        "Human raw data access contact/committee identifier as printed by the authors"
+      ]
+    ]
+  },
+  "P138": {
+    "role": "Expression scoring of transcription-factor groups across mouse embryonic cell types",
+    "use_summary": "Using public mouse embryo single-cell expression, the authors ranked genes within cells with AUCell R 1.26.0 and scored previously defined transcription-factor groups plus an ‘other TFs’ group. They z-scored and averaged the activities by cell type for Extended Data Fig. 3c.",
+    "scope": "The named AUCell role measures expression enrichment. Gene-set formation and the rest of the study are outside this scoring role.",
+    "input": "Embryonic day 11.5 mouse single-cell raw counts and previously defined transcription-factor groups.",
+    "output": "Per-cell enrichment followed by standardized activity summaries by cell type.",
+    "primary": 33,
+    "versions": {
+      "33": "AUCell 1.26.0"
+    },
+    "kind": "standalone AUCell signature scoring",
+    "contexts": {
+      "33": "primary_method"
+    },
+    "refnums": [],
+    "ids": [
+      [
+        "GSE119945",
+        "Public mouse embryo single-cell dataset"
+      ]
+    ]
+  },
+  "P145": {
+    "role": "Full-dataset regulon scoring in human neuronal culture nuclei",
+    "use_summary": "The study used pyscenic.aucell to score the inferred transcription-factor regulons across the entire single-nucleus dataset. The preceding pySCENIC 0.12.1 inference used 20,000 sampled nuclei. Scores were averaged by sample and cell type before comparing selected regulons.",
+    "scope": "The 20,000-nucleus sample belongs to network inference, while AUCell scored the full dataset. A separate maturation signature used UCell.",
+    "input": "Human neuronal culture single-nucleus expression and identified regulons.",
+    "output": "Nucleus-level regulon scores and subsequent sample/cell-type means.",
+    "primary": 53,
+    "versions": {
+      "53": "pySCENIC 0.12.1 (parent workflow)"
+    },
+    "kind": "pySCENIC workflow component",
+    "contexts": {
+      "53": "primary_method"
+    },
+    "refnums": [
+      70
+    ],
+    "ids": [
+      [
+        "PRJEB112198",
+        "Study single-nucleus RNA and whole-genome sequencing data"
+      ],
+      [
+        "hg38_10kbp_up_10kbp_down_full_tx_v10",
+        "Human motif-ranking resource for prior regulon inference"
+      ]
+    ]
+  }
+}

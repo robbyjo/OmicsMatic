@@ -55,7 +55,8 @@
         "evidence_paragraph_sha256": "df3d72bc2d6e44af77f188c72cd7596bbd36b4b82ef9f6c48136b516b9454bbd",
         "use_summary": "Removed adapter sequence from demultiplexed ribosome-profiling reads using Cutadapt 1.4.2, before the separate fixed-base trimming step.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13043293/ (section: Methods / Data analysis / Data processing)",
-        "implementation_scope_note": "The new adapter pins Cutadapt 5.2; published 1.4.2 defaults/options are not asserted equivalent. Read layout and adapter sequence must be supplied."
+        "implementation_scope_note": "The new adapter pins Cutadapt 5.2; published 1.4.2 defaults/options are not asserted equivalent. Read layout and adapter sequence must be supplied.",
+        "source_role_census": "docs/literature/cutadapt-study-roles/SOURCE-ROLES.json"
       },
       {
         "tool_id": "fastx",
@@ -930,18 +931,23 @@
       {
         "tool_id": "cutadapt",
         "tool": "Cutadapt",
-        "analysis_role": "Adapter trimming",
+        "analysis_role": "Adapter trimming for human CUT&RUN chromatin profiles",
         "evidence_section": "Methods / Chromatin dataset processing",
         "evidence_paragraph_index": 147,
         "matched_text": "cutadapt",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "59e0974ce84fa4756e55758e0cb98349cec4def2996acfed153cafca2db4a347",
-        "use_summary": "Adapter trimming.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12804090/ (section: Methods / Chromatin dataset processing)"
+        "use_summary": "Removed adapters from CUT&RUN reads before local Bowtie 2 alignment. The H1 cell CUT&RUN marks were processed this way for the replication initiation-zone analysis.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12804090/ (section: Methods / Chromatin dataset processing)",
+        "implementation_scope_note": "The two passages describe the same processing sequence. SAMtools performed downstream filtering and deepTools computed coverage. Adapter identities and Cutadapt settings are unreported.",
+        "source_role_qualification": {
+          "record": "docs/literature/cutadapt-study-roles/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "deeptools",
@@ -1268,18 +1274,23 @@
       {
         "tool_id": "cutadapt",
         "tool": "Cutadapt",
-        "analysis_role": "Adapter trimming",
+        "analysis_role": "Paired-end adapter trimming of reanalyzed mouse chromatin datasets",
         "evidence_section": "Methods / Analysis of public chromatin datasets",
         "evidence_paragraph_index": 37,
         "matched_text": "cutadapt",
-        "extraction_score": 10,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "3.4",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "d753c2907f7844e55b52c90dfc48eae362c057d65d545cc56bbb360b434f84e4",
-        "use_summary": "Adapter trimming.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10781638/ (section: Methods / Analysis of public chromatin datasets)"
+        "use_summary": "Used Cutadapt 3.4 on both mates of public chromatin sequencing reads, supplying CTGTCTCTTATA and AGATCGGAAGAGC as alternate adapters on each mate and requiring a 20-base minimum length. Trimmed reads were aligned to GRCm38 with Bowtie 2.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10781638/ (section: Methods / Analysis of public chromatin datasets)",
+        "implementation_scope_note": "The recipe repeats -a and -A. A workflow accepting only one adapter per mate cannot represent the full reported adapter set.",
+        "source_role_qualification": {
+          "record": "docs/literature/cutadapt-study-roles/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "deseq2",
@@ -4989,18 +5000,23 @@
       {
         "tool_id": "cutadapt",
         "tool": "Cutadapt",
-        "analysis_role": "Adapter trimming",
+        "analysis_role": "Adapter and quality trimming of H1 ChIP–seq and input reads",
         "evidence_section": "Methods / Bioinformatics / Sequencing data processing and alignment",
         "evidence_paragraph_index": 90,
         "matched_text": "Cutadapt",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "456abcca889769750470a055baca7c879545c935d36afb1f689d6e69c8d89585",
-        "use_summary": "Adapter trimming.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11798873/ (section: Methods / Bioinformatics / Sequencing data processing and alignment)"
+        "use_summary": "Trimmed embryonic stem-cell H1 ChIP–seq reads and their matched inputs using a specified 3′ adapter and Phred cutoff 30 before mouse-genome alignment.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11798873/ (section: Methods / Bioinformatics / Sequencing data processing and alignment)",
+        "implementation_scope_note": "The Methods give the -a adapter and -q 30 arguments. The nearby citation number 66 is a bibliography reference. The Cutadapt version is unreported.",
+        "source_role_qualification": {
+          "record": "docs/literature/cutadapt-study-roles/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "deeptools",
@@ -6235,18 +6251,23 @@
       {
         "tool_id": "cutadapt",
         "tool": "Cutadapt",
-        "analysis_role": "Adapter trimming",
+        "analysis_role": "RNA-seq, ATAC-seq and Dip-C read preprocessing",
         "evidence_section": "Methods / ATAC-seq / ATAC-seq data processing",
         "evidence_paragraph_index": 27,
         "matched_text": "CutAdapt",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "1.17 (Dip-C only)",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "e6b9a5addbea997bd8c8e393ce30362bb8606cd72b519d5c4af617479b892e79",
-        "use_summary": "Adapter trimming.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10765522/ (section: Methods / ATAC-seq / ATAC-seq data processing)"
+        "use_summary": "Removed adapters before STAR alignment of mouse RNA-seq and before Bowtie 2 alignment of ATAC-seq. Cutadapt 1.17 separately trimmed Dip-C reads before BWA alignment and single-cell contact processing.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10765522/ (section: Methods / ATAC-seq / ATAC-seq data processing)",
+        "implementation_scope_note": "Only the Dip-C paragraph gives a Cutadapt version. The ATAC insert-size and RNA mapping-quality settings belong to downstream tools.",
+        "source_role_qualification": {
+          "record": "docs/literature/cutadapt-study-roles/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "deseq2",
@@ -13094,18 +13115,23 @@
       {
         "tool_id": "cutadapt",
         "tool": "Cutadapt",
-        "analysis_role": "Adapter trimming",
+        "analysis_role": "FASTQ trimming for bulk RNA-seq and CUT&RUN",
         "evidence_section": "Methods / Bulk RNA-seq analysis",
         "evidence_paragraph_index": 40,
         "matched_text": "cutadapt",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": "2.10",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "2.10 (bulk RNA-seq) and 1.18 (CUT&RUN)",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "d86fe889bf7856122a191a6dbe3b46502b83898d6070445a1be0d05c76e0d79f",
-        "use_summary": "Adapter trimming.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754113/ (section: Methods / Bulk RNA-seq analysis)"
+        "use_summary": "Cutadapt 2.10 trimmed adapters from bulk RNA-seq FASTQs before separate seqtk quality trimming and STAR alignment. Cutadapt 1.18 trimmed CUT&RUN FASTQs before Bowtie 2 alignment.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754113/ (section: Methods / Bulk RNA-seq analysis)",
+        "implementation_scope_note": "Each assay has its own reported version. The CUT&RUN mapping switches and bulk RNA quality trimming are attributed to their respective downstream programs.",
+        "source_role_qualification": {
+          "record": "docs/literature/cutadapt-study-roles/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "cytoscape",
@@ -20848,18 +20874,23 @@
       {
         "tool_id": "aucell",
         "tool": "AUCell",
-        "analysis_role": "Rank-based gene-set activity scoring",
+        "analysis_role": "Retinal ganglion-cell resilience scoring in donor pseudobulks and a separate neuronal culture signature",
         "evidence_section": "Methods / Human tissue / Analysis of resilient and susceptible RGC subtypes",
         "evidence_paragraph_index": 37,
         "matched_text": "AUCell",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "3d6c594297af07afc57406e51b39521f1606ce8576074d73362e806cd86db6b0",
-        "use_summary": "Rank-based gene-set activity scoring.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668678/ (section: Methods / Human tissue / Analysis of resilient and susceptible RGC subtypes)"
+        "use_summary": "AUCell scored normalized human retinal ganglion-cell pseudobulks by donor and condition, including four vulnerability groups and 27 subtypes. Modules A–E supplied the signatures. The paper also reports AUCell v1.26 for a distinct mouse neuronal bulk RNA-seq excitotoxicity signature across four culture conditions.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668678/ (section: Methods / Human tissue / Analysis of resilient and susceptible RGC subtypes)",
+        "implementation_scope_note": "The human analysis gives a top-200 rule. Extended Data Fig. 3 specifies all 91 available genes for module D and all 27 for module E. The v1.26 notation belongs to the mouse culture branch; the human methods do not identify the AUCell edition.",
+        "source_role_qualification": {
+          "record": "docs/literature/aucell-study-roles/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "biomart",
@@ -22000,18 +22031,23 @@
       {
         "tool_id": "aucell",
         "tool": "AUCell",
-        "analysis_role": "Rank-based gene-set activity scoring",
+        "analysis_role": "Signature scoring of human lung Visium HD observations",
         "evidence_section": "Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD",
         "evidence_paragraph_index": 125,
         "matched_text": "AUCell",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "1.28.0",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "bec1846bfc12fadcd443b504d666855a1fd4ae383c015b25070715f0345b6857",
-        "use_summary": "Rank-based gene-set activity scoring.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823425/ (section: Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD)"
+        "use_summary": "AUCell 1.28.0 ranked gene expression per cell with AUCell_buildRankings and calculated AUC with AUCell_calcAUC. Signatures came from human MSigDB Hallmark sets and adult lung C8 cell-type signatures. The study averaged the scores by cluster with scuttle for visualization.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823425/ (section: Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD)",
+        "implementation_scope_note": "Average cluster scores and cluster annotations are downstream operations. The adult lung restriction applies to the C8 signatures; the study does not report an AUC rank cutoff here.",
+        "source_role_qualification": {
+          "record": "docs/literature/aucell-study-roles/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "bcl2fastq",
@@ -22109,18 +22145,23 @@
       {
         "tool_id": "cutadapt",
         "tool": "Cutadapt",
-        "analysis_role": "Adapter trimming",
+        "analysis_role": "Adapter and quality filtering of bulk neutrophil RNA-seq",
         "evidence_section": "Methods / Bulk RNA sequencing of mice and human-derived neutrophils",
         "evidence_paragraph_index": 79,
         "matched_text": "Cutadapt",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "4.9",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "cf43d68fadb315dbac3c2e655fe5033f94437e1c676b2c9612a1a25801efafb0",
-        "use_summary": "Adapter trimming.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823425/ (section: Methods / Bulk RNA sequencing of mice and human-derived neutrophils)"
+        "use_summary": "Processed mouse and human-derived neutrophil RNA-seq reads with Cutadapt 4.9. The authors report Illumina adapter removal, a mismatch allowance of one per ten bases, five-base overlap and 30-base minimum read length before FastQC and RSEM.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823425/ (section: Methods / Bulk RNA sequencing of mice and human-derived neutrophils)",
+        "implementation_scope_note": "The authors also report removing low-quality reads. The passage supplies no numerical base-quality cutoff or adapter sequence.",
+        "source_role_qualification": {
+          "record": "docs/literature/cutadapt-study-roles/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "deseq2",
@@ -24315,18 +24356,23 @@
       {
         "tool_id": "cutadapt",
         "tool": "Cutadapt",
-        "analysis_role": "Adapter trimming",
+        "analysis_role": "Single-cell FASTQ demultiplexing in a methylome/contact pipeline",
         "evidence_section": "Methods / Data preprocessing / Mapping and quality control of snm3C-seq data",
         "evidence_paragraph_index": 52,
         "matched_text": "cutadapt",
-        "extraction_score": 10,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "2.10",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "f66b63c75ffcaaeef259c84c9db24d0817264827d94f4f9e23b80c8a79131129",
-        "use_summary": "Adapter trimming.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719095/ (section: Methods / Data preprocessing / Mapping and quality control of snm3C-seq data)"
+        "use_summary": "The cemba-data preprocessing workflow used Cutadapt 2.10 to demultiplex FASTQ reads into individual cells before read QC, mapping, methylome profiles and chromatin contact calling.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719095/ (section: Methods / Data preprocessing / Mapping and quality control of snm3C-seq data)",
+        "implementation_scope_note": "The reported output is cell-resolved FASTQ data. Reproducing this step requires the study barcode scheme and output routing. A generic trimming command does not establish equivalent demultiplexing.",
+        "source_role_qualification": {
+          "record": "docs/literature/cutadapt-study-roles/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "doubletfinder",
@@ -24950,18 +24996,23 @@
       {
         "tool_id": "cutadapt",
         "tool": "Cutadapt",
-        "analysis_role": "Adapter trimming",
+        "analysis_role": "Read orientation and primer trimming of environmental community rRNA data",
         "evidence_section": "Methods / Bacterial and eukaryotic rRNA gene operon library preparation, sequencing and processing",
         "evidence_paragraph_index": 54,
         "matched_text": "cutadapt",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "3.4",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "bc332f2f0429b2d703686fade97731418228b533bb7e61d5ac71613fabcaf665",
-        "use_summary": "Adapter trimming.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823411/ (section: Methods / Bacterial and eukaryotic rRNA gene operon library preparation, sequencing and processing)"
+        "use_summary": "After PacBio barcode processing with Lima, Cutadapt 3.4 oriented community rRNA operon reads, removed primers and filtered by length. The authors also used it in scripts that trimmed bacterial and eukaryotic marker-gene fragments before community profiling.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823411/ (section: Methods / Bacterial and eukaryotic rRNA gene operon library preparation, sequencing and processing)",
+        "implementation_scope_note": "The report distinguishes Cutadapt's sequence matching from fallback trimming against the SILVA alignment with SINA. Diversity estimation and downstream clustering use separate software.",
+        "source_role_qualification": {
+          "record": "docs/literature/cutadapt-study-roles/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "diamond",
@@ -26122,18 +26173,23 @@
       {
         "tool_id": "aucell",
         "tool": "AUCell",
-        "analysis_role": "Rank-based gene-set activity scoring",
+        "analysis_role": "Per-cell regulon activity in mouse spinal-projecting neuron populations",
         "evidence_section": "Methods / snRNA-seq / SCENIC",
         "evidence_paragraph_index": 55,
         "matched_text": "aucell",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "e3340edfa2ca5937e05fa588a8ea1eeecbe3d6ceae3aac946495d2d3ac3846f1",
-        "use_summary": "Rank-based gene-set activity scoring.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719099/ (section: Methods / snRNA-seq / SCENIC)"
+        "use_summary": "The study used SCENIC’s aucell step to score motif-pruned transcription-factor regulons in individual PONS- and MED-enriched spinal-projecting neurons, starting from a merged Seurat count matrix. It averaged and scaled regulon activity within clusters for visualization.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719099/ (section: Methods / snRNA-seq / SCENIC)",
+        "implementation_scope_note": "The reported motif and minimum-gene settings belong to the preceding ctx stage. The study does not give an AUCell or pySCENIC version. Its transcription-factor references are mouse resources.",
+        "source_role_qualification": {
+          "record": "docs/literature/aucell-study-roles/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "cellbender",
@@ -28156,7 +28212,8 @@
         "evidence_paragraph_sha256": "426501db083d7a32a4b53c2ae25a6fee06d11cfd8b7660316d5f13a47dc838a6",
         "use_summary": "Demultiplexed single-cell FASTQ reads before mapping.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719113/ (section: Methods / Mapping and primary QC)",
-        "implementation_scope_note": "The current Cutadapt adapter exposes trimming/filtering; demultiplexing used here remains an unimplemented workflow option."
+        "implementation_scope_note": "The current Cutadapt adapter exposes trimming/filtering; demultiplexing used here remains an unimplemented workflow option.",
+        "source_role_census": "docs/literature/cutadapt-study-roles/SOURCE-ROLES.json"
       },
       {
         "tool_id": "deeptools",
@@ -29093,18 +29150,23 @@
       {
         "tool_id": "aucell",
         "tool": "AUCell",
-        "analysis_role": "Rank-based gene-set activity scoring",
+        "analysis_role": "Human CD8 T-cell expression signatures used to characterize cell clusters",
         "evidence_section": "Methods / Single-cell multiomics",
         "evidence_paragraph_index": 24,
         "matched_text": "AUCell",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "d298fbfcb89469d2c28a7d3b7a34bf066b7850fafa879d30185143f04c9ecea3",
-        "use_summary": "Rank-based gene-set activity scoring.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12872466/ (section: Methods / Single-cell multiomics)"
+        "use_summary": "The study used AUCell on host single-cell expression to quantify metabolic, immune-response and follicular CD8 T-cell signatures. It used bubble or violin plots to compare signatures across clusters; Fig. 4k presents the follicular signature.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12872466/ (section: Methods / Single-cell multiomics)",
+        "implementation_scope_note": "The paper cites AUCell without a version. CERNO pathway analysis and gene-set network analysis were separate operations.",
+        "source_role_qualification": {
+          "record": "docs/literature/aucell-study-roles/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "bcl2fastq",
@@ -30756,18 +30818,23 @@
       {
         "tool_id": "aucell",
         "tool": "AUCell",
-        "analysis_role": "Rank-based gene-set activity scoring",
+        "analysis_role": "Regulon activity scoring in the embryonic limb cell atlas",
         "evidence_section": "Methods / Regulon analysis of transcription factors",
         "evidence_paragraph_index": 44,
         "matched_text": "aucell",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "523aa5c4f8a023e0f3cece81373801d4409f9dedc7b3d4f1d9f4ba675d6fb206",
-        "use_summary": "Rank-based gene-set activity scoring.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616500/ (section: Methods / Regulon analysis of transcription factors)"
+        "use_summary": "In the pySCENIC 0.10.3 workflow, the authors filtered expression by cell cluster, inferred coexpression modules and assessed motif enrichment before quantifying regulon activity with pyscenic aucell.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616500/ (section: Methods / Regulon analysis of transcription factors)",
+        "implementation_scope_note": "The paper reports a pySCENIC version. It does not separately version AUCell or provide an AUCell-specific threshold. The 10% expression criterion is upstream of scoring.",
+        "source_role_qualification": {
+          "record": "docs/literature/aucell-study-roles/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "cell2location",
@@ -35061,34 +35128,44 @@
       {
         "tool_id": "arriba",
         "tool": "Arriba",
-        "analysis_role": "RNA-seq gene-fusion detection",
+        "analysis_role": "Bulk RNA-seq fusion transcript detection in complex-karyotype acute myeloid leukemia",
         "evidence_section": "Methods / Fusion transcript detection from bulk RNA-seq",
         "evidence_paragraph_index": 53,
         "matched_text": "Arriba",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "1.2.0",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "156c9b27cc26a2d177181f572cbb287aba642258f22fb559b186becbf2540031",
-        "use_summary": "RNA-seq gene-fusion detection.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631769/ (section: Methods / Fusion transcript detection from bulk RNA-seq)"
+        "use_summary": "Demultiplexed per-sample FASTQ reads were aligned to GRCh38 with chimeric detection and two-pass STAR 2.5.3a. Arriba 1.2.0 processed Aligned.out.bam with the separate Chimeric.out.sam to produce the predictions that passed its filters.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631769/ (section: Methods / Fusion transcript detection from bulk RNA-seq)",
+        "implementation_scope_note": "The paper names the two STAR outputs and the filtering step. Its exact STAR switches, Arriba command, filter thresholds, blacklist and annotation release are unspecified. Supplementary Fig. 3c provides a CK397 RNA junction between the RPN1-adjacent intergenic region and MECOM. Strand-seq and optical genome mapping support the underlying rearrangement in separate assays.",
+        "source_role_qualification": {
+          "record": "docs/literature/arriba/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "aucell",
         "tool": "AUCell",
-        "analysis_role": "Rank-based gene-set activity scoring",
+        "analysis_role": "Hallmark expression-signature comparisons between human leukemia subclones",
         "evidence_section": "Methods / scNOVA–CITE workflow / Molecular phenotype analysis in gene sets",
         "evidence_paragraph_index": 47,
         "matched_text": "AUCell",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "e286f6efe659242f4cc2c99ae7b43cd0c67efa8c85b1be23f160ed97d32ef52c",
-        "use_summary": "Rank-based gene-set activity scoring.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631769/ (section: Methods / scNOVA–CITE workflow / Molecular phenotype analysis in gene sets)"
+        "use_summary": "The scNOVA–CITE analysis used AUCell with default parameters to calculate MSigDB Hallmark signature scores between subclones. The code-availability list reports the literal AUCell version 1.2.2.0.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631769/ (section: Methods / scNOVA–CITE workflow / Molecular phenotype analysis in gene sets)",
+        "implementation_scope_note": "The methods distinguish the separate stemness mean-expression score and clusterProfiler over-representation tests. The version is transcribed as printed in the software inventory and is not independently resolved to an installation.",
+        "source_role_qualification": {
+          "record": "docs/literature/aucell-study-roles/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "bwa",
@@ -38706,18 +38783,23 @@
       {
         "tool_id": "arriba",
         "tool": "Arriba",
-        "analysis_role": "RNA-seq gene-fusion detection",
+        "analysis_role": "RNA-seq fusion detection in B-cell lymphoma samples and cell lines",
         "evidence_section": "Methods / Additional software used",
         "evidence_paragraph_index": 38,
         "matched_text": "Arriba",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "2.3.0",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "08358f96726de9538e3090a1930de2e7f8cde49a900d080a918a5dbc06e159d8",
-        "use_summary": "RNA-seq gene-fusion detection.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703697/ (section: Methods / Additional software used)"
+        "use_summary": "The authors mapped RNA-seq with STAR 2.7.3a, called RNA-supported fusions using Arriba 2.3.0, and checked them in IGV. Extended Data Fig. 7b reports PVT1–ZCCHC7 in SUDHL6 and CD274–ZCCHC7 in RCK8. Panel c describes three primary DLBCL RNA-supported rearrangements.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703697/ (section: Methods / Additional software used)",
+        "implementation_scope_note": "The investigators give no full RNA-seq command, caller parameters, associated reference release or filter thresholds. Panel a is a DNA-level finding in a separate primary case. Panel d reports PAX5–ZCCHC7 in an external St. Jude B-ALL portal cohort. Neither panel provides two additional RNA caller validations.",
+        "source_role_qualification": {
+          "record": "docs/literature/arriba/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "bedtools",
@@ -39904,18 +39986,23 @@
       {
         "tool_id": "cutadapt",
         "tool": "Cutadapt",
-        "analysis_role": "Adapter trimming",
+        "analysis_role": "Assignment of merged reads to target-specific files",
         "evidence_section": "Methods / NGS analysis",
         "evidence_paragraph_index": 51,
         "matched_text": "Cutadapt",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "42425973879a83cd9d18874797e0758e6c28eda1ff8aafb9e8d2d18a6c2a4173",
-        "use_summary": "Adapter trimming.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12807871/ (section: Methods / NGS analysis)"
+        "use_summary": "When human FGFR targets shared an index, the authors used Cutadapt to split the merged reads according to custom target adapters. Matched sequences were kept intact and each adapter group was written to a separate file before mapping.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12807871/ (section: Methods / NGS analysis)",
+        "implementation_scope_note": "Forward-read trimming and mate merging were assigned to Trimmomatic and FLASH. This demultiplexing use requires sequence-preserving routing. The Cutadapt version and complete command are unreported.",
+        "source_role_qualification": {
+          "record": "docs/literature/cutadapt-study-roles/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "fastqc",
@@ -43933,18 +44020,23 @@
       {
         "tool_id": "aucell",
         "tool": "AUCell",
-        "analysis_role": "Rank-based gene-set activity scoring",
+        "analysis_role": "Per-cell regulon scoring in human liver single-cell RNA-seq",
         "evidence_section": "Methods / Computational analysis / Analysis of GRNs",
         "evidence_paragraph_index": 48,
         "matched_text": "AUCell",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "27970e3de9dbc27c090abd13cd8ea0f2d6f5e27a2863770f1bea4033b7a9cd29",
-        "use_summary": "Rank-based gene-set activity scoring.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695644/ (section: Methods / Computational analysis / Analysis of GRNs)"
+        "use_summary": "The human liver study used pyscenic aucell with default parameters within pySCENIC 0.12.1. It scored motif-pruned regulon activity per cell following sampling by broad cell type. It subsequently compared regulons and computed cell-type specificity.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695644/ (section: Methods / Computational analysis / Analysis of GRNs)",
+        "implementation_scope_note": "The 5% cell sampling, GRNBoost2 inference and motif pruning precede the AUCell operation. RSS, Wilcoxon tests and network visualization are downstream. No standalone AUCell package version is reported.",
+        "source_role_qualification": {
+          "record": "docs/literature/aucell-study-roles/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "cell2location",
@@ -50255,18 +50347,23 @@
       {
         "tool_id": "cutadapt",
         "tool": "Cutadapt",
-        "analysis_role": "Adapter trimming",
+        "analysis_role": "Adapter trimming for RNA-seq reanalysis",
         "evidence_section": "Methods / Processing of RNA-seq data",
         "evidence_paragraph_index": 77,
         "matched_text": "Cutadapt",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "3d32c0d1bd4e0f62b0379527f1255a335449bfde0f40d42ebc38f2788c4303d6",
-        "use_summary": "Adapter trimming.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695661/ (section: Methods / Processing of RNA-seq data)"
+        "use_summary": "Trimmed adapters from downloaded RNA-seq reads in the CTCF/cohesin study before STAR mapping and subsequent exclusion of tRNA and rRNA mappings.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695661/ (section: Methods / Processing of RNA-seq data)",
+        "implementation_scope_note": "The authors give the Cutadapt methods DOI. The version and adapter or quality parameters are unreported.",
+        "source_role_qualification": {
+          "record": "docs/literature/cutadapt-study-roles/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "deeptools",
@@ -51536,18 +51633,23 @@
       {
         "tool_id": "aucell",
         "tool": "AUCell",
-        "analysis_role": "Rank-based gene-set activity scoring",
+        "analysis_role": "Cycling-cell classification in adrenal high-resolution spatial transcriptomics",
         "evidence_section": "Methods / Cycling cell identification in high-resolution spatial transcriptomics data",
         "evidence_paragraph_index": 76,
         "matched_text": "AUCell",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "1.24.0",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "37dfe38e4f3bc37b2af80c0cdc1b3a63798206fc3facb07e2d5204a3fe575884",
-        "use_summary": "Rank-based gene-set activity scoring.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553300/ (section: Methods / Cycling cell identification in high-resolution spatial transcriptomics data)"
+        "use_summary": "AUCell 1.24.0 ranked spatial expression, calculated AUC for adrenal cell-cycle signatures and assigned cycling observations by thresholding. The authors set aucMaxRank to 2,600 for Stereo-seq and 850 for Visium HD, then used AUCell_exploreThresholds with thrP 0.01 and assignCells enabled.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553300/ (section: Methods / Cycling cell identification in high-resolution spatial transcriptomics data)",
+        "implementation_scope_note": "Species-specific signatures contained 214 human and 202 mouse genes. The subsequent binomial model and between-sex comparisons used the cycling labels as inputs and were separate from AUCell.",
+        "source_role_qualification": {
+          "record": "docs/literature/aucell-study-roles/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "bin2cell",
@@ -53476,7 +53578,8 @@
         "evidence_paragraph_sha256": "0b01738130baaf6560e81e4b80026b742bddc0bffc51e1e83f6bf736b50884c7",
         "use_summary": "The Capture Micro-C methods describe trimming raw reads to 50 bases with the wording \"TrimGalore (Cutadapt, v0.6.10)\" before HiC-Pro mapping.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695666/ (section: Methods / Experimental methods / Capture Micro-C)",
-        "implementation_scope_note": "The source does not establish a separate standalone Cutadapt command or resolve whether v0.6.10 labels the wrapper. Preserve this attribution ambiguity; no standalone Cutadapt 0.6.10 profile or cropping flag is inferred. A 50-base crop differs from minimum-length filtering; the native Trim Galore helper does not perform adapter alignment."
+        "implementation_scope_note": "The source does not establish a separate standalone Cutadapt command or resolve whether v0.6.10 labels the wrapper. Preserve this attribution ambiguity; no standalone Cutadapt 0.6.10 profile or cropping flag is inferred. A 50-base crop differs from minimum-length filtering; the native Trim Galore helper does not perform adapter alignment.",
+        "source_role_census": "docs/literature/cutadapt-study-roles/SOURCE-ROLES.json"
       },
       {
         "tool_id": "fastqc",
@@ -58065,18 +58168,23 @@
       {
         "tool_id": "cutadapt",
         "tool": "Cutadapt",
-        "analysis_role": "Adapter trimming",
+        "analysis_role": "Single-end RNA-seq and paired-end ATAC-seq adapter trimming",
         "evidence_section": "Methods / RNA sequencing",
         "evidence_paragraph_index": 36,
         "matched_text": "Cutadapt",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "2.6",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "0702fc6fbba6f8517bfd5c194c52aea68fb53ff1cc85f0de03c1a6a67b3e86fd",
-        "use_summary": "Adapter trimming.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695660/ (section: Methods / RNA sequencing)"
+        "use_summary": "Trimmed single-end RNA-seq FASTQs and removed Illumina Nextera adapters from paired-end ATAC-seq FASTQs with Cutadapt 2.6, using -q 10 and -m 20 in both assays. FastQC assessed the trimmed reads before assay-specific alignment.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695660/ (section: Methods / RNA sequencing)",
+        "implementation_scope_note": "The ATAC paragraph places superscript reference 86 immediately after the literal version 2.6 in JATS. The fused plain-text string 2.686 is not an executable release.",
+        "source_role_qualification": {
+          "record": "docs/literature/cutadapt-study-roles/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "deeptools",
@@ -60230,18 +60338,23 @@
       {
         "tool_id": "aucell",
         "tool": "AUCell",
-        "analysis_role": "Rank-based gene-set activity scoring",
+        "analysis_role": "Expression scoring of transcription-factor groups across mouse embryonic cell types",
         "evidence_section": "Methods / Single-cell RNA-seq analyses",
         "evidence_paragraph_index": 33,
         "matched_text": "AUCell",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "f2a64fc72770256264e9a6a80e1b75329a60eddd8b7b21103e02ac27570361ca",
-        "use_summary": "Rank-based gene-set activity scoring.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553301/ (section: Methods / Single-cell RNA-seq analyses)"
+        "use_summary": "Using public mouse embryo single-cell expression, the authors ranked genes within cells with AUCell R 1.26.0 and scored previously defined transcription-factor groups plus an ‘other TFs’ group. They z-scored and averaged the activities by cell type for Extended Data Fig. 3c.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553301/ (section: Methods / Single-cell RNA-seq analyses)",
+        "implementation_scope_note": "The named AUCell role measures expression enrichment. Gene-set formation and the rest of the study are outside this scoring role.",
+        "source_role_qualification": {
+          "record": "docs/literature/aucell-study-roles/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "deepstarr",
@@ -62019,18 +62132,23 @@
       {
         "tool_id": "aucell",
         "tool": "AUCell",
-        "analysis_role": "Rank-based gene-set activity scoring",
+        "analysis_role": "Full-dataset regulon scoring in human neuronal culture nuclei",
         "evidence_section": "Methods / snRNA-seq of hNCs / Regulon analysis",
         "evidence_paragraph_index": 53,
         "matched_text": "aucell",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "cfa33e675e1cc5429017fde2cd322a20eb99e38f646df48d1d7d14da9ded2220",
-        "use_summary": "Rank-based gene-set activity scoring.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553309/ (section: Methods / snRNA-seq of hNCs / Regulon analysis)"
+        "use_summary": "The study used pyscenic.aucell to score the inferred transcription-factor regulons across the entire single-nucleus dataset. The preceding pySCENIC 0.12.1 inference used 20,000 sampled nuclei. Scores were averaged by sample and cell type before comparing selected regulons.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553309/ (section: Methods / snRNA-seq of hNCs / Regulon analysis)",
+        "implementation_scope_note": "The 20,000-nucleus sample belongs to network inference, while AUCell scored the full dataset. A separate maturation signature used UCell.",
+        "source_role_qualification": {
+          "record": "docs/literature/aucell-study-roles/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "bcftools",
@@ -63289,18 +63407,23 @@
       {
         "tool_id": "cutadapt",
         "tool": "Cutadapt",
-        "analysis_role": "Adapter trimming",
+        "analysis_role": "Paired-read adapter, primer and quality preprocessing",
         "evidence_section": "Methods / Metagenomic sequencing quality control and taxonomic profiling",
         "evidence_paragraph_index": 43,
         "matched_text": "Cutadapt",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "1.9.1",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "bbe484f755e17cdbf827668e34c9b04a0cc15a44edfadb332f0644443e6abed0",
-        "use_summary": "Adapter trimming.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553305/ (section: Methods / Metagenomic sequencing quality control and taxonomic profiling)"
+        "use_summary": "Cutadapt 1.9.1 removed adapter and primer sequence from paired metagenomic reads and trimmed low-quality 3′ ends. The authors discarded trimmed reads shorter than 50 bases before taxonomic profiling.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553305/ (section: Methods / Metagenomic sequencing quality control and taxonomic profiling)",
+        "implementation_scope_note": "The two read orientations had separate overlap settings and a reported quality threshold of 17. This observation covers read preprocessing. Control-read removal and taxonomic attribution were separate steps.",
+        "source_role_qualification": {
+          "record": "docs/literature/cutadapt-study-roles/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "dndscv",
@@ -69535,7 +69658,8 @@
         "evidence_paragraph_sha256": "f3ebfe9f02f9984a4e359a985d8fa25f40fd98ea4cd51b663b185372a9b04c2c",
         "use_summary": "Trimmed PRO-seq adapters with Cutadapt 1.18 before Bowtie2 2.5.1 alignment and NRSA gene-body analysis.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525197/ (section: Methods / PRO–seq)",
-        "implementation_scope_note": "Adapter sequence and detailed trimming settings are not stated here. Native adapter wrapping uses modern Cutadapt 5.2; published-version and PRO-seq pipeline parity remain unverified."
+        "implementation_scope_note": "Adapter sequence and detailed trimming settings are not stated here. Native adapter wrapping uses modern Cutadapt 5.2; published-version and PRO-seq pipeline parity remain unverified.",
+        "source_role_census": "docs/literature/cutadapt-study-roles/SOURCE-ROLES.json"
       },
       {
         "tool_id": "deseq2",
@@ -74098,18 +74222,23 @@
       {
         "tool_id": "cutadapt",
         "tool": "Cutadapt",
-        "analysis_role": "Adapter trimming",
+        "analysis_role": "FASTQ trimming before alignment for human mRNA sequencing",
         "evidence_section": "Subjects and methods / mRNA sequencing",
         "evidence_paragraph_index": 13,
         "matched_text": "cutadapt",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "1.16",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "3fb761a60d5809b8a1c802984e66785884646986077fe427fb7e08363cb99977",
-        "use_summary": "Adapter trimming.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10806738/ (section: Subjects and methods / mRNA sequencing)"
+        "use_summary": "Trimmed paired-end mRNA-seq FASTQs with Cutadapt 1.16. FastQC evaluated the reads, and reads passing QC were aligned to GRCh38 with STAR before exon counting.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10806738/ (section: Subjects and methods / mRNA sequencing)",
+        "implementation_scope_note": "The authors specify the Cutadapt release but give no adapter sequence, trimming threshold or complete command.",
+        "source_role_qualification": {
+          "record": "docs/literature/cutadapt-study-roles/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "deseq2",
@@ -74469,18 +74598,23 @@
       {
         "tool_id": "cutadapt",
         "tool": "Cutadapt",
-        "analysis_role": "Adapter trimming",
+        "analysis_role": "Trimming of human peripheral-blood methylome FASTQs",
         "evidence_section": "Subjects and methods / Methylome analysis and episignature",
         "evidence_paragraph_index": 19,
         "matched_text": "cutadapt",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "aa438b83247dc4e9027eed95bac31e377950ff29521eac9d6a0c9ea4968b1611",
-        "use_summary": "Adapter trimming.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824617/ (section: Subjects and methods / Methylome analysis and episignature)"
+        "use_summary": "Following FastQC, Cutadapt trimmed raw reads from enzymatic methyl-seq capture libraries. BWA-meth aligned the resulting reads to GRCh38 before duplicate marking and methylation calling.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824617/ (section: Subjects and methods / Methylome analysis and episignature)",
+        "implementation_scope_note": "The cited Cutadapt method is used directly. Its release and trimming parameters are unreported.",
+        "source_role_qualification": {
+          "record": "docs/literature/cutadapt-study-roles/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "fastqc",
@@ -77607,18 +77741,23 @@
       {
         "tool_id": "cutadapt",
         "tool": "Cutadapt",
-        "analysis_role": "Adapter trimming",
+        "analysis_role": "Quality and adapter trimming across human brain RNA-seq cohorts",
         "evidence_section": "Material and methods / Identification and quantification of lncRNAs in the 10 primary brain RNA-seq datasets",
         "evidence_paragraph_index": 7,
         "matched_text": "Cutadapt",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "57dacde3bef40f518dcf82943ea240c821bcfe5559abd396bb04461039f724fd",
-        "use_summary": "Adapter trimming.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824624/ (section: Material and methods / Identification and quantification of lncRNAs in the 10 primary brain RNA-seq datasets)"
+        "use_summary": "After FastQC, Cutadapt removed low-quality bases and adapters in ten primary brain RNA-seq datasets. The processed reads were mapped to hg19 with two-pass STAR and assembled with StringTie for long noncoding RNA identification.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824624/ (section: Material and methods / Identification and quantification of lncRNAs in the 10 primary brain RNA-seq datasets)",
+        "implementation_scope_note": "The alignment and transcript-assembly settings are separate from Cutadapt. The authors give no Cutadapt release, adapter sequences or thresholds.",
+        "source_role_qualification": {
+          "record": "docs/literature/cutadapt-study-roles/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "deseq2",

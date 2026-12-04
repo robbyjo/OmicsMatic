@@ -1,3 +1,17 @@
+# Arriba, AUCell and Cutadapt paper methods
+
+250 papers · 267 validated tool families (54 native, 213 upstream) · 2,710 reviewed observations · 112 pending observations · 194 missing labels.
+
+The three source reviews cover 31 paper–tool observations. Four Cutadapt observations already had an individual review. The 27 additional reviews identify each paper’s input, reported version and use.
+
+**Warnings and required actions**
+
+Check the operation and software version before applying an existing command. Read demultiplexing, adapter trimming and signature scoring can require different parameters across studies.
+
+[Study roles and current implementation status](../../literature/HANDOVER_CURRENT.md)
+
+---
+
 # Stereopy spatial expression conversion
 
 250 papers · 267 validated tool families (54 native, 213 upstream) · 2,683 reviewed observations · 139 pending observations · 194 missing labels.
@@ -1643,7 +1657,7 @@ Nature · 2025-12-17 · [DOI](https://doi.org/10.1038/s41586-025-09890-3) · [Pr
 | Bowtie 2 | Mapped GAM libraries to hg38 with defaults and removed low-quality, nonunique and duplicate alignments. A separate ChIP/CUT&RUN analysis used 2.2.9 defaults. Two further CUT&RUN analyses used local alignment. | Methods / GAM methods and data processing / GAM data sequence alignment |
 | cooltools | Chromosome conformation analysis. | Methods / Compartment analysis |
 | CrossMap | Genome-assembly coordinate conversion with format-specific interval, alignment and variant handling. | Methods / Consensus chromatin-state annotations for H1 and HFFc6 cells |
-| Cutadapt | Adapter trimming. | Methods / Chromatin dataset processing |
+| Cutadapt | Removed adapters from CUT&RUN reads before local Bowtie 2 alignment. The H1 cell CUT&RUN marks were processed this way for the replication initiation-zone analysis. | Methods / Chromatin dataset processing |
 | deepTools | Computed CUT&Run coverage after Cutadapt, local Bowtie2 mapping and SAMtools quality/duplicate/ENCODE-blacklist filtering; HOMER supplied the later1Mb IZ-centered average profiles. | Methods / Chromatin dataset processing |
 | FIMO | Scanned hg38 with FIMO for JASPAR POU2F1-SOX2 MA1962.1 and FOSL1-JUND MA1142.1 sites at P < 1e-5. Selected sites overlapping cell-type-specific Micro-C TAD boundaries with bedtools, then replaced motifs with random sequence for Akita in silico mutagenesis. | Methods / Methods for predicting Hi-C maps from sequence (Akita) |
 | HISAT2 | Mapped H1-cell RNA-seq reads to hg38 with HISAT2 before SAMtools quality filtering and bedtools coverage/signal extraction at initiation zones and random regions. | Methods / IZ integration with chromatin and transcription |
@@ -1666,7 +1680,7 @@ Nature · 2023-12-20 · [DOI](https://doi.org/10.1038/s41586-023-06872-1) · [Pr
 | --- | --- | --- |
 | BEDTools | The authors used bamtobed to extract read coordinates and intersect to count reads in contiguous 50-kb windows in two procedures. | Methods / Single-cell Repli-seq read alignment and quality control filtering |
 | Bowtie 2 | Mapped embryonic reads locally to mm10. A separate GRCm38 analysis used very-sensitive end-to-end paired alignment, retained mapped reads and required concordance with inserts of 10–500 bp. | Methods / Single-cell Repli-seq read alignment and quality control filtering |
-| Cutadapt | Adapter trimming. | Methods / Analysis of public chromatin datasets |
+| Cutadapt | Used Cutadapt 3.4 on both mates of public chromatin sequencing reads, supplying CTGTCTCTTATA and AGATCGGAAGAGC as alternate adapters on each mate and requiring a 20-base minimum length. Trimmed reads were aligned to GRCm38 with Bowtie 2. | Methods / Analysis of public chromatin datasets |
 | DESeq2 | Used DESeq2 1.34.0 to compare ATAC-seq accessibility in 50-kb bins between alpha-amanitin-treated and untreated samples, retaining bins with adjusted P<0.05. The same analysis describes CPM/log-transformed profiles separately. | Methods / Analysis of public chromatin datasets |
 | SAMtools | The first procedure marked duplicates with fixmate, sorting and markdup, then retained properly paired nonduplicate alignments with MAPQ at least 20. A separate procedure used a threshold of 12. | Methods / Single-cell Repli-seq read alignment and quality control filtering |
 
@@ -1848,7 +1862,7 @@ Nature · 2024-12-18 · [DOI](https://doi.org/10.1038/s41586-024-08333-9) · [Pr
 | BEDTools | One-base Micro-C junctions became a genomecov bedGraph. Other analyses excluded blacklist overlaps, extended summits, measured Jaccard similarity, merged labeled peaks, found nearby peaks and extracted foreground and background sequences. | Methods / Bioinformatics / ChIP–seq peak calling |
 | Bowtie 2 | Mapped ChIP-seq, ATAC-seq and MNase-seq to mm9 using the very-sensitive preset and single- or paired-end input appropriate to each library. | Methods / Bioinformatics / Sequencing data processing and alignment |
 | CentriMo | Used CentriMo after MEME/DREME discovery to check whether the enriched motifs were centrally enriched relative to the described background sequences. | Methods / Bioinformatics / Motif discovery |
-| Cutadapt | Adapter trimming. | Methods / Bioinformatics / Sequencing data processing and alignment |
+| Cutadapt | Trimmed embryonic stem-cell H1 ChIP–seq reads and their matched inputs using a specified 3′ adapter and Phred cutoff 30 before mouse-genome alignment. | Methods / Bioinformatics / Sequencing data processing and alignment |
 | deepTools | Generated RPGC1x tracks with bamCoverage,10bp bins and extendReads, excluding chromosomeX from normalization. Used center-referenced10bp matrix bins over±1kb, original region order, missing-as-zero and per-bin sums; plotHeatmap/plotProfile rendered matrices. bigwigCompare subtracted RPGC input from H1 signal. | Methods / Bioinformatics / Gene expression analysis |
 | DESeq2 | Used DESeq2 1.22.2 after excluding genes with zero counts in all samples, estimated size factors and produced regularized-log values. Compared samples with MEFs at 72 h using results with lfcThreshold=1, altHypothesis=greaterAbs and alpha=0.05; transformed values supported exploratory comparisons. | Methods / Bioinformatics / Gene expression analysis |
 | DREME | Discovered short motifs with DREME inside the reported MEME-ChIP workflow, using pipeline options -dreme-e 0.00001 and -dreme-m 20, before positional enrichment and motif comparison. | Methods / Bioinformatics / Motif discovery |
@@ -1911,7 +1925,7 @@ Nature · 2023-12-20 · [DOI](https://doi.org/10.1038/s41586-023-06845-4) · [Pr
 | Bowtie 2 | Mapped adapter-trimmed reads to mm10 with defaults, extending the maximum fragment size to 1,000 bp for ATAC-seq. | Methods / ATAC-seq / ATAC-seq data processing |
 | BWA | BWA aligned trimmed Dip-C libraries before the dip-c package generated haplotype-imputed single-cell contacts. | Methods / Dip-C generation / Dip-C and data preprocessing |
 | Cell Ranger | Demultiplexed multiome data with cellranger-arc mkfastq, built an mm10 reference with extended olfactory-receptor GTF annotations using mkref, and aligned with count. | Methods / Multiome generation / Generation of aligned multiome data |
-| Cutadapt | Adapter trimming. | Methods / ATAC-seq / ATAC-seq data processing |
+| Cutadapt | Removed adapters before STAR alignment of mouse RNA-seq and before Bowtie 2 alignment of ATAC-seq. Cutadapt 1.17 separately trimmed Dip-C reads before BWA alignment and single-cell contact processing. | Methods / ATAC-seq / ATAC-seq data processing |
 | DESeq2 | Used DESeq2-normalized RNA-seq gene counts for expression comparisons and MA plots between control and knockout mice, identifying changes at adjusted P<0.05. Normalized counts also supported gene-expression displays; PCA excluded Olfr genes. | Methods / RNA-seq / RNA-seq data processing and analysis |
 | HOMER | Called mm10 ATAC open-chromatin regions with HOMER region mode, a 150-bp fragment size and 300-bp peak size; generated replicate-merged 1-bp signal tracks normalized to ten million reads, with the reported 4-bp upstream Tn5 shift and paired-end fragment extension. | Methods / ATAC-seq / ATAC-seq data processing |
 | Nextflow | Used the distiller Nextflow pipeline to align Hi-C/HiChIP reads to mm10, retain uniquely mapped reads with MAPQ>30 and remove duplicates, then bin contacts with cooler. The source lists Java8, Nextflow and Docker requirements and pools two to three replicates after individual-replicate comparison. | Methods / In situ Hi-C, liquid Hi-C and H3K27ac HiChIP / In situ Hi-C, liquid Hi-C and HiChIP alignment and data preprocessing |
@@ -2233,7 +2247,7 @@ Nature · 2024-12-11 · [DOI](https://doi.org/10.1038/s41586-024-08314-y) · [Pr
 | BWA | The nf-core ChIP-seq workflow used BWA to align trimmed reads to hg38 and mm10 before duplicate, quality and problematic-region filtering. | Methods / ChIP–seq analysis |
 | Cell Ranger | Counted Perturb-seq GEX, guide and antibody libraries using cellranger count v7.1.0, expect-cells=45000 and chemistry=SC5P-R2; aggr combined counts across wells. | Methods / Perturb-seq analysis |
 | clusterProfiler | Ran GSEA with all human gene sets obtained through msigdbr 7.5.1 in the bulk RNA-seq analysis. | Methods / Bulk RNA-seq analysis |
-| Cutadapt | Adapter trimming. | Methods / Bulk RNA-seq analysis |
+| Cutadapt | Cutadapt 2.10 trimmed adapters from bulk RNA-seq FASTQs before separate seqtk quality trimming and STAR alignment. Cutadapt 1.18 trimmed CUT&RUN FASTQs before Bowtie 2 alignment. | Methods / Bulk RNA-seq analysis |
 | Cytoscape | Network visualization and analysis. | Methods / Bulk RNA-seq analysis |
 | deepTools | Used deepTools3.5.5 computeMatrix scale-regions with3kb upstream/downstream,5kb scaled gene bodies and skipZeros, followed by plotProfile perGroup, on scaled STAT5A ChIP-seq bigWigs and expressed-gene BED regions. | Methods / CUT&RUN and ChIP–seq visualization |
 | DESeq2 | Used DESeq2 1.32.0 for donor-adjusted RNA/ADT pseudobulk perturbation comparisons. Separate uses include bulk RNA-seq with size factors estimated across all samples, CUT&RUN mark differences and size-factor-scaled tracks, and variance stabilization for activation-gene selection before GSVA scoring. | Methods / Perturb-seq analysis |
@@ -2593,7 +2607,7 @@ Nature · 2026-09-02 · [DOI](https://doi.org/10.1038/s41586-026-10981-y) · [Pr
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | BD FACSDiva | FACSAria III sorting of NeuN/RBPMS-positive nuclei for RNA sequencing. | Methods / Human tissue / Nucleus isolation and library preparation |
-| AUCell | Rank-based gene-set activity scoring. | Methods / Human tissue / Analysis of resilient and susceptible RGC subtypes |
+| AUCell | AUCell scored normalized human retinal ganglion-cell pseudobulks by donor and condition, including four vulnerability groups and 27 subtypes. Modules A–E supplied the signatures. The paper also reports AUCell v1.26 for a distinct mouse neuronal bulk RNA-seq excitotoxicity signature across four culture conditions. | Methods / Human tissue / Analysis of resilient and susceptible RGC subtypes |
 | biomaRt | Annotated gene lists with biomaRt2.60.1 in neuronal Cfh-cKO culture RNA-seq analysis. | Methods / Cell culture / RNA-seq analysis of neuronal Cfh-cKO cultures |
 | CellBender | Removed ambient RNA and other background from Cell Ranger count matrices with CellBender 0.3.0 using 150 epochs, false-positive rate 0.01 and learning rate 0.0001. | Methods / Human tissue / Data preprocessing and quality control |
 | Cell Ranger | Generated sample count matrices with Cell Ranger v7.0.1 against human GRCh38-2020-A, including exonic and intronic reads. | Methods / Human tissue / Data preprocessing and quality control |
@@ -2645,11 +2659,11 @@ Nature · 2025-12-03 · [DOI](https://doi.org/10.1038/s41586-025-09807-0) · [Pr
 | StarDist | Invoked H&E and fluorescence StarDist models through bin2cell with 0.1 probability and NMS thresholds. A separate ImageJ plugin segmented DAPI in multiplexed imaging. | Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD |
 | bin2cell | Reconstructed Visium HD lung cells with bin2cell 0.3.2. The study destriped the counts, expanded H&E nuclei by volume ratio, recovered additional cells from a smoothed expression image, then combined bins by joint label. | Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD |
 | Loupe Browser | Removed off-tissue spots before mouse mapping and manually selected human lung HD areas. Passed the exported registration JSON to Space Ranger 3.1.1. | Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD |
-| AUCell | Rank-based gene-set activity scoring. | Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD |
+| AUCell | AUCell 1.28.0 ranked gene expression per cell with AUCell_buildRankings and calculated AUC with AUCell_calcAUC. Signatures came from human MSigDB Hallmark sets and adult lung C8 cell-type signatures. The study averaged the scores by cluster with scuttle for visualization. | Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD |
 | bcl2fastq | Reported bcl2fastq 2.20.0.422 for producing sample FASTQ files in a preprocessing description that also names CASAVA and RTA. | Methods / Bulk RNA sequencing of mice and human-derived neutrophils |
 | BCLConvert | Generated per-sample FASTQs for pooled mouse neutrophil whole-transcriptome and sample-tag libraries sequenced together on a NextSeq 2000 P2 flow cell (60 and 42 template cycles). | Methods / Single-cell transcriptomics on mouse neutrophils / scRNA-seq of sorted tissue neutrophils |
 | chromVAR | Used chromVAR1.28.0 with the BSgenome.Mmusculus.UCSC.mm10 reference to calculate per-cell motif activity scores described as inferred transcription-factor activity from chromatin accessibility. | Methods / Data processing / Transcription factor activity |
-| Cutadapt | Adapter trimming. | Methods / Bulk RNA sequencing of mice and human-derived neutrophils |
+| Cutadapt | Processed mouse and human-derived neutrophil RNA-seq reads with Cutadapt 4.9. The authors report Illumina adapter removal, a mismatch allowance of one per ten bases, five-base overlap and 30-base minimum read length before FastQC and RSEM. | Methods / Bulk RNA sequencing of mice and human-derived neutrophils |
 | DESeq2 | Used DESeq2 1.30.1 with a likelihood-ratio test to find genes changing across experimental conditions in bulk neutrophil RNA-seq. Pairwise comparisons in the same analysis used limma/edgeR separately. | Methods / Bulk RNA sequencing of mice and human-derived neutrophils |
 | edgeR | Count-based differential expression analysis. | Methods / Bulk RNA sequencing of mice and human-derived neutrophils |
 | FastQC | Checked processed neutrophil RNA-seq reads after adapter removal and before mouse or human expression quantification. | Methods / Bulk RNA sequencing of mice and human-derived neutrophils |
@@ -2705,7 +2719,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06819-6) · [Pr
 | Cell Ranger | Used cellranger-arc for multiome processing and sense intronic/exonic RNA UMI matrices. Separately, paired-tag libraries used ARC v2.0.0 mkfastq, ATAC v2.0.0 for DNA and GEX v6.1.2 for RNA, followed by manual barcode pairing. | Methods / 10x multiome sequence data processing and clustering |
 | cemba-data / YAP | Single-cell methylome and chromatin-contact read mapping workflow. | Methods / Data preprocessing / Mapping and quality control of snm3C-seq data |
 | cooltools | Chromosome conformation analysis. | Methods / Domain boundary analysis |
-| Cutadapt | Adapter trimming. | Methods / Data preprocessing / Mapping and quality control of snm3C-seq data |
+| Cutadapt | The cemba-data preprocessing workflow used Cutadapt 2.10 to demultiplex FASTQ reads into individual cells before read QC, mapping, methylome profiles and chromatin contact calling. | Methods / Data preprocessing / Mapping and quality control of snm3C-seq data |
 | DoubletFinder | Single-cell doublet detection. | Methods / 10x multiome sequence data processing and clustering |
 | edgeR | Count-based differential expression analysis. | Methods / Droplet paired-tag / GO enrichment analysis |
 | Enrichr | Gene-set enrichment. | Methods / Droplet paired-tag / GO enrichment analysis |
@@ -2734,7 +2748,7 @@ Nature · 2025-12-03 · [DOI](https://doi.org/10.1038/s41586-025-09794-2) · [Pr
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | bcl2fastq | Demultiplexed Illumina libraries with bcl2fastq2 2.20.0 before processing the resulting reads with fastp. | Methods / Short-read metagenomic library preparation, sequencing and processing |
-| Cutadapt | Adapter trimming. | Methods / Bacterial and eukaryotic rRNA gene operon library preparation, sequencing and processing |
+| Cutadapt | After PacBio barcode processing with Lima, Cutadapt 3.4 oriented community rRNA operon reads, removed primers and filtered by length. The authors also used it in scripts that trimmed bacterial and eukaryotic marker-gene fragments before community profiling. | Methods / Bacterial and eukaryotic rRNA gene operon library preparation, sequencing and processing |
 | DIAMOND | Searched predicted proteins against curated NarG/NxrA and AmoA/PmoA protein sets using DIAMOND2.1.8 with a reported score cutoff of100, before alignment-score-ratio selection of true-positive sequences and construction of GraftM search packages. | Methods / Gene-centric investigation of short-read metagenomes |
 | fastp | Preprocessed paired-end short-read metagenomes with fastp 0.23.2, including PE adapter detection, overlap correction, right-side quality cutting, quality/length filtering and deduplication. | Methods / Short-read metagenomic library preparation, sequencing and processing |
 | Guppy | Used super-accurate Guppy 5.0.11 for GridION amplicon reads. A separate UMI consensus workflow produced the downstream consensus sequences. | Methods / Nearly full-length bacterial 16S rRNA gene amplicon library preparation, sequencing and processing |
@@ -2801,7 +2815,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06817-8) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| AUCell | Rank-based gene-set activity scoring. | Methods / snRNA-seq / SCENIC |
+| AUCell | The study used SCENIC’s aucell step to score motif-pruned transcription-factor regulons in individual PONS- and MED-enriched spinal-projecting neurons, starting from a merged Seurat count matrix. It averaged and scaled regulon activity within clusters for visualization. | Methods / snRNA-seq / SCENIC |
 | CellBender | Removed ambient RNA from each snRNA-seq sample with CellBender 0.2.1 remove-background using reported default parameters, before merging and downstream Seurat processing. | Methods / snRNA-seq / snRNA-seq preprocessing, quality control and removal of second-order nuclei |
 | Cell Ranger | Aligned snRNA-seq to mm10-2020-A with CellRanger v6.1.2. Built separate GFP or mScarlet custom references with v5.0.1 mkref and used v6.1.2 in the reported 10x cloud workflow to detect reporter transcripts. | Methods / snRNA-seq / cDNA amplification and library construction |
 | cisTarget | Used SCENIC grn, ctx with nes_threshold2.5 and min_genes10, then aucell for SPN regulon activity; downloaded mouse TF resources and the v9 mouse motif-annotation collection from cisTarget resources. | Methods / snRNA-seq / SCENIC |
@@ -2906,7 +2920,7 @@ Nature · 2025-12-01 · [DOI](https://doi.org/10.1038/s41586-025-09932-w) · [Pr
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | BD FACSDiva | FACSymphony A5 acquisition for phenotypic and peptide-HLA tetramer cytometry. | Methods / Phenotypic cytometry |
-| AUCell | Rank-based gene-set activity scoring. | Methods / Single-cell multiomics |
+| AUCell | The study used AUCell on host single-cell expression to quantify metabolic, immune-response and follicular CD8 T-cell signatures. It used bubble or violin plots to compare signatures across clusters; Fig. 4k presents the follicular signature. | Methods / Single-cell multiomics |
 | bcl2fastq | Reported bcl2fastq upstream of Cell Ranger multi processing for GEX, antibody-capture and VDJ libraries. | Methods / Single-cell multiomics |
 | Cell Ranger | Used Cell Ranger multi v9.0.0 with GEX GRCh38-2020-A and VDJ GRCh38-alts-ensembl-5.0.0 references for GEX, antibody capture and TCR libraries; surface/hashtag barcodes were Antibody Capture features. | Methods / Single-cell multiomics |
 | Seurat | Single-cell QC, normalization, integration, clustering or annotation. | Methods / Single-cell multiomics |
@@ -3014,7 +3028,7 @@ Nature · 2023-12-06 · [DOI](https://doi.org/10.1038/s41586-023-06806-x) · [Pr
 | --- | --- | --- |
 | ilastik | The authors trained an ilastik pixel classifier to identify expressed genes on RNA-ISH images. They counted dual-positive pixels and divided by the number positive for the conditioning gene. | Methods / RNA-ISH colocalization analysis |
 | VisiumStitcher | Aligned the peripheral capture areas to the central image, applied exported affine transforms to spot positions, kept spots in overlapping regions and assembled one AnnData object. | Main |
-| AUCell | Rank-based gene-set activity scoring. | Methods / Regulon analysis of transcription factors |
+| AUCell | In the pySCENIC 0.10.3 workflow, the authors filtered expression by cell cluster, inferred coexpression modules and assessed motif enrichment before quantifying regulon activity with pyscenic aucell. | Methods / Regulon analysis of transcription factors |
 | cell2location | Spatial cell-type deconvolution. | Methods / Deconvolution of human Visium data using cell2location |
 | CellPhoneDB | Used CellPhoneDB.org2.1.4 separately for development-stage-matched scRNA-seq datasets; stage-matched Visium data checked spatial distance and expression patterns of ligand–receptor interactions significant atP<0.05. | Methods / Cell–cell communication analysis of human scRNA-seq data |
 | Cell Ranger | Aligned and quantified droplet scRNA-seq using Cell Ranger v3.0.2 with human GRCh38-3.0.0 or mouse mm10-2020-A references. | Methods / Alignment, quantification and quality control of scRNA-seq data |
@@ -3224,8 +3238,8 @@ Nature Genetics · 2024-11-25 · [DOI](https://doi.org/10.1038/s41588-024-01999-
 | BD FACSDiva | Named in the code-availability software list; no local FACSDiva analysis step is specified there. | Code availability |
 | BWA | The Burrows–Wheeler alignment algorithm mapped paired-end Strand-seq reads to GRCh38 before duplicate marking and structural variant analysis. The code-availability section identifies BWA 0.7.15. | Methods / Strand-seq-based structural variant discovery |
 | SAMtools | The authors listed SAMtools 1.3.1 twice among the software used. Neither occurrence identifies a SAMtools operation. | Code availability |
-| Arriba | RNA-seq gene-fusion detection. | Methods / Fusion transcript detection from bulk RNA-seq |
-| AUCell | Rank-based gene-set activity scoring. | Methods / scNOVA–CITE workflow / Molecular phenotype analysis in gene sets |
+| Arriba | Demultiplexed per-sample FASTQ reads were aligned to GRCh38 with chimeric detection and two-pass STAR 2.5.3a. Arriba 1.2.0 processed Aligned.out.bam with the separate Chimeric.out.sam to produce the predictions that passed its filters. | Methods / Fusion transcript detection from bulk RNA-seq |
+| AUCell | The scNOVA–CITE analysis used AUCell with default parameters to calculate MSigDB Hallmark signature scores between subclones. The code-availability list reports the literal AUCell version 1.2.2.0. | Methods / scNOVA–CITE workflow / Molecular phenotype analysis in gene sets |
 | Cell Ranger | Aligned CITE-seq reads to GRCh38, distinguished cells from background and generated a unified gene-expression/cell-surface-protein feature-barcode matrix with Cell Ranger v6.0. | Methods / CITE-seq data pre-processing and integration |
 | clusterProfiler | Used enricher hypergeometric overrepresentation to test Hallmark overlap with genes differentially expressed between subclones, controlling FDR at 0.05. | Methods / scNOVA–CITE workflow / Molecular phenotype analysis in gene sets |
 | DESeq2 | Listed DESeq2 among software used in Code availability for the complex-karyotype AML single-cell multiomics study. The checked main-text Methods and eight retained author R Markdown scripts do not establish a particular DESeq2 analysis call. | Code availability |
@@ -3365,7 +3379,7 @@ Nature Genetics · 2023-12-04 · [DOI](https://doi.org/10.1038/s41588-023-01561-
 | --- | --- | --- |
 | BD FACSDiva | SORP FACSAria instrument-associated live/singlet fluorescence analysis in overexpression experiments. | Methods / Generation of Exosc10-overexpressing SUDHL10 cells |
 | AlphaFold | Used predicted protein structures in the study's structural analysis. | Main / DHL-specific mutations occur within SE-embedded promoters / PAX5/ZCCHC7 alterations affect pre-rRNA processing |
-| Arriba | RNA-seq gene-fusion detection. | Methods / Additional software used |
+| Arriba | The authors mapped RNA-seq with STAR 2.7.3a, called RNA-supported fusions using Arriba 2.3.0, and checked them in IGV. Extended Data Fig. 7b reports PVT1–ZCCHC7 in SUDHL6 and CD274–ZCCHC7 in RCK8. Panel c describes three primary DLBCL RNA-supported rearrangements. | Methods / Additional software used |
 | BEDTools | The authors assigned genome annotation to BEDTools among the tools used in their RNA-seq analysis. | Methods / Additional software used |
 | BWA | BWA mapped cleaned whole-genome reads to hg38. SAMtools then sorted the alignments by coordinate. | Methods / Preprocessing of WGS data |
 | clusterProfiler | Used clusterProfiler for gene set enrichment analysis in the study’s additional-software workflow. | Methods / Additional software used |
@@ -3418,7 +3432,7 @@ Nature Genetics · 2025-12-08 · [DOI](https://doi.org/10.1038/s41588-025-02431-
 | AlphaMissense | Compared AlphaMissense scores with FGFR functional enrichment. The scores correlated negatively with depleted variants and only weakly positively with enriched variants. | Results / Prediction scores are insufficient to classify FGFR mutations |
 | REVEL | Compared REVEL scores with median enrichment in the FGFR functional screen. Enriched variants showed only a weak positive correlation with the score. | Results / Prediction scores are insufficient to classify FGFR mutations |
 | BWA | The authors used Galaxy’s BWA-MEM mapping step to align trimmed sequencing reads to the corresponding wild-type FGFR reference segment. | Methods / NGS analysis |
-| Cutadapt | Adapter trimming. | Methods / NGS analysis |
+| Cutadapt | When human FGFR targets shared an index, the authors used Cutadapt to split the merged reads according to custom target adapters. Matched sequences were kept intact and each adapter group was written to a separate file before mapping. | Methods / NGS analysis |
 | FastQC | Reviewed each sample from one sequencing run in Galaxy before trimming forward reads and merging the pairs. | Methods / NGS analysis |
 | FLASH | In the Galaxy NGS workflow, applied Trimmomatic HEADCROP 10 to the forward read only, then merged that trimmed forward read and the reverse read using FLASH with minimum overlap 10, maximum overlap 200 and maximum mismatch density 0.25. Cutadapt demultiplexing, BWA-MEM mapping, Samtools formatting and custom R/Excel variant-frequency/enrichment calculations followed. | Methods / NGS analysis |
 | SAMtools | SAMtools calmd represented reference-matching bases as equals signs. The resulting BAM alignments were exported to SAM with view for later R analysis. | Methods / NGS analysis |
@@ -3601,7 +3615,7 @@ Nature Genetics · 2025-11-24 · [DOI](https://doi.org/10.1038/s41588-025-02407-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| AUCell | Rank-based gene-set activity scoring. | Methods / Computational analysis / Analysis of GRNs |
+| AUCell | The human liver study used pyscenic aucell with default parameters within pySCENIC 0.12.1. It scored motif-pruned regulon activity per cell following sampling by broad cell type. It subsequently compared regulons and computed cell-type specificity. | Methods / Computational analysis / Analysis of GRNs |
 | cell2location | Spatial cell-type deconvolution. | Methods / Computational analysis / Spatial mapping of cell types in Visium ST using cell2location |
 | CellChat | Used CellChat2.1.2 ligand-receptor communication inference to supply unique interactions/flows for downstream FlowSig0.1.2 analysis. | Methods / Computational analysis / Identifying differentially flowing signal variables |
 | CellPhoneDB | Used CellPhoneDB5.0.0 for scRNA-seq cluster interactions, requiring all interaction members in at least10% of relevant cells and permuting cell-cluster labels1000times to assess cell-type specificity of ligand–receptor expression means. Visualized pairs atP≤0.01 with CCplotR; spatial communication used COMMOT separately. | Methods / Computational analysis / Cell–cell interaction analysis |
@@ -3909,7 +3923,7 @@ Nature Genetics · 2025-11-18 · [DOI](https://doi.org/10.1038/s41588-025-02404-
 | --- | --- | --- |
 | BEDTools | The authors excluded alignments overlapping rRNA and tRNA loci, including UCSC annotations in their second processing description. | Methods / Processing of RNA-seq data |
 | BWA-MEME | Aligned EU-seq reads to mm10 with BWA-MEME 1.0.4 and soft clipping of supplementary alignments. Subsequently filtered mapping quality below 10 with SAMtools, removed rRNA/tRNA overlaps with BEDTools and counted gene-body reads with HTSeq. | Methods / Processing of EU-seq data |
-| Cutadapt | Adapter trimming. | Methods / Processing of RNA-seq data |
+| Cutadapt | Trimmed adapters from downloaded RNA-seq reads in the CTCF/cohesin study before STAR mapping and subsequent exclusion of tRNA and rRNA mappings. | Methods / Processing of RNA-seq data |
 | deepTools | Used deepTools with UCSC bigWigMerge to generate gene-track bigWigs using scaling factors obtained from sense-transcript DESeq2 analysis. | Methods / Processing of EU-seq data |
 | DESeq2 | Used DESeq2 default median-abundance size factors and fold-change results for EU-seq, then subtracted the median fold change of expressed genes. Also normalized 12 replicates before matched treated/control ratios, log2 conversion, median adjustment and averaging over time points; size factors scaled genome-browser tracks. | Methods / Processing of EU-seq data |
 | Revvity Harmony | Harmony 4.8 quantified microscopy images from a Phenix screening microscope. The pipeline included background correction, nuclear segmentation and image measurements. | Methods / Microscopy and image-based cytometry |
@@ -3977,7 +3991,7 @@ Nature Genetics · 2026-09-08 · [DOI](https://doi.org/10.1038/s41588-026-02737-
 | --- | --- | --- |
 | StarDist | Segmented male and female adrenal Visium HD H&E images at 0.5 microns per pixel with bin2cell 0.3.0 and the 2D_versatile_he model. The archived notebook sets probability to 0.01 and uses the model's NMS default. | Methods / High-resolution spatial transcriptomics (10x Visium HD) of mouse adrenal glands |
 | bin2cell | Expanded nuclei on both adrenal slides with bin2cell 0.3.0. The accompanying R notebook joined the expanded labels by barcode and sample, summed the original Spatial.002um counts by cell and averaged the original x and y coordinates. | Methods / High-resolution spatial transcriptomics (10x Visium HD) of mouse adrenal glands |
-| AUCell | Rank-based gene-set activity scoring. | Methods / Cycling cell identification in high-resolution spatial transcriptomics data |
+| AUCell | AUCell 1.24.0 ranked spatial expression, calculated AUC for adrenal cell-cycle signatures and assigned cycling observations by thresholding. The authors set aucMaxRank to 2,600 for Stereo-seq and 850 for Visium HD, then used AUCell_exploreThresholds with thrP 0.01 and assignCells enabled. | Methods / Cycling cell identification in high-resolution spatial transcriptomics data |
 | biomaRt | Used biomaRt when excluding mitochondrial,ribosomal and X/Y chromosome genes from the sexual-dimorphism pathway analysis. | Methods / Sexual dimorphism analysis |
 | clusterProfiler | Extended sexual-dimorphism GSEA to KEGG and WikiPathways with clusterProfiler 4.6.2 and DOSE 3.24.2, excluding mitochondrial, ribosomal and X/Y chromosome genes. | Methods / Sexual dimorphism analysis |
 | DOSE | Used DOSE together with clusterProfiler to extend sexual-dimorphism GSEA to KEGG and WikiPathways after excluding mitochondrial, ribosomal and X/Y chromosome genes. | Methods / Sexual dimorphism analysis |
@@ -4298,7 +4312,7 @@ Nature Genetics · 2025-11-05 · [DOI](https://doi.org/10.1038/s41588-025-02388-
 | Bowtie 2 | Aligned trimmed ATAC-seq reads to GRCh38decoy using very-sensitive mode and selected uniquely mapped alignments. | Methods / ATAC-seq data processing |
 | BWA | BWA-MEM aligned trimmed ChIP-seq reads to hg38 for the study’s chromatin analyses. | Methods / ChIP–seq data analyses |
 | ChIPseeker | Annotated ATAC-seq peaks with ChIPseeker using hg38 GENCODE version 30 annotations after the reported alignment, filtering, peak-calling and DESeq2 workflow. | Methods / ATAC-seq data processing |
-| Cutadapt | Adapter trimming. | Methods / RNA sequencing |
+| Cutadapt | Trimmed single-end RNA-seq FASTQs and removed Illumina Nextera adapters from paired-end ATAC-seq FASTQs with Cutadapt 2.6, using -q 10 and -m 20 in both assays. FastQC assessed the trimmed reads before assay-specific alignment. | Methods / RNA sequencing |
 | deepTools | Used deepTools3.5.4 bamCoverage with RPGC for ChIP-seq and computeMatrix/plotHeatmap around genomic features. Separate ATAC preprocessing used alignmentSieve ATACshift in deepTools3.3.2, applying+4/-5 read-start shifts. | Methods / ChIP–seq data analyses |
 | DESeq2 | Used DESeq2 Wald statistics to rank genes for fgsea, and separately fit RNA-seq PTGES3 knockdown/control and ATAC-seq accessible-region differences, applying adjusted P<0.05 and absolute log2FC>1 selection. | Methods / STRING and gene set enrichment analysis |
 | FastQC | Evaluated trimming and overall read quality after Cutadapt in both RNA-seq and ATAC-seq libraries. | Methods / RNA sequencing |
@@ -4405,7 +4419,7 @@ Nature genetics · 2026-08-25 · [DOI](https://doi.org/10.1038/s41588-026-02729-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| AUCell | Rank-based gene-set activity scoring. | Methods / Single-cell RNA-seq analyses |
+| AUCell | Using public mouse embryo single-cell expression, the authors ranked genes within cells with AUCell R 1.26.0 and scored previously defined transcription-factor groups plus an ‘other TFs’ group. They z-scored and averaged the activities by cell type for Extended Data Fig. 3c. | Methods / Single-cell RNA-seq analyses |
 | DeepSTARR | Predicted log2(mean ATAC treatment-pileup signal+1) from 1001-base one-hot sequences using a modified DeepSTARR CNN, duplicate runs and three held-out folds. | Methods / Sequence-to-accessibility models / Model architecture and training. |
 | MACS | Called mouse embryo ATAC peaks per biological replicate and on merged reads using MACS2 2.2.5 with BAM, mouse genome shortcut, no model, shift -100, extension 200 and keep-all duplicates. Retained peaks supported in both replicates and merged data; used treatment pileup for region-mean accessibility targets. | Methods / Processing of ATAC-seq chromatin accessibility data / Peak calling. |
 | SAMtools | The authors merged previously mapped day-11.5 mouse ATAC-seq biological replicates and called peaks on both individual and pooled alignments. | Methods / Processing of ATAC-seq chromatin accessibility data / Peak calling. |
@@ -4516,7 +4530,7 @@ Nature Genetics · 2026-08-14 · [DOI](https://doi.org/10.1038/s41588-026-02709-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| AUCell | Rank-based gene-set activity scoring. | Methods / snRNA-seq of hNCs / Regulon analysis |
+| AUCell | The study used pyscenic.aucell to score the inferred transcription-factor regulons across the entire single-nucleus dataset. The preceding pySCENIC 0.12.1 inference used 20,000 sampled nuclei. Scores were averaged by sample and cell type before comparing selected regulons. | Methods / snRNA-seq of hNCs / Regulon analysis |
 | BCFtools | Converted multiallelic sites to biallelic variants and left-aligned them with BCFtools 1.10 before downstream filtering and VEP annotation. | Methods / WES data |
 | CellChat | Used CellChat2.2.0 with CellChatDB.human excluding non-protein signaling. Replicates were pooled within each condition for default overexpression/communication inference, min.samples3/min.cells10 communication filtering, pathways and incoming/outgoing strengths. Strength differences above0.25 were followed by separate per-sample inference and Wilcoxon comparisons across conditions. | Methods / snRNA-seq of hNCs / Cell–cell communication |
 | Cell Ranger | Processed four multiplexed nuclei libraries using Cell Ranger multi in Multiplex Flex mode with GRCh38-2024-A and the v1.1.0_GRCh38-2024-A human probe set. | Methods / snRNA-seq of hNCs / snRNA-seq data preprocessing and annotation |
@@ -4576,7 +4590,7 @@ Nature Genetics · 2026-08-10 · [DOI](https://doi.org/10.1038/s41588-026-02692-
 | Bowtie 2 | Identified sequencing-control reads with a fast-local reference alignment and removed them before downstream processing. | Methods / Metagenomic sequencing quality control and taxonomic profiling |
 | BWA | BWA-MEM mapped paired-end reads to GRCh37 before somatic mutation analysis. | Methods / Mutation calling |
 | CIBERSORT | Cell-type deconvolution. | Methods / Decomposition of tumor immune environments |
-| Cutadapt | Adapter trimming. | Methods / Metagenomic sequencing quality control and taxonomic profiling |
+| Cutadapt | Cutadapt 1.9.1 removed adapter and primer sequence from paired metagenomic reads and trimmed low-quality 3′ ends. The authors discarded trimmed reads shorter than 50 bases before taxonomic profiling. | Methods / Metagenomic sequencing quality control and taxonomic profiling |
 | dndscv | Used dNdScv alongside activation-bias and inactivation-bias methods to find significantly mutated genes, admitting a gene if any method yielded q<0.1. | Methods / Significantly mutated gene analysis |
 | HTSeq | Used HTSeq to quantify gene-level read counts against a UCSC human transcriptome reference after STAR alignment to GRCh37/hg19. Described strand-aware FPKM calculation and Wilcoxon differential testing separately. | Methods / Transcriptome sequencing (RNA-seq) |
 | SAMtools | The authors generated pileups after removing coordinate-duplicate read pairs, then applied separate somatic mutation criteria. | Methods / Mutation calling |
@@ -5061,7 +5075,7 @@ American Journal of Human Genetics · 2023-12-22 · [DOI](https://doi.org/10.101
 | REVEL | Reported REVEL among five in silico approaches that predicted pathogenicity for the recurrent MAX p.Arg60Gln variant. | Results / Identification of the recurrent MAX p.Arg60Gln de novo variant in two independent datasets |
 | PolyPhen-2 | Reported a pathogenicity prediction for the recurrent de novo MAX p.Arg60Gln variant from PolyPhen2. All five assessments in Figure 1C were concordant. | Results / Identification of the recurrent MAX p.Arg60Gln de novo variant in two independent datasets |
 | SIFT | Reported a pathogenicity prediction for the recurrent de novo MAX p.Arg60Gln variant from SIFT. All five assessments in Figure 1C were concordant. | Results / Identification of the recurrent MAX p.Arg60Gln de novo variant in two independent datasets |
-| Cutadapt | Adapter trimming. | Subjects and methods / mRNA sequencing |
+| Cutadapt | Trimmed paired-end mRNA-seq FASTQs with Cutadapt 1.16. FastQC evaluated the reads, and reads passing QC were aligned to GRCh38 with STAR before exon counting. | Subjects and methods / mRNA sequencing |
 | DESeq2 | Used DESeq2 on Rsubread gene/exon read counts for wild-type versus MAX Arg60Gln transcriptome comparisons. The results describe filtering genes with fewer than five reads in all samples, retaining 20,868 genes and selecting adjusted P<0.05. | Subjects and methods / mRNA sequencing |
 | FastQC | Checked cutadapt-trimmed mRNA-seq FASTQ files before aligning reads passing quality control. | Subjects and methods / mRNA sequencing |
 | PyMOL | Used explicitly open-source PyMOL v1.7.6.0 for molecular modelling/rendering of a c-Myc/Max heterodimer,choosing a Gln60 rotamer and manually setting K392 chi1-chi4 to gauche+,trans,gauche-,trans. | Subjects and methods / Molecular modeling |
@@ -5088,7 +5102,7 @@ American Journal of Human Genetics · 2025-12-29 · [DOI](https://doi.org/10.101
 | --- | --- | --- |
 | BWA-meth | BWA-meth mapped trimmed blood methylome reads to GRCh38. Picard marked duplicates and MethylDackel subsequently extracted methylation calls. | Subjects and methods / Methylome analysis and episignature |
 | CADD | Variant deleteriousness annotation. | Subjects and methods / In silico prediction |
-| Cutadapt | Adapter trimming. | Subjects and methods / Methylome analysis and episignature |
+| Cutadapt | Following FastQC, Cutadapt trimmed raw reads from enzymatic methyl-seq capture libraries. BWA-meth aligned the resulting reads to GRCh38 before duplicate marking and methylation calling. | Subjects and methods / Methylome analysis and episignature |
 | FastQC | Inspected raw methylome sequencing reads before cutadapt trimming and bisulfite-aware alignment. | Subjects and methods / Methylome analysis and episignature |
 | Picard | Marked duplicates using MarkDuplicates on human bisulfite alignments before methylation calling. | Subjects and methods / Methylome analysis and episignature |
 | REVEL | Assessed missense variants with REVEL as one of five prediction tools, using published deleteriousness cutoffs and reporting the results in Table S2. | Subjects and methods / In silico prediction |
@@ -5254,7 +5268,7 @@ American Journal of Human Genetics · 2025-12-16 · [DOI](https://doi.org/10.101
 | CIRI2 | Used CIRI2-reported back-splice junction counts for circRNA quantification in the single-end MSBB cohort. | Material and methods / Identification and quantification of circRNAs in the 10 primary brain RNA-seq datasets |
 | CIRIquant | Constructed pseudo-circular circRNA references and realigned RNA-seq through HISAT2 for CIRIquant circRNA expression and circular-to-linear ratios. | Material and methods / Identification and quantification of circRNAs in the 10 primary brain RNA-seq datasets |
 | coloc | Shared-signal colocalization analysis. | Material and methods / Integrative analysis of GWAS and eQTL data |
-| Cutadapt | Adapter trimming. | Material and methods / Identification and quantification of lncRNAs in the 10 primary brain RNA-seq datasets |
+| Cutadapt | After FastQC, Cutadapt removed low-quality bases and adapters in ten primary brain RNA-seq datasets. The processed reads were mapped to hg19 with two-pass STAR and assembled with StringTie for long noncoding RNA identification. | Material and methods / Identification and quantification of lncRNAs in the 10 primary brain RNA-seq datasets |
 | DESeq2 | Used DESeq2 for lncRNA, circRNA and protein-coding gene differences in schizophrenia/control organoids and neuronal/nonneuronal populations. lncRNA/protein-coding filters used TPM>0.1 and more than six reads in at least 20% of samples; BH-adjusted P<0.05 selected differences. | Material and methods / Differential gene expression analysis |
 | edgeR | Count-based differential expression analysis. | Material and methods / eQTL mapping analysis |
 | FastQC | Assessed raw reads from the ten primary brain RNA-seq datasets before removing adapters and low-quality bases for lncRNA analysis. | Material and methods / Identification and quantification of lncRNAs in the 10 primary brain RNA-seq datasets |

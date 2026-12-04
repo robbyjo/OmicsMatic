@@ -1,3 +1,17 @@
+# Arriba, AUCell and Cutadapt paper methods
+
+250 papers · 267 validated tool families (54 native, 213 upstream) · 2,710 reviewed observations · 112 pending observations · 194 missing labels.
+
+The three source reviews cover 31 paper–tool observations. Four Cutadapt observations already had an individual review. The 27 additional reviews identify each paper’s input, reported version and use.
+
+**Warnings and required actions**
+
+Check the operation and software version before applying an existing command. Read demultiplexing, adapter trimming and signature scoring can require different parameters across studies.
+
+[Study roles and current implementation status](../../literature/HANDOVER_CURRENT.md)
+
+---
+
 # Stereopy spatial expression conversion
 
 250 papers · 267 validated tool families (54 native, 213 upstream) · 2,683 reviewed observations · 139 pending observations · 194 missing labels.

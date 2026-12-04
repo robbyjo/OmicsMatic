@@ -1,0 +1,26 @@
+{
+  "date_utc": "2026-12-04T20:08:56.227218+00:00",
+  "removed": [
+    {
+      "path": "/tmp/omicsmatic-arriba-ck397/reads/ERR13632337_1.fastq.part",
+      "bytes": 37127745
+    },
+    {
+      "path": "/tmp/omicsmatic-arriba-ck397/reads/ERR13632337_2.fastq.part",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/omicsmatic-arriba-edgren/supplements.zip",
+      "bytes": 0
+    }
+  ],
+  "logical_bytes": 37127745,
+  "available_before": 1625008529408,
+  "available_after": 1625045364736,
+  "observed_free_change": 36835328,
+  "checks": "Stable explicitly named user-owned regular files. Exclusive kernel write lease acquired on each file, excluding other opens, immediately before unlink. Source archives verified in GCS. Complete FASTQs and active analyses preserved.",
+  "restore": [
+    "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/arriba/human-cancer-v1/reads/ERR13632337.sra#1796414064062479' 'reads/ERR13632337.sra'",
+    "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/arriba/human-cancer-v1/edgren-S8.pdf#1796414377825001' 'edgren-S8.pdf'"
+  ]
+}

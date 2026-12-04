@@ -1,0 +1,517 @@
+{
+  "checked_papers": 250,
+  "baseline": "9a34ccff95def94dfcc38d1407f56d9fd9f7f799",
+  "pending_review_ids": [
+    "P003",
+    "P004",
+    "P013",
+    "P016",
+    "P032",
+    "P051",
+    "P053",
+    "P054",
+    "P091",
+    "P113",
+    "P133",
+    "P148",
+    "P172",
+    "P174",
+    "P183"
+  ],
+  "prior_review_ids": [
+    "P001",
+    "P061",
+    "P122",
+    "P163"
+  ],
+  "roles": {
+    "cutadapt": {
+      "P001": {
+        "role": "Adapter trimming",
+        "version_reported": "1.4.2",
+        "use_summary": "Removed adapter sequence from demultiplexed ribosome-profiling reads using Cutadapt 1.4.2, before the separate fixed-base trimming step.",
+        "scope": "The new adapter pins Cutadapt 5.2; published 1.4.2 defaults/options are not asserted equivalent. Read layout and adapter sequence must be supplied.",
+        "review_disposition": "prior_review_preserved",
+        "primary_paragraph_index": 37,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 37,
+            "section": "Methods / Data analysis / Data processing",
+            "paragraph_sha256": "df3d72bc2d6e44af77f188c72cd7596bbd36b4b82ef9f6c48136b516b9454bbd",
+            "matched_text": "Cutadapt"
+          }
+        ],
+        "doi": "10.1038/s41586-025-10058-2",
+        "pmcid": "PMC13043293",
+        "xml_sha256": "645d5c15b9ceea344d5be2d58a19ccbc7466093b40c8fdfef9d4ac9ebad1f076"
+      },
+      "P003": {
+        "role": "Adapter trimming for human CUT&RUN chromatin profiles",
+        "version_reported": null,
+        "use_summary": "Removed adapters from CUT&RUN reads before local Bowtie 2 alignment. The H1 cell CUT&RUN marks were processed this way for the replication initiation-zone analysis.",
+        "scope": "The two passages describe the same processing sequence. SAMtools performed downstream filtering and deepTools computed coverage. Adapter identities and Cutadapt settings are unreported.",
+        "review_disposition": "new_semantic_review",
+        "primary_paragraph_index": 147,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 147,
+            "section": "Methods / Chromatin dataset processing",
+            "paragraph_sha256": "59e0974ce84fa4756e55758e0cb98349cec4def2996acfed153cafca2db4a347",
+            "matched_text": "cutadapt"
+          },
+          {
+            "paragraph_index": 148,
+            "section": "Methods / IZ integration with chromatin and transcription",
+            "paragraph_sha256": "e7fedabbe565ad8ad84cc39f127cc54851d3ef44275178a71a0c2809118656c2",
+            "matched_text": "cutadapt"
+          }
+        ],
+        "doi": "10.1038/s41586-025-09890-3",
+        "pmcid": "PMC12804090",
+        "xml_sha256": "ba8bdba91bac062550a30b47fa2f0dba8a5caef915fedf15ee341d4c5bda6370"
+      },
+      "P004": {
+        "role": "Paired-end adapter trimming of reanalyzed mouse chromatin datasets",
+        "version_reported": "3.4",
+        "use_summary": "Used Cutadapt 3.4 on both mates of public chromatin sequencing reads, supplying CTGTCTCTTATA and AGATCGGAAGAGC as alternate adapters on each mate and requiring a 20-base minimum length. Trimmed reads were aligned to GRCm38 with Bowtie 2.",
+        "scope": "The recipe repeats -a and -A. A workflow accepting only one adapter per mate cannot represent the full reported adapter set.",
+        "review_disposition": "new_semantic_review",
+        "primary_paragraph_index": 37,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 37,
+            "section": "Methods / Analysis of public chromatin datasets",
+            "paragraph_sha256": "d753c2907f7844e55b52c90dfc48eae362c057d65d545cc56bbb360b434f84e4",
+            "matched_text": "cutadapt"
+          }
+        ],
+        "doi": "10.1038/s41586-023-06872-1",
+        "pmcid": "PMC10781638",
+        "xml_sha256": "4ecc5a42095be0ab3723128d5bf6bf892f2171c86abec4835ea0aa7bf64b6bfb"
+      },
+      "P013": {
+        "role": "Adapter and quality trimming of H1 ChIP–seq and input reads",
+        "version_reported": null,
+        "use_summary": "Trimmed embryonic stem-cell H1 ChIP–seq reads and their matched inputs using a specified 3′ adapter and Phred cutoff 30 before mouse-genome alignment.",
+        "scope": "The Methods give the -a adapter and -q 30 arguments. The nearby citation number 66 is a bibliography reference. The Cutadapt version is unreported.",
+        "review_disposition": "new_semantic_review",
+        "primary_paragraph_index": 90,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 90,
+            "section": "Methods / Bioinformatics / Sequencing data processing and alignment",
+            "paragraph_sha256": "456abcca889769750470a055baca7c879545c935d36afb1f689d6e69c8d89585",
+            "matched_text": "Cutadapt"
+          }
+        ],
+        "doi": "10.1038/s41586-024-08333-9",
+        "pmcid": "PMC11798873",
+        "xml_sha256": "4787955e5434581fd5843e30b9ebacc89fb4cac5b4021de23d36ddfdd0d91eda"
+      },
+      "P016": {
+        "role": "RNA-seq, ATAC-seq and Dip-C read preprocessing",
+        "version_reported": "1.17 (Dip-C only)",
+        "use_summary": "Removed adapters before STAR alignment of mouse RNA-seq and before Bowtie 2 alignment of ATAC-seq. Cutadapt 1.17 separately trimmed Dip-C reads before BWA alignment and single-cell contact processing.",
+        "scope": "Only the Dip-C paragraph gives a Cutadapt version. The ATAC insert-size and RNA mapping-quality settings belong to downstream tools.",
+        "review_disposition": "new_semantic_review",
+        "primary_paragraph_index": 27,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 25,
+            "section": "Methods / RNA-seq / RNA-seq data processing and analysis",
+            "paragraph_sha256": "b363ef5ce78e55af86ce9cd0a18c394c41a26727f355f5674e8848635f36d56a",
+            "matched_text": "CutAdapt"
+          },
+          {
+            "paragraph_index": 27,
+            "section": "Methods / ATAC-seq / ATAC-seq data processing",
+            "paragraph_sha256": "e6b9a5addbea997bd8c8e393ce30362bb8606cd72b519d5c4af617479b892e79",
+            "matched_text": "CutAdapt"
+          },
+          {
+            "paragraph_index": 28,
+            "section": "Methods / Dip-C generation / Dip-C and data preprocessing",
+            "paragraph_sha256": "23918e998c3c0e4556f5017f5ca784b53b04c7ea882274a5cc5d1556e6b6ccd7",
+            "matched_text": "CutAdapt"
+          }
+        ],
+        "doi": "10.1038/s41586-023-06845-4",
+        "pmcid": "PMC10765522",
+        "xml_sha256": "1d7aea455ed0d0bc55bf1eae2a7f006b8f0d1f980be46c5673479114bff121ee"
+      },
+      "P032": {
+        "role": "FASTQ trimming for bulk RNA-seq and CUT&RUN",
+        "version_reported": "2.10 (bulk RNA-seq) and 1.18 (CUT&RUN)",
+        "use_summary": "Cutadapt 2.10 trimmed adapters from bulk RNA-seq FASTQs before separate seqtk quality trimming and STAR alignment. Cutadapt 1.18 trimmed CUT&RUN FASTQs before Bowtie 2 alignment.",
+        "scope": "Each assay has its own reported version. The CUT&RUN mapping switches and bulk RNA quality trimming are attributed to their respective downstream programs.",
+        "review_disposition": "new_semantic_review",
+        "primary_paragraph_index": 40,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 40,
+            "section": "Methods / Bulk RNA-seq analysis",
+            "paragraph_sha256": "d86fe889bf7856122a191a6dbe3b46502b83898d6070445a1be0d05c76e0d79f",
+            "matched_text": "cutadapt"
+          },
+          {
+            "paragraph_index": 50,
+            "section": "Methods / CUT&RUN analysis",
+            "paragraph_sha256": "1fd25d43a407a6b8328a292bf7a1d8d9c50874ebe29c97e8d0f7f1566ee1b123",
+            "matched_text": "cutadapt"
+          }
+        ],
+        "doi": "10.1038/s41586-024-08314-y",
+        "pmcid": "PMC11754113",
+        "xml_sha256": "b69e9f3d24233ed51dabe954b63664dcbf8e15e7af5d419babb0018173e1ecb6"
+      },
+      "P051": {
+        "role": "Adapter and quality filtering of bulk neutrophil RNA-seq",
+        "version_reported": "4.9",
+        "use_summary": "Processed mouse and human-derived neutrophil RNA-seq reads with Cutadapt 4.9. The authors report Illumina adapter removal, a mismatch allowance of one per ten bases, five-base overlap and 30-base minimum read length before FastQC and RSEM.",
+        "scope": "The authors also report removing low-quality reads. The passage supplies no numerical base-quality cutoff or adapter sequence.",
+        "review_disposition": "new_semantic_review",
+        "primary_paragraph_index": 79,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 79,
+            "section": "Methods / Bulk RNA sequencing of mice and human-derived neutrophils",
+            "paragraph_sha256": "cf43d68fadb315dbac3c2e655fe5033f94437e1c676b2c9612a1a25801efafb0",
+            "matched_text": "Cutadapt"
+          }
+        ],
+        "doi": "10.1038/s41586-025-09807-0",
+        "pmcid": "PMC12823425",
+        "xml_sha256": "9182a4004117036e7be71b48cabb34755f397746ef0fe821dfad01f64fa2c129"
+      },
+      "P053": {
+        "role": "Single-cell FASTQ demultiplexing in a methylome/contact pipeline",
+        "version_reported": "2.10",
+        "use_summary": "The cemba-data preprocessing workflow used Cutadapt 2.10 to demultiplex FASTQ reads into individual cells before read QC, mapping, methylome profiles and chromatin contact calling.",
+        "scope": "The reported output is cell-resolved FASTQ data. Reproducing this step requires the study barcode scheme and output routing. A generic trimming command does not establish equivalent demultiplexing.",
+        "review_disposition": "new_semantic_review",
+        "primary_paragraph_index": 52,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 52,
+            "section": "Methods / Data preprocessing / Mapping and quality control of snm3C-seq data",
+            "paragraph_sha256": "f66b63c75ffcaaeef259c84c9db24d0817264827d94f4f9e23b80c8a79131129",
+            "matched_text": "cutadapt"
+          }
+        ],
+        "doi": "10.1038/s41586-023-06819-6",
+        "pmcid": "PMC10719095",
+        "xml_sha256": "09ff276fa0ecc0e114a8e0f9af929fbb974a3124b01ef8ef205ed117198b41fe"
+      },
+      "P054": {
+        "role": "Read orientation and primer trimming of environmental community rRNA data",
+        "version_reported": "3.4",
+        "use_summary": "After PacBio barcode processing with Lima, Cutadapt 3.4 oriented community rRNA operon reads, removed primers and filtered by length. The authors also used it in scripts that trimmed bacterial and eukaryotic marker-gene fragments before community profiling.",
+        "scope": "The report distinguishes Cutadapt's sequence matching from fallback trimming against the SILVA alignment with SINA. Diversity estimation and downstream clustering use separate software.",
+        "review_disposition": "new_semantic_review",
+        "primary_paragraph_index": 54,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 54,
+            "section": "Methods / Bacterial and eukaryotic rRNA gene operon library preparation, sequencing and processing",
+            "paragraph_sha256": "bc332f2f0429b2d703686fade97731418228b533bb7e61d5ac71613fabcaf665",
+            "matched_text": "cutadapt"
+          },
+          {
+            "paragraph_index": 55,
+            "section": "Methods / Bacterial and eukaryotic rRNA gene operon library preparation, sequencing and processing",
+            "paragraph_sha256": "0521c8f7d78e9f9c27cb9509a5eeb28a12e086c2ddaff9bf7286d103c1822d02",
+            "matched_text": "cutadapt"
+          }
+        ],
+        "doi": "10.1038/s41586-025-09794-2",
+        "pmcid": "PMC12823411",
+        "xml_sha256": "36f1b5bf78bf819751b8224a4d682ab83afc0e2e87a1f6a821a53d0a531e80b2"
+      },
+      "P061": {
+        "role": "Adapter trimming",
+        "version_reported": "2.10",
+        "use_summary": "Demultiplexed single-cell FASTQ reads before mapping.",
+        "scope": "The current Cutadapt adapter exposes trimming/filtering; demultiplexing used here remains an unimplemented workflow option.",
+        "review_disposition": "prior_review_preserved",
+        "primary_paragraph_index": 53,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 53,
+            "section": "Methods / Mapping and primary QC",
+            "paragraph_sha256": "426501db083d7a32a4b53c2ae25a6fee06d11cfd8b7660316d5f13a47dc838a6",
+            "matched_text": "cutadapt"
+          }
+        ],
+        "doi": "10.1038/s41586-023-06805-y",
+        "pmcid": "PMC10719113",
+        "xml_sha256": "f95adca75114b3a845747d11afb578d29e9272a860b2b5161493c841a0f19107"
+      },
+      "P091": {
+        "role": "Assignment of merged reads to target-specific files",
+        "version_reported": null,
+        "use_summary": "When human FGFR targets shared an index, the authors used Cutadapt to split the merged reads according to custom target adapters. Matched sequences were kept intact and each adapter group was written to a separate file before mapping.",
+        "scope": "Forward-read trimming and mate merging were assigned to Trimmomatic and FLASH. This demultiplexing use requires sequence-preserving routing. The Cutadapt version and complete command are unreported.",
+        "review_disposition": "new_semantic_review",
+        "primary_paragraph_index": 51,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 51,
+            "section": "Methods / NGS analysis",
+            "paragraph_sha256": "42425973879a83cd9d18874797e0758e6c28eda1ff8aafb9e8d2d18a6c2a4173",
+            "matched_text": "Cutadapt"
+          }
+        ],
+        "doi": "10.1038/s41588-025-02431-8",
+        "pmcid": "PMC12807871",
+        "xml_sha256": "7cf39be32673b003d9402dafbb2b43027233f9b4fb31c07518b564b0e1f682cb"
+      },
+      "P113": {
+        "role": "Adapter trimming for RNA-seq reanalysis",
+        "version_reported": null,
+        "use_summary": "Trimmed adapters from downloaded RNA-seq reads in the CTCF/cohesin study before STAR mapping and subsequent exclusion of tRNA and rRNA mappings.",
+        "scope": "The authors give the Cutadapt methods DOI. The version and adapter or quality parameters are unreported.",
+        "review_disposition": "new_semantic_review",
+        "primary_paragraph_index": 77,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 77,
+            "section": "Methods / Processing of RNA-seq data",
+            "paragraph_sha256": "3d32c0d1bd4e0f62b0379527f1255a335449bfde0f40d42ebc38f2788c4303d6",
+            "matched_text": "Cutadapt"
+          }
+        ],
+        "doi": "10.1038/s41588-025-02404-x",
+        "pmcid": "PMC12695661",
+        "xml_sha256": "2d4b5622d8bbbac3a8f7eab9653c9f66a3c6e393b0d7b912870ad4650873a4e0"
+      },
+      "P122": {
+        "role": "Adapter trimming",
+        "version_reported": "0.6.10 (source wording; wrapper/Cutadapt attribution ambiguous)",
+        "use_summary": "The Capture Micro-C methods describe trimming raw reads to 50 bases with the wording \"TrimGalore (Cutadapt, v0.6.10)\" before HiC-Pro mapping.",
+        "scope": "The source does not establish a separate standalone Cutadapt command or resolve whether v0.6.10 labels the wrapper. Preserve this attribution ambiguity; no standalone Cutadapt 0.6.10 profile or cropping flag is inferred. A 50-base crop differs from minimum-length filtering; the native Trim Galore helper does not perform adapter alignment.",
+        "review_disposition": "prior_review_preserved",
+        "primary_paragraph_index": 58,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 58,
+            "section": "Methods / Experimental methods / Capture Micro-C",
+            "paragraph_sha256": "0b01738130baaf6560e81e4b80026b742bddc0bffc51e1e83f6bf736b50884c7",
+            "matched_text": "Cutadapt"
+          }
+        ],
+        "doi": "10.1038/s41588-025-02406-9",
+        "pmcid": "PMC12695666",
+        "xml_sha256": "ab323676dd7fcfcf2f0357f2459890db40da8c00f21de3975ba4f47307e84b29"
+      },
+      "P133": {
+        "role": "Single-end RNA-seq and paired-end ATAC-seq adapter trimming",
+        "version_reported": "2.6",
+        "use_summary": "Trimmed single-end RNA-seq FASTQs and removed Illumina Nextera adapters from paired-end ATAC-seq FASTQs with Cutadapt 2.6, using -q 10 and -m 20 in both assays. FastQC assessed the trimmed reads before assay-specific alignment.",
+        "scope": "The ATAC paragraph places superscript reference 86 immediately after the literal version 2.6 in JATS. The fused plain-text string 2.686 is not an executable release.",
+        "review_disposition": "new_semantic_review",
+        "primary_paragraph_index": 36,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 36,
+            "section": "Methods / RNA sequencing",
+            "paragraph_sha256": "0702fc6fbba6f8517bfd5c194c52aea68fb53ff1cc85f0de03c1a6a67b3e86fd",
+            "matched_text": "Cutadapt"
+          },
+          {
+            "paragraph_index": 40,
+            "section": "Methods / ATAC-seq data processing",
+            "paragraph_sha256": "93cde454fd755c9ea684a26686ae71ca8242d1882767aafcf3c66c345767d5f3",
+            "matched_text": "Cutadapt"
+          }
+        ],
+        "doi": "10.1038/s41588-025-02388-8",
+        "pmcid": "PMC12695660",
+        "xml_sha256": "f70438623e8599bd86e6c1b747ee584bd36e8afbc84d715badca1641edf29f25"
+      },
+      "P148": {
+        "role": "Paired-read adapter, primer and quality preprocessing",
+        "version_reported": "1.9.1",
+        "use_summary": "Cutadapt 1.9.1 removed adapter and primer sequence from paired metagenomic reads and trimmed low-quality 3′ ends. The authors discarded trimmed reads shorter than 50 bases before taxonomic profiling.",
+        "scope": "The two read orientations had separate overlap settings and a reported quality threshold of 17. This observation covers read preprocessing. Control-read removal and taxonomic attribution were separate steps.",
+        "review_disposition": "new_semantic_review",
+        "primary_paragraph_index": 43,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 43,
+            "section": "Methods / Metagenomic sequencing quality control and taxonomic profiling",
+            "paragraph_sha256": "bbe484f755e17cdbf827668e34c9b04a0cc15a44edfadb332f0644443e6abed0",
+            "matched_text": "Cutadapt"
+          }
+        ],
+        "doi": "10.1038/s41588-026-02692-x",
+        "pmcid": "PMC13553305",
+        "xml_sha256": "3e088144a4ff911be8ee86605fa795c24a7aa68fc0c04533d55ea445706bc287"
+      },
+      "P163": {
+        "role": "Adapter trimming",
+        "version_reported": "1.18",
+        "use_summary": "Trimmed PRO-seq adapters with Cutadapt 1.18 before Bowtie2 2.5.1 alignment and NRSA gene-body analysis.",
+        "scope": "Adapter sequence and detailed trimming settings are not stated here. Native adapter wrapping uses modern Cutadapt 5.2; published-version and PRO-seq pipeline parity remain unverified.",
+        "review_disposition": "prior_review_preserved",
+        "primary_paragraph_index": 63,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 63,
+            "section": "Methods / PRO–seq",
+            "paragraph_sha256": "f3ebfe9f02f9984a4e359a985d8fa25f40fd98ea4cd51b663b185372a9b04c2c",
+            "matched_text": "Cutadapt"
+          }
+        ],
+        "doi": "10.1038/s41588-024-01911-7",
+        "pmcid": "PMC11525197",
+        "xml_sha256": "952a7f7cfb1744af6e4fc1a89ae6f063d4a0bab8d0ecb358d199f722e37b9ee6"
+      },
+      "P172": {
+        "role": "FASTQ trimming before alignment for human mRNA sequencing",
+        "version_reported": "1.16",
+        "use_summary": "Trimmed paired-end mRNA-seq FASTQs with Cutadapt 1.16. FastQC evaluated the reads, and reads passing QC were aligned to GRCh38 with STAR before exon counting.",
+        "scope": "The authors specify the Cutadapt release but give no adapter sequence, trimming threshold or complete command.",
+        "review_disposition": "new_semantic_review",
+        "primary_paragraph_index": 13,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 13,
+            "section": "Subjects and methods / mRNA sequencing",
+            "paragraph_sha256": "3fb761a60d5809b8a1c802984e66785884646986077fe427fb7e08363cb99977",
+            "matched_text": "cutadapt"
+          }
+        ],
+        "doi": "10.1016/j.ajhg.2023.11.010",
+        "pmcid": "PMC10806738",
+        "xml_sha256": "7b28cbb7dd78fa4950da9634c7c42ba8548c7580c229037c06f752c9b0b1431c"
+      },
+      "P174": {
+        "role": "Trimming of human peripheral-blood methylome FASTQs",
+        "version_reported": null,
+        "use_summary": "Following FastQC, Cutadapt trimmed raw reads from enzymatic methyl-seq capture libraries. BWA-meth aligned the resulting reads to GRCh38 before duplicate marking and methylation calling.",
+        "scope": "The cited Cutadapt method is used directly. Its release and trimming parameters are unreported.",
+        "review_disposition": "new_semantic_review",
+        "primary_paragraph_index": 19,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 19,
+            "section": "Subjects and methods / Methylome analysis and episignature",
+            "paragraph_sha256": "aa438b83247dc4e9027eed95bac31e377950ff29521eac9d6a0c9ea4968b1611",
+            "matched_text": "cutadapt"
+          }
+        ],
+        "doi": "10.1016/j.ajhg.2025.12.004",
+        "pmcid": "PMC12824617",
+        "xml_sha256": "3297efcf4433f0becf763eb048427d5928cc3c7d18aef51e55d7d9c5318f3a67"
+      },
+      "P183": {
+        "role": "Quality and adapter trimming across human brain RNA-seq cohorts",
+        "version_reported": null,
+        "use_summary": "After FastQC, Cutadapt removed low-quality bases and adapters in ten primary brain RNA-seq datasets. The processed reads were mapped to hg19 with two-pass STAR and assembled with StringTie for long noncoding RNA identification.",
+        "scope": "The alignment and transcript-assembly settings are separate from Cutadapt. The authors give no Cutadapt release, adapter sequences or thresholds.",
+        "review_disposition": "new_semantic_review",
+        "primary_paragraph_index": 7,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 7,
+            "section": "Material and methods / Identification and quantification of lncRNAs in the 10 primary brain RNA-seq datasets",
+            "paragraph_sha256": "57dacde3bef40f518dcf82943ea240c821bcfe5559abd396bb04461039f724fd",
+            "matched_text": "Cutadapt"
+          }
+        ],
+        "doi": "10.1016/j.ajhg.2025.11.012",
+        "pmcid": "PMC12824624",
+        "xml_sha256": "f712738d2996e5a02826e4d939365bf1889c12ba08f9f65621cecc07798abedc"
+      }
+    }
+  },
+  "bibliography_name_census": {
+    "P001": [
+      {
+        "xml_id": "CR75",
+        "reference_sha256": "b383604b57a42ef1d3c7ac6310de4d155e777f9878ed8894e236912288b536e5"
+      }
+    ],
+    "P013": [
+      {
+        "xml_id": "CR66",
+        "reference_sha256": "13dddce8fc0ec87ab0978216ad3274205976fcab5e6ada21b3b9cd8a46eb523f"
+      }
+    ],
+    "P051": [
+      {
+        "xml_id": "CR56",
+        "reference_sha256": "287a91bd14b28332ae3150ed5a8b88fd5026169c9df09e74f4e936accc2d4149"
+      }
+    ],
+    "P054": [
+      {
+        "xml_id": "CR86",
+        "reference_sha256": "79ae35c07c80f87842d7466464046ca3dd5be6b828eac91282897c4770494865"
+      }
+    ],
+    "P061": [
+      {
+        "xml_id": "CR61",
+        "reference_sha256": "04080862dccbc7965185d55334b4dd26660849bdbb25fba611499aeaf63cabf1"
+      }
+    ],
+    "P091": [
+      {
+        "xml_id": "CR93",
+        "reference_sha256": "29443f11c6bf416a034736f0c936263779d43611705cd4c7d18ddb5e2e040308"
+      }
+    ],
+    "P099": [
+      {
+        "xml_id": "CR85",
+        "reference_sha256": "162561a3eee02f3f6d9e457e6ca4b4c515f82ddea84adbe38aad4788902cba96"
+      }
+    ],
+    "P122": [
+      {
+        "xml_id": "CR89",
+        "reference_sha256": "b63d4c30096e484ef8bd52e59c09e7a9085db72a6f3960308e4a1d5e178f8931"
+      }
+    ],
+    "P133": [
+      {
+        "xml_id": "CR86",
+        "reference_sha256": "4ccdc3568a8aca0f7c8dd428f94624964595ae68199faadd37e983cce2a74701"
+      }
+    ],
+    "P174": [
+      {
+        "xml_id": "bib29",
+        "reference_sha256": "b5c8ac66d01b549ee2b20069236873262c9765c1565f53eae0a5f0dc6988f0d5"
+      }
+    ],
+    "P183": [
+      {
+        "xml_id": "bib22",
+        "reference_sha256": "1fc9d8942fe9ae4350c332089b80c1b4992c4c14b8697ee3a35bc88be618f15f"
+      }
+    ]
+  },
+  "wrapper_only_exclusions": {
+    "P099": {
+      "pmcid": "PMC10703679",
+      "doi": "10.1038/s41588-023-01572-y",
+      "xml_sha256": "eb2af1feea6cbbccd75e0e99e1a39b2be97ea787209a11a517023a41e02429d5",
+      "citation": {
+        "xml_id": "CR85",
+        "reference_sha256": "162561a3eee02f3f6d9e457e6ca4b4c515f82ddea84adbe38aad4788902cba96"
+      },
+      "cited_from": [
+        {
+          "paragraph_index": 34,
+          "section": "Methods / Computational procedures for processing EasySci-RNA libraries",
+          "paragraph_sha256": "3627dc63ffa546b5ebc714f21de39c6576dec976b99f55e1c4d74d7bcf4ffd79"
+        }
+      ],
+      "disposition": "wrapper reference; no additional standalone observation",
+      "reason": "The EasySci Methods report running Trim Galore with defaults. Only the title of its cited wrapper release names Cutadapt and FastQC."
+    }
+  },
+  "new_tool_family_credit": 0
+}

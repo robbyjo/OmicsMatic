@@ -1,0 +1,644 @@
+{
+  "checked_papers": 250,
+  "matched_studies": 10,
+  "named_paragraphs": 16,
+  "scope": "Curation of existing AUCell observations. It confers no broader implementation or paper-reproduction credit.",
+  "version_policy": "version_reported follows the selected catalog anchor. version_by_passage distinguishes parent workflow versions, separate methods, and software inventories.",
+  "roles": {
+    "aucell": {
+      "P049": {
+        "role": "Retinal ganglion-cell resilience scoring in donor pseudobulks and a separate neuronal culture signature",
+        "use_summary": "AUCell scored normalized human retinal ganglion-cell pseudobulks by donor and condition, including four vulnerability groups and 27 subtypes. Modules A–E supplied the signatures. The paper also reports AUCell v1.26 for a distinct mouse neuronal bulk RNA-seq excitotoxicity signature across four culture conditions.",
+        "scope": "The human analysis gives a top-200 rule. Extended Data Fig. 3 specifies all 91 available genes for module D and all 27 for module E. The v1.26 notation belongs to the mouse culture branch; the human methods do not identify the AUCell edition.",
+        "input": "Normalized human donor/condition or donor/subtype pseudobulk expression and differential-expression-derived modules. The mouse arm used bulk expression and a transcriptional excitotoxicity signature.",
+        "output": "Module scores for vulnerability groups and subtypes; a distinct signature score for mouse culture conditions.",
+        "association": "reported_method",
+        "implementation_context": "standalone AUCell signature scoring",
+        "primary_paragraph_index": 37,
+        "version_reported": null,
+        "version_by_passage": {
+          "57": "AUCell 1.26 (mouse culture)"
+        },
+        "contexts_by_paragraph": {
+          "9": "result_with_method",
+          "37": "primary_method",
+          "57": "additional_method"
+        },
+        "doi": "10.1038/s41586-026-10981-y",
+        "pmcid": "PMC13668678",
+        "xml_sha256": "732746565cfe445be1f1e2f1ce3b459964fc9f5ea28f7147c0b3a26f4f8d18c3",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 9,
+            "section": "RGC subtype-specific vulnerability",
+            "paragraph_sha256": "2f117fa2fef2757418a08d6937e6294cc6a936ec5fad80782f99be00eadf995f",
+            "matched_text": "AUCell"
+          },
+          {
+            "paragraph_index": 37,
+            "section": "Methods / Human tissue / Analysis of resilient and susceptible RGC subtypes",
+            "paragraph_sha256": "3d6c594297af07afc57406e51b39521f1606ce8576074d73362e806cd86db6b0",
+            "matched_text": "AUCell"
+          },
+          {
+            "paragraph_index": 57,
+            "section": "Methods / Cell culture / RNA-seq analysis of neuronal Cfh-cKO cultures",
+            "paragraph_sha256": "97c437bfab311b1f7d3a64a6715c124c3193eb5a2c91869ae24abdf17c855313",
+            "matched_text": "AUCell"
+          }
+        ],
+        "additional_named_elements": [
+          {
+            "element": "fig",
+            "jats_id": "Fig7",
+            "label": "Extended Data Fig. 3",
+            "text_sha256": "68a19a2db3ba0ff374ffe2870eda8cb032f40310705a875ddc72df86f6daecda",
+            "matched_text": "AUCell"
+          },
+          {
+            "element": "fig",
+            "jats_id": "Fig10",
+            "label": "Extended Data Fig. 6",
+            "text_sha256": "3061ea8f572fdaecf48695bf9c9584165a45a924e646e2aa7295f5a176fc6efc",
+            "matched_text": "AUCell"
+          }
+        ],
+        "reference_ids": [
+          {
+            "identifier": "PRJEB102624",
+            "role": "Human retina raw snRNA-seq"
+          },
+          {
+            "identifier": "10.6084/m9.figshare.33075182",
+            "role": "Processed human retinal snRNA-seq counts and metadata"
+          },
+          {
+            "identifier": "GRCh38",
+            "role": "Human 10x Genomics 2020-A reference"
+          },
+          {
+            "identifier": "GSE332759",
+            "role": "Mouse bulk RNA-seq branch"
+          }
+        ],
+        "primary_citations": [
+          {
+            "reference_number": 67,
+            "jats_id": "CR67",
+            "title": "SCENIC: single-cell regulatory network inference and clustering",
+            "source_citation": null,
+            "source_identifiers": {
+              "doi": "10.1038/nmeth.4463",
+              "pmid": "28991892",
+              "pmcid": "PMC5937676"
+            },
+            "citation_text_sha256": "0dfb33cd5057ef8a4b876f3562de97ebc008ee8555abe08590d30b0dbea65b54"
+          }
+        ]
+      },
+      "P051": {
+        "role": "Signature scoring of human lung Visium HD observations",
+        "use_summary": "AUCell 1.28.0 ranked gene expression per cell with AUCell_buildRankings and calculated AUC with AUCell_calcAUC. Signatures came from human MSigDB Hallmark sets and adult lung C8 cell-type signatures. The study averaged the scores by cluster with scuttle for visualization.",
+        "scope": "Average cluster scores and cluster annotations are downstream operations. The adult lung restriction applies to the C8 signatures; the study does not report an AUC rank cutoff here.",
+        "input": "Human lung spatial expression and human Hallmark and C8 adult lung signatures.",
+        "output": "Per-cell AUC scores summarized as cluster means for visualization.",
+        "association": "reported_method",
+        "implementation_context": "standalone AUCell signature scoring",
+        "primary_paragraph_index": 125,
+        "version_reported": "1.28.0",
+        "version_by_passage": {
+          "125": "AUCell 1.28.0"
+        },
+        "contexts_by_paragraph": {
+          "125": "primary_method"
+        },
+        "doi": "10.1038/s41586-025-09807-0",
+        "pmcid": "PMC12823425",
+        "xml_sha256": "9182a4004117036e7be71b48cabb34755f397746ef0fe821dfad01f64fa2c129",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 125,
+            "section": "Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD",
+            "paragraph_sha256": "bec1846bfc12fadcd443b504d666855a1fd4ae383c015b25070715f0345b6857",
+            "matched_text": "AUCell"
+          }
+        ],
+        "additional_named_elements": [],
+        "reference_ids": [
+          {
+            "identifier": "GSE266680",
+            "role": "Study-wide transcriptomics super-series; no specific Visium HD sample is identified here"
+          },
+          {
+            "identifier": "HRA013413",
+            "role": "Human neutrophil atlas study deposit, distinct from an identified AUCell input"
+          }
+        ],
+        "primary_citations": [
+          {
+            "reference_number": 87,
+            "jats_id": "CR87",
+            "title": "A molecular cell atlas of the human lung from single-cell RNA sequencing",
+            "source_citation": null,
+            "source_identifiers": {
+              "doi": "10.1038/s41586-020-2922-4",
+              "pmid": "33208946",
+              "pmcid": "PMC7704697"
+            },
+            "citation_text_sha256": "76ba80569ac3c414534c8eba69111c864a18cd37d83aeb2cc8ebe321745fd068"
+          }
+        ]
+      },
+      "P058": {
+        "role": "Per-cell regulon activity in mouse spinal-projecting neuron populations",
+        "use_summary": "The study used SCENIC’s aucell step to score motif-pruned transcription-factor regulons in individual PONS- and MED-enriched spinal-projecting neurons, starting from a merged Seurat count matrix. It averaged and scaled regulon activity within clusters for visualization.",
+        "scope": "The reported motif and minimum-gene settings belong to the preceding ctx stage. The study does not give an AUCell or pySCENIC version. Its transcription-factor references are mouse resources.",
+        "input": "Single-cell expression from the merged object and regulons identified by the preceding SCENIC steps.",
+        "output": "Per-cell regulon activities and subsequent cluster summaries.",
+        "association": "reported_method",
+        "implementation_context": "SCENIC workflow component",
+        "primary_paragraph_index": 55,
+        "version_reported": null,
+        "version_by_passage": {},
+        "contexts_by_paragraph": {
+          "55": "primary_method"
+        },
+        "doi": "10.1038/s41586-023-06817-8",
+        "pmcid": "PMC10719099",
+        "xml_sha256": "75c2262af9c034eff4f733e4f60dd326625ff33c95cd402bd80b7bcf9f8f0608",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 55,
+            "section": "Methods / snRNA-seq / SCENIC",
+            "paragraph_sha256": "e3340edfa2ca5937e05fa588a8ea1eeecbe3d6ceae3aac946495d2d3ac3846f1",
+            "matched_text": "aucell"
+          }
+        ],
+        "additional_named_elements": [],
+        "reference_ids": [
+          {
+            "identifier": "GSE247602",
+            "role": "Mouse study data"
+          }
+        ],
+        "primary_citations": [
+          {
+            "reference_number": 60,
+            "jats_id": "CR60",
+            "title": null,
+            "source_citation": null,
+            "source_identifiers": {
+              "doi": "10.1038/nmeth.4463"
+            },
+            "citation_text_sha256": "3c0629daece7fd5ec6afc7dde85a10d9c8703c176176325ddec7c57a32f9bd4f"
+          },
+          {
+            "reference_number": 61,
+            "jats_id": "CR61",
+            "title": null,
+            "source_citation": null,
+            "source_identifiers": {
+              "doi": "10.1038/s41596-020-0336-2"
+            },
+            "citation_text_sha256": "391f9e6a5b5ba2b38ffc2a868f4c711711a36672af60c96187bed55b6333202c"
+          }
+        ]
+      },
+      "P063": {
+        "role": "Human CD8 T-cell expression signatures used to characterize cell clusters",
+        "use_summary": "The study used AUCell on host single-cell expression to quantify metabolic, immune-response and follicular CD8 T-cell signatures. It used bubble or violin plots to compare signatures across clusters; Fig. 4k presents the follicular signature.",
+        "scope": "The paper cites AUCell without a version. CERNO pathway analysis and gene-set network analysis were separate operations.",
+        "input": "Host single-cell expression and named pathway or cell-state gene sets.",
+        "output": "Cluster-associated signature scores, including a single-cell score distribution in Fig. 4k.",
+        "association": "reported_method",
+        "implementation_context": "standalone AUCell signature scoring",
+        "primary_paragraph_index": 24,
+        "version_reported": null,
+        "version_by_passage": {},
+        "contexts_by_paragraph": {
+          "9": "results_figure_caption",
+          "24": "primary_method"
+        },
+        "doi": "10.1038/s41586-025-09932-w",
+        "pmcid": "PMC12872466",
+        "xml_sha256": "ec0dcdc2560ab96a668871d969a4d02fc07a641b5d6b9bf9116358f9ed1b5e51",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 9,
+            "section": "Augmented stemness is associated with existing clones",
+            "paragraph_sha256": "b37737578636f1117e54ed413d23d266cb51485cec7172ca2cd7ccc8d79e5adc",
+            "matched_text": "AUCell"
+          },
+          {
+            "paragraph_index": 24,
+            "section": "Methods / Single-cell multiomics",
+            "paragraph_sha256": "d298fbfcb89469d2c28a7d3b7a34bf066b7850fafa879d30185143f04c9ecea3",
+            "matched_text": "AUCell"
+          }
+        ],
+        "additional_named_elements": [
+          {
+            "element": "fig",
+            "jats_id": "Fig4",
+            "label": "Fig. 4",
+            "text_sha256": "da83ac71ff05395fb1a7572c77ea9dad401d0b77ed7a9d19ec4b317ebeacb7c8",
+            "matched_text": "AUCell"
+          }
+        ],
+        "reference_ids": [
+          {
+            "identifier": "GSE294440",
+            "role": "Study single-cell multiomics"
+          },
+          {
+            "identifier": "GCA_000001405.15",
+            "role": "Human GRCh38 genome reference"
+          },
+          {
+            "identifier": "WP4628",
+            "role": "Aerobic glycolysis gene set"
+          },
+          {
+            "identifier": "M12919",
+            "role": "Oxidative phosphorylation gene set"
+          },
+          {
+            "identifier": "M5911",
+            "role": "Interferon-alpha response gene set"
+          },
+          {
+            "identifier": "M2810",
+            "role": "T-cell activation gene set"
+          }
+        ],
+        "primary_citations": [
+          {
+            "reference_number": 39,
+            "jats_id": "CR39",
+            "title": "CXCR5+ follicular cytotoxic T cells control viral infection in B cell follicles",
+            "source_citation": null,
+            "source_identifiers": {
+              "doi": "10.1038/ni.3543",
+              "pmid": "27487330"
+            },
+            "citation_text_sha256": "6f8080cff9d75eab2015daae444a4d165535316f45c6b8bae2ee9f327ae9bca8"
+          },
+          {
+            "reference_number": 65,
+            "jats_id": "CR65",
+            "title": "SCENIC: single-cell regulatory network inference and clustering",
+            "source_citation": null,
+            "source_identifiers": {
+              "doi": "10.1038/nmeth.4463",
+              "pmid": "28991892",
+              "pmcid": "PMC5937676"
+            },
+            "citation_text_sha256": "a5121064939b01e96d0e416eec597655d9e11dd7d7c11db0bb0bdb6072d2dc37"
+          }
+        ]
+      },
+      "P070": {
+        "role": "Regulon activity scoring in the embryonic limb cell atlas",
+        "use_summary": "In the pySCENIC 0.10.3 workflow, the authors filtered expression by cell cluster, inferred coexpression modules and assessed motif enrichment before quantifying regulon activity with pyscenic aucell.",
+        "scope": "The paper reports a pySCENIC version. It does not separately version AUCell or provide an AUCell-specific threshold. The 10% expression criterion is upstream of scoring.",
+        "input": "Expression after cluster-wise detection filtering and motif-enriched regulons.",
+        "output": "Regulon activity in the limb atlas.",
+        "association": "reported_method",
+        "implementation_context": "pySCENIC workflow component",
+        "primary_paragraph_index": 44,
+        "version_reported": null,
+        "version_by_passage": {
+          "44": "pySCENIC 0.10.3 (parent workflow)"
+        },
+        "contexts_by_paragraph": {
+          "44": "primary_method"
+        },
+        "doi": "10.1038/s41586-023-06806-x",
+        "pmcid": "PMC7616500",
+        "xml_sha256": "95a862241ab6a0d94e137e32fdddf4cf5e54469a860271c361cca3ce01a0578f",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 44,
+            "section": "Methods / Regulon analysis of transcription factors",
+            "paragraph_sha256": "523aa5c4f8a023e0f3cece81373801d4409f9dedc7b3d4f1d9f4ba675d6fb206",
+            "matched_text": "aucell"
+          }
+        ],
+        "additional_named_elements": [],
+        "reference_ids": [
+          {
+            "identifier": "E-MTAB-8813",
+            "role": "New human single-cell RNA-seq"
+          },
+          {
+            "identifier": "E-MTAB-10367",
+            "role": "Study human Visium resource; the named scoring paragraph does not attribute the score to Visium"
+          },
+          {
+            "identifier": "E-MTAB-10514",
+            "role": "New mouse single-cell RNA-seq in the same atlas"
+          }
+        ],
+        "primary_citations": [
+          {
+            "reference_number": 91,
+            "jats_id": "CR91",
+            "title": "A scalable SCENIC workflow for single-cell gene regulatory network analysis",
+            "source_citation": null,
+            "source_identifiers": {
+              "doi": "10.1038/s41596-020-0336-2",
+              "pmid": "32561888"
+            },
+            "citation_text_sha256": "9357fe31c8ad4f7e27fc347572e7cbe23621d541a3ee79c4d81866ccc280ba97"
+          }
+        ]
+      },
+      "P082": {
+        "role": "Hallmark expression-signature comparisons between human leukemia subclones",
+        "use_summary": "The scNOVA–CITE analysis used AUCell with default parameters to calculate MSigDB Hallmark signature scores between subclones. The code-availability list reports the literal AUCell version 1.2.2.0.",
+        "scope": "The methods distinguish the separate stemness mean-expression score and clusterProfiler over-representation tests. The version is transcribed as printed in the software inventory and is not independently resolved to an installation.",
+        "input": "Subclone-associated expression profiles and MSigDB Hallmark gene sets.",
+        "output": "Signature scores compared between subclones.",
+        "association": "reported_method",
+        "implementation_context": "standalone AUCell signature scoring",
+        "primary_paragraph_index": 47,
+        "version_reported": null,
+        "version_by_passage": {
+          "64": "AUCell 1.2.2.0 as printed in the software inventory",
+          "71": "Duplicate software inventory, same literal version"
+        },
+        "contexts_by_paragraph": {
+          "47": "primary_method",
+          "64": "software_inventory",
+          "71": "repeated_software_inventory"
+        },
+        "doi": "10.1038/s41588-024-01999-x",
+        "pmcid": "PMC11631769",
+        "xml_sha256": "c46b71277955179cdc573c3bf2131f9e385491f06ebfc680ddfce7143dc1077e",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 47,
+            "section": "Methods / scNOVA–CITE workflow / Molecular phenotype analysis in gene sets",
+            "paragraph_sha256": "e286f6efe659242f4cc2c99ae7b43cd0c67efa8c85b1be23f160ed97d32ef52c",
+            "matched_text": "AUCell"
+          },
+          {
+            "paragraph_index": 64,
+            "section": "Code availability",
+            "paragraph_sha256": "ca44d238ba149b628e05398ce1a466404ae438b1e859861e914d481d3a0e16b9",
+            "matched_text": "AUCell"
+          },
+          {
+            "paragraph_index": 71,
+            "section": "Associated Data / Data Availability Statement",
+            "paragraph_sha256": "ca44d238ba149b628e05398ce1a466404ae438b1e859861e914d481d3a0e16b9",
+            "matched_text": "AUCell"
+          }
+        ],
+        "additional_named_elements": [],
+        "reference_ids": [
+          {
+            "identifier": "EGAS00001007436",
+            "role": "Controlled human-derived Strand-seq and CITE-seq study data"
+          },
+          {
+            "identifier": "GRCh38",
+            "role": "Human reference assembly"
+          },
+          {
+            "identifier": "E-MTAB-14420",
+            "role": "Separate bulk RNA-seq study deposit"
+          }
+        ],
+        "primary_citations": [
+          {
+            "reference_number": 55,
+            "jats_id": "CR55",
+            "title": null,
+            "source_citation": "55.Aibar, S. et al. SCENIC: single-cell regulatory network inference and clustering. Nat. Methods14, 1083–1086 (2017).",
+            "source_identifiers": {},
+            "citation_text_sha256": "56c5864c8529ccd135edfd951a24040eb55e59dd59bcc1c88114b3b579c5ee94"
+          },
+          {
+            "reference_number": 56,
+            "jats_id": "CR56",
+            "title": null,
+            "source_citation": "56.Liberzon, A. et al. The Molecular Signatures Database (MSigDB) hallmark gene set collection. Cell Syst.1, 417–425 (2015).",
+            "source_identifiers": {},
+            "citation_text_sha256": "499f77fff3dd28e2e7d0fa66a51ed57228af30113eb16ce47341a411932b3188"
+          }
+        ]
+      },
+      "P100": {
+        "role": "Per-cell regulon scoring in human liver single-cell RNA-seq",
+        "use_summary": "The human liver study used pyscenic aucell with default parameters within pySCENIC 0.12.1. It scored motif-pruned regulon activity per cell following sampling by broad cell type. It subsequently compared regulons and computed cell-type specificity.",
+        "scope": "The 5% cell sampling, GRNBoost2 inference and motif pruning precede the AUCell operation. RSS, Wilcoxon tests and network visualization are downstream. No standalone AUCell package version is reported.",
+        "input": "Liver single-cell expression and motif-pruned transcription-factor regulons.",
+        "output": "Per-cell regulon activity scores.",
+        "association": "reported_method",
+        "implementation_context": "pySCENIC workflow component",
+        "primary_paragraph_index": 48,
+        "version_reported": null,
+        "version_by_passage": {
+          "48": "pySCENIC 0.12.1 (parent workflow)"
+        },
+        "contexts_by_paragraph": {
+          "48": "primary_method"
+        },
+        "doi": "10.1038/s41588-025-02407-8",
+        "pmcid": "PMC12695644",
+        "xml_sha256": "26ab3e5a8e6387851333b9f42f11e590cd4d7f0e73ba15689752650febdd414e",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 48,
+            "section": "Methods / Computational analysis / Analysis of GRNs",
+            "paragraph_sha256": "27970e3de9dbc27c090abd13cd8ea0f2d6f5e27a2863770f1bea4033b7a9cd29",
+            "matched_text": "AUCell"
+          }
+        ],
+        "additional_named_elements": [],
+        "reference_ids": [
+          {
+            "identifier": "HRA007511",
+            "role": "Human raw single-cell and spatial datasets"
+          },
+          {
+            "identifier": "OMIX010136",
+            "role": "Processed single-cell and Visium data"
+          },
+          {
+            "identifier": "hg38__refseq-r80__500bp_up_and_100bp_down_tss.mc9nr.genes_vs_motifs.rankings.feather",
+            "role": "Human ranking database used during upstream regulon pruning"
+          }
+        ],
+        "primary_citations": [
+          {
+            "reference_number": 60,
+            "jats_id": "CR60",
+            "title": null,
+            "source_citation": "60.Aibar, S. et al. SCENIC: single-cell regulatory network inference and clustering. Nat. Methods14, 1083–1086 (2017).",
+            "source_identifiers": {},
+            "citation_text_sha256": "72fb59156f7d9ca83acff0c4ebc131d7f6e02ca45ea3b2c038ada26850cfef73"
+          },
+          {
+            "reference_number": 61,
+            "jats_id": "CR61",
+            "title": null,
+            "source_citation": "61.Van de Sande, B. et al. A scalable SCENIC workflow for single-cell gene regulatory network analysis. Nat. Protoc.15, 2247–2276 (2020).",
+            "source_identifiers": {},
+            "citation_text_sha256": "8d3423e7e893049da3ce36188ce511af4d2bbcc54cd6312bc9ffa49013810179"
+          }
+        ]
+      },
+      "P117": {
+        "role": "Cycling-cell classification in adrenal high-resolution spatial transcriptomics",
+        "use_summary": "AUCell 1.24.0 ranked spatial expression, calculated AUC for adrenal cell-cycle signatures and assigned cycling observations by thresholding. The authors set aucMaxRank to 2,600 for Stereo-seq and 850 for Visium HD, then used AUCell_exploreThresholds with thrP 0.01 and assignCells enabled.",
+        "scope": "Species-specific signatures contained 214 human and 202 mouse genes. The subsequent binomial model and between-sex comparisons used the cycling labels as inputs and were separate from AUCell.",
+        "input": "Spatial count matrices after removal of the reported mitochondrial, ribosomal and hemoglobin gene set, plus species-specific cycling signatures.",
+        "output": "Score and assigned G2/M- or S-phase cycling status for spatial observations.",
+        "association": "reported_method",
+        "implementation_context": "standalone ranking, scoring and thresholding",
+        "primary_paragraph_index": 76,
+        "version_reported": "1.24.0",
+        "version_by_passage": {
+          "76": "AUCell 1.24.0"
+        },
+        "contexts_by_paragraph": {
+          "76": "primary_method",
+          "77": "downstream_use_of_assignments"
+        },
+        "doi": "10.1038/s41588-026-02737-1",
+        "pmcid": "PMC13553300",
+        "xml_sha256": "e4853ce47676f59ccb1964304954bffadbc36e267dfb8fcb54030f8de728b91a",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 76,
+            "section": "Methods / Cycling cell identification in high-resolution spatial transcriptomics data",
+            "paragraph_sha256": "37dfe38e4f3bc37b2af80c0cdc1b3a63798206fc3facb07e2d5204a3fe575884",
+            "matched_text": "AUCell"
+          },
+          {
+            "paragraph_index": 77,
+            "section": "Methods / Cycling cell identification in high-resolution spatial transcriptomics data",
+            "paragraph_sha256": "9c8ddd34a72bbf8336d72ced30cf9645125bb341c958cd8b5352e95d0d288b03",
+            "matched_text": "AUCell"
+          }
+        ],
+        "additional_named_elements": [],
+        "reference_ids": [
+          {
+            "identifier": "GSE253852",
+            "role": "Deposited processed counts and spatial study materials"
+          },
+          {
+            "identifier": "EGAC00001003383",
+            "role": "Human raw data access contact/committee identifier as printed by the authors"
+          }
+        ],
+        "primary_citations": [
+          {
+            "reference_number": 73,
+            "jats_id": "CR73",
+            "title": null,
+            "source_citation": "73.Aibar, S. et al. SCENIC: single-cell regulatory network inference and clustering. Nat Methods14, 1083–1086 (2017).",
+            "source_identifiers": {},
+            "citation_text_sha256": "f8098d99737f611c5c8711a8b4a89d16bef615f899a73b1589252c76ebf1461a"
+          }
+        ]
+      },
+      "P138": {
+        "role": "Expression scoring of transcription-factor groups across mouse embryonic cell types",
+        "use_summary": "Using public mouse embryo single-cell expression, the authors ranked genes within cells with AUCell R 1.26.0 and scored previously defined transcription-factor groups plus an ‘other TFs’ group. They z-scored and averaged the activities by cell type for Extended Data Fig. 3c.",
+        "scope": "The named AUCell role measures expression enrichment. Gene-set formation and the rest of the study are outside this scoring role.",
+        "input": "Embryonic day 11.5 mouse single-cell raw counts and previously defined transcription-factor groups.",
+        "output": "Per-cell enrichment followed by standardized activity summaries by cell type.",
+        "association": "reported_method",
+        "implementation_context": "standalone AUCell signature scoring",
+        "primary_paragraph_index": 33,
+        "version_reported": null,
+        "version_by_passage": {
+          "33": "AUCell 1.26.0"
+        },
+        "contexts_by_paragraph": {
+          "33": "primary_method"
+        },
+        "doi": "10.1038/s41588-026-02729-1",
+        "pmcid": "PMC13553301",
+        "xml_sha256": "6d21824b8b7b9eb63f2b3c49f6452b00ec2a3c5f1cf17b9cbe5dd5b6ee6cc5bf",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 33,
+            "section": "Methods / Single-cell RNA-seq analyses",
+            "paragraph_sha256": "f2a64fc72770256264e9a6a80e1b75329a60eddd8b7b21103e02ac27570361ca",
+            "matched_text": "AUCell"
+          }
+        ],
+        "additional_named_elements": [
+          {
+            "element": "fig",
+            "jats_id": "F6",
+            "label": "Extended Data Fig. 3 ∣",
+            "text_sha256": "25980b7151828b40e11338726f32021cf2599509ee53b82c8e5c8b5055e6c92e",
+            "matched_text": "AUCell"
+          }
+        ],
+        "reference_ids": [
+          {
+            "identifier": "GSE119945",
+            "role": "Public mouse embryo single-cell dataset"
+          }
+        ],
+        "primary_citations": []
+      },
+      "P145": {
+        "role": "Full-dataset regulon scoring in human neuronal culture nuclei",
+        "use_summary": "The study used pyscenic.aucell to score the inferred transcription-factor regulons across the entire single-nucleus dataset. The preceding pySCENIC 0.12.1 inference used 20,000 sampled nuclei. Scores were averaged by sample and cell type before comparing selected regulons.",
+        "scope": "The 20,000-nucleus sample belongs to network inference, while AUCell scored the full dataset. A separate maturation signature used UCell.",
+        "input": "Human neuronal culture single-nucleus expression and identified regulons.",
+        "output": "Nucleus-level regulon scores and subsequent sample/cell-type means.",
+        "association": "reported_method",
+        "implementation_context": "pySCENIC workflow component",
+        "primary_paragraph_index": 53,
+        "version_reported": null,
+        "version_by_passage": {
+          "53": "pySCENIC 0.12.1 (parent workflow)"
+        },
+        "contexts_by_paragraph": {
+          "53": "primary_method"
+        },
+        "doi": "10.1038/s41588-026-02709-5",
+        "pmcid": "PMC13553309",
+        "xml_sha256": "9fdbbf6616ee60cf8d1b808afb0ab48d16a2e156eb5d9dbdd8602fd405fc3b46",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 53,
+            "section": "Methods / snRNA-seq of hNCs / Regulon analysis",
+            "paragraph_sha256": "cfa33e675e1cc5429017fde2cd322a20eb99e38f646df48d1d7d14da9ded2220",
+            "matched_text": "aucell"
+          }
+        ],
+        "additional_named_elements": [],
+        "reference_ids": [
+          {
+            "identifier": "PRJEB112198",
+            "role": "Study single-nucleus RNA and whole-genome sequencing data"
+          },
+          {
+            "identifier": "hg38_10kbp_up_10kbp_down_full_tx_v10",
+            "role": "Human motif-ranking resource for prior regulon inference"
+          }
+        ],
+        "primary_citations": [
+          {
+            "reference_number": 70,
+            "jats_id": "CR70",
+            "title": null,
+            "source_citation": "70.Van de Sande, B. et al. A scalable SCENIC workflow for single-cell gene regulatory network analysis. Nat. Protoc.15, 2247–2276 (2020).",
+            "source_identifiers": {},
+            "citation_text_sha256": "4019536358696454b6ddda32d8891f60f9d008134c17ae7099d3b77b008046e0"
+          }
+        ]
+      }
+    }
+  }
+}
