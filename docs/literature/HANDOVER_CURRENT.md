@@ -4,6 +4,8 @@ The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJ
 
 Native Java conversion now supports NextSeq 500/550 lane-aggregated BCL. All 617,038 passing reads in a re-encoded public run agreed with Picard on sequence, quality and order. The middle-tile subset agreed on all 193,903 records. The P158 study’s original data and vendor settings remain unverified. [Native command](../bcl-fastq.md) · [Comparison](bcl-fastq/NEXTSEQ-LANE.json)
 
+NextSeq build and comparison cleanup recovered 763,473,920 bytes on Windows and 523,767,808 bytes on Linux. All three public inputs passed full generation-specific cloud readback. [Cleanup receipt](bcl-fastq/NEXTSEQ-CLEANUP.json)
+
 Seven BCL Convert and DRAGEN uses across six papers now have individual method summaries. DRAGEN 3.7.5 generated pedigree-aware de novo calls in two studies. A third human study names three programs collectively and leaves the DRAGEN module unspecified. Vendor analyses are skipped pending eligible BCL run data and a licensed DRAGEN platform. [Study methods and runtime requirements](../illumina-study-workflows.md)
 
 The Illumina source review reused the verified XML cache. It created no persistent build, installer, runtime or reference download. Cleanup had no files to remove (0 bytes). The authored source records and catalog replay are retained in Git.

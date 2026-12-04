@@ -1,0 +1,75 @@
+{
+  "feature_commit": "1a19571710cbca839f6d448b90312e3c239c6b42",
+  "windows": {
+    "removed": "D:\\projects\\JLinAlg\\build\\fu-1\\build\\nextseq-lane-validation",
+    "children": [
+      "cache",
+      "isolated.gradle",
+      "project"
+    ],
+    "regular_files": 14074,
+    "logical_bytes": 734097996,
+    "free_before": 3587574210560,
+    "free_after": 3588337684480,
+    "free_change": 763473920,
+    "process_reparse_git_and_file_stability_checks": true
+  },
+  "linux": {
+    "removed": "/tmp/omicsmatic-nextseq-lane",
+    "children": [
+      "absent",
+      "absent.log",
+      "comparison-pf.json",
+      "comparison.json",
+      "flowcell.tar.gz",
+      "full",
+      "full.log",
+      "nextseq_lane_benchmark.py",
+      "omicsmatic-0.4.1.jar",
+      "picard",
+      "picard-3.4.0.jar",
+      "picard-3.4.0.log",
+      "picard-pf",
+      "picard-pf.log",
+      "picard.log",
+      "run",
+      "sheet.csv",
+      "subset",
+      "subset.log",
+      "vendor.json"
+    ],
+    "entries": 265,
+    "logical_file_bytes": 522921271,
+    "free_before": 1862290149376,
+    "free_after": 1862813917184,
+    "free_change": 523767808,
+    "ownership_git_mount_process_stability_checks": true,
+    "references_read_back": [
+      {
+        "uri": "gs://fhs-data/joehanes/omicsmatic/references/bcl-fastq/f1f91cf58bbc67d2/flowcell.tar.gz#1796337576596582",
+        "bytes": 42677199,
+        "sha256": "f1f91cf58bbc67d22a30a2057dc6c86a681b21e9ce8cc49789e4cea031862330"
+      },
+      {
+        "uri": "gs://fhs-data/joehanes/omicsmatic/references/bcl-fastq/4d483f493e140b58/flowcell_samplesheet.csv#1796337589697355",
+        "bytes": 119,
+        "sha256": "4d483f493e140b588bbbbc81ede2999e8c73b9655e304733b17e3a150ee2a06e"
+      },
+      {
+        "uri": "gs://fhs-data/joehanes/omicsmatic/references/bcl-fastq/e8be21f491c40f6b/vendor-snapshot.json#1796337601905201",
+        "bytes": 16530,
+        "sha256": "e8be21f491c40f6b52e4d909ad1fe2a074e8a340f6af376f5f4be5f06bdeebc0"
+      }
+    ],
+    "retained_shared_picard": "/opt/picard-tools/picard.jar"
+  },
+  "total_free_space_change_bytes": 1287241728,
+  "recovery": "Restore the three generation-specific objects listed below, rebuild executableJar and follow reproduce.md#nextseq-lane-layout. The published Java and Python sources reconstruct the generated multi-tile fixture. The existing system Picard installation remains available.",
+  "preservation": {
+    "outer_head": "653afaa99f6a64b59206791aea20592a89e90729",
+    "outer_tracked_files": 45,
+    "worktrees_preserved": true,
+    "protected_files": 4,
+    "merge_state_clear": true
+  }
+}
