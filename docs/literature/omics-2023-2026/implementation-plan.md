@@ -1,3 +1,17 @@
+# CAUSE model comparison in two human GWAS studies
+
+250 papers · 249 validated tool families (49 native, 200 upstream) · 2,590 reviewed observations · 205 pending observations · 204 missing labels.
+
+CAUSE 1.2.0 nuisance estimation and Bayesian sharing/causal model fitting, with native LD clumping, paired ELPD checks and directional replay of reported results.
+
+**Warnings and required actions**
+
+Use matched alleles and a direction-specific clumped SNP set or matched LD panel. Install CAUSE 1.2.0 with loo 2.4.1 for new fits. Correlated pleiotropy can limit interpretation.
+
+[Command and comparison results](../../cause-mr.md)
+
+---
+
 # Illumina sequencing workflows in six studies
 
 250 papers · 248 validated tool families (49 native, 199 upstream) · 2,588 reviewed observations · 207 pending observations · 205 missing labels.
@@ -1575,7 +1589,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | PRS-CSx | 2 | upstream-adapter-validated | Pinned upstream cross-population posterior estimation with ancestry-specific weights, native genotype scoring and standardized linear score combination. |
 | Arriba | 2 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
 | SeSAMe | 2 | missing | No equivalent workflow identified in the current source inventory. |
-| CAUSE | 2 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
+| CAUSE | 2 | upstream-adapter-validated | CAUSE 1.2.0 nuisance estimation and Bayesian sharing/causal model fitting, with native LD clumping, paired ELPD checks and directional replay of reported results. |
 | PolyFun | 2 | missing | No equivalent workflow identified in the current source inventory. |
 | COMMOT | 2 | missing | Primary P100 explicitly uses COMMOT0.0.3 for spatial communication; CellPhoneDB permutations and generic spatial helpers do not establish this transport analysis. |
 | SAW | 2 | missing | Uppercase SAW is the named Stereo-seq pipeline. P117 reports7.0.0/GRCh38; P094 leaves its edition unstated. Source, license and runtime require separate review before permitted installation. |

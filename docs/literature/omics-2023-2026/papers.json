@@ -37443,18 +37443,23 @@
       {
         "tool_id": "cause",
         "tool": "CAUSE",
-        "analysis_role": "Causal inference with correlated pleiotropy",
+        "analysis_role": "Mendelian randomization sensitivity analysis for dilated cardiomyopathy",
         "evidence_section": "Methods / MR for DCM",
         "evidence_paragraph_index": 44,
         "matched_text": "CAUSE",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "1.2.0",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "da004be0bebbc45432ce97fa0a7d357f647c6da2112f348357263ac5e7d3174f",
-        "use_summary": "Causal inference with correlated pleiotropy.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631763/ (section: Methods / MR for DCM)"
+        "use_summary": "Tested selected exposure-to-DCM and DCM-to-outcome pairs after discovery and MR-Egger filtering. CAUSE 1.2.0 estimated nuisance parameters from one million random markers and compared causal and sharing models at exposure P < 0.001 after LD pruning at r² < 0.0005 over 10 Mb.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631763/ (section: Methods / MR for DCM)",
+        "implementation_scope_note": "Supplementary Table 29 presents six causal-minus-sharing Z scores. The authors’ pipeline samples with seed 100. Replaying these six directional tests does not rerun the original GWAS or reconstruct its clumped SNP sets.",
+        "source_role_qualification": {
+          "record": "docs/literature/cause-studies/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "cellbender",
@@ -56382,18 +56387,23 @@
       {
         "tool_id": "cause",
         "tool": "CAUSE",
-        "analysis_role": "Causal inference with correlated pleiotropy",
+        "analysis_role": "Bidirectional effects of depression and a gastrointestinal disease factor",
         "evidence_section": "Methods / Gastrointestinal factor follow-up analysis / CAUSE",
         "evidence_paragraph_index": 43,
         "matched_text": "CAUSE",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "1.2.0",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "6bd7bf4c11b84ba00840033a43a467117dc288b75a0634c4f6b8444cce494653",
-        "use_summary": "Causal inference with correlated pleiotropy.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553304/ (section: Methods / Gastrointestinal factor follow-up analysis / CAUSE)"
+        "use_summary": "Fit CAUSE 1.2.0 with MDD and the gastrointestinal common factor in both directions. Used approximately one million random variants for nuisance estimation, exposure P < 0.001 and r² < 0.01 in a Phase 3 European 1000 Genomes panel, comparing Beta(1,2), Beta(1,10) and Beta(1,100) priors on shared-factor fraction q.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553304/ (section: Methods / Gastrointestinal factor follow-up analysis / CAUSE)",
+        "implementation_scope_note": "The study warns that correlated pleiotropy may inflate the apparent bidirectional evidence. Extended Data Fig. 2 supplies eighteen ordered ELPD comparisons across the two directions and three priors. The method paragraph gives no clumping window.",
+        "source_role_qualification": {
+          "record": "docs/literature/cause-studies/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "coloc",

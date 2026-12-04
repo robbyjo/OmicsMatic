@@ -1,3 +1,17 @@
+# CAUSE model comparison in two human GWAS studies
+
+250 papers · 249 validated tool families (49 native, 200 upstream) · 2,590 reviewed observations · 205 pending observations · 204 missing labels.
+
+CAUSE 1.2.0 nuisance estimation and Bayesian sharing/causal model fitting, with native LD clumping, paired ELPD checks and directional replay of reported results.
+
+**Warnings and required actions**
+
+Use matched alleles and a direction-specific clumped SNP set or matched LD panel. Install CAUSE 1.2.0 with loo 2.4.1 for new fits. Correlated pleiotropy can limit interpretation.
+
+[Command and comparison results](../../cause-mr.md)
+
+---
+
 # Illumina sequencing workflows in six studies
 
 250 papers · 248 validated tool families (49 native, 199 upstream) · 2,588 reviewed observations · 207 pending observations · 205 missing labels.
@@ -3030,7 +3044,7 @@ Nature Genetics · 2024-11-21 · [DOI](https://doi.org/10.1038/s41588-024-01975-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | ANNOVAR | Variant functional annotation. | Methods / Locus definitions, variant annotation and gene prioritization / Functional mapping and annotation processing and annotation |
-| CAUSE | Causal inference with correlated pleiotropy. | Methods / MR for DCM |
+| CAUSE | Tested selected exposure-to-DCM and DCM-to-outcome pairs after discovery and MR-Egger filtering. CAUSE 1.2.0 estimated nuisance parameters from one million random markers and compared causal and sharing models at exposure P < 0.001 after LD pruning at r² < 0.0005 over 10 Mb. | Methods / MR for DCM |
 | CellBender | Reused published DCM-versus-control differential-expression results derived from CellBender-adjusted counts, requiring adjusted two-sided P below 0.05 and absence of the published background-contamination flag for that source dataset. | Methods / Single-cell expression and DE |
 | coloc | Shared-signal colocalization analysis. | Methods / Locus definitions, variant annotation and gene prioritization / MR and colocalization for eQTLs and pQTLs |
 | DESeq2 | Reported DESeq2 1.20.0 for cardiac cell-type analyses. The checked supplement describes DESeq2 normalization of donor/cell-type pseudobulk counts after edgeR filtering, followed by limma-voom tests for cell-type programs and DCM-versus-control differences. Disease testing used disease and sex covariates with BH correction. | Code availability |
@@ -3935,7 +3949,7 @@ Nature Genetics · 2026-08-26 · [DOI](https://doi.org/10.1038/s41588-026-02735-
 | --- | --- | --- |
 | ACAT | Cauchy aggregation of association evidence. | Methods / Biological annotations / Gene expression of second-order factors |
 | BEDTools | The authors intersected independent loci across factors and classified a locus as unique when it had no overlap with any other factor. | Methods / Multivariate GWAS / Independent loci and QSNP heterogeneity |
-| CAUSE | Causal inference with correlated pleiotropy. | Methods / Gastrointestinal factor follow-up analysis / CAUSE |
+| CAUSE | Fit CAUSE 1.2.0 with MDD and the gastrointestinal common factor in both directions. Used approximately one million random variants for nuisance estimation, exposure P < 0.001 and r² < 0.01 in a Phase 3 European 1000 Genomes panel, comparing Beta(1,2), Beta(1,10) and Beta(1,100) priors on shared-factor fraction q. | Methods / Gastrointestinal factor follow-up analysis / CAUSE |
 | coloc | Shared-signal colocalization analysis. | Methods / Biological annotations / Gene expression of second-order factors |
 | FUMA | Used FUMA 1.5.2 on multivariate genomic SEM results to clump loci with a 1000 Genomes Phase 3 European reference and the reported r-squared > 0.6 and LD-block distance > 250 kb rules. Later combined FUMA/MAGMA gene associations mapped with 10 kb windows at P < 0.05/19154 with gsMAP expression correlations above 0.50. | Methods / Multivariate GWAS / Independent loci and QSNP heterogeneity |
 | FUSION | Transcriptome-wide association and conditional follow-up. | Methods / Biological annotations / Gene expression of second-order factors |

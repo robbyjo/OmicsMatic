@@ -48636,6 +48636,40 @@
         "record": "docs/literature/illumina-studies/SOURCE-ROLES.json",
         "attribution": "study methods"
       }
+    },
+    {
+      "pmcid": "PMC11631763",
+      "doi": "10.1038/s41588-024-01975-5",
+      "tool_id": "cause",
+      "analysis_role": "Mendelian randomization sensitivity analysis for dilated cardiomyopathy",
+      "use_summary": "Tested selected exposure-to-DCM and DCM-to-outcome pairs after discovery and MR-Egger filtering. CAUSE 1.2.0 estimated nuisance parameters from one million random markers and compared causal and sharing models at exposure P < 0.001 after LD pruning at r² < 0.0005 over 10 Mb.",
+      "implementation_scope_note": "Supplementary Table 29 presents six causal-minus-sharing Z scores. The authors’ pipeline samples with seed 100. Replaying these six directional tests does not rerun the original GWAS or reconstruct its clumped SNP sets.",
+      "evidence_paragraph_sha256": "da004be0bebbc45432ce97fa0a7d357f647c6da2112f348357263ac5e7d3174f",
+      "evidence_paragraph_index": 44,
+      "evidence_section": "Methods / MR for DCM",
+      "matched_text": "CAUSE",
+      "version_reported_near_name": "1.2.0",
+      "source_role_qualification": {
+        "record": "docs/literature/cause-studies/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      }
+    },
+    {
+      "pmcid": "PMC13553304",
+      "doi": "10.1038/s41588-026-02735-3",
+      "tool_id": "cause",
+      "analysis_role": "Bidirectional effects of depression and a gastrointestinal disease factor",
+      "use_summary": "Fit CAUSE 1.2.0 with MDD and the gastrointestinal common factor in both directions. Used approximately one million random variants for nuisance estimation, exposure P < 0.001 and r² < 0.01 in a Phase 3 European 1000 Genomes panel, comparing Beta(1,2), Beta(1,10) and Beta(1,100) priors on shared-factor fraction q.",
+      "implementation_scope_note": "The study warns that correlated pleiotropy may inflate the apparent bidirectional evidence. Extended Data Fig. 2 supplies eighteen ordered ELPD comparisons across the two directions and three priors. The method paragraph gives no clumping window.",
+      "evidence_paragraph_sha256": "6bd7bf4c11b84ba00840033a43a467117dc288b75a0634c4f6b8444cce494653",
+      "evidence_paragraph_index": 43,
+      "evidence_section": "Methods / Gastrointestinal factor follow-up analysis / CAUSE",
+      "matched_text": "CAUSE",
+      "version_reported_near_name": "1.2.0",
+      "source_role_qualification": {
+        "record": "docs/literature/cause-studies/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      }
     }
   ]
 }

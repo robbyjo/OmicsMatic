@@ -1,3 +1,17 @@
+# CAUSE model comparison in two human GWAS studies
+
+250 papers · 249 validated tool families (49 native, 200 upstream) · 2,590 reviewed observations · 205 pending observations · 204 missing labels.
+
+CAUSE 1.2.0 nuisance estimation and Bayesian sharing/causal model fitting, with native LD clumping, paired ELPD checks and directional replay of reported results.
+
+**Warnings and required actions**
+
+Use matched alleles and a direction-specific clumped SNP set or matched LD panel. Install CAUSE 1.2.0 with loo 2.4.1 for new fits. Correlated pleiotropy can limit interpretation.
+
+[Command and comparison results](../../cause-mr.md)
+
+---
+
 # Illumina sequencing workflows in six studies
 
 250 papers · 248 validated tool families (49 native, 199 upstream) · 2,588 reviewed observations · 207 pending observations · 205 missing labels.
