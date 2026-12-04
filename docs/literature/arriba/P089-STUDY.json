@@ -1,0 +1,4107 @@
+{
+  "paper": "P089",
+  "doi": "10.1038/s41588-023-01561-1",
+  "author_panel": "Extended Data Fig. 7b",
+  "reported_features": "PUBLISHED-FIGURES.json",
+  "raw_archives": "PAPER-REFERENCES-GCS.json",
+  "same_input_check": "A single complete STAR 2.7.3a alignment per cell line was supplied to the original Arriba 2.3.0 binary and the packaged public command. Both retained and discarded TSVs were read back and compared byte for byte by SHA-256.",
+  "article_scope": "The paper names STAR 2.7.3a, Arriba 2.3.0 and IGV review. Exact RNA caller arguments, reference build, annotation, per-junction support counts and nucleotide coordinates are unreported.",
+  "reconstruction": "The source GEO library-processing records document GRCh37 for expression quantification. The fusion replay uses GRCh37 Ensembl release 87, the original Arriba 2.3.0 release databases and demonstration settings, uncompressed FASTQs, and BAM compression level 1. The demonstration's later-STAR chimMultimapNmax=50 was rejected before mapping by STAR 2.7.3a with WithinBAM. The replay explicitly selects the 2.7.3a default chimMultimapNmax=0 to produce the hard-clipped chimeric BAM required by Arriba.",
+  "star_version_compatibility_source": "https://github.com/alexdobin/STAR/blob/2.7.3a/source/ParametersChimeric_initialize.cpp",
+  "controlled_primary_tumors": "The primary DLBCL cases reported in Extended Data Fig. 7c are distinct from these public cell lines. Their dbGaP reads require authorized access.",
+  "vcf_scope": "Additional downstream qualification compares the original Arriba 2.3.0 VCF converter with native Java on each passing-call table. The paper does not report this export step.",
+  "sra_toolkit": {
+    "sra_toolkit": "3.2.1",
+    "toolkit_archive_sha256": "e48add68c9a2ce8a38d1223e5b48a460201aa3e37db01c319fcbe7d758c67335",
+    "toolkit_source": "https://ftp-trace.ncbi.nlm.nih.gov/sra/sdk/3.2.1/sratoolkit.3.2.1-ubuntu64.tar.gz",
+    "ena_query": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA854968&result=read_run"
+  },
+  "references": {
+    "Homo_sapiens.GRCh37.dna.primary_assembly.fa": {
+      "bytes": 3153507220,
+      "sha256": "3a3872e7bdd1532fdbfbc3afd70c04ff8a12a109319ae050c91d962f32e16a4f"
+    },
+    "Homo_sapiens.GRCh37.87.chr.gtf": {
+      "bytes": 1188326231,
+      "sha256": "004cfe7cf4f876e7b302e256be25f9b4b3815699a728d18b1aeab68a16c6f798"
+    },
+    "Homo_sapiens.GRCh37.dna.primary_assembly.fa.fai": {
+      "bytes": 2743,
+      "sha256": "04cb9e93515ab0bd77ddcc1a6e931d6ade9c7b2b39823289ab9a5629e18935d8"
+    },
+    "index-STAR-2.7.3a/genomeParameters.txt": {
+      "bytes": 1004,
+      "sha256": "55c6e9c35e10681cc762e92e1742d288b9985f86b8a8ba9e5afe621f226b0cfc"
+    },
+    "2.3.0/blacklist_hg19_hs37d5_GRCh37_v2.3.0.tsv.gz": {
+      "bytes": 46639988,
+      "sha256": "dff864e7f207e6550d69388c31a02bac52cf0d03bb36fabd3cb8bab25e908f50"
+    },
+    "2.3.0/known_fusions_hg19_hs37d5_GRCh37_v2.3.0.tsv.gz": {
+      "bytes": 11964,
+      "sha256": "cc9303f96ed6a414e4ab41e675d6d0d31d27bd3da67b16188fa42d1c6e9d6452"
+    },
+    "2.3.0/protein_domains_hg19_hs37d5_GRCh37_v2.3.0.gff3": {
+      "bytes": 20325958,
+      "sha256": "ef883d2682d11585dcded0489d5b15e8638d352487b13bbd9f4ff11c52b38197"
+    }
+  },
+  "results": {
+    "SUDHL6": {
+      "public_source": {
+        "accession": "SRR19938568",
+        "sample": "SAMN29477032",
+        "geo": "GSM6285350",
+        "sample_name": "SUDHL6",
+        "project": "PRJNA854968",
+        "library_strategy": "RNA-Seq",
+        "layout": "PAIRED",
+        "ena_read_pairs": 66359172,
+        "ena_bases": 13343047690,
+        "source_sra": {
+          "run": "SRR19938568",
+          "bytes": 5005558144,
+          "md5": "6c070c728a8854d732fcd957079a1f0a",
+          "sha256": "7614a03cab8b15b22c48a0b6bbdc786024eda6829f1ab7dd8577704bd47eeba8",
+          "source": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR19938568/SRR19938568"
+        },
+        "fastqs": [
+          {
+            "file": "SRR19938568_1.fastq",
+            "bytes": 18987420348,
+            "sha256": "5e40e36dd23d0ea0c2ccec143a69e9481d79eabea3a25cff51435ec58ded6eb8",
+            "read_records": 66359172
+          },
+          {
+            "file": "SRR19938568_2.fastq",
+            "bytes": 18997647796,
+            "sha256": "4d2a18e8ee75f948b1becd9360b3f890ef21d0c17806d491fc7e2d811d7dc1e2",
+            "read_records": 66359172
+          }
+        ],
+        "ncbi_fasterq_export_log": [
+          "spots read      : 66,359,172",
+          "reads read      : 132,718,344",
+          "reads written   : 132,718,344"
+        ]
+      },
+      "caller_comparison": {
+        "cell_line": "SUDHL6",
+        "source": {
+          "run": "SRR19938568",
+          "geo": "GSM6285350",
+          "pairs": 66359172,
+          "partner": "PVT1",
+          "source_md5": "6c070c728a8854d732fcd957079a1f0a",
+          "source_sha256": "7614a03cab8b15b22c48a0b6bbdc786024eda6829f1ab7dd8577704bd47eeba8"
+        },
+        "paper_version": "2.3.0",
+        "star_version": "2.7.3a",
+        "index_annotation": "Ensembl GRCh37.87",
+        "star_options": [
+          "--genomeLoad",
+          "NoSharedMemory",
+          "--outSAMtype",
+          "BAM",
+          "Unsorted",
+          "--outSAMunmapped",
+          "Within",
+          "--outBAMcompression",
+          "1",
+          "--outFilterMultimapNmax",
+          "50",
+          "--peOverlapNbasesMin",
+          "10",
+          "--alignSplicedMateMapLminOverLmate",
+          "0.5",
+          "--alignSJstitchMismatchNmax",
+          "5",
+          "-1",
+          "5",
+          "5",
+          "--chimSegmentMin",
+          "10",
+          "--chimOutType",
+          "WithinBAM",
+          "HardClip",
+          "--chimJunctionOverhangMin",
+          "10",
+          "--chimScoreDropMax",
+          "30",
+          "--chimScoreJunctionNonGTAG",
+          "0",
+          "--chimScoreSeparation",
+          "1",
+          "--chimSegmentReadGapMax",
+          "3",
+          "--chimMultimapNmax",
+          "0"
+        ],
+        "processed_pairs": 66359172,
+        "qualified_runtime_sha256": {
+          "star": "eaa1e1c86762855cf5b5328092c3fa169a25ef4410732f4f98c0b21d89297d64",
+          "arriba": "f8f8e05cf4a46762d9fb06b58b87772912ad5bdc9befc835e69036cdc9e8afa5"
+        },
+        "package_sha256": "2554b8ddf249192268f00754ec50c1cac8c0827f60a78cb7c018926f2d20759d",
+        "bam_bytes": 11140509408,
+        "bam_sha256": "dbecd93f62e7fb8a86c04fae1cd611376670524095623d48926d8efdd0b22727",
+        "manifest_sha256": "83d486b57f65fd37ce5ac26170d887c2476ac30cb39f757b60d1674a615fb014",
+        "tables": {
+          "fusions.tsv": {
+            "bytes": 43273,
+            "sha256": "c7e5cb4d99b52069420429f6c97d53a0d1f0931d707c20f749bf3fd22a610a23",
+            "rows": 43,
+            "confidence": {
+              "high": 13,
+              "medium": 8,
+              "low": 22
+            },
+            "reported_partner_pair_rows": [
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128806980",
+                "breakpoint2": "9:37302185",
+                "site1": "exon/splice-site",
+                "site2": "CDS/splice-site",
+                "type": "translocation",
+                "split_reads1": "45",
+                "split_reads2": "142",
+                "discordant_mates": "18",
+                "coverage1": "295",
+                "coverage2": "927",
+                "confidence": "high",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "duplicates(48),low_entropy(2)",
+                "transcript_id1": "ENST00000521951",
+                "transcript_id2": "ENST00000336755",
+                "row_1based_excluding_header": 1,
+                "fusion_transcript_sha256": "e876a598c726a53e6ea36d552a772807bcbc2acce37e7eae50a5250f1093e479",
+                "fusion_transcript_characters": 282
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128808254",
+                "breakpoint2": "9:37302185",
+                "site1": "exon/splice-site",
+                "site2": "CDS/splice-site",
+                "type": "translocation",
+                "split_reads1": "15",
+                "split_reads2": "60",
+                "discordant_mates": "24",
+                "coverage1": "141",
+                "coverage2": "927",
+                "confidence": "high",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "duplicates(33),low_entropy(2)",
+                "transcript_id1": "ENST00000517790",
+                "transcript_id2": "ENST00000336755",
+                "row_1based_excluding_header": 2,
+                "fusion_transcript_sha256": "57a1e96947956bd607a6bfdc7ae3287ca975f5c759bdd78585cb8a672da6159d",
+                "fusion_transcript_characters": 300
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128808317",
+                "breakpoint2": "9:37302185",
+                "site1": "exon/splice-site",
+                "site2": "CDS/splice-site",
+                "type": "translocation",
+                "split_reads1": "2",
+                "split_reads2": "9",
+                "discordant_mates": "29",
+                "coverage1": "90",
+                "coverage2": "927",
+                "confidence": "high",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "duplicates(9),low_entropy(1)",
+                "transcript_id1": "ENST00000518528",
+                "transcript_id2": "ENST00000336755",
+                "row_1based_excluding_header": 3,
+                "fusion_transcript_sha256": "e7d9f849429cf2db11cb2f1741b5517a94fafaec8f97e650083a19c664519f56",
+                "fusion_transcript_characters": 361
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128806980",
+                "breakpoint2": "9:37304185",
+                "site1": "exon/splice-site",
+                "site2": "CDS/splice-site",
+                "type": "translocation",
+                "split_reads1": "0",
+                "split_reads2": "5",
+                "discordant_mates": "6",
+                "coverage1": "295",
+                "coverage2": "1229",
+                "confidence": "medium",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": ".",
+                "transcript_id1": "ENST00000521951",
+                "transcript_id2": "ENST00000336755",
+                "row_1based_excluding_header": 4,
+                "fusion_transcript_sha256": "4498d4ce8fb72e5f1ceb1f18b1932e8be82a62514ee509534407f2f37e8fb1ee",
+                "fusion_transcript_characters": 307
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128808317",
+                "breakpoint2": "9:37304185",
+                "site1": "exon/splice-site",
+                "site2": "CDS/splice-site",
+                "type": "translocation",
+                "split_reads1": "0",
+                "split_reads2": "1",
+                "discordant_mates": "8",
+                "coverage1": "90",
+                "coverage2": "1229",
+                "confidence": "medium",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "duplicates(2)",
+                "transcript_id1": "ENST00000518528",
+                "transcript_id2": "ENST00000336755",
+                "row_1based_excluding_header": 5,
+                "fusion_transcript_sha256": "2eb648235b09e0a326705f39199fd4c9d8b484994038ebad925b6c57b29a9f82",
+                "fusion_transcript_characters": 391
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128808254",
+                "breakpoint2": "9:37305541",
+                "site1": "exon/splice-site",
+                "site2": "CDS/splice-site",
+                "type": "translocation",
+                "split_reads1": "0",
+                "split_reads2": "2",
+                "discordant_mates": "0",
+                "coverage1": "141",
+                "coverage2": "1128",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "duplicates(1)",
+                "transcript_id1": "ENST00000517525",
+                "transcript_id2": "ENST00000336755",
+                "row_1based_excluding_header": 6,
+                "fusion_transcript_sha256": "620e4ac3492c8cb9c3a8d34bf9d0358308001bc9e8ca70d7b5dc7eb16e4c5b5c",
+                "fusion_transcript_characters": 157
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128806980",
+                "breakpoint2": "9:37305541",
+                "site1": "exon/splice-site",
+                "site2": "CDS/splice-site",
+                "type": "translocation",
+                "split_reads1": "1",
+                "split_reads2": "0",
+                "discordant_mates": "0",
+                "coverage1": "295",
+                "coverage2": "1128",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": ".",
+                "transcript_id1": "ENST00000521951",
+                "transcript_id2": "ENST00000336755",
+                "row_1based_excluding_header": 7,
+                "fusion_transcript_sha256": "308f32ae12b956d9f6992793f35cf9d18506dbe11f5569081233aa27d45e0e86",
+                "fusion_transcript_characters": 152
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128806980",
+                "breakpoint2": "9:37349354",
+                "site1": "exon/splice-site",
+                "site2": "CDS/splice-site",
+                "type": "translocation",
+                "split_reads1": "1",
+                "split_reads2": "0",
+                "discordant_mates": "0",
+                "coverage1": "295",
+                "coverage2": "1385",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": ".",
+                "transcript_id1": "ENST00000521951",
+                "transcript_id2": "ENST00000336755",
+                "row_1based_excluding_header": 8,
+                "fusion_transcript_sha256": "297957b64a830b81cd048c57881830e851708b90bd1f5d4a8352487ff28cc5a2",
+                "fusion_transcript_characters": 169
+              }
+            ]
+          },
+          "fusions.discarded.tsv": {
+            "bytes": 86669766,
+            "sha256": "afa74cd89d080e51844e4d6a1e4297c9298072ecb9adc489de3c9b39418436fd",
+            "rows": 378745,
+            "confidence": {
+              "low": 378745
+            },
+            "reported_partner_pair_rows": [
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128808217",
+                "breakpoint2": "9:37302183",
+                "site1": "exon",
+                "site2": "intron",
+                "type": "translocation",
+                "split_reads1": "0",
+                "split_reads2": "0",
+                "discordant_mates": "26",
+                "coverage1": "211",
+                "coverage2": "927",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "duplicates(8),in_vitro",
+                "transcript_id1": ".",
+                "transcript_id2": ".",
+                "row_1based_excluding_header": 2330
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128806980",
+                "breakpoint2": "9:37249490",
+                "site1": "exon/splice-site",
+                "site2": "intron",
+                "type": "translocation",
+                "split_reads1": "0",
+                "split_reads2": "1",
+                "discordant_mates": "18",
+                "coverage1": "295",
+                "coverage2": "25",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "duplicates(5),in_vitro",
+                "transcript_id1": ".",
+                "transcript_id2": ".",
+                "row_1based_excluding_header": 5702
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128806981",
+                "breakpoint2": "9:37302213",
+                "site1": "intron",
+                "site2": "CDS",
+                "type": "translocation",
+                "split_reads1": "0",
+                "split_reads2": "0",
+                "discordant_mates": "18",
+                "coverage1": "217",
+                "coverage2": "10",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "duplicates(5),in_vitro",
+                "transcript_id1": ".",
+                "transcript_id2": ".",
+                "row_1based_excluding_header": 17193
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128806961",
+                "breakpoint2": "9:37304305",
+                "site1": "exon",
+                "site2": "CDS",
+                "type": "translocation",
+                "split_reads1": "0",
+                "split_reads2": "0",
+                "discordant_mates": "2",
+                "coverage1": "295",
+                "coverage2": "7",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "relative_support",
+                "transcript_id1": ".",
+                "transcript_id2": ".",
+                "row_1based_excluding_header": 20705
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128806975",
+                "breakpoint2": "9:37302188",
+                "site1": "exon",
+                "site2": "CDS",
+                "type": "translocation",
+                "split_reads1": "0",
+                "split_reads2": "0",
+                "discordant_mates": "18",
+                "coverage1": "295",
+                "coverage2": "927",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "duplicates(5),in_vitro",
+                "transcript_id1": ".",
+                "transcript_id2": ".",
+                "row_1based_excluding_header": 21589
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128806981",
+                "breakpoint2": "9:37304199",
+                "site1": "intron",
+                "site2": "CDS",
+                "type": "translocation",
+                "split_reads1": "0",
+                "split_reads2": "0",
+                "discordant_mates": "7",
+                "coverage1": "217",
+                "coverage2": "1229",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "in_vitro",
+                "transcript_id1": ".",
+                "transcript_id2": ".",
+                "row_1based_excluding_header": 21942
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128806964",
+                "breakpoint2": "9:37304178",
+                "site1": "exon",
+                "site2": "intron",
+                "type": "translocation",
+                "split_reads1": "0",
+                "split_reads2": "0",
+                "discordant_mates": "7",
+                "coverage1": "295",
+                "coverage2": "1085",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "in_vitro",
+                "transcript_id1": ".",
+                "transcript_id2": ".",
+                "row_1based_excluding_header": 26166
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128806961",
+                "breakpoint2": "9:37302186",
+                "site1": "exon",
+                "site2": "CDS",
+                "type": "translocation",
+                "split_reads1": "0",
+                "split_reads2": "0",
+                "discordant_mates": "18",
+                "coverage1": "295",
+                "coverage2": "927",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "duplicates(5),in_vitro",
+                "transcript_id1": ".",
+                "transcript_id2": ".",
+                "row_1based_excluding_header": 49347
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128808254",
+                "breakpoint2": "9:37260452",
+                "site1": "exon/splice-site",
+                "site2": "intron",
+                "type": "translocation",
+                "split_reads1": "1",
+                "split_reads2": "0",
+                "discordant_mates": "24",
+                "coverage1": "141",
+                "coverage2": "51",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "duplicates(8),in_vitro",
+                "transcript_id1": ".",
+                "transcript_id2": ".",
+                "row_1based_excluding_header": 49887
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128808195",
+                "breakpoint2": "9:37302185",
+                "site1": "exon",
+                "site2": "CDS",
+                "type": "translocation",
+                "split_reads1": "0",
+                "split_reads2": "0",
+                "discordant_mates": "26",
+                "coverage1": "222",
+                "coverage2": "927",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "duplicates(8),in_vitro",
+                "transcript_id1": ".",
+                "transcript_id2": ".",
+                "row_1based_excluding_header": 70451
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128829130",
+                "breakpoint2": "9:37302185",
+                "site1": "intron",
+                "site2": "CDS/splice-site",
+                "type": "translocation",
+                "split_reads1": "1",
+                "split_reads2": "3",
+                "discordant_mates": "30",
+                "coverage1": "17",
+                "coverage2": "927",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "duplicates(10),select_best",
+                "transcript_id1": ".",
+                "transcript_id2": ".",
+                "row_1based_excluding_header": 90663
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128806975",
+                "breakpoint2": "9:37302186",
+                "site1": "exon",
+                "site2": "CDS",
+                "type": "translocation",
+                "split_reads1": "0",
+                "split_reads2": "0",
+                "discordant_mates": "18",
+                "coverage1": "295",
+                "coverage2": "927",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "duplicates(5),in_vitro",
+                "transcript_id1": ".",
+                "transcript_id2": ".",
+                "row_1based_excluding_header": 108839
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128806981",
+                "breakpoint2": "9:37302201",
+                "site1": "intron",
+                "site2": "CDS",
+                "type": "translocation",
+                "split_reads1": "0",
+                "split_reads2": "0",
+                "discordant_mates": "18",
+                "coverage1": "217",
+                "coverage2": "10",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "duplicates(5),in_vitro",
+                "transcript_id1": ".",
+                "transcript_id2": ".",
+                "row_1based_excluding_header": 121358
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128808254",
+                "breakpoint2": "9:37291736",
+                "site1": "exon/splice-site",
+                "site2": "intron",
+                "type": "translocation",
+                "split_reads1": "0",
+                "split_reads2": "1",
+                "discordant_mates": "24",
+                "coverage1": "141",
+                "coverage2": "18",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "duplicates(8),in_vitro",
+                "transcript_id1": ".",
+                "transcript_id2": ".",
+                "row_1based_excluding_header": 130635
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128806981",
+                "breakpoint2": "9:37302186",
+                "site1": "intron",
+                "site2": "CDS",
+                "type": "translocation",
+                "split_reads1": "0",
+                "split_reads2": "0",
+                "discordant_mates": "18",
+                "coverage1": "217",
+                "coverage2": "927",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "duplicates(5),in_vitro",
+                "transcript_id1": ".",
+                "transcript_id2": ".",
+                "row_1based_excluding_header": 134105
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128806980",
+                "breakpoint2": "9:37302191",
+                "site1": "exon/splice-site",
+                "site2": "CDS",
+                "type": "translocation",
+                "split_reads1": "0",
+                "split_reads2": "1",
+                "discordant_mates": "11",
+                "coverage1": "295",
+                "coverage2": "927",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "duplicates(1),in_vitro",
+                "transcript_id1": ".",
+                "transcript_id2": ".",
+                "row_1based_excluding_header": 137421
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128808252",
+                "breakpoint2": "9:37304220",
+                "site1": "exon",
+                "site2": "CDS",
+                "type": "translocation",
+                "split_reads1": "0",
+                "split_reads2": "0",
+                "discordant_mates": "9",
+                "coverage1": "141",
+                "coverage2": "1326",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "duplicates(2),in_vitro",
+                "transcript_id1": ".",
+                "transcript_id2": ".",
+                "row_1based_excluding_header": 153084
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128808252",
+                "breakpoint2": "9:37302185",
+                "site1": "exon",
+                "site2": "CDS",
+                "type": "translocation",
+                "split_reads1": "0",
+                "split_reads2": "0",
+                "discordant_mates": "29",
+                "coverage1": "141",
+                "coverage2": "927",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "duplicates(9),in_vitro",
+                "transcript_id1": ".",
+                "transcript_id2": ".",
+                "row_1based_excluding_header": 156755
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128808258",
+                "breakpoint2": "9:37302185",
+                "site1": "exon",
+                "site2": "CDS",
+                "type": "translocation",
+                "split_reads1": "0",
+                "split_reads2": "0",
+                "discordant_mates": "29",
+                "coverage1": "141",
+                "coverage2": "927",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "duplicates(9),in_vitro",
+                "transcript_id1": ".",
+                "transcript_id2": ".",
+                "row_1based_excluding_header": 163133
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128806961",
+                "breakpoint2": "9:37304198",
+                "site1": "exon",
+                "site2": "CDS",
+                "type": "translocation",
+                "split_reads1": "0",
+                "split_reads2": "0",
+                "discordant_mates": "7",
+                "coverage1": "295",
+                "coverage2": "1229",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "in_vitro",
+                "transcript_id1": ".",
+                "transcript_id2": ".",
+                "row_1based_excluding_header": 167411
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128806961",
+                "breakpoint2": "9:37302205",
+                "site1": "exon",
+                "site2": "CDS",
+                "type": "translocation",
+                "split_reads1": "0",
+                "split_reads2": "0",
+                "discordant_mates": "18",
+                "coverage1": "295",
+                "coverage2": "10",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "duplicates(5),in_vitro",
+                "transcript_id1": ".",
+                "transcript_id2": ".",
+                "row_1based_excluding_header": 177611
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128808305",
+                "breakpoint2": "9:37302184",
+                "site1": "exon",
+                "site2": "intron",
+                "type": "translocation",
+                "split_reads1": "0",
+                "split_reads2": "0",
+                "discordant_mates": "29",
+                "coverage1": "90",
+                "coverage2": "927",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "duplicates(9),in_vitro",
+                "transcript_id1": ".",
+                "transcript_id2": ".",
+                "row_1based_excluding_header": 181958
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128806968",
+                "breakpoint2": "9:37302186",
+                "site1": "exon",
+                "site2": "CDS",
+                "type": "translocation",
+                "split_reads1": "0",
+                "split_reads2": "0",
+                "discordant_mates": "18",
+                "coverage1": "295",
+                "coverage2": "927",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "duplicates(5),in_vitro",
+                "transcript_id1": ".",
+                "transcript_id2": ".",
+                "row_1based_excluding_header": 194245
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128829734",
+                "breakpoint2": "9:37219248",
+                "site1": "intron",
+                "site2": "intron",
+                "type": "translocation",
+                "split_reads1": "1",
+                "split_reads2": "4",
+                "discordant_mates": "31",
+                "coverage1": "2",
+                "coverage2": "28",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "duplicates(9),select_best",
+                "transcript_id1": ".",
+                "transcript_id2": ".",
+                "row_1based_excluding_header": 198480
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128806980",
+                "breakpoint2": "9:37247067",
+                "site1": "exon/splice-site",
+                "site2": "intron",
+                "type": "translocation",
+                "split_reads1": "1",
+                "split_reads2": "2",
+                "discordant_mates": "18",
+                "coverage1": "295",
+                "coverage2": "54",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "duplicates(7),mismappers(1),select_best",
+                "transcript_id1": ".",
+                "transcript_id2": ".",
+                "row_1based_excluding_header": 201495
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128808310",
+                "breakpoint2": "9:37304198",
+                "site1": "exon",
+                "site2": "CDS",
+                "type": "translocation",
+                "split_reads1": "0",
+                "split_reads2": "0",
+                "discordant_mates": "9",
+                "coverage1": "90",
+                "coverage2": "1229",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "duplicates(2),in_vitro",
+                "transcript_id1": ".",
+                "transcript_id2": ".",
+                "row_1based_excluding_header": 207054
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128808317",
+                "breakpoint2": "9:37260452",
+                "site1": "exon/splice-site",
+                "site2": "intron",
+                "type": "translocation",
+                "split_reads1": "0",
+                "split_reads2": "1",
+                "discordant_mates": "29",
+                "coverage1": "90",
+                "coverage2": "51",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "duplicates(9),select_best",
+                "transcript_id1": ".",
+                "transcript_id2": ".",
+                "row_1based_excluding_header": 224908
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128806974",
+                "breakpoint2": "9:37302186",
+                "site1": "exon",
+                "site2": "CDS",
+                "type": "translocation",
+                "split_reads1": "0",
+                "split_reads2": "0",
+                "discordant_mates": "18",
+                "coverage1": "295",
+                "coverage2": "927",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "duplicates(5),in_vitro",
+                "transcript_id1": ".",
+                "transcript_id2": ".",
+                "row_1based_excluding_header": 235005
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128806961",
+                "breakpoint2": "9:37302191",
+                "site1": "exon",
+                "site2": "CDS",
+                "type": "translocation",
+                "split_reads1": "0",
+                "split_reads2": "0",
+                "discordant_mates": "18",
+                "coverage1": "295",
+                "coverage2": "927",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "duplicates(5),in_vitro",
+                "transcript_id1": ".",
+                "transcript_id2": ".",
+                "row_1based_excluding_header": 241499
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128808162",
+                "breakpoint2": "9:37302188",
+                "site1": "exon",
+                "site2": "CDS",
+                "type": "translocation",
+                "split_reads1": "0",
+                "split_reads2": "0",
+                "discordant_mates": "22",
+                "coverage1": "253",
+                "coverage2": "927",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "duplicates(5),in_vitro",
+                "transcript_id1": ".",
+                "transcript_id2": ".",
+                "row_1based_excluding_header": 246687
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128808318",
+                "breakpoint2": "9:37302205",
+                "site1": "intron",
+                "site2": "CDS",
+                "type": "translocation",
+                "split_reads1": "0",
+                "split_reads2": "0",
+                "discordant_mates": "29",
+                "coverage1": "90",
+                "coverage2": "10",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "duplicates(9),in_vitro",
+                "transcript_id1": ".",
+                "transcript_id2": ".",
+                "row_1based_excluding_header": 259194
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128808222",
+                "breakpoint2": "9:37247080",
+                "site1": "exon",
+                "site2": "intron",
+                "type": "translocation",
+                "split_reads1": "0",
+                "split_reads2": "0",
+                "discordant_mates": "27",
+                "coverage1": "203",
+                "coverage2": "54",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "duplicates(8),in_vitro",
+                "transcript_id1": ".",
+                "transcript_id2": ".",
+                "row_1based_excluding_header": 272115
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128806980",
+                "breakpoint2": "9:37233676",
+                "site1": "exon/splice-site",
+                "site2": "intron",
+                "type": "translocation",
+                "split_reads1": "1",
+                "split_reads2": "0",
+                "discordant_mates": "18",
+                "coverage1": "295",
+                "coverage2": "31",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "duplicates(5),in_vitro",
+                "transcript_id1": ".",
+                "transcript_id2": ".",
+                "row_1based_excluding_header": 273163
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128806980",
+                "breakpoint2": "9:37260452",
+                "site1": "exon/splice-site",
+                "site2": "intron",
+                "type": "translocation",
+                "split_reads1": "2",
+                "split_reads2": "1",
+                "discordant_mates": "18",
+                "coverage1": "295",
+                "coverage2": "51",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "duplicates(5),select_best",
+                "transcript_id1": ".",
+                "transcript_id2": ".",
+                "row_1based_excluding_header": 286905
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128829130",
+                "breakpoint2": "9:37247067",
+                "site1": "intron",
+                "site2": "intron",
+                "type": "translocation",
+                "split_reads1": "0",
+                "split_reads2": "1",
+                "discordant_mates": "31",
+                "coverage1": "17",
+                "coverage2": "54",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "duplicates(9),in_vitro",
+                "transcript_id1": ".",
+                "transcript_id2": ".",
+                "row_1based_excluding_header": 295410
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128829100",
+                "breakpoint2": "9:37302184",
+                "site1": "intron",
+                "site2": "intron",
+                "type": "translocation",
+                "split_reads1": "0",
+                "split_reads2": "0",
+                "discordant_mates": "30",
+                "coverage1": "20",
+                "coverage2": "927",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "duplicates(9),in_vitro",
+                "transcript_id1": ".",
+                "transcript_id2": ".",
+                "row_1based_excluding_header": 299891
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128806981",
+                "breakpoint2": "9:37304198",
+                "site1": "intron",
+                "site2": "CDS",
+                "type": "translocation",
+                "split_reads1": "0",
+                "split_reads2": "0",
+                "discordant_mates": "7",
+                "coverage1": "217",
+                "coverage2": "1229",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "in_vitro",
+                "transcript_id1": ".",
+                "transcript_id2": ".",
+                "row_1based_excluding_header": 324931
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128808225",
+                "breakpoint2": "9:37302185",
+                "site1": "exon",
+                "site2": "CDS",
+                "type": "translocation",
+                "split_reads1": "0",
+                "split_reads2": "0",
+                "discordant_mates": "27",
+                "coverage1": "203",
+                "coverage2": "927",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "duplicates(8),in_vitro",
+                "transcript_id1": ".",
+                "transcript_id2": ".",
+                "row_1based_excluding_header": 325572
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128808258",
+                "breakpoint2": "9:37302186",
+                "site1": "exon",
+                "site2": "CDS",
+                "type": "translocation",
+                "split_reads1": "0",
+                "split_reads2": "0",
+                "discordant_mates": "29",
+                "coverage1": "141",
+                "coverage2": "927",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "duplicates(9),in_vitro",
+                "transcript_id1": ".",
+                "transcript_id2": ".",
+                "row_1based_excluding_header": 326587
+              },
+              {
+                "#gene1": "PVT1",
+                "gene2": "ZCCHC7",
+                "strand1(gene/fusion)": "+/+",
+                "strand2(gene/fusion)": "+/+",
+                "breakpoint1": "8:128806981",
+                "breakpoint2": "9:37304235",
+                "site1": "intron",
+                "site2": "CDS",
+                "type": "translocation",
+                "split_reads1": "0",
+                "split_reads2": "0",
+                "discordant_mates": "7",
+                "coverage1": "217",
+                "coverage2": "1254",
+                "confidence": "low",
+                "reading_frame": ".",
+                "tags": ".",
+                "retained_protein_domains": "|Zinc_knuckle(100%)",
+                "filters": "in_vitro",
+                "transcript_id1": ".",
+                "transcript_id2": ".",
+                "row_1based_excluding_header": 329018
+              }
+            ]
+          }
+        },
+        "star_statistics": [
+          "                                 Started job on |\tDec 04 21:20:26",
+          "                             Started mapping on |\tDec 04 21:21:06",
+          "                                    Finished on |\tDec 04 22:05:33",
+          "       Mapping speed, Million of reads per hour |\t89.57",
+          "",
+          "                          Number of input reads |\t66359172",
+          "                      Average input read length |\t201",
+          "                                    UNIQUE READS:",
+          "                   Uniquely mapped reads number |\t59280438",
+          "                        Uniquely mapped reads % |\t89.33%",
+          "                          Average mapped length |\t199.84",
+          "                       Number of splices: Total |\t34983060",
+          "            Number of splices: Annotated (sjdb) |\t34553829",
+          "                       Number of splices: GT/AG |\t34589006",
+          "                       Number of splices: GC/AG |\t255585",
+          "                       Number of splices: AT/AC |\t32826",
+          "               Number of splices: Non-canonical |\t105643",
+          "                      Mismatch rate per base, % |\t0.20%",
+          "                         Deletion rate per base |\t0.01%",
+          "                        Deletion average length |\t1.25",
+          "                        Insertion rate per base |\t0.01%",
+          "                       Insertion average length |\t1.65",
+          "                             MULTI-MAPPING READS:",
+          "        Number of reads mapped to multiple loci |\t4861545",
+          "             % of reads mapped to multiple loci |\t7.33%",
+          "        Number of reads mapped to too many loci |\t836",
+          "             % of reads mapped to too many loci |\t0.00%",
+          "                                  UNMAPPED READS:",
+          "  Number of reads unmapped: too many mismatches |\t46581",
+          "       % of reads unmapped: too many mismatches |\t0.07%",
+          "            Number of reads unmapped: too short |\t1884974",
+          "                 % of reads unmapped: too short |\t2.84%",
+          "                Number of reads unmapped: other |\t16043",
+          "                     % of reads unmapped: other |\t0.02%",
+          "                                  CHIMERIC READS:",
+          "                       Number of chimeric reads |\t439580",
+          "                            % of chimeric reads |\t0.66%"
+        ]
+      },
+      "independent_split_reads": {
+        "cell_line": "SUDHL6",
+        "genes": {
+          "PVT1": {
+            "chrom": "8",
+            "first": 128806779,
+            "last": 129113499,
+            "strand": "+"
+          },
+          "ZCCHC7": {
+            "chrom": "9",
+            "first": 37120536,
+            "last": 37358146,
+            "strand": "+"
+          }
+        },
+        "genome": "GRCh37",
+        "version": "1.19.2+htslib-1.19",
+        "SA_tagged_alignment_records_scanned": 623492,
+        "regional_endpoint_pairs": 33,
+        "unique_regional_split_templates": 389,
+        "scope": "Scanned each SA-tagged main/supplementary BAM record. Uniquely counted template names per pair of soft- or hard-clipped genomic boundaries. Included gene bodies and up to 50 kb downstream of ZCCHC7 in the RCK8 case. The caller additionally considers other evidence and filters.",
+        "top_regional_split_endpoints": [
+          {
+            "positions": [
+              128806980,
+              37302185
+            ],
+            "unique_templates": 235
+          },
+          {
+            "positions": [
+              128808254,
+              37302185
+            ],
+            "unique_templates": 103
+          },
+          {
+            "positions": [
+              128806980,
+              37302229
+            ],
+            "unique_templates": 24
+          },
+          {
+            "positions": [
+              128808317,
+              37302185
+            ],
+            "unique_templates": 12
+          },
+          {
+            "positions": [
+              128808254,
+              37302229
+            ],
+            "unique_templates": 7
+          },
+          {
+            "positions": [
+              128806980,
+              37247067
+            ],
+            "unique_templates": 6
+          },
+          {
+            "positions": [
+              128829130,
+              37302185
+            ],
+            "unique_templates": 6
+          },
+          {
+            "positions": [
+              128806980,
+              37304185
+            ],
+            "unique_templates": 5
+          },
+          {
+            "positions": [
+              128829734,
+              37219248
+            ],
+            "unique_templates": 5
+          },
+          {
+            "positions": [
+              128806980,
+              37260452
+            ],
+            "unique_templates": 3
+          },
+          {
+            "positions": [
+              128808254,
+              37305541
+            ],
+            "unique_templates": 3
+          },
+          {
+            "positions": [
+              128829074,
+              37302185
+            ],
+            "unique_templates": 3
+          },
+          {
+            "positions": [
+              128806944,
+              37302185
+            ],
+            "unique_templates": 2
+          },
+          {
+            "positions": [
+              128806980,
+              37302222
+            ],
+            "unique_templates": 2
+          },
+          {
+            "positions": [
+              128808211,
+              37302185
+            ],
+            "unique_templates": 2
+          },
+          {
+            "positions": [
+              128806905,
+              37302185
+            ],
+            "unique_templates": 1
+          },
+          {
+            "positions": [
+              128806953,
+              37302185
+            ],
+            "unique_templates": 1
+          },
+          {
+            "positions": [
+              128806954,
+              37302185
+            ],
+            "unique_templates": 1
+          },
+          {
+            "positions": [
+              128806980,
+              37233676
+            ],
+            "unique_templates": 1
+          },
+          {
+            "positions": [
+              128806980,
+              37249490
+            ],
+            "unique_templates": 1
+          }
+        ],
+        "regional_arriba_candidates": [
+          {
+            "table": "fusions.tsv",
+            "row": 1,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128806980",
+              "breakpoint2": "9:37302185",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "exon/splice-site",
+              "site2": "CDS/splice-site",
+              "type": "translocation",
+              "confidence": "high",
+              "split_reads1": "45",
+              "split_reads2": "142",
+              "discordant_mates": "18",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "duplicates(48),low_entropy(2)"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128806980,
+              37302185
+            ],
+            "exact_split_template_names": 235,
+            "exact_split_template_name_sha256": "395189315a69b90348a7d46f515f485b5c292a860215df9057ad232e7b66a767",
+            "within_two_bases_split_template_names": 235,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {
+                "ENST00000521951": {
+                  "feature": "exon",
+                  "number": 1,
+                  "reference_exon_edge": true
+                }
+              },
+              {
+                "ENST00000336755": {
+                  "feature": "exon",
+                  "number": 3,
+                  "reference_exon_edge": true
+                }
+              }
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "A",
+                "reference_window_21bp_plus": "TCTGCCCTCCAGTAAGTTCCA"
+              },
+              {
+                "reference_base": "G",
+                "reference_window_21bp_plus": "TGTTTTGTAGGAGAAGATGGT"
+              }
+            ]
+          },
+          {
+            "table": "fusions.tsv",
+            "row": 2,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128808254",
+              "breakpoint2": "9:37302185",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "exon/splice-site",
+              "site2": "CDS/splice-site",
+              "type": "translocation",
+              "confidence": "high",
+              "split_reads1": "15",
+              "split_reads2": "60",
+              "discordant_mates": "24",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "duplicates(33),low_entropy(2)"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128808254,
+              37302185
+            ],
+            "exact_split_template_names": 103,
+            "exact_split_template_name_sha256": "c89d5f36f9beb552ca2311a60ff222f8fb30a4ad9e1a727102dc17f1d46ca49f",
+            "within_two_bases_split_template_names": 103,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {
+                "ENST00000517790": {
+                  "feature": "exon",
+                  "number": 1,
+                  "reference_exon_edge": true
+                }
+              },
+              {
+                "ENST00000336755": {
+                  "feature": "exon",
+                  "number": 3,
+                  "reference_exon_edge": true
+                }
+              }
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "G",
+                "reference_window_21bp_plus": "ACATCTTGGAGGTGAGGACGT"
+              },
+              {
+                "reference_base": "G",
+                "reference_window_21bp_plus": "TGTTTTGTAGGAGAAGATGGT"
+              }
+            ]
+          },
+          {
+            "table": "fusions.tsv",
+            "row": 3,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128808317",
+              "breakpoint2": "9:37302185",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "exon/splice-site",
+              "site2": "CDS/splice-site",
+              "type": "translocation",
+              "confidence": "high",
+              "split_reads1": "2",
+              "split_reads2": "9",
+              "discordant_mates": "29",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "duplicates(9),low_entropy(1)"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128808317,
+              37302185
+            ],
+            "exact_split_template_names": 12,
+            "exact_split_template_name_sha256": "b578f6591ea872f722fa1627b9c3fd8ad928d385f6f44a9e8ea7852e710e83a7",
+            "within_two_bases_split_template_names": 12,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {
+                "ENST00000518528": {
+                  "feature": "exon",
+                  "number": 1,
+                  "reference_exon_edge": true
+                }
+              },
+              {
+                "ENST00000336755": {
+                  "feature": "exon",
+                  "number": 3,
+                  "reference_exon_edge": true
+                }
+              }
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "G",
+                "reference_window_21bp_plus": "TCCACTTACGGGTATGACTGT"
+              },
+              {
+                "reference_base": "G",
+                "reference_window_21bp_plus": "TGTTTTGTAGGAGAAGATGGT"
+              }
+            ]
+          },
+          {
+            "table": "fusions.tsv",
+            "row": 4,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128806980",
+              "breakpoint2": "9:37304185",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "exon/splice-site",
+              "site2": "CDS/splice-site",
+              "type": "translocation",
+              "confidence": "medium",
+              "split_reads1": "0",
+              "split_reads2": "5",
+              "discordant_mates": "6",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "."
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128806980,
+              37304185
+            ],
+            "exact_split_template_names": 5,
+            "exact_split_template_name_sha256": "4e8250a0b116a04019e9f89f73abf0f672561de2175c28f5a542bd78fe0e2779",
+            "within_two_bases_split_template_names": 5,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {
+                "ENST00000521951": {
+                  "feature": "exon",
+                  "number": 1,
+                  "reference_exon_edge": true
+                }
+              },
+              {
+                "ENST00000336755": {
+                  "feature": "exon",
+                  "number": 4,
+                  "reference_exon_edge": true
+                }
+              }
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "A",
+                "reference_window_21bp_plus": "TCTGCCCTCCAGTAAGTTCCA"
+              },
+              {
+                "reference_base": "G",
+                "reference_window_21bp_plus": "TTTCCCTTAGGCCCAGATAGC"
+              }
+            ]
+          },
+          {
+            "table": "fusions.tsv",
+            "row": 5,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128808317",
+              "breakpoint2": "9:37304185",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "exon/splice-site",
+              "site2": "CDS/splice-site",
+              "type": "translocation",
+              "confidence": "medium",
+              "split_reads1": "0",
+              "split_reads2": "1",
+              "discordant_mates": "8",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "duplicates(2)"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128808317,
+              37304185
+            ],
+            "exact_split_template_names": 1,
+            "exact_split_template_name_sha256": "91ab14dfe1372d1d6e1cfef0e0add4b44b646e53d2758dafff2d12b81aacf8a3",
+            "within_two_bases_split_template_names": 1,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {
+                "ENST00000518528": {
+                  "feature": "exon",
+                  "number": 1,
+                  "reference_exon_edge": true
+                }
+              },
+              {
+                "ENST00000336755": {
+                  "feature": "exon",
+                  "number": 4,
+                  "reference_exon_edge": true
+                }
+              }
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "G",
+                "reference_window_21bp_plus": "TCCACTTACGGGTATGACTGT"
+              },
+              {
+                "reference_base": "G",
+                "reference_window_21bp_plus": "TTTCCCTTAGGCCCAGATAGC"
+              }
+            ]
+          },
+          {
+            "table": "fusions.tsv",
+            "row": 6,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128808254",
+              "breakpoint2": "9:37305541",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "exon/splice-site",
+              "site2": "CDS/splice-site",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "0",
+              "split_reads2": "2",
+              "discordant_mates": "0",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "duplicates(1)"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128808254,
+              37305541
+            ],
+            "exact_split_template_names": 3,
+            "exact_split_template_name_sha256": "578dcea40fd703e717197127e059d85ad26be70eacdf6e5c78f17fc48b6bc5d9",
+            "within_two_bases_split_template_names": 3,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {
+                "ENST00000517525": {
+                  "feature": "exon",
+                  "number": 2,
+                  "reference_exon_edge": true
+                }
+              },
+              {
+                "ENST00000336755": {
+                  "feature": "exon",
+                  "number": 5,
+                  "reference_exon_edge": true
+                }
+              }
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "G",
+                "reference_window_21bp_plus": "ACATCTTGGAGGTGAGGACGT"
+              },
+              {
+                "reference_base": "A",
+                "reference_window_21bp_plus": "CGCCACATAGAAAGTTCGTCG"
+              }
+            ]
+          },
+          {
+            "table": "fusions.tsv",
+            "row": 7,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128806980",
+              "breakpoint2": "9:37305541",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "exon/splice-site",
+              "site2": "CDS/splice-site",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "1",
+              "split_reads2": "0",
+              "discordant_mates": "0",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "."
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128806980,
+              37305541
+            ],
+            "exact_split_template_names": 1,
+            "exact_split_template_name_sha256": "a822b09b36dfc1d26116bf1ac71e14c01c14883760fb680c69ea6d1437dc828c",
+            "within_two_bases_split_template_names": 1,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {
+                "ENST00000521951": {
+                  "feature": "exon",
+                  "number": 1,
+                  "reference_exon_edge": true
+                }
+              },
+              {
+                "ENST00000336755": {
+                  "feature": "exon",
+                  "number": 5,
+                  "reference_exon_edge": true
+                }
+              }
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "A",
+                "reference_window_21bp_plus": "TCTGCCCTCCAGTAAGTTCCA"
+              },
+              {
+                "reference_base": "A",
+                "reference_window_21bp_plus": "CGCCACATAGAAAGTTCGTCG"
+              }
+            ]
+          },
+          {
+            "table": "fusions.tsv",
+            "row": 8,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128806980",
+              "breakpoint2": "9:37349354",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "exon/splice-site",
+              "site2": "CDS/splice-site",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "1",
+              "split_reads2": "0",
+              "discordant_mates": "0",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "."
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128806980,
+              37349354
+            ],
+            "exact_split_template_names": 1,
+            "exact_split_template_name_sha256": "9f166329801f1bb05fcbcbdfcc09ebdb2ccabab4fd4c64e1d602976de733237d",
+            "within_two_bases_split_template_names": 1,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {
+                "ENST00000521951": {
+                  "feature": "exon",
+                  "number": 1,
+                  "reference_exon_edge": true
+                }
+              },
+              {
+                "ENST00000336755": {
+                  "feature": "exon",
+                  "number": 7,
+                  "reference_exon_edge": true
+                }
+              }
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "A",
+                "reference_window_21bp_plus": "TCTGCCCTCCAGTAAGTTCCA"
+              },
+              {
+                "reference_base": "A",
+                "reference_window_21bp_plus": "CATGTTGCAGACCAAACCTGG"
+              }
+            ]
+          },
+          {
+            "table": "fusions.discarded.tsv",
+            "row": 2330,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128808217",
+              "breakpoint2": "9:37302183",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "exon",
+              "site2": "intron",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "0",
+              "split_reads2": "0",
+              "discordant_mates": "26",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "duplicates(8),in_vitro"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128808217,
+              37302183
+            ],
+            "exact_split_template_names": 0,
+            "exact_split_template_name_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "within_two_bases_split_template_names": 0,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {},
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "C",
+                "reference_window_21bp_plus": "AACCTCGTGGCCTGGTCTCCA"
+              },
+              {
+                "reference_base": "A",
+                "reference_window_21bp_plus": "TTTGTTTTGTAGGAGAAGATG"
+              }
+            ]
+          },
+          {
+            "table": "fusions.discarded.tsv",
+            "row": 5702,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128806980",
+              "breakpoint2": "9:37249490",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "exon/splice-site",
+              "site2": "intron",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "0",
+              "split_reads2": "1",
+              "discordant_mates": "18",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "duplicates(5),in_vitro"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128806980,
+              37249490
+            ],
+            "exact_split_template_names": 1,
+            "exact_split_template_name_sha256": "015194a0e597e0a2a2f9ffbb6bc681214c3458baf7398953d47833488e66b799",
+            "within_two_bases_split_template_names": 1,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {},
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "A",
+                "reference_window_21bp_plus": "TCTGCCCTCCAGTAAGTTCCA"
+              },
+              {
+                "reference_base": "A",
+                "reference_window_21bp_plus": "TGTTGTTTAGACAGCGTCTTG"
+              }
+            ]
+          },
+          {
+            "table": "fusions.discarded.tsv",
+            "row": 17193,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128806981",
+              "breakpoint2": "9:37302213",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "intron",
+              "site2": "CDS",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "0",
+              "split_reads2": "0",
+              "discordant_mates": "18",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "duplicates(5),in_vitro"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128806981,
+              37302213
+            ],
+            "exact_split_template_names": 0,
+            "exact_split_template_name_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "within_two_bases_split_template_names": 0,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {},
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "G",
+                "reference_window_21bp_plus": "CTGCCCTCCAGTAAGTTCCAA"
+              },
+              {
+                "reference_base": "T",
+                "reference_window_21bp_plus": "GGTCCATCAGTGACAAAGACA"
+              }
+            ]
+          },
+          {
+            "table": "fusions.discarded.tsv",
+            "row": 20705,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128806961",
+              "breakpoint2": "9:37304305",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "exon",
+              "site2": "CDS",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "0",
+              "split_reads2": "0",
+              "discordant_mates": "2",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "relative_support"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128806961,
+              37304305
+            ],
+            "exact_split_template_names": 0,
+            "exact_split_template_name_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "within_two_bases_split_template_names": 0,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {},
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "A",
+                "reference_window_21bp_plus": "CTGTGGAGACACGGCCAGATC"
+              },
+              {
+                "reference_base": "C",
+                "reference_window_21bp_plus": "CTGCCCCTTACCACGAGTACG"
+              }
+            ]
+          },
+          {
+            "table": "fusions.discarded.tsv",
+            "row": 21589,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128806975",
+              "breakpoint2": "9:37302188",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "exon",
+              "site2": "CDS",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "0",
+              "split_reads2": "0",
+              "discordant_mates": "18",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "duplicates(5),in_vitro"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128806975,
+              37302188
+            ],
+            "exact_split_template_names": 0,
+            "exact_split_template_name_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "within_two_bases_split_template_names": 0,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {},
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "C",
+                "reference_window_21bp_plus": "CCAGATCTGCCCTCCAGTAAG"
+              },
+              {
+                "reference_base": "A",
+                "reference_window_21bp_plus": "TTTGTAGGAGAAGATGGTATA"
+              }
+            ]
+          },
+          {
+            "table": "fusions.discarded.tsv",
+            "row": 21942,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128806981",
+              "breakpoint2": "9:37304199",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "intron",
+              "site2": "CDS",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "0",
+              "split_reads2": "0",
+              "discordant_mates": "7",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "in_vitro"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128806981,
+              37304199
+            ],
+            "exact_split_template_names": 0,
+            "exact_split_template_name_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "within_two_bases_split_template_names": 0,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {},
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "G",
+                "reference_window_21bp_plus": "CTGCCCTCCAGTAAGTTCCAA"
+              },
+              {
+                "reference_base": "T",
+                "reference_window_21bp_plus": "AGATAGCTAATAACCGAACAC"
+              }
+            ]
+          },
+          {
+            "table": "fusions.discarded.tsv",
+            "row": 26166,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128806964",
+              "breakpoint2": "9:37304178",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "exon",
+              "site2": "intron",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "0",
+              "split_reads2": "0",
+              "discordant_mates": "7",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "in_vitro"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128806964,
+              37304178
+            ],
+            "exact_split_template_names": 0,
+            "exact_split_template_name_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "within_two_bases_split_template_names": 0,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {},
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "G",
+                "reference_window_21bp_plus": "TGGAGACACGGCCAGATCTGC"
+              },
+              {
+                "reference_base": "C",
+                "reference_window_21bp_plus": "ATTTTTTTTTCCCTTAGGCCC"
+              }
+            ]
+          },
+          {
+            "table": "fusions.discarded.tsv",
+            "row": 49347,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128806961",
+              "breakpoint2": "9:37302186",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "exon",
+              "site2": "CDS",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "0",
+              "split_reads2": "0",
+              "discordant_mates": "18",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "duplicates(5),in_vitro"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128806961,
+              37302186
+            ],
+            "exact_split_template_names": 0,
+            "exact_split_template_name_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "within_two_bases_split_template_names": 0,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {},
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "A",
+                "reference_window_21bp_plus": "CTGTGGAGACACGGCCAGATC"
+              },
+              {
+                "reference_base": "A",
+                "reference_window_21bp_plus": "GTTTTGTAGGAGAAGATGGTA"
+              }
+            ]
+          },
+          {
+            "table": "fusions.discarded.tsv",
+            "row": 49887,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128808254",
+              "breakpoint2": "9:37260452",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "exon/splice-site",
+              "site2": "intron",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "1",
+              "split_reads2": "0",
+              "discordant_mates": "24",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "duplicates(8),in_vitro"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128808254,
+              37260452
+            ],
+            "exact_split_template_names": 1,
+            "exact_split_template_name_sha256": "b91ded3344c9488a6a64372167b3a2dd08b3b1d5c512371a52299ed95c3cd2cd",
+            "within_two_bases_split_template_names": 1,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {},
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "G",
+                "reference_window_21bp_plus": "ACATCTTGGAGGTGAGGACGT"
+              },
+              {
+                "reference_base": "T",
+                "reference_window_21bp_plus": "ATCTACAAAGTACAAGTTCAA"
+              }
+            ]
+          },
+          {
+            "table": "fusions.discarded.tsv",
+            "row": 70451,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128808195",
+              "breakpoint2": "9:37302185",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "exon",
+              "site2": "CDS",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "0",
+              "split_reads2": "0",
+              "discordant_mates": "26",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "duplicates(8),in_vitro"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128808195,
+              37302185
+            ],
+            "exact_split_template_names": 0,
+            "exact_split_template_name_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "within_two_bases_split_template_names": 0,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {},
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "G",
+                "reference_window_21bp_plus": "TACAGAATCCGTGTCTGGGAG"
+              },
+              {
+                "reference_base": "G",
+                "reference_window_21bp_plus": "TGTTTTGTAGGAGAAGATGGT"
+              }
+            ]
+          },
+          {
+            "table": "fusions.discarded.tsv",
+            "row": 90663,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128829130",
+              "breakpoint2": "9:37302185",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "intron",
+              "site2": "CDS/splice-site",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "1",
+              "split_reads2": "3",
+              "discordant_mates": "30",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "duplicates(10),select_best"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128829130,
+              37302185
+            ],
+            "exact_split_template_names": 6,
+            "exact_split_template_name_sha256": "760f0efdb60b2212e327295bba0d02ccb4ebe3f9ef3aa1f407204e758e00bcc3",
+            "within_two_bases_split_template_names": 6,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {},
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "G",
+                "reference_window_21bp_plus": "GCATCATGTTGGTAAGTCTCT"
+              },
+              {
+                "reference_base": "G",
+                "reference_window_21bp_plus": "TGTTTTGTAGGAGAAGATGGT"
+              }
+            ]
+          },
+          {
+            "table": "fusions.discarded.tsv",
+            "row": 108839,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128806975",
+              "breakpoint2": "9:37302186",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "exon",
+              "site2": "CDS",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "0",
+              "split_reads2": "0",
+              "discordant_mates": "18",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "duplicates(5),in_vitro"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128806975,
+              37302186
+            ],
+            "exact_split_template_names": 0,
+            "exact_split_template_name_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "within_two_bases_split_template_names": 0,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {},
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "C",
+                "reference_window_21bp_plus": "CCAGATCTGCCCTCCAGTAAG"
+              },
+              {
+                "reference_base": "A",
+                "reference_window_21bp_plus": "GTTTTGTAGGAGAAGATGGTA"
+              }
+            ]
+          },
+          {
+            "table": "fusions.discarded.tsv",
+            "row": 121358,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128806981",
+              "breakpoint2": "9:37302201",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "intron",
+              "site2": "CDS",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "0",
+              "split_reads2": "0",
+              "discordant_mates": "18",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "duplicates(5),in_vitro"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128806981,
+              37302201
+            ],
+            "exact_split_template_names": 0,
+            "exact_split_template_name_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "within_two_bases_split_template_names": 0,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {},
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "G",
+                "reference_window_21bp_plus": "CTGCCCTCCAGTAAGTTCCAA"
+              },
+              {
+                "reference_base": "C",
+                "reference_window_21bp_plus": "ATGGTATAAACTGGTCCATCA"
+              }
+            ]
+          },
+          {
+            "table": "fusions.discarded.tsv",
+            "row": 130635,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128808254",
+              "breakpoint2": "9:37291736",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "exon/splice-site",
+              "site2": "intron",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "0",
+              "split_reads2": "1",
+              "discordant_mates": "24",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "duplicates(8),in_vitro"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128808254,
+              37291736
+            ],
+            "exact_split_template_names": 1,
+            "exact_split_template_name_sha256": "69c9764031abac9e09a5c049dad6b10e60571e3d7173013aa6299910fac55d4e",
+            "within_two_bases_split_template_names": 1,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {},
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "G",
+                "reference_window_21bp_plus": "ACATCTTGGAGGTGAGGACGT"
+              },
+              {
+                "reference_base": "G",
+                "reference_window_21bp_plus": "TGTTGCCCAGGCTGGAGTGCA"
+              }
+            ]
+          },
+          {
+            "table": "fusions.discarded.tsv",
+            "row": 134105,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128806981",
+              "breakpoint2": "9:37302186",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "intron",
+              "site2": "CDS",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "0",
+              "split_reads2": "0",
+              "discordant_mates": "18",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "duplicates(5),in_vitro"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128806981,
+              37302186
+            ],
+            "exact_split_template_names": 0,
+            "exact_split_template_name_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "within_two_bases_split_template_names": 235,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {},
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "G",
+                "reference_window_21bp_plus": "CTGCCCTCCAGTAAGTTCCAA"
+              },
+              {
+                "reference_base": "A",
+                "reference_window_21bp_plus": "GTTTTGTAGGAGAAGATGGTA"
+              }
+            ]
+          },
+          {
+            "table": "fusions.discarded.tsv",
+            "row": 137421,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128806980",
+              "breakpoint2": "9:37302191",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "exon/splice-site",
+              "site2": "CDS",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "0",
+              "split_reads2": "1",
+              "discordant_mates": "11",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "duplicates(1),in_vitro"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128806980,
+              37302191
+            ],
+            "exact_split_template_names": 1,
+            "exact_split_template_name_sha256": "9b4844c8280f5394da6383123521a9c6af1ad06fee3370729ce8e9b2be13ed7a",
+            "within_two_bases_split_template_names": 1,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {},
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "A",
+                "reference_window_21bp_plus": "TCTGCCCTCCAGTAAGTTCCA"
+              },
+              {
+                "reference_base": "A",
+                "reference_window_21bp_plus": "GTAGGAGAAGATGGTATAAAC"
+              }
+            ]
+          },
+          {
+            "table": "fusions.discarded.tsv",
+            "row": 153084,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128808252",
+              "breakpoint2": "9:37304220",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "exon",
+              "site2": "CDS",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "0",
+              "split_reads2": "0",
+              "discordant_mates": "9",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "duplicates(2),in_vitro"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128808252,
+              37304220
+            ],
+            "exact_split_template_names": 0,
+            "exact_split_template_name_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "within_two_bases_split_template_names": 0,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {},
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "G",
+                "reference_window_21bp_plus": "TTACATCTTGGAGGTGAGGAC"
+              },
+              {
+                "reference_base": "G",
+                "reference_window_21bp_plus": "CTGGAAGATGGACCCAGCGGT"
+              }
+            ]
+          },
+          {
+            "table": "fusions.discarded.tsv",
+            "row": 156755,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128808252",
+              "breakpoint2": "9:37302185",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "exon",
+              "site2": "CDS",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "0",
+              "split_reads2": "0",
+              "discordant_mates": "29",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "duplicates(9),in_vitro"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128808252,
+              37302185
+            ],
+            "exact_split_template_names": 0,
+            "exact_split_template_name_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "within_two_bases_split_template_names": 103,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {},
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "G",
+                "reference_window_21bp_plus": "TTACATCTTGGAGGTGAGGAC"
+              },
+              {
+                "reference_base": "G",
+                "reference_window_21bp_plus": "TGTTTTGTAGGAGAAGATGGT"
+              }
+            ]
+          },
+          {
+            "table": "fusions.discarded.tsv",
+            "row": 163133,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128808258",
+              "breakpoint2": "9:37302185",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "exon",
+              "site2": "CDS",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "0",
+              "split_reads2": "0",
+              "discordant_mates": "29",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "duplicates(9),in_vitro"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128808258,
+              37302185
+            ],
+            "exact_split_template_names": 0,
+            "exact_split_template_name_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "within_two_bases_split_template_names": 0,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {},
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "A",
+                "reference_window_21bp_plus": "CTTGGAGGTGAGGACGTGCCT"
+              },
+              {
+                "reference_base": "G",
+                "reference_window_21bp_plus": "TGTTTTGTAGGAGAAGATGGT"
+              }
+            ]
+          },
+          {
+            "table": "fusions.discarded.tsv",
+            "row": 167411,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128806961",
+              "breakpoint2": "9:37304198",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "exon",
+              "site2": "CDS",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "0",
+              "split_reads2": "0",
+              "discordant_mates": "7",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "in_vitro"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128806961,
+              37304198
+            ],
+            "exact_split_template_names": 0,
+            "exact_split_template_name_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "within_two_bases_split_template_names": 0,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {},
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "A",
+                "reference_window_21bp_plus": "CTGTGGAGACACGGCCAGATC"
+              },
+              {
+                "reference_base": "A",
+                "reference_window_21bp_plus": "CAGATAGCTAATAACCGAACA"
+              }
+            ]
+          },
+          {
+            "table": "fusions.discarded.tsv",
+            "row": 177611,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128806961",
+              "breakpoint2": "9:37302205",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "exon",
+              "site2": "CDS",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "0",
+              "split_reads2": "0",
+              "discordant_mates": "18",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "duplicates(5),in_vitro"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128806961,
+              37302205
+            ],
+            "exact_split_template_names": 0,
+            "exact_split_template_name_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "within_two_bases_split_template_names": 0,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {},
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "A",
+                "reference_window_21bp_plus": "CTGTGGAGACACGGCCAGATC"
+              },
+              {
+                "reference_base": "T",
+                "reference_window_21bp_plus": "TATAAACTGGTCCATCAGTGA"
+              }
+            ]
+          },
+          {
+            "table": "fusions.discarded.tsv",
+            "row": 181958,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128808305",
+              "breakpoint2": "9:37302184",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "exon",
+              "site2": "intron",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "0",
+              "split_reads2": "0",
+              "discordant_mates": "29",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "duplicates(9),in_vitro"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128808305,
+              37302184
+            ],
+            "exact_split_template_names": 0,
+            "exact_split_template_name_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "within_two_bases_split_template_names": 0,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {},
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "A",
+                "reference_window_21bp_plus": "CCCAACTGGAATTCCACTTAC"
+              },
+              {
+                "reference_base": "G",
+                "reference_window_21bp_plus": "TTGTTTTGTAGGAGAAGATGG"
+              }
+            ]
+          },
+          {
+            "table": "fusions.discarded.tsv",
+            "row": 194245,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128806968",
+              "breakpoint2": "9:37302186",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "exon",
+              "site2": "CDS",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "0",
+              "split_reads2": "0",
+              "discordant_mates": "18",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "duplicates(5),in_vitro"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128806968,
+              37302186
+            ],
+            "exact_split_template_names": 0,
+            "exact_split_template_name_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "within_two_bases_split_template_names": 0,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {},
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "G",
+                "reference_window_21bp_plus": "GACACGGCCAGATCTGCCCTC"
+              },
+              {
+                "reference_base": "A",
+                "reference_window_21bp_plus": "GTTTTGTAGGAGAAGATGGTA"
+              }
+            ]
+          },
+          {
+            "table": "fusions.discarded.tsv",
+            "row": 198480,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128829734",
+              "breakpoint2": "9:37219248",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "intron",
+              "site2": "intron",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "1",
+              "split_reads2": "4",
+              "discordant_mates": "31",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "duplicates(9),select_best"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128829734,
+              37219248
+            ],
+            "exact_split_template_names": 5,
+            "exact_split_template_name_sha256": "177833c3c1e7bf1046448086d0d93a5cd9105a15417d191c9a37d31050a12e1f",
+            "within_two_bases_split_template_names": 5,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {},
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "T",
+                "reference_window_21bp_plus": "TGTGTGTGTGTGTGTATATAC"
+              },
+              {
+                "reference_base": "T",
+                "reference_window_21bp_plus": "AATGTTTCTTTGGACAAAGCC"
+              }
+            ]
+          },
+          {
+            "table": "fusions.discarded.tsv",
+            "row": 201495,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128806980",
+              "breakpoint2": "9:37247067",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "exon/splice-site",
+              "site2": "intron",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "1",
+              "split_reads2": "2",
+              "discordant_mates": "18",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "duplicates(7),mismappers(1),select_best"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128806980,
+              37247067
+            ],
+            "exact_split_template_names": 6,
+            "exact_split_template_name_sha256": "142fcdb7169490632c50b6967f9710afa75de911a1391d155c9fe5d1f9e3718b",
+            "within_two_bases_split_template_names": 6,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {},
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "A",
+                "reference_window_21bp_plus": "TCTGCCCTCCAGTAAGTTCCA"
+              },
+              {
+                "reference_base": "A",
+                "reference_window_21bp_plus": "TCTTTGACAGATACCTCCCCA"
+              }
+            ]
+          },
+          {
+            "table": "fusions.discarded.tsv",
+            "row": 207054,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128808310",
+              "breakpoint2": "9:37304198",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "exon",
+              "site2": "CDS",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "0",
+              "split_reads2": "0",
+              "discordant_mates": "9",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "duplicates(2),in_vitro"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128808310,
+              37304198
+            ],
+            "exact_split_template_names": 0,
+            "exact_split_template_name_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "within_two_bases_split_template_names": 0,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {},
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "A",
+                "reference_window_21bp_plus": "CTGGAATTCCACTTACGGGTA"
+              },
+              {
+                "reference_base": "A",
+                "reference_window_21bp_plus": "CAGATAGCTAATAACCGAACA"
+              }
+            ]
+          },
+          {
+            "table": "fusions.discarded.tsv",
+            "row": 224908,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128808317",
+              "breakpoint2": "9:37260452",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "exon/splice-site",
+              "site2": "intron",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "0",
+              "split_reads2": "1",
+              "discordant_mates": "29",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "duplicates(9),select_best"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128808317,
+              37260452
+            ],
+            "exact_split_template_names": 1,
+            "exact_split_template_name_sha256": "4ebb0a4712e32be4eb601714ce862b15e648188ea9c38478e46daea1dbd74c59",
+            "within_two_bases_split_template_names": 1,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {},
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "G",
+                "reference_window_21bp_plus": "TCCACTTACGGGTATGACTGT"
+              },
+              {
+                "reference_base": "T",
+                "reference_window_21bp_plus": "ATCTACAAAGTACAAGTTCAA"
+              }
+            ]
+          },
+          {
+            "table": "fusions.discarded.tsv",
+            "row": 235005,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128806974",
+              "breakpoint2": "9:37302186",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "exon",
+              "site2": "CDS",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "0",
+              "split_reads2": "0",
+              "discordant_mates": "18",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "duplicates(5),in_vitro"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128806974,
+              37302186
+            ],
+            "exact_split_template_names": 0,
+            "exact_split_template_name_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "within_two_bases_split_template_names": 0,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {},
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "C",
+                "reference_window_21bp_plus": "GCCAGATCTGCCCTCCAGTAA"
+              },
+              {
+                "reference_base": "A",
+                "reference_window_21bp_plus": "GTTTTGTAGGAGAAGATGGTA"
+              }
+            ]
+          },
+          {
+            "table": "fusions.discarded.tsv",
+            "row": 241499,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128806961",
+              "breakpoint2": "9:37302191",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "exon",
+              "site2": "CDS",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "0",
+              "split_reads2": "0",
+              "discordant_mates": "18",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "duplicates(5),in_vitro"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128806961,
+              37302191
+            ],
+            "exact_split_template_names": 0,
+            "exact_split_template_name_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "within_two_bases_split_template_names": 0,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {},
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "A",
+                "reference_window_21bp_plus": "CTGTGGAGACACGGCCAGATC"
+              },
+              {
+                "reference_base": "A",
+                "reference_window_21bp_plus": "GTAGGAGAAGATGGTATAAAC"
+              }
+            ]
+          },
+          {
+            "table": "fusions.discarded.tsv",
+            "row": 246687,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128808162",
+              "breakpoint2": "9:37302188",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "exon",
+              "site2": "CDS",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "0",
+              "split_reads2": "0",
+              "discordant_mates": "22",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "duplicates(5),in_vitro"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128808162,
+              37302188
+            ],
+            "exact_split_template_names": 0,
+            "exact_split_template_name_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "within_two_bases_split_template_names": 0,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {},
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "C",
+                "reference_window_21bp_plus": "GAAAAACCTTCCCGGAAGCTG"
+              },
+              {
+                "reference_base": "A",
+                "reference_window_21bp_plus": "TTTGTAGGAGAAGATGGTATA"
+              }
+            ]
+          },
+          {
+            "table": "fusions.discarded.tsv",
+            "row": 259194,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128808318",
+              "breakpoint2": "9:37302205",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "intron",
+              "site2": "CDS",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "0",
+              "split_reads2": "0",
+              "discordant_mates": "29",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "duplicates(9),in_vitro"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128808318,
+              37302205
+            ],
+            "exact_split_template_names": 0,
+            "exact_split_template_name_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "within_two_bases_split_template_names": 0,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {},
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "G",
+                "reference_window_21bp_plus": "CCACTTACGGGTATGACTGTG"
+              },
+              {
+                "reference_base": "T",
+                "reference_window_21bp_plus": "TATAAACTGGTCCATCAGTGA"
+              }
+            ]
+          },
+          {
+            "table": "fusions.discarded.tsv",
+            "row": 272115,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128808222",
+              "breakpoint2": "9:37247080",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "exon",
+              "site2": "intron",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "0",
+              "split_reads2": "0",
+              "discordant_mates": "27",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "duplicates(8),in_vitro"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128808222,
+              37247080
+            ],
+            "exact_split_template_names": 0,
+            "exact_split_template_name_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "within_two_bases_split_template_names": 0,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {},
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "T",
+                "reference_window_21bp_plus": "CGTGGCCTGGTCTCCATTATT"
+              },
+              {
+                "reference_base": "C",
+                "reference_window_21bp_plus": "CCTCCCCAACCCCCTCTCCAC"
+              }
+            ]
+          },
+          {
+            "table": "fusions.discarded.tsv",
+            "row": 273163,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128806980",
+              "breakpoint2": "9:37233676",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "exon/splice-site",
+              "site2": "intron",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "1",
+              "split_reads2": "0",
+              "discordant_mates": "18",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "duplicates(5),in_vitro"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128806980,
+              37233676
+            ],
+            "exact_split_template_names": 1,
+            "exact_split_template_name_sha256": "d101d79b966c49be02d77397c2043f35b3b8affbaacffe44a317bb6d3bc18ee6",
+            "within_two_bases_split_template_names": 1,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {},
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "A",
+                "reference_window_21bp_plus": "TCTGCCCTCCAGTAAGTTCCA"
+              },
+              {
+                "reference_base": "T",
+                "reference_window_21bp_plus": "CATCTTTTAGTATTGCAGTGG"
+              }
+            ]
+          },
+          {
+            "table": "fusions.discarded.tsv",
+            "row": 286905,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128806980",
+              "breakpoint2": "9:37260452",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "exon/splice-site",
+              "site2": "intron",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "2",
+              "split_reads2": "1",
+              "discordant_mates": "18",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "duplicates(5),select_best"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128806980,
+              37260452
+            ],
+            "exact_split_template_names": 3,
+            "exact_split_template_name_sha256": "2f29f51e6f3a14f8ceebb9e2cd70104bee42e47ec1611b0fd581d87a63e3d0e7",
+            "within_two_bases_split_template_names": 3,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {},
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "A",
+                "reference_window_21bp_plus": "TCTGCCCTCCAGTAAGTTCCA"
+              },
+              {
+                "reference_base": "T",
+                "reference_window_21bp_plus": "ATCTACAAAGTACAAGTTCAA"
+              }
+            ]
+          },
+          {
+            "table": "fusions.discarded.tsv",
+            "row": 295410,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128829130",
+              "breakpoint2": "9:37247067",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "intron",
+              "site2": "intron",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "0",
+              "split_reads2": "1",
+              "discordant_mates": "31",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "duplicates(9),in_vitro"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128829130,
+              37247067
+            ],
+            "exact_split_template_names": 1,
+            "exact_split_template_name_sha256": "b7dd00b55bd5f7f174bbafc449c2ae02fcc14a0b2b258b224564253daf7e7f38",
+            "within_two_bases_split_template_names": 1,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {},
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "G",
+                "reference_window_21bp_plus": "GCATCATGTTGGTAAGTCTCT"
+              },
+              {
+                "reference_base": "A",
+                "reference_window_21bp_plus": "TCTTTGACAGATACCTCCCCA"
+              }
+            ]
+          },
+          {
+            "table": "fusions.discarded.tsv",
+            "row": 299891,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128829100",
+              "breakpoint2": "9:37302184",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "intron",
+              "site2": "intron",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "0",
+              "split_reads2": "0",
+              "discordant_mates": "30",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "duplicates(9),in_vitro"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128829100,
+              37302184
+            ],
+            "exact_split_template_names": 0,
+            "exact_split_template_name_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "within_two_bases_split_template_names": 1,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {},
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "T",
+                "reference_window_21bp_plus": "CATGCTGCCTTCAGCTTCCTT"
+              },
+              {
+                "reference_base": "G",
+                "reference_window_21bp_plus": "TTGTTTTGTAGGAGAAGATGG"
+              }
+            ]
+          },
+          {
+            "table": "fusions.discarded.tsv",
+            "row": 324931,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128806981",
+              "breakpoint2": "9:37304198",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "intron",
+              "site2": "CDS",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "0",
+              "split_reads2": "0",
+              "discordant_mates": "7",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "in_vitro"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128806981,
+              37304198
+            ],
+            "exact_split_template_names": 0,
+            "exact_split_template_name_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "within_two_bases_split_template_names": 0,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {},
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "G",
+                "reference_window_21bp_plus": "CTGCCCTCCAGTAAGTTCCAA"
+              },
+              {
+                "reference_base": "A",
+                "reference_window_21bp_plus": "CAGATAGCTAATAACCGAACA"
+              }
+            ]
+          },
+          {
+            "table": "fusions.discarded.tsv",
+            "row": 325572,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128808225",
+              "breakpoint2": "9:37302185",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "exon",
+              "site2": "CDS",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "0",
+              "split_reads2": "0",
+              "discordant_mates": "27",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "duplicates(8),in_vitro"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128808225,
+              37302185
+            ],
+            "exact_split_template_names": 0,
+            "exact_split_template_name_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "within_two_bases_split_template_names": 0,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {},
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "C",
+                "reference_window_21bp_plus": "GGCCTGGTCTCCATTATTTGA"
+              },
+              {
+                "reference_base": "G",
+                "reference_window_21bp_plus": "TGTTTTGTAGGAGAAGATGGT"
+              }
+            ]
+          },
+          {
+            "table": "fusions.discarded.tsv",
+            "row": 326587,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128808258",
+              "breakpoint2": "9:37302186",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "exon",
+              "site2": "CDS",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "0",
+              "split_reads2": "0",
+              "discordant_mates": "29",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "duplicates(9),in_vitro"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128808258,
+              37302186
+            ],
+            "exact_split_template_names": 0,
+            "exact_split_template_name_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "within_two_bases_split_template_names": 0,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {},
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "A",
+                "reference_window_21bp_plus": "CTTGGAGGTGAGGACGTGCCT"
+              },
+              {
+                "reference_base": "A",
+                "reference_window_21bp_plus": "GTTTTGTAGGAGAAGATGGTA"
+              }
+            ]
+          },
+          {
+            "table": "fusions.discarded.tsv",
+            "row": 329018,
+            "caller": {
+              "#gene1": "PVT1",
+              "gene2": "ZCCHC7",
+              "breakpoint1": "8:128806981",
+              "breakpoint2": "9:37304235",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "+/+",
+              "site1": "intron",
+              "site2": "CDS",
+              "type": "translocation",
+              "confidence": "low",
+              "split_reads1": "0",
+              "split_reads2": "0",
+              "discordant_mates": "7",
+              "reading_frame": ".",
+              "retained_protein_domains": "|Zinc_knuckle(100%)",
+              "filters": "in_vitro"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              128806981,
+              37304235
+            ],
+            "exact_split_template_names": 0,
+            "exact_split_template_name_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "within_two_bases_split_template_names": 0,
+            "ZCCHC7_bp_beyond_gene_end": 0,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {},
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "G",
+                "reference_window_21bp_plus": "CTGCCCTCCAGTAAGTTCCAA"
+              },
+              {
+                "reference_base": "T",
+                "reference_window_21bp_plus": "AGCGGTACTATTCAGCCAACA"
+              }
+            ]
+          }
+        ]
+      },
+      "downstream_vcf_comparison": {
+        "original_script_sha256": "66d53f014ac43f26187e702fb48fe68e586def4424e0092c776bac6b76c76c5b",
+        "jar_sha256": "2554b8ddf249192268f00754ec50c1cac8c0827f60a78cb7c018926f2d20759d",
+        "samtools": "1.19.2+htslib-1.19",
+        "results": {
+          "source_table": {
+            "input_sha256": "c7e5cb4d99b52069420429f6c97d53a0d1f0931d707c20f749bf3fd22a610a23",
+            "rows": 43,
+            "breakend_records": 86,
+            "equal_vcf_sha256": "9bfda1691ad58e0094b846f526b164d95ec375fd3d78ca40655509d04914782b",
+            "bytes": 9038
+          }
+        }
+      },
+      "completed_phases": [
+        {
+          "phase": "align",
+          "started": "2026-12-04T21:20:26.155448+00:00",
+          "finished": "2026-12-04T22:05:34.707714+00:00",
+          "exit": 0
+        },
+        {
+          "phase": "call",
+          "started": "2026-12-04T22:05:34.711562+00:00",
+          "finished": "2026-12-04T22:27:03.382629+00:00",
+          "exit": 0
+        },
+        {
+          "phase": "compare",
+          "started": "2026-12-04T22:32:35.551747+00:00",
+          "finished": "2026-12-04T22:33:50.336106+00:00",
+          "exit": 0
+        },
+        {
+          "phase": "reads",
+          "started": "2026-12-04T22:33:50.337364+00:00",
+          "finished": "2026-12-04T22:36:05.985441+00:00",
+          "exit": 0
+        }
+      ]
+    },
+    "RCK8": {
+      "public_source": {
+        "accession": "SRR19938574",
+        "sample": "SAMN29477038",
+        "geo": "GSM6285344",
+        "sample_name": "RCK8",
+        "project": "PRJNA854968",
+        "library_strategy": "RNA-Seq",
+        "layout": "PAIRED",
+        "ena_read_pairs": 62974140,
+        "ena_bases": 12662626616,
+        "source_sra": {
+          "run": "SRR19938574",
+          "bytes": 4691032321,
+          "md5": "33aa3e1684de5c488ba0b708ecff7fda",
+          "sha256": "1fdbcf7c3dbf9d4f1a4a7183c20f3412ef8317f3231320eb299d7e663c917d24",
+          "source": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR19938574/SRR19938574"
+        },
+        "fastqs": [
+          {
+            "file": "SRR19938574_1.fastq",
+            "bytes": 18017047012,
+            "sha256": "5ef94134f7a81d0c9a17ccd334b679d7dfecc07a2d371445698529f392faba82",
+            "read_records": 62974140
+          },
+          {
+            "file": "SRR19938574_2.fastq",
+            "bytes": 18026616746,
+            "sha256": "f3d95278336e719452c4a7d9e27d850d12dcab0e8a0eb6b9447d4ea92bfc23d8",
+            "read_records": 62974140
+          }
+        ],
+        "ncbi_fasterq_export_log": [
+          "spots read      : 62,974,140",
+          "reads read      : 125,948,280",
+          "reads written   : 125,948,280"
+        ]
+      },
+      "caller_comparison": {
+        "cell_line": "RCK8",
+        "source": {
+          "run": "SRR19938574",
+          "geo": "GSM6285344",
+          "pairs": 62974140,
+          "partner": "CD274",
+          "source_md5": "33aa3e1684de5c488ba0b708ecff7fda",
+          "source_sha256": "1fdbcf7c3dbf9d4f1a4a7183c20f3412ef8317f3231320eb299d7e663c917d24"
+        },
+        "paper_version": "2.3.0",
+        "star_version": "2.7.3a",
+        "index_annotation": "Ensembl GRCh37.87",
+        "star_options": [
+          "--genomeLoad",
+          "NoSharedMemory",
+          "--outSAMtype",
+          "BAM",
+          "Unsorted",
+          "--outSAMunmapped",
+          "Within",
+          "--outBAMcompression",
+          "1",
+          "--outFilterMultimapNmax",
+          "50",
+          "--peOverlapNbasesMin",
+          "10",
+          "--alignSplicedMateMapLminOverLmate",
+          "0.5",
+          "--alignSJstitchMismatchNmax",
+          "5",
+          "-1",
+          "5",
+          "5",
+          "--chimSegmentMin",
+          "10",
+          "--chimOutType",
+          "WithinBAM",
+          "HardClip",
+          "--chimJunctionOverhangMin",
+          "10",
+          "--chimScoreDropMax",
+          "30",
+          "--chimScoreJunctionNonGTAG",
+          "0",
+          "--chimScoreSeparation",
+          "1",
+          "--chimSegmentReadGapMax",
+          "3",
+          "--chimMultimapNmax",
+          "0"
+        ],
+        "processed_pairs": 62974140,
+        "qualified_runtime_sha256": {
+          "star": "eaa1e1c86762855cf5b5328092c3fa169a25ef4410732f4f98c0b21d89297d64",
+          "arriba": "f8f8e05cf4a46762d9fb06b58b87772912ad5bdc9befc835e69036cdc9e8afa5"
+        },
+        "package_sha256": "2554b8ddf249192268f00754ec50c1cac8c0827f60a78cb7c018926f2d20759d",
+        "bam_bytes": 10599496339,
+        "bam_sha256": "a5ee0869519b448c8165676b3d49d0912780e72659e0d30b56a275c05c8e26b2",
+        "manifest_sha256": "03ea139ea21515b72da34edafb89e047f6b532e8c703ecef0676bf4148983e96",
+        "tables": {
+          "fusions.tsv": {
+            "bytes": 88422,
+            "sha256": "1858dc6c14f0348aa76376bec9f3665bd1e2750105718753d09a160a8dd7a2bc",
+            "rows": 60,
+            "confidence": {
+              "high": 21,
+              "medium": 20,
+              "low": 19
+            },
+            "reported_partner_pair_rows": []
+          },
+          "fusions.discarded.tsv": {
+            "bytes": 77296041,
+            "sha256": "edf7444ccb09734a47a5f472f76ef2e398fc31d8e835095ff5a17f6b434dfbe5",
+            "rows": 340211,
+            "confidence": {
+              "low": 340211
+            },
+            "reported_partner_pair_rows": []
+          }
+        },
+        "star_statistics": [
+          "                                 Started job on |\tDec 04 21:20:26",
+          "                             Started mapping on |\tDec 04 21:21:06",
+          "                                    Finished on |\tDec 04 22:27:21",
+          "       Mapping speed, Million of reads per hour |\t57.03",
+          "",
+          "                          Number of input reads |\t62974140",
+          "                      Average input read length |\t201",
+          "                                    UNIQUE READS:",
+          "                   Uniquely mapped reads number |\t53772825",
+          "                        Uniquely mapped reads % |\t85.39%",
+          "                          Average mapped length |\t199.75",
+          "                       Number of splices: Total |\t33613894",
+          "            Number of splices: Annotated (sjdb) |\t33092894",
+          "                       Number of splices: GT/AG |\t33250529",
+          "                       Number of splices: GC/AG |\t252013",
+          "                       Number of splices: AT/AC |\t31210",
+          "               Number of splices: Non-canonical |\t80142",
+          "                      Mismatch rate per base, % |\t0.20%",
+          "                         Deletion rate per base |\t0.01%",
+          "                        Deletion average length |\t1.19",
+          "                        Insertion rate per base |\t0.01%",
+          "                       Insertion average length |\t1.71",
+          "                             MULTI-MAPPING READS:",
+          "        Number of reads mapped to multiple loci |\t6425050",
+          "             % of reads mapped to multiple loci |\t10.20%",
+          "        Number of reads mapped to too many loci |\t543",
+          "             % of reads mapped to too many loci |\t0.00%",
+          "                                  UNMAPPED READS:",
+          "  Number of reads unmapped: too many mismatches |\t36250",
+          "       % of reads unmapped: too many mismatches |\t0.06%",
+          "            Number of reads unmapped: too short |\t2467908",
+          "                 % of reads unmapped: too short |\t3.92%",
+          "                Number of reads unmapped: other |\t11608",
+          "                     % of reads unmapped: other |\t0.02%",
+          "                                  CHIMERIC READS:",
+          "                       Number of chimeric reads |\t435946",
+          "                            % of chimeric reads |\t0.69%"
+        ]
+      },
+      "independent_split_reads": {
+        "cell_line": "RCK8",
+        "genes": {
+          "CD274": {
+            "chrom": "9",
+            "first": 5450503,
+            "last": 5470566,
+            "strand": "+"
+          },
+          "ZCCHC7": {
+            "chrom": "9",
+            "first": 37120536,
+            "last": 37358146,
+            "strand": "+"
+          }
+        },
+        "genome": "GRCh37",
+        "version": "1.19.2+htslib-1.19",
+        "SA_tagged_alignment_records_scanned": 613748,
+        "regional_endpoint_pairs": 3,
+        "unique_regional_split_templates": 9,
+        "scope": "Scanned each SA-tagged main/supplementary BAM record. Uniquely counted template names per pair of soft- or hard-clipped genomic boundaries. Included gene bodies and up to 50 kb downstream of ZCCHC7 in the RCK8 case. The caller additionally considers other evidence and filters.",
+        "top_regional_split_endpoints": [
+          {
+            "positions": [
+              5469537,
+              37390515
+            ],
+            "unique_templates": 9
+          },
+          {
+            "positions": [
+              5469472,
+              37390515
+            ],
+            "unique_templates": 1
+          },
+          {
+            "positions": [
+              5469537,
+              37390472
+            ],
+            "unique_templates": 1
+          }
+        ],
+        "regional_arriba_candidates": [
+          {
+            "table": "fusions.tsv",
+            "row": 38,
+            "caller": {
+              "#gene1": "CD274",
+              "gene2": "RP11-397D12.4(6084),GRHPR(32148)",
+              "breakpoint1": "9:5469537",
+              "breakpoint2": "9:37390515",
+              "strand1(gene/fusion)": "+/+",
+              "strand2(gene/fusion)": "./-",
+              "site1": "3'UTR",
+              "site2": "intergenic",
+              "type": "inversion",
+              "confidence": "medium",
+              "split_reads1": "3",
+              "split_reads2": "4",
+              "discordant_mates": "0",
+              "reading_frame": ".",
+              "retained_protein_domains": "CD80-like_C2-set_immunoglobulin_domain_(100%),Immunoglobulin_C1-set_domain(100%),Immunoglobulin_V-set_domain(100%),Immunoglobulin_domain(100%)|",
+              "filters": "duplicates(2)"
+            },
+            "ordered_partner_then_ZCCHC7_positions": [
+              5469537,
+              37390515
+            ],
+            "exact_split_template_names": 9,
+            "exact_split_template_name_sha256": "309df69826948aa248b3bc491d6dcee04c68702ec68a09aa64f497a2305cdfb4",
+            "within_two_bases_split_template_names": 9,
+            "ZCCHC7_bp_beyond_gene_end": 32369,
+            "annotated_caller_transcripts_at_each_breakpoint": [
+              {
+                "ENST00000381573": {
+                  "feature": "exon",
+                  "number": 6,
+                  "reference_exon_edge": false,
+                  "utr": "3prime"
+                }
+              },
+              {}
+            ],
+            "reference_alleles": [
+              {
+                "reference_base": "C",
+                "reference_window_21bp_plus": "CTGCTGTGTACTTTGCTATTT"
+              },
+              {
+                "reference_base": "G",
+                "reference_window_21bp_plus": "ACTGGTCAAAGCAAGTCGCAA"
+              }
+            ]
+          }
+        ]
+      },
+      "downstream_vcf_comparison": {
+        "original_script_sha256": "66d53f014ac43f26187e702fb48fe68e586def4424e0092c776bac6b76c76c5b",
+        "jar_sha256": "2554b8ddf249192268f00754ec50c1cac8c0827f60a78cb7c018926f2d20759d",
+        "samtools": "1.19.2+htslib-1.19",
+        "results": {
+          "source_table": {
+            "input_sha256": "1858dc6c14f0348aa76376bec9f3665bd1e2750105718753d09a160a8dd7a2bc",
+            "rows": 60,
+            "breakend_records": 120,
+            "equal_vcf_sha256": "4eef070ee68055765af4ba226f77d91b0992da817cb43049f42f90c780664cfc",
+            "bytes": 12123
+          }
+        }
+      },
+      "completed_phases": [
+        {
+          "phase": "align",
+          "started": "2026-12-04T21:20:26.156765+00:00",
+          "finished": "2026-12-04T22:27:22.006103+00:00",
+          "exit": 0
+        },
+        {
+          "phase": "call",
+          "started": "2026-12-04T22:32:35.581893+00:00",
+          "finished": "2026-12-04T22:48:38.523047+00:00",
+          "exit": 0
+        },
+        {
+          "phase": "compare",
+          "started": "2026-12-04T22:48:38.524404+00:00",
+          "finished": "2026-12-04T22:49:48.773447+00:00",
+          "exit": 0
+        },
+        {
+          "phase": "reads",
+          "started": "2026-12-04T22:49:48.774635+00:00",
+          "finished": "2026-12-04T22:51:28.153938+00:00",
+          "exit": 0
+        }
+      ]
+    }
+  },
+  "recovery": [
+    "Restore the two public .sra files using the generation-qualified commands in PAPER-REFERENCES-GCS.json into a new WORK/originals. Confirm lengths, SHA-256 and NCBI MD5. Restore the exact Ensembl GRCh37.87 FASTA/GTF and upstream 2.3.0 blacklist/known/domain files listed in references.",
+    "Set REF to the restored references directory. Build index-STAR-2.7.3a with the checked STAR 2.7.3a genomeGenerate, sjdbOverhang=100 and the named GTF/FASTA. Use samtools faidx for the FASTA. Select the two program versions using the runtime instructions and set JAR to the verified OmicsMatic package.",
+    "For each RUN, create WORK/RUN-fastq and WORK/RUN-fasterq-tmp. Run fasterq-dump 3.2.1 --split-files --threads 6 --temp WORK/RUN-fasterq-tmp --outdir WORK/RUN-fastq WORK/originals/RUN.sra. Check the two expected FASTQ hashes and record counts.",
+    "For each CELL (SUDHL6 or RCK8), run open_cell_lines.py --phase PHASE --cell CELL --work WORK --references REF --jar JAR --threads 12 with PHASE successively align, call and compare. Use --runtime-prefix to select a nondefault qualified runtime root.",
+    "Run junction_reads.py --cell CELL --work WORK --references REF --out WORK/CELL/junctions.json. Compare the study-specific fields, all table hashes, matched regional calls and supporting template counts against results.",
+    "Run qualify_vcf.py table --script ORIGINAL_2.3.0_CONVERTER --jar JAR --calls WORK/CELL/upstream/fusions.tsv --assembly REF/Homo_sapiens.GRCh37.dna.primary_assembly.fa --out WORK/CELL/vcf to verify every downstream VCF byte."
+  ]
+}
