@@ -1,19 +1,20 @@
 """Admit COMMOT after the packaged and independent full-section comparisons agree."""
 import argparse
+import hashlib
 from collections import Counter
 import json
 from pathlib import Path
 import re
 import subprocess
 
-import stereopy_catalog as previous
+import signature_and_fusion_roles_catalog as previous
 from catalog_count_invariants import validate
 from illumina_study_catalog import update_checksums, verify_roles
 from majiq_catalog import encode, read
 from paper_role_publication import publish_review_views, require, update_outputs
 
 ROOT, META, DATA, SUMS = previous.ROOT, previous.META, previous.DATA, previous.SUMS
-BASE = "3c574352744bee4caa60e4fb5de51d99a3a4aca1"
+BASE = "bf5f0361e7e256a87cc150a61916ed261bfc4273"
 DIR = "docs/literature/commot/"
 REGISTRY = DIR + "REGISTRY.json"
 SOURCE = DIR + "SOURCE-ROLES.json"
@@ -54,6 +55,22 @@ def transition(cache):
     require("C01939A4.h5ad" in refs and len(refs) >= 2 and all(
         x["full_generation_readback"] and x["generation"].isdigit() and len(x["sha256"]) == 64 for x in refs.values()),
         "Original section and derived outputs must have verified recovery locations")
+    direction_file = ROOT / (DIR + "FULL-DIRECTIONS.json")
+    directions = read(direction_file)
+    archive = read(ROOT / (DIR + "FULL-DIRECTION-GCS.json"))
+    members = archive["C01939A4-directions-k5.tar.gz"]["members"]
+    checks = archive["complete_study_generation_checks"]
+    require(directions["input_sha256"] == q["sha256"]["packaged_h5ad"] and
+            directions["spots"] == q["spots"] and directions["k"] == 5 and
+            directions["dimensions"] == 2 and directions["vector_components_compared"] == 1326144 and
+            sorted(layer["selection"] for layer in directions["layers"]) == sorted(q["pathway_totals"]) and
+            all(layer[side]["max_abs_upstream"] == layer[side]["max_abs_independent"] == 0
+                for layer in directions["layers"] for side in ("sender", "receiver")),
+            "Incomplete craniofacial direction comparison")
+    require(members["directions/full-face-k5/results/directions.tsv"]["sha256"] == directions["directions_sha256"] and
+            members["directions/full-face-k5.json"]["sha256"] == hashlib.sha256(direction_file.read_bytes()).hexdigest() and
+            len(checks) == 4 and all(x["full_exact_generation_matches_local"] for x in checks.values()),
+            "Incomplete recovery of full-section results")
     liver = read(ROOT / (DIR + "LIVER-MAPS.json"))
     require(liver["source"]["sheets_agree"] and liver["source"]["rows"] == 1406 and
             len(liver["comparisons"]) == 4 and all(
@@ -92,8 +109,8 @@ def transition(cache):
     require(validate(papers, tools, summary, ledger, registry) == totals(), "Final catalog counts differ")
     after = {p: encode(v) for p, v in zip([*META[:3], META[7], REGISTRY], [papers, tools, summary, ledger, registry])}
     notice = ("COMMOT spatial signaling in human tissue",
-              "250 papers · 268 validated tool families (54 native, 214 upstream) · 2,683 reviewed observations · 139 pending observations · 193 missing labels",
-              SCOPE, ACTION, "commot.md", "commot-notice", "stereopy-notice")
+              "250 papers · 268 validated tool families (54 native, 214 upstream) · 2,710 reviewed observations · 112 pending observations · 193 missing labels",
+              SCOPE, ACTION, "commot.md", "commot-notice", "arriba-aucell-cutadapt-roles")
     after.update(publish_review_views(before, META, papers, tools, summary, [(tool, rendered)], None, notice))
     update_checksums(before, after)
     return before, after

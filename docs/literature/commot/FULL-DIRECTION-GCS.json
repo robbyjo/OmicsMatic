@@ -1,0 +1,80 @@
+{
+  "C01939A4-directions-k5.tar.gz": {
+    "source": "Complete human C01939A4 COMMOT 0.0.3 sender/receiver direction fields for eight pathways with k=5, plus the original and independent reference comparison.",
+    "members": {
+      "directions/full-face-k5/results/directions.tsv": {
+        "bytes": 18298366,
+        "sha256": "8af3db40744ebfa2234225583951da15a9145e1edbd2547ae04a79fa2962c882"
+      },
+      "directions/full-face-k5/results/runtime.json": {
+        "bytes": 2028,
+        "sha256": "50020c4a136d6eeb669c2913bd3d48f38c93a47217091e3639de247289fd9755"
+      },
+      "directions/full-face-k5/manifest.yaml": {
+        "bytes": 1034,
+        "sha256": "7e04d79d20841b77dff044aad5a203f9f28afa28bdd8ba164f07558a4042f412"
+      },
+      "directions/full-face-k5.json": {
+        "bytes": 3050,
+        "sha256": "73af0de744b1aa6b5a8e16293dbffb8cc3586bec5b21d56aa4c907f96c7f391b"
+      }
+    },
+    "uri": "gs://fhs-data/joehanes/omicsmatic/references/commot/studies-v1/C01939A4-directions-k5.tar.gz",
+    "generation": "1796416987088535",
+    "bytes": 5001929,
+    "sha256": "8dcff9449c2c27b7b54b4bdb32456e51fb2ec7230532b2279a53b305c24a7fab",
+    "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/commot/studies-v1/C01939A4-directions-k5.tar.gz#1796416987088535' 'C01939A4-directions-k5.tar.gz'",
+    "full_generation_readback": true
+  },
+  "complete_study_generation_checks": {
+    "C01939A4.h5ad": {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/commot/studies-v1/C01939A4.h5ad",
+      "generation": "1796402770763043",
+      "bytes": 427462456,
+      "sha256": "021c2497955e7ce706e90f4c5c5e04f351c1a7ba987b528160a48b9ea768328f",
+      "full_exact_generation_matches_local": true
+    },
+    "C01939A4-transport.tar.gz": {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/commot/studies-v1/C01939A4-transport.tar.gz",
+      "generation": "1796416751847173",
+      "bytes": 355315237,
+      "sha256": "9dfa1f1e2525936d676830d51b145428aca67a57c123ea70aaac00aa06e23b26",
+      "full_exact_generation_matches_local": true
+    },
+    "liver-figure-maps-and-comparisons.tar.gz": {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/commot/studies-v1/liver-figure-maps-and-comparisons.tar.gz",
+      "generation": "1796404625848521",
+      "bytes": 301811,
+      "sha256": "9be8928a60d94351c828a4ab3030d31ac44c745e5fabf1217dfca06531b43ed1",
+      "full_exact_generation_matches_local": true
+    },
+    "C01939A4-directions-k5.tar.gz": {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/commot/studies-v1/C01939A4-directions-k5.tar.gz",
+      "generation": "1796416987088535",
+      "bytes": 5001929,
+      "sha256": "8dcff9449c2c27b7b54b4bdb32456e51fb2ec7230532b2279a53b305c24a7fab",
+      "full_exact_generation_matches_local": true
+    }
+  },
+  "checked_utc": "2026-12-04T20:43:22.089829+00:00",
+  "verified_equivalent_original_transport_h5ad": {
+    "compared_datasets": 280,
+    "logical_hdf5_differences": [
+      [
+        "uns/commot-cellchat-info/distance_threshold",
+        "shape_or_type"
+      ]
+    ],
+    "same_objects_values_and_attributes": false,
+    "only_difference": {
+      "path": "uns/commot-cellchat-info/distance_threshold",
+      "direct_dtype": "int64",
+      "direct_value": 500,
+      "packaged_dtype": "float64",
+      "packaged_value": 500.0
+    },
+    "all_dataset_values_and_attributes_identical": true,
+    "direct_h5ad_sha256": "db3633e1bd31cc16952ca2bb6365728536bb496a06d0585ac2be4c37986e908b",
+    "packaged_h5ad_sha256": "3792ea354e85b64af23a76dcb2b7444857fef145663613f15ddbaef87b01ff83"
+  }
+}

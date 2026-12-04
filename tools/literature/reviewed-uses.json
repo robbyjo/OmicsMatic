@@ -12194,11 +12194,15 @@
       "doi": "10.1038/s41588-025-02407-8",
       "tool_id": "commot",
       "evidence_paragraph_sha256": "a992a81ea2fd378b07f207c60aa5f5c926c97987ccc775efe4c5c7c2925f4b13",
-      "use_summary": "Applied COMMOT0.0.3 with reported default parameters to spatial transcriptomics communication analysis, separately from CellPhoneDB permutation analysis on scRNA-seq.",
-      "implementation_scope_note": "Default parameters are version-bound; exact database, spatial representation and remaining inputs are unreported. This optimal-transport method is not established by CellPhoneDB, generic spatial neighbors or a Java correlation/interaction score.",
+      "use_summary": "Applied COMMOT 0.0.3 to spatial liver transcriptomes. Figure 6g and Extended Data Figure 5e show RSPO3–LGR6 sender and receiver signals, respectively, in two MASH F3 biopsies. The single-cell analysis in the same methods paragraph used CellPhoneDB.",
+      "implementation_scope_note": "The public panel workbooks supply RSPO3 and LGR6 values with Visium array coordinates. They omit the numerical vectors and full expression sections. Full Visium matrices require approved OMIX or author access. The paper and code leave the original radius, coordinate units, pair list and expression filter unspecified.",
       "usage_context": "spatial-optimal-transport-communication",
       "version_reported_near_name": "0.0.3",
-      "supporting_evidence": []
+      "supporting_evidence": [],
+      "source_role_qualification": {
+        "record": "docs/literature/commot/SOURCE-ROLES.json",
+        "attribution": "Methods / Computational analysis / Cell–cell interaction analysis"
+      }
     },
     {
       "pmcid": "PMC12695644",
@@ -12238,8 +12242,8 @@
       "doi": "10.1038/s41588-026-02748-y",
       "tool_id": "commot",
       "evidence_paragraph_sha256": "ce20a8a20782741dc47d580a5b267b40dc16e3ad3865c0d8302c02e2f7b9eb55",
-      "use_summary": "Applied COMMOT across the spatial datasets to infer signaling pathways and obtain pathway-associated gene activations. The described target analysis uses tradeSeq associationTest and fitted smooth expression curves, retains positive associations, selects50 gene–pathway activations per sample, removes genes contributing to the pathway score, and retains the largest association per pathway–gene pair across samples.",
-      "implementation_scope_note": "COMMOT edition, interaction database, transport parameters and full statistical settings are unreported. The target-gene procedure and pathway interpretation are downstream of the communication inference; they do not establish experimental signaling causality. Scanpy graph construction, Tangram mapping, SAW processing, Stereopy conversion and CellTypist annotation are distinct preparation tools. This spatial analysis is not CellPhoneDB permutation or supplied-DEG inference.",
+      "use_summary": "Inferred intercellular signaling from spatial expression. The paper localized PDGF activity, ranked predicted neuronal recipients and pathways, and displayed NRG and PTN direction fields. Its downstream analysis used tradeSeq to rank pathway-associated genes.",
+      "implementation_scope_note": "The transport operation produces spot-level communication matrices and marginal totals. Reconstructing paper panels also requires section assignments, the cell-type overlays and direction-field calculations. Target-gene ranking additionally requires the authors’ downstream tradeSeq workflow.",
       "usage_context": "spatial-pathway-and-target-activation",
       "version_reported_near_name": null,
       "supporting_evidence": [
@@ -12253,7 +12257,11 @@
           "section": "Results / Peripheral neurons fine-tune the facial skeleton",
           "paragraph_sha256": "9021e058ad03010bd94be7de6daf1e76670032a73fa586a185aaaadf5039690e"
         }
-      ]
+      ],
+      "source_role_qualification": {
+        "record": "docs/literature/commot/SOURCE-ROLES.json",
+        "attribution": "Methods / Visium and Stereo-seq sample preparation and data analysis"
+      }
     },
     {
       "pmcid": "PMC11525171",

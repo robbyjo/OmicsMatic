@@ -1,3 +1,17 @@
+# COMMOT spatial signaling in human tissue
+
+250 papers · 268 validated tool families (54 native, 214 upstream) · 2,710 reviewed observations · 112 pending observations · 193 missing labels.
+
+Original COMMOT 0.0.3 collective optimal transport on spatial AnnData with filtered human CellChat or explicit ligand–receptor tables, pathway transport, spot-level sent and received scores, and direction vectors.
+
+**Warnings and required actions**
+
+Supply physical coordinates and the distance threshold in the same units. Original liver-section inputs require approved access, and that study did not specify the signaling radius.
+
+[Command and comparison results](../../commot.md)
+
+---
+
 # Arriba, AUCell and Cutadapt paper methods
 
 250 papers · 267 validated tool families (54 native, 213 upstream) · 2,710 reviewed observations · 112 pending observations · 194 missing labels.
@@ -1894,7 +1908,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | SeSAMe | 1 | upstream-adapter-validated | Original SeSAMe 1.12.9 MM285 quality metrics and normalized methylation, explicit three-metric sample QC, and mouse segmentation with user-specified normal controls. |
 | CAUSE | 2 | upstream-adapter-validated | CAUSE 1.2.0 nuisance estimation and Bayesian sharing/causal model fitting, with native LD clumping, paired ELPD checks and directional replay of reported results. |
 | PolyFun | 2 | upstream-adapter-validated | Native lookup of the dated PolyFun priors and original 22-chromosome calibration and SuSiE 0.11.92 fine-mapping. |
-| COMMOT | 2 | missing | Primary P100 explicitly uses COMMOT0.0.3 for spatial communication; CellPhoneDB permutations and generic spatial helpers do not establish this transport analysis. |
+| COMMOT | 2 | upstream-adapter-validated | Original COMMOT 0.0.3 collective optimal transport on spatial AnnData with filtered human CellChat or explicit ligand–receptor tables, pathway transport, spot-level sent and received scores, and direction vectors. |
 | SAW | 2 | missing | Uppercase SAW is the named Stereo-seq pipeline. P117 reports7.0.0/GRCh38; P094 leaves its edition unstated. Source, license and runtime require separate review before permitted installation. |
 | Stereopy | 2 | upstream-adapter-validated | Stereopy GEF and GEM conversion to AnnData, native Java binning of count-based tissue GEM under the 1.1.0 default rules, and H5AD-to-Seurat conversion with the upstream R script. |
 | DAVID | 2 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |

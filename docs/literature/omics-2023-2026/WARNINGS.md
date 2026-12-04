@@ -1,3 +1,17 @@
+# COMMOT spatial signaling in human tissue
+
+250 papers · 268 validated tool families (54 native, 214 upstream) · 2,710 reviewed observations · 112 pending observations · 193 missing labels.
+
+Original COMMOT 0.0.3 collective optimal transport on spatial AnnData with filtered human CellChat or explicit ligand–receptor tables, pathway transport, spot-level sent and received scores, and direction vectors.
+
+**Warnings and required actions**
+
+Supply physical coordinates and the distance threshold in the same units. Original liver-section inputs require approved access, and that study did not specify the signaling radius.
+
+[Command and comparison results](../../commot.md)
+
+---
+
 # Arriba, AUCell and Cutadapt paper methods
 
 250 papers · 267 validated tool families (54 native, 213 upstream) · 2,710 reviewed observations · 112 pending observations · 194 missing labels.

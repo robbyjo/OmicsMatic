@@ -1,3 +1,17 @@
+# COMMOT spatial signaling in human tissue
+
+250 papers · 268 validated tool families (54 native, 214 upstream) · 2,710 reviewed observations · 112 pending observations · 193 missing labels.
+
+Original COMMOT 0.0.3 collective optimal transport on spatial AnnData with filtered human CellChat or explicit ligand–receptor tables, pathway transport, spot-level sent and received scores, and direction vectors.
+
+**Warnings and required actions**
+
+Supply physical coordinates and the distance threshold in the same units. Original liver-section inputs require approved access, and that study did not specify the signaling radius.
+
+[Command and comparison results](../../commot.md)
+
+---
+
 # Arriba, AUCell and Cutadapt paper methods
 
 250 papers · 267 validated tool families (54 native, 213 upstream) · 2,710 reviewed observations · 112 pending observations · 194 missing labels.
@@ -3506,7 +3520,7 @@ Nature Genetics · 2026-09-24 · [DOI](https://doi.org/10.1038/s41588-026-02748-
 | Tangram | Mapping single-cell expression to spatial measurements. | Methods / Visium and Stereo-seq sample preparation and data analysis |
 | tradeSeq | The modified COMMOT routine used tradeSeq to fit counts against receiver signals, test individual genes and obtain scaled smoothers. The authors used those curves to identify positive gene activation across samples. | Methods / Visium and Stereo-seq sample preparation and data analysis |
 | UMAP | Produced an exploratory low-dimensional representation of the measured profiles. | Methods / Developmental trajectory inference from scRNA-seq data |
-| COMMOT | Applied COMMOT across the spatial datasets to infer signaling pathways and obtain pathway-associated gene activations. The described target analysis uses tradeSeq associationTest and fitted smooth expression curves, retains positive associations, selects50 gene–pathway activations per sample, removes genes contributing to the pathway score, and retains the largest association per pathway–gene pair across samples. | Methods / Visium and Stereo-seq sample preparation and data analysis |
+| COMMOT | Inferred intercellular signaling from spatial expression. The paper localized PDGF activity, ranked predicted neuronal recipients and pathways, and displayed NRG and PTN direction fields. Its downstream analysis used tradeSeq to rank pathway-associated genes. | Methods / Visium and Stereo-seq sample preparation and data analysis |
 | Palantir | Used Palantir to obtain a multiscale diffusion space after PCA of the count-matrix subset containing1,500 highly variable genes, then generated an embedding from that space. The described principal trees and cell pseudotime were fitted downstream with scFates. | Methods / Developmental trajectory inference from scRNA-seq data |
 | scFates | Fitted scFates tl.tree SimplePPT trees in two stages: a200-node tree on harmonized nose/jaw UMAP space with method=ppt,sigma=0.5,lambda=100 and Euclidean distance, and a3,000-node tree for each sample on diffusion space with sigma=0.0005,lambda=200 and Euclidean distance. Pseudotime was obtained as tree distance from selected roots and projected to cells through the soft cell-to-node assignment matrix R. | Methods / Developmental trajectory inference from scRNA-seq data |
 | SAW | Processed Stereo-seq reads with the SAW pipeline for mapping, expression counting and cell segmentation. Stereopy conversion to h5ad, CellTypist label transfer and COMMOT communication inference were performed as subsequent, distinct stages. | Methods / Visium and Stereo-seq sample preparation and data analysis |
@@ -3628,7 +3642,7 @@ Nature Genetics · 2025-11-24 · [DOI](https://doi.org/10.1038/s41588-025-02407-
 | Scrublet | Used default Scrublet during Scanpy 1.10.3 preprocessing and also manually removed clusters expressing mixed-lineage markers. | Methods / Computational analysis / scRNA-seq data processing |
 | Space Ranger | Processed spatial libraries with the stated default settings and the 10x GRCh38 reference. The paper assigned the single-cell libraries to Celescope. | Methods / Computational analysis / Mapping of the gene expression libraries |
 | UMAP | Produced an exploratory low-dimensional representation of the measured profiles. | Methods / Computational analysis / scRNA-seq data processing |
-| COMMOT | Applied COMMOT0.0.3 with reported default parameters to spatial transcriptomics communication analysis, separately from CellPhoneDB permutation analysis on scRNA-seq. | Methods / Computational analysis / Cell–cell interaction analysis |
+| COMMOT | Applied COMMOT 0.0.3 to spatial liver transcriptomes. Figure 6g and Extended Data Figure 5e show RSPO3–LGR6 sender and receiver signals, respectively, in two MASH F3 biopsies. The single-cell analysis in the same methods paragraph used CellPhoneDB. | Methods / Computational analysis / Cell–cell interaction analysis |
 | CCplotR | Visualized CellPhoneDB ligand–receptor pairs with P≤0.01 using CCplotR0.99.3. | Methods / Computational analysis / Cell–cell interaction analysis |
 
 XML SHA-256: `26ab3e5a8e6387851333b9f42f11e590cd4d7f0e73ba15689752650febdd414e`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
