@@ -33648,18 +33648,23 @@
       {
         "tool_id": "prscsx",
         "tool": "PRS-CSx",
-        "analysis_role": "Cross-population Bayesian polygenic scoring",
-        "evidence_section": "Results / Benchmarking methods via simulation",
-        "evidence_paragraph_index": 13,
+        "analysis_role": "Cross-population Bayesian polygenic score benchmarking",
+        "evidence_section": "Methods / Application of PRS-CSx",
+        "evidence_paragraph_index": 49,
         "matched_text": "PRS-CSx",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "81f8ed30c6ad1e1262da85ee616cef3ff411d56d6a2e7cff5731f719c5893016",
-        "use_summary": "Cross-population Bayesian polygenic scoring.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10786716/ (section: Results / Benchmarking methods via simulation)"
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "evidence_paragraph_sha256": "0b0d416c57c825ba378a3f8e70205249a8c03d0f47c54ef12dfa38cd2d82b097",
+        "use_summary": "The authors fitted ancestry-specific weights at four shrinkage settings, standardized the resulting scores, selected the linear combination with the highest target test-set R² and applied it to independent validation samples. They compared 1000 Genomes and UK Biobank LD references.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10786716/ (section: Results / Benchmarking methods via simulation)",
+        "implementation_scope_note": "The authors added European test samples to European discovery statistics through meta-analysis before running PRS-CSx. The adapter accepts the resulting discovery statistics. The benchmark validates the four-setting fit and independent model selection on public example data.",
+        "source_role_qualification": {
+          "record": "docs/literature/prscsx-studies/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "prsice",
@@ -55362,18 +55367,23 @@
       {
         "tool_id": "prscsx",
         "tool": "PRS-CSx",
-        "analysis_role": "Cross-population Bayesian polygenic scoring",
+        "analysis_role": "Multiancestry Alzheimer’s disease polygenic score construction",
         "evidence_section": "Methods / PRS development / PRS-CSx",
         "evidence_paragraph_index": 41,
         "matched_text": "PRS-CSx",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "d9f70f6285f82bad7f3917c75ba55ae4e0501177bfd7bfa6e3343cef8cb6d832",
-        "use_summary": "Cross-population Bayesian polygenic scoring.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553296/ (section: Methods / PRS development / PRS-CSx)"
+        "use_summary": "The authors meta-analyzed the two European discovery sets with GWAMA, ran PRS-CSx with ancestry-matched 1000 Genomes references, and used three sets of posterior weights for unclumped PRSice2 scoring. They standardized scores using the full ADSP sample and transferred that scaling to independent ADGC data.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553296/ (section: Methods / PRS development / PRS-CSx)",
+        "implementation_scope_note": "The paper also describes covariate-adjusted ADGC logistic regression and weighted summation across discovery scores. Users can supply combination weights and ADSP scaling scores. Original ADSP and ADGC individual-level results were not reproduced.",
+        "source_role_qualification": {
+          "record": "docs/literature/prscsx-studies/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "prsice",

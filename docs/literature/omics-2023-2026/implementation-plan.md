@@ -1,3 +1,17 @@
+# PRS-CSx ancestry-specific weights and polygenic scores
+
+250 papers · 246 validated tool families (48 native, 198 upstream) · 2,578 reviewed observations · 217 pending observations · 207 missing labels.
+
+Pinned upstream cross-population posterior estimation with ancestry-specific weights, native genotype scoring and standardized linear score combination.
+
+**Warnings and required actions**
+
+Provide one discovery GWAS per ancestry and a matching LD panel. Keep model selection and validation participants disjoint. Use the original reference population for score scaling.
+
+[Command and comparison results](../../prscsx-studies.md)
+
+---
+
 # RSeQC alignment and strandness quality control in human RNA sequencing
 
 250 papers · 245 validated tool families (48 native, 197 upstream) · 2,576 reviewed observations · 219 pending observations · 208 missing labels.
@@ -1516,7 +1530,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | DeepSTARR | 2 | missing | Neural architecture, training/evaluation splits and exact model inference remain missing. |
 | ancIBD | 2 | missing | Discovered during per-paper completeness review; integration and independent validation pending. |
 | FLASH | 2 | native-subset-validated | Native Java FLASH 1.2.11 ungapped paired-read merging, original binary32 scoring/ties and quality consensus, innies/optional outies, N exclusion, both Phred encodings and older capped mismatch qualities. Streaming paired/interleaved plain/gzip FASTQ retains merged and both unmerged streams, source hashes, every original/merged header, per-pair scores and normalization counts. Maximum overlap caps the scoring denominator; it is not a hard length exclusion. Original slash/barcode header changes and sequence cleanup produce actionable warnings. Strict mate identities are the default; original positional pairing is explicit. No external runtime. Worst-case quadratic search; no wrapped/tab input, original threading/text-report, historical-version or whole-paper parity. See FLASH_WORKFLOWS.md. |
-| PRS-CSx | 2 | missing | No equivalent workflow identified in the current source inventory. |
+| PRS-CSx | 2 | upstream-adapter-validated | Pinned upstream cross-population posterior estimation with ancestry-specific weights, native genotype scoring and standardized linear score combination. |
 | Arriba | 2 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
 | SeSAMe | 2 | missing | No equivalent workflow identified in the current source inventory. |
 | CAUSE | 2 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |

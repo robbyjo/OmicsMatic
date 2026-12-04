@@ -1,3 +1,17 @@
+# PRS-CSx ancestry-specific weights and polygenic scores
+
+250 papers · 246 validated tool families (48 native, 198 upstream) · 2,578 reviewed observations · 217 pending observations · 207 missing labels.
+
+Pinned upstream cross-population posterior estimation with ancestry-specific weights, native genotype scoring and standardized linear score combination.
+
+**Warnings and required actions**
+
+Provide one discovery GWAS per ancestry and a matching LD panel. Keep model selection and validation participants disjoint. Use the original reference population for score scaling.
+
+[Command and comparison results](../../prscsx-studies.md)
+
+---
+
 # RSeQC alignment and strandness quality control in human RNA sequencing
 
 250 papers · 245 validated tool families (48 native, 197 upstream) · 2,576 reviewed observations · 219 pending observations · 208 missing labels.
@@ -2782,7 +2796,7 @@ Nature Genetics · 2023-12-20 · [DOI](https://doi.org/10.1038/s41588-023-01583-
 | PLINK | Used for LD-based variant selection; genetic association analysis. | Methods / The BridgePRS model / Definition of loci |
 | PLINK 2 | Used PLINK v.2.0 --glm for ancestry-specific UKB quantitative-trait GWAS with sex, age, genotyping batch, assessment center and 40 PCs; blood biochemistry also includes fasting time and dilution factor. Converted imputed variants to hard calls with biallelic, MAF, missingness and MACH-R2 filters. Separate training/test/validation GWASs and additional European-test GWASs supplied the PRS portability comparisons. | Methods / Trait selection |
 | PRS-CS | Benchmarked PRS-CS-mult by fitting separate single-population PRS-CS models and learning a linear combination of their scores using training and evaluation partitions. | Results / Benchmarking methods via simulation |
-| PRS-CSx | Cross-population Bayesian polygenic scoring. | Results / Benchmarking methods via simulation |
+| PRS-CSx | The authors fitted ancestry-specific weights at four shrinkage settings, standardized the resulting scores, selected the linear combination with the highest target test-set R² and applied it to independent validation samples. They compared 1000 Genomes and UK Biobank LD references. | Methods / Application of PRS-CSx |
 | PRSice | Clumping and thresholding polygenic score construction. | Results / Benchmarking methods via simulation |
 
 XML SHA-256: `b656785a4313898b532cf0f8f66f83244a2eab91d35667e240999b2b68138619`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -3830,7 +3844,7 @@ Nature Genetics · 2026-08-27 · [DOI](https://doi.org/10.1038/s41588-026-02722-
 | GWAMA | GWAS meta-analysis. | Methods / PRS development |
 | LDpred | LD-aware Bayesian polygenic score construction. | Methods / PRS evaluation in the ADSP dataset |
 | PRS-CS | Inferred separate population-specific Alzheimer disease PRS weights using ancestry-matched 1000 Genomes HapMap3 LD panels; PRSice2 applied scores without clumping before ADGC combination-weight learning and ADSP evaluation. | Methods / PRS development / PRS-CS |
-| PRS-CSx | Cross-population Bayesian polygenic scoring. | Methods / PRS development / PRS-CSx |
+| PRS-CSx | The authors meta-analyzed the two European discovery sets with GWAMA, ran PRS-CSx with ancestry-matched 1000 Genomes references, and used three sets of posterior weights for unclumped PRSice2 scoring. They standardized scores using the full ADSP sample and transferred that scaling to independent ADGC data. | Methods / PRS development / PRS-CSx |
 | PRSice | Clumping and thresholding polygenic score construction. | Methods / PRS development / PRSice2 |
 | GENESIS | Relatedness and population-substructure assessment. Association of Alzheimer disease polygenic risk scores with disease, adjusting for covariates and a kinship matrix. | Methods / WGS and quality control in the ADSP dataset |
 

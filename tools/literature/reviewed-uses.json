@@ -48423,6 +48423,40 @@
         "record": "docs/literature/rseqc-studies/SOURCE-ROLES.json",
         "attribution": "study methods"
       }
+    },
+    {
+      "pmcid": "PMC10786716",
+      "doi": "10.1038/s41588-023-01583-9",
+      "tool_id": "prscsx",
+      "analysis_role": "Cross-population Bayesian polygenic score benchmarking",
+      "use_summary": "The authors fitted ancestry-specific weights at four shrinkage settings, standardized the resulting scores, selected the linear combination with the highest target test-set R² and applied it to independent validation samples. They compared 1000 Genomes and UK Biobank LD references.",
+      "implementation_scope_note": "The authors added European test samples to European discovery statistics through meta-analysis before running PRS-CSx. The adapter accepts the resulting discovery statistics. The benchmark validates the four-setting fit and independent model selection on public example data.",
+      "evidence_paragraph_sha256": "0b0d416c57c825ba378a3f8e70205249a8c03d0f47c54ef12dfa38cd2d82b097",
+      "evidence_paragraph_index": 49,
+      "evidence_section": "Methods / Application of PRS-CSx",
+      "matched_text": "PRS-CSx",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/prscsx-studies/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      }
+    },
+    {
+      "pmcid": "PMC13553296",
+      "doi": "10.1038/s41588-026-02722-8",
+      "tool_id": "prscsx",
+      "analysis_role": "Multiancestry Alzheimer’s disease polygenic score construction",
+      "use_summary": "The authors meta-analyzed the two European discovery sets with GWAMA, ran PRS-CSx with ancestry-matched 1000 Genomes references, and used three sets of posterior weights for unclumped PRSice2 scoring. They standardized scores using the full ADSP sample and transferred that scaling to independent ADGC data.",
+      "implementation_scope_note": "The paper also describes covariate-adjusted ADGC logistic regression and weighted summation across discovery scores. Users can supply combination weights and ADSP scaling scores. Original ADSP and ADGC individual-level results were not reproduced.",
+      "evidence_paragraph_sha256": "d9f70f6285f82bad7f3917c75ba55ae4e0501177bfd7bfa6e3343cef8cb6d832",
+      "evidence_paragraph_index": 41,
+      "evidence_section": "Methods / PRS development / PRS-CSx",
+      "matched_text": "PRS-CSx",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/prscsx-studies/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      }
     }
   ]
 }

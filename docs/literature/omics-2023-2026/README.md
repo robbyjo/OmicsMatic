@@ -1,3 +1,17 @@
+# PRS-CSx ancestry-specific weights and polygenic scores
+
+250 papers · 246 validated tool families (48 native, 198 upstream) · 2,578 reviewed observations · 217 pending observations · 207 missing labels.
+
+Pinned upstream cross-population posterior estimation with ancestry-specific weights, native genotype scoring and standardized linear score combination.
+
+**Warnings and required actions**
+
+Provide one discovery GWAS per ancestry and a matching LD panel. Keep model selection and validation participants disjoint. Use the original reference population for score scaling.
+
+[Command and comparison results](../../prscsx-studies.md)
+
+---
+
 # RSeQC alignment and strandness quality control in human RNA sequencing
 
 250 papers · 245 validated tool families (48 native, 197 upstream) · 2,576 reviewed observations · 219 pending observations · 208 missing labels.

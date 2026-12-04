@@ -36497,18 +36497,26 @@
     "name": "PRS-CSx",
     "pattern": "(?<![A-Za-z0-9_])(?:PRS[- ]CSx)(?![A-Za-z0-9_])",
     "role": "Cross-population Bayesian polygenic scoring",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "No equivalent workflow identified in the current source inventory.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/PrsCsxCli.java",
+    "coverage_note": "Pinned upstream cross-population posterior estimation with ancestry-specific weights, native genotype scoring and standardized linear score combination.",
     "paper_count": 2,
     "papers": [
       "P076",
       "P128"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "No equivalent workflow identified in the current source inventory.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/PrsCsxCli.java",
+    "implementation_scope": "Pinned upstream cross-population posterior estimation with ancestry-specific weights, native genotype scoring and standardized linear score combination.",
+    "validation_note": "Posterior files matched direct runs for the four-setting grid, three-ancestry auto fit, UK Biobank panel and original example. Compared genotype scores and held-out predictions with independent NumPy calculations.",
+    "current_qualification": "docs/literature/prscsx-studies/QUALIFICATION.json",
+    "current_documentation": "docs/prscsx-studies.md",
+    "source_role_qualification": "docs/literature/prscsx-studies/SOURCE-ROLES.json",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 0,
+    "new_upstream_family_credit": 1
   },
   {
     "id": "arriba",
