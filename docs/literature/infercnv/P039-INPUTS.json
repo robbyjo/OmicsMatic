@@ -1,0 +1,320 @@
+{
+  "paper": "P039",
+  "doi": "10.1038/s41586-023-06837-4",
+  "article": "PMC10764288.1",
+  "method": {
+    "normalized_text_sha256": "034a81b5831bfba4ee59a73ae2c0aa0bbbea36e4d03860642011afd29cdfd111",
+    "reported": {
+      "package": "infercnv 1.3.3",
+      "counts": "CellBender-corrected counts from annotated Seurat",
+      "reference": "all cells other than tumour",
+      "cutoff": 0.1,
+      "cluster_by_groups": true,
+      "denoise": true,
+      "HMM": true,
+      "num_threads": 60
+    },
+    "result_paragraph_sha256": "c270bd87c704cd8390990ae450eee73bd7eec8db609541292c88dc2262fbc31f",
+    "reported_result": "Both assays show chromosome 6 differences between tumour clusters 1 and 2.",
+    "primary_portal": [
+      "https://singlecell.broadinstitute.org/single_cell/study/SCP2171",
+      "https://singlecell.broadinstitute.org/single_cell/study/SCP2176"
+    ],
+    "download_status": "Both portal listings were visible. Their download controls requested sign-in. No credentialed primary file or author fitted inferCNV matrix was retrieved.",
+    "original_human_geo_available": false,
+    "geo_scope": "The primary paper assigns GSE244355 to mouse datasets.",
+    "author_code_commit": "https://github.com/broadchenf/Slide-tags/tree/a2edb5418562b03269069276f65c010a8ccc542e",
+    "author_code_scope": "Spatial barcode processing. The original corrected Seurat objects and inferCNV gene order are not included in this repository."
+  },
+  "secondary": {
+    "paper": "10.1038/s41556-024-01469-w",
+    "release": "LIANA+ 1.0.5",
+    "deposit": "https://doi.org/10.6084/m9.figshare.26131789.v1",
+    "file_id": 47332132,
+    "archive": {
+      "bytes": 212359900,
+      "sha256": "36ac9230adfc6c167580da2a07a011b90a37758a02227586b2981efd75a30af0"
+    },
+    "nb_source": "https://github.com/saezlab/lianaplus_manuscript/blob/37c712d280ed4f6ef55cd17490366c2f062ee513/notebooks/slideseq_benchmark/benchmark_slideseq.ipynb",
+    "notebook": {
+      "bytes": 261756,
+      "sha256": "47c8c3062572ef02b67872724f71fe74651b217c046f3486caa4670340e2846e"
+    },
+    "notebook_zero_based_cells": [
+      6,
+      8
+    ],
+    "processing": "Read each SCP 10x counts directory, intersect count barcodes with spatial metadata, retain cells with at least 200 genes and genes in at least three cells, and copy counts to layers/raw before normalization and log transformation. Both objects have one finite spatial location per cell.",
+    "qualification_limit": "These are same-study integer UMI matrices from a later publication. The file-level provenance and cohort/UMI discrepancies prevent a claim of identical historical CellBender-corrected counts. No barcode was removed to force agreement."
+  },
+  "gene_order": {
+    "reference": "GENCODE v32 GRCh38 (Ensembl 98), supplied for this reconstruction.",
+    "source_coordinate_system": "one-based inclusive GTF gene intervals",
+    "matching": "Exact unversioned Ensembl gene identifiers from the released AnnData. Retain one unique interval on a primary chromosome per identifier. Missing and multiple-locus identifiers remain unpositioned; the upstream package applies its normal chromosome and expression filters.",
+    "author_release_reported": false
+  },
+  "sample_summary_supplement": {
+    "file": "41586_2023_6837_MOESM17_ESM.csv",
+    "bytes": 571,
+    "sha256": "6d58867696c36553af7662316d58d9593bd26fff39e445bf300fd81eccfdc663"
+  },
+  "cohorts": {
+    "SCP2171": {
+      "source_counts": {
+        "modality": "snRNA-seq",
+        "published_cells": 4804,
+        "published_median_umis": 2110,
+        "cohort": "SCP2171",
+        "figshare_member": "slidetags/SCP2171.h5ad",
+        "original_h5ad": {
+          "bytes": 214368108,
+          "sha256": "ca9dd4218f85ab2d559ec0f6a29bb6ce45fafc5cc95b57d41e3b0f0de21b1ce9"
+        },
+        "coordinate_reference": {
+          "bytes": 43097815,
+          "sha256": "da9dc827e9a111c9bde60c55f55b7d37ffebc4649fc01f0745a670240e939ed4"
+        },
+        "layer": "layers/raw",
+        "layer_encoding": "csc_matrix",
+        "stored_dtype": "float32",
+        "gene_identifier": "var/gene_ids, unversioned Ensembl",
+        "genes": 25920,
+        "distinct_gene_symbols": 25920,
+        "cells": 4804,
+        "nonzeros": 8489367,
+        "molecules": 16211208,
+        "median_umis": 2253.0,
+        "cell_counts": {
+          "CD8-T": 2119,
+          "tumour-1": 812,
+          "T-reg": 123,
+          "CD4-T": 198,
+          "mono-mac": 692,
+          "plasma": 602,
+          "pDC": 26,
+          "mDC": 25,
+          "fibroblast": 50,
+          "tumour-2": 87,
+          "B-cell": 52,
+          "endothelial": 18
+        },
+        "reference_cells": 3905,
+        "spatial_rows": 4804,
+        "uniquely_coordinate_mapped": 25882,
+        "missing_coordinates": 11,
+        "ambiguous_coordinates": [
+          "ENSG00000182378",
+          "ENSG00000178605",
+          "ENSG00000226179",
+          "ENSG00000167393",
+          "ENSG00000281849",
+          "ENSG00000280767",
+          "ENSG00000185960",
+          "ENSG00000237531",
+          "ENSG00000205755",
+          "ENSG00000198223",
+          "ENSG00000185291",
+          "ENSG00000169100",
+          "ENSG00000236871",
+          "ENSG00000236017",
+          "ENSG00000169093",
+          "ENSG00000182162",
+          "ENSG00000197976",
+          "ENSG00000196433",
+          "ENSG00000223511",
+          "ENSG00000169084",
+          "ENSG00000223571",
+          "ENSG00000214717",
+          "ENSG00000230542",
+          "ENSG00000002586",
+          "ENSG00000168939",
+          "ENSG00000124333",
+          "ENSG00000124334"
+        ],
+        "gene_order_chromosomes": {
+          "chr1": 2461,
+          "chr2": 1815,
+          "chr3": 1442,
+          "chr4": 1102,
+          "chr5": 1258,
+          "chr6": 1312,
+          "chr7": 1247,
+          "chr8": 1037,
+          "chr9": 949,
+          "chr10": 950,
+          "chr11": 1388,
+          "chr12": 1428,
+          "chr13": 487,
+          "chr14": 969,
+          "chr15": 907,
+          "chr16": 1173,
+          "chr17": 1471,
+          "chr18": 506,
+          "chr19": 1604,
+          "chr20": 620,
+          "chr21": 323,
+          "chr22": 626,
+          "chrX": 768,
+          "chrY": 26,
+          "chrM": 13
+        },
+        "inputs": {
+          "annotations.tsv": {
+            "bytes": 125783,
+            "sha256": "2e483cf0bdca5ac31f4cd0d6ecdbce648abe11bdabcda2c19b1bb37689c760cd"
+          },
+          "cells.txt": {
+            "bytes": 91276,
+            "sha256": "20f9bc7cd4589c39a56dc2d65c52dc555120d5ed64a360a9e17cd2d7be4ecaa1"
+          },
+          "counts.mtx": {
+            "bytes": 104635180,
+            "sha256": "219acbc62935fa9eef8a342ebaebe7769df6f1861d2154d77d8f45b58726a0a6"
+          },
+          "features.txt": {
+            "bytes": 414720,
+            "sha256": "7373897cd0851736f825fbcdad61ca4aa9a5538fa57af8e5952e4e3f47315963"
+          },
+          "gene-order.tsv": {
+            "bytes": 1031687,
+            "sha256": "0eded886e4353d243d29af049e9c43521cba46a8bee9bfbf2ced41d5bd1526e2"
+          },
+          "reference-groups.txt": {
+            "bytes": 72,
+            "sha256": "b0662dca69e2ebe602f0919504b1f1a7cec9b27eb0b59dd2eaac26b1be45d1e9"
+          }
+        }
+      },
+      "published_uses_CellBender": true,
+      "cell_difference_from_original": 0,
+      "median_umi_difference_from_original": 143.0
+    },
+    "SCP2176": {
+      "source_counts": {
+        "modality": "multiome RNA",
+        "published_cells": 2529,
+        "published_median_umis": 5228,
+        "cohort": "SCP2176",
+        "figshare_member": "slidetags/SCP2176.h5ad",
+        "original_h5ad": {
+          "bytes": 204452210,
+          "sha256": "cd68c379cf6b62bd487091d40c9fddacd167a765e643fc098ab8280a9501725b"
+        },
+        "coordinate_reference": {
+          "bytes": 43097815,
+          "sha256": "da9dc827e9a111c9bde60c55f55b7d37ffebc4649fc01f0745a670240e939ed4"
+        },
+        "layer": "layers/raw",
+        "layer_encoding": "csc_matrix",
+        "stored_dtype": "float32",
+        "gene_identifier": "var/gene_ids, unversioned Ensembl",
+        "genes": 24359,
+        "distinct_gene_symbols": 24359,
+        "cells": 2535,
+        "nonzeros": 7904125,
+        "molecules": 23195640,
+        "median_umis": 5235.0,
+        "cell_counts": {
+          "T-reg": 72,
+          "mono-mac": 307,
+          "T-CD8": 1020,
+          "tumour-2": 272,
+          "tumour-1": 561,
+          "T-CD4": 67,
+          "plasma": 166,
+          "pDC": 6,
+          "mDC": 29,
+          "myeloid": 35
+        },
+        "reference_cells": 1702,
+        "spatial_rows": 2535,
+        "uniquely_coordinate_mapped": 24324,
+        "missing_coordinates": 10,
+        "ambiguous_coordinates": [
+          "ENSG00000182378",
+          "ENSG00000178605",
+          "ENSG00000226179",
+          "ENSG00000167393",
+          "ENSG00000281849",
+          "ENSG00000237531",
+          "ENSG00000205755",
+          "ENSG00000198223",
+          "ENSG00000185291",
+          "ENSG00000169100",
+          "ENSG00000236871",
+          "ENSG00000236017",
+          "ENSG00000169093",
+          "ENSG00000182162",
+          "ENSG00000197976",
+          "ENSG00000196433",
+          "ENSG00000223511",
+          "ENSG00000169084",
+          "ENSG00000223571",
+          "ENSG00000214717",
+          "ENSG00000230542",
+          "ENSG00000002586",
+          "ENSG00000168939",
+          "ENSG00000124333",
+          "ENSG00000124334"
+        ],
+        "gene_order_chromosomes": {
+          "chr1": 2348,
+          "chr2": 1693,
+          "chr3": 1372,
+          "chr4": 1049,
+          "chr5": 1195,
+          "chr6": 1257,
+          "chr7": 1184,
+          "chr8": 946,
+          "chr9": 894,
+          "chr10": 885,
+          "chr11": 1282,
+          "chr12": 1347,
+          "chr13": 444,
+          "chr14": 906,
+          "chr15": 850,
+          "chr16": 1088,
+          "chr17": 1366,
+          "chr18": 456,
+          "chr19": 1505,
+          "chr20": 594,
+          "chr21": 316,
+          "chr22": 579,
+          "chrX": 729,
+          "chrY": 26,
+          "chrM": 13
+        },
+        "inputs": {
+          "annotations.tsv": {
+            "bytes": 66961,
+            "sha256": "df38e84e8c9e96ca51de49e8fbff7a122f1c578de60cd827e748fc8af2c227d8"
+          },
+          "cells.txt": {
+            "bytes": 48165,
+            "sha256": "49a4212139a48d142413e876aa76a276c0bebc2d6305be9d2f7e6e243fb96f13"
+          },
+          "counts.mtx": {
+            "bytes": 95678947,
+            "sha256": "26557de947ce4821f49971515ecc45dbc6412c4b6089caaf1c0911d3b9554290"
+          },
+          "features.txt": {
+            "bytes": 389744,
+            "sha256": "6929efabb610768df6b15383177138f76a77c06c267f953589636b148a3a2ae5"
+          },
+          "gene-order.tsv": {
+            "bytes": 969521,
+            "sha256": "98f36b63d753fb923ba09edd84fd8eeced41f0b49bb9e108296a3129fee51895"
+          },
+          "reference-groups.txt": {
+            "bytes": 50,
+            "sha256": "d21e2cbbe97df477ffa313249bf24d91279c0f77de44d2fdfb96d626d7c5327d"
+          }
+        }
+      },
+      "published_uses_CellBender": true,
+      "cell_difference_from_original": 6,
+      "median_umi_difference_from_original": 7.0
+    }
+  },
+  "restore": "Use P039-REFERENCES-GCS.json, extract just slidetags/SCP2171.h5ad and slidetags/SCP2176.h5ad from the pinned public archive, then run p039_melanoma.py prepare for each accession. Each input output hash above was computed after writing it."
+}
