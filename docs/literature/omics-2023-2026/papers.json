@@ -33811,6 +33811,29 @@
             "paragraph_sha256": "588c2ca39cf32e27b3eca5ba7d58cc568546b7af1dc875ff821bb5528d18662b"
           }
         ]
+      },
+      {
+        "tool_id": "hapibd",
+        "tool": "hap-ibd",
+        "analysis_role": "Phased identity-by-descent and homozygosity-by-descent segment detection",
+        "use_summary": "Benchmarked hapIBD on downsampled, imputed ancient genotypes against ancIBD. Supplementary Note 10 reports relaxed seed, extension and gap settings and fragmented calls.",
+        "implementation_scope_note": "The detection profile covers the hapIBD settings. The study’s imputation, SNP quality filters, downsampling and precision/recall comparison require its inputs.",
+        "evidence_paragraph_sha256": "65edb6690f68e550390918924928311a3d973fbbfe4ae04f9394a6ace79dbb75",
+        "evidence_paragraph_index": 21,
+        "evidence_section": "Discussion",
+        "matched_text": "hapIBD",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "attribution": "reviewed study text",
+          "record": "docs/literature/ibd-tools/SOURCE-ROLES.json",
+          "supplement": "Supplementary Note 10, PDF pages 27 and 30"
+        },
+        "usage_context": "analysis-method-description",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null,
+        "version_reported_near_name": null,
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10786714/ (section: Discussion)"
       }
     ],
     "status": "extracted",
@@ -73986,18 +74009,25 @@
       {
         "tool_id": "hapibd",
         "tool": "hap-ibd",
-        "analysis_role": "Identity-by-descent segment detection",
+        "analysis_role": "Phased identity-by-descent and homozygosity-by-descent segment detection",
         "evidence_section": "Subjects and methods / Genetic analysis",
         "evidence_paragraph_index": 4,
         "matched_text": "hap-ibd",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "1166fabc9f0e3abcb17cf6de13b1289489ed396900d2033772bb4cc28aadbcd8",
-        "use_summary": "Identity-by-descent segment detection.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10806739/ (section: Subjects and methods / Genetic analysis)"
+        "use_summary": "Called shared haplotype segments after Beagle phasing. Supplementary Table S1 gives five nested family sets with increasingly short seeds and output lengths to narrow the shared chromosome 16 interval.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10806739/ (section: Subjects and methods / Genetic analysis)",
+        "implementation_scope_note": "Four distinct detection settings cover the five family sets. Original affected and unaffected family haplotypes and their interval comparison were unavailable for verification.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "attribution": "reviewed study text",
+          "record": "docs/literature/ibd-tools/SOURCE-ROLES.json",
+          "supplement": "Supplementary Table S1, PDF page 19"
+        }
       },
       {
         "tool_id": "igv",
@@ -74172,6 +74202,50 @@
         "evidence_paragraph_sha256": "a9eb34e6ac8ec1038683299390611f15a80c58f4c99141e2de761b9da648da2c",
         "use_summary": "Variant discovery and recalibration.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11739871/ (section: Material and methods / Data processing for population genomics analyses with WGS samples)"
+      },
+      {
+        "tool_id": "hapibd",
+        "tool": "hap-ibd",
+        "analysis_role": "Phased identity-by-descent and homozygosity-by-descent segment detection",
+        "use_summary": "Called IBD segments and discarded reported segments shorter than 3 cM before inferring population size histories with HapNe-IBD.",
+        "implementation_scope_note": "Detection and post-filtering on the reported segment length are available. HapNe-IBD population-size inference is tracked separately.",
+        "evidence_paragraph_sha256": "7d9a855f96d5b8c9ad28a5b2cbe32d403dd52b682d705b514b5266742ec3abb2",
+        "evidence_paragraph_index": 22,
+        "evidence_section": "Material and methods / Population genomic analyses",
+        "matched_text": "HapIBD",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "attribution": "reviewed study text",
+          "record": "docs/literature/ibd-tools/SOURCE-ROLES.json"
+        },
+        "usage_context": "analysis-method-description",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null,
+        "version_reported_near_name": null,
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11739871/ (section: Material and methods / Population genomic analyses)"
+      },
+      {
+        "tool_id": "hapne-ibd",
+        "tool": "HapNe-IBD",
+        "analysis_role": "Demographic history inference from shared-segment lengths",
+        "use_summary": "Inferred changes in population size from the distribution of retained identity-by-descent segments of at least 3 cM.",
+        "implementation_scope_note": "Requires the HapNe-IBD demographic inference engine and the study’s region-specific input summaries. The thresholded segment file is available as an upstream input.",
+        "evidence_paragraph_sha256": "7d9a855f96d5b8c9ad28a5b2cbe32d403dd52b682d705b514b5266742ec3abb2",
+        "evidence_paragraph_index": 22,
+        "evidence_section": "Material and methods / Population genomic analyses",
+        "matched_text": "HapNe-IBD",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "attribution": "reviewed study text",
+          "record": "docs/literature/ibd-tools/SOURCE-ROLES.json"
+        },
+        "usage_context": "analysis-method-description",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null,
+        "version_reported_near_name": null,
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11739871/ (section: Material and methods / Population genomic analyses)"
       },
       {
         "tool_id": "impute",
@@ -84972,18 +85046,73 @@
       {
         "tool_id": "hapibd",
         "tool": "hap-ibd",
-        "analysis_role": "Identity-by-descent segment detection",
+        "analysis_role": "Phased identity-by-descent and homozygosity-by-descent segment detection",
         "evidence_section": "Material and methods / Pre-processing genetic data / UKBB",
         "evidence_paragraph_index": 38,
         "matched_text": "hap-ibd",
-        "extraction_score": 10,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "4e214d25bf5bb5339c7beb1f993e418dd0d3dcf5aa9a8170f3bf448be95b5cad",
-        "use_summary": "Identity-by-descent segment detection.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12668784/ (section: Material and methods / Pre-processing genetic data / UKBB)"
+        "use_summary": "Detected UK Biobank segments with 1.8 cM seeds, 0.5 cM extensions, 1.8 cM minimum output and a 0.001 minor allele frequency threshold. Combined hap-ibd with endpoint refinement in bottleneck simulations.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12668784/ (section: Material and methods / Pre-processing genetic data / UKBB)",
+        "implementation_scope_note": "Use a matched phased cohort and recombination map. The technical comparison used public CEU haplotypes. The original cohort selection scans and simulation FWER remain unverified.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 92,
+            "paragraph_sha256": "d785a6cfa9ad5de763ff70df4d5ff5421d096f7ee394d907396369805eee7668",
+            "section": "Appendix A: Accuracy of IBD segment detection"
+          }
+        ],
+        "source_role_qualification": {
+          "attribution": "reviewed study text",
+          "record": "docs/literature/ibd-tools/SOURCE-ROLES.json"
+        }
+      },
+      {
+        "tool_id": "ibd-ends",
+        "tool": "ibd-ends",
+        "analysis_role": "Probabilistic IBD endpoint refinement",
+        "use_summary": "Refined called IBD endpoints in TOPMed and UK Biobank, using mismatch probabilities of 0.00015 and 0.0003 after preliminary chromosome 19–22 estimates. Also varied effective population size in a simulation.",
+        "implementation_scope_note": "The three parameter profiles and sampled and quantile endpoints are available. Original TOPMed, UK Biobank and simulated selection scan results remain unverified.",
+        "evidence_paragraph_sha256": "9c18d1a087b84b7d8f048c29c26b1275137fb005c73a18f61baf4d000de30971",
+        "evidence_paragraph_index": 35,
+        "evidence_section": "Material and methods / Pre-processing genetic data / TOPMed",
+        "matched_text": "ibd-ends",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 38,
+            "paragraph_sha256": "4e214d25bf5bb5339c7beb1f993e418dd0d3dcf5aa9a8170f3bf448be95b5cad",
+            "section": "Material and methods / Pre-processing genetic data / UKBB"
+          },
+          {
+            "paragraph_index": 59,
+            "paragraph_sha256": "2bb56d48340ae9772f4e0467bc7b21cdffb954042de548e39f44607c6e5a5f89",
+            "section": "Results / Selection scans for human ancestry groups"
+          },
+          {
+            "paragraph_index": 92,
+            "paragraph_sha256": "d785a6cfa9ad5de763ff70df4d5ff5421d096f7ee394d907396369805eee7668",
+            "section": "Appendix A: Accuracy of IBD segment detection"
+          },
+          {
+            "paragraph_index": 93,
+            "paragraph_sha256": "1dbc9393a9f5b900f0a34e54db04582668b563e9f38fb96d1609433388a1f8e9",
+            "section": "Appendix A: Accuracy of IBD segment detection"
+          }
+        ],
+        "source_role_qualification": {
+          "attribution": "reviewed study text",
+          "record": "docs/literature/ibd-tools/SOURCE-ROLES.json"
+        },
+        "usage_context": "analysis-method-description",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null,
+        "version_reported_near_name": null,
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12668784/ (section: Material and methods / Pre-processing genetic data / TOPMed)"
       }
     ],
     "status": "extracted",

@@ -1,0 +1,209 @@
+{
+  "detect": {
+    "planted": {
+      "ibd": 1,
+      "hbd": 1,
+      "all_direct_rows_equal": true,
+      "maximum_length_error_cm": 0.0,
+      "profile": "default"
+    },
+    "official-hap": {
+      "ibd": 181,
+      "hbd": 0,
+      "all_direct_rows_equal": true,
+      "maximum_length_error_cm": 0.0004509999999995351,
+      "profile": "default"
+    },
+    "official-ends": {
+      "ibd": 78,
+      "hbd": 0,
+      "all_direct_rows_equal": true,
+      "maximum_length_error_cm": 0.0004989999999973627,
+      "profile": "default"
+    },
+    "family-1": {
+      "ibd": 1511,
+      "hbd": 13,
+      "all_direct_rows_equal": true,
+      "maximum_length_error_cm": 0.0004999999999968363,
+      "profile": "families-1"
+    },
+    "family-1-2": {
+      "ibd": 26997,
+      "hbd": 155,
+      "all_direct_rows_equal": true,
+      "maximum_length_error_cm": 0.0005000000000059401,
+      "profile": "families-1-2"
+    },
+    "family-1-3": {
+      "ibd": 121999,
+      "hbd": 629,
+      "all_direct_rows_equal": true,
+      "maximum_length_error_cm": 0.0005000000000059401,
+      "profile": "families-1-3"
+    },
+    "family-1-4": {
+      "ibd": 121999,
+      "hbd": 629,
+      "all_direct_rows_equal": true,
+      "maximum_length_error_cm": 0.0005000000000059401,
+      "profile": "families-1-4"
+    },
+    "family-1-5": {
+      "ibd": 1219667,
+      "hbd": 6202,
+      "all_direct_rows_equal": true,
+      "maximum_length_error_cm": 0.0005000000000059401,
+      "profile": "families-1-5"
+    },
+    "ancient": {
+      "ibd": 194,
+      "hbd": 0,
+      "all_direct_rows_equal": true,
+      "maximum_length_error_cm": 0.0004990000000000272,
+      "profile": "ancient-comparison"
+    },
+    "ceu-ukbb-settings": {
+      "ibd": 0,
+      "hbd": 0,
+      "all_direct_rows_equal": true,
+      "maximum_length_error_cm": 0,
+      "profile": "ukbb"
+    },
+    "ceu-population": {
+      "ibd": 0,
+      "hbd": 0,
+      "all_direct_rows_equal": true,
+      "maximum_length_error_cm": 0,
+      "profile": "population-3cm",
+      "retained_3cm": 0
+    },
+    "ceu-array-ukbb-settings": {
+      "ibd": 638,
+      "hbd": 6,
+      "all_direct_rows_equal": true,
+      "maximum_length_error_cm": 0.0004980000000021079,
+      "profile": "ukbb"
+    },
+    "ceu-array-population": {
+      "ibd": 433,
+      "hbd": 6,
+      "all_direct_rows_equal": true,
+      "maximum_length_error_cm": 0.000498999999999139,
+      "profile": "population-3cm",
+      "retained_3cm": 30
+    },
+    "no-segments": {
+      "ibd": 0,
+      "hbd": 0,
+      "all_direct_rows_equal": true,
+      "maximum_length_error_cm": 0,
+      "profile": "default"
+    }
+  },
+  "refine": {
+    "official": {
+      "rows": 78,
+      "columns": 15,
+      "all_direct_rows_equal": true,
+      "recommendation_forwarded": true,
+      "input_rows": 78,
+      "profile": "default"
+    },
+    "ceu-ukbb": {
+      "rows": 0,
+      "columns": 15,
+      "all_direct_rows_equal": true,
+      "recommendation_forwarded": false,
+      "input_rows": 0,
+      "profile": "ukbb"
+    },
+    "ceu-array-ukbb": {
+      "rows": 638,
+      "columns": 15,
+      "all_direct_rows_equal": true,
+      "recommendation_forwarded": false,
+      "input_rows": 638,
+      "profile": "ukbb"
+    },
+    "topmed-settings": {
+      "rows": 78,
+      "columns": 12,
+      "all_direct_rows_equal": true,
+      "recommendation_forwarded": false,
+      "input_rows": 78,
+      "profile": "topmed"
+    },
+    "sampled-50k": {
+      "rows": 78,
+      "columns": 18,
+      "all_direct_rows_equal": true,
+      "recommendation_forwarded": true,
+      "input_rows": 78,
+      "profile": "simulation-50k"
+    },
+    "excluded": {
+      "rows": 74,
+      "columns": 12,
+      "all_direct_rows_equal": true,
+      "recommendation_forwarded": true,
+      "input_rows": 78,
+      "profile": "default"
+    }
+  },
+  "controls": {
+    "known_haplotypes_and_endpoints": true,
+    "native_filter_on_real_data": true,
+    "empty_result_warned": true,
+    "bad_pair_missing_and_wrong_runtime": [
+      2,
+      3,
+      3
+    ]
+  },
+  "java_tests": {
+    "tests": 3,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "jar_sha256": "cb111b3db14d5c0b56a3eeb412affa11cf3c6e8ee0b823eb68c339664a5d9dca",
+  "source_sha256_lf": {
+    "src/main/java/org/jlinalg/cli/IbdWorkflowCli.java": "da318b29fba461ed3250f52cc321130a5aab2576aceec04242547babfc0778b1",
+    "src/main/java/org/jlinalg/cli/IbdSegments.java": "5bfb9330e554091b32a571b127779656a907df098e18ece0abe6be6fbb6a2bbd",
+    "src/test/java/org/jlinalg/cli/IbdWorkflowCliTest.java": "7846ade470a82459a081d0e445688409b91d1c9a660ffdb2c8b451706db3e587",
+    "tools/literature/ibd_compare.py": "87d9756cf6432925e5b384f131a4ac322e7a1d30b4f672b3757e7951bc4d233b",
+    "tools/literature/ibd_source_roles.py": "27c700ac9bad05f227b89daf380cc32d631694cd8302eba3cc6b767e514df9b6",
+    "tools/literature/install_ibd_tools.py": "e1ca1152aa3d0af3e790faa88af53f1ff8b9033c153322fcfb26ca1c66ce3f03"
+  },
+  "upstream": {
+    "hap-ibd": {
+      "version": "1.0 15Jun23.92f",
+      "sha256": "846ddf08db5590339c58072fa9944fff8466f9c2825f9c02612cb9d38492752c"
+    },
+    "ibd-ends": {
+      "version": "1.1 20May22.6cb",
+      "sha256": "b491ffe34768f844175a158f70a5efbd8720d29d9c29de4386a66283c18709fc"
+    }
+  },
+  "supplement_sha256": {
+    "P179": "74fdbaa405b0fe0a096ece76212539f4b74eedf64395fdc282d3a95a9dc1707d",
+    "P078": "c2099178eba1002870df19d4e15e21ae0ddd4fb5710ae9de431fa6a3366dac34"
+  },
+  "public_real_data": {
+    "ceu.vcf.gz": {
+      "samples": 99,
+      "assembly": "GRCh37",
+      "markers": 110940,
+      "region": "22:20000000-24000000",
+      "sha256": "47c93e09309fe0c6c77ad4de9ebb1bd2584a7f510d3ff80f8a5618befeac0374"
+    },
+    "ceu-array.vcf.gz": {
+      "samples": 99,
+      "assembly": "GRCh37",
+      "markers": 20115,
+      "region": "22 at exact matching biallelic HapMap3 SNPs",
+      "sha256": "569a73f7dabe53432818b28e7297d7ec46bc29a233dc9d666e05ea254d760f5c"
+    }
+  }
+}

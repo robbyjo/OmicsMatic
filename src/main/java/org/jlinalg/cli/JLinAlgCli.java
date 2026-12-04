@@ -267,6 +267,8 @@ public final class JLinAlgCli {
             return SequenceUtilsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("finemap"))
             return FinemapCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("ibd-tools"))
+            return IbdWorkflowCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("loupe-tools"))
             return LoupeToolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("facsdiva"))
@@ -671,6 +673,7 @@ public final class JLinAlgCli {
                 java -jar omicsmatic-<version>.jar bcl-fastq --help
                 java -jar omicsmatic-<version>.jar facsdiva --help
                 java -jar omicsmatic-<version>.jar loupe-tools --help
+                java -jar omicsmatic-<version>.jar ibd-tools --help
               java -jar omicsmatic-<version>.jar verkko --help
               java -jar omicsmatic-<version>.jar syri --help
               java -jar omicsmatic-<version>.jar stardist --help

@@ -1,3 +1,17 @@
+# IBD segment detection and endpoint refinement
+
+250 papers · 237 validated tool families (46 native, 191 upstream) · 2,461 reviewed uses · 330 pending uses · 215 missing labels.
+
+Original hap-ibd detection from phased genotypes and a genetic map, paper-specific parameter profiles, and native filtering on reported cM. Original ibd-ends quantile and sampled endpoint estimation, cohort-specific mismatch rates, error diagnostics and source-tested effective population size.
+
+**Warnings and required actions**
+
+Supply phased genotypes and a genetic map on the same assembly. Check sample exclusions, chromosomes and the upstream error-rate recommendation. Original study cohort calls and HapNe-IBD demographic inference remain open.
+
+[Command and comparison results](../../ibd-tools.md)
+
+---
+
 # Leiden, Louvain and the Leiden Open Variation Database
 
 250 papers · 235 validated tool families (46 native, 189 upstream) · 2,455 reviewed uses · 332 pending uses · 215 missing labels.
@@ -2638,6 +2652,7 @@ Nature Genetics · 2023-12-20 · [DOI](https://doi.org/10.1038/s41588-023-01582-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| hap-ibd | Benchmarked hapIBD on downsampled, imputed ancient genotypes against ancIBD. Supplementary Note 10 reports relaxed seed, extension and gap settings and fragmented calls. | Discussion |
 | ancIBD | Identity-by-descent detection in ancient genomes. | Results / Evaluating ancIBD / Comparing to other methods |
 | GLIMPSE | Low-coverage sequence genotype imputation. | Methods / The HMM |
 
@@ -4608,7 +4623,7 @@ American Journal of Human Genetics · 2023-11-29 · [DOI](https://doi.org/10.101
 | Beagle | Phased the two family VCF datasets with the 1000 Genomes reference panel before a separate hap-ibd IBD analysis. | Subjects and methods / Genetic analysis |
 | ExpansionHunter | Repeat expansion genotyping. | Subjects and methods / Screening of larger datasets |
 | GATK | Variant discovery and recalibration. | Subjects and methods / Genetic analysis |
-| hap-ibd | Identity-by-descent segment detection. | Subjects and methods / Genetic analysis |
+| hap-ibd | Called shared haplotype segments after Beagle phasing. Supplementary Table S1 gives five nested family sets with increasingly short seeds and output lengths to narrow the shared chromosome 16 interval. | Subjects and methods / Genetic analysis |
 | Integrative Genomics Viewer (IGV) | Manually curated CNVs in Integrative Genomics Viewer v2.12.2 after GATK calling and comparison with genomic segments shared by affected relatives. | Subjects and methods / Genetic analysis |
 | Ensembl VEP | Variant consequence annotation. | Subjects and methods / Genetic analysis |
 
@@ -4620,6 +4635,8 @@ American Journal of Human Genetics · 2024-11-25 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| HapNe-IBD | Inferred changes in population size from the distribution of retained identity-by-descent segments of at least 3 cM. | Material and methods / Population genomic analyses |
+| hap-ibd | Called IBD segments and discarded reported segments shorter than 3 cM before inferring population size histories with HapNe-IBD. | Material and methods / Population genomic analyses |
 | ADMIXTURE | Estimated ancestry proportions with ADMIXTURE 1.3 after LD pruning in Armenian-only, comparative-modern and combined-ancient/modern datasets, using 199,955, 203,863 and 289,247 SNPs respectively. Ran each analysis five times and passed membership-coefficient matrices to CLUMPP. | Material and methods / Population genomic analyses |
 | BCFtools | Variant manipulation, calling, normalization and filtering. | Material and methods / Variant annotation |
 | BWA | BWA aligned whole-genome reads to hs37d5 before clonal-read removal with SAMBLASTER. | Material and methods / Data processing for population genomics analyses with WGS samples |
@@ -5152,9 +5169,10 @@ American Journal of Human Genetics · 2025-09-26 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| ibd-ends | Refined called IBD endpoints in TOPMed and UK Biobank, using mismatch probabilities of 0.00015 and 0.0003 after preliminary chromosome 19–22 estimates. Also varied effective population size in a simulation. | Material and methods / Pre-processing genetic data / TOPMed |
 | ADMIXTURE | Reused TOPMed ancestry groups defined in prior work by PCA and validated with ADMIXTURE; the cited validation supplies YRI-reference ancestry summaries for the AFR subset. | Material and methods / Pre-processing genetic data / TOPMed |
 | Beagle | Separately phased the Indian British and Black British UKBB subsets with Beagle 5.4; other TOPMed and White British datasets reused earlier Beagle 5.2 phasing. | Material and methods / Pre-processing genetic data / UKBB |
-| hap-ibd | Identity-by-descent segment detection. | Material and methods / Pre-processing genetic data / UKBB |
+| hap-ibd | Detected UK Biobank segments with 1.8 cM seeds, 0.5 cM extensions, 1.8 cM minimum output and a 0.001 minor allele frequency threshold. Combined hap-ibd with endpoint refinement in bottleneck simulations. | Material and methods / Pre-processing genetic data / UKBB |
 
 XML SHA-256: `04c2a90b6f70a8b838619f096ddfd1c8c25ce3187c1dbca3cc16bf5e57dd18cd`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 

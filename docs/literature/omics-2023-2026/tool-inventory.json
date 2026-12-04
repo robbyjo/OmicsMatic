@@ -36914,20 +36914,36 @@
   {
     "id": "hapibd",
     "name": "hap-ibd",
-    "pattern": "(?<![A-Za-z0-9_])(?:hap[- ]ibd)(?![A-Za-z0-9_])",
-    "role": "Identity-by-descent segment detection",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
-    "paper_count": 2,
+    "pattern": "(?<!\\w)hap[\\s_-]*ibd(?!\\w)",
+    "role": "Phased identity-by-descent and homozygosity-by-descent segment detection",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/IbdWorkflowCli.java",
+    "coverage_note": "Original hap-ibd detection from phased genotypes and a genetic map, paper-specific parameter profiles, and native filtering on reported cM.",
+    "paper_count": 4,
     "papers": [
+      "P078",
       "P179",
+      "P180",
       "P209"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/IbdWorkflowCli.java",
+    "implementation_scope": "Original hap-ibd detection from phased genotypes and a genetic map, paper-specific parameter profiles, and native filtering on reported cM.",
+    "validation_note": "Original hap-ibd detection from phased genotypes and a genetic map, paper-specific parameter profiles, and native filtering on reported cM.",
+    "source_role_qualification": "docs/literature/ibd-tools/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P078": "The detection profile covers the hapIBD settings. The study’s imputation, SNP quality filters, downsampling and precision/recall comparison require its inputs.",
+      "P179": "Four distinct detection settings cover the five family sets. Original affected and unaffected family haplotypes and their interval comparison were unavailable for verification.",
+      "P180": "Detection and post-filtering on the reported segment length are available. HapNe-IBD population-size inference is tracked separately.",
+      "P209": "Use a matched phased cohort and recombination map. The technical comparison used public CEU haplotypes. The original cohort selection scans and simulation FWER remain unverified."
+    },
+    "current_qualification": "docs/literature/ibd-tools/QUALIFICATION.json",
+    "current_documentation": "docs/ibd-tools.md",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "new_scoped_integration_credit": 1,
+    "new_upstream_family_credit": 1,
+    "new_native_family_credit": 0
   },
   {
     "id": "demuxlet",
@@ -44057,6 +44073,55 @@
     "paper_role_coverage": {
       "P206": "The historical export and original curation are required.",
       "P232": "Use the study controls and original classifications to reproduce its ascertainment."
+    }
+  },
+  {
+    "id": "ibd-ends",
+    "name": "ibd-ends",
+    "role": "Probabilistic IBD endpoint refinement",
+    "pattern": "(?<!\\w)ibd[\\s_-]*ends(?!\\w)",
+    "current_coverage": "upstream-adapter-validated",
+    "coverage_note": "Original ibd-ends quantile and sampled endpoint estimation, cohort-specific mismatch rates, error diagnostics and source-tested effective population size.",
+    "existing_source": "src/main/java/org/jlinalg/cli/IbdWorkflowCli.java",
+    "papers": [
+      "P209"
+    ],
+    "paper_count": 1,
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_scope": "Original ibd-ends quantile and sampled endpoint estimation, cohort-specific mismatch rates, error diagnostics and source-tested effective population size.",
+    "implementation_source": "src/main/java/org/jlinalg/cli/IbdWorkflowCli.java",
+    "validation_note": "Original ibd-ends quantile and sampled endpoint estimation, cohort-specific mismatch rates, error diagnostics and source-tested effective population size.",
+    "source_role_qualification": "docs/literature/ibd-tools/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P209": "The three parameter profiles and sampled and quantile endpoints are available. Original TOPMed, UK Biobank and simulated selection scan results remain unverified."
+    },
+    "current_qualification": "docs/literature/ibd-tools/QUALIFICATION.json",
+    "current_documentation": "docs/ibd-tools.md",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "new_scoped_integration_credit": 1,
+    "new_upstream_family_credit": 1,
+    "new_native_family_credit": 0
+  },
+  {
+    "id": "hapne-ibd",
+    "name": "HapNe-IBD",
+    "role": "Demographic history inference from shared-segment lengths",
+    "pattern": "(?<!\\w)hapne[\\s_-]*ibd(?!\\w)",
+    "current_coverage": "missing",
+    "coverage_note": "Demographic inference from regional IBD summaries remains pending. Detection and the paper’s 3 cM input filtering are available.",
+    "existing_source": null,
+    "papers": [
+      "P180"
+    ],
+    "paper_count": 1,
+    "implementation_status": "missing",
+    "implementation_scope": "Demographic inference from regional IBD summaries remains pending. Detection and the paper’s 3 cM input filtering are available.",
+    "implementation_source": null,
+    "validation_note": "Demographic inference from regional IBD summaries remains pending. Detection and the paper’s 3 cM input filtering are available.",
+    "source_role_qualification": "docs/literature/ibd-tools/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P180": "Requires the HapNe-IBD demographic inference engine and the study’s region-specific input summaries. The thresholded segment file is available as an upstream input."
     }
   }
 ]
