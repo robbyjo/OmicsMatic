@@ -79,14 +79,9 @@ final class CommotCli {
         if (!(digest instanceof String inputHash)) throw new IOException("The AnnData input appeared after the run started. Retry.");
         inputs.put(input, inputHash);
         Path results = Files.createDirectory(work.resolve("results"));
-        Path bridge = work.resolve("commot_spatial.py");
-        try (var source = CommotCli.class.getResourceAsStream("commot_spatial.py")) {
-            if (source == null) throw new IOException("The packaged COMMOT bridge is missing. Use the complete OmicsMatic JAR.");
-            Files.copy(source, bridge);
-        }
+        Path bridge = copyBridge("commot_spatial.py", work, manifest);
         String python = selectPython(options);
         manifest.put("python", python);
-        manifest.put("bridge_sha256", hash(bridge));
         manifest.put("distance", distance);
         manifest.put("min_cell_pct", fraction);
         manifest.put("spatial_key", spatialKey);
@@ -102,13 +97,31 @@ final class CommotCli {
             cmd.addAll(List.of("--lr-table", pairs.toString()));
         }
 
+        int runStatus = runPython(cmd, work, dir, manifest, err);
+        if (runStatus != 0) return runStatus;
+        publishResults(results, dir, OUTPUTS, inputs, manifest, err);
+        return 0;
+    }
+
+    static Path copyBridge(String resource, Path work, Map<String,Object> manifest) throws IOException {
+        Path bridge = work.resolve(resource);
+        try (var source = CommotCli.class.getResourceAsStream(resource)) {
+            if (source == null) throw new IOException("The packaged COMMOT bridge is missing. Use the complete OmicsMatic JAR.");
+            Files.copy(source, bridge);
+        }
+        manifest.put("bridge_sha256", hash(bridge));
+        return bridge;
+    }
+
+    static int runPython(List<String> cmd, Path work, Path dir, Map<String,Object> manifest,
+                         PrintStream err) throws IOException, InterruptedException {
         Path log = dir.resolve("commot.log");
         Process child;
         try {
             child = new ProcessBuilder(cmd).directory(work.toFile()).redirectErrorStream(true)
                     .redirectOutput(log.toFile()).start();
         } catch (IOException failure) {
-            return report(dir, manifest, err, 3, "Could not start " + python + ". " + SETUP);
+            return report(dir, manifest, err, 3, "Could not start " + cmd.get(0) + ". " + SETUP);
         }
         int exit;
         try {
@@ -128,7 +141,12 @@ final class CommotCli {
             return report(dir, manifest, err, exit == 3 ? 3 : 2, last + (exit == 3 ? " " + SETUP : ""));
         }
 
-        for (String filename : OUTPUTS) {
+        return 0;
+    }
+
+    static void publishResults(Path results, Path dir, List<String> products, Map<Path,String> inputs,
+                               Map<String,Object> manifest, PrintStream err) throws IOException {
+        for (String filename : products) {
             Path product = results.resolve(filename);
             if (!Files.isRegularFile(product, LinkOption.NOFOLLOW_LINKS) || Files.size(product) == 0)
                 throw new IOException("COMMOT produced an incomplete " + filename + ". Inspect commot.log.");
@@ -145,23 +163,22 @@ final class CommotCli {
             manifest.put("analysis_status", "completed");
         }
         Files.move(results, dir.resolve("results"));
-        return 0;
     }
 
-    private static Path inputFile(Map<String,String> options, String key) throws IOException {
+    static Path inputFile(Map<String,String> options, String key) throws IOException {
         Path file = Path.of(required(options, key));
         if (!Files.isRegularFile(file)) throw new IOException("Supply a readable file with --" + key + ": " + file);
         return file.toRealPath();
     }
 
-    private static String selectPython(Map<String,String> options) {
+    static String selectPython(Map<String,String> options) {
         if (options.containsKey("python")) return executable(required(options, "python"));
         Path known = Path.of(System.getProperty("user.home"), ".local", "opt", "omicsmatic", "commot", VERSION, "bin", "python");
         if (Files.isExecutable(known)) return known.toString();
         return RegenieRuntime.windows() ? "python" : "python3";
     }
 
-    private static int report(Path dir, Map<String,Object> manifest, PrintStream err, int code, String detail) throws IOException {
+    static int report(Path dir, Map<String,Object> manifest, PrintStream err, int code, String detail) throws IOException {
         String message = (code == 3 ? "SKIPPED. " : "ERROR. ") + detail
                 + "\nInspect commot.log when present and rerun in a new output directory.";
         manifest.put("analysis_status", code == 3 ? "skipped" : "failed");

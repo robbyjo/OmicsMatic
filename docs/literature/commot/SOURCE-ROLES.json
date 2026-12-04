@@ -38,7 +38,131 @@
         "downstream_genes": "https://github.com/TBouderlique/human_face_development/blob/ea1a5fcc81495d889c3d4252f62d658ce53df0b2/spatial/pipeline_commot/downstream_deg.py",
         "overlay_batch": "https://github.com/TBouderlique/human_face_development/blob/ea1a5fcc81495d889c3d4252f62d658ce53df0b2/spatial/stereoseq/05_cmt_sig_overlaid_on_cts/run_multiple_pathways.sh",
         "overlay_identifiers": "https://github.com/TBouderlique/human_face_development/blob/ea1a5fcc81495d889c3d4252f62d658ce53df0b2/spatial/stereoseq/05_cmt_sig_overlaid_on_cts/plt_commot_signals_overlaid_on_celltypes.py",
-        "public_processed_section": "https://adameykolab.hifo.meduniwien.ac.at/cellxgene/download/2026_Erickson_Gerstein_Galimullina/StereoSeq/C01939A4.h5ad"
+        "public_processed_section": "https://adameykolab.hifo.meduniwien.ac.at/cellxgene/download/2026_Erickson_Gerstein_Galimullina/StereoSeq/C01939A4.h5ad",
+        "published_figure_7": {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13649600.1/41588_2026_2748_Fig7_HTML.webp",
+          "panel_7b_top_recipient_labels_in_plot_order": [
+            "PRCs",
+            "Glia",
+            "INs",
+            "Epi",
+            "NPCs",
+            "FOX⁺ mes",
+            "Ery",
+            "Melano",
+            "Periv",
+            "EBF⁺ mes"
+          ],
+          "panel_7b_top_pathway_labels_in_plot_order": [
+            "MK",
+            "PTN",
+            "IGF",
+            "NRG",
+            "ncWNT",
+            "PDGF",
+            "SEMA3",
+            "BMP",
+            "GRN",
+            "VEGF"
+          ],
+          "panel_7c_directional_pathways": [
+            "NRG",
+            "PTN"
+          ],
+          "role": "Published ordinal bars and example direction fields. Section-to-panel identity and original numerical rank aggregation remain unresolved.",
+          "panel_7b_graphical_estimates": {
+            "source_pdf": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13649600.1/PMC13649600.1.pdf",
+            "pdf_sha256": "dbd03d2e22051097ca4765b1a39a71a6df86e6cd5bc74139faa647b1abe38a30",
+            "pdf_page_one_based": 12,
+            "method": "Measured vertical filled rectangle heights in PDF points and linearly calibrated to the centers of the labeled tick marks. Arrays follow the plotted rank order. These estimates are read from the final artwork.",
+            "recipients": {
+              "zero_tick_y_pt": 598.2388916015625,
+              "highest_labeled_tick_y_pt": 669.8826904296875,
+              "highest_labeled_tick": 20,
+              "bar_heights_pt": [
+                72.293,
+                48.552,
+                47.152,
+                28.677,
+                26.355,
+                24.141,
+                15.137,
+                11.654,
+                9.121,
+                8.322
+              ],
+              "approximate_scores": [
+                20.181,
+                13.554,
+                13.163,
+                8.005,
+                7.357,
+                6.739,
+                4.226,
+                3.253,
+                2.546,
+                2.323
+              ]
+            },
+            "pathways": {
+              "zero_tick_y_pt": 598.9478149414062,
+              "highest_labeled_tick_y_pt": 670.048828125,
+              "highest_labeled_tick": 120,
+              "bar_heights_pt": [
+                75.378,
+                26.934,
+                18.477,
+                16.443,
+                10.007,
+                9.622,
+                9.414,
+                5.316,
+                2.428,
+                2.042
+              ],
+              "approximate_scores": [
+                127.218,
+                45.458,
+                31.184,
+                27.752,
+                16.889,
+                16.239,
+                15.888,
+                8.972,
+                4.098,
+                3.446
+              ]
+            },
+            "verification_script": "tools/literature/commot/check_rank_figure.py"
+          },
+          "panel_7c_embedded_raster_sizes_px": {
+            "NRG": [
+              561,
+              521
+            ],
+            "PTN": [
+              551,
+              522
+            ]
+          },
+          "panel_7c_publication_coordinates": "The arrows and colored tissue are embedded together as raster graphics. A numeric spot-to-arrow coordinate map is unavailable in this artwork."
+        },
+        "direction_field_example": {
+          "k": 5,
+          "summary": "sender",
+          "plot_method": "grid",
+          "grid_density": 0.6,
+          "scale": 3e-05,
+          "ndsize": 3,
+          "normalize_v": true,
+          "normalize_v_quantile": 0.995,
+          "background": "cluster",
+          "clustering": "selected_labels",
+          "source_label_column": "labels",
+          "example_section": "C01939B2",
+          "selected_neuron_label": "neruons"
+        },
+        "public_code_release": "https://doi.org/10.5281/zenodo.21825224"
       },
       "P100": {
         "pmcid": "PMC12695644",
@@ -53,8 +177,8 @@
           }
         ],
         "role": "Spatial communication inference in human liver Visium transcriptomes",
-        "use_summary": "Applied COMMOT 0.0.3 to spatial transcriptomic data from human liver with settings described as defaults. Single-cell population interactions in the same methods paragraph used CellPhoneDB separately.",
-        "scope": "Original Visium expression and coordinate files require access through the authors or OMIX. The paper and its deposited code leave the COMMOT radius, coordinate units, ligand–receptor list and expression filter unspecified.",
+        "use_summary": "Applied COMMOT 0.0.3 to spatial liver transcriptomes. Figure 6g and Extended Data Figure 5e show RSPO3–LGR6 sender and receiver signals, respectively, in two MASH F3 biopsies. The single-cell analysis in the same methods paragraph used CellPhoneDB.",
+        "scope": "The public panel workbooks supply RSPO3 and LGR6 values with Visium array coordinates. They omit the numerical vectors and full expression sections. Full Visium matrices require approved OMIX or author access. The paper and code leave the original radius, coordinate units, pair list and expression filter unspecified.",
         "version_reported": "0.0.3",
         "code_repository": "https://github.com/OMIC-coding/Spatial_multiomics_analysis_MASLD/tree/85767ada483db0d326477b7b3d5d8d355426664b",
         "code_release": "https://doi.org/10.5281/zenodo.17192831",
@@ -66,7 +190,26 @@
         "processed_visium": "https://ngdc.cncb.ac.cn/omix/release/OMIX010136",
         "visium_accession": "OMIX010136-02",
         "author_download_catalog": "https://db.genomics.cn/stomics/hmsma/download/",
-        "author_access_notice": "https://db.genomics.cn/stomics/assets/js/hmsma.popup.js"
+        "author_access_notice": "https://db.genomics.cn/stomics/assets/js/hmsma.popup.js",
+        "public_panel_sources": {
+          "figure_6g_sender": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12695644.1/41588_2025_2407_MOESM10_ESM.xlsx",
+          "extended_data_5e_receiver": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12695644.1/41588_2025_2407_MOESM16_ESM.xlsx",
+          "genes": [
+            "RSPO3",
+            "LGR6"
+          ],
+          "spots_by_biopsy": {
+            "MASH-3096": 805,
+            "MASH-9136": 601
+          },
+          "coordinates": [
+            "array_row",
+            "array_col"
+          ],
+          "published_numeric_vectors": false,
+          "expression_and_array_coordinates_agree_between_sheets": true,
+          "single_pair_control": "LIVER-MAPS.json"
+        }
       }
     }
   }

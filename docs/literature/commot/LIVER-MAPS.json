@@ -1,0 +1,113 @@
+{
+  "source": {
+    "study_doi": "10.1038/s41588-025-02407-8",
+    "sources": [
+      {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12695644.1/41588_2025_2407_MOESM10_ESM.xlsx",
+        "sheet": "Fig. 6g",
+        "sha256": "51c4ea0bb1cff1ca7f37db8c112bd371c2e12e1ceff727401894064ae6e0b840",
+        "bytes": 1024644
+      },
+      {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12695644.1/41588_2025_2407_MOESM16_ESM.xlsx",
+        "sheet": "Extended Data Fig. 5e",
+        "sha256": "dbceb7785a67c892c980170d2b88aab2ea5ab8007761962963f35a5f57d7ac7e",
+        "bytes": 6098263
+      }
+    ],
+    "sheets_agree": true,
+    "rows": 1406,
+    "samples": {
+      "MASH-3096": 805,
+      "MASH-9136": 601
+    },
+    "projection_sha256": "a76cb340004f229c947246799dc0cd85bda30a30093b7f355b07e7648fa5fa5d"
+  },
+  "design": {
+    "samples": {
+      "MASH-3096": {
+        "spots": 805,
+        "RSPO3_positive_spots": 108,
+        "LGR6_positive_spots": 38,
+        "RSPO3_count_sum": 131,
+        "LGR6_count_sum": 41,
+        "pair_passes_five_percent": false
+      },
+      "MASH-9136": {
+        "spots": 601,
+        "RSPO3_positive_spots": 97,
+        "LGR6_positive_spots": 37,
+        "RSPO3_count_sum": 124,
+        "LGR6_count_sum": 46,
+        "pair_passes_five_percent": true
+      }
+    },
+    "radii_in_neighbor_spacings": [
+      1.25,
+      2.25
+    ],
+    "targeted_filter": 0,
+    "expression": "Published two-gene spot counts, preserved on their reported scale.",
+    "interpretation": "Targeted two-gene sensitivity analysis. The paper does not report a radius or publish the original numerical communication vectors."
+  },
+  "comparisons": [
+    {
+      "sample": "MASH-3096",
+      "radius": 1.25,
+      "spots": 805,
+      "positive_directed_edges": 44,
+      "sending_spots": 33,
+      "receiving_spots": 21,
+      "self_edges": 8,
+      "total_transport": 23.00000000000004,
+      "maximum_edge_distance": 1.000000000000002,
+      "max_absolute_transport_difference": 0.0,
+      "max_absolute_marginal_difference": 0.0,
+      "comparison_sha256": "d8ff8ef3e5ab507324d53f88116edc6437a9483eab50e21267a224aa8b17f449"
+    },
+    {
+      "sample": "MASH-3096",
+      "radius": 2.25,
+      "spots": 805,
+      "positive_directed_edges": 116,
+      "sending_spots": 63,
+      "receiving_spots": 33,
+      "self_edges": 8,
+      "total_transport": 35.00000000000017,
+      "maximum_edge_distance": 2.000000000000004,
+      "max_absolute_transport_difference": 0.0,
+      "max_absolute_marginal_difference": 0.0,
+      "comparison_sha256": "497444bf3650e73cebf237c3e0507e3170ca2ea5c314746704915eeb3fd9553f"
+    },
+    {
+      "sample": "MASH-9136",
+      "radius": 1.25,
+      "spots": 601,
+      "positive_directed_edges": 39,
+      "sending_spots": 24,
+      "receiving_spots": 23,
+      "self_edges": 7,
+      "total_transport": 21.000000005489063,
+      "maximum_edge_distance": 1.000000000000002,
+      "max_absolute_transport_difference": 0.0,
+      "max_absolute_marginal_difference": 0.0,
+      "comparison_sha256": "25b38c85d5fde0882b0759124595e8966762a68daa1bf55a23986e39d3ecb713"
+    },
+    {
+      "sample": "MASH-9136",
+      "radius": 2.25,
+      "spots": 601,
+      "positive_directed_edges": 103,
+      "sending_spots": 51,
+      "receiving_spots": 36,
+      "self_edges": 7,
+      "total_transport": 38.000000000000156,
+      "maximum_edge_distance": 2.000000000000004,
+      "max_absolute_transport_difference": 0.0,
+      "max_absolute_marginal_difference": 0.0,
+      "comparison_sha256": "1664af4b7505dd5ca6c0526c6de5ac4f7edc0c2171d3d8c3c6faf9222b06d6cc"
+    }
+  ],
+  "original_study_receiver_arrows": "Extended Data Figure 5e gives a visual grid overlay. The workbook contains spot counts and coordinates, without a numerical receiver-vector field.",
+  "original_full_analysis": "Requires the complete study matrices, original input scale, section coordinate measurement and distance threshold, and original interacting pairs."
+}

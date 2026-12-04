@@ -20,7 +20,7 @@ SOURCE = DIR + "SOURCE-ROLES.json"
 QUAL = DIR + "FULL-SECTION.json"
 ENTRY = "src/main/java/org/jlinalg/cli/CommotCli.java"
 SCOPE = ("Original COMMOT 0.0.3 collective optimal transport on spatial AnnData with filtered human CellChat "
-         "or explicit ligand–receptor tables, pathway transport, and spot-level sent and received scores.")
+         "or explicit ligand–receptor tables, pathway transport, spot-level sent and received scores, and direction vectors.")
 ACTION = ("Supply physical coordinates and the distance threshold in the same units. Original liver-section inputs "
           "require approved access, and that study did not specify the signaling radius.")
 
@@ -54,6 +54,16 @@ def transition(cache):
     require("C01939A4.h5ad" in refs and len(refs) >= 2 and all(
         x["full_generation_readback"] and x["generation"].isdigit() and len(x["sha256"]) == 64 for x in refs.values()),
         "Original section and derived outputs must have verified recovery locations")
+    liver = read(ROOT / (DIR + "LIVER-MAPS.json"))
+    require(liver["source"]["sheets_agree"] and liver["source"]["rows"] == 1406 and
+            len(liver["comparisons"]) == 4 and all(
+                r["max_absolute_transport_difference"] < 1e-7 and r["max_absolute_marginal_difference"] < 1e-6
+                for r in liver["comparisons"]), "Incomplete independent liver sensitivity comparisons")
+    vectors = read(ROOT / (DIR + "LIVER-DIRECTIONS.json"))
+    require(sum(v["vector_components_compared"] for v in vectors.values()) == 11248 and
+            all(layer[side]["max_abs_independent"] < 1e-7 and layer[side]["max_abs_upstream"] < 1e-7
+                for v in vectors.values() for layer in v["layers"] for side in ("sender", "receiver")),
+            "Incomplete liver direction verification")
     rendered = {}
     for p in papers:
         pid = p["paper_id"]
