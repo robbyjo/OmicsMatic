@@ -6790,9 +6790,9 @@
     "name": "FastQC",
     "pattern": "(?<![A-Za-z0-9_])(?:FastQC)(?![A-Za-z0-9_])",
     "role": "Sequencing read quality assessment",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "No equivalent workflow identified in the current source inventory.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/SequenceToolsCli.java",
+    "coverage_note": "Original FastQC per-file reports on FASTQ, SAM and BAM, including mapped-only alignment QC, across five historical releases and 0.13.0. The adapter checks report identities, read counts and module findings.",
     "paper_count": 24,
     "papers": [
       "P007",
@@ -6821,9 +6821,14 @@
       "P227"
     ],
     "implementation_status": "upstream-adapter-validated",
-    "implementation_scope": "FastQC 0.13.0 compiled Java application; validated Phred+33 FASTQ, per-file reports, read counts and retained WARN/FAIL findings; official archive checksum and dependency-file hashes retained",
+    "implementation_scope": "Original FastQC per-file reports on FASTQ, SAM and BAM, including mapped-only alignment QC, across five historical releases and 0.13.0. The adapter checks report identities, read counts and module findings.",
     "implementation_source": "src/main/java/org/jlinalg/cli/SequenceToolsCli.java",
-    "validation_note": "Real pinned upstream fixtures validated trimming, pair preservation, QC flags and multi-sample source counts/identities. All-filtered Cutadapt and source FastQC WARN/FAIL findings remain prominent through MultiQC console/status/WARNINGS.md plus source-qc.tsv. Published tool versions and unexposed options remain paper-specific compatibility work."
+    "validation_note": "Six releases matched complete direct FastQC module tables and statuses on the qualified inputs. Original paper-specific QC reports and whole-assay outcomes await comparison.",
+    "current_qualification": "docs/literature/fastqc/QUALIFICATION.json",
+    "current_documentation": "docs/fastqc-paper-workflows.md",
+    "source_role_qualification": "docs/literature/fastqc/SOURCE-ROLES.json",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true
   },
   {
     "id": "metal",

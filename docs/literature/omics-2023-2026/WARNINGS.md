@@ -1,3 +1,17 @@
+# FastQC versions, raw reads and mapped alignments
+
+250 papers · 240 validated tool families (46 native, 194 upstream) · 2,493 reviewed uses · 302 pending uses · 213 missing labels.
+
+Original FastQC per-file reports on FASTQ, SAM and BAM, including mapped-only alignment QC, across five historical releases and 0.13.0. The adapter checks report identities, read counts and module findings.
+
+**Warnings and required actions**
+
+Select the release and input stage reported for the assay. Mapped-only mode excludes unmapped records and applies upstream soft-clip handling. Inspect WARN and FAIL modules before interpreting library quality.
+
+[Command and comparison results](../../fastqc-paper-workflows.md)
+
+---
+
 # Demuxlet and freemuxlet donor assignment
 
 250 papers · 240 validated tool families (46 native, 194 upstream) · 2,471 reviewed uses · 324 pending uses · 213 missing labels.

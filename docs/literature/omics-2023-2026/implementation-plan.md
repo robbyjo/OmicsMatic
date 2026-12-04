@@ -1,3 +1,17 @@
+# FastQC versions, raw reads and mapped alignments
+
+250 papers · 240 validated tool families (46 native, 194 upstream) · 2,493 reviewed uses · 302 pending uses · 213 missing labels.
+
+Original FastQC per-file reports on FASTQ, SAM and BAM, including mapped-only alignment QC, across five historical releases and 0.13.0. The adapter checks report identities, read counts and module findings.
+
+**Warnings and required actions**
+
+Select the release and input stage reported for the assay. Mapped-only mode excludes unmapped records and applies upstream soft-clip handling. Inspect WARN and FAIL modules before interpreting library quality.
+
+[Command and comparison results](../../fastqc-paper-workflows.md)
+
+---
+
 # Demuxlet and freemuxlet donor assignment
 
 250 papers · 240 validated tool families (46 native, 194 upstream) · 2,471 reviewed uses · 324 pending uses · 213 missing labels.
@@ -1166,7 +1180,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | coloc | 27 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |
 | clusterProfiler | 25 | upstream-adapter-validated | Original clusterProfiler4.20.3 supplied-set enricher ORA and GSEA through enrichit0.2.6,explicit multilevel/permute/sample,null/tail/seed/universe/query and complete-family rules. Native Java score/log-hypergeometric/adjustment and original identity/count/leading-edge audits;raw RDS,original values and all omissions retained. Storey q-values are not BH values. No enrichGO/online annotation,old-version or whole-paper parity. See ENRICHMENT_WORKFLOWS.md |
 | PLINK 2 | 25 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. Separately validated native genotype-score applies supplied weights to resolved diploid human autosomal BED hard calls. Explicit ea/oa and supplied effect-allele frequencies, error/mean-impute/omit policies, sum/average/observed versus denominator counts and all-missing unreportability. Java only. See GENOTYPE_SCORE_WORKFLOWS.md. Typed original GLM/QC/pruning/PCA subsets are available in the development candidate; the broader family retains method-overlap. |
-| FastQC | 24 | upstream-adapter-validated | FastQC 0.13.0 compiled Java application; validated Phred+33 FASTQ, per-file reports, read counts and retained WARN/FAIL findings; official archive checksum and dependency-file hashes retained |
+| FastQC | 24 | upstream-adapter-validated | Original FastQC per-file reports on FASTQ, SAM and BAM, including mapped-only alignment QC, across five historical releases and 0.13.0. The adapter checks report identities, read counts and module findings. |
 | METAL | 24 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |
 | REGENIE | 23 | upstream-adapter-validated | REGENIE 4.1.3 fit, quantitative/binary single-variant association and max/sum/comphet gene masks through a verified private runtime. Native Java exact FID/IID/coding/column/header checks and sealed phenotype/covariate/LOCO bundles; BED/BGEN/PGEN, explicit allele/build/missingness/RINT and Firth/SPA choices. Burden and RGC SKAT/ACAT/SBAT/GENE_P subset. Sum-mask BED export is unavailable and warned. No inferred binary model, HTP/REMETA, conditional/interaction/multitrait, old-version or full-paper parity |
 | Enrichr | 22 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |

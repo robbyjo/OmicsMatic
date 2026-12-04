@@ -1676,9 +1676,22 @@
       "doi": "10.1038/s41586-026-11053-x",
       "tool_id": "fastqc",
       "evidence_paragraph_sha256": "3c15a8c0afc45aba419bab6d3d724cffd850ab776f85e9e81a35e31ed0676d00",
-      "use_summary": "Assessed 80-base paired-end ATAC-seq/CUT&Tag sequencing quality with FastQC 0.12.1 before fastp trimming.",
-      "implementation_scope_note": "FastQC 0.13.0 is tested locally; the archived version and complete assay workflow remain separate.",
-      "version_reported_near_name": "0.12.1"
+      "use_summary": "Checked the quality of paired-end chondrocyte ATAC-seq and CUT&Tag reads before fastp trimming.",
+      "implementation_scope_note": "The reported release and paper input type are supported. Original study reports were not compared.",
+      "version_reported_near_name": "0.12.1",
+      "analysis_role": "Sequencing read quality assessment",
+      "evidence_section": "Methods / Chondrocyte ATAC-seq and CUT&Tag",
+      "evidence_paragraph_index": 51,
+      "matched_text": "FastQC",
+      "supporting_evidence": [],
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668659/ (section: Methods / Chondrocyte ATAC-seq and CUT&Tag)",
+      "source_role_qualification": {
+        "record": "docs/literature/fastqc/SOURCE-ROLES.json",
+        "reported_editions": [
+          "0.12.1"
+        ],
+        "attribution": "reviewed study methods"
+      }
     },
     {
       "pmcid": "PMC13668659",
@@ -1994,9 +2007,35 @@
       "doi": "10.1038/s41588-024-01911-7",
       "tool_id": "fastqc",
       "evidence_paragraph_sha256": "dd9471627cf3a97d0098e670796ea158acaa0ef0f4e2fab5add1968c373b7d3f",
-      "use_summary": "Assessed CUT&Tag read quality with FastQC 0.11.4 after reported Picard FASTQ generation and TrimGalore adapter trimming.",
-      "implementation_scope_note": "Modern FastQC 0.13.0 reports/QC-warning retention are tested. The paper does not state module cutoffs here; old-version or full CUT&Tag preprocessing parity is not established.",
-      "version_reported_near_name": "0.11.4"
+      "use_summary": "Assessed sequence quality in the CUT&Tag, PU.1 ChIP and Omni-ATAC libraries processed with Trim Galore.",
+      "implementation_scope_note": "The reported release and paper input type are supported. Original study reports were not compared.",
+      "version_reported_near_name": "0.11.4",
+      "analysis_role": "Sequencing read quality assessment",
+      "evidence_section": "Methods / CUT&Tag",
+      "evidence_paragraph_index": 43,
+      "matched_text": "FASTQC",
+      "supporting_evidence": [
+        {
+          "section": "Methods / Classical PU.1 ChIP",
+          "paragraph_index": 45,
+          "matched_text": "FASTQC",
+          "paragraph_sha256": "a035b66043b6f949c867dc7973f2ff2dd48a781018c5c991c359b8fe7f0d6b8a"
+        },
+        {
+          "section": "Methods / Omni-ATAC–sequencing",
+          "paragraph_index": 47,
+          "matched_text": "FASTQC",
+          "paragraph_sha256": "fdf461e5a3275906682f4680f62ece1e17ad330637745f89cf7a00eefe550f53"
+        }
+      ],
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525197/ (section: Methods / CUT&Tag)",
+      "source_role_qualification": {
+        "record": "docs/literature/fastqc/SOURCE-ROLES.json",
+        "reported_editions": [
+          "0.11.4"
+        ],
+        "attribution": "reviewed study methods"
+      }
     },
     {
       "pmcid": "PMC11525197",
@@ -46279,6 +46318,457 @@
         "attribution": "reviewed study methods",
         "reported_edition": null,
         "record": "docs/literature/popscle/SOURCE-ROLES.json"
+      }
+    },
+    {
+      "pmcid": "PMC11798873",
+      "doi": "10.1038/s41586-024-08333-9",
+      "tool_id": "fastqc",
+      "implementation_scope_note": "The paper gives no FastQC release. Choose a release explicitly for reanalysis. Original study reports were not compared.",
+      "analysis_role": "Sequencing read quality assessment",
+      "use_summary": "Inspected sequencing quality before adapter and low-quality-base trimming in the chromatin sequencing workflow.",
+      "evidence_section": "Methods / Bioinformatics / Sequencing data processing and alignment",
+      "evidence_paragraph_index": 90,
+      "evidence_paragraph_sha256": "456abcca889769750470a055baca7c879545c935d36afb1f689d6e69c8d89585",
+      "matched_text": "FastQC",
+      "supporting_evidence": [],
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11798873/ (section: Methods / Bioinformatics / Sequencing data processing and alignment)",
+      "source_role_qualification": {
+        "record": "docs/literature/fastqc/SOURCE-ROLES.json",
+        "reported_editions": [],
+        "attribution": "reviewed study methods"
+      }
+    },
+    {
+      "pmcid": "PMC12779559",
+      "doi": "10.1038/s41586-025-09853-8",
+      "tool_id": "fastqc",
+      "implementation_scope_note": "The reported release and paper input type are supported. Original study reports were not compared.",
+      "analysis_role": "Sequencing read quality assessment",
+      "use_summary": "Used 0.11.8 for paired-end RIP-seq quality assessment and 0.12.1 in the separate nf-core RNA splicing workflow. Trim Galore handled trimming in both.",
+      "evidence_section": "Methods / RIP–seq",
+      "evidence_paragraph_index": 36,
+      "evidence_paragraph_sha256": "c1b487914e2beb6b7e8dc4326a06744068f5f47e9157a09cdafc0a1f37294760",
+      "matched_text": "FastQC",
+      "supporting_evidence": [
+        {
+          "section": "Methods / Illumina sequencing and alternative splicing analysis",
+          "paragraph_index": 55,
+          "matched_text": "FastQC",
+          "paragraph_sha256": "76b069f028fbfb36467f2cec531f8269ec9ade098f9c5d8ca81044d51ae6b795"
+        }
+      ],
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12779559/ (section: Methods / RIP–seq)",
+      "source_role_qualification": {
+        "record": "docs/literature/fastqc/SOURCE-ROLES.json",
+        "reported_editions": [
+          "0.11.8",
+          "0.12.1"
+        ],
+        "attribution": "reviewed study methods"
+      }
+    },
+    {
+      "pmcid": "PMC11754113",
+      "doi": "10.1038/s41586-024-08314-y",
+      "tool_id": "fastqc",
+      "implementation_scope_note": "The reported release and paper input type are supported. Original study reports were not compared.",
+      "analysis_role": "Sequencing read quality assessment",
+      "use_summary": "Generated per-sample bulk RNA-seq quality metrics alongside RSeQC and MultiQC.",
+      "evidence_section": "Methods / Bulk RNA-seq analysis",
+      "evidence_paragraph_index": 40,
+      "evidence_paragraph_sha256": "d86fe889bf7856122a191a6dbe3b46502b83898d6070445a1be0d05c76e0d79f",
+      "matched_text": "Fastqc",
+      "supporting_evidence": [],
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754113/ (section: Methods / Bulk RNA-seq analysis)",
+      "source_role_qualification": {
+        "record": "docs/literature/fastqc/SOURCE-ROLES.json",
+        "reported_editions": [
+          "0.11.9"
+        ],
+        "attribution": "reviewed study methods"
+      }
+    },
+    {
+      "pmcid": "PMC10764277",
+      "doi": "10.1038/s41586-023-06838-3",
+      "tool_id": "fastqc",
+      "implementation_scope_note": "The reported release and paper input type are supported. Original study reports were not compared.",
+      "analysis_role": "Sequencing read quality assessment",
+      "use_summary": "Checked microbial RNA-seq quality and adapter contamination both before and after trimming the paired reads.",
+      "evidence_section": "Methods / Microbial RNA-seq analysis of MAG gene expression",
+      "evidence_paragraph_index": 47,
+      "evidence_paragraph_sha256": "3f3364c3afcdca879662e3cd78bb6f71555f24a2cef207da929fda17bb491163",
+      "matched_text": "FastQC",
+      "supporting_evidence": [],
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10764277/ (section: Methods / Microbial RNA-seq analysis of MAG gene expression)",
+      "source_role_qualification": {
+        "record": "docs/literature/fastqc/SOURCE-ROLES.json",
+        "reported_editions": [
+          "0.11.7"
+        ],
+        "attribution": "reviewed study methods"
+      }
+    },
+    {
+      "pmcid": "PMC11711094",
+      "doi": "10.1038/s41586-024-08307-x",
+      "tool_id": "fastqc",
+      "implementation_scope_note": "The paper gives no FastQC release. Choose a release explicitly for reanalysis. Original study reports were not compared.",
+      "analysis_role": "Sequencing read quality assessment",
+      "use_summary": "Requested FastQC through Trim Galore’s --fastqc option during paired-end mouse RNA-seq preprocessing. The reported version belongs to Trim Galore.",
+      "evidence_section": "Methods / RNA-seq and analysis",
+      "evidence_paragraph_index": 52,
+      "evidence_paragraph_sha256": "192dc6bbeeea92eb75a1e8d177ccc641925a89f1599efbc9178d67806466cc38",
+      "matched_text": "fastqc",
+      "supporting_evidence": [],
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11711094/ (section: Methods / RNA-seq and analysis)",
+      "source_role_qualification": {
+        "record": "docs/literature/fastqc/SOURCE-ROLES.json",
+        "reported_editions": [],
+        "attribution": "reviewed study methods"
+      }
+    },
+    {
+      "pmcid": "PMC13668669",
+      "doi": "10.1038/s41586-026-10987-6",
+      "tool_id": "fastqc",
+      "implementation_scope_note": "The paper gives no FastQC release. Choose a release explicitly for reanalysis. Original study reports were not compared.",
+      "analysis_role": "Sequencing read quality assessment",
+      "use_summary": "Compared raw and trimmed whole-genome bisulfite sequencing reads when checking for end-repair bias in developing human cortex libraries.",
+      "evidence_section": "Methods / WGBS library creation and analysis",
+      "evidence_paragraph_index": 34,
+      "evidence_paragraph_sha256": "8b114fa46ccefa7bcfd120e53b7af58588daf384aafec031e9973f21345ce704",
+      "matched_text": "FastQC",
+      "supporting_evidence": [],
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668669/ (section: Methods / WGBS library creation and analysis)",
+      "source_role_qualification": {
+        "record": "docs/literature/fastqc/SOURCE-ROLES.json",
+        "reported_editions": [],
+        "attribution": "reviewed study methods"
+      }
+    },
+    {
+      "pmcid": "PMC10781626",
+      "doi": "10.1038/s41586-023-06821-y",
+      "tool_id": "fastqc",
+      "implementation_scope_note": "The paper gives no FastQC release. Choose a release explicitly for reanalysis. Original study reports were not compared.",
+      "analysis_role": "Sequencing read quality assessment",
+      "use_summary": "Assessed raw RNA sequencing read quality with FastQC and MultiQC.",
+      "evidence_section": "Methods / RNA-seq and sequence alignment",
+      "evidence_paragraph_index": 45,
+      "evidence_paragraph_sha256": "57c44a55cc007a9521bd21d67f94f8eebda2fe6ab80afe7fe9bbb5f9cb4a719a",
+      "matched_text": "FastQC",
+      "supporting_evidence": [],
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10781626/ (section: Methods / RNA-seq and sequence alignment)",
+      "source_role_qualification": {
+        "record": "docs/literature/fastqc/SOURCE-ROLES.json",
+        "reported_editions": [],
+        "attribution": "reviewed study methods"
+      }
+    },
+    {
+      "pmcid": "PMC12823425",
+      "doi": "10.1038/s41586-025-09807-0",
+      "tool_id": "fastqc",
+      "implementation_scope_note": "The reported release and paper input type are supported. Original study reports were not compared.",
+      "analysis_role": "Sequencing read quality assessment",
+      "use_summary": "Checked processed neutrophil RNA-seq reads after adapter removal and before mouse or human expression quantification.",
+      "evidence_section": "Methods / Bulk RNA sequencing of mice and human-derived neutrophils",
+      "evidence_paragraph_index": 79,
+      "evidence_paragraph_sha256": "cf43d68fadb315dbac3c2e655fe5033f94437e1c676b2c9612a1a25801efafb0",
+      "matched_text": "fastQC",
+      "supporting_evidence": [],
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823425/ (section: Methods / Bulk RNA sequencing of mice and human-derived neutrophils)",
+      "source_role_qualification": {
+        "record": "docs/literature/fastqc/SOURCE-ROLES.json",
+        "reported_editions": [
+          "0.12.1"
+        ],
+        "attribution": "reviewed study methods"
+      }
+    },
+    {
+      "pmcid": "PMC13649559",
+      "doi": "10.1038/s41588-026-02770-0",
+      "tool_id": "fastqc",
+      "implementation_scope_note": "The reported release and paper input type are supported. Original study reports were not compared.",
+      "analysis_role": "Sequencing read quality assessment",
+      "use_summary": "Verified sequencing quality in the chromatin profiling workflow before mapping ATAC-seq and ChIPmentation reads.",
+      "evidence_section": "Methods / Next-generation sequencing (NGS) and data analysis",
+      "evidence_paragraph_index": 43,
+      "evidence_paragraph_sha256": "63a56df8e22ab40251e3f600768182a2a693fdf13feebd9296f6dcf033fa1110",
+      "matched_text": "FastQC",
+      "supporting_evidence": [],
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649559/ (section: Methods / Next-generation sequencing (NGS) and data analysis)",
+      "source_role_qualification": {
+        "record": "docs/literature/fastqc/SOURCE-ROLES.json",
+        "reported_editions": [
+          "0.11.9"
+        ],
+        "attribution": "reviewed study methods"
+      }
+    },
+    {
+      "pmcid": "PMC12807871",
+      "doi": "10.1038/s41588-025-02431-8",
+      "tool_id": "fastqc",
+      "implementation_scope_note": "The paper gives no FastQC release. Choose a release explicitly for reanalysis. Original study reports were not compared.",
+      "analysis_role": "Sequencing read quality assessment",
+      "use_summary": "Reviewed each sample from one sequencing run in Galaxy before trimming forward reads and merging the pairs.",
+      "evidence_section": "Methods / NGS analysis",
+      "evidence_paragraph_index": 51,
+      "evidence_paragraph_sha256": "42425973879a83cd9d18874797e0758e6c28eda1ff8aafb9e8d2d18a6c2a4173",
+      "matched_text": "FastQC",
+      "supporting_evidence": [],
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12807871/ (section: Methods / NGS analysis)",
+      "source_role_qualification": {
+        "record": "docs/literature/fastqc/SOURCE-ROLES.json",
+        "reported_editions": [],
+        "attribution": "reviewed study methods"
+      }
+    },
+    {
+      "pmcid": "PMC12695666",
+      "doi": "10.1038/s41588-025-02406-9",
+      "tool_id": "fastqc",
+      "implementation_scope_note": "The reported release and paper input type are supported. Original study reports were not compared.",
+      "analysis_role": "Sequencing read quality assessment",
+      "use_summary": "Checked raw Capture Micro-C data from BGI before fixed-length trimming. The authors reported no irregularities among the replicates.",
+      "evidence_section": "Methods / Experimental methods / Capture Micro-C",
+      "evidence_paragraph_index": 58,
+      "evidence_paragraph_sha256": "0b01738130baaf6560e81e4b80026b742bddc0bffc51e1e83f6bf736b50884c7",
+      "matched_text": "FastQC",
+      "supporting_evidence": [],
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695666/ (section: Methods / Experimental methods / Capture Micro-C)",
+      "source_role_qualification": {
+        "record": "docs/literature/fastqc/SOURCE-ROLES.json",
+        "reported_editions": [
+          "0.12.1"
+        ],
+        "attribution": "reviewed study methods"
+      }
+    },
+    {
+      "pmcid": "PMC10703699",
+      "doi": "10.1038/s41588-023-01554-0",
+      "tool_id": "fastqc",
+      "implementation_scope_note": "The paper gives no FastQC release. Choose a release explicitly for reanalysis. Original study reports were not compared.",
+      "analysis_role": "Sequencing read quality assessment",
+      "use_summary": "Evaluated read quality in the paired-end ATAC-seq libraries. Trimmomatic removed adapters before alignment.",
+      "evidence_section": "Methods / ATAC-seq",
+      "evidence_paragraph_index": 55,
+      "evidence_paragraph_sha256": "9da5cf123f884f9c7a732f03d64e8a75cbd3ae28a3b3cda287b5eed08f511941",
+      "matched_text": "FastQC",
+      "supporting_evidence": [],
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703699/ (section: Methods / ATAC-seq)",
+      "source_role_qualification": {
+        "record": "docs/literature/fastqc/SOURCE-ROLES.json",
+        "reported_editions": [],
+        "attribution": "reviewed study methods"
+      }
+    },
+    {
+      "pmcid": "PMC12695660",
+      "doi": "10.1038/s41588-025-02388-8",
+      "tool_id": "fastqc",
+      "implementation_scope_note": "The reported release and paper input type are supported. Original study reports were not compared.",
+      "analysis_role": "Sequencing read quality assessment",
+      "use_summary": "Evaluated trimming and overall read quality after Cutadapt in both RNA-seq and ATAC-seq libraries.",
+      "evidence_section": "Methods / RNA sequencing",
+      "evidence_paragraph_index": 36,
+      "evidence_paragraph_sha256": "0702fc6fbba6f8517bfd5c194c52aea68fb53ff1cc85f0de03c1a6a67b3e86fd",
+      "matched_text": "FASTQC",
+      "supporting_evidence": [
+        {
+          "section": "Methods / ATAC-seq data processing",
+          "paragraph_index": 40,
+          "matched_text": "FASTQC",
+          "paragraph_sha256": "93cde454fd755c9ea684a26686ae71ca8242d1882767aafcf3c66c345767d5f3"
+        }
+      ],
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695660/ (section: Methods / RNA sequencing)",
+      "source_role_qualification": {
+        "record": "docs/literature/fastqc/SOURCE-ROLES.json",
+        "reported_editions": [
+          "0.11.8"
+        ],
+        "attribution": "reviewed study methods"
+      }
+    },
+    {
+      "pmcid": "PMC10806738",
+      "doi": "10.1016/j.ajhg.2023.11.010",
+      "tool_id": "fastqc",
+      "implementation_scope_note": "The paper gives no FastQC release. Choose a release explicitly for reanalysis. Original study reports were not compared.",
+      "analysis_role": "Sequencing read quality assessment",
+      "use_summary": "Checked cutadapt-trimmed mRNA-seq FASTQ files before aligning reads passing quality control.",
+      "evidence_section": "Subjects and methods / mRNA sequencing",
+      "evidence_paragraph_index": 13,
+      "evidence_paragraph_sha256": "3fb761a60d5809b8a1c802984e66785884646986077fe427fb7e08363cb99977",
+      "matched_text": "FastQC",
+      "supporting_evidence": [],
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10806738/ (section: Subjects and methods / mRNA sequencing)",
+      "source_role_qualification": {
+        "record": "docs/literature/fastqc/SOURCE-ROLES.json",
+        "reported_editions": [],
+        "attribution": "reviewed study methods"
+      }
+    },
+    {
+      "pmcid": "PMC12824617",
+      "doi": "10.1016/j.ajhg.2025.12.004",
+      "tool_id": "fastqc",
+      "implementation_scope_note": "The paper gives no FastQC release. Choose a release explicitly for reanalysis. Original study reports were not compared.",
+      "analysis_role": "Sequencing read quality assessment",
+      "use_summary": "Inspected raw methylome sequencing reads before cutadapt trimming and bisulfite-aware alignment.",
+      "evidence_section": "Subjects and methods / Methylome analysis and episignature",
+      "evidence_paragraph_index": 19,
+      "evidence_paragraph_sha256": "aa438b83247dc4e9027eed95bac31e377950ff29521eac9d6a0c9ea4968b1611",
+      "matched_text": "FastQC",
+      "supporting_evidence": [],
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824617/ (section: Subjects and methods / Methylome analysis and episignature)",
+      "source_role_qualification": {
+        "record": "docs/literature/fastqc/SOURCE-ROLES.json",
+        "reported_editions": [],
+        "attribution": "reviewed study methods"
+      }
+    },
+    {
+      "pmcid": "PMC12824624",
+      "doi": "10.1016/j.ajhg.2025.11.012",
+      "tool_id": "fastqc",
+      "implementation_scope_note": "The paper gives no FastQC release. Choose a release explicitly for reanalysis. Original study reports were not compared.",
+      "analysis_role": "Sequencing read quality assessment",
+      "use_summary": "Assessed raw reads from the ten primary brain RNA-seq datasets before removing adapters and low-quality bases for lncRNA analysis.",
+      "evidence_section": "Material and methods / Identification and quantification of lncRNAs in the 10 primary brain RNA-seq datasets",
+      "evidence_paragraph_index": 7,
+      "evidence_paragraph_sha256": "57dacde3bef40f518dcf82943ea240c821bcfe5559abd396bb04461039f724fd",
+      "matched_text": "FastQC",
+      "supporting_evidence": [],
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824624/ (section: Material and methods / Identification and quantification of lncRNAs in the 10 primary brain RNA-seq datasets)",
+      "source_role_qualification": {
+        "record": "docs/literature/fastqc/SOURCE-ROLES.json",
+        "reported_editions": [],
+        "attribution": "reviewed study methods"
+      }
+    },
+    {
+      "pmcid": "PMC11568758",
+      "doi": "10.1016/j.ajhg.2024.10.001",
+      "tool_id": "fastqc",
+      "implementation_scope_note": "The paper gives no FastQC release. Choose a release explicitly for reanalysis. The article does not identify the alignment selection or soft-clip settings. Original study reports were not compared.",
+      "analysis_role": "Sequencing read quality assessment",
+      "use_summary": "Evaluated raw and mapped single-nucleus RNA-seq data from adipose tissue. The methods give neither the FastQC version nor the mapped-input settings.",
+      "evidence_section": "Methods / Processing of SAT snRNA-seq data in RYSA",
+      "evidence_paragraph_index": 17,
+      "evidence_paragraph_sha256": "fffe209282f6856d24158ab0affad17c980d668868fac3ca31170a36fe3ec193",
+      "matched_text": "FastQC",
+      "supporting_evidence": [],
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568758/ (section: Methods / Processing of SAT snRNA-seq data in RYSA)",
+      "source_role_qualification": {
+        "record": "docs/literature/fastqc/SOURCE-ROLES.json",
+        "reported_editions": [],
+        "attribution": "reviewed study methods"
+      }
+    },
+    {
+      "pmcid": "PMC11568790",
+      "doi": "10.1016/j.ajhg.2024.09.004",
+      "tool_id": "fastqc",
+      "implementation_scope_note": "The reported release and paper input type are supported. Original study reports were not compared.",
+      "analysis_role": "Sequencing read quality assessment",
+      "use_summary": "Assessed raw RNA-seq reads for all 115 samples before quality trimming and alignment.",
+      "evidence_section": "Subjects, material, and methods / RNA-seq processing",
+      "evidence_paragraph_index": 7,
+      "evidence_paragraph_sha256": "bfbc46cf25e5045f674aa3616c3b7aa0b538b744d1bc164ba49a2619990aa497",
+      "matched_text": "FastQC",
+      "supporting_evidence": [],
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568790/ (section: Subjects, material, and methods / RNA-seq processing)",
+      "source_role_qualification": {
+        "record": "docs/literature/fastqc/SOURCE-ROLES.json",
+        "reported_editions": [
+          "0.11.9"
+        ],
+        "attribution": "reviewed study methods"
+      }
+    },
+    {
+      "pmcid": "PMC11568756",
+      "doi": "10.1016/j.ajhg.2024.09.001",
+      "tool_id": "fastqc",
+      "implementation_scope_note": "The paper gives no FastQC release. Choose a release explicitly for reanalysis. Original study reports were not compared.",
+      "analysis_role": "Sequencing read quality assessment",
+      "use_summary": "Evaluated per-base sequence quality, duplication levels and quality-score distributions for each sample in the SOAPnuke-filtered DNA and RNA sequencing workflow.",
+      "evidence_section": "Subjects and methods / Data quality control",
+      "evidence_paragraph_index": 7,
+      "evidence_paragraph_sha256": "f44b735b139b7c1d081e6d486ff450693c14c1ca2fcfce4259a0aa09e7312f74",
+      "matched_text": "FastQC",
+      "supporting_evidence": [],
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568756/ (section: Subjects and methods / Data quality control)",
+      "source_role_qualification": {
+        "record": "docs/literature/fastqc/SOURCE-ROLES.json",
+        "reported_editions": [],
+        "attribution": "reviewed study methods"
+      }
+    },
+    {
+      "pmcid": "PMC11480806",
+      "doi": "10.1016/j.ajhg.2024.07.022",
+      "tool_id": "fastqc",
+      "implementation_scope_note": "The paper gives no FastQC release. Choose a release explicitly for reanalysis. Original study reports were not compared.",
+      "analysis_role": "Sequencing read quality assessment",
+      "use_summary": "Examined all raw RNA-seq FASTQ files before Trim Galore adapter removal and transcript quantification.",
+      "evidence_section": "Material and methods / RNA-sequencing analysis",
+      "evidence_paragraph_index": 11,
+      "evidence_paragraph_sha256": "d889e62159d6760124cda41f201bc1616e9572b6f7e82aa7674447511f6abd27",
+      "matched_text": "FastQC",
+      "supporting_evidence": [],
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11480806/ (section: Material and methods / RNA-sequencing analysis)",
+      "source_role_qualification": {
+        "record": "docs/literature/fastqc/SOURCE-ROLES.json",
+        "reported_editions": [],
+        "attribution": "reviewed study methods"
+      }
+    },
+    {
+      "pmcid": "PMC12440709",
+      "doi": "10.1016/j.ajhg.2025.08.004",
+      "tool_id": "fastqc",
+      "implementation_scope_note": "The paper gives no FastQC release. Choose a release explicitly for reanalysis. Original study reports were not compared.",
+      "analysis_role": "Sequencing read quality assessment",
+      "use_summary": "Inspected raw iPSC RNA-seq reads before adapter trimming and transcript abundance estimation.",
+      "evidence_section": "Subjects, material, and methods / RNA and transcriptomic analysis",
+      "evidence_paragraph_index": 19,
+      "evidence_paragraph_sha256": "63c220bb84f217545f8dcb4f3b4929e36716156307ab41fda5e713f355c35474",
+      "matched_text": "FastQC",
+      "supporting_evidence": [],
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12440709/ (section: Subjects, material, and methods / RNA and transcriptomic analysis)",
+      "source_role_qualification": {
+        "record": "docs/literature/fastqc/SOURCE-ROLES.json",
+        "reported_editions": [],
+        "attribution": "reviewed study methods"
+      }
+    },
+    {
+      "pmcid": "PMC11339615",
+      "doi": "10.1016/j.ajhg.2024.06.017",
+      "tool_id": "fastqc",
+      "implementation_scope_note": "The reported release and paper input type are supported. Original study reports were not compared.",
+      "analysis_role": "Sequencing read quality assessment",
+      "use_summary": "Assessed sequencing quality in the whole-blood RNA-seq workflow that aligned reads with two-pass STAR.",
+      "evidence_section": "Subjects and methods / RNA-seq alignment",
+      "evidence_paragraph_index": 9,
+      "evidence_paragraph_sha256": "eec2cfcb8edf92f9ac6d6990c9b6cdf9a0e24c717ebeac983cead8e2839e59a3",
+      "matched_text": "FastQC",
+      "supporting_evidence": [],
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339615/ (section: Subjects and methods / RNA-seq alignment)",
+      "source_role_qualification": {
+        "record": "docs/literature/fastqc/SOURCE-ROLES.json",
+        "reported_editions": [
+          "0.11.8"
+        ],
+        "attribution": "reviewed study methods"
       }
     }
   ]

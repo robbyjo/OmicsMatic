@@ -25,7 +25,7 @@ final class NativeQcReports {
     private static final String METRIC_SCOPE="Raw unbinned Phred+33 FASTQ measurements from every record. Quality percentiles use the inverse empirical CDF; mean-read qualities are floored integers; GC bins round canonical-base GC percentages to the nearest integer. No FastQC threshold, duplication, contamination, adapter-content or overrepresentation decision is inferred. INFO means measured without a pass/fail threshold.";
     private static final long MEMBER_BYTES=32L*1024*1024;
     static void fastq(Map<String,String> options,Path directory,Map<String,Object> manifest)throws Exception {
-        for(String key:List.of("fastqc-home","java","threads","memory-mb"))if(options.containsKey(key))throw new IOException("--"+key+" does not apply to native FASTQ QC");
+        for(String key:List.of("fastqc-home","fastqc-version","alignment","alignment-scope","java","threads","memory-mb"))if(options.containsKey(key))throw new IOException("--"+key+" does not apply to native FASTQ QC");
         Path first=reads(required(options,"reads")),second=options.containsKey("reads2")?reads(options.get("reads2")):null;
         var inputs=new LinkedHashMap<String,String>();inputs.put("reads",hash(first));if(second!=null)inputs.put("reads2",hash(second));
         // Pair identity is checked independently before either report is admitted.

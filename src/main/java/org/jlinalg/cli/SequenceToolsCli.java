@@ -27,7 +27,7 @@ final class SequenceToolsCli {
     private static final Set<String> COMMON = Set.of("method", "out", "timeout", "engine");
     private static final Set<String> CUTADAPT = Set.of("python", "reads", "reads2", "adapter3", "adapter3-2",
         "minimum-length", "quality-cutoff", "overlap", "error-rate", "cores", "cut-left", "alignment-operations");
-    private static final Set<String> FASTQC = Set.of("reads", "reads2", "fastqc-home", "java", "threads", "memory-mb", "maximum-positions");
+    private static final Set<String> FASTQC = Set.of("reads", "reads2", "fastqc-home", "fastqc-version", "alignment", "alignment-scope", "java", "threads", "memory-mb", "maximum-positions");
     private static final Set<String> MULTIQC = Set.of("python", "reports", "maximum-report-characters");
     private static final Set<String> FIXED = Set.of("reads", "reads2", "first-base", "last-base", "minimum-length");
 
@@ -74,7 +74,7 @@ final class SequenceToolsCli {
                     quarantine(directory);
                     status(directory, state);
                     Files.writeString(directory.resolve("WARNINGS.md"), "# " + (exit[0] == 3 ? "ANALYSIS SKIPPED - DEPENDENCY UNAVAILABLE" : "ANALYSIS FAILED")
-                        + "\n\n" + failure.getMessage() + "\n\nRequired action: " + recovery(method)
+                        + "\n\n" + failure.getMessage() + "\n\nRequired action: " + recovery(method, o)
                         + " Inspect the input contracts and version/analysis logs, correct the cause and rerun to a new output directory. Partial artifacts, if any, are quarantined under partial/. No successful results.tsv is published.\n");
                 }
                 Files.writeString(directory.resolve("session.yaml"), new org.yaml.snakeyaml.Yaml().dump(session));
@@ -142,14 +142,21 @@ final class SequenceToolsCli {
     private static boolean fastqc(Map<String, String> o, Path directory, Map<String, Object> manifest,
             Map<String, Object> session) throws Exception {
         Path home = Path.of(required(o, "fastqc-home")).toAbsolutePath().normalize();
-        List<Path> dependencies = List.of(home, home.resolve("htsjdk.jar"), home.resolve("commons-io-2.22.0.jar"),
-            home.resolve("commons-compress-1.28.0.jar"), home.resolve("cisd-jhdf5.jar"));
+        String release = o.getOrDefault("fastqc-version", "0.13.0");
+        List<String> jars = switch (release) {
+            case "0.11.4", "0.11.7", "0.11.8", "0.11.9" -> List.of("sam-1.103.jar", "jbzip2-0.9.jar", "cisd-jhdf5.jar");
+            case "0.12.1" -> List.of("htsjdk.jar", "jbzip2-0.9.jar", "cisd-jhdf5.jar");
+            case "0.13.0" -> List.of("htsjdk.jar", "commons-io-2.22.0.jar", "commons-compress-1.28.0.jar", "cisd-jhdf5.jar");
+            default -> throw new IllegalArgumentException("Unsupported --fastqc-version " + release);
+        };
+        List<Path> dependencies = new ArrayList<>(List.of(home));
+        for (String jar : jars) dependencies.add(home.resolve(jar));
         if (!Files.isRegularFile(home.resolve("uk/ac/babraham/FastQC/FastQCApplication.class"))) throw new DependencyUnavailable("FastQC compiled application is unavailable at " + home);
         for (Path path : dependencies.subList(1, dependencies.size())) if (!Files.isRegularFile(path)) throw new DependencyUnavailable("FastQC dependency is unavailable: " + path);
         String java = o.containsKey("java") ? executable(o.get("java")) : Path.of(System.getProperty("java.home"), "bin", System.getProperty("os.name").startsWith("Windows") ? "java.exe" : "java").toString();
         String classpath = String.join(File.pathSeparator, dependencies.stream().map(Path::toString).toList());
         List<String> version = List.of(java, "-Djava.awt.headless=true", "-Dfastqc.show_version=true", "-cp", classpath, "uk.ac.babraham.FastQC.FastQCApplication");
-        probe(version, "FastQC v0.13.0", directory, "fastqc", session);
+        probe(version, "FastQC v" + release, directory, "fastqc", session);
         execute(List.of(java, "-version"), directory, "java-version.log", 60, session);
         List<String[]> dependencyRows = new ArrayList<>();
         try (var paths = Files.walk(home)) {
@@ -159,23 +166,33 @@ final class SequenceToolsCli {
         }
         table(directory.resolve("dependency-files.tsv"), List.of("release_file", "sha256"), dependencyRows);
         session.put("distribution_manifest_sha256", hash(directory.resolve("dependency-files.tsv")));
-        Path read1 = reads(o, "reads"), read2 = o.containsKey("reads2") ? reads(o, "reads2") : null;
-        if (read2 != null && base(read1).equalsIgnoreCase(base(read2))) throw new IllegalArgumentException("FASTQ basenames must differ to avoid colliding FastQC output names");
-        FastqIO.Inspection input = inspect(read1, read2, session, "input");
-        if (input.read1().reads() == 0) throw new IllegalArgumentException("FastQC input contains no reads");
-        inputHashes(manifest, Map.of("reads", read1)); if (read2 != null) inputHashes(manifest, Map.of("reads2", read2));
+        List<FastqcInput> inputs;
+        if (o.containsKey("alignment")) {
+            if (o.containsKey("reads") || o.containsKey("reads2"))
+                throw new IllegalArgumentException("Choose one alignment or a FASTQ input/pair for each run");
+            FastqcInput alignment = FastqcInput.alignment(Path.of(required(o, "alignment")), required(o, "alignment-scope"), session);
+            inputs = List.of(alignment);
+        } else {
+            if (o.containsKey("alignment-scope")) throw new IllegalArgumentException("--alignment-scope requires --alignment");
+            Path read1 = reads(o, "reads"), read2 = o.containsKey("reads2") ? reads(o, "reads2") : null;
+            if (read2 != null && base(read1).equalsIgnoreCase(base(read2))) throw new IllegalArgumentException("FASTQ basenames must differ to avoid colliding FastQC output names");
+            FastqIO.Inspection input = inspect(read1, read2, session, "input");
+            var first = new FastqcInput(read1, "fastq", "reads", "read1", input.read1().reads());
+            inputs = read2 == null ? List.of(first) : List.of(first, new FastqcInput(read2, "fastq", "reads2", "read2", input.read2().reads()));
+        }
+        if (inputs.get(0).count() == 0) throw new IllegalArgumentException("FastQC input contains no eligible reads for the selected scope");
+        for (var input : inputs) inputHashes(manifest, Map.of(input.key(), input.file()));
         int threads = integer(o, "threads", 1, 1, 64), memory = integer(o, "memory-mb", 512, 250, 65536);
         List<String> command = new ArrayList<>(List.of(java, "-Xmx" + memory + "m", "-XX:+ExitOnOutOfMemoryError", "-XX:ParallelGCThreads=1",
             "-Djava.awt.headless=true", "-Dfastqc.output_dir=" + directory, "-Dfastqc.threads=" + threads,
-            "-Dfastqc.sequence_format=fastq", "-cp", classpath, "uk.ac.babraham.FastQC.FastQCApplication", read1.toString()));
-        if (read2 != null) command.add(read2.toString());
+            "-Dfastqc.sequence_format=" + inputs.get(0).format(), "-cp", classpath, "uk.ac.babraham.FastQC.FastQCApplication"));
+        for (var input : inputs) command.add(input.file().toString());
         execute(command, directory, "fastqc.log", integer(o, "timeout", 3600, 1, 86400), session);
         List<String[]> rows = new ArrayList<>();
         List<String> flags = new ArrayList<>();
-        qcReport(directory, read1, input.read1().reads(), "read1", rows, flags);
-        if (read2 != null) qcReport(directory, read2, input.read2().reads(), "read2", rows, flags);
+        for (var input : inputs) qcReport(directory, input.file(), input.count(), release, input.label(), rows, flags);
         table(directory.resolve("results.tsv"), List.of("read", "module", "qc_status", "input_filename"), rows);
-        session.put("scope", "FastQC 0.13.0 per-file QC on validated unwrapped Phred+33 FASTQ. Default upstream modules and limits; no filtering, automatic read removal, or inferred suitability for a downstream assay.");
+        session.put("scope", "FastQC " + release + " per-file QC. Input mode " + inputs.get(0).format() + ". Default upstream modules and limits.");
         session.put("threads", threads); session.put("java_heap_mb", memory); session.put("qc_findings", flags);
         if (!flags.isEmpty()) Files.writeString(directory.resolve("WARNINGS.md"), "# FASTQC QUALITY FINDINGS\n\n"
             + String.join("\n", flags.stream().map(flag -> "- " + flag).toList())
@@ -357,6 +374,9 @@ final class SequenceToolsCli {
         }
     }
     static void qcReport(Path directory, Path reads, long expected, String label, List<String[]> rows, List<String> flags) throws IOException {
+        qcReport(directory, reads, expected, "0.13.0", label, rows, flags);
+    }
+    private static void qcReport(Path directory, Path reads, long expected, String release, String label, List<String[]> rows, List<String> flags) throws IOException {
         List<Path> candidates;
         try (var files = Files.list(directory)) { candidates = files.filter(p -> p.getFileName().toString().endsWith("_fastqc.zip")).toList(); }
         Path report = null;
@@ -366,7 +386,7 @@ final class SequenceToolsCli {
         }
         if (report == null || !Files.isRegularFile(report.resolveSibling(report.getFileName().toString().replaceFirst("\\.zip$", ".html"))) || totalSequences(report) != expected) throw new IOException("FastQC report missing or read count mismatch");
         String data = zipText(report, "fastqc_data.txt");
-        if (!data.startsWith("##FastQC\t0.13.0")) throw new IOException("FastQC report version mismatch");
+        if (!data.lines().findFirst().orElse("").equals("##FastQC\t" + release)) throw new IOException("FastQC report version mismatch");
         if (!data.lines().anyMatch(line -> line.equals("Filename\t" + reads.getFileName()))) throw new IOException("FastQC report changed input filename");
         summaryFindings(report, reads.getFileName().toString(), label, rows, flags);
     }
@@ -396,8 +416,8 @@ final class SequenceToolsCli {
             }
         }
     }
-    private static String recovery(String method) { return switch (method) {
-        case "fastqc" -> "Where permitted run python tools/literature/install_fastqc.py --allow-download, then supply --fastqc-home build/omics-fastqc/FastQC and a working Java runtime. Use the compiled FastQC 0.13.0 release and its dependency JARs.";
+    private static String recovery(String method, Map<String, String> options) { return switch (method) {
+        case "fastqc" -> "Where permitted run python tools/literature/install_fastqc.py --allow-download --version " + options.getOrDefault("fastqc-version", "0.13.0") + ". Supply its compiled FastQC directory with --fastqc-home, the matching --fastqc-version and a working Java runtime.";
         default -> "Where permitted run python tools/literature/install_cell_dependencies.py --profile sequence --allow-install, then supply its private Python with --python (Cutadapt 5.2 / MultiQC 1.35). If installation is forbidden/unavailable, leave this analysis skipped and use an approved supported environment.";
     }; }
     private static final class DependencyUnavailable extends Exception {
@@ -425,8 +445,10 @@ final class SequenceToolsCli {
           [--minimum-length 0 --quality-cutoff 0 --overlap 3 --error-rate 0.1 --cores 1 --cut-left 0]
           Pinned Cutadapt 5.2; regular 3-prime adapters, quality trimming at 3-prime end, optional
           fixed 5-prime removal on both mates. Pair discarded if either fails minimum length.
-        fastqc --fastqc-home COMPILED_RELEASE_DIR --reads R1.fastq[.gz] [--reads2 R2.fastq[.gz]]
-          [--java JAVA --threads 1 --memory-mb 512]. FastQC 0.13.0, Java entry point (no Python).
+        fastqc --fastqc-home COMPILED_RELEASE_DIR [--fastqc-version VERSION]
+          --reads R1.fastq[.gz] [--reads2 R2.fastq[.gz]] or --alignment FILE.sam|FILE.bam --alignment-scope all|mapped
+          Releases: 0.11.4, 0.11.7, 0.11.8, 0.11.9, 0.12.1, 0.13.0 (default).
+          [--java JAVA --threads 1 --memory-mb 512]. FastQC Java entry point.
           QC PASS/WARN/FAIL findings are preserved, with prominent warnings, not automatic filtering.
         multiqc --python PYTHON --reports reports.tsv
           TSV columns: sample_id, fastqc_zip, cutadapt_json. One or both paths per sample;

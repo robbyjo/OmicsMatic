@@ -1,3 +1,17 @@
+# FastQC versions, raw reads and mapped alignments
+
+250 papers · 240 validated tool families (46 native, 194 upstream) · 2,493 reviewed uses · 302 pending uses · 213 missing labels.
+
+Original FastQC per-file reports on FASTQ, SAM and BAM, including mapped-only alignment QC, across five historical releases and 0.13.0. The adapter checks report identities, read counts and module findings.
+
+**Warnings and required actions**
+
+Select the release and input stage reported for the assay. Mapped-only mode excludes unmapped records and applies upstream soft-clip handling. Inspect WARN and FAIL modules before interpreting library quality.
+
+[Command and comparison results](../../fastqc-paper-workflows.md)
+
+---
+
 # Demuxlet and freemuxlet donor assignment
 
 250 papers · 240 validated tool families (46 native, 194 upstream) · 2,471 reviewed uses · 324 pending uses · 213 missing labels.
@@ -1243,7 +1257,7 @@ Nature · 2026-09-23 · [DOI](https://doi.org/10.1038/s41586-026-11053-x) · [Pr
 | Bowtie 2 | Aligned paired-end chondrocyte ATAC-seq/CUT&Tag reads to GRCh38 using Bowtie 2 2.5.1 very-sensitive alignment with dovetail allowed and insert bounds 0 to 700, before Picard duplicate removal and MACS3 peaks. | Methods / Chondrocyte ATAC-seq and CUT&Tag |
 | DESeq2 | Tested expression differences using a DESeq2 likelihood-ratio model including cell condition and species. Repeated analysis after aligning to human and ape references, adjusted P values by BH and described fold-change shrinkage. Cross-reference agreement and direction filters selected final genes. | Methods / Identification of gene expression differences |
 | fastp | Removed adapters and described quality trimming of 80-bp paired-end ATAC-seq/CUT&Tag reads with fastp 1.0.1 defaults before Bowtie2 mapping. | Methods / Chondrocyte ATAC-seq and CUT&Tag |
-| FastQC | Assessed 80-base paired-end ATAC-seq/CUT&Tag sequencing quality with FastQC 0.12.1 before fastp trimming. | Methods / Chondrocyte ATAC-seq and CUT&Tag |
+| FastQC | Checked the quality of paired-end chondrocyte ATAC-seq and CUT&Tag reads before fastp trimming. | Methods / Chondrocyte ATAC-seq and CUT&Tag |
 | FIMO | Generated reference and alternative allele FASTA sequences centred on each variant, with length set by the longest supplied motif, and ran fimo --text --thresh 1e-4 for TFs expressed in chondrocytes. To compare both alleles when one lacked a reported match, separately recomputed PWM scores for all sequences and calibrated P values empirically against background scores; differential binding was human minus ancestral log score. A separate coding-TF analysis reported FDR > 0.05 for ZFAT/ZFHX4. | Methods / TF-binding sites / Predicted-motif-based approach (FIMO) |
 | Hornet | Ran the Hornet modified-WASP workflow linked by the paper to filter allele-swapped reads for stable remapping positions in hybrid human/chimpanzee or human/gorilla expression analysis. | Methods / Identification of gene expression differences |
 | MACS | Called ATAC-seq and CUT&Tag peaks using MACS3 3.0.1 on GRCh38 paired-end alignments after fastp, Bowtie2 and Picard duplicate removal; reported BAMPE, human genome shortcut, nomodel and q-value 0.05. | Methods / Chondrocyte ATAC-seq and CUT&Tag |
@@ -1375,7 +1389,7 @@ Nature · 2024-12-18 · [DOI](https://doi.org/10.1038/s41586-024-08333-9) · [Pr
 | deepTools | Generated RPGC1x tracks with bamCoverage,10bp bins and extendReads, excluding chromosomeX from normalization. Used center-referenced10bp matrix bins over±1kb, original region order, missing-as-zero and per-bin sums; plotHeatmap/plotProfile rendered matrices. bigwigCompare subtracted RPGC input from H1 signal. | Methods / Bioinformatics / Gene expression analysis |
 | DESeq2 | Used DESeq2 1.22.2 after excluding genes with zero counts in all samples, estimated size factors and produced regularized-log values. Compared samples with MEFs at 72 h using results with lfcThreshold=1, altHypothesis=greaterAbs and alpha=0.05; transformed values supported exploratory comparisons. | Methods / Bioinformatics / Gene expression analysis |
 | DREME | Discovered short motifs with DREME inside the reported MEME-ChIP workflow, using pipeline options -dreme-e 0.00001 and -dreme-m 20, before positional enrichment and motif comparison. | Methods / Bioinformatics / Motif discovery |
-| FastQC | Sequencing read quality assessment. | Methods / Bioinformatics / Sequencing data processing and alignment |
+| FastQC | Inspected sequencing quality before adapter and low-quality-base trimming in the chromatin sequencing workflow. | Methods / Bioinformatics / Sequencing data processing and alignment |
 | featureCounts | Used the R featureCounts interface in RsubRead to quantify mouse RNA-seq against UCSC mm9 GTF, combining single- and paired-end count tables. | Methods / Bioinformatics / Gene expression analysis |
 | FitHiChIP | Peak-anchored chromatin interaction calling. | Methods / Bioinformatics / Micro-C loop calling and cis-interactions between ChIP–seq peaks |
 | GenomicRanges | Genomic-range containers and overlap operations in R. | Methods / Bioinformatics / Motif analysis on TF-bound nucleosome arrays |
@@ -1660,7 +1674,7 @@ Nature · 2025-12-10 · [DOI](https://doi.org/10.1038/s41586-025-09853-8) · [Pr
 | Bowtie 2 | Short-read alignment. | Methods / RIP–seq |
 | BWA | BWA-MEM aligned C. elegans whole-genome sequencing reads to WBcel235/ce11 before SAMtools and BCFtools variant analysis. | Methods / EMS screening and whole-genome sequencing |
 | CLAPAnalysis | Processed paired RIP-seq through a Snakemake workflow based on CLAPAnalysis with modified alignment parameters: Trim Galore/FastQC, Bowtie2 repetitive-RNA subtraction, STAR genomic alignment and Picard duplicate removal. | Methods / RIP–seq |
-| FastQC | Sequencing read quality assessment. | Methods / RIP–seq |
+| FastQC | Used 0.11.8 for paired-end RIP-seq quality assessment and 0.12.1 in the separate nf-core RNA splicing workflow. Trim Galore handled trimming in both. | Methods / RIP–seq |
 | GATK | Genotyped mapping SNPs in pooled C. elegans mutant lineages after BWA-MEM alignment and SAMtools/BCFtools variant identification. | Methods / EMS screening and whole-genome sequencing |
 | IsoQuant | Long-read transcript model identification, correction and quantification. | Methods / Long-read nanopore sequencing and SOS splicing analysis |
 | limma | Linear modelling and empirical-Bayes differential analysis. | Methods / RIP–seq |
@@ -1751,7 +1765,7 @@ Nature · 2024-12-11 · [DOI](https://doi.org/10.1038/s41586-024-08314-y) · [Pr
 | Cytoscape | Network visualization and analysis. | Methods / Bulk RNA-seq analysis |
 | deepTools | Used deepTools3.5.5 computeMatrix scale-regions with3kb upstream/downstream,5kb scaled gene bodies and skipZeros, followed by plotProfile perGroup, on scaled STAT5A ChIP-seq bigWigs and expressed-gene BED regions. | Methods / CUT&RUN and ChIP–seq visualization |
 | DESeq2 | Used DESeq2 1.32.0 for donor-adjusted RNA/ADT pseudobulk perturbation comparisons. Separate uses include bulk RNA-seq with size factors estimated across all samples, CUT&RUN mark differences and size-factor-scaled tracks, and variance stabilization for activation-gene selection before GSVA scoring. | Methods / Perturb-seq analysis |
-| FastQC | Sequencing read quality assessment. | Methods / Bulk RNA-seq analysis |
+| FastQC | Generated per-sample bulk RNA-seq quality metrics alongside RSeQC and MultiQC. | Methods / Bulk RNA-seq analysis |
 | featureCounts | Used featureCounts from Subread 2.0.1 to count deduplicated alignments against GENCODE v41 basic. | Methods / Bulk RNA-seq analysis |
 | GenomicRanges | Genomic-range containers and overlap operations in R. | Methods / CUT&RUN analysis |
 | GSVA | Per-sample gene-set activity scoring. | Methods / MED12 CAR activation scoring |
@@ -1845,7 +1859,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06838-3) · [Pr
 | DESeq2 | Used DESeq2 1.34.0 variance stabilization on the unfiltered Kallisto count population before retaining 837 MAGs selected using TPM>5 in more than 40% of 707 samples. Transformed abundances then entered linear mixed models relating MAGs to WLZ. | Methods / Defining the relationship between MAG abundances and WLZ |
 | DIAMOND | Aligned predicted MAG proteins and separately predicted gene fragments against a curated protein database with DIAMOND2.0.0; used the50 highest bit-score hits for subsequent domain-boundary clustering and annotation. | Methods / Subsystem-based annotation and prediction of functional capabilities (inferred metabolic phenotypes) of MAGs and cultured P. copri strains |
 | edgeR | Count-based differential expression analysis. | Methods / Microbial RNA-seq analysis of MAG gene expression |
-| FastQC | Sequencing read quality assessment. | Methods / Microbial RNA-seq analysis of MAG gene expression |
+| FastQC | Checked microbial RNA-seq quality and adapter contamination both before and after trimming the paired reads. | Methods / Microbial RNA-seq analysis of MAG gene expression |
 | fgsea | Ranked WLZ-associated MAG transcripts by fold-change direction times negative log10 P and tested metabolic-pathway transcript sets of at least ten genes across treatment, response-quartile, time and interaction contrasts; used BH q below 0.1. | Methods / Microbial RNA-seq analysis of MAG gene expression |
 | ggtree | Phylogenetic tree visualization. | Methods / Constructing a marker-gene-based phylogeny for P. copri MAGs and cultured P. copri isolates |
 | GSEA | Ranked gene-set enrichment. | Methods / Determining the effects of MDCF-2 supplementation on the abundances of WLZ-associated MAGs |
@@ -1994,7 +2008,7 @@ Nature · 2024-12-04 · [DOI](https://doi.org/10.1038/s41586-024-08307-x) · [Pr
 | clusterProfiler | Performed Gene Ontology enrichment in the R-loop Cut&Tag analysis after alignment, signal generation, peak calling and peak annotation. | Methods / R-loop Cut&Tag data processing |
 | deepTools | Used deepTools3.5.1 bamCoverage for ATAC/CUT&Tag tracks and separate correlation analysis. R-loop CUT&Tag tracks were normalized as reads per million before metaplots; the ATAC pipeline separately applied strand-specificTn5 shifts. | Methods / ATAC-seq data processing |
 | DESeq2 | Used DESeq2 1.26.0 to identify differential accessibility in an ATAC-seq peak atlas built around summits extended by 500 bp in each direction. | Methods / ATAC-seq data processing |
-| FastQC | Sequencing read quality assessment. | Methods / RNA-seq and analysis |
+| FastQC | Requested FastQC through Trim Galore’s --fastqc option during paired-end mouse RNA-seq preprocessing. The reported version belongs to Trim Galore. | Methods / RNA-seq and analysis |
 | HISAT2 | Aligned quality-trimmed paired 150-bp HSPC RNA-seq to mouse mm10 using HISAT2 2.2.1 before GENCODE M25/HTSeq-count 0.13.5 assignment. | Methods / RNA-seq and analysis |
 | HOMER | Analysed DNA-binding-factor motifs in differential fetal-hepatocyte ATAC peaks using HOMER 4.11 after the peak atlas was expanded 500 bp on each side of the summit and differential peaks were selected with DESeq2. | Methods / ATAC-seq data processing |
 | HTSeq | Used HTSeq-count 0.13.5 with GENCODE mouse vM25 annotation to assign HISAT2-aligned reads to genes. Converted the resulting counts to FPKM and log(FPKM+1) for sample-similarity analysis. | Methods / RNA-seq and analysis |
@@ -2043,7 +2057,7 @@ Nature · 2026-09-02 · [DOI](https://doi.org/10.1038/s41586-026-10987-6) · [Pr
 | DiffBind | Differential binding or accessibility across peak-count libraries. | Methods / ATAC-seq library creation and analysis |
 | edgeR | Count-based differential expression analysis. | Methods / RNA-seq library creation and analysis |
 | fastp | Trimmed RNA-seq reads to 100 bp with fastp 0.22.0 before STAR/RSEM. | Methods / RNA-seq library creation and analysis |
-| FastQC | Sequencing read quality assessment. | Methods / WGBS library creation and analysis |
+| FastQC | Compared raw and trimmed whole-genome bisulfite sequencing reads when checking for end-repair bias in developing human cortex libraries. | Methods / WGBS library creation and analysis |
 | Revvity Harmony | Built-in Harmony software on the Opera Phenix Plus identified nuclei and quantified condensed Ki67 puncta in images. | Methods / Immunocytochemistry |
 | HOMER | Ran HOMER findMotifsGenome.pl on cell-type-specific cCREs and differentially accessible regions with -size given and otherwise stated defaults, then retained significant-motif TFs with matching-cell-type RPKM greater than 10. | Methods / TF motif enrichment analysis |
 | HPRep | Assessed biological-replicate concordance of chromatin-interaction data with HPRep after roughly ten-million-read sample matching. | Methods / PLAC-seq library creation and analysis |
@@ -2132,7 +2146,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06821-y) · [Pr
 | bcl2fastq | Reported bcl2fastq V3 for demultiplexing multiplexed paired-end ATAC-seq reads before nf-core processing. | Methods / ATAC–seq |
 | deepTools | Used computeMatrix reference-point with minThreshold2,10bp bins and averageTypeBins sum for T.gondii ChIP/ATAC gene-centered analysis, followed by profiles/heatmaps and optional k-means. ATAC BAMs were converted with bamCoverage using5bp bins. | Methods / ChIP coupled with Illumina sequencing / Library preparation, sequencing and data analysis (Arraystar) |
 | DESeq2 | Used the default DESeq2 analysis in iDEP 0.96 for RNA-seq. A separate ATAC-seq analysis counted peak reads with featureCounts and used DESeq2 with two biological replicates. | Methods / RNA-seq and sequence alignment |
-| FastQC | Sequencing read quality assessment. | Methods / RNA-seq and sequence alignment |
+| FastQC | Assessed raw RNA sequencing read quality with FastQC and MultiQC. | Methods / RNA-seq and sequence alignment |
 | featureCounts | Counted Toxoplasma gondii ME49 gene-aligned reads with featureCounts after Subread 2.0.1 alignment to ToxoDB release 49. | Methods / RNA-seq and sequence alignment |
 | Guppy | Nanopore basecalling; distinguish the fish name. | Methods / Nanopore direct RNA-seq |
 | HOMER | Used HOMER annotatePeaks in nf-core analyses to classify Toxoplasma gondii ME49 ChIP-seq and ATAC-seq peak distributions relative to gene features. | Methods / ChIP coupled with Illumina sequencing / Library preparation, sequencing and data analysis (Arraystar) |
@@ -2165,7 +2179,7 @@ Nature · 2025-12-03 · [DOI](https://doi.org/10.1038/s41586-025-09807-0) · [Pr
 | Cutadapt | Adapter trimming. | Methods / Bulk RNA sequencing of mice and human-derived neutrophils |
 | DESeq2 | Used DESeq2 1.30.1 with a likelihood-ratio test to find genes changing across experimental conditions in bulk neutrophil RNA-seq. Pairwise comparisons in the same analysis used limma/edgeR separately. | Methods / Bulk RNA sequencing of mice and human-derived neutrophils |
 | edgeR | Count-based differential expression analysis. | Methods / Bulk RNA sequencing of mice and human-derived neutrophils |
-| FastQC | Sequencing read quality assessment. | Methods / Bulk RNA sequencing of mice and human-derived neutrophils |
+| FastQC | Checked processed neutrophil RNA-seq reads after adapter removal and before mouse or human expression quantification. | Methods / Bulk RNA sequencing of mice and human-derived neutrophils |
 | GenomicRanges | Genomic-range containers and overlap operations in R. | Methods / Data processing / Merging of the datasets and peak calling |
 | GSEA | Ranked gene-set enrichment. | Methods / Single-cell transcriptomics on mouse neutrophils / Signature projection |
 | Leiden | Used several resolutions to select functional hubs, sample-specific resolutions of 0.2–0.6 for neutrophil annotation, and 0.5 for spatial analyses integrated with histology and deconvolution. | Methods / Single-cell transcriptomics on human neutrophils / Clustering and annotation |
@@ -2708,7 +2722,7 @@ Nature Genetics · 2026-10-01 · [DOI](https://doi.org/10.1038/s41588-026-02770-
 | --- | --- | --- |
 | Bowtie 2 | Short-read alignment. | Methods / Next-generation sequencing (NGS) and data analysis |
 | deepTools | Normalized sorted/indexed ATAC-seq and ChIPmentation BAMs as RPKM and converted them to bigWig with deepTools3.5.6 for UCSC browser views. | Methods / Next-generation sequencing (NGS) and data analysis |
-| FastQC | Sequencing read quality assessment. | Methods / Next-generation sequencing (NGS) and data analysis |
+| FastQC | Verified sequencing quality in the chromatin profiling workflow before mapping ATAC-seq and ChIPmentation reads. | Methods / Next-generation sequencing (NGS) and data analysis |
 | SAMtools | The authors explicitly named view, sort and index for the successive steps from SAM to a sorted indexed BAM. deepTools then generated normalized coverage. | Methods / Next-generation sequencing (NGS) and data analysis |
 
 XML SHA-256: `8e3555478014fd895189c529a597b248c887305b63ff1c6d00f3335f04bfa234`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -2927,7 +2941,7 @@ Nature Genetics · 2025-12-08 · [DOI](https://doi.org/10.1038/s41588-025-02431-
 | --- | --- | --- |
 | BWA | The authors used Galaxy’s BWA-MEM mapping step to align trimmed sequencing reads to the corresponding wild-type FGFR reference segment. | Methods / NGS analysis |
 | Cutadapt | Adapter trimming. | Methods / NGS analysis |
-| FastQC | Sequencing read quality assessment. | Methods / NGS analysis |
+| FastQC | Reviewed each sample from one sequencing run in Galaxy before trimming forward reads and merging the pairs. | Methods / NGS analysis |
 | FLASH | In the Galaxy NGS workflow, applied Trimmomatic HEADCROP 10 to the forward read only, then merged that trimmed forward read and the reverse read using FLASH with minimum overlap 10, maximum overlap 200 and maximum mismatch density 0.25. Cutadapt demultiplexing, BWA-MEM mapping, Samtools formatting and custom R/Excel variant-frequency/enrichment calculations followed. | Methods / NGS analysis |
 | SAMtools | SAMtools calmd represented reference-matching bases as equals signs. The resulting BAM alignments were exported to SAM with view for later R analysis. | Methods / NGS analysis |
 | Trimmomatic | In Galaxy, removed ten bases from the start of forward reads with HEADCROP10, then merged the trimmed forward and original reverse reads using FLASH: overlap10-200bases and maximum mismatch density0.25. | Methods / NGS analysis |
@@ -3579,7 +3593,7 @@ Nature Genetics · 2025-11-14 · [DOI](https://doi.org/10.1038/s41588-025-02406-
 | --- | --- | --- |
 | Bowtie 2 | Short-read alignment. | Methods / Experimental methods / Capture Micro-C |
 | Cutadapt | The Capture Micro-C methods describe trimming raw reads to 50 bases with the wording "TrimGalore (Cutadapt, v0.6.10)" before HiC-Pro mapping. | Methods / Experimental methods / Capture Micro-C |
-| FastQC | Sequencing read quality assessment. | Methods / Experimental methods / Capture Micro-C |
+| FastQC | Checked raw Capture Micro-C data from BGI before fixed-length trimming. The authors reported no irregularities among the replicates. | Methods / Experimental methods / Capture Micro-C |
 | HiC-Pro | Hi-C read processing. | Methods / Experimental methods / Capture Micro-C |
 | Trim Galore | Before Capture Micro-C mapping with HiC-Pro, reports trimming all raw reads to 50 bases with the wording "TrimGalore (Cutadapt, v0.6.10)". | Methods / Experimental methods / Capture Micro-C |
 
@@ -3633,7 +3647,7 @@ Nature Genetics · 2023-11-09 · [DOI](https://doi.org/10.1038/s41588-023-01554-
 | DESeq2 | Used DESeq2 for guide-abundance differences in FACS screens, RNA-seq Wald tests and ATAC-seq differences; only the ATAC-seq paragraph explicitly reports version 1.36. Guide results fed empirical controls and mRRA gene aggregation, and CRISPR-knockout guide comparisons were followed by MAGeCK gene analysis. | Methods / Processing gRNA sequencing and gRNA analysis for FACS-based screens |
 | DoubletFinder | Single-cell doublet detection. | Methods / Processing and analyzing scRNA-seq |
 | Enrichr | Gene-set enrichment. | Methods / Processing and analyzing scRNA-seq |
-| FastQC | Sequencing read quality assessment. | Methods / ATAC-seq |
+| FastQC | Evaluated read quality in the paired-end ATAC-seq libraries. Trimmomatic removed adapters before alignment. | Methods / ATAC-seq |
 | featureCounts | Used featureCounts 1.4.6-p4 for RNA gene counts against GENCODE v22 comprehensive. The separate ATAC section reports 1.4.6 for counting reads in peaks. | Methods / RNA sequencing |
 | HOMER | Used HOMER 4.11 to identify TF-binding motifs associated with chromatin-accessibility changes in BATF3-overexpressing versus control CD8 T cells. | Methods / ATAC-seq |
 | MACS | Called ATAC narrow peaks with MACS2 and retained reported adjusted-P values at most 0.001, merged calls across samples, and used peak counts for DESeq2 differential analysis and annotation. | Methods / ATAC-seq |
@@ -3802,7 +3816,7 @@ Nature Genetics · 2025-11-05 · [DOI](https://doi.org/10.1038/s41588-025-02388-
 | Cutadapt | Adapter trimming. | Methods / RNA sequencing |
 | deepTools | Used deepTools3.5.4 bamCoverage with RPGC for ChIP-seq and computeMatrix/plotHeatmap around genomic features. Separate ATAC preprocessing used alignmentSieve ATACshift in deepTools3.3.2, applying+4/-5 read-start shifts. | Methods / ChIP–seq data analyses |
 | DESeq2 | Used DESeq2 Wald statistics to rank genes for fgsea, and separately fit RNA-seq PTGES3 knockdown/control and ATAC-seq accessible-region differences, applying adjusted P<0.05 and absolute log2FC>1 selection. | Methods / STRING and gene set enrichment analysis |
-| FastQC | Sequencing read quality assessment. | Methods / RNA sequencing |
+| FastQC | Evaluated trimming and overall read quality after Cutadapt in both RNA-seq and ATAC-seq libraries. | Methods / RNA sequencing |
 | fgsea | Ran preranked fgsea on DESeq2 Wald statistics against downloaded MSigDB Hallmark gene sets. | Methods / STRING and gene set enrichment analysis |
 | HOMER | Applied the HOMER 4.11 Known Motif Discovery approach to motifs in prostate-cancer ChIP-seq analyses after separately defined alignment, filtering and MACS3 peak calling. | Methods / ChIP–seq data analyses |
 | Integrative Genomics Viewer (IGV) | Obtained ChIP-seq visualization snapshots with IGV v2.19.1 from RPGC-normalized BigWig tracks generated by deepTools bamCoverage. | Methods / ChIP–seq data analyses |
@@ -4363,7 +4377,7 @@ Nature Genetics · 2024-09-18 · [DOI](https://doi.org/10.1038/s41588-024-01911-
 | DESeq2 | Used DESeq2 for RNA-seq normalization/differential expression and Wald-based gene ranking, and VST for ATAC-seq clustering. For chromatin comparisons with n>2, DiffBind 3.12 used DESEQ2 at FDR<0.1; n=1 comparisons used a different Goodpeaks script. | Methods / Data processing |
 | DiffBind | Used DiffBind 3.12.0 with DESeq2 when n > 2 and FDR cutoff 0.1; displayed technical variability in PCA/heatmaps and randomized vehicle/DB2115 pairs as a null comparison. Used a custom script when n = 1. | Methods / Data processing |
 | Enrichr | Performed additional gene-list enrichment using Enrichr after separate ranked FGSEA analyses. | Methods / Data processing |
-| FastQC | Assessed CUT&Tag read quality with FastQC 0.11.4 after reported Picard FASTQ generation and TrimGalore adapter trimming. | Methods / CUT&Tag |
+| FastQC | Assessed sequence quality in the CUT&Tag, PU.1 ChIP and Omni-ATAC libraries processed with Trim Galore. | Methods / CUT&Tag |
 | fgsea | Ranked genes by negative logarithm of adjusted P-value times the sign of fold change, then ran FGSEA against MSigDB 7.4 c1–8 and hallmark gene lists. | Methods / Data processing |
 | GoodpeakAnalysis | Used the custom GoodpeaksScript/GoodpeakAnalysis route when n = 1, with average peak intensity >7.5, fold change >4 and summit >3. Classical ChIP differential analysis separately used GoodpeakAnalysis after spike-in normalization. | Methods / Data processing |
 | HOMER | Used HOMER 4.11.1 for motif analysis and peak annotation of PU.1 CUT&Tag data; the results also describe motif enrichment in changing ATAC regions during the DB2115 time course. | Methods / Data processing |
@@ -4560,7 +4574,7 @@ American Journal of Human Genetics · 2023-12-22 · [DOI](https://doi.org/10.101
 | --- | --- | --- |
 | Cutadapt | Adapter trimming. | Subjects and methods / mRNA sequencing |
 | DESeq2 | Used DESeq2 on Rsubread gene/exon read counts for wild-type versus MAX Arg60Gln transcriptome comparisons. The results describe filtering genes with fewer than five reads in all samples, retaining 20,868 genes and selecting adjusted P<0.05. | Subjects and methods / mRNA sequencing |
-| FastQC | Sequencing read quality assessment. | Subjects and methods / mRNA sequencing |
+| FastQC | Checked cutadapt-trimmed mRNA-seq FASTQ files before aligning reads passing quality control. | Subjects and methods / mRNA sequencing |
 | PyMOL | Used explicitly open-source PyMOL v1.7.6.0 for molecular modelling/rendering of a c-Myc/Max heterodimer,choosing a Gln60 rotamer and manually setting K392 chi1-chi4 to gauche+,trans,gauche-,trans. | Subjects and methods / Molecular modeling |
 | Rsubread | Obtained exon read counts with Rsubread after separate STAR alignment to GRCh38; a results paragraph describes count filtering before DESeq2 analysis. | Subjects and methods / mRNA sequencing |
 | STAR | Splice-aware bulk RNA read alignment and optional raw gene counts. | Subjects and methods / mRNA sequencing |
@@ -4586,7 +4600,7 @@ American Journal of Human Genetics · 2025-12-29 · [DOI](https://doi.org/10.101
 | BWA-meth | BWA-meth mapped trimmed blood methylome reads to GRCh38. Picard marked duplicates and MethylDackel subsequently extracted methylation calls. | Subjects and methods / Methylome analysis and episignature |
 | CADD | Variant deleteriousness annotation. | Subjects and methods / In silico prediction |
 | Cutadapt | Adapter trimming. | Subjects and methods / Methylome analysis and episignature |
-| FastQC | Sequencing read quality assessment. | Subjects and methods / Methylome analysis and episignature |
+| FastQC | Inspected raw methylome sequencing reads before cutadapt trimming and bisulfite-aware alignment. | Subjects and methods / Methylome analysis and episignature |
 | Picard | Marked duplicates using MarkDuplicates on human bisulfite alignments before methylation calling. | Subjects and methods / Methylome analysis and episignature |
 | REVEL | Missense variant effect prediction. | Subjects and methods / In silico prediction |
 
@@ -4752,7 +4766,7 @@ American Journal of Human Genetics · 2025-12-16 · [DOI](https://doi.org/10.101
 | Cutadapt | Adapter trimming. | Material and methods / Identification and quantification of lncRNAs in the 10 primary brain RNA-seq datasets |
 | DESeq2 | Used DESeq2 for lncRNA, circRNA and protein-coding gene differences in schizophrenia/control organoids and neuronal/nonneuronal populations. lncRNA/protein-coding filters used TPM>0.1 and more than six reads in at least 20% of samples; BH-adjusted P<0.05 selected differences. | Material and methods / Differential gene expression analysis |
 | edgeR | Count-based differential expression analysis. | Material and methods / eQTL mapping analysis |
-| FastQC | Sequencing read quality assessment. | Material and methods / Identification and quantification of lncRNAs in the 10 primary brain RNA-seq datasets |
+| FastQC | Assessed raw reads from the ten primary brain RNA-seq datasets before removing adapters and low-quality bases for lncRNA analysis. | Material and methods / Identification and quantification of lncRNAs in the 10 primary brain RNA-seq datasets |
 | FUSION | Transcriptome-wide association and conditional follow-up. | Material and methods / Integrative analysis of GWAS and eQTL data |
 | HEIDI | Applied HEIDI using three to20 cis-eQTL SNPs, reported eQTL P<1.57e-8 and LD bounds0.05–0.9, and required HEIDI P>0.01 alongside Bonferroni-significant SMR. | Material and methods / Integrative analysis of GWAS and eQTL data |
 | HISAT2 | Used HISAT2 through CIRIquant to align RNA-seq to pseudo-circular circRNA references for junction-based circRNA quantification. | Material and methods / Identification and quantification of circRNAs in the 10 primary brain RNA-seq datasets |
@@ -4921,7 +4935,7 @@ American Journal of Human Genetics · 2024-11-01 · [DOI](https://doi.org/10.101
 | demuxlet | Demultiplexed an eight-sample pool with donor genotypes and minimum mapping quality 30. Excluded doublets and ambiguous droplets. In a separate nuclei workflow, used imputed genotypes, retained best-matched singlets and followed with DoubletFinder. | Methods / Processing of SAT snRNA-seq data in KOBS |
 | DoubletFinder | Single-cell doublet detection. | Methods / Processing of SAT snRNA-seq data in RYSA |
 | Eagle | Used Eagle 2.4 for haplotype phasing in the Michigan Imputation Server workflow, followed by minimac4 imputation with HRC r1.1 2016. | Methods / Genotype quality control and imputation in KOBS, RYSA, and METSIM |
-| FastQC | Sequencing read quality assessment. | Methods / Processing of SAT snRNA-seq data in RYSA |
+| FastQC | Evaluated raw and mapped single-nucleus RNA-seq data from adipose tissue. The methods give neither the FastQC version nor the mapped-input settings. | Methods / Processing of SAT snRNA-seq data in RYSA |
 | featureCounts | Generated gene counts using featureCounts for paired 75-bp SAT RNA-seq from BMI-discordant monozygotic twins after STAR two-pass mapping to hg38/Ensembl 104. | Methods / SAT bulk RNA-seq data from the BMI-discordant MZ twin cohort |
 | Harmony | The authors integrated adipose nuclei by batch with Harmony before Louvain clustering using the first 30 corrected dimensions. | Methods / Processing of SAT snRNA-seq data in RYSA |
 | KING | Genetic kinship and relatedness estimation. | Methods / Study cohorts / Metabolic syndrome in men cohort |
@@ -5075,7 +5089,7 @@ American Journal of Human Genetics · 2024-10-08 · [DOI](https://doi.org/10.101
 | clusterProfiler | Tested GO and KEGG overrepresentation with all tested genes as universe and FDR 0.05, then simplified GO results with REVIGO using similarity 0.9 and the SimRel metric. | Subjects, material, and methods / Gene ontology overrepresentation analysis |
 | coloc | Shared-signal colocalization analysis. | Subjects, material, and methods / Colocalization analysis with genome-wide association study hematological traits |
 | DEXSeq | Differential exon usage. | Subjects, material, and methods / Isoform switching analyses |
-| FastQC | Sequencing read quality assessment. | Subjects, material, and methods / RNA-seq processing |
+| FastQC | Assessed raw RNA-seq reads for all 115 samples before quality trimming and alignment. | Subjects, material, and methods / RNA-seq processing |
 | LeafCutter | Used LeafCutter to cluster intron excision events and calculate standardized, quantile-normalized excision ratios for sQTL phenotypes. The paper reports50reads per cluster and a500kb maximum intron length. | Subjects, material, and methods / Differential alternative splicing analysis |
 | liftOver R workflow (rtracklayer interface) | Converted BLUEPRINT sQTL coordinates from hg19 to hg38 with the reported R liftOver packagev1.26.0 before cross-population comparison using mashr. | Subjects, material, and methods / Identifying shared cis-sQTLs and differences in effect sizes |
 | limma | Linear modelling and empirical-Bayes differential analysis. | Subjects, material, and methods / Isoform switching analyses |
@@ -5108,7 +5122,7 @@ American Journal of Human Genetics · 2024-10-02 · [DOI](https://doi.org/10.101
 | Picard | Used PicardTools 1.1 to remove duplicate genomic reads. Used PicardTools 1.139 with STAR and RNA-SeQC to collect technical covariates for expression analysis. | Subjects and methods / Variant identification |
 | BWA | BWA-MEM mapped cleaned DNA reads to hg19/GRCh37 before mapping-quality and duplicate filtering for variant identification. | Subjects and methods / Variant identification |
 | coloc | Shared-signal colocalization analysis. | Subjects and methods / Colocalization |
-| FastQC | Sequencing read quality assessment. | Subjects and methods / Data quality control |
+| FastQC | Evaluated per-base sequence quality, duplication levels and quality-score distributions for each sample in the SOAPnuke-filtered DNA and RNA sequencing workflow. | Subjects and methods / Data quality control |
 | GATK | Variant discovery and recalibration. | Subjects and methods / Variant identification |
 | HEIDI | Included the default-described SMR HEIDI test and retained prioritized schizophrenia genes with HEIDI P>0.05 together with Bonferroni-significant SMR. | Subjects and methods / Summary-data-based mendelian randomization |
 | LDSC | Used for annotation-stratified genetic enrichment. | Subjects and methods / Partitioned LDSR |
@@ -5306,7 +5320,7 @@ American Journal of Human Genetics · 2024-09-02 · [DOI](https://doi.org/10.101
 | BEDTools | The study names BEDTools in its software lists and explicitly assigns FASTA generation from genomic intervals to it. | Material and methods / RNA-sequencing analysis |
 | deepTools | Listed deepTools among statistical-analysis software after Kallisto quantification and DESeq2; the paragraph does not identify a deepTools command or settings. | Material and methods / RNA-sequencing analysis |
 | DESeq2 | Used raw gene counts from Kallisto as DESeq2 inputs for control-versus-CSS expression differences, reporting P<0.05 and FDR<5%. TPM values were used separately in violin plots. | Material and methods / RNA-sequencing analysis |
-| FastQC | Sequencing read quality assessment. | Material and methods / RNA-sequencing analysis |
+| FastQC | Examined all raw RNA-seq FASTQ files before Trim Galore adapter removal and transcript quantification. | Material and methods / RNA-sequencing analysis |
 | FIMO | Quantified transcription-factor motif presence with FIMO on the background of ARID1A-bound regions lost in CSS cells, including the ZIC-family motif in lost enhancers. A separate HOMER de novo motif-enrichment analysis used shuffled input sequences and E < 0.001. | Material and methods / Motif analysis |
 | HOMER | Analysed lost ARID1A-bound regions, bound promoters, gained ARID1A regions and relocated ZIC2 regions with HOMER using BEDTools-derived FASTA and shuffled-input background; motif presence in lost regions was subsequently quantified with FIMO. | Material and methods / Motif analysis |
 | Integrative Genomics Viewer (IGV) | Visualized ChIP/ATAC peaks in IGV on hg19;the supporting figure descriptions show retained/lost ARID1A peaks and lost/gained ZIC2 binding in the compared cell lines. | Material and methods / ChIP- and ATAC-seq analysis |
@@ -5511,7 +5525,7 @@ American Journal of Human Genetics · 2025-08-29 · [DOI](https://doi.org/10.101
 | AlphaMissense | Missense variant pathogenicity prediction. | Subjects, material, and methods / Genome sequencing and analysis |
 | CADD | Variant deleteriousness annotation. | Subjects, material, and methods / Genome sequencing and analysis |
 | DESeq2 | Reported Salmon TPM quantification followed by differential expression with DESeq2 through Galaxy. | Subjects, material, and methods / RNA and transcriptomic analysis |
-| FastQC | Sequencing read quality assessment. | Subjects, material, and methods / RNA and transcriptomic analysis |
+| FastQC | Inspected raw iPSC RNA-seq reads before adapter trimming and transcript abundance estimation. | Subjects, material, and methods / RNA and transcriptomic analysis |
 | PyMOL | Created native/variant TMEM184B structure visualizations and overlays using PyMOL v2.6. | Subjects, material, and methods / Structure prediction |
 | REVEL | Missense variant effect prediction. | Subjects, material, and methods / Genome sequencing and analysis |
 | Salmon | After FastQC and Trimmomatic 0.39, mapped trimmed RNA-seq reads to a human v38 transcriptome index with Salmon 1.8.0 for transcriptomic analysis of TMEM184B. | Subjects, material, and methods / RNA and transcriptomic analysis |
@@ -5531,7 +5545,7 @@ American Journal of Human Genetics · 2024-07-24 · [DOI](https://doi.org/10.101
 | BiocGenerics | Listed BiocGenerics0.32.0 among supporting R packages applied with tximport,AnnotationHub and BiocFileCache for transcript/gene count matrices. | Subjects and methods / Salmon transcript quantification |
 | BWA | BWA MEM aligned paired-end whole-genome reads to GRCh38 with decoy sequences (HS38DH) before GATK variant calling. | Subjects and methods / WGS |
 | CADD | Variant deleteriousness annotation. | Subjects and methods / SV properties |
-| FastQC | Sequencing read quality assessment. | Subjects and methods / RNA-seq alignment |
+| FastQC | Assessed sequencing quality in the whole-blood RNA-seq workflow that aligned reads with two-pass STAR. | Subjects and methods / RNA-seq alignment |
 | featureCounts | Counted exonic reads at gene level with featureCounts 2.0.0. The study reports 60,617 genes and 4,778 samples and used assigned read depth during sample QC. | Subjects and methods / RNA-seq alignment |
 | GATK | Variant discovery and recalibration. | Subjects and methods / WGS |
 | g:Profiler | Functional gene-set enrichment. | Subjects and methods / Gene-level features |
