@@ -76,7 +76,7 @@ def verify_release_members(work, items):
             raise ValueError("Release members are missing: " + ", ".join(selected))
 
 
-def mirror(work, item):
+def mirror(work, item, *, destination=DESTINATION):
     name, provenance = item
     path = work / name
     with path.open("rb") as f:
@@ -92,7 +92,7 @@ def mirror(work, item):
                                   headers={"Metadata-Flavor": "Google"}, timeout=10)
     token_response.raise_for_status()
     auth = {"Authorization": "Bearer " + token_response.json()["access_token"], "Accept-Encoding": "identity"}
-    object_name = DESTINATION + name
+    object_name = destination + name
     endpoint = "https://storage.googleapis.com/storage/v1/b/" + BUCKET + "/o/" + quote(object_name, safe="")
     metadata = requests.get(endpoint, headers=auth, timeout=60)
     if metadata.status_code == 404:

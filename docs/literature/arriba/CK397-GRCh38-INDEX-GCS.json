@@ -1,0 +1,212 @@
+{
+  "scope": "Reusable human GRCh38 Ensembl release 93 STAR 2.5.3a index, sjdbOverhang 200",
+  "recorded_utc": "2026-12-04T22:53:53.877670+00:00",
+  "build_command": "/home/joehanesr/.local/opt/omicsmatic/star/2.5.3a/bin/STAR   --runMode genomeGenerate   --runThreadN 8   --genomeDir refs/star-2.5.3a   --genomeFastaFiles refs/GRCh38.fa      --outFileNamePrefix refs/index-   --sjdbGTFfile refs/Ensembl93.gtf   --sjdbOverhang 200",
+  "star_sha256": "46941c564a0d7419a72b838f7fbf2949695504a35a5d6ff9aa3bf54f4d8c16fb",
+  "source_genome_and_annotation": [
+    {
+      "relative": "refs/Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/arriba/human-cancer-v1/refs/Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz",
+      "generation": "1796414284414017",
+      "bytes": 881214682,
+      "sha256": "2a27436d44f0d6350f86894fbe5edec56faa5467028879784508041562406aa0",
+      "md5": "fecd2173c85722b5ff067bdfd970879e",
+      "gcs_crc32c": "VChsog==",
+      "full_generation_readback_verified": true,
+      "source_url": "https://ftp.ensembl.org/pub/release-93/fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz",
+      "checksum_source": "https://ftp.ensembl.org/pub/release-93/fasta/homo_sapiens/dna/CHECKSUMS",
+      "ensembl_bsd_sum": "07119 860562",
+      "ensembl_release": 93,
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/arriba/human-cancer-v1/refs/Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz#1796414284414017' 'refs/Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz'"
+    },
+    {
+      "relative": "refs/Homo_sapiens.GRCh38.93.chr.gtf.gz",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/arriba/human-cancer-v1/refs/Homo_sapiens.GRCh38.93.chr.gtf.gz",
+      "generation": "1796414272729768",
+      "bytes": 42914642,
+      "sha256": "239b954f401ba1b630aa8d6c73b7a6500d179eb29970d7bbb1dbd2652fa995fd",
+      "md5": "59d7ab99fed9791cc8cf487044af3ba5",
+      "gcs_crc32c": "mxhnHw==",
+      "full_generation_readback_verified": true,
+      "source_url": "https://ftp.ensembl.org/pub/release-93/gtf/homo_sapiens/Homo_sapiens.GRCh38.93.chr.gtf.gz",
+      "checksum_source": "https://ftp.ensembl.org/pub/release-93/gtf/homo_sapiens/CHECKSUMS",
+      "ensembl_bsd_sum": "05784 41909",
+      "ensembl_release": 93,
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/arriba/human-cancer-v1/refs/Homo_sapiens.GRCh38.93.chr.gtf.gz#1796414272729768' 'refs/Homo_sapiens.GRCh38.93.chr.gtf.gz'"
+    }
+  ],
+  "source_receipt_sha256": "9e1278e18a77b1a1bd592c2bf5d27409bd8696def7960157fa4472f749959441",
+  "input_uncompressed_sha256": {
+    "GRCh38.fa": "78777b0886e8dfa5e14e4957fbbaa53736fcbaa5668d59e09b6b7945fca93d8c",
+    "Ensembl93.gtf": "8612f41ffc734af9cc3829d094eae36a40d22c511ac34250355f52d7eb6cf0c0"
+  },
+  "members": 15,
+  "total_bytes": 30429792055,
+  "objects": [
+    {
+      "relative": "Genome",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/arriba/human-cancer-v1/indices/GRCh38-Ensembl93/STAR-2.5.3a-sjdbOverhang200/Genome",
+      "generation": "1796424040391494",
+      "bytes": 3281506071,
+      "sha256": "6fc751b7d6498bbb692dba0fb7420337272340a40b2f0d4718ca5e2a7fb0328e",
+      "md5": "c34c4b5d22b10f721d99abfa19e40d39",
+      "gcs_crc32c": "Q9V69A==",
+      "full_generation_readback_verified": true,
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/arriba/human-cancer-v1/indices/GRCh38-Ensembl93/STAR-2.5.3a-sjdbOverhang200/Genome#1796424040391494' 'Genome'"
+    },
+    {
+      "relative": "SA",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/arriba/human-cancer-v1/indices/GRCh38-Ensembl93/STAR-2.5.3a-sjdbOverhang200/SA",
+      "generation": "1796424316913763",
+      "bytes": 25481033452,
+      "sha256": "7fa7739380acd6d7af50d52e814eaefb320fe71dc113c1764d0a841cbe782746",
+      "md5": "f90f76b8edd9c22494c682291a01b000",
+      "gcs_crc32c": "YxZA+g==",
+      "full_generation_readback_verified": true,
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/arriba/human-cancer-v1/indices/GRCh38-Ensembl93/STAR-2.5.3a-sjdbOverhang200/SA#1796424316913763' 'SA'"
+    },
+    {
+      "relative": "SAindex",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/arriba/human-cancer-v1/indices/GRCh38-Ensembl93/STAR-2.5.3a-sjdbOverhang200/SAindex",
+      "generation": "1796424144176526",
+      "bytes": 1565873619,
+      "sha256": "6947fc591c29420a9366296dda51a76bee0c0e9840a0359faafd1cef2d7b2441",
+      "md5": "2295a52670779010d012358d53b1d6f6",
+      "gcs_crc32c": "oDsIwQ==",
+      "full_generation_readback_verified": true,
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/arriba/human-cancer-v1/indices/GRCh38-Ensembl93/STAR-2.5.3a-sjdbOverhang200/SAindex#1796424144176526' 'SAindex'"
+    },
+    {
+      "relative": "chrLength.txt",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/arriba/human-cancer-v1/indices/GRCh38-Ensembl93/STAR-2.5.3a-sjdbOverhang200/chrLength.txt",
+      "generation": "1796424210214801",
+      "bytes": 1200,
+      "sha256": "b297c2398f93cd3d4c8aa1d4e10d6148c9550a1c2175139c29f9aab505422a17",
+      "md5": "d57b2ed04655d661b860b177875421d9",
+      "gcs_crc32c": "EAUmMg==",
+      "full_generation_readback_verified": true,
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/arriba/human-cancer-v1/indices/GRCh38-Ensembl93/STAR-2.5.3a-sjdbOverhang200/chrLength.txt#1796424210214801' 'chrLength.txt'"
+    },
+    {
+      "relative": "chrName.txt",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/arriba/human-cancer-v1/indices/GRCh38-Ensembl93/STAR-2.5.3a-sjdbOverhang200/chrName.txt",
+      "generation": "1796424209249979",
+      "bytes": 1923,
+      "sha256": "bee61239ec4d9bf9f50d8280593b087d6878c43c47ddbef43e7a3969fc78846c",
+      "md5": "c93ac05176d615ddec18a1faac7ef355",
+      "gcs_crc32c": "ViX/Rw==",
+      "full_generation_readback_verified": true,
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/arriba/human-cancer-v1/indices/GRCh38-Ensembl93/STAR-2.5.3a-sjdbOverhang200/chrName.txt#1796424209249979' 'chrName.txt'"
+    },
+    {
+      "relative": "chrNameLength.txt",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/arriba/human-cancer-v1/indices/GRCh38-Ensembl93/STAR-2.5.3a-sjdbOverhang200/chrNameLength.txt",
+      "generation": "1796424207613575",
+      "bytes": 3123,
+      "sha256": "26a124ac4de12e274957140f47cddc96c3b6cd4d228b16c8564439303d6d9e29",
+      "md5": "5bb25def58f5ab73e05711b51aee01df",
+      "gcs_crc32c": "Vza+VA==",
+      "full_generation_readback_verified": true,
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/arriba/human-cancer-v1/indices/GRCh38-Ensembl93/STAR-2.5.3a-sjdbOverhang200/chrNameLength.txt#1796424207613575' 'chrNameLength.txt'"
+    },
+    {
+      "relative": "chrStart.txt",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/arriba/human-cancer-v1/indices/GRCh38-Ensembl93/STAR-2.5.3a-sjdbOverhang200/chrStart.txt",
+      "generation": "1796424208629964",
+      "bytes": 2129,
+      "sha256": "09e1d0f13d91fd4540be6e87c62f05c57bb54e465ea67bc1e24d347f623ea121",
+      "md5": "a117b5f64c14c8349efd5a01b67f89ba",
+      "gcs_crc32c": "VQbhoQ==",
+      "full_generation_readback_verified": true,
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/arriba/human-cancer-v1/indices/GRCh38-Ensembl93/STAR-2.5.3a-sjdbOverhang200/chrStart.txt#1796424208629964' 'chrStart.txt'"
+    },
+    {
+      "relative": "exonGeTrInfo.tab",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/arriba/human-cancer-v1/indices/GRCh38-Ensembl93/STAR-2.5.3a-sjdbOverhang200/exonGeTrInfo.tab",
+      "generation": "1796423875645620",
+      "bytes": 43828771,
+      "sha256": "28d6b7e13d27608962df3e88a096fa23397f6c33846c3421a6c496fc90bd639c",
+      "md5": "78aa1afedb0ff02a143e7b34a2b1f85c",
+      "gcs_crc32c": "ZJnlGg==",
+      "full_generation_readback_verified": true,
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/arriba/human-cancer-v1/indices/GRCh38-Ensembl93/STAR-2.5.3a-sjdbOverhang200/exonGeTrInfo.tab#1796423875645620' 'exonGeTrInfo.tab'"
+    },
+    {
+      "relative": "exonInfo.tab",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/arriba/human-cancer-v1/indices/GRCh38-Ensembl93/STAR-2.5.3a-sjdbOverhang200/exonInfo.tab",
+      "generation": "1796424200100611",
+      "bytes": 17834896,
+      "sha256": "e3c988b7bcf482d78822eb8aee80902637bccf0b4272e8dc4a49a09530776c09",
+      "md5": "b3e45923d43139ac532fa21210870e17",
+      "gcs_crc32c": "k0192Q==",
+      "full_generation_readback_verified": true,
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/arriba/human-cancer-v1/indices/GRCh38-Ensembl93/STAR-2.5.3a-sjdbOverhang200/exonInfo.tab#1796424200100611' 'exonInfo.tab'"
+    },
+    {
+      "relative": "geneInfo.tab",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/arriba/human-cancer-v1/indices/GRCh38-Ensembl93/STAR-2.5.3a-sjdbOverhang200/geneInfo.tab",
+      "generation": "1796424206862753",
+      "bytes": 933382,
+      "sha256": "17ec8972fd90f2cadaf82a8d52f04c5253772dfff106dc89cb46344171b1c406",
+      "md5": "4ae0308ca708587fdbbb30508a732e20",
+      "gcs_crc32c": "ykf2Lg==",
+      "full_generation_readback_verified": true,
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/arriba/human-cancer-v1/indices/GRCh38-Ensembl93/STAR-2.5.3a-sjdbOverhang200/geneInfo.tab#1796424206862753' 'geneInfo.tab'"
+    },
+    {
+      "relative": "genomeParameters.txt",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/arriba/human-cancer-v1/indices/GRCh38-Ensembl93/STAR-2.5.3a-sjdbOverhang200/genomeParameters.txt",
+      "generation": "1796424210853088",
+      "bytes": 634,
+      "sha256": "8f6c4900e63b83114f878157f56cbdc875b8045113bbdfd3b895c615d500bf2b",
+      "md5": "0e2d3d600291c10c2c5c307eddaa679b",
+      "gcs_crc32c": "jlyilg==",
+      "full_generation_readback_verified": true,
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/arriba/human-cancer-v1/indices/GRCh38-Ensembl93/STAR-2.5.3a-sjdbOverhang200/genomeParameters.txt#1796424210853088' 'genomeParameters.txt'"
+    },
+    {
+      "relative": "sjdbInfo.txt",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/arriba/human-cancer-v1/indices/GRCh38-Ensembl93/STAR-2.5.3a-sjdbOverhang200/sjdbInfo.txt",
+      "generation": "1796424203013730",
+      "bytes": 10417138,
+      "sha256": "e75ce9d4dfe184efeceb2a239e889508d718c626e7a98baf8695800511f5d6ac",
+      "md5": "29b1bcd57311e566955bc6e6ba70b0b8",
+      "gcs_crc32c": "ZiumSQ==",
+      "full_generation_readback_verified": true,
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/arriba/human-cancer-v1/indices/GRCh38-Ensembl93/STAR-2.5.3a-sjdbOverhang200/sjdbInfo.txt#1796424203013730' 'sjdbInfo.txt'"
+    },
+    {
+      "relative": "sjdbList.fromGTF.out.tab",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/arriba/human-cancer-v1/indices/GRCh38-Ensembl93/STAR-2.5.3a-sjdbOverhang200/sjdbList.fromGTF.out.tab",
+      "generation": "1796424204606839",
+      "bytes": 8162553,
+      "sha256": "9d9ffdac975ab0e1dce1acabf61a12fb2dcaf10c18384154b3aab08051923aff",
+      "md5": "07f028cf404512ff317a7221bfa752b3",
+      "gcs_crc32c": "qLwL1A==",
+      "full_generation_readback_verified": true,
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/arriba/human-cancer-v1/indices/GRCh38-Ensembl93/STAR-2.5.3a-sjdbOverhang200/sjdbList.fromGTF.out.tab#1796424204606839' 'sjdbList.fromGTF.out.tab'"
+    },
+    {
+      "relative": "sjdbList.out.tab",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/arriba/human-cancer-v1/indices/GRCh38-Ensembl93/STAR-2.5.3a-sjdbOverhang200/sjdbList.out.tab",
+      "generation": "1796424205645561",
+      "bytes": 8161209,
+      "sha256": "95c2eb30e43e9ff75a412e13ef2f5f1573e2e0095c928e11ce47b7989079350d",
+      "md5": "01a74ac56d03d8e097150e3d51fee3d0",
+      "gcs_crc32c": "5Vr+Sg==",
+      "full_generation_readback_verified": true,
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/arriba/human-cancer-v1/indices/GRCh38-Ensembl93/STAR-2.5.3a-sjdbOverhang200/sjdbList.out.tab#1796424205645561' 'sjdbList.out.tab'"
+    },
+    {
+      "relative": "transcriptInfo.tab",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/arriba/human-cancer-v1/indices/GRCh38-Ensembl93/STAR-2.5.3a-sjdbOverhang200/transcriptInfo.tab",
+      "generation": "1796424201432494",
+      "bytes": 12031955,
+      "sha256": "611713d288b94604d8d8ac0c7f7e25eafc346caf35d7f1a3b8e2d78e6f1c1d41",
+      "md5": "28b9b4775cae00274d100eb12b636198",
+      "gcs_crc32c": "x7JbMQ==",
+      "full_generation_readback_verified": true,
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/arriba/human-cancer-v1/indices/GRCh38-Ensembl93/STAR-2.5.3a-sjdbOverhang200/transcriptInfo.tab#1796424201432494' 'transcriptInfo.tab'"
+    }
+  ]
+}
