@@ -71,7 +71,8 @@ def write_tsv(path, fields, rows):
         writer.writerows(rows)
 
 
-def run_lookup(work, java, jar, study, annotations, fields, absent, expected):
+def run_lookup(work, java, jar, study, annotations, fields, absent, expected, *,
+               build="GRCh38", release=None, license_note=LICENSE):
     columns = KEY + fields
     table = work / (study + "-rows.tsv")
     write_tsv(table, columns, annotations)
@@ -80,9 +81,9 @@ def run_lookup(work, java, jar, study, annotations, fields, absent, expected):
     query = work / (study + "-queries.tsv")
     write_tsv(query, KEY, [*queries, absent])
     database, output = work / (study + "-database"), work / (study + "-lookup")
-    common = ["--genome-build", "GRCh38"]
-    for command in (["variant-db", "--source-file", str(table), "--release", study + "-published-Table-S3",
-                     "--license", LICENSE, "--out", str(database)],
+    common = ["--genome-build", build]
+    for command in (["variant-db", "--source-file", str(table), "--release", release or study + "-published-Table-S3",
+                     "--license", license_note, "--out", str(database)],
                     ["variant-annotate", "--input", str(query), "--database", str(database), "--out", str(output)]):
         subprocess.run([java, "-jar", str(jar), *command, *common], cwd=work, check=True)
     found = Counter()

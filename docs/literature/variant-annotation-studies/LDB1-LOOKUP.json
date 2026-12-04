@@ -1,0 +1,139 @@
+{
+  "study": "P196",
+  "doi": "10.1016/j.ajhg.2026.05.012",
+  "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13504347.1/mmc2.xlsx",
+  "source_bytes": 62390,
+  "source_sha256": "06b6e4cb1b32d3db5d3ab4746144790c78099eb788f8036de2a7084b8eda707b",
+  "sheet": "S4_Predictions",
+  "source_rows": {
+    "coordinates": 4,
+    "REVEL": 18,
+    "AlphaMissense": 21
+  },
+  "genome_build_row_label": "genomic position (GRCh37)",
+  "counts": {
+    "variant_columns": 18,
+    "both_scores_blank": 14,
+    "non_snv_unscored_columns": 9,
+    "unscored_snv_columns": 5
+  },
+  "assembly_note": "The fourth score-bearing SNV (p.Thr359Pro) uses NC_000010.11, identified as GRCh38.p14 by RefSeq. Use the individual genomic HGVS accessions.",
+  "scope": "Lookup of the two published scores. Both empty source cells are retained as missing for five other simple SNVs. The nine remaining variant columns have no scores and do not contain simple single-base substitutions.",
+  "missing_encoding": "JSON null in source observations and NA in canonical TSV annotation fields; the query status distinguishes annotated missing scores from an absent alternate allele.",
+  "license": "CC BY 4.0 (original study publication, doi:10.1016/j.ajhg.2026.05.012)",
+  "runtime": {
+    "jar_sha256": "779c429e313e195c11445ecae01be8c2a04c094d5d28e277b0ef089705634471",
+    "lookup_class_sha256": "754357da12877d199fc16e8ce2d077429d6bfb77781ceb5c83eb98b507736489",
+    "version": "0.4.1",
+    "recorded_source_commit": "ba8c337e3e5ed01be87d47da86f6f0f8d565fde6",
+    "build_record": "docs/literature/glimpse-workflow-validation/QUALIFICATION.json"
+  },
+  "refseq_checks": [
+    {
+      "build": "GRCh37",
+      "accession": "NC_000010.10",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_000010.10&rettype=fasta&retmode=text&seq_start=103868794&seq_stop=103870879&strand=1",
+      "fasta_header": ">NC_000010.10:103868794-103870879 Homo sapiens chromosome 10, GRCh37.p13 Primary Assembly",
+      "bases": 2086,
+      "verified_ref_alleles": 8,
+      "file": "NC_000010.10_103868794-103870879.fasta",
+      "bytes": 2207,
+      "sha256": "b09e74f0a4a1732778a30c1a05f74d377daab81ca17160259a51a08873537295"
+    },
+    {
+      "build": "GRCh38",
+      "accession": "NC_000010.11",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_000010.11&rettype=fasta&retmode=text&seq_start=102108254&seq_stop=102108254&strand=1",
+      "fasta_header": ">NC_000010.11:102108254-102108254 Homo sapiens chromosome 10, GRCh38.p14 Primary Assembly",
+      "bases": 1,
+      "verified_ref_alleles": 1,
+      "file": "NC_000010.11_102108254-102108254.fasta",
+      "bytes": 93,
+      "sha256": "f671ef38ab7e2b24c925505a568a40b29087a832840f780009ac3e3c2ec13d15"
+    }
+  ],
+  "lookups": {
+    "GRCh37": {
+      "queried_present_alleles": 8,
+      "annotated_rows": 8,
+      "differing_annotation_rows": 0,
+      "absent_control": "GRCh37:10:103870450:G:C",
+      "absent_control_status": "not_found",
+      "reference": "P196-GRCh37-rows.tsv",
+      "reference_bytes": 427,
+      "reference_sha256": "06f85ace5341277c6762b85a89805220aaa92e085ffc10c5dc32ef15df30d0be"
+    },
+    "GRCh38": {
+      "queried_present_alleles": 1,
+      "annotated_rows": 1,
+      "differing_annotation_rows": 0,
+      "absent_control": "GRCh38:10:102108254:T:A",
+      "absent_control_status": "not_found",
+      "reference": "P196-GRCh38-rows.tsv",
+      "reference_bytes": 116,
+      "reference_sha256": "998620e18cd5de3ee31844c0af3da24f1eea14a6e176408de3c4b5e527fa60f6"
+    }
+  },
+  "source_snv_observations": [
+    {
+      "hgvs": "NC_000010.10:g.103870879G>A",
+      "genome_build": "GRCh37",
+      "revel": null,
+      "alphamissense": null
+    },
+    {
+      "hgvs": "NC_000010.10:g.103870625C>T",
+      "genome_build": "GRCh37",
+      "revel": null,
+      "alphamissense": null
+    },
+    {
+      "hgvs": "NC_000010.10:g.103869735C>T",
+      "genome_build": "GRCh37",
+      "revel": null,
+      "alphamissense": null
+    },
+    {
+      "hgvs": "NC_000010.10:g.103869719G>A",
+      "genome_build": "GRCh37",
+      "revel": null,
+      "alphamissense": null
+    },
+    {
+      "hgvs": "NC_000010.10:g.103870450G>A",
+      "genome_build": "GRCh37",
+      "revel": "0.68",
+      "alphamissense": "0.999"
+    },
+    {
+      "hgvs": "NC_000010.10:g.103869784C>T",
+      "genome_build": "GRCh37",
+      "revel": "0.53",
+      "alphamissense": "0.590"
+    },
+    {
+      "hgvs": "NC_000010.10:g.103869749G>A",
+      "genome_build": "GRCh37",
+      "revel": "0.74",
+      "alphamissense": "0.996"
+    },
+    {
+      "hgvs": "NC_000010.11:g.102108254T>G",
+      "genome_build": "GRCh38",
+      "revel": "0.77",
+      "alphamissense": "0.990"
+    },
+    {
+      "hgvs": "NC_000010.10:g.103868794G>A",
+      "genome_build": "GRCh37",
+      "revel": null,
+      "alphamissense": null
+    }
+  ],
+  "cross_build_control": {
+    "query_build": "GRCh38",
+    "database_build": "GRCh37",
+    "exit_code": 2,
+    "reason": "Database genome build mismatch"
+  }
+}

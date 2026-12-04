@@ -21,3 +21,20 @@ Run this command from the repository root with the directory containing the 250 
 ```sh
 python tools/literature/variant_annotation_studies_catalog.py --xml-cache /path/to/xml
 ```
+
+## Checking published variant scores
+
+In the LDB1 study, the Java lookup recovered all four published REVEL and AlphaMissense score pairs, preserved missing scores for five more single-nucleotide variants, and recognized two absent alleles. Nine additional unscored entries were deletions or other non-SNV representations. The GRCh37 heading in Table S4 conflicts with the GRCh38 chromosome accession for p.Thr359Pro. Its reference base and score pair (REVEL 0.77, AlphaMissense 0.990) were verified under GRCh38. Use the row's RefSeq accession to choose the assembly. [Table S4](https://pmc-oa-opendata.s3.amazonaws.com/PMC13504347.1/mmc2.xlsx) · [Lookup results](literature/variant-annotation-studies/LDB1-LOOKUP.json) · [Reference recovery](literature/variant-annotation-studies/LDB1-REFERENCE-GCS.json)
+
+For the JAG1 membrane-expression study, all 2,832 genomic reference alleles matched GRCh38. The Java lookup returned AlphaMissense scores for all 2,194 missense alleles using the authors’ cited Hege Lab resource. These represent 1,969 distinct protein substitutions. Their mean score was 0.526. The abnormal or likely abnormal group in the supplementary worksheet had a mean of 0.732. [Study methods and Figure 5B](https://pmc.ncbi.nlm.nih.gov/articles/PMC11339624/#fig5) · [Table S2](https://pmc-oa-opendata.s3.amazonaws.com/PMC11339624.1/mmc2.xlsx) · [Score export documentation](https://alphamissense.hegelab.org/help)
+
+**Figure 5B has an unresolved denominator.** Table S2 labels 261 missense alleles abnormal and 178 likely abnormal, totaling 439. The paper reports 435. The recalculation uses the worksheet groups, which overlap because the authors’ comparator contains all missense alleles. The two-sided unpaired t test gave *p* = 3.41 × 10⁻²⁶ with pooled variances and *p* = 5.73 × 10⁻²⁶ with Welch’s test. The paper does not specify a variance assumption. The authors’ plotted allele list is needed to identify the four-row difference. [Results and counts](literature/variant-annotation-studies/JAG1-LOOKUP.json) · [Reference recovery](literature/variant-annotation-studies/JAG1-REFERENCE-GCS.json)
+
+To rerun the JAG1 comparison offline, restore the workbook, per-protein score table and GRCh38 sequence to one directory using the generation-specific commands. The replay uses the packaged annotation commands and base R. For LDB1, the replay verifies the source workbook, RefSeq bases and both genome builds. Use a new output directory for each comparison.
+
+```sh
+python tools/literature/jag1_annotation_lookup.py --jar omicsmatic.jar --restore-dir restored-jag1 --work jag1-run
+python tools/literature/ldb1_annotation_lookup.py --jar omicsmatic.jar --work ldb1-run
+```
+
+**If the JAG1 replay is skipped**, supply an installed Java or R executable with `--java` or `--rscript` and rerun. Exit 3 identifies an unavailable executable. Exit 2 reports a failed comparison or file error. Check the source checksums and use a fresh working directory.

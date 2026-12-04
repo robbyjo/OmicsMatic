@@ -1,0 +1,89 @@
+{
+  "study": "P196",
+  "qualification": "LDB1-LOOKUP.json",
+  "rebuild_script": "tools/literature/ldb1_annotation_lookup.py",
+  "verification": "Each create-only upload was downloaded in full by exact object generation. Bytes and SHA-256 matched the source file on the Linux host; size and MD5 matched the GCS object metadata. Each recorded size and SHA-256 was also checked against the original Windows qualification.",
+  "restore_instructions": "Run the restore commands below from the desired destination directory with an account that can read these objects. Verify the restored files with sha256sum and the SHA-256 values in this receipt.",
+  "objects": [
+    {
+      "file": "P196-GRCh37-rows.tsv",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/variant-annotation-studies/P196-LDB1-Table-S4-v1/P196-GRCh37-rows.tsv",
+      "generation": "1796405992792648",
+      "bytes": 427,
+      "sha256": "06f85ace5341277c6762b85a89805220aaa92e085ffc10c5dc32ef15df30d0be",
+      "md5_base64": "rOBzTEcST+rCQMMUVpo64g==",
+      "full_generation_readback": true,
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/variant-annotation-studies/P196-LDB1-Table-S4-v1/P196-GRCh37-rows.tsv#1796405992792648' 'P196-GRCh37-rows.tsv'",
+      "source": {
+        "doi": "10.1016/j.ajhg.2026.05.012",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13504347.1/mmc2.xlsx",
+        "workbook_sha256": "06b6e4cb1b32d3db5d3ab4746144790c78099eb788f8036de2a7084b8eda707b",
+        "workbook_bytes": 62390,
+        "sheet": "S4_Predictions",
+        "rows": {
+          "coordinates": 4,
+          "REVEL": 18,
+          "AlphaMissense": 21
+        },
+        "build_specific_snv_count": 8,
+        "license": "CC BY 4.0 (original study publication, doi:10.1016/j.ajhg.2026.05.012)"
+      }
+    },
+    {
+      "file": "P196-GRCh38-rows.tsv",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/variant-annotation-studies/P196-LDB1-Table-S4-v1/P196-GRCh38-rows.tsv",
+      "generation": "1796406002094674",
+      "bytes": 116,
+      "sha256": "998620e18cd5de3ee31844c0af3da24f1eea14a6e176408de3c4b5e527fa60f6",
+      "md5_base64": "kKfo2NOL19qsD8D1fsY8mw==",
+      "full_generation_readback": true,
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/variant-annotation-studies/P196-LDB1-Table-S4-v1/P196-GRCh38-rows.tsv#1796406002094674' 'P196-GRCh38-rows.tsv'",
+      "source": {
+        "doi": "10.1016/j.ajhg.2026.05.012",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13504347.1/mmc2.xlsx",
+        "workbook_sha256": "06b6e4cb1b32d3db5d3ab4746144790c78099eb788f8036de2a7084b8eda707b",
+        "workbook_bytes": 62390,
+        "sheet": "S4_Predictions",
+        "rows": {
+          "coordinates": 4,
+          "REVEL": 18,
+          "AlphaMissense": 21
+        },
+        "build_specific_snv_count": 1,
+        "license": "CC BY 4.0 (original study publication, doi:10.1016/j.ajhg.2026.05.012)"
+      }
+    },
+    {
+      "file": "NC_000010.10_103868794-103870879.fasta",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/variant-annotation-studies/P196-LDB1-Table-S4-v1/NC_000010.10_103868794-103870879.fasta",
+      "generation": "1796406011260046",
+      "bytes": 2207,
+      "sha256": "b09e74f0a4a1732778a30c1a05f74d377daab81ca17160259a51a08873537295",
+      "md5_base64": "wcVKcgVhsdP2x/3dGa91Cg==",
+      "full_generation_readback": true,
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/variant-annotation-studies/P196-LDB1-Table-S4-v1/NC_000010.10_103868794-103870879.fasta#1796406011260046' 'NC_000010.10_103868794-103870879.fasta'",
+      "source": {
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_000010.10&rettype=fasta&retmode=text&seq_start=103868794&seq_stop=103870879&strand=1",
+        "refseq_accession": "NC_000010.10",
+        "fasta_header": ">NC_000010.10:103868794-103870879 Homo sapiens chromosome 10, GRCh37.p13 Primary Assembly",
+        "forward_strand_bases": 2086
+      }
+    },
+    {
+      "file": "NC_000010.11_102108254-102108254.fasta",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/variant-annotation-studies/P196-LDB1-Table-S4-v1/NC_000010.11_102108254-102108254.fasta",
+      "generation": "1796406020331267",
+      "bytes": 93,
+      "sha256": "f671ef38ab7e2b24c925505a568a40b29087a832840f780009ac3e3c2ec13d15",
+      "md5_base64": "qfL/qv37Z579EDSQjANNAQ==",
+      "full_generation_readback": true,
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/variant-annotation-studies/P196-LDB1-Table-S4-v1/NC_000010.11_102108254-102108254.fasta#1796406020331267' 'NC_000010.11_102108254-102108254.fasta'",
+      "source": {
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_000010.11&rettype=fasta&retmode=text&seq_start=102108254&seq_stop=102108254&strand=1",
+        "refseq_accession": "NC_000010.11",
+        "fasta_header": ">NC_000010.11:102108254-102108254 Homo sapiens chromosome 10, GRCh38.p14 Primary Assembly",
+        "forward_strand_bases": 1
+      }
+    }
+  ]
+}
