@@ -1,0 +1,106 @@
+{
+  "scope": "P117 complete GTEx adrenal cohort, native and two upstream corto releases",
+  "publication": {
+    "commit": "44ebbe2dc18ab012520aee56e0d44182a40e44d3",
+    "main_before": "44ebbe2dc18ab012520aee56e0d44182a40e44d3",
+    "main_after": "44ebbe2dc18ab012520aee56e0d44182a40e44d3",
+    "published_sha256": {
+      "docs/literature/corto/GTEX-STUDY.json": "6d6e5f3bc57c2095db7c9e33e678a7600d227c76248e2a54d6b0a4a2a0d6d9da",
+      "docs/literature/corto/GTEX-REFERENCES-GCS.json": "088d6b3ec4737d3aa137913ca6c1f22604ec4749c971cbeda27604b9cc51c81f",
+      "docs/literature/corto/GTEX-RESULTS-GCS.json": "1addead4dce127bbbebb67bdd7729b16f9efc2dc0f723d82587c365738c37d00",
+      "docs/literature/corto/QUALIFICATION.json": "66ed15adef1f9b7e93ddf7e400a504298ae341f1326acf09c0b3d36bec2d2e88",
+      "tools/literature/corto/gtex_study.py": "e5fa173dc2d70ad8a829738714263f5f2dcb9a2fcebc646e52db88cd89a74005",
+      "tools/literature/corto/gtex_scores.R": "a48a7e1e1764db59be5ed9d16ecb922a60be7abc16481de3b460a7c49fa73d31",
+      "tools/literature/corto/gtex_statistics.R": "e696c5ead4496d734a2f3c293a41adabd5a9ef9fb40992ea0eb7ea164f64ae9e",
+      "tools/literature/corto/qualify_studies.py": "06c5300312503a8732aa9e7fd95dfeaeea82b86706909c12e257b0824aa8dbf7"
+    }
+  },
+  "recovery": {
+    "references": "GTEX-REFERENCES-GCS.json contains twelve generation-qualified GTEx, BioMart and Bioconductor inputs with SHA-256 values and full readback receipts. TCGA-REFERENCE-GCS.json contains the generation-qualified two selected author files and two original corto release archives.",
+    "results": "GTEX-RESULTS-GCS.json contains ten exact-generation numerical outputs, including the two full-precision R tables and the native table, with full SHA-256 readback and restore commands.",
+    "rebuild": "Use the three gtex_study.py commands in GTEX-STUDY.json in a new workspace; the independent clean-directory restore produced the same TPM and GMT hashes, both original score tables, 548 numerically matched native scores, and 29 matching historical summaries per calculation."
+  },
+  "cleanup": {
+    "removed_utc": "2026-12-04T20:54:54.195309+00:00",
+    "removed_absolute_root": "/tmp/omicsmatic-corto-gtex",
+    "all_removed_top_level_entries": [
+      "GTEX-PRELIMINARY.json",
+      "GTEX-REFERENCES-GCS.json",
+      "GTEX-RESULTS-GCS.json",
+      "GTEX-STUDY.json",
+      "R-original-1.2.2",
+      "R-original-1.2.4",
+      "TCGA-REFERENCE-GCS.json",
+      "TCGA-SOURCE-LOCK.json",
+      "adrenal.gmt",
+      "downloaded-inputs.json",
+      "gt-metadata.json",
+      "gtex-R.log",
+      "gtex-adrenal-tpm.tsv.gz",
+      "gtex_scores.R",
+      "gtex_statistics.R",
+      "gtex_study.py",
+      "native",
+      "native-final",
+      "native-final.log",
+      "native-statistics.json",
+      "native.log",
+      "originals",
+      "recount-source-versions.json",
+      "restore-and-replay.log",
+      "restored",
+      "signatures.json"
+    ],
+    "disk_free_before_bytes": 1571099066368,
+    "disk_free_after_bytes": 1571345195008,
+    "measured_free_change_bytes": 246128640,
+    "tree_allocated_bytes": 246128640,
+    "stable_inventory_sha256": "15c298f5bf6f0b26528cd162559b6178f6ca5e03a54f9920c0a139443d59fb59",
+    "file_counts": {
+      "regular_files": 93,
+      "directories": 19,
+      "symlinks": 0
+    },
+    "verified_symlinks_unlinked": {},
+    "root_absent": true,
+    "same_owner_study_file_users": 0,
+    "noninspectable_session_helpers": [
+      "(sd-pam)",
+      "sshd",
+      "systemd"
+    ],
+    "nested_git_worktrees": 0,
+    "exact_recovery_generations_current": 26,
+    "reference_full_readback_and_local_independent_restore": true,
+    "result_full_readback_verified": true
+  },
+  "git_preservation": {
+    "outer_pre_cleanup": {
+      "head": "653afaa99f6a64b59206791aea20592a89e90729",
+      "status_entries": 97,
+      "status_sha256": "69f5be637793be7141e35d72f80c3ad75320942b8b1b9601f4e39acd7f39d3af",
+      "merge_head": false
+    },
+    "outer_post_cleanup": {
+      "head": "653afaa99f6a64b59206791aea20592a89e90729",
+      "status_entries": 97,
+      "status_sha256": "69f5be637793be7141e35d72f80c3ad75320942b8b1b9601f4e39acd7f39d3af",
+      "merge_head": false
+    },
+    "feature_pre_cleanup": {
+      "head": "44ebbe2dc18ab012520aee56e0d44182a40e44d3",
+      "status_entries": 6,
+      "status_sha256": "716c2ec75099714f1b6b1d13f2613271803558a4513e7c87fcc3f72c30822da3",
+      "merge_head": false
+    },
+    "feature_post_cleanup": {
+      "head": "44ebbe2dc18ab012520aee56e0d44182a40e44d3",
+      "status_entries": 6,
+      "status_sha256": "716c2ec75099714f1b6b1d13f2613271803558a4513e7c87fcc3f72c30822da3",
+      "merge_head": false
+    },
+    "worktree_count_before": 7,
+    "worktree_count_after": 7
+  },
+  "retained": "Published review and calculation sources, private GCS inputs/results, and the unrelated active P089 alignments and their runtimes remain available. This cleanup affected only the listed Linux task root."
+}

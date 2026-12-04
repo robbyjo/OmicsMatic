@@ -1,0 +1,127 @@
+{
+  "feature": "Native corto signature scoring",
+  "recovery": {
+    "implementation": "44ebbe2dc18ab012520aee56e0d44182a40e44d3",
+    "control_receipt": "SCORING-CONTROLS.json",
+    "source_and_tests": "JAVA-QUALIFICATION.json",
+    "cohort_references": [
+      "TCGA-REFERENCE-GCS.json",
+      "GTEX-REFERENCES-GCS.json"
+    ],
+    "actual_tcga_scores": "TCGA-RESULTS-GCS.json",
+    "actual_gtex_scores": "GTEX-RESULTS-GCS.json"
+  },
+  "status": "completed",
+  "published_commit": "44ebbe2dc18ab012520aee56e0d44182a40e44d3",
+  "completed_utc": "2026-12-04T20:55:48.5337217Z",
+  "windows": {
+    "removed": [
+      {
+        "path": "D:\\projects\\JLinAlg\\build\\fu-1\\build\\corto-ssgsea-validation",
+        "regular_files": 14228,
+        "logical_bytes": 743151079,
+        "available_before_bytes": 3562066456576,
+        "available_after_bytes": 3562839212032,
+        "observed_change_bytes": 772755456
+      }
+    ],
+    "free_before_bytes": 3562066456576,
+    "free_after_bytes": 3562839212032,
+    "free_change_bytes": 772755456,
+    "preservation": {
+      "main_before": {
+        "head": "653afaa99f6a64b59206791aea20592a89e90729",
+        "tracked_status_count": 46,
+        "diff_sha256": "9c4f1529ac39c1aeaa6ad10c50cddc2cf66bc45f6a82adb28b0c076ebaf3d342",
+        "untracked_path_count": 264,
+        "untracked_paths_sha256": "1a2be442cdec12d5c63d2548ccc68ee8f89f54f192e39ad34302477e982054d5"
+      },
+      "main_after": {
+        "head": "653afaa99f6a64b59206791aea20592a89e90729",
+        "tracked_status_count": 46,
+        "diff_sha256": "9c4f1529ac39c1aeaa6ad10c50cddc2cf66bc45f6a82adb28b0c076ebaf3d342",
+        "untracked_path_count": 264,
+        "untracked_paths_sha256": "1a2be442cdec12d5c63d2548ccc68ee8f89f54f192e39ad34302477e982054d5"
+      },
+      "isolated_before": {
+        "head": "44ebbe2dc18ab012520aee56e0d44182a40e44d3",
+        "tracked_status_count": 1,
+        "diff_sha256": "303671c04b87ea9494055d6c8a4f940b6850fdd1a5695b380a3358f59904d46a",
+        "untracked_path_count": 6,
+        "untracked_paths_sha256": "c840cae2eec81f7eedcd3090ff7b995be45afac7e5b7ab5547172c58517db332"
+      },
+      "isolated_after": {
+        "head": "44ebbe2dc18ab012520aee56e0d44182a40e44d3",
+        "tracked_status_count": 1,
+        "diff_sha256": "303671c04b87ea9494055d6c8a4f940b6850fdd1a5695b380a3358f59904d46a",
+        "untracked_path_count": 6,
+        "untracked_paths_sha256": "c840cae2eec81f7eedcd3090ff7b995be45afac7e5b7ab5547172c58517db332"
+      },
+      "git_worktree_count": 7,
+      "worktrees_unchanged": true,
+      "qualified_jar_sha256": "779c429e313e195c11445ecae01be8c2a04c094d5d28e277b0ef089705634471",
+      "qualified_jar_unchanged": true,
+      "outer_tracked_content_and_untracked_paths_unchanged": true,
+      "isolated_tracked_content_and_untracked_paths_unchanged": true
+    },
+    "checks": [
+      "The resolved path was exactly the named child of the feature build directory; checked ancestors and every entry for reparse points.",
+      "Each tree was ignored, held no tracked files, Git metadata or nested worktrees. Both checkouts had no merge in progress.",
+      "No external command line using named targets; each file exclusively opened, hashed twice, and checked for stable file identity, size and timestamp.",
+      "The removed build root was verified absent."
+    ]
+  },
+  "linux": {
+    "path": "/tmp/omicsmatic-corto-cli-validation",
+    "top_level_removed": [
+      "control-run-1",
+      "control-run-2",
+      "control-run-3",
+      "control-run-final",
+      "delta-result.jar",
+      "final-delta-result.jar",
+      "final-transfer-delta.gz",
+      "omicsmatic-final.jar",
+      "omicsmatic-qualified.jar",
+      "omicsmatic-qualified.partial",
+      "qualify_ssgsea.py",
+      "ssgsea_reference.R",
+      "tcga-results",
+      "transfer-delta.gz"
+    ],
+    "regular_file_paths": 605,
+    "logical_bytes": 1033419877,
+    "distinct_inode_allocated_bytes": 538857472,
+    "same_user_processes_checked": 461,
+    "restricted_descriptor_tables": {
+      "sshd": 21,
+      "systemd": 1,
+      "(sd-pam)": 1
+    },
+    "process_scope_note": "Checked command lines for all readable same-user processes and open files/maps where permitted. Restricted descriptor tables belonged to SSH/session services or workers that predated scratch creation. All scientific users of this task explicitly released it.",
+    "git_metadata_or_nested_mounts": false,
+    "reparse_or_symbolic_links": false,
+    "tree_and_file_identity_stable": true,
+    "active_path_mappings_or_descriptors_found_in_inspectable_processes": false,
+    "gcs_results_verified": 7,
+    "gcs_receipt_sha256": "c724bfc86b43a372190ff026af64ed1bc30a86e3f2c65e8da1368ca4211b9c84",
+    "protected_arriba_sha256": {
+      "arriba_jar": "2554b8ddf249192268f00754ec50c1cac8c0827f60a78cb7c018926f2d20759d",
+      "arriba_original_converter": "66d53f014ac43f26187e702fb48fe68e586def4424e0092c776bac6b76c76c5b",
+      "arriba_verifier": "8ed78b514aaf4718702cb72ff0012c64a3c6c1d2f8fb6cd4e64c4e28905718a5"
+    },
+    "free_before_bytes": 1578968530944,
+    "free_after_bytes": 1579507859456,
+    "free_change_bytes": 539328512,
+    "absent_after": true,
+    "protected_arriba_files_unchanged": true,
+    "completed_utc": "2026-12-04T20:55:22.114866+00:00",
+    "retained_references": [
+      "TCGA-REFERENCE-GCS.json",
+      "GTEX-REFERENCES-GCS.json",
+      "TCGA-RESULTS-GCS.json",
+      "GTEX-RESULTS-GCS.json"
+    ]
+  },
+  "reported_free_space_increase_bytes": 1312083968
+}
