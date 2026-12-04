@@ -1,6 +1,6 @@
 # Mouse transcription-start coordinates from seqMINER
 
-The Nature study joined differentially expressed mouse gene IDs to the historical UCSC refGene mm9 transcription-start list that Ye et al. distributed with seqMINER. OmicsMatic implements this coordinate lookup in Java. The authors used deepTools for subsequent enrichment profiles. The separate Nature Genetics study used Seqminer2, an R genotype reader, for the MetaSTAAR benchmark. Its runtime integration is pending. [Mouse study](https://doi.org/10.1038/s41586-024-08333-9) · [seqMINER](https://doi.org/10.1093/nar/gkq1287) · [Genotype study](https://doi.org/10.1038/s41588-025-02403-y) · [Seqminer2](https://doi.org/10.1093/bioinformatics/btaa628)
+The Nature study joined differentially expressed mouse gene IDs to the historical UCSC refGene mm9 transcription-start list that Ye et al. distributed with seqMINER. OmicsMatic implements this coordinate lookup in Java. The authors used deepTools for subsequent enrichment profiles. The separate Nature Genetics study used Seqminer2, an R genotype reader, for the MetaSTAAR benchmark. Its indexed VCF hard-call workflow has a separate [Seqminer2 command guide](seqminer2.md). [Mouse study](https://doi.org/10.1038/s41586-024-08333-9) · [seqMINER](https://doi.org/10.1093/nar/gkq1287) · [Genotype study](https://doi.org/10.1038/s41588-025-02403-y) · [Seqminer2](https://doi.org/10.1093/bioinformatics/btaa628)
 
 ## Run the lookup
 

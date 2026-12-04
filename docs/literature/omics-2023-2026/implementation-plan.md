@@ -1,3 +1,17 @@
+# Seqminer2 genotype preprocessing for the Meta-SAIGE benchmark
+
+250 papers · 256 validated tool families (51 native, 205 upstream) · 2,606 reviewed observations · 190 pending observations · 199 missing labels.
+
+Native indexed VCF range extraction for biallelic hard calls, validated against seqminer 9.7.
+
+**Warnings and required actions**
+
+Confirm the VCF assembly and index, inspect duplicate positions and convert the -9 missing code before downstream statistics. The study did not specify its input format or software version.
+
+[Command and comparison results](../../seqminer2.md)
+
+---
+
 # seqMINER mouse transcription-start coordinates and Seqminer2 genotype preprocessing
 
 250 papers · 255 validated tool families (50 native, 205 upstream) · 2,606 reviewed observations · 190 pending observations · 200 missing labels.
@@ -1418,7 +1432,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 
 | Tool | Papers | Current implementation | Scope and remaining work |
 | --- | ---: | --- | --- |
-| Seqminer2 | 1 | missing | The installed version, input file format and exact reader calls are unreported. The benchmark cohort requires controlled access. |
+| Seqminer2 | 1 | native-subset-validated | Native indexed VCF range extraction for biallelic hard calls, validated against seqminer 9.7. |
 | seqMINER | 1 | native-subset-validated | The native command performs this exact-ID coordinate join. Deposited gene lists from expression matrices qualify the lookup. The final differential gene lists, downstream profiles and seqMINER GUI are outside the comparison. |
 | popscle | 3 | validated-family-alias | The suite provides dsc-pileup and the validated demuxlet and freemuxlet workflows. Its name earns no additional integration-family credit. |
 | freemuxlet | 1 | upstream-adapter-validated | Original popscle v0.1-beta generates cell/SNP pileups, detects doublets, clusters cells without external donor genotypes and emits cluster genotypes. |

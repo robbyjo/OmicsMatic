@@ -1,3 +1,17 @@
+# Seqminer2 genotype preprocessing for the Meta-SAIGE benchmark
+
+250 papers · 256 validated tool families (51 native, 205 upstream) · 2,606 reviewed observations · 190 pending observations · 199 missing labels.
+
+Native indexed VCF range extraction for biallelic hard calls, validated against seqminer 9.7.
+
+**Warnings and required actions**
+
+Confirm the VCF assembly and index, inspect duplicate positions and convert the -9 missing code before downstream statistics. The study did not specify its input format or software version.
+
+[Command and comparison results](../../seqminer2.md)
+
+---
+
 # seqMINER mouse transcription-start coordinates and Seqminer2 genotype preprocessing
 
 250 papers · 255 validated tool families (50 native, 205 upstream) · 2,606 reviewed observations · 190 pending observations · 200 missing labels.
