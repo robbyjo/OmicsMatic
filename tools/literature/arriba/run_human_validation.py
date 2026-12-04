@@ -65,9 +65,10 @@ def run(args):
             command += ["--outFilterMultimapNmax", "1", "--outFilterMismatchNmax", "3", "--chimScoreMin", "1",
                         "--chimOutType", "SeparateSAMold"]
         else:
+            # STAR 2.7.3a rejects supplementary BAM output with chimeric multimapping above zero.
             command += ["--outFilterMultimapNmax", "50", "--peOverlapNbasesMin", "10",
                         "--alignSplicedMateMapLminOverLmate", "0.5", "--chimOutType", "WithinBAM", "HardClip",
-                        "--chimMultimapNmax", "50"]
+                        "--chimMultimapNmax", "0"]
     else:
         bam = aligned / "Aligned.out.bam"
         databases = refs / v
@@ -93,6 +94,16 @@ def run(args):
     argv = [str(x) for x in command]
     print(json.dumps(argv), flush=True)
     subprocess.run(argv, cwd=work, check=True)
+    if args.phase in ["direct", "packaged"]:
+        # These receipts are beside the caller reports and never alter their contents.
+        folder = out if args.phase == "direct" else out / "results"
+        consumed = {"command": argv, "arriba_sha256": caller_sha,
+                    "reports": {name: sha(folder / name) for name in ["fusions.tsv", "fusions.discarded.tsv"]}}
+        if args.phase == "packaged":
+            consumed["jar_sha256"] = sha(args.jar)
+        with (out / "qualification-complete.json").open("x") as f:
+            json.dump(consumed, f, indent=2)
+            f.write("\n")
     if args.phase == "index":
         components = {}
         for path in sorted(index.iterdir()):

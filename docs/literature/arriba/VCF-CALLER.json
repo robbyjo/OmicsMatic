@@ -1,0 +1,68 @@
+{
+  "scope": "Original Arriba 2.3.0 caller output converted to paired breakend VCF with the original script and the released Java command on the same full GRCh37 FASTA plus faidx.",
+  "assembly": "Ensembl GRCh37 Homo_sapiens.GRCh37.dna.primary_assembly.fa (human-only reference)",
+  "original_script": "https://github.com/suhrig/arriba/blob/v2.3.0/scripts/convert_fusions_to_vcf.sh",
+  "release_with_paired_read_fixture": "https://github.com/suhrig/arriba/releases/tag/v2.3.0",
+  "runs": {
+    "arriba-2.3.0-paired-release-example": {
+      "comparison": {
+        "original_script_sha256": "66d53f014ac43f26187e702fb48fe68e586def4424e0092c776bac6b76c76c5b",
+        "jar_sha256": "2554b8ddf249192268f00754ec50c1cac8c0827f60a78cb7c018926f2d20759d",
+        "samtools": "1.19.2+htslib-1.19",
+        "results": {
+          "source_table": {
+            "input_sha256": "deb31a58b3c765f082674796b8c20dc85db9a94d4c788cf148457f6ce8be41c8",
+            "rows": 1,
+            "breakend_records": 2,
+            "equal_vcf_sha256": "23b3900dd057654cb659c8bb6c1e14f96b3c79882a9af70aaf5ce40f76007b53",
+            "bytes": 585
+          }
+        }
+      },
+      "upstream_executable_sha256": "f8f8e05cf4a46762d9fb06b58b87772912ad5bdc9befc835e69036cdc9e8afa5",
+      "caller_receipt_sha256": "3b0d9f686a881a9337e51810fa2c49720b54b729a93ae911d09084d3ca8f0521",
+      "discarded_sha256": "23558d8ae800da5537962c0d11032ce21e85b3b7d2b0f83f72497ab8ec96ccfd",
+      "fusions": [
+        {
+          "#gene1": "BCR",
+          "gene2": "ABL1",
+          "breakpoint1": "22:23632600",
+          "breakpoint2": "9:133729451",
+          "confidence": "high",
+          "split_reads1": "4",
+          "split_reads2": "5",
+          "discordant_mates": "0"
+        }
+      ]
+    },
+    "arriba-2.3.0-MCF7-SRR064286": {
+      "comparison": {
+        "original_script_sha256": "66d53f014ac43f26187e702fb48fe68e586def4424e0092c776bac6b76c76c5b",
+        "jar_sha256": "2554b8ddf249192268f00754ec50c1cac8c0827f60a78cb7c018926f2d20759d",
+        "samtools": "1.19.2+htslib-1.19",
+        "results": {
+          "source_table": {
+            "input_sha256": "3b445dfd1c5c873cde80a7981da2a8b83d6e7adbde83d60aa610fa3b3d01bb6f",
+            "rows": 40,
+            "breakend_records": 80,
+            "equal_vcf_sha256": "639755ef0e9a97d81acd69c7ffa767498c6717d7f9f11d3deadaadaf7d884ff3",
+            "bytes": 8415
+          }
+        }
+      },
+      "upstream_executable_sha256": "f8f8e05cf4a46762d9fb06b58b87772912ad5bdc9befc835e69036cdc9e8afa5",
+      "caller_receipt_sha256": "032962d4fa98d72b51415347bddb320c9e6cbfc0fedd4e3e939145ea11f11a74",
+      "discarded_sha256": "7fb73700aa44615d142fa713c571c97717f910f531ec2e64872e70f2fa442151",
+      "confidence_counts": {
+        "high": 21,
+        "medium": 9,
+        "low": 10
+      },
+      "retained_original_vcf": "/tmp/omicsmatic-arriba-upstream/direct/2.3.0-mcf7/fusions.vcf",
+      "retained_vcf_sha256": "639755ef0e9a97d81acd69c7ffa767498c6717d7f9f11d3deadaadaf7d884ff3",
+      "study_run": "SRR064286",
+      "source": "https://www.ncbi.nlm.nih.gov/sra/SRR064286",
+      "sample": "MCF7 human breast cancer cell line"
+    }
+  }
+}
