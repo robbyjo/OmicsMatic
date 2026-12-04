@@ -1,3 +1,17 @@
+# Quality reports, rare-variant scores and spatial cell mixtures
+
+250 papers · 270 validated tool families (55 native, 215 upstream) · 2,737 reviewed observations · 92 pending observations · 196 missing labels.
+
+Six study-specific reviews identify tool versions, benchmark participants, spatial reference populations and software modifications.
+
+**Warnings and required actions**
+
+The brain atlas changed the RCTD solver. The adrenal atlas used two modes of the standard package. DeepRVAT benchmark groups also differed across methods.
+
+[Study roles and validation scope](../../multiqc-deeprvat-rctd-studies.md)
+
+---
+
 # Copy-number inference from nucleus expression
 
 250 papers · 270 validated tool families (55 native, 215 upstream) · 2,731 reviewed observations · 98 pending observations · 196 missing labels.

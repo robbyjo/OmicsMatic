@@ -1,3 +1,17 @@
+# Quality reports, rare-variant scores and spatial cell mixtures
+
+250 papers · 270 validated tool families (55 native, 215 upstream) · 2,737 reviewed observations · 92 pending observations · 196 missing labels.
+
+Six study-specific reviews identify tool versions, benchmark participants, spatial reference populations and software modifications.
+
+**Warnings and required actions**
+
+The brain atlas changed the RCTD solver. The adrenal atlas used two modes of the standard package. DeepRVAT benchmark groups also differed across methods.
+
+[Study roles and validation scope](../../multiqc-deeprvat-rctd-studies.md)
+
+---
+
 # Copy-number inference from nucleus expression
 
 250 papers · 270 validated tool families (55 native, 215 upstream) · 2,731 reviewed observations · 98 pending observations · 196 missing labels.
@@ -2357,7 +2371,7 @@ Nature · 2024-12-11 · [DOI](https://doi.org/10.1038/s41586-024-08314-y) · [Pr
 | MACS | Called CXXC1 and MED12 ChIP-seq peaks with MACS2 2.2.6 callpeak at q-value 0.05 on pooled AAVS1-knockout donor BAMs; used input samples for CXXC1 background and MED12-knockout samples for high-confidence MED12 background. | Methods / ChIP–seq analysis |
 | MaxQuant | Mass-spectrometry proteomic identification and quantification. | Methods / Mass spectrometry |
 | MSstats | Statistical proteomic differential analysis. | Methods / Mass spectrometry analysis |
-| MultiQC | Aggregation of QC reports. | Methods / Bulk RNA-seq analysis |
+| MultiQC | The authors generated per-sample quality metrics using FastQC 0.11.9, RSeQC 3.0.1 and MultiQC 1.9 in their bulk RNA-seq analysis. The Methods distinguish this quality-control stage from count generation and differential-expression testing. | Methods / Bulk RNA-seq analysis |
 | nf-core | Reusable sequencing analysis pipelines. | Methods / ChIP–seq analysis |
 | RSeQC | The authors generated sample QC metrics with RSeQC 3.0.1 alongside FastQC and MultiQC after UMI deduplication of human T-cell RNA alignments. | Methods / Bulk RNA-seq analysis |
 | rtracklayer | Imported spike-in-scaled RNA polymerase II CTD BigWigs for pausing analysis and read scaled tracks for visualization with ggplot2. | Methods / Polymerase pausing analysis |
@@ -2738,7 +2752,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06821-y) · [Pr
 | limma | Linear modelling and empirical-Bayes differential analysis. | Methods / MS-based quantitative analyses of parasite proteomes and AP2 interactomes / Statistical analyses |
 | MACS | Called Toxoplasma ChIP-enriched peaks with MACS v2.2 at raw P-value 1e-4 and used generated bedGraph coverage for visualization. A separate nf-core ATAC analysis used broad MACS2 peaks before counts and differential analysis. | Methods / ChIP coupled with Illumina sequencing / Library preparation, sequencing and data analysis (Arraystar) |
 | minimap2 | Mapped ONT direct-RNA reads using minimap2 before SAMtools conversion/sorting in the Toxoplasma study. | Methods / Nanopore direct RNA-seq |
-| MultiQC | Aggregation of QC reports. | Methods / RNA-seq and sequence alignment |
+| MultiQC | The authors cite FastQC and MultiQC together for assessing raw read quality. | Methods / RNA-seq and sequence alignment |
 | nf-core | Reusable sequencing analysis pipelines. | Methods / ChIP coupled with Illumina sequencing / Library preparation, sequencing and data analysis (Arraystar) |
 | Picard | Attributed duplicate processing and merged BAMs to Picard within an nf-core workflow. | Methods / ATAC–seq |
 | SAMtools | The methods describe conversion of SAM alignments to BAM and sorting, naming 1.4 and 1.4.1 in the same paragraph. | Methods / Nanopore direct RNA-seq |
@@ -2873,7 +2887,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06818-7) · [Pr
 | Hail | Used Hail Batch with GNU Parallel for large-scale cloud parallelization of the modified RCTD cell-type mapping workflow, reaching thousands of cores. | Methods / Brain preparation / Cell type mapping into the Slide-seq dataset with RCTD / Changes to RCTD for parallelizable throughput |
 | Leiden | Warm-started a Constant Potts Model resolution sweep on shared-neighbor graphs during recursive clustering of mouse brain nuclei. Also clustered a separate quality-control network. | Methods / Brain preparation / Clustering of snRNA-seq data / Leiden clustering |
 | MAGMA | Used MAGMA1.10 with a10kb annotation window and GRCh37/1000Genomes to produce gene z-scores, then selected top1000 genes for scDRS after human-to-mouse orthologue conversion; reused precomputed scores for many traits. | Methods / Brain preparation / Heritability enrichment with scDRS |
-| RCTD | Spatial cell-type deconvolution. | Methods / Brain preparation / Cell type mapping into the Slide-seq dataset with RCTD |
+| RCTD | The authors matched regional snRNA-seq reference clusters to Slide-seq beads in doublet models. They changed the optimizer to OSQP, rewrote computational loops in Rcpp, added ridge-based candidate selection, and changed how candidate pairs and assignment confidence were evaluated. They used regional references and gene sets for the large atlas. | Methods / Brain preparation / Cell type mapping into the Slide-seq dataset with RCTD |
 | Scanpy | Used for exploratory representation. | Methods / Brain preparation / Clustering of snRNA-seq data / Visualization of clusters |
 | scDRS | Used scDRS1.0.2 with reported default settings to investigate GWAS-trait enrichment in snRNA-seq cell types, computing cell-level disease associations against control-gene-score distributions. | Methods / Brain preparation / Heritability enrichment with scDRS |
 | Seurat | Used for cell clustering. | Methods / Brain preparation / Clustering of snRNA-seq data / Quality control of clusters |
@@ -4101,7 +4115,7 @@ Nature Genetics · 2026-09-08 · [DOI](https://doi.org/10.1038/s41588-026-02737-
 | Harmony | Samples were merged, scaled and integrated within each sex group using Harmony 1.2.1. Fifteen corrected PCs were used for embedding and clustering. | Methods / Tissue-pattern identification in high-resolution spatial transcriptomics data |
 | Monocle | Constructed trajectories on selected transition regions with monocle3 1.3.3 learn_graph, varying ncenter across 130/140/150 and minimal_branch_len across 15/20, with close_loop=FALSE; ordered from a terminal node in the assumed transition direction. | Methods / Transition and velocity analysis |
 | Numbat | Single-cell copy-number inference. | Methods / Somatic CNV analysis |
-| RCTD | Spatial cell-type deconvolution. | Methods / Analysis of low-resolution Visium spatial transcriptomics data |
+| RCTD | The authors used spacexr 2.2.1 in full mode to estimate cell-type proportions for low-resolution Visium spots and derive expected cell-type-specific expression. In high-resolution tissue they used doublet mode on segmented cells above 100 UMIs, then refined their annotations with progressively finer reference labels. The three human samples were analyzed independently. | Methods / Analysis of low-resolution Visium spatial transcriptomics data |
 | sctransform | Applied SCTransform to RCTD-derived cell-type expression estimates, including summed adrenocortical/mesenchymal estimates and a spot-total filter of at least 1500. | Methods / Analysis of low-resolution Visium spatial transcriptomics data |
 | scVelo | RNA velocity analysis. | Methods / Transition and velocity analysis |
 | Seurat | Single-cell QC, normalization, integration, clustering or annotation. | Methods / High-resolution spatial transcriptomics (Stereo-seq) of human adrenal glands |
@@ -4572,7 +4586,7 @@ Nature Genetics · 2026-08-17 · [DOI](https://doi.org/10.1038/s41588-026-02705-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | AlphaMissense | Compared AlphaMissense-based rare variant polygenic scores with RareEffect, PrimateAI-3D and DeepRVAT in the UK Biobank exome analysis. | Methods / Rare variant PRS calculation |
-| DeepRVAT | Deep-learning rare-variant association. | Methods / Rare variant PRS calculation |
+| DeepRVAT | The RareEffect study benchmarked DeepRVAT by selecting genes through its discovery pipeline and averaging scores from its 30 pretrained models using 34 annotations. Supplementary Note 2 describes three cholesterol phenotypes. The authors estimated DeepRVAT gene weights in 133,125 UK Biobank 200K participants, and evaluated methods on a common 33,125-person test set. | Methods / Rare variant PRS calculation |
 | PRS-CS | Used PRS-CS as an alternative method for the common-variant PRS component when comparing and combining it with separately estimated rare-variant scores. | Methods / Rare variant PRS calculation |
 | SAIGE | Used the SAIGE step1 average-information null-GLMM fitting approach and SAIGE two-sided single-variant score-test P values in the RareEffect analyses. | Methods / Fitting the null generalized mixed model (step 1) |
 | SAIGE-GENE | Used SAIGE-GENE+ gene-level P values for burden/SKAT-O comparisons and selection of genes for rare-variant PRS;the training-set selection used P<2.5e-6,or the top ten genes when fewer passed. | Methods / Rare variant PRS calculation |
@@ -4811,7 +4825,7 @@ Nature Genetics · 2024-09-25 · [DOI](https://doi.org/10.1038/s41588-024-01919-
 | AlphaMissense | Used AlphaMissense as one of 34 annotations supplied to DeepRVAT for UK Biobank exome variants. Separately compared phenotype predictions with a rare-variant model based on AlphaMissense alone. | Results / DeepRVAT improves RVAT yield and replication in UKBB |
 | BCFtools | Used 1.10.2 on UK Biobank exome pVCFs, applying SNP/indel-specific depth and allelic-balance requirements, missingness and HWE filters, and a cohort-wide coverage criterion. | Methods / UKBB WES data / Variant data and quality control (QC) |
 | CADD | Variant deleteriousness annotation. | Methods / Variant annotations / MAF thresholds |
-| DeepRVAT | Deep-learning rare-variant association. | Methods / DeepRVAT model / Hyperparameters and software |
+| DeepRVAT | The method developers trained on annotated sets of rare exome variants per person and gene. Their cross-validation used five folds and six models per fold. The ensemble produced gene impairment scores for 307,560 additional UK Biobank participants. They tested scores with SEAK or REGENIE, and separately evaluated whether adding rare-variant scores improved common-variant phenotype predictions. | Methods / DeepRVAT model / Hyperparameters and software |
 | PLINK | Used for genotype quality control; LD-based variant selection; genetic association analysis. | Methods / Conditional association tests |
 | PolyPhen-2 | Used PolyPhen2 as a DeepRVAT input. For the STAAR comparator, a disruptive missense variant required a probably damaging PolyPhen2 call together with a deleterious SIFT call. | Methods / Alternative RVAT methods / STAAR |
 | REGENIE | Compared REGENIE burden and SKAT tests using missense and pLoF masks. Burden used the maximum alternate-allele count across sites; approximate Firth applied below P=0.01 and SKAT used Beta(MAF;1,25) weights. | Methods / Alternative RVAT methods / REGENIE |

@@ -1,0 +1,101 @@
+{
+  "checked_papers": 250,
+  "roles": {
+    "rctd": {
+      "P055": {
+        "role": "Assign mouse brain single-nucleus clusters to Slide-seq beads with a modified RCTD algorithm",
+        "use_summary": "The authors matched regional snRNA-seq reference clusters to Slide-seq beads in doublet models. They changed the optimizer to OSQP, rewrote computational loops in Rcpp, added ridge-based candidate selection, and changed how candidate pairs and assignment confidence were evaluated. They used regional references and gene sets for the large atlas.",
+        "scope": "The authors mapped 1,937 clusters across more than 1.7 million beads. A standard spacexr run does not establish equivalence to the modified solver, candidate filtering or confidence scores.",
+        "version_reported": null,
+        "source_code": "https://github.com/MacoskoLab/brain-atlas",
+        "analysis_modes": [
+          "modified doublet"
+        ],
+        "pmcid": "PMC10719111",
+        "doi": "10.1038/s41586-023-06818-7",
+        "xml_sha256": "d8fcd4d6b75d84050aeb06ece62bd18c715d5a71b2e5cd291bb5e75afcd05fa6",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 4,
+            "section": "Transcriptional diversity and cell type representation across neuroanatomical structures",
+            "paragraph_sha256": "3907d25202d555445228aaca02f46866a6a8a446af8eb20036d488998e784e5a",
+            "matched_text": "RCTD"
+          },
+          {
+            "paragraph_index": 62,
+            "section": "Methods / Brain preparation / Cell type mapping into the Slide-seq dataset with RCTD",
+            "paragraph_sha256": "11c0a740e27c54713343ccb912687ad70f50c32a2451f52bcee3cd0ebae0d6d7",
+            "matched_text": "RCTD"
+          },
+          {
+            "paragraph_index": 63,
+            "section": "Methods / Brain preparation / Cell type mapping into the Slide-seq dataset with RCTD",
+            "paragraph_sha256": "29b219ab83786be45b59fd4124b875531fb615f6cd7c64fb1587604a27405f05",
+            "matched_text": "RCTD"
+          },
+          {
+            "paragraph_index": 64,
+            "section": "Methods / Brain preparation / Cell type mapping into the Slide-seq dataset with RCTD / Changes to RCTD for parallelizable throughput",
+            "paragraph_sha256": "aba47615b56e6e471a3f6b9bfaca904b1e8525fca483e2025e33495d66ed930d",
+            "matched_text": "RCTD"
+          },
+          {
+            "paragraph_index": 65,
+            "section": "Methods / Brain preparation / Cell type mapping into the Slide-seq dataset with RCTD / Changes to RCTD for cell type prefiltering",
+            "paragraph_sha256": "299bc59b33e68c72517c2026141df6feb14b1c9b22ef3e39cfca58276f497d5c",
+            "matched_text": "RCTD"
+          },
+          {
+            "paragraph_index": 66,
+            "section": "Methods / Brain preparation / Cell type mapping into the Slide-seq dataset with RCTD / Changes to RCTD for cell type prefiltering",
+            "paragraph_sha256": "a5478690da1f294f360d686bc37f3a86860f37e9e6e1d095149b24e535ec8955",
+            "matched_text": "RCTD"
+          },
+          {
+            "paragraph_index": 67,
+            "section": "Methods / Brain preparation / Cell type mapping into the Slide-seq dataset with RCTD / Changes to RCTD for decomposition assignment",
+            "paragraph_sha256": "3cb3538ae3a38ea47c55975001e0dd147211879e9bf030dd3198b87c76f84473",
+            "matched_text": "RCTD"
+          },
+          {
+            "paragraph_index": 70,
+            "section": "Methods / Brain preparation / Cell type mapping into the Slide-seq dataset with RCTD / Running RCTD on per-region puck subsets",
+            "paragraph_sha256": "d76619fa6021c80506a23212a40fa5e9cae102d4ee033a07c91bd5ee3c9fb57c",
+            "matched_text": "RCTD"
+          }
+        ],
+        "review_disposition": "direct"
+      },
+      "P117": {
+        "role": "Decompose Visium spots and iteratively annotate segmented high-resolution adrenal cells",
+        "use_summary": "The authors used spacexr 2.2.1 in full mode to estimate cell-type proportions for low-resolution Visium spots and derive expected cell-type-specific expression. In high-resolution tissue they used doublet mode on segmented cells above 100 UMIs, then refined their annotations with progressively finer reference labels. The three human samples were analyzed independently.",
+        "scope": "The low-resolution proportions, subsequent expression calculation and high-resolution classifications are distinct outputs. The authors pooled mouse samples on one slide for the platform-effect estimate.",
+        "version_reported": "2.2.1",
+        "source_code": "https://github.com/artem-artemov/adrenal",
+        "analysis_modes": [
+          "full",
+          "doublet"
+        ],
+        "pmcid": "PMC13553300",
+        "doi": "10.1038/s41588-026-02737-1",
+        "xml_sha256": "e4853ce47676f59ccb1964304954bffadbc36e267dfb8fcb54030f8de728b91a",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 67,
+            "section": "Methods / Analysis of low-resolution Visium spatial transcriptomics data",
+            "paragraph_sha256": "93ef4410c6c475138735342ce60f227e43f015dd60875e49b274b35d992f5bad",
+            "matched_text": "RCTD"
+          },
+          {
+            "paragraph_index": 75,
+            "section": "Methods / Cell-type annotation in high-resolution spatial transcriptomics data",
+            "paragraph_sha256": "9033315c524de5e565577f7a739f1e4c3bcbf7b8f0a24bb9384fce84bd369e03",
+            "matched_text": "RCTD"
+          }
+        ],
+        "review_disposition": "direct",
+        "version_evidence": "Both Methods passages contain v2.2.1 followed by a superscript reference to citation 69."
+      }
+    }
+  }
+}
