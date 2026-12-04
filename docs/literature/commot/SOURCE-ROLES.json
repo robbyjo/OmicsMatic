@@ -69,7 +69,7 @@
             "NRG",
             "PTN"
           ],
-          "role": "Published ordinal bars and example direction fields. Section-to-panel identity and original numerical rank aggregation remain unresolved.",
+          "role": "Published recipient and pathway rankings and example direction fields. The printed maps support specimen assignments by morphology and deposited cell-type patterns. Figure 7b specimen selection and numerical score aggregation remain unresolved.",
           "panel_7b_graphical_estimates": {
             "source_pdf": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13649600.1/PMC13649600.1.pdf",
             "pdf_sha256": "dbd03d2e22051097ca4765b1a39a71a6df86e6cd5bc74139faa647b1abe38a30",
@@ -145,7 +145,90 @@
               522
             ]
           },
-          "panel_7c_publication_coordinates": "The arrows and colored tissue are embedded together as raster graphics. A numeric spot-to-arrow coordinate map is unavailable in this artwork."
+          "panel_7c_publication_coordinates": "The arrows and colored tissue are embedded together as raster graphics. A numeric spot-to-arrow coordinate map is unavailable in this artwork.",
+          "panel_7c_specimen_evidence": {
+            "source_pdf_sha256": "dbd03d2e22051097ca4765b1a39a71a6df86e6cd5bc74139faa647b1abe38a30",
+            "pdf_page_one_based": 12,
+            "comparison_report": "FIGURE-7C-OUTLINES.json",
+            "verifier": "tools/literature/commot/check_section_outlines.py",
+            "tested_sections": [
+              "A02993E1",
+              "A02989E1",
+              "A02994D6",
+              "A02994E6",
+              "C01939A4",
+              "C01939A5",
+              "C01939A6",
+              "C01939B2"
+            ],
+            "deposited_sections_index": "https://adameykolab.hifo.meduniwien.ac.at/cellxgene/filecrawl.html",
+            "raw_stereo_data": "https://doi.org/10.5061/dryad.7m0cfxq8t",
+            "overlay_code": "https://github.com/TBouderlique/human_face_development/blob/ea1a5fcc81495d889c3d4252f62d658ce53df0b2/spatial/stereoseq/05_cmt_sig_overlaid_on_cts/plt_commot_signals_overlaid_on_celltypes.py#L287-L346",
+            "code_archive": "https://doi.org/10.5281/zenodo.21825224",
+            "data_read": {
+              "selection": "Observation identifiers and category labels from eight H5AD files, with HDF5 metadata and neighboring bytes in fetched chunks. The source operator read no expression matrices.",
+              "distinct_ranges": 51,
+              "distinct_range_bytes_excluding_eight_8_byte_probes": 50807808,
+              "range_receipts": "FIGURE-7C-OUTLINES.json records source URLs, file lengths, ETags, inclusive byte endpoints, per-range SHA-256, and ordered ID and label SHA-256 for every section."
+            },
+            "candidate_by_printed_panel": {
+              "NRG": {
+                "section": "C01939B2",
+                "spot_count": 40879,
+                "section_url": "https://adameykolab.hifo.meduniwien.ac.at/cellxgene/download/2026_Erickson_Gerstein_Galimullina/StereoSeq/C01939B2.h5ad",
+                "spot_ids_lf_joined_utf8_sha256": "54d2958fa10833ea56169da35efebf3ef8a00c27eedab9b64526a702672705d3",
+                "range_bytes_excluding_probe": 7123692,
+                "rigid_iou": [
+                  0.94706,
+                  0.96782
+                ],
+                "affine_iou": [
+                  0.96255,
+                  0.97041
+                ],
+                "closest_competing_affine_section": "A02989E1",
+                "competitor_affine_iou": [
+                  0.8652,
+                  0.87322
+                ],
+                "color_eligible_tiles": 171,
+                "colors_with_sufficient_support": {
+                  "osteogenic": 0.56878,
+                  "mesenchyme": 0.7583
+                }
+              },
+              "PTN": {
+                "section": "C01939A4",
+                "spot_count": 41442,
+                "section_url": "https://adameykolab.hifo.meduniwien.ac.at/cellxgene/download/2026_Erickson_Gerstein_Galimullina/StereoSeq/C01939A4.h5ad",
+                "spot_ids_lf_joined_utf8_sha256": "ecd063f70e8c0822cdb3d9eb856a54e9b910670715cd9ac9630eb6d29344257c",
+                "range_bytes_excluding_probe": 6983480,
+                "rigid_iou": [
+                  0.77076,
+                  0.80182
+                ],
+                "affine_iou": [
+                  0.82697,
+                  0.85748
+                ],
+                "closest_competing_affine_section": "C01939B2",
+                "competitor_affine_iou": [
+                  0.73934,
+                  0.77616
+                ],
+                "color_eligible_tiles": 151,
+                "colors_with_sufficient_support": {
+                  "neruons": 0.95328,
+                  "osteogenic": 0.6535,
+                  "chondrocytes": 0.69501,
+                  "mesenchyme": 0.33136
+                }
+              }
+            },
+            "evidence_status": "Image-based specimen inference. No explicit sample key is provided. Multiple ink thresholds and a held-out cell-type/color comparison support the assignments; rendering and crop differences remain. No arrow coordinates or numeric transport outputs were recovered from the artwork.",
+            "figure_7b_specimen_assignment": null,
+            "figure_7b_scope": "The printed recipient and pathway ranks and graphical score estimates are recoverable, but the contributing section(s), pooling and numerical denominator remain unresolved."
+          }
         },
         "direction_field_example": {
           "k": 5,

@@ -6,14 +6,14 @@ from pathlib import Path
 import re
 import subprocess
 
-import missense_predictors_catalog as previous
+import variant_annotation_studies_catalog as previous
 from catalog_count_invariants import validate
 from illumina_study_catalog import update_checksums, verify_roles
 from majiq_catalog import encode, read
 from paper_role_publication import publish_review_views, require, update_outputs
 
 ROOT, META, DATA, SUMS = previous.ROOT, previous.META, previous.DATA, previous.SUMS
-BASE = "bfdff32f3b294383c8c5571d27236af53af37473"
+BASE = "c55ea385836cc2febff27a065c3e7b66c5e580f7"
 DIR = "docs/literature/commot/"
 REGISTRY = DIR + "REGISTRY.json"
 SOURCE = DIR + "SOURCE-ROLES.json"
@@ -92,8 +92,8 @@ def transition(cache):
     require(validate(papers, tools, summary, ledger, registry) == totals(), "Final catalog counts differ")
     after = {p: encode(v) for p, v in zip([*META[:3], META[7], REGISTRY], [papers, tools, summary, ledger, registry])}
     notice = ("COMMOT spatial signaling in human tissue",
-              "250 papers · 266 validated tool families (53 native, 213 upstream) · 2,651 reviewed observations · 165 pending observations · 195 missing labels",
-              SCOPE, ACTION, "commot.md", "commot-notice", "missense-predictors-notice")
+              "250 papers · 266 validated tool families (53 native, 213 upstream) · 2,681 reviewed observations · 141 pending observations · 195 missing labels",
+              SCOPE, ACTION, "commot.md", "commot-notice", "variant-annotation-notice")
     after.update(publish_review_views(before, META, papers, tools, summary, [(tool, rendered)], None, notice))
     update_checksums(before, after)
     return before, after
