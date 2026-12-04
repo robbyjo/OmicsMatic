@@ -24,3 +24,22 @@ P091 evaluated REVEL for FGFR variants and named SIFT and PolyPhen while explain
 Use `variant-db` and `variant-annotate` with a pinned local annotation table, or request score and prediction together in the existing VEP adapter by setting both `sift` and `polyphen` to `b` for a supported human cache. The qualified Ensembl 105 GRCh38 cache reports SIFT 5.2.2 and PolyPhen 2.2.2. The reviewed articles give no explicit patch release for the predictors themselves. [Variant annotation commands](vignettes/variant-followup.md) · [VEP runtime, options and cache editions](vep-tools.md)
 
 **Warnings and required actions.** Keep genome build, REF and ALT alleles, transcript, predictor model, confidence and annotation release with each score. For P127 and P152, obtain both HDIV and HVAR annotations before counting the five votes. For P192, retain both transcript rows. Leave an unavailable score missing. For an unavailable VEP runtime or cache, follow the named prerequisite in the run's `WARNINGS.md` and repeat the analysis in a fresh output directory. This catalog review establishes how researchers used scores. Historical cohort reruns and fresh standalone SIFT or PolyPhen model predictions remain unverified. [VEP status and recovery](vep-tools.md)
+
+## Checks against the published score tables
+
+The existing OmicsMatic 0.4.1 `variant-db` and `variant-annotate` commands were tested against the original supplementary workbooks. Each lookup had to return every reported annotation for each queried allele, including repeated rows. Each study also had a control with an alternate allele absent from its table. [Recorded inputs, checksums and results](literature/missense-predictors/LOOKUP.json) · [Replay script](../tools/literature/missense_predictors_lookup.py)
+
+| Published Table S3 | What the lookup recovered |
+| --- | --- |
+| P222 · PRKCI | All 73 rows for 49 GRCh38 alleles on transcript NM_002740.6 agreed field by field. The lookup preserved SIFT, PolyPhen and AlphaMissense scores and the AlphaMissense class. The sheet contains three missing SIFT values, three missing PolyPhen values and four missing AlphaMissense scores. The absent alternate allele returned `not_found`. [PRKCI Table S3](https://pmc-oa-opendata.s3.amazonaws.com/PMC12510259.2/mmc2.xlsx) |
+| P180 · MEFV | The worksheet contains 1,878 observations of 171 distinct reported alleles and intervals. Java returned all 31 score-bearing rows for nine SNVs, with the original confidence labels intact. These include the novel C>G substitution with SIFT 0 and PolyPhen 0.998 at GRCh38 chr16:3256389. A different alternate allele at that position returned `not_found`. All eight named scored alleles matched Ensembl's GRCh38 coordinates and alleles. The paper used GRCh38 for medical genomics and hs37d5 for a separate population analysis. [MEFV Table S3](https://pmc-oa-opendata.s3.amazonaws.com/PMC11739871.1/mmc4.xlsx) · [Study methods](https://doi.org/10.1016/j.ajhg.2024.10.022) |
+
+The two reusable reference tables contain distinct allele annotations. The private GCS manifest records the exact object generation, size, checksum and restore command for each. [Reference recovery](literature/missense-predictors/REFERENCE-GCS.json)
+
+**Interpretation limits.** The MEFV worksheet lacks both scores for 1,847 rows. Its published interval and dash-style indel representations are retained in the variant-only reference table. Use the nine scored SNVs for the verified lookup. The paper's genome-wide counts require its genome-wide annotations. For PRKCI, the verification covers the score cells and their multiplicities. The predictor voting thresholds and functional assay outcomes were outside this lookup check.
+
+To replay the check with Python 3.9 or later and `openpyxl`, supply a packaged JAR and a new output directory. The script reads the source workbooks in memory, verifies their SHA-256 digests, and queries the Ensembl variation service for the GRCh38 and GRCh37 coordinate checks.
+
+```sh
+python tools/literature/missense_predictors_lookup.py --jar /path/to/omicsmatic.jar --work /path/to/new-directory
+```

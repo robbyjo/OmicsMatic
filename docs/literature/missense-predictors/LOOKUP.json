@@ -1,0 +1,112 @@
+{
+  "runtime": {
+    "jar_sha256": "779c429e313e195c11445ecae01be8c2a04c094d5d28e277b0ef089705634471",
+    "lookup_class_sha256": "754357da12877d199fc16e8ce2d077429d6bfb77781ceb5c83eb98b507736489",
+    "version": "0.4.1",
+    "recorded_source_commit": "ba8c337e3e5ed01be87d47da86f6f0f8d565fde6",
+    "build_record": "docs/literature/glimpse-workflow-validation/QUALIFICATION.json"
+  },
+  "P222": {
+    "queried_present_alleles": 49,
+    "annotated_rows": 73,
+    "differing_annotation_rows": 0,
+    "absent_control": "GRCh38:3:170235295:A:T",
+    "absent_control_status": "not_found",
+    "doi": "10.1016/j.ajhg.2025.08.008",
+    "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12510259.2/mmc2.xlsx",
+    "sha256": "efeab51a8bc95d8391ed9d94ead52320ce7640ebe6f66da735c180e595d0add1",
+    "bytes": 33573,
+    "source_rows": 73,
+    "transcript": "NM_002740.6",
+    "reference": "P222-PRKCI-GRCh38.tsv",
+    "rows_missing_sift": 3,
+    "rows_missing_polyphen": 3,
+    "rows_missing_alphamissense": 4,
+    "raw_missing_marker": "-",
+    "reference_sha256": "60ad7c781e808f61f95fc2198af44345664b7a1d6a57abc042cd2e19e085f3b4"
+  },
+  "P180": {
+    "queried_present_alleles": 9,
+    "annotated_rows": 31,
+    "differing_annotation_rows": 0,
+    "absent_control": "GRCh38:16:3256389:C:T",
+    "absent_control_status": "not_found",
+    "doi": "10.1016/j.ajhg.2024.10.022",
+    "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11739871.1/mmc4.xlsx",
+    "sha256": "e9efdac4dbd547d80d9faa3b8eb1257a1400562611935af7d57c2e3ecfd677c9",
+    "bytes": 108596,
+    "source_rows": 1878,
+    "source_unique_interval_alleles": 171,
+    "rows_without_either_score": 1847,
+    "publicly_reported_novel_score_record": [
+      "GRCh38",
+      "16",
+      "3256389",
+      "C",
+      "G",
+      "novel",
+      "deleterious(0)",
+      "probably_damaging(0.998)"
+    ],
+    "assembly_evidence": {
+      "GRCh37": {
+        "rs61752717": {
+          "position": 3293407,
+          "alleles": "T/A/C",
+          "source": "https://grch37.rest.ensembl.org/variation/human/rs61752717?content-type=application/json"
+        },
+        "rs3743930": {
+          "position": 3304626,
+          "alleles": "C/A/G/T",
+          "source": "https://grch37.rest.ensembl.org/variation/human/rs3743930?content-type=application/json"
+        }
+      },
+      "GRCh38": {
+        "rs11466018": {
+          "position": 3254739,
+          "alleles": "A/G",
+          "source": "https://rest.ensembl.org/variation/human/rs11466018?content-type=application/json"
+        },
+        "rs11466023": {
+          "position": 3249586,
+          "alleles": "G/A/T",
+          "source": "https://rest.ensembl.org/variation/human/rs11466023?content-type=application/json"
+        },
+        "rs11466024": {
+          "position": 3249468,
+          "alleles": "C/A/T",
+          "source": "https://rest.ensembl.org/variation/human/rs11466024?content-type=application/json"
+        },
+        "rs224222": {
+          "position": 3254463,
+          "alleles": "C/T",
+          "source": "https://rest.ensembl.org/variation/human/rs224222?content-type=application/json"
+        },
+        "rs28940579": {
+          "position": 3243310,
+          "alleles": "A/G/T",
+          "source": "https://rest.ensembl.org/variation/human/rs28940579?content-type=application/json"
+        },
+        "rs28940580": {
+          "position": 3243447,
+          "alleles": "C/A/G/T",
+          "source": "https://rest.ensembl.org/variation/human/rs28940580?content-type=application/json"
+        },
+        "rs3743930": {
+          "position": 3254626,
+          "alleles": "C/A/G/T",
+          "source": "https://rest.ensembl.org/variation/human/rs3743930?content-type=application/json"
+        },
+        "rs61752717": {
+          "position": 3243407,
+          "alleles": "T/A/C",
+          "source": "https://rest.ensembl.org/variation/human/rs61752717?content-type=application/json"
+        }
+      }
+    },
+    "assembly_basis": "The medical-genomics methods specify GRCh38. All eight named scored alleles match GRCh38. Two GRCh37 controls differ. Table S3 does not label its coordinate assembly.",
+    "scope": "Lookup covers all score-bearing SNV rows. The full interval projection retains the worksheet's unpadded indels. Rows without either score are excluded from this Java comparison. Genome-wide damaging counts are outside the MEFV table.",
+    "reference": "P180-MEFV-reported.tsv",
+    "reference_sha256": "c07ed5a30be963ab95926faead68a6eb50f3ba5694e2ae8a24b597e601de2807"
+  }
+}
