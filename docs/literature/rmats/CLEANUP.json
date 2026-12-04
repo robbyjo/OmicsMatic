@@ -1,0 +1,68 @@
+{
+  "feature": "rMATS-Turbo 4.1.2 differential splicing",
+  "published_commit": "1e36f555273c1c147b3b66bf509c3250bee1a885",
+  "windows": {
+    "removed": "D:\\projects\\JLinAlg\\build\\fu-1\\build\\rmats-validation",
+    "children": [
+      "cache",
+      "isolated.gradle",
+      "linux-qualification.json",
+      "project"
+    ],
+    "regular_files": 14028,
+    "logical_bytes": 733450053,
+    "free_before": 3591685300224,
+    "free_after": 3592445136896,
+    "free_change": 759836672,
+    "process_reparse_git_and_file_stability_checks": true
+  },
+  "linux": {
+    "removed": "/tmp/omicsmatic-rmats-qualification",
+    "children": [
+      "REFERENCE-GCS.json",
+      "bin",
+      "checks",
+      "checks-complete",
+      "direct",
+      "direct1",
+      "install.log",
+      "linux-64.lock",
+      "mamba",
+      "micromamba.tar.bz2",
+      "omicsmatic.jar",
+      "public_reference.py",
+      "qualify.py",
+      "reference",
+      "rmats-human-bams-and-p027-tables.tar.gz",
+      "runtime.lock"
+    ],
+    "entries": 13470,
+    "free_before": 1869145559040,
+    "free_after": 1870781870080,
+    "free_change": 1636311040,
+    "ownership_process_git_and_stability_checks": true,
+    "public_reference_generation": "1796354619624654",
+    "public_reference_sha256": "b8e478eb1a377e09603b4e8ddf95b1654ae2bc6c256a6cd007aa7e04c725b609",
+    "full_generation_readback": true,
+    "archive_members_verified": 19,
+    "runtime_links_into_scratch": 0,
+    "symlinks_removed_without_following": 1443,
+    "logical_file_bytes": 1868100964
+  },
+  "total_measured_free_change_bytes": 2396147712,
+  "preserved": {
+    "outer_checkout": "653afaa99f6a64b59206791aea20592a89e90729",
+    "existing_tracked_changes": 45,
+    "protected_files": 4,
+    "worktrees_preserved": true,
+    "merge_state_clear": true,
+    "private_runtime": "$HOME/.local/opt/omicsmatic/rmats/4.1.2",
+    "runtime_version_after_cleanup": "v4.1.2",
+    "runtime_package_count": 54
+  },
+  "recovery": {
+    "reference": "Restore the exact object generation recorded in REFERENCE-GCS.json. The 19 archive members were independently verified.",
+    "runtime": "Reinstall from linux-64.lock under the upstream academic research terms.",
+    "software": "Rebuild executableJar from the published commit. tools/literature/rmats/qualify.py reruns the direct and packaged comparisons."
+  }
+}

@@ -4,6 +4,8 @@ The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJ
 
 rMATS 4.1.2 now fits independent-group differential splicing models from BAMs. On four public human samples, all 36 original output files matched a separate direct run. The P027 paper deposited all ten statistical tables in GSE288885. Applying its raw P and absolute delta PSI thresholds selected 374 of 8,375 JC rows and 420 of 8,391 JCEC rows. P190 discusses compatibility with MAJIQTL. Its rMATS mention supplies no evidence of execution. [Commands and warnings](../rmats-fit.md) · [Study roles](rmats/SOURCE-ROLES.json) · [Qualification](rmats/QUALIFICATION.json)
 
+rMATS cleanup recovered 2.23 GiB across Windows and Linux. The pinned reference was read back in full, and the private 4.1.2 runtime passed its version check after cleanup. [Cleanup receipt](rmats/CLEANUP.json)
+
 EasyQC 23.8 now supports GWAS variant filtering and allele harmonization for P150 and cohort diagnostics for P162. In two 900-variant public GWAS slices, each required 236 allele swaps. Every retained beta, allele frequency, Wald statistic and cohort median-SE check agreed with an independent calculation. The source cohorts, the P162 reference and its hypothyroidism positive-control list remain outstanding for study-level reproduction. [Commands and warnings](../easyqc.md) · [Study roles](easyqc/SOURCE-ROLES.json) · [Qualification](easyqc/QUALIFICATION.json)
 
 EasyQC cleanup recovered 739.9 MiB across Windows and Linux. The private R installation loaded after cleanup, and the reference archive was read back from its pinned GCS generation. [Cleanup receipt](easyqc/CLEANUP.json)
