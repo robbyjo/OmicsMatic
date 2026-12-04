@@ -1,6 +1,8 @@
 # Omics toolbox handover, 2026-12-04
 
-The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **269 tool families** have validated operations, including 55 native Java families and 214 upstream integrations. Of 2,823 paper–tool observations, 2,718 have individually reviewed sources and 105 await review. The inventory lists 483 named tools, including 193 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](gsva/REGISTRY.json)
+The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **269 tool families** have validated operations, including 55 native Java families and 214 upstream integrations. Of 2,823 paper–tool observations, 2,720 have individually reviewed sources and 103 await review. The inventory lists 483 named tools, including 193 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](gsva/REGISTRY.json)
+
+**inferCNV paper review.** The melanoma and dup15q studies use distinct package versions and reference groups. For the cortical study, the reported six-state HMM requires an explicit option beyond the documented package defaults. Its original supplementary heatmap is available for independent comparison. [Study roles and evidence](../infercnv-studies.md)
 
 GSVA now supports both the historical and modern R interfaces. In the T-cell study, the original and packaged commands reproduced all 12 published scores to nine decimal places using the reported 797-gene signature. In the liver study, all 134 scores matched between the project command and original GSVA 2.6.15 on reconstructed inputs. The published liver heatmap lacks its complete numerical table and condition ordering. GSVA was already counted for its native raw ssGSEA operation. [Four studies and source comparisons](../gsva-studies.md) · [Command and runtime requirements](../gsva-score.md)
 

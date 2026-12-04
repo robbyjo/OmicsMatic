@@ -50960,6 +50960,40 @@
         "record": "docs/literature/corto/SOURCE-ROLES.json",
         "attribution": "study methods"
       }
+    },
+    {
+      "pmcid": "PMC10764288",
+      "doi": "10.1038/s41586-023-06837-4",
+      "tool_id": "infercnv",
+      "analysis_role": "Infer large-scale copy-number alterations from human melanoma nucleus expression",
+      "use_summary": "The authors ran inferCNV 1.3.3 on two expression assays separately: conventional Slide-tags snRNA-seq and the RNA component of 10x multiome. They extracted CellBender-corrected counts from annotated Seurat objects, selected all non-tumour cells as references and compared two spatially separated tumour clusters. The inferred chromosome 6 difference appears in Fig. 4d (multiome) and Extended Data Fig. 8f (snRNA-seq).",
+      "implementation_scope_note": "The two RNA-based analyses use all non-tumour reference nuclei; the heatmaps display a representative subset. Spatial mapping, ATAC accessibility, TCR and differential-expression analysis are separate operations. The reported clone distinction is an inference from expression.",
+      "evidence_paragraph_sha256": "034a81b5831bfba4ee59a73ae2c0aa0bbbea36e4d03860642011afd29cdfd111",
+      "evidence_paragraph_index": 76,
+      "evidence_section": "Methods / Melanoma analysis / Inferring CNV",
+      "matched_text": "InferCNV",
+      "version_reported_near_name": "1.3.3",
+      "source_role_qualification": {
+        "record": "docs/literature/infercnv/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      }
+    },
+    {
+      "pmcid": "PMC11339625",
+      "doi": "10.1016/j.ajhg.2024.07.002",
+      "tool_id": "infercnv",
+      "analysis_role": "Examine expression heterogeneity across the germline dup15q region in human frontal cortical nuclei",
+      "use_summary": "The authors applied inferCNV 1.14.2 to single-nucleus RNA expression. They report more high-dosage six-state HMM calls in dup15q than in non-dup15q ASD nuclei (chi-square P < 0.001). Supplementary Fig. S5A shows a distinct comparison of relative expression in controls and dup15q. The caption places controls above the grey divider and dup15q below it.",
+      "implementation_scope_note": "Methods describe default parameters, while Results explicitly describe six dosage states. The paper supplies no full caller command, reference group annotation file, HMM contingency counts or per-nucleus scores. The figure uses a continuous relative-expression colour scale. The analysis characterizes expression variability across an inherited duplication and does not establish mosaic DNA copy number by cell type. NGCHM and infercnvNGCHM were used separately for visualization.",
+      "evidence_paragraph_sha256": "ac73081c32bab98660869758d3d534d3aa298587102d10c8dabe63405d80b4ba",
+      "evidence_paragraph_index": 10,
+      "evidence_section": "Material and methods / Bioinformatics analysis",
+      "matched_text": "inferCNV",
+      "version_reported_near_name": "1.14.2",
+      "source_role_qualification": {
+        "record": "docs/literature/infercnv/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      }
     }
   ]
 }

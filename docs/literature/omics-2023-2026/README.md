@@ -1,3 +1,17 @@
+# How two human studies used inferCNV
+
+250 papers · 269 validated tool families (55 native, 214 upstream) · 2,720 reviewed observations · 103 pending observations · 193 missing labels.
+
+The melanoma study profiled two RNA assays separately. The cortical study reported six-state dosage calls and a separate continuous expression heatmap.
+
+**Warnings and required actions**
+
+Explicitly select the reference cells and HMM settings. The cortical study does not report the contingency counts needed to repeat its reported test.
+
+[Study inputs, versions and reported endpoints](../../infercnv-studies.md)
+
+---
+
 # GSVA pathway scoring in four expression studies
 
 250 papers · 269 validated tool families (55 native, 214 upstream) · 2,718 reviewed observations · 105 pending observations · 193 missing labels.

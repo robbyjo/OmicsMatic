@@ -1,0 +1,269 @@
+{
+  "paper_id": "P225",
+  "doi": "10.1016/j.ajhg.2024.07.002",
+  "sources": {
+    "mmc1.pdf": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11339625.1/mmc1.pdf",
+      "sha256": "51b8ce65fb55d295df5fc868c8dcf705761b34672dc7c4e66b26415b2cea7135",
+      "bytes": 4315947
+    },
+    "mmc2.zip": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11339625.1/mmc2.zip",
+      "sha256": "444cf8074c411c8dd07c809a153a9e985062593b6f489e814992611c42d80cc0",
+      "bytes": 995147
+    }
+  },
+  "status": "PASS_PUBLISHED_CONTINUOUS_HEATMAP_AND_ORTHOGONAL_EXPRESSION_TABLES",
+  "reported_six_state_test": {
+    "study_groups": [
+      "dup15q",
+      "non-dup15q ASD"
+    ],
+    "reported_p": "<0.001",
+    "test": "chi-square",
+    "reported_direction": "more high-gene-dosage states in dup15q",
+    "recomputed": false,
+    "reason": "The public supplemental data do not include state-by-group counts, nucleus-level expression input or caller output. Figure S5A uses a separate dup15q versus control comparison."
+  },
+  "same_study_infercnv_runtime": {
+    "status": "SKIPPED_INPUTS_REQUIRE_STUDY_ACCESS",
+    "needed": "Obtain the authorized dbGaP/SFARI count matrices, cell annotations, gene order and original grouping or HMM settings to replay per-nucleus calls. The authors describe the quantification as expression heterogeneity across a germline duplication.",
+    "routes": [
+      "https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs000639.v3.p1",
+      "https://www.sfari.org/resource/sfari-base/"
+    ]
+  },
+  "figure_readback": {
+    "page_one_based": 6,
+    "panel": "Supplementary Figure S5A",
+    "heatmap_xobject": "/X1",
+    "legend_xobject": "/X2",
+    "heatmap_rgb_sha256": "0ce9234bd51f52a15b1e1f90b0ccfb6fbbe6d0de6fcc079111b9aef0086911e0",
+    "legend_rgb_sha256": "aaa9f7acc62b13bef464153f802f8bf41e0cae35d3cdcd529ccbf881842d4d71",
+    "colour_key_RGB_blue_to_neutral_to_red": [
+      [
+        21,
+        5,
+        165
+      ],
+      [
+        72,
+        72,
+        179
+      ],
+      [
+        122,
+        121,
+        197
+      ],
+      [
+        186,
+        187,
+        226
+      ],
+      [
+        254,
+        253,
+        253
+      ],
+      [
+        219,
+        186,
+        187
+      ],
+      [
+        197,
+        132,
+        136
+      ],
+      [
+        170,
+        66,
+        70
+      ],
+      [
+        145,
+        19,
+        11
+      ]
+    ],
+    "published_legend_boundary_labels": [
+      0.85,
+      0.89,
+      0.92,
+      0.96,
+      1,
+      1.04,
+      1.07,
+      1.11,
+      1.15
+    ],
+    "heatmap_x_range_zero_based_half_open_px": [
+      38,
+      754
+    ],
+    "cohort_y_ranges_zero_based_half_open_px": {
+      "control": [
+        12,
+        286
+      ],
+      "dup15q": [
+        292,
+        494
+      ]
+    },
+    "analyzed_scope": "All displayed gene columns within the heatmap interior, excluding dendrogram, annotation strips, header, grey separator, gene labels and external legend. The embedded heatmap image was extracted directly from the original PDF.",
+    "measurement_unit": "Raster pixels and displayed image rows. Resampling and figure compression preclude treating these rows as nuclei, inferring cell numbers or decoding original continuous values.",
+    "groups": {
+      "control": {
+        "width_px": 716,
+        "height_px": 274,
+        "pixels": 196184,
+        "nearest_legend_swatch_pixel_counts": [
+          0,
+          0,
+          0,
+          0,
+          190986,
+          5198,
+          0,
+          0,
+          0
+        ],
+        "fraction_nearer_any_warm_swatch": 0.026495534804061492,
+        "fraction_nearer_second_or_stronger_warm_swatch": 0.0,
+        "row_warm_fraction_q10_median_q90": [
+          0.0,
+          0.0,
+          0.15223463687150837
+        ],
+        "mean_red_minus_blue_8bit": 2.0445449170166783
+      },
+      "dup15q": {
+        "width_px": 716,
+        "height_px": 202,
+        "pixels": 144632,
+        "nearest_legend_swatch_pixel_counts": [
+          0,
+          0,
+          0,
+          144,
+          114353,
+          19697,
+          6785,
+          2985,
+          668
+        ],
+        "fraction_nearer_any_warm_swatch": 0.20835638033077045,
+        "fraction_nearer_second_or_stronger_warm_swatch": 0.0721693677747663,
+        "row_warm_fraction_q10_median_q90": [
+          0.0,
+          0.15991620111731844,
+          0.5012569832402235
+        ],
+        "mean_red_minus_blue_8bit": 12.863218374910117
+      }
+    },
+    "independent_red_blue_channel_and_crop_robustness": [
+      {
+        "inset_px": 0,
+        "dup15q_minus_control_fraction_warm": 0.18186084552670895,
+        "dup15q_minus_control_mean_red_minus_blue": 10.81867345789344
+      },
+      {
+        "inset_px": 1,
+        "dup15q_minus_control_fraction_warm": 0.1811280688746087,
+        "dup15q_minus_control_mean_red_minus_blue": 10.770474130828802
+      },
+      {
+        "inset_px": 2,
+        "dup15q_minus_control_fraction_warm": 0.18301885900200504,
+        "dup15q_minus_control_mean_red_minus_blue": 10.827482692089433
+      }
+    ]
+  },
+  "orthogonal_expression_tables": {
+    "role": "Separate differential-expression results from the same study for two specifically discussed duplicated-region genes. Positive average log2 fold changes in the published dup15q versus control contrasts corroborate an expression shift. Stored zero P-values are retained verbatim.",
+    "all_published_data_members": [
+      "DA_peaks_ASDvsCON_7.csv",
+      "DA_peaks_CNVvsCON_8.csv",
+      "DEGs_ASD_vs_CON_combined_4.xlsx",
+      "DEGs_CNV_vs_ASD_combined_6.xlsx",
+      "DEGs_CNV_vs_CON_combined_5.xlsx",
+      "DEGs_allcells_1.xlsx",
+      "DEGs_gliacells_2.xlsx",
+      "DEGs_neuroncells_3.xlsx",
+      "enriched.motifs_ASDvsCON_9.csv",
+      "enriched.motifs_ASDvsCON_CNVvsCON_11.csv",
+      "enriched.motifs_CNVvsCON_10.csv"
+    ],
+    "selected_tables": {
+      "all nuclei": {
+        "workbook": "DEGs_allcells_1.xlsx",
+        "sha256": "8c5b059027e4915e690fbaa882dee6ee8df43233523f8d2ff2e96537b34ccc52",
+        "sheet": "CNV_vs_CON",
+        "rows": 126,
+        "markers": {
+          "CYFIP1": {
+            "p_val": 0.0,
+            "avg_log2FC": 0.2752404108926531,
+            "pct.1": 0.488,
+            "pct.2": 0.283,
+            "p_val_adj": 0.0
+          },
+          "UBE3A": {
+            "p_val": 0.0,
+            "avg_log2FC": 0.3372054276052243,
+            "pct.1": 0.798,
+            "pct.2": 0.569,
+            "p_val_adj": 0.0
+          }
+        }
+      },
+      "glial nuclei": {
+        "workbook": "DEGs_gliacells_2.xlsx",
+        "sha256": "29aaca0950e7cb9ebe57fbe64347daceb4c0733fcaf6181bdc39170e165428ee",
+        "sheet": "CNV_vs_CON",
+        "rows": 206,
+        "markers": {
+          "UBE3A": {
+            "p_val": 0.0,
+            "avg_log2FC": 0.3452076668179948,
+            "pct.1": 0.763,
+            "pct.2": 0.545,
+            "p_val_adj": 0.0
+          },
+          "CYFIP1": {
+            "p_val": 8.428678193334079e-231,
+            "avg_log2FC": 0.2678803824173653,
+            "pct.1": 0.443,
+            "pct.2": 0.288,
+            "p_val_adj": 2.769579367547645e-226
+          }
+        }
+      },
+      "neuronal nuclei": {
+        "workbook": "DEGs_neuroncells_3.xlsx",
+        "sha256": "56565d8e5c3556ff3c01afa6abdc0a6476374301af0a3639b6b8189f38c297e0",
+        "sheet": "CNV_vs_CON",
+        "rows": 623,
+        "markers": {
+          "CYFIP1": {
+            "p_val": 0.0,
+            "avg_log2FC": 0.3289748441560095,
+            "pct.1": 0.614,
+            "pct.2": 0.257,
+            "p_val_adj": 0.0
+          },
+          "UBE3A": {
+            "p_val": 1.109726765397163e-229,
+            "avg_log2FC": 0.2973604616134271,
+            "pct.1": 0.903,
+            "pct.2": 0.655,
+            "p_val_adj": 3.646451178418539e-225
+          }
+        }
+      }
+    }
+  }
+}

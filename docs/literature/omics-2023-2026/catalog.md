@@ -1,3 +1,17 @@
+# How two human studies used inferCNV
+
+250 papers · 269 validated tool families (55 native, 214 upstream) · 2,720 reviewed observations · 103 pending observations · 193 missing labels.
+
+The melanoma study profiled two RNA assays separately. The cortical study reported six-state dosage calls and a separate continuous expression heatmap.
+
+**Warnings and required actions**
+
+Explicitly select the reference cells and HMM settings. The cortical study does not report the contingency counts needed to repeat its reported test.
+
+[Study inputs, versions and reported endpoints](../../infercnv-studies.md)
+
+---
+
 # GSVA pathway scoring in four expression studies
 
 250 papers · 269 validated tool families (55 native, 214 upstream) · 2,718 reviewed observations · 105 pending observations · 193 missing labels.
@@ -2426,7 +2440,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06837-4) · [Pr
 | clusterProfiler | Applied enrichGO with default parameters to spatially varying genes with Z above seven, using org.Hs.eg.db 3.16.0 biological-process annotations; selected displayed terms with adjusted P below 1e-8 in at least one cell type. | Methods / Human brain analysis / Identification of layers and layer-dependent gene expression |
 | Enrichr | Gene-set enrichment. | Methods / Melanoma analysis / Differential gene expression, differential chromatin gene scores and gene set enrichment analysis |
 | Harmony | The authors attributed label transfer from a published human cortex dataset to Harmony and plotted the resulting neuronal subtypes spatially. | Methods / Human brain analysis / Quality control and cell type assignment |
-| inferCNV | Expression-derived copy-number inference. | Methods / Melanoma analysis / Inferring CNV |
+| inferCNV | The authors ran inferCNV 1.3.3 on two expression assays separately: conventional Slide-tags snRNA-seq and the RNA component of 10x multiome. They extracted CellBender-corrected counts from annotated Seurat objects, selected all non-tumour cells as references and compared two spatially separated tumour clusters. The inferred chromosome 6 difference appears in Fig. 4d (multiome) and Extended Data Fig. 8f (snRNA-seq). | Methods / Melanoma analysis / Inferring CNV |
 | Louvain | Used Seurat FindClusters on shared-neighbor graphs for Slide-tags, method comparisons and tissue-specific subanalyses. Resolutions included 0.4 in tonsil zonation, 0.5 in CA1 and 0.8 or 1 in other analyses. | Methods / Mouse brain analysis / Quality control and cell type assignment |
 | MACS | Recalled ATAC peaks across all cells with the Signac CallPeaks wrapper using MACS2 2.2.7.1, then mapped fragments to peaks/nuclei and removed nonstandard-chromosome and blacklist regions. | Methods / Melanoma analysis / Quality control and cell type assignment / Multiome ATAC and snRNA-seq data |
 | RSEM | Described RSEM-derived bulk mouse-brain gene TPM, produced after STAR alignment, as a comparator for Slide-tags and Slide-seq. | Methods / Mouse brain analysis / Comparison of Slide-tags snRNA-seq versus bulk RNA-seq |
@@ -6053,7 +6067,7 @@ American Journal of Human Genetics · 2024-07-29 · [DOI](https://doi.org/10.101
 | chromVAR | Computed per-cell motif activities with chromVAR, reported as1.5.0, within a multiome workflow that separately used Signac1.9.0 motif annotation/differential analysis and genomic visualization. | Material and methods / Bioinformatics analysis |
 | clusterProfiler | Performed GO enrichment after per-cluster single-nucleus differential-expression analysis and treated pathways with BH-adjusted P below 0.05 as enriched. | Material and methods / Bioinformatics analysis |
 | Harmony | Following Signac preprocessing, Harmony integrated multiome samples before annotation and subsequent accessibility analyses. | Material and methods / Bioinformatics analysis |
-| inferCNV | Expression-derived copy-number inference. | Material and methods / Bioinformatics analysis |
+| inferCNV | The authors applied inferCNV 1.14.2 to single-nucleus RNA expression. They report more high-dosage six-state HMM calls in dup15q than in non-dup15q ASD nuclei (chi-square P < 0.001). Supplementary Fig. S5A shows a distinct comparison of relative expression in controls and dup15q. The caption places controls above the grey divider and dup15q below it. | Material and methods / Bioinformatics analysis |
 | scCODA | Compositional single-cell abundance analysis. | Material and methods / Bioinformatics analysis |
 | scds | The authors used SoupX for ambient RNA and scds during per-sample doublet filtering. They also filtered extreme library sizes and feature counts and nuclei with more than 10% mitochondrial reads. | Material and methods / Bioinformatics analysis |
 | SCENIC | Single-cell regulatory network inference. | Material and methods / Bioinformatics analysis |

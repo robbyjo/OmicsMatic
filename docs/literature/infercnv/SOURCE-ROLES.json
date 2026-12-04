@@ -1,0 +1,137 @@
+{
+  "checked_papers": 250,
+  "roles": {
+    "infercnv": {
+      "P039": {
+        "role": "Infer large-scale copy-number alterations from human melanoma nucleus expression",
+        "use_summary": "The authors ran inferCNV 1.3.3 on two expression assays separately: conventional Slide-tags snRNA-seq and the RNA component of 10x multiome. They extracted CellBender-corrected counts from annotated Seurat objects, selected all non-tumour cells as references and compared two spatially separated tumour clusters. The inferred chromosome 6 difference appears in Fig. 4d (multiome) and Extended Data Fig. 8f (snRNA-seq).",
+        "scope": "The two RNA-based analyses use all non-tumour reference nuclei; the heatmaps display a representative subset. Spatial mapping, ATAC accessibility, TCR and differential-expression analysis are separate operations. The reported clone distinction is an inference from expression.",
+        "version_reported": "1.3.3",
+        "reported_run_arguments": {
+          "cutoff": 0.1,
+          "cluster_by_groups": true,
+          "denoise": true,
+          "HMM": true,
+          "num_threads": 60
+        },
+        "source_data": [
+          "https://singlecell.broadinstitute.org/single_cell/study/SCP2171",
+          "https://singlecell.broadinstitute.org/single_cell/study/SCP2176"
+        ],
+        "author_repository": {
+          "url": "https://github.com/broadchenf/Slide-tags/tree/a2edb5418562b03269069276f65c010a8ccc542e",
+          "scope": "Spatial barcode processing",
+          "caller_script_found": false
+        },
+        "doi": "10.1038/s41586-023-06837-4",
+        "pmcid": "PMC10764288",
+        "xml_sha256": "63233a1092cf7fe1c862864ab76af7f4c3ac6c2b5f8005998bc9c35f16eead1d",
+        "review_disposition": "direct",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 15,
+            "section": "Slide-tags multiome of human melanoma",
+            "paragraph_sha256": "c270bd87c704cd8390990ae450eee73bd7eec8db609541292c88dc2262fbc31f",
+            "matched_text": "inferCNV"
+          },
+          {
+            "paragraph_index": 19,
+            "section": "Discussion",
+            "paragraph_sha256": "e3b70e804d13520d9a7106af9c99b7b91171f011c1670a8a024f043349eea197",
+            "matched_text": "InferCNV"
+          },
+          {
+            "paragraph_index": 76,
+            "section": "Methods / Melanoma analysis / Inferring CNV",
+            "paragraph_sha256": "034a81b5831bfba4ee59a73ae2c0aa0bbbea36e4d03860642011afd29cdfd111",
+            "matched_text": "InferCNV"
+          }
+        ],
+        "companion_paragraphs": [
+          {
+            "paragraph_index": 87,
+            "section": "Data availability",
+            "paragraph_sha256": "3f4419dc209c2db517b783a5b76ccf5540d5d3b430787d0419f41537fc65bfd6"
+          },
+          {
+            "paragraph_index": 88,
+            "section": "Code availability",
+            "paragraph_sha256": "0248877393da1b7d4352830139acf2b521d3c32da4fda833beb80d65ef169473"
+          },
+          {
+            "paragraph_index": 94,
+            "section": "Associated Data / Data Availability Statement",
+            "paragraph_sha256": "3f4419dc209c2db517b783a5b76ccf5540d5d3b430787d0419f41537fc65bfd6"
+          },
+          {
+            "paragraph_index": 95,
+            "section": "Associated Data / Data Availability Statement",
+            "paragraph_sha256": "0248877393da1b7d4352830139acf2b521d3c32da4fda833beb80d65ef169473"
+          }
+        ],
+        "figure_anchors": [
+          {
+            "id": "Fig4",
+            "label": "Fig. 4",
+            "caption_sha256": "9fc46b733ed34d7ae1361c48282c848cd3506a77aaba16e30e5dce455e5fff78"
+          },
+          {
+            "id": "Fig12",
+            "label": "Extended Data Fig. 8",
+            "caption_sha256": "5e9e99044f327ee00ac9358460e9237e5e8d694c041245f41bd0dcf61f4c87e6"
+          }
+        ]
+      },
+      "P225": {
+        "role": "Examine expression heterogeneity across the germline dup15q region in human frontal cortical nuclei",
+        "use_summary": "The authors applied inferCNV 1.14.2 to single-nucleus RNA expression. They report more high-dosage six-state HMM calls in dup15q than in non-dup15q ASD nuclei (chi-square P < 0.001). Supplementary Fig. S5A shows a distinct comparison of relative expression in controls and dup15q. The caption places controls above the grey divider and dup15q below it.",
+        "scope": "Methods describe default parameters, while Results explicitly describe six dosage states. The paper supplies no full caller command, reference group annotation file, HMM contingency counts or per-nucleus scores. The figure uses a continuous relative-expression colour scale. The analysis characterizes expression variability across an inherited duplication and does not establish mosaic DNA copy number by cell type. NGCHM and infercnvNGCHM were used separately for visualization.",
+        "version_reported": "1.14.2",
+        "reported_run_arguments": {
+          "methods_description": "default parameters",
+          "results_description": "six-state HMM"
+        },
+        "visualization_versions": {
+          "NGCHM": "0.13.0",
+          "infercnvNGCHM": "0.1.1"
+        },
+        "source_data": [
+          "https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs000639.v3.p1",
+          "https://www.sfari.org/resource/sfari-base/"
+        ],
+        "author_pipeline": "The paper's data and code availability statement points to dbGaP and SFARI Base. Its supplemental data ZIP contains differential-expression, differential-accessibility and motif results.",
+        "doi": "10.1016/j.ajhg.2024.07.002",
+        "pmcid": "PMC11339625",
+        "xml_sha256": "f4c7cb7cfd0297a8b747f96b56b034512cdcfc8203327f8da0cf4653c2f3c347",
+        "review_disposition": "direct",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 10,
+            "section": "Material and methods / Bioinformatics analysis",
+            "paragraph_sha256": "ac73081c32bab98660869758d3d534d3aa298587102d10c8dabe63405d80b4ba",
+            "matched_text": "inferCNV"
+          },
+          {
+            "paragraph_index": 19,
+            "section": "Results",
+            "paragraph_sha256": "3869975c8f9245068ab1b8fb4a607339fe14aa679e6e0be6b1a4b5276298bd2e",
+            "matched_text": "inferCNV"
+          }
+        ],
+        "companion_paragraphs": [
+          {
+            "paragraph_index": 34,
+            "section": "Data and code availability",
+            "paragraph_sha256": "aac05e864d726c761ff3a2d6c480803822bdcdfa22c5548b3819a549e65596f5"
+          },
+          {
+            "paragraph_index": 40,
+            "section": "Associated Data / Data Availability Statement",
+            "paragraph_sha256": "aac05e864d726c761ff3a2d6c480803822bdcdfa22c5548b3819a549e65596f5"
+          }
+        ],
+        "figure_anchors": []
+      }
+    }
+  }
+}
