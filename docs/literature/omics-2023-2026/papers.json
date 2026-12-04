@@ -53539,19 +53539,23 @@
       {
         "tool_id": "scds",
         "tool": "scds",
-        "analysis_role": "Single-cell doublet detection",
+        "analysis_role": "Sample-wise putative doublet removal in PBMC single-cell RNA sequencing",
         "evidence_section": "Methods / Alignment, quantification and QC of PBMC scRNA-seq data",
         "evidence_paragraph_index": 46,
         "matched_text": "scds",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "1.18.0",
-        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "54250e2bfee44782c6e2f74e8119aa8d6d73151c5a7cac353341b9e5e4d7c95a",
-        "use_summary": "Ran scds 1.18 alongside Scrublet per sample after CellRanger and CellBender.",
+        "use_summary": "After alignment, ambient-RNA processing and sample-level QC, the authors removed putative doublets using Scrublet 0.2.3 and scds 1.18.0 independently for each sample.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553293/ (section: Methods / Alignment, quantification and QC of PBMC scRNA-seq data)",
-        "implementation_scope_note": "The caller combination rule is unspecified; scds methods are not implemented by Scrublet."
+        "implementation_scope_note": "The paper does not report its scds scoring mode, cutoff or how Scrublet and scds calls were combined. The workflow returns named scores and a user-selected scds decision per capture.",
+        "source_role_qualification": {
+          "record": "docs/literature/scds-studies/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "scrublet",
@@ -91505,18 +91509,23 @@
       {
         "tool_id": "scds",
         "tool": "scds",
-        "analysis_role": "Single-cell doublet detection",
+        "analysis_role": "Sample-wise quality control of postmortem human brain nuclei",
         "evidence_section": "Material and methods / Bioinformatics analysis",
         "evidence_paragraph_index": 9,
         "matched_text": "scds",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "f39e9bcce0d5e22ab87bb7dcdbc660eb29d8dc07f72ae35f38a791634d0fa24d",
-        "use_summary": "Single-cell doublet detection.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339625/ (section: Material and methods / Bioinformatics analysis)"
+        "use_summary": "The authors used SoupX for ambient RNA and scds during per-sample doublet filtering. They also filtered extreme library sizes and feature counts and nuclei with more than 10% mitochondrial reads.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339625/ (section: Material and methods / Bioinformatics analysis)",
+        "implementation_scope_note": "scds supplies doublet scores or calls. Library size, feature count and mitochondrial filtering are separate measurements. The authors do not identify the scds version, method, cutoff or exact retained barcode lists.",
+        "source_role_qualification": {
+          "record": "docs/literature/scds-studies/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "scenic",

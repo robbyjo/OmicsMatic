@@ -1,0 +1,97 @@
+{
+  "sources": {
+    "scds_1.18.0.tar.gz": {
+      "url": "https://bioconductor.uib.no/packages/3.18/bioc/src/contrib/scds_1.18.0.tar.gz",
+      "sha256": "c0ba79cd36dc4ba825c0f6cc6cf5a76e61d7215c07902bf48732265103dbbf32",
+      "bytes": 1413887
+    },
+    "real_datasets.zip": {
+      "url": "https://zenodo.org/api/records/4562782/files/real_datasets.zip/content",
+      "doi": "10.5281/zenodo.4562782",
+      "sha256": "0c9921bd5d5e817e6ae0a705b0c2959efaf4b2ee2d86b513c63aba45ee226240",
+      "md5": "72d393ecc0fecf5bb91571ccd985f233",
+      "bytes": 749858998
+    }
+  },
+  "source_comparison": {
+    "RELEASE_3_16": {
+      "commit": "32f6932f2d966b4904520923935ec8b1c676722b",
+      "files": {
+        "DESCRIPTION": {
+          "sha256": "78a67907f710cbe845868a926e48304597e6f95b5d89cc72bb2ff347e30f59a3",
+          "identical_to_1_18_0_tar": false
+        },
+        "R/cxds.R": {
+          "sha256": "0059fc83970e96f82c219fde1648b2b6172ee93e9acf1410b2c2ccf63c843634",
+          "identical_to_1_18_0_tar": true
+        },
+        "R/bcds.R": {
+          "sha256": "03aeab795a76d70b7c3389d310c3117fe728d948fada20018018137263a9fc01",
+          "identical_to_1_18_0_tar": true
+        },
+        "R/cxds_bcds_hybrid.R": {
+          "sha256": "a536094eee3cfe3a459b2b3c6d8da487925024bdb32106a317d2290769b6f753",
+          "identical_to_1_18_0_tar": true
+        },
+        "R/make_calls.R": {
+          "sha256": "eded510bd94f18589575dd38f5536a2bdcdc332ccde0bc7bbe3cec8d7b94404c",
+          "identical_to_1_18_0_tar": true
+        }
+      }
+    },
+    "RELEASE_3_18": {
+      "commit": "dff0c08768ad7884239dfcca4570b45aacce80e9",
+      "files": {
+        "DESCRIPTION": {
+          "sha256": "49834af8891cf1f0a273afd6d7da14405249c07d8d3ec6ab96c9a3197dca74b5",
+          "identical_to_1_18_0_tar": false
+        },
+        "R/cxds.R": {
+          "sha256": "0059fc83970e96f82c219fde1648b2b6172ee93e9acf1410b2c2ccf63c843634",
+          "identical_to_1_18_0_tar": true
+        },
+        "R/bcds.R": {
+          "sha256": "03aeab795a76d70b7c3389d310c3117fe728d948fada20018018137263a9fc01",
+          "identical_to_1_18_0_tar": true
+        },
+        "R/cxds_bcds_hybrid.R": {
+          "sha256": "a536094eee3cfe3a459b2b3c6d8da487925024bdb32106a317d2290769b6f753",
+          "identical_to_1_18_0_tar": true
+        },
+        "R/make_calls.R": {
+          "sha256": "eded510bd94f18589575dd38f5536a2bdcdc332ccde0bc7bbe3cec8d7b94404c",
+          "identical_to_1_18_0_tar": true
+        }
+      }
+    }
+  },
+  "bundle": {
+    "uri": "gs://fhs-data/joehanes/omicsmatic/references/scds/ce71e79df0707243/references.tar.gz",
+    "generation": "1796365259296899",
+    "sha256": "ce71e79df0707243def001e6c2bf9f19562041a8b571d5bac57cefc472dfa0c1",
+    "bytes": 14715676,
+    "crc32c": "lx/oCQ==",
+    "members": {
+      "sce_chcl.rda": {
+        "sha256": "d6722c21c3aa4d0b0d074e081c13958aecdaf36feebc2dba8fd69eff50912f89",
+        "bytes": 725616,
+        "source_archive": "scds_1.18.0.tar.gz",
+        "source_member": "scds/data/sce_chcl.rda"
+      },
+      "pbmc-1A-dm.rds": {
+        "sha256": "daa2f20fac68519bd35a8ca09095b106c92716b4e54deafde4f9f00b21b1e7f1",
+        "bytes": 3072519,
+        "source_archive": "real_datasets.zip",
+        "source_member": "pbmc-1A-dm.rds"
+      },
+      "nuc-MULTI.rds": {
+        "sha256": "da9a4fde440874aace6f30a90782ccc0788c837b50e6d7a996d196b85efd2325",
+        "bytes": 10979210,
+        "source_archive": "real_datasets.zip",
+        "source_member": "nuc-MULTI.rds"
+      }
+    },
+    "full_generation_readback": true
+  },
+  "restore": "Use gcloud storage cp URI#GENERATION to a new destination. Verify SHA-256 before extraction and verify each member. The reference script reads the PBMC and nuclei RDS files and loads the identical cell-hashing dataset from scds 1.18.0."
+}

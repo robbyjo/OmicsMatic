@@ -1,3 +1,17 @@
+# scds doublet screening in blood cells and brain nuclei
+
+250 papers · 248 validated tool families (49 native, 199 upstream) · 2,581 reviewed observations · 214 pending observations · 205 missing labels.
+
+Per-sample scds doublet detection with native Java CXDS scoring and an original 1.18.0 runtime for boosted scores, hybrid scores and estimated calls.
+
+**Warnings and required actions**
+
+Run each capture independently. Choose an explicit calling mode and supply the pinned R runtime for boosting or estimated thresholds. Exact study cutoffs and cross-caller decisions remain unspecified.
+
+[Command and comparison results](../../scds-studies.md)
+
+---
+
 # GREAT gene assignments and region enrichment in mouse ChIP and human liver
 
 250 papers · 247 validated tool families (49 native, 198 upstream) · 2,580 reviewed observations · 215 pending observations · 206 missing labels.

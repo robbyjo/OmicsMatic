@@ -1,0 +1,53 @@
+{
+  "checked_papers": 250,
+  "roles": {
+    "scds": {
+      "P123": {
+        "pmcid": "PMC13553293",
+        "doi": "10.1038/s41588-026-02741-5",
+        "xml_sha256": "ec8569f654d7cd6b12e65cecd9140cada5e47a5b02dc2d32d9cf29e89ec407c5",
+        "role": "Sample-wise putative doublet removal in PBMC single-cell RNA sequencing",
+        "primary": {
+          "section": "Methods / Alignment, quantification and QC of PBMC scRNA-seq data",
+          "paragraph_index": 46,
+          "paragraph_sha256": "54250e2bfee44782c6e2f74e8119aa8d6d73151c5a7cac353341b9e5e4d7c95a",
+          "matched_text": "scds"
+        },
+        "named_paragraphs": [
+          {
+            "section": "Methods / Alignment, quantification and QC of PBMC scRNA-seq data",
+            "paragraph_index": 46,
+            "paragraph_sha256": "54250e2bfee44782c6e2f74e8119aa8d6d73151c5a7cac353341b9e5e4d7c95a",
+            "matched_text": "scds"
+          }
+        ],
+        "related_paragraphs": [],
+        "use_summary": "After alignment, ambient-RNA processing and sample-level QC, the authors removed putative doublets using Scrublet 0.2.3 and scds 1.18.0 independently for each sample.",
+        "scope": "The paper does not report its scds scoring mode, cutoff or how Scrublet and scds calls were combined. The workflow returns named scores and a user-selected scds decision per capture."
+      },
+      "P225": {
+        "pmcid": "PMC11339625",
+        "doi": "10.1016/j.ajhg.2024.07.002",
+        "xml_sha256": "f4c7cb7cfd0297a8b747f96b56b034512cdcfc8203327f8da0cf4653c2f3c347",
+        "role": "Sample-wise quality control of postmortem human brain nuclei",
+        "primary": {
+          "section": "Material and methods / Bioinformatics analysis",
+          "paragraph_index": 9,
+          "paragraph_sha256": "f39e9bcce0d5e22ab87bb7dcdbc660eb29d8dc07f72ae35f38a791634d0fa24d",
+          "matched_text": "scds"
+        },
+        "named_paragraphs": [
+          {
+            "section": "Material and methods / Bioinformatics analysis",
+            "paragraph_index": 9,
+            "paragraph_sha256": "f39e9bcce0d5e22ab87bb7dcdbc660eb29d8dc07f72ae35f38a791634d0fa24d",
+            "matched_text": "scds"
+          }
+        ],
+        "related_paragraphs": [],
+        "use_summary": "The authors used SoupX for ambient RNA and scds during per-sample doublet filtering. They also filtered extreme library sizes and feature counts and nuclei with more than 10% mitochondrial reads.",
+        "scope": "scds supplies doublet scores or calls. Library size, feature count and mitochondrial filtering are separate measurements. The authors do not identify the scds version, method, cutoff or exact retained barcode lists."
+      }
+    }
+  }
+}

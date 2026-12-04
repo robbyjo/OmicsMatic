@@ -1,0 +1,108 @@
+{
+  "chcl": {
+    "cells": 2000,
+    "features": 2000,
+    "labels": {
+      "doublet": 216,
+      "negative": 83,
+      "singlet": 1701
+    },
+    "comparisons": {
+      "default": {
+        "maximum_absolute_score_difference": {
+          "cxds": 6.402842700481415e-10,
+          "bcds": 0.0,
+          "hybrid": 0.0
+        },
+        "called_doublets": 304,
+        "experimental_label_auroc": 0.6604720534761687
+      },
+      "native": {
+        "maximum_absolute_score_difference": {
+          "cxds": 6.402842700481415e-10
+        },
+        "called_doublets": null,
+        "experimental_label_auroc": 0.6613729396651208
+      },
+      "cx-est": {
+        "maximum_absolute_score_difference": {
+          "cxds": 5.968558980384842e-13
+        },
+        "called_doublets": 582,
+        "experimental_label_auroc": 0.5961825287956976
+      },
+      "fixed": {
+        "maximum_absolute_score_difference": {
+          "bcds": 0.0
+        },
+        "called_doublets": 202,
+        "experimental_label_auroc": 0.620373092080911
+      },
+      "cutoff": {
+        "maximum_absolute_score_difference": {
+          "cxds": 5.968558980384842e-13
+        },
+        "called_doublets": 1281,
+        "experimental_label_auroc": 0.5961825287956976
+      }
+    }
+  },
+  "pbmc-1A-dm": {
+    "cells": 3298,
+    "features": 15170,
+    "labels": {
+      "doublet": 120,
+      "singlet": 3178
+    },
+    "comparisons": {
+      "default": {
+        "maximum_absolute_score_difference": {
+          "cxds": 1.0622898116707802e-09,
+          "bcds": 0.0,
+          "hybrid": 0.0
+        },
+        "called_doublets": 244,
+        "experimental_label_auroc": 0.8264631843926998
+      },
+      "native": {
+        "maximum_absolute_score_difference": {
+          "cxds": 1.0622898116707802e-09
+        },
+        "called_doublets": null,
+        "experimental_label_auroc": 0.8074234319278372
+      }
+    }
+  },
+  "nuc-MULTI": {
+    "cells": 5578,
+    "features": 21490,
+    "labels": {
+      "doublet": 475,
+      "singlet": 5103
+    },
+    "comparisons": {
+      "default": {
+        "maximum_absolute_score_difference": {
+          "cxds": 1.1932570487260818e-08,
+          "bcds": 0.0,
+          "hybrid": 0.0
+        },
+        "called_doublets": 755,
+        "experimental_label_auroc": 0.7776399847355013
+      },
+      "native": {
+        "maximum_absolute_score_difference": {
+          "cxds": 1.1932570487260818e-08
+        },
+        "called_doublets": null,
+        "experimental_label_auroc": 0.7643598708705921
+      }
+    }
+  },
+  "controls": {
+    "original_warning_prominent": true,
+    "missing_runtime_exit": 3,
+    "invalid_input_exit": 2
+  },
+  "jar_sha256": "e21bdb90b300ec8cb893acf3070d866f35f867994d3aa373b9cb616ffbf25275"
+}

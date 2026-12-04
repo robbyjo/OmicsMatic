@@ -36927,18 +36927,26 @@
     "name": "scds",
     "pattern": "(?<![A-Za-z0-9_])(?:scds)(?![A-Za-z0-9_])",
     "role": "Single-cell doublet detection",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "No validated equivalent workflow identified in the current source inventory.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/ScdsCli.java",
+    "coverage_note": "Per-sample scds doublet detection with native Java CXDS scoring and an original 1.18.0 runtime for boosted scores, hybrid scores and estimated calls.",
     "paper_count": 2,
     "papers": [
       "P123",
       "P225"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "No validated equivalent workflow identified in the current source inventory.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/ScdsCli.java",
+    "implementation_scope": "Per-sample scds doublet detection with native Java CXDS scoring and an original 1.18.0 runtime for boosted scores, hybrid scores and estimated calls.",
+    "validation_note": "Compared per-barcode native scores and original boosted/hybrid calls with independent scds runs across three experimentally labelled captures. The published study cohorts require controlled access.",
+    "current_qualification": "docs/literature/scds-studies/QUALIFICATION.json",
+    "current_documentation": "docs/scds-studies.md",
+    "source_role_qualification": "docs/literature/scds-studies/SOURCE-ROLES.json",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 0,
+    "new_upstream_family_credit": 1
   },
   {
     "id": "deeprvat",

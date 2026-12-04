@@ -1,3 +1,17 @@
+# scds doublet screening in blood cells and brain nuclei
+
+250 papers · 248 validated tool families (49 native, 199 upstream) · 2,581 reviewed observations · 214 pending observations · 205 missing labels.
+
+Per-sample scds doublet detection with native Java CXDS scoring and an original 1.18.0 runtime for boosted scores, hybrid scores and estimated calls.
+
+**Warnings and required actions**
+
+Run each capture independently. Choose an explicit calling mode and supply the pinned R runtime for boosting or estimated thresholds. Exact study cutoffs and cross-caller decisions remain unspecified.
+
+[Command and comparison results](../../scds-studies.md)
+
+---
+
 # GREAT gene assignments and region enrichment in mouse ChIP and human liver
 
 250 papers · 247 validated tool families (49 native, 198 upstream) · 2,580 reviewed observations · 215 pending observations · 206 missing labels.
@@ -3763,7 +3777,7 @@ Nature Genetics · 2026-09-07 · [DOI](https://doi.org/10.1038/s41588-026-02741-
 | SAIGE | Used SAIGE0.45 GLMMs for Japanese multiple-sclerosis GWAS and SAIGE1.0.7 for Genomics England European-ancestry analysis,adjusting for age,sex and ten PCs. | Methods / GWAS of the Japanese datasets |
 | Scanpy | Used for cell clustering. | Methods / Manual annotation of PBMC scRNA-seq data |
 | scDRS | Used scDRS1.0.2 on PBMC and MS-lesion datasets with top1000 cross-population MAGMA genes outside chr6:25-34Mb MHC. Computed1000 control scores; included genes-per-cell, age and sex covariates; performed cell-type association tests and BH correction across cell types within each dataset, declaring FDR<0.05. | Methods / Detection of cell types associated with MS |
-| scds | Ran scds 1.18 alongside Scrublet per sample after CellRanger and CellBender. | Methods / Alignment, quantification and QC of PBMC scRNA-seq data |
+| scds | After alignment, ambient-RNA processing and sample-level QC, the authors removed putative doublets using Scrublet 0.2.3 and scds 1.18.0 independently for each sample. | Methods / Alignment, quantification and QC of PBMC scRNA-seq data |
 | Scrublet | Ran Scrublet 0.2.3 and scds 1.18 per sample after CellRanger 7 and CellBender 0.1.0 processing. | Methods / Alignment, quantification and QC of PBMC scRNA-seq data |
 | SHAPEIT | Estimated haplotypes for Japanese datasets using SHAPEIT4 before Minimac4 genotype imputation; the imputation reference comprised 11,754 Japanese whole-genome-sequenced individuals. | Methods / QC and imputation in the Japanese datasets |
 | STAR | Splice-aware bulk RNA read alignment and optional raw gene counts. | Methods / Alignment, quantification and QC of PBMC scRNA-seq data |
@@ -5647,7 +5661,7 @@ American Journal of Human Genetics · 2024-07-29 · [DOI](https://doi.org/10.101
 | Harmony | Following Signac preprocessing, Harmony integrated multiome samples before annotation and subsequent accessibility analyses. | Material and methods / Bioinformatics analysis |
 | inferCNV | Expression-derived copy-number inference. | Material and methods / Bioinformatics analysis |
 | scCODA | Compositional single-cell abundance analysis. | Material and methods / Bioinformatics analysis |
-| scds | Single-cell doublet detection. | Material and methods / Bioinformatics analysis |
+| scds | The authors used SoupX for ambient RNA and scds during per-sample doublet filtering. They also filtered extreme library sizes and feature counts and nuclei with more than 10% mitochondrial reads. | Material and methods / Bioinformatics analysis |
 | SCENIC | Single-cell regulatory network inference. | Material and methods / Bioinformatics analysis |
 | Seurat | Used for cell clustering. | Material and methods / Bioinformatics analysis |
 | Signac | Used Signac 1.9 for multiome preprocessing/QC, AddMotifs annotation, reported motif overrepresentation through FindMarkers, and CoveragePlot visualization of accessibility with gene annotations. Used chromVAR 1.5 separately. | Material and methods / Bioinformatics analysis |

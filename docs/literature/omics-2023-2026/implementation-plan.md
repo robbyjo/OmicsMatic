@@ -1,3 +1,17 @@
+# scds doublet screening in blood cells and brain nuclei
+
+250 papers · 248 validated tool families (49 native, 199 upstream) · 2,581 reviewed observations · 214 pending observations · 205 missing labels.
+
+Per-sample scds doublet detection with native Java CXDS scoring and an original 1.18.0 runtime for boosted scores, hybrid scores and estimated calls.
+
+**Warnings and required actions**
+
+Run each capture independently. Choose an explicit calling mode and supply the pinned R runtime for boosting or estimated thresholds. Exact study cutoffs and cross-caller decisions remain unspecified.
+
+[Command and comparison results](../../scds-studies.md)
+
+---
+
 # GREAT gene assignments and region enrichment in mouse ChIP and human liver
 
 250 papers · 247 validated tool families (49 native, 198 upstream) · 2,580 reviewed observations · 215 pending observations · 206 missing labels.
@@ -1560,7 +1574,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | PAL2NAL | 2 | native-subset-validated | Native Java v14/v14.1-matching protein-guided codon back-translation through pal2nal-tools. Complete UTF-8 protein FASTA/CLUSTAL and 1..128 DNA/RNA FASTA files; explicit headers, ID/order pairing, placement, exact/relaxed matching, genetic code, normalization, selection, filters, verification thresholds and capacities. Complete raw snapshots, per-cell DNA coordinates, original flanks and every triplet drop remain available. Filtered/expanded FASTA and opaque-ID sequential PHYLIP/CLUSTAL exports are checked; portable verification recomputes the complete mapping and result. No external PAL2NAL runtime or analysis-time installation. Original table 10, initiator and uppercase universal-stop filter differences remain explicit; optional selected-v14-table filtering is a named native departure. Current-source Windows/Linux workflow is available; older released0.3.7 executables lack this command. No full original web/HTML/unknown-residue/partial-splice behavior, inferred author options, PAML inference or full-paper equivalence. Read PAL2NAL_WORKFLOW.md. |
 | Sambamba | 2 | missing | Actual Sambamba execution and study-specific duplicate semantics remain missing; SAMtools/Picard are distinct implementations. |
 | gsMap | 2 | missing | Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending. |
-| scds | 2 | missing | No validated equivalent workflow identified in the current source inventory. |
+| scds | 2 | upstream-adapter-validated | Per-sample scds doublet detection with native Java CXDS scoring and an original 1.18.0 runtime for boosted scores, hybrid scores and estimated calls. |
 | DeepRVAT | 2 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
 | EasyQC | 2 | upstream-adapter-validated | EasyQC 23.8 allele harmonization with GRCh37 SNP filters, native Wald P, EAF and cohort SE diagnostics, and optional signed positive controls. |
 | Yak | 2 | missing | Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending. |

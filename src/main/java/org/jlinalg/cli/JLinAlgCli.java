@@ -92,6 +92,8 @@ public final class JLinAlgCli {
                 return PopsOriginalCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("tomtom-tools"))
                 return TomtomToolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+            if (arguments.length > 0 && arguments[0].equals("scds"))
+                return ScdsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("great"))
                 return GreatCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("prscsx"))
@@ -838,6 +840,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar contact-insulation --help
               java -jar omicsmatic-<version>.jar diann-tools --help
               java -jar omicsmatic-<version>.jar crossmap-tools --help
+              java -jar omicsmatic-<version>.jar scds --help
               java -jar omicsmatic-<version>.jar great --help
               java -jar omicsmatic-<version>.jar prscsx --help
               java -jar omicsmatic-<version>.jar rseqc --help

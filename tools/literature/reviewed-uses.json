@@ -3837,8 +3837,17 @@
       "doi": "10.1038/s41588-026-02741-5",
       "tool_id": "scds",
       "evidence_paragraph_sha256": "54250e2bfee44782c6e2f74e8119aa8d6d73151c5a7cac353341b9e5e4d7c95a",
-      "use_summary": "Ran scds 1.18 alongside Scrublet per sample after CellRanger and CellBender.",
-      "implementation_scope_note": "The caller combination rule is unspecified; scds methods are not implemented by Scrublet."
+      "use_summary": "After alignment, ambient-RNA processing and sample-level QC, the authors removed putative doublets using Scrublet 0.2.3 and scds 1.18.0 independently for each sample.",
+      "implementation_scope_note": "The paper does not report its scds scoring mode, cutoff or how Scrublet and scds calls were combined. The workflow returns named scores and a user-selected scds decision per capture.",
+      "analysis_role": "Sample-wise putative doublet removal in PBMC single-cell RNA sequencing",
+      "evidence_paragraph_index": 46,
+      "evidence_section": "Methods / Alignment, quantification and QC of PBMC scRNA-seq data",
+      "matched_text": "scds",
+      "version_reported_near_name": "1.18.0",
+      "source_role_qualification": {
+        "record": "docs/literature/scds-studies/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      }
     },
     {
       "pmcid": "PMC13668669",
@@ -48489,6 +48498,23 @@
       "version_reported_near_name": null,
       "source_role_qualification": {
         "record": "docs/literature/great-studies/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      }
+    },
+    {
+      "pmcid": "PMC11339625",
+      "doi": "10.1016/j.ajhg.2024.07.002",
+      "tool_id": "scds",
+      "analysis_role": "Sample-wise quality control of postmortem human brain nuclei",
+      "use_summary": "The authors used SoupX for ambient RNA and scds during per-sample doublet filtering. They also filtered extreme library sizes and feature counts and nuclei with more than 10% mitochondrial reads.",
+      "implementation_scope_note": "scds supplies doublet scores or calls. Library size, feature count and mitochondrial filtering are separate measurements. The authors do not identify the scds version, method, cutoff or exact retained barcode lists.",
+      "evidence_paragraph_sha256": "f39e9bcce0d5e22ab87bb7dcdbc660eb29d8dc07f72ae35f38a791634d0fa24d",
+      "evidence_paragraph_index": 9,
+      "evidence_section": "Material and methods / Bioinformatics analysis",
+      "matched_text": "scds",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/scds-studies/SOURCE-ROLES.json",
         "attribution": "study methods"
       }
     }
