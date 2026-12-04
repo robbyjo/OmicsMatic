@@ -1,0 +1,46 @@
+{
+  "feature": "COMMOT liver transport and direction replay",
+  "published_commit": "e7a906c535b55599b56cd4090ff823686b0370a7",
+  "utc": "2026-12-04T17:32:29.117385+00:00",
+  "removed_path": "/tmp/omicsmatic-commot-replay-check",
+  "removed_children": [
+    "cache",
+    "elapsed.txt",
+    "mpl",
+    "numba",
+    "replay",
+    "replay.log",
+    "scripts",
+    "tmp"
+  ],
+  "regular_files": 64,
+  "logical_file_bytes": 1630323,
+  "allocated_regular_file_bytes": 1798144,
+  "filesystem_free_bytes_before": 1834526584832,
+  "filesystem_free_bytes_after": 1834528489472,
+  "observed_filesystem_free_bytes_change": 1904640,
+  "preservation_checks": [
+    "Verified the owner-only directory and its named children. All entries were regular files or directories on one device and free of nested Git worktrees, symlinks, hard-linked files and mounts.",
+    "Repeated file identity, modification-time and size checks. Process arguments, open files, executables and working directories were checked before removal.",
+    "Four matching augmented-input and direction-export SHA-256 values and a byte-identical combined report.",
+    "Study scratch, active full-section directory, public liver inputs, installation scratch and private COMMOT interpreter retain their original inode identities."
+  ],
+  "retained_study_directory": "/tmp/omicsmatic-commot-study",
+  "retained_runtime_scratch": "/tmp/omicsmatic-commot-runtime",
+  "retained_interpreter": "/home/joehanesr/.local/opt/omicsmatic/commot/0.0.3/bin/python",
+  "git_preservation": {
+    "authenticated_user": "robbyjo",
+    "outer_head": "653afaa99f6a64b59206791aea20592a89e90729",
+    "unchanged_outer_tracked_files": 45,
+    "protected_file_hashes_checked": 4,
+    "worktrees_preserved": true,
+    "merge_state_clear": true
+  },
+  "recovery": {
+    "published_scripts": "tools/literature/commot/replay_liver_maps.sh and verify_direction.py at the published commit",
+    "public_input_recovery": "LIVER-REFERENCE-GCS.json",
+    "packaged_and_replay_checks": "DIRECTION-PACKAGE.json",
+    "combined_report": "LIVER-DIRECTIONS.json",
+    "combined_report_sha256": "c3ca7b8272b0eb944e9c1535b92f85b52ad781f7abfddd8ad872382d64bca2fe"
+  }
+}
