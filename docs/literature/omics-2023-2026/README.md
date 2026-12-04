@@ -1,3 +1,17 @@
+# Spatial GWAS Cauchy combination with gsMap
+
+250 papers · 266 validated tool families (54 native, 212 upstream) · 2,683 reviewed observations · 139 pending observations · 195 missing labels.
+
+Native Java aggregation of matched per-spot spatial LDSC P values by annotation and section, with gsMap v1.73.8 outlier selection, Cauchy combination and unfiltered medians.
+
+**Warnings and required actions**
+
+Use spot-level regression results and matching annotation identifiers for each section. The two surveyed studies published combined P values. Their original spot-level inputs and software versions are needed to replay their historical spatial regressions.
+
+[Command and comparison results](../../gsmap.md)
+
+---
+
 # Variant annotation in 25 studies
 
 250 papers · 265 validated tool families (53 native, 212 upstream) · 2,681 reviewed observations · 141 pending observations · 196 missing labels.

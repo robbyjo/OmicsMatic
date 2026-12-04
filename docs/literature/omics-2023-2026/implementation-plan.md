@@ -1,3 +1,17 @@
+# Spatial GWAS Cauchy combination with gsMap
+
+250 papers · 266 validated tool families (54 native, 212 upstream) · 2,683 reviewed observations · 139 pending observations · 195 missing labels.
+
+Native Java aggregation of matched per-spot spatial LDSC P values by annotation and section, with gsMap v1.73.8 outlier selection, Cauchy combination and unfiltered medians.
+
+**Warnings and required actions**
+
+Use spot-level regression results and matching annotation identifiers for each section. The two surveyed studies published combined P values. Their original spot-level inputs and software versions are needed to replay their historical spatial regressions.
+
+[Command and comparison results](../../gsmap.md)
+
+---
+
 # Variant annotation in 25 studies
 
 250 papers · 265 validated tool families (53 native, 212 upstream) · 2,681 reviewed observations · 141 pending observations · 196 missing labels.
@@ -1862,7 +1876,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | muscat | 2 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |
 | PAL2NAL | 2 | native-subset-validated | Native Java v14/v14.1-matching protein-guided codon back-translation through pal2nal-tools. Complete UTF-8 protein FASTA/CLUSTAL and 1..128 DNA/RNA FASTA files; explicit headers, ID/order pairing, placement, exact/relaxed matching, genetic code, normalization, selection, filters, verification thresholds and capacities. Complete raw snapshots, per-cell DNA coordinates, original flanks and every triplet drop remain available. Filtered/expanded FASTA and opaque-ID sequential PHYLIP/CLUSTAL exports are checked; portable verification recomputes the complete mapping and result. No external PAL2NAL runtime or analysis-time installation. Original table 10, initiator and uppercase universal-stop filter differences remain explicit; optional selected-v14-table filtering is a named native departure. Current-source Windows/Linux workflow is available; older released0.3.7 executables lack this command. No full original web/HTML/unknown-residue/partial-splice behavior, inferred author options, PAML inference or full-paper equivalence. Read PAL2NAL_WORKFLOW.md. |
 | Sambamba | 2 | missing | Actual Sambamba execution and study-specific duplicate semantics remain missing; SAMtools/Picard are distinct implementations. |
-| gsMap | 2 | missing | Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending. |
+| gsMap | 2 | native-subset-validated | Native Java aggregation of matched per-spot spatial LDSC P values by annotation and section, with gsMap v1.73.8 outlier selection, Cauchy combination and unfiltered medians. |
 | scds | 2 | upstream-adapter-validated | Per-sample scds doublet detection with native Java CXDS scoring and an original 1.18.0 runtime for boosted scores, hybrid scores and estimated calls. |
 | DeepRVAT | 2 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
 | EasyQC | 2 | upstream-adapter-validated | EasyQC 23.8 allele harmonization with GRCh37 SNP filters, native Wald P, EAF and cohort SE diagnostics, and optional signed positive controls. |

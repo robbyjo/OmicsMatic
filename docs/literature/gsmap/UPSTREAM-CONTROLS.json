@@ -1,0 +1,553 @@
+{
+  "release": "1.73.8",
+  "repository": "https://github.com/JianYang-Lab/gsMap/tree/7fbdcf80cb3e35a341cf1a955bb4809f3e5e6e02",
+  "wheel_sha256": "2c2c0eab82ad0cf69d55373b62656a7232c33215580f5fe3abc62a4917e32837",
+  "module_sha256": {
+    "gsMap/cauchy_combination_test.py": "4a2532a892abe004c5b5182c084278de3a067126a008e9e7bab901d45950881e",
+    "gsMap/config.py": "2773a059fd59039a23e08c5e0a6f3385c2e69d5637133f3e95d2693a7b6e1493"
+  },
+  "runtime": {
+    "python": "3.12.3",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "pandas": "2.2.3",
+    "anndata": "0.10.9",
+    "scanpy": "1.10.4"
+  },
+  "scope": "The original regional Cauchy module and configuration from the unmodified release wheel ran with their required imports. Earlier gsMap modeling stages were outside this control.",
+  "source_recovery": "Install the official gsmap==1.73.8 wheel with SHA-256 verification using --no-deps. Supply the named reference library versions, including pyfiglet 1.0.2, PyYAML 6.0.2 and psutil 6.1.1. The source-pinned run_upstream.py imports the original CauchyCombinationConfig and run_Cauchy_combination without replacing either. Rerun verify_cauchy.py --jar FILE --workdir NEW_DIR --report NEW_JSON.",
+  "developer_study": "DEVELOPER-STUDY.json compares region results for public paper spot-level inputs. DEVELOPER-REFERENCE-GCS.json gives their workbook recovery paths.",
+  "jar_sha256": "04ef1dec2bc74727d5e4e47f5e37f58342f1a220c2f48628e692e19b5e36fcbc",
+  "probability_comparison": {
+    "relative_tolerance": 2e-13,
+    "absolute_tolerance": 0,
+    "missing_medians": "must match",
+    "output_order": "ascending combined P, ties reported separately"
+  },
+  "scipy_cauchy_cdf_source": "def _cdf(self, x):\n        return 0.5 + 1.0/np.pi*np.arctan(x)",
+  "one_minus_scipy_cdf": {
+    "10000000000000.0": 3.175237850427948e-14,
+    "30000000000000.0": 1.0658141036401503e-14,
+    "100000000000000.0": 3.1086244689504383e-15
+  },
+  "upstream_empty_acat": 0.5,
+  "cases": {
+    "duplicate_obs_no_intersection": {
+      "upstream_exception": {
+        "type": "InvalidIndexError",
+        "message": "Reindexing only valid with uniquely valued Index objects"
+      },
+      "upstream_warnings": [
+        "Observation names are not unique. To make them unique, call `.obs_names_make_unique`."
+      ],
+      "java_exit": 2,
+      "java_result_present": false,
+      "outcomes_match": true
+    },
+    "unmatched_bad_p_within_joined_section": {
+      "upstream_exception": {
+        "type": "TypeError",
+        "message": "loop of ufunc does not support argument 0 of type str which has no callable log10 method"
+      },
+      "upstream_warnings": [],
+      "java_exit": 2,
+      "java_result_present": false,
+      "outcomes_match": true
+    },
+    "unmatched_bad_p_only_section": {
+      "upstream_exception": null,
+      "upstream_warnings": [],
+      "original": [],
+      "java_exit": 0,
+      "java_result_present": true,
+      "matching_labels": 0,
+      "identical_numeric_or_missing_values": {
+        "p_cauchy": 0,
+        "p_median": 0
+      },
+      "numeric_or_label_differences": {},
+      "java_ascending_p_cauchy": true,
+      "identical_row_order": true,
+      "outcomes_match": true
+    },
+    "unmatched_bad_p_and_float_section": {
+      "upstream_exception": null,
+      "upstream_warnings": [
+        "The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation."
+      ],
+      "original": [
+        {
+          "annotation": "Y",
+          "p_cauchy": 0.5,
+          "p_median": 0.5
+        }
+      ],
+      "java_exit": 0,
+      "java_result_present": true,
+      "matching_labels": 1,
+      "identical_numeric_or_missing_values": {
+        "p_cauchy": 1,
+        "p_median": 1
+      },
+      "numeric_or_label_differences": {},
+      "java_ascending_p_cauchy": true,
+      "identical_row_order": true,
+      "outcomes_match": true
+    },
+    "unmatched_bad_p_and_mixed_numeric_sections": {
+      "upstream_exception": null,
+      "upstream_warnings": [
+        "The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation."
+      ],
+      "original": [
+        {
+          "annotation": "Y",
+          "p_cauchy": 1.0,
+          "p_median": 0.75
+        }
+      ],
+      "java_exit": 0,
+      "java_result_present": true,
+      "matching_labels": 1,
+      "identical_numeric_or_missing_values": {
+        "p_cauchy": 1,
+        "p_median": 1
+      },
+      "numeric_or_label_differences": {},
+      "java_ascending_p_cauchy": true,
+      "identical_row_order": true,
+      "outcomes_match": true
+    },
+    "unmatched_bad_p_and_integer_section": {
+      "upstream_exception": {
+        "type": "TypeError",
+        "message": "loop of ufunc does not support argument 0 of type int which has no callable log10 method"
+      },
+      "upstream_warnings": [],
+      "java_exit": 2,
+      "java_result_present": false,
+      "outcomes_match": true
+    },
+    "multi_section_duplicate_ldsc_and_literal_label": {
+      "upstream_exception": null,
+      "upstream_warnings": [],
+      "original": [
+        {
+          "annotation": "neural",
+          "p_cauchy": 0.11888408878259349,
+          "p_median": 0.11
+        },
+        {
+          "annotation": "vascular",
+          "p_cauchy": 0.5,
+          "p_median": 0.2
+        },
+        {
+          "annotation": "n/a",
+          "p_cauchy": 0.654068341376122,
+          "p_median": 0.6000000000000001
+        }
+      ],
+      "joined_and_filtered": {
+        "n/a": {
+          "joined_p_values": 2,
+          "filtered_candidates": 2,
+          "used_filtered_values": false,
+          "p_values_combined": 2
+        },
+        "neural": {
+          "joined_p_values": 5,
+          "filtered_candidates": 5,
+          "used_filtered_values": false,
+          "p_values_combined": 5
+        },
+        "vascular": {
+          "joined_p_values": 1,
+          "filtered_candidates": 0,
+          "used_filtered_values": true,
+          "p_values_combined": 0
+        }
+      },
+      "java_exit": 0,
+      "java_result_present": true,
+      "matching_labels": 3,
+      "identical_numeric_or_missing_values": {
+        "p_cauchy": 3,
+        "p_median": 3
+      },
+      "numeric_or_label_differences": {},
+      "java_ascending_p_cauchy": true,
+      "identical_row_order": true,
+      "outcomes_match": true
+    },
+    "filter_thresholds_tails_and_missing": {
+      "upstream_exception": null,
+      "upstream_warnings": [
+        "divide by zero encountered in log10",
+        "invalid value encountered in subtract"
+      ],
+      "original": [
+        {
+          "annotation": "zero_retained",
+          "p_cauchy": 0.0,
+          "p_median": 0.0
+        },
+        {
+          "annotation": "small_branch",
+          "p_cauchy": 1.6363636363636364e-300,
+          "p_median": 2e-300
+        },
+        {
+          "annotation": "tiny",
+          "p_cauchy": 1.8461538461538465e-16,
+          "p_median": 2e-16
+        },
+        {
+          "annotation": "near_1e15",
+          "p_cauchy": 1.5543122344752192e-15,
+          "p_median": 2e-15
+        },
+        {
+          "annotation": "rounded_cdf",
+          "p_cauchy": 1.84297022087776e-14,
+          "p_median": 2e-14
+        },
+        {
+          "annotation": "removed_20_of_100",
+          "p_cauchy": 5.00000152392488e-10,
+          "p_median": 0.01
+        },
+        {
+          "annotation": "removed_21_of_2100",
+          "p_cauchy": 9.999968408891391e-09,
+          "p_median": 0.01
+        },
+        {
+          "annotation": "strict_equal_cutoff",
+          "p_cauchy": 0.0006010709997392727,
+          "p_median": 0.001
+        },
+        {
+          "annotation": "removed_19_of_100",
+          "p_cauchy": 0.002703532467482117,
+          "p_median": 0.01
+        },
+        {
+          "annotation": "removed_20_of_2100",
+          "p_cauchy": 0.0027047987977593113,
+          "p_median": 0.01
+        },
+        {
+          "annotation": "equal_20",
+          "p_cauchy": 0.20000000000000007,
+          "p_median": 0.2
+        },
+        {
+          "annotation": "zero_trimmed",
+          "p_cauchy": 0.38309858102999916,
+          "p_median": 0.4
+        },
+        {
+          "annotation": "strict_zero_iqr",
+          "p_cauchy": 0.4,
+          "p_median": 0.2
+        },
+        {
+          "annotation": "single_zero",
+          "p_cauchy": 0.5,
+          "p_median": 0.0
+        },
+        {
+          "annotation": "single_one",
+          "p_cauchy": 0.5,
+          "p_median": 1.0
+        },
+        {
+          "annotation": "equal_19",
+          "p_cauchy": 0.5,
+          "p_median": 0.2
+        },
+        {
+          "annotation": "short_missing",
+          "p_cauchy": 0.5,
+          "p_median": null
+        },
+        {
+          "annotation": "one_retained",
+          "p_cauchy": 1.0,
+          "p_median": 0.3
+        },
+        {
+          "annotation": "one_only_20",
+          "p_cauchy": 1.0,
+          "p_median": 1.0
+        }
+      ],
+      "joined_and_filtered": {
+        "equal_19": {
+          "joined_p_values": 19,
+          "filtered_candidates": 0,
+          "used_filtered_values": true,
+          "p_values_combined": 0
+        },
+        "equal_20": {
+          "joined_p_values": 20,
+          "filtered_candidates": 0,
+          "used_filtered_values": false,
+          "p_values_combined": 20
+        },
+        "single_zero": {
+          "joined_p_values": 1,
+          "filtered_candidates": 0,
+          "used_filtered_values": true,
+          "p_values_combined": 0
+        },
+        "single_one": {
+          "joined_p_values": 1,
+          "filtered_candidates": 0,
+          "used_filtered_values": true,
+          "p_values_combined": 0
+        },
+        "strict_equal_cutoff": {
+          "joined_p_values": 9,
+          "filtered_candidates": 8,
+          "used_filtered_values": true,
+          "p_values_combined": 8
+        },
+        "strict_zero_iqr": {
+          "joined_p_values": 7,
+          "filtered_candidates": 1,
+          "used_filtered_values": true,
+          "p_values_combined": 1
+        },
+        "small_branch": {
+          "joined_p_values": 3,
+          "filtered_candidates": 3,
+          "used_filtered_values": false,
+          "p_values_combined": 3
+        },
+        "near_1e15": {
+          "joined_p_values": 3,
+          "filtered_candidates": 3,
+          "used_filtered_values": false,
+          "p_values_combined": 3
+        },
+        "tiny": {
+          "joined_p_values": 3,
+          "filtered_candidates": 3,
+          "used_filtered_values": false,
+          "p_values_combined": 3
+        },
+        "rounded_cdf": {
+          "joined_p_values": 3,
+          "filtered_candidates": 3,
+          "used_filtered_values": false,
+          "p_values_combined": 3
+        },
+        "one_retained": {
+          "joined_p_values": 5,
+          "filtered_candidates": 5,
+          "used_filtered_values": false,
+          "p_values_combined": 5
+        },
+        "zero_trimmed": {
+          "joined_p_values": 9,
+          "filtered_candidates": 8,
+          "used_filtered_values": true,
+          "p_values_combined": 8
+        },
+        "zero_retained": {
+          "joined_p_values": 20,
+          "filtered_candidates": 0,
+          "used_filtered_values": false,
+          "p_values_combined": 20
+        },
+        "one_only_20": {
+          "joined_p_values": 20,
+          "filtered_candidates": 0,
+          "used_filtered_values": false,
+          "p_values_combined": 20
+        },
+        "short_missing": {
+          "joined_p_values": 3,
+          "filtered_candidates": 0,
+          "used_filtered_values": true,
+          "p_values_combined": 0
+        },
+        "removed_19_of_100": {
+          "joined_p_values": 100,
+          "filtered_candidates": 81,
+          "used_filtered_values": true,
+          "p_values_combined": 81
+        },
+        "removed_20_of_100": {
+          "joined_p_values": 100,
+          "filtered_candidates": 80,
+          "used_filtered_values": false,
+          "p_values_combined": 100
+        },
+        "removed_20_of_2100": {
+          "joined_p_values": 2100,
+          "filtered_candidates": 2080,
+          "used_filtered_values": true,
+          "p_values_combined": 2080
+        },
+        "removed_21_of_2100": {
+          "joined_p_values": 2100,
+          "filtered_candidates": 2079,
+          "used_filtered_values": false,
+          "p_values_combined": 2100
+        }
+      },
+      "java_exit": 0,
+      "java_result_present": true,
+      "matching_labels": 19,
+      "identical_numeric_or_missing_values": {
+        "p_cauchy": 19,
+        "p_median": 19
+      },
+      "numeric_or_label_differences": {},
+      "java_ascending_p_cauchy": true,
+      "identical_row_order": false,
+      "outcomes_match": true
+    },
+    "empty_intersection": {
+      "upstream_exception": null,
+      "upstream_warnings": [],
+      "original": [],
+      "java_exit": 0,
+      "java_result_present": true,
+      "matching_labels": 0,
+      "identical_numeric_or_missing_values": {
+        "p_cauchy": 0,
+        "p_median": 0
+      },
+      "numeric_or_label_differences": {},
+      "java_ascending_p_cauchy": true,
+      "identical_row_order": true,
+      "outcomes_match": true
+    },
+    "numeric_ldsc_spot_inference": {
+      "upstream_exception": null,
+      "upstream_warnings": [],
+      "original": [
+        {
+          "annotation": "unpadded",
+          "p_cauchy": 0.5,
+          "p_median": 0.4
+        }
+      ],
+      "java_exit": 0,
+      "java_result_present": true,
+      "matching_labels": 1,
+      "identical_numeric_or_missing_values": {
+        "p_cauchy": 1,
+        "p_median": 1
+      },
+      "numeric_or_label_differences": {},
+      "java_ascending_p_cauchy": true,
+      "identical_row_order": true,
+      "outcomes_match": true
+    },
+    "duplicate_observation_names": {
+      "upstream_exception": {
+        "type": "InvalidIndexError",
+        "message": "Reindexing only valid with uniquely valued Index objects"
+      },
+      "upstream_warnings": [
+        "Observation names are not unique. To make them unique, call `.obs_names_make_unique`."
+      ],
+      "java_exit": 2,
+      "java_result_present": false,
+      "outcomes_match": true
+    },
+    "missing_annotation": {
+      "upstream_exception": {
+        "type": "IndexError",
+        "message": "index -1 is out of bounds for axis 0 with size 0"
+      },
+      "upstream_warnings": [
+        "Mean of empty slice.",
+        "invalid value encountered in scalar divide"
+      ],
+      "java_exit": 2,
+      "java_result_present": false,
+      "outcomes_match": true
+    },
+    "large_group_missing_p": {
+      "upstream_exception": {
+        "type": "Exception",
+        "message": "Cannot have NAs in the p-values."
+      },
+      "upstream_warnings": [],
+      "java_exit": 2,
+      "java_result_present": false,
+      "outcomes_match": true
+    },
+    "both_zero_and_one": {
+      "upstream_exception": {
+        "type": "Exception",
+        "message": "Cannot have both 0 and 1 p-values."
+      },
+      "upstream_warnings": [
+        "divide by zero encountered in log10",
+        "invalid value encountered in subtract"
+      ],
+      "java_exit": 2,
+      "java_result_present": false,
+      "outcomes_match": true
+    },
+    "out_of_range_after_filter_fallback": {
+      "upstream_exception": {
+        "type": "Exception",
+        "message": "P-values must be between 0 and 1."
+      },
+      "upstream_warnings": [
+        "invalid value encountered in log10"
+      ],
+      "java_exit": 2,
+      "java_result_present": false,
+      "outcomes_match": true
+    }
+  },
+  "summary": {
+    "cases": 15,
+    "expected_failures": 8,
+    "matching_outcomes": 15,
+    "annotation_rows": 25,
+    "identical_combined_p": 25,
+    "identical_median_or_missing": 25,
+    "ties": "Both results sort by ascending combined P. When combined P values tie, pandas quicksort and Java stable sorting can display tied annotations in different orders."
+  },
+  "direct_tail_qualification": {
+    "artifact": "CDF-TAIL.json",
+    "sha256": "496effe310ee45a42a1e3c8010c47c053fd94490d1fba37dc2a38831c0ad23e9",
+    "comparisons": {
+      "random_log_uniform": {
+        "comparisons": 2700000,
+        "different_p": 89110,
+        "max_abs_p": 2.220446049250313e-16,
+        "max_relative_p": 3.10415027527584e-14,
+        "max_absolute_log10_p": 1.3322676295501878e-14
+      },
+      "targeted_rounding_boundaries": {
+        "comparisons": 6550786,
+        "different_p": 1466,
+        "max_abs_p": 2.220446049250313e-16,
+        "max_relative_p": 0.006802721088435374,
+        "max_absolute_log10_p": 0.002944380646782818
+      }
+    },
+    "forced_rounding_example": {
+      "statistic_hex": "0x1.1b17c67f2bae3p+44",
+      "numpy_atan_hex": "0x1.921fb54442c31p+0",
+      "system_libm_atan_hex": "0x1.921fb54442c31p+0",
+      "reciprocal_atan_hex": "0x1.921fb54442c30p+0",
+      "original_p": 1.63202784619898e-14,
+      "packaged_p": 1.6431300764452317e-14,
+      "system_reciprocal_p": 1.6431300764452317e-14,
+      "absolute_log10_p_difference": 0.002944380646781042
+    },
+    "scope": "The ordinary CDF in this release computes 1 minus SciPy's rounded CDF. Last-bit angle differences can amplify relative tail error. Inspect the separate result ledger for each interval and each published specimen statistic."
+  }
+}

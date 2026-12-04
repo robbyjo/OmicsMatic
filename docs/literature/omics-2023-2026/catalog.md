@@ -1,3 +1,17 @@
+# Spatial GWAS Cauchy combination with gsMap
+
+250 papers · 266 validated tool families (54 native, 212 upstream) · 2,683 reviewed observations · 139 pending observations · 195 missing labels.
+
+Native Java aggregation of matched per-spot spatial LDSC P values by annotation and section, with gsMap v1.73.8 outlier selection, Cauchy combination and unfiltered medians.
+
+**Warnings and required actions**
+
+Use spot-level regression results and matching annotation identifiers for each section. The two surveyed studies published combined P values. Their original spot-level inputs and software versions are needed to replay their historical spatial regressions.
+
+[Command and comparison results](../../gsmap.md)
+
+---
+
 # Variant annotation in 25 studies
 
 250 papers · 265 validated tool families (53 native, 212 upstream) · 2,681 reviewed observations · 141 pending observations · 196 missing labels.
@@ -4062,7 +4076,7 @@ Nature Genetics · 2026-09-07 · [DOI](https://doi.org/10.1038/s41588-026-02741-
 | CellBender | Applied CellBender 0.1.0 remove-background to raw PBMC droplet count matrices to remove cell-free ambient RNA and call cells before per-cell filtering and doublet removal. | Methods / Alignment, quantification and QC of PBMC scRNA-seq data |
 | Cell Ranger | Processed droplet scRNA-seq libraries with Cell Ranger v7, aligned to GRCh38 using its STAR alignment and created raw count matrices. | Methods / Alignment, quantification and QC of PBMC scRNA-seq data |
 | FUMA | Used FUMA 1.6.1 with reported default parameters to identify independent loci, calling a locus novel if no previously reported variant lay within 250 kb of its lead variant. | Methods / GWAS meta-analysis |
-| gsMap | Spatial mapping of genetic trait associations. | Methods / Spatially resolved mapping of regions associated with MS |
+| gsMap | The authors ran gsMap jointly on eight active and four inactive multiple sclerosis lesion slides with European-ancestry GWAS results. After learning latent representations, computing spot-specific gene scores and fitting spatial LD score regression, they pooled spot P values within each condition for six niche annotations. | Methods / Spatially resolved mapping of regions associated with MS |
 | gwas-sumstats-harmoniser | Followed the GWAS Catalog harmonizer’s reference-strand consensus-rate procedure over nonpalindromic variants after build conversion. The paragraph does not specify direct command execution. | Methods / GWAS meta-analysis |
 | Harmony | The authors applied Scanpy’s reported harmony_integrate function after expression PCA and used 30 adjusted components for dimensional reduction and PBMC annotation. | Methods / Manual annotation of PBMC scRNA-seq data |
 | KING | Genetic kinship and relatedness estimation. | Methods / QC and imputation in the Japanese datasets |
@@ -4226,7 +4240,7 @@ Nature Genetics · 2026-08-26 · [DOI](https://doi.org/10.1038/s41588-026-02735-
 | FUSION | Transcriptome-wide association and conditional follow-up. | Methods / Biological annotations / Gene expression of second-order factors |
 | Genomic SEM | Genetic covariance and structural equation modelling. | Methods / Data selection and processing |
 | GSA-MiXeR | Used GSA-MiXeR2.1.1 for exploratory gene-set heritability/enrichment,retaining AIC-positive sets with enrichment above1 and optionally filtering by MAGMA Bonferroni significance. | Methods / Biological annotations / Gene set enrichment |
-| gsMap | Spatial mapping of genetic trait associations. | Methods / Biological annotations / gsMAP |
+| gsMap | The authors integrated frontal-cortex CosMx data with GWAS for four disease–depression factors and depression alone. They used Cauchy P values to test 14 cell-type annotations at 0.05/14, then used separate gene-correlation and MAGMA criteria to prioritize genes. | Methods / Biological annotations / gsMAP |
 | LCV | Latent causal-variable genetic analysis. | Methods / Gastrointestinal factor follow-up analysis / LCV |
 | LDSC | SNP heritability, genetic correlation or functional partitioning. | Methods / LD score regression |
 | MAGMA | Used MAGMA gene-set P-values with Bonferroni correction to conservatively prefilter exploratory GSA-MiXeR2.1.1 enrichment results,alongside an unfiltered exploratory report. | Methods / Biological annotations / Gene set enrichment |

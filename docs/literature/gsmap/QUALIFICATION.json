@@ -1,0 +1,56 @@
+{
+  "native_version_reference": "1.73.8",
+  "upstream_commit": "7fbdcf80cb3e35a341cf1a955bb4809f3e5e6e02",
+  "source": "https://github.com/JianYang-Lab/gsMap/blob/7fbdcf80cb3e35a341cf1a955bb4809f3e5e6e02/src/gsMap/cauchy_combination_test.py",
+  "command": "gsmap-cauchy",
+  "packaged_jar_sha256": "04ef1dec2bc74727d5e4e47f5e37f58342f1a220c2f48628e692e19b5e36fcbc",
+  "packaged_jar_bytes": 248329159,
+  "packaged_classes_sha256": {
+    "GsMapCauchy": "1cc9cb910742e2e1da74e9152c37e1119c10d934530b2df90391c0ec5d3e283a",
+    "GsMapCauchyCli": "130cd66b05c8b88ddd5fe669ed8f72002c44ad11959933ffa0a3855150e5fec1",
+    "GsMapObs": "24ec59b69c6e94d5ad2f7243e447391e8771e0a8d4f07b39a638e09ce20c3213"
+  },
+  "junit": [
+    "agreesWithEmptyFilteredBoundaryTinyAndMissingInputs()",
+    "emptyJoinCanDiscardAnEntireNonnumericPColumn()",
+    "reproducesNumpyScipyTailRoundingAndGsMapAsymptote()",
+    "rejectsDuplicateObsAndMissingSelectedLabelsAndPreservesOldOutput()",
+    "poolsCategoricalH5adAndExportedObsAfterSpotInference()"
+  ],
+  "real_developer_comparisons": 5,
+  "all_end_to_end_controls_passed": true,
+  "original_failure_controls_passed": 8,
+  "real_annotation_groups": 66,
+  "real_compared_endpoints": 132,
+  "max_abs_log10_difference": {
+    "p_cauchy": 8.881784197001252e-16,
+    "p_median": 1.1102230246251565e-16
+  },
+  "cdf_boundary_comparisons": {
+    "comparisons": 6550786,
+    "different_p": 1466,
+    "max_abs_p": 2.220446049250313e-16,
+    "max_relative_p": 0.006802721088435374,
+    "max_absolute_log10_p": 0.002944380646782818
+  },
+  "cdf_random_comparisons": {
+    "comparisons": 2700000,
+    "different_p": 89110,
+    "max_abs_p": 2.220446049250313e-16,
+    "max_relative_p": 3.10415027527584e-14,
+    "max_absolute_log10_p": 1.3322676295501878e-14
+  },
+  "historical_figure_1c_matches": 0,
+  "historical_table_s3_matches": 0,
+  "whole_spatial_ldsc_implemented": false,
+  "whole_study_reproduced": false,
+  "evidence_sha256": {
+    "SOURCE-ROLES.json": "a1f8d0e452871c69619000a8c088d8e9242af7920f055bcee8206dbf7cddd31c",
+    "PAPER-RESULTS.json": "e1e872c9b731ca15e046401898796fa1a4675af783e844a42f9303d116bec610",
+    "PAPER-REFERENCE-GCS.json": "38c15e4a9f398767dd36964661c257b69719000cd01b4396f12117675ef237e0",
+    "UPSTREAM-CONTROLS.json": "dd1a5869d300be6d6f4e1028071db9c4006ce310bab691b5fa978a292497f8c9",
+    "DEVELOPER-STUDY.json": "c48c938f28052bab2b20c55c24af2a45924a0121a696487ffa4903101096b381",
+    "DEVELOPER-REFERENCE-GCS.json": "8173c9b642394beb65d6687d8e80da81f976c0eb6787f746d5c64ed370595364",
+    "CDF-TAIL.json": "496effe310ee45a42a1e3c8010c47c053fd94490d1fba37dc2a38831c0ad23e9"
+  }
+}

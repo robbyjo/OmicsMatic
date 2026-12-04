@@ -337,6 +337,8 @@ public final class JLinAlgCli {
             return SyriCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("jalview"))
             return JalviewCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("gsmap-cauchy"))
+            return GsMapCauchyCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("commot"))
             return CommotCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("commot-direction"))
@@ -727,6 +729,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar locityper --help
               java -jar omicsmatic-<version>.jar majiq --help
               java -jar omicsmatic-<version>.jar majiq-cat --help
+              java -jar omicsmatic-<version>.jar gsmap-cauchy --help
               java -jar omicsmatic-<version>.jar commot --help
               java -jar omicsmatic-<version>.jar commot-direction --help
               java -jar omicsmatic-<version>.jar predictdb --help

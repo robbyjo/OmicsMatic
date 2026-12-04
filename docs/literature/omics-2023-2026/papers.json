@@ -53724,18 +53724,23 @@
       {
         "tool_id": "gsmap",
         "tool": "gsMap",
-        "analysis_role": "Spatial mapping of genetic trait associations",
+        "analysis_role": "spot-level spatial GWAS followed by Cauchy combination across slides within lesion condition",
         "evidence_section": "Methods / Spatially resolved mapping of regions associated with MS",
         "evidence_paragraph_index": 50,
         "matched_text": "gsMap",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "b778bd2fb4c704b1a2bbe259440de5847037cad266ddbaa4c2d44ca01461285b",
-        "use_summary": "Spatial mapping of genetic trait associations.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553293/ (section: Methods / Spatially resolved mapping of regions associated with MS)"
+        "use_summary": "The authors ran gsMap jointly on eight active and four inactive multiple sclerosis lesion slides with European-ancestry GWAS results. After learning latent representations, computing spot-specific gene scores and fitting spatial LD score regression, they pooled spot P values within each condition for six niche annotations.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553293/ (section: Methods / Spatially resolved mapping of regions associated with MS)",
+        "implementation_scope_note": "The aggregation uses per-spot LDSC P values and niche labels. Four paired niche results are reported in the text. The original spot-level regression results and exact gsMap version are unresolved.",
+        "source_role_qualification": {
+          "record": "docs/literature/gsmap/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "gwas-sumstats-harmoniser",
@@ -57329,18 +57334,23 @@
       {
         "tool_id": "gsmap",
         "tool": "gsMap",
-        "analysis_role": "Spatial mapping of genetic trait associations",
+        "analysis_role": "cell-type aggregation of spatial genetic associations in frontal cortex",
         "evidence_section": "Methods / Biological annotations / gsMAP",
         "evidence_paragraph_index": 46,
         "matched_text": "gsMAP",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "14104cb4efc5f0c1ba08fa2edcb161626998836273273495df83a1eb9890403a",
-        "use_summary": "Spatial mapping of genetic trait associations.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553304/ (section: Methods / Biological annotations / gsMAP)"
+        "use_summary": "The authors integrated frontal-cortex CosMx data with GWAS for four disease–depression factors and depression alone. They used Cauchy P values to test 14 cell-type annotations at 0.05/14, then used separate gene-correlation and MAGMA criteria to prioritize genes.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553304/ (section: Methods / Biological annotations / gsMAP)",
+        "implementation_scope_note": "Supplementary Tables 47–51 and Figure 5c specify the 70 combinations of trait and cell annotation. Spot-level inputs and the study's gsMap version remain unresolved. The ACAT across tissues for Figure 5a and gene prioritization for Figure 5d are separate analyses.",
+        "source_role_qualification": {
+          "record": "docs/literature/gsmap/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "lcv",

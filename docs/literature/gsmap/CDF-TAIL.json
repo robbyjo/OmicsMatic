@@ -1,0 +1,359 @@
+{
+  "jar_sha256": "04ef1dec2bc74727d5e4e47f5e37f58342f1a220c2f48628e692e19b5e36fcbc",
+  "scipy": "1.13.1",
+  "numpy": "1.26.4",
+  "avx512_skx": true,
+  "sources": {
+    "numpy_loop_dispatch": "https://github.com/numpy/numpy/blob/v1.26.4/numpy/core/src/umath/loops_umath_fp.dispatch.c.src",
+    "avx512_kernel": "https://github.com/numpy/SVML/blob/1b21e453f6b1ba6a6aca392b1d810d9d41576123/linux/avx512/svml_z0_atan_d_la.s"
+  },
+  "study_and_boundary_examples": {
+    "human_cs8_MCHC_HEP": {
+      "statistic_hex": "0x1.5701bebcc5d5dp+26",
+      "numpy_atan_hex": "0x1.921fb5147ec51p+0",
+      "system_libm_atan_hex": "0x1.921fb5147ec52p+0",
+      "reciprocal_atan_hex": "0x1.921fb5147ec51p+0",
+      "original_p": 3.5400341547031644e-09,
+      "packaged_p": 3.5400341547031644e-09,
+      "system_reciprocal_p": 3.5400341547031644e-09,
+      "absolute_log10_p_difference": 0.0
+    },
+    "human_cs8_MCHC_visceral_endoderm": {
+      "statistic_hex": "0x1.1bf4f24604411p+26",
+      "numpy_atan_hex": "0x1.921fb50a8fe58p+0",
+      "system_libm_atan_hex": "0x1.921fb50a8fe59p+0",
+      "reciprocal_atan_hex": "0x1.921fb50a8fe58p+0",
+      "original_p": 4.276198950492471e-09,
+      "packaged_p": 4.276198950492471e-09,
+      "system_reciprocal_p": 4.276198950492471e-09,
+      "absolute_log10_p_difference": 0.0
+    },
+    "human_cs8_MCHC_erythroid": {
+      "statistic_hex": "0x1.458e6a4836b2fp+23",
+      "numpy_atan_hex": "0x1.921fb3b1a6d5fp+0",
+      "system_libm_atan_hex": "0x1.921fb3b1a6d60p+0",
+      "reciprocal_atan_hex": "0x1.921fb3b1a6d5fp+0",
+      "original_p": 2.983830005298671e-08,
+      "packaged_p": 2.983830005298671e-08,
+      "system_reciprocal_p": 2.983830005298671e-08,
+      "absolute_log10_p_difference": 0.0
+    },
+    "human_cs8_height_mesoderm": {
+      "statistic_hex": "0x1.69f08c0016c97p+45",
+      "numpy_atan_hex": "0x1.921fb54442cbdp+0",
+      "system_libm_atan_hex": "0x1.921fb54442cbep+0",
+      "reciprocal_atan_hex": "0x1.921fb54442cbdp+0",
+      "original_p": 6.439293542825908e-15,
+      "packaged_p": 6.439293542825908e-15,
+      "system_reciprocal_p": 6.439293542825908e-15,
+      "absolute_log10_p_difference": 0.0
+    },
+    "targeted_reciprocal_rounding_boundary": {
+      "statistic_hex": "0x1.1b17c67f2bae3p+44",
+      "numpy_atan_hex": "0x1.921fb54442c31p+0",
+      "system_libm_atan_hex": "0x1.921fb54442c31p+0",
+      "reciprocal_atan_hex": "0x1.921fb54442c30p+0",
+      "original_p": 1.63202784619898e-14,
+      "packaged_p": 1.6431300764452317e-14,
+      "system_reciprocal_p": 1.6431300764452317e-14,
+      "absolute_log10_p_difference": 0.002944380646781042
+    }
+  },
+  "sweeps": [
+    {
+      "interval": [
+        1,
+        2.4375
+      ],
+      "random_log_uniform": {
+        "positive_statistics": 150000,
+        "comparisons_both_signs": 300000,
+        "different_positive_p": 21863,
+        "different_negative_p": 21863,
+        "max_abs_p": 2.220446049250313e-16,
+        "max_relative_p": 1.7909839060816942e-15,
+        "max_absolute_log10_p": 7.771561172376096e-16,
+        "example_at_max_log_error": {
+          "statistic_hex": "0x1.306f3e7d8d277p+1",
+          "original_p": 0.12669110145037332,
+          "packaged_p": 0.1266911014503731
+        }
+      }
+    },
+    {
+      "interval": [
+        2.4375,
+        8
+      ],
+      "random_log_uniform": {
+        "positive_statistics": 150000,
+        "comparisons_both_signs": 300000,
+        "different_positive_p": 22648,
+        "different_negative_p": 22648,
+        "max_abs_p": 2.220446049250313e-16,
+        "max_relative_p": 5.585439131416115e-15,
+        "max_absolute_log10_p": 2.4424906541753444e-15,
+        "example_at_max_log_error": {
+          "statistic_hex": "0x1.e95d161bcf22ap+2",
+          "original_p": 0.041394299037328164,
+          "packaged_p": 0.041394299037328386
+        }
+      }
+    },
+    {
+      "interval": [
+        8,
+        64
+      ],
+      "random_log_uniform": {
+        "positive_statistics": 150000,
+        "comparisons_both_signs": 300000,
+        "different_positive_p": 42,
+        "different_negative_p": 42,
+        "max_abs_p": 2.220446049250313e-16,
+        "max_relative_p": 1.519710351344808e-14,
+        "max_absolute_log10_p": 6.661338147750939e-15,
+        "example_at_max_log_error": {
+          "statistic_hex": "0x1.5c82653a009fcp+5",
+          "original_p": 0.007305490968346096,
+          "packaged_p": 0.007305490968346207
+        }
+      },
+      "targeted_rounding_boundaries": {
+        "positive_statistics": 550000,
+        "comparisons_both_signs": 1100000,
+        "different_positive_p": 506,
+        "different_negative_p": 506,
+        "max_abs_p": 2.220446049250313e-16,
+        "max_relative_p": 3.2473124229794145e-14,
+        "max_absolute_log10_p": 1.4210854715202004e-14,
+        "example_at_max_log_error": {
+          "statistic_hex": "0x1.745adf3094786p+5",
+          "original_p": 0.0068377961835068835,
+          "packaged_p": 0.0068377961835071055
+        }
+      }
+    },
+    {
+      "interval": [
+        64,
+        1024
+      ],
+      "random_log_uniform": {
+        "positive_statistics": 150000,
+        "comparisons_both_signs": 300000,
+        "different_positive_p": 2,
+        "different_negative_p": 2,
+        "max_abs_p": 1.1102230246251565e-16,
+        "max_relative_p": 3.10415027527584e-14,
+        "max_absolute_log10_p": 1.3322676295501878e-14,
+        "example_at_max_log_error": {
+          "statistic_hex": "0x1.63fa9e2a80ed7p+6",
+          "original_p": 0.0035765762806908574,
+          "packaged_p": 0.0035765762806909684
+        }
+      },
+      "targeted_rounding_boundaries": {
+        "positive_statistics": 550000,
+        "comparisons_both_signs": 1100000,
+        "different_positive_p": 91,
+        "different_negative_p": 91,
+        "max_abs_p": 2.220446049250313e-16,
+        "max_relative_p": 7.041484214990597e-13,
+        "max_absolute_log10_p": 3.0597746558669314e-13,
+        "example_at_max_log_error": {
+          "statistic_hex": "0x1.f8b65fcbed245p+9",
+          "original_p": 0.00031533778695735926,
+          "packaged_p": 0.0003153377869575813
+        }
+      }
+    },
+    {
+      "interval": [
+        1024,
+        100000.0
+      ],
+      "random_log_uniform": {
+        "positive_statistics": 150000,
+        "comparisons_both_signs": 300000,
+        "different_positive_p": 0,
+        "different_negative_p": 0,
+        "max_abs_p": 0.0,
+        "max_relative_p": 0.0,
+        "max_absolute_log10_p": 0.0,
+        "example_at_max_log_error": {
+          "statistic_hex": "0x1.d983a7902ff9ap+12",
+          "original_p": 4.2014293544445636e-05,
+          "packaged_p": 4.2014293544445636e-05
+        }
+      },
+      "targeted_rounding_boundaries": {
+        "positive_statistics": 550000,
+        "comparisons_both_signs": 1100000,
+        "different_positive_p": 37,
+        "different_negative_p": 37,
+        "max_abs_p": 2.220446049250313e-16,
+        "max_relative_p": 1.1202675463409274e-11,
+        "max_absolute_log10_p": 4.864553204697586e-12,
+        "example_at_max_log_error": {
+          "statistic_hex": "0x1.f5dbe47e60397p+14",
+          "original_p": 9.910338188867662e-06,
+          "packaged_p": 9.910338188978685e-06
+        }
+      }
+    },
+    {
+      "interval": [
+        100000.0,
+        10000000.0
+      ],
+      "random_log_uniform": {
+        "positive_statistics": 150000,
+        "comparisons_both_signs": 300000,
+        "different_positive_p": 0,
+        "different_negative_p": 0,
+        "max_abs_p": 0.0,
+        "max_relative_p": 0.0,
+        "max_absolute_log10_p": 0.0,
+        "example_at_max_log_error": {
+          "statistic_hex": "0x1.46dac4f03ad40p+20",
+          "original_p": 2.3775826396565947e-07,
+          "packaged_p": 2.3775826396565947e-07
+        }
+      },
+      "targeted_rounding_boundaries": {
+        "positive_statistics": 550000,
+        "comparisons_both_signs": 1100000,
+        "different_positive_p": 40,
+        "different_negative_p": 40,
+        "max_abs_p": 2.220446049250313e-16,
+        "max_relative_p": 2.837281022587404e-09,
+        "max_absolute_log10_p": 1.2322152187493884e-09,
+        "example_at_max_log_error": {
+          "statistic_hex": "0x1.f080e5199e8d4p+22",
+          "original_p": 3.9129822382300006e-08,
+          "packaged_p": 3.912982249332231e-08
+        }
+      }
+    },
+    {
+      "interval": [
+        10000000.0,
+        10000000000.0
+      ],
+      "random_log_uniform": {
+        "positive_statistics": 150000,
+        "comparisons_both_signs": 300000,
+        "different_positive_p": 0,
+        "different_negative_p": 0,
+        "max_abs_p": 0.0,
+        "max_relative_p": 0.0,
+        "max_absolute_log10_p": 0.0,
+        "example_at_max_log_error": {
+          "statistic_hex": "0x1.d6526de953f47p+32",
+          "original_p": 4.033995359975506e-11,
+          "packaged_p": 4.033995359975506e-11
+        }
+      },
+      "targeted_rounding_boundaries": {
+        "positive_statistics": 549989,
+        "comparisons_both_signs": 1099978,
+        "different_positive_p": 32,
+        "different_negative_p": 32,
+        "max_abs_p": 2.220446049250313e-16,
+        "max_relative_p": 9.168683700675118e-08,
+        "max_absolute_log10_p": 3.981908669459244e-08,
+        "example_at_max_log_error": {
+          "statistic_hex": "0x1.f56438f513deap+27",
+          "original_p": 1.2108859470671973e-09,
+          "packaged_p": 1.2108860580894998e-09
+        }
+      }
+    },
+    {
+      "interval": [
+        10000000000.0,
+        10000000000000.0
+      ],
+      "random_log_uniform": {
+        "positive_statistics": 150000,
+        "comparisons_both_signs": 300000,
+        "different_positive_p": 0,
+        "different_negative_p": 0,
+        "max_abs_p": 0.0,
+        "max_relative_p": 0.0,
+        "max_absolute_log10_p": 0.0,
+        "example_at_max_log_error": {
+          "statistic_hex": "0x1.1ddcee737788dp+39",
+          "original_p": 5.184741524999481e-13,
+          "packaged_p": 5.184741524999481e-13
+        }
+      },
+      "targeted_rounding_boundaries": {
+        "positive_statistics": 520509,
+        "comparisons_both_signs": 1041018,
+        "different_positive_p": 26,
+        "different_negative_p": 26,
+        "max_abs_p": 2.220446049250313e-16,
+        "max_relative_p": 0.001519756838905775,
+        "max_absolute_log10_p": 0.0006595209800543955,
+        "example_at_max_log_error": {
+          "statistic_hex": "0x1.facda430ff619p+41",
+          "original_p": 7.30526750203353e-14,
+          "packaged_p": 7.316369732279782e-14
+        }
+      }
+    },
+    {
+      "interval": [
+        10000000000000.0,
+        1000000000000000.0
+      ],
+      "random_log_uniform": {
+        "positive_statistics": 150000,
+        "comparisons_both_signs": 300000,
+        "different_positive_p": 0,
+        "different_negative_p": 0,
+        "max_abs_p": 0.0,
+        "max_relative_p": 0.0,
+        "max_absolute_log10_p": 0.0,
+        "example_at_max_log_error": {
+          "statistic_hex": "0x1.afbb8d7252c35p+49",
+          "original_p": 3.3306690738754696e-16,
+          "packaged_p": 3.3306690738754696e-16
+        }
+      },
+      "targeted_rounding_boundaries": {
+        "positive_statistics": 4895,
+        "comparisons_both_signs": 9790,
+        "different_positive_p": 1,
+        "different_negative_p": 1,
+        "max_abs_p": 1.1102230246251565e-16,
+        "max_relative_p": 0.006802721088435374,
+        "max_absolute_log10_p": 0.002944380646782818,
+        "example_at_max_log_error": {
+          "statistic_hex": "0x1.1b17c67f2bae3p+44",
+          "original_p": 1.63202784619898e-14,
+          "packaged_p": 1.6431300764452317e-14
+        }
+      }
+    }
+  ],
+  "interpretation": "Each test supplied the same statistic directly to the shipped Java Cauchy-tail method and original SciPy CDF. Both signs were tested in the ordinary gsMap CDF range. Forced rounding-boundary inputs expose remaining platform differences in very small probabilities. The public-study aggregation comparison has its own ledger.",
+  "counts": {
+    "random_log_uniform": {
+      "comparisons": 2700000,
+      "different_p": 89110,
+      "max_abs_p": 2.220446049250313e-16,
+      "max_relative_p": 3.10415027527584e-14,
+      "max_absolute_log10_p": 1.3322676295501878e-14
+    },
+    "targeted_rounding_boundaries": {
+      "comparisons": 6550786,
+      "different_p": 1466,
+      "max_abs_p": 2.220446049250313e-16,
+      "max_relative_p": 0.006802721088435374,
+      "max_absolute_log10_p": 0.002944380646782818
+    }
+  }
+}
