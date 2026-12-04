@@ -1,0 +1,44 @@
+{
+  "published_commit": "07c1f6a861b3bbc5ef70fc14fb1a27c00b9ea85e",
+  "status": "completed",
+  "removed_paths": [
+    "/tmp/omicsmatic-arriba-package/check/caller-release-grch37",
+    "/tmp/omicsmatic-arriba-package/check/caller-mcf7-grch37"
+  ],
+  "verified_files_per_directory": [
+    "comparison.json",
+    "java.log",
+    "java/manifest.yaml",
+    "java/results/fusions.vcf",
+    "original.log",
+    "original.vcf"
+  ],
+  "reference_symlinks_per_directory": [
+    "Homo_sapiens.GRCh37.dna.primary_assembly.fa",
+    "Homo_sapiens.GRCh37.dna.primary_assembly.fa.fai"
+  ],
+  "logical_bytes_of_removed_regular_files": 21475,
+  "free_before_bytes": 1591516823552,
+  "free_after_bytes": 1591516921856,
+  "observed_free_change_bytes": 98304,
+  "absent_after": true,
+  "retained_results": {
+    "real_MCF7_gzip": "/home/joehanesr/.local/share/omicsmatic/results/arriba/SRR064286-v1/2.3.0/fusions.vcf.gz",
+    "uncompressed_sha256": "639755ef0e9a97d81acd69c7ffa767498c6717d7f9f11d3deadaadaf7d884ff3",
+    "original_release_fixture": "The published release example is reproducible from the original FASTQs and verification recipe in VCF-CALLER.json."
+  },
+  "protected_active_files": {
+    "/tmp/omicsmatic-arriba-package/omicsmatic-2554b8dd.jar": "2554b8ddf249192268f00754ec50c1cac8c0827f60a78cb7c018926f2d20759d",
+    "/tmp/omicsmatic-arriba-package/check/convert_fusions_to_vcf.sh": "66d53f014ac43f26187e702fb48fe68e586def4424e0092c776bac6b76c76c5b",
+    "/tmp/omicsmatic-arriba-package/check/qualify_vcf.py": "8ed78b514aaf4718702cb72ff0012c64a3c6c1d2f8fb6cd4e64c4e28905718a5",
+    "/tmp/omicsmatic-arriba-package/omicsmatic-qualified.jar": "ad5986ccb9c56afed8be98fd6f6828c11d946f1571c9fa80f223804f3087907b"
+  },
+  "protected_files_unchanged": true,
+  "retained_reference_stat_and_fai_sha256_unchanged": true,
+  "checks": [
+    "Exact task-root paths, no nested Git metadata or mounts, owner and file allowlist, and only two expected external reference symlinks per tree.",
+    "All file digests, identities, sizes and timestamps and no active fuser-reported handles checked twice. The real MCF7 substitute was fully decompressed and checksum verified before and after.",
+    "Both scratch trees were removed without following symlinks; source/packaged comparison scripts and JARs used by CK397 and P089 remain live."
+  ],
+  "completed_utc": "2026-12-04T21:42:40.998688+00:00"
+}
