@@ -1159,54 +1159,114 @@
       "doi": "10.1038/s41586-024-08420-x",
       "tool_id": "gatk",
       "evidence_paragraph_sha256": "18f5b15ebc71771981c69e082b4821199469c2ea4aa3b9645785243523abad06",
-      "use_summary": "Realigned indels with GATK 1.3-14 before error-profile-aware genotype calling of high-coverage ancient genomes with snpAD; subsequent site/depth/coverage and repeat filters were separate.",
-      "implementation_scope_note": "Legacy indel realignment is not implemented by modern HaplotypeCaller and remains pending. No substitution of modern germline calling for this ancient-DNA preprocessing step is inferred.",
-      "version_reported_near_name": "1.3-14"
+      "use_summary": "Realigned indels before calling ancient human genotypes from reads filtered by base quality and length. The authors used a stricter length threshold for error-sensitive analyses.",
+      "implementation_scope_note": "Replicating the indel realignment requires the legacy release and alignments. The genotype likelihood procedure was a subsequent analysis.",
+      "version_reported_near_name": "1.3-14",
+      "analysis_role": "Historical indel realignment",
+      "evidence_section": "Methods / Data processing, general filters and genotyping",
+      "evidence_paragraph_index": 29,
+      "matched_text": "GATK",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11839475/ (section: Methods / Data processing, general filters and genotyping)",
+      "source_role_qualification": {
+        "record": "docs/literature/gatk-germline-studies/SOURCE-ROLES.json",
+        "reported_edition": "1.3-14",
+        "attribution": "study text"
+      }
     },
     {
       "pmcid": "PMC12779559",
       "doi": "10.1038/s41586-025-09853-8",
       "tool_id": "gatk",
       "evidence_paragraph_sha256": "661deaccffee209a92b7374aad468552936bc580044edf8b16c77ac3dd74f533",
-      "use_summary": "Genotyped mapping SNPs in pooled C. elegans mutant lineages after BWA-MEM alignment and SAMtools/BCFtools variant identification.",
-      "implementation_scope_note": "The paper names GATK 4.1.9.0 but does not identify a genotyping program, command or pool ploidy. Current explicit-ploidy germline workflows do not establish the complete pooled-mapping analysis; reconcile the original model/settings.",
-      "version_reported_near_name": "4.1.9.0"
+      "use_summary": "Genotyped mapping SNPs and identified mutations absent from the parental mapping strains. SAMtools and BCFtools contributed to the preceding variant analysis.",
+      "implementation_scope_note": "Recover the exact genotyping command, target SNPs, strains and reference. The paper names the GATK release but leaves the subcommand unspecified.",
+      "version_reported_near_name": "4.1.9.0",
+      "analysis_role": "Mapping-strain SNP genotyping",
+      "evidence_section": "Methods / EMS screening and whole-genome sequencing",
+      "evidence_paragraph_index": 30,
+      "matched_text": "GATK",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12779559/ (section: Methods / EMS screening and whole-genome sequencing)",
+      "source_role_qualification": {
+        "record": "docs/literature/gatk-germline-studies/SOURCE-ROLES.json",
+        "reported_edition": "4.1.9.0",
+        "attribution": "study text"
+      }
     },
     {
       "pmcid": "PMC10733150",
       "doi": "10.1038/s41586-023-06831-w",
       "tool_id": "gatk",
       "evidence_paragraph_sha256": "1a920b0e49e2aa342f2243a7d5160da254211383e4d53f1782097089d13529d0",
-      "use_summary": "Called mitochondrial variants with GATK 3.8-0 HaplotypeCaller using haploid ploidy and checked maternal parent-offspring concordance before phylogenetic analyses.",
-      "implementation_scope_note": "The current adapter exposes explicit haploid calling with modern 4.7.0.0 Java kernels. Old-version parity, mitochondrial preprocessing and the reported validation/phylogenetic workflow remain separate.",
-      "version_reported_near_name": "3.8-0"
+      "use_summary": "Called mitochondrial variants with HaplotypeCaller at ploidy one. The study used maternal parent–offspring concordance among its validation checks.",
+      "implementation_scope_note": "Use the legacy caller and mitochondrial mapping protocol for historical replication. The phylogeny was inferred separately.",
+      "version_reported_near_name": "3.8-0",
+      "analysis_role": "Haploid mitochondrial variant calling",
+      "evidence_section": "Methods / Mitochondrial genetic structure and diversity",
+      "evidence_paragraph_index": 87,
+      "matched_text": "GATK",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10733150/ (section: Methods / Mitochondrial genetic structure and diversity)",
+      "source_role_qualification": {
+        "record": "docs/literature/gatk-germline-studies/SOURCE-ROLES.json",
+        "reported_edition": "3.8-0",
+        "attribution": "study text"
+      }
     },
     {
       "pmcid": "PMC12851938",
       "doi": "10.1038/s41586-025-09812-3",
       "tool_id": "gatk",
       "evidence_paragraph_sha256": "aacd72d2bd81b7ee155172312afe11e99fde21be57e193383aa86d902a2ba31d",
-      "use_summary": "Used Mutect2 within CancerVision, alongside Strelka2, to call somatic SNVs and short indels from whole-genome data, then applied tumour/normal read-support, mapping-quality, VAF and panel-of-normals criteria.",
-      "implementation_scope_note": "Somatic Mutect2 and the CancerVision workflow remain missing. A germline HaplotypeCaller adapter is not a somatic model. The paragraph literally reports tumour VAF at most 5%; this unusual bound needs reconciliation before reproducing the study filters.",
-      "version_reported_near_name": "4.0"
+      "use_summary": "Combined Mutect2 and Strelka2 calls in breast tumours and matched normals, then applied the study’s read-support, VAF and population filters.",
+      "implementation_scope_note": "Use the somatic workflow and locate the exact 4.0 patch and candidate-selection logic. Germline joint genotyping addresses a different analysis.",
+      "version_reported_near_name": "4.0",
+      "analysis_role": "Tumour–normal somatic variant discovery",
+      "evidence_section": "Methods / Genomic analysis and interpretation",
+      "evidence_paragraph_index": 41,
+      "matched_text": "GATK",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12851938/ (section: Methods / Genomic analysis and interpretation)",
+      "source_role_qualification": {
+        "record": "docs/literature/gatk-germline-studies/SOURCE-ROLES.json",
+        "reported_edition": "4.0 (abbreviated)",
+        "attribution": "study text"
+      }
     },
     {
       "pmcid": "PMC13447103",
       "doi": "10.1038/s41588-026-02697-6",
       "tool_id": "gatk",
       "evidence_paragraph_sha256": "e18bcc1a6bcfbf793512957cccf927e702fa8250efff1f7d1896de011fdaf09d",
-      "use_summary": "Generated single-individual exome gVCFs with GATK 4.2.2.0 HaplotypeCaller in Exome Germline Single Sample 3.0.0. The pipeline omitted chrY/MT and called chrX diploid in both sexes.",
-      "implementation_scope_note": "The adapter provides modern explicit-ploidy gVCF calling and genotyping, with intermediate-output warnings. ALT-aware preprocessing, old-version compatibility, target/contig exclusions and complete exome workflow/QC remain separate; none are inferred automatically.",
-      "version_reported_near_name": "4.2.2.0"
+      "use_summary": "The Broad exome pipeline used HaplotypeCaller to generate single-individual gVCFs. It excluded chrY and MT and used diploid chrX in both sexes. Separate joint genotyping used Hail and GenotypeGVCFs.",
+      "implementation_scope_note": "The stated release applies to the single-sample caller. Reproduce the joint workflow with the original cohort, ploidies and chip concordance QC.",
+      "version_reported_near_name": "4.2.2.0",
+      "analysis_role": "Exome single-sample and joint genotyping",
+      "evidence_section": "Methods / Whole-exome sequencing (WES)",
+      "evidence_paragraph_index": 40,
+      "matched_text": "GATK",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447103/ (section: Methods / Whole-exome sequencing (WES))",
+      "source_role_qualification": {
+        "record": "docs/literature/gatk-germline-studies/SOURCE-ROLES.json",
+        "reported_edition": "4.2.2.0 (HaplotypeCaller), unspecified (joint pipeline)",
+        "attribution": "study text"
+      }
     },
     {
       "pmcid": "PMC13447089",
       "doi": "10.1038/s41588-026-02682-z",
       "tool_id": "gatk",
       "evidence_paragraph_sha256": "209e8a8961cced5db214cc1e481243ff70faf79a983f23cf9d5d533970cd5306",
-      "use_summary": "Called SNPs and small indels with HaplotypeCaller, then used separate SNP QD/FS/MQ/MQRankSum/ReadPosRankSum and indel QD/FS/ReadPosRankSum thresholds. Non-biallelic variants and variants below reported depth 5 were excluded afterward.",
-      "implementation_scope_note": "The typed modern hard-filter operation exposes these annotation thresholds and an explicit missing-value policy, preserving sites/genotypes/prior filters. Biallelic/depth selection and the complete accession/RIL workflow remain separate. The paragraph reports version 4.1.5.0135, retained without guessing a correction.",
-      "version_reported_near_name": "4.1.5.0135"
+      "use_summary": "Called SNPs and small indels on the CLv4.0 reference with HaplotypeCaller. Used different SNP and indel hard filters and additional biallelic/depth criteria.",
+      "implementation_scope_note": "The methods print 4.1.5.0135 before a separate citation. Resolve the intended release from the authors’ workflow before assigning an official patch.",
+      "version_reported_near_name": "4.1.5.0135",
+      "analysis_role": "Plant HaplotypeCaller and variant filtering",
+      "evidence_section": "Methods / SNP and InDel calling of 422 accessions",
+      "evidence_paragraph_index": 48,
+      "matched_text": "Genome Analysis Toolkit",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447089/ (section: Methods / SNP and InDel calling of 422 accessions)",
+      "source_role_qualification": {
+        "record": "docs/literature/gatk-germline-studies/SOURCE-ROLES.json",
+        "reported_edition": "4.1.5.0135 (literal full-text version)",
+        "attribution": "study text"
+      }
     },
     {
       "pmcid": "PMC11839475",
@@ -47894,6 +47954,438 @@
       "source_role_qualification": {
         "record": "docs/literature/bowtie2-studies/SOURCE-ROLES.json",
         "reported_edition": null,
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC10703678",
+      "doi": "10.1038/s41588-023-01571-z",
+      "tool_id": "gatk",
+      "analysis_role": "Plant UnifiedGenotyper variant discovery",
+      "use_summary": "Called SNPs and indels with UnifiedGenotyper in aligned millet accessions. Applied different SNP and indel filters, including site annotations, allele frequency, depth and clustered SNPs.",
+      "implementation_scope_note": "Recover the legacy UnifiedGenotyper and exact hard-filter expressions. HaplotypeCaller uses a different variant model.",
+      "evidence_section": "Methods / Short-read sequencing, Hi-C sequencing and data processing",
+      "evidence_paragraph_index": 28,
+      "evidence_paragraph_sha256": "154d09686df6d38edf03b3da185a425ed4b4c3d73d28186df8bc173a7e2652fc",
+      "matched_text": "Genome Analysis Toolkit",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703678/ (section: Methods / Short-read sequencing, Hi-C sequencing and data processing)",
+      "source_role_qualification": {
+        "record": "docs/literature/gatk-germline-studies/SOURCE-ROLES.json",
+        "reported_edition": "3.8",
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC11549052",
+      "doi": "10.1038/s41588-024-01957-7",
+      "tool_id": "gatk",
+      "analysis_role": "Biallelic selection and variant filtering",
+      "use_summary": "Selected biallelic SNPs and short indels from Sentieon DNAseq calls. VariantFiltration excluded SNPs with QUAL below 30, MQ below 50 or QD below 2.",
+      "implementation_scope_note": "Keep Sentieon discovery separate from GATK selection. VCFtools and subsequent heterozygosity filters acted at population level.",
+      "evidence_section": "Methods / SNP/indel calling for B. napus accessions",
+      "evidence_paragraph_index": 34,
+      "evidence_paragraph_sha256": "41066a83f8d513d0890ef4b6d9cfddbdde091e2a3a81693ef42aca27b35f263e",
+      "matched_text": "GATK",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11549052/ (section: Methods / SNP/indel calling for B. napus accessions)",
+      "source_role_qualification": {
+        "record": "docs/literature/gatk-germline-studies/SOURCE-ROLES.json",
+        "reported_edition": "3.6-0-g89b7209",
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC13649597",
+      "doi": "10.1038/s41588-026-02732-6",
+      "tool_id": "gatk",
+      "analysis_role": "Exome germline copy-number inference",
+      "use_summary": "Used GATK-gCNV to infer germline copy-number variants in 16,623 exomes with a model accounting for capture and sequencing biases.",
+      "implementation_scope_note": "Reproduction needs the coverage matrix, interval annotations, fitted gCNV models and cohort QC.",
+      "evidence_section": "Methods / CNV calling using WES data",
+      "evidence_paragraph_index": 50,
+      "evidence_paragraph_sha256": "dba285d167bf3f4986a334231cd76ebdffaf19e8f39d19ccb9cc43d3ea40224a",
+      "matched_text": "GATK",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649597/ (section: Methods / CNV calling using WES data)",
+      "source_role_qualification": {
+        "record": "docs/literature/gatk-germline-studies/SOURCE-ROLES.json",
+        "reported_edition": null,
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC10703691",
+      "doi": "10.1038/s41588-023-01565-x",
+      "tool_id": "gatk",
+      "analysis_role": "Human exome HaplotypeCaller analysis",
+      "use_summary": "Identified variants with HaplotypeCaller on hg19 exomes. Sites failing the QD2 filter or with fewer than five alternate-supporting reads were excluded.",
+      "implementation_scope_note": "The exact legacy caller, allele support and annotation filters are required. SavvyCNV handled copy-number inference.",
+      "evidence_section": "Methods / Genetic analysis",
+      "evidence_paragraph_index": 24,
+      "evidence_paragraph_sha256": "c2cc09184b1b89c1cf6d4d80104d2060ae688129882e2625775a5f0131c664e7",
+      "matched_text": "GATK",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703691/ (section: Methods / Genetic analysis)",
+      "source_role_qualification": {
+        "record": "docs/literature/gatk-germline-studies/SOURCE-ROLES.json",
+        "reported_edition": "3.7",
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC10703693",
+      "doi": "10.1038/s41588-023-01555-z",
+      "tool_id": "gatk",
+      "analysis_role": "Cohort-specific recalibration and germline calling",
+      "use_summary": "For UKB, trained BaseRecalibrator with dbSNP138 and known indel resources, applied the table by chromosome, then ran HaplotypeCaller and GenotypeGVCFs separately for each sample. The Icelandic NovaSeq branch used legacy IndelRealigner and callers and omitted BQSR.",
+      "implementation_scope_note": "The public test exercises the official 4.0.12.0 release. Confirm the exact study build and restore its hg38 resources. Keep cohort-specific processing and downstream clonal-haematopoiesis decisions distinct.",
+      "evidence_section": "Methods / WGS for CH case definition / UKB",
+      "evidence_paragraph_index": 36,
+      "evidence_paragraph_sha256": "c9b845769eaf58382866217b49afa0547a2087943380e0331b9408886b375143",
+      "matched_text": "GATK",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703693/ (section: Methods / WGS for CH case definition / UKB)",
+      "source_role_qualification": {
+        "record": "docs/literature/gatk-germline-studies/SOURCE-ROLES.json",
+        "reported_edition": "4.0.12 (UKB), 2.3-9 and 2014.4-3.3.0-0-ga3711aa (Iceland)",
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC11525193",
+      "doi": "10.1038/s41588-024-01913-5",
+      "tool_id": "gatk",
+      "analysis_role": "Biobank reference-panel genotype calling",
+      "use_summary": "Used HaplotypeCaller and GenotypeGVCFs for BBJ sequences, with editions distinguished for high- and medium-coverage data and 3.8-0 for joint calling. Applied coverage-specific depth thresholds.",
+      "implementation_scope_note": "Recover the historical callsets, cohort-specific releases and filtering rules before recreating the Japanese reference panel.",
+      "evidence_section": "Methods / WGS and creation of the imputation reference panel",
+      "evidence_paragraph_index": 29,
+      "evidence_paragraph_sha256": "e6fdbfcda82b69e2c72e531ee80afa92a2febc5150fc70640d64bb69fe9fe360",
+      "matched_text": "Genome Analysis Toolkit",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525193/ (section: Methods / WGS and creation of the imputation reference panel)",
+      "source_role_qualification": {
+        "record": "docs/literature/gatk-germline-studies/SOURCE-ROLES.json",
+        "reported_edition": "3.5-0, 3.8-0, 3.6-0",
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC11525181",
+      "doi": "10.1038/s41588-024-01883-8",
+      "tool_id": "gatk",
+      "analysis_role": "Somatic FilterMutectCalls admission",
+      "use_summary": "Required PASS from FilterMutectCalls, ten alternate-supporting reads and passing sample/gene WES filters in the MHC Hammer mutation analysis.",
+      "implementation_scope_note": "Obtain the upstream somatic calls, filter inputs and release. The separate somatic command covers relevant operations.",
+      "evidence_section": "Methods / The MHC Hammer pipeline / Filters implemented for somatic HLA mutations",
+      "evidence_paragraph_index": 60,
+      "evidence_paragraph_sha256": "9695db38a515964674b7c1530029eaf5a09e1c86f9863a18abd91ff1348bb488",
+      "matched_text": "Genome Analysis ToolKit",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525181/ (section: Methods / The MHC Hammer pipeline / Filters implemented for somatic HLA mutations)",
+      "source_role_qualification": {
+        "record": "docs/literature/gatk-germline-studies/SOURCE-ROLES.json",
+        "reported_edition": null,
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC11549045",
+      "doi": "10.1038/s41588-024-01930-4",
+      "tool_id": "gatk",
+      "analysis_role": "Biobank germline WGS call preparation",
+      "use_summary": "The population sequencing workflow used HaplotypeCaller and Graphtyper after GRCh38 alignment. Two code-availability passages identify GATK 4.0.12 for data preparation.",
+      "implementation_scope_note": "Confirm the exact patch and recover the cohort inputs and joint workflow before comparing the published association yields.",
+      "evidence_section": "Methods / UKB data preparation / Genome sequencing",
+      "evidence_paragraph_index": 32,
+      "evidence_paragraph_sha256": "3c17b593d8637b67675c6f37c0349c3b626a4633a905470f00f84db2c7b8620a",
+      "matched_text": "GATK",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11549045/ (section: Methods / UKB data preparation / Genome sequencing)",
+      "source_role_qualification": {
+        "record": "docs/literature/gatk-germline-studies/SOURCE-ROLES.json",
+        "reported_edition": "4.0.12",
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC11525184",
+      "doi": "10.1038/s41588-024-01896-3",
+      "tool_id": "gatk",
+      "analysis_role": "Genotype build conversion",
+      "use_summary": "Used LiftoverVcf to move hg19 genotype records to hg38 before QTL analyses. Removed records without unique mapping and later applied MAC and imputation-quality filters.",
+      "implementation_scope_note": "Restore the chain file, target reference and rejected-record policy. Nonspecific coordinate conversion cannot establish matching allele handling.",
+      "evidence_section": "Methods / Genotyping, RNA-seq and protein expression measurement",
+      "evidence_paragraph_index": 40,
+      "evidence_paragraph_sha256": "a33c5d3d272d264f28547f005652a43629d84dbdb47bc1c8acf2dc581da0579a",
+      "matched_text": "Genome Analysis Toolkit",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525184/ (section: Methods / Genotyping, RNA-seq and protein expression measurement)",
+      "source_role_qualification": {
+        "record": "docs/literature/gatk-germline-studies/SOURCE-ROLES.json",
+        "reported_edition": "4.1.9.0",
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC11525179",
+      "doi": "10.1038/s41588-024-01910-8",
+      "tool_id": "gatk",
+      "analysis_role": "Exome calling, cohort genotyping and VQSR",
+      "use_summary": "One cohort used IndelRealigner, HaplotypeCaller, CombineGVCFs and GenotypeGVCFs with bait padding of 100 bp. Another used 3.7-0 coding regions padded by 50 bp, combined batches of 200 gVCFs, jointly genotyped them and recalibrated SNPs and indels.",
+      "implementation_scope_note": "Use the matching legacy release, interval definitions, batch composition and training resources separately for each cohort.",
+      "evidence_section": "Methods / Cohorts, sequencing, alignment and variant calling / DDD",
+      "evidence_paragraph_index": 25,
+      "evidence_paragraph_sha256": "a54341b680c365745ac5ac8cb691eaad3d7cf5c3f0b4b697394e7430348b1484",
+      "matched_text": "Genome Analysis Toolkit",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525179/ (section: Methods / Cohorts, sequencing, alignment and variant calling / DDD)",
+      "source_role_qualification": {
+        "record": "docs/literature/gatk-germline-studies/SOURCE-ROLES.json",
+        "reported_edition": "3.1.1 and 3.5.0 (BAM improvement), 3.5.0 and 3.7-0 (cohort-specific calling)",
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC12824618",
+      "doi": "10.1016/j.ajhg.2025.12.002",
+      "tool_id": "gatk",
+      "analysis_role": "Study-described germline variant discovery",
+      "use_summary": "Described variant discovery under GATK best practices, followed by VEP annotation on GRCh37 and additional variant selection.",
+      "implementation_scope_note": "Recover the executable release and exact discovery stages. The methods paragraph does not identify a specific caller.",
+      "evidence_section": "Subjects, material, and methods / Whole-exome sequencing",
+      "evidence_paragraph_index": 16,
+      "evidence_paragraph_sha256": "9c34e8d7a1ec32cb029bfd323fa091e6779210382156409f2523d963004eb42d",
+      "matched_text": "Genome Analysis Toolkit",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824618/ (section: Subjects, material, and methods / Whole-exome sequencing)",
+      "source_role_qualification": {
+        "record": "docs/literature/gatk-germline-studies/SOURCE-ROLES.json",
+        "reported_edition": null,
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC10806739",
+      "doi": "10.1016/j.ajhg.2023.11.008",
+      "tool_id": "gatk",
+      "analysis_role": "Small-variant production and WGS copy-number calling",
+      "use_summary": "Received small-variant files from sequencing cores or called them from supplied BAMs using GATK. Also applied the Broad CNV workflow to 1-kb GRCh37 genomic intervals.",
+      "implementation_scope_note": "Retain the distinction between received and locally called variants. Obtain the CNV workflow, interval set and manual curation inputs.",
+      "evidence_section": "Subjects and methods / Genetic analysis",
+      "evidence_paragraph_index": 5,
+      "evidence_paragraph_sha256": "d695147bc6f96c7bb213509561d1eec7442dd7b77eea2d9bf7ebf9843cd5cd2f",
+      "matched_text": "Genome Analysis Toolkit",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10806739/ (section: Subjects and methods / Genetic analysis)",
+      "source_role_qualification": {
+        "record": "docs/literature/gatk-germline-studies/SOURCE-ROLES.json",
+        "reported_edition": "4.2.6.1",
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC11739871",
+      "doi": "10.1016/j.ajhg.2024.10.022",
+      "tool_id": "gatk",
+      "analysis_role": "BQSR, individual gVCFs, database import, joint genotyping and VQSR",
+      "use_summary": "Calibrated bases, called per-person gVCFs, imported them into GenomicsDB and used GenotypeGVCFs for joint calls. Separate SNP and indel recalibration and SelectVariants filtering followed. Syrian comparisons used a distinct Long Ranger workflow.",
+      "implementation_scope_note": "Public human tests cover the 4.1.9.0 recalibration and joint-calling stages. The study’s BAMs, known sites, VQSR resources, downstream filters and Syrian branch remain necessary.",
+      "evidence_section": "Material and methods / Data processing for population genomics analyses with WGS samples",
+      "evidence_paragraph_index": 9,
+      "evidence_paragraph_sha256": "a9eb34e6ac8ec1038683299390611f15a80c58f4c99141e2de761b9da648da2c",
+      "matched_text": "Genome Analysis Toolkit",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11739871/ (section: Material and methods / Data processing for population genomics analyses with WGS samples)",
+      "source_role_qualification": {
+        "record": "docs/literature/gatk-germline-studies/SOURCE-ROLES.json",
+        "reported_edition": "4.1.9.0 (main cohort), 3.7 (Syrian Long Ranger samples)",
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC11639076",
+      "doi": "10.1016/j.ajhg.2024.10.018",
+      "tool_id": "gatk",
+      "analysis_role": "Germline variant callset provenance",
+      "use_summary": "Used a Broad WGS callset produced with HaplotypeCaller under GATK best practices. Hail performed genotype-, sample- and site-level QC iteratively.",
+      "implementation_scope_note": "Recover the exact caller edition and source callset for historical replication.",
+      "evidence_section": "Subjects and methods / Genotyping and imputation",
+      "evidence_paragraph_index": 9,
+      "evidence_paragraph_sha256": "096ca4c897d1a0b6c1582bc4f607e80d0fb5c3bf3dbaa17541df197053212c43",
+      "matched_text": "GATK",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11639076/ (section: Subjects and methods / Genotyping and imputation)",
+      "source_role_qualification": {
+        "record": "docs/literature/gatk-germline-studies/SOURCE-ROLES.json",
+        "reported_edition": null,
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC11568756",
+      "doi": "10.1016/j.ajhg.2024.09.001",
+      "tool_id": "gatk",
+      "analysis_role": "East Asian brain cohort variant discovery",
+      "use_summary": "Reported GATK best-practices discovery of SNPs and short indels after alignment processing, yielding approximately 29 million variants.",
+      "implementation_scope_note": "The exact distribution and program commands need verification. The paragraph gives a version string and a broad protocol.",
+      "evidence_section": "Subjects and methods / Variant identification",
+      "evidence_paragraph_index": 8,
+      "evidence_paragraph_sha256": "23fb1e04bb008482a0ac8e72508ce78e2e3f00e89699fff52dd2c677b8526680",
+      "matched_text": "Genome Analysis Toolkit",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568756/ (section: Subjects and methods / Variant identification)",
+      "source_role_qualification": {
+        "record": "docs/literature/gatk-germline-studies/SOURCE-ROLES.json",
+        "reported_edition": "3.4.4.6 (as reported)",
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC12808955",
+      "doi": "10.1016/j.ajhg.2025.09.009",
+      "tool_id": "gatk",
+      "analysis_role": "Sequencing-core variant calling",
+      "use_summary": "Attributed hg38 alignment and GATK variant calling to the Broad Institute for the cleft-palate cohorts. The paper lists controlled study accessions.",
+      "implementation_scope_note": "Obtain the original callsets or the core's pipeline version and cohort-specific parameters.",
+      "evidence_section": "Subjects and methods / WGS",
+      "evidence_paragraph_index": 7,
+      "evidence_paragraph_sha256": "6103659f4f118272e1a91bacd3e2eacefb927d77d4357388dbb1d532644fd26f",
+      "matched_text": "GATK",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12808955/ (section: Subjects and methods / WGS)",
+      "source_role_qualification": {
+        "record": "docs/literature/gatk-germline-studies/SOURCE-ROLES.json",
+        "reported_edition": null,
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC13277689",
+      "doi": "10.1016/j.ajhg.2026.04.005",
+      "tool_id": "gatk",
+      "analysis_role": "Biobank recalibration, joint calling and VQSR",
+      "use_summary": "Described BaseRecalibrator, HaplotypeCaller gVCFs, GenomicsDBImport and GenotypeGVCFs in the multi-biobank workflow. SNPs and indels had separate VariantRecalibrator and ApplyVQSR stages. Hail was also used in processing.",
+      "implementation_scope_note": "Resolve the engine and edition for each biobank, reference-build differences and the VQSR training data before reproducing final calls.",
+      "evidence_section": "Methods / Variant calling",
+      "evidence_paragraph_index": 13,
+      "evidence_paragraph_sha256": "ec6107efab7811468f7bfdba5290fd71851862bedfce1195b5c21fdc244deeb8",
+      "matched_text": "GATK",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13277689/ (section: Methods / Variant calling)",
+      "source_role_qualification": {
+        "record": "docs/literature/gatk-germline-studies/SOURCE-ROLES.json",
+        "reported_edition": null,
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC12614742",
+      "doi": "10.1016/j.ajhg.2025.09.003",
+      "tool_id": "gatk",
+      "analysis_role": "Muscle eQTL cohort variant discovery",
+      "use_summary": "Computed per-person likelihoods with HaplotypeCaller and joint genotypes with GenotypeGVCFs. Trained and applied distinct SNP and indel VQSR models using specified public resources.",
+      "implementation_scope_note": "Reproduction needs the historical edition, WGS inputs and resource versions. The paper does not name GenomicsDBImport for this cohort.",
+      "evidence_section": "Methods / Study cohorts / FUSION",
+      "evidence_paragraph_index": 8,
+      "evidence_paragraph_sha256": "bf24bc7f3d74a0be82207caa76c42babfb2e5bea13a70abeaa69308f5bae8a3b",
+      "matched_text": "GATK",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12614742/ (section: Methods / Study cohorts / FUSION)",
+      "source_role_qualification": {
+        "record": "docs/literature/gatk-germline-studies/SOURCE-ROLES.json",
+        "reported_edition": null,
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC12696490",
+      "doi": "10.1016/j.ajhg.2025.08.016",
+      "tool_id": "gatk",
+      "analysis_role": "Published CNV comparison and downsampling",
+      "use_summary": "Used available TCGA WGS segmentation from the cited GATK4 CNV workflow as a comparison. Downsampled UKB exome CRAMs for 4,200 individuals at fractions 0.1, 0.3 and 0.6 with DownsampleSam.",
+      "implementation_scope_note": "The segmentation and random downsampling are separate analyses. Recover the original CRAMs, sampling settings and segmentation files.",
+      "evidence_section": "Subjects and methods / Other mLOY estimation methods in TCGA",
+      "evidence_paragraph_index": 24,
+      "evidence_paragraph_sha256": "0f41c0229f3b825821a3f336b690d151355c021b55febf9736ed88d7ba539855",
+      "matched_text": "GATK4",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696490/ (section: Subjects and methods / Other mLOY estimation methods in TCGA)",
+      "source_role_qualification": {
+        "record": "docs/literature/gatk-germline-studies/SOURCE-ROLES.json",
+        "reported_edition": "4.0.1.1 (cited CNV workflow), 4.4.0.0 (DownsampleSam)",
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC12696503",
+      "doi": "10.1016/j.ajhg.2025.08.013",
+      "tool_id": "gatk",
+      "analysis_role": "Upstream published genotype provenance",
+      "use_summary": "Accessed gnomAD VCFs containing previously GATK-called genotypes for 454,671 participants and applied sample and variant QC.",
+      "implementation_scope_note": "This passage supports inherited callset provenance. It does not establish a new GATK run in the study.",
+      "evidence_section": "Material and methods / ES data QC / ES data QC summary",
+      "evidence_paragraph_index": 9,
+      "evidence_paragraph_sha256": "83ca63f08af5224ab970cad31af54bf3ec67116b455b100b8d4dee00e8c6a093",
+      "matched_text": "Genome Analysis Toolkit",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696503/ (section: Material and methods / ES data QC / ES data QC summary)",
+      "source_role_qualification": {
+        "record": "docs/literature/gatk-germline-studies/SOURCE-ROLES.json",
+        "reported_edition": null,
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC12510259",
+      "doi": "10.1016/j.ajhg.2025.08.008",
+      "tool_id": "gatk",
+      "analysis_role": "Sequencing-core variant calling",
+      "use_summary": "Attributed hg38 sequencing analysis and GATK variant calling to the Broad Institute, referring to a separate publication for harmonization details.",
+      "implementation_scope_note": "Recover the sequencing-core workflow and caller edition before reproducing the source genotypes.",
+      "evidence_section": "Material and methods / Sample preparation and whole-genome sequencing / GMKF",
+      "evidence_paragraph_index": 9,
+      "evidence_paragraph_sha256": "af295e7078e818780501b960dc281a8a8cae850b7e0c3c946ec9c7e9e76a98ee",
+      "matched_text": "GATK",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12510259/ (section: Material and methods / Sample preparation and whole-genome sequencing / GMKF)",
+      "source_role_qualification": {
+        "record": "docs/literature/gatk-germline-studies/SOURCE-ROLES.json",
+        "reported_edition": null,
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC11339615",
+      "doi": "10.1016/j.ajhg.2024.06.017",
+      "tool_id": "gatk",
+      "analysis_role": "Germline variant calling and VQSR",
+      "use_summary": "Called variants against HS38DH with GATK 4.0.10.1 and used variant quality score recalibration to identify likely false positives before sample and variant QC.",
+      "implementation_scope_note": "Obtain version-specific calling and VQSR settings, truth/training resources and covariates.",
+      "evidence_section": "Subjects and methods / WGS",
+      "evidence_paragraph_index": 6,
+      "evidence_paragraph_sha256": "56f1794a8837d682dc6361b042796fc7ea84c33265b6c53c78a0905aad5c49c1",
+      "matched_text": "GATK4.0.10.1",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339615/ (section: Subjects and methods / WGS)",
+      "source_role_qualification": {
+        "record": "docs/literature/gatk-germline-studies/SOURCE-ROLES.json",
+        "reported_edition": "4.0.10.1",
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC13078719",
+      "doi": "10.1016/j.ajhg.2026.02.023",
+      "tool_id": "gatk",
+      "analysis_role": "Sentieon implementation of a GATK protocol",
+      "use_summary": "The methods name Sentieon as the actual caller implementing GATK best practices on Omani genomes. The results describe the workflow more broadly as GATK.",
+      "implementation_scope_note": "The documented executable is Sentieon. Preserve both descriptions when attributing implementation and reproducing genotypes.",
+      "evidence_section": "Subjects and methods / Read mapping and variant calling",
+      "evidence_paragraph_index": 10,
+      "evidence_paragraph_sha256": "8450f01172d8f0c32e8c7778f4385f90bfccfd39d63d2e82bff47df516a89f89",
+      "matched_text": "GATK",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13078719/ (section: Subjects and methods / Read mapping and variant calling)",
+      "source_role_qualification": {
+        "record": "docs/literature/gatk-germline-studies/SOURCE-ROLES.json",
+        "reported_edition": null,
+        "attribution": "study text"
+      }
+    },
+    {
+      "pmcid": "PMC11339624",
+      "doi": "10.1016/j.ajhg.2024.06.011",
+      "tool_id": "gatk",
+      "analysis_role": "Locus-specific coverage and allele counting",
+      "use_summary": "Used DepthOfCoverage for per-position read depth and allele counts in JAG1 exons 1–7 before variant annotation and downstream abundance filtering.",
+      "implementation_scope_note": "Obtain the precise patch release, interval coordinates and allele-count settings before comparing per-base output.",
+      "evidence_section": "Material and methods / Bioinformatic analysis",
+      "evidence_paragraph_index": 16,
+      "evidence_paragraph_sha256": "73ad2e9389940894db0bab9d359ac7e9dc1dccbdc869ef23ba66f7ca00a3e3cb",
+      "matched_text": "GATK",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339624/ (section: Material and methods / Bioinformatic analysis)",
+      "source_role_qualification": {
+        "record": "docs/literature/gatk-germline-studies/SOURCE-ROLES.json",
+        "reported_edition": "4.3 (abbreviated)",
         "attribution": "study text"
       }
     }

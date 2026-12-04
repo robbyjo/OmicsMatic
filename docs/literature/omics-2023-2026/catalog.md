@@ -1,3 +1,17 @@
+# GATK germline workflows and attribution across 30 papers
+
+250 papers · 243 validated tool families (46 native, 197 upstream) · 2,575 reviewed observations · 220 pending observations · 210 missing labels.
+
+GATK supports historical HaplotypeCaller, BQSR training and application, GenomicsDB import and joint genotyping with sample and reference verification.
+
+**Warnings and required actions**
+
+Match the GATK edition, JVM, known sites and input annotations to the cohort. Older RAW_MQ data require an explicit compatibility decision. Study-specific VQSR, CNV and legacy operations remain open.
+
+[Command and comparison results](../../gatk-germline-studies.md)
+
+---
+
 # Bowtie 2 alignment workflows across 33 papers
 
 250 papers · 243 validated tool families (46 native, 197 upstream) · 2,551 reviewed observations · 244 pending observations · 210 missing labels.
@@ -1712,7 +1726,7 @@ Nature · 2024-12-12 · [DOI](https://doi.org/10.1038/s41586-024-08420-x) · [Pr
 | BEDTools | The study overlapped inferred Neanderthal segments with the shared intervals of published Neanderthal and Denisovan ancestry deserts. | Methods / Neanderthal ancestry |
 | Bowtie 2 | Aligned merged reads of at least 30 bp to an HLA reference in local mode. Investigators inspected unambiguous alignments and reconstructed haplotype consensus sequences. | Methods / Y-chromosome and phenotypes |
 | BWA | A named network-aware BWA fork aligned demultiplexed ancient reads to hg19 with study-specific mismatch, gap and seed settings. Library duplicates were handled separately. | Methods / DNA extraction and sequencing |
-| GATK | Realigned indels with GATK 1.3-14 before error-profile-aware genotype calling of high-coverage ancient genomes with snpAD; subsequent site/depth/coverage and repeat filters were separate. | Methods / Data processing, general filters and genotyping |
+| GATK | Realigned indels before calling ancient human genotypes from reads filtered by base quality and length. The authors used a stricter length threshold for error-sensitive analyses. | Methods / Data processing, general filters and genotyping |
 | SAMtools | The ancient human DNA libraries used a MAPQ threshold of 25 and library-specific length cutoffs obtained from a separate analysis. | Methods / Data processing, general filters and genotyping |
 | snpAD | Estimated ancient-DNA substitution-error profiles and genotype frequencies, then called the most likely genotype per site/chromosome in the Zlaty kun and Ranis13 high-coverage genomes. | Methods / Data processing, general filters and genotyping |
 
@@ -1745,7 +1759,7 @@ Nature · 2025-12-10 · [DOI](https://doi.org/10.1038/s41586-025-09853-8) · [Pr
 | BWA | BWA-MEM aligned C. elegans whole-genome sequencing reads to WBcel235/ce11 before SAMtools and BCFtools variant analysis. | Methods / EMS screening and whole-genome sequencing |
 | CLAPAnalysis | Processed paired RIP-seq through a Snakemake workflow based on CLAPAnalysis with modified alignment parameters: Trim Galore/FastQC, Bowtie2 repetitive-RNA subtraction, STAR genomic alignment and Picard duplicate removal. | Methods / RIP–seq |
 | FastQC | Used 0.11.8 for paired-end RIP-seq quality assessment and 0.12.1 in the separate nf-core RNA splicing workflow. Trim Galore handled trimming in both. | Methods / RIP–seq |
-| GATK | Genotyped mapping SNPs in pooled C. elegans mutant lineages after BWA-MEM alignment and SAMtools/BCFtools variant identification. | Methods / EMS screening and whole-genome sequencing |
+| GATK | Genotyped mapping SNPs and identified mutations absent from the parental mapping strains. SAMtools and BCFtools contributed to the preceding variant analysis. | Methods / EMS screening and whole-genome sequencing |
 | IsoQuant | Long-read transcript model identification, correction and quantification. | Methods / Long-read nanopore sequencing and SOS splicing analysis |
 | limma | Linear modelling and empirical-Bayes differential analysis. | Methods / RIP–seq |
 | minimap2 | Aligned ONT reads for splicing analyses using minimap2 2.22--r1109dirty: -ax splice -C 0 for SOS, and default -ax splice for hybrid/SOS/F19B2.5.2 UTR analyses. | Methods / Long-read nanopore sequencing and SOS splicing analysis |
@@ -2009,7 +2023,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06831-w) · [Pr
 | ADMIXTURE | Estimated global ancestry after merging with low-coverage 1000 Genomes and LD thinning, testing K=2..12 with CV and reporting K=6. Separately analyzed ancestry-masked data with K=2..8, with CV supporting K=4/5, and compared structure in other continental cohorts. | Methods / Ancestry inference |
 | BCFtools | Called ROH with 1.11 defaults on unmasked datasets, then counted segments longer than one megabase per individual and summed their lengths. | Methods / Runs of homozygosity |
 | BEAST | Inferred mitochondrial phylogenies using BEAST before summarizing maximum clade credibility trees. | Methods / Mitochondrial genetic structure and diversity |
-| GATK | Called mitochondrial variants with GATK 3.8-0 HaplotypeCaller using haploid ploidy and checked maternal parent-offspring concordance before phylogenetic analyses. | Methods / Mitochondrial genetic structure and diversity |
+| GATK | Called mitochondrial variants with HaplotypeCaller at ploidy one. The study used maternal parent–offspring concordance among its validation checks. | Methods / Mitochondrial genetic structure and diversity |
 | KING | Genetic kinship and relatedness estimation. | Methods / Kinship inference |
 | PLINK | Used for genotype quality control. | Methods / Genomic variation |
 | PolyPhen-2 | Missense variant effect annotation. | Methods / Genomic variation |
@@ -2034,7 +2048,7 @@ Nature · 2025-12-03 · [DOI](https://doi.org/10.1038/s41586-025-09812-3) · [Pr
 | CancerVision | Ran whole-genome cancer analysis and interpretation through the CancerVision platform, including mapping, preprocessing and somatic calling. | Methods / Genomic analysis and interpretation |
 | DELLY | Structural variant discovery. | Methods / Genomic analysis and interpretation |
 | dndscv | Used dNdSCV as one of seven components in IntOGen2023 for protein-coding driver discovery, and used its missense and nonsense selection ratios for a separate driver-role classification. | Methods / Identification of protein-coding driver genes |
-| GATK | Used Mutect2 within CancerVision, alongside Strelka2, to call somatic SNVs and short indels from whole-genome data, then applied tumour/normal read-support, mapping-quality, VAF and panel-of-normals criteria. | Methods / Genomic analysis and interpretation |
+| GATK | Combined Mutect2 and Strelka2 calls in breast tumours and matched normals, then applied the study’s read-support, VAF and population filters. | Methods / Genomic analysis and interpretation |
 | Mutect2 | Called somatic SNVs and short indels with Mutect2 in GATK 4.0 as part of the CancerVision tumour/normal workflow. | Methods / Genomic analysis and interpretation |
 | Strelka2 | Called somatic SNVs and short indels with Strelka2 alongside Mutect2 in the whole-genome cancer analysis. | Methods / Genomic analysis and interpretation |
 | Ensembl VEP | Variant consequence annotation. | Methods / Genomic analysis and interpretation |
@@ -3225,7 +3239,7 @@ Nature Genetics · 2023-11-30 · [DOI](https://doi.org/10.1038/s41588-023-01571-
 | clusterProfiler | Applied hypergeometric enrichment to GO and KEGG annotations of wild-versus-domesticated millet population DEGs, with P at most 0.05. | Methods / RNA-seq and differential gene expression analysis |
 | DESeq2 | Used DESeq2 1.32.0 for wild-versus-domesticated gene-expression differences after featureCounts quantification, with adjusted P<=0.05 and a reported absolute fold-change cutoff>=1.5. | Methods / RNA-seq and differential gene expression analysis |
 | featureCounts | Used featureCounts 2.0.1 after Subjunc 2.0.1 mapping to the Longmi4 millet genome; the source describes read counts and FPKM expression. | Methods / RNA-seq and differential gene expression analysis |
-| GATK | Variant discovery and recalibration. | Methods / Short-read sequencing, Hi-C sequencing and data processing |
+| GATK | Called SNPs and indels with UnifiedGenotyper in aligned millet accessions. Applied different SNP and indel filters, including site annotations, allele frequency, depth and clustered SNPs. | Methods / Short-read sequencing, Hi-C sequencing and data processing |
 | hifiasm | Assembled HiFi reads from 32 broomcorn millet accessions into raw contigs using hifiasm 0.14.2-r315 with -l2 -u, before separate RagTag 2.0.1 reference anchoring and orientation. | Methods / Long-read sequencing, assembly and quality assessment |
 | HISAT2 | Mapped plant RNA-seq evidence to millet genomes with HISAT2 2.1.0 using --min-intronlen 20 --max-intronlen 15000, followed by StringTie2 2.1.7 transcript assembly. | Methods / Gene and transposable element annotation |
 | Integrative Genomics Viewer (IGV) | Manually inspected Minimap2-aligned HiFi reads at structural-variant breakpoints with IGV v2.9.2 while evaluating32 accession assemblies at304 loci. | Methods / Long-read sequencing, assembly and quality assessment |
@@ -3255,7 +3269,7 @@ Nature Genetics · 2024-11-05 · [DOI](https://doi.org/10.1038/s41588-024-01957-
 | BWA | BWA-MEM mapped short reads to contigs for Pilon polishing, Hi-C reads to polished contigs for anchoring, and accession reads to the ZS11 reference for variant calling. | Methods / Genome assembling |
 | clusterProfiler | Tested GO enrichment of Brassica napus genes regulated by 495 trans-eQTL hotspots using Arabidopsis ortholog-derived GO annotations and FDR 0.01. | Methods / Gene set enrichment analysis on trans-eQTL hotspots |
 | coloc | Shared-signal colocalization analysis. | Methods / Colocalization analysis of GWASs and eQTLs |
-| GATK | Variant discovery and recalibration. | Methods / SNP/indel calling for B. napus accessions |
+| GATK | Selected biallelic SNPs and short indels from Sentieon DNAseq calls. VariantFiltration excluded SNPs with QUAL below 30, MQ below 50 or QD below 2. | Methods / SNP/indel calling for B. napus accessions |
 | GEMMA | Mixed-model association or variance components. | Methods / GWASs |
 | HISAT2 | Mapped cleaned RNA-seq reads to ZS11 with reported HISAT2 2.1.2 defaults before SAMtools filtering of MAPQ<10, nonunique and unmapped reads. | Methods / RNA-seq data analysis |
 | Juicer | Hi-C read processing and contact maps. | Methods / Anchoring and validation of B. napus cv. ZY821 assembly |
@@ -3516,7 +3530,7 @@ Nature Genetics · 2026-09-11 · [DOI](https://doi.org/10.1038/s41588-026-02732-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | BCFtools | Compared rare CNV calls with Psychiatric Genomics Consortium calls, using an overlap threshold above 75 percent. Repeated the comparison at the 10-probe and 15-probe thresholds. | Methods / Validation against PGC study pipeline |
-| GATK | Variant discovery and recalibration. | Methods / CNV calling using WES data |
+| GATK | Used GATK-gCNV to infer germline copy-number variants in 16,623 exomes with a model accounting for capture and sequencing biases. | Methods / CNV calling using WES data |
 | METAL | GWAS meta-analysis. | Methods / Meta-analysis of gene-level associations |
 | PLINK | Genotype QC, association, relatedness, LD or score calculations. | Methods / Rare CNV calling and QC in EAS samples |
 | PLINK 2 | Used for polygenic score calculation. | Methods / PRS calculation |
@@ -3646,7 +3660,7 @@ Nature Genetics · 2023-11-16 · [DOI](https://doi.org/10.1038/s41588-023-01565-
 | Bowtie 2 | Mapped libraries to hg19 with very-sensitive-local. Peaks were subsequently excluded when average read MAPQ was below 20. | Methods / Chromatin immunoprecipitation / ChIP–seq analysis |
 | DESeq2 | Used DESeq2 1.30.1 on explicitly rounded RSEM counts with a paired experimental-replicate/genotype design and three replicates. Used adjacent-stage information for dispersion estimation, disabled independent filtering for reported contrasts and selected changes at FDR<0.05 and fold change>1.25. | Methods / Gene expression analysis by RNA-seq |
 | Enrichr | Gene-set enrichment. | Methods / Gene expression analysis by RNA-seq |
-| GATK | Variant discovery and recalibration. | Methods / Genetic analysis |
+| GATK | Identified variants with HaplotypeCaller on hg19 exomes. Sites failing the QD2 filter or with fewer than five alternate-supporting reads were excluded. | Methods / Genetic analysis |
 | HTSeq | Used HTSeq 0.13.5 to count reads intersecting ChIP-seq intervals after requiring properly paired reads with MAPQ greater than 20. | Methods / Chromatin immunoprecipitation / ChIP–seq analysis |
 | MACS | Called MACS2 2.2.7.1 peaks with matched input datasets as background for MER11 chromatin-state comparisons, before peak MAPQ selection, read counting, overlap-based WT/KO selection and signal clustering. | Methods / Chromatin immunoprecipitation / ChIP–seq analysis |
 | RSEM | Quantified stranded paired-end RNA-seq using the RSEM-STAR pipeline against GENCODE 36 lifted to hg19, with seed 1618, posterior mean estimates, credibility intervals and estimated read-start distributions. | Methods / Gene expression analysis by RNA-seq |
@@ -3860,7 +3874,7 @@ Nature Genetics · 2023-11-06 · [DOI](https://doi.org/10.1038/s41588-023-01555-
 | BOLT-LMM | Linear mixed-model GWAS. | Methods / CH GWAS / CH GWAS, association testing and meta-analysis |
 | BWA | The UK Biobank analysis used BWA-MEM with a GRCh38 reference containing alternate, decoy and HLA sequence. Icelandic NovaSeq data used 0.7.10 with hg38 before indel realignment. | Methods / WGS for CH case definition / UKB |
 | coloc | Shared-signal colocalization analysis. | Methods / CH GWAS / RNA eQTL and sQTL analysis |
-| GATK | Variant discovery and recalibration. | Methods / WGS for CH case definition / UKB |
+| GATK | For UKB, trained BaseRecalibrator with dbSNP138 and known indel resources, applied the table by chromosome, then ran HaplotypeCaller and GenotypeGVCFs separately for each sample. The Icelandic NovaSeq branch used legacy IndelRealigner and callers and omitted BQSR. | Methods / WGS for CH case definition / UKB |
 | Graphtyper | Graph-based genotyping. | Methods / CH GWAS / Genotyping, WGS and imputation |
 | kallisto | Estimated transcript abundances with kallisto after the study's personalized-genome RNA-seq workflow,then used BOLT-LMM for additive cis-eQTL tests with artifact/demographic/blood-cell/100LOCO-PC adjustment. | Methods / CH GWAS / RNA eQTL and sQTL analysis |
 | LeafCutter | Used LeafCutter0.2.6 to quantify RNA alternative splicing before additive genetic association tests on quantile-normalized junction PSI phenotypes. | Methods / CH GWAS / RNA eQTL and sQTL analysis |
@@ -3955,7 +3969,7 @@ Nature Genetics · 2024-10-03 · [DOI](https://doi.org/10.1038/s41588-024-01913-
 | BWA | The Burrows–Wheeler Aligner mapped whole-genome reads to hg19 during construction of the imputation reference panel. Duplicate removal followed alignment. | Methods / WGS and creation of the imputation reference panel |
 | BOLT-LMM | Linear mixed-model GWAS. | Methods / Quantitative phenotype curation, QC and normalization |
 | FINEMAP | Fine-mapped significant BBJ and corresponding UKB loci using FINEMAP 1.4. The released script uses the largest GWAS sample count at a locus, reads the dosage BCOR panel, allows the sample counts to differ and runs causal caps of both 10 and 20. The paper describes refitting loci that reach 10 inferred signals. | Methods / Statistical fine-mapping |
-| GATK | Variant discovery and recalibration. | Methods / WGS and creation of the imputation reference panel |
+| GATK | Used HaplotypeCaller and GenotypeGVCFs for BBJ sequences, with editions distinguished for high- and medium-coverage data and 3.8-0 for joint calling. Applied coverage-specific depth thresholds. | Methods / WGS and creation of the imputation reference panel |
 | IMPUTE | Genotype imputation. | Methods / WGS and creation of the imputation reference panel |
 | LDSC | Used for association inflation assessment. | Methods / LD Score regression |
 | LDstore | LDstore 2.0 used dosages from the first BioBank Japan cohort for fine-mapping the Japanese meta-analysis and dosages from White British UK Biobank participants for the UK analysis. The archived script writes BDOSE and BCOR and passes BCOR to FINEMAP 1.4. | Methods / Statistical fine-mapping |
@@ -4072,7 +4086,7 @@ Nature Genetics · 2024-10-02 · [DOI](https://doi.org/10.1038/s41588-024-01883-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | ASCAT | Allele-specific tumor copy-number analysis. | Methods / The TCGA cohort |
-| GATK | Variant discovery and recalibration. | Methods / The MHC Hammer pipeline / Filters implemented for somatic HLA mutations |
+| GATK | Required PASS from FilterMutectCalls, ten alternate-supporting reads and passing sample/gene WES filters in the MHC Hammer mutation analysis. | Methods / The MHC Hammer pipeline / Filters implemented for somatic HLA mutations |
 | Nextflow | Provided MHC Hammer as a Nextflow workflow for allele-specific HLA somatic mutation, loss of heterozygosity, repression and alternative-splicing analysis using WES and RNA-seq data. | Results / A pipeline to evaluate HLA disruption |
 | STAR | Splice-aware bulk RNA read alignment and optional raw gene counts. | Methods / Calling alternative splicing in all protein-coding genes |
 | Ensembl VEP | Variant consequence annotation. | Methods / The MHC Hammer pipeline / Filters implemented for somatic HLA mutations |
@@ -4241,7 +4255,7 @@ Nature Genetics · 2024-09-25 · [DOI](https://doi.org/10.1038/s41588-024-01930-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | ACAT | Cauchy aggregation of association evidence. | Methods / Association analyses / Gene-based associations |
-| GATK | Variant discovery and recalibration. | Methods / UKB data preparation / Genome sequencing |
+| GATK | The population sequencing workflow used HaplotypeCaller and Graphtyper after GRCh38 alignment. Two code-availability passages identify GATK 4.0.12 for data preparation. | Methods / UKB data preparation / Genome sequencing |
 | Graphtyper | Graph-based genotyping. | Methods / UKB data preparation / Genome sequencing |
 | PolyPhen-2 | Missense variant effect annotation. | Methods / Gene and variant annotation |
 | REGENIE | Ran REGENIE 3.1.1 for 100 traits: step 1 used QCed observed array genotypes; step 2 added age, age squared, sex, age-by-sex and ten PCs with the step-1 predictions. Analyses included autosomes and chromosome X. | Methods / Association analyses |
@@ -4328,7 +4342,7 @@ Nature Genetics · 2024-09-24 · [DOI](https://doi.org/10.1038/s41588-024-01896-
 | coloc | Shared-signal colocalization analysis. | Methods / Defining shared and specific QTLs |
 | FastQTL | Permutation-based molecular QTL mapping. | Methods / eQTL and sQTL fine-mapping |
 | FINEMAP | Fine-mapped human eQTLs, sQTLs and pQTLs using FINEMAP 1.3.1 defaults and in-sample covariate-adjusted LD. The companion SuSiE analysis uses five effects. The authors take the lower of the two marginal PIPs and call a putative causal variant above 0.9. | Methods / eQTL and sQTL fine-mapping |
-| GATK | Variant discovery and recalibration. | Methods / Genotyping, RNA-seq and protein expression measurement |
+| GATK | Used LiftoverVcf to move hg19 genotype records to hg38 before QTL analyses. Removed records without unique mapping and later applied MAC and imputation-quality filters. | Methods / Genotyping, RNA-seq and protein expression measurement |
 | LeafCutter | Quantified splicing levels using LeafCutter0.2.7 for an sQTL calling/fine-mapping pipeline that included15 PEER factors. | Methods / eQTL and sQTL fine-mapping |
 | PEER | Latent confounder estimation. | Methods / eQTL and sQTL fine-mapping |
 | RSEM | Quantified transcripts with RSEM 1.3.0 after STAR 2.5.3a alignment to hg38 in a GTEx-based expression/eQTL workflow. | Methods / eQTL and sQTL fine-mapping |
@@ -4369,7 +4383,7 @@ Nature Genetics · 2024-09-23 · [DOI](https://doi.org/10.1038/s41588-024-01910-
 | --- | --- | --- |
 | BCFtools | Called ROH within cohorts and genetic ancestry groups. The supplement specifies common variants, genotype quality and depth filters, four LD-thinning settings, and retention of ROH with mean Phred quality at least 20. It also describes variant QC with 1.16 and bcftools/csq annotation on GENCODE 43 canonical transcripts. | Methods / Runs of homozygosity |
 | BWA | DDD used bwa aln and bwa mem with different editions against hs37d5. GeneDx used historical BWA releases selected by sequencing date against hg19/GRCh37. | Methods / Cohorts, sequencing, alignment and variant calling / DDD |
-| GATK | Variant discovery and recalibration. | Methods / Cohorts, sequencing, alignment and variant calling / DDD |
+| GATK | One cohort used IndelRealigner, HaplotypeCaller, CombineGVCFs and GenotypeGVCFs with bait padding of 100 bp. Another used 3.7-0 coding regions padded by 50 bp, combined batches of 200 gVCFs, jointly genotyped them and recalibrated SNPs and indels. | Methods / Cohorts, sequencing, alignment and variant calling / DDD |
 | GCTA | Used for genetic principal components. | Methods / Ancestry assignment / Assigning broad-scale GIA groups |
 | LOFTEE | Included LOFTEE with VEP94.5 and classified canonical-transcript variants using high-confidence LoF calls; placed low-confidence LoF calls in the separate functional-variant category. | Methods / Variant filtering and annotation / Variant annotation |
 | Picard | Used MarkDuplicates 1.98 and 1.114 alongside GATK IndelRealigner during sample-level alignment processing against hs37d5. | Methods / Cohorts, sequencing, alignment and variant calling / DDD |
@@ -4545,7 +4559,7 @@ Nature Genetics · 2026-07-24 · [DOI](https://doi.org/10.1038/s41588-026-02697-
 | BWA | The Broad germline exome workflow used BWA-MEM to map paired-end reads to hg38 with ALT contigs. Subsequent processing produced individual CRAM and gVCF files. | Methods / Whole-exome sequencing (WES) |
 | DIA-NN | Data-independent acquisition proteomic quantification. | Methods / Proteomic profiling / Seer Proteograph |
 | Exome Germline Single Sample | Used the Exome Germline Single Sample 3.0.0 pipeline to preprocess reads and produce per-individual exome gVCFs/CRAMs with Picard, GATK HaplotypeCaller and SAMtools. | Methods / Whole-exome sequencing (WES) |
-| GATK | Generated single-individual exome gVCFs with GATK 4.2.2.0 HaplotypeCaller in Exome Germline Single Sample 3.0.0. The pipeline omitted chrY/MT and called chrX diploid in both sexes. | Methods / Whole-exome sequencing (WES) |
+| GATK | The Broad exome pipeline used HaplotypeCaller to generate single-individual gVCFs. It excluded chrY and MT and used diploid chrX in both sexes. Separate joint genotyping used Hail and GenotypeGVCFs. | Methods / Whole-exome sequencing (WES) |
 | Hail | Used HAIL alongside GATK GenotypeGVCFs in the Broad Joint Genotyping pipeline for the WES callset before downstream ancestry and sample/genotype/variant quality control. | Methods / Whole-exome sequencing (WES) |
 | KING | Genetic kinship and relatedness estimation. | Methods / Genotyping and imputation |
 | limma | Linear modelling and empirical-Bayes differential analysis. | Methods / Proteomic profiling / Seer Proteograph |
@@ -4695,7 +4709,7 @@ American Journal of Human Genetics · 2025-12-23 · [DOI](https://doi.org/10.101
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | DESeq2 | Used DESeq2 median-of-ratios normalization before estimating unwanted technical variation with SVA and residualizing expression values. | Subjects, material, and methods / RNA-sequencing analysis |
-| GATK | Variant discovery and recalibration. | Subjects, material, and methods / Whole-exome sequencing |
+| GATK | Described variant discovery under GATK best practices, followed by VEP annotation on GRCh37 and additional variant selection. | Subjects, material, and methods / Whole-exome sequencing |
 | GEMMA | Mixed-model association or variance components. | Subjects, material, and methods / Single-variant analysis |
 | Picard | Used CollectHsMetrics to assess target exome coverage. Required at least 70% of the exome to reach 10-fold coverage for inclusion. | Subjects, material, and methods / Whole-exome sequencing |
 | PLINK | Used Plink v.1.9.0 to QC previously generated genome-wide SNV genotypes in 163 samples: --geno<=0.02, --mind<=0.02, MAF>=0.01 and a heterozygosity deviation rule. The retained variants underwent a separate GEMMA mixed-model GWAS. | Subjects, material, and methods / Genome-wide association analysis |
@@ -4736,7 +4750,7 @@ American Journal of Human Genetics · 2023-11-29 · [DOI](https://doi.org/10.101
 | --- | --- | --- |
 | Beagle | Phased the two family VCF datasets with the 1000 Genomes reference panel before a separate hap-ibd IBD analysis. | Subjects and methods / Genetic analysis |
 | ExpansionHunter | Repeat expansion genotyping. | Subjects and methods / Screening of larger datasets |
-| GATK | Variant discovery and recalibration. | Subjects and methods / Genetic analysis |
+| GATK | Received small-variant files from sequencing cores or called them from supplied BAMs using GATK. Also applied the Broad CNV workflow to 1-kb GRCh37 genomic intervals. | Subjects and methods / Genetic analysis |
 | hap-ibd | Called shared haplotype segments after Beagle phasing. Supplementary Table S1 gives five nested family sets with increasingly short seeds and output lengths to narrow the shared chromosome 16 interval. | Subjects and methods / Genetic analysis |
 | Integrative Genomics Viewer (IGV) | Manually curated CNVs in Integrative Genomics Viewer v2.12.2 after GATK calling and comparison with genomic segments shared by affected relatives. | Subjects and methods / Genetic analysis |
 | Ensembl VEP | Variant consequence annotation. | Subjects and methods / Genetic analysis |
@@ -4755,7 +4769,7 @@ American Journal of Human Genetics · 2024-11-25 · [DOI](https://doi.org/10.101
 | BCFtools | Counted SNPs and indels at variant positions in a VCF containing 36 Armenian samples. The authors defined variant loci by observed nonreference alleles. | Material and methods / Variant annotation |
 | BWA | BWA aligned whole-genome reads to hs37d5 before clonal-read removal with SAMBLASTER. | Material and methods / Data processing for population genomics analyses with WGS samples |
 | CLUMPP | Analyzed cluster-membership coefficient matrices from five ADMIXTURE runs with CLUMPP. | Material and methods / Population genomic analyses |
-| GATK | Variant discovery and recalibration. | Material and methods / Data processing for population genomics analyses with WGS samples |
+| GATK | Calibrated bases, called per-person gVCFs, imported them into GenomicsDB and used GenotypeGVCFs for joint calls. Separate SNP and indel recalibration and SelectVariants filtering followed. Syrian comparisons used a distinct Long Ranger workflow. | Material and methods / Data processing for population genomics analyses with WGS samples |
 | IMPUTE | Genotype imputation. | Material and methods / Imputation |
 | KING | Genetic kinship and relatedness estimation. | Material and methods / Data processing for population genomics analyses with WGS samples |
 | Picard | Marked duplicates with Picard after BWA alignment and clonal-read removal with samblaster. | Material and methods / Data processing for population genomics analyses with WGS samples |
@@ -4886,7 +4900,7 @@ American Journal of Human Genetics · 2024-11-19 · [DOI](https://doi.org/10.101
 | --- | --- | --- |
 | Beagle | Imputed Eagle 2.3.5-prephased genotypes with the SISu 4.2 reference panel using the explicitly reported Beagle 08Jun17.d8b build. | Subjects and methods / Genotyping and imputation |
 | Eagle | Pre-phased array genotypes and phased the SISu reference-panel whole-genome callset with Eagle 2.3.5, using 20,000 conditioning haplotypes and otherwise reported defaults. | Subjects and methods / Genotyping and imputation |
-| GATK | Variant discovery and recalibration. | Subjects and methods / Genotyping and imputation |
+| GATK | Used a Broad WGS callset produced with HaplotypeCaller under GATK best practices. Hail performed genotype-, sample- and site-level QC iteratively. | Subjects and methods / Genotyping and imputation |
 | Hail | Applied iterative genotype-, sample- and variant-level QC using Hail v0.2 to the whole-genome sequences used to construct the SISu v4.2 reference panel, before Eagle phasing and Beagle-based imputation. | Subjects and methods / Genotyping and imputation |
 | LDSC | Used for SNP heritability estimation; cross-trait genetic correlation. | Subjects and methods / Genetic correlations and disease enrichment |
 | REGENIE | Ran REGENIE 2.2.4 additive and recessive GWAS on imputed genotypes in FinnGen women, adjusting for follow-up/death age, birth year, batch and ten PCs. Recessive tests required at least two minor-allele homozygotes. | Subjects and methods / GWAS |
@@ -5193,7 +5207,7 @@ American Journal of Human Genetics · 2024-10-02 · [DOI](https://doi.org/10.101
 | BWA | BWA-MEM mapped cleaned DNA reads to hg19/GRCh37 before mapping-quality and duplicate filtering for variant identification. | Subjects and methods / Variant identification |
 | coloc | Shared-signal colocalization analysis. | Subjects and methods / Colocalization |
 | FastQC | Evaluated per-base sequence quality, duplication levels and quality-score distributions for each sample in the SOAPnuke-filtered DNA and RNA sequencing workflow. | Subjects and methods / Data quality control |
-| GATK | Variant discovery and recalibration. | Subjects and methods / Variant identification |
+| GATK | Reported GATK best-practices discovery of SNPs and short indels after alignment processing, yielding approximately 29 million variants. | Subjects and methods / Variant identification |
 | HEIDI | Included the default-described SMR HEIDI test and retained prioritized schizophrenia genes with HEIDI P>0.05 together with Bonferroni-significant SMR. | Subjects and methods / Summary-data-based mendelian randomization |
 | LDSC | Used for annotation-stratified genetic enrichment. | Subjects and methods / Partitioned LDSR |
 | METAL | GWAS meta-analysis. | Subjects and methods / eQTL fine-mapping |
@@ -5274,7 +5288,7 @@ American journal of human genetics · 2025-10-06 · [DOI](https://doi.org/10.101
 | --- | --- | --- |
 | ANNOVAR | Variant functional annotation. | Subjects and methods / Variant annotation |
 | DRAGEN | Sequencing alignment, variant or RNA processing platform; named workflow must be identified. | Subjects and methods / WGS |
-| GATK | Variant discovery and recalibration. | Subjects and methods / WGS |
+| GATK | Attributed hg38 alignment and GATK variant calling to the Broad Institute for the cleft-palate cohorts. The paper lists controlled study accessions. | Subjects and methods / WGS |
 | g:Profiler | Functional gene-set enrichment. | Subjects and methods / Enrichment analyses and creation of gene sets |
 
 XML SHA-256: `89d54610e6bd493a525acc90eada392bf2a98f090e991e08652c33963f7b38e2`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -5300,7 +5314,7 @@ American Journal of Human Genetics · 2026-05-01 · [DOI](https://doi.org/10.101
 | --- | --- | --- |
 | BWA | The workflow aligned reads with BWA-MEM to GRCh38DH, or to GRCh37D5 followed by coordinate liftover for BBJ, before harmonized variant analysis. | Methods / Variant calling |
 | CADD | Variant deleteriousness annotation. | Methods / Variant annotation |
-| GATK | Variant discovery and recalibration. | Methods / Variant calling |
+| GATK | Described BaseRecalibrator, HaplotypeCaller gVCFs, GenomicsDBImport and GenotypeGVCFs in the multi-biobank workflow. SNPs and indels had separate VariantRecalibrator and ApplyVQSR stages. Hail was also used in processing. | Methods / Variant calling |
 | Hail | Reports ES/WGS processing using GATK or Hail; the outlined pipeline separately names BWA-MEM alignment, Picard duplicate marking and GATK recalibration, gVCF calling, joint genotyping and VQSR. | Methods / Variant calling |
 | LOFTEE | Used LOFTEE v1.04 with VEP105 to classify protein-truncating variants as high- or low-confidence loss-of-function calls before hierarchical variant categorization. | Methods / Variant annotation |
 | Picard | Marked duplicate reads with Picard during genome processing before GATK base-quality recalibration and variant calling. | Methods / Variant calling |
@@ -5338,7 +5352,7 @@ American Journal of Human Genetics · 2025-09-23 · [DOI](https://doi.org/10.101
 | edgeR | Count-based differential expression analysis. | Methods / Study-level eQTL analyses |
 | FastQTL | Permutation-based molecular QTL mapping. | Methods / T2D colocalizations across tissues |
 | FUSION | Transcriptome-wide association and conditional follow-up. | Results / Skeletal muscle eQTL colocalization with GWAS signals |
-| GATK | Variant discovery and recalibration. | Methods / Study cohorts / FUSION |
+| GATK | Computed per-person likelihoods with HaplotypeCaller and joint genotypes with GenotypeGVCFs. Trained and applied distinct SNP and indel VQSR models using specified public resources. | Methods / Study cohorts / FUSION |
 | GCTA | Used for LD-based variant selection; genetic association analysis; conditional or joint association analysis. | Methods / GWAS data for colocalization |
 | METAL | GWAS meta-analysis. | Methods / eQTL signal characterization |
 | PEER | Latent confounder estimation. | Methods / Study-level eQTL analyses |
@@ -5408,7 +5422,7 @@ American Journal of Human Genetics · 2025-09-11 · [DOI](https://doi.org/10.101
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | GCTA-COJO | LD-adjusted conditional or joint GWAS analysis. | Subjects and methods / Genetic validation: GWAS |
-| GATK | Variant discovery and recalibration. | Subjects and methods / Other mLOY estimation methods in TCGA |
+| GATK | Used available TCGA WGS segmentation from the cited GATK4 CNV workflow as a comparison. Downsampled UKB exome CRAMs for 4,200 individuals at fractions 0.1, 0.3 and 0.6 with DownsampleSam. | Subjects and methods / Other mLOY estimation methods in TCGA |
 | GCTA | Used for LD-based variant selection; genetic association analysis; conditional or joint association analysis. | Subjects and methods / Genetic validation: GWAS |
 | Picard | Ran DownsampleSam through GATK 4.4.0.0 on exome CRAMs at three retention fractions. Picard appears in the linked tool documentation. | Subjects and methods / Exome coverage downsampling |
 | PLINK 2 | Used for LD-based variant selection. | Subjects and methods / Genetic validation: GWAS |
@@ -5473,7 +5487,7 @@ American Journal of Human Genetics · 2025-09-04 · [DOI](https://doi.org/10.101
 | CADD | Variant deleteriousness annotation. | Material and methods / Variant consequence annotation |
 | DESeq2 | Used DESeq2 1.42.0 to normalize RSEM transcript counts in adipose cells. In CRISPR adipocyte RNA-seq, removed raw counts below 10 and compared with the Cas9 empty baseline. A separate pathway analysis used regularized-log-transformed counts for GSEA. | Material and methods / Wet lab methods / RNA-seq of human white adipose tissue cells |
 | FINEMAP | Ran FINEMAP 1.4 shotgun stochastic search with a cap of 10 causal variants per common-variant locus. The UKB researchers used LDstore 2.0 to estimate LD in the participants for each trait. Their BMRC script selects a single master-file dataset per array task. | Material and methods / Common-variant association testing in imputed data / Fine-mapping |
-| GATK | Variant discovery and recalibration. | Material and methods / ES data QC / ES data QC summary |
+| GATK | Accessed gnomAD VCFs containing previously GATK-called genotypes for 454,671 participants and applied sample and variant QC. | Material and methods / ES data QC / ES data QC summary |
 | GSEA | Ranked gene-set enrichment. | Material and methods / Wet lab methods / Pathway enrichment in CRISPR RNA-seq data |
 | Hail | Ran Hail sample_qc() for UKB exome sample QC, applying median-plus-or-minus-four-MAD exclusions within ancestry super-populations and separately by ES tranche. Separately obtained previously calculated Genebass gene-association summaries in Hail MatrixTable format. | Material and methods / ES data QC / Variant and sample-level QC |
 | Revvity Harmony | Revvity Harmony 4.9 on the Opera Phenix high-content platform quantified fluorescence intensity in adipocyte images for the obesity study. | Material and methods / Wet lab methods / Lipid staining with BODIPY |
@@ -5517,7 +5531,7 @@ American Journal of Human Genetics · 2025-09-02 · [DOI](https://doi.org/10.101
 | AlphaMissense | Missense variant pathogenicity prediction. | Material and methods / Sample preparation and whole-genome sequencing / Variant filtering and annotation |
 | ANNOVAR | Variant functional annotation. | Material and methods / Sample preparation and whole-genome sequencing / Variant filtering and annotation |
 | DRAGEN | Sequencing alignment, variant or RNA processing platform; named workflow must be identified. | Material and methods / Sample preparation and whole-genome sequencing / VWS and CPSeq cohorts |
-| GATK | Variant discovery and recalibration. | Material and methods / Sample preparation and whole-genome sequencing / GMKF |
+| GATK | Attributed hg38 sequencing analysis and GATK variant calling to the Broad Institute, referring to a separate publication for harmonization details. | Material and methods / Sample preparation and whole-genome sequencing / GMKF |
 | PolyPhen-2 | Missense variant effect annotation. | Material and methods / Sample preparation and whole-genome sequencing / Variant filtering and annotation |
 | PyMOL | Modelled PRKCI variants from PDB1ZRZ with a backbone-independent rotamer in PyMOL and measured them with the Wizard Measurement tool. | Material and methods / Protein 3D structure modeling |
 | SIFT | Missense variant effect annotation. | Material and methods / Sample preparation and whole-genome sequencing / Variant filtering and annotation |
@@ -5617,7 +5631,7 @@ American Journal of Human Genetics · 2024-07-24 · [DOI](https://doi.org/10.101
 | CADD | Variant deleteriousness annotation. | Subjects and methods / SV properties |
 | FastQC | Assessed sequencing quality in the whole-blood RNA-seq workflow that aligned reads with two-pass STAR. | Subjects and methods / RNA-seq alignment |
 | featureCounts | Counted exonic reads at gene level with featureCounts 2.0.0. The study reports 60,617 genes and 4,778 samples and used assigned read depth during sample QC. | Subjects and methods / RNA-seq alignment |
-| GATK | Variant discovery and recalibration. | Subjects and methods / WGS |
+| GATK | Called variants against HS38DH with GATK 4.0.10.1 and used variant quality score recalibration to identify likely false positives before sample and variant QC. | Subjects and methods / WGS |
 | g:Profiler | Functional gene-set enrichment. | Subjects and methods / Gene-level features |
 | Nextflow | Used the linked rna_seq_interval_5591 Nextflow workflow for RNA-seq QC, STAR and Salmon alignment. Describes FastQC0.11.8, STAR2.7.3a with GRCh38/Ensembl97 and sjdbOverhang75, pooled-junction two-pass alignment and featureCounts2.0.0 exon read counts. | Subjects and methods / RNA-seq alignment |
 | QTLtools | Molecular QTL mapping and QC. | Subjects and methods / Quality control of RNA-seq samples |
@@ -5671,7 +5685,7 @@ American Journal of Human Genetics · 2026-03-24 · [DOI](https://doi.org/10.101
 | BEDTools | Genomecov provided coverage after removing unmapped, duplicate, nonprimary and low-MAPQ alignments. The study compared chromosomes 7 and X for a sex check. | Subjects and methods / Read mapping and variant calling |
 | BWA | BWA-MEM aligned raw reads to the specified GRCh38 no-alt analysis set. Coverage and variant calling used separately filtered and merged alignments. | Subjects and methods / Read mapping and variant calling |
 | Eagle | Phased Omani genotypes with Eagle 2.4.1 and a GRCh38 genetic map before RFMix2 local-ancestry inference. | Subjects and methods / Local ancestry inference with RFMix v.2 |
-| GATK | Variant discovery and recalibration. | Subjects and methods / Read mapping and variant calling |
+| GATK | The methods name Sentieon as the actual caller implementing GATK best practices on Omani genomes. The results describe the workflow more broadly as GATK. | Subjects and methods / Read mapping and variant calling |
 | muscat | Sample-aware single-cell differential state. | Subjects and methods / Sample collection |
 | PLINK 2 | Used for genetic principal components. | Subjects and methods / Global ancestry inference and principal-component analysis |
 | RFMix | Local ancestry inference. | Subjects and methods / Local ancestry inference with RFMix v.2 |
@@ -5714,7 +5728,7 @@ American Journal of Human Genetics · 2024-07-22 · [DOI](https://doi.org/10.101
 | AlphaFold | Used predicted protein structures in the study's structural analysis. | Material and methods / Structural modeling |
 | AlphaMissense | Missense variant pathogenicity prediction. | Material and methods / AlphaMissense and CADD analysis |
 | CADD | Variant deleteriousness annotation. | Material and methods / Bioinformatic analysis |
-| GATK | Variant discovery and recalibration. | Material and methods / Bioinformatic analysis |
+| GATK | Used DepthOfCoverage for per-position read depth and allele counts in JAG1 exons 1–7 before variant annotation and downstream abundance filtering. | Material and methods / Bioinformatic analysis |
 | pbmm2 | PacBio read alignment. | Material and methods / Bioinformatic analysis |
 | PyMOL | Generated structural figures using PyMOL v2.5.4 for the human JAG1/NOTCH2 modelling analysis. | Material and methods / Structural modeling |
 | SpliceAI | Variant splice-impact prediction. | Material and methods / Curation of benign and pathogenic JAG1 variant control set |
@@ -5955,7 +5969,7 @@ Nature Genetics · 2026-07-21 · [DOI](https://doi.org/10.1038/s41588-026-02682-
 | DESeq2 | Used DESeq2 R package 1.30.1 for RNA-seq differential expression, selecting adjusted P<0.05 and absolute log2FC>=1. FPKM/TPM quantifications were described separately in the broader expression/QTL workflow. | Methods / RNA-seq, eQTL and TWAS analysis |
 | DIAMOND | Used DIAMOND2.0.15 against NR for functional annotation with E<1e-5, and for all-versus-all protein comparisons at a1e-5 cutoff before syntenic gene-family clustering. | Methods / Repeat and protein-coding gene annotations |
 | fastp | Applied default fastp 0.25.0 quality assessment/preprocessing to resequencing reads before BWA-MEM alignment, Picard duplicate removal and GATK variant calling. | Methods / SNP and InDel calling of 422 accessions |
-| GATK | Called SNPs and small indels with HaplotypeCaller, then used separate SNP QD/FS/MQ/MQRankSum/ReadPosRankSum and indel QD/FS/ReadPosRankSum thresholds. Non-biallelic variants and variants below reported depth 5 were excluded afterward. | Methods / SNP and InDel calling of 422 accessions |
+| GATK | Called SNPs and small indels on the CLv4.0 reference with HaplotypeCaller. Used different SNP and indel hard filters and additional biallelic/depth criteria. | Methods / SNP and InDel calling of 422 accessions |
 | GCTA | Used for genetic principal components. | Methods / Phylogeny and population structure |
 | GEMMA | Mixed-model association or variance components. | Methods / SNP- and SV-based GWAS |
 | HiC-Pro | Hi-C read processing. | Methods / Chromatin interaction analysis |

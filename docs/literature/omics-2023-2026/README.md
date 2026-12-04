@@ -1,3 +1,17 @@
+# GATK germline workflows and attribution across 30 papers
+
+250 papers · 243 validated tool families (46 native, 197 upstream) · 2,575 reviewed observations · 220 pending observations · 210 missing labels.
+
+GATK supports historical HaplotypeCaller, BQSR training and application, GenomicsDB import and joint genotyping with sample and reference verification.
+
+**Warnings and required actions**
+
+Match the GATK edition, JVM, known sites and input annotations to the cohort. Older RAW_MQ data require an explicit compatibility decision. Study-specific VQSR, CNV and legacy operations remain open.
+
+[Command and comparison results](../../gatk-germline-studies.md)
+
+---
+
 # Bowtie 2 alignment workflows across 33 papers
 
 250 papers · 243 validated tool families (46 native, 197 upstream) · 2,551 reviewed observations · 244 pending observations · 210 missing labels.

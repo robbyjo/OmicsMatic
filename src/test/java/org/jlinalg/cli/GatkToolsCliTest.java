@@ -47,6 +47,15 @@ class GatkToolsCliTest {
         Path fasta=directory.resolve("original.fa");Files.writeString(fasta,">chr1\r\nACGT\r\nTGCA\r\n");Files.writeString(directory.resolve("original.fa.fai"),"old index");Files.writeString(directory.resolve("original.dict"),"old dictionary");
         assertEquals(0,run("reference","native","--reference",fasta.toString()),output);assertEquals("old index",Files.readString(directory.resolve("original.fa.fai")));assertEquals("old dictionary",Files.readString(directory.resolve("original.dict")));assertTrue(Files.readString(directory.resolve("native/original.dict")).contains("SN:chr1\tLN:8"));
     }
+    @Test void readsSubstitutionObservationsFromTheRecalibrationTable() throws Exception {
+        Path p=directory.resolve("test.table");
+        Files.writeString(p,"#:GATKTable:Arguments:\n#:GATKTable:RecalTable0:\nReadGroup  EventType  EmpiricalQuality  EstimatedQReported  Observations  Errors\n"
+            +"PU01  M  35  34  123  1\nPU01  I  45  45  77  0\nPU02  M  35  35  3  0\n#:GATKTable:RecalTable1:\n#:GATKTable:RecalTable2:\n");
+        assertEquals(126,GatkCohortOperations.reportObservations(p));
+        Files.writeString(p,"#:GATKTable:Arguments:\n");
+        assertThrows(java.io.IOException.class,()->GatkCohortOperations.reportObservations(p));
+    }
+
     @Test void unavailableOrWrongRuntimeSkipsAndInvalidModelDoesNotStart()throws Exception{
         var bytes=new ByteArrayOutputStream();var stream=new PrintStream(bytes);Path missing=directory.resolve("absent.jar");
         int code=JLinAlgCli.run(new String[]{"gatk-tools","--method","haplotype-call","--gatk",missing.toString(),"--ploidy","2","--out",directory.resolve("skip").toString(),"--no-config"},stream,stream);assertEquals(3,code,bytes.toString());assertTrue(Files.readString(directory.resolve("skip/WARNINGS.md")).contains("install_gatk.py --allow-download"));assertFalse(Files.exists(directory.resolve("skip/results.tsv")));

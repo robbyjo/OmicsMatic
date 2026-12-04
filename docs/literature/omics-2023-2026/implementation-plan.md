@@ -1,3 +1,17 @@
+# GATK germline workflows and attribution across 30 papers
+
+250 papers · 243 validated tool families (46 native, 197 upstream) · 2,575 reviewed observations · 220 pending observations · 210 missing labels.
+
+GATK supports historical HaplotypeCaller, BQSR training and application, GenomicsDB import and joint genotyping with sample and reference verification.
+
+**Warnings and required actions**
+
+Match the GATK edition, JVM, known sites and input annotations to the cohort. Older RAW_MQ data require an explicit compatibility decision. Study-specific VQSR, CNV and legacy operations remain open.
+
+[Command and comparison results](../../gatk-germline-studies.md)
+
+---
+
 # Bowtie 2 alignment workflows across 33 papers
 
 250 papers · 243 validated tool families (46 native, 197 upstream) · 2,551 reviewed observations · 244 pending observations · 210 missing labels.
@@ -1244,7 +1258,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | Revvity Harmony | 3 | missing | Microscope image quantification needs the applicable instrument software, image inputs and measurement settings. |
 | Harmony-PyTorch | 1 | missing | P093 describes an optional GPU-enabled joint embedding and kNN classifier. This historical implementation and classifier remain pending. |
 | MACS | 32 | native-subset-validated | Native track-peaks supplied-score threshold/gap/span and plateau-summit subset, checked against 129 actual MACS3 3.1.0 bdgpeakcall runs for positive float32 cutoffs. Explicit reference/missing/precision choices, 64-bit native bounds and actionable warnings. Alignment-based callpeak failed on Windows; HMMRATAC is unavailable. No background/PQ scoring, full old-version, zero/signed-summit or whole-pipeline equivalence |
-| GATK | 30 | upstream-adapter-validated | Official hash-pinned GATK 4.7.0.0 HaplotypeCaller with explicit uniform ploidy and Java kernels, CombineGVCFs, GenotypeGVCFs and typed SNP/indel VariantFiltration. Native exact FASTA metadata helper, strict BAM/read-group/reference/gVCF contracts, preserved sites/genotypes/prior filters and explicit missing-annotation policy. Legacy realignment, Mutect2/somatic, BQSR/VQSR, capture/ALT pipelines and old-version parity remain open |
+| GATK | 30 | upstream-adapter-validated | GATK supports historical HaplotypeCaller, BQSR training and application, GenomicsDB import and joint genotyping with sample and reference verification. |
 | Leiden | 24 | upstream-adapter-validated | leidenalg 0.12.0 RB configuration partition on explicit weighted union kNN or supplied undirected nodes/edges; seeded real fixtures, original weights and isolates validated. Supports single-resolution CPM and seeded, warm-started CPM sweeps with explicit supplied graph and strict size-ratio cutoff. |
 | BCFtools | 27 | upstream-adapter-validated | BCFtools now supports historical cohort merges, quality filters, normalization, ordered haplotype consensus, ROH and gene-level transcript selection in addition to the original hts-tools operations. |
 | coloc | 27 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |

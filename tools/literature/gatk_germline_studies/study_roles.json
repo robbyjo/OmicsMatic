@@ -1,0 +1,312 @@
+{
+  "P025": {
+    "paragraphs": [
+      29
+    ],
+    "primary": 29,
+    "version": "1.3-14",
+    "role": "Historical indel realignment",
+    "use": "Realigned indels before calling ancient human genotypes from reads filtered by base quality and length. The authors used a stricter length threshold for error-sensitive analyses.",
+    "scope": "Replicating the indel realignment requires the legacy release and alignments. The genotype likelihood procedure was a subsequent analysis."
+  },
+  "P027": {
+    "paragraphs": [
+      30
+    ],
+    "primary": 30,
+    "version": "4.1.9.0",
+    "role": "Mapping-strain SNP genotyping",
+    "use": "Genotyped mapping SNPs and identified mutations absent from the parental mapping strains. SAMtools and BCFtools contributed to the preceding variant analysis.",
+    "scope": "Recover the exact genotyping command, target SNPs, strains and reference. The paper names the GATK release but leaves the subcommand unspecified."
+  },
+  "P041": {
+    "paragraphs": [
+      87
+    ],
+    "primary": 87,
+    "version": "3.8-0",
+    "role": "Haploid mitochondrial variant calling",
+    "use": "Called mitochondrial variants with HaplotypeCaller at ploidy one. The study used maternal parent–offspring concordance among its validation checks.",
+    "scope": "Use the legacy caller and mitochondrial mapping protocol for historical replication. The phylogeny was inferred separately."
+  },
+  "P042": {
+    "paragraphs": [
+      41
+    ],
+    "primary": 41,
+    "version": "4.0 (abbreviated)",
+    "role": "Tumour–normal somatic variant discovery",
+    "use": "Combined Mutect2 and Strelka2 calls in breast tumours and matched normals, then applied the study’s read-support, VAF and population filters.",
+    "scope": "Use the somatic workflow and locate the exact 4.0 patch and candidate-selection logic. Germline joint genotyping addresses a different analysis."
+  },
+  "P101": {
+    "paragraphs": [
+      28
+    ],
+    "primary": 28,
+    "version": "3.8",
+    "role": "Plant UnifiedGenotyper variant discovery",
+    "use": "Called SNPs and indels with UnifiedGenotyper in aligned millet accessions. Applied different SNP and indel filters, including site annotations, allele frequency, depth and clustered SNPs.",
+    "scope": "Recover the legacy UnifiedGenotyper and exact hard-filter expressions. HaplotypeCaller uses a different variant model."
+  },
+  "P102": {
+    "paragraphs": [
+      34
+    ],
+    "primary": 34,
+    "version": "3.6-0-g89b7209",
+    "role": "Biallelic selection and variant filtering",
+    "use": "Selected biallelic SNPs and short indels from Sentieon DNAseq calls. VariantFiltration excluded SNPs with QUAL below 30, MQ below 50 or QD below 2.",
+    "scope": "Keep Sentieon discovery separate from GATK selection. VCFtools and subsequent heterozygosity filters acted at population level."
+  },
+  "P114": {
+    "paragraphs": [
+      50
+    ],
+    "primary": 50,
+    "version": null,
+    "role": "Exome germline copy-number inference",
+    "use": "Used GATK-gCNV to infer germline copy-number variants in 16,623 exomes with a model accounting for capture and sequencing biases.",
+    "scope": "Reproduction needs the coverage matrix, interval annotations, fitted gCNV models and cohort QC."
+  },
+  "P121": {
+    "paragraphs": [
+      24
+    ],
+    "primary": 24,
+    "version": "3.7",
+    "role": "Human exome HaplotypeCaller analysis",
+    "use": "Identified variants with HaplotypeCaller on hg19 exomes. Sites failing the QD2 filter or with fewer than five alternate-supporting reads were excluded.",
+    "scope": "The exact legacy caller, allele support and annotation filters are required. SavvyCNV handled copy-number inference."
+  },
+  "P132": {
+    "paragraphs": [
+      36,
+      41
+    ],
+    "primary": 36,
+    "version": "4.0.12 (UKB), 2.3-9 and 2014.4-3.3.0-0-ga3711aa (Iceland)",
+    "role": "Cohort-specific recalibration and germline calling",
+    "use": "For UKB, trained BaseRecalibrator with dbSNP138 and known indel resources, applied the table by chromosome, then ran HaplotypeCaller and GenotypeGVCFs separately for each sample. The Icelandic NovaSeq branch used legacy IndelRealigner and callers and omitted BQSR.",
+    "scope": "The public test exercises the official 4.0.12.0 release. Confirm the exact study build and restore its hg38 resources. Keep cohort-specific processing and downstream clonal-haematopoiesis decisions distinct."
+  },
+  "P136": {
+    "paragraphs": [
+      29
+    ],
+    "primary": 29,
+    "version": "3.5-0, 3.8-0, 3.6-0",
+    "role": "Biobank reference-panel genotype calling",
+    "use": "Used HaplotypeCaller and GenotypeGVCFs for BBJ sequences, with editions distinguished for high- and medium-coverage data and 3.8-0 for joint calling. Applied coverage-specific depth thresholds.",
+    "scope": "Recover the historical callsets, cohort-specific releases and filtering rules before recreating the Japanese reference panel."
+  },
+  "P143": {
+    "paragraphs": [
+      60
+    ],
+    "primary": 60,
+    "version": null,
+    "role": "Somatic FilterMutectCalls admission",
+    "use": "Required PASS from FilterMutectCalls, ten alternate-supporting reads and passing sample/gene WES filters in the MHC Hammer mutation analysis.",
+    "scope": "Obtain the upstream somatic calls, filter inputs and release. The separate somatic command covers relevant operations."
+  },
+  "P152": {
+    "paragraphs": [
+      32,
+      48,
+      57
+    ],
+    "primary": 32,
+    "version": "4.0.12",
+    "role": "Biobank germline WGS call preparation",
+    "use": "The population sequencing workflow used HaplotypeCaller and Graphtyper after GRCh38 alignment. Two code-availability passages identify GATK 4.0.12 for data preparation.",
+    "scope": "Confirm the exact patch and recover the cohort inputs and joint workflow before comparing the published association yields."
+  },
+  "P157": {
+    "paragraphs": [
+      40,
+      71,
+      79
+    ],
+    "primary": 40,
+    "version": "4.1.9.0",
+    "role": "Genotype build conversion",
+    "use": "Used LiftoverVcf to move hg19 genotype records to hg38 before QTL analyses. Removed records without unique mapping and later applied MAC and imputation-quality filters.",
+    "scope": "Restore the chain file, target reference and rejected-record policy. Nonspecific coordinate conversion cannot establish matching allele handling."
+  },
+  "P159": {
+    "paragraphs": [
+      25,
+      27
+    ],
+    "primary": 25,
+    "version": "3.1.1 and 3.5.0 (BAM improvement), 3.5.0 and 3.7-0 (cohort-specific calling)",
+    "role": "Exome calling, cohort genotyping and VQSR",
+    "use": "One cohort used IndelRealigner, HaplotypeCaller, CombineGVCFs and GenotypeGVCFs with bait padding of 100 bp. Another used 3.7-0 coding regions padded by 50 bp, combined batches of 200 gVCFs, jointly genotyped them and recalibrated SNPs and indels.",
+    "scope": "Use the matching legacy release, interval definitions, batch composition and training resources separately for each cohort."
+  },
+  "P168": {
+    "paragraphs": [
+      40,
+      41
+    ],
+    "primary": 40,
+    "version": "4.2.2.0 (HaplotypeCaller), unspecified (joint pipeline)",
+    "role": "Exome single-sample and joint genotyping",
+    "use": "The Broad exome pipeline used HaplotypeCaller to generate single-individual gVCFs. It excluded chrY and MT and used diploid chrX in both sexes. Separate joint genotyping used Hail and GenotypeGVCFs.",
+    "scope": "The stated release applies to the single-sample caller. Reproduce the joint workflow with the original cohort, ploidies and chip concordance QC."
+  },
+  "P176": {
+    "paragraphs": [
+      16
+    ],
+    "primary": 16,
+    "version": null,
+    "role": "Study-described germline variant discovery",
+    "use": "Described variant discovery under GATK best practices, followed by VEP annotation on GRCh37 and additional variant selection.",
+    "scope": "Recover the executable release and exact discovery stages. The methods paragraph does not identify a specific caller."
+  },
+  "P179": {
+    "paragraphs": [
+      5
+    ],
+    "primary": 5,
+    "version": "4.2.6.1",
+    "role": "Small-variant production and WGS copy-number calling",
+    "use": "Received small-variant files from sequencing cores or called them from supplied BAMs using GATK. Also applied the Broad CNV workflow to 1-kb GRCh37 genomic intervals.",
+    "scope": "Retain the distinction between received and locally called variants. Obtain the CNV workflow, interval set and manual curation inputs."
+  },
+  "P180": {
+    "paragraphs": [
+      9,
+      18
+    ],
+    "primary": 9,
+    "version": "4.1.9.0 (main cohort), 3.7 (Syrian Long Ranger samples)",
+    "role": "BQSR, individual gVCFs, database import, joint genotyping and VQSR",
+    "use": "Calibrated bases, called per-person gVCFs, imported them into GenomicsDB and used GenotypeGVCFs for joint calls. Separate SNP and indel recalibration and SelectVariants filtering followed. Syrian comparisons used a distinct Long Ranger workflow.",
+    "scope": "Public human tests cover the 4.1.9.0 recalibration and joint-calling stages. The study’s BAMs, known sites, VQSR resources, downstream filters and Syrian branch remain necessary."
+  },
+  "P186": {
+    "paragraphs": [
+      9
+    ],
+    "primary": 9,
+    "version": null,
+    "role": "Germline variant callset provenance",
+    "use": "Used a Broad WGS callset produced with HaplotypeCaller under GATK best practices. Hail performed genotype-, sample- and site-level QC iteratively.",
+    "scope": "Recover the exact caller edition and source callset for historical replication."
+  },
+  "P203": {
+    "paragraphs": [
+      8
+    ],
+    "primary": 8,
+    "version": "3.4.4.6 (as reported)",
+    "role": "East Asian brain cohort variant discovery",
+    "use": "Reported GATK best-practices discovery of SNPs and short indels after alignment processing, yielding approximately 29 million variants.",
+    "scope": "The exact distribution and program commands need verification. The paragraph gives a version string and a broad protocol."
+  },
+  "P208": {
+    "paragraphs": [
+      7
+    ],
+    "primary": 7,
+    "version": null,
+    "role": "Sequencing-core variant calling",
+    "use": "Attributed hg38 alignment and GATK variant calling to the Broad Institute for the cleft-palate cohorts. The paper lists controlled study accessions.",
+    "scope": "Obtain the original callsets or the core's pipeline version and cohort-specific parameters."
+  },
+  "P210": {
+    "paragraphs": [
+      13
+    ],
+    "primary": 13,
+    "version": null,
+    "role": "Biobank recalibration, joint calling and VQSR",
+    "use": "Described BaseRecalibrator, HaplotypeCaller gVCFs, GenomicsDBImport and GenotypeGVCFs in the multi-biobank workflow. SNPs and indels had separate VariantRecalibrator and ApplyVQSR stages. Hail was also used in processing.",
+    "scope": "Resolve the engine and edition for each biobank, reference-build differences and the VQSR training data before reproducing final calls."
+  },
+  "P212": {
+    "paragraphs": [
+      8
+    ],
+    "primary": 8,
+    "version": null,
+    "role": "Muscle eQTL cohort variant discovery",
+    "use": "Computed per-person likelihoods with HaplotypeCaller and joint genotypes with GenotypeGVCFs. Trained and applied distinct SNP and indel VQSR models using specified public resources.",
+    "scope": "Reproduction needs the historical edition, WGS inputs and resource versions. The paper does not name GenomicsDBImport for this cohort."
+  },
+  "P216": {
+    "paragraphs": [
+      24,
+      25
+    ],
+    "primary": 24,
+    "version": "4.0.1.1 (cited CNV workflow), 4.4.0.0 (DownsampleSam)",
+    "role": "Published CNV comparison and downsampling",
+    "use": "Used available TCGA WGS segmentation from the cited GATK4 CNV workflow as a comparison. Downsampled UKB exome CRAMs for 4,200 individuals at fractions 0.1, 0.3 and 0.6 with DownsampleSam.",
+    "scope": "The segmentation and random downsampling are separate analyses. Recover the original CRAMs, sampling settings and segmentation files."
+  },
+  "P220": {
+    "paragraphs": [
+      9
+    ],
+    "primary": 9,
+    "version": null,
+    "role": "Upstream published genotype provenance",
+    "use": "Accessed gnomAD VCFs containing previously GATK-called genotypes for 454,671 participants and applied sample and variant QC.",
+    "scope": "This passage supports inherited callset provenance. It does not establish a new GATK run in the study."
+  },
+  "P222": {
+    "paragraphs": [
+      9
+    ],
+    "primary": 9,
+    "version": null,
+    "role": "Sequencing-core variant calling",
+    "use": "Attributed hg38 sequencing analysis and GATK variant calling to the Broad Institute, referring to a separate publication for harmonization details.",
+    "scope": "Recover the sequencing-core workflow and caller edition before reproducing the source genotypes."
+  },
+  "P227": {
+    "paragraphs": [
+      6
+    ],
+    "primary": 6,
+    "version": "4.0.10.1",
+    "role": "Germline variant calling and VQSR",
+    "use": "Called variants against HS38DH with GATK 4.0.10.1 and used variant quality score recalibration to identify likely false positives before sample and variant QC.",
+    "scope": "Obtain version-specific calling and VQSR settings, truth/training resources and covariates."
+  },
+  "P229": {
+    "paragraphs": [
+      10,
+      21
+    ],
+    "primary": 10,
+    "version": null,
+    "role": "Sentieon implementation of a GATK protocol",
+    "use": "The methods name Sentieon as the actual caller implementing GATK best practices on Omani genomes. The results describe the workflow more broadly as GATK.",
+    "scope": "The documented executable is Sentieon. Preserve both descriptions when attributing implementation and reproducing genotypes."
+  },
+  "P232": {
+    "paragraphs": [
+      16
+    ],
+    "primary": 16,
+    "version": "4.3 (abbreviated)",
+    "role": "Locus-specific coverage and allele counting",
+    "use": "Used DepthOfCoverage for per-position read depth and allele counts in JAG1 exons 1–7 before variant annotation and downstream abundance filtering.",
+    "scope": "Obtain the precise patch release, interval coordinates and allele-count settings before comparing per-base output."
+  },
+  "P248": {
+    "paragraphs": [
+      48
+    ],
+    "primary": 48,
+    "version": "4.1.5.0135 (literal full-text version)",
+    "role": "Plant HaplotypeCaller and variant filtering",
+    "use": "Called SNPs and small indels on the CLv4.0 reference with HaplotypeCaller. Used different SNP and indel hard filters and additional biallelic/depth criteria.",
+    "scope": "The methods print 4.1.5.0135 before a separate citation. Resolve the intended release from the authors’ workflow before assigning an official patch."
+  }
+}

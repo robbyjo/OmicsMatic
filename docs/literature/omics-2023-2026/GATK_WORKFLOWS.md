@@ -1,3 +1,5 @@
+For the current commands, historical editions, base quality recalibration and GenomicsDB workflows, see the [GATK germline study guide](../../gatk-germline-studies.md).
+
 # GATK germline workflows and annotation filters
 
 `gatk-tools` provides typed local HaplotypeCaller, CombineGVCFs, GenotypeGVCFs and

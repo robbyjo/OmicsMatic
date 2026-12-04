@@ -5145,9 +5145,9 @@
     "name": "GATK",
     "pattern": "(?<![A-Za-z0-9_])(?:GATK|Genome Analysis Toolkit)(?![A-Za-z0-9_])",
     "role": "Variant discovery and recalibration",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "No equivalent workflow identified in the current source inventory.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/GatkToolsCli.java",
+    "coverage_note": "GATK supports historical HaplotypeCaller, BQSR training and application, GenomicsDB import and joint genotyping with sample and reference verification.",
     "paper_count": 30,
     "papers": [
       "P025",
@@ -5182,9 +5182,20 @@
       "P248"
     ],
     "implementation_status": "upstream-adapter-validated",
-    "implementation_scope": "Official hash-pinned GATK 4.7.0.0 HaplotypeCaller with explicit uniform ploidy and Java kernels, CombineGVCFs, GenotypeGVCFs and typed SNP/indel VariantFiltration. Native exact FASTA metadata helper, strict BAM/read-group/reference/gVCF contracts, preserved sites/genotypes/prior filters and explicit missing-annotation policy. Legacy realignment, Mutect2/somatic, BQSR/VQSR, capture/ALT pipelines and old-version parity remain open",
+    "implementation_scope": "GATK supports historical HaplotypeCaller, BQSR training and application, GenomicsDB import and joint genotyping with sample and reference verification.",
     "implementation_source": "src/main/java/org/jlinalg/cli/GatkToolsCli.java",
-    "validation_note": "Real pinned Java-profile fixtures recover known heterozygous/homozygous SNPs and a 3-bp deletion, haploid interval selection and tetraploid dosage; joint genotyping preserves sample identities. Annotation boundary/missing policies and old filters are checked. Intermediate gVCFs and upstream Windows temp-probe warnings remain prominent. Typed interval lists avoid the Windows colon-parser failure; the initial failed attempt is retained."
+    "validation_note": "Four official releases compared on publicly available human read and gVCF data. Direct runs verify recalibration tables, base qualities, caller records and joint genotypes. The study roles distinguish executable use, callset provenance and alternative engines.",
+    "prior_scope": "Official hash-pinned GATK 4.7.0.0 HaplotypeCaller with explicit uniform ploidy and Java kernels, CombineGVCFs, GenotypeGVCFs and typed SNP/indel VariantFiltration. Native exact FASTA metadata helper, strict BAM/read-group/reference/gVCF contracts, preserved sites/genotypes/prior filters and explicit missing-annotation policy. Legacy realignment, Mutect2/somatic, BQSR/VQSR, capture/ALT pipelines and old-version parity remain open",
+    "prior_implementation_source": "src/main/java/org/jlinalg/cli/GatkToolsCli.java",
+    "prior_validation": "Real pinned Java-profile fixtures recover known heterozygous/homozygous SNPs and a 3-bp deletion, haploid interval selection and tetraploid dosage; joint genotyping preserves sample identities. Annotation boundary/missing policies and old filters are checked. Intermediate gVCFs and upstream Windows temp-probe warnings remain prominent. Typed interval lists avoid the Windows colon-parser failure; the initial failed attempt is retained.",
+    "current_qualification": "docs/literature/gatk-germline-studies/QUALIFICATION.json",
+    "current_documentation": "docs/gatk-germline-studies.md",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "source_role_qualification": "docs/literature/gatk-germline-studies/SOURCE-ROLES.json",
+    "new_scoped_integration_credit": 0,
+    "new_upstream_family_credit": 0,
+    "new_native_family_credit": 0
   },
   {
     "id": "leiden",
