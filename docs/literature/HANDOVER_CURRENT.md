@@ -4,6 +4,8 @@ The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJ
 
 **inferCNV implementation.** The CLI runs both cited releases. Direct and packaged six-state analyses of the same human tumour data matched all 105,504 fitted values, 36 regions and 2,829 gene calls per version. The historical R 4.0.5 runtime supports the original Bayesian step. Original study figures and the limits of the melanoma and dup15q reconstructions are documented separately. [Command and warnings](../infercnv.md) · [Verified controls](infercnv/PACKAGE-CONTROLS.json) · [Study results](../infercnv-studies.md)
 
+Cleanup after publishing the inferCNV command recovered 3,791,642,624 bytes across Windows and Linux. Two Linux JARs remain in use by the whole-assay melanoma comparisons. A separate cleanup of the published P225 source audit recovered 1,156,923,392 bytes. [Windows build receipt](infercnv/BUILD-CLEANUP.json) · [Linux control receipt](infercnv/CONTROL-CLEANUP.json) · [P225 source receipt](infercnv/P225-SOURCE-CLEANUP.json)
+
 **Cytoscape paper review.** Five human studies used Cytoscape for pathway, protein interaction, transcription-factor or functional enrichment networks. P038 deposited three desktop sessions. P155 used the STRING app. OmicsMatic currently exports GraphML. [Study-specific roles and versions](../cytoscape-studies.md)
 
 Four additional tools were identified in the heatmap and optical-mapping methods. NGCHM, infercnvNGCHM, Bionano Solve and Bionano Access account for six newly reviewed paper uses. Runtime validation remains open for these four. [Study roles, versions and source locators](infercnv/COMPANION-TOOLS.md)
