@@ -20,11 +20,18 @@ final class CellEmbeddingCli {
     static int run(String[] arguments, PrintStream output, PrintStream error) {
         if (Arrays.asList(arguments).contains("--help")) { output.println(help()); return 0; }
         try {
-            Map<String, String> o = options(arguments, Set.of("method", "matrix", "nodes", "graph", "python", "out", "metadata", "batch", "batch-columns", "neighbors", "components", "resolution", "min-dist", "seed", "timeout", "perplexity", "iterations", "learning-rate", "early-exaggeration", "exaggeration-iterations", "min-gradient-norm", "engine", "rscript", "r-library", "theta", "lambda", "sigma", "clusters", "early-stop"));
+            Map<String, String> o = options(arguments, Set.of("method", "matrix", "nodes", "graph", "python", "out", "metadata", "batch", "batch-columns", "neighbors", "components", "resolution", "min-dist", "seed", "timeout", "perplexity", "iterations", "learning-rate", "early-exaggeration", "exaggeration-iterations", "min-gradient-norm", "engine", "rscript", "r-library", "theta", "lambda", "sigma", "clusters", "early-stop", "objective", "resolution-sweep", "split-ratio"));
             String method = required(o, "method");
             boolean suppliedGraph = o.containsKey("nodes") || o.containsKey("graph");
             if (suppliedGraph && (!Set.of("leiden", "louvain").contains(method) || o.containsKey("matrix") || o.containsKey("neighbors")))
                 throw new IllegalArgumentException("--nodes and --graph require Leiden/Louvain and cannot be combined with --matrix or --neighbors");
+            if (o.containsKey("objective") && (!method.equals("leiden") || !Set.of("rb", "cpm").contains(o.get("objective"))))
+                throw new IllegalArgumentException("--objective rb or cpm requires Leiden");
+            if (o.containsKey("resolution-sweep") || o.containsKey("split-ratio")) {
+                if (!suppliedGraph || !"cpm".equals(o.get("objective")) || o.containsKey("resolution")
+                        || !o.containsKey("resolution-sweep") || !o.containsKey("split-ratio"))
+                    throw new IllegalArgumentException("Use --objective cpm, --nodes, --graph, --resolution-sweep and --split-ratio together, without --resolution");
+            }
             if (o.containsKey("engine") && !method.equals("harmony")) throw new IllegalArgumentException("--engine applies only to Harmony");
             if (method.equals("harmony") && o.getOrDefault("engine", "python").equals("r")) return HarmonyRCli.run(o, output, error);
             if (o.containsKey("engine") && !o.get("engine").equals("python")) throw new IllegalArgumentException("Harmony engine must be python or r");
@@ -59,7 +66,7 @@ final class CellEmbeddingCli {
                 List<String> command = new ArrayList<>(List.of(executable(o.get("python")), "-X", "utf8", "-I", script.toAbsolutePath().toString(),
                     "--method", method, suppliedGraph ? "--nodes" : "--matrix", input.toString()));
                 if (graph != null) { command.add("--graph"); command.add(graph.toString()); }
-                for (String key : List.of("metadata", "batch", "batch-columns", "theta", "clusters", "iterations", "neighbors", "components", "resolution", "min-dist", "seed")) if (o.containsKey(key)) {
+                for (String key : List.of("metadata", "batch", "batch-columns", "theta", "clusters", "iterations", "neighbors", "components", "resolution", "min-dist", "seed", "objective", "resolution-sweep", "split-ratio")) if (o.containsKey(key)) {
                     command.add("--" + key);
                     command.add(key.equals("metadata") ? Path.of(o.get(key)).toAbsolutePath().toString() : o.get(key));
                 }
@@ -91,6 +98,8 @@ final class CellEmbeddingCli {
                 if (state.equals("completed") && processFailure == null) {
                     try {
                         DelimitedData matrix = DelimitedData.read(input), results = DelimitedData.read(directory.resolve("results.tsv"));
+                        if (suppliedGraph && (!hash(input).equals(manifest.get("nodes_sha256")) || !hash(graph).equals(manifest.get("graph_sha256"))))
+                            throw new IOException("Supplied graph files changed during analysis");
                         if (method.equals("harmony") && (!matrix.header().equals(results.header()) || !matrixHash.equals(hash(input))
                                 || !metadataHash.equals(hash(Path.of(o.get("metadata"))))))
                             throw new IOException("Harmony input hashes or output component identities changed");
@@ -138,6 +147,10 @@ final class CellEmbeddingCli {
           Nodes: one obs_id column, all nodes including isolates. Edges: source,target,weight TSV;
           positive finite weights, undirected, no self-loops or duplicate/reversed edges.
           At least one edge; <=100000 nodes, <=1000000 edges, <=128 MiB per input table.
+          Leiden objective: --objective rb (default) or cpm (Constant Potts Model).
+          On supplied graphs use --objective cpm --resolution-sweep 0.001,0.01,0.1 --split-ratio 20
+          to warm-start successive resolutions until size(cluster 0)/size(cluster 1) is strictly below the cutoff.
+          Sweep history records each tried membership. If no split qualifies, exit 2 and inspect WARNINGS.md.
           Supplied weights are used directly; graph.tsv records canonical node-order edges.
         Harmony: --metadata cells.tsv --batch COLUMN; >=2 batches, same obs_id universe.
           Python harmonypy 2.1.0 accepts --batch COLUMN or --batch-columns COLUMN1,COLUMN2

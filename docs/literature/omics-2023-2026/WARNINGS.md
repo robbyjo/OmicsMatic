@@ -1,3 +1,17 @@
+# Leiden, Louvain and the Leiden Open Variation Database
+
+250 papers · 235 validated tool families (46 native, 189 upstream) · 2,455 reviewed uses · 332 pending uses · 215 missing labels.
+
+Leiden now supports Constant Potts Model partitions and a warm-started resolution sweep. All 3,500 assignments matched the atlas authors’ function on a public 700-cell blood graph.
+
+**Warnings and required actions**
+
+Check the graph, objective and resolution reported for each study. The chick study gives conflicting Leiden and Louvain attributions. LOVD is a variant database with two distinct curation uses.
+
+[Command and comparison results](../../community-clustering.md)
+
+---
+
 # Classic Visium tissue selections and biopsy barcodes
 
 250 papers · 235 validated tool families (46 native, 189 upstream) · 2,414 reviewed uses · 374 pending uses · 214 missing labels.

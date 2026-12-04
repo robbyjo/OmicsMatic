@@ -1013,14 +1013,21 @@
         "evidence_section": "Methods / UMAP projection and clustering of chromatin loops",
         "evidence_paragraph_index": 101,
         "matched_text": "Leiden",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "fe1083494b9254ed726ee51caec4d6e64335a12195a713c6a1e5caa35414452e",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12804090/ (section: Methods / UMAP projection and clustering of chromatin loops)"
+        "use_summary": "Partitioned chromatin-loop neighbor graphs at resolution 0.5, varying k from 50 to 2,000 in steps of 50, then combined the partitions.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12804090/ (section: Methods / UMAP projection and clustering of chromatin loops)",
+        "implementation_scope_note": "The consensus over graph constructions is separate.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "macs",
@@ -2738,14 +2745,37 @@
         "evidence_section": "Methods / Analysis of scRNA-seq data / Per-library analyses",
         "evidence_paragraph_index": 70,
         "matched_text": "Leiden",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "26a33f014397f5f50c43b0b20ab8a0051a2ee41e2ca4a5dc7f3f7cb3c1c8f1b9",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12893920/ (section: Methods / Analysis of scRNA-seq data / Per-library analyses)"
+        "use_summary": "Clustered genes to identify cycling signatures and cells for per-library analysis. Also clustered ATAC neighborhoods and a donor-corrected topic manifold for accessibility comparisons.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12893920/ (section: Methods / Analysis of scRNA-seq data / Per-library analyses)",
+        "implementation_scope_note": "Gene-space and cell-space graphs, donor correction and downstream differential testing are separate.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 72,
+            "paragraph_sha256": "59befae2841aed48b90c55100b42653a650db116ac7e431dbe055cd86342c0b6",
+            "section": "Methods / Analysis of scRNA-seq data / Integration of scRNA-seq libraries"
+          },
+          {
+            "paragraph_index": 85,
+            "paragraph_sha256": "cb4d8e4d7e2df08dc7c4e0ed0ff513241ebce2cfb5c49d0987bed9d3b18b251a",
+            "section": "Methods / Analysis of scATAC–seq data / Per-library analyses"
+          },
+          {
+            "paragraph_index": 89,
+            "paragraph_sha256": "685a26e0c55eabc0cf8d6338cb734c1c60a118959533dc71b3308c71e590b2cc",
+            "section": "Methods / Analysis of scATAC–seq data / Integrative analysis of scRNA-seq and scATAC–seq data"
+          }
+        ],
+        "source_role_qualification": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "macs",
@@ -3384,14 +3414,21 @@
         "evidence_section": "Methods / Cell-type clustering and identification",
         "evidence_paragraph_index": 66,
         "matched_text": "Leiden",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "0de9b77ad32b8b310e44589b65abd4c831c84627a6cee7a0ce663a90be6ba3e2",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11798877/ (section: Methods / Cell-type clustering and identification)"
+        "use_summary": "Used Scanpy Leiden at 0.5 for initial cell clusters and recursively subdivided clusters with mixed cell-type markers, using batch-balanced neighborhoods.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11798877/ (section: Methods / Cell-type clustering and identification)",
+        "implementation_scope_note": "Supply the study graph at each subdivision and consult its supplementary resolutions.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "scanpy",
@@ -5757,14 +5794,21 @@
         "evidence_section": "Methods / Chick scRNA-seq analysis",
         "evidence_paragraph_index": 38,
         "matched_text": "Leiden",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "12239a45a3a5102f500f3694d56993e0ac20c388839035b0f0e3b3fc38c6587b",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11735409/ (section: Methods / Chick scRNA-seq analysis)"
+        "use_summary": "Methods report Leiden at 3.5 after chick stage integration and merging of marker-similar groups. The Results describe Louvain for cell types.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11735409/ (section: Methods / Chick scRNA-seq analysis)",
+        "implementation_scope_note": "The text gives conflicting algorithm names for the chick clustering. Verify the original run before assigning a single engine.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "louvain",
@@ -5773,14 +5817,21 @@
         "evidence_section": "Single-cell analysis of developing trunk",
         "evidence_paragraph_index": 3,
         "matched_text": "Louvain",
-        "extraction_score": 0,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "8e79ee01d83e4cdebfe8decd4267bc44ae25e1432852fa0bef8abdf659014d41",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11735409/ (section: Single-cell analysis of developing trunk)"
+        "use_summary": "The Results attribute embryonic chick cell types to Louvain and marker expression. The corresponding Methods describe Leiden at 3.5.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11735409/ (section: Single-cell analysis of developing trunk)",
+        "implementation_scope_note": "The paper’s attribution is internally inconsistent. The Leiden resolution must not be transferred to Louvain.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "scanpy",
@@ -8571,14 +8622,21 @@
         "evidence_section": "Methods / Preprocessing of the snRNA-seq dataset / Data integration",
         "evidence_paragraph_index": 56,
         "matched_text": "Leiden",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "9db3eebaf665daeb806c38479a34d2288c0be592c8bddcafd3e21e16c596fd5c",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13600939/ (section: Methods / Preprocessing of the snRNA-seq dataset / Data integration)"
+        "use_summary": "Grouped nuclei by cell type on a neighbor graph built from Harmony-corrected principal components.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13600939/ (section: Methods / Preprocessing of the snRNA-seq dataset / Data integration)",
+        "implementation_scope_note": "The Harmony graph and original labels are needed for a study comparison.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "limma",
@@ -9990,17 +10048,35 @@
         "tool_id": "leiden",
         "tool": "Leiden",
         "analysis_role": "Graph community clustering of cells",
-        "evidence_section": "Methods / Processing of snRNA-seq data / Doublet detection",
-        "evidence_paragraph_index": 44,
+        "evidence_section": "Methods / Defining cellular taxonomy using iterative clustering / Hierarchical cellular taxonomy",
+        "evidence_paragraph_index": 46,
         "matched_text": "Leiden",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "04debe387917d7e2d01ecbfb63af9d003fdd3404cbbd8f690c70a86585e43651",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13600946/ (section: Methods / Processing of snRNA-seq data / Doublet detection)"
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "evidence_paragraph_sha256": "f37e5dca9a45e4c5de4736884c2160f727c064e9b2280399db06ddbcd4a1bd4f",
+        "use_summary": "Clustered nuclei before doublet screening, then recalculated features and neighborhoods recursively for class, subclass and subtype annotation. Also used clusters for a separate quality-control and label-transfer analysis.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13600946/ (section: Methods / Defining cellular taxonomy using iterative clustering / Hierarchical cellular taxonomy)",
+        "implementation_scope_note": "Filtering, graph rebuilding and annotation at each level are study-specific.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 44,
+            "paragraph_sha256": "04debe387917d7e2d01ecbfb63af9d003fdd3404cbbd8f690c70a86585e43651",
+            "section": "Methods / Processing of snRNA-seq data / Doublet detection"
+          },
+          {
+            "paragraph_index": 52,
+            "paragraph_sha256": "7042c3372129ad77436f8e30ae66144713361ea021324b4e160bb94b057ed3dd",
+            "section": "Methods / Spatial validation of cellular taxonomy / QC and major cell type identification"
+          }
+        ],
+        "source_role_qualification": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "magma",
@@ -15227,14 +15303,62 @@
         "evidence_section": "Methods / Mouse brain analysis / Quality control and cell type assignment",
         "evidence_paragraph_index": 45,
         "matched_text": "Louvain",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "40f10350221db3fd283fcbdfcf8c1096393f41ee09f74a123def3d7cfae9db1b",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10764288/ (section: Methods / Mouse brain analysis / Quality control and cell type assignment)"
+        "use_summary": "Used Seurat FindClusters on shared-neighbor graphs for Slide-tags, method comparisons and tissue-specific subanalyses. Resolutions included 0.4 in tonsil zonation, 0.5 in CA1 and 0.8 or 1 in other analyses.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10764288/ (section: Methods / Mouse brain analysis / Quality control and cell type assignment)",
+        "implementation_scope_note": "Use the tissue-specific PCA, graph and resolution for each comparison.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 52,
+            "paragraph_sha256": "8c67f94f71fb4f88378f84ba813b3c235063fb8639a0b3fce7e7c65052ab9cd7",
+            "section": "Methods / Mouse brain analysis / Assessment of spatial positioning accuracy / CA1 sublayer analysis"
+          },
+          {
+            "paragraph_index": 53,
+            "paragraph_sha256": "f98d460eeafb363c073859af0731588f1909eb40090ecafe775710d1eb52cbf4",
+            "section": "Methods / Mouse brain analysis / Comparison of Slide-tags snRNA-seq versus snRNA-seq data"
+          },
+          {
+            "paragraph_index": 55,
+            "paragraph_sha256": "a0ba486806bcd63326716689f3d762799520179f7d5d9c8db44fc02592fec50a",
+            "section": "Methods / Mouse brain analysis / Comparison of Slide-tags snRNA-seq with Slide-seqV2 and DBiT-seq"
+          },
+          {
+            "paragraph_index": 56,
+            "paragraph_sha256": "0d3ae4266f015f1f33027a75d24ceecdabf68d0cb68aca688d75e40458d841d0",
+            "section": "Methods / Mouse embryonic brain at E14 analysis"
+          },
+          {
+            "paragraph_index": 63,
+            "paragraph_sha256": "cc5e87f61e60abcef5e27712073f978e33b6443ca0651edf2c8ccbf886849c7d",
+            "section": "Methods / Tonsil analysis / Quality control and cell type assignment"
+          },
+          {
+            "paragraph_index": 66,
+            "paragraph_sha256": "210c28b966377846aa70ed5e0670e1fbeb4be699cf25f110ed2619134e53c662",
+            "section": "Methods / Tonsil analysis / Germinal-centre zonation"
+          },
+          {
+            "paragraph_index": 73,
+            "paragraph_sha256": "a17984dcb6b7417c16fbcf3046c18f828e119883dc1fb880bba8e21f62ab3346",
+            "section": "Methods / Melanoma analysis / Quality control and cell type assignment / snRNA-seq data"
+          },
+          {
+            "paragraph_index": 75,
+            "paragraph_sha256": "09348c02ec08fa0442c6d2d81047bc9345d52d748908ce144d21794b0a010b36",
+            "section": "Methods / Melanoma analysis / Quality control and cell type assignment / Multiome ATAC and snRNA-seq data"
+          }
+        ],
+        "source_role_qualification": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "macs",
@@ -17251,14 +17375,21 @@
         "evidence_section": "Methods / Iterative cell clustering / Graph-based clustering",
         "evidence_paragraph_index": 37,
         "matched_text": "leiden",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "a04f97e408d0f1e36b75032ae771e58e6a41a722b5fce146a4d2fa0e21cb7a45",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719105/ (section: Methods / Iterative cell clustering / Graph-based clustering)"
+        "use_summary": "Used SnapATAC2 modularity clustering on 50-neighbor chromatin-accessibility graphs. Evaluated resolutions from 0.1 to 2 in increments of 0.1 with silhouette and visual checks.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719105/ (section: Methods / Iterative cell clustering / Graph-based clustering)",
+        "implementation_scope_note": "The paper used SnapATAC2 modularity and selected the resolution with additional evidence.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "macs",
@@ -18932,14 +19063,21 @@
         "evidence_section": "Methods / scRNA-seq analysis of oRG",
         "evidence_paragraph_index": 47,
         "matched_text": "Louvain",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "8c5b65f79b06cb4c8d9972f73bd83ef339594c2c353cc74a74c44e380f7f3b6b",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668669/ (section: Methods / scRNA-seq analysis of oRG)"
+        "use_summary": "Clustered outer radial glial cell profiles with Seurat 5.4.0 after neighbor construction on 30 components, removed low-UMI clusters and repeated clustering.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668669/ (section: Methods / scRNA-seq analysis of oRG)",
+        "implementation_scope_note": "The quality filter changes the graph between rounds.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "ls-gkm",
@@ -19445,14 +19583,27 @@
         "evidence_section": "Methods / Integration between snmC-seq, epi-retro-seq and scRNA-seq",
         "evidence_paragraph_index": 65,
         "matched_text": "Leiden",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "ff970797555c80313f67b32e779e863bce826a3db2aa43836603c8d4fbbe2468",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719087/ (section: Methods / Integration between snmC-seq, epi-retro-seq and scRNA-seq)"
+        "use_summary": "Jointly clustered integrated methylome, projection and RNA profiles on a 25-neighbor Euclidean graph at resolution 1.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719087/ (section: Methods / Integration between snmC-seq, epi-retro-seq and scRNA-seq)",
+        "implementation_scope_note": "Recover the integrated coordinates and exact graph for replication.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 67,
+            "paragraph_sha256": "7ca10092234763ca4090ec389471f5e9b2e4fb465343800df7ad46c8ff8ac977",
+            "section": "Methods / Cluster associated with projection"
+          }
+        ],
+        "source_role_qualification": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "scenicplus",
@@ -19774,17 +19925,30 @@
         "tool_id": "leiden",
         "tool": "Leiden",
         "analysis_role": "Graph community clustering of cells",
-        "evidence_section": "Methods / Human scRNA-seq analysis",
-        "evidence_paragraph_index": 15,
+        "evidence_section": "Methods / Mouse scRNA-seq analysis",
+        "evidence_paragraph_index": 37,
         "matched_text": "Leiden",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "37aa8e3a444db74b088259a6ef098cdee9021497bc23bf63d8f4622928d06eb5",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11779626/ (section: Methods / Human scRNA-seq analysis)"
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "evidence_paragraph_sha256": "86c82cc2624b79f2abea41bc22d0e74a059f8db8a83bd7f0b188d1cb64a15318",
+        "use_summary": "Used resolution 1 for myeloid-cell clustering, including Harmony-corrected mouse single-cell data, before annotation and differential expression.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11779626/ (section: Methods / Mouse scRNA-seq analysis)",
+        "implementation_scope_note": "Matching the preprocessed human and mouse inputs is required.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 15,
+            "paragraph_sha256": "37aa8e3a444db74b088259a6ef098cdee9021497bc23bf63d8f4622928d06eb5",
+            "section": "Methods / Human scRNA-seq analysis"
+          }
+        ],
+        "source_role_qualification": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "scanpy",
@@ -20402,14 +20566,21 @@
         "evidence_section": "Methods / Human tissue / Data preprocessing and quality control",
         "evidence_paragraph_index": 34,
         "matched_text": "Leiden",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "8f03c054c747e967ac5f6ed3f4e0fff7b8f812598175b5d6614490432f358ea7",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668678/ (section: Methods / Human tissue / Data preprocessing and quality control)"
+        "use_summary": "Initially overclustered nuclei with Seurat FindClusters at 2.5 using neighbors from 50 integrated components for subsequent quality control.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668678/ (section: Methods / Human tissue / Data preprocessing and quality control)",
+        "implementation_scope_note": "The Seurat graph and later filtering are separate.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "scdblfinder",
@@ -21633,17 +21804,45 @@
         "tool_id": "leiden",
         "tool": "Leiden",
         "analysis_role": "Graph community clustering of cells",
-        "evidence_section": "Methods / Single-cell transcriptomics on human neutrophils / Gene module scoring and hub identification",
-        "evidence_paragraph_index": 108,
+        "evidence_section": "Methods / Single-cell transcriptomics on human neutrophils / Clustering and annotation",
+        "evidence_paragraph_index": 113,
         "matched_text": "Leiden",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "0724bb447b850ac3028f1eadb26fbd2668b53370beea40abcfef94db2c633dc6",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823425/ (section: Methods / Single-cell transcriptomics on human neutrophils / Gene module scoring and hub identification)"
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "evidence_paragraph_sha256": "84adb8c3d3dab175198750f8b8d3cc28049b160cf44a8188162035d9eb49fb21",
+        "use_summary": "Used several resolutions to select functional hubs, sample-specific resolutions of 0.2–0.6 for neutrophil annotation, and 0.5 for spatial analyses integrated with histology and deconvolution.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823425/ (section: Methods / Single-cell transcriptomics on human neutrophils / Clustering and annotation)",
+        "implementation_scope_note": "Several distinct graphs and downstream criteria were used.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 108,
+            "paragraph_sha256": "0724bb447b850ac3028f1eadb26fbd2668b53370beea40abcfef94db2c633dc6",
+            "section": "Methods / Single-cell transcriptomics on human neutrophils / Gene module scoring and hub identification"
+          },
+          {
+            "paragraph_index": 118,
+            "paragraph_sha256": "e8e4a7213353435277ff5a3ffa508b6dbffd3dec21914d77704fcefe7f260ba4",
+            "section": "Methods / Single-cell transcriptomics on human neutrophils / Analyses of PDAC and myocardial infarction (MI) models"
+          },
+          {
+            "paragraph_index": 119,
+            "paragraph_sha256": "b280897006d2e6190a7e2bebd0695e5369db236336513823ba3a8315b3dd4c94",
+            "section": "Methods / Single-cell transcriptomics on human neutrophils / Analyses of PDAC and myocardial infarction (MI) models"
+          },
+          {
+            "paragraph_index": 120,
+            "paragraph_sha256": "612fc23c2d96c9cce8a87583c907307e6b2bc2376f140e54ef1b9ee6b5345f6e",
+            "section": "Methods / Single-cell transcriptomics on human neutrophils / Analyses of PDAC and myocardial infarction (MI) models"
+          }
+        ],
+        "source_role_qualification": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "limma",
@@ -21746,14 +21945,21 @@
         "evidence_section": "Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD",
         "evidence_paragraph_index": 125,
         "matched_text": "Louvain",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "bec1846bfc12fadcd443b504d666855a1fd4ae383c015b25070715f0345b6857",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823425/ (section: Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD)"
+        "use_summary": "Partitioned a scran Jaccard shared-neighbor PCA graph for human lung HD data with R igraph 2.1.1 cluster_louvain at several resolutions.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823425/ (section: Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD)",
+        "implementation_scope_note": "Recover the scran graph, R edition and per-run settings.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "macs",
@@ -23869,14 +24075,21 @@
         "evidence_section": "Methods / 10x multiome sequence data processing and clustering",
         "evidence_paragraph_index": 48,
         "matched_text": "Louvain",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "1ddf90b323b08a35cd16ea874ec51e81ae36b0475f6c39279d27cf9ec3cdc898",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719095/ (section: Methods / 10x multiome sequence data processing and clustering)"
+        "use_summary": "Clustered multiome profiles after donor correction on SCTransformed PCs, using the first 20 PCs for graph construction before subclass annotation.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719095/ (section: Methods / 10x multiome sequence data processing and clustering)",
+        "implementation_scope_note": "Use the study’s multiome integration graph.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "macs",
@@ -24750,14 +24963,32 @@
         "evidence_section": "Methods / Brain preparation / Clustering of snRNA-seq data / Leiden clustering",
         "evidence_paragraph_index": 51,
         "matched_text": "Leiden",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "584ad22848f15f122882356247caac7fc56805960992bb1f487ab2c154e00617",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719111/ (section: Methods / Brain preparation / Clustering of snRNA-seq data / Leiden clustering)"
+        "use_summary": "Warm-started a Constant Potts Model resolution sweep on shared-neighbor graphs during recursive clustering of mouse brain nuclei. Also clustered a separate quality-control network.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719111/ (section: Methods / Brain preparation / Clustering of snRNA-seq data / Leiden clustering)",
+        "implementation_scope_note": "The supplied-graph sweep is available. Gene selection, recursive graph generation, small-cluster filtering, marker stopping and the original atlas labels require separate reproduction.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 46,
+            "paragraph_sha256": "63d2a550d28ab9bb54df1baa29c8d90de2da64ecd9ca6ef4d94c78c26b186337",
+            "section": "Methods / Brain preparation / Clustering of snRNA-seq data / Overview"
+          },
+          {
+            "paragraph_index": 58,
+            "paragraph_sha256": "daf8733595213e2f52a87e8d275e64b01d729c49e3dffb8375e939b02a5d6582",
+            "section": "Methods / Brain preparation / Clustering of snRNA-seq data / Quality control of clusters"
+          }
+        ],
+        "source_role_qualification": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "magma",
@@ -25426,14 +25657,27 @@
         "evidence_section": "Methods / snRNA-seq / snRNA-seq preprocessing, quality control and removal of second-order nuclei",
         "evidence_paragraph_index": 45,
         "matched_text": "Louvain",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "966ce6d437f6caa97336263121118ae90fbb0706f9de202642541e87aca8fe24",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719099/ (section: Methods / snRNA-seq / snRNA-seq preprocessing, quality control and removal of second-order nuclei)"
+        "use_summary": "Used Seurat FindClusters at 0.5, 1, 2 and 3 for nucleus quality control and ROI-level typing.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719099/ (section: Methods / snRNA-seq / snRNA-seq preprocessing, quality control and removal of second-order nuclei)",
+        "implementation_scope_note": "Separate ROI inputs, filtering and type assignments must be retained.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 47,
+            "paragraph_sha256": "ed87015716bdd7ef8d13240ce115612fc4a42f73893f3f325b0dc15b759ccd7f",
+            "section": "Methods / snRNA-seq / Clustering and type assignment"
+          }
+        ],
+        "source_role_qualification": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "scenic",
@@ -26057,16 +26301,44 @@
         "tool": "Leiden",
         "analysis_role": "Graph community clustering of cells",
         "evidence_section": "Methods / scRNA-seq / Joint clustering 10xv2 and 10xv3 datasets",
-        "evidence_paragraph_index": 97,
+        "evidence_paragraph_index": 96,
         "matched_text": "Leiden",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "66c06eb71362ed91c50a7339d6a24aadea6e0067f17d0ec657b4e046fedc3df8",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719114/ (section: Methods / scRNA-seq / Joint clustering 10xv2 and 10xv3 datasets)"
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "evidence_paragraph_sha256": "1f4833830564ddb9f9e9869f3e5f988631e21fe55ed190d701db958fc9f11afd",
+        "use_summary": "Used Jaccard-weighted shared neighborhoods to cluster and integrate RNA datasets, then derived a hierarchy with transcription-factor markers at several resolutions.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719114/ (section: Methods / scRNA-seq / Joint clustering 10xv2 and 10xv3 datasets)",
+        "implementation_scope_note": "Rebuild modality-specific graphs and the DEG-based merging and hierarchy separately.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 89,
+            "paragraph_sha256": "889923d69639e920980bae9d2aba03748b31f1bb8ca151d19fa8d0b2c240cc8e",
+            "section": "Methods / scRNA-seq / Clustering scRNA-seq data"
+          },
+          {
+            "paragraph_index": 97,
+            "paragraph_sha256": "66c06eb71362ed91c50a7339d6a24aadea6e0067f17d0ec657b4e046fedc3df8",
+            "section": "Methods / scRNA-seq / Joint clustering 10xv2 and 10xv3 datasets"
+          },
+          {
+            "paragraph_index": 104,
+            "paragraph_sha256": "e40aadc25386d3745901e79fbc1e98e584890cdff6bf3280c9adbcce5134dc9f",
+            "section": "Methods / scRNA-seq / Building cell-type hierarchy"
+          },
+          {
+            "paragraph_index": 105,
+            "paragraph_sha256": "77965f40acffc89c0369f135f0c52a6c9cb45a95fb02172e1752946167b4d046",
+            "section": "Methods / scRNA-seq / Building cell-type hierarchy"
+          }
+        ],
+        "source_role_qualification": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "scvi",
@@ -26685,14 +26957,21 @@
         "evidence_section": "Methods / Spatial module analysis",
         "evidence_paragraph_index": 77,
         "matched_text": "Leiden",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "12deb2a39662d0509aca0cb583995ae9c17a5211fe63981620416461c43e68fd",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719103/ (section: Methods / Spatial module analysis)"
+        "use_summary": "Clustered cells by normalized local vectors of subclass composition to identify spatial modules, then curated boundaries manually.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719103/ (section: Methods / Spatial module analysis)",
+        "implementation_scope_note": "The local composition vectors and manual spatial merges are required.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "scanpy",
@@ -27367,15 +27646,27 @@
         "evidence_section": "Methods / Atlas-level data integration and cluster annotation / Integration between snmC-seq and scRNA-seq or SMART-seq datasets",
         "evidence_paragraph_index": 77,
         "matched_text": "Leiden",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "1f5948c3526a71e1989794987ddc90e21d37e66a36c08f1cbf2f723c3aa503e3",
-        "use_summary": "Biclustered methylome/RNA clusters from a weighted confusion-matrix graph.",
+        "use_summary": "Used Leiden during methylome clustering and partitioned a weighted overlap/confusion graph at resolution 1 to group RNA and methylome clusters together.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719113/ (section: Methods / Atlas-level data integration and cluster annotation / Integration between snmC-seq and scRNA-seq or SMART-seq datasets)",
-        "implementation_scope_note": "Supply the explicitly constructed weighted confusion-matrix graph with --nodes/--graph. Real Leiden supplied-graph fixtures passed; confusion-matrix construction, published settings/version and biclustering interpretation require separate paper-specific reconciliation."
+        "implementation_scope_note": "Within-modality and cross-modality graphs are distinct inputs.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 62,
+            "paragraph_sha256": "92aceaf697f341459bf122b0a3a703930992846de2c6b651e7ba1a427dbda9a6",
+            "section": "Methods / Methylome clustering analysis / Methylome clustering"
+          }
+        ],
+        "source_role_qualification": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "picard",
@@ -27834,14 +28125,21 @@
         "evidence_section": "Methods / snRNA-seq analysis",
         "evidence_paragraph_index": 43,
         "matched_text": "leiden",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "fdf34b81ceb66604bbc42478f2d06eb90c29805d1215bf9ec6862d0afe7f7af9",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668712/ (section: Methods / snRNA-seq analysis)"
+        "use_summary": "Used Scanpy Leiden and UMAP defaults to cluster and visualize nuclei after fitting the study representation.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668712/ (section: Methods / snRNA-seq analysis)",
+        "implementation_scope_note": "Supply the fitted neighborhood graph and the original Scanpy defaults.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "magic",
@@ -29596,14 +29894,21 @@
         "evidence_section": "Methods / scRNA-seq data pre-processing",
         "evidence_paragraph_index": 28,
         "matched_text": "Louvain",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "cb309c47d528bd785bc5f302d8e81e297937d5576da930aaaf790eba397ba634",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10781646/ (section: Methods / scRNA-seq data pre-processing)"
+        "use_summary": "Used 75 principal components for global cell clustering, obtaining 61 non-singleton groups before multiplet removal.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10781646/ (section: Methods / scRNA-seq data pre-processing)",
+        "implementation_scope_note": "The paper’s singleton handling and multiplet filtering are separate.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "seurat",
@@ -29970,14 +30275,21 @@
         "evidence_section": "Methods / Clustering and annotation of scRNA-seq data",
         "evidence_paragraph_index": 37,
         "matched_text": "Leiden",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "54256afabb84bd7caa87ba4d82fb96551186f940d4602b58475d009687e25c5b",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616500/ (section: Methods / Clustering and annotation of scRNA-seq data)"
+        "use_summary": "Used Scanpy Leiden defaults to classify cells, subclustered heterogeneous groups and supplied curated clusters to PAGA.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616500/ (section: Methods / Clustering and annotation of scRNA-seq data)",
+        "implementation_scope_note": "Manual annotation and PAGA are downstream operations.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "louvain",
@@ -29986,14 +30298,21 @@
         "evidence_section": "Methods / Digit region analysis of Visium data",
         "evidence_paragraph_index": 32,
         "matched_text": "Louvain",
-        "extraction_score": 10,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "212f8e82da763b6563ee7c467bcc5251a4228965d50ff289d0c182582f3b7b27",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616500/ (section: Methods / Digit region analysis of Visium data)"
+        "use_summary": "Partitioned normalized Visium spots in the digit-region analysis to select spatial clusters for follow-up.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616500/ (section: Methods / Digit region analysis of Visium data)",
+        "implementation_scope_note": "This paper used Leiden separately for single-cell classification.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "scanpy",
@@ -34515,14 +34834,27 @@
         "evidence_section": "Methods / Performance metrics",
         "evidence_paragraph_index": 34,
         "matched_text": "Leiden",
-        "extraction_score": 10,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "2d4d98b8821bdca549588bd52ef26bc47b90d8210c0c9223455c6240b6ead26a",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649598/ (section: Methods / Performance metrics)"
+        "use_summary": "Compared local entropy of query Leiden cluster labels before and after reference mapping to score cluster preservation.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649598/ (section: Methods / Performance metrics)",
+        "implementation_scope_note": "Partitioning alone does not compute the ArchMap preservation score.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 11,
+            "paragraph_sha256": "718fad0b5d6a771539e8815da34e4105c3678bcad619d08a64f79e8d92bf8d29",
+            "section": "Main"
+          }
+        ],
+        "source_role_qualification": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "scanpy",
@@ -35325,14 +35657,27 @@
         "evidence_section": "Methods / Initial snRNA-seq data analysis",
         "evidence_paragraph_index": 32,
         "matched_text": "Leiden",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "9fe5fc303a9bdeb4919c1ab76eadd169e3bb6702e7de68d0b32f2e42a994e29e",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631771/ (section: Methods / Initial snRNA-seq data analysis)"
+        "use_summary": "Clustered scVI embeddings at 1.5, removed outlier populations, reclustered at 1.2 and subdivided major cell groups. Also clustered Harmony-integrated external data.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631771/ (section: Methods / Initial snRNA-seq data analysis)",
+        "implementation_scope_note": "The annotation, nested filtering and reference integration need the corresponding inputs.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 33,
+            "paragraph_sha256": "88e9de5ba53dbdfd71b23673969dd1e224b8164b4321527b0880b26d183ad290",
+            "section": "Methods / Reprocessing publicly available single-nucleus gene expression datasets"
+          }
+        ],
+        "source_role_qualification": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "loupe-browser",
@@ -35364,14 +35709,21 @@
         "evidence_section": "Methods / Spatial proteomics data analysis",
         "evidence_paragraph_index": 49,
         "matched_text": "Louvain",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "f90dc80226ca927bc9fc0235f771530733d1ae2e8cda7f453c31b0a5ef8b244d",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631771/ (section: Methods / Spatial proteomics data analysis)"
+        "use_summary": "Used Louvain on Harmony-corrected spatial proteomics principal components before one-versus-rest marker testing.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631771/ (section: Methods / Spatial proteomics data analysis)",
+        "implementation_scope_note": "The input and clustering differ from the paper’s RNA Leiden analysis.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "milo",
@@ -39875,17 +40227,30 @@
         "tool_id": "leiden",
         "tool": "Leiden",
         "analysis_role": "Graph community clustering of cells",
-        "evidence_section": "Methods / Processing of scRNA-seq",
-        "evidence_paragraph_index": 28,
+        "evidence_section": "Methods / Spatial codes analysis",
+        "evidence_paragraph_index": 31,
         "matched_text": "Leiden",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "36079fb9996e20c59cdca6ef3487222406da317ebc33a61008f2f99c101e7c56",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649600/ (section: Methods / Processing of scRNA-seq)"
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "evidence_paragraph_sha256": "68ff55419c379410e2ff7593b9ba37f3afbf05fa44b2661f12ac9c1753cd55bb",
+        "use_summary": "Clustered Harmony-corrected RNA neighborhoods and separately clustered graph embeddings for spatial-code analysis.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649600/ (section: Methods / Spatial codes analysis)",
+        "implementation_scope_note": "The RNA graph and the spatial-code graph serve different analyses.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 28,
+            "paragraph_sha256": "36079fb9996e20c59cdca6ef3487222406da317ebc33a61008f2f99c101e7c56",
+            "section": "Methods / Processing of scRNA-seq"
+          }
+        ],
+        "source_role_qualification": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "pycistopic",
@@ -42301,17 +42666,40 @@
         "tool_id": "louvain",
         "tool": "Louvain",
         "analysis_role": "Graph community clustering",
-        "evidence_section": "Methods / Cell subclustering analysis",
-        "evidence_paragraph_index": 37,
+        "evidence_section": "Methods / Cell clustering and annotation analysis",
+        "evidence_paragraph_index": 36,
         "matched_text": "Louvain",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "8a44f8f945911771a74af4f8230aac49675a31bd8453d32b72f273789571922f",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703679/ (section: Methods / Cell subclustering analysis)"
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "evidence_paragraph_sha256": "d23f2021f7196798a03f70de55a121fbf25338e840a17b256a6abe4ac1e844ea",
+        "use_summary": "Clustered mouse brain RNA profiles and subclusters, then used Seurat Louvain on a joint-embedding UMAP for ATAC annotation and purity filtering.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703679/ (section: Methods / Cell clustering and annotation analysis)",
+        "implementation_scope_note": "Gene/exon subclustering and the ATAC label transfer require separate graphs.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 6,
+            "paragraph_sha256": "c1841eb15f98e2c46d018c2d428460b5193af2c41d2c3b555e066a30b9253152",
+            "section": "Results / A single-cell catalog of the mouse brain in aging and AD"
+          },
+          {
+            "paragraph_index": 37,
+            "paragraph_sha256": "8a44f8f945911771a74af4f8230aac49675a31bd8453d32b72f273789571922f",
+            "section": "Methods / Cell subclustering analysis"
+          },
+          {
+            "paragraph_index": 44,
+            "paragraph_sha256": "808d16614db0ca2325533ab9d3c8403699836ffc117df40c733785647f52ac3b",
+            "section": "Methods / Cell filtering, clustering and annotation for EasySci-ATAC"
+          }
+        ],
+        "source_role_qualification": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "macs",
@@ -42816,14 +43204,21 @@
         "evidence_section": "Methods / Computational analysis / scRNA-seq data processing",
         "evidence_paragraph_index": 43,
         "matched_text": "Leiden",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "376256e40650b6c6e6953dbb0460538c8c5ec43679d8077c7c63f4cde82c02ad",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695644/ (section: Methods / Computational analysis / scRNA-seq data processing)"
+        "use_summary": "Clustered RNA cells on a ten-neighbor graph built from 30 Harmony-corrected principal components.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695644/ (section: Methods / Computational analysis / scRNA-seq data processing)",
+        "implementation_scope_note": "Use the authors’ corrected coordinates and graph.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "milo",
@@ -44706,14 +45101,21 @@
         "evidence_section": "Methods / Sample selection and preprocessing / Cell annotation",
         "evidence_paragraph_index": 32,
         "matched_text": "Leiden",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "b801b7a0a08757c10560ca7824bb1b403e79a63943a25347a7471f4202fd3080",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649572/ (section: Methods / Sample selection and preprocessing / Cell annotation)"
+        "use_summary": "Recursively clustered nuclei on Harmony-corrected graphs, recomputing features to annotate 27 subclasses and 67 subtypes.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649572/ (section: Methods / Sample selection and preprocessing / Cell annotation)",
+        "implementation_scope_note": "Rebuilding the graph within each class and assigning the taxonomy are separate.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "mashr",
@@ -57246,14 +57648,27 @@
         "evidence_section": "Methods / Single-cell analysis",
         "evidence_paragraph_index": 43,
         "matched_text": "Louvain",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "597ca34ec0420567f98969bbfd3711b528ebde384343b37aadc4b3b0dc3a7d22",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553295/ (section: Methods / Single-cell analysis)"
+        "use_summary": "Applied Seurat Louvain to malignant pancreatic cell profiles, including metaVIPER regulator activities to identify six regulatory states.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553295/ (section: Methods / Single-cell analysis)",
+        "implementation_scope_note": "Use the correct activity or expression input before the study’s pseudotrajectory steps.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 10,
+            "paragraph_sha256": "697394c509e34262fb583316bea60d8e2059db4ca32b665456610d3c3610172a",
+            "section": "Results / The transcriptional states of PDA"
+          }
+        ],
+        "source_role_qualification": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "metaviper",
@@ -60469,14 +60884,21 @@
         "evidence_section": "Methods / snRNA-seq of hNCs / snRNA-seq data preprocessing and annotation",
         "evidence_paragraph_index": 50,
         "matched_text": "Louvain",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "5a68459b14a61bacf18f49843426f128574e63f9d63472a17768a9ec22003714",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553309/ (section: Methods / snRNA-seq of hNCs / snRNA-seq data preprocessing and annotation)"
+        "use_summary": "Used Seurat FindClusters at 0.5 on a shared-neighbor graph of corrected components for nucleus annotation.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553309/ (section: Methods / snRNA-seq of hNCs / snRNA-seq data preprocessing and annotation)",
+        "implementation_scope_note": "Supply the corrected shared-neighbor graph.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "scenic",
@@ -66917,14 +67339,32 @@
         "evidence_section": "Methods / Bioinformatic analysis: scRNA-seq",
         "evidence_paragraph_index": 65,
         "matched_text": "Leiden",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "0.8.10",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "1a763dd458ff54f047f20b27389dc8fc67605fe3efea79a7f633969e825f045d",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447095/ (section: Methods / Bioinformatic analysis: scRNA-seq)"
+        "use_summary": "Used leidenalg 0.8.10 with 15 neighbors at resolution 1 for RNA annotation. Repeated clustering across spatial, corrected latent and histologic neighborhood representations, including neighborhood resolution 0.3.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447095/ (section: Methods / Bioinformatic analysis: scRNA-seq)",
+        "implementation_scope_note": "The installed adapter uses a later edition. Supply the corresponding graph for each representation.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 68,
+            "paragraph_sha256": "b0b081eb420911db66c91b4cf4605da8409acc4c50b549c75402e9ca7872d901",
+            "section": "Methods / Bioinformatic analysis: spatial single-cell transcriptomics"
+          },
+          {
+            "paragraph_index": 71,
+            "paragraph_sha256": "e9d15526e33fd0f7411ec98a8a71af07dc677ad0e01f89ab03ed7117683e7c65",
+            "section": "Methods / Histologic neighborhood annotation"
+          }
+        ],
+        "source_role_qualification": {
+          "reported_edition": "0.8.10",
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "scanpy",
@@ -69574,14 +70014,21 @@
         "evidence_section": "Methods / CODEX data analysis / Cell typing",
         "evidence_paragraph_index": 36,
         "matched_text": "Leiden",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "70c15d69c36f01d677c29830b4bcc592b064a67dad75a2a97f7dcdc44bdc0e80",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597830/ (section: Methods / CODEX data analysis / Cell typing)"
+        "use_summary": "Clustered a batch-balanced graph of CODEX protein measurements to assign cell types, followed by marker testing and gating checks.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597830/ (section: Methods / CODEX data analysis / Cell typing)",
+        "implementation_scope_note": "The batch-balanced graph and marker-based typing are required.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "louvain",
@@ -69590,14 +70037,21 @@
         "evidence_section": "Methods / CosMx data analysis / Data quality control and processing",
         "evidence_paragraph_index": 19,
         "matched_text": "Louvain",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "3e56f0e20cd820b7a6b21974d2e995a345bedb8c5879203cc2d3f83a92fcf3fc",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597830/ (section: Methods / CosMx data analysis / Data quality control and processing)"
+        "use_summary": "Used Seurat FindClusters at 0.1, producing 19 cell clusters on the expression neighbor graph.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597830/ (section: Methods / CosMx data analysis / Data quality control and processing)",
+        "implementation_scope_note": "This use is distinct from Leiden for CODEX cell typing.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "sctransform",
@@ -74814,14 +75268,21 @@
         "evidence_section": "Methods / scRNA-seq of fetal tissues and preprocessing",
         "evidence_paragraph_index": 19,
         "matched_text": "Louvain",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "51e336e2b59fc6e777e878673e73240cb00de402af8dec8dd0fa61b68d162293",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11639091/ (section: Methods / scRNA-seq of fetal tissues and preprocessing)"
+        "use_summary": "Clustered the fetal tissue expression atlas using Seurat Louvain after PCA of 2,000 variable genes, then assigned marker-based cell types.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11639091/ (section: Methods / scRNA-seq of fetal tissues and preprocessing)",
+        "implementation_scope_note": "The graph, marker decisions and published assignments require separate verification.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "magma",
@@ -77400,14 +77861,21 @@
         "evidence_section": "Material and methods / Nuclei filtering and cell-type annotation",
         "evidence_paragraph_index": 10,
         "matched_text": "Louvain",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "2fc75fc58c205ca5c7e10b8a43b8071505a62bedf2fdcf611061c8eee6c72101",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12805840/ (section: Material and methods / Nuclei filtering and cell-type annotation)"
+        "use_summary": "Clustered liver nuclei by batch on shared-neighbor graphs from 20 PCs at 0.25 to derive cell types used in ambient RNA removal.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12805840/ (section: Material and methods / Nuclei filtering and cell-type annotation)",
+        "implementation_scope_note": "The per-batch graphs and merged hepatocyte labels are required.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "macs",
@@ -79349,14 +79817,32 @@
         "evidence_section": "Methods / Processing of SAT snRNA-seq data in KOBS",
         "evidence_paragraph_index": 16,
         "matched_text": "Louvain",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "84c324d009ef5dd98dccadf06b183b42f7a465b32f13aa8d5292a5eae87dc9a0",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568758/ (section: Methods / Processing of SAT snRNA-seq data in KOBS)"
+        "use_summary": "Clustered adipose nuclei on 30 PCs at 0.8 in KOBS and 0.5 in RYSA. Repeated RYSA clustering on Harmony components after decontamination.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568758/ (section: Methods / Processing of SAT snRNA-seq data in KOBS)",
+        "implementation_scope_note": "The two cohorts require different preprocessing and resolutions.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 17,
+            "paragraph_sha256": "fffe209282f6856d24158ab0affad17c980d668868fac3ca31170a36fe3ec193",
+            "section": "Methods / Processing of SAT snRNA-seq data in RYSA"
+          },
+          {
+            "paragraph_index": 18,
+            "paragraph_sha256": "2c92aea1d107047b1c70418d68df1c2e8c27019042b99a4100be28d45010fb32",
+            "section": "Methods / Processing of SAT snRNA-seq data in RYSA"
+          }
+        ],
+        "source_role_qualification": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        }
       },
       {
         "tool_id": "minimac",
@@ -83697,6 +84183,110 @@
     "software_links_for_completeness_review": [],
     "tools": [
       {
+        "tool_id": "lovd",
+        "tool": "LOVD",
+        "analysis_role": "Locus-specific variant curation and control ascertainment",
+        "use_summary": "Merged APC locus-specific databases into a LOVD 3.0 reference, downloaded the May 2022 data and reconciled variant records with ClinVar for expert curation.",
+        "implementation_scope_note": "The historical export and original curation are required.",
+        "evidence_paragraph_sha256": "cd66d2a6e2d84bf6f868b1d7ab3d597621595458f9307be7978cccb844ee699b",
+        "evidence_paragraph_index": 5,
+        "evidence_section": "Methods / ClinVar and LOVD variant extraction and annotation",
+        "matched_text": "LOVD",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 2,
+            "paragraph_sha256": "c5996486cb22d69b430b0aa8ee4257aec22b580bcd19513ecbd4291a58e41585",
+            "section": "Introduction"
+          },
+          {
+            "paragraph_index": 3,
+            "paragraph_sha256": "3bad7879cb24306bf6320814f63e89a8bb2c6b5d1fed509538b73ec8a532cc07",
+            "section": "Introduction"
+          },
+          {
+            "paragraph_index": 4,
+            "paragraph_sha256": "78169eb0582420c6330bb19fd8fb747f23289d460f16deea240442ff02cf6d19",
+            "section": "Methods / APC variant database merging and centralization"
+          },
+          {
+            "paragraph_index": 6,
+            "paragraph_sha256": "374e04f1c55e38d5f6923a1b705b1c2ee4e924f7e76d37e00ca6e8cabca0483b",
+            "section": "Methods / Reclassification algorithm"
+          },
+          {
+            "paragraph_index": 10,
+            "paragraph_sha256": "ad4a2e046a62a7cc66366a5947795723a642d998230a98d2a0d05eed95b86bef",
+            "section": "Methods / Clinical data (PS4, PS2, PM6, PP1, BS4, BP2, BP5, BS2)"
+          },
+          {
+            "paragraph_index": 12,
+            "paragraph_sha256": "7f22bb79527f891d7382d6096aefb77bfcffd1d1fbf227fd408e632f8e65adf6",
+            "section": "Methods / Review and synthesis of primary criteria combination"
+          },
+          {
+            "paragraph_index": 13,
+            "paragraph_sha256": "68ba62b65375647f34a5bafd145da142d91870799da63dab06ac7472a123229d",
+            "section": "Methods / Prioritized list of variants for further review"
+          },
+          {
+            "paragraph_index": 14,
+            "paragraph_sha256": "41c89734f39ad732fee7a5b509c9c224d5ed50a5b11cb77e160a241e36b797ed",
+            "section": "Results / Variant assessment using the reclassification algorithm based on APC-specific criteria"
+          },
+          {
+            "paragraph_index": 15,
+            "paragraph_sha256": "1b68a66a5a00277bb29d33036567187b6982dc18103a927c624d5040a71468e0",
+            "section": "Results / Variant assessment using the reclassification algorithm based on APC-specific criteria"
+          },
+          {
+            "paragraph_index": 21,
+            "paragraph_sha256": "a6d88d4d01cc56931509e7c754b0268f8a45d502eee1dd6ddfa9f94d31f81d03",
+            "section": "Results / Further data mining and criteria review for a prioritized list of variants"
+          },
+          {
+            "paragraph_index": 23,
+            "paragraph_sha256": "cdc96a3cefd86623d46e8f6d17fbb0d4ee435730be97b7f20538fcf092d2ec2f",
+            "section": "Discussion"
+          },
+          {
+            "paragraph_index": 24,
+            "paragraph_sha256": "ac068847e8bfc98e2eb6c6e606ad0e3a93450d8d600313f1bb2a006e02943938",
+            "section": "Discussion"
+          },
+          {
+            "paragraph_index": 25,
+            "paragraph_sha256": "3e5eda12096f02dcbcc3d8cd8a8177c4cfe94abf2d352c63d34a2c6c427a1b00",
+            "section": "Discussion"
+          },
+          {
+            "paragraph_index": 26,
+            "paragraph_sha256": "d65a38f9c92f0717abde0a693d249ef0fb2cd416cd453cd0aa5cb3de5ea65658",
+            "section": "Discussion"
+          },
+          {
+            "paragraph_index": 29,
+            "paragraph_sha256": "4fbcbe72fd9e73d9ba5d44cdec4493b49e3b2c689238be96b12e8cef4239109b",
+            "section": "Discussion"
+          },
+          {
+            "paragraph_index": 31,
+            "paragraph_sha256": "a5d10c11ad2b224a3327124525a4c49c472065f80d71ac3b3f2563e66f35f25e",
+            "section": "Discussion"
+          }
+        ],
+        "source_role_qualification": {
+          "reported_edition": "3.0",
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        },
+        "usage_context": "analysis-method-description",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null,
+        "version_reported_near_name": "3.0",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568752/ (section: Methods / ClinVar and LOVD variant extraction and annotation)"
+      },
+      {
         "tool_id": "spliceai",
         "tool": "SpliceAI",
         "analysis_role": "Variant splice-impact prediction",
@@ -86130,22 +86720,6 @@
         "implementation_scope_note": "The source calls the counts raw,but kallisto reports fractional estimates. The gene aggregation,version,strand,fragment/bias/uncertainty settings are unspecified. Native transcript import requires explicit annotation/scaling and does not perform the paper's DESeq2 analysis or plots."
       },
       {
-        "tool_id": "leiden",
-        "tool": "Leiden",
-        "analysis_role": "Graph community clustering of cells",
-        "evidence_section": "Material and methods / Human iPSC collection, reprogramming, and culture",
-        "evidence_paragraph_index": 6,
-        "matched_text": "Leiden",
-        "extraction_score": 10,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "af3b175228486eb9851100f4c0ebfeac9299ec0e8aca85cb817ac48dfd4aae12",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11480806/ (section: Material and methods / Human iPSC collection, reprogramming, and culture)"
-      },
-      {
         "tool_id": "macs",
         "tool": "MACS",
         "analysis_role": "Chromatin peak calling",
@@ -86799,22 +87373,6 @@
         "use_summary": "Visualized fibroblast RNA-seq alignments in IGV after STAR alignment to GRCh38/hg38 and aggregation into a Picard BAM file,including cultures with and without cycloheximide treatment.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12500174/ (section: Material and methods / RNA sequencing of human fibroblasts (family B))",
         "implementation_scope_note": "RNA preparation,STAR alignment and BAM processing were upstream. The paragraph does not give an IGV version,splice-view settings or an automated NMD/splicing test."
-      },
-      {
-        "tool_id": "leiden",
-        "tool": "Leiden",
-        "analysis_role": "Graph community clustering of cells",
-        "evidence_section": "Material and methods / Ascertainment, ES or GS, and bioinformatic analysis",
-        "evidence_paragraph_index": 4,
-        "matched_text": "Leiden",
-        "extraction_score": 10,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "7c1ba35e7e2b0b6decea66c453034bada0d1013d0b0342a6798858df5a04581c",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12500174/ (section: Material and methods / Ascertainment, ES or GS, and bioinformatic analysis)"
       },
       {
         "tool_id": "picard",
@@ -92892,6 +93450,56 @@
         ]
       },
       {
+        "tool_id": "flowjo",
+        "tool": "FlowJo",
+        "analysis_role": "Flow-cytometry data analysis",
+        "evidence_section": "Material and methods / Flow cytometry",
+        "evidence_paragraph_index": 11,
+        "matched_text": "FlowJo",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": null,
+        "evidence_selection": "individually-reviewed-source-role",
+        "evidence_paragraph_sha256": "081e6d27bd0e4b178dce42bae9e2436fed5a81b1c9c6986148ae94a8ac650475",
+        "use_summary": "Fluorescence histograms and conservative APC-high/low selection, excluding an intermediate range.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339624/ (section: Material and methods / Flow cytometry)",
+        "implementation_scope_note": "The source selection rule is explicit; native event preservation does not erase that biological gate. Vendor histograms are not qualified. Native Java flowjo-tools GATE for FlowJo 10.x workspace format 20.0 with the explicit FlowKit 1.3.2 interpretation: complete sample-local gate memberships/counts, captured FCS/WSP and explicit biex tables; SUMMARIZE adds complete unweighted unbinned amplifier or saved-WSP-compensated measurement summaries with explicit R type-7 quantiles. Fresh memberships and saved-count metadata are checked. Exact producer replay and integrity-only verification are separate. No vendor runtime is installed or required. Saved vendor-count differences remain visible. No vendor-binned statistics/off-scale Robust SD equivalence, FlowJo 9, acquisition/sorting, cell-cycle fits, clustering plugins, image-event import, vendor figures, inferred MFI definition, whole-tool/paper or biological qualification.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "paper_id": "P232",
+          "tool_id": "flowjo",
+          "doi": "10.1016/j.ajhg.2024.06.011",
+          "pmcid": "PMC11339624",
+          "xml_sha256": "b93bbcabe1199d22864bdf378570a032a491d755a97060012d67dd98791c8ef7",
+          "reported_version": "unreported",
+          "use_summary": "Fluorescence histograms and conservative APC-high/low selection, excluding an intermediate range.",
+          "remaining_scope": "The source selection rule is explicit; native event preservation does not erase that biological gate. Vendor histograms are not qualified.",
+          "primary_anchors": [
+            {
+              "paragraph_index": 11,
+              "section": "Material and methods / Flow cytometry",
+              "paragraph_sha256": "081e6d27bd0e4b178dce42bae9e2436fed5a81b1c9c6986148ae94a8ac650475"
+            }
+          ],
+          "semantic_role_read": true,
+          "catalog_admitted": true,
+          "paper_reproduced": false,
+          "source_role_review_applied": true,
+          "whole_paper_reproduced": false,
+          "original_paper_analysis_reexecuted": false,
+          "exact_historical_commands_available": false,
+          "required_original_inputs_available": false,
+          "vendor_statistics_qualified": false,
+          "available_profiles": [
+            "native-flowjo10-wsp20-flowkit132-v1"
+          ],
+          "historical_analysis_status": "SKIP3_VENDOR_PLOTS_AND_EXACT_WORKSPACE_SETTINGS_UNQUALIFIED",
+          "role_kind": "gates-and-display",
+          "profile_availability_is_not_paper_reproduction": true
+        }
+      },
+      {
         "tool_id": "gatk",
         "tool": "GATK",
         "analysis_role": "Variant discovery and recalibration",
@@ -92908,19 +93516,59 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339624/ (section: Material and methods / Bioinformatic analysis)"
       },
       {
-        "tool_id": "leiden",
-        "tool": "Leiden",
-        "analysis_role": "Graph community clustering of cells",
-        "evidence_section": "Material and methods / Curation of benign and pathogenic JAG1 variant control set",
-        "evidence_paragraph_index": 17,
-        "matched_text": "Leiden",
-        "extraction_score": 15,
+        "tool_id": "graphpad_prism",
+        "tool": "GraphPad Prism",
+        "analysis_role": "Statistical analysis and figure generation",
+        "evidence_section": "Material and methods / Structural modeling",
+        "evidence_paragraph_index": 25,
+        "matched_text": "GraphPad Prism",
+        "extraction_score": 10,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "6f1d36c580d0ac93546d20ba944e86beef78b210d09268b5046a4b928c5083fc",
-        "use_summary": "Grouped observations into communities using a neighborhood graph.",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "evidence_paragraph_sha256": "4c94a69998e064ce6d49049d1688ea3f84dc35881602d28d0e4ca3e2f4a6d182",
+        "use_summary": "Prism visualized signal-peptide prediction data generated by SignalP.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339624/ (section: Material and methods / Structural modeling)",
+        "source_role_qualification": {
+          "operation": "Prediction visualization",
+          "reported_edition": "9.5.1",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [],
+          "remaining_scope": "Prism provided the display. The prediction algorithm and its input processing belong to SignalP.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "Prism provided the display. The prediction algorithm and its input processing belong to SignalP.",
+        "supporting_evidence": []
+      },
+      {
+        "tool_id": "lovd",
+        "tool": "LOVD",
+        "analysis_role": "Locus-specific variant curation and control ascertainment",
+        "use_summary": "Used LOVD to supplement JAG1 control variants with two benign or likely benign and six pathogenic or likely pathogenic entries.",
+        "implementation_scope_note": "Use the study controls and original classifications to reproduce its ascertainment.",
+        "evidence_paragraph_sha256": "9f2b5336530e711726ad113b83b0ec038717b4af6de1e192e8226e79b79ee36b",
+        "evidence_paragraph_index": 18,
+        "evidence_section": "Material and methods / Curation of benign and pathogenic JAG1 variant control set",
+        "matched_text": "LOVD",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 17,
+            "paragraph_sha256": "6f1d36c580d0ac93546d20ba944e86beef78b210d09268b5046a4b928c5083fc",
+            "section": "Material and methods / Curation of benign and pathogenic JAG1 variant control set"
+          }
+        ],
+        "source_role_qualification": {
+          "reported_edition": null,
+          "attribution": "reviewed primary paper source",
+          "record": "docs/literature/community-clustering/SOURCE-ROLES.json"
+        },
+        "usage_context": "analysis-method-description",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null,
+        "version_reported_near_name": null,
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339624/ (section: Material and methods / Curation of benign and pathogenic JAG1 variant control set)"
       },
       {
@@ -92992,83 +93640,6 @@
         "use_summary": "VEP supplied JAG1 amino-acid and CADD annotations alongside separately described alignment, depth and experimental filters.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339624/ (section: Material and methods / Bioinformatic analysis)",
         "implementation_scope_note": "pbmm2, GATK DepthOfCoverage and experimental interpretation remain separate; unreported VEP/predictor editions are unresolved. Source review does not establish an executed author recipe or whole-paper reproduction.",
-        "supporting_evidence": []
-      },
-      {
-        "tool_id": "flowjo",
-        "tool": "FlowJo",
-        "analysis_role": "Flow-cytometry data analysis",
-        "evidence_section": "Material and methods / Flow cytometry",
-        "evidence_paragraph_index": 11,
-        "matched_text": "FlowJo",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "individually-reviewed-source-role",
-        "evidence_paragraph_sha256": "081e6d27bd0e4b178dce42bae9e2436fed5a81b1c9c6986148ae94a8ac650475",
-        "use_summary": "Fluorescence histograms and conservative APC-high/low selection, excluding an intermediate range.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339624/ (section: Material and methods / Flow cytometry)",
-        "implementation_scope_note": "The source selection rule is explicit; native event preservation does not erase that biological gate. Vendor histograms are not qualified. Native Java flowjo-tools GATE for FlowJo 10.x workspace format 20.0 with the explicit FlowKit 1.3.2 interpretation: complete sample-local gate memberships/counts, captured FCS/WSP and explicit biex tables; SUMMARIZE adds complete unweighted unbinned amplifier or saved-WSP-compensated measurement summaries with explicit R type-7 quantiles. Fresh memberships and saved-count metadata are checked. Exact producer replay and integrity-only verification are separate. No vendor runtime is installed or required. Saved vendor-count differences remain visible. No vendor-binned statistics/off-scale Robust SD equivalence, FlowJo 9, acquisition/sorting, cell-cycle fits, clustering plugins, image-event import, vendor figures, inferred MFI definition, whole-tool/paper or biological qualification.",
-        "supporting_evidence": [],
-        "source_role_qualification": {
-          "paper_id": "P232",
-          "tool_id": "flowjo",
-          "doi": "10.1016/j.ajhg.2024.06.011",
-          "pmcid": "PMC11339624",
-          "xml_sha256": "b93bbcabe1199d22864bdf378570a032a491d755a97060012d67dd98791c8ef7",
-          "reported_version": "unreported",
-          "use_summary": "Fluorescence histograms and conservative APC-high/low selection, excluding an intermediate range.",
-          "remaining_scope": "The source selection rule is explicit; native event preservation does not erase that biological gate. Vendor histograms are not qualified.",
-          "primary_anchors": [
-            {
-              "paragraph_index": 11,
-              "section": "Material and methods / Flow cytometry",
-              "paragraph_sha256": "081e6d27bd0e4b178dce42bae9e2436fed5a81b1c9c6986148ae94a8ac650475"
-            }
-          ],
-          "semantic_role_read": true,
-          "catalog_admitted": true,
-          "paper_reproduced": false,
-          "source_role_review_applied": true,
-          "whole_paper_reproduced": false,
-          "original_paper_analysis_reexecuted": false,
-          "exact_historical_commands_available": false,
-          "required_original_inputs_available": false,
-          "vendor_statistics_qualified": false,
-          "available_profiles": [
-            "native-flowjo10-wsp20-flowkit132-v1"
-          ],
-          "historical_analysis_status": "SKIP3_VENDOR_PLOTS_AND_EXACT_WORKSPACE_SETTINGS_UNQUALIFIED",
-          "role_kind": "gates-and-display",
-          "profile_availability_is_not_paper_reproduction": true
-        }
-      },
-      {
-        "tool_id": "graphpad_prism",
-        "tool": "GraphPad Prism",
-        "analysis_role": "Statistical analysis and figure generation",
-        "evidence_section": "Material and methods / Structural modeling",
-        "evidence_paragraph_index": 25,
-        "matched_text": "GraphPad Prism",
-        "extraction_score": 10,
-        "usage_context": "analysis-method-description",
-        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "individually-reviewed-complete-named-context-census",
-        "evidence_paragraph_sha256": "4c94a69998e064ce6d49049d1688ea3f84dc35881602d28d0e4ca3e2f4a6d182",
-        "use_summary": "Prism visualized signal-peptide prediction data generated by SignalP.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339624/ (section: Material and methods / Structural modeling)",
-        "source_role_qualification": {
-          "operation": "Prediction visualization",
-          "reported_edition": "9.5.1",
-          "named_normality_tests": [],
-          "attribution": null,
-          "candidate_method_components": [],
-          "remaining_scope": "Prism provided the display. The prediction algorithm and its input processing belong to SignalP.",
-          "author_data_reproduced": false
-        },
-        "implementation_scope_note": "Prism provided the display. The prediction algorithm and its input processing belong to SignalP.",
         "supporting_evidence": []
       }
     ],

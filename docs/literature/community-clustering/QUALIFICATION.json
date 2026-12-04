@@ -1,0 +1,93 @@
+{
+  "published_graph_sha256": "e71d41e737c941559b7c57c9243bdb3d2c889c2adfdf00e3422ac6b46783676f",
+  "author_function_sha256": "df06debb9af446f491566f6c221d309fb5b43c95754e165ce080ac642eb5b8d8",
+  "jar_sha256": "4970fc9e2cfb1ca3e8f5cf037d3fb64a1509b4ac0c363ec37b59ad9b8f6b158b",
+  "num_cells": 700,
+  "undirected_edges": 4996,
+  "seed": 17,
+  "tried": [
+    {
+      "resolution": "1e-09",
+      "n_clusters": "1",
+      "size_0": "700",
+      "size_1": "0",
+      "ratio": "",
+      "qualified": "0"
+    },
+    {
+      "resolution": "1e-07",
+      "n_clusters": "1",
+      "size_0": "700",
+      "size_1": "0",
+      "ratio": "",
+      "qualified": "0"
+    },
+    {
+      "resolution": "1e-05",
+      "n_clusters": "1",
+      "size_0": "700",
+      "size_1": "0",
+      "ratio": "",
+      "qualified": "0"
+    },
+    {
+      "resolution": "0.0001",
+      "n_clusters": "1",
+      "size_0": "700",
+      "size_1": "0",
+      "ratio": "",
+      "qualified": "0"
+    },
+    {
+      "resolution": "0.001",
+      "n_clusters": "3",
+      "size_0": "510",
+      "size_1": "142",
+      "ratio": "3.591549295774648",
+      "qualified": "1"
+    }
+  ],
+  "membership_cells_compared": 3500,
+  "all_memberships_equal": true,
+  "selected_resolution": 0.001,
+  "single_resolution_direct_clusters": {
+    "rb": 2,
+    "cpm": 11
+  },
+  "strict_boundary_rejected": true,
+  "above_boundary_accepted": true,
+  "invalid_grid_and_method_rejected": true,
+  "package_versions": {
+    "leidenalg": "0.12.0",
+    "igraph": "1.0.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "dask": "2026.11.0",
+    "h5py": "3.16.0",
+    "scikit-learn": "1.9.1"
+  },
+  "java_tests": {
+    "tests": 4,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "source_sha256_lf": {
+    "src/main/java/org/jlinalg/cli/CellEmbeddingCli.java": "e7887533d390b1c0727b7953d2d73a639deb21571407638b30c0d6390ca994be",
+    "src/main/resources/org/jlinalg/omics/cell_embedding.py": "f4ed6c94237e0938512bfda05a4299d45a31e484f3604dec4191eda9dfed6e0f",
+    "tools/literature/community_compare.py": "59d5b6707e0e1c6354637a9498cce0f1135578eb5397325d66506b5a5bc1a585",
+    "tools/literature/community_source_roles.py": "c5a664a57d9b34cd89cdc7cac8e12b354a82b2b00ffcd40dbf145a96e2f799da"
+  },
+  "author_source": "https://raw.githubusercontent.com/MacoskoLab/brain-atlas/c478f73b5dc6e222275c4671e232f9ae1a6abab0/clustering/src/brain_atlas/leiden.py",
+  "dataset_recovery": "docs/literature/scarches-transfer/REFERENCE-GCS.json",
+  "private_runtime_validation": {
+    "platform": "Windows CPython 3.12",
+    "prefix": "%LOCALAPPDATA%/OmicsMatic/runtimes/leiden-0.12.0-py312",
+    "pip_check": "No broken requirements found",
+    "byte_equal_outputs": [
+      "sweep.tsv",
+      "sweep-memberships.tsv",
+      "results.tsv"
+    ]
+  }
+}

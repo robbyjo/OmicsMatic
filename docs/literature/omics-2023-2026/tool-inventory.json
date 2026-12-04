@@ -5178,12 +5178,12 @@
   {
     "id": "leiden",
     "name": "Leiden",
-    "pattern": "(?<![A-Za-z0-9_])(?:Leiden)(?![A-Za-z0-9_])",
+    "pattern": "\\bLeiden(?:alg)?\\b(?![\\s-]+(?:University|Open Variation Database))",
     "role": "Graph community clustering of cells",
     "current_coverage": "missing",
     "existing_source": null,
-    "coverage_note": "No equivalent workflow identified in the current source inventory.",
-    "paper_count": 27,
+    "coverage_note": "leidenalg 0.12.0 RB configuration partition on explicit weighted union kNN or supplied undirected nodes/edges; seeded real fixtures, original weights and isolates validated. Supports single-resolution CPM and seeded, warm-started CPM sweeps with explicit supplied graph and strict size-ratio cutoff.",
+    "paper_count": 24,
     "papers": [
       "P003",
       "P008",
@@ -5208,15 +5208,41 @@
       "P100",
       "P104",
       "P161",
-      "P167",
-      "P215",
-      "P218",
-      "P232"
+      "P167"
     ],
     "implementation_status": "upstream-adapter-validated",
-    "implementation_scope": "leidenalg 0.12.0 RB configuration partition on explicit weighted union kNN or supplied undirected nodes/edges; seeded real fixtures, original weights and isolates validated",
+    "implementation_scope": "leidenalg 0.12.0 RB configuration partition on explicit weighted union kNN or supplied undirected nodes/edges; seeded real fixtures, original weights and isolates validated. Supports single-resolution CPM and seeded, warm-started CPM sweeps with explicit supplied graph and strict size-ratio cutoff.",
     "implementation_source": "src/main/java/org/jlinalg/cli/CellEmbeddingCli.java",
-    "validation_note": "Real upstream CLI fixture validated; input and graph contracts remain narrower than the cited paper pipelines."
+    "validation_note": "Leiden now supports Constant Potts Model partitions and a warm-started resolution sweep. All 3,500 assignments matched the atlas authors’ function on a public 700-cell blood graph.",
+    "current_qualification": "docs/literature/community-clustering/QUALIFICATION.json",
+    "current_documentation": "docs/community-clustering.md",
+    "source_role_qualification": "docs/literature/community-clustering/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P003": "The consensus over graph constructions is separate.",
+      "P008": "Gene-space and cell-space graphs, donor correction and downstream differential testing are separate.",
+      "P009": "Supply the study graph at each subdivision and consult its supplementary resolutions.",
+      "P015": "The text gives conflicting algorithm names for the chick clustering. Verify the original run before assigning a single engine.",
+      "P021": "The Harmony graph and original labels are needed for a study comparison.",
+      "P024": "Filtering, graph rebuilding and annotation at each level are study-specific.",
+      "P043": "The paper used SnapATAC2 modularity and selected the resolution with additional evidence.",
+      "P047": "Recover the integrated coordinates and exact graph for replication.",
+      "P048": "Matching the preprocessed human and mouse inputs is required.",
+      "P049": "The Seurat graph and later filtering are separate.",
+      "P051": "Several distinct graphs and downstream criteria were used.",
+      "P055": "The supplied-graph sweep is available. Gene selection, recursive graph generation, small-cluster filtering, marker stopping and the original atlas labels require separate reproduction.",
+      "P059": "Rebuild modality-specific graphs and the DEG-based merging and hierarchy separately.",
+      "P060": "The local composition vectors and manual spatial merges are required.",
+      "P061": "Within-modality and cross-modality graphs are distinct inputs.",
+      "P062": "Supply the fitted neighborhood graph and the original Scanpy defaults.",
+      "P070": "Manual annotation and PAGA are downstream operations.",
+      "P083": "Partitioning alone does not compute the ArchMap preservation score.",
+      "P085": "The annotation, nested filtering and reference integration need the corresponding inputs.",
+      "P094": "The RNA graph and the spatial-code graph serve different analyses.",
+      "P100": "Use the authors’ corrected coordinates and graph.",
+      "P104": "Rebuilding the graph within each class and assigning the taxonomy are separate.",
+      "P161": "The installed adapter uses a later edition. Supply the corresponding graph for each representation.",
+      "P167": "The batch-balanced graph and marker-based typing are required."
+    }
   },
   {
     "id": "bcftools",
@@ -13408,7 +13434,7 @@
   {
     "id": "louvain",
     "name": "Louvain",
-    "pattern": "(?<![A-Za-z0-9_])(?:Louvain)(?![A-Za-z0-9_])",
+    "pattern": "\\bLouvain\\b",
     "role": "Graph community clustering",
     "current_coverage": "missing",
     "existing_source": null,
@@ -13435,7 +13461,27 @@
     "implementation_status": "upstream-adapter-validated",
     "implementation_scope": "igraph 1.0.0 multilevel partition on explicit weighted union kNN or supplied undirected nodes/edges; seeded real fixtures, original weights and isolates validated",
     "implementation_source": "src/main/java/org/jlinalg/cli/CellEmbeddingCli.java",
-    "validation_note": "Real upstream CLI fixture validated; input and graph contracts remain narrower than the cited paper pipelines."
+    "validation_note": "Real upstream CLI fixture validated; input and graph contracts remain narrower than the cited paper pipelines.",
+    "current_documentation": "docs/community-clustering.md",
+    "source_role_qualification": "docs/literature/community-clustering/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P015": "The paper’s attribution is internally inconsistent. The Leiden resolution must not be transferred to Louvain.",
+      "P039": "Use the tissue-specific PCA, graph and resolution for each comparison.",
+      "P046": "The quality filter changes the graph between rounds.",
+      "P051": "Recover the scran graph, R edition and per-run settings.",
+      "P053": "Use the study’s multiome integration graph.",
+      "P058": "Separate ROI inputs, filtering and type assignments must be retained.",
+      "P069": "The paper’s singleton handling and multiplet filtering are separate.",
+      "P070": "This paper used Leiden separately for single-cell classification.",
+      "P085": "The input and clustering differ from the paper’s RNA Leiden analysis.",
+      "P099": "Gene/exon subclustering and the ATAC label transfer require separate graphs.",
+      "P134": "Use the correct activity or expression input before the study’s pseudotrajectory steps.",
+      "P145": "Supply the corrected shared-neighbor graph.",
+      "P167": "This use is distinct from Leiden for CODEX cell typing.",
+      "P182": "The graph, marker decisions and published assignments require separate verification.",
+      "P187": "The per-batch graphs and merged hepatocyte labels are required.",
+      "P192": "The two cohorts require different preprocessing and resolutions."
+    }
   },
   {
     "id": "limma",
@@ -43989,5 +44035,28 @@
       "P032": "Compared per-gene counts and pausing indices with the released function on a deposited Pol II CTD track. Donor averaging, expression selection and downstream tests remain separate."
     },
     "validation_note": "Original R execution and independent comparison with the authors’ released code."
+  },
+  {
+    "id": "lovd",
+    "name": "LOVD",
+    "pattern": "\\b(?:LOVD|Leiden Open Variation Database)\\b",
+    "role": "Locus-specific variant curation and control ascertainment",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "Historical APC database merging and JAG1 control ascertainment need the original exports and curation records. No LOVD workflow has been validated.",
+    "implementation_status": "missing",
+    "implementation_scope": "Historical APC database merging and JAG1 control ascertainment need the original exports and curation records. No LOVD workflow has been validated.",
+    "implementation_source": null,
+    "validation_note": "Historical APC database merging and JAG1 control ascertainment need the original exports and curation records. No LOVD workflow has been validated.",
+    "papers": [
+      "P206",
+      "P232"
+    ],
+    "paper_count": 2,
+    "source_role_qualification": "docs/literature/community-clustering/SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P206": "The historical export and original curation are required.",
+      "P232": "Use the study controls and original classifications to reproduce its ascertainment."
+    }
   }
 ]

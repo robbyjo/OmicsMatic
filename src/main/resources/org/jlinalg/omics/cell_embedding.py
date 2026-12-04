@@ -4,6 +4,7 @@ Inputs are supplied PCA coordinates or explicit weighted graphs. No normalizatio
 cell annotation, or batch correction is inferred from an embedding.
 """
 import argparse
+from collections import Counter
 import csv
 import importlib
 import importlib.metadata
@@ -70,6 +71,38 @@ def supplied_graph(nodes, edge_file):
     return ids, edges
 
 
+def cpm_sweep(engine, graph, weights, ids, args, session):
+    resolutions = [float(value) for value in args.resolution_sweep.split(",")]
+    if not resolutions or not all(math.isfinite(x) and x > 0 for x in resolutions) or any(
+            a >= b for a, b in zip(resolutions, resolutions[1:])):
+        raise ValueError("Supply positive, finite, strictly increasing CPM resolutions")
+    if not math.isfinite(args.split_ratio) or args.split_ratio <= 0:
+        raise ValueError("Supply a positive finite split ratio")
+    optimizer = engine.Optimiser()
+    optimizer.set_rng_seed(args.seed)
+    previous = None
+    with Path("sweep-memberships.tsv").open("w", encoding="utf-8", newline="") as cells, \
+         Path("sweep.tsv").open("w", encoding="utf-8", newline="") as trace:
+        members = csv.writer(cells, delimiter="\t", lineterminator="\n")
+        summary = csv.writer(trace, delimiter="\t", lineterminator="\n")
+        members.writerow(["resolution", "obs_id", "cluster"])
+        summary.writerow(["resolution", "n_clusters", "size_0", "size_1", "ratio", "qualified"])
+        for resolution in resolutions:
+            partition = engine.CPMVertexPartition(graph, initial_membership=previous, weights=weights,
+                                                  resolution_parameter=resolution)
+            optimizer.optimise_partition(partition)
+            previous = partition.membership
+            counts = Counter(previous)
+            ratio = counts[0] / counts[1] if counts[1] else None
+            qualified = ratio is not None and ratio < args.split_ratio
+            summary.writerow([resolution, len(counts), counts[0], counts[1], ratio, int(qualified)])
+            members.writerows((resolution, cell, label) for cell, label in zip(ids, previous))
+            if qualified:
+                session["selected_resolution"] = resolution
+                return partition
+    raise ValueError("No resolution met the strict cluster size-ratio cutoff. Inspect sweep.tsv and sweep-memberships.tsv, then revise the range or report that no split qualified.")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--method", choices=PINS, required=True)
@@ -85,6 +118,9 @@ def main():
     parser.add_argument("--neighbors", type=int, default=15)
     parser.add_argument("--components", type=int, default=2)
     parser.add_argument("--resolution", type=float, default=1.0)
+    parser.add_argument("--objective", choices=("rb", "cpm"), default="rb")
+    parser.add_argument("--resolution-sweep")
+    parser.add_argument("--split-ratio", type=float)
     parser.add_argument("--min-dist", type=float, default=0.1)
     parser.add_argument("--seed", type=int, default=1)
     args = parser.parse_args()
@@ -147,8 +183,12 @@ def main():
         graph = igraph.Graph(n=len(ids), edges=ordered, directed=False)
         weights = [edges[e] for e in ordered]
         if args.method == "leiden":
-            partition = engine.find_partition(graph, engine.RBConfigurationVertexPartition,
-                weights=weights, resolution_parameter=args.resolution, seed=args.seed, n_iterations=2)
+            if args.resolution_sweep is not None:
+                partition = cpm_sweep(engine, graph, weights, ids, args, session)
+            else:
+                objective = engine.CPMVertexPartition if args.objective == "cpm" else engine.RBConfigurationVertexPartition
+                partition = engine.find_partition(graph, objective, weights=weights,
+                    resolution_parameter=args.resolution, seed=args.seed, n_iterations=2)
         else:
             igraph.set_random_number_generator(random.Random(args.seed))
             partition = graph.community_multilevel(weights=weights, resolution=args.resolution)

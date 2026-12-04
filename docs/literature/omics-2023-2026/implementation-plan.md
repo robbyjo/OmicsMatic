@@ -1,3 +1,17 @@
+# Leiden, Louvain and the Leiden Open Variation Database
+
+250 papers · 235 validated tool families (46 native, 189 upstream) · 2,455 reviewed uses · 332 pending uses · 215 missing labels.
+
+Leiden now supports Constant Potts Model partitions and a warm-started resolution sweep. All 3,500 assignments matched the atlas authors’ function on a public 700-cell blood graph.
+
+**Warnings and required actions**
+
+Check the graph, objective and resolution reported for each study. The chick study gives conflicting Leiden and Louvain attributions. LOVD is a variant database with two distinct curation uses.
+
+[Command and comparison results](../../community-clustering.md)
+
+---
+
 # Classic Visium tissue selections and biopsy barcodes
 
 250 papers · 235 validated tool families (46 native, 189 upstream) · 2,414 reviewed uses · 374 pending uses · 214 missing labels.
@@ -1068,6 +1082,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 
 | Tool | Papers | Current implementation | Scope and remaining work |
 | --- | ---: | --- | --- |
+| LOVD | 2 | missing | Historical APC database merging and JAG1 control ascertainment need the original exports and curation records. No LOVD workflow has been validated. |
 | BD FACSDiva | 17 | native-subset-validated | Native Java reads saved FACSDiva tube populations and replays a selected hierarchy of linear scatter gates from FCS. The optional CytoML operation recomputes the complete supported tube gate tree and reports discrepancies with saved counts. |
 | GenomicAlignments | 1 | upstream-adapter-validated | Compared per-gene counts and pausing indices with the released function on a deposited Pol II CTD track. Donor averaging, expression selection and downstream tests remain separate. |
 | MAJIQ-CAT | 1 | missing | The historical gene list and portal export require separate validation. An automated request for each grouped TSV returned an HTML challenge page. |
@@ -1100,7 +1115,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | Harmony-PyTorch | 1 | missing | P093 describes an optional GPU-enabled joint embedding and kNN classifier. This historical implementation and classifier remain pending. |
 | MACS | 32 | native-subset-validated | Native track-peaks supplied-score threshold/gap/span and plateau-summit subset, checked against 129 actual MACS3 3.1.0 bdgpeakcall runs for positive float32 cutoffs. Explicit reference/missing/precision choices, 64-bit native bounds and actionable warnings. Alignment-based callpeak failed on Windows; HMMRATAC is unavailable. No background/PQ scoring, full old-version, zero/signed-summit or whole-pipeline equivalence |
 | GATK | 30 | upstream-adapter-validated | Official hash-pinned GATK 4.7.0.0 HaplotypeCaller with explicit uniform ploidy and Java kernels, CombineGVCFs, GenotypeGVCFs and typed SNP/indel VariantFiltration. Native exact FASTA metadata helper, strict BAM/read-group/reference/gVCF contracts, preserved sites/genotypes/prior filters and explicit missing-annotation policy. Legacy realignment, Mutect2/somatic, BQSR/VQSR, capture/ALT pipelines and old-version parity remain open |
-| Leiden | 27 | upstream-adapter-validated | leidenalg 0.12.0 RB configuration partition on explicit weighted union kNN or supplied undirected nodes/edges; seeded real fixtures, original weights and isolates validated |
+| Leiden | 24 | upstream-adapter-validated | leidenalg 0.12.0 RB configuration partition on explicit weighted union kNN or supplied undirected nodes/edges; seeded real fixtures, original weights and isolates validated. Supports single-resolution CPM and seeded, warm-started CPM sweeps with explicit supplied graph and strict size-ratio cutoff. |
 | BCFtools | 27 | upstream-adapter-validated | BCFtools/HTSlib 1.24 mpileup/multiallelic calling with explicit uniform ploidy, reference normalization/allele splitting, QUAL soft filters, sample selection with allele-count updates, and stats. Known diploid/haploid SNV calls and genotype/allele fixtures validated. No inferred pool/mosaic/sex model or full old-version parity |
 | coloc | 27 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |
 | clusterProfiler | 25 | upstream-adapter-validated | Original clusterProfiler4.20.3 supplied-set enricher ORA and GSEA through enrichit0.2.6,explicit multilevel/permute/sample,null/tail/seed/universe/query and complete-family rules. Native Java score/log-hypergeometric/adjustment and original identity/count/leading-edge audits;raw RDS,original values and all omissions retained. Storey q-values are not BH values. No enrichGO/online annotation,old-version or whole-paper parity. See ENRICHMENT_WORKFLOWS.md |
