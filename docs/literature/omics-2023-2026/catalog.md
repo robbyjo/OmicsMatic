@@ -1,3 +1,17 @@
+# Copy-number inference from nucleus expression
+
+250 papers · 270 validated tool families (55 native, 215 upstream) · 2,731 reviewed observations · 98 pending observations · 196 missing labels.
+
+Two original package versions reproduced the fitted expression profiles and six-state calls of independent runs on public human tumour data.
+
+**Warnings and required actions**
+
+Choose the study's version and reference groups. Legacy Bayesian filtering needs a compatible R runtime.
+
+[Command and comparison results](../../infercnv.md)
+
+---
+
 # Cytoscape network methods in five human studies
 
 250 papers · 269 validated tool families (55 native, 214 upstream) · 2,731 reviewed observations · 98 pending observations · 197 missing labels.

@@ -1,3 +1,17 @@
+# Copy-number inference from nucleus expression
+
+250 papers · 270 validated tool families (55 native, 215 upstream) · 2,731 reviewed observations · 98 pending observations · 196 missing labels.
+
+Two original package versions reproduced the fitted expression profiles and six-state calls of independent runs on public human tumour data.
+
+**Warnings and required actions**
+
+Choose the study's version and reference groups. Legacy Bayesian filtering needs a compatible R runtime.
+
+[Command and comparison results](../../infercnv.md)
+
+---
+
 # Cytoscape network methods in five human studies
 
 250 papers · 269 validated tool families (55 native, 214 upstream) · 2,731 reviewed observations · 98 pending observations · 197 missing labels.
@@ -1965,7 +1979,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | NanoSeq | 2 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
 | ggtree | 2 | missing | Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending. |
 | MetaBAT2 | 2 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
-| inferCNV | 2 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
+| inferCNV | 2 | upstream-adapter-validated | Original inferCNV 1.3.3 and 1.14.2 expression-derived copy-number profiles from annotated gene-by-cell counts, including named-reference and all-cell baselines, six-state HMM calls and version-compatible Bayesian filtering. |
 | SnapATAC2 | 2 | missing | No validated equivalent workflow identified in the current source inventory. |
 | Cicero | 2 | upstream-adapter-validated | Separate development original Cicero-Monocle3 1.3.9 co-accessibility workflow from explicit raw counts, prepared coordinates and genome lengths: aggregation, distance calibration, complete glasso models/connections and native axes/counts/nearest/covariance/penalty/reconciliation audits. Java-only supplied-prediction reuse applies explicit coordinate/overlap/endpoint choices and accessibility membership without a gene-expression filter or score repair. Original NA, window dispositions and WI asymmetry remain visible. No historical paper environment, author-specific shuffle/filter direction, TSS annotation, CCAN, gene activity or biological calibration is inferred. Read CICERO_COACCESSIBILITY_DEVELOPMENT.md and CICERO_PREDICTION_SUBSET_DEVELOPMENT.md. |
 | CIBERSORT | 2 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
