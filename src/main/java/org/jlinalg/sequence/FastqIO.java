@@ -66,10 +66,15 @@ public final class FastqIO {
         private long record;
 
         public Reader(Path file) throws IOException {
+            this(file, file.toString().toLowerCase(java.util.Locale.ROOT).endsWith(".gz"));
+        }
+
+        /** Read a stream with caller-specified compression, independently of its name. */
+        public Reader(Path file, boolean gzip) throws IOException {
             this.file = file;
             InputStream raw = Files.newInputStream(file);
             try {
-                InputStream decoded = file.toString().toLowerCase(java.util.Locale.ROOT).endsWith(".gz") ? new GZIPInputStream(raw) : raw;
+                InputStream decoded = gzip ? new GZIPInputStream(raw) : raw;
                 input = new BufferedReader(new InputStreamReader(decoded, StandardCharsets.UTF_8.newDecoder()
                     .onMalformedInput(CodingErrorAction.REPORT).onUnmappableCharacter(CodingErrorAction.REPORT)));
             } catch (IOException | RuntimeException failure) { raw.close(); throw failure; }

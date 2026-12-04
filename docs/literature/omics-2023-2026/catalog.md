@@ -1,3 +1,17 @@
+# Strobealign short-read mapping in human mucin and complex-locus studies
+
+250 papers · 250 validated tool families (49 native, 201 upstream) · 2,597 reviewed observations · 198 pending observations · 203 missing labels.
+
+Original Strobealign 0.11.0 and 0.13.0 short-read alignment, with separate Locityper background and target mapping profiles and native SAM flag counts.
+
+**Warnings and required actions**
+
+Use already-recruited reads for the Locityper profiles. Supply the study-matched executable, panel and mean read length. A missing or mismatched mapper skips analysis.
+
+[Command and comparison results](../../strobealign.md)
+
+---
+
 # Guppy basecalling in five studies and native read-quality selection
 
 250 papers · 249 validated tool families (49 native, 200 upstream) · 2,595 reviewed observations · 200 pending observations · 204 missing labels.
@@ -5897,7 +5911,7 @@ American Journal of Human Genetics · 2024-07-10 · [DOI](https://doi.org/10.101
 | SAMtools | SAMtools was named as a dependency of Locityper for MUC5AC and MUC5B genotyping. | Material and methods / Genotyping of MUC5AC haplogroups in 1KG populations using Locityper |
 | seqtk | Extracted locus sequences from phased genome assemblies after minimap2 alignment to CHM13 and rustybam coordinate identification, for subsequent multiple alignment and phylogenetic analyses. | Material and methods / Sequence extractions and phylogenetic analyses |
 | STREME | Detected H3-associated k-mers in intronic MUC5AC VNTR sequences with STREME from MEME Suite 5.5.4. | Material and methods / NHP allele alignments and intronic VNTR analysis |
-| Strobealign | Short-read DNA mapping. | Material and methods / Genotyping of MUC5AC haplogroups in 1KG populations using Locityper |
+| Strobealign | Strobealign 0.11.0 was the short-read mapper in Locityper 0.10.9 for MUC5AC and MUC5B haplogroup genotyping. The study built a panel of 198 haplotypes from 99 diploid genomes. Locityper used the alignments to infer genotypes. | Material and methods / Genotyping of MUC5AC haplogroups in 1KG populations using Locityper |
 | SuSiE | Bayesian fine-mapping and credible sets. | Material and methods / Long-read sequence assembly and QC |
 | Verkko | The mucin study used six previously generated Primate T2T assemblies built with Verkko 2.0 from HiFi and ultra-long nanopore reads. These assemblies supplied sequence for comparison of the mucin region. | Material and methods / Long-read sequence assembly and QC |
 | Yak | K-mer-based haplotype separation error evaluation. | Material and methods / Long-read sequence assembly and QC |
@@ -6061,7 +6075,7 @@ Nature Genetics · 2025-10-17 · [DOI](https://doi.org/10.1038/s41588-025-02362-
 | minimap2 | Used minimap2 for long-read mapping within Locityper WGS preprocessing against a predefined background region for insert-size, error-profile and read-depth modeling. | Methods / WGS dataset preprocessing |
 | SAMtools | The authors reported SAMtools among the dependencies used in their Locityper evaluations. | Methods / Benchmarking Locityper |
 | Sniffles | Generated phased structural variants with Sniffles 2.4 from HiFi reads haplotagged after WhatsHap phasing, for comparison with Locityper and a Sniffles-plus-DeepVariant call set. | Results / Locityper accurately genotypes challenging loci / Locityper outperforms variant calling pipelines |
-| Strobealign | Short-read DNA mapping. | Methods / WGS dataset preprocessing |
+| Strobealign | Locityper 0.18.0 used Strobealign 0.13.0 to map recruited short reads for background modeling and to align recruited read ends to target haplotypes. Locityper used edit distance and read length for subsequent alignment filtering and genotype likelihoods. Long reads used Minimap2. | Methods / WGS dataset preprocessing |
 | WhatsHap | Read-based haplotype phasing. | Methods / Benchmarking Locityper |
 
 XML SHA-256: `3424ff42c2a02975a58df7a566c74b39db78eecd4b194f35ce75c4ed4c3a450b`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).

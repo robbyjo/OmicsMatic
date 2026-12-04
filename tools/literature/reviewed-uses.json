@@ -48755,6 +48755,40 @@
         "record": "docs/literature/guppy-studies/SOURCE-ROLES.json",
         "attribution": "study methods"
       }
+    },
+    {
+      "pmcid": "PMC11344006",
+      "doi": "10.1016/j.ajhg.2024.06.007",
+      "tool_id": "strobealign",
+      "analysis_role": "Short-read mapping for mucin haplogroup genotyping",
+      "use_summary": "Strobealign 0.11.0 was the short-read mapper in Locityper 0.10.9 for MUC5AC and MUC5B haplogroup genotyping. The study built a panel of 198 haplotypes from 99 diploid genomes. Locityper used the alignments to infer genotypes.",
+      "implementation_scope_note": "The independent mapping comparison uses public HG00096 reads and later deposited panels. The study’s original 198-haplotype panel and controlled All of Us analysis remain unverified.",
+      "evidence_paragraph_sha256": "33b3ab9ba6d9b12b141d88dd97c2d2d4ee1eb5462be7498393e47fbd3935561c",
+      "evidence_paragraph_index": 11,
+      "evidence_section": "Material and methods / Genotyping of MUC5AC haplogroups in 1KG populations using Locityper",
+      "matched_text": "strobealign",
+      "version_reported_near_name": "0.11.0",
+      "source_role_qualification": {
+        "record": "docs/literature/strobealign-studies/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      }
+    },
+    {
+      "pmcid": "PMC12597825",
+      "doi": "10.1038/s41588-025-02362-4",
+      "tool_id": "strobealign",
+      "analysis_role": "Background and per-haplotype short-read alignment",
+      "use_summary": "Locityper 0.18.0 used Strobealign 0.13.0 to map recruited short reads for background modeling and to align recruited read ends to target haplotypes. Locityper used edit distance and read length for subsequent alignment filtering and genotype likelihoods. Long reads used Minimap2.",
+      "implementation_scope_note": "Java exposes the two short-read mapping stages. Background profiling, probabilistic read filtering and genotyping are separate Locityper operations.",
+      "evidence_paragraph_sha256": "b2158560e6e6af15ce8dbb37d957c319b9b93a1e0d8ce7e71f6d0f4664961b0c",
+      "evidence_paragraph_index": 43,
+      "evidence_section": "Methods / WGS dataset preprocessing",
+      "matched_text": "Strobealign",
+      "version_reported_near_name": "0.13.0",
+      "source_role_qualification": {
+        "record": "docs/literature/strobealign-studies/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      }
     }
   ]
 }

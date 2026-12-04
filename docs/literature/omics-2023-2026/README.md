@@ -1,3 +1,17 @@
+# Strobealign short-read mapping in human mucin and complex-locus studies
+
+250 papers · 250 validated tool families (49 native, 201 upstream) · 2,597 reviewed observations · 198 pending observations · 203 missing labels.
+
+Original Strobealign 0.11.0 and 0.13.0 short-read alignment, with separate Locityper background and target mapping profiles and native SAM flag counts.
+
+**Warnings and required actions**
+
+Use already-recruited reads for the Locityper profiles. Supply the study-matched executable, panel and mean read length. A missing or mismatched mapper skips analysis.
+
+[Command and comparison results](../../strobealign.md)
+
+---
+
 # Guppy basecalling in five studies and native read-quality selection
 
 250 papers · 249 validated tool families (49 native, 200 upstream) · 2,595 reviewed observations · 200 pending observations · 204 missing labels.

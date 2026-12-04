@@ -1,0 +1,63 @@
+{
+  "checked_papers": 250,
+  "roles": {
+    "strobealign": {
+      "P235": {
+        "pmcid": "PMC11344006",
+        "doi": "10.1016/j.ajhg.2024.06.007",
+        "xml_sha256": "20c83444997cdaf2df0fa3c4774c3ff01f898ece45ec04463618a0ec5268ffe1",
+        "role": "Short-read mapping for mucin haplogroup genotyping",
+        "use_summary": "Strobealign 0.11.0 was the short-read mapper in Locityper 0.10.9 for MUC5AC and MUC5B haplogroup genotyping. The study built a panel of 198 haplotypes from 99 diploid genomes. Locityper used the alignments to infer genotypes.",
+        "scope": "The independent mapping comparison uses public HG00096 reads and later deposited panels. The study’s original 198-haplotype panel and controlled All of Us analysis remain unverified.",
+        "version_reported": "0.11.0",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 11,
+            "section": "Material and methods / Genotyping of MUC5AC haplogroups in 1KG populations using Locityper",
+            "paragraph_sha256": "33b3ab9ba6d9b12b141d88dd97c2d2d4ee1eb5462be7498393e47fbd3935561c",
+            "matched_text": "strobealign"
+          }
+        ]
+      },
+      "P247": {
+        "pmcid": "PMC12597825",
+        "doi": "10.1038/s41588-025-02362-4",
+        "xml_sha256": "3424ff42c2a02975a58df7a566c74b39db78eecd4b194f35ce75c4ed4c3a450b",
+        "role": "Background and per-haplotype short-read alignment",
+        "use_summary": "Locityper 0.18.0 used Strobealign 0.13.0 to map recruited short reads for background modeling and to align recruited read ends to target haplotypes. Locityper used edit distance and read length for subsequent alignment filtering and genotype likelihoods. Long reads used Minimap2.",
+        "scope": "Java exposes the two short-read mapping stages. Background profiling, probabilistic read filtering and genotyping are separate Locityper operations.",
+        "version_reported": "0.13.0",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 43,
+            "section": "Methods / WGS dataset preprocessing",
+            "paragraph_sha256": "b2158560e6e6af15ce8dbb37d957c319b9b93a1e0d8ce7e71f6d0f4664961b0c",
+            "matched_text": "Strobealign"
+          },
+          {
+            "paragraph_index": 52,
+            "section": "Methods / Genotype likelihood / Read location probabilities",
+            "paragraph_sha256": "28665859dfd72d03b66bec204e75d49c34b42489ba2e0ce5e04eb65f2dacaf8b",
+            "matched_text": "Strobealign"
+          },
+          {
+            "paragraph_index": 86,
+            "section": "Methods / Benchmarking Locityper",
+            "paragraph_sha256": "2bfdfdc2a5c9cdf4fb33b69f8f82c684fe313a448b8cdac132df7fff13c81102",
+            "matched_text": "Strobealign"
+          }
+        ]
+      }
+    }
+  },
+  "benchmark_sample": {
+    "sample": "HG00096",
+    "source_paper": "P235",
+    "supplement": "Table S2",
+    "worksheet_row": 10,
+    "observation": "The authors list HG00096 among their HGSVC assembly samples. The technical comparison uses publicly released short reads from the same participant.",
+    "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11344006.1/mmc2.xlsx",
+    "sha256": "e3a9d79048b01e3f5bc252115cec1c1d27d29323e602338891529dcc61ce5aee",
+    "gcs_generation": "1796319143836554"
+  }
+}

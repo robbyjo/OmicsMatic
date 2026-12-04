@@ -95743,18 +95743,23 @@
       {
         "tool_id": "strobealign",
         "tool": "Strobealign",
-        "analysis_role": "Short-read DNA mapping",
+        "analysis_role": "Short-read mapping for mucin haplogroup genotyping",
         "evidence_section": "Material and methods / Genotyping of MUC5AC haplogroups in 1KG populations using Locityper",
         "evidence_paragraph_index": 11,
         "matched_text": "strobealign",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "0.11.0",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "33b3ab9ba6d9b12b141d88dd97c2d2d4ee1eb5462be7498393e47fbd3935561c",
-        "use_summary": "Short-read DNA mapping.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11344006/ (section: Material and methods / Genotyping of MUC5AC haplogroups in 1KG populations using Locityper)"
+        "use_summary": "Strobealign 0.11.0 was the short-read mapper in Locityper 0.10.9 for MUC5AC and MUC5B haplogroup genotyping. The study built a panel of 198 haplotypes from 99 diploid genomes. Locityper used the alignments to infer genotypes.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11344006/ (section: Material and methods / Genotyping of MUC5AC haplogroups in 1KG populations using Locityper)",
+        "implementation_scope_note": "The independent mapping comparison uses public HG00096 reads and later deposited panels. The study’s original 198-haplotype panel and controlled All of Us analysis remain unverified.",
+        "source_role_qualification": {
+          "record": "docs/literature/strobealign-studies/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "verkko",
@@ -98672,18 +98677,23 @@
       {
         "tool_id": "strobealign",
         "tool": "Strobealign",
-        "analysis_role": "Short-read DNA mapping",
+        "analysis_role": "Background and per-haplotype short-read alignment",
         "evidence_section": "Methods / WGS dataset preprocessing",
         "evidence_paragraph_index": 43,
         "matched_text": "Strobealign",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "0.13.0",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "b2158560e6e6af15ce8dbb37d957c319b9b93a1e0d8ce7e71f6d0f4664961b0c",
-        "use_summary": "Short-read DNA mapping.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597825/ (section: Methods / WGS dataset preprocessing)"
+        "use_summary": "Locityper 0.18.0 used Strobealign 0.13.0 to map recruited short reads for background modeling and to align recruited read ends to target haplotypes. Locityper used edit distance and read length for subsequent alignment filtering and genotype likelihoods. Long reads used Minimap2.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597825/ (section: Methods / WGS dataset preprocessing)",
+        "implementation_scope_note": "Java exposes the two short-read mapping stages. Background profiling, probabilistic read filtering and genotyping are separate Locityper operations.",
+        "source_role_qualification": {
+          "record": "docs/literature/strobealign-studies/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "whatshap",
