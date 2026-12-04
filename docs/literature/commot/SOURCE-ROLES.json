@@ -1,0 +1,73 @@
+{
+  "checked_papers": 250,
+  "roles": {
+    "commot": {
+      "P094": {
+        "pmcid": "PMC13649600",
+        "doi": "10.1038/s41588-026-02748-y",
+        "xml_sha256": "ebd1e6a9559b288607109df25a9ef952fa78b93f938a81cb3f954c7678a8af35",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 16,
+            "section": "Results / Cleft-related epithelial gene expression signature reveals pleiotropic enhancer–gene link",
+            "paragraph_sha256": "fabf85642084033229c6279e7f13534fc950638aa7339f95754e244ce56ad0e0",
+            "matched_text": "COMMOT"
+          },
+          {
+            "paragraph_index": 17,
+            "section": "Results / Peripheral neurons fine-tune the facial skeleton",
+            "paragraph_sha256": "9021e058ad03010bd94be7de6daf1e76670032a73fa586a185aaaadf5039690e",
+            "matched_text": "COMMOT"
+          },
+          {
+            "paragraph_index": 30,
+            "section": "Methods / Visium and Stereo-seq sample preparation and data analysis",
+            "paragraph_sha256": "ce20a8a20782741dc47d580a5b267b40dc16e3ad3865c0d8302c02e2f7b9eb55",
+            "matched_text": "COMMOT"
+          }
+        ],
+        "role": "Spatial ligand–receptor signaling and downstream pathway responses in the developing human face",
+        "use_summary": "Inferred intercellular signaling from spatial expression. The paper localized PDGF activity, ranked predicted neuronal recipients and pathways, and displayed NRG and PTN direction fields. Its downstream analysis used tradeSeq to rank pathway-associated genes.",
+        "scope": "The transport operation produces spot-level communication matrices and marginal totals. Reconstructing paper panels also requires section assignments, the cell-type overlays and direction-field calculations. Target-gene ranking additionally requires the authors’ downstream tradeSeq workflow.",
+        "version_reported": null,
+        "author_environment_version": "0.0.3",
+        "author_environment": "https://github.com/TBouderlique/human_face_development/blob/ea1a5fcc81495d889c3d4252f62d658ce53df0b2/spatial/commot.yml",
+        "stereo_solver": "https://github.com/TBouderlique/human_face_development/blob/ea1a5fcc81495d889c3d4252f62d658ce53df0b2/spatial/pipeline_commot/commot_stereoseq.py",
+        "preprocessing": "https://github.com/TBouderlique/human_face_development/blob/ea1a5fcc81495d889c3d4252f62d658ce53df0b2/spatial/stereoseq/01_preprocessing_for_commot.ipynb",
+        "visium_solver": "https://github.com/TBouderlique/human_face_development/blob/ea1a5fcc81495d889c3d4252f62d658ce53df0b2/spatial/pipeline_commot/commot_visium.py",
+        "downstream_genes": "https://github.com/TBouderlique/human_face_development/blob/ea1a5fcc81495d889c3d4252f62d658ce53df0b2/spatial/pipeline_commot/downstream_deg.py",
+        "overlay_batch": "https://github.com/TBouderlique/human_face_development/blob/ea1a5fcc81495d889c3d4252f62d658ce53df0b2/spatial/stereoseq/05_cmt_sig_overlaid_on_cts/run_multiple_pathways.sh",
+        "overlay_identifiers": "https://github.com/TBouderlique/human_face_development/blob/ea1a5fcc81495d889c3d4252f62d658ce53df0b2/spatial/stereoseq/05_cmt_sig_overlaid_on_cts/plt_commot_signals_overlaid_on_celltypes.py",
+        "public_processed_section": "https://adameykolab.hifo.meduniwien.ac.at/cellxgene/download/2026_Erickson_Gerstein_Galimullina/StereoSeq/C01939A4.h5ad"
+      },
+      "P100": {
+        "pmcid": "PMC12695644",
+        "doi": "10.1038/s41588-025-02407-8",
+        "xml_sha256": "26ab3e5a8e6387851333b9f42f11e590cd4d7f0e73ba15689752650febdd414e",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 51,
+            "section": "Methods / Computational analysis / Cell–cell interaction analysis",
+            "paragraph_sha256": "a992a81ea2fd378b07f207c60aa5f5c926c97987ccc775efe4c5c7c2925f4b13",
+            "matched_text": "COMMOT"
+          }
+        ],
+        "role": "Spatial communication inference in human liver Visium transcriptomes",
+        "use_summary": "Applied COMMOT 0.0.3 to spatial transcriptomic data from human liver with settings described as defaults. Single-cell population interactions in the same methods paragraph used CellPhoneDB separately.",
+        "scope": "Original Visium expression and coordinate files require access through the authors or OMIX. The paper and its deposited code leave the COMMOT radius, coordinate units, ligand–receptor list and expression filter unspecified.",
+        "version_reported": "0.0.3",
+        "code_repository": "https://github.com/OMIC-coding/Spatial_multiomics_analysis_MASLD/tree/85767ada483db0d326477b7b3d5d8d355426664b",
+        "code_release": "https://doi.org/10.5281/zenodo.17192831",
+        "code_review": {
+          "repository_files": 15,
+          "zenodo_files_matching_git_by_md5_and_size": 14,
+          "commot_source_calls_found": 0
+        },
+        "processed_visium": "https://ngdc.cncb.ac.cn/omix/release/OMIX010136",
+        "visium_accession": "OMIX010136-02",
+        "author_download_catalog": "https://db.genomics.cn/stomics/hmsma/download/",
+        "author_access_notice": "https://db.genomics.cn/stomics/assets/js/hmsma.popup.js"
+      }
+    }
+  }
+}
