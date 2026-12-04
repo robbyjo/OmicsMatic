@@ -4,6 +4,8 @@ The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJ
 
 The private ChimeraX 1.6.1 integration rendered the three deposited human LDL map–model pairs. Independent sampling matched the ChimeraX densities at all 12,767 protein Cα positions to within 1.03 × 10⁻⁵ map units. On a separate human MTTP prediction, the two PAE clustering profiles matched all 894 residue assignments. The authors’ original apoB prediction-error matrix and camera settings remain unavailable. Five papers name ChimeraX, including one that spells it “Chimera X.” [Command and warnings](../chimerax.md) · [Study comparisons](chimerax/QUALIFICATION.json) · [Public input and result recovery](chimerax/REFERENCE-GCS.json)
 
+ChimeraX cleanup recovered 764,755,968 bytes on Windows and 2,705,534,976 bytes on Linux. All eleven GCS objects passed generation-pinned readback. The private runtime loaded successfully after cleanup. [Cleanup receipt](chimerax/CLEANUP.json)
+
 MAJIQ-CAT now runs natively from the original public tissue event tables. Supplementary Table S12 yielded the exact 2,484-gene filter used by the AJHG neurological study. The implementation matched all 54,051 independent SQL flags. Fibroblasts had the lowest inadequate representation in all ten brain regions. Their reconstructed range was 4.97–13.77%, compared with the authors' 6–16%. All 30 numerical differences are retained. [Command and warnings](../majiq-cat.md) · [Paired figure estimates](majiq-cat/FIGURE-S10.tsv) · [Recovery](majiq-cat/REFERENCE-GCS.json)
 
 MAJIQ-CAT cleanup recovered 764,264,448 bytes on Windows and 819,572,736 bytes on Linux. Seven GCS generations passed full readback, and the private MAJIQ and VOILA executables ran after cleanup. [Cleanup receipt](majiq-cat/CLEANUP.json)
