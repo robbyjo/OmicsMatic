@@ -32,6 +32,18 @@ With `within-ancestry`, supply **all tested cell types and genes for each ancest
 
 ## Validation and access limits
 
+**Brain study — model selection differs from the published gene lists.** OmicsMatic evaluated 1,101,534 gene-model pairs across 94 deposited models. An independent R calculation agreed with every Java selection in both FDR modes. Ancestry-wide BH selected 219,410 pairs. Tables S7–S9 list 211,098 pairs, of which 211,080 appeared in the Java selection. Of the 8,330 additional Java selections, 8,250 belong to three oligodendrocyte precursor cell (OPC) models absent from the gene-level tables. Another 18 pairs appeared only in the publication. To check a specific result, look up its ancestry, model and gene ID in `paper-gene-comparison.tsv.gz`. Use the published tables when reporting the authors’ gene lists. [Study and supplements](https://doi.org/10.1038/s41586-026-10836-6) · [Comparison archive and restore commands](literature/predictdb/REFERENCE-GCS.json)
+
+All 211,098 listed pairs had matching predictor counts. Their displayed q values agreed with the deposited per-model values to within 5 × 10⁻⁸, and 2,597 exceeded 0.05. Recomputing q across an ancestry uses a different set of tests. Protein-coding status also affects how the tables compare. For example, the European endothelial list has 422 entries, of which 392 are protein-coding, exactly the 392 reported in Table S4. Restricting the published lists to coding genes recovered the summary count for 25 of the 94 models. [Counts for each model](literature/predictdb/MODEL-COUNTS.tsv)
+
+Figure 1b groups European-ancestry protein-coding genes by the cell-type hierarchy. The reconstruction applied that restriction after FDR adjustment and counted distinct genes within each level. The subclass count shows the largest difference. For category comparisons, `figure1b-comparison.tsv` records ties for highest R² separately. The original donor-level model fits remain open. Retraining requires paired PsychAD genotypes, expression and covariates. Consult the AD Knowledge Portal for access to the single-nucleus data. [Model deposit](https://doi.org/10.5281/zenodo.17435917) · [AD Knowledge Portal](https://doi.org/10.7303/9618136)
+
+| EUR hierarchy level | Ancestry-wide BH | Published gene lists (S7–S9) | Published Figure 1b |
+| --- | ---: | ---: | ---: |
+| Class | 11,030 | 10,901 | 11,021 |
+| Subclass | 9,679 | 9,670 | 11,052 |
+| Pseudobulk (snBulk) | 8,966 | 8,959 | 8,959 |
+
 On the public GEUVADIS control, OmicsMatic and a direct call to the original v7 trainer produced byte-identical model summaries, weights, covariances and sample/seed records for 445 matched donors. USP14 retained 29 predictors and THOC1 retained four. Independent calculation from the dosage matrix agreed for all 445 covariance entries, with maximum absolute difference 5.00 × 10⁻¹⁶. The control used 295 chromosome 18 variants and the two genes' deposited TSSs. Validation ran with R 4.6.2 and glmnet 5.0. The valve paper reports R 4.1. [GEUVADIS input release](https://github.com/broadinstitute/tensorqtl/tree/0c4db65a0cdc47f3b824ae530b89d270ef5e0096/example/data)
 
 **The original aortic-valve training analysis requires approved cohort data.** The paper analyzed 484 valve donors. Its public Supplementary Table 9 lists 192 significant association results from 10,574 genes tested. Applying the paper’s additional colocalization threshold (PP4 > 0.75) recovers its 66 prioritized genes. The underlying valve RNA data are controlled under dbGaP accession phs003541.v1.p1, and individual Quebec cohort genotype data require approved access from the investigators. [Original cohort and access requirements](https://doi.org/10.1038/s41467-024-46639-4)

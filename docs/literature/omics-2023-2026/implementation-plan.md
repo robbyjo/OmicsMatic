@@ -1,3 +1,17 @@
+# PredictDB training and brain-model selection
+
+250 papers · 265 validated tool families (53 native, 212 upstream) · 2,630 reviewed observations · 182 pending observations · 196 missing labels.
+
+Original PredictDB v7 nested-CV elastic-net training, TSS-centered windows, covariance and selected SQLite export. Native Java model selection applies ancestry-wide BH or deposited q values to original PredictDB performance tables.
+
+**Warnings and required actions**
+
+Supply the complete correction family when recomputing FDR. Inspect gene-level discrepancies with the published brain tables. Retraining the 484-donor valve cohort requires approved access to its paired genotype, expression and covariate data.
+
+[Command and comparison results](../../predictdb.md)
+
+---
+
 # ChimeraX visualization and PAE domain analysis
 
 250 papers · 264 validated tool families (53 native, 211 upstream) · 2,630 reviewed observations · 182 pending observations · 197 missing labels.
@@ -1530,6 +1544,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 
 | Tool | Papers | Current implementation | Scope and remaining work |
 | --- | ---: | --- | --- |
+| PredictDB | 2 | upstream-adapter-validated | Original PredictDB v7 nested-CV elastic-net training, TSS-centered windows, covariance and selected SQLite export. Native Java model selection applies ancestry-wide BH or deposited q values to original PredictDB performance tables. |
 | crumblr | 2 | native-subset-validated | Native historical and modern centered log ratios, precision weights and variance stabilization, with upstream weighted models and covariate-adjusted age trends. |
 | dreamlet | 5 | upstream-adapter-validated | Sample-by-cell-type count aggregation, precision-weighted differential models, Pearson residuals, variance fractions and native fixed-effect meta-analysis of study coefficients. |
 | ProteinProphet | 1 | upstream-adapter-validated | Original ProteinProphet infers protein groups from fitted peptide models and supports sequential and razor filtering. |

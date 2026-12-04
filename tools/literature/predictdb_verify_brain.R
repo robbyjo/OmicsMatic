@@ -6,7 +6,7 @@ list <- fread("all-models.tsv")
 source <- rbindlist(lapply(seq_len(nrow(list)), function(i) {
     db <- dbConnect(SQLite(), paste0("file:", list$database[i], "?mode=ro"),flags=SQLITE_RO)
     on.exit(dbDisconnect(db))
-    tab <- as.data.table(dbGetQuery(db, "SELECT gene,n_snps_in_model AS snps,[pred.perf.R2] AS r2,[pred.perf.pval] AS p,[pred.perf.qval] AS q FROM extra"))
+    tab <- as.data.table(dbGetQuery(db, "SELECT e.gene,e.n_snps_in_model AS snps,e.[pred.perf.R2] AS r2,e.[pred.perf.pval] AS p,e.[pred.perf.qval] AS q,f.gene_type FROM extra e LEFT JOIN extra_full f ON f.gene=e.gene"))
     tab[, ancestry := list$ancestry[i]]
     tab[, model := list$model[i]]
     tab
@@ -42,7 +42,9 @@ comparison[, stored_selected := !is.na(deposited_decision) & deposited_decision=
 by_model <- comparison[,.(database_rows=sum(!is.na(independent_decision)),published=sum(published),
                           native=sum(native_selected),native_and_published=sum(native_selected & published),
                           native_only=sum(native_selected & !published),publication_only=sum(!native_selected & published),
-                          stored=sum(stored_selected),stored_and_published=sum(stored_selected & published)),by=.(ancestry,model)]
+                          stored=sum(stored_selected),stored_and_published=sum(stored_selected & published),
+                          published_coding=sum(published & gene_type=="protein_coding",na.rm=TRUE),
+                          native_coding=sum(native_selected & gene_type=="protein_coding",na.rm=TRUE)),by=.(ancestry,model)]
 
 fwrite(comparison,"paper-gene-comparison.tsv.gz",sep="\t",na="NA",compress="gzip")
 controls <- fromJSON("paper-controls.json",simplifyVector=FALSE)
@@ -53,12 +55,30 @@ by_model[, summary_minus_gene_table := summary_table_genes-published]
 fwrite(by_model,"paper-model-comparison.tsv",sep="\t")
 counts_match <- by_model$published == by_model$summary_table_genes
 level <- function(model) sub("-.*","",model)
-eur <- comparison[ancestry=="EUR" & native_selected,.(genes=uniqueN(gene)),by=.(level=level(model))]
-pub_eur <- comparison[ancestry=="EUR" & published,.(genes=uniqueN(gene)),by=.(level=level(model))]
-published_fig <- fread(text=controls$figure_data[["Fig1B.csv"]])
-published_fig[, genes:=SharedGenes+BestGeneR2+UniqueGenes]
-fwrite(merge(merge(eur,pub_eur,by="level",suffixes=c("_native","_paper_table")),
-             published_fig[,.(level=YAxis_Label,figure_genes=genes)],by="level",all=TRUE),"figure1b-comparison.tsv",sep="\t")
+# Supplementary Table S10 specifies coding genes for the hierarchy in Fig. 1b.
+# Calculate BH on the complete tested family before restricting the reported hierarchy.
+figure <- fread(text=controls$figure_data[["Fig1B.csv"]])
+figure[, figure_genes:=SharedGenes+BestGeneR2+UniqueGenes]
+setnames(figure,"YAxis_Label","level")
+summarize_level <- function(x) {
+    group <- x[,.(best_r2=max(r2)),by=.(gene,level=level(model))]
+    group[,`:=`(levels=.N,highest=max(best_r2)),by=gene]
+    group[,n_highest:=sum(best_r2==highest),by=gene]
+    group[,.(genes=.N,unique_genes=sum(levels==1),best_shared_genes=sum(levels>1 & best_r2==highest & n_highest==1),
+             tied_for_best=sum(levels>1 & best_r2==highest & n_highest>1),other_shared_genes=sum(best_r2<highest)),by=level]
+}
+figure_rows <- rbindlist(lapply(c("native","published"),function(selection) {
+    keep <- if (selection=="native") comparison$native_selected else comparison$published
+    selected <- comparison[ancestry=="EUR" & keep]
+    # Workbook precision is the appropriate ranking basis for the published-table reconstruction.
+    if (selection=="published") selected[,r2:=paper_r2]
+    all_genes <- selected[,.(all_gene_types=uniqueN(gene)),by=.(level=level(model))]
+    coding <- summarize_level(selected[gene_type=="protein_coding"])
+    out <- merge(merge(coding,all_genes,by="level"),figure,by="level",all=TRUE)
+    out[, source:=selection]
+    out
+}))
+fwrite(figure_rows,"figure1b-comparison.tsv",sep="\t")
 summary <- comparison[,.(database_rows=sum(!is.na(independent_decision)),published=sum(published),
                          native=sum(native_selected),shared=sum(native_selected & published),
                          native_only=sum(native_selected & !published),publication_only=sum(!native_selected & published),
@@ -70,7 +90,13 @@ metric_comparison <- paired[,.(rows=.N, snp_counts_equal=sum(snps==paper_snps,na
                               max_absolute_ancestry_q_difference=max(abs(adjusted-paper_q),na.rm=TRUE),
                               max_absolute_deposited_q_difference=max(abs(q-paper_q),na.rm=TRUE)),by=ancestry]
 result <- list(models=nrow(list),database_rows=nrow(source),published_gene_model_pairs=nrow(published),
-               matching_S4_S6_and_S7_S9_model_counts=sum(counts_match),model_counts_compared=nrow(by_model),
+               matching_S4_S6_and_all_S7_S9_counts=sum(counts_match),
+               matching_S4_S6_and_coding_S7_S9_counts=sum(by_model$published_coding==by_model$summary_table_genes),
+               matching_S4_S6_and_native_coding_counts=sum(by_model$native_coding==by_model$summary_table_genes),
+               model_counts_compared=nrow(by_model),published_rows_missing_deposited_biotype=sum(comparison$published & is.na(comparison$gene_type)),
+               published_rows_with_displayed_q_above_0_05=sum(published$q>.05),
+               published_rows_with_r2_below_0_01=sum(published$r2<.01),
+               published_rows_with_zero_predictors=sum(published$snps<=0),
                native_decisions_match_independent_R_both_modes=TRUE,
                by_ancestry=summary,publication_metrics_by_ancestry=metric_comparison)
 # The CLI emits manifest order. Compute the scalar independently using aligned keys.

@@ -1,3 +1,17 @@
+# PredictDB training and brain-model selection
+
+250 papers · 265 validated tool families (53 native, 212 upstream) · 2,630 reviewed observations · 182 pending observations · 196 missing labels.
+
+Original PredictDB v7 nested-CV elastic-net training, TSS-centered windows, covariance and selected SQLite export. Native Java model selection applies ancestry-wide BH or deposited q values to original PredictDB performance tables.
+
+**Warnings and required actions**
+
+Supply the complete correction family when recomputing FDR. Inspect gene-level discrepancies with the published brain tables. Retraining the 484-donor valve cohort requires approved access to its paired genotype, expression and covariate data.
+
+[Command and comparison results](../../predictdb.md)
+
+---
+
 # ChimeraX visualization and PAE domain analysis
 
 250 papers · 264 validated tool families (53 native, 211 upstream) · 2,630 reviewed observations · 182 pending observations · 197 missing labels.
@@ -1893,6 +1907,7 @@ Nature · 2026-09-23 · [DOI](https://doi.org/10.1038/s41586-026-10836-6) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| PredictDB | Used PredictDB cross-validation metrics to select genetically imputable genes by ancestry, pooling cell types for FDR adjustment. | Methods / Training of snTIMs / Genotype and gene expression quality control for TIM training / Training of cell-type-specific PrediXcan models |
 | dreamlet | Aggregated nuclei by individual and cell type and fitted precision-weighted expression models to obtain Pearson residuals for transcriptome-wide association analyses. | Methods / Training of snTIMs / Genotype and gene expression quality control for TIM training / Gene expression quality control |
 | FastQTL | Permutation-based molecular QTL mapping. | Methods / Training of snTIMs / Genotype and gene expression quality control for TIM training / Gene expression quality control |
 | FUMA | Used FUMA SNP2GENE/MAGMA to define previously known gene-trait associations alongside bulk DLPFC S-TWAS. The known set is their union after FDR correction across traits. Set gene type to all, custom MHC coordinates 28477797–33448354 and symmetric 50 kb windows after GRCh37 liftover. | Methods / Enrichment of novel genes |
@@ -3029,6 +3044,7 @@ Nature Genetics · 2025-12-19 · [DOI](https://doi.org/10.1038/s41588-025-02417-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| PredictDB | Trained protein-coding aortic-valve expression models with PredictDB v7 using nested cross-validation, a one-megabase TSS window, and correlation and P-value selection. | Methods / Transcriptome-wide association analysis |
 | coloc | Shared-signal colocalization analysis. | Methods / Transcriptome-wide association analysis |
 | DEPICT | Gene-set and tissue enrichment of GWAS loci. | Methods / Gene-set enrichment |
 | Enrichr | Gene-set enrichment. | Methods / Gene-set enrichment |

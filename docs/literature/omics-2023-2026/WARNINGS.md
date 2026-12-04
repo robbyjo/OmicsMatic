@@ -1,3 +1,17 @@
+# PredictDB training and brain-model selection
+
+250 papers · 265 validated tool families (53 native, 212 upstream) · 2,630 reviewed observations · 182 pending observations · 196 missing labels.
+
+Original PredictDB v7 nested-CV elastic-net training, TSS-centered windows, covariance and selected SQLite export. Native Java model selection applies ancestry-wide BH or deposited q values to original PredictDB performance tables.
+
+**Warnings and required actions**
+
+Supply the complete correction family when recomputing FDR. Inspect gene-level discrepancies with the published brain tables. Retraining the 484-donor valve cohort requires approved access to its paired genotype, expression and covariate data.
+
+[Command and comparison results](../../predictdb.md)
+
+---
+
 # ChimeraX visualization and PAE domain analysis
 
 250 papers · 264 validated tool families (53 native, 211 upstream) · 2,630 reviewed observations · 182 pending observations · 197 missing labels.

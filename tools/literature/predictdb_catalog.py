@@ -43,10 +43,17 @@ def transition(cache):
     require(brain.get("models")==94 and brain["database_rows"]>=brain["published_gene_model_pairs"]==211098 and
             brain["native_decisions_match_independent_R_both_modes"] and brain["max_absolute_BH_q_difference"]<1e-12,
             "Incomplete original brain model comparison")
+    totals_by_selection = brain["selection_totals"]
+    require(brain["database_rows"] == 1101534 and totals_by_selection["native"] == 219410 and
+            totals_by_selection["shared"] == 211080 and totals_by_selection["native_only"] == 8330 and
+            totals_by_selection["publication_only"] == 18 and len(brain["figure_1b_comparison"]) == 6 and
+            sum(brain["Class-OPC_native_only_with_zero_published_rows"].values()) == 8250,
+            "Incomplete publication discrepancy accounting")
     require(q["valve"]["reported_TWAS_rows"]==192 and q["valve"]["also_colocalized_PPH4_gt_0.75"]==66,
             "Original valve table differs")
     pins=read(ROOT/(DIR+"REFERENCE-GCS.json"))
-    require({"snTIMs.zip","study-comparisons.tar.gz","brain-tables.zip","brain-figures.zip","valve-tables.xlsx"}.issubset(pins)
+    require(len(pins)==12 and {"snTIMs.zip","study-comparisons.tar.gz","brain-tables.zip","brain-figures.zip",
+            "brain-supplement.pdf","valve-tables.xlsx"}.issubset(pins)
             and all(v["full_generation_readback"] and len(v["sha256"])==64 and v["generation"].isdigit() for v in pins.values()),
             "Missing verified GCS reference")
     rendered={}

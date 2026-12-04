@@ -58,8 +58,218 @@
     "distribution": "private original runtime, no upstream script bundled in OmicsMatic"
   },
   "brain": {
-    "status": "Full-archive comparison in progress",
+    "models": 94,
+    "database_rows": 1101534,
+    "published_gene_model_pairs": 211098,
+    "matching_S4_S6_and_all_S7_S9_counts": 2,
+    "matching_S4_S6_and_coding_S7_S9_counts": 25,
+    "matching_S4_S6_and_native_coding_counts": 12,
+    "model_counts_compared": 94,
+    "published_rows_missing_deposited_biotype": 0,
+    "published_rows_with_displayed_q_above_0_05": 2597,
+    "published_rows_with_r2_below_0_01": 0,
+    "published_rows_with_zero_predictors": 0,
+    "native_decisions_match_independent_R_both_modes": true,
+    "by_ancestry": [
+      {
+        "ancestry": "AFR",
+        "database_rows": 367669,
+        "published": 68726,
+        "native": 71280,
+        "shared": 68713,
+        "native_only": 2567,
+        "publication_only": 13,
+        "stored": 71268,
+        "shared_stored": 67344
+      },
+      {
+        "ancestry": "AMR",
+        "database_rows": 363359,
+        "published": 19130,
+        "native": 20005,
+        "shared": 19126,
+        "native_only": 879,
+        "publication_only": 4,
+        "stored": 20023,
+        "shared_stored": 18201
+      },
+      {
+        "ancestry": "EUR",
+        "database_rows": 370506,
+        "published": 123242,
+        "native": 128125,
+        "shared": 123241,
+        "native_only": 4884,
+        "publication_only": 1,
+        "stored": 127840,
+        "shared_stored": 122956
+      }
+    ],
+    "publication_metrics_by_ancestry": [
+      {
+        "ancestry": "AFR",
+        "rows": 68726,
+        "snp_counts_equal": 68726,
+        "max_absolute_cv_r2_difference": 5.499913996453998e-09,
+        "max_absolute_cv_p_difference": 4.998163928989993e-08,
+        "max_absolute_ancestry_q_difference": 0.6332394122554436,
+        "max_absolute_deposited_q_difference": 4.999257394823687e-08
+      },
+      {
+        "ancestry": "AMR",
+        "rows": 19130,
+        "snp_counts_equal": 19130,
+        "max_absolute_cv_r2_difference": 4.999504976677116e-10,
+        "max_absolute_cv_p_difference": 4.999947950770124e-08,
+        "max_absolute_ancestry_q_difference": 0.46927969020557203,
+        "max_absolute_deposited_q_difference": 4.999973144537281e-08
+      },
+      {
+        "ancestry": "EUR",
+        "rows": 123242,
+        "snp_counts_equal": 123242,
+        "max_absolute_cv_r2_difference": 4.999934008487195e-10,
+        "max_absolute_cv_p_difference": 4.99980928886983e-08,
+        "max_absolute_ancestry_q_difference": 0.5159447004343728,
+        "max_absolute_deposited_q_difference": 4.9997205612980244e-08
+      }
+    ],
+    "max_absolute_BH_q_difference": 2.220446049250313e-16,
     "archive_doi": "10.5281/zenodo.17435917",
-    "registered_databases": 94
+    "publisher_archive_md5": "ea3311bdcf1776951e7bd3c4f46f2077",
+    "database_extraction": "94 original ZIP64 members validated against their archive CRCs.",
+    "per_model_file": "MODEL-COUNTS.tsv",
+    "figure_1b_comparison": [
+      {
+        "level": "Class",
+        "genes": 11030,
+        "unique_genes": 839,
+        "best_shared_genes": 4898,
+        "tied_for_best": 0,
+        "other_shared_genes": 5293,
+        "all_gene_types": 17275,
+        "SharedGenes": 5292,
+        "BestGeneR2": 5075,
+        "UniqueGenes": 654,
+        "figure_genes": 11021,
+        "source": "native"
+      },
+      {
+        "level": "Subclass",
+        "genes": 9679,
+        "unique_genes": 616,
+        "best_shared_genes": 2243,
+        "tied_for_best": 0,
+        "other_shared_genes": 6820,
+        "all_gene_types": 13947,
+        "SharedGenes": 4867,
+        "BestGeneR2": 5320,
+        "UniqueGenes": 865,
+        "figure_genes": 11052,
+        "source": "native"
+      },
+      {
+        "level": "snBulk",
+        "genes": 8966,
+        "unique_genes": 574,
+        "best_shared_genes": 3133,
+        "tied_for_best": 0,
+        "other_shared_genes": 5259,
+        "all_gene_types": 15737,
+        "SharedGenes": 5255,
+        "BestGeneR2": 3133,
+        "UniqueGenes": 571,
+        "figure_genes": 8959,
+        "source": "native"
+      },
+      {
+        "level": "Class",
+        "genes": 10901,
+        "unique_genes": 791,
+        "best_shared_genes": 4711,
+        "tied_for_best": 0,
+        "other_shared_genes": 5399,
+        "all_gene_types": 17087,
+        "SharedGenes": 5292,
+        "BestGeneR2": 5075,
+        "UniqueGenes": 654,
+        "figure_genes": 11021,
+        "source": "published"
+      },
+      {
+        "level": "Subclass",
+        "genes": 9670,
+        "unique_genes": 664,
+        "best_shared_genes": 2317,
+        "tied_for_best": 0,
+        "other_shared_genes": 6689,
+        "all_gene_types": 13934,
+        "SharedGenes": 4867,
+        "BestGeneR2": 5320,
+        "UniqueGenes": 865,
+        "figure_genes": 11052,
+        "source": "published"
+      },
+      {
+        "level": "snBulk",
+        "genes": 8959,
+        "unique_genes": 588,
+        "best_shared_genes": 3171,
+        "tied_for_best": 0,
+        "other_shared_genes": 5200,
+        "all_gene_types": 15724,
+        "SharedGenes": 5255,
+        "BestGeneR2": 3133,
+        "UniqueGenes": 571,
+        "figure_genes": 8959,
+        "source": "published"
+      }
+    ],
+    "gene_level_comparison": "The full row-level native, deposited, and publication comparison is paper-gene-comparison.tsv.gz in the pinned study-comparisons archive.",
+    "selection_totals": {
+      "published": 211098,
+      "native": 219410,
+      "shared": 211080,
+      "native_only": 8330,
+      "publication_only": 18,
+      "stored": 219131
+    },
+    "Class-OPC_native_only_with_zero_published_rows": {
+      "AFR": 2556,
+      "AMR": 874,
+      "EUR": 4820
+    },
+    "figure_comparison_scope": "EUR protein-coding genes, using snBulk, Class-* and Subclass-* model labels. The original complete hierarchy membership is unresolved."
+  },
+  "original_brain_cohort": {
+    "source": "https://doi.org/10.7303/9618136",
+    "training_status": "The public validation uses the authors' deposited trained models. Training on the original paired individual-level brain data remains open."
+  },
+  "packaged_checks": {
+    "targeted_junit_tests": 2,
+    "same_jar_existing_metaxcan_reader": {
+      "genes": 2,
+      "weights": 33
+    },
+    "failure_paths": {
+      "published-invalid": {
+        "status": "failed",
+        "exit_code": 2,
+        "warning_emitted": true,
+        "published_results": false
+      },
+      "published-skip": {
+        "status": "skipped",
+        "exit_code": 3,
+        "warning_emitted": true,
+        "published_results": false
+      },
+      "published-warning": {
+        "status": "completed-with-warnings",
+        "exit_code": 0,
+        "warning_emitted": true,
+        "published_results": true
+      }
+    }
   }
 }

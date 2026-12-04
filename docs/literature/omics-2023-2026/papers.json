@@ -7864,9 +7864,9 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13600940/ (section: Methods / Training of snTIMs / Genotype and gene expression quality control for TIM training / Training of cell-type-specific PrediXcan models)",
         "version_reported_near_name": null,
         "discovery": "full250-manual-source-role-completeness-review",
-        "use_summary": "Uses PredictDB software to train ancestry- and cell-type-specific transcriptome prediction models.",
+        "use_summary": "Used PredictDB cross-validation metrics to select genetically imputable genes by ancestry, pooling cell types for FDR adjustment.",
         "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
-        "implementation_scope_note": "Training software is a separate missing integration. A PredictDB SQLite reader and MetaXcan summary association do not implement nested-CV model training. Exact licensed training source, data preparation, CV, model export and validation remain required. PredictDB transcriptome model training remains a separate missing integration. A SQLite reader and generic elastic-net kernel do not implement nested CV, training QC, export or the author workflow. Obtain exact licensed training sources and corrected author inputs before training; selected tutorial license template establishes no grant. Keep P074 literal v7 and unreported editions unresolved.",
+        "implementation_scope_note": "Individual-level model training in the brain cohort remains outside this public model performance comparison.",
         "evidence_selection": "individually-reviewed-source-role",
         "supporting_evidence": [],
         "source_role_qualification": {
@@ -7887,15 +7887,24 @@
           ],
           "role_kind": "transcriptome_prediction_model_training",
           "literal_reported_version": null,
-          "use_summary": "Uses PredictDB software to train ancestry- and cell-type-specific transcriptome prediction models.",
-          "remaining_scope": "Training software is a separate missing integration. A PredictDB SQLite reader and MetaXcan summary association do not implement nested-CV model training. Exact licensed training source, data preparation, CV, model export and validation remain required.",
-          "implementation_available": false,
+          "use_summary": "Used PredictDB cross-validation metrics to select genetically imputable genes by ancestry, pooling cell types for FDR adjustment.",
+          "remaining_scope": "Individual-level model training in the brain cohort remains outside this public model performance comparison.",
+          "implementation_available": true,
           "whole_paper_reproduced": false,
           "source_role_review_applied": true,
           "catalog_admitted": true,
-          "integration_family": null,
+          "integration_family": "predictdb",
           "whole_tool_qualified": false,
-          "historical_analysis_status": "Not rerun; prepared summary controls only. Training remains missing."
+          "historical_analysis_status": "Evaluated the 94 deposited models. Original individual-level training remains open.",
+          "current_qualification": "docs/literature/predictdb/QUALIFICATION.json",
+          "named_contexts": [
+            {
+              "paragraph_index": 38,
+              "section": "Methods / Training of snTIMs / Genotype and gene expression quality control for TIM training / Training of cell-type-specific PrediXcan models",
+              "paragraph_sha256": "fee9f9a23a2d3361a932dbb80a8d30ff300d714c5000a5fdacfa120e01906ce4",
+              "matched_text": "PredictDB"
+            }
+          ]
         }
       },
       {
@@ -33374,9 +33383,9 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12807872/ (section: Methods / Transcriptome-wide association analysis)",
         "version_reported_near_name": "7",
         "discovery": "full250-manual-source-role-completeness-review",
-        "use_summary": "Uses PredictDB v7 nested-cross-validated elastic net to train aortic-valve expression models.",
+        "use_summary": "Trained protein-coding aortic-valve expression models with PredictDB v7 using nested cross-validation, a one-megabase TSS window, and correlation and P-value selection.",
         "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
-        "implementation_scope_note": "Training software is a separate missing integration. A PredictDB SQLite reader and MetaXcan summary association do not implement nested-CV model training. Exact licensed training source, data preparation, CV, model export and validation remain required. PredictDB transcriptome model training remains a separate missing integration. A SQLite reader and generic elastic-net kernel do not implement nested CV, training QC, export or the author workflow. Obtain exact licensed training sources and corrected author inputs before training; selected tutorial license template establishes no grant. Keep P074 literal v7 and unreported editions unresolved.",
+        "implementation_scope_note": "The 484-donor Quebec valve training data require approved access. The executable validation uses matched GEUVADIS donors.",
         "evidence_selection": "individually-reviewed-source-role",
         "supporting_evidence": [],
         "source_role_qualification": {
@@ -33397,15 +33406,36 @@
           ],
           "role_kind": "transcriptome_prediction_model_training",
           "literal_reported_version": "7",
-          "use_summary": "Uses PredictDB v7 nested-cross-validated elastic net to train aortic-valve expression models.",
-          "remaining_scope": "Training software is a separate missing integration. A PredictDB SQLite reader and MetaXcan summary association do not implement nested-CV model training. Exact licensed training source, data preparation, CV, model export and validation remain required.",
-          "implementation_available": false,
+          "use_summary": "Trained protein-coding aortic-valve expression models with PredictDB v7 using nested cross-validation, a one-megabase TSS window, and correlation and P-value selection.",
+          "remaining_scope": "The 484-donor Quebec valve training data require approved access. The executable validation uses matched GEUVADIS donors.",
+          "implementation_available": true,
           "whole_paper_reproduced": false,
           "source_role_review_applied": true,
           "catalog_admitted": true,
-          "integration_family": null,
+          "integration_family": "predictdb",
           "whole_tool_qualified": false,
-          "historical_analysis_status": "Not rerun; prepared summary controls only. Training remains missing."
+          "historical_analysis_status": "Verified the published TWAS and colocalization counts. Original donor-level retraining requires approved access.",
+          "current_qualification": "docs/literature/predictdb/QUALIFICATION.json",
+          "named_contexts": [
+            {
+              "paragraph_index": 43,
+              "section": "Methods / Transcriptome-wide association analysis",
+              "paragraph_sha256": "40a94bbd1a45bada0158aac6a30cc09f247c1db546c887f46786d5470160e6ce",
+              "matched_text": "PredictDB"
+            },
+            {
+              "paragraph_index": 68,
+              "section": "Code availability",
+              "paragraph_sha256": "002257e696ef36f9d35543759534a5477765d35d67c2b0d8ce1f35a3b2b0a4a7",
+              "matched_text": "PredictDB"
+            },
+            {
+              "paragraph_index": 76,
+              "section": "Associated Data / Data Availability Statement",
+              "paragraph_sha256": "002257e696ef36f9d35543759534a5477765d35d67c2b0d8ce1f35a3b2b0a4a7",
+              "matched_text": "PredictDB"
+            }
+          ]
         }
       }
     ],
