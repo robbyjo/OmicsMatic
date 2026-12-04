@@ -1,0 +1,65 @@
+{
+  "qualified_on": "2026-12-04",
+  "packaged_jar_sha256": "f832722f63cd9312bcb47bae4f9e9a88c8646d0d4ed7e41189edf750f489440f",
+  "training": {
+    "public_panel": "GEUVADIS chr18",
+    "donors": 445,
+    "input_variants": 295,
+    "cv_seed": 40612,
+    "models": {
+      "USP14": {
+        "gene": "ENSG00000101557.14",
+        "retained_snp_weights": 29,
+        "mean_held_out_correlation": 0.262333265586077,
+        "stouffer_p": 2.27779192349823e-08
+      },
+      "THOC1": {
+        "gene": "ENSG00000079134.11",
+        "retained_snp_weights": 4,
+        "mean_held_out_correlation": 0.205023147213267,
+        "stouffer_p": 1.49621121835828e-05
+      }
+    },
+    "weight_rows": 33,
+    "covariance_cells": 445,
+    "max_independent_covariance_difference": 4.996003610813204e-16,
+    "byte_identical_original_outputs": {
+      "models.tsv": "c43537d0810ceac763e6d5416ffcc0d051dd7ad7cb3e6f16feda5df47327c5d6",
+      "weights.tsv": "ecbdd37c6ebcd1278af9889972022c188da563224b4dc16f38b15c939979bd3a",
+      "covariances.txt": "f728b2ad32c17baf5e6fa0f61d609a2f26f3bd4efd1e143b451f3a7499ec73a5",
+      "training.tsv": "40fc5da038f1193a55a088917fa67db728f02769871e1d948fdb1a88e4bf7bfb"
+    },
+    "runtime_versions": {
+      "R": "4.6.2",
+      "glmnet": "5.0",
+      "dplyr": "1.2.1",
+      "reshape2": "1.4.5",
+      "RSQLite": "2.4.6"
+    }
+  },
+  "valve": {
+    "reported_TWAS_rows": 192,
+    "bonferroni_lt_0.05": 192,
+    "FDR_lt_0.05": 192,
+    "first_gene": "PALMD",
+    "also_colocalized_PPH4_gt_0.75": 66,
+    "estimated_total_tests_from_first_bonferroni": 10574
+  },
+  "original_valve_cohort": {
+    "donors": 484,
+    "accession": "phs003541.v1.p1",
+    "training_status": "skipped; original paired donor-level inputs require approved access"
+  },
+  "upstream_training": {
+    "repository": "https://github.com/hakyimlab/PredictDB_Pipeline_GTEx_v7",
+    "commit": "54dad648f93665d74d45fb6d21887b67e46ee6ff",
+    "path": "model_training/scripts/gtex_v7_nested_cv_elnet.R",
+    "sha256": "feff22265fd7bdd286ecdd9d1b715595cbfa5978f82e5789a3e901d571b41ec1",
+    "distribution": "private original runtime, no upstream script bundled in OmicsMatic"
+  },
+  "brain": {
+    "status": "Full-archive comparison in progress",
+    "archive_doi": "10.5281/zenodo.17435917",
+    "registered_databases": 94
+  }
+}
