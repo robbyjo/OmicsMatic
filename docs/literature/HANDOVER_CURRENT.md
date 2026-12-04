@@ -4,6 +4,8 @@ The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJ
 
 UMI-tools 1.0.1 now deduplicates aligned reads and counts UMIs by gene or cell. The public chromosome 19 fixture yielded 728 deduplicated records from 55,197 inputs, and both published count tables were reproduced. Java also groups equal-length lineage barcodes into connected components. The lineage study specifies a three-mismatch limit but omits the network rule. [Commands and warnings](../umi-tools.md) · [Study roles](umi-tools/SOURCE-ROLES.json) · [Qualification](umi-tools/QUALIFICATION.json)
 
+UMI-tools cleanup recovered 2362.0 MiB across Windows and Linux. The retained private runtime performed directional UMI grouping after cleanup. All twelve public reference files matched the archived GCS generation. [Cleanup receipt](umi-tools/CLEANUP.json)
+
 The 24 FastQC papers describe 28 methods paragraphs. The catalog now distinguishes raw, trimmed and mapped data and records five historical releases. On 5,000 public blood alignments, the four 0.11 releases reported five failing modules each, compared with four for 0.12.1 and 0.13.0. All 30 packaged comparisons matched direct reports, and four failure controls preserved an actionable warning. [Commands and warnings](../fastqc-paper-workflows.md) · [Study roles](fastqc/SOURCE-ROLES.json) · [Qualification](fastqc/QUALIFICATION.json)
 
 FastQC cleanup recovered 923.9 MiB on Windows. All six installed releases passed checksum and startup checks afterward. The public reference was read back from its pinned GCS generation. [Cleanup receipt](fastqc/CLEANUP.json)
