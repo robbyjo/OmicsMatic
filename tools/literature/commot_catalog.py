@@ -6,14 +6,14 @@ from pathlib import Path
 import re
 import subprocess
 
-import variant_annotation_studies_catalog as previous
+import gsmap_catalog as previous
 from catalog_count_invariants import validate
 from illumina_study_catalog import update_checksums, verify_roles
 from majiq_catalog import encode, read
 from paper_role_publication import publish_review_views, require, update_outputs
 
 ROOT, META, DATA, SUMS = previous.ROOT, previous.META, previous.DATA, previous.SUMS
-BASE = "c55ea385836cc2febff27a065c3e7b66c5e580f7"
+BASE = "0d959e207d0a6186f41290fabe286682d89cd905"
 DIR = "docs/literature/commot/"
 REGISTRY = DIR + "REGISTRY.json"
 SOURCE = DIR + "SOURCE-ROLES.json"
@@ -26,7 +26,7 @@ ACTION = ("Supply physical coordinates and the distance threshold in the same un
 
 
 def totals():
-    return dict(previous.totals(), scoped_families=266, upstream=213, missing_labels=195)
+    return dict(previous.totals(), scoped_families=267, upstream=213, missing_labels=194)
 
 
 def transition(cache):
@@ -87,13 +87,13 @@ def transition(cache):
                 public_CLI_available=True, global_CLI_dispatch_available=True)
     statuses = Counter(t["implementation_status"] for t in tools)
     summary.update(current_effective_registry=REGISTRY, commot_qualification=QUAL, implementation_status_counts=dict(statuses))
-    summary["integration_family_counts"].update(scoped=266, native=53, upstream=213,
-                                               including_existing_adapters=266+statuses["existing-adapter"])
+    summary["integration_family_counts"].update(scoped=267, native=54, upstream=213,
+                                               including_existing_adapters=267+statuses["existing-adapter"])
     require(validate(papers, tools, summary, ledger, registry) == totals(), "Final catalog counts differ")
     after = {p: encode(v) for p, v in zip([*META[:3], META[7], REGISTRY], [papers, tools, summary, ledger, registry])}
     notice = ("COMMOT spatial signaling in human tissue",
-              "250 papers · 266 validated tool families (53 native, 213 upstream) · 2,681 reviewed observations · 141 pending observations · 195 missing labels",
-              SCOPE, ACTION, "commot.md", "commot-notice", "variant-annotation-notice")
+              "250 papers · 267 validated tool families (54 native, 213 upstream) · 2,683 reviewed observations · 139 pending observations · 194 missing labels",
+              SCOPE, ACTION, "commot.md", "commot-notice", "gsmap-notice")
     after.update(publish_review_views(before, META, papers, tools, summary, [(tool, rendered)], None, notice))
     update_checksums(before, after)
     return before, after

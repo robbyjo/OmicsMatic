@@ -1,0 +1,93 @@
+{
+  "feature": "Native gsMap v1.73.8 annotated spot Cauchy aggregation",
+  "date_utc": "2026-12-04",
+  "repository": "https://github.com/robbyjo/OmicsMatic",
+  "qualified_package": {
+    "file": "output/cli/omicsmatic-0.4.1.jar",
+    "manifest_implementation_version": "0.4.1",
+    "manifest_main_class": "org.jlinalg.cli.JLinAlgCli",
+    "sha256": "04ef1dec2bc74727d5e4e47f5e37f58342f1a220c2f48628e692e19b5e36fcbc",
+    "bytes": 248329159,
+    "aggregation_class_sha256": "1cc9cb910742e2e1da74e9152c37e1119c10d934530b2df90391c0ec5d3e283a",
+    "focused_java_tests": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    "packaged_help_exit_zero": [
+      "gsmap-cauchy",
+      "variant-annotate",
+      "commot-direction"
+    ]
+  },
+  "scope": "Single local disposable build tree. Reusable inputs and study validation receipts have separate retention records.",
+  "restore_build": "Check out the published commit and run gradlew.bat test --tests org.jlinalg.cli.GsMapCauchyCliTest executableJar with JDK 21. The default build places the package in build/cli/omicsmatic-0.4.1.jar.",
+  "retained": [
+    "Committed Java source, test and notices; original-source and paper comparison receipts in docs/literature/gsmap.",
+    "Shared Gradle distribution and reusable Maven dependency cache.",
+    "The published verification records include QUALIFICATION.json, UPSTREAM-CONTROLS.json, CDF-TAIL.json, DEVELOPER-STUDY.json and the generation-specific reference receipts in this directory."
+  ],
+  "published_commit": "0d959e207d0a6186f41290fabe286682d89cd905",
+  "status": "completed",
+  "top_level_entries": [
+    "cache",
+    "diagnostic",
+    "output",
+    "dependencies.log",
+    "isolated.gradle",
+    "package.log",
+    "qualification-complete.log",
+    "qualification-final.log",
+    "qualification-tail.log",
+    "qualification.log"
+  ],
+  "windows": {
+    "removed": [
+      {
+        "path": "D:\\projects\\JLinAlg\\build\\fu-1\\build\\gsmap-validation",
+        "regular_files": 14212,
+        "logical_bytes": 743257798,
+        "available_before_bytes": 3567074922496,
+        "available_after_bytes": 3567845924864,
+        "observed_change_bytes": 771002368
+      }
+    ],
+    "free_before_bytes": 3567077617664,
+    "free_after_bytes": 3567845924864,
+    "free_change_bytes": 768307200,
+    "preservation": {
+      "main_before": {
+        "head": "653afaa99f6a64b59206791aea20592a89e90729",
+        "tracked_status_count": 46,
+        "diff_sha256": "9c4f1529ac39c1aeaa6ad10c50cddc2cf66bc45f6a82adb28b0c076ebaf3d342"
+      },
+      "main_after": {
+        "head": "653afaa99f6a64b59206791aea20592a89e90729",
+        "tracked_status_count": 46,
+        "diff_sha256": "9c4f1529ac39c1aeaa6ad10c50cddc2cf66bc45f6a82adb28b0c076ebaf3d342"
+      },
+      "isolated_before": {
+        "head": "0d959e207d0a6186f41290fabe286682d89cd905",
+        "tracked_status_count": 0,
+        "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "isolated_after": {
+        "head": "0d959e207d0a6186f41290fabe286682d89cd905",
+        "tracked_status_count": 1,
+        "diff_sha256": "e8b4a05fce7e353f1e1240c5173a4c32af8c49bd3e7b804d273c3c297775547d"
+      },
+      "git_worktree_count": 7,
+      "worktrees_unchanged": true,
+      "qualified_jar_sha256": "779c429e313e195c11445ecae01be8c2a04c094d5d28e277b0ef089705634471",
+      "qualified_jar_unchanged": true
+    },
+    "checks": [
+      "The resolved path was exactly the named child of the feature build directory; checked ancestors and every entry for reparse points.",
+      "Each tree was ignored, held no tracked files, Git metadata or nested worktrees. Both checkouts had no merge in progress.",
+      "No external command line using named targets; each file exclusively opened, hashed twice, and checked for stable file identity, size and timestamp.",
+      "The removed build root was verified absent."
+    ]
+  },
+  "measurement": "The D: volume gained 771002368 bytes between the immediate pre-deletion and post-deletion readings. Across the complete verification and removal interval it gained 768307200 bytes. Concurrent volume activity can affect both measurements.",
+  "git_scope": "The outer checkout HEAD, 46 tracked changes and tracked diff hash were identical before and after removal. Seven worktrees and the previous qualified JAR were preserved. During removal another task modified tools/literature/commot_catalog.py in the isolated checkout; the edit remained in place. The isolated HEAD and published gsMap sources were unchanged."
+}

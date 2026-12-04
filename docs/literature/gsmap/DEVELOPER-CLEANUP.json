@@ -1,0 +1,84 @@
+{
+  "target": "/tmp/omicsmatic-gsmap-developer-study",
+  "removed_utc": "2026-12-04T18:28:10.496771+00:00",
+  "verified_absent_utc": "2026-12-04T18:28:10.512391+00:00",
+  "root_directory_entries": [
+    "DEVELOPER-REFERENCE-GCS.json",
+    "developer_study.py",
+    "negative-control",
+    "original",
+    "original-final",
+    "originals",
+    "preliminary-cdf-diagnostics.json",
+    "preliminary-check",
+    "prepared",
+    "prepared-final",
+    "qualified",
+    "study-cdf-probes.json"
+  ],
+  "entry_count": 177,
+  "recursive_snapshot_sha256": "1ef4f3469abe54f72759d564be4e72cb550de44f397a9e2eeb4f28d7e807403e",
+  "owner_uid": 1001,
+  "device": "ext4 /dev/sda1",
+  "measured_allocated_bytes": 39759872,
+  "logical_tree_bytes": 39456127,
+  "available_bytes_before": 1832248242176,
+  "available_bytes_after": 1832288002048,
+  "measured_available_bytes_change": 39759872,
+  "allowance": "Only the named private directory and verified internal links. All processes and mount points left intact.",
+  "stability": "Full tree names, inodes, modes, owners, file lengths, device, modification timestamps and allocation checked before and after full GCS readback. Set unchanged.",
+  "processes": "lsof -nP +D returned no open handles immediately before removal.",
+  "symlinks_checked": {
+    "original/human-cs8-Height/upstream-work/section_1/spatial_ldsc/section_1_qualification.csv.gz": "prepared/human-cs8-Height.ldsc.csv.gz",
+    "original/human-cs8-IQ/upstream-work/section_1/spatial_ldsc/section_1_qualification.csv.gz": "prepared/human-cs8-IQ.ldsc.csv.gz",
+    "original/human-cs8-MCHC/upstream-work/section_1/spatial_ldsc/section_1_qualification.csv.gz": "prepared/human-cs8-MCHC.ldsc.csv.gz",
+    "original/mouse-coronal-SCZ/upstream-work/section_1/spatial_ldsc/section_1_qualification.csv.gz": "prepared/mouse-coronal-SCZ.ldsc.csv.gz",
+    "original/mouse-sagittal-SCZ/upstream-work/section_1/spatial_ldsc/section_1_qualification.csv.gz": "prepared/mouse-sagittal-SCZ.ldsc.csv.gz",
+    "original-final/human-cs8-Height/upstream-work/section_1/spatial_ldsc/section_1_qualification.csv.gz": "prepared-final/human-cs8-Height.ldsc.csv.gz",
+    "original-final/human-cs8-IQ/upstream-work/section_1/spatial_ldsc/section_1_qualification.csv.gz": "prepared-final/human-cs8-IQ.ldsc.csv.gz",
+    "original-final/human-cs8-MCHC/upstream-work/section_1/spatial_ldsc/section_1_qualification.csv.gz": "prepared-final/human-cs8-MCHC.ldsc.csv.gz",
+    "original-final/mouse-coronal-SCZ/upstream-work/section_1/spatial_ldsc/section_1_qualification.csv.gz": "prepared-final/mouse-coronal-SCZ.ldsc.csv.gz",
+    "original-final/mouse-sagittal-SCZ/upstream-work/section_1/spatial_ldsc/section_1_qualification.csv.gz": "prepared-final/mouse-sagittal-SCZ.ldsc.csv.gz"
+  },
+  "commot_directory_inode_preserved": 21992959,
+  "remote_evidence_sha256": {
+    "developer_study.py": "7fc550bf63523afce849013a43a352c0ed04a86cd466b2d94cae6603ec6eacf3",
+    "qualified/DEVELOPER-STUDY.json": "c48c938f28052bab2b20c55c24af2a45924a0121a696487ffa4903101096b381",
+    "DEVELOPER-REFERENCE-GCS.json": "8173c9b642394beb65d6687d8e80da81f976c0eb6787f746d5c64ed370595364"
+  },
+  "archived_originals_full_readback": [
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/gsmap/developer-study-v1/41586_2025_8757_MOESM14_ESM.xlsx#1796407520059501",
+      "bytes": 99941,
+      "sha256": "f8bb087a65bed0260090dff507eaf942e1798edd00098e08cae4c5d4838fd477"
+    },
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/gsmap/developer-study-v1/41586_2025_8757_MOESM18_ESM.xlsx#1796407681676544",
+      "bytes": 7570394,
+      "sha256": "47122608639aeadb729b075a1a296b7096086cd60d033650cdd1cccaac0e771e"
+    },
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/gsmap/developer-study-v1/41586_2025_8757_MOESM6_ESM.xlsx#1796407931392254",
+      "bytes": 33576,
+      "sha256": "8fd73081d79d69432fbc2c2b6542c740ff36a5f487792081841f295515ad3c8d"
+    }
+  ],
+  "recovery": "Restore original inputs by following DEVELOPER-REFERENCE-GCS.json. Rebuild analysis inputs with tools/literature/gsmap/developer_study.py prepare, then original and qualify. Per-group published comparisons remain in DEVELOPER-STUDY.json.",
+  "feature_commit": "0d959e207d0a6186f41290fabe286682d89cd905",
+  "publication_check": "GitHub origin/main and the local feature checkout matched the feature commit. The three retained remote evidence files matched the published Git blobs byte-for-byte.",
+  "checkout_preservation": {
+    "main_checkout": "D:/projects/JLinAlg",
+    "head": "653afaa99f6a64b59206791aea20592a89e90729",
+    "before_and_after_porcelain_rows": 97,
+    "before_and_after_porcelain_sha256": "c8b6291ac6eb3580476294702b55ff5c45924ef8f6909a967707a3646e6accbb",
+    "merge_in_progress": false,
+    "feature_checkout": "D:/projects/JLinAlg/build/fu-1",
+    "feature_checkout_clean_before": true,
+    "concurrent_changes_retained": [
+      "docs/literature/HANDOVER_CURRENT.md",
+      "tools/literature/commot_catalog.py",
+      "docs/literature/gsmap/BUILD-CLEANUP.json"
+    ],
+    "local_build_directory_created": false
+  }
+}

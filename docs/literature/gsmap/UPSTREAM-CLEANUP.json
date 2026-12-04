@@ -1,0 +1,97 @@
+{
+  "feature": "gsMap 1.73.8 upstream aggregation and binary64 tail qualification",
+  "publication": "https://github.com/robbyjo/OmicsMatic/commit/0d959e207d0a6186f41290fabe286682d89cd905",
+  "publication_check": "Confirmed the published GitHub main ref. Each immutable GitHub raw file matched its retained Git object byte for byte.",
+  "retained_published_sha256": {
+    "tools/literature/gsmap/run_upstream.py": "439f2293ca136d5250b1d98b9516a569db6494ae065c595e66013e0b68d4dd0a",
+    "tools/literature/gsmap/verify_cauchy.py": "0daaa56091d956ac4df8cb206f6cfc8a0b3cc363d99c66f768bb1cab70c5f73a",
+    "tools/literature/gsmap/verify_cdf_tail.py": "450a561bd7380cea28cdc049d45ef885483747b638803aa150f055a5d1cdc1c5",
+    "docs/literature/gsmap/UPSTREAM-CONTROLS.json": "dd1a5869d300be6d6f4e1028071db9c4006ce310bab691b5fa978a292497f8c9",
+    "docs/literature/gsmap/CDF-TAIL.json": "496effe310ee45a42a1e3c8010c47c053fd94490d1fba37dc2a38831c0ad23e9"
+  },
+  "recovery": {
+    "runtime": "Build a private Python 3.12 environment with the versions in UPSTREAM-CONTROLS.json. Install the official pinned gsMap wheel and the dependencies for the original regional aggregation. The ledger records the wheel, source and package hashes. The native Java command requires no Python at runtime.",
+    "software_cases": "verify_cauchy.py creates the deterministic section inputs. verify_cdf_tail.py regenerates the random and targeted-midpoint CDF comparisons. Both scripts take a built OmicsMatic JAR.",
+    "paper_inputs": "The independent developer-study ledger DEVELOPER-REFERENCE-GCS.json identifies the permanent source workbook generations and restoration checks. This validation directory held synthetic software controls and the shared test JAR."
+  },
+  "windows": "No Windows validation scratch was created here. The isolated feature checkout was clean before this receipt. Its Git worktrees and unrelated build directories were preserved.",
+  "linux": {
+    "utc": "2026-12-04T18:28:52.155960+00:00",
+    "path": "/tmp/omicsmatic-gsmap-validation",
+    "owner": "joehanesr",
+    "entries_with_root": 22350,
+    "logical_bytes": 1241467307,
+    "allocated_bytes": 1288232960,
+    "available_before": 1832225742848,
+    "available_after": 1833513967616,
+    "measured_available_delta": 1288224768,
+    "active_commot_pids_and_start_ticks": {
+      "3808895": "151946374",
+      "3829311": "151969642",
+      "3953011": "152094215"
+    },
+    "unmodified_external_symlink_targets": [
+      {
+        "link": "runtime/bin/python3.12",
+        "target": "/usr/bin/python3.12",
+        "inode": 29694
+      },
+      {
+        "link": "runtime/bin/python",
+        "target": "/usr/bin/python3.12",
+        "inode": 29694
+      },
+      {
+        "link": "runtime/bin/python3",
+        "target": "/usr/bin/python3.12",
+        "inode": 29694
+      }
+    ],
+    "lsof_open_results": 0,
+    "checked_top_level": [
+      "CDF-TAIL.json",
+      "TailProbe.class",
+      "TailProbe.java",
+      "UPSTREAM-CONTROLS.final.json",
+      "UPSTREAM-CONTROLS.json",
+      "atan-diagnostics.json",
+      "atan-midpoints.json",
+      "controls-admitted",
+      "controls-admitted.log",
+      "controls-final",
+      "controls-final.log",
+      "controls-original",
+      "controls-original-extended",
+      "controls-original-extended.log",
+      "controls-original-final",
+      "controls-original-final.log",
+      "controls-preliminary",
+      "controls-preliminary.log",
+      "extra-probes",
+      "install.log",
+      "mpl",
+      "numba",
+      "omicsmatic-preliminary.jar",
+      "omicsmatic-qualified.jar",
+      "original-extended.json",
+      "original-final.json",
+      "original.json",
+      "preliminary.json",
+      "run_upstream.py",
+      "runtime",
+      "tail-final",
+      "tail-final.log",
+      "verify_cauchy.py",
+      "verify_cdf_tail.py"
+    ],
+    "revalidated_remote_sha256": {
+      "run_upstream.py": "439f2293ca136d5250b1d98b9516a569db6494ae065c595e66013e0b68d4dd0a",
+      "verify_cauchy.py": "0daaa56091d956ac4df8cb206f6cfc8a0b3cc363d99c66f768bb1cab70c5f73a",
+      "verify_cdf_tail.py": "450a561bd7380cea28cdc049d45ef885483747b638803aa150f055a5d1cdc1c5",
+      "UPSTREAM-CONTROLS.final.json": "dd1a5869d300be6d6f4e1028071db9c4006ce310bab691b5fa978a292497f8c9",
+      "CDF-TAIL.json": "496effe310ee45a42a1e3c8010c47c053fd94490d1fba37dc2a38831c0ad23e9"
+    },
+    "prior_developer_study_directory_absent": true
+  },
+  "retention_checks": "Every deleted entry was within the owner-only named temporary directory on one filesystem. The recursive walk checked ownership, file types and absence of Git metadata. No open handles were found. External symlinks were limited to the system Python binary, whose inode remained unchanged. The three active COMMOT jobs remained alive with identical process starts. Linux free-space measurement began after the separate developer-study cleanup completed."
+}
