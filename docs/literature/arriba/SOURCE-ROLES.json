@@ -1,0 +1,170 @@
+{
+  "checked_papers": 250,
+  "roles": {
+    "arriba": {
+      "P082": {
+        "role": "Bulk RNA-seq fusion transcript detection in complex-karyotype acute myeloid leukemia",
+        "use_summary": "Demultiplexed per-sample FASTQ reads were aligned to GRCh38 with chimeric detection and two-pass STAR 2.5.3a. Arriba 1.2.0 processed Aligned.out.bam with the separate Chimeric.out.sam to produce the predictions that passed its filters.",
+        "scope": "The paper names the two STAR outputs and the filtering step. Its exact STAR switches, Arriba command, filter thresholds, blacklist and annotation release are unspecified. Supplementary Fig. 3c provides a CK397 RNA junction between the RPN1-adjacent intergenic region and MECOM. Strand-seq and optical genome mapping support the underlying rearrangement in separate assays.",
+        "version_reported": "1.2.0",
+        "primary_paragraph_index": 53,
+        "author_repository": {
+          "repository": "amleppa/scNOVA-CITE_paper",
+          "commit": "34dba322b1be72b40ca4c0e76fe31fada5668f66",
+          "blobs": 80,
+          "scripts_scanned": 8,
+          "scripts_naming_arriba_or_caller_files": 0
+        },
+        "method_detail": {
+          "aligner": "STAR 2.5.3a",
+          "reference_build": "GRCh38",
+          "alignment_passes": 2,
+          "chimeric_detection": true,
+          "alignment_input": "Demultiplexed bulk RNA-seq FASTQs",
+          "caller_inputs": [
+            "Aligned.out.bam",
+            "Chimeric.out.sam"
+          ],
+          "selection": "Arriba filter-passing calls",
+          "literal_caller_command": null
+        },
+        "result_paragraphs": [
+          {
+            "paragraph_index": 7,
+            "section": "Results / Genetic complexity drives karyotype heterogeneity in CK-AML",
+            "paragraph_sha256": "6b6d8b5b8b850a5c2555574d70f308d9c2149746311729121a83ebc7a8e9e8aa"
+          },
+          {
+            "paragraph_index": 10,
+            "section": "Results / Different modes of clonal dynamics in CK-AML",
+            "paragraph_sha256": "3c2f29cfd049d3a3524b9bf72d74c53e64e04d11df5467b0e7f561a9dd65b572"
+          }
+        ],
+        "additional_source_paragraphs": [
+          {
+            "paragraph_index": 63,
+            "section": "Data availability",
+            "paragraph_sha256": "798c32df28afc4c9ea506b5592fc96458235b3d32355a18daf98b4132f9de9af"
+          }
+        ],
+        "source_data": {
+          "bulk_rna": "E-MTAB-14420 / ERP163870",
+          "public_ck397": "ERR13632337",
+          "other_assays_controlled": "EGAS00001007436 covers Strand-seq and CITE-seq."
+        },
+        "doi": "10.1038/s41588-024-01999-x",
+        "pmcid": "PMC11631769",
+        "xml_sha256": "c46b71277955179cdc573c3bf2131f9e385491f06ebfc680ddfce7143dc1077e",
+        "review_disposition": "direct",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 53,
+            "section": "Methods / Fusion transcript detection from bulk RNA-seq",
+            "paragraph_sha256": "156c9b27cc26a2d177181f572cbb287aba642258f22fb559b186becbf2540031",
+            "matched_text": "Arriba"
+          },
+          {
+            "paragraph_index": 64,
+            "section": "Code availability",
+            "paragraph_sha256": "ca44d238ba149b628e05398ce1a466404ae438b1e859861e914d481d3a0e16b9",
+            "matched_text": "Arriba"
+          },
+          {
+            "paragraph_index": 71,
+            "section": "Associated Data / Data Availability Statement",
+            "paragraph_sha256": "ca44d238ba149b628e05398ce1a466404ae438b1e859861e914d481d3a0e16b9",
+            "matched_text": "Arriba"
+          }
+        ],
+        "figure_anchors": []
+      },
+      "P089": {
+        "role": "RNA-seq fusion detection in B-cell lymphoma samples and cell lines",
+        "use_summary": "The authors mapped RNA-seq with STAR 2.7.3a, called RNA-supported fusions using Arriba 2.3.0, and checked them in IGV. Extended Data Fig. 7b reports PVT1–ZCCHC7 in SUDHL6 and CD274–ZCCHC7 in RCK8. Panel c describes three primary DLBCL RNA-supported rearrangements.",
+        "scope": "The investigators give no full RNA-seq command, caller parameters, associated reference release or filter thresholds. Panel a is a DNA-level finding in a separate primary case. Panel d reports PAX5–ZCCHC7 in an external St. Jude B-ALL portal cohort. Neither panel provides two additional RNA caller validations.",
+        "version_reported": "2.3.0",
+        "primary_paragraph_index": 38,
+        "author_repository": {
+          "repository": "ForceField17/WatchDHL",
+          "commit": "0c2acf16705d189007f140e2b210c2b900994892",
+          "blobs": 506,
+          "scripts_scanned": 105,
+          "scripts_naming_arriba_or_caller_files": 0,
+          "external_panel_inputs": [
+            "ZCCHC7_fusion_in_BALL/Incidance/Fraction.txt",
+            "ZCCHC7_fusion_in_BALL/data.txt"
+          ],
+          "external_panel_scope": "These files provide incidence counts and expression/group labels for the external hematopoietic cohort in panels d/e."
+        },
+        "method_detail": {
+          "aligner": "STAR 2.7.3a",
+          "reference_build": null,
+          "alignment_passes": null,
+          "chimeric_detection": null,
+          "alignment_input": "RNA-seq",
+          "caller_inputs": null,
+          "selection": "RNA-supported fusions were checked in IGV.",
+          "literal_caller_command": null
+        },
+        "result_paragraphs": [
+          {
+            "paragraph_index": 9,
+            "section": "Main / DHL-specific mutations occur within SE-embedded promoters / Different types of genetic alterations occur at the same locus",
+            "paragraph_sha256": "d5d9698932eaa61665aa96f91f17f5bbb6f39c8c45aeabbd4f2342ba16dbf47c"
+          },
+          {
+            "paragraph_index": 10,
+            "section": "Main / DHL-specific mutations occur within SE-embedded promoters / Different types of genetic alterations occur at the same locus",
+            "paragraph_sha256": "f5745c7f8e7dd7515ef1e550356629a3463727998785f2fbfde20a2f07aa2433"
+          },
+          {
+            "paragraph_index": 11,
+            "section": "Main / DHL-specific mutations occur within SE-embedded promoters / PAX5/ZCCHC7 alterations affect pre-rRNA processing",
+            "paragraph_sha256": "00959efe9bc3c82013b55eca054c354a0e7f2a5a75928fbf4ef038e0dc0b47fa"
+          },
+          {
+            "paragraph_index": 16,
+            "section": "Discussion",
+            "paragraph_sha256": "b2284c356141779ea38fe4368c51708e78a6d33caeb288f5ba635d943367405e"
+          }
+        ],
+        "additional_source_paragraphs": [],
+        "source_data": {
+          "cell_lines": "GSE207388 / PRJNA854968",
+          "SUDHL6": "GSM6285350 / SRR19938568",
+          "RCK8": "GSM6285344 / SRR19938574",
+          "primary_tumors": "phs000235.v20.p6",
+          "other_data": "The paper also names PRJNA523380 for cell lines and phs003398.v1.p1 for longitudinal WGS."
+        },
+        "doi": "10.1038/s41588-023-01561-1",
+        "pmcid": "PMC10703697",
+        "xml_sha256": "797f72ef972809efe0e2165df2e1b17c3e883e9ddbc7451c15e9573fa77fadd9",
+        "review_disposition": "direct",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 38,
+            "section": "Methods / Additional software used",
+            "paragraph_sha256": "08358f96726de9538e3090a1930de2e7f8cde49a900d080a918a5dbc06e159d8",
+            "matched_text": "Arriba"
+          }
+        ],
+        "figure_anchors": [
+          {
+            "xml_id": "Fig13",
+            "label": "Extended Data Fig. 5",
+            "caption_sha256": "c9ba46c7b83a8a8d140693e93e956bab98f4b1c38569e8afc5960b149f70889f",
+            "names_caller": false,
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703697/#Fig13"
+          },
+          {
+            "xml_id": "Fig15",
+            "label": "Extended Data Fig. 7",
+            "caption_sha256": "2102ec611eb68d49643497d4eac2515301d5c126be79aa49d49a127abcdef4a7",
+            "names_caller": true,
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703697/#Fig15"
+          }
+        ]
+      }
+    }
+  }
+}

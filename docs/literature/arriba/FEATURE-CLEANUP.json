@@ -1,0 +1,115 @@
+{
+  "feature": "Arriba caller and native breakpoint VCF exporter",
+  "published_commit": "c00e801ac5eb9ea12308aec0787bf2427bea3ac7",
+  "status": "completed",
+  "linux": {
+    "base": "/tmp/omicsmatic-arriba-package",
+    "removed": [
+      "package-identity.json",
+      "runtime-check",
+      "check/release-grch37.log",
+      "check/original-ordinary.vcf",
+      "check/final-controls",
+      "check/final-controls.log",
+      "check/empty.tsv",
+      "check/ordinary.fa.gz",
+      "check/release.tsv",
+      "check/original-ordinary.log",
+      "check/java-ordinary.log",
+      "check/release-grch37",
+      "check/java-ordinary",
+      "check/empty-result",
+      "check/controls.log",
+      "check/empty-result.log",
+      "check/controls"
+    ],
+    "regular_files": 162,
+    "unlinked_symlinks": {
+      "check/release-grch37/Homo_sapiens.GRCh37.dna.primary_assembly.fa": "/tmp/omicsmatic-arriba-upstream/refs/Homo_sapiens.GRCh37.dna.primary_assembly.fa",
+      "check/release-grch37/Homo_sapiens.GRCh37.dna.primary_assembly.fa.fai": "/tmp/omicsmatic-arriba-upstream/refs/Homo_sapiens.GRCh37.dna.primary_assembly.fa.fai",
+      "check/empty-result/control.fa": "/tmp/omicsmatic-arriba-package/check/final-controls/control.fa"
+    },
+    "logical_regular_bytes": 5109375,
+    "available_before_bytes": 1679409557504,
+    "available_after_bytes": 1679414140928,
+    "observed_change_bytes": 4583424,
+    "measurement_start_utc": "2026-12-04T20:00:31.585815+00:00",
+    "measurement_end_utc": "2026-12-04T20:00:31.595586+00:00",
+    "scope_absent": true,
+    "preserved_sha256": {
+      "omicsmatic-qualified.jar": "ad5986ccb9c56afed8be98fd6f6828c11d946f1571c9fa80f223804f3087907b",
+      "omicsmatic-2554b8dd.jar": "2554b8ddf249192268f00754ec50c1cac8c0827f60a78cb7c018926f2d20759d",
+      "check/qualify_vcf.py": "8ed78b514aaf4718702cb72ff0012c64a3c6c1d2f8fb6cd4e64c4e28905718a5",
+      "check/convert_fusions_to_vcf.sh": "66d53f014ac43f26187e702fb48fe68e586def4424e0092c776bac6b76c76c5b"
+    },
+    "active_reference_and_index_preserved": true,
+    "checks": [
+      "Owner, resolved paths, stable inventories and file identity; inspected current same-user process file descriptors, executables, working directories, and arguments before deletion.",
+      "Verified specific input symlinks. Only links inside generated result directories were unlinked. Unchanged external reference and index inode, size, and modification time were verified after cleanup.",
+      "The four active package or verifier files were independently checked by SHA-256 before and after the measured deletion."
+    ]
+  },
+  "restore": "Rebuild using gradlew.bat test --tests org.jlinalg.cli.ArribaCliTest --tests org.jlinalg.cli.ArribaVcfCliTest executableJar. The published JAVA-QUALIFICATION.json, VCF-CONTROLS.json, VCF-RELEASE.json and tools/literature/arriba/qualify_vcf.py reproduce the validation. Original release input and converter are the pinned Arriba 2.3.0 archive members in VCF-RELEASE.json.",
+  "completed_utc": "2026-12-04T20:03:19.6567809Z",
+  "windows": {
+    "removed": [
+      {
+        "path": "D:\\projects\\JLinAlg\\build\\fu-1\\build\\arriba-validation",
+        "regular_files": 14203,
+        "logical_bytes": 740508392.0,
+        "available_before_bytes": 3564316221440,
+        "available_after_bytes": 3565086101504,
+        "observed_change_bytes": 769880064
+      }
+    ],
+    "free_before_bytes": 3564316225536,
+    "free_after_bytes": 3565086101504,
+    "free_change_bytes": 769875968,
+    "preservation": {
+      "main_before": {
+        "head": "653afaa99f6a64b59206791aea20592a89e90729",
+        "tracked_status_count": 46,
+        "diff_sha256": "9c4f1529ac39c1aeaa6ad10c50cddc2cf66bc45f6a82adb28b0c076ebaf3d342",
+        "untracked_path_count": 264,
+        "untracked_paths_sha256": "1a2be442cdec12d5c63d2548ccc68ee8f89f54f192e39ad34302477e982054d5"
+      },
+      "main_after": {
+        "head": "653afaa99f6a64b59206791aea20592a89e90729",
+        "tracked_status_count": 46,
+        "diff_sha256": "9c4f1529ac39c1aeaa6ad10c50cddc2cf66bc45f6a82adb28b0c076ebaf3d342",
+        "untracked_path_count": 264,
+        "untracked_paths_sha256": "1a2be442cdec12d5c63d2548ccc68ee8f89f54f192e39ad34302477e982054d5"
+      },
+      "isolated_before": {
+        "head": "c00e801ac5eb9ea12308aec0787bf2427bea3ac7",
+        "tracked_status_count": 0,
+        "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "untracked_path_count": 22,
+        "untracked_paths_sha256": "bb47d222cd3d7a7b5880ff60e5be644384eab8d30807303d35ab65259146bf9f"
+      },
+      "isolated_after": {
+        "head": "c00e801ac5eb9ea12308aec0787bf2427bea3ac7",
+        "tracked_status_count": 0,
+        "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "untracked_path_count": 22,
+        "untracked_paths_sha256": "bb47d222cd3d7a7b5880ff60e5be644384eab8d30807303d35ab65259146bf9f"
+      },
+      "git_worktree_count": 7,
+      "worktrees_unchanged": true,
+      "qualified_jar_sha256": "779c429e313e195c11445ecae01be8c2a04c094d5d28e277b0ef089705634471",
+      "qualified_jar_unchanged": true,
+      "outer_tracked_content_and_untracked_paths_unchanged": true,
+      "isolated_tracked_content_and_untracked_paths_unchanged": true
+    },
+    "checks": [
+      "The resolved path was exactly the named child of the feature build directory; checked ancestors and every entry for reparse points.",
+      "Each tree was ignored, held no tracked files, Git metadata or nested worktrees. Both checkouts had no merge in progress.",
+      "No external command line using named targets; each file exclusively opened, hashed twice, and checked for stable file identity, size and timestamp.",
+      "The removed build root was verified absent."
+    ]
+  },
+  "retained_for_active_analyses": [
+    "Both remote JARs with recorded SHA-256 and both small original/qualification scripts used by MCF7, P082 and P089 comparisons.",
+    "The separate original Arriba installation, complete human GRCh37 references, STAR index builds, original and developing tumor sample alignments and other active study outputs."
+  ]
+}

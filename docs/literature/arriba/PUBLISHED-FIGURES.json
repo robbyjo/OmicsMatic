@@ -1,0 +1,113 @@
+{
+  "files_sha256": {
+    "P082-supp.pdf": "cfdbf179f148bc0f3f4d69aba10e20d1c35a38d843ff693ce7bbf940fbef4fc9",
+    "P089-main.pdf": "7e6c0cdd4fc60d362dd4cf184af72692290b8869644f34414e8b49113d322325",
+    "P089-tables.xlsx": "e04bca4e3380712b3b900dcb1c51df3d85c39b5d48179078b7a0e6d69cd169f5",
+    "P082-tables.xlsx": "d20da4a3e88086d5a1832f0a6615f18535d418472f5196402ef33c378182ba1c"
+  },
+  "reader_versions": {
+    "pymupdf": "1.25.5",
+    "pillow": "11.2.1",
+    "openpyxl": "3.1.5"
+  },
+  "P082": {
+    "source": "Supplementary Fig. 3c, PDF page 15 (printed page 14).",
+    "study": "E-MTAB-14420 / ERP163870",
+    "library": "CK397 / ERR13632337",
+    "panel_rgb_sha256": "4b42cb0b61c9510f515674d8bba96f5de183814370cde986fb1f215a4671830b",
+    "source_figure_type": "Embedded 1385 × 1385 RGB figure",
+    "structural_evidence": "Strand-seq and optical genome mapping support the chr3 rearrangement. The CK397 RNA panel shows a junction with the intergenic region near RPN1.",
+    "transcript": "ENST00000494292.6 (MECOM), displayed from exon 2.",
+    "junction_5to3": [
+      {
+        "partner": "LINC01565(42298),RPN1(1585)",
+        "chromosome": "chr3",
+        "breakpoint_1based": 128618384,
+        "plotted_arm": "ATCCCAGGCCTGCCGCTCTCTGTGACCTCAG",
+        "plotted_arm_length": 31,
+        "oriented_arm_sha256": "a012eb2bdb6a7411d1d9035cbf3470da5eeaeb87288b48cba3d2faf95c8b639c",
+        "reference_interval_1based_inclusive": [
+          128618384,
+          128618414
+        ],
+        "strand": "-",
+        "source": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr3;start=128618313;end=128618454",
+        "uppercase_reference_window_sha256": "1a0642a6b28c982432483b5ea5acfb735778f495b0b05a76488570e063dd5d63"
+      },
+      {
+        "partner": "MECOM",
+        "chromosome": "chr3",
+        "breakpoint_1based": 169477794,
+        "plotted_arm": "TTGCTAAAACAAGCTCTCACATTAATTTGG",
+        "plotted_arm_length": 30,
+        "oriented_arm_sha256": "20dc112f01304e68d3812503c9ce0a9581c52d7bbbfbb967a274c3a4bc44fc10",
+        "reference_interval_1based_inclusive": [
+          169477765,
+          169477794
+        ],
+        "strand": "-",
+        "source": "https://api.genome.ucsc.edu/getData/sequence?genome=hg38;chrom=chr3;start=169477723;end=169477864",
+        "uppercase_reference_window_sha256": "6fc2489ebcbfcfb37e2b35f60fc801907f8dd453a15fbd9f3e904313ed538b4e"
+      }
+    ],
+    "data_scope": "The public bulk RNA data are held in the ArrayExpress-linked ENA study. The paper names EGA for the separate Strand-seq/CITE-seq data."
+  },
+  "P089": {
+    "source": "Extended Data Fig. 7b on PDF page 30, caption on page 31, and Supplementary Table 4.",
+    "panel_render": {
+      "page_1based": 30,
+      "pdf_clip_points": [
+        60,
+        190,
+        545,
+        307
+      ],
+      "scale": 3,
+      "rgb_sha256": "7a8c2e88b2543a9543473c46c743bcf761af4398bc584f86b4ceecdaba2afe4f"
+    },
+    "source_table_4": {
+      "RCK8": {
+        "row": 8,
+        "Cell": "RCK8",
+        "Histology": "GCB",
+        "ZCCHC7_CNV": "WT",
+        "ZCCHC7_SV": "Fusion",
+        "Group": "Mutant",
+        "Transcriptome_Data (GEO & CCLE)": "GSE207388"
+      },
+      "SUDHL6": {
+        "row": 10,
+        "Cell": "SUDHL6",
+        "Histology": "GCB",
+        "ZCCHC7_CNV": "Gain",
+        "ZCCHC7_SV": "Fusion",
+        "Group": "Mutant",
+        "Transcriptome_Data (GEO & CCLE)": "GSE207388, CCLE"
+      }
+    },
+    "SUDHL6": {
+      "histology_in_panel": "DHL cell line",
+      "partner1": "PVT1",
+      "partner2": "ZCCHC7",
+      "source_features": [
+        "PVT1 intron 1",
+        "ZCCHC7 intron 2",
+        "204 AA",
+        "RING zinc-finger retained"
+      ]
+    },
+    "RCK8": {
+      "histology_in_panel": "non-DHL cell line",
+      "partner1": "CD274",
+      "partner2": "ZCCHC7",
+      "source_features": [
+        "CD274 3′ UTR",
+        "approximately 32 kb downstream of ZCCHC7",
+        "antisense ZCCHC7"
+      ]
+    },
+    "primary_tumors": "Panel c shows two primary DHL PVT1–ZCCHC7 events and one primary DLBCL downstream-ZCCHC7/IGLL5-exon-3 event. The paper links primary tumor RNA-seq to controlled dbGaP phs000235.v20.p6.",
+    "other_modalities": "Panel a is a de novo primary DHL DNA-level finding in P11. Panels d/e use St. Jude ProteinPaint data; 17 B-ALL PAX5–ZCCHC7 observations belong to an external cohort.",
+    "coordinate_scope": "Panel b specifies transcript/regional features. It provides neither nucleotide-resolution coordinates nor the fusion-arm sequences. The genomic build for this RNA reanalysis is unreported. Source GEO RNA processing used GRCh37."
+  }
+}
