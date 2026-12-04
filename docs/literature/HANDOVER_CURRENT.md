@@ -4,6 +4,8 @@ The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJ
 
 The 24 FastQC papers describe 28 methods paragraphs. The catalog now distinguishes raw, trimmed and mapped data and records five historical releases. On 5,000 public blood alignments, the four 0.11 releases reported five failing modules each, compared with four for 0.12.1 and 0.13.0. All 30 packaged comparisons matched direct reports, and four failure controls preserved an actionable warning. [Commands and warnings](../fastqc-paper-workflows.md) · [Study roles](fastqc/SOURCE-ROLES.json) · [Qualification](fastqc/QUALIFICATION.json)
 
+FastQC cleanup recovered 923.9 MiB on Windows. All six installed releases passed checksum and startup checks afterward. The public reference was read back from its pinned GCS generation. [Cleanup receipt](fastqc/CLEANUP.json)
+
 The popscle release used in the blood single-cell study now runs demuxlet, freemuxlet and dsc-pileup. Across nine comparisons, the packaged commands matched direct upstream tables. On the 40-candidate control, demuxlet recovered all 24 known singlets, three donor pairs and one ambiguous droplet. On a chromosome 1 slice of a public blood pool, 12 of its 14 confident donor calls agreed with the authors’ whole-data assignments. The two disagreements, 361 ambiguous calls and nine absent barcodes are recorded. [Commands and warnings](../popscle.md) · [Paper roles](popscle/SOURCE-ROLES.json) · [Qualification](popscle/QUALIFICATION.json)
 
 Cleanup recovered 1149.3 MiB across Windows and Linux. The retained popscle executable passed its startup and checksum checks. All eleven public reference files matched the archived GCS generation. [Cleanup receipt](popscle/CLEANUP.json)
