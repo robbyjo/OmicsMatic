@@ -1,3 +1,17 @@
+# Historical BCFtools workflows across 27 papers
+
+250 papers · 243 validated tool families (46 native, 197 upstream) · 2,523 reviewed observations · 272 pending observations · 210 missing labels.
+
+BCFtools now supports historical cohort merges, quality filters, normalization, ordered haplotype consensus, ROH and gene-level transcript selection in addition to the original hts-tools operations.
+
+**Warnings and required actions**
+
+Choose the reported version, match the reference build and verify the model, sample order and allele definitions. Inspect no-information ROH samples and consensus skips. Several studies leave the exact command unspecified.
+
+[Command and comparison results](../../bcftools-studies.md)
+
+---
+
 # Differential splicing from aligned reads and deposited P027 results
 
 250 papers · 243 validated tool families (46 native, 197 upstream) · 2,497 reviewed observations · 298 pending observations · 210 missing labels.

@@ -267,6 +267,8 @@ public final class JLinAlgCli {
             return SequenceUtilsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("finemap"))
             return FinemapCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("bcftools-study"))
+            return BcfStudyCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("rmats"))
             return RmatsFitCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("easyqc"))
@@ -683,6 +685,7 @@ public final class JLinAlgCli {
                 java -jar omicsmatic-<version>.jar bcl-fastq --help
                 java -jar omicsmatic-<version>.jar facsdiva --help
                 java -jar omicsmatic-<version>.jar loupe-tools --help
+                java -jar omicsmatic-<version>.jar bcftools-study --help
                 java -jar omicsmatic-<version>.jar rmats --help
                 java -jar omicsmatic-<version>.jar easyqc --help
                 java -jar omicsmatic-<version>.jar umi-tools --help

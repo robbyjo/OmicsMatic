@@ -1,0 +1,279 @@
+{
+  "P007": {
+    "primary": 37,
+    "paragraphs": [
+      37
+    ],
+    "version": null,
+    "role": "Variant and interval analysis",
+    "use": "Listed BCFtools alongside BEDTools and VCFtools in largely GRCh37 analyses of skeletal regulatory variation. The paper assigns coordinate conversion to liftOver.",
+    "scope": "No BCFtools subcommand or version is specified."
+  },
+  "P024": {
+    "primary": 59,
+    "paragraphs": [
+      59
+    ],
+    "version": "1.9",
+    "role": "Cohort and reference-panel merging",
+    "use": "Merged study genotypes with GRCh38 v2a 1000 Genomes genotypes for ancestry assignment. PLINK 2 performed filtering, LD pruning and PCA.",
+    "scope": "The 1.9 merge is qualified on public samples. The original merged panel and ancestry assignments were not reproduced."
+  },
+  "P027": {
+    "primary": 30,
+    "paragraphs": [
+      30
+    ],
+    "version": "1.13",
+    "role": "Variant identification",
+    "use": "Used SAMtools and BCFtools 1.13 for variant identification after aligning C. elegans reads. GATK subsequently genotyped the mapping SNPs.",
+    "scope": "The existing calling adapter validates 1.24. The paper's 1.13 calling settings and pooled study calls remain unverified."
+  },
+  "P033": {
+    "primary": 59,
+    "paragraphs": [
+      59
+    ],
+    "version": "1.12",
+    "role": "Phased local sequence reconstruction",
+    "use": "Applied Clair3 and Sniffles2 calls to local reference sequence for each haplotype using consensus 1.12. The authors then extracted sequence around STR sites and used Tandem Repeat Finder for characterization.",
+    "scope": "Historical consensus was tested against independently constructed phased sequence. Original STR windows and repeat-size measurements remain unverified."
+  },
+  "P041": {
+    "primary": 65,
+    "paragraphs": [
+      65
+    ],
+    "version": "1.11",
+    "role": "Runs of homozygosity",
+    "use": "Called ROH with 1.11 defaults on unmasked datasets, then counted segments longer than one megabase per individual and summed their lengths.",
+    "scope": "The adapter supports upstream likelihood-based inference and an exclusive length threshold. The original cohorts and figure are unavailable to this validation."
+  },
+  "P042": {
+    "primary": 42,
+    "paragraphs": [
+      42
+    ],
+    "version": "1.9",
+    "role": "VCF processing",
+    "use": "Processed breast-cancer VCF files with BCFtools 1.9. VEP supplied consequence annotations, and reviewers curated calls in the Inocras genome browser.",
+    "scope": "The paragraph does not identify the BCFtools processing commands."
+  },
+  "P045": {
+    "primary": 38,
+    "paragraphs": [
+      38,
+      40
+    ],
+    "version": null,
+    "role": "Variant annotation and dataset statistics",
+    "use": "Merged per-sample VCFs by chromosome and used annotate with dbSNP 142. Used stats to summarize variants and estimated heterozygosity from heterozygous and total genotype calls. Picard handled genome-build conversion.",
+    "scope": "Cohort merging and the existing stats command are available. The dbSNP 142 annotation and per-individual study results are pending."
+  },
+  "P073": {
+    "primary": 34,
+    "paragraphs": [
+      34
+    ],
+    "version": "1.9",
+    "role": "Cohort and reference-panel merging",
+    "use": "Merged AIDA genotypes and 2,504 reference samples with BCFtools 1.9 after selecting autosomal nonpalindromic variants. PLINK 1.9 performed PCA.",
+    "scope": "Sample, genotype and missing-call preservation were tested with 1.9. The original ancestry analysis was not rerun."
+  },
+  "P075": {
+    "primary": 51,
+    "paragraphs": [
+      51,
+      52
+    ],
+    "version": null,
+    "role": "Allelic imbalance and phasing",
+    "use": "Custom scripts used mpileup for allelic-skew analysis. A second analysis used mpileup with allele-split alignments to call junctions for locus-specific phasing.",
+    "scope": "The generic calling adapter does not implement the authors' read grouping, donor-level skew tests or junction-based phasing."
+  },
+  "P095": {
+    "primary": 13,
+    "paragraphs": [
+      13
+    ],
+    "version": null,
+    "role": "Personalized promoter sequence",
+    "use": "Applied consensus to SNVs to construct both personal haplotypes around transcription start sites for expression prediction. For the negative-strand Xpresso window, the authors extracted an asymmetric interval and reverse-complemented the resulting sequence.",
+    "scope": "Regional phased SNP-only consensus and optional negative-strand reverse complementation are implemented. Model-specific input intervals and the original predictions remain unverified."
+  },
+  "P097": {
+    "primary": 32,
+    "paragraphs": [
+      32
+    ],
+    "version": "1.16",
+    "role": "Biallelic variant filtering and ID standardization",
+    "use": "Filtered imputed build-37 genotypes to biallelic variants and standardized variant names with 1.16. PLINK2 performed subsequent genotype and sample filters.",
+    "scope": "The original release supports biallelic selection and a caller-supplied naming template. The paper does not supply the exact template."
+  },
+  "P108": {
+    "primary": 50,
+    "paragraphs": [
+      50
+    ],
+    "version": "1.11",
+    "role": "Imputation quality and array harmonization",
+    "use": "Used BCFtools 1.11 and PLINK after imputation. Selected variants with R² greater than 0.8 and merged arrays on their shared well-imputed sites. The authors describe further PLINK filters separately.",
+    "scope": "Strict INFO filtering and exact shared-allele merging are available. The paper does not identify every tool assignment or supply the original arrays."
+  },
+  "P114": {
+    "primary": 34,
+    "paragraphs": [
+      34,
+      64,
+      73
+    ],
+    "version": "1.19",
+    "role": "CNV concordance",
+    "use": "Compared rare CNV calls with Psychiatric Genomics Consortium calls, using an overlap threshold above 75 percent. Repeated the comparison at the 10-probe and 15-probe thresholds.",
+    "scope": "The VCF merge command does not implement the authors' interval concordance analysis. The overlap denominator and full benchmark need separate validation."
+  },
+  "P119": {
+    "primary": 48,
+    "paragraphs": [
+      48
+    ],
+    "version": "1.20",
+    "role": "Amplicon variant quantification",
+    "use": "Used BCFtools 1.20 and vafCorrect to quantify variant fractions in targeted amplicon sequencing of human cells. Reported depth and allele-fraction criteria for the outcome table.",
+    "scope": "The study does not attribute the correction step to BCFtools. Its amplicon workflow remains unverified."
+  },
+  "P130": {
+    "primary": 47,
+    "paragraphs": [
+      47
+    ],
+    "version": "1.10.2",
+    "role": "Post-imputation processing",
+    "use": "Listed BCFtools 1.10.2 with SAMtools, PLINK and R for postprocessing imputed genotypes. Reported frequency and imputation-quality exclusions before further QC.",
+    "scope": "The division of individual filters between programs is unspecified; the exact 1.10.2 pipeline remains unverified."
+  },
+  "P145": {
+    "primary": 44,
+    "paragraphs": [
+      44
+    ],
+    "version": "1.10",
+    "role": "Multiallelic splitting and normalization",
+    "use": "Converted multiallelic sites to biallelic variants and left-aligned them with BCFtools 1.10 before downstream filtering and VEP annotation.",
+    "scope": "The matching upstream normalization and sorting were tested with multiallelic and left-shiftable variants."
+  },
+  "P154": {
+    "primary": 46,
+    "paragraphs": [
+      46
+    ],
+    "version": "1.10.2",
+    "role": "Exome genotype and site quality control",
+    "use": "Used 1.10.2 on UK Biobank exome pVCFs, applying SNP/indel-specific depth and allelic-balance requirements, missingness and HWE filters, and a cohort-wide coverage criterion.",
+    "scope": "The simpler INFO and allele-count filters do not reproduce this genotype-level QC pipeline."
+  },
+  "P159": {
+    "primary": 31,
+    "paragraphs": [
+      31
+    ],
+    "version": null,
+    "role": "ROH calling, cohort QC and functional annotation",
+    "use": "Called ROH within cohorts and genetic ancestry groups. The supplement specifies common variants, genotype quality and depth filters, four LD-thinning settings, and retention of ROH with mean Phred quality at least 20. It also describes variant QC with 1.16 and bcftools/csq annotation on GENCODE 43 canonical transcripts.",
+    "scope": "ROH quality filtering and fraction of a user-supplied genome denominator are implemented. The ROH binary version is unspecified. The separate 1.16 QC, LD-thinning series, csq analysis and full FROH distributions remain unverified."
+  },
+  "P164": {
+    "primary": 36,
+    "paragraphs": [
+      36,
+      41
+    ],
+    "version": null,
+    "role": "Assembly correction and a conflicting tool attribution",
+    "use": "Used BCFtools to incorporate filtered structural-variant corrections into two mouse assemblies. A separate paragraph reports GFF3 non-overlap with 'bcftools' version 2.31.0 and intersect -v.",
+    "scope": "The second executable/version conflicts with documented BCFtools commands. Preserve the published wording and leave that attribution unresolved. No correction or gene-exclusion recipe is inferred."
+  },
+  "P171": {
+    "primary": 50,
+    "paragraphs": [
+      50,
+      52
+    ],
+    "version": "1.20",
+    "role": "VCF merging in a plant pangenome",
+    "use": "Merged VCFs after alignment conversion and again after Paragraph SV genotyping using 1.20. The study retained biallelic SVs; separate tools handled left alignment, graph construction, annotation and imputation.",
+    "scope": "The 1.20 cohort merge and allele selection are available. The wheat accessions and tetraploid genotype outputs were not reproduced."
+  },
+  "P180": {
+    "primary": 28,
+    "paragraphs": [
+      28
+    ],
+    "version": null,
+    "role": "Variant statistics",
+    "use": "Counted SNPs and indels at variant positions in a VCF containing 36 Armenian samples. The authors defined variant loci by observed nonreference alleles.",
+    "scope": "The existing stats operation supports summaries. The study's precise command, reference and per-cohort counts remain unverified."
+  },
+  "P187": {
+    "primary": 5,
+    "paragraphs": [
+      5,
+      8
+    ],
+    "version": "1.15.1",
+    "role": "Imputation quality and gene-overlapping SNP selection",
+    "use": "Retained imputed genotypes with R² greater than 0.3. Used BCFtools 1.15.1 and BEDTools to select SNPs overlapping gene coordinates for donor deconvolution.",
+    "scope": "Strict quality filtering, SNP selection and regions-file restriction are available. Construction of the original gene intervals and donor assignments remains separate."
+  },
+  "P194": {
+    "primary": 10,
+    "paragraphs": [
+      10
+    ],
+    "version": null,
+    "role": "Transcript consequence selection",
+    "use": "Used +split-vep to separate variant consequences by transcript, prioritizing protein-coding MANE Select transcripts with a GENCODE 39 canonical fallback for genes without MANE Select.",
+    "scope": "Qualified on known transcript annotations using an explicit gene-level priority map. The original transcript catalog and burden tests were not reproduced."
+  },
+  "P214": {
+    "primary": 9,
+    "paragraphs": [
+      9
+    ],
+    "version": "1.14",
+    "role": "ROH calling and variant normalization",
+    "use": "Identified ROH using BCFtools 1.14. Supplementary Table S5 specifies one worker thread and a default allele frequency of 0.4 for DeepVariant calls. It also specifies splitting multiallelics, FASTA normalization and sorting, and lists csq in annotation processing.",
+    "scope": "The 1.14 likelihood-mode ROH settings and normalization are tested. Study calls, clinical interpretation and its csq-based annotation remain unverified."
+  },
+  "P220": {
+    "primary": 14,
+    "paragraphs": [
+      14
+    ],
+    "version": null,
+    "role": "Transcript consequence selection",
+    "use": "Separated variants by transcript using +split-vep. Selected protein-coding MANE Select transcripts, falling back to the GENCODE 39 canonical transcript for genes lacking MANE Select.",
+    "scope": "A gene-level priority map enforces the specified fallback. Original study categorization and association analysis remain unverified."
+  },
+  "P229": {
+    "primary": 11,
+    "paragraphs": [
+      11
+    ],
+    "version": null,
+    "role": "Matching cohort and reference variants",
+    "use": "Matched Omani genotypes with 1000 Genomes Phase 3 variants by position and allele using BCFtools and PLINK. A separate reference merge preceded global-ancestry inference.",
+    "scope": "The exact shared-allele merge was tested. Missingness exclusions, LD pruning, ancestry inference and downstream attribution are separate."
+  },
+  "P247": {
+    "primary": 84,
+    "paragraphs": [
+      84
+    ],
+    "version": "1.21",
+    "role": "Phased haplotype reconstruction",
+    "use": "Reconstructed haplotypes with consensus 1.21 from three phased variant call sets. The authors removed conflicting overlaps and unsupported symbolic alternative alleles, retaining symbolic deletions where usable.",
+    "scope": "The exact release was tested for phased sequence reconstruction. The authors' overlap resolution and symbolic-allele preprocessing remain unverified."
+  }
+}

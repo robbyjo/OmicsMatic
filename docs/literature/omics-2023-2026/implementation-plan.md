@@ -1,3 +1,17 @@
+# Historical BCFtools workflows across 27 papers
+
+250 papers · 243 validated tool families (46 native, 197 upstream) · 2,523 reviewed observations · 272 pending observations · 210 missing labels.
+
+BCFtools now supports historical cohort merges, quality filters, normalization, ordered haplotype consensus, ROH and gene-level transcript selection in addition to the original hts-tools operations.
+
+**Warnings and required actions**
+
+Choose the reported version, match the reference build and verify the model, sample order and allele definitions. Inspect no-information ROH samples and consensus skips. Several studies leave the exact command unspecified.
+
+[Command and comparison results](../../bcftools-studies.md)
+
+---
+
 # Differential splicing from aligned reads and deposited P027 results
 
 250 papers · 243 validated tool families (46 native, 197 upstream) · 2,497 reviewed observations · 298 pending observations · 210 missing labels.
@@ -1218,7 +1232,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | MACS | 32 | native-subset-validated | Native track-peaks supplied-score threshold/gap/span and plateau-summit subset, checked against 129 actual MACS3 3.1.0 bdgpeakcall runs for positive float32 cutoffs. Explicit reference/missing/precision choices, 64-bit native bounds and actionable warnings. Alignment-based callpeak failed on Windows; HMMRATAC is unavailable. No background/PQ scoring, full old-version, zero/signed-summit or whole-pipeline equivalence |
 | GATK | 30 | upstream-adapter-validated | Official hash-pinned GATK 4.7.0.0 HaplotypeCaller with explicit uniform ploidy and Java kernels, CombineGVCFs, GenotypeGVCFs and typed SNP/indel VariantFiltration. Native exact FASTA metadata helper, strict BAM/read-group/reference/gVCF contracts, preserved sites/genotypes/prior filters and explicit missing-annotation policy. Legacy realignment, Mutect2/somatic, BQSR/VQSR, capture/ALT pipelines and old-version parity remain open |
 | Leiden | 24 | upstream-adapter-validated | leidenalg 0.12.0 RB configuration partition on explicit weighted union kNN or supplied undirected nodes/edges; seeded real fixtures, original weights and isolates validated. Supports single-resolution CPM and seeded, warm-started CPM sweeps with explicit supplied graph and strict size-ratio cutoff. |
-| BCFtools | 27 | upstream-adapter-validated | BCFtools/HTSlib 1.24 mpileup/multiallelic calling with explicit uniform ploidy, reference normalization/allele splitting, QUAL soft filters, sample selection with allele-count updates, and stats. Known diploid/haploid SNV calls and genotype/allele fixtures validated. No inferred pool/mosaic/sex model or full old-version parity |
+| BCFtools | 27 | upstream-adapter-validated | BCFtools now supports historical cohort merges, quality filters, normalization, ordered haplotype consensus, ROH and gene-level transcript selection in addition to the original hts-tools operations. |
 | coloc | 27 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |
 | clusterProfiler | 25 | upstream-adapter-validated | Original clusterProfiler4.20.3 supplied-set enricher ORA and GSEA through enrichit0.2.6,explicit multilevel/permute/sample,null/tail/seed/universe/query and complete-family rules. Native Java score/log-hypergeometric/adjustment and original identity/count/leading-edge audits;raw RDS,original values and all omissions retained. Storey q-values are not BH values. No enrichGO/online annotation,old-version or whole-paper parity. See ENRICHMENT_WORKFLOWS.md |
 | PLINK 2 | 25 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. Separately validated native genotype-score applies supplied weights to resolved diploid human autosomal BED hard calls. Explicit ea/oa and supplied effect-allele frequencies, error/mean-impute/omit policies, sum/average/observed versus denominator counts and all-missing unreportability. Java only. See GENOTYPE_SCORE_WORKFLOWS.md. Typed original GLM/QC/pruning/PCA subsets are available in the development candidate; the broader family retains method-overlap. |

@@ -1,3 +1,17 @@
+# Historical BCFtools workflows across 27 papers
+
+250 papers · 243 validated tool families (46 native, 197 upstream) · 2,523 reviewed observations · 272 pending observations · 210 missing labels.
+
+BCFtools now supports historical cohort merges, quality filters, normalization, ordered haplotype consensus, ROH and gene-level transcript selection in addition to the original hts-tools operations.
+
+**Warnings and required actions**
+
+Choose the reported version, match the reference build and verify the model, sample order and allele definitions. Inspect no-information ROH samples and consensus skips. Several studies leave the exact command unspecified.
+
+[Command and comparison results](../../bcftools-studies.md)
+
+---
+
 # Differential splicing from aligned reads and deposited P027 results
 
 250 papers · 243 validated tool families (46 native, 197 upstream) · 2,497 reviewed observations · 298 pending observations · 210 missing labels.
@@ -1294,7 +1308,7 @@ Nature · 2026-09-23 · [DOI](https://doi.org/10.1038/s41586-026-11053-x) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BCFtools | Variant manipulation, calling, normalization and filtering. | Methods / MPRA design / Library design |
+| BCFtools | Listed BCFtools alongside BEDTools and VCFtools in largely GRCh37 analyses of skeletal regulatory variation. The paper assigns coordinate conversion to liftOver. | Methods / MPRA design / Library design |
 | BEDTools | BEDTools, VCFtools and BCFtools were named together for analyses conducted primarily on GRCh37. UCSC liftOver handled changes of assembly. | Methods / MPRA design / Library design |
 | Bowtie 2 | Aligned paired-end chondrocyte ATAC-seq/CUT&Tag reads to GRCh38 using Bowtie 2 2.5.1 very-sensitive alignment with dovetail allowed and insert bounds 0 to 700, before Picard duplicate removal and MACS3 peaks. | Methods / Chondrocyte ATAC-seq and CUT&Tag |
 | DESeq2 | Tested expression differences using a DESeq2 likelihood-ratio model including cell condition and species. Repeated analysis after aligning to human and ape references, adjusted P values by BH and described fold-change shrinkage. Cross-reference agreement and direction filters selected final genes. | Methods / Identification of gene expression differences |
@@ -1650,7 +1664,7 @@ Nature · 2026-09-23 · [DOI](https://doi.org/10.1038/s41586-025-09573-z) · [Pr
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | BD FACSDiva | FANS collection of frozen-brain nuclei for downstream profiling. | Methods / Isolation and FANS of nuclei from frozen brain specimens with hashing |
-| BCFtools | Variant manipulation, calling, normalization and filtering. | Methods / Processing of genotypes |
+| BCFtools | Merged study genotypes with GRCh38 v2a 1000 Genomes genotypes for ancestry assignment. PLINK 2 performed filtering, LD pruning and PCA. | Methods / Processing of genotypes |
 | Beagle | Estimated haplotypes across the selected MAPT/17q21.31 genotypes after PCA and three-cluster haplotype grouping; the source reports one burn-in and 23 phasing iterations. | Methods / MAPT locus haplotyping |
 | CellBender | Checked possible ambient RNA contamination with CellBender within the snRNA-seq quality-control pipeline. | Methods / Processing of snRNA-seq data / QC |
 | Harmony | Harmony removed sequencing-batch effects. Corrected PCA embeddings supplied neighbourhood graphs across successive rounds of cell-class and subclass clustering. | Methods / Processing of snRNA-seq data / Batch correction |
@@ -1712,7 +1726,7 @@ Nature · 2025-12-10 · [DOI](https://doi.org/10.1038/s41586-025-09853-8) · [Pr
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | AlphaFold | Used predicted protein structures in the study's structural analysis. | Methods / AlphaFold3 multimer prediction |
-| BCFtools | Identified variants together with SAMtools after BWA alignment of pooled C. elegans mutant-lineage whole-genome reads; mapping SNPs were subsequently genotyped with GATK. | Methods / EMS screening and whole-genome sequencing |
+| BCFtools | Used SAMtools and BCFtools 1.13 for variant identification after aligning C. elegans reads. GATK subsequently genotyped the mapping SNPs. | Methods / EMS screening and whole-genome sequencing |
 | Bowtie 2 | Short-read alignment. | Methods / RIP–seq |
 | BWA | BWA-MEM aligned C. elegans whole-genome sequencing reads to WBcel235/ce11 before SAMtools and BCFtools variant analysis. | Methods / EMS screening and whole-genome sequencing |
 | CLAPAnalysis | Processed paired RIP-seq through a Snakemake workflow based on CLAPAnalysis with modified alignment parameters: Trim Galore/FastQC, Bowtie2 repetitive-RNA subtraction, STAR genomic alignment and Picard duplicate removal. | Methods / RIP–seq |
@@ -1835,7 +1849,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06842-7) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BCFtools | Variant manipulation, calling, normalization and filtering. | Methods / Analysis of STRs |
+| BCFtools | Applied Clair3 and Sniffles2 calls to local reference sequence for each haplotype using consensus 1.12. The authors then extracted sequence around STR sites and used Tandem Repeat Finder for characterization. | Methods / Analysis of STRs |
 | BEDTools | BEDTools intersect required full containment of the gene interval in a CNV with an overlap fraction of 1.0. | Methods / Analysis of large CNVs |
 | BWA-MEM2 | Mapped matched Illumina short-read libraries to hg38 and T2T-chm13 with BWA-MEM2 2.2.1 and -Y, using sex-specific reference genomes while comparing long-read mappings separately. | Methods / Alignment to reference genome |
 | Guppy | Nanopore basecalling; distinguish the fish name. | Methods / ONT data processing |
@@ -1979,7 +1993,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06831-w) · [Pr
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | ADMIXTURE | Estimated global ancestry after merging with low-coverage 1000 Genomes and LD thinning, testing K=2..12 with CV and reporting K=6. Separately analyzed ancestry-masked data with K=2..8, with CV supporting K=4/5, and compared structure in other continental cohorts. | Methods / Ancestry inference |
-| BCFtools | Variant manipulation, calling, normalization and filtering. | Methods / Runs of homozygosity |
+| BCFtools | Called ROH with 1.11 defaults on unmasked datasets, then counted segments longer than one megabase per individual and summed their lengths. | Methods / Runs of homozygosity |
 | BEAST | Inferred mitochondrial phylogenies using BEAST before summarizing maximum clade credibility trees. | Methods / Mitochondrial genetic structure and diversity |
 | GATK | Called mitochondrial variants with GATK 3.8-0 HaplotypeCaller using haploid ploidy and checked maternal parent-offspring concordance before phylogenetic analyses. | Methods / Mitochondrial genetic structure and diversity |
 | KING | Genetic kinship and relatedness estimation. | Methods / Kinship inference |
@@ -2001,7 +2015,7 @@ Nature · 2025-12-03 · [DOI](https://doi.org/10.1038/s41586-025-09812-3) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BCFtools | Variant manipulation, calling, normalization and filtering. | Methods / Genomic analysis and interpretation |
+| BCFtools | Processed breast-cancer VCF files with BCFtools 1.9. VEP supplied consequence annotations, and reviewers curated calls in the Inocras genome browser. | Methods / Genomic analysis and interpretation |
 | BWA | BWA-MEM aligned breast cancer whole-genome reads to GRCh38 for subsequent genomic analysis. | Methods / Genomic analysis and interpretation |
 | CancerVision | Ran whole-genome cancer analysis and interpretation through the CancerVision platform, including mapping, preprocessing and somatic calling. | Methods / Genomic analysis and interpretation |
 | DELLY | Structural variant discovery. | Methods / Genomic analysis and interpretation |
@@ -2069,7 +2083,7 @@ Nature · 2025-12-03 · [DOI](https://doi.org/10.1038/s41586-025-09811-4) · [Pr
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | ADMIXTURE | Used unsupervised ADMIXTURE 1.3.0 to estimate ancestry components from pseudohaploidized data for K=2..10, reporting 25 iterations for each K. | Methods / Analysis of pseudohaploidized data |
-| BCFtools | Variant manipulation, calling, normalization and filtering. | Methods / Analysis of complete genomes |
+| BCFtools | Merged per-sample VCFs by chromosome and used annotate with dbSNP 142. Used stats to summarize variants and estimated heterozygosity from heterozygous and total genotype calls. Picard handled genome-build conversion. | Methods / Analysis of complete genomes |
 | BWA | The study used bwa aln against hs37d5. SAMtools merged resequenced libraries before PCR duplicate handling. | Methods / Data processing and authentication |
 | Picard | Lifted per-chromosome, dbSNP-annotated human variants using LiftoverVcf and the UCSC hg19ToHg38 chain. Removed positions that changed chromosomes. | Methods / Analysis of complete genomes |
 | PLINK | Used for genotype quality control; LD-based variant selection. | Methods / Analysis of pseudohaploidized data |
@@ -2642,7 +2656,7 @@ Nature Genetics · 2024-12-03 · [DOI](https://doi.org/10.1038/s41588-024-02019-
 | popscle | Identified popscle v0.1-beta as the source of freemuxlet in blood single-cell preprocessing and donor demultiplexing. | Methods / scRNA-seq data processing and QC |
 | freemuxlet | Used freemuxlet within the blood single-cell study’s preprocessing and doublet/donor demultiplexing workflow alongside DRAGEN and Cell Ranger. The methods identify the popscle v0.1-beta repository. | Methods / scRNA-seq data processing and QC |
 | HaploReg | Used HaploReg to examine the regulatory chromatin at rs6751481 and rs74258942. Reported a blood-associated promoter and enhancer, respectively. | Results / trans-sQTLs are highly cell-type-specific |
-| BCFtools | Variant manipulation, calling, normalization and filtering. | Methods / Genotype data processing and QC |
+| BCFtools | Merged AIDA genotypes and 2,504 reference samples with BCFtools 1.9 after selecting autosomal nonpalindromic variants. PLINK 1.9 performed PCA. | Methods / Genotype data processing and QC |
 | BEDTools | Overlapping exons were merged before calculating the percentage of exonic bases covered by sequencing reads. | Methods / Quantification of mRNA AS |
 | Cell Ranger | Reported Cell Ranger v7.0.1 in the initial pooled 5-prime RNA-seq processing/QC workflow with DRAGEN and Freemuxlet, using GRCh38/GENCODE32. A Cell Ranger barcode whitelist was reused for separate STARsolo splicing alignment. | Methods / scRNA-seq data processing and QC |
 | coloc | Shared-signal colocalization analysis. | Methods / Complex trait associations |
@@ -2692,7 +2706,7 @@ Nature Genetics · 2026-10-02 · [DOI](https://doi.org/10.1038/s41588-026-02776-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BCFtools | Variant manipulation, calling, normalization and filtering. | Methods / Allele-specific RNA-seq analysis |
+| BCFtools | Custom scripts used mpileup for allelic-skew analysis. A second analysis used mpileup with allele-split alignments to call junctions for locus-specific phasing. | Methods / Allele-specific RNA-seq analysis |
 | Bowtie 2 | Short-read alignment. | Methods / Single-allele MCC analysis |
 | FLASH | After adapter removal with Trim Galore 0.3.1, reconstructed full paired reads using FLASH 1.2.11 in single-allele MCC analysis. Subsequent stages used BLAT 35 on capture-site mini-chromosomes, custom splitting and Bowtie2 alignment, allele assignment and ligation-junction analysis. | Methods / Single-allele MCC analysis |
 | Trim Galore | Removed sequencing adapters with Trim Galore 0.3.1 before FLASH 1.2.11 paired-read reconstruction in single-allele MCC analysis; BLAT and custom SNP/ligation-junction analysis followed. | Methods / Single-allele MCC analysis |
@@ -3069,7 +3083,7 @@ Nature Genetics · 2023-11-30 · [DOI](https://doi.org/10.1038/s41588-023-01574-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BCFtools | Variant manipulation, calling, normalization and filtering. | Methods / Constructing personalized input sequences |
+| BCFtools | Applied consensus to SNVs to construct both personal haplotypes around transcription start sites for expression prediction. For the negative-strand Xpresso window, the authors extracted an asymmetric interval and reverse-complemented the resulting sequence. | Methods / Constructing personalized input sequences |
 | SAMtools | SAMtools extracted a strand-dependent genomic interval near each transcription start site before BCFtools applied variants. Negative-strand sequences were reverse complemented. | Methods / Constructing personalized input sequences |
 | SuSiE | Bayesian fine-mapping and credible sets. | Methods / QTL effect direction classification |
 
@@ -3104,7 +3118,7 @@ Nature Genetics · 2025-11-27 · [DOI](https://doi.org/10.1038/s41588-025-02413-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BCFtools | Variant manipulation, calling, normalization and filtering. | Methods / Genotyping |
+| BCFtools | Filtered imputed build-37 genotypes to biallelic variants and standardized variant names with 1.16. PLINK2 performed subsequent genotype and sample filters. | Methods / Genotyping |
 | coloc | Shared-signal colocalization analysis. | Methods / Replication |
 | DIA-NN | Data-independent acquisition proteomic quantification. | Methods / Proteomics |
 | Minimac | Received chromosome-wise GRCh37 VCF genotypes for1, 980 Tarkin participants previously imputed using Minimac3 without indels, and performed subsequent biallelic selection, BCFtools naming and PLINK2 sample/variant QC. | Methods / Genotyping |
@@ -3354,7 +3368,7 @@ Nature Genetics · 2023-11-30 · [DOI](https://doi.org/10.1038/s41588-023-01560-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | ACAT | Cauchy aggregation of association evidence. | Methods / Trait association and stepwise hypothesis testing |
-| BCFtools | Variant manipulation, calling, normalization and filtering. | Methods / Adult brain reference panel processing and model training |
+| BCFtools | Used BCFtools 1.11 and PLINK after imputation. Selected variants with R² greater than 0.8 and merged arrays on their shared well-imputed sites. The authors describe further PLINK filters separately. | Methods / Adult brain reference panel processing and model training |
 | ComBat | Batch-effect adjustment. | Methods / Adult brain reference panel processing and model training |
 | CrossMap | Genome-assembly coordinate conversion with format-specific interval, alignment and variant handling. | Methods / Adult brain reference panel processing and model training |
 | DESeq2 | Used DESeq2 1.38.3 variance stabilization in expression reference-panel processing for GTEx, developmental brain and adult brain analyses, alongside described TMM/log-CPM normalization, batch handling and residualization before predictive/QTL models. | Methods / GTEx processing and model training |
@@ -3487,7 +3501,7 @@ Nature Genetics · 2026-09-11 · [DOI](https://doi.org/10.1038/s41588-026-02732-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BCFtools | Variant manipulation, calling, normalization and filtering. | Methods / Validation against PGC study pipeline |
+| BCFtools | Compared rare CNV calls with Psychiatric Genomics Consortium calls, using an overlap threshold above 75 percent. Repeated the comparison at the 10-probe and 15-probe thresholds. | Methods / Validation against PGC study pipeline |
 | GATK | Variant discovery and recalibration. | Methods / CNV calling using WES data |
 | METAL | GWAS meta-analysis. | Methods / Meta-analysis of gene-level associations |
 | PLINK | Genotype QC, association, relatedness, LD or score calculations. | Methods / Rare CNV calling and QC in EAS samples |
@@ -3581,7 +3595,7 @@ Nature Genetics · 2024-10-18 · [DOI](https://doi.org/10.1038/s41588-024-01948-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | BD FACSDiva | FACSDiva acquisition followed by FlowJo 10 or FCS Express 7 analysis. | Methods / Flow cytometry |
-| BCFtools | Variant manipulation, calling, normalization and filtering. | Methods / Amplicon sequencing |
+| BCFtools | Used BCFtools 1.20 and vafCorrect to quantify variant fractions in targeted amplicon sequencing of human cells. Reported depth and allele-fraction criteria for the outcome table. | Methods / Amplicon sequencing |
 | PyMOL | Visualized crystal structures using PyMOL v2.4.1 in the PARP-trapping study. | Methods / PARP trapping assays |
 
 XML SHA-256: `42eeeb05178996bac2de1340c1e8d100b224532c45bd62dd96daaa2fc852dca6`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -3785,7 +3799,7 @@ Nature Genetics · 2024-10-08 · [DOI](https://doi.org/10.1038/s41588-024-01939-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BCFtools | Variant manipulation, calling, normalization and filtering. | Methods / Genotype data and quality control |
+| BCFtools | Listed BCFtools 1.10.2 with SAMtools, PLINK and R for postprocessing imputed genotypes. Reported frequency and imputation-quality exclusions before further QC. | Methods / Genotype data and quality control |
 | coloc | Shared-signal colocalization analysis. | Methods / Statistical analyses / Colocalization analyses |
 | FAVOR | Used FAVOR alongside FUMA for variant/gene mapping and functional-enrichment analyses. | Methods / Statistical analyses / FUMA and FAVOR annotation, gene-prioritization and functional enrichment pipeline |
 | FUMA | Used FUMA and FAVOR for NPE variant-to-gene prioritization at P ≤ 1e-5 and within 10 kb of a protein-coding transcription start or end site. Ran MAGMA 1.10 gene and MSigDB GO/curated-set tests with gene threshold 2.5e-6 and per-NPE Bonferroni pathway correction. | Methods / Statistical analyses / FUMA and FAVOR annotation, gene-prioritization and functional enrichment pipeline |
@@ -4074,7 +4088,7 @@ Nature Genetics · 2026-08-14 · [DOI](https://doi.org/10.1038/s41588-026-02709-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | AUCell | Rank-based gene-set activity scoring. | Methods / snRNA-seq of hNCs / Regulon analysis |
-| BCFtools | Variant manipulation, calling, normalization and filtering. | Methods / WES data |
+| BCFtools | Converted multiallelic sites to biallelic variants and left-aligned them with BCFtools 1.10 before downstream filtering and VEP annotation. | Methods / WES data |
 | CellChat | Used CellChat2.2.0 with CellChatDB.human excluding non-protein signaling. Replicates were pooled within each condition for default overexpression/communication inference, min.samples3/min.cells10 communication filtering, pathways and incoming/outgoing strengths. Strength differences above0.25 were followed by separate per-sample inference and Wilcoxon comparisons across conditions. | Methods / snRNA-seq of hNCs / Cell–cell communication |
 | Cell Ranger | Processed four multiplexed nuclei libraries using Cell Ranger multi in Multiplex Flex mode with GRCh38-2024-A and the v1.1.0_GRCh38-2024-A human probe set. | Methods / snRNA-seq of hNCs / snRNA-seq data preprocessing and annotation |
 | DESeq2 | Used DESeq2 1.40.2 on cell-type pseudobulk profiles from SoupX-corrected counts, estimating size factors on the unfiltered pseudobulk population before fitting filtered genes. Adjusted mitochondrial/ambient/batch covariates and selected FDR<0.05, absolute log2FC>0.5. A separate dementia comparison used 70 donors and eight covariates. | Methods / snRNA-seq of hNCs / Differential expression and pathway enrichment analysis |
@@ -4250,7 +4264,7 @@ Nature Genetics · 2024-09-25 · [DOI](https://doi.org/10.1038/s41588-024-01919-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BCFtools | Variant manipulation, calling, normalization and filtering. | Methods / UKBB WES data / Variant data and quality control (QC) |
+| BCFtools | Used 1.10.2 on UK Biobank exome pVCFs, applying SNP/indel-specific depth and allelic-balance requirements, missingness and HWE filters, and a cohort-wide coverage criterion. | Methods / UKBB WES data / Variant data and quality control (QC) |
 | CADD | Variant deleteriousness annotation. | Methods / Variant annotations / MAF thresholds |
 | DeepRVAT | Deep-learning rare-variant association. | Methods / DeepRVAT model / Hyperparameters and software |
 | PLINK | Used for genotype quality control; LD-based variant selection; genetic association analysis. | Methods / Conditional association tests |
@@ -4339,7 +4353,7 @@ Nature Genetics · 2024-09-23 · [DOI](https://doi.org/10.1038/s41588-024-01910-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BCFtools | Variant manipulation, calling, normalization and filtering. | Methods / Runs of homozygosity |
+| BCFtools | Called ROH within cohorts and genetic ancestry groups. The supplement specifies common variants, genotype quality and depth filters, four LD-thinning settings, and retention of ROH with mean Phred quality at least 20. It also describes variant QC with 1.16 and bcftools/csq annotation on GENCODE 43 canonical transcripts. | Methods / Runs of homozygosity |
 | BWA | DDD used bwa aln and bwa mem with different editions against hs37d5. GeneDx used historical BWA releases selected by sequencing date against hg19/GRCh37. | Methods / Cohorts, sequencing, alignment and variant calling / DDD |
 | GATK | Variant discovery and recalibration. | Methods / Cohorts, sequencing, alignment and variant calling / DDD |
 | GCTA | Used for genetic principal components. | Methods / Ancestry assignment / Assigning broad-scale GIA groups |
@@ -4440,7 +4454,7 @@ Nature Genetics · 2025-10-21 · [DOI](https://doi.org/10.1038/s41588-025-02367-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BCFtools | Variant manipulation, calling, normalization and filtering. | Methods / Assembly polishing |
+| BCFtools | Used BCFtools to incorporate filtered structural-variant corrections into two mouse assemblies. A separate paragraph reports GFF3 non-overlap with 'bcftools' version 2.31.0 and intersect -v. | Methods / Assembly polishing |
 | BEDTools | The authors converted PAF alignments to BED and ran genomecov for per-base depth in centromere analyses. A separate flank command obtained 1-kb regions next to inversion breakpoints. | Methods / Repetitive sequence annotation / Centromere accuracy |
 | hifiasm | Generated mouse haplotype assemblies using hifiasm 0.19.5 in trio-binning mode with HiFi and ONT reads and strain-specific parental k-mer databases made with Yak 0.1-r66-dirty; RagTag subsequently anchored the contigs. | Methods / Genome assembly |
 | Integrative Genomics Viewer (IGV) | Visualized Minimap2/SAMtools-processed PacBio HiFi seed alignments in IGV v2.8.13 during iterative pseudoautosomal-region assembly walking and manually selected reads matching the seed over4kb. | Methods / PAR assembly using PacBio walking method |
@@ -4577,7 +4591,7 @@ Nature Genetics · 2026-07-22 · [DOI](https://doi.org/10.1038/s41588-026-02678-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | ADMIXTURE | Estimated ancestry coefficients with ADMIXTURE 1.3.0 in the wheat pangenome study, initially testing K=2..20 and subsequently choosing K=10. | Methods / Phylogenetic tree and population structure analysis |
-| BCFtools | Variant manipulation, calling, normalization and filtering. | Methods / Graph-based pangenome construction |
+| BCFtools | Merged VCFs after alignment conversion and again after Paragraph SV genotyping using 1.20. The study retained biallelic SVs; separate tools handled left alignment, graph construction, annotation and imputation. | Methods / Graph-based pangenome construction |
 | Beagle | Imputed the filtered wheat VCFs using the reported Beagle 5.4 defaults after retaining biallelic SVs and excluding variants with more than 20 percent missing calls. | Methods / Variant calling and filtering |
 | BEDTools | BEDTools extracted candidate genes after the study identified selection regions in wheat. | Methods / Genomic selective-sweeping analysis |
 | Bowtie 2 | Short-read alignment. | Methods / Centromeric region identification |
@@ -4724,7 +4738,7 @@ American Journal of Human Genetics · 2024-11-25 · [DOI](https://doi.org/10.101
 | HapNe-IBD | Inferred changes in population size from the distribution of retained identity-by-descent segments of at least 3 cM. | Material and methods / Population genomic analyses |
 | hap-ibd | Called IBD segments and discarded reported segments shorter than 3 cM before inferring population size histories with HapNe-IBD. | Material and methods / Population genomic analyses |
 | ADMIXTURE | Estimated ancestry proportions with ADMIXTURE 1.3 after LD pruning in Armenian-only, comparative-modern and combined-ancient/modern datasets, using 199,955, 203,863 and 289,247 SNPs respectively. Ran each analysis five times and passed membership-coefficient matrices to CLUMPP. | Material and methods / Population genomic analyses |
-| BCFtools | Variant manipulation, calling, normalization and filtering. | Material and methods / Variant annotation |
+| BCFtools | Counted SNPs and indels at variant positions in a VCF containing 36 Armenian samples. The authors defined variant loci by observed nonreference alleles. | Material and methods / Variant annotation |
 | BWA | BWA aligned whole-genome reads to hs37d5 before clonal-read removal with SAMBLASTER. | Material and methods / Data processing for population genomics analyses with WGS samples |
 | CLUMPP | Analyzed cluster-membership coefficient matrices from five ADMIXTURE runs with CLUMPP. | Material and methods / Population genomic analyses |
 | GATK | Variant discovery and recalibration. | Material and methods / Data processing for population genomics analyses with WGS samples |
@@ -4875,7 +4889,7 @@ American Journal of Human Genetics · 2025-12-02 · [DOI](https://doi.org/10.101
 | popscle | Used the popscle implementation of demuxlet to find singlets and match against all 40 candidate donors per liver multiome well. | Material and methods / Identification of singlet droplets and donor deconvolution |
 | ataqv | Computed pseudobulk ATAC quality metrics including TSS enrichment and the percentage of reads overlapping peaks using ataqv 1.0.0. | Material and methods / Cell-type accessible chromatin regions |
 | Azimuth | Reference mapping and cell annotation. | Material and methods / Nuclei filtering and cell-type annotation |
-| BCFtools | Variant manipulation, calling, normalization and filtering. | Material and methods / Genotyping and imputation |
+| BCFtools | Retained imputed genotypes with R² greater than 0.3. Used BCFtools 1.15.1 and BEDTools to select SNPs overlapping gene coordinates for donor deconvolution. | Material and methods / Genotyping and imputation |
 | BEDTools | The authors used BEDTools for variant and read overlaps, BAM-to-BED conversion, blacklist exclusion, union peak sets and comparisons between cell-type and bulk peaks. They also used annotations to compare variants with repressor motifs. | Material and methods / Identification of singlet droplets and donor deconvolution |
 | BWA | The authors remapped ATAC-seq reads per cell type and donor in WASP using BWA-MEM 0.7.17 with -M and a forward–reverse insert distribution of 250,150. They then counted peaks by donor. | Material and methods / Mapping caQTL |
 | Cell Ranger | Aligned multiome reads with CellRanger-ARC count v2 against GRCh38-2020-A with filtered GENCODE32 annotations, supplying BAMs, barcodes and reference annotations for later donor/cell-type analyses. | Material and methods / 10× multiome assays |
@@ -5013,7 +5027,7 @@ American Journal of Human Genetics · 2026-06-22 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BCFtools | Variant manipulation, calling, normalization and filtering. | Methods / Variant consequence annotation |
+| BCFtools | Used +split-vep to separate variant consequences by transcript, prioritizing protein-coding MANE Select transcripts with a GENCODE 39 canonical fallback for genes without MANE Select. | Methods / Variant consequence annotation |
 | CADD | Variant deleteriousness annotation. | Methods / Variant consequence annotation |
 | LOFTEE | Used LOFTEE v.1.04_GRCh38 with VEP105 to annotate exome loss-of-function confidence, selecting MANE Select protein-coding transcripts with GENCODE v39 canonical fallback for downstream variant categories. | Methods / Variant consequence annotation |
 | PLINK | Used for genotype quality control. | Methods / Burden testing on phenotype misalignment |
@@ -5345,7 +5359,7 @@ American Journal of Human Genetics · 2026-04-27 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BCFtools | Variant manipulation, calling, normalization and filtering. | Material and methods / HiFi lrGS (HiFi sequencing) |
+| BCFtools | Identified ROH using BCFtools 1.14. Supplementary Table S5 specifies one worker thread and a default allele frequency of 0.4 for DeepVariant calls. It also specifies splitting multiallelics, FASTA normalization and sorting, and lists csq in annotation processing. | Material and methods / HiFi lrGS (HiFi sequencing) |
 | Integrative Genomics Viewer (IGV) | Independently reviewed methylation-containing HiFi BAMs in IGV with two scientists,inspecting relevant CpG islands in positive and control samples;the Results also note a mosaic SCN1A deletion visible in IGV despite a missed automatic call. | Material and methods / Detection of imprinting-related methylation signatures using HiFi |
 | pbmm2 | PacBio read alignment. | Material and methods / HiFi lrGS (HiFi sequencing) |
 | WhatsHap | Read-based haplotype phasing. | Material and methods / HiFi lrGS (HiFi sequencing) |
@@ -5441,7 +5455,7 @@ American Journal of Human Genetics · 2025-09-04 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BCFtools | Variant manipulation, calling, normalization and filtering. | Material and methods / Variant consequence annotation |
+| BCFtools | Separated variants by transcript using +split-vep. Selected protein-coding MANE Select transcripts, falling back to the GENCODE 39 canonical transcript for genes lacking MANE Select. | Material and methods / Variant consequence annotation |
 | CADD | Variant deleteriousness annotation. | Material and methods / Variant consequence annotation |
 | DESeq2 | Used DESeq2 1.42.0 to normalize RSEM transcript counts in adipose cells. In CRISPR adipocyte RNA-seq, removed raw counts below 10 and compared with the Cas9 empty baseline. A separate pathway analysis used regularized-log-transformed counts for GSEA. | Material and methods / Wet lab methods / RNA-seq of human white adipose tissue cells |
 | FINEMAP | Ran FINEMAP 1.4 shotgun stochastic search with a cap of 10 causal variants per common-variant locus. The UKB researchers used LDstore 2.0 to estimate LD in the participants for each trait. Their BMRC script selects a single master-file dataset per array task. | Material and methods / Common-variant association testing in imputed data / Fine-mapping |
@@ -5639,7 +5653,7 @@ American Journal of Human Genetics · 2026-03-24 · [DOI](https://doi.org/10.101
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | ADMIXTURE | Ran ADMIXTURE 1.3.0 for K=4..11 with 10-fold CV and 100 bootstrap replicates after reference merging, complete-genotype filtering and LD pruning. CV favored K=8, with K=5 having similar error; component outputs also supplied downstream summary statistics for ABC. | Subjects and methods / Global ancestry inference and principal-component analysis |
-| BCFtools | Variant manipulation, calling, normalization and filtering. | Subjects and methods / Global ancestry inference and principal-component analysis |
+| BCFtools | Matched Omani genotypes with 1000 Genomes Phase 3 variants by position and allele using BCFtools and PLINK. A separate reference merge preceded global-ancestry inference. | Subjects and methods / Global ancestry inference and principal-component analysis |
 | BEDTools | Genomecov provided coverage after removing unmapped, duplicate, nonprimary and low-MAPQ alignments. The study compared chromosomes 7 and X for a sex check. | Subjects and methods / Read mapping and variant calling |
 | BWA | BWA-MEM aligned raw reads to the specified GRCh38 no-alt analysis set. Coverage and variant calling used separately filtered and merged alignments. | Subjects and methods / Read mapping and variant calling |
 | Eagle | Phased Omani genotypes with Eagle 2.4.1 and a GRCh38 genetic map before RFMix2 local-ancestry inference. | Subjects and methods / Local ancestry inference with RFMix v.2 |
@@ -5902,7 +5916,7 @@ Nature Genetics · 2025-10-17 · [DOI](https://doi.org/10.1038/s41588-025-02362-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BCFtools | Variant manipulation, calling, normalization and filtering. | Methods / Benchmarking Locityper |
+| BCFtools | Reconstructed haplotypes with consensus 1.21 from three phased variant call sets. The authors removed conflicting overlaps and unsupported symbolic alternative alleles, retaining symbolic deletions where usable. | Methods / Benchmarking Locityper |
 | Locityper | The authors constructed panels for complex loci, recruited reads, estimated diploid genotypes, compared full and leave-one-out reference panels and measured family transmission by sequence edit distance. The methods report 0.18.0. The released 3,202-sample Illumina calls and trio data are labelled 0.17.3. | Results / Locityper accurately genotypes challenging loci / Locityper outperforms variant calling pipelines |
 | minimap2 | Used minimap2 for long-read mapping within Locityper WGS preprocessing against a predefined background region for insert-size, error-profile and read-depth modeling. | Methods / WGS dataset preprocessing |
 | SAMtools | The authors reported SAMtools among the dependencies used in their Locityper evaluations. | Methods / Benchmarking Locityper |

@@ -1,0 +1,125 @@
+{
+  "operations": {
+    "merge-1.9-union": {
+      "variants": 400,
+      "samples": 4,
+      "genotypes_checked": 1600
+    },
+    "merge-1.20-union": {
+      "variants": 400,
+      "samples": 4,
+      "genotypes_checked": 1600
+    },
+    "merge-1.9-exact-shared": {
+      "variants": 133,
+      "samples": 4,
+      "genotypes_checked": 532
+    },
+    "consensus-1.12": {
+      "bases": 1500000,
+      "substitutions": 994,
+      "sequence_exact": true
+    },
+    "consensus-1.21": {
+      "bases": 1500000,
+      "substitutions": 1349,
+      "sequence_exact": true
+    },
+    "filter-1.11": {
+      "retained_positions": [
+        "4"
+      ],
+      "ids_exact": true
+    },
+    "filter-1.15.1": {
+      "retained_positions": [
+        "3",
+        "4"
+      ],
+      "ids_exact": true
+    },
+    "filter-1.16": {
+      "retained_positions": [
+        "3",
+        "4"
+      ],
+      "ids_exact": true
+    },
+    "normalize-1.10": {
+      "alleles": [
+        "1:AA:A",
+        "2:A:C",
+        "3:A:T",
+        "4:A:G",
+        "5:A:C",
+        "5:A:G"
+      ]
+    },
+    "normalize-1.14": {
+      "alleles": [
+        "1:AA:A",
+        "2:A:C",
+        "3:A:T",
+        "4:A:G",
+        "5:A:C",
+        "5:A:G"
+      ]
+    },
+    "negative-strand": {
+      "bases": 1500000,
+      "reverse_complement_exact": true
+    },
+    "phased-indel-1.12": {
+      "bases": 38,
+      "known_sequence_exact": true
+    },
+    "phased-indel-1.21": {
+      "bases": 42,
+      "known_sequence_exact": true
+    },
+    "gene-interval": {
+      "retained_positions": [
+        3,
+        4
+      ]
+    },
+    "tetraploid": {
+      "samples": 2,
+      "ploidy": 4,
+      "source_genotypes_exact": true
+    },
+    "roh-1.11": {
+      "state_rows": 150724,
+      "regions_selected": 16,
+      "direct_records_exact": true
+    },
+    "roh-1.14": {
+      "state_rows": 8,
+      "regions_selected": 0,
+      "direct_records_exact": true
+    },
+    "split-vep": {
+      "input_consequences": 4,
+      "selected": 2,
+      "gene_level_priority_exact": true
+    }
+  },
+  "raw_panel_records": 38083,
+  "jar_sha256": "1926f06d456d5095fbd91f7d6b80e21b29dd391d942a74a87f8ecb0190e96a8f",
+  "controls": {
+    "repeated_cohort": 2,
+    "unphased_heterozygote": 2
+  },
+  "tests": 4,
+  "jar_sha256_verified": true,
+  "source_sha256_lf": {
+    "src/main/java/org/jlinalg/cli/BcfStudyCli.java": "0e1e30b7daabcc0760ce4aaafcc7b198efe33815f2fbf7f6b757109051c0d157",
+    "src/main/java/org/jlinalg/cli/BcfStudyRun.java": "de76cbc0ec2d23bc858de54a79b591e9b57d35db171ac3eb025a153877507851",
+    "src/main/java/org/jlinalg/cli/BcfStudyTables.java": "b4548a81ae9b7fbb5d8ca4b9b8efe2c814da0e50d18b78538249016714ec8254",
+    "src/test/java/org/jlinalg/cli/BcfStudyCliTest.java": "fe9e01f47b6c17d1020393f46f1d2868022e6a3b0da00b94f56db645cf27644e",
+    "tools/literature/bcftools_studies/qualify.py": "a0d23684744eefe694329c0b8f69ae83dabce1ff939728c6a835d6f930c5c31a",
+    "tools/literature/bcftools_studies/reference.py": "b275679f4315dd2c393f18fa31fb70d81263b8a0a2f20f21833ab6a172b819fa",
+    "tools/literature/bcftools_studies/study_roles.json": "053c0111faf22a61e3fd43767e281366be15d888647d2f0c2ac5ca13cea3ba9b"
+  },
+  "scope": "Statistical and file-operation validation on four public human genomes, plus a small multiallelic panel, phased indels, a tetraploid merge control and transcript priorities. Original study cohorts and downstream biological analyses remain unverified."
+}

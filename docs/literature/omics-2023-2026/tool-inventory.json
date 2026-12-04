@@ -5249,9 +5249,9 @@
     "name": "BCFtools",
     "pattern": "(?<![A-Za-z0-9_])(?:BCFtools|bcftools)(?![A-Za-z0-9_])",
     "role": "Variant manipulation, calling, normalization and filtering",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "No equivalent workflow identified in the current source inventory.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/BcfStudyCli.java",
+    "coverage_note": "BCFtools now supports historical cohort merges, quality filters, normalization, ordered haplotype consensus, ROH and gene-level transcript selection in addition to the original hts-tools operations.",
     "paper_count": 27,
     "papers": [
       "P007",
@@ -5283,9 +5283,20 @@
       "P247"
     ],
     "implementation_status": "upstream-adapter-validated",
-    "implementation_scope": "BCFtools/HTSlib 1.24 mpileup/multiallelic calling with explicit uniform ploidy, reference normalization/allele splitting, QUAL soft filters, sample selection with allele-count updates, and stats. Known diploid/haploid SNV calls and genotype/allele fixtures validated. No inferred pool/mosaic/sex model or full old-version parity",
-    "implementation_source": "src/main/java/org/jlinalg/cli/HtsToolsCli.java",
-    "validation_note": "Real 1.24 applications with HTSlib 1.24 passed independent known BAM/VCF fixtures, full paired duplicate pipeline, textual pileup, diploid/haploid calling and reference-mismatch/unknown-sample failures. Windows uses hash-pinned MSYS2 packages, not an upstream Windows release. Exposed operations are a subset; published versions and downstream study steps remain open."
+    "implementation_scope": "BCFtools now supports historical cohort merges, quality filters, normalization, ordered haplotype consensus, ROH and gene-level transcript selection in addition to the original hts-tools operations.",
+    "implementation_source": "src/main/java/org/jlinalg/cli/BcfStudyCli.java",
+    "validation_note": "Nine historical releases, independent genotype and sequence checks, direct ROH comparison, strict INFO cutoffs, allele normalization and gene-level transcript priority.",
+    "prior_scope": "BCFtools/HTSlib 1.24 mpileup/multiallelic calling with explicit uniform ploidy, reference normalization/allele splitting, QUAL soft filters, sample selection with allele-count updates, and stats. Known diploid/haploid SNV calls and genotype/allele fixtures validated. No inferred pool/mosaic/sex model or full old-version parity",
+    "prior_implementation_source": "src/main/java/org/jlinalg/cli/HtsToolsCli.java",
+    "prior_validation": "Real 1.24 applications with HTSlib 1.24 passed independent known BAM/VCF fixtures, full paired duplicate pipeline, textual pileup, diploid/haploid calling and reference-mismatch/unknown-sample failures. Windows uses hash-pinned MSYS2 packages, not an upstream Windows release. Exposed operations are a subset; published versions and downstream study steps remain open.",
+    "current_qualification": "docs/literature/bcftools-studies/QUALIFICATION.json",
+    "current_documentation": "docs/bcftools-studies.md",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "source_role_qualification": "docs/literature/bcftools-studies/SOURCE-ROLES.json",
+    "new_scoped_integration_credit": 0,
+    "new_upstream_family_credit": 0,
+    "new_native_family_credit": 0
   },
   {
     "id": "coloc",

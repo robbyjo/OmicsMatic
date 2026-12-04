@@ -2180,18 +2180,24 @@
       {
         "tool_id": "bcftools",
         "tool": "BCFtools",
-        "analysis_role": "Variant manipulation, calling, normalization and filtering",
+        "analysis_role": "Variant and interval analysis",
         "evidence_section": "Methods / MPRA design / Library design",
         "evidence_paragraph_index": 37,
         "matched_text": "BCFtools",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "6e7cace1a736145e38c93a4b01eab362a698e554a60a12cf746ab85567308be0",
-        "use_summary": "Variant manipulation, calling, normalization and filtering.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668659/ (section: Methods / MPRA design / Library design)"
+        "use_summary": "Listed BCFtools alongside BEDTools and VCFtools in largely GRCh37 analyses of skeletal regulatory variation. The paper assigns coordinate conversion to liftOver.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668659/ (section: Methods / MPRA design / Library design)",
+        "implementation_scope_note": "No BCFtools subcommand or version is specified.",
+        "source_role_qualification": {
+          "record": "docs/literature/bcftools-studies/SOURCE-ROLES.json",
+          "reported_edition": null,
+          "attribution": "study text"
+        }
       },
       {
         "tool_id": "bedtools",
@@ -9921,18 +9927,24 @@
       {
         "tool_id": "bcftools",
         "tool": "BCFtools",
-        "analysis_role": "Variant manipulation, calling, normalization and filtering",
+        "analysis_role": "Cohort and reference-panel merging",
         "evidence_section": "Methods / Processing of genotypes",
         "evidence_paragraph_index": 59,
         "matched_text": "BCFtools",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "1.9",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "0851ca2c2aa90d7c14d75d40ced3530b1b2a4f15d8536cd0e6fd0de5d9cdf52d",
-        "use_summary": "Variant manipulation, calling, normalization and filtering.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13600946/ (section: Methods / Processing of genotypes)"
+        "use_summary": "Merged study genotypes with GRCh38 v2a 1000 Genomes genotypes for ancestry assignment. PLINK 2 performed filtering, LD pruning and PCA.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13600946/ (section: Methods / Processing of genotypes)",
+        "implementation_scope_note": "The 1.9 merge is qualified on public samples. The original merged panel and ancestry assignments were not reproduced.",
+        "source_role_qualification": {
+          "record": "docs/literature/bcftools-studies/SOURCE-ROLES.json",
+          "reported_edition": "1.9",
+          "attribution": "study text"
+        }
       },
       {
         "tool_id": "beagle",
@@ -11166,19 +11178,24 @@
       {
         "tool_id": "bcftools",
         "tool": "BCFtools",
-        "analysis_role": "Variant manipulation, calling, normalization and filtering",
+        "analysis_role": "Variant identification",
         "evidence_section": "Methods / EMS screening and whole-genome sequencing",
         "evidence_paragraph_index": 30,
         "matched_text": "bcftools",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "1.13",
-        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "661deaccffee209a92b7374aad468552936bc580044edf8b16c77ac3dd74f533",
-        "use_summary": "Identified variants together with SAMtools after BWA alignment of pooled C. elegans mutant-lineage whole-genome reads; mapping SNPs were subsequently genotyped with GATK.",
+        "use_summary": "Used SAMtools and BCFtools 1.13 for variant identification after aligning C. elegans reads. GATK subsequently genotyped the mapping SNPs.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12779559/ (section: Methods / EMS screening and whole-genome sequencing)",
-        "implementation_scope_note": "The 1.24 adapter runs explicit mpileup/multiallelic calling with a declared uniform ploidy and preserves depth/quality settings. The paragraph does not specify exact BCFtools commands; pool-specific inference, old-version parity and GATK genotyping are not established."
+        "implementation_scope_note": "The existing calling adapter validates 1.24. The paper's 1.13 calling settings and pooled study calls remain unverified.",
+        "source_role_qualification": {
+          "record": "docs/literature/bcftools-studies/SOURCE-ROLES.json",
+          "reported_edition": "1.13",
+          "attribution": "study text"
+        }
       },
       {
         "tool_id": "bowtie2",
@@ -13538,18 +13555,24 @@
       {
         "tool_id": "bcftools",
         "tool": "BCFtools",
-        "analysis_role": "Variant manipulation, calling, normalization and filtering",
+        "analysis_role": "Phased local sequence reconstruction",
         "evidence_section": "Methods / Analysis of STRs",
         "evidence_paragraph_index": 59,
         "matched_text": "bcftools",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "1.12",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "ddc3808255076317c2acb14388a06d59ba5fe7365fa841fc3a9ecfa54356d226",
-        "use_summary": "Variant manipulation, calling, normalization and filtering.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10733147/ (section: Methods / Analysis of STRs)"
+        "use_summary": "Applied Clair3 and Sniffles2 calls to local reference sequence for each haplotype using consensus 1.12. The authors then extracted sequence around STR sites and used Tandem Repeat Finder for characterization.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10733147/ (section: Methods / Analysis of STRs)",
+        "implementation_scope_note": "Historical consensus was tested against independently constructed phased sequence. Original STR windows and repeat-size measurements remain unverified.",
+        "source_role_qualification": {
+          "record": "docs/literature/bcftools-studies/SOURCE-ROLES.json",
+          "reported_edition": "1.12",
+          "attribution": "study text"
+        }
       },
       {
         "tool_id": "bedtools",
@@ -16611,18 +16634,24 @@
       {
         "tool_id": "bcftools",
         "tool": "BCFtools",
-        "analysis_role": "Variant manipulation, calling, normalization and filtering",
+        "analysis_role": "Runs of homozygosity",
         "evidence_section": "Methods / Runs of homozygosity",
         "evidence_paragraph_index": 65,
         "matched_text": "bcftools",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "1.11",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "96595a58f8d1d90ee22182912be3e80e7c386f2d5e2b795acd4570b4310de84c",
-        "use_summary": "Variant manipulation, calling, normalization and filtering.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10733150/ (section: Methods / Runs of homozygosity)"
+        "use_summary": "Called ROH with 1.11 defaults on unmasked datasets, then counted segments longer than one megabase per individual and summed their lengths.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10733150/ (section: Methods / Runs of homozygosity)",
+        "implementation_scope_note": "The adapter supports upstream likelihood-based inference and an exclusive length threshold. The original cohorts and figure are unavailable to this validation.",
+        "source_role_qualification": {
+          "record": "docs/literature/bcftools-studies/SOURCE-ROLES.json",
+          "reported_edition": "1.11",
+          "attribution": "study text"
+        }
       },
       {
         "tool_id": "beast2",
@@ -17041,18 +17070,24 @@
       {
         "tool_id": "bcftools",
         "tool": "BCFtools",
-        "analysis_role": "Variant manipulation, calling, normalization and filtering",
+        "analysis_role": "VCF processing",
         "evidence_section": "Methods / Genomic analysis and interpretation",
         "evidence_paragraph_index": 42,
         "matched_text": "bcftools",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "1.9",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "8c8107a4b7b62968a75304f09da16c03e6f74777a6e966e557786a2bbbafc7e6",
-        "use_summary": "Variant manipulation, calling, normalization and filtering.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12851938/ (section: Methods / Genomic analysis and interpretation)"
+        "use_summary": "Processed breast-cancer VCF files with BCFtools 1.9. VEP supplied consequence annotations, and reviewers curated calls in the Inocras genome browser.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12851938/ (section: Methods / Genomic analysis and interpretation)",
+        "implementation_scope_note": "The paragraph does not identify the BCFtools processing commands.",
+        "source_role_qualification": {
+          "record": "docs/literature/bcftools-studies/SOURCE-ROLES.json",
+          "reported_edition": "1.9",
+          "attribution": "study text"
+        }
       },
       {
         "tool_id": "bwa",
@@ -18347,18 +18382,24 @@
       {
         "tool_id": "bcftools",
         "tool": "BCFtools",
-        "analysis_role": "Variant manipulation, calling, normalization and filtering",
+        "analysis_role": "Variant annotation and dataset statistics",
         "evidence_section": "Methods / Analysis of complete genomes",
         "evidence_paragraph_index": 38,
         "matched_text": "bcftools",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "a130ec425519a650acdc03c1638620849129433e42e1b9e23befc2a39795a3e0",
-        "use_summary": "Variant manipulation, calling, normalization and filtering.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12872451/ (section: Methods / Analysis of complete genomes)"
+        "use_summary": "Merged per-sample VCFs by chromosome and used annotate with dbSNP 142. Used stats to summarize variants and estimated heterozygosity from heterozygous and total genotype calls. Picard handled genome-build conversion.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12872451/ (section: Methods / Analysis of complete genomes)",
+        "implementation_scope_note": "Cohort merging and the existing stats command are available. The dbSNP 142 annotation and per-individual study results are pending.",
+        "source_role_qualification": {
+          "record": "docs/literature/bcftools-studies/SOURCE-ROLES.json",
+          "reported_edition": null,
+          "attribution": "study text"
+        }
       },
       {
         "tool_id": "bwa",
@@ -31462,18 +31503,24 @@
       {
         "tool_id": "bcftools",
         "tool": "BCFtools",
-        "analysis_role": "Variant manipulation, calling, normalization and filtering",
+        "analysis_role": "Cohort and reference-panel merging",
         "evidence_section": "Methods / Genotype data processing and QC",
         "evidence_paragraph_index": 34,
         "matched_text": "bcftools",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "1.9",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "2e681672b57d7e3c906a4ff4f464f0a118b7f5f99bed8363f607ce9549017ff0",
-        "use_summary": "Variant manipulation, calling, normalization and filtering.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631754/ (section: Methods / Genotype data processing and QC)"
+        "use_summary": "Merged AIDA genotypes and 2,504 reference samples with BCFtools 1.9 after selecting autosomal nonpalindromic variants. PLINK 1.9 performed PCA.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631754/ (section: Methods / Genotype data processing and QC)",
+        "implementation_scope_note": "Sample, genotype and missing-call preservation were tested with 1.9. The original ancestry analysis was not rerun.",
+        "source_role_qualification": {
+          "record": "docs/literature/bcftools-studies/SOURCE-ROLES.json",
+          "reported_edition": "1.9",
+          "attribution": "study text"
+        }
       },
       {
         "tool_id": "bedtools",
@@ -32970,18 +33017,24 @@
       {
         "tool_id": "bcftools",
         "tool": "BCFtools",
-        "analysis_role": "Variant manipulation, calling, normalization and filtering",
+        "analysis_role": "Allelic imbalance and phasing",
         "evidence_section": "Methods / Allele-specific RNA-seq analysis",
         "evidence_paragraph_index": 51,
         "matched_text": "Bcftools",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "71954529f2833de472f37ede1889aee1725ea7b0652eb1d5bacee8eb156aeab5",
-        "use_summary": "Variant manipulation, calling, normalization and filtering.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649568/ (section: Methods / Allele-specific RNA-seq analysis)"
+        "use_summary": "Custom scripts used mpileup for allelic-skew analysis. A second analysis used mpileup with allele-split alignments to call junctions for locus-specific phasing.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649568/ (section: Methods / Allele-specific RNA-seq analysis)",
+        "implementation_scope_note": "The generic calling adapter does not implement the authors' read grouping, donor-level skew tests or junction-based phasing.",
+        "source_role_qualification": {
+          "record": "docs/literature/bcftools-studies/SOURCE-ROLES.json",
+          "reported_edition": null,
+          "attribution": "study text"
+        }
       },
       {
         "tool_id": "bowtie2",
@@ -41069,18 +41122,24 @@
       {
         "tool_id": "bcftools",
         "tool": "BCFtools",
-        "analysis_role": "Variant manipulation, calling, normalization and filtering",
+        "analysis_role": "Personalized promoter sequence",
         "evidence_section": "Methods / Constructing personalized input sequences",
         "evidence_paragraph_index": 13,
         "matched_text": "bcftools",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "08906c70776ca25ef21cda4b2894d7b7fb731d75ad591962c14380d1dd092674",
-        "use_summary": "Variant manipulation, calling, normalization and filtering.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703684/ (section: Methods / Constructing personalized input sequences)"
+        "use_summary": "Applied consensus to SNVs to construct both personal haplotypes around transcription start sites for expression prediction. For the negative-strand Xpresso window, the authors extracted an asymmetric interval and reverse-complemented the resulting sequence.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703684/ (section: Methods / Constructing personalized input sequences)",
+        "implementation_scope_note": "Regional phased SNP-only consensus and optional negative-strand reverse complementation are implemented. Model-specific input intervals and the original predictions remain unverified.",
+        "source_role_qualification": {
+          "record": "docs/literature/bcftools-studies/SOURCE-ROLES.json",
+          "reported_edition": null,
+          "attribution": "study text"
+        }
       },
       {
         "tool_id": "samtools",
@@ -41830,18 +41889,24 @@
       {
         "tool_id": "bcftools",
         "tool": "BCFtools",
-        "analysis_role": "Variant manipulation, calling, normalization and filtering",
+        "analysis_role": "Biallelic variant filtering and ID standardization",
         "evidence_section": "Methods / Genotyping",
         "evidence_paragraph_index": 32,
         "matched_text": "bcftools",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "1.16",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "c100ba29c458b9dc8835dcae695a3a00a06ab6d096236cdc52cd02f9e0fbe7cc",
-        "use_summary": "Variant manipulation, calling, normalization and filtering.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695657/ (section: Methods / Genotyping)"
+        "use_summary": "Filtered imputed build-37 genotypes to biallelic variants and standardized variant names with 1.16. PLINK2 performed subsequent genotype and sample filters.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695657/ (section: Methods / Genotyping)",
+        "implementation_scope_note": "The original release supports biallelic selection and a caller-supplied naming template. The paper does not supply the exact template.",
+        "source_role_qualification": {
+          "record": "docs/literature/bcftools-studies/SOURCE-ROLES.json",
+          "reported_edition": "1.16",
+          "attribution": "study text"
+        }
       },
       {
         "tool_id": "coloc",
@@ -47171,18 +47236,24 @@
       {
         "tool_id": "bcftools",
         "tool": "BCFtools",
-        "analysis_role": "Variant manipulation, calling, normalization and filtering",
+        "analysis_role": "Imputation quality and array harmonization",
         "evidence_section": "Methods / Adult brain reference panel processing and model training",
         "evidence_paragraph_index": 50,
         "matched_text": "bcftools",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "1.11",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "6c0b9a45df9fa2061912cfc06d72d36f69220ff241514b3b84717af398b4ba62",
-        "use_summary": "Variant manipulation, calling, normalization and filtering.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703692/ (section: Methods / Adult brain reference panel processing and model training)"
+        "use_summary": "Used BCFtools 1.11 and PLINK after imputation. Selected variants with R² greater than 0.8 and merged arrays on their shared well-imputed sites. The authors describe further PLINK filters separately.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703692/ (section: Methods / Adult brain reference panel processing and model training)",
+        "implementation_scope_note": "Strict INFO filtering and exact shared-allele merging are available. The paper does not identify every tool assignment or supply the original arrays.",
+        "source_role_qualification": {
+          "record": "docs/literature/bcftools-studies/SOURCE-ROLES.json",
+          "reported_edition": "1.11",
+          "attribution": "study text"
+        }
       },
       {
         "tool_id": "combat",
@@ -49662,18 +49733,24 @@
       {
         "tool_id": "bcftools",
         "tool": "BCFtools",
-        "analysis_role": "Variant manipulation, calling, normalization and filtering",
+        "analysis_role": "CNV concordance",
         "evidence_section": "Methods / Validation against PGC study pipeline",
         "evidence_paragraph_index": 34,
         "matched_text": "bcftools",
-        "extraction_score": 5,
+        "extraction_score": null,
         "usage_context": "benchmark-or-comparison",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "1.19",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "83048362bd1fc0eb157e7ef2af6af8a76ee74bae27d366603c38ff3ba93b053e",
-        "use_summary": "Variant manipulation, calling, normalization and filtering.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649597/ (section: Methods / Validation against PGC study pipeline)"
+        "use_summary": "Compared rare CNV calls with Psychiatric Genomics Consortium calls, using an overlap threshold above 75 percent. Repeated the comparison at the 10-probe and 15-probe thresholds.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649597/ (section: Methods / Validation against PGC study pipeline)",
+        "implementation_scope_note": "The VCF merge command does not implement the authors' interval concordance analysis. The overlap denominator and full benchmark need separate validation.",
+        "source_role_qualification": {
+          "record": "docs/literature/bcftools-studies/SOURCE-ROLES.json",
+          "reported_edition": "1.19",
+          "attribution": "study text"
+        }
       },
       {
         "tool_id": "gatk",
@@ -51732,18 +51809,24 @@
       {
         "tool_id": "bcftools",
         "tool": "BCFtools",
-        "analysis_role": "Variant manipulation, calling, normalization and filtering",
+        "analysis_role": "Amplicon variant quantification",
         "evidence_section": "Methods / Amplicon sequencing",
         "evidence_paragraph_index": 48,
         "matched_text": "BCFtools",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "1.20",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "50bea8134e320d905184a431799e49a8d5ee32874936d2b4d9fb6e597845e472",
-        "use_summary": "Variant manipulation, calling, normalization and filtering.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11549056/ (section: Methods / Amplicon sequencing)"
+        "use_summary": "Used BCFtools 1.20 and vafCorrect to quantify variant fractions in targeted amplicon sequencing of human cells. Reported depth and allele-fraction criteria for the outcome table.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11549056/ (section: Methods / Amplicon sequencing)",
+        "implementation_scope_note": "The study does not attribute the correction step to BCFtools. Its amplicon workflow remains unverified.",
+        "source_role_qualification": {
+          "record": "docs/literature/bcftools-studies/SOURCE-ROLES.json",
+          "reported_edition": "1.20",
+          "attribution": "study text"
+        }
       },
       {
         "tool_id": "pymol",
@@ -55550,18 +55633,24 @@
       {
         "tool_id": "bcftools",
         "tool": "BCFtools",
-        "analysis_role": "Variant manipulation, calling, normalization and filtering",
+        "analysis_role": "Post-imputation processing",
         "evidence_section": "Methods / Genotype data and quality control",
         "evidence_paragraph_index": 47,
         "matched_text": "BCFtools",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "1.10.2",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "771cbda6deab4176e5328380dbc7cca3b3c89478fd63d5f137e183756043c47b",
-        "use_summary": "Variant manipulation, calling, normalization and filtering.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11549054/ (section: Methods / Genotype data and quality control)"
+        "use_summary": "Listed BCFtools 1.10.2 with SAMtools, PLINK and R for postprocessing imputed genotypes. Reported frequency and imputation-quality exclusions before further QC.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11549054/ (section: Methods / Genotype data and quality control)",
+        "implementation_scope_note": "The division of individual filters between programs is unspecified; the exact 1.10.2 pipeline remains unverified.",
+        "source_role_qualification": {
+          "record": "docs/literature/bcftools-studies/SOURCE-ROLES.json",
+          "reported_edition": "1.10.2",
+          "attribution": "study text"
+        }
       },
       {
         "tool_id": "coloc",
@@ -61026,18 +61115,24 @@
       {
         "tool_id": "bcftools",
         "tool": "BCFtools",
-        "analysis_role": "Variant manipulation, calling, normalization and filtering",
+        "analysis_role": "Multiallelic splitting and normalization",
         "evidence_section": "Methods / WES data",
         "evidence_paragraph_index": 44,
         "matched_text": "BCFtools",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "1.10",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "303659f3cf174aa0883308b59d7fe0b4702c647fed7e38c3de00a7e4dd53734a",
-        "use_summary": "Variant manipulation, calling, normalization and filtering.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553309/ (section: Methods / WES data)"
+        "use_summary": "Converted multiallelic sites to biallelic variants and left-aligned them with BCFtools 1.10 before downstream filtering and VEP annotation.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553309/ (section: Methods / WES data)",
+        "implementation_scope_note": "The matching upstream normalization and sorting were tested with multiallelic and left-shiftable variants.",
+        "source_role_qualification": {
+          "record": "docs/literature/bcftools-studies/SOURCE-ROLES.json",
+          "reported_edition": "1.10",
+          "attribution": "study text"
+        }
       },
       {
         "tool_id": "cellchat",
@@ -65048,18 +65143,24 @@
       {
         "tool_id": "bcftools",
         "tool": "BCFtools",
-        "analysis_role": "Variant manipulation, calling, normalization and filtering",
+        "analysis_role": "Exome genotype and site quality control",
         "evidence_section": "Methods / UKBB WES data / Variant data and quality control (QC)",
         "evidence_paragraph_index": 46,
         "matched_text": "bcftools",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "1.10.2",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "b709d6ff804573a676fe58ab7cfb6936d42bce2f8b007c3c9e0b501a500a5fb3",
-        "use_summary": "Variant manipulation, calling, normalization and filtering.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525182/ (section: Methods / UKBB WES data / Variant data and quality control (QC))"
+        "use_summary": "Used 1.10.2 on UK Biobank exome pVCFs, applying SNP/indel-specific depth and allelic-balance requirements, missingness and HWE filters, and a cohort-wide coverage criterion.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525182/ (section: Methods / UKBB WES data / Variant data and quality control (QC))",
+        "implementation_scope_note": "The simpler INFO and allele-count filters do not reproduce this genotype-level QC pipeline.",
+        "source_role_qualification": {
+          "record": "docs/literature/bcftools-studies/SOURCE-ROLES.json",
+          "reported_edition": "1.10.2",
+          "attribution": "study text"
+        }
       },
       {
         "tool_id": "cadd",
@@ -66875,18 +66976,24 @@
       {
         "tool_id": "bcftools",
         "tool": "BCFtools",
-        "analysis_role": "Variant manipulation, calling, normalization and filtering",
+        "analysis_role": "ROH calling, cohort QC and functional annotation",
         "evidence_section": "Methods / Runs of homozygosity",
         "evidence_paragraph_index": 31,
         "matched_text": "bcftools",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "717bd9cad488ef32835c39acd6322bdf891246b22219aa73312610f7a5731e6e",
-        "use_summary": "Variant manipulation, calling, normalization and filtering.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525179/ (section: Methods / Runs of homozygosity)"
+        "use_summary": "Called ROH within cohorts and genetic ancestry groups. The supplement specifies common variants, genotype quality and depth filters, four LD-thinning settings, and retention of ROH with mean Phred quality at least 20. It also describes variant QC with 1.16 and bcftools/csq annotation on GENCODE 43 canonical transcripts.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525179/ (section: Methods / Runs of homozygosity)",
+        "implementation_scope_note": "ROH quality filtering and fraction of a user-supplied genome denominator are implemented. The ROH binary version is unspecified. The separate 1.16 QC, LD-thinning series, csq analysis and full FROH distributions remain unverified.",
+        "source_role_qualification": {
+          "record": "docs/literature/bcftools-studies/SOURCE-ROLES.json",
+          "reported_edition": null,
+          "attribution": "study text and named supplementary evidence"
+        }
       },
       {
         "tool_id": "bwa",
@@ -69175,18 +69282,24 @@
       {
         "tool_id": "bcftools",
         "tool": "BCFtools",
-        "analysis_role": "Variant manipulation, calling, normalization and filtering",
+        "analysis_role": "Assembly correction and a conflicting tool attribution",
         "evidence_section": "Methods / Assembly polishing",
         "evidence_paragraph_index": 36,
         "matched_text": "bcftools",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "9ad3cb3dc377bd61f2e56729100c15f60383a232f669c927ec7976d314e35204",
-        "use_summary": "Variant manipulation, calling, normalization and filtering.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597820/ (section: Methods / Assembly polishing)"
+        "use_summary": "Used BCFtools to incorporate filtered structural-variant corrections into two mouse assemblies. A separate paragraph reports GFF3 non-overlap with 'bcftools' version 2.31.0 and intersect -v.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597820/ (section: Methods / Assembly polishing)",
+        "implementation_scope_note": "The second executable/version conflicts with documented BCFtools commands. Preserve the published wording and leave that attribution unresolved. No correction or gene-exclusion recipe is inferred.",
+        "source_role_qualification": {
+          "record": "docs/literature/bcftools-studies/SOURCE-ROLES.json",
+          "reported_edition": null,
+          "attribution": "study text"
+        }
       },
       {
         "tool_id": "bedtools",
@@ -72177,18 +72290,24 @@
       {
         "tool_id": "bcftools",
         "tool": "BCFtools",
-        "analysis_role": "Variant manipulation, calling, normalization and filtering",
+        "analysis_role": "VCF merging in a plant pangenome",
         "evidence_section": "Methods / Graph-based pangenome construction",
         "evidence_paragraph_index": 50,
         "matched_text": "BCFtools",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "1.20",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "0c3ec601dcefe34a879a019cf11fadaff0ca318a4176aa0e50887cea7dfc62c8",
-        "use_summary": "Variant manipulation, calling, normalization and filtering.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447107/ (section: Methods / Graph-based pangenome construction)"
+        "use_summary": "Merged VCFs after alignment conversion and again after Paragraph SV genotyping using 1.20. The study retained biallelic SVs; separate tools handled left alignment, graph construction, annotation and imputation.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447107/ (section: Methods / Graph-based pangenome construction)",
+        "implementation_scope_note": "The 1.20 cohort merge and allele selection are available. The wheat accessions and tetraploid genotype outputs were not reproduced.",
+        "source_role_qualification": {
+          "record": "docs/literature/bcftools-studies/SOURCE-ROLES.json",
+          "reported_edition": "1.20",
+          "attribution": "study text"
+        }
       },
       {
         "tool_id": "beagle",
@@ -74400,18 +74519,24 @@
       {
         "tool_id": "bcftools",
         "tool": "BCFtools",
-        "analysis_role": "Variant manipulation, calling, normalization and filtering",
+        "analysis_role": "Variant statistics",
         "evidence_section": "Material and methods / Variant annotation",
         "evidence_paragraph_index": 28,
         "matched_text": "bcftools",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "76b59989a75eb908b2252844cb94e9443ff60f329e96a81e386929564917b516",
-        "use_summary": "Variant manipulation, calling, normalization and filtering.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11739871/ (section: Material and methods / Variant annotation)"
+        "use_summary": "Counted SNPs and indels at variant positions in a VCF containing 36 Armenian samples. The authors defined variant loci by observed nonreference alleles.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11739871/ (section: Material and methods / Variant annotation)",
+        "implementation_scope_note": "The existing stats operation supports summaries. The study's precise command, reference and per-cohort counts remain unverified.",
+        "source_role_qualification": {
+          "record": "docs/literature/bcftools-studies/SOURCE-ROLES.json",
+          "reported_edition": null,
+          "attribution": "study text"
+        }
       },
       {
         "tool_id": "bwa",
@@ -77834,18 +77959,24 @@
       {
         "tool_id": "bcftools",
         "tool": "BCFtools",
-        "analysis_role": "Variant manipulation, calling, normalization and filtering",
+        "analysis_role": "Imputation quality and gene-overlapping SNP selection",
         "evidence_section": "Material and methods / Genotyping and imputation",
         "evidence_paragraph_index": 5,
         "matched_text": "BCFtools",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "1.15.1",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "36d081148ec828e597a1ca9f63e38570161f78a21d2f42010a4767ea6c5d4908",
-        "use_summary": "Variant manipulation, calling, normalization and filtering.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12805840/ (section: Material and methods / Genotyping and imputation)"
+        "use_summary": "Retained imputed genotypes with R² greater than 0.3. Used BCFtools 1.15.1 and BEDTools to select SNPs overlapping gene coordinates for donor deconvolution.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12805840/ (section: Material and methods / Genotyping and imputation)",
+        "implementation_scope_note": "Strict quality filtering, SNP selection and regions-file restriction are available. Construction of the original gene intervals and donor assignments remains separate.",
+        "source_role_qualification": {
+          "record": "docs/literature/bcftools-studies/SOURCE-ROLES.json",
+          "reported_edition": "1.15.1",
+          "attribution": "study text"
+        }
       },
       {
         "tool_id": "bedtools",
@@ -80893,18 +81024,24 @@
       {
         "tool_id": "bcftools",
         "tool": "BCFtools",
-        "analysis_role": "Variant manipulation, calling, normalization and filtering",
+        "analysis_role": "Transcript consequence selection",
         "evidence_section": "Methods / Variant consequence annotation",
         "evidence_paragraph_index": 10,
         "matched_text": "bcftools",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "4dd2fea53a74ce8159b72f6ca742e9e59dfccc3bf76d5276e1cee4aa3f053f35",
-        "use_summary": "Variant manipulation, calling, normalization and filtering.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13504349/ (section: Methods / Variant consequence annotation)"
+        "use_summary": "Used +split-vep to separate variant consequences by transcript, prioritizing protein-coding MANE Select transcripts with a GENCODE 39 canonical fallback for genes without MANE Select.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13504349/ (section: Methods / Variant consequence annotation)",
+        "implementation_scope_note": "Qualified on known transcript annotations using an explicit gene-level priority map. The original transcript catalog and burden tests were not reproduced.",
+        "source_role_qualification": {
+          "record": "docs/literature/bcftools-studies/SOURCE-ROLES.json",
+          "reported_edition": null,
+          "attribution": "study text"
+        }
       },
       {
         "tool_id": "cadd",
@@ -86906,18 +87043,24 @@
       {
         "tool_id": "bcftools",
         "tool": "BCFtools",
-        "analysis_role": "Variant manipulation, calling, normalization and filtering",
+        "analysis_role": "ROH calling and variant normalization",
         "evidence_section": "Material and methods / HiFi lrGS (HiFi sequencing)",
         "evidence_paragraph_index": 9,
         "matched_text": "BCFtools",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "1.14",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "e9fd004791b874738b6d491b0fc29645d548d0cc65a2f4f19d0723ff2d4fc42c",
-        "use_summary": "Variant manipulation, calling, normalization and filtering.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13277683/ (section: Material and methods / HiFi lrGS (HiFi sequencing))"
+        "use_summary": "Identified ROH using BCFtools 1.14. Supplementary Table S5 specifies one worker thread and a default allele frequency of 0.4 for DeepVariant calls. It also specifies splitting multiallelics, FASTA normalization and sorting, and lists csq in annotation processing.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13277683/ (section: Material and methods / HiFi lrGS (HiFi sequencing))",
+        "implementation_scope_note": "The 1.14 likelihood-mode ROH settings and normalization are tested. Study calls, clinical interpretation and its csq-based annotation remain unverified.",
+        "source_role_qualification": {
+          "record": "docs/literature/bcftools-studies/SOURCE-ROLES.json",
+          "reported_edition": "1.14",
+          "attribution": "study text and named supplementary evidence"
+        }
       },
       {
         "tool_id": "igv",
@@ -88685,18 +88828,24 @@
       {
         "tool_id": "bcftools",
         "tool": "BCFtools",
-        "analysis_role": "Variant manipulation, calling, normalization and filtering",
+        "analysis_role": "Transcript consequence selection",
         "evidence_section": "Material and methods / Variant consequence annotation",
         "evidence_paragraph_index": 14,
         "matched_text": "bcftools",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "3559c0474d7a63fd54a28fa3004e5a9aa7df69074de24d73aea2b73164db61de",
-        "use_summary": "Variant manipulation, calling, normalization and filtering.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696503/ (section: Material and methods / Variant consequence annotation)"
+        "use_summary": "Separated variants by transcript using +split-vep. Selected protein-coding MANE Select transcripts, falling back to the GENCODE 39 canonical transcript for genes lacking MANE Select.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696503/ (section: Material and methods / Variant consequence annotation)",
+        "implementation_scope_note": "A gene-level priority map enforces the specified fallback. Original study categorization and association analysis remain unverified.",
+        "source_role_qualification": {
+          "record": "docs/literature/bcftools-studies/SOURCE-ROLES.json",
+          "reported_edition": null,
+          "attribution": "study text"
+        }
       },
       {
         "tool_id": "cadd",
@@ -93191,18 +93340,24 @@
       {
         "tool_id": "bcftools",
         "tool": "BCFtools",
-        "analysis_role": "Variant manipulation, calling, normalization and filtering",
+        "analysis_role": "Matching cohort and reference variants",
         "evidence_section": "Subjects and methods / Global ancestry inference and principal-component analysis",
         "evidence_paragraph_index": 11,
         "matched_text": "bcftools",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "ffeaba8b2fa3bd1aef09476b7ba5d90fc39f4ba2550b078b911343359df1a66f",
-        "use_summary": "Variant manipulation, calling, normalization and filtering.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13078719/ (section: Subjects and methods / Global ancestry inference and principal-component analysis)"
+        "use_summary": "Matched Omani genotypes with 1000 Genomes Phase 3 variants by position and allele using BCFtools and PLINK. A separate reference merge preceded global-ancestry inference.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13078719/ (section: Subjects and methods / Global ancestry inference and principal-component analysis)",
+        "implementation_scope_note": "The exact shared-allele merge was tested. Missingness exclusions, LD pruning, ancestry inference and downstream attribution are separate.",
+        "source_role_qualification": {
+          "record": "docs/literature/bcftools-studies/SOURCE-ROLES.json",
+          "reported_edition": null,
+          "attribution": "study text"
+        }
       },
       {
         "tool_id": "bedtools",
@@ -97611,18 +97766,24 @@
       {
         "tool_id": "bcftools",
         "tool": "BCFtools",
-        "analysis_role": "Variant manipulation, calling, normalization and filtering",
+        "analysis_role": "Phased haplotype reconstruction",
         "evidence_section": "Methods / Benchmarking Locityper",
         "evidence_paragraph_index": 84,
         "matched_text": "Bcftools",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "1.21",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "652ecd6a44269d7bbc4648fc6e90b84ac3538b1205f37c2f49bdef421630e760",
-        "use_summary": "Variant manipulation, calling, normalization and filtering.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597825/ (section: Methods / Benchmarking Locityper)"
+        "use_summary": "Reconstructed haplotypes with consensus 1.21 from three phased variant call sets. The authors removed conflicting overlaps and unsupported symbolic alternative alleles, retaining symbolic deletions where usable.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597825/ (section: Methods / Benchmarking Locityper)",
+        "implementation_scope_note": "The exact release was tested for phased sequence reconstruction. The authors' overlap resolution and symbolic-allele preprocessing remain unverified.",
+        "source_role_qualification": {
+          "record": "docs/literature/bcftools-studies/SOURCE-ROLES.json",
+          "reported_edition": "1.21",
+          "attribution": "study text"
+        }
       },
       {
         "tool_id": "locityper",
