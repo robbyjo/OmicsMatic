@@ -1,0 +1,140 @@
+{
+  "checked_papers": 250,
+  "roles": {
+    "bclconvert": {
+      "P029": {
+        "pmcid": "PMC7618714",
+        "doi": "10.1038/s41586-025-09834-x",
+        "xml_sha256": "e4a97689207af74f04de28e08e53fd28f02f5589e0be6aa1fc53d12589ae281d",
+        "role": "Sequencing-index demultiplexing of yeast RNA libraries",
+        "use_summary": "Demultiplexed the NextSeq 2000 paired 59-base reads before the DRAGEN RNA app aligned them to the R64-1-1 yeast reference.",
+        "scope": "The authors give no BCL Convert version or index settings. Gene counts came from featureCounts.",
+        "version_reported": null,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 57,
+            "section": "Methods / Gene expression analysis",
+            "paragraph_sha256": "6527f1221c6fd9e67102fe96e4da938dd9c02b027bdbf3beb309a1f0b9ec5c43",
+            "matched_text": "BCL Convert"
+          }
+        ]
+      },
+      "P051": {
+        "pmcid": "PMC12823425",
+        "doi": "10.1038/s41586-025-09807-0",
+        "xml_sha256": "9182a4004117036e7be71b48cabb34755f397746ef0fe821dfad01f64fa2c129",
+        "role": "Per-sample FASTQ production for BD Rhapsody libraries",
+        "use_summary": "Generated per-sample FASTQs for pooled mouse neutrophil whole-transcriptome and sample-tag libraries sequenced together on a NextSeq 2000 P2 flow cell (60 and 42 template cycles).",
+        "scope": "The reported BCL Convert version is 3.6.3. BD sample-tag assignment is a subsequent biological demultiplexing step.",
+        "version_reported": "3.6.3",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 80,
+            "section": "Methods / Single-cell transcriptomics on mouse neutrophils / scRNA-seq of sorted tissue neutrophils",
+            "paragraph_sha256": "73de1900ce7cbbce7e991d77273909d57eed8d457dbdb970203cf23480b14edd",
+            "matched_text": "BCL Convert"
+          }
+        ]
+      },
+      "P158": {
+        "pmcid": "PMC12597831",
+        "doi": "10.1038/s41588-025-02368-y",
+        "xml_sha256": "43ad08ecc1cfa9a6ddc89d82679dcf2b5e69d29c23bdcea15009587bddf2b53a",
+        "role": "Demultiplexing multiplexed mouse ChIP-seq libraries",
+        "use_summary": "Reported BCL Convert 3.9.3 demultiplexing for paired 75-base NextSeq 500 reads, followed by Bowtie 2 alignment to mm10.",
+        "scope": "The paper describes adapter trimming before demultiplexing and refers to FASTQ input. The original instrument folder, index settings and the program responsible for trimming are unspecified.",
+        "version_reported": "3.9.3",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 23,
+            "section": "Methods / ChIP–seq library preparation and analysis",
+            "paragraph_sha256": "e1b791cf00909101476ae2171f3ce9188f7cfb639792d500f95aae8262bc200b",
+            "matched_text": "bclconvert"
+          }
+        ]
+      }
+    },
+    "dragen": {
+      "P029": {
+        "pmcid": "PMC7618714",
+        "doi": "10.1038/s41586-025-09834-x",
+        "xml_sha256": "e4a97689207af74f04de28e08e53fd28f02f5589e0be6aa1fc53d12589ae281d",
+        "role": "Yeast RNA alignment",
+        "use_summary": "Aligned demultiplexed yeast paired-end reads to S. cerevisiae R64-1-1 with the DRAGEN RNA app on BaseSpace. Rsubread featureCounts produced the gene counts.",
+        "scope": "The authors do not report the RNA app version or alignment options.",
+        "version_reported": null,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 57,
+            "section": "Methods / Gene expression analysis",
+            "paragraph_sha256": "6527f1221c6fd9e67102fe96e4da938dd9c02b027bdbf3beb309a1f0b9ec5c43",
+            "matched_text": "DRAGEN"
+          }
+        ]
+      },
+      "P073": {
+        "pmcid": "PMC11631754",
+        "doi": "10.1038/s41588-024-02019-8",
+        "xml_sha256": "1c5a9bc6f69280e434474ef1cb19729d0fb6bcbb8977c0daf6a68765553bdfe4",
+        "role": "Jointly attributed preprocessing of pooled human PBMCs",
+        "use_summary": "Named DRAGEN 3.8.4 with Cell Ranger 7.0.1 and Freemuxlet in the preprocessing and QC workflow for pooled 10x 5-prime PBMC libraries, including doublet identification and demultiplexing.",
+        "scope": "The paragraph attributes those operations to the three programs collectively. The specific DRAGEN module, input and output are unresolved.",
+        "version_reported": "3.8.4",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 35,
+            "section": "Methods / scRNA-seq data processing and QC",
+            "paragraph_sha256": "6c5a15c7768c481e5a275ef4be3b2c912c16b389c4b9382f102a505518cdc8db",
+            "matched_text": "DRAGEN"
+          }
+        ]
+      },
+      "P208": {
+        "pmcid": "PMC12808955",
+        "doi": "10.1016/j.ajhg.2025.09.009",
+        "xml_sha256": "89d54610e6bd493a525acc90eada392bf2a98f090e991e08652c33963f7b38e2",
+        "role": "CPSeq germline WGS and pedigree-aware de novo calling",
+        "use_summary": "Used BaseSpace DRAGEN Germline 3.7.5 for alignment, calling and QC of CPSeq trios. The aligner and variant caller produced gVCFs, and the joint caller combined them with pedigree data to flag potential de novo variants in trio VCFs.",
+        "scope": "The authors describe a separate GMKF workflow. Downstream genotype, depth, de novo quality and parental allele-balance filters were applied to calls.",
+        "version_reported": "3.7.5",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 7,
+            "section": "Subjects and methods / WGS",
+            "paragraph_sha256": "6103659f4f118272e1a91bacd3e2eacefb927d77d4357388dbb1d532644fd26f",
+            "matched_text": "DRAGEN"
+          },
+          {
+            "paragraph_index": 8,
+            "section": "Subjects and methods / Identification of DNs",
+            "paragraph_sha256": "eb95c1777e2249f7235dedf14508d879baae09c0626d2391fedcdb1815f25e87",
+            "matched_text": "DRAGEN"
+          }
+        ]
+      },
+      "P222": {
+        "pmcid": "PMC12510259",
+        "doi": "10.1016/j.ajhg.2025.08.008",
+        "xml_sha256": "61ee16460af7c0e99cc2cb7c0a5c008929f32efa3863efb62d910f55bf8e648f",
+        "role": "Germline WGS and separate trio de novo calling",
+        "use_summary": "Used BaseSpace DRAGEN Germline 3.7.5 for alignment, calling and QC, reporting single-sample VCFs. For de novo analysis the authors separately joint-called gVCFs with trio pedigrees to generate candidate tags.",
+        "scope": "The trio analysis was distinct from the cohort multisample VCF. The downstream genotype, parental allele-balance and population-frequency filters were study decisions.",
+        "version_reported": "3.7.5",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 7,
+            "section": "Material and methods / Sample preparation and whole-genome sequencing / VWS and CPSeq cohorts",
+            "paragraph_sha256": "fbde1bc0391ca79a0cfc15852fe25be0e2a3667b6b3e321e5ff6b60c54f7091e",
+            "matched_text": "DRAGEN"
+          },
+          {
+            "paragraph_index": 8,
+            "section": "Material and methods / Sample preparation and whole-genome sequencing / VWS and CPSeq cohorts",
+            "paragraph_sha256": "ec5b6c38f4ea3ebf5fba7ebf3fb9c1eb809bc4a2a287aa9ef82b17b1ba2a960d",
+            "matched_text": "DRAGEN"
+          }
+        ]
+      }
+    }
+  }
+}

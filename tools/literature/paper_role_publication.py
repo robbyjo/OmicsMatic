@@ -33,10 +33,12 @@ def add_paper_rows(markdown, name, roles):
     return "".join(sections)
 
 
-def publish_review_views(before, meta, papers, tools, summary, groups, previous_name, notice):
+def publish_review_views(before, meta, papers, tools, summary, groups, previous_name, notice, guide_label=None):
     """Refresh paper and tool views. A shared prior name can split into multiple reviewed tools."""
     title, counts, detail, action, guide, notice_id, preceding_id = notice
-    header = f"# {title}\n\n{counts}.\n\n{detail}\n\n**Warnings and required actions**\n\n{action}\n\n[Command and comparison results](../../{guide})\n\n---\n\n"
+    markdown_label = guide_label or "Command and comparison results"
+    browser_label = html.escape(guide_label or "Command and study roles")
+    header = f"# {title}\n\n{counts}.\n\n{detail}\n\n**Warnings and required actions**\n\n{action}\n\n[{markdown_label}](../../{guide})\n\n---\n\n"
     changed = {}
     for name in meta[3:7]:
         body = before[name].decode()
@@ -66,7 +68,7 @@ def publish_review_views(before, meta, papers, tools, summary, groups, previous_
     link = "https://github.com/robbyjo/OmicsMatic/blob/main/docs/"+guide
     aside = (f'<aside id="{notice_id}" class="azimuth-current-notice"><h2>{html.escape(title)}</h2><p>{html.escape(counts)}</p>'
              f'<p>{html.escape(detail)}</p><div data-current-actions class="azimuth-current-actions"><strong>Warnings and required actions</strong>'
-             f'<p>{html.escape(action)}</p></div><a href="{link}">Command and study roles</a></aside>')
+             f'<p>{html.escape(action)}</p></div><a href="{link}">{browser_label}</a></aside>')
     for name in meta[8:]:
         page = before[name].decode()
         if name == meta[8]:

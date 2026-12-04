@@ -1,6 +1,10 @@
 # Omics toolbox handover, 2026-12-04
 
-The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **248 tool families** have validated operations, including 49 native Java implementations and 199 upstream integrations. Across 2,795 paper–tool observations, 2,581 have individually reviewed sources and 214 await review. The inventory lists 474 named tool labels, including 205 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](scds-studies/REGISTRY.json)
+The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **248 tool families** have validated operations, including 49 native Java implementations and 199 upstream integrations. Across 2,795 paper–tool observations, 2,588 have individually reviewed sources and 207 await review. The inventory lists 474 named tool labels, including 205 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](scds-studies/REGISTRY.json)
+
+Seven BCL Convert and DRAGEN uses across six papers now have individual method summaries. DRAGEN 3.7.5 generated pedigree-aware de novo calls in two studies. A third human study names three programs collectively and leaves the DRAGEN module unspecified. Vendor analyses are skipped pending eligible BCL run data and a licensed DRAGEN platform. [Study methods and runtime requirements](../illumina-study-workflows.md)
+
+The Illumina source review reused the verified XML cache. It created no persistent build, installer, runtime or reference download. Cleanup had no files to remove (0 bytes). The authored source records and catalog replay are retained in Git.
 
 scds now scores doublets per capture. Java computes CXDS co-expression scores, and the original scds 1.18.0 runtime supplies boosted scores, hybrid scores and estimated calls. Across 10,876 public cells and nuclei all estimated calls matched independent original-package runs. The two catalog papers leave the scds calling mode and cutoff unspecified. Their original barcode-level decisions remain unverified. [Commands and warnings](../scds-studies.md) · [Paper uses](scds-studies/SOURCE-ROLES.json) · [Qualification](scds-studies/QUALIFICATION.json) · [Reference recovery](scds-studies/REFERENCE-GCS.json)
 

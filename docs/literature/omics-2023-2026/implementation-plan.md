@@ -1,3 +1,17 @@
+# Illumina sequencing workflows in six studies
+
+250 papers · 248 validated tool families (49 native, 199 upstream) · 2,588 reviewed observations · 207 pending observations · 205 missing labels.
+
+Seven reviewed uses cover NextSeq demultiplexing, yeast RNA alignment, human single-cell preprocessing and pedigree-aware germline calling.
+
+**Warnings and required actions**
+
+Vendor execution is skipped. BCL Convert needs an eligible run and authorized installation. DRAGEN needs a licensed platform and the study-specific module and inputs.
+
+[Study methods and runtime requirements](../../illumina-study-workflows.md)
+
+---
+
 # scds doublet screening in blood cells and brain nuclei
 
 250 papers · 248 validated tool families (49 native, 199 upstream) · 2,581 reviewed observations · 214 pending observations · 205 missing labels.
@@ -1466,7 +1480,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | DiffBind | 4 | missing | The exact replicate/design/count/filter/statistical workflow remains missing. |
 | GSVA | 4 | native-subset-validated | Raw ssGSEA only; kernel GSVA and across-dataset normalization remain open |
 | FlashPCA | 4 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |
-| DRAGEN | 4 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
+| DRAGEN | 4 | missing | Four studies report BaseSpace RNA alignment, jointly attributed single-cell preprocessing or germline/trio calling. Vendor execution is skipped pending a compatible licensed platform and inputs. |
 | Popcorn | 4 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
 | RFMix | 4 | missing | No equivalent workflow identified in the current source inventory. |
 | ALLCools | 4 | missing | Individually identified in primary Methods during completeness review; scientific role, resource-only use and runtime requirements must be checked per paper; integration pending. |
@@ -1490,7 +1504,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | UCell | 3 | native-subset-validated | Positive UCell signatures; no negative suffixes or smoothing |
 | MungeSumstats | 3 | missing | Paper-specific formatting, allele/strand/reference rules and R workflow orchestration require separate integration; coordinate mapping alone does not implement this package. |
 | Jalview | 3 | native-subset-validated | Native Java computes Jalview 2.11.3.2 protein conservation and centered window means. The original release renders protein or DNA alignments to SVG for inspection. |
-| BCLConvert | 3 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
+| BCLConvert | 3 | missing | Three NextSeq studies used BCL Convert for sequencing-index demultiplexing. Vendor execution is skipped pending an eligible instrument run, sample sheet and licensed installation. |
 | BWA-MEM2 | 3 | missing | Separate upstream implementation; the BWA 0.7.19 adapter does not supply or establish equivalence with BWA-MEM2. Typed integration and real upstream validation remain pending. |
 | DEPICT | 3 | missing | No equivalent workflow identified in the current source inventory. |
 | Mutect2 | 3 | missing | Specific named workflow recovered from primary methods. GATK germline calling does not supply this distinct caller/model, platform or complete pipeline; integration and upstream validation remain pending. |

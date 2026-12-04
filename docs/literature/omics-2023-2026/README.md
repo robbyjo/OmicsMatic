@@ -1,3 +1,17 @@
+# Illumina sequencing workflows in six studies
+
+250 papers · 248 validated tool families (49 native, 199 upstream) · 2,588 reviewed observations · 207 pending observations · 205 missing labels.
+
+Seven reviewed uses cover NextSeq demultiplexing, yeast RNA alignment, human single-cell preprocessing and pedigree-aware germline calling.
+
+**Warnings and required actions**
+
+Vendor execution is skipped. BCL Convert needs an eligible run and authorized installation. DRAGEN needs a licensed platform and the study-specific module and inputs.
+
+[Study methods and runtime requirements](../../illumina-study-workflows.md)
+
+---
+
 # scds doublet screening in blood cells and brain nuclei
 
 250 papers · 248 validated tool families (49 native, 199 upstream) · 2,581 reviewed observations · 214 pending observations · 205 missing labels.

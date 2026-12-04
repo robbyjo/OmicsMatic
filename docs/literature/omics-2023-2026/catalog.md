@@ -1,3 +1,17 @@
+# Illumina sequencing workflows in six studies
+
+250 papers · 248 validated tool families (49 native, 199 upstream) · 2,588 reviewed observations · 207 pending observations · 205 missing labels.
+
+Seven reviewed uses cover NextSeq demultiplexing, yeast RNA alignment, human single-cell preprocessing and pedigree-aware germline calling.
+
+**Warnings and required actions**
+
+Vendor execution is skipped. BCL Convert needs an eligible run and authorized installation. DRAGEN needs a licensed platform and the study-specific module and inputs.
+
+[Study methods and runtime requirements](../../illumina-study-workflows.md)
+
+---
+
 # scds doublet screening in blood cells and brain nuclei
 
 250 papers · 248 validated tool families (49 native, 199 upstream) · 2,581 reviewed observations · 214 pending observations · 205 missing labels.
@@ -1862,10 +1876,10 @@ Nature · 2025-12-10 · [DOI](https://doi.org/10.1038/s41586-025-09834-x) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BCLConvert | Sequencer BCL demultiplexing and FASTQ conversion. | Methods / Gene expression analysis |
+| BCLConvert | Demultiplexed the NextSeq 2000 paired 59-base reads before the DRAGEN RNA app aligned them to the R64-1-1 yeast reference. | Methods / Gene expression analysis |
 | DESeq2 | Used DESeq2 1.48.1 with described default settings for differential gene expression from featureCounts-derived RNA-seq counts. | Methods / Gene expression analysis |
 | DIA-NN | Data-independent acquisition proteomic quantification. | Methods / Sample processing for Mass Spectrometry (MS) analysis |
-| DRAGEN | Sequencing alignment, variant or RNA processing platform; named workflow must be identified. | Methods / Gene expression analysis |
+| DRAGEN | Aligned demultiplexed yeast paired-end reads to S. cerevisiae R64-1-1 with the DRAGEN RNA app on BaseSpace. Rsubread featureCounts produced the gene counts. | Methods / Gene expression analysis |
 | featureCounts | Quantified yeast RNA-seq against R64-1-1 using Rsubread featureCounts after BCLConvert demultiplexing and DRAGEN RNA processing. The paragraph reports Rsubread 2.23.2 with R 4.4.1. | Methods / Gene expression analysis |
 | Jalview | The authors aligned yeast Mge1 orthologs with MAFFT, calculated conservation and viewed the alignment in Jalview 2.11.3.2. Figure 5a shows a five-residue window and Extended Data Fig. 7a shows column scores. | Methods / Evolutionary analysis |
 | MAFFT | Aligned Saccharomyces MGE1 homolog protein sequences with 7.505 using local pairwise alignment and a 1,000-iteration maximum; Jalview then calculated conservation and displayed the alignment. | Methods / Evolutionary analysis |
@@ -2328,7 +2342,7 @@ Nature · 2025-12-03 · [DOI](https://doi.org/10.1038/s41586-025-09807-0) · [Pr
 | Loupe Browser | Removed off-tissue spots before mouse mapping and manually selected human lung HD areas. Passed the exported registration JSON to Space Ranger 3.1.1. | Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD |
 | AUCell | Rank-based gene-set activity scoring. | Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD |
 | bcl2fastq | Reported bcl2fastq 2.20.0.422 for producing sample FASTQ files in a preprocessing description that also names CASAVA and RTA. | Methods / Bulk RNA sequencing of mice and human-derived neutrophils |
-| BCLConvert | Sequencer BCL demultiplexing and FASTQ conversion. | Methods / Single-cell transcriptomics on mouse neutrophils / scRNA-seq of sorted tissue neutrophils |
+| BCLConvert | Generated per-sample FASTQs for pooled mouse neutrophil whole-transcriptome and sample-tag libraries sequenced together on a NextSeq 2000 P2 flow cell (60 and 42 template cycles). | Methods / Single-cell transcriptomics on mouse neutrophils / scRNA-seq of sorted tissue neutrophils |
 | chromVAR | Used chromVAR1.28.0 with the BSgenome.Mmusculus.UCSC.mm10 reference to calculate per-cell motif activity scores described as inferred transcription-factor activity from chromatin accessibility. | Methods / Data processing / Transcription factor activity |
 | Cutadapt | Adapter trimming. | Methods / Bulk RNA sequencing of mice and human-derived neutrophils |
 | DESeq2 | Used DESeq2 1.30.1 with a likelihood-ratio test to find genes changing across experimental conditions in bulk neutrophil RNA-seq. Pairwise comparisons in the same analysis used limma/edgeR separately. | Methods / Bulk RNA sequencing of mice and human-derived neutrophils |
@@ -2759,7 +2773,7 @@ Nature Genetics · 2024-12-03 · [DOI](https://doi.org/10.1038/s41588-024-02019-
 | Cell Ranger | Reported Cell Ranger v7.0.1 in the initial pooled 5-prime RNA-seq processing/QC workflow with DRAGEN and Freemuxlet, using GRCh38/GENCODE32. A Cell Ranger barcode whitelist was reused for separate STARsolo splicing alignment. | Methods / scRNA-seq data processing and QC |
 | coloc | Shared-signal colocalization analysis. | Methods / Complex trait associations |
 | deepTools | Used deepTools3.5.1 to visualize read distribution after STARsolo two-pass/WASP alignment, barcode/UMI-aware duplicate handling and selection of unique proper pairs passing WASP. | Methods / Quantification of mRNA AS |
-| DRAGEN | Sequencing alignment, variant or RNA processing platform; named workflow must be identified. | Methods / scRNA-seq data processing and QC |
+| DRAGEN | Named DRAGEN 3.8.4 with Cell Ranger 7.0.1 and Freemuxlet in the preprocessing and QC workflow for pooled 10x 5-prime PBMC libraries, including doublet identification and demultiplexing. | Methods / scRNA-seq data processing and QC |
 | LDSC | Used for SNP heritability estimation; annotation-stratified genetic enrichment. | Methods / Complex trait associations |
 | LeafCutter | Quantified pseudobulk intron usage with LeafCutter0.2.9 and prepared sQTL phenotypes with its prepare_phenotype_table.py script, filtering introns with zero counts in more than40% of samples or SD below0.005. Separately used LeafCutter0.2.7 for sex-biased differential splicing and LeafCutter for pairwise ancestry comparisons. | Methods / Quantification of mRNA AS |
 | mashr | mashr0.2.79 learns empirical correlation from 20,000 random cis-sQTL tests and data-driven covariances from strong minimum-P tests per gene, then predicts posterior means and LFSR for the strong targets. | Methods / cis-sQTL mapping |
@@ -4431,7 +4445,7 @@ Nature Genetics · 2025-10-29 · [DOI](https://doi.org/10.1038/s41588-025-02368-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | StarDist | Used an in-house machine-learning procedure based on StarDist to classify detected nuclei in the dentate gyrus before intensity thresholding. | Methods / Confocal images acquisition and analysis |
-| BCLConvert | Sequencer BCL demultiplexing and FASTQ conversion. | Methods / ChIP–seq library preparation and analysis |
+| BCLConvert | Reported BCL Convert 3.9.3 demultiplexing for paired 75-base NextSeq 500 reads, followed by Bowtie 2 alignment to mm10. | Methods / ChIP–seq library preparation and analysis |
 | Bowtie 2 | Aligned demultiplexed paired reads to mm10 with defaults before csaw peak analysis. | Methods / ChIP–seq library preparation and analysis |
 | Cell Ranger | Aligned scATAC-seq reads and counted features with cellranger-atac count using reported default parameters. | Methods / scATAC-seq and scRNA-seq library preparation and analyses |
 | edgeR | Count-based differential expression analysis. | Methods / ChIP–seq library preparation and analysis |
@@ -5357,7 +5371,7 @@ American journal of human genetics · 2025-10-06 · [DOI](https://doi.org/10.101
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | ANNOVAR | Variant functional annotation. | Subjects and methods / Variant annotation |
-| DRAGEN | Sequencing alignment, variant or RNA processing platform; named workflow must be identified. | Subjects and methods / WGS |
+| DRAGEN | Used BaseSpace DRAGEN Germline 3.7.5 for alignment, calling and QC of CPSeq trios. The aligner and variant caller produced gVCFs, and the joint caller combined them with pedigree data to flag potential de novo variants in trio VCFs. | Subjects and methods / WGS |
 | GATK | Attributed hg38 alignment and GATK variant calling to the Broad Institute for the cleft-palate cohorts. The paper lists controlled study accessions. | Subjects and methods / WGS |
 | g:Profiler | Functional gene-set enrichment. | Subjects and methods / Enrichment analyses and creation of gene sets |
 
@@ -5600,7 +5614,7 @@ American Journal of Human Genetics · 2025-09-02 · [DOI](https://doi.org/10.101
 | --- | --- | --- |
 | AlphaMissense | Missense variant pathogenicity prediction. | Material and methods / Sample preparation and whole-genome sequencing / Variant filtering and annotation |
 | ANNOVAR | Variant functional annotation. | Material and methods / Sample preparation and whole-genome sequencing / Variant filtering and annotation |
-| DRAGEN | Sequencing alignment, variant or RNA processing platform; named workflow must be identified. | Material and methods / Sample preparation and whole-genome sequencing / VWS and CPSeq cohorts |
+| DRAGEN | Used BaseSpace DRAGEN Germline 3.7.5 for alignment, calling and QC, reporting single-sample VCFs. For de novo analysis the authors separately joint-called gVCFs with trio pedigrees to generate candidate tags. | Material and methods / Sample preparation and whole-genome sequencing / VWS and CPSeq cohorts |
 | GATK | Attributed hg38 sequencing analysis and GATK variant calling to the Broad Institute, referring to a separate publication for harmonization details. | Material and methods / Sample preparation and whole-genome sequencing / GMKF |
 | PolyPhen-2 | Missense variant effect annotation. | Material and methods / Sample preparation and whole-genome sequencing / Variant filtering and annotation |
 | PyMOL | Modelled PRKCI variants from PDB1ZRZ with a backbone-independent rotamer in PyMOL and measured them with the Wizard Measurement tool. | Material and methods / Protein 3D structure modeling |
