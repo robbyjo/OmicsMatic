@@ -1,3 +1,17 @@
+# MetaSTAAR rare-variant meta-analysis
+
+250 papers · 254 validated tool families (49 native, 205 upstream) · 2,604 reviewed observations · 190 pending observations · 199 missing labels.
+
+MetaSTAAR 0.9.6.3 cohort null models, score statistics, sparse trait-weighted LD and annotation-weighted rare-variant meta-analysis.
+
+**Warnings and required actions**
+
+Check identical allele coding, the case count, genotype QC, and the cohort and pooled MAF cutoffs. Published timing ratios disagree between the TTN source table and the article text.
+
+[Command and comparison results](../../metastaar.md)
+
+---
+
 # PolyFun priors and fine-mapping for human GWAS
 
 250 papers · 253 validated tool families (49 native, 204 upstream) · 2,602 reviewed observations · 192 pending observations · 200 missing labels.

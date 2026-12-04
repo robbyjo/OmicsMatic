@@ -1,0 +1,221 @@
+{
+  "runtime": {
+    "software": {
+      "R": "4.6.2",
+      "packages": {
+        "MetaSTAAR": "0.9.6.3",
+        "STAAR": "0.9.7",
+        "GMMAT": "1.4.2",
+        "SeqArray": "1.52.0",
+        "Matrix": "1.7.5",
+        "gdsfmt": "1.48.0",
+        "GENESIS": "2.42.0",
+        "Rcpp": "1.1.1.1.1",
+        "RcppArmadillo": "15.2.6.1",
+        "dplyr": "1.2.1",
+        "expm": "1.0.0"
+      }
+    },
+    "original_worker_scores": 1425,
+    "original_covariance_blocks": 21,
+    "independent_score_variances": 1224,
+    "max_independent_score_difference": 4.973799150320701e-14,
+    "max_independent_variance_difference": 2.8990143619012088e-12,
+    "meta_analyses": {
+      "quant": {
+        "p_values": 60,
+        "variant_rows": 58,
+        "max_p_difference": 4.440892098500626e-16
+      },
+      "binary": {
+        "p_values": 60,
+        "variant_rows": 58,
+        "max_p_difference": 4.996003610813204e-16
+      },
+      "unannotated": {
+        "p_values": 42,
+        "variant_rows": 58,
+        "max_p_difference": 4.440892098500626e-16
+      }
+    },
+    "related_variance_components": [
+      0.549799270064874,
+      0.4173913901259617
+    ],
+    "cohorts": 3,
+    "samples": 1092,
+    "interval_variants": 244,
+    "synthetic_traits": true
+  },
+  "study_gene_checks": {
+    "MSH6": {
+      "samples": 2504,
+      "input": 122,
+      "pooled_rare_variants": 104,
+      "p_values": 14,
+      "case_count": 250,
+      "max_score_variance_difference": 4.996003610813204e-16,
+      "max_p_difference": 1.1324274851176597e-14
+    },
+    "TTN": {
+      "samples": 2504,
+      "input": 2807,
+      "pooled_rare_variants": 2203,
+      "p_values": 14,
+      "case_count": 250,
+      "max_score_variance_difference": 4.6629367034256575e-15,
+      "max_p_difference": 3.191891195797325e-16
+    },
+    "GNAS": {
+      "samples": 2504,
+      "input": 76,
+      "worker_variants": 74,
+      "max_score_variance_difference": 8.731149137020111e-11,
+      "weighted_ld_cells": 4900,
+      "family": "gaussian",
+      "covariates": 0
+    }
+  },
+  "controls": {
+    "strict_missing": 2,
+    "missing_runtime_library": 3,
+    "resolved_missing_calls": 1,
+    "pass_covariance_rows": 7,
+    "all_covariance_rows": 8,
+    "conflicting_reference": 2
+  },
+  "paper_benchmarks": {
+    "fig4_field_pairs": {
+      "scores": [
+        "metastaar_time_step2_sec",
+        "metasaige_time_step2_sec"
+      ],
+      "weighted_ld": [
+        "metastaar_time_cov_sec",
+        "metasaige_time_step3_sec"
+      ],
+      "meta": [
+        "metastaar_time_meta_sec",
+        "metasaige_time_meta_sec"
+      ]
+    },
+    "fig4_measured_times": [
+      {
+        "samples": 10000,
+        "stages": {
+          "scores": {
+            "metastaar_s": 10.34,
+            "metasaige_s": 20.92,
+            "ratio": 0.4942638623326959
+          },
+          "weighted_ld": {
+            "metastaar_s": 12.6,
+            "metasaige_s": 33.06,
+            "ratio": 0.3811252268602541
+          },
+          "meta": {
+            "metastaar_s": 33.43,
+            "metasaige_s": 15.99,
+            "ratio": 2.0906816760475295
+          }
+        }
+      },
+      {
+        "samples": 50000,
+        "stages": {
+          "scores": {
+            "metastaar_s": 39.03,
+            "metasaige_s": 39.41,
+            "ratio": 0.9903577772139052
+          },
+          "weighted_ld": {
+            "metastaar_s": 21.13,
+            "metasaige_s": 42.91,
+            "ratio": 0.49242600792356095
+          },
+          "meta": {
+            "metastaar_s": 382.62,
+            "metasaige_s": 57.97,
+            "ratio": 6.600310505433845
+          }
+        }
+      },
+      {
+        "samples": 100000,
+        "stages": {
+          "scores": {
+            "metastaar_s": 100.25,
+            "metasaige_s": 62.96,
+            "ratio": 1.5922808132147395
+          },
+          "weighted_ld": {
+            "metastaar_s": 46.15,
+            "metasaige_s": 55.92,
+            "ratio": 0.825286123032904
+          },
+          "meta": {
+            "metastaar_s": 964.97,
+            "metasaige_s": 120.42,
+            "ratio": 8.013369872114266
+          }
+        }
+      },
+      {
+        "samples": 179176,
+        "stages": {
+          "scores": {
+            "metastaar_s": 229.53,
+            "metasaige_s": 99.0,
+            "ratio": 2.3184848484848484
+          },
+          "weighted_ld": {
+            "metastaar_s": 92.52,
+            "metasaige_s": 80.18,
+            "ratio": 1.1539037166375654
+          },
+          "meta": {
+            "metastaar_s": 2210.84,
+            "metasaige_s": 234.75,
+            "ratio": 9.417848775292866
+          }
+        }
+      }
+    ],
+    "reported_speedups_at_179176": {
+      "scores": 8.1,
+      "weighted_ld": 6.5,
+      "meta": 24.7
+    },
+    "extended_nums_from_deposit": [
+      256,
+      808,
+      1234,
+      1715
+    ],
+    "methods_reported_MSH6_variants": 990,
+    "identical_extended_data_3_and_7": true,
+    "table_sha256": {
+      "fig4.csv": "2d71f1c2ba58f9f73a774601931d132af3f3d32edb34648026df4c0d7ca47286",
+      "extfig3.csv": "8421a837d1f9f64dc021c8c396b734871c7a278360febcce80d26bd32b17d0b7",
+      "extfig7.csv": "8421a837d1f9f64dc021c8c396b734871c7a278360febcce80d26bd32b17d0b7"
+    }
+  },
+  "qualified_jar_sha256": "212355c0132de274221337034c9c3bc757128b9b345f73ed6dc713ca5363bfc2",
+  "targeted_junit": {
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "build_compatibility": {
+    "MetaSTAAR_commit": "d03e9c280744eef5ab2605fcfb7feaecd464b303",
+    "STAAR_commit": "7363e238dc1a25093eed5e1764997868b29dbd98",
+    "STAAR_generated_Rcpp_error_formats_adjusted": 21,
+    "recipe": "tools/literature/metastaar/install.sh"
+  },
+  "study_limits": [
+    "Simulated phenotypes on public 1000 Genomes genotypes. Original UK Biobank participant subsets, masks, run settings and compute environment were not available.",
+    "P106 does not specify its MetaSTAAR edition. P127 specifies version 0.9.6.3.",
+    "P204 names MetaSTAAR in its introduction only."
+  ]
+}

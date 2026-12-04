@@ -1,3 +1,17 @@
+# MetaSTAAR rare-variant meta-analysis
+
+250 papers · 254 validated tool families (49 native, 205 upstream) · 2,604 reviewed observations · 190 pending observations · 199 missing labels.
+
+MetaSTAAR 0.9.6.3 cohort null models, score statistics, sparse trait-weighted LD and annotation-weighted rare-variant meta-analysis.
+
+**Warnings and required actions**
+
+Check identical allele coding, the case count, genotype QC, and the cohort and pooled MAF cutoffs. Published timing ratios disagree between the TTN source table and the article text.
+
+[Command and comparison results](../../metastaar.md)
+
+---
+
 # PolyFun priors and fine-mapping for human GWAS
 
 250 papers · 253 validated tool families (49 native, 204 upstream) · 2,602 reviewed observations · 192 pending observations · 200 missing labels.
@@ -1665,7 +1679,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | SAW | 2 | missing | Uppercase SAW is the named Stereo-seq pipeline. P117 reports7.0.0/GRCh38; P094 leaves its edition unstated. Source, license and runtime require separate review before permitted installation. |
 | Stereopy | 2 | missing | P094 reports0.12.1 h5ad conversion; P117 reports1.1.0 GEF-to-AnnData plus a separate R script for Seurat. These editions, schemas and conversion stages are not interchangeable. |
 | DAVID | 2 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |
-| MetaSTAAR | 2 | missing | Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending. |
+| MetaSTAAR | 2 | upstream-adapter-validated | MetaSTAAR 0.9.6.3 cohort null models, score statistics, sparse trait-weighted LD and annotation-weighted rare-variant meta-analysis. |
 | SAIGE-GENE | 2 | missing | SAIGE has a bounded original PLINK single-association integration; SAIGE-GENE and Meta-SAIGE remain missing. Nineteen reviewed roles distinguish 16 SAIGE, 2 SAIGE-GENE(+) and 1 Meta-SAIGE uses; P147 published-summary reuse is retained. Direct association, framework reuse, gene tests, LD and external-summary reuse remain distinct. An admitted runtime and explicit installer now support original unmodified SAIGE 1.5.2/R4.5.2 typed development sparse-grm and fit-null operations. Sparse/full GRM, quantitative IRNT, 22 LOCO models and categorical variance-ratio fitting are validated; PLINK single association is now validated; BGEN/VCF, gene/conditional/LD and Meta-SAIGE project analyses must still be skipped. Read SAIGE_NUMERICAL_FINDINGS.md, SAIGE_ASSOCIATION_WORKFLOWS.md and saige-numerical-validation.json for current scope. The separate native unrelated-select component in candidate 9786ba29 requires only Java. It applies explicit phenotype eligibility, ties and complete additive-GRM graph assertions. Its result is maximal, not guaranteed largest; it does not calculate a GRM, fit SAIGE or run association tests. |
 | ComBat | 2 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |
 | muscat | 2 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |

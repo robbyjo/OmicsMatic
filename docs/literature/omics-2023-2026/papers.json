@@ -46839,18 +46839,23 @@
       {
         "tool_id": "metastaar",
         "tool": "MetaSTAAR",
-        "analysis_role": "Summary-statistic gene-based rare-variant meta-analysis",
+        "analysis_role": "Comparator for rare-variant cohort statistics, trait-specific LD and set meta-analysis",
         "evidence_section": "Methods / Computational cost evaluation",
         "evidence_paragraph_index": 47,
         "matched_text": "MetaSTAAR",
-        "extraction_score": 10,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "1eed10d62e07dcbeb465cdf2629ae6c5d0a9a28726dd612a1cb606bbff737418",
-        "use_summary": "Summary-statistic gene-based rare-variant meta-analysis.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695641/ (section: Methods / Computational cost evaluation)"
+        "use_summary": "The authors ran MetaSTAAR and Meta-SAIGE in three UK Biobank subcohorts at four total sample sizes and measured runtime and memory across null fitting, per-variant scores, covariance construction and meta-analysis. They used seqminer for genotype preprocessing and included TTN and MSH6.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695641/ (section: Methods / Computational cost evaluation)",
+        "implementation_scope_note": "Original MetaSTAAR cohort and meta-analysis stages are available. Its edition is unreported in the frozen methods. Published timing labels, table duplicates and prose discrepancies are retained. The controlled UK Biobank cohorts and exact timings were not reproduced.",
+        "source_role_qualification": {
+          "record": "docs/literature/metastaar-studies/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "saige",
@@ -55001,18 +55006,23 @@
       {
         "tool_id": "metastaar",
         "tool": "MetaSTAAR",
-        "analysis_role": "Summary-statistic gene-based rare-variant meta-analysis",
+        "analysis_role": "Trait-specific LD benchmark for marginal gene-based tests",
         "evidence_section": "Methods / Computing gene-based tests from summary statistics",
         "evidence_paragraph_index": 46,
         "matched_text": "MetaSTAAR",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "0.9.6.3",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "1b3de663e5b6e68733ee095de3fff819c493e9df971d2a38e6ccdd3c7e30da24",
-        "use_summary": "Summary-statistic gene-based rare-variant meta-analysis.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695653/ (section: Methods / Computing gene-based tests from summary statistics)"
+        "use_summary": "The REMETA authors benchmarked MetaSTAAR 0.9.6.3 on chromosome 20 exome variants in UK Biobank subsets of 25,000 to 200,000 people. They simulated a standard normal quantitative trait without covariates and measured single-core time, peak memory and stored matrix size.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695653/ (section: Methods / Computing gene-based tests from summary statistics)",
+        "implementation_scope_note": "The original sparse trait-weighted covariance worker is tested with public human genotypes. The published Table 1 values are retained. Controlled UK Biobank inputs, the benchmark hardware and per-gene definitions are required to repeat those measurements.",
+        "source_role_qualification": {
+          "record": "docs/literature/metastaar-studies/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "polyphen",

@@ -1,0 +1,202 @@
+{
+  "checked_papers": 250,
+  "roles": {
+    "metastaar": {
+      "P106": {
+        "version_reported": null,
+        "role": "Comparator for rare-variant cohort statistics, trait-specific LD and set meta-analysis",
+        "use_summary": "The authors ran MetaSTAAR and Meta-SAIGE in three UK Biobank subcohorts at four total sample sizes and measured runtime and memory across null fitting, per-variant scores, covariance construction and meta-analysis. They used seqminer for genotype preprocessing and included TTN and MSH6.",
+        "scope": "Original MetaSTAAR cohort and meta-analysis stages are available. Its edition is unreported in the frozen methods. Published timing labels, table duplicates and prose discrepancies are retained. The controlled UK Biobank cohorts and exact timings were not reproduced.",
+        "doi": "10.1038/s41588-025-02403-y",
+        "pmcid": "PMC12695641",
+        "xml_sha256": "65de4199ba9bdee9391fb80d66296f02e599761874ef0d71d3d4c7ebac6c4077",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 3,
+            "section": "Main",
+            "paragraph_sha256": "5ddb232dc285aae3201dee5f6c288e1ab7c617c97bbe44359b26138be8c1bb2a",
+            "matched_text": "MetaSTAAR"
+          },
+          {
+            "paragraph_index": 4,
+            "section": "Main",
+            "paragraph_sha256": "21aa9498d85b5100f7a0e281ef9390c28cdc41a026bf850be63a71a542363b5e",
+            "matched_text": "MetaSTAAR"
+          },
+          {
+            "paragraph_index": 6,
+            "section": "Results / Overview of Meta-SAIGE",
+            "paragraph_sha256": "da064ca57883f31fcd780c6f6cf17804cd090e45d5b02cc42bc6d5a1cdc5f0ad",
+            "matched_text": "MetaSTAAR"
+          },
+          {
+            "paragraph_index": 10,
+            "section": "Results / Type I error and power evaluation",
+            "paragraph_sha256": "cb22e5271aee76d27dafd03d9c3fba1f82e382caddd93ff25e03aa9159abf138",
+            "matched_text": "MetaSTAAR"
+          },
+          {
+            "paragraph_index": 12,
+            "section": "Results / Computational cost evaluation",
+            "paragraph_sha256": "d0c1d54349a2d3487151c183e71ad0187181e4ca88c9c7778f7c7cd4430e2481",
+            "matched_text": "MetaSTAAR"
+          },
+          {
+            "paragraph_index": 13,
+            "section": "Results / Computational cost evaluation",
+            "paragraph_sha256": "6a3b2d10abf6f707d7be6e847485b186906f42776de9220c28f8e2d3dd1dd597",
+            "matched_text": "MetaSTAAR"
+          },
+          {
+            "paragraph_index": 14,
+            "section": "Results / Computational cost evaluation",
+            "paragraph_sha256": "1bf432f4c342398d26d401c96afcadd49d20ee1cf62be21b04992c270e8cf244",
+            "matched_text": "MetaSTAAR"
+          },
+          {
+            "paragraph_index": 20,
+            "section": "Discussion",
+            "paragraph_sha256": "ca0721df15c4907dfa77e9c0d1232ad4aab18073884f8c50d7cf5985c6cbda5d",
+            "matched_text": "MetaSTAAR"
+          },
+          {
+            "paragraph_index": 47,
+            "section": "Methods / Computational cost evaluation",
+            "paragraph_sha256": "1eed10d62e07dcbeb465cdf2629ae6c5d0a9a28726dd612a1cb606bbff737418",
+            "matched_text": "MetaSTAAR"
+          }
+        ]
+      },
+      "P127": {
+        "version_reported": "0.9.6.3",
+        "role": "Trait-specific LD benchmark for marginal gene-based tests",
+        "use_summary": "The REMETA authors benchmarked MetaSTAAR 0.9.6.3 on chromosome 20 exome variants in UK Biobank subsets of 25,000 to 200,000 people. They simulated a standard normal quantitative trait without covariates and measured single-core time, peak memory and stored matrix size.",
+        "scope": "The original sparse trait-weighted covariance worker is tested with public human genotypes. The published Table 1 values are retained. Controlled UK Biobank inputs, the benchmark hardware and per-gene definitions are required to repeat those measurements.",
+        "doi": "10.1038/s41588-025-02390-0",
+        "pmcid": "PMC12695653",
+        "xml_sha256": "77606c71ec8c2a524b62e37c7a59014631d5196648c30bd11737ba55d7ac15e5",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 6,
+            "section": "Main",
+            "paragraph_sha256": "fde60feaddd6208db70938a72b0c007f7126ce192ed9c5d938635d8360bf6581",
+            "matched_text": "metaSTAAR"
+          },
+          {
+            "paragraph_index": 24,
+            "section": "Results / Computational and storage costs",
+            "paragraph_sha256": "fc6c67cc13405d498aa909ef47aecc2efac5f372eea07f9a72abd33ed8cd6cd9",
+            "matched_text": "MetaSTAAR"
+          },
+          {
+            "paragraph_index": 46,
+            "section": "Methods / Computing gene-based tests from summary statistics",
+            "paragraph_sha256": "1b3de663e5b6e68733ee095de3fff819c493e9df971d2a38e6ccdd3c7e30da24",
+            "matched_text": "MetaSTAAR"
+          },
+          {
+            "paragraph_index": 81,
+            "section": "Code availability",
+            "paragraph_sha256": "98fcafbc898ec4778731a3aa474f665c046496221e5a8adacd28e058e18b9d47",
+            "matched_text": "metaSTAAR"
+          },
+          {
+            "paragraph_index": 88,
+            "section": "Associated Data / Data Availability Statement",
+            "paragraph_sha256": "98fcafbc898ec4778731a3aa474f665c046496221e5a8adacd28e058e18b9d47",
+            "matched_text": "metaSTAAR"
+          }
+        ],
+        "benchmark_table": {
+          "columns": [
+            "samples",
+            "REMETA_CPU_min",
+            "MetaSTAAR_CPU_min",
+            "REMETA_memory_Gb",
+            "MetaSTAAR_memory_Gb",
+            "REMETA_storage_Mb",
+            "MetaSTAAR_storage_Mb"
+          ],
+          "rows": [
+            [
+              25000.0,
+              0.95,
+              23.55,
+              1.34,
+              2.77,
+              1.16,
+              2.67
+            ],
+            [
+              50000.0,
+              2.93,
+              29.81,
+              2.26,
+              5.41,
+              1.41,
+              3.1
+            ],
+            [
+              100000.0,
+              9.15,
+              41.15,
+              3.95,
+              12.33,
+              1.73,
+              3.86
+            ],
+            [
+              200000.0,
+              28.06,
+              75.16,
+              7.17,
+              30.63,
+              2.16,
+              4.93
+            ]
+          ]
+        }
+      },
+      "P204": {
+        "doi": "10.1016/j.ajhg.2025.09.012",
+        "pmcid": "PMC12808971",
+        "xml_sha256": "19095a8cf795209c6a2cfb83096a9dddd3cecfe3915390f841d2ff5f7ed6d4cf",
+        "version_reported": null,
+        "role": "Background citation",
+        "use_summary": "The introduction lists MetaSTAAR among earlier rare-variant tests using summary statistics.",
+        "scope": "The named paragraph supplies no evidence of a MetaSTAAR run in the COAST-SS study.",
+        "execution_use": false,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 3,
+            "section": "Introduction",
+            "paragraph_sha256": "2d67c9d7e14f482654cde6eb75c436dcb3dfd55e907a851137671c533da861d3",
+            "matched_text": "MetaSTAAR"
+          }
+        ]
+      }
+    }
+  },
+  "additional_named_tools_outside_existing_inventory": [
+    {
+      "paper_id": "P013",
+      "pmcid": "PMC11798873",
+      "tool": "seqMINER",
+      "software_citation_doi": "10.1093/nar/gkq1287",
+      "reference_number": 87,
+      "role": "The authors used the mm9 UCSC refGene transcription start site coordinates distributed with the ChIP-seq platform.",
+      "paragraph_index": 105,
+      "paragraph_sha256": "0696eb837719caea11c7043348ce4190971a99273ee39853e822f0abe69eb1c2"
+    },
+    {
+      "paper_id": "P106",
+      "pmcid": "PMC12695641",
+      "tool": "Seqminer2",
+      "software_citation_doi": "10.1093/bioinformatics/btaa628",
+      "reference_number": 23,
+      "role": "The authors used the R genotype reader to prepare the input matrix for the MetaSTAAR computational benchmark.",
+      "paragraph_index": 12,
+      "paragraph_sha256": "d0c1d54349a2d3487151c183e71ad0187181e4ca88c9c7778f7c7cd4430e2481"
+    }
+  ]
+}

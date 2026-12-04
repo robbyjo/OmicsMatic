@@ -1,3 +1,17 @@
+# MetaSTAAR rare-variant meta-analysis
+
+250 papers · 254 validated tool families (49 native, 205 upstream) · 2,604 reviewed observations · 190 pending observations · 199 missing labels.
+
+MetaSTAAR 0.9.6.3 cohort null models, score statistics, sparse trait-weighted LD and annotation-weighted rare-variant meta-analysis.
+
+**Warnings and required actions**
+
+Check identical allele coding, the case count, genotype QC, and the cohort and pooled MAF cutoffs. Published timing ratios disagree between the TTN source table and the article text.
+
+[Command and comparison results](../../metastaar.md)
+
+---
+
 # PolyFun priors and fine-mapping for human GWAS
 
 250 papers · 253 validated tool families (49 native, 204 upstream) · 2,602 reviewed observations · 192 pending observations · 200 missing labels.
@@ -3530,7 +3544,7 @@ Nature Genetics · 2025-11-20 · [DOI](https://doi.org/10.1038/s41588-025-02403-
 | --- | --- | --- |
 | LOFTEE | Annotated variants pooled from UKB and All of Us with VEP105 and reported LOFTEE GRCh38 v.1.04, grouping them as loss-of-function, missense or synonymous before constructing the LD matrix. | Methods / UKB and All of Us WES data meta-analysis |
 | Meta-SAIGE | Combined cohort summaries with Meta-SAIGE,compared results against individual-level SAIGE-GENE+,and analyzed ancestry-specific UKB/All of Us rare-variant data. | Methods / Comparison of Meta-SAIGE and SAIGE-GENE+ |
-| MetaSTAAR | Summary-statistic gene-based rare-variant meta-analysis. | Methods / Computational cost evaluation |
+| MetaSTAAR | The authors ran MetaSTAAR and Meta-SAIGE in three UK Biobank subcohorts at four total sample sizes and measured runtime and memory across null fitting, per-variant scores, covariance construction and meta-analysis. They used seqminer for genotype preprocessing and included TTN and MSH6. | Methods / Computational cost evaluation |
 | SAIGE | Generated per-cohort SAIGE variant score statistics,variances and P values,plus phenotype-independent sparse genotype cross-product LD matrices,for Meta-SAIGE analyses of binary and continuous traits. | Methods / Summary statistics from each cohort |
 | SAIGE-GENE | Used SAIGE-GENE+ on all individual-level UKB exome data as the comparator to Meta-SAIGE across three binary and three continuous traits,with age,sex,batch,ten PCs and a sparse GRM cutoff0.05. | Methods / Comparison of Meta-SAIGE and SAIGE-GENE+ |
 | SKAT | Rare-variant sequence-kernel association. | Methods / Gene-based test with the superset |
@@ -3951,7 +3965,7 @@ Nature Genetics · 2025-11-12 · [DOI](https://doi.org/10.1038/s41588-025-02390-
 | --- | --- | --- |
 | ACAT | Cauchy aggregation of association evidence. | Methods / Computing gene-based tests from summary statistics |
 | GCTA-COJO | LD-adjusted conditional or joint GWAS analysis. | Methods / Conditional analysis |
-| MetaSTAAR | Summary-statistic gene-based rare-variant meta-analysis. | Methods / Computing gene-based tests from summary statistics |
+| MetaSTAAR | The REMETA authors benchmarked MetaSTAAR 0.9.6.3 on chromosome 20 exome variants in UK Biobank subsets of 25,000 to 200,000 people. They simulated a standard normal quantitative trait without covariates and measured single-core time, peak memory and stored matrix size. | Methods / Computing gene-based tests from summary statistics |
 | PolyPhen-2 | Missense variant effect annotation. | Methods / Variant annotations and gene sets |
 | REGENIE | Fit REGENIE step 1 on array genotypes and step 2 on WES variants for multiple traits, retaining all polymorphic variants without a MAC exclusion and emitting HTP statistics for downstream REMETA gene tests. | Results / Methods overview / Single-variant association testing |
 | SIFT | Missense variant effect annotation. | Methods / Variant annotations and gene sets |
