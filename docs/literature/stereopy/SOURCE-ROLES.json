@@ -1,0 +1,43 @@
+{
+  "checked_papers": 250,
+  "roles": {
+    "stereopy": {
+      "P094": {
+        "role": "Conversion of processed Stereo-seq gene expression to AnnData",
+        "use_summary": "After SAW mapping, counting and segmentation, the authors used Stereopy to convert facial Stereo-seq data to H5AD. Their notebook reads eight tissue GEF sections at bin sizes 30 and 50, takes a raw checkpoint and writes AnnData. They subsequently used CellTypist for annotation and COMMOT for communication inference.",
+        "scope": "The article reports 0.12.1. The authors’ pinned environment file specifies Stereopy 1.5.1 with gefpy 1.1.20. The bin-50 atlas supports checks of retained counts and existing spatial bins. The original GEF and below-bin locations are unavailable for this comparison.",
+        "version_reported": "0.12.1",
+        "primary_paragraph_index": 30,
+        "doi": "10.1038/s41588-026-02748-y",
+        "pmcid": "PMC13649600",
+        "xml_sha256": "ebd1e6a9559b288607109df25a9ef952fa78b93f938a81cb3f954c7678a8af35",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 30,
+            "section": "Methods / Visium and Stereo-seq sample preparation and data analysis",
+            "paragraph_sha256": "ce20a8a20782741dc47d580a5b267b40dc16e3ad3865c0d8302c02e2f7b9eb55",
+            "matched_text": "Stereopy"
+          }
+        ]
+      },
+      "P117": {
+        "role": "Conversion of binned and segmented adrenal Stereo-seq expression for Seurat",
+        "use_summary": "Following SAW v7.0.0, the authors used Stereopy 1.1.0 to read tissue GEF at bin size 40 and segmented cell GEF. They converted these objects to AnnData, then used an R script from Stereopy to create Seurat objects. A study notebook applies QC and a raw checkpoint before Seurat-flavor conversion on all three binned chips.",
+        "scope": "The three public GEO tissue GEMs contain molecule counts. The deposited segmented-cell H5AD files use a different resolution from tissue bin 40. The original R script and its compatible Seurat environment are separate runtime requirements.",
+        "version_reported": "1.1.0",
+        "primary_paragraph_index": 50,
+        "doi": "10.1038/s41588-026-02737-1",
+        "pmcid": "PMC13553300",
+        "xml_sha256": "e4853ce47676f59ccb1964304954bffadbc36e267dfb8fcb54030f8de728b91a",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 50,
+            "section": "Methods / High-resolution spatial transcriptomics (Stereo-seq) of human adrenal glands",
+            "paragraph_sha256": "e2c6f98e5541a60faa48a5498ea4c082d1daa727103b49f2db92c7a1d21e8d88",
+            "matched_text": "Stereopy"
+          }
+        ]
+      }
+    }
+  }
+}
