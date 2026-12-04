@@ -4,6 +4,8 @@ The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJ
 
 RSeQC is available in Java for alignment counts, library strandness inference and read distribution. All three operations agreed with RSeQC 3.0.1 and 4.0.0 across four public human chromosome X RNA samples containing 402,538 alignment records. P032 names the software but leaves its individual modules unspecified. P182 reports a strict 30% failed-strandness threshold alongside several other exclusion criteria. [Commands and warnings](../rseqc-studies.md) · [Study roles](rseqc-studies/SOURCE-ROLES.json) · [Qualification](rseqc-studies/QUALIFICATION.json)
 
+RSeQC cleanup recovered 1.21 GiB. The four original BAMs, GTF and derived BED12 are recoverable from verified GCS generations. [Cleanup receipt](rseqc-studies/CLEANUP.json)
+
 Java now calculates pyBigWig default zoom and exact covered-base means. On the deposited γ-KC track it scored all 2,750,893 fly windows. Each mode matched 2,773 upstream comparisons. On two Geuvadis participants, all 1,280 values matched the authors’ unstranded LaDDR v1.0.0 matrix preparation within 3.56 × 10⁻¹⁵. The fly study leaves its exact flag unspecified. [Commands and warnings](../pybigwig-studies.md) · [Paper-specific roles](pybigwig-studies/SOURCE-ROLES.json) · [Qualification](pybigwig-studies/QUALIFICATION.json)
 
 BigWig cleanup recovered 3.92 GiB across Windows and Linux. All four public inputs were read back from their pinned GCS generations before local removal. [Cleanup receipt and recovery](pybigwig-studies/CLEANUP.json)
