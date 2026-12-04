@@ -6,6 +6,8 @@ SIFT and PolyPhen source review identified 22 direct uses in 12 human-genetics p
 
 The packaged Java annotation lookup matched all 73 rows for 49 PRKCI alleles and all 31 scored MEFV rows for nine alleles. It retained missing scores and returned `not_found` for both absent-allele controls. These runs used the published annotations. [Study comparison](missense-predictors/LOOKUP.json) · [Variant-only reference recovery](missense-predictors/REFERENCE-GCS.json)
 
+Removed the 22 temporary lookup files after verifying both GCS generations. [Cleanup receipt](missense-predictors/CLEANUP.json)
+
 **Next implementation is COMMOT 0.0.3.** Two Nature Genetics studies used this spatial signaling tool. For the public craniofacial atlas, use section `C01939A4` from Dryad version 6, file 4776687 (`spatial.tar.gz`, SHA-256 `acde8c6f819ba62123f01d5a3fd69e88beab129eb884e4b5e171702a239cbd07`). The authors used Stereopy 1.5.1 to read bin size 50 and a separate Python 3.7.16 environment for COMMOT. The study uses a 5% expression filter and a distance threshold of 500 coordinate units. Check spot-to-spot transport and sender/receiver sums before comparing published figures. The liver study’s OMIX spatial counts require approved access. [Craniofacial data](https://doi.org/10.5061/dryad.7m0cfxq8t) · [Pinned study code and environment](https://github.com/TBouderlique/human_face_development/tree/ea1a5fcc81495d889c3d4252f62d658ce53df0b2/spatial) · [Liver data access](https://ngdc.cncb.ac.cn/omix/release/OMIX010136)
 
 **December 2026 validation.** Run builds and tests locally or on the authorized Linux host. Use `[skip ci]` on each publication commit and leave GitHub Actions workflows undispatched for the rest of the month.
