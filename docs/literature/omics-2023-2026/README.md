@@ -1,3 +1,17 @@
+# PeptideProphet and ProteinProphet identification workflows
+
+250 papers · 259 validated tool families (51 native, 208 upstream) · 2,616 reviewed observations · 188 pending observations · 200 missing labels.
+
+The two control searches yielded 85,833 modeled spectrum matches and 6,502 inferred groups before final filtering.
+
+**Warnings and required actions**
+
+Review shared-peptide protein assignments, ion expectation values and the achieved FDR before interpretation. Original MSFragger searches require a licensed distribution. FragPipe workflow execution remains pending.
+
+[Command and comparison results](../../prophet.md)
+
+---
+
 # MetaboAnalyst protein abundance comparisons
 
 250 papers · 257 validated tool families (51 native, 206 upstream) · 2,616 reviewed observations · 188 pending observations · 202 missing labels.

@@ -1,3 +1,17 @@
+# PeptideProphet and ProteinProphet identification workflows
+
+250 papers · 259 validated tool families (51 native, 208 upstream) · 2,616 reviewed observations · 188 pending observations · 200 missing labels.
+
+The two control searches yielded 85,833 modeled spectrum matches and 6,502 inferred groups before final filtering.
+
+**Warnings and required actions**
+
+Review shared-peptide protein assignments, ion expectation values and the achieved FDR before interpretation. Original MSFragger searches require a licensed distribution. FragPipe workflow execution remains pending.
+
+[Command and comparison results](../../prophet.md)
+
+---
+
 # MetaboAnalyst protein abundance comparisons
 
 250 papers · 257 validated tool families (51 native, 206 upstream) · 2,616 reviewed observations · 188 pending observations · 202 missing labels.
@@ -1446,8 +1460,8 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 
 | Tool | Papers | Current implementation | Scope and remaining work |
 | --- | ---: | --- | --- |
-| ProteinProphet | 1 | missing | Original-runtime integration pending. See the source-reviewed proteomics workflows. |
-| PeptideProphet | 2 | missing | Original-runtime integration pending. See the source-reviewed proteomics workflows. |
+| ProteinProphet | 1 | upstream-adapter-validated | Original ProteinProphet infers protein groups from fitted peptide models and supports sequential and razor filtering. |
+| PeptideProphet | 2 | upstream-adapter-validated | Original PeptideProphet fits and filters MSFragger pepXML using separate or pooled models. |
 | MSFragger | 3 | missing | Original-runtime integration pending. See the source-reviewed proteomics workflows. |
 | FragPipe | 2 | missing | Original-runtime integration pending. See the source-reviewed proteomics workflows. |
 | Seqminer2 | 1 | native-subset-validated | Native indexed VCF range extraction for biallelic hard calls, validated against seqminer 9.7. |

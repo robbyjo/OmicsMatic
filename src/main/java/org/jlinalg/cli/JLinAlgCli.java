@@ -92,6 +92,8 @@ public final class JLinAlgCli {
                 return PopsOriginalCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("tomtom-tools"))
                 return TomtomToolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+            if (arguments.length > 0 && arguments[0].equals("prophet"))
+                return ProphetCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("metaboanalyst"))
                 return MetaboAnalystCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("seqminer2"))
@@ -860,6 +862,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar contact-insulation --help
               java -jar omicsmatic-<version>.jar diann-tools --help
               java -jar omicsmatic-<version>.jar crossmap-tools --help
+              java -jar omicsmatic-<version>.jar prophet --help
               java -jar omicsmatic-<version>.jar metaboanalyst --help
               java -jar omicsmatic-<version>.jar seqminer2 --help
               java -jar omicsmatic-<version>.jar seqminer-tss --help
