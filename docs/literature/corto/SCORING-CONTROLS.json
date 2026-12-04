@@ -1,0 +1,556 @@
+{
+  "scope": "Unweighted corto::ssgsea and arena with a named gene-set list",
+  "java_jar_sha256": "4ac38c6c48891160d5f50b391989179c2654b1e47638f281ef97bef99c5e45a4",
+  "rscript": "Rscript (R) version 4.6.2 (2026-10-29)",
+  "r_probe_sha256": "6459aa39087088da3a3d642dda5fa41a54ade9568322e465dc049de1acab6ff0",
+  "verifier_sha256": "2e296db72d452101c99fba6d2810fa2994162456972c977abab469e13aa0a7ef",
+  "absolute_tolerance": 1e-12,
+  "archives": {
+    "1.2.2": {
+      "sha256": "3d1c7290a20b6026a08bbbe8d3cd9614f1ab34d49e511b0b83d3443dc2b4e678",
+      "bytes": 3517146,
+      "url": "https://cran.r-project.org/src/contrib/Archive/corto/corto_1.2.2.tar.gz",
+      "license": "LGPL-3",
+      "source_members_sha256": {
+        "corto/R/gsea.R": "2c2e1c316043e55d3c9060447af8d73b2077c2800af60e8d2a4ccca57385e18c",
+        "corto/R/functions.R": "3eb0fccae5c2f7043eb43c3cd0a88aee709d488233bdb9cb05a903f4564dcdcf"
+      }
+    },
+    "1.2.4": {
+      "sha256": "634dab513a3f60e64cb62d8cf1a604d521a5685e437b2e355b3b15dba64999e6",
+      "bytes": 3517578,
+      "url": "https://cran.r-project.org/src/contrib/Archive/corto/corto_1.2.4.tar.gz",
+      "license": "LGPL-3",
+      "source_members_sha256": {
+        "corto/R/gsea.R": "74516f0524898393568fa4e7d6432f93194e62d7ae935d58ec65d3d0a731c6d8",
+        "corto/R/functions.R": "003701095c466cca582802b947e2624cd750ad748837250eaca04b7f14dd14f3"
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "ties-duplicates-missing-member-True",
+      "samples": 3,
+      "features": 4,
+      "cohort_scale": true,
+      "minsize": 1,
+      "java_exit": 0,
+      "references": {
+        "1.2.2": {
+          "original_status": "OK",
+          "original_sample_axis": "NULL",
+          "finite_scores": 6,
+          "matched_nan": 0,
+          "max_absolute_difference": 0.0
+        },
+        "1.2.4": {
+          "original_status": "OK",
+          "original_sample_axis": "NULL",
+          "finite_scores": 6,
+          "matched_nan": 0,
+          "max_absolute_difference": 0.0
+        }
+      }
+    },
+    {
+      "name": "na-nan-infinities-constant-True",
+      "samples": 3,
+      "features": 4,
+      "cohort_scale": true,
+      "minsize": 1,
+      "java_exit": 0,
+      "references": {
+        "1.2.2": {
+          "original_status": "OK",
+          "original_sample_axis": "NULL",
+          "finite_scores": 6,
+          "matched_nan": 0,
+          "max_absolute_difference": 0.0
+        },
+        "1.2.4": {
+          "original_status": "OK",
+          "original_sample_axis": "NULL",
+          "finite_scores": 6,
+          "matched_nan": 0,
+          "max_absolute_difference": 0.0
+        }
+      }
+    },
+    {
+      "name": "one-sample-True",
+      "samples": 1,
+      "features": 4,
+      "cohort_scale": true,
+      "minsize": 1,
+      "java_exit": 2,
+      "references": {
+        "1.2.2": {
+          "original_status": "ERROR",
+          "original_error": "subscript out of bounds"
+        },
+        "1.2.4": {
+          "original_status": "ERROR",
+          "original_error": "subscript out of bounds"
+        }
+      }
+    },
+    {
+      "name": "one-feature-True",
+      "samples": 3,
+      "features": 1,
+      "cohort_scale": true,
+      "minsize": 1,
+      "java_exit": 2,
+      "references": {
+        "1.2.2": {
+          "original_status": "ERROR",
+          "original_error": "non-conformable arrays"
+        },
+        "1.2.4": {
+          "original_status": "ERROR",
+          "original_error": "non-conformable arrays"
+        }
+      }
+    },
+    {
+      "name": "no-survivors-True",
+      "samples": 3,
+      "features": 4,
+      "cohort_scale": true,
+      "minsize": 10,
+      "java_exit": 2,
+      "references": {
+        "1.2.2": {
+          "original_status": "ERROR",
+          "original_error": "subscript out of bounds"
+        },
+        "1.2.4": {
+          "original_status": "ERROR",
+          "original_error": "subscript out of bounds"
+        }
+      }
+    },
+    {
+      "name": "ties-duplicates-missing-member-False",
+      "samples": 3,
+      "features": 4,
+      "cohort_scale": false,
+      "minsize": 1,
+      "java_exit": 0,
+      "references": {
+        "1.2.2": {
+          "original_status": "OK",
+          "original_sample_axis": "NAMED",
+          "finite_scores": 6,
+          "matched_nan": 0,
+          "max_absolute_difference": 0.0
+        },
+        "1.2.4": {
+          "original_status": "OK",
+          "original_sample_axis": "NAMED",
+          "finite_scores": 6,
+          "matched_nan": 0,
+          "max_absolute_difference": 0.0
+        }
+      }
+    },
+    {
+      "name": "na-nan-infinities-constant-False",
+      "samples": 3,
+      "features": 4,
+      "cohort_scale": false,
+      "minsize": 1,
+      "java_exit": 0,
+      "references": {
+        "1.2.2": {
+          "original_status": "OK",
+          "original_sample_axis": "NAMED",
+          "finite_scores": 6,
+          "matched_nan": 0,
+          "max_absolute_difference": 0.0
+        },
+        "1.2.4": {
+          "original_status": "OK",
+          "original_sample_axis": "NAMED",
+          "finite_scores": 6,
+          "matched_nan": 0,
+          "max_absolute_difference": 0.0
+        }
+      }
+    },
+    {
+      "name": "one-sample-False",
+      "samples": 1,
+      "features": 4,
+      "cohort_scale": false,
+      "minsize": 1,
+      "java_exit": 0,
+      "references": {
+        "1.2.2": {
+          "original_status": "OK",
+          "original_sample_axis": "NAMED",
+          "finite_scores": 2,
+          "matched_nan": 0,
+          "max_absolute_difference": 0.0
+        },
+        "1.2.4": {
+          "original_status": "OK",
+          "original_sample_axis": "NAMED",
+          "finite_scores": 2,
+          "matched_nan": 0,
+          "max_absolute_difference": 0.0
+        }
+      }
+    },
+    {
+      "name": "one-feature-False",
+      "samples": 3,
+      "features": 1,
+      "cohort_scale": false,
+      "minsize": 1,
+      "java_exit": 2,
+      "references": {
+        "1.2.2": {
+          "original_status": "ERROR",
+          "original_error": "non-conformable arrays"
+        },
+        "1.2.4": {
+          "original_status": "ERROR",
+          "original_error": "non-conformable arrays"
+        }
+      }
+    },
+    {
+      "name": "no-survivors-False",
+      "samples": 3,
+      "features": 4,
+      "cohort_scale": false,
+      "minsize": 10,
+      "java_exit": 2,
+      "references": {
+        "1.2.2": {
+          "original_status": "ERROR",
+          "original_error": "subscript out of bounds"
+        },
+        "1.2.4": {
+          "original_status": "ERROR",
+          "original_error": "subscript out of bounds"
+        }
+      }
+    },
+    {
+      "name": "zero-samples",
+      "samples": 0,
+      "features": 4,
+      "cohort_scale": false,
+      "minsize": 1,
+      "java_exit": 2,
+      "references": {
+        "1.2.2": {
+          "original_status": "ERROR",
+          "original_error": "non-conformable arrays"
+        },
+        "1.2.4": {
+          "original_status": "ERROR",
+          "original_error": "non-conformable arrays"
+        }
+      }
+    },
+    {
+      "name": "zero-features",
+      "samples": 2,
+      "features": 0,
+      "cohort_scale": false,
+      "minsize": 1,
+      "java_exit": 2,
+      "references": {
+        "1.2.2": {
+          "original_status": "ERROR",
+          "original_error": "subscript out of bounds"
+        },
+        "1.2.4": {
+          "original_status": "ERROR",
+          "original_error": "subscript out of bounds"
+        }
+      }
+    },
+    {
+      "name": "signed-zero-duplicate-sample-labels",
+      "samples": 2,
+      "features": 4,
+      "cohort_scale": false,
+      "minsize": 1,
+      "java_exit": 0,
+      "references": {
+        "1.2.2": {
+          "original_status": "OK",
+          "original_sample_axis": "NAMED",
+          "finite_scores": 4,
+          "matched_nan": 0,
+          "max_absolute_difference": 0.0
+        },
+        "1.2.4": {
+          "original_status": "OK",
+          "original_sample_axis": "NAMED",
+          "finite_scores": 4,
+          "matched_nan": 0,
+          "max_absolute_difference": 0.0
+        }
+      }
+    },
+    {
+      "name": "finite-overflow-and-subnormal-expressions",
+      "samples": 3,
+      "features": 4,
+      "cohort_scale": true,
+      "minsize": 1,
+      "java_exit": 0,
+      "references": {
+        "1.2.2": {
+          "original_status": "OK",
+          "original_sample_axis": "NULL",
+          "finite_scores": 6,
+          "matched_nan": 0,
+          "max_absolute_difference": 0.0
+        },
+        "1.2.4": {
+          "original_status": "OK",
+          "original_sample_axis": "NULL",
+          "finite_scores": 6,
+          "matched_nan": 0,
+          "max_absolute_difference": 0.0
+        }
+      }
+    },
+    {
+      "name": "near-tied-across-cohort-scale-2",
+      "samples": 2,
+      "features": 54,
+      "cohort_scale": true,
+      "minsize": 10,
+      "java_exit": 0,
+      "references": {
+        "1.2.2": {
+          "original_status": "OK",
+          "original_sample_axis": "NULL",
+          "finite_scores": 8,
+          "matched_nan": 0,
+          "max_absolute_difference": 0.0
+        },
+        "1.2.4": {
+          "original_status": "OK",
+          "original_sample_axis": "NULL",
+          "finite_scores": 8,
+          "matched_nan": 0,
+          "max_absolute_difference": 0.0
+        }
+      }
+    },
+    {
+      "name": "near-tied-across-cohort-scale-3",
+      "samples": 3,
+      "features": 54,
+      "cohort_scale": true,
+      "minsize": 10,
+      "java_exit": 0,
+      "references": {
+        "1.2.2": {
+          "original_status": "OK",
+          "original_sample_axis": "NULL",
+          "finite_scores": 12,
+          "matched_nan": 0,
+          "max_absolute_difference": 0.0
+        },
+        "1.2.4": {
+          "original_status": "OK",
+          "original_sample_axis": "NULL",
+          "finite_scores": 12,
+          "matched_nan": 0,
+          "max_absolute_difference": 0.0
+        }
+      }
+    },
+    {
+      "name": "near-tied-across-cohort-scale-5",
+      "samples": 5,
+      "features": 54,
+      "cohort_scale": true,
+      "minsize": 10,
+      "java_exit": 0,
+      "references": {
+        "1.2.2": {
+          "original_status": "OK",
+          "original_sample_axis": "NULL",
+          "finite_scores": 20,
+          "matched_nan": 0,
+          "max_absolute_difference": 0.0
+        },
+        "1.2.4": {
+          "original_status": "OK",
+          "original_sample_axis": "NULL",
+          "finite_scores": 20,
+          "matched_nan": 0,
+          "max_absolute_difference": 0.0
+        }
+      }
+    },
+    {
+      "name": "duplicate-matrix-features",
+      "samples": 3,
+      "features": 4,
+      "cohort_scale": false,
+      "minsize": 1,
+      "java_exit": 0,
+      "references": {
+        "1.2.2": {
+          "original_status": "OK",
+          "original_sample_axis": "NAMED",
+          "finite_scores": 6,
+          "matched_nan": 0,
+          "max_absolute_difference": 0.0
+        },
+        "1.2.4": {
+          "original_status": "OK",
+          "original_sample_axis": "NAMED",
+          "finite_scores": 6,
+          "matched_nan": 0,
+          "max_absolute_difference": 0.0
+        }
+      }
+    },
+    {
+      "name": "empty-set-explicit-min-zero",
+      "samples": 3,
+      "features": 4,
+      "cohort_scale": true,
+      "minsize": 0,
+      "java_exit": 0,
+      "references": {
+        "1.2.2": {
+          "original_status": "OK",
+          "original_sample_axis": "NULL",
+          "finite_scores": 6,
+          "matched_nan": 3,
+          "max_absolute_difference": 0.0
+        },
+        "1.2.4": {
+          "original_status": "OK",
+          "original_sample_axis": "NULL",
+          "finite_scores": 6,
+          "matched_nan": 3,
+          "max_absolute_difference": 0.0
+        }
+      }
+    },
+    {
+      "name": "singleton-surviving-set",
+      "samples": 3,
+      "features": 4,
+      "cohort_scale": false,
+      "minsize": 1,
+      "java_exit": 0,
+      "references": {
+        "1.2.2": {
+          "original_status": "OK",
+          "original_sample_axis": "NAMED",
+          "finite_scores": 3,
+          "matched_nan": 0,
+          "max_absolute_difference": 0.0
+        },
+        "1.2.4": {
+          "original_status": "OK",
+          "original_sample_axis": "NAMED",
+          "finite_scores": 3,
+          "matched_nan": 0,
+          "max_absolute_difference": 0.0
+        }
+      },
+      "repeated_output": "exit 2, all existing outputs byte-identical"
+    },
+    {
+      "name": "all-ranks-missing",
+      "samples": 2,
+      "features": 4,
+      "cohort_scale": true,
+      "minsize": 1,
+      "java_exit": 0,
+      "references": {
+        "1.2.2": {
+          "original_status": "OK",
+          "original_sample_axis": "NULL",
+          "finite_scores": 4,
+          "matched_nan": 0,
+          "max_absolute_difference": 0.0
+        },
+        "1.2.4": {
+          "original_status": "OK",
+          "original_sample_axis": "NULL",
+          "finite_scores": 4,
+          "matched_nan": 0,
+          "max_absolute_difference": 0.0
+        }
+      }
+    },
+    {
+      "name": "randomized-default-cutoff-nine-vs-ten-True",
+      "samples": 67,
+      "features": 257,
+      "cohort_scale": true,
+      "minsize": 10,
+      "java_exit": 0,
+      "references": {
+        "1.2.2": {
+          "original_status": "OK",
+          "original_sample_axis": "NULL",
+          "finite_scores": 1206,
+          "matched_nan": 0,
+          "max_absolute_difference": 1.1102230246251565e-15
+        },
+        "1.2.4": {
+          "original_status": "OK",
+          "original_sample_axis": "NULL",
+          "finite_scores": 1206,
+          "matched_nan": 0,
+          "max_absolute_difference": 1.1102230246251565e-15
+        }
+      }
+    },
+    {
+      "name": "randomized-default-cutoff-nine-vs-ten-False",
+      "samples": 67,
+      "features": 257,
+      "cohort_scale": false,
+      "minsize": 10,
+      "java_exit": 0,
+      "references": {
+        "1.2.2": {
+          "original_status": "OK",
+          "original_sample_axis": "NAMED",
+          "finite_scores": 1206,
+          "matched_nan": 0,
+          "max_absolute_difference": 8.881784197001252e-16
+        },
+        "1.2.4": {
+          "original_status": "OK",
+          "original_sample_axis": "NAMED",
+          "finite_scores": 1206,
+          "matched_nan": 0,
+          "max_absolute_difference": 8.881784197001252e-16
+        }
+      }
+    }
+  ],
+  "r_long_double_significand_bits": 64,
+  "java_class_sha256": {
+    "org/jlinalg/cli/SignatureScoreCli.class": "87f0f47a70236a7e9267457b256b9d6cd78607817251cb1e68e6ccbe244fedc5",
+    "org/jlinalg/cli/CortoSsgseaCli.class": "156d1337f32d9b8dbe11c8c82ae93e528599ca5ae63a7dfc671df4a3231e8aa7",
+    "org/jlinalg/cli/CortoSsgseaCli$Cohort.class": "9dc20f3f3b457b14553d106d30b4a701f4c60db75e9150e50b3c73915fcf1ac1",
+    "org/jlinalg/enrichment/CortoSsgsea.class": "7a5dc758333b70674259fa0bcba2d1d8713a2b4e0df6fc5e36d4857a7cf6ed75",
+    "org/jlinalg/settest/RSourceColumnSum.class": "d693408e11ce086aa68ef9475c5cd31e9306b7b6a6d0911771ac8b0ae05eb726",
+    "org/jlinalg/settest/RLongDoubleSum.class": "68b5b3f31cd14c6fbed2492b0faa06dff04096032029bddd14033aca45ab8b83"
+  },
+  "cases_total": 23,
+  "successful_cases": 16,
+  "finite_score_comparisons_across_both_releases": 5014,
+  "maximum_absolute_difference": 1.1102230246251565e-15
+}

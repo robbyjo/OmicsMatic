@@ -1,0 +1,53 @@
+{
+  "paper": "P117",
+  "notebook": "https://doi.org/10.5281/zenodo.20258071",
+  "input_source": "https://tcga.xenahubs.net/download/TCGA.ACC.sampleMap/HiSeqV2.gz",
+  "xena_unit": "log2(norm_count+1)",
+  "xena_release": "2017-10-13",
+  "samples": 79,
+  "unique_features": 20530,
+  "comparison_scope": "Same 79-sample TCGA-ACC cohort size and study signature lists. The authors' TCGAdataSurv.rds is absent from the deposited archive; sample identities and matrix preprocessing cannot be established from that intermediate.",
+  "reconstruction_scales": [
+    "UCSC Xena published log2(normalized count + 1)",
+    "inverse of the published logarithm, subject to source rounding"
+  ],
+  "original_figure_correlations": {
+    "Progenitors/CellCycle": 0.9497064,
+    "Progenitors/CholConsum": -0.05123802,
+    "Progenitors/CholSource": 0.3937397,
+    "CholConsum/CholSource": 0.6059088,
+    "Progenitors/CholScore": 0.5339623
+  },
+  "signature_membership": {
+    "Progenitors": {
+      "listed": 232,
+      "matched": 203
+    },
+    "CellCycle": {
+      "listed": 1042,
+      "matched": 933
+    },
+    "CholSource": {
+      "listed": 25,
+      "matched": 23
+    },
+    "CholConsum": {
+      "listed": 13,
+      "matched": 13
+    }
+  },
+  "minsize": 2,
+  "cohort_scale": true,
+  "source_sha256": {
+    "Cholesterol_proliferation.Rmd": "9c7169285cfcd6fa79080b05fac1fcbcb854bfc1b26b7ffd7e13a38d211e3f5f",
+    "Cholesterol_proliferation.nb.html": "1b57092dc01e0a0e24e85beb87cc17c5570f1b04ac06af208e8ef81b259ff316",
+    "Human_Cell_Cycle_genes.rds": "ed387bd3c935a1cdde83311f902ddb204753cba713ae6fa152d0e3bade340e22",
+    "TCGA-ACC-HiSeqV2.tsv.gz": "07c95b2017f3c9fb0535f1b450ae3fd963741d02dfa7929cbd35de806641b5a4",
+    "TCGA-ACC-HiSeqV2.metadata.json": "0480415bc538740b486571d60e990a41a6cac395c7510391b2406c3204988187"
+  },
+  "prepared_sha256": {
+    "xena-log2.tsv": "2316a4a7199f9b8a13ffbe043ba142fc72e9db7ee08e1cd14dc74f5482b1345f",
+    "signatures.gmt": "2f2717c4fcdf98c7960fca573a5fed138180108b21849789fdd8b9b6b95726cb",
+    "inverse-rsem.tsv": "edf8176968949176831ec438e058cc88d635c5e7b5316be58fb0dfb29105e5ec"
+  }
+}

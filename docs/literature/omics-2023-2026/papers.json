@@ -6704,6 +6704,22 @@
         "implementation_scope_note": "Replicates sequenced in different runs were aggregated separately. Seurat filtering, SCTransform and differential-expression inputs are independent choices."
       },
       {
+        "tool_id": "cellprofiler",
+        "tool": "CellProfiler",
+        "analysis_role": "Image processing, segmentation and per-cell measurements",
+        "evidence_section": "Methods / Histology imaging and analysis / Microglia morphological classification",
+        "evidence_paragraph_index": 99,
+        "matched_text": "CellProfiler",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "version_reported_near_name": null,
+        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_paragraph_sha256": "c8ba8753905c19440101a8cb22ee673c6c53c3803bbe361370c37e8c0e6cdc58",
+        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823447/ (section: Methods / Histology imaging and analysis / Microglia morphological classification)"
+      },
+      {
         "tool_id": "clusterprofiler",
         "tool": "clusterProfiler",
         "analysis_role": "Functional enrichment and pathway interpretation",
@@ -6743,6 +6759,94 @@
         "use_summary": "Called DESeq2 1.14.1 through HOMER 4.10 getDiffExpression.pl, using the described default normalization and replicate-based dispersion handling. Selected differentially expressed genes at BH-adjusted P<0.05.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823447/ (section: Methods / Bulk RNA sequencing / Processing and analysis / RNA-sequencing mapping, analysis and statistics)",
         "implementation_scope_note": "The adapter does not reconstruct the HOMER wrapper or the complete historical 1.14.1 environment. Supply prepared counts and explicit current-model options; do not assume historical wrapper defaults match current DESeq2.",
+        "supporting_evidence": []
+      },
+      {
+        "tool_id": "fiji_imagej",
+        "tool": "Fiji/ImageJ",
+        "analysis_role": "Composite image generation, processing and quantification",
+        "evidence_section": "Methods / Histology imaging and analysis / Image analysis",
+        "evidence_paragraph_index": 94,
+        "matched_text": "ImageJ",
+        "usage_context": "Individually read all named primary image-analysis paragraphs; software components, human decisions and downstream analyses remain distinct.",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "unreported",
+        "evidence_selection": "individually-reviewed-first-named-primary-anchor",
+        "evidence_paragraph_sha256": "d2766863b8e98ba6c6858d5540bd2cd2c1840dbeb6c61c6907ba9a703a7c71d7",
+        "use_summary": "Used custom threshold/ROI macros for smFISH areas, Cell Counter for transduced and oligodendrocyte-lineage cells, 3D Object Counter for engulfment volumes, and contrast normalization/despeckling before a separate CellProfiler morphology pipeline.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823447/ (section: Methods / Histology imaging and analysis / Image analysis)",
+        "source_extraction_before_review": {
+          "tool_id": "fiji_imagej",
+          "tool": "Fiji/ImageJ",
+          "analysis_role": "Composite image generation, processing and quantification",
+          "evidence_section": "Methods / Histology imaging and analysis / Image analysis",
+          "evidence_paragraph_index": 94,
+          "matched_text": "ImageJ",
+          "extraction_score": 15,
+          "usage_context": "analysis-method-description",
+          "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+          "version_reported_near_name": null,
+          "evidence_selection": "highest-scored-eligible-method-sentence",
+          "evidence_paragraph_sha256": "d2766863b8e98ba6c6858d5540bd2cd2c1840dbeb6c61c6907ba9a703a7c71d7",
+          "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
+          "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823447/ (section: Methods / Histology imaging and analysis / Image analysis)"
+        },
+        "implementation_scope_note": "napari/pyclesperanto segmentation, constant within-experiment thresholds, manual counts and the detailed CellProfiler modules remain separate. Core image operations alone do not implement these plugins or decisions.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 94,
+            "paragraph_sha256": "d2766863b8e98ba6c6858d5540bd2cd2c1840dbeb6c61c6907ba9a703a7c71d7",
+            "section": "Methods / Histology imaging and analysis / Image analysis"
+          },
+          {
+            "paragraph_index": 95,
+            "paragraph_sha256": "8cedb056629b34ecf500b27649877d69816aa4bcd9468ad9e5e871d7d8e21f59",
+            "section": "Methods / Histology imaging and analysis / Image analysis"
+          },
+          {
+            "paragraph_index": 97,
+            "paragraph_sha256": "4bbde79597dba90ecad9ee9d5ae938ad6a75d51d49d7a2c9f84a0d12cb0a4f87",
+            "section": "Methods / Histology imaging and analysis / Image analysis"
+          },
+          {
+            "paragraph_index": 98,
+            "paragraph_sha256": "b22ce3ac0522b9a2fd0c62fb87891a752ba1201bd330d27c27e63b2840b9634a",
+            "section": "Methods / Histology imaging and analysis / Image analysis"
+          },
+          {
+            "paragraph_index": 99,
+            "paragraph_sha256": "c8ba8753905c19440101a8cb22ee673c6c53c3803bbe361370c37e8c0e6cdc58",
+            "section": "Methods / Histology imaging and analysis / Microglia morphological classification"
+          }
+        ]
+      },
+      {
+        "tool_id": "graphpad_prism",
+        "tool": "GraphPad Prism",
+        "analysis_role": "Statistical analysis and figure generation",
+        "evidence_section": "Methods / Statistical analysis and reproducibility",
+        "evidence_paragraph_index": 126,
+        "matched_text": "GraphPad Prism",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "8.4.3",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "evidence_paragraph_sha256": "f4e09b48e43a14d30b91663d71e07014829cee7e7843fc6dae01cc17763dc367",
+        "use_summary": "Most experiments used Prism. The authors evaluated normality and used two-sided tests, Tukey or Šidák comparisons after two-way ANOVA, Tukey comparisons for a nested design, and Dunn comparisons for nonparametric analyses.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823447/ (section: Methods / Statistical analysis and reproducibility)",
+        "source_role_qualification": {
+          "operation": "Group and nested analyses",
+          "reported_edition": "8.4.3 and 10",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [
+            "wilcoxonSignedRank"
+          ],
+          "remaining_scope": "The normality procedure is unnamed. The authors assign proportion tests to MATLAB and point to Supplementary Table 7 for individual analyses.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "The normality procedure is unnamed. The authors assign proportion tests to MATLAB and point to Supplementary Table 7 for individual analyses.",
         "supporting_evidence": []
       },
       {
@@ -6936,20 +7040,42 @@
         "whole_paper_reproduced": false
       },
       {
+        "tool_id": "star",
+        "tool": "STAR",
+        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
+        "evidence_section": "Methods / Bulk RNA sequencing / Processing and analysis / RNA-sequencing mapping, analysis and statistics",
+        "evidence_paragraph_index": 45,
+        "matched_text": "STAR",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "2.5.1b",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "3eac1d7a5b949669f4a3c0676c74412adbdd53fa660d3134e61132ed11d17c5a",
+        "use_summary": "Aligned all bulk RNA-seq samples to mm10 with STAR 2.5.1b using default mapping parameters, then quantified gene expression separately with HOMER before DESeq2 testing.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823447/ (section: Methods / Bulk RNA sequencing / Processing and analysis / RNA-sequencing mapping, analysis and statistics)",
+        "implementation_scope_note": "HOMER supplied the reported raw/FPKM quantification and top-expressed-isoform handling. These operations are not STAR GeneCounts; current STAR 2.7.11b qualification does not certify historical defaults, HOMER quantification or the complete experiment."
+      },
+      {
         "tool_id": "ucell",
         "tool": "UCell",
-        "analysis_role": "Rank-based single-cell gene-set scoring",
+        "analysis_role": "Oligodendrocyte-lineage signature scoring",
         "evidence_section": "Methods / Single-nucleus RNA sequencing / Gene signatures",
         "evidence_paragraph_index": 57,
         "matched_text": "UCell",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "2.8.0",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "bc5d1fcee02e81fdd62defe13866ccc157f5d58a820bbd34c9a4efa5a9115395",
-        "use_summary": "Rank-based single-cell gene-set scoring.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823447/ (section: Methods / Single-nucleus RNA sequencing / Gene signatures)"
+        "use_summary": "Used UCell 2.8.0 to score myelin and lipid-metabolism gene sets in mouse single-nucleus data, followed by Wilcoxon tests and Holm correction for the signature comparisons.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823447/ (section: Methods / Single-nucleus RNA sequencing / Gene signatures)",
+        "implementation_scope_note": "UCell provides the module scores. The inferential comparisons and correction are separate downstream analyses.",
+        "source_role_qualification": {
+          "record": "docs/literature/corto/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "umap",
@@ -6967,127 +7093,6 @@
         "use_summary": "Used UMAP to visualize nuclei after Seurat IntegrateLayers combined two sequencing runs with Harmony on the SCT assay; the integrated clustering analysis retained 30 principal-component dimensions.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823447/ (section: Methods / Single-nucleus RNA sequencing / Data preprocessing)",
         "implementation_scope_note": "Integration and clustering are preceding operations, not functions of UMAP itself. The selected passage does not identify a UMAP engine release or its settings; the stated 30 dimensions belong to the integrated reduction/clustering description and are not an independently specified UMAP option."
-      },
-      {
-        "tool_id": "cellprofiler",
-        "tool": "CellProfiler",
-        "analysis_role": "Image processing, segmentation and per-cell measurements",
-        "evidence_section": "Methods / Histology imaging and analysis / Microglia morphological classification",
-        "evidence_paragraph_index": 99,
-        "matched_text": "CellProfiler",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "c8ba8753905c19440101a8cb22ee673c6c53c3803bbe361370c37e8c0e6cdc58",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823447/ (section: Methods / Histology imaging and analysis / Microglia morphological classification)"
-      },
-      {
-        "tool_id": "fiji_imagej",
-        "tool": "Fiji/ImageJ",
-        "analysis_role": "Composite image generation, processing and quantification",
-        "evidence_section": "Methods / Histology imaging and analysis / Image analysis",
-        "evidence_paragraph_index": 94,
-        "matched_text": "ImageJ",
-        "usage_context": "Individually read all named primary image-analysis paragraphs; software components, human decisions and downstream analyses remain distinct.",
-        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
-        "version_reported_near_name": "unreported",
-        "evidence_selection": "individually-reviewed-first-named-primary-anchor",
-        "evidence_paragraph_sha256": "d2766863b8e98ba6c6858d5540bd2cd2c1840dbeb6c61c6907ba9a703a7c71d7",
-        "use_summary": "Used custom threshold/ROI macros for smFISH areas, Cell Counter for transduced and oligodendrocyte-lineage cells, 3D Object Counter for engulfment volumes, and contrast normalization/despeckling before a separate CellProfiler morphology pipeline.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823447/ (section: Methods / Histology imaging and analysis / Image analysis)",
-        "source_extraction_before_review": {
-          "tool_id": "fiji_imagej",
-          "tool": "Fiji/ImageJ",
-          "analysis_role": "Composite image generation, processing and quantification",
-          "evidence_section": "Methods / Histology imaging and analysis / Image analysis",
-          "evidence_paragraph_index": 94,
-          "matched_text": "ImageJ",
-          "extraction_score": 15,
-          "usage_context": "analysis-method-description",
-          "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-          "version_reported_near_name": null,
-          "evidence_selection": "highest-scored-eligible-method-sentence",
-          "evidence_paragraph_sha256": "d2766863b8e98ba6c6858d5540bd2cd2c1840dbeb6c61c6907ba9a703a7c71d7",
-          "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-          "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823447/ (section: Methods / Histology imaging and analysis / Image analysis)"
-        },
-        "implementation_scope_note": "napari/pyclesperanto segmentation, constant within-experiment thresholds, manual counts and the detailed CellProfiler modules remain separate. Core image operations alone do not implement these plugins or decisions.",
-        "supporting_evidence": [
-          {
-            "paragraph_index": 94,
-            "paragraph_sha256": "d2766863b8e98ba6c6858d5540bd2cd2c1840dbeb6c61c6907ba9a703a7c71d7",
-            "section": "Methods / Histology imaging and analysis / Image analysis"
-          },
-          {
-            "paragraph_index": 95,
-            "paragraph_sha256": "8cedb056629b34ecf500b27649877d69816aa4bcd9468ad9e5e871d7d8e21f59",
-            "section": "Methods / Histology imaging and analysis / Image analysis"
-          },
-          {
-            "paragraph_index": 97,
-            "paragraph_sha256": "4bbde79597dba90ecad9ee9d5ae938ad6a75d51d49d7a2c9f84a0d12cb0a4f87",
-            "section": "Methods / Histology imaging and analysis / Image analysis"
-          },
-          {
-            "paragraph_index": 98,
-            "paragraph_sha256": "b22ce3ac0522b9a2fd0c62fb87891a752ba1201bd330d27c27e63b2840b9634a",
-            "section": "Methods / Histology imaging and analysis / Image analysis"
-          },
-          {
-            "paragraph_index": 99,
-            "paragraph_sha256": "c8ba8753905c19440101a8cb22ee673c6c53c3803bbe361370c37e8c0e6cdc58",
-            "section": "Methods / Histology imaging and analysis / Microglia morphological classification"
-          }
-        ]
-      },
-      {
-        "tool_id": "graphpad_prism",
-        "tool": "GraphPad Prism",
-        "analysis_role": "Statistical analysis and figure generation",
-        "evidence_section": "Methods / Statistical analysis and reproducibility",
-        "evidence_paragraph_index": 126,
-        "matched_text": "GraphPad Prism",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
-        "version_reported_near_name": "8.4.3",
-        "evidence_selection": "individually-reviewed-complete-named-context-census",
-        "evidence_paragraph_sha256": "f4e09b48e43a14d30b91663d71e07014829cee7e7843fc6dae01cc17763dc367",
-        "use_summary": "Most experiments used Prism. The authors evaluated normality and used two-sided tests, Tukey or Šidák comparisons after two-way ANOVA, Tukey comparisons for a nested design, and Dunn comparisons for nonparametric analyses.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823447/ (section: Methods / Statistical analysis and reproducibility)",
-        "source_role_qualification": {
-          "operation": "Group and nested analyses",
-          "reported_edition": "8.4.3 and 10",
-          "named_normality_tests": [],
-          "attribution": null,
-          "candidate_method_components": [
-            "wilcoxonSignedRank"
-          ],
-          "remaining_scope": "The normality procedure is unnamed. The authors assign proportion tests to MATLAB and point to Supplementary Table 7 for individual analyses.",
-          "author_data_reproduced": false
-        },
-        "implementation_scope_note": "The normality procedure is unnamed. The authors assign proportion tests to MATLAB and point to Supplementary Table 7 for individual analyses.",
-        "supporting_evidence": []
-      },
-      {
-        "tool_id": "star",
-        "tool": "STAR",
-        "analysis_role": "Splice-aware bulk RNA read alignment and optional raw gene counts",
-        "evidence_section": "Methods / Bulk RNA sequencing / Processing and analysis / RNA-sequencing mapping, analysis and statistics",
-        "evidence_paragraph_index": 45,
-        "matched_text": "STAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
-        "version_reported_near_name": "2.5.1b",
-        "evidence_selection": "individually-reviewed-paragraph",
-        "evidence_paragraph_sha256": "3eac1d7a5b949669f4a3c0676c74412adbdd53fa660d3134e61132ed11d17c5a",
-        "use_summary": "Aligned all bulk RNA-seq samples to mm10 with STAR 2.5.1b using default mapping parameters, then quantified gene expression separately with HOMER before DESeq2 testing.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823447/ (section: Methods / Bulk RNA sequencing / Processing and analysis / RNA-sequencing mapping, analysis and statistics)",
-        "implementation_scope_note": "HOMER supplied the reported raw/FPKM quantification and top-expressed-isoform handling. These operations are not STAR GeneCounts; current STAR 2.7.11b qualification does not certify historical defaults, HOMER quantification or the complete experiment."
       }
     ],
     "status": "extracted",
@@ -8247,6 +8252,87 @@
         }
       },
       {
+        "tool_id": "flowjo",
+        "tool": "FlowJo",
+        "analysis_role": "Flow-cytometry data analysis",
+        "evidence_section": "Methods / Flow cytometry",
+        "evidence_paragraph_index": 41,
+        "matched_text": "FlowJo",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "10",
+        "evidence_selection": "individually-reviewed-source-role",
+        "evidence_paragraph_sha256": "f990c087ef8258f96ada981f154f8b56ce0c8da31bf9c806407a2a4f0d5e4565",
+        "use_summary": "Immune-population gating using CD45, myeloid and antigen-presentation markers.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823405/ (section: Methods / Flow cytometry)",
+        "implementation_scope_note": "Aurora acquisition is separate; marker descriptions do not define exact gate boundaries. Native Java flowjo-tools GATE for FlowJo 10.x workspace format 20.0 with the explicit FlowKit 1.3.2 interpretation: complete sample-local gate memberships/counts, captured FCS/WSP and explicit biex tables; SUMMARIZE adds complete unweighted unbinned amplifier or saved-WSP-compensated measurement summaries with explicit R type-7 quantiles. Fresh memberships and saved-count metadata are checked. Exact producer replay and integrity-only verification are separate. No vendor runtime is installed or required. Saved vendor-count differences remain visible. No vendor-binned statistics/off-scale Robust SD equivalence, FlowJo 9, acquisition/sorting, cell-cycle fits, clustering plugins, image-event import, vendor figures, inferred MFI definition, whole-tool/paper or biological qualification.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "paper_id": "P020",
+          "tool_id": "flowjo",
+          "doi": "10.1038/s41586-025-09869-0",
+          "pmcid": "PMC12823405",
+          "xml_sha256": "a49fb2508352ef4d9c68d4f91f317ce500811d59680d824c9ce5b602219becc4",
+          "reported_version": "10",
+          "use_summary": "Immune-population gating using CD45, myeloid and antigen-presentation markers.",
+          "remaining_scope": "Aurora acquisition is separate; marker descriptions do not define exact gate boundaries.",
+          "primary_anchors": [
+            {
+              "paragraph_index": 41,
+              "section": "Methods / Flow cytometry",
+              "paragraph_sha256": "f990c087ef8258f96ada981f154f8b56ce0c8da31bf9c806407a2a4f0d5e4565"
+            }
+          ],
+          "semantic_role_read": true,
+          "catalog_admitted": true,
+          "paper_reproduced": false,
+          "source_role_review_applied": true,
+          "whole_paper_reproduced": false,
+          "original_paper_analysis_reexecuted": false,
+          "exact_historical_commands_available": false,
+          "required_original_inputs_available": false,
+          "vendor_statistics_qualified": false,
+          "available_profiles": [
+            "native-flowjo10-wsp20-flowkit132-v1"
+          ],
+          "historical_analysis_status": "SKIP3_PAPER_FCS_WORKSPACE_AND_EXACT_SETTINGS_UNAVAILABLE",
+          "role_kind": "postacquisition-flow-analysis",
+          "profile_availability_is_not_paper_reproduction": true
+        }
+      },
+      {
+        "tool_id": "graphpad_prism",
+        "tool": "GraphPad Prism",
+        "analysis_role": "Statistical analysis and figure generation",
+        "evidence_section": "Methods / Statistical analysis",
+        "evidence_paragraph_index": 42,
+        "matched_text": "GraphPad Prism",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": null,
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "evidence_paragraph_sha256": "b878b8702e3dc0e62a8d0e19c8061abc5294dc8e0bade2d762606ce55062d0ba",
+        "use_summary": "The study names R and Prism for its overall analyses. It specifically assigns the longitudinal two-way analysis, mixed-effects fit in the presence of missing data, and subsequent contrasts to Prism.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823405/ (section: Methods / Statistical analysis)",
+        "source_role_qualification": {
+          "operation": "Longitudinal comparisons",
+          "reported_edition": "10.4.1",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [
+            "pairedT",
+            "oneWayAnova",
+            "wilcoxonSignedRank"
+          ],
+          "remaining_scope": "Recover the repeated observations, missingness and contrast definitions before reconstructing the longitudinal analysis.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "Recover the repeated observations, missingness and contrast definitions before reconstructing the longitudinal analysis.",
+        "supporting_evidence": []
+      },
+      {
         "tool_id": "gsea",
         "tool": "GSEA",
         "analysis_role": "Ranked gene-set enrichment; reported provider: clusterProfiler and WebGestalt",
@@ -8396,18 +8482,23 @@
       {
         "tool_id": "gsva",
         "tool": "GSVA",
-        "analysis_role": "Per-sample gene-set activity scoring",
+        "analysis_role": "Single-sample pathway activity in breast tumor specimens",
         "evidence_section": "Methods / RNA-seq analyses",
         "evidence_paragraph_index": 35,
         "matched_text": "GSVA",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "94d387bc55a72ef306a33a08e4442c2ac0aebf21bc4189f396c77956275ad8e4",
-        "use_summary": "Per-sample gene-set activity scoring.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823405/ (section: Methods / RNA-seq analyses)"
+        "use_summary": "Estimated single-sample pathway activities with GSVA, compared paired post- and pretreatment tumors with Wilcoxon tests, and correlated glucocorticoid-receptor and Hallmark signatures across samples.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823405/ (section: Methods / RNA-seq analyses)",
+        "implementation_scope_note": "The authors identify GSVA without specifying its package version or kernel. They also run a separate ranked-list GSEA with clusterProfiler.",
+        "source_role_qualification": {
+          "record": "docs/literature/corto/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "hisat2",
@@ -8483,87 +8574,6 @@
           "reported_edition": "2.19.0",
           "attribution": "methods"
         }
-      },
-      {
-        "tool_id": "flowjo",
-        "tool": "FlowJo",
-        "analysis_role": "Flow-cytometry data analysis",
-        "evidence_section": "Methods / Flow cytometry",
-        "evidence_paragraph_index": 41,
-        "matched_text": "FlowJo",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
-        "version_reported_near_name": "10",
-        "evidence_selection": "individually-reviewed-source-role",
-        "evidence_paragraph_sha256": "f990c087ef8258f96ada981f154f8b56ce0c8da31bf9c806407a2a4f0d5e4565",
-        "use_summary": "Immune-population gating using CD45, myeloid and antigen-presentation markers.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823405/ (section: Methods / Flow cytometry)",
-        "implementation_scope_note": "Aurora acquisition is separate; marker descriptions do not define exact gate boundaries. Native Java flowjo-tools GATE for FlowJo 10.x workspace format 20.0 with the explicit FlowKit 1.3.2 interpretation: complete sample-local gate memberships/counts, captured FCS/WSP and explicit biex tables; SUMMARIZE adds complete unweighted unbinned amplifier or saved-WSP-compensated measurement summaries with explicit R type-7 quantiles. Fresh memberships and saved-count metadata are checked. Exact producer replay and integrity-only verification are separate. No vendor runtime is installed or required. Saved vendor-count differences remain visible. No vendor-binned statistics/off-scale Robust SD equivalence, FlowJo 9, acquisition/sorting, cell-cycle fits, clustering plugins, image-event import, vendor figures, inferred MFI definition, whole-tool/paper or biological qualification.",
-        "supporting_evidence": [],
-        "source_role_qualification": {
-          "paper_id": "P020",
-          "tool_id": "flowjo",
-          "doi": "10.1038/s41586-025-09869-0",
-          "pmcid": "PMC12823405",
-          "xml_sha256": "a49fb2508352ef4d9c68d4f91f317ce500811d59680d824c9ce5b602219becc4",
-          "reported_version": "10",
-          "use_summary": "Immune-population gating using CD45, myeloid and antigen-presentation markers.",
-          "remaining_scope": "Aurora acquisition is separate; marker descriptions do not define exact gate boundaries.",
-          "primary_anchors": [
-            {
-              "paragraph_index": 41,
-              "section": "Methods / Flow cytometry",
-              "paragraph_sha256": "f990c087ef8258f96ada981f154f8b56ce0c8da31bf9c806407a2a4f0d5e4565"
-            }
-          ],
-          "semantic_role_read": true,
-          "catalog_admitted": true,
-          "paper_reproduced": false,
-          "source_role_review_applied": true,
-          "whole_paper_reproduced": false,
-          "original_paper_analysis_reexecuted": false,
-          "exact_historical_commands_available": false,
-          "required_original_inputs_available": false,
-          "vendor_statistics_qualified": false,
-          "available_profiles": [
-            "native-flowjo10-wsp20-flowkit132-v1"
-          ],
-          "historical_analysis_status": "SKIP3_PAPER_FCS_WORKSPACE_AND_EXACT_SETTINGS_UNAVAILABLE",
-          "role_kind": "postacquisition-flow-analysis",
-          "profile_availability_is_not_paper_reproduction": true
-        }
-      },
-      {
-        "tool_id": "graphpad_prism",
-        "tool": "GraphPad Prism",
-        "analysis_role": "Statistical analysis and figure generation",
-        "evidence_section": "Methods / Statistical analysis",
-        "evidence_paragraph_index": 42,
-        "matched_text": "GraphPad Prism",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "individually-reviewed-complete-named-context-census",
-        "evidence_paragraph_sha256": "b878b8702e3dc0e62a8d0e19c8061abc5294dc8e0bade2d762606ce55062d0ba",
-        "use_summary": "The study names R and Prism for its overall analyses. It specifically assigns the longitudinal two-way analysis, mixed-effects fit in the presence of missing data, and subsequent contrasts to Prism.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823405/ (section: Methods / Statistical analysis)",
-        "source_role_qualification": {
-          "operation": "Longitudinal comparisons",
-          "reported_edition": "10.4.1",
-          "named_normality_tests": [],
-          "attribution": null,
-          "candidate_method_components": [
-            "pairedT",
-            "oneWayAnova",
-            "wilcoxonSignedRank"
-          ],
-          "remaining_scope": "Recover the repeated observations, missingness and contrast definitions before reconstructing the longitudinal analysis.",
-          "author_data_reproduced": false
-        },
-        "implementation_scope_note": "Recover the repeated observations, missingness and contrast definitions before reconstructing the longitudinal analysis.",
-        "supporting_evidence": []
       },
       {
         "tool_id": "qupath",
@@ -13249,6 +13259,91 @@
         }
       },
       {
+        "tool_id": "flowjo",
+        "tool": "FlowJo",
+        "analysis_role": "Flow-cytometry data analysis",
+        "evidence_section": "Methods / Flow cytometry analysis of arrayed knockouts",
+        "evidence_paragraph_index": 32,
+        "matched_text": "FlowJo",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "10.8.1",
+        "evidence_selection": "individually-reviewed-source-role",
+        "evidence_paragraph_sha256": "081ce79b83777b102f116eb7eaa5a44217222edd4222ba51e9af5f41cb38f9b9",
+        "use_summary": "Lymphocyte/singlet/live/CD4 gating and median IL2Ralpha/CTLA4 intensities; suppression analysis uses proliferating Teff counts and donor replicate summaries.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754113/ (section: Methods / Flow cytometry analysis of arrayed knockouts)",
+        "implementation_scope_note": "Vendor-binned medians, suppression denominator/control definitions and donor aggregation need separate qualification. Native Java flowjo-tools GATE for FlowJo 10.x workspace format 20.0 with the explicit FlowKit 1.3.2 interpretation: complete sample-local gate memberships/counts, captured FCS/WSP and explicit biex tables; SUMMARIZE adds complete unweighted unbinned amplifier or saved-WSP-compensated measurement summaries with explicit R type-7 quantiles. Fresh memberships and saved-count metadata are checked. Exact producer replay and integrity-only verification are separate. No vendor runtime is installed or required. Saved vendor-count differences remain visible. No vendor-binned statistics/off-scale Robust SD equivalence, FlowJo 9, acquisition/sorting, cell-cycle fits, clustering plugins, image-event import, vendor figures, inferred MFI definition, whole-tool/paper or biological qualification.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 60,
+            "section": "Methods / Suppression assays",
+            "paragraph_sha256": "14c98c0594868875ba41cd5b169d1f257abfdc713af617351322e9170c115bb8"
+          }
+        ],
+        "source_role_qualification": {
+          "paper_id": "P032",
+          "tool_id": "flowjo",
+          "doi": "10.1038/s41586-024-08314-y",
+          "pmcid": "PMC11754113",
+          "xml_sha256": "b69e9f3d24233ed51dabe954b63664dcbf8e15e7af5d419babb0018173e1ecb6",
+          "reported_version": "10.8.1",
+          "use_summary": "Lymphocyte/singlet/live/CD4 gating and median IL2Ralpha/CTLA4 intensities; suppression analysis uses proliferating Teff counts and donor replicate summaries.",
+          "remaining_scope": "Vendor-binned medians, suppression denominator/control definitions and donor aggregation need separate qualification.",
+          "primary_anchors": [
+            {
+              "paragraph_index": 32,
+              "section": "Methods / Flow cytometry analysis of arrayed knockouts",
+              "paragraph_sha256": "081ce79b83777b102f116eb7eaa5a44217222edd4222ba51e9af5f41cb38f9b9"
+            },
+            {
+              "paragraph_index": 60,
+              "section": "Methods / Suppression assays",
+              "paragraph_sha256": "14c98c0594868875ba41cd5b169d1f257abfdc713af617351322e9170c115bb8"
+            }
+          ],
+          "semantic_role_read": true,
+          "catalog_admitted": true,
+          "paper_reproduced": false,
+          "source_role_review_applied": true,
+          "whole_paper_reproduced": false,
+          "original_paper_analysis_reexecuted": false,
+          "exact_historical_commands_available": false,
+          "required_original_inputs_available": false,
+          "vendor_statistics_qualified": false,
+          "available_profiles": [
+            "native-flowjo10-wsp20-flowkit132-v1",
+            "native-cytometry-intensity-unbinned-v1"
+          ],
+          "historical_analysis_status": "SKIP3_VENDOR_STATISTICS_OR_UNSPECIFIED_INTENSITY_SETTINGS_UNQUALIFIED",
+          "role_kind": "gates-and-intensity-analysis",
+          "profile_availability_is_not_paper_reproduction": true
+        }
+      },
+      {
+        "tool_id": "genomicalignments",
+        "tool": "GenomicAlignments",
+        "extraction_score": null,
+        "version_reported_near_name": "1.38.2",
+        "analysis_role": "Counting imported signal intervals with summarizeOverlaps",
+        "use_summary": "Counted imported BigWig intervals separately over TSS and gene-body features with summarizeOverlaps in IntersectionNotEmpty mode. The released function adds one to each count and divides each by its inclusive region width.",
+        "implementation_scope_note": "Compared per-gene counts and pausing indices with the released function on a deposited Pol II CTD track. Donor averaging, expression selection and downstream tests remain separate.",
+        "evidence_paragraph_sha256": "c6546d912164c231559ca416d74c043737b033a573bf3ba8f0c412d323334a8c",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "operation": "Counting imported signal intervals with summarizeOverlaps",
+          "reported_edition": "1.38.2",
+          "attribution": "reviewed study methods and authors’ code"
+        },
+        "evidence_section": "Methods / Polymerase pausing analysis",
+        "evidence_paragraph_index": 54,
+        "matched_text": "GenomicAlignments",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754113/ (section: Methods / Polymerase pausing analysis)",
+        "usage_context": "analysis-method-description",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census"
+      },
+      {
         "tool_id": "genomicranges",
         "tool": "GenomicRanges",
         "analysis_role": "Genomic-range containers and overlap operations in R",
@@ -13296,18 +13391,23 @@
       {
         "tool_id": "gsva",
         "tool": "GSVA",
-        "analysis_role": "Per-sample gene-set activity scoring",
+        "analysis_role": "Scoring a T-cell activation signature",
         "evidence_section": "Methods / MED12 CAR activation scoring",
         "evidence_paragraph_index": 56,
         "matched_text": "GSVA",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "1.40.1",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "e15c2e914e8ed16d6546c345fb35deaa7008091d0927a9ed21fe14e90ab629d7",
-        "use_summary": "Per-sample gene-set activity scoring.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754113/ (section: Methods / MED12 CAR activation scoring)"
+        "use_summary": "Used GSVA 1.40.1 on a SummarizedExperiment of normalized public RNA-seq counts and a 797-gene activation signature, with a Poisson kernel and gene-set size limits of 10 and 6,000.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754113/ (section: Methods / MED12 CAR activation scoring)",
+        "implementation_scope_note": "The named gsva function and Poisson kernel differ from the raw ssGSEA walk available in the original signature-score command.",
+        "source_role_qualification": {
+          "record": "docs/literature/corto/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "harmony",
@@ -13504,6 +13604,49 @@
         "source_role_qualification": {
           "record": "docs/literature/rseqc-studies/SOURCE-ROLES.json",
           "attribution": "study methods"
+        }
+      },
+      {
+        "tool_id": "rstatix",
+        "tool": "rstatix",
+        "analysis_role": "Statistical tests and associated data summaries",
+        "evidence_section": "Methods / MED12 CAR activation scoring",
+        "evidence_paragraph_index": 56,
+        "matched_text": "rstatix",
+        "extraction_score": 15,
+        "usage_context": "All named primary paragraphs individually reviewed; the Web resources link is not an additional execution. Broad whole-paper semantic review remains open.",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "0.7.2",
+        "evidence_selection": "individually-reviewed-explicit-primary-analysis-anchor",
+        "evidence_paragraph_sha256": "e15c2e914e8ed16d6546c345fb35deaa7008091d0927a9ed21fe14e90ab629d7",
+        "use_summary": "Generated adjusted p values for MED12 CAR activation/GSVA score comparisons.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754113/ (section: Methods / MED12 CAR activation scoring)",
+        "source_extraction_before_review": {
+          "tool_id": "rstatix",
+          "tool": "rstatix",
+          "analysis_role": "Statistical tests and associated data summaries",
+          "evidence_section": "Methods / MED12 CAR activation scoring",
+          "evidence_paragraph_index": 56,
+          "matched_text": "rstatix",
+          "extraction_score": 15,
+          "usage_context": "analysis-method-description",
+          "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+          "version_reported_near_name": "0.7.2",
+          "evidence_selection": "highest-scored-eligible-method-sentence",
+          "evidence_paragraph_sha256": "e15c2e914e8ed16d6546c345fb35deaa7008091d0927a9ed21fe14e90ab629d7",
+          "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
+          "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754113/ (section: Methods / MED12 CAR activation scoring)"
+        },
+        "implementation_scope_note": "The adjustment function, method, comparison family and design are not specified near the rstatix mention. DESeq2 transformations, GSVA and plotting remain separate; no test or correction is inferred.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 56,
+            "paragraph_sha256": "e15c2e914e8ed16d6546c345fb35deaa7008091d0927a9ed21fe14e90ab629d7",
+            "section": "Methods / MED12 CAR activation scoring"
+          }
+        ],
+        "named_anchor_classification": {
+          "56": "analysis-role"
         }
       },
       {
@@ -13737,134 +13880,6 @@
           "reported_edition": "1.0.1",
           "attribution": "study methods"
         }
-      },
-      {
-        "tool_id": "flowjo",
-        "tool": "FlowJo",
-        "analysis_role": "Flow-cytometry data analysis",
-        "evidence_section": "Methods / Flow cytometry analysis of arrayed knockouts",
-        "evidence_paragraph_index": 32,
-        "matched_text": "FlowJo",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
-        "version_reported_near_name": "10.8.1",
-        "evidence_selection": "individually-reviewed-source-role",
-        "evidence_paragraph_sha256": "081ce79b83777b102f116eb7eaa5a44217222edd4222ba51e9af5f41cb38f9b9",
-        "use_summary": "Lymphocyte/singlet/live/CD4 gating and median IL2Ralpha/CTLA4 intensities; suppression analysis uses proliferating Teff counts and donor replicate summaries.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754113/ (section: Methods / Flow cytometry analysis of arrayed knockouts)",
-        "implementation_scope_note": "Vendor-binned medians, suppression denominator/control definitions and donor aggregation need separate qualification. Native Java flowjo-tools GATE for FlowJo 10.x workspace format 20.0 with the explicit FlowKit 1.3.2 interpretation: complete sample-local gate memberships/counts, captured FCS/WSP and explicit biex tables; SUMMARIZE adds complete unweighted unbinned amplifier or saved-WSP-compensated measurement summaries with explicit R type-7 quantiles. Fresh memberships and saved-count metadata are checked. Exact producer replay and integrity-only verification are separate. No vendor runtime is installed or required. Saved vendor-count differences remain visible. No vendor-binned statistics/off-scale Robust SD equivalence, FlowJo 9, acquisition/sorting, cell-cycle fits, clustering plugins, image-event import, vendor figures, inferred MFI definition, whole-tool/paper or biological qualification.",
-        "supporting_evidence": [
-          {
-            "paragraph_index": 60,
-            "section": "Methods / Suppression assays",
-            "paragraph_sha256": "14c98c0594868875ba41cd5b169d1f257abfdc713af617351322e9170c115bb8"
-          }
-        ],
-        "source_role_qualification": {
-          "paper_id": "P032",
-          "tool_id": "flowjo",
-          "doi": "10.1038/s41586-024-08314-y",
-          "pmcid": "PMC11754113",
-          "xml_sha256": "b69e9f3d24233ed51dabe954b63664dcbf8e15e7af5d419babb0018173e1ecb6",
-          "reported_version": "10.8.1",
-          "use_summary": "Lymphocyte/singlet/live/CD4 gating and median IL2Ralpha/CTLA4 intensities; suppression analysis uses proliferating Teff counts and donor replicate summaries.",
-          "remaining_scope": "Vendor-binned medians, suppression denominator/control definitions and donor aggregation need separate qualification.",
-          "primary_anchors": [
-            {
-              "paragraph_index": 32,
-              "section": "Methods / Flow cytometry analysis of arrayed knockouts",
-              "paragraph_sha256": "081ce79b83777b102f116eb7eaa5a44217222edd4222ba51e9af5f41cb38f9b9"
-            },
-            {
-              "paragraph_index": 60,
-              "section": "Methods / Suppression assays",
-              "paragraph_sha256": "14c98c0594868875ba41cd5b169d1f257abfdc713af617351322e9170c115bb8"
-            }
-          ],
-          "semantic_role_read": true,
-          "catalog_admitted": true,
-          "paper_reproduced": false,
-          "source_role_review_applied": true,
-          "whole_paper_reproduced": false,
-          "original_paper_analysis_reexecuted": false,
-          "exact_historical_commands_available": false,
-          "required_original_inputs_available": false,
-          "vendor_statistics_qualified": false,
-          "available_profiles": [
-            "native-flowjo10-wsp20-flowkit132-v1",
-            "native-cytometry-intensity-unbinned-v1"
-          ],
-          "historical_analysis_status": "SKIP3_VENDOR_STATISTICS_OR_UNSPECIFIED_INTENSITY_SETTINGS_UNQUALIFIED",
-          "role_kind": "gates-and-intensity-analysis",
-          "profile_availability_is_not_paper_reproduction": true
-        }
-      },
-      {
-        "tool_id": "rstatix",
-        "tool": "rstatix",
-        "analysis_role": "Statistical tests and associated data summaries",
-        "evidence_section": "Methods / MED12 CAR activation scoring",
-        "evidence_paragraph_index": 56,
-        "matched_text": "rstatix",
-        "extraction_score": 15,
-        "usage_context": "All named primary paragraphs individually reviewed; the Web resources link is not an additional execution. Broad whole-paper semantic review remains open.",
-        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
-        "version_reported_near_name": "0.7.2",
-        "evidence_selection": "individually-reviewed-explicit-primary-analysis-anchor",
-        "evidence_paragraph_sha256": "e15c2e914e8ed16d6546c345fb35deaa7008091d0927a9ed21fe14e90ab629d7",
-        "use_summary": "Generated adjusted p values for MED12 CAR activation/GSVA score comparisons.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754113/ (section: Methods / MED12 CAR activation scoring)",
-        "source_extraction_before_review": {
-          "tool_id": "rstatix",
-          "tool": "rstatix",
-          "analysis_role": "Statistical tests and associated data summaries",
-          "evidence_section": "Methods / MED12 CAR activation scoring",
-          "evidence_paragraph_index": 56,
-          "matched_text": "rstatix",
-          "extraction_score": 15,
-          "usage_context": "analysis-method-description",
-          "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-          "version_reported_near_name": "0.7.2",
-          "evidence_selection": "highest-scored-eligible-method-sentence",
-          "evidence_paragraph_sha256": "e15c2e914e8ed16d6546c345fb35deaa7008091d0927a9ed21fe14e90ab629d7",
-          "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-          "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754113/ (section: Methods / MED12 CAR activation scoring)"
-        },
-        "implementation_scope_note": "The adjustment function, method, comparison family and design are not specified near the rstatix mention. DESeq2 transformations, GSVA and plotting remain separate; no test or correction is inferred.",
-        "supporting_evidence": [
-          {
-            "paragraph_index": 56,
-            "paragraph_sha256": "e15c2e914e8ed16d6546c345fb35deaa7008091d0927a9ed21fe14e90ab629d7",
-            "section": "Methods / MED12 CAR activation scoring"
-          }
-        ],
-        "named_anchor_classification": {
-          "56": "analysis-role"
-        }
-      },
-      {
-        "tool_id": "genomicalignments",
-        "tool": "GenomicAlignments",
-        "extraction_score": null,
-        "version_reported_near_name": "1.38.2",
-        "analysis_role": "Counting imported signal intervals with summarizeOverlaps",
-        "use_summary": "Counted imported BigWig intervals separately over TSS and gene-body features with summarizeOverlaps in IntersectionNotEmpty mode. The released function adds one to each count and divides each by its inclusive region width.",
-        "implementation_scope_note": "Compared per-gene counts and pausing indices with the released function on a deposited Pol II CTD track. Donor averaging, expression selection and downstream tests remain separate.",
-        "evidence_paragraph_sha256": "c6546d912164c231559ca416d74c043737b033a573bf3ba8f0c412d323334a8c",
-        "supporting_evidence": [],
-        "source_role_qualification": {
-          "operation": "Counting imported signal intervals with summarizeOverlaps",
-          "reported_edition": "1.38.2",
-          "attribution": "reviewed study methods and authors’ code"
-        },
-        "evidence_section": "Methods / Polymerase pausing analysis",
-        "evidence_paragraph_index": 54,
-        "matched_text": "GenomicAlignments",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754113/ (section: Methods / Polymerase pausing analysis)",
-        "usage_context": "analysis-method-description",
-        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
-        "evidence_selection": "individually-reviewed-complete-named-context-census"
       }
     ],
     "status": "extracted",
@@ -36445,6 +36460,45 @@
         }
       },
       {
+        "tool_id": "fiji_imagej",
+        "tool": "Fiji/ImageJ",
+        "analysis_role": "Composite image generation, processing and quantification",
+        "evidence_section": "Methods / Immunofluorescence",
+        "evidence_paragraph_index": 29,
+        "matched_text": "ImageJ",
+        "usage_context": "Individually read all named primary image-analysis paragraphs; software components, human decisions and downstream analyses remain distinct.",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "unreported",
+        "evidence_selection": "individually-reviewed-first-named-primary-anchor",
+        "evidence_paragraph_sha256": "bf64921de8a24ba77c7388801479a7607d5738a5d87f00950026943e8c70da52",
+        "use_summary": "Measured mean background fluorescence and subtracted it from total mean fluorescence to account for between-sample background differences.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631771/ (section: Methods / Immunofluorescence)",
+        "source_extraction_before_review": {
+          "tool_id": "fiji_imagej",
+          "tool": "Fiji/ImageJ",
+          "analysis_role": "Composite image generation, processing and quantification",
+          "evidence_section": "Methods / Immunofluorescence",
+          "evidence_paragraph_index": 29,
+          "matched_text": "ImageJ",
+          "extraction_score": 15,
+          "usage_context": "analysis-method-description",
+          "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+          "version_reported_near_name": null,
+          "evidence_selection": "highest-scored-eligible-method-sentence",
+          "evidence_paragraph_sha256": "bf64921de8a24ba77c7388801479a7607d5738a5d87f00950026943e8c70da52",
+          "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
+          "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631771/ (section: Methods / Immunofluorescence)"
+        },
+        "implementation_scope_note": "Provide the actual background/measurement ROIs and channels. This reported mean-intensity subtraction is distinct from a rolling-ball background algorithm.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 29,
+            "paragraph_sha256": "bf64921de8a24ba77c7388801479a7607d5738a5d87f00950026943e8c70da52",
+            "section": "Methods / Immunofluorescence"
+          }
+        ]
+      },
+      {
         "tool_id": "harmony",
         "tool": "Harmony",
         "analysis_role": "Batch integration of cell embeddings",
@@ -36907,18 +36961,23 @@
       {
         "tool_id": "ucell",
         "tool": "UCell",
-        "analysis_role": "Rank-based single-cell gene-set scoring",
-        "evidence_section": "Methods / Co-expression network analysis in mouse ST",
-        "evidence_paragraph_index": 45,
+        "analysis_role": "Scoring disease-relevant glial signatures",
+        "evidence_section": "Methods / Quantifying gene expression signatures of disease-relevant gene sets",
+        "evidence_paragraph_index": 53,
         "matched_text": "UCell",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "fee7e6c64059c32eed860cd5c54818bb6547bbc07b9185bcc3ff5171b2120a80",
-        "use_summary": "Rank-based single-cell gene-set scoring.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631771/ (section: Methods / Co-expression network analysis in mouse ST)"
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "2.2.0",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "evidence_paragraph_sha256": "41e254204767f92fcbea49f1228655a598a3266c2e16557c702909769daf2254",
+        "use_summary": "Used AddModuleScore_UCell in UCell 2.2.0 for homeostatic microglial and disease-associated glial gene sets. The authors also correlated those signatures with mouse spatial co-expression module eigengenes.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631771/ (section: Methods / Quantifying gene expression signatures of disease-relevant gene sets)",
+        "implementation_scope_note": "The native scorer documents the later positive-signature normalization. This study used the earlier 2.2.0 release.",
+        "source_role_qualification": {
+          "record": "docs/literature/corto/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "umap",
@@ -36966,45 +37025,6 @@
             "paragraph_index": 49,
             "paragraph_sha256": "f90dc80226ca927bc9fc0235f771530733d1ae2e8cda7f453c31b0a5ef8b244d",
             "section": "Methods / Spatial proteomics data analysis"
-          }
-        ]
-      },
-      {
-        "tool_id": "fiji_imagej",
-        "tool": "Fiji/ImageJ",
-        "analysis_role": "Composite image generation, processing and quantification",
-        "evidence_section": "Methods / Immunofluorescence",
-        "evidence_paragraph_index": 29,
-        "matched_text": "ImageJ",
-        "usage_context": "Individually read all named primary image-analysis paragraphs; software components, human decisions and downstream analyses remain distinct.",
-        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
-        "version_reported_near_name": "unreported",
-        "evidence_selection": "individually-reviewed-first-named-primary-anchor",
-        "evidence_paragraph_sha256": "bf64921de8a24ba77c7388801479a7607d5738a5d87f00950026943e8c70da52",
-        "use_summary": "Measured mean background fluorescence and subtracted it from total mean fluorescence to account for between-sample background differences.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631771/ (section: Methods / Immunofluorescence)",
-        "source_extraction_before_review": {
-          "tool_id": "fiji_imagej",
-          "tool": "Fiji/ImageJ",
-          "analysis_role": "Composite image generation, processing and quantification",
-          "evidence_section": "Methods / Immunofluorescence",
-          "evidence_paragraph_index": 29,
-          "matched_text": "ImageJ",
-          "extraction_score": 15,
-          "usage_context": "analysis-method-description",
-          "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-          "version_reported_near_name": null,
-          "evidence_selection": "highest-scored-eligible-method-sentence",
-          "evidence_paragraph_sha256": "bf64921de8a24ba77c7388801479a7607d5738a5d87f00950026943e8c70da52",
-          "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-          "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631771/ (section: Methods / Immunofluorescence)"
-        },
-        "implementation_scope_note": "Provide the actual background/measurement ROIs and channels. This reported mean-intensity subtraction is distinct from a rolling-ball background algorithm.",
-        "supporting_evidence": [
-          {
-            "paragraph_index": 29,
-            "paragraph_sha256": "bf64921de8a24ba77c7388801479a7607d5738a5d87f00950026943e8c70da52",
-            "section": "Methods / Immunofluorescence"
           }
         ]
       }
@@ -37517,6 +37537,27 @@
         },
         "implementation_scope_note": "BayesPrism deconvolution and its new.prism function are separate R operations. Retain the panel design when assigning subsequent tests. Native normality options for the named methods: shapiro.",
         "supporting_evidence": []
+      },
+      {
+        "tool_id": "gsva",
+        "tool": "GSVA",
+        "evidence_paragraph_sha256": "61a2f662bf966f017bd40dff7e6b863c6b4c793f88a32f2cd3e16b315d0fd782",
+        "evidence_paragraph_index": 29,
+        "evidence_section": "Results / OLR1+ SAMacs show pro-inflammatory interactions with mesenchyme",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649586/ (section: Results / OLR1+ SAMacs show pro-inflammatory interactions with mesenchyme)",
+        "usage_context": "reported-figure-analysis",
+        "analysis_role": "Comparing macrophage expression signatures across conditions",
+        "use_summary": "Figure 7c reports GSVA scores across 67 monocyte or macrophage conditions to compare their transcriptional profiles with two liver scar-associated macrophage signatures.",
+        "implementation_scope_note": "The figure identifies the method. The package release, kernel and complete numeric scores are unspecified.",
+        "matched_text": "GSVA",
+        "version_reported_near_name": null,
+        "source_role_qualification": {
+          "record": "docs/literature/corto/SOURCE-ROLES.json",
+          "attribution": "Figure 7c caption"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null
       },
       {
         "tool_id": "harmony",
@@ -51718,6 +51759,27 @@
         "implementation_scope_note": "Preserve those feature exclusions and source pathway editions. cacoa compositional bootstrapping and density/Wilcoxon analyses are separate. Current enrichit and explicitly selected legacy DOSE 4.5 APIs do not establish 4.6.2/3.24.2 parity."
       },
       {
+        "tool_id": "corto",
+        "tool": "corto",
+        "analysis_role": "Adrenal bulk expression signature scoring",
+        "evidence_section": "Methods / Cholesterol balance analysis in bulk scRNA-seq and Visium data",
+        "evidence_paragraph_index": 64,
+        "matched_text": "corto",
+        "extraction_score": null,
+        "usage_context": "analysis-method-description",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "1.2.2 (TCGA-ACC); 1.2.4 (GTEx)",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "evidence_paragraph_sha256": "34ae3bf077094b91f362be6c6856c9110d21e517803d02ffabed358892cbc2d1",
+        "use_summary": "The authors used corto::ssgsea 1.2.2 in 79 TCGA adrenocortical tumors and 1.2.4 in 274 GTEx adrenal samples. They scored progenitor, cell-cycle and two cholesterol gene sets and derived cholesterol balance by regressing the obtaining score on the consumption score.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553300/ (section: Methods / Cholesterol balance analysis in bulk scRNA-seq and Visium data)",
+        "implementation_scope_note": "Both released notebooks use minsize=2. The paper assigns a separate Seurat AddModuleScore step to the single-cell or spatial analyses. The bulk ssGSEA function belongs to corto.",
+        "source_role_qualification": {
+          "record": "docs/literature/corto/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
+      },
+      {
         "tool_id": "dose",
         "tool": "DOSE",
         "analysis_role": "Named DOSE enrichment package; generic pathway GSEA with explicit source sets",
@@ -51787,22 +51849,6 @@
           "whole_paper_reproduced": false,
           "auxiliary_sources": []
         }
-      },
-      {
-        "tool_id": "gsva",
-        "tool": "GSVA",
-        "analysis_role": "Per-sample gene-set activity scoring",
-        "evidence_section": "Methods / Cholesterol balance analysis in bulk scRNA-seq and Visium data",
-        "evidence_paragraph_index": 64,
-        "matched_text": "ssgsea",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "34ae3bf077094b91f362be6c6856c9110d21e517803d02ffabed358892cbc2d1",
-        "use_summary": "Per-sample gene-set activity scoring.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553300/ (section: Methods / Cholesterol balance analysis in bulk scRNA-seq and Visium data)"
       },
       {
         "tool_id": "harmony",
@@ -51915,6 +51961,24 @@
         "evidence_paragraph_sha256": "93ef4410c6c475138735342ce60f227e43f015dd60875e49b274b35d992f5bad",
         "use_summary": "Spatial cell-type deconvolution.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553300/ (section: Methods / Analysis of low-resolution Visium spatial transcriptomics data)"
+      },
+      {
+        "tool_id": "stereo-saw",
+        "tool": "SAW",
+        "analysis_role": "Stereo-seq mapping, counting and segmentation",
+        "evidence_section": "Methods / High-resolution spatial transcriptomics (Stereo-seq) of human adrenal glands",
+        "evidence_paragraph_index": 50,
+        "matched_text": "SAW",
+        "extraction_score": 15,
+        "usage_context": "adrenal-stereo-seq-processing",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "7.0.0",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "e2c6f98e5541a60faa48a5498ea4c082d1daa727103b49f2db92c7a1d21e8d88",
+        "use_summary": "Processed adrenal Stereo-seq sequencing data with SAW7.0.0 using the GRCh38 reference. The resulting tissue.gef expression data at bin_size40 and adjusted.cellbin.gef segmented-cell expression data were used for subsequent conversion to Seurat objects.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553300/ (section: Methods / High-resolution spatial transcriptomics (Stereo-seq) of human adrenal glands)",
+        "implementation_scope_note": "Detailed mapping, filtering and segmentation settings and the exact reference bundle are not stated. bin_size40 describes the reported binned output; no physical size or alignment setting is inferred. Stereopy1.1.0 and the separate h5ad2rds.R script perform the downstream conversion. Preserve binned versus segmented-cell data and the declared GRCh38 identity.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "sctransform",
@@ -52132,6 +52196,28 @@
         "downstream_qualification": "docs/literature/bin2cell/QUALIFICATION.json"
       },
       {
+        "tool_id": "stereopy",
+        "tool": "Stereopy",
+        "analysis_role": "Spatial expression-file conversion",
+        "evidence_section": "Methods / High-resolution spatial transcriptomics (Stereo-seq) of human adrenal glands",
+        "evidence_paragraph_index": 50,
+        "matched_text": "Stereopy",
+        "extraction_score": 15,
+        "usage_context": "gef-to-anndata-and-seurat-conversion",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "1.1.0",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "e2c6f98e5541a60faa48a5498ea4c082d1daa727103b49f2db92c7a1d21e8d88",
+        "use_summary": "Following SAW v7.0.0, the authors used Stereopy 1.1.0 to read tissue GEF at bin size 40 and segmented cell GEF. They converted these objects to AnnData, then used an R script from Stereopy to create Seurat objects. A study notebook applies QC and a raw checkpoint before Seurat-flavor conversion on all three binned chips.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553300/ (section: Methods / High-resolution spatial transcriptomics (Stereo-seq) of human adrenal glands)",
+        "implementation_scope_note": "The three public GEO tissue GEMs contain molecule counts. The deposited segmented-cell H5AD files use a different resolution from tissue bin 40. The original R script and its compatible Seurat environment are separate runtime requirements.",
+        "supporting_evidence": [],
+        "source_role_qualification": {
+          "record": "docs/literature/stereopy/SOURCE-ROLES.json",
+          "attribution": "Methods / High-resolution spatial transcriptomics (Stereo-seq) of human adrenal glands"
+        }
+      },
+      {
         "tool_id": "umap",
         "tool": "UMAP",
         "analysis_role": "Low-dimensional exploratory embedding",
@@ -52182,46 +52268,6 @@
           "remaining_scope": "The raw automatic nearby-version field was null; the direct method states v0.17.17. Preserve that extraction and record the reviewed version separately. Exact flags, author revision, barcode selection and actual inputs are unestablished. This counting workflow computes no scVelo/PAGA velocities or transitions.",
           "exact_author_recipe_qualified": false,
           "whole_paper_reproduced": false
-        }
-      },
-      {
-        "tool_id": "stereo-saw",
-        "tool": "SAW",
-        "analysis_role": "Stereo-seq mapping, counting and segmentation",
-        "evidence_section": "Methods / High-resolution spatial transcriptomics (Stereo-seq) of human adrenal glands",
-        "evidence_paragraph_index": 50,
-        "matched_text": "SAW",
-        "extraction_score": 15,
-        "usage_context": "adrenal-stereo-seq-processing",
-        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
-        "version_reported_near_name": "7.0.0",
-        "evidence_selection": "individually-reviewed-paragraph",
-        "evidence_paragraph_sha256": "e2c6f98e5541a60faa48a5498ea4c082d1daa727103b49f2db92c7a1d21e8d88",
-        "use_summary": "Processed adrenal Stereo-seq sequencing data with SAW7.0.0 using the GRCh38 reference. The resulting tissue.gef expression data at bin_size40 and adjusted.cellbin.gef segmented-cell expression data were used for subsequent conversion to Seurat objects.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553300/ (section: Methods / High-resolution spatial transcriptomics (Stereo-seq) of human adrenal glands)",
-        "implementation_scope_note": "Detailed mapping, filtering and segmentation settings and the exact reference bundle are not stated. bin_size40 describes the reported binned output; no physical size or alignment setting is inferred. Stereopy1.1.0 and the separate h5ad2rds.R script perform the downstream conversion. Preserve binned versus segmented-cell data and the declared GRCh38 identity.",
-        "supporting_evidence": []
-      },
-      {
-        "tool_id": "stereopy",
-        "tool": "Stereopy",
-        "analysis_role": "Spatial expression-file conversion",
-        "evidence_section": "Methods / High-resolution spatial transcriptomics (Stereo-seq) of human adrenal glands",
-        "evidence_paragraph_index": 50,
-        "matched_text": "Stereopy",
-        "extraction_score": 15,
-        "usage_context": "gef-to-anndata-and-seurat-conversion",
-        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
-        "version_reported_near_name": "1.1.0",
-        "evidence_selection": "individually-reviewed-paragraph",
-        "evidence_paragraph_sha256": "e2c6f98e5541a60faa48a5498ea4c082d1daa727103b49f2db92c7a1d21e8d88",
-        "use_summary": "Following SAW v7.0.0, the authors used Stereopy 1.1.0 to read tissue GEF at bin size 40 and segmented cell GEF. They converted these objects to AnnData, then used an R script from Stereopy to create Seurat objects. A study notebook applies QC and a raw checkpoint before Seurat-flavor conversion on all three binned chips.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553300/ (section: Methods / High-resolution spatial transcriptomics (Stereo-seq) of human adrenal glands)",
-        "implementation_scope_note": "The three public GEO tissue GEMs contain molecule counts. The deposited segmented-cell H5AD files use a different resolution from tissue bin 40. The original R script and its compatible Seurat environment are separate runtime requirements.",
-        "supporting_evidence": [],
-        "source_role_qualification": {
-          "record": "docs/literature/stereopy/SOURCE-ROLES.json",
-          "attribution": "Methods / High-resolution spatial transcriptomics (Stereo-seq) of human adrenal glands"
         }
       }
     ],
@@ -62181,6 +62227,23 @@
         }
       },
       {
+        "tool_id": "cellranger",
+        "tool": "Cell Ranger",
+        "analysis_role": "Single-cell read processing and gene/cell quantification",
+        "evidence_section": "Methods / snRNA-seq of hNCs / snRNA-seq data preprocessing and annotation",
+        "evidence_paragraph_index": 50,
+        "matched_text": "Cell Ranger",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "",
+        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_paragraph_sha256": "5a68459b14a61bacf18f49843426f128574e63f9d63472a17768a9ec22003714",
+        "use_summary": "Processed four multiplexed nuclei libraries using Cell Ranger multi in Multiplex Flex mode with GRCh38-2024-A and the v1.1.0_GRCh38-2024-A human probe set.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553309/ (section: Methods / snRNA-seq of hNCs / snRNA-seq data preprocessing and annotation)",
+        "implementation_scope_note": "The probe-set version is not a Cell Ranger software version. Flex probe/reference and sample configuration must remain explicit; SoupX contamination estimation and correction are downstream."
+      },
+      {
         "tool_id": "cellchat",
         "tool": "CellChat",
         "analysis_role": "Ligand-receptor cell communication inference",
@@ -62198,21 +62261,28 @@
         "implementation_scope_note": "The complete original2.2.0 strength adapter fits pooled conditions and every declared sample, exports LR/pathway incoming/outgoing node strengths and original Wilcoxon results, and retains missing/nonfinite dispositions. Directed-edge tests are a separate diagnostic and do not replace node-strength comparison. Difference mode absolute/positive/negative and exact-test handling are explicit; the primary wording does not resolve the sign convention. Equality does not pass0.25. The original filterCommunication <=min.cells boundary is preserved. Tested source candidates do not identify the paper commit. Original fallback zeros, invalid p-fields and NaN tests remain visible; no missing group/feature is filled with zero."
       },
       {
-        "tool_id": "cellranger",
-        "tool": "Cell Ranger",
-        "analysis_role": "Single-cell read processing and gene/cell quantification",
-        "evidence_section": "Methods / snRNA-seq of hNCs / snRNA-seq data preprocessing and annotation",
-        "evidence_paragraph_index": 50,
-        "matched_text": "Cell Ranger",
+        "tool_id": "cistarget",
+        "tool": "cisTarget",
+        "analysis_role": "Recovery-curve motif enrichment and regulatory target analysis",
+        "evidence_section": "Methods / snRNA-seq of hNCs / Regulon analysis",
+        "evidence_paragraph_index": 53,
+        "matched_text": "cis-target",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
         "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
-        "version_reported_near_name": "",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "5a68459b14a61bacf18f49843426f128574e63f9d63472a17768a9ec22003714",
-        "use_summary": "Processed four multiplexed nuclei libraries using Cell Ranger multi in Multiplex Flex mode with GRCh38-2024-A and the v1.1.0_GRCh38-2024-A human probe set.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553309/ (section: Methods / snRNA-seq of hNCs / snRNA-seq data preprocessing and annotation)",
-        "implementation_scope_note": "The probe-set version is not a Cell Ranger software version. Flex probe/reference and sample configuration must remain explicit; SoupX contamination estimation and correction are downstream."
+        "version_reported_near_name": null,
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "cfa33e675e1cc5429017fde2cd322a20eb99e38f646df48d1d7d14da9ded2220",
+        "use_summary": "Used pySCENIC0.12.1/GRNBoost2 on20000 sampled normalized/log-transformed nuclei with hg38_10kbp_up_10kbp_down_full_tx_v10 rankings and motifs-v10nr TF motifs from the cis-target database; then AUCell on the full dataset.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553309/ (section: Methods / snRNA-seq of hNCs / Regulon analysis)",
+        "implementation_scope_note": "Ranking and annotation resources feed pySCENIC. Per-sample/cell-type activity averaging and Wilcoxon comparisons are separate. A native cisTarget calculation does not reproduce GRNBoost2, regulon construction, AUCell or condition comparisons. No standalone cisTarget edition is specified.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 64,
+            "section": "Data availability",
+            "paragraph_sha256": "f92a8689f2daadba43e8e258517682ac3cfd6db7828271d10ba086609963e9e0"
+          }
+        ]
       },
       {
         "tool_id": "deseq2",
@@ -62237,6 +62307,100 @@
             "paragraph_sha256": "01536faee70b92da9ca30a8d3880772b8bf2287463b28a5d7fb02bd904ed3c67"
           }
         ]
+      },
+      {
+        "tool_id": "vep",
+        "tool": "Ensembl VEP",
+        "analysis_role": "Variant consequence annotation",
+        "evidence_section": "Methods / WES data",
+        "evidence_paragraph_index": 44,
+        "matched_text": "Ensembl Variant Effect Predictor",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "98",
+        "evidence_selection": "individually-reviewed-expanded-primary-source-census",
+        "evidence_paragraph_sha256": "303659f3cf174aa0883308b59d7fe0b4702c647fed7e38c3de00a7e4dd53734a",
+        "use_summary": "VEP98 annotated PLCG2 exome variants after separate bcftools1.10 multiallelic splitting, left alignment and quality control.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553309/ (section: Methods / WES data)",
+        "implementation_scope_note": "Those representation changes, validation and gnomAD comparisons are not inferred or silently performed by the105 adapter. Source review does not establish an executed author recipe or whole-paper reproduction.",
+        "supporting_evidence": []
+      },
+      {
+        "tool_id": "fiji_imagej",
+        "tool": "Fiji/ImageJ",
+        "analysis_role": "Composite image generation, processing and quantification",
+        "evidence_section": "Methods / Immunoblotting",
+        "evidence_paragraph_index": 38,
+        "matched_text": "ImageJ",
+        "usage_context": "Individually read all named primary image-analysis paragraphs; software components, human decisions and downstream analyses remain distinct.",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "unreported",
+        "evidence_selection": "individually-reviewed-first-named-primary-anchor",
+        "evidence_paragraph_sha256": "bad66b06935db499ac9caf9b142eb6808e4b576b69f7babd0e5732d80e2a96a7",
+        "use_summary": "Quantified immunoblot optical densities; used ImageJ with NeuronStudio for dendritic/spine reconstruction and analysis; counted dual-positive signals with Fiji multipoint annotations on Z projections.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553309/ (section: Methods / Immunoblotting)",
+        "source_extraction_before_review": {
+          "tool_id": "fiji_imagej",
+          "tool": "Fiji/ImageJ",
+          "analysis_role": "Composite image generation, processing and quantification",
+          "evidence_section": "Methods / Immunoblotting",
+          "evidence_paragraph_index": 38,
+          "matched_text": "ImageJ",
+          "extraction_score": 15,
+          "usage_context": "analysis-method-description",
+          "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+          "version_reported_near_name": null,
+          "evidence_selection": "highest-scored-eligible-method-sentence",
+          "evidence_paragraph_sha256": "bad66b06935db499ac9caf9b142eb6808e4b576b69f7babd0e5732d80e2a96a7",
+          "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
+          "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553309/ (section: Methods / Immunoblotting)"
+        },
+        "implementation_scope_note": "NeuronStudio, manual neurite/field selection, multipoint annotations and colocalization criteria are separate. No ImageJ edition or complete morphometric call is reported.",
+        "supporting_evidence": [
+          {
+            "paragraph_index": 38,
+            "paragraph_sha256": "bad66b06935db499ac9caf9b142eb6808e4b576b69f7babd0e5732d80e2a96a7",
+            "section": "Methods / Immunoblotting"
+          },
+          {
+            "paragraph_index": 41,
+            "paragraph_sha256": "0d06c38c50d38bcb120b59ee95423c3c39be0e40c502830a2bbbcdfa31da60ac",
+            "section": "Methods / Morphometric analysis of mouse DG GCs"
+          },
+          {
+            "paragraph_index": 42,
+            "paragraph_sha256": "7c5bd1d37a94d51266bb6e6126c213a237489995d564fbd77ffd440714b910a3",
+            "section": "Methods / In vivo viral gene transfer in the DG"
+          }
+        ]
+      },
+      {
+        "tool_id": "graphpad_prism",
+        "tool": "GraphPad Prism",
+        "analysis_role": "Statistical analysis and figure generation",
+        "evidence_section": "Methods / Statistics and reproducibility",
+        "evidence_paragraph_index": 57,
+        "matched_text": "GraphPad Prism",
+        "extraction_score": 15,
+        "usage_context": "analysis-method-description",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "11.0",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "evidence_paragraph_sha256": "0e7118a29b988f458558f60935fd7b4805f4deb4a0a288ef9576e91fd674b067",
+        "use_summary": "R or Prism was used for statistics. Different data sources used median absolute deviations, ROUT at Q = 1%, or interquartile-range fences to identify outliers.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553309/ (section: Methods / Statistics and reproducibility)",
+        "source_role_qualification": {
+          "operation": "Shared statistical analysis and outlier screening",
+          "reported_edition": "11.0",
+          "named_normality_tests": [],
+          "attribution": null,
+          "candidate_method_components": [],
+          "remaining_scope": "The paragraph specifies dataset-dependent rules without assigning each routine to a program.",
+          "author_data_reproduced": false
+        },
+        "implementation_scope_note": "The paragraph specifies dataset-dependent rules without assigning each routine to a program.",
+        "supporting_evidence": []
       },
       {
         "tool_id": "harmony",
@@ -62431,136 +62595,23 @@
       {
         "tool_id": "ucell",
         "tool": "UCell",
-        "analysis_role": "Rank-based single-cell gene-set scoring",
+        "analysis_role": "Cell-level neuronal maturation scoring",
         "evidence_section": "Methods / snRNA-seq of hNCs / Neuronal maturation score calculation",
         "evidence_paragraph_index": 51,
         "matched_text": "UCell",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "6d971d5f175b13ec20a34b60854de6cd85ff92a9b9f3b56f7b0200ea92719038",
-        "use_summary": "Rank-based single-cell gene-set scoring.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553309/ (section: Methods / snRNA-seq of hNCs / Neuronal maturation score calculation)"
-      },
-      {
-        "tool_id": "vep",
-        "tool": "Ensembl VEP",
-        "analysis_role": "Variant consequence annotation",
-        "evidence_section": "Methods / WES data",
-        "evidence_paragraph_index": 44,
-        "matched_text": "Ensembl Variant Effect Predictor",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
-        "version_reported_near_name": "98",
-        "evidence_selection": "individually-reviewed-expanded-primary-source-census",
-        "evidence_paragraph_sha256": "303659f3cf174aa0883308b59d7fe0b4702c647fed7e38c3de00a7e4dd53734a",
-        "use_summary": "VEP98 annotated PLCG2 exome variants after separate bcftools1.10 multiallelic splitting, left alignment and quality control.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553309/ (section: Methods / WES data)",
-        "implementation_scope_note": "Those representation changes, validation and gnomAD comparisons are not inferred or silently performed by the105 adapter. Source review does not establish an executed author recipe or whole-paper reproduction.",
-        "supporting_evidence": []
-      },
-      {
-        "tool_id": "cistarget",
-        "tool": "cisTarget",
-        "analysis_role": "Recovery-curve motif enrichment and regulatory target analysis",
-        "evidence_section": "Methods / snRNA-seq of hNCs / Regulon analysis",
-        "evidence_paragraph_index": 53,
-        "matched_text": "cis-target",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "individually-reviewed-paragraph",
-        "evidence_paragraph_sha256": "cfa33e675e1cc5429017fde2cd322a20eb99e38f646df48d1d7d14da9ded2220",
-        "use_summary": "Used pySCENIC0.12.1/GRNBoost2 on20000 sampled normalized/log-transformed nuclei with hg38_10kbp_up_10kbp_down_full_tx_v10 rankings and motifs-v10nr TF motifs from the cis-target database; then AUCell on the full dataset.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553309/ (section: Methods / snRNA-seq of hNCs / Regulon analysis)",
-        "implementation_scope_note": "Ranking and annotation resources feed pySCENIC. Per-sample/cell-type activity averaging and Wilcoxon comparisons are separate. A native cisTarget calculation does not reproduce GRNBoost2, regulon construction, AUCell or condition comparisons. No standalone cisTarget edition is specified.",
-        "supporting_evidence": [
-          {
-            "paragraph_index": 64,
-            "section": "Data availability",
-            "paragraph_sha256": "f92a8689f2daadba43e8e258517682ac3cfd6db7828271d10ba086609963e9e0"
-          }
-        ]
-      },
-      {
-        "tool_id": "fiji_imagej",
-        "tool": "Fiji/ImageJ",
-        "analysis_role": "Composite image generation, processing and quantification",
-        "evidence_section": "Methods / Immunoblotting",
-        "evidence_paragraph_index": 38,
-        "matched_text": "ImageJ",
-        "usage_context": "Individually read all named primary image-analysis paragraphs; software components, human decisions and downstream analyses remain distinct.",
-        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
-        "version_reported_near_name": "unreported",
-        "evidence_selection": "individually-reviewed-first-named-primary-anchor",
-        "evidence_paragraph_sha256": "bad66b06935db499ac9caf9b142eb6808e4b576b69f7babd0e5732d80e2a96a7",
-        "use_summary": "Quantified immunoblot optical densities; used ImageJ with NeuronStudio for dendritic/spine reconstruction and analysis; counted dual-positive signals with Fiji multipoint annotations on Z projections.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553309/ (section: Methods / Immunoblotting)",
-        "source_extraction_before_review": {
-          "tool_id": "fiji_imagej",
-          "tool": "Fiji/ImageJ",
-          "analysis_role": "Composite image generation, processing and quantification",
-          "evidence_section": "Methods / Immunoblotting",
-          "evidence_paragraph_index": 38,
-          "matched_text": "ImageJ",
-          "extraction_score": 15,
-          "usage_context": "analysis-method-description",
-          "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-          "version_reported_near_name": null,
-          "evidence_selection": "highest-scored-eligible-method-sentence",
-          "evidence_paragraph_sha256": "bad66b06935db499ac9caf9b142eb6808e4b576b69f7babd0e5732d80e2a96a7",
-          "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-          "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553309/ (section: Methods / Immunoblotting)"
-        },
-        "implementation_scope_note": "NeuronStudio, manual neurite/field selection, multipoint annotations and colocalization criteria are separate. No ImageJ edition or complete morphometric call is reported.",
-        "supporting_evidence": [
-          {
-            "paragraph_index": 38,
-            "paragraph_sha256": "bad66b06935db499ac9caf9b142eb6808e4b576b69f7babd0e5732d80e2a96a7",
-            "section": "Methods / Immunoblotting"
-          },
-          {
-            "paragraph_index": 41,
-            "paragraph_sha256": "0d06c38c50d38bcb120b59ee95423c3c39be0e40c502830a2bbbcdfa31da60ac",
-            "section": "Methods / Morphometric analysis of mouse DG GCs"
-          },
-          {
-            "paragraph_index": 42,
-            "paragraph_sha256": "7c5bd1d37a94d51266bb6e6126c213a237489995d564fbd77ffd440714b910a3",
-            "section": "Methods / In vivo viral gene transfer in the DG"
-          }
-        ]
-      },
-      {
-        "tool_id": "graphpad_prism",
-        "tool": "GraphPad Prism",
-        "analysis_role": "Statistical analysis and figure generation",
-        "evidence_section": "Methods / Statistics and reproducibility",
-        "evidence_paragraph_index": 57,
-        "matched_text": "GraphPad Prism",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
-        "version_reported_near_name": "11.0",
         "evidence_selection": "individually-reviewed-complete-named-context-census",
-        "evidence_paragraph_sha256": "0e7118a29b988f458558f60935fd7b4805f4deb4a0a288ef9576e91fd674b067",
-        "use_summary": "R or Prism was used for statistics. Different data sources used median absolute deviations, ROUT at Q = 1%, or interquartile-range fences to identify outliers.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553309/ (section: Methods / Statistics and reproducibility)",
+        "evidence_paragraph_sha256": "6d971d5f175b13ec20a34b60854de6cd85ff92a9b9f3b56f7b0200ea92719038",
+        "use_summary": "Applied AddModuleScore_UCell to a 25-gene maturation signature with maxRank 1,500. Scores were averaged by donor and cell type.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553309/ (section: Methods / snRNA-seq of hNCs / Neuronal maturation score calculation)",
+        "implementation_scope_note": "The authors specify the function and rank ceiling. They do not identify the package version.",
         "source_role_qualification": {
-          "operation": "Shared statistical analysis and outlier screening",
-          "reported_edition": "11.0",
-          "named_normality_tests": [],
-          "attribution": null,
-          "candidate_method_components": [],
-          "remaining_scope": "The paragraph specifies dataset-dependent rules without assigning each routine to a program.",
-          "author_data_reproduced": false
-        },
-        "implementation_scope_note": "The paragraph specifies dataset-dependent rules without assigning each routine to a program.",
-        "supporting_evidence": []
+          "record": "docs/literature/corto/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       }
     ],
     "status": "extracted",
@@ -71099,18 +71150,23 @@
       {
         "tool_id": "gsva",
         "tool": "GSVA",
-        "analysis_role": "Per-sample gene-set activity scoring",
+        "analysis_role": "Pathway variation in epithelial-rich and tumor spatial neighborhoods",
         "evidence_section": "Methods / GSVA",
         "evidence_paragraph_index": 57,
         "matched_text": "GSVA",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "1cbfade64022331db7b021d099ae38c0a762099c06fd618ca937d4bd98b1452a",
-        "use_summary": "Per-sample gene-set activity scoring.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447109/ (section: Methods / GSVA)"
+        "use_summary": "Applied GSVA to SCT-normalized spot expression using mouse Hallmark gene sets with at least five members. The authors scaled pathway scores before comparing each neighborhood with the others.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447109/ (section: Methods / GSVA)",
+        "implementation_scope_note": "The authors exclude genes expressed in at most one spot. The package version and scoring kernel are unspecified.",
+        "source_role_qualification": {
+          "record": "docs/literature/corto/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "harmony",

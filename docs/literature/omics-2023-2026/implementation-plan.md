@@ -1,3 +1,17 @@
+# Adrenal signature scoring with corto
+
+250 papers · 269 validated tool families (55 native, 214 upstream) · 2,718 reviewed observations · 105 pending observations · 193 missing labels.
+
+P117 used corto for bulk adrenal signature scoring. The review also identified four papers using GSVA and three using UCell.
+
+**Warnings and required actions**
+
+Select the reported scoring method. The original TCGA expression intermediate is absent from the deposited code archive. Both public TCGA input comparisons retain the differences from the paper.
+
+[Command and comparison results](../../corto-ssgsea.md)
+
+---
+
 # COMMOT spatial signaling in human tissue
 
 250 papers · 268 validated tool families (54 native, 214 upstream) · 2,710 reviewed observations · 112 pending observations · 193 missing labels.
@@ -1628,6 +1642,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 
 | Tool | Papers | Current implementation | Scope and remaining work |
 | --- | ---: | --- | --- |
+| corto | 1 | native-subset-validated | Native unweighted corto 1.2.2/1.2.4 ssGSEA with cohort gene scaling, average ranks, inverse-normal scores and minimum measured signature size. |
 | PredictDB | 2 | upstream-adapter-validated | Original PredictDB v7 nested-CV elastic-net training, TSS-centered windows, covariance and selected SQLite export. Native Java model selection applies ancestry-wide BH or deposited q values to original PredictDB performance tables. |
 | crumblr | 2 | native-subset-validated | Native historical and modern centered log ratios, precision weights and variance stabilization, with upstream weighted models and covariate-adjusted age trends. |
 | dreamlet | 5 | upstream-adapter-validated | Sample-by-cell-type count aggregation, precision-weighted differential models, Pearson residuals, variance fractions and native fixed-effect meta-analysis of study coefficients. |
@@ -1809,7 +1824,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | Azimuth | 4 | missing | No equivalent workflow identified in the current source inventory. |
 | PrediXcan | 4 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |
 | DiffBind | 4 | missing | The exact replicate/design/count/filter/statistical workflow remains missing. |
-| GSVA | 4 | native-subset-validated | Raw ssGSEA only; kernel GSVA and across-dataset normalization remain open |
+| GSVA | 4 | native-subset-validated | Existing Java raw ssGSEA integrated-walk scoring. The reviewed papers report GSVA pathway analysis, including a Poisson kernel in P032; these kernel workflows still require separate qualification. |
 | FlashPCA | 4 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |
 | DRAGEN | 4 | missing | Four studies report BaseSpace RNA alignment, jointly attributed single-cell preprocessing or germline/trio calling. Vendor execution is skipped pending a compatible licensed platform and inputs. |
 | Popcorn | 4 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |

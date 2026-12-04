@@ -50820,6 +50820,142 @@
         "record": "docs/literature/arriba/SOURCE-ROLES.json",
         "attribution": "study methods"
       }
+    },
+    {
+      "pmcid": "PMC12823405",
+      "doi": "10.1038/s41586-025-09869-0",
+      "tool_id": "gsva",
+      "analysis_role": "Single-sample pathway activity in breast tumor specimens",
+      "use_summary": "Estimated single-sample pathway activities with GSVA, compared paired post- and pretreatment tumors with Wilcoxon tests, and correlated glucocorticoid-receptor and Hallmark signatures across samples.",
+      "implementation_scope_note": "The authors identify GSVA without specifying its package version or kernel. They also run a separate ranked-list GSEA with clusterProfiler.",
+      "evidence_paragraph_sha256": "94d387bc55a72ef306a33a08e4442c2ac0aebf21bc4189f396c77956275ad8e4",
+      "evidence_paragraph_index": 35,
+      "evidence_section": "Methods / RNA-seq analyses",
+      "matched_text": "GSVA",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/corto/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      }
+    },
+    {
+      "pmcid": "PMC11754113",
+      "doi": "10.1038/s41586-024-08314-y",
+      "tool_id": "gsva",
+      "analysis_role": "Scoring a T-cell activation signature",
+      "use_summary": "Used GSVA 1.40.1 on a SummarizedExperiment of normalized public RNA-seq counts and a 797-gene activation signature, with a Poisson kernel and gene-set size limits of 10 and 6,000.",
+      "implementation_scope_note": "The named gsva function and Poisson kernel differ from the raw ssGSEA walk available in the original signature-score command.",
+      "evidence_paragraph_sha256": "e15c2e914e8ed16d6546c345fb35deaa7008091d0927a9ed21fe14e90ab629d7",
+      "evidence_paragraph_index": 56,
+      "evidence_section": "Methods / MED12 CAR activation scoring",
+      "matched_text": "GSVA",
+      "version_reported_near_name": "1.40.1",
+      "source_role_qualification": {
+        "record": "docs/literature/corto/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      }
+    },
+    {
+      "pmcid": "PMC13649586",
+      "doi": "10.1038/s41588-026-02774-w",
+      "tool_id": "gsva",
+      "analysis_role": "Comparing macrophage expression signatures across conditions",
+      "use_summary": "Figure 7c reports GSVA scores across 67 monocyte or macrophage conditions to compare their transcriptional profiles with two liver scar-associated macrophage signatures.",
+      "implementation_scope_note": "The figure identifies the method. The package release, kernel and complete numeric scores are unspecified.",
+      "evidence_paragraph_sha256": "61a2f662bf966f017bd40dff7e6b863c6b4c793f88a32f2cd3e16b315d0fd782",
+      "evidence_paragraph_index": 29,
+      "evidence_section": "Results / OLR1+ SAMacs show pro-inflammatory interactions with mesenchyme",
+      "matched_text": "GSVA",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/corto/SOURCE-ROLES.json",
+        "attribution": "Figure 7c caption"
+      }
+    },
+    {
+      "pmcid": "PMC13447109",
+      "doi": "10.1038/s41588-026-02673-0",
+      "tool_id": "gsva",
+      "analysis_role": "Pathway variation in epithelial-rich and tumor spatial neighborhoods",
+      "use_summary": "Applied GSVA to SCT-normalized spot expression using mouse Hallmark gene sets with at least five members. The authors scaled pathway scores before comparing each neighborhood with the others.",
+      "implementation_scope_note": "The authors exclude genes expressed in at most one spot. The package version and scoring kernel are unspecified.",
+      "evidence_paragraph_sha256": "1cbfade64022331db7b021d099ae38c0a762099c06fd618ca937d4bd98b1452a",
+      "evidence_paragraph_index": 57,
+      "evidence_section": "Methods / GSVA",
+      "matched_text": "GSVA",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/corto/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      }
+    },
+    {
+      "pmcid": "PMC12823447",
+      "doi": "10.1038/s41586-025-09770-w",
+      "tool_id": "ucell",
+      "analysis_role": "Oligodendrocyte-lineage signature scoring",
+      "use_summary": "Used UCell 2.8.0 to score myelin and lipid-metabolism gene sets in mouse single-nucleus data, followed by Wilcoxon tests and Holm correction for the signature comparisons.",
+      "implementation_scope_note": "UCell provides the module scores. The inferential comparisons and correction are separate downstream analyses.",
+      "evidence_paragraph_sha256": "bc5d1fcee02e81fdd62defe13866ccc157f5d58a820bbd34c9a4efa5a9115395",
+      "evidence_paragraph_index": 57,
+      "evidence_section": "Methods / Single-nucleus RNA sequencing / Gene signatures",
+      "matched_text": "UCell",
+      "version_reported_near_name": "2.8.0",
+      "source_role_qualification": {
+        "record": "docs/literature/corto/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      }
+    },
+    {
+      "pmcid": "PMC11631771",
+      "doi": "10.1038/s41588-024-01961-x",
+      "tool_id": "ucell",
+      "analysis_role": "Scoring disease-relevant glial signatures",
+      "use_summary": "Used AddModuleScore_UCell in UCell 2.2.0 for homeostatic microglial and disease-associated glial gene sets. The authors also correlated those signatures with mouse spatial co-expression module eigengenes.",
+      "implementation_scope_note": "The native scorer documents the later positive-signature normalization. This study used the earlier 2.2.0 release.",
+      "evidence_paragraph_sha256": "41e254204767f92fcbea49f1228655a598a3266c2e16557c702909769daf2254",
+      "evidence_paragraph_index": 53,
+      "evidence_section": "Methods / Quantifying gene expression signatures of disease-relevant gene sets",
+      "matched_text": "UCell",
+      "version_reported_near_name": "2.2.0",
+      "source_role_qualification": {
+        "record": "docs/literature/corto/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      }
+    },
+    {
+      "pmcid": "PMC13553309",
+      "doi": "10.1038/s41588-026-02709-5",
+      "tool_id": "ucell",
+      "analysis_role": "Cell-level neuronal maturation scoring",
+      "use_summary": "Applied AddModuleScore_UCell to a 25-gene maturation signature with maxRank 1,500. Scores were averaged by donor and cell type.",
+      "implementation_scope_note": "The authors specify the function and rank ceiling. They do not identify the package version.",
+      "evidence_paragraph_sha256": "6d971d5f175b13ec20a34b60854de6cd85ff92a9b9f3b56f7b0200ea92719038",
+      "evidence_paragraph_index": 51,
+      "evidence_section": "Methods / snRNA-seq of hNCs / Neuronal maturation score calculation",
+      "matched_text": "UCell",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/corto/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      }
+    },
+    {
+      "pmcid": "PMC13553300",
+      "doi": "10.1038/s41588-026-02737-1",
+      "tool_id": "corto",
+      "analysis_role": "Adrenal bulk expression signature scoring",
+      "use_summary": "The authors used corto::ssgsea 1.2.2 in 79 TCGA adrenocortical tumors and 1.2.4 in 274 GTEx adrenal samples. They scored progenitor, cell-cycle and two cholesterol gene sets and derived cholesterol balance by regressing the obtaining score on the consumption score.",
+      "implementation_scope_note": "Both released notebooks use minsize=2. The paper assigns a separate Seurat AddModuleScore step to the single-cell or spatial analyses. The bulk ssGSEA function belongs to corto.",
+      "evidence_paragraph_sha256": "34ae3bf077094b91f362be6c6856c9110d21e517803d02ffabed358892cbc2d1",
+      "evidence_paragraph_index": 64,
+      "evidence_section": "Methods / Cholesterol balance analysis in bulk scRNA-seq and Visium data",
+      "matched_text": "corto",
+      "version_reported_near_name": "1.2.2 (TCGA-ACC); 1.2.4 (GTEx)",
+      "source_role_qualification": {
+        "record": "docs/literature/corto/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      }
     }
   ]
 }

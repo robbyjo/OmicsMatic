@@ -1,3 +1,17 @@
+# Adrenal signature scoring with corto
+
+250 papers · 269 validated tool families (55 native, 214 upstream) · 2,718 reviewed observations · 105 pending observations · 193 missing labels.
+
+P117 used corto for bulk adrenal signature scoring. The review also identified four papers using GSVA and three using UCell.
+
+**Warnings and required actions**
+
+Select the reported scoring method. The original TCGA expression intermediate is absent from the deposited code archive. Both public TCGA input comparisons retain the differences from the paper.
+
+[Command and comparison results](../../corto-ssgsea.md)
+
+---
+
 # COMMOT spatial signaling in human tissue
 
 250 papers · 268 validated tool families (54 native, 214 upstream) · 2,710 reviewed observations · 112 pending observations · 193 missing labels.

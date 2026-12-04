@@ -1,3 +1,17 @@
+# Adrenal signature scoring with corto
+
+250 papers · 269 validated tool families (55 native, 214 upstream) · 2,718 reviewed observations · 105 pending observations · 193 missing labels.
+
+P117 used corto for bulk adrenal signature scoring. The review also identified four papers using GSVA and three using UCell.
+
+**Warnings and required actions**
+
+Select the reported scoring method. The original TCGA expression intermediate is absent from the deposited code archive. Both public TCGA input comparisons retain the differences from the paper.
+
+[Command and comparison results](../../corto-ssgsea.md)
+
+---
+
 # COMMOT spatial signaling in human tissue
 
 250 papers · 268 validated tool families (54 native, 214 upstream) · 2,710 reviewed observations · 112 pending observations · 193 missing labels.
@@ -1980,7 +1994,7 @@ Nature · 2025-12-17 · [DOI](https://doi.org/10.1038/s41586-025-09770-w) · [Pr
 | sctransform | Used Seurat 5.1 SCTransform defaults for clustering and visualization after CellRanger 8.0.1 aggregation; differential expression and other analyses used a separately NormalizeData-processed RNA layer. | Methods / Single-nucleus RNA sequencing / Data preprocessing |
 | Seurat | Single-cell QC, normalization, integration, clustering or annotation. | Methods / Single-nucleus RNA sequencing / Data preprocessing |
 | STAR | Splice-aware bulk RNA read alignment and optional raw gene counts. | Methods / Bulk RNA sequencing / Processing and analysis / RNA-sequencing mapping, analysis and statistics |
-| UCell | Rank-based single-cell gene-set scoring. | Methods / Single-nucleus RNA sequencing / Gene signatures |
+| UCell | Used UCell 2.8.0 to score myelin and lipid-metabolism gene sets in mouse single-nucleus data, followed by Wilcoxon tests and Holm correction for the signature comparisons. | Methods / Single-nucleus RNA sequencing / Gene signatures |
 | UMAP | Produced an exploratory low-dimensional representation of the measured profiles. | Methods / Single-nucleus RNA sequencing / Data preprocessing |
 
 XML SHA-256: `481dd1887424526f042a1651da067eb836e52d1a90ac370277b468a13acc6e9b`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -2025,7 +2039,7 @@ Nature · 2025-12-10 · [DOI](https://doi.org/10.1038/s41586-025-09869-0) · [Pr
 | DIA-NN | Data-independent acquisition proteomic quantification. | Methods / Proteomics |
 | DiffBind | Differential binding or accessibility across peak-count libraries. | Methods / ChIP–seq |
 | GSEA | Ranked gene-set enrichment. | Methods / RNA-seq analyses |
-| GSVA | Per-sample gene-set activity scoring. | Methods / RNA-seq analyses |
+| GSVA | Estimated single-sample pathway activities with GSVA, compared paired post- and pretreatment tumors with Wilcoxon tests, and correlated glucocorticoid-receptor and Hallmark signatures across samples. | Methods / RNA-seq analyses |
 | HISAT2 | Mapped paired 51-bp MCF7 xenograft RNA-seq reads to hg38/GRCh38 using HISAT2 2.1.0 before HTSeq count 0.5.3 and DESeq2 1.22.2 differential expression. | Methods / RNA-seq analyses |
 | HTSeq | Used HTSeq count 0.5.3 to calculate gene-level read counts after HISAT2 alignment to human hg38/GRCh38. DESeq2 and downstream gene-set analyses were separate. | Methods / RNA-seq analyses |
 | MACS | Used MACS2 2.1.2 in the ChIP_Zwart 0.1.2 workflow to call peaks over input ChIP-seq controls and retain q-values below 0.01, before differential binding and annotation. | Methods / ChIP–seq |
@@ -2268,7 +2282,7 @@ Nature · 2024-12-11 · [DOI](https://doi.org/10.1038/s41586-024-08314-y) · [Pr
 | FastQC | Generated per-sample bulk RNA-seq quality metrics alongside RSeQC and MultiQC. | Methods / Bulk RNA-seq analysis |
 | featureCounts | Used featureCounts from Subread 2.0.1 to count deduplicated alignments against GENCODE v41 basic. | Methods / Bulk RNA-seq analysis |
 | GenomicRanges | Genomic-range containers and overlap operations in R. | Methods / CUT&RUN analysis |
-| GSVA | Per-sample gene-set activity scoring. | Methods / MED12 CAR activation scoring |
+| GSVA | Used GSVA 1.40.1 on a SummarizedExperiment of normalized public RNA-seq counts and a 797-gene activation signature, with a Poisson kernel and gene-set size limits of 10 and 6,000. | Methods / MED12 CAR activation scoring |
 | Harmony | Harmony corrected donor-associated variability after PCA of normalized RNA and antibody-derived tag data. | Methods / Perturb-seq analysis |
 | MACS | Called CXXC1 and MED12 ChIP-seq peaks with MACS2 2.2.6 callpeak at q-value 0.05 on pooled AAVS1-knockout donor BAMs; used input samples for CXXC1 background and MED12-knockout samples for high-confidence MED12 background. | Methods / ChIP–seq analysis |
 | MaxQuant | Mass-spectrometry proteomic identification and quantification. | Methods / Mass spectrometry |
@@ -3322,7 +3336,7 @@ Nature Genetics · 2024-11-22 · [DOI](https://doi.org/10.1038/s41588-024-01961-
 | Seurat | Single-cell QC, normalization, integration, clustering or annotation. | Methods / ST clustering analysis |
 | Space Ranger | Selected on-tissue spots from fluorescence images in Loupe, then used count for read alignment, expression quantification and preliminary clustering against GRCh38 and mm10. | Methods / Preprocessing gene expression data |
 | splitpipe | Processed single-cell reads with splitpipe before CellBender and per-experiment doublet detection. | Methods / Preprocessing gene expression data |
-| UCell | Rank-based single-cell gene-set scoring. | Methods / Co-expression network analysis in mouse ST |
+| UCell | Used AddModuleScore_UCell in UCell 2.2.0 for homeostatic microglial and disease-associated glial gene sets. The authors also correlated those signatures with mouse spatial co-expression module eigengenes. | Methods / Quantifying gene expression signatures of disease-relevant gene sets |
 | UMAP | Produced an exploratory low-dimensional representation of the measured profiles. | Methods / Initial snRNA-seq data analysis |
 
 XML SHA-256: `059ce76dfa2d2ef1d510a2364803cd1b61962a88aa5a5a0b66fe67de32ccd8e5`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -3348,6 +3362,7 @@ Nature Genetics · 2026-09-28 · [DOI](https://doi.org/10.1038/s41588-026-02774-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| GSVA | Figure 7c reports GSVA scores across 67 monocyte or macrophage conditions to compare their transcriptional profiles with two liver scar-associated macrophage signatures. | Results / OLR1+ SAMacs show pro-inflammatory interactions with mesenchyme |
 | LoupeR | Generated a Loupe-format file using LoupeR 1.1.4 alongside a separate ShinyCell application. | Methods / scRNA-seq analysis / Clustering, annotation and atlas construction |
 | Cell Ranger | Generated human feature-barcode matrices with Cell Ranger v7.0.0/GRCh38-2020-A, including liver-biopsy processing. Mouse CCl4 data used v3.0.2/mm10-3.0.0, whereas mouse BDL data used v7.0.0/mm10-2020-A. | Methods / scRNA-seq analysis / Human data processing, QC and integration |
 | edgeR | Count-based differential expression analysis. | Methods / Human liver bulk RNA-seq analysis |
@@ -4010,7 +4025,7 @@ Nature Genetics · 2026-09-08 · [DOI](https://doi.org/10.1038/s41588-026-02737-
 | clusterProfiler | Extended sexual-dimorphism GSEA to KEGG and WikiPathways with clusterProfiler 4.6.2 and DOSE 3.24.2, excluding mitochondrial, ribosomal and X/Y chromosome genes. | Methods / Sexual dimorphism analysis |
 | DOSE | Used DOSE together with clusterProfiler to extend sexual-dimorphism GSEA to KEGG and WikiPathways after excluding mitochondrial, ribosomal and X/Y chromosome genes. | Methods / Sexual dimorphism analysis |
 | GSEA | Ranked gene-set enrichment. | Methods / Sexual dimorphism analysis |
-| GSVA | Per-sample gene-set activity scoring. | Methods / Cholesterol balance analysis in bulk scRNA-seq and Visium data |
+| corto | The authors used corto::ssgsea 1.2.2 in 79 TCGA adrenocortical tumors and 1.2.4 in 274 GTEx adrenal samples. They scored progenitor, cell-cycle and two cholesterol gene sets and derived cholesterol balance by regressing the obtaining score on the consumption score. | Methods / Cholesterol balance analysis in bulk scRNA-seq and Visium data |
 | Harmony | Samples were merged, scaled and integrated within each sex group using Harmony 1.2.1. Fifteen corrected PCs were used for embedding and clustering. | Methods / Tissue-pattern identification in high-resolution spatial transcriptomics data |
 | Monocle | Constructed trajectories on selected transition regions with monocle3 1.3.3 learn_graph, varying ncenter across 130/140/150 and minimal_branch_len across 15/20, with close_loop=FALSE; ordered from a terminal node in the assumed transition direction. | Methods / Transition and velocity analysis |
 | Numbat | Single-cell copy-number inference. | Methods / Somatic CNV analysis |
@@ -4555,7 +4570,7 @@ Nature Genetics · 2026-08-14 · [DOI](https://doi.org/10.1038/s41588-026-02709-
 | sctransform | Used Seurat 5.2.1 SCTransform with mitochondrial-percent regression, then top-3000 residual features, 20 principal components and Harmony. | Methods / snRNA-seq of hNCs / snRNA-seq data preprocessing and annotation |
 | Seurat | Single-cell QC, normalization, integration, clustering or annotation. | Methods / Analysis of snRNA-seq datasets of human brains |
 | SoupX | Estimated ambient contamination with SoupX1.6.2 autoEstCont and corrected the count matrix with adjustCounts, using supplied raw matrices, filtered counts and clusters. | Methods / snRNA-seq of hNCs / snRNA-seq data preprocessing and annotation |
-| UCell | Rank-based single-cell gene-set scoring. | Methods / snRNA-seq of hNCs / Neuronal maturation score calculation |
+| UCell | Applied AddModuleScore_UCell to a 25-gene maturation signature with maxRank 1,500. Scores were averaged by donor and cell type. | Methods / snRNA-seq of hNCs / Neuronal maturation score calculation |
 | Ensembl VEP | Variant consequence annotation. | Methods / WES data |
 | cisTarget | Used pySCENIC0.12.1/GRNBoost2 on20000 sampled normalized/log-transformed nuclei with hg38_10kbp_up_10kbp_down_full_tx_v10 rankings and motifs-v10nr TF motifs from the cis-target database; then AUCell on the full dataset. | Methods / snRNA-seq of hNCs / Regulon analysis |
 
@@ -4942,7 +4957,7 @@ Nature Genetics · 2026-07-28 · [DOI](https://doi.org/10.1038/s41588-026-02673-
 | Loupe Browser | Extracted spot barcodes assigned to each 2-mm biopsy for pseudo-bulk comparison with the DNA samples. | Methods / Spatial transcriptomics |
 | DESeq2 | Used DESeq2 for bulk RNA-seq differential expression and ranked genes by descending log fold change for GSEA. | Methods / Bulk RNA sequencing |
 | dndscv | Applied dNdScv to independent-clone mutation counts using a custom GRCm39 reference whose trinucleotide substitution-consequence opportunities were restricted to the targeted genomic regions. | Methods / Quantifying selection using dN/dS |
-| GSVA | Per-sample gene-set activity scoring. | Methods / GSVA |
+| GSVA | Applied GSVA to SCT-normalized spot expression using mouse Hallmark gene sets with at least five members. The authors scaled pathway scores before comparing each neighborhood with the others. | Methods / GSVA |
 | Harmony | Harmony integrated individual slide objects into a merged Seurat representation before spatial clustering in the mouse colitis analysis. | Methods / Spatial transcriptomics |
 | sctransform | Applied SCTransform per Visium FFPE slide after SpaceRanger 3 processing, before Harmony and downstream clustering/markers. | Methods / Spatial transcriptomics |
 | Seurat | Single-cell QC, normalization, integration, clustering or annotation. | Methods / Spatial transcriptomics |

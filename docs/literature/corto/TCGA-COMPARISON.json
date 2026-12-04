@@ -1,0 +1,146 @@
+{
+  "paper": "P117",
+  "samples": 79,
+  "signatures": 4,
+  "features": 20530,
+  "minsize": 2,
+  "cohort_scale": true,
+  "native_jar_sha256": "4ac38c6c48891160d5f50b391989179c2654b1e47638f281ef97bef99c5e45a4",
+  "prepared_input_sha256": {
+    "xena-log2.tsv": "2316a4a7199f9b8a13ffbe043ba142fc72e9db7ee08e1cd14dc74f5482b1345f",
+    "signatures.gmt": "2f2717c4fcdf98c7960fca573a5fed138180108b21849789fdd8b9b6b95726cb",
+    "inverse-rsem.tsv": "edf8176968949176831ec438e058cc88d635c5e7b5316be58fb0dfb29105e5ec"
+  },
+  "source_metadata": "TCGA-PREPARATION.json",
+  "signatures_in_public_matrix": {
+    "Progenitors": {
+      "listed": 232,
+      "matched": 203
+    },
+    "CellCycle": {
+      "listed": 1042,
+      "matched": 933
+    },
+    "CholSource": {
+      "listed": 25,
+      "matched": 23
+    },
+    "CholConsum": {
+      "listed": 13,
+      "matched": 13
+    }
+  },
+  "results": {
+    "xena-log2": {
+      "original_releases": {
+        "1.2.2": {
+          "per_signature_max_abs_error": {
+            "Progenitors": 3.552713678800501e-14,
+            "CellCycle": 5.861977570020827e-14,
+            "CholSource": 5.329070518200751e-15,
+            "CholConsum": 4.884981308350689e-15
+          },
+          "original_sha256": "f5c4db1371d06bcb0903a74125b936d99bcb3f71dcaca0f79bd41a8dbd6796bd",
+          "compared_scores": 316
+        },
+        "1.2.4": {
+          "per_signature_max_abs_error": {
+            "Progenitors": 3.552713678800501e-14,
+            "CellCycle": 5.861977570020827e-14,
+            "CholSource": 5.329070518200751e-15,
+            "CholConsum": 4.884981308350689e-15
+          },
+          "original_sha256": "f5c4db1371d06bcb0903a74125b936d99bcb3f71dcaca0f79bd41a8dbd6796bd",
+          "compared_scores": 316
+        }
+      },
+      "ordered_samples_identical": true,
+      "native_sha256": "ca1feddf9d7d42c2b01453c3f8a4d158e163459339d02cc8f4287b1bd1ec37ef",
+      "sample_ids_sha256": "e1d624601338627c046b3af48a8fc851969f74f68f2688d02af9dbecfbad6b33",
+      "published_pearson_comparisons": {
+        "Progenitors/CellCycle": {
+          "observed": 0.925771933771273,
+          "published": 0.9497064,
+          "difference": -0.02393446622872697
+        },
+        "Progenitors/CholConsum": {
+          "observed": -0.15966447885484936,
+          "published": -0.05123802,
+          "difference": -0.10842645885484936
+        },
+        "Progenitors/CholSource": {
+          "observed": 0.27347759275297684,
+          "published": 0.3937397,
+          "difference": -0.12026210724702319
+        },
+        "CholConsum/CholSource": {
+          "observed": 0.5735793564295463,
+          "published": 0.6059088,
+          "difference": -0.03232944357045375
+        },
+        "Progenitors/CholScore": {
+          "observed": 0.44565444906114166,
+          "published": 0.5339623,
+          "difference": -0.08830785093885835
+        }
+      },
+      "all_five_match_reported_precision": false
+    },
+    "inverse-rsem": {
+      "original_releases": {
+        "1.2.2": {
+          "per_signature_max_abs_error": {
+            "Progenitors": 2.842170943040401e-14,
+            "CellCycle": 5.5067062021407764e-14,
+            "CholSource": 6.217248937900877e-15,
+            "CholConsum": 4.884981308350689e-15
+          },
+          "original_sha256": "5aa747c1aa218c38dcde58fe0e82c6cb5e5d1fbc0f73796e84621b5853f4afbe",
+          "compared_scores": 316
+        },
+        "1.2.4": {
+          "per_signature_max_abs_error": {
+            "Progenitors": 2.842170943040401e-14,
+            "CellCycle": 5.5067062021407764e-14,
+            "CholSource": 6.217248937900877e-15,
+            "CholConsum": 4.884981308350689e-15
+          },
+          "original_sha256": "5aa747c1aa218c38dcde58fe0e82c6cb5e5d1fbc0f73796e84621b5853f4afbe",
+          "compared_scores": 316
+        }
+      },
+      "ordered_samples_identical": true,
+      "native_sha256": "8798784ab2b75da66c25c903a093b77f1c7bdc9018b3a82eda24316f95dd10a4",
+      "sample_ids_sha256": "e1d624601338627c046b3af48a8fc851969f74f68f2688d02af9dbecfbad6b33",
+      "published_pearson_comparisons": {
+        "Progenitors/CellCycle": {
+          "observed": 0.9253404336139425,
+          "published": 0.9497064,
+          "difference": -0.02436596638605748
+        },
+        "Progenitors/CholConsum": {
+          "observed": -0.24643849071691612,
+          "published": -0.05123802,
+          "difference": -0.19520047071691612
+        },
+        "Progenitors/CholSource": {
+          "observed": 0.24583585698468235,
+          "published": 0.3937397,
+          "difference": -0.14790384301531767
+        },
+        "CholConsum/CholSource": {
+          "observed": 0.5329905565851775,
+          "published": 0.6059088,
+          "difference": -0.07291824341482256
+        },
+        "Progenitors/CholScore": {
+          "observed": 0.4457815856509409,
+          "published": 0.5339623,
+          "difference": -0.08818071434905911
+        }
+      },
+      "all_five_match_reported_precision": false
+    }
+  },
+  "interpretation": "Both original implementations and the Java scorer ran on identical ordered inputs. Differences from the authors' five correlations are retained for each scale. The source archive lacks their intermediate tumor expression matrix and the exact preprocessing remains unresolved."
+}

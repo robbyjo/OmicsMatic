@@ -10,4 +10,7 @@ public final class RSourceColumnSum {
     public RSourceColumnSum() { }
     public void add(double value){delegate.add(value);}
     public double value(){return delegate.value();}
+
+    /** Divide the extended-precision sum before rounding the mean to binary64, as in R's colMeans. */
+    public double mean(int count) { return delegate.mean(count); }
 }

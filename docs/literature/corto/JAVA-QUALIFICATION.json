@@ -1,0 +1,63 @@
+{
+  "scope": "Native unweighted corto::ssgsea named gene-set scoring, including optional cohort gene standardization.",
+  "executable": {
+    "version": "0.4.1",
+    "bytes": 248398752,
+    "sha256": "4ac38c6c48891160d5f50b391989179c2654b1e47638f281ef97bef99c5e45a4",
+    "linux_full_readback_sha256": "4ac38c6c48891160d5f50b391989179c2654b1e47638f281ef97bef99c5e45a4"
+  },
+  "framework": "JUnit 5 via the project's Gradle wrapper. Local Windows build using test and executableJar.",
+  "test_suites": [
+    {
+      "suite": "org.jlinalg.cli.CortoSsgseaCliTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "countsDuplicateFeatureRowsAfterUniqueMembershipMinimum()",
+        "matchesOriginalRForNearlyTiedThreeSampleCohort()",
+        "preservesOriginalDropAndMatrixDimensionFailures()",
+        "preservesMissingAndInfiniteRanksAndEmptyMatchedGroup()",
+        "reproducesScaledAndUnscaledCohortsAndRankTies()"
+      ]
+    },
+    {
+      "suite": "org.jlinalg.cli.SignatureScoreCliTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "org.jlinalg.enrichment.SignatureScoresTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "org.jlinalg.settest.RLongDoubleSumTest",
+      "tests": 192,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "tests_total": 201,
+  "source_sha256": {
+    "src/main/java/org/jlinalg/enrichment/CortoSsgsea.java": "d8278e986cb96ef19f62b799e2f58810e57b6e716d8e51c2d7b0b0b475433583",
+    "src/main/java/org/jlinalg/cli/CortoSsgseaCli.java": "8a0acf9e2d27654cd1ea2d73e1d835fcfc44d7e114e8f4c1a275ac0299163e53",
+    "src/main/java/org/jlinalg/cli/SignatureScoreCli.java": "59a7af4caeff7ee1e6418719c2df63f6d463f815b6e8bd92a2c51c5c8f34d533",
+    "src/main/java/org/jlinalg/settest/RSourceColumnSum.java": "1a5d22ed7fbb7e1e47cb8dc99c282522adafa6ae7e7fdc9b764266cdd475c28f",
+    "src/test/java/org/jlinalg/cli/CortoSsgseaCliTest.java": "69499f0f2ba4c41d489ad9e0fa19304cdd83713c6453daf3788b4ce11c5f6002"
+  },
+  "source_hash_basis": "Exact working copy bytes at qualification time.",
+  "prior_issue": {
+    "superseded_jar_sha256": "f148455cd80849222277ed691f8fa1240e1d31ca4703d8fdde8b65f2d64a3002",
+    "fixture": "near-tied-across-cohort-scale-3 in tools/literature/corto/qualify_ssgsea.py",
+    "finding": "Rounding the gene sum to binary64 before dividing changed 13 of 54 gene means by one binary64 unit. The first compared group score was -0.0964852711943627 instead of the R score -0.18816291417378855.",
+    "correction": "Reuse the existing RLongDoubleSum implementation through RSourceColumnSum.mean(int). Preserve R's 64-significand-bit add and divide before conversion to binary64. Source profile is the measured x86 R runtime."
+  },
+  "controls": "SCORING-CONTROLS.json"
+}

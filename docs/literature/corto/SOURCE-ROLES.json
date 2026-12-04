@@ -1,0 +1,180 @@
+{
+  "checked_papers": 250,
+  "roles": {
+    "gsva": {
+      "P020": {
+        "role": "Single-sample pathway activity in breast tumor specimens",
+        "use_summary": "Estimated single-sample pathway activities with GSVA, compared paired post- and pretreatment tumors with Wilcoxon tests, and correlated glucocorticoid-receptor and Hallmark signatures across samples.",
+        "scope": "The authors identify GSVA without specifying its package version or kernel. They also run a separate ranked-list GSEA with clusterProfiler.",
+        "version_reported": null,
+        "primary_paragraph_index": 35,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 35,
+            "section": "Methods / RNA-seq analyses",
+            "paragraph_sha256": "94d387bc55a72ef306a33a08e4442c2ac0aebf21bc4189f396c77956275ad8e4",
+            "matched_text": "GSVA"
+          }
+        ],
+        "pmcid": "PMC12823405",
+        "doi": "10.1038/s41586-025-09869-0",
+        "xml_sha256": "a49fb2508352ef4d9c68d4f91f317ce500811d59680d824c9ce5b602219becc4"
+      },
+      "P032": {
+        "role": "Scoring a T-cell activation signature",
+        "use_summary": "Used GSVA 1.40.1 on a SummarizedExperiment of normalized public RNA-seq counts and a 797-gene activation signature, with a Poisson kernel and gene-set size limits of 10 and 6,000.",
+        "scope": "The named gsva function and Poisson kernel differ from the raw ssGSEA walk available in the original signature-score command.",
+        "version_reported": "1.40.1",
+        "primary_paragraph_index": 56,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 56,
+            "section": "Methods / MED12 CAR activation scoring",
+            "paragraph_sha256": "e15c2e914e8ed16d6546c345fb35deaa7008091d0927a9ed21fe14e90ab629d7",
+            "matched_text": "GSVA"
+          }
+        ],
+        "pmcid": "PMC11754113",
+        "doi": "10.1038/s41586-024-08314-y",
+        "xml_sha256": "b69e9f3d24233ed51dabe954b63664dcbf8e15e7af5d419babb0018173e1ecb6"
+      },
+      "P087": {
+        "role": "Comparing macrophage expression signatures across conditions",
+        "use_summary": "Figure 7c reports GSVA scores across 67 monocyte or macrophage conditions to compare their transcriptional profiles with two liver scar-associated macrophage signatures.",
+        "scope": "The figure identifies the method. The package release, kernel and complete numeric scores are unspecified.",
+        "version_reported": null,
+        "primary_paragraph_index": 29,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 29,
+            "section": "Results / OLR1+ SAMacs show pro-inflammatory interactions with mesenchyme",
+            "paragraph_sha256": "61a2f662bf966f017bd40dff7e6b863c6b4c793f88a32f2cd3e16b315d0fd782",
+            "matched_text": "GSVA"
+          }
+        ],
+        "pmcid": "PMC13649586",
+        "doi": "10.1038/s41588-026-02774-w",
+        "xml_sha256": "d647fee1d2623c8d4c58ec1d36b7116037e311add277e5f5a258a1ed2a502593"
+      },
+      "P165": {
+        "role": "Pathway variation in epithelial-rich and tumor spatial neighborhoods",
+        "use_summary": "Applied GSVA to SCT-normalized spot expression using mouse Hallmark gene sets with at least five members. The authors scaled pathway scores before comparing each neighborhood with the others.",
+        "scope": "The authors exclude genes expressed in at most one spot. The package version and scoring kernel are unspecified.",
+        "version_reported": null,
+        "primary_paragraph_index": 57,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 14,
+            "section": "Results / Biological pathways separating epithelial and tumor neighborhoods",
+            "paragraph_sha256": "3b56a2ccb3d3dbbc4400eaa29284b2eebd239b222dfd1838296dfeafff66ec8f",
+            "matched_text": "GSVA"
+          },
+          {
+            "paragraph_index": 57,
+            "section": "Methods / GSVA",
+            "paragraph_sha256": "1cbfade64022331db7b021d099ae38c0a762099c06fd618ca937d4bd98b1452a",
+            "matched_text": "GSVA"
+          }
+        ],
+        "pmcid": "PMC13447109",
+        "doi": "10.1038/s41588-026-02673-0",
+        "xml_sha256": "386edeb2a738e47e95aac498040d22bc7ce1b5ae2c0b6e3f151d81aede695a1b"
+      }
+    },
+    "ucell": {
+      "P018": {
+        "role": "Oligodendrocyte-lineage signature scoring",
+        "use_summary": "Used UCell 2.8.0 to score myelin and lipid-metabolism gene sets in mouse single-nucleus data, followed by Wilcoxon tests and Holm correction for the signature comparisons.",
+        "scope": "UCell provides the module scores. The inferential comparisons and correction are separate downstream analyses.",
+        "version_reported": "2.8.0",
+        "primary_paragraph_index": 57,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 23,
+            "section": "snRNA-seq identifies cell targets of CCN1",
+            "paragraph_sha256": "0a43e76e61e650fbc59c640d734eb50bb5e2cd63bc924fc6fe2d3c71e41e0402",
+            "matched_text": "UCell"
+          },
+          {
+            "paragraph_index": 57,
+            "section": "Methods / Single-nucleus RNA sequencing / Gene signatures",
+            "paragraph_sha256": "bc5d1fcee02e81fdd62defe13866ccc157f5d58a820bbd34c9a4efa5a9115395",
+            "matched_text": "UCell"
+          }
+        ],
+        "pmcid": "PMC12823447",
+        "doi": "10.1038/s41586-025-09770-w",
+        "xml_sha256": "481dd1887424526f042a1651da067eb836e52d1a90ac370277b468a13acc6e9b"
+      },
+      "P085": {
+        "role": "Scoring disease-relevant glial signatures",
+        "use_summary": "Used AddModuleScore_UCell in UCell 2.2.0 for homeostatic microglial and disease-associated glial gene sets. The authors also correlated those signatures with mouse spatial co-expression module eigengenes.",
+        "scope": "The native scorer documents the later positive-signature normalization. This study used the earlier 2.2.0 release.",
+        "version_reported": "2.2.0",
+        "primary_paragraph_index": 53,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 45,
+            "section": "Methods / Co-expression network analysis in mouse ST",
+            "paragraph_sha256": "fee7e6c64059c32eed860cd5c54818bb6547bbc07b9185bcc3ff5171b2120a80",
+            "matched_text": "UCell"
+          },
+          {
+            "paragraph_index": 53,
+            "section": "Methods / Quantifying gene expression signatures of disease-relevant gene sets",
+            "paragraph_sha256": "41e254204767f92fcbea49f1228655a598a3266c2e16557c702909769daf2254",
+            "matched_text": "UCell"
+          }
+        ],
+        "pmcid": "PMC11631771",
+        "doi": "10.1038/s41588-024-01961-x",
+        "xml_sha256": "059ce76dfa2d2ef1d510a2364803cd1b61962a88aa5a5a0b66fe67de32ccd8e5"
+      },
+      "P145": {
+        "role": "Cell-level neuronal maturation scoring",
+        "use_summary": "Applied AddModuleScore_UCell to a 25-gene maturation signature with maxRank 1,500. Scores were averaged by donor and cell type.",
+        "scope": "The authors specify the function and rank ceiling. They do not identify the package version.",
+        "version_reported": null,
+        "primary_paragraph_index": 51,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 51,
+            "section": "Methods / snRNA-seq of hNCs / Neuronal maturation score calculation",
+            "paragraph_sha256": "6d971d5f175b13ec20a34b60854de6cd85ff92a9b9f3b56f7b0200ea92719038",
+            "matched_text": "UCell"
+          }
+        ],
+        "pmcid": "PMC13553309",
+        "doi": "10.1038/s41588-026-02709-5",
+        "xml_sha256": "9fdbbf6616ee60cf8d1b808afb0ab48d16a2e156eb5d9dbdd8602fd405fc3b46"
+      }
+    },
+    "corto": {
+      "P117": {
+        "role": "Adrenal bulk expression signature scoring",
+        "use_summary": "The authors used corto::ssgsea 1.2.2 in 79 TCGA adrenocortical tumors and 1.2.4 in 274 GTEx adrenal samples. They scored progenitor, cell-cycle and two cholesterol gene sets and derived cholesterol balance by regressing the obtaining score on the consumption score.",
+        "scope": "Both released notebooks use minsize=2. The paper assigns a separate Seurat AddModuleScore step to the single-cell or spatial analyses. The bulk ssGSEA function belongs to corto.",
+        "version_reported": "1.2.2 (TCGA-ACC); 1.2.4 (GTEx)",
+        "primary_paragraph_index": 64,
+        "named_paragraphs": [
+          {
+            "paragraph_index": 64,
+            "section": "Methods / Cholesterol balance analysis in bulk scRNA-seq and Visium data",
+            "paragraph_sha256": "34ae3bf077094b91f362be6c6856c9110d21e517803d02ffabed358892cbc2d1",
+            "matched_text": "corto"
+          },
+          {
+            "paragraph_index": 65,
+            "section": "Methods / Cholesterol balance analysis in bulk scRNA-seq and Visium data",
+            "paragraph_sha256": "feafef3deebded988a12b73ae35989e8b39cc0a83bed942d9739f326df3d4ed8",
+            "matched_text": "corto"
+          }
+        ],
+        "pmcid": "PMC13553300",
+        "doi": "10.1038/s41588-026-02737-1",
+        "xml_sha256": "e4853ce47676f59ccb1964304954bffadbc36e267dfb8fcb54030f8de728b91a"
+      }
+    }
+  },
+  "attribution_change": "Move P117 from GSVA to corto. Its two explicit calls to ssGSEA name a different R package. Add the missing GSVA observation in the P087 Figure 7c caption."
+}

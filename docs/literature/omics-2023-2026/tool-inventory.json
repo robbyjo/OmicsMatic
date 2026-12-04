@@ -30476,22 +30476,24 @@
   {
     "id": "gsva",
     "name": "GSVA",
-    "pattern": "(?<![A-Za-z0-9_])(?:GSVA|ssGSEA)(?![A-Za-z0-9_])",
+    "pattern": "(?<![A-Za-z0-9_])gsva(?![A-Za-z0-9_])",
     "role": "Per-sample gene-set activity scoring",
     "current_coverage": "missing",
     "existing_source": null,
-    "coverage_note": "No equivalent workflow identified in the current source inventory.",
+    "coverage_note": "Existing Java raw ssGSEA integrated-walk scoring. The reviewed papers report GSVA pathway analysis, including a Poisson kernel in P032; these kernel workflows still require separate qualification.",
     "paper_count": 4,
     "papers": [
       "P020",
       "P032",
-      "P117",
+      "P087",
       "P165"
     ],
     "implementation_status": "native-subset-validated",
     "implementation_source": "src/main/java/org/jlinalg/enrichment/SignatureScores.java",
-    "implementation_scope": "Raw ssGSEA only; kernel GSVA and across-dataset normalization remain open",
-    "validation_note": "New native subset has reference/property/CLI tests; complete upstream software parity is not claimed."
+    "implementation_scope": "Existing Java raw ssGSEA integrated-walk scoring. The reviewed papers report GSVA pathway analysis, including a Poisson kernel in P032; these kernel workflows still require separate qualification.",
+    "validation_note": "New native subset has reference/property/CLI tests; complete upstream software parity is not claimed.",
+    "source_roles_reviewed": 4,
+    "source_role_qualification": "docs/literature/corto/SOURCE-ROLES.json"
   },
   {
     "id": "flashpca",
@@ -33663,7 +33665,9 @@
     "implementation_status": "native-subset-validated",
     "implementation_source": "src/main/java/org/jlinalg/enrichment/SignatureScores.java",
     "implementation_scope": "Positive UCell signatures; no negative suffixes or smoothing",
-    "validation_note": "New native subset has reference/property/CLI tests; complete upstream software parity is not claimed."
+    "validation_note": "New native subset has reference/property/CLI tests; complete upstream software parity is not claimed.",
+    "source_roles_reviewed": 3,
+    "source_role_qualification": "docs/literature/corto/SOURCE-ROLES.json"
   },
   {
     "id": "mungesumstats",
@@ -44724,5 +44728,29 @@
     "new_native_family_credit": 1,
     "new_upstream_family_credit": 0,
     "current_qualification": "docs/literature/crumblr/QUALIFICATION.json"
+  },
+  {
+    "id": "corto",
+    "name": "corto",
+    "pattern": "(?<![A-Za-z0-9_])corto(?![A-Za-z0-9_])",
+    "role": "Single-sample rank enrichment in bulk expression",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/enrichment/CortoSsgsea.java",
+    "coverage_note": "Native unweighted corto 1.2.2/1.2.4 ssGSEA with cohort gene scaling, average ranks, inverse-normal scores and minimum measured signature size.",
+    "paper_count": 1,
+    "papers": [
+      "P117"
+    ],
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/enrichment/CortoSsgsea.java",
+    "implementation_scope": "Native unweighted corto 1.2.2/1.2.4 ssGSEA with cohort gene scaling, average ranks, inverse-normal scores and minimum measured signature size.",
+    "current_qualification": "docs/literature/corto/QUALIFICATION.json",
+    "current_documentation": "docs/corto-ssgsea.md",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "whole_tool_qualified": false,
+    "whole_paper_reproduced": false,
+    "source_roles_reviewed": 1,
+    "source_role_qualification": "docs/literature/corto/SOURCE-ROLES.json"
   }
 ]

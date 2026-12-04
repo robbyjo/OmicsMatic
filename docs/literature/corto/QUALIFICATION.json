@@ -1,0 +1,50 @@
+{
+  "paper": "P117",
+  "study_doi": "10.1038/s41588-026-02737-1",
+  "operation": "signature-score --method corto-ssgsea",
+  "release_versions": [
+    "1.2.2",
+    "1.2.4"
+  ],
+  "native_and_original_passed": true,
+  "complete_tcga_tumors": 79,
+  "complete_gtex_samples": 274,
+  "unique_gtex_donors": 268,
+  "qualified_native_jar_sha256": "4ac38c6c48891160d5f50b391989179c2654b1e47638f281ef97bef99c5e45a4",
+  "tcga_published_five_correlations_matched": false,
+  "tcga": {
+    "xena-log2": {
+      "scores_per_release": 316,
+      "maximum_absolute_difference": {
+        "1.2.2": 5.861977570020827e-14,
+        "1.2.4": 5.861977570020827e-14
+      },
+      "historical_pearson_matches_of_five": 0
+    },
+    "inverse-rsem": {
+      "scores_per_release": 316,
+      "maximum_absolute_difference": {
+        "1.2.2": 5.5067062021407764e-14,
+        "1.2.4": 5.5067062021407764e-14
+      },
+      "historical_pearson_matches_of_five": 0
+    }
+  },
+  "tcga_historical_limit": "Both original implementations and the Java scorer ran on identical ordered inputs. Differences from the authors' five correlations are retained for each scale. The source archive lacks their intermediate tumor expression matrix and the exact preprocessing remains unresolved.",
+  "gtex_scores_per_release": 548,
+  "gtex_maximum_absolute_difference": 8.881784197001252e-16,
+  "gtex_historical_display_checks_passed_per_calculation": 29,
+  "gtex_historical_limit": "The deposited GTEx notebook reports summary statistics and plots for these models. The complete score comparisons use the regenerated original R results.",
+  "scope": "Cohort-scaled unweighted named gene-set scoring against original corto on both human study inputs. The GTEx analysis uses samples as the statistical units.",
+  "evidence_sha256": {
+    "SOURCE-ROLES.json": "953dc1901988d9e558a9c659f35dbf07a4a83db35343566cccdbd09c5c36b446",
+    "JAVA-QUALIFICATION.json": "4e7ecce6662cdb72fd05dd0b20d5c9d36cee207926ae9e2168c137800ed60710",
+    "SCORING-CONTROLS.json": "3f188f4cb3b43a9eb29ec1b4ff379a7769d5da0332fd6de9ee04989f526cf675",
+    "TCGA-COMPARISON.json": "c93356da109a517aa7e3f48aa3c1f8d76d48575408e63529e4250fcfce9feeab",
+    "TCGA-PREPARATION.json": "0da18971fa16fe20693b95d718b5f7dd2f99a2432bf142247808234595f1be65",
+    "TCGA-REFERENCE-GCS.json": "9e9f5361e914d1f2d6aba5fcd3cdac085aea819c44e415fa12e80082c8182be7",
+    "TCGA-SOURCE-LOCK.json": "c8366b6811c153e7eccde303b6c6983b36403989b91677874f61734087249cbd",
+    "GTEX-REFERENCES-GCS.json": "088d6b3ec4737d3aa137913ca6c1f22604ec4749c971cbeda27604b9cc51c81f",
+    "GTEX-STUDY.json": "6d6e5f3bc57c2095db7c9e33e678a7600d227c76248e2a54d6b0a4a2a0d6d9da"
+  }
+}

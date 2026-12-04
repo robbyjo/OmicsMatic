@@ -2,6 +2,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later */
 package org.jlinalg.cli;
 
+import java.io.IOException;
 import java.io.PrintStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -23,10 +24,13 @@ final class SignatureScoreCli {
         if (Arrays.asList(arguments).contains("--help")) { output.println(help()); return 0; }
         try {
             Map<String, String> options = options(arguments, Set.of("matrix", "gene-sets", "method",
-                "max-rank", "alpha", "missing", "out"));
+                "max-rank", "alpha", "missing", "min-size", "cohort-scale", "out"));
             String method = required(options, "method");
+            if (method.equals("corto-ssgsea")) return CortoSsgseaCli.run(options, output, error);
+            if (options.containsKey("cohort-scale") || options.containsKey("min-size"))
+                throw new IllegalArgumentException("--cohort-scale and --min-size apply only to corto-ssgsea");
             if (!Set.of("ucell", "aucell", "ssgsea").contains(method))
-                throw new IllegalArgumentException("--method must be ucell, aucell or ssgsea");
+                throw new IllegalArgumentException("--method must be ucell, aucell, ssgsea or corto-ssgsea");
             if (method.equals("ssgsea") && options.containsKey("max-rank")
                     || !method.equals("ssgsea") && options.containsKey("alpha"))
                 throw new IllegalArgumentException("--alpha applies to ssgsea; --max-rank applies to ucell/aucell");
@@ -36,7 +40,7 @@ final class SignatureScoreCli {
                 throw new IllegalArgumentException("--missing supports error|skip; impute is UCell-only");
             transaction(options, "signature-score-" + method, (directory, manifest) -> {
                 Path matrix = Path.of(required(options, "matrix"));
-                Map<String, List<String>> sets = readSets(Path.of(required(options, "gene-sets")));
+                Map<String, List<String>> sets = readSets(Path.of(required(options, "gene-sets")), false);
                 try (var reader = Files.newBufferedReader(matrix);
                      var writer = Files.newBufferedWriter(directory.resolve("scores.tsv"))) {
                     String line = reader.readLine();
@@ -118,17 +122,17 @@ final class SignatureScoreCli {
         } catch (Exception failure) { error.println("jlinalg: " + failure.getMessage()); return 2; }
     }
 
-    private static Map<String, List<String>> readSets(Path path) throws Exception {
+    static Map<String, List<String>> readSets(Path path, boolean allowRepeatedMembers) throws IOException {
         Map<String, List<String>> result = new LinkedHashMap<>();
         int total = 0;
         try (var reader = Files.newBufferedReader(path)) {
             for (String line; (line = reader.readLine()) != null;) {
                 String[] fields = line.split("\t", -1);
-                if (fields.length < 3 || fields[0].isBlank()) throw new IllegalArgumentException("GMT needs name, description, genes");
+                if (fields.length < (allowRepeatedMembers ? 2 : 3) || fields[0].isBlank()) throw new IllegalArgumentException("GMT needs name, description, genes");
                 Set<String> seen = new HashSet<>();
                 List<String> genes = new ArrayList<>();
                 for (int i = 2; i < fields.length; i++) {
-                    if (fields[i].isBlank() || !seen.add(fields[i])) throw new IllegalArgumentException("Blank or duplicate GMT gene");
+                    if (fields[i].isBlank() || !allowRepeatedMembers && !seen.add(fields[i])) throw new IllegalArgumentException("Blank or duplicate GMT gene");
                     genes.add(fields[i]);
                     if (++total > 10_000_000) throw new IllegalArgumentException("GMT gene bound exceeded");
                 }
@@ -141,14 +145,19 @@ final class SignatureScoreCli {
 
     static String help() {
         return """
-            signature-score --method ucell|aucell|ssgsea --matrix expression.tsv --gene-sets signatures.gmt --out NEW_DIR
+            signature-score --method ucell|aucell|ssgsea|corto-ssgsea --matrix expression.tsv --gene-sets signatures.gmt --out NEW_DIR
               [--missing error|skip|impute] [--max-rank N] [--alpha 0.25]
-            Matrix: sample_id, then measured feature columns (tab separated, finite numeric values).
-            GMT: signature name, description, then unique genes; exact feature ID matching.
+            Matrix: sample_id, then measured feature columns (tab separated).
+            GMT: signature name, description, then gene identifiers; exact feature ID matching.
             UCell: positive signatures, average ranks, cutoff <= features, signature size <= cutoff.
             AUCell: exclusive cutoff; ties resolve in input feature order, unlike R's random ties.
             ssGSEA: raw integrated-walk score; alpha in [0,10]; no across-dataset normalization.
-            Missing genes default to error; skip omits them; UCell-only impute assigns cutoff rank.
+            UCell, AUCell and integrated-walk ssGSEA require finite expression and unique GMT members.
+            For these methods missing genes default to error; skip omits them; UCell-only impute assigns cutoff rank.
+            corto-ssgsea: corto 1.2.2/1.2.4 cohort gene scaling, per-sample rank-normal transform and group scores.
+            Use --cohort-scale true|false (default true) and --min-size N (default 10 unique measured genes).
+            Its sample-by-gene TSV (optionally .gz) accepts NA, NaN and infinities; repeated members count once.
+            Unmatched genes and groups below the minimum appear in unmatched.tsv and coverage.tsv.
             Output: scores.tsv, coverage.tsv, manifest.yaml with hashes and algorithm scope.
             """;
     }
