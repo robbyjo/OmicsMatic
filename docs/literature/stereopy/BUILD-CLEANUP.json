@@ -1,0 +1,96 @@
+{
+  "feature": "Stereopy Java and adapter build",
+  "status": "completed",
+  "scope": "D:\\projects\\JLinAlg\\build\\fu-1\\build\\stereopy-validation",
+  "preflight_date_utc": "2026-12-04",
+  "preflight_files": 14222,
+  "preflight_logical_bytes": 744763707,
+  "top_level_entries": [
+    "adrenal-excerpt.gem.gz",
+    "cache",
+    "final-real-gem40",
+    "final-real-gem40.config.yaml",
+    "isolated.gradle",
+    "output",
+    "package.log",
+    "qualification-both-guards.log",
+    "qualification-combined.log",
+    "qualification-final.log",
+    "qualification-guarded.log",
+    "qualification-release.log",
+    "qualification.log",
+    "real-gem40"
+  ],
+  "primary_package_sha256": "896d5ab82b1510cbe2e581dee94fee13440ea5173a19947b34611d7c180a09f0",
+  "retained": [
+    "Published implementation, tests, license, validation programs, and JAVA-QUALIFICATION.json.",
+    "Shared dependency cache, protected qualified binaries, unrelated working trees, user changes and credentials.",
+    "Complete original public adrenal tissue GEM. Generation-pinned restore information is in ADRENAL-REFERENCE-GCS.json."
+  ],
+  "reference": {
+    "uri": "gs://fhs-data/joehanes/omicsmatic/references/stereopy/adrenal-study-v1/GSM8874478.tissue.gem.gz",
+    "generation": "1796409326332852",
+    "sha256": "22d04eb93edab214f5d81dcc77fe15619cf3477dd5d495d4bad0d0c7804576c6",
+    "source": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8874nnn/GSM8874478/suppl/GSM8874478_Human_adult_adrenal_StereoSeq_Male_40_years_tissue.gem.gz"
+  },
+  "restore": "Restore the complete tissue GEM from the named GCS generation. For the excerpt, preserve comments and header before the first 4,096 data rows. Rebuild using gradlew.bat test --tests org.jlinalg.cli.StereopyCliTest executableJar with JDK 21.",
+  "published_commit": "9ac9a0410285501e215e2ea9b6e6014102ad7343",
+  "completed_utc": "2026-12-04T19:16:32.8086847Z",
+  "windows": {
+    "removed": [
+      {
+        "path": "D:\\projects\\JLinAlg\\build\\fu-1\\build\\stereopy-validation",
+        "regular_files": 14222,
+        "logical_bytes": 744763707.0,
+        "available_before_bytes": 3565704224768,
+        "available_after_bytes": 3566478544896,
+        "observed_change_bytes": 774320128
+      }
+    ],
+    "free_before_bytes": 3565704232960,
+    "free_after_bytes": 3566478544896,
+    "free_change_bytes": 774311936,
+    "preservation": {
+      "main_before": {
+        "head": "653afaa99f6a64b59206791aea20592a89e90729",
+        "tracked_status_count": 46,
+        "diff_sha256": "9c4f1529ac39c1aeaa6ad10c50cddc2cf66bc45f6a82adb28b0c076ebaf3d342",
+        "untracked_path_count": 264,
+        "untracked_paths_sha256": "1a2be442cdec12d5c63d2548ccc68ee8f89f54f192e39ad34302477e982054d5"
+      },
+      "main_after": {
+        "head": "653afaa99f6a64b59206791aea20592a89e90729",
+        "tracked_status_count": 46,
+        "diff_sha256": "9c4f1529ac39c1aeaa6ad10c50cddc2cf66bc45f6a82adb28b0c076ebaf3d342",
+        "untracked_path_count": 264,
+        "untracked_paths_sha256": "1a2be442cdec12d5c63d2548ccc68ee8f89f54f192e39ad34302477e982054d5"
+      },
+      "isolated_before": {
+        "head": "9ac9a0410285501e215e2ea9b6e6014102ad7343",
+        "tracked_status_count": 1,
+        "diff_sha256": "a6d818571dc4b053bb79eece6063881df49ddfdaab82ee04c1b1c6d3e583ca49",
+        "untracked_path_count": 6,
+        "untracked_paths_sha256": "6a3690f336c56349eb915c9cd94dd8941e78b64b986b85ac917ecc436fe80472"
+      },
+      "isolated_after": {
+        "head": "9ac9a0410285501e215e2ea9b6e6014102ad7343",
+        "tracked_status_count": 1,
+        "diff_sha256": "a6d818571dc4b053bb79eece6063881df49ddfdaab82ee04c1b1c6d3e583ca49",
+        "untracked_path_count": 6,
+        "untracked_paths_sha256": "6a3690f336c56349eb915c9cd94dd8941e78b64b986b85ac917ecc436fe80472"
+      },
+      "git_worktree_count": 7,
+      "worktrees_unchanged": true,
+      "qualified_jar_sha256": "779c429e313e195c11445ecae01be8c2a04c094d5d28e277b0ef089705634471",
+      "qualified_jar_unchanged": true,
+      "outer_tracked_content_and_untracked_paths_unchanged": true,
+      "isolated_tracked_content_and_untracked_paths_unchanged": true
+    },
+    "checks": [
+      "The resolved path was exactly the named child of the feature build directory; checked ancestors and every entry for reparse points.",
+      "Each tree was ignored, held no tracked files, Git metadata or nested worktrees. Both checkouts had no merge in progress.",
+      "No external command line using named targets; each file exclusively opened, hashed twice, and checked for stable file identity, size and timestamp.",
+      "The removed build root was verified absent."
+    ]
+  }
+}

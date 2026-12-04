@@ -1,3 +1,17 @@
+# Stereopy spatial expression conversion
+
+250 papers · 267 validated tool families (54 native, 213 upstream) · 2,683 reviewed observations · 139 pending observations · 194 missing labels.
+
+Stereopy GEF and GEM conversion to AnnData, native Java binning of count-based tissue GEM under the 1.1.0 default rules, and H5AD-to-Seurat conversion with the upstream R script.
+
+**Warnings and required actions**
+
+Select the matching Stereopy and GEFpy versions and inspect WARNINGS.md on a failed or skipped run. Craniofacial bin-30 replay requires the original tissue GEF. The adrenal GEO deposit supplies molecule counts for tissue binning and separate segmented-cell H5ADs.
+
+[Command and comparison results](../../stereopy.md)
+
+---
+
 # Spatial GWAS Cauchy combination with gsMap
 
 250 papers · 266 validated tool families (54 native, 212 upstream) · 2,683 reviewed observations · 139 pending observations · 195 missing labels.

@@ -1,3 +1,17 @@
+# Stereopy spatial expression conversion
+
+250 papers · 267 validated tool families (54 native, 213 upstream) · 2,683 reviewed observations · 139 pending observations · 194 missing labels.
+
+Stereopy GEF and GEM conversion to AnnData, native Java binning of count-based tissue GEM under the 1.1.0 default rules, and H5AD-to-Seurat conversion with the upstream R script.
+
+**Warnings and required actions**
+
+Select the matching Stereopy and GEFpy versions and inspect WARNINGS.md on a failed or skipped run. Craniofacial bin-30 replay requires the original tissue GEF. The adrenal GEO deposit supplies molecule counts for tissue binning and separate segmented-cell H5ADs.
+
+[Command and comparison results](../../stereopy.md)
+
+---
+
 # Spatial GWAS Cauchy combination with gsMap
 
 250 papers · 266 validated tool families (54 native, 212 upstream) · 2,683 reviewed observations · 139 pending observations · 195 missing labels.
@@ -3482,7 +3496,7 @@ Nature Genetics · 2026-09-24 · [DOI](https://doi.org/10.1038/s41588-026-02748-
 | Palantir | Used Palantir to obtain a multiscale diffusion space after PCA of the count-matrix subset containing1,500 highly variable genes, then generated an embedding from that space. The described principal trees and cell pseudotime were fitted downstream with scFates. | Methods / Developmental trajectory inference from scRNA-seq data |
 | scFates | Fitted scFates tl.tree SimplePPT trees in two stages: a200-node tree on harmonized nose/jaw UMAP space with method=ppt,sigma=0.5,lambda=100 and Euclidean distance, and a3,000-node tree for each sample on diffusion space with sigma=0.0005,lambda=200 and Euclidean distance. Pseudotime was obtained as tree distance from selected roots and projected to cells through the soft cell-to-node assignment matrix R. | Methods / Developmental trajectory inference from scRNA-seq data |
 | SAW | Processed Stereo-seq reads with the SAW pipeline for mapping, expression counting and cell segmentation. Stereopy conversion to h5ad, CellTypist label transfer and COMMOT communication inference were performed as subsequent, distinct stages. | Methods / Visium and Stereo-seq sample preparation and data analysis |
-| Stereopy | Used Stereopy0.12.1 to convert the SAW-processed Stereo-seq data to h5ad before CellTypist1.6.3 label transfer and COMMOT signaling analysis. | Methods / Visium and Stereo-seq sample preparation and data analysis |
+| Stereopy | After SAW mapping, counting and segmentation, the authors used Stereopy to convert facial Stereo-seq data to H5AD. Their notebook reads eight tissue GEF sections at bin sizes 30 and 50, takes a raw checkpoint and writes AnnData. They subsequently used CellTypist for annotation and COMMOT for communication inference. | Methods / Visium and Stereo-seq sample preparation and data analysis |
 
 XML SHA-256: `ebd1e6a9559b288607109df25a9ef952fa78b93f938a81cb3f954c7678a8af35`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 
@@ -3981,7 +3995,7 @@ Nature Genetics · 2026-09-08 · [DOI](https://doi.org/10.1038/s41588-026-02737-
 | UMAP | Produced an exploratory low-dimensional representation of the measured profiles. | Methods / Somatic CNV analysis |
 | velocyto | Spliced/unspliced counting and RNA velocity. | Methods / Transition and velocity analysis |
 | SAW | Processed adrenal Stereo-seq sequencing data with SAW7.0.0 using the GRCh38 reference. The resulting tissue.gef expression data at bin_size40 and adjusted.cellbin.gef segmented-cell expression data were used for subsequent conversion to Seurat objects. | Methods / High-resolution spatial transcriptomics (Stereo-seq) of human adrenal glands |
-| Stereopy | Used Stereopy1.1.0 st.io.read_gef and st.io.stereo_to_anndata to read the SAW tissue.gef/bin_size40 and adjusted.cellbin.gef outputs. The separate h5ad2rds.R script from the Stereopy repository completed the conversion to Seurat.rds. | Methods / High-resolution spatial transcriptomics (Stereo-seq) of human adrenal glands |
+| Stereopy | Following SAW v7.0.0, the authors used Stereopy 1.1.0 to read tissue GEF at bin size 40 and segmented cell GEF. They converted these objects to AnnData, then used an R script from Stereopy to create Seurat objects. A study notebook applies QC and a raw checkpoint before Seurat-flavor conversion on all three binned chips. | Methods / High-resolution spatial transcriptomics (Stereo-seq) of human adrenal glands |
 
 XML SHA-256: `e4853ce47676f59ccb1964304954bffadbc36e267dfb8fcb54030f8de728b91a`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 

@@ -1,0 +1,615 @@
+{
+  "paper_id": "P117",
+  "doi": "https://doi.org/10.1038/s41588-026-02737-1",
+  "pmcid": "PMC13553300",
+  "original_jats_sha256": "e4853ce47676f59ccb1964304954bffadbc36e267dfb8fcb54030f8de728b91a",
+  "reported_methods": {
+    "section": "Methods / High-resolution spatial transcriptomics (Stereo-seq) of human adrenal glands",
+    "paragraph_index": 50,
+    "paragraph_sha256": "e2c6f98e5541a60faa48a5498ea4c082d1daa727103b49f2db92c7a1d21e8d88",
+    "operations": "SAW v7.0.0 on GRCh38. Stereopy 1.1.0 read_gef and stereo_to_anndata processed bin40 tissue GEF and adjusted segmented-cell GEF. A separate h5ad2rds.R script converted the material to Seurat."
+  },
+  "author_notebook": {
+    "url": "https://gitlab.com/MaksimovDenis/adrenalglandscatlas/-/blob/5eb548cf9eaa330819fe6441bebefdacbb2dfbf1/Adrenal2/StereoSeq/DataConversion_to_Seurat_h5.ipynb",
+    "archive": "https://doi.org/10.5281/zenodo.20258071",
+    "sha256": "a5e4b837c86e40454cafdda0764768245c3d69b6554455b77676dd97fcddb111",
+    "binned": "Notebook code cells 2\u20139 (zero based) read tissue GEFs for all three chips at sizes 20 through 60 in increments of five. Each bin size receives cal_qc, raw_checkpoint, Seurat-flavor conversion and h5ad2rds.R.",
+    "segmented": "Cells 11 and 14 start from existing cells.h5ad with X_spatial for C01939E6 and D02170D2. Cell 17 starts from adjusted.cellbin.gef for A02996D4."
+  },
+  "implementation": {
+    "upstream_version": "1.1.0",
+    "bin_size": 40,
+    "gene_name_index": false,
+    "bin_coor_offset": false,
+    "source": "https://github.com/STOmics/Stereopy/blob/v1.1.0/stereo/io/reader.py",
+    "package_evidence": {
+      "packages": {
+        "three_section_candidate": {
+          "bytes": 248360958,
+          "sha256": "8fddc29d5e26f7e8e02260c42f6f9b5ccc5a4f8bd7791708120d08e14cf0cdac",
+          "members": {
+            "org/jlinalg/omics/stereopy/stereopy_convert.py": "3846790d08e1960d1fc6b86dfcf0bacbebd652c0b8505e905a3f7fa119c14f66",
+            "org/jlinalg/cli/StereopyCli.class": "a2fed4f13ab0b7c446812c74689abed83a17ea1ae53b73ae48fb1ff5df875008"
+          }
+        },
+        "qualified": {
+          "bytes": 248365253,
+          "sha256": "896d5ab82b1510cbe2e581dee94fee13440ea5173a19947b34611d7c180a09f0",
+          "members": {
+            "org/jlinalg/omics/stereopy/stereopy_convert.py": "562d4cee67ff8382b18de938cd6e6ea5714c66c17fcf540e768a6dfd62268603",
+            "org/jlinalg/cli/StereopyCli.class": "2caf513d040694a3d8d57b32634c560cd8b7e78d12de723a9ce9bd3792cf80a9"
+          }
+        }
+      },
+      "identical_native_class_sha256": {
+        "org/jlinalg/cli/StereopyGem$Codec.class": "e82d614c14d2df57142d0c8843cda444954655f7263ff33b408ec3cbbfbba9b9",
+        "org/jlinalg/cli/StereopyGem$Entry.class": "6eac336e52374a32d6c3e29f7b3a97c4c7cd33e03b62c203b82d3a1a74d778b0",
+        "org/jlinalg/cli/StereopyGem$Gene.class": "7ecee4e63c4bc9b87d76d0634d26b7106e36a3c0c27568a368d9ccb5f903cdf3",
+        "org/jlinalg/cli/StereopyGem$Occurrence.class": "e3b51c891cb62432fd9c9dee2b910470af33c2be1e9771442cb4d6f25b931861",
+        "org/jlinalg/cli/StereopyGem.class": "8b77be4a3ee3e69ae3dadf4a7a6f7b214afa8e8a2286c19cb7531536f7019e7f"
+      },
+      "bridge_gem_ast_identical": true,
+      "bridge_comparison": "Compared parsed modules after removing the module docstring, the tissue_gene_axis helper and paths guarded by args.format == 'gef'. The qualified bridge adds tissue-bin gene-axis and segmented-cell count checks for GEF.",
+      "qualified_replay_accession": "GSM8874478",
+      "candidate_vs_qualified_files_identical_on_replayed_accession": {
+        "native": {
+          "spots.tsv": true,
+          "genes.tsv": true,
+          "matrix.mtx.gz": true
+        },
+        "adapter": {
+          "section.h5ad": true,
+          "runtime.json": true
+        }
+      }
+    },
+    "upstream_runner_sha256": "3dc40f2c33af4034e9f8f3e449672d90046de773cab207ae2eaa6081b2ec2e12",
+    "direct": "Original read_gem, cal_qc, raw_checkpoint and stereo_to_anndata(flavor='seurat').",
+    "adapter": "Packaged stereopy-convert with the original release and matching options.",
+    "native": "Packaged stereopy-bin-gem; sparse integer expression, ordered spots, genes and spatial coordinates.",
+    "audit": "Independent SQL grouping by gene and absolute 40-unit grid origins. Cells are ordered by first gene and packed coordinate; genes sort lexicographically. Every sorted (row,column,count) triplet is hashed as three little-endian signed 64-bit integers. Spatial origins and ordered packed identifiers use the same integer encoding. Gene identifiers are UTF-8, newline terminated."
+  },
+  "coverage": "All three deposited human adrenal tissue GEMs were read end-to-end. GEO deposits tissue.gem.gz and adjusted.cellbin.h5ad at distinct resolutions. The paper reports GEF input, and the original tissue/cell GEF files were absent from these GEO records. This comparison qualifies GEM count conversion on exactly matched whole-sample inputs. Raw alignment, segmentation and biological conclusions remain separate.",
+  "reference_gcs": "ADRENAL-REFERENCE-GCS.json",
+  "deposited_cellbin": {
+    "accession": "GSM8874478",
+    "bytes": 177054433,
+    "sha256": "6118897be92bc0078f7aa8f96bf087d6f4842595ae732040de4e980012e74c60",
+    "shape": [
+      147301,
+      30048
+    ],
+    "X_encoding": "csr_matrix",
+    "stored_counts": 13344526,
+    "spatial_shape": [
+      147301,
+      2
+    ],
+    "count_sum": 22558910,
+    "raw_present": false,
+    "layers": []
+  },
+  "section_totals": {
+    "sections": 3,
+    "gem_records": 311944347,
+    "bins": 268597,
+    "nonzero_pairs": 212370650,
+    "total_midcount": 449170140
+  },
+  "cases": {
+    "GSM8874476": {
+      "source": {
+        "accession": "GSM8874476",
+        "geo_record": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM8874476&targ=self&form=text&view=brief",
+        "gem": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8874nnn/GSM8874476/suppl/GSM8874476_Human_adult_adrenal_StereoSeq_Female_20_years_tissue.gem.gz",
+        "bytes": 607484998,
+        "sha256": "ee1098f3004e62c2f4b1bd737bb1869caaf4f7e77e05468ce292482b8427a3cb",
+        "deposited_gef": [],
+        "adjusted_cellbin_h5ad": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8874nnn/GSM8874476/suppl/GSM8874476_Human_adult_adrenal_StereoSeq_Female_20_years_adjusted.cellbin.h5ad",
+        "adjusted_cellbin_bytes": 531793925
+      },
+      "gem_comments": [
+        "#FileFormat=GEMv0.1",
+        "#SortedBy=None",
+        "#BinType=Bin",
+        "#BinSize=1",
+        "#Omics=Transcriptomics",
+        "#Stereo-seqChip=A02996D4",
+        "#OffsetX=0",
+        "#OffsetY=0"
+      ],
+      "raw_columns": [
+        "geneID",
+        "x",
+        "y",
+        "MIDCount",
+        "ExonCount"
+      ],
+      "source_records": 124388009,
+      "raw_x_range": [
+        3104,
+        20388
+      ],
+      "raw_y_range": [
+        4104,
+        15464
+      ],
+      "raw_midcount_range": [
+        1,
+        22
+      ],
+      "exonic_midcount_sum": 157117672,
+      "duplicate_bin_gene_records_collapsed": 42458076,
+      "bin_size": 40,
+      "bin_coor_offset": false,
+      "expression_column": "MIDCount",
+      "fingerprint": {
+        "bins": 73989,
+        "genes": 31269,
+        "bin_ids_in_order_sha256": "c18a07deac957f77a6b60cae03102ef275f2fe780950fa6031b4e1007a288f7a",
+        "gene_ids_in_order_sha256": "8fcf6a914fd78f2b22a4fcd4790d3125d91b9199ab0c4b8afdb3dba6417ea513",
+        "xy_in_order_sha256": "e927ba4f1757427603c26cc214452d0c51ba151e4bdb6dec733f0f81f0b2a99e",
+        "nonzero_pairs": 81929933,
+        "total_midcount": 172684692,
+        "max_bin_gene_midcount": 275,
+        "nonzero_triplets_sha256": "9912c73cdbfd3348902fa4ed4ade0577c347e9d52c2b40e1b0363ef2ac5eec13"
+      },
+      "comparisons": {
+        "direct": {
+          "status": "all_axes_and_nonzero_counts_match",
+          "qc_and_checkpoint": [
+            "uns/raw_counts = X",
+            "uns/raw_cellname = obs IDs",
+            "uns/raw_genename = var IDs",
+            "obs/nCount_Spatial = row sum",
+            "obs/nFeature_Spatial = nonzero genes",
+            "obs/percent.mito finite"
+          ],
+          "artifact_bytes_and_sha256": {
+            "section.h5ad": {
+              "bytes": 392704748,
+              "sha256": "dac1ad806c88463d77e305d57218a7c3544da1fc80db83e166440decc6467409"
+            }
+          },
+          "original_runner": {
+            "stereopy": "1.1.0",
+            "reader_sha256": "3c7dc4664da51d0bcbf4226acf15bdd3da1ebf35223f85a41f1379a23ee201e6",
+            "gefpy": "1.1.1",
+            "anndata": "0.9.2",
+            "numpy": "1.23.5",
+            "input_sha256": "ee1098f3004e62c2f4b1bd737bb1869caaf4f7e77e05468ce292482b8427a3cb",
+            "format": "gem",
+            "bin_type": "bins",
+            "bin_size_argument": 40,
+            "raw_checkpoint": true,
+            "qc": true,
+            "flavor": "seurat",
+            "shape": [
+              73989,
+              31269
+            ],
+            "matrix_format": "csr",
+            "nonzero_entries": 81929933,
+            "molecule_total": 172684692,
+            "spatial_shape": [
+              73989,
+              2
+            ],
+            "raw_present": false,
+            "spot_id_sha256_utf8_lf": "77825526d4a9a8ab6bd7692cc0509e4066ff2aacb3537968c5da98844c0b6ba3",
+            "gene_id_sha256_utf8_lf": "af6a7d8c612d2b853037a294558939c1a15c2aed261f9c7af05e32608c8135d4"
+          }
+        },
+        "native": {
+          "status": "all_axes_and_nonzero_counts_match",
+          "qc_and_checkpoint": [],
+          "artifact_bytes_and_sha256": {
+            "spots.tsv": {
+              "bytes": 1938738,
+              "sha256": "4144308e847f092766a20d5bd723f4d7bebd61b07dd16c9589e7c53dc16c4b30"
+            },
+            "genes.tsv": {
+              "bytes": 254416,
+              "sha256": "1f6873e3f0ac263aae6c208d5ddca5ffdaa24117abcda00dae579929d85ca60b"
+            },
+            "matrix.mtx.gz": {
+              "bytes": 261688422,
+              "sha256": "1f5630ebb2a387cfee33b6da8b354ca364f57b5faaf9f319fa9c93d157bbbab9"
+            }
+          },
+          "package": "three_section_candidate",
+          "manifest_sha256": "b99b773d2ae233bec80c01e5581efd4882c9a0b918e6a739988cf3ebf0f833a3",
+          "cli_input_and_scientific_output_sha256_verified": true
+        },
+        "adapter": {
+          "status": "all_axes_and_nonzero_counts_match",
+          "qc_and_checkpoint": [
+            "uns/raw_counts = X",
+            "uns/raw_cellname = obs IDs",
+            "uns/raw_genename = var IDs",
+            "obs/nCount_Spatial = row sum",
+            "obs/nFeature_Spatial = nonzero genes",
+            "obs/percent.mito finite"
+          ],
+          "artifact_bytes_and_sha256": {
+            "section.h5ad": {
+              "bytes": 1326647513,
+              "sha256": "f72ebad21e5e88c9208aa662f90e0067c115f5690b23f24534102a224afb8769"
+            },
+            "runtime.json": {
+              "bytes": 730,
+              "sha256": "2d9e50949afe26212ec73f1fad66f1d6689ab5fcef66e64784d7956c28e250ab"
+            }
+          },
+          "package": "three_section_candidate",
+          "manifest_sha256": "c4086921e00d1ede83c896eccc2db388d3609c21bc6e57b08eae72b1af349937",
+          "cli_input_and_scientific_output_sha256_verified": true
+        }
+      }
+    },
+    "GSM8874477": {
+      "source": {
+        "accession": "GSM8874477",
+        "geo_record": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM8874477&targ=self&form=text&view=brief",
+        "gem": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8874nnn/GSM8874477/suppl/GSM8874477_Human_adult_adrenal_StereoSeq_Male_13_years_tissue.gem.gz",
+        "bytes": 719790562,
+        "sha256": "fc95a553a2c51327f4162388ebd545f8c06d6b4f3db7992dfe14a62a836bf4d1",
+        "deposited_gef": [],
+        "adjusted_cellbin_h5ad": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8874nnn/GSM8874477/suppl/GSM8874477_Human_adult_adrenal_StereoSeq_Male_13_years_adjusted.cellbin.h5ad",
+        "adjusted_cellbin_bytes": 236028247
+      },
+      "gem_comments": [
+        "#FileFormat=GEMv0.1",
+        "#SortedBy=None",
+        "#BinSize=1",
+        "#STOmicsChip=D02170D2",
+        "#OffsetX=1",
+        "#OffsetY=1"
+      ],
+      "raw_columns": [
+        "geneID",
+        "x",
+        "y",
+        "MIDCount",
+        "ExonCount"
+      ],
+      "source_records": 120597047,
+      "raw_x_range": [
+        6808,
+        22472
+      ],
+      "raw_y_range": [
+        2904,
+        17518
+      ],
+      "raw_midcount_range": [
+        1,
+        22
+      ],
+      "exonic_midcount_sum": 160158659,
+      "duplicate_bin_gene_records_collapsed": 43695310,
+      "bin_size": 40,
+      "bin_coor_offset": false,
+      "expression_column": "MIDCount",
+      "fingerprint": {
+        "bins": 74336,
+        "genes": 29850,
+        "bin_ids_in_order_sha256": "f46a5be24403d735ca4af2a86f0e914bfd5b88780beacde92330f47355f51892",
+        "gene_ids_in_order_sha256": "f28fcb99b90860467063b3a8d1eb8c57f62e50f7765c4dba26068f79d322eb1d",
+        "xy_in_order_sha256": "660f9362334c9e82109f00f8db1f34ad89728de00ceef6da239bc0d69c87146b",
+        "nonzero_pairs": 76901737,
+        "total_midcount": 173729096,
+        "max_bin_gene_midcount": 280,
+        "nonzero_triplets_sha256": "9972c8c57aa9fab5c9b069b52dfab3aadffa752772af393b04fde47ad6a70b39"
+      },
+      "comparisons": {
+        "direct": {
+          "status": "all_axes_and_nonzero_counts_match",
+          "qc_and_checkpoint": [
+            "uns/raw_counts = X",
+            "uns/raw_cellname = obs IDs",
+            "uns/raw_genename = var IDs",
+            "obs/nCount_Spatial = row sum",
+            "obs/nFeature_Spatial = nonzero genes",
+            "obs/percent.mito finite"
+          ],
+          "artifact_bytes_and_sha256": {
+            "section.h5ad": {
+              "bytes": 371063011,
+              "sha256": "410aa2807711a9af7bcaebf2167e6fb77cfb1c83e6c6c7099fbf7df9ea016b3b"
+            }
+          },
+          "original_runner": {
+            "stereopy": "1.1.0",
+            "reader_sha256": "3c7dc4664da51d0bcbf4226acf15bdd3da1ebf35223f85a41f1379a23ee201e6",
+            "gefpy": "1.1.1",
+            "anndata": "0.9.2",
+            "numpy": "1.23.5",
+            "input_sha256": "fc95a553a2c51327f4162388ebd545f8c06d6b4f3db7992dfe14a62a836bf4d1",
+            "format": "gem",
+            "bin_type": "bins",
+            "bin_size_argument": 40,
+            "raw_checkpoint": true,
+            "qc": true,
+            "flavor": "seurat",
+            "shape": [
+              74336,
+              29850
+            ],
+            "matrix_format": "csr",
+            "nonzero_entries": 76901737,
+            "molecule_total": 173729096,
+            "spatial_shape": [
+              74336,
+              2
+            ],
+            "raw_present": false,
+            "spot_id_sha256_utf8_lf": "e5c9b862dd021417d1a54442e561ff74ddf21de5984067acaf9f27418047c240",
+            "gene_id_sha256_utf8_lf": "d5f4210474f63bc07c8c690c55da3e01b86904edc2a0e1e60806f078b632a048"
+          }
+        },
+        "native": {
+          "status": "all_axes_and_nonzero_counts_match",
+          "qc_and_checkpoint": [],
+          "artifact_bytes_and_sha256": {
+            "spots.tsv": {
+              "bytes": 1959979,
+              "sha256": "8200e0d6e393c3b761b576cee9194aeec86d317ceb12b38d92eb756725de6024"
+            },
+            "genes.tsv": {
+              "bytes": 240848,
+              "sha256": "e22aaa70635b9c0f6d6e8fa8c6ca3e6e1073917237d5f07dfccbf5bed738504e"
+            },
+            "matrix.mtx.gz": {
+              "bytes": 247842758,
+              "sha256": "dec65f42cdf9f9c19bf1eef19e9095888d849a6e547d6ca8a03ba152fa221498"
+            }
+          },
+          "package": "three_section_candidate",
+          "manifest_sha256": "19755e4a5df2076a11bf3e1c824c833e25dcb84afdbdb5111079b73a1040650e",
+          "cli_input_and_scientific_output_sha256_verified": true
+        },
+        "adapter": {
+          "status": "all_axes_and_nonzero_counts_match",
+          "qc_and_checkpoint": [
+            "uns/raw_counts = X",
+            "uns/raw_cellname = obs IDs",
+            "uns/raw_genename = var IDs",
+            "obs/nCount_Spatial = row sum",
+            "obs/nFeature_Spatial = nonzero genes",
+            "obs/percent.mito finite"
+          ],
+          "artifact_bytes_and_sha256": {
+            "section.h5ad": {
+              "bytes": 1246056616,
+              "sha256": "c14dc4758431d2be1678476cc490e96dd9b634d936bfff32bfda11bcf6c1cb47"
+            },
+            "runtime.json": {
+              "bytes": 730,
+              "sha256": "663f77409fa3af30667b71c81d23ae1c7fc59aa41cfbc3fe62f61082d53ecc41"
+            }
+          },
+          "package": "three_section_candidate",
+          "manifest_sha256": "23b3bde43f15d83b17463d12efb4de267c35873b6d5706041437fa0f6a7765f4",
+          "cli_input_and_scientific_output_sha256_verified": true
+        }
+      }
+    },
+    "GSM8874478": {
+      "source": {
+        "accession": "GSM8874478",
+        "geo_record": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM8874478&targ=self&form=text&view=brief",
+        "gem": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8874nnn/GSM8874478/suppl/GSM8874478_Human_adult_adrenal_StereoSeq_Male_40_years_tissue.gem.gz",
+        "bytes": 413170195,
+        "sha256": "22d04eb93edab214f5d81dcc77fe15619cf3477dd5d495d4bad0d0c7804576c6",
+        "deposited_gef": [],
+        "adjusted_cellbin_h5ad": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8874nnn/GSM8874478/suppl/GSM8874478_Human_adult_adrenal_StereoSeq_Male_40_years_adjusted.cellbin.h5ad",
+        "adjusted_cellbin_bytes": 177054433
+      },
+      "gem_comments": [
+        "#FileFormat=GEMv0.1",
+        "#SortedBy=None",
+        "#BinSize=1",
+        "#STOmicsChip=C01939E6",
+        "#OffsetX=2",
+        "#OffsetY=0"
+      ],
+      "raw_columns": [
+        "geneID",
+        "x",
+        "y",
+        "MIDCount",
+        "ExonCount"
+      ],
+      "source_records": 66959291,
+      "raw_x_range": [
+        8793,
+        22977
+      ],
+      "raw_y_range": [
+        2619,
+        21287
+      ],
+      "raw_midcount_range": [
+        1,
+        23
+      ],
+      "exonic_midcount_sum": 87341263,
+      "duplicate_bin_gene_records_collapsed": 13420311,
+      "bin_size": 40,
+      "bin_coor_offset": false,
+      "expression_column": "MIDCount",
+      "fingerprint": {
+        "bins": 120272,
+        "genes": 29813,
+        "bin_ids_in_order_sha256": "f4d55452caaa68051faa7d7e9d068a039e74875ac97543e2721a130c84d61b1c",
+        "gene_ids_in_order_sha256": "7b61f2ea2dace7031539de3b61717281bec75f3e6a3f91a07c1fbfb566902b9f",
+        "xy_in_order_sha256": "77891004600296dde2b2ca9ac76b5c1a9b2dfceb194c8c91cf6e3a41941c722b",
+        "nonzero_pairs": 53538980,
+        "total_midcount": 102756352,
+        "max_bin_gene_midcount": 423,
+        "nonzero_triplets_sha256": "2ea223c23bafd0824e4f8b161f4cc93593200ac126f20f49824d2a789a7c0f25"
+      },
+      "comparisons": {
+        "direct": {
+          "status": "all_axes_and_nonzero_counts_match",
+          "qc_and_checkpoint": [
+            "uns/raw_counts = X",
+            "uns/raw_cellname = obs IDs",
+            "uns/raw_genename = var IDs",
+            "obs/nCount_Spatial = row sum",
+            "obs/nFeature_Spatial = nonzero genes",
+            "obs/percent.mito finite"
+          ],
+          "artifact_bytes_and_sha256": {
+            "section.h5ad": {
+              "bytes": 276000324,
+              "sha256": "0b8ee8c4b9d7e5da8ddfa31f9ded6832b9ecb557683cf1e0b6ac07fa391dd372"
+            }
+          },
+          "original_runner": {
+            "stereopy": "1.1.0",
+            "reader_sha256": "3c7dc4664da51d0bcbf4226acf15bdd3da1ebf35223f85a41f1379a23ee201e6",
+            "gefpy": "1.1.1",
+            "anndata": "0.9.2",
+            "numpy": "1.23.5",
+            "input_sha256": "22d04eb93edab214f5d81dcc77fe15619cf3477dd5d495d4bad0d0c7804576c6",
+            "format": "gem",
+            "bin_type": "bins",
+            "bin_size_argument": 40,
+            "raw_checkpoint": true,
+            "qc": true,
+            "flavor": "seurat",
+            "shape": [
+              120272,
+              29813
+            ],
+            "matrix_format": "csr",
+            "nonzero_entries": 53538980,
+            "molecule_total": 102756352,
+            "spatial_shape": [
+              120272,
+              2
+            ],
+            "raw_present": false,
+            "spot_id_sha256_utf8_lf": "f47516a531dd8e2e8b48cc62bfa11489babc428863773bdc18eb22f30a595a07",
+            "gene_id_sha256_utf8_lf": "3baf659d386065d80e2dc58cff512b358bf07c444db632668d81fa1e46132d0e"
+          }
+        },
+        "native": {
+          "status": "all_axes_and_nonzero_counts_match",
+          "qc_and_checkpoint": [],
+          "artifact_bytes_and_sha256": {
+            "spots.tsv": {
+              "bytes": 3199487,
+              "sha256": "2720cdfc2e14219618609f9092bbc0c512d437bc92cca2cf0f453697ed2d25db"
+            },
+            "genes.tsv": {
+              "bytes": 240642,
+              "sha256": "fbc3f02df0e21b3e94de586b38d1d364bd31e2ebb0ee3c1fe694fddca09167d0"
+            },
+            "matrix.mtx.gz": {
+              "bytes": 186347603,
+              "sha256": "3e642fd4bf9f345ddb794f79e82e090fed4e56de84d0529b963d18cd4273ff64"
+            }
+          },
+          "package": "three_section_candidate",
+          "manifest_sha256": "5f4b6cc11a63ab2d1974aa74fc5ccaa3648b15810fdb86d8065e634a82a0e709",
+          "cli_input_and_scientific_output_sha256_verified": true
+        },
+        "adapter": {
+          "status": "all_axes_and_nonzero_counts_match",
+          "qc_and_checkpoint": [
+            "uns/raw_counts = X",
+            "uns/raw_cellname = obs IDs",
+            "uns/raw_genename = var IDs",
+            "obs/nCount_Spatial = row sum",
+            "obs/nFeature_Spatial = nonzero genes",
+            "obs/percent.mito finite"
+          ],
+          "artifact_bytes_and_sha256": {
+            "section.h5ad": {
+              "bytes": 879164224,
+              "sha256": "d184a0c8f696fcb5cad0cb31e19f6d139d93e1cc0c7eb6f99bfa42712feaa554"
+            },
+            "runtime.json": {
+              "bytes": 731,
+              "sha256": "a66a8fc38adae113d29d13cf05530db103228b22c2a3d16614364f58c645f0c0"
+            }
+          },
+          "package": "three_section_candidate",
+          "manifest_sha256": "80c9708e07ff53ea35f492b26e1a2aa13011cd2ce32ce8e2571b9bc743011b81",
+          "cli_input_and_scientific_output_sha256_verified": true
+        },
+        "final-native": {
+          "status": "all_axes_and_nonzero_counts_match",
+          "qc_and_checkpoint": [],
+          "artifact_bytes_and_sha256": {
+            "spots.tsv": {
+              "bytes": 3199487,
+              "sha256": "2720cdfc2e14219618609f9092bbc0c512d437bc92cca2cf0f453697ed2d25db"
+            },
+            "genes.tsv": {
+              "bytes": 240642,
+              "sha256": "fbc3f02df0e21b3e94de586b38d1d364bd31e2ebb0ee3c1fe694fddca09167d0"
+            },
+            "matrix.mtx.gz": {
+              "bytes": 186347603,
+              "sha256": "3e642fd4bf9f345ddb794f79e82e090fed4e56de84d0529b963d18cd4273ff64"
+            }
+          },
+          "package": "qualified",
+          "manifest_sha256": "e1f0c812cb18128f5d3071fbdfa786cf76be23746c67671f5c6e3203c1201334",
+          "cli_input_and_scientific_output_sha256_verified": true
+        },
+        "final-adapter": {
+          "status": "all_axes_and_nonzero_counts_match",
+          "qc_and_checkpoint": [
+            "uns/raw_counts = X",
+            "uns/raw_cellname = obs IDs",
+            "uns/raw_genename = var IDs",
+            "obs/nCount_Spatial = row sum",
+            "obs/nFeature_Spatial = nonzero genes",
+            "obs/percent.mito finite"
+          ],
+          "artifact_bytes_and_sha256": {
+            "section.h5ad": {
+              "bytes": 879164224,
+              "sha256": "d184a0c8f696fcb5cad0cb31e19f6d139d93e1cc0c7eb6f99bfa42712feaa554"
+            },
+            "runtime.json": {
+              "bytes": 731,
+              "sha256": "a66a8fc38adae113d29d13cf05530db103228b22c2a3d16614364f58c645f0c0"
+            }
+          },
+          "package": "qualified",
+          "manifest_sha256": "aa85a8f240299bbd76757c1b326841da7170cdd6e6489f3215641620dc254ae7",
+          "cli_input_and_scientific_output_sha256_verified": true
+        }
+      }
+    }
+  },
+  "recovery": {
+    "inputs": "Run each generation-qualified restore_command in ADRENAL-REFERENCE-GCS.json inside $WORK/originals. Check the recorded compressed byte length and SHA-256 before running.",
+    "setup": "Set REPO to this source checkout, WORK to a new writable directory, AUDIT_PY to Python 3.12 with duckdb 1.4.3, numpy 1.26.4, h5py 3.12.1 and pyarrow 18.1.0, and ST_PY to the project\u2019s qualified Stereopy 1.1.0 interpreter (UPSTREAM-RUNTIMES.json). Set JAR to the qualified package in implementation.package_evidence. The three_section_candidate was run on all three samples and the qualified package was run on GSM8874478. Set SAMPLE to one accession in turn.",
+    "accessions": [
+      "GSM8874476",
+      "GSM8874477",
+      "GSM8874478"
+    ],
+    "original_runtime_profile": "For the exact GEM comparisons, use the UPSTREAM-RUNTIMES.json profile keyed 1.1.0, with Python 3.8.20 and GEFpy 1.1.1. The adrenal paper specifies Stereopy 1.1.0 and gives no GEFpy version.",
+    "commands": [
+      "D=\"$REPO/tools/literature/stereopy\"",
+      "GEM=\"$WORK/originals/$SAMPLE.tissue.gem.gz\"",
+      "AUDIT=\"$WORK/independent-$SAMPLE/independent.json\"",
+      "\"$AUDIT_PY\" -B \"$D/adrenal_study.py\" audit --references \"$WORK/originals\" --sample \"$SAMPLE\" --out \"$WORK/independent-$SAMPLE\" --published-metadata \"$REPO/docs/literature/stereopy/ADRENAL-STUDY.json\"",
+      "\"$ST_PY\" -B \"$D/run_stereopy.py\" --version 1.1.0 --format gem --bin-size 40 --flavor seurat --qc --raw-checkpoint --input \"$GEM\" --out \"$WORK/direct-$SAMPLE\"",
+      "java -Xmx4g -XX:ActiveProcessorCount=4 -jar \"$JAR\" stereopy-bin-gem --input \"$GEM\" --bin-size 40 --out \"$WORK/native-$SAMPLE\"",
+      "java -Xmx4g -XX:ActiveProcessorCount=4 -jar \"$JAR\" stereopy-convert --format gem --version 1.1.0 --python \"$ST_PY\" --bin-size 40 --flavor seurat --cal-qc --raw-checkpoint --input \"$GEM\" --out \"$WORK/adapter-$SAMPLE\"",
+      "\"$AUDIT_PY\" -B \"$D/adrenal_study.py\" compare --independent \"$AUDIT\" --h5ad \"$WORK/direct-$SAMPLE/section.h5ad\" --paper-options --receipt \"$WORK/$SAMPLE.direct.json\"",
+      "\"$AUDIT_PY\" -B \"$D/adrenal_study.py\" compare --independent \"$AUDIT\" --native \"$WORK/native-$SAMPLE/results\" --receipt \"$WORK/$SAMPLE.native.json\"",
+      "\"$AUDIT_PY\" -B \"$D/adrenal_study.py\" compare --independent \"$AUDIT\" --h5ad \"$WORK/adapter-$SAMPLE/results/section.h5ad\" --paper-options --receipt \"$WORK/$SAMPLE.adapter.json\""
+    ],
+    "comparison": "Compare each generated independent.json fingerprint with its source accession under cases in this published receipt. Each compare command also requires the complete ordered axes and nonzero matrix to match, and stops on a discrepancy."
+  }
+}

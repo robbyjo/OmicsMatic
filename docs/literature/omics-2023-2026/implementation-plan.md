@@ -1,3 +1,17 @@
+# Stereopy spatial expression conversion
+
+250 papers · 267 validated tool families (54 native, 213 upstream) · 2,683 reviewed observations · 139 pending observations · 194 missing labels.
+
+Stereopy GEF and GEM conversion to AnnData, native Java binning of count-based tissue GEM under the 1.1.0 default rules, and H5AD-to-Seurat conversion with the upstream R script.
+
+**Warnings and required actions**
+
+Select the matching Stereopy and GEFpy versions and inspect WARNINGS.md on a failed or skipped run. Craniofacial bin-30 replay requires the original tissue GEF. The adrenal GEO deposit supplies molecule counts for tissue binning and separate segmented-cell H5ADs.
+
+[Command and comparison results](../../stereopy.md)
+
+---
+
 # Spatial GWAS Cauchy combination with gsMap
 
 250 papers · 266 validated tool families (54 native, 212 upstream) · 2,683 reviewed observations · 139 pending observations · 195 missing labels.
@@ -1868,7 +1882,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | PolyFun | 2 | upstream-adapter-validated | Native lookup of the dated PolyFun priors and original 22-chromosome calibration and SuSiE 0.11.92 fine-mapping. |
 | COMMOT | 2 | missing | Primary P100 explicitly uses COMMOT0.0.3 for spatial communication; CellPhoneDB permutations and generic spatial helpers do not establish this transport analysis. |
 | SAW | 2 | missing | Uppercase SAW is the named Stereo-seq pipeline. P117 reports7.0.0/GRCh38; P094 leaves its edition unstated. Source, license and runtime require separate review before permitted installation. |
-| Stereopy | 2 | missing | P094 reports0.12.1 h5ad conversion; P117 reports1.1.0 GEF-to-AnnData plus a separate R script for Seurat. These editions, schemas and conversion stages are not interchangeable. |
+| Stereopy | 2 | upstream-adapter-validated | Stereopy GEF and GEM conversion to AnnData, native Java binning of count-based tissue GEM under the 1.1.0 default rules, and H5AD-to-Seurat conversion with the upstream R script. |
 | DAVID | 2 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |
 | MetaSTAAR | 2 | upstream-adapter-validated | MetaSTAAR 0.9.6.3 cohort null models, score statistics, sparse trait-weighted LD and annotation-weighted rare-variant meta-analysis. |
 | SAIGE-GENE | 2 | missing | SAIGE has a bounded original PLINK single-association integration; SAIGE-GENE and Meta-SAIGE remain missing. Nineteen reviewed roles distinguish 16 SAIGE, 2 SAIGE-GENE(+) and 1 Meta-SAIGE uses; P147 published-summary reuse is retained. Direct association, framework reuse, gene tests, LD and external-summary reuse remain distinct. An admitted runtime and explicit installer now support original unmodified SAIGE 1.5.2/R4.5.2 typed development sparse-grm and fit-null operations. Sparse/full GRM, quantitative IRNT, 22 LOCO models and categorical variance-ratio fitting are validated; PLINK single association is now validated; BGEN/VCF, gene/conditional/LD and Meta-SAIGE project analyses must still be skipped. Read SAIGE_NUMERICAL_FINDINGS.md, SAIGE_ASSOCIATION_WORKFLOWS.md and saige-numerical-validation.json for current scope. The separate native unrelated-select component in candidate 9786ba29 requires only Java. It applies explicit phenotype eligibility, ties and complete additive-GRM graph assertions. Its result is maximal, not guaranteed largest; it does not calculate a GRM, fit SAIGE or run association tests. |

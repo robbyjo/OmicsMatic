@@ -60,3 +60,22 @@ micromamba create -y -p "$HOME/.local/opt/omicsmatic/stereopy-seurat/4.4.0" --fi
 ```
 
 **GEF integrity warning.** Stereopy 1.1.0 with GEFpy 1.1.1 returned erroneous expression counts on a segmented GEF and erroneous primary gene identifiers on a legacy tissue GEF. The adapter checks segmented cell–gene counts and available source tissue gene identifiers before publishing an H5AD. An inconsistent result produces an error and a warning file. Use the validated GEFpy 1.1.20 profile for those 1.1.0 conversions. For a dynamically generated bin without a stored gene table, inspect the explicitly unverified gene-axis status in `runtime.json`. [Java safeguards and source comparison](literature/stereopy/JAVA-QUALIFICATION.json)
+
+The final public adrenal RDS is available at GCS generation `1796411558760151`, with 76,690,670 bytes and SHA-256 `18992fdbb8ae9123132a94e2472743a1c4a436b905ca1cfe2ab4088ff209d8cf`. The permanent Linux R runtime keeps the pinned converter at `share/omicsmatic/h5ad2rds.R` under its installation prefix. [Full generation readback](literature/stereopy/RDS-REFERENCE-GCS.json)
+
+```sh
+gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/stereopy/adrenal-seurat-v1/section.rds#1796411558760151' GSM8874478.section.rds
+```
+
+## Whole adrenal tissue comparison
+
+All three original GEO tissue GEMs were binned at the paper's size 40. An independent SQL aggregation, direct Stereopy 1.1.0, the packaged Stereopy command and native Java agreed on every occupied bin, gene identifier, coordinate and nonzero count. The direct and packaged AnnData paths also agreed with the independent per-bin QC and raw-count checks. The final qualified JAR repeated both full conversions on GSM8874478. [Study comparisons, package identities and recovery commands](literature/stereopy/ADRENAL-STUDY.json)
+
+| GEO sample | Occupied bins | Genes | Nonzero bin–gene pairs | Molecules |
+| --- | ---: | ---: | ---: | ---: |
+| GSM8874476 | 73,989 | 31,269 | 81,929,933 | 172,684,692 |
+| GSM8874477 | 74,336 | 29,850 | 76,901,737 | 173,729,096 |
+| GSM8874478 | 120,272 | 29,813 | 53,538,980 | 102,756,352 |
+| **Across sections** | **268,597** | | **212,370,650** | **449,170,140** |
+
+Three independently restorable Linux Python profiles are available at `~/.local/opt/omicsmatic/stereopy/VERSION/bin/python` for versions 0.12.1, 1.1.0 and 1.5.1. Each permanent installation reproduced original H5AD counts, coordinate and identifier axes, annotations and checkpoint behavior on a version-appropriate input. [Restoration procedure and verification](literature/stereopy/UPSTREAM-DEPLOYMENT.json) · [Source and dependency pins](literature/stereopy/UPSTREAM-RUNTIMES.json)

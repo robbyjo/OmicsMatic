@@ -12315,11 +12315,15 @@
       "doi": "10.1038/s41588-026-02748-y",
       "tool_id": "stereopy",
       "evidence_paragraph_sha256": "ce20a8a20782741dc47d580a5b267b40dc16e3ad3865c0d8302c02e2f7b9eb55",
-      "use_summary": "Used Stereopy0.12.1 to convert the SAW-processed Stereo-seq data to h5ad before CellTypist1.6.3 label transfer and COMMOT signaling analysis.",
-      "implementation_scope_note": "The conversion entry point, exact input/output schema and detailed options are not specified here. This is a conversion role, not evidence of Stereopy mapping, segmentation, CellTypist classification or COMMOT inference. Do not substitute the separately reported1.1.0 conversion from another paper without explicit version validation.",
+      "use_summary": "After SAW mapping, counting and segmentation, the authors used Stereopy to convert facial Stereo-seq data to H5AD. Their notebook reads eight tissue GEF sections at bin sizes 30 and 50, takes a raw checkpoint and writes AnnData. They subsequently used CellTypist for annotation and COMMOT for communication inference.",
+      "implementation_scope_note": "The article reports 0.12.1. The authors’ pinned environment file specifies Stereopy 1.5.1 with gefpy 1.1.20. The bin-50 atlas supports checks of retained counts and existing spatial bins. The original GEF and below-bin locations are unavailable for this comparison.",
       "usage_context": "stereo-seq-h5ad-conversion",
       "version_reported_near_name": "0.12.1",
-      "supporting_evidence": []
+      "supporting_evidence": [],
+      "source_role_qualification": {
+        "record": "docs/literature/stereopy/SOURCE-ROLES.json",
+        "attribution": "Methods / Visium and Stereo-seq sample preparation and data analysis"
+      }
     },
     {
       "pmcid": "PMC13553300",
@@ -12337,11 +12341,15 @@
       "doi": "10.1038/s41588-026-02737-1",
       "tool_id": "stereopy",
       "evidence_paragraph_sha256": "e2c6f98e5541a60faa48a5498ea4c082d1daa727103b49f2db92c7a1d21e8d88",
-      "use_summary": "Used Stereopy1.1.0 st.io.read_gef and st.io.stereo_to_anndata to read the SAW tissue.gef/bin_size40 and adjusted.cellbin.gef outputs. The separate h5ad2rds.R script from the Stereopy repository completed the conversion to Seurat.rds.",
-      "implementation_scope_note": "This is a two-language conversion pipeline, not evidence that stereo_to_anndata alone produces a Seurat object. The script revision, full conversion arguments and supported GEF/AnnData/R object schemas are not given. Preserve binned versus segmented-cell identities and validate both conversion stages; do not claim equivalence to the0.12.1 h5ad conversion in P094.",
+      "use_summary": "Following SAW v7.0.0, the authors used Stereopy 1.1.0 to read tissue GEF at bin size 40 and segmented cell GEF. They converted these objects to AnnData, then used an R script from Stereopy to create Seurat objects. A study notebook applies QC and a raw checkpoint before Seurat-flavor conversion on all three binned chips.",
+      "implementation_scope_note": "The three public GEO tissue GEMs contain molecule counts. The deposited segmented-cell H5AD files use a different resolution from tissue bin 40. The original R script and its compatible Seurat environment are separate runtime requirements.",
       "usage_context": "gef-to-anndata-and-seurat-conversion",
       "version_reported_near_name": "1.1.0",
-      "supporting_evidence": []
+      "supporting_evidence": [],
+      "source_role_qualification": {
+        "record": "docs/literature/stereopy/SOURCE-ROLES.json",
+        "attribution": "Methods / High-resolution spatial transcriptomics (Stereo-seq) of human adrenal glands"
+      }
     },
     {
       "pmcid": "PMC11525171",
