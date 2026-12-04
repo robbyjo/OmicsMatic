@@ -1,3 +1,17 @@
+# Mouse methylation-array quality, normalization and copy number
+
+250 papers · 251 validated tool families (49 native, 202 upstream) · 2,598 reviewed observations · 196 pending observations · 202 missing labels.
+
+Original SeSAMe 1.12.9 MM285 quality metrics and normalized methylation, explicit three-metric sample QC, and mouse segmentation with user-specified normal controls.
+
+**Warnings and required actions**
+
+Use the matching annotation bundle. Choose a probe-success definition for sample QC and supply matched controls for copy-number analysis. The authors did not publish their complete control groups or modified segmentation code.
+
+[Command and comparison results](../../sesame-array.md)
+
+---
+
 # Strobealign short-read mapping in human mucin and complex-locus studies
 
 250 papers · 250 validated tool families (49 native, 201 upstream) · 2,597 reviewed observations · 198 pending observations · 203 missing labels.

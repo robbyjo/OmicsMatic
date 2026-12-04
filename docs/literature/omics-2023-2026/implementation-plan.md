@@ -1,3 +1,17 @@
+# Mouse methylation-array quality, normalization and copy number
+
+250 papers · 251 validated tool families (49 native, 202 upstream) · 2,598 reviewed observations · 196 pending observations · 202 missing labels.
+
+Original SeSAMe 1.12.9 MM285 quality metrics and normalized methylation, explicit three-metric sample QC, and mouse segmentation with user-specified normal controls.
+
+**Warnings and required actions**
+
+Use the matching annotation bundle. Choose a probe-success definition for sample QC and supply matched controls for copy-number analysis. The authors did not publish their complete control groups or modified segmentation code.
+
+[Command and comparison results](../../sesame-array.md)
+
+---
+
 # Strobealign short-read mapping in human mucin and complex-locus studies
 
 250 papers · 250 validated tool families (49 native, 201 upstream) · 2,597 reviewed observations · 198 pending observations · 203 missing labels.
@@ -1616,7 +1630,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | FLASH | 2 | native-subset-validated | Native Java FLASH 1.2.11 ungapped paired-read merging, original binary32 scoring/ties and quality consensus, innies/optional outies, N exclusion, both Phred encodings and older capped mismatch qualities. Streaming paired/interleaved plain/gzip FASTQ retains merged and both unmerged streams, source hashes, every original/merged header, per-pair scores and normalization counts. Maximum overlap caps the scoring denominator; it is not a hard length exclusion. Original slash/barcode header changes and sequence cleanup produce actionable warnings. Strict mate identities are the default; original positional pairing is explicit. No external runtime. Worst-case quadratic search; no wrapped/tab input, original threading/text-report, historical-version or whole-paper parity. See FLASH_WORKFLOWS.md. |
 | PRS-CSx | 2 | upstream-adapter-validated | Pinned upstream cross-population posterior estimation with ancestry-specific weights, native genotype scoring and standardized linear score combination. |
 | Arriba | 2 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
-| SeSAMe | 2 | missing | No equivalent workflow identified in the current source inventory. |
+| SeSAMe | 1 | upstream-adapter-validated | Original SeSAMe 1.12.9 MM285 quality metrics and normalized methylation, explicit three-metric sample QC, and mouse segmentation with user-specified normal controls. |
 | CAUSE | 2 | upstream-adapter-validated | CAUSE 1.2.0 nuisance estimation and Bayesian sharing/causal model fitting, with native LD clumping, paired ELPD checks and directional replay of reported results. |
 | PolyFun | 2 | missing | No equivalent workflow identified in the current source inventory. |
 | COMMOT | 2 | missing | Primary P100 explicitly uses COMMOT0.0.3 for spatial communication; CellPhoneDB permutations and generic spatial helpers do not establish this transport analysis. |

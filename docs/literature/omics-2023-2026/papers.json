@@ -36814,18 +36814,23 @@
       {
         "tool_id": "sesame",
         "tool": "SeSAMe",
-        "analysis_role": "Methylation-array preprocessing",
+        "analysis_role": "Mouse methylation-array preprocessing and copy-number analysis",
         "evidence_section": "Methods / Data analysis",
         "evidence_paragraph_index": 33,
         "matched_text": "SeSaMe",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "1.12.9",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "29832a05823e4b0e3fea356336d18a093f7077c20d58e9d3848029765496520a",
-        "use_summary": "Methylation-array preprocessing.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12807868/ (section: Methods / Data analysis)"
+        "use_summary": "SeSAMe 1.12.9 provided raw IDAT quality metrics and openSesame beta normalization. The authors adapted copy-number segmentation to mouse arrays with sex- and preservation-matched normals.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12807868/ (section: Methods / Data analysis)",
+        "implementation_scope_note": "Original QC and MM285 beta estimates checked against four public arrays. An explicit control-mean mm10 workflow illustrates segmentation. The original exclusion thresholds, matched control lists and modified CN script were unavailable.",
+        "source_role_qualification": {
+          "record": "docs/literature/sesame-studies/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "umap",
@@ -79328,22 +79333,6 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11639085/ (section: Material and methods / Genetic instrument selection and primary mendelian randomization analysis)",
         "implementation_scope_note": "This context establishes processing in Build37, not a specific liftover direction, reference release, package edition or full QC command. Protein-to-UniProt mapping, significance and MHC selection, LD clumping, instrument-strength thresholds and cis/trans classification are separate stages. No author dataset is filtered or changed by this source audit.",
         "supporting_evidence": []
-      },
-      {
-        "tool_id": "sesame",
-        "tool": "SeSAMe",
-        "analysis_role": "Methylation-array preprocessing",
-        "evidence_section": "Material and methods / Experimental animal care and ethics",
-        "evidence_paragraph_index": 17,
-        "matched_text": "sesame",
-        "extraction_score": 10,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "7d41e1789e58e53d2c786ddc13daff674564c7a202b4ff12a94f5e980f5b4b0b",
-        "use_summary": "Methylation-array preprocessing.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11639085/ (section: Material and methods / Experimental animal care and ethics)"
       },
       {
         "tool_id": "smr",

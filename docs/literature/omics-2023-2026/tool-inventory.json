@@ -36556,20 +36556,28 @@
   {
     "id": "sesame",
     "name": "SeSAMe",
-    "pattern": "(?<![A-Za-z0-9_])(?:SeSAMe|sesame)(?![A-Za-z0-9_])",
+    "pattern": "(?<![A-Za-z0-9_])(?:SeSAMe|sesame)(?![A-Za-z0-9_])(?!\\s+oil\\b)",
     "role": "Methylation-array preprocessing",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "No equivalent workflow identified in the current source inventory.",
-    "paper_count": 2,
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/SesameArrayCli.java",
+    "coverage_note": "Original SeSAMe 1.12.9 MM285 quality metrics and normalized methylation, explicit three-metric sample QC, and mouse segmentation with user-specified normal controls.",
+    "paper_count": 1,
     "papers": [
-      "P086",
-      "P189"
+      "P086"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "No equivalent workflow identified in the current source inventory.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/SesameArrayCli.java",
+    "implementation_scope": "Original SeSAMe 1.12.9 MM285 quality metrics and normalized methylation, explicit three-metric sample QC, and mouse segmentation with user-specified normal controls.",
+    "validation_note": "Direct QC, beta, copy-number and deposited four-array comparisons.",
+    "current_documentation": "docs/sesame-array.md",
+    "current_qualification": "docs/literature/sesame-studies/QUALIFICATION.json",
+    "source_role_qualification": "docs/literature/sesame-studies/SOURCE-ROLES.json",
+    "source_roles_reviewed": 1,
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "new_scoped_integration_credit": 1,
+    "new_upstream_family_credit": 1,
+    "new_native_family_credit": 0
   },
   {
     "id": "cause",

@@ -1,3 +1,17 @@
+# Mouse methylation-array quality, normalization and copy number
+
+250 papers · 251 validated tool families (49 native, 202 upstream) · 2,598 reviewed observations · 196 pending observations · 202 missing labels.
+
+Original SeSAMe 1.12.9 MM285 quality metrics and normalized methylation, explicit three-metric sample QC, and mouse segmentation with user-specified normal controls.
+
+**Warnings and required actions**
+
+Use the matching annotation bundle. Choose a probe-success definition for sample QC and supply matched controls for copy-number analysis. The authors did not publish their complete control groups or modified segmentation code.
+
+[Command and comparison results](../../sesame-array.md)
+
+---
+
 # Strobealign short-read mapping in human mucin and complex-locus studies
 
 250 papers · 250 validated tool families (49 native, 201 upstream) · 2,597 reviewed observations · 198 pending observations · 203 missing labels.
@@ -3043,7 +3057,7 @@ Nature Genetics · 2025-12-11 · [DOI](https://doi.org/10.1038/s41588-025-02419-
 | Integrative Genomics Viewer (IGV) | Visualized human regions syntenic to mouse chromosomes with custom SEG files in IGV and generated human summary plots from combined segmentation files;Affinity Designer prepared the final artwork. | Methods / CNA synteny comparison |
 | limma | Linear modelling and empirical-Bayes differential analysis. | Methods / Data analysis |
 | minfi | Methylation-array preprocessing. | Methods / Human–mouse comparison |
-| SeSAMe | Methylation-array preprocessing. | Methods / Data analysis |
+| SeSAMe | SeSAMe 1.12.9 provided raw IDAT quality metrics and openSesame beta normalization. The authors adapted copy-number segmentation to mouse arrays with sex- and preservation-matched normals. | Methods / Data analysis |
 | UMAP | Produced an exploratory low-dimensional representation of the measured profiles. | Methods / Data analysis |
 
 XML SHA-256: `128b74558684f7bd74506858cfb8d15baa0ff9db51ac0debef173a96732c5d49`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -5089,7 +5103,6 @@ American Journal of Human Genetics · 2024-11-13 · [DOI](https://doi.org/10.101
 | HEIDI | Used HEIDI to investigate whether protein–PCOS associations reflected distinct linked variants; reported P<0.05 as heterogeneity evidence and P>0.05 as the pass criterion in the results. | Material and methods / SMR and heterogeneity in dependent instruments tests |
 | MR-PRESSO | MR pleiotropy/outlier sensitivity. | Material and methods / Genetic instrument selection and primary mendelian randomization analysis |
 | MungeSumstats | GWAS summary-statistic formatting, QC and genome-build harmonization. | Material and methods / Genetic instrument selection and primary mendelian randomization analysis |
-| SeSAMe | Methylation-array preprocessing. | Material and methods / Experimental animal care and ethics |
 | SMR | Used SMR as a supplementary association analysis after primary plasma-protein Mendelian-randomization findings for PCOS, with SMR P<0.05 and a separate HEIDI screen. | Material and methods / SMR and heterogeneity in dependent instruments tests |
 | TwoSampleMR | Instrument harmonization and two-sample Mendelian randomization. | Material and methods / Genetic instrument selection and primary mendelian randomization analysis |
 
