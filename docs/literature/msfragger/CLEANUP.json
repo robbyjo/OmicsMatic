@@ -1,0 +1,93 @@
+{
+  "feature": "MSFragger study-source audit for P027, P038 and P133",
+  "recorded_utc": "2026-12-05 02:17:21 UTC",
+  "published_main": "3e62fa5f6d210daa339f94cece898d82fb4e5b16",
+  "publication_check": {
+    "files": 10,
+    "verified_all_against_git_blobs": true,
+    "pathname_hash_dictionary_sha256": "d7e603037dafa347a4676194dd3083568f18b9a774cf52193e96dfbe0fe6e3d6"
+  },
+  "preservation_before_and_after": {
+    "outer_head": "653afaa99f6a64b59206791aea20592a89e90729",
+    "outer_tracked_files": 45,
+    "worktrees_preserved": true,
+    "protected_files": 4,
+    "merge_state_clear": true
+  },
+  "windows": {
+    "path": "D:\\projects\\JLinAlg\\build\\fu-1\\build",
+    "files": [
+      {
+        "file": "msfragger-pride-files.json",
+        "bytes": 10407,
+        "sha256": "26083c9fadae45fe3b4a7d2672a28b671fe5814a18d03e19c1c9d4f0458a113c"
+      },
+      {
+        "file": "msfragger-study-repeat.json",
+        "bytes": 7174,
+        "sha256": "459bb3e13eed998f612e36b50b9528fa0e67be10c104562e22ac2db2bf788132"
+      }
+    ],
+    "free_before": 3553690198016,
+    "free_after": 3553690218496,
+    "free_delta": 20480
+  },
+  "linux": {
+    "path": "/tmp/omicsmatic-msfragger-audit",
+    "files": {
+      "PROPHET-DATABASE-CHECK.json": 1666,
+      "REFERENCE-GCS.json": 1689,
+      "original/41586_2025_9853_MOESM6_ESM.xlsx": 169303,
+      "original/41586_2026_10993_MOESM30_ESM.xlsx": 20698,
+      "original/PRIDE-as-deposited.fasta": 4568,
+      "original/control.fasta": 101,
+      "original/empty.fasta": 0,
+      "original/header-only.fasta": 21,
+      "test-empty/.meta/db.bin": 83,
+      "test-empty/.meta/meta.bin": 4678,
+      "test-empty/annotate.log": 153,
+      "test-empty/exit": 2,
+      "test-empty/init.log": 276,
+      "test-header/.meta/db.bin": 310,
+      "test-header/.meta/meta.bin": 4694,
+      "test-header/annotate.log": 153,
+      "test-header/exit": 2,
+      "test-header/init.log": 276,
+      "test-manifest/.meta/db.bin": 4762,
+      "test-manifest/.meta/meta.bin": 4718,
+      "test-manifest/annotate.log": 153,
+      "test-manifest/exit": 2,
+      "test-manifest/init.log": 276,
+      "test-valid/.meta/db.bin": 506,
+      "test-valid/.meta/meta.bin": 4682,
+      "test-valid/annotate.log": 153,
+      "test-valid/exit": 2,
+      "test-valid/init.log": 276,
+      "tools/literature/arriba/mirror_references.py": 7421,
+      "tools/literature/arriba/restore_runtime.py": 4349,
+      "tools/literature/arriba/run_human_validation.py": 7365,
+      "tools/literature/msfragger/archive_inputs.py": 1793,
+      "tools/literature/msfragger/study_inputs.py": 463
+    },
+    "logical_bytes": 245594,
+    "free_before": 1747816755200,
+    "free_after": 1747817136128,
+    "free_delta": 380928,
+    "ownership": "Exact task directory owned privately by the authorized account. Each file and directory enumerated; no symlinks, foreign owners, nested filesystems or open files/cwd on the private tree.",
+    "gcs_generations": [
+      "1796436739822824",
+      "1796436740497561"
+    ],
+    "runtime_sha256": "8050961b457ea09b2ab0e4145f566a4237ce37bb77d4e2adaa8ffaf15fd31029"
+  },
+  "logical_bytes_removed": 263175,
+  "measured_free_delta_bytes": {
+    "windows": 20480,
+    "linux": 380928
+  },
+  "recovery": {
+    "P027_P038": "Verified immutable GCS objects and restore commands in REFERENCE-GCS.json.",
+    "P133": "The verified protein report is available via ../metaboanalyst-proteomics/REFERENCE-GCS.json. PRIDE-FILES.json retains the normalized public file inventory. The invalid submitted database remains available from PRIDE under the SHA-256 in STUDY-OUTPUTS.json. The six large raw files were header-checked remotely.",
+    "software": "The five remote scripts are recoverable from the published commit. The original installed Philosopher binary and other active analyses were preserved. The control inputs and command are described in README.md."
+  }
+}
