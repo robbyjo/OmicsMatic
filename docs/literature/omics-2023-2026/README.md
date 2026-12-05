@@ -1,3 +1,17 @@
+# PheWAS diagnosis-code mapping
+
+250 papers · 550 named tools · 289 validated families (66 native, 223 upstream) · 2,933 of 2,933 uses reviewed · 240 missing labels.
+
+Java translates vocabulary-tagged ICD codes to phecodes using PheWAS 0.99.6, with optional hierarchy expansion and duplicate removal.
+
+**Warnings and required actions**
+
+Choose the ICD vocabulary and map release explicitly. In the international ICD10 table, hierarchy expansion removes all output for 105 diagnosis codes. Participant case and control definitions, EHR event aggregation, covariate adjustment and association tests require separate inputs and validation.
+
+[Command and comparison results](../../literature/phewas-r/WORKFLOW.md)
+
+---
+
 # Recurring mutation and QTL workflows
 
 250 papers · 550 named tools · 288 validated families (65 native, 223 upstream) · 2,933 of 2,933 uses reviewed · 241 missing labels.

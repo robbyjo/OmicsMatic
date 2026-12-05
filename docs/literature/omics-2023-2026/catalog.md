@@ -1,3 +1,17 @@
+# PheWAS diagnosis-code mapping
+
+250 papers · 550 named tools · 289 validated families (66 native, 223 upstream) · 2,933 of 2,933 uses reviewed · 240 missing labels.
+
+Java translates vocabulary-tagged ICD codes to phecodes using PheWAS 0.99.6, with optional hierarchy expansion and duplicate removal.
+
+**Warnings and required actions**
+
+Choose the ICD vocabulary and map release explicitly. In the international ICD10 table, hierarchy expansion removes all output for 105 diagnosis codes. Participant case and control definitions, EHR event aggregation, covariate adjustment and association tests require separate inputs and validation.
+
+[Command and comparison results](../../literature/phewas-r/WORKFLOW.md)
+
+---
+
 # Recurring mutation and QTL workflows
 
 250 papers · 550 named tools · 288 validated families (65 native, 223 upstream) · 2,933 of 2,933 uses reviewed · 241 missing labels.
@@ -4134,7 +4148,7 @@ Nature Genetics · 2024-11-21 · [DOI](https://doi.org/10.1038/s41588-024-01952-
 | METAL | Central fixed-effect inverse-variance GWAS meta-analysis before the separate correlated-trait MTAG analysis. | Methods / Discovery GWAS and multitrait analysis of GWAS |
 | MTAG | Combined the primary DCM GWAS with cardiac-MRI GWASs selected by absolute genetic correlation &#124;rg&#124;&gt;0.7 after separate LDSC screening of ten traits. The paragraph explicitly reports MTAG 1.0.8 and maxFDR 2.7%. | Methods / Discovery GWAS and multitrait analysis of GWAS |
 | MultiXcan | Uses S-MulTiXcan0.7.3 with MASH-R expression models from49GTExv8 tissues and dilated-cardiomyopathy GWAS summary statistics for a multitissue TWAS. | Methods / Transcriptome-wide association study |
-| PheWAS R package | The authors tested polygenic-score associations across UK Biobank phenotypes with PheWAS in R 4.0.3. They mapped diagnosis codes to phecodes and used covariate-adjusted logistic regression. | Methods / Phenome-wide association study |
+| PheWAS R package | The authors mapped ICD-9 and ICD-10 in UK Biobank death and hospital records with Phecode Map 1.2. They tested polygenic scores by covariate-adjusted logistic regression in binary phenotypes with at least 20 cases, using the dated PheWAS package in R 4.0.3. | Methods / Phenome-wide association study |
 | PLINK | Applies PRS-CS-derived weights with PLINK --score to UKB participants using variants shared by base, target and LD-reference datasets. | Methods / Polygenic risk score generation and testing |
 | PolyFun | The authors used precomputed per-SNP priors derived from 15 UK Biobank traits for their GWAS and MTAG analyses. SuSiE 0.11.92 used European-ancestry LD from 10,000 UK Biobank participants, up to five causal effects and 95% credible sets. | Methods / Functionally informed fine-mapping of genomic loci |
 | PoPS | Computed PoPS v0.1 gene-feature enrichment scores. Top-three genes at each locus helped define initial candidates, followed by eight equally weighted sources of evidence. Tied final scores did not yield a single high-confidence gene. | Methods / Polygenic priority score |
@@ -5226,7 +5240,7 @@ Nature Genetics · 2026-08-17 · [DOI](https://doi.org/10.1038/s41588-026-02705-
 | AlphaMissense | Compared AlphaMissense-based rare variant polygenic scores with RareEffect, PrimateAI-3D and DeepRVAT in the UK Biobank exome analysis. | Methods / Rare variant PRS calculation |
 | DeepRVAT | The RareEffect study benchmarked DeepRVAT by selecting genes through its discovery pipeline and averaging scores from its 30 pretrained models using 34 annotations. Supplementary Note 2 describes three cholesterol phenotypes. The authors estimated DeepRVAT gene weights in 133,125 UK Biobank 200K participants, and evaluated methods on a common 33,125-person test set. | Methods / Rare variant PRS calculation |
 | LOFTEE | Generated gene groups with the LoF transcript effect estimator. High-confidence LoF calls defined the LoF class; low-confidence calls entered the missense class. | Methods / UKB data analysis |
-| PheWAS R package | The authors mapped ICD-10 diagnoses to phecodes to define binary phenotypes for the rare-variant study. | Methods / UKB data analysis |
+| PheWAS R package | The authors used the PheWAS R package to translate ICD-10 codes to phecodes for binary diseases among 100 quantitative and binary phenotypes in their UK Biobank exome study. | Methods / UKB data analysis |
 | PRS-CS | Used PRS-CS as an alternative method for the common-variant PRS component when comparing and combining it with separately estimated rare-variant scores. | Methods / Rare variant PRS calculation |
 | RareEffect | The authors used RareEffect to estimate gene-level heritability and variant effects by empirical Bayes shrinkage. They assessed signed estimates in UK Biobank exomes and used the estimated effects in rare-variant risk scores. | Results / UKB WES data analysis |
 | SAIGE | Used the SAIGE step1 average-information null-GLMM fitting approach and SAIGE two-sided single-variant score-test P values in the RareEffect analyses. | Methods / Fitting the null generalized mixed model (step 1) |
@@ -5334,7 +5348,7 @@ Nature Genetics · 2025-11-03 · [DOI](https://doi.org/10.1038/s41588-025-02370-
 | AutoComplete | Described AutoComplete as a nonlinear imputation approach. The study selected SoftImpute for its empirical comparison with LTPI. | Methods / Missing value handling in EHR data |
 | LDSC | Derived LDSC trait covariance matrices from PheWeb summaries for LTPI trait selection and used genetic-covariance intercepts to build environmental-correlation inputs. | Methods / Optimizing trait selection for covariance estimation in ATSA |
 | LTPI | LTPI estimated posterior genetic liability from electronic health record phenotypes. The authors evaluated chronic kidney disease prediction in eMERGE and used LTPI scores as phenotypes for nine UK Biobank disease GWAS, selecting up to 30 binary and 20 quantitative traits. REGENIE performed the association tests. | Methods / Comprehensive analysis framework using the UKBB / LTPI score construction |
-| PheWAS R package | The authors used the PheWAS R library and PheCode Map 1.2 to generate 1,866 binary phenotypes from eMERGE-III records. The reported 1.2 version identifies the map. | Results / Applications to eMERGE |
+| PheWAS R package | The authors used PheCode Map 1.2 in the PheWAS R library to derive 1,866 binary phenotypes from ICD-9 and ICD-10 entries for 42,823 European participants aged 20–80 in eMERGE-III. | Results / Applications to eMERGE |
 | PLINK | Performs European autosomal genotype/sample QC before REGENIE GWAS, excluding HLA and applying frequency/count and missingness criteria. | Methods / GWAS association tests |
 | PRSice | Constructed PRSice version 2 scores from LTPI, LTFH, GWAS and SoftImpute analyses in tenfold 90/10 splits, then evaluated target and nontarget prediction and PRS pleiotropy. | Methods / Estimate PRSpleiotropy |
 | REGENIE | Ran two-step REGENIE on a single CPU thread for LTPI, LTFH and baseline GWAS, explicitly omitting binary, Firth and SPA flags. Models included five PCs, genotyping batch, gender and age after autosomal European-sample QC and HLA-region exclusion. | Methods / GWAS association tests |
@@ -7054,7 +7068,7 @@ American Journal of Human Genetics · 2024-07-10 · [DOI](https://doi.org/10.101
 | MEME | Used STREME from MEME Suite 5.5.4 to detect H3-associated k-mers in an intronic MUC5AC VNTR analysis. | Material and methods / NHP allele alignments and intronic VNTR analysis |
 | minimap2 | Aligned phased HPRC/HGSVC/NHP assemblies to CHM13 using minimap2 2.24 with CIGAR inclusion, secondary alignments suppressed, stated divergence &lt;10% and minimum peak alignment score 25,000. | Material and methods / Sequence extractions and phylogenetic analyses |
 | NucFreq | NucFreq and Flagger assessed the contiguity and reliability of the MUC5AC and MUC5B region in phased human assemblies. The authors screened for collapses and misassemblies across the target region. | Material and methods / Long-read sequence assembly and QC |
-| PheWAS R package | The authors used the PheWAS R package for diagnosis-code mapping and condition-level genetic association. They applied aggregate.fun to duplicate EHR entries. | Material and methods / MUC5AC and MUC5B phenome-wide association studies (PheWASs) in All of Us |
+| PheWAS R package | The authors describe ICD-10 to ICD-9 translation, aggregation of duplicate EHR observations and a minimum of two related codes in All of Us. They used PheWAS to test associations with mucin genotypes, adjusting for sex at birth, age and three genetic principal components. | Material and methods / MUC5AC and MUC5B phenome-wide association studies (PheWASs) in All of Us |
 | PLINK | Computes Gabriel-style LD blocks and squared correlations for biallelic encodings of VNTR haplogroups/tag SNPs; the paper also attributes binned Tajima D calculations to PLINK 1.9. | Material and methods / LD block structure and selection detection analyses |
 | rustybam | Identified specific-locus coordinates in individual haplotype assemblies after genome alignment. | Material and methods / Sequence extractions and phylogenetic analyses |
 | SafFire | SafFire supported visual inspection of possible misalignments and regional contiguity around MUC5AC and MUC5B across the human haplotype assemblies. | Material and methods / Long-read sequence assembly and QC |

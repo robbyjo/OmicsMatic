@@ -53392,88 +53392,88 @@
       "doi": "10.1038/s41588-024-01952-y",
       "tool_id": "phewas-r",
       "analysis_role": "Phenotype code mapping and phenome-wide association analysis",
-      "use_summary": "The authors tested polygenic-score associations across UK Biobank phenotypes with PheWAS in R 4.0.3. They mapped diagnosis codes to phecodes and used covariate-adjusted logistic regression.",
-      "implementation_scope_note": "Paper-specific PheWAS R package operations remain pending.",
+      "use_summary": "The authors mapped ICD-9 and ICD-10 in UK Biobank death and hospital records with Phecode Map 1.2. They tested polygenic scores by covariate-adjusted logistic regression in binary phenotypes with at least 20 cases, using the dated PheWAS package in R 4.0.3.",
+      "implementation_scope_note": "Java translates vocabulary-tagged ICD codes to phecodes using PheWAS 0.99.6, with optional hierarchy expansion and duplicate removal. Exact 2018-03-12 software snapshot and vocabulary tables, UK Biobank phenotype construction and fitted associations remain pending.",
       "evidence_paragraph_sha256": "bcd60bdf5e4bdacf61ec2cb9415a5c8bd80cd014cd753ad0628544cee492e132",
       "evidence_paragraph_index": 41,
       "evidence_section": "Methods / Phenome-wide association study",
-      "matched_text": "PheWAS R package",
+      "matched_text": "PheWAS v.2018-03-12",
       "version_reported_near_name": "2018-03-12",
       "source_role_qualification": {
-        "record": "docs/literature/deeprvat/RELATED-SOURCE-ROLES.json",
-        "attribution": "primary article",
-        "disposition": "direct"
+        "record": "docs/literature/phewas-r/SOURCE-ROLES.json",
+        "attribution": "individually reviewed study methods"
       },
       "evidence_source_kind": "primary-jats",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631752/ (article body paragraph 41)",
       "usage_context": "published-human-genetics-method",
-      "version_reported": "2018-03-12"
+      "version_reported": "2018-03-12",
+      "current_implementation_qualification": "docs/literature/phewas-r/NATIVE-COMPARISON.json"
     },
     {
       "pmcid": "PMC13553284",
       "doi": "10.1038/s41588-026-02705-9",
       "tool_id": "phewas-r",
       "analysis_role": "Phenotype code mapping and phenome-wide association analysis",
-      "use_summary": "The authors mapped ICD-10 diagnoses to phecodes to define binary phenotypes for the rare-variant study.",
-      "implementation_scope_note": "Paper-specific PheWAS R package operations remain pending.",
+      "use_summary": "The authors used the PheWAS R package to translate ICD-10 codes to phecodes for binary diseases among 100 quantitative and binary phenotypes in their UK Biobank exome study.",
+      "implementation_scope_note": "Java translates vocabulary-tagged ICD codes to phecodes using PheWAS 0.99.6, with optional hierarchy expansion and duplicate removal. The paper does not give a PheWAS package edition. Individual UK Biobank diagnoses and disease assignments were not released here.",
       "evidence_paragraph_sha256": "92b821a0cef0e35c9d691ae2ad67bf465bc886fc7aa3c98bb745226853f48de0",
       "evidence_paragraph_index": 60,
       "evidence_section": "Methods / UKB data analysis",
       "matched_text": "PheWAS R package",
       "version_reported_near_name": null,
       "source_role_qualification": {
-        "record": "docs/literature/deeprvat/RELATED-SOURCE-ROLES.json",
-        "attribution": "primary article",
-        "disposition": "direct"
+        "record": "docs/literature/phewas-r/SOURCE-ROLES.json",
+        "attribution": "individually reviewed study methods"
       },
       "evidence_source_kind": "primary-jats",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553284/ (article body paragraph 60)",
       "usage_context": "published-human-genetics-method",
-      "version_reported": null
+      "version_reported": null,
+      "current_implementation_qualification": "docs/literature/phewas-r/NATIVE-COMPARISON.json"
     },
     {
       "pmcid": "PMC12597826",
       "doi": "10.1038/s41588-025-02370-4",
       "tool_id": "phewas-r",
       "analysis_role": "Phenotype code mapping and phenome-wide association analysis",
-      "use_summary": "The authors used the PheWAS R library and PheCode Map 1.2 to generate 1,866 binary phenotypes from eMERGE-III records. The reported 1.2 version identifies the map.",
-      "implementation_scope_note": "Paper-specific PheWAS R package operations remain pending.",
+      "use_summary": "The authors used PheCode Map 1.2 in the PheWAS R library to derive 1,866 binary phenotypes from ICD-9 and ICD-10 entries for 42,823 European participants aged 20–80 in eMERGE-III.",
+      "implementation_scope_note": "Java translates vocabulary-tagged ICD codes to phecodes using PheWAS 0.99.6, with optional hierarchy expansion and duplicate removal. Version 1.2 identifies the map. Reproducing the binary phenotype calls requires the original vocabulary release, records and case rules.",
       "evidence_paragraph_sha256": "95616210c9c446089663307fd1786f7f756f8653f8517d96dec035e7a011cf19",
       "evidence_paragraph_index": 26,
       "evidence_section": "Results / Applications to eMERGE",
-      "matched_text": "PheWAS R package",
+      "matched_text": "PheWAS R library",
       "version_reported_near_name": null,
       "source_role_qualification": {
-        "record": "docs/literature/deeprvat/RELATED-SOURCE-ROLES.json",
-        "attribution": "primary article",
-        "disposition": "direct"
+        "record": "docs/literature/phewas-r/SOURCE-ROLES.json",
+        "attribution": "individually reviewed study methods"
       },
       "evidence_source_kind": "primary-jats",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597826/ (article body paragraph 26)",
       "usage_context": "published-human-genetics-method",
-      "version_reported": null
+      "version_reported": null,
+      "current_implementation_qualification": "docs/literature/phewas-r/NATIVE-COMPARISON.json"
     },
     {
       "pmcid": "PMC11344006",
       "doi": "10.1016/j.ajhg.2024.06.007",
       "tool_id": "phewas-r",
       "analysis_role": "Phenotype code mapping and phenome-wide association analysis",
-      "use_summary": "The authors used the PheWAS R package for diagnosis-code mapping and condition-level genetic association. They applied aggregate.fun to duplicate EHR entries.",
-      "implementation_scope_note": "Paper-specific PheWAS R package operations remain pending.",
+      "use_summary": "The authors describe ICD-10 to ICD-9 translation, aggregation of duplicate EHR observations and a minimum of two related codes in All of Us. They used PheWAS to test associations with mucin genotypes, adjusting for sex at birth, age and three genetic principal components.",
+      "implementation_scope_note": "Java translates vocabulary-tagged ICD codes to phecodes using PheWAS 0.99.6, with optional hierarchy expansion and duplicate removal. The paper describes ICD-9 output. The qualified 0.99.6 function produces phecodes. That historical crosswalk, duplicate aggregation, participant assignments and mucin association tests remain pending.",
       "evidence_paragraph_sha256": "bd32222aca3e26cabf8f24fea875743de2d611f9513c05e980aaaf9d2029164f",
       "evidence_paragraph_index": 14,
       "evidence_section": "Material and methods / MUC5AC and MUC5B phenome-wide association studies (PheWASs) in All of Us",
-      "matched_text": "PheWAS R package",
+      "matched_text": "R package PheWAS",
       "version_reported_near_name": null,
       "source_role_qualification": {
-        "record": "docs/literature/deeprvat/RELATED-SOURCE-ROLES.json",
-        "attribution": "primary article",
-        "disposition": "direct"
+        "record": "docs/literature/phewas-r/SOURCE-ROLES.json",
+        "attribution": "individually reviewed study methods"
       },
       "evidence_source_kind": "primary-jats",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11344006/ (article body paragraph 14)",
       "usage_context": "published-human-genetics-method",
-      "version_reported": null
+      "version_reported": null,
+      "current_implementation_qualification": "docs/literature/phewas-r/NATIVE-COMPARISON.json"
     },
     {
       "pmcid": "PMC11525182",

@@ -1,6 +1,8 @@
 # Omics toolbox handover, 2026-12-05
 
-The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **288 tool families** have validated operations, including 65 native Java families and 223 upstream integrations. All 2,933 cataloged paper–tool observations have individually reviewed sources. The inventory lists 550 named tools, including 241 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](recurring-pipeline-roles/REGISTRY.json)
+The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **289 tool families** have validated operations, including 66 native Java families and 223 upstream integrations. All 2,933 cataloged paper–tool observations have individually reviewed sources. The inventory lists 550 named tools, including 240 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](phewas-r/REGISTRY.json)
+
+Java now maps diagnosis codes with PheWAS 0.99.6. The four modes across both released vocabulary tables matched all 465,258 original ordered output rows. Four studies used the R package. The P090 historical map and package snapshot, EHR phenotype construction and association tests remain pending. [Mapping command](phewas-r/WORKFLOW.md) · [Four study roles](phewas-r/FOUR-STUDIES.md) · [Comparison with R](phewas-r/NATIVE-COMPARISON.json)
 
 Nine additional uses cover hdp, Ampliconseq, VarDict and GTEx workflows. [Study methods](recurring-pipeline-roles/README.md)
 
@@ -22,7 +24,7 @@ SEAK 0.4.3 now runs quantitative and binary gene-score tests in Java. The origin
 
 SnapATAC2 now supports both paper-era QC editions and the atlas fragment, doublet, gene activity and clustering operations. Check whether a released matrix contains all cells or only retained nuclei before interpreting a rerun. [SnapATAC2 commands](snapatac2/WORKFLOW.md) · [Study evidence](snapatac2/STUDIES.md)
 
-The next implementation priorities have public comparison data. P153 supplies scE2G prediction tables and fine-mapped GWAS benchmark outputs. P032 publishes SAINT tables; reproducing its MSstats analysis requires the missing intensities. Four human genetics papers used PheWAS. Both ICD vocabulary tables in PheWAS 0.99.6 have been checked with order-preserving joins. [P153 scE2G](sce2g/GWAS-BENCHMARK.md) · [P032 MSstats](msstats/P032.md) · [PheWAS studies and vocabulary checks](phewas-r/FOUR-STUDIES.md)
+The next implementation priorities have public comparison data. P153 supplies scE2G prediction tables and fine-mapped GWAS benchmark outputs. P032 publishes SAINT tables; reproducing its MSstats analysis requires the missing intensities. [P153 scE2G](sce2g/GWAS-BENCHMARK.md) · [P032 MSstats](msstats/P032.md) · [PheWAS studies and vocabulary checks](phewas-r/FOUR-STUDIES.md)
 
 The isoTWAS 1.0.0 commands cover the per-transcript burden test and stagewise association testing. The stagewise comparison used both original cortex association workbooks across all 15 traits. [Burden test](isotwas/NATIVE.md) · [Stagewise testing](isotwas/STAGEWISE.md) · [Original burden comparison](isotwas/ORIGINAL-COMPARISON.json) · [Independent discovery worksheet comparison](isotwas/SELECTED-TABLES.md) · [Seven study uses and input availability](isotwas/STUDY-ROLES.md)
 

@@ -45724,9 +45724,9 @@
     "name": "PheWAS R package",
     "pattern": "(?i)(?:PheWAS\\s+(?:R (?:package|library)|v\\.?\\s*2018-03-12)|R package\\s+PheWAS)",
     "role": "Phenotype code mapping and phenome-wide association in R",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Paper-specific PheWAS R package operations remain pending.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/PhewasMapCli.java",
+    "coverage_note": "Java translates vocabulary-tagged ICD codes to phecodes using PheWAS 0.99.6, with optional hierarchy expansion and duplicate removal.",
     "papers": [
       "P090",
       "P141",
@@ -45734,12 +45734,19 @@
       "P235"
     ],
     "paper_count": 4,
-    "implementation_status": "missing",
-    "implementation_scope": "Paper-specific PheWAS R package operations remain pending.",
-    "implementation_source": null,
-    "source_role_qualification": "docs/literature/deeprvat/RELATED-SOURCE-ROLES.json",
+    "implementation_status": "native-subset-validated",
+    "implementation_scope": "Java translates vocabulary-tagged ICD codes to phecodes using PheWAS 0.99.6, with optional hierarchy expansion and duplicate removal.",
+    "implementation_source": "src/main/java/org/jlinalg/cli/PhewasMapCli.java",
+    "source_role_qualification": "docs/literature/phewas-r/SOURCE-ROLES.json",
     "source_roles_reviewed": 4,
-    "validation_note": "The paper role is reviewed. The software operation is pending."
+    "validation_note": "Choose the ICD vocabulary and map release explicitly. In the international ICD10 table, hierarchy expansion removes all output for 105 diagnosis codes. Participant case and control definitions, EHR event aggregation, covariate adjustment and association tests require separate inputs and validation.",
+    "current_documentation": "docs/literature/phewas-r/WORKFLOW.md",
+    "current_qualification": "docs/literature/phewas-r/NATIVE-COMPARISON.json",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "bgen-python",
