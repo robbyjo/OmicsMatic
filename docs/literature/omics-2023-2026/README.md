@@ -1,3 +1,17 @@
+# Corrected muscat paper attributions
+
+250 papers · 273 validated families (55 native, 218 upstream) · 2,757 reviewed observations · 74 pending · 194 missing labels.
+
+Two prior muscat observations referred to grape cultivars and a city in Oman. One other paper cited the package as background for its Dreamlet analysis.
+
+**Warnings and required actions**
+
+The 250 primary articles supply no verified application of the muscat package. The toolbox retains its sample-aware single-cell methods.
+
+[Source census and corrections](../../literature/muscat/SOURCE-CENSUS.json)
+
+---
+
 # Spatial mapping with Tangram
 
 250 papers · 273 validated families (55 native, 218 upstream) · 2,757 reviewed observations · 76 pending · 194 missing labels.

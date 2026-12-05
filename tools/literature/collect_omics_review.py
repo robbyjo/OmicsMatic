@@ -255,7 +255,17 @@ def named_tool_match(tool, text):
     return None
 
 
-def tool_matches(paragraphs_, registry, preferred_evidence=None):
+# Each decision applies only to a reviewed source paragraph for the specified paper and label.
+EXCLUDED_SOURCE_PARAGRAPHS = {
+    ("PMC11631756", "muscat"): {
+        "00fb62b32b88049248ada75e33512660583c73fbc23e4dd39d57f3cdf8398e07",
+        "5847cf9ba0ddc199aaf14df7365927b8226140d2dcb049e26567bf540e1277c7",
+    },
+    ("PMC13078719", "muscat"): {"e73aa087a00f17fb69de2738ff8cef21223201d854fbd14585aee36da431cf33"},
+}
+
+
+def tool_matches(paragraphs_, registry, preferred_evidence=None, *, pmcid=None):
     found = {}
     preferred_evidence = preferred_evidence or {}
     for paragraph in paragraphs_:
@@ -276,6 +286,8 @@ def tool_matches(paragraphs_, registry, preferred_evidence=None):
             searchable = paragraph.get("match_text", paragraph["text"])
             match = named_tool_match(tool, searchable)
             if not match:
+                continue
+            if paragraph_hash in EXCLUDED_SOURCE_PARAGRAPHS.get((pmcid, tool["id"]), ()):
                 continue
             sentences = re.split(r"(?<=[.!?])\s+(?=[A-Z])", searchable)
             eligible = [s for s in sentences if named_tool_match(tool, s)
@@ -436,7 +448,7 @@ def process(record, registry, retry_failures=False):
         paper_reviews = [r for r in reviews if r["pmcid"] == pmcid]
         validate_supporting_evidence(ps, paper_reviews, {t["id"]: t for t in registry})
         preferred = {r["tool_id"]: r["evidence_paragraph_sha256"] for r in paper_reviews}
-        tools = tool_matches(ps + reviewed_list_paragraphs(root, paper_reviews), registry, preferred)
+        tools = tool_matches(ps + reviewed_list_paragraphs(root, paper_reviews), registry, preferred, pmcid=pmcid)
         licenses = [words(el) for el in root.findall("front/article-meta/permissions/license")]
         code_links = []
         for element in root.iter("ext-link"):

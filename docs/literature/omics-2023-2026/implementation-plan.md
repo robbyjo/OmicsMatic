@@ -1,3 +1,17 @@
+# Corrected muscat paper attributions
+
+250 papers · 273 validated families (55 native, 218 upstream) · 2,757 reviewed observations · 74 pending · 194 missing labels.
+
+Two prior muscat observations referred to grape cultivars and a city in Oman. One other paper cited the package as background for its Dreamlet analysis.
+
+**Warnings and required actions**
+
+The 250 primary articles supply no verified application of the muscat package. The toolbox retains its sample-aware single-cell methods.
+
+[Source census and corrections](../../literature/muscat/SOURCE-CENSUS.json)
+
+---
+
 # Spatial mapping with Tangram
 
 250 papers · 273 validated families (55 native, 218 upstream) · 2,757 reviewed observations · 76 pending · 194 missing labels.
@@ -2118,7 +2132,6 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | MetaSTAAR | 2 | upstream-adapter-validated | MetaSTAAR 0.9.6.3 cohort null models, score statistics, sparse trait-weighted LD and annotation-weighted rare-variant meta-analysis. |
 | SAIGE-GENE | 2 | missing | SAIGE has a bounded original PLINK single-association integration; SAIGE-GENE and Meta-SAIGE remain missing. Nineteen reviewed roles distinguish 16 SAIGE, 2 SAIGE-GENE(+) and 1 Meta-SAIGE uses; P147 published-summary reuse is retained. Direct association, framework reuse, gene tests, LD and external-summary reuse remain distinct. An admitted runtime and explicit installer now support original unmodified SAIGE 1.5.2/R4.5.2 typed development sparse-grm and fit-null operations. Sparse/full GRM, quantitative IRNT, 22 LOCO models and categorical variance-ratio fitting are validated; PLINK single association is now validated; BGEN/VCF, gene/conditional/LD and Meta-SAIGE project analyses must still be skipped. Read SAIGE_NUMERICAL_FINDINGS.md, SAIGE_ASSOCIATION_WORKFLOWS.md and saige-numerical-validation.json for current scope. The separate native unrelated-select component in candidate 9786ba29 requires only Java. It applies explicit phenotype eligibility, ties and complete additive-GRM graph assertions. Its result is maximal, not guaranteed largest; it does not calculate a GRM, fit SAIGE or run association tests. |
 | ComBat | 2 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |
-| muscat | 2 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |
 | PAL2NAL | 2 | native-subset-validated | Native Java v14/v14.1-matching protein-guided codon back-translation through pal2nal-tools. Complete UTF-8 protein FASTA/CLUSTAL and 1..128 DNA/RNA FASTA files; explicit headers, ID/order pairing, placement, exact/relaxed matching, genetic code, normalization, selection, filters, verification thresholds and capacities. Complete raw snapshots, per-cell DNA coordinates, original flanks and every triplet drop remain available. Filtered/expanded FASTA and opaque-ID sequential PHYLIP/CLUSTAL exports are checked; portable verification recomputes the complete mapping and result. No external PAL2NAL runtime or analysis-time installation. Original table 10, initiator and uppercase universal-stop filter differences remain explicit; optional selected-v14-table filtering is a named native departure. Current-source Windows/Linux workflow is available; older released0.3.7 executables lack this command. No full original web/HTML/unknown-residue/partial-splice behavior, inferred author options, PAML inference or full-paper equivalence. Read PAL2NAL_WORKFLOW.md. |
 | Sambamba | 2 | missing | Actual Sambamba execution and study-specific duplicate semantics remain missing; SAMtools/Picard are distinct implementations. |
 | gsMap | 2 | native-subset-validated | Native Java aggregation of matched per-spot spatial LDSC P values by annotation and section, with gsMap v1.73.8 outlier selection, Cauchy combination and unfiltered medians. |

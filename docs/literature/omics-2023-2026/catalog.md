@@ -1,3 +1,17 @@
+# Corrected muscat paper attributions
+
+250 papers · 273 validated families (55 native, 218 upstream) · 2,757 reviewed observations · 74 pending · 194 missing labels.
+
+Two prior muscat observations referred to grape cultivars and a city in Oman. One other paper cited the package as background for its Dreamlet analysis.
+
+**Warnings and required actions**
+
+The 250 primary articles supply no verified application of the muscat package. The toolbox retains its sample-aware single-cell methods.
+
+[Source census and corrections](../../literature/muscat/SOURCE-CENSUS.json)
+
+---
+
 # Spatial mapping with Tangram
 
 250 papers · 273 validated families (55 native, 218 upstream) · 2,757 reviewed observations · 76 pending · 194 missing labels.
@@ -4060,7 +4074,6 @@ Nature Genetics · 2024-11-04 · [DOI](https://doi.org/10.1038/s41588-024-01967-
 | LDAK | SNP heritability and polygenic modelling. | Methods / Heritability estimation |
 | LDpred | LD-aware Bayesian polygenic score construction. | Methods / Polygenic scores |
 | minimap2 | Aligned ONT reads to grape assemblies with minimap2 2.26 to assess split-read gaps and assembly continuity in IGV. | Methods / De novo genome assembly |
-| muscat | Sample-aware single-cell differential state. | Methods / Samples and genome sequencing |
 | PLINK | Used for LD-based variant selection. | Methods / Pangenome variation maps |
 | plotsr | Synteny and structural-rearrangement visualization. | Methods / Comparative genomics |
 | RepeatMasker | Used RepeatMasker 4.1.2 for homology-based TE annotation across29haplotypes with nonredundant repeat catalogs built using RepeatModeler2.0.4 and EDTA2.0.1. | Methods / The annotation of genome assemblies |
@@ -6328,7 +6341,6 @@ American Journal of Human Genetics · 2026-03-24 · [DOI](https://doi.org/10.101
 | BWA | BWA-MEM aligned raw reads to the specified GRCh38 no-alt analysis set. Coverage and variant calling used separately filtered and merged alignments. | Subjects and methods / Read mapping and variant calling |
 | Eagle | Phased Omani genotypes with Eagle 2.4.1 and a GRCh38 genetic map before RFMix2 local-ancestry inference. | Subjects and methods / Local ancestry inference with RFMix v.2 |
 | GATK | The methods name Sentieon as the actual caller implementing GATK best practices on Omani genomes. The results describe the workflow more broadly as GATK. | Subjects and methods / Read mapping and variant calling |
-| muscat | Sample-aware single-cell differential state. | Subjects and methods / Sample collection |
 | PLINK 2 | Used for genetic principal components. | Subjects and methods / Global ancestry inference and principal-component analysis |
 | RFMix | Local ancestry inference. | Subjects and methods / Local ancestry inference with RFMix v.2 |
 | SAMtools | The authors removed PCR duplicates and combined lane-level BAM files into one file per individual after adding read groups. | Subjects and methods / Read mapping and variant calling |

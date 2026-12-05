@@ -1,6 +1,8 @@
 # Omics toolbox handover, 2026-12-04
 
-The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **273 tool families** have validated operations, including 55 native Java families and 218 upstream integrations. Of 2,833 paper–tool observations, 2,757 have individually reviewed sources and 76 await review. The inventory lists 489 named tools, including 194 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](tangram/REGISTRY.json)
+The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **273 tool families** have validated operations, including 55 native Java families and 218 upstream integrations. Of 2,831 paper–tool observations, 2,757 have individually reviewed sources and 74 await review. The inventory lists 488 named tools, including 194 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](tangram/REGISTRY.json)
+
+Two withdrawn muscat observations referred to grape cultivars and a blood bank in Oman. P024 cited the package when explaining its use of Dreamlet. [Source census](muscat/SOURCE-CENSUS.json)
 
 Tangram 1.0.3 maps supplied single-cell and spatial expression, projects genes and transfers cell-type labels. The packaged mapper reproduced all 2,453,148 expression values on the original mouse benchmark and all 2,000 held-out expression values in a separate cell-level control. The same family also has an independent Java annotation projector. The facial atlas's original label selections and mouse study's downstream TISSUE tests require separate verification. [Runtime and scientific comparisons](tangram/MAPPING-RESULTS.md)
 
