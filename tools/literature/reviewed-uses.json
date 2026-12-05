@@ -53318,7 +53318,7 @@
       "tool_id": "seak",
       "analysis_role": "Score tests for gene impairment and comparator variant sets",
       "use_summary": "The authors used SEAK 0.4.3 to test DeepRVAT gene impairment scores for association. They also used SEAK for conventional burden/SKAT and Monti tests. Their conditional analysis included independently associated variants within 500 kb of the gene boundaries as covariates.",
-      "implementation_scope_note": "SEAK score tests, binary and quantitative nulls and conditional covariates need independent qualification. The alternative DeepRVAT plus REGENIE study configuration used REGENIE 3.4.1.",
+      "implementation_scope_note": "Native SEAK 0.4.3 score tests for quantitative and binary phenotypes with fixed-effect covariates cover weighted linear kernels, burdens, Davies and saddle probabilities, and quantitative G2 conditioning. The original runtime also supports quantitative kinship models. Check each test’s method, convergence diagnostics and estimability.",
       "evidence_paragraph_sha256": "ac2f33a4139894ee64b34b6c60cdc97eede9f708d244ca7e729d687bedf76a1c",
       "evidence_paragraph_index": 60,
       "evidence_section": "Methods / DeepRVAT training and association testing on UKBB data / Association testing",
@@ -53332,7 +53332,8 @@
       "evidence_source_kind": "primary-jats",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525182/ (article body paragraph 60)",
       "usage_context": "published-human-genetics-method",
-      "version_reported": "0.4.3"
+      "version_reported": "0.4.3",
+      "current_implementation_qualification": "docs/literature/seak/NATIVE-COMPARISON.json"
     },
     {
       "pmcid": "PMC11525182",

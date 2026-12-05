@@ -1,3 +1,17 @@
+# SEAK rare-variant score tests
+
+250 papers · 512 named tools · 286 validated families (63 native, 223 upstream) · 2,841 of 2,883 observations reviewed · 42 pending · 205 missing labels.
+
+Native SEAK 0.4.3 score tests for quantitative and binary phenotypes with fixed-effect covariates cover weighted linear kernels, burdens, Davies and saddle probabilities, and quantitative G2 conditioning. The original runtime also supports quantitative kinship models. Check each test’s method, convergence diagnostics and estimability.
+
+**Warnings and required actions**
+
+Review per-set status and warnings. Use fixed covariates for the P154 conditional design. Native scoring requires unrelated samples. Use the original quantitative two-kernel model when a kinship adjustment is needed.
+
+[Command and comparison results](../../literature/seak/NATIVE.md)
+
+---
+
 # DeepRVAT pretrained rare-variant scores
 
 250 papers · 512 named tools · 285 validated families (62 native, 223 upstream) · 2,841 of 2,883 observations reviewed · 42 pending · 206 missing labels.
@@ -2038,7 +2052,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | bgen (Python) | 1 | missing | The Python bgen writer remains pending. |
 | PheWAS R package | 4 | missing | Paper-specific PheWAS R package operations remain pending. |
 | DeepRiPe | 2 | missing | DeepRiPe binding predictions were used in two papers. Software execution remains pending. |
-| SEAK | 1 | missing | SEAK score tests, binary and quantitative nulls and conditional covariates need independent qualification. The alternative DeepRVAT plus REGENIE study configuration used REGENIE 3.4.1. |
+| SEAK | 1 | native-subset-validated | Native SEAK 0.4.3 score tests for quantitative and binary phenotypes with fixed-effect covariates cover weighted linear kernels, burdens, Davies and saddle probabilities, and quantitative G2 conditioning. The original runtime also supports quantitative kinship models. Check each test’s method, convergence diagnostics and estimability. |
 | RareEffect | 1 | missing | RareEffect is implemented in the authors' SAIGE 1.5.2 R package. Its heritability and empirical Bayes effect estimation require a separate implementation. |
 | influential | 1 | missing | P032 reports use in network visualization. The source does not specify a centrality statistic. The package awaits qualification. |
 | tidygraph | 1 | missing | P100 calls as_tbl_graph on an attributed igraph before plotting. A qualified tidygraph conversion awaits implementation. |

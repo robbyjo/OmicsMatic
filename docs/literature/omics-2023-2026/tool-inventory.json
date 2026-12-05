@@ -45556,19 +45556,32 @@
     "name": "SEAK",
     "pattern": "(?<![A-Za-z0-9_])SEAK(?![A-Za-z0-9_])",
     "role": "Rare-variant score and kernel association tests",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "SEAK score tests, binary and quantitative nulls and conditional covariates need independent qualification. The alternative DeepRVAT plus REGENIE study configuration used REGENIE 3.4.1.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/SeakNativeStatistics.java",
+    "coverage_note": "Native SEAK 0.4.3 score tests for quantitative and binary phenotypes with fixed-effect covariates cover weighted linear kernels, burdens, Davies and saddle probabilities, and quantitative G2 conditioning. The original runtime also supports quantitative kinship models. Check each test’s method, convergence diagnostics and estimability.",
     "papers": [
       "P154"
     ],
     "paper_count": 1,
-    "implementation_status": "missing",
-    "implementation_scope": "SEAK score tests, binary and quantitative nulls and conditional covariates need independent qualification. The alternative DeepRVAT plus REGENIE study configuration used REGENIE 3.4.1.",
-    "implementation_source": null,
+    "implementation_status": "native-subset-validated",
+    "implementation_scope": "Native SEAK 0.4.3 score tests for quantitative and binary phenotypes with fixed-effect covariates cover weighted linear kernels, burdens, Davies and saddle probabilities, and quantitative G2 conditioning. The original runtime also supports quantitative kinship models. Check each test’s method, convergence diagnostics and estimability.",
+    "implementation_source": "src/main/java/org/jlinalg/cli/SeakNativeStatistics.java",
     "source_role_qualification": "docs/literature/deeprvat/RELATED-SOURCE-ROLES.json",
     "source_roles_reviewed": 1,
-    "validation_note": "The paper role is reviewed. The software operation is pending."
+    "validation_note": "Source-provided PLINK controls, public observational inputs and independent published aggregate checks. The UK Biobank individual-level fits require controlled access.",
+    "current_documentation": "docs/literature/seak/NATIVE.md",
+    "current_qualification": "docs/literature/seak/NATIVE-COMPARISON.json",
+    "original_component_commands": [
+      "seak test"
+    ],
+    "original_component_qualification": "docs/literature/seak/ORIGINAL-PACKAGED.json",
+    "original_component_family_credit": 0,
+    "study_qualification": "docs/literature/seak/STUDIES-COMPARISON.json",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "deepripe",

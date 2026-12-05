@@ -1,0 +1,49 @@
+{
+  "study": "P154",
+  "category": "Public positive-row readback from Supplementary Table 6; individual-level analysis is restricted.",
+  "gene_trait_rows": 352,
+  "distinct_quantitative_traits": 34,
+  "model_training_traits": 21,
+  "additional_traits": 13,
+  "discoveries": {
+    "model_training_traits": 272,
+    "additional_traits": 80
+  },
+  "previously_known": 303,
+  "not_marked_previously_known": 49,
+  "conditional_p_values_present": 349,
+  "conditional_by_group": {
+    "model_training_traits": 272,
+    "additional_traits": 77
+  },
+  "missing_conditional_by_trait": {
+    "WHR": 3
+  },
+  "largest_released_unconditional_p": 2.66189681265585e-06,
+  "first_two_source_rows": [
+    {
+      "trait": "Apolipoprotein A",
+      "gene": "NR1H3",
+      "published_nominal_p": 6.73109303899058e-09,
+      "published_conditional_p": 2.94281808579227e-09
+    },
+    {
+      "trait": "Apolipoprotein A",
+      "gene": "APOA5",
+      "published_nominal_p": 1.73391209954427e-12,
+      "published_conditional_p": 6.65978397450708e-11
+    }
+  ],
+  "paper_source_sha256": {
+    "41588_2024_1919_MOESM4_ESM.xlsx": "9d788fe7a1b88001d3acd6db689bff876d8c94bb09124f81855e2bd36818b0c1",
+    "deeprvat-analysis.zip": "06fbaef3ac961f9c82fae9102c0bce2c3f95f792974d59ed54544a3151639afe"
+  },
+  "conditional_author_notebook": "deeprvat-analysis-main/figure2_association_testing_benchmark/figure2_conditional_analysis.Rmd",
+  "full_all_gene_pvalue_inputs_absent_from_code_archive": true,
+  "family_wise_error_rate": "Author code uses alpha=0.05 and the original all-gene denominator. S6 contains discoveries; the 470K REGENIE test count is not used for these 161K data.",
+  "separate_analyses": [
+    "S6 gives SEAK tests of one gene-impairment score, not gene-level p values for every burden/SKAT or Monti kernel comparator.",
+    "UK Biobank 470K Supplementary Table 9 and the genome-wide Zenodo CSV are REGENIE results.",
+    "The 63 binary traits were also assessed in a distinct comparison. The article reports excessive false positives with standard DeepRVAT on strongly imbalanced traits. S6 contains quantitative traits only."
+  ]
+}

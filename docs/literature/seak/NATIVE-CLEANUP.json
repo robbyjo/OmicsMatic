@@ -1,0 +1,41 @@
+{
+  "publication": "e4eaf5a64f2147a43faa38fa397320f941fa76ff",
+  "native_comparison_sha256": "4472b35d1a7222606967d4a616a4aad45a0021ee89836510a4e997387f1961d4",
+  "linux": {
+    "removed": "/tmp/omicsmatic-seak-native-20261205",
+    "entries": [
+      "qualified",
+      "SeakSpectrumProbe.java",
+      "native_compare.py",
+      "native.log",
+      "NATIVE-COMPARISON.json"
+    ],
+    "regular_files": 127,
+    "logical_file_bytes": 118886,
+    "allocated_bytes": 827392,
+    "available_free_bytes_before": 1760486539264,
+    "available_free_bytes_after": 1760487301120,
+    "observed_change_bytes": 761856,
+    "measurement": "The volume gained 65,536 fewer bytes than the task's allocated blocks during measurement. The source owner's shared control directory was held until this measurement ended."
+  },
+  "windows": {
+    "removed": "D:/projects/JLinAlg/build/fu-1/build/seak-native-20261205",
+    "entries": [
+      "SeakProbe.java",
+      "org/jlinalg/cli/SeakProbe.class",
+      "org/jlinalg/cli/SeakNativeDavies*.class",
+      "org/jlinalg/cli/SeakNativeStatistics*.class"
+    ],
+    "regular_files": 9,
+    "logical_file_bytes": 34681,
+    "available_free_bytes_before": 3538563756032,
+    "available_free_bytes_after": 3538563813376,
+    "observed_change_bytes": 57344
+  },
+  "checks": [
+    "Verified the published comparison blob and SHA-256, source and tests, expected exact task directories, ownership, file types, mount/reparse status, nested Git and instruction files.",
+    "No user Linux process held this path as its working directory, executable, open file or command argument. No Windows Java compiler or runtime was using the isolated probe directory.",
+    "Both removals were verified. Existing scientific work, independent build, original fixtures, private runtime, credentials, and all seven Git worktrees were preserved. Main checkout had 97 status entries before and after."
+  ],
+  "recovery": "The source commit retains scoring code, original control transformation, numerical comparator and tests. REFERENCE.json identifies the verified GCS generation holding the complete released SEAK source and PLINK control inputs."
+}
