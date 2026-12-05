@@ -1,0 +1,124 @@
+{
+  "recorded_utc": "2026-12-05T02:26:33.550608+00:00",
+  "published_commit": "b60dad30d4753e6895239c8acf1430be5c6577fb",
+  "removed": [
+    {
+      "path": "prepared/A1/counts.i32",
+      "bytes": 19191424,
+      "sha256": "f760cbeb7874d64dcbdc9db6d9f0bc9c52c9e7fad2230931d34edff7b663e1a7"
+    },
+    {
+      "path": "prepared/A1/indices.i32",
+      "bytes": 19191424,
+      "sha256": "53482b8e6ed7d3f1613f6a9b7f142d8b3680428f5eeb4fec1df6476139c5df3c"
+    },
+    {
+      "path": "prepared/A1/pointers.i32",
+      "bytes": 4868,
+      "sha256": "8d420904c0813ee238916a78925ff022dad4282fe8d55fb8d147d38275601913"
+    },
+    {
+      "path": "prepared/A1/genes.txt",
+      "bytes": 307959,
+      "sha256": "4d6ea3b5e3813a90a5266506828d6e0e556724da1bf2c40d9d383c15052a77af"
+    },
+    {
+      "path": "prepared/B1/counts.i32",
+      "bytes": 32807252,
+      "sha256": "19af4cc00ff80f4de290d2ba34718b1bdbaf0cfaf2b5501f5e829f8801041fc4"
+    },
+    {
+      "path": "prepared/B1/indices.i32",
+      "bytes": 32807252,
+      "sha256": "79b426aefbcb767b1ba1fd8f32ad4e6a598fe16b8d0635711f774e2aa8a0a252"
+    },
+    {
+      "path": "prepared/B1/pointers.i32",
+      "bytes": 10436,
+      "sha256": "51c7a851473399ea866c143c9f2136db302619ebec4688acf9cd2ab84133b46e"
+    },
+    {
+      "path": "prepared/B1/genes.txt",
+      "bytes": 307959,
+      "sha256": "4d6ea3b5e3813a90a5266506828d6e0e556724da1bf2c40d9d383c15052a77af"
+    },
+    {
+      "path": "prepared/C1/counts.i32",
+      "bytes": 21950172,
+      "sha256": "a310dd36d4756ff625d734e6f7312ee956fcf7ec6b9e0c4dfe7a0f3c38c63018"
+    },
+    {
+      "path": "prepared/C1/indices.i32",
+      "bytes": 21950172,
+      "sha256": "9d47563d2a5b0904d9172f33ede2619f76851d29a44e54d1bfbe2cfe3a651812"
+    },
+    {
+      "path": "prepared/C1/pointers.i32",
+      "bytes": 5448,
+      "sha256": "11eb220a4837d0adee3578ed212be0ef58dd2cbaafd0d96da812bf0c84fa62d3"
+    },
+    {
+      "path": "prepared/C1/genes.txt",
+      "bytes": 307959,
+      "sha256": "4d6ea3b5e3813a90a5266506828d6e0e556724da1bf2c40d9d383c15052a77af"
+    },
+    {
+      "path": "prepared/D1/counts.i32",
+      "bytes": 23929100,
+      "sha256": "9e49696dd392d305ddfd373e8af723eb2a2b0092a0765fd926051528c250c240"
+    },
+    {
+      "path": "prepared/D1/indices.i32",
+      "bytes": 23929100,
+      "sha256": "1189f0d623150a35e3328d8da329a272284196f439663b6b930712893bf7cc01"
+    },
+    {
+      "path": "prepared/D1/pointers.i32",
+      "bytes": 7196,
+      "sha256": "683d3e662c1150f6b380248a15053e07b2bf06907fbfe8e8775428e837c794c1"
+    },
+    {
+      "path": "prepared/D1/genes.txt",
+      "bytes": 307959,
+      "sha256": "4d6ea3b5e3813a90a5266506828d6e0e556724da1bf2c40d9d383c15052a77af"
+    }
+  ],
+  "scientific_comparison": "For each complete input, row and column identifiers, all sparse matrix indices and pointers, all integer counts and spot coordinates matched the retained SpatialRNA object in spacexr 2.2.1.",
+  "retained_section_inputs": [
+    {
+      "section": "A1",
+      "rows": 36601,
+      "spots": 1216,
+      "nonzero": 4797856,
+      "retained_input_rds_sha256": "466f89707ea16f064f606687f46d6e790369e0b28717289b83badb94c704e459"
+    },
+    {
+      "section": "B1",
+      "rows": 36601,
+      "spots": 2608,
+      "nonzero": 8201813,
+      "retained_input_rds_sha256": "a6935592c10b3bbff4ce5d7914775aee07b24e8b28bf70264f9452d620fe195a"
+    },
+    {
+      "section": "C1",
+      "rows": 36601,
+      "spots": 1361,
+      "nonzero": 5487543,
+      "retained_input_rds_sha256": "307e110432a6997b9a700921cda7be461ddd1b4a789a59f626391d25cf5683f9"
+    },
+    {
+      "section": "D1",
+      "rows": 36601,
+      "spots": 1798,
+      "nonzero": 5982275,
+      "retained_input_rds_sha256": "11b0237204097f112e902fe9e19b652fd8ff8e87d7fad20f875cf5bad5948609"
+    }
+  ],
+  "preserved": "The four input RDS objects, spot metadata, published weights, both complete fits for every section, and reference arrays shared by the running donor analysis were retained.",
+  "recovery": "Recover each section from its retained objects/<section>.rds (SpatialRNA counts slot, dgCMatrix i/p/x and ordered rownames). The original GEO data can also be restored from ADRENAL-REFERENCE-GCS.json and prepared with adrenal_counts.py.",
+  "logical_bytes": 197015680,
+  "free_before_bytes": 1743951196160,
+  "free_after_bytes": 1744148201472,
+  "measured_free_change_bytes": 197005312,
+  "exclusive_file_leases": 16
+}
