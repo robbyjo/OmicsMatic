@@ -1,3 +1,17 @@
+# Software reported in P153 Code availability
+
+250 papers · 561 named tools · 291 validated families (68 native, 223 upstream) · 2,947 of 2,947 uses reviewed · 249 missing labels.
+
+Ten additional software families have study-specific source records. Gviz and legacy SnapATAC also appear in other studies.
+
+**Warnings and required actions**
+
+Use the named editions where available. P043 specifies legacy SnapATAC for the global 5-kb view and SnapATAC2 for iterative clustering.
+
+[Study methods and versions](../../literature/p153-code-availability/README.md)
+
+---
+
 # scE2G power-law models for supplied human feature tables
 
 250 papers · 551 named tools · 291 validated families (68 native, 223 upstream) · 2,934 of 2,934 uses reviewed · 239 missing labels.
@@ -3137,6 +3151,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06824-9) · [Pr
 | RepeatMasker | Used HOMER with UCSC mm10 refGene and RepeatMasker annotations to annotate transposable-element overlap at cCREs before separate mixture-model analyses. | Methods / TE analysis |
 | Scrublet | Called doublets with the modified Scrublet workflow in SnapATAC2 on selected 500-bp accessibility tiles, with expected rate 0.08 and score cutoff 0.5. | Methods / Doublet removal |
 | Seurat | Integrates SnapATAC2-derived gene activity with RNA references using CCA/anchors; tests k.anchor values and selects 50 for label transfer, co-embeds UMAP, and selects variable RNA genes for CellOracle inputs. | Methods / Integration analysis with scRNA-seq data |
+| SnapATAC | Before iterative clustering, the authors used legacy SnapATAC with 5-kb genomic-bin features to produce a global UMAP of mouse brain nuclei (Fig. 1c). They separately used SnapATAC2 for iterative clustering with 500-bp features. The paper cites Fang et al. for the legacy visualization and gives no version for that use. | Clustering and cell type annotation |
 | SnapATAC2 | The authors converted paired alignments to fragments, filtered nuclei at 1,000 fragments and TSSe 10, and ran modified Scrublet on selected 500-bp tiles with expected doublet rate 0.08. The paper describes a score cutoff of 0.5. The removal script thresholds doublet probability at &gt;0.5. They used weighted spectral embedding, nearest neighbors and iterative Leiden clustering, and computed gene activity from promoter and gene-body accessibility. | Methods / Doublet removal |
 | UCSC liftOver | Used reciprocal mouse-human liftOver searches to identify orthologous cCREs, with more than50% of bases mapped; accessibility conservation was then assessed against human cCREs. | Methods / Sequence conserved, chromatin accessibility conserved and mouse-specific cCREs |
 | UMAP | Calculated Python UMAP projections with a=1.8956, b=0.8005 and spectral initialization to inspect SnapATAC2 clustering results. Separately visualized RNA/ATAC data in a Seurat 5 integrated co-embedding space. | Methods / Iterative cell clustering / Graph-based clustering |
@@ -5495,7 +5510,14 @@ Nature Genetics · 2026-08-03 · [DOI](https://doi.org/10.1038/s41588-026-02695-
 | ArchR | The authors ran ArchR across all cell types within each dataset and used addPeak2GeneLinks to correlate log-normalized peak accessibility and gene expression across aggregated cells. The uniform benchmark allowed up to one megabase between a peak and transcription start site. | Results / Benchmarking of scE2G models |
 | Cell Ranger | Processed genomes/annotations with cellranger-arc mkref v2.0.2 and ran standard ARC pipelines to obtain multiome count matrices and fragments for public and newly generated datasets. | Methods / Collecting and preprocessing of 10x Multiome data |
 | Cicero | Benchmarked Cicero predictions after subsetting candidate pairs by peak accessibility for individual cell types. | Methods / Published predictors |
+| deMULTIplex2 | Demultiplexed high-quality cells in the K562 dataset generated for this study and the Jurkat and HCT116 datasets. The authors then subsetted the relevant cell types in their Signac/Seurat workflow. | Methods / Quality control for 10x Multiome data |
+| DIRECT-NET | Inferred accessibility–expression links across cell types in each dataset. The authors adapted the aggregation and prediction code for their Seurat objects and the benchmark distance window. | Results / Benchmarking of scE2G models |
+| eQTLEnrichment | Compared overlap with fine-mapped eQTLs against common variants, then evaluated target-gene assignments in matched biosamples. Input was published eQTL Catalogue v7 SuSiE fine-mapping, restricted to distal noncoding variants with PIP &gt; 0.5. The listed GitHub ref is integrated. | Methods / eQTL benchmark |
+| FigR | Used expression–accessibility rank correlations across cell types and compared them with backgrounds matched on accessibility and GC content. Predictions entered the shared benchmark. | Results / Benchmarking of scE2G models |
 | FIMO | Quantified the effect of a variant on a transcription-factor motif using JASPAR motifs and FIMO 5.5.9 match scores. The results show TP73 MA0861.1 aligned to reference and alternative rs7696969 sequences and report log-odds-based motif-match P values. | Methods / Applying scE2G to prioritize causal genes and cell types for GWAS loci |
+| GenomicInteractions | Jointly with Gviz, generated locus plots showing links as arcs and heatmaps alongside pseudobulk accessibility tracks. | Methods / Data visualization / Locus plots |
+| ggdist | Added median points and central 66% and 95% quantile intervals to histogram and violin plots. | Methods / Data visualization / Point intervals |
+| Gviz | Jointly with GenomicInteractions, generated locus plots of predicted links and accessibility. The paper attributes the plots to both packages without assigning individual layers to either. | Methods / Data visualization / Locus plots |
 | GWAS_E2G_benchmarking | The authors evaluated cell-type prediction maps against distal fine-mapped GWAS variants, using enrichment and recall against a common-variant background. They also evaluated credible-set gene links, including the intersection of the top two model and PoPS genes. | Methods / GWAS benchmark |
 | Harmony | The authors integrated PBMC cell-type information from the Healthy Hematopoiesis scRNA-seq reference using Harmony 1.2.0 before Seurat clustering. | Methods / Cell-type annotation |
 | LDSC | Used S-LDSC to test enrichment of complex-trait heritability in predicted nonpromoter enhancers jointly with baseline annotations. | Methods / Applying scE2G to prioritize causal genes and cell types for GWAS loci |
@@ -5503,8 +5525,11 @@ Nature Genetics · 2026-08-03 · [DOI](https://doi.org/10.1038/s41588-026-02695-
 | PoPS | Benchmarked enhancer-to-gene predictions by intersecting the two highest model-ranked genes with the two highest PoPS-ranked genes per credible set. PoPS ranks were also displayed for genes near the lymphocyte-count variant rs7696969. | Methods / GWAS benchmark |
 | scE2G | The authors trained cell-type enhancer-to-gene models using accessibility, estimated contact and, for multiome data, accessibility–expression correlation. They benchmarked predictions from 28 cell types against 15,648 fine-mapped variants for 11 traits, then interpreted 17 traits using maps from 40 cell types. | Methods / Training and applying scE2G |
 | SCENIC+ | Benchmarked SCENIC+ enhancer-gene predictions; the pinned author notebooks record original SCENIC+ prepare_GEX_ACC, search_spance and region_to_gene GBM/SR calls and saved adjacency logs, followed by score reformatting. | Results / Benchmarking of scE2G models |
+| SCENT | Within each cell type, modeled expression using accessibility and technical covariates, and used bootstrap significance for the link scores. | Results / Benchmarking of scE2G models |
 | Seurat | Uses Seurat/Signac workflows for multiome QC and RNA clustering/annotation; NormalizeData supplies RNA values for custom Kendall accessibility-expression correlations, with Harmony used in PBMC reference alignment. | Methods / Cell-type annotation |
 | Signac | Used Signac with Seurat for multiome QC. Used FeatureMatrix to quantify MACS2 2.2.9 peaks intersecting ABC candidate regions, then BinarizeCounts before a custom Kendall correlation analysis. | Methods / Quality control for 10x Multiome data |
+| SnapATAC | For the default comparison the authors used the legacy predictGenePeakPair function. In the uniform analysis they normalized expression with Seurat, binarized accessibility with Signac and fitted a logistic model across cells with accessibility as the response and expression as the predictor. The separately cataloged SnapATAC2 family has ID snapatac2. | Results / Benchmarking of scE2G models |
+| STARE | Computed the generalized Activity-by-Contact (gABC) comparator separately for each cell type using scE2G pseudobulk accessibility counts and a distance-based contact estimate. | Results / Benchmarking of scE2G models |
 | SuSiE | Reused eQTL Catalogue V7 and Finucane-laboratory UKB SuSiE results to benchmark enhancer/gene prediction; applied distinct &gt;50% eQTL, &gt;10% noncoding GWAS and &gt;50% coding-variant PIP criteria. | Methods / eQTL benchmark |
 
 XML SHA-256: `58d7366dacc144c8821f5657fa302461b72ca21490d647dbd8fef420ae138aa5`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -5958,6 +5983,7 @@ American Journal of Human Genetics · 2026-07-24 · [DOI](https://doi.org/10.101
 | --- | --- | --- |
 | CADD | CADD was among the named VEP integrations for candidate GRCh38 variants and was displayed with linkage disequilibrium and functional consequences around selected loci. | Material and methods / Annotation of candidate variants and identification of causal variants through LD analyses, VEP, and GTEx |
 | Ensembl VEP | VEP annotated candidate and LD-linked GRCh38/hg38 variants with named CADD, EVE, Downstream, MaxEntScan, NearestGene, DisGeNET and PHENOTYPES integrations. | Material and methods / Annotation of candidate variants and identification of causal variants through LD analyses, VEP, and GTEx |
+| Gviz | Generated the regional genomic map shown with linkage disequilibrium, CADD scores and variant-consequence annotations around candidate variants in the WGS dataset. The authors used LDheatmap separately for pairwise LD. | Material and methods / Annotation of candidate variants and identification of causal variants through LD analyses, VEP, and GTEx |
 | PLINK | Performs sample/variant QC and pairwise IBD filtering above 0.185, computes PCs from a separately filtered/LD-pruned panel, and runs covariate-adjusted linear PheWAS for physiological traits. | Material and methods / Quality controls for the whole-genome genotyping data |
 
 XML SHA-256: `cccf77ab19ccef0bb718ca6f955d485a32047edf9a44dfcf5142029406b992bf`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -6938,6 +6964,7 @@ American Journal of Human Genetics · 2024-07-24 · [DOI](https://doi.org/10.101
 | featureCounts | Counted exonic reads at gene level with featureCounts 2.0.0. The study reports 60,617 genes and 4,778 samples and used assigned read depth during sample QC. | Subjects and methods / RNA-seq alignment |
 | g:Profiler | Used the gProfiler2 0.2.1 functional profiling function for under-enrichment of Human Phenotype Ontology terms in misexpressed protein-coding genes, with all 3,092 inactive protein-coding genes as custom background. | Subjects and methods / Gene-level features |
 | GATK | Called variants against HS38DH with GATK 4.0.10.1 and used variant quality score recalibration to identify likely false positives before sample and variant QC. | Subjects and methods / WGS |
+| Gviz | Visualized genomic tracks and FusionInspector results in the analysis of gene misexpression and nearby structural variants in whole blood. | Subjects and methods / Genome track visualization |
 | Nextflow | Used the linked rna_seq_interval_5591 Nextflow workflow for RNA-seq QC, STAR and Salmon alignment. Describes FastQC0.11.8, STAR2.7.3a with GRCh38/Ensembl97 and sjdbOverhang75, pooled-junction two-pass alignment and featureCounts2.0.0 exon read counts. | Subjects and methods / RNA-seq alignment |
 | QTLtools | Used QTLtools MBV 1.2 to identify RNA/genotype mismatches during QC and pair RNA-seq with WGS samples; five sample swaps were corrected, and matching sets differed between SNV/indel and structural-variant calls. | Subjects and methods / Quality control of RNA-seq samples |
 | Salmon | Built a GRCh38 cDNA Salmon 1.1.0 index and generated transcript-level RNA-seq quantifications, then obtained transcript/gene matrices with tximport 1.14.2 and annotation/cache packages. The captured linked rna_seq_interval_5591 Salmon module specifies paired ISR reads, sequence/GC/position bias corrections, --useVBOpt and 100 bootstraps. Examined ROPN1B transcript-specific misexpression in inversion carriers. | Subjects and methods / Salmon transcript quantification |

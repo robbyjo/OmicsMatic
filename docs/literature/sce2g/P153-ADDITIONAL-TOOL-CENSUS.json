@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "scope": "Ten named tools from P153 Code availability searched across the 250 frozen full-text XMLs. Positive uses outside P153 and the ten existing P153 source records together account for 13 paper–tool pairs in this census.",
+  "cohort": {
+    "git_commit": "c51e0c423b243a3954ed759c4f0bd5ec34644683",
+    "catalog": "docs/literature/omics-2023-2026/papers.json",
+    "papers": 250,
+    "matching_fulltext_sha256": 250,
+    "manifest_encoding": "UTF-8, one line per catalog-ordered paper: paper ID, PMCID and uncompressed XML SHA-256 joined by tabs, ending in LF.",
+    "manifest_sha256": "f97081c8e8277bfb80a7257544f08298891d55cc5d7bcf1fb7de8e8baabc31d6"
+  },
+  "p153_roles_source": {
+    "path": "docs/literature/sce2g/P153-CODE-AVAILABILITY.json",
+    "sha256": "f5a2c78fc85552a9147457528594936cedc4b5d3a8436397cde11f3844d008e0",
+    "pmcid": "PMC13447104",
+    "doi": "10.1038/s41588-026-02695-8"
+  },
+  "search": {
+    "text": "Case-insensitive screening of names, common spacing and punctuation variants, JATS source URLs, captions, tables, bibliography and Code availability. Bibliographic xrefs were removed for name matching in paragraphs. SnapATAC2 and generic eQTL enrichment were deliberately included initially to resolve identity in context.",
+    "regexes": {
+      "demultiplex2": "(?<!\\w)de[\\s_-]*multi[\\s_-]*plex[\\s._-]*(?:v?2)(?![\\w])",
+      "direct-net": "(?<!\\w)direct[\\s‐‑‒–—_-]*net(?!\\w)",
+      "figr": "(?<!\\w)fig[\\s_-]*r(?!\\w)",
+      "scent": "(?<!\\w)SCENT(?!\\w)",
+      "snapatac": "(?<!\\w)snap[\\s_-]*atac(?![A-Za-z_])",
+      "stare": "(?<!\\w)STARE(?!\\w)",
+      "ggdist": "(?<!\\w)ggdist(?!\\w)",
+      "gviz": "(?<!\\w)g[\\s_-]*viz(?!\\w)",
+      "genomicinteractions": "(?<!\\w)genomicinteractions(?!\\w)",
+      "eqtlenrichment": "(?<!\\w)eQTL[\\s_-]*enrichment(?!\\w)"
+    },
+    "supplementary_checks": "Searched for gABC, the original legacy SnapATAC title, separated GenomicInteractions wording with software context, relevant original method DOIs and source links. The P153 supplement was reviewed separately in the linked record. External supplements or repositories were outside the 250-XML census.",
+    "anchor_convention": "XPath is absolute from /article. Hash the UTF-8 text returned by collect_omics_review.words(node). Numeric paragraph_index follows collect_omics_review.paragraphs(); reference-list elements use null."
+  },
+  "observed_uses": [
+    {
+      "paper_id": "P043",
+      "doi": "10.1038/s41586-023-06824-9",
+      "pmcid": "PMC10719105",
+      "xml_sha256": "f8770e7b1232faedccba9e6bc4ddb1fb4db75a536adeff8473458534dab4d5a1",
+      "tool_id": "snapatac",
+      "use": "ran",
+      "role": "Before iterative clustering, the authors used legacy SnapATAC with 5-kb genomic-bin features to produce a global UMAP of mouse brain nuclei (Fig. 1c). They separately used SnapATAC2 for iterative clustering with 500-bp features. The paper cites Fang et al. for the legacy visualization and gives no version for that use.",
+      "reported_version": null,
+      "anchors": [
+        {
+          "xpath": "/article/body/sec[3]/p[1]",
+          "sha256": "96bff0d0017c06d8c80d46d3581a36ae96eb30613d04cddd4635ab483682f405",
+          "section": "Clustering and cell type annotation",
+          "paragraph_index": 6
+        }
+      ],
+      "supporting_references": [
+        {
+          "jats_id": "CR31",
+          "url": "https://doi.org/10.1038/s41467-021-21583-9",
+          "xpath": "/article/back/ref-list/ref[31]",
+          "sha256": "add366264b66827128c456ca3a989444a08e2ca7b49ff64c8f98198a61126b75",
+          "section": "References",
+          "paragraph_index": null
+        }
+      ]
+    },
+    {
+      "paper_id": "P175",
+      "doi": "10.1016/j.ajhg.2026.07.002",
+      "pmcid": "PMC13504339",
+      "xml_sha256": "cccf77ab19ccef0bb718ca6f955d485a32047edf9a44dfcf5142029406b992bf",
+      "tool_id": "gviz",
+      "use": "ran",
+      "role": "Generated the regional genomic map shown with linkage disequilibrium, CADD scores and variant-consequence annotations around candidate variants in the WGS dataset. The authors used LDheatmap separately for pairwise LD.",
+      "reported_version": null,
+      "anchors": [
+        {
+          "xpath": "/article/body/sec[2]/sec[6]/p[2]",
+          "sha256": "80e3c9d300f26fbc9d1aad462c48b50ab76aef7f35eb4aeed11b140599d5bfd1",
+          "section": "Material and methods / Annotation of candidate variants and identification of causal variants through LD analyses, VEP, and GTEx",
+          "paragraph_index": 14
+        }
+      ],
+      "supporting_references": [
+        {
+          "jats_id": "bib23",
+          "url": "https://doi.org/10.1007/978-1-4939-3578-9_16",
+          "xpath": "/article/body/sec[14]/sec/ref-list/ref[23]",
+          "sha256": "01cbfd8d0c7b3c1b2267d51ea0a8967f572ae3518c75d8c521d9bbf9bd3710a6",
+          "section": "References",
+          "paragraph_index": null
+        }
+      ]
+    },
+    {
+      "paper_id": "P227",
+      "doi": "10.1016/j.ajhg.2024.06.017",
+      "pmcid": "PMC11339615",
+      "xml_sha256": "13a02fb8730969fc33caee388001ecaad9df350a92c96439ca7db88ca49636f8",
+      "tool_id": "gviz",
+      "use": "ran",
+      "role": "Visualized genomic tracks and FusionInspector results in the analysis of gene misexpression and nearby structural variants in whole blood.",
+      "reported_version": "1.38.4",
+      "anchors": [
+        {
+          "xpath": "/article/body/sec[2]/sec[23]/p",
+          "sha256": "7559deb4147b92642dc7d7c37339d294dba9995cc1a7a832987b6f35a078ffb9",
+          "section": "Subjects and methods / Genome track visualization",
+          "paragraph_index": 37
+        }
+      ],
+      "supporting_references": [
+        {
+          "jats_id": "bib59",
+          "url": "https://doi.org/10.1007/978-1-4939-3578-9_16",
+          "xpath": "/article/back/ref-list/ref[59]",
+          "sha256": "02fc0a0c359514eab58371b8e5452deb3921fbebac2d889a9cfb12499bb38417",
+          "section": "References",
+          "paragraph_index": null
+        }
+      ]
+    }
+  ],
+  "incidental_mentions": [
+    {
+      "paper_id": "P014",
+      "tool_id": "scent",
+      "interpretation": "The word scent refers to odor from archaeological residues.",
+      "anchors": [
+        {
+          "xpath": "/article/body/sec[1]/p[3]",
+          "sha256": "ce7e0cb752e803f46c8b3b34387556f4542f755c787084ac50e64d97201e3c16",
+          "section": "Main",
+          "paragraph_index": 3
+        }
+      ]
+    },
+    {
+      "paper_id": "P043",
+      "tool_id": "snapatac",
+      "interpretation": "Paragraph 7 cites prior legacy work in its description of gene scores, but explicitly names SnapATAC2 as the software used there. The positive legacy visualization in paragraph 6 is recorded separately.",
+      "anchors": [
+        {
+          "xpath": "/article/body/sec[3]/p[2]",
+          "sha256": "7009ea81741a86744df990aad886dcfc10f1b3de1f64eb7d4797b9d6c0213166",
+          "section": "Clustering and cell type annotation",
+          "paragraph_index": 7
+        }
+      ]
+    },
+    {
+      "paper_id": "P099",
+      "tool_id": "snapatac",
+      "interpretation": "The preprocessing paragraph cites both the legacy Fang paper (ref. 96) and the SnapATAC2 paper (ref. 97). The authors explicitly say they used SnapATAC2/v1.99.99.3.",
+      "anchors": [
+        {
+          "xpath": "/article/body/sec[4]/sec[11]/p",
+          "sha256": "808d16614db0ca2325533ab9d3c8403699836ffc117df40c733785647f52ac3b",
+          "section": "Methods / Cell filtering, clustering and annotation for EasySci-ATAC",
+          "paragraph_index": 44
+        },
+        {
+          "xpath": "/article/back/ref-list/ref[96]",
+          "sha256": "8cf460f5ff127789531992785587175ad886bcdc7b534a7bb7dc051f1bc748a1",
+          "section": "References",
+          "paragraph_index": null
+        },
+        {
+          "xpath": "/article/back/ref-list/ref[97]",
+          "sha256": "c84a9082d915146ade2c9a7053887dd81dd108dbc5a14be82717381e2542789b",
+          "section": "References",
+          "paragraph_index": null
+        }
+      ]
+    },
+    {
+      "paper_id": "P199",
+      "tool_id": "eqtlenrichment",
+      "interpretation": "The spaced phrase eQTL enrichment describes a comparison of functional enrichment across genomic regions in the Logica study. Neither passage attributes it to the EngreitzLab eQTLEnrichment pipeline.",
+      "anchors": [
+        {
+          "xpath": "/article/body/sec[3]/sec[3]/p[3]",
+          "sha256": "3e734f43426642b4165270d28a7cf46bb26950a4c56046fa54f1bce6cb02c660",
+          "section": "Results / Real data applications",
+          "paragraph_index": 38
+        },
+        {
+          "xpath": "/article/body/sec[3]/sec[3]/p[4]",
+          "sha256": "66470edbce2ba42ad9c5d8d02d0b702c6febd504b76f7d73c652654241dfb83f",
+          "section": "Results / Real data applications",
+          "paragraph_index": 39
+        }
+      ]
+    },
+    {
+      "paper_id": "P228",
+      "tool_id": "genomicinteractions",
+      "interpretation": "The spaced phrase genomic interactions occurs in the cited title of the diffHic package paper. The publication refers to a different named package.",
+      "anchors": [
+        {
+          "xpath": "/article/back/ref-list/ref[42]",
+          "sha256": "d86e811ac6c8d9a933ba44e43a2214d434bb14598fef8c12a59ea4a7948bc56b",
+          "section": "References",
+          "paragraph_index": null
+        }
+      ]
+    }
+  ],
+  "paper_ids_by_tool": {
+    "demultiplex2": [
+      "P153"
+    ],
+    "direct-net": [
+      "P153"
+    ],
+    "figr": [
+      "P153"
+    ],
+    "scent": [
+      "P153"
+    ],
+    "snapatac": [
+      "P043",
+      "P153"
+    ],
+    "stare": [
+      "P153"
+    ],
+    "ggdist": [
+      "P153"
+    ],
+    "gviz": [
+      "P153",
+      "P175",
+      "P227"
+    ],
+    "genomicinteractions": [
+      "P153"
+    ],
+    "eqtlenrichment": [
+      "P153"
+    ]
+  }
+}

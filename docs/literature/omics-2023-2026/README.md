@@ -1,3 +1,17 @@
+# Software reported in P153 Code availability
+
+250 papers · 561 named tools · 291 validated families (68 native, 223 upstream) · 2,947 of 2,947 uses reviewed · 249 missing labels.
+
+Ten additional software families have study-specific source records. Gviz and legacy SnapATAC also appear in other studies.
+
+**Warnings and required actions**
+
+Use the named editions where available. P043 specifies legacy SnapATAC for the global 5-kb view and SnapATAC2 for iterative clustering.
+
+[Study methods and versions](../../literature/p153-code-availability/README.md)
+
+---
+
 # scE2G power-law models for supplied human feature tables
 
 250 papers · 551 named tools · 291 validated families (68 native, 223 upstream) · 2,934 of 2,934 uses reviewed · 239 missing labels.

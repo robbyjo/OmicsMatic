@@ -55259,6 +55259,240 @@
         "record": "docs/literature/sce2g/SOURCE-ROLES.json",
         "attribution": "primary Methods and authors' specific software release"
       }
+    },
+    {
+      "pmcid": "PMC13447104",
+      "doi": "10.1038/s41588-026-02695-8",
+      "tool_id": "demultiplex2",
+      "version_reported": "1.0.1",
+      "analysis_role": "Single-cell sample demultiplexing",
+      "use_summary": "Demultiplexed high-quality cells in the K562 dataset generated for this study and the Jurkat and HCT116 datasets. The authors then subsetted the relevant cell types in their Signac/Seurat workflow.",
+      "implementation_scope_note": "The named package or workflow awaits a source-compatible implementation and direct comparison.",
+      "matched_text": "deMULTIplex2",
+      "evidence_paragraph_index": 44,
+      "evidence_paragraph_sha256": "df6d97b5af50b47ba8254010e2607d0b7505e2209cb5aa4e7c5bca89012d9e50",
+      "evidence_section": "Methods / Quality control for 10x Multiome data",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447104/ (section: Methods / Quality control for 10x Multiome data)",
+      "source_role_qualification": {
+        "record": "docs/literature/p153-code-availability/SOURCE-ROLES.json",
+        "attribution": "reviewed frozen primary source"
+      }
+    },
+    {
+      "pmcid": "PMC13447104",
+      "doi": "10.1038/s41588-026-02695-8",
+      "tool_id": "direct-net",
+      "version_reported": "0.0.1",
+      "analysis_role": "Accessibility–expression association",
+      "use_summary": "Inferred accessibility–expression links across cell types in each dataset. The authors adapted the aggregation and prediction code for their Seurat objects and the benchmark distance window.",
+      "implementation_scope_note": "The named package or workflow awaits a source-compatible implementation and direct comparison.",
+      "matched_text": "DIRECT-NET",
+      "evidence_paragraph_index": 11,
+      "evidence_paragraph_sha256": "982b9594921e574708548f68ef487768de203287109f977eca113bae66c2e28f",
+      "evidence_section": "Results / Benchmarking of scE2G models",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447104/ (section: Results / Benchmarking of scE2G models)",
+      "source_role_qualification": {
+        "record": "docs/literature/p153-code-availability/SOURCE-ROLES.json",
+        "attribution": "reviewed frozen primary source"
+      }
+    },
+    {
+      "pmcid": "PMC13447104",
+      "doi": "10.1038/s41588-026-02695-8",
+      "tool_id": "figr",
+      "version_reported": "0.1.0",
+      "analysis_role": "Accessibility–expression rank correlations",
+      "use_summary": "Used expression–accessibility rank correlations across cell types and compared them with backgrounds matched on accessibility and GC content. Predictions entered the shared benchmark.",
+      "implementation_scope_note": "The named package or workflow awaits a source-compatible implementation and direct comparison.",
+      "matched_text": "FigR",
+      "evidence_paragraph_index": 11,
+      "evidence_paragraph_sha256": "982b9594921e574708548f68ef487768de203287109f977eca113bae66c2e28f",
+      "evidence_section": "Results / Benchmarking of scE2G models",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447104/ (section: Results / Benchmarking of scE2G models)",
+      "source_role_qualification": {
+        "record": "docs/literature/p153-code-availability/SOURCE-ROLES.json",
+        "attribution": "reviewed frozen primary source"
+      }
+    },
+    {
+      "pmcid": "PMC13447104",
+      "doi": "10.1038/s41588-026-02695-8",
+      "tool_id": "scent",
+      "version_reported": "1.0.0",
+      "analysis_role": "Cell-type-specific accessibility–expression association",
+      "use_summary": "Within each cell type, modeled expression using accessibility and technical covariates, and used bootstrap significance for the link scores.",
+      "implementation_scope_note": "The named package or workflow awaits a source-compatible implementation and direct comparison.",
+      "matched_text": "SCENT",
+      "evidence_paragraph_index": 11,
+      "evidence_paragraph_sha256": "982b9594921e574708548f68ef487768de203287109f977eca113bae66c2e28f",
+      "evidence_section": "Results / Benchmarking of scE2G models",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447104/ (section: Results / Benchmarking of scE2G models)",
+      "source_role_qualification": {
+        "record": "docs/literature/p153-code-availability/SOURCE-ROLES.json",
+        "attribution": "reviewed frozen primary source"
+      }
+    },
+    {
+      "pmcid": "PMC10719105",
+      "doi": "10.1038/s41586-023-06824-9",
+      "tool_id": "snapatac",
+      "version_reported": null,
+      "analysis_role": "Single-cell accessibility visualization and association",
+      "use_summary": "Before iterative clustering, the authors used legacy SnapATAC with 5-kb genomic-bin features to produce a global UMAP of mouse brain nuclei (Fig. 1c). They separately used SnapATAC2 for iterative clustering with 500-bp features. The paper cites Fang et al. for the legacy visualization and gives no version for that use.",
+      "implementation_scope_note": "The named package or workflow awaits a source-compatible implementation and direct comparison.",
+      "matched_text": "SnapATAC",
+      "evidence_paragraph_index": 6,
+      "evidence_paragraph_sha256": "96bff0d0017c06d8c80d46d3581a36ae96eb30613d04cddd4635ab483682f405",
+      "evidence_section": "Clustering and cell type annotation",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719105/ (section: Clustering and cell type annotation)",
+      "source_role_qualification": {
+        "record": "docs/literature/p153-code-availability/SOURCE-ROLES.json",
+        "attribution": "reviewed frozen primary source"
+      }
+    },
+    {
+      "pmcid": "PMC13447104",
+      "doi": "10.1038/s41588-026-02695-8",
+      "tool_id": "snapatac",
+      "version_reported": "1.0.0",
+      "analysis_role": "Single-cell accessibility visualization and association",
+      "use_summary": "For the default comparison the authors used the legacy predictGenePeakPair function. In the uniform analysis they normalized expression with Seurat, binarized accessibility with Signac and fitted a logistic model across cells with accessibility as the response and expression as the predictor. The separately cataloged SnapATAC2 family has ID snapatac2.",
+      "implementation_scope_note": "The named package or workflow awaits a source-compatible implementation and direct comparison.",
+      "matched_text": "SnapATAC",
+      "evidence_paragraph_index": 11,
+      "evidence_paragraph_sha256": "982b9594921e574708548f68ef487768de203287109f977eca113bae66c2e28f",
+      "evidence_section": "Results / Benchmarking of scE2G models",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447104/ (section: Results / Benchmarking of scE2G models)",
+      "source_role_qualification": {
+        "record": "docs/literature/p153-code-availability/SOURCE-ROLES.json",
+        "attribution": "reviewed frozen primary source"
+      }
+    },
+    {
+      "pmcid": "PMC13447104",
+      "doi": "10.1038/s41588-026-02695-8",
+      "tool_id": "stare",
+      "version_reported": "1.0.4",
+      "analysis_role": "Activity-by-Contact-based enhancer–gene prediction",
+      "use_summary": "Computed the generalized Activity-by-Contact (gABC) comparator separately for each cell type using scE2G pseudobulk accessibility counts and a distance-based contact estimate.",
+      "implementation_scope_note": "The named package or workflow awaits a source-compatible implementation and direct comparison.",
+      "matched_text": "STARE",
+      "evidence_paragraph_index": 11,
+      "evidence_paragraph_sha256": "982b9594921e574708548f68ef487768de203287109f977eca113bae66c2e28f",
+      "evidence_section": "Results / Benchmarking of scE2G models",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447104/ (section: Results / Benchmarking of scE2G models)",
+      "source_role_qualification": {
+        "record": "docs/literature/p153-code-availability/SOURCE-ROLES.json",
+        "attribution": "reviewed frozen primary source"
+      }
+    },
+    {
+      "pmcid": "PMC13447104",
+      "doi": "10.1038/s41588-026-02695-8",
+      "tool_id": "ggdist",
+      "version_reported": "3.3.3",
+      "analysis_role": "Statistical distribution visualization in R",
+      "use_summary": "Added median points and central 66% and 95% quantile intervals to histogram and violin plots.",
+      "implementation_scope_note": "The named package or workflow awaits a source-compatible implementation and direct comparison.",
+      "matched_text": "ggdist",
+      "evidence_paragraph_index": 70,
+      "evidence_paragraph_sha256": "98d97f66b0789488cb38d5b2d29cdca2309c948a8dcf181ab27abc342b0d2734",
+      "evidence_section": "Methods / Data visualization / Point intervals",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447104/ (section: Methods / Data visualization / Point intervals)",
+      "source_role_qualification": {
+        "record": "docs/literature/p153-code-availability/SOURCE-ROLES.json",
+        "attribution": "reviewed frozen primary source"
+      }
+    },
+    {
+      "pmcid": "PMC13447104",
+      "doi": "10.1038/s41588-026-02695-8",
+      "tool_id": "gviz",
+      "version_reported": "1.46.1",
+      "analysis_role": "Genomic track visualization in R",
+      "use_summary": "Jointly with GenomicInteractions, generated locus plots of predicted links and accessibility. The paper attributes the plots to both packages without assigning individual layers to either.",
+      "implementation_scope_note": "The named package or workflow awaits a source-compatible implementation and direct comparison.",
+      "matched_text": "GViz",
+      "evidence_paragraph_index": 71,
+      "evidence_paragraph_sha256": "97f79a2a34a3d4887df6b0596ca9f8a7d6354f8e3972b8b0bf1d72278c1b4a59",
+      "evidence_section": "Methods / Data visualization / Locus plots",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447104/ (section: Methods / Data visualization / Locus plots)",
+      "source_role_qualification": {
+        "record": "docs/literature/p153-code-availability/SOURCE-ROLES.json",
+        "attribution": "reviewed frozen primary source"
+      }
+    },
+    {
+      "pmcid": "PMC13504339",
+      "doi": "10.1016/j.ajhg.2026.07.002",
+      "tool_id": "gviz",
+      "version_reported": null,
+      "analysis_role": "Genomic track visualization in R",
+      "use_summary": "Generated the regional genomic map shown with linkage disequilibrium, CADD scores and variant-consequence annotations around candidate variants in the WGS dataset. The authors used LDheatmap separately for pairwise LD.",
+      "implementation_scope_note": "The named package or workflow awaits a source-compatible implementation and direct comparison.",
+      "matched_text": "Gviz",
+      "evidence_paragraph_index": 14,
+      "evidence_paragraph_sha256": "80e3c9d300f26fbc9d1aad462c48b50ab76aef7f35eb4aeed11b140599d5bfd1",
+      "evidence_section": "Material and methods / Annotation of candidate variants and identification of causal variants through LD analyses, VEP, and GTEx",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13504339/ (section: Material and methods / Annotation of candidate variants and identification of causal variants through LD analyses, VEP, and GTEx)",
+      "source_role_qualification": {
+        "record": "docs/literature/p153-code-availability/SOURCE-ROLES.json",
+        "attribution": "reviewed frozen primary source"
+      }
+    },
+    {
+      "pmcid": "PMC11339615",
+      "doi": "10.1016/j.ajhg.2024.06.017",
+      "tool_id": "gviz",
+      "version_reported": "1.38.4",
+      "analysis_role": "Genomic track visualization in R",
+      "use_summary": "Visualized genomic tracks and FusionInspector results in the analysis of gene misexpression and nearby structural variants in whole blood.",
+      "implementation_scope_note": "The named package or workflow awaits a source-compatible implementation and direct comparison.",
+      "matched_text": "Gviz",
+      "evidence_paragraph_index": 37,
+      "evidence_paragraph_sha256": "7559deb4147b92642dc7d7c37339d294dba9995cc1a7a832987b6f35a078ffb9",
+      "evidence_section": "Subjects and methods / Genome track visualization",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339615/ (section: Subjects and methods / Genome track visualization)",
+      "source_role_qualification": {
+        "record": "docs/literature/p153-code-availability/SOURCE-ROLES.json",
+        "attribution": "reviewed frozen primary source"
+      }
+    },
+    {
+      "pmcid": "PMC13447104",
+      "doi": "10.1038/s41588-026-02695-8",
+      "tool_id": "genomicinteractions",
+      "version_reported": "1.36.0",
+      "analysis_role": "Genomic interaction visualization in R",
+      "use_summary": "Jointly with Gviz, generated locus plots showing links as arcs and heatmaps alongside pseudobulk accessibility tracks.",
+      "implementation_scope_note": "The named package or workflow awaits a source-compatible implementation and direct comparison.",
+      "matched_text": "GenomicInteractions",
+      "evidence_paragraph_index": 71,
+      "evidence_paragraph_sha256": "97f79a2a34a3d4887df6b0596ca9f8a7d6354f8e3972b8b0bf1d72278c1b4a59",
+      "evidence_section": "Methods / Data visualization / Locus plots",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447104/ (section: Methods / Data visualization / Locus plots)",
+      "source_role_qualification": {
+        "record": "docs/literature/p153-code-availability/SOURCE-ROLES.json",
+        "attribution": "reviewed frozen primary source"
+      }
+    },
+    {
+      "pmcid": "PMC13447104",
+      "doi": "10.1038/s41588-026-02695-8",
+      "tool_id": "eqtlenrichment",
+      "version_reported": null,
+      "analysis_role": "Evaluation against fine-mapped eQTL variants and genes",
+      "use_summary": "Compared overlap with fine-mapped eQTLs against common variants, then evaluated target-gene assignments in matched biosamples. Input was published eQTL Catalogue v7 SuSiE fine-mapping, restricted to distal noncoding variants with PIP > 0.5. The listed GitHub ref is integrated.",
+      "implementation_scope_note": "The named package or workflow awaits a source-compatible implementation and direct comparison.",
+      "matched_text": "eQTL benchmarking pipeline",
+      "evidence_paragraph_index": 61,
+      "evidence_paragraph_sha256": "a37fb06002d44a5dd6e58a56d0c1b5df9e86881a28cbf94bc9fb27a072f3e3b7",
+      "evidence_section": "Methods / eQTL benchmark",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447104/ (section: Methods / eQTL benchmark)",
+      "source_role_qualification": {
+        "record": "docs/literature/p153-code-availability/SOURCE-ROLES.json",
+        "attribution": "reviewed frozen primary source"
+      }
     }
   ]
 }
