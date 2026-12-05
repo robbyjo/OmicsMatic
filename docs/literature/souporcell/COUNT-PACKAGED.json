@@ -1,0 +1,66 @@
+{
+  "jar_sha256": "522f2c3be3814f54afe7d7d0729113f480adee9cd2d38c57899e3a6e535ff28e",
+  "vartrix_sha256": "a1e4f5e1dc5937d0b09bfcdcac3970d76a13f9e6beac5fdf10c78f1d6e517417",
+  "source_archive_sha256": "2ccb5dfdf3b0ee0cb149d181229177fa29b7820f5b77c772014ca32d53df5523",
+  "source_commit": "7f640f2ab390c3cc85cba8f421db7f0759625341",
+  "cases": {
+    "mapq30_umi": {
+      "data_loci": 4,
+      "barcodes": 20,
+      "paired_entries": 4,
+      "matched_files": 4,
+      "all_outputs_byte_identical_to_original": true,
+      "expected_official_matrices_match": null,
+      "summed_ref_coverage": 3,
+      "summed_alt_coverage": 1
+    },
+    "mapq0_umi": {
+      "data_loci": 4,
+      "barcodes": 20,
+      "paired_entries": 4,
+      "matched_files": 4,
+      "all_outputs_byte_identical_to_original": true,
+      "expected_official_matrices_match": true,
+      "summed_ref_coverage": 3,
+      "summed_alt_coverage": 1
+    },
+    "mapq0_reads": {
+      "data_loci": 4,
+      "barcodes": 20,
+      "paired_entries": 4,
+      "matched_files": 4,
+      "all_outputs_byte_identical_to_original": true,
+      "expected_official_matrices_match": true,
+      "summed_ref_coverage": 8,
+      "summed_alt_coverage": 7
+    }
+  },
+  "inputs": {
+    "test.bam": "dfd58996c7cc4dccef179273e5c409839bd04a90e69019f108894f5c5632e8c4",
+    "test.bam.bai": "81ac7233cbd01647121b2f8b04de73865719c80ff51a99e10e8e8f4b6346b80c",
+    "test.fa": "3c70b09d4dce9aace17faad456fabb85584d86bb627868b983361ce2deb85d9d",
+    "test.fa.fai": "004bee3cccdf816b2111238cf8264c30ca6f0e7af623eba637da9b91606d7850",
+    "test.vcf": "fe54ca76ba70da4ede6545d661d4506f360519cb4faa09598f8ee2f2951e16a5",
+    "barcodes.tsv": "e31a3319d76c5c90e1e07dd91aa7070cadec59076ddefa3e2eaa51a39cab00d9",
+    "test_coverage.mtx": "624b4b865a230b4e96f6eb8cc5ef7669ce38b601014bb3d19a3b3b9428c82101",
+    "test_coverage_umi.mtx": "e3d9c59051fc5ffa55ac364ff0f254533d0c6f6eeac03b3875979cb3dc828405",
+    "test_coverage_ref.mtx": "24d0138384700df419a2113e8309b1d24efa94a241560c0c44e697eb01629433",
+    "test_coverage_ref_umi.mtx": "2e94dd8a70d8868aa08ba91e75c1e032b03e9bcb06fb693ba2435d6036b638df"
+  },
+  "default_settings": {
+    "mapq": 30,
+    "umi": true,
+    "scoring_method": "coverage",
+    "threads": 1
+  },
+  "zero_coverage_control": {
+    "original_dimensions": [
+      4,
+      1,
+      0
+    ],
+    "retained_both_empty_matrices": true,
+    "actionable_CB_UB_warning": true
+  },
+  "scope": "Original released four-chromosome-segment RNA test; supplied variant coverage counting."
+}

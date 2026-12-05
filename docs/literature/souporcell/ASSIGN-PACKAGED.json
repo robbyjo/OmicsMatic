@@ -1,0 +1,114 @@
+{
+  "jar_sha256": "522f2c3be3814f54afe7d7d0729113f480adee9cd2d38c57899e3a6e535ff28e",
+  "control_settings": {
+    "donors": 4,
+    "restarts": 100,
+    "seed": 4,
+    "threads": 1,
+    "min_ref": 10,
+    "min_alt": 10
+  },
+  "retained_loci_for_clustering": 430,
+  "status_counts": {
+    "singlet": 837,
+    "doublet": 18,
+    "unassigned": 97
+  },
+  "tables": {
+    "clusters_tmp.tsv": {
+      "data_rows": 952,
+      "columns": 6,
+      "header_present": false,
+      "mismatched_data_rows": 0,
+      "normal_cli_byte_identical": true,
+      "independent_repeat_byte_identical": true
+    },
+    "clusters.tsv": {
+      "data_rows": 952,
+      "columns": 11,
+      "header_present": true,
+      "mismatched_data_rows": 0,
+      "normal_cli_byte_identical": true,
+      "independent_repeat_byte_identical": true
+    }
+  },
+  "negative_controls": {
+    "mispaired": {
+      "exit": 2,
+      "warnings_file": true,
+      "results_withheld": true,
+      "action": "Restore matching REF/ALT coordinate order."
+    },
+    "missing-runtime": {
+      "exit": 3,
+      "warnings_file": true,
+      "results_withheld": true,
+      "action": "Install the pinned core and set --bin-dir."
+    }
+  },
+  "call_comparison": {
+    "mapping": "identity; same labels in both original and packaged stages",
+    "matched_barcodes_and_assignments": 952,
+    "discrepancies": 0
+  },
+  "packaged_inputs": "gzip; VarTrix real-coordinate header, integer count tokens and extra Matrix Market comments",
+  "input": {
+    "source_archive_sha256": "f83f00a2d398f08735fc3b5cd9326027dfe89094c746eb53a03c7f0393788c65",
+    "source_gcs_generation": "1796344847620873",
+    "variant_rows": 3784,
+    "barcode_columns": 952,
+    "synchronized_entries_per_matrix": 72858,
+    "ref_only_entries": 40414,
+    "alt_only_entries": 30865,
+    "biallelic_depth": 87704,
+    "alt_count": 38330,
+    "conversion": "ALT=AD; REF=DP-AD; OTH excluded; both matrices use the same sorted union with explicit zero counts"
+  },
+  "upstream": {
+    "tool": "souporcell",
+    "version": "2.5",
+    "commit": "12f2cfd5c6ddb97eb4fecbcd8e00340b2fe5b37e",
+    "license": "MIT",
+    "source": "https://codeload.github.com/wheaton5/souporcell/tar.gz/refs/tags/v2.5",
+    "source_sha256": "1404b87e44c4452b2f329abb81ce4a8383ed5b7e94f38ff2815c5bed62ec2c7f",
+    "binary_package": "https://conda.anaconda.org/bioconda/linux-64/souporcell-2.5-hc1c3326_0.tar.bz2",
+    "binary_package_sha256": "b098e165fc542927f82667fadce89726bc40f1146fcaf257989477e4bda04b47",
+    "binaries": {
+      "souporcell": {
+        "sha256": "a592cd5736e58695332505713789c5f488cd2489db60f034e4909dc056040c99",
+        "bytes": 1837216,
+        "version_stdout": "souporcell 2.4"
+      },
+      "troublet": {
+        "sha256": "30a471ebd2aaf0d821aae4bb8c5712b76ade5f57888b6bdc5ef8604bb4cc0f58",
+        "bytes": 1563840,
+        "version_stdout": "troublet 2.4"
+      }
+    },
+    "shared_samples_sha256": "c8d47d946584bf3259c5f95b017d99d358d8afa1db2ad3dfcbf5140f7cb5ea56",
+    "distributor_patch": "souporcell/Cargo.toml vcf crate pinned to 0.1.0"
+  },
+  "independent_classification_comparison": {
+    "method": "Vireo 0.5.8 supplied-donor-genotype assignments; independently inferred labels, not ground truth",
+    "common_barcodes": 952,
+    "both_singlets": 822,
+    "matching_donor_on_both_singlets_after_optimal_label_permutation": 813,
+    "cross_tabulation_rows_souporcell_columns_vireo": {
+      "singlet": {
+        "singlet": 822,
+        "doublet": 14,
+        "unassigned": 1
+      },
+      "doublet": {
+        "singlet": 6,
+        "doublet": 12,
+        "unassigned": 0
+      },
+      "unassigned": {
+        "singlet": 88,
+        "doublet": 8,
+        "unassigned": 1
+      }
+    }
+  }
+}
