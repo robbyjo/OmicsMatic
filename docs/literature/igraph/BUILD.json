@@ -1,0 +1,75 @@
+{
+  "packaged_jar_sha256": "c7e6745310b2c41024f85b88d0bbf73ef303b8fcec5fdc155534e6457fe9da3d",
+  "packaged_jar_bytes": 248589504,
+  "targeted_tests": {
+    "org.jlinalg.cli.IgraphConstructorsTest": {
+      "tests": 8,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    "org.jlinalg.cli.IgraphLouvainCliTest": {
+      "tests": 2,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    }
+  },
+  "synthetic_original_controls": {
+    "1.2.7": {
+      "r": "R scripting front-end version 4.0.5 (2021-03-31)",
+      "cases": {
+        "weighted-undirected": "three tables identical",
+        "weighted-out": "three tables identical",
+        "weighted-in": "three tables identical",
+        "weighted-inclusive": "three tables identical",
+        "weighted-strict": "three tables identical",
+        "binary-reciprocal": "three tables identical",
+        "binary-undirected": "three tables identical",
+        "weighted-reciprocal-failure": "original error and fail-closed Java result",
+        "weighted-reciprocal-single": "three tables identical"
+      }
+    },
+    "2.0.3": {
+      "r": "Rscript (R) version 4.2.3 (2023-03-15)",
+      "cases": {
+        "explicit-TRUE-TRUE": "three tables identical",
+        "explicit-TRUE-FALSE": "three tables identical",
+        "explicit-FALSE-TRUE": "three tables identical",
+        "explicit-FALSE-FALSE": "three tables identical",
+        "pruned-inferred": "three tables identical",
+        "missing": "three tables identical"
+      }
+    },
+    "2.1.4": {
+      "r": "Rscript (R) version 4.3.3 (2024-02-29)",
+      "cases": {
+        "explicit-TRUE-TRUE": "three tables identical",
+        "explicit-TRUE-FALSE": "three tables identical",
+        "explicit-FALSE-TRUE": "three tables identical",
+        "explicit-FALSE-FALSE": "three tables identical",
+        "pruned-inferred": "three tables identical",
+        "missing": "three tables identical"
+      }
+    }
+  },
+  "original_versions": [
+    "1.2.7",
+    "2.0.3",
+    "2.1.4"
+  ],
+  "successful_original_graphs": 20,
+  "byte_identical_tables": 60,
+  "expected_original_failures": 1,
+  "source_sha256": {
+    "src/main/java/org/jlinalg/cli/IgraphCli.java": "d0c20d5b529e9f6a2d046ae38f63a5bd661b6e90ae168d951ce72dc3099222d1",
+    "src/main/java/org/jlinalg/cli/IgraphConstructors.java": "6600331e0aa24f6d701666a713cb9e27bb24ade9fc478e9d08026495d8242307",
+    "src/main/java/org/jlinalg/cli/IgraphLouvainCli.java": "ab1e118abb5f7b053d9272a7b525e5065e8db478ed83c461e6b438c59dd8bd56",
+    "src/main/resources/org/jlinalg/cli/igraph_louvain.R": "914ac904603e26786d22dc7a67daea09caab0519615d7f3904dc308dda4931f1",
+    "src/test/java/org/jlinalg/cli/IgraphConstructorsTest.java": "ff8fcb216b0da7d80f6a6c62277f00de60e4cc0132fcd35a9bda6e143c648377",
+    "src/test/java/org/jlinalg/cli/IgraphLouvainCliTest.java": "82d88ce73df5007516280d5fb43ee908b58309d59f65977f880401c630600167",
+    "tools/literature/igraph/compare_constructors.R": "e818f1e91ad5cfdfff65b50b093837b0e8865d21cb622e141a4557515a47730c"
+  },
+  "build": "Local offline Gradle test and executableJar. Normal packaged help passed for graph construction and Louvain.",
+  "comparison": "Unmodified original R constructors; each successful vertex, edge and degree TSV directly compared as raw bytes. The nonempty multi-cell directed reciprocal weighted matrix also failed in the original 1.2.7 release and Java left no result. Study comparisons are documented separately."
+}
