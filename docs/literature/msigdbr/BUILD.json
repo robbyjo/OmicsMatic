@@ -1,0 +1,37 @@
+{
+  "operation": "msigdbr (complete human 7.5.1 tables)",
+  "archive_sha256": "dc30487bdf3594425ae9faec1ca0d7d0cd7278f4f177689133f92880e74acaca",
+  "packaged_jar_sha256": "8bed57d0abd2ce9b8e4da271229519b30d623cbfd95b243313b620937ac86fdf",
+  "packaged_jar_bytes": 248566106,
+  "java_runtime": "openjdk version \"21.0.4\" 2024-07-16 LTS",
+  "test_suites": {
+    "org.jlinalg.cli.MsigdbrCliTest": {
+      "tests": 2,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    "org.jlinalg.omics.MsigdbrHumanTest": {
+      "tests": 4,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    }
+  },
+  "verification": "Offline Windows Gradle targeted test and executableJar; packaged command help passed. Original human release data were exported on a private Linux host. No memberships are bundled.",
+  "source_sha256": {
+    "src/main/java/org/jlinalg/omics/MsigdbrHuman.java": "5fe77a16d7d31b01049fd1e89829f334dbdb92e02e4f86395cd208077c23d351",
+    "src/main/java/org/jlinalg/cli/MsigdbrCli.java": "dd5c612d524346718d9dbac43e71aadb9ed40fae5dbab74905c229cfed63602a",
+    "src/test/java/org/jlinalg/omics/MsigdbrHumanTest.java": "1b194d22ef2977d5b775211987855740de19f47c8566421346ddead743c9b4c7",
+    "src/test/java/org/jlinalg/cli/MsigdbrCliTest.java": "b2ef9821c70250f8f113771021ec6313ea8878dd6479976f1e318d08b52116c1",
+    "tools/literature/msigdbr/export_7_5_1.R": "b8cf2fd06d7207e5049197d11c7b90f928e872bca0af6f1ea70edf4bb24218bd"
+  },
+  "packaged_corrupt_membership_control": {
+    "setup": "Original sets.tsv, genes.tsv and valid release manifest; memberships.tsv truncated to its original header. Query category H.",
+    "exit": 2,
+    "reported": "Checksum mismatch in memberships.tsv",
+    "result_absent": true,
+    "temporary_output_absent": true,
+    "action": "Export a fresh complete bundle from the pinned archive, then rerun using a new output path."
+  }
+}
