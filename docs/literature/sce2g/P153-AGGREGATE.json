@@ -1,0 +1,189 @@
+{
+  "study": "P153",
+  "doi": "10.1038/s41588-026-02695-8",
+  "table_S5": {
+    "fine_grained_rows": 10,
+    "variant_overlap_rows": 9,
+    "gene_linking_rows": 5,
+    "distinct_cell_type_ids": 23,
+    "distinct_trait_ids": 11
+  },
+  "paper_text": {
+    "fine_mapped_variants": 15648,
+    "cell_types": 28,
+    "traits": 11,
+    "multiome_recall_percent": {
+      "without_PoPS": 24.2,
+      "with_PoPS": 12.9
+    }
+  },
+  "archived_rows": {
+    "overlap": 12,
+    "linking": 26,
+    "curve": 5510
+  },
+  "models": {
+    "scE2G_ATAC": {
+      "thresholded_counts": {
+        "nVariantsTotal": 12035,
+        "nVariantsOverlappingEnhancers": 2163,
+        "nCommonVariantsTotal": 87719490,
+        "nCommonVariantsOverlappingEnhancers": 3145084
+      },
+      "recomputed_recall": 0.17972579975072706,
+      "recomputed_enrichment": 5.012729546802535,
+      "gene_linking": {
+        "without_PoPS": {
+          "evaluated": 645,
+          "implied_correct": 169,
+          "implied_predicted": 426,
+          "reconstructed_recall": 0.262015503875969,
+          "reconstructed_precision": 0.3967136150234742
+        },
+        "with_PoPS": {
+          "evaluated": 645,
+          "implied_correct": 82,
+          "implied_predicted": 105,
+          "reconstructed_recall": 0.12713178294573643,
+          "reconstructed_precision": 0.780952380952381
+        }
+      },
+      "score_threshold": 0.174,
+      "distinct_strata": 9,
+      "per_stratum_rows_including_duplicates": 17,
+      "distinct_strata_sum": {
+        "nVariantsTotal": 12035,
+        "nVariantsOverlappingEnhancers": 2163,
+        "nCommonVariantsTotal": 87719490,
+        "nCommonVariantsOverlappingEnhancers": 3145074
+      },
+      "curve_sum_minus_thresholded_table": {
+        "nVariantsTotal": 0,
+        "nVariantsOverlappingEnhancers": 0,
+        "nCommonVariantsTotal": 0,
+        "nCommonVariantsOverlappingEnhancers": -10
+      },
+      "saved_all_matched_curve_row": {
+        "nVariantsTotal": 19097,
+        "nVariantsOverlappingEnhancers": 3467,
+        "nCommonVariantsTotal": 165692370,
+        "nCommonVariantsOverlappingEnhancers": 5953920
+      },
+      "all_matched_curve_equals_sum_including_repeated_rows": true
+    },
+    "scE2G_multiome": {
+      "thresholded_counts": {
+        "nVariantsTotal": 12035,
+        "nVariantsOverlappingEnhancers": 1646,
+        "nCommonVariantsTotal": 87719490,
+        "nCommonVariantsOverlappingEnhancers": 1911445
+      },
+      "recomputed_recall": 0.13676776069796426,
+      "recomputed_enrichment": 6.27650715394242,
+      "gene_linking": {
+        "without_PoPS": {
+          "evaluated": 645,
+          "implied_correct": 167,
+          "implied_predicted": 426,
+          "reconstructed_recall": 0.2589147286821705,
+          "reconstructed_precision": 0.392018779342723
+        },
+        "with_PoPS": {
+          "evaluated": 645,
+          "implied_correct": 83,
+          "implied_predicted": 113,
+          "reconstructed_recall": 0.12868217054263567,
+          "reconstructed_precision": 0.7345132743362832
+        }
+      },
+      "score_threshold": 0.177,
+      "distinct_strata": 9,
+      "per_stratum_rows_including_duplicates": 17,
+      "distinct_strata_sum": {
+        "nVariantsTotal": 12035,
+        "nVariantsOverlappingEnhancers": 1646,
+        "nCommonVariantsTotal": 87719490,
+        "nCommonVariantsOverlappingEnhancers": 1911444
+      },
+      "curve_sum_minus_thresholded_table": {
+        "nVariantsTotal": 0,
+        "nVariantsOverlappingEnhancers": 0,
+        "nCommonVariantsTotal": 0,
+        "nCommonVariantsOverlappingEnhancers": -1
+      },
+      "saved_all_matched_curve_row": {
+        "nVariantsTotal": 19097,
+        "nVariantsOverlappingEnhancers": 2661,
+        "nCommonVariantsTotal": 165692370,
+        "nCommonVariantsOverlappingEnhancers": 3633038
+      },
+      "all_matched_curve_equals_sum_including_repeated_rows": true
+    }
+  },
+  "references": {
+    "Blood_matched.variantOverlap.tsv": {
+      "source": "https://raw.githubusercontent.com/anderssonlab/scE2G_analysis/8096f6548b112f97f0f2eb739f25c6c9dbdba8b4/3.Benchmarking/GWAS/fine_grained_analysis/thresholdedPerformanceComparison/Blood_matched.variantOverlap.tsv",
+      "bytes": 3352,
+      "sha256": "927fcfe1f0e30ef96dbc35731bf562ec5bf1f135da1ac8f4bb78b5d730a3319b",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/sce2g/P153-GWAS-benchmark-v1/Blood_matched.variantOverlap.tsv",
+      "generation": "1796493793530460",
+      "gcs_crc32c": "HuQlnw==",
+      "full_generation_readback_verified": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/sce2g/P153-GWAS-benchmark-v1/Blood_matched.variantOverlap.tsv#1796493793530460",
+        "Blood_matched.variantOverlap.tsv"
+      ]
+    },
+    "Blood_matched.geneLinking.tsv": {
+      "source": "https://raw.githubusercontent.com/anderssonlab/scE2G_analysis/8096f6548b112f97f0f2eb739f25c6c9dbdba8b4/3.Benchmarking/GWAS/fine_grained_analysis/thresholdedPerformanceComparison/Blood_matched.geneLinking.tsv",
+      "bytes": 5882,
+      "sha256": "5a730136658328587b7f02c2a8824ad42f2b48d7018926a41bea8012f87884bf",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/sce2g/P153-GWAS-benchmark-v1/Blood_matched.geneLinking.tsv",
+      "generation": "1796493831991464",
+      "gcs_crc32c": "k4yhRQ==",
+      "full_generation_readback_verified": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/sce2g/P153-GWAS-benchmark-v1/Blood_matched.geneLinking.tsv#1796493831991464",
+        "Blood_matched.geneLinking.tsv"
+      ]
+    },
+    "Blood_matched.values.tsv.gz": {
+      "source": "https://raw.githubusercontent.com/anderssonlab/scE2G_analysis/8096f6548b112f97f0f2eb739f25c6c9dbdba8b4/3.Benchmarking/GWAS/fine_grained_analysis/enrichmentRecallCurves/Blood_matched.values.tsv.gz",
+      "bytes": 357332,
+      "sha256": "a00e92d05d1b075f85d79205a67ec27e4d705dd02a3a3db628ab3a2fbb2e651f",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/sce2g/P153-GWAS-benchmark-v1/Blood_matched.values.tsv.gz",
+      "generation": "1796493841194989",
+      "gcs_crc32c": "5UbVzw==",
+      "full_generation_readback_verified": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/sce2g/P153-GWAS-benchmark-v1/Blood_matched.values.tsv.gz#1796493841194989",
+        "Blood_matched.values.tsv.gz"
+      ]
+    },
+    "41588_2026_2695_MOESM3_ESM.xlsx": {
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13447104.1/41588_2026_2695_MOESM3_ESM.xlsx",
+      "bytes": 1179679,
+      "sha256": "95cffd0f74d8e3f2ae431879b34b5c623fa31de73e4fac54f6a0094a89c199d2",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/sce2g/P153-GWAS-benchmark-v1/41588_2026_2695_MOESM3_ESM.xlsx",
+      "generation": "1796493851021850",
+      "gcs_crc32c": "hHx4MA==",
+      "full_generation_readback_verified": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/sce2g/P153-GWAS-benchmark-v1/41588_2026_2695_MOESM3_ESM.xlsx#1796493851021850",
+        "41588_2026_2695_MOESM3_ESM.xlsx"
+      ]
+    }
+  }
+}
