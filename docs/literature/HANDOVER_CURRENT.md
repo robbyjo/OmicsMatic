@@ -2,7 +2,7 @@
 
 The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **287 tool families** have validated operations, including 64 native Java families and 223 upstream integrations. Of 2,882 paper–tool observations, 2,852 have individually reviewed sources and 30 await review. The inventory lists 511 named tools, including 203 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](snapatac2/REGISTRY.json)
 
-Eleven additional uses have source-reviewed methods. P103 used the SFARI SPARK cohort. The named software inventory incorporates that correction. [Reviewed roles and source links](genetics-tool-roles/README.md)
+Eleven additional uses have source-reviewed methods. P103 used the SFARI SPARK cohort. The named software inventory incorporates that correction. [Reviewed roles and source links](genetics-tool-roles/README.md) The Markdown catalog and implementation plan use the same records as the searchable catalog. Run `python tools/literature/catalog_markdown_tables.py --check` after a catalog update.
 
 CELLEX 1.2.2 now computes four specificity estimators and their aggregate scores in Java from original summaries. Original preprocessing is available for count matrices. All 18 outputs were compared in the authors' mouse benchmark and three deposited human adipose cohorts. CELLECT 1.3.0 remains the P192 follow-up. Qualify its annotations and stratified LD-score regression against Table S1 using the documented cohort labels. [Commands and prerequisites](cellex/WORKFLOW.md) · [Study comparisons](cellex/P192.md) · [Single-cell software roles](cellex/STUDY-ROLES.md)
 

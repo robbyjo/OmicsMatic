@@ -7,6 +7,7 @@ import re
 from tempfile import TemporaryDirectory
 
 from ascat_catalog import checksums, verify_sums
+from catalog_markdown_tables import MARKER, render_papers, render_plan
 
 
 def require(ok,message):
@@ -40,9 +41,14 @@ def publish_review_views(before, meta, papers, tools, summary, groups, previous_
     browser_label = html.escape(guide_label or "Command and study roles")
     header = f"# {title}\n\n{counts}.\n\n{detail}\n\n**Warnings and required actions**\n\n{action}\n\n[{markdown_label}](../../{guide})\n\n---\n\n"
     changed = {}
+    canonical_tables = MARKER.encode() in before[meta[5]]
     for name in meta[3:7]:
         body = before[name].decode()
-        if name == meta[5]:
+        if canonical_tables and name == meta[5]:
+            body = render_papers(body, papers)
+        elif canonical_tables and name == meta[6]:
+            body = render_plan(body, tools, papers)
+        elif name == meta[5]:
             sections = re.split(r"(?m)(?=^## P\d{3}:)", body)
             for tool, roles in groups:
                 if previous_name is not None and tool["name"] != previous_name:
@@ -53,7 +59,7 @@ def publish_review_views(before, meta, papers, tools, summary, groups, previous_
             body = "".join(sections)
             for tool, roles in groups:
                 body = add_paper_rows(body, tool["name"], roles)
-        if name == meta[6]:
+        elif name == meta[6]:
             replacements = {}
             for t, roles in groups:
                 old_name = previous_name or t["name"]
