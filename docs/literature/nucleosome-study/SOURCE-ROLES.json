@@ -1,0 +1,295 @@
+{
+  "checked_papers": 250,
+  "full_cohort_census": [
+    "biostrings",
+    "bsgenome",
+    "seqpattern"
+  ],
+  "paper_specific_review": {
+    "alphafold": [
+      "P013"
+    ],
+    "iranges": [
+      "P013"
+    ],
+    "fithichip": [
+      "P013"
+    ],
+    "ucsc-bigwigtowig": [
+      "P013"
+    ]
+  },
+  "roles": {
+    "alphafold": {
+      "P013": {
+        "pmcid": "PMC11798873",
+        "doi": "10.1038/s41586-024-08333-9",
+        "xml_sha256": "4787955e5434581fd5843e30b9ebacc89fb4cac5b4021de23d36ddfdd0d91eda",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 23,
+            "section": "MYC follows different motif grammar",
+            "paragraph_sha256": "9032083012da66e86a93eb3fe57b7742377ee29ac4951b114811e6937ba890cd",
+            "matched_text": "AlphaFold"
+          },
+          {
+            "paragraph_index": 124,
+            "section": "Methods / Bioinformatics / Protein structure visualization",
+            "paragraph_sha256": "82aa951f83cc39513fb773065ca7bf4cd52cf7ad63bad8c266adfa8bf2ca7672",
+            "matched_text": "AlphaFold"
+          }
+        ],
+        "primary_paragraph_index": 124,
+        "role": "Predict a human transcription-factor complex with AlphaFold-Multimer",
+        "use_summary": "The authors used the COSMIC2 portal and AlphaFold-Multimer to predict a complex from the DNA-binding domains of MYC, MAX and TFAP2C. PyMOL aligned the model to an experimental structure.",
+        "scope": "The current project lookup retrieves precomputed structures. The study's multimer prediction requires separate execution.",
+        "version_reported": null,
+        "review_disposition": "direct"
+      }
+    },
+    "iranges": {
+      "P013": {
+        "pmcid": "PMC11798873",
+        "doi": "10.1038/s41586-024-08333-9",
+        "xml_sha256": "4787955e5434581fd5843e30b9ebacc89fb4cac5b4021de23d36ddfdd0d91eda",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 109,
+            "section": "Methods / Bioinformatics / Motif position analysis on TF-bound nucleosomes",
+            "paragraph_sha256": "d4c6c58e119adc9ba532c39c605b6fcae122d551674c6c188e58c013225aa305",
+            "matched_text": "IRanges"
+          },
+          {
+            "paragraph_index": 110,
+            "section": "Methods / Bioinformatics / Motif position analysis on TF-bound nucleosomes",
+            "paragraph_sha256": "fe4bf1a034b966ed926b861eaf41a7ea20fe105fb6bb50e77b89bf3817721bda",
+            "matched_text": "IRanges"
+          },
+          {
+            "paragraph_index": 111,
+            "section": "Methods / Bioinformatics / Motif position analysis on TF-bound nucleosomes",
+            "paragraph_sha256": "fbb6952253a7aba5dcbbdec16ec1846fe5ce9d862804a63cddbd9e1a6ad806de",
+            "matched_text": "IRanges"
+          }
+        ],
+        "primary_paragraph_index": 109,
+        "role": "Expand nucleosome dyads into sequence and plotting windows",
+        "use_summary": "IRanges extended one-base dyads to 160-base fragments and supplied the symmetric windows used for heat maps and motif-position density plots.",
+        "scope": "The reported window widths depend on the figure and analysis.",
+        "version_reported": null,
+        "review_disposition": "direct"
+      }
+    },
+    "fithichip": {
+      "P013": {
+        "pmcid": "PMC11798873",
+        "doi": "10.1038/s41586-024-08333-9",
+        "xml_sha256": "4787955e5434581fd5843e30b9ebacc89fb4cac5b4021de23d36ddfdd0d91eda",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 18,
+            "section": "OSK signpost elements are within loops",
+            "paragraph_sha256": "8bd11eff91af378431728aa8d54490ecd3d5edde36ddea2d69e848220ae85cd8",
+            "matched_text": "FitHiChIP"
+          },
+          {
+            "paragraph_index": 117,
+            "section": "Methods / Bioinformatics / Micro-C loop calling and cis-interactions between ChIP–seq peaks",
+            "paragraph_sha256": "a062cfcccb3cf2cf5f0add9a7772f0d30b1e9e1c1b4c4761767bb284f587c845",
+            "matched_text": "FitHiChIP"
+          }
+        ],
+        "primary_paragraph_index": 117,
+        "role": "Call Micro-C contacts between transcription-factor binding sites",
+        "use_summary": "FitHiChIP used Micro-C contact matrices and MACS2 broad peaks to call significant loops. The authors specified 1-kb bins, a 1-kb to 2-Mb distance range, coverage-bias regression, merged interactions and a 0.01 q-value.",
+        "scope": "Retain the authors' contact matrix, peaks and FitHiChIP configuration for a loop-calling comparison.",
+        "version_reported": null,
+        "review_disposition": "direct"
+      }
+    },
+    "ucsc-bigwigtowig": {
+      "P013": {
+        "pmcid": "PMC11798873",
+        "doi": "10.1038/s41586-024-08333-9",
+        "xml_sha256": "4787955e5434581fd5843e30b9ebacc89fb4cac5b4021de23d36ddfdd0d91eda",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 94,
+            "section": "Methods / Bioinformatics / Read density analysis",
+            "paragraph_sha256": "de60df5598dcaca617024e268242ed5fd87f39dc5f4b0e5814f3982beeab84db",
+            "matched_text": "bigWigToWig"
+          }
+        ],
+        "primary_paragraph_index": 94,
+        "role": "Convert normalized signal tracks to WIG",
+        "use_summary": "The study converted RPGC-normalized ChIP-seq and ATAC-seq bigWigs to WIG before wig2bed and BEDOPS quantified signal under peak summits.",
+        "scope": "Conversion acts on the supplied track. bamCoverage supplied normalization and bedmap performed interval quantification.",
+        "version_reported": null,
+        "review_disposition": "direct"
+      }
+    },
+    "biostrings": {
+      "P013": {
+        "pmcid": "PMC11798873",
+        "doi": "10.1038/s41586-024-08333-9",
+        "xml_sha256": "4787955e5434581fd5843e30b9ebacc89fb4cac5b4021de23d36ddfdd0d91eda",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 109,
+            "section": "Methods / Bioinformatics / Motif position analysis on TF-bound nucleosomes",
+            "paragraph_sha256": "d4c6c58e119adc9ba532c39c605b6fcae122d551674c6c188e58c013225aa305",
+            "matched_text": "Biostrings"
+          },
+          {
+            "paragraph_index": 110,
+            "section": "Methods / Bioinformatics / Motif position analysis on TF-bound nucleosomes",
+            "paragraph_sha256": "fe4bf1a034b966ed926b861eaf41a7ea20fe105fb6bb50e77b89bf3817721bda",
+            "matched_text": "Biostrings"
+          }
+        ],
+        "primary_paragraph_index": 109,
+        "role": "Reverse-complement motif matrices for strand-specific analysis",
+        "use_summary": "Biostrings reverseComplement supplied reverse-orientation position-weight matrices for motif counting and the strand-resolved heat maps around nucleosome dyads.",
+        "scope": "The source identifies a matrix operation. Motif scanning, smoothing and plotting used other packages.",
+        "version_reported": null,
+        "review_disposition": "direct"
+      },
+      "P097": {
+        "pmcid": "PMC12695657",
+        "doi": "10.1038/s41588-025-02413-w",
+        "xml_sha256": "c2fc5b55fb192193520c907287ad57fec48a06a6d0e5aca760cb5f25c25f7e79",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 43,
+            "section": "Methods / Peptide mapping",
+            "paragraph_sha256": "c2772f1ed55918412aaf34b63d9136f9547bba1481cd9e09aa0331da3524bf39",
+            "matched_text": "Biostrings"
+          }
+        ],
+        "primary_paragraph_index": 43,
+        "role": "Align measured peptides to their protein sequences",
+        "use_summary": "After DIA-NN quantification, the authors used Biostrings to align peptides to their corresponding protein sequences and related peptide coverage to detection rates across samples.",
+        "scope": "The paper identifies Biostrings 2.60.2 and the alignment objective. It leaves the specific alignment function and settings unspecified.",
+        "version_reported": "2.60.2",
+        "review_disposition": "direct"
+      }
+    },
+    "seqpattern": {
+      "P013": {
+        "pmcid": "PMC11798873",
+        "doi": "10.1038/s41586-024-08333-9",
+        "xml_sha256": "4787955e5434581fd5843e30b9ebacc89fb4cac5b4021de23d36ddfdd0d91eda",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 109,
+            "section": "Methods / Bioinformatics / Motif position analysis on TF-bound nucleosomes",
+            "paragraph_sha256": "d4c6c58e119adc9ba532c39c605b6fcae122d551674c6c188e58c013225aa305",
+            "matched_text": "seqPattern"
+          },
+          {
+            "paragraph_index": 111,
+            "section": "Methods / Bioinformatics / Motif position analysis on TF-bound nucleosomes",
+            "paragraph_sha256": "fbb6952253a7aba5dcbbdec16ec1846fe5ce9d862804a63cddbd9e1a6ad806de",
+            "matched_text": "seqPattern"
+          },
+          {
+            "paragraph_index": 113,
+            "section": "Methods / Bioinformatics / Motif analysis on TF-bound nucleosome arrays",
+            "paragraph_sha256": "e03eb9fa03ee2dda6dbbdb323a85399d5fdf263c7222c014d261c91e19f2b842",
+            "matched_text": "seqPattern"
+          }
+        ],
+        "primary_paragraph_index": 109,
+        "role": "Count motif hits and plot their positions near bound nucleosomes",
+        "use_summary": "seqPattern motifScanHits counted strand-specific motif hits; plotMotifOccurrenceAverage summarized their positions for both single nucleosomes and nucleosome arrays.",
+        "scope": "The paper uses distinct match thresholds and smoothing settings for mononucleosomes and arrays.",
+        "version_reported": null,
+        "review_disposition": "direct"
+      }
+    },
+    "bsgenome": {
+      "P013": {
+        "pmcid": "PMC11798873",
+        "doi": "10.1038/s41586-024-08333-9",
+        "xml_sha256": "4787955e5434581fd5843e30b9ebacc89fb4cac5b4021de23d36ddfdd0d91eda",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 109,
+            "section": "Methods / Bioinformatics / Motif position analysis on TF-bound nucleosomes",
+            "paragraph_sha256": "d4c6c58e119adc9ba532c39c605b6fcae122d551674c6c188e58c013225aa305",
+            "matched_text": "BSgenomes"
+          }
+        ],
+        "primary_paragraph_index": 109,
+        "role": "Retrieve positive-strand reference sequences for nucleosome ranges",
+        "use_summary": "The authors used getSeq on the positive strand of the extended nucleosome ranges to supply sequences for strand-specific motif analysis.",
+        "scope": "The paper spells the resource BSgenomes. The reference sequence is separate from the PWM scan.",
+        "version_reported": null,
+        "review_disposition": "direct"
+      },
+      "P051": {
+        "pmcid": "PMC12823425",
+        "doi": "10.1038/s41586-025-09807-0",
+        "xml_sha256": "9182a4004117036e7be71b48cabb34755f397746ef0fe821dfad01f64fa2c129",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 100,
+            "section": "Methods / Data processing / Motif enrichment analysis",
+            "paragraph_sha256": "1ba4a456a3d1c9d5e6926900958ee479775ce6cc402a2441fbbf48c125c525be",
+            "matched_text": "BSgenome"
+          },
+          {
+            "paragraph_index": 101,
+            "section": "Methods / Data processing / Transcription factor activity",
+            "paragraph_sha256": "9378a1bba5397ec206c18a2a834889230aab0af0b05c21164524bcfef729a461",
+            "matched_text": "BSgenome"
+          }
+        ],
+        "primary_paragraph_index": 100,
+        "role": "Supply the mouse mm10 sequence reference for motif analysis",
+        "use_summary": "BSgenome.Mmusculus.UCSC.mm10 supplied the reference for peak motif annotation and the chromVAR calculation of per-cell transcription-factor activity.",
+        "scope": "The motif collection came from JASPAR2020. The 1.28.0 version in paragraph 101 belongs to chromVAR.",
+        "version_reported": null,
+        "review_disposition": "direct"
+      },
+      "P139": {
+        "pmcid": "PMC11525195",
+        "doi": "10.1038/s41588-024-01892-7",
+        "xml_sha256": "3e30aea6621a602bcd402a2e1ced0d8f4d08f298749bb7a586c813a85872cae0",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 62,
+            "section": "Methods / CM quality control",
+            "paragraph_sha256": "172b458435e64a6a2eae82b631b52b604f1320876d67344bd9be93a23e025fd7",
+            "matched_text": "BSgenome"
+          }
+        ],
+        "primary_paragraph_index": 62,
+        "role": "Supply the hg19 reference for comparing enhancer pairs within domains",
+        "use_summary": "The authors described bringing ENCODE GM12878 domain coordinates onto hg19 and named BSgenome.Hsapiens.UCSC.hg19 1.4.3 as the genome reference for comparing domain membership.",
+        "scope": "Version 1.4.3 identifies the genome data package. The paper does not identify BSgenome as the coordinate-liftover engine.",
+        "version_reported": "1.4.3",
+        "review_disposition": "direct"
+      },
+      "P146": {
+        "pmcid": "PMC10632143",
+        "doi": "10.1038/s41588-023-01545-1",
+        "xml_sha256": "bbf17164639a6bbbb9d2437e32807e743c69abae1be5d1e39a9d8d83dcbdf46d",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 52,
+            "section": "Methods / Mutational signatures / Characterization of the psoralen signature",
+            "paragraph_sha256": "2185ed51db1bff4eda13c5b5a60db73f3694ae50600ee9e81a2a1fce8cba9f13",
+            "matched_text": "BSgenome"
+          }
+        ],
+        "primary_paragraph_index": 52,
+        "role": "Supply sequence context for the psoralen mutation spectrum",
+        "use_summary": "The authors used BSgenome 1.60.0 with MutationalPatterns 3.4.0 to visualize trinucleotide and pentanucleotide mutation spectra associated with psoralen exposure.",
+        "scope": "The separately described transcriptional strand-bias tests used MutationalPatterns and TxDb gene annotations.",
+        "version_reported": "1.60.0",
+        "review_disposition": "direct"
+      }
+    }
+  }
+}

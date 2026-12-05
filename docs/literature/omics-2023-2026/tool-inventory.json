@@ -14580,7 +14580,10 @@
     "implementation_scope": "Scope limited to the existing adapter, lookup or export; upstream software is not bundled.",
     "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
     "source_role_qualification": "docs/literature/alphafold-variant-studies/SOURCE-ROLES.json",
-    "source_roles_reviewed": 4
+    "source_roles_reviewed": 5,
+    "additional_source_role_qualifications": [
+      "docs/literature/nucleosome-study/SOURCE-ROLES.json"
+    ]
   },
   {
     "id": "featurecounts",
@@ -35968,7 +35971,9 @@
     "implementation_status": "method-overlap",
     "implementation_source": "src/main/java/org/jlinalg/genetics/GenomicIntervals.java",
     "implementation_scope": "Related native interval arithmetic exists; R IntegerRanges/Rle, grouping and package-specific metadata/recycling semantics require separate work.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
+    "source_roles_reviewed": 2,
+    "source_role_qualification": "docs/literature/nucleosome-study/SOURCE-ROLES.json"
   },
   {
     "id": "hyphy",
@@ -37794,7 +37799,9 @@
     "implementation_status": "missing",
     "implementation_source": null,
     "implementation_scope": "FitHiChIP contact models, input contracts and study configuration remain missing.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
+    "source_roles_reviewed": 1,
+    "source_role_qualification": "docs/literature/nucleosome-study/SOURCE-ROLES.json"
   },
   {
     "id": "meme-chip",
@@ -37828,7 +37835,9 @@
     "implementation_status": "missing",
     "implementation_source": null,
     "implementation_scope": "The named converter and indexed signal decoder remain missing.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
+    "source_roles_reviewed": 1,
+    "source_role_qualification": "docs/literature/nucleosome-study/SOURCE-ROLES.json"
   },
   {
     "id": "dropest",
@@ -44994,5 +45003,66 @@
     "validation_note": "Spatial imputation workflow awaits qualification on the original software and study inputs.",
     "source_roles_reviewed": 1,
     "source_role_qualification": "docs/literature/spatial-imputation/SOURCE-ROLES.json"
+  },
+  {
+    "id": "biostrings",
+    "name": "Biostrings",
+    "pattern": "\\bBiostrings\\b",
+    "role": "Sequence and motif matrix operations in Bioconductor",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "The published use is source-reviewed. The cited package operation awaits qualification.",
+    "papers": [
+      "P013",
+      "P097"
+    ],
+    "paper_count": 2,
+    "implementation_status": "missing",
+    "implementation_source": null,
+    "implementation_scope": "The published use is source-reviewed. The cited package operation awaits qualification.",
+    "validation_note": "The published use is source-reviewed. The cited package operation awaits qualification.",
+    "source_roles_reviewed": 2,
+    "source_role_qualification": "docs/literature/nucleosome-study/SOURCE-ROLES.json"
+  },
+  {
+    "id": "seqpattern",
+    "name": "seqPattern",
+    "pattern": "\\bseqPattern\\b",
+    "role": "Count and plot motif occurrences around genomic features",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "The published use is source-reviewed. The cited package operation awaits qualification.",
+    "papers": [
+      "P013"
+    ],
+    "paper_count": 1,
+    "implementation_status": "missing",
+    "implementation_source": null,
+    "implementation_scope": "The published use is source-reviewed. The cited package operation awaits qualification.",
+    "validation_note": "The published use is source-reviewed. The cited package operation awaits qualification.",
+    "source_roles_reviewed": 1,
+    "source_role_qualification": "docs/literature/nucleosome-study/SOURCE-ROLES.json"
+  },
+  {
+    "id": "bsgenome",
+    "name": "BSgenome",
+    "pattern": "\\bBSgenomes?\\b",
+    "role": "Supply reference genomes and genomic sequence for Bioconductor analyses",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "The published use is source-reviewed. The cited package operation awaits qualification.",
+    "papers": [
+      "P013",
+      "P051",
+      "P139",
+      "P146"
+    ],
+    "paper_count": 4,
+    "implementation_status": "missing",
+    "implementation_source": null,
+    "implementation_scope": "The published use is source-reviewed. The cited package operation awaits qualification.",
+    "validation_note": "The published use is source-reviewed. The cited package operation awaits qualification.",
+    "source_roles_reviewed": 4,
+    "source_role_qualification": "docs/literature/nucleosome-study/SOURCE-ROLES.json"
   }
 ]

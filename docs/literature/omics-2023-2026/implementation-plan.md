@@ -1,3 +1,17 @@
+# Chromatin, peptide and mutation-spectrum methods
+
+250 papers · 491 named tools · 275 validated families (55 native, 220 upstream) · 2,838 observations · 2,768 reviewed · 70 pending · 195 missing labels.
+
+The review adds Biostrings, seqPattern and BSgenome and resolves four existing tool uses in the nucleosome study.
+
+**Warnings and required actions**
+
+Use the genome package, reference build and study-specific operation recorded for each paper. Runtime qualification is separate.
+
+[Study methods and inputs](../../nucleosome-study-tools.md)
+
+---
+
 # Local genetic correlation with LAVA
 
 250 papers · 275 validated families (55 native, 220 upstream) · 2,757 reviewed observations · 74 pending · 192 missing labels.
@@ -1866,6 +1880,9 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 
 | Tool | Papers | Current implementation | Scope and remaining work |
 | --- | ---: | --- | --- |
+| BSgenome | 4 | missing | The published use is source-reviewed. The cited package operation awaits qualification. |
+| seqPattern | 1 | missing | The published use is source-reviewed. The cited package operation awaits qualification. |
+| Biostrings | 2 | missing | The published use is source-reviewed. The cited package operation awaits qualification. |
 | SpaGE | 1 | missing | Spatial imputation workflow awaits qualification on the original software and study inputs. |
 | TISSUE | 1 | missing | Spatial imputation workflow awaits qualification on the original software and study inputs. |
 | Bionano Access | 2 | missing | Compare a study-version Access project, applied filters and exported calls to the original reviewed output. |

@@ -4891,18 +4891,23 @@
       {
         "tool_id": "alphafold",
         "tool": "AlphaFold",
-        "analysis_role": "Protein structure prediction or supplied model interpretation",
+        "analysis_role": "Predict a human transcription-factor complex with AlphaFold-Multimer",
         "evidence_section": "Methods / Bioinformatics / Protein structure visualization",
         "evidence_paragraph_index": 124,
         "matched_text": "AlphaFold",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "82aa951f83cc39513fb773065ca7bf4cd52cf7ad63bad8c266adfa8bf2ca7672",
-        "use_summary": "Used predicted protein structures in the study's structural analysis.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11798873/ (section: Methods / Bioinformatics / Protein structure visualization)"
+        "use_summary": "The authors used the COSMIC2 portal and AlphaFold-Multimer to predict a complex from the DNA-binding domains of MYC, MAX and TFAP2C. PyMOL aligned the model to an experimental structure.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11798873/ (section: Methods / Bioinformatics / Protein structure visualization)",
+        "implementation_scope_note": "The current project lookup retrieves precomputed structures. The study's multimer prediction requires separate execution.",
+        "source_role_qualification": {
+          "record": "docs/literature/nucleosome-study/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "apbs",
@@ -5186,18 +5191,23 @@
       {
         "tool_id": "fithichip",
         "tool": "FitHiChIP",
-        "analysis_role": "Peak-anchored chromatin interaction calling",
+        "analysis_role": "Call Micro-C contacts between transcription-factor binding sites",
         "evidence_section": "Methods / Bioinformatics / Micro-C loop calling and cis-interactions between ChIP–seq peaks",
         "evidence_paragraph_index": 117,
         "matched_text": "FitHiChIP",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "a062cfcccb3cf2cf5f0add9a7772f0d30b1e9e1c1b4c4761767bb284f587c845",
-        "use_summary": "Peak-anchored chromatin interaction calling.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11798873/ (section: Methods / Bioinformatics / Micro-C loop calling and cis-interactions between ChIP–seq peaks)"
+        "use_summary": "FitHiChIP used Micro-C contact matrices and MACS2 broad peaks to call significant loops. The authors specified 1-kb bins, a 1-kb to 2-Mb distance range, coverage-bias regression, merged interactions and a 0.01 q-value.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11798873/ (section: Methods / Bioinformatics / Micro-C loop calling and cis-interactions between ChIP–seq peaks)",
+        "implementation_scope_note": "Retain the authors' contact matrix, peaks and FitHiChIP configuration for a loop-calling comparison.",
+        "source_role_qualification": {
+          "record": "docs/literature/nucleosome-study/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "genomicranges",
@@ -5284,18 +5294,23 @@
       {
         "tool_id": "iranges",
         "tool": "IRanges",
-        "analysis_role": "Integer-range containers and overlap operations in R",
+        "analysis_role": "Expand nucleosome dyads into sequence and plotting windows",
         "evidence_section": "Methods / Bioinformatics / Motif position analysis on TF-bound nucleosomes",
         "evidence_paragraph_index": 109,
         "matched_text": "IRanges",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "d4c6c58e119adc9ba532c39c605b6fcae122d551674c6c188e58c013225aa305",
-        "use_summary": "Integer-range containers and overlap operations in R.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11798873/ (section: Methods / Bioinformatics / Motif position analysis on TF-bound nucleosomes)"
+        "use_summary": "IRanges extended one-base dyads to 160-base fragments and supplied the symmetric windows used for heat maps and motif-position density plots.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11798873/ (section: Methods / Bioinformatics / Motif position analysis on TF-bound nucleosomes)",
+        "implementation_scope_note": "The reported window widths depend on the figure and analysis.",
+        "source_role_qualification": {
+          "record": "docs/literature/nucleosome-study/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "macs",
@@ -5545,18 +5560,23 @@
       {
         "tool_id": "ucsc-bigwigtowig",
         "tool": "UCSC bigWigToWig",
-        "analysis_role": "Conversion of indexed bigWig signal to WIG",
+        "analysis_role": "Convert normalized signal tracks to WIG",
         "evidence_section": "Methods / Bioinformatics / Read density analysis",
         "evidence_paragraph_index": 94,
         "matched_text": "bigWigToWig",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "de60df5598dcaca617024e268242ed5fd87f39dc5f4b0e5814f3982beeab84db",
-        "use_summary": "Conversion of indexed bigWig signal to WIG.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11798873/ (section: Methods / Bioinformatics / Read density analysis)"
+        "use_summary": "The study converted RPGC-normalized ChIP-seq and ATAC-seq bigWigs to WIG before wig2bed and BEDOPS quantified signal under peak summits.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11798873/ (section: Methods / Bioinformatics / Read density analysis)",
+        "implementation_scope_note": "Conversion acts on the supplied track. bamCoverage supplied normalization and bedmap performed interval quantification.",
+        "source_role_qualification": {
+          "record": "docs/literature/nucleosome-study/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "fiji_imagej",
@@ -5629,6 +5649,72 @@
         "version_reported_near_name": null,
         "source_role_qualification": {
           "record": "docs/literature/seqminer-studies/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null
+      },
+      {
+        "tool_id": "biostrings",
+        "tool": "Biostrings",
+        "usage_context": "analysis-method-description",
+        "evidence_paragraph_sha256": "d4c6c58e119adc9ba532c39c605b6fcae122d551674c6c188e58c013225aa305",
+        "evidence_source_kind": "primary-jats",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11798873/ (section: Methods / Bioinformatics / Motif position analysis on TF-bound nucleosomes)",
+        "analysis_role": "Reverse-complement motif matrices for strand-specific analysis",
+        "use_summary": "Biostrings reverseComplement supplied reverse-orientation position-weight matrices for motif counting and the strand-resolved heat maps around nucleosome dyads.",
+        "implementation_scope_note": "The source identifies a matrix operation. Motif scanning, smoothing and plotting used other packages.",
+        "evidence_paragraph_index": 109,
+        "evidence_section": "Methods / Bioinformatics / Motif position analysis on TF-bound nucleosomes",
+        "matched_text": "Biostrings",
+        "version_reported_near_name": null,
+        "source_role_qualification": {
+          "record": "docs/literature/nucleosome-study/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null
+      },
+      {
+        "tool_id": "seqpattern",
+        "tool": "seqPattern",
+        "usage_context": "analysis-method-description",
+        "evidence_paragraph_sha256": "d4c6c58e119adc9ba532c39c605b6fcae122d551674c6c188e58c013225aa305",
+        "evidence_source_kind": "primary-jats",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11798873/ (section: Methods / Bioinformatics / Motif position analysis on TF-bound nucleosomes)",
+        "analysis_role": "Count motif hits and plot their positions near bound nucleosomes",
+        "use_summary": "seqPattern motifScanHits counted strand-specific motif hits; plotMotifOccurrenceAverage summarized their positions for both single nucleosomes and nucleosome arrays.",
+        "implementation_scope_note": "The paper uses distinct match thresholds and smoothing settings for mononucleosomes and arrays.",
+        "evidence_paragraph_index": 109,
+        "evidence_section": "Methods / Bioinformatics / Motif position analysis on TF-bound nucleosomes",
+        "matched_text": "seqPattern",
+        "version_reported_near_name": null,
+        "source_role_qualification": {
+          "record": "docs/literature/nucleosome-study/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null
+      },
+      {
+        "tool_id": "bsgenome",
+        "tool": "BSgenome",
+        "usage_context": "analysis-method-description",
+        "evidence_paragraph_sha256": "d4c6c58e119adc9ba532c39c605b6fcae122d551674c6c188e58c013225aa305",
+        "evidence_source_kind": "primary-jats",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11798873/ (section: Methods / Bioinformatics / Motif position analysis on TF-bound nucleosomes)",
+        "analysis_role": "Retrieve positive-strand reference sequences for nucleosome ranges",
+        "use_summary": "The authors used getSeq on the positive strand of the extended nucleosome ranges to supply sequences for strand-specific motif analysis.",
+        "implementation_scope_note": "The paper spells the resource BSgenomes. The reference sequence is separate from the PWM scan.",
+        "evidence_paragraph_index": 109,
+        "evidence_section": "Methods / Bioinformatics / Motif position analysis on TF-bound nucleosomes",
+        "matched_text": "BSgenomes",
+        "version_reported_near_name": null,
+        "source_role_qualification": {
+          "record": "docs/literature/nucleosome-study/SOURCE-ROLES.json",
           "attribution": "study methods"
         },
         "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
@@ -23662,6 +23748,28 @@
           "whole_package_qualified": false,
           "new_family_credit": 0
         }
+      },
+      {
+        "tool_id": "bsgenome",
+        "tool": "BSgenome",
+        "usage_context": "analysis-method-description",
+        "evidence_paragraph_sha256": "1ba4a456a3d1c9d5e6926900958ee479775ce6cc402a2441fbbf48c125c525be",
+        "evidence_source_kind": "primary-jats",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823425/ (section: Methods / Data processing / Motif enrichment analysis)",
+        "analysis_role": "Supply the mouse mm10 sequence reference for motif analysis",
+        "use_summary": "BSgenome.Mmusculus.UCSC.mm10 supplied the reference for peak motif annotation and the chromVAR calculation of per-cell transcription-factor activity.",
+        "implementation_scope_note": "The motif collection came from JASPAR2020. The 1.28.0 version in paragraph 101 belongs to chromVAR.",
+        "evidence_paragraph_index": 100,
+        "evidence_section": "Methods / Data processing / Motif enrichment analysis",
+        "matched_text": "BSgenome",
+        "version_reported_near_name": null,
+        "source_role_qualification": {
+          "record": "docs/literature/nucleosome-study/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null
       }
     ],
     "status": "extracted",
@@ -43104,6 +43212,28 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695657/ (section: Methods / Genotyping)",
         "implementation_scope_note": "The SHAPEIT generation, patch and exact phasing/imputation commands are not stated. Do not assign the separately described Tarkin Minimac3 or PLINK/bcftools settings to the QMDiab SHAPEIT stage, or invent another QMDiab imputation program.",
         "supporting_evidence": []
+      },
+      {
+        "tool_id": "biostrings",
+        "tool": "Biostrings",
+        "usage_context": "analysis-method-description",
+        "evidence_paragraph_sha256": "c2772f1ed55918412aaf34b63d9136f9547bba1481cd9e09aa0331da3524bf39",
+        "evidence_source_kind": "primary-jats",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695657/ (section: Methods / Peptide mapping)",
+        "analysis_role": "Align measured peptides to their protein sequences",
+        "use_summary": "After DIA-NN quantification, the authors used Biostrings to align peptides to their corresponding protein sequences and related peptide coverage to detection rates across samples.",
+        "implementation_scope_note": "The paper identifies Biostrings 2.60.2 and the alignment objective. It leaves the specific alignment function and settings unspecified.",
+        "evidence_paragraph_index": 43,
+        "evidence_section": "Methods / Peptide mapping",
+        "matched_text": "Biostrings",
+        "version_reported_near_name": "2.60.2",
+        "source_role_qualification": {
+          "record": "docs/literature/nucleosome-study/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null
       }
     ],
     "status": "extracted",
@@ -60968,6 +61098,28 @@
         "use_summary": "Aligned previously generated paired-end RNA-seq to the authors' hg19/GRCh37.75 reference with STAR before SAMtools sorting, indexing and deduplication and separate Rsubread/DESeq2 processing.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525195/ (section: Methods / Assessing BETi sensitivity in CMs)",
         "implementation_scope_note": "The STAR release and alignment options are unstated. Preserve the source reference label, and keep downstream BAM handling, counting and differential-expression analysis distinct from STAR alignment."
+      },
+      {
+        "tool_id": "bsgenome",
+        "tool": "BSgenome",
+        "usage_context": "analysis-method-description",
+        "evidence_paragraph_sha256": "172b458435e64a6a2eae82b631b52b604f1320876d67344bd9be93a23e025fd7",
+        "evidence_source_kind": "primary-jats",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525195/ (section: Methods / CM quality control)",
+        "analysis_role": "Supply the hg19 reference for comparing enhancer pairs within domains",
+        "use_summary": "The authors described bringing ENCODE GM12878 domain coordinates onto hg19 and named BSgenome.Hsapiens.UCSC.hg19 1.4.3 as the genome reference for comparing domain membership.",
+        "implementation_scope_note": "Version 1.4.3 identifies the genome data package. The paper does not identify BSgenome as the coordinate-liftover engine.",
+        "evidence_paragraph_index": 62,
+        "evidence_section": "Methods / CM quality control",
+        "matched_text": "BSgenome",
+        "version_reported_near_name": "1.4.3",
+        "source_role_qualification": {
+          "record": "docs/literature/nucleosome-study/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null
       }
     ],
     "status": "extracted",
@@ -63205,6 +63357,28 @@
         "implementation_scope_note": "SKIP3: ConstructASCATFiles/PREASCAT runtime analyses are skipped pending applicable license or permission from their own analysis-code rights holders. Obtain that permission before preparing and validating a private runtime, or retain the skip. Neither was installed, executed or redistributed. A bundled third-party license does not cover the authors' own code. Paper versions are unreported; inspected repository commits are not asserted author versions. The PDF parser reports a cross-reference table correction; original PDF bytes are unchanged, and the diagnostic identities/counts are retained. Raw PDFs/page text remain private. Missing permitted PDF/XML/parser prerequisites skip source validation (exit 3); changed evidence fails (exit 2). Restore the exact source/parser or correct a new reviewed locator in NEW paths; do not refresh old seals. Cell Ranger remains excluded; MaxQuant runtime remains skipped/pending. Literature HTMLs remain withheld from Pages.",
         "runtime_analysis_status": "SKIP3_DEPENDENT_PREPROCESSING_ANALYSIS_SKIPPED",
         "implementation_available": false
+      },
+      {
+        "tool_id": "bsgenome",
+        "tool": "BSgenome",
+        "usage_context": "analysis-method-description",
+        "evidence_paragraph_sha256": "2185ed51db1bff4eda13c5b5a60db73f3694ae50600ee9e81a2a1fce8cba9f13",
+        "evidence_source_kind": "primary-jats",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10632143/ (section: Methods / Mutational signatures / Characterization of the psoralen signature)",
+        "analysis_role": "Supply sequence context for the psoralen mutation spectrum",
+        "use_summary": "The authors used BSgenome 1.60.0 with MutationalPatterns 3.4.0 to visualize trinucleotide and pentanucleotide mutation spectra associated with psoralen exposure.",
+        "implementation_scope_note": "The separately described transcriptional strand-bias tests used MutationalPatterns and TxDb gene annotations.",
+        "evidence_paragraph_index": 52,
+        "evidence_section": "Methods / Mutational signatures / Characterization of the psoralen signature",
+        "matched_text": "BSgenome",
+        "version_reported_near_name": "1.60.0",
+        "source_role_qualification": {
+          "record": "docs/literature/nucleosome-study/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null
       }
     ],
     "status": "extracted",

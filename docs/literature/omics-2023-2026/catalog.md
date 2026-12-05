@@ -1,3 +1,17 @@
+# Chromatin, peptide and mutation-spectrum methods
+
+250 papers · 491 named tools · 275 validated families (55 native, 220 upstream) · 2,838 observations · 2,768 reviewed · 70 pending · 195 missing labels.
+
+The review adds Biostrings, seqPattern and BSgenome and resolves four existing tool uses in the nucleosome study.
+
+**Warnings and required actions**
+
+Use the genome package, reference build and study-specific operation recorded for each paper. Runtime qualification is separate.
+
+[Study methods and inputs](../../nucleosome-study-tools.md)
+
+---
+
 # Local genetic correlation with LAVA
 
 250 papers · 275 validated families (55 native, 220 upstream) · 2,757 reviewed observations · 74 pending · 192 missing labels.
@@ -2109,8 +2123,11 @@ Nature · 2024-12-18 · [DOI](https://doi.org/10.1038/s41586-024-08333-9) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| BSgenome | The authors used getSeq on the positive strand of the extended nucleosome ranges to supply sequences for strand-specific motif analysis. | Methods / Bioinformatics / Motif position analysis on TF-bound nucleosomes |
+| seqPattern | seqPattern motifScanHits counted strand-specific motif hits; plotMotifOccurrenceAverage summarized their positions for both single nucleosomes and nucleosome arrays. | Methods / Bioinformatics / Motif position analysis on TF-bound nucleosomes |
+| Biostrings | Biostrings reverseComplement supplied reverse-orientation position-weight matrices for motif counting and the strand-resolved heat maps around nucleosome dyads. | Methods / Bioinformatics / Motif position analysis on TF-bound nucleosomes |
 | seqMINER | Joined differential gene IDs to the UCSC refGene mm9 TSS list distributed by seqMINER and exported BED coordinates for TF enrichment profiles. The authors reported that 4–5% of each gene set had no match. | Methods / Bioinformatics / Gene expression analysis |
-| AlphaFold | Used predicted protein structures in the study's structural analysis. | Methods / Bioinformatics / Protein structure visualization |
+| AlphaFold | The authors used the COSMIC2 portal and AlphaFold-Multimer to predict a complex from the DNA-binding domains of MYC, MAX and TFAP2C. PyMOL aligned the model to an experimental structure. | Methods / Bioinformatics / Protein structure visualization |
 | APBS | Calculated protein electrostatic surface charge with the APBS plugin in PyMOL after separate structure prediction and alignment steps. | Methods / Bioinformatics / Protein structure visualization |
 | BEDOPS | Converted signal from WIG to BED with wig2bed and used bedmap to quantify RPGC-normalized tag density in 301-base windows around MACS2 summits. | Methods / Bioinformatics / Read density analysis |
 | BEDTools | One-base Micro-C junctions became a genomecov bedGraph. Other analyses excluded blacklist overlaps, extended summits, measured Jaccard similarity, merged labeled peaks, found nearby peaks and extracted foreground and background sequences. | Methods / Bioinformatics / ChIP–seq peak calling |
@@ -2122,11 +2139,11 @@ Nature · 2024-12-18 · [DOI](https://doi.org/10.1038/s41586-024-08333-9) · [Pr
 | DREME | Discovered short motifs with DREME inside the reported MEME-ChIP workflow, using pipeline options -dreme-e 0.00001 and -dreme-m 20, before positional enrichment and motif comparison. | Methods / Bioinformatics / Motif discovery |
 | FastQC | Inspected sequencing quality before adapter and low-quality-base trimming in the chromatin sequencing workflow. | Methods / Bioinformatics / Sequencing data processing and alignment |
 | featureCounts | Used the R featureCounts interface in RsubRead to quantify mouse RNA-seq against UCSC mm9 GTF, combining single- and paired-end count tables. | Methods / Bioinformatics / Gene expression analysis |
-| FitHiChIP | Peak-anchored chromatin interaction calling. | Methods / Bioinformatics / Micro-C loop calling and cis-interactions between ChIP–seq peaks |
+| FitHiChIP | FitHiChIP used Micro-C contact matrices and MACS2 broad peaks to call significant loops. The authors specified 1-kb bins, a 1-kb to 2-Mb distance range, coverage-bias regression, merged interactions and a 0.01 q-value. | Methods / Bioinformatics / Micro-C loop calling and cis-interactions between ChIP–seq peaks |
 | GenomicRanges | Genomic-range containers and overlap operations in R. | Methods / Bioinformatics / Motif analysis on TF-bound nucleosome arrays |
 | GREAT | The study assigned mouse ChIP peaks to genes with GREAT's mm9 single-nearest-gene rule and a 1,000-kb cap. The authors intersected the resulting target gene identifiers with differential expression lists. | Methods / Bioinformatics / Genomic intervals |
 | Integrative Genomics Viewer (IGV) | Generated genome-track screenshots in Integrative Genomics Viewer from genome-coverage-normalized(RPGC) data. | Methods / Bioinformatics / Genome tracks visualizations |
-| IRanges | Integer-range containers and overlap operations in R. | Methods / Bioinformatics / Motif position analysis on TF-bound nucleosomes |
+| IRanges | IRanges extended one-base dyads to 160-base fragments and supplied the symmetric windows used for heat maps and motif-position density plots. | Methods / Bioinformatics / Motif position analysis on TF-bound nucleosomes |
 | MACS | Called ChIP-seq narrow peaks/summits against input DNA at q-value 0.01 and broad TF peaks with bedGraph output, broad cutoff 0.1, no model and extension 200. Used MACS2 summits for subsequent fixed-width signal aggregation. | Methods / Bioinformatics / ChIP–seq peak calling |
 | MEME | Used a local Linux MEME-ChIP workflow on central 200-bp ChIP-seq peak sequences, with 200-bp background regions 1 kb upstream, blacklist filtering, a Markov model and JASPAR motifs. MEME and DREME discovered motifs, CentriMo checked central enrichment, and Tomtom compared known motifs. Reused discovered PWMs in separate nucleosome scans and positional summaries. | Methods / Bioinformatics / Motif discovery |
 | MEME-ChIP | Ran meme-chip on central 200-bp ChIP-seq sequences with upstream background regions, a Markov model and JASPAR. Reported -nmeme 600, -meme-mod zoops, -meme-minw 6, -meme-maxw 18, -meme-maxsize 50000000, -dreme-e 0.00001 and -dreme-m 20. Reused the discovered PWM for nucleosome motif scans. | Methods / Bioinformatics / Motif discovery |
@@ -2138,7 +2155,7 @@ Nature · 2024-12-18 · [DOI](https://doi.org/10.1038/s41586-024-08333-9) · [Pr
 | STAR | Splice-aware bulk RNA read alignment and optional raw gene counts. | Methods / Bioinformatics / Sequencing data processing and alignment |
 | Tomtom | Compared motifs discovered by MEME/DREME to canonical JASPAR motifs with Tomtom in a MEME-ChIP analysis. | Methods / Bioinformatics / Motif discovery |
 | UCSC bedGraphToBigWig | Converted bedtools genomecov bedGraph of one-base Micro-C contact junctions to bigWig, then used that track as a deepTools sample input. | Methods / Bioinformatics / Read density analysis |
-| UCSC bigWigToWig | Conversion of indexed bigWig signal to WIG. | Methods / Bioinformatics / Read density analysis |
+| UCSC bigWigToWig | The study converted RPGC-normalized ChIP-seq and ATAC-seq bigWigs to WIG before wig2bed and BEDOPS quantified signal under peak summits. | Methods / Bioinformatics / Read density analysis |
 
 XML SHA-256: `4787955e5434581fd5843e30b9ebacc89fb4cac5b4021de23d36ddfdd0d91eda`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 
@@ -2910,6 +2927,7 @@ Nature · 2025-12-03 · [DOI](https://doi.org/10.1038/s41586-025-09807-0) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| BSgenome | BSgenome.Mmusculus.UCSC.mm10 supplied the reference for peak motif annotation and the chromVAR calculation of per-cell transcription-factor activity. | Methods / Data processing / Motif enrichment analysis |
 | StarDist | Invoked H&E and fluorescence StarDist models through bin2cell with 0.1 probability and NMS thresholds. A separate ImageJ plugin segmented DAPI in multiplexed imaging. | Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD |
 | bin2cell | Reconstructed Visium HD lung cells with bin2cell 0.3.2. The study destriped the counts, expanded H&E nuclei by volume ratio, recovered additional cells from a smoothed expression image, then combined bins by joint label. | Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD |
 | Loupe Browser | Removed off-tissue spots before mouse mapping and manually selected human lung HD areas. Passed the exported registration JSON to Space Ranger 3.1.1. | Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD |
@@ -3812,6 +3830,7 @@ Nature Genetics · 2025-11-27 · [DOI](https://doi.org/10.1038/s41588-025-02413-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| Biostrings | After DIA-NN quantification, the authors used Biostrings to align peptides to their corresponding protein sequences and related peptide coverage to detection rates across samples. | Methods / Peptide mapping |
 | BCFtools | Filtered imputed build-37 genotypes to biallelic variants and standardized variant names with 1.16. PLINK2 performed subsequent genotype and sample filters. | Methods / Genotyping |
 | coloc | Shared-signal colocalization analysis. | Methods / Replication |
 | DIA-NN | Data-independent acquisition proteomic quantification. | Methods / Proteomics |
@@ -4689,6 +4708,7 @@ Nature Genetics · 2024-10-03 · [DOI](https://doi.org/10.1038/s41588-024-01892-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| BSgenome | The authors described bringing ENCODE GM12878 domain coordinates onto hg19 and named BSgenome.Hsapiens.UCSC.hg19 1.4.3 as the genome reference for comparing domain membership. | Methods / CM quality control |
 | BWA | BWA-MEM aligned GM12878 ATAC-seq reads to Ensembl GRCh37 release 75. A separate allele-specific analysis reports the BWA revision before Picard duplicate marking and FreeBayes allele counting. | Methods / GM12878 ATAC–seq processing and peak scoring |
 | ChIPseeker | Applied ChIPseeker annotatePeak with TxDb.Hsapiens.UCSC.hg19.knownGene annotations to retain enhancers for caQTL/no-effect SNP sets. Separately sampled 25,000 reference peaks and retained distal/intron categories, yielding approximately 21,000 putative reference enhancers. | Methods / Defining enhancer categories |
 | deepTools | Converted sorted/indexed GM12878 ATAC BAMs to bigWig with deepTools3.5.0 bamCoverage; downstream enhancer accessibility summed counts in±350bp around peak centers. | Methods / GM12878 ATAC–seq processing and peak scoring |
@@ -4809,6 +4829,7 @@ Nature Genetics · 2023-10-26 · [DOI](https://doi.org/10.1038/s41588-023-01545-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| BSgenome | The authors used BSgenome 1.60.0 with MutationalPatterns 3.4.0 to visualize trinucleotide and pentanucleotide mutation spectra associated with psoralen exposure. | Methods / Mutational signatures / Characterization of the psoralen signature |
 | ASCAT | Allele-specific tumor copy-number analysis. | Methods / Somatic mutation calling / Structural variant calling in the exome data with allele-specific copy number analysis of tumors |
 | BEDTools | BEDTools intersect counted mutations overlapping annotated genes in each bin. | Methods / Mutational signatures / Characterization of the psoralen signature |
 | BWA | BWA-MEM aligned paired-end exome reads to hg38 before on-target coverage and somatic analyses. | Methods / DNA sequencing / Whole-exome sequencing |
