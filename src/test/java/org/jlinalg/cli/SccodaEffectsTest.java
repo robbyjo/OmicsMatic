@@ -99,4 +99,39 @@ class SccodaEffectsTest {
             }
         }
     }
+
+    @Test void preservesDiagnosticallyRejectedFitsAndVerifiesTheirStatistics() throws Exception {
+        Path stats = input("effect-statistics.tsv",FULL+"Condition\tReference\t0\t0\t0\t10\nCondition\tOther\t0\t1\t2\t10\n");
+        Path fitReport = stats.resolveSibling("run.json");
+        String message = "UNREPORTABLE FIT. No draws accepted. Rerun with adjusted step size and compare independent chains.";
+        String sourceReport = "{\"inference_status\":\"unreportable\",\"warnings\":[\""+message+"\"],\"outputs_sha256\":{\"effect-statistics.tsv\":\""
+                +FollowupSupport.hash(stats)+"\"}}";
+        Files.writeString(fitReport,sourceReport);
+        Path out = stats.resolveSibling("reported-failure");
+        assertEquals(0,SccodaEffectsCli.run(new String[]{"--statistics",stats.toString(),"--out",out.toString()},System.out,System.err));
+        assertTrue(Files.readString(out.resolve("WARNINGS.md")).contains(message));
+        assertTrue(Files.readString(out.resolve("results/effects.tsv")).contains("Other"));
+
+        Files.writeString(stats,Files.readString(stats).replace("Other","Changed"));
+        Path mismatch = stats.resolveSibling("mismatched-statistics");
+        assertEquals(2,SccodaEffectsCli.run(new String[]{"--statistics",stats.toString(),"--out",mismatch.toString()},System.out,System.err));
+        assertTrue(Files.readString(mismatch.resolve("WARNINGS.md")).contains("SHA-256 differs"));
+        assertFalse(Files.exists(mismatch.resolve("results")));
+    }
+
+    @Test void recognizesStuckChainsFromEarlierFitReports() throws Exception {
+        Path stats = input("effect-statistics.tsv",FULL+"Condition\tReference\t0\t0\t0\t10\nCondition\tOther\t0\t1\t2\t10\n");
+        Path report = stats.resolveSibling("run.json");
+        String ending = ",\"outputs_sha256\":{\"effect-statistics.tsv\":\""+FollowupSupport.hash(stats)+"\"}}";
+        String[] sampling = {"{\"acceptance_rate\":0,\"retained_draws\":4,\"divergences\":0}",
+                "{\"acceptance_rate\":0.5,\"retained_draws\":4,\"divergences\":4}",
+                "{\"acceptance_rate\":0.8,\"retained_draws\":4,\"divergences\":0}"};
+        for (int i=0; i<sampling.length; i++) {
+            Files.writeString(report,"{\"sampling\":"+sampling[i]+ending);
+            Path out = stats.resolveSibling("legacy-"+i);
+            assertEquals(0,SccodaEffectsCli.run(new String[]{"--statistics",stats.toString(),"--out",out.toString()},System.out,System.err));
+            assertEquals(i<2,Files.exists(out.resolve("WARNINGS.md")));
+            if (i<2) assertTrue(Files.readString(out.resolve("WARNINGS.md")).contains("UNREPORTABLE FIT."));
+        }
+    }
 }

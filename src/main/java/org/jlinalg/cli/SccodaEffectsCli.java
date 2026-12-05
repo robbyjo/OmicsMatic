@@ -10,8 +10,13 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.yaml.snakeyaml.LoaderOptions;
+import org.yaml.snakeyaml.Yaml;
+import org.yaml.snakeyaml.constructor.SafeConstructor;
+import org.yaml.snakeyaml.error.YAMLException;
 
 import static org.jlinalg.cli.FollowupSupport.*;
 
@@ -46,10 +51,11 @@ final class SccodaEffectsCli {
                     Path draws = opts.containsKey("beta-draws") ? Path.of(opts.get("beta-draws")) : null;
                     var before = digests(stats,draws);
                     manifest.put("input_sha256",before);
+                    checkSourceFit(stats,before,manifest,warnings);
                     var result = SccodaEffects.calculate(stats,draws,target,opts.get("reference"));
                     var after = digests(stats,draws);
                     manifest.put("input_sha256_after",after);
-                    if (!before.equals(after)) throw new IOException("The statistics or draws changed during analysis. Supply immutable completed fit exports.");
+                    if (!before.equals(after)) throw new IOException("The statistics, fit report or draws changed during analysis. Supply immutable completed fit exports.");
                     var threshold = result.threshold();
                     if (threshold.fallback()) warnings.add("WARNING. No positive candidate had estimated FDR strictly below the target. "
                             + "The original fallback threshold is 1, and fully included effects can still be credible.");
@@ -117,8 +123,51 @@ final class SccodaEffectsCli {
     private static Map<String,String> digests(Path stats, Path draws) throws IOException {
         var hashes=new LinkedHashMap<String,String>();
         hashes.put("statistics",hash(stats));
+        Path report = stats.toAbsolutePath().resolveSibling("run.json");
+        if (Files.exists(report)) hashes.put("fit-report",hash(report));
         if (draws!=null) hashes.put("beta-draws",hash(draws));
         return hashes;
+    }
+
+
+    private static void checkSourceFit(Path statistics, Map<String,String> hashes, Map<String,Object> manifest, List<String> warnings) throws IOException {
+        if (!hashes.containsKey("fit-report")) return;
+        Path report = statistics.toAbsolutePath().resolveSibling("run.json");
+        LoaderOptions options = new LoaderOptions();
+        options.setAllowDuplicateKeys(false);
+        options.setMaxAliasesForCollections(0);
+        Object data;
+        try {
+            data = new Yaml(new SafeConstructor(options)).load(Files.readString(report));
+        } catch (YAMLException e) {
+            throw new IOException("Cannot read the adjacent fit run.json. Restore its complete original contents.", e);
+        }
+        if (!(data instanceof Map<?,?> run) || !(run.get("outputs_sha256") instanceof Map<?,?> outputs)
+                || !outputs.containsKey("effect-statistics.tsv")) return;
+        if (!(outputs.get("effect-statistics.tsv") instanceof String expected) || !hashes.get("statistics").equalsIgnoreCase(expected))
+            throw new IOException("The statistics SHA-256 differs from effect-statistics.tsv in the adjacent fit run.json. Restore the original statistics/report pair.");
+        manifest.put("source_fit_report",report.toString());
+        manifest.put("source_fit_statistics_sha256",hashes.get("statistics"));
+        boolean legacy = !run.containsKey("inference_status");
+        String status = legacy ? "unspecified" : String.valueOf(run.get("inference_status"));
+        if (legacy && run.get("sampling") instanceof Map<?,?> sampling) {
+            boolean noAcceptance = sampling.get("acceptance_rate") instanceof Number rate && rate.doubleValue() == 0;
+            boolean allDivergent = sampling.get("retained_draws") instanceof Number retained && retained.longValue() > 0
+                    && sampling.get("divergences") instanceof Number divergent && divergent.longValue() == retained.longValue();
+            if (noAcceptance || allDivergent) status = "unreportable";
+        }
+        manifest.put("source_fit_inference_status",status);
+        if (!"unreportable".equals(status)) return;
+        String warning = "UNREPORTABLE FIT. The source HMC chain cannot support inference. Rerun the model with suitable step size and adaptation, "
+                + "compare independent chains and inspect acceptance and divergences before interpreting effects.";
+        if (run.get("warnings") instanceof List<?> messages)
+            for (Object message : messages)
+                if (message instanceof String text && text.startsWith("UNREPORTABLE FIT.")) {
+                    warning = text;
+                    break;
+                }
+        warnings.add(warning);
+        manifest.put("inherited_fit_warning",warning);
     }
 
     private static String destination(String[] args) {

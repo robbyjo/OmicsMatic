@@ -41,6 +41,9 @@ def compile_receipt(base):
                 reference_methods=["CAResult.summary_prepare","CAResult.complete_alpha_df","CAResult.complete_beta_df","CAResult.credible_effects"],
                 fdr_targets=[0.,.05,.2,1.], input_modes=["original sufficient statistics","chain-zero draws","both with agreement check"],
                 rtol=1e-12, atol=1e-13, saved_posterior_comparisons=summarized, constructed_edge_cases=edge["cases"],
+                stored_input_source="Five saved original scCODA 0.1.9 posteriors from the cff3ccf4 packaged fit series. The released simulation case "
+                                    "had zero accepted proposals and every retained draw flagged as divergent. Its numbers are used solely to "
+                                    "verify diagnostic retention, including propagation of old-format run.json failures.",
                 scope="Re-evaluation of each fixed posterior. Sampling reproducibility and concordance with published study interpretations "
                       "are assessed separately. The public receipt contains technical comparisons only.")
 

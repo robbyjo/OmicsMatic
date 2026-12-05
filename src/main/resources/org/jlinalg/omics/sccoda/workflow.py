@@ -97,6 +97,14 @@ def sha(path):
     return checksum.hexdigest()
 
 
+def inference_diagnostics(accepted, divergences, retained):
+    if accepted == 0 or divergences == retained:
+        return "unreportable", (f"UNREPORTABLE FIT. HMC accepted {accepted} of {retained} retained draws; "
+                f"{divergences} were divergent. This chain cannot support inference. Original outputs are retained. "
+                "Inspect the trace and rerun with a suitable step size and adaptation, then compare independent chains.")
+    return "requires-convergence-review", None
+
+
 def fit(args, libs):
     ad, az, np, pd, patsy, tf, analysis = libs
     if not (0 <= args.seed < 2**31 and args.draws > args.burnin >= 0
@@ -153,6 +161,9 @@ def fit(args, libs):
     stats = result.sample_stats
     acceptance = float(np.mean(stats["is_accepted"].values))
     divergences = int(np.sum(stats["diverging"].values))
+    inference_status, diagnostic = inference_diagnostics(int(np.sum(stats["is_accepted"].values)), divergences, draw_count)
+    if diagnostic:
+        warnings.insert(0, diagnostic)
     if divergences or not 0.5 <= acceptance <= 0.99:
         warnings.append(f"HMC had {divergences} divergences and acceptance {acceptance:.6g}. Inspect step size and adaptation.")
     # Source API may run worker-created staging paths; never overwrite a previous successful bundle.
@@ -179,7 +190,7 @@ def fit(args, libs):
     result.to_netcdf(str(args.out / "posterior.nc"), compress=False)
     outputs = {name: sha(args.out / name) for name in ("effects.tsv", "intercepts.tsv", "effect-statistics.tsv", "posterior.nc")}
     info = {"schema_version": 1, "status": "completed-with-warnings" if warnings else "completed",
-            "warnings": warnings, "versions": {p: version(p) for p in REQUIRED},
+            "warnings": warnings, "inference_status": inference_status, "versions": {p: version(p) for p in REQUIRED},
             "sample_count": len(counts), "cell_type_count": len(counts.columns),
             "covariate_count": len(model.covariate_names), "covariate_names": list(model.covariate_names),
             "formula": args.formula, "baseline": args.baseline, "reference_cell_type": str(counts.columns[model.reference_cell_type]),

@@ -190,6 +190,7 @@ final class SccodaCli {
             }
         }
         for (Object note : notes) warnings.add("WARNING. " + note);
+        if (run.get("inference_status") instanceof String interpretation) manifest.put("inference_status", interpretation);
         manifest.put("run_summary", Map.of("samples", samples, "cell_types", types,
                 "reference", reference, "sampling", sampling));
     }
