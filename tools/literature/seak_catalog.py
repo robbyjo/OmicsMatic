@@ -180,7 +180,7 @@ def transition(cache):
     new=("SEAK 0.4.3 now runs quantitative and binary gene-score tests in Java. The original CPU implementation also handles quantitative kinship models. "
          "P154 used fixed conditional covariates and tested gene scores using both SEAK and REGENIE. Supplementary Table 6 contains 352 SEAK discoveries across quantitative traits and 349 reported conditional probabilities. The available tables support a "
          "published aggregate comparison. [Native methods](seak/NATIVE.md) · [Study and observational controls](seak/STUDIES.md)\n\n"
-         "SnapATAC2 in P043 and P099 is the next cross-study accessibility target. P192 CELLECT remains the separate cell-type enrichment follow-up.")
+         "SnapATAC2 is next. For P043, the authors report SnapATAC2 ≤2.4.0. Use fragments from before doublet filtering to check the published 0.08 expected doublet rate and 0.5 score cutoff. The released cell matrices already exclude called doublets. For P099, use the reported EasySci-ATAC release 1.99.99.3 and verify preprocessing separately from scJoint annotation. P192 CELLECT follows with the adipose GWAS enrichment comparison in Table S1. [P043 author code](https://github.com/beyondpie/CEMBA_wmb_snATAC/blob/8d090924b7a75ef6bf12f6a6ee396092d9437559/README.org) · [P043 data](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE246791) · [P099 paper](https://doi.org/10.1038/s41588-023-01572-y)")
     after[HANDOVER]=text.replace(old,new).encode()
     update_checksums(before,after)
     return before,after
