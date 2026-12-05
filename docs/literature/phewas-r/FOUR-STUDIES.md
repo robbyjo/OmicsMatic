@@ -1,0 +1,24 @@
+# PheWAS diagnosis-code mapping in four genetics studies
+
+Four catalog papers used the PheWAS R package. Code translation is the shared operation. The archived qualification covers ordered diagnosis-to-phecode translation and hierarchy expansion for the original 0.99.6 release. [Source comparison](REFERENCE-MAPPING.json) · [Pinned mapping function](https://github.com/PheWAS/PheWAS/blob/e6a726dd4c5a5a3365e484254aa9fadfcb24c001/R/mapCodesToPhecodes.R)
+
+| Paper | Reported use | Inputs needed to repeat the study |
+|---|---|---|
+| [P090](https://doi.org/10.1038/s41588-024-01952-y) | The authors mapped UK Biobank diagnoses to phecodes and fit covariate-adjusted logistic models for polygenic scores. | The exact mapping snapshot, participant diagnoses, score and covariate definitions. The paper gives the date 2018-03-12. |
+| [P141](https://doi.org/10.1038/s41588-026-02705-9) | The authors mapped ICD-10 diagnoses to binary disease phenotypes for rare-variant analyses. | The original ICD vocabulary, data release and case definitions. |
+| [P147](https://doi.org/10.1038/s41588-025-02370-4) | The authors used PheCode Map 1.2 to generate 1,866 binary eMERGE-III phenotypes. | The exact ICD-9 and ICD-10 vocabulary labels, map release and participant records. The reported 1.2 identifies the map. |
+| [P235](https://doi.org/10.1016/j.ajhg.2024.06.007) | The authors mapped diagnosis codes, aggregated duplicate EHR observations and tested mucin genotypes against conditions. | The aggregation rule, event/time axis, genotype model, covariates and study diagnoses. |
+
+## What the reference check establishes
+
+The clinical-modification table contains 84,532 mappings for 81,815 distinct ICD9CM and ICD10CM vocabulary–code pairs. The international ICD10 table contains 9,505 mappings for 9,165 pairs. A code and its vocabulary identify a diagnosis. Treat both as strings so that trailing zeros and source vocabulary are preserved. The hierarchy is a separate 3,319-row table. [Released reference files](https://github.com/PheWAS/PheWAS/tree/e6a726dd4c5a5a3365e484254aa9fadfcb24c001/data)
+
+An independent ordered join was compared with the authors’ unmodified function for every released code, with and without hierarchy expansion, and with and without duplicate removal. All eight comparisons agreed on row order and phecode. After hierarchy expansion, the clinical-modification data yielded 114,790 distinct rows or 132,448 rows with multiplicity retained. The international ICD10 data yielded 14,246 and 15,700 rows, respectively. An added unknown vocabulary–code pair produced no output in every case. [Ordered output hashes and counts](REFERENCE-MAPPING.json)
+
+Run the comparison with `Rscript tools/literature/phewas_r/reference_mapping.R` using R with dplyr, digest and jsonlite. It checks the four upstream file hashes before evaluating the mapping function. For an offline run, set `PHEWAS_SOURCE_ROOT` to a checkout of the pinned release containing its `R/` and `data/` directories. The three map payloads can also be restored by exact GCS generation. [Reference generations and checksums](REFERENCES-GCS.json) · [Comparison code](../../../tools/literature/phewas_r/reference_mapping.R)
+
+## Historical version and remaining implementation
+
+The latest main-branch commit dated on or before 2018-03-12 identifies release 0.12-1 and gives 2018-03-09 in DESCRIPTION. Its distributed data use the earlier `phemap` format. The next recorded DESCRIPTION change on that branch was in May 2018. Recover the authors’ exact snapshot before claiming an exact P090 rerun. [March source](https://github.com/PheWAS/PheWAS/tree/00d9520cb07adc3f0b7733d2df6d7cfd60e57ea3) · [Next release-metadata change](https://github.com/PheWAS/PheWAS/commit/2fa801f4537a57f95e4d854b43ba2ef17d8c80eb)
+
+The public reference comparison supplies a target for native Java code translation. Phenotype construction additionally requires the minimum count, time-index aggregation, control exclusions, sex restrictions and population denominator. Association testing requires a declared outcome, covariates and genotype model. The four participant-level study analyses remain pending. [Original phenotype construction](https://github.com/PheWAS/PheWAS/blob/e6a726dd4c5a5a3365e484254aa9fadfcb24c001/R/createPhenotypes.R)

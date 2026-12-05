@@ -1,0 +1,87 @@
+{
+  "release": "0.99.6",
+  "commit": "e6a726dd4c5a5a3365e484254aa9fadfcb24c001",
+  "source_files": {
+    "R/mapCodesToPhecodes.R": {
+      "bytes": 2015,
+      "sha256": "d3722f3aa732c91fdf810cd58fad4d2927e343b976bc4721b45e3cd4e4413f78"
+    },
+    "data/phecode_map.rda": {
+      "bytes": 246697,
+      "sha256": "53bb50e57a154a834a7862163ffacd754bc956f65df0efd5fb70d1d1d183ab15"
+    },
+    "data/phecode_map_icd10.rda": {
+      "bytes": 36044,
+      "sha256": "f59376537ac3ff6a98f72a71bd68a41407d90d48395190c0cf8f0bb044317c61"
+    },
+    "data/phecode_rollup_map.rda": {
+      "bytes": 11235,
+      "sha256": "bc2ca5b2c624b71b25839597e9c470456e26c6f3c91e32164e9c7005b326bf7b"
+    }
+  },
+  "rollup_rows": 3319,
+  "cases": {
+    "clinical_modification": {
+      "raw_map_rows": 84532,
+      "distinct_vocabulary_code_pairs": 81815,
+      "vocabularies": [
+        "ICD10CM",
+        "ICD9CM"
+      ],
+      "added_unmapped_rows": 1,
+      "results": {
+        "direct_distinct": {
+          "output_rows": 84532,
+          "distinct_phecodes": 1860,
+          "ordered_input_row_phecode_sha256": "9990285695d1898b8e270756c7d7df2f20a97d37dc99a2ef99a44ed8758b1745"
+        },
+        "direct_with_multiplicity": {
+          "output_rows": 84532,
+          "distinct_phecodes": 1860,
+          "ordered_input_row_phecode_sha256": "9990285695d1898b8e270756c7d7df2f20a97d37dc99a2ef99a44ed8758b1745"
+        },
+        "rollup_distinct": {
+          "output_rows": 114790,
+          "distinct_phecodes": 1860,
+          "ordered_input_row_phecode_sha256": "29ca23181c759707021f525b41a8d7ded154ccdc450f60db3d38be8c9569b16a"
+        },
+        "rollup_with_multiplicity": {
+          "output_rows": 132448,
+          "distinct_phecodes": 1860,
+          "ordered_input_row_phecode_sha256": "686d16c8033dec893d9b82f95a75887e0de683ff3e18016d58966a9bf088c9d2"
+        }
+      }
+    },
+    "international_icd10": {
+      "raw_map_rows": 9505,
+      "distinct_vocabulary_code_pairs": 9165,
+      "vocabularies": "ICD10",
+      "added_unmapped_rows": 1,
+      "results": {
+        "direct_distinct": {
+          "output_rows": 9505,
+          "distinct_phecodes": 1571,
+          "ordered_input_row_phecode_sha256": "d0ba8cbe816bdc25033c791ec49379a95c2a8938ed59df06f61c9c4fd23e3c40"
+        },
+        "direct_with_multiplicity": {
+          "output_rows": 9505,
+          "distinct_phecodes": 1571,
+          "ordered_input_row_phecode_sha256": "d0ba8cbe816bdc25033c791ec49379a95c2a8938ed59df06f61c9c4fd23e3c40"
+        },
+        "rollup_distinct": {
+          "output_rows": 14246,
+          "distinct_phecodes": 1643,
+          "ordered_input_row_phecode_sha256": "6518273316946917d28bfcda23cbec5f36a21c91c5ee0d4a354a9aa858d28580"
+        },
+        "rollup_with_multiplicity": {
+          "output_rows": 15700,
+          "distinct_phecodes": 1643,
+          "ordered_input_row_phecode_sha256": "0069f55baca0a50074fe7c712d332a5e6a165719ea8afb98b8659637226206c6"
+        }
+      }
+    }
+  },
+  "r_version": "4.6.2",
+  "dplyr": "1.2.1",
+  "scope": "Reference-code mapping and roll-up only. No participant records or association tests are included."
+}
