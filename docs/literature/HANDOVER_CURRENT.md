@@ -2,6 +2,8 @@
 
 The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **272 tool families** have validated operations, including 55 native Java families and 217 upstream integrations. Of 2,833 paper–tool observations, 2,757 have individually reviewed sources and 76 await review. The inventory lists 489 named tools, including 195 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](spatial-imputation/REGISTRY.json)
 
+The original and packaged inferCNV runs matched all 32,345,332 fitted values in the conventional melanoma dataset. Both retained the same 51 regions after Bayesian filtering. The independent posterior samples gave two different most-probable states among 28,587 cell–region comparisons. [Conventional assay comparison](infercnv/P039-CONVENTIONAL-AGGREGATE.json)
+
 The MSFragger search remains pending. For P133, deposited spectral counts agreed across six samples and 3,857 protein groups. The deposited file labelled as the target-decoy FASTA contained a submission manifest and no FASTA headers. Repeating the search requires a licensed MSFragger installation and the correct protein database. [Three-study evidence and required inputs](msfragger/README.md)
 
 The spatial-method review identified two tools omitted by the initial extraction, TISSUE and SpaGE. In the mouse ageing-clock study, Tangram imputed expression. In the human facial atlas it projected cell-type scores onto Visium spots. All three runtime integrations remain open. [Study roles and code](../spatial-imputation-studies.md)
