@@ -1,0 +1,19 @@
+{
+  "publication_commit": "86f4bed7df8a34731c06dbca90a20a449baec2cd",
+  "removed_scratch": "/tmp/omicsmatic-phewas-native-qualification",
+  "removed_regular_files": 72,
+  "scratch_allocated_bytes": 263372800,
+  "filesystem_free_bytes_before": 1747402506240,
+  "filesystem_free_bytes_after": 1747665879040,
+  "measured_free_space_change_bytes": 263372800,
+  "absence_verified": true,
+  "guards": [
+    "Verified the exact scratch inventory and the checked-in copies of both comparison programs, reference archive program and public comparison receipts. Verified the staged final JAR against the published SHA-256.",
+    "Verified the complete source and TSV generations and their local SHA-256 fingerprints. The directory contained the public map/control inputs, expected and packaged software outputs, and logs. It contained no participant records.",
+    "Checked the current user's processes, open and mapped files, nested mounts, file ownership, symbolic links, external hard links and Git metadata. Confirmed the system Rscript remained available after removing the single private scratch directory."
+  ],
+  "restore": [
+    "REFERENCES-GCS.json contains the three original R data generations; REFERENCE-MAPPING.json identifies the pinned upstream R function.",
+    "TSV-REFERENCES-GCS.json provides the three generation-specific Java map restore commands. The source export program and native qualifier regenerate all eight verification controls."
+  ]
+}
