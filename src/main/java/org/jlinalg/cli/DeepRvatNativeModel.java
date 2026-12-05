@@ -12,7 +12,7 @@ import java.util.HexFormat;
 import java.util.List;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
-import java.util.zip.ZipInputStream;
+
 import org.jlinalg.omics.CellexStatistics;
 
 /** Inference using the thirty original archived DeepRVAT gene-impairment models. */
@@ -125,38 +125,37 @@ final class DeepRvatNativeModel {
                 String name="repeat_"+r+"/best/bag_0.ckpt";
                 ZipEntry checkpoint=zip.getEntry(name);
                 if (checkpoint==null) throw new IOException("Missing published checkpoint "+name);
-                // State dictionary inspection of the checksum-pinned archive identifies these ten contiguous CPU float32 storages.
-                // Read their numeric bytes only. The original Python pickle is never deserialized.
-                byte[][] storages=new byte[10][];
-                try (var inner=new ZipInputStream(zip.getInputStream(checkpoint))) {
-                    ZipEntry entry;
-                    while ((entry=inner.getNextEntry())!=null) {
-                        String path=entry.getName();
-                        if (path.length()==14 && path.startsWith("archive/data/") && path.charAt(13)>='0' && path.charAt(13)<='9') {
-                            int k=path.charAt(13)-'0';
-                            int layer=k/2;
-                            int values=(k%2==0 ? DIMS[layer] : 1)*DIMS[layer+1];
-                            byte[] valuesLE=inner.readNBytes(values*4+1);
-                            if (storages[k]!=null || valuesLE.length!=4*values) throw new IOException("Unexpected storage size or duplicate in "+name);
-                            storages[k]=valuesLE;
-                        }
-                    }
+                try (var stream=zip.getInputStream(checkpoint)) {
+                    models[r]=readCheckpoint(stream.readAllBytes(),zip.getEntry(name+".reverse")!=null,hash);
                 }
-                var layers=new Layer[5];
-                for (int i=0; i<layers.length; i++) {
-                    float[] weights=unpack(storages[2*i],hash);
-                    float[] biases=unpack(storages[2*i+1],hash);
-                    layers[i]=new Layer(DIMS[i],DIMS[i+1],weights,biases);
-                }
-                models[r]=new DeepRvatNativeModel(layers,zip.getEntry(name+".reverse")!=null);
             }
         }
         if (!HexFormat.of().formatHex(hash.digest()).equals(WEIGHTS_SHA256)) throw new IOException("Unexpected model tensor values. Restore the original complete model ZIP.");
         return models;
     }
 
-    private static float[] unpack(byte[] data, MessageDigest digest) throws IOException {
-        if (data==null) throw new IOException("Missing published model tensor storage.");
+    static DeepRvatNativeModel readCheckpoint(byte[] checkpoint, boolean reverse, MessageDigest hash) throws IOException {
+        // PyTorch emits STORED members with trailing data descriptors. The central directory contains their actual sizes.
+        // The checksum-pinned state dictionary identifies the ten contiguous CPU float32 storages; no pickle is executed.
+        try (var inner=org.apache.commons.compress.archivers.zip.ZipFile.builder().setByteArray(checkpoint).get()) {
+            var layers=new Layer[DIMS.length-1];
+            for (int i=0; i<layers.length; i++) {
+                float[] weights=storage(inner,2*i,DIMS[i]*DIMS[i+1],hash);
+                float[] bias=storage(inner,2*i+1,DIMS[i+1],hash);
+                layers[i]=new Layer(DIMS[i],DIMS[i+1],weights,bias);
+            }
+            return new DeepRvatNativeModel(layers,reverse);
+        }
+    }
+
+    private static float[] storage(org.apache.commons.compress.archivers.zip.ZipFile inner,int index,int size,MessageDigest digest) throws IOException {
+        var entry=inner.getEntry("archive/data/"+index);
+        if (entry==null || entry.getSize()!=size*Float.BYTES) throw new IOException("Published tensor storage missing or wrong size: "+index);
+        byte[] data;
+        try (var source=inner.getInputStream(entry)) {
+            data=source.readNBytes(size*Float.BYTES+1);
+        }
+        if (data.length!=size*Float.BYTES) throw new IOException("Incomplete tensor storage: "+index);
         digest.update(data);
         float[] values=new float[data.length/4];
         ByteBuffer.wrap(data).order(ByteOrder.LITTLE_ENDIAN).asFloatBuffer().get(values);

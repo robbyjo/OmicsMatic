@@ -12,6 +12,7 @@ import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.security.MessageDigest;
 import java.util.Arrays;
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -108,6 +109,19 @@ class DeepRvatNativeTest {
         assertEquals((2+245)/11f,values[2]);
         for (int i=3;i<30;i++) assertEquals(i,values[i]);
         assertNotEquals(14.5f,DeepRvatNativeModel.mean(values));
+    }
+
+    @Test void loadsStoredTensorMembersWithTrailingDataDescriptors() throws Exception {
+        // Ten zero-filled shapes written with Python zipfile.ZIP_STORED to a non-seekable stream.
+        byte[] zip;
+        try (var in=getClass().getResourceAsStream("/deeprvat/stored-descriptor-checkpoint.zip")) {
+            assertNotNull(in);
+            zip=in.readAllBytes();
+        }
+        assertEquals(8,zip[6]&8);
+        assertEquals(0,zip[8]);
+        var model=DeepRvatNativeModel.readCheckpoint(zip,false,MessageDigest.getInstance("SHA-256"));
+        assertEquals(.5f,model.score(new float[34],1,new int[1],0,new DeepRvatNativeModel.Workspace()));
     }
 
     @Test void requiresCompleteOriginalAnnotationOrder() throws Exception {

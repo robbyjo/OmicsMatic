@@ -60,3 +60,7 @@ For a comparison using the same forward-pass inputs, add `--export-native-inputs
 ## Resolve a skipped or failed run
 
 **SKIP3** means a required input, runtime or model resource was unavailable. Restore the named file or install the qualified CPU environment where permitted. **FAIL2** reports an invalid argument, incompatible input, upstream error or failed output check. Read the first message in `WARNINGS.md`, then inspect `original.log` if scoring started. Correct the cause and rerun with a new output directory. A completed output directory includes `manifest.yaml` with input and output checksums.
+
+If the Java reader reports `only DEFLATED entries can have EXT descriptor`, update OmicsMatic and retry with the unchanged published model ZIP. The initial development commit `df4c91a6` could not read this PyTorch archive layout. The corrected reader uses the archive’s central directory to locate and verify all 300 parameter tensors. [Native model format and scoring](NATIVE.md)
+
+The authors’ 1,000-sample input example was generated for software testing. Releases from the two human studies provide separate checks on published association statistics and prediction accuracy. Recomputing their individual gene impairment scores requires the matching authorized genotypes and annotations. [Published study comparisons](STUDIES.md) · [Original software controls](ORIGINAL-CONTROLS.md)
