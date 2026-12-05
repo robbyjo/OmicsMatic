@@ -1,0 +1,22 @@
+# Compare exactly one Figure S13 pair using the original LAVA calls and the shared-marker block.
+args <- commandArgs(trailingOnly=TRUE)
+stopifnot(length(args)==5L, as.character(packageVersion("LAVA"))=="0.1.0")
+library(LAVA)
+prepared <- normalizePath(args[1])
+pair <- strsplit(args[3], ",", fixed=TRUE)[[1]]
+stopifnot(length(pair)==2L, !file.exists(args[5]))
+dir.create(args[5])
+set.seed(42)
+info <- LAVA::process.input(input.info.file=args[2], sample.overlap.file=args[4],
+                            ref.prefix=file.path(prepared,"reference"), phenos=pair)
+region <- LAVA::read.loci(file.path(prepared,"locus.locfile"))
+stopifnot(nrow(region)==1L)
+fit <- LAVA::process.locus(region[1L,], info)
+stopifnot(!is.null(fit))
+result <- LAVA::run.univ.bivar(fit,univ.thresh=0.05)
+saveRDS(fit,file.path(args[5],"fitted.rds"))
+write_table <- function(x,name) write.table(x,file.path(args[5],name),sep="\t",row.names=FALSE,quote=FALSE)
+meta <- data.frame(locus=fit$id,chr=fit$chr,start=fit$start,stop=fit$stop,n.snps=fit$n.snps,n.pcs=fit$K)
+write_table(meta,"metadata.tsv")
+write_table(result$univ,"univariate.tsv")
+if (!is.null(result$bivar) && nrow(result$bivar)) write_table(result$bivar,"bivariate.tsv")
