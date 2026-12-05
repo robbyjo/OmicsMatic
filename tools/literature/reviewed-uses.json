@@ -52410,6 +52410,228 @@
       "usage_context": "original workflow",
       "evidence_source_kind": "primary-jats",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339624/ (article body paragraph 25)"
+    },
+    {
+      "pmcid": "PMC12711557",
+      "doi": "10.1038/s41586-025-09799-x",
+      "tool_id": "ancibd",
+      "analysis_role": "Find extended sharing and confirm relatives in ancient China",
+      "use_summary": "The authors ran ancIBD on chromosome-merged GLIMPSE2 imputed data from individuals above 0.5× coverage. They counted and summed segments longer than 12 cM to check close kinship.",
+      "implementation_scope_note": "The Reporting Summary identifies 0.5. The Methods describe genotype posterior probability above 0.99, a 0.0075 gap and blocks with more than 220 SNPs. Exact historical inputs and masks are required to repeat the HMM.",
+      "evidence_paragraph_sha256": "0a2ef8e155c0dfaa0b2205ef78253c90bf04be3ff3c68754dccf5d9d0713144a",
+      "evidence_paragraph_index": 23,
+      "evidence_section": "Methods / Relatedness analyses",
+      "matched_text": "ancIBD",
+      "version_reported_near_name": "0.5",
+      "source_role_qualification": {
+        "record": "docs/literature/ancibd/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      },
+      "additional_study_evidence": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12711557.1/41586_2025_9799_MOESM2_ESM.pdf"
+    },
+    {
+      "pmcid": "PMC10786714",
+      "doi": "10.1038/s41588-023-01582-w",
+      "tool_id": "ancibd",
+      "analysis_role": "Detect and benchmark identity-by-descent segments in ancient genomes",
+      "use_summary": "The method paper compared ancIBD against other callers on downsampled data, screened imputed ancient Eurasian genomes and summarized the counts and lengths of segments for each pair.",
+      "implementation_scope_note": "Paragraph 56 gives version 0.5. The original HMM matched on the authors' public chromosome controls. The native summary was checked against the entire released segment table and published pair summaries.",
+      "evidence_paragraph_sha256": "c35b50c3e5219529b57d43fee58a4d44730477080943d72cb40c9a0c3cd8ff81",
+      "evidence_paragraph_index": 9,
+      "evidence_section": "Results / Evaluating ancIBD / Comparing to other methods",
+      "matched_text": "ancIBD",
+      "version_reported_near_name": "0.5",
+      "source_role_qualification": {
+        "record": "docs/literature/ancibd/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      }
+    },
+    {
+      "pmcid": "PMC10786714",
+      "doi": "10.1038/s41588-023-01582-w",
+      "tool_id": "ibis",
+      "analysis_role": "Benchmark an unphased IBD caller against ancIBD",
+      "use_summary": "IBIS screened for few opposing homozygotes in downsampled ancient diploid data. The authors evaluated its segment recall and precision as coverage decreased.",
+      "implementation_scope_note": "Measured comparator in the source study. The IBIS runtime awaits qualification.",
+      "evidence_paragraph_sha256": "fdd9a4b0daedbc81a378ed0fb1515ae9fbe111eea579da7e379fd827c91b4730",
+      "evidence_paragraph_index": 12,
+      "evidence_section": "Results / Evaluating ancIBD / Comparing to other methods",
+      "matched_text": "IBIS",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/ancibd/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      },
+      "evidence_source_kind": "primary-jats",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10786714/ (article body paragraph 12)",
+      "usage_context": "analysis-method-description",
+      "additional_study_evidence": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10786714.1/41588_2023_1582_MOESM1_ESM.pdf#page=27"
+    },
+    {
+      "pmcid": "PMC10786714",
+      "doi": "10.1038/s41588-023-01582-w",
+      "tool_id": "ibdseq",
+      "analysis_role": "Benchmark a likelihood-based IBD caller",
+      "use_summary": "The authors ran IBDseq on downsampled empirical ancient genomes. They compared the precision and recall of its cumulative marker-likelihood segment calls across coverage settings.",
+      "implementation_scope_note": "Measured comparator in the source study. The IBDseq runtime awaits qualification.",
+      "evidence_paragraph_sha256": "c4a21cb4ca4a23fe1f10c328def93321d482ed5148ee552a216390c328f42f8a",
+      "evidence_paragraph_index": 13,
+      "evidence_section": "Results / Evaluating ancIBD / Comparing to other methods",
+      "matched_text": "IBDseq",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/ancibd/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      },
+      "evidence_source_kind": "primary-jats",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10786714/ (article body paragraph 13)",
+      "usage_context": "analysis-method-description",
+      "additional_study_evidence": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10786714.1/41588_2023_1582_MOESM1_ESM.pdf#page=27"
+    },
+    {
+      "pmcid": "PMC10786714",
+      "doi": "10.1038/s41588-023-01582-w",
+      "tool_id": "ped-sim",
+      "analysis_role": "Simulate IBD sharing for relatives of known degrees",
+      "use_summary": "ped-sim produced 100 replicates per relationship class for Figure 3b. The authors compared simulated counts and summed genetic lengths with the empirical ancIBD summaries in Figure 3a.",
+      "implementation_scope_note": "The simulator has a distinct role from the caller and native summary. Its runtime awaits qualification.",
+      "evidence_paragraph_sha256": "36924aaeee1f59e10dd95ab1beaaf507cb1edee379056130e9a263f8947965dd",
+      "evidence_paragraph_index": 14,
+      "evidence_section": "Results / Detecting close and distant relatives with ancIBD",
+      "matched_text": "ped-sim",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/ancibd/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      },
+      "evidence_source_kind": "primary-jats",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10786714/ (article body paragraph 14)",
+      "usage_context": "analysis-method-description"
+    },
+    {
+      "pmcid": "PMC10786714",
+      "doi": "10.1038/s41588-023-01582-w",
+      "tool_id": "germline-ibd",
+      "analysis_role": "Benchmark the original GERMLINE segment caller",
+      "use_summary": "The authors compared GERMLINE on phased data in their coverage and segment-length benchmark. The Supplementary Notes distinguish its runs and performance from GERMLINE 2.",
+      "implementation_scope_note": "The primary supplement documents execution and includes settings yielding few or no calls. The GERMLINE runtime awaits qualification.",
+      "evidence_paragraph_sha256": "65edb6690f68e550390918924928311a3d973fbbfe4ae04f9394a6ace79dbb75",
+      "evidence_paragraph_index": 21,
+      "evidence_section": "Discussion",
+      "matched_text": "Germline",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/ancibd/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      },
+      "evidence_source_kind": "primary-jats",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10786714/ (article body paragraph 21)",
+      "usage_context": "analysis-method-description",
+      "additional_study_evidence": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10786714.1/41588_2023_1582_MOESM1_ESM.pdf#page=27"
+    },
+    {
+      "pmcid": "PMC10786714",
+      "doi": "10.1038/s41588-023-01582-w",
+      "tool_id": "germline2",
+      "analysis_role": "Benchmark the GERMLINE 2 segment caller",
+      "use_summary": "The authors separately tested GERMLINE 2 on phased data in their segment-detection comparison. The Supplementary Notes report its results alongside the original GERMLINE.",
+      "implementation_scope_note": "The number 2 identifies the comparator. The GERMLINE 2 runtime awaits qualification.",
+      "evidence_paragraph_sha256": "65edb6690f68e550390918924928311a3d973fbbfe4ae04f9394a6ace79dbb75",
+      "evidence_paragraph_index": 21,
+      "evidence_section": "Discussion",
+      "matched_text": "Germline2",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/ancibd/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      },
+      "evidence_source_kind": "primary-jats",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10786714/ (article body paragraph 21)",
+      "usage_context": "analysis-method-description",
+      "additional_study_evidence": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10786714.1/41588_2023_1582_MOESM1_ESM.pdf#page=27"
+    },
+    {
+      "pmcid": "PMC12711557",
+      "doi": "10.1038/s41586-025-09799-x",
+      "tool_id": "read-kinship",
+      "analysis_role": "Estimate close kinship from normalized pairwise mismatches",
+      "use_summary": "READ v.2 estimated pairwise P0 across the genome, normalized by the median for each analysis group. The authors used a block jackknife to estimate uncertainty and a separate window width to distinguish siblings from parent–offspring pairs.",
+      "implementation_scope_note": "The paper separates the whole-genome estimate, 50-Mbp jackknife blocks and 20-Mbp relationship-discrimination windows. The READ runtime awaits qualification.",
+      "evidence_paragraph_sha256": "0a2ef8e155c0dfaa0b2205ef78253c90bf04be3ff3c68754dccf5d9d0713144a",
+      "evidence_paragraph_index": 23,
+      "evidence_section": "Methods / Relatedness analyses",
+      "matched_text": "READ v.2",
+      "version_reported_near_name": "2",
+      "source_role_qualification": {
+        "record": "docs/literature/ancibd/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      },
+      "evidence_source_kind": "primary-jats",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12711557/ (article body paragraph 23)",
+      "usage_context": "analysis-method-description",
+      "additional_study_evidence": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12711557.1/41586_2025_9799_MOESM2_ESM.pdf"
+    },
+    {
+      "pmcid": "PMC12711557",
+      "doi": "10.1038/s41586-025-09799-x",
+      "tool_id": "lcmlkin",
+      "analysis_role": "Confirm kinship using genotype likelihoods",
+      "use_summary": "The authors called genotype likelihoods with the lcMLkin SNPbam2vcf.py script at frequency-filtered, LD-pruned variants. lcMLkin estimated k0, k1 and k2 and the coefficient k1/2 + k2 to classify related pairs.",
+      "implementation_scope_note": "PLINK supplied LD pruning. The lcMLkin runtime awaits qualification.",
+      "evidence_paragraph_sha256": "0d71562f5cec7a694ce2a65ffa6255ab6e1c39f93ae171b683a70f0632c1c3a9",
+      "evidence_paragraph_index": 24,
+      "evidence_section": "Methods / Relatedness analyses",
+      "matched_text": "lcMLkin",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/ancibd/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      },
+      "evidence_source_kind": "primary-jats",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12711557/ (article body paragraph 24)",
+      "usage_context": "analysis-method-description",
+      "additional_study_evidence": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12711557.1/41586_2025_9799_MOESM2_ESM.pdf"
+    },
+    {
+      "pmcid": "PMC11839475",
+      "doi": "10.1038/s41586-024-08420-x",
+      "tool_id": "kin",
+      "analysis_role": "Infer kinship among ancient human specimens",
+      "use_summary": "KIN analyzed 1240k on-target sites in specimens above 0.05× coverage, using contamination estimates from AuthentiCT or hapCon_ROH. The authors merged specimens assigned to the same individual and reran the analysis.",
+      "implementation_scope_note": "Reproduction requires the matching target sites, coverage and contamination inputs. The KIN runtime awaits qualification.",
+      "evidence_paragraph_sha256": "aadb67a80e80d366b8e41c5d3870028de6bc4e3177639a1148b3a51f3dc643a6",
+      "evidence_paragraph_index": 30,
+      "evidence_section": "Methods / Detection of biological kinship and inbreeding",
+      "matched_text": "KIN",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/ancibd/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      },
+      "evidence_source_kind": "primary-jats",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11839475/ (article body paragraph 30)",
+      "usage_context": "analysis-method-description"
+    },
+    {
+      "pmcid": "PMC12711557",
+      "doi": "10.1038/s41586-025-09799-x",
+      "tool_id": "kin",
+      "analysis_role": "Check close kinship with a hidden Markov model",
+      "use_summary": "KIN independently tested relationships through the second degree in the Huangchengtai samples. The authors compared the close-kinship classifications with READ, lcMLkin and segment sharing from ancIBD.",
+      "implementation_scope_note": "The KIN runtime awaits qualification.",
+      "evidence_paragraph_sha256": "0a2ef8e155c0dfaa0b2205ef78253c90bf04be3ff3c68754dccf5d9d0713144a",
+      "evidence_paragraph_index": 23,
+      "evidence_section": "Methods / Relatedness analyses",
+      "matched_text": "KIN",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/ancibd/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      },
+      "evidence_source_kind": "primary-jats",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12711557/ (article body paragraph 23)",
+      "usage_context": "analysis-method-description",
+      "additional_study_evidence": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12711557.1/41586_2025_9799_MOESM2_ESM.pdf"
     }
   ]
 }

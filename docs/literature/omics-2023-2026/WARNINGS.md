@@ -1,3 +1,17 @@
+# Ancient human relatedness and identity-by-descent tools
+
+250 papers · 500 named tools · 278 validated families (57 native, 221 upstream) · 2,800 of 2,858 observations reviewed · 58 pending · 201 missing labels.
+
+The original ancIBD 0.5 pair caller and native segment summary qualify one family. Eight additional relatedness, comparison and simulation tools have reviewed published uses.
+
+**Warnings and required actions**
+
+Supply phased autosomal HDF5 and the corresponding allele frequencies for the HMM. For the summary, supply original segment rows and check the study's threshold definitions. Eight reviewed tools await runtime qualification.
+
+[Study roles, sources and command scope](../../literature/ancibd/STUDY-ROLES.md)
+
+---
+
 # AlphaFold model sources and ColabFold workflows
 
 250 papers · 492 named tools · 277 validated families (57 native, 220 upstream) · 2,789 of 2,849 paper–tool observations reviewed · 60 pending · 194 missing labels.

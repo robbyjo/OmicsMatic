@@ -1,3 +1,17 @@
+# Ancient human relatedness and identity-by-descent tools
+
+250 papers · 500 named tools · 278 validated families (57 native, 221 upstream) · 2,800 of 2,858 observations reviewed · 58 pending · 201 missing labels.
+
+The original ancIBD 0.5 pair caller and native segment summary qualify one family. Eight additional relatedness, comparison and simulation tools have reviewed published uses.
+
+**Warnings and required actions**
+
+Supply phased autosomal HDF5 and the corresponding allele frequencies for the HMM. For the summary, supply original segment rows and check the study's threshold definitions. Eight reviewed tools await runtime qualification.
+
+[Study roles, sources and command scope](../../literature/ancibd/STUDY-ROLES.md)
+
+---
+
 # AlphaFold model sources and ColabFold workflows
 
 250 papers · 492 named tools · 277 validated families (57 native, 220 upstream) · 2,789 of 2,849 paper–tool observations reviewed · 60 pending · 194 missing labels.
@@ -2437,6 +2451,7 @@ Nature · 2024-12-12 · [DOI](https://doi.org/10.1038/s41586-024-08420-x) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| KIN | KIN analyzed 1240k on-target sites in specimens above 0.05× coverage, using contamination estimates from AuthentiCT or hapCon_ROH. The authors merged specimens assigned to the same individual and reran the analysis. | Methods / Detection of biological kinship and inbreeding |
 | BEDTools | The study overlapped inferred Neanderthal segments with the shared intervals of published Neanderthal and Denisovan ancestry deserts. | Methods / Neanderthal ancestry |
 | Bowtie 2 | Aligned merged reads of at least 30 bp to an HLA reference in local mode. Investigators inspected unambiguous alignments and reconstructed haplotype consensus sequences. | Methods / Y-chromosome and phenotypes |
 | BWA | A named network-aware BWA fork aligned demultiplexed ancient reads to hg19 with study-specific mismatch, gap and seed settings. Library duplicates were handled separately. | Methods / DNA extraction and sequencing |
@@ -3371,8 +3386,11 @@ Nature · 2025-11-26 · [DOI](https://doi.org/10.1038/s41586-025-09799-x) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| KIN | KIN independently tested relationships through the second degree in the Huangchengtai samples. The authors compared the close-kinship classifications with READ, lcMLkin and segment sharing from ancIBD. | Methods / Relatedness analyses |
+| lcMLkin | The authors called genotype likelihoods with the lcMLkin SNPbam2vcf.py script at frequency-filtered, LD-pruned variants. lcMLkin estimated k0, k1 and k2 and the coefficient k1/2 + k2 to classify related pairs. | Methods / Relatedness analyses |
+| READ | READ v.2 estimated pairwise P0 across the genome, normalized by the median for each analysis group. The authors used a block jackknife to estimate uncertainty and a separate window width to distinguish siblings from parent–offspring pairs. | Methods / Relatedness analyses |
 | ADMIXTURE | Estimated individual ancestry using selected present-day comparison populations and 597,573 LD-pruned SNPs. Tested K=2..10 with ten different-seed runs per K and chose K by the lowest CV error. | Methods / Population structure analysis |
-| ancIBD | Identity-by-descent detection in ancient genomes. | Methods / Relatedness analyses |
+| ancIBD | The authors ran ancIBD on chromosome-merged GLIMPSE2 imputed data from individuals above 0.5× coverage. They counted and summed segments longer than 12 cM to check close kinship. | Methods / Relatedness analyses |
 | BWA | The bam2bam workflow used BWA to map merged reads, with treatment-specific alignment settings for samples without UDG. | Methods / Read alignment and variant calling |
 | GLIMPSE | Low-coverage sequence genotype imputation. | Methods / Relatedness analyses |
 | PLINK | Used for genotype quality control; LD-based variant selection. | Methods / Population structure analysis |
@@ -3507,8 +3525,13 @@ Nature Genetics · 2023-12-20 · [DOI](https://doi.org/10.1038/s41588-023-01582-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| GERMLINE 2 | The authors separately tested GERMLINE 2 on phased data in their segment-detection comparison. The Supplementary Notes report its results alongside the original GERMLINE. | Discussion |
+| GERMLINE | The authors compared GERMLINE on phased data in their coverage and segment-length benchmark. The Supplementary Notes distinguish its runs and performance from GERMLINE 2. | Discussion |
+| ped-sim | ped-sim produced 100 replicates per relationship class for Figure 3b. The authors compared simulated counts and summed genetic lengths with the empirical ancIBD summaries in Figure 3a. | Results / Detecting close and distant relatives with ancIBD |
+| IBDseq | The authors ran IBDseq on downsampled empirical ancient genomes. They compared the precision and recall of its cumulative marker-likelihood segment calls across coverage settings. | Results / Evaluating ancIBD / Comparing to other methods |
+| IBIS | IBIS screened for few opposing homozygotes in downsampled ancient diploid data. The authors evaluated its segment recall and precision as coverage decreased. | Results / Evaluating ancIBD / Comparing to other methods |
 | hap-ibd | Benchmarked hapIBD on downsampled, imputed ancient genotypes against ancIBD. Supplementary Note 10 reports relaxed seed, extension and gap settings and fragmented calls. | Discussion |
-| ancIBD | Identity-by-descent detection in ancient genomes. | Results / Evaluating ancIBD / Comparing to other methods |
+| ancIBD | The method paper compared ancIBD against other callers on downsampled data, screened imputed ancient Eurasian genomes and summarized the counts and lengths of segments for each pair. | Results / Evaluating ancIBD / Comparing to other methods |
 | GLIMPSE | Low-coverage sequence genotype imputation. | Methods / The HMM |
 
 XML SHA-256: `3761b24b51f04ecdc046d46240880739507e092ac4d54fd813ea0b50fbe9e0bc`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).

@@ -1,6 +1,8 @@
 # Omics toolbox handover, 2026-12-04
 
-The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **277 tool families** have validated operations, including 57 native Java families and 220 upstream integrations. Of 2,849 paper–tool observations, 2,789 have individually reviewed sources and 60 await review. The inventory lists 492 named tools, including 194 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](alphafold-remaining/REGISTRY.json)
+The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **278 tool families** have validated operations, including 57 native Java families and 221 upstream integrations. Of 2,858 paper–tool observations, 2,800 have individually reviewed sources and 58 await review. The inventory lists 500 named tools, including 201 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](ancibd/REGISTRY.json)
+
+ancIBD 0.5 passed two original pair-calling controls. Its native summary was compared with the P078 released segment table. Eight additional tools were identified across three human relatedness studies. [Tool roles and outstanding integrations](ancibd/STUDY-ROLES.md)
 
 All 22 AlphaFold paper uses have reviewed original sources. Seven were previously absent, including two figure-caption attributions. Four papers used ColabFold, which remains pending runtime validation. [Source review](alphafold-remaining/README.md)
 

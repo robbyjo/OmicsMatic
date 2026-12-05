@@ -1,0 +1,79 @@
+{
+  "feature": "ancIBD 0.5 pair caller and native segment summary Windows build",
+  "verified_feature_commit": "33ae22f8cd082ec94d52e31c7d66a64d3f10b417",
+  "retired": "D:\\projects\\JLinAlg\\build\\fu-1\\build\\ancibd-native-qualification",
+  "removed": [
+    {
+      "path": "ancIBD-0.5.tar.gz",
+      "files": 1,
+      "bytes": 201620
+    },
+    {
+      "path": "gradle.log",
+      "files": 1,
+      "bytes": 712
+    },
+    {
+      "path": "isolated.init.gradle",
+      "files": 1,
+      "bytes": 128
+    },
+    {
+      "path": "project-build/classes",
+      "files": 10282,
+      "bytes": 76241840
+    },
+    {
+      "path": "project-build/cli",
+      "files": 1,
+      "bytes": 248549916
+    },
+    {
+      "path": "project-build/dependencies",
+      "files": 1,
+      "bytes": 43416685
+    },
+    {
+      "path": "project-build/generated",
+      "files": 1,
+      "bytes": 2130
+    },
+    {
+      "path": "project-build/reports",
+      "files": 6,
+      "bytes": 160938
+    },
+    {
+      "path": "project-build/resources",
+      "files": 3923,
+      "bytes": 355817906
+    },
+    {
+      "path": "project-build/test-results",
+      "files": 3,
+      "bytes": 1448
+    },
+    {
+      "path": "project-build/tmp",
+      "files": 3,
+      "bytes": 904170
+    }
+  ],
+  "logical_bytes_removed": 725297493,
+  "volume_free_bytes_before": 3542054494208,
+  "volume_free_bytes_after": 3542810447872,
+  "measured_volume_free_change_bytes": 755953664,
+  "preservation_before_and_after": {
+    "outer_head": "653afaa99f6a64b59206791aea20592a89e90729",
+    "outer_tracked_files": 45,
+    "worktrees_preserved": true,
+    "protected_files": 4,
+    "merge_state_clear": true
+  },
+  "checks": [
+    "The qualified sources in BUILD.json matched the published source hashes after LF normalization. The disposable source distribution and JAR matched the recorded original and package hashes.",
+    "All 3,923 generated main, test and benchmark resources matched their project sources. The isolated output tree contained no nested Git worktree, reparse points, active build process or unexpected members.",
+    "The exact installed runtime, reusable references, private study outputs, other tasks and source worktree were retained."
+  ],
+  "recovery": "Rebuild from the cited commit with Gradle test --tests org.jlinalg.cli.AncIbdCliTest and executableJar. BUILD.json identifies the original distribution and JAR digests."
+}

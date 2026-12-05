@@ -1,3 +1,17 @@
+# Ancient human relatedness and identity-by-descent tools
+
+250 papers · 500 named tools · 278 validated families (57 native, 221 upstream) · 2,800 of 2,858 observations reviewed · 58 pending · 201 missing labels.
+
+The original ancIBD 0.5 pair caller and native segment summary qualify one family. Eight additional relatedness, comparison and simulation tools have reviewed published uses.
+
+**Warnings and required actions**
+
+Supply phased autosomal HDF5 and the corresponding allele frequencies for the HMM. For the summary, supply original segment rows and check the study's threshold definitions. Eight reviewed tools await runtime qualification.
+
+[Study roles, sources and command scope](../../literature/ancibd/STUDY-ROLES.md)
+
+---
+
 # AlphaFold model sources and ColabFold workflows
 
 250 papers · 492 named tools · 277 validated families (57 native, 220 upstream) · 2,789 of 2,849 paper–tool observations reviewed · 60 pending · 194 missing labels.
@@ -1922,6 +1936,14 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 
 | Tool | Papers | Current implementation | Scope and remaining work |
 | --- | ---: | --- | --- |
+| KIN | 2 | missing | The study operation is source-reviewed. This tool awaits runtime qualification. |
+| lcMLkin | 1 | missing | The study operation is source-reviewed. This tool awaits runtime qualification. |
+| READ | 1 | missing | The study operation is source-reviewed. This tool awaits runtime qualification. |
+| GERMLINE 2 | 1 | missing | The study operation is source-reviewed. This tool awaits runtime qualification. |
+| GERMLINE | 1 | missing | The study operation is source-reviewed. This tool awaits runtime qualification. |
+| ped-sim | 1 | missing | The study operation is source-reviewed. This tool awaits runtime qualification. |
+| IBDseq | 1 | missing | The study operation is source-reviewed. This tool awaits runtime qualification. |
+| IBIS | 1 | missing | The study operation is source-reviewed. This tool awaits runtime qualification. |
 | ColabFold | 4 | missing | Four studies name ColabFold. Runtime validation requires the appropriate wrapper edition, its prediction backend and a comparable original result. |
 | BSgenome | 4 | native-subset-validated | Retrieve the sequence of named, one-based, closed linear ranges in Java from a supplied indexed FASTA. The command retains range order, names and strand, and validates the index against the reference. |
 | seqPattern | 1 | missing | The published use is source-reviewed. The cited package operation awaits qualification. |
@@ -2206,7 +2228,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | pyBigWig | 2 | native-subset-validated | Native indexed BigWig means with raw and zoom access, full-width sliding windows and unstranded LaDDR v1.0.0 depth-scaled coverage. |
 | plotsr | 2 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
 | DeepSTARR | 2 | missing | Neural architecture, training/evaluation splits and exact model inference remain missing. |
-| ancIBD | 2 | missing | Discovered during per-paper completeness review; integration and independent validation pending. |
+| ancIBD | 2 | upstream-adapter-validated | Run the original ancIBD 0.5 HMM for one ordered pair on a supplied autosomal HDF5. The native summary counts segments and calculates lengths by ordered pair at supplied cM thresholds. |
 | FLASH | 2 | native-subset-validated | Native Java FLASH 1.2.11 ungapped paired-read merging, original binary32 scoring/ties and quality consensus, innies/optional outies, N exclusion, both Phred encodings and older capped mismatch qualities. Streaming paired/interleaved plain/gzip FASTQ retains merged and both unmerged streams, source hashes, every original/merged header, per-pair scores and normalization counts. Maximum overlap caps the scoring denominator; it is not a hard length exclusion. Original slash/barcode header changes and sequence cleanup produce actionable warnings. Strict mate identities are the default; original positional pairing is explicit. No external runtime. Worst-case quadratic search; no wrapped/tab input, original threading/text-report, historical-version or whole-paper parity. See FLASH_WORKFLOWS.md. |
 | PRS-CSx | 2 | upstream-adapter-validated | Pinned upstream cross-population posterior estimation with ancestry-specific weights, native genotype scoring and standardized linear score combination. |
 | Arriba | 2 | upstream-adapter-validated | Original Arriba 1.2.0 with separate chimeric STAR records and 2.3.0 with chimeric BAM input, including both passing and discarded fusion predictions. A separate native 2.3.0-compatible operation exports passing calls to paired-breakend VCF. |

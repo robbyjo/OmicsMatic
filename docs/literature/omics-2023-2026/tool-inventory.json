@@ -36605,18 +36605,34 @@
     "name": "ancIBD",
     "pattern": "(?<![A-Za-z0-9_])(?:ancIBD)(?![A-Za-z0-9_])",
     "role": "Identity-by-descent detection in ancient genomes",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Discovered during per-paper completeness review; integration and independent validation pending.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/AncIbdCli.java",
+    "coverage_note": "Run the original ancIBD 0.5 HMM for one ordered pair on a supplied autosomal HDF5. The native summary counts segments and calculates lengths by ordered pair at supplied cM thresholds.",
     "paper_count": 2,
     "papers": [
       "P071",
       "P078"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Discovered during per-paper completeness review; integration and independent validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/AncIbdCli.java",
+    "implementation_scope": "Run the original ancIBD 0.5 HMM for one ordered pair on a supplied autosomal HDF5. The native summary counts segments and calculates lengths by ordered pair at supplied cM thresholds.",
+    "validation_note": "Two original HMM author controls, input failures and original summary comparisons. The P078 released segments provide a separate postprocessing comparison.",
+    "current_documentation": "docs/literature/ancibd/NATIVE.md",
+    "current_qualification": "docs/literature/ancibd/ORIGINAL-PAIR.json",
+    "native_component_command": "ancibd summarize",
+    "native_component_source": "src/main/java/org/jlinalg/cli/AncIbdSummary.java",
+    "native_component_qualification": "docs/literature/ancibd/NATIVE-SUMMARY-CONTROLS.json",
+    "native_component_papers": [
+      "P078"
+    ],
+    "native_component_family_credit": 0,
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "new_scoped_integration_credit": 1,
+    "new_upstream_family_credit": 1,
+    "new_native_family_credit": 0,
+    "source_roles_reviewed": 2,
+    "source_role_qualification": "docs/literature/ancibd/SOURCE-ROLES.json"
   },
   {
     "id": "flash-merge",
@@ -45110,5 +45126,158 @@
     "current_documentation": "docs/literature/alphafold-remaining/README.md",
     "source_role_qualification": "docs/literature/alphafold-remaining/SOURCE-ROLES.json",
     "source_roles_reviewed": 4
+  },
+  {
+    "id": "ibis",
+    "name": "IBIS",
+    "pattern": "(?-i:\\bIBIS\\b)",
+    "role": "Detect IBD segments from diploid genotypes without phasing",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "The study operation is source-reviewed. This tool awaits runtime qualification.",
+    "papers": [
+      "P078"
+    ],
+    "paper_count": 1,
+    "implementation_status": "missing",
+    "implementation_source": null,
+    "implementation_scope": "The study operation is source-reviewed. This tool awaits runtime qualification.",
+    "validation_note": "The study operation is source-reviewed. This tool awaits runtime qualification.",
+    "source_roles_reviewed": 1,
+    "source_role_qualification": "docs/literature/ancibd/SOURCE-ROLES.json"
+  },
+  {
+    "id": "ibdseq",
+    "name": "IBDseq",
+    "pattern": "\\bIBDseq\\b",
+    "role": "Detect IBD segments through marker likelihood ratios",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "The study operation is source-reviewed. This tool awaits runtime qualification.",
+    "papers": [
+      "P078"
+    ],
+    "paper_count": 1,
+    "implementation_status": "missing",
+    "implementation_source": null,
+    "implementation_scope": "The study operation is source-reviewed. This tool awaits runtime qualification.",
+    "validation_note": "The study operation is source-reviewed. This tool awaits runtime qualification.",
+    "source_roles_reviewed": 1,
+    "source_role_qualification": "docs/literature/ancibd/SOURCE-ROLES.json"
+  },
+  {
+    "id": "ped-sim",
+    "name": "ped-sim",
+    "pattern": "\\bped[-‐‑– ]?sim\\b",
+    "role": "Simulate inherited segments through pedigrees",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "The study operation is source-reviewed. This tool awaits runtime qualification.",
+    "papers": [
+      "P078"
+    ],
+    "paper_count": 1,
+    "implementation_status": "missing",
+    "implementation_source": null,
+    "implementation_scope": "The study operation is source-reviewed. This tool awaits runtime qualification.",
+    "validation_note": "The study operation is source-reviewed. This tool awaits runtime qualification.",
+    "source_roles_reviewed": 1,
+    "source_role_qualification": "docs/literature/ancibd/SOURCE-ROLES.json"
+  },
+  {
+    "id": "germline-ibd",
+    "name": "GERMLINE",
+    "pattern": "(?-i:\\b(?:GERMLINE|Germline)\\b)(?![ -]*2\\b)",
+    "role": "Detect shared haplotype segments",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "The study operation is source-reviewed. This tool awaits runtime qualification.",
+    "papers": [
+      "P078"
+    ],
+    "paper_count": 1,
+    "implementation_status": "missing",
+    "implementation_source": null,
+    "implementation_scope": "The study operation is source-reviewed. This tool awaits runtime qualification.",
+    "validation_note": "The study operation is source-reviewed. This tool awaits runtime qualification.",
+    "source_roles_reviewed": 1,
+    "source_role_qualification": "docs/literature/ancibd/SOURCE-ROLES.json"
+  },
+  {
+    "id": "germline2",
+    "name": "GERMLINE 2",
+    "pattern": "\\bGERMLINE[ -]*2\\b",
+    "role": "Detect IBD segments in phased genotype data",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "The study operation is source-reviewed. This tool awaits runtime qualification.",
+    "papers": [
+      "P078"
+    ],
+    "paper_count": 1,
+    "implementation_status": "missing",
+    "implementation_source": null,
+    "implementation_scope": "The study operation is source-reviewed. This tool awaits runtime qualification.",
+    "validation_note": "The study operation is source-reviewed. This tool awaits runtime qualification.",
+    "source_roles_reviewed": 1,
+    "source_role_qualification": "docs/literature/ancibd/SOURCE-ROLES.json"
+  },
+  {
+    "id": "read-kinship",
+    "name": "READ",
+    "pattern": "(?-i:\\bREAD\\b)(?:\\s+v\\.?\\s*2\\b)?",
+    "role": "Estimate degrees of relatedness from ancient DNA mismatch rates",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "The study operation is source-reviewed. This tool awaits runtime qualification.",
+    "papers": [
+      "P071"
+    ],
+    "paper_count": 1,
+    "implementation_status": "missing",
+    "implementation_source": null,
+    "implementation_scope": "The study operation is source-reviewed. This tool awaits runtime qualification.",
+    "validation_note": "The study operation is source-reviewed. This tool awaits runtime qualification.",
+    "source_roles_reviewed": 1,
+    "source_role_qualification": "docs/literature/ancibd/SOURCE-ROLES.json"
+  },
+  {
+    "id": "lcmlkin",
+    "name": "lcMLkin",
+    "pattern": "\\blcMLkin\\b",
+    "role": "Estimate kinship from genotype likelihoods in low-coverage samples",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "The study operation is source-reviewed. This tool awaits runtime qualification.",
+    "papers": [
+      "P071"
+    ],
+    "paper_count": 1,
+    "implementation_status": "missing",
+    "implementation_source": null,
+    "implementation_scope": "The study operation is source-reviewed. This tool awaits runtime qualification.",
+    "validation_note": "The study operation is source-reviewed. This tool awaits runtime qualification.",
+    "source_roles_reviewed": 1,
+    "source_role_qualification": "docs/literature/ancibd/SOURCE-ROLES.json"
+  },
+  {
+    "id": "kin",
+    "name": "KIN",
+    "pattern": "(?-i:\\bKIN\\b)",
+    "role": "Estimate relatedness in low-coverage ancient DNA with a hidden Markov model",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "The study operation is source-reviewed. This tool awaits runtime qualification.",
+    "papers": [
+      "P025",
+      "P071"
+    ],
+    "paper_count": 2,
+    "implementation_status": "missing",
+    "implementation_source": null,
+    "implementation_scope": "The study operation is source-reviewed. This tool awaits runtime qualification.",
+    "validation_note": "The study operation is source-reviewed. This tool awaits runtime qualification.",
+    "source_roles_reviewed": 2,
+    "source_role_qualification": "docs/literature/ancibd/SOURCE-ROLES.json"
   }
 ]
