@@ -1,0 +1,234 @@
+{
+  "paper": "P082",
+  "sample": "CK397",
+  "accession": "ERR13632337",
+  "publication": "https://doi.org/10.1038/s41588-024-01999-x",
+  "comparison_scope": "One sample and the two GRCh38 positions drawn in Supplementary Fig. 3c",
+  "study_reference": "GRCh38",
+  "selected_annotation": "Ensembl 93; exact author annotation unspecified",
+  "parameters": "Study-reported versions, two-pass and SeparateSAMold with sensitivity filters from the 1.2.0 example",
+  "expected_junction": [
+    "3:128618384",
+    "3:169477794"
+  ],
+  "figure_receipt_sha256": "4bc6c0ea1c7031d03fac62e2493b69ddfa196626ec463d4aa80406294ff55442",
+  "comparison": "same coordinate pair among passing calls",
+  "alignment_statistics": {
+    "Started job on": "Dec 04 22:02:37",
+    "Started mapping on": "Dec 04 22:25:25",
+    "Finished on": "Dec 04 22:42:40",
+    "Mapping speed, Million of reads per hour": "190.40",
+    "Number of input reads": "54739358",
+    "Average input read length": "152",
+    "Uniquely mapped reads number": "46871368",
+    "Uniquely mapped reads %": "85.63%",
+    "Average mapped length": "149.33",
+    "Number of splices: Total": "20734298",
+    "Number of splices: Annotated (sjdb)": "20652099",
+    "Number of splices: GT/AG": "20441442",
+    "Number of splices: GC/AG": "183483",
+    "Number of splices: AT/AC": "20891",
+    "Number of splices: Non-canonical": "88482",
+    "Mismatch rate per base, %": "0.18%",
+    "Deletion rate per base": "0.01%",
+    "Deletion average length": "1.36",
+    "Insertion rate per base": "0.01%",
+    "Insertion average length": "1.32",
+    "Number of reads mapped to multiple loci": "0",
+    "% of reads mapped to multiple loci": "0.00%",
+    "Number of reads mapped to too many loci": "2702785",
+    "% of reads mapped to too many loci": "4.94%",
+    "% of reads unmapped: too many mismatches": "0.00%",
+    "% of reads unmapped: too short": "9.39%",
+    "% of reads unmapped: other": "0.04%",
+    "Number of chimeric reads": "1056327",
+    "% of chimeric reads": "1.93%"
+  },
+  "sra_sha256": "1e307648e60fc23c6667a332713c18a40ba06220164ca87f2872b7b36913458f",
+  "input_sha256": {
+    "ERR13632337_1.fastq": "ab52f88ed224f42681c0b58b32decd0fedd2ee3373482eda414f1fd51687c3be",
+    "ERR13632337_2.fastq": "5c983846357f29043d9a42cba6f8422bdf1645e261a5460e1d7261df87aa99cc"
+  },
+  "reference_sha256": {
+    "GRCh38.fa": "78777b0886e8dfa5e14e4957fbbaa53736fcbaa5668d59e09b6b7945fca93d8c",
+    "Ensembl93.gtf": "8612f41ffc734af9cc3829d094eae36a40d22c511ac34250355f52d7eb6cf0c0",
+    "blacklist_hg38_GRCh38_2018-11-04.tsv.gz": "8fb892c642a553a39f8542ae0ef7b723c27c66f74799c826247661ce9b10b1f9",
+    "genomeParameters.txt": "8f6c4900e63b83114f878157f56cbdc875b8045113bbdfd3b895c615d500bf2b"
+  },
+  "binaries_sha256": {
+    "omicsmatic-2554b8dd.jar": "2554b8ddf249192268f00754ec50c1cac8c0827f60a78cb7c018926f2d20759d",
+    "arriba": "a3557d20d816f7e30723c48f56167a415dbe427ce968e2cc23bb7ca17a9b0127",
+    "STAR": "46941c564a0d7419a72b838f7fbf2949695504a35a5d6ff9aa3bf54f4d8c16fb"
+  },
+  "original_and_packaged_byte_equal": true,
+  "results": {
+    "fusions.tsv": {
+      "rows": 119,
+      "sha256": "eef20f2e5fa935c64344825954c2a8645888c031068bc9d82bdf3ac3ff070032",
+      "exact_coordinate_pair_matches": [
+        {
+          "#gene1": "LINC01565(42298),RPN1(1586)",
+          "breakpoint1": "3:128618384",
+          "breakpoint2": "3:169477794",
+          "confidence": "medium",
+          "direction1": "upstream",
+          "direction2": "downstream",
+          "discordant_mates": "14",
+          "filters": "duplicates(1)",
+          "gene2": "MECOM",
+          "site1": "intergenic",
+          "site2": "intron",
+          "split_reads1": "9",
+          "split_reads2": "2",
+          "same_partner_order_as_figure": true,
+          "caller_5prime_figure_arm_matches": true,
+          "caller_3prime_figure_arm_matches": true,
+          "inserted_sequence_length": 0
+        }
+      ],
+      "other_calls_within_100bp_of_both_ends": []
+    },
+    "fusions.discarded.tsv": {
+      "rows": 1115531,
+      "sha256": "d096bef88ad509b5d85cfc69987f0f636bffd103b962dd9d6e693899760aff0d",
+      "exact_coordinate_pair_matches": [],
+      "other_calls_within_100bp_of_both_ends": [
+        {
+          "breakpoints": [
+            "3:128618420",
+            "3:169477759"
+          ],
+          "offsets_from_plotted_positions": [
+            36,
+            -35
+          ],
+          "confidence": "low"
+        },
+        {
+          "breakpoints": [
+            "3:128618395",
+            "3:169477772"
+          ],
+          "offsets_from_plotted_positions": [
+            11,
+            -22
+          ],
+          "confidence": "low"
+        },
+        {
+          "breakpoints": [
+            "3:128618432",
+            "3:169477765"
+          ],
+          "offsets_from_plotted_positions": [
+            48,
+            -29
+          ],
+          "confidence": "low"
+        },
+        {
+          "breakpoints": [
+            "3:128618387",
+            "3:169477797"
+          ],
+          "offsets_from_plotted_positions": [
+            3,
+            3
+          ],
+          "confidence": "low"
+        }
+      ]
+    }
+  },
+  "commands": {
+    "star": [
+      "/home/joehanesr/.local/opt/omicsmatic/star/2.5.3a/bin/STAR",
+      "--runThreadN",
+      "8",
+      "--genomeDir",
+      "/tmp/omicsmatic-arriba-ck397/refs/star-2.5.3a",
+      "--readFilesIn",
+      "/tmp/omicsmatic-arriba-ck397/reads/ERR13632337_1.fastq",
+      "/tmp/omicsmatic-arriba-ck397/reads/ERR13632337_2.fastq",
+      "--twopassMode",
+      "Basic",
+      "--outFileNamePrefix",
+      "/tmp/omicsmatic-arriba-ck397/CK397-run/aligned/",
+      "--outSAMtype",
+      "BAM",
+      "Unsorted",
+      "--outSAMunmapped",
+      "Within",
+      "--outBAMcompression",
+      "2",
+      "--outFilterMultimapNmax",
+      "1",
+      "--outFilterMismatchNmax",
+      "3",
+      "--chimSegmentMin",
+      "10",
+      "--chimOutType",
+      "SeparateSAMold",
+      "--chimJunctionOverhangMin",
+      "10",
+      "--chimScoreMin",
+      "1",
+      "--chimScoreDropMax",
+      "30",
+      "--chimScoreJunctionNonGTAG",
+      "0",
+      "--chimScoreSeparation",
+      "1",
+      "--alignSJstitchMismatchNmax",
+      "5",
+      "-1",
+      "5",
+      "5",
+      "--chimSegmentReadGapMax",
+      "3"
+    ],
+    "original": [
+      "/home/joehanesr/.local/opt/omicsmatic/arriba/1.2.0/bin/arriba",
+      "-x",
+      "/tmp/omicsmatic-arriba-ck397/CK397-run/aligned/Aligned.out.bam",
+      "-c",
+      "/tmp/omicsmatic-arriba-ck397/CK397-run/aligned/Chimeric.out.sam",
+      "-a",
+      "/tmp/omicsmatic-arriba-ck397/refs/GRCh38.fa",
+      "-g",
+      "/tmp/omicsmatic-arriba-ck397/refs/Ensembl93.gtf",
+      "-b",
+      "/tmp/omicsmatic-arriba-ck397/refs/blacklist_hg38_GRCh38_2018-11-04.tsv.gz",
+      "-T",
+      "-P",
+      "-o",
+      "/tmp/omicsmatic-arriba-ck397/CK397-run/original/fusions.tsv",
+      "-O",
+      "/tmp/omicsmatic-arriba-ck397/CK397-run/original/fusions.discarded.tsv"
+    ],
+    "packaged": [
+      "java",
+      "-jar",
+      "/tmp/omicsmatic-arriba-package/omicsmatic-2554b8dd.jar",
+      "arriba-call",
+      "--version",
+      "1.2.0",
+      "--executable",
+      "/home/joehanesr/.local/opt/omicsmatic/arriba/1.2.0/bin/arriba",
+      "--bam",
+      "/tmp/omicsmatic-arriba-ck397/CK397-run/aligned/Aligned.out.bam",
+      "--chimeric",
+      "/tmp/omicsmatic-arriba-ck397/CK397-run/aligned/Chimeric.out.sam",
+      "--assembly",
+      "/tmp/omicsmatic-arriba-ck397/refs/GRCh38.fa",
+      "--gtf",
+      "/tmp/omicsmatic-arriba-ck397/refs/Ensembl93.gtf",
+      "--blacklist",
+      "/tmp/omicsmatic-arriba-ck397/refs/blacklist_hg38_GRCh38_2018-11-04.tsv.gz",
+      "--fusion-transcript",
+      "--peptide-sequence",
+      "--out",
+      "/tmp/omicsmatic-arriba-ck397/CK397-run/packaged"
+    ]
+  }
+}
