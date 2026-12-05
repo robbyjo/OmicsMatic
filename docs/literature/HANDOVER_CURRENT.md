@@ -1,6 +1,8 @@
 # Omics toolbox handover, 2026-12-04
 
-The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **270 tool families** have validated operations, including 55 native Java families and 215 upstream integrations. Of 2,829 paper–tool observations, 2,737 have individually reviewed sources and 92 await review. The inventory lists 487 named tools, including 196 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](infercnv/REGISTRY.json)
+The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **271 tool families** have validated operations, including 55 native Java families and 216 upstream integrations. Of 2,829 paper–tool observations, 2,737 have individually reviewed sources and 92 await review. The inventory lists 487 named tools, including 195 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](arriba/REGISTRY.json)
+
+**Arriba is now counted as an upstream integration.** Arriba 1.2.0 and the packaged caller returned identical passing and discarded tables for the full CK397 library. A passing fusion matched both positions and both sequence arms in the published AML panel. The two validated releases share a CLI. Their matched STAR formats and GCS reference recovery commands are in the guide. [Operation and results](../arriba-cli.md) · [Both study qualifications](arriba/QUALIFICATION.json)
 
 **Arriba lymphoma comparison.** Across the two complete public libraries, original and packaged Arriba agreed on all 103 passing fusions, 718,956 discarded rows and 206 VCF breakends. Independent aligned-read checks support the transcript features in the published figure. In RCK8 the RNA junction is downstream of ZCCHC7 on its antisense strand. [Sample-level counts and endpoints](arriba/P089-RESULTS.md)
 

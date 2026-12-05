@@ -1,3 +1,17 @@
+# Fusion calling in human leukemia and lymphoma
+
+250 papers · 271 validated tool families (55 native, 216 upstream) · 2,737 reviewed observations · 92 pending observations · 195 missing labels.
+
+Original Arriba 1.2.0 with separate chimeric STAR records and 2.3.0 with chimeric BAM input, including both passing and discarded fusion predictions. A separate native 2.3.0-compatible operation exports passing calls to paired-breakend VCF.
+
+**Warnings and required actions**
+
+Match the genome build and the STAR chimeric format to the caller version. Inspect passing and discarded predictions before interpreting a reported fusion.
+
+[Command and comparison results](../../arriba-cli.md)
+
+---
+
 # Quality reports, rare-variant scores and spatial cell mixtures
 
 250 papers · 270 validated tool families (55 native, 215 upstream) · 2,737 reviewed observations · 92 pending observations · 196 missing labels.
@@ -2007,7 +2021,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | ancIBD | 2 | missing | Discovered during per-paper completeness review; integration and independent validation pending. |
 | FLASH | 2 | native-subset-validated | Native Java FLASH 1.2.11 ungapped paired-read merging, original binary32 scoring/ties and quality consensus, innies/optional outies, N exclusion, both Phred encodings and older capped mismatch qualities. Streaming paired/interleaved plain/gzip FASTQ retains merged and both unmerged streams, source hashes, every original/merged header, per-pair scores and normalization counts. Maximum overlap caps the scoring denominator; it is not a hard length exclusion. Original slash/barcode header changes and sequence cleanup produce actionable warnings. Strict mate identities are the default; original positional pairing is explicit. No external runtime. Worst-case quadratic search; no wrapped/tab input, original threading/text-report, historical-version or whole-paper parity. See FLASH_WORKFLOWS.md. |
 | PRS-CSx | 2 | upstream-adapter-validated | Pinned upstream cross-population posterior estimation with ancestry-specific weights, native genotype scoring and standardized linear score combination. |
-| Arriba | 2 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
+| Arriba | 2 | upstream-adapter-validated | Original Arriba 1.2.0 with separate chimeric STAR records and 2.3.0 with chimeric BAM input, including both passing and discarded fusion predictions. A separate native 2.3.0-compatible operation exports passing calls to paired-breakend VCF. |
 | SeSAMe | 1 | upstream-adapter-validated | Original SeSAMe 1.12.9 MM285 quality metrics and normalized methylation, explicit three-metric sample QC, and mouse segmentation with user-specified normal controls. |
 | CAUSE | 2 | upstream-adapter-validated | CAUSE 1.2.0 nuisance estimation and Bayesian sharing/causal model fitting, with native LD clumping, paired ELPD checks and directional replay of reported results. |
 | PolyFun | 2 | upstream-adapter-validated | Native lookup of the dated PolyFun priors and original 22-chromosome calibration and SuSiE 0.11.92 fine-mapping. |

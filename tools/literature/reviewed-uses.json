@@ -50793,7 +50793,7 @@
       "tool_id": "arriba",
       "analysis_role": "Bulk RNA-seq fusion transcript detection in complex-karyotype acute myeloid leukemia",
       "use_summary": "Demultiplexed per-sample FASTQ reads were aligned to GRCh38 with chimeric detection and two-pass STAR 2.5.3a. Arriba 1.2.0 processed Aligned.out.bam with the separate Chimeric.out.sam to produce the predictions that passed its filters.",
-      "implementation_scope_note": "The paper names the two STAR outputs and the filtering step. Its exact STAR switches, Arriba command, filter thresholds, blacklist and annotation release are unspecified. Supplementary Fig. 3c provides a CK397 RNA junction between the RPN1-adjacent intergenic region and MECOM. Strand-seq and optical genome mapping support the underlying rearrangement in separate assays.",
+      "implementation_scope_note": "Arriba 1.2.0 and the packaged caller agreed on all reports from 54,739,358 CK397 read pairs. A passing RNA junction matches both published coordinates and the two printed sequence arms in Supplementary Fig. 3c. STAR split 11 distinct templates across two equivalent placements. The historical annotation release and complete caller settings were unreported.",
       "evidence_paragraph_sha256": "156c9b27cc26a2d177181f572cbb287aba642258f22fb559b186becbf2540031",
       "evidence_paragraph_index": 53,
       "evidence_section": "Methods / Fusion transcript detection from bulk RNA-seq",
@@ -50802,7 +50802,8 @@
       "source_role_qualification": {
         "record": "docs/literature/arriba/SOURCE-ROLES.json",
         "attribution": "study methods"
-      }
+      },
+      "additional_study_evidence": "docs/literature/arriba/QUALIFICATION.json"
     },
     {
       "pmcid": "PMC10703697",
@@ -50810,7 +50811,7 @@
       "tool_id": "arriba",
       "analysis_role": "RNA-seq fusion detection in B-cell lymphoma samples and cell lines",
       "use_summary": "The authors mapped RNA-seq with STAR 2.7.3a, called RNA-supported fusions using Arriba 2.3.0, and checked them in IGV. Extended Data Fig. 7b reports PVT1–ZCCHC7 in SUDHL6 and CD274–ZCCHC7 in RCK8. Panel c describes three primary DLBCL RNA-supported rearrangements.",
-      "implementation_scope_note": "The investigators give no full RNA-seq command, caller parameters, associated reference release or filter thresholds. Panel a is a DNA-level finding in a separate primary case. Panel d reports PAX5–ZCCHC7 in an external St. Jude B-ALL portal cohort. Neither panel provides two additional RNA caller validations.",
+      "implementation_scope_note": "Arriba 2.3.0 and the packaged caller agreed on all passing and discarded reports from 66,359,172 SUDHL6 and 62,974,140 RCK8 read pairs. Three SUDHL6 calls match the PVT1 and ZCCHC7 exon edges. A CD274 3′ UTR junction in RCK8 lies 32,369 bases downstream of ZCCHC7 in the opposite orientation. The published panel supplies transcript features without exact coordinates; primary-tumour reads require controlled access.",
       "evidence_paragraph_sha256": "08358f96726de9538e3090a1930de2e7f8cde49a900d080a918a5dbc06e159d8",
       "evidence_paragraph_index": 38,
       "evidence_section": "Methods / Additional software used",
@@ -50819,7 +50820,8 @@
       "source_role_qualification": {
         "record": "docs/literature/arriba/SOURCE-ROLES.json",
         "attribution": "study methods"
-      }
+      },
+      "additional_study_evidence": "docs/literature/arriba/QUALIFICATION.json"
     },
     {
       "pmcid": "PMC12823405",

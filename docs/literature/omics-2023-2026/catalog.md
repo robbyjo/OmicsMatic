@@ -1,3 +1,17 @@
+# Fusion calling in human leukemia and lymphoma
+
+250 papers · 271 validated tool families (55 native, 216 upstream) · 2,737 reviewed observations · 92 pending observations · 195 missing labels.
+
+Original Arriba 1.2.0 with separate chimeric STAR records and 2.3.0 with chimeric BAM input, including both passing and discarded fusion predictions. A separate native 2.3.0-compatible operation exports passing calls to paired-breakend VCF.
+
+**Warnings and required actions**
+
+Match the genome build and the STAR chimeric format to the caller version. Inspect passing and discarded predictions before interpreting a reported fusion.
+
+[Command and comparison results](../../arriba-cli.md)
+
+---
+
 # Quality reports, rare-variant scores and spatial cell mixtures
 
 250 papers · 270 validated tool families (55 native, 215 upstream) · 2,737 reviewed observations · 92 pending observations · 196 missing labels.
