@@ -1,3 +1,17 @@
+# GWAS association, fine-mapping and prediction methods
+
+250 papers · 271 validated tool families (55 native, 216 upstream) · 2,831 paper–tool observations · 2,749 reviewed · 82 pending · 195 missing labels.
+
+Twelve reviewed uses cover ten methods. The brain QTL study adds local genetic correlation with LAVA and multiple-causal-variant colocalization with eCAVIAR.
+
+**Warnings and required actions**
+
+For P181, calculate the reported sum of products of shared SuSiE inclusion probabilities. The paper supplies no evidence of an eCAVIAR software run. Check study-specific modes, versions and cohorts before replication.
+
+[Study methods and source evidence](../../gwas-study-roles.md)
+
+---
+
 # Fusion calling in human leukemia and lymphoma
 
 250 papers · 271 validated tool families (55 native, 216 upstream) · 2,737 reviewed observations · 92 pending observations · 195 missing labels.

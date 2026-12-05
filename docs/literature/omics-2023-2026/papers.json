@@ -14466,18 +14466,24 @@
       {
         "tool_id": "lava",
         "tool": "LAVA",
-        "analysis_role": "Local genetic correlation",
+        "analysis_role": "Local genetic correlations across psychiatric disorders",
         "evidence_section": "Methods / LAVA",
         "evidence_paragraph_index": 40,
         "matched_text": "LAVA",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "0.1.0",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "79848bc392d9963874a79287b4ab105984087c5612b6bf2e7e25c2e93db327aa",
-        "use_summary": "Local genetic correlation.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12779569/ (section: Methods / LAVA)"
+        "use_summary": "After screening 1,093 loci for local SNP heritability in each disorder, the authors tested 24,273 pairs of regional signals with LAVA. They supplied bivariate LDSC intercepts to account for sample overlap.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12779569/ (section: Methods / LAVA)",
+        "implementation_scope_note": "The code availability section confirms version 0.1.0. Reference 35 follows the version in the methods. The separately named partitioning program defined the genomic blocks.",
+        "source_role_qualification": {
+          "record": "docs/literature/gwas-study-roles/SOURCE-ROLES.json",
+          "attribution": "study analysis",
+          "disposition": "direct"
+        }
       },
       {
         "tool_id": "ldsc",
@@ -14568,18 +14574,24 @@
       {
         "tool_id": "mixer",
         "tool": "MiXeR",
-        "analysis_role": "Polygenic mixture modelling and genetic overlap",
+        "analysis_role": "Univariate and bivariate estimates of polygenic overlap",
         "evidence_section": "Methods / MiXeR",
         "evidence_paragraph_index": 39,
         "matched_text": "MiXeR",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "1.3",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "a643223578c8b8aa0df1f4f896f66eef703939c479bc2638b122a19a77e8dc02",
-        "use_summary": "Polygenic mixture modelling and genetic overlap.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12779569/ (section: Methods / MiXeR)"
+        "use_summary": "The authors fitted univariate MiXeR models and selected eight psychiatric disorders for bivariate estimates of shared causal variants, including effects with opposite directions. GWAS power and model fit guided the selection.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12779569/ (section: Methods / MiXeR)",
+        "implementation_scope_note": "The study used the effective sample size multiplied by SNP heritability to select well-powered studies and retained anorexia nervosa as a near-threshold exception. The authors highlight uncertainty for PTSD, anxiety and major depression.",
+        "source_role_qualification": {
+          "record": "docs/literature/gwas-study-roles/SOURCE-ROLES.json",
+          "attribution": "study analysis",
+          "disposition": "direct"
+        }
       },
       {
         "tool_id": "plink",
@@ -33834,18 +33846,24 @@
       {
         "tool_id": "bridgeprs",
         "tool": "BridgePRS",
-        "analysis_role": "Cross-ancestry polygenic score transfer using shared genetic effects",
+        "analysis_role": "Cross-ancestry polygenic score training and validation",
         "evidence_section": "Results / Overview of BridgePRS method",
         "evidence_paragraph_index": 6,
         "matched_text": "BridgePRS",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "0.1",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "19dc6a968e0423d45e6879fc5fd2e9d7607ae7f486f6f51b7cfc037794fd20e7",
-        "use_summary": "Cross-ancestry polygenic score transfer using shared genetic effects.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10786716/ (section: Results / Overview of BridgePRS method)"
+        "use_summary": "BridgePRS trained locus-level effect estimates in a larger discovery GWAS and updated them using a smaller target-ancestry GWAS. The authors evaluated predictions in simulations and in UK Biobank and BioMe across African, South Asian and East Asian ancestry groups.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10786716/ (section: Results / Overview of BridgePRS method)",
+        "implementation_scope_note": "The authors report BridgePRS version 0.1 and provide study scripts and SNP weights. The method used ancestry-matched genotypes for LD and a two-stage Bayesian ridge model.",
+        "source_role_qualification": {
+          "record": "docs/literature/gwas-study-roles/SOURCE-ROLES.json",
+          "attribution": "study analysis",
+          "disposition": "direct"
+        }
       },
       {
         "tool_id": "impute",
@@ -46035,18 +46053,24 @@
       {
         "tool_id": "caviar",
         "tool": "CAVIAR",
-        "analysis_role": "Fine-mapping credible variants",
+        "analysis_role": "Fine-mapping of brain cell-type cis-eQTLs",
         "evidence_section": "Methods / Sample selection and preprocessing / Fine-mapping of cis-eQTLs",
         "evidence_paragraph_index": 43,
         "matched_text": "CAVIAR",
-        "extraction_score": 10,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "2.0.0",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "24598f56aa254a582f7435b358385d74c056e756a0c6c4d7b73859159503f1e6",
-        "use_summary": "Fine-mapping credible variants.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649572/ (section: Methods / Sample selection and preprocessing / Fine-mapping of cis-eQTLs)"
+        "use_summary": "CAVIAR used local LD from the study genotypes and a single-causal-variant model to calculate inclusion probabilities. The authors ranked variants and accumulated probabilities to 0.95 for each credible set.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649572/ (section: Methods / Sample selection and preprocessing / Fine-mapping of cis-eQTLs)",
+        "implementation_scope_note": "The authors report default settings for other parameters. The CAVIAR analysis is distinct from the eCAVIAR colocalization analyses in other papers.",
+        "source_role_qualification": {
+          "record": "docs/literature/gwas-study-roles/SOURCE-ROLES.json",
+          "attribution": "study analysis",
+          "disposition": "direct"
+        }
       },
       {
         "tool_id": "cellbender",
@@ -47992,18 +48016,24 @@
       {
         "tool_id": "snptest",
         "tool": "SNPTEST",
-        "analysis_role": "Genotype association testing",
+        "analysis_role": "Cohort-specific Alzheimer’s disease association testing",
         "evidence_section": "Methods / GWAS analysis",
         "evidence_paragraph_index": 16,
         "matched_text": "SNPTEST",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "2.5.6",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "dc1102ad35f2da38a801edc691848aafa0aac3cadf4d342f4ca1c6a3e54bbe6a",
-        "use_summary": "Genotype association testing.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649558/ (section: Methods / GWAS analysis)"
+        "use_summary": "The APOE-stratified study lists SNPTEST among three implementations for cohort-specific additive association testing. Covariates included sex, age, genetic principal components and, where needed, center or batch.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649558/ (section: Methods / GWAS analysis)",
+        "implementation_scope_note": "The methods jointly describe SNPTEST, PLINK2 and REGENIE and refer to Supplementary Table 2 for cohort details. The named paragraph does not identify which cohorts used SNPTEST.",
+        "source_role_qualification": {
+          "record": "docs/literature/gwas-study-roles/SOURCE-ROLES.json",
+          "attribution": "study analysis",
+          "disposition": "direct"
+        }
       },
       {
         "tool_id": "vep",
@@ -51088,18 +51118,24 @@
       {
         "tool_id": "metasoft",
         "tool": "METASOFT",
-        "analysis_role": "Meta-analysis and heterogeneity assessment",
+        "analysis_role": "Heterogeneity of SNP effects across observed and imputed depression phenotypes",
         "evidence_section": "Methods / GWASs on observed or imputed phenotypes",
         "evidence_paragraph_index": 41,
         "matched_text": "METASOFT",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "6a6c9fd5be7adaf36a4d4b1aa12cd1c503ba195fb59ce467bca951c97634536f",
-        "use_summary": "Meta-analysis and heterogeneity assessment.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703686/ (section: Methods / GWASs on observed or imputed phenotypes)"
+        "use_summary": "METASOFT performed random-effects meta-analysis and tested per-SNP effect heterogeneity between observed LifetimeMDD and the SoftImpute- or AutoComplete-imputed depression phenotypes in UK Biobank.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703686/ (section: Methods / GWASs on observed or imputed phenotypes)",
+        "implementation_scope_note": "The upstream version is unreported. The GWAS regressions were run with PLINK, and the catalog’s existing native method overlap does not establish METASOFT equivalence.",
+        "source_role_qualification": {
+          "record": "docs/literature/gwas-study-roles/SOURCE-ROLES.json",
+          "attribution": "study analysis",
+          "disposition": "direct"
+        }
       },
       {
         "tool_id": "mtag",
@@ -57617,18 +57653,24 @@
       {
         "tool_id": "lcv",
         "tool": "LCV",
-        "analysis_role": "Latent causal-variable genetic analysis",
+        "analysis_role": "Genetic causality proportion for depression and a gastrointestinal factor",
         "evidence_section": "Methods / Gastrointestinal factor follow-up analysis / LCV",
         "evidence_paragraph_index": 42,
         "matched_text": "LCV",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "9c9dcdf412be16aa144c410f00b4ce88db64cd93afe09585ebc6fcef98d18689",
-        "use_summary": "Latent causal-variable genetic analysis.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553304/ (section: Methods / Gastrointestinal factor follow-up analysis / LCV)"
+        "use_summary": "The authors fitted LCV to about one million common HapMap3 variants outside the MHC, with major depression as the first trait and the gastrointestinal factor second. They used the LDSC intercept for sample overlap and tested the genetic causality proportion in both directions.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553304/ (section: Methods / Gastrointestinal factor follow-up analysis / LCV)",
+        "implementation_scope_note": "The study required a significantly nonzero genetic causality proportion with absolute value above 0.6. CAUSE supplied a separate model, and the paper gives no LCV version.",
+        "source_role_qualification": {
+          "record": "docs/literature/gwas-study-roles/SOURCE-ROLES.json",
+          "attribution": "study analysis",
+          "disposition": "direct"
+        }
       },
       {
         "tool_id": "ldsc",
@@ -60920,18 +60962,24 @@
       {
         "tool_id": "fastgwa",
         "tool": "fastGWA",
-        "analysis_role": "Sparse-relationship mixed-model GWAS",
+        "analysis_role": "Binary mixed-model association in the Norwegian MoBa cohort",
         "evidence_section": "Methods / Analyses / GWA meta-analyses",
         "evidence_paragraph_index": 55,
         "matched_text": "FastGWA-GLMM",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "GCTA 1.91.7beta",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "7ed0f847c1481249bbdc1ed1a130e8480475f32152d169e1383625c51987a708",
-        "use_summary": "Sparse-relationship mixed-model GWAS.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695639/ (section: Methods / Analyses / GWA meta-analyses)"
+        "use_summary": "MoBa used GCTA’s fastGWA-GLMM binary mode for ten educational fields, with a sparse relatedness matrix and saddlepoint adjustment for case-control imbalance. MoBa also ran adjusted and sex-specific follow-up analyses.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695639/ (section: Methods / Analyses / GWA meta-analyses)",
+        "implementation_scope_note": "The reported GCTA command was --fastGWA-mlm-binary. FinnGen used REGENIE. The version refers to the enclosing GCTA release.",
+        "source_role_qualification": {
+          "record": "docs/literature/gwas-study-roles/SOURCE-ROLES.json",
+          "attribution": "study analysis",
+          "disposition": "direct"
+        }
       },
       {
         "tool_id": "fuma",
@@ -66669,18 +66717,24 @@
       {
         "tool_id": "staar",
         "tool": "STAAR",
-        "analysis_role": "Annotation-informed rare-variant set tests",
+        "analysis_role": "Annotation-weighted rare-variant association benchmark",
         "evidence_section": "Methods / Alternative RVAT methods / STAAR",
         "evidence_paragraph_index": 40,
         "matched_text": "STAAR",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "0.9.6",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "4f928fa8ee557d339fc9b2b6d1f0a19e93004aa7daab88eedbbc9d9240159f4b",
-        "use_summary": "Annotation-informed rare-variant set tests.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525182/ (section: Methods / Alternative RVAT methods / STAAR)"
+        "use_summary": "The authors used STAAR with PHRED-scaled annotations shared with DeepRVAT across five variant groups. They applied Bonferroni correction to gene-level tests and across 19,388 genes and evaluated calibration on imbalanced binary traits.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525182/ (section: Methods / Alternative RVAT methods / STAAR)",
+        "implementation_scope_note": "The groups comprised predicted loss of function, missense, disruptive missense, loss of function plus disruptive missense, and synonymous variants. The paper reports poor calibration in its imbalanced binary-trait benchmark.",
+        "source_role_qualification": {
+          "record": "docs/literature/gwas-study-roles/SOURCE-ROLES.json",
+          "attribution": "study analysis",
+          "disposition": "direct"
+        }
       },
       {
         "tool_id": "vep",
@@ -76541,18 +76595,24 @@
       {
         "tool_id": "ecaviar",
         "tool": "eCAVIAR",
-        "analysis_role": "Fine-mapping and colocalization",
+        "analysis_role": "Credible-set colocalization statistic derived from SuSiE probabilities",
         "evidence_section": "Methods / Colocalization between xQTLs and FinnGen GWAS",
         "evidence_paragraph_index": 21,
         "matched_text": "eCAVIAR",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "extraction_score": null,
+        "usage_context": "derived-colocalization-statistic",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "221db6084eb405b25bea8fdb21dd070d424c9bd373ed06f82fe57f1f82f8b3ed",
-        "use_summary": "Fine-mapping and colocalization.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13361010/ (section: Methods / Colocalization between xQTLs and FinnGen GWAS)"
+        "use_summary": "The authors matched xQTL and FinnGen R12 credible-set variants by coordinates and alleles. They summed the products of the two SuSiE inclusion probabilities across shared variants and used a CLPP threshold above 0.01 for 1,302 traits.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13361010/ (section: Methods / Colocalization between xQTLs and FinnGen GWAS)",
+        "implementation_scope_note": "The paper describes an eCAVIAR-style statistic calculated from precomputed probabilities. It does not report running the upstream eCAVIAR executable.",
+        "source_role_qualification": {
+          "record": "docs/literature/gwas-study-roles/SOURCE-ROLES.json",
+          "attribution": "calculated eCAVIAR-style statistic from SuSiE PIPs",
+          "disposition": "derived-statistic"
+        }
       },
       {
         "tool_id": "fusion",
@@ -78645,6 +78705,52 @@
         "use_summary": "Aligned processed brain-cohort RNA-seq to hg19 with STAR two-pass mapping before per-sample StringTie transcript assembly and subsequent transcript merging for lncRNA discovery.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824624/ (section: Material and methods / Identification and quantification of lncRNAs in the 10 primary brain RNA-seq datasets)",
         "implementation_scope_note": "The passage does not specify a STAR release or exact two-pass mechanism. It mentions GENCODE 38 alongside hg19 without an explicit annotation conversion; do not repair that reference/annotation relation or equate transcript discovery with STAR GeneCounts."
+      },
+      {
+        "tool_id": "lava",
+        "tool": "LAVA",
+        "usage_context": "analysis-method-description",
+        "evidence_paragraph_sha256": "5129f08dd92d62ae386c0539ae2411cae38812fa5aa9d2e6d55cf9bb4ceb350e",
+        "evidence_source_kind": "primary-jats",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824624/ (section: Results / Identifying lncRNAs and circRNAs associated with brain-related traits)",
+        "analysis_role": "Local genetic correlation at the C1QTNF4-AS1 locus",
+        "use_summary": "LAVA estimated local genetic correlations among age at menarche, neuroticism and cognitive performance at C1QTNF4-AS1. The positive local correlations helped interpret concordant SMR effects despite negative genome-wide correlations.",
+        "implementation_scope_note": "The authors report a locus-specific analysis and Figure S13. The named paragraph gives no software version or run options.",
+        "evidence_paragraph_index": 37,
+        "evidence_section": "Results / Identifying lncRNAs and circRNAs associated with brain-related traits",
+        "matched_text": "LAVA",
+        "version_reported_near_name": null,
+        "source_role_qualification": {
+          "record": "docs/literature/gwas-study-roles/SOURCE-ROLES.json",
+          "attribution": "study analysis",
+          "disposition": "direct"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null
+      },
+      {
+        "tool_id": "ecaviar",
+        "tool": "eCAVIAR",
+        "usage_context": "analysis-method-description",
+        "evidence_paragraph_sha256": "fc122afdbefc01324cc8c286e6c1942d205f32b89d9fd6da194ff15a96fe7737",
+        "evidence_source_kind": "primary-jats",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824624/ (section: Results / Relationship between lncRNA- or circRNA-eQTLs and PCG-eQTLs/sQTLs)",
+        "analysis_role": "Multiple-causal-variant colocalization of brain regulatory signals",
+        "use_summary": "The authors ran eCAVIAR as a sensitivity analysis of long noncoding and circular RNA eQTLs against protein-coding expression or splice QTLs. The patterns broadly agreed with the single-causal COLOC results.",
+        "implementation_scope_note": "The paper attributes these fits to eCAVIAR in two results paragraphs. COLOC posterior cutoffs and percentages reported nearby belong to the COLOC analyses. The named paragraphs give no eCAVIAR version.",
+        "evidence_paragraph_index": 26,
+        "evidence_section": "Results / Relationship between lncRNA- or circRNA-eQTLs and PCG-eQTLs/sQTLs",
+        "matched_text": "eCAVIAR",
+        "version_reported_near_name": null,
+        "source_role_qualification": {
+          "record": "docs/literature/gwas-study-roles/SOURCE-ROLES.json",
+          "attribution": "study analysis",
+          "disposition": "direct"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null
       }
     ],
     "status": "extracted",

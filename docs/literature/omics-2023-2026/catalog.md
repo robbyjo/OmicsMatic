@@ -1,3 +1,17 @@
+# GWAS association, fine-mapping and prediction methods
+
+250 papers · 271 validated tool families (55 native, 216 upstream) · 2,831 paper–tool observations · 2,749 reviewed · 82 pending · 195 missing labels.
+
+Twelve reviewed uses cover ten methods. The brain QTL study adds local genetic correlation with LAVA and multiple-causal-variant colocalization with eCAVIAR.
+
+**Warnings and required actions**
+
+For P181, calculate the reported sum of products of shared SuSiE inclusion probabilities. The paper supplies no evidence of an eCAVIAR software run. Check study-specific modes, versions and cohorts before replication.
+
+[Study methods and source evidence](../../gwas-study-roles.md)
+
+---
+
 # Fusion calling in human leukemia and lymphoma
 
 250 papers · 271 validated tool families (55 native, 216 upstream) · 2,737 reviewed observations · 92 pending observations · 195 missing labels.
@@ -2435,11 +2449,11 @@ Nature · 2025-12-10 · [DOI](https://doi.org/10.1038/s41586-025-09820-3) · [Pr
 | DEPICT | Gene-set and tissue enrichment of GWAS loci. | Methods / Genomic SEM / Stratified genomic SEM |
 | EWCE | Compared EWCE and competitive MAGMA enrichment and averaged their FDR-adjusted P-values for the reported results. | Methods / Functional annotation |
 | Genomic SEM | Genetic covariance and structural equation modelling. | Methods / Genomic SEM / Genome-wide models |
-| LAVA | Local genetic correlation. | Methods / LAVA |
+| LAVA | After screening 1,093 loci for local SNP heritability in each disorder, the authors tested 24,273 pairs of regional signals with LAVA. They supplied bivariate LDSC intercepts to account for sample overlap. | Methods / LAVA |
 | LDSC | SNP heritability, genetic correlation or functional partitioning. | Methods / Genomic SEM / Genome-wide models |
 | MAGMA | Used MAGMA.Celltyping in R for competitive genome-wide gene-set regression with 1000Genomes European LD,GRCh37 and35kb upstream/10kb downstream windows; averaged MAGMA and EWCE FDR-adjusted P-values for reported results. | Methods / Functional annotation |
 | MAGMA.Celltyping | Used the MAGMA.Celltyping R package for competitive gene-set enrichment with European LD and strand/window-specific gene mapping. | Methods / Functional annotation |
-| MiXeR | Polygenic mixture modelling and genetic overlap. | Methods / MiXeR |
+| MiXeR | The authors fitted univariate MiXeR models and selected eight psychiatric disorders for bivariate estimates of shared causal variants, including effects with opposite directions. GWAS power and model fit guided the selection. | Methods / MiXeR |
 | PLINK | Used for LD-based variant selection. | Methods / Locus definition and cross-locus overlap |
 | Popcorn | Cross-population genetic correlation. | Methods / Cross-ancestry analyses |
 
@@ -3279,7 +3293,7 @@ Nature Genetics · 2023-12-20 · [DOI](https://doi.org/10.1038/s41588-023-01583-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| BridgePRS | Cross-ancestry polygenic score transfer using shared genetic effects. | Results / Overview of BridgePRS method |
+| BridgePRS | BridgePRS trained locus-level effect estimates in a larger discovery GWAS and updated them using a smaller target-ancestry GWAS. The authors evaluated predictions in simulations and in UK Biobank and BioMe across African, South Asian and East Asian ancestry groups. | Results / Overview of BridgePRS method |
 | IMPUTE | Genotype imputation. | Methods / Application to BioMe |
 | LDSC | Used for SNP heritability estimation. | Methods / Trait selection |
 | METAL | GWAS meta-analysis. | Methods / Application of PRS-CSx |
@@ -3843,7 +3857,7 @@ Nature Genetics · 2026-09-23 · [DOI](https://doi.org/10.1038/s41588-026-02733-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | dreamlet | Aggregated reads by individual and cell type and fitted precision-weighted expression models to generate Pearson residuals for eQTL mapping. | Methods / Sample selection and preprocessing / Normalization of gene expression |
-| CAVIAR | Fine-mapping credible variants. | Methods / Sample selection and preprocessing / Fine-mapping of cis-eQTLs |
+| CAVIAR | CAVIAR used local LD from the study genotypes and a single-causal-variant model to calculate inclusion probabilities. The authors ranked variants and accumulated probabilities to 0.95 for each credible set. | Methods / Sample selection and preprocessing / Fine-mapping of cis-eQTLs |
 | CellBender | Initially assessed ambient RNA and random barcode-swapping contamination with CellBender 0.4.0 and reported no significant ambient contamination; a separate SoupX analysis supported that assessment. | Methods / Sample selection and preprocessing |
 | coloc | Shared-signal colocalization analysis. | Methods / Sample selection and preprocessing / Colocalization of genetic signals from regulatory and disease risk variants |
 | edgeR | Count-based differential expression analysis. | Methods / Sample selection and preprocessing / Analysis of genetic regulatory variants at the pseudobulk level |
@@ -3924,7 +3938,7 @@ Nature Genetics · 2026-09-14 · [DOI](https://doi.org/10.1038/s41588-026-02713-
 | PLINK 2 | Used for genetic principal components. | Methods / GWAS analysis |
 | REGENIE | Used REGENIE with genotype dosages and Firth regression for cohort-specific additive Alzheimer case-control GWAS, alongside other cohorts using SNPTEST or PLINK2. Applied effect/SE/P, absolute-effect, INFO and imbalance-aware MAC-info QC before METAL meta-analysis. | Methods / GWAS analysis |
 | SMR | Applied SMR to APOE-stratified GWAS and five MetaBrain brain regions, using multi-SNP P<6.12e-6 for8166 unique genes and requiring HEIDI P>0.01 with reported nsnp_HEIDI>3. | Methods / SMR |
-| SNPTEST | Genotype association testing. | Methods / GWAS analysis |
+| SNPTEST | The APOE-stratified study lists SNPTEST among three implementations for cohort-specific additive association testing. Covariates included sex, age, genetic principal components and, where needed, center or batch. | Methods / GWAS analysis |
 | Ensembl VEP | Variant consequence annotation. | Methods / Pathway analysis |
 
 XML SHA-256: `9d4761baeb66f428c6b6b9a4f017a8e431a327dbc7b4dc1178a9d84b88baeb7e`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -4090,7 +4104,7 @@ Nature Genetics · 2023-11-20 · [DOI](https://doi.org/10.1038/s41588-023-01559-
 | AutoComplete | Used the nonlinear autoencoder to impute LifetimeMDD, tuned hyperparameters on realistic held-out data and compared GWAS using observed, imputed-only and combined phenotypes. | Methods / Phenotype imputation with AutoComplete |
 | FlashPCA | Genetic principal components. | Methods / GWASs on observed or imputed phenotypes |
 | LDSC | Used for SNP heritability estimation; cross-trait genetic correlation. | Methods / SNP-based heritability and genetic correlation |
-| METASOFT | Meta-analysis and heterogeneity assessment. | Methods / GWASs on observed or imputed phenotypes |
+| METASOFT | METASOFT performed random-effects meta-analysis and tested per-SNP effect heterogeneity between observed LifetimeMDD and the SoftImpute- or AutoComplete-imputed depression phenotypes in UK Biobank. | Methods / GWASs on observed or imputed phenotypes |
 | MTAG | Compared six selections of MDD-related GWAS inputs to create integrated LifetimeMDD statistics. Repeated GWAS and MTAG within each 90% training fold before separate PRSice scoring of held-out participants. Used MTAG-derived effective N downstream in LDSC, and reported input-sensitive findings and heritability inflation. | Methods / SNP-based heritability and genetic correlation |
 | PLINK 2 | Used for genetic association analysis. | Methods / GWASs on observed or imputed phenotypes |
 | PRSice | Clumping and thresholding polygenic score construction. | Methods / In-sample PRS prediction of phenotypes in UK Biobank with ten-fold cross-validation |
@@ -4398,7 +4412,7 @@ Nature Genetics · 2026-08-26 · [DOI](https://doi.org/10.1038/s41588-026-02735-
 | Genomic SEM | Genetic covariance and structural equation modelling. | Methods / Data selection and processing |
 | GSA-MiXeR | Used GSA-MiXeR2.1.1 for exploratory gene-set heritability/enrichment,retaining AIC-positive sets with enrichment above1 and optionally filtering by MAGMA Bonferroni significance. | Methods / Biological annotations / Gene set enrichment |
 | gsMap | The authors integrated frontal-cortex CosMx data with GWAS for four disease–depression factors and depression alone. They used Cauchy P values to test 14 cell-type annotations at 0.05/14, then used separate gene-correlation and MAGMA criteria to prioritize genes. | Methods / Biological annotations / gsMAP |
-| LCV | Latent causal-variable genetic analysis. | Methods / Gastrointestinal factor follow-up analysis / LCV |
+| LCV | The authors fitted LCV to about one million common HapMap3 variants outside the MHC, with major depression as the first trait and the gastrointestinal factor second. They used the LDSC intercept for sample overlap and tested the genetic causality proportion in both directions. | Methods / Gastrointestinal factor follow-up analysis / LCV |
 | LDSC | SNP heritability, genetic correlation or functional partitioning. | Methods / LD score regression |
 | MAGMA | Used MAGMA gene-set P-values with Bonferroni correction to conservatively prefilter exploratory GSA-MiXeR2.1.1 enrichment results,alongside an unfiltered exploratory report. | Methods / Biological annotations / Gene set enrichment |
 | PLINK | Used for LD-based variant selection. | Methods / Multivariate GWAS / Independent loci and QSNP heterogeneity |
@@ -4581,7 +4595,7 @@ Nature Genetics · 2025-11-04 · [DOI](https://doi.org/10.1038/s41588-025-02391-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| fastGWA | Sparse-relationship mixed-model GWAS. | Methods / Analyses / GWA meta-analyses |
+| fastGWA | MoBa used GCTA’s fastGWA-GLMM binary mode for ten educational fields, with a sparse relatedness matrix and saddlepoint adjustment for case-control imbalance. MoBa also ran adjusted and sex-specific follow-up analyses. | Methods / Analyses / GWA meta-analyses |
 | FUMA | Used FUMA to clump association results with lead P = 5e-8, candidate GWAS P = 0.05, LD thresholds r-squared 0.6 and 0.1 and the 1000 Genomes Phase 3 reference. | Methods / Analyses / GWA meta-analyses |
 | GCTA | Used for genetic association analysis. | Methods / Analyses / GWA meta-analyses |
 | Genomic SEM | Genetic covariance and structural equation modelling. | Methods / Analyses / GWAS-by-subtraction analyses controlling for educational attainment |
@@ -4846,7 +4860,7 @@ Nature Genetics · 2024-09-25 · [DOI](https://doi.org/10.1038/s41588-024-01919-
 | SIFT | Used SIFT as a DeepRVAT input. The STAAR comparator required both a deleterious SIFT call and a probably damaging PolyPhen2 call for disruptive missense variants. The alternative gene burden took the minimum SIFT value across an individual's variants in each gene. | Methods / Phenotype prediction using DeepRVAT and alternative rare variant scores / Burden and gene impairment scores |
 | SKAT | Rare-variant sequence-kernel association. | Methods / DeepRVAT model / Ensembling and CV scheme |
 | SpliceAI | Variant splice-impact prediction. | Methods / Variant annotations / SpliceAI |
-| STAAR | Annotation-informed rare-variant set tests. | Methods / Alternative RVAT methods / STAAR |
+| STAAR | The authors used STAAR with PHRED-scaled annotations shared with DeepRVAT across five variant groups. They applied Bonferroni correction to gene-level tests and across 19,388 genes and evaluated calibration on imbalanced binary traits. | Methods / Alternative RVAT methods / STAAR |
 | Ensembl VEP | Variant consequence annotation. | Methods / Alternative RVAT methods / Burden tests and SKAT |
 
 XML SHA-256: `fc8f4f7a20372c8d7efbb1645cda3008e9a3472b0768fcae0105772b0472351d`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -5339,7 +5353,7 @@ American Journal of Human Genetics · 2026-07-01 · [DOI](https://doi.org/10.101
 | --- | --- | --- |
 | coloc | Shared-signal colocalization analysis. | Methods / TWAS |
 | deepTools | Converted STAR2.7.11b Geuvadis RNA-seq BAMs to bigWig with deepTools bamCoverage using binSize1; other cohorts reused downloaded recount3 bigWigs. | Methods / RNA-seq datasets |
-| eCAVIAR | Fine-mapping and colocalization. | Methods / Colocalization between xQTLs and FinnGen GWAS |
+| eCAVIAR | The authors matched xQTL and FinnGen R12 credible-set variants by coordinates and alleles. They summed the products of the two SuSiE inclusion probabilities across shared variants and used a CLPP threshold above 0.01 for 1,302 traits. | Methods / Colocalization between xQTLs and FinnGen GWAS |
 | FUSION | Transcriptome-wide association and conditional follow-up. | Methods / TWAS |
 | LaDDR | Ran LaDDR again on each truncated/subsampled read dataset before mapping cis-QTLs with tensorQTL, using the same main-pipeline procedure. | Methods / Read-length and -depth simulations |
 | MAJIQ | The authors ran MAJIQ v3 with intron retention enabled, quantified sample PSI and compared retained-intron phenotypes with RNA phenotypes by Spearman correlation. | Methods / Intron retention quantification using MAJIQ |
@@ -5392,6 +5406,8 @@ American Journal of Human Genetics · 2025-12-16 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| eCAVIAR | The authors ran eCAVIAR as a sensitivity analysis of long noncoding and circular RNA eQTLs against protein-coding expression or splice QTLs. The patterns broadly agreed with the single-causal COLOC results. | Results / Relationship between lncRNA- or circRNA-eQTLs and PCG-eQTLs/sQTLs |
+| LAVA | LAVA estimated local genetic correlations among age at menarche, neuroticism and cognitive performance at C1QTNF4-AS1. The positive local correlations helped interpret concordant SMR effects despite negative genome-wide correlations. | Results / Identifying lncRNAs and circRNAs associated with brain-related traits |
 | Bowtie 2 | Mapped human brain RNA reads to hg19 and sent unmapped reads to find_circ in ten datasets. | Material and methods / Identification and quantification of circRNAs in the 10 primary brain RNA-seq datasets |
 | BWA | BWA-MEM aligned ten brain RNA-seq datasets to hg19 for subsequent CIRI2 detection. The paper reports four threads, score threshold 19 and an A option without its argument. | Material and methods / Identification and quantification of circRNAs in the 10 primary brain RNA-seq datasets |
 | CIRI2 | Used CIRI2-reported back-splice junction counts for circRNA quantification in the single-end MSBB cohort. | Material and methods / Identification and quantification of circRNAs in the 10 primary brain RNA-seq datasets |

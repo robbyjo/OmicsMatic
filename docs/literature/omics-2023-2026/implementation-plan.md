@@ -1,3 +1,17 @@
+# GWAS association, fine-mapping and prediction methods
+
+250 papers · 271 validated tool families (55 native, 216 upstream) · 2,831 paper–tool observations · 2,749 reviewed · 82 pending · 195 missing labels.
+
+Twelve reviewed uses cover ten methods. The brain QTL study adds local genetic correlation with LAVA and multiple-causal-variant colocalization with eCAVIAR.
+
+**Warnings and required actions**
+
+For P181, calculate the reported sum of products of shared SuSiE inclusion probabilities. The paper supplies no evidence of an eCAVIAR software run. Check study-specific modes, versions and cohorts before replication.
+
+[Study methods and source evidence](../../gwas-study-roles.md)
+
+---
+
 # Fusion calling in human leukemia and lymphoma
 
 250 papers · 271 validated tool families (55 native, 216 upstream) · 2,737 reviewed observations · 92 pending observations · 195 missing labels.
@@ -2076,7 +2090,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | IsoQuant | 1 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
 | MSstats | 1 | missing | No equivalent workflow identified in the current source inventory. |
 | EWCE | 1 | missing | Distinct source-named method/wrapper; integration and independent scientific validation pending. |
-| LAVA | 1 | missing | No equivalent workflow identified in the current source inventory. |
+| LAVA | 2 | missing | No equivalent workflow identified in the current source inventory. |
 | MAGMA.Celltyping | 1 | missing | Distinct source-named method/wrapper; integration and independent scientific validation pending. |
 | MiXeR | 1 | missing | No equivalent workflow identified in the current source inventory. |
 | CancerVision | 1 | missing | Specific named workflow recovered from primary methods. GATK germline calling does not supply this distinct caller/model, platform or complete pipeline; integration and upstream validation remain pending. |
@@ -2154,7 +2168,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | TEMR | 1 | missing | Discovered during per-paper completeness review; integration and independent validation pending. |
 | ExpansionHunter | 1 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
 | CLUMPP | 1 | missing | P180 passes membership coefficients from five ADMIXTURE runs;no equivalent validated CLUMPP workflow is available. |
-| eCAVIAR | 1 | missing | No equivalent workflow identified in the current source inventory. |
+| eCAVIAR | 2 | missing | No equivalent workflow identified in the current source inventory. |
 | LaDDR | 1 | missing | Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending. |
 | dupRadar | 1 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
 | CIRI2 | 1 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
