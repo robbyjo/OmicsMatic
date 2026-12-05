@@ -1,3 +1,17 @@
+# Spatial expression imputation and cell-type mapping
+
+250 papers · 489 named labels · 272 validated families (55 native, 217 upstream) · 2,833 paper–tool observations · 2,757 reviewed · 76 pending · 195 missing labels.
+
+Tangram had two distinct roles. The mouse ageing study also used TISSUE and SpaGE.
+
+**Warnings and required actions**
+
+For expression imputation, recover the two predictors and TISSUE testing settings. For the facial atlas, recover each section's reference and cluster mapping.
+
+[Study methods and input requirements](../../spatial-imputation-studies.md)
+
+---
+
 # Credible-set colocalization and binary mixed-model association
 
 250 papers · 272 validated tool families (55 native, 217 upstream) · 2,753 reviewed observations · 78 pending observations · 193 missing labels.

@@ -51675,6 +51675,80 @@
         "record": "docs/literature/alphafold-variant-studies/SOURCE-ROLES.json",
         "attribution": "study methods"
       }
+    },
+    {
+      "pmcid": "PMC11798877",
+      "doi": "10.1038/s41586-024-08334-8",
+      "tool_id": "tangram",
+      "analysis_role": "Impute unmeasured expression in mouse brain MERFISH cells",
+      "use_summary": "TISSUE ran Tangram and SpaGE as separate expression predictors with single-cell RNA references. For differential genes the authors required P < 0.05 and the same effect direction with both imputations.",
+      "implementation_scope_note": "Exact gene-level replay requires the reference data, cells, gene folds and TISSUE uncertainty estimates.",
+      "evidence_paragraph_sha256": "8e05e8a80e96caa95aef168ab1b1abb85fa1cbaa8a7571636b3c7a861237f221",
+      "evidence_paragraph_index": 106,
+      "evidence_section": "Methods / TISSUE imputation",
+      "matched_text": "Tangram",
+      "version_reported_near_name": "1.0.3",
+      "source_role_qualification": {
+        "record": "docs/literature/spatial-imputation/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      }
+    },
+    {
+      "pmcid": "PMC13649600",
+      "doi": "10.1038/s41588-026-02748-y",
+      "tool_id": "tangram",
+      "analysis_role": "Project reference cell types onto human fetal face Visium spots",
+      "use_summary": "Three author notebooks map marker-selected single-cell reference clusters to Visium spots for 500 epochs and project the cleaned cell-type labels. The reference came from the same sample when available.",
+      "implementation_scope_note": "Use the section-specific reference and spots for this run. The Stereo-seq cell annotations in this study came from CellTypist.",
+      "evidence_paragraph_sha256": "ce20a8a20782741dc47d580a5b267b40dc16e3ad3865c0d8302c02e2f7b9eb55",
+      "evidence_paragraph_index": 30,
+      "evidence_section": "Methods / Visium and Stereo-seq sample preparation and data analysis",
+      "matched_text": "Tangram",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/spatial-imputation/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      }
+    },
+    {
+      "pmcid": "PMC11798877",
+      "doi": "10.1038/s41586-024-08334-8",
+      "tool_id": "tissue-sc",
+      "analysis_role": "Quantify uncertainty and test genes and gene signatures after spatial imputation",
+      "use_summary": "TISSUE wrapped SpaGE and Tangram, used 10-fold cross-validation and four gene groups, and used 100 multiple imputations for tests. Targeted signature comparisons report the SpaGE-based P values.",
+      "implementation_scope_note": "Preserve both imputation branches for the differential-gene filter and the study's difference between measured and imputed expression.",
+      "evidence_paragraph_sha256": "8e05e8a80e96caa95aef168ab1b1abb85fa1cbaa8a7571636b3c7a861237f221",
+      "evidence_paragraph_index": 106,
+      "evidence_section": "Methods / TISSUE imputation",
+      "matched_text": "TISSUE",
+      "version_reported_near_name": "0.0.2",
+      "source_role_qualification": {
+        "record": "docs/literature/spatial-imputation/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      },
+      "evidence_source_kind": "primary-jats",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11798877/ (section: Methods / TISSUE imputation)",
+      "usage_context": "analysis-method-description"
+    },
+    {
+      "pmcid": "PMC11798877",
+      "doi": "10.1038/s41586-024-08334-8",
+      "tool_id": "spage",
+      "analysis_role": "Impute expression for external clock transfer and for uncertainty-aware analysis",
+      "use_summary": "SpaGE supplied missing clock genes using the training expression reference and 15 principal vectors. Negative predictions were clipped for that clock-transfer step. SpaGE also served as a separate predictor alongside Tangram in TISSUE.",
+      "implementation_scope_note": "The authors date their SpaGE source access to September 1, 2022. The external-clock and TISSUE analyses have different reference and preprocessing choices.",
+      "evidence_paragraph_sha256": "8e05e8a80e96caa95aef168ab1b1abb85fa1cbaa8a7571636b3c7a861237f221",
+      "evidence_paragraph_index": 106,
+      "evidence_section": "Methods / TISSUE imputation",
+      "matched_text": "SpaGE",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/spatial-imputation/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      },
+      "evidence_source_kind": "primary-jats",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11798877/ (section: Methods / TISSUE imputation)",
+      "usage_context": "analysis-method-description"
     }
   ]
 }

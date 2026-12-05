@@ -1,3 +1,17 @@
+# Spatial expression imputation and cell-type mapping
+
+250 papers · 489 named labels · 272 validated families (55 native, 217 upstream) · 2,833 paper–tool observations · 2,757 reviewed · 76 pending · 195 missing labels.
+
+Tangram had two distinct roles. The mouse ageing study also used TISSUE and SpaGE.
+
+**Warnings and required actions**
+
+For expression imputation, recover the two predictors and TISSUE testing settings. For the facial atlas, recover each section's reference and cluster mapping.
+
+[Study methods and input requirements](../../spatial-imputation-studies.md)
+
+---
+
 # Credible-set colocalization and binary mixed-model association
 
 250 papers · 272 validated tool families (55 native, 217 upstream) · 2,753 reviewed observations · 78 pending observations · 193 missing labels.
@@ -1970,13 +1984,15 @@ Nature · 2024-12-18 · [DOI](https://doi.org/10.1038/s41586-024-08334-8) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| SpaGE | SpaGE supplied missing clock genes using the training expression reference and 15 principal vectors. Negative predictions were clipped for that clock-transfer step. SpaGE also served as a separate predictor alongside Tangram in TISSUE. | Methods / TISSUE imputation |
+| TISSUE | TISSUE wrapped SpaGE and Tangram, used 10-fold cross-validation and four gene groups, and used 100 multiple imputations for tests. Targeted signature comparisons report the SpaGE-based P values. | Methods / TISSUE imputation |
 | Enrichr | Gene-set enrichment. | Methods / TISSUE differential gene expression analysis and pathway enrichment |
 | gseapy | Used GSEApy1.0.4 Enrichr with GO_Biological_Process_2023 on separately upregulated/downregulated TISSUE differential-expression lists; the later Methods passage specifies mouse organism and all imputed genes as background. | Methods / TISSUE differential gene expression analysis and pathway enrichment |
 | Leiden | Used Scanpy Leiden at 0.5 for initial cell clusters and recursively subdivided clusters with mixed cell-type markers, using batch-balanced neighborhoods. | Methods / Cell-type clustering and identification |
 | Scanpy | Used for expression normalization; cell clustering. | Methods / Cell-type clustering and identification |
 | Scrublet | Applied Scrublet separately per MERFISH experiment with a score cutoff of 0.18, before segmentation-volume and expression filters and volume/total-count normalization. | Methods / Cell segmentation and MERFISH data preprocessing |
 | Squidpy | Spatial neighborhood and expression analysis. | Methods / Cell proximity effects of ageing and rejuvenation |
-| Tangram | Mapping single-cell expression to spatial measurements. | Methods / TISSUE imputation |
+| Tangram | TISSUE ran Tangram and SpaGE as separate expression predictors with single-cell RNA references. For differential genes the authors required P < 0.05 and the same effect direction with both imputations. | Methods / TISSUE imputation |
 | UMAP | Produced an exploratory low-dimensional representation of the measured profiles. | Methods / Cell-type clustering and identification |
 
 XML SHA-256: `2941b45e600f691aa74a50fd21aab7fdaedc8334713e21b88e5762361df94686`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -3688,7 +3704,7 @@ Nature Genetics · 2026-09-24 · [DOI](https://doi.org/10.1038/s41588-026-02748-
 | Signac | Used Signac 1.14.0 with Seurat 5.0 for preprocessing and normalization of joint snRNA/ATAC-seq count matrices produced by Cell Ranger ARC. | Methods / Preprocessing and normalization of joint snRNA/ATAC–seq data |
 | Space Ranger | The article attributes Visium read processing to Space Ranger. It used normalized raw counts for GWAS enrichment and restricted denoised counts to neighborhood graphs and spot clustering. | Methods / Visium and Stereo-seq sample preparation and data analysis |
 | Squidpy | Spatial neighborhood and expression analysis. | Methods / Spatial codes analysis |
-| Tangram | Mapping single-cell expression to spatial measurements. | Methods / Visium and Stereo-seq sample preparation and data analysis |
+| Tangram | Three author notebooks map marker-selected single-cell reference clusters to Visium spots for 500 epochs and project the cleaned cell-type labels. The reference came from the same sample when available. | Methods / Visium and Stereo-seq sample preparation and data analysis |
 | tradeSeq | The modified COMMOT routine used tradeSeq to fit counts against receiver signals, test individual genes and obtain scaled smoothers. The authors used those curves to identify positive gene activation across samples. | Methods / Visium and Stereo-seq sample preparation and data analysis |
 | UMAP | Produced an exploratory low-dimensional representation of the measured profiles. | Methods / Developmental trajectory inference from scRNA-seq data |
 | COMMOT | Inferred intercellular signaling from spatial expression. The paper localized PDGF activity, ranked predicted neuronal recipients and pathways, and displayed NRG and PTN direction fields. Its downstream analysis used tradeSeq to rank pathway-associated genes. | Methods / Visium and Stereo-seq sample preparation and data analysis |

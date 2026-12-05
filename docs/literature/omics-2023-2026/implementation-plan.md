@@ -1,3 +1,17 @@
+# Spatial expression imputation and cell-type mapping
+
+250 papers · 489 named labels · 272 validated families (55 native, 217 upstream) · 2,833 paper–tool observations · 2,757 reviewed · 76 pending · 195 missing labels.
+
+Tangram had two distinct roles. The mouse ageing study also used TISSUE and SpaGE.
+
+**Warnings and required actions**
+
+For expression imputation, recover the two predictors and TISSUE testing settings. For the facial atlas, recover each section's reference and cluster mapping.
+
+[Study methods and input requirements](../../spatial-imputation-studies.md)
+
+---
+
 # Credible-set colocalization and binary mixed-model association
 
 250 papers · 272 validated tool families (55 native, 217 upstream) · 2,753 reviewed observations · 78 pending observations · 193 missing labels.
@@ -1796,6 +1810,8 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 
 | Tool | Papers | Current implementation | Scope and remaining work |
 | --- | ---: | --- | --- |
+| SpaGE | 1 | missing | Spatial imputation workflow awaits qualification on the original software and study inputs. |
+| TISSUE | 1 | missing | Spatial imputation workflow awaits qualification on the original software and study inputs. |
 | Bionano Access | 2 | missing | Compare a study-version Access project, applied filters and exported calls to the original reviewed output. |
 | Bionano Solve | 2 | missing | Qualify the study release on optical-map input with matching reference and mask files. |
 | infercnvNGCHM | 1 | missing | Validate the original converter on an inferCNV result and compare its exported matrix and annotations. |

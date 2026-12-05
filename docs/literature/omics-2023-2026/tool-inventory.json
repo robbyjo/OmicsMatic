@@ -35848,7 +35848,7 @@
   {
     "id": "tangram",
     "name": "Tangram",
-    "pattern": "(?-i:(?<![A-Za-z0-9_])(?:Tangram)(?![A-Za-z0-9_]))",
+    "pattern": "(?-i:\\b(?:Tangram|tangram-sc)\\b)",
     "role": "Mapping single-cell expression to spatial measurements",
     "current_coverage": "missing",
     "existing_source": null,
@@ -35861,7 +35861,9 @@
     "implementation_status": "missing",
     "implementation_source": null,
     "implementation_scope": "No equivalent workflow identified in the current source inventory.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
+    "source_roles_reviewed": 2,
+    "source_role_qualification": "docs/literature/spatial-imputation/SOURCE-ROLES.json"
   },
   {
     "id": "omnipath",
@@ -44941,5 +44943,43 @@
     "new_scoped_integration_credit": 0,
     "new_native_family_credit": 0,
     "new_upstream_family_credit": 0
+  },
+  {
+    "id": "tissue-sc",
+    "name": "TISSUE",
+    "pattern": "(?-i:\\b(?:TISSUE|tissue-sc)\\b)",
+    "role": "Uncertainty-aware spatial expression imputation and differential testing",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "Spatial imputation workflow awaits qualification on the original software and study inputs.",
+    "papers": [
+      "P009"
+    ],
+    "paper_count": 1,
+    "implementation_status": "missing",
+    "implementation_source": null,
+    "implementation_scope": "Spatial imputation workflow awaits qualification on the original software and study inputs.",
+    "validation_note": "Spatial imputation workflow awaits qualification on the original software and study inputs.",
+    "source_roles_reviewed": 1,
+    "source_role_qualification": "docs/literature/spatial-imputation/SOURCE-ROLES.json"
+  },
+  {
+    "id": "spage",
+    "name": "SpaGE",
+    "pattern": "\\bSpaGE\\b",
+    "role": "Spatial gene-expression imputation from a reference expression matrix",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "Spatial imputation workflow awaits qualification on the original software and study inputs.",
+    "papers": [
+      "P009"
+    ],
+    "paper_count": 1,
+    "implementation_status": "missing",
+    "implementation_source": null,
+    "implementation_scope": "Spatial imputation workflow awaits qualification on the original software and study inputs.",
+    "validation_note": "Spatial imputation workflow awaits qualification on the original software and study inputs.",
+    "source_roles_reviewed": 1,
+    "source_role_qualification": "docs/literature/spatial-imputation/SOURCE-ROLES.json"
   }
 ]
