@@ -1,0 +1,78 @@
+{
+  "paper": "P039",
+  "doi": "10.1038/s41586-023-06837-4",
+  "public_assay": "SCP2176",
+  "published_figure_panel": "Figure 4d",
+  "infercnv_version": "1.3.3",
+  "R_version": "4.0.5",
+  "jar_sha256": "383b54b8d1bd80bdc4e078d1534f8c2eadfe5d10f492cb21e410ec3d29a264cd",
+  "seed": 3241,
+  "threads": 4,
+  "fitted_matrix": {
+    "genes": 10160,
+    "cells": 2535,
+    "values": 25755600,
+    "nonidentical_values": 0,
+    "largest_absolute_difference": 0,
+    "exact_axis_ids": true,
+    "exact_gene_order": true,
+    "exact_reference_and_tumour_group_membership": true
+  },
+  "hard_calls": {
+    "pre_bayesian": {
+      "regions": {
+        "original_rows": 104,
+        "packaged_rows": 104,
+        "same_records": true,
+        "same_bytes": true
+      },
+      "genes": {
+        "original_rows": 8709,
+        "packaged_rows": 8709,
+        "same_records": true,
+        "same_bytes": true
+      }
+    },
+    "bayesian_filtered": {
+      "regions": {
+        "original_rows": 101,
+        "packaged_rows": 101,
+        "same_records": true,
+        "same_bytes": true
+      },
+      "genes": {
+        "original_rows": 8611,
+        "packaged_rows": 8611,
+        "same_records": true,
+        "same_bytes": true
+      }
+    }
+  },
+  "all_original_hmm_tables_byte_identical": true,
+  "posterior_probabilities_and_decisions": {
+    "direct_regions": 104,
+    "packaged_regions": 104,
+    "common_region_identifiers": 104,
+    "regions_with_same_genes_and_cells": 104,
+    "regional_mean_probability_values": 624,
+    "regional_mean_probability_max_abs_difference": 0.0016522887956853,
+    "regional_mean_probability_mean_abs_difference": 0.000196718304457805,
+    "cell_probability_values": 269976,
+    "cell_probability_max_abs_difference": 0.0258333333333334,
+    "cell_probability_mean_abs_difference": 0.000106083503718849,
+    "cell_region_decisions_compared": 44996,
+    "differing_modal_cell_states": 10,
+    "differing_cell_normal_probability_above_half": 4,
+    "differing_removeCNV_normal_region_decisions": 0,
+    "normal_state": 3,
+    "normal_probability_threshold": 0.5
+  },
+  "chromosome6_aggregate": {
+    "genes": 571,
+    "original_tumour1_minus_tumour2": -0.0287417003620913,
+    "packaged_tumour1_minus_tumour2": -0.0287417003620913,
+    "both_match_published_direction": true
+  },
+  "private_paired_comparison_sha256": "175698e93ffe9f8b7faf188c27773ad133e7947daa8db0ff17bc98c033e5f0d6",
+  "interpretation": "Fitted expression values and exported HMM calls are assessed separately from estimated posterior probabilities and modal states in independent MCMC runs. The historical paper supplies a figure-level direction; its original fitted matrix and cell-level calls were not available."
+}

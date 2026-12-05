@@ -15,8 +15,10 @@ def original_outputs(base):
     for p in sorted(base.rglob("*")):
         if p.is_symlink():
             raise ValueError("Unexpected link in scientific output: " + str(p))
-        if p.is_file() and (not re.fullmatch(r"\d\d_.*\.infercnv_obj", p.name)
-                            or re.fullmatch(r"18_HMM_pred\.Bayes_Net.*\.Pnorm_0\.5\.infercnv_obj", p.name)):
+        if not p.is_file():
+            continue
+        numbered = re.fullmatch(r"\d\d_.*\.infercnv_obj", p.name)
+        if not numbered or p.name.startswith(("17_HMM_pred", "18_HMM_pred.Bayes_Net", "19_HMM_pred.repr_intensities")):
             files.append(p)
     if base / "run.final.infercnv_obj" not in files:
         raise ValueError("Missing original fitted object")
@@ -69,7 +71,7 @@ def retain(work, destination):
     manifest.write_text(json.dumps(catalog,indent=2)+"\n",encoding="utf-8")
     record=dict(scientific_results_path=str(destination),files=len(catalog),logical_bytes=sum(v["bytes"] for v in catalog.values()),
                 manifest_sha256=sha(manifest),qualification_sha256=sha(evidence),
-                retained="Both original and packaged fitted R objects, emissions, HMM and Bayesian results, per-cell memberships, per-gene genomic coordinates, comparison tables, original logs and hashes. The effective step-18 Bayesian filter object is retained. Other numbered processing checkpoints are reconstructible from the verified inputs and runtime.",
+                retained="Both original and packaged fitted R objects, emissions, HMM and Bayesian results, per-cell memberships, per-gene genomic coordinates, comparison tables, original logs and hashes. Steps 17 through 19 preserve the unfiltered HMM state, Bayesian-filtered state and display intensities. Earlier numerical processing checkpoints are reconstructible from the verified inputs and runtime.",
                 verification="Every scientific file was read in full at source and destination and remained stable through copying. Only the private authorized Linux host holds the individual-cell outputs.",
                 restore="Use MANIFEST.json at the retained path to verify each file's size and SHA-256 before restoring the required relative paths.")
     os.rename(stage,destination)

@@ -8,6 +8,21 @@ Public reprocessed data retain 4,804 conventional RNA nuclei and 2,535 multiome 
 
 The continuous signal immediately before HMM decoding was lower on chromosome 6 in tumour cluster 1 in both full reprocessed assays. Mean cluster 1 minus cluster 2 differences were −0.02552 across 358 genes for conventional RNA and −0.03264 across 571 genes for multiome RNA. This intermediate result comes from inferCNV 1.3.3 on R 4.2.3. The historical R 4.0.5 posterior comparisons are separate. [Intermediate measurements and scope](literature/infercnv/P039-PRE-HMM.json)
 
+### Whole-assay reconstruction with the historical runtime
+
+Both assays completed with the original inferCNV 1.3.3 package on R 4.0.5, using four workers per fit, seed 3241 and the default Bayesian normal-probability cutoff of 0.5. Each direct R fit had an independent packaged CLI counterpart. The comparisons checked cell identifiers, gene order and reference and tumour group assignments before testing every fitted value. Each pair also produced byte-identical exported HMM tables before and after Bayesian filtering. [Conventional RNA comparison](literature/infercnv/P039-CONVENTIONAL-AGGREGATE.json) · [Multiome RNA comparison](literature/infercnv/P039-MULTIOME-AGGREGATE.json)
+
+| Assay | Genes × nuclei | Exact fitted values | Regions before → after Bayesian filtering | Gene calls after filtering | Mean chromosome 6 signal, tumour 1 minus tumour 2 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Conventional RNA | 6,733 × 4,804 | 32,345,332 | 56 → 51 | 4,526 | −0.0185 across 358 genes |
+| Multiome RNA | 10,160 × 2,535 | 25,755,600 | 104 → 101 | 8,611 | −0.0287 across 571 genes |
+
+**Independent posterior draws varied.** The largest absolute difference in a cell-state probability was 0.0273 for conventional RNA and 0.0258 for multiome RNA. The most probable state changed for 2 of 28,587 conventional and 10 of 44,996 multiome cell–region pairs. The probability of the normal state crossed 0.5 for four multiome pairs and zero conventional pairs. All 160 regional removal decisions agreed. Use the aggregate errors when judging numerical reproducibility of an individual posterior probability. [Posterior comparison code](../tools/literature/infercnv/p039_posterior.R)
+
+Both fitted contrasts reproduced the lower chromosome 6 signal in tumour cluster 1 seen in their respective figures. Agreement with the paper can be assessed at this directional level. Individual fitted matrices, posterior draws and genome intervals remain in the private study archive. [Study figures](literature/infercnv/P039-FIGURES.json) · [Private archive recovery](literature/infercnv/P039-RESULTS-RETENTION.json)
+
+**Earlier runtime failure.** The four R 4.2.3 attempts stopped when the historical package assigned character region identifiers to an S4 factor slot. Use the tested R 4.0.5 runtime to obtain the historical Bayesian fit. The earlier runs retain their pre-Bayesian results separately. [Runtime installation and CLI](infercnv.md)
+
 ## Duplication 15q cortex, AJHG
 
 The Methods name inferCNV 1.14.2 and describe default parameters. The Results report a six-state hidden Markov model and enrichment of high-dosage states in dup15q versus non-dup15q autism samples (chi-square *P* < 0.001). The original package defaults to `HMM=FALSE`. Reconstructing the reported operation requires enabling the HMM. The paper does not supply its cell-by-state table or enough settings to reproduce that test from the supplement. Original participant data require authorized access. [Paper and supplementary materials](https://doi.org/10.1016/j.ajhg.2024.07.002) · [Primary source census](literature/infercnv/SOURCE-ROLES.json)
