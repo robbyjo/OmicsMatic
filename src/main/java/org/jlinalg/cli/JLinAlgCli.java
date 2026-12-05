@@ -130,6 +130,8 @@ public final class JLinAlgCli {
                 return RseqcCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("pybigwig"))
                 return PyBigWigCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+            if (arguments.length > 0 && arguments[0].equals("bsgenome"))
+                return BsgenomeCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("bigwig-to-wig"))
                 return BigWigToWigCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("bigwig-tools"))
@@ -941,6 +943,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar prscsx --help
               java -jar omicsmatic-<version>.jar rseqc --help
               java -jar omicsmatic-<version>.jar pybigwig --help
+              java -jar omicsmatic-<version>.jar bsgenome --help
               java -jar omicsmatic-<version>.jar bigwig-to-wig --help
               java -jar omicsmatic-<version>.jar bigwig-tools --help
               java -jar omicsmatic-<version>.jar stringtie-tools --help

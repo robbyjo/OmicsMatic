@@ -1,0 +1,41 @@
+{
+  "tool": "BSgenome",
+  "command": "bsgenome get-seq",
+  "implementation": "native Java",
+  "qualification": "Windows local Gradle 9.7.1 offline tests and executableJar",
+  "java": "Eclipse Temurin 21.0.4+7",
+  "passed_tests": 11,
+  "suites": {
+    "org.jlinalg.cli.BsgenomeCliTest": {
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "org.jlinalg.cli.FastaIndexCliTest": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "org.jlinalg.sequence.FastaIndexesTest": {
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "jar": {
+    "file": "omicsmatic-0.4.1.jar",
+    "size_bytes": 248530514,
+    "sha256": "730769f09835c4ce4b291c6825be88b7a7c303872cb24dac189e8e61caf1d3dd"
+  },
+  "source_checksums_lf": {
+    "src/main/java/org/jlinalg/sequence/FastaIndexes.java": "6f71343d71cccc61507c641686f73b347aea14cd55d89a678732b9008be87fcf",
+    "src/main/java/org/jlinalg/sequence/BsgenomeGetSeq.java": "f4021e1a862f65258db840053a3ad93d7d8743754979c173ba3c28226fc3d290",
+    "src/main/java/org/jlinalg/cli/BsgenomeCli.java": "037a7476fb13ff64ec44ae052d5f433a0d38bc37e3060c4bf95790b82354b4cb",
+    "src/test/java/org/jlinalg/cli/BsgenomeCliTest.java": "7e4df96208d7909c74919144f957b6da23958bfd713c80eaf5250bdbb9cb46f3"
+  },
+  "scope": "Named GRanges with literal, linear coordinates on a matching user-supplied FASTA/FAI",
+  "comparison_scope": "Original Bioconductor and public reference comparisons are recorded separately."
+}

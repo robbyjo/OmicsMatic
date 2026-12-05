@@ -97,9 +97,14 @@ public final class FastaIndexes {
         public void close()throws IOException{input.close();}
     }
     public static void validate(Path reference, Path fai) throws IOException {
+        verified(reference, fai);
+    }
+    /** Check the supplied index and return the same index snapshot for subsequent queries. */
+    public static FastaSequenceIndex verified(Path reference, Path fai) throws IOException {
         FastaSequenceIndex actual = build(reference), supplied;
         try { supplied = new FastaSequenceIndex(fai); }
         catch (RuntimeException failure) { throw new IOException("Invalid FASTA index: " + fai + ": " + failure.getMessage(), failure); }
         if (!actual.equals(supplied)) throw new IOException("FASTA index does not match the actual sequence lengths, byte offsets or LF/CRLF line widths. Regenerate .fai from this exact FASTA using hts-tools --method fasta-index, preserve the old index, and place the verified new index beside the reference.");
+        return actual;
     }
 }
