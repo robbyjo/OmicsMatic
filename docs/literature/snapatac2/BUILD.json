@@ -1,0 +1,73 @@
+{
+  "jar_sha256": "c578bdf1abada1b78c5527167685804f7e89b8e07a160e4281ec90f91c90ddbc",
+  "jar_bytes": 248896079,
+  "build": "Local offline Gradle test and executableJar using Java 21",
+  "targeted_tests_passed": {
+    "org.jlinalg.cli.SnapAtac2CliTest": 6,
+    "org.jlinalg.cli.SnapAtac2NativeTest": 7
+  },
+  "skipped": 0,
+  "jar_classes_byte_compared": [
+    "JLinAlgCli",
+    "SnapAtac2Cli$Unavailable",
+    "SnapAtac2Cli",
+    "SnapAtac2Native$Codec",
+    "SnapAtac2Native$Fragment",
+    "SnapAtac2Native",
+    "SnapAtac2NativeCell",
+    "SnapAtac2NativeGenome$Chromosome",
+    "SnapAtac2NativeGenome",
+    "SnapAtac2NativeTiles"
+  ],
+  "packaged_resources_sha256": {
+    "org/jlinalg/omics/snapatac2/pipeline.py": "aa6c2be2cd99f9a073764a9aa93aae9cea0c55d53d1d1f3f83288bad75536d7c",
+    "org/jlinalg/omics/snapatac2/workflow.py": "c45e7b48fd83bb88ca9ec7121601f3287b0682a51e29676b00a3d8ac3e654e17"
+  },
+  "source_sha256_lf": {
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "7d3d649784f07886bc98b21a726165dd939192c3a9fbda783fc88db622bda3aa",
+    "src/main/java/org/jlinalg/cli/SnapAtac2Cli.java": "2bb7c56e0823f72456563867d18db8c4ec8cfc4ecd5a7505d118ea4f5d83d751",
+    "src/main/java/org/jlinalg/cli/SnapAtac2Native.java": "e05f400c506a4b3096722d23a7741b21654c5c2d536311387d4b39001ef14618",
+    "src/main/java/org/jlinalg/cli/SnapAtac2NativeCell.java": "b47e1e6c94d348e39b576f5f280cb47c6d84166711901e4a5e09dd3bfb2b3b91",
+    "src/main/java/org/jlinalg/cli/SnapAtac2NativeGenome.java": "efee5969ad35db08dd6bdfba39898adb184c6d800de148f71ca460f9ccceb997",
+    "src/main/java/org/jlinalg/cli/SnapAtac2NativeTiles.java": "f53c7e420166b2cd81cbd15b04cedcf44a8f3dc4a93e9b5196e5f9f2b96daf72",
+    "src/test/java/org/jlinalg/cli/SnapAtac2CliTest.java": "9303ec5eb81b85577e2d37b0245a3387e0349f3dc69e31e9739728a305303cf2",
+    "src/test/java/org/jlinalg/cli/SnapAtac2NativeTest.java": "a9127e10106ff79ffbe9c5d19b85732c44eff374a3fa6d2b3d40276e8dfa3ea3",
+    "src/main/resources/org/jlinalg/omics/snapatac2/pipeline.py": "aa6c2be2cd99f9a073764a9aa93aae9cea0c55d53d1d1f3f83288bad75536d7c",
+    "src/main/resources/org/jlinalg/omics/snapatac2/workflow.py": "c45e7b48fd83bb88ca9ec7121601f3287b0682a51e29676b00a3d8ac3e654e17"
+  },
+  "help_commands": [
+    "fragments",
+    "qc",
+    "qc-native",
+    "doublets",
+    "gene-activity",
+    "cluster"
+  ],
+  "recovery_controls": {
+    "missing-fragments": {
+      "exit": 3,
+      "diagnostic_in_terminal_and_report": true,
+      "unreportable_rows_retained": false
+    },
+    "missing-original-runtime": {
+      "exit": 3,
+      "diagnostic_in_terminal_and_report": true,
+      "unreportable_rows_retained": false
+    },
+    "unsupported-edition": {
+      "exit": 2,
+      "diagnostic_in_terminal_and_report": true,
+      "unreportable_rows_retained": false
+    },
+    "invalid-call-metric": {
+      "exit": 2,
+      "diagnostic_in_terminal_and_report": true,
+      "unreportable_rows_retained": false
+    },
+    "no-cells-retained": {
+      "exit": 2,
+      "diagnostic_in_terminal_and_report": true,
+      "unreportable_rows_retained": true
+    }
+  }
+}

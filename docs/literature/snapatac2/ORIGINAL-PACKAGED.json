@@ -1,0 +1,204 @@
+{
+  "jar_sha256": "c578bdf1abada1b78c5527167685804f7e89b8e07a160e4281ec90f91c90ddbc",
+  "bridge_sha256": "c45e7b48fd83bb88ca9ec7121601f3287b0682a51e29676b00a3d8ac3e654e17",
+  "threshold_boundary": {
+    "values": [
+      "NaN",
+      "-Inf",
+      "nextafter(0.5,0)",
+      "0.5",
+      "nextafter(0.5,1)",
+      "Inf"
+    ],
+    "doublet": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false
+    ],
+    "singlet": [
+      false,
+      false,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "control": {
+    "source": "10x human PBMC 500",
+    "chromosome": "chr1",
+    "upper_endpoint": 30000000,
+    "cell_count": 180,
+    "selected_fragment_rows": 118807,
+    "selection": "180 barcodes with most observed distinct fragments entirely within chr1:0-30Mb; lexical tiebreak. Original coordinates retained."
+  },
+  "comparisons": {
+    "1.99.99.3-mixed": {
+      "cells": 180,
+      "kept": 177,
+      "cells_unequal": 0,
+      "metric_values": 720,
+      "finite_metric_values": 720,
+      "min_fragments": 500,
+      "min_tsse": 5,
+      "qc_rule": "both-pass",
+      "insertion_matrix": {
+        "rows": 177,
+        "columns": 248956422,
+        "nonzero": 231267,
+        "unequal_entries": 0
+      }
+    },
+    "1.99.99.3-either": {
+      "cells": 180,
+      "kept": 178,
+      "cells_unequal": 0,
+      "metric_values": 720,
+      "finite_metric_values": 720,
+      "min_fragments": 800,
+      "min_tsse": 8,
+      "qc_rule": "either-pass",
+      "insertion_matrix": {
+        "rows": 178,
+        "columns": 248956422,
+        "nonzero": 231948,
+        "unequal_entries": 0
+      }
+    },
+    "1.99.99.3-paper": {
+      "cells": 180,
+      "kept": 4,
+      "cells_unequal": 0,
+      "metric_values": 720,
+      "finite_metric_values": 720,
+      "min_fragments": 1500,
+      "min_tsse": 2,
+      "qc_rule": "both-pass",
+      "insertion_matrix": {
+        "rows": 4,
+        "columns": 248956422,
+        "nonzero": 19781,
+        "unequal_entries": 0
+      }
+    },
+    "1.99.99.3-empty": {
+      "cells": 180,
+      "kept": 0,
+      "cells_unequal": 0,
+      "metric_values": 720,
+      "finite_metric_values": 720,
+      "min_fragments": 2000000,
+      "min_tsse": 5,
+      "qc_rule": "both-pass",
+      "insertion_matrix": {
+        "rows": 0,
+        "columns": 248956422,
+        "nonzero": 0,
+        "unequal_entries": 0
+      }
+    },
+    "2.4.0-mixed": {
+      "cells": 180,
+      "kept": 177,
+      "cells_unequal": 0,
+      "metric_values": 720,
+      "finite_metric_values": 720,
+      "min_fragments": 500,
+      "min_tsse": 5,
+      "qc_rule": "both-pass",
+      "insertion_matrix": {
+        "rows": 177,
+        "columns": 248956422,
+        "nonzero": 231267,
+        "unequal_entries": 0
+      }
+    },
+    "2.4.0-either": {
+      "cells": 180,
+      "kept": 178,
+      "cells_unequal": 0,
+      "metric_values": 720,
+      "finite_metric_values": 720,
+      "min_fragments": 800,
+      "min_tsse": 8,
+      "qc_rule": "either-pass",
+      "insertion_matrix": {
+        "rows": 178,
+        "columns": 248956422,
+        "nonzero": 231948,
+        "unequal_entries": 0
+      }
+    },
+    "2.4.0-paper": {
+      "cells": 180,
+      "kept": 4,
+      "cells_unequal": 0,
+      "metric_values": 720,
+      "finite_metric_values": 720,
+      "min_fragments": 1000,
+      "min_tsse": 10,
+      "qc_rule": "both-pass",
+      "insertion_matrix": {
+        "rows": 4,
+        "columns": 248956422,
+        "nonzero": 13729,
+        "unequal_entries": 0
+      }
+    },
+    "2.4.0-empty": {
+      "cells": 180,
+      "kept": 0,
+      "cells_unequal": 0,
+      "metric_values": 720,
+      "finite_metric_values": 720,
+      "min_fragments": 2000000,
+      "min_tsse": 5,
+      "qc_rule": "both-pass",
+      "insertion_matrix": {
+        "rows": 0,
+        "columns": 248956422,
+        "nonzero": 0,
+        "unequal_entries": 0
+      }
+    },
+    "doublets-probability": {
+      "cells": 177,
+      "threshold": 0.5,
+      "mode": "probability",
+      "called_doublets": 0,
+      "unequal_calls": 0,
+      "selected_features": 23242,
+      "singlets": 177,
+      "original_ordered_singlet_ids_match": true,
+      "max_absolute_score_difference": 0.0,
+      "max_absolute_probability_difference": 0.0,
+      "complete_tile_matrix": {
+        "rows": 177,
+        "columns": 497913,
+        "nonzero": 113577,
+        "unequal_entries": 0
+      }
+    },
+    "doublets-score": {
+      "cells": 177,
+      "threshold": 0.1,
+      "mode": "score",
+      "called_doublets": 13,
+      "unequal_calls": 0,
+      "selected_features": 23242,
+      "singlets": 164,
+      "original_ordered_singlet_ids_match": true,
+      "max_absolute_score_difference": 0.0,
+      "max_absolute_probability_difference": 0.0,
+      "complete_tile_matrix": {
+        "rows": 177,
+        "columns": 497913,
+        "nonzero": 113577,
+        "unequal_entries": 0
+      }
+    }
+  }
+}
