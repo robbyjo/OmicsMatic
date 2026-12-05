@@ -1,5 +1,7 @@
 # Adrenal atlas RCTD inputs
 
+All four Visium fits completed on the reconstructed GEO reference. Across all 69,830 weights, the maximum direct-versus-packaged error was 6.65 × 10⁻¹². The dominant type matched the authors’ atlas in 6,905 of 6,983 spots (98.9%). [Aggregate comparison across all sections](ADRENAL-VISIUM-SUMMARY.json)
+
 All 6,983 published Visium spots matched their GEO barcode, tissue coordinates, total UMI count and number of detected genes. The four sections contributed 1,216 (A1), 2,608 (B1), 1,361 (C1) and 1,798 (D1) spots. GEO marks one additional B1 spot as in tissue. The comparison follows the spots in the published atlas. [Count audit](ADRENAL-COUNT-AUDIT.json)
 
 **The single-cell reference differs from the processed atlas.** All 60,146 published cell identifiers and their ten broad cell-type annotations matched the eleven GEO matrices by sample and barcode. The GEO total for every reference cell exceeds the published `nCounts`, by 3 to 14,305 UMIs. The authors describe ambient RNA correction in their code. The reference available for this test uses the original integer GEO values. The comparison can evaluate agreement with the public spot weights but cannot establish exact replay of the authors’ processed single-cell reference. [Count audit](ADRENAL-COUNT-AUDIT.json) · [Archived analysis methods](ADRENAL-SOURCE.json)
