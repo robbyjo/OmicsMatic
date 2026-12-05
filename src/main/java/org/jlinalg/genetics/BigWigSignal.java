@@ -45,7 +45,8 @@ public final class BigWigSignal {
             this.channel=channel;size=channel.size();this.maximumRecords=maximumRecords;this.maximumBlockBytes=maximumBlockBytes;
             require(size>=64&&size<=maximumBytes,"BigWig is missing/truncated or exceeds maximum bytes");
         }
-        Map<String,Long> readDictionary()throws IOException {
+        Map<String,Long> readDictionary()throws IOException { return readDictionary(false); }
+        Map<String,Long> readDictionary(boolean treeOrder)throws IOException {
             ByteBuffer header=bytes(0,64);int magic=header.order(ByteOrder.LITTLE_ENDIAN).getInt(0);
             if(magic==0x888ffc26)order=ByteOrder.LITTLE_ENDIAN;else if(magic==Integer.reverseBytes(0x888ffc26))order=ByteOrder.BIG_ENDIAN;else throw new IOException("Not a binary BigWig file");
             header.order(order);int version=Short.toUnsignedInt(header.getShort(4)),zooms=Short.toUnsignedInt(header.getShort(6));require(version==4,"Native BigWig profile requires version4");
@@ -56,8 +57,8 @@ public final class BigWigSignal {
             require(header.getShort(32)==0&&header.getShort(34)==0&&autoSql==0,"BigWig field/schema declarations unsupported");require(summary>=0&&summary<size&&extension>=0&&extension<size,"Invalid BigWig optional offsets");
             long buffer=Integer.toUnsignedLong(header.getInt(52));require(buffer<=maximumBlockBytes,"BigWig declared decompression buffer exceeds bound");inflateBound=(int)buffer;
             ByteBuffer tree=bytes(chromosomeOffset,32);require(tree.getInt()==0x78ca8c91,"Invalid chromosome B+tree magic");treeBlock=bounded(tree.getInt(),1,65535);keySize=bounded(tree.getInt(),1,2048);valueSize=tree.getInt();require(valueSize==8,"BigWig chromosome value size must be8");chromosomesExpected=tree.getLong();require(chromosomesExpected>0&&chromosomesExpected<=100000,"Invalid BigWig chromosome count");
-            chromosomeNode(chromosomeOffset+32,0);require(chromosomes.size()==chromosomesExpected,"Chromosome dictionary count differs");var dictionary=new LinkedHashMap<String,Long>();for(var entry:chromosomes.entrySet()){var chr=entry.getValue();require(dictionary.put(chr.name,chr.length)==null,"Duplicate chromosome name");}
-            return Collections.unmodifiableMap(dictionary);
+            var fileOrder = new LinkedHashMap<String,Long>(); chromosomeNode(chromosomeOffset+32,0,fileOrder,treeOrder);require(chromosomes.size()==chromosomesExpected,"Chromosome dictionary count differs");var dictionary=new LinkedHashMap<String,Long>();for(var entry:chromosomes.entrySet()){var chr=entry.getValue();require(dictionary.put(chr.name,chr.length)==null,"Duplicate chromosome name");}
+            return Collections.unmodifiableMap(treeOrder ? fileOrder : dictionary);
         }
 
         Data read()throws IOException {
@@ -80,9 +81,9 @@ public final class BigWigSignal {
             for(var value:values){if(previous!=null&&previous.chromosome().equals(value.chromosome()))require(previous.end()<=value.start(),"Overlapping raw BigWig intervals are ambiguous");previous=value;}
             return new Data(dictionary,values,blocks.size(),sections,types,inflateBound!=0,order);
         }
-        void chromosomeNode(long offset,int depth)throws IOException {
+        void chromosomeNode(long offset,int depth,Map<String,Long> fileOrder,boolean fullUnsigned)throws IOException {
             node(offset,depth);ByteBuffer head=bytes(offset,4);int leaf=Byte.toUnsignedInt(head.get());head.get();int count=Short.toUnsignedInt(head.getShort());require((leaf==0||leaf==1)&&count>0&&count<=treeBlock,"Invalid chromosome tree node");require((long)count*(keySize+8)<=maximumBlockBytes,"Chromosome tree node exceeds memory bound");ByteBuffer entries=bytes(offset+4,Math.multiplyExact(count,keySize+8));
-            for(int i=0;i<count;i++){byte[] key=new byte[keySize];entries.get(key);int n=0;while(n<key.length&&key[n]!=0)n++;for(int j=n;j<key.length;j++)require(key[j]==0,"Nonzero bytes after chromosome key terminator");String name=StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(key,0,n)).toString();require(!name.isBlank()&&name.chars().noneMatch(Character::isISOControl),"Invalid chromosome name");if(leaf==1){int id=entries.getInt();long length=u32(entries);require(id>=0&&length>0&&length<=Integer.MAX_VALUE&&chromosomes.put(id,new Chromosome(name,length))==null,"Invalid/duplicate chromosome identity");}else chromosomeNode(positive(entries.getLong()),depth+1);}
+            for(int i=0;i<count;i++){byte[] key=new byte[keySize];entries.get(key);int n=0;while(n<key.length&&key[n]!=0)n++;for(int j=n;j<key.length;j++)require(key[j]==0,"Nonzero bytes after chromosome key terminator");String name=StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(key,0,n)).toString();require(!name.isBlank()&&name.chars().noneMatch(Character::isISOControl),"Invalid chromosome name");if(leaf==1){int id=entries.getInt();long length=u32(entries);require(id>=0&&length>0&&(fullUnsigned||length<=Integer.MAX_VALUE)&&chromosomes.put(id,new Chromosome(name,length))==null,"Invalid/duplicate chromosome identity");fileOrder.put(name,length);}else chromosomeNode(positive(entries.getLong()),depth+1,fileOrder,fullUnsigned);}
         }
         void rawNode(long offset,int depth)throws IOException {
             node(offset,depth);ByteBuffer head=bytes(offset,4);int leaf=Byte.toUnsignedInt(head.get());head.get();int count=Short.toUnsignedInt(head.getShort());require((leaf==0||leaf==1)&&count<=treeBlock,"Invalid raw R-tree node");require((long)count*(leaf==1?32:24)<=maximumBlockBytes,"R-tree node exceeds memory bound");ByteBuffer entries=bytes(offset+4,Math.multiplyExact(count,leaf==1?32:24));
