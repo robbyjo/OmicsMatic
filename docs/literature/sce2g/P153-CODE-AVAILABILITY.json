@@ -1,0 +1,323 @@
+{
+  "paper_id": "P153",
+  "doi": "10.1038/s41588-026-02695-8",
+  "pmcid": "PMC13447104",
+  "title": "Mapping enhancer–gene regulatory interactions from single-cell data",
+  "scope": "Named software and paper-specific uses in the frozen Code availability statement, with Methods, Supplementary Methods and released code checks. Inventory IDs refer to the stated baseline.",
+  "primary_sources": {
+    "article": "https://doi.org/10.1038/s41588-026-02695-8",
+    "xml_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13447104/fullTextXML",
+    "xml_sha256": "58d7366dacc144c8821f5657fa302461b72ca21490d647dbd8fef420ae138aa5",
+    "code_availability": {
+      "jats_locator": "back/notes[title='Code availability']/p",
+      "normalized_text_sha256": "8e8f93f928aee8eb309558d30a6ebb678d7e16cee421d81b237051be1c6656d1"
+    },
+    "supplementary_methods": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13447104.1/41588_2026_2695_MOESM1_ESM.pdf",
+      "bytes": 5408228,
+      "sha256": "61fe13854deea0026daa6641d49b140a3c5680c8c63e6ddc06a832282498ca84",
+      "page_numbering": "One-based PDF pages."
+    },
+    "analysis_release": "https://github.com/anderssonlab/scE2G_analysis/releases/tag/v1.2"
+  },
+  "inventory_snapshot": {
+    "commit": "bef7264357ccd4079d2a612071cd75070629fdf0",
+    "path": "docs/literature/omics-2023-2026/tool-inventory.json",
+    "sha256_git_bytes": "5037c62a4fe6801796da4e6740abab62fe3c162cd1b68d6c2eed34b24e9311d9",
+    "named_tools": 550,
+    "p153_membership": [
+      "archr",
+      "cellranger",
+      "cicero",
+      "fimo",
+      "harmony",
+      "ldsc",
+      "macs",
+      "pops",
+      "sce2g",
+      "scenicplus",
+      "seurat",
+      "signac",
+      "susie"
+    ],
+    "code_availability_versions_by_existing_id": {
+      "cellranger": {
+        "Cell Ranger ARC": "2.0.2",
+        "Cell Ranger": "6.0.0",
+        "Cell Ranger ATAC": "2.0.0"
+      },
+      "harmony": "1.2.0",
+      "seurat": "5.0.3",
+      "signac": "1.13.0",
+      "archr": "1.0.2",
+      "cicero": "1.3.9",
+      "scenicplus": "1.0a1",
+      "ldsc": "1.0.1",
+      "fimo": "5.5.9",
+      "sce2g": "1.3"
+    },
+    "missing_id_convention": "A null inventory ID denotes an absent named family at this commit. It does not describe the installed runtime or add implementation credit."
+  },
+  "additional_named_tools": [
+    {
+      "name": "deMULTIplex2",
+      "reported_version": "1.0.1",
+      "inventory_id_at_baseline": null,
+      "use": "ran",
+      "role": "Demultiplexed high-quality cells in the K562 dataset generated for this study and the Jurkat and HCT116 datasets. The authors then subsetted the relevant cell types in their Signac/Seurat workflow.",
+      "body_paragraphs": [
+        44
+      ],
+      "cited_reference": {
+        "jats_id": "CR75",
+        "url": "https://doi.org/10.1186/s13059-024-03177-y"
+      }
+    },
+    {
+      "name": "DIRECT-NET",
+      "reported_version": "0.0.1",
+      "inventory_id_at_baseline": null,
+      "use": "ran predictor",
+      "role": "Inferred accessibility–expression links across cell types in each dataset. The authors adapted the aggregation and prediction code for their Seurat objects and the benchmark distance window.",
+      "body_paragraphs": [
+        11,
+        53,
+        54
+      ],
+      "cited_reference": {
+        "jats_id": "CR29",
+        "url": "https://doi.org/10.1126/sciadv.abl7393"
+      },
+      "supplementary_method": {
+        "section": "11.7",
+        "pdf_page": 40,
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13447104.1/41588_2026_2695_MOESM1_ESM.pdf#page=40"
+      },
+      "analysis_notebook": "https://github.com/anderssonlab/scE2G_analysis/blob/8096f6548b112f97f0f2eb739f25c6c9dbdba8b4/2.Prediction/PBMC/DIRECTNET/PBMC.DIRECTNET.250213.ipynb"
+    },
+    {
+      "name": "FigR",
+      "reported_version": "0.1.0",
+      "inventory_id_at_baseline": null,
+      "use": "ran predictor",
+      "role": "Used expression–accessibility rank correlations across cell types and compared them with backgrounds matched on accessibility and GC content. Predictions entered the shared benchmark.",
+      "body_paragraphs": [
+        11,
+        53,
+        54
+      ],
+      "cited_reference": {
+        "jats_id": "CR30",
+        "url": "https://doi.org/10.1016/j.xgen.2022.100166"
+      },
+      "supplementary_method": {
+        "section": "11.2",
+        "pdf_page": 38,
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13447104.1/41588_2026_2695_MOESM1_ESM.pdf#page=38"
+      },
+      "analysis_notebook": "https://github.com/anderssonlab/scE2G_analysis/blob/8096f6548b112f97f0f2eb739f25c6c9dbdba8b4/2.Prediction/PBMC/FigR/PBMC.FigR.250211.ipynb"
+    },
+    {
+      "name": "SCENT",
+      "reported_version": "1.0.0",
+      "inventory_id_at_baseline": null,
+      "use": "ran predictor",
+      "role": "Within each cell type, modeled expression using accessibility and technical covariates, and used bootstrap significance for the link scores.",
+      "body_paragraphs": [
+        11,
+        53
+      ],
+      "cited_reference": {
+        "jats_id": "CR32",
+        "url": "https://doi.org/10.1038/s41588-024-01682-1"
+      },
+      "supplementary_method": {
+        "section": "11.4",
+        "pdf_page": 39,
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13447104.1/41588_2026_2695_MOESM1_ESM.pdf#page=39"
+      },
+      "analysis_notebook": "https://github.com/anderssonlab/scE2G_analysis/blob/8096f6548b112f97f0f2eb739f25c6c9dbdba8b4/2.Prediction/PBMC/SCENT/PBMC5.B.25000.250329.ipynb"
+    },
+    {
+      "name": "SnapATAC",
+      "reported_version": "1.0.0",
+      "inventory_id_at_baseline": null,
+      "use": "ran default predictor and adapted uniform analysis",
+      "role": "For the default comparison the authors used the legacy predictGenePeakPair function. In the uniform analysis they normalized expression with Seurat, binarized accessibility with Signac and fitted a logistic model across cells with accessibility as the response and expression as the predictor. The separately cataloged SnapATAC2 family has ID snapatac2.",
+      "body_paragraphs": [
+        11,
+        19,
+        53,
+        54
+      ],
+      "cited_reference": {
+        "jats_id": "CR34",
+        "url": "https://doi.org/10.1038/s41467-021-21583-9"
+      },
+      "supplementary_method": {
+        "section": "11.3",
+        "pdf_page": 39,
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13447104.1/41588_2026_2695_MOESM1_ESM.pdf#page=39"
+      },
+      "analysis_notebook": "https://github.com/anderssonlab/scE2G_analysis/blob/8096f6548b112f97f0f2eb739f25c6c9dbdba8b4/2.Prediction/K562_Xu/SnapATAC.default/SnapATAC.250212.ipynb",
+      "uniform_analysis_notebook": "https://github.com/anderssonlab/scE2G_analysis/blob/8096f6548b112f97f0f2eb739f25c6c9dbdba8b4/2.Prediction/PBMC/SnapATAC/PBMC.SnapATAC.250212.ipynb"
+    },
+    {
+      "name": "STARE",
+      "reported_version": "1.0.4",
+      "inventory_id_at_baseline": null,
+      "use": "ran predictor",
+      "role": "Computed the generalized Activity-by-Contact (gABC) comparator separately for each cell type using scE2G pseudobulk accessibility counts and a distance-based contact estimate.",
+      "body_paragraphs": [
+        11,
+        53
+      ],
+      "cited_reference": {
+        "jats_id": "CR40",
+        "url": "https://doi.org/10.1093/bioinformatics/btad062"
+      },
+      "supplementary_method": {
+        "section": "11.10",
+        "pdf_page": 41,
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13447104.1/41588_2026_2695_MOESM1_ESM.pdf#page=41"
+      }
+    },
+    {
+      "name": "ggdist",
+      "reported_version": "3.3.3",
+      "inventory_id_at_baseline": null,
+      "use": "ran plotting package",
+      "role": "Added median points and central 66% and 95% quantile intervals to histogram and violin plots.",
+      "body_paragraphs": [
+        70
+      ],
+      "source_url": "https://mjskay.github.io/ggdist/index.html"
+    },
+    {
+      "name": "Gviz",
+      "reported_version": "1.46.1",
+      "inventory_id_at_baseline": null,
+      "use": "ran plotting package",
+      "role": "Jointly with GenomicInteractions, generated locus plots of predicted links and accessibility. The paper attributes the plots to both packages without assigning individual layers to either.",
+      "body_paragraphs": [
+        71
+      ],
+      "cited_reference": {
+        "jats_id": "CR83",
+        "url": "https://doi.org/10.1007/978-1-4939-3578-9_16"
+      }
+    },
+    {
+      "name": "GenomicInteractions",
+      "reported_version": "1.36.0",
+      "inventory_id_at_baseline": null,
+      "use": "ran plotting package",
+      "role": "Jointly with Gviz, generated locus plots showing links as arcs and heatmaps alongside pseudobulk accessibility tracks.",
+      "body_paragraphs": [
+        71
+      ],
+      "cited_reference": {
+        "jats_id": "CR84",
+        "url": "https://doi.org/10.1186/s12864-015-2140-x"
+      }
+    },
+    {
+      "name": "eQTLEnrichment",
+      "reported_version": null,
+      "inventory_id_at_baseline": null,
+      "use": "adapted and ran benchmark on released fine-mapping results",
+      "role": "Compared overlap with fine-mapped eQTLs against common variants, then evaluated target-gene assignments in matched biosamples. Input was published eQTL Catalogue v7 SuSiE fine-mapping, restricted to distal noncoding variants with PIP > 0.5. The listed GitHub ref is integrated.",
+      "body_paragraphs": [
+        14,
+        61
+      ],
+      "source_url": "https://doi.org/10.5281/zenodo.18320671",
+      "source_branch": "https://github.com/EngreitzLab/eQTLEnrichment/tree/integrated"
+    }
+  ],
+  "related_repositories": [
+    {
+      "name": "CRISPR_comparison",
+      "inventory_id_at_baseline": null,
+      "body_paragraphs": [
+        55,
+        60
+      ],
+      "role": "Reused an existing benchmark and released outcome data to compare prediction rankings. The authors reported area under the precision–recall curve with trapezoidal and left-rectangle integration.",
+      "source_branch": "https://github.com/EngreitzLab/CRISPR_comparison/tree/AUPRC_trapezoid_add_left_rectangle",
+      "source_url": "https://doi.org/10.5281/zenodo.18320613"
+    },
+    {
+      "name": "GWAS_E2G_benchmarking",
+      "inventory_id_at_baseline": null,
+      "body_paragraphs": [
+        62,
+        63
+      ],
+      "role": "Developed a separate benchmark of enrichment and gene assignment for fine-mapped GWAS variants, matching prediction cell types with groups of traits.",
+      "source_url": "https://doi.org/10.5281/zenodo.18320659"
+    },
+    {
+      "name": "scE2G_analysis",
+      "reported_version": "1.2",
+      "role": "Study analysis scripts and predictor notebooks. The authors separately released the scE2G model pipeline v1.3.",
+      "source_url": "https://doi.org/10.5281/zenodo.18320688",
+      "pipeline_url": "https://doi.org/10.5281/zenodo.18320555"
+    }
+  ],
+  "body_anchor_definition": "Indices and hashes are for UTF-8 text as normalized by tools/literature/collect_omics_review.py paragraphs(). The separate back-matter hash uses whitespace-normalized XML itertext.",
+  "body_anchors": {
+    "11": {
+      "section": "Results / Benchmarking of scE2G models",
+      "sha256": "982b9594921e574708548f68ef487768de203287109f977eca113bae66c2e28f"
+    },
+    "14": {
+      "section": "Results / Benchmarking of scE2G models",
+      "sha256": "27261cbb5a7d79a5621299555900b2cff0a7aab6423a195195036cdab124ae91"
+    },
+    "19": {
+      "section": "Results / Model interpretation",
+      "sha256": "3e114cae76fd08ea1c0ade33ce5cbefe9b1cdd7a576e04cf73bee3a9a6c363d7"
+    },
+    "44": {
+      "section": "Methods / Quality control for 10x Multiome data",
+      "sha256": "df6d97b5af50b47ba8254010e2607d0b7505e2209cb5aa4e7c5bca89012d9e50"
+    },
+    "53": {
+      "section": "Methods / Published predictors",
+      "sha256": "9bf4aa45b5c03b2b5d34d5a5ac6588d0d62a3ed8cbf583d20e9098624b85bcb7"
+    },
+    "54": {
+      "section": "Methods / Published predictors",
+      "sha256": "7127ad8496e4253a67c941a3959d37f382490c354b00b13ed0ba61e663d1cf88"
+    },
+    "55": {
+      "section": "Methods / CRISPR benchmark on training dataset",
+      "sha256": "f8dbf3da5233a9d103582de4c09680b6ef9a73fdb808927f31ff0638348947dd"
+    },
+    "60": {
+      "section": "Methods / CRISPR benchmark on held-out dataset",
+      "sha256": "bb20b921c5035bdf5ef187345e13fb755601643c523b29556518317b43964e72"
+    },
+    "61": {
+      "section": "Methods / eQTL benchmark",
+      "sha256": "a37fb06002d44a5dd6e58a56d0c1b5df9e86881a28cbf94bc9fb27a072f3e3b7"
+    },
+    "62": {
+      "section": "Methods / GWAS benchmark",
+      "sha256": "6455f079ea3140676328a578be7b0ae6cafee47cb4461f92cbbc660017580fa4"
+    },
+    "63": {
+      "section": "Methods / GWAS benchmark",
+      "sha256": "38fe252ccd36b46fed400516b31c9b20be1b1a7767a6e29431a3046f68a9ad9d"
+    },
+    "70": {
+      "section": "Methods / Data visualization / Point intervals",
+      "sha256": "98d97f66b0789488cb38d5b2d29cdca2309c948a8dcf181ab27abc342b0d2734"
+    },
+    "71": {
+      "section": "Methods / Data visualization / Locus plots",
+      "sha256": "97f79a2a34a3d4887df6b0596ca9f8a7d6354f8e3972b8b0bf1d72278c1b4a59"
+    }
+  }
+}

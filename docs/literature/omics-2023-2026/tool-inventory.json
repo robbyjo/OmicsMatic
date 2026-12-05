@@ -39394,19 +39394,32 @@
     "name": "scE2G",
     "pattern": "(?<![A-Za-z0-9_])(?:scE2G)(?![A-Za-z0-9_])",
     "role": "Single-cell enhancer-to-gene prediction",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/Sce2gCli.java",
+    "coverage_note": "Native Java and the pinned original scE2G v1.3 apply the released Multiome and scATAC power-law models to precomputed observational feature tables, including quantile calibration and the expression filter.",
     "paper_count": 1,
     "papers": [
       "P153"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/Sce2gCli.java",
+    "implementation_scope": "Native Java and the pinned original scE2G v1.3 apply the released Multiome and scATAC power-law models to precomputed observational feature tables, including quantile calibration and the expression filter.",
+    "validation_note": "Supply complete cell-type tables for calibration. Raw data processing, model training, MegaMap scoring and the separate GWAS_E2G_benchmarking v1.0 workflow remain outside the qualified operations.",
     "additional_source_role_records": [
       "docs/literature/omics-study-roles/SOURCE-ROLES.json"
+    ],
+    "current_documentation": "docs/literature/sce2g/WORKFLOW.md",
+    "current_qualification": "docs/literature/sce2g/SOFTWARE-COMPARISON.json",
+    "original_component_qualification": "docs/literature/sce2g/ORIGINAL-COMPARISON.json",
+    "source_role_qualification": "docs/literature/sce2g/SOURCE-ROLES.json",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0,
+    "original_component_family_credit": 0,
+    "original_component_commands": [
+      "sce2g score-original"
     ]
   },
   {
@@ -46582,5 +46595,23 @@
     "implementation_scope": "The published workflow or component requires source-equivalent implementation and validation.",
     "validation_note": "The published workflow or component requires source-equivalent implementation and validation.",
     "source_role_qualification": "docs/literature/recurring-pipeline-roles/SOURCE-ROLES.json"
+  },
+  {
+    "id": "gwas-e2g-benchmarking",
+    "name": "GWAS_E2G_benchmarking",
+    "pattern": "(?i)GWAS[_-]E2G[_-]benchmarking",
+    "role": "Evaluation of enhancer–gene maps against fine-mapped human GWAS",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "The original GWAS evaluation workflow requires a distinct integration and source-equivalent validation of its genomic overlaps, denominator choices and gene-linking results.",
+    "papers": [
+      "P153"
+    ],
+    "paper_count": 1,
+    "implementation_status": "missing",
+    "implementation_source": null,
+    "implementation_scope": "The original GWAS evaluation workflow requires a distinct integration and source-equivalent validation of its genomic overlaps, denominator choices and gene-linking results.",
+    "validation_note": "The original GWAS evaluation workflow requires a distinct integration and source-equivalent validation of its genomic overlaps, denominator choices and gene-linking results.",
+    "source_role_qualification": "docs/literature/sce2g/SOURCE-ROLES.json"
   }
 ]

@@ -1,3 +1,17 @@
+# scE2G power-law models for supplied human feature tables
+
+250 papers · 551 named tools · 291 validated families (68 native, 223 upstream) · 2,934 of 2,934 uses reviewed · 239 missing labels.
+
+Native Java and the pinned original scE2G v1.3 apply the released Multiome and scATAC power-law models to precomputed observational feature tables, including quantile calibration and the expression filter.
+
+**Warnings and required actions**
+
+Supply complete cell-type tables for calibration. Raw data processing, model training, MegaMap scoring and the separate GWAS_E2G_benchmarking v1.0 workflow remain outside the qualified operations.
+
+[Command and comparison results](../../literature/sce2g/WORKFLOW.md)
+
+---
+
 # MSstats quantitative proteomics
 
 250 papers · 550 named tools · 290 validated families (67 native, 223 upstream) · 2,933 of 2,933 uses reviewed · 239 missing labels.
@@ -2555,6 +2569,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | GraftM | 1 | missing | A tested implementation of this paper's workflow remains pending. |
 | GSA-MiXeR | 1 | missing | Distinct source-named method/wrapper; integration and independent scientific validation pending. |
 | gwas-sumstats-harmoniser | 1 | missing | Named procedure/code execution and reference-consensus rules must be distinguished; genomic coordinate conversion alone is insufficient. |
+| GWAS_E2G_benchmarking | 1 | missing | The original GWAS evaluation workflow requires a distinct integration and source-equivalent validation of its genomic overlaps, denominator choices and gene-linking results. |
 | HapNe-IBD | 1 | missing | Demographic inference from regional IBD summaries remains pending. Detection and the paper’s 3 cM input filtering are available. |
 | Harmony-PyTorch | 1 | missing | P093 describes an optional GPU-enabled joint embedding and kNN classifier. This historical implementation and classifier remain pending. |
 | HiFiAdapterFilt | 1 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
@@ -2651,7 +2666,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | scater | 1 | method-overlap | Generic dimensionality-reduction methods provide partial overlap. The scater study workflow and its original patient-blocked feature selection still require qualification. |
 | sccomp | 1 | missing | No validated equivalent workflow identified in the current source inventory. |
 | scDist | 1 | missing | No validated equivalent workflow identified in the current source inventory. |
-| scE2G | 1 | missing | Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending. |
+| scE2G | 1 | native-subset-validated | Native Java and the pinned original scE2G v1.3 apply the released Multiome and scATAC power-law models to precomputed observational feature tables, including quantile calibration and the expression filter. |
 | scFates | 1 | upstream-adapter-validated | Original scFates1.2.5/SimplePPT1.1.7 CPU Euclidean principal tree, explicit retained-node or supplied observation root, and likelihood/probabilistic pseudotime on declared float64 CSV/TSV coordinates. Optional matching weights and initial nodes; native Java audits observed fitting systems/convergence/diagnostics, pruning, weighted roots, source segments/projections/milestones and complete exports. MST/RNG, fitting, probabilistic draws and NumPy sort ties execute unchanged upstream, not an independent refit. P094 reports distinct200-node UMAP and3000-node diffusion settings; tested synthetic controls do not establish its unreported edition, root, iterations or biological results. No normalization/HVG/PCA/UMAP/diffusion construction, R/GAM, GPU, full-package or whole-paper reproduction. See SCFATES_WORKFLOW.md. |
 | scrattch.hicat | 1 | upstream-adapter-validated | Project availability: the unchanged original doubletFinder function from an explicitly selected prepublication scrattch.hicat 1.0.9 source commit, with privately source-built RANN 2.6.1 and a separate independent Java strict-score selector. The Java component applies the reported score&gt;0.3 predicate to supplied values; equality retains the original row and an unavailable numeric comparison is UNKNOWN. It computes no HICAT score and adds no second family credit. Complete original score objects, literal and duplicate identifiers, conditions/errors and RNG remain intact. Dense/sparse behavior, the over-10000-real-cell sampled-PCA branch and original plotting/dimension/partial-match failures are tested without source repair. The 62 housekeeping genes describe a separate QC score, not an established doublet gene panel. The actual author commit, exact function, caller arguments, gene panel and environment remain unknown; the selected original function/profile and synthetic inputs are project choices. Later HICAT predecessor mentions do not establish additional current HICAT analyses. DESCRIPTION and LICENSE labels remain unresolved; upstream source/runtime and complete native compilation consoles stay private, while whole synthetic scientific records are retained. SKIP3 skips dependent analysis for unavailable/forbidden requirements; FAIL2 admits no complete result, including recording failure. Whole-package validity, predecessor clustering and paper reproduction remain unqualified. |
 | SEAK | 1 | native-subset-validated | Native SEAK 0.4.3 score tests for quantitative and binary phenotypes with fixed-effect covariates cover weighted linear kernels, burdens, Davies and saddle probabilities, and quantitative G2 conditioning. The original runtime also supports quantitative kinship models. Check each test’s method, convergence diagnostics and estimability. |

@@ -16,7 +16,7 @@ python3 -B tools/literature/sce2g/setup_original.py --base-python "$BASE"
 python3 -B tools/literature/sce2g/setup_original.py --check-only
 ~~~
 
-The default prefix is `~/.local/opt/omicsmatic/sce2g/1.3.0`. Its `bin/python` selects the private scikit-learn installation and its `source/` holds the original application module and the two model directories. Offline setup accepts `--wheel FILE` and `--source-cache DIR`. Use the original layout below for a local source cache or a separately restored `--reference`. The check rejects mismatched source or model bytes. [Multiome reference generations and restoration](P153-BCELL-REFERENCES.json) · [Released scATAC model](https://github.com/EngreitzLab/scE2G/tree/754ce2af985d201cf1a2e3e692aed09d233a16f1/models/scATAC_powerlaw_v3)
+The default prefix is `~/.local/opt/omicsmatic/sce2g/1.3.0`. Its `bin/python` selects the private scikit-learn installation and its `source/` holds the original application module and the two model directories. Offline setup accepts `--wheel FILE` and `--source-cache DIR`. Use the original layout below for a local source cache or a separately restored `--reference`. The check rejects mismatched source or model bytes. [Multiome reference generations and restoration](P153-BCELL-REFERENCES.json) · [scATAC reference generations and restoration](P153-ATAC-REFERENCES.json)
 
 ~~~text
 source/run_e2g_cv.py

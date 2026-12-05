@@ -54902,19 +54902,21 @@
       "pmcid": "PMC13447104",
       "doi": "10.1038/s41588-026-02695-8",
       "tool_id": "sce2g",
-      "version_reported": null,
+      "version_reported": "1.3",
       "analysis_role": "Single-cell enhancer-to-gene prediction for GWAS",
       "use_summary": "The authors trained cell-type enhancer-to-gene models using accessibility, estimated contact and, for multiome data, accessibility–expression correlation. They benchmarked predictions from 28 cell types against 15,648 fine-mapped variants for 11 traits, then interpreted 17 traits using maps from 40 cell types.",
-      "implementation_scope_note": "Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending.",
+      "implementation_scope_note": "Native Java and the pinned original scE2G v1.3 apply the released Multiome and scATAC power-law models to precomputed observational feature tables, including quantile calibration and the expression filter. Supply complete cell-type tables for calibration. Raw data processing, model training, MegaMap scoring and the separate GWAS_E2G_benchmarking v1.0 workflow remain outside the qualified operations.",
       "matched_text": "scE2G",
       "evidence_paragraph_index": 49,
       "evidence_paragraph_sha256": "7d8bbdfd28812553e78fd0e6eaa85d3dd2259cc2755e84ee375132c1928644b6",
       "evidence_section": "Methods / Training and applying scE2G",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447104/ (section: Methods / Training and applying scE2G)",
       "source_role_qualification": {
-        "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
-        "attribution": "individually reviewed primary study"
-      }
+        "record": "docs/literature/sce2g/SOURCE-ROLES.json",
+        "attribution": "reviewed primary Methods and Code availability"
+      },
+      "current_implementation_qualification": "docs/literature/sce2g/BUILD.json",
+      "reported_version_locator": "Code availability; repository tag v1.3"
     },
     {
       "pmcid": "PMC10806739",
@@ -55238,6 +55240,24 @@
       "source_role_qualification": {
         "record": "docs/literature/recurring-pipeline-roles/SOURCE-ROLES.json",
         "attribution": "individually reviewed primary study"
+      }
+    },
+    {
+      "pmcid": "PMC13447104",
+      "doi": "10.1038/s41588-026-02695-8",
+      "tool_id": "gwas-e2g-benchmarking",
+      "version_reported": "1.0",
+      "analysis_role": "Evaluation of enhancer–gene maps against fine-mapped human GWAS",
+      "use_summary": "The authors evaluated cell-type prediction maps against distal fine-mapped GWAS variants, using enrichment and recall against a common-variant background. They also evaluated credible-set gene links, including the intersection of the top two model and PoPS genes.",
+      "implementation_scope_note": "The original GWAS evaluation workflow requires a distinct integration and source-equivalent validation of its genomic overlaps, denominator choices and gene-linking results.",
+      "matched_text": "GWAS benchmarking pipeline",
+      "evidence_paragraph_index": 62,
+      "evidence_paragraph_sha256": "6455f079ea3140676328a578be7b0ae6cafee47cb4461f92cbbc660017580fa4",
+      "evidence_section": "Methods / GWAS benchmark",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447104/ (Methods, GWAS benchmark; Code availability)",
+      "source_role_qualification": {
+        "record": "docs/literature/sce2g/SOURCE-ROLES.json",
+        "attribution": "primary Methods and authors' specific software release"
       }
     }
   ]

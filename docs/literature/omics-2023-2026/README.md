@@ -1,3 +1,17 @@
+# scE2G power-law models for supplied human feature tables
+
+250 papers · 551 named tools · 291 validated families (68 native, 223 upstream) · 2,934 of 2,934 uses reviewed · 239 missing labels.
+
+Native Java and the pinned original scE2G v1.3 apply the released Multiome and scATAC power-law models to precomputed observational feature tables, including quantile calibration and the expression filter.
+
+**Warnings and required actions**
+
+Supply complete cell-type tables for calibration. Raw data processing, model training, MegaMap scoring and the separate GWAS_E2G_benchmarking v1.0 workflow remain outside the qualified operations.
+
+[Command and comparison results](../../literature/sce2g/WORKFLOW.md)
+
+---
+
 # MSstats quantitative proteomics
 
 250 papers · 550 named tools · 290 validated families (67 native, 223 upstream) · 2,933 of 2,933 uses reviewed · 239 missing labels.

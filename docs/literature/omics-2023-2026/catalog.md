@@ -1,3 +1,17 @@
+# scE2G power-law models for supplied human feature tables
+
+250 papers · 551 named tools · 291 validated families (68 native, 223 upstream) · 2,934 of 2,934 uses reviewed · 239 missing labels.
+
+Native Java and the pinned original scE2G v1.3 apply the released Multiome and scATAC power-law models to precomputed observational feature tables, including quantile calibration and the expression filter.
+
+**Warnings and required actions**
+
+Supply complete cell-type tables for calibration. Raw data processing, model training, MegaMap scoring and the separate GWAS_E2G_benchmarking v1.0 workflow remain outside the qualified operations.
+
+[Command and comparison results](../../literature/sce2g/WORKFLOW.md)
+
+---
+
 # MSstats quantitative proteomics
 
 250 papers · 550 named tools · 290 validated families (67 native, 223 upstream) · 2,933 of 2,933 uses reviewed · 239 missing labels.
@@ -5482,6 +5496,7 @@ Nature Genetics · 2026-08-03 · [DOI](https://doi.org/10.1038/s41588-026-02695-
 | Cell Ranger | Processed genomes/annotations with cellranger-arc mkref v2.0.2 and ran standard ARC pipelines to obtain multiome count matrices and fragments for public and newly generated datasets. | Methods / Collecting and preprocessing of 10x Multiome data |
 | Cicero | Benchmarked Cicero predictions after subsetting candidate pairs by peak accessibility for individual cell types. | Methods / Published predictors |
 | FIMO | Quantified the effect of a variant on a transcription-factor motif using JASPAR motifs and FIMO 5.5.9 match scores. The results show TP73 MA0861.1 aligned to reference and alternative rs7696969 sequences and report log-odds-based motif-match P values. | Methods / Applying scE2G to prioritize causal genes and cell types for GWAS loci |
+| GWAS_E2G_benchmarking | The authors evaluated cell-type prediction maps against distal fine-mapped GWAS variants, using enrichment and recall against a common-variant background. They also evaluated credible-set gene links, including the intersection of the top two model and PoPS genes. | Methods / GWAS benchmark |
 | Harmony | The authors integrated PBMC cell-type information from the Healthy Hematopoiesis scRNA-seq reference using Harmony 1.2.0 before Seurat clustering. | Methods / Cell-type annotation |
 | LDSC | Used S-LDSC to test enrichment of complex-trait heritability in predicted nonpromoter enhancers jointly with baseline annotations. | Methods / Applying scE2G to prioritize causal genes and cell types for GWAS loci |
 | MACS | Selected MACS2 2.2.9 peak regions overlapping ABC candidate elements, built/binarized ATAC count matrices and related accessibility to expression; merged cell-type peak resources for comparative predictor inputs. | Methods / Kendall correlation |
