@@ -1,0 +1,590 @@
+{
+  "jar_sha256": "64ab9ad36cf3d9c21206ffd944243d1cddb9a1e7b2d00fc529b4f0219e056b57",
+  "benchmark_archive_sha256": "e2d5967d36215770b5647386aeaabb2eca740dff47a2d63253906fe8e099e3eb",
+  "cases": {
+    "published": {
+      "dataset_no": 0,
+      "samples": 4,
+      "cell_types": 5,
+      "packaged_inference_status": "requires-convergence-review",
+      "direct_retained_draw_acceptance": 0.6152,
+      "direct_divergences": 2080,
+      "contrast_rows": 1,
+      "reference": "4",
+      "settings": {
+        "chains": 1,
+        "num_results": 20000,
+        "num_burnin": 5000,
+        "retained_draws": 15000,
+        "num_leapfrog_steps": 10,
+        "step_size": 0.01,
+        "seed": 54,
+        "num_adapt_steps": 4000,
+        "acceptance_rate": 0.5579333333333333,
+        "divergences": 2013,
+        "rhat": null
+      },
+      "target_fdr": 0.05,
+      "original_inclusion_threshold": 1.0,
+      "packaged_inclusion_threshold": 1.0,
+      "full_parameter_and_diagnostic_arrays": {
+        "posterior/sigma_d": {
+          "values": 15000,
+          "unequal_values": 15000,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 20.665731181011342
+        },
+        "posterior/b_offset": {
+          "values": 60000,
+          "unequal_values": 60000,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 4.35297059568375
+        },
+        "posterior/ind_raw": {
+          "values": 60000,
+          "unequal_values": 60000,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 4.825915170369456
+        },
+        "posterior/alpha": {
+          "values": 75000,
+          "unequal_values": 75000,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 2.5101892748016876
+        },
+        "posterior/ind": {
+          "values": 60000,
+          "unequal_values": 54115,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 1.0
+        },
+        "posterior/b_raw": {
+          "values": 60000,
+          "unequal_values": 60000,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 55.33757964743473
+        },
+        "posterior/beta": {
+          "values": 75000,
+          "unequal_values": 60000,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 1.7817111538722346
+        },
+        "posterior/concentration": {
+          "values": 300000,
+          "unequal_values": 300000,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 222.26369073106167
+        },
+        "posterior_predictive/prediction": {
+          "values": 300000,
+          "unequal_values": 300000,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 927.8426562189364
+        },
+        "sample_stats/target_log_prob": {
+          "values": 15000,
+          "unequal_values": 15000,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 20.28337629808948
+        },
+        "sample_stats/diverging": {
+          "values": 15000,
+          "unequal_values": 2885,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 1.0
+        },
+        "sample_stats/is_accepted": {
+          "values": 15000,
+          "unequal_values": 5821,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 1.0
+        },
+        "sample_stats/step_size": {
+          "values": 15000,
+          "unequal_values": 15000,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 0.008113342176545378
+        },
+        "observed_data/y": {
+          "values": 20,
+          "unequal_values": 0,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 0.0
+        }
+      },
+      "original_axes_identical": true,
+      "all_scientific_arrays_equal": false,
+      "complete_tables": {
+        "effects": {
+          "values": 35,
+          "unequal_values": 21,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 11.349008812992679,
+          "rows": 5,
+          "numeric_columns": 7,
+          "byte_identical": false,
+          "same_credible_decisions": 5
+        },
+        "intercepts": {
+          "values": 25,
+          "unequal_values": 25,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 11.349008812992679,
+          "rows": 5,
+          "numeric_columns": 5,
+          "byte_identical": false
+        }
+      },
+      "frozen_original_posterior_rescoring": {
+        "effects": {
+          "values": 35,
+          "unequal_values": 0,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 0.0
+        },
+        "intercepts": {
+          "values": 25,
+          "unequal_values": 0,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 0.0
+        }
+      },
+      "verified_artifact_hash_count": 4,
+      "versions": {
+        "scCODA": "0.1.9",
+        "tensorflow-cpu": "2.12.1",
+        "tensorflow-probability": "0.20.1",
+        "numpy": "1.23.5",
+        "pandas": "1.5.3",
+        "scipy": "1.10.1",
+        "arviz": "0.12.1",
+        "anndata": "0.8.0",
+        "patsy": "0.5.6",
+        "xarray": "2023.1.0"
+      },
+      "differences_from_released_stochastic_fit": {
+        "effects": 5,
+        "same_nonzero_decisions": 4,
+        "same_signed_decisions": 4,
+        "reported_nonzero_effects": 1,
+        "refit_nonzero_effects": 0,
+        "max_abs_final_parameter_difference": 1.2903955057741472,
+        "max_abs_inclusion_probability_difference": 0.26226666666666665,
+        "scope": "Original published stochastic fit compared with this specified seed and scCODA 0.1.9."
+      },
+      "packaged_vs_released_stochastic_fit": {
+        "decisions": 5,
+        "same_credible_decisions": 4,
+        "same_signed_decisions": 4,
+        "released_nonzero": 1,
+        "packaged_nonzero": 0,
+        "max_abs_final_parameter_difference": 1.2903955057741472
+      }
+    },
+    "factorial": {
+      "dataset_no": 100,
+      "samples": 10,
+      "cell_types": 10,
+      "packaged_inference_status": "requires-convergence-review",
+      "direct_retained_draw_acceptance": 0.4811111111111111,
+      "direct_divergences": 347,
+      "contrast_rows": 3,
+      "reference": "8",
+      "settings": {
+        "chains": 1,
+        "num_results": 1200,
+        "num_burnin": 300,
+        "retained_draws": 900,
+        "num_leapfrog_steps": 7,
+        "step_size": 0.01,
+        "seed": 71,
+        "num_adapt_steps": 240,
+        "acceptance_rate": 0.4811111111111111,
+        "divergences": 347,
+        "rhat": null
+      },
+      "target_fdr": 0.2,
+      "original_inclusion_threshold": 0.582,
+      "packaged_inclusion_threshold": 0.582,
+      "full_parameter_and_diagnostic_arrays": {
+        "posterior/sigma_d": {
+          "values": 2700,
+          "unequal_values": 0,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 0.0
+        },
+        "posterior/b_offset": {
+          "values": 24300,
+          "unequal_values": 0,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 0.0
+        },
+        "posterior/ind_raw": {
+          "values": 24300,
+          "unequal_values": 0,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 0.0
+        },
+        "posterior/alpha": {
+          "values": 9000,
+          "unequal_values": 0,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 0.0
+        },
+        "posterior/ind": {
+          "values": 24300,
+          "unequal_values": 0,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 0.0
+        },
+        "posterior/b_raw": {
+          "values": 24300,
+          "unequal_values": 0,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 0.0
+        },
+        "posterior/beta": {
+          "values": 27000,
+          "unequal_values": 0,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 0.0
+        },
+        "posterior/concentration": {
+          "values": 90000,
+          "unequal_values": 0,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 0.0
+        },
+        "posterior_predictive/prediction": {
+          "values": 90000,
+          "unequal_values": 0,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 0.0
+        },
+        "sample_stats/target_log_prob": {
+          "values": 900,
+          "unequal_values": 0,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 0.0
+        },
+        "sample_stats/diverging": {
+          "values": 900,
+          "unequal_values": 0,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 0.0
+        },
+        "sample_stats/is_accepted": {
+          "values": 900,
+          "unequal_values": 0,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 0.0
+        },
+        "sample_stats/step_size": {
+          "values": 900,
+          "unequal_values": 0,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 0.0
+        },
+        "observed_data/y": {
+          "values": 100,
+          "unequal_values": 0,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 0.0
+        }
+      },
+      "original_axes_identical": true,
+      "all_scientific_arrays_equal": true,
+      "complete_tables": {
+        "effects": {
+          "values": 210,
+          "unequal_values": 0,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 0.0,
+          "rows": 30,
+          "numeric_columns": 7,
+          "byte_identical": true,
+          "same_credible_decisions": 30
+        },
+        "intercepts": {
+          "values": 50,
+          "unequal_values": 0,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 0.0,
+          "rows": 10,
+          "numeric_columns": 5,
+          "byte_identical": true
+        }
+      },
+      "frozen_original_posterior_rescoring": {
+        "effects": {
+          "values": 210,
+          "unequal_values": 0,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 0.0
+        },
+        "intercepts": {
+          "values": 50,
+          "unequal_values": 0,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 0.0
+        }
+      },
+      "verified_artifact_hash_count": 4,
+      "versions": {
+        "scCODA": "0.1.9",
+        "tensorflow-cpu": "2.12.1",
+        "tensorflow-probability": "0.20.1",
+        "numpy": "1.23.5",
+        "pandas": "1.5.3",
+        "scipy": "1.10.1",
+        "arviz": "0.12.1",
+        "anndata": "0.8.0",
+        "patsy": "0.5.6",
+        "xarray": "2023.1.0"
+      },
+      "differences_from_released_stochastic_fit": null
+    },
+    "fixed-step": {
+      "dataset_no": 0,
+      "samples": 4,
+      "cell_types": 5,
+      "packaged_inference_status": "requires-convergence-review",
+      "direct_retained_draw_acceptance": 0.991,
+      "direct_divergences": 18,
+      "contrast_rows": 1,
+      "reference": "4",
+      "settings": {
+        "chains": 1,
+        "num_results": 2500,
+        "num_burnin": 500,
+        "retained_draws": 2000,
+        "num_leapfrog_steps": 10,
+        "step_size": 0.002,
+        "seed": 54,
+        "num_adapt_steps": 0,
+        "acceptance_rate": 0.991,
+        "divergences": 18,
+        "rhat": null
+      },
+      "target_fdr": 0.05,
+      "original_inclusion_threshold": 1.0,
+      "packaged_inclusion_threshold": 1.0,
+      "full_parameter_and_diagnostic_arrays": {
+        "posterior/sigma_d": {
+          "values": 2000,
+          "unequal_values": 2000,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 0.0090802317981164
+        },
+        "posterior/b_offset": {
+          "values": 8000,
+          "unequal_values": 8000,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 0.08132248980359436
+        },
+        "posterior/ind_raw": {
+          "values": 8000,
+          "unequal_values": 8000,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 0.09650493075920276
+        },
+        "posterior/alpha": {
+          "values": 10000,
+          "unequal_values": 10000,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 0.048222394963272575
+        },
+        "posterior/ind": {
+          "values": 8000,
+          "unequal_values": 7374,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 0.7260057087404536
+        },
+        "posterior/b_raw": {
+          "values": 8000,
+          "unequal_values": 8000,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 0.06035720589321991
+        },
+        "posterior/beta": {
+          "values": 10000,
+          "unequal_values": 8000,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 1.469443783682332
+        },
+        "posterior/concentration": {
+          "values": 40000,
+          "unequal_values": 40000,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 3.997634324989392
+        },
+        "posterior_predictive/prediction": {
+          "values": 40000,
+          "unequal_values": 40000,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 1571.4444057283279
+        },
+        "sample_stats/target_log_prob": {
+          "values": 2000,
+          "unequal_values": 2000,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 1.587077098863233
+        },
+        "sample_stats/diverging": {
+          "values": 2000,
+          "unequal_values": 2,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 1.0
+        },
+        "sample_stats/is_accepted": {
+          "values": 2000,
+          "unequal_values": 2,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 1.0
+        },
+        "sample_stats/step_size": {
+          "values": 2000,
+          "unequal_values": 0,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 0.0
+        },
+        "observed_data/y": {
+          "values": 20,
+          "unequal_values": 0,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 0.0
+        }
+      },
+      "original_axes_identical": true,
+      "all_scientific_arrays_equal": false,
+      "complete_tables": {
+        "effects": {
+          "values": 35,
+          "unequal_values": 18,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 14.041925286934656,
+          "rows": 5,
+          "numeric_columns": 7,
+          "byte_identical": false,
+          "same_credible_decisions": 5
+        },
+        "intercepts": {
+          "values": 25,
+          "unequal_values": 24,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 14.041925286934656,
+          "rows": 5,
+          "numeric_columns": 5,
+          "byte_identical": false
+        }
+      },
+      "frozen_original_posterior_rescoring": {
+        "effects": {
+          "values": 35,
+          "unequal_values": 0,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 0.0
+        },
+        "intercepts": {
+          "values": 25,
+          "unequal_values": 0,
+          "nonfinite_pattern_differences": 0,
+          "max_abs_finite_difference": 0.0
+        }
+      },
+      "verified_artifact_hash_count": 4,
+      "versions": {
+        "scCODA": "0.1.9",
+        "tensorflow-cpu": "2.12.1",
+        "tensorflow-probability": "0.20.1",
+        "numpy": "1.23.5",
+        "pandas": "1.5.3",
+        "scipy": "1.10.1",
+        "arviz": "0.12.1",
+        "anndata": "0.8.0",
+        "patsy": "0.5.6",
+        "xarray": "2023.1.0"
+      },
+      "differences_from_released_stochastic_fit": null
+    }
+  },
+  "fixed_seed_original_repeat": {
+    "pythonhashseed": 0,
+    "python_numpy_tensorflow_seed": 71,
+    "cpu_threads": 1,
+    "source_arguments": {
+      "samples": 1200,
+      "burnin": 300,
+      "leapfrog": 7,
+      "fdr": 0.2
+    },
+    "reference_and_formula": "automatic; Condition * Batch",
+    "posterior_comparison": {
+      "sigma_d": {
+        "values": 2700,
+        "unequal_values": 2700,
+        "nonfinite_pattern_differences": 0,
+        "max_abs_finite_difference": 0.9025389246142483
+      },
+      "b_offset": {
+        "values": 24300,
+        "unequal_values": 24300,
+        "nonfinite_pattern_differences": 0,
+        "max_abs_finite_difference": 2.4229180982888363
+      },
+      "ind_raw": {
+        "values": 24300,
+        "unequal_values": 24300,
+        "nonfinite_pattern_differences": 0,
+        "max_abs_finite_difference": 2.882439639177581
+      },
+      "alpha": {
+        "values": 9000,
+        "unequal_values": 9000,
+        "nonfinite_pattern_differences": 0,
+        "max_abs_finite_difference": 0.6320912194985855
+      },
+      "ind": {
+        "values": 24300,
+        "unequal_values": 21627,
+        "nonfinite_pattern_differences": 0,
+        "max_abs_finite_difference": 1.0
+      },
+      "b_raw": {
+        "values": 24300,
+        "unequal_values": 24300,
+        "nonfinite_pattern_differences": 0,
+        "max_abs_finite_difference": 2.534712944363782
+      },
+      "beta": {
+        "values": 27000,
+        "unequal_values": 24300,
+        "nonfinite_pattern_differences": 0,
+        "max_abs_finite_difference": 0.6579702399935385
+      },
+      "concentration": {
+        "values": 90000,
+        "unequal_values": 90000,
+        "nonfinite_pattern_differences": 0,
+        "max_abs_finite_difference": 30.99204084692535
+      }
+    },
+    "all_scientific_parameters_identical": false,
+    "interpretation": "The original passes no explicit seed into TFP sample_chain; reproduce the analysis settings and compare Monte Carlo variation."
+  },
+  "short_controls": {
+    "direct_retained_draws": [
+      1,
+      2,
+      3
+    ],
+    "direct_output_sets_present": true,
+    "packaged_retained_draws": 1,
+    "fdr": 1,
+    "explicit_reference_absence_threshold": 0,
+    "short_draw_and_nonfinite_warnings": true,
+    "original_undefined_statistics_retained": true
+  },
+  "tested_source_version": "0.1.9"
+}
