@@ -1,3 +1,17 @@
+# Sample-level cell composition with scCODA
+
+250 papers · 506 named tools · 284 validated families (61 native, 223 upstream) · 2,829 of 2,871 observations reviewed · 42 pending · 201 missing labels.
+
+Fit scCODA 0.1.9 models to sample-by-cell-type counts with the original CPU HMC runtime. Native Java aggregates cell annotations and recalculates posterior inclusion, credible effects, expected counts and fold changes at a chosen expected FDR.
+
+**Warnings and required actions**
+
+Use the pinned runtime for HMC fits. Inspect reference cell type, model design, divergences and posterior uncertainty. CIBERSORTx bulk deconvolution in P046 and P148 remains pending.
+
+[Command and comparison results](../../literature/sccoda/WORKFLOW.md)
+
+---
+
 # Donor clustering and cross-well matching with Souporcell
 
 250 papers · 506 named tools · 283 validated families (61 native, 222 upstream) · 2,827 of 2,871 observations reviewed · 44 pending · 202 missing labels.

@@ -3863,7 +3863,10 @@
       "tool_id": "sccoda",
       "evidence_paragraph_sha256": "00f756f3938c6e375d58bf4d3b45de3442e1cbe876f51f93af14040144ce8bb6",
       "use_summary": "Used scCODA for differential cell-composition analysis.",
-      "implementation_scope_note": "Composition inference is separate from expression normalization and scDist."
+      "implementation_scope_note": "The released script fits two separate Condition contrasts and leaves the reference cell type at its default. The authors' explicit reference examples are comments. The random seed is unreported.",
+      "reported_software_name": "scCODA",
+      "current_source_role_qualification": "docs/literature/sccoda/SOURCE-ROLES.json",
+      "current_implementation_qualification": "docs/literature/sccoda/FIT-PACKAGED.json"
     },
     {
       "pmcid": "PMC11631765",
@@ -53224,7 +53227,7 @@
       "tool_id": "sccoda",
       "analysis_role": "Test changes in cellular composition in dup15q brain",
       "use_summary": "The authors used scCODA's Bayesian hierarchical model to test differences in relative cell-type abundance in human postmortem brain single-nucleus data. Separate Seurat and clusterProfiler analyses addressed expression and enrichment.",
-      "implementation_scope_note": "Original composition-model fitting remains pending. The study methods leave the release, reference cell type, covariate model and effect-selection threshold unspecified.",
+      "implementation_scope_note": "Public donor counts support a new analysis. The authors leave the software release, formula, covariate baseline, reference cell type, sampling seed and effect-selection cutoff unspecified.",
       "evidence_paragraph_sha256": "f39e9bcce0d5e22ab87bb7dcdbc660eb29d8dc07f72ae35f38a791634d0fa24d",
       "evidence_paragraph_index": 9,
       "evidence_section": "Material and methods / Bioinformatics analysis",
@@ -53236,6 +53239,49 @@
       },
       "evidence_source_kind": "primary-jats",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339625/ (section: Material and methods / Bioinformatics analysis)",
+      "version_reported": null,
+      "reported_software_name": "scCODA",
+      "current_source_role_qualification": "docs/literature/sccoda/SOURCE-ROLES.json",
+      "current_implementation_qualification": "docs/literature/sccoda/FIT-PACKAGED.json"
+    },
+    {
+      "pmcid": "PMC13668669",
+      "doi": "10.1038/s41586-026-10987-6",
+      "tool_id": "cibersort",
+      "analysis_role": "Estimate cell fractions in developing human cortex bulk RNA libraries",
+      "use_summary": "The authors used CIBERSORTx to estimate relative cell fractions in bulk vRG, oRG, OPC and MG libraries. They used matching single-cell RNA data for the reference, B-mode batch correction and 100 permutations.",
+      "implementation_scope_note": "CIBERSORTx bulk deconvolution with a study-specific cell-type reference remains pending.",
+      "evidence_paragraph_sha256": "58acc092b4933e627eba280afd038a734bed7fa369528a88e11d1506426a287c",
+      "evidence_paragraph_index": 31,
+      "evidence_section": "Methods / Characterizing bulk RNA-seq with scRNA-seq",
+      "matched_text": "CIBERSORTx",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/sccoda/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      },
+      "reported_software_name": "CIBERSORTx",
+      "current_source_role_qualification": "docs/literature/sccoda/SOURCE-ROLES.json",
+      "version_reported": null
+    },
+    {
+      "pmcid": "PMC13553305",
+      "doi": "10.1038/s41588-026-02692-x",
+      "tool_id": "cibersort",
+      "analysis_role": "Estimate immune-cell composition of bulk human colorectal tumors",
+      "use_summary": "The authors used CIBERSORTx with the LM22 reference to infer 22 immune-cell fractions from colorectal tumor RNA. They ran B-mode, disabled quantile normalization and retained samples with a CIBERSORTx P value below 0.05.",
+      "implementation_scope_note": "CIBERSORTx LM22 bulk deconvolution remains pending. The P-value cutoff filters samples for downstream analysis.",
+      "evidence_paragraph_sha256": "cd4db2337f153208bd76565d1eba42b65bc4de3ab859cc198d12dcb5fc9c5dc8",
+      "evidence_paragraph_index": 58,
+      "evidence_section": "Methods / Decomposition of tumor immune environments",
+      "matched_text": "CIBERSORTx",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/sccoda/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      },
+      "reported_software_name": "CIBERSORTx",
+      "current_source_role_qualification": "docs/literature/sccoda/SOURCE-ROLES.json",
       "version_reported": null
     }
   ]

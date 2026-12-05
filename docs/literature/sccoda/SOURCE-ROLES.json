@@ -1,0 +1,142 @@
+{
+  "checked_papers": 250,
+  "full_cohort_census": {
+    "sccoda": "(?<![a-z0-9_])sc[-_ ]?coda(?![a-z0-9_])",
+    "cibersort": "(?<![a-z0-9_])ciber[-_ ]?sort(?:[-_ ]?x)?(?![a-z0-9_])"
+  },
+  "roles": {
+    "sccoda": {
+      "P046": {
+        "doi": "10.1038/s41586-026-10987-6",
+        "pmcid": "PMC13668669",
+        "xml_sha256": "06059f0f86607700494cb0b2477f8a9c03605b8c2089576e3b913baac4036be2",
+        "review_disposition": "direct",
+        "version_reported": "0.1.9",
+        "primary": {
+          "paragraph_index": 48,
+          "section": "Methods / scRNA-seq analysis of oRG",
+          "matched_text": "scCODA",
+          "paragraph_sha256": "00f756f3938c6e375d58bf4d3b45de3442e1cbe876f51f93af14040144ce8bb6"
+        },
+        "named_paragraphs": [
+          {
+            "paragraph_index": 48,
+            "section": "Methods / scRNA-seq analysis of oRG",
+            "matched_text": "scCODA",
+            "paragraph_sha256": "00f756f3938c6e375d58bf4d3b45de3442e1cbe876f51f93af14040144ce8bb6"
+          }
+        ],
+        "use_summary": "Used scCODA for differential cell-composition analysis.",
+        "reported_name": "scCODA",
+        "paper_code": "https://github.com/enrach21/3D-Epigenome-of-Glial-Cell-Types-in-Developing-Human-Cortex-Scripts/blob/353b9a93ec420b20c7cf2e2f3949e36759a3af04/Fig3/scRNA-seq/scCODA.py#L60-L78",
+        "inputs": "Supplementary Table 7, Tab7_5 counts and Tab7_3 cell labels",
+        "role": "Detect changes in cell-type distributions",
+        "scope": "The released script fits two separate Condition contrasts and leaves the reference cell type at its default. The authors' explicit reference examples are comments. The random seed is unreported."
+      },
+      "P225": {
+        "doi": "10.1016/j.ajhg.2024.07.002",
+        "pmcid": "PMC11339625",
+        "xml_sha256": "f4c7cb7cfd0297a8b747f96b56b034512cdcfc8203327f8da0cf4653c2f3c347",
+        "review_disposition": "direct",
+        "version_reported": null,
+        "primary": {
+          "paragraph_index": 9,
+          "section": "Material and methods / Bioinformatics analysis",
+          "matched_text": "scCODA",
+          "paragraph_sha256": "f39e9bcce0d5e22ab87bb7dcdbc660eb29d8dc07f72ae35f38a791634d0fa24d"
+        },
+        "named_paragraphs": [
+          {
+            "paragraph_index": 9,
+            "section": "Material and methods / Bioinformatics analysis",
+            "matched_text": "scCODA",
+            "paragraph_sha256": "f39e9bcce0d5e22ab87bb7dcdbc660eb29d8dc07f72ae35f38a791634d0fa24d"
+          }
+        ],
+        "use_summary": "The authors used scCODA's Bayesian hierarchical model to test differences in relative cell-type abundance in human postmortem brain single-nucleus data. Separate Seurat and clusterProfiler analyses addressed expression and enrichment.",
+        "reported_name": "scCODA",
+        "inputs": "Table 3 donor counts by cell type, Table 1 diagnoses and Table 2 independent group totals",
+        "role": "Test changes in cellular composition in dup15q brain",
+        "scope": "Public donor counts support a new analysis. The authors leave the software release, formula, covariate baseline, reference cell type, sampling seed and effect-selection cutoff unspecified."
+      }
+    },
+    "cibersort": {
+      "P046": {
+        "doi": "10.1038/s41586-026-10987-6",
+        "pmcid": "PMC13668669",
+        "xml_sha256": "06059f0f86607700494cb0b2477f8a9c03605b8c2089576e3b913baac4036be2",
+        "review_disposition": "direct",
+        "version_reported": null,
+        "primary": {
+          "paragraph_index": 31,
+          "section": "Methods / Characterizing bulk RNA-seq with scRNA-seq",
+          "matched_text": "CIBERSORTx",
+          "paragraph_sha256": "58acc092b4933e627eba280afd038a734bed7fa369528a88e11d1506426a287c"
+        },
+        "named_paragraphs": [
+          {
+            "paragraph_index": 31,
+            "section": "Methods / Characterizing bulk RNA-seq with scRNA-seq",
+            "matched_text": "CIBERSORTx",
+            "paragraph_sha256": "58acc092b4933e627eba280afd038a734bed7fa369528a88e11d1506426a287c"
+          },
+          {
+            "paragraph_index": 74,
+            "section": "Data availability",
+            "matched_text": "CIBERSORTx",
+            "paragraph_sha256": "9999998ff99025744f0cc524d471626000eec8e70c84733bf2e65e46544e9e59"
+          },
+          {
+            "paragraph_index": 80,
+            "section": "Associated Data / Data Availability Statement",
+            "matched_text": "CIBERSORTx",
+            "paragraph_sha256": "9999998ff99025744f0cc524d471626000eec8e70c84733bf2e65e46544e9e59"
+          }
+        ],
+        "use_summary": "The authors used CIBERSORTx to estimate relative cell fractions in bulk vRG, oRG, OPC and MG libraries. They used matching single-cell RNA data for the reference, B-mode batch correction and 100 permutations.",
+        "reported_name": "CIBERSORTx",
+        "inputs": "Bulk developing cortex RNA libraries quantified with RSEM and tximport, matched single-cell RNA-seq reference",
+        "role": "Estimate cell fractions in developing human cortex bulk RNA libraries",
+        "scope": "CIBERSORTx bulk deconvolution with a study-specific cell-type reference remains pending."
+      },
+      "P148": {
+        "doi": "10.1038/s41588-026-02692-x",
+        "pmcid": "PMC13553305",
+        "xml_sha256": "3e088144a4ff911be8ee86605fa795c24a7aa68fc0c04533d55ea445706bc287",
+        "review_disposition": "direct",
+        "version_reported": null,
+        "primary": {
+          "paragraph_index": 58,
+          "section": "Methods / Decomposition of tumor immune environments",
+          "matched_text": "CIBERSORTx",
+          "paragraph_sha256": "cd4db2337f153208bd76565d1eba42b65bc4de3ab859cc198d12dcb5fc9c5dc8"
+        },
+        "named_paragraphs": [
+          {
+            "paragraph_index": 22,
+            "section": "Results / Immune environment in colibactin-associated CRC",
+            "matched_text": "CIBERSORTx",
+            "paragraph_sha256": "d9faad648f56ff96af02d85c6c362e96ded9e2e5780388a6b5b8723bfb053ec4"
+          },
+          {
+            "paragraph_index": 31,
+            "section": "Discussion",
+            "matched_text": "CIBERSORTx",
+            "paragraph_sha256": "7cb7c3d2eadf74b956d29dae38e325482ecc8477a0fa816e8a138ab7b0ab3023"
+          },
+          {
+            "paragraph_index": 58,
+            "section": "Methods / Decomposition of tumor immune environments",
+            "matched_text": "CIBERSORTx",
+            "paragraph_sha256": "cd4db2337f153208bd76565d1eba42b65bc4de3ab859cc198d12dcb5fc9c5dc8"
+          }
+        ],
+        "use_summary": "The authors used CIBERSORTx with the LM22 reference to infer 22 immune-cell fractions from colorectal tumor RNA. They ran B-mode, disabled quantile normalization and retained samples with a CIBERSORTx P value below 0.05.",
+        "reported_name": "CIBERSORTx",
+        "inputs": "GENCODE v43lift37 bulk human colorectal tumor expression and LM22 immune-cell signature matrix",
+        "role": "Estimate immune-cell composition of bulk human colorectal tumors",
+        "scope": "CIBERSORTx LM22 bulk deconvolution remains pending. The P-value cutoff filters samples for downstream analysis."
+      }
+    }
+  }
+}

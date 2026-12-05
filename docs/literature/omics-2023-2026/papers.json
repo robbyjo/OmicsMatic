@@ -19739,18 +19739,26 @@
       {
         "tool_id": "cibersort",
         "tool": "CIBERSORT",
-        "analysis_role": "Cell-type deconvolution",
+        "analysis_role": "Estimate cell fractions in developing human cortex bulk RNA libraries",
         "evidence_section": "Methods / Characterizing bulk RNA-seq with scRNA-seq",
         "evidence_paragraph_index": 31,
         "matched_text": "CIBERSORTx",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "58acc092b4933e627eba280afd038a734bed7fa369528a88e11d1506426a287c",
-        "use_summary": "Cell-type deconvolution.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668669/ (section: Methods / Characterizing bulk RNA-seq with scRNA-seq)"
+        "use_summary": "The authors used CIBERSORTx to estimate relative cell fractions in bulk vRG, oRG, OPC and MG libraries. They used matching single-cell RNA data for the reference, B-mode batch correction and 100 permutations.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668669/ (section: Methods / Characterizing bulk RNA-seq with scRNA-seq)",
+        "implementation_scope_note": "CIBERSORTx bulk deconvolution with a study-specific cell-type reference remains pending.",
+        "source_role_qualification": {
+          "record": "docs/literature/sccoda/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        },
+        "reported_software_name": "CIBERSORTx",
+        "current_source_role_qualification": "docs/literature/sccoda/SOURCE-ROLES.json",
+        "version_reported": null
       },
       {
         "tool_id": "cytoscape",
@@ -20257,7 +20265,10 @@
         "evidence_paragraph_sha256": "00f756f3938c6e375d58bf4d3b45de3442e1cbe876f51f93af14040144ce8bb6",
         "use_summary": "Used scCODA for differential cell-composition analysis.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668669/ (section: Methods / scRNA-seq analysis of oRG)",
-        "implementation_scope_note": "Composition inference is separate from expression normalization and scDist."
+        "implementation_scope_note": "The released script fits two separate Condition contrasts and leaves the reference cell type at its default. The authors' explicit reference examples are comments. The random seed is unreported.",
+        "reported_software_name": "scCODA",
+        "current_source_role_qualification": "docs/literature/sccoda/SOURCE-ROLES.json",
+        "current_implementation_qualification": "docs/literature/sccoda/FIT-PACKAGED.json"
       },
       {
         "tool_id": "scdblfinder",
@@ -64662,18 +64673,26 @@
       {
         "tool_id": "cibersort",
         "tool": "CIBERSORT",
-        "analysis_role": "Cell-type deconvolution",
+        "analysis_role": "Estimate immune-cell composition of bulk human colorectal tumors",
         "evidence_section": "Methods / Decomposition of tumor immune environments",
         "evidence_paragraph_index": 58,
         "matched_text": "CIBERSORTx",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "cd4db2337f153208bd76565d1eba42b65bc4de3ab859cc198d12dcb5fc9c5dc8",
-        "use_summary": "Cell-type deconvolution.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553305/ (section: Methods / Decomposition of tumor immune environments)"
+        "use_summary": "The authors used CIBERSORTx with the LM22 reference to infer 22 immune-cell fractions from colorectal tumor RNA. They ran B-mode, disabled quantile normalization and retained samples with a CIBERSORTx P value below 0.05.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553305/ (section: Methods / Decomposition of tumor immune environments)",
+        "implementation_scope_note": "CIBERSORTx LM22 bulk deconvolution remains pending. The P-value cutoff filters samples for downstream analysis.",
+        "source_role_qualification": {
+          "record": "docs/literature/sccoda/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        },
+        "reported_software_name": "CIBERSORTx",
+        "current_source_role_qualification": "docs/literature/sccoda/SOURCE-ROLES.json",
+        "version_reported": null
       },
       {
         "tool_id": "cutadapt",
@@ -94064,13 +94083,16 @@
         "evidence_paragraph_sha256": "f39e9bcce0d5e22ab87bb7dcdbc660eb29d8dc07f72ae35f38a791634d0fa24d",
         "use_summary": "The authors used scCODA's Bayesian hierarchical model to test differences in relative cell-type abundance in human postmortem brain single-nucleus data. Separate Seurat and clusterProfiler analyses addressed expression and enrichment.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339625/ (section: Material and methods / Bioinformatics analysis)",
-        "implementation_scope_note": "Original composition-model fitting remains pending. The study methods leave the release, reference cell type, covariate model and effect-selection threshold unspecified.",
+        "implementation_scope_note": "Public donor counts support a new analysis. The authors leave the software release, formula, covariate baseline, reference cell type, sampling seed and effect-selection cutoff unspecified.",
         "source_role_qualification": {
           "record": "docs/literature/cellex/SOURCE-ROLES.json",
           "attribution": "study methods"
         },
         "evidence_source_kind": "primary-jats",
-        "version_reported": null
+        "version_reported": null,
+        "reported_software_name": "scCODA",
+        "current_source_role_qualification": "docs/literature/sccoda/SOURCE-ROLES.json",
+        "current_implementation_qualification": "docs/literature/sccoda/FIT-PACKAGED.json"
       },
       {
         "tool_id": "scds",

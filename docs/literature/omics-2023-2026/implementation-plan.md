@@ -1,3 +1,17 @@
+# Sample-level cell composition with scCODA
+
+250 papers · 506 named tools · 284 validated families (61 native, 223 upstream) · 2,829 of 2,871 observations reviewed · 42 pending · 201 missing labels.
+
+Fit scCODA 0.1.9 models to sample-by-cell-type counts with the original CPU HMC runtime. Native Java aggregates cell annotations and recalculates posterior inclusion, credible effects, expected counts and fold changes at a chosen expected FDR.
+
+**Warnings and required actions**
+
+Use the pinned runtime for HMC fits. Inspect reference cell type, model design, divergences and posterior uncertainty. CIBERSORTx bulk deconvolution in P046 and P148 remains pending.
+
+[Command and comparison results](../../literature/sccoda/WORKFLOW.md)
+
+---
+
 # Donor clustering and cross-well matching with Souporcell
 
 250 papers · 506 named tools · 283 validated families (61 native, 222 upstream) · 2,827 of 2,871 observations reviewed · 44 pending · 202 missing labels.
@@ -2296,8 +2310,8 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | inferCNV | 2 | upstream-adapter-validated | Original inferCNV 1.3.3 and 1.14.2 expression-derived copy-number profiles from annotated gene-by-cell counts, including named-reference and all-cell baselines, six-state HMM calls and version-compatible Bayesian filtering. |
 | SnapATAC2 | 2 | missing | SnapATAC2 preprocessing and iterative clustering remain pending. Original SnapATAC2 preprocessing remains pending. The paper identifies the release and the two QC thresholds. Its annotation stage uses a separate tool. |
 | Cicero | 2 | upstream-adapter-validated | Separate development original Cicero-Monocle3 1.3.9 co-accessibility workflow from explicit raw counts, prepared coordinates and genome lengths: aggregation, distance calibration, complete glasso models/connections and native axes/counts/nearest/covariance/penalty/reconciliation audits. Java-only supplied-prediction reuse applies explicit coordinate/overlap/endpoint choices and accessibility membership without a gene-expression filter or score repair. Original NA, window dispositions and WI asymmetry remain visible. No historical paper environment, author-specific shuffle/filter direction, TSS annotation, CCAN, gene activity or biological calibration is inferred. Read CICERO_COACCESSIBILITY_DEVELOPMENT.md and CICERO_PREDICTION_SUBSET_DEVELOPMENT.md. |
-| CIBERSORT | 2 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
-| scCODA | 2 | missing | The original Bayesian compositional model remains pending. Original composition-model fitting remains pending. The study methods leave the release, reference cell type, covariate model and effect-selection threshold unspecified. |
+| CIBERSORT | 2 | missing | Two studies used CIBERSORTx for human bulk RNA deconvolution. P046 used a matched cortex single-cell reference. P148 used the LM22 immune-cell signature. CIBERSORTx execution remains pending. |
+| scCODA | 2 | upstream-adapter-validated | Fit scCODA 0.1.9 models to sample-by-cell-type counts with the original CPU HMC runtime. Native Java aggregates cell annotations and recalculates posterior inclusion, credible effects, expected counts and fold changes at a chosen expected FDR. |
 | cemba-data / YAP | 2 | missing | Individually identified in primary Methods during completeness review; scientific role, resource-only use and runtime requirements must be checked per paper; integration pending. |
 | scHiCluster | 2 | missing | Individually identified in primary Methods during completeness review; scientific role, resource-only use and runtime requirements must be checked per paper; integration pending. |
 | RCTD | 2 | upstream-adapter-validated | Original spacexr 2.2.1 full-mode spatial cell-type weights and doublet-mode fitting, including classification, rejection and filtering. Accepts original RDS objects or labeled raw counts in TSV and Matrix Market formats. |

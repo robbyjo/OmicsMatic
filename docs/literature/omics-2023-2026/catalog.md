@@ -1,3 +1,17 @@
+# Sample-level cell composition with scCODA
+
+250 papers · 506 named tools · 284 validated families (61 native, 223 upstream) · 2,829 of 2,871 observations reviewed · 42 pending · 201 missing labels.
+
+Fit scCODA 0.1.9 models to sample-by-cell-type counts with the original CPU HMC runtime. Native Java aggregates cell annotations and recalculates posterior inclusion, credible effects, expected counts and fold changes at a chosen expected FDR.
+
+**Warnings and required actions**
+
+Use the pinned runtime for HMC fits. Inspect reference cell type, model design, divergences and posterior uncertainty. CIBERSORTx bulk deconvolution in P046 and P148 remains pending.
+
+[Command and comparison results](../../literature/sccoda/WORKFLOW.md)
+
+---
+
 # Donor clustering and cross-well matching with Souporcell
 
 250 papers · 506 named tools · 283 validated families (61 native, 222 upstream) · 2,827 of 2,871 observations reviewed · 44 pending · 202 missing labels.
@@ -2946,7 +2960,7 @@ Nature · 2026-09-02 · [DOI](https://doi.org/10.1038/s41586-026-10987-6) · [Pr
 | BWA | BWA-MEM aligned raw PLAC-seq reads to hg38 before MAPS contact analysis and alignment-quality filtering. | Methods / PLAC-seq library creation and analysis |
 | CellBender | Removed ambient RNA from pooled gel bead-in-emulsions with CellBender 0.3.2 remove-background before downstream oRG scRNA-seq analysis. | Methods / scRNA-seq analysis of oRG |
 | Cell Ranger | Used Cell Ranger v9.0.1 multi for cell-barcode calling, read alignment and quality assessment with a custom GRCh38 GENCODE32/Ensembl98 reference containing eGFP. | Methods / scRNA-seq analysis of oRG |
-| CIBERSORT | Cell-type deconvolution. | Methods / Characterizing bulk RNA-seq with scRNA-seq |
+| CIBERSORT | The authors used CIBERSORTx to estimate relative cell fractions in bulk vRG, oRG, OPC and MG libraries. They used matching single-cell RNA data for the reference, B-mode batch correction and 100 permutations. | Methods / Characterizing bulk RNA-seq with scRNA-seq |
 | Cytoscape | The authors used cell-type-specific footprint predictions and mapped target genes for each transcription factor. They displayed each factor's network in Cytoscape, restricting the display to differentially expressed genes. | Methods / TOBIAS footprinting analysis and network analysis |
 | deepTools | Used deepTools3.5.1 multiBamSummary to summarize reads in a merged peak universe across four ATAC-seq cell types, then clustered samples using Spearman correlations. | Methods / ATAC-seq library creation and analysis |
 | DESeq2 | Used DESeq2 for multifactor RNA-seq differential expression accounting for genotype and individual, and regularized-log transformation for clustering. Separately used DiffBind 3.4.11 with DESeq2 for differential accessibility at FDR<0.01. | Methods / RNA-seq library creation and analysis |
@@ -5022,7 +5036,7 @@ Nature Genetics · 2026-08-10 · [DOI](https://doi.org/10.1038/s41588-026-02692-
 | --- | --- | --- |
 | Bowtie 2 | Identified sequencing-control reads with a fast-local reference alignment and removed them before downstream processing. | Methods / Metagenomic sequencing quality control and taxonomic profiling |
 | BWA | BWA-MEM mapped paired-end reads to GRCh37 before somatic mutation analysis. | Methods / Mutation calling |
-| CIBERSORT | Cell-type deconvolution. | Methods / Decomposition of tumor immune environments |
+| CIBERSORT | The authors used CIBERSORTx with the LM22 reference to infer 22 immune-cell fractions from colorectal tumor RNA. They ran B-mode, disabled quantile normalization and retained samples with a CIBERSORTx P value below 0.05. | Methods / Decomposition of tumor immune environments |
 | Cutadapt | Cutadapt 1.9.1 removed adapter and primer sequence from paired metagenomic reads and trimmed low-quality 3′ ends. The authors discarded trimmed reads shorter than 50 bases before taxonomic profiling. | Methods / Metagenomic sequencing quality control and taxonomic profiling |
 | dndscv | Used dNdScv alongside activation-bias and inactivation-bias methods to find significantly mutated genes, admitting a gene if any method yielded q<0.1. | Methods / Significantly mutated gene analysis |
 | HTSeq | Used HTSeq to quantify gene-level read counts against a UCSC human transcriptome reference after STAR alignment to GRCh37/hg19. Described strand-aware FPKM calculation and Wilcoxon differential testing separately. | Methods / Transcriptome sequencing (RNA-seq) |

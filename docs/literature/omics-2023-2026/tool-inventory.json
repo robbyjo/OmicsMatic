@@ -36406,7 +36406,7 @@
     "role": "Cell-type deconvolution",
     "current_coverage": "missing",
     "existing_source": null,
-    "coverage_note": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
+    "coverage_note": "Two studies used CIBERSORTx for human bulk RNA deconvolution. P046 used a matched cortex single-cell reference. P148 used the LM22 immune-cell signature. CIBERSORTx execution remains pending.",
     "paper_count": 2,
     "papers": [
       "P046",
@@ -36414,29 +36414,48 @@
     ],
     "implementation_status": "missing",
     "implementation_source": null,
-    "implementation_scope": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_scope": "Two studies used CIBERSORTx for human bulk RNA deconvolution. P046 used a matched cortex single-cell reference. P148 used the LM22 immune-cell signature. CIBERSORTx execution remains pending.",
+    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
+    "current_documentation": "docs/literature/sccoda/STUDY-ROLES.md",
+    "source_role_qualification": "docs/literature/sccoda/SOURCE-ROLES.json",
+    "source_roles_reviewed": 2
   },
   {
     "id": "sccoda",
     "name": "scCODA",
     "pattern": "(?<![A-Za-z0-9_])(?:scCODA)(?![A-Za-z0-9_])",
     "role": "Compositional single-cell abundance analysis",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The original Bayesian compositional model remains pending. Original composition-model fitting remains pending. The study methods leave the release, reference cell type, covariate model and effect-selection threshold unspecified.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/SccodaCli.java",
+    "coverage_note": "Fit scCODA 0.1.9 models to sample-by-cell-type counts with the original CPU HMC runtime. Native Java aggregates cell annotations and recalculates posterior inclusion, credible effects, expected counts and fold changes at a chosen expected FDR.",
     "paper_count": 2,
     "papers": [
       "P046",
       "P225"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The original Bayesian compositional model remains pending. Original composition-model fitting remains pending. The study methods leave the release, reference cell type, covariate model and effect-selection threshold unspecified.",
-    "validation_note": "The original Bayesian compositional model remains pending. Original composition-model fitting remains pending. The study methods leave the release, reference cell type, covariate model and effect-selection threshold unspecified.",
-    "source_role_qualification": "docs/literature/cellex/SOURCE-ROLES.json",
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/SccodaCli.java",
+    "implementation_scope": "Fit scCODA 0.1.9 models to sample-by-cell-type counts with the original CPU HMC runtime. Native Java aggregates cell annotations and recalculates posterior inclusion, credible effects, expected counts and fold changes at a chosen expected FDR.",
+    "validation_note": "Original CPU HMC qualifies the family. Native code aggregates inputs and reevaluates saved posteriors. Use reported sampling diagnostics and study-specific model details when interpreting results.",
+    "source_role_qualification": "docs/literature/sccoda/SOURCE-ROLES.json",
     "source_roles_reviewed": 2,
-    "current_documentation": "docs/literature/cellex/STUDY-ROLES.md"
+    "current_documentation": "docs/literature/sccoda/WORKFLOW.md",
+    "current_qualification": "docs/literature/sccoda/FIT-PACKAGED.json",
+    "native_component_commands": [
+      "sccoda aggregate",
+      "sccoda effects"
+    ],
+    "native_component_qualifications": [
+      "docs/literature/sccoda/AGGREGATE-UNICODE.json",
+      "docs/literature/sccoda/EFFECTS-COMPARISON.json"
+    ],
+    "native_component_family_credit": 0,
+    "study_qualification": "docs/literature/sccoda/STUDY-COMPARISON.json",
+    "new_scoped_integration_credit": 1,
+    "new_upstream_family_credit": 1,
+    "new_native_family_credit": 0,
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true
   },
   {
     "id": "cemba-data",
