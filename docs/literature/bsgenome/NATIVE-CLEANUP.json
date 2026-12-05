@@ -1,0 +1,75 @@
+{
+  "feature": "Native BSgenome getSeq Windows build",
+  "verified_feature_commit": "dfb7b57ef15ab3ed1c03f44a94347705b661569e",
+  "retired": "D:\\projects\\JLinAlg\\build\\fu-1\\build\\bsgenome-native-qualification",
+  "removed": [
+    {
+      "path": "gradle.log",
+      "files": 1,
+      "bytes": 802
+    },
+    {
+      "path": "isolated.init.gradle",
+      "files": 1,
+      "bytes": 130
+    },
+    {
+      "path": "project-build/classes",
+      "files": 10276,
+      "bytes": 76204875
+    },
+    {
+      "path": "project-build/cli",
+      "files": 1,
+      "bytes": 248530514
+    },
+    {
+      "path": "project-build/dependencies",
+      "files": 1,
+      "bytes": 43416685
+    },
+    {
+      "path": "project-build/generated",
+      "files": 1,
+      "bytes": 2130
+    },
+    {
+      "path": "project-build/reports",
+      "files": 8,
+      "bytes": 168677
+    },
+    {
+      "path": "project-build/resources",
+      "files": 3922,
+      "bytes": 355810438
+    },
+    {
+      "path": "project-build/test-results",
+      "files": 5,
+      "bytes": 4226
+    },
+    {
+      "path": "project-build/tmp",
+      "files": 3,
+      "bytes": 903760
+    }
+  ],
+  "logical_bytes_removed": 725042237,
+  "volume_free_bytes_before": 3544062885888,
+  "volume_free_bytes_after": 3544812441600,
+  "measured_volume_free_change_bytes": 749555712,
+  "preservation_before_and_after": {
+    "outer_head": "653afaa99f6a64b59206791aea20592a89e90729",
+    "outer_tracked_files": 45,
+    "worktrees_preserved": true,
+    "protected_files": 4,
+    "merge_state_clear": true
+  },
+  "checks": [
+    "All qualified native source SHA256 values in NATIVE-BUILD.json matched the published commit.",
+    "Exact built JAR hash matched before removal. No nested Git, reparse points, unexpected output paths or active build processes.",
+    "All 3922 generated resource copies matched retained source bytes: 2299 main, 1565 test and 58 benchmark resources.",
+    "Private study results, reference packages and other feature work preserved."
+  ],
+  "recovery": "The native sources, tests and build qualification are committed. Rebuild with Gradle test and executableJar using the suites listed in NATIVE-BUILD.json."
+}

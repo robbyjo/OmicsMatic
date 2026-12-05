@@ -1,0 +1,24 @@
+{
+  "study": "P146 public-source comparison",
+  "published_guide_commit": "2ee5e8b9",
+  "logical_bytes_removed": 3254967395,
+  "filesystem_free_before": 1786014973952,
+  "filesystem_free_after": 1789269704704,
+  "measured_free_space_change_bytes": 3254730752,
+  "removed": [
+    "Temporary hg38 FASTA and FAI generated from the existing reference package",
+    "Duplicate study tables after a complete readback of the private archive",
+    "Exploratory R workspace download after independent readback from the pinned public source commit"
+  ],
+  "reference_recovery": {
+    "record": "docs/literature/archr/REFERENCE-GCS.json",
+    "generation": "1796334997896696",
+    "full_generation_readback_and_installed_twobit_match": true
+  },
+  "retained": "The authorized host retains the original published workbooks, source inventory, scripts, qualified comparison tables and exact private cleanup manifest. The Windows build cleanup is documented separately.",
+  "safety_checks": [
+    "Confirmed all deletion targets were ordinary owned files at explicitly verified paths.",
+    "Checked open file descriptors before removal.",
+    "Verified full retention-archive readback and matching original source data for each retired copy."
+  ]
+}
