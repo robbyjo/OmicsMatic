@@ -14147,11 +14147,12 @@
         "evidence_paragraph_sha256": "c611ed663da6512cd72637c8ddd52040d20f48ad6291a46c56efb2593c2402a0",
         "use_summary": "The authors used MSstats within the artMS R package to quantify changes in protein interactions between resting and stimulated T cells by label-free mass spectrometry.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754113/ (section: Methods / Mass spectrometry analysis)",
-        "implementation_scope_note": "No equivalent workflow identified in the current source inventory.",
+        "implementation_scope_note": "Java computes fixed-effects contrasts from eligible protein-run summaries. The original MSstats 4.8.7 runtime processes DDA feature intensities and fits contrasts with MSstatsConvert 1.10.5. Use the original runtime when biological replicates require a mixed model. To reproduce P032, obtain the MaxQuant feature intensities, artMS run keys, settings and signed contrast. The public SAINTexpress tables report interaction confidence against IgG controls.",
         "source_role_qualification": {
-          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
-          "attribution": "individually reviewed primary study"
-        }
+          "record": "docs/literature/msstats/SOURCE-ROLES.json",
+          "attribution": "individually reviewed study methods"
+        },
+        "current_implementation_qualification": "docs/literature/msstats/BUILD.json"
       },
       {
         "tool_id": "multiqc",

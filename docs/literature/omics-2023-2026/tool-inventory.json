@@ -38103,19 +38103,32 @@
     "name": "MSstats",
     "pattern": "(?<![A-Za-z0-9_])(?:MSstats)(?![A-Za-z0-9_])",
     "role": "Statistical proteomic differential analysis",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "No equivalent workflow identified in the current source inventory.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/MsstatsFixedEffects.java",
+    "coverage_note": "Java computes fixed-effects contrasts from eligible protein-run summaries. The original MSstats 4.8.7 runtime processes DDA feature intensities and fits contrasts with MSstatsConvert 1.10.5.",
     "paper_count": 1,
     "papers": [
       "P032"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "No equivalent workflow identified in the current source inventory.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/MsstatsFixedEffects.java",
+    "implementation_scope": "Java computes fixed-effects contrasts from eligible protein-run summaries. The original MSstats 4.8.7 runtime processes DDA feature intensities and fits contrasts with MSstatsConvert 1.10.5.",
+    "validation_note": "Use the original runtime when biological replicates require a mixed model. To reproduce P032, obtain the MaxQuant feature intensities, artMS run keys, settings and signed contrast. The public SAINTexpress tables report interaction confidence against IgG controls.",
     "additional_source_role_records": [
       "docs/literature/omics-study-roles/SOURCE-ROLES.json"
+    ],
+    "current_documentation": "docs/literature/msstats/WORKFLOW.md",
+    "current_qualification": "docs/literature/msstats/NATIVE-COMPARISON.json",
+    "original_component_qualification": "docs/literature/msstats/SPIKEIN-PACKAGED.json",
+    "source_role_qualification": "docs/literature/msstats/SOURCE-ROLES.json",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0,
+    "original_component_family_credit": 0,
+    "original_component_commands": [
+      "msstats dda"
     ]
   },
   {

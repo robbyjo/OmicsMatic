@@ -1,3 +1,17 @@
+# MSstats quantitative proteomics
+
+250 papers · 550 named tools · 290 validated families (67 native, 223 upstream) · 2,933 of 2,933 uses reviewed · 239 missing labels.
+
+Java computes fixed-effects contrasts from eligible protein-run summaries. The original MSstats 4.8.7 runtime processes DDA feature intensities and fits contrasts with MSstatsConvert 1.10.5.
+
+**Warnings and required actions**
+
+Use the original runtime when biological replicates require a mixed model. To reproduce P032, obtain the MaxQuant feature intensities, artMS run keys, settings and signed contrast. The public SAINTexpress tables report interaction confidence against IgG controls.
+
+[Command and comparison results](../../literature/msstats/WORKFLOW.md)
+
+---
+
 # PheWAS diagnosis-code mapping
 
 250 papers · 550 named tools · 289 validated families (66 native, 223 upstream) · 2,933 of 2,933 uses reviewed · 240 missing labels.
@@ -2593,7 +2607,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | metaVIPER | 1 | missing | Distinct named algorithm/annotation/IO/support package recovered in individually reviewed primary methods. Supporting dependency versus scientific analysis is explicit; integration and independent validation pending. |
 | MiXeR | 1 | missing | No equivalent workflow identified in the current source inventory. |
 | Mondrian | 1 | missing | Recovered from individually read primary alignment Methods. Exact workflow/input/platform integration and real upstream validation remain pending; no standalone CLI or complete pipeline equivalence is assumed. |
-| MSstats | 1 | missing | No equivalent workflow identified in the current source inventory. |
+| MSstats | 1 | native-subset-validated | Java computes fixed-effects contrasts from eligible protein-run summaries. The original MSstats 4.8.7 runtime processes DDA feature intensities and fits contrasts with MSstatsConvert 1.10.5. |
 | MultiXcan | 1 | validated-family-alias | Native Java S-PrediXcan and S-MulTiXcan summary association from complete PredictDB SQLite, GWAS, covariance and explicit joint model-product inputs. Source-compatible float32 GWAS Z, exact/swap alleles, used-SNP variance, explicit key/first-row b38 policy, optional additional statistics and phi calibration, all four explicit joint cutoffs, complete exclusion ledgers and exact-producer numerical replay on Windows/Linux. One scoped native family; PrediXcan and MultiXcan are aliases without extra family credit. No model training, individual prediction/association adapter, unreported author setting inference, complete package equivalence or historical study reproduction is claimed. |
 | mvMAPIT | 1 | missing | Marginal epistasis scientific model, covariance/trace estimates and test calibration require separate implementation and validation. |
 | Nascent RNA Sequencing Analysis (NRSA) | 1 | missing | The specific nascent RNA pipeline, normalization, gene-body and pause models require upstream workflow integration. |

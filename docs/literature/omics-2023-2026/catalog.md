@@ -1,3 +1,17 @@
+# MSstats quantitative proteomics
+
+250 papers · 550 named tools · 290 validated families (67 native, 223 upstream) · 2,933 of 2,933 uses reviewed · 239 missing labels.
+
+Java computes fixed-effects contrasts from eligible protein-run summaries. The original MSstats 4.8.7 runtime processes DDA feature intensities and fits contrasts with MSstatsConvert 1.10.5.
+
+**Warnings and required actions**
+
+Use the original runtime when biological replicates require a mixed model. To reproduce P032, obtain the MaxQuant feature intensities, artMS run keys, settings and signed contrast. The public SAINTexpress tables report interaction confidence against IgG controls.
+
+[Command and comparison results](../../literature/msstats/WORKFLOW.md)
+
+---
+
 # PheWAS diagnosis-code mapping
 
 250 papers · 550 named tools · 289 validated families (66 native, 223 upstream) · 2,933 of 2,933 uses reviewed · 240 missing labels.
