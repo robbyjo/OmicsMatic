@@ -4,7 +4,7 @@ The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJ
 
 The Java BigWig converter and two original UCSC releases produced identical WIG text for all 43,672,117 intervals in the mouse fibroblast baseline track. Independent decoding verified all 722,649 signal values and positions in a human atrial track. The associated literature review added Biostrings, seqPattern and BSgenome across five papers. [Study track and command](bigwigtowig/P013.md) · [Human track](bigwig_original/ORIGINAL-BENCHMARK.md) · [Study methods](../nucleosome-study-tools.md)
 
-The native BSgenome command retrieves named linear ranges and preserves strand and row order. It matched original Bioconductor on the public human peak set, and the mouse study workflow records how to handle differences in scaffold naming. [Command](bsgenome/NATIVE.md) · [Human comparison](bsgenome/P139.md) · [Mouse workflow](bsgenome/P051.md)
+The native BSgenome command retrieves named linear ranges and preserves strand and row order. It matched original Bioconductor on the public human peak set, and the mouse study workflow records how to handle differences in scaffold naming. [Command](bsgenome/NATIVE.md) · [Human comparison](bsgenome/P139.md) · [Mouse workflow](bsgenome/P051.md) · [Psoriasis exome comparison and whole-genome input limits](bsgenome/P146-SOURCES.md)
 
 **Warnings and remaining work**
 

@@ -26,3 +26,5 @@ The output repeats these columns and appends `sequence`. A header-only table pro
 - Permission failures produce `SKIP3`. Invalid inputs produce `FAIL2`. Use a new output path in a writable directory. A failed conversion leaves the final output unpublished and preserves an existing destination.
 
 P013 explicitly used `getSeq` to retrieve positive-strand sequences around human nucleosome dyads. Other papers used BSgenome as a mouse reference for motif annotation and chromVAR, identified the human hg19 genome data package in a domain comparison, or used BSgenome alongside MutationalPatterns for mutation-context spectra. These downstream analyses require the corresponding inputs and software. [Five-paper source review](../../nucleosome-study-tools.md) · [Original getSeq method](https://github.com/Bioconductor/BSgenome/blob/RELEASE_3_23/R/getSeq-methods.R)
+
+The study comparisons cover mouse mm10 peak intervals, human hg19 accessibility intervals and human hg38 mutation context. Use the matching assembly for each study. [Mouse peak workflow](P051.md) · [Human peak comparison](P139.md) · [Psoriasis study sources and missing WGS inputs](P146-SOURCES.md)
