@@ -1,0 +1,372 @@
+{
+  "operation": "souporcell count and assign on two published human reference sources",
+  "jar_sha256": "522f2c3be3814f54afe7d7d0729113f480adee9cd2d38c57899e3a6e535ff28e",
+  "souporcell_tag": "2.5",
+  "vartrix_version": "1.1.22",
+  "souporcell_commit": "12f2cfd5c6ddb97eb4fecbcd8e00340b2fe5b37e",
+  "settings": {
+    "seed": 117,
+    "restarts": 100,
+    "assignment_threads": 1,
+    "vartrix_threads": 2,
+    "vartrix_mapq": 30,
+    "vartrix_umi": true
+  },
+  "label_mapping": "Maximum raw-winner agreement on a fixed SHA256 half of reference singlets per donor; evaluation reserves all remaining reference singlets and all reference doublets. Ties give min/max.",
+  "pbmc_reference": "Published full-data demuxlet genotype-guided calls; comparator rather than experimental truth",
+  "hipsci_reference": "Two separately sequenced human iPSC culture preparations; physical source known, physical droplet multiplicity unknown",
+  "mixture_reference": "192 unchanged observed profiles and 32 computational sums of distinct measured donor profiles; heterotypic pair membership known",
+  "cohorts": {
+    "pbmc": {
+      "all_four_direct_and_packaged_files_byte_identical": {
+        "alt.mtx": true,
+        "ref.mtx": true,
+        "barcodes.tsv": true,
+        "variants.tsv": true
+      },
+      "loci": 5758,
+      "barcodes": 384,
+      "paired_coordinates": 3822,
+      "barcodes_with_allele_coverage": 379,
+      "loci_with_allele_coverage": 541,
+      "pipeline_10_10": {
+        "original_vs_packaged": {
+          "clusters_tmp.tsv": true,
+          "clusters.tsv": true
+        },
+        "loci_used": 7,
+        "assessment": {
+          "all_rows": 384,
+          "reference_singlets": 368,
+          "all_cross_table_rows_tool_columns_reference": {
+            "singlet": {
+              "singlet": 3,
+              "doublet": 0,
+              "unassigned": 0
+            },
+            "doublet": {
+              "singlet": 0,
+              "doublet": 0,
+              "unassigned": 0
+            },
+            "unassigned": {
+              "singlet": 365,
+              "doublet": 15,
+              "unassigned": 1
+            }
+          },
+          "calibration_singlets": 183,
+          "calibration_best_raw_winner_matches": 73,
+          "number_of_equally_best_cluster_label_maps": 1,
+          "held_out_reference_singlets": 185,
+          "held_out_called_singlets": 3,
+          "held_out_raw_winner_donor_matches_range": [
+            74,
+            74
+          ],
+          "held_out_called_singlet_donor_matches_range": [
+            3,
+            3
+          ],
+          "reference_doublets": 15,
+          "reference_doublets_called_doublet": 0,
+          "correct_donor_pair_on_called_reference_doublets_range": [
+            0,
+            0
+          ]
+        }
+      },
+      "standalone_4_4": {
+        "original_vs_packaged": {
+          "clusters_tmp.tsv": true,
+          "clusters.tsv": true
+        },
+        "loci_used": 24,
+        "assessment": {
+          "all_rows": 384,
+          "reference_singlets": 368,
+          "all_cross_table_rows_tool_columns_reference": {
+            "singlet": {
+              "singlet": 15,
+              "doublet": 1,
+              "unassigned": 0
+            },
+            "doublet": {
+              "singlet": 0,
+              "doublet": 0,
+              "unassigned": 0
+            },
+            "unassigned": {
+              "singlet": 353,
+              "doublet": 14,
+              "unassigned": 1
+            }
+          },
+          "calibration_singlets": 183,
+          "calibration_best_raw_winner_matches": 69,
+          "number_of_equally_best_cluster_label_maps": 1,
+          "held_out_reference_singlets": 185,
+          "held_out_called_singlets": 5,
+          "held_out_raw_winner_donor_matches_range": [
+            67,
+            67
+          ],
+          "held_out_called_singlet_donor_matches_range": [
+            5,
+            5
+          ],
+          "reference_doublets": 15,
+          "reference_doublets_called_doublet": 0,
+          "correct_donor_pair_on_called_reference_doublets_range": [
+            0,
+            0
+          ]
+        }
+      },
+      "repeats": {
+        "new_independent_source_10_10_runs": 4,
+        "new_packaged_10_10_runs": 4,
+        "all_both_tables_byte_identical": true,
+        "fixed_clustering_troublet_repeats": 4,
+        "all_fixed_troublet_tables_byte_identical": true,
+        "fixed_clustering_thresholds": 4,
+        "initial_source_tables_match_explicit_thresholds": {
+          "clusters_tmp.tsv": true,
+          "clusters.tsv": true
+        }
+      }
+    },
+    "hipsci": {
+      "all_four_direct_and_packaged_files_byte_identical": {
+        "alt.mtx": true,
+        "ref.mtx": true,
+        "barcodes.tsv": true,
+        "variants.tsv": true
+      },
+      "loci": 18116,
+      "barcodes": 256,
+      "paired_coordinates": 4219,
+      "barcodes_with_allele_coverage": 256,
+      "loci_with_allele_coverage": 1010,
+      "pipeline_10_10": {
+        "original_vs_packaged": {
+          "clusters_tmp.tsv": true,
+          "clusters.tsv": true
+        },
+        "loci_used": 10,
+        "assessment": {
+          "all_rows": 256,
+          "reference_singlets": 256,
+          "all_cross_table_rows_tool_columns_reference": {
+            "singlet": {
+              "singlet": 139,
+              "doublet": 0,
+              "unassigned": 0
+            },
+            "doublet": {
+              "singlet": 0,
+              "doublet": 0,
+              "unassigned": 0
+            },
+            "unassigned": {
+              "singlet": 117,
+              "doublet": 0,
+              "unassigned": 0
+            }
+          },
+          "calibration_singlets": 128,
+          "calibration_best_raw_winner_matches": 99,
+          "number_of_equally_best_cluster_label_maps": 1,
+          "held_out_reference_singlets": 128,
+          "held_out_called_singlets": 68,
+          "held_out_raw_winner_donor_matches_range": [
+            91,
+            91
+          ],
+          "held_out_called_singlet_donor_matches_range": [
+            66,
+            66
+          ],
+          "reference_doublets": 0,
+          "reference_doublets_called_doublet": 0,
+          "correct_donor_pair_on_called_reference_doublets_range": [
+            0,
+            0
+          ]
+        }
+      },
+      "standalone_4_4": {
+        "original_vs_packaged": {
+          "clusters_tmp.tsv": true,
+          "clusters.tsv": true
+        },
+        "loci_used": 23,
+        "assessment": {
+          "all_rows": 256,
+          "reference_singlets": 256,
+          "all_cross_table_rows_tool_columns_reference": {
+            "singlet": {
+              "singlet": 148,
+              "doublet": 0,
+              "unassigned": 0
+            },
+            "doublet": {
+              "singlet": 0,
+              "doublet": 0,
+              "unassigned": 0
+            },
+            "unassigned": {
+              "singlet": 108,
+              "doublet": 0,
+              "unassigned": 0
+            }
+          },
+          "calibration_singlets": 128,
+          "calibration_best_raw_winner_matches": 102,
+          "number_of_equally_best_cluster_label_maps": 1,
+          "held_out_reference_singlets": 128,
+          "held_out_called_singlets": 73,
+          "held_out_raw_winner_donor_matches_range": [
+            99,
+            99
+          ],
+          "held_out_called_singlet_donor_matches_range": [
+            72,
+            72
+          ],
+          "reference_doublets": 0,
+          "reference_doublets_called_doublet": 0,
+          "correct_donor_pair_on_called_reference_doublets_range": [
+            0,
+            0
+          ]
+        }
+      },
+      "repeats": {
+        "new_independent_source_10_10_runs": 4,
+        "new_packaged_10_10_runs": 4,
+        "all_both_tables_byte_identical": true,
+        "fixed_clustering_troublet_repeats": 4,
+        "all_fixed_troublet_tables_byte_identical": true,
+        "fixed_clustering_thresholds": 4,
+        "initial_source_tables_match_explicit_thresholds": {
+          "clusters_tmp.tsv": true,
+          "clusters.tsv": true
+        }
+      }
+    },
+    "mixture": {
+      "loci": 18116,
+      "barcodes": 224,
+      "paired_coordinates": 4166,
+      "barcodes_with_allele_coverage": 224,
+      "loci_with_allele_coverage": 1010,
+      "pipeline_10_10": {
+        "original_vs_packaged": {
+          "clusters_tmp.tsv": true,
+          "clusters.tsv": true
+        },
+        "loci_used": 10,
+        "assessment": {
+          "all_rows": 224,
+          "reference_singlets": 192,
+          "all_cross_table_rows_tool_columns_reference": {
+            "singlet": {
+              "singlet": 70,
+              "doublet": 10,
+              "unassigned": 0
+            },
+            "doublet": {
+              "singlet": 0,
+              "doublet": 0,
+              "unassigned": 0
+            },
+            "unassigned": {
+              "singlet": 122,
+              "doublet": 22,
+              "unassigned": 0
+            }
+          },
+          "calibration_singlets": 96,
+          "calibration_best_raw_winner_matches": 84,
+          "number_of_equally_best_cluster_label_maps": 1,
+          "held_out_reference_singlets": 96,
+          "held_out_called_singlets": 36,
+          "held_out_raw_winner_donor_matches_range": [
+            82,
+            82
+          ],
+          "held_out_called_singlet_donor_matches_range": [
+            35,
+            35
+          ],
+          "reference_doublets": 32,
+          "reference_doublets_called_doublet": 0,
+          "correct_donor_pair_on_called_reference_doublets_range": [
+            0,
+            0
+          ]
+        }
+      },
+      "standalone_4_4": {
+        "original_vs_packaged": {
+          "clusters_tmp.tsv": true,
+          "clusters.tsv": true
+        },
+        "loci_used": 23,
+        "assessment": {
+          "all_rows": 224,
+          "reference_singlets": 192,
+          "all_cross_table_rows_tool_columns_reference": {
+            "singlet": {
+              "singlet": 76,
+              "doublet": 10,
+              "unassigned": 0
+            },
+            "doublet": {
+              "singlet": 0,
+              "doublet": 0,
+              "unassigned": 0
+            },
+            "unassigned": {
+              "singlet": 116,
+              "doublet": 22,
+              "unassigned": 0
+            }
+          },
+          "calibration_singlets": 96,
+          "calibration_best_raw_winner_matches": 83,
+          "number_of_equally_best_cluster_label_maps": 1,
+          "held_out_reference_singlets": 96,
+          "held_out_called_singlets": 39,
+          "held_out_raw_winner_donor_matches_range": [
+            82,
+            82
+          ],
+          "held_out_called_singlet_donor_matches_range": [
+            38,
+            38
+          ],
+          "reference_doublets": 32,
+          "reference_doublets_called_doublet": 0,
+          "correct_donor_pair_on_called_reference_doublets_range": [
+            0,
+            0
+          ]
+        }
+      },
+      "repeats": {
+        "new_independent_source_10_10_runs": 4,
+        "new_packaged_10_10_runs": 4,
+        "all_both_tables_byte_identical": true,
+        "fixed_clustering_troublet_repeats": 4,
+        "all_fixed_troublet_tables_byte_identical": true,
+        "fixed_clustering_thresholds": 10,
+        "initial_source_tables_match_explicit_thresholds": {
+          "clusters_tmp.tsv": true,
+          "clusters.tsv": true
+        }
+      }
+    }
+  }
+}

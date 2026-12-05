@@ -21,3 +21,7 @@ The authors ran unversioned Souporcell per well and used its `shared_samples.py`
 **Historical replay remains unavailable for both studies.** P032’s counts can be reproduced from its deposited table. A new per-well match requires the original VCF, `ref.mtx`, `alt.mtx` and `clusters.tsv` for each of two wells. For P008, obtain the original per-library allele evidence, tool settings and donor mappings before assessing assignment agreement. Independent human donor benchmarks exercise the software on separate public datasets.
 
 To refresh the inventories, run `python tools/literature/souporcell/p032_sources.py --help` to recover the two pinned public members, then run `python tools/literature/souporcell/paper_availability.py AUTHOR_CSV summary.json`. The first script verifies the released member bytes against CRC32 and SHA256. It reads the ZIP central directories remotely and does not claim verification of every full archive.
+
+## Independent human validation
+
+The packaged commands were also compared with the original release on public human PBMC data and on barcodes from two separately sequenced HipSci cell lines. Those controls quantify how often a donor received a confident assignment and how often those assignments matched known source labels. [Human comparisons and low-coverage limitations](HUMAN-BENCHMARK.md)
