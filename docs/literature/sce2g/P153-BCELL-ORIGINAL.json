@@ -1,0 +1,63 @@
+{
+  "source_commit": "754ce2af985d201cf1a2e3e692aed09d233a16f1",
+  "release": "scE2G 1.3",
+  "model": "multiome_powerlaw_v3",
+  "feature_order": [
+    "numTSSEnhGene",
+    "normalizedATAC_prom",
+    "numNearbyEnhancers",
+    "ubiqExpressed",
+    "numCandidateEnhGene",
+    "ARC.E2G.Score"
+  ],
+  "python": "3.8.20",
+  "packages": {
+    "scikit-learn": "1.2.1",
+    "numpy": "1.21.6",
+    "scipy": "1.10.1",
+    "pandas": "1.5.3",
+    "click": "8.1.8"
+  },
+  "epsilon": 0.01,
+  "tpm_threshold": 1,
+  "scope": "Original model application to previously quantified human PBMC B-cell candidate pairs.",
+  "comparison": {
+    "rows": 10370062,
+    "source_cell_types": [
+      "PBMC_17_B"
+    ],
+    "axes_preserved": true,
+    "scores": {
+      "E2G.Score": {
+        "finite": 10370062,
+        "nonfinite_mismatches": 0,
+        "exact_binary64": 9976004,
+        "above_1e_12": 0,
+        "maximum_absolute_difference": 7.216449660063518e-16,
+        "mean_absolute_difference": 3.8863964162797296e-18
+      },
+      "E2G.Score.qnorm.ignoreTPM": {
+        "finite": 10370062,
+        "nonfinite_mismatches": 0,
+        "exact_binary64": 10370062,
+        "above_1e_12": 0,
+        "maximum_absolute_difference": 0,
+        "mean_absolute_difference": 0
+      },
+      "E2G.Score.qnorm": {
+        "finite": 10370062,
+        "nonfinite_mismatches": 0,
+        "exact_binary64": 10370062,
+        "above_1e_12": 0,
+        "maximum_absolute_difference": 0,
+        "mean_absolute_difference": 0
+      }
+    },
+    "threshold": 0.177,
+    "original_above_or_equal_threshold": 63938,
+    "deposited_above_or_equal_threshold": 63938,
+    "threshold_decision_differences": 0
+  },
+  "public_reference_receipt": "P153-BCELL-REFERENCES.json",
+  "interpretation": "All supplied human B-cell feature rows were scored with the original released model and compared in deposited order. The three deposited score columns were excluded from the model inputs. This qualifies model application to supplied features. Raw single-cell feature generation, model training and the independent GWAS benchmark are separate operations."
+}
