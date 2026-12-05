@@ -1,10 +1,12 @@
 # Omics toolbox handover, 2026-12-05
 
-The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **291 tool families** have validated operations, including 68 native Java families and 223 upstream integrations. All 2,947 cataloged paper–tool observations have individually reviewed sources. The inventory lists 561 named tools, including 249 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](p153-code-availability/REGISTRY.json)
+The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **292 tool families** have validated operations, including 68 native Java families and 224 upstream integrations. All 2,958 cataloged paper–tool observations have individually reviewed sources. The inventory lists 566 named tools, including 253 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](vardict/REGISTRY.json)
 
 Gviz has documented visualization uses in P153, P175 and P227. It is the most frequent of the ten newly cataloged families and provides a cross-study comparison target. The legacy SnapATAC also has two distinct study roles. P043 used 5-kb features for a global view before its separate SnapATAC2 clustering. [All ten families and primary evidence](p153-code-availability/README.md)
 
-VarDict is a next implementation priority across three reviewed studies. Test VarDictJava v1.8.3 on its indexed Colo829 tumor/normal fixtures through final VCF filtering. P036 patient reads require EGA access and its VarDict edition is unreported. P056 and P165 used mouse Ampliconseq. [Study methods](recurring-pipeline-roles/README.md) · [Selected upstream release](https://github.com/AstraZeneca-NGS/VarDictJava/releases/tag/v1.8.3)
+VarDictJava 1.8.3 now runs the original caller and postprocessors in single, paired and amplicon modes. The P036 public workflow pins 1.8.3. Replaying its tissue results requires controlled EGA data or the complete pre-QC combined input. P056 and P165 identify Ampliconseq without a historical caller edition. [Caller and site masks](vardict/WORKFLOW.md) · [Paper sources, thresholds and access](vardict/STUDIES.md)
+
+mosdepth now has three documented study uses. A next implementation can compare per-base and interval depth, including per-region median coverage, against its 0.3.5 and 0.3.11 releases. [Source records](vardict/SOURCE-ROLES.json) · [Original releases](https://github.com/brentp/mosdepth/releases)
 
 scE2G v1.3 now applies its supplied Multiome and scATAC power-law models to observed feature tables in Java or in the original Python runtime. Supply each cell type’s complete ranking population. P153’s ten additional named packages and workflows now have canonical study records. [Scoring](sce2g/WORKFLOW.md) · [Original runtime](sce2g/ORIGINAL.md) · [GWAS benchmark](sce2g/GWAS-BENCHMARK.md) · [Additional source leads](sce2g/P153-CODE-AVAILABILITY.json)
 

@@ -55102,19 +55102,23 @@
       "pmcid": "PMC13190248",
       "doi": "10.1038/s41586-025-09792-4",
       "tool_id": "vardict",
-      "version_reported": null,
+      "version_reported": "1.8.3",
       "analysis_role": "Variant calling from sequencing reads",
-      "use_summary": "VarDict called variants in sufficiently covered sequencing-panel regions and provided an indel microsatellite-instability annotation used during filtering.",
-      "implementation_scope_note": "The published workflow or component requires source-equivalent implementation and validation.",
-      "matched_text": "VarDict",
+      "use_summary": "The released DuplexPipe workflow pinned VarDictJava 1.8.3 for stringent single-sample calling in well-covered human duplex panel and selected off-target regions. The study used its MSI annotation in a later indel site filter.",
+      "implementation_scope_note": "VarDictJava 1.8.3 single-sample, paired and amplicon calling through its R and Perl postprocessors, including the released P036 stringent caller settings. A separate Java operation computes P036's two site masks. Supply matching indexed BAMs, reference and target intervals. The P036 site-mask procedure also requires the combined pre-QC data. The EGA reads require authorized access, and Supplementary Table 3 contains final calls.",
+      "matched_text": "vardict-java",
       "evidence_paragraph_index": 56,
       "evidence_paragraph_sha256": "ee5d4d5f24a05940b03471fa8a74c52bd4241320f540a82c247ee83608c94969",
-      "evidence_section": "Methods / Duplex sequencing bioinformatic analyses",
-      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190248/ (section: Methods / Duplex sequencing bioinformatic analyses)",
+      "evidence_section": "Methods / Duplex sequencing bioinformatic analyses; released workflow vardict.nf",
+      "evidence_locator": "https://raw.githubusercontent.com/oriolpich/normal_tissues_nature_2025/e7bbb9e48c41ddec2a87db557f1d937bfd6d5042/src/duplex_nf/DuplexPipe/modules/vardict.nf#L6",
       "source_role_qualification": {
-        "record": "docs/literature/recurring-pipeline-roles/SOURCE-ROLES.json",
-        "attribution": "individually reviewed primary study"
-      }
+        "record": "docs/literature/vardict/SOURCE-ROLES.json",
+        "attribution": "primary Methods and released study workflow"
+      },
+      "reported_version_locator": "https://raw.githubusercontent.com/oriolpich/normal_tissues_nature_2025/e7bbb9e48c41ddec2a87db557f1d937bfd6d5042/src/duplex_nf/DuplexPipe/modules/vardict.nf#L6",
+      "workflow_reported_version": "1.8.3",
+      "workflow_source_sha256": "72c37b1f33b8e75bfa88a9e759b4e767b4c2945a36d2ebe957db704955eb461c",
+      "current_implementation_qualification": "docs/literature/vardict/BUILD.json"
     },
     {
       "pmcid": "PMC12804087",
@@ -55140,17 +55144,19 @@
       "tool_id": "vardict",
       "version_reported": null,
       "analysis_role": "Variant calling from sequencing reads",
-      "use_summary": "VarDict served as the mutation caller inside Ampliconseq for the mouse targeted sequencing data. The authors subsequently filtered candidate calls by read and overlapping-amplicon support.",
-      "implementation_scope_note": "The published workflow or component requires source-equivalent implementation and validation.",
+      "use_summary": "VarDict called mouse GRCm39 amplicon variants at a minimum allele fraction of 0.01. The authors applied noise filtering, removed indels and required two overlapping amplicons and five mutant reads.",
+      "implementation_scope_note": "VarDictJava 1.8.3 single-sample, paired and amplicon calling through its R and Perl postprocessors, including the released P036 stringent caller settings. A separate Java operation computes P036's two site masks. Supply matching indexed BAMs, reference and target intervals. The P036 site-mask procedure also requires the combined pre-QC data. The EGA reads require authorized access, and Supplementary Table 3 contains final calls.",
       "matched_text": "VarDict",
       "evidence_paragraph_index": 46,
       "evidence_paragraph_sha256": "1ce0d87c76d168220e2d9908b186cef3e57db1a769852bf0c4caccf720ef47b1",
       "evidence_section": "Methods / Targeted amplicon sequencing variant calling and filtering",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12804087/ (section: Methods / Targeted amplicon sequencing variant calling and filtering)",
       "source_role_qualification": {
-        "record": "docs/literature/recurring-pipeline-roles/SOURCE-ROLES.json",
+        "record": "docs/literature/vardict/SOURCE-ROLES.json",
         "attribution": "individually reviewed primary study"
-      }
+      },
+      "reported_version_locator": null,
+      "current_implementation_qualification": "docs/literature/vardict/BUILD.json"
     },
     {
       "pmcid": "PMC10632143",
@@ -55212,17 +55218,19 @@
       "tool_id": "vardict",
       "version_reported": null,
       "analysis_role": "Variant calling from sequencing reads",
-      "use_summary": "VarDict called variants from GRCm39-aligned amplicon reads in the independent Ampliconseq validation of mutation calls.",
-      "implementation_scope_note": "The published workflow or component requires source-equivalent implementation and validation.",
+      "use_summary": "Ampliconseq used VarDict to validate replicate-based calls on mouse GRCm39 targeted reads. The authors applied position-specific sequencing noise and a lower detection threshold of 0.01% VAF.",
+      "implementation_scope_note": "VarDictJava 1.8.3 single-sample, paired and amplicon calling through its R and Perl postprocessors, including the released P036 stringent caller settings. A separate Java operation computes P036's two site masks. Supply matching indexed BAMs, reference and target intervals. The P036 site-mask procedure also requires the combined pre-QC data. The EGA reads require authorized access, and Supplementary Table 3 contains final calls.",
       "matched_text": "Vardict",
       "evidence_paragraph_index": 63,
       "evidence_paragraph_sha256": "721b91dd14ecd32a6b7270104cfcb6087fe04ce557adc95b157cebc34ebebdae",
       "evidence_section": "Methods / Mutation calling",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447109/ (section: Methods / Mutation calling)",
       "source_role_qualification": {
-        "record": "docs/literature/recurring-pipeline-roles/SOURCE-ROLES.json",
+        "record": "docs/literature/vardict/SOURCE-ROLES.json",
         "attribution": "individually reviewed primary study"
-      }
+      },
+      "reported_version_locator": null,
+      "current_implementation_qualification": "docs/literature/vardict/BUILD.json"
     },
     {
       "pmcid": "PMC11639091",
@@ -55493,6 +55501,221 @@
         "record": "docs/literature/p153-code-availability/SOURCE-ROLES.json",
         "attribution": "reviewed frozen primary source"
       }
+    },
+    {
+      "pmcid": "PMC13190248",
+      "doi": "10.1038/s41586-025-09792-4",
+      "tool_id": "duplexpipe",
+      "version_reported": null,
+      "analysis_role": "Duplex consensus sequencing workflow",
+      "use_summary": "The authors' Nextflow DuplexPipe workflow processed duplex FASTQs through UMI-aware consensus, remapping and stringent variant calling.",
+      "matched_text": "DuplexPipe",
+      "evidence_paragraph_index": 54,
+      "evidence_paragraph_sha256": "40f0ddf2f78f202430b1a08848488c4d7da6a11a270256a7a70863cb3232b7c7",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190248/ (section: Methods / Duplex sequencing bioinformatic analyses)",
+      "evidence_section": "Methods / Duplex sequencing bioinformatic analyses",
+      "source_role_qualification": {
+        "record": "docs/literature/vardict/SOURCE-ROLES.json",
+        "attribution": "individually reviewed primary study"
+      },
+      "reported_version_locator": null,
+      "implementation_scope_note": "A source-compatible implementation and original data comparison remain pending."
+    },
+    {
+      "pmcid": "PMC13190248",
+      "doi": "10.1038/s41586-025-09792-4",
+      "tool_id": "fgbio",
+      "version_reported": "2.2.1",
+      "analysis_role": "UMI grouping and duplex-read consensus",
+      "use_summary": "The study used fgbio for UMI extraction and grouping, duplex consensus calling, consensus-read filtering and end clipping.",
+      "matched_text": "fgbio",
+      "evidence_paragraph_index": 54,
+      "evidence_paragraph_sha256": "40f0ddf2f78f202430b1a08848488c4d7da6a11a270256a7a70863cb3232b7c7",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190248/ (section: Methods / Duplex sequencing bioinformatic analyses)",
+      "evidence_section": "Methods / Duplex sequencing bioinformatic analyses",
+      "source_role_qualification": {
+        "record": "docs/literature/vardict/SOURCE-ROLES.json",
+        "attribution": "individually reviewed primary study"
+      },
+      "reported_version_locator": "Methods / Duplex sequencing bioinformatic analyses",
+      "implementation_scope_note": "A source-compatible implementation and original data comparison remain pending."
+    },
+    {
+      "pmcid": "PMC12695633",
+      "doi": "10.1038/s41588-025-02349-1",
+      "tool_id": "fgbio",
+      "version_reported": "1.3.0",
+      "analysis_role": "UMI grouping and duplex-read consensus",
+      "use_summary": "FastqToBam generated unmapped BAMs for FFPE–PS specimens. GroupReadsByUMI then grouped UMIs by adjacency with one edit and minimum mapping quality 30.",
+      "matched_text": "Fgbio",
+      "evidence_paragraph_index": 45,
+      "evidence_paragraph_sha256": "7ec371fd9586c0904f830e9c506556138ac11a00f295557bd961d4169e4541a8",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695633/ (section: Methods / Processing of sequencing data)",
+      "evidence_section": "Methods / Processing of sequencing data",
+      "source_role_qualification": {
+        "record": "docs/literature/vardict/SOURCE-ROLES.json",
+        "attribution": "individually reviewed primary study"
+      },
+      "reported_version_locator": "Methods / Processing of sequencing data",
+      "implementation_scope_note": "A source-compatible implementation and original data comparison remain pending."
+    },
+    {
+      "pmcid": "PMC13190248",
+      "doi": "10.1038/s41586-025-09792-4",
+      "tool_id": "mosdepth",
+      "version_reported": "0.3.5",
+      "analysis_role": "Whole-genome and targeted sequencing depth",
+      "use_summary": "mosdepth measured per-base and in-target sequencing depth. Off-target regions with median coverage above 15,000 entered calling.",
+      "matched_text": "Mosdepth",
+      "evidence_paragraph_index": 56,
+      "evidence_paragraph_sha256": "ee5d4d5f24a05940b03471fa8a74c52bd4241320f540a82c247ee83608c94969",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190248/ (section: Methods / Duplex sequencing bioinformatic analyses)",
+      "evidence_section": "Methods / Duplex sequencing bioinformatic analyses",
+      "source_role_qualification": {
+        "record": "docs/literature/vardict/SOURCE-ROLES.json",
+        "attribution": "individually reviewed primary study"
+      },
+      "reported_version_locator": "Methods / Duplex sequencing bioinformatic analyses",
+      "implementation_scope_note": "A source-compatible implementation and original data comparison remain pending."
+    },
+    {
+      "pmcid": "PMC13277683",
+      "doi": "10.1016/j.ajhg.2026.04.001",
+      "tool_id": "mosdepth",
+      "version_reported": "0.3.11",
+      "analysis_role": "Whole-genome and targeted sequencing depth",
+      "use_summary": "MosDepth assessed depth of coverage in the HiFi long-read genome sequencing pipeline.",
+      "matched_text": "MosDepth",
+      "evidence_paragraph_index": 9,
+      "evidence_paragraph_sha256": "e9fd004791b874738b6d491b0fc29645d548d0cc65a2f4f19d0723ff2d4fc42c",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13277683/ (section: Material and methods / HiFi lrGS (HiFi sequencing))",
+      "evidence_section": "Material and methods / HiFi lrGS (HiFi sequencing)",
+      "source_role_qualification": {
+        "record": "docs/literature/vardict/SOURCE-ROLES.json",
+        "attribution": "individually reviewed primary study"
+      },
+      "reported_version_locator": "Material and methods / HiFi lrGS (HiFi sequencing)",
+      "implementation_scope_note": "A source-compatible implementation and original data comparison remain pending."
+    },
+    {
+      "pmcid": "PMC12696490",
+      "doi": "10.1016/j.ajhg.2025.08.016",
+      "tool_id": "mosdepth",
+      "version_reported": null,
+      "analysis_role": "Whole-genome and targeted sequencing depth",
+      "use_summary": "mosdepth computed median coverage of selected chrY and autosomal exons from CRAMs for matched-exon normalization of chrY coverage.",
+      "matched_text": "mosdepth",
+      "evidence_paragraph_index": 16,
+      "evidence_paragraph_sha256": "df62326273242e5a6b51ecc42187762d71bbba165ead08bf43e4335cd7516665",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696490/ (section: Subjects and methods / Computing normalized chrY coverage)",
+      "evidence_section": "Subjects and methods / Computing normalized chrY coverage",
+      "source_role_qualification": {
+        "record": "docs/literature/vardict/SOURCE-ROLES.json",
+        "attribution": "individually reviewed primary study"
+      },
+      "reported_version_locator": null,
+      "implementation_scope_note": "A source-compatible implementation and original data comparison remain pending."
+    },
+    {
+      "pmcid": "PMC12804087",
+      "doi": "10.1038/s41586-025-09762-w",
+      "tool_id": "pisces",
+      "version_reported": "5.2.10.49",
+      "analysis_role": "Targeted small-variant calling and filtering",
+      "use_summary": "Pisces stitched reads, called SNVs and recalibrated variants for the separate hybrid-capture panel. Normal samples ran in both somatic and germline modes.",
+      "matched_text": "Pisces",
+      "evidence_paragraph_index": 43,
+      "evidence_paragraph_sha256": "8029fc42d1b42471725968129b1e8dcdddec30c3b3af5b3f540c30458c279fbd",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12804087/ (section: Methods / Hybridization capture sequencing variant calling and filtering)",
+      "evidence_section": "Methods / Hybridization capture sequencing variant calling and filtering",
+      "source_role_qualification": {
+        "record": "docs/literature/vardict/SOURCE-ROLES.json",
+        "attribution": "individually reviewed primary study"
+      },
+      "reported_version_locator": "Methods / Hybridization capture sequencing variant calling and filtering",
+      "implementation_scope_note": "A source-compatible implementation and original data comparison remain pending."
+    },
+    {
+      "pmcid": "PMC13447109",
+      "doi": "10.1038/s41588-026-02673-0",
+      "tool_id": "replow",
+      "version_reported": null,
+      "analysis_role": "Replicate-aware low-frequency variant calling",
+      "use_summary": "RePlow estimated low-frequency mutations from replicate amplicon reads, modeling background errors and adjusting allele fractions. The retained variants had a positive probability log ratio in both replicates.",
+      "matched_text": "RePlow",
+      "evidence_paragraph_index": 63,
+      "evidence_paragraph_sha256": "721b91dd14ecd32a6b7270104cfcb6087fe04ce557adc95b157cebc34ebebdae",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447109/ (section: Methods / Mutation calling)",
+      "evidence_section": "Methods / Mutation calling",
+      "source_role_qualification": {
+        "record": "docs/literature/vardict/SOURCE-ROLES.json",
+        "attribution": "individually reviewed primary study"
+      },
+      "reported_version_locator": null,
+      "implementation_scope_note": "A source-compatible implementation and original data comparison remain pending."
+    },
+    {
+      "pmcid": "PMC13190248",
+      "doi": "10.1038/s41586-025-09792-4",
+      "tool_id": "sambamba",
+      "version_reported": "1.0",
+      "analysis_role": "Alignment processing and duplicate removal",
+      "use_summary": "The released DuplexPipe preprocessing module invoked Sambamba 1.0 to sort, index and obtain alignment flag statistics. The paper assigns template-coordinate sorting to SAMtools.",
+      "matched_text": "sambamba",
+      "evidence_paragraph_index": 55,
+      "evidence_paragraph_sha256": "0d504680db5acb03a605605beb81d9631092aca8f4963b76b729f02c75a805e5",
+      "evidence_locator": "https://raw.githubusercontent.com/oriolpich/normal_tissues_nature_2025/e7bbb9e48c41ddec2a87db557f1d937bfd6d5042/src/duplex_nf/DuplexPipe/modules/preprocessing.nf#L216",
+      "evidence_section": "Methods / Duplex sequencing bioinformatic analyses; released workflow preprocessing.nf",
+      "source_role_qualification": {
+        "record": "docs/literature/vardict/SOURCE-ROLES.json",
+        "attribution": "primary Methods and released study workflow"
+      },
+      "reported_version_locator": "https://raw.githubusercontent.com/oriolpich/normal_tissues_nature_2025/e7bbb9e48c41ddec2a87db557f1d937bfd6d5042/src/duplex_nf/DuplexPipe/modules/preprocessing.nf#L216",
+      "workflow_reported_version": "1.0",
+      "workflow_source_sha256": "47298c125e6d54fba3f06cdb55ca397e2e7e5cbfdcf4f9b54c47a1faf8488ff0",
+      "implementation_scope_note": "This source establishes a P036 workflow use. Reproducing its specific edition and settings requires a separate direct comparison."
+    },
+    {
+      "pmcid": "PMC13190248",
+      "doi": "10.1038/s41586-025-09792-4",
+      "tool_id": "bcftools",
+      "version_reported": "1.18",
+      "analysis_role": "Variant manipulation, calling, normalization and filtering",
+      "use_summary": "The released DuplexPipe postcalling module normalized and split variant alleles with BCFtools 1.18 before consequence annotation.",
+      "matched_text": "bcftools",
+      "evidence_paragraph_index": 56,
+      "evidence_paragraph_sha256": "ee5d4d5f24a05940b03471fa8a74c52bd4241320f540a82c247ee83608c94969",
+      "evidence_locator": "https://raw.githubusercontent.com/oriolpich/normal_tissues_nature_2025/e7bbb9e48c41ddec2a87db557f1d937bfd6d5042/src/duplex_nf/DuplexPipe/modules/postcalling.nf#L4",
+      "evidence_section": "Methods / Duplex sequencing bioinformatic analyses; released workflow postcalling.nf",
+      "source_role_qualification": {
+        "record": "docs/literature/vardict/SOURCE-ROLES.json",
+        "attribution": "primary Methods and released study workflow"
+      },
+      "reported_version_locator": "https://raw.githubusercontent.com/oriolpich/normal_tissues_nature_2025/e7bbb9e48c41ddec2a87db557f1d937bfd6d5042/src/duplex_nf/DuplexPipe/modules/postcalling.nf#L4",
+      "workflow_reported_version": "1.18",
+      "workflow_source_sha256": "083360519b3ab23d7109e38e6b5cbfaaa39d2c6990a4659bc76f8983b3cddb99",
+      "implementation_scope_note": "This source establishes a P036 workflow use. Reproducing its specific edition and settings requires a separate direct comparison."
+    },
+    {
+      "pmcid": "PMC13190248",
+      "doi": "10.1038/s41586-025-09792-4",
+      "tool_id": "vep",
+      "version_reported": "109",
+      "analysis_role": "Variant consequence annotation",
+      "use_summary": "The released DuplexPipe postcalling module annotated human variant consequences with Ensembl VEP 109 after BCFtools normalization.",
+      "matched_text": "vep",
+      "evidence_paragraph_index": 56,
+      "evidence_paragraph_sha256": "ee5d4d5f24a05940b03471fa8a74c52bd4241320f540a82c247ee83608c94969",
+      "evidence_locator": "https://raw.githubusercontent.com/oriolpich/normal_tissues_nature_2025/e7bbb9e48c41ddec2a87db557f1d937bfd6d5042/src/duplex_nf/DuplexPipe/modules/postcalling.nf#L4",
+      "evidence_section": "Methods / Duplex sequencing bioinformatic analyses; released workflow postcalling.nf",
+      "source_role_qualification": {
+        "record": "docs/literature/vardict/SOURCE-ROLES.json",
+        "attribution": "primary Methods and released study workflow"
+      },
+      "reported_version_locator": "https://raw.githubusercontent.com/oriolpich/normal_tissues_nature_2025/e7bbb9e48c41ddec2a87db557f1d937bfd6d5042/src/duplex_nf/DuplexPipe/modules/postcalling.nf#L4",
+      "workflow_reported_version": "109",
+      "workflow_source_sha256": "083360519b3ab23d7109e38e6b5cbfaaa39d2c6990a4659bc76f8983b3cddb99",
+      "implementation_scope_note": "This source establishes a P036 workflow use. Reproducing its specific edition and settings requires a separate direct comparison."
     }
   ]
 }

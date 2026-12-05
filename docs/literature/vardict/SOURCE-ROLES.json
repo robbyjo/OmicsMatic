@@ -1,0 +1,456 @@
+{
+  "papers_checked": 250,
+  "exact_xml_sha256_verified": 250,
+  "full_document_search": {
+    "duplexpipe": "\\bduplexpipe\\b",
+    "fgbio": "\\bfgbio\\b",
+    "mosdepth": "\\bmosdepth\\b",
+    "pisces": "\\bpisces\\b",
+    "replow": "\\breplow\\b",
+    "vardict": "\\bvardict(?:[- ]?java)?\\b"
+  },
+  "matching_documents": {
+    "duplexpipe": [
+      "P036"
+    ],
+    "fgbio": [
+      "P036",
+      "P137"
+    ],
+    "mosdepth": [
+      "P036",
+      "P214",
+      "P216"
+    ],
+    "pisces": [
+      "P056"
+    ],
+    "replow": [
+      "P165"
+    ],
+    "vardict": [
+      "P036",
+      "P056",
+      "P165"
+    ]
+  },
+  "roles": {
+    "vardict": {
+      "P036": {
+        "primary": {
+          "paragraph_index": 56,
+          "section": "Methods / Duplex sequencing bioinformatic analyses",
+          "paragraph_sha256": "ee5d4d5f24a05940b03471fa8a74c52bd4241320f540a82c247ee83608c94969",
+          "matched_text": "vardict-java"
+        },
+        "supporting": [
+          {
+            "paragraph_index": 56,
+            "section": "Methods / Duplex sequencing bioinformatic analyses",
+            "paragraph_sha256": "ee5d4d5f24a05940b03471fa8a74c52bd4241320f540a82c247ee83608c94969"
+          },
+          {
+            "paragraph_index": 58,
+            "section": "Methods / Duplex sequencing bioinformatic analyses",
+            "paragraph_sha256": "7c18180b1fcf8200a39c29e3864df2560cd1f973062191573f608b7f26af546d"
+          },
+          {
+            "paragraph_index": 54,
+            "section": "Methods / Duplex sequencing bioinformatic analyses",
+            "paragraph_sha256": "40f0ddf2f78f202430b1a08848488c4d7da6a11a270256a7a70863cb3232b7c7"
+          },
+          {
+            "paragraph_index": 57,
+            "section": "Methods / Duplex sequencing bioinformatic analyses",
+            "paragraph_sha256": "0b1f15aec14ec987f4022fd6a98e274b31ef52c9a09f72e0f2130b3f60f9117b"
+          },
+          {
+            "paragraph_index": 59,
+            "section": "Methods / Duplex sequencing bioinformatic analyses",
+            "paragraph_sha256": "411b32bd739266826499e8b66c7e38033ca393b17085999f41fe3b907fad9bd9"
+          },
+          {
+            "paragraph_index": 60,
+            "section": "Methods / Duplex sequencing bioinformatic analyses",
+            "paragraph_sha256": "bd05b72d12fb29c273d6176c0559d01e415164195fcae0c4ff14907126aa9ffd"
+          }
+        ],
+        "doi": "10.1038/s41586-025-09792-4",
+        "pmcid": "PMC13190248",
+        "use_summary": "The released DuplexPipe workflow pinned VarDictJava 1.8.3 for stringent single-sample calling in well-covered human duplex panel and selected off-target regions. The study used its MSI annotation in a later indel site filter.",
+        "version_reported": "1.8.3",
+        "reported_version_locator": "https://raw.githubusercontent.com/oriolpich/normal_tissues_nature_2025/e7bbb9e48c41ddec2a87db557f1d937bfd6d5042/src/duplex_nf/DuplexPipe/modules/vardict.nf#L6",
+        "released_workflow": {
+          "url": "https://raw.githubusercontent.com/oriolpich/normal_tissues_nature_2025/e7bbb9e48c41ddec2a87db557f1d937bfd6d5042/src/duplex_nf/DuplexPipe/modules/vardict.nf#L6",
+          "sha256": "72c37b1f33b8e75bfa88a9e759b4e767b4c2945a36d2ebe957db704955eb461c",
+          "module": "P036/src/duplex_nf/DuplexPipe/modules/vardict.nf",
+          "version_pin": "vardict-java=1.8.3",
+          "executable_command_lines": {
+            "vardict-java -N": [
+              21
+            ]
+          }
+        }
+      },
+      "P056": {
+        "primary": {
+          "paragraph_index": 46,
+          "section": "Methods / Targeted amplicon sequencing variant calling and filtering",
+          "paragraph_sha256": "1ce0d87c76d168220e2d9908b186cef3e57db1a769852bf0c4caccf720ef47b1",
+          "matched_text": "VarDict"
+        },
+        "supporting": [
+          {
+            "paragraph_index": 46,
+            "section": "Methods / Targeted amplicon sequencing variant calling and filtering",
+            "paragraph_sha256": "1ce0d87c76d168220e2d9908b186cef3e57db1a769852bf0c4caccf720ef47b1"
+          }
+        ],
+        "doi": "10.1038/s41586-025-09762-w",
+        "pmcid": "PMC12804087",
+        "use_summary": "VarDict called mouse GRCm39 amplicon variants at a minimum allele fraction of 0.01. The authors applied noise filtering, removed indels and required two overlapping amplicons and five mutant reads.",
+        "version_reported": null,
+        "reported_version_locator": null,
+        "released_workflow": null
+      },
+      "P165": {
+        "primary": {
+          "paragraph_index": 63,
+          "section": "Methods / Mutation calling",
+          "paragraph_sha256": "721b91dd14ecd32a6b7270104cfcb6087fe04ce557adc95b157cebc34ebebdae",
+          "matched_text": "Vardict"
+        },
+        "supporting": [
+          {
+            "paragraph_index": 63,
+            "section": "Methods / Mutation calling",
+            "paragraph_sha256": "721b91dd14ecd32a6b7270104cfcb6087fe04ce557adc95b157cebc34ebebdae"
+          }
+        ],
+        "doi": "10.1038/s41588-026-02673-0",
+        "pmcid": "PMC13447109",
+        "use_summary": "Ampliconseq used VarDict to validate replicate-based calls on mouse GRCm39 targeted reads. The authors applied position-specific sequencing noise and a lower detection threshold of 0.01% VAF.",
+        "version_reported": null,
+        "reported_version_locator": null,
+        "released_workflow": null
+      }
+    },
+    "duplexpipe": {
+      "P036": {
+        "primary": {
+          "paragraph_index": 54,
+          "section": "Methods / Duplex sequencing bioinformatic analyses",
+          "paragraph_sha256": "40f0ddf2f78f202430b1a08848488c4d7da6a11a270256a7a70863cb3232b7c7",
+          "matched_text": "DuplexPipe"
+        },
+        "supporting": [
+          {
+            "paragraph_index": 54,
+            "section": "Methods / Duplex sequencing bioinformatic analyses",
+            "paragraph_sha256": "40f0ddf2f78f202430b1a08848488c4d7da6a11a270256a7a70863cb3232b7c7"
+          },
+          {
+            "paragraph_index": 55,
+            "section": "Methods / Duplex sequencing bioinformatic analyses",
+            "paragraph_sha256": "0d504680db5acb03a605605beb81d9631092aca8f4963b76b729f02c75a805e5"
+          },
+          {
+            "paragraph_index": 56,
+            "section": "Methods / Duplex sequencing bioinformatic analyses",
+            "paragraph_sha256": "ee5d4d5f24a05940b03471fa8a74c52bd4241320f540a82c247ee83608c94969"
+          }
+        ],
+        "doi": "10.1038/s41586-025-09792-4",
+        "pmcid": "PMC13190248",
+        "use_summary": "The authors' Nextflow DuplexPipe workflow processed duplex FASTQs through UMI-aware consensus, remapping and stringent variant calling.",
+        "version_reported": null,
+        "reported_version_locator": null,
+        "released_workflow": null
+      }
+    },
+    "fgbio": {
+      "P036": {
+        "primary": {
+          "paragraph_index": 54,
+          "section": "Methods / Duplex sequencing bioinformatic analyses",
+          "paragraph_sha256": "40f0ddf2f78f202430b1a08848488c4d7da6a11a270256a7a70863cb3232b7c7",
+          "matched_text": "fgbio"
+        },
+        "supporting": [
+          {
+            "paragraph_index": 54,
+            "section": "Methods / Duplex sequencing bioinformatic analyses",
+            "paragraph_sha256": "40f0ddf2f78f202430b1a08848488c4d7da6a11a270256a7a70863cb3232b7c7"
+          },
+          {
+            "paragraph_index": 55,
+            "section": "Methods / Duplex sequencing bioinformatic analyses",
+            "paragraph_sha256": "0d504680db5acb03a605605beb81d9631092aca8f4963b76b729f02c75a805e5"
+          }
+        ],
+        "doi": "10.1038/s41586-025-09792-4",
+        "pmcid": "PMC13190248",
+        "use_summary": "The study used fgbio for UMI extraction and grouping, duplex consensus calling, consensus-read filtering and end clipping.",
+        "version_reported": "2.2.1",
+        "reported_version_locator": "Methods / Duplex sequencing bioinformatic analyses",
+        "released_workflow": null
+      },
+      "P137": {
+        "primary": {
+          "paragraph_index": 45,
+          "section": "Methods / Processing of sequencing data",
+          "paragraph_sha256": "7ec371fd9586c0904f830e9c506556138ac11a00f295557bd961d4169e4541a8",
+          "matched_text": "Fgbio"
+        },
+        "supporting": [
+          {
+            "paragraph_index": 45,
+            "section": "Methods / Processing of sequencing data",
+            "paragraph_sha256": "7ec371fd9586c0904f830e9c506556138ac11a00f295557bd961d4169e4541a8"
+          }
+        ],
+        "doi": "10.1038/s41588-025-02349-1",
+        "pmcid": "PMC12695633",
+        "use_summary": "FastqToBam generated unmapped BAMs for FFPE–PS specimens. GroupReadsByUMI then grouped UMIs by adjacency with one edit and minimum mapping quality 30.",
+        "version_reported": "1.3.0",
+        "reported_version_locator": "Methods / Processing of sequencing data",
+        "released_workflow": null
+      }
+    },
+    "mosdepth": {
+      "P036": {
+        "primary": {
+          "paragraph_index": 56,
+          "section": "Methods / Duplex sequencing bioinformatic analyses",
+          "paragraph_sha256": "ee5d4d5f24a05940b03471fa8a74c52bd4241320f540a82c247ee83608c94969",
+          "matched_text": "Mosdepth"
+        },
+        "supporting": [
+          {
+            "paragraph_index": 56,
+            "section": "Methods / Duplex sequencing bioinformatic analyses",
+            "paragraph_sha256": "ee5d4d5f24a05940b03471fa8a74c52bd4241320f540a82c247ee83608c94969"
+          }
+        ],
+        "doi": "10.1038/s41586-025-09792-4",
+        "pmcid": "PMC13190248",
+        "use_summary": "mosdepth measured per-base and in-target sequencing depth. Off-target regions with median coverage above 15,000 entered calling.",
+        "version_reported": "0.3.5",
+        "reported_version_locator": "Methods / Duplex sequencing bioinformatic analyses",
+        "released_workflow": null
+      },
+      "P214": {
+        "primary": {
+          "paragraph_index": 9,
+          "section": "Material and methods / HiFi lrGS (HiFi sequencing)",
+          "paragraph_sha256": "e9fd004791b874738b6d491b0fc29645d548d0cc65a2f4f19d0723ff2d4fc42c",
+          "matched_text": "MosDepth"
+        },
+        "supporting": [
+          {
+            "paragraph_index": 9,
+            "section": "Material and methods / HiFi lrGS (HiFi sequencing)",
+            "paragraph_sha256": "e9fd004791b874738b6d491b0fc29645d548d0cc65a2f4f19d0723ff2d4fc42c"
+          }
+        ],
+        "doi": "10.1016/j.ajhg.2026.04.001",
+        "pmcid": "PMC13277683",
+        "use_summary": "MosDepth assessed depth of coverage in the HiFi long-read genome sequencing pipeline.",
+        "version_reported": "0.3.11",
+        "reported_version_locator": "Material and methods / HiFi lrGS (HiFi sequencing)",
+        "released_workflow": null
+      },
+      "P216": {
+        "primary": {
+          "paragraph_index": 16,
+          "section": "Subjects and methods / Computing normalized chrY coverage",
+          "paragraph_sha256": "df62326273242e5a6b51ecc42187762d71bbba165ead08bf43e4335cd7516665",
+          "matched_text": "mosdepth"
+        },
+        "supporting": [
+          {
+            "paragraph_index": 16,
+            "section": "Subjects and methods / Computing normalized chrY coverage",
+            "paragraph_sha256": "df62326273242e5a6b51ecc42187762d71bbba165ead08bf43e4335cd7516665"
+          }
+        ],
+        "doi": "10.1016/j.ajhg.2025.08.016",
+        "pmcid": "PMC12696490",
+        "use_summary": "mosdepth computed median coverage of selected chrY and autosomal exons from CRAMs for matched-exon normalization of chrY coverage.",
+        "version_reported": null,
+        "reported_version_locator": null,
+        "released_workflow": null
+      }
+    },
+    "pisces": {
+      "P056": {
+        "primary": {
+          "paragraph_index": 43,
+          "section": "Methods / Hybridization capture sequencing variant calling and filtering",
+          "paragraph_sha256": "8029fc42d1b42471725968129b1e8dcdddec30c3b3af5b3f540c30458c279fbd",
+          "matched_text": "Pisces"
+        },
+        "supporting": [
+          {
+            "paragraph_index": 43,
+            "section": "Methods / Hybridization capture sequencing variant calling and filtering",
+            "paragraph_sha256": "8029fc42d1b42471725968129b1e8dcdddec30c3b3af5b3f540c30458c279fbd"
+          }
+        ],
+        "doi": "10.1038/s41586-025-09762-w",
+        "pmcid": "PMC12804087",
+        "use_summary": "Pisces stitched reads, called SNVs and recalibrated variants for the separate hybrid-capture panel. Normal samples ran in both somatic and germline modes.",
+        "version_reported": "5.2.10.49",
+        "reported_version_locator": "Methods / Hybridization capture sequencing variant calling and filtering",
+        "released_workflow": null
+      }
+    },
+    "replow": {
+      "P165": {
+        "primary": {
+          "paragraph_index": 63,
+          "section": "Methods / Mutation calling",
+          "paragraph_sha256": "721b91dd14ecd32a6b7270104cfcb6087fe04ce557adc95b157cebc34ebebdae",
+          "matched_text": "RePlow"
+        },
+        "supporting": [
+          {
+            "paragraph_index": 63,
+            "section": "Methods / Mutation calling",
+            "paragraph_sha256": "721b91dd14ecd32a6b7270104cfcb6087fe04ce557adc95b157cebc34ebebdae"
+          }
+        ],
+        "doi": "10.1038/s41588-026-02673-0",
+        "pmcid": "PMC13447109",
+        "use_summary": "RePlow estimated low-frequency mutations from replicate amplicon reads, modeling background errors and adjusting allele fractions. The retained variants had a positive probability log ratio in both replicates.",
+        "version_reported": null,
+        "reported_version_locator": null,
+        "released_workflow": null
+      }
+    },
+    "sambamba": {
+      "P036": {
+        "primary": {
+          "paragraph_index": 55,
+          "section": "Methods / Duplex sequencing bioinformatic analyses",
+          "paragraph_sha256": "0d504680db5acb03a605605beb81d9631092aca8f4963b76b729f02c75a805e5",
+          "matched_text": "sambamba"
+        },
+        "supporting": [
+          {
+            "paragraph_index": 55,
+            "section": "Methods / Duplex sequencing bioinformatic analyses",
+            "paragraph_sha256": "0d504680db5acb03a605605beb81d9631092aca8f4963b76b729f02c75a805e5"
+          },
+          {
+            "paragraph_index": 54,
+            "section": "Methods / Duplex sequencing bioinformatic analyses",
+            "paragraph_sha256": "40f0ddf2f78f202430b1a08848488c4d7da6a11a270256a7a70863cb3232b7c7"
+          }
+        ],
+        "doi": "10.1038/s41586-025-09792-4",
+        "pmcid": "PMC13190248",
+        "use_summary": "The released DuplexPipe preprocessing module invoked Sambamba 1.0 to sort, index and obtain alignment flag statistics. The paper assigns template-coordinate sorting to SAMtools.",
+        "version_reported": "1.0",
+        "reported_version_locator": "https://raw.githubusercontent.com/oriolpich/normal_tissues_nature_2025/e7bbb9e48c41ddec2a87db557f1d937bfd6d5042/src/duplex_nf/DuplexPipe/modules/preprocessing.nf#L216",
+        "released_workflow": {
+          "url": "https://raw.githubusercontent.com/oriolpich/normal_tissues_nature_2025/e7bbb9e48c41ddec2a87db557f1d937bfd6d5042/src/duplex_nf/DuplexPipe/modules/preprocessing.nf#L216",
+          "sha256": "47298c125e6d54fba3f06cdb55ca397e2e7e5cbfdcf4f9b54c47a1faf8488ff0",
+          "module": "P036/src/duplex_nf/DuplexPipe/modules/preprocessing.nf",
+          "version_pin": "sambamba=1.0",
+          "executable_command_lines": {
+            "sambamba sort": [
+              234
+            ],
+            "sambamba index": [
+              300
+            ],
+            "sambamba flagstat": [
+              301
+            ]
+          }
+        }
+      }
+    },
+    "bcftools": {
+      "P036": {
+        "primary": {
+          "paragraph_index": 56,
+          "section": "Methods / Duplex sequencing bioinformatic analyses",
+          "paragraph_sha256": "ee5d4d5f24a05940b03471fa8a74c52bd4241320f540a82c247ee83608c94969",
+          "matched_text": "bcftools"
+        },
+        "supporting": [
+          {
+            "paragraph_index": 56,
+            "section": "Methods / Duplex sequencing bioinformatic analyses",
+            "paragraph_sha256": "ee5d4d5f24a05940b03471fa8a74c52bd4241320f540a82c247ee83608c94969"
+          },
+          {
+            "paragraph_index": 54,
+            "section": "Methods / Duplex sequencing bioinformatic analyses",
+            "paragraph_sha256": "40f0ddf2f78f202430b1a08848488c4d7da6a11a270256a7a70863cb3232b7c7"
+          }
+        ],
+        "doi": "10.1038/s41586-025-09792-4",
+        "pmcid": "PMC13190248",
+        "use_summary": "The released DuplexPipe postcalling module normalized and split variant alleles with BCFtools 1.18 before consequence annotation.",
+        "version_reported": "1.18",
+        "reported_version_locator": "https://raw.githubusercontent.com/oriolpich/normal_tissues_nature_2025/e7bbb9e48c41ddec2a87db557f1d937bfd6d5042/src/duplex_nf/DuplexPipe/modules/postcalling.nf#L4",
+        "released_workflow": {
+          "url": "https://raw.githubusercontent.com/oriolpich/normal_tissues_nature_2025/e7bbb9e48c41ddec2a87db557f1d937bfd6d5042/src/duplex_nf/DuplexPipe/modules/postcalling.nf#L4",
+          "sha256": "083360519b3ab23d7109e38e6b5cbfaaa39d2c6990a4659bc76f8983b3cddb99",
+          "module": "P036/src/duplex_nf/DuplexPipe/modules/postcalling.nf",
+          "version_pin": "bcftools=1.18",
+          "executable_command_lines": {
+            "bcftools norm": [
+              22
+            ]
+          }
+        }
+      }
+    },
+    "vep": {
+      "P036": {
+        "primary": {
+          "paragraph_index": 56,
+          "section": "Methods / Duplex sequencing bioinformatic analyses",
+          "paragraph_sha256": "ee5d4d5f24a05940b03471fa8a74c52bd4241320f540a82c247ee83608c94969",
+          "matched_text": "vep"
+        },
+        "supporting": [
+          {
+            "paragraph_index": 56,
+            "section": "Methods / Duplex sequencing bioinformatic analyses",
+            "paragraph_sha256": "ee5d4d5f24a05940b03471fa8a74c52bd4241320f540a82c247ee83608c94969"
+          },
+          {
+            "paragraph_index": 54,
+            "section": "Methods / Duplex sequencing bioinformatic analyses",
+            "paragraph_sha256": "40f0ddf2f78f202430b1a08848488c4d7da6a11a270256a7a70863cb3232b7c7"
+          }
+        ],
+        "doi": "10.1038/s41586-025-09792-4",
+        "pmcid": "PMC13190248",
+        "use_summary": "The released DuplexPipe postcalling module annotated human variant consequences with Ensembl VEP 109 after BCFtools normalization.",
+        "version_reported": "109",
+        "reported_version_locator": "https://raw.githubusercontent.com/oriolpich/normal_tissues_nature_2025/e7bbb9e48c41ddec2a87db557f1d937bfd6d5042/src/duplex_nf/DuplexPipe/modules/postcalling.nf#L4",
+        "released_workflow": {
+          "url": "https://raw.githubusercontent.com/oriolpich/normal_tissues_nature_2025/e7bbb9e48c41ddec2a87db557f1d937bfd6d5042/src/duplex_nf/DuplexPipe/modules/postcalling.nf#L4",
+          "sha256": "083360519b3ab23d7109e38e6b5cbfaaa39d2c6990a4659bc76f8983b3cddb99",
+          "module": "P036/src/duplex_nf/DuplexPipe/modules/postcalling.nf",
+          "version_pin": "ensembl-vep=109",
+          "executable_command_lines": {
+            "vep  --species homo_sapiens": [
+              23
+            ]
+          }
+        }
+      }
+    }
+  },
+  "study_source_manifest": "docs/literature/vardict/STUDY-SOURCES.json",
+  "study_source_manifest_sha256": "b28ddcc6859c1b6542bd8c8409ea413411ccdb4aa75dc22d30071c4f9cc11a86",
+  "scope": "Corpus-wide census for VarDict and the five newly registered providers. Three established provider families receive source-code-supported P036 observations.",
+  "qualified_jar_sha256": "ee5502d7075f98c59a7f4c0f9173ebc007676761325eed1d50693f812f1fc9e7"
+}

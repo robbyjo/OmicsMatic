@@ -1,3 +1,17 @@
+# VarDictJava 1.8.3 calling and P036 site masks
+
+250 papers · 566 named tools · 292 validated families (68 native, 224 upstream) · 2,958 of 2,958 uses reviewed · 253 missing labels.
+
+VarDictJava 1.8.3 single-sample, paired and amplicon calling through its R and Perl postprocessors, including the released P036 stringent caller settings. A separate Java operation computes P036's two site masks.
+
+**Warnings and required actions**
+
+Supply matching indexed BAMs, reference and target intervals. The P036 site-mask procedure also requires the combined pre-QC data. The EGA reads require authorized access, and Supplementary Table 3 contains final calls.
+
+[Command and comparison results](../../literature/vardict/STUDIES.md)
+
+---
+
 # Software reported in P153 Code availability
 
 250 papers · 561 named tools · 291 validated families (68 native, 223 upstream) · 2,947 of 2,947 uses reviewed · 249 missing labels.

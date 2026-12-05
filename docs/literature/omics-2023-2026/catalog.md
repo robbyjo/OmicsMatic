@@ -1,3 +1,17 @@
+# VarDictJava 1.8.3 calling and P036 site masks
+
+250 papers · 566 named tools · 292 validated families (68 native, 224 upstream) · 2,958 of 2,958 uses reviewed · 253 missing labels.
+
+VarDictJava 1.8.3 single-sample, paired and amplicon calling through its R and Perl postprocessors, including the released P036 stringent caller settings. A separate Java operation computes P036's two site masks.
+
+**Warnings and required actions**
+
+Supply matching indexed BAMs, reference and target intervals. The P036 site-mask procedure also requires the combined pre-QC data. The EGA reads require authorized access, and Supplementary Table 3 contains final calls.
+
+[Command and comparison results](../../literature/vardict/STUDIES.md)
+
+---
+
 # Software reported in P153 Code availability
 
 250 papers · 561 named tools · 291 validated families (68 native, 223 upstream) · 2,947 of 2,947 uses reviewed · 249 missing labels.
@@ -2963,13 +2977,19 @@ Nature · 2025-12-10 · [DOI](https://doi.org/10.1038/s41586-025-09792-4) · [Pr
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | AlphaMissense | Annotated duplex-sequencing mutations with AlphaMissense and classified scores strictly above 0.56 as putative drivers. The study reported 14 distinct putative BRAF driver mutations across 11 samples from one person. | Methods / Duplex sequencing bioinformatic analyses |
+| BCFtools | The released DuplexPipe postcalling module normalized and split variant alleles with BCFtools 1.18 before consequence annotation. | Methods / Duplex sequencing bioinformatic analyses; released workflow postcalling.nf |
 | BWA | BWA-MEM aligned reads after UMI extraction to a GRCh38 reference without alternate contigs. Duplex consensus processing followed separately. | Methods / Duplex sequencing bioinformatic analyses |
 | dndscv | Estimated positive and negative selection using a bespoke coding reference for the sequencing panel, with the192-channel opportunity matrix adjusted by per-gene median coverage for each sample, tissue and cohort and zero coverage at blacklisted sites. | Methods / Positive selection analyses |
+| DuplexPipe | The authors' Nextflow DuplexPipe workflow processed duplex FASTQs through UMI-aware consensus, remapping and stringent variant calling. | Methods / Duplex sequencing bioinformatic analyses |
+| Ensembl VEP | The released DuplexPipe postcalling module annotated human variant consequences with Ensembl VEP 109 after BCFtools normalization. | Methods / Duplex sequencing bioinformatic analyses; released workflow postcalling.nf |
+| fgbio | The study used fgbio for UMI extraction and grouping, duplex consensus calling, consensus-read filtering and end clipping. | Methods / Duplex sequencing bioinformatic analyses |
 | hdp | The authors used the hdp software to extract mutational signatures from normal tissues of patients exposed to cancer therapies. They organized samples by patient and tissue and ran 100 independent chains. | Methods / Mutational signature analysis |
+| mosdepth | mosdepth measured per-base and in-target sequencing depth. Off-target regions with median coverage above 15,000 entered calling. | Methods / Duplex sequencing bioinformatic analyses |
 | NanoSeq | The cancerit NanoSeq 3.5.5 pipeline called somatic variants in normal tissues of individuals exposed to cancer treatment. Whole-genome sequence or a separate NanoSeq sample from the same individual supplied the normal control. | Methods / Duplex sequencing bioinformatic analyses |
 | Nextflow | Used a bespoke Nextflow DuplexPipe workflow for duplex FASTQ processing with fgbio2.2.1, UMI extraction using FastqToBam and bwa-mem0.7.17 alignment. The reference is GRCh38 GCA_000001405.15 without alternate contigs and with a U2FA1 mapping patch. | Methods / Duplex sequencing bioinformatic analyses |
+| Sambamba | The released DuplexPipe preprocessing module invoked Sambamba 1.0 to sort, index and obtain alignment flag statistics. The paper assigns template-coordinate sorting to SAMtools. | Methods / Duplex sequencing bioinformatic analyses; released workflow preprocessing.nf |
 | SAMtools | SAMtools sorted reformatted BAM files in template-coordinate order before UMI grouping and duplex consensus calling. | Methods / Duplex sequencing bioinformatic analyses |
-| VarDict | VarDict called variants in sufficiently covered sequencing-panel regions and provided an indel microsatellite-instability annotation used during filtering. | Methods / Duplex sequencing bioinformatic analyses |
+| VarDict | The released DuplexPipe workflow pinned VarDictJava 1.8.3 for stringent single-sample calling in well-covered human duplex panel and selected off-target regions. The study used its MSI annotation in a later indel site filter. | Methods / Duplex sequencing bioinformatic analyses; released workflow vardict.nf |
 
 XML SHA-256: `31cdaf15cf7c4bbe58add2c4a6e8b0c2edecf1135a9a5c21e667c390351bbd8f`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 
@@ -3514,9 +3534,10 @@ Nature · 2025-12-03 · [DOI](https://doi.org/10.1038/s41586-025-09762-w) · [Pr
 | dndscv | Identified genes under positive or negative selection using a supplied mm10_Ens96_dNdScv.rda reference, with both per-gene-per-sample and coding-per-sample mutation limits set to Inf. | Methods / Identification of driver genes |
 | Ensembl VEP | Mouse hybrid-capture variants used Ensembl gene build96 and canonical transcripts; a separate amplicon branch used GRCm39. Human INCISE variants were reannotated through vcf2maf1.6.22 and VEP112. | Methods / Hybridization capture sequencing variant calling and filtering |
 | Fiji/ImageJ | Manually counted tumors in confocal image volumes of optically cleared intestinal pieces and extrapolated the total tumor count. | Methods / Intestinal tumour count and microscopy |
+| Pisces | Pisces stitched reads, called SNVs and recalibrated variants for the separate hybrid-capture panel. Normal samples ran in both somatic and germline modes. | Methods / Hybridization capture sequencing variant calling and filtering |
 | QuPath | Performed immunohistochemistry and RNAscope image analysis and quantification. | Methods / Data analysis and visualization |
 | UCSC liftOver | Mapped capture-bait coordinates to mouse GRCm38 before assessing target-gene coverage and downstream tumor/normal variant analysis. | Methods / Hybridization capture panel sequencing |
-| VarDict | VarDict served as the mutation caller inside Ampliconseq for the mouse targeted sequencing data. The authors subsequently filtered candidate calls by read and overlapping-amplicon support. | Methods / Targeted amplicon sequencing variant calling and filtering |
+| VarDict | VarDict called mouse GRCm39 amplicon variants at a minimum allele fraction of 0.01. The authors applied noise filtering, removed indels and required two overlapping amplicons and five mutant reads. | Methods / Targeted amplicon sequencing variant calling and filtering |
 
 XML SHA-256: `43adc653ca98d1d5fb7e866c3e0a89012be1b89f976d820602daa093783ac737`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 
@@ -5214,6 +5235,7 @@ Nature Genetics · 2025-11-05 · [DOI](https://doi.org/10.1038/s41588-025-02349-
 | --- | --- | --- |
 | BWA | Picard produced FASTQ from unmapped BAM. BWA-MEM aligned the reads to GRCh38/hg38 before downstream analysis. | Methods / Processing of sequencing data |
 | DESeq2 | Used DESeq2 variance stabilization for between-sample comparisons of the same gene. TPM was described separately for constitutive gene-expression comparisons; an EPICC 2.Rmd script was referenced. | Methods / Processing of sequencing data |
+| fgbio | FastqToBam generated unmapped BAMs for FFPE–PS specimens. GroupReadsByUMI then grouped UMIs by adjacency with one edit and minimum mapping quality 30. | Methods / Processing of sequencing data |
 | GenomicRanges | Used distanceToNearest() to associate predicted TF binding sites with recurrent SCAA-loss peaks using a distance strictly below 1,000 bp, then selected TFs associated with more than two regions for plotting. | Methods / SCAA and SCAA loss analysis / TF analysis |
 | Mutect2 | Used Mutect2 4.1.4.1 with a targeted-panel BED file and matched normal samples from adjacent muscle after realignment to GRCh38/hg38. Per-patient VCFs were then merged and supplied to Platypus 0.8.1.1 for multiregion variant calling. | Methods / Processing of sequencing data |
 | Picard | Exported FASTQs with SamToFastq and restored the unmapped BAM metadata using MergeBamAlignment after BWA-MEM alignment and before fgbio UMI grouping. | Methods / Processing of sequencing data |
@@ -5783,12 +5805,13 @@ Nature Genetics · 2026-07-28 · [DOI](https://doi.org/10.1038/s41588-026-02673-
 | GSVA | Applied GSVA to SCT-normalized spot expression using mouse Hallmark gene sets with at least five members. The authors scaled pathway scores before comparing each neighborhood with the others. | Methods / GSVA |
 | Harmony | Harmony integrated individual slide objects into a merged Seurat representation before spatial clustering in the mouse colitis analysis. | Methods / Spatial transcriptomics |
 | Loupe Browser | Extracted spot barcodes assigned to each 2-mm biopsy for pseudo-bulk comparison with the DNA samples. | Methods / Spatial transcriptomics |
+| RePlow | RePlow estimated low-frequency mutations from replicate amplicon reads, modeling background errors and adjusting allele fractions. The retained variants had a positive probability log ratio in both replicates. | Methods / Mutation calling |
 | sctransform | Applied SCTransform per Visium FFPE slide after SpaceRanger 3 processing, before Harmony and downstream clustering/markers. | Methods / Spatial transcriptomics |
 | Seurat | Processes spatial RNA with SCT and Harmony, identifies cluster markers, transfers reference cluster labels using SCT/FindTransferAnchors/TransferData, and computes cluster averages for cross-model matching. | Methods / Spatial transcriptomics |
 | Slingshot | Applied Slingshot to major epithelial-rich spatial neighbourhood states, reporting an origin at cluster3, a branch at cluster2 and paths toward repair cluster4 and immune-refractory cluster0; interpreted this topology alongside separate SpaceFlow ordering and tumour-burden correlations. | Results / Evolution of cellular neighborhoods with neoplasia |
 | Space Ranger | Reported mapping mouse Visium reads against mm10 using 3.0.1. Kept spots with at least 500 counts and 200 detected features before Seurat analysis. Loupe supplied biopsy spot assignments. | Methods / Spatial transcriptomics |
 | UMAP | Performed PCA and UMAP on merged, SCT-normalized reference/query spatial transcriptomic objects within a Seurat cluster-label-transfer workflow, following slide-level preprocessing and integration. | Methods / Transfer of cluster labels |
-| VarDict | VarDict called variants from GRCm39-aligned amplicon reads in the independent Ampliconseq validation of mutation calls. | Methods / Mutation calling |
+| VarDict | Ampliconseq used VarDict to validate replicate-based calls on mouse GRCm39 targeted reads. The authors applied position-specific sequencing noise and a lower detection threshold of 0.01% VAF. | Methods / Mutation calling |
 
 XML SHA-256: `386edeb2a738e47e95aac498040d22bc7ce1b5ae2c0b6e3f151d81aede695a1b`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 
@@ -6702,6 +6725,7 @@ American Journal of Human Genetics · 2026-04-27 · [DOI](https://doi.org/10.101
 | --- | --- | --- |
 | BCFtools | Identified ROH using BCFtools 1.14. Supplementary Table S5 specifies one worker thread and a default allele frequency of 0.4 for DeepVariant calls. It also specifies splitting multiallelics, FASTA normalization and sorting, and lists csq in annotation processing. | Material and methods / HiFi lrGS (HiFi sequencing) |
 | Integrative Genomics Viewer (IGV) | Independently reviewed methylation-containing HiFi BAMs in IGV with two scientists,inspecting relevant CpG islands in positive and control samples;the Results also note a mosaic SCN1A deletion visible in IGV despite a missed automatic call. | Material and methods / Detection of imprinting-related methylation signatures using HiFi |
+| mosdepth | MosDepth assessed depth of coverage in the HiFi long-read genome sequencing pipeline. | Material and methods / HiFi lrGS (HiFi sequencing) |
 | pbmm2 | Human HiFi long-read genome reads were mapped to GRCh38 with pbmm2 1.17.0. A separate paragraph describes mapping 5mC-tagged ccs reads to hg38 with the same edition. | Material and methods / HiFi lrGS (HiFi sequencing) |
 | WhatsHap | Used WhatsHap2.4 for SNV phasing and haplotype tagging in a PacBio HiFi long-read genome-sequencing workflow, with reads aligned to GRCh38 by pbmm2. Variant calling and structural-variant/repeat/copy-number analyses used distinct named tools. A primary comparison-table row also associates WhatsHap2.4 with the haplotig-generation workflow; that row is supporting evidence, not an additional paper-tool use. | Material and methods / HiFi lrGS (HiFi sequencing) |
 
@@ -6740,6 +6764,7 @@ American Journal of Human Genetics · 2025-09-11 · [DOI](https://doi.org/10.101
 | GATK | Used available TCGA WGS segmentation from the cited GATK4 CNV workflow as a comparison. Downsampled UKB exome CRAMs for 4,200 individuals at fractions 0.1, 0.3 and 0.6 with DownsampleSam. | Subjects and methods / Other mLOY estimation methods in TCGA |
 | GCTA | Identify independent association signals with GCTA-COJO using a 5e-8 threshold, reported &gt;1Mb independence and collinearity&lt;0.9. | Subjects and methods / Genetic validation: GWAS |
 | GCTA-COJO | Identify independent association signals with GCTA-COJO using a 5e-8 threshold, reported &gt;1Mb independence and collinearity&lt;0.9. | Subjects and methods / Genetic validation: GWAS |
+| mosdepth | mosdepth computed median coverage of selected chrY and autosomal exons from CRAMs for matched-exon normalization of chrY coverage. | Subjects and methods / Computing normalized chrY coverage |
 | Picard | Ran DownsampleSam through GATK 4.4.0.0 on exome CRAMs at three retention fractions. Picard appears in the linked tool documentation. | Subjects and methods / Exome coverage downsampling |
 | PLINK 2 | Calculates genotype PCs with PLINK 2 in European-ancestry men using the selected LD-pruned SNP panel. | Subjects and methods / Genetic validation: GWAS |
 | REGENIE | Ran REGENIE in two steps: ridge whole-genome predictors on 611713 variants, then association on 9607831 imputed variants with age, ever-smoking, batch, WES release and ten PCs. | Subjects and methods / Genetic validation: GWAS |
