@@ -153,6 +153,7 @@ def transition(cache):
                                       guide_label="Study inputs, source versions and replay limits"))
     handover = before[HANDOVER].decode()
     changes = [
+        ("# Omics toolbox handover, 2026-12-04", "# Omics toolbox handover, 2026-12-05"),
         ("**280 tool families**", "**281 tool families**"), ("59 native Java families", "60 native Java families"),
         ("2,813 have individually reviewed sources and 58 await review", "2,820 have individually reviewed sources and 51 await review"),
         ("205 missing labels", "204 missing labels"),
@@ -160,7 +161,7 @@ def transition(cache):
         ("\n\nThe igraph commands cover",
          "\n\nThe isoTWAS 1.0.0 commands cover the per-transcript burden test and stagewise association testing. The stagewise comparison used both original cortex association workbooks across all 15 traits. "
          "CELLEX and CELLECT are promising next targets because all three P192 cohorts have public counts and cell-type annotations, and Table S1 supplies enrichment results. "
-         "[Burden test](isotwas/NATIVE.md) · [Stagewise testing](isotwas/STAGEWISE.md) · [Original burden comparison](isotwas/ORIGINAL-COMPARISON.json) · [Seven study uses and input availability](isotwas/STUDY-ROLES.md)"
+         "[Burden test](isotwas/NATIVE.md) · [Stagewise testing](isotwas/STAGEWISE.md) · [Original burden comparison](isotwas/ORIGINAL-COMPARISON.json) · [Independent discovery worksheet comparison](isotwas/SELECTED-TABLES.md) · [Seven study uses and input availability](isotwas/STUDY-ROLES.md)"
          "\n\nThe igraph commands cover")]
     for old, new in changes:
         require(handover.count(old) == 1, "Handover baseline changed")

@@ -1,8 +1,8 @@
-# Omics toolbox handover, 2026-12-04
+# Omics toolbox handover, 2026-12-05
 
 The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **281 tool families** have validated operations, including 60 native Java families and 221 upstream integrations. Of 2,871 paper–tool observations, 2,820 have individually reviewed sources and 51 await review. The inventory lists 506 named tools, including 204 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](isotwas/REGISTRY.json)
 
-The isoTWAS 1.0.0 commands cover the per-transcript burden test and stagewise association testing. The stagewise comparison used both original cortex association workbooks across all 15 traits. CELLEX and CELLECT are promising next targets because all three P192 cohorts have public counts and cell-type annotations, and Table S1 supplies enrichment results. [Burden test](isotwas/NATIVE.md) · [Stagewise testing](isotwas/STAGEWISE.md) · [Original burden comparison](isotwas/ORIGINAL-COMPARISON.json) · [Seven study uses and input availability](isotwas/STUDY-ROLES.md)
+The isoTWAS 1.0.0 commands cover the per-transcript burden test and stagewise association testing. The stagewise comparison used both original cortex association workbooks across all 15 traits. CELLEX and CELLECT are promising next targets because all three P192 cohorts have public counts and cell-type annotations, and Table S1 supplies enrichment results. [Burden test](isotwas/NATIVE.md) · [Stagewise testing](isotwas/STAGEWISE.md) · [Original burden comparison](isotwas/ORIGINAL-COMPARISON.json) · [Independent discovery worksheet comparison](isotwas/SELECTED-TABLES.md) · [Seven study uses and input availability](isotwas/STUDY-ROLES.md)
 
 The igraph commands cover graph construction, degree and Louvain on a supplied graph. Source reviews include four papers and distinguish graph construction from nearest-neighbor search and plotting. [Study roles](igraph/STUDY-ROLES.md) · [Graph comparisons](igraph/STUDIES.md) · [P032 directed graphs](igraph/P032.md) · [P051 reconstruction](igraph/P051.md)
 

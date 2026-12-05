@@ -1,0 +1,64 @@
+{
+  "status": "completed",
+  "published_software_and_catalog_commit": "1470916495c056f8bcdf5e7af7a401a3f939cc69",
+  "removed_root": "/tmp/omicsmatic-isotwas-stagewise",
+  "removed_top_level_entries": [
+    "DEVELOPMENTAL-REFERENCE.json",
+    "STAGEWISE-COMPARISON.json",
+    "acat-install.log",
+    "archive.py",
+    "compare_stagewise.py",
+    "comparison.pid",
+    "full-comparison.log",
+    "full-comparison.sh",
+    "original_stagewise.R",
+    "pilot",
+    "pinned_reference.py",
+    "prepare-final.log",
+    "prepare-final.pid",
+    "prepare.log",
+    "prepare.pid",
+    "prepare_stagewise.py",
+    "qualification",
+    "rlib",
+    "source",
+    "studies",
+    "studies-final"
+  ],
+  "logical_file_bytes_in_scope": 548391993,
+  "retired_allocated_bytes_excluding_retained_hardlinks": 292458496,
+  "file_system_free_bytes_before": 1775424978944,
+  "file_system_free_bytes_after": 1775717437440,
+  "observed_free_space_change_bytes": 292458496,
+  "private_scientific_result_pairs": 60,
+  "private_scientific_tables": 120,
+  "private_manifest_files_verified_before_and_after": 126,
+  "retained_location": "~/.local/share/omicsmatic/results/isotwas/P108-stagewise-v1",
+  "preserved_hardlinked_files": 126,
+  "preservation_checks": [
+    "No active current-user process had an open file, executable or working directory in the removed root.",
+    "The named task directory had the expected entries, owned files, a single filesystem, and no symbolic links or Git working tree.",
+    "The 30 tissue/trait original and native tables were retained privately and checked against the private manifest after removal.",
+    "The complete original supplemental workbook was read back from its pinned GCS generation and verified before removal."
+  ],
+  "public_reference": {
+    "receipt": "DEVELOPMENTAL-REFERENCE.json",
+    "uri": "gs://fhs-data/joehanes/omicsmatic/references/isotwas/P108-v1/P108-SupplementaryData13.xlsx",
+    "generation": "1796449774517931",
+    "bytes": 116050652,
+    "sha256": "1cc697337fbb830585ba3092129046b5fd9923373ae3ae8c3fec1e8f0b286605",
+    "restore": [
+      "gcloud",
+      "storage",
+      "cp",
+      "gs://fhs-data/joehanes/omicsmatic/references/isotwas/P108-v1/P108-SupplementaryData13.xlsx#1796449774517931",
+      "P108-SupplementaryData13.xlsx"
+    ]
+  },
+  "reproduction": [
+    "tools/literature/isotwas/prepare_stagewise.py",
+    "tools/literature/isotwas/original_stagewise.R",
+    "tools/literature/isotwas/compare_stagewise.py"
+  ],
+  "scope": "Linux stagewise development/test artifacts only. The private retained tables and all other project paths were preserved."
+}
