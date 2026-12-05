@@ -1,0 +1,32 @@
+{
+  "feature": "Public msigdbr study-code evidence",
+  "temporary_paths_removed": [
+    {
+      "path": "/tmp/omicsmatic-msigdbr-code-y7v8g05h",
+      "members": {
+        "study.pyz": 5031
+      }
+    },
+    {
+      "path": "/tmp/omicsmatic-msigdbr-study-code-ioide_63",
+      "members": {
+        "10_GSEA_analysis_MED12_KO.R": 2354,
+        "4fasttopic_pathway.Rmd": 10227,
+        "6.1union_calculate.R": 5165,
+        "deg_dep_utils.R": 2456
+      }
+    }
+  ],
+  "scope": "Two private per-run temporary directories on the authorized analysis host. Python removed both after the four unmodified author scripts were completely read back at their recorded GCS generations.",
+  "logical_bytes_removed": 25233,
+  "reference_receipt": "STUDY-CODE-REFERENCES.json",
+  "recovery": "Restore the four original files with the generation-qualified gs:// commands in the reference receipt. Recreate the software launcher from study_code_sources.py and its committed reference helpers.",
+  "free_bytes_before": 1779064668160,
+  "free_bytes_after": 1779385163776,
+  "measured_volume_free_change_bytes": 320495616,
+  "measurement_scope": "Shared filesystem free-space delta during staging cleanup. Other active analyses also changed disk usage.",
+  "checks": [
+    "Both exact directories were owned by the authorized host account, mode 0700, and contained only the enumerated ordinary files.",
+    "Both exact staging directories were absent after the successful source verification process exited. Other worktrees, runtimes and study data were outside these paths."
+  ]
+}

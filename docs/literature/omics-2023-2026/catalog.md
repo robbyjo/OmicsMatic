@@ -1,3 +1,17 @@
+# Human gene-set memberships from msigdbr 7.5.1
+
+250 papers · 501 named tools · 279 validated families (58 native, 221 upstream) · 2,804 of 2,862 observations reviewed · 58 pending · 201 missing labels.
+
+Four studies retrieved human reference memberships for enrichment or scoring. The authors' scripts document separate uses of gene symbols and Entrez identifiers.
+
+**Warnings and required actions**
+
+Restore the 7.5.1 reference and choose the collection and gene identifier used in your study. The native command returns memberships. Enrichment and signature scoring have separate inputs and settings.
+
+[Study roles, reference and comparisons](../../literature/msigdbr/STUDY-ROLES.md)
+
+---
+
 # Ancient human relatedness and identity-by-descent tools
 
 250 papers · 500 named tools · 278 validated families (57 native, 221 upstream) · 2,800 of 2,858 observations reviewed · 58 pending · 201 missing labels.
@@ -2331,6 +2345,7 @@ Nature · 2025-12-10 · [DOI](https://doi.org/10.1038/s41586-025-09869-0) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| msigdbr | The study obtained Hallmark gene sets with msigdbr 7.5.1 for clusterProfiler GSEA on ranked human MCF7 xenograft expression changes. The GR and PR activity signatures came from separate sources. | Methods / RNA-seq analyses |
 | BWA | BWA aligned xenograft ChIP-seq reads to GRCh38. The authors subsequently filtered by mapping quality, marked duplicates and called peaks. | Methods / ChIP–seq |
 | ChIP_Zwart | Processed ChIP-seq through ChIP_Zwart 0.1.2, including alignment, MAPQ/duplicates, input-controlled MACS2 peaks and downstream signal/differential/annotation analyses. | Methods / ChIP–seq |
 | ChIPseeker | Annotated genomic locations of ChIP-seq peaks with ChIPseeker 1.26.2, defining promoters from 2 kb upstream to 1 kb downstream of the transcription start site. | Methods / ChIP–seq |
@@ -2573,6 +2588,7 @@ Nature · 2024-12-11 · [DOI](https://doi.org/10.1038/s41586-024-08314-y) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| msigdbr | The authors retrieved all human sets with msigdbr 7.5.1 and selected gs_name and gene_symbol for clusterProfiler GSEA in two conditions. Figure 5e names the MYC_UP.V1_UP set. | Methods / Bulk RNA-seq analysis |
 | GenomicAlignments | Counted imported BigWig intervals separately over TSS and gene-body features with summarizeOverlaps in IntersectionNotEmpty mode. The released function adds one to each count and divides each by its inclusive region width. | Methods / Polymerase pausing analysis |
 | Subread suite | Used featureCounts from Subread 2.0.1 to count deduplicated alignments against GENCODE v41 basic. | Methods / Bulk RNA-seq analysis |
 | bcl2fastq | Generated CUT&RUN FASTQ files with bcl2fastq 2.19 and the explicit --minimum-trimmed-read-length 8 setting. | Methods / CUT&RUN analysis |
@@ -2990,6 +3006,7 @@ Nature · 2025-12-03 · [DOI](https://doi.org/10.1038/s41586-025-09807-0) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| msigdbr | The authors retrieved human Hallmark and C8 gene sets with msigdbr 7.5.1, selecting adult lung cell-type signatures and excluding fetal profiles before AUCell scoring. | Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD |
 | BSgenome | BSgenome.Mmusculus.UCSC.mm10 supplied the reference for peak motif annotation and the chromVAR calculation of per-cell transcription-factor activity. | Methods / Data processing / Motif enrichment analysis |
 | StarDist | Invoked H&E and fluorescence StarDist models through bin2cell with 0.1 probability and NMS thresholds. A separate ImageJ plugin segmented DAPI in multiplexed imaging. | Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD |
 | bin2cell | Reconstructed Visium HD lung cells with bin2cell 0.3.2. The study destriped the counts, expanded H&E nuclei by volume ratio, recovered additional cells from a smoothed expression image, then combined bins by joint label. | Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD |
@@ -3794,6 +3811,7 @@ Nature Genetics · 2026-09-25 · [DOI](https://doi.org/10.1038/s41588-026-02755-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| msigdbr | The authors retrieved H, C2 and C5 with msigdbr 7.5.1. Their code selected gs_name and entrez_gene as TERM2GENE for clusterProfiler GSEA of topic-specific gene scores. | Methods / Topic modeling and pathway enrichment |
 | dreamlet | Aggregated intestinal chromatin-accessibility counts and fitted peak-by-cell-cluster models comparing inflammation conditions with age and sex covariates. | Methods / Pairwise DAR identification between different inflammation conditions |
 | ArchR | ArchR created 500 bp tile and gene-score matrices, scored doublets after filtering at 5,000 fragments and TSS enrichment 6, and supported iterative LSI, clustering, RNA label transfer, pseudobulk peak calling, marker peaks, motif enrichment, footprints, peak-promoter coactivity and insertion counts for downstream caQTL mapping. | Methods / ScATAC data preprocessing and data analysis |
 | Cell Ranger | Aligned scATAC-seq reads with Cell Ranger ATAC; the paragraph points to a Supplementary Note for preprocessing details. | Methods / ScATAC data preprocessing and data analysis |

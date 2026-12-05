@@ -45279,5 +45279,34 @@
     "validation_note": "The study operation is source-reviewed. This tool awaits runtime qualification.",
     "source_roles_reviewed": 2,
     "source_role_qualification": "docs/literature/ancibd/SOURCE-ROLES.json"
+  },
+  {
+    "id": "msigdbr",
+    "name": "msigdbr",
+    "pattern": "\\bmsigdbr\\b",
+    "role": "Supply MSigDB gene-set memberships by organism and collection",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/MsigdbrCli.java",
+    "coverage_note": "Retrieve ordered human MSigDB 7.5.1 gene-set membership and annotations from the release tables, including selection by collection and full or abbreviated subcollection.",
+    "papers": [
+      "P020",
+      "P032",
+      "P051",
+      "P092"
+    ],
+    "paper_count": 4,
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/MsigdbrCli.java",
+    "implementation_scope": "Retrieve ordered human MSigDB 7.5.1 gene-set membership and annotations from the release tables, including selection by collection and full or abbreviated subcollection.",
+    "source_roles_reviewed": 4,
+    "source_role_qualification": "docs/literature/msigdbr/SOURCE-ROLES.json",
+    "current_qualification": "docs/literature/msigdbr/ORIGINAL-COMPARISON.json",
+    "current_documentation": "docs/literature/msigdbr/STUDY-ROLES.md",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0,
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "validation_note": "The complete human 7.5.1 table and seven valid collection selections matched the original R output. Two invalid selections returned errors."
   }
 ]

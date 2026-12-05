@@ -1,0 +1,144 @@
+{
+  "checked_papers": 250,
+  "full_cohort_census": [
+    "msigdbr"
+  ],
+  "pattern": "\\bmsigdbr\\b",
+  "roles": {
+    "msigdbr": {
+      "P020": {
+        "pmcid": "PMC12823405",
+        "doi": "10.1038/s41586-025-09869-0",
+        "xml_sha256": "a49fb2508352ef4d9c68d4f91f317ce500811d59680d824c9ce5b602219becc4",
+        "review_disposition": "direct",
+        "version_reported": "7.5.1",
+        "species": "Homo sapiens",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 34,
+            "section": "Methods / RNA-seq analyses",
+            "paragraph_sha256": "1c7938d0d0b5f112763d04ec607b889c54236029a010d01a90bce32ea7b1ae2d",
+            "matched_text": "msigdbr"
+          }
+        ],
+        "primary_paragraph_index": 34,
+        "role": "Supply Hallmark memberships for bulk breast-tumour RNA enrichment",
+        "use_summary": "The study obtained Hallmark gene sets with msigdbr 7.5.1 for clusterProfiler GSEA on ranked human MCF7 xenograft expression changes. The GR and PR activity signatures came from separate sources.",
+        "scope": "The manuscript specifies Hallmark and aligns to the human reference. It leaves the species argument and membership identifier column unspecified.",
+        "collections": [
+          "H"
+        ],
+        "species_evidence": "Human gene expression and reference in the Methods. The R argument is unspecified.",
+        "member_identifier": "unspecified",
+        "downstream": "clusterProfiler 3.18.1"
+      },
+      "P032": {
+        "pmcid": "PMC11754113",
+        "doi": "10.1038/s41586-024-08314-y",
+        "xml_sha256": "b69e9f3d24233ed51dabe954b63664dcbf8e15e7af5d419babb0018173e1ecb6",
+        "review_disposition": "direct",
+        "version_reported": "7.5.1",
+        "species": "Homo sapiens",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 42,
+            "section": "Methods / Bulk RNA-seq analysis",
+            "paragraph_sha256": "57a1e150ea166e83ace8561535c39aa4873586c63d01852034497e705f0ec51c",
+            "matched_text": "msigdbr"
+          }
+        ],
+        "primary_paragraph_index": 42,
+        "role": "Supply all human gene sets for bulk T-cell enrichment",
+        "use_summary": "The authors retrieved all human sets with msigdbr 7.5.1 and selected gs_name and gene_symbol for clusterProfiler GSEA in two conditions. Figure 5e names the MYC_UP.V1_UP set.",
+        "scope": "The deposited R code confirms the accession, species and identifier selection. PathfindR used a separate collection choice. Enrichment statistics depend on the study's ranked expression inputs.",
+        "collections": [
+          "all"
+        ],
+        "species_evidence": "Homo sapiens specified in both article and author code.",
+        "member_identifier": "gene_symbol",
+        "downstream": "clusterProfiler 4.10.1",
+        "additional_evidence": [
+          "10.5281/zenodo.13924126"
+        ],
+        "script": "Statistical_analyses/10_GSEA_analysis_MED12_KO.R",
+        "lines": [
+          35,
+          41
+        ],
+        "study_code_reference": {
+          "receipt": "docs/literature/msigdbr/STUDY-CODE-REFERENCES.json",
+          "archive_member": "Statistical_analyses/10_GSEA_analysis_MED12_KO.R",
+          "sha256": "6e43f327290353b2f9357ece08b3ced83062269c72ae57d02351811ee2cd588f"
+        }
+      },
+      "P051": {
+        "pmcid": "PMC12823425",
+        "doi": "10.1038/s41586-025-09807-0",
+        "xml_sha256": "9182a4004117036e7be71b48cabb34755f397746ef0fe821dfad01f64fa2c129",
+        "review_disposition": "direct",
+        "version_reported": "7.5.1",
+        "species": "Homo sapiens",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 125,
+            "section": "Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD",
+            "paragraph_sha256": "bec1846bfc12fadcd443b504d666855a1fd4ae383c015b25070715f0345b6857",
+            "matched_text": "msigdbr"
+          }
+        ],
+        "primary_paragraph_index": 125,
+        "role": "Supply Hallmark and cell-type gene sets for human lung spatial analysis",
+        "use_summary": "The authors retrieved human Hallmark and C8 gene sets with msigdbr 7.5.1, selecting adult lung cell-type signatures and excluding fetal profiles before AUCell scoring.",
+        "scope": "The source reports the H and C8 collections and the adult-lung selection criteria. Exact accepted signatures and the filtering expression are unspecified.",
+        "collections": [
+          "H",
+          "C8"
+        ],
+        "species_evidence": "The human lung spatial Methods explicitly specify Homo sapiens.",
+        "member_identifier": "unspecified",
+        "downstream": "AUCell 1.28.0"
+      },
+      "P092": {
+        "pmcid": "PMC13649587",
+        "doi": "10.1038/s41588-026-02755-z",
+        "xml_sha256": "d0274e977260abcc52aecd4abe6f0e8b8901a5948beae068b28661a402dd5126",
+        "review_disposition": "direct",
+        "version_reported": "7.5.1",
+        "species": "Homo sapiens",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 48,
+            "section": "Methods / Topic modeling and pathway enrichment",
+            "paragraph_sha256": "61db715889506dd6403ae68ec43223e09a9c086d638a6fb406bd71856414d801",
+            "matched_text": "msigdbr"
+          }
+        ],
+        "primary_paragraph_index": 48,
+        "role": "Supply three human collections for intestinal chromatin-topic enrichment",
+        "use_summary": "The authors retrieved H, C2 and C5 with msigdbr 7.5.1. Their code selected gs_name and entrez_gene as TERM2GENE for clusterProfiler GSEA of topic-specific gene scores.",
+        "scope": "The executed helper loops over three human collections. The input ranks come from weighted topic accessibility scores and their L2 normalization.",
+        "collections": [
+          "H",
+          "C2",
+          "C5"
+        ],
+        "species_evidence": "Homo sapiens is explicit in the deposited helper.",
+        "member_identifier": "entrez_gene",
+        "downstream": "clusterProfiler GSEA",
+        "additional_evidence": [
+          "10.5281/zenodo.21508422"
+        ],
+        "script": "Crohns-Disease-scATAC-seq-Analysis-main/21helper scripts/deg_dep_utils.R",
+        "lines": [
+          36,
+          46
+        ],
+        "study_code_reference": {
+          "receipt": "docs/literature/msigdbr/STUDY-CODE-REFERENCES.json",
+          "archive_member": "Crohns-Disease-scATAC-seq-Analysis-main/21helper scripts/deg_dep_utils.R",
+          "sha256": "d0dd99b56407235d7ffab87148f1965b853f4a6c60e1120aae30f492e05aee39"
+        }
+      }
+    }
+  }
+}

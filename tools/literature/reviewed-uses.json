@@ -52632,6 +52632,88 @@
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12711557/ (article body paragraph 23)",
       "usage_context": "analysis-method-description",
       "additional_study_evidence": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12711557.1/41586_2025_9799_MOESM2_ESM.pdf"
+    },
+    {
+      "pmcid": "PMC12823405",
+      "doi": "10.1038/s41586-025-09869-0",
+      "tool_id": "msigdbr",
+      "analysis_role": "Supply Hallmark memberships for bulk breast-tumour RNA enrichment",
+      "use_summary": "The study obtained Hallmark gene sets with msigdbr 7.5.1 for clusterProfiler GSEA on ranked human MCF7 xenograft expression changes. The GR and PR activity signatures came from separate sources.",
+      "implementation_scope_note": "The manuscript specifies Hallmark and aligns to the human reference. It leaves the species argument and membership identifier column unspecified.",
+      "evidence_paragraph_sha256": "1c7938d0d0b5f112763d04ec607b889c54236029a010d01a90bce32ea7b1ae2d",
+      "evidence_paragraph_index": 34,
+      "evidence_section": "Methods / RNA-seq analyses",
+      "matched_text": "msigdbr",
+      "version_reported_near_name": "7.5.1",
+      "source_role_qualification": {
+        "record": "docs/literature/msigdbr/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      },
+      "evidence_source_kind": "primary-jats",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823405/ (article body paragraph 34)",
+      "usage_context": "gene-set-membership-retrieval"
+    },
+    {
+      "pmcid": "PMC11754113",
+      "doi": "10.1038/s41586-024-08314-y",
+      "tool_id": "msigdbr",
+      "analysis_role": "Supply all human gene sets for bulk T-cell enrichment",
+      "use_summary": "The authors retrieved all human sets with msigdbr 7.5.1 and selected gs_name and gene_symbol for clusterProfiler GSEA in two conditions. Figure 5e names the MYC_UP.V1_UP set.",
+      "implementation_scope_note": "The deposited R code confirms the accession, species and identifier selection. PathfindR used a separate collection choice. Enrichment statistics depend on the study's ranked expression inputs.",
+      "evidence_paragraph_sha256": "57a1e150ea166e83ace8561535c39aa4873586c63d01852034497e705f0ec51c",
+      "evidence_paragraph_index": 42,
+      "evidence_section": "Methods / Bulk RNA-seq analysis",
+      "matched_text": "msigdbr",
+      "version_reported_near_name": "7.5.1",
+      "source_role_qualification": {
+        "record": "docs/literature/msigdbr/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      },
+      "evidence_source_kind": "primary-jats",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754113/ (article body paragraph 42)",
+      "usage_context": "gene-set-membership-retrieval",
+      "additional_study_evidence": "docs/literature/msigdbr/STUDY-CODE-REFERENCES.json"
+    },
+    {
+      "pmcid": "PMC12823425",
+      "doi": "10.1038/s41586-025-09807-0",
+      "tool_id": "msigdbr",
+      "analysis_role": "Supply Hallmark and cell-type gene sets for human lung spatial analysis",
+      "use_summary": "The authors retrieved human Hallmark and C8 gene sets with msigdbr 7.5.1, selecting adult lung cell-type signatures and excluding fetal profiles before AUCell scoring.",
+      "implementation_scope_note": "The source reports the H and C8 collections and the adult-lung selection criteria. Exact accepted signatures and the filtering expression are unspecified.",
+      "evidence_paragraph_sha256": "bec1846bfc12fadcd443b504d666855a1fd4ae383c015b25070715f0345b6857",
+      "evidence_paragraph_index": 125,
+      "evidence_section": "Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD",
+      "matched_text": "msigdbr",
+      "version_reported_near_name": "7.5.1",
+      "source_role_qualification": {
+        "record": "docs/literature/msigdbr/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      },
+      "evidence_source_kind": "primary-jats",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823425/ (article body paragraph 125)",
+      "usage_context": "gene-set-membership-retrieval"
+    },
+    {
+      "pmcid": "PMC13649587",
+      "doi": "10.1038/s41588-026-02755-z",
+      "tool_id": "msigdbr",
+      "analysis_role": "Supply three human collections for intestinal chromatin-topic enrichment",
+      "use_summary": "The authors retrieved H, C2 and C5 with msigdbr 7.5.1. Their code selected gs_name and entrez_gene as TERM2GENE for clusterProfiler GSEA of topic-specific gene scores.",
+      "implementation_scope_note": "The executed helper loops over three human collections. The input ranks come from weighted topic accessibility scores and their L2 normalization.",
+      "evidence_paragraph_sha256": "61db715889506dd6403ae68ec43223e09a9c086d638a6fb406bd71856414d801",
+      "evidence_paragraph_index": 48,
+      "evidence_section": "Methods / Topic modeling and pathway enrichment",
+      "matched_text": "msigdbr",
+      "version_reported_near_name": "7.5.1",
+      "source_role_qualification": {
+        "record": "docs/literature/msigdbr/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      },
+      "evidence_source_kind": "primary-jats",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649587/ (article body paragraph 48)",
+      "usage_context": "gene-set-membership-retrieval",
+      "additional_study_evidence": "docs/literature/msigdbr/STUDY-CODE-REFERENCES.json"
     }
   ]
 }

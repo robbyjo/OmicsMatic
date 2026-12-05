@@ -1,8 +1,10 @@
 # Omics toolbox handover, 2026-12-04
 
-The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **278 tool families** have validated operations, including 57 native Java families and 221 upstream integrations. Of 2,858 paper–tool observations, 2,800 have individually reviewed sources and 58 await review. The inventory lists 500 named tools, including 201 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](ancibd/REGISTRY.json)
+The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **279 tool families** have validated operations, including 58 native Java families and 221 upstream integrations. Of 2,862 paper–tool observations, 2,804 have individually reviewed sources and 58 await review. The inventory lists 501 named tools, including 201 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](msigdbr/REGISTRY.json)
 
-ancIBD 0.5 passed two original pair-calling controls. Its native summary was compared with the P078 released segment table. Eight additional tools were identified across three human relatedness studies. [Tool roles and outstanding integrations](ancibd/STUDY-ROLES.md)
+The native msigdbr 7.5.1 command matched the complete original human membership table and study-relevant collection selections. Four papers used this release. [Command](msigdbr/NATIVE.md) · [Original comparison](msigdbr/ORIGINAL-COMPARISON.json) · [Study roles and references](msigdbr/STUDY-ROLES.md)
+
+ancIBD 0.5 passed two original pair-calling controls. Its native summary was compared with the P078 released segment table. Eight additional tools were identified across three human relatedness studies. [Tool roles and outstanding integrations](ancibd/STUDY-ROLES.md) · [P071 published figure check](ancibd/P071.md)
 
 All 22 AlphaFold paper uses have reviewed original sources. Seven were previously absent, including two figure-caption attributions. Four papers used ColabFold, which remains pending runtime validation. [Source review](alphafold-remaining/README.md)
 
@@ -12,7 +14,7 @@ The native BSgenome command retrieves named linear ranges and preserves strand a
 
 **Warnings and remaining work**
 
-- All 17 private adrenal result files are archived and verified. The Java and original R implementations agreed in both cohorts. GTEx reproduced all 29 reported summaries. None of the five published TCGA correlations reproduced on either expression scale. The authors’ tumor expression intermediate or its preprocessing history is needed to resolve the discrepancy. [TCGA archive](corto/TCGA-RESULTS-GCS.json) · [GTEx archive](corto/GTEX-RESULTS-GCS.json)
+- All 17 private adrenal result files are archived and verified. The Java and original R implementations agreed in both cohorts. GTEx reproduced all 29 reported summaries. None of the five published TCGA correlations reproduced on either expression scale. The authors’ tumor expression intermediate or its preprocessing history is needed to resolve the discrepancy. [Corto command and adrenal study](../corto-ssgsea.md) · [TCGA archive](corto/TCGA-RESULTS-GCS.json) · [GTEx archive](corto/GTEX-RESULTS-GCS.json)
 - Six papers use nf-core workflows. Execution on the authorized host still requires support for the container runtime or a validated alternative for those workflows. MaxQuant remains pending with runtime analysis skipped by request. Cell Ranger was excluded by request. [nf-core study roles](nfcore-reviewed-source-audit/HANDOVER.md) · [Host check](nfcore-container-setup-validation/HOST-PROBE-20261202.json)
 - For the P183 local genetic correlations, the available public GWAS releases differ in sample size from the releases reported by the authors. Exact historical estimates require the matching GWAS summaries, original sample-overlap matrix and analysis settings. [Published estimates, GWAS releases and rerun instructions](lava/P183.md)
 

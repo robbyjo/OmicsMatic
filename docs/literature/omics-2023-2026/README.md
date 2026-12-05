@@ -1,3 +1,17 @@
+# Human gene-set memberships from msigdbr 7.5.1
+
+250 papers · 501 named tools · 279 validated families (58 native, 221 upstream) · 2,804 of 2,862 observations reviewed · 58 pending · 201 missing labels.
+
+Four studies retrieved human reference memberships for enrichment or scoring. The authors' scripts document separate uses of gene symbols and Entrez identifiers.
+
+**Warnings and required actions**
+
+Restore the 7.5.1 reference and choose the collection and gene identifier used in your study. The native command returns memberships. Enrichment and signature scoring have separate inputs and settings.
+
+[Study roles, reference and comparisons](../../literature/msigdbr/STUDY-ROLES.md)
+
+---
+
 # Ancient human relatedness and identity-by-descent tools
 
 250 papers · 500 named tools · 278 validated families (57 native, 221 upstream) · 2,800 of 2,858 observations reviewed · 58 pending · 201 missing labels.
