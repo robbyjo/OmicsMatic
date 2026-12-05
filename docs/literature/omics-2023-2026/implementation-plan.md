@@ -1,3 +1,17 @@
+# Spatial RNA decomposition with RCTD
+
+250 papers · 272 validated tool families (55 native, 217 upstream) · 2,749 reviewed observations · 82 pending observations · 194 missing labels.
+
+Original spacexr 2.2.1 full-mode spatial cell-type weights and doublet-mode fitting, including classification, rejection and filtering. Accepts original RDS objects or labeled raw counts in TSV and Matrix Market formats.
+
+**Warnings and required actions**
+
+Inspect filtered spots and rejected classifications. The brain atlas used a modified solver. The adrenal reference's published molecular totals differ from the raw single-cell matrices.
+
+[Command and comparison results](../../rctd.md)
+
+---
+
 # GWAS association, fine-mapping and prediction methods
 
 250 papers · 271 validated tool families (55 native, 216 upstream) · 2,831 paper–tool observations · 2,749 reviewed · 82 pending · 195 missing labels.
@@ -2028,7 +2042,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | scCODA | 2 | missing | No validated equivalent workflow identified in the current source inventory. |
 | cemba-data / YAP | 2 | missing | Individually identified in primary Methods during completeness review; scientific role, resource-only use and runtime requirements must be checked per paper; integration pending. |
 | scHiCluster | 2 | missing | Individually identified in primary Methods during completeness review; scientific role, resource-only use and runtime requirements must be checked per paper; integration pending. |
-| RCTD | 2 | missing | No equivalent workflow identified in the current source inventory. |
+| RCTD | 2 | upstream-adapter-validated | Original spacexr 2.2.1 full-mode spatial cell-type weights and doublet-mode fitting, including classification, rejection and filtering. Accepts original RDS objects or labeled raw counts in TSV and Matrix Market formats. |
 | pyBigWig | 2 | native-subset-validated | Native indexed BigWig means with raw and zoom access, full-width sliding windows and unstranded LaDDR v1.0.0 depth-scaled coverage. |
 | plotsr | 2 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
 | DeepSTARR | 2 | missing | Neural architecture, training/evaluation splits and exact model inference remain missing. |

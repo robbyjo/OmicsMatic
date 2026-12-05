@@ -1,3 +1,17 @@
+# Spatial RNA decomposition with RCTD
+
+250 papers · 272 validated tool families (55 native, 217 upstream) · 2,749 reviewed observations · 82 pending observations · 194 missing labels.
+
+Original spacexr 2.2.1 full-mode spatial cell-type weights and doublet-mode fitting, including classification, rejection and filtering. Accepts original RDS objects or labeled raw counts in TSV and Matrix Market formats.
+
+**Warnings and required actions**
+
+Inspect filtered spots and rejected classifications. The brain atlas used a modified solver. The adrenal reference's published molecular totals differ from the raw single-cell matrices.
+
+[Command and comparison results](../../rctd.md)
+
+---
+
 # GWAS association, fine-mapping and prediction methods
 
 250 papers · 271 validated tool families (55 native, 216 upstream) · 2,831 paper–tool observations · 2,749 reviewed · 82 pending · 195 missing labels.

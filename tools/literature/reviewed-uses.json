@@ -51352,7 +51352,7 @@
       "tool_id": "rctd",
       "analysis_role": "Assign mouse brain single-nucleus clusters to Slide-seq beads with a modified RCTD algorithm",
       "use_summary": "The authors matched regional snRNA-seq reference clusters to Slide-seq beads in doublet models. They changed the optimizer to OSQP, rewrote computational loops in Rcpp, added ridge-based candidate selection, and changed how candidate pairs and assignment confidence were evaluated. They used regional references and gene sets for the large atlas.",
-      "implementation_scope_note": "The authors mapped 1,937 clusters across more than 1.7 million beads. A standard spacexr run does not establish equivalence to the modified solver, candidate filtering or confidence scores.",
+      "implementation_scope_note": "The mouse brain study changed the optimizer, candidate selection and confidence rules. The standard spacexr adapter does not reproduce that modified solver.",
       "evidence_paragraph_sha256": "11c0a740e27c54713343ccb912687ad70f50c32a2451f52bcee3cd0ebae0d6d7",
       "evidence_paragraph_index": 62,
       "evidence_section": "Methods / Brain preparation / Cell type mapping into the Slide-seq dataset with RCTD",
@@ -51361,7 +51361,8 @@
       "source_role_qualification": {
         "record": "docs/literature/rctd/SOURCE-ROLES.json",
         "attribution": "study methods"
-      }
+      },
+      "additional_study_evidence": "docs/literature/rctd/SOURCE-ROLES.json"
     },
     {
       "pmcid": "PMC13553300",
@@ -51369,7 +51370,7 @@
       "tool_id": "rctd",
       "analysis_role": "Decompose Visium spots and iteratively annotate segmented high-resolution adrenal cells",
       "use_summary": "The authors used spacexr 2.2.1 in full mode to estimate cell-type proportions for low-resolution Visium spots and derive expected cell-type-specific expression. In high-resolution tissue they used doublet mode on segmented cells above 100 UMIs, then refined their annotations with progressively finer reference labels. The three human samples were analyzed independently.",
-      "implementation_scope_note": "The low-resolution proportions, subsequent expression calculation and high-resolution classifications are distinct outputs. The authors pooled mouse samples on one slide for the platform-effect estimate.",
+      "implementation_scope_note": "The standard full and doublet modes have original-package controls. All 6,983 study Visium spots match the GEO UMI totals and gene counts. The public GEO single-cell reference has higher counts than the processed atlas. The paper also derives expected expression and iteratively refines high-resolution labels.",
       "evidence_paragraph_sha256": "93ef4410c6c475138735342ce60f227e43f015dd60875e49b274b35d992f5bad",
       "evidence_paragraph_index": 67,
       "evidence_section": "Methods / Analysis of low-resolution Visium spatial transcriptomics data",
@@ -51378,7 +51379,8 @@
       "source_role_qualification": {
         "record": "docs/literature/rctd/SOURCE-ROLES.json",
         "attribution": "study methods"
-      }
+      },
+      "additional_study_evidence": "docs/literature/rctd/ADRENAL-INPUTS.md"
     },
     {
       "pmcid": "PMC12779569",
