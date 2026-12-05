@@ -1,3 +1,17 @@
+# Recurring mutation and QTL workflows
+
+250 papers · 550 named tools · 288 validated families (65 native, 223 upstream) · 2,933 of 2,933 uses reviewed · 241 missing labels.
+
+Nine individually sourced paper–tool observations were added.
+
+**Warnings and required actions**
+
+Check whether the study used an entire pipeline, a modified workflow or one released component.
+
+[Paper methods and versions](../../literature/recurring-pipeline-roles/README.md)
+
+---
+
 # CELLECT cell-type prioritization from GWAS
 
 250 papers · 546 named tools · 288 validated families (65 native, 223 upstream) · 2,924 of 2,924 observations reviewed · 0 pending · 237 missing labels.

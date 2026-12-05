@@ -1,0 +1,248 @@
+{
+  "papers_checked": 250,
+  "roles": {
+    "hdp-r": {
+      "P036": {
+        "primary": {
+          "paragraph_index": 67,
+          "section": "Methods / Mutational signature analysis",
+          "paragraph_sha256": "19b8c395b82a74c9515deba99e4b50f6ded4d02398d84442ae4b92a550d03760",
+          "matched_text": "HDP"
+        },
+        "use_summary": "The authors used the hdp software to extract mutational signatures from normal tissues of patients exposed to cancer therapies. They organized samples by patient and tissue and ran 100 independent chains.",
+        "version_reported": null,
+        "doi": "10.1038/s41586-025-09792-4",
+        "pmcid": "PMC13190248"
+      },
+      "P146": {
+        "primary": {
+          "paragraph_index": 49,
+          "section": "Methods / Mutational signatures / Extraction of mutational signatures",
+          "paragraph_sha256": "400f076ec3905e735138249fd87a15f186f4bc7363bcd46e59f2f4dd63bfdeca",
+          "matched_text": "HDP"
+        },
+        "use_summary": "The hdp R package extracted mutational signatures and estimated their exposures along the patient phylogenies. The separate custom model for clustering variant allele fractions is described elsewhere in the article.",
+        "version_reported": "0.1.5",
+        "doi": "10.1038/s41588-023-01545-1",
+        "pmcid": "PMC10632143"
+      }
+    },
+    "ampliconseq-crukci": {
+      "P056": {
+        "primary": {
+          "paragraph_index": 46,
+          "section": "Methods / Targeted amplicon sequencing variant calling and filtering",
+          "paragraph_sha256": "1ce0d87c76d168220e2d9908b186cef3e57db1a769852bf0c4caccf720ef47b1",
+          "matched_text": "ampliconseq"
+        },
+        "use_summary": "Ampliconseq used VarDict to call mutations in targeted mouse sequencing. The authors applied pipeline noise filters and required supporting reads in overlapping amplicons.",
+        "version_reported": null,
+        "doi": "10.1038/s41586-025-09762-w",
+        "pmcid": "PMC12804087"
+      },
+      "P165": {
+        "primary": {
+          "paragraph_index": 63,
+          "section": "Methods / Mutation calling",
+          "paragraph_sha256": "721b91dd14ecd32a6b7270104cfcb6087fe04ce557adc95b157cebc34ebebdae",
+          "matched_text": "Ampliconseq"
+        },
+        "use_summary": "The authors used Ampliconseq as an independent check on replicate-based mutation calls. The pipeline used VarDict and modeled background substitution noise by amplicon position.",
+        "version_reported": null,
+        "doi": "10.1038/s41588-026-02673-0",
+        "pmcid": "PMC13447109"
+      }
+    },
+    "vardict": {
+      "P036": {
+        "primary": {
+          "paragraph_index": 56,
+          "section": "Methods / Duplex sequencing bioinformatic analyses",
+          "paragraph_sha256": "ee5d4d5f24a05940b03471fa8a74c52bd4241320f540a82c247ee83608c94969",
+          "matched_text": "VarDict"
+        },
+        "use_summary": "VarDict called variants in sufficiently covered sequencing-panel regions and provided an indel microsatellite-instability annotation used during filtering.",
+        "version_reported": null,
+        "doi": "10.1038/s41586-025-09792-4",
+        "pmcid": "PMC13190248"
+      },
+      "P056": {
+        "primary": {
+          "paragraph_index": 46,
+          "section": "Methods / Targeted amplicon sequencing variant calling and filtering",
+          "paragraph_sha256": "1ce0d87c76d168220e2d9908b186cef3e57db1a769852bf0c4caccf720ef47b1",
+          "matched_text": "VarDict"
+        },
+        "use_summary": "VarDict served as the mutation caller inside Ampliconseq for the mouse targeted sequencing data. The authors subsequently filtered candidate calls by read and overlapping-amplicon support.",
+        "version_reported": null,
+        "doi": "10.1038/s41586-025-09762-w",
+        "pmcid": "PMC12804087"
+      },
+      "P165": {
+        "primary": {
+          "paragraph_index": 63,
+          "section": "Methods / Mutation calling",
+          "paragraph_sha256": "721b91dd14ecd32a6b7270104cfcb6087fe04ce557adc95b157cebc34ebebdae",
+          "matched_text": "Vardict"
+        },
+        "use_summary": "VarDict called variants from GRCm39-aligned amplicon reads in the independent Ampliconseq validation of mutation calls.",
+        "version_reported": null,
+        "doi": "10.1038/s41588-026-02673-0",
+        "pmcid": "PMC13447109"
+      }
+    },
+    "gtex-pipeline": {
+      "P157": {
+        "primary": {
+          "paragraph_index": 42,
+          "section": "Methods / eQTL and sQTL fine-mapping",
+          "paragraph_sha256": "5cd9c52cbad4baf3f7ac75388ac1abd1a11c790344535fa013cfc60bb555d0d6",
+          "matched_text": "GTEx pipeline"
+        },
+        "use_summary": "The authors adapted the GTEx RNA-seq and QTL workflow for expression filtering, normalization and association. Their study changed a sample QC threshold and several splicing filters.",
+        "version_reported": null,
+        "doi": "10.1038/s41588-024-01896-3",
+        "pmcid": "PMC11525184"
+      },
+      "P182": {
+        "primary": {
+          "paragraph_index": 12,
+          "section": "Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing",
+          "paragraph_sha256": "519f224c8489e92e951812f943dfe4087329c8e8fff25bdb3bc55c6660c2f382",
+          "matched_text": "broadinstitute/gtex-pipeline"
+        },
+        "use_summary": "The osteoarthritis study used the GTEx aggregate_rsem_results.py approach to combine RSEM gene quantifications across samples within its own Snakemake workflow.",
+        "version_reported": null,
+        "doi": "10.1016/j.ajhg.2024.10.019",
+        "pmcid": "PMC11639091"
+      }
+    }
+  },
+  "all_named_paragraphs": {
+    "hdp-r": {
+      "P036": [
+        {
+          "paragraph_index": 67,
+          "section": "Methods / Mutational signature analysis",
+          "paragraph_sha256": "19b8c395b82a74c9515deba99e4b50f6ded4d02398d84442ae4b92a550d03760",
+          "matched_text": "HDP"
+        },
+        {
+          "paragraph_index": 68,
+          "section": "Methods / Mutational signature analysis",
+          "paragraph_sha256": "b49360257e2a400ff5bfdb2e5350ec0f7054df8a015f4e6edf287a0ef67300dc",
+          "matched_text": "HDP"
+        }
+      ],
+      "P146": [
+        {
+          "paragraph_index": 45,
+          "section": "Methods / Identification of SNV clusters by a hierarchical Dirichlet process",
+          "paragraph_sha256": "32c493871ebc93222adaf05b80c56439be56a7fca8ae1ede9dd4c3afffb426d9",
+          "matched_text": "HDP"
+        },
+        {
+          "paragraph_index": 49,
+          "section": "Methods / Mutational signatures / Extraction of mutational signatures",
+          "paragraph_sha256": "400f076ec3905e735138249fd87a15f186f4bc7363bcd46e59f2f4dd63bfdeca",
+          "matched_text": "HDP"
+        },
+        {
+          "paragraph_index": 63,
+          "section": "Source data",
+          "paragraph_sha256": "8c4b7ed698e261066de1a6b72c1a1bc5b86491d69b222021fffc92a98ac88792",
+          "matched_text": "HDP"
+        }
+      ]
+    },
+    "ampliconseq-crukci": {
+      "P056": [
+        {
+          "paragraph_index": 46,
+          "section": "Methods / Targeted amplicon sequencing variant calling and filtering",
+          "paragraph_sha256": "1ce0d87c76d168220e2d9908b186cef3e57db1a769852bf0c4caccf720ef47b1",
+          "matched_text": "ampliconseq"
+        }
+      ],
+      "P165": [
+        {
+          "paragraph_index": 63,
+          "section": "Methods / Mutation calling",
+          "paragraph_sha256": "721b91dd14ecd32a6b7270104cfcb6087fe04ce557adc95b157cebc34ebebdae",
+          "matched_text": "Ampliconseq"
+        }
+      ]
+    },
+    "vardict": {
+      "P036": [
+        {
+          "paragraph_index": 56,
+          "section": "Methods / Duplex sequencing bioinformatic analyses",
+          "paragraph_sha256": "ee5d4d5f24a05940b03471fa8a74c52bd4241320f540a82c247ee83608c94969",
+          "matched_text": "VarDict"
+        },
+        {
+          "paragraph_index": 58,
+          "section": "Methods / Duplex sequencing bioinformatic analyses",
+          "paragraph_sha256": "7c18180b1fcf8200a39c29e3864df2560cd1f973062191573f608b7f26af546d",
+          "matched_text": "VarDict"
+        }
+      ],
+      "P056": [
+        {
+          "paragraph_index": 46,
+          "section": "Methods / Targeted amplicon sequencing variant calling and filtering",
+          "paragraph_sha256": "1ce0d87c76d168220e2d9908b186cef3e57db1a769852bf0c4caccf720ef47b1",
+          "matched_text": "VarDict"
+        }
+      ],
+      "P165": [
+        {
+          "paragraph_index": 63,
+          "section": "Methods / Mutation calling",
+          "paragraph_sha256": "721b91dd14ecd32a6b7270104cfcb6087fe04ce557adc95b157cebc34ebebdae",
+          "matched_text": "Vardict"
+        }
+      ]
+    },
+    "gtex-pipeline": {
+      "P157": [
+        {
+          "paragraph_index": 42,
+          "section": "Methods / eQTL and sQTL fine-mapping",
+          "paragraph_sha256": "5cd9c52cbad4baf3f7ac75388ac1abd1a11c790344535fa013cfc60bb555d0d6",
+          "matched_text": "GTEx pipeline"
+        },
+        {
+          "paragraph_index": 44,
+          "section": "Methods / eQTL and sQTL fine-mapping",
+          "paragraph_sha256": "e27cb6d5f08ec56dde49eb50f7da4c6cb4738db661b73f0c51bd6c7e5d949722",
+          "matched_text": "GTEx pipeline"
+        },
+        {
+          "paragraph_index": 71,
+          "section": "Code availability",
+          "paragraph_sha256": "0b0cc3122806c5d4f9a36985a6f22667adb18baa3db9827cf03f6a7476bedc98",
+          "matched_text": "GTEx pipeline"
+        },
+        {
+          "paragraph_index": 79,
+          "section": "Associated Data / Data Availability Statement",
+          "paragraph_sha256": "0b0cc3122806c5d4f9a36985a6f22667adb18baa3db9827cf03f6a7476bedc98",
+          "matched_text": "GTEx pipeline"
+        }
+      ],
+      "P182": [
+        {
+          "paragraph_index": 12,
+          "section": "Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing",
+          "paragraph_sha256": "519f224c8489e92e951812f943dfe4087329c8e8fff25bdb3bc55c6660c2f382",
+          "matched_text": "broadinstitute/gtex-pipeline"
+        }
+      ]
+    }
+  },
+  "context_only": {
+    "P146/45": "A separate custom model clusters allele fractions. The package identity is supported by paragraph 49."
+  }
+}

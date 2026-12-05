@@ -1,3 +1,17 @@
+# Recurring mutation and QTL workflows
+
+250 papers · 550 named tools · 288 validated families (65 native, 223 upstream) · 2,933 of 2,933 uses reviewed · 241 missing labels.
+
+Nine individually sourced paper–tool observations were added.
+
+**Warnings and required actions**
+
+Check whether the study used an entire pipeline, a modified workflow or one released component.
+
+[Paper methods and versions](../../literature/recurring-pipeline-roles/README.md)
+
+---
+
 # CELLECT cell-type prioritization from GWAS
 
 250 papers · 546 named tools · 288 validated families (65 native, 223 upstream) · 2,924 of 2,924 observations reviewed · 0 pending · 237 missing labels.
@@ -2333,9 +2347,11 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | sva | 3 | upstream-adapter-validated | Original sva3.46.0 factor-workflow adapter on the explicit private R4.2.3 Linux profile: sva, svaseq and num.sv; IRW/two-step/supervised; explicit or original BE/Leek factor counts; original vfilter ties/repeated filtering, fractional normalized counts and zero-factor shapes. Core package file hashes, original body/formals, RNG states, original RDS, console/warnings and pre/post file fingerprints are retained. R-free verification audits complete saved integrity, literal intake and exported structure/norms/probabilities without refitting. This selected software workflow does not establish a paper recipe, historical-version equivalence or biological reproduction. Generic native Java SVA stays method-overlap. Continuous ComBat, ComBat_seq and longitudinal mixed models remain distinct. |
 | SyRI | 3 | upstream-adapter-validated | SyRI 1.6.3 calls rearrangements and local variation from aligned assemblies. The Java inversion filter converts reference coordinates to BED, calculates union coverage by L1 models and applies recorded review decisions. |
 | UCell | 3 | native-subset-validated | Positive UCell signatures; no negative suffixes or smoothing |
+| VarDict | 3 | missing | The published workflow or component requires source-equivalent implementation and validation. |
 | Verkko | 3 | upstream-adapter-validated | Verkko 1.3.1 and 2.0 hybrid assembly uses HiFi and nanopore reads. The native Java command summarizes scaffolds and gap-split contigs from plain or compressed FASTA. |
 | WhatsHap | 3 | upstream-adapter-validated | Scoped original WhatsHap2.3/2.4 trusted-GT read-based phase, haplotag and combined execution over complete declared task/VCF/alignment cohorts. All input samples, genotype alleles/ploidy and ordered BAM core/non-phase fields are checked. Original PySAM whole-VCF BGZF/tabix transport preserves decoded bytes; complete mapped index populations and phase/tag tables are checked. Reference policy is explicit: require matching REF or report every mismatch and preserve original alleles. Retain missing-RG/sample zero outcomes and flag-specific original unmapped mapping annotations. Original2.3 fails on the identical whole PacBio CRAM context that2.4 completes; retain its raw refusal and FAIL2/no completed cohort, without patches, conversion or automatic version substitution. P214 names2.4, P247 phase2.3, and P210 does not report an edition. Pedigree/genotype-changing modes, other algorithms, author recipes, biological phase accuracy and whole-paper reproduction are separate. Native integrity helpers add no family credit. |
 | AmpliconArchitect | 2 | missing | A tested implementation of this paper's workflow remains pending. |
+| Ampliconseq | 2 | missing | The published workflow or component requires source-equivalent implementation and validation. |
 | ancIBD | 2 | upstream-adapter-validated | Run the original ancIBD 0.5 HMM for one ordered pair on a supplied autosomal HDF5. The native summary counts segments and calculates lengths by ordered pair at supplied cM thresholds. |
 | Andromeda | 2 | missing | Named search-engine component of pending MaxQuant workflow; no standalone installation, engine edition or extra family credit inferred. |
 | APBS | 2 | upstream-adapter-validated | Validated development original APBS3.5.0 solver via apbs-tools in apbs-workflow-candidate-3 (SHA-256 begins b1c26fa4),plus typed original PDB2PQR3.8.0 preparation and actual PyMOL3.1.0 potential-surface. Windows x86_64 prepares/solves;Linux Java in WSL renders. Every potential node,grid and raw energy is audited;raw total energy includes self-energy and is NOT solvation/binding free energy. Source-PQR zero radii remain. Explicit units,protonation,force field,grid,model,radius policy and ramp are required. Analysis never installs;missing,changed or forbidden dependencies skip3 with recovery;input/process/audit failures return2 and quarantine partials. Native electrostatic-grid needs only Java. Original DX long-token exponent truncation is prevented by canonical short float32 delivery with a complete exact float32 field hash;raw DX retained. Read APBS_WORKFLOWS.md,PDB2PQR_WORKFLOWS.md,POTENTIAL_SURFACE_WORKFLOWS.md and APBS_SOURCE_REVIEW.md. Historical/paper-specific reconstruction remains open;canonical a104 is unchanged. |
@@ -2369,6 +2385,8 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | GISTIC | 2 | missing | A tested implementation of this paper's workflow remains pending. |
 | GREAT | 2 | native-subset-validated | Native GREAT regulatory domains, peak-to-gene assignments and explicit-background region enrichment, with a separate count-table replay for published results. |
 | gsMap | 2 | native-subset-validated | Native Java aggregation of matched per-spot spatial LDSC P values by annotation and section, with gsMap v1.73.8 outlier selection, Cauchy combination and unfiltered medians. |
+| GTEx pipeline | 2 | missing | The published workflow or component requires source-equivalent implementation and validation. |
+| hdp | 2 | missing | The published workflow or component requires source-equivalent implementation and validation. |
 | HyPhy | 2 | missing | Distinct named program identified during primary-text completeness review. Parent suite mentions, another program or resource format do not supply this implementation; source-specific integration and original validation pending. |
 | inferCNV | 2 | upstream-adapter-validated | Original inferCNV 1.3.3 and 1.14.2 expression-derived copy-number profiles from annotated gene-by-cell counts, including named-reference and all-cell baselines, six-state HMM calls and version-compatible Bayesian filtering. |
 | IntOGen | 2 | missing | Source-reviewed software/resource use only; no integration or runtime result is established for this family. Keep each reported release, data snapshot, analysis and data-reuse role distinct. Supply the exact permitted prerequisites before dependent analysis; SKIP3 skips unavailable/forbidden requirements and FAIL2 admits no complete result. No author input, setting or output is inferred. |

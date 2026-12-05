@@ -1,3 +1,17 @@
+# Recurring mutation and QTL workflows
+
+250 papers · 550 named tools · 288 validated families (65 native, 223 upstream) · 2,933 of 2,933 uses reviewed · 241 missing labels.
+
+Nine individually sourced paper–tool observations were added.
+
+**Warnings and required actions**
+
+Check whether the study used an entire pipeline, a modified workflow or one released component.
+
+[Paper methods and versions](../../literature/recurring-pipeline-roles/README.md)
+
+---
+
 # CELLECT cell-type prioritization from GWAS
 
 250 papers · 546 named tools · 288 validated families (65 native, 223 upstream) · 2,924 of 2,924 observations reviewed · 0 pending · 237 missing labels.
@@ -2895,9 +2909,11 @@ Nature · 2025-12-10 · [DOI](https://doi.org/10.1038/s41586-025-09792-4) · [Pr
 | AlphaMissense | Annotated duplex-sequencing mutations with AlphaMissense and classified scores strictly above 0.56 as putative drivers. The study reported 14 distinct putative BRAF driver mutations across 11 samples from one person. | Methods / Duplex sequencing bioinformatic analyses |
 | BWA | BWA-MEM aligned reads after UMI extraction to a GRCh38 reference without alternate contigs. Duplex consensus processing followed separately. | Methods / Duplex sequencing bioinformatic analyses |
 | dndscv | Estimated positive and negative selection using a bespoke coding reference for the sequencing panel, with the192-channel opportunity matrix adjusted by per-gene median coverage for each sample, tissue and cohort and zero coverage at blacklisted sites. | Methods / Positive selection analyses |
+| hdp | The authors used the hdp software to extract mutational signatures from normal tissues of patients exposed to cancer therapies. They organized samples by patient and tissue and ran 100 independent chains. | Methods / Mutational signature analysis |
 | NanoSeq | The cancerit NanoSeq 3.5.5 pipeline called somatic variants in normal tissues of individuals exposed to cancer treatment. Whole-genome sequence or a separate NanoSeq sample from the same individual supplied the normal control. | Methods / Duplex sequencing bioinformatic analyses |
 | Nextflow | Used a bespoke Nextflow DuplexPipe workflow for duplex FASTQ processing with fgbio2.2.1, UMI extraction using FastqToBam and bwa-mem0.7.17 alignment. The reference is GRCh38 GCA_000001405.15 without alternate contigs and with a U2FA1 mapping patch. | Methods / Duplex sequencing bioinformatic analyses |
 | SAMtools | SAMtools sorted reformatted BAM files in template-coordinate order before UMI grouping and duplex consensus calling. | Methods / Duplex sequencing bioinformatic analyses |
+| VarDict | VarDict called variants in sufficiently covered sequencing-panel regions and provided an indel microsatellite-instability annotation used during filtering. | Methods / Duplex sequencing bioinformatic analyses |
 
 XML SHA-256: `31cdaf15cf7c4bbe58add2c4a6e8b0c2edecf1135a9a5c21e667c390351bbd8f`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 
@@ -3434,6 +3450,7 @@ Nature · 2025-12-03 · [DOI](https://doi.org/10.1038/s41586-025-09762-w) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| Ampliconseq | Ampliconseq used VarDict to call mutations in targeted mouse sequencing. The authors applied pipeline noise filters and required supporting reads in overlapping amplicons. | Methods / Targeted amplicon sequencing variant calling and filtering |
 | bcl2fastq | Converted NovaSeq 6000 raw sequencing data to FASTQ using the two reported bcl2fastq versions 2.19.1.403 and 2.20.0.422 within the HOLMES workflow. | Methods / INCISE adenoma tissue processing and DNA sequencing |
 | biobambam2 | Used biobambam2v2.0.79 for adapter clipping and PCR-duplicate marking in hybrid-capture tumor/normal sequencing. | Methods / Hybridization capture panel sequencing |
 | BWA | The authors used BWA for mouse capture, GRCm39 amplicon and shallow mm10 genome data. They separately report 0.7.15 for INCISE human adenoma sequencing. QDNAseq used the shallow genome alignments for copy-number analysis. | Methods / Hybridization capture panel sequencing |
@@ -3442,6 +3459,7 @@ Nature · 2025-12-03 · [DOI](https://doi.org/10.1038/s41586-025-09762-w) · [Pr
 | Fiji/ImageJ | Manually counted tumors in confocal image volumes of optically cleared intestinal pieces and extrapolated the total tumor count. | Methods / Intestinal tumour count and microscopy |
 | QuPath | Performed immunohistochemistry and RNAscope image analysis and quantification. | Methods / Data analysis and visualization |
 | UCSC liftOver | Mapped capture-bait coordinates to mouse GRCm38 before assessing target-gene coverage and downstream tumor/normal variant analysis. | Methods / Hybridization capture panel sequencing |
+| VarDict | VarDict served as the mutation caller inside Ampliconseq for the mouse targeted sequencing data. The authors subsequently filtered candidate calls by read and overlapping-amplicon support. | Methods / Targeted amplicon sequencing variant calling and filtering |
 
 XML SHA-256: `43adc653ca98d1d5fb7e866c3e0a89012be1b89f976d820602daa093783ac737`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 
@@ -5300,6 +5318,7 @@ Nature Genetics · 2023-10-26 · [DOI](https://doi.org/10.1038/s41588-023-01545-
 | BWA | BWA-MEM aligned paired-end exome reads to hg38 before on-target coverage and somatic analyses. | Methods / DNA sequencing / Whole-exome sequencing |
 | ConstructASCATFiles | Extracts coverage and BAF for common dbSNP150 GRCh38p7 sites inside the exome panel. | Supplementary Notes 1 and 2; physical PDF page 7 |
 | dndscv | Estimated gene-level dN/dS across lesional and nonlesional skin and global selection for11 predefined gene sets; the figure description identifies a pentanucleotide model for pathway-level estimates. | Methods / Selection and driver analyses / Exome-wide driver discovery |
+| hdp | The hdp R package extracted mutational signatures and estimated their exposures along the patient phylogenies. The separate custom model for clustering variant allele fractions is described elsewhere in the article. | Methods / Mutational signatures / Extraction of mutational signatures |
 | Picard | Computed duplicate statistics with Picard after biobambam marked PCR duplicates. A second passage cited the Picard SAM flag reference when explaining filters. | Methods / DNA sequencing / Whole-exome sequencing |
 | PREASCAT | Performs coverage QC/PCA and generates normalized logR and BAF before ASCAT fitting. | Supplementary Notes 1 and 2; physical PDF page 7 |
 | SAMtools | SAMtools depth measured on-target coverage using bases and reads with quality scores reported as greater than 30. | Methods / DNA sequencing / Whole-exome sequencing |
@@ -5511,6 +5530,7 @@ Nature Genetics · 2024-09-24 · [DOI](https://doi.org/10.1038/s41588-024-01896-
 | FastQTL | GTEx-based eQTL mapping with 60 PEER factors, sex and five genotype PCs; disease-stratum fits and fixed-effects meta-analysis are separate stages. Code availability reports FastQTL 2.165. | Methods / eQTL and sQTL fine-mapping |
 | FINEMAP | Fine-mapped human eQTLs, sQTLs and pQTLs using FINEMAP 1.3.1 defaults and in-sample covariate-adjusted LD. The companion SuSiE analysis uses five effects. The authors take the lower of the two marginal PIPs and call a putative causal variant above 0.9. | Methods / eQTL and sQTL fine-mapping |
 | GATK | Used LiftoverVcf to move hg19 genotype records to hg38 before QTL analyses. Removed records without unique mapping and later applied MAC and imputation-quality filters. | Methods / Genotyping, RNA-seq and protein expression measurement |
+| GTEx pipeline | The authors adapted the GTEx RNA-seq and QTL workflow for expression filtering, normalization and association. Their study changed a sample QC threshold and several splicing filters. | Methods / eQTL and sQTL fine-mapping |
 | LeafCutter | Quantified splicing levels using LeafCutter0.2.7 for an sQTL calling/fine-mapping pipeline that included15 PEER factors. | Methods / eQTL and sQTL fine-mapping |
 | PEER | Used 60 PEER factors with sex and five genotype PCs for blood eQTL mapping, 15 factors for sQTL mapping, and recalculated 60 factors from the protein/genotype matrices for pQTL mapping. Retained factor terms in COVID-19 severity interaction-QTL models. | Methods / eQTL and sQTL fine-mapping |
 | RSEM | Quantified transcripts with RSEM 1.3.0 after STAR 2.5.3a alignment to hg38 in a GTEx-based expression/eQTL workflow. | Methods / eQTL and sQTL fine-mapping |
@@ -5687,6 +5707,7 @@ Nature Genetics · 2026-07-28 · [DOI](https://doi.org/10.1038/s41588-026-02673-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| Ampliconseq | The authors used Ampliconseq as an independent check on replicate-based mutation calls. The pipeline used VarDict and modeled background substitution noise by amplicon position. | Methods / Mutation calling |
 | DESeq2 | Used DESeq2 for bulk RNA-seq differential expression and ranked genes by descending log fold change for GSEA. | Methods / Bulk RNA sequencing |
 | dndscv | Applied dNdScv to independent-clone mutation counts using a custom GRCm39 reference whose trinucleotide substitution-consequence opportunities were restricted to the targeted genomic regions. | Methods / Quantifying selection using dN/dS |
 | Fiji/ImageJ | Manually counted lineage-tracing clones with Cell Counter and measured Trop2-positive pixel areas with ImageJ area measurement before a separately adapted RHClones fission-rate model. | Methods / Three-dimensional imaging and clone counting |
@@ -5699,6 +5720,7 @@ Nature Genetics · 2026-07-28 · [DOI](https://doi.org/10.1038/s41588-026-02673-
 | Slingshot | Applied Slingshot to major epithelial-rich spatial neighbourhood states, reporting an origin at cluster3, a branch at cluster2 and paths toward repair cluster4 and immune-refractory cluster0; interpreted this topology alongside separate SpaceFlow ordering and tumour-burden correlations. | Results / Evolution of cellular neighborhoods with neoplasia |
 | Space Ranger | Reported mapping mouse Visium reads against mm10 using 3.0.1. Kept spots with at least 500 counts and 200 detected features before Seurat analysis. Loupe supplied biopsy spot assignments. | Methods / Spatial transcriptomics |
 | UMAP | Performed PCA and UMAP on merged, SCT-normalized reference/query spatial transcriptomic objects within a Seurat cluster-label-transfer workflow, following slide-level preprocessing and integration. | Methods / Transfer of cluster labels |
+| VarDict | VarDict called variants from GRCm39-aligned amplicon reads in the independent Ampliconseq validation of mutation calls. | Methods / Mutation calling |
 
 XML SHA-256: `386edeb2a738e47e95aac498040d22bc7ce1b5ae2c0b6e3f151d81aede695a1b`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 
@@ -6018,6 +6040,7 @@ American Journal of Human Genetics · 2024-11-22 · [DOI](https://doi.org/10.101
 | featureCounts | Counted STAR alignments at the gene level with featureCounts from Subread 2.0.3. Separately, the study aggregated RSEM estimates. The released filtering notebook identifies RSEM expected counts as its input. | Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing |
 | fgsea | Performed fgsea on differential-expression genes ranked by log2 fold-change effect size, using Reactome/Hallmark resources, set sizes 10–1,500 and FDR-adjusted P below 0.05. | Methods / Enrichment analyses |
 | GSEA | Used fgsea 1.20.0 on differential-expression log2-fold-change ranks with Reactome/Hallmark sets, size bounds 10-1,500 and FDR-adjusted P below 0.05. Reported provider label: fgsea 1.20.0. | Methods / Enrichment analyses |
+| GTEx pipeline | The osteoarthritis study used the GTEx aggregate_rsem_results.py approach to combine RSEM gene quantifications across samples within its own Snakemake workflow. | Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing |
 | LDSC | Partitioned osteoarthritis-trait heritability among gene coexpression-module windows jointly with baseline annotations and tested module enrichment. | Methods / Functional characterization of co-expression modules |
 | limma | Used limma-voom in powsimR power simulations; used individual-blocked voom models followed by TREAT with a 1.2-fold threshold for cartilage expression contrasts; used removeBatchEffect before WGCNA. | Methods / Power estimation of differential gene expression between osteoarthritis cartilage tissue grades |
 | Louvain | Clustered the fetal tissue expression atlas using Seurat Louvain after PCA of 2,000 variable genes, then assigned marker-based cell types. | Methods / scRNA-seq of fetal tissues and preprocessing |

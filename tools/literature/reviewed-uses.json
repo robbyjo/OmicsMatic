@@ -55076,6 +55076,168 @@
         "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
         "attribution": "individually reviewed primary study"
       }
+    },
+    {
+      "pmcid": "PMC13190248",
+      "doi": "10.1038/s41586-025-09792-4",
+      "tool_id": "hdp-r",
+      "version_reported": null,
+      "analysis_role": "Hierarchical Dirichlet process mutational signature extraction",
+      "use_summary": "The authors used the hdp software to extract mutational signatures from normal tissues of patients exposed to cancer therapies. They organized samples by patient and tissue and ran 100 independent chains.",
+      "implementation_scope_note": "The published workflow or component requires source-equivalent implementation and validation.",
+      "matched_text": "HDP",
+      "evidence_paragraph_index": 67,
+      "evidence_paragraph_sha256": "19b8c395b82a74c9515deba99e4b50f6ded4d02398d84442ae4b92a550d03760",
+      "evidence_section": "Methods / Mutational signature analysis",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190248/ (section: Methods / Mutational signature analysis)",
+      "source_role_qualification": {
+        "record": "docs/literature/recurring-pipeline-roles/SOURCE-ROLES.json",
+        "attribution": "individually reviewed primary study"
+      }
+    },
+    {
+      "pmcid": "PMC13190248",
+      "doi": "10.1038/s41586-025-09792-4",
+      "tool_id": "vardict",
+      "version_reported": null,
+      "analysis_role": "Variant calling from sequencing reads",
+      "use_summary": "VarDict called variants in sufficiently covered sequencing-panel regions and provided an indel microsatellite-instability annotation used during filtering.",
+      "implementation_scope_note": "The published workflow or component requires source-equivalent implementation and validation.",
+      "matched_text": "VarDict",
+      "evidence_paragraph_index": 56,
+      "evidence_paragraph_sha256": "ee5d4d5f24a05940b03471fa8a74c52bd4241320f540a82c247ee83608c94969",
+      "evidence_section": "Methods / Duplex sequencing bioinformatic analyses",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190248/ (section: Methods / Duplex sequencing bioinformatic analyses)",
+      "source_role_qualification": {
+        "record": "docs/literature/recurring-pipeline-roles/SOURCE-ROLES.json",
+        "attribution": "individually reviewed primary study"
+      }
+    },
+    {
+      "pmcid": "PMC12804087",
+      "doi": "10.1038/s41586-025-09762-w",
+      "tool_id": "ampliconseq-crukci",
+      "version_reported": null,
+      "analysis_role": "Variant calling from high-depth amplicon reads",
+      "use_summary": "Ampliconseq used VarDict to call mutations in targeted mouse sequencing. The authors applied pipeline noise filters and required supporting reads in overlapping amplicons.",
+      "implementation_scope_note": "The published workflow or component requires source-equivalent implementation and validation.",
+      "matched_text": "ampliconseq",
+      "evidence_paragraph_index": 46,
+      "evidence_paragraph_sha256": "1ce0d87c76d168220e2d9908b186cef3e57db1a769852bf0c4caccf720ef47b1",
+      "evidence_section": "Methods / Targeted amplicon sequencing variant calling and filtering",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12804087/ (section: Methods / Targeted amplicon sequencing variant calling and filtering)",
+      "source_role_qualification": {
+        "record": "docs/literature/recurring-pipeline-roles/SOURCE-ROLES.json",
+        "attribution": "individually reviewed primary study"
+      }
+    },
+    {
+      "pmcid": "PMC12804087",
+      "doi": "10.1038/s41586-025-09762-w",
+      "tool_id": "vardict",
+      "version_reported": null,
+      "analysis_role": "Variant calling from sequencing reads",
+      "use_summary": "VarDict served as the mutation caller inside Ampliconseq for the mouse targeted sequencing data. The authors subsequently filtered candidate calls by read and overlapping-amplicon support.",
+      "implementation_scope_note": "The published workflow or component requires source-equivalent implementation and validation.",
+      "matched_text": "VarDict",
+      "evidence_paragraph_index": 46,
+      "evidence_paragraph_sha256": "1ce0d87c76d168220e2d9908b186cef3e57db1a769852bf0c4caccf720ef47b1",
+      "evidence_section": "Methods / Targeted amplicon sequencing variant calling and filtering",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12804087/ (section: Methods / Targeted amplicon sequencing variant calling and filtering)",
+      "source_role_qualification": {
+        "record": "docs/literature/recurring-pipeline-roles/SOURCE-ROLES.json",
+        "attribution": "individually reviewed primary study"
+      }
+    },
+    {
+      "pmcid": "PMC10632143",
+      "doi": "10.1038/s41588-023-01545-1",
+      "tool_id": "hdp-r",
+      "version_reported": "0.1.5",
+      "analysis_role": "Hierarchical Dirichlet process mutational signature extraction",
+      "use_summary": "The hdp R package extracted mutational signatures and estimated their exposures along the patient phylogenies. The separate custom model for clustering variant allele fractions is described elsewhere in the article.",
+      "implementation_scope_note": "The published workflow or component requires source-equivalent implementation and validation.",
+      "matched_text": "HDP",
+      "evidence_paragraph_index": 49,
+      "evidence_paragraph_sha256": "400f076ec3905e735138249fd87a15f186f4bc7363bcd46e59f2f4dd63bfdeca",
+      "evidence_section": "Methods / Mutational signatures / Extraction of mutational signatures",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10632143/ (section: Methods / Mutational signatures / Extraction of mutational signatures)",
+      "source_role_qualification": {
+        "record": "docs/literature/recurring-pipeline-roles/SOURCE-ROLES.json",
+        "attribution": "individually reviewed primary study"
+      }
+    },
+    {
+      "pmcid": "PMC11525184",
+      "doi": "10.1038/s41588-024-01896-3",
+      "tool_id": "gtex-pipeline",
+      "version_reported": null,
+      "analysis_role": "GTEx expression and QTL workflow or released component",
+      "use_summary": "The authors adapted the GTEx RNA-seq and QTL workflow for expression filtering, normalization and association. Their study changed a sample QC threshold and several splicing filters.",
+      "implementation_scope_note": "The published workflow or component requires source-equivalent implementation and validation.",
+      "matched_text": "GTEx pipeline",
+      "evidence_paragraph_index": 42,
+      "evidence_paragraph_sha256": "5cd9c52cbad4baf3f7ac75388ac1abd1a11c790344535fa013cfc60bb555d0d6",
+      "evidence_section": "Methods / eQTL and sQTL fine-mapping",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525184/ (section: Methods / eQTL and sQTL fine-mapping)",
+      "source_role_qualification": {
+        "record": "docs/literature/recurring-pipeline-roles/SOURCE-ROLES.json",
+        "attribution": "individually reviewed primary study"
+      }
+    },
+    {
+      "pmcid": "PMC13447109",
+      "doi": "10.1038/s41588-026-02673-0",
+      "tool_id": "ampliconseq-crukci",
+      "version_reported": null,
+      "analysis_role": "Variant calling from high-depth amplicon reads",
+      "use_summary": "The authors used Ampliconseq as an independent check on replicate-based mutation calls. The pipeline used VarDict and modeled background substitution noise by amplicon position.",
+      "implementation_scope_note": "The published workflow or component requires source-equivalent implementation and validation.",
+      "matched_text": "Ampliconseq",
+      "evidence_paragraph_index": 63,
+      "evidence_paragraph_sha256": "721b91dd14ecd32a6b7270104cfcb6087fe04ce557adc95b157cebc34ebebdae",
+      "evidence_section": "Methods / Mutation calling",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447109/ (section: Methods / Mutation calling)",
+      "source_role_qualification": {
+        "record": "docs/literature/recurring-pipeline-roles/SOURCE-ROLES.json",
+        "attribution": "individually reviewed primary study"
+      }
+    },
+    {
+      "pmcid": "PMC13447109",
+      "doi": "10.1038/s41588-026-02673-0",
+      "tool_id": "vardict",
+      "version_reported": null,
+      "analysis_role": "Variant calling from sequencing reads",
+      "use_summary": "VarDict called variants from GRCm39-aligned amplicon reads in the independent Ampliconseq validation of mutation calls.",
+      "implementation_scope_note": "The published workflow or component requires source-equivalent implementation and validation.",
+      "matched_text": "Vardict",
+      "evidence_paragraph_index": 63,
+      "evidence_paragraph_sha256": "721b91dd14ecd32a6b7270104cfcb6087fe04ce557adc95b157cebc34ebebdae",
+      "evidence_section": "Methods / Mutation calling",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447109/ (section: Methods / Mutation calling)",
+      "source_role_qualification": {
+        "record": "docs/literature/recurring-pipeline-roles/SOURCE-ROLES.json",
+        "attribution": "individually reviewed primary study"
+      }
+    },
+    {
+      "pmcid": "PMC11639091",
+      "doi": "10.1016/j.ajhg.2024.10.019",
+      "tool_id": "gtex-pipeline",
+      "version_reported": null,
+      "analysis_role": "GTEx expression and QTL workflow or released component",
+      "use_summary": "The osteoarthritis study used the GTEx aggregate_rsem_results.py approach to combine RSEM gene quantifications across samples within its own Snakemake workflow.",
+      "implementation_scope_note": "The published workflow or component requires source-equivalent implementation and validation.",
+      "matched_text": "broadinstitute/gtex-pipeline",
+      "evidence_paragraph_index": 12,
+      "evidence_paragraph_sha256": "519f224c8489e92e951812f943dfe4087329c8e8fff25bdb3bc55c6660c2f382",
+      "evidence_section": "Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11639091/ (section: Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing)",
+      "source_role_qualification": {
+        "record": "docs/literature/recurring-pipeline-roles/SOURCE-ROLES.json",
+        "attribution": "individually reviewed primary study"
+      }
     }
   ]
 }
