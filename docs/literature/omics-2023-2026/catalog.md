@@ -1,3 +1,17 @@
+# SnapATAC2 chromatin accessibility
+
+250 papers · 512 named tools · 287 validated families (64 native, 223 upstream) · 2,841 of 2,883 observations reviewed · 42 pending · 204 missing labels.
+
+Java computes per-cell QC and sparse tiling for SnapATAC2 1.99.99.3 and 2.4.0. Both original releases run QC. The 2.4.0 workflows also convert paired alignments, score doublets, compute gene activity and run spectral graph clustering.
+
+**Warnings and required actions**
+
+Use the correct edition and reference build. The atlas paper describes a score threshold. Its removal script uses doublet probability. A post-filtered matrix cannot reconstruct discarded barcodes.
+
+[Command and comparison results](../../literature/snapatac2/WORKFLOW.md)
+
+---
+
 # SEAK rare-variant score tests
 
 250 papers · 512 named tools · 286 validated families (63 native, 223 upstream) · 2,841 of 2,883 observations reviewed · 42 pending · 205 missing labels.
@@ -2925,7 +2939,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06824-9) · [Pr
 | RepeatMasker | Used HOMER with UCSC mm10 refGene and RepeatMasker annotations to annotate transposable-element overlap at cCREs before separate mixture-model analyses. | Methods / TE analysis |
 | Scrublet | Called doublets with the modified Scrublet workflow in SnapATAC2 on selected 500-bp accessibility tiles, with expected rate 0.08 and score cutoff 0.5. | Methods / Doublet removal |
 | Seurat | Used for dataset integration. | Methods / Integration analysis with scRNA-seq data |
-| SnapATAC2 | Used SnapATAC2 modified Scrublet on selected 500-bp accessibility tiles, expected doublet rate 0.08 and score cutoff 0.5. | Methods / Doublet removal |
+| SnapATAC2 | The authors converted paired alignments to fragments, filtered nuclei at 1,000 fragments and TSSe 10, and ran modified Scrublet on selected 500-bp tiles with expected doublet rate 0.08. The paper describes a score cutoff of 0.5. The removal script thresholds doublet probability at >0.5. They used weighted spectral embedding, nearest neighbors and iterative Leiden clustering, and computed gene activity from promoter and gene-body accessibility. | Methods / Doublet removal |
 | UCSC liftOver | Used reciprocal mouse-human liftOver searches to identify orthologous cCREs, with more than50% of bases mapped; accessibility conservation was then assessed against human cCREs. | Methods / Sequence conserved, chromatin accessibility conserved and mouse-specific cCREs |
 | UMAP | Produced an exploratory low-dimensional representation of the measured profiles. | Methods / Iterative cell clustering / Graph-based clustering |
 | Cicero | Predicted cis-co-accessible cCRE pairs separately across 275 subclasses with Cicero for Monocle3, mm10, 500-kb windows and default parameters, followed by shuffled-background score fitting and FDR filtering. | Methods / Inference of cis-co-accessible cCREs |
@@ -4073,7 +4087,7 @@ Nature Genetics · 2023-11-30 · [DOI](https://doi.org/10.1038/s41588-023-01572-
 | Scrublet | Used Scrublet for doublet removal after RT-primer-aware cell merging and quality filtering in a large single-cell dataset. | Methods / Cell clustering and annotation analysis |
 | Seurat | Used for cell clustering; cell annotation. | Methods / Cell clustering and annotation analysis |
 | Signac | Used Signac 1.7.0 RunTFIDF and RunSVD for peak-count LSI and used dimensions 2–30 for UMAP. The motif workflow used chromVAR 1.16.0 with cisBP-derived motifs and Signac processing. | Methods / Differential accessible peak analysis |
-| SnapATAC2 | The authors used SnapATAC2 to preprocess EasySci-ATAC and reported discarding cells with fewer than 1,500 fragments and TSS enrichment below 2. They identified doublets by iterative clustering and assigned subsequent RNA-informed labels with scJoint. | Methods / Cell filtering, clustering and annotation for EasySci-ATAC |
+| SnapATAC2 | The authors used SnapATAC2 1.99.99.3 to preprocess mouse EasySci-ATAC and report discarding cells with fewer than 1,500 fragments and TSSe below 2. They describe a separate iterative clustering procedure for doublets and scJoint for RNA-informed cell labeling. | Methods / Cell filtering, clustering and annotation for EasySci-ATAC |
 | STAR | Splice-aware bulk RNA read alignment and optional raw gene counts. | Methods / Computational procedures for processing EasySci-RNA libraries |
 | Trim Galore | After custom EasySci barcode and adapter extraction, applied an additional default TrimGalore step described as removing poly-A sequence and low-quality bases before STAR mapping, duplicate handling and cell assignment. | Methods / Computational procedures for processing EasySci-RNA libraries |
 | UCSC liftOver | Mapped human GWAS SNP coordinates to the mouse genome before annotating overlap with cell-type and microglia-subcluster differential-accessibility peaks for LDSC. | Methods / LDSC analysis |

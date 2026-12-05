@@ -3773,8 +3773,14 @@
       "doi": "10.1038/s41586-023-06824-9",
       "tool_id": "snapatac2",
       "evidence_paragraph_sha256": "3c0fc350d5a4e432c62c191c8fc1ab71594c51df7f2cf9e92981e434de9a57e5",
-      "use_summary": "Used SnapATAC2 modified Scrublet on selected 500-bp accessibility tiles, expected doublet rate 0.08 and score cutoff 0.5.",
-      "implementation_scope_note": "The original RNA Scrublet adapter does not implement this ATAC variant."
+      "use_summary": "The authors converted paired alignments to fragments, filtered nuclei at 1,000 fragments and TSSe 10, and ran modified Scrublet on selected 500-bp tiles with expected doublet rate 0.08. The paper describes a score cutoff of 0.5. The removal script thresholds doublet probability at >0.5. They used weighted spectral embedding, nearest neighbors and iterative Leiden clustering, and computed gene activity from promoter and gene-body accessibility.",
+      "implementation_scope_note": "Java computes per-cell QC and sparse tiling for SnapATAC2 1.99.99.3 and 2.4.0. Both original releases run QC. The 2.4.0 workflows also convert paired alignments, score doublets, compute gene activity and run spectral graph clustering.",
+      "analysis_role": "Filter, embed and iteratively cluster mouse-brain accessibility profiles",
+      "current_implementation_qualification": "docs/literature/snapatac2/BUILD.json",
+      "source_role_qualification": {
+        "record": "docs/literature/snapatac2/SOURCE-ROLES.json",
+        "attribution": "study methods and named author code"
+      }
     },
     {
       "pmcid": "PMC11735409",
@@ -53208,15 +53214,15 @@
       "doi": "10.1038/s41588-023-01572-y",
       "tool_id": "snapatac2",
       "analysis_role": "Preprocess mouse EasySci chromatin-accessibility data",
-      "use_summary": "The authors used SnapATAC2 to preprocess EasySci-ATAC and reported discarding cells with fewer than 1,500 fragments and TSS enrichment below 2. They identified doublets by iterative clustering and assigned subsequent RNA-informed labels with scJoint.",
-      "implementation_scope_note": "Original SnapATAC2 preprocessing remains pending. The paper identifies the release and the two QC thresholds. Its annotation stage uses a separate tool.",
+      "use_summary": "The authors used SnapATAC2 1.99.99.3 to preprocess mouse EasySci-ATAC and report discarding cells with fewer than 1,500 fragments and TSSe below 2. They describe a separate iterative clustering procedure for doublets and scJoint for RNA-informed cell labeling.",
+      "implementation_scope_note": "Java computes per-cell QC and sparse tiling for SnapATAC2 1.99.99.3 and 2.4.0. Both original releases run QC. The 2.4.0 workflows also convert paired alignments, score doublets, compute gene activity and run spectral graph clustering.",
       "evidence_paragraph_sha256": "808d16614db0ca2325533ab9d3c8403699836ffc117df40c733785647f52ac3b",
       "evidence_paragraph_index": 44,
       "evidence_section": "Methods / Cell filtering, clustering and annotation for EasySci-ATAC",
       "matched_text": "SnapATAC2",
       "version_reported_near_name": "1.99.99.3",
       "source_role_qualification": {
-        "record": "docs/literature/cellex/SOURCE-ROLES.json",
+        "record": "docs/literature/snapatac2/SOURCE-ROLES.json",
         "attribution": "study methods"
       },
       "evidence_source_kind": "primary-jats",
@@ -53225,7 +53231,8 @@
       "version_evidence": {
         "doi": "10.1038/s41588-023-01572-y",
         "paragraph": 44
-      }
+      },
+      "current_implementation_qualification": "docs/literature/snapatac2/BUILD.json"
     },
     {
       "pmcid": "PMC11339625",

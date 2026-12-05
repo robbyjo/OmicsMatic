@@ -1,0 +1,217 @@
+{
+  "qualified_jar_sha256": "c578bdf1abada1b78c5527167685804f7e89b8e07a160e4281ec90f91c90ddbc",
+  "original_snapatac2_version": "2.4.0",
+  "p043_gene_activity": {
+    "cells": 11316,
+    "features": 55291,
+    "nonzero_entries": 36166069
+  },
+  "p043_within_sample_clustering": {
+    "tiles": {
+      "cells": 1024,
+      "features": 5451055,
+      "nonzero_entries": 5844179
+    },
+    "against_original_deposit_tiles": {
+      "cells": 1024,
+      "features": 5451055,
+      "nonzero_entries": 5844179
+    },
+    "selected_tiles": 2023171,
+    "spectral_components": 18,
+    "pairwise_embedding_distances": 523776,
+    "maximum_pairwise_distance_difference": 0.0,
+    "common_neighbor_edges": 51200,
+    "maximum_neighbor_distance_difference": 0.0,
+    "resolutions": [
+      {
+        "resolution": 0.2,
+        "assigned_cells": 1024,
+        "unassigned_cells": 0,
+        "original_packaged_label_matches": 1024,
+        "partition_adjusted_rand": 1.0,
+        "silhouette_absolute_difference": 0.0,
+        "assigned_subset_vs_published_full_atlas_L1_adjusted_rand": 0.7987429422106478,
+        "retained_clusters_in_subset": 5
+      },
+      {
+        "resolution": 0.8,
+        "assigned_cells": 1024,
+        "unassigned_cells": 0,
+        "original_packaged_label_matches": 1024,
+        "partition_adjusted_rand": 1.0,
+        "silhouette_absolute_difference": 0.0,
+        "assigned_subset_vs_published_full_atlas_L1_adjusted_rand": 0.4507289071735209,
+        "retained_clusters_in_subset": 7
+      }
+    ]
+  },
+  "p043_postfilter_doublets": {
+    "doublet_probability": {
+      "compared": 1024,
+      "maximum_absolute_difference": 0.0,
+      "exact_element_matches": 1024,
+      "strict_allclose_rtol_1e_7_atol_1e_9": true,
+      "spearman_rank_correlation": 1.0,
+      "three_original_pairwise_maximum_errors": [
+        0.0,
+        0.00014801627947780283,
+        0.00014801627947780283
+      ],
+      "difference_exceeds_largest_original_repeat_difference": false
+    },
+    "doublet_score": {
+      "compared": 1024,
+      "maximum_absolute_difference": 0.0,
+      "exact_element_matches": 1024,
+      "strict_allclose_rtol_1e_7_atol_1e_9": true,
+      "spearman_rank_correlation": 1.0,
+      "three_original_pairwise_maximum_errors": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "difference_exceeds_largest_original_repeat_difference": false
+    },
+    "scrublet_sim_doublet_score": {
+      "compared": 2048,
+      "maximum_absolute_difference": 0.0,
+      "exact_element_matches": 2048,
+      "strict_allclose_rtol_1e_7_atol_1e_9": true,
+      "spearman_rank_correlation": 1.0,
+      "three_original_pairwise_maximum_errors": [
+        0.0,
+        0.003316032295271054,
+        0.003316032295271054
+      ],
+      "difference_exceeds_largest_original_repeat_difference": false
+    },
+    "direct_positive_calls_in_three_repeats": [
+      7,
+      7,
+      7
+    ],
+    "packaged_positive_calls_among_originally_retained_cells": 7,
+    "direct_vs_packaged_call_disagreements": 0,
+    "source_repeat_pairwise_call_disagreements": [
+      0,
+      0,
+      0
+    ],
+    "strict_all_vectors_pass": true,
+    "scope": "Repeat differences describe the three observed original runs. The source H5AD contains cells that previously passed doublet removal."
+  },
+  "cluster_warnings": [
+    "SnapATAC2 retained 18 of 50 requested weighted spectral components. The graph uses the returned coordinates."
+  ],
+  "p043_source": {
+    "retained_nuclei": 11316,
+    "published_500_bp_tiles": 5451055,
+    "nonzero_tile_entries": 65422516,
+    "published_selected_tiles": 4569683,
+    "published_simulated_doublet_scores": 24260,
+    "retained_pass_fragment_and_tsse_thresholds": 11316,
+    "retained_pass_probability_cutoff": 11316,
+    "retained_pass_score_cutoff": 11316,
+    "available_obsm": [
+      "insertion"
+    ],
+    "available_obs": [
+      "doublet_probability",
+      "doublet_score",
+      "frac_dup",
+      "frac_mito",
+      "index",
+      "n_fragment",
+      "tsse"
+    ],
+    "atlas_rows": 2355842,
+    "atlas_sample_rows": 11316,
+    "common_barcodes": 11316,
+    "atlas_only": 0,
+    "deposited_sample_only": 0,
+    "max_common_fragment_count_difference": 0,
+    "max_common_tsse_difference": 4.973799150320701e-14,
+    "cluster_subset_size": 1024
+  },
+  "p099_source": {
+    "peak_count_rows": 339951,
+    "annotated_nuclei": 376309,
+    "coordinate_entries": 756374708,
+    "condition_labels": 20,
+    "main_cluster_labels": 31,
+    "nuclei_with_peak_entries": 376309,
+    "nuclei_with_sum_equal_to_published_reads_in_peaks": 376309,
+    "nuclei_with_entry_count_equal_to_published_reads_in_peaks": 0,
+    "maximum_count_sum_difference": 0,
+    "cell_annotation_fields": [
+      "sample",
+      "total_reads",
+      "reads_in_peaks",
+      "peak_ratio",
+      "Main_cluster_name",
+      "UMAP_1",
+      "UMAP_2",
+      "Conditions"
+    ],
+    "scope": "The released HTSeq peak matrix and final annotation describe retained nuclei. They do not supply paired fragments, per-cell TSSe, or removed barcodes."
+  },
+  "earlier_jar_doublet_check": {
+    "jar_sha256": "24b8519020e9384d770bff663f697785405b4754b4af3b2f3ee26bcecebaa7ee",
+    "diagnostics": {
+      "doublet_probability": {
+        "compared": 1024,
+        "maximum_absolute_difference": 0.00014801627947780283,
+        "exact_element_matches": 1,
+        "strict_allclose_rtol_1e_7_atol_1e_9": false,
+        "spearman_rank_correlation": 1.0,
+        "three_original_pairwise_maximum_errors": [
+          0.0,
+          0.00014801627947780283,
+          0.00014801627947780283
+        ],
+        "difference_exceeds_largest_original_repeat_difference": false
+      },
+      "doublet_score": {
+        "compared": 1024,
+        "maximum_absolute_difference": 0.0,
+        "exact_element_matches": 1024,
+        "strict_allclose_rtol_1e_7_atol_1e_9": true,
+        "spearman_rank_correlation": 1.0,
+        "three_original_pairwise_maximum_errors": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "difference_exceeds_largest_original_repeat_difference": false
+      },
+      "scrublet_sim_doublet_score": {
+        "compared": 2048,
+        "maximum_absolute_difference": 0.003316032295271054,
+        "exact_element_matches": 2047,
+        "strict_allclose_rtol_1e_7_atol_1e_9": false,
+        "spearman_rank_correlation": 0.999999791675985,
+        "three_original_pairwise_maximum_errors": [
+          0.0,
+          0.003316032295271054,
+          0.003316032295271054
+        ],
+        "difference_exceeds_largest_original_repeat_difference": false
+      },
+      "direct_positive_calls_in_three_repeats": [
+        7,
+        7,
+        7
+      ],
+      "packaged_positive_calls_among_originally_retained_cells": 7,
+      "direct_vs_packaged_call_disagreements": 0,
+      "source_repeat_pairwise_call_disagreements": [
+        0,
+        0,
+        0
+      ],
+      "strict_all_vectors_pass": false,
+      "scope": "Repeat differences describe the three observed original runs. The source H5AD contains cells that previously passed doublet removal."
+    }
+  }
+}

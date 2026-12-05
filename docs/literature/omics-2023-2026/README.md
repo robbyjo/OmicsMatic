@@ -1,3 +1,17 @@
+# SnapATAC2 chromatin accessibility
+
+250 papers · 512 named tools · 287 validated families (64 native, 223 upstream) · 2,841 of 2,883 observations reviewed · 42 pending · 204 missing labels.
+
+Java computes per-cell QC and sparse tiling for SnapATAC2 1.99.99.3 and 2.4.0. Both original releases run QC. The 2.4.0 workflows also convert paired alignments, score doublets, compute gene activity and run spectral graph clustering.
+
+**Warnings and required actions**
+
+Use the correct edition and reference build. The atlas paper describes a score threshold. Its removal script uses doublet probability. A post-filtered matrix cannot reconstruct discarded barcodes.
+
+[Command and comparison results](../../literature/snapatac2/WORKFLOW.md)
+
+---
+
 # SEAK rare-variant score tests
 
 250 papers · 512 named tools · 286 validated families (63 native, 223 upstream) · 2,841 of 2,883 observations reviewed · 42 pending · 205 missing labels.
