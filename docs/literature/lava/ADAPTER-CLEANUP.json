@@ -1,0 +1,111 @@
+{
+  "feature": "LAVA 0.1.0 private original adapter and native hotspot CLI build",
+  "verified_utc": "2026-12-05 03:18:54 UTC",
+  "published": {
+    "commit": "b218a5edbaced1a51fe5fcbb1572cc53d4e1af44",
+    "remote_main": "b218a5edbaced1a51fe5fcbb1572cc53d4e1af44",
+    "retained": {
+      "docs/lava.md": "b1a542dd27065c94607605406f6a8beaa58193b6e81b9f95a1fa8fe770e22cec",
+      "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "ea40cba9c38e9ab645b0696d385636ea0625e280d1c5c6d799378339df563b58",
+      "src/main/java/org/jlinalg/cli/LavaCli.java": "d5a0dce7a8c3e2c28042eab28ca7945c337bba2341c93e63925c17fa7f5282b0",
+      "src/main/resources/org/jlinalg/cli/lava_local.R": "8deb2c717ad37ac02b17fb9d90b9edbc753de61522212248b9b2cac90496ee75",
+      "src/test/java/org/jlinalg/cli/LavaCliTest.java": "df8ff47f419b8c21dbfec45d3e3a96a00a3f00bbef77d86b62fbdfb19186be24",
+      "src/main/java/org/jlinalg/cli/LavaHotspotsCli.java": "4a12dc6001536bedbafecabb4e866f91191280d57a17657dbd21a2be8ac3d30a",
+      "src/test/java/org/jlinalg/cli/LavaHotspotsCliTest.java": "8f1bf085a7e6239500857c42b182a22dcae3c737dafaa0f6fc9d3a9144723aab"
+    }
+  },
+  "build": {
+    "sha256": "6b855d56e3b4b3d460c70f56f065b232111d6b97878102767bf114684fe21ed5",
+    "bytes": 248510215,
+    "tests": {
+      "LavaCliTest": {
+        "tests": 3,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "LavaHotspotsCliTest": {
+        "tests": 2,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "windows": {
+    "path": "D:\\projects\\JLinAlg\\build\\fu-1\\build\\lava-adapter-qualification",
+    "items": [
+      {
+        "path": "gradle.log",
+        "files": 1,
+        "bytes": 754
+      },
+      {
+        "path": "isolated.init.gradle",
+        "files": 1,
+        "bytes": 127
+      },
+      {
+        "path": "project-build/classes",
+        "files": 10267,
+        "bytes": 76150847
+      },
+      {
+        "path": "project-build/cli",
+        "files": 1,
+        "bytes": 248510215
+      },
+      {
+        "path": "project-build/dependencies",
+        "files": 1,
+        "bytes": 43416685
+      },
+      {
+        "path": "project-build/generated",
+        "files": 1,
+        "bytes": 2130
+      },
+      {
+        "path": "project-build/reports",
+        "files": 7,
+        "bytes": 163875
+      },
+      {
+        "path": "project-build/resources",
+        "files": 3922,
+        "bytes": 355810438
+      },
+      {
+        "path": "project-build/test-results",
+        "files": 4,
+        "bytes": 2036
+      },
+      {
+        "path": "project-build/tmp",
+        "files": 3,
+        "bytes": 902893
+      }
+    ],
+    "free_before": 3546753179648,
+    "free_after": 3547506515968,
+    "free_delta": 753336320
+  },
+  "logical_bytes_removed": 724960000,
+  "resources": {
+    "source_matches": {
+      "main": 2299,
+      "test": 1565,
+      "benchmark": 58
+    },
+    "mismatches": []
+  },
+  "ownership": "Verified the task directory and descendants, exact generated-output groups, no nested Git checkout, no reparse points and no live build process. All copied resources matched their retained source paths.",
+  "preservation_before_and_after": {
+    "outer_head": "653afaa99f6a64b59206791aea20592a89e90729",
+    "outer_tracked_files": 45,
+    "worktrees_preserved": true,
+    "protected_files": 4,
+    "merge_state_clear": true
+  },
+  "recovery": "Rebuild from the published commit with Gradle test and executableJar. The shared Linux LAVA runtime and packaged JAR were still used by the P183 study and were retained."
+}

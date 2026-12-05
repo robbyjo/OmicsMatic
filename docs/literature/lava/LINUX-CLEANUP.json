@@ -1,0 +1,100 @@
+{
+  "scope": "/tmp/omicsmatic-lava-qualification",
+  "published_commit": "b218a5edbaced1a51fe5fcbb1572cc53d4e1af44",
+  "checked_origin_main": "b218a5edbaced1a51fe5fcbb1572cc53d4e1af44",
+  "removed_paths": [
+    "/tmp/omicsmatic-lava-qualification/ORIGINAL-INPUTS.json",
+    "/tmp/omicsmatic-lava-qualification/ORIGINAL-VS-PACKAGED.json",
+    "/tmp/omicsmatic-lava-qualification/PRIVATE-REFERENCE-RESTORE.json",
+    "/tmp/omicsmatic-lava-qualification/RELEASED-VIGNETTE.json",
+    "/tmp/omicsmatic-lava-qualification/check_vignette.py",
+    "/tmp/omicsmatic-lava-qualification/compare_adapter.py",
+    "/tmp/omicsmatic-lava-qualification/direct-all",
+    "/tmp/omicsmatic-lava-qualification/direct-all.log",
+    "/tmp/omicsmatic-lava-qualification/direct-screened",
+    "/tmp/omicsmatic-lava-qualification/direct-screened.log",
+    "/tmp/omicsmatic-lava-qualification/install_original.py",
+    "/tmp/omicsmatic-lava-qualification/installation.log",
+    "/tmp/omicsmatic-lava-qualification/original_control.R",
+    "/tmp/omicsmatic-lava-qualification/packaged-all",
+    "/tmp/omicsmatic-lava-qualification/packaged-all.log",
+    "/tmp/omicsmatic-lava-qualification/packaged-screened",
+    "/tmp/omicsmatic-lava-qualification/packaged-screened.log",
+    "/tmp/omicsmatic-lava-qualification/packaged-univariate",
+    "/tmp/omicsmatic-lava-qualification/packaged-univariate.log",
+    "/tmp/omicsmatic-lava-qualification/prepare_controls.py",
+    "/tmp/omicsmatic-lava-qualification/retain_controls.py",
+    "/tmp/omicsmatic-lava-qualification/selected.loci",
+    "/tmp/omicsmatic-lava-qualification/sources"
+  ],
+  "removed_regular_files": 311,
+  "removed_payload_bytes": 177592357,
+  "removed_allocated_bytes": 178479104,
+  "free_bytes_before": 1792509218816,
+  "free_bytes_after": 1792687697920,
+  "free_byte_change": 178479104,
+  "verified_original_source_trees": {
+    "keep": {
+      "archive_sha256": "1fbc28b60cc7b5ac09a801abac64bc19ff304d978af0a77678125360361594f1",
+      "unchanged_release_members": 5,
+      "verified_compiler_products": 0
+    },
+    "matrixsampling": {
+      "archive_sha256": "99c562f526eb6e0ef5a14f455d362cd21cf533d54a5cdf9507494d668a243500",
+      "unchanged_release_members": 32,
+      "verified_compiler_products": 0
+    },
+    "snpStats": {
+      "archive_sha256": "da7fece5acbd0001f8de0f8f9b29c7b51f1ecafd6a81ab0eacbe5f53207c1e19",
+      "unchanged_release_members": 145,
+      "verified_compiler_products": 34
+    },
+    "LAVA": {
+      "archive_sha256": "aaf5a0533e81ab09463ab8c8c53d97fa015139657939d3396913be2588196037",
+      "unchanged_release_members": 45,
+      "verified_compiler_products": 0
+    }
+  },
+  "complete_private_restore": {
+    "tool": "LAVA",
+    "tag": "v0.1.0",
+    "commit": "6f993a3ca3a3708e6237bd2835449282ee65b901",
+    "private_archive": "/home/joehanesr/.local/opt/omicsmatic/lava/0.1.0/private-source/LAVA-6f993a3ca3a3708e6237bd2835449282ee65b901.tar.gz",
+    "bytes": 33437401,
+    "sha256": "aaf5a0533e81ab09463ab8c8c53d97fa015139657939d3396913be2588196037",
+    "mode": "0o600",
+    "verified_members": [
+      "README.md",
+      "DESCRIPTION",
+      "vignettes/data/g1000_test.bed",
+      "vignettes/data/g1000_test.bim",
+      "vignettes/data/g1000_test.fam",
+      "vignettes/data/test.loci",
+      "vignettes/data/input.info.txt",
+      "vignettes/data/sample.overlap.txt",
+      "vignettes/data/depression.sumstats.txt",
+      "vignettes/data/neuro.sumstats.txt",
+      "vignettes/data/bmi.sumstats.txt"
+    ],
+    "input_manifest_sha256": "8e37849fa52dce8268fd6cac809299c6b3246520310c025d6cc3183a64e9e37a",
+    "upstream": "https://codeload.github.com/josefin-werme/LAVA/tar.gz/6f993a3ca3a3708e6237bd2835449282ee65b901",
+    "restore": "mkdir -m 700 RESTORE && tar -xzf '/home/joehanesr/.local/opt/omicsmatic/lava/0.1.0/private-source/LAVA-6f993a3ca3a3708e6237bd2835449282ee65b901.tar.gz' -C RESTORE",
+    "access": "Retain the single private upstream archive beside the installed runtime because the package declares All rights reserved. Restore original control inputs here. No GCS or GitHub copy of the upstream payload or derived control rows."
+  },
+  "private_runtime": "/home/joehanesr/.local/opt/omicsmatic/lava/0.1.0",
+  "preserved_active_p183_jar": {
+    "path": "/tmp/omicsmatic-lava-qualification/lava-adapter.jar",
+    "sha256": "6b855d56e3b4b3d460c70f56f065b232111d6b97878102767bf114684fe21ed5"
+  },
+  "preserved_active_p183_partition": {
+    "path": "/tmp/omicsmatic-lava-p183/blocks_s2500_m25_f1_w200.GRCh37_hg19.locfile",
+    "sha256": "462e81bce9ca85c9f11c0feb4d1bda24dd2c0fe095bfcc83fd32f77dff9a0882"
+  },
+  "source_and_result_preflight": "All published helper, result and input hashes matched. Two additional local helper/receipt copies matched their shared worktree sources. Current-user process handles and working directories checked immediately before removal. No symlinks, Git metadata or unrecognized files in scope.",
+  "main_status_before": "69f5be637793be7141e35d72f80c3ad75320942b8b1b9601f4e39acd7f39d3af",
+  "main_status_entries_before": 97,
+  "capture": "UTC 2026-12-05 03:18:58",
+  "main_status_after": "69f5be637793be7141e35d72f80c3ad75320942b8b1b9601f4e39acd7f39d3af",
+  "main_status_entries_after": 97,
+  "main_checkout_status_unchanged": true
+}
