@@ -1,0 +1,157 @@
+{
+  "jar_sha256": "b145e320cd01d23608ec51bb885be31c2f075cff2e02f3f3eebd98b073b30df5",
+  "bridge_sha256": "a70cbb10da1124066f93392db4b93eeca004e26b44ca43f8aeb9c5d78f8eca35",
+  "release": "v1.0.0",
+  "commit": "f0a2e2535e32128b67c97b48b48082e6f344a173",
+  "original_model_doi": "10.5281/zenodo.12772611",
+  "control_data_doi": "10.5281/zenodo.12742874",
+  "control_scope": "The original authors' randomly generated software example. Original HDF5 genotypes and released Parquet inputs were used. No restricted human cohort was analyzed by these controls.",
+  "independent_control": "Original DenseGTDataset, load_models, compute_burdens_ and the average_burdens Click callback produced Zarr scores with the authors' actual example phenotype table.",
+  "comparisons": {
+    "full": {
+      "burdens.npy": {
+        "shape": [
+          1000,
+          269,
+          30
+        ],
+        "values": 8070000,
+        "bitwise_differences": 0,
+        "original_nonfinite": 0,
+        "packaged_nonfinite": 0
+      },
+      "mean-burden.npy": {
+        "shape": [
+          1000,
+          269
+        ],
+        "values": 269000,
+        "bitwise_differences": 0,
+        "original_nonfinite": 0,
+        "packaged_nonfinite": 0
+      },
+      "sample_and_gene_axes_identical": true,
+      "grouping": "source",
+      "chunks": 5,
+      "batch_size": 16,
+      "status": "completed-with-warnings",
+      "warnings": [
+        "DeepRVAT v1.0.0 matches repeat paths by substring. Returned repeats 1 and 2 each average 11 oriented models; 28 other repeats use one model each. The final mean uses these 30 upstream repeat scores."
+      ]
+    },
+    "small-source": {
+      "burdens.npy": {
+        "shape": [
+          32,
+          269,
+          30
+        ],
+        "values": 258240,
+        "bitwise_differences": 0,
+        "original_nonfinite": 0,
+        "packaged_nonfinite": 0
+      },
+      "mean-burden.npy": {
+        "shape": [
+          32,
+          269
+        ],
+        "values": 8608,
+        "bitwise_differences": 0,
+        "original_nonfinite": 0,
+        "packaged_nonfinite": 0
+      },
+      "sample_and_gene_axes_identical": true,
+      "grouping": "source",
+      "chunks": 5,
+      "batch_size": 16,
+      "status": "completed-with-warnings",
+      "warnings": [
+        "DeepRVAT v1.0.0 matches repeat paths by substring. Returned repeats 1 and 2 each average 11 oriented models; 28 other repeats use one model each. The final mean uses these 30 upstream repeat scores."
+      ]
+    },
+    "small-individual": {
+      "burdens.npy": {
+        "shape": [
+          32,
+          269,
+          30
+        ],
+        "values": 258240,
+        "bitwise_differences": 0,
+        "original_nonfinite": 0,
+        "packaged_nonfinite": 0
+      },
+      "mean-burden.npy": {
+        "shape": [
+          32,
+          269
+        ],
+        "values": 8608,
+        "bitwise_differences": 0,
+        "original_nonfinite": 0,
+        "packaged_nonfinite": 0
+      },
+      "sample_and_gene_axes_identical": true,
+      "grouping": "individual",
+      "chunks": 5,
+      "batch_size": 16,
+      "status": "completed-with-warnings",
+      "warnings": [
+        "Individual grouping loads each released checkpoint separately before taking the mean. This implements the equally weighted checkpoint interpretation."
+      ]
+    }
+  },
+  "grouping_contrast_on_same_32_samples": {
+    "burdens.npy": {
+      "different_values": 17216,
+      "max_absolute_difference": 0.6607869863510132,
+      "affected_repeat_indices": [
+        1,
+        2
+      ]
+    },
+    "mean-burden.npy": {
+      "different_values": 8608,
+      "max_absolute_difference": 0.024959266185760498
+    }
+  },
+  "prepare_only": {
+    "matches_score_export_for_every_byte": true,
+    "hashed_files": 8,
+    "model_forward_calls": 0,
+    "batch_shapes": [
+      [
+        7,
+        269,
+        34,
+        28
+      ],
+      [
+        7,
+        269,
+        34,
+        23
+      ],
+      [
+        7,
+        269,
+        34,
+        29
+      ],
+      [
+        7,
+        269,
+        34,
+        22
+      ],
+      [
+        4,
+        269,
+        34,
+        21
+      ]
+    ]
+  },
+  "source_grouping": "Both July Zenodo and September Git source match checkpoint paths by substring. The published Snakemake workflow passes all checkpoints jointly in ascending numeric order, so repeats 1 and 2 each average 11 oriented checkpoint outputs and other repeats use one. The published models and reverse flags match Git v1.0.0 exactly."
+}
