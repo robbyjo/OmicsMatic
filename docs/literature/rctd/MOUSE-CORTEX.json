@@ -1,0 +1,363 @@
+{
+  "paper": "P055",
+  "doi": "10.1038/s41586-023-06818-7",
+  "panel": "1b",
+  "method": "Applied the public figure code's >0.3 score, CCF and Isocortex filters, integrated neuronal identity, >50 depth observations, manual layer assignment and median-depth ordering to the original global QS objects. Used the deposited bead depths.",
+  "source_sha256": "50b730b98903e62118b12cc2d7dc1730a809a5d0b0c9ccb8a0f99db5343532a7",
+  "input_sha256": {
+    "Bead_Mapping_Matrix.qs": "797335190243956ad4a7e26133c4465eaa6b2752ed12af9419f9091a1241f2ea",
+    "Bead_Metadata.qs": "3197c5aa82219146717cdfb967c833fb99bbdacd199bf8caee2e5194930b352f",
+    "23_Cortex_L1L6pct.qs": "88639d0770ace4d612070b0d2259c6244a8a6756ed9d154ed3aa2a9dcd9a438d",
+    "Ex_plot_data.qs": "0230ca6a3bdf2a2e351b2b3ccb5057099499def77f6d147eec7e738da0888f7b",
+    "CellType_Metadata.tsv": "70f6dd4c74b3ec4e60f1f25f5883d39a415d84f273b2e6f3d1f5f915d3f1e575"
+  },
+  "R": "R version 4.2.3 (2023-03-15)",
+  "packages": {
+    "qs": "0.27.3",
+    "Matrix": "1.6.5",
+    "RApiSerialize": "0.1.4",
+    "stringfish": "0.16.0",
+    "dplyr": "1.1.4",
+    "purrr": "1.0.2"
+  },
+  "original_metadata_rows": 15437141,
+  "score_matrix_rows": 4833773,
+  "score_matrix_columns": 1937,
+  "score_matrix_nonzero": 204160977,
+  "original_depth_rows": 1409445,
+  "strict_beads": 806777,
+  "strict_assignments": 833408,
+  "strict_multiple_types": 25881,
+  "figure_1e_to_h_global_matrix": {
+    "SerEx_Fev_A2m": {
+      "all_arrays": 19,
+      "all_beads": 235,
+      "arrays_at_least_ten": 6,
+      "beads_at_least_ten": 201
+    },
+    "Ex_Ebf2_Iigp1_1": {
+      "all_arrays": 6,
+      "all_beads": 88,
+      "arrays_at_least_ten": 2,
+      "beads_at_least_ten": 84
+    },
+    "Ex_Rorb_Ptpn20": {
+      "all_arrays": 64,
+      "all_beads": 3203,
+      "arrays_at_least_ten": 35,
+      "beads_at_least_ten": 3140
+    },
+    "Inh_Nrk_Kctd16": {
+      "all_arrays": 31,
+      "all_beads": 4934,
+      "arrays_at_least_ten": 25,
+      "beads_at_least_ten": 4918
+    }
+  },
+  "retained_cell_types": 42,
+  "depth_observations": 22572,
+  "matched_labels": 41,
+  "order_identical": false,
+  "labels_missing_from_reconstruction": [
+    "Ex_ezf2_Sebox"
+  ],
+  "additional_reconstructed_labels": [
+    "Ex_Fezf2_Sebox"
+  ],
+  "cell_types": [
+    {
+      "cell_type": "Ex_Slc30a3_Syndig1l",
+      "n_beads": 129,
+      "layer": "L2",
+      "median_radial_depth": 0.1603475539631,
+      "mean_radial_depth": 0.1714068899067
+    },
+    {
+      "cell_type": "Ex_Slc30a3_Otof",
+      "n_beads": 4767,
+      "layer": "L2/3",
+      "median_radial_depth": 0.1504173631356,
+      "mean_radial_depth": 0.1627500573035
+    },
+    {
+      "cell_type": "Ex_Rorb_Fibcd1_Megf11",
+      "n_beads": 347,
+      "layer": "L2/3",
+      "median_radial_depth": 0.1718492401595,
+      "mean_radial_depth": 0.2338422125623
+    },
+    {
+      "cell_type": "Ex_Slc30a3_P2rx6",
+      "n_beads": 195,
+      "layer": "L2/3",
+      "median_radial_depth": 0.2298602063497,
+      "mean_radial_depth": 0.2425931438555
+    },
+    {
+      "cell_type": "Ex_Rorb_Adam33",
+      "n_beads": 1377,
+      "layer": "L4",
+      "median_radial_depth": 0.2879774610792,
+      "mean_radial_depth": 0.2910061321721
+    },
+    {
+      "cell_type": "Ex_Rorb_Col8a1_Cntnap4",
+      "n_beads": 242,
+      "layer": "L4",
+      "median_radial_depth": 0.3105586674691,
+      "mean_radial_depth": 0.3181150253043
+    },
+    {
+      "cell_type": "Ex_Rspo1_Fos",
+      "n_beads": 57,
+      "layer": "L4",
+      "median_radial_depth": 0.3589520281706,
+      "mean_radial_depth": 0.3529829534453
+    },
+    {
+      "cell_type": "Ex_Fezf2_Il22",
+      "n_beads": 54,
+      "layer": "L4",
+      "median_radial_depth": 0.4256046831458,
+      "mean_radial_depth": 0.4209670164947
+    },
+    {
+      "cell_type": "Ex_Rorb_Naa11_Gsg1l",
+      "n_beads": 216,
+      "layer": "L4/5",
+      "median_radial_depth": 0.2516193499375,
+      "mean_radial_depth": 0.2666318258164
+    },
+    {
+      "cell_type": "Ex_Rorb_Tnnc1",
+      "n_beads": 202,
+      "layer": "L4/5",
+      "median_radial_depth": 0.3742810468612,
+      "mean_radial_depth": 0.3977392204238
+    },
+    {
+      "cell_type": "Ex_Rorb_Col8a1_Scn7a",
+      "n_beads": 165,
+      "layer": "L4/5",
+      "median_radial_depth": 0.3990871265028,
+      "mean_radial_depth": 0.3980821953503
+    },
+    {
+      "cell_type": "Ex_Rorb_Naaa11_Aldh1l1",
+      "n_beads": 554,
+      "layer": "L4/5",
+      "median_radial_depth": 0.4332999955008,
+      "mean_radial_depth": 0.4303108584867
+    },
+    {
+      "cell_type": "Ex_Rorb_Endou_1",
+      "n_beads": 194,
+      "layer": "L4/5",
+      "median_radial_depth": 0.4976188276961,
+      "mean_radial_depth": 0.4928257833598
+    },
+    {
+      "cell_type": "Ex_Fezf2_Egflam_Syt2",
+      "n_beads": 67,
+      "layer": "L5",
+      "median_radial_depth": 0.4915964008233,
+      "mean_radial_depth": 0.4853614036771
+    },
+    {
+      "cell_type": "Ex_Fezf2_Rgs16",
+      "n_beads": 251,
+      "layer": "L5",
+      "median_radial_depth": 0.500006785148,
+      "mean_radial_depth": 0.4992429264552
+    },
+    {
+      "cell_type": "Ex_Rorb_Rxfp2",
+      "n_beads": 1439,
+      "layer": "L5",
+      "median_radial_depth": 0.5308054078503,
+      "mean_radial_depth": 0.5334961249474
+    },
+    {
+      "cell_type": "Ex_Fezf2_C1ql2",
+      "n_beads": 2393,
+      "layer": "L5",
+      "median_radial_depth": 0.5559546741537,
+      "mean_radial_depth": 0.5527339517745
+    },
+    {
+      "cell_type": "Ex_Fezf2_Chrna6",
+      "n_beads": 90,
+      "layer": "L5",
+      "median_radial_depth": 0.5562162305862,
+      "mean_radial_depth": 0.5511204339321
+    },
+    {
+      "cell_type": "Ex_Fezf2_Klhl1",
+      "n_beads": 2200,
+      "layer": "L5",
+      "median_radial_depth": 0.5626765538758,
+      "mean_radial_depth": 0.5631709490049
+    },
+    {
+      "cell_type": "Ex_Rorb_Scn5a",
+      "n_beads": 102,
+      "layer": "L5/6",
+      "median_radial_depth": 0.5134951447769,
+      "mean_radial_depth": 0.5520312798135
+    },
+    {
+      "cell_type": "Ex_Rorb_Dnah14",
+      "n_beads": 743,
+      "layer": "L5/6",
+      "median_radial_depth": 0.659389309395,
+      "mean_radial_depth": 0.65358218879
+    },
+    {
+      "cell_type": "Ex_Rorb_Cbln1_Susd5",
+      "n_beads": 214,
+      "layer": "L5/6",
+      "median_radial_depth": 0.6731535368286,
+      "mean_radial_depth": 0.6536178206826
+    },
+    {
+      "cell_type": "Ex_Fezf2_Slc17a8_Rxfp2",
+      "n_beads": 486,
+      "layer": "L5/6 NP",
+      "median_radial_depth": 0.5357140691136,
+      "mean_radial_depth": 0.5418910878369
+    },
+    {
+      "cell_type": "Ex_Fezf2_Pvalb_Chn2",
+      "n_beads": 51,
+      "layer": "L5/6 NP",
+      "median_radial_depth": 0.556435242053,
+      "mean_radial_depth": 0.5597834681604
+    },
+    {
+      "cell_type": "Ex_Fezf2_Myzap",
+      "n_beads": 227,
+      "layer": "L5/6 NP",
+      "median_radial_depth": 0.6360058236616,
+      "mean_radial_depth": 0.6345784880225
+    },
+    {
+      "cell_type": "Ex_Fezf2_Urah_Alcam",
+      "n_beads": 75,
+      "layer": "L6",
+      "median_radial_depth": 0.7103891397932,
+      "mean_radial_depth": 0.7193245167679
+    },
+    {
+      "cell_type": "Ex_Foxp2_Col5a1",
+      "n_beads": 555,
+      "layer": "L6",
+      "median_radial_depth": 0.7373270639834,
+      "mean_radial_depth": 0.7381854128827
+    },
+    {
+      "cell_type": "Ex_Foxp2_Col12a1_Nxph1",
+      "n_beads": 135,
+      "layer": "L6",
+      "median_radial_depth": 0.7419583175811,
+      "mean_radial_depth": 0.7433056648575
+    },
+    {
+      "cell_type": "Ex_Slc30a3_Sulf1_Aprk1",
+      "n_beads": 569,
+      "layer": "L6",
+      "median_radial_depth": 0.7454702653252,
+      "mean_radial_depth": 0.7189119758349
+    },
+    {
+      "cell_type": "Ex_Foxp2_Col12a1_Ddo",
+      "n_beads": 166,
+      "layer": "L6",
+      "median_radial_depth": 0.75661101139,
+      "mean_radial_depth": 0.7606180863126
+    },
+    {
+      "cell_type": "Ex_Sulf1_Drd2",
+      "n_beads": 405,
+      "layer": "L6",
+      "median_radial_depth": 0.783249829776,
+      "mean_radial_depth": 0.7634018464155
+    },
+    {
+      "cell_type": "Ex_Fezf2_Col6a1_Gpr139",
+      "n_beads": 292,
+      "layer": "L6",
+      "median_radial_depth": 0.8280371767976,
+      "mean_radial_depth": 0.8149109710918
+    },
+    {
+      "cell_type": "Ex_Fezf2_Sebox",
+      "n_beads": 215,
+      "layer": "L6",
+      "median_radial_depth": 0.8388864884251,
+      "mean_radial_depth": 0.8114073163988
+    },
+    {
+      "cell_type": "Ex_Fezf2_Cknsr3",
+      "n_beads": 1257,
+      "layer": "L6",
+      "median_radial_depth": 0.851411306002,
+      "mean_radial_depth": 0.8341270302218
+    },
+    {
+      "cell_type": "Ex_Fezf2_Cnksr3_C7",
+      "n_beads": 65,
+      "layer": "L6",
+      "median_radial_depth": 0.8602851168651,
+      "mean_radial_depth": 0.8431815883523
+    },
+    {
+      "cell_type": "Ex_Fezf2_Cpa6",
+      "n_beads": 172,
+      "layer": "L6",
+      "median_radial_depth": 0.8719170006015,
+      "mean_radial_depth": 0.8576063251422
+    },
+    {
+      "cell_type": "Ex_Fezf2_Col6a1_Tg",
+      "n_beads": 645,
+      "layer": "L6",
+      "median_radial_depth": 0.8846508052473,
+      "mean_radial_depth": 0.8535248064665
+    },
+    {
+      "cell_type": "Ex_Nxph4_Lman1l",
+      "n_beads": 72,
+      "layer": "L6b",
+      "median_radial_depth": 0.921609851769,
+      "mean_radial_depth": 0.9071998418275
+    },
+    {
+      "cell_type": "Ex_Nxph4_Sema5a",
+      "n_beads": 463,
+      "layer": "L6b",
+      "median_radial_depth": 0.9294133296202,
+      "mean_radial_depth": 0.909882820287
+    },
+    {
+      "cell_type": "Ex_Nxph4_Kcnj5",
+      "n_beads": 89,
+      "layer": "L6b",
+      "median_radial_depth": 0.9397266907247,
+      "mean_radial_depth": 0.9198724581433
+    },
+    {
+      "cell_type": "Ex_Nxph4_Ror1",
+      "n_beads": 252,
+      "layer": "L6b",
+      "median_radial_depth": 0.9438138914919,
+      "mean_radial_depth": 0.9193832561816
+    },
+    {
+      "cell_type": "Ex_Nxph4_Moxd1_Igfbp4",
+      "n_beads": 383,
+      "layer": "L6b",
+      "median_radial_depth": 0.9449942135602,
+      "mean_radial_depth": 0.9297633802496
+    }
+  ]
+}

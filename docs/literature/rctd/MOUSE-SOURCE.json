@@ -1,0 +1,191 @@
+{
+  "paper": "P055",
+  "doi": "10.1038/s41586-023-06818-7",
+  "paper_reported": {
+    "solver": "OSQP with Rcpp for choose_sigma_c and fitPixels",
+    "ridge_strengths": [
+      0.01,
+      0.001
+    ],
+    "high_priority_cell_types": 10,
+    "exhaustive_regions": [
+      "cerebellum",
+      "striatum"
+    ],
+    "pair_likelihood_window": 30,
+    "confidence_threshold": 0.3,
+    "minimum_local_reference_cells": 50,
+    "minimum_total_reference_cells": 100,
+    "regional_genes": 5000,
+    "minimum_bead_umi": 150,
+    "minimum_regional_gene_umi": 20
+  },
+  "atlas_url": "https://github.com/MacoskoLab/brain-atlas",
+  "atlas_branches": {
+    "main": {
+      "commit": "c478f73b5dc6e222275c4671e232f9ae1a6abab0",
+      "files": 37,
+      "solver_or_workflow_paths": [],
+      "text_files_scanned": 37,
+      "modified_fit_markers": {},
+      "readme_sha256": "eb5d67fd1a2e89f27ff26708ddd4263cdc7c265619363d3a121ec9f00548007c"
+    },
+    "HailParallelized": {
+      "commit": "606c615df927e9fe846f76e1193fd042b5708ebb",
+      "files": 37,
+      "solver_or_workflow_paths": [],
+      "text_files_scanned": 37,
+      "modified_fit_markers": {}
+    },
+    "docs": {
+      "commit": "603fb559f8c298708e220060f1a561a2fb31477d",
+      "files": 27,
+      "solver_or_workflow_paths": [],
+      "text_files_scanned": 27,
+      "modified_fit_markers": {}
+    },
+    "figures": {
+      "commit": "fed9a9ee177a9720aa34d06faa7f3eadf0895b94",
+      "files": 42,
+      "solver_or_workflow_paths": [],
+      "text_files_scanned": 42,
+      "modified_fit_markers": {
+        "figures/main_figures/D13_Cortex.forExport.Rmd": [
+          "rcpp"
+        ]
+      }
+    },
+    "full-jaccard": {
+      "commit": "d0152c56dd5b55e9743e91512793bde93d7c88a6",
+      "files": 27,
+      "solver_or_workflow_paths": [],
+      "text_files_scanned": 27,
+      "modified_fit_markers": {}
+    },
+    "hail-diffexp": {
+      "commit": "7ca32d587e5c33a41fe86da0df4cf909e1f0227a",
+      "files": 33,
+      "solver_or_workflow_paths": [],
+      "text_files_scanned": 33,
+      "modified_fit_markers": {}
+    }
+  },
+  "main_figure_placeholders": {
+    "figures/extended_data_figures/extended_data_fig1.R": "3476262f4c021f559ddd954de22c990cd6bdc967b3dfc15425d90b335e388ac0",
+    "figures/extended_data_figures/extended_data_fig2.R": "3476262f4c021f559ddd954de22c990cd6bdc967b3dfc15425d90b335e388ac0",
+    "figures/extended_data_figures/extended_data_fig3.R": "3476262f4c021f559ddd954de22c990cd6bdc967b3dfc15425d90b335e388ac0",
+    "figures/extended_data_figures/extended_data_fig4.R": "3476262f4c021f559ddd954de22c990cd6bdc967b3dfc15425d90b335e388ac0",
+    "figures/extended_data_figures/extended_data_fig5.R": "3476262f4c021f559ddd954de22c990cd6bdc967b3dfc15425d90b335e388ac0",
+    "figures/main_figures/fig1.R": "3476262f4c021f559ddd954de22c990cd6bdc967b3dfc15425d90b335e388ac0",
+    "figures/main_figures/fig2.R": "3476262f4c021f559ddd954de22c990cd6bdc967b3dfc15425d90b335e388ac0",
+    "figures/main_figures/fig3.R": "3476262f4c021f559ddd954de22c990cd6bdc967b3dfc15425d90b335e388ac0",
+    "figures/main_figures/fig4.R": "3476262f4c021f559ddd954de22c990cd6bdc967b3dfc15425d90b335e388ac0",
+    "figures/main_figures/fig5.R": "3476262f4c021f559ddd954de22c990cd6bdc967b3dfc15425d90b335e388ac0"
+  },
+  "alternate_branch_figure_1b": {
+    "url": "https://github.com/MacoskoLab/brain-atlas/blob/fed9a9ee177a9720aa34d06faa7f3eadf0895b94/figures/main_figures/D13_Cortex.forExport.Rmd",
+    "sha256": "50b730b98903e62118b12cc2d7dc1730a809a5d0b0c9ccb8a0f99db5343532a7",
+    "first_line_strict_confidence": 588,
+    "role": "Loads the released global RCTD maps, filters confidence >0.3, retains isocortical neurons with more than 50 depth observations and aggregates radial depth by type. RcppAlphahull builds cortical geometry."
+  },
+  "first_author_fork": "https://github.com/JZL/RCTD",
+  "first_author_branches": {
+    "master": {
+      "commit": "61d57ee94261d18e7dbe0ccf9ce122e5fbe07ae9",
+      "version": "1.2.0",
+      "inspected_source_blobs": {
+        "DESCRIPTION": "ed34a670937a36e067249b167b5a93429176910f",
+        "R/IRWLS.R": "d4b3a9a3e85be8fcc2047a34895f476be67ee012",
+        "R/RCTD.R": "0135c7331d45961de6e879c4beed1f5a006f348b",
+        "R/RCTD_helper.R": "ee012c063a4e0b954dc2c2bbd352daf2f4edd1ac",
+        "R/Reference.R": "93bb1b4b2badacfb7fdbe8dabd4759dd326e39ea",
+        "R/SpatialRNA.R": "a702538004839ccea3a986f3efca828c54473660",
+        "R/classes.R": "a077a613844d242938dfaad895ad2a48c19a29d6",
+        "R/dgeToSeurat.R": "2f7b5b636287708a2b6337fd204a2162caec41ac",
+        "R/platform_effect_normalization.R": "2eca62ccc32693dd13fa4f9e38d2eb593a01a6c1",
+        "R/plotting.R": "6f1002dbdace183c805dcddced9b811ce519b6c0",
+        "R/postProcessing.R": "ee7d3491442b6e5d76415934d684b701d41df084",
+        "R/prob_model.R": "0413cba69235952a70789bf6a48a6558fe8fe596",
+        "R/processRef.R": "bf678030372bf0ad9cc2fe7b5b159647c61b3698",
+        "R/runRCTD.R": "2563a80ee68372c25044d6ff49789b4b507a3a85",
+        "R/utils.R": "cb6bebd96677182e02e81a1fdb86aacff693746a"
+      },
+      "solver_terms": {
+        "DESCRIPTION": [
+          "quadprog"
+        ],
+        "R/IRWLS.R": [
+          "quadprog",
+          "solve.qp"
+        ],
+        "R/runRCTD.R": [
+          "quadprog"
+        ]
+      }
+    },
+    "dev": {
+      "commit": "b51e624fb58b3767c97ffb9bd7c7d89cc465ce85",
+      "version": "1.1.0",
+      "inspected_source_blobs": {
+        "DESCRIPTION": "8cfbfb11b5443a7e9238e9759c84ccb85ef80744",
+        "R/IRWLS.R": "d4b3a9a3e85be8fcc2047a34895f476be67ee012",
+        "R/RCTD.R": "035f5b7cba65ca45b0221448922e57d045302f47",
+        "R/RCTD_helper.R": "6a70865d47d19c419b3751246ffc92cec5bfc031",
+        "R/SpatialRNA.R": "abebc29f871713b8dcb3cd48ee325017bc443f6d",
+        "R/classes.R": "436d3e06ad94be72cf3ec33dd973a42231fd6e7f",
+        "R/dgeToSeurat.R": "46d598cb1312c283f3d15b6a39cc6c4ae12415d3",
+        "R/platform_effect_normalization.R": "5f533a78e7e29a03080e1159288fa4412425d2d4",
+        "R/plotting.R": "b61c6a5bec4bc4856a97d1c560c9bc86a286b4f4",
+        "R/postProcessing.R": "6e19d89ec7b2b5c86b80c3cf4244da9404d6c682",
+        "R/prob_model.R": "aebc02de90cd6dc91bfae3ec6486e0404dd15bf0",
+        "R/processRef.R": "11c629962c2b4b9e9267fb5b46b8ea2eb6ad15bd",
+        "R/runRCTD.R": "7627383241f0804c741e15f9eb005d967531b0ee",
+        "R/utils.R": "34426a64966eb958ce0b395b31a5db19b3bc0f77"
+      },
+      "solver_terms": {
+        "DESCRIPTION": [
+          "quadprog"
+        ],
+        "R/IRWLS.R": [
+          "quadprog",
+          "solve.qp"
+        ],
+        "R/runRCTD.R": [
+          "quadprog"
+        ]
+      }
+    },
+    "workspace": {
+      "commit": "35eb7594f377185ec8f665c8610b203979fba92d",
+      "version": "0.1.0",
+      "inspected_source_blobs": {
+        "DESCRIPTION": "80d6ad37415c899c3d5f8381979f0580f43fb9fc",
+        "R/IRWLS.R": "dc2a79be6eeb4ac92b548dd8b31dbb3e0c47aeb8",
+        "R/dgeToSeurat.R": "df3b78f3b4126eeb1d52c1a096fda84adcac2eef",
+        "R/plotting.R": "ef0602a0c7f457831e35e428aade80b0217c9486",
+        "R/prob_model.R": "91f285c0191b137ec7e2d6aeb435d1a42f27a19c",
+        "R/processRef.R": "edb39d63c79cfbb16f108d57370230b3bdd0268e",
+        "R/slideseq.R": "53cbcfe9aa8414b667f5be5f9787e0a1df0dbb77",
+        "R/slideseq_sim.R": "16d35a38db35007027a026d57af40d4074936c17",
+        "R/topicmodel.R": "832f76ae666da133a2a162cc250edf3a5bc58774",
+        "R/utils.R": "75eccf50c34b72a27f517365dad60b5b59afd855"
+      },
+      "solver_terms": {
+        "DESCRIPTION": [
+          "quadprog"
+        ],
+        "R/IRWLS.R": [
+          "quadprog",
+          "solve.qp"
+        ],
+        "R/slideseq_sim.R": [
+          "quadprog"
+        ]
+      }
+    }
+  },
+  "atlas_readme_software_link": "https://github.com/dmcable/spacexr",
+  "status": "Modified fit skipped: the inspected public author branches did not supply the reported OSQP/Rcpp fitting and pair-selection implementation.",
+  "action": "Supply the versioned modified RCTD package or original executable workflow, its matched regional inputs, and the atlas run options to compare fitted results.",
+  "public_maps": "https://docs.braincelldata.org/downloads/"
+}
