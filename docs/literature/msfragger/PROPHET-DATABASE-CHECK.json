@@ -1,0 +1,55 @@
+{
+  "checked_utc": "2026-12-05T02:12:42.031267+00:00",
+  "tool": "Philosopher 4.2.2",
+  "binary_sha256": "8050961b457ea09b2ab0e4145f566a4237ce37bb77d4e2adaa8ffaf15fd31029",
+  "source_commit": "77f1d5adf417ef796a8389639bb5500596158618",
+  "fasta_parser": "https://github.com/Nesvilab/philosopher/blob/77f1d5adf417ef796a8389639bb5500596158618/lib/fas/fas.go",
+  "commands": [
+    [
+      "philosopher",
+      "workspace",
+      "--init"
+    ],
+    [
+      "philosopher",
+      "database",
+      "--annotate",
+      "<input>"
+    ]
+  ],
+  "cases": [
+    {
+      "case": "manifest",
+      "input_sha256": "237d5c0d23923b5ee8e57b1a2528d82f203be63f1b628b7d802bb1c8a1c50034",
+      "bytes": 4568,
+      "fasta_headers": 0,
+      "exit_code": 0,
+      "philosopher_db_bin_bytes": 4762
+    },
+    {
+      "case": "empty",
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "fasta_headers": 0,
+      "exit_code": 0,
+      "philosopher_db_bin_bytes": 83
+    },
+    {
+      "case": "header",
+      "input_sha256": "d6e9e3421b36b49ffbb8fc528dadafe907c9a0631d52a1a49234a43abc8f2100",
+      "bytes": 21,
+      "fasta_headers": 1,
+      "exit_code": 0,
+      "philosopher_db_bin_bytes": 310
+    },
+    {
+      "case": "valid",
+      "input_sha256": "43bb908c0285db14130191809a6956502bc63373453377f824b2832823f1cbbe",
+      "bytes": 101,
+      "fasta_headers": 1,
+      "exit_code": 0,
+      "philosopher_db_bin_bytes": 506
+    }
+  ],
+  "interpretation": "A successful database annotation and a nonempty db.bin do not establish that the input contains any protein sequence. The original MSFragger search was skipped."
+}
