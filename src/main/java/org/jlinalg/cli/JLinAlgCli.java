@@ -285,6 +285,8 @@ public final class JLinAlgCli {
 
     private static int dispatch(String[] arguments, PrintStream output,
             PrintStream errorOutput) {
+        if (arguments.length > 0 && arguments[0].equals("tangram"))
+            return TangramCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("rctd"))
             return RctdCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("infercnv"))
@@ -731,6 +733,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar plot --help
               java -jar omicsmatic-<version>.jar study --help
               java -jar omicsmatic-<version>.jar signature-score --help
+              java -jar omicsmatic-<version>.jar tangram --help
               java -jar omicsmatic-<version>.jar rctd --help
               java -jar omicsmatic-<version>.jar infercnv --help
               java -jar omicsmatic-<version>.jar gsva-score --help

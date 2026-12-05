@@ -17,9 +17,7 @@ final class GsMapObs {
         try (HdfFile hdf = new HdfFile(file)) {
             if (!(hdf.getChild("obs") instanceof Group obs))
                 throw new IllegalArgumentException("H5AD has no /obs dataframe group: " + file);
-            Attribute indexAttribute = obs.getAttribute("_index");
-            String indexName = indexAttribute == null ? "_index" : scalarString(indexAttribute.getData());
-            Object[] ids = column(obs, indexName);
+            Object[] ids = index(obs);
             Object[] labels = column(obs, annotation);
             if (ids.length != labels.length)
                 throw new IllegalArgumentException("H5AD obs index and annotation lengths differ: " + file);
@@ -36,7 +34,13 @@ final class GsMapObs {
         obs.put(spot, label);
     }
 
-    private static Object[] column(Group obs, String name) {
+    static Object[] index(Group frame) {
+        Attribute indexAttribute = frame.getAttribute("_index");
+        String indexName = indexAttribute == null ? "_index" : scalarString(indexAttribute.getData());
+        return column(frame, indexName);
+    }
+
+    static Object[] column(Group obs, String name) {
         Node node = obs.getChild(name);
         if (node instanceof Dataset ds) {
             Object[] values = vector(ds);
