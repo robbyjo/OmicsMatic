@@ -12,6 +12,8 @@ The spatial-method review identified two tools omitted by the initial extraction
 
 The new native HiC-Pro chromosome counter matched the independent full-library tally for all 166,653,664 contacts in a Smith–Magenis study control. The native 1 Mb symmetric matrix totals reproduce all 22 published cis counts. Counting both endpoints of trans contacts reproduces all 22 published trans counts. The validation covers one complete public control library. [Native command](../hicpro-tools.md#count-contacts-per-chromosome) · [Study comparison](hicpro-contacts/P228.md)
 
+The P183 brain QTL supplement specifies two causal variants, matched hg19 statistics and LD from 10,000 UK Biobank participants. Four published panel counts are available. Exact study recomputation requires the original trait-pair data and LD. [Study inputs and Figure S6](ecaviar/P183.md)
+
 P181's available native `coloc-clpp` command agreed with 18 published single-variant pairs within their source precision. P183's multi-causal eCAVIAR software remains pending. The searchable fastGWA label points to the existing GCTA 1.94.1 binary-trait workflow. P140 cites a release that predates fastGWA-GLMM. Neither catalog change adds a tool family. [P181 calculation and comparisons](../credible-set-clpp.md) · [fastGWA evidence and version warning](../vignettes/gcta-tools.md)
 
 Four inherited-variant studies used AlphaFold for JAG1, MARK2 and TMEM184B. The 5UK5 deposition identifies Notch1 as the receptor in the experimental comparator. The P232 human JAG1–NOTCH2 model is a prediction. [Study roles and available coordinates](../alphafold-variant-studies.md)
