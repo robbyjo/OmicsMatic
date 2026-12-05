@@ -59,7 +59,7 @@ public final class BsgenomeGetSeq {
         }
     }
 
-    private static void writeRange(IndexedFastaSequenceFile reference, String chromosome, long left, long right,
+    static void writeRange(IndexedFastaSequenceFile reference, String chromosome, long left, long right,
                                    boolean reverse, Writer out) throws IOException {
         while (left <= right) {
             long from = reverse ? Math.max(left, right - CHUNK + 1) : left;

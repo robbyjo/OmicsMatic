@@ -164,6 +164,8 @@ public final class JLinAlgCli {
                 return MsigdbrCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("ancibd"))
                 return AncIbdCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+            if (arguments.length > 0 && arguments[0].equals("biostrings"))
+                return BiostringsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("bsgenome"))
                 return BsgenomeCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("bigwig-to-wig"))
@@ -1004,6 +1006,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar igraph --help
               java -jar omicsmatic-<version>.jar msigdbr --help
               java -jar omicsmatic-<version>.jar ancibd --help
+              java -jar omicsmatic-<version>.jar biostrings --help
               java -jar omicsmatic-<version>.jar bsgenome --help
               java -jar omicsmatic-<version>.jar bigwig-to-wig --help
               java -jar omicsmatic-<version>.jar bigwig-tools --help

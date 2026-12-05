@@ -1,0 +1,81 @@
+{
+  "jar_sha256": "de4858da7ce50b427fbe412c054e73c2f1dce54a0f69a3458707aaac941e4b79",
+  "jar_bytes": 249411770,
+  "passing_tests": {
+    "org.jlinalg.cli.BiostringsCliTest": 6,
+    "org.jlinalg.sequence.BiostringsMotifTest": 3,
+    "org.jlinalg.sequence.BiostringsPeptideTest": 2,
+    "org.jlinalg.cli.BsgenomeCliTest": 5
+  },
+  "failures": 0,
+  "skipped": 0,
+  "controls": {
+    "help": {
+      "exit": 0,
+      "checked_message": "peptide-exact"
+    },
+    "gc_with_undefined_fraction": {
+      "exit": 0,
+      "checked_message": "WARNING"
+    },
+    "gc_existing_output": {
+      "exit": 2,
+      "checked_message": "FAIL2"
+    },
+    "out_of_bounds": {
+      "exit": 2,
+      "checked_message": "line 3"
+    },
+    "missing_index": {
+      "exit": 3,
+      "checked_message": "SKIP3"
+    },
+    "pwm": {
+      "exit": 0,
+      "checked_message": "matrix rows"
+    },
+    "missing_matrix": {
+      "exit": 3,
+      "checked_message": "SKIP3"
+    },
+    "peptides": {
+      "exit": 0,
+      "checked_message": "2 peptide queries"
+    },
+    "duplicate_flag": {
+      "exit": 2,
+      "checked_message": "duplicate"
+    },
+    "unknown_operation": {
+      "exit": 2,
+      "checked_message": "Unknown"
+    }
+  },
+  "sha256_sources": {
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "0118f8d0dc7e793bfee35dc8f9d4ffd9489295b2b8066ed7c9a789f68c7835db",
+    "src/main/java/org/jlinalg/cli/BiostringsCli.java": "2a3ec51b2b9793c16b3c5b25bf5ba333989fbabd9f4d81be0804219605a1d90a",
+    "src/main/java/org/jlinalg/sequence/BiostringsExonGc.java": "82775aa38c100873867a00b4069fa78994f5387686e2e874a8872285ebdeb60e",
+    "src/main/java/org/jlinalg/sequence/BiostringsMotif.java": "6cfb8dba1e8c25c4858a189379f0b96e2a3d74c9370d1c63d682a79abac082a0",
+    "src/main/java/org/jlinalg/sequence/BiostringsPeptide.java": "ff9aeabef74185de02f67fd79e829ccf12e34e21756770e88fd65ea99d564ef7",
+    "src/main/java/org/jlinalg/sequence/BsgenomeGetSeq.java": "8f5d2dc6bae65896145cb8f0d0577d71aab1a5655bf48905b325085248ae19fb",
+    "src/main/java/org/jlinalg/sequence/FastaIndexes.java": "6f71343d71cccc61507c641686f73b347aea14cd55d89a678732b9008be87fcf",
+    "src/test/java/org/jlinalg/cli/BiostringsCliTest.java": "80f88043675fcdb0469cfc8ea125b6e4c5212a7cace784b193651d39865f1213",
+    "src/test/java/org/jlinalg/sequence/BiostringsMotifTest.java": "c70c1b7e5d2af73d0d1876966f692e9a018f8f5bc4efc4f8d2dc460f0befa2c0",
+    "src/test/java/org/jlinalg/sequence/BiostringsPeptideTest.java": "87f41e7ef72e147062110a216131c603c196d88268e379fade61d7114dff7ab4",
+    "src/test/java/org/jlinalg/cli/BsgenomeCliTest.java": "7e4df96208d7909c74919144f957b6da23958bfd713c80eaf5250bdbb9cb46f3"
+  },
+  "sha256_packaged": {
+    "org/jlinalg/cli/JLinAlgCli.class": "1224ed0939ca0a647090e7ff92e25f790a66b9f03ae6371025f0e88f27aa8da9",
+    "org/jlinalg/cli/BiostringsCli.class": "e64168d9ad124610d5e406cfd7d1e1a5f8a7db05c19f12790fccb6d81258f8f4",
+    "org/jlinalg/sequence/BiostringsExonGc.class": "541b0ca5d4a5d9cedd2992b0cdc3efb1e6dd15a6672e13c4b4593c20bdb7520f",
+    "org/jlinalg/sequence/BiostringsExonGc$BaseCounts.class": "9daaca65221be9bdb093b6a37d6f8513f1df98606ff32859a8acb3586bf89260",
+    "org/jlinalg/sequence/BiostringsExonGc$Summary.class": "b36895f4f7a6426642866572499e12a3f8ba57caad08f3666c7507749529eef7",
+    "org/jlinalg/sequence/BiostringsMotif.class": "b2a9aaf1c4392a16c79a8053165152510b76673fb39ce0b4a57caa9025df1a24",
+    "org/jlinalg/sequence/BiostringsMotif$Summary.class": "6cd21964dd2d4cc03eb2366cc91810cee4d31e808cd6b3c5b0f1c3d3481f6bdc",
+    "org/jlinalg/sequence/BiostringsPeptide.class": "3c44f0a7f1b813790fb5a8c3cc40c6b7775670377f02dfeb1bae6cbfb2b42b1c",
+    "org/jlinalg/sequence/BsgenomeGetSeq.class": "2dc3a4db2347876419354fcaa13fea3049fd65a433d458b56d008e2600867a6e",
+    "org/jlinalg/sequence/FastaIndexes.class": "12cbb73a1943acde0561ed02f2bd8e48f9e2e2015fbbf968af5ae51e402b1478",
+    "org/jlinalg/sequence/FastaIndexes$Line.class": "646733eec9d33556bc5cfab2ea17a9343619660d9917f86aab615c0649a7417b",
+    "org/jlinalg/sequence/FastaIndexes$Lines.class": "311a53dac9312d27dae51f54c20f5187df9d70520dcccc0413346419eb317843"
+  }
+}
