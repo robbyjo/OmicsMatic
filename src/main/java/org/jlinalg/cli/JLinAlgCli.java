@@ -144,6 +144,8 @@ public final class JLinAlgCli {
                 return CellectCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("phewas"))
                 return PhewasMapCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+            if (arguments.length > 0 && arguments[0].equals("msstats"))
+                return MsstatsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("cellex"))
                 return CellexCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("isotwas"))
@@ -981,6 +983,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar souporcell match --help
               java -jar omicsmatic-<version>.jar cellect --help
               java -jar omicsmatic-<version>.jar phewas map-codes --help
+              java -jar omicsmatic-<version>.jar msstats --help
               java -jar omicsmatic-<version>.jar cellex specificity --help
               java -jar omicsmatic-<version>.jar cellex prepare --help
               java -jar omicsmatic-<version>.jar cellex score --help

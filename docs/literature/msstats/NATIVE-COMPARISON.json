@@ -1,0 +1,75 @@
+{
+  "original_release": "MSstats 4.8.7",
+  "jar_sha256": "045c49f2f9dc86a6ed2e5754356e83e12cb3ce87eab933dd10ee46aa55c4b1b5",
+  "source_sha256": {
+    "FIXED-CONTROLS.tsv": "0302d7c20b5d62d79fb46b39598d766afa22131991c10950bbed18aaeef17fbf",
+    "SPIKEIN-RUNS.tsv": "440981aca395cd38d52372d39f4a086a11c2ed7347a8d3cff1f43cd4cbb00e51",
+    "SPIKEIN-CONTRASTS.tsv": "60715cba31cc4677f245add76154e6587a4493585f7ae3ab67a84eb8de51c706"
+  },
+  "comparison_tolerances": {
+    "log2FC": 1e-12,
+    "SE": 1e-12,
+    "Tvalue": 2e-11,
+    "DF": 0.0,
+    "pvalue": 2e-15,
+    "adj.pvalue": 1e-14,
+    "MissingPercentage": 1e-15,
+    "ImputationPercentage": 1e-15,
+    "ci95_lower": 2e-12,
+    "ci95_upper": 2e-12
+  },
+  "modes": {
+    "none": {
+      "protein_contrast_keys": 90,
+      "exact_issue_labels": 90,
+      "max_absolute_difference": {
+        "log2FC": 7.105427357601002e-15,
+        "SE": 7.771561172376096e-16,
+        "Tvalue": 2.7000623958883807e-13,
+        "DF": 0.0,
+        "pvalue": 4.440892098500626e-16,
+        "adj.pvalue": 4.440892098500626e-16,
+        "MissingPercentage": 0.0,
+        "ImputationPercentage": 0.0,
+        "ci95_lower": 7.993605777301127e-15,
+        "ci95_upper": 6.217248937900877e-15
+      },
+      "corrected_decisions_agree": 90,
+      "known_spike_direction_agreement": 90,
+      "known_spike_within_technical_95pct_interval": 25,
+      "observed_protein_run_rows": 107
+    },
+    "equalizeMedians": {
+      "protein_contrast_keys": 90,
+      "exact_issue_labels": 90,
+      "max_absolute_difference": {
+        "log2FC": 7.993605777301127e-15,
+        "SE": 7.771561172376096e-16,
+        "Tvalue": 1.4921397450962104e-13,
+        "DF": 0.0,
+        "pvalue": 1.9984014443252818e-15,
+        "adj.pvalue": 1.9984014443252818e-15,
+        "MissingPercentage": 0.0,
+        "ImputationPercentage": 0.0,
+        "ci95_lower": 9.769962616701378e-15,
+        "ci95_upper": 7.105427357601002e-15
+      },
+      "corrected_decisions_agree": 90,
+      "known_spike_direction_agreement": 90,
+      "known_spike_within_technical_95pct_interval": 30,
+      "observed_protein_run_rows": 107
+    }
+  },
+  "missing_condition_controls": {
+    "control": "Withhold three protein/group subsets from the original technical run summaries",
+    "rows": 24,
+    "issue_counts": {
+      "oneConditionMissing": 7,
+      "NA": 15,
+      "completeMissing": 2
+    },
+    "weighted_contrast": "mean_C2_C3_minus_C1",
+    "signed_infinities_missing_values_and_adjustments_verified": true
+  },
+  "scope": "Technical dilution benchmark with one biological-replicate label. Comparison intervals are derived from the original SE and DF."
+}
