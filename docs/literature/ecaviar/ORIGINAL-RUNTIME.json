@@ -1,0 +1,72 @@
+{
+  "source_commit": "135b58baffac92b5e9b45f8db78315a9b4d713bc",
+  "source_archive_sha256": "1cd0dea53a07ce59475de9d47c9e8e9f165c52798976d144e476b4e28a02e357",
+  "source_url": "https://codeload.github.com/fhormoz/caviar/tar.gz/135b58baffac92b5e9b45f8db78315a9b4d713bc",
+  "executable_sha256": "edf1f484ec191a9244324142c70881fb36427e8b3b882dd9aa3c3c44f3935807",
+  "source_members_sha256": {
+    "Makefile": "42a3a9aa64d9349c415edd297c8219cdc8d2c0008c46df6be8ccd0159eeecb49",
+    "CaviarModel.h": "0007d3d620e95eb7a6bfe1e0774d6435fe8c574f0f4e8a1f059f2ee3d8d5eeb5",
+    "PostCal.cpp": "a5a8ffb93201240ab0fe601bada291b7255b8d809d3ff2a951e7a31551260368",
+    "PostCal.h": "6a9725aadc97cfbc291f093950a9a37a92bc61123a015b8deb4fe47cdfd43719",
+    "Util.cpp": "4e6b1b5dd31c00b813b9d6fbb73482dba28cc76d8cc335fc274ad8f406a3e8e8",
+    "Util.h": "b6c3fd1fa970dadfd2c9c4619b3239862924d19115e1f030208f670d4891f193",
+    "ecaviar.cpp": "ba19a8a1ae030f73a2b7692b0c46aefeaad0bff380918ae8757b733b15c26405",
+    "armadillo/include/armadillo_bits/arma_version.hpp": "a299d0d4cf980bf4efe8be6ab7906e58050a3a000b38f65142edeacd24e880c4"
+  },
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "libraries": {
+    "liblapack.so.3": {
+      "path": "/usr/lib/x86_64-linux-gnu/atlas/liblapack.so.3.10.3",
+      "sha256": "f541fba68cbebded2fca2621dc3317df5b6a7363eaaf060dc653cea5027806ad"
+    },
+    "libblas.so.3": {
+      "path": "/usr/lib/x86_64-linux-gnu/atlas/libblas.so.3.10.3",
+      "sha256": "914719440c7906d682457eafcc4ec7b73ee4a76f4109bdb07eaf8e1e90a016fc"
+    },
+    "libgsl.so.27": {
+      "path": "/home/joehanesr/.local/opt/omicsmatic/dreamlet/gsl-ubuntu/usr/lib/x86_64-linux-gnu/libgsl.so.27.0.0",
+      "sha256": "99a902f1c0df5c709ba20cb64f014eda51b978305c2923d9397f0b1b902eda18"
+    },
+    "libstdc++.so.6": {
+      "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+      "sha256": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+    },
+    "libm.so.6": {
+      "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+      "sha256": "5dcc4d25466e29ca390ed6fabb371c69b65dff6fa4e91c34561057a020d6994a"
+    },
+    "libgcc_s.so.1": {
+      "path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+      "sha256": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb"
+    },
+    "libc.so.6": {
+      "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "sha256": "755a371e86cc9f564ab54f66140747700fb0a103f698f659f2060f707897e09a"
+    },
+    "libatlas.so.3": {
+      "path": "/usr/lib/x86_64-linux-gnu/libatlas.so.3.10.3",
+      "sha256": "3e55f6f17d6fbe07196d51c543d72d880d5962da611be4eac6f3fa967a8d36c0"
+    },
+    "libgfortran.so.5": {
+      "path": "/usr/lib/x86_64-linux-gnu/libgfortran.so.5.0.0",
+      "sha256": "342618ccfebe840446e4ef2b7893f4161b2084845e570f42d68a70bfde58a58d"
+    },
+    "libgslcblas.so.0": {
+      "path": "/home/joehanesr/.local/opt/omicsmatic/dreamlet/gsl-ubuntu/usr/lib/x86_64-linux-gnu/libgslcblas.so.0.0.0",
+      "sha256": "cbaeb658d6d3fd2dc46695923083c0e8b5ceb5f9fb76b1f607a643e00cb2a1c5"
+    }
+  },
+  "armadillo": "6.600.5 (bundled)",
+  "gsl": "2.7.1",
+  "private_install": true,
+  "build_command": [
+    "make",
+    "eCAVIAR",
+    "CC=g++ -std=gnu++11 -Wl,--disable-new-dtags,-rpath,/home/joehanesr/.local/opt/omicsmatic/dreamlet/gsl-ubuntu/usr/lib/x86_64-linux-gnu",
+    "DIC=/tmp/omicsmatic-ecaviar-qualification/compile/caviar-135b58baffac92b5e9b45f8db78315a9b4d713bc/CAVIAR-C++"
+  ],
+  "license_notices": {
+    "README.md": "GNU Affero GPL, version unspecified",
+    "eCAVIAR help banner": "GNU General Public License, v2"
+  }
+}
