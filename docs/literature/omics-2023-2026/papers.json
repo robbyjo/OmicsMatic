@@ -281,18 +281,23 @@
       {
         "tool_id": "beast2",
         "tool": "BEAST",
-        "analysis_role": "Bayesian phylogenetic inference and divergence analysis",
+        "analysis_role": "Time-calibrated phylogeny of ancient genomes",
         "evidence_section": "Methods / Molecular dating",
-        "evidence_paragraph_index": 38,
+        "evidence_paragraph_index": 39,
         "matched_text": "BEAST 2",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "90ae99daf9130965c8492a597ce455f24e52b90ef38db6506d3a5520b0ff1fbf",
-        "use_summary": "Bayesian phylogenetic inference and divergence analysis.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11964931/ (section: Methods / Molecular dating)"
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "2.6.7",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "4c1e10540c75eec5484df906554a26ced2f38d6da311ae14a51d81832aa95bbf",
+        "use_summary": "The authors compared strict and relaxed molecular clocks in BEAST 2 and estimated a time-calibrated phylogeny from 2,104 SNPs in ancient and comparative genomes.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11964931/ (section: Methods / Molecular dating)",
+        "implementation_scope_note": "Specific named workflow recovered from primary methods. GATK germline calling does not supply this distinct caller/model, platform or complete pipeline; integration and upstream validation remain pending.",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       {
         "tool_id": "bedtools",
@@ -604,18 +609,23 @@
       {
         "tool_id": "treeannotator",
         "tool": "TreeAnnotator",
-        "analysis_role": "Posterior tree summary and maximum clade credibility trees",
+        "analysis_role": "Posterior tree summarization",
         "evidence_section": "Methods / Molecular dating",
         "evidence_paragraph_index": 39,
         "matched_text": "Treeannotator",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "4c1e10540c75eec5484df906554a26ced2f38d6da311ae14a51d81832aa95bbf",
-        "use_summary": "Posterior tree summary and maximum clade credibility trees.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11964931/ (section: Methods / Molecular dating)"
+        "use_summary": "TreeAnnotator summarized the sampled phylogenies as the maximum clade credibility tree shown in Figure 4.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11964931/ (section: Methods / Molecular dating)",
+        "implementation_scope_note": "Specific named workflow recovered from primary methods. GATK germline calling does not supply this distinct caller/model, platform or complete pipeline; integration and upstream validation remain pending.",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       }
     ],
     "status": "extracted",
@@ -1083,18 +1093,23 @@
       {
         "tool_id": "maps-contact",
         "tool": "MAPS",
-        "analysis_role": "PLAC-seq chromatin-interaction calling",
+        "analysis_role": "Chromatin loop calling from PLAC-seq",
         "evidence_section": "Methods / Identification of chromatin loops in different platforms",
         "evidence_paragraph_index": 89,
         "matched_text": "MAPS",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "f6b3e026bbd2a4cd12c8e136effb8def3c040dcef1b3964a83c91f58734c2cc7",
-        "use_summary": "PLAC-seq chromatin-interaction calling.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12804090/ (section: Methods / Identification of chromatin loops in different platforms)"
+        "use_summary": "MAPS called PLAC-seq loops at 10-kb resolution using default parameters. The authors combined those results with the 5-kb ChiaSig and Peakachu predictions.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12804090/ (section: Methods / Identification of chromatin loops in different platforms)",
+        "implementation_scope_note": "The specific MAPS chromatin-contact pipeline and its AND/XOR/background model remain missing.",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       {
         "tool_id": "rsem",
@@ -1207,6 +1222,48 @@
           "whole_paper_reproduced": false,
           "remaining_scope": "FIMO motif scanning, bedtools intersections and sequence-mutagenesis experiments are separate. The paragraph does not specify the SHAP edition, background/reference construction or complete explainer call. A tree explainer cannot substitute for this neural-model operation."
         }
+      },
+      {
+        "tool_id": "chiasig",
+        "tool": "ChiaSig",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Peak-associated chromatin interaction calling",
+        "use_summary": "The authors ran ChiaSig across parameter settings on each ChIA-PET dataset and retained consistently detected loops. Those loops also supplied training examples for Peakachu. The two methods contributed a 5-kb loop set to the PLAC-seq analysis.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "ChiaSig",
+        "evidence_paragraph_index": 88,
+        "evidence_paragraph_sha256": "a19139f8d5bdb2831fd443cb2e5d38ea7c57860e79ed45f02260bea22b18f781",
+        "evidence_section": "Methods / Identification of chromatin loops in different platforms",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12804090/ (section: Methods / Identification of chromatin loops in different platforms)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": null
+      },
+      {
+        "tool_id": "peakachu",
+        "tool": "Peakachu",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Supervised prediction of chromatin loops",
+        "use_summary": "Peakachu learned chromatin contact patterns from GM12878 loops and predicted loops in H1 and HFFc6 Hi-C and Micro-C maps at 2, 5 and 10 kb. The ChIA-PET analysis trained chromosome-held-out models on ChiaSig loops at 2 and 5 kb, and the PLAC-seq analysis used 5-kb predictions.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "Peakachu",
+        "evidence_paragraph_index": 87,
+        "evidence_paragraph_sha256": "749703c873ebddc4504aa468b63cd61dfd9314ee851f0bb1b3761dd387182982",
+        "evidence_section": "Methods / Identification of chromatin loops in different platforms",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12804090/ (section: Methods / Identification of chromatin loops in different platforms)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": null
       }
     ],
     "status": "extracted",
@@ -2079,18 +2136,23 @@
       {
         "tool_id": "autodock",
         "tool": "AutoDock Vina",
-        "analysis_role": "Molecular docking",
+        "analysis_role": "Docking to a predicted host protein structure",
         "evidence_section": "Methods / Determination of the binding sites of TULP3 for LCA",
         "evidence_paragraph_index": 81,
         "matched_text": "AutoDock vina",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "1.1.2",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "4e11620a1e7568f7d76c1d9146ce12528b7adabbb40c4a1a229b8c006eb42a63",
-        "use_summary": "Molecular docking.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12222023/ (section: Methods / Determination of the binding sites of TULP3 for LCA)"
+        "use_summary": "AutoDock Vina modeled lithocholic acid binding to the predicted structure of the human TULP3 protein. The authors visualized the docking result with PyMOL.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12222023/ (section: Methods / Determination of the binding sites of TULP3 for LCA)",
+        "implementation_scope_note": "Discovered during per-paper completeness review; integration and independent validation pending.",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       {
         "tool_id": "pymol",
@@ -4661,6 +4723,48 @@
           "role_kind": "postacquisition-flow-analysis",
           "profile_availability_is_not_paper_reproduction": true
         }
+      },
+      {
+        "tool_id": "ampliconarchitect",
+        "tool": "AmpliconArchitect",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Use of published amplicon reconstructions",
+        "use_summary": "The authors used Amplicon Repository reconstructions produced with AmpliconArchitect to compare TA-repeat overlap at breakpoint junctions in extrachromosomal and linear focal amplifications.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "AmpliconArchitect",
+        "evidence_paragraph_index": 20,
+        "evidence_paragraph_sha256": "34e2efe947f1256317528a1dc3cd40d4d9798403b6d4e6117cb3118e822c5adb",
+        "evidence_section": "TA repeat fragility rearranges ecDNA",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13645644/ (section: TA repeat fragility rearranges ecDNA)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "reuse of published Amplicon Repository outputs"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": null
+      },
+      {
+        "tool_id": "ampliconclassifier",
+        "tool": "AmpliconClassifier",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Use of previously classified focal amplifications",
+        "use_summary": "The authors used published Amplicon Repository data incorporating AmpliconClassifier classifications to compare breakpoint contexts of extrachromosomal DNA and other focal amplifications.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "AmpliconClassifier",
+        "evidence_paragraph_index": 20,
+        "evidence_paragraph_sha256": "34e2efe947f1256317528a1dc3cd40d4d9798403b6d4e6117cb3118e822c5adb",
+        "evidence_section": "TA repeat fragility rearranges ecDNA",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13645644/ (section: TA repeat fragility rearranges ecDNA)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "reuse of published Amplicon Repository outputs"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": null
       }
     ],
     "status": "extracted",
@@ -6859,6 +6963,69 @@
         "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "evidence_selection": "individually-reviewed-complete-named-context-census",
         "extraction_score": null
+      },
+      {
+        "tool_id": "fasttree",
+        "tool": "FastTree",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Gene-family tree inference",
+        "use_summary": "FastTree2 reconstructed gene-family phylogenies from aligned protein sequences and from back-translated codon alignments. The latter trees supported downstream gene-family selection analyses.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "FastTree2",
+        "evidence_paragraph_index": 43,
+        "evidence_paragraph_sha256": "1707f1790600864512fb5bda1008a525d8bb71c687a58fa45a46a0804701fc46",
+        "evidence_section": "Methods / Deep-homology clustering and phylogenetic tree reconstruction",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10849945/ (section: Methods / Deep-homology clustering and phylogenetic tree reconstruction)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": "FastTree2 (patch unreported)"
+      },
+      {
+        "tool_id": "alistat",
+        "tool": "Alistat",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Gene-family alignment summary statistics",
+        "use_summary": "Alistat summarized each gene-family alignment, including mean sequence identity and the most divergent comparisons.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "Alistat",
+        "evidence_paragraph_index": 43,
+        "evidence_paragraph_sha256": "1707f1790600864512fb5bda1008a525d8bb71c687a58fa45a46a0804701fc46",
+        "evidence_section": "Methods / Deep-homology clustering and phylogenetic tree reconstruction",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10849945/ (section: Methods / Deep-homology clustering and phylogenetic tree reconstruction)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": null
+      },
+      {
+        "tool_id": "ete3",
+        "tool": "ETE3",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Phylogenetic workflow execution",
+        "use_summary": "The authors used ETE3 to run their workflow for gene-family phylogenies. This produced trees used with codon alignments for downstream selection analyses.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "ETE3",
+        "evidence_paragraph_index": 47,
+        "evidence_paragraph_sha256": "075349fe4e1970baebb9c15fa1a106fc34640c776d700b0c03e36f56d9544b76",
+        "evidence_section": "Methods / Calculation of dN/dS",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10849945/ (section: Methods / Calculation of dN/dS)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": null
       }
     ],
     "status": "extracted",
@@ -6912,18 +7079,23 @@
       {
         "tool_id": "cellprofiler",
         "tool": "CellProfiler",
-        "analysis_role": "Image processing, segmentation and per-cell measurements",
+        "analysis_role": "Image-based morphology measurements",
         "evidence_section": "Methods / Histology imaging and analysis / Microglia morphological classification",
         "evidence_paragraph_index": 99,
         "matched_text": "CellProfiler",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "c8ba8753905c19440101a8cb22ee673c6c53c3803bbe361370c37e8c0e6cdc58",
-        "use_summary": "Named in the source Methods/analysis description; the exact operation summary requires individual review.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823447/ (section: Methods / Histology imaging and analysis / Microglia morphological classification)"
+        "use_summary": "Custom CellProfiler pipelines measured microglial soma area, branch counts and skeleton length, and defined regions around parvalbumin cells to quantify perineuronal nets. The authors deposited the image-analysis pipelines with their study code.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823447/ (section: Methods / Histology imaging and analysis / Microglia morphological classification)",
+        "implementation_scope_note": "Named source roles are catalogued; no original runtime or source-qualified implementation is established here. Acquisition/data-reuse roles and unresolved versions/functions remain explicit. Read P040_SOFTWARE_REVIEW.md.",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       {
         "tool_id": "clusterprofiler",
@@ -11663,6 +11835,48 @@
         "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "evidence_selection": "individually-reviewed-complete-named-context-census",
         "extraction_score": null
+      },
+      {
+        "tool_id": "fasttree",
+        "tool": "FastTree",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Protein phylogeny for comparison across bacterial groups",
+        "use_summary": "FastTree estimated the protein tree shown in Extended Data Figure 1b from the chosen representative alignment. The authors used taxonomy annotations to interpret the branches.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "FastTree",
+        "evidence_paragraph_index": 21,
+        "evidence_paragraph_sha256": "b585244201614b31272a60d70be72f58d59393e57c58812f55554bcda06d7e2e",
+        "evidence_section": "Methods / Phylogenetic analysis of Zorya systems",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11946911/ (section: Methods / Phylogenetic analysis of Zorya systems)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": "2.1.11"
+      },
+      {
+        "tool_id": "padloc",
+        "tool": "PADLOC",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Annotation of defense systems in reference genomes",
+        "use_summary": "The authors used PADLOC with database release 1.4.0 to identify Zorya annotations in a reference genome survey and summarize their phylogenetic distribution.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "PADLOC",
+        "evidence_paragraph_index": 53,
+        "evidence_paragraph_sha256": "01c61918d887b2cd5f147dedf9a4ac0130bce39e8cacf4619e504859e69eb4ec",
+        "evidence_section": "Methods / Bioinformatic analyses of ZorA motor and tail lengths",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11946911/ (section: Methods / Bioinformatic analyses of ZorA motor and tail lengths)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": "1.1.0"
       }
     ],
     "status": "extracted",
@@ -11859,18 +12073,23 @@
       {
         "tool_id": "isoquant",
         "tool": "IsoQuant",
-        "analysis_role": "Long-read transcript model identification, correction and quantification",
+        "analysis_role": "Long-read splice isoform identification",
         "evidence_section": "Methods / Long-read nanopore sequencing and SOS splicing analysis",
         "evidence_paragraph_index": 26,
         "matched_text": "IsoQuant",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "version_reported_near_name": "3.5.0",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "ed514e2c7b7d1473eeafa7b3b16d5a38f9b2fd496d6333a29bbb724f80144ceb",
-        "use_summary": "Long-read transcript model identification, correction and quantification.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12779559/ (section: Methods / Long-read nanopore sequencing and SOS splicing analysis)"
+        "use_summary": "IsoQuant identified isoforms in mapped nanopore reads to characterize splice events in animal transcripts. The authors used an assembly input and retained the observed splice sites without splice correction.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12779559/ (section: Methods / Long-read nanopore sequencing and SOS splicing analysis)",
+        "implementation_scope_note": "Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending.",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       {
         "tool_id": "limma",
@@ -13916,18 +14135,23 @@
       {
         "tool_id": "msstats",
         "tool": "MSstats",
-        "analysis_role": "Statistical proteomic differential analysis",
+        "analysis_role": "Label-free comparison of protein interactions",
         "evidence_section": "Methods / Mass spectrometry analysis",
         "evidence_paragraph_index": 47,
         "matched_text": "MSstats",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "version_reported_near_name": "4.8.7",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "c611ed663da6512cd72637c8ddd52040d20f48ad6291a46c56efb2593c2402a0",
-        "use_summary": "Statistical proteomic differential analysis.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754113/ (section: Methods / Mass spectrometry analysis)"
+        "use_summary": "The authors used MSstats within the artMS R package to quantify changes in protein interactions between resting and stimulated T cells by label-free mass spectrometry.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754113/ (section: Methods / Mass spectrometry analysis)",
+        "implementation_scope_note": "No equivalent workflow identified in the current source inventory.",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       {
         "tool_id": "multiqc",
@@ -14359,6 +14583,48 @@
         "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "extraction_score": null,
         "additional_study_evidence": "docs/literature/igraph/AUTHOR-CODE.json"
+      },
+      {
+        "tool_id": "saintexpress",
+        "tool": "SAINTexpress",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Confidence scoring of protein interactions",
+        "use_summary": "SAINTexpress scored candidate protein interactions using MaxQuant spectral counts and rabbit IgG pulldown controls. The study retained interactions with Bayesian false discovery rate at most 0.05.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "SAINTexpress",
+        "evidence_paragraph_index": 47,
+        "evidence_paragraph_sha256": "c611ed663da6512cd72637c8ddd52040d20f48ad6291a46c56efb2593c2402a0",
+        "evidence_section": "Methods / Mass spectrometry analysis",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754113/ (section: Methods / Mass spectrometry analysis)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": "3.6.1"
+      },
+      {
+        "tool_id": "artms",
+        "tool": "artMS",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "R workflow for quantitative proteomics",
+        "use_summary": "The artMS package provided the study's interface to MSstats 4.8.7 for label-free comparison of protein interactions in resting and stimulated T cells.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "artMS",
+        "evidence_paragraph_index": 47,
+        "evidence_paragraph_sha256": "c611ed663da6512cd72637c8ddd52040d20f48ad6291a46c56efb2593c2402a0",
+        "evidence_section": "Methods / Mass spectrometry analysis",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754113/ (section: Methods / Mass spectrometry analysis)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": "1.18.0"
       }
     ],
     "status": "extracted",
@@ -15591,18 +15857,23 @@
       {
         "tool_id": "ggtree",
         "tool": "ggtree",
-        "analysis_role": "Phylogenetic tree visualization",
+        "analysis_role": "Visualization of a marker-gene phylogeny",
         "evidence_section": "Methods / Constructing a marker-gene-based phylogeny for P. copri MAGs and cultured P. copri isolates",
         "evidence_paragraph_index": 64,
         "matched_text": "ggtree",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "version_reported_near_name": "3.2.1",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "9109e94921274f3da8570cded4521b02d1982c45807225f8da4143df44cabda1",
-        "use_summary": "Phylogenetic tree visualization.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10764277/ (section: Methods / Constructing a marker-gene-based phylogeny for P. copri MAGs and cultured P. copri isolates)"
+        "use_summary": "ggtree displayed the rooted marker-gene phylogeny comparing Prevotella copri metagenome-assembled genomes with cultured strains.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10764277/ (section: Methods / Constructing a marker-gene-based phylogeny for P. copri MAGs and cultured P. copri isolates)",
+        "implementation_scope_note": "Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending.",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       {
         "tool_id": "gsea",
@@ -15765,18 +16036,23 @@
       {
         "tool_id": "metabat2",
         "tool": "MetaBAT2",
-        "analysis_role": "Metagenomic assembly binning and read-depth processing",
+        "analysis_role": "Binning stool metagenome assemblies",
         "evidence_section": "Methods / MAGs / Short-read shotgun sequencing",
         "evidence_paragraph_index": 34,
         "matched_text": "MetaBAT2",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "version_reported_near_name": "2.12.1",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "9c74aa41a30897fde688e0148db475a7d4241169fcd2ca2501dff3dc4c52d400",
-        "use_summary": "Metagenomic assembly binning and read-depth processing.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10764277/ (section: Methods / MAGs / Short-read shotgun sequencing)"
+        "use_summary": "MetaBAT2 and MaxBin2 independently binned contigs from participant-specific stool metagenome assemblies. The authors combined and dereplicated their bin sets with DAS Tool.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10764277/ (section: Methods / MAGs / Short-read shotgun sequencing)",
+        "implementation_scope_note": "Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending.",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       {
         "tool_id": "trimgalore",
@@ -15822,6 +16098,174 @@
           "record": "docs/literature/variancepartition/SOURCE-ROLES.json",
           "attribution": "study methods"
         }
+      },
+      {
+        "tool_id": "fasttree",
+        "tool": "FastTree",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Marker-gene tree inference",
+        "use_summary": "FastTree reconstructed a phylogeny from aligned marker proteins in metagenome-assembled genomes and cultured isolates. The authors rooted and displayed the tree in R.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "fasttree",
+        "evidence_paragraph_index": 64,
+        "evidence_paragraph_sha256": "9109e94921274f3da8570cded4521b02d1982c45807225f8da4143df44cabda1",
+        "evidence_section": "Methods / Constructing a marker-gene-based phylogeny for P. copri MAGs and cultured P. copri isolates",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10764277/ (section: Methods / Constructing a marker-gene-based phylogeny for P. copri MAGs and cultured P. copri isolates)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": "2.1.10"
+      },
+      {
+        "tool_id": "megahit",
+        "tool": "MEGAHIT",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Assembly of gut metagenome contigs",
+        "use_summary": "MEGAHIT assembled pooled shotgun reads separately for each of the 118 participants. The resulting contigs were quantified and binned into metagenome-assembled genomes.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "MegaHit",
+        "evidence_paragraph_index": 34,
+        "evidence_paragraph_sha256": "9c74aa41a30897fde688e0148db475a7d4241169fcd2ca2501dff3dc4c52d400",
+        "evidence_section": "Methods / MAGs / Short-read shotgun sequencing",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10764277/ (section: Methods / MAGs / Short-read shotgun sequencing)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": "1.1.4"
+      },
+      {
+        "tool_id": "maxbin2",
+        "tool": "MaxBin 2",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Binning participant-specific metagenome assemblies",
+        "use_summary": "MaxBin2 grouped assembled stool metagenome contigs into candidate genomes. DAS Tool reconciled these bins with the independent MetaBAT2 bins for each participant.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "MaxBin2",
+        "evidence_paragraph_index": 34,
+        "evidence_paragraph_sha256": "9c74aa41a30897fde688e0148db475a7d4241169fcd2ca2501dff3dc4c52d400",
+        "evidence_section": "Methods / MAGs / Short-read shotgun sequencing",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10764277/ (section: Methods / MAGs / Short-read shotgun sequencing)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": "2.2.5"
+      },
+      {
+        "tool_id": "das-tool",
+        "tool": "DAS Tool",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Combining metagenomic binning results",
+        "use_summary": "DAS Tool merged and dereplicated the MaxBin2 and MetaBAT2 outputs separately for each participant in the childhood nutrition study.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "DAS Tool",
+        "evidence_paragraph_index": 34,
+        "evidence_paragraph_sha256": "9c74aa41a30897fde688e0148db475a7d4241169fcd2ca2501dff3dc4c52d400",
+        "evidence_section": "Methods / MAGs / Short-read shotgun sequencing",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10764277/ (section: Methods / MAGs / Short-read shotgun sequencing)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": "1.1.2"
+      },
+      {
+        "tool_id": "checkm",
+        "tool": "CheckM",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Genome-bin quality assessment and marker extraction",
+        "use_summary": "CheckM estimated completeness and contamination, supported refinement of assembled genome bins, and extracted conserved marker proteins for the comparison of Prevotella copri genomes and isolates.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "CheckM",
+        "evidence_paragraph_index": 37,
+        "evidence_paragraph_sha256": "cd2254ab2c83e11956a25803b87cb569726dd70f2e2f7d91e644e68aa4f384c4",
+        "evidence_section": "Methods / MAGs / MAG dereplication, curation and abundance calculations",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10764277/ (section: Methods / MAGs / MAG dereplication, curation and abundance calculations)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": "1.1.3"
+      },
+      {
+        "tool_id": "magpurify",
+        "tool": "MAGpurify",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Refining metagenome-assembled genomes",
+        "use_summary": "MAGpurify used the distribution of phylogenetic markers to refine genome bins after the initial completeness and contamination assessment.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "MAGpurify",
+        "evidence_paragraph_index": 37,
+        "evidence_paragraph_sha256": "cd2254ab2c83e11956a25803b87cb569726dd70f2e2f7d91e644e68aa4f384c4",
+        "evidence_section": "Methods / MAGs / MAG dereplication, curation and abundance calculations",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10764277/ (section: Methods / MAGs / MAG dereplication, curation and abundance calculations)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": "2.1.2"
+      },
+      {
+        "tool_id": "drep",
+        "tool": "dRep",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Dereplicating participant metagenome assemblies",
+        "use_summary": "dRep dereplicated the high-quality genome bins across participants following completeness and contamination checks.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "dRep",
+        "evidence_paragraph_index": 37,
+        "evidence_paragraph_sha256": "cd2254ab2c83e11956a25803b87cb569726dd70f2e2f7d91e644e68aa4f384c4",
+        "evidence_section": "Methods / MAGs / MAG dereplication, curation and abundance calculations",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10764277/ (section: Methods / MAGs / MAG dereplication, curation and abundance calculations)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": "2.6.2"
+      },
+      {
+        "tool_id": "quast",
+        "tool": "QUAST",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Assembly quality summary statistics",
+        "use_summary": "QUAST provided assembly summary statistics for reconstructed stool microbial genomes. The authors aggregated them with CheckM measurements for their supplementary results.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "quast",
+        "evidence_paragraph_index": 37,
+        "evidence_paragraph_sha256": "cd2254ab2c83e11956a25803b87cb569726dd70f2e2f7d91e644e68aa4f384c4",
+        "evidence_section": "Methods / MAGs / MAG dereplication, curation and abundance calculations",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10764277/ (section: Methods / MAGs / MAG dereplication, curation and abundance calculations)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": "4.5"
       }
     ],
     "status": "extracted",
@@ -18064,18 +18508,23 @@
       {
         "tool_id": "delly",
         "tool": "DELLY",
-        "analysis_role": "Structural variant discovery",
+        "analysis_role": "Somatic structural variant calling in breast cancers",
         "evidence_section": "Methods / Genomic analysis and interpretation",
         "evidence_paragraph_index": 42,
         "matched_text": "Delly",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "version_reported_near_name": "0.7.6",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "8c8107a4b7b62968a75304f09da16c03e6f74777a6e966e557786a2bbbafc7e6",
-        "use_summary": "Structural variant discovery.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12851938/ (section: Methods / Genomic analysis and interpretation)"
+        "use_summary": "DELLY called somatic structural variants from breast cancer genomes. The authors filtered the calls on tumor and normal read support, mapping quality and frequency in a panel of normals before manual review.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12851938/ (section: Methods / Genomic analysis and interpretation)",
+        "implementation_scope_note": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       {
         "tool_id": "dndscv",
@@ -18300,6 +18749,48 @@
           "whole_paper_reproduced": false,
           "auxiliary_sources": []
         }
+      },
+      {
+        "tool_id": "ampliconarchitect",
+        "tool": "AmpliconArchitect",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Reconstruction of cancer genome amplifications",
+        "use_summary": "AmpliconArchitect detected and characterized extrachromosomal DNA amplicons in the breast cancer whole-genome study.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "AmpliconArchitect",
+        "evidence_paragraph_index": 42,
+        "evidence_paragraph_sha256": "8c8107a4b7b62968a75304f09da16c03e6f74777a6e966e557786a2bbbafc7e6",
+        "evidence_section": "Methods / Genomic analysis and interpretation",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12851938/ (section: Methods / Genomic analysis and interpretation)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": "1.2"
+      },
+      {
+        "tool_id": "gistic",
+        "tool": "GISTIC",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Recurrent somatic copy-number aberrations",
+        "use_summary": "GISTIC identified recurrently amplified or deleted regions in breast cancer genomes after copy-number segmentation.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "GISTIC",
+        "evidence_paragraph_index": 42,
+        "evidence_paragraph_sha256": "8c8107a4b7b62968a75304f09da16c03e6f74777a6e966e557786a2bbbafc7e6",
+        "evidence_section": "Methods / Genomic analysis and interpretation",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12851938/ (section: Methods / Genomic analysis and interpretation)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": "2.0.23"
       }
     ],
     "status": "extracted",
@@ -19022,18 +19513,23 @@
       {
         "tool_id": "spectronaut",
         "tool": "Spectronaut",
-        "analysis_role": "Data-independent acquisition proteomic quantification",
+        "analysis_role": "Data-independent acquisition proteomics",
         "evidence_section": "Methods / Mass spectrometry analysis",
         "evidence_paragraph_index": 47,
         "matched_text": "Spectronaut",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "X",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "2a881fc1d7c36f5c1a4cfb0cf749d5065c999c76fb83cd3c9b11d752c86f7648",
-        "use_summary": "Data-independent acquisition proteomic quantification.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11711094/ (section: Methods / Mass spectrometry analysis)"
+        "use_summary": "Spectronaut X analyzed DIA spectra from culture media, fetal liver and bone marrow plasma. Its embedded ID Picker algorithm performed protein inference. The study normalized the signals and quantified proteins from peptide fragment intensities. Results were filtered at 1% false discovery rate.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11711094/ (section: Methods / Mass spectrometry analysis)",
+        "implementation_scope_note": "No equivalent workflow identified in the current source inventory.",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       {
         "tool_id": "trimgalore",
@@ -19542,18 +20038,23 @@
       {
         "tool_id": "snpad",
         "tool": "snpAD",
-        "analysis_role": "Ancient-DNA error-aware genotype calling",
+        "analysis_role": "Diploid genotype calling in ancient human genomes",
         "evidence_section": "Methods / Analysis of complete genomes",
         "evidence_paragraph_index": 38,
         "matched_text": "snpAD",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "a130ec425519a650acdc03c1638620849129433e42e1b9e23befc2a39795a3e0",
-        "use_summary": "Ancient-DNA error-aware genotype calling.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12872451/ (section: Methods / Analysis of complete genomes)"
+        "use_summary": "snpAD called diploid genotypes by chromosome. The authors then filtered for mappability, depth and quality, merged the calls and annotated them with dbSNP.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12872451/ (section: Methods / Analysis of complete genomes)",
+        "implementation_scope_note": "Specific named workflow recovered from primary methods. GATK germline calling does not supply this distinct caller/model, platform or complete pipeline; integration and upstream validation remain pending.",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       {
         "tool_id": "snpeff",
@@ -25432,18 +25933,23 @@
       {
         "tool_id": "schicluster",
         "tool": "scHiCluster",
-        "analysis_role": "Single-cell chromosome-conformation imputation and analysis",
+        "analysis_role": "Single-cell chromatin contact imputation and loop calling",
         "evidence_section": "Methods / Cell- and cluster-level 3D genome analysis / Generating the chromatin contact matrix and imputation",
         "evidence_paragraph_index": 57,
         "matched_text": "scHiCluster",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "1.3.2",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "59beea0eb807663987c5366b80d6d3b852d7b1521e627a10b07d97239eec111a",
-        "use_summary": "Single-cell chromosome-conformation imputation and analysis.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719095/ (section: Methods / Cell- and cluster-level 3D genome analysis / Generating the chromatin contact matrix and imputation)"
+        "use_summary": "scHiCluster imputed intrachromosomal contact matrices for individual neocortex cells. The authors used 100-kb, 25-kb and 10-kb matrices for compartments, boundaries and loops, respectively, and called loops in aggregated cell groups at 10 kb.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719095/ (section: Methods / Cell- and cluster-level 3D genome analysis / Generating the chromatin contact matrix and imputation)",
+        "implementation_scope_note": "Individually identified in primary Methods during completeness review; scientific role, resource-only use and runtime requirements must be checked per paper; integration pending.",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       {
         "tool_id": "sctransform",
@@ -25791,18 +26297,23 @@
       {
         "tool_id": "metabat2",
         "tool": "MetaBAT2",
-        "analysis_role": "Metagenomic assembly binning and read-depth processing",
+        "analysis_role": "Binning environmental metagenome assemblies",
         "evidence_section": "Methods / Metagenomic assembly and binning",
         "evidence_paragraph_index": 78,
         "matched_text": "MetaBAT2",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "version_reported_near_name": "2.12.1",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "85fd4c76eea40fc30953e5f625d7bb431abf94462ebe1d4c3dc8b1d4a98c2aa5",
-        "use_summary": "Metagenomic assembly binning and read-depth processing.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823411/ (section: Methods / Metagenomic assembly and binning)"
+        "use_summary": "MetaBAT2 computed contig coverage from the selected samples' alignments and grouped assembly contigs into metagenome-assembled genomes.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823411/ (section: Methods / Metagenomic assembly and binning)",
+        "implementation_scope_note": "Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending.",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       {
         "tool_id": "minimap2",
@@ -25857,18 +26368,23 @@
       {
         "tool_id": "singlem",
         "tool": "SingleM",
-        "analysis_role": "Metagenomic microbial community marker profiling",
+        "analysis_role": "Single-copy marker profiling and genome coverage assessment",
         "evidence_section": "Methods / Metagenomic assembly and binning",
         "evidence_paragraph_index": 78,
         "matched_text": "SingleM",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": "1.0.0beta7",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "1.0.0beta7 and 0.18.0",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "85fd4c76eea40fc30953e5f625d7bb431abf94462ebe1d4c3dc8b1d4a98c2aa5",
-        "use_summary": "Metagenomic microbial community marker profiling.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823411/ (section: Methods / Metagenomic assembly and binning)"
+        "use_summary": "SingleM 1.0.0beta7 generated marker tables for choosing samples for binning. Version 0.18.0 profiled the shallow metagenomes and assessed what fraction of each community was represented by assembled genomes.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823411/ (section: Methods / Metagenomic assembly and binning)",
+        "implementation_scope_note": "Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending.",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       {
         "tool_id": "ggpubr",
@@ -26008,6 +26524,216 @@
           }
         ],
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823411/ (section: Methods / Data exploration and visualization)"
+      },
+      {
+        "tool_id": "megahit",
+        "tool": "MEGAHIT",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Assembly of environmental metagenome contigs",
+        "use_summary": "MEGAHIT assembled trimmed reads from Danish shallow metagenomes. The study used 10,042 qualifying assemblies for genome recovery.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "MegaHit",
+        "evidence_paragraph_index": 77,
+        "evidence_paragraph_sha256": "3eab353430392b5025c340a0b9daf96c42a781315117305469be54b36e9108b0",
+        "evidence_section": "Methods / Metagenomic assembly and binning",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823411/ (section: Methods / Metagenomic assembly and binning)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": "1.2.9"
+      },
+      {
+        "tool_id": "drep",
+        "tool": "dRep",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Dereplicating environmental genome bins",
+        "use_summary": "dRep clustered similar high- and medium-quality assembled genomes. The authors used cluster identifiers in their genome-level abundance catalog.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "dRep",
+        "evidence_paragraph_index": 79,
+        "evidence_paragraph_sha256": "a98fb44027c90fa563859ba0366a8b92645a33316a862d68a928a0300cb0037a",
+        "evidence_section": "Methods / Metagenomic assembly and binning",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823411/ (section: Methods / Metagenomic assembly and binning)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": "2.6.2"
+      },
+      {
+        "tool_id": "checkm2",
+        "tool": "CheckM2",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Metagenome-assembled genome quality assessment",
+        "use_summary": "CheckM2 estimated completeness and contamination of recovered genomes. The authors used these estimates to classify assembly quality, extend the SingleM reference and select genomes for comparative analysis.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "CheckM2",
+        "evidence_paragraph_index": 79,
+        "evidence_paragraph_sha256": "a98fb44027c90fa563859ba0366a8b92645a33316a862d68a928a0300cb0037a",
+        "evidence_section": "Methods / Metagenomic assembly and binning",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823411/ (section: Methods / Metagenomic assembly and binning)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": "1.0.2"
+      },
+      {
+        "tool_id": "bin-chicken",
+        "tool": "Bin Chicken",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Selecting samples for metagenomic binning",
+        "use_summary": "Bin Chicken compared SingleM marker profiles across Danish metagenomes to select the ten most similar samples for multi-sample binning of each assembly.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "Bin Chicken",
+        "evidence_paragraph_index": 78,
+        "evidence_paragraph_sha256": "85fd4c76eea40fc30953e5f625d7bb431abf94462ebe1d4c3dc8b1d4a98c2aa5",
+        "evidence_section": "Methods / Metagenomic assembly and binning",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823411/ (section: Methods / Metagenomic assembly and binning)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": "0.9.6"
+      },
+      {
+        "tool_id": "bakta",
+        "tool": "Bakta",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Functional annotation of assembled bacterial genomes",
+        "use_summary": "Bakta annotated bacterial metagenome-assembled genomes using database version 5.0 and supplied rRNA and tRNA counts for assembly quality classification.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "Bakta",
+        "evidence_paragraph_index": 79,
+        "evidence_paragraph_sha256": "a98fb44027c90fa563859ba0366a8b92645a33316a862d68a928a0300cb0037a",
+        "evidence_section": "Methods / Metagenomic assembly and binning",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823411/ (section: Methods / Metagenomic assembly and binning)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": "1.8.1"
+      },
+      {
+        "tool_id": "sylph",
+        "tool": "sylph",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Genome-level metagenomic abundance profiling",
+        "use_summary": "sylph profiled Danish short-read metagenomes against the study's assembled genome catalog and supplied sample-by-genome abundance estimates.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "sylph",
+        "evidence_paragraph_index": 84,
+        "evidence_paragraph_sha256": "ae3b625a9fb5036e98ea063dfe6eda9d54210b8d53f9ef4c6f75bd071ee65671",
+        "evidence_section": "Methods / Genome quantification",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823411/ (section: Methods / Genome quantification)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": "0.6.1"
+      },
+      {
+        "tool_id": "barrnap",
+        "tool": "barrnap",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Archaeal ribosomal RNA annotation",
+        "use_summary": "barrnap supplied rRNA counts from archaeal metagenome-assembled genomes for quality classification.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "barrnap",
+        "evidence_paragraph_index": 79,
+        "evidence_paragraph_sha256": "a98fb44027c90fa563859ba0366a8b92645a33316a862d68a928a0300cb0037a",
+        "evidence_section": "Methods / Metagenomic assembly and binning",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823411/ (section: Methods / Metagenomic assembly and binning)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": "0.9"
+      },
+      {
+        "tool_id": "graftm",
+        "tool": "GraftM",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Functional marker classification in environmental samples",
+        "use_summary": "The authors used GraftM marker packages to classify nitrogen-cycle genes in Danish environmental metagenomes and interpret the distribution of nitrifying organisms.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "GraftM",
+        "evidence_paragraph_index": 86,
+        "evidence_paragraph_sha256": "9ded1fc33129bc60b1b988418c9d69561b2e80507bd304c0fce141b5a76d089f",
+        "evidence_section": "Methods / Gene-centric investigation of short-read metagenomes",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823411/ (section: Methods / Gene-centric investigation of short-read metagenomes)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": "0.14"
+      },
+      {
+        "tool_id": "coverm",
+        "tool": "CoverM",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Coverage estimation for assembled genomes",
+        "use_summary": "CoverM calculated mean coverage of dereplicated metagenome-assembled genomes in the Danish environmental atlas.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "CoverM",
+        "evidence_paragraph_index": 79,
+        "evidence_paragraph_sha256": "a98fb44027c90fa563859ba0366a8b92645a33316a862d68a928a0300cb0037a",
+        "evidence_section": "Methods / Metagenomic assembly and binning",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823411/ (section: Methods / Metagenomic assembly and binning)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": "0.6.1"
+      },
+      {
+        "tool_id": "trnascan-se",
+        "tool": "tRNAscan-SE",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Archaeal transfer RNA annotation",
+        "use_summary": "tRNAscan-SE supplied tRNA counts from archaeal metagenome-assembled genomes. The authors used RNA gene counts alongside completeness and contamination estimates for quality classification.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "tRNAscan-SE",
+        "evidence_paragraph_index": 79,
+        "evidence_paragraph_sha256": "a98fb44027c90fa563859ba0366a8b92645a33316a862d68a928a0300cb0037a",
+        "evidence_section": "Methods / Metagenomic assembly and binning",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823411/ (section: Methods / Metagenomic assembly and binning)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": "2.0.9"
       }
     ],
     "status": "extracted",
@@ -30939,18 +31665,23 @@
       {
         "tool_id": "deepstarr",
         "tool": "DeepSTARR",
-        "analysis_role": "Sequence-based neural prediction of regulatory activity",
+        "analysis_role": "Adaptation of a sequence prediction model architecture",
         "evidence_section": "Methods / Deep learning sequence-to-accessibility models / Model architecture and training",
         "evidence_paragraph_index": 20,
         "matched_text": "DeepSTARR",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "65da242d859e936210bfe7ff49ec6f6d44438a96ad7cbcebb8b93c98c87f28b8",
-        "use_summary": "Sequence-based neural prediction of regulatory activity.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10830412/ (section: Methods / Deep learning sequence-to-accessibility models / Model architecture and training)"
+        "use_summary": "The Drosophila embryo study adapted the previously published DeepSTARR convolutional architecture to predict measured tissue-specific DNA accessibility. The article describes training an adapted model.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10830412/ (section: Methods / Deep learning sequence-to-accessibility models / Model architecture and training)",
+        "implementation_scope_note": "Neural architecture, training/evaluation splits and exact model inference remain missing.",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       {
         "tool_id": "macs",
@@ -31117,18 +31848,23 @@
       {
         "tool_id": "hifiadapterfilt",
         "tool": "HiFiAdapterFilt",
-        "analysis_role": "Adapter-contamination filtering for PacBio HiFi reads",
+        "analysis_role": "Screening long reads for residual adapters",
         "evidence_section": "Methods / Read alignment",
         "evidence_paragraph_index": 46,
         "matched_text": "HiFiAdapterFilt",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "f5c96442b2c51af2089eddb46e486420cc4d29e3e309dee0e17a2b97e3e4d8f7",
-        "use_summary": "Adapter-contamination filtering for PacBio HiFi reads.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13600919/ (section: Methods / Read alignment)"
+        "use_summary": "HiFiAdapterFilt identified residual adapter sequences in circular consensus reads. The authors excluded flagged reads before aligning sperm reads separately to the two haplotypes.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13600919/ (section: Methods / Read alignment)",
+        "implementation_scope_note": "Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending.",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       {
         "tool_id": "hifiasm",
@@ -35632,18 +36368,23 @@
       {
         "tool_id": "sprinter",
         "tool": "SPRINTER",
-        "analysis_role": "Single-cell replication and copy-number analysis",
+        "analysis_role": "Cell-cycle and clone inference from tumor single-cell DNA sequencing",
         "evidence_section": "Methods / The SPRINTER algorithm",
         "evidence_paragraph_index": 29,
         "matched_text": "SPRINTER",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "72f445e15cfa9d5ee716355ce32a125b3c4be19bb80f9c120efb2f12858d98c0",
-        "use_summary": "Single-cell replication and copy-number analysis.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11735394/ (section: Methods / The SPRINTER algorithm)"
+        "use_summary": "SPRINTER combined single-cell read counts and replication timing to infer copy-number clones and assign S- and G2-phase cells to them. The authors compared phase fractions across tumor clones.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11735394/ (section: Methods / The SPRINTER algorithm)",
+        "implementation_scope_note": "Discovered during per-paper completeness review; integration and independent validation pending.",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       }
     ],
     "status": "extracted",
@@ -39939,18 +40680,23 @@
       {
         "tool_id": "manta",
         "tool": "Manta",
-        "analysis_role": "Structural variant detection",
+        "analysis_role": "Somatic rearrangement calling in lymphoma",
         "evidence_section": "Methods / Structural variant (SV) identification",
         "evidence_paragraph_index": 33,
         "matched_text": "Manta",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "version_reported_near_name": "1.4.0",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "cce11b0f4b57963f6011b752c2ec9c70ccafa6350315a17f343381845a35379a",
-        "use_summary": "Structural variant detection.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703697/ (section: Methods / Structural variant (SV) identification)"
+        "use_summary": "Manta identified somatic rearrangements involving BCL2 and MYC. The authors filtered the calls with the defaults, inspected them in IGV and estimated allele frequencies from breakpoint-supporting reads and coverage.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703697/ (section: Methods / Structural variant (SV) identification)",
+        "implementation_scope_note": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       {
         "tool_id": "picard",
@@ -39978,18 +40724,23 @@
       {
         "tool_id": "proteinpaint",
         "tool": "ProteinPaint",
-        "analysis_role": "Genomic result and molecular-data visualization",
+        "analysis_role": "Mutation visualization",
         "evidence_section": "Methods / Additional software used",
         "evidence_paragraph_index": 38,
         "matched_text": "ProteinPaint",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "08358f96726de9538e3090a1930de2e7f8cde49a900d080a918a5dbc06e159d8",
-        "use_summary": "Genomic result and molecular-data visualization.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703697/ (section: Methods / Additional software used)"
+        "use_summary": "ProteinPaint drew the study's lollipop mutation diagrams for the lymphoma analysis.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703697/ (section: Methods / Additional software used)",
+        "implementation_scope_note": "Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending.",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       {
         "tool_id": "samtools",
@@ -40142,6 +40893,90 @@
         "use_summary": "Mapped RNA-seq with STAR 2.7.3a; the source separately assigns expression counting to featureCounts2.0.0 and fusion-event analysis to Arriba2.3.0.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703697/ (section: Methods / Additional software used)",
         "implementation_scope_note": "No complete STAR command or reference is supplied in this software-role paragraph. Do not infer that STAR GeneCounts generated the expression matrix or that bulk alignment qualification establishes the separate fusion analysis."
+      },
+      {
+        "tool_id": "gistic",
+        "tool": "GISTIC",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Significant focal copy-number changes",
+        "use_summary": "The authors used GISTIC to find significant focal copy-number changes in lymphoma from exonic CNVkit calls. CNVkit used matched nontumor DNA where available and a generic neutral reference otherwise.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "GISTIC",
+        "evidence_paragraph_index": 32,
+        "evidence_paragraph_sha256": "1aa92379b3ebcd47466c65fd2609dbe2a13be19519c6640b58e6e855661d0a8f",
+        "evidence_section": "Methods / Copy number variant (CNV) detection",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703697/ (section: Methods / Copy number variant (CNV) detection)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": "2.0"
+      },
+      {
+        "tool_id": "promo-tf",
+        "tool": "PROMO",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Transcription factor motif analysis",
+        "use_summary": "The lymphoma study used PROMO to analyze transcription factor binding motifs.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "PROMO",
+        "evidence_paragraph_index": 38,
+        "evidence_paragraph_sha256": "08358f96726de9538e3090a1930de2e7f8cde49a900d080a918a5dbc06e159d8",
+        "evidence_section": "Methods / Additional software used",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703697/ (section: Methods / Additional software used)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": "3.0.2"
+      },
+      {
+        "tool_id": "ctcfbsdb",
+        "tool": "CTCFBSDB",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Prediction of potential CTCF binding sites",
+        "use_summary": "The authors used CTCFBSDB to predict candidate CTCF binding sites in the sequences analyzed in the lymphoma study.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "CTCFBSDB",
+        "evidence_paragraph_index": 38,
+        "evidence_paragraph_sha256": "08358f96726de9538e3090a1930de2e7f8cde49a900d080a918a5dbc06e159d8",
+        "evidence_section": "Methods / Additional software used",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703697/ (section: Methods / Additional software used)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": "2.0"
+      },
+      {
+        "tool_id": "washu-epigenome",
+        "tool": "WashU Epigenome Browser",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Hi-C matrix visualization",
+        "use_summary": "The authors visualized lymphoma Hi-C contact matrices in the WashU Epigenome Browser.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "WashU Epigenome Browser",
+        "evidence_paragraph_index": 38,
+        "evidence_paragraph_sha256": "08358f96726de9538e3090a1930de2e7f8cde49a900d080a918a5dbc06e159d8",
+        "evidence_section": "Methods / Additional software used",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703697/ (section: Methods / Additional software used)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": "54.0.4"
       }
     ],
     "status": "extracted",
@@ -42308,18 +43143,23 @@
       {
         "tool_id": "pycistopic",
         "tool": "pycisTopic",
-        "analysis_role": "Single-cell ATAC pseudobulk peaks and latent-Dirichlet-allocation topic modelling",
+        "analysis_role": "Chromatin accessibility topic modeling",
         "evidence_section": "Methods / SCENIC+",
         "evidence_paragraph_index": 36,
         "matched_text": "pycistopic",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "version_reported_near_name": "2.0a0",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "675a8af666d1a78db1e76333c052aa2ad316fa17f8978b8d9c332f4f628d71f6",
-        "use_summary": "Single-cell ATAC pseudobulk peaks and latent-Dirichlet-allocation topic modelling.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649600/ (section: Methods / SCENIC+)"
+        "use_summary": "pycisTopic modeled accessible chromatin in facial-development metacells and identified candidate enhancers. The authors binarized topics, annotated them by cell type and used the accessibility results in their SCENIC+ analysis.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649600/ (section: Methods / SCENIC+)",
+        "implementation_scope_note": "Full pycisTopic orchestration, topic selection, consensus peaks and cell-state handling remain missing.",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       {
         "tool_id": "rtracklayer",
@@ -45929,18 +46769,23 @@
       {
         "tool_id": "blastkoala",
         "tool": "BlastKOALA",
-        "analysis_role": "KEGG orthology and pathway functional annotation",
+        "analysis_role": "Functional annotation of millet genes",
         "evidence_section": "Methods / RNA-seq and differential gene expression analysis",
         "evidence_paragraph_index": 40,
         "matched_text": "BlastKOALA",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "version_reported_near_name": "2.2",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "d4a8574e9cb30d87c993a41916bd33966ce218ac691428df8cb329653b8061f3",
-        "use_summary": "KEGG orthology and pathway functional annotation.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703678/ (section: Methods / RNA-seq and differential gene expression analysis)"
+        "use_summary": "BlastKOALA and KofamKOALA assigned KEGG annotations to population differentially expressed genes in broomcorn millet before pathway enrichment analysis.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703678/ (section: Methods / RNA-seq and differential gene expression analysis)",
+        "implementation_scope_note": "Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending.",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       {
         "tool_id": "bwa",
@@ -46166,18 +47011,23 @@
       {
         "tool_id": "kofamkoala",
         "tool": "KofamKOALA",
-        "analysis_role": "Profile-HMM KEGG orthology annotation",
+        "analysis_role": "KEGG orthology annotation of millet genes",
         "evidence_section": "Methods / RNA-seq and differential gene expression analysis",
         "evidence_paragraph_index": 40,
         "matched_text": "KofamKOALA",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "d4a8574e9cb30d87c993a41916bd33966ce218ac691428df8cb329653b8061f3",
-        "use_summary": "Profile-HMM KEGG orthology annotation.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703678/ (section: Methods / RNA-seq and differential gene expression analysis)"
+        "use_summary": "The authors used KofamKOALA alongside BlastKOALA to annotate population differentially expressed genes for the millet pathway analysis. They tested enrichment with clusterProfiler.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703678/ (section: Methods / RNA-seq and differential gene expression analysis)",
+        "implementation_scope_note": "Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending.",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       {
         "tool_id": "mafft",
@@ -50349,18 +51199,23 @@
       {
         "tool_id": "selscan",
         "tool": "selscan",
-        "analysis_role": "Haplotype-based selection scans",
+        "analysis_role": "Cross-population haplotype selection analysis",
         "evidence_section": "Methods / Population genetic analyses",
         "evidence_paragraph_index": 34,
         "matched_text": "selscan",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "2.0.0",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "40639162b1a37293a510566a5bfa3b26be5dd612f8b8bd6eb4f2416c973f9062",
-        "use_summary": "Haplotype-based selection scans.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631756/ (section: Methods / Population genetic analyses)"
+        "use_summary": "selscan calculated the cross-population extended haplotype homozygosity statistic to assess divergence among grape groups in the selection analysis.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631756/ (section: Methods / Population genetic analyses)",
+        "implementation_scope_note": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       {
         "tool_id": "stringtie",
@@ -50436,6 +51291,27 @@
         "use_summary": "Mapped fruit RNA-seq from grapevine accessions and developmental stages to PNT2T with STAR 2.4.2 before separate featureCounts expression quantification and enrichment analyses.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631756/ (section: Methods / Transcriptome and GO enrichment analyses)",
         "implementation_scope_note": "The STAR command and exact index construction are unstated. The authors assign the reported expression measure to featureCounts; current STAR GeneCounts does not establish that quantification, the historical release or the downstream candidate-gene evidence."
+      },
+      {
+        "tool_id": "genomics-general",
+        "tool": "genomics_general",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Population diversity and differentiation calculations",
+        "use_summary": "The grapevine study used genomics_general alongside VCFtools to calculate nucleotide diversity and population differentiation for candidate regions under selection.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "genomics_general",
+        "evidence_paragraph_index": 34,
+        "evidence_paragraph_sha256": "40639162b1a37293a510566a5bfa3b26be5dd612f8b8bd6eb4f2416c973f9062",
+        "evidence_section": "Methods / Population genetic analyses",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631756/ (section: Methods / Population genetic analyses)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": null
       }
     ],
     "status": "extracted",
@@ -53128,18 +54004,23 @@
       {
         "tool_id": "numbat",
         "tool": "Numbat",
-        "analysis_role": "Single-cell copy-number inference",
+        "analysis_role": "Allele- and expression-based single-cell clone assignment",
         "evidence_section": "Methods / Somatic CNV analysis",
         "evidence_paragraph_index": 66,
         "matched_text": "Numbat",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "2.6",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "469cd1a97abd41b5ca3f94ed4c335c4b7d919a8b4432607e95fadc9b4986f5f7",
-        "use_summary": "Single-cell copy-number inference.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553300/ (section: Methods / Somatic CNV analysis)"
+        "use_summary": "Numbat inferred somatic copy-number changes and assigned clonal identities in adrenal single-cell RNA-seq data. The authors visualized clones across UMAP coordinates and anatomical compartments.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553300/ (section: Methods / Somatic CNV analysis)",
+        "implementation_scope_note": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       {
         "tool_id": "rctd",
@@ -56739,6 +57620,27 @@
         "use_summary": "Ran two-step binary T2D association using REGENIE v2 in UKB/GERA/MGBB and v3 in AoU, with step block sizes 1000/400 and age/sex/BMI/PC/batch covariates. Used approximate Firth plus Firth SE; pThresh 0.999 for UKB/GERA/MGBB and 0.05 for AoU.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11549050/ (section: Methods / Association analysis)",
         "implementation_scope_note": "A tested REGENIE 4.1.3 fit/variant/gene-mask subset is available; published versions and full paper pipelines are not validated. Cohort-specific MAC exclusions (<3 versus <5), caller versions and correction thresholds must remain distinct. pThresh 0.999 is the reported near-universal correction setting; it is not a literal guarantee every variant triggers Firth."
+      },
+      {
+        "tool_id": "washu-epigenome",
+        "tool": "WashU Epigenome Browser",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Chromatin-state visualization in diabetes locus interpretation",
+        "use_summary": "The authors used the WashU Epigenome Browser to view published chromatin-state annotations lifted to GRCh38 when interpreting diabetes-associated variants.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "WashU Epigenome Browser",
+        "evidence_paragraph_index": 53,
+        "evidence_paragraph_sha256": "022aa74694cb13459981f21d615186fd88efdf424e675e43e9dc73fac1897563",
+        "evidence_section": "Methods / Functional analysis of noncoding variants / In silico interpretation of new noncoding variants",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11549050/ (section: Methods / Functional analysis of noncoding variants / In silico interpretation of new noncoding variants)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": null
       }
     ],
     "status": "extracted",
@@ -67351,18 +68253,23 @@
       {
         "tool_id": "sce2g",
         "tool": "scE2G",
-        "analysis_role": "Single-cell enhancer-to-gene prediction",
+        "analysis_role": "Single-cell enhancer-to-gene prediction for GWAS",
         "evidence_section": "Methods / Training and applying scE2G",
         "evidence_paragraph_index": 49,
         "matched_text": "scE2G",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "7d8bbdfd28812553e78fd0e6eaa85d3dd2259cc2755e84ee375132c1928644b6",
-        "use_summary": "Single-cell enhancer-to-gene prediction.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447104/ (section: Methods / Training and applying scE2G)"
+        "use_summary": "The authors trained cell-type enhancer-to-gene models using accessibility, estimated contact and, for multiome data, accessibility–expression correlation. They benchmarked predictions from 28 cell types against 15,648 fine-mapped variants for 11 traits, then interpreted 17 traits using maps from 40 cell types.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447104/ (section: Methods / Training and applying scE2G)",
+        "implementation_scope_note": "Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending.",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       {
         "tool_id": "seurat",
@@ -77216,18 +78123,23 @@
       {
         "tool_id": "expansionhunter",
         "tool": "ExpansionHunter",
-        "analysis_role": "Repeat expansion genotyping",
-        "evidence_section": "Subjects and methods / Screening of larger datasets",
-        "evidence_paragraph_index": 7,
+        "analysis_role": "Genotyping known and newly identified repeat expansions",
+        "evidence_section": "Subjects and methods / Genetic analysis",
+        "evidence_paragraph_index": 6,
         "matched_text": "ExpansionHunter",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "e04f409e7192e813a19059004288ae26242d9194b62dcdefade1519467b1fec1",
-        "use_summary": "Repeat expansion genotyping.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10806739/ (section: Subjects and methods / Screening of larger datasets)"
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "5.0.0",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "43273148312e36212d86e8e20f9c12dbe157ef5428a857043652289c1d86f4a4",
+        "use_summary": "ExpansionHunter tested known ataxia repeats. After the de novo search identified a ZFHX3 candidate, the authors added it to the targeted catalog, reran ExpansionHunter, and examined repeat structure in additional clinical and Swedish reference datasets.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10806739/ (section: Subjects and methods / Genetic analysis)",
+        "implementation_scope_note": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       {
         "tool_id": "gatk",
@@ -77308,6 +78220,48 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10806739/ (section: Subjects and methods / Genetic analysis)",
         "implementation_scope_note": "The separately described GRCh37 CNV interval pipeline and manual IGV/DECIPHER review do not by themselves identify the SNV annotation assembly or reproduce its workflow. Source review does not establish an executed author recipe or whole-paper reproduction.",
         "supporting_evidence": []
+      },
+      {
+        "tool_id": "expansionhunter-denovo",
+        "tool": "ExpansionHunter Denovo",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Discovery of previously uncataloged repeat expansions",
+        "use_summary": "ExpansionHunter Denovo screened for expansions outside the known disease loci. The authors intersected candidates with shared genomic segments and manually curated them, identifying the ZFHX3 trinucleotide repeat for targeted confirmation.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "ExpansionHunter Denovo",
+        "evidence_paragraph_index": 6,
+        "evidence_paragraph_sha256": "43273148312e36212d86e8e20f9c12dbe157ef5428a857043652289c1d86f4a4",
+        "evidence_section": "Subjects and methods / Genetic analysis",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10806739/ (section: Subjects and methods / Genetic analysis)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": "0.9.0"
+      },
+      {
+        "tool_id": "reviewer-str",
+        "tool": "REViewer",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Visualization of short tandem repeat reads",
+        "use_summary": "The authors inspected REViewer graphics for the newly identified ZFHX3 expansion. They also used REViewer with ExpansionHunter to examine normal repeat structure across 300 in-house alleles and 2,000 SweGen alleles.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "REViewer",
+        "evidence_paragraph_index": 6,
+        "evidence_paragraph_sha256": "43273148312e36212d86e8e20f9c12dbe157ef5428a857043652289c1d86f4a4",
+        "evidence_section": "Subjects and methods / Genetic analysis",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10806739/ (section: Subjects and methods / Genetic analysis)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": "0.2.7"
       }
     ],
     "status": "extracted",
@@ -93530,18 +94484,23 @@
       {
         "tool_id": "ballgown",
         "tool": "Ballgown",
-        "analysis_role": "Transcript expression analysis with assembled RNA transcripts",
+        "analysis_role": "Short-read RNA-seq transcript workflow",
         "evidence_section": "Subjects, material, and methods / Short-read RNA-seq",
         "evidence_paragraph_index": 10,
         "matched_text": "Ballgown",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "4c5b5a51658efb96cabd0943ccfec2ce8e97b73de281161bc3befafcfa197df1",
-        "use_summary": "Transcript expression analysis with assembled RNA transcripts.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339655/ (section: Subjects, material, and methods / Short-read RNA-seq)"
+        "use_summary": "The authors named Ballgown in the HISAT2–StringTie–Ballgown workflow for short-read RNA-seq against GRCh38. They attributed read counts to Salmon and differential expression to edgeR. They did not specify a separate Ballgown test.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339655/ (section: Subjects, material, and methods / Short-read RNA-seq)",
+        "implementation_scope_note": "Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending.",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       {
         "tool_id": "bedtools",
@@ -97177,18 +98136,23 @@
       {
         "tool_id": "exome-germline-single-sample",
         "tool": "Exome Germline Single Sample",
-        "analysis_role": "Single-sample exome preprocessing and germline gVCF workflow",
+        "analysis_role": "Germline variant processing for trio exomes",
         "evidence_section": "Subjects and methods / Sequencing analysis",
         "evidence_paragraph_index": 6,
         "matched_text": "Exome Germline Single Sample",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "3.0.4",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "4bdf42ed1adc6e24f8cce433da5bd86871c566b2b4d9854ad14eff235bcc235f",
-        "use_summary": "Single-sample exome preprocessing and germline gVCF workflow.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339613/ (section: Subjects and methods / Sequencing analysis)"
+        "use_summary": "The Broad WARP Exome Germline Single Sample pipeline processed hg38-aligned exome reads from probands and parents. The authors subsequently confirmed de novo HDAC3 variants by Sanger sequencing.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339613/ (section: Subjects and methods / Sequencing analysis)",
+        "implementation_scope_note": "Specific named workflow recovered from primary methods. GATK germline calling does not supply this distinct caller/model, platform or complete pipeline; integration and upstream validation remain pending.",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       {
         "tool_id": "maxquant",
@@ -98807,18 +99771,23 @@
       {
         "tool_id": "yak",
         "tool": "Yak",
-        "analysis_role": "K-mer-based haplotype separation error evaluation",
+        "analysis_role": "Parental k-mer databases for trio phasing",
         "evidence_section": "Material and methods / Long-read sequence assembly and QC",
         "evidence_paragraph_index": 4,
         "matched_text": "yak",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "version_reported_near_name": "0.1",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "65fd96ce40de72bb72b41fffa2caab799aa30131c5f3c547093d3355b0e8a263",
-        "use_summary": "K-mer-based haplotype separation error evaluation.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11344006/ (section: Material and methods / Long-read sequence assembly and QC)"
+        "use_summary": "For three HGSVC trios, yak built paternal and maternal k-mer databases from parental short reads. hifiasm used the databases to phase contigs in the child's assembly.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11344006/ (section: Material and methods / Long-read sequence assembly and QC)",
+        "implementation_scope_note": "Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending.",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       {
         "tool_id": "phewas-r",
@@ -98843,6 +99812,69 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11344006/ (article body paragraph 14)",
         "usage_context": "published-human-genetics-method",
         "version_reported": null
+      },
+      {
+        "tool_id": "nucfreq",
+        "tool": "NucFreq",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Detection of possible assembly errors",
+        "use_summary": "NucFreq and Flagger assessed the contiguity and reliability of the MUC5AC and MUC5B region in phased human assemblies. The authors screened for collapses and misassemblies across the target region.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "Nucfreq",
+        "evidence_paragraph_index": 4,
+        "evidence_paragraph_sha256": "65fd96ce40de72bb72b41fffa2caab799aa30131c5f3c547093d3355b0e8a263",
+        "evidence_section": "Material and methods / Long-read sequence assembly and QC",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11344006/ (section: Material and methods / Long-read sequence assembly and QC)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": null
+      },
+      {
+        "tool_id": "saffire",
+        "tool": "SafFire",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Inspection of human haplotype assembly alignments",
+        "use_summary": "SafFire supported visual inspection of possible misalignments and regional contiguity around MUC5AC and MUC5B across the human haplotype assemblies.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "SafFire",
+        "evidence_paragraph_index": 4,
+        "evidence_paragraph_sha256": "65fd96ce40de72bb72b41fffa2caab799aa30131c5f3c547093d3355b0e8a263",
+        "evidence_section": "Material and methods / Long-read sequence assembly and QC",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11344006/ (section: Material and methods / Long-read sequence assembly and QC)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": null
+      },
+      {
+        "tool_id": "flagger",
+        "tool": "Flagger",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Quality checks on haplotype-resolved assemblies",
+        "use_summary": "Flagger helped assess regional assembly reliability and identify possible collapsed or misassembled sequence across the 160-kb mucin locus.",
+        "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+        "matched_text": "flagger",
+        "evidence_paragraph_index": 4,
+        "evidence_paragraph_sha256": "65fd96ce40de72bb72b41fffa2caab799aa30131c5f3c547093d3355b0e8a263",
+        "evidence_section": "Material and methods / Long-read sequence assembly and QC",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11344006/ (section: Material and methods / Long-read sequence assembly and QC)",
+        "source_role_qualification": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        },
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": null
       }
     ],
     "status": "extracted",

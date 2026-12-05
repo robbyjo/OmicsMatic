@@ -1,3 +1,17 @@
+# Software roles across the 250-paper catalog
+
+250 papers · 546 named tools · 287 validated families (64 native, 223 upstream) · 2,924 of 2,924 paper–tool uses reviewed · 0 pending · 238 missing labels.
+
+72 uses were checked against primary methods, including 35 newly identified tools.
+
+**Warnings and required actions**
+
+All presently inventoried paper–tool observations have an individual source review. Paper-wide discovery and missing implementations remain open.
+
+[Paper roles and reported versions](../../literature/omics-study-roles/README.md)
+
+---
+
 # Genetics and comparative genomics software
 
 250 papers · 511 named tools · 287 validated families (64 native, 223 upstream) · 2,852 of 2,882 paper–tool uses reviewed · 30 pending · 203 missing labels.
