@@ -1,3 +1,17 @@
+# Multicausal colocalization with eCAVIAR
+
+250 papers · 274 validated families (55 native, 219 upstream) · 2,757 reviewed observations · 74 pending · 193 missing labels.
+
+Run original eCAVIAR for two traits with variant-aligned signed Z scores and LD matrices. The command preserves the original posterior, credible-set and CLPP files and reports indefinite LD and non-unit probability histograms.
+
+**Warnings and required actions**
+
+Align effect alleles and signed LD. Inspect the original probability masses and LD warnings before interpreting a locus. Use the study's specific LD and trait pairs for a P183 replay.
+
+[Command and comparison results](../../ecaviar.md)
+
+---
+
 # Corrected muscat paper attributions
 
 250 papers · 273 validated families (55 native, 218 upstream) · 2,757 reviewed observations · 74 pending · 194 missing labels.
@@ -2253,7 +2267,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | TEMR | 1 | missing | Discovered during per-paper completeness review; integration and independent validation pending. |
 | ExpansionHunter | 1 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
 | CLUMPP | 1 | missing | P180 passes membership coefficients from five ADMIXTURE runs;no equivalent validated CLUMPP workflow is available. |
-| eCAVIAR | 2 | missing | P181’s native coloc-clpp operation evaluates supplied xQTL and FinnGen credible-set probabilities. P183’s multi-causal eCAVIAR software remains pending. |
+| eCAVIAR | 2 | upstream-adapter-validated | Run original eCAVIAR for two traits with variant-aligned signed Z scores and LD matrices. The command preserves the original posterior, credible-set and CLPP files and reports indefinite LD and non-unit probability histograms. |
 | LaDDR | 1 | missing | Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending. |
 | dupRadar | 1 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
 | CIRI2 | 1 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |

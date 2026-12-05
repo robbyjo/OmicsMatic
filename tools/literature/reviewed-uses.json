@@ -51572,7 +51572,7 @@
       "tool_id": "ecaviar",
       "analysis_role": "Credible-set colocalization statistic derived from SuSiE probabilities",
       "use_summary": "The authors matched xQTL and FinnGen R12 credible-set variants by coordinates and alleles. They summed the products of the two SuSiE inclusion probabilities across shared variants and used a CLPP threshold above 0.01 for 1,302 traits.",
-      "implementation_scope_note": "The native coloc-clpp command computes the reported sum of allele-matched SuSiE posterior products. Eighteen single-variant study pairs agreed within FinnGen display precision. Original per-variant GTEx inputs for the other pairs remain unavailable.",
+      "implementation_scope_note": "The native coloc-clpp operation sums shared credible-set posterior products for this study.",
       "evidence_paragraph_sha256": "221db6084eb405b25bea8fdb21dd070d424c9bd373ed06f82fe57f1f82f8b3ed",
       "evidence_paragraph_index": 21,
       "evidence_section": "Methods / Colocalization between xQTLs and FinnGen GWAS",
@@ -51593,7 +51593,7 @@
       "tool_id": "ecaviar",
       "analysis_role": "Multiple-causal-variant colocalization of brain regulatory signals",
       "use_summary": "The authors ran eCAVIAR as a sensitivity analysis of long noncoding and circular RNA eQTLs against protein-coding expression or splice QTLs. The patterns broadly agreed with the single-causal COLOC results.",
-      "implementation_scope_note": "The investigators used the multi-causal eCAVIAR software for RNA eQTL sensitivity analyses. The upstream eCAVIAR fit remains outstanding.",
+      "implementation_scope_note": "The original eCAVIAR adapter supports two causal variants and aligned signed LD. The study used hg19 variants, at least ten per locus, and 10,000 UK Biobank participants for LD. A historical fit requires the original pair-specific inputs.",
       "evidence_paragraph_sha256": "fc122afdbefc01324cc8c286e6c1942d205f32b89d9fd6da194ff15a96fe7737",
       "evidence_paragraph_index": 26,
       "evidence_section": "Results / Relationship between lncRNA- or circRNA-eQTLs and PCG-eQTLs/sQTLs",
@@ -51606,7 +51606,8 @@
       },
       "evidence_source_kind": "primary-jats",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824624/ (section: Results / Relationship between lncRNA- or circRNA-eQTLs and PCG-eQTLs/sQTLs)",
-      "usage_context": "analysis-method-description"
+      "usage_context": "analysis-method-description",
+      "additional_study_evidence": "docs/literature/ecaviar/P183-SOURCE.json"
     },
     {
       "pmcid": "PMC13439524",

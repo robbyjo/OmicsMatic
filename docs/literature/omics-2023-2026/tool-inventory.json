@@ -39448,18 +39448,18 @@
     "name": "eCAVIAR",
     "pattern": "(?<![A-Za-z0-9_])(?:eCAVIAR)(?![A-Za-z0-9_])",
     "role": "Fine-mapping and colocalization",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "P181’s native coloc-clpp operation evaluates supplied xQTL and FinnGen credible-set probabilities. P183’s multi-causal eCAVIAR software remains pending.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/EcaviarCli.java",
+    "coverage_note": "Run original eCAVIAR for two traits with variant-aligned signed Z scores and LD matrices. The command preserves the original posterior, credible-set and CLPP files and reports indefinite LD and non-unit probability histograms.",
     "paper_count": 2,
     "papers": [
       "P181",
       "P183"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "P181’s native coloc-clpp operation evaluates supplied xQTL and FinnGen credible-set probabilities. P183’s multi-causal eCAVIAR software remains pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/EcaviarCli.java",
+    "implementation_scope": "Run original eCAVIAR for two traits with variant-aligned signed Z scores and LD matrices. The command preserves the original posterior, credible-set and CLPP files and reports indefinite LD and non-unit probability histograms.",
+    "validation_note": "Four original program comparisons and independent enumeration on positive-definite LD.",
     "source_role_qualification": "docs/literature/gwas-study-roles/SOURCE-ROLES.json",
     "source_roles_reviewed": 2,
     "native_component_command": "coloc-clpp",
@@ -39470,9 +39470,17 @@
       "P181"
     ],
     "native_component_family_credit": 0,
-    "pending_original_software_papers": [
+    "pending_original_software_papers": [],
+    "current_documentation": "docs/ecaviar.md",
+    "current_qualification": "docs/literature/ecaviar/ORIGINAL-VS-PACKAGED.json",
+    "historical_replay_pending": [
       "P183"
-    ]
+    ],
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "new_scoped_integration_credit": 1,
+    "new_upstream_family_credit": 1,
+    "new_native_family_credit": 0
   },
   {
     "id": "laddr",

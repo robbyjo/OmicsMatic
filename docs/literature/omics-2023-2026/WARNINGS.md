@@ -1,3 +1,17 @@
+# Multicausal colocalization with eCAVIAR
+
+250 papers · 274 validated families (55 native, 219 upstream) · 2,757 reviewed observations · 74 pending · 193 missing labels.
+
+Run original eCAVIAR for two traits with variant-aligned signed Z scores and LD matrices. The command preserves the original posterior, credible-set and CLPP files and reports indefinite LD and non-unit probability histograms.
+
+**Warnings and required actions**
+
+Align effect alleles and signed LD. Inspect the original probability masses and LD warnings before interpreting a locus. Use the study's specific LD and trait pairs for a P183 replay.
+
+[Command and comparison results](../../ecaviar.md)
+
+---
+
 # Corrected muscat paper attributions
 
 250 papers · 273 validated families (55 native, 218 upstream) · 2,757 reviewed observations · 74 pending · 194 missing labels.

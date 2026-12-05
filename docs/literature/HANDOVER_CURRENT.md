@@ -1,6 +1,6 @@
 # Omics toolbox handover, 2026-12-04
 
-The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **273 tool families** have validated operations, including 55 native Java families and 218 upstream integrations. Of 2,831 paper–tool observations, 2,757 have individually reviewed sources and 74 await review. The inventory lists 488 named tools, including 194 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](tangram/REGISTRY.json)
+The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **274 tool families** have validated operations, including 55 native Java families and 219 upstream integrations. Of 2,831 paper–tool observations, 2,757 have individually reviewed sources and 74 await review. The inventory lists 488 named tools, including 193 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](ecaviar/REGISTRY.json)
 
 Two withdrawn muscat observations referred to grape cultivars and a blood bank in Oman. P024 cited the package when explaining its use of Dreamlet. [Source census](muscat/SOURCE-CENSUS.json)
 
@@ -14,9 +14,11 @@ The spatial-method review identified two tools omitted by the initial extraction
 
 The new native HiC-Pro chromosome counter matched the independent full-library tally for all 166,653,664 contacts in a Smith–Magenis study control. The native 1 Mb symmetric matrix totals reproduce all 22 published cis counts. Counting both endpoints of trans contacts reproduces all 22 published trans counts. The validation covers one complete public control library. [Native command](../hicpro-tools.md#count-contacts-per-chromosome) · [Study comparison](hicpro-contacts/P228.md)
 
+The eCAVIAR adapter matched all 36 original output files across four controls. On 15 variants with positive-definite LD, independent enumeration of all 121 causal configurations matched the reported credible sets and CLPP within 5.22 × 10⁻⁹. The original 75-variant GWAS example has indefinite LD and probability masses below one. The command preserves those values and reports a warning. [Command](../ecaviar.md) · [Scientific comparison](ecaviar/ORIGINAL-BENCHMARK.md)
+
 The P183 brain QTL supplement specifies two causal variants, matched hg19 statistics and LD from 10,000 UK Biobank participants. Four published panel counts are available. Exact study recomputation requires the original trait-pair data and LD. [Study inputs and Figure S6](ecaviar/P183.md)
 
-P181's available native `coloc-clpp` command agreed with 18 published single-variant pairs within their source precision. P183's multi-causal eCAVIAR software remains pending. The searchable fastGWA label points to the existing GCTA 1.94.1 binary-trait workflow. P140 cites a release that predates fastGWA-GLMM. Neither catalog change adds a tool family. [P181 calculation and comparisons](../credible-set-clpp.md) · [fastGWA evidence and version warning](../vignettes/gcta-tools.md)
+P181's available native `coloc-clpp` command agreed with 18 published single-variant pairs within their source precision. P183’s multicausal eCAVIAR operation is now available. The searchable fastGWA label points to the existing GCTA 1.94.1 binary-trait workflow. P140 cites a release that predates fastGWA-GLMM. Neither catalog change adds a tool family. [P181 calculation and comparisons](../credible-set-clpp.md) · [fastGWA evidence and version warning](../vignettes/gcta-tools.md)
 
 Four inherited-variant studies used AlphaFold for JAG1, MARK2 and TMEM184B. The 5UK5 deposition identifies Notch1 as the receptor in the experimental comparator. The P232 human JAG1–NOTCH2 model is a prediction. [Study roles and available coordinates](../alphafold-variant-studies.md)
 

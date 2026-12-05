@@ -76655,7 +76655,7 @@
         "evidence_paragraph_sha256": "221db6084eb405b25bea8fdb21dd070d424c9bd373ed06f82fe57f1f82f8b3ed",
         "use_summary": "The authors matched xQTL and FinnGen R12 credible-set variants by coordinates and alleles. They summed the products of the two SuSiE inclusion probabilities across shared variants and used a CLPP threshold above 0.01 for 1,302 traits.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13361010/ (section: Methods / Colocalization between xQTLs and FinnGen GWAS)",
-        "implementation_scope_note": "The native coloc-clpp command computes the reported sum of allele-matched SuSiE posterior products. Eighteen single-variant study pairs agreed within FinnGen display precision. Original per-variant GTEx inputs for the other pairs remain unavailable.",
+        "implementation_scope_note": "The native coloc-clpp operation sums shared credible-set posterior products for this study.",
         "source_role_qualification": {
           "record": "docs/literature/gwas-study-roles/SOURCE-ROLES.json",
           "attribution": "calculated eCAVIAR-style statistic from SuSiE PIPs",
@@ -78788,7 +78788,7 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824624/ (section: Results / Relationship between lncRNA- or circRNA-eQTLs and PCG-eQTLs/sQTLs)",
         "analysis_role": "Multiple-causal-variant colocalization of brain regulatory signals",
         "use_summary": "The authors ran eCAVIAR as a sensitivity analysis of long noncoding and circular RNA eQTLs against protein-coding expression or splice QTLs. The patterns broadly agreed with the single-causal COLOC results.",
-        "implementation_scope_note": "The investigators used the multi-causal eCAVIAR software for RNA eQTL sensitivity analyses. The upstream eCAVIAR fit remains outstanding.",
+        "implementation_scope_note": "The original eCAVIAR adapter supports two causal variants and aligned signed LD. The study used hg19 variants, at least ten per locus, and 10,000 UK Biobank participants for LD. A historical fit requires the original pair-specific inputs.",
         "evidence_paragraph_index": 26,
         "evidence_section": "Results / Relationship between lncRNA- or circRNA-eQTLs and PCG-eQTLs/sQTLs",
         "matched_text": "eCAVIAR",
@@ -78800,7 +78800,8 @@
         },
         "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "evidence_selection": "individually-reviewed-complete-named-context-census",
-        "extraction_score": null
+        "extraction_score": null,
+        "additional_study_evidence": "docs/literature/ecaviar/P183-SOURCE.json"
       }
     ],
     "status": "extracted",
