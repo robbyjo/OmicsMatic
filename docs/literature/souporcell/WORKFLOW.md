@@ -20,7 +20,7 @@ java -jar omicsmatic.jar souporcell assign \
 
 Start at `assign` for paired VarTrix coverage matrices. Each row represents one variant and each column one cell. Both files must list the **same locus and cell in the same order** for every stored record. Include explicit zeros wherever only one allele was observed. Independently sparse matrices need to be aligned to their coordinate union before use. OmicsMatic accepts plain or gzip-compressed files, a general integer or real Matrix Market banner, and nonnegative integer count tokens. It validates indices and both input lengths before running either program. Keep a one-column barcode file without a header.
 
-Supply the number of pooled donors with `--donors`. The defaults are one worker, 100 restarts, minimum reference and alternate support in 10 cells each, and seed 4. The source release uses seed values from 0 to 255. A change in worker count can change the fit even with the same seed. Record the settings and retain the manifest.
+Supply the number of pooled donors with `--donors`. The defaults are one worker, 100 restarts, minimum reference and alternate support in 10 cells each, and seed 4. The original pipeline explicitly sets the two support thresholds to 10. Invoking its standalone clustering binary without these flags uses 4 for each. Specify both when comparing tools, especially on sparse data. The source release uses seed values from 0 to 255. A change in worker count can change the fit even with the same seed. Record the settings and retain the manifest.
 
 | Output | How to use it |
 | --- | --- |
