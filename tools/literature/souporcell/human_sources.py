@@ -33,12 +33,12 @@ def verify_lane_selection():
         if "run" not in source:
             continue
         query = urlencode({"accession":source["sample"], "result":"read_run", "format":"tsv",
-                           "fields":"run_accession,sample_accession,sample_title,library_layout,submitted_bytes,submitted_md5"})
+                           "fields":"run_accession,sample_accession,secondary_sample_accession,sample_title,library_layout,submitted_bytes,submitted_md5"})
         with urlopen("https://www.ebi.ac.uk/ena/portal/api/filereport?" + query, timeout=60) as response:
             rows = list(csv.DictReader(io.StringIO(response.read().decode()), delimiter="\t"))
         chosen = min(rows, key=lambda r: (int(r["submitted_bytes"]), r["run_accession"]))
         if (len(rows) != 32 or chosen["run_accession"] != source["run"] or chosen["submitted_md5"] != source["md5"]
-                or chosen["sample_accession"] != source["sample"] or chosen["library_layout"] != "PAIRED"):
+                or chosen["secondary_sample_accession"] != source["sample"] or chosen["library_layout"] != "PAIRED"):
             raise ValueError("ENA lane inventory changed for " + name)
 
 

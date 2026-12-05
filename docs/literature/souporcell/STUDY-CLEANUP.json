@@ -1,0 +1,23 @@
+{
+  "scope": "Souporcell P008/P032 public-source audit and independent human donor benchmarks",
+  "publication_commit": "1fe7891b9abfafd349e5fe17228a6d867445f449",
+  "retired": "/tmp/omicsmatic-souporcell-studies",
+  "removed": "Dedicated Linux scratch, including the restored genome index, duplicated public reference payloads, replay copies, temporary packaged JAR, preparation scripts and fit working directories.",
+  "removed_allocated_bytes": 31242481664,
+  "filesystem_available_bytes_before": 1739563548672,
+  "filesystem_available_bytes_after": 1770806026240,
+  "measured_available_bytes_change": 31242477568,
+  "checks": [
+    "The explicit scratch tree contained only expected project-owned files and directories on one filesystem. No Git repository, active file/process use, symbolic link, nested mount or outside hard link was present. The tree was stable on a second inventory.",
+    "The 20 local public reference payloads, totaling 30272385273 bytes, matched their generation-verified cloud sizes and SHA256 digests. The published public-source receipts contain the exact restore commands.",
+    "The measured donor outputs, truth/calibration inputs, original and packaged tables, and run diagnostics were privately retained on the authorized Linux host. Before deletion their canonical bytes were re-read from the durable archive and compared with the still-present scientific originals and private manifest.",
+    "Published scripts and evidence were checked against Git, including the retained workspace correction to the optional ENA secondary-accession check. The scratch path was absent after retirement. The installed runtime and independent scientific archive remained available."
+  ],
+  "public_restore_records": [
+    "P032-PUBLIC-REFERENCE.json",
+    "HUMAN-REFERENCES.json",
+    "../popscle/REFERENCE-GCS.json",
+    "../arriba/UPSTREAM-INDEX-GCS.json"
+  ],
+  "scientific_restoration": "Use the private human-donor benchmark archive and its private checksum manifest on the authorized results host. Individual calls, variants, barcodes and their fingerprints remain on that host."
+}
