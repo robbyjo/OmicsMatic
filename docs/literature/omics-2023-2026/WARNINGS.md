@@ -1,3 +1,17 @@
+# Graph construction, community detection and network visualization
+
+250 papers · 506 named tools · 280 validated families (59 native, 221 upstream) · 2,813 of 2,871 observations reviewed · 58 pending · 205 missing labels.
+
+Native igraph construction and degree, together with the original Louvain stage, qualify one family. Four studies have direct igraph evidence. Four adjacent packages await validation.
+
+**Warnings and required actions**
+
+Use the source vertex order, directedness, edge attributes and cutoffs for the graph being analyzed. Louvain also requires the supplied graph, resolution and random state. See the study-specific replay limits.
+
+[Graph methods, study sources and verification](../../literature/igraph/STUDY-ROLES.md)
+
+---
+
 # Human gene-set memberships from msigdbr 7.5.1
 
 250 papers · 501 named tools · 279 validated families (58 native, 221 upstream) · 2,804 of 2,862 observations reviewed · 58 pending · 201 missing labels.

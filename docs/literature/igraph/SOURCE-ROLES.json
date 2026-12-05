@@ -1,0 +1,456 @@
+{
+  "checked_papers": 250,
+  "checked_primary_jats": "All article text and body paragraph contexts",
+  "full_document_candidate_occurrences": {
+    "igraph": {
+      "P051": 3,
+      "P055": 1,
+      "P100": 2
+    },
+    "ggraph": {
+      "P032": 3,
+      "P100": 1
+    },
+    "rann": {
+      "P051": 1
+    },
+    "tidygraph": {},
+    "influential": {
+      "P014": 1,
+      "P032": 2,
+      "P061": 1,
+      "P148": 2,
+      "P220": 1
+    }
+  },
+  "author_code_receipt": "docs/literature/igraph/AUTHOR-CODE.json",
+  "roles": {
+    "igraph": {
+      "P032": {
+        "pmcid": "PMC11754113",
+        "doi": "10.1038/s41586-024-08314-y",
+        "xml_sha256": "b69e9f3d24233ed51dabe954b63664dcbf8e15e7af5d419babb0018173e1ecb6",
+        "named_paragraphs": [],
+        "author_code_anchor": {
+          "section": "Archived Figure 3 directed-network R script",
+          "evidence_locator": "https://doi.org/10.5281/zenodo.13924126 (Main_figure_scripts.zip, Main_figure_scripts/Main_Fig3b-c_pseudobulk_directed_network_plots_regualtors.R)",
+          "file_source_sha256": "f906378140b0a666c20dbaec0d316ee5f4a520a95e785683ca80c975d0170afe",
+          "line_start": 63,
+          "line_end": 64,
+          "paragraph_index": null,
+          "paragraph_sha256": "2f3650699d2a080cff340fb44495e77773b5b7dad0393ef204a94647e8085c14",
+          "matched_text": "igraph::as_data_frame",
+          "evidence_source_kind": "primary-author-code"
+        },
+        "primary": {
+          "section": "Archived Figure 3 directed-network R script",
+          "evidence_locator": "https://doi.org/10.5281/zenodo.13924126 (Main_figure_scripts.zip, Main_figure_scripts/Main_Fig3b-c_pseudobulk_directed_network_plots_regualtors.R)",
+          "file_source_sha256": "f906378140b0a666c20dbaec0d316ee5f4a520a95e785683ca80c975d0170afe",
+          "line_start": 63,
+          "line_end": 64,
+          "paragraph_index": null,
+          "paragraph_sha256": "2f3650699d2a080cff340fb44495e77773b5b7dad0393ef204a94647e8085c14",
+          "matched_text": "igraph::as_data_frame",
+          "evidence_source_kind": "primary-author-code"
+        },
+        "primary_paragraph_index": null,
+        "review_disposition": "direct",
+        "role": "Construct directed graphs and export their edge tables",
+        "use_summary": "The authors' Figure 3 R script constructs directed graphs with supplied vertices and explicitly calls igraph::as_data_frame to recover the edge table. The Figure 4 script constructs directed graphs with inferred vertices.",
+        "scope": "The article names the plotting tools. The archived code identifies igraph. The original study version is unspecified. The package comparison uses the released graph tables.",
+        "version_reported": null
+      },
+      "P051": {
+        "pmcid": "PMC12823425",
+        "doi": "10.1038/s41586-025-09807-0",
+        "xml_sha256": "9182a4004117036e7be71b48cabb34755f397746ef0fe821dfad01f64fa2c129",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 120,
+            "paragraph_sha256": "612fc23c2d96c9cce8a87583c907307e6b2bc2376f140e54ef1b9ee6b5345f6e",
+            "section": "Methods / Single-cell transcriptomics on human neutrophils / Analyses of PDAC and myocardial infarction (MI) models",
+            "matched_text": "igraph",
+            "evidence_source_kind": "primary-jats"
+          },
+          {
+            "paragraph_index": 125,
+            "paragraph_sha256": "bec1846bfc12fadcd443b504d666855a1fd4ae383c015b25070715f0345b6857",
+            "section": "Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD",
+            "matched_text": "igraph",
+            "evidence_source_kind": "primary-jats"
+          },
+          {
+            "paragraph_index": 127,
+            "paragraph_sha256": "80af4122976cea28d7fe096ac068308a6fd8e6db90608889a369b0daeb6e5527",
+            "section": "Methods / Single-cell transcriptomics on human neutrophils / Neighbourhood analysis",
+            "matched_text": "igraph",
+            "evidence_source_kind": "primary-jats"
+          }
+        ],
+        "primary": {
+          "paragraph_index": 120,
+          "paragraph_sha256": "612fc23c2d96c9cce8a87583c907307e6b2bc2376f140e54ef1b9ee6b5345f6e",
+          "section": "Methods / Single-cell transcriptomics on human neutrophils / Analyses of PDAC and myocardial infarction (MI) models",
+          "matched_text": "igraph",
+          "evidence_source_kind": "primary-jats"
+        },
+        "primary_paragraph_index": 120,
+        "review_disposition": "direct",
+        "role": "Construct spatial neighbor graphs and cluster a supplied shared-neighbor graph",
+        "use_summary": "The authors used igraph 2.1.4 to connect immediate spatial grid neighbors, 2.1.1 for Louvain on a scran Jaccard graph from human lung cells, and an unspecified igraph edition to represent distance-weighted spatial neighborhoods.",
+        "scope": "The three stages have different inputs, versions and parameter evidence. The published human sample alone does not specify the final Jaccard graph, resolutions or random state.",
+        "version_reported": "2.1.4 and 2.1.1",
+        "method_stages": [
+          {
+            "paragraph_index": 120,
+            "edition": "2.1.4",
+            "function": "igraph::graph",
+            "study_input": "Mouse PDAC and myocardial-infarction spot coordinates and a stats::dist matrix.",
+            "operation": "Construct a graph of immediate neighbors on the two-dimensional spot grid.",
+            "limit": "The article does not specify the exact distance cutoff or tie handling."
+          },
+          {
+            "paragraph_index": 125,
+            "edition": "2.1.1",
+            "function": "cluster_louvain",
+            "study_input": "A human lung shared-nearest-neighbor graph built by scran with Jaccard weights from PCA.",
+            "operation": "Run Louvain community detection at multiple resolutions on that supplied graph.",
+            "limit": "The paper omits the particular resolutions, vertex order and random state. scran supplied the graph."
+          },
+          {
+            "paragraph_index": 127,
+            "edition": null,
+            "function": "undirected graph construction",
+            "study_input": "Spatial coordinates, six neighbors from RANN 2.6.2, and Euclidean distances at most 250 units.",
+            "operation": "Represent spatial contacts as an undirected graph with physical-distance edge weights before first-order neighborhood summaries.",
+            "limit": "This paragraph names igraph without giving its version. The neighborhood summaries are separately described study calculations."
+          }
+        ]
+      },
+      "P055": {
+        "pmcid": "PMC10719111",
+        "doi": "10.1038/s41586-023-06818-7",
+        "xml_sha256": "d8fcd4d6b75d84050aeb06ece62bd18c715d5a71b2e5cd291bb5e75afcd05fa6",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 90,
+            "paragraph_sha256": "2200066b9760309bbd96b3b4ad54732f51f8aff31d31af16de02314cd638267c",
+            "section": "Methods / Brain preparation / Analyses of activity-dependent gene expression / ARG network",
+            "matched_text": "igraph",
+            "evidence_source_kind": "primary-jats"
+          }
+        ],
+        "primary": {
+          "paragraph_index": 90,
+          "paragraph_sha256": "2200066b9760309bbd96b3b4ad54732f51f8aff31d31af16de02314cd638267c",
+          "section": "Methods / Brain preparation / Analyses of activity-dependent gene expression / ARG network",
+          "matched_text": "igraph",
+          "evidence_source_kind": "primary-jats"
+        },
+        "primary_paragraph_index": 90,
+        "review_disposition": "direct",
+        "role": "Construct and prune a bipartite mouse brain graph and calculate degree",
+        "use_summary": "igraph 1.2.7 represented genes and regional cell types as separate vertex sets. The authors pruned edges with weight below 1.3 and selected core genes with unweighted degree greater than 18.",
+        "scope": "Weights use one plus the source correlation. Published correlation precision limits exact decisions at the boundary. The released incidence table supports a degree comparison.",
+        "version_reported": "1.2.7"
+      },
+      "P100": {
+        "pmcid": "PMC12695644",
+        "doi": "10.1038/s41588-025-02407-8",
+        "xml_sha256": "26ab3e5a8e6387851333b9f42f11e590cd4d7f0e73ba15689752650febdd414e",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 48,
+            "paragraph_sha256": "27970e3de9dbc27c090abd13cd8ea0f2d6f5e27a2863770f1bea4033b7a9cd29",
+            "section": "Methods / Computational analysis / Analysis of GRNs",
+            "matched_text": "igraph",
+            "evidence_source_kind": "primary-jats"
+          }
+        ],
+        "author_code_anchor": {
+          "section": "Archived LAMs functional analysis notebook",
+          "evidence_locator": "https://github.com/OMIC-coding/Spatial_multiomics_analysis_MASLD/blob/85767ada483db0d326477b7b3d5d8d355426664b/single_cell_analysis/LAMs_Functional_analysis.ipynb (zero-based cell 11)",
+          "file_source_sha256": "ac6116854246d04c9da40ed0c5255c1860560a4e4275b63f952aa5c1dd3c4dd0",
+          "line_start": 27,
+          "line_end": 27,
+          "paragraph_index": null,
+          "paragraph_sha256": "581a897d05633b2510264e1650329657e90e3a8085ed09964b0144e24a3b26d9",
+          "matched_text": "igraph::graph_from_data_frame",
+          "evidence_source_kind": "primary-author-code"
+        },
+        "primary": {
+          "paragraph_index": 48,
+          "paragraph_sha256": "27970e3de9dbc27c090abd13cd8ea0f2d6f5e27a2863770f1bea4033b7a9cd29",
+          "section": "Methods / Computational analysis / Analysis of GRNs",
+          "matched_text": "igraph",
+          "evidence_source_kind": "primary-jats"
+        },
+        "primary_paragraph_index": 48,
+        "review_disposition": "direct",
+        "role": "Construct a directed graph with expression and importance attributes",
+        "use_summary": "After upstream network inference, igraph 2.0.3 constructed the final directed regulator-to-target graph. The authors' notebook provides edge importance and vertex attributes before visualization.",
+        "scope": "The figure workbook supports checking the supplied edge and vertex data. Rerunning upstream selection or matching layout coordinates requires separate inputs.",
+        "version_reported": "2.0.3"
+      }
+    },
+    "ggraph": {
+      "P032": {
+        "pmcid": "PMC11754113",
+        "doi": "10.1038/s41586-024-08314-y",
+        "xml_sha256": "b69e9f3d24233ed51dabe954b63664dcbf8e15e7af5d419babb0018173e1ecb6",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 38,
+            "paragraph_sha256": "e7b0553d53dd6a851cff918ce17148221bdd8fef20e7e256f824506f11d2603d",
+            "section": "Methods / Perturb-seq analysis",
+            "matched_text": "ggraph",
+            "evidence_source_kind": "primary-jats"
+          }
+        ],
+        "cited_references": [
+          {
+            "xml_id": "CR53",
+            "text_sha256": "c6c473a8617aed296c73ef19a92785310fc29f35425294ab7cc34104026e660d",
+            "matched_text": "ggraph"
+          }
+        ],
+        "author_code_anchor": {
+          "section": "Archived Figure 3 directed-network R script",
+          "evidence_locator": "https://doi.org/10.5281/zenodo.13924126 (Main_figure_scripts.zip, Main_figure_scripts/Main_Fig3b-c_pseudobulk_directed_network_plots_regualtors.R)",
+          "file_source_sha256": "f906378140b0a666c20dbaec0d316ee5f4a520a95e785683ca80c975d0170afe",
+          "line_start": 69,
+          "line_end": 69,
+          "paragraph_index": null,
+          "paragraph_sha256": "39bd569bef4d186f348976f0c0f705db47422646fac76de603788de1857497ea",
+          "matched_text": "ggraph(",
+          "evidence_source_kind": "primary-author-code"
+        },
+        "primary": {
+          "paragraph_index": 38,
+          "paragraph_sha256": "e7b0553d53dd6a851cff918ce17148221bdd8fef20e7e256f824506f11d2603d",
+          "section": "Methods / Perturb-seq analysis",
+          "matched_text": "ggraph",
+          "evidence_source_kind": "primary-jats"
+        },
+        "primary_paragraph_index": 38,
+        "review_disposition": "direct",
+        "role": "Draw directed gene-network plots",
+        "use_summary": "The authors used ggraph 2.1.0 and influential 2.2.7 to visualize connections among differentially expressed genes. Their figure scripts call ggraph and map graph attributes onto the plotted nodes and edges.",
+        "scope": "Constructing and exporting the graph and rendering the figure are separate operations. ggraph awaits runtime qualification.",
+        "version_reported": "2.1.0"
+      },
+      "P100": {
+        "pmcid": "PMC12695644",
+        "doi": "10.1038/s41588-025-02407-8",
+        "xml_sha256": "26ab3e5a8e6387851333b9f42f11e590cd4d7f0e73ba15689752650febdd414e",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 48,
+            "paragraph_sha256": "27970e3de9dbc27c090abd13cd8ea0f2d6f5e27a2863770f1bea4033b7a9cd29",
+            "section": "Methods / Computational analysis / Analysis of GRNs",
+            "matched_text": "ggraph",
+            "evidence_source_kind": "primary-jats"
+          }
+        ],
+        "author_code_anchor": {
+          "section": "Archived LAMs functional analysis notebook",
+          "evidence_locator": "https://github.com/OMIC-coding/Spatial_multiomics_analysis_MASLD/blob/85767ada483db0d326477b7b3d5d8d355426664b/single_cell_analysis/LAMs_Functional_analysis.ipynb (zero-based cell 11)",
+          "file_source_sha256": "ac6116854246d04c9da40ed0c5255c1860560a4e4275b63f952aa5c1dd3c4dd0",
+          "line_start": 28,
+          "line_end": 29,
+          "paragraph_index": null,
+          "paragraph_sha256": "a0f928189d9a1c108b1858609754f06b649124a38752ba7b4bf47e5c18c97794",
+          "matched_text": "ggraph::ggraph",
+          "evidence_source_kind": "primary-author-code"
+        },
+        "primary": {
+          "paragraph_index": 48,
+          "paragraph_sha256": "27970e3de9dbc27c090abd13cd8ea0f2d6f5e27a2863770f1bea4033b7a9cd29",
+          "section": "Methods / Computational analysis / Analysis of GRNs",
+          "matched_text": "ggraph",
+          "evidence_source_kind": "primary-jats"
+        },
+        "primary_paragraph_index": 48,
+        "review_disposition": "direct",
+        "role": "Visualize the attributed regulatory graph",
+        "use_summary": "ggraph 2.1.0 drew the final regulatory graph. The notebook requests an igraph Fruchterman–Reingold layout and maps regulatory importance onto edge width.",
+        "scope": "The published graph tables supply the network. Matching the exact plotted coordinates requires the original layout state. ggraph awaits runtime qualification.",
+        "version_reported": "2.1.0"
+      }
+    },
+    "rann": {
+      "P051": {
+        "pmcid": "PMC12823425",
+        "doi": "10.1038/s41586-025-09807-0",
+        "xml_sha256": "9182a4004117036e7be71b48cabb34755f397746ef0fe821dfad01f64fa2c129",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 127,
+            "paragraph_sha256": "80af4122976cea28d7fe096ac068308a6fd8e6db90608889a369b0daeb6e5527",
+            "section": "Methods / Single-cell transcriptomics on human neutrophils / Neighbourhood analysis",
+            "matched_text": "RANN",
+            "evidence_source_kind": "primary-jats"
+          }
+        ],
+        "primary": {
+          "paragraph_index": 127,
+          "paragraph_sha256": "80af4122976cea28d7fe096ac068308a6fd8e6db90608889a369b0daeb6e5527",
+          "section": "Methods / Single-cell transcriptomics on human neutrophils / Neighbourhood analysis",
+          "matched_text": "RANN",
+          "evidence_source_kind": "primary-jats"
+        },
+        "primary_paragraph_index": 127,
+        "review_disposition": "direct",
+        "role": "Find spatial nearest neighbors for a proximity graph",
+        "use_summary": "RANN 2.6.2 supplied six nearest neighbors from the x and y coordinates of each spatial spot. The authors excluded distances over 250 units before constructing an undirected graph with igraph.",
+        "scope": "The paper specifies the neighbor count and distance ceiling. The distance-weighted igraph and neighborhood summaries occur downstream. RANN awaits runtime qualification.",
+        "version_reported": "2.6.2"
+      }
+    },
+    "tidygraph": {
+      "P100": {
+        "pmcid": "PMC12695644",
+        "doi": "10.1038/s41588-025-02407-8",
+        "xml_sha256": "26ab3e5a8e6387851333b9f42f11e590cd4d7f0e73ba15689752650febdd414e",
+        "named_paragraphs": [],
+        "author_code_anchor": {
+          "section": "Archived LAMs functional analysis notebook",
+          "evidence_locator": "https://github.com/OMIC-coding/Spatial_multiomics_analysis_MASLD/blob/85767ada483db0d326477b7b3d5d8d355426664b/single_cell_analysis/LAMs_Functional_analysis.ipynb (zero-based cell 11)",
+          "file_source_sha256": "ac6116854246d04c9da40ed0c5255c1860560a4e4275b63f952aa5c1dd3c4dd0",
+          "line_start": 27,
+          "line_end": 27,
+          "paragraph_index": null,
+          "paragraph_sha256": "581a897d05633b2510264e1650329657e90e3a8085ed09964b0144e24a3b26d9",
+          "matched_text": "tidygraph::as_tbl_graph",
+          "evidence_source_kind": "primary-author-code"
+        },
+        "primary": {
+          "section": "Archived LAMs functional analysis notebook",
+          "evidence_locator": "https://github.com/OMIC-coding/Spatial_multiomics_analysis_MASLD/blob/85767ada483db0d326477b7b3d5d8d355426664b/single_cell_analysis/LAMs_Functional_analysis.ipynb (zero-based cell 11)",
+          "file_source_sha256": "ac6116854246d04c9da40ed0c5255c1860560a4e4275b63f952aa5c1dd3c4dd0",
+          "line_start": 27,
+          "line_end": 27,
+          "paragraph_index": null,
+          "paragraph_sha256": "581a897d05633b2510264e1650329657e90e3a8085ed09964b0144e24a3b26d9",
+          "matched_text": "tidygraph::as_tbl_graph",
+          "evidence_source_kind": "primary-author-code"
+        },
+        "primary_paragraph_index": null,
+        "review_disposition": "direct",
+        "role": "Convert the attributed igraph into a tidy graph for plotting",
+        "use_summary": "The figure notebook wraps the directed, vertex-attributed igraph in tidygraph::as_tbl_graph before ggraph draws the regulatory network.",
+        "scope": "The notebook names the function. It gives no tidygraph edition. This conversion awaits runtime qualification.",
+        "version_reported": null
+      }
+    },
+    "influential": {
+      "P014": {
+        "pmcid": "PMC12851940",
+        "doi": "10.1038/s41586-025-09843-w",
+        "xml_sha256": "3113c865c0d28488d22c790f0a412262f0f14d1492d46e5c9a5bbf898eb64b76",
+        "named_paragraphs": [],
+        "cited_references": [
+          {
+            "xml_id": "CR42",
+            "text_sha256": "6719cd5dbe14a46fe278ae4f235bb303bb9ab853f3bced6aaafc9ac9c1b1ba42",
+            "matched_text": "Influential"
+          }
+        ],
+        "review_disposition": "context-only",
+        "scope": "A cited paper title uses the adjective to describe factors affecting composition."
+      },
+      "P032": {
+        "pmcid": "PMC11754113",
+        "doi": "10.1038/s41586-024-08314-y",
+        "xml_sha256": "b69e9f3d24233ed51dabe954b63664dcbf8e15e7af5d419babb0018173e1ecb6",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 38,
+            "paragraph_sha256": "e7b0553d53dd6a851cff918ce17148221bdd8fef20e7e256f824506f11d2603d",
+            "section": "Methods / Perturb-seq analysis",
+            "matched_text": "influential",
+            "evidence_source_kind": "primary-jats"
+          }
+        ],
+        "cited_references": [
+          {
+            "xml_id": "CR52",
+            "text_sha256": "01df5d9d2efba3cb271f7db027b6c5d105eff230285e78590cd7e6424e427284",
+            "matched_text": "influential"
+          }
+        ],
+        "author_code_anchor": {
+          "section": "Archived Figure 3 directed-network R script",
+          "evidence_locator": "https://doi.org/10.5281/zenodo.13924126 (Main_figure_scripts.zip, Main_figure_scripts/Main_Fig3b-c_pseudobulk_directed_network_plots_regualtors.R)",
+          "file_source_sha256": "f906378140b0a666c20dbaec0d316ee5f4a520a95e785683ca80c975d0170afe",
+          "line_start": 8,
+          "line_end": 8,
+          "paragraph_index": null,
+          "paragraph_sha256": "d2f4cad67baf8a115ca9264ba08dfc75750a6a6b7098b9abd61230196f80dccb",
+          "matched_text": "library(influential)",
+          "evidence_source_kind": "primary-author-code"
+        },
+        "primary": {
+          "paragraph_index": 38,
+          "paragraph_sha256": "e7b0553d53dd6a851cff918ce17148221bdd8fef20e7e256f824506f11d2603d",
+          "section": "Methods / Perturb-seq analysis",
+          "matched_text": "influential",
+          "evidence_source_kind": "primary-jats"
+        },
+        "primary_paragraph_index": 38,
+        "review_disposition": "direct",
+        "role": "Support the network-visualization workflow",
+        "use_summary": "The authors report influential 2.2.7 together with ggraph for visualizing connections. Both archived directed-network figure scripts load influential.",
+        "scope": "The source establishes use in the visualization workflow. It does not establish a particular influential centrality calculation. The package awaits qualification.",
+        "version_reported": "2.2.7"
+      },
+      "P061": {
+        "pmcid": "PMC10719113",
+        "doi": "10.1038/s41586-023-06805-y",
+        "xml_sha256": "f95adca75114b3a845747d11afb578d29e9272a860b2b5161493c841a0f19107",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 48,
+            "paragraph_sha256": "921422bec6898abf317095704e78ee720c8133c6e5dfc8cb2cb39c424b9795b9",
+            "section": "Discussion",
+            "matched_text": "influential",
+            "evidence_source_kind": "primary-jats"
+          }
+        ],
+        "review_disposition": "context-only",
+        "scope": "The ordinary adjective describes the influence of transcription factors."
+      },
+      "P148": {
+        "pmcid": "PMC13553305",
+        "doi": "10.1038/s41588-026-02692-x",
+        "xml_sha256": "3e088144a4ff911be8ee86605fa795c24a7aa68fc0c04533d55ea445706bc287",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 8,
+            "paragraph_sha256": "2a46aa292ef17ccfb148847941eb822402159f61f13c6846ced0360865a253ca",
+            "section": "Results / Identification of CRC subtypes based on gut microbiota composition",
+            "matched_text": "influential",
+            "evidence_source_kind": "primary-jats"
+          }
+        ],
+        "review_disposition": "context-only",
+        "scope": "The ordinary adjective describes contributors to a subtype."
+      },
+      "P220": {
+        "pmcid": "PMC12696503",
+        "doi": "10.1016/j.ajhg.2025.08.013",
+        "xml_sha256": "d8be6d2b664a13ccf501559a92f41fc70280248d93b67c5872cd6d70a7d767f3",
+        "named_paragraphs": [],
+        "cited_references": [
+          {
+            "xml_id": "bib66",
+            "text_sha256": "ca42368bd48f9aee0fe0e0571d845f5532821ad94fb4af2078b98b9313745be4",
+            "matched_text": "influential"
+          }
+        ],
+        "review_disposition": "context-only",
+        "scope": "A cited statistics paper uses the adjective to describe influential observations in regression."
+      }
+    }
+  }
+}

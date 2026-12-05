@@ -45308,5 +45308,114 @@
     "public_CLI_available": true,
     "global_CLI_dispatch_available": true,
     "validation_note": "The complete human 7.5.1 table and seven valid collection selections matched the original R output. Two invalid selections returned errors."
+  },
+  {
+    "id": "igraph",
+    "name": "igraph",
+    "pattern": "\\bigraph\\b",
+    "role": "Construct and analyze graphs",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/IgraphCli.java",
+    "coverage_note": "Construct and prune weighted bipartite graphs from incidence matrices, construct directed or undirected attributed graphs from supplied tables and calculate degree. The original R 2.1.1 Louvain stage accepts a supplied graph.",
+    "papers": [
+      "P032",
+      "P051",
+      "P055",
+      "P100"
+    ],
+    "paper_count": 4,
+    "implementation_status": "native-subset-validated",
+    "implementation_scope": "Construct and prune weighted bipartite graphs from incidence matrices, construct directed or undirected attributed graphs from supplied tables and calculate degree. The original R 2.1.1 Louvain stage accepts a supplied graph.",
+    "implementation_source": "src/main/java/org/jlinalg/cli/IgraphCli.java",
+    "source_role_qualification": "docs/literature/igraph/SOURCE-ROLES.json",
+    "source_roles_reviewed": 4,
+    "current_documentation": "docs/literature/igraph/STUDY-ROLES.md",
+    "current_qualification": "docs/literature/igraph/BUILD.json",
+    "original_component_command": "igraph louvain",
+    "original_component_qualification": "docs/literature/igraph/LOUVAIN-CONTROLS.json",
+    "original_component_family_credit": 0,
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0,
+    "validation_note": "Original graph constructors, three public study-table comparisons and independent original Louvain controls."
+  },
+  {
+    "id": "ggraph",
+    "name": "ggraph",
+    "pattern": "\\bggraph\\b",
+    "role": "Visualize graphs with node and edge aesthetics",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "The studies use ggraph to render networks. The original rendering operation awaits qualification.",
+    "papers": [
+      "P032",
+      "P100"
+    ],
+    "paper_count": 2,
+    "implementation_status": "missing",
+    "implementation_scope": "The studies use ggraph to render networks. The original rendering operation awaits qualification.",
+    "implementation_source": null,
+    "source_role_qualification": "docs/literature/igraph/SOURCE-ROLES.json",
+    "source_roles_reviewed": 2,
+    "validation_note": "The studies use ggraph to render networks. The original rendering operation awaits qualification."
+  },
+  {
+    "id": "rann",
+    "name": "RANN",
+    "pattern": "\\bRANN\\b",
+    "role": "Find nearest neighbors of points in multidimensional space",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "P051 uses RANN for spatial nearest-neighbor search. This search awaits qualification.",
+    "papers": [
+      "P051"
+    ],
+    "paper_count": 1,
+    "implementation_status": "missing",
+    "implementation_scope": "P051 uses RANN for spatial nearest-neighbor search. This search awaits qualification.",
+    "implementation_source": null,
+    "source_role_qualification": "docs/literature/igraph/SOURCE-ROLES.json",
+    "source_roles_reviewed": 1,
+    "validation_note": "P051 uses RANN for spatial nearest-neighbor search. This search awaits qualification."
+  },
+  {
+    "id": "tidygraph",
+    "name": "tidygraph",
+    "pattern": "\\btidygraph\\b",
+    "role": "Represent and manipulate graphs as tidy tables",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "P100 calls as_tbl_graph on an attributed igraph before plotting. A qualified tidygraph conversion awaits implementation.",
+    "papers": [
+      "P100"
+    ],
+    "paper_count": 1,
+    "implementation_status": "missing",
+    "implementation_scope": "P100 calls as_tbl_graph on an attributed igraph before plotting. A qualified tidygraph conversion awaits implementation.",
+    "implementation_source": null,
+    "source_role_qualification": "docs/literature/igraph/SOURCE-ROLES.json",
+    "source_roles_reviewed": 1,
+    "validation_note": "P100 calls as_tbl_graph on an attributed igraph before plotting. A qualified tidygraph conversion awaits implementation."
+  },
+  {
+    "id": "influential",
+    "name": "influential",
+    "pattern": "\\binfluential\\b",
+    "role": "Analyze and visualize networks in R",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "P032 reports use in network visualization. The source does not specify a centrality statistic. The package awaits qualification.",
+    "papers": [
+      "P032"
+    ],
+    "paper_count": 1,
+    "implementation_status": "missing",
+    "implementation_scope": "P032 reports use in network visualization. The source does not specify a centrality statistic. The package awaits qualification.",
+    "implementation_source": null,
+    "source_role_qualification": "docs/literature/igraph/SOURCE-ROLES.json",
+    "source_roles_reviewed": 1,
+    "validation_note": "P032 reports use in network visualization. The source does not specify a centrality statistic. The package awaits qualification."
   }
 ]

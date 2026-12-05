@@ -1,8 +1,8 @@
 # Omics toolbox handover, 2026-12-04
 
-The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **279 tool families** have validated operations, including 58 native Java families and 221 upstream integrations. Of 2,862 paper–tool observations, 2,804 have individually reviewed sources and 58 await review. The inventory lists 501 named tools, including 201 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](msigdbr/REGISTRY.json)
+The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **280 tool families** have validated operations, including 59 native Java families and 221 upstream integrations. Of 2,871 paper–tool observations, 2,813 have individually reviewed sources and 58 await review. The inventory lists 506 named tools, including 205 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](igraph/REGISTRY.json)
 
-Validate the igraph operations reported in P055, P100 and P051 against the available study inputs. [Next priority and replay limits](igraph/NEXT.md)
+The igraph commands cover graph construction, degree and Louvain on a supplied graph. Source reviews include four papers and distinguish graph construction from nearest-neighbor search and plotting. [Study roles](igraph/STUDY-ROLES.md) · [Graph comparisons](igraph/STUDIES.md) · [P032 directed graphs](igraph/P032.md) · [P051 reconstruction](igraph/P051.md)
 
 The native msigdbr 7.5.1 command matched the complete original human membership table and study-relevant collection selections. Four papers used this release. [Command](msigdbr/NATIVE.md) · [Original comparison](msigdbr/ORIGINAL-COMPARISON.json) · [Study roles and references](msigdbr/STUDY-ROLES.md)
 

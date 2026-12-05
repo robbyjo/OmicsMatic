@@ -1,3 +1,17 @@
+# Graph construction, community detection and network visualization
+
+250 papers · 506 named tools · 280 validated families (59 native, 221 upstream) · 2,813 of 2,871 observations reviewed · 58 pending · 205 missing labels.
+
+Native igraph construction and degree, together with the original Louvain stage, qualify one family. Four studies have direct igraph evidence. Four adjacent packages await validation.
+
+**Warnings and required actions**
+
+Use the source vertex order, directedness, edge attributes and cutoffs for the graph being analyzed. Louvain also requires the supplied graph, resolution and random state. See the study-specific replay limits.
+
+[Graph methods, study sources and verification](../../literature/igraph/STUDY-ROLES.md)
+
+---
+
 # Human gene-set memberships from msigdbr 7.5.1
 
 250 papers · 501 named tools · 279 validated families (58 native, 221 upstream) · 2,804 of 2,862 observations reviewed · 58 pending · 201 missing labels.
@@ -1950,6 +1964,11 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 
 | Tool | Papers | Current implementation | Scope and remaining work |
 | --- | ---: | --- | --- |
+| influential | 1 | missing | P032 reports use in network visualization. The source does not specify a centrality statistic. The package awaits qualification. |
+| tidygraph | 1 | missing | P100 calls as_tbl_graph on an attributed igraph before plotting. A qualified tidygraph conversion awaits implementation. |
+| RANN | 1 | missing | P051 uses RANN for spatial nearest-neighbor search. This search awaits qualification. |
+| ggraph | 2 | missing | The studies use ggraph to render networks. The original rendering operation awaits qualification. |
+| igraph | 4 | native-subset-validated | Construct and prune weighted bipartite graphs from incidence matrices, construct directed or undirected attributed graphs from supplied tables and calculate degree. The original R 2.1.1 Louvain stage accepts a supplied graph. |
 | msigdbr | 4 | native-subset-validated | Retrieve ordered human MSigDB 7.5.1 gene-set membership and annotations from the release tables, including selection by collection and full or abbreviated subcollection. |
 | KIN | 2 | missing | The study operation is source-reviewed. This tool awaits runtime qualification. |
 | lcMLkin | 1 | missing | The study operation is source-reviewed. This tool awaits runtime qualification. |

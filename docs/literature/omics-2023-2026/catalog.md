@@ -1,3 +1,17 @@
+# Graph construction, community detection and network visualization
+
+250 papers · 506 named tools · 280 validated families (59 native, 221 upstream) · 2,813 of 2,871 observations reviewed · 58 pending · 205 missing labels.
+
+Native igraph construction and degree, together with the original Louvain stage, qualify one family. Four studies have direct igraph evidence. Four adjacent packages await validation.
+
+**Warnings and required actions**
+
+Use the source vertex order, directedness, edge attributes and cutoffs for the graph being analyzed. Louvain also requires the supplied graph, resolution and random state. See the study-specific replay limits.
+
+[Graph methods, study sources and verification](../../literature/igraph/STUDY-ROLES.md)
+
+---
+
 # Human gene-set memberships from msigdbr 7.5.1
 
 250 papers · 501 named tools · 279 validated families (58 native, 221 upstream) · 2,804 of 2,862 observations reviewed · 58 pending · 201 missing labels.
@@ -2588,6 +2602,9 @@ Nature · 2024-12-11 · [DOI](https://doi.org/10.1038/s41586-024-08314-y) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| influential | The authors report influential 2.2.7 together with ggraph for visualizing connections. Both archived directed-network figure scripts load influential. | Methods / Perturb-seq analysis |
+| ggraph | The authors used ggraph 2.1.0 and influential 2.2.7 to visualize connections among differentially expressed genes. Their figure scripts call ggraph and map graph attributes onto the plotted nodes and edges. | Methods / Perturb-seq analysis |
+| igraph | The authors' Figure 3 R script constructs directed graphs with supplied vertices and explicitly calls igraph::as_data_frame to recover the edge table. The Figure 4 script constructs directed graphs with inferred vertices. | Archived Figure 3 directed-network R script |
 | msigdbr | The authors retrieved all human sets with msigdbr 7.5.1 and selected gs_name and gene_symbol for clusterProfiler GSEA in two conditions. Figure 5e names the MYC_UP.V1_UP set. | Methods / Bulk RNA-seq analysis |
 | GenomicAlignments | Counted imported BigWig intervals separately over TSS and gene-body features with summarizeOverlaps in IntersectionNotEmpty mode. The released function adds one to each count and divides each by its inclusive region width. | Methods / Polymerase pausing analysis |
 | Subread suite | Used featureCounts from Subread 2.0.1 to count deduplicated alignments against GENCODE v41 basic. | Methods / Bulk RNA-seq analysis |
@@ -3006,6 +3023,8 @@ Nature · 2025-12-03 · [DOI](https://doi.org/10.1038/s41586-025-09807-0) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| RANN | RANN 2.6.2 supplied six nearest neighbors from the x and y coordinates of each spatial spot. The authors excluded distances over 250 units before constructing an undirected graph with igraph. | Methods / Single-cell transcriptomics on human neutrophils / Neighbourhood analysis |
+| igraph | The authors used igraph 2.1.4 to connect immediate spatial grid neighbors, 2.1.1 for Louvain on a scran Jaccard graph from human lung cells, and an unspecified igraph edition to represent distance-weighted spatial neighborhoods. | Methods / Single-cell transcriptomics on human neutrophils / Analyses of PDAC and myocardial infarction (MI) models |
 | msigdbr | The authors retrieved human Hallmark and C8 gene sets with msigdbr 7.5.1, selecting adult lung cell-type signatures and excluding fetal profiles before AUCell scoring. | Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD |
 | BSgenome | BSgenome.Mmusculus.UCSC.mm10 supplied the reference for peak motif annotation and the chromVAR calculation of per-cell transcription-factor activity. | Methods / Data processing / Motif enrichment analysis |
 | StarDist | Invoked H&E and fluorescence StarDist models through bin2cell with 0.1 probability and NMS thresholds. A separate ImageJ plugin segmented DAPI in multiplexed imaging. | Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD |
@@ -3119,6 +3138,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06818-7) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| igraph | igraph 1.2.7 represented genes and regional cell types as separate vertex sets. The authors pruned edges with weight below 1.3 and selected core genes with unweighted degree greater than 18. | Methods / Brain preparation / Analyses of activity-dependent gene expression / ARG network |
 | CellBender | Used the reported CellBender v.3-alpha during brain-wide snRNA-seq preprocessing after intron-inclusive Cell Ranger alignment, described as removing cells contaminated with ambient RNA. | Methods / Brain preparation / Construction of the brain-wide snRNA-seq dataset / snRNA-seq reads pre-processing |
 | Cell Ranger | Demultiplexed and aligned brain-wide snRNA-seq against GRCm39.103 using CellRanger v5.0.1 with an additional include-introns setting. | Methods / Brain preparation / Construction of the brain-wide snRNA-seq dataset / snRNA-seq reads pre-processing |
 | Enrichr | Gene-set enrichment. | Methods / Brain preparation / Analyses of activity-dependent gene expression / Transcription factor enrichment |
@@ -3982,6 +4002,9 @@ Nature Genetics · 2025-11-24 · [DOI](https://doi.org/10.1038/s41588-025-02407-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| tidygraph | The figure notebook wraps the directed, vertex-attributed igraph in tidygraph::as_tbl_graph before ggraph draws the regulatory network. | Archived LAMs functional analysis notebook |
+| ggraph | ggraph 2.1.0 drew the final regulatory graph. The notebook requests an igraph Fruchterman–Reingold layout and maps regulatory importance onto edge width. | Methods / Computational analysis / Analysis of GRNs |
+| igraph | After upstream network inference, igraph 2.0.3 constructed the final directed regulator-to-target graph. The authors' notebook provides edge importance and vertex attributes before visualization. | Methods / Computational analysis / Analysis of GRNs |
 | AUCell | The human liver study used pyscenic aucell with default parameters within pySCENIC 0.12.1. It scored motif-pruned regulon activity per cell following sampling by broad cell type. It subsequently compared regulons and computed cell-type specificity. | Methods / Computational analysis / Analysis of GRNs |
 | cell2location | Spatial cell-type deconvolution. | Methods / Computational analysis / Spatial mapping of cell types in Visium ST using cell2location |
 | CellChat | Used CellChat2.1.2 ligand-receptor communication inference to supply unique interactions/flows for downstream FlowSig0.1.2 analysis. | Methods / Computational analysis / Identifying differentially flowing signal variables |
