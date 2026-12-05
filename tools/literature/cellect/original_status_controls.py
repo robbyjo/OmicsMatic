@@ -66,11 +66,20 @@ def main():
         specfile.write_text("gene,A\nX,0.2\nX,0.3\n")
         labels, warns = bridge.specificity(specfile)
         assert labels == ["A"] and len(warns) == 1
+    bridge.validate_labels(["CD40", "0", "B-2"])
+    invalid_labels = ["A B", "A/B", "A" + chr(92) + "B", "A" + chr(0) + "B", "A__B"]
+    for label in invalid_labels:
+        try:
+            bridge.validate_labels([label])
+        except ValueError:
+            continue
+        raise AssertionError("Unsafe source label accepted.")
     assert [item["status"] for item in states.values()] == expected
     assert [item["reported_annotations"] for item in states.values()] == [2,1,0]
     with args.out.open("x") as target:
         json.dump({"technical_only": True, "raw_original_fields_preserved": True,
-                   "duplicate_input_warning": True, "cases": states}, target, indent=2)
+                   "duplicate_input_warning": True, "valid_numeric_cell_type_labels_preserved": True,
+                   "invalid_label_controls_rejected":len(invalid_labels), "cases": states}, target, indent=2)
         target.write("\n")
 
 

@@ -1,6 +1,6 @@
 {
-  "jar_sha256": "bb558a9ce5b0767c97af16ab9308c499e69f04db9c594b643e412ac3d7f37913",
-  "jar_bytes": 248943479,
+  "jar_sha256": "063e2976adc0cc5758f80676c98c194506b18b9689354667a8b12d5108fe5baf",
+  "jar_bytes": 248943406,
   "scope": "Local offline Gradle compilation, targeted test suites and executable CLI validation",
   "passing_tests": {
     "org.jlinalg.cli.CellectCliTest": 7,
@@ -16,7 +16,7 @@
     "src/main/java/org/jlinalg/omics/CellectAnnotation.java": "11e53f15a081adaffd88f81a71f9f32d7cc2e25c5ac46ad593e70e84cd845d08",
     "src/test/java/org/jlinalg/cli/CellectCliTest.java": "30edb06e68c87434f80e0ab8d8b9626f6dbf10e929cddd60ca15792f94491b06",
     "src/test/java/org/jlinalg/omics/CellectAnnotationTest.java": "ed4329c1e9ab355eb27c37d42e1eab019dd843c658eae9892afdd76c88a032aa",
-    "src/main/resources/org/jlinalg/omics/cellect/workflow.py": "f78efda2abefff7f4f8e722f9ccc26aed3721e5c977c680d6639a984dd06cc54"
+    "src/main/resources/org/jlinalg/omics/cellect/workflow.py": "dc7a9defb2f377470f545e751fc0e79cf97aed95445dbac95cbdc06c190f8dc3"
   },
   "sha256_classes": {
     "org/jlinalg/cli/CellectCli.class": "544dee47f99d05900b360cc56e27148cb4eeed7f220c6c84267320e71dd235af",
@@ -32,7 +32,7 @@
     "org/jlinalg/omics/CellectAnnotation.class": "d4819658e2d967be775532b2f98ff1e40e03a69d7ca1e3c24020fb2f4ae04d97",
     "org/jlinalg/cli/JLinAlgCli.class": "03bddf5f97f75a96b9a8f47609245a7a0556fe054edf686c5caed4bc889ce404"
   },
-  "packaged_workflow_sha256": "f78efda2abefff7f4f8e722f9ccc26aed3721e5c977c680d6639a984dd06cc54",
+  "packaged_workflow_sha256": "dc7a9defb2f377470f545e751fc0e79cf97aed95445dbac95cbdc06c190f8dc3",
   "executable_jar_controls": {
     "native_ok": {
       "operation": "annotate",
@@ -73,5 +73,12 @@
     "changed": [
       "org/jlinalg/cli/CellectGeneMap.class"
     ]
+  },
+  "label_validation_fix": {
+    "preceding_jar_sha256": "bb558a9ce5b0767c97af16ab9308c499e69f04db9c594b643e412ac3d7f37913",
+    "java_classes_unchanged": 12,
+    "changed_resource": "org/jlinalg/omics/cellect/workflow.py",
+    "scope": "The same cell-type label check now applies to annotation and stored LD-score reuse, including labels containing digit zero.",
+    "six_executable_controls_and_two_help_entries_rerun": true
   }
 }

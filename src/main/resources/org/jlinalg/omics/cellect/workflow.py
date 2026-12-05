@@ -73,9 +73,7 @@ def specificity(path):
         if len(header)<2 or header[0]!="gene" or len(set(header))!=len(header):
             raise ValueError("Supply a CELLECT CSV headed gene plus unique cell-type names.")
         labels=header[1:]
-        for name in labels:
-            if not name or any(c.isspace() for c in name) or "__" in name or any(c in name for c in "/\\\0\r\n\t"):
-                raise ValueError("Original filename-derived cell types must be unique safe labels without '__', slashes or control characters.")
+        validate_labels(labels)
         genes=set()
         duplicates=0
         for row in reader:
@@ -103,7 +101,8 @@ def validate_labels(labels):
     if not isinstance(labels, list) or not labels or len(set(labels)) != len(labels):
         raise ValueError("Expected nonempty unique cell-type labels.")
     for label in labels:
-        if not isinstance(label, str) or not label or "__" in label or any(c.isspace() or c in "/\\\\\\0" for c in label):
+        if (not isinstance(label, str) or not label or "__" in label or "/" in label or
+                chr(92) in label or chr(0) in label or any(c.isspace() for c in label)):
             raise ValueError("Use cell-type labels without whitespace, slashes, NUL or '__'.")
 
 
