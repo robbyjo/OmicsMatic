@@ -31,11 +31,24 @@ rdata <- function(path) {
 source_env <- new.env(parent=globalenv())
 eval(parse(text=rawToChar(payload[[files[1]]])), envir=source_env)
 roll <- rdata(files[4])
-benchmark <- function(map) {
+write_tsv <- function(data, path) {
+    fields <- lapply(data, function(x) enc2utf8(as.character(x)))
+    if (any(vapply(fields, function(x) anyNA(x) || any(grepl("[\t\r\n]", x)), logical(1)))) {
+        stop("A field cannot be represented in plain UTF-8 TSV: ", basename(path))
+    }
+    out <- file(path, open="wb")
+    on.exit(close(out))
+    write.table(as.data.frame(fields, stringsAsFactors=FALSE), file=out, sep="\t", eol="\n",
+                row.names=FALSE, col.names=TRUE, quote=FALSE)
+}
+benchmark <- function(map, vocabulary, export_dir=NULL) {
     inputs <- distinct(map, vocabulary_id, code)
     inputs$input_row <- seq_len(nrow(inputs))
     unmapped <- bind_rows(inputs, data.frame(vocabulary_id="UnmappedVocabulary", code="not-a-diagnosis-code",
                                              input_row=nrow(inputs)+1L))
+    if (!is.null(export_dir)) {
+        write_tsv(unmapped, file.path(export_dir, "inputs", paste0(vocabulary, ".tsv")))
+    }
     run <- function(do_roll, dedup) {
         selected_rollup <- if (do_roll) roll else NULL
         from_authors <- suppressWarnings(source_env$mapCodesToPhecodes(unmapped, map, selected_rollup, make.distinct=dedup))
@@ -55,6 +68,12 @@ benchmark <- function(map) {
         stopifnot(identical(as.integer(from_authors$input_row),reference$input_row),
                   identical(as.character(from_authors$phecode),reference$phecode),
                   !any(from_authors$input_row==nrow(unmapped)))
+        if (!is.null(export_dir)) {
+            expansion <- if (do_roll) "rollup" else "direct"
+            duplicates <- if (dedup) "distinct" else "with_multiplicity"
+            name <- paste0(vocabulary, "-", expansion, "_", duplicates, ".tsv")
+            write_tsv(from_authors[, c("input_row", "phecode")], file.path(export_dir, "expected", name))
+        }
         canonical <- paste0(paste0(reference$input_row,"\t",reference$phecode,"\n"),collapse="")
         list(output_rows=nrow(reference), distinct_phecodes=length(unique(reference$phecode)),
              ordered_input_row_phecode_sha256=sha(charToRaw(canonical)))
@@ -64,9 +83,43 @@ benchmark <- function(map) {
          results=list(direct_distinct=run(FALSE,TRUE),direct_with_multiplicity=run(FALSE,FALSE),
                       rollup_distinct=run(TRUE,TRUE),rollup_with_multiplicity=run(TRUE,FALSE)))
 }
-snapshot <- list(release="0.99.6", commit=ref, source_files=lapply(payload,function(b) list(bytes=length(b),sha256=sha(b))),
-                 rollup_rows=nrow(roll), cases=list(clinical_modification=benchmark(rdata(files[2])),
-                                                   international_icd10=benchmark(rdata(files[3]))),
-                 r_version=as.character(getRversion()), dplyr=as.character(packageVersion("dplyr")),
-                 scope="Reference-code mapping and roll-up only. No participant records or association tests are included.")
-cat(toJSON(snapshot,auto_unbox=TRUE,pretty=TRUE),"\n")
+main <- function(args) {
+    export_dir <- NULL
+    if (length(args)) {
+        if (length(args)!=2L || args[1L]!="--export" || !nzchar(args[2L])) stop("Usage: reference_mapping.R [--export NEW_DIR]")
+        destination <- args[2L]
+        if (file.exists(destination) || !dir.exists(dirname(destination))) stop("Export requires a new path in an existing parent")
+        export_dir <- tempfile(pattern=".phewas-export-", tmpdir=dirname(destination))
+        if (!dir.create(export_dir, mode="0700")) stop("Cannot create temporary export directory")
+        on.exit(unlink(export_dir, recursive=TRUE))
+        if (!dir.create(file.path(export_dir, "inputs")) || !dir.create(file.path(export_dir, "expected"))) {
+            stop("Cannot create export subdirectories")
+        }
+    }
+    clinical <- rdata(files[2])
+    international <- rdata(files[3])
+    snapshot <- list(release="0.99.6", commit=ref, source_files=lapply(payload,function(b) list(bytes=length(b),sha256=sha(b))),
+                     rollup_rows=nrow(roll), cases=list(clinical_modification=benchmark(clinical, "clinical", export_dir),
+                                                       international_icd10=benchmark(international, "international", export_dir)),
+                     r_version=as.character(getRversion()), dplyr=as.character(packageVersion("dplyr")),
+                     scope="Reference-code mapping and roll-up only. No participant records or association tests are included.")
+    if (!is.null(export_dir)) {
+        maps <- list("phecode_map.tsv"=clinical, "phecode_map_icd10.tsv"=international, "phecode_rollup_map.tsv"=roll)
+        columns <- list(c("vocabulary_id", "code", "phecode"), c("vocabulary_id", "code", "phecode"),
+                        c("code", "phecode_unrolled"))
+        exported <- vector("list", length(maps))
+        names(exported) <- names(maps)
+        for (i in seq_along(maps)) {
+            path <- file.path(export_dir, names(maps)[i])
+            if (!setequal(names(maps[[i]]), columns[[i]])) stop("Unexpected released map columns")
+            write_tsv(maps[[i]][, columns[[i]]], path)
+            exported[[i]] <- list(rows=nrow(maps[[i]]), bytes=unname(file.size(path)),
+                                  sha256=digest::digest(file=path, algo="sha256", serialize=FALSE))
+        }
+        manifest <- list(release=snapshot$release, commit=ref, tables=exported)
+        writeLines(toJSON(manifest, auto_unbox=TRUE, pretty=TRUE), file.path(export_dir, "reference-export.json"))
+        if (file.exists(destination) || !file.rename(export_dir, destination)) stop("Could not publish new export directory")
+    }
+    cat(toJSON(snapshot,auto_unbox=TRUE,pretty=TRUE),"\n")
+}
+main(commandArgs(trailingOnly=TRUE))

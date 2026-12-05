@@ -1,0 +1,61 @@
+{
+  "jar_sha256": "642b1537a9a7268c0f8a864dda60188c9952b2f42d62dc1222ea65ee4629f845",
+  "jar_bytes": 248957050,
+  "passing_tests": {
+    "org.jlinalg.cli.PhewasMapCliTest": 7
+  },
+  "failures": 0,
+  "skipped": 0,
+  "sha256_sources": {
+    "src/main/java/org/jlinalg/cli/PhewasMapCli.java": "ca32527fb6b99f04e41d847c97ae288b4190597ff86204a577aecfd087852f2e",
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "4a42b30bdcdcc5ff4494f22db11f6b6a7bf146c8eaf935a55122810a918f557e",
+    "src/test/java/org/jlinalg/cli/PhewasMapCliTest.java": "f9ee8c91e57d2b53072c1becbd09f58e20463c84828b843aa0d50775a83449ad"
+  },
+  "sha256_classes": {
+    "org/jlinalg/cli/JLinAlgCli.class": "a41dfa26a6b462984f5b2ef045cbd4597bb86780a1c82fbd41248487fd17d1f9",
+    "org/jlinalg/cli/PhewasMapCli$Counts.class": "7f37fac8a4a2b2e4f4fa885a7de4dfe0133d041bf1a07f4d6921626158b50239",
+    "org/jlinalg/cli/PhewasMapCli$Diagnosis.class": "d2274732fb62fa97f3acedff5788aaf94e68e57a1fc24719620c0d5b72ba8b8d",
+    "org/jlinalg/cli/PhewasMapCli$Missing.class": "61ced846a38c4adb5d4449c118b60513746d5c3a17fe8bf5547a1e17d7ea9b23",
+    "org/jlinalg/cli/PhewasMapCli.class": "75265a65572d137ed21b3b052d636ad463f60b9701dfa0f42abf8b50bd4e4e77"
+  },
+  "executable_jar_controls": [
+    {
+      "case": "distinct",
+      "exit_code": 0,
+      "action_or_notice": "unmapped.tsv"
+    },
+    {
+      "case": "multiplicity",
+      "exit_code": 0,
+      "action_or_notice": "unmapped.tsv"
+    },
+    {
+      "case": "missing",
+      "exit_code": 3,
+      "action_or_notice": "Restore"
+    },
+    {
+      "case": "bad_width",
+      "exit_code": 2,
+      "action_or_notice": "field count"
+    },
+    {
+      "case": "bad_reference",
+      "exit_code": 2,
+      "action_or_notice": "checksum"
+    },
+    {
+      "case": "settings",
+      "exit_code": 2,
+      "action_or_notice": "--vocabulary"
+    },
+    {
+      "case": "existing_output",
+      "exit_code": 2,
+      "action_or_notice": "Original output unchanged"
+    }
+  ],
+  "top_level_family_and_operation_help_checked": true,
+  "scope": "Local offline Gradle compilation and targeted tests, executable CLI checks with literal codes, correct output, warnings, invalid inputs and skipped missing files.",
+  "tested_final_sources_with_test_cache_bypassed": true
+}

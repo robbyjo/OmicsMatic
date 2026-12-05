@@ -1,0 +1,156 @@
+{
+  "release": "0.99.6",
+  "commit": "e6a726dd4c5a5a3365e484254aa9fadfcb24c001",
+  "jar_sha256": "642b1537a9a7268c0f8a864dda60188c9952b2f42d62dc1222ea65ee4629f845",
+  "upstream_function_sha256": "d3722f3aa732c91fdf810cd58fad4d2927e343b976bc4721b45e3cd4e4413f78",
+  "source_references": [
+    {
+      "file": "data/phecode_map.rda",
+      "generation": "1796494473302049",
+      "sha256": "53bb50e57a154a834a7862163ffacd754bc956f65df0efd5fb70d1d1d183ab15"
+    },
+    {
+      "file": "data/phecode_map_icd10.rda",
+      "generation": "1796494468470835",
+      "sha256": "f59376537ac3ff6a98f72a71bd68a41407d90d48395190c0cf8f0bb044317c61"
+    },
+    {
+      "file": "data/phecode_rollup_map.rda",
+      "generation": "1796494474120240",
+      "sha256": "bc2ca5b2c624b71b25839597e9c470456e26c6f3c91e32164e9c7005b326bf7b"
+    }
+  ],
+  "exported_tables": {
+    "phecode_map.tsv": {
+      "rows": 84532,
+      "bytes": 1743851,
+      "sha256": "a472a37371719bb67052387395e485899601de7cd40bb0f36787f7c6dfb081f6"
+    },
+    "phecode_map_icd10.tsv": {
+      "rows": 9505,
+      "bytes": 159629,
+      "sha256": "0dd5b9ec52983d5e19a9fd4cf84e0ba25d0a3a2411fec7aea8c39ca9e0392f1b"
+    },
+    "phecode_rollup_map.tsv": {
+      "rows": 3319,
+      "bytes": 36237,
+      "sha256": "b685cc40e41da76ca926bc72e5c378678497ae22150c6dea29e57028a79f7a72"
+    }
+  },
+  "original_R": "4.6.2",
+  "dplyr": "1.2.1",
+  "cases": {
+    "clinical_modification": {
+      "direct_distinct": {
+        "output_rows": 84532,
+        "distinct_phecodes": 1860,
+        "ordered_input_row_phecode_sha256": "9990285695d1898b8e270756c7d7df2f20a97d37dc99a2ef99a44ed8758b1745",
+        "ordered_output_equal": true,
+        "unmapped_rows": 1,
+        "unmapped_counts_equal": true,
+        "unmatched_rollup_mappings": 0,
+        "empty_phecodes_in_output": 0,
+        "warnings_verified": true
+      },
+      "direct_with_multiplicity": {
+        "output_rows": 84532,
+        "distinct_phecodes": 1860,
+        "ordered_input_row_phecode_sha256": "9990285695d1898b8e270756c7d7df2f20a97d37dc99a2ef99a44ed8758b1745",
+        "ordered_output_equal": true,
+        "unmapped_rows": 1,
+        "unmapped_counts_equal": true,
+        "unmatched_rollup_mappings": 0,
+        "empty_phecodes_in_output": 0,
+        "warnings_verified": true
+      },
+      "rollup_distinct": {
+        "output_rows": 114790,
+        "distinct_phecodes": 1860,
+        "ordered_input_row_phecode_sha256": "29ca23181c759707021f525b41a8d7ded154ccdc450f60db3d38be8c9569b16a",
+        "ordered_output_equal": true,
+        "unmapped_rows": 1,
+        "unmapped_counts_equal": true,
+        "unmatched_rollup_mappings": 0,
+        "empty_phecodes_in_output": 0,
+        "warnings_verified": true
+      },
+      "rollup_with_multiplicity": {
+        "output_rows": 132448,
+        "distinct_phecodes": 1860,
+        "ordered_input_row_phecode_sha256": "686d16c8033dec893d9b82f95a75887e0de683ff3e18016d58966a9bf088c9d2",
+        "ordered_output_equal": true,
+        "unmapped_rows": 1,
+        "unmapped_counts_equal": true,
+        "unmatched_rollup_mappings": 0,
+        "empty_phecodes_in_output": 0,
+        "warnings_verified": true
+      }
+    },
+    "international_icd10": {
+      "direct_distinct": {
+        "output_rows": 9505,
+        "distinct_phecodes": 1571,
+        "ordered_input_row_phecode_sha256": "d0ba8cbe816bdc25033c791ec49379a95c2a8938ed59df06f61c9c4fd23e3c40",
+        "ordered_output_equal": true,
+        "unmapped_rows": 1,
+        "unmapped_counts_equal": true,
+        "unmatched_rollup_mappings": 0,
+        "empty_phecodes_in_output": 139,
+        "warnings_verified": true
+      },
+      "direct_with_multiplicity": {
+        "output_rows": 9505,
+        "distinct_phecodes": 1571,
+        "ordered_input_row_phecode_sha256": "d0ba8cbe816bdc25033c791ec49379a95c2a8938ed59df06f61c9c4fd23e3c40",
+        "ordered_output_equal": true,
+        "unmapped_rows": 1,
+        "unmapped_counts_equal": true,
+        "unmatched_rollup_mappings": 0,
+        "empty_phecodes_in_output": 139,
+        "warnings_verified": true
+      },
+      "rollup_distinct": {
+        "output_rows": 14246,
+        "distinct_phecodes": 1643,
+        "ordered_input_row_phecode_sha256": "6518273316946917d28bfcda23cbec5f36a21c91c5ee0d4a354a9aa858d28580",
+        "ordered_output_equal": true,
+        "unmapped_rows": 1,
+        "unmapped_counts_equal": true,
+        "unmatched_rollup_mappings": 139,
+        "empty_phecodes_in_output": 0,
+        "warnings_verified": true
+      },
+      "rollup_with_multiplicity": {
+        "output_rows": 15700,
+        "distinct_phecodes": 1643,
+        "ordered_input_row_phecode_sha256": "0069f55baca0a50074fe7c712d332a5e6a165719ea8afb98b8659637226206c6",
+        "ordered_output_equal": true,
+        "unmapped_rows": 1,
+        "unmapped_counts_equal": true,
+        "unmatched_rollup_mappings": 139,
+        "empty_phecodes_in_output": 0,
+        "warnings_verified": true
+      }
+    }
+  },
+  "hierarchy_coverage": {
+    "clinical_modification": {
+      "mapped_input_rows_before_rollup": 81815,
+      "mapped_input_rows_after_rollup": 81815,
+      "input_codes_with_empty_direct_phecode": 0,
+      "input_codes_losing_all_output": 0,
+      "input_codes_with_empty_direct_phecode_retaining_another_target": 0,
+      "sentinel_unmapped_input_rows": 1
+    },
+    "international_icd10": {
+      "mapped_input_rows_before_rollup": 9165,
+      "mapped_input_rows_after_rollup": 9060,
+      "input_codes_with_empty_direct_phecode": 139,
+      "input_codes_losing_all_output": 105,
+      "input_codes_with_empty_direct_phecode_retaining_another_target": 34,
+      "sentinel_unmapped_input_rows": 1
+    }
+  },
+  "all_eight_original_ordered_outputs_equal": true,
+  "scope": "All distinct released diagnosis codes and a deliberately unmapped code. No participant records."
+}

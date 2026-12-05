@@ -4,10 +4,10 @@ Four catalog papers used the PheWAS R package. Code translation is the shared op
 
 | Paper | Reported use | Inputs needed to repeat the study |
 |---|---|---|
-| [P090](https://doi.org/10.1038/s41588-024-01952-y) | The authors mapped UK Biobank diagnoses to phecodes and fit covariate-adjusted logistic models for polygenic scores. | The exact mapping snapshot, participant diagnoses, score and covariate definitions. The paper gives the date 2018-03-12. |
+| [P090](https://doi.org/10.1038/s41588-024-01952-y) | The authors mapped UK Biobank diagnoses to phecodes and fit covariate-adjusted logistic models for polygenic scores. | The exact mapping snapshot, participant diagnoses, score and covariate definitions. The paper reports Phecode Map 1.2 and dates the software to 2018-03-12. |
 | [P141](https://doi.org/10.1038/s41588-026-02705-9) | The authors mapped ICD-10 diagnoses to binary disease phenotypes for rare-variant analyses. | The original ICD vocabulary, data release and case definitions. |
 | [P147](https://doi.org/10.1038/s41588-025-02370-4) | The authors used PheCode Map 1.2 to generate 1,866 binary eMERGE-III phenotypes. | The exact ICD-9 and ICD-10 vocabulary labels, map release and participant records. The reported 1.2 identifies the map. |
-| [P235](https://doi.org/10.1016/j.ajhg.2024.06.007) | The authors mapped diagnosis codes, aggregated duplicate EHR observations and tested mucin genotypes against conditions. | The aggregation rule, event/time axis, genotype model, covariates and study diagnoses. |
+| [P235](https://doi.org/10.1016/j.ajhg.2024.06.007) | The authors report converting ICD-10 to ICD-9, aggregating repeated EHR observations and testing mucin genotypes against conditions. Their threshold was two related codes. | The aggregation rule, event/time axis, genotype model, covariates and study diagnoses. |
 
 ## What the reference check establishes
 
@@ -36,4 +36,4 @@ PHEWAS_SOURCE_ROOT=phewas-0.99.6-source Rscript tools/literature/phewas_r/refere
 
 The latest main-branch commit dated on or before 2018-03-12 identifies release 0.12-1 and gives 2018-03-09 in DESCRIPTION. Its distributed data use the earlier `phemap` format. The next recorded DESCRIPTION change on that branch was in May 2018. Recover the authors’ exact snapshot before claiming an exact P090 rerun. [March source](https://github.com/PheWAS/PheWAS/tree/00d9520cb07adc3f0b7733d2df6d7cfd60e57ea3) · [Next release-metadata change](https://github.com/PheWAS/PheWAS/commit/2fa801f4537a57f95e4d854b43ba2ef17d8c80eb)
 
-The public reference comparison supplies a target for native Java code translation. Phenotype construction additionally requires the minimum count, time-index aggregation, control exclusions, sex restrictions and population denominator. Association testing requires a declared outcome, covariates and genotype model. The four participant-level study analyses remain pending. [Original phenotype construction](https://github.com/PheWAS/PheWAS/blob/e6a726dd4c5a5a3365e484254aa9fadfcb24c001/R/createPhenotypes.R)
+The native Java command implements this release’s diagnosis-to-phecode mapping and hierarchy expansion. [Command and reference restoration](WORKFLOW.md) Phenotype construction additionally requires the minimum count, time-index aggregation, control exclusions, sex restrictions and population denominator. Association testing requires a declared outcome, covariates and genotype model. The four participant-level study analyses remain pending. [Original phenotype construction](https://github.com/PheWAS/PheWAS/blob/e6a726dd4c5a5a3365e484254aa9fadfcb24c001/R/createPhenotypes.R)
