@@ -311,6 +311,8 @@ public final class JLinAlgCli {
             return SequenceToolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("sequence-tools"))
             return SequenceUtilsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("lava"))
+            return LavaCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("ecaviar"))
             return EcaviarCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("finemap"))
@@ -781,6 +783,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar verkko --help
               java -jar omicsmatic-<version>.jar syri --help
               java -jar omicsmatic-<version>.jar stardist --help
+              java -jar omicsmatic-<version>.jar lava --help
               java -jar omicsmatic-<version>.jar ecaviar --help
               java -jar omicsmatic-<version>.jar finemap --help
               java -jar omicsmatic-<version>.jar bin2cell --help

@@ -1,0 +1,236 @@
+{
+  "tool": "LAVA",
+  "version": "0.1.0",
+  "commit": "6f993a3ca3a3708e6237bd2835449282ee65b901",
+  "jar_sha256": "6b855d56e3b4b3d460c70f56f065b232111d6b97878102767bf114684fe21ed5",
+  "wrapper_sha256": "9f4490f9588edc5076f8a362be3c4cb00fddffaa3b9255e19722046dd7f6a13f",
+  "r_seed": 42,
+  "reference_sha256": "8e37849fa52dce8268fd6cac809299c6b3246520310c025d6cc3183a64e9e37a",
+  "direct_vignette_receipt_sha256": "9894c951a5a237cca5f2651ccbfb8b57eb2b3a85c9b431d87ae5290e8f40b7b9",
+  "thread_counts": {
+    "OMP": 1,
+    "OPENBLAS": 1,
+    "MKL": 1
+  },
+  "modes": {
+    "all": {
+      "arguments": [
+        "java",
+        "-XX:ActiveProcessorCount=1",
+        "-Xmx512m",
+        "-jar",
+        "/tmp/omicsmatic-lava-qualification/lava-adapter.jar",
+        "lava",
+        "--input-info",
+        "vignettes/data/input.info.txt",
+        "--ref-prefix",
+        "vignettes/data/g1000_test",
+        "--sample-overlap",
+        "vignettes/data/sample.overlap.txt",
+        "--loci",
+        "/tmp/omicsmatic-lava-qualification/selected.loci",
+        "--phenotypes",
+        "depression,neuro,bmi",
+        "--mode",
+        "all",
+        "--seed",
+        "42",
+        "--adaptive",
+        "default",
+        "--rscript",
+        "/home/joehanesr/.local/opt/omicsmatic/lava/0.1.0/bin/Rscript",
+        "--out",
+        "/tmp/omicsmatic-lava-qualification/packaged-all"
+      ],
+      "status_rows": 2,
+      "status_counts": {
+        "completed": 2
+      },
+      "tables": {
+        "univariate": {
+          "rows": 6,
+          "columns": [
+            "locus",
+            "chr",
+            "start",
+            "stop",
+            "n.snps",
+            "n.pcs",
+            "phen",
+            "h2.obs",
+            "p"
+          ],
+          "elements_compared": 54,
+          "missing_elements": 0,
+          "direct_sha256": "460198aba8948fc685d5148059899c17e0fe7db6649cc93ff4d96ad172e84a9e",
+          "packaged_sha256": "460198aba8948fc685d5148059899c17e0fe7db6649cc93ff4d96ad172e84a9e",
+          "byte_identical": true
+        },
+        "bivariate": {
+          "rows": 6,
+          "columns": [
+            "locus",
+            "chr",
+            "start",
+            "stop",
+            "n.snps",
+            "n.pcs",
+            "phen1",
+            "phen2",
+            "rho",
+            "rho.lower",
+            "rho.upper",
+            "r2",
+            "r2.lower",
+            "r2.upper",
+            "p"
+          ],
+          "elements_compared": 90,
+          "missing_elements": 0,
+          "direct_sha256": "6c6fa8d2ac0a3d2f0c6886f2a7499d9ca2c819e96ae2a21ff7c04d5f7fafe2ce",
+          "packaged_sha256": "6c6fa8d2ac0a3d2f0c6886f2a7499d9ca2c819e96ae2a21ff7c04d5f7fafe2ce",
+          "byte_identical": true
+        }
+      }
+    },
+    "screened": {
+      "arguments": [
+        "java",
+        "-XX:ActiveProcessorCount=1",
+        "-Xmx512m",
+        "-jar",
+        "/tmp/omicsmatic-lava-qualification/lava-adapter.jar",
+        "lava",
+        "--input-info",
+        "vignettes/data/input.info.txt",
+        "--ref-prefix",
+        "vignettes/data/g1000_test",
+        "--sample-overlap",
+        "vignettes/data/sample.overlap.txt",
+        "--loci",
+        "/tmp/omicsmatic-lava-qualification/selected.loci",
+        "--phenotypes",
+        "depression,neuro,bmi",
+        "--mode",
+        "screened",
+        "--seed",
+        "42",
+        "--adaptive",
+        "default",
+        "--rscript",
+        "/home/joehanesr/.local/opt/omicsmatic/lava/0.1.0/bin/Rscript",
+        "--out",
+        "/tmp/omicsmatic-lava-qualification/packaged-screened",
+        "--univ-threshold",
+        "1e-8"
+      ],
+      "status_rows": 2,
+      "status_counts": {
+        "no-bivariate-pairs": 1,
+        "completed": 1
+      },
+      "tables": {
+        "univariate": {
+          "rows": 6,
+          "columns": [
+            "locus",
+            "chr",
+            "start",
+            "stop",
+            "n.snps",
+            "n.pcs",
+            "phen",
+            "h2.obs",
+            "p"
+          ],
+          "elements_compared": 54,
+          "missing_elements": 0,
+          "direct_sha256": "460198aba8948fc685d5148059899c17e0fe7db6649cc93ff4d96ad172e84a9e",
+          "packaged_sha256": "460198aba8948fc685d5148059899c17e0fe7db6649cc93ff4d96ad172e84a9e",
+          "byte_identical": true
+        },
+        "bivariate": {
+          "rows": 1,
+          "columns": [
+            "locus",
+            "chr",
+            "start",
+            "stop",
+            "n.snps",
+            "n.pcs",
+            "phen1",
+            "phen2",
+            "rho",
+            "rho.lower",
+            "rho.upper",
+            "r2",
+            "r2.lower",
+            "r2.upper",
+            "p"
+          ],
+          "elements_compared": 15,
+          "missing_elements": 0,
+          "direct_sha256": "12ab7dfd0125abc269e5bcfe9e751d48c7baccdadffeb3c115ce6f05f2df5071",
+          "packaged_sha256": "12ab7dfd0125abc269e5bcfe9e751d48c7baccdadffeb3c115ce6f05f2df5071",
+          "byte_identical": true
+        }
+      }
+    },
+    "univariate": {
+      "arguments": [
+        "java",
+        "-XX:ActiveProcessorCount=1",
+        "-Xmx512m",
+        "-jar",
+        "/tmp/omicsmatic-lava-qualification/lava-adapter.jar",
+        "lava",
+        "--input-info",
+        "vignettes/data/input.info.txt",
+        "--ref-prefix",
+        "vignettes/data/g1000_test",
+        "--sample-overlap",
+        "vignettes/data/sample.overlap.txt",
+        "--loci",
+        "/tmp/omicsmatic-lava-qualification/selected.loci",
+        "--phenotypes",
+        "depression,neuro,bmi",
+        "--mode",
+        "univariate",
+        "--seed",
+        "42",
+        "--adaptive",
+        "default",
+        "--rscript",
+        "/home/joehanesr/.local/opt/omicsmatic/lava/0.1.0/bin/Rscript",
+        "--out",
+        "/tmp/omicsmatic-lava-qualification/packaged-univariate"
+      ],
+      "status_rows": 2,
+      "status_counts": {
+        "completed": 2
+      },
+      "tables": {
+        "univariate": {
+          "rows": 6,
+          "columns": [
+            "locus",
+            "chr",
+            "start",
+            "stop",
+            "n.snps",
+            "n.pcs",
+            "phen",
+            "h2.obs",
+            "p"
+          ],
+          "elements_compared": 54,
+          "missing_elements": 0,
+          "direct_sha256": "460198aba8948fc685d5148059899c17e0fe7db6649cc93ff4d96ad172e84a9e",
+          "packaged_sha256": "460198aba8948fc685d5148059899c17e0fe7db6649cc93ff4d96ad172e84a9e",
+          "byte_identical": true
+        }
+      }
+    }
+  },
+  "source_controls": "Release loci 100 and 266; actual summary statistics for depression, neuroticism and BMI; original PLINK LD reference and sample-overlap matrix."
+}
