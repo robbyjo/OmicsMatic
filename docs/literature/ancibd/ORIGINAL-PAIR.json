@@ -1,0 +1,58 @@
+{
+  "original_release": "0.5",
+  "source_archive_sha256": "3a28d083197f39b2179c4cfeac5701958119778d756e4140ae6b281501ec281f",
+  "source_release_commit": "78787ce133de03f47cc32ebb2d853d2d0bf3f050",
+  "license": "GPLv3",
+  "upstream_unit_test": "https://github.com/hringbauer/ancIBD/blob/78787ce133de03f47cc32ebb2d853d2d0bf3f050/notebook/tests/unit_tests.ipynb",
+  "packaged_jar_sha256": "51ea28b5e1ebc807fa1b70a57eee789490bd2f39e0f34baf3688780a4ff9ead9",
+  "cases": {
+    "chromosome3_release_test": {
+      "original_and_packaged_bytes_identical": true,
+      "nonempty_original": true,
+      "original_columns_checked": [
+        "Start",
+        "End",
+        "StartM",
+        "EndM",
+        "length",
+        "lengthM",
+        "ch",
+        "iid1",
+        "iid2"
+      ],
+      "explicit_af_dataset": "variants/AF_ALL",
+      "minimum_cm": 6,
+      "adapter_exit": 0,
+      "release_numerical_assertion_passed": true
+    },
+    "chromosome20_author_hdf5": {
+      "original_and_packaged_bytes_identical": true,
+      "nonempty_original": true,
+      "original_columns_checked": [
+        "Start",
+        "End",
+        "StartM",
+        "EndM",
+        "length",
+        "lengthM",
+        "ch",
+        "iid1",
+        "iid2"
+      ],
+      "explicit_af_dataset": "variants/AF_ALL",
+      "minimum_cm": 8,
+      "adapter_exit": 0
+    },
+    "missing_iid": {
+      "exit": 2,
+      "results_absent": true,
+      "warning_present": true
+    },
+    "missing_af": {
+      "exit": 2,
+      "results_absent": true,
+      "warning_present": true
+    }
+  },
+  "comparison": "Exact TSV bytes, including row order and all nine release columns. The chromosome 3 check independently applies the published lengthM assertion. The controls qualify one-autosome ordered-pair inference."
+}
