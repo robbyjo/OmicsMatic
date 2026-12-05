@@ -1,3 +1,17 @@
+# CELLECT cell-type prioritization from GWAS
+
+250 papers · 546 named tools · 288 validated families (65 native, 223 upstream) · 2,924 of 2,924 observations reviewed · 0 pending · 237 missing labels.
+
+Java maps gene identifiers and assigns cell-type specificity and the all-genes control to reference variants. CELLECT 1.3.0 and its pinned LDSC fork compute LD scores and fit stratified LD-score regressions. The WHRadjBMI comparison covers three deposited P192 adipose cohorts.
+
+**Warnings and required actions**
+
+For Table S1 comparisons, use the documented cohort labels and the 108-test correction. The CRYO donor selection and some CRYO and RYSA historical labels remain unresolved. MASLD requires the original genome-wide statistics and phenotype definition. T2D requires the original Pan-UK Biobank phenotype key, release and ancestry column.
+
+[Command and comparison results](../../literature/cellect/WORKFLOW.md)
+
+---
+
 # Software roles across the 250-paper catalog
 
 250 papers · 546 named tools · 287 validated families (64 native, 223 upstream) · 2,924 of 2,924 paper–tool uses reviewed · 0 pending · 238 missing labels.

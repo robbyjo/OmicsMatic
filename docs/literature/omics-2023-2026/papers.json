@@ -84026,9 +84026,9 @@
         "evidence_paragraph_sha256": "26ca585f2df38c3b1a44850bc99969be9ae6ac5d275af9582e4a5081fd5dc2bc",
         "use_summary": "CELLECT 1.3.0 used adipose cell-type specificity profiles and GWAS summary statistics for WHRadjBMI, MASLD and type 2 diabetes to estimate cell-type enrichments across three Finnish cohorts.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568758/ (section: Methods / Prioritizing adipose cell types based on enriched heritability of abdominal obesity)",
-        "implementation_scope_note": "Original CELLECT annotation construction and stratified LD-score regression still require qualification. Table S1 supplies the observed cell-type estimates and standard errors.",
+        "implementation_scope_note": "Java maps gene identifiers and assigns cell-type specificity and the all-genes control to reference variants. CELLECT 1.3.0 and its pinned LDSC fork compute LD scores and fit stratified LD-score regressions. The WHRadjBMI comparison covers three deposited P192 adipose cohorts.",
         "source_role_qualification": {
-          "record": "docs/literature/isotwas/SOURCE-ROLES.json",
+          "record": "docs/literature/cellect/SOURCE-ROLES.json",
           "attribution": "study methods"
         },
         "evidence_source_kind": "primary-jats",
@@ -84036,7 +84036,8 @@
         "version_evidence": {
           "source": "Methods paragraph 22",
           "locator": "https://github.com/perslab/CELLECT/tree/01fbc33df0be0ea2d2a7ca04f5ce470a6de33931"
-        }
+        },
+        "current_implementation_qualification": "docs/literature/cellect/BUILD.json"
       },
       {
         "tool_id": "cellex",

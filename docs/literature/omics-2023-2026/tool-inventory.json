@@ -39808,20 +39808,34 @@
     "name": "CELLECT",
     "pattern": "(?<![A-Za-z0-9_])(?:CELLECT)(?![A-Za-z0-9_])",
     "role": "Cell-type enrichment of GWAS",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Original CELLECT annotation construction and stratified LD-score regression still require qualification. Table S1 supplies the observed cell-type estimates and standard errors.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/omics/CellectAnnotation.java",
+    "coverage_note": "Java maps gene identifiers and assigns cell-type specificity and the all-genes control to reference variants. CELLECT 1.3.0 and its pinned LDSC fork compute LD scores and fit stratified LD-score regressions. The WHRadjBMI comparison covers three deposited P192 adipose cohorts.",
     "paper_count": 1,
     "papers": [
       "P192"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Original CELLECT annotation construction and stratified LD-score regression still require qualification. Table S1 supplies the observed cell-type estimates and standard errors.",
-    "validation_note": "Original CELLECT annotation construction and stratified LD-score regression still require qualification. Table S1 supplies the observed cell-type estimates and standard errors.",
-    "source_role_qualification": "docs/literature/isotwas/SOURCE-ROLES.json",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/omics/CellectAnnotation.java",
+    "implementation_scope": "Java maps gene identifiers and assigns cell-type specificity and the all-genes control to reference variants. CELLECT 1.3.0 and its pinned LDSC fork compute LD scores and fit stratified LD-score regressions. The WHRadjBMI comparison covers three deposited P192 adipose cohorts.",
+    "validation_note": "Check the published study comparison and documented unresolved inputs.",
+    "source_role_qualification": "docs/literature/cellect/SOURCE-ROLES.json",
     "source_roles_reviewed": 1,
-    "current_documentation": "docs/literature/isotwas/STUDY-ROLES.md"
+    "current_documentation": "docs/literature/cellect/WORKFLOW.md",
+    "current_qualification": "docs/literature/cellect/NATIVE-GENOME.json",
+    "original_component_qualification": "docs/literature/cellect/ORIGINAL-PACKAGED.json",
+    "study_qualification": "docs/literature/cellect/P192-QUALIFICATION.json",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0,
+    "original_component_family_credit": 0,
+    "original_component_commands": [
+      "cellect annotate --backend original",
+      "cellect ld-scores",
+      "cellect prioritize"
+    ]
   },
   {
     "id": "cellex",

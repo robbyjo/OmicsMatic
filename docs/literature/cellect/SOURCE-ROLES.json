@@ -1,0 +1,65 @@
+{
+  "checked_papers": 250,
+  "jar_sha256": "063e2976adc0cc5758f80676c98c194506b18b9689354667a8b12d5108fe5baf",
+  "roles": {
+    "P192": {
+      "pmcid": "PMC11568758",
+      "doi": "10.1016/j.ajhg.2024.10.001",
+      "xml_sha256": "6d8f96c90682633e9bbb02269e6cf2d94690dfe31e6f72d9c68770825e1ef658",
+      "review_disposition": "direct",
+      "named_paragraphs": [
+        {
+          "paragraph_index": 22,
+          "section": "Methods / Prioritizing adipose cell types based on enriched heritability of abdominal obesity",
+          "matched_text": "CELLECT",
+          "paragraph_sha256": "26ca585f2df38c3b1a44850bc99969be9ae6ac5d275af9582e4a5081fd5dc2bc"
+        },
+        {
+          "paragraph_index": 35,
+          "section": "Results / SAT adipocytes are enriched for abdominal obesity heritability",
+          "matched_text": "CELLECT",
+          "paragraph_sha256": "0ed868f21a4fb783110c499187b886cf707125a4a38d5e2106599bbfd4a54e2f"
+        },
+        {
+          "paragraph_index": 36,
+          "section": "Results / Identification of an abdominal obesity GWAS missense variant within a unique adipocyte marker gene",
+          "matched_text": "CELLECT",
+          "paragraph_sha256": "e95044d6620c3919dd754745bfd5f4f1416b3369edbd387188e9a539e12ae150"
+        },
+        {
+          "paragraph_index": 45,
+          "section": "Results / Adipocyte expression of 13 unique adipocyte marker genes is affected by the risk allele status of the rs10494217 abdominal obesity GWAS variant",
+          "matched_text": "CELLECT",
+          "paragraph_sha256": "86c16a08a3fab1861c5124d3edac47e0df545f0142d2999c71b65a23c774004e"
+        }
+      ],
+      "role": "Estimate cell-type heritability enrichment with stratified LD-score regression",
+      "use_summary": "CELLECT 1.3.0 used adipose cell-type specificity profiles and GWAS summary statistics for WHRadjBMI, MASLD and type 2 diabetes to estimate cell-type enrichments across three Finnish cohorts.",
+      "scope": "Java maps gene identifiers and assigns cell-type specificity and the all-genes control to reference variants. CELLECT 1.3.0 and its pinned LDSC fork compute LD scores and fit stratified LD-score regressions. The WHRadjBMI comparison covers three deposited P192 adipose cohorts.",
+      "version_reported": "1.3.0",
+      "version_evidence": {
+        "source": "Methods paragraph 22",
+        "locator": "https://github.com/perslab/CELLECT/tree/01fbc33df0be0ea2d2a7ca04f5ce470a6de33931"
+      },
+      "available_inputs": [
+        "GSE236708",
+        "GSE269926",
+        "GSE274778"
+      ],
+      "published_comparators": [
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC11568758.1/mmc2.xlsx (Table S1)"
+      ],
+      "primary": {
+        "paragraph_index": 22,
+        "section": "Methods / Prioritizing adipose cell types based on enriched heritability of abdominal obesity",
+        "matched_text": "CELLECT",
+        "paragraph_sha256": "26ca585f2df38c3b1a44850bc99969be9ae6ac5d275af9582e4a5081fd5dc2bc"
+      }
+    }
+  },
+  "upstream_release_commit": "01fbc33df0be0ea2d2a7ca04f5ce470a6de33931",
+  "chromosome_ld_score_jar_sha256": "449f0f7aee2876116fec9506aafd4560f8d486206e517a691a7d39f0a55807f4",
+  "gene_mapping_jar_sha256": "bb558a9ce5b0767c97af16ab9308c499e69f04db9c594b643e412ac3d7f37913",
+  "implemented_study_trait": "WHRadjBMI",
+  "study_qualification": "docs/literature/cellect/P192-QUALIFICATION.json"
+}

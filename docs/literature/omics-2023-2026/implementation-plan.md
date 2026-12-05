@@ -1,3 +1,17 @@
+# CELLECT cell-type prioritization from GWAS
+
+250 papers · 546 named tools · 288 validated families (65 native, 223 upstream) · 2,924 of 2,924 observations reviewed · 0 pending · 237 missing labels.
+
+Java maps gene identifiers and assigns cell-type specificity and the all-genes control to reference variants. CELLECT 1.3.0 and its pinned LDSC fork compute LD scores and fit stratified LD-score regressions. The WHRadjBMI comparison covers three deposited P192 adipose cohorts.
+
+**Warnings and required actions**
+
+For Table S1 comparisons, use the documented cohort labels and the 108-test correction. The CRYO donor selection and some CRYO and RYSA historical labels remain unresolved. MASLD requires the original genome-wide statistics and phenotype definition. T2D requires the original Pan-UK Biobank phenotype key, release and ancestry column.
+
+[Command and comparison results](../../literature/cellect/WORKFLOW.md)
+
+---
+
 # Software roles across the 250-paper catalog
 
 250 papers · 546 named tools · 287 validated families (64 native, 223 upstream) · 2,924 of 2,924 paper–tool uses reviewed · 0 pending · 238 missing labels.
@@ -2444,7 +2458,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | CAVIAR | 1 | missing | No equivalent workflow identified in the current source inventory. |
 | CCplotR | 1 | missing | Primary P100 names CCplotR0.99.3 for visualization. A generic plotter is not validated named-package equivalence. |
 | celldex | 1 | upstream-adapter-validated | Project availability: complete unchanged original celldex1.14.0 reference retrieval through a source-built R package and explicit managed cache. Project-selected ImmGenData, MouseRNAseqData, dated fetchReference/fetchMetadata and query controls retain full returns, labels, IDs, conditions, RNG and lazy backing files. Legacy, ontology and Ensembl modes use original semantics; mapping warnings and original gene removal are retained. Cached Hub operations require explicit original LOCAL caller options for offline success; unchanged defaults can still contact the service and fail offline. Reference networking and runtime installation have separate permission flags; no source, identifier, warning-policy or version fallback is added. The literal MouseRNAseq ImmGen wording, human-neutrophil heading and unknown exact author functions/snapshots/options/environment remain unchanged. Original biological reference records remain complete and private; software licensing does not relicense the underlying datasets. SKIP3 skips dependent retrieval for missing/forbidden requirements; FAIL2 admits no complete result, including recording failure. SingleR annotation and SPOTlight deconvolution are separate. Whole-tool validity and paper reproduction remain unqualified. |
-| CELLECT | 1 | missing | Original CELLECT annotation construction and stratified LD-score regression still require qualification. Table S1 supplies the observed cell-type estimates and standard errors. |
+| CELLECT | 1 | native-subset-validated | Java maps gene identifiers and assigns cell-type specificity and the all-genes control to reference variants. CELLECT 1.3.0 and its pinned LDSC fork compute LD scores and fit stratified LD-score regressions. The WHRadjBMI comparison covers three deposited P192 adipose cohorts. |
 | CELLEX | 1 | native-subset-validated | Calculate the CELLEX 1.2.2 DET, EP, GES and NSI estimators, their nulls, empirical probabilities, specificity ranks, ESmu and ESsd in Java from original summaries. For raw counts the package runs original preprocessing or the complete upstream analysis. CELLECT LD-score enrichment is a separate pending family. |
 | CentriMo | 1 | missing | Distinct named program identified during primary-text completeness review. Parent suite mentions, another program or resource format do not supply this implementation; source-specific integration and original validation pending. |
 | CheckM | 1 | missing | A tested implementation of this paper's workflow remains pending. |
