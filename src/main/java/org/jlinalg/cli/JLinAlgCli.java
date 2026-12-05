@@ -130,6 +130,8 @@ public final class JLinAlgCli {
                 return RseqcCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("pybigwig"))
                 return PyBigWigCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+            if (arguments.length > 0 && arguments[0].equals("sccoda"))
+                return SccodaCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("souporcell"))
                 return SouporcellCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("cellex"))
@@ -955,6 +957,9 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar prscsx --help
               java -jar omicsmatic-<version>.jar rseqc --help
               java -jar omicsmatic-<version>.jar pybigwig --help
+              java -jar omicsmatic-<version>.jar sccoda aggregate --help
+              java -jar omicsmatic-<version>.jar sccoda fit --help
+              java -jar omicsmatic-<version>.jar sccoda effects --help
               java -jar omicsmatic-<version>.jar souporcell count --help
               java -jar omicsmatic-<version>.jar souporcell assign --help
               java -jar omicsmatic-<version>.jar souporcell match --help

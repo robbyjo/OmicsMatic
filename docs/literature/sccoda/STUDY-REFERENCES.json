@@ -1,0 +1,70 @@
+{
+  "P046_composition_only_original_table_projections": [
+    {
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13668669.1/41586_2026_10987_MOESM4_ESM.zip",
+      "workbook_member": "2025-05-12504B-s4/Table7.xlsx",
+      "workbook_sha256": "62920ea48214d61c5a4ab3b5da898b14bda2f69b2b68c71507f259cc15f89def",
+      "source_projection": "Tab7_3 rows 4\u201329382; B (Replicate), M (class), I (Condition), in released row order. No barcodes or expression.",
+      "bytes": 456264,
+      "sha256": "38df42d5d2f9fc079ad5f00f025926537977d569b98e3783dd7419283cffee66",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/sccoda/P046-composition-v1/cell-classes.tsv",
+      "generation": "1796456430489776",
+      "gcs_crc32c": "/Wl+5Q==",
+      "full_generation_readback_verified": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/sccoda/P046-composition-v1/cell-classes.tsv#1796456430489776",
+        "P046-cells.tsv"
+      ]
+    },
+    {
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13668669.1/41586_2026_10987_MOESM4_ESM.zip",
+      "workbook_member": "2025-05-12504B-s4/Table7.xlsx",
+      "workbook_sha256": "62920ea48214d61c5a4ab3b5da898b14bda2f69b2b68c71507f259cc15f89def",
+      "source_projection": "Tab7_5 A3:I15; sample_id header for replicate, integer counts in author row and column order.",
+      "bytes": 487,
+      "sha256": "97e0195433e5b7822e30db4220b3e329214e223f6b69d3047f65ac9c286f9d9b",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/sccoda/P046-composition-v1/counts.tsv",
+      "generation": "1796456595293296",
+      "gcs_crc32c": "gSUm8w==",
+      "full_generation_readback_verified": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/sccoda/P046-composition-v1/counts.tsv#1796456595293296",
+        "counts.tsv"
+      ]
+    },
+    {
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13668669.1/41586_2026_10987_MOESM4_ESM.zip",
+      "workbook_member": "2025-05-12504B-s4/Table7.xlsx",
+      "workbook_sha256": "62920ea48214d61c5a4ab3b5da898b14bda2f69b2b68c71507f259cc15f89def",
+      "source_projection": "Tab7_3 Replicate / Condition joined uniquely to Tab7_5 replicate rows.",
+      "bytes": 148,
+      "sha256": "d8f7ac3e3fa582517d1bd50038fe4ae7b3d1d2c61c42c0f74b550bf1dbb32ec7",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/sccoda/P046-composition-v1/covariates.tsv",
+      "generation": "1796456758705754",
+      "gcs_crc32c": "WCFSkw==",
+      "full_generation_readback_verified": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/sccoda/P046-composition-v1/covariates.tsv#1796456758705754",
+        "covariates.tsv"
+      ]
+    }
+  ],
+  "P225_reused_original_article": {
+    "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11339625.1/PMC11339625.1.xml",
+    "uri": "gs://fhs-data/joehanes/omicsmatic/references/infercnv/p225-published-v1/PMC11339625.1.xml",
+    "generation": "1796421828221971",
+    "bytes": 157196,
+    "sha256": "7725a5b4e9d5208e9b28ee5989d69a28d3431be850442d64f216c47bc1b1f720",
+    "full_generation_readback_verified": true,
+    "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/infercnv/p225-published-v1/PMC11339625.1.xml#1796421828221971' 'PMC11339625.1.xml'"
+  }
+}

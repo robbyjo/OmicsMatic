@@ -1,0 +1,449 @@
+{
+  "jar_sha256": "cff3ccf4e7dff21370e7b8efbe1dec38344e2870ff54a309b6f2b87988e703d5",
+  "scCODA": "0.1.9",
+  "formula": "Condition",
+  "automatic_reference_absence": 0.05,
+  "method": "Source-original seed 117, independent source-original seed 311 and separately invoked packaged seed 117; single CPU worker per chain, 10 leapfrog steps, initial step size .01, default adaptation. Raw draws can differ.",
+  "fixed_posterior_check": "Original CAResult re-imports all saved groups from the packaged fit, re-prepares effects, and compares all numeric intercept/effect columns at FDR .05.",
+  "source_divergence_definition": "Original HMC log_accept_ratio < -1000. The authors caution the spike-and-slab prior can produce many flags.",
+  "fits": {
+    "P046-sh4": {
+      "samples": 8,
+      "cell_types": 8,
+      "contrasts": [
+        "Condition[T.sh4]"
+      ],
+      "automatic_reference": "eN",
+      "zero_counts_replaced_by_original": 0,
+      "original_draws": 20000,
+      "original_burnin": 5000,
+      "retained_per_chain": 15000,
+      "chains": [
+        {
+          "seed": 117,
+          "path": "independent_original",
+          "original_divergence_flags": 242,
+          "acceptance_rate": 0.6057333333333333,
+          "credible_effects_at_0.05": 1,
+          "RG_credible_at_0.05": false,
+          "RG_positive_selected_at_0.05": false
+        },
+        {
+          "seed": 311,
+          "path": "independent_original",
+          "original_divergence_flags": 54,
+          "acceptance_rate": 0.7465333333333334,
+          "credible_effects_at_0.05": 1,
+          "RG_credible_at_0.05": false,
+          "RG_positive_selected_at_0.05": false
+        },
+        {
+          "seed": 117,
+          "path": "packaged",
+          "original_divergence_flags": 403,
+          "acceptance_rate": 0.7344666666666667,
+          "credible_effects_at_0.05": 1,
+          "RG_credible_at_0.05": false,
+          "RG_positive_selected_at_0.05": false
+        }
+      ],
+      "additional_seed_matched_history": {
+        "prior_packaged_seed117": {
+          "acceptance_rate": 0.7043333333333334,
+          "original_divergence_flags": 34,
+          "credible_effects_at_0.05": 1,
+          "0.05_credible_decisions_matching_final": 8
+        },
+        "initial_original_seed117": {
+          "acceptance_percent_reported_before_output_error": 68.6,
+          "status": "sampling completed; original default NetCDF compression failed on a string coordinate; no fit admitted"
+        }
+      },
+      "independent_0.05_credible_decisions_matching_packaged": [
+        8,
+        8
+      ],
+      "credible_decisions_compared": 8,
+      "independent_original_117_vs_packaged_effect_summary_max_abs_by_column": {
+        "Final Parameter": 0.00414187688261114,
+        "HDI 3%": 0.020000000000000018,
+        "HDI 97%": 0.028999999999999998,
+        "SD": 0.008999999999999994,
+        "Inclusion probability": 0.11520000000000002,
+        "Expected Sample": 3.5225092494512182,
+        "log2-fold change": 0.005556856783210717
+      },
+      "independent_original_117_vs_packaged_posterior_comparison": {
+        "sigma_d": {
+          "entries": 15000,
+          "all_draws_identical": false,
+          "max_absolute_posterior_mean_difference": 0.04940592564048868
+        },
+        "b_offset": {
+          "entries": 105000,
+          "all_draws_identical": false,
+          "max_absolute_posterior_mean_difference": 0.0914251977173618
+        },
+        "ind_raw": {
+          "entries": 105000,
+          "all_draws_identical": false,
+          "max_absolute_posterior_mean_difference": 0.18571554356868242
+        },
+        "alpha": {
+          "entries": 120000,
+          "all_draws_identical": false,
+          "max_absolute_posterior_mean_difference": 0.027719129755649163
+        },
+        "ind": {
+          "entries": 105000,
+          "all_draws_identical": false,
+          "max_absolute_posterior_mean_difference": 0.08671316108733795
+        },
+        "b_raw": {
+          "entries": 105000,
+          "all_draws_identical": false,
+          "max_absolute_posterior_mean_difference": 0.07737811667014105
+        },
+        "beta": {
+          "entries": 120000,
+          "all_draws_identical": false,
+          "max_absolute_posterior_mean_difference": 0.018832790543873823
+        },
+        "concentration": {
+          "entries": 960000,
+          "all_draws_identical": false,
+          "max_absolute_posterior_mean_difference": 6.8398264606214525
+        }
+      },
+      "same_packaged_posterior_original_package_reread": {
+        "effects.tsv": {
+          "rows": 8,
+          "numeric_entries": 56,
+          "maximum_absolute_difference": 0.0
+        },
+        "intercepts.tsv": {
+          "rows": 8,
+          "numeric_entries": 40,
+          "maximum_absolute_difference": 0.0
+        }
+      },
+      "published_endpoint_reassessment_of_packaged_posterior": {
+        "0.05": {
+          "credible": false,
+          "positive_selected_effect": false,
+          "posterior_inclusion_probability": 0.33213333333333334
+        },
+        "0.001": {
+          "credible": false,
+          "positive_selected_effect": false,
+          "posterior_inclusion_probability": 0.33213333333333334
+        }
+      },
+      "between_chain_diagnostics_three_independent_executions": {
+        "alpha": {
+          "varying_parameters": 8,
+          "constant_parameters_excluded": 0,
+          "max_rank_normalized_rhat": 1.0121016797311257,
+          "min_bulk_ess": 541.5680568084592,
+          "min_tail_ess": 594.4339951645208
+        },
+        "beta": {
+          "varying_parameters": 7,
+          "constant_parameters_excluded": 1,
+          "max_rank_normalized_rhat": 1.0099267248061485,
+          "min_bulk_ess": 298.37197709496996,
+          "min_tail_ess": 928.8870155366836
+        }
+      }
+    },
+    "P046-sh7": {
+      "samples": 8,
+      "cell_types": 8,
+      "contrasts": [
+        "Condition[T.sh7]"
+      ],
+      "automatic_reference": "IPC-Glia",
+      "zero_counts_replaced_by_original": 0,
+      "original_draws": 20000,
+      "original_burnin": 5000,
+      "retained_per_chain": 15000,
+      "chains": [
+        {
+          "seed": 117,
+          "path": "independent_original",
+          "original_divergence_flags": 1197,
+          "acceptance_rate": 0.4932,
+          "credible_effects_at_0.05": 4,
+          "RG_credible_at_0.05": true,
+          "RG_positive_selected_at_0.05": true
+        },
+        {
+          "seed": 311,
+          "path": "independent_original",
+          "original_divergence_flags": 492,
+          "acceptance_rate": 0.5246666666666666,
+          "credible_effects_at_0.05": 5,
+          "RG_credible_at_0.05": true,
+          "RG_positive_selected_at_0.05": true
+        },
+        {
+          "seed": 117,
+          "path": "packaged",
+          "original_divergence_flags": 839,
+          "acceptance_rate": 0.5345333333333333,
+          "credible_effects_at_0.05": 5,
+          "RG_credible_at_0.05": true,
+          "RG_positive_selected_at_0.05": true
+        }
+      ],
+      "additional_seed_matched_history": {
+        "prior_packaged_seed117": {
+          "acceptance_rate": 0.47686666666666666,
+          "original_divergence_flags": 788,
+          "credible_effects_at_0.05": 4,
+          "0.05_credible_decisions_matching_final": 7
+        },
+        "initial_original_seed117": {
+          "acceptance_percent_reported_before_output_error": 64.1,
+          "status": "sampling completed; original default NetCDF compression failed on a string coordinate; no fit admitted"
+        }
+      },
+      "independent_0.05_credible_decisions_matching_packaged": [
+        7,
+        8
+      ],
+      "credible_decisions_compared": 8,
+      "independent_original_117_vs_packaged_effect_summary_max_abs_by_column": {
+        "Final Parameter": 0.3147971912524093,
+        "HDI 3%": 0.069,
+        "HDI 97%": 0.141,
+        "SD": 0.026999999999999996,
+        "Inclusion probability": 0.13433333333333333,
+        "Expected Sample": 104.00560610667969,
+        "log2-fold change": 0.33075634505168006
+      },
+      "independent_original_117_vs_packaged_posterior_comparison": {
+        "sigma_d": {
+          "entries": 15000,
+          "all_draws_identical": false,
+          "max_absolute_posterior_mean_difference": 0.028297005822152554
+        },
+        "b_offset": {
+          "entries": 105000,
+          "all_draws_identical": false,
+          "max_absolute_posterior_mean_difference": 0.24363283769358174
+        },
+        "ind_raw": {
+          "entries": 105000,
+          "all_draws_identical": false,
+          "max_absolute_posterior_mean_difference": 0.21414239204389854
+        },
+        "alpha": {
+          "entries": 120000,
+          "all_draws_identical": false,
+          "max_absolute_posterior_mean_difference": 0.016731513454787184
+        },
+        "ind": {
+          "entries": 105000,
+          "all_draws_identical": false,
+          "max_absolute_posterior_mean_difference": 0.21873568994438608
+        },
+        "b_raw": {
+          "entries": 105000,
+          "all_draws_identical": false,
+          "max_absolute_posterior_mean_difference": 0.25906372409365974
+        },
+        "beta": {
+          "entries": 120000,
+          "all_draws_identical": false,
+          "max_absolute_posterior_mean_difference": 0.047967577096931224
+        },
+        "concentration": {
+          "entries": 960000,
+          "all_draws_identical": false,
+          "max_absolute_posterior_mean_difference": 3.6065617686057294
+        }
+      },
+      "same_packaged_posterior_original_package_reread": {
+        "effects.tsv": {
+          "rows": 8,
+          "numeric_entries": 56,
+          "maximum_absolute_difference": 0.0
+        },
+        "intercepts.tsv": {
+          "rows": 8,
+          "numeric_entries": 40,
+          "maximum_absolute_difference": 0.0
+        }
+      },
+      "published_endpoint_reassessment_of_packaged_posterior": {
+        "0.05": {
+          "credible": true,
+          "positive_selected_effect": true,
+          "posterior_inclusion_probability": 1.0
+        },
+        "0.001": {
+          "credible": true,
+          "positive_selected_effect": true,
+          "posterior_inclusion_probability": 1.0
+        }
+      },
+      "between_chain_diagnostics_three_independent_executions": {
+        "alpha": {
+          "varying_parameters": 8,
+          "constant_parameters_excluded": 0,
+          "max_rank_normalized_rhat": 1.0388719126615023,
+          "min_bulk_ess": 170.74824793898705,
+          "min_tail_ess": 780.5273077892898
+        },
+        "beta": {
+          "varying_parameters": 7,
+          "constant_parameters_excluded": 1,
+          "max_rank_normalized_rhat": 1.0333736660727606,
+          "min_bulk_ess": 76.99582942850692,
+          "min_tail_ess": 197.02631373747724
+        }
+      }
+    },
+    "P225-all": {
+      "samples": 20,
+      "cell_types": 17,
+      "contrasts": [
+        "Condition[T.ASD]",
+        "Condition[T.dup15q]"
+      ],
+      "automatic_reference": "Endothelial",
+      "zero_counts_replaced_by_original": 22,
+      "original_draws": 20000,
+      "original_burnin": 5000,
+      "retained_per_chain": 15000,
+      "chains": [
+        {
+          "seed": 117,
+          "path": "independent_original",
+          "original_divergence_flags": 5830,
+          "acceptance_rate": 0.6083333333333333,
+          "credible_effects_at_0.05": 0
+        },
+        {
+          "seed": 311,
+          "path": "independent_original",
+          "original_divergence_flags": 7986,
+          "acceptance_rate": 0.45913333333333334,
+          "credible_effects_at_0.05": 0
+        },
+        {
+          "seed": 117,
+          "path": "packaged",
+          "original_divergence_flags": 2523,
+          "acceptance_rate": 0.8314,
+          "credible_effects_at_0.05": 0
+        }
+      ],
+      "additional_seed_matched_history": {
+        "prior_packaged_seed117": {
+          "acceptance_rate": 0.4842,
+          "original_divergence_flags": 7623,
+          "credible_effects_at_0.05": 0,
+          "0.05_credible_decisions_matching_final": 34
+        },
+        "initial_original_seed117": {
+          "acceptance_percent_reported_before_output_error": 52.6,
+          "status": "sampling completed; original default NetCDF compression failed on a string coordinate; no fit admitted"
+        }
+      },
+      "independent_0.05_credible_decisions_matching_packaged": [
+        34,
+        34
+      ],
+      "credible_decisions_compared": 34,
+      "independent_original_117_vs_packaged_effect_summary_max_abs_by_column": {
+        "Final Parameter": 0.0,
+        "HDI 3%": 0.21100000000000002,
+        "HDI 97%": 0.272,
+        "SD": 0.068,
+        "Inclusion probability": 0.19619999999999999,
+        "Expected Sample": 5.732319864686019,
+        "log2-fold change": 0.0
+      },
+      "independent_original_117_vs_packaged_posterior_comparison": {
+        "sigma_d": {
+          "entries": 30000,
+          "all_draws_identical": false,
+          "max_absolute_posterior_mean_difference": 0.022581632564789206
+        },
+        "b_offset": {
+          "entries": 480000,
+          "all_draws_identical": false,
+          "max_absolute_posterior_mean_difference": 0.5766138089654405
+        },
+        "ind_raw": {
+          "entries": 480000,
+          "all_draws_identical": false,
+          "max_absolute_posterior_mean_difference": 0.4262463256205135
+        },
+        "alpha": {
+          "entries": 255000,
+          "all_draws_identical": false,
+          "max_absolute_posterior_mean_difference": 0.0327396594487146
+        },
+        "ind": {
+          "entries": 480000,
+          "all_draws_identical": false,
+          "max_absolute_posterior_mean_difference": 0.2021395322351911
+        },
+        "b_raw": {
+          "entries": 480000,
+          "all_draws_identical": false,
+          "max_absolute_posterior_mean_difference": 0.12823344902168887
+        },
+        "beta": {
+          "entries": 510000,
+          "all_draws_identical": false,
+          "max_absolute_posterior_mean_difference": 0.07242374583932104
+        },
+        "concentration": {
+          "entries": 5100000,
+          "all_draws_identical": false,
+          "max_absolute_posterior_mean_difference": 0.08455421850513845
+        }
+      },
+      "same_packaged_posterior_original_package_reread": {
+        "effects.tsv": {
+          "rows": 34,
+          "numeric_entries": 238,
+          "maximum_absolute_difference": 0.0
+        },
+        "intercepts.tsv": {
+          "rows": 17,
+          "numeric_entries": 85,
+          "maximum_absolute_difference": 0.0
+        }
+      },
+      "published_endpoint_reassessment_of_packaged_posterior": {
+        "0.05": {
+          "credible_effects": 0
+        },
+        "0.001": {
+          "credible_effects": 0
+        }
+      },
+      "between_chain_diagnostics_three_independent_executions": {
+        "alpha": {
+          "varying_parameters": 17,
+          "constant_parameters_excluded": 0,
+          "max_rank_normalized_rhat": 1.0135457944006288,
+          "min_bulk_ess": 466.09561589758175,
+          "min_tail_ess": 510.597896515029
+        },
+        "beta": {
+          "varying_parameters": 32,
+          "constant_parameters_excluded": 2,
+          "max_rank_normalized_rhat": 1.153247547563371,
+          "min_bulk_ess": 14.61822025371005,
+          "min_tail_ess": 67.09987671542699
+        }
+      }
+    }
+  }
+}

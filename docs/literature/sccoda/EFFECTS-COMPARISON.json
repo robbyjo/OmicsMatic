@@ -1,0 +1,203 @@
+{
+  "status": "passed",
+  "original_release": "0.1.9",
+  "jar_sha256": "cff3ccf4e7dff21370e7b8efbe1dec38344e2870ff54a309b6f2b87988e703d5",
+  "original_result_classes_sha256": "81f72e7aa4ae843984dd07297399134b1f964e69bf910f1020eb84073d924b89",
+  "reference_methods": [
+    "CAResult.summary_prepare",
+    "CAResult.complete_alpha_df",
+    "CAResult.complete_beta_df",
+    "CAResult.credible_effects"
+  ],
+  "fdr_targets": [
+    0.0,
+    0.05,
+    0.2,
+    1.0
+  ],
+  "input_modes": [
+    "original sufficient statistics",
+    "chain-zero draws",
+    "both with agreement check"
+  ],
+  "rtol": 1e-12,
+  "atol": 1e-13,
+  "saved_posterior_comparisons": {
+    "published": {
+      "dimensions": {
+        "draws_in_chain0": 15000,
+        "covariates": 1,
+        "cell_types": 5
+      },
+      "mode_and_fdr_runs": 12,
+      "compared_numeric_values": 360,
+      "all_ordered_indices_equal": true,
+      "all_applied_thresholds_equal": true,
+      "all_credible_decisions_equal": true,
+      "finite_and_nonfinite_checks_passed": true,
+      "maximum_absolute_difference_by_field": {
+        "baseline_expected_sample": 2.2737367544323206e-13,
+        "expected_sample": 2.781904613015566e-68,
+        "final_parameter": 0.0,
+        "inclusion_probability": 0.0,
+        "intercept": 0.0,
+        "log2_fold_change": 0.0
+      }
+    },
+    "factorial": {
+      "dimensions": {
+        "draws_in_chain0": 900,
+        "covariates": 3,
+        "cell_types": 10
+      },
+      "mode_and_fdr_runs": 12,
+      "compared_numeric_values": 2160,
+      "all_ordered_indices_equal": true,
+      "all_applied_thresholds_equal": true,
+      "all_credible_decisions_equal": true,
+      "finite_and_nonfinite_checks_passed": true,
+      "maximum_absolute_difference_by_field": {
+        "baseline_expected_sample": 4.547473508864641e-13,
+        "expected_sample": 5.684341886080801e-13,
+        "final_parameter": 0.0,
+        "inclusion_probability": 0.0,
+        "intercept": 0.0,
+        "log2_fold_change": 1.1102230246251565e-15
+      }
+    },
+    "p046-sh4": {
+      "dimensions": {
+        "draws_in_chain0": 15000,
+        "covariates": 1,
+        "cell_types": 8
+      },
+      "mode_and_fdr_runs": 12,
+      "compared_numeric_values": 576,
+      "all_ordered_indices_equal": true,
+      "all_applied_thresholds_equal": true,
+      "all_credible_decisions_equal": true,
+      "finite_and_nonfinite_checks_passed": true,
+      "maximum_absolute_difference_by_field": {
+        "baseline_expected_sample": 1.1368683772161603e-13,
+        "expected_sample": 2.2737367544323206e-13,
+        "final_parameter": 0.0,
+        "inclusion_probability": 0.0,
+        "intercept": 0.0,
+        "log2_fold_change": 6.245004513516506e-16
+      }
+    },
+    "p046-sh7": {
+      "dimensions": {
+        "draws_in_chain0": 15000,
+        "covariates": 1,
+        "cell_types": 8
+      },
+      "mode_and_fdr_runs": 12,
+      "compared_numeric_values": 576,
+      "all_ordered_indices_equal": true,
+      "all_applied_thresholds_equal": true,
+      "all_credible_decisions_equal": true,
+      "finite_and_nonfinite_checks_passed": true,
+      "maximum_absolute_difference_by_field": {
+        "baseline_expected_sample": 5.684341886080802e-14,
+        "expected_sample": 2.842170943040401e-14,
+        "final_parameter": 0.0,
+        "inclusion_probability": 0.0,
+        "intercept": 0.0,
+        "log2_fold_change": 4.440892098500626e-16
+      }
+    },
+    "p225-all": {
+      "dimensions": {
+        "draws_in_chain0": 15000,
+        "covariates": 2,
+        "cell_types": 17
+      },
+      "mode_and_fdr_runs": 12,
+      "compared_numeric_values": 2448,
+      "all_ordered_indices_equal": true,
+      "all_applied_thresholds_equal": true,
+      "all_credible_decisions_equal": true,
+      "finite_and_nonfinite_checks_passed": true,
+      "maximum_absolute_difference_by_field": {
+        "baseline_expected_sample": 1.1368683772161603e-13,
+        "expected_sample": 1.1368683772161603e-13,
+        "final_parameter": 0.0,
+        "inclusion_probability": 0.0,
+        "intercept": 0.0,
+        "log2_fold_change": 5.828670879282072e-16
+      }
+    }
+  },
+  "constructed_edge_cases": {
+    "floored-inclusion": {
+      "0.0492": {
+        "ordered_rows": 3,
+        "source_threshold": 0.95,
+        "credible_calls": 2,
+        "matching_numeric_fields": 5,
+        "all_credible_decisions_equal": true
+      }
+    },
+    "strict-global-boundary": {
+      "0.0": {
+        "ordered_rows": 3,
+        "source_threshold": 1.0,
+        "credible_calls": 1,
+        "matching_numeric_fields": 5,
+        "all_credible_decisions_equal": true
+      },
+      "0.125": {
+        "ordered_rows": 3,
+        "source_threshold": 1.0,
+        "credible_calls": 1,
+        "matching_numeric_fields": 5,
+        "all_credible_decisions_equal": true
+      },
+      "1.0": {
+        "ordered_rows": 3,
+        "source_threshold": 0.75,
+        "credible_calls": 2,
+        "matching_numeric_fields": 5,
+        "all_credible_decisions_equal": true
+      }
+    },
+    "epsilon-nan-and-cancellation": {
+      "0.05": {
+        "ordered_rows": 4,
+        "source_threshold": 1.0,
+        "credible_calls": 0,
+        "matching_numeric_fields": 5,
+        "all_credible_decisions_equal": true
+      }
+    },
+    "empty-selection": {
+      "0.05": {
+        "ordered_rows": 2,
+        "source_threshold": 1.0,
+        "credible_calls": 0,
+        "matching_numeric_fields": 5,
+        "all_credible_decisions_equal": true
+      }
+    },
+    "nonfinite-intercept": {
+      "0.05": {
+        "ordered_rows": 3,
+        "source_threshold": 1.0,
+        "credible_calls": 1,
+        "matching_numeric_fields": 5,
+        "all_credible_decisions_equal": true
+      }
+    },
+    "exp-overflow": {
+      "0.05": {
+        "ordered_rows": 3,
+        "source_threshold": 1.0,
+        "credible_calls": 1,
+        "matching_numeric_fields": 5,
+        "all_credible_decisions_equal": true
+      }
+    }
+  },
+  "scope": "Re-evaluation of each fixed posterior. Sampling reproducibility and concordance with published study interpretations are assessed separately. The public receipt contains technical comparisons only."
+}
