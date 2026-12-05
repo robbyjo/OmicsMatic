@@ -1,0 +1,63 @@
+{
+  "verified_frozen_articles": 250,
+  "literal_full_document_matches": [
+    "P013",
+    "P097"
+  ],
+  "roles": {
+    "biostrings": {
+      "P013": {
+        "primary": {
+          "paragraph_index": 109,
+          "paragraph_sha256": "d4c6c58e119adc9ba532c39c605b6fcae122d551674c6c188e58c013225aa305",
+          "section": "Methods / Bioinformatics / Motif position analysis on TF-bound nucleosomes"
+        },
+        "use_summary": "Biostrings reverseComplement supplied reverse-orientation position-weight matrices for motif counting and the strand-resolved heat maps around nucleosome dyads.",
+        "historical_version": null,
+        "prior_record": "docs/literature/nucleosome-study/SOURCE-ROLES.json",
+        "paper_specific_coverage": "The Java matrix operation preserves dimension labels and reverses the positional score array. Motif counting, smoothing and plotting belong to separate packages.",
+        "study_qualification": "docs/literature/biostrings/P013-COMPARISON.json"
+      },
+      "P097": {
+        "primary": {
+          "paragraph_index": 43,
+          "paragraph_sha256": "c2772f1ed55918412aaf34b63d9136f9547bba1481cd9e09aa0331da3524bf39",
+          "section": "Methods / Peptide mapping"
+        },
+        "use_summary": "After DIA-NN quantification, the authors used Biostrings to align peptides to their corresponding protein sequences and related peptide coverage to detection rates across samples.",
+        "historical_version": "2.60.2",
+        "prior_record": "docs/literature/nucleosome-study/SOURCE-ROLES.json",
+        "paper_specific_coverage": "The native fixed, ungapped operation retains all exact placements on each assigned protein. The authors report Biostrings 2.60.2 without identifying the alignment call or scoring parameters.",
+        "study_qualification": "docs/literature/biostrings/P097-COMPARISON.json"
+      },
+      "P216": {
+        "primary": {
+          "paragraph_index": 15,
+          "paragraph_sha256": "1f86416fdcf75d9d602eef37578c281db7318b5c63ae3d184aea862dcaa0da1c",
+          "section": "Subjects and methods / Selecting autosomal exons for normalization; released exon matching script"
+        },
+        "use_summary": "The released exon-selection workflow calculated GC fraction using Biostrings subseq and letterFrequency before matching on GC and exon length.",
+        "historical_version": null,
+        "prior_record": "docs/literature/mosdepth/SOURCE-ROLES.json",
+        "paper_specific_coverage": "Native subsequence counts use the authors’ closed endpoints, canonical-base denominator, and R-compatible GC rounding. Subsequent MatchIt control selection is separate.",
+        "study_qualification": "docs/literature/biostrings/P216-COMPARISON.json"
+      }
+    }
+  },
+  "release_code_evidence_for_P216": {
+    "file": "scripts/2_match_autosomal_exons.R",
+    "url": "https://raw.githubusercontent.com/ValeraKus/mLOY_Exomes/9244f6760b0a3200ad45389a65798217a05a49dc/scripts/2_match_autosomal_exons.R",
+    "sha256": "edf9c6d8b7aaddb9d707c321c2af05404eced1b0163b16054973ace9c37def74"
+  },
+  "qualified_jar_sha256": "de4858da7ce50b427fbe412c054e73c2f1dce54a0f69a3458707aaac941e4b79",
+  "technical_receipts_sha256": {
+    "BUILD": "ce8207b358816d4f1554bc9ae8ef1b7845fb6963a0a98580c1ffdaa99a39eaf0",
+    "EXON-CONTROLS": "633dcd2c0da322dc08ea3cbc4d3c5a10556246a6352ff485fe1ed80826f08eb5",
+    "P013-COMPARISON": "b15c61c4090188ccfedade8dcab0c5f67f5b8a1c281516045f79a4a180ef22ae",
+    "P097-COMPARISON": "efa41fd048fdb7ccce39b848aa46dd978c0a2d44eb65655db873e06af925c64f",
+    "P216-COMPARISON": "743e58cb42a253f4da865c57df0680f16311c065c85af7000222d817b45f2488",
+    "P013-REFERENCE-GCS": "7a40cc25894054d168db7eeedf353cf0658e443bcd8fe2ea68907403b1e02f3d",
+    "P097-REFERENCES": "833bf796844dace16fd4ea70595405a953965f7a49f36c6b8b86b2ba82524dd0",
+    "P216-REFERENCES-GCS": "66a3ad42ba9a730735d6d8bd96d0af6586ec9c41cdcda51bbfd84612cd8bc899"
+  }
+}

@@ -5814,7 +5814,7 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11798873/ (section: Methods / Bioinformatics / Motif position analysis on TF-bound nucleosomes)",
         "analysis_role": "Reverse-complement motif matrices for strand-specific analysis",
         "use_summary": "Biostrings reverseComplement supplied reverse-orientation position-weight matrices for motif counting and the strand-resolved heat maps around nucleosome dyads.",
-        "implementation_scope_note": "The source identifies a matrix operation. Motif scanning, smoothing and plotting used other packages.",
+        "implementation_scope_note": "The Java matrix operation preserves dimension labels and reverses the positional score array. Motif counting, smoothing and plotting belong to separate packages.",
         "evidence_paragraph_index": 109,
         "evidence_section": "Methods / Bioinformatics / Motif position analysis on TF-bound nucleosomes",
         "matched_text": "Biostrings",
@@ -5825,7 +5825,8 @@
         },
         "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "evidence_selection": "individually-reviewed-complete-named-context-census",
-        "extraction_score": null
+        "extraction_score": null,
+        "current_implementation_qualification": "docs/literature/biostrings/P013-COMPARISON.json"
       },
       {
         "tool_id": "seqpattern",
@@ -45125,7 +45126,7 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695657/ (section: Methods / Peptide mapping)",
         "analysis_role": "Align measured peptides to their protein sequences",
         "use_summary": "After DIA-NN quantification, the authors used Biostrings to align peptides to their corresponding protein sequences and related peptide coverage to detection rates across samples.",
-        "implementation_scope_note": "The paper identifies Biostrings 2.60.2 and the alignment objective. It leaves the specific alignment function and settings unspecified.",
+        "implementation_scope_note": "The native fixed, ungapped operation retains all exact placements on each assigned protein. The authors report Biostrings 2.60.2 without identifying the alignment call or scoring parameters.",
         "evidence_paragraph_index": 43,
         "evidence_section": "Methods / Peptide mapping",
         "matched_text": "Biostrings",
@@ -45136,7 +45137,8 @@
         },
         "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "evidence_selection": "individually-reviewed-complete-named-context-census",
-        "extraction_score": null
+        "extraction_score": null,
+        "current_implementation_qualification": "docs/literature/biostrings/P097-COMPARISON.json"
       }
     ],
     "status": "extracted",
@@ -92801,7 +92803,8 @@
           "attribution": "primary article and verified software or study release"
         },
         "reported_version_locator": null,
-        "implementation_scope_note": "The study used subseq and letterFrequency in its exon-matching code. A separate comparison is needed for this use."
+        "implementation_scope_note": "Native subsequence counts use the authors’ closed endpoints, canonical-base denominator, and R-compatible GC rounding. Subsequent MatchIt control selection is separate.",
+        "current_implementation_qualification": "docs/literature/biostrings/P216-COMPARISON.json"
       }
     ],
     "status": "extracted",

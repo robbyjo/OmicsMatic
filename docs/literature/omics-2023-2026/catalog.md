@@ -1,3 +1,17 @@
+# Native Biostrings sequence and motif operations
+
+250 papers · 571 named tools · 296 validated families (70 native, 226 upstream) · 2,964 of 2,964 uses reviewed · 254 missing labels.
+
+Native exon base counts and MosCoverY GC calculation, matrix reverse complementation and all exact ungapped peptide locations on supplied proteins.
+
+**Warnings and required actions**
+
+Preserve the original inclusive exon endpoints and matrix label order. A zero canonical-base denominator yields NaN. For peptide analyses use the assigned protein isoforms and inspect multiple and unmatched rows. P097 does not report its historical alignment function or scoring settings.
+
+[Command and comparison results](../../literature/biostrings/WORKFLOW.md)
+
+---
+
 # Original Gviz and GenomicInteractions locus plotting
 
 250 papers · 571 named tools · 295 validated families (69 native, 226 upstream) · 2,964 of 2,964 uses reviewed · 255 missing labels.
