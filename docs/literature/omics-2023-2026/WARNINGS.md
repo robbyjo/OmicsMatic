@@ -1,3 +1,17 @@
+# Credible-set colocalization and binary mixed-model association
+
+250 papers · 272 validated tool families (55 native, 217 upstream) · 2,753 reviewed observations · 78 pending observations · 193 missing labels.
+
+P181's native CLPP statistic is qualified. Binary fastGWA is a searchable alias of the validated GCTA family.
+
+**Warnings and required actions**
+
+P183 requires the original eCAVIAR model. P140 cites a GCTA edition released before fastGWA-GLMM.
+
+[Command and comparison results](../../credible-set-clpp.md)
+
+---
+
 # Protein structure models in four inherited-variant studies
 
 250 papers · 272 validated tool families (55 native, 217 upstream) · 2,753 reviewed observations · 78 pending observations · 194 missing labels.

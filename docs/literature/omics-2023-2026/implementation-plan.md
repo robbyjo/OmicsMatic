@@ -1,3 +1,17 @@
+# Credible-set colocalization and binary mixed-model association
+
+250 papers · 272 validated tool families (55 native, 217 upstream) · 2,753 reviewed observations · 78 pending observations · 193 missing labels.
+
+P181's native CLPP statistic is qualified. Binary fastGWA is a searchable alias of the validated GCTA family.
+
+**Warnings and required actions**
+
+P183 requires the original eCAVIAR model. P140 cites a GCTA edition released before fastGWA-GLMM.
+
+[Command and comparison results](../../credible-set-clpp.md)
+
+---
+
 # Protein structure models in four inherited-variant studies
 
 250 papers · 272 validated tool families (55 native, 217 upstream) · 2,753 reviewed observations · 78 pending observations · 194 missing labels.
@@ -2176,7 +2190,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | metaVIPER | 1 | missing | Distinct named algorithm/annotation/IO/support package recovered in individually reviewed primary methods. Supporting dependency versus scientific analysis is explicit; integration and independent validation pending. |
 | ShortRead | 1 | missing | Distinct named algorithm/annotation/IO/support package recovered in individually reviewed primary methods. Supporting dependency versus scientific analysis is explicit; integration and independent validation pending. |
 | VIPER | 1 | missing | Separate from metaVIPER and msVIPER. Original runtime held pending applicable restricted-license eligibility confirmation; no installation or original-engine numerical validation claimed. |
-| fastGWA | 1 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
+| fastGWA | 1 | validated-family-alias | Binary fastGWA-GLMM through GCTA 1.94.1 gcta-tools / FASTGWA_BINARY. Direct and loaded association tests agreed for 4,096 variants per platform. P140’s exact historical executable is unresolved. |
 | LTPI | 1 | missing | Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending. |
 | scE2G | 1 | missing | Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending. |
 | STAAR | 1 | missing | No equivalent workflow identified in the current source inventory. |
@@ -2196,7 +2210,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | TEMR | 1 | missing | Discovered during per-paper completeness review; integration and independent validation pending. |
 | ExpansionHunter | 1 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
 | CLUMPP | 1 | missing | P180 passes membership coefficients from five ADMIXTURE runs;no equivalent validated CLUMPP workflow is available. |
-| eCAVIAR | 2 | missing | No equivalent workflow identified in the current source inventory. |
+| eCAVIAR | 2 | missing | P181’s native coloc-clpp operation evaluates supplied xQTL and FinnGen credible-set probabilities. P183’s multi-causal eCAVIAR software remains pending. |
 | LaDDR | 1 | missing | Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending. |
 | dupRadar | 1 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
 | CIRI2 | 1 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |

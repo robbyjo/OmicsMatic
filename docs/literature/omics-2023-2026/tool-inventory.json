@@ -12691,7 +12691,11 @@
       }
     },
     "whole_tool_qualified": false,
-    "whole_paper_reproduced": false
+    "whole_paper_reproduced": false,
+    "validated_family_aliases": [
+      "cojo",
+      "fastgwa"
+    ]
   },
   {
     "id": "edger",
@@ -39111,19 +39115,31 @@
     "name": "fastGWA",
     "pattern": "(?<![A-Za-z0-9_])(?:fastGWA(?:[- ]GLMM)?)(?![A-Za-z0-9_])",
     "role": "Sparse-relationship mixed-model GWAS",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
+    "current_coverage": "validated-family-alias",
+    "existing_source": "src/main/java/org/jlinalg/cli/GctaWorkflowCli.java",
+    "coverage_note": "Binary fastGWA-GLMM through GCTA 1.94.1 gcta-tools / FASTGWA_BINARY. Direct and loaded association tests agreed for 4,096 variants per platform. P140’s exact historical executable is unresolved.",
     "paper_count": 1,
     "papers": [
       "P140"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
+    "implementation_status": "validated-family-alias",
+    "implementation_source": "src/main/java/org/jlinalg/cli/GctaWorkflowCli.java",
+    "implementation_scope": "Binary fastGWA-GLMM through GCTA 1.94.1 gcta-tools / FASTGWA_BINARY. Direct and loaded association tests agreed for 4,096 variants per platform. P140’s exact historical executable is unresolved.",
+    "validation_note": "Previously admitted GCTA operation. P140’s reported historical executable remains unresolved.",
     "source_role_qualification": "docs/literature/gwas-study-roles/SOURCE-ROLES.json",
-    "source_roles_reviewed": 1
+    "source_roles_reviewed": 1,
+    "implementation_family_id": "gcta",
+    "family_alias_of": "gcta",
+    "current_documentation": "docs/vignettes/gcta-tools.md",
+    "workflow_qualification": "docs/literature/fastgwa/QUALIFICATION.json",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "qualified_component_entrypoints": [
+      "gcta-tools FASTGWA_BINARY"
+    ],
+    "new_scoped_integration_credit": 0,
+    "upstream_family_credit_added": 0,
+    "native_family_credit_added": 0
   },
   {
     "id": "ltpi",
@@ -39441,7 +39457,7 @@
     "role": "Fine-mapping and colocalization",
     "current_coverage": "missing",
     "existing_source": null,
-    "coverage_note": "No equivalent workflow identified in the current source inventory.",
+    "coverage_note": "P181’s native coloc-clpp operation evaluates supplied xQTL and FinnGen credible-set probabilities. P183’s multi-causal eCAVIAR software remains pending.",
     "paper_count": 2,
     "papers": [
       "P181",
@@ -39449,10 +39465,21 @@
     ],
     "implementation_status": "missing",
     "implementation_source": null,
-    "implementation_scope": "No equivalent workflow identified in the current source inventory.",
+    "implementation_scope": "P181’s native coloc-clpp operation evaluates supplied xQTL and FinnGen credible-set probabilities. P183’s multi-causal eCAVIAR software remains pending.",
     "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
     "source_role_qualification": "docs/literature/gwas-study-roles/SOURCE-ROLES.json",
-    "source_roles_reviewed": 2
+    "source_roles_reviewed": 2,
+    "native_component_command": "coloc-clpp",
+    "native_component_source": "src/main/java/org/jlinalg/coloc/CredibleSetClpp.java",
+    "native_component_documentation": "docs/credible-set-clpp.md",
+    "native_component_qualification": "docs/literature/credible-set-clpp/JAVA-QUALIFICATION.json",
+    "native_component_papers": [
+      "P181"
+    ],
+    "native_component_family_credit": 0,
+    "pending_original_software_papers": [
+      "P183"
+    ]
   },
   {
     "id": "laddr",

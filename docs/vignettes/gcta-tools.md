@@ -100,3 +100,10 @@ These are the primary sources for the methods used in this workflow. Cite the re
 
 [Search the complete scientific bibliography](https://robbyjo.github.io/OmicsMatic/citations.html).
 <!-- SCIENTIFIC-CITATIONS:END -->
+
+
+## fastGWA-GLMM for binary traits
+
+Search the catalog for **fastGWA** to find the existing GCTA 1.94.1 `FASTGWA_BINARY` operation. Its saved Windows and Linux controls each included 512 samples and 4,096 variants. Within each platform, loading the original null model produced a byte-identical association table to a direct fit. All 4,096 saddlepoint approximations converged on each platform. [Original controls and checksums](../literature/fastgwa/QUALIFICATION.json)
+
+**The P140 study version is unresolved.** The MoBa educational-field analysis reports GCTA 1.91.7beta and a binary fastGWA-GLMM association. Yang Lab released that edition on October 8, 2018, added fastGWA on April 1, 2019, and added fastGWA-GLMM on June 1, 2021. Use 1.94.1 for the tested command. An exact study replay requires the authors’ actual binary or an independently identified compatible release and their analysis inputs. [P140 source review](../literature/gwas-study-roles/SOURCE-ROLES.json) · [Official release history](https://yanglab.westlake.edu.cn/software/gcta/)

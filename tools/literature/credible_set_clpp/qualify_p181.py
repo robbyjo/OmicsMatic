@@ -166,6 +166,6 @@ if __name__ == "__main__":
         parser.add_argument("--"+key, type=Path, required=True)
     args = parser.parse_args()
     product = qualification(args.work.resolve(), args.references.resolve(), args.java.resolve(), args.jar.resolve())
-    with args.out.open("x", encoding="utf-8") as stream:
+    with args.out.open("x", encoding="utf-8", newline="\n") as stream:
         json.dump(product, stream, indent=2)
         stream.write("\n")

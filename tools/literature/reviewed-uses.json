@@ -51535,7 +51535,7 @@
       "tool_id": "fastgwa",
       "analysis_role": "Binary mixed-model association in the Norwegian MoBa cohort",
       "use_summary": "MoBa used GCTA’s fastGWA-GLMM binary mode for ten educational fields, with a sparse relatedness matrix and saddlepoint adjustment for case-control imbalance. MoBa also ran adjusted and sex-specific follow-up analyses.",
-      "implementation_scope_note": "The reported GCTA command was --fastGWA-mlm-binary. FinnGen used REGENIE. The version refers to the enclosing GCTA release.",
+      "implementation_scope_note": "MoBa used binary fastGWA-GLMM. The existing GCTA 1.94.1 FASTGWA_BINARY operation is qualified. The reported GCTA 1.91.7beta release predates fastGWA and fastGWA-GLMM; the exact study executable is unresolved.",
       "evidence_paragraph_sha256": "7ed0f847c1481249bbdc1ed1a130e8480475f32152d169e1383625c51987a708",
       "evidence_paragraph_index": 55,
       "evidence_section": "Methods / Analyses / GWA meta-analyses",
@@ -51545,7 +51545,8 @@
         "record": "docs/literature/gwas-study-roles/SOURCE-ROLES.json",
         "attribution": "study analysis",
         "disposition": "direct"
-      }
+      },
+      "additional_study_evidence": "docs/literature/fastgwa/QUALIFICATION.json"
     },
     {
       "pmcid": "PMC11525182",
@@ -51571,7 +51572,7 @@
       "tool_id": "ecaviar",
       "analysis_role": "Credible-set colocalization statistic derived from SuSiE probabilities",
       "use_summary": "The authors matched xQTL and FinnGen R12 credible-set variants by coordinates and alleles. They summed the products of the two SuSiE inclusion probabilities across shared variants and used a CLPP threshold above 0.01 for 1,302 traits.",
-      "implementation_scope_note": "The paper describes an eCAVIAR-style statistic calculated from precomputed probabilities. It does not report running the upstream eCAVIAR executable.",
+      "implementation_scope_note": "The native coloc-clpp command computes the reported sum of allele-matched SuSiE posterior products. Eighteen single-variant study pairs agreed within FinnGen display precision. Original per-variant GTEx inputs for the other pairs remain unavailable.",
       "evidence_paragraph_sha256": "221db6084eb405b25bea8fdb21dd070d424c9bd373ed06f82fe57f1f82f8b3ed",
       "evidence_paragraph_index": 21,
       "evidence_section": "Methods / Colocalization between xQTLs and FinnGen GWAS",
@@ -51582,7 +51583,9 @@
         "attribution": "calculated eCAVIAR-style statistic from SuSiE PIPs",
         "disposition": "derived-statistic"
       },
-      "usage_context": "derived-colocalization-statistic"
+      "usage_context": "derived-colocalization-statistic",
+      "native_component_command": "coloc-clpp",
+      "additional_study_evidence": "docs/literature/credible-set-clpp/P181-RESULTS.json"
     },
     {
       "pmcid": "PMC12824624",
@@ -51590,7 +51593,7 @@
       "tool_id": "ecaviar",
       "analysis_role": "Multiple-causal-variant colocalization of brain regulatory signals",
       "use_summary": "The authors ran eCAVIAR as a sensitivity analysis of long noncoding and circular RNA eQTLs against protein-coding expression or splice QTLs. The patterns broadly agreed with the single-causal COLOC results.",
-      "implementation_scope_note": "The paper attributes these fits to eCAVIAR in two results paragraphs. COLOC posterior cutoffs and percentages reported nearby belong to the COLOC analyses. The named paragraphs give no eCAVIAR version.",
+      "implementation_scope_note": "The investigators used the multi-causal eCAVIAR software for RNA eQTL sensitivity analyses. The upstream eCAVIAR fit remains outstanding.",
       "evidence_paragraph_sha256": "fc122afdbefc01324cc8c286e6c1942d205f32b89d9fd6da194ff15a96fe7737",
       "evidence_paragraph_index": 26,
       "evidence_section": "Results / Relationship between lncRNA- or circRNA-eQTLs and PCG-eQTLs/sQTLs",

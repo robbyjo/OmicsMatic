@@ -61,12 +61,40 @@ def archive(work):
                 scope="Published supplementary table, original analysis scripts and publicly browsable FinnGen R12 regional SuSiE displays.")
 
 
+def verify_pinned(work, manifest):
+    """Recover the original API responses, including their original display order."""
+    work.mkdir(exist_ok=True, parents=True)
+    records = json.loads(manifest.read_bytes())["sources"]
+    if {r["name"]: r["source"] for r in records} != dict(sources()):
+        raise ValueError("Unexpected source selection in the reference receipt")
+    for r in records:
+        if r["uri"] != GCS + r["name"] or not str(r["generation"]).isdigit():
+            raise ValueError("Unexpected GCS reference " + r["name"])
+        pinned = r["uri"] + "#" + str(r["generation"])
+        data = subprocess.check_output(["gcloud", "storage", "cat", pinned])
+        if len(data) != r["bytes"] or hashlib.sha256(data).hexdigest() != r["sha256"]:
+            raise ValueError("Pinned source differs: " + r["name"])
+        local = work / r["name"]
+        if local.exists():
+            if local.read_bytes() != data:
+                raise ValueError("Existing local file differs: " + str(local))
+        else:
+            with local.open("xb") as stream:
+                stream.write(data)
+    return len(records)
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--work", type=Path, required=True)
-    cli.add_argument("--out", type=Path, required=True)
+    action = cli.add_mutually_exclusive_group(required=True)
+    action.add_argument("--verify-pinned", type=Path, help="restore and check the exact generations in a receipt")
+    action.add_argument("--out", type=Path, help="capture current source responses into a fresh receipt")
     args = cli.parse_args()
-    result = archive(args.work)
-    with args.out.open("x", encoding="utf-8") as stream:
-        json.dump(result, stream, indent=2)
-        stream.write("\n")
+    if args.verify_pinned:
+        print("Verified", verify_pinned(args.work, args.verify_pinned), "pinned references")
+    else:
+        result = archive(args.work)
+        with args.out.open("x", encoding="utf-8", newline="\n") as stream:
+            json.dump(result, stream, indent=2)
+            stream.write("\n")
