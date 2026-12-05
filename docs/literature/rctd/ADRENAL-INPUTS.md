@@ -9,6 +9,10 @@ The author-provided H5AD matrices contain normalized, noninteger expression. We 
 The ten-class Visium comparison uses one spatial object per donor, original `Reference` constructor defaults and full-mode RCTD. The constructor sampled the largest reference class from 38,557 to 10,000 cells and retained 31,589 reference cells overall. We fixed the sampling seed at 117 for the direct and packaged runs. The authors’ scripts normalize fitted spot weights before comparison and compute expected gene expression in a separate downstream operation. [Original scripts and exact line numbers](ADRENAL-SOURCE.json)
 
 
+## Visium section A1
+
+All 1,216 spots were fitted. Across ten cell types, the largest absolute difference between direct spacexr and the packaged command was 1.16 × 10⁻¹² or less. After the authors’ row normalization, the leading cell type agreed with the published atlas in 1,207 of 1,216 spots (99.3%). The mean absolute difference across the 12,160 public proportions was 0.00302. This comparison uses the raw GEO single-cell reference described above. Direct and packaged fits for sections B1, C1 and D1 are tracked separately. [Per-type comparisons and private retention checksums](ADRENAL-VISIUM-A1.json)
+
 ## Segmented Stereo-seq cells
 
 The three published Stereo-seq sections contain 225,177 segmented cells. Their displayed expression values decode to integer counts when the inverse log transform is scaled to each cell’s published UMI total. Across all 61,112,412 nonzero entries, the largest distance from an integer was below 1e-12. Reapplying the forward transform reproduced the displayed expression, and every cell’s detected-gene count matched. The donor-specific display coordinate transforms were verified against the packed cell identifiers. [Count and coordinate checks](ADRENAL-STEREO-COUNTS.json)
