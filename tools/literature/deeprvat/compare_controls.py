@@ -44,6 +44,17 @@ def comparison(direct, packaged):
     return result
 
 
+def contrast(grouped, individual):
+    observed = {}
+    for f in ("burdens.npy", "mean-burden.npy"):
+        a, b = [np.load(x / f, mmap_mode="r") for x in (grouped, individual)]
+        diff = a != b
+        observed[f] = {"different_values": int(diff.sum()), "max_absolute_difference": float(np.max(np.abs(a - b)))}
+        if a.ndim == 3:
+            observed[f]["affected_repeat_indices"] = list(map(int, np.flatnonzero(diff.any(axis=(0, 1)))))
+    return observed
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--work", type=Path, required=True)
@@ -60,17 +71,14 @@ def main():
     with zipfile.ZipFile(jar) as z:
         bridge = hashlib.sha256(z.read("org/jlinalg/omics/deeprvat/score.py")).hexdigest()
     scores = {}
-    for case in ("full", "small-source", "small-individual"):
+    cases = ["full", "small-source", "small-individual"]
+    if (saved / "packaged-full-individual").exists():
+        cases.append("full-individual")
+    for case in cases:
         scores[case] = comparison(r / ("direct-" + case), saved / ("packaged-" + case) / "results")
     grouped = saved / "packaged-small-source" / "results"
     individual = saved / "packaged-small-individual" / "results"
-    cross = {}
-    for f in ("burdens.npy", "mean-burden.npy"):
-        a, b = [np.load(x / f) for x in (grouped, individual)]
-        diff = a != b
-        cross[f] = {"different_values": int(diff.sum()), "max_absolute_difference": float(np.max(np.abs(a - b)))}
-        if a.ndim == 3:
-            cross[f]["affected_repeat_indices"] = list(map(int, np.flatnonzero(diff.any(axis=(0, 1)))))
+    cross = contrast(grouped, individual)
     prepared = saved / "packaged-prepare" / "results"
     prep = json.loads((prepared / "run.json").read_text())
     hashes = prep["native_input_sha256"]
@@ -94,6 +102,9 @@ def main():
                "The published Snakemake workflow passes all checkpoints jointly in ascending numeric order, so repeats "
                "1 and 2 each average 11 oriented checkpoint outputs and other repeats use one. The published "
                "models and reverse flags match Git v1.0.0 exactly."}
+    if "full-individual" in scores:
+        doc["grouping_contrast_on_same_1000_samples"] = contrast(
+            saved / "packaged-full/results", saved / "packaged-full-individual/results")
     args.out.write_text(json.dumps(doc, indent=2) + "\n")
 
 

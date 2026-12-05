@@ -34,11 +34,12 @@ with h5py.File("example/genotypes.h5") as source, h5py.File("example-first32.h5"
         dest.create_dataset(name, data=dataset[:32], dtype=dataset.dtype)
 PY
 "$PY" control_original.py --example example --h5 example/genotypes.h5 --grouping source --out direct-full
+"$PY" control_original.py --example example --h5 example/genotypes.h5 --grouping individual --out direct-full-individual
 "$PY" control_original.py --example example --h5 example-first32.h5 --grouping source --out direct-small-source
 "$PY" control_original.py --example example --h5 example-first32.h5 --grouping individual --out direct-small-individual
 ```
 
-For comparison, point the normal Java `deeprvat score` and `deeprvat prepare` commands at the same HDF5 and Parquet files. Name the three score directories `packaged-full`, `packaged-small-source` and `packaged-small-individual`. For `packaged-small-source`, pass `--export-native-inputs true`. Name the preparation directory `packaged-prepare`, and use the 32-sample HDF5. Save the qualifying Java JAR as `qualified.jar`. From this working directory run the following command with the expected JAR digest. [CLI options](WORKFLOW.md)
+For comparison, point the normal Java `deeprvat score` and `deeprvat prepare` commands at the same HDF5 and Parquet files. Name the score directories `packaged-full`, `packaged-full-individual`, `packaged-small-source` and `packaged-small-individual`. For `packaged-small-source` and `packaged-full`, pass `--export-native-inputs true`. Name the preparation directory `packaged-prepare`, and use the 32-sample HDF5. Save the qualifying Java JAR as `qualified.jar`. From this working directory run the following command with the expected JAR digest. [CLI options](WORKFLOW.md)
 
 ```sh
 "$PY" compare_controls.py --work . --jar-sha256 "$JAR_SHA256" --out SCORE-PACKAGED.json
