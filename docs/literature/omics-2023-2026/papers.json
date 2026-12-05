@@ -1801,18 +1801,25 @@
       {
         "tool_id": "nichenet",
         "tool": "NicheNet",
-        "analysis_role": "Ligand-target communication modelling",
+        "analysis_role": "Rank candidate astrocyte ligands for microglial receiver populations",
         "evidence_section": "Methods / snRNA-seq data analysis",
         "evidence_paragraph_index": 58,
         "matched_text": "Nichenet",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "7ac5f6a26cce7418153e9a7403abfdf334f35322d4e7eff88683c015cdd32779",
-        "use_summary": "Ligand-target communication modelling.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823418/ (section: Methods / snRNA-seq data analysis)"
+        "use_summary": "The authors ranked candidate ligands in mouse spinal-cord single-nucleus RNA data. They restricted ligands to enriched astrocyte subclusters, selected microglial receiver subtypes using NMF and compared receiver-enriched targets with all expressed receiver genes.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823418/ (section: Methods / snRNA-seq data analysis)",
+        "implementation_scope_note": "The original ligand-activity analysis, its prior network and the authors' sender/receiver selections require qualification.",
+        "source_role_qualification": {
+          "record": "docs/literature/cellex/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        },
+        "evidence_source_kind": "primary-jats",
+        "version_reported": null
       },
       {
         "tool_id": "scrublet",
@@ -7149,18 +7156,26 @@
       {
         "tool_id": "mapmycells",
         "tool": "MapMyCells",
-        "analysis_role": "Reference-based cell annotation",
+        "analysis_role": "Assign mouse visual-cortex nuclei to the Allen whole-brain taxonomy",
         "evidence_section": "Methods / Single-nucleus RNA sequencing / Clustering using MapMyCells",
         "evidence_paragraph_index": 54,
         "matched_text": "MapMyCells",
-        "extraction_score": 10,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "00e8e1fa413a1504c3311fae61d4dcbe08382de5935552c17d52f469c7870208",
-        "use_summary": "Reference-based cell annotation.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823447/ (section: Methods / Single-nucleus RNA sequencing / Clustering using MapMyCells)"
+        "use_summary": "The authors submitted their count AnnData to Allen MapMyCells for hierarchical mapping to the 10x Whole Mouse Brain taxonomy CCN20230722. They imported class, subclass and supertype labels into Seurat and excluded neuronal types outside visual cortex.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823447/ (section: Methods / Single-nucleus RNA sequencing / Clustering using MapMyCells)",
+        "implementation_scope_note": "Reference-taxonomy mapping remains pending. CCN20230722 identifies the taxonomy. The paper does not report a software release.",
+        "source_role_qualification": {
+          "record": "docs/literature/cellex/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        },
+        "evidence_source_kind": "primary-jats",
+        "version_reported": null,
+        "additional_study_evidence": "https://doi.org/10.5281/zenodo.17156454"
       },
       {
         "tool_id": "sctransform",
@@ -23196,18 +23211,29 @@
       {
         "tool_id": "scater",
         "tool": "scater",
-        "analysis_role": "Single-cell QC and expression summaries",
+        "analysis_role": "Compute PCA and UMAP of spatially resolved lung cells",
         "evidence_section": "Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD",
         "evidence_paragraph_index": 124,
         "matched_text": "scater",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "1.34.0",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "857cf8e06bcc599ecad70104b1605f092e4a93ca796c820fe89aacb180e6ec80",
-        "use_summary": "Single-cell QC and expression summaries.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823425/ (section: Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD)"
+        "use_summary": "The authors ran scater runPCA on variable genes from quality-filtered lung SingleCellExperiment objects and kept 15 PCs after inspecting the elbow plot. They then used scater runUMAP. Upstream scran selected genes with patient blocking and FDR 0.05.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823425/ (section: Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD)",
+        "implementation_scope_note": "Generic dimensionality-reduction methods provide partial overlap. The scater study workflow and its original patient-blocked feature selection still require qualification.",
+        "source_role_qualification": {
+          "record": "docs/literature/cellex/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        },
+        "evidence_source_kind": "primary-jats",
+        "version_reported": "1.34.0",
+        "version_evidence": {
+          "doi": "10.1038/s41586-025-09807-0",
+          "paragraph": 124
+        }
       },
       {
         "tool_id": "scran",
@@ -36582,18 +36608,27 @@
       {
         "tool_id": "archmap",
         "tool": "ArchMap",
-        "analysis_role": "Reference-based single-cell analysis",
+        "analysis_role": "Map single-cell query counts to trained reference atlases and assess transferred labels",
         "evidence_section": "Methods / Atlas preprocessing",
         "evidence_paragraph_index": 13,
         "matched_text": "ArchMap",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "52d3d3ab6a4a86252610be75b2bf08f47c7e2f4ffa0ab4378598417876e35ae4",
-        "use_summary": "Reference-based single-cell analysis.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649598/ (section: Methods / Atlas preprocessing)"
+        "use_summary": "The authors aligned query features to trained atlas models, cached reference latent posterior parameters and transferred labels to query cells. They assessed uncertainty in 15-neighbor reference space and demonstrated mapping a pulmonary-fibrosis dataset to the Human Lung Cell Atlas.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649598/ (section: Methods / Atlas preprocessing)",
+        "implementation_scope_note": "The archived ArchMap interface and worker are version 1.0.0. The deployed service build is unspecified. Original model-backed query mapping and uncertainty calculations remain pending.",
+        "source_role_qualification": {
+          "record": "docs/literature/cellex/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        },
+        "evidence_source_kind": "primary-jats",
+        "version_reported": null,
+        "archived_release": "1.0.0",
+        "archived_release_source": "https://doi.org/10.5281/zenodo.21908600"
       },
       {
         "tool_id": "leiden",
@@ -41715,18 +41750,29 @@
       {
         "tool_id": "popv",
         "tool": "popV",
-        "analysis_role": "Consensus single-cell type annotation",
+        "analysis_role": "Annotate cell types by consensus across eight reference-based predictors",
         "evidence_section": "Methods",
         "evidence_paragraph_index": 31,
-        "matched_text": "popv",
-        "extraction_score": 15,
+        "matched_text": "PopV",
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "0.2.2",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "86543236edfda9f9de24c5710da403bb099314e8a899b6d2c5788517ed87e3ed",
-        "use_summary": "Consensus single-cell type annotation.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631762/ (section: Methods)"
+        "use_summary": "The authors mapped queries to reference labels with eight predictors, including three harmonized nearest-neighbor methods. They compared majority voting with Cell Ontology aggregation of OnClass predictions and used the agreement score to flag uncertain annotations.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631762/ (section: Methods)",
+        "implementation_scope_note": "Original predictors, integration, ontology aggregation and agreement scoring remain pending. Human lung and thymus benchmarks and the authors' analysis code are public.",
+        "source_role_qualification": {
+          "record": "docs/literature/cellex/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        },
+        "evidence_source_kind": "primary-jats",
+        "version_reported": "0.2.2",
+        "version_evidence": {
+          "doi": "10.1038/s41588-024-01993-3",
+          "paragraph": 31
+        }
       },
       {
         "tool_id": "scanpy",
@@ -44909,18 +44955,29 @@
       {
         "tool_id": "snapatac2",
         "tool": "SnapATAC2",
-        "analysis_role": "ATAC processing, modified doublet detection and embedding",
+        "analysis_role": "Preprocess mouse EasySci chromatin-accessibility data",
         "evidence_section": "Methods / Cell filtering, clustering and annotation for EasySci-ATAC",
         "evidence_paragraph_index": 44,
         "matched_text": "SnapATAC2",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "1.99.99.3",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "808d16614db0ca2325533ab9d3c8403699836ffc117df40c733785647f52ac3b",
-        "use_summary": "ATAC processing, modified doublet detection and embedding.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703679/ (section: Methods / Cell filtering, clustering and annotation for EasySci-ATAC)"
+        "use_summary": "The authors used SnapATAC2 to preprocess EasySci-ATAC and reported discarding cells with fewer than 1,500 fragments and TSS enrichment below 2. They identified doublets by iterative clustering and assigned subsequent RNA-informed labels with scJoint.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703679/ (section: Methods / Cell filtering, clustering and annotation for EasySci-ATAC)",
+        "implementation_scope_note": "Original SnapATAC2 preprocessing remains pending. The paper identifies the release and the two QC thresholds. Its annotation stage uses a separate tool.",
+        "source_role_qualification": {
+          "record": "docs/literature/cellex/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        },
+        "evidence_source_kind": "primary-jats",
+        "version_reported": "1.99.99.3",
+        "version_evidence": {
+          "doi": "10.1038/s41588-023-01572-y",
+          "paragraph": 44
+        }
       },
       {
         "tool_id": "trimgalore",
@@ -82721,14 +82778,15 @@
         "evidence_paragraph_sha256": "26ca585f2df38c3b1a44850bc99969be9ae6ac5d275af9582e4a5081fd5dc2bc",
         "use_summary": "The authors used CELLEX on annotated subcutaneous-adipose single-nucleus counts from CRYO-Twin, KOBS and RYSA to obtain gene-by-cell-type expression specificity estimates for CELLECT.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568758/ (section: Methods / Prioritizing adipose cell types based on enriched heritability of abdominal obesity)",
-        "implementation_scope_note": "All three deposits supply counts and CellType labels. The version and precise filtering used for the study are unspecified. The original CELLEX specificity calculation awaits qualification.",
+        "implementation_scope_note": "CELLEX 1.2.2 supplies the qualified original preprocessing and Python analysis. Java calculates all four estimators and their aggregate from original summaries. The study's CELLEX release and exact preprocessing choices are unreported.",
         "source_role_qualification": {
           "record": "docs/literature/isotwas/SOURCE-ROLES.json",
           "attribution": "study methods"
         },
         "evidence_source_kind": "primary-jats",
         "version_reported": null,
-        "version_evidence": null
+        "version_evidence": null,
+        "current_implementation_qualification": "docs/literature/cellex/ORIGINAL-PACKAGED.json"
       },
       {
         "tool_id": "demuxlet",
@@ -93992,18 +94050,25 @@
       {
         "tool_id": "sccoda",
         "tool": "scCODA",
-        "analysis_role": "Compositional single-cell abundance analysis",
+        "analysis_role": "Test changes in cellular composition in dup15q brain",
         "evidence_section": "Material and methods / Bioinformatics analysis",
         "evidence_paragraph_index": 9,
         "matched_text": "scCODA",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "f39e9bcce0d5e22ab87bb7dcdbc660eb29d8dc07f72ae35f38a791634d0fa24d",
-        "use_summary": "Compositional single-cell abundance analysis.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339625/ (section: Material and methods / Bioinformatics analysis)"
+        "use_summary": "The authors used scCODA's Bayesian hierarchical model to test differences in relative cell-type abundance in human postmortem brain single-nucleus data. Separate Seurat and clusterProfiler analyses addressed expression and enrichment.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339625/ (section: Material and methods / Bioinformatics analysis)",
+        "implementation_scope_note": "Original composition-model fitting remains pending. The study methods leave the release, reference cell type, covariate model and effect-selection threshold unspecified.",
+        "source_role_qualification": {
+          "record": "docs/literature/cellex/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        },
+        "evidence_source_kind": "primary-jats",
+        "version_reported": null
       },
       {
         "tool_id": "scds",

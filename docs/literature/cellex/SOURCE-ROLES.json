@@ -1,0 +1,781 @@
+{
+  "checked_papers": 250,
+  "full_cohort_census": {
+    "cellex": "(?<![A-Za-z0-9_])cellex(?![A-Za-z0-9_])",
+    "nichenet": "(?<![A-Za-z0-9_])niche[-_ ]?net(?![A-Za-z0-9_])",
+    "mapmycells": "(?<![A-Za-z0-9_])map[-_ ]?my[-_ ]?cells(?![A-Za-z0-9_])",
+    "scater": "(?<![A-Za-z0-9_])scater(?![A-Za-z0-9_])",
+    "archmap": "(?<![A-Za-z0-9_])arch[-_ ]?map(?![A-Za-z0-9_])",
+    "popv": "(?<![A-Za-z0-9_])popv(?![A-Za-z0-9_])",
+    "snapatac2": "(?<![A-Za-z0-9_])snap[-_ ]?atac(?:[-_ ]v?\\.?)?2(?![A-Za-z0-9_])",
+    "sccoda": "(?<![A-Za-z0-9_])sc[-_ ]?coda(?![A-Za-z0-9_])"
+  },
+  "roles": {
+    "cellex": {
+      "P192": {
+        "pmcid": "PMC11568758",
+        "doi": "10.1016/j.ajhg.2024.10.001",
+        "xml_sha256": "6d8f96c90682633e9bbb02269e6cf2d94690dfe31e6f72d9c68770825e1ef658",
+        "review_disposition": "direct",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 22,
+            "section": "Methods / Prioritizing adipose cell types based on enriched heritability of abdominal obesity",
+            "paragraph_sha256": "26ca585f2df38c3b1a44850bc99969be9ae6ac5d275af9582e4a5081fd5dc2bc",
+            "matched_text": "CELLEX"
+          }
+        ],
+        "role": "Estimate expression specificity by adipose cell type",
+        "use_summary": "The authors used CELLEX to estimate expression specificity from single-nucleus RNA counts and annotated cell types in three Finnish adipose cohorts. The specificity profiles fed subsequent CELLECT trait-enrichment analysis.",
+        "scope": "CELLEX 1.2.2 supplies the qualified original preprocessing and Python analysis. Java calculates all four estimators and their aggregate from original summaries. The study's CELLEX release and exact preprocessing choices are unreported.",
+        "version_reported": null,
+        "inputs": [
+          "GSE236708",
+          "GSE269926",
+          "GSE274778"
+        ],
+        "prior_review": true
+      }
+    },
+    "nichenet": {
+      "P005": {
+        "pmcid": "PMC12823418",
+        "doi": "10.1038/s41586-025-09887-y",
+        "xml_sha256": "e77488573a78e002932ba5dd67336204b01eed1e60235a00b4e57c442179e74e",
+        "review_disposition": "direct",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 11,
+            "section": "White matter degeneration-associated microglia",
+            "paragraph_sha256": "98004c8b653dca9d44419672c8f291e229afe8ec4f1b620024d9bb77038a7dcc",
+            "matched_text": "NicheNet"
+          },
+          {
+            "paragraph_index": 13,
+            "section": "WDM intermingle with Ccn1+ LRAs",
+            "paragraph_sha256": "f83185004a3ffdf3c6054d0def5fc1d2068595d645d2b860b7dec20e652a4a19",
+            "matched_text": "NicheNet"
+          },
+          {
+            "paragraph_index": 58,
+            "section": "Methods / snRNA-seq data analysis",
+            "paragraph_sha256": "7ac5f6a26cce7418153e9a7403abfdf334f35322d4e7eff88683c015cdd32779",
+            "matched_text": "Nichenet"
+          }
+        ],
+        "role": "Rank candidate astrocyte ligands for microglial receiver populations",
+        "use_summary": "The authors ranked candidate ligands in mouse spinal-cord single-nucleus RNA data. They restricted ligands to enriched astrocyte subclusters, selected microglial receiver subtypes using NMF and compared receiver-enriched targets with all expressed receiver genes.",
+        "scope": "The original ligand-activity analysis, its prior network and the authors' sender/receiver selections require qualification.",
+        "version_reported": null,
+        "inputs": [
+          "GSE312911"
+        ],
+        "code": "https://github.com/chopralab/Lesion-remote_astrocytes_govern_microglia-mediated_white_matter_repair/tree/d85ec36ca82bf22ef5cd6b48e7e68f3f9b73508a"
+      }
+    },
+    "mapmycells": {
+      "P018": {
+        "pmcid": "PMC12823447",
+        "doi": "10.1038/s41586-025-09770-w",
+        "xml_sha256": "481dd1887424526f042a1651da067eb836e52d1a90ac370277b468a13acc6e9b",
+        "review_disposition": "direct",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 22,
+            "section": "snRNA-seq identifies cell targets of CCN1",
+            "paragraph_sha256": "63ec1515dec9b8dcf81c9264e20e29362667c6a983d9608fcbf4479598acab6e",
+            "matched_text": "MapMyCells"
+          },
+          {
+            "paragraph_index": 54,
+            "section": "Methods / Single-nucleus RNA sequencing / Clustering using MapMyCells",
+            "paragraph_sha256": "00e8e1fa413a1504c3311fae61d4dcbe08382de5935552c17d52f469c7870208",
+            "matched_text": "MapMyCells"
+          }
+        ],
+        "role": "Assign mouse visual-cortex nuclei to the Allen whole-brain taxonomy",
+        "use_summary": "The authors submitted their count AnnData to Allen MapMyCells for hierarchical mapping to the 10x Whole Mouse Brain taxonomy CCN20230722. They imported class, subclass and supertype labels into Seurat and excluded neuronal types outside visual cortex.",
+        "scope": "Reference-taxonomy mapping remains pending. CCN20230722 identifies the taxonomy. The paper does not report a software release.",
+        "version_reported": null,
+        "inputs": [
+          "GSE298814",
+          "10x Whole Mouse Brain taxonomy CCN20230722"
+        ],
+        "author_code": {
+          "url": "https://doi.org/10.5281/zenodo.17156454",
+          "file": "singlenucleusRNASeq_2.R",
+          "lines": [
+            324,
+            335
+          ],
+          "sha256": "14220e29c85c3079f8697835fa02add37d652319ff543ee0d5d3024425ae21d6"
+        }
+      },
+      "P158": {
+        "pmcid": "PMC12597831",
+        "doi": "10.1038/s41588-025-02368-y",
+        "xml_sha256": "43ad08ecc1cfa9a6ddc89d82679dcf2b5e69d29c23bdcea15009587bddf2b53a",
+        "review_disposition": "direct",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 28,
+            "section": "Methods / scATAC-seq and scRNA-seq library preparation and analyses",
+            "paragraph_sha256": "fe4a48372e4d69c8e930c737612330e6dfb203b8e8bad97cb856660c40fa86b0",
+            "matched_text": "MapMyCells"
+          }
+        ],
+        "role": "Identify mouse cell types from chromatin gene activity and RNA expression",
+        "use_summary": "The authors used MapMyCells for cell-type annotation on the scATAC gene-activity matrix and on their processed Parse single-cell RNA data.",
+        "scope": "The paper does not specify the mapper release. The two assay inputs need separate qualification.",
+        "version_reported": null,
+        "prior_review": true
+      }
+    },
+    "scater": {
+      "P051": {
+        "pmcid": "PMC12823425",
+        "doi": "10.1038/s41586-025-09807-0",
+        "xml_sha256": "9182a4004117036e7be71b48cabb34755f397746ef0fe821dfad01f64fa2c129",
+        "review_disposition": "direct",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 124,
+            "section": "Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD",
+            "paragraph_sha256": "857cf8e06bcc599ecad70104b1605f092e4a93ca796c820fe89aacb180e6ec80",
+            "matched_text": "scater"
+          }
+        ],
+        "role": "Compute PCA and UMAP of spatially resolved lung cells",
+        "use_summary": "The authors ran scater runPCA on variable genes from quality-filtered lung SingleCellExperiment objects and kept 15 PCs after inspecting the elbow plot. They then used scater runUMAP. Upstream scran selected genes with patient blocking and FDR 0.05.",
+        "scope": "Generic dimensionality-reduction methods provide partial overlap. The scater study workflow and its original patient-blocked feature selection still require qualification.",
+        "version_reported": "1.34.0",
+        "version_paragraph": 124,
+        "inputs": [
+          "Study spatial deposit and reconstruction limits documented in docs/literature/igraph/P051.md"
+        ]
+      }
+    },
+    "archmap": {
+      "P083": {
+        "pmcid": "PMC13649598",
+        "doi": "10.1038/s41588-026-02756-y",
+        "xml_sha256": "f02f643499d1a41663176713673b15200b1b4478947d7f7f0d3ad1785ff804f0",
+        "review_disposition": "direct",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 3,
+            "section": "Main",
+            "paragraph_sha256": "34a4fc8c7e3cf84e0e1bcdf97321cd209a5c7ccff7e3d8e2752243dabeb96e2d",
+            "matched_text": "ArchMap"
+          },
+          {
+            "paragraph_index": 4,
+            "section": "Main",
+            "paragraph_sha256": "ccfaed3da1c6493e3b0479c53351fa5107ea7020dd168853a8bc52c47595d01f",
+            "matched_text": "ArchMap"
+          },
+          {
+            "paragraph_index": 6,
+            "section": "Main",
+            "paragraph_sha256": "d349d396b7f5c59b86537c769a8a59e4ad8f7c16245a045f1ea09e62be3b0b68",
+            "matched_text": "ArchMap"
+          },
+          {
+            "paragraph_index": 7,
+            "section": "Main",
+            "paragraph_sha256": "f3070021e5bf974aeb73199e9114ceb5c964f241f26bf61139dfc6815d85536a",
+            "matched_text": "ArchMap"
+          },
+          {
+            "paragraph_index": 9,
+            "section": "Main",
+            "paragraph_sha256": "0e91229a0fddd80305114fbb9e701ad53f4e2469f479b1b39a92550628ad8251",
+            "matched_text": "ArchMap"
+          },
+          {
+            "paragraph_index": 10,
+            "section": "Main",
+            "paragraph_sha256": "2e0ff4835248b065d34bb7625d39e3142d2271141b34beee32173e6669398c89",
+            "matched_text": "ArchMap"
+          },
+          {
+            "paragraph_index": 11,
+            "section": "Main",
+            "paragraph_sha256": "718fad0b5d6a771539e8815da34e4105c3678bcad619d08a64f79e8d92bf8d29",
+            "matched_text": "ArchMap"
+          },
+          {
+            "paragraph_index": 12,
+            "section": "Main",
+            "paragraph_sha256": "08021ad9039f7e38b9ca71930a24e98ede9649fd320779e2ba83ae7ce169b91e",
+            "matched_text": "ArchMap"
+          },
+          {
+            "paragraph_index": 13,
+            "section": "Methods / Atlas preprocessing",
+            "paragraph_sha256": "52d3d3ab6a4a86252610be75b2bf08f47c7e2f4ffa0ab4378598417876e35ae4",
+            "matched_text": "ArchMap"
+          },
+          {
+            "paragraph_index": 16,
+            "section": "Methods / Query requirements",
+            "paragraph_sha256": "b7c0af6cf90bdc26c60f3235e8fa567c7d4eff4dbe26ddf0ea619c03152261bb",
+            "matched_text": "ArchMap"
+          },
+          {
+            "paragraph_index": 17,
+            "section": "Methods / Query requirements",
+            "paragraph_sha256": "fe69069eafb7ad2c88ba0a7bc874cf7579a55e89bf4295601797e5bae71cba21",
+            "matched_text": "ArchMap"
+          },
+          {
+            "paragraph_index": 18,
+            "section": "Methods / Mapping procedure",
+            "paragraph_sha256": "383639b9e95b06a10b5da5d83a600d720faa8e214d68f0f5eeefb4f352cf5acb",
+            "matched_text": "ArchMap"
+          },
+          {
+            "paragraph_index": 25,
+            "section": "Methods / Label transfer and uncertainty quantification",
+            "paragraph_sha256": "1f7530a5be9d4a47c303383baf0439aaaaec126b1fd7472c3a11c5f5248cbac2",
+            "matched_text": "ArchMap"
+          },
+          {
+            "paragraph_index": 38,
+            "section": "Methods / Query mapping onto HLCA",
+            "paragraph_sha256": "d750aa594737d4648cc02be9694cfb6e3bfdf39e6b4bb689c399097112a26446",
+            "matched_text": "ArchMap"
+          },
+          {
+            "paragraph_index": 40,
+            "section": "Methods / Query mapping onto HLCA",
+            "paragraph_sha256": "0bc6173a0ab7d7f04842bdb7997c819b049d054e51bcc5f7288c92cb6fbe9b5c",
+            "matched_text": "ArchMap"
+          },
+          {
+            "paragraph_index": 43,
+            "section": "Methods / Access to scvi-hub atlases",
+            "paragraph_sha256": "c77b2fe97007c844dacb93579044ea2bc9bf2fa483d44b8da4d689a7e9e7e0d0",
+            "matched_text": "ArchMap"
+          },
+          {
+            "paragraph_index": 44,
+            "section": "Methods / Access to scvi-hub atlases",
+            "paragraph_sha256": "8ddf270f7418f270176ef0a6d5eeb61e36e0936a074a7cb12ecfe62f96725942",
+            "matched_text": "ArchMap"
+          },
+          {
+            "paragraph_index": 45,
+            "section": "Methods / Atlas upload revision",
+            "paragraph_sha256": "052676a54c8ba4184867cf998518338110f02f661a765dcc178edbbcdc6c9b46",
+            "matched_text": "ArchMap"
+          },
+          {
+            "paragraph_index": 46,
+            "section": "Methods / Framework architecture",
+            "paragraph_sha256": "9333b15899ca2547078b88e14f84bde1256e2deeb9b8f7d1ba172656f343821e",
+            "matched_text": "ArchMap"
+          },
+          {
+            "paragraph_index": 48,
+            "section": "Methods / Framework architecture / Software tools for analysis",
+            "paragraph_sha256": "b9b54b48d6a1abe38a559b63f95180e45c535e66165297f5aaaedb698459b015",
+            "matched_text": "ArchMap"
+          },
+          {
+            "paragraph_index": 49,
+            "section": "Methods / Running ArchMap locally",
+            "paragraph_sha256": "d8483c2bdd8c02a4c7b7e5a8c613719d5784ac6b1994c99d76b4f1933a5ad448",
+            "matched_text": "ArchMap"
+          },
+          {
+            "paragraph_index": 50,
+            "section": "Methods / Number of epochs for mapping",
+            "paragraph_sha256": "967460979eb6f077d08b632cd17fe704714a67161cce4033e53b6df7e9dc9847",
+            "matched_text": "ArchMap"
+          },
+          {
+            "paragraph_index": 51,
+            "section": "Methods / Number of overlapping genes between query and reference",
+            "paragraph_sha256": "a7756d1ab3a2aa67e5e69f7fc1c9fb9b2ce67aa0ab2978b8c928e7ff0431b348",
+            "matched_text": "ArchMap"
+          }
+        ],
+        "role": "Map single-cell query counts to trained reference atlases and assess transferred labels",
+        "use_summary": "The authors aligned query features to trained atlas models, cached reference latent posterior parameters and transferred labels to query cells. They assessed uncertainty in 15-neighbor reference space and demonstrated mapping a pulmonary-fibrosis dataset to the Human Lung Cell Atlas.",
+        "scope": "The archived ArchMap interface and worker are version 1.0.0. The deployed service build is unspecified. Original model-backed query mapping and uncertainty calculations remain pending.",
+        "version_reported": null,
+        "archive_version": "1.0.0",
+        "archive": "https://doi.org/10.5281/zenodo.21908600",
+        "site": "https://github.com/theislab/archmap/tree/ead54e8bf5610398d2b675c6383ab0e384d7c3a7",
+        "worker": "https://github.com/theislab/archmap_data/tree/b65505f95d8dc8249b2d02483bf7c0540fd51017",
+        "inputs": [
+          "GSE132771",
+          "Human Lung Cell Atlas and its reference model"
+        ]
+      }
+    },
+    "popv": {
+      "P093": {
+        "pmcid": "PMC11631762",
+        "doi": "10.1038/s41588-024-01993-3",
+        "xml_sha256": "0a78b34e5fe4c639ecae089b6c3b4b31a82b993a03d669827ce1c1651ef6a4b9",
+        "review_disposition": "direct",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 3,
+            "section": "Main",
+            "paragraph_sha256": "a277b0d186d9183f8aa22633f987339fdd7febb0b0605d2f51c67ae7c951d0d0",
+            "matched_text": "popV"
+          },
+          {
+            "paragraph_index": 4,
+            "section": "Main",
+            "paragraph_sha256": "4bd31f0dccfe28507ff2ea65e139ac798ac35cbf93b66dfa975ffbe1e2b71a94",
+            "matched_text": "PopV"
+          },
+          {
+            "paragraph_index": 5,
+            "section": "Results / Overview of popV",
+            "paragraph_sha256": "734d9e41d9142bfd0194843124e525951c94e0b79ee05b2049a81e87e3465d74",
+            "matched_text": "PopV"
+          },
+          {
+            "paragraph_index": 6,
+            "section": "Results / Overview of popV",
+            "paragraph_sha256": "122caa0e4e5ad5e2e5c952f1a527c2fffbef6ea31e739a825758e2edacac3191",
+            "matched_text": "popV"
+          },
+          {
+            "paragraph_index": 7,
+            "section": "Results / Overview of popV",
+            "paragraph_sha256": "2f793721d7b3b0b6dd9bee3e4f3244e23f1e8434abf05d4c3a1cd45ff065505a",
+            "matched_text": "popV"
+          },
+          {
+            "paragraph_index": 8,
+            "section": "Results / Overview of popV",
+            "paragraph_sha256": "96c54461317432b3b9eaf1bc847e0ad3c444d6a1c3aa7052602b1235e0652a37",
+            "matched_text": "popV"
+          },
+          {
+            "paragraph_index": 9,
+            "section": "Results / Overview of popV",
+            "paragraph_sha256": "bba2e2c8ed90920ea0069d1c4f4f4b9cea7b31a99beb19eb53ee75b73177af59",
+            "matched_text": "PopV"
+          },
+          {
+            "paragraph_index": 10,
+            "section": "Results / PopV prediction score discriminates high- and low-quality annotations",
+            "paragraph_sha256": "1de65260f8552a0d8962befc7cc4bef8c69e99f9b2d08b3485fb2375941f9770",
+            "matched_text": "popV"
+          },
+          {
+            "paragraph_index": 11,
+            "section": "Results / PopV prediction score discriminates high- and low-quality annotations",
+            "paragraph_sha256": "e7bc088296ce358281234660491324df3de8a138f0710874dc6625136aa95b24",
+            "matched_text": "PopV"
+          },
+          {
+            "paragraph_index": 12,
+            "section": "Results / PopV prediction score discriminates high- and low-quality annotations",
+            "paragraph_sha256": "fd0e8a59890e78e08af0ecb48c680addbcc8917512f26acf3e10f4ae3d69ccec",
+            "matched_text": "popV"
+          },
+          {
+            "paragraph_index": 13,
+            "section": "Results / PopV prediction score discriminates high- and low-quality annotations",
+            "paragraph_sha256": "715197e47d6990077efcdd8647b1bebd420e3d675f0745891c1584072f09d1e1",
+            "matched_text": "popV"
+          },
+          {
+            "paragraph_index": 15,
+            "section": "Results / PopV prediction score discriminates high- and low-quality annotations",
+            "paragraph_sha256": "20275fdaa9c9e659d76f49b271eee03788da5a8abfbe499c6b46b73276ff2835",
+            "matched_text": "popV"
+          },
+          {
+            "paragraph_index": 16,
+            "section": "Results / PopV prediction score discriminates high- and low-quality annotations",
+            "paragraph_sha256": "b172f629754eecffb0d42233b400f5e7f98c901557d4e32aeb6ba3d21b9e9c26",
+            "matched_text": "PopV"
+          },
+          {
+            "paragraph_index": 18,
+            "section": "Results / PopV provides useful label transfer in case of drastic differences in cellular composition",
+            "paragraph_sha256": "fe9fd46222cb9f8c247f9d0ae27b1cf28b6dc2e697b7980e7f3ddf72f82013e5",
+            "matched_text": "popV"
+          },
+          {
+            "paragraph_index": 19,
+            "section": "Results / PopV provides useful label transfer in case of drastic differences in cellular composition",
+            "paragraph_sha256": "a32955a5d83bd287baf204cecedd03d93d11ce56311b9b71cad4299a6c5485c2",
+            "matched_text": "popV"
+          },
+          {
+            "paragraph_index": 22,
+            "section": "Results / PopV provides useful label transfer in case of drastic differences in cellular composition",
+            "paragraph_sha256": "05cf4e55e50179a6966b2bc6aea2b161b74606094abccc247609be58b743d0b2",
+            "matched_text": "popV"
+          },
+          {
+            "paragraph_index": 24,
+            "section": "Results / PopV provides useful label transfer in case of drastic differences in cellular composition",
+            "paragraph_sha256": "34989fad5d7b78443853835ada83fa5be37d26514fad90393174d859fa682a80",
+            "matched_text": "popV"
+          },
+          {
+            "paragraph_index": 25,
+            "section": "Results / PopV provides useful label transfer in case of drastic differences in cellular composition",
+            "paragraph_sha256": "b529ea98f368a7a482daecf7893dbbe8012a406dfef07fac8b04fef2a29e08f4",
+            "matched_text": "PopV"
+          },
+          {
+            "paragraph_index": 26,
+            "section": "Results / PopV provides useful label transfer in case of drastic differences in cellular composition",
+            "paragraph_sha256": "c1c8acb7d0ff0b48bfe1efdbcadc0df79f5c632b9eb82799dac4120cdf21a9d3",
+            "matched_text": "popV"
+          },
+          {
+            "paragraph_index": 27,
+            "section": "Discussion",
+            "paragraph_sha256": "ba1287e101e28ce41894c2aba50574294593a6fb1d37b820d040a4bc6fda29a7",
+            "matched_text": "popV"
+          },
+          {
+            "paragraph_index": 28,
+            "section": "Discussion",
+            "paragraph_sha256": "62f4dfc1d330fa62cbb59629e9188856f7b2a6edb598f473ae2f38d49bbb6868",
+            "matched_text": "PopV"
+          },
+          {
+            "paragraph_index": 29,
+            "section": "Discussion",
+            "paragraph_sha256": "33f1695b74f0efd50636de5424abc193cfb794403e81bcae57b31775e2103b90",
+            "matched_text": "PopV"
+          },
+          {
+            "paragraph_index": 30,
+            "section": "Discussion",
+            "paragraph_sha256": "6e3110bccecc194880f9c8774c02540355c593078fc326a1965a8d64db5ece96",
+            "matched_text": "popV"
+          },
+          {
+            "paragraph_index": 31,
+            "section": "Methods",
+            "paragraph_sha256": "86543236edfda9f9de24c5710da403bb099314e8a899b6d2c5788517ed87e3ed",
+            "matched_text": "PopV"
+          },
+          {
+            "paragraph_index": 32,
+            "section": "Methods / Datasets / Tabula Sapiens",
+            "paragraph_sha256": "50b4244025f6258e09009f6a554999bfadc7ed43dd00aa0d543f94b3abf8fbe9",
+            "matched_text": "popV"
+          },
+          {
+            "paragraph_index": 33,
+            "section": "Methods / Datasets / Lung Cell Atlas",
+            "paragraph_sha256": "185c1ea60e2d1729adcca5cf43b7e2877c1e16aa634c1cac4da6dca7279d90c5",
+            "matched_text": "popV"
+          },
+          {
+            "paragraph_index": 35,
+            "section": "Methods / Datasets / Thymus dataset",
+            "paragraph_sha256": "eecc82ee225eabf05c52c41b0dd5f6acf71e7610bfb77b9b054e003bd33e873d",
+            "matched_text": "popV"
+          },
+          {
+            "paragraph_index": 37,
+            "section": "Methods / Model parameters",
+            "paragraph_sha256": "eef6d7d980f9712716e01296bbb615b957c43be5bfcf02a02e0e387bc5e77e15",
+            "matched_text": "popV"
+          },
+          {
+            "paragraph_index": 38,
+            "section": "Methods / Model parameters",
+            "paragraph_sha256": "eae2210818ab203b7ccb152e4009645d9f8d8caf76d8487dc2a454f59f88d6c1",
+            "matched_text": "popV"
+          },
+          {
+            "paragraph_index": 39,
+            "section": "Methods / Model parameters / Preprocessing",
+            "paragraph_sha256": "8547cd7512d32c8b151112cba56b0203a16f08fae56b2c0b8fcc1e8377a11a9b",
+            "matched_text": "popV"
+          },
+          {
+            "paragraph_index": 40,
+            "section": "Methods / Model parameters / Preprocessing",
+            "paragraph_sha256": "cd8de264e2c3b6b1e0d719657072b27f32000e57b49ff02346f0552b52c72cfe",
+            "matched_text": "PopV"
+          },
+          {
+            "paragraph_index": 41,
+            "section": "Methods / Model parameters / BBKNN",
+            "paragraph_sha256": "88f08991652352a3c1fcbe3df0563001b12916663c96c573f687efd4eef7d3f7",
+            "matched_text": "popV"
+          },
+          {
+            "paragraph_index": 42,
+            "section": "Methods / Model parameters / Spanorama",
+            "paragraph_sha256": "90fd8f88832401453cb0e1ad634a6e4d764bd796f680667c4a499439ef609df0",
+            "matched_text": "popV"
+          },
+          {
+            "paragraph_index": 50,
+            "section": "Methods / Model parameters / Seurat label transfer",
+            "paragraph_sha256": "926273c2cf1907722683cfc3d2277b24f32b5c4c5be70877bd66cf0df549c446",
+            "matched_text": "popV"
+          },
+          {
+            "paragraph_index": 51,
+            "section": "Methods / Model parameters / Consensus voting",
+            "paragraph_sha256": "f8139db00c608de417029307a28e7654381bbded4954e25f3452426a0d2a3038",
+            "matched_text": "popV"
+          },
+          {
+            "paragraph_index": 52,
+            "section": "Methods / Evaluation metrics",
+            "paragraph_sha256": "187eb626c49006d551e88c20bf4a510dc6a69b80616337992bc44c3a249fd5ca",
+            "matched_text": "popV"
+          },
+          {
+            "paragraph_index": 57,
+            "section": "Methods / Evaluation metrics / Precision–recall curves",
+            "paragraph_sha256": "1b4289bb68354e1d134351ef0b06f0ac2c125fa2ba2f71de77e0c112b29d16ea",
+            "matched_text": "popV"
+          },
+          {
+            "paragraph_index": 58,
+            "section": "Methods / Evaluation metrics / Ablation experiment",
+            "paragraph_sha256": "6b5a7ebde43570702a0ce6528b27c58e860f819074215442be57178775026936",
+            "matched_text": "popV"
+          },
+          {
+            "paragraph_index": 59,
+            "section": "Methods / Evaluation metrics / Comparison to majority voting of SVM classifiers",
+            "paragraph_sha256": "63edf4780ac043bdeaf4e4398de5688fc28052a97e3c626c728b5293cd6e4328",
+            "matched_text": "popV"
+          },
+          {
+            "paragraph_index": 63,
+            "section": "Acknowledgements",
+            "paragraph_sha256": "9a6d66c0aedf75ed4ea4a6bf0952a1d4bd92b3ddad49934594db1781e46f8aaa",
+            "matched_text": "popV"
+          },
+          {
+            "paragraph_index": 64,
+            "section": "Author contributions",
+            "paragraph_sha256": "576304058abeeebb2141e160a26f86e66690fe29b401acb3402d23e0c12b064c",
+            "matched_text": "popV"
+          },
+          {
+            "paragraph_index": 66,
+            "section": "Data availability",
+            "paragraph_sha256": "72d1f22f3ce86c7faf7d08be2880ac0a4d36bae05c12b2d06ee78e061b8f820a",
+            "matched_text": "popV"
+          },
+          {
+            "paragraph_index": 67,
+            "section": "Code availability",
+            "paragraph_sha256": "15be9c80293530132ecf92a247add9a0df31d28f6d8b994db04419e2aa4065cc",
+            "matched_text": "popv"
+          },
+          {
+            "paragraph_index": 71,
+            "section": "Associated Data / Data Availability Statement",
+            "paragraph_sha256": "72d1f22f3ce86c7faf7d08be2880ac0a4d36bae05c12b2d06ee78e061b8f820a",
+            "matched_text": "popV"
+          },
+          {
+            "paragraph_index": 72,
+            "section": "Associated Data / Data Availability Statement",
+            "paragraph_sha256": "15be9c80293530132ecf92a247add9a0df31d28f6d8b994db04419e2aa4065cc",
+            "matched_text": "popv"
+          }
+        ],
+        "role": "Annotate cell types by consensus across eight reference-based predictors",
+        "use_summary": "The authors mapped queries to reference labels with eight predictors, including three harmonized nearest-neighbor methods. They compared majority voting with Cell Ontology aggregation of OnClass predictions and used the agreement score to flag uncertain annotations.",
+        "scope": "Original predictors, integration, ontology aggregation and agreement scoring remain pending. Human lung and thymus benchmarks and the authors' analysis code are public.",
+        "version_reported": "0.2.2",
+        "version_paragraph": 31,
+        "code": "https://github.com/YosefLab/popv-reproducibility/tree/ca25e36b916c2b0b04380d7d9c93bb8a9fe95d26",
+        "inputs": [
+          "CELLxGENE Tabula Sapiens e5f58829-1a66-40b5-a624-9046778e74f5",
+          "Lung 5d445965-6f1a-4b68-ba3a-b8f765155d3a",
+          "Thymus de13e3e2-23b6-40ed-a413-e9e12d7d3910"
+        ]
+      }
+    },
+    "snapatac2": {
+      "P043": {
+        "pmcid": "PMC10719105",
+        "doi": "10.1038/s41586-023-06824-9",
+        "xml_sha256": "f8770e7b1232faedccba9e6bc4ddb1fb4db75a536adeff8473458534dab4d5a1",
+        "review_disposition": "direct",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 5,
+            "section": "Single-cell analysis of the mouse brain",
+            "paragraph_sha256": "6bb7bab24f65561d74c33093fa0bf5002757becc7945c075f18d1da870811154",
+            "matched_text": "SnapATAC2"
+          },
+          {
+            "paragraph_index": 6,
+            "section": "Clustering and cell type annotation",
+            "paragraph_sha256": "96bff0d0017c06d8c80d46d3581a36ae96eb30613d04cddd4635ab483682f405",
+            "matched_text": "SnapATAC2"
+          },
+          {
+            "paragraph_index": 7,
+            "section": "Clustering and cell type annotation",
+            "paragraph_sha256": "7009ea81741a86744df990aad886dcfc10f1b3de1f64eb7d4797b9d6c0213166",
+            "matched_text": "SnapATAC2"
+          },
+          {
+            "paragraph_index": 29,
+            "section": "Methods / Processing and alignment of sequencing reads",
+            "paragraph_sha256": "a6ba6e8f25056652e8ba745457186780663a05cf202be2c6480a9601a18ab36b",
+            "matched_text": "SnapATAC2"
+          },
+          {
+            "paragraph_index": 30,
+            "section": "Methods / TSSe calculation",
+            "paragraph_sha256": "9a8425b7ec47b3d03c5170303bdaf746da045113a831eca6165e4b804c045eb2",
+            "matched_text": "SnapATAC2"
+          },
+          {
+            "paragraph_index": 31,
+            "section": "Methods / Nucleus filtering by quality control",
+            "paragraph_sha256": "d1e939e3649aa5407b8cd34b842bb79dd1c29751156c6e0ecdc1a4f9504c42d7",
+            "matched_text": "SnapATAC2"
+          },
+          {
+            "paragraph_index": 32,
+            "section": "Methods / Doublet removal",
+            "paragraph_sha256": "3c0fc350d5a4e432c62c191c8fc1ab71594c51df7f2cf9e92981e434de9a57e5",
+            "matched_text": "SnapATAC2"
+          },
+          {
+            "paragraph_index": 34,
+            "section": "Methods / Iterative cell clustering",
+            "paragraph_sha256": "89a3aaec3fe3a0df786c893a7913b3414769c272db7571606e7608075a1e3f41",
+            "matched_text": "SnapATAC2"
+          },
+          {
+            "paragraph_index": 35,
+            "section": "Methods / Iterative cell clustering / Feature selection",
+            "paragraph_sha256": "9113ac2d2ecae15c4962aac832d5075eca648ade070bd3deb1affea6ef96595d",
+            "matched_text": "SnapATAC2"
+          },
+          {
+            "paragraph_index": 36,
+            "section": "Methods / Iterative cell clustering / Dimensionality reduction",
+            "paragraph_sha256": "1eb3e22f59fc7127211feb381425a23a8eb6024b8bee4f132ad3568ed2dd3a62",
+            "matched_text": "SnapATAC2"
+          },
+          {
+            "paragraph_index": 37,
+            "section": "Methods / Iterative cell clustering / Graph-based clustering",
+            "paragraph_sha256": "a04f97e408d0f1e36b75032ae771e58e6a41a722b5fce146a4d2fa0e21cb7a45",
+            "matched_text": "SnapATAC2"
+          },
+          {
+            "paragraph_index": 39,
+            "section": "Methods / Integration analysis with scRNA-seq data",
+            "paragraph_sha256": "c8bfdeb9a14d3220e6d21348a5bf00f608375a01ff991610915cfb2bc709f04e",
+            "matched_text": "SnapATAC2"
+          }
+        ],
+        "role": "Filter, embed and iteratively cluster mouse-brain accessibility profiles",
+        "use_summary": "The authors used 500-bp tiles, coverage-based feature filtering and SnapATAC2's modified Scrublet. They removed scores above 0.5 using an expected doublet rate of 0.08, then constructed embeddings and hierarchically clustered nuclei.",
+        "scope": "SnapATAC2 preprocessing and iterative clustering remain pending.",
+        "version_reported": null,
+        "prior_review": true
+      },
+      "P099": {
+        "pmcid": "PMC10703679",
+        "doi": "10.1038/s41588-023-01572-y",
+        "xml_sha256": "eb2af1feea6cbbccd75e0e99e1a39b2be97ea787209a11a517023a41e02429d5",
+        "review_disposition": "direct",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 44,
+            "section": "Methods / Cell filtering, clustering and annotation for EasySci-ATAC",
+            "paragraph_sha256": "808d16614db0ca2325533ab9d3c8403699836ffc117df40c733785647f52ac3b",
+            "matched_text": "SnapATAC2"
+          }
+        ],
+        "role": "Preprocess mouse EasySci chromatin-accessibility data",
+        "use_summary": "The authors used SnapATAC2 to preprocess EasySci-ATAC and reported discarding cells with fewer than 1,500 fragments and TSS enrichment below 2. They identified doublets by iterative clustering and assigned subsequent RNA-informed labels with scJoint.",
+        "scope": "Original SnapATAC2 preprocessing remains pending. The paper identifies the release and the two QC thresholds. Its annotation stage uses a separate tool.",
+        "version_reported": "1.99.99.3",
+        "version_paragraph": 44,
+        "inputs": [
+          "GSE212606"
+        ],
+        "code": "https://github.com/JunyueCaoLab/EasySci"
+      }
+    },
+    "sccoda": {
+      "P046": {
+        "pmcid": "PMC13668669",
+        "doi": "10.1038/s41586-026-10987-6",
+        "xml_sha256": "06059f0f86607700494cb0b2477f8a9c03605b8c2089576e3b913baac4036be2",
+        "review_disposition": "direct",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 48,
+            "section": "Methods / scRNA-seq analysis of oRG",
+            "paragraph_sha256": "00f756f3938c6e375d58bf4d3b45de3442e1cbe876f51f93af14040144ce8bb6",
+            "matched_text": "scCODA"
+          }
+        ],
+        "role": "Detect changes in cell-type distributions",
+        "use_summary": "The authors used scCODA 0.1.9 with default settings to test changes in cell-type distribution. A separate scDist comparison concerned gene-expression differences.",
+        "scope": "The original Bayesian compositional model remains pending.",
+        "version_reported": "0.1.9",
+        "version_paragraph": 48,
+        "prior_review": true
+      },
+      "P225": {
+        "pmcid": "PMC11339625",
+        "doi": "10.1016/j.ajhg.2024.07.002",
+        "xml_sha256": "f4c7cb7cfd0297a8b747f96b56b034512cdcfc8203327f8da0cf4653c2f3c347",
+        "review_disposition": "direct",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 9,
+            "section": "Material and methods / Bioinformatics analysis",
+            "paragraph_sha256": "f39e9bcce0d5e22ab87bb7dcdbc660eb29d8dc07f72ae35f38a791634d0fa24d",
+            "matched_text": "scCODA"
+          }
+        ],
+        "role": "Test changes in cellular composition in dup15q brain",
+        "use_summary": "The authors used scCODA's Bayesian hierarchical model to test differences in relative cell-type abundance in human postmortem brain single-nucleus data. Separate Seurat and clusterProfiler analyses addressed expression and enrichment.",
+        "scope": "Original composition-model fitting remains pending. The study methods leave the release, reference cell type, covariate model and effect-selection threshold unspecified.",
+        "version_reported": null,
+        "inputs": [
+          "dbGaP phs000639v3p1 (authorized access)",
+          "SFARI Base (access by application)"
+        ]
+      }
+    }
+  },
+  "resource_mentions": {
+    "P059": {
+      "tool": "mapmycells",
+      "doi": "10.1038/s41586-023-06812-z",
+      "pmcid": "PMC10719114",
+      "xml_sha256": "48771a4387270374add8ea5c2127306e44260dc2dc2d82b0ceb358a060ca1b94",
+      "named_paragraphs": [
+        {
+          "paragraph_index": 17,
+          "section": "An interactive online platform for the atlas",
+          "paragraph_sha256": "11c8fced262ba24406cc4785ff5980c583961fb4662177e38683f3921a47323d",
+          "matched_text": "MapMyCells"
+        }
+      ],
+      "reason": "The authors released the MapMyCells portal for future users. This paragraph does not report running that portal on study inputs. The cited mapping implementation is scrattch.mapping."
+    }
+  }
+}

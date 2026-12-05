@@ -1,3 +1,17 @@
+# Cell-type expression specificity and seven related software uses
+
+250 papers · 506 named tools · 282 validated families (61 native, 221 upstream) · 2,827 of 2,871 observations reviewed · 44 pending · 203 missing labels.
+
+CELLEX provides 18 specificity tables from annotated counts or saved release summaries. Seven newly reviewed paper observations cover cell-type annotation, communication, dimensionality reduction, accessibility and composition.
+
+**Warnings and required actions**
+
+Raw counts require the original CELLEX 1.2.2 environment. Use prepare to save the ten summaries for subsequent Java scoring. P192 donor and cell-type selections differ across deposits. CELLECT enrichment and the seven related software operations still need separate qualification.
+
+[Software, study inputs and qualification limits](../../literature/cellex/STUDY-ROLES.md)
+
+---
+
 # Isoform association and six related human omics methods
 
 250 papers · 506 named tools · 281 validated families (60 native, 221 upstream) · 2,820 of 2,871 observations reviewed · 51 pending · 204 missing labels.

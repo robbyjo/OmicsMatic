@@ -1,3 +1,17 @@
+# Cell-type expression specificity and seven related software uses
+
+250 papers · 506 named tools · 282 validated families (61 native, 221 upstream) · 2,827 of 2,871 observations reviewed · 44 pending · 203 missing labels.
+
+CELLEX provides 18 specificity tables from annotated counts or saved release summaries. Seven newly reviewed paper observations cover cell-type annotation, communication, dimensionality reduction, accessibility and composition.
+
+**Warnings and required actions**
+
+Raw counts require the original CELLEX 1.2.2 environment. Use prepare to save the ten summaries for subsequent Java scoring. P192 donor and cell-type selections differ across deposits. CELLECT enrichment and the seven related software operations still need separate qualification.
+
+[Software, study inputs and qualification limits](../../literature/cellex/STUDY-ROLES.md)
+
+---
+
 # Isoform association and six related human omics methods
 
 250 papers · 506 named tools · 281 validated families (60 native, 221 upstream) · 2,820 of 2,871 observations reviewed · 51 pending · 204 missing labels.
@@ -2252,7 +2266,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | GREAT | 2 | native-subset-validated | Native GREAT regulatory domains, peak-to-gene assignments and explicit-background region enrichment, with a separate count-table replay for published results. |
 | IRanges | 2 | method-overlap | Related native interval arithmetic exists; R IntegerRanges/Rle, grouping and package-specific metadata/recycling semantics require separate work. |
 | HyPhy | 2 | missing | Distinct named program identified during primary-text completeness review. Parent suite mentions, another program or resource format do not supply this implementation; source-specific integration and original validation pending. |
-| MapMyCells | 2 | missing | No validated equivalent workflow identified in the current source inventory. |
+| MapMyCells | 2 | missing | Reference-taxonomy mapping remains pending. CCN20230722 identifies the taxonomy. The paper does not report a software release. The paper does not specify the mapper release. The two assay inputs need separate qualification. |
 | variancePartition | 2 | upstream-adapter-validated | Native single-predictor fractions, variancePartition 1.33.11 mixed and weighted models, and the original 1.24.0 repeated-measures dream count workflow. |
 | Vireo | 2 | upstream-adapter-validated | Original Vireo 0.5.8 estimates donor and doublet probabilities from pooled allele counts, with a complete, partial or absent donor reference. Java exports its singlets with the original barcode suffixes. |
 | Palantir | 2 | upstream-adapter-validated | Original Palantir1.4.4/1.4.6 diffusion maps, trajectory and combined coordinate workflows with explicit float64 PCA/multiscale inputs, DataFrame versus coordinate-only AnnData interface, roots, terminal/waypoint policies, backend, scientific parameters and seeds. Native Java audits observed kernel equations, transition/eigenpair residuals, exact native multiscale coordinates, scaling, version-specific weights, Markov/absorption equations, projection, preclip entropy, original below0.01 clipping and complete TSV exports. Neighbors, ARPACK, RNG, graph/waypoint/root/terminal selection and trajectory fitting remain original upstream, not an independent refit. No expression normalization/HVG/PCA fitting, gene trends, unreported paper edition/options or whole-paper reproduction. P024 selects a maximum correlation over200 roots; P094 uses diffusion space upstream of scFates, not a demonstrated Palantir fate workflow. Read PALANTIR_WORKFLOW_DEVELOPMENT.md. |
@@ -2266,10 +2280,10 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | ggtree | 2 | missing | Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending. |
 | MetaBAT2 | 2 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
 | inferCNV | 2 | upstream-adapter-validated | Original inferCNV 1.3.3 and 1.14.2 expression-derived copy-number profiles from annotated gene-by-cell counts, including named-reference and all-cell baselines, six-state HMM calls and version-compatible Bayesian filtering. |
-| SnapATAC2 | 2 | missing | No validated equivalent workflow identified in the current source inventory. |
+| SnapATAC2 | 2 | missing | SnapATAC2 preprocessing and iterative clustering remain pending. Original SnapATAC2 preprocessing remains pending. The paper identifies the release and the two QC thresholds. Its annotation stage uses a separate tool. |
 | Cicero | 2 | upstream-adapter-validated | Separate development original Cicero-Monocle3 1.3.9 co-accessibility workflow from explicit raw counts, prepared coordinates and genome lengths: aggregation, distance calibration, complete glasso models/connections and native axes/counts/nearest/covariance/penalty/reconciliation audits. Java-only supplied-prediction reuse applies explicit coordinate/overlap/endpoint choices and accessibility membership without a gene-expression filter or score repair. Original NA, window dispositions and WI asymmetry remain visible. No historical paper environment, author-specific shuffle/filter direction, TSS annotation, CCAN, gene activity or biological calibration is inferred. Read CICERO_COACCESSIBILITY_DEVELOPMENT.md and CICERO_PREDICTION_SUBSET_DEVELOPMENT.md. |
 | CIBERSORT | 2 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
-| scCODA | 2 | missing | No validated equivalent workflow identified in the current source inventory. |
+| scCODA | 2 | missing | The original Bayesian compositional model remains pending. Original composition-model fitting remains pending. The study methods leave the release, reference cell type, covariate model and effect-selection threshold unspecified. |
 | cemba-data / YAP | 2 | missing | Individually identified in primary Methods during completeness review; scientific role, resource-only use and runtime requirements must be checked per paper; integration pending. |
 | scHiCluster | 2 | missing | Individually identified in primary Methods during completeness review; scientific role, resource-only use and runtime requirements must be checked per paper; integration pending. |
 | RCTD | 2 | upstream-adapter-validated | Original spacexr 2.2.1 full-mode spatial cell-type weights and doublet-mode fitting, including classification, rejection and filtering. Accepts original RDS objects or labeled raw counts in TSV and Matrix Market formats. |
@@ -2310,7 +2324,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | MaltExtract | 1 | missing | P002 supplement section 3.3 names MaltExtract but does not state its version/settings. Qualify a permitted original provider, reference taxonomy/resources and the declared extraction/filter choices. Manual candidate assessment and the separate 7508-genome bacterial rescreen remain distinct. The old standalone repository README explicitly refers users to HOPS for current instructions. Read MALT_HOPS_PAPER_ROLES.md; no extraction or biological result is admitted. |
 | nf-core/eager | 1 | missing | Recovered from individually read primary alignment Methods. Exact workflow/input/platform integration and real upstream validation remain pending; no standalone CLI or complete pipeline equivalence is assumed. |
 | Avocado | 1 | missing | Reusing published imputed tracks is distinct from running Avocado or recreating its model. |
-| NicheNet | 1 | missing | No equivalent workflow identified in the current source inventory. |
+| NicheNet | 1 | missing | The original ligand-activity analysis, its prior network and the authors' sender/receiver selections require qualification. |
 | AutoDock Vina | 1 | missing | Discovered during per-paper completeness review; integration and independent validation pending. |
 | Hornet | 1 | missing | Study-specific modified WASP pipeline remains missing; source/version, allele swaps and species-specific variants require separate integration. |
 | pycisTarget | 1 | missing | The specific Python motif workflow and its supplied databases remain missing. |
@@ -2345,7 +2359,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | scDist | 1 | missing | No validated equivalent workflow identified in the current source inventory. |
 | BAMTools | 1 | missing | Related SAM/BAM operations exist through other programs; actual BAMTools integration and published-version compatibility remain missing. |
 | TPMCalculator | 1 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
-| scater | 1 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |
+| scater | 1 | method-overlap | Generic dimensionality-reduction methods provide partial overlap. The scater study workflow and its original patient-blocked feature selection still require qualification. |
 | SingleM | 1 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
 | biobambam2 | 1 | missing | Related BAM/QC tools do not establish biobambam2 clipping, duplicate semantics or published-version equivalence. |
 | qnorm | 1 | native-subset-validated | Native finite float64 column-wise rank-target normalization, default rank means or supplied sorted target, tied-rank averages and exact input/output order. 500actual original0.8.0cases/61403values, independent API/CLI/error/precision checks and20packaged runs. Explicit raw/estimated/continuous input units; raw integer text limited to2^53-1. No float32/int32 casting, ndarray axis0 transpose, pandas/incremental/multiprocessing, inverse-normal scoring, bitwise or downstream/full-paper parity. See QNORM_WORKFLOWS.md |
@@ -2356,12 +2370,12 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | HiFiAdapterFilt | 1 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
 | BridgePRS | 1 | missing | Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending. |
 | SPRINTER | 1 | missing | Discovered during per-paper completeness review; integration and independent validation pending. |
-| ArchMap | 1 | missing | Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending. |
+| ArchMap | 1 | missing | The archived ArchMap interface and worker are version 1.0.0. The deployed service build is unspecified. Original model-backed query mapping and uncertainty calculations remain pending. |
 | splitpipe | 1 | missing | No validated equivalent workflow identified in the current source inventory. |
 | Manta | 1 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
 | ProteinPaint | 1 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
 | MultiXcan | 1 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |
-| popV | 1 | missing | Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending. |
+| popV | 1 | missing | Original predictors, integration, ontology aggregation and agreement scoring remain pending. Human lung and thymus benchmarks and the authors' analysis code are public. |
 | scFates | 1 | upstream-adapter-validated | Original scFates1.2.5/SimplePPT1.1.7 CPU Euclidean principal tree, explicit retained-node or supplied observation root, and likelihood/probabilistic pseudotime on declared float64 CSV/TSV coordinates. Optional matching weights and initial nodes; native Java audits observed fitting systems/convergence/diagnostics, pruning, weighted roots, source segments/projections/milestones and complete exports. MST/RNG, fitting, probabilistic draws and NumPy sort ties execute unchanged upstream, not an independent refit. P094 reports distinct200-node UMAP and3000-node diffusion settings; tested synthetic controls do not establish its unreported edition, root, iterations or biological results. No normalization/HVG/PCA/UMAP/diffusion construction, R/GAM, GPU, full-package or whole-paper reproduction. See SCFATES_WORKFLOW.md. |
 | NS-Forest | 1 | missing | No validated equivalent workflow identified in the current source inventory. |
 | CCplotR | 1 | missing | Primary P100 names CCplotR0.99.3 for visualization. A generic plotter is not validated named-package equivalence. |
@@ -2418,7 +2432,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | CIRIquant | 1 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
 | ataqv | 1 | missing | The named ATAC QC workflow and its metric definitions remain missing. |
 | CELLECT | 1 | missing | Original CELLECT annotation construction and stratified LD-score regression still require qualification. Table S1 supplies the observed cell-type estimates and standard errors. |
-| CELLEX | 1 | missing | All three deposits supply counts and CellType labels. The version and precise filtering used for the study are unspecified. The original CELLEX specificity calculation awaits qualification. |
+| CELLEX | 1 | native-subset-validated | Calculate the CELLEX 1.2.2 DET, EP, GES and NSI estimators, their nulls, empirical probabilities, specificity ranks, ESmu and ESsd in Java from original summaries. For raw counts the package runs original preprocessing or the complete upstream analysis. CELLECT LD-score enrichment is a separate pending family. |
 | DEXSeq | 1 | missing | The DEXSeq version is unreported. Model fitting remains pending. The deposited switch tables can check selected results, while the original participant inputs require access. |
 | liftOver R workflow (rtracklayer interface) | 1 | missing | Named workflow is distinct from the UCSC executable and from the general rtracklayer package. Primary paper/citation identifies the R interface; versions remain explicit. |
 | SUPPA2 | 1 | missing | The released script uses SUPPA 2.3. Event generation and PSI calculation remain pending. The Figshare deposit contains sQTL test results, while the original per-sample analyses refer to study expression inputs. |

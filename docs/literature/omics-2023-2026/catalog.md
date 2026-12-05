@@ -1,3 +1,17 @@
+# Cell-type expression specificity and seven related software uses
+
+250 papers · 506 named tools · 282 validated families (61 native, 221 upstream) · 2,827 of 2,871 observations reviewed · 44 pending · 203 missing labels.
+
+CELLEX provides 18 specificity tables from annotated counts or saved release summaries. Seven newly reviewed paper observations cover cell-type annotation, communication, dimensionality reduction, accessibility and composition.
+
+**Warnings and required actions**
+
+Raw counts require the original CELLEX 1.2.2 environment. Use prepare to save the ten summaries for subsequent Java scoring. P192 donor and cell-type selections differ across deposits. CELLECT enrichment and the seven related software operations still need separate qualification.
+
+[Software, study inputs and qualification limits](../../literature/cellex/STUDY-ROLES.md)
+
+---
+
 # Isoform association and six related human omics methods
 
 250 papers · 506 named tools · 281 validated families (60 native, 221 upstream) · 2,820 of 2,871 observations reviewed · 51 pending · 204 missing labels.
@@ -2067,7 +2081,7 @@ Nature · 2025-12-17 · [DOI](https://doi.org/10.1038/s41586-025-09887-y) · [Pr
 | Harmony | Harmony corrected batches after library normalization and log transformation. The retained dataset contained 230,620 nuclei from 35 samples for cell-type analysis. | Methods / snRNA-seq data analysis |
 | HTSeq | Used HT-seq 0.6.0 to determine RNA-seq read counts after STAR alignment to mouse mm10. Subsequent gene filtering and differential expression used separate expression criteria and edgeR. | Methods / Astrocyte ribosome-associated mRNA isolation, RNA-seq and analysis |
 | MetaboAnalyst | Compared DIA-NN protein groups from CCN1 and control co-immunoprecipitates with unadjusted two-sided t-tests in MetaboAnalyst 6.0. The two reported significance thresholds select different proteins in Supplementary Data 5. | Methods / CCN1 co-immunoprecipitation / Proteomic data analysis |
-| NicheNet | Ligand-target communication modelling. | Methods / snRNA-seq data analysis |
+| NicheNet | The authors ranked candidate ligands in mouse spinal-cord single-nucleus RNA data. They restricted ligands to enriched astrocyte subclusters, selected microglial receiver subtypes using NMF and compared receiver-enriched targets with all expressed receiver genes. | Methods / snRNA-seq data analysis |
 | Scrublet | Removed predicted doublets independently per sample, after mitochondrial/count and gene-prevalence QC; concatenation, normalization to 10000, logarithm and Harmony followed. | Methods / snRNA-seq data analysis |
 | Space Ranger | Processed manually annotated tissue spots and aligned mouse spinal-cord reads against mm10-2020-A. Loupe supplied the initial spot annotation. | Methods / Spatial transcriptomics analysis |
 | STAR | Splice-aware bulk RNA read alignment and optional raw gene counts. | Methods / Astrocyte ribosome-associated mRNA isolation, RNA-seq and analysis |
@@ -2333,7 +2347,7 @@ Nature · 2025-12-17 · [DOI](https://doi.org/10.1038/s41586-025-09770-w) · [Pr
 | DESeq2 | Called DESeq2 1.14.1 through HOMER 4.10 getDiffExpression.pl, using the described default normalization and replicate-based dispersion handling. Selected differentially expressed genes at BH-adjusted P<0.05. | Methods / Bulk RNA sequencing / Processing and analysis / RNA-sequencing mapping, analysis and statistics |
 | GSEA | Ranked gene-set enrichment. | Methods / Bulk RNA sequencing / Processing and analysis / Pathway analysis |
 | Harmony | Seurat IntegrateLayers used Harmony with the SCT assay to integrate runs before dimensional reduction and clustering. | Methods / Single-nucleus RNA sequencing / Data preprocessing |
-| MapMyCells | Reference-based cell annotation. | Methods / Single-nucleus RNA sequencing / Clustering using MapMyCells |
+| MapMyCells | The authors submitted their count AnnData to Allen MapMyCells for hierarchical mapping to the 10x Whole Mouse Brain taxonomy CCN20230722. They imported class, subclass and supertype labels into Seurat and excluded neuronal types outside visual cortex. | Methods / Single-nucleus RNA sequencing / Clustering using MapMyCells |
 | sctransform | Used Seurat 5.1 SCTransform defaults for clustering and visualization after CellRanger 8.0.1 aggregation; differential expression and other analyses used a separately NormalizeData-processed RNA layer. | Methods / Single-nucleus RNA sequencing / Data preprocessing |
 | Seurat | Single-cell QC, normalization, integration, clustering or annotation. | Methods / Single-nucleus RNA sequencing / Data preprocessing |
 | STAR | Splice-aware bulk RNA read alignment and optional raw gene counts. | Methods / Bulk RNA sequencing / Processing and analysis / RNA-sequencing mapping, analysis and statistics |
@@ -3061,7 +3075,7 @@ Nature · 2025-12-03 · [DOI](https://doi.org/10.1038/s41586-025-09807-0) · [Pr
 | Monocle | Applied the Monocle3 pipeline with Batchelor 1.20.0 integration, Monocle3 1.3.7 dimensional reduction/clustering and pseudotime; a separate Wilcoxon test compared immature control and Tgfbr2-mutant cells. | Methods / Single-cell transcriptomics on mouse neutrophils / Velocyto analysis |
 | RSEM | Quantified expression with RSEM 1.3.1 using stated default options against GRCm38 or GRCh38, depending on the analysis. | Methods / Bulk RNA sequencing of mice and human-derived neutrophils |
 | SAMtools | The adapted preprocessing removed antibody alignments and renamed the UMI tag from MA to UB before running velocyto. | Methods / Single-cell transcriptomics on mouse neutrophils / Velocyto analysis |
-| scater | Single-cell QC and expression summaries. | Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD |
+| scater | The authors ran scater runPCA on variable genes from quality-filtered lung SingleCellExperiment objects and kept 15 PCs after inspecting the elbow plot. They then used scater runUMAP. Upstream scran selected genes with patient blocking and FDR 0.05. | Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD |
 | scran | Single-cell normalization and variance modelling. | Methods / Single-cell transcriptomics on human neutrophils / Spatial analysis of human lung specimens using Visium HD |
 | sctransform | Used Seurat 5.1 SCTransform for spatial PDAC and myocardial-infarction profiles, followed by a top-ten-percent variable-gene choice, scaling, 20-PC analysis and Leiden clustering. | Methods / Single-cell transcriptomics on human neutrophils / Analyses of PDAC and myocardial infarction (MI) models |
 | scVelo | RNA velocity analysis. | Methods / Single-cell transcriptomics on mouse neutrophils / Velocyto analysis |
@@ -3655,7 +3669,7 @@ Nature Genetics · 2026-09-30 · [DOI](https://doi.org/10.1038/s41588-026-02756-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| ArchMap | Reference-based single-cell analysis. | Methods / Atlas preprocessing |
+| ArchMap | The authors aligned query features to trained atlas models, cached reference latent posterior parameters and transferred labels to query cells. They assessed uncertainty in 15-neighbor reference space and demonstrated mapping a pulmonary-fibrosis dataset to the Human Lung Cell Atlas. | Methods / Atlas preprocessing |
 | Leiden | Compared local entropy of query Leiden cluster labels before and after reference mapping to score cluster preservation. | Methods / Performance metrics |
 | Scanpy | Single-cell expression processing and analysis. | Methods / Framework architecture / Software tools for analysis |
 | scArches | Single-cell reference transfer. | Methods / Label transfer and uncertainty quantification |
@@ -3871,7 +3885,7 @@ Nature Genetics · 2024-11-20 · [DOI](https://doi.org/10.1038/s41588-024-01993-
 | --- | --- | --- |
 | CellTypist | Reference-based cell-type classification. | Methods |
 | Harmony-PyTorch | The authors used harmony.harmonize to embed query and reference cells jointly, followed by a kNN label classifier. They describe this GPU-enabled option as an addition to popV and explicitly limit its use across the manuscript. | Methods |
-| popV | Consensus single-cell type annotation. | Methods |
+| popV | The authors mapped queries to reference labels with eight predictors, including three harmonized nearest-neighbor methods. They compared majority voting with Cell Ontology aggregation of OnClass predictions and used the agreement score to flag uncertain annotations. | Methods |
 | Scanpy | Single-cell expression processing and analysis. | Methods |
 | scArches | Single-cell reference transfer. | Methods / Model parameters / scVI |
 | scVI | Used scvi-tools 1.0.3 in popV: scVI embeddings for downstream kNN and scANVI reference/query label prediction, with pretrained reference mappings through scArches. Reported scVI settings include dropout 0.05, three layers,20 latent variables, NB likelihood, encoded covariates, layer normalization on both networks and 20 KL-warmup epochs. | Methods |
@@ -4002,7 +4016,7 @@ Nature Genetics · 2023-11-30 · [DOI](https://doi.org/10.1038/s41588-023-01572-
 | Scrublet | Used Scrublet for doublet removal after RT-primer-aware cell merging and quality filtering in a large single-cell dataset. | Methods / Cell clustering and annotation analysis |
 | Seurat | Used for cell clustering; cell annotation. | Methods / Cell clustering and annotation analysis |
 | Signac | Used Signac 1.7.0 RunTFIDF and RunSVD for peak-count LSI and used dimensions 2–30 for UMAP. The motif workflow used chromVAR 1.16.0 with cisBP-derived motifs and Signac processing. | Methods / Differential accessible peak analysis |
-| SnapATAC2 | ATAC processing, modified doublet detection and embedding. | Methods / Cell filtering, clustering and annotation for EasySci-ATAC |
+| SnapATAC2 | The authors used SnapATAC2 to preprocess EasySci-ATAC and reported discarding cells with fewer than 1,500 fragments and TSS enrichment below 2. They identified doublets by iterative clustering and assigned subsequent RNA-informed labels with scJoint. | Methods / Cell filtering, clustering and annotation for EasySci-ATAC |
 | STAR | Splice-aware bulk RNA read alignment and optional raw gene counts. | Methods / Computational procedures for processing EasySci-RNA libraries |
 | Trim Galore | After custom EasySci barcode and adapter extraction, applied an additional default TrimGalore step described as removing poly-A sequence and low-quality bases before STAR mapping, duplicate handling and cell assignment. | Methods / Computational procedures for processing EasySci-RNA libraries |
 | UCSC liftOver | Mapped human GWAS SNP coordinates to the mouse genome before annotating overlap with cell-type and microglia-subcluster differential-accessibility peaks for LDSC. | Methods / LDSC analysis |
@@ -6424,7 +6438,7 @@ American Journal of Human Genetics · 2024-07-29 · [DOI](https://doi.org/10.101
 | clusterProfiler | Performed GO enrichment after per-cluster single-nucleus differential-expression analysis and treated pathways with BH-adjusted P below 0.05 as enriched. | Material and methods / Bioinformatics analysis |
 | Harmony | Following Signac preprocessing, Harmony integrated multiome samples before annotation and subsequent accessibility analyses. | Material and methods / Bioinformatics analysis |
 | inferCNV | The authors applied inferCNV 1.14.2 to single-nucleus RNA expression. They report more high-dosage six-state HMM calls in dup15q than in non-dup15q ASD nuclei (chi-square P < 0.001). Supplementary Fig. S5A shows a distinct comparison of relative expression in controls and dup15q. The caption places controls above the grey divider and dup15q below it. | Material and methods / Bioinformatics analysis |
-| scCODA | Compositional single-cell abundance analysis. | Material and methods / Bioinformatics analysis |
+| scCODA | The authors used scCODA's Bayesian hierarchical model to test differences in relative cell-type abundance in human postmortem brain single-nucleus data. Separate Seurat and clusterProfiler analyses addressed expression and enrichment. | Material and methods / Bioinformatics analysis |
 | scds | The authors used SoupX for ambient RNA and scds during per-sample doublet filtering. They also filtered extreme library sizes and feature counts and nuclei with more than 10% mitochondrial reads. | Material and methods / Bioinformatics analysis |
 | SCENIC | Single-cell regulatory network inference. | Material and methods / Bioinformatics analysis |
 | Seurat | Used for cell clustering. | Material and methods / Bioinformatics analysis |
