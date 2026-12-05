@@ -1,3 +1,17 @@
+# Donor clustering and cross-well matching with Souporcell
+
+250 papers · 506 named tools · 283 validated families (61 native, 222 upstream) · 2,827 of 2,871 observations reviewed · 44 pending · 202 missing labels.
+
+Count alleles at supplied sites in an aligned, barcode-tagged BAM with original VarTrix. Run original Souporcell 2.5 genotype clustering and troublet singlet/doublet calling from paired allele-count matrices and barcodes. Native Java ranks cross-well cluster candidates from two completed run directories. De novo variant calling, remapping and consensus-genotype inference remain outside these commands.
+
+**Warnings and required actions**
+
+For clustering, supply paired count matrices, cell barcodes and the pinned runtime. For cross-well ranking, use two complete run directories and inspect allele identity, coverage, repeated cluster labels and tied losses before assigning donors.
+
+[Command and comparison results](../../literature/souporcell/WORKFLOW.md)
+
+---
+
 # Cell-type expression specificity and seven related software uses
 
 250 papers · 506 named tools · 282 validated families (61 native, 221 upstream) · 2,827 of 2,871 observations reviewed · 44 pending · 203 missing labels.

@@ -3192,13 +3192,14 @@
         "evidence_paragraph_sha256": "e618fddb7cadf8878d9449a2f3fc241ecf62f2e72679dc026770f098df054dda",
         "use_summary": "Deconvolved genotypes in multiplexed developmental libraries and assigned cells to donors after ambient RNA correction. Scrublet handled a separate doublet screen.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12893920/ (section: Methods / Analysis of scRNA-seq data / Per-library analyses)",
-        "implementation_scope_note": "The separate souporcell BAM-to-cluster pipeline and cross-well donor comparison remain pending.",
+        "implementation_scope_note": "Original genotype clustering and cell assignment are available from supplied allele counts. The paper reports per-library demultiplexing and gives no Souporcell edition or cross-well matching step.",
         "supporting_evidence": [],
         "source_role_qualification": {
           "attribution": "reviewed study methods",
           "reported_edition": null,
           "record": "docs/literature/vireo/SOURCE-ROLES.json"
-        }
+        },
+        "current_implementation_qualification": "docs/literature/souporcell/ASSIGN-PACKAGED.json"
       },
       {
         "tool_id": "soupx",
@@ -14193,13 +14194,14 @@
         "evidence_paragraph_sha256": "8471b5286b1615535d672cbffdfc3580f43ce23d7efe3bb09e52a52514c41b7e",
         "use_summary": "Ran souporcell_pipeline.py for each well using BAMs, barcodes and reference FASTA. Used shared_samples.py on output VCFs to match donors across wells.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754113/ (section: Methods / Perturb-seq analysis)",
-        "implementation_scope_note": "The separate souporcell BAM-to-cluster pipeline and cross-well donor comparison remain pending.",
+        "implementation_scope_note": "Original clustering and native cross-well candidate ranking are available. The paper names output VCFs. The original matching command additionally consumes row-ordered cluster calls and paired allele-count matrices. These per-well inputs were absent from the five public author archives.",
         "supporting_evidence": [],
         "source_role_qualification": {
           "attribution": "reviewed study methods",
           "reported_edition": null,
           "record": "docs/literature/vireo/SOURCE-ROLES.json"
-        }
+        },
+        "current_implementation_qualification": "docs/literature/souporcell/ASSIGN-PACKAGED.json"
       },
       {
         "tool_id": "star",

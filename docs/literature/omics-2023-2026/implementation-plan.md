@@ -1,3 +1,17 @@
+# Donor clustering and cross-well matching with Souporcell
+
+250 papers · 506 named tools · 283 validated families (61 native, 222 upstream) · 2,827 of 2,871 observations reviewed · 44 pending · 202 missing labels.
+
+Count alleles at supplied sites in an aligned, barcode-tagged BAM with original VarTrix. Run original Souporcell 2.5 genotype clustering and troublet singlet/doublet calling from paired allele-count matrices and barcodes. Native Java ranks cross-well cluster candidates from two completed run directories. De novo variant calling, remapping and consensus-genotype inference remain outside these commands.
+
+**Warnings and required actions**
+
+For clustering, supply paired count matrices, cell barcodes and the pinned runtime. For cross-well ranking, use two complete run directories and inspect allele identity, coverage, repeated cluster labels and tied losses before assigning donors.
+
+[Command and comparison results](../../literature/souporcell/WORKFLOW.md)
+
+---
+
 # Cell-type expression specificity and seven related software uses
 
 250 papers · 506 named tools · 282 validated families (61 native, 221 upstream) · 2,827 of 2,871 observations reviewed · 44 pending · 203 missing labels.
@@ -2258,7 +2272,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | MetaboAnalyst | 2 | upstream-adapter-validated | Native two-group protein t-tests and published-table threshold checks, with an upstream MetaboAnalyst workflow for imputation, normalization and release-specific test behavior. |
 | ArchR | 3 | upstream-adapter-validated | ArchR creates scored human hg38 Arrow files with tile and gene-score matrices. Java filters scored cell metadata with the study-specific QC cutoffs and original per-sample doublet quota. |
 | pycisTopic | 2 | missing | Full pycisTopic orchestration, topic selection, consensus peaks and cell-state handling remain missing. |
-| souporcell | 2 | missing | The separate souporcell BAM-to-cluster pipeline and cross-well donor comparison remain pending. |
+| souporcell | 2 | upstream-adapter-validated | Count alleles at supplied sites in an aligned, barcode-tagged BAM with original VarTrix. Run original Souporcell 2.5 genotype clustering and troublet singlet/doublet calling from paired allele-count matrices and barcodes. Native Java ranks cross-well cluster candidates from two completed run directories. De novo variant calling, remapping and consensus-genotype inference remain outside these commands. |
 | tradeSeq | 2 | upstream-adapter-validated | Original tradeSeq 1.16.0 and 1.0.1 trajectory and receiver-signal association tests, original smoothers, and native Java filtering using the developmental atlas notebooks. |
 | Tangram | 2 | upstream-adapter-validated | Original Tangram 1.0.3 cell or cluster mapping, optional gene projection, and spatial annotation scores from supplied AnnData. Native Java also projects annotations from an existing mapping H5AD. |
 | OmniPath | 2 | missing | Primary P010 uses OmniPath through Squidpy; this resource use does not establish standalone CellPhoneDB, OmniPath client or generic Java interaction parity. |

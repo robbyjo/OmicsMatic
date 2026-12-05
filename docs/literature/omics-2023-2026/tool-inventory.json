@@ -35812,23 +35812,38 @@
     "name": "souporcell",
     "pattern": "(?<![A-Za-z0-9_])(?:souporcell)(?![A-Za-z0-9_])",
     "role": "Genotype clustering of pooled cells and cross-well donor matching",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The separate souporcell BAM-to-cluster pipeline and cross-well donor comparison remain pending.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/SouporcellCli.java",
+    "coverage_note": "Count alleles at supplied sites in an aligned, barcode-tagged BAM with original VarTrix. Run original Souporcell 2.5 genotype clustering and troublet singlet/doublet calling from paired allele-count matrices and barcodes. Native Java ranks cross-well cluster candidates from two completed run directories. De novo variant calling, remapping and consensus-genotype inference remain outside these commands.",
     "paper_count": 2,
     "papers": [
       "P008",
       "P032"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The separate souporcell BAM-to-cluster pipeline and cross-well donor comparison remain pending.",
-    "validation_note": "The separate souporcell BAM-to-cluster pipeline and cross-well donor comparison remain pending.",
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/SouporcellCli.java",
+    "implementation_scope": "Count alleles at supplied sites in an aligned, barcode-tagged BAM with original VarTrix. Run original Souporcell 2.5 genotype clustering and troublet singlet/doublet calling from paired allele-count matrices and barcodes. Native Java ranks cross-well cluster candidates from two completed run directories. De novo variant calling, remapping and consensus-genotype inference remain outside these commands.",
+    "validation_note": "Original and packaged cell-assignment outputs match on 952 barcodes. Ranked cross-run losses were checked against the original helper on disjoint portions of the same public benchmark.",
     "source_role_qualification": "docs/literature/vireo/SOURCE-ROLES.json",
     "paper_role_coverage": {
-      "P008": "The separate souporcell BAM-to-cluster pipeline and cross-well donor comparison remain pending.",
-      "P032": "The separate souporcell BAM-to-cluster pipeline and cross-well donor comparison remain pending."
-    }
+      "P008": "Original genotype clustering and cell assignment are available from supplied allele counts. The paper reports per-library demultiplexing and gives no Souporcell edition or cross-well matching step.",
+      "P032": "Original clustering and native cross-well candidate ranking are available. The paper names output VCFs. The original matching command additionally consumes row-ordered cluster calls and paired allele-count matrices. These per-well inputs were absent from the five public author archives."
+    },
+    "current_documentation": "docs/literature/souporcell/WORKFLOW.md",
+    "current_qualification": "docs/literature/souporcell/ASSIGN-PACKAGED.json",
+    "count_qualification": "docs/literature/souporcell/COUNT-PACKAGED.json",
+    "native_component_command": "souporcell match",
+    "native_component_source": "src/main/java/org/jlinalg/cli/SouporcellMatch.java",
+    "native_component_qualification": "docs/literature/souporcell/MATCH-PACKAGED.json",
+    "native_component_papers": [
+      "P032"
+    ],
+    "native_component_family_credit": 0,
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "new_scoped_integration_credit": 1,
+    "new_upstream_family_credit": 1,
+    "new_native_family_credit": 0
   },
   {
     "id": "tradeseq",

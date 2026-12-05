@@ -46382,7 +46382,7 @@
       "tool_id": "souporcell",
       "analysis_role": "Genotype clustering of pooled cells and cross-well donor matching",
       "use_summary": "Deconvolved genotypes in multiplexed developmental libraries and assigned cells to donors after ambient RNA correction. Scrublet handled a separate doublet screen.",
-      "implementation_scope_note": "The separate souporcell BAM-to-cluster pipeline and cross-well donor comparison remain pending.",
+      "implementation_scope_note": "Original genotype clustering and cell assignment are available from supplied allele counts. The paper reports per-library demultiplexing and gives no Souporcell edition or cross-well matching step.",
       "evidence_section": "Methods / Analysis of scRNA-seq data / Per-library analyses",
       "evidence_paragraph_sha256": "e618fddb7cadf8878d9449a2f3fc241ecf62f2e72679dc026770f098df054dda",
       "evidence_paragraph_index": 69,
@@ -46392,7 +46392,8 @@
         "attribution": "reviewed study methods",
         "reported_edition": null,
         "record": "docs/literature/vireo/SOURCE-ROLES.json"
-      }
+      },
+      "current_implementation_qualification": "docs/literature/souporcell/ASSIGN-PACKAGED.json"
     },
     {
       "pmcid": "PMC11754113",
@@ -46400,7 +46401,7 @@
       "tool_id": "souporcell",
       "analysis_role": "Genotype clustering of pooled cells and cross-well donor matching",
       "use_summary": "Ran souporcell_pipeline.py for each well using BAMs, barcodes and reference FASTA. Used shared_samples.py on output VCFs to match donors across wells.",
-      "implementation_scope_note": "The separate souporcell BAM-to-cluster pipeline and cross-well donor comparison remain pending.",
+      "implementation_scope_note": "Original clustering and native cross-well candidate ranking are available. The paper names output VCFs. The original matching command additionally consumes row-ordered cluster calls and paired allele-count matrices. These per-well inputs were absent from the five public author archives.",
       "evidence_section": "Methods / Perturb-seq analysis",
       "evidence_paragraph_sha256": "8471b5286b1615535d672cbffdfc3580f43ce23d7efe3bb09e52a52514c41b7e",
       "evidence_paragraph_index": 35,
@@ -46410,7 +46411,8 @@
         "attribution": "reviewed study methods",
         "reported_edition": null,
         "record": "docs/literature/vireo/SOURCE-ROLES.json"
-      }
+      },
+      "current_implementation_qualification": "docs/literature/souporcell/ASSIGN-PACKAGED.json"
     },
     {
       "pmcid": "PMC12805840",
