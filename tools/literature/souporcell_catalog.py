@@ -181,7 +181,11 @@ def transition(cache):
               "Start with the upstream four-donor benchmark, then verify the separate cross-well matching step. [Original Demuxlet benchmark](https://github.com/wheaton5/souporcell#practicetesting-data-set-demuxlet-paper-data)",
               "Souporcell 2.5 supports genotype clustering and doublet calls from allele-count matrices. The VarTrix stage counts supplied sites in an aligned BAM. The public four-donor Vireo example supplied 952 barcodes for the original comparison. "
               "The native cross-well matcher requires both wells’ locus VCFs, singlet assignments and paired count matrices. P032’s archives contain final donor calls and omit those per-well inputs. "
-              "[Commands and prerequisites](souporcell/WORKFLOW.md) · [Cross-well qualification and limits](souporcell/MATCH.md) · [Study evidence and released donor table](souporcell/STUDIES.md)")]
+              "At the default 10/10 thresholds, the low-coverage blood panel yielded just 3 singlet calls among 384 cells. None of 32 constructed cross-donor mixtures was called a doublet. "
+              "[Commands and prerequisites](souporcell/WORKFLOW.md) · [Cross-well qualification and limits](souporcell/MATCH.md) · [Study evidence and released donor table](souporcell/STUDIES.md) · [Human benchmark](souporcell/HUMAN-BENCHMARK.md)\n\n"
+              "The next cross-study priority is scCODA 0.1.9 for sample-by-cell-type counts. Begin with the authors’ benchmark and check P046’s two separate Condition contrasts against its released code. "
+              "Those model calls leave the reference at its default. The reference settings appear only in comments. P225 omits the software version, model design and reference cell type. "
+              "[scCODA benchmark](https://doi.org/10.5281/zenodo.6473255) · [P046 model calls](https://github.com/enrach21/3D-Epigenome-of-Glial-Cell-Types-in-Developing-Human-Cortex-Scripts/blob/353b9a93ec420b20c7cf2e2f3949e36759a3af04/Fig3/scRNA-seq/scCODA.py#L60-L78) · [P225 Methods](https://doi.org/10.1016/j.ajhg.2024.07.002)")]
     for old,new in changes:
         require(guide.count(old)==1,"Handover baseline changed: "+old)
         guide=guide.replace(old,new)
