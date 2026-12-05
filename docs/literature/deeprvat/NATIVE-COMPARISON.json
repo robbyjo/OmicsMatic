@@ -1,0 +1,153 @@
+{
+  "status": "passed",
+  "source_commit": "f0a2e2535e32128b67c97b48b48082e6f344a173",
+  "jar_sha256": "7fca2e8b973d2f3d28834f3aa4e13c0c88e6735ebf208bbbe8cd68112f7abb32",
+  "archive_sha256": "ec5ab8cb06685c4bd24409238152a624765a592c88972b897c3c685de9648ee7",
+  "torch_state_dict_values_sha256": "991797fcafdde27064bb89386352d33b685bf9dc6d872ec2bbe4b3439f13c387",
+  "checked_model_tensors": 300,
+  "reversed_checkpoints": 10,
+  "original_model_counts_per_reported_repeat": [
+    1,
+    11,
+    11,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "rtol": 2e-05,
+  "atol": 2e-06,
+  "model_doi": "10.5281/zenodo.12772611",
+  "original_software": "DeepRVAT 1.0.0",
+  "data_scope": "Authors' simulated demonstration with real pretrained weights. Controlled study participants were not scored.",
+  "comparison": "Original and Java repeat channels and ensemble means were compared in their source sample and gene order. The complete demonstration uses the original independently written Zarr scores in each grouping. The smaller source-prepared control also reruns all thirty original torch modules.",
+  "cases": {
+    "standalone_prepare_first32": {
+      "measured_inputs": {
+        "samples": 32,
+        "genes": 269,
+        "batches": 5,
+        "maximum_variant_slots": 29,
+        "all_zero_sample_gene_rows": 2067,
+        "rows_with_both_nonzero_and_padding_slots": 6535
+      },
+      "both_ordered_axes_identical": true,
+      "source_grouping_warning_in_terminal_and_result": true,
+      "original_grouped_vs_individual_means_different_rows": 8608,
+      "native_comparisons": {
+        "source": {
+          "scores": {
+            "compared": 258240,
+            "nonfinite": 0,
+            "outside_tolerance": 0,
+            "max_absolute_difference": 1.7881393432617188e-07,
+            "different_finite": 18042
+          },
+          "mean": {
+            "compared": 8608,
+            "nonfinite": 0,
+            "outside_tolerance": 0,
+            "max_absolute_difference": 1.7881393432617188e-07,
+            "different_finite": 477
+          }
+        },
+        "individual": {
+          "scores": {
+            "compared": 258240,
+            "nonfinite": 0,
+            "outside_tolerance": 0,
+            "max_absolute_difference": 1.1920928955078125e-07,
+            "different_finite": 18156
+          },
+          "mean": {
+            "compared": 8608,
+            "nonfinite": 0,
+            "outside_tolerance": 0,
+            "max_absolute_difference": 1.7881393432617188e-07,
+            "different_finite": 522
+          }
+        }
+      },
+      "saved_original_vs_direct_loaded_models": {
+        "compared": 258240,
+        "nonfinite": 0,
+        "outside_tolerance": 0,
+        "max_absolute_difference": 0.0,
+        "different_finite": 0
+      },
+      "input_axes_confirmed_against_both_original_groupings": true
+    },
+    "full_author_simulation": {
+      "measured_inputs": {
+        "samples": 1000,
+        "genes": 269,
+        "batches": 65,
+        "maximum_variant_slots": 35,
+        "all_zero_sample_gene_rows": 62756,
+        "rows_with_both_nonzero_and_padding_slots": 206166
+      },
+      "both_ordered_axes_identical": true,
+      "source_grouping_warning_in_terminal_and_result": true,
+      "original_grouped_vs_individual_means_different_rows": 268997,
+      "native_comparisons": {
+        "source": {
+          "scores": {
+            "compared": 8070000,
+            "nonfinite": 0,
+            "outside_tolerance": 0,
+            "max_absolute_difference": 4.76837158203125e-07,
+            "different_finite": 567833
+          },
+          "mean": {
+            "compared": 269000,
+            "nonfinite": 0,
+            "outside_tolerance": 0,
+            "max_absolute_difference": 1.7881393432617188e-07,
+            "different_finite": 15794
+          }
+        },
+        "individual": {
+          "scores": {
+            "compared": 8070000,
+            "nonfinite": 0,
+            "outside_tolerance": 0,
+            "max_absolute_difference": 4.76837158203125e-07,
+            "different_finite": 571227
+          },
+          "mean": {
+            "compared": 269000,
+            "nonfinite": 0,
+            "outside_tolerance": 0,
+            "max_absolute_difference": 1.7881393432617188e-07,
+            "different_finite": 15778
+          }
+        }
+      },
+      "saved_original_vs_direct_loaded_models": null,
+      "input_axes_confirmed_against_both_original_groupings": true
+    }
+  }
+}
