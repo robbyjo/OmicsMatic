@@ -1,0 +1,35 @@
+{
+  "command": "hicpro-tools --chromosome-counts CONTACTS.pairs.gz --bin-size 1000000",
+  "edition": "OmicsMatic 0.4.1",
+  "jar_bytes": 248453719,
+  "jar_sha256": "a83bb93a47f9815a584890b5377ab2fd956b9337da5b4ce7bb06b4965bfc23b5",
+  "build_java": "Eclipse Adoptium 21.0.4+7 on Windows",
+  "study_java": "OpenJDK 21.0.13.1 on Ubuntu",
+  "tests": [
+    "rejectsInvalidOrUnsupportedInputsBeforePrintingAnyCounts()",
+    "countsSymmetricMatrixWithOneBasedBinBoundaries()",
+    "countsEachCisContactOnceAndBothTransEndsAcrossGzipMembers()"
+  ],
+  "source_sha256_lf": {
+    "src/main/java/org/jlinalg/cli/HicProToolsCli.java": "c92d6632d7dd1b4a9024f2a2feb3cd43bc6e0a1a24c961fd2fc067b774c26fbc",
+    "src/main/java/org/jlinalg/omics/contact/ChromosomeContactCounts.java": "ed28c7b0c43163bd77e9e9155bc42385b54064685e66194fc4252c017a675651",
+    "src/test/java/org/jlinalg/cli/ChromosomeContactCountsTest.java": "21b546fc258160205dc013e0d853751adfcda6b0a6601938bfa8b7433c8105a7"
+  },
+  "study": {
+    "paper": "P228",
+    "accession": "GSM9011325",
+    "input_bytes": 3025824232,
+    "input_sha256": "de3513ba49cb8fff0a8e384acfb84edcb2b7f3b1f0e767d3a335c44b18a62278",
+    "complete_contacts": 166653664,
+    "observed_chromosomes_and_contigs": 179,
+    "independent": "HTSlib bgzip decompression and mawk tabulation of all records",
+    "cis_trans_and_both_endpoint_columns_agree_for_all_contigs": true,
+    "ran_raw_alignment": false,
+    "published_autosomes": 22,
+    "exact_cis_matrix_row_sums": 22,
+    "exact_trans_endpoint_totals": 22
+  },
+  "build_command": "gradlew --offline test --tests org.jlinalg.cli.ChromosomeContactCountsTest executableJar",
+  "study_matrix_report": "P228-MATRIX-RESULTS.json",
+  "study_matrix_report_sha256": "80e822feb8205cc730615200fb2b2fe3f52fe65efd0168f85938e33c08da67ce"
+}

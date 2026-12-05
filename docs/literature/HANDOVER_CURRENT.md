@@ -4,7 +4,7 @@ The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJ
 
 The spatial-method review identified two tools omitted by the initial extraction, TISSUE and SpaGE. In the mouse ageing-clock study, Tangram imputed expression. In the human facial atlas it projected cell-type scores onto Visium spots. All three runtime integrations remain open. [Study roles and code](../spatial-imputation-studies.md)
 
-The new native HiC-Pro chromosome counter matched the independent full-library tally for all 166,653,664 contacts in a Smith–Magenis study control. The authors’ trans counts agreed on all 22 autosomes. Their cis column uses a different count from raw cis pairs. [Native command](../hicpro-tools.md#count-contacts-per-chromosome) · [Study comparison](hicpro-contacts/P228.md)
+The new native HiC-Pro chromosome counter matched the independent full-library tally for all 166,653,664 contacts in a Smith–Magenis study control. The native 1 Mb symmetric matrix totals reproduce all 22 published cis counts. Counting both endpoints of trans contacts reproduces all 22 published trans counts. The validation covers one complete public control library. [Native command](../hicpro-tools.md#count-contacts-per-chromosome) · [Study comparison](hicpro-contacts/P228.md)
 
 P181's available native `coloc-clpp` command agreed with 18 published single-variant pairs within their source precision. P183's multi-causal eCAVIAR software remains pending. The searchable fastGWA label points to the existing GCTA 1.94.1 binary-trait workflow. P140 cites a release that predates fastGWA-GLMM. Neither catalog change adds a tool family. [P181 calculation and comparisons](../credible-set-clpp.md) · [fastGWA evidence and version warning](../vignettes/gcta-tools.md)
 

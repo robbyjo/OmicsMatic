@@ -34,6 +34,26 @@ final class ChromosomeContactCountsTest {
                 + "chr1\t1\t2\t1\t1\nchrX\t0\t2\t1\t1\n", out.toString().replace("\r\n", "\n"));
     }
 
+    @Test void countsSymmetricMatrixWithOneBasedBinBoundaries() throws Exception {
+        Path pairs = dir.resolve("binned.pairs");
+        Files.writeString(pairs, "r1\tc1\t1\tc1\t10\t+\t-\n"
+                + "r2\tc1\t10\tc1\t11\t+\t-\n"
+                + "r3\tc1\t11\tc1\t20\t+\t-\n"
+                + "r4\tc2\t10\tc1\t11\t+\t-\n");
+        var out = new ByteArrayOutputStream();
+        var err = new ByteArrayOutputStream();
+        var flags = new String[]{"--chromosome-counts", pairs.toString(), "--bin-size", "10"};
+        assertEquals(0, HicProToolsCli.run(flags, new PrintStream(out), new PrintStream(err)), err.toString());
+        assertEquals("chrom\tcis_count\ttrans_count\ttrans_first\ttrans_second\tcis_diagonal_contacts\tcis_matrix_row_sum\n"
+                + "c1\t3\t1\t0\t1\t2\t4\nc2\t0\t1\t1\t0\t0\t0\n", out.toString().replace("\r\n", "\n"));
+        for (String invalid : new String[]{"0", "-2", "1.5"}) {
+            flags[3] = invalid;
+            out.reset();
+            assertEquals(2, HicProToolsCli.run(flags, new PrintStream(out), new PrintStream(err)));
+            assertEquals(0, out.size());
+        }
+    }
+
     @Test void rejectsInvalidOrUnsupportedInputsBeforePrintingAnyCounts() throws Exception {
         Path pairs = dir.resolve("invalid.pairs");
         String good = "r1\tc1\t1\tc2\t2\t+\t-\n";

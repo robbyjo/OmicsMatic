@@ -12,7 +12,7 @@ public final class HicProToolsCli {
         hicpro-tools --request REQUEST.json --out NEW_DIRECTORY
         hicpro-tools --verify PRIVATE_BUNDLE --scratch NEW_DIRECTORY
         hicpro-tools --export-setup NEW_DIRECTORY
-        hicpro-tools --chromosome-counts CONTACTS.pairs[.gz]
+        hicpro-tools --chromosome-counts CONTACTS.pairs[.gz] [--bin-size BP]
         Counts cis contacts and both trans endpoints from the seven mapped pairix columns.
 
         Complete standalone original HiC-Pro3.1.0 FASTQ-to-ICE workflow.
@@ -31,20 +31,29 @@ public final class HicProToolsCli {
         Path owned=null;boolean created=false;Runnable cancellation=()->{if(Thread.currentThread().isInterrupted())throw new java.util.concurrent.CancellationException("HiC-Pro interrupted; no complete result");};
         try{
             if(args.length==1&&args[0].equals("--help")){out.print(HELP);return 0;}
-            if (args.length == 2 && args[0].equals("--chromosome-counts")) {
+            if (args.length > 0 && args[0].equals("--chromosome-counts")) {
+                boolean binned = args.length == 4 && args[2].equals("--bin-size");
+                if (args.length != 2 && !binned) {
+                    err.println("ERROR: Use --chromosome-counts CONTACTS.pairs[.gz] [--bin-size BP]");
+                    return 2;
+                }
                 try (var reader = NfcoreHic210Audit.decoded(Path.of(args[1]))) {
-                    var counts = org.jlinalg.omics.contact.ChromosomeContactCounts.count(reader);
-                    out.println("chrom\tcis_count\ttrans_count\ttrans_first\ttrans_second");
+                    var counts = binned
+                            ? org.jlinalg.omics.contact.ChromosomeContactCounts.count(reader, Long.parseLong(args[3]))
+                            : org.jlinalg.omics.contact.ChromosomeContactCounts.count(reader);
+                    out.println("chrom\tcis_count\ttrans_count\ttrans_first\ttrans_second"
+                            + (binned ? "\tcis_diagonal_contacts\tcis_matrix_row_sum" : ""));
                     for (var entry : counts.entrySet()) {
                         var n = entry.getValue();
                         out.println(entry.getKey() + "\t" + n.cis() + "\t" + n.trans()
-                                + "\t" + n.transFirst() + "\t" + n.transSecond());
+                                + "\t" + n.transFirst() + "\t" + n.transSecond()
+                                + (binned ? "\t" + n.cisDiagonalContacts() + "\t" + n.cisMatrixRowSum() : ""));
                     }
                     if (out.checkError()) throw new IOException("Unable to write chromosome counts");
                     return 0;
                 } catch (IOException | IllegalArgumentException | ArithmeticException failure) {
                     err.println("ERROR: " + failure.getMessage());
-                    err.println("Check the input path, gzip integrity and the seven mapped pairix columns. "
+                    err.println("Check the input path, gzip integrity, seven mapped pairix columns and positive bin size. "
                             + "Discard any incomplete output and rerun.");
                     return 2;
                 }
