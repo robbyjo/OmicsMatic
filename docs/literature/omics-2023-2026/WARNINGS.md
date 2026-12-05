@@ -1,3 +1,17 @@
+# mosdepth coverage for three study editions
+
+250 papers · 568 named tools · 293 validated families (69 native, 224 upstream) · 2,961 of 2,961 uses reviewed · 254 missing labels.
+
+Native Java calculates per-base alignments' coverage, region and fixed-window means or medians, and BED threshold counts for the qualified options in mosdepth 0.3.3, 0.3.5 and 0.3.11. The project writes BGZF and CSI for supported tracks.
+
+**Warnings and required actions**
+
+Supply coordinate-sorted indexed alignments and the matching FASTA for CRAM. Use the original for unsupported operations, including quantization. P036's cohort mask and P216's matched normalization are separate analyses.
+
+[Command and comparison results](../../literature/mosdepth/STUDIES.md)
+
+---
+
 # VarDictJava 1.8.3 calling and P036 site masks
 
 250 papers · 566 named tools · 292 validated families (68 native, 224 upstream) · 2,958 of 2,958 uses reviewed · 253 missing labels.

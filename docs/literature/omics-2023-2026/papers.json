@@ -15722,18 +15722,19 @@
         "version_reported_near_name": "0.3.5",
         "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "analysis_role": "Whole-genome and targeted sequencing depth",
-        "use_summary": "mosdepth measured per-base and in-target sequencing depth. Off-target regions with median coverage above 15,000 entered calling.",
+        "use_summary": "The P036 DuplexPipe module used mosdepth 0.3.5 with a target BED and per-base output. A later Python step selected high-coverage cohort intervals before calling.",
         "matched_text": "Mosdepth",
         "evidence_paragraph_index": 56,
         "evidence_paragraph_sha256": "ee5d4d5f24a05940b03471fa8a74c52bd4241320f540a82c247ee83608c94969",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190248/ (section: Methods / Duplex sequencing bioinformatic analyses)",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190248/ (Methods / Duplex sequencing bioinformatic analyses)",
         "evidence_section": "Methods / Duplex sequencing bioinformatic analyses",
         "source_role_qualification": {
-          "record": "docs/literature/vardict/SOURCE-ROLES.json",
-          "attribution": "individually reviewed primary study"
+          "record": "docs/literature/mosdepth/SOURCE-ROLES.json",
+          "attribution": "primary article and verified software or study release"
         },
-        "reported_version_locator": "Methods / Duplex sequencing bioinformatic analyses",
-        "implementation_scope_note": "A source-compatible implementation and original data comparison remain pending."
+        "reported_version_locator": "https://raw.githubusercontent.com/oriolpich/normal_tissues_nature_2025/e7bbb9e48c41ddec2a87db557f1d937bfd6d5042/src/duplex_nf/DuplexPipe/modules/preprocessing.nf",
+        "implementation_scope_note": "Native Java calculates per-base alignments' coverage, region and fixed-window means or medians, and BED threshold counts for the qualified options in mosdepth 0.3.3, 0.3.5 and 0.3.11. The project writes BGZF and CSI for supported tracks. Supply coordinate-sorted indexed alignments and the matching FASTA for CRAM. Use the original for unsupported operations, including quantization. P036's cohort mask and P216's matched normalization are separate analyses.",
+        "current_implementation_qualification": "docs/literature/mosdepth/BUILD.json"
       },
       {
         "tool_id": "sambamba",
@@ -91960,18 +91961,19 @@
         "version_reported_near_name": "0.3.11",
         "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "analysis_role": "Whole-genome and targeted sequencing depth",
-        "use_summary": "MosDepth assessed depth of coverage in the HiFi long-read genome sequencing pipeline.",
+        "use_summary": "Table S5 specifies mosdepth 0.3.11 with 500-base median windows and no per-base output on haplotagged HiFi BAMs. Table S4 separately reports sample mean genome coverage.",
         "matched_text": "MosDepth",
         "evidence_paragraph_index": 9,
         "evidence_paragraph_sha256": "e9fd004791b874738b6d491b0fc29645d548d0cc65a2f4f19d0723ff2d4fc42c",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13277683/ (section: Material and methods / HiFi lrGS (HiFi sequencing))",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13277683/ (Material and methods / HiFi lrGS (HiFi sequencing))",
         "evidence_section": "Material and methods / HiFi lrGS (HiFi sequencing)",
         "source_role_qualification": {
-          "record": "docs/literature/vardict/SOURCE-ROLES.json",
-          "attribution": "individually reviewed primary study"
+          "record": "docs/literature/mosdepth/SOURCE-ROLES.json",
+          "attribution": "primary article and verified software or study release"
         },
-        "reported_version_locator": "Material and methods / HiFi lrGS (HiFi sequencing)",
-        "implementation_scope_note": "A source-compatible implementation and original data comparison remain pending."
+        "reported_version_locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13277683.1/mmc2.xlsx",
+        "implementation_scope_note": "Native Java calculates per-base alignments' coverage, region and fixed-window means or medians, and BED threshold counts for the qualified options in mosdepth 0.3.3, 0.3.5 and 0.3.11. The project writes BGZF and CSI for supported tracks. Supply coordinate-sorted indexed alignments and the matching FASTA for CRAM. Use the original for unsupported operations, including quantization. P036's cohort mask and P216's matched normalization are separate analyses.",
+        "current_implementation_qualification": "docs/literature/mosdepth/BUILD.json"
       }
     ],
     "status": "extracted",
@@ -92695,18 +92697,86 @@
         "version_reported_near_name": null,
         "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "analysis_role": "Whole-genome and targeted sequencing depth",
-        "use_summary": "mosdepth computed median coverage of selected chrY and autosomal exons from CRAMs for matched-exon normalization of chrY coverage.",
+        "use_summary": "MosCoverY v1 specifies mosdepth 0.3.3 for median depth in matched chrY and autosomal exons from indexed alignments. Its R script performs subsequent normalization.",
         "matched_text": "mosdepth",
         "evidence_paragraph_index": 16,
         "evidence_paragraph_sha256": "df62326273242e5a6b51ecc42187762d71bbba165ead08bf43e4335cd7516665",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696490/ (section: Subjects and methods / Computing normalized chrY coverage)",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696490/ (Subjects and methods / Computing normalized chrY coverage)",
         "evidence_section": "Subjects and methods / Computing normalized chrY coverage",
         "source_role_qualification": {
-          "record": "docs/literature/vardict/SOURCE-ROLES.json",
-          "attribution": "individually reviewed primary study"
+          "record": "docs/literature/mosdepth/SOURCE-ROLES.json",
+          "attribution": "primary article and verified software or study release"
+        },
+        "reported_version_locator": "https://raw.githubusercontent.com/ValeraKus/mLOY_Exomes/9244f6760b0a3200ad45389a65798217a05a49dc/scripts/3_run_mosdepth.sh%20",
+        "implementation_scope_note": "Native Java calculates per-base alignments' coverage, region and fixed-window means or medians, and BED threshold counts for the qualified options in mosdepth 0.3.3, 0.3.5 and 0.3.11. The project writes BGZF and CSI for supported tracks. Supply coordinate-sorted indexed alignments and the matching FASTA for CRAM. Use the original for unsupported operations, including quantization. P036's cohort mask and P216's matched normalization are separate analyses.",
+        "current_implementation_qualification": "docs/literature/mosdepth/BUILD.json",
+        "workflow_reported_version": "0.3.3"
+      },
+      {
+        "tool_id": "moscovery",
+        "tool": "MosCoverY",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats-and-released-code",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": null,
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "analysis_role": "Mosaic loss of Y estimation from matched exon coverage",
+        "use_summary": "The authors’ MosCoverY workflow used capture-kit-specific matched exon sets and normalized chrY coverage to estimate mosaic Y loss from sequencing. The linked software archive identifies release v1.",
+        "matched_text": "MosCoverY",
+        "evidence_paragraph_index": 31,
+        "evidence_paragraph_sha256": "39ec8a253854b454cbbeb53beef1930ad5af7d522a767d3e361b8e003cd6deb8",
+        "evidence_section": "Results / Estimation of mLOY from UKB exome sequencing data",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696490/ (Results / Estimation of mLOY from UKB exome sequencing data)",
+        "source_role_qualification": {
+          "record": "docs/literature/mosdepth/SOURCE-ROLES.json",
+          "attribution": "primary article and verified software or study release"
+        },
+        "reported_version_locator": "https://raw.githubusercontent.com/ValeraKus/mLOY_Exomes/9244f6760b0a3200ad45389a65798217a05a49dc/README.md",
+        "implementation_scope_note": "The complete source workflow requires separate implementation and validation."
+      },
+      {
+        "tool_id": "matchit",
+        "tool": "MatchIt",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats-and-released-code",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": null,
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "analysis_role": "Propensity-score and covariate matching",
+        "use_summary": "MatchIt matched autosomal exons to selected chrY exons on GC content and length by propensity score. The released nearest-neighbour call requests up to 100 controls per Y exon.",
+        "matched_text": "MatchIt",
+        "evidence_paragraph_index": 15,
+        "evidence_paragraph_sha256": "1f86416fdcf75d9d602eef37578c281db7318b5c63ae3d184aea862dcaa0da1c",
+        "evidence_section": "Subjects and methods / Selecting autosomal exons for normalization",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696490/ (Subjects and methods / Selecting autosomal exons for normalization)",
+        "source_role_qualification": {
+          "record": "docs/literature/mosdepth/SOURCE-ROLES.json",
+          "attribution": "primary article and verified software or study release"
         },
         "reported_version_locator": null,
-        "implementation_scope_note": "A source-compatible implementation and original data comparison remain pending."
+        "implementation_scope_note": "The complete source workflow requires separate implementation and validation."
+      },
+      {
+        "tool_id": "biostrings",
+        "tool": "Biostrings",
+        "usage_context": "analysis-method-description",
+        "evidence_source_kind": "primary-jats-and-released-code",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "version_reported_near_name": null,
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "analysis_role": "Sequence and motif matrix operations in Bioconductor",
+        "use_summary": "The released exon-selection workflow calculated GC fraction using Biostrings subseq and letterFrequency before matching on GC and exon length.",
+        "matched_text": "Biostrings",
+        "evidence_paragraph_index": 15,
+        "evidence_paragraph_sha256": "1f86416fdcf75d9d602eef37578c281db7318b5c63ae3d184aea862dcaa0da1c",
+        "evidence_section": "Subjects and methods / Selecting autosomal exons for normalization; released exon matching script",
+        "evidence_locator": "https://raw.githubusercontent.com/ValeraKus/mLOY_Exomes/9244f6760b0a3200ad45389a65798217a05a49dc/scripts/2_match_autosomal_exons.R",
+        "source_role_qualification": {
+          "record": "docs/literature/mosdepth/SOURCE-ROLES.json",
+          "attribution": "primary article and verified software or study release"
+        },
+        "reported_version_locator": null,
+        "implementation_scope_note": "The study used subseq and letterFrequency in its exon-matching code. A separate comparison is needed for this use."
       }
     ],
     "status": "extracted",

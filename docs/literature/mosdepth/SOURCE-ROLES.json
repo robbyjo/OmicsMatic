@@ -1,0 +1,222 @@
+{
+  "exact_frozen_xmls_verified": 250,
+  "full_document_patterns": {
+    "mosdepth": "\\bmosdepth\\b",
+    "moscovery": "\\bMosCoverY\\b|\\bmLOY_Exomes\\b",
+    "matchit": "\\bMatchIt\\b"
+  },
+  "matching_documents": {
+    "mosdepth": [
+      "P036",
+      "P214",
+      "P216"
+    ],
+    "moscovery": [
+      "P216"
+    ],
+    "matchit": [
+      "P216"
+    ]
+  },
+  "roles": {
+    "mosdepth": {
+      "P036": {
+        "primary": {
+          "paragraph_index": 56,
+          "section": "Methods / Duplex sequencing bioinformatic analyses",
+          "paragraph_sha256": "ee5d4d5f24a05940b03471fa8a74c52bd4241320f540a82c247ee83608c94969",
+          "matched_text": "Mosdepth"
+        },
+        "supporting": [
+          {
+            "paragraph_index": 54,
+            "section": "Methods / Duplex sequencing bioinformatic analyses",
+            "paragraph_sha256": "40f0ddf2f78f202430b1a08848488c4d7da6a11a270256a7a70863cb3232b7c7"
+          },
+          {
+            "paragraph_index": 55,
+            "section": "Methods / Duplex sequencing bioinformatic analyses",
+            "paragraph_sha256": "0d504680db5acb03a605605beb81d9631092aca8f4963b76b729f02c75a805e5"
+          },
+          {
+            "paragraph_index": 56,
+            "section": "Methods / Duplex sequencing bioinformatic analyses",
+            "paragraph_sha256": "ee5d4d5f24a05940b03471fa8a74c52bd4241320f540a82c247ee83608c94969"
+          }
+        ],
+        "use_summary": "The P036 DuplexPipe module used mosdepth 0.3.5 with a target BED and per-base output. A later Python step selected high-coverage cohort intervals before calling.",
+        "version_reported": "0.3.5",
+        "doi": "10.1038/s41586-025-09792-4",
+        "pmcid": "PMC13190248",
+        "source": {
+          "file": "P036/module",
+          "url": "https://raw.githubusercontent.com/oriolpich/normal_tissues_nature_2025/e7bbb9e48c41ddec2a87db557f1d937bfd6d5042/src/duplex_nf/DuplexPipe/modules/preprocessing.nf",
+          "sha256": "47298c125e6d54fba3f06cdb55ca397e2e7e5cbfdcf4f9b54c47a1faf8488ff0"
+        }
+      },
+      "P214": {
+        "primary": {
+          "paragraph_index": 9,
+          "section": "Material and methods / HiFi lrGS (HiFi sequencing)",
+          "paragraph_sha256": "e9fd004791b874738b6d491b0fc29645d548d0cc65a2f4f19d0723ff2d4fc42c",
+          "matched_text": "MosDepth"
+        },
+        "supporting": [
+          {
+            "paragraph_index": 9,
+            "section": "Material and methods / HiFi lrGS (HiFi sequencing)",
+            "paragraph_sha256": "e9fd004791b874738b6d491b0fc29645d548d0cc65a2f4f19d0723ff2d4fc42c"
+          },
+          {
+            "paragraph_index": 27,
+            "section": "Results / Genome coverage and quality by DNA source and extraction chemistry",
+            "paragraph_sha256": "fa9b260cbeda6f4cf3641aeb2c15f0c1ca3b446ebc191f132ca372cdcf7b4b81"
+          }
+        ],
+        "use_summary": "Table S5 specifies mosdepth 0.3.11 with 500-base median windows and no per-base output on haplotagged HiFi BAMs. Table S4 separately reports sample mean genome coverage.",
+        "version_reported": "0.3.11",
+        "doi": "10.1016/j.ajhg.2026.04.001",
+        "pmcid": "PMC13277683",
+        "source": {
+          "file": "P214/mmc2.xlsx",
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13277683.1/mmc2.xlsx",
+          "sha256": "fddf408a96cf740b0c3fdbf7589dce36bd7a762943f80f6923ead0c72890abb5"
+        }
+      },
+      "P216": {
+        "primary": {
+          "paragraph_index": 16,
+          "section": "Subjects and methods / Computing normalized chrY coverage",
+          "paragraph_sha256": "df62326273242e5a6b51ecc42187762d71bbba165ead08bf43e4335cd7516665",
+          "matched_text": "mosdepth"
+        },
+        "supporting": [
+          {
+            "paragraph_index": 15,
+            "section": "Subjects and methods / Selecting autosomal exons for normalization",
+            "paragraph_sha256": "1f86416fdcf75d9d602eef37578c281db7318b5c63ae3d184aea862dcaa0da1c"
+          },
+          {
+            "paragraph_index": 16,
+            "section": "Subjects and methods / Computing normalized chrY coverage",
+            "paragraph_sha256": "df62326273242e5a6b51ecc42187762d71bbba165ead08bf43e4335cd7516665"
+          },
+          {
+            "paragraph_index": 31,
+            "section": "Results / Estimation of mLOY from UKB exome sequencing data",
+            "paragraph_sha256": "39ec8a253854b454cbbeb53beef1930ad5af7d522a767d3e361b8e003cd6deb8"
+          },
+          {
+            "paragraph_index": 65,
+            "section": "Data and code availability",
+            "paragraph_sha256": "c8b1cb92acab2f2f9c465a9b2c1289b10848eb82c07e6265636437395533017f"
+          }
+        ],
+        "use_summary": "MosCoverY v1 specifies mosdepth 0.3.3 for median depth in matched chrY and autosomal exons from indexed alignments. Its R script performs subsequent normalization.",
+        "version_reported": "0.3.3",
+        "doi": "10.1016/j.ajhg.2025.08.016",
+        "pmcid": "PMC12696490",
+        "source": {
+          "file": "scripts/3_run_mosdepth.sh ",
+          "url": "https://raw.githubusercontent.com/ValeraKus/mLOY_Exomes/9244f6760b0a3200ad45389a65798217a05a49dc/scripts/3_run_mosdepth.sh%20",
+          "sha256": "d745c7a6801551d6f65df32528b9f4101cd4dd5c2cc9c4b5014bd1bbecb2b5e9"
+        }
+      }
+    },
+    "moscovery": {
+      "P216": {
+        "primary": {
+          "paragraph_index": 31,
+          "section": "Results / Estimation of mLOY from UKB exome sequencing data",
+          "paragraph_sha256": "39ec8a253854b454cbbeb53beef1930ad5af7d522a767d3e361b8e003cd6deb8",
+          "matched_text": "MosCoverY"
+        },
+        "supporting": [
+          {
+            "paragraph_index": 15,
+            "section": "Subjects and methods / Selecting autosomal exons for normalization",
+            "paragraph_sha256": "1f86416fdcf75d9d602eef37578c281db7318b5c63ae3d184aea862dcaa0da1c"
+          },
+          {
+            "paragraph_index": 16,
+            "section": "Subjects and methods / Computing normalized chrY coverage",
+            "paragraph_sha256": "df62326273242e5a6b51ecc42187762d71bbba165ead08bf43e4335cd7516665"
+          },
+          {
+            "paragraph_index": 31,
+            "section": "Results / Estimation of mLOY from UKB exome sequencing data",
+            "paragraph_sha256": "39ec8a253854b454cbbeb53beef1930ad5af7d522a767d3e361b8e003cd6deb8"
+          },
+          {
+            "paragraph_index": 65,
+            "section": "Data and code availability",
+            "paragraph_sha256": "c8b1cb92acab2f2f9c465a9b2c1289b10848eb82c07e6265636437395533017f"
+          }
+        ],
+        "use_summary": "The authors’ MosCoverY workflow used capture-kit-specific matched exon sets and normalized chrY coverage to estimate mosaic Y loss from sequencing. The linked software archive identifies release v1.",
+        "version_reported": "v1",
+        "doi": "10.1016/j.ajhg.2025.08.016",
+        "pmcid": "PMC12696490",
+        "source": {
+          "file": "README.md",
+          "url": "https://raw.githubusercontent.com/ValeraKus/mLOY_Exomes/9244f6760b0a3200ad45389a65798217a05a49dc/README.md",
+          "sha256": "a6b4fad97563bd2a00726872c14ca58e5858d8be3ea0968ad9e45068f8b7f77d"
+        }
+      }
+    },
+    "matchit": {
+      "P216": {
+        "primary": {
+          "paragraph_index": 15,
+          "section": "Subjects and methods / Selecting autosomal exons for normalization",
+          "paragraph_sha256": "1f86416fdcf75d9d602eef37578c281db7318b5c63ae3d184aea862dcaa0da1c",
+          "matched_text": "MatchIt"
+        },
+        "supporting": [
+          {
+            "paragraph_index": 15,
+            "section": "Subjects and methods / Selecting autosomal exons for normalization",
+            "paragraph_sha256": "1f86416fdcf75d9d602eef37578c281db7318b5c63ae3d184aea862dcaa0da1c"
+          }
+        ],
+        "use_summary": "MatchIt matched autosomal exons to selected chrY exons on GC content and length by propensity score. The released nearest-neighbour call requests up to 100 controls per Y exon.",
+        "version_reported": null,
+        "doi": "10.1016/j.ajhg.2025.08.016",
+        "pmcid": "PMC12696490",
+        "source": {
+          "file": "scripts/2_match_autosomal_exons.R",
+          "url": "https://raw.githubusercontent.com/ValeraKus/mLOY_Exomes/9244f6760b0a3200ad45389a65798217a05a49dc/scripts/2_match_autosomal_exons.R",
+          "sha256": "edf9c6d8b7aaddb9d707c321c2af05404eced1b0163b16054973ace9c37def74"
+        }
+      }
+    },
+    "biostrings": {
+      "P216": {
+        "primary": {
+          "paragraph_index": 15,
+          "section": "Subjects and methods / Selecting autosomal exons for normalization",
+          "paragraph_sha256": "1f86416fdcf75d9d602eef37578c281db7318b5c63ae3d184aea862dcaa0da1c",
+          "matched_text": "Biostrings"
+        },
+        "supporting": [
+          {
+            "paragraph_index": 15,
+            "section": "Subjects and methods / Selecting autosomal exons for normalization",
+            "paragraph_sha256": "1f86416fdcf75d9d602eef37578c281db7318b5c63ae3d184aea862dcaa0da1c"
+          }
+        ],
+        "use_summary": "The released exon-selection workflow calculated GC fraction using Biostrings subseq and letterFrequency before matching on GC and exon length.",
+        "version_reported": null,
+        "doi": "10.1016/j.ajhg.2025.08.016",
+        "pmcid": "PMC12696490",
+        "source": {
+          "file": "scripts/2_match_autosomal_exons.R",
+          "url": "https://raw.githubusercontent.com/ValeraKus/mLOY_Exomes/9244f6760b0a3200ad45389a65798217a05a49dc/scripts/2_match_autosomal_exons.R",
+          "sha256": "edf9c6d8b7aaddb9d707c321c2af05404eced1b0163b16054973ace9c37def74"
+        }
+      }
+    }
+  },
+  "source_manifest_sha256": "0a4fb329c3399d1cce985de4c97ae651d5686701fa0983f9ce397ef361af941d",
+  "qualified_jar_sha256": "fd73e876a37c17e1b4acfcbccbb09a56c4135c0528e579ce65ce3a2b842a2e4c"
+}

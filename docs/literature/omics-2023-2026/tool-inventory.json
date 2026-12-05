@@ -45305,9 +45305,10 @@
     "coverage_note": "The published use is source-reviewed. The cited package operation awaits qualification.",
     "papers": [
       "P013",
-      "P097"
+      "P097",
+      "P216"
     ],
-    "paper_count": 2,
+    "paper_count": 3,
     "implementation_status": "missing",
     "implementation_source": null,
     "implementation_scope": "The published use is source-reviewed. The cited package operation awaits qualification.",
@@ -46851,20 +46852,27 @@
     "name": "mosdepth",
     "pattern": "\\bmosdepth\\b",
     "role": "Whole-genome and targeted sequencing depth",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "A source-compatible implementation and original data comparison remain pending.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/MosdepthCoverage.java",
+    "coverage_note": "Native Java calculates per-base alignments' coverage, region and fixed-window means or medians, and BED threshold counts for the qualified options in mosdepth 0.3.3, 0.3.5 and 0.3.11. The project writes BGZF and CSI for supported tracks.",
     "papers": [
       "P036",
       "P214",
       "P216"
     ],
     "paper_count": 3,
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "A source-compatible implementation and original data comparison remain pending.",
-    "validation_note": "A source-compatible implementation and original data comparison remain pending.",
-    "source_role_qualification": "docs/literature/vardict/SOURCE-ROLES.json"
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/MosdepthCoverage.java",
+    "implementation_scope": "Native Java calculates per-base alignments' coverage, region and fixed-window means or medians, and BED threshold counts for the qualified options in mosdepth 0.3.3, 0.3.5 and 0.3.11. The project writes BGZF and CSI for supported tracks.",
+    "validation_note": "Supply coordinate-sorted indexed alignments and the matching FASTA for CRAM. Use the original for unsupported operations, including quantization. P036's cohort mask and P216's matched normalization are separate analyses.",
+    "source_role_qualification": "docs/literature/mosdepth/SOURCE-ROLES.json",
+    "current_documentation": "docs/literature/mosdepth/WORKFLOW.md",
+    "current_qualification": "docs/literature/mosdepth/ORIGINAL-COMPARISON.json",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "pisces",
@@ -46901,5 +46909,41 @@
     "implementation_scope": "A source-compatible implementation and original data comparison remain pending.",
     "validation_note": "A source-compatible implementation and original data comparison remain pending.",
     "source_role_qualification": "docs/literature/vardict/SOURCE-ROLES.json"
+  },
+  {
+    "id": "moscovery",
+    "name": "MosCoverY",
+    "pattern": "\\bMosCoverY\\b|\\bmLOY_Exomes\\b",
+    "role": "Mosaic loss of Y estimation from matched exon coverage",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "The complete source workflow requires separate implementation and validation.",
+    "implementation_status": "missing",
+    "implementation_source": null,
+    "implementation_scope": "The complete source workflow requires separate implementation and validation.",
+    "validation_note": "The complete source workflow requires separate implementation and validation.",
+    "source_role_qualification": "docs/literature/mosdepth/SOURCE-ROLES.json",
+    "papers": [
+      "P216"
+    ],
+    "paper_count": 1
+  },
+  {
+    "id": "matchit",
+    "name": "MatchIt",
+    "pattern": "\\bMatchIt\\b",
+    "role": "Propensity-score and covariate matching",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "The complete source workflow requires separate implementation and validation.",
+    "implementation_status": "missing",
+    "implementation_source": null,
+    "implementation_scope": "The complete source workflow requires separate implementation and validation.",
+    "validation_note": "The complete source workflow requires separate implementation and validation.",
+    "source_role_qualification": "docs/literature/mosdepth/SOURCE-ROLES.json",
+    "papers": [
+      "P216"
+    ],
+    "paper_count": 1
   }
 ]

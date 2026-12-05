@@ -1,3 +1,17 @@
+# mosdepth coverage for three study editions
+
+250 papers · 568 named tools · 293 validated families (69 native, 224 upstream) · 2,961 of 2,961 uses reviewed · 254 missing labels.
+
+Native Java calculates per-base alignments' coverage, region and fixed-window means or medians, and BED threshold counts for the qualified options in mosdepth 0.3.3, 0.3.5 and 0.3.11. The project writes BGZF and CSI for supported tracks.
+
+**Warnings and required actions**
+
+Supply coordinate-sorted indexed alignments and the matching FASTA for CRAM. Use the original for unsupported operations, including quantization. P036's cohort mask and P216's matched normalization are separate analyses.
+
+[Command and comparison results](../../literature/mosdepth/STUDIES.md)
+
+---
+
 # VarDictJava 1.8.3 calling and P036 site masks
 
 250 papers · 566 named tools · 292 validated families (68 native, 224 upstream) · 2,958 of 2,958 uses reviewed · 253 missing labels.
@@ -2984,7 +2998,7 @@ Nature · 2025-12-10 · [DOI](https://doi.org/10.1038/s41586-025-09792-4) · [Pr
 | Ensembl VEP | The released DuplexPipe postcalling module annotated human variant consequences with Ensembl VEP 109 after BCFtools normalization. | Methods / Duplex sequencing bioinformatic analyses; released workflow postcalling.nf |
 | fgbio | The study used fgbio for UMI extraction and grouping, duplex consensus calling, consensus-read filtering and end clipping. | Methods / Duplex sequencing bioinformatic analyses |
 | hdp | The authors used the hdp software to extract mutational signatures from normal tissues of patients exposed to cancer therapies. They organized samples by patient and tissue and ran 100 independent chains. | Methods / Mutational signature analysis |
-| mosdepth | mosdepth measured per-base and in-target sequencing depth. Off-target regions with median coverage above 15,000 entered calling. | Methods / Duplex sequencing bioinformatic analyses |
+| mosdepth | The P036 DuplexPipe module used mosdepth 0.3.5 with a target BED and per-base output. A later Python step selected high-coverage cohort intervals before calling. | Methods / Duplex sequencing bioinformatic analyses |
 | NanoSeq | The cancerit NanoSeq 3.5.5 pipeline called somatic variants in normal tissues of individuals exposed to cancer treatment. Whole-genome sequence or a separate NanoSeq sample from the same individual supplied the normal control. | Methods / Duplex sequencing bioinformatic analyses |
 | Nextflow | Used a bespoke Nextflow DuplexPipe workflow for duplex FASTQ processing with fgbio2.2.1, UMI extraction using FastqToBam and bwa-mem0.7.17 alignment. The reference is GRCh38 GCA_000001405.15 without alternate contigs and with a U2FA1 mapping patch. | Methods / Duplex sequencing bioinformatic analyses |
 | Sambamba | The released DuplexPipe preprocessing module invoked Sambamba 1.0 to sort, index and obtain alignment flag statistics. The paper assigns template-coordinate sorting to SAMtools. | Methods / Duplex sequencing bioinformatic analyses; released workflow preprocessing.nf |
@@ -6725,7 +6739,7 @@ American Journal of Human Genetics · 2026-04-27 · [DOI](https://doi.org/10.101
 | --- | --- | --- |
 | BCFtools | Identified ROH using BCFtools 1.14. Supplementary Table S5 specifies one worker thread and a default allele frequency of 0.4 for DeepVariant calls. It also specifies splitting multiallelics, FASTA normalization and sorting, and lists csq in annotation processing. | Material and methods / HiFi lrGS (HiFi sequencing) |
 | Integrative Genomics Viewer (IGV) | Independently reviewed methylation-containing HiFi BAMs in IGV with two scientists,inspecting relevant CpG islands in positive and control samples;the Results also note a mosaic SCN1A deletion visible in IGV despite a missed automatic call. | Material and methods / Detection of imprinting-related methylation signatures using HiFi |
-| mosdepth | MosDepth assessed depth of coverage in the HiFi long-read genome sequencing pipeline. | Material and methods / HiFi lrGS (HiFi sequencing) |
+| mosdepth | Table S5 specifies mosdepth 0.3.11 with 500-base median windows and no per-base output on haplotagged HiFi BAMs. Table S4 separately reports sample mean genome coverage. | Material and methods / HiFi lrGS (HiFi sequencing) |
 | pbmm2 | Human HiFi long-read genome reads were mapped to GRCh38 with pbmm2 1.17.0. A separate paragraph describes mapping 5mC-tagged ccs reads to hg38 with the same edition. | Material and methods / HiFi lrGS (HiFi sequencing) |
 | WhatsHap | Used WhatsHap2.4 for SNV phasing and haplotype tagging in a PacBio HiFi long-read genome-sequencing workflow, with reads aligned to GRCh38 by pbmm2. Variant calling and structural-variant/repeat/copy-number analyses used distinct named tools. A primary comparison-table row also associates WhatsHap2.4 with the haplotig-generation workflow; that row is supporting evidence, not an additional paper-tool use. | Material and methods / HiFi lrGS (HiFi sequencing) |
 
@@ -6761,10 +6775,13 @@ American Journal of Human Genetics · 2025-09-11 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| Biostrings | The released exon-selection workflow calculated GC fraction using Biostrings subseq and letterFrequency before matching on GC and exon length. | Subjects and methods / Selecting autosomal exons for normalization; released exon matching script |
 | GATK | Used available TCGA WGS segmentation from the cited GATK4 CNV workflow as a comparison. Downsampled UKB exome CRAMs for 4,200 individuals at fractions 0.1, 0.3 and 0.6 with DownsampleSam. | Subjects and methods / Other mLOY estimation methods in TCGA |
 | GCTA | Identify independent association signals with GCTA-COJO using a 5e-8 threshold, reported &gt;1Mb independence and collinearity&lt;0.9. | Subjects and methods / Genetic validation: GWAS |
 | GCTA-COJO | Identify independent association signals with GCTA-COJO using a 5e-8 threshold, reported &gt;1Mb independence and collinearity&lt;0.9. | Subjects and methods / Genetic validation: GWAS |
-| mosdepth | mosdepth computed median coverage of selected chrY and autosomal exons from CRAMs for matched-exon normalization of chrY coverage. | Subjects and methods / Computing normalized chrY coverage |
+| MatchIt | MatchIt matched autosomal exons to selected chrY exons on GC content and length by propensity score. The released nearest-neighbour call requests up to 100 controls per Y exon. | Subjects and methods / Selecting autosomal exons for normalization |
+| MosCoverY | The authors’ MosCoverY workflow used capture-kit-specific matched exon sets and normalized chrY coverage to estimate mosaic Y loss from sequencing. The linked software archive identifies release v1. | Results / Estimation of mLOY from UKB exome sequencing data |
+| mosdepth | MosCoverY v1 specifies mosdepth 0.3.3 for median depth in matched chrY and autosomal exons from indexed alignments. Its R script performs subsequent normalization. | Subjects and methods / Computing normalized chrY coverage |
 | Picard | Ran DownsampleSam through GATK 4.4.0.0 on exome CRAMs at three retention fractions. Picard appears in the linked tool documentation. | Subjects and methods / Exome coverage downsampling |
 | PLINK 2 | Calculates genotype PCs with PLINK 2 in European-ancestry men using the selected LD-pruned SNP panel. | Subjects and methods / Genetic validation: GWAS |
 | REGENIE | Ran REGENIE in two steps: ridge whole-genome predictors on 611713 variants, then association on 9607831 imputed variants with age, ever-smoking, batch, WES release and ten PCs. | Subjects and methods / Genetic validation: GWAS |
