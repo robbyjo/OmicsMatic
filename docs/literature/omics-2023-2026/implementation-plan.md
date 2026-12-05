@@ -1,3 +1,17 @@
+# Original FastTree phylogenetic inference
+
+250 papers · 571 named tools · 297 validated families (70 native, 227 upstream) · 2,964 of 2,964 uses reviewed · 253 missing labels.
+
+Serial original FastTree 2.1.10 and 2.1.11 infer trees from supplied aligned nucleotide or protein FASTA. The Java entry checks alignment widths, names, complete tree tips, branch lengths and reported local supports.
+
+**Warnings and required actions**
+
+Choose the paper's edition and model when reported. Preserve source warnings, distinguish unrooted estimation from subsequent rooting and inspect which original taxa and alignments were available for study comparisons.
+
+[Command and comparison results](../../literature/fasttree/WORKFLOW.md)
+
+---
+
 # Native Biostrings sequence and motif operations
 
 250 papers · 571 named tools · 296 validated families (70 native, 226 upstream) · 2,964 of 2,964 uses reviewed · 254 missing labels.
@@ -2433,7 +2447,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | Cluster-Buster | 3 | upstream-adapter-validated | Original unmodified Cluster-Buster grouped-PWM HMM scanning is available through a standalone Java workflow. Every group is scanned together over all declared sequences; literal first-word names, positional ordinals, omitted no-hit rows and original three-significant-digit printed scores are retained. The native helpers census complete inputs, retain raw original output and verify derived tables; they do not reimplement the HMM or authenticate captured original outputs. Windows and Linux each passed 13 complete original comparisons, all fresh original replays and 19 refusal controls, including a complete 64-group/512-matrix/128-sequence case; both opposite-platform native replays passed. Selected upstream commit 06fee8b is explicit and is not an inferred paper edition. Native helpers earn no extra family credit. SCENIC+ grouping/DMR preparation, cisTarget enrichment, TF-MoDISco discovery/trimming, BEDTools overlap merging, random backgrounds and complete author recipes remain separate. |
 | ComBat | 3 | native-subset-validated | Current native continuous ComBat, sva3.46.0 rules, implementation revision2. Parametric/nonparametric, mean-only, reference-batch and numeric keep-design operations retain signed stopping, global missing-data sample variance, constant/numerically-zero row exclusion, unavailable-variance likelihood sums and complete zero-times-missing batch-product propagation. Every native result file is freshly recomputed from captured literal inputs. Native conditioning/capacity guards and explicit Java encoding of derived R NA/NaN remain disclosed. Counts, longitudinal mixed models, SVA factor estimation, exact author inputs/flags and whole-paper reproduction remain separate/unqualified. |
 | DEPICT | 3 | upstream-adapter-validated | DEPICT v1 rel194 provides original gene-set and tissue/cell enrichment on prepared GWAS loci. Two papers ran enrichment and one reused annotations. The 49-locus public control covers all 10,968 sets and 209 terms. |
-| FastTree | 3 | missing | A tested implementation of this paper's workflow remains pending. |
+| FastTree | 3 | upstream-adapter-validated | Serial original FastTree 2.1.10 and 2.1.11 infer trees from supplied aligned nucleotide or protein FASTA. The Java entry checks alignment widths, names, complete tree tips, branch lengths and reported local supports. |
 | FINEMAP | 3 | upstream-adapter-validated | FINEMAP 1.4 runs the BBJ two-cap and UKB ten-causal-variant searches. FINEMAP 1.3.1 fits supplied QTL statistics and adjusted LD. Java combines same-locus FINEMAP and SuSiE PIPs by variant. |
 | GLIMPSE | 3 | upstream-adapter-validated | Scoped original GLIMPSE1.1.1 likelihood-based and GLIMPSE2.0.1 read-based genotype imputation/phasing. Whole-source chr22 tutorial comparisons cover all3199 prepared reference samples and929834 reference variants, complete original target likelihoods or the complete original1x BAM, and every ordered output INFO/FORMAT payload bit. GLIMPSE1 produces929834 phased GT plus original ligated GP records; GLIMPSE2 produces928514 records after its source-directed1320 monomorphic-site exclusions. Original missing PL/GL fields remain absent and are warned, rather than filled. Complete input/index/allele-occurrence checks precede external analysis; late-task failures and owned-process limits admit no completed cohort prefix. Native GT/GP association and index helpers add no extra family credit. Whole tutorial execution validates these configurations; other input/model combinations are not represented as author-recipe or biological validation. P078 reports1.1.1 in primary code availability; P071/P092 report generation2 without a patch release. Explicit runtime2.0.1 does not repair those raw fields. AncIBD, Eagle, upstream likelihood calling, historical panels, author datasets and whole-paper reproduction remain separate. |
 | Gviz | 3 | upstream-adapter-validated | Render ordered supplied genomic tracks in original Gviz 1.38.4 or 1.46.1, including gene models, annotations, signals, heatmaps, intervals and supported alignment profiles. |

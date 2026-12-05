@@ -1,3 +1,17 @@
+# Original FastTree phylogenetic inference
+
+250 papers · 571 named tools · 297 validated families (70 native, 227 upstream) · 2,964 of 2,964 uses reviewed · 253 missing labels.
+
+Serial original FastTree 2.1.10 and 2.1.11 infer trees from supplied aligned nucleotide or protein FASTA. The Java entry checks alignment widths, names, complete tree tips, branch lengths and reported local supports.
+
+**Warnings and required actions**
+
+Choose the paper's edition and model when reported. Preserve source warnings, distinguish unrooted estimation from subsequent rooting and inspect which original taxa and alignments were available for study comparisons.
+
+[Command and comparison results](../../literature/fasttree/WORKFLOW.md)
+
+---
+
 # Native Biostrings sequence and motif operations
 
 250 papers · 571 named tools · 296 validated families (70 native, 226 upstream) · 2,964 of 2,964 uses reviewed · 254 missing labels.
@@ -2599,7 +2613,7 @@ Nature · 2023-12-18 · [DOI](https://doi.org/10.1038/s41586-023-06955-z) · [Pr
 | ColabFold | The authors used ColabFold to predict structures for representative proteins from their FESNov families. | Methods / Structural predictions |
 | DIAMOND | Used sensitive DIAMOND protein and translated-nucleotide searches to assess gene-family novelty, expression evidence, ecological distribution, functional matches and representative family abundance. Reported E-value thresholds were generally below0.001; different steps specify query coverage above50%, target coverage at least50%, or coverage without an explicit denominator. | Methods / Detection of protein clusters specifically from uncultivated taxa |
 | ETE3 | The authors used ETE3 to run their workflow for gene-family phylogenies. This produced trees used with codon alignments for downstream selection analyses. | Methods / Calculation of dN/dS |
-| FastTree | FastTree2 reconstructed gene-family phylogenies from aligned protein sequences and from back-translated codon alignments. The latter trees supported downstream gene-family selection analyses. | Methods / Deep-homology clustering and phylogenetic tree reconstruction |
+| FastTree | The article reports default FastTree2 on aligned proteins and describes trees from back-translated codon alignments. The authors' release explicitly calls default FastTree on proteins and ETE for back-translation. Its displayed ETE command selects no tree builder. | Methods / Deep-homology clustering and phylogenetic tree reconstruction |
 | HyPhy | Ran HyPhy BUSTED with the paper’s stated default settings on back-translated codon alignments and previously reconstructed FastTree2 trees. Retrieved the reported full-codon-model dN/dS summary and discarded gene families with values above 0.5. | Methods / Calculation of dN/dS |
 | t-SNE | Visualized log-transformed gene-family abundances with scikit-learn after DIAMOND-based homologue mapping and prevalence-based family/sample selection. | Methods / Ecological distribution of gene families |
 

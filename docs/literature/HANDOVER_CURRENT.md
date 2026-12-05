@@ -1,6 +1,10 @@
 # Omics toolbox handover, 2026-12-05
 
-The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **296 tool families** have validated operations, including 70 native Java families and 226 upstream integrations. All 2,964 cataloged paper–tool observations have individually reviewed sources. The inventory lists 571 named tools, including 254 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](biostrings/REGISTRY.json)
+The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **297 tool families** have validated operations, including 70 native Java families and 227 upstream integrations. All 2,964 cataloged paper–tool observations have individually reviewed sources. The inventory lists 571 named tools, including 253 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](fasttree/REGISTRY.json)
+
+FastTree 2.1.10 and 2.1.11 now have a tested tree-inference command. P017's protein command is documented, its historical codon-tree invocation remains unresolved, and the P026 paper tree was not replayed. P037’s reconstruction recovered four cultured-isolate clades and 15 distance ranks. Absolute branch distances differed and the 11 study MAGs were absent. [Commands](fasttree/WORKFLOW.md) · [Study scope and source evidence](fasttree/SOURCE-ROLES.json) · [P037 reconstruction](fasttree/P037.md)
+
+For human nf-core/hic 2.1.0, the published Conda profile provides a namespace-free route to qualify on the authorized host. It still needs a working Nextflow engine and verified module environments. Run the upstream control first, then compare P228 organoid control GSM9011325 with the deposited contacts and Table S3. Its paired FASTQs total 68.8 GB. [Original Conda profile](https://github.com/nf-core/hic/blob/2.1.0/nextflow.config) · [P228 comparison target](hicpro-contacts/P228.md)
 
 Biostrings now has native commands for exon GC, reverse-complement motif matrices and exact peptide placement. P216’s original deposit supplies exon GC values, and P097’s supplementary table supplies peptide locations on protein isoforms. The P097 historical alignment settings remain unspecified. [Commands and recovery](biostrings/WORKFLOW.md) · [Paper-specific evidence](biostrings/SOURCE-ROLES.json)
 

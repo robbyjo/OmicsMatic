@@ -53951,17 +53951,18 @@
       "tool_id": "fasttree",
       "version_reported": "FastTree2 (patch unreported)",
       "analysis_role": "Gene-family tree inference",
-      "use_summary": "FastTree2 reconstructed gene-family phylogenies from aligned protein sequences and from back-translated codon alignments. The latter trees supported downstream gene-family selection analyses.",
-      "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+      "use_summary": "The article reports default FastTree2 on aligned proteins and describes trees from back-translated codon alignments. The authors' release explicitly calls default FastTree on proteins and ETE for back-translation. Its displayed ETE command selects no tree builder.",
+      "implementation_scope_note": "The paper describes default protein and back-translated codon trees. The released README specifies default FastTree on protein alignments and ETE back-translation without a tree builder in the displayed ETE workflow. The exact historical patch and codon-tree invocation remain unspecified.",
       "matched_text": "FastTree2",
       "evidence_paragraph_index": 43,
       "evidence_paragraph_sha256": "1707f1790600864512fb5bda1008a525d8bb71c687a58fa45a46a0804701fc46",
       "evidence_section": "Methods / Deep-homology clustering and phylogenetic tree reconstruction",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10849945/ (section: Methods / Deep-homology clustering and phylogenetic tree reconstruction)",
       "source_role_qualification": {
-        "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+        "record": "docs/literature/fasttree/SOURCE-ROLES.json",
         "attribution": "individually reviewed primary study"
-      }
+      },
+      "current_implementation_qualification": "docs/literature/fasttree/ORIGINAL-COMPARISON.json"
     },
     {
       "pmcid": "PMC11946911",
@@ -53970,16 +53971,17 @@
       "version_reported": "2.1.11",
       "analysis_role": "Protein phylogeny for comparison across bacterial groups",
       "use_summary": "FastTree estimated the protein tree shown in Extended Data Figure 1b from the chosen representative alignment. The authors used taxonomy annotations to interpret the branches.",
-      "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+      "implementation_scope_note": "The paper reports FastTree 2.1.11 with the LG protein model. The packaged LG model was checked with an independent mammalian alignment. The paper's alignment and tree were not replayed.",
       "matched_text": "FastTree",
       "evidence_paragraph_index": 21,
       "evidence_paragraph_sha256": "b585244201614b31272a60d70be72f58d59393e57c58812f55554bcda06d7e2e",
       "evidence_section": "Methods / Phylogenetic analysis of Zorya systems",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11946911/ (section: Methods / Phylogenetic analysis of Zorya systems)",
       "source_role_qualification": {
-        "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+        "record": "docs/literature/fasttree/SOURCE-ROLES.json",
         "attribution": "individually reviewed primary study"
-      }
+      },
+      "current_implementation_qualification": "docs/literature/fasttree/ORIGINAL-COMPARISON.json"
     },
     {
       "pmcid": "PMC10764277",
@@ -53988,16 +53990,17 @@
       "version_reported": "2.1.10",
       "analysis_role": "Marker-gene tree inference",
       "use_summary": "FastTree reconstructed a phylogeny from aligned marker proteins in metagenome-assembled genomes and cultured isolates. The authors rooted and displayed the tree in R.",
-      "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+      "implementation_scope_note": "The paper reports FastTree 2.1.10, JTT and CAT followed by Gamma20 rescaling. Seven public assemblies supplied 43 marker alignments for the six cultured isolates and the outgroup. All four comparable cultured-isolate clades and all 15 distance ranks agreed with Figure 4a. Branch distances differed, and the 11 study MAGs were unavailable for this input replay.",
       "matched_text": "fasttree",
       "evidence_paragraph_index": 64,
       "evidence_paragraph_sha256": "9109e94921274f3da8570cded4521b02d1982c45807225f8da4143df44cabda1",
       "evidence_section": "Methods / Constructing a marker-gene-based phylogeny for P. copri MAGs and cultured P. copri isolates",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10764277/ (section: Methods / Constructing a marker-gene-based phylogeny for P. copri MAGs and cultured P. copri isolates)",
       "source_role_qualification": {
-        "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+        "record": "docs/literature/fasttree/SOURCE-ROLES.json",
         "attribution": "individually reviewed primary study"
-      }
+      },
+      "current_implementation_qualification": "docs/literature/fasttree/P037-COMPARISON.json"
     },
     {
       "pmcid": "PMC10849945",

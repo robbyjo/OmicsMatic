@@ -1,3 +1,17 @@
+# Original FastTree phylogenetic inference
+
+250 papers · 571 named tools · 297 validated families (70 native, 227 upstream) · 2,964 of 2,964 uses reviewed · 253 missing labels.
+
+Serial original FastTree 2.1.10 and 2.1.11 infer trees from supplied aligned nucleotide or protein FASTA. The Java entry checks alignment widths, names, complete tree tips, branch lengths and reported local supports.
+
+**Warnings and required actions**
+
+Choose the paper's edition and model when reported. Preserve source warnings, distinguish unrooted estimation from subsequent rooting and inspect which original taxa and alignments were available for study comparisons.
+
+[Command and comparison results](../../literature/fasttree/WORKFLOW.md)
+
+---
+
 # Native Biostrings sequence and motif operations
 
 250 papers · 571 named tools · 296 validated families (70 native, 226 upstream) · 2,964 of 2,964 uses reviewed · 254 missing labels.

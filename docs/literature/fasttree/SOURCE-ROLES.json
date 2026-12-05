@@ -1,0 +1,93 @@
+{
+  "verified_frozen_articles": 250,
+  "search_pattern": "(?<![A-Za-z])fast[\\s-]?tree(?:mp)?(?![A-Za-z])",
+  "literal_full_document_and_body_matches": {
+    "P017": [
+      43,
+      47
+    ],
+    "P026": [
+      21
+    ],
+    "P037": [
+      64
+    ]
+  },
+  "roles": {
+    "fasttree": {
+      "P017": {
+        "pmcid": "PMC10849945",
+        "doi": "10.1038/s41586-023-06955-z",
+        "xml_sha256": "30ec0e5d53a74c8542bbad741265fdc9b5cce616a96020c80a8c67d81b29bf1c",
+        "primary": {
+          "paragraph_index": 43,
+          "section": "Methods / Deep-homology clustering and phylogenetic tree reconstruction",
+          "paragraph_sha256": "1707f1790600864512fb5bda1008a525d8bb71c687a58fa45a46a0804701fc46"
+        },
+        "supporting": [
+          {
+            "paragraph_index": 47,
+            "section": "Methods / Calculation of dN/dS",
+            "paragraph_sha256": "075349fe4e1970baebb9c15fa1a106fc34640c776d700b0c03e36f56d9544b76"
+          }
+        ],
+        "historical_version": "FastTree2 (patch unreported)",
+        "use_summary": "The article reports default FastTree2 on aligned proteins and describes trees from back-translated codon alignments. The authors' release explicitly calls default FastTree on proteins and ETE for back-translation. Its displayed ETE command selects no tree builder.",
+        "paper_specific_coverage": "The paper describes default protein and back-translated codon trees. The released README specifies default FastTree on protein alignments and ETE back-translation without a tree builder in the displayed ETE workflow. The exact historical patch and codon-tree invocation remain unspecified.",
+        "prior_source": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+        "release_code": {
+          "url": "https://github.com/AlvaroRodriguezDelRio/nov-fams-pipeline/blob/60cb02006eeb67998ff37bed911ce6a0c80a3d39/README.md#L75-L77",
+          "bytes": 12703,
+          "sha256": "af33dc5c910c235e3fc517ea6aebc5c6c518821d6fa2c91e9fad6fcd3ea24a9b",
+          "lines": [
+            75,
+            77
+          ],
+          "protein_command": "Default FastTree on gene-family protein alignments",
+          "ETE_workflow": "clustalo_default-none-none-none",
+          "historical_codon_tree_command_resolved": false
+        }
+      },
+      "P026": {
+        "pmcid": "PMC11946911",
+        "doi": "10.1038/s41586-024-08493-8",
+        "xml_sha256": "a187abeddf33a0f8370df96cf901492dd9a4d099d3a940545d5ebdc873432daf",
+        "primary": {
+          "paragraph_index": 21,
+          "section": "Methods / Phylogenetic analysis of Zorya systems",
+          "paragraph_sha256": "b585244201614b31272a60d70be72f58d59393e57c58812f55554bcda06d7e2e"
+        },
+        "supporting": [],
+        "historical_version": "2.1.11",
+        "use_summary": "FastTree estimated the protein tree shown in Extended Data Figure 1b from the chosen representative alignment. The authors used taxonomy annotations to interpret the branches.",
+        "paper_specific_coverage": "The paper reports FastTree 2.1.11 with the LG protein model. The packaged LG model was checked with an independent mammalian alignment. The paper's alignment and tree were not replayed.",
+        "prior_source": "docs/literature/omics-study-roles/SOURCE-ROLES.json"
+      },
+      "P037": {
+        "pmcid": "PMC10764277",
+        "doi": "10.1038/s41586-023-06838-3",
+        "xml_sha256": "812e36432230a2cb9fdad7c98df03a2ab9131acdee41ba0847b8aa9c9aa312f7",
+        "primary": {
+          "paragraph_index": 64,
+          "section": "Methods / Constructing a marker-gene-based phylogeny for P. copri MAGs and cultured P. copri isolates",
+          "paragraph_sha256": "9109e94921274f3da8570cded4521b02d1982c45807225f8da4143df44cabda1"
+        },
+        "supporting": [],
+        "historical_version": "2.1.10",
+        "use_summary": "FastTree reconstructed a phylogeny from aligned marker proteins in metagenome-assembled genomes and cultured isolates. The authors rooted and displayed the tree in R.",
+        "paper_specific_coverage": "The paper reports FastTree 2.1.10, JTT and CAT followed by Gamma20 rescaling. Seven public assemblies supplied 43 marker alignments for the six cultured isolates and the outgroup. All four comparable cultured-isolate clades and all 15 distance ranks agreed with Figure 4a. Branch distances differed, and the 11 study MAGs were unavailable for this input replay.",
+        "prior_source": "docs/literature/omics-study-roles/SOURCE-ROLES.json"
+      }
+    }
+  },
+  "qualified_jar_sha256": "b27fb7ee60b909e9813a726edfec38bc5bef7eaf25bd0257b9daf573abc5ecc2",
+  "technical_receipts_sha256": {
+    "BUILD": "0338f5b1f04922e7973b58bd4c0ffa8c7ec8f957af6c571991a4666e60ff477a",
+    "RUNTIMES": "271fd6c81fb6d442da5d7a7f05b9ef570d3bc960363bf69d1e1368ffe2c83696",
+    "REFERENCE-GCS": "f6bfd36aa663c441733b0ffce373baedf680ed1537b1d91ace475cb6853990ce",
+    "ORIGINAL-COMPARISON": "61190dc47628886d0591a686f01e48d52deb619299a286be77d257321ec2fdfc",
+    "P037-COMPARISON": "e0d4f9d83e10375b412d7849ee7af2ab22389461be43d371a6cd67966cd88bc2",
+    "P037-FIGURE": "b69e3bb5411dbd5a81a7013b484949e8487b3340cb441133f5b0454e48b36b95",
+    "P037-REFERENCE-GCS": "2c5812ff021c314e95b75fbee618e055aa5ca097947bb9fa24677b0f66d9faf1"
+  }
+}

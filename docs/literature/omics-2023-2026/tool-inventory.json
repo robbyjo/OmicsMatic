@@ -46009,22 +46009,30 @@
     "name": "FastTree",
     "pattern": "(?<![A-Za-z0-9_])(?:FastTree(?:MP|2)?)(?![A-Za-z0-9_])",
     "role": "Gene-family tree inference",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "A tested implementation of this paper's workflow remains pending.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/FastTreeCli.java",
+    "coverage_note": "Serial original FastTree 2.1.10 and 2.1.11 infer trees from supplied aligned nucleotide or protein FASTA. The Java entry checks alignment widths, names, complete tree tips, branch lengths and reported local supports.",
     "paper_count": 3,
     "papers": [
       "P017",
       "P026",
       "P037"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "A tested implementation of this paper's workflow remains pending.",
-    "validation_note": "A tested implementation of this paper's workflow remains pending.",
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/FastTreeCli.java",
+    "implementation_scope": "Serial original FastTree 2.1.10 and 2.1.11 infer trees from supplied aligned nucleotide or protein FASTA. The Java entry checks alignment widths, names, complete tree tips, branch lengths and reported local supports.",
+    "validation_note": "Choose the paper's edition and model when reported. Preserve source warnings, distinguish unrooted estimation from subsequent rooting and inspect which original taxa and alignments were available for study comparisons.",
     "additional_source_role_records": [
       "docs/literature/omics-study-roles/SOURCE-ROLES.json"
-    ]
+    ],
+    "source_role_qualification": "docs/literature/fasttree/SOURCE-ROLES.json",
+    "current_documentation": "docs/literature/fasttree/WORKFLOW.md",
+    "current_qualification": "docs/literature/fasttree/ORIGINAL-COMPARISON.json",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 0,
+    "new_upstream_family_credit": 1
   },
   {
     "id": "checkm",
