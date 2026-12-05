@@ -1,0 +1,471 @@
+{
+  "paper": "P117",
+  "doi": "10.1038/s41588-026-02737-1",
+  "operation": "spacexr 2.2.1 first-stage doublet model",
+  "code_revision": "37c1dd5ff83d04663b8266f0cddba2c45becd445",
+  "seed": 117,
+  "max_cores": 1,
+  "numerical_absolute_tolerance": 1e-08,
+  "jar_sha256": "1ffa5f0197f87310fd91e9c6e4dd476356b3eca5f448cc3005b4003c8d56e74b",
+  "sample_selection": {
+    "sha256": "1859f51a44c5cdbd78781e3841aa4f02b8f668ec68ef6e6c1c4002ec3775a4de",
+    "selection": "First 250 by SHA-256 of UTF-8 salt, NUL, donor, NUL, published cell ID among >100 UMI; fit in original atlas order without using labels.",
+    "salt": "P117-RCTD-first-stage-v1",
+    "donors": {
+      "female20": {
+        "cells": 250,
+        "at_least_300_umi": 214,
+        "nonzero": 103723,
+        "total_umi": 188994,
+        "max_integer_residual": 2.1316282072803006e-14,
+        "spatial_sample_prefixes": [
+          "A02996D4"
+        ],
+        "selected_ids_sha256": "856983b50b13104333ab23b88867ef245f2252071adc5172768fefbf09845a3a",
+        "donor": "Female 20 years",
+        "published_atlas_cells": 85276,
+        "eligible_cells": 85276
+      },
+      "male13": {
+        "cells": 250,
+        "at_least_300_umi": 160,
+        "nonzero": 57837,
+        "total_umi": 101393,
+        "max_integer_residual": 1.4210854715202004e-14,
+        "spatial_sample_prefixes": [
+          "D02170D2"
+        ],
+        "selected_ids_sha256": "b3a1d96455e556a73ba858c65b50a15cead4019ee2dd17f80237aa044c4ec5b4",
+        "donor": "Male 13 years",
+        "published_atlas_cells": 64499,
+        "eligible_cells": 64499
+      },
+      "male40": {
+        "cells": 250,
+        "at_least_300_umi": 29,
+        "nonzero": 29991,
+        "total_umi": 51960,
+        "max_integer_residual": 7.105427357601002e-15,
+        "spatial_sample_prefixes": [
+          "C01939E6"
+        ],
+        "selected_ids_sha256": "26d50845cd1a1fed58536444f8a205c43630addcead29fe89355ee7fdf5abaaf",
+        "donor": "Male 40 years",
+        "published_atlas_cells": 75402,
+        "eligible_cells": 75402
+      }
+    },
+    "coordinate_input": "Original x and y decoded from the packed cell identifier. Female 20 display is (x,y), male 13 is (y,20000-x), and male 40 is (y,25000-x)."
+  },
+  "reconstructed_reference": {
+    "original_notebook_parent_counts": {
+      "AdrenoMesen": 38254,
+      "Medulla": 917,
+      "Endothelium": 8021,
+      "Immune": 8213
+    },
+    "matched_raw_reference_parent_counts": {
+      "AdrenoMesen": 40076,
+      "Medulla": 1121,
+      "Endothelium": 9865,
+      "Immune": 9084
+    },
+    "constructed_parent_counts": {
+      "AdrenoMesen": 40076,
+      "Medulla": 1121,
+      "Endothelium": 9865,
+      "Immune": 9084
+    },
+    "raw_reference_cells": 60146,
+    "constructed_cells": 60146,
+    "reference_gene_count": 36601,
+    "n_max_cells": 100000,
+    "original_notebook_cells": 55405,
+    "reference_delta": "All 60,146 reconstructed cell totals exceed the processed atlas by 3 to 14,305 UMIs. The original hierarchy workbook also records a smaller reference population. Original processed reference cell identifiers were unavailable.",
+    "count_inputs_sha256": {
+      "counts.i32": "64abb62bef0fe658edcb188e8601c4271bfb5a90875db47711475e823e249b87",
+      "genes.txt": "4d6ea3b5e3813a90a5266506828d6e0e556724da1bf2c40d9d383c15052a77af",
+      "indices.i32": "372bb1c0a9920ec70e7daa185a1818b1c5924056e7be3241a0081091f94a544b",
+      "metadata.tsv": "1ac5715a464239bc41b61605a51cc829ff5d4a6e014eb09fd0b6d41b98605d4f",
+      "pointers.i32": "ef391b50c6c867ab2601d23d99cb8a88846cf4f2c64bdaf82f6502f2103ef76a"
+    },
+    "spatial_reference_gene_overlap": 21969,
+    "object_sha256": {
+      "female20.rds": "c90b57557469acefef545cd9a768c88d149bdeb6f58886d1b542e3380b32b0a9",
+      "male13.rds": "2e53824b05938927f4e56217403666b0036c205403f92ee47bd6000e1d08a995",
+      "male40.rds": "dd781204e51438f34c02b3a50ca1cf93f967e66af53beaea465e9b7fc7ae4418",
+      "Reference.rds": "666564cdfd0c7b455b4ff719a02b6cb1b2f97551052eea18d29d77c4d53b44d4"
+    }
+  },
+  "results_by_donor": {
+    "female20": {
+      "exit_codes": {
+        "direct": 0,
+        "packaged": 0
+      },
+      "comparison": {
+        "tables": {
+          "weights.tsv": {
+            "rows": 250,
+            "data_columns": 4,
+            "order_and_ids_identical": true,
+            "categorical_discrepancies": 0,
+            "unequal_numeric_values": 0,
+            "max_numeric_absolute_difference": 0.0,
+            "same_bytes": true,
+            "pass_tolerance": true
+          },
+          "two-type-weights.tsv": {
+            "rows": 250,
+            "data_columns": 2,
+            "order_and_ids_identical": true,
+            "categorical_discrepancies": 0,
+            "unequal_numeric_values": 0,
+            "max_numeric_absolute_difference": 0.0,
+            "same_bytes": true,
+            "pass_tolerance": true
+          },
+          "classifications.tsv": {
+            "rows": 250,
+            "data_columns": 9,
+            "order_and_ids_identical": true,
+            "categorical_discrepancies": 0,
+            "unequal_numeric_values": 0,
+            "max_numeric_absolute_difference": 0.0,
+            "same_bytes": true,
+            "pass_tolerance": true
+          }
+        },
+        "within_prespecified_tolerance": true,
+        "original_vs_published": {
+          "selected": 250,
+          "fitted": 250,
+          "not_fitted": 0,
+          "original_classes": {
+            "singlet": 245,
+            "reject": 5
+          },
+          "missing_published_parent_among_singlets": 0,
+          "comparable_singlets": 245,
+          "matched_published_parent": 241,
+          "agreement": 0.9836734693877551,
+          "confusion_rows_published_columns_first_stage": {
+            "AdrenoMesen": {
+              "AdrenoMesen": 201,
+              "Medulla": 3,
+              "Endothelium": 1,
+              "Immune": 0
+            },
+            "Medulla": {
+              "AdrenoMesen": 0,
+              "Medulla": 37,
+              "Endothelium": 0,
+              "Immune": 0
+            },
+            "Endothelium": {
+              "AdrenoMesen": 0,
+              "Medulla": 0,
+              "Endothelium": 1,
+              "Immune": 0
+            },
+            "Immune": {
+              "AdrenoMesen": 0,
+              "Medulla": 0,
+              "Endothelium": 0,
+              "Immune": 2
+            }
+          }
+        },
+        "packaged_vs_published": {
+          "selected": 250,
+          "fitted": 250,
+          "not_fitted": 0,
+          "original_classes": {
+            "singlet": 245,
+            "reject": 5
+          },
+          "missing_published_parent_among_singlets": 0,
+          "comparable_singlets": 245,
+          "matched_published_parent": 241,
+          "agreement": 0.9836734693877551,
+          "confusion_rows_published_columns_first_stage": {
+            "AdrenoMesen": {
+              "AdrenoMesen": 201,
+              "Medulla": 3,
+              "Endothelium": 1,
+              "Immune": 0
+            },
+            "Medulla": {
+              "AdrenoMesen": 0,
+              "Medulla": 37,
+              "Endothelium": 0,
+              "Immune": 0
+            },
+            "Endothelium": {
+              "AdrenoMesen": 0,
+              "Medulla": 0,
+              "Endothelium": 1,
+              "Immune": 0
+            },
+            "Immune": {
+              "AdrenoMesen": 0,
+              "Medulla": 0,
+              "Endothelium": 0,
+              "Immune": 2
+            }
+          }
+        },
+        "original_fitted_sha256": "65ad710a6e860afdbd10b11f346b27f24eefd8064e59a9bb83fccb1ef3960ab3",
+        "packaged_fitted_sha256": "725baf302188becde548378c875b3c1a43e2516299170842b014b9f8871b55f9"
+      }
+    },
+    "male13": {
+      "exit_codes": {
+        "direct": 0,
+        "packaged": 0
+      },
+      "comparison": {
+        "tables": {
+          "weights.tsv": {
+            "rows": 250,
+            "data_columns": 4,
+            "order_and_ids_identical": true,
+            "categorical_discrepancies": 0,
+            "unequal_numeric_values": 0,
+            "max_numeric_absolute_difference": 0.0,
+            "same_bytes": true,
+            "pass_tolerance": true
+          },
+          "two-type-weights.tsv": {
+            "rows": 250,
+            "data_columns": 2,
+            "order_and_ids_identical": true,
+            "categorical_discrepancies": 0,
+            "unequal_numeric_values": 0,
+            "max_numeric_absolute_difference": 0.0,
+            "same_bytes": true,
+            "pass_tolerance": true
+          },
+          "classifications.tsv": {
+            "rows": 250,
+            "data_columns": 9,
+            "order_and_ids_identical": true,
+            "categorical_discrepancies": 0,
+            "unequal_numeric_values": 0,
+            "max_numeric_absolute_difference": 0.0,
+            "same_bytes": true,
+            "pass_tolerance": true
+          }
+        },
+        "within_prespecified_tolerance": true,
+        "original_vs_published": {
+          "selected": 250,
+          "fitted": 250,
+          "not_fitted": 0,
+          "original_classes": {
+            "singlet": 237,
+            "reject": 13
+          },
+          "missing_published_parent_among_singlets": 0,
+          "comparable_singlets": 237,
+          "matched_published_parent": 227,
+          "agreement": 0.9578059071729957,
+          "confusion_rows_published_columns_first_stage": {
+            "AdrenoMesen": {
+              "AdrenoMesen": 192,
+              "Medulla": 1,
+              "Endothelium": 7,
+              "Immune": 0
+            },
+            "Medulla": {
+              "AdrenoMesen": 0,
+              "Medulla": 33,
+              "Endothelium": 0,
+              "Immune": 0
+            },
+            "Endothelium": {
+              "AdrenoMesen": 0,
+              "Medulla": 1,
+              "Endothelium": 2,
+              "Immune": 0
+            },
+            "Immune": {
+              "AdrenoMesen": 0,
+              "Medulla": 1,
+              "Endothelium": 0,
+              "Immune": 0
+            }
+          }
+        },
+        "packaged_vs_published": {
+          "selected": 250,
+          "fitted": 250,
+          "not_fitted": 0,
+          "original_classes": {
+            "singlet": 237,
+            "reject": 13
+          },
+          "missing_published_parent_among_singlets": 0,
+          "comparable_singlets": 237,
+          "matched_published_parent": 227,
+          "agreement": 0.9578059071729957,
+          "confusion_rows_published_columns_first_stage": {
+            "AdrenoMesen": {
+              "AdrenoMesen": 192,
+              "Medulla": 1,
+              "Endothelium": 7,
+              "Immune": 0
+            },
+            "Medulla": {
+              "AdrenoMesen": 0,
+              "Medulla": 33,
+              "Endothelium": 0,
+              "Immune": 0
+            },
+            "Endothelium": {
+              "AdrenoMesen": 0,
+              "Medulla": 1,
+              "Endothelium": 2,
+              "Immune": 0
+            },
+            "Immune": {
+              "AdrenoMesen": 0,
+              "Medulla": 1,
+              "Endothelium": 0,
+              "Immune": 0
+            }
+          }
+        },
+        "original_fitted_sha256": "b7177d11b272993c9b44595a2e4ae011b3f8d0d806570bdead8e9c44f0aa4650",
+        "packaged_fitted_sha256": "799053e5a940503ed4741fa2567c269ed4255311bcd41a40f68dbe59f51009b6"
+      }
+    },
+    "male40": {
+      "exit_codes": {
+        "direct": 0,
+        "packaged": 0
+      },
+      "comparison": {
+        "tables": {
+          "weights.tsv": {
+            "rows": 250,
+            "data_columns": 4,
+            "order_and_ids_identical": true,
+            "categorical_discrepancies": 0,
+            "unequal_numeric_values": 0,
+            "max_numeric_absolute_difference": 0.0,
+            "same_bytes": true,
+            "pass_tolerance": true
+          },
+          "two-type-weights.tsv": {
+            "rows": 250,
+            "data_columns": 2,
+            "order_and_ids_identical": true,
+            "categorical_discrepancies": 0,
+            "unequal_numeric_values": 0,
+            "max_numeric_absolute_difference": 0.0,
+            "same_bytes": true,
+            "pass_tolerance": true
+          },
+          "classifications.tsv": {
+            "rows": 250,
+            "data_columns": 9,
+            "order_and_ids_identical": true,
+            "categorical_discrepancies": 0,
+            "unequal_numeric_values": 0,
+            "max_numeric_absolute_difference": 0.0,
+            "same_bytes": true,
+            "pass_tolerance": true
+          }
+        },
+        "within_prespecified_tolerance": true,
+        "original_vs_published": {
+          "selected": 250,
+          "fitted": 250,
+          "not_fitted": 0,
+          "original_classes": {
+            "singlet": 226,
+            "reject": 24
+          },
+          "missing_published_parent_among_singlets": 0,
+          "comparable_singlets": 226,
+          "matched_published_parent": 215,
+          "agreement": 0.9513274336283186,
+          "confusion_rows_published_columns_first_stage": {
+            "AdrenoMesen": {
+              "AdrenoMesen": 115,
+              "Medulla": 6,
+              "Endothelium": 2,
+              "Immune": 0
+            },
+            "Medulla": {
+              "AdrenoMesen": 0,
+              "Medulla": 93,
+              "Endothelium": 0,
+              "Immune": 1
+            },
+            "Endothelium": {
+              "AdrenoMesen": 0,
+              "Medulla": 0,
+              "Endothelium": 3,
+              "Immune": 0
+            },
+            "Immune": {
+              "AdrenoMesen": 1,
+              "Medulla": 1,
+              "Endothelium": 0,
+              "Immune": 4
+            }
+          }
+        },
+        "packaged_vs_published": {
+          "selected": 250,
+          "fitted": 250,
+          "not_fitted": 0,
+          "original_classes": {
+            "singlet": 226,
+            "reject": 24
+          },
+          "missing_published_parent_among_singlets": 0,
+          "comparable_singlets": 226,
+          "matched_published_parent": 215,
+          "agreement": 0.9513274336283186,
+          "confusion_rows_published_columns_first_stage": {
+            "AdrenoMesen": {
+              "AdrenoMesen": 115,
+              "Medulla": 6,
+              "Endothelium": 2,
+              "Immune": 0
+            },
+            "Medulla": {
+              "AdrenoMesen": 0,
+              "Medulla": 93,
+              "Endothelium": 0,
+              "Immune": 1
+            },
+            "Endothelium": {
+              "AdrenoMesen": 0,
+              "Medulla": 0,
+              "Endothelium": 3,
+              "Immune": 0
+            },
+            "Immune": {
+              "AdrenoMesen": 1,
+              "Medulla": 1,
+              "Endothelium": 0,
+              "Immune": 4
+            }
+          }
+        },
+        "original_fitted_sha256": "04f12a0a8a1a53bacaa1c4e24230634db533f1462d70f3915bbf5859504db126",
+        "packaged_fitted_sha256": "9c3a7407ca33fdbf7327ecea4066b658e148d7f7205109e1a10fac6de1bd74ec"
+      }
+    }
+  },
+  "author_original_fit_cells": {
+    "A02996D4": 135356,
+    "D02170D2": 80096,
+    "C01939E6": 94356
+  },
+  "comparison_scope": "Hash-selected cells from the final published annotated atlas. The first-stage notebook used a larger preannotation population. The reported biological comparison is limited to fitted singlets and final labels mapping unambiguously to one parent. Doublets and rejects remain in original and packaged scientific output. Subsequent hierarchical fits were not run."
+}
