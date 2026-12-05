@@ -1,0 +1,55 @@
+{
+  "study": "P117",
+  "normalized_matrix": "HumanStereoSeqAllSamples.h5ad",
+  "observed_genes": 22566,
+  "recovery": "Multiply expm1(display) by published cell UMI / sum(expm1(display)), require proximity to integers and the forward transformation within 1e-8; verify all UMI totals, numbers of detected genes and decoded spatial coordinates.",
+  "donors": {
+    "Female 20 years": {
+      "cells": 85276,
+      "nonzero_counts": 37246359,
+      "total_umi": 68580889,
+      "max_integer_residual": 8.526512829121202e-14,
+      "max_log_forward_residual": 8.881784197001252e-16,
+      "scale_min": 343.9999999999998,
+      "scale_max": 344.0000000000002
+    },
+    "Male 13 years": {
+      "cells": 64499,
+      "nonzero_counts": 14766019,
+      "total_umi": 25652537,
+      "max_integer_residual": 4.263256414560601e-14,
+      "max_log_forward_residual": 8.881784197001252e-16,
+      "scale_min": 343.9999999999998,
+      "scale_max": 344.0000000000003
+    },
+    "Male 40 years": {
+      "cells": 75402,
+      "nonzero_counts": 9100034,
+      "total_umi": 15772339,
+      "max_integer_residual": 2.842170943040401e-14,
+      "max_log_forward_residual": 8.881784197001252e-16,
+      "scale_min": 343.9999999999997,
+      "scale_max": 344.0000000000003
+    }
+  },
+  "independent_geo_comparison": {
+    "donor": "Male 40 years",
+    "common_symbols": 20830,
+    "cells": 75402,
+    "nonzero_atlas": 8961745,
+    "nonzero_geo": 8961745,
+    "differing_entries": 0,
+    "largest_abs_difference": 0,
+    "equal_full_gene_umi_totals": 5647,
+    "equal_full_gene_detection_totals": 5647,
+    "compared_entries_including_zeros": 1570623660
+  },
+  "checked_display_coordinates": {
+    "Female 20 years": "(x, y)",
+    "Male 13 years": "(y, 20000-x)",
+    "Male 40 years": "(y, 25000-x)"
+  },
+  "independent_source": "GSM8874478.adjusted.cellbin.h5ad",
+  "independent_generation": "1796409579041469",
+  "scope": "Count recovery from the published atlas and original GEO input comparison; no cell labels or RCTD fit are inferred here."
+}
