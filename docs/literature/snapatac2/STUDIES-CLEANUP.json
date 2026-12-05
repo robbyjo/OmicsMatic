@@ -1,0 +1,21 @@
+{
+  "published_processed_commit": "234940a89785442b22e4e84b4b9beddf18d1c5f8",
+  "published_raw_commit": "a2485cb004ff7b31f94b4a83833057ed29ebf896",
+  "removed_scratch": "/tmp/omicsmatic-snapatac2-studies",
+  "allocated_bytes_removed": 25853702144,
+  "filesystem_free_before_bytes": 1728803823616,
+  "filesystem_free_after_bytes": 1754657517568,
+  "measured_free_delta_bytes": 25853693952,
+  "reference_generations": 16,
+  "reference_bytes": 19012118987,
+  "checks": [
+    "Verified the published study programs and summary records against the two published studies and final raw-analysis commit. The study search and deletion were confined to the named scratch directory.",
+    "Checked the full pinned-generation GCS readback receipts, current generation metadata, sizes, CRC32C and complete local SHA-256 values for all 16 originals. The decompressed sample H5AD also matched its archived compressed original.",
+    "Retained the authentic processed and raw mouse-study results privately on the authorized Linux host. Read back every archived member and matched its uncompressed bytes to the corresponding source. All independent runs, including the earlier discrepant doublet predictions, were accounted for.",
+    "Rechecked process usage, allocated files and modification times immediately before removal. No unclassified files, nested mounts or checkouts, symlinks or externally shared hardlinks were present. Private result archives, both SnapATAC2 runtimes, BWA and samtools remained available after removal."
+  ],
+  "recovery": [
+    "Use the generation-specific restore commands in STUDIES-REFERENCES.json for the published atlas files and STUDIES-RAW-REFERENCES.json for the raw reads and genome references.",
+    "Use STUDIES.md and STUDIES-RAW.md for the corresponding analysis commands. Scientific tables at cell or read level remain on the authorized results host."
+  ]
+}
