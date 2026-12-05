@@ -1,0 +1,96 @@
+{
+  "jar_sha256": "bb558a9ce5b0767c97af16ab9308c499e69f04db9c594b643e412ac3d7f37913",
+  "cohorts": {
+    "KOBS": {
+      "matrices": {
+        "specificity.csv": {
+          "data_rows": 8480,
+          "columns": 12,
+          "all_fields_identical": true,
+          "source_bytes_sha256": "38f7dbdb7285339e49eb2fb12ac8bef01ba0058dc4317a9713744daccdce8ed9",
+          "java_bytes_sha256": "38f7dbdb7285339e49eb2fb12ac8bef01ba0058dc4317a9713744daccdce8ed9"
+        },
+        "crosswalk.tsv": {
+          "data_rows": 10979,
+          "columns": 5,
+          "all_fields_identical": true,
+          "source_bytes_sha256": "dff64e42bed29e533f3a190508a52af1535acda08968a20fa80c682882a769cb",
+          "java_bytes_sha256": "dff64e42bed29e533f3a190508a52af1535acda08968a20fa80c682882a769cb"
+        }
+      },
+      "source_rows": 10979,
+      "included": 8480,
+      "excluded": 2499,
+      "policy_counts": {
+        "ambiguous_exact_labels": 75,
+        "both_exact": 8145,
+        "multiple_source_labels_for_one_id": 2,
+        "no_exact_v90_or_v91_label": 1690,
+        "v90_exact_only": 2,
+        "v90_exact_outside_v91_coordinate_set": 732,
+        "v91_exact_only": 333
+      }
+    },
+    "CRYO": {
+      "matrices": {
+        "specificity.csv": {
+          "data_rows": 11399,
+          "columns": 17,
+          "all_fields_identical": true,
+          "source_bytes_sha256": "7a9050a67868b00d4c81fcb7412e83de41cf4243a01d911a648783a858ae835e",
+          "java_bytes_sha256": "7a9050a67868b00d4c81fcb7412e83de41cf4243a01d911a648783a858ae835e"
+        },
+        "crosswalk.tsv": {
+          "data_rows": 13492,
+          "columns": 5,
+          "all_fields_identical": true,
+          "source_bytes_sha256": "44b50459b1699dd300bb1f5e5f3b5fa85353a95bfe23d26c1fdf611a21d58b86",
+          "java_bytes_sha256": "44b50459b1699dd300bb1f5e5f3b5fa85353a95bfe23d26c1fdf611a21d58b86"
+        }
+      },
+      "source_rows": 13492,
+      "included": 11399,
+      "excluded": 2093,
+      "policy_counts": {
+        "ambiguous_exact_labels": 132,
+        "both_exact": 10954,
+        "no_exact_v90_or_v91_label": 953,
+        "v90_exact_only": 299,
+        "v90_exact_outside_v91_coordinate_set": 1008,
+        "v91_exact_only": 146
+      }
+    },
+    "RYSA": {
+      "matrices": {
+        "specificity.csv": {
+          "data_rows": 10866,
+          "columns": 14,
+          "all_fields_identical": true,
+          "source_bytes_sha256": "887864f18036e3417b5e863355b34186acd2246a7016d89e21902f48465627d5",
+          "java_bytes_sha256": "887864f18036e3417b5e863355b34186acd2246a7016d89e21902f48465627d5"
+        },
+        "crosswalk.tsv": {
+          "data_rows": 16387,
+          "columns": 5,
+          "all_fields_identical": true,
+          "source_bytes_sha256": "893d97e0b9e40414378715197ef62d281b07ffd6a13435a396bb970f915e645d",
+          "java_bytes_sha256": "893d97e0b9e40414378715197ef62d281b07ffd6a13435a396bb970f915e645d"
+        }
+      },
+      "source_rows": 16387,
+      "included": 10866,
+      "excluded": 5521,
+      "policy_counts": {
+        "ambiguous_exact_labels": 115,
+        "both_exact": 10418,
+        "geo_ensembl_id": 96,
+        "multiple_source_labels_for_one_id": 2,
+        "no_exact_v90_or_v91_label": 3683,
+        "v90_exact_only": 350,
+        "v90_exact_outside_v91_coordinate_set": 1721,
+        "v91_exact_only": 2
+      }
+    }
+  },
+  "decision_policy": "Exact case-sensitive symbols or an existing autosomal Ensembl ID. All ambiguous symbols and shared targets are retained in the audit and excluded from the matrix."
+}

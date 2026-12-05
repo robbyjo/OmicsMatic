@@ -1,0 +1,180 @@
+{
+  "scope": "CELLECT 1.3.0 native Java single-autosome annotation, including complete BIM ordering, sorted specificity labels, full per-SNP gene membership and all-genes control",
+  "source_commit": "01fbc33df0be0ea2d2a7ca04f5ce470a6de33931",
+  "reference_runtime": {
+    "bedtools": "2.27.1",
+    "bedops": "2.4.37",
+    "numpy": "1.16.3",
+    "pandas": "0.24.2",
+    "pybedtools": "0.8.2"
+  },
+  "jar_sha256": "449f0f7aee2876116fec9506aafd4560f8d486206e517a691a7d39f0a55807f4",
+  "public_chr22_reference_sha256": {
+    "genes": "4f180273ca11130bd6863093b962a2bcdd2b4f5fac4056a04256cde70ecc9285",
+    "sizes": "1a24f93747225746064479ef80a54e8d98d946290c432125a5b1f1016d6d2b50",
+    "bim": "3817b26eb31a0190afe9d4fcaf32fd2344cfbe4fa06a61e24768b38a41254c6e"
+  },
+  "release_example_sha256": "d9ae25fb271c068a4860d65902f74ab6b494f1d7930f3a763ecb54dd0485b7a5",
+  "inputs": {
+    "edge": "Constructed 0-kb boundary and identity control, with repeated specificity IDs, duplicate positions, overlapping genes and missing specificity IDs. At BP 16390 the right partition wins and at BP 16395 the left partition wins.",
+    "mousebrain_chr22": "Public CELLECT release example/mousebrain-test.csv, with mapped Ensembl IDs on the original human GRCh37 chromosome 22 reference.",
+    "kobs_chr22": "Independent P192 KOBS ESmu from the CELLEX 1.2.2 analysis of public GSE269926, using a frozen one-to-one gene mapping. This is the project's reanalysis, not a claim to the historical P192 CELLECT scores."
+  },
+  "controls": {
+    "edge": {
+      "bim_rows": 21,
+      "window_kb": 0,
+      "native_summary": {
+        "specificity_genes": 5,
+        "annotations": 2,
+        "matched_genes": 4,
+        "overlaps": 18
+      },
+      "checks": {
+        "annotation": {
+          "rows": 21,
+          "columns": 2,
+          "numeric_values": 42,
+          "numeric_exact": 42,
+          "maximum_absolute_difference": 0,
+          "absolute_tolerance": 1e-14,
+          "literal_axis_or_gene_list_disagreements": 0,
+          "passed": true
+        },
+        "control": {
+          "rows": 21,
+          "columns": 1,
+          "numeric_values": 21,
+          "numeric_exact": 21,
+          "maximum_absolute_difference": 0,
+          "absolute_tolerance": 0,
+          "literal_axis_or_gene_list_disagreements": 0,
+          "passed": true
+        },
+        "variants": {
+          "rows": 21,
+          "columns": 5,
+          "numeric_values": 21,
+          "numeric_exact": 21,
+          "maximum_absolute_difference": 0,
+          "absolute_tolerance": 1e-13,
+          "literal_axis_or_gene_list_disagreements": 0,
+          "passed": true
+        }
+      },
+      "direct_vs_packaged_original_uncompressed_tables_byte_identical": {
+        "annotation.tsv.gz": true,
+        "control.tsv.gz": true,
+        "variants.tsv.gz": true
+      },
+      "passed": true
+    },
+    "mousebrain_chr22": {
+      "bim_rows": 141123,
+      "window_kb": 100,
+      "native_summary": {
+        "specificity_genes": 15071,
+        "annotations": 2,
+        "matched_genes": 341,
+        "overlaps": 122036
+      },
+      "checks": {
+        "annotation": {
+          "rows": 141123,
+          "columns": 2,
+          "numeric_values": 282246,
+          "numeric_exact": 264025,
+          "maximum_absolute_difference": 1.1102230246251565e-16,
+          "absolute_tolerance": 1e-14,
+          "literal_axis_or_gene_list_disagreements": 0,
+          "passed": true
+        },
+        "control": {
+          "rows": 141123,
+          "columns": 1,
+          "numeric_values": 141123,
+          "numeric_exact": 141123,
+          "maximum_absolute_difference": 0,
+          "absolute_tolerance": 0,
+          "literal_axis_or_gene_list_disagreements": 0,
+          "passed": true
+        },
+        "variants": {
+          "rows": 141123,
+          "columns": 5,
+          "numeric_values": 141123,
+          "numeric_exact": 104387,
+          "maximum_absolute_difference": 1.4210854715202004e-14,
+          "absolute_tolerance": 1e-13,
+          "literal_axis_or_gene_list_disagreements": 0,
+          "passed": true
+        }
+      },
+      "direct_vs_packaged_original_uncompressed_tables_byte_identical": {
+        "annotation.tsv.gz": true,
+        "control.tsv.gz": true,
+        "variants.tsv.gz": true
+      },
+      "passed": true
+    },
+    "kobs_chr22": {
+      "bim_rows": 141123,
+      "window_kb": 100,
+      "native_summary": {
+        "specificity_genes": 8480,
+        "annotations": 11,
+        "matched_genes": 200,
+        "overlaps": 122036
+      },
+      "checks": {
+        "annotation": {
+          "rows": 141123,
+          "columns": 11,
+          "numeric_values": 1552353,
+          "numeric_exact": 1404733,
+          "maximum_absolute_difference": 1.1102230246251565e-16,
+          "absolute_tolerance": 1e-14,
+          "literal_axis_or_gene_list_disagreements": 0,
+          "passed": true
+        },
+        "control": {
+          "rows": 141123,
+          "columns": 1,
+          "numeric_values": 141123,
+          "numeric_exact": 141123,
+          "maximum_absolute_difference": 0,
+          "absolute_tolerance": 0,
+          "literal_axis_or_gene_list_disagreements": 0,
+          "passed": true
+        },
+        "variants": {
+          "rows": 141123,
+          "columns": 5,
+          "numeric_values": 141123,
+          "numeric_exact": 104387,
+          "maximum_absolute_difference": 1.4210854715202004e-14,
+          "absolute_tolerance": 1e-13,
+          "literal_axis_or_gene_list_disagreements": 0,
+          "passed": true
+        }
+      },
+      "direct_vs_packaged_original_uncompressed_tables_byte_identical": {
+        "annotation.tsv.gz": true,
+        "control.tsv.gz": true,
+        "variants.tsv.gz": true
+      },
+      "passed": true
+    }
+  },
+  "warnings": [
+    "Pinned historical pandas numeric parsing and text serialization produce last-bit differences. The chromosome 22 per-SNP gene lists, IDs, original control annotations and sorted annotation labels agreed.",
+    "Expression specificity and control annotations alone do not measure GWAS enrichment. Study-level LDSC results are qualified separately."
+  ],
+  "tests": {
+    "suite": "org.jlinalg.omics.CellectAnnotationTest",
+    "passed": 5,
+    "errors": 0,
+    "failures": 0
+  },
+  "passed": true
+}

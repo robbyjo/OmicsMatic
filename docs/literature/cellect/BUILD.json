@@ -1,0 +1,77 @@
+{
+  "jar_sha256": "bb558a9ce5b0767c97af16ab9308c499e69f04db9c594b643e412ac3d7f37913",
+  "jar_bytes": 248943479,
+  "scope": "Local offline Gradle compilation, targeted test suites and executable CLI validation",
+  "passing_tests": {
+    "org.jlinalg.cli.CellectCliTest": 7,
+    "org.jlinalg.omics.CellectAnnotationTest": 5
+  },
+  "failures": 0,
+  "skipped": 0,
+  "sha256_sources": {
+    "src/main/java/org/jlinalg/cli/CellectCli.java": "2010839c159b827750f5b296f3336113c0e2bf9e2148061fc44d62f6215d5d68",
+    "src/main/java/org/jlinalg/cli/CellectGeneMap.java": "9a81509626d22e11ed77dfb30934bb1ab55b1cc0cd82a480a68f1776efcc1ae7",
+    "src/main/java/org/jlinalg/cli/CellectRuntime.java": "807d74f585ebd1b08984446a5e567fd668bb97ba0c6f0c2d74b566a02888cad4",
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "7a88308745037c2fc1e8c87476a8d10fcb576959c8b26f98418a846a88a82a4a",
+    "src/main/java/org/jlinalg/omics/CellectAnnotation.java": "11e53f15a081adaffd88f81a71f9f32d7cc2e25c5ac46ad593e70e84cd845d08",
+    "src/test/java/org/jlinalg/cli/CellectCliTest.java": "30edb06e68c87434f80e0ab8d8b9626f6dbf10e929cddd60ca15792f94491b06",
+    "src/test/java/org/jlinalg/omics/CellectAnnotationTest.java": "ed4329c1e9ab355eb27c37d42e1eab019dd843c658eae9892afdd76c88a032aa",
+    "src/main/resources/org/jlinalg/omics/cellect/workflow.py": "f78efda2abefff7f4f8e722f9ccc26aed3721e5c977c680d6639a984dd06cc54"
+  },
+  "sha256_classes": {
+    "org/jlinalg/cli/CellectCli.class": "544dee47f99d05900b360cc56e27148cb4eeed7f220c6c84267320e71dd235af",
+    "org/jlinalg/cli/CellectGeneMap$Decision.class": "79c82d4347bd79d86f90d4d89d1b889eb6c8a83fb6c3e5fc94d3e64f905bb92b",
+    "org/jlinalg/cli/CellectGeneMap$Reference.class": "3a577d3794a3c9f5973f7d46a54a15aa8a05df631c4af05de2f98df64a7db6bd",
+    "org/jlinalg/cli/CellectGeneMap.class": "b4ae39d9a3ca695e5799b6e773362de6353885468ca70ed569d35e1305c67dc6",
+    "org/jlinalg/cli/CellectRuntime$Unavailable.class": "451cb0638204b9f2f5159699644c59d0b1a6d42d3153b0da84e07d8212df4006",
+    "org/jlinalg/cli/CellectRuntime.class": "b8704e11fb4a17f8136ff612f8e6a5cdeaf96e3ff1655000d029b175883377b2",
+    "org/jlinalg/omics/CellectAnnotation$Change.class": "01b2598e0a8d9a5eb9d0c4e50798ae9660ec483b5977478cb4a92cbcaa0e2371",
+    "org/jlinalg/omics/CellectAnnotation$Segment.class": "66ddaf4285ebfbaa4e899b10fefb8b2650d46775e4ecd0f3143a68a8da0773ec",
+    "org/jlinalg/omics/CellectAnnotation$Specificity.class": "1961acbf858f059082cfafc7480fc9eb247d7d648315cb8cc3863beb418c7f8e",
+    "org/jlinalg/omics/CellectAnnotation$Summary.class": "bbd0764bac68dcce823dffabcf78f6c65ce3c664ab3257a0b06b05af8c5a557a",
+    "org/jlinalg/omics/CellectAnnotation.class": "d4819658e2d967be775532b2f98ff1e40e03a69d7ca1e3c24020fb2f4ae04d97",
+    "org/jlinalg/cli/JLinAlgCli.class": "03bddf5f97f75a96b9a8f47609245a7a0556fe054edf686c5caed4bc889ce404"
+  },
+  "packaged_workflow_sha256": "f78efda2abefff7f4f8e722f9ccc26aed3721e5c977c680d6639a984dd06cc54",
+  "executable_jar_controls": {
+    "native_ok": {
+      "operation": "annotate",
+      "exit_code": 0,
+      "verified_recovery_hint": null
+    },
+    "missing_input": {
+      "operation": "annotate",
+      "exit_code": 3,
+      "verified_recovery_hint": "Restore"
+    },
+    "missing_runtime": {
+      "operation": "annotate",
+      "exit_code": 3,
+      "verified_recovery_hint": "CELLECT_RUNTIME"
+    },
+    "invalid_worker_count": {
+      "operation": "ld-scores",
+      "exit_code": 2,
+      "verified_recovery_hint": "22"
+    },
+    "ambiguous_prioritization": {
+      "operation": "prioritize",
+      "exit_code": 2,
+      "verified_recovery_hint": "exactly one"
+    },
+    "map_ok": {
+      "operation": "map-genes",
+      "exit_code": 0,
+      "verified_recovery_hint": null
+    }
+  },
+  "top_level_and_cellect_help_checked": true,
+  "qualification_jar_comparison": {
+    "initial": "449f0f7aee2876116fec9506aafd4560f8d486206e517a691a7d39f0a55807f4",
+    "final": "bb558a9ce5b0767c97af16ab9308c499e69f04db9c594b643e412ac3d7f37913",
+    "compared": 13,
+    "changed": [
+      "org/jlinalg/cli/CellectGeneMap.class"
+    ]
+  }
+}
