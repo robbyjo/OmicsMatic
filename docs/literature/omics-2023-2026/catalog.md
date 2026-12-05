@@ -1,3 +1,17 @@
+# Genetics and comparative genomics software
+
+250 papers · 511 named tools · 287 validated families (64 native, 223 upstream) · 2,852 of 2,882 paper–tool uses reviewed · 30 pending · 203 missing labels.
+
+Eleven software uses now have individually reviewed methods. In P103, SPARK denotes the autism research cohort.
+
+**Warnings and required actions**
+
+Check the paper version and the implementation status before running a workflow. DAVID's numerical equivalence remains open.
+
+[Reviewed paper uses](../../literature/genetics-tool-roles/README.md)
+
+---
+
 # SnapATAC2 chromatin accessibility
 
 250 papers · 512 named tools · 287 validated families (64 native, 223 upstream) · 2,841 of 2,883 observations reviewed · 42 pending · 204 missing labels.
@@ -2793,7 +2807,7 @@ Nature · 2025-12-10 · [DOI](https://doi.org/10.1038/s41586-025-09792-4) · [Pr
 | AlphaMissense | Annotated duplex-sequencing mutations with AlphaMissense and classified scores strictly above 0.56 as putative drivers. The study reported 14 distinct putative BRAF driver mutations across 11 samples from one person. | Methods / Duplex sequencing bioinformatic analyses |
 | BWA | BWA-MEM aligned reads after UMI extraction to a GRCh38 reference without alternate contigs. Duplex consensus processing followed separately. | Methods / Duplex sequencing bioinformatic analyses |
 | dndscv | Estimated positive and negative selection using a bespoke coding reference for the sequencing panel, with the192-channel opportunity matrix adjusted by per-gene median coverage for each sample, tissue and cohort and zero coverage at blacklisted sites. | Methods / Positive selection analyses |
-| NanoSeq | Low-error somatic mutation sequencing analysis. | Methods / NanoSeq libraries |
+| NanoSeq | The cancerit NanoSeq 3.5.5 pipeline called somatic variants in normal tissues of individuals exposed to cancer treatment. Whole-genome sequence or a separate NanoSeq sample from the same individual supplied the normal control. | Methods / Duplex sequencing bioinformatic analyses |
 | Nextflow | Used a bespoke Nextflow DuplexPipe workflow for duplex FASTQ processing with fgbio2.2.1, UMI extraction using FastqToBam and bwa-mem0.7.17 alignment. The reference is GRCh38 GCA_000001405.15 without alternate contigs and with a U2FA1 mapping patch. | Methods / Duplex sequencing bioinformatic analyses |
 | SAMtools | SAMtools sorted reformatted BAM files in template-coordinate order before UMI grouping and duplex consensus calling. | Methods / Duplex sequencing bioinformatic analyses |
 
@@ -3444,7 +3458,7 @@ Nature · 2026-08-26 · [DOI](https://doi.org/10.1038/s41586-026-10932-7) · [Pr
 | HyPhy | Used aBSREL, reported as 2.5.48, on 15,734 filtered gene alignments and pruned/foreground-labeled mammal trees with --code Universal --branches Foreground. Separately ran BUSTED-MH on multiple orthologue cohorts and HyPhy MEME with --resample 100 to identify diversifying-selection codons in CD45. | Methods / Selection scans and evolutionary rates / aBSREL |
 | IQ-TREE | Inferred mammalian species and gene trees across 536 genomes with reported GTR+F3x4+R6, 1,000 ultrafast and SH-aLRT replicates, BNNI, safe mode and saved best-model NEXUS. The inferred species tree was then used in a separate MCMCtree/PAML dating analysis. | Methods / Phylogenetics |
 | minimap2 | Aligned masked bat genomes at the assembly level with minimap2 before SyRI structural comparison and plotsr visualization. | Methods / Structural variation |
-| plotsr | Synteny and structural-rearrangement visualization. | Methods / Structural variation |
+| plotsr | The authors plotted SyRI structural rearrangements with plotsr after aligning the 22 primary autosomal scaffolds of Nearctic Myotis assemblies using minimap2. | Methods / Structural variation |
 | SyRI | The authors aligned oriented, repeat-masked autosomes with minimap2, called structural variation with SyRI and visualized the calls with plotsr. | Methods / Structural variation |
 
 XML SHA-256: `b688f442bff972b85dc77f7c9b9899dac740bfc5bac0f7382dddbcd6994e5bb0`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -4059,7 +4073,7 @@ Nature Genetics · 2026-09-24 · [DOI](https://doi.org/10.1038/s41588-026-02745-
 | --- | --- | --- |
 | BEDTools | BamToBed supplied initial alignment intervals. In a separate analysis, grouped chromatin-state BED files were converted to bedGraph with genomeCoverageBed and divided by the number of samples. | Methods / Chromatin segmentation |
 | Cytoscape | The authors imported node and edge tables into Cytoscape 3.9 for Gene Ontology biological processes from their ten highest-ranked clusters. Edges connected terms with Jaccard similarity greater than 0.5. Edge width encoded similarity, and larger nodes indicated stronger enrichment by adjusted P value. | Methods / Functional annotation and pathway enrichment |
-| DAVID | Gene functional enrichment. | Methods / Functional annotation and pathway enrichment |
+| DAVID | DAVID 6.8 grouped enriched Gene Ontology biological-process terms for 666 Group 4 medulloblastoma genes with bivalent enhancers. The authors ranked the clusters, displayed the top ten and followed expression of the resulting neurogenesis genes after KDM2B inhibition. | Methods / Functional annotation and pathway enrichment |
 | deepTools | Used deepTools3.5.0 bamCoverage for browser tracks and reference-point promoter profiles overTSS±5kb with skipZeros disabled. State bedGraphs were divided by sample number to represent chromatin-state percentages. | Methods / Genomic coordinates and gene annotation |
 | DESeq2 | Used DESeq2 1.40.2 median-of-ratios normalization, pairwise two-sided Wald tests, BH correction and fold-change shrinkage, with adjusted P<0.05 and absolute log2FC>1 selection. Used VST across all samples for individual-gene comparisons. | Methods / Gene expression analysis |
 | Enrichr | Gene-set enrichment. | Methods / Functional annotation and pathway enrichment |
@@ -4187,11 +4201,10 @@ Nature Genetics · 2025-11-24 · [DOI](https://doi.org/10.1038/s41588-025-02400-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | AlphaMissense | Benchmarked AlphaMissense against popEVE in severity comparisons and case recall. At 50% recall of diagnosed developmental-disorder cases, the corresponding AlphaMissense cutoff flagged 44% of the UK Biobank comparison population. | Results / popEVE captures variant severity and pathogenicity / Recovering cases without overpredicting severity |
-| DAVID | Gene functional enrichment. | Methods / Structural and functional analysis of deleterious mutations / Functional similarity of novel and known DD genes |
-| popEVE | Proteome-scale variant effect modelling. | Methods / Structural and functional analysis of deleterious mutations / Functional network |
+| DAVID | The authors used DAVID to identify molecular-function and biological-process terms enriched in known developmental-disorder genes relative to other genes. They retained terms with adjusted P < 0.05 present in at least 10% of known genes and compared 123 novel candidates against them. | Methods / Structural and functional analysis of deleterious mutations / Functional similarity of novel and known DD genes |
+| popEVE | The authors calibrated EVE and ESM-1v missense scores against human population variation to compare variant severity across proteins. They used popEVE scores in per-variant and gene-level analyses of de novo variants in severe developmental disorders and reported 123 novel candidate genes. | Methods / Model building / Overview of modeling strategy |
 | PyMOL | Calculated listed distances with the PyMOL distance function during manual inspection of resolved experimental structures for highly deleterious popEVE mutations. | Methods / Structural and functional analysis of deleterious mutations / Manual structure analysis |
 | REVEL | Compared REVEL with popEVE for distinguishing variants associated with severe early clinical outcomes from variants associated with milder outcomes. | Results / popEVE captures variant severity and pathogenicity / Distinguishing pathogenic variants based on phenotype severity |
-| SPARK | Spatially variable gene testing. | Methods / Statistics and reproducibility |
 | Ensembl VEP | Variant consequence annotation. | Methods / Human variation data |
 
 XML SHA-256: `5995c0b15ea643adfbc7123beb9a9017aca518e4052c92088a5b5ae26e7781be`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -4335,7 +4348,7 @@ Nature Genetics · 2024-11-04 · [DOI](https://doi.org/10.1038/s41588-024-01967-
 | LDpred | LD-aware Bayesian polygenic score construction. | Methods / Polygenic scores |
 | minimap2 | Aligned ONT reads to grape assemblies with minimap2 2.26 to assess split-read gaps and assembly continuity in IGV. | Methods / De novo genome assembly |
 | PLINK | Used for LD-based variant selection. | Methods / Pangenome variation maps |
-| plotsr | Synteny and structural-rearrangement visualization. | Methods / Comparative genomics |
+| plotsr | The authors used plotsr 1.0.0 to visualize the haplotype alignments from SyRI 1.6.3 in a comparative analysis of grape assemblies. | Methods / Comparative genomics |
 | RepeatMasker | Used RepeatMasker 4.1.2 for homology-based TE annotation across29haplotypes with nonredundant repeat catalogs built using RepeatModeler2.0.4 and EDTA2.0.1. | Methods / The annotation of genome assemblies |
 | selscan | Haplotype-based selection scans. | Methods / Population genetic analyses |
 | STAR | Splice-aware bulk RNA read alignment and optional raw gene counts. | Methods / Transcriptome and GO enrichment analyses |
@@ -4381,7 +4394,7 @@ Nature Genetics · 2026-09-11 · [DOI](https://doi.org/10.1038/s41588-026-02738-
 | ASCAT | Allele-specific tumor copy-number analysis. | Methods / DNA sequencing / Copy number calling |
 | BEDTools | BEDTools calculated per-base depth after the authors applied separate alignment-quality and duplicate filters. Coverage also informed sample exclusion. | Methods / DNA sequencing / Targeted sequencing |
 | dndscv | Applied the previously described dN/dS analysis using dNdScv; the statistics paragraph used global q<0.01 and a separate filter for genes with no synonymous mutations and few nonsynonymous mutations. | Methods / DNA sequencing / Calculations of percentage mutant epithelia |
-| NanoSeq | Low-error somatic mutation sequencing analysis. | Methods / DNA sequencing / NanoSeq |
+| NanoSeq | The authors used NanoSeq duplex reads to call somatic single-nucleotide variants and indels in normal esophageal tissue. Matched muscle whole-genome sequence supplied the germline control. They retained variants that passed all calling filters. | Methods / DNA sequencing / NanoSeq |
 | SAMtools | SAMtools marked duplicates and calculated coverage after excluding unmapped, nonprimary, QC-failed and duplicate reads. | Methods / DNA sequencing / Targeted sequencing |
 
 XML SHA-256: `6f15acd2c2b4e39ed605d4f8a146f80c34601ad1ceeadd3931babb55174e310e`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -5067,7 +5080,7 @@ Nature Genetics · 2025-11-03 · [DOI](https://doi.org/10.1038/s41588-025-02370-
 | SoftImpute | Imputed missing targets using nontarget phenotypes. Selected lambda by tenfold cross-validation using mean squared error between imputed and observed values. | Methods / SoftImpute |
 | AutoComplete | Described AutoComplete as a nonlinear imputation approach. The study selected SoftImpute for its empirical comparison with LTPI. | Methods / Missing value handling in EHR data |
 | LDSC | Used for SNP heritability estimation. | Methods / Liability threshold model / Extension to multiple traits |
-| LTPI | Liability-threshold phenotype imputation. | Methods / Estimation of posterior mean genetic liability |
+| LTPI | LTPI estimated posterior genetic liability from electronic health record phenotypes. The authors evaluated chronic kidney disease prediction in eMERGE and used LTPI scores as phenotypes for nine UK Biobank disease GWAS, selecting up to 30 binary and 20 quantitative traits. REGENIE performed the association tests. | Methods / Comprehensive analysis framework using the UKBB / LTPI score construction |
 | PLINK | Used for genotype quality control. | Methods / GWAS association tests |
 | PRSice | Clumping and thresholding polygenic score construction. | Methods / Estimate PRSpleiotropy |
 | REGENIE | Ran two-step REGENIE on a single CPU thread for LTPI, LTFH and baseline GWAS, explicitly omitting binary, Firth and SPA flags. Models included five PCs, genotyping batch, gender and age after autosomal European-sample QC and HLA-region exclusion. | Methods / GWAS association tests |
@@ -5645,7 +5658,7 @@ American Journal of Human Genetics · 2024-12-16 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| TEMR | Trans-ethnic Mendelian randomization. | Methods / TEMR model based on two ancestries |
+| TEMR | The authors applied TEMR to estimate effects of 16 biomarkers with at least two genetic instruments on five disease outcomes. They used European summary statistics to inform estimates in East Asian, African and Hispanic/Latino populations. | Methods / Application |
 
 XML SHA-256: `b0d9680e5ed48669d81de7e87bb898612252ae743d41a26daa2d437120541c4a`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 
@@ -6168,7 +6181,7 @@ American journal of human genetics · 2026-06-03 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| DiscoDivas | Polygenic scoring across a genetic ancestry continuum. | Methods / Methodological details of DiscoDivas |
+| DiscoDivas | DiscoDivas interpolated polygenic scores that had been fine-tuned in different ancestry groups, using distances based on 1000 Genomes principal components. The authors evaluated seven quantitative UK Biobank traits and used All of Us for fine-tuning and UK Biobank and Mass General Brigham for testing coronary artery disease and type 2 diabetes. | Results / Overview of DiscoDivas |
 | LDpred | Used LDpred2 to adjust SNP effects for real GWAS data in the conventional multi-population PRS comparator, then selected predictive scores and trained their linear combination in fine-tuning data. | Results / Overview of multi-population GWAS PRS model |
 | PLINK 2 | Genotype QC, association and score calculation. | Methods / Data / Simulated data |
 | PRS-CS | Used PRS-CS to adjust SNP effects for simulated GWAS data in the conventional multi-population PRS comparator pipeline, followed by independent tuning and linear combination of single-GWAS scores. | Results / Overview of multi-population GWAS PRS model |
@@ -6269,7 +6282,7 @@ American Journal of Human Genetics · 2025-09-23 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| APEX | Molecular QTL analysis and meta-analysis. | Methods / Study-level eQTL analyses |
+| APEX | APEX mapped eQTLs separately in GTEx and FUSION muscle, using eGene counts to select 40 and 20 PEER factors, respectively. It combined the studies and identified distinct signals using fixed-effect stepwise conditional analysis at P ≤ 10⁻⁵. Apex2R supplied isolated signal statistics for multi-signal genes. | Methods / Meta-analyses |
 | GCTA-COJO | LD-adjusted conditional or joint GWAS analysis. | Methods / GWAS data for colocalization |
 | coloc | Shared-signal colocalization analysis. | Methods / Colocalization with GWAS signals |
 | edgeR | Count-based differential expression analysis. | Methods / Study-level eQTL analyses |

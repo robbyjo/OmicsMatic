@@ -15296,18 +15296,23 @@
       {
         "tool_id": "nanoseq",
         "tool": "NanoSeq",
-        "analysis_role": "Low-error somatic mutation sequencing analysis",
-        "evidence_section": "Methods / NanoSeq libraries",
-        "evidence_paragraph_index": 51,
-        "matched_text": "NanoSeq",
+        "analysis_role": "Somatic variant calling from duplex reads",
+        "evidence_section": "Methods / Duplex sequencing bioinformatic analyses",
+        "evidence_paragraph_index": 62,
+        "matched_text": "Nanoseq",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "cf9d28fe04f099199fa13eb9953cf303e671cf4c49e1528ea824a9838e813a6d",
-        "use_summary": "Low-error somatic mutation sequencing analysis.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190248/ (section: Methods / NanoSeq libraries)"
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
+        "version_reported_near_name": "3.5.5",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "242bacbfb392f90a7ce5fc818ee66e817cc956aa55ddea72122d5fd35e538c81",
+        "use_summary": "The cancerit NanoSeq 3.5.5 pipeline called somatic variants in normal tissues of individuals exposed to cancer treatment. Whole-genome sequence or a separate NanoSeq sample from the same individual supplied the normal control.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190248/ (section: Methods / Duplex sequencing bioinformatic analyses)",
+        "implementation_scope_note": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
+        "source_role_qualification": {
+          "record": "docs/literature/genetics-tool-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       {
         "tool_id": "nextflow",
@@ -30826,18 +30831,23 @@
       {
         "tool_id": "plotsr",
         "tool": "plotsr",
-        "analysis_role": "Synteny and structural-rearrangement visualization",
+        "analysis_role": "Visualization of assembly rearrangements",
         "evidence_section": "Methods / Structural variation",
         "evidence_paragraph_index": 29,
         "matched_text": "plotsr",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "321b6f816decf1b2f9d2968aad6b95ffc270a9fbafb240721f5750acd6079309",
-        "use_summary": "Synteny and structural-rearrangement visualization.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13626957/ (section: Methods / Structural variation)"
+        "use_summary": "The authors plotted SyRI structural rearrangements with plotsr after aligning the 22 primary autosomal scaffolds of Nearctic Myotis assemblies using minimap2.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13626957/ (section: Methods / Structural variation)",
+        "implementation_scope_note": "Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending.",
+        "source_role_qualification": {
+          "record": "docs/literature/genetics-tool-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       {
         "tool_id": "syri",
@@ -44101,18 +44111,23 @@
       {
         "tool_id": "david",
         "tool": "DAVID",
-        "analysis_role": "Gene functional enrichment",
+        "analysis_role": "Functional annotation of genes with bivalent enhancers",
         "evidence_section": "Methods / Functional annotation and pathway enrichment",
         "evidence_paragraph_index": 40,
         "matched_text": "DAVID",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "version_reported_near_name": "6.8",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "94ca88a94557e0045fa60b449aabf43e5bb1aa963eccb6ca63a56020ce1f7df2",
-        "use_summary": "Gene functional enrichment.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649585/ (section: Methods / Functional annotation and pathway enrichment)"
+        "use_summary": "DAVID 6.8 grouped enriched Gene Ontology biological-process terms for 666 Group 4 medulloblastoma genes with bivalent enhancers. The authors ranked the clusters, displayed the top ten and followed expression of the resulting neurogenesis genes after KDM2B inhibition.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649585/ (section: Methods / Functional annotation and pathway enrichment)",
+        "implementation_scope_note": "Related native method; upstream software options and numerical equivalence require separate validation.",
+        "source_role_qualification": {
+          "record": "docs/literature/genetics-tool-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       {
         "tool_id": "deeptools",
@@ -46950,34 +46965,44 @@
       {
         "tool_id": "david",
         "tool": "DAVID",
-        "analysis_role": "Gene functional enrichment",
+        "analysis_role": "Gene Ontology enrichment in developmental disorders",
         "evidence_section": "Methods / Structural and functional analysis of deleterious mutations / Functional similarity of novel and known DD genes",
         "evidence_paragraph_index": 83,
         "matched_text": "DAVID",
         "extraction_score": 5,
         "usage_context": "benchmark-or-comparison",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "a50368fc8e09d8f3645332ce9397d5a768dc667b2e15da631aa78eeb2e20e45e",
-        "use_summary": "Gene functional enrichment.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695638/ (section: Methods / Structural and functional analysis of deleterious mutations / Functional similarity of novel and known DD genes)"
+        "use_summary": "The authors used DAVID to identify molecular-function and biological-process terms enriched in known developmental-disorder genes relative to other genes. They retained terms with adjusted P < 0.05 present in at least 10% of known genes and compared 123 novel candidates against them.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695638/ (section: Methods / Structural and functional analysis of deleterious mutations / Functional similarity of novel and known DD genes)",
+        "implementation_scope_note": "Related native method; upstream software options and numerical equivalence require separate validation.",
+        "source_role_qualification": {
+          "record": "docs/literature/genetics-tool-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       {
         "tool_id": "popeve",
         "tool": "popEVE",
-        "analysis_role": "Proteome-scale variant effect modelling",
-        "evidence_section": "Methods / Structural and functional analysis of deleterious mutations / Functional network",
-        "evidence_paragraph_index": 84,
+        "analysis_role": "Proteome-wide prioritization of human missense variants",
+        "evidence_section": "Methods / Model building / Overview of modeling strategy",
+        "evidence_paragraph_index": 34,
         "matched_text": "popEVE",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "ae241baf643c37842874464e32f5b210d865c7ab13ed422b6c5cb321f487b9cf",
-        "use_summary": "Proteome-scale variant effect modelling.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695638/ (section: Methods / Structural and functional analysis of deleterious mutations / Functional network)"
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "5a9833fded2c1b18b063e6fdb20819a30a83325594aa445b363430bb97c1946b",
+        "use_summary": "The authors calibrated EVE and ESM-1v missense scores against human population variation to compare variant severity across proteins. They used popEVE scores in per-variant and gene-level analyses of de novo variants in severe developmental disorders and reported 123 novel candidate genes.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695638/ (section: Methods / Model building / Overview of modeling strategy)",
+        "implementation_scope_note": "Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending.",
+        "source_role_qualification": {
+          "record": "docs/literature/genetics-tool-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       {
         "tool_id": "pymol",
@@ -47016,22 +47041,6 @@
           "record": "docs/literature/variant-annotation-studies/SOURCE-ROLES.json",
           "attribution": "Results / popEVE captures variant severity and pathogenicity / Distinguishing pathogenic variants based on phenotype severity"
         }
-      },
-      {
-        "tool_id": "spark",
-        "tool": "SPARK",
-        "analysis_role": "Spatially variable gene testing",
-        "evidence_section": "Methods / Statistics and reproducibility",
-        "evidence_paragraph_index": 22,
-        "matched_text": "SPARK",
-        "extraction_score": 10,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "e524d0bbdd2375264d06afd06aba686dd593d2313c21bd8ca59f8ffce36c1e2c",
-        "use_summary": "Spatially variable gene testing.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695638/ (section: Methods / Statistics and reproducibility)"
       },
       {
         "tool_id": "vep",
@@ -50301,18 +50310,23 @@
       {
         "tool_id": "plotsr",
         "tool": "plotsr",
-        "analysis_role": "Synteny and structural-rearrangement visualization",
+        "analysis_role": "Visualization of grape haplotype alignments",
         "evidence_section": "Methods / Comparative genomics",
         "evidence_paragraph_index": 29,
         "matched_text": "Plotsr",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "version_reported_near_name": "1.0.0",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "a4b448dd307024e948455a6010c45b4fc6f0729cb1a5fca72fc654544bfc2e31",
-        "use_summary": "Synteny and structural-rearrangement visualization.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631756/ (section: Methods / Comparative genomics)"
+        "use_summary": "The authors used plotsr 1.0.0 to visualize the haplotype alignments from SyRI 1.6.3 in a comparative analysis of grape assemblies.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631756/ (section: Methods / Comparative genomics)",
+        "implementation_scope_note": "Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending.",
+        "source_role_qualification": {
+          "record": "docs/literature/genetics-tool-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       {
         "tool_id": "repeatmasker",
@@ -51011,18 +51025,23 @@
       {
         "tool_id": "nanoseq",
         "tool": "NanoSeq",
-        "analysis_role": "Low-error somatic mutation sequencing analysis",
+        "analysis_role": "Somatic variant calling in normal esophagus",
         "evidence_section": "Methods / DNA sequencing / NanoSeq",
         "evidence_paragraph_index": 40,
         "matched_text": "NanoSeq",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-paragraph",
         "evidence_paragraph_sha256": "cbc348603160ad8d19a9d54063430d1a44ca08228e941a1b3cc6a4afa19aa7f3",
-        "use_summary": "Low-error somatic mutation sequencing analysis.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649571/ (section: Methods / DNA sequencing / NanoSeq)"
+        "use_summary": "The authors used NanoSeq duplex reads to call somatic single-nucleotide variants and indels in normal esophageal tissue. Matched muscle whole-genome sequence supplied the germline control. They retained variants that passed all calling filters.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649571/ (section: Methods / DNA sequencing / NanoSeq)",
+        "implementation_scope_note": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
+        "source_role_qualification": {
+          "record": "docs/literature/genetics-tool-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       {
         "tool_id": "samtools",
@@ -64457,18 +64476,23 @@
       {
         "tool_id": "ltpi",
         "tool": "LTPI",
-        "analysis_role": "Liability-threshold phenotype imputation",
-        "evidence_section": "Methods / Estimation of posterior mean genetic liability",
-        "evidence_paragraph_index": 67,
+        "analysis_role": "Estimating genetic liability from clinical phenotypes",
+        "evidence_section": "Methods / Comprehensive analysis framework using the UKBB / LTPI score construction",
+        "evidence_paragraph_index": 99,
         "matched_text": "LTPI",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "c5eaf2b0ad719f2aa6f73161f917857b236074d6f0b8bb7385652458f7ba94b1",
-        "use_summary": "Liability-threshold phenotype imputation.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597826/ (section: Methods / Estimation of posterior mean genetic liability)"
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "6ce01a6649fbd01683e64a254710bd6df06f673ba0f415d4a6ddbe1f004f8b1e",
+        "use_summary": "LTPI estimated posterior genetic liability from electronic health record phenotypes. The authors evaluated chronic kidney disease prediction in eMERGE and used LTPI scores as phenotypes for nine UK Biobank disease GWAS, selecting up to 30 binary and 20 quantitative traits. REGENIE performed the association tests.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597826/ (section: Methods / Comprehensive analysis framework using the UKBB / LTPI score construction)",
+        "implementation_scope_note": "Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending.",
+        "source_role_qualification": {
+          "record": "docs/literature/genetics-tool-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       {
         "tool_id": "plink",
@@ -76949,18 +76973,23 @@
       {
         "tool_id": "temr",
         "tool": "TEMR",
-        "analysis_role": "Trans-ethnic Mendelian randomization",
-        "evidence_section": "Methods / TEMR model based on two ancestries",
-        "evidence_paragraph_index": 12,
+        "analysis_role": "Cross-ancestry Mendelian randomization",
+        "evidence_section": "Methods / Application",
+        "evidence_paragraph_index": 24,
         "matched_text": "TEMR",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "2cca53e5af0b6d0efe4459d5245bc763bdb14fd4f45e7346368b1aff4be05d6c",
-        "use_summary": "Trans-ethnic Mendelian randomization.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11739928/ (section: Methods / TEMR model based on two ancestries)"
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "b930ecf60f60092698f5d80156185354b6d51eb644d7d9f4ed2b989b8a45e7ae",
+        "use_summary": "The authors applied TEMR to estimate effects of 16 biomarkers with at least two genetic instruments on five disease outcomes. They used European summary statistics to inform estimates in East Asian, African and Hispanic/Latino populations.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11739928/ (section: Methods / Application)",
+        "implementation_scope_note": "Discovered during per-paper completeness review; integration and independent validation pending.",
+        "source_role_qualification": {
+          "record": "docs/literature/genetics-tool-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       {
         "tool_id": "twosamplemr",
@@ -87741,18 +87770,23 @@
       {
         "tool_id": "discodivas",
         "tool": "DiscoDivas",
-        "analysis_role": "Polygenic scoring across a genetic ancestry continuum",
-        "evidence_section": "Methods / Methodological details of DiscoDivas",
-        "evidence_paragraph_index": 6,
+        "analysis_role": "Interpolating ancestry-specific polygenic scores",
+        "evidence_section": "Results / Overview of DiscoDivas",
+        "evidence_paragraph_index": 34,
         "matched_text": "DiscoDivas",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "85b33b7437dfc21a0ac60908b416249a0f3b0ca5c98f4ebf90dc7b06503ace7d",
-        "use_summary": "Polygenic scoring across a genetic ancestry continuum.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13504350/ (section: Methods / Methodological details of DiscoDivas)"
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "f23ad7cd9a0b94194f141ec6deefaa7086444b2cd5ad1d6ed8dce348e18c618a",
+        "use_summary": "DiscoDivas interpolated polygenic scores that had been fine-tuned in different ancestry groups, using distances based on 1000 Genomes principal components. The authors evaluated seven quantitative UK Biobank traits and used All of Us for fine-tuning and UK Biobank and Mass General Brigham for testing coronary artery disease and type 2 diabetes.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13504350/ (section: Results / Overview of DiscoDivas)",
+        "implementation_scope_note": "Discovered during per-paper completeness review; integration and independent validation pending.",
+        "source_role_qualification": {
+          "record": "docs/literature/genetics-tool-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       {
         "tool_id": "ldpred",
@@ -89245,18 +89279,23 @@
       {
         "tool_id": "apex",
         "tool": "APEX",
-        "analysis_role": "Molecular QTL analysis and meta-analysis",
-        "evidence_section": "Methods / Study-level eQTL analyses",
-        "evidence_paragraph_index": 11,
+        "analysis_role": "Skeletal-muscle eQTL mapping and conditional meta-analysis",
+        "evidence_section": "Methods / Meta-analyses",
+        "evidence_paragraph_index": 12,
         "matched_text": "APEX",
         "extraction_score": 15,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
-        "evidence_paragraph_sha256": "2f101254e8c5b7aba90ee2bd3fabd88ce16dc9a549891793c88ceea6a5f8347b",
-        "use_summary": "Molecular QTL analysis and meta-analysis.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12614742/ (section: Methods / Study-level eQTL analyses)"
+        "evidence_selection": "individually-reviewed-paragraph",
+        "evidence_paragraph_sha256": "1ef04c91da4e55fe4f79dbae256900aae409c1d011cf5e3cb405ba602ba104dd",
+        "use_summary": "APEX mapped eQTLs separately in GTEx and FUSION muscle, using eGene counts to select 40 and 20 PEER factors, respectively. It combined the studies and identified distinct signals using fixed-effect stepwise conditional analysis at P ≤ 10⁻⁵. Apex2R supplied isolated signal statistics for multi-signal genes.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12614742/ (section: Methods / Meta-analyses)",
+        "implementation_scope_note": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
+        "source_role_qualification": {
+          "record": "docs/literature/genetics-tool-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       },
       {
         "tool_id": "cojo",

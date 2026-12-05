@@ -1,6 +1,8 @@
 # Omics toolbox handover, 2026-12-05
 
-The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **287 tool families** have validated operations, including 64 native Java families and 223 upstream integrations. Of 2,883 paper–tool observations, 2,841 have individually reviewed sources and 42 await review. The inventory lists 512 named tools, including 204 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](snapatac2/REGISTRY.json)
+The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **287 tool families** have validated operations, including 64 native Java families and 223 upstream integrations. Of 2,882 paper–tool observations, 2,852 have individually reviewed sources and 30 await review. The inventory lists 511 named tools, including 203 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](snapatac2/REGISTRY.json)
+
+Eleven additional uses have source-reviewed methods. P103 used the SFARI SPARK cohort. The named software inventory incorporates that correction. [Reviewed roles and source links](genetics-tool-roles/README.md)
 
 CELLEX 1.2.2 now computes four specificity estimators and their aggregate scores in Java from original summaries. Original preprocessing is available for count matrices. All 18 outputs were compared in the authors' mouse benchmark and three deposited human adipose cohorts. CELLECT 1.3.0 remains the P192 follow-up. Qualify its annotations and stratified LD-score regression against Table S1 using the documented cohort labels. [Commands and prerequisites](cellex/WORKFLOW.md) · [Study comparisons](cellex/P192.md) · [Single-cell software roles](cellex/STUDY-ROLES.md)
 
@@ -13,6 +15,8 @@ DeepRVAT computes gene impairment scores with all 30 pretrained networks. Both n
 SEAK 0.4.3 now runs quantitative and binary gene-score tests in Java. The original CPU implementation also handles quantitative kinship models. P154 used fixed conditional covariates and tested gene scores using both SEAK and REGENIE. Supplementary Table 6 contains 352 SEAK discoveries across quantitative traits and 349 reported conditional probabilities. The available tables support a published aggregate comparison. [Native methods](seak/NATIVE.md) · [Study and observational controls](seak/STUDIES.md)
 
 SnapATAC2 now supports both paper-era QC editions and the atlas fragment, doublet, gene activity and clustering operations. Check whether a released matrix contains all cells or only retained nuclei before interpreting a rerun. CELLECT in P192 is the next GWAS enrichment priority. Compare the three adipose cohorts against Table S1. [SnapATAC2 commands](snapatac2/WORKFLOW.md) · [Study evidence](snapatac2/STUDIES.md)
+
+Start with the 11 KOBS cell types for waist-to-hip ratio adjusted for BMI, verify the gene identifier mapping, and compare the reported coefficient, standard error and P value. Among the 30 uses awaiting source review, prioritize P153 scE2G for its public fine-mapped GWAS benchmark and P032 MSstats for its public proteomics measurements. [scE2G benchmark](https://github.com/EngreitzLab/GWAS_E2G_benchmarking) · [P032 study code](https://doi.org/10.5281/zenodo.13924126)
 
 The isoTWAS 1.0.0 commands cover the per-transcript burden test and stagewise association testing. The stagewise comparison used both original cortex association workbooks across all 15 traits. [Burden test](isotwas/NATIVE.md) · [Stagewise testing](isotwas/STAGEWISE.md) · [Original burden comparison](isotwas/ORIGINAL-COMPARISON.json) · [Independent discovery worksheet comparison](isotwas/SELECTED-TABLES.md) · [Seven study uses and input availability](isotwas/STUDY-ROLES.md)
 

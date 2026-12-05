@@ -1,3 +1,17 @@
+# Genetics and comparative genomics software
+
+250 papers · 511 named tools · 287 validated families (64 native, 223 upstream) · 2,852 of 2,882 paper–tool uses reviewed · 30 pending · 203 missing labels.
+
+Eleven software uses now have individually reviewed methods. In P103, SPARK denotes the autism research cohort.
+
+**Warnings and required actions**
+
+Check the paper version and the implementation status before running a workflow. DAVID's numerical equivalence remains open.
+
+[Reviewed paper uses](../../literature/genetics-tool-roles/README.md)
+
+---
+
 # SnapATAC2 chromatin accessibility
 
 250 papers · 512 named tools · 287 validated families (64 native, 223 upstream) · 2,841 of 2,883 observations reviewed · 42 pending · 204 missing labels.

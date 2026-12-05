@@ -1,3 +1,17 @@
+# Genetics and comparative genomics software
+
+250 papers · 511 named tools · 287 validated families (64 native, 223 upstream) · 2,852 of 2,882 paper–tool uses reviewed · 30 pending · 203 missing labels.
+
+Eleven software uses now have individually reviewed methods. In P103, SPARK denotes the autism research cohort.
+
+**Warnings and required actions**
+
+Check the paper version and the implementation status before running a workflow. DAVID's numerical equivalence remains open.
+
+[Reviewed paper uses](../../literature/genetics-tool-roles/README.md)
+
+---
+
 # SnapATAC2 chromatin accessibility
 
 250 papers · 512 named tools · 287 validated families (64 native, 223 upstream) · 2,841 of 2,883 observations reviewed · 42 pending · 204 missing labels.
@@ -2459,7 +2473,6 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | KofamKOALA | 1 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
 | Subjunc | 1 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
 | popEVE | 1 | missing | Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending. |
-| SPARK | 1 | missing | No equivalent workflow identified in the current source inventory. |
 | CAVIAR | 1 | missing | No equivalent workflow identified in the current source inventory. |
 | Meta-SAIGE | 1 | missing | SAIGE has a bounded original PLINK single-association integration; SAIGE-GENE and Meta-SAIGE remain missing. Nineteen reviewed roles distinguish 16 SAIGE, 2 SAIGE-GENE(+) and 1 Meta-SAIGE uses; P147 published-summary reuse is retained. Direct association, framework reuse, gene tests, LD and external-summary reuse remain distinct. An admitted runtime and explicit installer now support original unmodified SAIGE 1.5.2/R4.5.2 typed development sparse-grm and fit-null operations. Sparse/full GRM, quantitative IRNT, 22 LOCO models and categorical variance-ratio fitting are validated; PLINK single association is now validated; BGEN/VCF, gene/conditional/LD and Meta-SAIGE project analyses must still be skipped. Read SAIGE_NUMERICAL_FINDINGS.md, SAIGE_ASSOCIATION_WORKFLOWS.md and saige-numerical-validation.json for current scope. The separate native unrelated-select component in candidate 9786ba29 requires only Java. It applies explicit phenotype eligibility, ties and complete additive-GRM graph assertions. Its result is maximal, not guaranteed largest; it does not calculate a GRM, fit SAIGE or run association tests. |
 | SNPTEST | 1 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
