@@ -1,5 +1,6 @@
 """Compare all autosomal LDSC outputs with independently run original CELLECT Snakemake."""
 import argparse
+import ast
 import csv
 import gzip
 import hashlib
@@ -47,9 +48,19 @@ def main():
     with zipfile.ZipFile(args.jar) as final, zipfile.ZipFile(args.chromosome_jar) as previous:
         components = [name for name in final.namelist()
                       if name.startswith(("org/jlinalg/cli/CellectCli", "org/jlinalg/cli/CellectRuntime")) and name.endswith(".class")]
-        components.append("org/jlinalg/omics/cellect/workflow.py")
-        if len(components) < 3 or any(final.read(name) != previous.read(name) for name in components):
-            raise ValueError("The packaged CELLECT LD or enrichment program changed between qualifications.")
+        if len(components) < 2 or any(final.read(name) != previous.read(name) for name in components):
+            raise ValueError("The packaged chromosome dispatcher or runtime class changed between qualifications.")
+        resource = "org/jlinalg/omics/cellect/workflow.py"
+        def functions(archive):
+            module = ast.parse(archive.read(resource))
+            return {node.name: ast.dump(node, include_attributes=False) for node in module.body if isinstance(node, ast.FunctionDef)}
+        old, new = functions(previous), functions(final)
+        if old.keys() != new.keys():
+            raise ValueError("The set of original bridge operations changed.")
+        changed = sorted(name for name in old if old[name] != new[name])
+        if set(changed) - {"specificity", "validate_labels"}:
+            raise ValueError("Original bridge changes extend beyond cell-type label validation: " + str(changed))
+        bridge_hashes = [hashlib.sha256(jar.read(resource)).hexdigest() for jar in (previous, final)]
     cases, totals = [], {}
     final_ld_files=0
     suffixes = (".l2.ldscore.gz", ".l2.M", ".l2.M_5_50")
@@ -100,7 +111,9 @@ def main():
         author_tables[name] = equal_file(args.original_annotation / name, args.final_annotation / name, True) - 1
     record = dict(jar_sha256=sha(args.jar), cellect_release="1.3.0", autosomes=22,
                   complete_chromosome_run_jar_sha256=sha(args.chromosome_jar),
-                  component_bytes_identical_across_packages=components,
+                  dispatcher_and_runtime_classes_byte_identical=components,
+                  bridge_sha256_chromosome_package_and_final=bridge_hashes, changed_bridge_functions=changed,
+                  all_original_ld_score_and_regression_function_bodies_unchanged=True,
                   final_jar_chromosome22_exact_ld_files=final_ld_files,
                   final_jar_complete_author_chr22_annotation_rows=author_tables,
                   exact_ld_files=sum(c["exact_files"] for c in cases), source_ld_text_exact_after_decompression=True,

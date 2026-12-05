@@ -18,7 +18,7 @@ Release 1.3.0 provides public installation instructions without a repository lic
 
 ## Restore the reference
 
-From the authorized project bucket, use the 158 generation-pinned entries in `ORIGINAL-REFERENCES.json` to restore the exact chromosome sizes, Ensembl 91 coordinates, SNP lists, PLINK data, LDSC baseline v1.1 and regression weights. Each entry carries a restore command, expected length, generation and SHA-256. Starting in an empty reference directory, create the listed local parent directories before running those commands. Alternatively, restore the original authors' files from the tagged Git LFS pointers
+From the authorized project bucket, use the 158 generation-pinned entries in the reference receipt to restore the exact chromosome sizes, Ensembl 91 coordinates, SNP lists, PLINK data, LDSC baseline v1.1 and regression weights. Each entry carries a restore command, expected length, generation and SHA-256. Starting in an empty reference directory, create the listed local parent directories before running those commands. [Complete reference receipt](ORIGINAL-REFERENCES.json) Alternatively, restore the original authors' files from the tagged Git LFS pointers
 
 ```sh
 python3 tools/literature/cellect/restore_reference.py \
@@ -55,3 +55,9 @@ java -jar omicsmatic.jar cellect prioritize --ld-scores blocks \
 Each successful chromosome directory contains `results/run.json` and three original LDSC files per cell type and control. The default window extends both flanks of each gene by 100 kb. The release computes LD in a 1 cM window and applies the release's printed SNP list. Each block names the original PLINK, gene-coordinate, chromosome-size and SNP-list digests. Reuse requires 22 complete autosomes from the same expression experiment, with matching reference inputs, cell types and window settings. The all-autosome shortcut accepts `--specificity KOBS.csv --threads N` in place of `--ld-scores blocks`.
 
 The project keeps the original regression table, log and raw field strings in the output. The canonical table columns are `annotation`, `beta`, `beta_se` and `pvalue`. When the original fit yields an undefined coefficient, nonpositive standard error or invalid P value, inspect the warning, the affected annotation and the original LDSC log. Check GWAS coverage, allele alignment and redundant or invariant annotations. A run with no usable estimate is marked `unreportable`. A missing dependency or reference produces `SKIP3`; install or restore the named input and retry with a new output directory. [Technical result handling checks](ORIGINAL-RESULT-STATUS.json)
+
+## Numerical comparison
+
+An independent run of the original CELLECT Snakemake workflow processed the KOBS specificity matrix and the public Pulit waist-to-hip ratio GWAS. The packaged chromosome jobs matched all 792 original files, covering 11 cell-type annotations and one control for each of the 22 autosomes. Comparison included every SNP and every LD value in the 14,284,116 LD-table lines, including headers, plus all 528 M and M_5_50 files. The final package also recomputed all 36 chromosome 22 files and reproduced the full set of 11 ordered cell-type coefficients, standard errors and P values from the independent regression. The public author example matched at every SNP across the three chromosome 22 annotation tables. [Complete numerical comparison](ORIGINAL-PACKAGED.json)
+
+The final package's recovery tests changed one reference identity, altered one real LD-score file, and supplied an incomplete chromosome cache. Each test produced the expected exit code and a recovery instruction in the terminal and warning file. [Packaged recovery checks](ORIGINAL-RECOVERY.json)
