@@ -1,0 +1,131 @@
+{
+  "feature": "Tangram 1.0.3 native annotation projection",
+  "verified_utc": "2026-12-05 02:38:46 UTC",
+  "published_main": "b7c0c014b43684ca50730292096b3b2ef354f9d2",
+  "published_files_verified": {
+    "src/main/java/org/jlinalg/cli/GsMapObs.java": "4dcd4e65491a6b91aeb6fddb0645aa6f11ca03056fff09f9ab03c75d58e65f18",
+    "src/main/java/org/jlinalg/cli/TangramProjectionCommand.java": "3118d20175676e5a3178ab9e383c50c93d6520f70b2fa0ed186ac39cfe62ee14",
+    "src/main/java/org/jlinalg/spatial/TangramProjection.java": "e29c79eb9c77e6792a918ef94868426b4a2f73c811947d0fe65e36f3cbc918be",
+    "src/test/java/org/jlinalg/cli/TangramProjectionTest.java": "054d305432e56d4c4b0f38cfb5046c306ccfab9a9d7ee44c491470e581f5ba4d",
+    "tools/literature/tangram/projection_control.py": "3efd7f6f42b534fdd532e1f0eed82d7ad90875c6c0119b2de48399f26bf8ac18",
+    "tools/literature/tangram/compare_projection.py": "c9858ee86bb74f36c73f4b4d73845698c26ccf79ecf686973401a66f05ca2c48",
+    "docs/literature/tangram/NATIVE-CLUSTER.json": "540133bb3cd36039f5c8f7c123f8bede369119c811abc1d8d7d48a49d3d3fcf2",
+    "docs/literature/tangram/NATIVE-CONSTRAINED-ORIGINAL.json": "13ad020866162603711dbf6ce628b55b5a4931139f460fcc3093aebc908919c2",
+    "docs/literature/tangram/NATIVE-CONSTRAINED.json": "f81dcbb85f1c00d82585e65c232fbd575f46cb50f6783b1eb6e969a690dc170e",
+    "docs/literature/tangram/NATIVE-PROJECTION.md": "e6a3e71bfc4219a52b83e40ed68637d2babc7714804aa8cff0a4fc20890ee493"
+  },
+  "gcs_control_references": "CONTROL-REFERENCE-GCS.json",
+  "windows": {
+    "removed": "D:\\projects\\JLinAlg\\build\\fu-1\\build\\tangram-native-qualification",
+    "items": [
+      {
+        "path": "build.init.gradle",
+        "files": 1,
+        "bytes": 129
+      },
+      {
+        "path": "gradle-final.log",
+        "files": 1,
+        "bytes": 2513
+      },
+      {
+        "path": "gradle.log",
+        "files": 1,
+        "bytes": 683
+      },
+      {
+        "path": "project-build/classes",
+        "files": 10255,
+        "bytes": 76038861
+      },
+      {
+        "path": "project-build/dependencies",
+        "files": 1,
+        "bytes": 43416685
+      },
+      {
+        "path": "project-build/generated",
+        "files": 1,
+        "bytes": 2130
+      },
+      {
+        "path": "project-build/reports",
+        "files": 6,
+        "bytes": 149764
+      },
+      {
+        "path": "project-build/resources",
+        "files": 3921,
+        "bytes": 355804365
+      },
+      {
+        "path": "project-build/test-results",
+        "files": 3,
+        "bytes": 1335
+      },
+      {
+        "path": "project-build/tmp",
+        "files": 2,
+        "bytes": 901768
+      }
+    ],
+    "free_before": 3550621048832,
+    "free_after": 3551116251136,
+    "free_delta": 495202304,
+    "resources_verified": {
+      "main": 2298,
+      "test": 1565,
+      "benchmark": 58
+    },
+    "unmatched": [],
+    "ownership": "Task-specific Gradle staging only. Resolved tree, exact top-level and generated-output groups, all descendant paths and their reparse attributes verified. No nested Git checkout or active build process referenced the directory.",
+    "retained_dependency": "build.gradle pins the JDistlib dependency by SHA-256 8b50aaa11d2cbd512525e0d74f8e609f40db9f4fc179ccb7a885a82257e0ac81."
+  },
+  "linux": {
+    "removed": "/tmp/omicsmatic-tangram-native-projection",
+    "files": {
+      "NATIVE-CLUSTER.json": 1046,
+      "NATIVE-CONSTRAINED.json": 1036,
+      "cluster-native/manifest.yaml": 969,
+      "cluster-native/results/cell-type-scores.tsv": 3937121,
+      "compare_projection.py": 4035,
+      "constrained-native-0.5/WARNINGS.md": 219,
+      "constrained-native-0.5/manifest.yaml": 994,
+      "constrained-native-0.5/results/cell-type-scores.tsv": 21863,
+      "constrained-native-0/WARNINGS.md": 219,
+      "constrained-native-0/manifest.yaml": 990,
+      "constrained-native-0/results/cell-type-scores.tsv": 21863,
+      "constrained-native-1/WARNINGS.md": 219,
+      "constrained-native-1/manifest.yaml": 990,
+      "constrained-native-1/results/cell-type-scores.tsv": 21863,
+      "constrained/ORIGINAL.json": 851,
+      "constrained/mapping.h5ad": 151684,
+      "constrained/original-scores.tsv": 21871,
+      "constrained/spatial.h5ad": 84960,
+      "original.log": 911,
+      "projection_control.py": 3322
+    },
+    "logical_bytes": 4277026,
+    "free_before": 1739796180992,
+    "free_after": 1739800555520,
+    "free_delta": 4374528,
+    "ownership": "Owned mode-0700 scratch directory only. Exact directory and file sets, per-file ownership, filesystem and symlinks checked. No process had an open file or working directory under this directory.",
+    "preserved": [
+      "/tmp/omicsmatic-tangram-qualification",
+      "/home/joehanesr/.local/opt/omicsmatic/tangram/1.0.3/bin/python"
+    ]
+  },
+  "recovery": "The two original public benchmark input H5ADs have verified GCS generations. The development build artifacts and Linux outputs can be recreated from the published sources and instructions in NATIVE-PROJECTION.md. The shared packaged JAR, Tangram runtime and source benchmarks were still in use and were preserved.",
+  "logical_bytes_removed": 480595259,
+  "measured_free_delta_bytes": {
+    "windows": 495202304,
+    "linux": 4374528
+  },
+  "preservation_before_and_after": {
+    "outer_head": "653afaa99f6a64b59206791aea20592a89e90729",
+    "outer_tracked_files": 45,
+    "worktrees_preserved": true,
+    "protected_files": 4,
+    "merge_state_clear": true
+  }
+}
