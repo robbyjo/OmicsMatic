@@ -1,3 +1,17 @@
+# Isoform association and six related human omics methods
+
+250 papers · 506 named tools · 281 validated families (60 native, 221 upstream) · 2,820 of 2,871 observations reviewed · 51 pending · 204 missing labels.
+
+The isoTWAS burden and stagewise commands are available. Six additional reviews document cell-type enrichment, differential splicing, duplicate-read QC and Bayesian shrinkage.
+
+**Warnings and required actions**
+
+Check model allele orientation against the GWAS and supply a complete eligible tissue/trait family for FDR. The six additional tools await qualification. Study-specific inputs and access requirements appear in the linked review.
+
+[Study inputs, source versions and replay limits](../../literature/isotwas/STUDY-ROLES.md)
+
+---
+
 # Graph construction, community detection and network visualization
 
 250 papers · 506 named tools · 280 validated families (59 native, 221 upstream) · 2,813 of 2,871 observations reviewed · 58 pending · 205 missing labels.
@@ -2359,7 +2373,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | CAVIAR | 1 | missing | No equivalent workflow identified in the current source inventory. |
 | Meta-SAIGE | 1 | missing | SAIGE has a bounded original PLINK single-association integration; SAIGE-GENE and Meta-SAIGE remain missing. Nineteen reviewed roles distinguish 16 SAIGE, 2 SAIGE-GENE(+) and 1 Meta-SAIGE uses; P147 published-summary reuse is retained. Direct association, framework reuse, gene tests, LD and external-summary reuse remain distinct. An admitted runtime and explicit installer now support original unmodified SAIGE 1.5.2/R4.5.2 typed development sparse-grm and fit-null operations. Sparse/full GRM, quantitative IRNT, 22 LOCO models and categorical variance-ratio fitting are validated; PLINK single association is now validated; BGEN/VCF, gene/conditional/LD and Meta-SAIGE project analyses must still be skipped. Read SAIGE_NUMERICAL_FINDINGS.md, SAIGE_ASSOCIATION_WORKFLOWS.md and saige-numerical-validation.json for current scope. The separate native unrelated-select component in candidate 9786ba29 requires only Java. It applies explicit phenotype eligibility, ties and complete additive-GRM graph assertions. Its result is maximal, not guaranteed largest; it does not calculate a GRM, fit SAIGE or run association tests. |
 | SNPTEST | 1 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
-| isotwas | 1 | missing | Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending. |
+| isotwas | 1 | native-subset-validated | Test a supplied transcript model against GWAS summary statistics and paired LD with the isoTWAS 1.0.0 burdenTest operation. Screen genes, confirm transcripts and apply the P108 FDR procedure to a complete supplied testing family. The original R backend also runs burdenTest. |
 | selscan | 1 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
 | BWA-MEME | 1 | missing | Distinct named program identified during primary-text completeness review. Parent suite mentions, another program or resource format do not supply this implementation; source-specific integration and original validation pending. |
 | UCSC bigWigMerge | 1 | missing | Distinct source-named library/program; integration and independent scientific validation pending. |
@@ -2399,15 +2413,15 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | CLUMPP | 1 | missing | P180 passes membership coefficients from five ADMIXTURE runs;no equivalent validated CLUMPP workflow is available. |
 | eCAVIAR | 2 | upstream-adapter-validated | Run original eCAVIAR for two traits with variant-aligned signed Z scores and LD matrices. The command preserves the original posterior, credible-set and CLPP files and reports indefinite LD and non-unit probability histograms. |
 | LaDDR | 1 | missing | Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending. |
-| dupRadar | 1 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
+| dupRadar | 1 | missing | Original per-gene duplicate counts and expression-dependent QC await qualification. The original RNA-seq inputs are controlled and the technical-covariate workbook omits duplicate-marked alignments. |
 | CIRI2 | 1 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
 | CIRIquant | 1 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
 | ataqv | 1 | missing | The named ATAC QC workflow and its metric definitions remain missing. |
-| CELLECT | 1 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
-| CELLEX | 1 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
-| DEXSeq | 1 | missing | No equivalent workflow identified in the current source inventory. |
+| CELLECT | 1 | missing | Original CELLECT annotation construction and stratified LD-score regression still require qualification. Table S1 supplies the observed cell-type estimates and standard errors. |
+| CELLEX | 1 | missing | All three deposits supply counts and CellType labels. The version and precise filtering used for the study are unspecified. The original CELLEX specificity calculation awaits qualification. |
+| DEXSeq | 1 | missing | The DEXSeq version is unreported. Model fitting remains pending. The deposited switch tables can check selected results, while the original participant inputs require access. |
 | liftOver R workflow (rtracklayer interface) | 1 | missing | Named workflow is distinct from the UCSC executable and from the general rtracklayer package. Primary paper/citation identifies the R interface; versions remain explicit. |
-| SUPPA2 | 1 | missing | No equivalent workflow identified in the current source inventory. |
+| SUPPA2 | 1 | missing | The released script uses SUPPA 2.3. Event generation and PSI calculation remain pending. The Figshare deposit contains sQTL test results, while the original per-sample analyses refer to study expression inputs. |
 | DiscoDivas | 1 | missing | Discovered during per-paper completeness review; integration and independent validation pending. |
 | APEX | 1 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
 | PUMICE | 1 | missing | The essential/nonessential predictor and regulatory-region modeling workflow remains missing. |
@@ -2422,6 +2436,6 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | FAME | 1 | missing | The epistasis model and stochastic estimators/trace reuse require independent scientific validation; no substitute ordinary interaction regression. |
 | mvMAPIT | 1 | missing | Marginal epistasis scientific model, covariance/trace estimates and test calibration require separate implementation and validation. |
 | Sparse marginal epistasis (SME) | 1 | missing | Annotation mask, variance-component model, stochastic traces/shared random vectors and one-sided test require distinct implementation and calibration. |
-| ashr | 1 | missing | Additional software identified during full-text/code-link completeness review; integration and independent validation pending. |
+| ashr | 1 | missing | The study version is unreported. The released manuscript code names the two input tables, which were absent from the public result ZIP. The fitted ashr model and its posterior probabilities await qualification. |
 
 Next: sequencing/QC and GWAS profiles, followed by less frequent workflows. UMAP, supplied-graph Leiden/Louvain, R Harmony and four typed Picard operations have real fixture validation. Python Harmony remains dependency-skipped on this Windows environment. Reconcile novel software links and remaining ambiguous matches before claiming exhaustive tool coverage.

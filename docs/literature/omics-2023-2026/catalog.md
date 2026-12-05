@@ -1,3 +1,17 @@
+# Isoform association and six related human omics methods
+
+250 papers · 506 named tools · 281 validated families (60 native, 221 upstream) · 2,820 of 2,871 observations reviewed · 51 pending · 204 missing labels.
+
+The isoTWAS burden and stagewise commands are available. Six additional reviews document cell-type enrichment, differential splicing, duplicate-read QC and Bayesian shrinkage.
+
+**Warnings and required actions**
+
+Check model allele orientation against the GWAS and supply a complete eligible tissue/trait family for FDR. The six additional tools await qualification. Study-specific inputs and access requirements appear in the linked review.
+
+[Study inputs, source versions and replay limits](../../literature/isotwas/STUDY-ROLES.md)
+
+---
+
 # Graph construction, community detection and network visualization
 
 250 papers · 506 named tools · 280 validated families (59 native, 221 upstream) · 2,813 of 2,871 observations reviewed · 58 pending · 205 missing labels.
@@ -4203,7 +4217,7 @@ Nature Genetics · 2023-11-30 · [DOI](https://doi.org/10.1038/s41588-023-01560-
 | DESeq2 | Used DESeq2 1.38.3 variance stabilization in expression reference-panel processing for GTEx, developmental brain and adult brain analyses, alongside described TMM/log-CPM normalization, batch handling and residualization before predictive/QTL models. | Methods / GTEx processing and model training |
 | Eagle | Phased array batches with Eagle 2.4 through TOPMed Imputation Server before Minimac4 imputation using the TOPMed reference panel. | Methods / Adult brain reference panel processing and model training |
 | edgeR | Count-based differential expression analysis. | Methods / GTEx processing and model training |
-| isotwas | Isoform-level transcriptome-wide association. | Methods / GTEx processing and model training |
+| isotwas | The authors trained multivariate isoform-expression models and tested predicted expression against 15 neuropsychiatric GWASs. They used in-sample LD in the weighted burden test, followed by gene screening, isoform confirmation and permutation testing. FOCUS supplied subsequent probabilistic fine mapping. | Methods / GTEx processing and model training |
 | LeafCutter | Calculated developmental-brain intron usage using LeafCutter for an executed splicing-event comparison, transformed usage percentages to M-values and supplied those events to the isoTWAS multivariate trait-mapping framework. | Results / Improved trait mapping across 15 neuropsychiatric GWAS |
 | Minimac | Imputed developmental-brain genotypes to TOPMed Freeze5 using Minimac4 and Eagle 2.4, retaining biallelic rsID SNPs with R2 > 0.8. Adult-brain array batches were sent to the TOPMed server, phased with Eagle 2.4 and imputed with Minimac4/TOPMed before cross-array intersection and further QC. | Methods / Developmental brain reference panel processing and model training |
 | PEER | Latent confounder estimation. | Methods / GTEx processing and model training |
@@ -5622,7 +5636,7 @@ American Journal of Human Genetics · 2024-11-22 · [DOI](https://doi.org/10.101
 | --- | --- | --- |
 | Cell Ranger | Processed fetal, pediatric and organoid FASTQs with CellRanger v3.0.2 using the human reference transcriptome reported as GRCh38-1.2.0. | Methods / scRNA-seq of fetal tissues and preprocessing |
 | clusterProfiler | Performed separate up/down DEG overrepresentation analyses, naming enrichr and enrichGO from ClusterProfiler, with all QC-detected genes as background, set sizes 10–1,500 and FDR-adjusted P below 0.05. | Methods / Enrichment analyses |
-| dupRadar | RNA-seq duplication and expression-dependent duplicate QC. | Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing |
+| dupRadar | The Methods jointly credit Picard and dupRadar in the optical-duplicate marking step of the RNA-seq workflow. dupRadar uses alignments with duplicate flags to assess duplication as a function of expression. The paper leaves the division of commands unspecified. | Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing |
 | edgeR | Count-based differential expression analysis. | Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing |
 | Enrichr | Gene-set enrichment. | Methods / Enrichment analyses |
 | featureCounts | Counted STAR alignments at the gene level with featureCounts from Subread 2.0.3. Separately, the study aggregated RSEM estimates. The released filtering notebook identifies RSEM expected counts as its input. | Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing |
@@ -5827,8 +5841,8 @@ American Journal of Human Genetics · 2024-11-01 · [DOI](https://doi.org/10.101
 | popscle | Used popscle demuxlet with donor genotypes for pooled droplets and imputed genotypes for nuclei, selecting best-matched singlets with minimum mapping quality 30. | Methods / Processing of SAT snRNA-seq data in KOBS |
 | HaploReg | Reported HaploReg 4.2 r² of zero for rs10494217 and rs4659153. The study separately reported r² of 0.03 in its Finnish METSIM cohort. | Discussion |
 | CADD | Reported a database-derived value of 25.7 for rs10494217, labeled CADD-SV in the source, as one component of TBX15 variant interpretation. | Results / Identification of an abdominal obesity GWAS missense variant within a unique adipocyte marker gene |
-| CELLECT | Cell-type enrichment of GWAS. | Methods / Prioritizing adipose cell types based on enriched heritability of abdominal obesity |
-| CELLEX | Cell expression specificity estimation. | Methods / Prioritizing adipose cell types based on enriched heritability of abdominal obesity |
+| CELLECT | CELLECT 1.3.0 used adipose cell-type specificity profiles and GWAS summary statistics for WHRadjBMI, MASLD and type 2 diabetes to estimate cell-type enrichments across three Finnish cohorts. | Methods / Prioritizing adipose cell types based on enriched heritability of abdominal obesity |
+| CELLEX | The authors used CELLEX on annotated subcutaneous-adipose single-nucleus counts from CRYO-Twin, KOBS and RYSA to obtain gene-by-cell-type expression specificity estimates for CELLECT. | Methods / Prioritizing adipose cell types based on enriched heritability of abdominal obesity |
 | demuxlet | Demultiplexed an eight-sample pool with donor genotypes and minimum mapping quality 30. Excluded doublets and ambiguous droplets. In a separate nuclei workflow, used imputed genotypes, retained best-matched singlets and followed with DoubletFinder. | Methods / Processing of SAT snRNA-seq data in KOBS |
 | DoubletFinder | Single-cell doublet detection. | Methods / Processing of SAT snRNA-seq data in RYSA |
 | Eagle | Used Eagle 2.4 for haplotype phasing in the Michigan Imputation Server workflow, followed by minimac4 imputation with HRC r1.1 2016. | Methods / Genotype quality control and imputation in KOBS, RYSA, and METSIM |
@@ -5986,7 +6000,7 @@ American Journal of Human Genetics · 2024-10-08 · [DOI](https://doi.org/10.101
 | AlphaFold | The authors use AlphaFold predictions to interpret a DNM3 exon-skipping event and report little apparent structural impact. | Results / Characterization of Indonesian cis-sQTLs in whole blood |
 | clusterProfiler | Tested GO and KEGG overrepresentation with all tested genes as universe and FDR 0.05, then simplified GO results with REVIGO using similarity 0.9 and the SimRel metric. | Subjects, material, and methods / Gene ontology overrepresentation analysis |
 | coloc | Shared-signal colocalization analysis. | Subjects, material, and methods / Colocalization analysis with genome-wide association study hematological traits |
-| DEXSeq | Differential exon usage. | Subjects, material, and methods / Isoform switching analyses |
+| DEXSeq | The authors applied DEXSeq to transcripts within genes in pairwise population comparisons. Their IST_DEX helper fit a differential-usage model after filtering and abundance adjustment and selected switches by isoform-fraction difference and adjusted P value. | Subjects, material, and methods / Isoform switching analyses |
 | FastQC | Assessed raw RNA-seq reads for all 115 samples before quality trimming and alignment. | Subjects, material, and methods / RNA-seq processing |
 | LeafCutter | Used LeafCutter to cluster intron excision events and calculate standardized, quantile-normalized excision ratios for sQTL phenotypes. The paper reports50reads per cluster and a500kb maximum intron length. | Subjects, material, and methods / Differential alternative splicing analysis |
 | liftOver R workflow (rtracklayer interface) | Converted BLUEPRINT sQTL coordinates from hg19 to hg38 with the reported R liftOver packagev1.26.0 before cross-population comparison using mashr. | Subjects, material, and methods / Identifying shared cis-sQTLs and differences in effect sizes |
@@ -5996,7 +6010,7 @@ American Journal of Human Genetics · 2024-10-08 · [DOI](https://doi.org/10.101
 | QTLtools | Molecular QTL mapping and QC. | Subjects, material, and methods / cis-sQTL mapping |
 | Salmon | Obtained transcript TPM with Salmon 1.9.0 and supplied these abundances to SUPPA2 to calculate sample-wise alternative-splicing PSI for events generated from GRCh38 Ensembl release 110 annotations. | Subjects, material, and methods / Differential alternative splicing analysis |
 | STAR | Splice-aware bulk RNA read alignment and optional raw gene counts. | Subjects, material, and methods / RNA-seq processing |
-| SUPPA2 | Alternative splicing quantification. | Subjects, material, and methods / Differential alternative splicing analysis |
+| SUPPA2 | The authors used SUPPA2 to generate events from Ensembl GRCh38 release 110 and calculate percent spliced in from Salmon 1.9.0 transcript TPM. They subsequently adjusted PSI for study covariates with fractional regression and selected events by absolute change and FDR. | Subjects, material, and methods / Differential alternative splicing analysis |
 | Trimmomatic | Used Trimmomatic0.36 to remove leading/trailing RNA-seq bases below Phred20, then STAR with EndToEnd and sjdbOverhang100 against GRCh38 Ensembl110. | Subjects, material, and methods / RNA-seq processing |
 
 XML SHA-256: `405d53aae833dabbdca2d4dcf82fd0ce5d250102cd27c27f0e707acbb3b4163f`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -6721,7 +6735,7 @@ American journal of human genetics · 2025-07-28 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| ashr | Adaptive effect-size shrinkage. | Methods / UKBB analysis across 137 diverse GWASs / GLEANR factor evaluation / SNP gene mapping and gene set enrichment analysis. |
+| ashr | The authors supplied conditional Fisher log odds ratios and their maximum-likelihood standard errors to ashr::ash for platelet and Panglao enrichments. Their figure code used the posterior probability of positive enrichment and local false sign rate. | Methods / UKBB analysis across 137 diverse GWASs / GLEANR factor evaluation / SNP gene mapping and gene set enrichment analysis. |
 | Enrichr | Gene-set enrichment. | Methods / UKBB analysis across 137 diverse GWASs / GLEANR factor evaluation / SNP gene mapping and gene set enrichment analysis. |
 | LDSC | SNP heritability, genetic correlation or functional partitioning. | Methods / GLEANR model |
 | PLINK | Used for LD-based variant selection; genetic association analysis. | Methods / UKBB analysis across 137 diverse GWASs / SNP selection |

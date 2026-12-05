@@ -38834,17 +38834,30 @@
     "name": "isotwas",
     "pattern": "(?<![A-Za-z0-9_])(?:isotwas)(?![A-Za-z0-9_])",
     "role": "Isoform-level transcriptome-wide association",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/IsoTwasBurden.java",
+    "coverage_note": "Test a supplied transcript model against GWAS summary statistics and paired LD with the isoTWAS 1.0.0 burdenTest operation. Screen genes, confirm transcripts and apply the P108 FDR procedure to a complete supplied testing family. The original R backend also runs burdenTest.",
     "paper_count": 1,
     "papers": [
       "P108"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/IsoTwasBurden.java",
+    "implementation_scope": "Test a supplied transcript model against GWAS summary statistics and paired LD with the isoTWAS 1.0.0 burdenTest operation. Screen genes, confirm transcripts and apply the P108 FDR procedure to a complete supplied testing family. The original R backend also runs burdenTest.",
+    "validation_note": "The burden test matched original release models, LD and GWAS. Stagewise results matched the original R functions on 30 published tissue/trait input families.",
+    "source_role_qualification": "docs/literature/isotwas/SOURCE-ROLES.json",
+    "source_roles_reviewed": 1,
+    "current_documentation": "docs/literature/isotwas/STUDY-ROLES.md",
+    "current_qualification": "docs/literature/isotwas/ORIGINAL-COMPARISON.json",
+    "stagewise_qualification": "docs/literature/isotwas/STAGEWISE-COMPARISON.json",
+    "stagewise_source": "src/main/java/org/jlinalg/cli/IsoTwasStagewise.java",
+    "original_component_command": "isotwas burden --engine original",
+    "original_component_family_credit": 0,
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "selscan",
@@ -39561,15 +39574,18 @@
     "role": "RNA-seq duplication and expression-dependent duplicate QC",
     "current_coverage": "missing",
     "existing_source": null,
-    "coverage_note": "Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending.",
+    "coverage_note": "Original per-gene duplicate counts and expression-dependent QC await qualification. The original RNA-seq inputs are controlled and the technical-covariate workbook omits duplicate-marked alignments.",
     "paper_count": 1,
     "papers": [
       "P182"
     ],
     "implementation_status": "missing",
     "implementation_source": null,
-    "implementation_scope": "Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_scope": "Original per-gene duplicate counts and expression-dependent QC await qualification. The original RNA-seq inputs are controlled and the technical-covariate workbook omits duplicate-marked alignments.",
+    "validation_note": "Original per-gene duplicate counts and expression-dependent QC await qualification. The original RNA-seq inputs are controlled and the technical-covariate workbook omits duplicate-marked alignments.",
+    "source_role_qualification": "docs/literature/isotwas/SOURCE-ROLES.json",
+    "source_roles_reviewed": 1,
+    "current_documentation": "docs/literature/isotwas/STUDY-ROLES.md"
   },
   {
     "id": "ciri2",
@@ -39629,15 +39645,18 @@
     "role": "Cell-type enrichment of GWAS",
     "current_coverage": "missing",
     "existing_source": null,
-    "coverage_note": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
+    "coverage_note": "Original CELLECT annotation construction and stratified LD-score regression still require qualification. Table S1 supplies the observed cell-type estimates and standard errors.",
     "paper_count": 1,
     "papers": [
       "P192"
     ],
     "implementation_status": "missing",
     "implementation_source": null,
-    "implementation_scope": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_scope": "Original CELLECT annotation construction and stratified LD-score regression still require qualification. Table S1 supplies the observed cell-type estimates and standard errors.",
+    "validation_note": "Original CELLECT annotation construction and stratified LD-score regression still require qualification. Table S1 supplies the observed cell-type estimates and standard errors.",
+    "source_role_qualification": "docs/literature/isotwas/SOURCE-ROLES.json",
+    "source_roles_reviewed": 1,
+    "current_documentation": "docs/literature/isotwas/STUDY-ROLES.md"
   },
   {
     "id": "cellex",
@@ -39646,15 +39665,18 @@
     "role": "Cell expression specificity estimation",
     "current_coverage": "missing",
     "existing_source": null,
-    "coverage_note": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
+    "coverage_note": "All three deposits supply counts and CellType labels. The version and precise filtering used for the study are unspecified. The original CELLEX specificity calculation awaits qualification.",
     "paper_count": 1,
     "papers": [
       "P192"
     ],
     "implementation_status": "missing",
     "implementation_source": null,
-    "implementation_scope": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_scope": "All three deposits supply counts and CellType labels. The version and precise filtering used for the study are unspecified. The original CELLEX specificity calculation awaits qualification.",
+    "validation_note": "All three deposits supply counts and CellType labels. The version and precise filtering used for the study are unspecified. The original CELLEX specificity calculation awaits qualification.",
+    "source_role_qualification": "docs/literature/isotwas/SOURCE-ROLES.json",
+    "source_roles_reviewed": 1,
+    "current_documentation": "docs/literature/isotwas/STUDY-ROLES.md"
   },
   {
     "id": "dexseq",
@@ -39663,15 +39685,18 @@
     "role": "Differential exon usage",
     "current_coverage": "missing",
     "existing_source": null,
-    "coverage_note": "No equivalent workflow identified in the current source inventory.",
+    "coverage_note": "The DEXSeq version is unreported. Model fitting remains pending. The deposited switch tables can check selected results, while the original participant inputs require access.",
     "paper_count": 1,
     "papers": [
       "P201"
     ],
     "implementation_status": "missing",
     "implementation_source": null,
-    "implementation_scope": "No equivalent workflow identified in the current source inventory.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_scope": "The DEXSeq version is unreported. Model fitting remains pending. The deposited switch tables can check selected results, while the original participant inputs require access.",
+    "validation_note": "The DEXSeq version is unreported. Model fitting remains pending. The deposited switch tables can check selected results, while the original participant inputs require access.",
+    "source_role_qualification": "docs/literature/isotwas/SOURCE-ROLES.json",
+    "source_roles_reviewed": 1,
+    "current_documentation": "docs/literature/isotwas/STUDY-ROLES.md"
   },
   {
     "id": "liftover-r-workflow",
@@ -39697,15 +39722,18 @@
     "role": "Alternative splicing quantification",
     "current_coverage": "missing",
     "existing_source": null,
-    "coverage_note": "No equivalent workflow identified in the current source inventory.",
+    "coverage_note": "The released script uses SUPPA 2.3. Event generation and PSI calculation remain pending. The Figshare deposit contains sQTL test results, while the original per-sample analyses refer to study expression inputs.",
     "paper_count": 1,
     "papers": [
       "P201"
     ],
     "implementation_status": "missing",
     "implementation_source": null,
-    "implementation_scope": "No equivalent workflow identified in the current source inventory.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_scope": "The released script uses SUPPA 2.3. Event generation and PSI calculation remain pending. The Figshare deposit contains sQTL test results, while the original per-sample analyses refer to study expression inputs.",
+    "validation_note": "The released script uses SUPPA 2.3. Event generation and PSI calculation remain pending. The Figshare deposit contains sQTL test results, while the original per-sample analyses refer to study expression inputs.",
+    "source_role_qualification": "docs/literature/isotwas/SOURCE-ROLES.json",
+    "source_roles_reviewed": 1,
+    "current_documentation": "docs/literature/isotwas/STUDY-ROLES.md"
   },
   {
     "id": "discodivas",
@@ -39952,15 +39980,18 @@
     "role": "Adaptive effect-size shrinkage",
     "current_coverage": "missing",
     "existing_source": null,
-    "coverage_note": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
+    "coverage_note": "The study version is unreported. The released manuscript code names the two input tables, which were absent from the public result ZIP. The fitted ashr model and its posterior probabilities await qualification.",
     "paper_count": 1,
     "papers": [
       "P244"
     ],
     "implementation_status": "missing",
     "implementation_source": null,
-    "implementation_scope": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending."
+    "implementation_scope": "The study version is unreported. The released manuscript code names the two input tables, which were absent from the public result ZIP. The fitted ashr model and its posterior probabilities await qualification.",
+    "validation_note": "The study version is unreported. The released manuscript code names the two input tables, which were absent from the public result ZIP. The fitted ashr model and its posterior probabilities await qualification.",
+    "source_role_qualification": "docs/literature/isotwas/SOURCE-ROLES.json",
+    "source_roles_reviewed": 1,
+    "current_documentation": "docs/literature/isotwas/STUDY-ROLES.md"
   },
   {
     "id": "rphenograph",

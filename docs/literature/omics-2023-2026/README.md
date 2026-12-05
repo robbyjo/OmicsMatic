@@ -1,3 +1,17 @@
+# Isoform association and six related human omics methods
+
+250 papers · 506 named tools · 281 validated families (60 native, 221 upstream) · 2,820 of 2,871 observations reviewed · 51 pending · 204 missing labels.
+
+The isoTWAS burden and stagewise commands are available. Six additional reviews document cell-type enrichment, differential splicing, duplicate-read QC and Bayesian shrinkage.
+
+**Warnings and required actions**
+
+Check model allele orientation against the GWAS and supply a complete eligible tissue/trait family for FDR. The six additional tools await qualification. Study-specific inputs and access requirements appear in the linked review.
+
+[Study inputs, source versions and replay limits](../../literature/isotwas/STUDY-ROLES.md)
+
+---
+
 # Graph construction, community detection and network visualization
 
 250 papers · 506 named tools · 280 validated families (59 native, 221 upstream) · 2,813 of 2,871 observations reviewed · 58 pending · 205 missing labels.

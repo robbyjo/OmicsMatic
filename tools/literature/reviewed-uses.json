@@ -52918,6 +52918,167 @@
       "evidence_selection": "individually-reviewed-complete-named-context-census",
       "usage_context": "published-graph-method",
       "additional_study_evidence": "docs/literature/igraph/AUTHOR-CODE.json"
+    },
+    {
+      "pmcid": "PMC10703692",
+      "doi": "10.1038/s41588-023-01560-2",
+      "tool_id": "isotwas",
+      "analysis_role": "Train cis-genetic isoform predictors and test transcript–trait associations",
+      "use_summary": "The authors trained multivariate isoform-expression models and tested predicted expression against 15 neuropsychiatric GWASs. They used in-sample LD in the weighted burden test, followed by gene screening, isoform confirmation and permutation testing. FOCUS supplied subsequent probabilistic fine mapping.",
+      "implementation_scope_note": "The 1.0.0 commands cover the per-transcript burden test, per-gene ACAT screening, within-gene confirmation and the study FDR procedure on complete supplied testing families. Model training and FOCUS have separate inputs and algorithms.",
+      "evidence_paragraph_sha256": "d8ecc4542e6d42804243480e5dc8f39aab019fa71387051739700a81f904737a",
+      "evidence_paragraph_index": 46,
+      "evidence_section": "Methods / GTEx processing and model training",
+      "matched_text": "isoTWAS",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/isotwas/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      },
+      "evidence_source_kind": "primary-jats",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703692/ (section: Methods / GTEx processing and model training)",
+      "version_reported": "1.0.0",
+      "version_evidence": {
+        "source": "Reference 47 in the primary article and version-specific software archive",
+        "locator": "https://doi.org/10.5281/zenodo.8322994",
+        "article_cited_concept": "10.5281/zenodo.8322993"
+      },
+      "additional_study_evidence": "https://github.com/bhattacharya-a-bt/isotwas_manu_scripts/blob/c0e9da9da1ac5a26ccccfd5839245c8ab05e2e8c/Real%20Data/Association%20Testing/runAdultNominalAssociations.R"
+    },
+    {
+      "pmcid": "PMC11568758",
+      "doi": "10.1016/j.ajhg.2024.10.001",
+      "tool_id": "cellect",
+      "analysis_role": "Estimate cell-type heritability enrichment with stratified LD-score regression",
+      "use_summary": "CELLECT 1.3.0 used adipose cell-type specificity profiles and GWAS summary statistics for WHRadjBMI, MASLD and type 2 diabetes to estimate cell-type enrichments across three Finnish cohorts.",
+      "implementation_scope_note": "Original CELLECT annotation construction and stratified LD-score regression still require qualification. Table S1 supplies the observed cell-type estimates and standard errors.",
+      "evidence_paragraph_sha256": "26ca585f2df38c3b1a44850bc99969be9ae6ac5d275af9582e4a5081fd5dc2bc",
+      "evidence_paragraph_index": 22,
+      "evidence_section": "Methods / Prioritizing adipose cell types based on enriched heritability of abdominal obesity",
+      "matched_text": "CELLECT",
+      "version_reported_near_name": "1.3.0",
+      "source_role_qualification": {
+        "record": "docs/literature/isotwas/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      },
+      "evidence_source_kind": "primary-jats",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568758/ (section: Methods / Prioritizing adipose cell types based on enriched heritability of abdominal obesity)",
+      "version_reported": "1.3.0",
+      "version_evidence": {
+        "source": "Methods paragraph 22",
+        "locator": "https://github.com/perslab/CELLECT/tree/01fbc33df0be0ea2d2a7ca04f5ce470a6de33931"
+      }
+    },
+    {
+      "pmcid": "PMC11568758",
+      "doi": "10.1016/j.ajhg.2024.10.001",
+      "tool_id": "cellex",
+      "analysis_role": "Estimate gene-expression specificity by adipose cell type",
+      "use_summary": "The authors used CELLEX on annotated subcutaneous-adipose single-nucleus counts from CRYO-Twin, KOBS and RYSA to obtain gene-by-cell-type expression specificity estimates for CELLECT.",
+      "implementation_scope_note": "All three deposits supply counts and CellType labels. The version and precise filtering used for the study are unspecified. The original CELLEX specificity calculation awaits qualification.",
+      "evidence_paragraph_sha256": "26ca585f2df38c3b1a44850bc99969be9ae6ac5d275af9582e4a5081fd5dc2bc",
+      "evidence_paragraph_index": 22,
+      "evidence_section": "Methods / Prioritizing adipose cell types based on enriched heritability of abdominal obesity",
+      "matched_text": "CELLEX",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/isotwas/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      },
+      "evidence_source_kind": "primary-jats",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568758/ (section: Methods / Prioritizing adipose cell types based on enriched heritability of abdominal obesity)",
+      "version_reported": null,
+      "version_evidence": null
+    },
+    {
+      "pmcid": "PMC11568790",
+      "doi": "10.1016/j.ajhg.2024.09.004",
+      "tool_id": "dexseq",
+      "analysis_role": "Test differential isoform usage between Indonesian populations",
+      "use_summary": "The authors applied DEXSeq to transcripts within genes in pairwise population comparisons. Their IST_DEX helper fit a differential-usage model after filtering and abundance adjustment and selected switches by isoform-fraction difference and adjusted P value.",
+      "implementation_scope_note": "The DEXSeq version is unreported. Model fitting remains pending. The deposited switch tables can check selected results, while the original participant inputs require access.",
+      "evidence_paragraph_sha256": "d30dfc56247a8da5cc95a3e940944049dda26897aa2f282c2ffd554e7c8cc2e3",
+      "evidence_paragraph_index": 12,
+      "evidence_section": "Subjects, material, and methods / Isoform switching analyses",
+      "matched_text": "DEXseq",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/isotwas/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      },
+      "evidence_source_kind": "primary-jats",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568790/ (section: Subjects, material, and methods / Isoform switching analyses)",
+      "version_reported": null,
+      "version_evidence": null,
+      "additional_study_evidence": "https://gitlab.svi.edu.au/igr-lab/indo_splicing/-/blob/035c9cf8c55bca4aa09152ff713eb2a54125b7df/scripts/analysis_code/ISA/IsoformSwitchingAnalysis.R"
+    },
+    {
+      "pmcid": "PMC11568790",
+      "doi": "10.1016/j.ajhg.2024.09.004",
+      "tool_id": "suppa2",
+      "analysis_role": "Generate annotated splicing events and compute sample-wise PSI from transcript TPM",
+      "use_summary": "The authors used SUPPA2 to generate events from Ensembl GRCh38 release 110 and calculate percent spliced in from Salmon 1.9.0 transcript TPM. They subsequently adjusted PSI for study covariates with fractional regression and selected events by absolute change and FDR.",
+      "implementation_scope_note": "The released script uses SUPPA 2.3. Event generation and PSI calculation remain pending. The Figshare deposit contains sQTL test results, while the original per-sample analyses refer to study expression inputs.",
+      "evidence_paragraph_sha256": "315ffb53be9913128434d7d0a40e0c2dc86ece12a0463519047cd0fad40ff580",
+      "evidence_paragraph_index": 8,
+      "evidence_section": "Subjects, material, and methods / Differential alternative splicing analysis",
+      "matched_text": "SUPPA2",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/isotwas/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      },
+      "evidence_source_kind": "primary-jats",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568790/ (section: Subjects, material, and methods / Differential alternative splicing analysis)",
+      "version_reported": "2.3",
+      "version_evidence": {
+        "source": "Executable path in the authors' preliminary event script, lines 4 and 7",
+        "locator": "https://gitlab.svi.edu.au/igr-lab/indo_splicing/-/blob/035c9cf8c55bca4aa09152ff713eb2a54125b7df/scripts/analysis_code/Differential_AS/SUPPA2_prelim_run.sh#L4"
+      },
+      "additional_study_evidence": "https://gitlab.svi.edu.au/igr-lab/indo_splicing/-/blob/035c9cf8c55bca4aa09152ff713eb2a54125b7df/scripts/analysis_code/Differential_AS/SUPPA2_prelim_run.sh"
+    },
+    {
+      "pmcid": "PMC11639091",
+      "doi": "10.1016/j.ajhg.2024.10.019",
+      "tool_id": "dupradar",
+      "analysis_role": "Evaluate duplicate reads in bulk human cartilage RNA-seq",
+      "use_summary": "The Methods jointly credit Picard and dupRadar in the optical-duplicate marking step of the RNA-seq workflow. dupRadar uses alignments with duplicate flags to assess duplication as a function of expression. The paper leaves the division of commands unspecified.",
+      "implementation_scope_note": "Original per-gene duplicate counts and expression-dependent QC await qualification. The original RNA-seq inputs are controlled and the technical-covariate workbook omits duplicate-marked alignments.",
+      "evidence_paragraph_sha256": "519f224c8489e92e951812f943dfe4087329c8e8fff25bdb3bc55c6660c2f382",
+      "evidence_paragraph_index": 12,
+      "evidence_section": "Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing",
+      "matched_text": "dupRadar",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/isotwas/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      },
+      "evidence_source_kind": "primary-jats",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11639091/ (section: Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing)",
+      "version_reported": null,
+      "version_evidence": null
+    },
+    {
+      "pmcid": "PMC12461026",
+      "doi": "10.1016/j.ajhg.2025.07.003",
+      "tool_id": "ashr",
+      "analysis_role": "Perform Bayesian shrinkage of conditional enrichment log odds ratios",
+      "use_summary": "The authors supplied conditional Fisher log odds ratios and their maximum-likelihood standard errors to ashr::ash for platelet and Panglao enrichments. Their figure code used the posterior probability of positive enrichment and local false sign rate.",
+      "implementation_scope_note": "The study version is unreported. The released manuscript code names the two input tables, which were absent from the public result ZIP. The fitted ashr model and its posterior probabilities await qualification.",
+      "evidence_paragraph_sha256": "7a50bdbe4645169b138508387860d6679f5aa939a070880e8544f0746766e2ed",
+      "evidence_paragraph_index": 47,
+      "evidence_section": "Methods / UKBB analysis across 137 diverse GWASs / GLEANR factor evaluation / SNP gene mapping and gene set enrichment analysis.",
+      "matched_text": "ashr",
+      "version_reported_near_name": null,
+      "source_role_qualification": {
+        "record": "docs/literature/isotwas/SOURCE-ROLES.json",
+        "attribution": "study methods"
+      },
+      "evidence_source_kind": "primary-jats",
+      "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12461026/ (section: Methods / UKBB analysis across 137 diverse GWASs / GLEANR factor evaluation / SNP gene mapping and gene set enrichment analysis.)",
+      "version_reported": null,
+      "version_evidence": null,
+      "additional_study_evidence": "https://github.com/aomdahl/gleanr_workflow/blob/bbda8297ed2e26d11cbdb71ade1641f3989cbf31/manuscript_analyses/figure_scripts/Fig4EF_S18-S20_platelet_factor_enrichments.Rmd"
     }
   ]
 }
