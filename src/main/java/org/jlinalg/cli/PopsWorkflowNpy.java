@@ -26,6 +26,10 @@ final class PopsWorkflowNpy {
     }
 
     static PopsWorkflowNpy inspect(Path file, int maximumHeaderBytes, long maximumFileBytes) throws IOException {
+        return inspect(file, maximumHeaderBytes, maximumFileBytes, 2);
+    }
+
+    static PopsWorkflowNpy inspect(Path file, int maximumHeaderBytes, long maximumFileBytes, int maximumRank) throws IOException {
         if (!Files.isRegularFile(file, LinkOption.NOFOLLOW_LINKS) || Files.isSymbolicLink(file)) throw new IOException("Regular captured NPY file required: " + file);
         long size = Files.size(file); if (size > maximumFileBytes) throw new IOException("NPY exceeds declared input capacity");
         try (var in = new DataInputStream(new BufferedInputStream(Files.newInputStream(file)))) {
@@ -36,7 +40,7 @@ final class PopsWorkflowNpy {
             if (length < 1 || length > maximumHeaderBytes) throw new IOException("NPY header exceeds declared capacity");
             byte[] raw = in.readNBytes(Math.toIntExact(length)); if (raw.length != length) throw new EOFException("Truncated NPY header");
             String text = new String(raw, major == 3 ? StandardCharsets.UTF_8 : StandardCharsets.ISO_8859_1);
-            Header header = new Header(text); header.parse();
+            Header header = new Header(text, maximumRank); header.parse();
             String dtype = header.dtype;
             if (dtype.length() < 3 || "<>=|".indexOf(dtype.charAt(0)) < 0) throw new IOException("Explicit scalar NPY dtype required");
             char kind = dtype.charAt(1); int units;
@@ -61,6 +65,21 @@ final class PopsWorkflowNpy {
     int dimensions() { return shape.length; }
     int dimension(int index) { return shape[index]; }
     long elements() { return elements; }
+
+    boolean isLittleEndianContiguousFloat32() {
+        return kind == 'f' && bytes == Float.BYTES && order == ByteOrder.LITTLE_ENDIAN && !fortran;
+    }
+
+    FileChannel openContiguousFloat32Payload() throws IOException {
+        if (!isLittleEndianContiguousFloat32()) throw new IOException("Expected a C-order little-endian float32 NPY array: " + file);
+        FileChannel channel = open();
+        try {
+            return channel.position(offset);
+        } catch (IOException e) {
+            channel.close();
+            throw e;
+        }
+    }
 
     double[] vector() throws IOException {
         numeric(); if (shape.length > 1 || elements > Integer.MAX_VALUE) throw new IOException("Bounded NPY vector required");
@@ -142,7 +161,8 @@ final class PopsWorkflowNpy {
 
     private static final class Header {
         final String text; int position; String dtype; int[] shape; boolean fortran;
-        Header(String text) { this.text = text; }
+        private final int maximumRank;
+        Header(String text, int maximumRank) { this.text = text; this.maximumRank = maximumRank; }
         void parse() throws IOException {
             take('{'); Set<String> keys = new HashSet<>();
             while (peek() != '}') {
@@ -156,7 +176,7 @@ final class PopsWorkflowNpy {
                             int start = position; while (position < text.length() && Character.isDigit(text.charAt(position))) position++;
                             try { if (start == position) throw new NumberFormatException(); dimensions.add(Integer.parseInt(text.substring(start, position))); }
                             catch (NumberFormatException e) { throw new IOException("Bounded nonnegative NPY dimensions required", e); }
-                            if (dimensions.size() > 2) throw new IOException("Scalar, vector or two-dimensional NPY required");
+                            if (dimensions.size() > maximumRank) throw new IOException("NPY rank exceeds the supported maximum " + maximumRank);
                             if (peek() != ',') break; take(','); comma = true;
                         }
                         take(')'); if (dimensions.size() == 1 && !comma) throw new IOException("One-dimensional NPY shape must be a tuple with a comma");

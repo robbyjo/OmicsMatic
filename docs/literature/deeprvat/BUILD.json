@@ -1,0 +1,71 @@
+{
+  "jar_sha256": "b145e320cd01d23608ec51bb885be31c2f075cff2e02f3f3eebd98b073b30df5",
+  "jar_bytes": 248788094,
+  "build": "Local offline Gradle test and executableJar, Java 21",
+  "targeted_tests_passed": {
+    "org.jlinalg.cli.DeepRvatCliTest": 6,
+    "org.jlinalg.cli.DeepRvatNativeTest": 6,
+    "org.jlinalg.cli.PopsWorkflowNpyTest": 134
+  },
+  "skipped": 0,
+  "jar_classes_byte_compared": [
+    "DeepRvatCli",
+    "DeepRvatCli$Unavailable",
+    "DeepRvatNativeCli",
+    "DeepRvatNativeModel",
+    "DeepRvatNativeModel$Layer",
+    "DeepRvatNativeModel$Workspace",
+    "JLinAlgCli",
+    "PopsWorkflowNpy",
+    "PopsWorkflowNpy$Header"
+  ],
+  "bridge_sha256": "a70cbb10da1124066f93392db4b93eeca004e26b44ca43f8aeb9c5d78f8eca35",
+  "source_sha256_lf": {
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "7f2e18ae119615003411086250824a3a1e1628c1f2c0bc1cbf707e6e26eb411e",
+    "src/main/java/org/jlinalg/cli/PopsWorkflowNpy.java": "bb207c201f66af01379bb3af491174cb281061fbe4fc6640d3f5b32117831600",
+    "src/main/java/org/jlinalg/cli/DeepRvatCli.java": "33eabb965a06752ebccf3deaad6308fb2ad7272ded44d6f900349ac2d92c6b63",
+    "src/main/java/org/jlinalg/cli/DeepRvatNativeCli.java": "f6071e13e9d96039598e3eb025fea42ab3d829f19fb36f5cf2c17191aef9e2d9",
+    "src/main/java/org/jlinalg/cli/DeepRvatNativeModel.java": "00d4bb55b083ce9c162f6dcd047cc852037eb738cedd9a32732c1a2e7099eff0",
+    "src/test/java/org/jlinalg/cli/DeepRvatCliTest.java": "df2f11528de695fb0add7ce5a808d6d234fcfbddc38dc2b7960ffc093f7f87d9",
+    "src/test/java/org/jlinalg/cli/DeepRvatNativeTest.java": "9c76669c5f8911c54414df502d232de1ab4aaf562daf77030c3cb2a908a6238d",
+    "src/test/java/org/jlinalg/cli/PopsWorkflowNpyTest.java": "ae850e385824c3ed0ad9b965f08dde68eef91c653d782c9793cac0553854f76c",
+    "src/main/resources/org/jlinalg/omics/deeprvat/score.py": "a70cbb10da1124066f93392db4b93eeca004e26b44ca43f8aeb9c5d78f8eca35"
+  },
+  "help_commands": [
+    "prepare",
+    "score",
+    "score-native"
+  ],
+  "recovery_controls": {
+    "score-missing-input": {
+      "exit": 3,
+      "warning_report_and_terminal": true,
+      "no_scientific_result": true
+    },
+    "score-missing-runtime": {
+      "exit": 3,
+      "warning_report_and_terminal": true,
+      "no_scientific_result": true
+    },
+    "prepare-missing-runtime": {
+      "exit": 3,
+      "warning_report_and_terminal": true,
+      "no_scientific_result": true
+    },
+    "score-invalid-grouping": {
+      "exit": 2,
+      "warning_report_and_terminal": true,
+      "no_scientific_result": true
+    },
+    "score-invalid-maf": {
+      "exit": 2,
+      "warning_report_and_terminal": true,
+      "no_scientific_result": true
+    },
+    "native-missing-model-or-bundle": {
+      "exit": 3,
+      "warning_report_and_terminal": true,
+      "no_scientific_result": true
+    }
+  }
+}
