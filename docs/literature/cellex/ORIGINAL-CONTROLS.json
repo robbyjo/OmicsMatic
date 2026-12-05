@@ -1,0 +1,627 @@
+{
+  "upstream_commit": "5b41b0505c734da42dc1b694b4f8aa46712ac9a8",
+  "archive_sha256": "6a504f394119cc295b351e6f199b758938c58223e9d2b62b3a418ffb79f7e012",
+  "input_genes": 27998,
+  "input_cells": 1099,
+  "annotated_types": 3,
+  "layouts": {
+    "float32": {
+      "data": {
+        "dtype": "float32",
+        "shape": [
+          7410,
+          1099
+        ],
+        "strides": [
+          4,
+          29640
+        ],
+        "F_contiguous": true
+      },
+      "mean": {
+        "dtype": "float32",
+        "shape": [
+          7410,
+          3
+        ],
+        "strides": [
+          4,
+          29640
+        ],
+        "F_contiguous": true
+      },
+      "mean_null": {
+        "dtype": "float32",
+        "shape": [
+          7410,
+          3
+        ],
+        "strides": [
+          4,
+          29640
+        ],
+        "F_contiguous": true
+      },
+      "variance": {
+        "dtype": "float32",
+        "shape": [
+          7410,
+          3
+        ],
+        "strides": [
+          4,
+          29640
+        ],
+        "F_contiguous": true
+      },
+      "n_nonzero": {
+        "dtype": "int64",
+        "shape": [
+          7410,
+          3
+        ],
+        "strides": [
+          8,
+          59280
+        ],
+        "F_contiguous": true
+      }
+    },
+    "float64": {
+      "data": {
+        "dtype": "float64",
+        "shape": [
+          7410,
+          1099
+        ],
+        "strides": [
+          8,
+          59280
+        ],
+        "F_contiguous": true
+      },
+      "mean": {
+        "dtype": "float64",
+        "shape": [
+          7410,
+          3
+        ],
+        "strides": [
+          8,
+          59280
+        ],
+        "F_contiguous": true
+      },
+      "mean_null": {
+        "dtype": "float64",
+        "shape": [
+          7410,
+          3
+        ],
+        "strides": [
+          8,
+          59280
+        ],
+        "F_contiguous": true
+      },
+      "variance": {
+        "dtype": "float64",
+        "shape": [
+          7410,
+          3
+        ],
+        "strides": [
+          8,
+          59280
+        ],
+        "F_contiguous": true
+      },
+      "n_nonzero": {
+        "dtype": "int64",
+        "shape": [
+          7410,
+          3
+        ],
+        "strides": [
+          8,
+          59280
+        ],
+        "F_contiguous": true
+      }
+    }
+  },
+  "released_float64_comparison": {
+    "det.esw": {
+      "cells": 22230,
+      "nonfinite": 0,
+      "different_finite": 16739,
+      "maximum_absolute_error": 1.5631940186722204e-13,
+      "outside_rtol1e_10_atol1e_12": 0
+    },
+    "det.esw_null": {
+      "cells": 22230,
+      "nonfinite": 0,
+      "different_finite": 17759,
+      "maximum_absolute_error": 2.4158453015843406e-13,
+      "outside_rtol1e_10_atol1e_12": 0
+    },
+    "det.pvals": {
+      "cells": 22230,
+      "nonfinite": 0,
+      "different_finite": 11065,
+      "maximum_absolute_error": 1.1102230246251565e-16,
+      "outside_rtol1e_10_atol1e_12": 0
+    },
+    "det.esw_s": {
+      "cells": 22230,
+      "nonfinite": 0,
+      "different_finite": 2858,
+      "maximum_absolute_error": 1.1102230246251565e-16,
+      "outside_rtol1e_10_atol1e_12": 0
+    },
+    "ep.esw": {
+      "cells": 22230,
+      "nonfinite": 0,
+      "different_finite": 14780,
+      "maximum_absolute_error": 5.551115123125783e-16,
+      "outside_rtol1e_10_atol1e_12": 0
+    },
+    "ep.esw_null": {
+      "cells": 22230,
+      "nonfinite": 0,
+      "different_finite": 14914,
+      "maximum_absolute_error": 4.996003610813204e-16,
+      "outside_rtol1e_10_atol1e_12": 0
+    },
+    "ep.pvals": {
+      "cells": 22230,
+      "nonfinite": 0,
+      "different_finite": 14928,
+      "maximum_absolute_error": 1.1102230246251565e-16,
+      "outside_rtol1e_10_atol1e_12": 0
+    },
+    "ep.esw_s": {
+      "cells": 22230,
+      "nonfinite": 0,
+      "different_finite": 2278,
+      "maximum_absolute_error": 1.1102230246251565e-16,
+      "outside_rtol1e_10_atol1e_12": 0
+    },
+    "ges.esw": {
+      "cells": 22230,
+      "nonfinite": 0,
+      "different_finite": 16030,
+      "maximum_absolute_error": 1.6733659091314055e+102,
+      "outside_rtol1e_10_atol1e_12": 291,
+      "outside_tolerance_with_zero_expressing_cells_in_other_types": 291
+    },
+    "ges.esw_null": {
+      "cells": 22230,
+      "nonfinite": 0,
+      "different_finite": 14090,
+      "maximum_absolute_error": 2.3684011063616256e+98,
+      "outside_rtol1e_10_atol1e_12": 3,
+      "outside_tolerance_with_zero_expressing_cells_in_other_types": 3
+    },
+    "ges.pvals": {
+      "cells": 22230,
+      "nonfinite": 0,
+      "different_finite": 17975,
+      "maximum_absolute_error": 0.9998650654432601,
+      "outside_rtol1e_10_atol1e_12": 209
+    },
+    "ges.esw_s": {
+      "cells": 22230,
+      "nonfinite": 0,
+      "different_finite": 8212,
+      "maximum_absolute_error": 1.0,
+      "outside_rtol1e_10_atol1e_12": 8212
+    },
+    "nsi.esw": {
+      "cells": 22230,
+      "nonfinite": 0,
+      "different_finite": 5035,
+      "maximum_absolute_error": 1.1102230246251565e-16,
+      "outside_rtol1e_10_atol1e_12": 0
+    },
+    "nsi.esw_null": {
+      "cells": 22230,
+      "nonfinite": 0,
+      "different_finite": 6653,
+      "maximum_absolute_error": 1.1102230246251565e-16,
+      "outside_rtol1e_10_atol1e_12": 0
+    },
+    "nsi.pvals": {
+      "cells": 22230,
+      "nonfinite": 0,
+      "different_finite": 9597,
+      "maximum_absolute_error": 1.1102230246251565e-16,
+      "outside_rtol1e_10_atol1e_12": 0
+    },
+    "nsi.esw_s": {
+      "cells": 22230,
+      "nonfinite": 0,
+      "different_finite": 477,
+      "maximum_absolute_error": 1.1102230246251565e-16,
+      "outside_rtol1e_10_atol1e_12": 0
+    },
+    "esmu": {
+      "cells": 22230,
+      "nonfinite": 0,
+      "different_finite": 8709,
+      "maximum_absolute_error": 0.2500000000000001,
+      "outside_rtol1e_10_atol1e_12": 8212
+    },
+    "essd": {
+      "cells": 22230,
+      "nonfinite": 0,
+      "different_finite": 8658,
+      "maximum_absolute_error": 0.41747775888037,
+      "outside_rtol1e_10_atol1e_12": 8212
+    }
+  },
+  "status": "passed",
+  "wheel_sha256": "d3f7d920c038e547b07e25e524e64f14541178a5699b5da43f6cd76d253bf3da",
+  "source": "https://github.com/perslab/CELLEX/tree/5b41b0505c734da42dc1b694b4f8aa46712ac9a8/tests",
+  "bridge_sha256": "6a63b0dbc39d809d39da9e1a8ba0e5bced4971b96784c4b0db85d245b8d164de",
+  "replay_sha256": "63ff09fa414a06ca777175cb7bea083ec64a7b532a84e9604e49f10f1b556f6f",
+  "package_versions": {
+    "cellex": "1.2.2",
+    "numpy": "1.23.5",
+    "scipy": "1.10.1",
+    "pandas": "1.5.3",
+    "h5py": "3.9.0",
+    "plotnine": "0.10.1",
+    "loompy": "3.0.8"
+  },
+  "python": "3.10.22",
+  "direct_vs_bridge": {
+    "float32": {
+      "det.esw": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "det.esw_null": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "det.pvals": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "det.esw_s": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "ep.esw": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "ep.esw_null": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "ep.pvals": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "ep.esw_s": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "ges.esw": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "ges.esw_null": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "ges.pvals": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "ges.esw_s": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "nsi.esw": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "nsi.esw_null": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "nsi.pvals": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "nsi.esw_s": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "esmu": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "essd": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      }
+    },
+    "float64": {
+      "det.esw": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "det.esw_null": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "det.pvals": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "det.esw_s": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "ep.esw": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "ep.esw_null": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "ep.pvals": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "ep.esw_s": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "ges.esw": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "ges.esw_null": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "ges.pvals": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "ges.esw_s": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "nsi.esw": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "nsi.esw_null": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "nsi.pvals": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "nsi.esw_s": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "esmu": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "essd": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      }
+    }
+  },
+  "direct_vs_summary_export": {
+    "float32": {
+      "mean.tsv.gz": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "mean_null.tsv.gz": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "n_cells_per_anno.tsv.gz": {
+        "cells": 3,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "n_cells_per_anno_null.tsv.gz": {
+        "cells": 3,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "n_nonzero.tsv.gz": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "n_nonzero_null.tsv.gz": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "overall_mean.tsv.gz": {
+        "cells": 7410,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "overall_nonzero.tsv.gz": {
+        "cells": 7410,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "variance.tsv.gz": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "variance_null.tsv.gz": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      }
+    },
+    "float64": {
+      "mean.tsv.gz": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "mean_null.tsv.gz": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "n_cells_per_anno.tsv.gz": {
+        "cells": 3,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "n_cells_per_anno_null.tsv.gz": {
+        "cells": 3,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "n_nonzero.tsv.gz": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "n_nonzero_null.tsv.gz": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "overall_mean.tsv.gz": {
+        "cells": 7410,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "overall_nonzero.tsv.gz": {
+        "cells": 7410,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "variance.tsv.gz": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      },
+      "variance_null.tsv.gz": {
+        "cells": 22230,
+        "nonfinite": 0,
+        "different_finite": 0,
+        "maximum_absolute_error": 0.0
+      }
+    }
+  },
+  "scope": "Released 27,998-gene, 1,099-cell mouse-brain control with default preprocessing and all four specificity metrics; upstream frozen reference uses float64."
+}

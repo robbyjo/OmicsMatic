@@ -1,0 +1,79 @@
+{
+  "status": "passed",
+  "tool": "CELLEX",
+  "release": "1.2.2",
+  "source_commit": "5b41b0505c734da42dc1b694b4f8aa46712ac9a8",
+  "original_runtime": {
+    "numpy": "1.23.5",
+    "scipy": "1.10.1",
+    "pandas": "1.5.3"
+  },
+  "input": "Authors’ Zeisel mouse-brain benchmark. The native estimator layer received observed and permuted grouped means, sample variances, detected-cell counts, cell-type sizes, overall means and total detected-cell counts exported by the original runtime.",
+  "upstream": "https://github.com/perslab/CELLEX/tree/5b41b0505c734da42dc1b694b4f8aa46712ac9a8/tests/_benchmark",
+  "scope": "Original summaries to all 18 native estimate, null, empirical-P, ES*, ESmu and ESsd matrices. Input preprocessing and matrix parsing are evaluated separately.",
+  "comparison": "Fresh outputs of the unmodified released functions, with numeric equality and matching nonfinite locations required. The historical benchmark files are a separate comparison.",
+  "cases": {
+    "float32": {
+      "retained_genes": 7410,
+      "cell_types": 3,
+      "original_cells": 1099,
+      "tables": [
+        "det.esw",
+        "det.esw_null",
+        "det.pvals",
+        "det.esw_s",
+        "ep.esw",
+        "ep.esw_null",
+        "ep.pvals",
+        "ep.esw_s",
+        "ges.esw",
+        "ges.esw_null",
+        "ges.pvals",
+        "ges.esw_s",
+        "nsi.esw",
+        "nsi.esw_null",
+        "nsi.pvals",
+        "nsi.esw_s",
+        "esmu",
+        "essd"
+      ],
+      "values_compared": 400140,
+      "unequal_numeric_values": 0,
+      "nonfinite_mismatches": 0
+    },
+    "float64": {
+      "retained_genes": 7410,
+      "cell_types": 3,
+      "original_cells": 1099,
+      "tables": [
+        "det.esw",
+        "det.esw_null",
+        "det.pvals",
+        "det.esw_s",
+        "ep.esw",
+        "ep.esw_null",
+        "ep.pvals",
+        "ep.esw_s",
+        "ges.esw",
+        "ges.esw_null",
+        "ges.pvals",
+        "ges.esw_s",
+        "nsi.esw",
+        "nsi.esw_null",
+        "nsi.pvals",
+        "nsi.esw_s",
+        "esmu",
+        "essd"
+      ],
+      "values_compared": 400140,
+      "unequal_numeric_values": 0,
+      "nonfinite_mismatches": 0
+    }
+  },
+  "source_sha256_lf": {
+    "src/main/java/org/jlinalg/omics/CellexStatistics.java": "a85603d877bceade75b41f4a02966620e369c3638e96011a60be1658a47a1996",
+    "src/test/java/org/jlinalg/omics/CellexStatisticsProbe.java": "263c499aa480acf2733143f17fd7ae384b4d5f9af7c7afcbb1098495e0b5502f",
+    "src/main/java/org/jlinalg/enrichment/PyScenicAucell.java": "49e8d25c368eba9b0afd3912d28dd1e67492935d87516d7113e49a164151dca9"
+  },
+  "reproduction": "java -cp <compiled main and test classes> org.jlinalg.omics.CellexStatisticsProbe <original estimator tables and summary/ directory> <float32|float64>"
+}

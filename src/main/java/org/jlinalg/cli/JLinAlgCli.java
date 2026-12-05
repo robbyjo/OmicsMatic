@@ -954,6 +954,8 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar rseqc --help
               java -jar omicsmatic-<version>.jar pybigwig --help
               java -jar omicsmatic-<version>.jar cellex specificity --help
+              java -jar omicsmatic-<version>.jar cellex prepare --help
+              java -jar omicsmatic-<version>.jar cellex score --help
               java -jar omicsmatic-<version>.jar isotwas burden --help
               java -jar omicsmatic-<version>.jar isotwas stagewise --help
               java -jar omicsmatic-<version>.jar igraph --help

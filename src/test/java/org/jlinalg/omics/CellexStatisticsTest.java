@@ -8,6 +8,45 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 class CellexStatisticsTest {
+    @Test void contiguousSumsUseThePinnedNumpyBufferAtBothPrecisions() {
+        int[] lengths = {8192, 8193, 8291, 19371};
+        double[] expectedFloat32 = {0x1.9be994p41, 0x1.9be994p41, 0x1.a0647ep41, 0x1.e7b25cp42};
+        double[] expectedFloat64 = {0x1.9be99387e389fp41, 0x1.9be99387e3f6fp41,
+                                    0x1.a0647cc1b658ep41, 0x1.e7b25b64c57dep42};
+        // Reference values from NumPy 1.23.5 sum(ldexp(1 + (i*19 % 37)/37, i*17 % 59 - 25)).
+        for (int i = 0; i < lengths.length; i++) {
+            double[] fp32 = new double[lengths[i]], fp64 = new double[lengths[i]];
+            for (int j = 0; j < fp64.length; j++) {
+                fp64[j] = Math.scalb(1 + (j * 19 % 37) / 37.0, j * 17 % 59 - 25);
+                fp32[j] = (float) fp64[j];
+            }
+            assertEquals(expectedFloat32[i], CellexStatistics.numpySum(fp32, true));
+            assertEquals(expectedFloat64[i], CellexStatistics.numpySum(fp64, false));
+        }
+    }
+
+    @Test void expressionProportionScalesEachLongFloat32ColumnInIndependentBuffers() {
+        int genes = 8291;
+        double[][] mean = new double[genes][2], variance = new double[genes][2];
+        int[][] nonzero = new int[genes][2];
+        double[] overall = new double[genes];
+        int[] totals = new int[genes];
+        for (int g = 0; g < genes; g++) {
+            for (int t = 0; t < 2; t++) {
+                mean[g][t] = (float) Math.scalb(1 + ((g * 19 + t) % 37) / 37.0, (g * 17 + 3 * t) % 59 - 25);
+                variance[g][t] = 1;
+                nonzero[g][t] = 2;
+            }
+            overall[g] = (float) ((mean[g][0] + mean[g][1]) / 2);
+            totals[g] = 4;
+        }
+        var source = new CellexStatistics.Summary(mean, variance, nonzero, new int[]{2, 2});
+        double[][] ep = CellexStatistics.compute(source, source, overall, totals, true).get("ep.esw");
+        // Original CELLEX _ep on the same Fortran-contiguous NumPy float32 dataframe.
+        assertArrayEquals(new double[]{0x1.1e4a64p-27, 0x1.2535p-24}, ep[0]);
+        assertEquals(0x1.aadeaap-10, ep[1][0]);
+    }
+
     @Test void singleNumpyPermutationUsesTheCellOrderAndLeavesInputAlone() {
         int[] labels = {0,1,2,3,4,5,6,7,8,9,10,11};
         assertArrayEquals(new int[]{2,3,4,10,1,6,0,7,11,9,8,5}, CellexStatistics.permuteLabels(labels));

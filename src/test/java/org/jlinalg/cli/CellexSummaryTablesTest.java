@@ -18,14 +18,12 @@ class CellexSummaryTablesTest {
     private static final String ONE = "\"gene\"\"1\"";
     private static final String TWO = "gene 2";
 
-    @Test void readsAllOriginalShapesAndPreservesQuotedAxesAndUnknownExclusionCounts() throws Exception {
+    @Test void readsAllOriginalShapesAndPreservesQuotedAxes() throws Exception {
         fixture();
         var result = CellexSummaryTables.compute(dir,false);
         assertEquals(List.of("gene\"1",TWO),result.genes());
         assertEquals(List.of("A","B\"type"),result.types());
         assertEquals(18,result.tables().size());
-        assertEquals(-1,result.unexpressed());
-        assertEquals(-1,result.anovaExcluded());
         assertEquals(2.0,result.tables().get("ges.esw")[0][0],1e-15);
     }
 

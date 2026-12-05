@@ -12,6 +12,7 @@ import org.jlinalg.enrichment.PyScenicAucell;
 public final class CellexStatistics {
     private static final List<String> METHODS = List.of("det", "ep", "ges", "nsi");
     private static final double TOLERANCE = Math.sqrt(Math.ulp(1.0));
+    private static final int NUMPY_REDUCTION_BUFFER = 8192;
 
     private CellexStatistics() {}
 
@@ -263,9 +264,15 @@ public final class CellexStatistics {
         return f32 ? (float) value : value;
     }
 
-    /** NumPy's contiguous floating-point reduction: eight lanes, recursive blocks and a short tail. */
+    /** NumPy 1.23.5 buffers 8,192 contiguous elements and pairwise-reduces each buffer. */
     public static double numpySum(double[] values, boolean float32) {
-        return pairwise(values, 0, values.length, float32);
+        double sum = 0;
+        for (int offset = 0; offset < values.length;) {
+            int count = Math.min(NUMPY_REDUCTION_BUFFER, values.length - offset);
+            sum = dtype(sum + pairwise(values, offset, count, float32), float32);
+            offset += count;
+        }
+        return sum;
     }
 
     private static double pairwise(double[] values, int offset, int n, boolean f32) {

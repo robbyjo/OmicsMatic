@@ -3,69 +3,96 @@ package org.jlinalg.cli;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.zip.GZIPInputStream;
+import java.util.zip.GZIPOutputStream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import static org.junit.jupiter.api.Assertions.*;
 
 class CellexCliTest {
     @TempDir Path dir;
-    private final String integerCounts = "%%MatrixMarket matrix coordinate integer general\n3 4 5\n1 1 2\n1 1 1\n2 3 1\n1 2 4\n2 4 3\n";
-    private int run(String counts,String destination,String... options) throws Exception {
-        Path matrix = dir.resolve("counts"), genes = dir.resolve("genes"), cells = dir.resolve("cells");
-        Files.writeString(matrix,counts);
-        Files.writeString(genes,"gene_id\nA\nB\nzero\n");
-        Files.writeString(cells,"cell_id\tcell_type\nc1\tZ\nc2\tZ\nc3\tA\nc4\tA\n");
-        var args = new ArrayList<>(List.of("specificity","--counts",matrix.toString(),"--genes",genes.toString(),"--cells",cells.toString(),
-                "--out",dir.resolve(destination).toString()));
-        args.addAll(List.of(options));
-        try (var stream = new PrintStream(new ByteArrayOutputStream())) {
-            return CellexCli.run(args.toArray(String[]::new),stream,stream);
+
+    private int run(String... args) {
+        try (var text = new PrintStream(new ByteArrayOutputStream())) {
+            return CellexCli.run(args,text,text);
         }
     }
 
-    private String table(String destination,String key) throws Exception {
-        try (var input = new GZIPInputStream(Files.newInputStream(dir.resolve(destination+"/"+key+".tsv.gz")))) {
-            return new String(input.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);
+    private void write(String name,String content) throws Exception {
+        try (var out = new GZIPOutputStream(Files.newOutputStream(dir.resolve(name+".tsv.gz")))) {
+            out.write(content.getBytes(StandardCharsets.UTF_8));
         }
     }
 
-    @Test void matrixOrientationImplicitZerosAndCoordinateSums() throws Exception {
-        assertEquals(0,run(integerCounts,"split","--engine","native","--anova","false"));
-        String compact = integerCounts.replace("3 4 5","3 4 4").replace("1 1 2\n1 1 1","1 1 3");
-        assertEquals(0,run(compact,"joined","--engine","native","--anova","false"));
-        try (var files = Files.list(dir.resolve("split"))) {
-            var tables = files.filter(p->p.toString().endsWith(".tsv.gz")).toList();
-            assertEquals(18,tables.size());
-            for (Path path : tables) {
-                String file = path.getFileName().toString();
-                assertEquals(-1,Files.mismatch(path,dir.resolve("joined").resolve(file)));
-            }
+    private void summaries() throws Exception {
+        for (String suffix : List.of("","_null")) {
+            write("mean"+suffix,"gene_id\tA\tB\n\"G\"\"1\"\t2\t1\nG2\t0\t2\n");
+            write("variance"+suffix,"gene_id\tA\tB\n\"G\"\"1\"\t1\t2\nG2\t0\t0\n");
+            write("n_nonzero"+suffix,"gene_id\tA\tB\n\"G\"\"1\"\t2\t2\nG2\t0\t2\n");
+            write("n_cells_per_anno"+suffix,"cell_type\tcount\nA\t2\nB\t2\n");
         }
-        String weights = table("split","ep.esw");
-        assertTrue(weights.startsWith("gene_id\tA\tZ\nA\t0.0\t1.0\nB\t1.0\t0.0\n"),weights);
+        write("overall_mean","gene_id\tmean\n\"G\"\"1\"\t1.5\nG2\t1\n");
+        write("overall_nonzero","gene_id\tnonzero\n\"G\"\"1\"\t4\nG2\t2\n");
     }
 
-    @Test void realCountsAndDtypeSurviveThePublicEntryPoint() throws Exception {
-        String real = integerCounts.replace("coordinate integer","coordinate real").replace("1 1 2","1 1 2.75");
-        assertEquals(0,run(real,"fraction","--engine","native","--anova","false","--dtype","float64"));
-        assertTrue(Files.readString(dir.resolve("fraction/manifest.yaml")).contains("float64"));
-        assertEquals(3,table("fraction","esmu").lines().count());
+    @Test void pureJavaScoresAllTablesAndInheritsPrecision() throws Exception {
+        summaries();
+        Files.writeString(dir.resolve("run.json"),"{\"version\":\"1.2.2\",\"mode\":\"summaries\",\"dtype\":\"float64\"}");
+        Path output = dir.resolve("scores");
+        assertEquals(0,run("score","--summaries",dir.toString(),"--out",output.toString()));
+        try (var files = Files.list(output)) {
+            assertEquals(18,files.filter(p->p.toString().endsWith(".tsv.gz")).count());
+        }
+        try (var input = new GZIPInputStream(Files.newInputStream(output.resolve("esmu.tsv.gz")))) {
+            String table = new String(input.readAllBytes(),StandardCharsets.UTF_8);
+            assertTrue(table.startsWith("gene_id\tA\tB\n\"G\"\"1\"\t"));
+        }
+        assertTrue(Files.readString(output.resolve("manifest.yaml")).contains("float64"));
     }
 
-    @Test void missingPythonSkipsAndNamesRecoveryAction() throws Exception {
-        assertEquals(3,run(integerCounts,"skip","--python",dir.resolve("unavailable-python").toString()));
-        assertTrue(Files.readString(dir.resolve("skip/WARNINGS.md")).contains("CELLEX_PYTHON"));
-        assertFalse(Files.exists(dir.resolve("skip/esmu.tsv.gz")));
+    @Test void preparedDtypeConflictLeavesDiagnostics() throws Exception {
+        summaries();
+        Files.writeString(dir.resolve("run.json"),"{\"version\":\"1.2.2\",\"mode\":\"summaries\",\"dtype\":\"float32\"}");
+        Path output = dir.resolve("failed");
+        assertEquals(2,run("score","--summaries",dir.toString(),"--dtype","float64","--out",output.toString()));
+        assertFalse(Files.exists(output.resolve("esmu.tsv.gz")));
+        assertTrue(Files.readString(output.resolve("WARNINGS.md")).contains("float32"));
     }
 
-    @Test void invalidMatrixDoesNotPublishPartialTables() throws Exception {
-        assertEquals(2,run(integerCounts.replace("2 4 3","2 5 3"),"bad","--engine","native"));
-        assertTrue(Files.readString(dir.resolve("bad/WARNINGS.md")).contains("coordinate"));
-        assertFalse(Files.exists(dir.resolve("bad/esmu.tsv.gz")));
+    @Test void absentSummaryColumnIsNotReplacedWithZero() throws Exception {
+        summaries();
+        Files.delete(dir.resolve("variance_null.tsv.gz"));
+        Path output = dir.resolve("skipped");
+        assertEquals(3,run("score","--summaries",dir.toString(),"--dtype","float32","--out",output.toString()));
+        assertFalse(Files.exists(output.resolve("esmu.tsv.gz")));
+        assertTrue(Files.readString(output.resolve("WARNINGS.md")).contains("variance_null.tsv.gz"));
+    }
+
+    @Test void rejectsFilesThatDifferFromThePreparedManifest() throws Exception {
+        summaries();
+        Files.writeString(dir.resolve("run.json"),"{\"version\":\"1.2.2\",\"mode\":\"summaries\",\"dtype\":\"float32\"}");
+        Files.writeString(dir.resolve("manifest.yaml"),"operation: cellex-prepare\nanalysis_status: completed\noutput_sha256: {}\n");
+        Path output = dir.resolve("changed");
+        assertEquals(2,run("score","--summaries",dir.toString(),"--out",output.toString()));
+        assertTrue(Files.readString(output.resolve("WARNINGS.md")).contains("SHA-256"));
+        assertFalse(Files.exists(output.resolve("esmu.tsv.gz")));
+    }
+
+    @Test void missingOriginalRuntimeGivesRecoveryAction() throws Exception {
+        Path matrix = dir.resolve("matrix.mtx"), genes = dir.resolve("genes.tsv"), cells = dir.resolve("cells.tsv");
+        Files.writeString(matrix,"%%MatrixMarket matrix coordinate integer general\n1 2 2\n1 1 2\n1 2 1\n");
+        Files.writeString(genes,"gene_id\nA\n");Files.writeString(cells,"cell_id\tcell_type\nc1\tW\nc2\tZ\n");
+        for (String op : List.of("specificity","prepare")) {
+            Path out = dir.resolve(op);
+            assertEquals(3,run(op,"--counts",matrix.toString(),"--genes",genes.toString(),"--cells",cells.toString(),
+                    "--python",dir.resolve("absent-python").toString(),"--out",out.toString()));
+            assertTrue(Files.readString(out.resolve("WARNINGS.md")).contains("CELLEX_PYTHON"));
+            assertFalse(Files.exists(out.resolve("esmu.tsv.gz")));
+            assertFalse(Files.exists(out.resolve("mean.tsv.gz")));
+        }
     }
 }

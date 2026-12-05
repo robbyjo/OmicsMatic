@@ -21,7 +21,9 @@ final class CellexSummaryTables {
 
     private record Table(List<String> ids, List<String> columns, double[][] data) {}
 
-    static CellexExpression.Results compute(Path summaryDirectory, boolean float32) throws IOException {
+    record Results(List<String> genes,List<String> types,java.util.Map<String,double[][]> tables) {}
+
+    static Results compute(Path summaryDirectory, boolean float32) throws IOException {
         Table base = read(summaryDirectory, "mean", "gene_id", null, null, false);
         if (base.ids.isEmpty() || base.columns.size() < 2) {
             throw new IOException("The CELLEX summaries require retained genes and at least two cell types");
@@ -33,7 +35,7 @@ final class CellexSummaryTables {
         double[] geneMeans = Arrays.stream(overall.data).mapToDouble(row -> row[0]).toArray();
         int[] detectedCells = integerColumn(detected);
         var results = CellexStatistics.compute(observed, shuffled, geneMeans, detectedCells, float32);
-        return new CellexExpression.Results(base.ids, base.columns, results, -1, -1);
+        return new Results(base.ids, base.columns, results);
     }
 
     private static CellexStatistics.Summary grouped(Path dir, Table base, String suffix) throws IOException {
