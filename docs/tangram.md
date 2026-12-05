@@ -40,3 +40,5 @@ java -jar omicsmatic.jar tangram project-cell-annotations --mapping section-map/
 ```
 
 This operation projects an existing mapping onto spatial locations in Java. Consult `tangram project-cell-annotations --help` for its supported H5AD encodings and optional threshold.
+
+The public facial atlas comparison covers the periocular and anterior Visium sections and reports differences between the available references and the author notebooks. [Section results and replay](literature/tangram/P094.md)
