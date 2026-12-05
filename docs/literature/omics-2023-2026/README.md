@@ -1,3 +1,17 @@
+# Original Gviz and GenomicInteractions locus plotting
+
+250 papers · 571 named tools · 295 validated families (69 native, 226 upstream) · 2,964 of 2,964 uses reviewed · 255 missing labels.
+
+Render ordered supplied genomic tracks in original Gviz 1.38.4 or 1.46.1, including gene models, annotations, signals, heatmaps, intervals and supported alignment profiles. Construct and render scored cis interaction tracks with GenomicInteractions 1.36.0 using P153's score ordering, strand-aware anchors, FDR-field width transform and original colors.
+
+**Warnings and required actions**
+
+Supply assembly-matched one-based coordinates and a matching original R library. P153's complete historical signals, P175's historical plotting script and P227 Figure 5D's participant FusionInspector files are separate prerequisites. P175 Tables S7 and S8 disagree at the focal chromosome 2 coordinate.
+
+[Command and comparison results](../../literature/gviz/STUDIES.md)
+
+---
+
 # mosdepth coverage for three study editions
 
 250 papers · 568 named tools · 293 validated families (69 native, 224 upstream) · 2,961 of 2,961 uses reviewed · 254 missing labels.

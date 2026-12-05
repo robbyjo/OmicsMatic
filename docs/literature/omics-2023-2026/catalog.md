@@ -1,3 +1,17 @@
+# Original Gviz and GenomicInteractions locus plotting
+
+250 papers · 571 named tools · 295 validated families (69 native, 226 upstream) · 2,964 of 2,964 uses reviewed · 255 missing labels.
+
+Render ordered supplied genomic tracks in original Gviz 1.38.4 or 1.46.1, including gene models, annotations, signals, heatmaps, intervals and supported alignment profiles. Construct and render scored cis interaction tracks with GenomicInteractions 1.36.0 using P153's score ordering, strand-aware anchors, FDR-field width transform and original colors.
+
+**Warnings and required actions**
+
+Supply assembly-matched one-based coordinates and a matching original R library. P153's complete historical signals, P175's historical plotting script and P227 Figure 5D's participant FusionInspector files are separate prerequisites. P175 Tables S7 and S8 disagree at the focal chromosome 2 coordinate.
+
+[Command and comparison results](../../literature/gviz/STUDIES.md)
+
+---
+
 # mosdepth coverage for three study editions
 
 250 papers · 568 named tools · 293 validated families (69 native, 224 upstream) · 2,961 of 2,961 uses reviewed · 254 missing labels.
@@ -5551,9 +5565,9 @@ Nature Genetics · 2026-08-03 · [DOI](https://doi.org/10.1038/s41588-026-02695-
 | eQTLEnrichment | Compared overlap with fine-mapped eQTLs against common variants, then evaluated target-gene assignments in matched biosamples. Input was published eQTL Catalogue v7 SuSiE fine-mapping, restricted to distal noncoding variants with PIP &gt; 0.5. The listed GitHub ref is integrated. | Methods / eQTL benchmark |
 | FigR | Used expression–accessibility rank correlations across cell types and compared them with backgrounds matched on accessibility and GC content. Predictions entered the shared benchmark. | Results / Benchmarking of scE2G models |
 | FIMO | Quantified the effect of a variant on a transcription-factor motif using JASPAR motifs and FIMO 5.5.9 match scores. The results show TP73 MA0861.1 aligned to reference and alternative rs7696969 sequences and report log-odds-based motif-match P values. | Methods / Applying scE2G to prioritize causal genes and cell types for GWAS loci |
-| GenomicInteractions | Jointly with Gviz, generated locus plots showing links as arcs and heatmaps alongside pseudobulk accessibility tracks. | Methods / Data visualization / Locus plots |
+| GenomicInteractions | GenomicInteractions 1.36.0 supplied scored enhancer-to-TSS arcs to Gviz. The authors sorted qualifying scores, set arc width through the fdr display field and scaled three color vectors. | Methods / Data visualization / Locus plots |
 | ggdist | Added median points and central 66% and 95% quantile intervals to histogram and violin plots. | Methods / Data visualization / Point intervals |
-| Gviz | Jointly with GenomicInteractions, generated locus plots of predicted links and accessibility. The paper attributes the plots to both packages without assigning individual layers to either. | Methods / Data visualization / Locus plots |
+| Gviz | Gviz drew the gene models, normalized accessibility signals, locus heatmaps and other genomic tracks in the scE2G locus plots. The study reports 1.46.1. | Methods / Data visualization / Locus plots |
 | GWAS_E2G_benchmarking | The authors evaluated cell-type prediction maps against distal fine-mapped GWAS variants, using enrichment and recall against a common-variant background. They also evaluated credible-set gene links, including the intersection of the top two model and PoPS genes. | Methods / GWAS benchmark |
 | Harmony | The authors integrated PBMC cell-type information from the Healthy Hematopoiesis scRNA-seq reference using Harmony 1.2.0 before Seurat clustering. | Methods / Cell-type annotation |
 | LDSC | Used S-LDSC to test enrichment of complex-trait heritability in predicted nonpromoter enhancers jointly with baseline annotations. | Methods / Applying scE2G to prioritize causal genes and cell types for GWAS loci |
@@ -6020,7 +6034,8 @@ American Journal of Human Genetics · 2026-07-24 · [DOI](https://doi.org/10.101
 | --- | --- | --- |
 | CADD | CADD was among the named VEP integrations for candidate GRCh38 variants and was displayed with linkage disequilibrium and functional consequences around selected loci. | Material and methods / Annotation of candidate variants and identification of causal variants through LD analyses, VEP, and GTEx |
 | Ensembl VEP | VEP annotated candidate and LD-linked GRCh38/hg38 variants with named CADD, EVE, Downstream, MaxEntScan, NearestGene, DisGeNET and PHENOTYPES integrations. | Material and methods / Annotation of candidate variants and identification of causal variants through LD analyses, VEP, and GTEx |
-| Gviz | Generated the regional genomic map shown with linkage disequilibrium, CADD scores and variant-consequence annotations around candidate variants in the WGS dataset. The authors used LDheatmap separately for pairwise LD. | Material and methods / Annotation of candidate variants and identification of causal variants through LD analyses, VEP, and GTEx |
+| Gviz | Gviz drew genomic maps alongside WGS linkage disequilibrium, CADD scores and variant consequences in 800-kb candidate-variant windows. The historical plotting edition is unspecified. | Material and methods / Annotation of candidate variants and identification of causal variants through LD analyses, VEP, and GTEx |
+| LDheatmap | The study used the LDheatmap R package for matrices of pairwise r-squared among selected variants. Released matrices accompany the regional analyses. | Material and methods / Annotation of candidate variants and identification of causal variants through LD analyses, VEP, and GTEx |
 | PLINK | Performs sample/variant QC and pairwise IBD filtering above 0.185, computes PCs from a separately filtered/LD-pruned panel, and runs covariate-adjusted linear PheWAS for physiological traits. | Material and methods / Quality controls for the whole-genome genotyping data |
 
 XML SHA-256: `cccf77ab19ccef0bb718ca6f955d485a32047edf9a44dfcf5142029406b992bf`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -7004,13 +7019,15 @@ American Journal of Human Genetics · 2024-07-24 · [DOI](https://doi.org/10.101
 | Ensembl VEP | VEP97.3 annotated structural variants by their most-severe consequence on the queried gene. Without a consequence on that gene, the authors considered regulatory/intergenic classes and a defined no-predicted-effect category. | Subjects and methods / Genetic variant enrichment calculations |
 | FastQC | Assessed sequencing quality in the whole-blood RNA-seq workflow that aligned reads with two-pass STAR. | Subjects and methods / RNA-seq alignment |
 | featureCounts | Counted exonic reads at gene level with featureCounts 2.0.0. The study reports 60,617 genes and 4,778 samples and used assigned read depth during sample QC. | Subjects and methods / RNA-seq alignment |
+| FusionInspector | FusionInspector validated the selected RNA fusion transcripts in the second STAR-Fusion run. The authors classified validated transcripts as high evidence and plotted individual coverage and junctions in Gviz. | Subjects and methods / Identification of fusion transcripts |
 | g:Profiler | Used the gProfiler2 0.2.1 functional profiling function for under-enrichment of Human Phenotype Ontology terms in misexpressed protein-coding genes, with all 3,092 inactive protein-coding genes as custom background. | Subjects and methods / Gene-level features |
 | GATK | Called variants against HS38DH with GATK 4.0.10.1 and used variant quality score recalibration to identify likely false positives before sample and variant QC. | Subjects and methods / WGS |
-| Gviz | Visualized genomic tracks and FusionInspector results in the analysis of gene misexpression and nearby structural variants in whole blood. | Subjects and methods / Genome track visualization |
+| Gviz | Gviz 1.38.4 visualized whole-blood transcript, structural variant, coverage and sashimi tracks, including FusionInspector output. Figure 5F uses a genomic inversion and public gene models. | Subjects and methods / Genome track visualization |
 | Nextflow | Used the linked rna_seq_interval_5591 Nextflow workflow for RNA-seq QC, STAR and Salmon alignment. Describes FastQC0.11.8, STAR2.7.3a with GRCh38/Ensembl97 and sjdbOverhang75, pooled-junction two-pass alignment and featureCounts2.0.0 exon read counts. | Subjects and methods / RNA-seq alignment |
 | QTLtools | Used QTLtools MBV 1.2 to identify RNA/genotype mismatches during QC and pair RNA-seq with WGS samples; five sample swaps were corrected, and matching sets differed between SNV/indel and structural-variant calls. | Subjects and methods / Quality control of RNA-seq samples |
 | Salmon | Built a GRCh38 cDNA Salmon 1.1.0 index and generated transcript-level RNA-seq quantifications, then obtained transcript/gene matrices with tximport 1.14.2 and annotation/cache packages. The captured linked rna_seq_interval_5591 Salmon module specifies paired ISR reads, sequence/GC/position bias corrections, --useVBOpt and 100 bootstraps. Examined ROPN1B transcript-specific misexpression in inversion carriers. | Subjects and methods / Salmon transcript quantification |
 | STAR | Aligned INTERVAL RNA-seq with the literally reported STAR 2.7.3.a using a GRCh38/Ensembl 97 index with sjdbOverhang75 and a two-pass ENCODE-style workflow that merged first-pass junctions across all samples for second-pass realignment. | Subjects and methods / RNA-seq alignment |
+| STAR-Fusion | STAR-Fusion 1.10.1 screened for fusion transcripts under maximum sensitivity with a 50-kb maximum mate distance, then reran selected events with stricter validation and coding-effect examination. | Subjects and methods / Identification of fusion transcripts |
 | tximport | Used tximport1.14.2 with AnnotationHub,BiocFileCache and BiocGenerics to obtain transcript- and gene-level count matrices from Salmon1.1.0 GRCh38-cDNA quantifications. | Subjects and methods / Salmon transcript quantification |
 
 XML SHA-256: `13a02fb8730969fc33caee388001ecaad9df350a92c96439ca7db88ca49636f8`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).

@@ -46759,38 +46759,52 @@
     "name": "Gviz",
     "pattern": "\\bGviz\\b",
     "role": "Genomic track visualization in R",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The named package or workflow awaits a source-compatible implementation and direct comparison.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/GvizCli.java",
+    "coverage_note": "Render ordered supplied genomic tracks in original Gviz 1.38.4 or 1.46.1, including gene models, annotations, signals, heatmaps, intervals and supported alignment profiles.",
     "papers": [
       "P153",
       "P175",
       "P227"
     ],
     "paper_count": 3,
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The named package or workflow awaits a source-compatible implementation and direct comparison.",
-    "validation_note": "The named package or workflow awaits a source-compatible implementation and direct comparison.",
-    "source_role_qualification": "docs/literature/p153-code-availability/SOURCE-ROLES.json"
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/GvizCli.java",
+    "implementation_scope": "Render ordered supplied genomic tracks in original Gviz 1.38.4 or 1.46.1, including gene models, annotations, signals, heatmaps, intervals and supported alignment profiles.",
+    "validation_note": "Supply assembly-matched one-based coordinates and a matching original R library. P153's complete historical signals, P175's historical plotting script and P227 Figure 5D's participant FusionInspector files are separate prerequisites. P175 Tables S7 and S8 disagree at the focal chromosome 2 coordinate.",
+    "source_role_qualification": "docs/literature/gviz/SOURCE-ROLES.json",
+    "current_documentation": "docs/literature/gviz/WORKFLOW.md",
+    "current_qualification": "docs/literature/gviz/ORIGINAL-COMPARISON.json",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 0,
+    "new_upstream_family_credit": 1
   },
   {
     "id": "genomicinteractions",
     "name": "GenomicInteractions",
     "pattern": "\\bGenomicInteractions\\b",
     "role": "Genomic interaction visualization in R",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The named package or workflow awaits a source-compatible implementation and direct comparison.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/resources/org/jlinalg/omics/gviz/render.R",
+    "coverage_note": "Construct and render scored cis interaction tracks with GenomicInteractions 1.36.0 using P153's score ordering, strand-aware anchors, FDR-field width transform and original colors.",
     "papers": [
       "P153"
     ],
     "paper_count": 1,
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The named package or workflow awaits a source-compatible implementation and direct comparison.",
-    "validation_note": "The named package or workflow awaits a source-compatible implementation and direct comparison.",
-    "source_role_qualification": "docs/literature/p153-code-availability/SOURCE-ROLES.json"
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/resources/org/jlinalg/omics/gviz/render.R",
+    "implementation_scope": "Construct and render scored cis interaction tracks with GenomicInteractions 1.36.0 using P153's score ordering, strand-aware anchors, FDR-field width transform and original colors.",
+    "validation_note": "Supply assembly-matched one-based coordinates and a matching original R library. P153's complete historical signals, P175's historical plotting script and P227 Figure 5D's participant FusionInspector files are separate prerequisites. P175 Tables S7 and S8 disagree at the focal chromosome 2 coordinate.",
+    "source_role_qualification": "docs/literature/gviz/SOURCE-ROLES.json",
+    "current_documentation": "docs/literature/gviz/WORKFLOW.md",
+    "current_qualification": "docs/literature/gviz/ORIGINAL-COMPARISON.json",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 0,
+    "new_upstream_family_credit": 1
   },
   {
     "id": "eqtlenrichment",
@@ -46943,6 +46957,60 @@
     "source_role_qualification": "docs/literature/mosdepth/SOURCE-ROLES.json",
     "papers": [
       "P216"
+    ],
+    "paper_count": 1
+  },
+  {
+    "id": "ldheatmap",
+    "name": "LDheatmap",
+    "pattern": "\\bLDheatmap\\b",
+    "role": "Pairwise linkage disequilibrium heatmaps in R",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "Implementation and direct comparison with the original software remain pending.",
+    "implementation_status": "missing",
+    "implementation_source": null,
+    "implementation_scope": "Implementation and direct comparison with the original software remain pending.",
+    "validation_note": "Implementation and direct comparison with the original software remain pending.",
+    "source_role_qualification": "docs/literature/gviz/SOURCE-ROLES.json",
+    "papers": [
+      "P175"
+    ],
+    "paper_count": 1
+  },
+  {
+    "id": "star-fusion",
+    "name": "STAR-Fusion",
+    "pattern": "\\bSTAR[-‐‑– ]?Fusion\\b",
+    "role": "RNA-seq fusion transcript discovery",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "Implementation and direct comparison with the original software remain pending.",
+    "implementation_status": "missing",
+    "implementation_source": null,
+    "implementation_scope": "Implementation and direct comparison with the original software remain pending.",
+    "validation_note": "Implementation and direct comparison with the original software remain pending.",
+    "source_role_qualification": "docs/literature/gviz/SOURCE-ROLES.json",
+    "papers": [
+      "P227"
+    ],
+    "paper_count": 1
+  },
+  {
+    "id": "fusioninspector",
+    "name": "FusionInspector",
+    "pattern": "\\bFusion[- ]?Inspector\\b",
+    "role": "Fusion transcript validation and characterization",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "Implementation and direct comparison with the original software remain pending.",
+    "implementation_status": "missing",
+    "implementation_source": null,
+    "implementation_scope": "Implementation and direct comparison with the original software remain pending.",
+    "validation_note": "Implementation and direct comparison with the original software remain pending.",
+    "source_role_qualification": "docs/literature/gviz/SOURCE-ROLES.json",
+    "papers": [
+      "P227"
     ],
     "paper_count": 1
   }

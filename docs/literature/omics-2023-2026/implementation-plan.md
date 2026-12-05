@@ -1,3 +1,17 @@
+# Original Gviz and GenomicInteractions locus plotting
+
+250 papers · 571 named tools · 295 validated families (69 native, 226 upstream) · 2,964 of 2,964 uses reviewed · 255 missing labels.
+
+Render ordered supplied genomic tracks in original Gviz 1.38.4 or 1.46.1, including gene models, annotations, signals, heatmaps, intervals and supported alignment profiles. Construct and render scored cis interaction tracks with GenomicInteractions 1.36.0 using P153's score ordering, strand-aware anchors, FDR-field width transform and original colors.
+
+**Warnings and required actions**
+
+Supply assembly-matched one-based coordinates and a matching original R library. P153's complete historical signals, P175's historical plotting script and P227 Figure 5D's participant FusionInspector files are separate prerequisites. P175 Tables S7 and S8 disagree at the focal chromosome 2 coordinate.
+
+[Command and comparison results](../../literature/gviz/STUDIES.md)
+
+---
+
 # mosdepth coverage for three study editions
 
 250 papers · 568 named tools · 293 validated families (69 native, 224 upstream) · 2,961 of 2,961 uses reviewed · 254 missing labels.
@@ -2408,7 +2422,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | FastTree | 3 | missing | A tested implementation of this paper's workflow remains pending. |
 | FINEMAP | 3 | upstream-adapter-validated | FINEMAP 1.4 runs the BBJ two-cap and UKB ten-causal-variant searches. FINEMAP 1.3.1 fits supplied QTL statistics and adjusted LD. Java combines same-locus FINEMAP and SuSiE PIPs by variant. |
 | GLIMPSE | 3 | upstream-adapter-validated | Scoped original GLIMPSE1.1.1 likelihood-based and GLIMPSE2.0.1 read-based genotype imputation/phasing. Whole-source chr22 tutorial comparisons cover all3199 prepared reference samples and929834 reference variants, complete original target likelihoods or the complete original1x BAM, and every ordered output INFO/FORMAT payload bit. GLIMPSE1 produces929834 phased GT plus original ligated GP records; GLIMPSE2 produces928514 records after its source-directed1320 monomorphic-site exclusions. Original missing PL/GL fields remain absent and are warned, rather than filled. Complete input/index/allele-occurrence checks precede external analysis; late-task failures and owned-process limits admit no completed cohort prefix. Native GT/GP association and index helpers add no extra family credit. Whole tutorial execution validates these configurations; other input/model combinations are not represented as author-recipe or biological validation. P078 reports1.1.1 in primary code availability; P071/P092 report generation2 without a patch release. Explicit runtime2.0.1 does not repair those raw fields. AncIBD, Eagle, upstream likelihood calling, historical panels, author datasets and whole-paper reproduction remain separate. |
-| Gviz | 3 | missing | The named package or workflow awaits a source-compatible implementation and direct comparison. |
+| Gviz | 3 | upstream-adapter-validated | Render ordered supplied genomic tracks in original Gviz 1.38.4 or 1.46.1, including gene models, annotations, signals, heatmaps, intervals and supported alignment profiles. |
 | GWAMA | 3 | upstream-adapter-validated | Original unmodified GWAMA2.2.2 complete-cohort meta-analysis is available through a standalone Java workflow, with independent complete native input, contribution and numeric audits. It supports explicit quantitative/binary, fixed/random, allele, alias, filter, GC, sex and map options. Windows and Linux each passed22 complete original controls (8836 input rows,12685 numeric cells), fresh full original byte comparisons and28 refusal checks; all22 Windows bundles passed native verification on Linux. The selected2.2.2 runtime matches P074 edition but does not infer its commands or external LDSC/MAF/sensitivity steps. P105 edition/estimator settings remain unreported. P128 explicitly reports2.1: authentic historical2.1 is unresolved and dependent historical analysis is SKIP3, never supplied by the stale2.1 analysis-log label in2.2.2. The existing native mathematical component earns no extra family credit. Author recipes, biological replication and whole-paper validity remain open. |
 | HaploReg | 3 | upstream-adapter-validated | HaploReg v4.2 supplies variant annotations, chromatin states, gene distances and population-specific LD through the Broad service or a verified saved response. Unreported LD pairs retain missing values. |
 | ilastik | 3 | upstream-adapter-validated | Run the original ilastik 1.4.0 pixel classifier on supplied images, export class probabilities or labels and refit annotated projects. Java computes directed colocalization on paired registered label masks. |
@@ -2609,8 +2623,9 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | FitHiChIP | 1 | missing | FitHiChIP contact models, input contracts and study configuration remain missing. |
 | Flagger | 1 | missing | A tested implementation of this paper's workflow remains pending. |
 | freemuxlet | 1 | upstream-adapter-validated | Original popscle v0.1-beta generates cell/SNP pileups, detects doublets, clusters cells without external donor genotypes and emits cluster genotypes. |
+| FusionInspector | 1 | missing | Implementation and direct comparison with the original software remain pending. |
 | GenomicAlignments | 1 | upstream-adapter-validated | Compared per-gene counts and pausing indices with the released function on a deposited Pol II CTD track. Donor averaging, expression selection and downstream tests remain separate. |
-| GenomicInteractions | 1 | missing | The named package or workflow awaits a source-compatible implementation and direct comparison. |
+| GenomicInteractions | 1 | upstream-adapter-validated | Construct and render scored cis interaction tracks with GenomicInteractions 1.36.0 using P153's score ordering, strand-aware anchors, FDR-field width transform and original colors. |
 | genomics_general | 1 | missing | A tested implementation of this paper's workflow remains pending. |
 | geNorm | 1 | missing | Named source roles are catalogued; no original runtime or source-qualified implementation is established here. Acquisition/data-reuse roles and unresolved versions/functions remain explicit. Read P040_SOFTWARE_REVIEW.md. |
 | GeomxTools | 1 | missing | Named source roles are catalogued; no original runtime or source-qualified implementation is established here. Acquisition/data-reuse roles and unresolved versions/functions remain explicit. Read P040_SOFTWARE_REVIEW.md. |
@@ -2649,6 +2664,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | LaDDR | 1 | missing | Named primary-source workflow recovered during semantic review. Upstream integration, exact input/settings and meaningful validation remain pending. |
 | lcMLkin | 1 | missing | The study operation is source-reviewed. This tool awaits runtime qualification. |
 | LCV | 1 | missing | Paper-specific method identified during title and code-link review; authentic integration and scientific validation pending. |
+| LDheatmap | 1 | missing | Implementation and direct comparison with the original software remain pending. |
 | liftOver R workflow (rtracklayer interface) | 1 | missing | Named workflow is distinct from the UCSC executable and from the general rtracklayer package. Primary paper/citation identifies the R interface; versions remain explicit. |
 | LoupeR | 1 | missing | Loupe file creation. Original software comparison pending. |
 | LS-GKM | 1 | missing | LS-GKM training/prediction and deltaSVM sequence-scoring workflows remain missing. |
@@ -2749,6 +2765,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | Spyrrow | 1 | missing | Primary P167 executes commu.cn.call from Spyrrow0.1 on spatial neighborhoods. This is separate from the CellPhoneDB and iTALK databases and from standalone CellPhoneDB permutation/DEG methods. |
 | STAAR | 1 | missing | No equivalent workflow identified in the current source inventory. |
 | StainedGlass | 1 | missing | The exact repeat-structure visualization workflow remains missing. |
+| STAR-Fusion | 1 | missing | Implementation and direct comparison with the original software remain pending. |
 | STARE | 1 | missing | The named package or workflow awaits a source-compatible implementation and direct comparison. |
 | steinbock | 1 | missing | Named source roles are catalogued; no original runtime or source-qualified implementation is established here. Acquisition/data-reuse roles and unresolved versions/functions remain explicit. Read P040_SOFTWARE_REVIEW.md. |
 | STREME | 1 | missing | Distinct named program identified during primary-text completeness review. Parent suite mentions, another program or resource format do not supply this implementation; source-specific integration and original validation pending. |
