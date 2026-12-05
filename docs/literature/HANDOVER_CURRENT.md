@@ -8,7 +8,7 @@ The original and packaged inferCNV runs matched all 32,345,332 fitted values in 
 
 The MSFragger search remains pending. For P133, deposited spectral counts agreed across six samples and 3,857 protein groups. The deposited file labelled as the target-decoy FASTA contained a submission manifest and no FASTA headers. Repeating the search requires a licensed MSFragger installation and the correct protein database. [Three-study evidence and required inputs](msfragger/README.md)
 
-The spatial-method review identified two tools omitted by the initial extraction, TISSUE and SpaGE. In the mouse ageing-clock study, Tangram imputed expression. In the human facial atlas it projected cell-type scores onto Visium spots. All three runtime integrations remain open. [Study roles and code](../spatial-imputation-studies.md)
+The spatial-method review identified two tools omitted by the initial extraction, TISSUE and SpaGE. In the mouse ageing-clock study, Tangram imputed expression. In the human facial atlas it projected cell-type scores onto Visium spots. Tangram mapping is available. TISSUE uncertainty tests and SpaGE imputation remain pending. [Study roles and code](../spatial-imputation-studies.md)
 
 The new native HiC-Pro chromosome counter matched the independent full-library tally for all 166,653,664 contacts in a Smith–Magenis study control. The native 1 Mb symmetric matrix totals reproduce all 22 published cis counts. Counting both endpoints of trans contacts reproduces all 22 published trans counts. The validation covers one complete public control library. [Native command](../hicpro-tools.md#count-contacts-per-chromosome) · [Study comparison](hicpro-contacts/P228.md)
 
