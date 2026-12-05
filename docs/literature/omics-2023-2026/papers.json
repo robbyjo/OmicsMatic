@@ -174,6 +174,29 @@
         },
         "implementation_scope_note": "The Prism paragraph leaves the statistical test unspecified.",
         "supporting_evidence": []
+      },
+      {
+        "tool_id": "alphafold",
+        "tool": "AlphaFold",
+        "evidence_paragraph_sha256": "0470d86958d40b33c7883456308ebe287b5dbe2cffbb17e2679ff3e088e485f2",
+        "usage_context": "original modeling reported",
+        "evidence_source_kind": "primary-jats",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13043293/ (article body paragraph 21)",
+        "analysis_role": "Interpret the chaperone interactions observed during translation",
+        "use_summary": "The results and multiple figures credit AlphaFold models for structural comparisons involving the nascent polypeptide-associated complex. The article explicitly names multimer modeling.",
+        "implementation_scope_note": "Multimer is the named model type. The paper does not give a numbered software release in the cited passages.",
+        "evidence_paragraph_index": 21,
+        "evidence_section": "Discussion",
+        "matched_text": "AlphaFold multimer",
+        "version_reported_near_name": "Multimer",
+        "source_role_qualification": {
+          "record": "docs/literature/alphafold-remaining/SOURCE-ROLES.json",
+          "attribution": "original modeling reported",
+          "disposition": "direct"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null
       }
     ],
     "status": "extracted",
@@ -2026,18 +2049,25 @@
       {
         "tool_id": "alphafold",
         "tool": "AlphaFold",
-        "analysis_role": "Protein structure prediction or supplied model interpretation",
+        "analysis_role": "Use database structures for ligand docking and structural alignment",
         "evidence_section": "Methods / Determination of the binding sites of TULP3 for LCA",
         "evidence_paragraph_index": 81,
         "matched_text": "AlphaFold",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "extraction_score": null,
+        "usage_context": "database models",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "4e11620a1e7568f7d76c1d9146ce12528b7adabbb40c4a1a229b8c006eb42a63",
-        "use_summary": "Used predicted protein structures in the study's structural analysis.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12222023/ (section: Methods / Determination of the binding sites of TULP3 for LCA)"
+        "use_summary": "The authors linked five AlphaFold Protein Structure Database entries. The human TULP3 model supplied a structure for AutoDock Vina, and the linked models also supported structural alignments.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12222023/ (article body paragraph 81)",
+        "evidence_source_kind": "primary-jats",
+        "implementation_scope_note": "The paper identifies database entries. It does not specify the deposited model release or report running the predictor.",
+        "source_role_qualification": {
+          "record": "docs/literature/alphafold-remaining/SOURCE-ROLES.json",
+          "attribution": "database models",
+          "disposition": "direct"
+        }
       },
       {
         "tool_id": "autodock",
@@ -4655,18 +4685,25 @@
       {
         "tool_id": "alphafold",
         "tool": "AlphaFold",
-        "analysis_role": "Protein structure prediction or supplied model interpretation",
-        "evidence_section": "Methods / Model building and refinement",
+        "analysis_role": "Interpret experimental structural data using AlphaFold2 predictions",
+        "evidence_section": "Article body",
         "evidence_paragraph_index": 42,
         "matched_text": "AlphaFold2",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "extraction_score": null,
+        "usage_context": "original predictions",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": "2.1.1",
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "ad0d97b85d1c43f1b1e38ef2983a2bc42c94ca9fa24f48c96b3e5ebfd5b93ea9",
-        "use_summary": "Used predicted protein structures in the study's structural analysis.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10794152/ (section: Methods / Model building and refinement)"
+        "use_summary": "The malaria study reports a local AlphaFold2 installation. A methods passage specifies version 2.1.1 and describes the predictions' contribution to interpretation of cryo-EM data.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10794152/ (article body paragraph 42)",
+        "evidence_source_kind": "primary-jats",
+        "implementation_scope_note": "The paper distinguishes predicted components from experimental structural observations.",
+        "source_role_qualification": {
+          "record": "docs/literature/alphafold-remaining/SOURCE-ROLES.json",
+          "attribution": "original predictions",
+          "disposition": "direct"
+        }
       },
       {
         "tool_id": "chimerax",
@@ -6791,6 +6828,29 @@
         "use_summary": "Visualized log-transformed gene-family abundances with scikit-learn after DIAMOND-based homologue mapping and prevalence-based family/sample selection.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10849945/ (section: Methods / Ecological distribution of gene families)",
         "implementation_scope_note": "Abundance construction, significance filters, selection and logarithmic transformation are separate preprocessing steps; supply their resulting numeric matrix."
+      },
+      {
+        "tool_id": "colabfold",
+        "tool": "ColabFold",
+        "evidence_paragraph_sha256": "0a42302032f89ffdaf3932da07ec4899ab714c0565168803e4d1bba41ebcddf6",
+        "usage_context": "original workflow",
+        "evidence_source_kind": "primary-jats",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10849945/ (article body paragraph 71)",
+        "analysis_role": "Predict structures for previously uncharacterized protein families",
+        "use_summary": "The authors used ColabFold to predict structures for representative proteins from their FESNov families.",
+        "implementation_scope_note": "The article names ColabFold and reports incomplete predictions. It does not identify the wrapper version or a specific AlphaFold backend.",
+        "evidence_paragraph_index": 71,
+        "evidence_section": "Methods / Structural predictions",
+        "matched_text": "ColabFold",
+        "version_reported_near_name": null,
+        "source_role_qualification": {
+          "record": "docs/literature/alphafold-remaining/SOURCE-ROLES.json",
+          "attribution": "original workflow",
+          "disposition": "direct"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null
       }
     ],
     "status": "extracted",
@@ -11228,18 +11288,25 @@
       {
         "tool_id": "alphafold",
         "tool": "AlphaFold",
-        "analysis_role": "Protein structure prediction or supplied model interpretation",
-        "evidence_section": "Methods / Model building and validation",
+        "analysis_role": "Compare structural predictions with experimental observations",
+        "evidence_section": "Article body",
         "evidence_paragraph_index": 39,
         "matched_text": "AlphaFold2",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "extraction_score": null,
+        "usage_context": "original predictions",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "2 and 3",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "c3f3eda6c3511d6333cc9f6f7d34fca32457c99d98ea0141232b111dcef13ce0",
-        "use_summary": "Used predicted protein structures in the study's structural analysis.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11946911/ (section: Methods / Model building and validation)"
+        "use_summary": "The bacterial defence study reports using AlphaFold2 and AlphaFold3. A separate methods passage credits ColabFold v1.5.2 for comparative modeling.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11946911/ (article body paragraph 39)",
+        "evidence_source_kind": "primary-jats",
+        "implementation_scope_note": "The article names more than one prediction workflow. Its ColabFold version belongs to the wrapper.",
+        "source_role_qualification": {
+          "record": "docs/literature/alphafold-remaining/SOURCE-ROLES.json",
+          "attribution": "original predictions",
+          "disposition": "direct"
+        }
       },
       {
         "tool_id": "apbs",
@@ -11513,6 +11580,29 @@
           }
         ],
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11946911/ (section: Methods / Time-lapse microscopy and data evaluation)"
+      },
+      {
+        "tool_id": "colabfold",
+        "tool": "ColabFold",
+        "evidence_paragraph_sha256": "01c61918d887b2cd5f147dedf9a4ac0130bce39e8cacf4619e504859e69eb4ec",
+        "usage_context": "original workflow",
+        "evidence_source_kind": "primary-jats",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11946911/ (article body paragraph 53)",
+        "analysis_role": "Compare computational structural models in a bacterial defence study",
+        "use_summary": "A comparative analysis in the paper explicitly used ColabFold v1.5.2.",
+        "implementation_scope_note": "The paper separately attributes other predictions to AlphaFold2 and AlphaFold3. The ColabFold version applies to the comparative analysis.",
+        "evidence_paragraph_index": 53,
+        "evidence_section": "Article body",
+        "matched_text": "ColabFold",
+        "version_reported_near_name": "1.5.2",
+        "source_role_qualification": {
+          "record": "docs/literature/alphafold-remaining/SOURCE-ROLES.json",
+          "attribution": "original workflow",
+          "disposition": "direct"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null
       }
     ],
     "status": "extracted",
@@ -11547,18 +11637,25 @@
       {
         "tool_id": "alphafold",
         "tool": "AlphaFold",
-        "analysis_role": "Protein structure prediction or supplied model interpretation",
-        "evidence_section": "Methods / AlphaFold3 multimer prediction",
+        "analysis_role": "Assess proposed protein interactions using structural models",
+        "evidence_section": "Article body",
         "evidence_paragraph_index": 58,
         "matched_text": "AlphaFold3",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "extraction_score": null,
+        "usage_context": "original predictions",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "3",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "3fede74c465c12d75816b778528ce2b18e0c722cfbd40f2d986884cd2be8369b",
-        "use_summary": "Used predicted protein structures in the study's structural analysis.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12779559/ (section: Methods / AlphaFold3 multimer prediction)"
+        "use_summary": "The authors name AlphaFold3 and the AlphaFold Server for protein-interaction modeling. Extended Data Fig. 10 calls the illustrated model an AlphaFold Multimer prediction.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12779559/ (article body paragraph 58)",
+        "evidence_source_kind": "primary-jats",
+        "implementation_scope_note": "The caption uses a generic multimer label. The methods identify the server and generation, and do not establish a second run of the earlier Multimer implementation.",
+        "source_role_qualification": {
+          "record": "docs/literature/alphafold-remaining/SOURCE-ROLES.json",
+          "attribution": "original predictions",
+          "disposition": "direct"
+        }
       },
       {
         "tool_id": "bcftools",
@@ -12191,6 +12288,52 @@
           "reported_edition": null,
           "attribution": "reviewed study methods"
         }
+      },
+      {
+        "tool_id": "alphafold",
+        "tool": "AlphaFold",
+        "evidence_paragraph_sha256": "67a6414e5eac8ac270f6d0f80c974a31b0f311fecb6550f1b6f0e507d4a501e0",
+        "usage_context": "original predictions",
+        "evidence_source_kind": "primary-jats",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11839476/ (article body paragraph 5)",
+        "analysis_role": "Model apolipoprotein B100 and assess a possible protein complex",
+        "use_summary": "The authors distinguish AlphaFold2 structure predictions for apoB100 from an AlphaFold3 server analysis of a potential complex. The methods identify ColabFold for the earlier prediction workflow.",
+        "implementation_scope_note": "Paragraph 3 provides background. The results and methods give separate evidence of study use for the two generations.",
+        "evidence_paragraph_index": 5,
+        "evidence_section": "Atomic model of apoB100",
+        "matched_text": "AlphaFold2",
+        "version_reported_near_name": "2 and 3",
+        "source_role_qualification": {
+          "record": "docs/literature/alphafold-remaining/SOURCE-ROLES.json",
+          "attribution": "original predictions",
+          "disposition": "direct"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null
+      },
+      {
+        "tool_id": "colabfold",
+        "tool": "ColabFold",
+        "evidence_paragraph_sha256": "894e203d8cae2a4973f6c3a01cf5ff186ab7c93785c37ef9eef668c1732a9a32",
+        "usage_context": "original workflow",
+        "evidence_source_kind": "primary-jats",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11839476/ (article body paragraph 22)",
+        "analysis_role": "Generate AlphaFold2 models of apolipoprotein B100 through ColabFold",
+        "use_summary": "The methods state that ColabFold provided the AlphaFold2 implementation used in the apoB100 structure analysis.",
+        "implementation_scope_note": "The article identifies the backend generation. It reports no ColabFold release number and separately describes use of the AlphaFold3 server.",
+        "evidence_paragraph_index": 22,
+        "evidence_section": "Methods / Model building, refinement and analysis",
+        "matched_text": "ColabFold",
+        "version_reported_near_name": null,
+        "source_role_qualification": {
+          "record": "docs/literature/alphafold-remaining/SOURCE-ROLES.json",
+          "attribution": "original workflow",
+          "disposition": "direct"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null
       }
     ],
     "status": "extracted",
@@ -12522,6 +12665,29 @@
             "paragraph_sha256": "7e6a697fa1691cc09a744e0cd8697e4509ed08df0308291b88926c6dde3258fc"
           }
         ]
+      },
+      {
+        "tool_id": "alphafold",
+        "tool": "AlphaFold",
+        "evidence_paragraph_sha256": "bf25a959144b3ff9ae82a53e6dba0aab8a16a39b0edfbf8c068f1a9577896fab",
+        "usage_context": "original modeling reported",
+        "evidence_source_kind": "primary-jats",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7618714/ (article body paragraph 27)",
+        "analysis_role": "Assess a proposed interaction in a mitochondrial stress study",
+        "use_summary": "The authors attribute their structural interaction model to AlphaFold3 in the results and Figure 5d.",
+        "implementation_scope_note": "The source reports a model-based interpretation alongside the study's other experimental observations.",
+        "evidence_paragraph_index": 27,
+        "evidence_section": "Defining essential features of MTSMge1",
+        "matched_text": "AlphaFold3",
+        "version_reported_near_name": "3",
+        "source_role_qualification": {
+          "record": "docs/literature/alphafold-remaining/SOURCE-ROLES.json",
+          "attribution": "original modeling reported",
+          "disposition": "direct"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null
       }
     ],
     "status": "extracted",
@@ -12555,18 +12721,25 @@
       {
         "tool_id": "alphafold",
         "tool": "AlphaFold",
-        "analysis_role": "Protein structure prediction or supplied model interpretation",
-        "evidence_section": "Methods / Model building and refinement",
+        "analysis_role": "Use an AlphaFold model in interpretation of a cryo-EM structure",
+        "evidence_section": "Article body",
         "evidence_paragraph_index": 27,
         "matched_text": "AlphaFold",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "extraction_score": null,
+        "usage_context": "prediction used; origin unspecified",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "fc8fc74655a750921036a2e32fbc93f6877a6927cb3de75a596f11c667a05468",
-        "use_summary": "Used predicted protein structures in the study's structural analysis.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10830416/ (section: Methods / Model building and refinement)"
+        "use_summary": "The human LINE-1 study identifies a predicted AlphaFold model as a structural input for interpreting the experimental map.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10830416/ (article body paragraph 27)",
+        "evidence_source_kind": "primary-jats",
+        "implementation_scope_note": "The named passages give neither the AlphaFold release nor the model's acquisition route. Both an author-run prediction and use of an existing model remain possible.",
+        "source_role_qualification": {
+          "record": "docs/literature/alphafold-remaining/SOURCE-ROLES.json",
+          "attribution": "prediction used; origin unspecified",
+          "disposition": "direct"
+        }
       },
       {
         "tool_id": "chimerax",
@@ -15524,18 +15697,25 @@
       {
         "tool_id": "alphafold",
         "tool": "AlphaFold",
-        "analysis_role": "Protein structure prediction or supplied model interpretation",
+        "analysis_role": "Search archived protein structures for similarity to a known fold",
         "evidence_section": "Methods / Downloading the AF2 v.4 dataset",
         "evidence_paragraph_index": 40,
         "matched_text": "AlphaFold",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "extraction_score": null,
+        "usage_context": "database models",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "2",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "f34f96b9bc2cd6d6bb718857df99d01ff26b78cf4d199b099774156db9a26522",
-        "use_summary": "Used predicted protein structures in the study's structural analysis.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13581589/ (section: Methods / Downloading the AF2 v.4 dataset)"
+        "use_summary": "The authors downloaded the AlphaFold database on 20 July 2023 and screened its AlphaFold2 models for structural homology. They name TM-align for comparison and the afdb50-minimal Foldseek database for an additional search.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13581589/ (article body paragraph 40)",
+        "evidence_source_kind": "primary-jats",
+        "implementation_scope_note": "The article's introductory mention and its discussion of an inverse AlphaFold problem are contextual. The dated download and search methods establish actual database use.",
+        "source_role_qualification": {
+          "record": "docs/literature/alphafold-remaining/SOURCE-ROLES.json",
+          "attribution": "database models",
+          "disposition": "direct"
+        }
       },
       {
         "tool_id": "cytoscape",
@@ -23807,18 +23987,25 @@
       {
         "tool_id": "alphafold",
         "tool": "AlphaFold",
-        "analysis_role": "Protein structure prediction or supplied model interpretation",
-        "evidence_section": "Methods / Sequence and structural alignments of the structure-mined membrane-binding domains",
+        "analysis_role": "Interpret structural data using predicted models",
+        "evidence_section": "Article body",
         "evidence_paragraph_index": 25,
         "matched_text": "AlphaFold2",
-        "extraction_score": 10,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "extraction_score": null,
+        "usage_context": "original predictions and comparative model inputs",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "2 and 3",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "a0d825eccfdfba5fdd50b98ea56bbdddb9e09014fbd013e56db8e28ac1deab3c",
-        "use_summary": "Used predicted protein structures in the study's structural analysis.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668671/ (section: Methods / Sequence and structural alignments of the structure-mined membrane-binding domains)"
+        "use_summary": "The synthetic assembly study reports AlphaFold3 server predictions and uses AlphaFold2 predictions in a separate comparison. It also attributes other comparative predictions to ESMFold.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668671/ (article body paragraph 25)",
+        "evidence_source_kind": "primary-jats",
+        "implementation_scope_note": "The source distinguishes the predictors. The AlphaFold2 comparison alone does not establish an AlphaFold database release or a fresh local run.",
+        "source_role_qualification": {
+          "record": "docs/literature/alphafold-remaining/SOURCE-ROLES.json",
+          "attribution": "original predictions and comparative model inputs",
+          "disposition": "direct"
+        }
       },
       {
         "tool_id": "deseq2",
@@ -26360,6 +26547,29 @@
         "source_role_qualification": {
           "record": "docs/literature/chimerax/SOURCE-ROLES.json",
           "attribution": "study methods"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null
+      },
+      {
+        "tool_id": "alphafold",
+        "tool": "AlphaFold",
+        "evidence_paragraph_sha256": "904b44bf4dc1fed31c4b281ee44e450f84dcd8f30962c17696f1534bc0f144fe",
+        "usage_context": "original predictions",
+        "evidence_source_kind": "primary-jats",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13645618/ (article body paragraph 21)",
+        "analysis_role": "Compare models with experimental structural observations",
+        "use_summary": "The virology study explicitly reports using AlphaFold 3. The article and figure captions use the abbreviation AF3.",
+        "implementation_scope_note": "This record credits structural modeling at the study level.",
+        "evidence_paragraph_index": 21,
+        "evidence_section": "Article body",
+        "matched_text": "AlphaFold 3",
+        "version_reported_near_name": "3",
+        "source_role_qualification": {
+          "record": "docs/literature/alphafold-remaining/SOURCE-ROLES.json",
+          "attribution": "original predictions",
+          "disposition": "direct"
         },
         "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "evidence_selection": "individually-reviewed-complete-named-context-census",
@@ -39075,18 +39285,25 @@
       {
         "tool_id": "alphafold",
         "tool": "AlphaFold",
-        "analysis_role": "Protein structure prediction or supplied model interpretation",
+        "analysis_role": "Interpret a lymphoma-associated RNA-processing complex using mixed structural sources",
         "evidence_section": "Main / DHL-specific mutations occur within SE-embedded promoters / PAX5/ZCCHC7 alterations affect pre-rRNA processing",
         "evidence_paragraph_index": 11,
         "matched_text": "AlphaFold",
-        "extraction_score": 10,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "extraction_score": null,
+        "usage_context": "prediction used; origin unspecified",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "00959efe9bc3c82013b55eca054c354a0e7f2a5a75928fbf4ef038e0dc0b47fa",
-        "use_summary": "Used predicted protein structures in the study's structural analysis.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703697/ (section: Main / DHL-specific mutations occur within SE-embedded promoters / PAX5/ZCCHC7 alterations affect pre-rRNA processing)"
+        "use_summary": "Extended Data Fig. 8g attributes ZCCHC7 and PAPD5 models to AlphaFold. It identifies the MTR4 and RNA coordinates as PDB 7S7B in the same illustration.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703697/ (article body paragraph 11)",
+        "evidence_source_kind": "primary-jats",
+        "implementation_scope_note": "The paper does not identify the AlphaFold generation, acquisition route or a prediction of the entire experimental complex.",
+        "source_role_qualification": {
+          "record": "docs/literature/alphafold-remaining/SOURCE-ROLES.json",
+          "attribution": "prediction used; origin unspecified",
+          "disposition": "direct"
+        }
       },
       {
         "tool_id": "arriba",
@@ -40431,6 +40648,30 @@
         "source_role_qualification": {
           "record": "docs/literature/variant-annotation-studies/SOURCE-ROLES.json",
           "attribution": "Results / Prediction scores are insufficient to classify FGFR mutations"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null
+      },
+      {
+        "tool_id": "alphafold",
+        "tool": "AlphaFold",
+        "evidence_paragraph_sha256": "9d7c76727e291638ceca3bf5b4a9a72222dc4d2fa4ccf85b9b089ef3e517ac0f",
+        "usage_context": "prediction reported in caption",
+        "evidence_source_kind": "primary-jats-figure-caption",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12807871/#Fig9",
+        "evidence_figure_id": "Fig9",
+        "analysis_role": "Interpret a structural comparison in an FGFR kinase study",
+        "use_summary": "Extended Data Fig. 4 explicitly attributes a structure prediction to AlphaFold2.",
+        "implementation_scope_note": "The attribution is in the figure caption. It identifies the predictor generation but no software build or source coordinate archive.",
+        "evidence_paragraph_index": null,
+        "evidence_section": "Extended Data Fig. 4 caption",
+        "matched_text": "AlphaFold2",
+        "version_reported_near_name": "2",
+        "source_role_qualification": {
+          "record": "docs/literature/alphafold-remaining/SOURCE-ROLES.json",
+          "attribution": "prediction reported in caption",
+          "disposition": "direct"
         },
         "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "evidence_selection": "individually-reviewed-complete-named-context-census",
@@ -58432,18 +58673,25 @@
       {
         "tool_id": "alphafold",
         "tool": "AlphaFold",
-        "analysis_role": "Protein structure prediction or supplied model interpretation",
+        "analysis_role": "Model androgen receptor interactions with PTGES3",
         "evidence_section": "Methods / Structural modeling of AR–PTGES3 complexes",
         "evidence_paragraph_index": 34,
         "matched_text": "Alphafold 3",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "extraction_score": null,
+        "usage_context": "original modeling reported",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "3",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "f03b23bd4e1e17e15c34a7b48104779383829e419d2fcef5fe7bd31cc36473b4",
-        "use_summary": "Used predicted protein structures in the study's structural analysis.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695660/ (section: Methods / Structural modeling of AR–PTGES3 complexes)"
+        "use_summary": "The authors credit AlphaFold3 alongside experimental PDB structures. Figure 4 and Extended Data Fig. 7 identify models of the androgen receptor and PTGES3 interaction. The methods describe displaying pLDDT confidence.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695660/ (article body paragraph 34)",
+        "evidence_source_kind": "primary-jats",
+        "implementation_scope_note": "The structure comparisons and confidence displays provide computational evidence. The article reports its physical binding assays separately.",
+        "source_role_qualification": {
+          "record": "docs/literature/alphafold-remaining/SOURCE-ROLES.json",
+          "attribution": "original modeling reported",
+          "disposition": "direct"
+        }
       },
       {
         "tool_id": "bedtools",
@@ -85130,6 +85378,29 @@
         "use_summary": "Aligned quality-controlled and Trimmomatic-processed RNA-seq to GRCh38/Ensembl 110 with STAR 2.7, using EndToEnd alignment and sjdbOverhang100 as exceptions to the authors' stated defaults.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568790/ (section: Subjects, material, and methods / RNA-seq processing)",
         "implementation_scope_note": "The reported release is partial and the source spells the options with single leading hyphens. Preserve the declared settings without inventing an exact historical executable or silently claiming runnable command equivalence; counting and alternative-splicing analysis are not established by this paragraph."
+      },
+      {
+        "tool_id": "alphafold",
+        "tool": "AlphaFold",
+        "evidence_paragraph_sha256": "932af6008da83f86c2d55d78925bca8cc92a678c59d7e1f200011a74806c24a6",
+        "usage_context": "prediction used; origin unspecified",
+        "evidence_source_kind": "primary-jats",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568790/ (article body paragraph 29)",
+        "analysis_role": "Interpret DNM3 protein isoforms in a population splicing analysis",
+        "use_summary": "The authors use AlphaFold predictions to interpret a DNM3 exon-skipping event and report little apparent structural impact.",
+        "implementation_scope_note": "The article gives no AlphaFold generation or acquisition route. Its structural interpretation is distinct from its sQTL mapping.",
+        "evidence_paragraph_index": 29,
+        "evidence_section": "Results / Characterization of Indonesian cis-sQTLs in whole blood",
+        "matched_text": "AlphaFold",
+        "version_reported_near_name": null,
+        "source_role_qualification": {
+          "record": "docs/literature/alphafold-remaining/SOURCE-ROLES.json",
+          "attribution": "prediction used; origin unspecified",
+          "disposition": "direct"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null
       }
     ],
     "status": "extracted",
@@ -90086,6 +90357,30 @@
         "use_summary": "Aligned paired-end150-base fibroblast RNA-seq to GRCh38/hg38 with STAR, after which the source describes demultiplexing and aggregation into per-sample Picard BAMs and IGV visualization.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12500174/ (section: Material and methods / RNA sequencing of human fibroblasts (family B))",
         "implementation_scope_note": "STAR release and full command are unstated. Preserve the stated ordering rather than silently reconstructing a different preprocessing recipe; Picard handling and visual interpretation remain separate from alignment qualification."
+      },
+      {
+        "tool_id": "alphafold",
+        "tool": "AlphaFold",
+        "evidence_paragraph_sha256": "4ac0abbdc50a105dae136b567663fcdb7782d3383abd8ca49c294102814a5df5",
+        "usage_context": "prediction reported in caption",
+        "evidence_source_kind": "primary-jats-figure-caption",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12500174/#fig1",
+        "evidence_figure_id": "fig1",
+        "analysis_role": "Illustrate the predicted helical structure of SNAPIN",
+        "use_summary": "Figure 1 identifies a helical SNAPIN structure generated with AlphaFold and displays model confidence by residue.",
+        "implementation_scope_note": "The caption does not establish the predictor release or whether the authors downloaded the model.",
+        "evidence_paragraph_index": null,
+        "evidence_section": "Figure 1 caption",
+        "matched_text": "AlphaFold",
+        "version_reported_near_name": null,
+        "source_role_qualification": {
+          "record": "docs/literature/alphafold-remaining/SOURCE-ROLES.json",
+          "attribution": "prediction reported in caption",
+          "disposition": "direct"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null
       }
     ],
     "status": "extracted",
@@ -96526,6 +96821,29 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339624/ (section: Material and methods / Bioinformatic analysis)",
         "implementation_scope_note": "pbmm2, GATK DepthOfCoverage and experimental interpretation remain separate; unreported VEP/predictor editions are unresolved. Source review does not establish an executed author recipe or whole-paper reproduction.",
         "supporting_evidence": []
+      },
+      {
+        "tool_id": "colabfold",
+        "tool": "ColabFold",
+        "evidence_paragraph_sha256": "4c94a69998e064ce6d49049d1688ea3f84dc35881602d28d0e4ca3e2f4a6d182",
+        "usage_context": "original workflow",
+        "evidence_source_kind": "primary-jats",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339624/ (article body paragraph 25)",
+        "analysis_role": "Use a ColabFold workflow for JAG1 structural predictions",
+        "use_summary": "The authors specify ColabFold v1.5.5 with MMseqs2 for AlphaFold2 modeling involving JAG1 and for predicted template modeling scores.",
+        "implementation_scope_note": "ColabFold is the cited workflow. MMseqs2 supplies sequence search and AlphaFold2 supplies the prediction model.",
+        "evidence_paragraph_index": 25,
+        "evidence_section": "Material and methods / Structural modeling",
+        "matched_text": "ColabFold",
+        "version_reported_near_name": "1.5.5",
+        "source_role_qualification": {
+          "record": "docs/literature/alphafold-remaining/SOURCE-ROLES.json",
+          "attribution": "original workflow",
+          "disposition": "direct"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null
       }
     ],
     "status": "extracted",
@@ -98088,18 +98406,25 @@
       {
         "tool_id": "alphafold",
         "tool": "AlphaFold",
-        "analysis_role": "Protein structure prediction or supplied model interpretation",
+        "analysis_role": "Prepare structures and assess drug-binding sites",
         "evidence_section": "Methods / Protein preparation for molecular docking",
         "evidence_paragraph_index": 19,
         "matched_text": "AlphaFold3",
-        "extraction_score": 15,
-        "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "extraction_score": null,
+        "usage_context": "original predictions",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "3",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "e3b4036b864e6e06e1dd0a8d746330eb7d672151710610950eed9c1fb9f50123",
-        "use_summary": "Used predicted protein structures in the study's structural analysis.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12335671/ (section: Methods / Protein preparation for molecular docking)"
+        "use_summary": "The authors used AlphaFold3 and DiffDock in binding-site identification. They report generating AlphaFold3 structures for targets lacking experimental models, followed by Rosetta refinement, and describe an AlphaFold3 FADS1 model.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12335671/ (article body paragraph 19)",
+        "evidence_source_kind": "primary-jats",
+        "implementation_scope_note": "The study assigns other docking and refinement steps to their own programs. The AlphaFold role is one part of the analysis.",
+        "source_role_qualification": {
+          "record": "docs/literature/alphafold-remaining/SOURCE-ROLES.json",
+          "attribution": "original predictions",
+          "disposition": "direct"
+        }
       },
       {
         "tool_id": "predixcan",

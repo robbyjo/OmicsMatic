@@ -1,3 +1,17 @@
+# AlphaFold model sources and ColabFold workflows
+
+250 papers · 492 named tools · 277 validated families (57 native, 220 upstream) · 2,789 of 2,849 paper–tool observations reviewed · 60 pending · 194 missing labels.
+
+The review added seven AlphaFold observations, including two reported in figure captions, and identified four direct ColabFold uses.
+
+**Warnings and required actions**
+
+Check whether the paper used an archived structure, an original prediction, or a model of unspecified origin. ColabFold remains pending runtime validation.
+
+[Study roles and primary source evidence](../../literature/alphafold-remaining/README.md)
+
+---
+
 # Reference sequence retrieval for named genomic ranges
 
 250 papers · 491 named tools · 277 validated families (57 native, 220 upstream) · 2,768 of 2,838 paper–tool observations reviewed · 70 pending · 193 missing tool labels.

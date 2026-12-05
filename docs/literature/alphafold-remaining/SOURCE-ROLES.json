@@ -1,0 +1,1340 @@
+{
+  "cohort_papers": 250,
+  "frozen_cohort_sha256": "e6b2fd0bda0c461616f0fa3089eaf2c8935b44c41b1c684c0701f684bfcf06cb",
+  "existing_observations_reviewed": [
+    "P006",
+    "P012",
+    "P026",
+    "P027",
+    "P030",
+    "P038",
+    "P052",
+    "P089",
+    "P133",
+    "P239"
+  ],
+  "additional_body_uses": [
+    "P001",
+    "P028",
+    "P029",
+    "P057",
+    "P201"
+  ],
+  "additional_caption_uses": [
+    "P091",
+    "P218"
+  ],
+  "background_only": [
+    "P022",
+    "P157"
+  ],
+  "separate_colabfold_use_without_named_backend": [
+    "P017"
+  ],
+  "previously_reviewed_alphafold_papers": [
+    "P013",
+    "P178",
+    "P197",
+    "P226",
+    "P232"
+  ],
+  "corpus_name_census": {
+    "body": [
+      "P001",
+      "P006",
+      "P012",
+      "P013",
+      "P026",
+      "P027",
+      "P028",
+      "P029",
+      "P030",
+      "P038",
+      "P052",
+      "P057",
+      "P089",
+      "P133",
+      "P178",
+      "P197",
+      "P201",
+      "P226",
+      "P232",
+      "P239"
+    ],
+    "caption": [
+      "P001",
+      "P006",
+      "P012",
+      "P026",
+      "P027",
+      "P028",
+      "P029",
+      "P052",
+      "P089",
+      "P091",
+      "P133",
+      "P178",
+      "P218"
+    ],
+    "abstract": [
+      "P022",
+      "P028",
+      "P038"
+    ],
+    "table": [],
+    "body_related_without_literal_name": [
+      "P017"
+    ],
+    "bibliography_without_literal_narrative_name": [
+      "P017",
+      "P157"
+    ]
+  },
+  "scope": "Searches cite-stripped catalog body paragraphs, full figure captions, abstracts and table wrappers in 250 original article XMLs. Bibliography entries provide attribution context only. Separate supplements and linked materials fall outside this census.",
+  "records": {
+    "P001": {
+      "pmcid": "PMC13043293",
+      "doi": "10.1038/s41586-025-10058-2",
+      "title": "NAC controls nascent chain fate through tunnel sensing and chaperone action",
+      "xml_sha256": "645d5c15b9ceea344d5be2d58a19ccbc7466093b40c8fdfef9d4ac9ebad1f076",
+      "review_disposition": "direct",
+      "attributed_tool": "alphafold",
+      "use_type": "original modeling reported",
+      "version_reported": "Multimer",
+      "role": "Interpret the chaperone interactions observed during translation",
+      "use_summary": "The results and multiple figures credit AlphaFold models for structural comparisons involving the nascent polypeptide-associated complex. The article explicitly names multimer modeling.",
+      "scope": "Multimer is the named model type. The paper does not give a numbered software release in the cited passages.",
+      "named_paragraphs": [
+        {
+          "paragraph_index": 15,
+          "section": "NAC binds NC inside the ribosomal tunnel",
+          "paragraph_sha256": "adc377767659d459b0c3034f9a6c75eb0e595a893dcb684cbe662b517a5cab4f",
+          "matched_text": "AlphaFold"
+        },
+        {
+          "paragraph_index": 21,
+          "section": "Discussion",
+          "paragraph_sha256": "0470d86958d40b33c7883456308ebe287b5dbe2cffbb17e2679ff3e088e485f2",
+          "matched_text": "AlphaFold multimer"
+        }
+      ],
+      "figure_caption_anchors": [
+        {
+          "xml_id": "Fig3",
+          "label": "Fig. 3",
+          "paragraph_sha256": "2f4bd3f6e50fd0ce776adfce764788ac48401dc164b2dc06447ef63c7ef787fe",
+          "matched_text": "Alphafold"
+        },
+        {
+          "xml_id": "Fig12",
+          "label": "Extended Data Fig. 6",
+          "paragraph_sha256": "357c21a7e6d591021f3774320ec1b02262dfe36fde99d171b722789bfbf53582",
+          "matched_text": "Alphafold multimer"
+        },
+        {
+          "xml_id": "Fig6",
+          "label": "Fig. 6",
+          "paragraph_sha256": "d05c86b616038db0d43f1a3d8d1778b9834986270c87b43cfd468621463a9da1",
+          "matched_text": "Alphafold"
+        },
+        {
+          "xml_id": "Fig15",
+          "label": "Extended Data Fig. 9",
+          "paragraph_sha256": "efdca9ab5d60e1129ced887fba6ab20a6c67cdf5f3c5487014c8c4249552d39d",
+          "matched_text": "AlphaFold"
+        }
+      ],
+      "abstract_anchors": [],
+      "bibliography_mentions": [
+        {
+          "xml_id": "CR58",
+          "text_sha256": "c4f26d10f799035115e0d041925ade59b106614acb72e33e635711acd690e552"
+        }
+      ],
+      "citation_context_anchors": []
+    },
+    "P006": {
+      "pmcid": "PMC12222023",
+      "doi": "10.1038/s41586-024-08348-2",
+      "title": "Lithocholic acid binds TULP3 to activate sirtuins and AMPK to slow down ageing",
+      "xml_sha256": "745aee7367f340c234f320ce930e9b9e3b7d53db9cb48086cf5efdc9e45850d1",
+      "review_disposition": "direct",
+      "attributed_tool": "alphafold",
+      "use_type": "database models",
+      "version_reported": null,
+      "role": "Use database structures for ligand docking and structural alignment",
+      "use_summary": "The authors linked five AlphaFold Protein Structure Database entries. The human TULP3 model supplied a structure for AutoDock Vina, and the linked models also supported structural alignments.",
+      "scope": "The paper identifies database entries. It does not specify the deposited model release or report running the predictor.",
+      "named_paragraphs": [
+        {
+          "paragraph_index": 81,
+          "section": "Methods / Determination of the binding sites of TULP3 for LCA",
+          "paragraph_sha256": "4e11620a1e7568f7d76c1d9146ce12528b7adabbb40c4a1a229b8c006eb42a63",
+          "matched_text": "AlphaFold"
+        }
+      ],
+      "figure_caption_anchors": [
+        {
+          "xml_id": "Fig12",
+          "label": "Extended Data Fig. 8",
+          "paragraph_sha256": "3e6c39d7131a8c194ea86e84e584c7b75e8672f71959807238d75d42fe462613",
+          "matched_text": "AlphaFold"
+        },
+        {
+          "xml_id": "Fig17",
+          "label": "Extended Data Fig. 13",
+          "paragraph_sha256": "4cad0beaa52df5e43f2662a5384e9380f3135effb7e31e0409b745d0f2d69b3a",
+          "matched_text": "AlphaFold"
+        }
+      ],
+      "abstract_anchors": [],
+      "bibliography_mentions": [
+        {
+          "xml_id": "CR139",
+          "text_sha256": "6156b94f5a63bc7a3bd64a97e6afa0b48d91d91fda0206b4db8a35efc0e7c0ad"
+        },
+        {
+          "xml_id": "CR140",
+          "text_sha256": "9ae0b006612effbb4552176783e9a0c65545dd331ab266d4b8863e08ca370a8e"
+        }
+      ],
+      "citation_context_anchors": []
+    },
+    "P012": {
+      "pmcid": "PMC10794152",
+      "doi": "10.1038/s41586-023-06856-1",
+      "title": "The PfRCR complex bridges malaria parasite and erythrocyte during invasion",
+      "xml_sha256": "b9d8f60a2730819b0468fc9db5395368cd55566e731b211338ab87120ccff876",
+      "review_disposition": "direct",
+      "attributed_tool": "alphafold",
+      "use_type": "original predictions",
+      "version_reported": "2.1.1",
+      "role": "Interpret experimental structural data using AlphaFold2 predictions",
+      "use_summary": "The malaria study reports a local AlphaFold2 installation. A methods passage specifies version 2.1.1 and describes the predictions' contribution to interpretation of cryo-EM data.",
+      "scope": "The paper distinguishes predicted components from experimental structural observations.",
+      "named_paragraphs": [
+        {
+          "paragraph_index": 14,
+          "section": "Article body",
+          "paragraph_sha256": "78e83b81050f2abb0fca46788fb7bdc423b2c3da6b448ea4ab2659bd1fdedd73",
+          "matched_text": "AlphaFold2"
+        },
+        {
+          "paragraph_index": 17,
+          "section": "Article body",
+          "paragraph_sha256": "c1165870ad1fdb64332015706c1f0db91a85bc7cc9609744a3e68a9ec36e6738",
+          "matched_text": "AlphaFold2"
+        },
+        {
+          "paragraph_index": 42,
+          "section": "Article body",
+          "paragraph_sha256": "ad0d97b85d1c43f1b1e38ef2983a2bc42c94ca9fa24f48c96b3e5ebfd5b93ea9",
+          "matched_text": "AlphaFold2"
+        },
+        {
+          "paragraph_index": 44,
+          "section": "Article body",
+          "paragraph_sha256": "773a5a88068f69f37ab053554feb3c500badad00c103e45e875d69c21429c1ab",
+          "matched_text": "AlphaFold2"
+        },
+        {
+          "paragraph_index": 45,
+          "section": "Article body",
+          "paragraph_sha256": "0c5026c6f26df753be4f9af6e0950eedcf0d86e2c32e4a096887a0ad3454eebf",
+          "matched_text": "AlphaFold2"
+        },
+        {
+          "paragraph_index": 56,
+          "section": "Article body",
+          "paragraph_sha256": "8db40ddf7b54ee23d3791aa8b368a5e5c6760f76fad77a393a1f695ed1b5057f",
+          "matched_text": "AlphaFold2"
+        }
+      ],
+      "figure_caption_anchors": [
+        {
+          "xml_id": "Fig3",
+          "label": "Fig. 3",
+          "paragraph_sha256": "99785ffe9db8908ae5d7a1ea420662ec95ef068ee1b8427099093043f8d1b03d",
+          "matched_text": "AlphaFold2"
+        },
+        {
+          "xml_id": "Fig11",
+          "label": "Extended Data Fig. 7",
+          "paragraph_sha256": "ad7fdf100eb19a49564b57b2cecf1fa9243f28ee6fe6da0a91b7fe243d29d823",
+          "matched_text": "AlphaFold2"
+        },
+        {
+          "xml_id": "Fig4",
+          "label": "Fig. 4",
+          "paragraph_sha256": "33985f0a4c852dfd0579df853b3036e6989a328cd04ed2c9889d1d05cb837210",
+          "matched_text": "AlphaFold2"
+        }
+      ],
+      "abstract_anchors": [],
+      "bibliography_mentions": [
+        {
+          "xml_id": "CR28",
+          "text_sha256": "b7a2b7fa3342b91ae37a2e2e0c67877733338f0d1aea7e3b52a2f286e53fe1cd"
+        }
+      ],
+      "citation_context_anchors": []
+    },
+    "P017": {
+      "pmcid": "PMC10849945",
+      "doi": "10.1038/s41586-023-06955-z",
+      "title": "Functional and evolutionary significance of unknown genes from uncultivated taxa",
+      "xml_sha256": "30ec0e5d53a74c8542bbad741265fdc9b5cce616a96020c80a8c67d81b29bf1c",
+      "review_disposition": "direct",
+      "attributed_tool": "colabfold",
+      "use_type": "separate ColabFold observation",
+      "version_reported": null,
+      "role": "Predict structures for a catalogue of uncultivated taxa",
+      "use_summary": "The authors explicitly report running ColabFold for their representative protein families. Both a results and a methods passage identify the service.",
+      "scope": "The authors cite an AlphaFold database paper to support interpretation of prediction confidence. They do not name an AlphaFold backend or edition for their ColabFold runs.",
+      "named_paragraphs": [
+        {
+          "paragraph_index": 15,
+          "section": "Functional predictions",
+          "paragraph_sha256": "ddae0de24663997034c32d17ace92d5b25ebab20957835badb48f46a18fb9227",
+          "matched_text": "ColabFold"
+        },
+        {
+          "paragraph_index": 71,
+          "section": "Methods / Structural predictions",
+          "paragraph_sha256": "0a42302032f89ffdaf3932da07ec4899ab714c0565168803e4d1bba41ebcddf6",
+          "matched_text": "ColabFold"
+        }
+      ],
+      "figure_caption_anchors": [],
+      "abstract_anchors": [],
+      "bibliography_mentions": [
+        {
+          "xml_id": "CR35",
+          "text_sha256": "b5bd7feed3e3a3bba513b7a457e5ca13bb86e17db7f3fbc22e026e2cf55d82a5"
+        },
+        {
+          "xml_id": "CR80",
+          "text_sha256": "bad9dd93d7de51cf2b4a4f2d68fe69e5fa7897db157be110f9a4388cc24f1d32"
+        }
+      ],
+      "citation_context_anchors": [
+        {
+          "paragraph_index": 71,
+          "section": "Methods / Structural predictions",
+          "paragraph_sha256": "0a42302032f89ffdaf3932da07ec4899ab714c0565168803e4d1bba41ebcddf6",
+          "cited_ids": [
+            "CR80"
+          ]
+        }
+      ]
+    },
+    "P022": {
+      "pmcid": "PMC11779638",
+      "doi": "10.1038/s41586-024-07559-x",
+      "title": "Determining structures of RNA conformers using AFM and deep neural networks",
+      "xml_sha256": "5ccba4c1d2d0484d1d2333343940709f098753424084a66bf821e1f6d514c220",
+      "review_disposition": "context-only",
+      "attributed_tool": "alphafold",
+      "use_type": "background only",
+      "version_reported": null,
+      "role": "Contextual comparison with protein structure prediction",
+      "use_summary": "The abstract mentions AlphaFold while explaining how RNA conformers motivate a different prediction problem.",
+      "scope": "The abstract supplies no evidence that the researchers used AlphaFold in their RNA conformer workflow.",
+      "named_paragraphs": [],
+      "figure_caption_anchors": [],
+      "abstract_anchors": [
+        {
+          "xml_id": "Abs1",
+          "paragraph_sha256": "b4dd1aae8bfee90bd87a5a29784eee4595149093d5b13888cebcfd7e88ee0d87",
+          "matched_text": "AlphaFold"
+        }
+      ],
+      "bibliography_mentions": [
+        {
+          "xml_id": "CR5",
+          "text_sha256": "6ee7bd013aba47da5340c9bd1f88b47beaa6fb14221ac79b07570cb47d791e01"
+        }
+      ],
+      "citation_context_anchors": []
+    },
+    "P026": {
+      "pmcid": "PMC11946911",
+      "doi": "10.1038/s41586-024-08493-8",
+      "title": "Structure and mechanism of the Zorya anti-phage defence system",
+      "xml_sha256": "a187abeddf33a0f8370df96cf901492dd9a4d099d3a940545d5ebdc873432daf",
+      "review_disposition": "direct",
+      "attributed_tool": "alphafold",
+      "use_type": "original predictions",
+      "version_reported": "2 and 3",
+      "role": "Compare structural predictions with experimental observations",
+      "use_summary": "The bacterial defence study reports using AlphaFold2 and AlphaFold3. A separate methods passage credits ColabFold v1.5.2 for comparative modeling.",
+      "scope": "The article names more than one prediction workflow. Its ColabFold version belongs to the wrapper.",
+      "named_paragraphs": [
+        {
+          "paragraph_index": 13,
+          "section": "Article body",
+          "paragraph_sha256": "c66f56c8c3c0b5aa854c612b476b3de868cb0b6bdef357aa216dff7984b2b26a",
+          "matched_text": "AlphaFold3"
+        },
+        {
+          "paragraph_index": 14,
+          "section": "Article body",
+          "paragraph_sha256": "2a9d9c9e6deccf0d6092956eeda7cc7afbb4d78d576841771e3150d4c72a0ea4",
+          "matched_text": "AlphaFold3"
+        },
+        {
+          "paragraph_index": 39,
+          "section": "Article body",
+          "paragraph_sha256": "c3f3eda6c3511d6333cc9f6f7d34fca32457c99d98ea0141232b111dcef13ce0",
+          "matched_text": "AlphaFold2"
+        },
+        {
+          "paragraph_index": 53,
+          "section": "Article body",
+          "paragraph_sha256": "01c61918d887b2cd5f147dedf9a4ac0130bce39e8cacf4619e504859e69eb4ec",
+          "matched_text": "ColabFold"
+        }
+      ],
+      "figure_caption_anchors": [
+        {
+          "xml_id": "Fig9",
+          "label": "Extended Data Fig. 4",
+          "paragraph_sha256": "62828abbcaa7fb940c99e971548ab40f699e10fa7da5c43b04dbd67584805855",
+          "matched_text": "AlphaFold3"
+        },
+        {
+          "xml_id": "Fig12",
+          "label": "Extended Data Fig. 7",
+          "paragraph_sha256": "c2d86f5492dc7b6cc1ba84c9607e13caec9f1bf750fea06cd3c1824efc17d9d9",
+          "matched_text": "AlphaFold3"
+        },
+        {
+          "xml_id": "Fig13",
+          "label": "Extended Data Fig. 8",
+          "paragraph_sha256": "b7b693c36b184020b39bc7531e0743c7f96a67b4619fd72a8a6e127bc0e825b7",
+          "matched_text": "AlphaFold3"
+        }
+      ],
+      "abstract_anchors": [],
+      "bibliography_mentions": [
+        {
+          "xml_id": "CR24",
+          "text_sha256": "3579a5f7e228aa492e6081d479a64de3c9db03977ddafe29b1f38fd05cbb7ddc"
+        },
+        {
+          "xml_id": "CR71",
+          "text_sha256": "2f003695e69f8ed3211e04ac74139104a5d0a40a819a76d8089288e8ca067cd1"
+        }
+      ],
+      "citation_context_anchors": []
+    },
+    "P027": {
+      "pmcid": "PMC12779559",
+      "doi": "10.1038/s41586-025-09853-8",
+      "title": "An RNA splicing system that excises DNA transposons from animal mRNAs",
+      "xml_sha256": "5c7736fa8079efb345b09556dc4290f29b89ffc1ea02f7c7026616798b8c6fa1",
+      "review_disposition": "direct",
+      "attributed_tool": "alphafold",
+      "use_type": "original predictions",
+      "version_reported": "3",
+      "role": "Assess proposed protein interactions using structural models",
+      "use_summary": "The authors name AlphaFold3 and the AlphaFold Server for protein-interaction modeling. Extended Data Fig. 10 calls the illustrated model an AlphaFold Multimer prediction.",
+      "scope": "The caption uses a generic multimer label. The methods identify the server and generation, and do not establish a second run of the earlier Multimer implementation.",
+      "named_paragraphs": [
+        {
+          "paragraph_index": 12,
+          "section": "Article body",
+          "paragraph_sha256": "6d00f14fb644875fd239c240455d505fe89da27d069f0e915c396f86220a6d45",
+          "matched_text": "AlphaFold3"
+        },
+        {
+          "paragraph_index": 58,
+          "section": "Article body",
+          "paragraph_sha256": "3fede74c465c12d75816b778528ce2b18e0c722cfbd40f2d986884cd2be8369b",
+          "matched_text": "AlphaFold3"
+        }
+      ],
+      "figure_caption_anchors": [
+        {
+          "xml_id": "Fig15",
+          "label": "Extended Data Fig. 10",
+          "paragraph_sha256": "4a4692c307385fddd0a30a16fbb9d3d691590478f8fdc308978a29243aa3fcc0",
+          "matched_text": "AlphaFold Multimer"
+        }
+      ],
+      "abstract_anchors": [],
+      "bibliography_mentions": [
+        {
+          "xml_id": "CR67",
+          "text_sha256": "78e5257c74d1390341268361f37990ba6af9fe067b0cf6e967dcfe61619fd062"
+        }
+      ],
+      "citation_context_anchors": []
+    },
+    "P028": {
+      "pmcid": "PMC11839476",
+      "doi": "10.1038/s41586-024-08467-w",
+      "title": "The structure of apolipoprotein B100 from human low-density lipoprotein",
+      "xml_sha256": "6b3c7c80d635ca977fcf37f0707536890bcbb3498345dca7c16d332002d5a6be",
+      "review_disposition": "direct",
+      "attributed_tool": "alphafold",
+      "use_type": "original predictions",
+      "version_reported": "2 and 3",
+      "role": "Model apolipoprotein B100 and assess a possible protein complex",
+      "use_summary": "The authors distinguish AlphaFold2 structure predictions for apoB100 from an AlphaFold3 server analysis of a potential complex. The methods identify ColabFold for the earlier prediction workflow.",
+      "scope": "Paragraph 3 provides background. The results and methods give separate evidence of study use for the two generations.",
+      "named_paragraphs": [
+        {
+          "paragraph_index": 3,
+          "section": "Main",
+          "paragraph_sha256": "0f94ae996e5491387beaa4b249de3a4872e71f174005cdf8645a0eecfff73357",
+          "matched_text": "AlphaFold"
+        },
+        {
+          "paragraph_index": 5,
+          "section": "Atomic model of apoB100",
+          "paragraph_sha256": "67a6414e5eac8ac270f6d0f80c974a31b0f311fecb6550f1b6f0e507d4a501e0",
+          "matched_text": "AlphaFold2"
+        },
+        {
+          "paragraph_index": 7,
+          "section": "Homology with the LLTP superfamily",
+          "paragraph_sha256": "2d0405504aed643468a70df626c0a03963bbad6bac0a1776ec0bde176ba5bd49",
+          "matched_text": "AF2"
+        },
+        {
+          "paragraph_index": 10,
+          "section": "L-face inserts",
+          "paragraph_sha256": "c4b187201e2538cf42869c000c87be59142bb2332088a0c63260cd182bc0a5bd",
+          "matched_text": "AF2"
+        },
+        {
+          "paragraph_index": 11,
+          "section": "R-face inserts",
+          "paragraph_sha256": "e08b0584e3d55463ce590c9c43769a1b54b25f8c738422bf5c5b4df591ae1475",
+          "matched_text": "AF2"
+        },
+        {
+          "paragraph_index": 14,
+          "section": "Discussion",
+          "paragraph_sha256": "efea95eaca9e2affa2e101c4daac09f32fd71cbd7a0fb5df7adf38d980b2c032",
+          "matched_text": "AlphaFold3"
+        },
+        {
+          "paragraph_index": 15,
+          "section": "Discussion",
+          "paragraph_sha256": "70ae70f387474013ec9eecf3399dd91c7be5805a67b63584e2580a52a3eef459",
+          "matched_text": "AF2"
+        },
+        {
+          "paragraph_index": 22,
+          "section": "Methods / Model building, refinement and analysis",
+          "paragraph_sha256": "894e203d8cae2a4973f6c3a01cf5ff186ab7c93785c37ef9eef668c1732a9a32",
+          "matched_text": "AF2"
+        },
+        {
+          "paragraph_index": 23,
+          "section": "Methods / Model building, refinement and analysis",
+          "paragraph_sha256": "19f5b3e2477d9b01b7b4e58dfcb9b451bf34fbf16004db696d26ff58a072ce6c",
+          "matched_text": "AF2"
+        },
+        {
+          "paragraph_index": 24,
+          "section": "Methods / Model building, refinement and analysis",
+          "paragraph_sha256": "06c66021212a64672a6dfbb811016ae5245901b8f0aa9dab4b46228f2887776a",
+          "matched_text": "AF2"
+        },
+        {
+          "paragraph_index": 26,
+          "section": "Methods / Model building, refinement and analysis / AF2 PAE-matrix-based model segmentation",
+          "paragraph_sha256": "4d4e249afc8557d1fcdb160e33da6c62ad0daaf4e4a126842087ea9e3fad3bf2",
+          "matched_text": "AF2"
+        }
+      ],
+      "figure_caption_anchors": [
+        {
+          "xml_id": "Fig9",
+          "label": "Extended Data Fig. 5",
+          "paragraph_sha256": "37bf144dcba9e913ce74a569f3ed8066285c618841bf14897cc116c790f19f4a",
+          "matched_text": "AlphaFold2"
+        },
+        {
+          "xml_id": "Fig2",
+          "label": "Fig. 2",
+          "paragraph_sha256": "e58708dfabcbfd6e5c602896b146a46bf137efc2421433048107d704eeed45cf",
+          "matched_text": "AF2"
+        },
+        {
+          "xml_id": "Fig12",
+          "label": "Extended Data Fig. 8",
+          "paragraph_sha256": "de6fbf0ed582e569d267b9c45691229ac0c7b74f9c0bf49bca7e8236dac2c157",
+          "matched_text": "AlphaFold2"
+        },
+        {
+          "xml_id": "Fig13",
+          "label": "Extended Data Fig. 9",
+          "paragraph_sha256": "9e0d09ab9dcee3c912a47df140bf1432b111abb7af235fafa0ccdf96dcd7a07e",
+          "matched_text": "AF2"
+        }
+      ],
+      "abstract_anchors": [
+        {
+          "xml_id": "Abs1",
+          "paragraph_sha256": "dbdee575c646c40e5a87bee9ae2db250dd70e79cfbda8738bb41f59ff077dcb0",
+          "matched_text": "AlphaFold2"
+        }
+      ],
+      "bibliography_mentions": [
+        {
+          "xml_id": "CR4",
+          "text_sha256": "5d64ba6939012b19c10317d9726205d65117512be68ac64ac383178c246be9cf"
+        },
+        {
+          "xml_id": "CR18",
+          "text_sha256": "23cb84c2f2fbad756ca7bbfb53f5d814b2dec27bbd9c12b8b782accb3f150812"
+        },
+        {
+          "xml_id": "CR39",
+          "text_sha256": "0e578261c8e122a40d0b1fd1d4c86bea4148e948e21da302af312c67e1c8be6d"
+        },
+        {
+          "xml_id": "CR47",
+          "text_sha256": "db8522c17762826699efa59d6379a8e325989dcfbc83cb30d80fced41e5481af"
+        }
+      ],
+      "citation_context_anchors": []
+    },
+    "P029": {
+      "pmcid": "PMC7618714",
+      "doi": "10.1038/s41586-025-09834-x",
+      "title": "A direct role for a mitochondrial targeting sequence in signaling stress",
+      "xml_sha256": "e4a97689207af74f04de28e08e53fd28f02f5589e0be6aa1fc53d12589ae281d",
+      "review_disposition": "direct",
+      "attributed_tool": "alphafold",
+      "use_type": "original modeling reported",
+      "version_reported": "3",
+      "role": "Assess a proposed interaction in a mitochondrial stress study",
+      "use_summary": "The authors attribute their structural interaction model to AlphaFold3 in the results and Figure 5d.",
+      "scope": "The source reports a model-based interpretation alongside the study's other experimental observations.",
+      "named_paragraphs": [
+        {
+          "paragraph_index": 27,
+          "section": "Defining essential features of MTSMge1",
+          "paragraph_sha256": "bf25a959144b3ff9ae82a53e6dba0aab8a16a39b0edfbf8c068f1a9577896fab",
+          "matched_text": "AlphaFold3"
+        }
+      ],
+      "figure_caption_anchors": [
+        {
+          "xml_id": "F5",
+          "label": "Fig. 5",
+          "paragraph_sha256": "cf368b7eb63651436c338c3015ef553d2542f4e620603405dacba5e020c1b856",
+          "matched_text": "AlphaFold3"
+        }
+      ],
+      "abstract_anchors": [],
+      "bibliography_mentions": [
+        {
+          "xml_id": "R42",
+          "text_sha256": "3beb73fe6637ea4387099912c77a41e61ab09d855103850e9776d6921629e499"
+        }
+      ],
+      "citation_context_anchors": []
+    },
+    "P030": {
+      "pmcid": "PMC10830416",
+      "doi": "10.1038/s41586-023-06933-5",
+      "title": "Template and target-site recognition by human LINE-1 in retrotransposition",
+      "xml_sha256": "520c2fca114e60be3cab04225f3fcd0d843f29ad217fe67ea696541939aab4cc",
+      "review_disposition": "direct",
+      "attributed_tool": "alphafold",
+      "use_type": "prediction used; origin unspecified",
+      "version_reported": null,
+      "role": "Use an AlphaFold model in interpretation of a cryo-EM structure",
+      "use_summary": "The human LINE-1 study identifies a predicted AlphaFold model as a structural input for interpreting the experimental map.",
+      "scope": "The named passages give neither the AlphaFold release nor the model's acquisition route. Both an author-run prediction and use of an existing model remain possible.",
+      "named_paragraphs": [
+        {
+          "paragraph_index": 4,
+          "section": "Article body",
+          "paragraph_sha256": "4911c01442e981ae21ff1e3060cc593f1e2ef1c94d69e9f8c4f53e7913dab713",
+          "matched_text": "AlphaFold"
+        },
+        {
+          "paragraph_index": 27,
+          "section": "Article body",
+          "paragraph_sha256": "fc8fc74655a750921036a2e32fbc93f6877a6927cb3de75a596f11c667a05468",
+          "matched_text": "AlphaFold"
+        }
+      ],
+      "figure_caption_anchors": [],
+      "abstract_anchors": [],
+      "bibliography_mentions": [
+        {
+          "xml_id": "CR36",
+          "text_sha256": "845d55778467b92391fbddce526c0472b1beadce501717bfb08dc43e8773ce27"
+        }
+      ],
+      "citation_context_anchors": []
+    },
+    "P038": {
+      "pmcid": "PMC13581589",
+      "doi": "10.1038/s41586-026-10993-8",
+      "title": "TM184C is a GPCR-like regulator of intercellular exchange and autophagy",
+      "xml_sha256": "ccafee9b75be7412b12beb07f4a3ac0883682a5b40f0389d3c96f6f09d5e909a",
+      "review_disposition": "direct",
+      "attributed_tool": "alphafold",
+      "use_type": "database models",
+      "version_reported": "2",
+      "role": "Search archived protein structures for similarity to a known fold",
+      "use_summary": "The authors downloaded the AlphaFold database on 20 July 2023 and screened its AlphaFold2 models for structural homology. They name TM-align for comparison and the afdb50-minimal Foldseek database for an additional search.",
+      "scope": "The article's introductory mention and its discussion of an inverse AlphaFold problem are contextual. The dated download and search methods establish actual database use.",
+      "named_paragraphs": [
+        {
+          "paragraph_index": 1,
+          "section": "Main",
+          "paragraph_sha256": "3ffc2be0ae8c92f5144b722d66bab988f220584c775967bb4cc8bd523c8e3525",
+          "matched_text": "AF2"
+        },
+        {
+          "paragraph_index": 2,
+          "section": "Main",
+          "paragraph_sha256": "456c9d0354c74a1dfd0ebe8123f3d1718d1f229a0231d057636bcfdbfa861ef4",
+          "matched_text": "Alphafold"
+        },
+        {
+          "paragraph_index": 4,
+          "section": "Superdark 7TM families resemble GPCRs",
+          "paragraph_sha256": "94374ed45ffc46cc64e3e7b29fb456360bc879aaff8a756d797d3157380b8461",
+          "matched_text": "Alphafold2"
+        },
+        {
+          "paragraph_index": 5,
+          "section": "Superdark 7TM families resemble GPCRs",
+          "paragraph_sha256": "32062ed1db558ad6e002fddea1e7bc90e4afcda41efeb0ad8dee0515ff276517",
+          "matched_text": "AF2"
+        },
+        {
+          "paragraph_index": 6,
+          "section": "Superdark 7TM families resemble GPCRs",
+          "paragraph_sha256": "634f4a460a43f9951b836bc07c26257a0fad76c5903515a80394feaaf5788bab",
+          "matched_text": "AF2"
+        },
+        {
+          "paragraph_index": 7,
+          "section": "Superdark 7TM families resemble GPCRs",
+          "paragraph_sha256": "a81d0784600cb0372d529ae8852163d1df0f32521639f471b3236dd6a79af94a",
+          "matched_text": "AlphaFold"
+        },
+        {
+          "paragraph_index": 35,
+          "section": "Discussion",
+          "paragraph_sha256": "837fe2488bdfb2d5345a2d669f6f7174f3667a45a4257e08524c4b737f8791f3",
+          "matched_text": "AF2"
+        },
+        {
+          "paragraph_index": 40,
+          "section": "Methods / Downloading the AF2 v.4 dataset",
+          "paragraph_sha256": "f34f96b9bc2cd6d6bb718857df99d01ff26b78cf4d199b099774156db9a26522",
+          "matched_text": "AlphaFold"
+        },
+        {
+          "paragraph_index": 41,
+          "section": "Methods / Preparing the AF2 database for distributed computing",
+          "paragraph_sha256": "11105bd328e95ce2b0d2d12cb68ea312efcd2ed4838d4388d89af57ae290f8e4",
+          "matched_text": "AF2"
+        },
+        {
+          "paragraph_index": 42,
+          "section": "Methods / Identifying superdark GPCR-like folds",
+          "paragraph_sha256": "c15b79e01b16ac1aa8904b6a522b4d3d2193e561bb8b95a5c08e66bbfb7a8980",
+          "matched_text": "AF2"
+        },
+        {
+          "paragraph_index": 43,
+          "section": "Methods / Aligning hits",
+          "paragraph_sha256": "3dc0a71f27be4e37425cf44d1e24281bb387eeadc78e07c4b715177a1e7a5612",
+          "matched_text": "AlphaFold"
+        },
+        {
+          "paragraph_index": 56,
+          "section": "Methods / Foldseek structural searches against the afdb50-minimal database",
+          "paragraph_sha256": "089226a086f0ac3733e8700dc8307b6c4cade066523766d1912ac5ef01131417",
+          "matched_text": "afdb50"
+        },
+        {
+          "paragraph_index": 57,
+          "section": "Methods / Automated pocket detection with pHinder",
+          "paragraph_sha256": "607195e9c74f994d5e1d59090837da05af678b2078bf69bff896aae959d90159",
+          "matched_text": "AF2"
+        },
+        {
+          "paragraph_index": 61,
+          "section": "Methods / Identifying arrestin codes",
+          "paragraph_sha256": "62f9bcfc69e07482723cbfcc10d74eb07b0504c3a0a6a9b71d0d1e1acb5e3970",
+          "matched_text": "AF2"
+        }
+      ],
+      "figure_caption_anchors": [
+        {
+          "xml_id": "Fig1",
+          "label": "Fig. 1",
+          "paragraph_sha256": "7a9acf198a653ab0d4731d6761c1e87b3061c39e3d006350ba11994ed40bbd98",
+          "matched_text": "AF2"
+        },
+        {
+          "xml_id": "Fig8",
+          "label": "Extended Data Fig. 3",
+          "paragraph_sha256": "8bec036332cad82432c164f104588c5621610a023974ecf4fd1fb7cb3f2f1519",
+          "matched_text": "AF2"
+        },
+        {
+          "xml_id": "Fig9",
+          "label": "Extended Data Fig. 4",
+          "paragraph_sha256": "d81514fd984fe8d7936a21ce91340e4ba6846b7dffe4fedfa7e452b6c237139d",
+          "matched_text": "AF2"
+        },
+        {
+          "xml_id": "Fig10",
+          "label": "Extended Data Fig. 5",
+          "paragraph_sha256": "2e26581d8b163b1440f7fd33124397d903b9ffd88f851a7914b3b266dbbe2dd6",
+          "matched_text": "AF2"
+        }
+      ],
+      "abstract_anchors": [
+        {
+          "xml_id": "Abs1",
+          "paragraph_sha256": "998e068a76cb02b9078a870946000f1e7e963efaa8e96850dad4e093a3f846f1",
+          "matched_text": "AlphaFold2"
+        }
+      ],
+      "bibliography_mentions": [
+        {
+          "xml_id": "CR4",
+          "text_sha256": "d27f1c2a110fa32e48fdccbd2a6e673d2b8dfeabfc55178370f8316d51f4446e"
+        },
+        {
+          "xml_id": "CR5",
+          "text_sha256": "8e31cff3dfc0fe4bb69898e01b707e5377abaca1325526912a507f6c0c9adb6d"
+        }
+      ],
+      "citation_context_anchors": []
+    },
+    "P052": {
+      "pmcid": "PMC13668671",
+      "doi": "10.1038/s41586-026-10952-3",
+      "title": "Creating bottom-up RNA transfer vehicles from synthetic protein assemblies",
+      "xml_sha256": "6ef0e991748f47a416f8324e742a7c81bbfc2c42bdbefaf6a6ebfc61ebcf5392",
+      "review_disposition": "direct",
+      "attributed_tool": "alphafold",
+      "use_type": "original predictions and comparative model inputs",
+      "version_reported": "2 and 3",
+      "role": "Interpret structural data using predicted models",
+      "use_summary": "The synthetic assembly study reports AlphaFold3 server predictions and uses AlphaFold2 predictions in a separate comparison. It also attributes other comparative predictions to ESMFold.",
+      "scope": "The source distinguishes the predictors. The AlphaFold2 comparison alone does not establish an AlphaFold database release or a fresh local run.",
+      "named_paragraphs": [
+        {
+          "paragraph_index": 8,
+          "section": "Article body",
+          "paragraph_sha256": "4b8bfef11346b69d9457f99dce1bce38b2b09fbcd6a404514928477254a659f1",
+          "matched_text": "AlphaFold"
+        },
+        {
+          "paragraph_index": 25,
+          "section": "Article body",
+          "paragraph_sha256": "a0d825eccfdfba5fdd50b98ea56bbdddb9e09014fbd013e56db8e28ac1deab3c",
+          "matched_text": "AlphaFold2"
+        },
+        {
+          "paragraph_index": 39,
+          "section": "Article body",
+          "paragraph_sha256": "6ee9b777955c7274994070d875110aff4d3135631362edd0bcb434c0e47fef07",
+          "matched_text": "AlphaFold3"
+        }
+      ],
+      "figure_caption_anchors": [
+        {
+          "xml_id": "Fig10",
+          "label": "Extended Data Fig. 6",
+          "paragraph_sha256": "baed9615e8e908603ce6be7a7df53b024819d0b586ce9e9bbc9bba2045006f33",
+          "matched_text": "AlphaFold3"
+        },
+        {
+          "xml_id": "Fig11",
+          "label": "Extended Data Fig. 7",
+          "paragraph_sha256": "afac21ff28574176b508466e3199011c615eb46721e53e8c8e96ddeed0a478cd",
+          "matched_text": "AlphaFold2"
+        }
+      ],
+      "abstract_anchors": [],
+      "bibliography_mentions": [
+        {
+          "xml_id": "CR42",
+          "text_sha256": "ec376c8dfba5282d5060a4cc1138ad6f0596404587b9ac5d46487cb86b29f7e8"
+        },
+        {
+          "xml_id": "CR46",
+          "text_sha256": "bdf2989c224028ef5f20467b6672947cb2fc701e8d88ee90c66fabc8e9409d73"
+        }
+      ],
+      "citation_context_anchors": []
+    },
+    "P057": {
+      "pmcid": "PMC13645618",
+      "doi": "10.1038/s41586-026-10937-2",
+      "title": "Structure and operating principles of a monkeypox virus replisome",
+      "xml_sha256": "675976b3e545a787dc4b1e4fc4680056a08534b9a45ab494b7fa826dc26bac6a",
+      "review_disposition": "direct",
+      "attributed_tool": "alphafold",
+      "use_type": "original predictions",
+      "version_reported": "3",
+      "role": "Compare models with experimental structural observations",
+      "use_summary": "The virology study explicitly reports using AlphaFold 3. The article and figure captions use the abbreviation AF3.",
+      "scope": "This record credits structural modeling at the study level.",
+      "named_paragraphs": [
+        {
+          "paragraph_index": 20,
+          "section": "Article body",
+          "paragraph_sha256": "f4e1778d47ca81479eeada3fc854b86768cfeba359cd3b6f2020a4a941f7c691",
+          "matched_text": "AF3"
+        },
+        {
+          "paragraph_index": 21,
+          "section": "Article body",
+          "paragraph_sha256": "904b44bf4dc1fed31c4b281ee44e450f84dcd8f30962c17696f1534bc0f144fe",
+          "matched_text": "AlphaFold 3"
+        },
+        {
+          "paragraph_index": 27,
+          "section": "Article body",
+          "paragraph_sha256": "7590426dffd4624fa5f847db794db6922aaa48f63bb55128984e0e52c057152a",
+          "matched_text": "AF3"
+        }
+      ],
+      "figure_caption_anchors": [
+        {
+          "xml_id": "Fig3",
+          "label": "Fig. 3",
+          "paragraph_sha256": "9220a62b7588987c59777b73fad531ee567bb8b4e8953371ded89696fa0f0e14",
+          "matched_text": "AF3"
+        },
+        {
+          "xml_id": "Fig13",
+          "label": "Extended Data Fig. 8",
+          "paragraph_sha256": "5a52faf96c9418abb22407980e3b6ac4cde65286f6dcaf15fc28c8137ae75bb9",
+          "matched_text": "AF3"
+        }
+      ],
+      "abstract_anchors": [],
+      "bibliography_mentions": [
+        {
+          "xml_id": "CR25",
+          "text_sha256": "a82795141d9c32906f8c0eea226c1957a715bd0cb0b4a79aa2b5b4fa028b7559"
+        }
+      ],
+      "citation_context_anchors": []
+    },
+    "P089": {
+      "pmcid": "PMC10703697",
+      "doi": "10.1038/s41588-023-01561-1",
+      "title": "Noncoding mutations cause super-enhancer retargeting resulting in protein synthesis dysregulation during B cell lymphoma progression",
+      "xml_sha256": "797f72ef972809efe0e2165df2e1b17c3e883e9ddbc7451c15e9573fa77fadd9",
+      "review_disposition": "direct",
+      "attributed_tool": "alphafold",
+      "use_type": "prediction used; origin unspecified",
+      "version_reported": null,
+      "role": "Interpret a lymphoma-associated RNA-processing complex using mixed structural sources",
+      "use_summary": "Extended Data Fig. 8g attributes ZCCHC7 and PAPD5 models to AlphaFold. It identifies the MTR4 and RNA coordinates as PDB 7S7B in the same illustration.",
+      "scope": "The paper does not identify the AlphaFold generation, acquisition route or a prediction of the entire experimental complex.",
+      "named_paragraphs": [
+        {
+          "paragraph_index": 11,
+          "section": "Main / DHL-specific mutations occur within SE-embedded promoters / PAX5/ZCCHC7 alterations affect pre-rRNA processing",
+          "paragraph_sha256": "00959efe9bc3c82013b55eca054c354a0e7f2a5a75928fbf4ef038e0dc0b47fa",
+          "matched_text": "AlphaFold"
+        }
+      ],
+      "figure_caption_anchors": [
+        {
+          "xml_id": "Fig16",
+          "label": "Extended Data Fig. 8",
+          "paragraph_sha256": "66bb18e7f38058476e30d2c5b4b2a4253e3b9f95ceba05b2b722da9579749a57",
+          "matched_text": "alpha-fold"
+        }
+      ],
+      "abstract_anchors": [],
+      "bibliography_mentions": [
+        {
+          "xml_id": "CR58",
+          "text_sha256": "d6ea47a4d97ee1c53dfb6446f1e92de5e380c49e9b9773a4623fa7435fda2de6"
+        }
+      ],
+      "citation_context_anchors": []
+    },
+    "P091": {
+      "pmcid": "PMC12807871",
+      "doi": "10.1038/s41588-025-02431-8",
+      "title": "Saturation mutagenesis identifies activating and resistance-inducing FGFR kinase domain mutations",
+      "xml_sha256": "7cf39be32673b003d9402dafbb2b43027233f9b4fb31c07518b564b0e1f682cb",
+      "review_disposition": "direct",
+      "attributed_tool": "alphafold",
+      "use_type": "prediction reported in caption",
+      "version_reported": "2",
+      "role": "Interpret a structural comparison in an FGFR kinase study",
+      "use_summary": "Extended Data Fig. 4 explicitly attributes a structure prediction to AlphaFold2.",
+      "scope": "The attribution is in the figure caption. It identifies the predictor generation but no software build or source coordinate archive.",
+      "named_paragraphs": [],
+      "figure_caption_anchors": [
+        {
+          "xml_id": "Fig9",
+          "label": "Extended Data Fig. 4",
+          "paragraph_sha256": "9d7c76727e291638ceca3bf5b4a9a72222dc4d2fa4ccf85b9b089ef3e517ac0f",
+          "matched_text": "AlphaFold2"
+        }
+      ],
+      "abstract_anchors": [],
+      "bibliography_mentions": [],
+      "citation_context_anchors": []
+    },
+    "P133": {
+      "pmcid": "PMC12695660",
+      "doi": "10.1038/s41588-025-02388-8",
+      "title": "Genome-scale CRISPR screens identify PTGES3 as a direct modulator of androgen receptor function in advanced prostate cancer",
+      "xml_sha256": "f70438623e8599bd86e6c1b747ee584bd36e8afbc84d715badca1641edf29f25",
+      "review_disposition": "direct",
+      "attributed_tool": "alphafold",
+      "use_type": "original modeling reported",
+      "version_reported": "3",
+      "role": "Model androgen receptor interactions with PTGES3",
+      "use_summary": "The authors credit AlphaFold3 alongside experimental PDB structures. Figure 4 and Extended Data Fig. 7 identify models of the androgen receptor and PTGES3 interaction. The methods describe displaying pLDDT confidence.",
+      "scope": "The structure comparisons and confidence displays provide computational evidence. The article reports its physical binding assays separately.",
+      "named_paragraphs": [
+        {
+          "paragraph_index": 34,
+          "section": "Methods / Structural modeling of AR–PTGES3 complexes",
+          "paragraph_sha256": "f03b23bd4e1e17e15c34a7b48104779383829e419d2fcef5fe7bd31cc36473b4",
+          "matched_text": "Alphafold 3"
+        }
+      ],
+      "figure_caption_anchors": [
+        {
+          "xml_id": "Fig4",
+          "label": "Fig. 4",
+          "paragraph_sha256": "6c1d168a98d1f3ec92c17f5df4ed60217776cd0df06548b519b77412b98ac50f",
+          "matched_text": "AlphaFold"
+        },
+        {
+          "xml_id": "Fig13",
+          "label": "Extended Data Fig. 7",
+          "paragraph_sha256": "2270557f65487cc2e234bd67c2d70873d23810b641c998865bd5cfc0ed9b637c",
+          "matched_text": "AlphaFold"
+        }
+      ],
+      "abstract_anchors": [],
+      "bibliography_mentions": [
+        {
+          "xml_id": "CR69",
+          "text_sha256": "a48efceb1df9f800d448eb9335bb62c5f92a8e373488dfaef57a94669cf1fdcc"
+        }
+      ],
+      "citation_context_anchors": []
+    },
+    "P157": {
+      "pmcid": "PMC11525184",
+      "doi": "10.1038/s41588-024-01896-3",
+      "title": "Statistically and functionally fine-mapped blood eQTLs and pQTLs from 1,405 humans reveal distinct regulation patterns and disease relevance",
+      "xml_sha256": "98edf86475be2175e390999f6b7b6cd2ec2d2aefd39c79956a91384df78b59d1",
+      "review_disposition": "context-only",
+      "attributed_tool": "alphafold",
+      "use_type": "reference titles only",
+      "version_reported": null,
+      "role": "Discuss a possible future use of folding features",
+      "use_summary": "The discussion cites two AlphaFold references when proposing that future pQTL work could integrate effects on folding. The authors do not report using AlphaFold in this study.",
+      "scope": "The two cited titles contain the program name. The narrative discusses future work.",
+      "named_paragraphs": [],
+      "figure_caption_anchors": [],
+      "abstract_anchors": [],
+      "bibliography_mentions": [
+        {
+          "xml_id": "CR58",
+          "text_sha256": "c4f26d10f799035115e0d041925ade59b106614acb72e33e635711acd690e552"
+        },
+        {
+          "xml_id": "CR59",
+          "text_sha256": "9e0e585989e290ff285171036e5a8600335447d870ee0a7b0f74cde234512ab4"
+        }
+      ],
+      "citation_context_anchors": [
+        {
+          "paragraph_index": 35,
+          "section": "Discussion",
+          "paragraph_sha256": "cff4f4c3242f5b62bb4686fd559f5341e3c278874ada1fd2a1a88e5e11a33aad",
+          "cited_ids": [
+            "CR58",
+            "CR59"
+          ]
+        }
+      ]
+    },
+    "P201": {
+      "pmcid": "PMC11568790",
+      "doi": "10.1016/j.ajhg.2024.09.004",
+      "title": "Profiling genetically driven alternative splicing across the Indonesian archipelago",
+      "xml_sha256": "405d53aae833dabbdca2d4dcf82fd0ce5d250102cd27c27f0e707acbb3b4163f",
+      "review_disposition": "direct",
+      "attributed_tool": "alphafold",
+      "use_type": "prediction used; origin unspecified",
+      "version_reported": null,
+      "role": "Interpret DNM3 protein isoforms in a population splicing analysis",
+      "use_summary": "The authors use AlphaFold predictions to interpret a DNM3 exon-skipping event and report little apparent structural impact.",
+      "scope": "The article gives no AlphaFold generation or acquisition route. Its structural interpretation is distinct from its sQTL mapping.",
+      "named_paragraphs": [
+        {
+          "paragraph_index": 29,
+          "section": "Results / Characterization of Indonesian cis-sQTLs in whole blood",
+          "paragraph_sha256": "932af6008da83f86c2d55d78925bca8cc92a678c59d7e1f200011a74806c24a6",
+          "matched_text": "AlphaFold"
+        }
+      ],
+      "figure_caption_anchors": [],
+      "abstract_anchors": [],
+      "bibliography_mentions": [],
+      "citation_context_anchors": []
+    },
+    "P218": {
+      "pmcid": "PMC12500174",
+      "doi": "10.1016/j.ajhg.2025.08.015",
+      "title": "Bi-allelic deleterious variants in SNAPIN, which encodes a retrograde dynein adaptor, cause a prenatal-onset neurodevelopmental disorder",
+      "xml_sha256": "64d88796d3092074bbe981603650af6fe01a645bbd7dadd282c7e13b8600aeb2",
+      "review_disposition": "direct",
+      "attributed_tool": "alphafold",
+      "use_type": "prediction reported in caption",
+      "version_reported": null,
+      "role": "Illustrate the predicted helical structure of SNAPIN",
+      "use_summary": "Figure 1 identifies a helical SNAPIN structure generated with AlphaFold and displays model confidence by residue.",
+      "scope": "The caption does not establish the predictor release or whether the authors downloaded the model.",
+      "named_paragraphs": [],
+      "figure_caption_anchors": [
+        {
+          "xml_id": "fig1",
+          "label": "Figure 1",
+          "paragraph_sha256": "4ac0abbdc50a105dae136b567663fcdb7782d3383abd8ca49c294102814a5df5",
+          "matched_text": "AlphaFold"
+        }
+      ],
+      "abstract_anchors": [],
+      "bibliography_mentions": [
+        {
+          "xml_id": "bib22",
+          "text_sha256": "298b77f5a79a500f140b0e799e5ef11d958cf0a6698dabef683b4455bb1ba1f4"
+        },
+        {
+          "xml_id": "bib23",
+          "text_sha256": "1a25cd5dc112ad7999051c9ca48c70f9acb3bb7fe68c00e55ceaa4737f4a9130"
+        }
+      ],
+      "citation_context_anchors": []
+    },
+    "P239": {
+      "pmcid": "PMC12335671",
+      "doi": "10.1016/j.ajhg.2025.06.014",
+      "title": "Genomics-informed drug-repurposing strategy identifies two therapeutic targets for preventing liver disease associated with metabolic dysfunction",
+      "xml_sha256": "3f91ce277adbee318777e429e6c70c6365f3f0e4b1d6f0d182d12fa534548c0c",
+      "review_disposition": "direct",
+      "attributed_tool": "alphafold",
+      "use_type": "original predictions",
+      "version_reported": "3",
+      "role": "Prepare structures and assess drug-binding sites",
+      "use_summary": "The authors used AlphaFold3 and DiffDock in binding-site identification. They report generating AlphaFold3 structures for targets lacking experimental models, followed by Rosetta refinement, and describe an AlphaFold3 FADS1 model.",
+      "scope": "The study assigns other docking and refinement steps to their own programs. The AlphaFold role is one part of the analysis.",
+      "named_paragraphs": [
+        {
+          "paragraph_index": 19,
+          "section": "Methods / Protein preparation for molecular docking",
+          "paragraph_sha256": "e3b4036b864e6e06e1dd0a8d746330eb7d672151710610950eed9c1fb9f50123",
+          "matched_text": "AlphaFold3"
+        },
+        {
+          "paragraph_index": 26,
+          "section": "Results / In silico modeling of protein-drug complexes / FADS1",
+          "paragraph_sha256": "47d26ef1a452cda99a001421b00af6a5bad6630a37cc894bff2e8070d53e0955",
+          "matched_text": "AlphaFold3"
+        }
+      ],
+      "figure_caption_anchors": [],
+      "abstract_anchors": [],
+      "bibliography_mentions": [
+        {
+          "xml_id": "bib47",
+          "text_sha256": "2f32309dd1f34f040684351c3742627969755e2dbcc9bdde96ad8b57fbb0bce0"
+        }
+      ],
+      "citation_context_anchors": []
+    }
+  },
+  "colabfold_records": {
+    "P017": {
+      "pmcid": "PMC10849945",
+      "doi": "10.1038/s41586-023-06955-z",
+      "xml_sha256": "30ec0e5d53a74c8542bbad741265fdc9b5cce616a96020c80a8c67d81b29bf1c",
+      "review_disposition": "direct",
+      "role": "Predict structures for previously uncharacterized protein families",
+      "use_summary": "The authors used ColabFold to predict structures for representative proteins from their FESNov families.",
+      "scope": "The article names ColabFold and reports incomplete predictions. It does not identify the wrapper version or a specific AlphaFold backend.",
+      "version_reported": null,
+      "primary_paragraph_index": 71,
+      "named_paragraphs": [
+        {
+          "paragraph_index": 15,
+          "matched_text": "ColabFold",
+          "section": "Functional predictions",
+          "paragraph_sha256": "ddae0de24663997034c32d17ace92d5b25ebab20957835badb48f46a18fb9227"
+        },
+        {
+          "paragraph_index": 71,
+          "matched_text": "ColabFold",
+          "section": "Methods / Structural predictions",
+          "paragraph_sha256": "0a42302032f89ffdaf3932da07ec4899ab714c0565168803e4d1bba41ebcddf6"
+        }
+      ],
+      "citation_context_anchors": [
+        {
+          "paragraph_index": 15,
+          "cited_ids": [
+            "CR35"
+          ],
+          "paragraph_sha256": "ddae0de24663997034c32d17ace92d5b25ebab20957835badb48f46a18fb9227"
+        },
+        {
+          "paragraph_index": 71,
+          "cited_ids": [
+            "CR35"
+          ],
+          "paragraph_sha256": "0a42302032f89ffdaf3932da07ec4899ab714c0565168803e4d1bba41ebcddf6"
+        }
+      ],
+      "bibliography_mentions": [
+        {
+          "xml_id": "CR35",
+          "text_sha256": "b5bd7feed3e3a3bba513b7a457e5ca13bb86e17db7f3fbc22e026e2cf55d82a5"
+        }
+      ]
+    },
+    "P026": {
+      "pmcid": "PMC11946911",
+      "doi": "10.1038/s41586-024-08493-8",
+      "xml_sha256": "a187abeddf33a0f8370df96cf901492dd9a4d099d3a940545d5ebdc873432daf",
+      "review_disposition": "direct",
+      "role": "Compare computational structural models in a bacterial defence study",
+      "use_summary": "A comparative analysis in the paper explicitly used ColabFold v1.5.2.",
+      "scope": "The paper separately attributes other predictions to AlphaFold2 and AlphaFold3. The ColabFold version applies to the comparative analysis.",
+      "version_reported": "1.5.2",
+      "primary_paragraph_index": 53,
+      "named_paragraphs": [
+        {
+          "paragraph_index": 53,
+          "matched_text": "ColabFold",
+          "section": "Article body",
+          "paragraph_sha256": "01c61918d887b2cd5f147dedf9a4ac0130bce39e8cacf4619e504859e69eb4ec"
+        }
+      ],
+      "citation_context_anchors": [
+        {
+          "paragraph_index": 53,
+          "cited_ids": [
+            "CR71"
+          ],
+          "paragraph_sha256": "01c61918d887b2cd5f147dedf9a4ac0130bce39e8cacf4619e504859e69eb4ec"
+        }
+      ],
+      "bibliography_mentions": [
+        {
+          "xml_id": "CR71",
+          "text_sha256": "2f003695e69f8ed3211e04ac74139104a5d0a40a819a76d8089288e8ca067cd1"
+        }
+      ]
+    },
+    "P028": {
+      "pmcid": "PMC11839476",
+      "doi": "10.1038/s41586-024-08467-w",
+      "xml_sha256": "6b3c7c80d635ca977fcf37f0707536890bcbb3498345dca7c16d332002d5a6be",
+      "review_disposition": "direct",
+      "role": "Generate AlphaFold2 models of apolipoprotein B100 through ColabFold",
+      "use_summary": "The methods state that ColabFold provided the AlphaFold2 implementation used in the apoB100 structure analysis.",
+      "scope": "The article identifies the backend generation. It reports no ColabFold release number and separately describes use of the AlphaFold3 server.",
+      "version_reported": null,
+      "primary_paragraph_index": 22,
+      "named_paragraphs": [
+        {
+          "paragraph_index": 22,
+          "matched_text": "ColabFold",
+          "section": "Methods / Model building, refinement and analysis",
+          "paragraph_sha256": "894e203d8cae2a4973f6c3a01cf5ff186ab7c93785c37ef9eef668c1732a9a32"
+        }
+      ],
+      "citation_context_anchors": [
+        {
+          "paragraph_index": 22,
+          "cited_ids": [
+            "CR47"
+          ],
+          "paragraph_sha256": "894e203d8cae2a4973f6c3a01cf5ff186ab7c93785c37ef9eef668c1732a9a32"
+        }
+      ],
+      "bibliography_mentions": [
+        {
+          "xml_id": "CR47",
+          "text_sha256": "db8522c17762826699efa59d6379a8e325989dcfbc83cb30d80fced41e5481af"
+        }
+      ]
+    },
+    "P052": {
+      "pmcid": "PMC13668671",
+      "doi": "10.1038/s41586-026-10952-3",
+      "xml_sha256": "6ef0e991748f47a416f8324e742a7c81bbfc2c42bdbefaf6a6ebfc61ebcf5392",
+      "review_disposition": "model-source-citation",
+      "role": "Cite the ColabFold paper for an AlphaFold2 model input",
+      "use_summary": "The structural comparison cites the ColabFold paper as the source reference for AlphaFold2 predictions.",
+      "scope": "The authors do not identify a ColabFold run or wrapper version for that comparison.",
+      "version_reported": null,
+      "primary_paragraph_index": null,
+      "named_paragraphs": [],
+      "citation_context_anchors": [
+        {
+          "paragraph_index": 25,
+          "cited_ids": [
+            "CR42"
+          ],
+          "paragraph_sha256": "a0d825eccfdfba5fdd50b98ea56bbdddb9e09014fbd013e56db8e28ac1deab3c"
+        }
+      ],
+      "bibliography_mentions": [
+        {
+          "xml_id": "CR42",
+          "text_sha256": "ec376c8dfba5282d5060a4cc1138ad6f0596404587b9ac5d46487cb86b29f7e8"
+        }
+      ]
+    },
+    "P232": {
+      "pmcid": "PMC11339624",
+      "doi": "10.1016/j.ajhg.2024.06.011",
+      "xml_sha256": "b93bbcabe1199d22864bdf378570a032a491d755a97060012d67dd98791c8ef7",
+      "review_disposition": "direct",
+      "role": "Use a ColabFold workflow for JAG1 structural predictions",
+      "use_summary": "The authors specify ColabFold v1.5.5 with MMseqs2 for AlphaFold2 modeling involving JAG1 and for predicted template modeling scores.",
+      "scope": "ColabFold is the cited workflow. MMseqs2 supplies sequence search and AlphaFold2 supplies the prediction model.",
+      "version_reported": "1.5.5",
+      "primary_paragraph_index": 25,
+      "named_paragraphs": [
+        {
+          "paragraph_index": 25,
+          "matched_text": "ColabFold",
+          "section": "Material and methods / Structural modeling",
+          "paragraph_sha256": "4c94a69998e064ce6d49049d1688ea3f84dc35881602d28d0e4ca3e2f4a6d182"
+        }
+      ],
+      "citation_context_anchors": [],
+      "bibliography_mentions": []
+    }
+  }
+}

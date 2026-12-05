@@ -1,3 +1,17 @@
+# AlphaFold model sources and ColabFold workflows
+
+250 papers · 492 named tools · 277 validated families (57 native, 220 upstream) · 2,789 of 2,849 paper–tool observations reviewed · 60 pending · 194 missing labels.
+
+The review added seven AlphaFold observations, including two reported in figure captions, and identified four direct ColabFold uses.
+
+**Warnings and required actions**
+
+Check whether the paper used an archived structure, an original prediction, or a model of unspecified origin. ColabFold remains pending runtime validation.
+
+[Study roles and primary source evidence](../../literature/alphafold-remaining/README.md)
+
+---
+
 # Reference sequence retrieval for named genomic ranges
 
 250 papers · 491 named tools · 277 validated families (57 native, 220 upstream) · 2,768 of 2,838 paper–tool observations reviewed · 70 pending · 193 missing tool labels.
@@ -1909,6 +1923,7 @@ Nature · 2025-12-22 · [DOI](https://doi.org/10.1038/s41586-025-10058-2) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| AlphaFold | The results and multiple figures credit AlphaFold models for structural comparisons involving the nascent polypeptide-associated complex. The article explicitly names multimer modeling. | Discussion |
 | Bowtie 1 | Used Bowtie 1.3.1 to exclude ribosomal-RNA reads and align retained reads against the study transcript reference based on WBcel235 gene isoforms. | Methods / Data analysis / Data processing |
 | Cutadapt | Removed adapter sequence from demultiplexed ribosome-profiling reads using Cutadapt 1.4.2, before the separate fixed-base trimming step. | Methods / Data analysis / Data processing |
 | FASTX-Toolkit | Removed the first 5-prime nucleotide after adapter trimming, using FASTX-Trimmer. | Methods / Data analysis / Data processing |
@@ -2010,7 +2025,7 @@ Nature · 2024-12-18 · [DOI](https://doi.org/10.1038/s41586-024-08348-2) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| AlphaFold | Used predicted protein structures in the study's structural analysis. | Methods / Determination of the binding sites of TULP3 for LCA |
+| AlphaFold | The authors linked five AlphaFold Protein Structure Database entries. The human TULP3 model supplied a structure for AutoDock Vina, and the linked models also supported structural alignments. | Methods / Determination of the binding sites of TULP3 for LCA |
 | AutoDock Vina | Molecular docking. | Methods / Determination of the binding sites of TULP3 for LCA |
 | PyMOL | Illustrated AutoDock Vina docking results for LCA and AlphaFold-predicted TULP3 using PyMOL v2.5. | Methods / Determination of the binding sites of TULP3 for LCA |
 
@@ -2140,7 +2155,7 @@ Nature · 2023-12-20 · [DOI](https://doi.org/10.1038/s41586-023-06856-1) · [Pr
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | BD FACSDiva | LSRFortessa acquisition associated with erythrocyte/singlet/infection gates for parasite-growth assays. | Methods / Parasite growth assay |
-| AlphaFold | Used predicted protein structures in the study's structural analysis. | Methods / Model building and refinement |
+| AlphaFold | The malaria study reports a local AlphaFold2 installation. A methods passage specifies version 2.1.1 and describes the predictions' contribution to interpretation of cryo-EM data. | Article body |
 | ChimeraX | Used ChimeraX for structural visualization, inspection and model comparisons. | Methods / Model building and refinement |
 
 XML SHA-256: `b9d8f60a2730819b0468fc9db5395368cd55566e731b211338ab87120ccff876`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -2243,6 +2258,7 @@ Nature · 2023-12-18 · [DOI](https://doi.org/10.1038/s41586-023-06955-z) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| ColabFold | The authors used ColabFold to predict structures for representative proteins from their FESNov families. | Methods / Structural predictions |
 | DIAMOND | Used sensitive DIAMOND protein and translated-nucleotide searches to assess gene-family novelty, expression evidence, ecological distribution, functional matches and representative family abundance. Reported E-value thresholds were generally below0.001; different steps specify query coverage above50%, target coverage at least50%, or coverage without an explicit denominator. | Methods / Detection of protein clusters specifically from uncultivated taxa |
 | HyPhy | Ran HyPhy BUSTED with the paper’s stated default settings on back-translated codon alignments and previously reconstructed FastTree2 trees. Retrieved the reported full-codon-model dN/dS summary and discarded gene families with values above 0.5. | Methods / Calculation of dN/dS |
 | t-SNE | Visualized log-transformed gene-family abundances with scikit-learn after DIAMOND-based homologue mapping and prevalence-based family/sample selection. | Methods / Ecological distribution of gene families |
@@ -2436,8 +2452,9 @@ Nature · 2024-12-11 · [DOI](https://doi.org/10.1038/s41586-024-08493-8) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| ColabFold | A comparative analysis in the paper explicitly used ColabFold v1.5.2. | Article body |
 | ilastik | The authors used ilastik for detecting microscopy foci and segmenting cell areas in time-lapse images. | Methods / TIRF microscopy acquisition and data evaluation |
-| AlphaFold | Used predicted protein structures in the study's structural analysis. | Methods / Model building and validation |
+| AlphaFold | The bacterial defence study reports using AlphaFold2 and AlphaFold3. A separate methods passage credits ColabFold v1.5.2 for comparative modeling. | Article body |
 | APBS | Generated electrostatic maps with the APBS electrostatics plugin in PyMOL for structural figure preparation. | Methods / Figure preparation |
 | ChimeraX | Used ChimeraX during structural model analysis and for comparison figures. | Methods / Model building and validation |
 | MaxQuant | Mass-spectrometry proteomic identification and quantification. | Methods / MS data analysis |
@@ -2454,7 +2471,7 @@ Nature · 2025-12-10 · [DOI](https://doi.org/10.1038/s41586-025-09853-8) · [Pr
 | PeptideProphet | Filtered peptide hits to 1% false discovery rate in the FragPipe workflow. | Methods / IP–MS |
 | MSFragger | Searched the human SwissProt database for proteins co-immunoprecipitating with CAAP1. The study specified 10 ppm precursor and 0.04 Da product mass tolerances and its digestion and modification rules. | Methods / IP–MS |
 | FragPipe | Used FragPipe 18.0 to run the search and postprocess spectra from the CAAP1 co-immunoprecipitation experiment. | Methods / IP–MS |
-| AlphaFold | Used predicted protein structures in the study's structural analysis. | Methods / AlphaFold3 multimer prediction |
+| AlphaFold | The authors name AlphaFold3 and the AlphaFold Server for protein-interaction modeling. Extended Data Fig. 10 calls the illustrated model an AlphaFold Multimer prediction. | Article body |
 | BCFtools | Used SAMtools and BCFtools 1.13 for variant identification after aligning C. elegans reads. GATK subsequently genotyped the mapping SNPs. | Methods / EMS screening and whole-genome sequencing |
 | Bowtie 2 | Mapped reads to a combined repetitive and structural RNA reference. Unaligned reads were passed to STAR for alignment to the C. elegans genome. | Methods / RIP–seq |
 | BWA | BWA-MEM aligned C. elegans whole-genome sequencing reads to WBcel235/ce11 before SAMtools and BCFtools variant analysis. | Methods / EMS screening and whole-genome sequencing |
@@ -2482,6 +2499,8 @@ Nature · 2024-12-11 · [DOI](https://doi.org/10.1038/s41586-024-08467-w) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| ColabFold | The methods state that ColabFold provided the AlphaFold2 implementation used in the apoB100 structure analysis. | Methods / Model building, refinement and analysis |
+| AlphaFold | The authors distinguish AlphaFold2 structure predictions for apoB100 from an AlphaFold3 server analysis of a potential complex. The methods identify ColabFold for the earlier prediction workflow. | Atomic model of apoB100 |
 | ChimeraX | Visualized human LDL cryo-EM maps and models with ChimeraX 1.6.1 and clustered the N-terminal domain by its AlphaFold prediction-error matrix. | Methods / Cryo-electron microscopy / Data processing |
 | Jalview | UniProt BLAST produced the apoB100 alignment. The authors used Jalview to display it. | Methods / Sequence analysis |
 
@@ -2493,6 +2512,7 @@ Nature · 2025-12-10 · [DOI](https://doi.org/10.1038/s41586-025-09834-x) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| AlphaFold | The authors attribute their structural interaction model to AlphaFold3 in the results and Figure 5d. | Defining essential features of MTSMge1 |
 | BCLConvert | Demultiplexed the NextSeq 2000 paired 59-base reads before the DRAGEN RNA app aligned them to the R64-1-1 yeast reference. | Methods / Gene expression analysis |
 | DESeq2 | Used DESeq2 1.48.1 with described default settings for differential gene expression from featureCounts-derived RNA-seq counts. | Methods / Gene expression analysis |
 | DIA-NN | Data-independent acquisition proteomic quantification. | Methods / Sample processing for Mass Spectrometry (MS) analysis |
@@ -2510,7 +2530,7 @@ Nature · 2023-12-14 · [DOI](https://doi.org/10.1038/s41586-023-06933-5) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| AlphaFold | Used predicted protein structures in the study's structural analysis. | Methods / Model building and refinement |
+| AlphaFold | The human LINE-1 study identifies a predicted AlphaFold model as a structural input for interpreting the experimental map. | Article body |
 | ChimeraX | Used ChimeraX for model visualization, structural alignment and comparison. | Methods / Model building and refinement |
 
 XML SHA-256: `520c2fca114e60be3cab04225f3fcd0d843f29ad217fe67ea696541939aab4cc`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -2665,7 +2685,7 @@ Nature · 2026-09-09 · [DOI](https://doi.org/10.1038/s41586-026-10993-8) · [Pr
 | --- | --- | --- |
 | MSFragger | Searched human SwissProt using the collision-induced dissociation spectra collected in the experiment. | Methods / MS data acquisition and analysis from gel |
 | BD FACSDiva | FACSAria II fluorescence-based selection of astrocyte/PDX stable cell lines. | Methods / Stable cell line generation using lentiviral transduction for imaging |
-| AlphaFold | Used predicted protein structures in the study's structural analysis. | Methods / Downloading the AF2 v.4 dataset |
+| AlphaFold | The authors downloaded the AlphaFold database on 20 July 2023 and screened its AlphaFold2 models for structural homology. They name TM-align for comparison and the afdb50-minimal Foldseek database for an additional search. | Methods / Downloading the AF2 v.4 dataset |
 | Cytoscape | The authors generated reduced node and edge tables from BLASTp protein-similarity graphs for display in Cytoscape 3.10.3. Supplementary Data 1–3 contain interactive Cytoscape sessions, including a graph of 2,029 human proteins coloured by bitscore, and two views of 2,000 proteins coloured by bitscore and depth or by superkingdom. | Methods / Software used |
 | PyMOL | Listed PyMOL v3.4.19 among the software used in the study. | Methods / Software used |
 
@@ -2996,7 +3016,7 @@ Nature · 2026-09-02 · [DOI](https://doi.org/10.1038/s41586-026-10952-3) · [Pr
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | BD FACSDiva | Living-single-cell fluorescence analysis jointly assigned with FlowJo after FACSAria III measurements. | Methods / Validation of STV-mediated transfer of EGFP mRNA by flow cytometry |
-| AlphaFold | Used predicted protein structures in the study's structural analysis. | Methods / Sequence and structural alignments of the structure-mined membrane-binding domains |
+| AlphaFold | The synthetic assembly study reports AlphaFold3 server predictions and uses AlphaFold2 predictions in a separate comparison. It also attributes other comparative predictions to ESMFold. | Article body |
 | DESeq2 | Reported Azenta RNA-seq differential-expression analysis using DESeq2 after aligning STV-C8 RNA reads to the human transcriptome with STAR. | Methods / Characterization of STV-C8 RNA content |
 | g:Profiler | Functional gene-set enrichment. | Methods / RNA and protein gene set enrichment analysis |
 | MAFFT | Used the MAFFT add tool to align structure-mined membrane-binding domain proteins to residues visible in the R. norvegicus PHPLCδ X-ray reference 1MAI; reported auto strategy, BLOSUM62, gap opening 1.53 and offset 0.0. | Methods / Sequence and structural alignments of the structure-mined membrane-binding domains |
@@ -3104,6 +3124,7 @@ Nature · 2026-09-02 · [DOI](https://doi.org/10.1038/s41586-026-10937-2) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| AlphaFold | The virology study explicitly reports using AlphaFold 3. The article and figure captions use the abbreviation AF3. | Article body |
 | ChimeraX | Named UCSF Chimera X alongside PyMOL for preparation of structure figures. | Methods / Model building, refinement and figure generation |
 | PyMOL | Generated replisome structural figures with PyMOL v2.5.4 alongside UCSF ChimeraX. | Methods / Model building, refinement and figure generation |
 
@@ -3681,7 +3702,7 @@ Nature Genetics · 2023-12-04 · [DOI](https://doi.org/10.1038/s41588-023-01561-
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | BD FACSDiva | SORP FACSAria instrument-associated live/singlet fluorescence analysis in overexpression experiments. | Methods / Generation of Exosc10-overexpressing SUDHL10 cells |
-| AlphaFold | Used predicted protein structures in the study's structural analysis. | Main / DHL-specific mutations occur within SE-embedded promoters / PAX5/ZCCHC7 alterations affect pre-rRNA processing |
+| AlphaFold | Extended Data Fig. 8g attributes ZCCHC7 and PAPD5 models to AlphaFold. It identifies the MTR4 and RNA coordinates as PDB 7S7B in the same illustration. | Main / DHL-specific mutations occur within SE-embedded promoters / PAX5/ZCCHC7 alterations affect pre-rRNA processing |
 | Arriba | The authors mapped RNA-seq with STAR 2.7.3a, called RNA-supported fusions using Arriba 2.3.0, and checked them in IGV. Extended Data Fig. 7b reports PVT1–ZCCHC7 in SUDHL6 and CD274–ZCCHC7 in RCK8. Panel c describes three primary DLBCL RNA-supported rearrangements. | Methods / Additional software used |
 | BEDTools | The authors assigned genome annotation to BEDTools among the tools used in their RNA-seq analysis. | Methods / Additional software used |
 | BWA | BWA mapped cleaned whole-genome reads to hg38. SAMtools then sorted the alignments by coordinate. | Methods / Preprocessing of WGS data |
@@ -3732,6 +3753,7 @@ Nature Genetics · 2025-12-08 · [DOI](https://doi.org/10.1038/s41588-025-02431-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| AlphaFold | Extended Data Fig. 4 explicitly attributes a structure prediction to AlphaFold2. | Extended Data Fig. 4 caption |
 | AlphaMissense | Compared AlphaMissense scores with FGFR functional enrichment. The scores correlated negatively with depleted variants and only weakly positively with enriched variants. | Results / Prediction scores are insufficient to classify FGFR mutations |
 | REVEL | Compared REVEL scores with median enrichment in the FGFR functional screen. Enriched variants showed only a weak positive correlation with the score. | Results / Prediction scores are insufficient to classify FGFR mutations |
 | BWA | The authors used Galaxy’s BWA-MEM mapping step to align trimmed sequencing reads to the corresponding wild-type FGFR reference segment. | Methods / NGS analysis |
@@ -4610,7 +4632,7 @@ Nature Genetics · 2025-11-05 · [DOI](https://doi.org/10.1038/s41588-025-02388-
 | PeptideProphet | Statistically validated peptide identification results before protein inference in the reported 1% FDR workflow. | Methods / Mass spectrometry |
 | MSFragger | Searched the human UniProt sequence database within FragPipe using the reported default label-free quantification settings. | Methods / Mass spectrometry |
 | FragPipe | Used the FragPipe label-free quantification workflow with human UniProt, adding contaminants and decoys, to produce intensities for the downstream comparison. | Methods / Mass spectrometry |
-| AlphaFold | Used predicted protein structures in the study's structural analysis. | Methods / Structural modeling of AR–PTGES3 complexes |
+| AlphaFold | The authors credit AlphaFold3 alongside experimental PDB structures. Figure 4 and Extended Data Fig. 7 identify models of the androgen receptor and PTGES3 interaction. The methods describe displaying pLDDT confidence. | Methods / Structural modeling of AR–PTGES3 complexes |
 | BEDTools | The authors used BEDTools to exclude ENCODE blacklist intervals from alignments after mapping-quality filtering. | Methods / ChIP–seq data analyses |
 | Bowtie 2 | Aligned trimmed ATAC-seq reads to GRCh38decoy using very-sensitive mode and selected uniquely mapped alignments. | Methods / ATAC-seq data processing |
 | BWA | BWA-MEM aligned trimmed ChIP-seq reads to hg38 for the study’s chromatin analyses. | Methods / ChIP–seq data analyses |
@@ -5897,6 +5919,7 @@ American Journal of Human Genetics · 2024-10-08 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| AlphaFold | The authors use AlphaFold predictions to interpret a DNM3 exon-skipping event and report little apparent structural impact. | Results / Characterization of Indonesian cis-sQTLs in whole blood |
 | clusterProfiler | Tested GO and KEGG overrepresentation with all tested genes as universe and FDR 0.05, then simplified GO results with REVIGO using similarity 0.9 and the SimRel metric. | Subjects, material, and methods / Gene ontology overrepresentation analysis |
 | coloc | Shared-signal colocalization analysis. | Subjects, material, and methods / Colocalization analysis with genome-wide association study hematological traits |
 | DEXSeq | Differential exon usage. | Subjects, material, and methods / Isoform switching analyses |
@@ -6179,6 +6202,7 @@ American Journal of Human Genetics · 2025-09-09 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| AlphaFold | Figure 1 identifies a helical SNAPIN structure generated with AlphaFold and displays model confidence by residue. | Figure 1 caption |
 | Integrative Genomics Viewer (IGV) | Visualized fibroblast RNA-seq alignments in IGV after STAR alignment to GRCh38/hg38 and aggregation into a Picard BAM file,including cultures with and without cycloheximide treatment. | Material and methods / RNA sequencing of human fibroblasts (family B) |
 | Picard | Described demultiplexed RNA-seq data aggregated into one Picard BAM per sample before visualization. | Material and methods / RNA sequencing of human fibroblasts (family B) |
 | STAR | Splice-aware bulk RNA read alignment and optional raw gene counts. | Material and methods / RNA sequencing of human fibroblasts (family B) |
@@ -6455,6 +6479,7 @@ American Journal of Human Genetics · 2024-07-22 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| ColabFold | The authors specify ColabFold v1.5.5 with MMseqs2 for AlphaFold2 modeling involving JAG1 and for predicted template modeling scores. | Material and methods / Structural modeling |
 | LOVD | Used LOVD to supplement JAG1 control variants with two benign or likely benign and six pathogenic or likely pathogenic entries. | Material and methods / Curation of benign and pathogenic JAG1 variant control set |
 | AlphaFold | The authors used ColabFold 1.5.5 for JAG1 modeling, compared variant pTM scores, and reported pTM and interface pTM for a JAG1–NOTCH2 complex. They aligned a modeled complex to the deposited 5UK5 structure in PyMOL. | Material and methods / Structural modeling |
 | AlphaMissense | Downloaded JAG1 AlphaMissense scores and compared them with measured membrane expression. The analysis included 435 missense variants with abnormal or likely abnormal expression and 2,194 missense variants overall. | Material and methods / AlphaMissense and CADD analysis |
@@ -6565,7 +6590,7 @@ American Journal of Human Genetics · 2025-08-01 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| AlphaFold | Used predicted protein structures in the study's structural analysis. | Methods / Protein preparation for molecular docking |
+| AlphaFold | The authors used AlphaFold3 and DiffDock in binding-site identification. They report generating AlphaFold3 structures for targets lacking experimental models, followed by Rosetta refinement, and describe an AlphaFold3 FADS1 model. | Methods / Protein preparation for molecular docking |
 | PrediXcan | Genetically predicted expression association. | Methods / Predicting gene-expression profiles of MASLD genes |
 | TwoSampleMR | Instrument harmonization and two-sample Mendelian randomization. | Methods / Evaluation of drug candidates |
 

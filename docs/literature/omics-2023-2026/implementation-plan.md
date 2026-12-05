@@ -1,3 +1,17 @@
+# AlphaFold model sources and ColabFold workflows
+
+250 papers · 492 named tools · 277 validated families (57 native, 220 upstream) · 2,789 of 2,849 paper–tool observations reviewed · 60 pending · 194 missing labels.
+
+The review added seven AlphaFold observations, including two reported in figure captions, and identified four direct ColabFold uses.
+
+**Warnings and required actions**
+
+Check whether the paper used an archived structure, an original prediction, or a model of unspecified origin. ColabFold remains pending runtime validation.
+
+[Study roles and primary source evidence](../../literature/alphafold-remaining/README.md)
+
+---
+
 # Reference sequence retrieval for named genomic ranges
 
 250 papers · 491 named tools · 277 validated families (57 native, 220 upstream) · 2,768 of 2,838 paper–tool observations reviewed · 70 pending · 193 missing tool labels.
@@ -1908,6 +1922,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 
 | Tool | Papers | Current implementation | Scope and remaining work |
 | --- | ---: | --- | --- |
+| ColabFold | 4 | missing | Four studies name ColabFold. Runtime validation requires the appropriate wrapper edition, its prediction backend and a comparable original result. |
 | BSgenome | 4 | native-subset-validated | Retrieve the sequence of named, one-based, closed linear ranges in Java from a supplied indexed FASTA. The command retains range order, names and strand, and validates the index against the reference. |
 | seqPattern | 1 | missing | The published use is source-reviewed. The cited package operation awaits qualification. |
 | Biostrings | 2 | missing | The published use is source-reviewed. The cited package operation awaits qualification. |
@@ -1989,7 +2004,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | Louvain | 16 | upstream-adapter-validated | igraph 1.0.0 multilevel partition on explicit weighted union kNN or supplied undirected nodes/edges; seeded real fixtures, original weights and isolates validated |
 | limma | 16 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |
 | SAIGE | 16 | upstream-adapter-validated | SAIGE has a bounded original PLINK single-association integration; SAIGE-GENE and Meta-SAIGE remain missing. Nineteen reviewed roles distinguish 16 SAIGE, 2 SAIGE-GENE(+) and 1 Meta-SAIGE uses; P147 published-summary reuse is retained. Direct association, framework reuse, gene tests, LD and external-summary reuse remain distinct. An admitted runtime and explicit installer now support original unmodified SAIGE 1.5.2/R4.5.2 typed development sparse-grm and fit-null operations. Sparse/full GRM, quantitative IRNT, 22 LOCO models and categorical variance-ratio fitting are validated; PLINK single association is now validated; BGEN/VCF, gene/conditional/LD and Meta-SAIGE project analyses must still be skipped. Read SAIGE_NUMERICAL_FINDINGS.md, SAIGE_ASSOCIATION_WORKFLOWS.md and saige-numerical-validation.json for current scope. The separate native unrelated-select component in candidate 9786ba29 requires only Java. It applies explicit phenotype eligibility, ties and complete additive-GRM graph assertions. Its result is maximal, not guaranteed largest; it does not calculate a GRM, fit SAIGE or run association tests. |
-| AlphaFold | 15 | existing-lookup | Scope limited to the existing adapter, lookup or export; upstream software is not bundled. |
+| AlphaFold | 22 | existing-lookup | The existing lookup supports available structure models. Repeating original prediction or assembly of experimental and predicted coordinates requires the corresponding source inputs and a compatible runtime. |
 | featureCounts | 16 | upstream-adapter-validated | Subread featureCounts 2.1.1 typed gene/peak/junction meta-feature counting. Explicit single/paired and read/fragment units, per-sample strand, NH missing-tag policy, overlap/multimapping/fraction/primary/duplicate filters and exact dictionaries. Native GTF/SAF, union lengths, splice and TPM/RPKM/FPKM helpers; raw annotation retained upstream. --primary disables NH fractional weighting upstream and is prominently warned. No Rsubread/custom juncCounts API, UMI, EDASeq/DE or historical/full-paper parity Historical Subread count profiles and a native gene-hit table merge are now available alongside the existing 2.1.1 workflow. Check the version, assay and units for each study. |
 | KING | 15 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |
 | PEER | 15 | method-overlap | Related native method; upstream software options and numerical equivalence require separate validation. |

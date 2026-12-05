@@ -1,6 +1,8 @@
 # Omics toolbox handover, 2026-12-04
 
-The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **277 tool families** have validated operations, including 57 native Java families and 220 upstream integrations. Of 2,838 paper–tool observations, 2,768 have individually reviewed sources and 70 await review. The inventory lists 491 named tools, including 193 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](bsgenome/REGISTRY.json)
+The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **277 tool families** have validated operations, including 57 native Java families and 220 upstream integrations. Of 2,849 paper–tool observations, 2,789 have individually reviewed sources and 60 await review. The inventory lists 492 named tools, including 194 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](alphafold-remaining/REGISTRY.json)
+
+All 22 AlphaFold paper uses have reviewed original sources. Seven were previously absent, including two figure-caption attributions. Four papers used ColabFold, which remains pending runtime validation. [Source review](alphafold-remaining/README.md)
 
 The Java BigWig converter and two original UCSC releases produced identical WIG text for all 43,672,117 intervals in the mouse fibroblast baseline track. Independent decoding verified all 722,649 signal values and positions in a human atrial track. The associated literature review added Biostrings, seqPattern and BSgenome across five papers. [Study track and command](bigwigtowig/P013.md) · [Human track](bigwig_original/ORIGINAL-BENCHMARK.md) · [Study methods](../nucleosome-study-tools.md)
 

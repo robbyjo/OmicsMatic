@@ -14556,34 +14556,43 @@
     "role": "Protein structure prediction or supplied model interpretation",
     "current_coverage": "existing-lookup",
     "existing_source": "src/main/java/org/jlinalg/cli/StudyProteinPrediction.java",
-    "coverage_note": "Scope limited to the existing adapter, lookup or export; upstream software is not bundled.",
-    "paper_count": 15,
+    "coverage_note": "The existing lookup supports available structure models. Repeating original prediction or assembly of experimental and predicted coordinates requires the corresponding source inputs and a compatible runtime.",
+    "paper_count": 22,
     "papers": [
+      "P001",
       "P006",
       "P012",
       "P013",
       "P026",
       "P027",
+      "P028",
+      "P029",
       "P030",
       "P038",
       "P052",
+      "P057",
       "P089",
+      "P091",
       "P133",
       "P178",
       "P197",
+      "P201",
+      "P218",
       "P226",
       "P232",
       "P239"
     ],
     "implementation_status": "existing-lookup",
     "implementation_source": "src/main/java/org/jlinalg/cli/StudyProteinPrediction.java",
-    "implementation_scope": "Scope limited to the existing adapter, lookup or export; upstream software is not bundled.",
+    "implementation_scope": "The existing lookup supports available structure models. Repeating original prediction or assembly of experimental and predicted coordinates requires the corresponding source inputs and a compatible runtime.",
     "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
     "source_role_qualification": "docs/literature/alphafold-variant-studies/SOURCE-ROLES.json",
-    "source_roles_reviewed": 5,
+    "source_roles_reviewed": 22,
     "additional_source_role_qualifications": [
-      "docs/literature/nucleosome-study/SOURCE-ROLES.json"
-    ]
+      "docs/literature/nucleosome-study/SOURCE-ROLES.json",
+      "docs/literature/alphafold-remaining/SOURCE-ROLES.json"
+    ],
+    "current_documentation": "docs/literature/alphafold-remaining/README.md"
   },
   {
     "id": "featurecounts",
@@ -45078,5 +45087,28 @@
     "new_scoped_integration_credit": 1,
     "new_native_family_credit": 1,
     "new_upstream_family_credit": 0
+  },
+  {
+    "id": "colabfold",
+    "name": "ColabFold",
+    "pattern": "(?<![A-Za-z0-9_])Colab[\\s_-]*Fold(?![A-Za-z0-9_])",
+    "role": "Protein structure prediction workflow",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "Four studies name ColabFold. Runtime validation requires the appropriate wrapper edition, its prediction backend and a comparable original result.",
+    "papers": [
+      "P017",
+      "P026",
+      "P028",
+      "P232"
+    ],
+    "paper_count": 4,
+    "implementation_status": "missing",
+    "implementation_source": null,
+    "implementation_scope": "Four studies name ColabFold. Runtime validation requires the appropriate wrapper edition, its prediction backend and a comparable original result.",
+    "validation_note": "Primary source roles are reviewed. ColabFold remains pending runtime qualification.",
+    "current_documentation": "docs/literature/alphafold-remaining/README.md",
+    "source_role_qualification": "docs/literature/alphafold-remaining/SOURCE-ROLES.json",
+    "source_roles_reviewed": 4
   }
 ]
