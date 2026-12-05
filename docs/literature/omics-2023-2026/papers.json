@@ -14528,12 +14528,13 @@
         "evidence_paragraph_sha256": "79848bc392d9963874a79287b4ab105984087c5612b6bf2e7e25c2e93db327aa",
         "use_summary": "After screening 1,093 loci for local SNP heritability in each disorder, the authors tested 24,273 pairs of regional signals with LAVA. They supplied bivariate LDSC intercepts to account for sample overlap.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12779569/ (section: Methods / LAVA)",
-        "implementation_scope_note": "The code availability section confirms version 0.1.0. Reference 35 follows the version in the methods. The separately named partitioning program defined the genomic blocks.",
+        "implementation_scope_note": "The original reported LAVA edition is integrated. The Java hotspot summary matched all ten published hotspot tables. Completing the 24,273 original fits requires the study inputs.",
         "source_role_qualification": {
           "record": "docs/literature/gwas-study-roles/SOURCE-ROLES.json",
           "attribution": "study analysis",
           "disposition": "direct"
-        }
+        },
+        "additional_study_evidence": "docs/literature/lava/P035-HOTSPOTS.json"
       },
       {
         "tool_id": "ldsc",
@@ -78765,7 +78766,7 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824624/ (section: Results / Identifying lncRNAs and circRNAs associated with brain-related traits)",
         "analysis_role": "Local genetic correlation at the C1QTNF4-AS1 locus",
         "use_summary": "LAVA estimated local genetic correlations among age at menarche, neuroticism and cognitive performance at C1QTNF4-AS1. The positive local correlations helped interpret concordant SMR effects despite negative genome-wide correlations.",
-        "implementation_scope_note": "The authors report a locus-specific analysis and Figure S13. The named paragraph gives no software version or run options.",
+        "implementation_scope_note": "The command estimates the local correlations among three traits. The paper leaves the LAVA edition unspecified. Recover the matching GWAS releases, locus and sample overlap for an exact fit.",
         "evidence_paragraph_index": 37,
         "evidence_section": "Results / Identifying lncRNAs and circRNAs associated with brain-related traits",
         "matched_text": "LAVA",
@@ -78777,7 +78778,8 @@
         },
         "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "evidence_selection": "individually-reviewed-complete-named-context-census",
-        "extraction_score": null
+        "extraction_score": null,
+        "additional_study_evidence": "docs/literature/gwas-study-roles/SOURCE-ROLES.json"
       },
       {
         "tool_id": "ecaviar",

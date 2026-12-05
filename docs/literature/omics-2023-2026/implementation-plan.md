@@ -1,3 +1,17 @@
+# Local genetic correlation with LAVA
+
+250 papers · 275 validated families (55 native, 220 upstream) · 2,757 reviewed observations · 74 pending · 192 missing labels.
+
+Estimate local SNP heritability and bivariate genetic correlations using LAVA 0.1.0 from signed GWAS statistics, reference genotypes, loci and sample overlap. The native hotspot command ranks supplied loci by the number of significant trait pairs.
+
+**Warnings and required actions**
+
+Use the study's LD, overlap matrix and phenotype-specific summary statistics. For a partial hotspot table use the study-wide test count and interpret ranks within the supplied rows.
+
+[Command and comparison results](../../lava.md)
+
+---
+
 # Multicausal colocalization with eCAVIAR
 
 250 papers · 274 validated families (55 native, 219 upstream) · 2,757 reviewed observations · 74 pending · 193 missing labels.
@@ -2189,7 +2203,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | IsoQuant | 1 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
 | MSstats | 1 | missing | No equivalent workflow identified in the current source inventory. |
 | EWCE | 1 | missing | Distinct source-named method/wrapper; integration and independent scientific validation pending. |
-| LAVA | 2 | missing | No equivalent workflow identified in the current source inventory. |
+| LAVA | 2 | upstream-adapter-validated | Estimate local SNP heritability and bivariate genetic correlations using LAVA 0.1.0 from signed GWAS statistics, reference genotypes, loci and sample overlap. The native hotspot command ranks supplied loci by the number of significant trait pairs. |
 | MAGMA.Celltyping | 1 | missing | Distinct source-named method/wrapper; integration and independent scientific validation pending. |
 | MiXeR | 1 | missing | No equivalent workflow identified in the current source inventory. |
 | CancerVision | 1 | missing | Specific named workflow recovered from primary methods. GATK germline calling does not supply this distinct caller/model, platform or complete pipeline; integration and upstream validation remain pending. |

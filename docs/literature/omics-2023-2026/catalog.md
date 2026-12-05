@@ -1,3 +1,17 @@
+# Local genetic correlation with LAVA
+
+250 papers · 275 validated families (55 native, 220 upstream) · 2,757 reviewed observations · 74 pending · 192 missing labels.
+
+Estimate local SNP heritability and bivariate genetic correlations using LAVA 0.1.0 from signed GWAS statistics, reference genotypes, loci and sample overlap. The native hotspot command ranks supplied loci by the number of significant trait pairs.
+
+**Warnings and required actions**
+
+Use the study's LD, overlap matrix and phenotype-specific summary statistics. For a partial hotspot table use the study-wide test count and interpret ranks within the supplied rows.
+
+[Command and comparison results](../../lava.md)
+
+---
+
 # Multicausal colocalization with eCAVIAR
 
 250 papers · 274 validated families (55 native, 219 upstream) · 2,757 reviewed observations · 74 pending · 193 missing labels.

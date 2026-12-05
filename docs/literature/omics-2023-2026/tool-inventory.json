@@ -37971,20 +37971,34 @@
     "name": "LAVA",
     "pattern": "(?-i:(?<![A-Za-z0-9_])(?:LAVA)(?![A-Za-z0-9_]))",
     "role": "Local genetic correlation",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "No equivalent workflow identified in the current source inventory.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/LavaCli.java",
+    "coverage_note": "Estimate local SNP heritability and bivariate genetic correlations using LAVA 0.1.0 from signed GWAS statistics, reference genotypes, loci and sample overlap. The native hotspot command ranks supplied loci by the number of significant trait pairs.",
     "paper_count": 2,
     "papers": [
       "P035",
       "P183"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "No equivalent workflow identified in the current source inventory.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/LavaCli.java",
+    "implementation_scope": "Estimate local SNP heritability and bivariate genetic correlations using LAVA 0.1.0 from signed GWAS statistics, reference genotypes, loci and sample overlap. The native hotspot command ranks supplied loci by the number of significant trait pairs.",
+    "validation_note": "Three original runtime modes and ten published psychiatric GWAS hotspot comparisons.",
     "source_role_qualification": "docs/literature/gwas-study-roles/SOURCE-ROLES.json",
-    "source_roles_reviewed": 2
+    "source_roles_reviewed": 2,
+    "current_documentation": "docs/lava.md",
+    "current_qualification": "docs/literature/lava/ORIGINAL-VS-PACKAGED.json",
+    "native_component_command": "lava hotspots",
+    "native_component_source": "src/main/java/org/jlinalg/cli/LavaHotspotsCli.java",
+    "native_component_qualification": "docs/literature/lava/P035-HOTSPOTS.json",
+    "native_component_papers": [
+      "P035"
+    ],
+    "native_component_family_credit": 0,
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "new_scoped_integration_credit": 1,
+    "new_upstream_family_credit": 1,
+    "new_native_family_credit": 0
   },
   {
     "id": "magma-celltyping",
