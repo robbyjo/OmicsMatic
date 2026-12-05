@@ -1,0 +1,178 @@
+{
+  "paper": "P071",
+  "doi": "10.1038/s41586-025-09799-x",
+  "pmcid": "PMC12711557",
+  "xml_sha256": "0706316643483beae85d52dd959c6615e3f3f1ece9778a7d5b712e6126db9772",
+  "reporting_summary": {
+    "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12711557.1/41586_2025_9799_MOESM2_ESM.pdf",
+    "page": 2,
+    "bytes": 3423617,
+    "sha256": "be6598e5d455e83554d0b1c951e5d4faa0459a901a4fe2a1d1b656a166375d58"
+  },
+  "named_methods": {
+    "ancibd": {
+      "name": "ancIBD",
+      "pattern": "\\bancIBD\\b",
+      "version_reported": "0.5",
+      "role": "Identify distant sharing and characterize relatives from imputed ancient genomes. Use total length and counts above 12 cM for close-relative comparisons and above 8 cM for other summaries and karyotypes.",
+      "scope": "Reporting Summary, page 2; the main methods give no release number.",
+      "named_paragraphs": [
+        {
+          "paragraph_index": 23,
+          "section": "Methods / Relatedness analyses",
+          "paragraph_sha256": "0a2ef8e155c0dfaa0b2205ef78253c90bf04be3ff3c68754dccf5d9d0713144a",
+          "matched_text": "ancIBD"
+        },
+        {
+          "paragraph_index": 25,
+          "section": "Methods / Relatedness analyses",
+          "paragraph_sha256": "b187c6b281e4cfc2158c16c8ee54b2f51eedff0f6f9416e550c282b18b66d49e",
+          "matched_text": "ancIBD"
+        }
+      ]
+    },
+    "read-v2": {
+      "name": "READ",
+      "pattern": "\\bREAD(?:\\s+v\\.2)?\\b",
+      "version_reported": "2",
+      "role": "Estimate degrees of kinship from genome-wide pseudo-haploid sharing and distinguish first-degree relationship classes.",
+      "scope": "The original Methods specify READ v.2. Require the named software context or its associated cited reference when searching for this generic word.",
+      "named_paragraphs": [
+        {
+          "paragraph_index": 23,
+          "section": "Methods / Relatedness analyses",
+          "paragraph_sha256": "0a2ef8e155c0dfaa0b2205ef78253c90bf04be3ff3c68754dccf5d9d0713144a",
+          "matched_text": "READ v.2"
+        },
+        {
+          "paragraph_index": 25,
+          "section": "Methods / Relatedness analyses",
+          "paragraph_sha256": "b187c6b281e4cfc2158c16c8ee54b2f51eedff0f6f9416e550c282b18b66d49e",
+          "matched_text": "READ"
+        }
+      ]
+    },
+    "lcmlkin": {
+      "name": "lcMLkin",
+      "pattern": "\\blcMLkin\\b",
+      "version_reported": null,
+      "role": "Estimate kinship using genotype likelihoods and probabilities of zero, one or two alleles being identical by descent; compare with expected close-kin classes.",
+      "scope": "The paper does not report a software release.",
+      "named_paragraphs": [
+        {
+          "paragraph_index": 23,
+          "section": "Methods / Relatedness analyses",
+          "paragraph_sha256": "0a2ef8e155c0dfaa0b2205ef78253c90bf04be3ff3c68754dccf5d9d0713144a",
+          "matched_text": "lcMLkin"
+        },
+        {
+          "paragraph_index": 24,
+          "section": "Methods / Relatedness analyses",
+          "paragraph_sha256": "0d71562f5cec7a694ce2a65ffa6255ab6e1c39f93ae171b683a70f0632c1c3a9",
+          "matched_text": "lcMLkin"
+        },
+        {
+          "paragraph_index": 25,
+          "section": "Methods / Relatedness analyses",
+          "paragraph_sha256": "b187c6b281e4cfc2158c16c8ee54b2f51eedff0f6f9416e550c282b18b66d49e",
+          "matched_text": "lcMLkin"
+        }
+      ]
+    },
+    "kin": {
+      "name": "KIN",
+      "pattern": "\\bKIN\\b",
+      "version_reported": null,
+      "role": "Apply a third hidden Markov method to assess within-second-degree relationships among Huangchengtai samples.",
+      "scope": "The label is case-sensitive and context-specific. The article does not report a release.",
+      "named_paragraphs": [
+        {
+          "paragraph_index": 23,
+          "section": "Methods / Relatedness analyses",
+          "paragraph_sha256": "0a2ef8e155c0dfaa0b2205ef78253c90bf04be3ff3c68754dccf5d9d0713144a",
+          "matched_text": "KIN"
+        },
+        {
+          "paragraph_index": 25,
+          "section": "Methods / Relatedness analyses",
+          "paragraph_sha256": "b187c6b281e4cfc2158c16c8ee54b2f51eedff0f6f9416e550c282b18b66d49e",
+          "matched_text": "KIN"
+        }
+      ]
+    },
+    "snpbam2vcf": {
+      "name": "SNPbam2vcf.py",
+      "pattern": "\\bSNPbam2vcf\\.py\\b",
+      "version_reported": null,
+      "role": "Call genotype likelihoods at pruned SNPs for the lcMLkin analysis.",
+      "scope": "Bundled lcMLkin helper; keep parent-tool attribution.",
+      "named_paragraphs": [
+        {
+          "paragraph_index": 24,
+          "section": "Methods / Relatedness analyses",
+          "paragraph_sha256": "0d71562f5cec7a694ce2a65ffa6255ab6e1c39f93ae171b683a70f0632c1c3a9",
+          "matched_text": "SNPbam2vcf.py"
+        }
+      ]
+    },
+    "plink": {
+      "name": "PLINK",
+      "pattern": "\\bPLINK\\b",
+      "version_reported": "1.90",
+      "role": "Prune variants for linkage disequilibrium before genotype-likelihood-based kinship analysis.",
+      "scope": "The edition comes from the Reporting Summary, page 2.",
+      "named_paragraphs": [
+        {
+          "paragraph_index": 24,
+          "section": "Methods / Relatedness analyses",
+          "paragraph_sha256": "0d71562f5cec7a694ce2a65ffa6255ab6e1c39f93ae171b683a70f0632c1c3a9",
+          "matched_text": "PLINK"
+        }
+      ]
+    },
+    "glimpse": {
+      "name": "GLIMPSE2",
+      "pattern": "\\bGLIMPSE2\\b",
+      "version_reported": "2",
+      "role": "Impute individuals above 0.5× coverage against a 1000 Genomes Phase 3 reference before ancIBD.",
+      "scope": "The Methods name GLIMPSE2; the Reporting Summary, page 2, lists the same generation.",
+      "named_paragraphs": [
+        {
+          "paragraph_index": 25,
+          "section": "Methods / Relatedness analyses",
+          "paragraph_sha256": "b187c6b281e4cfc2158c16c8ee54b2f51eedff0f6f9416e550c282b18b66d49e",
+          "matched_text": "GLIMPSE2"
+        }
+      ]
+    }
+  },
+  "figure_anchors": [
+    {
+      "xml_id": "Fig3",
+      "label": "Fig. 3",
+      "title": "Kinship and social organization at Zhaishan site.",
+      "caption_sha256": "76ac18a09157f0e9a1f1a2f24fb59dcac8bbcade5e938c26d4e8d19613066d62"
+    },
+    {
+      "xml_id": "Fig4",
+      "label": "Fig. 4",
+      "title": "Kinship and social organization across Shimao societies.",
+      "caption_sha256": "d8a7cb2c095d818ec131bec8c1b13b0e856be45a19a935ef7cc58e827593afe7"
+    },
+    {
+      "xml_id": "Fig7",
+      "label": "Extended Data Fig. 3",
+      "title": "Kinship practices and the IBD sharing between Shimao and Taosi culture-related populations.",
+      "caption_sha256": "fe544d23e707ec2e87d2892a373f411b5a78657288eb134b6c184f6e0031e914"
+    },
+    {
+      "xml_id": "Fig8",
+      "label": "Extended Data Fig. 4",
+      "title": "IBD sharing among groups with low to high status.",
+      "caption_sha256": "a3501333ecd500920179be6142a7c84297057d9e86448d0a3ae41a7837a2a2af"
+    }
+  ],
+  "public_input_register": "P071-P078-PUBLIC-REFERENCES.json",
+  "figure_reference_register": "P071-FIGURE-REFERENCES.json",
+  "table_scope": "S12 contains pair-level maxima, sums and counts above thresholds. Segment lengths, chromosome endpoints and marker counts are not columns in this table."
+}
