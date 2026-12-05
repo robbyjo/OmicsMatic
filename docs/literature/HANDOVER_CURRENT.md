@@ -1,6 +1,8 @@
 # Omics toolbox handover, 2026-12-04
 
-The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **272 tool families** have validated operations, including 55 native Java families and 217 upstream integrations. Of 2,833 paper–tool observations, 2,757 have individually reviewed sources and 76 await review. The inventory lists 489 named tools, including 195 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](spatial-imputation/REGISTRY.json)
+The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **273 tool families** have validated operations, including 55 native Java families and 218 upstream integrations. Of 2,833 paper–tool observations, 2,757 have individually reviewed sources and 76 await review. The inventory lists 489 named tools, including 194 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](tangram/REGISTRY.json)
+
+Tangram 1.0.3 maps supplied single-cell and spatial expression, projects genes and transfers cell-type labels. The packaged mapper reproduced all 2,453,148 expression values on the original mouse benchmark and all 2,000 held-out expression values in a separate cell-level control. The same family also has an independent Java annotation projector. The facial atlas's original label selections and mouse study's downstream TISSUE tests require separate verification. [Runtime and scientific comparisons](tangram/MAPPING-RESULTS.md)
 
 The original and packaged inferCNV runs matched all 32,345,332 fitted values in the conventional melanoma dataset. Both retained the same 51 regions after Bayesian filtering. The independent posterior samples gave two different most-probable states among 28,587 cell–region comparisons. [Conventional assay comparison](infercnv/P039-CONVENTIONAL-AGGREGATE.json)
 

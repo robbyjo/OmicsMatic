@@ -1,3 +1,17 @@
+# Spatial mapping with Tangram
+
+250 papers · 273 validated families (55 native, 218 upstream) · 2,757 reviewed observations · 76 pending · 194 missing labels.
+
+Original Tangram 1.0.3 cell or cluster mapping, optional gene projection, and spatial annotation scores from supplied AnnData. Native Java also projects annotations from an existing mapping H5AD.
+
+**Warnings and required actions**
+
+Use section-matched references for the facial atlas. Replaying the mouse study's differential analysis also requires its reference cohorts, folds and downstream TISSUE tests.
+
+[Command and comparison results](../../tangram.md)
+
+---
+
 # Spatial expression imputation and cell-type mapping
 
 250 papers · 489 named labels · 272 validated families (55 native, 217 upstream) · 2,833 paper–tool observations · 2,757 reviewed · 76 pending · 195 missing labels.
@@ -2060,7 +2074,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | pycisTopic | 2 | missing | Full pycisTopic orchestration, topic selection, consensus peaks and cell-state handling remain missing. |
 | souporcell | 2 | missing | The separate souporcell BAM-to-cluster pipeline and cross-well donor comparison remain pending. |
 | tradeSeq | 2 | upstream-adapter-validated | Original tradeSeq 1.16.0 and 1.0.1 trajectory and receiver-signal association tests, original smoothers, and native Java filtering using the developmental atlas notebooks. |
-| Tangram | 2 | missing | No equivalent workflow identified in the current source inventory. |
+| Tangram | 2 | upstream-adapter-validated | Original Tangram 1.0.3 cell or cluster mapping, optional gene projection, and spatial annotation scores from supplied AnnData. Native Java also projects annotations from an existing mapping H5AD. |
 | OmniPath | 2 | missing | Primary P010 uses OmniPath through Squidpy; this resource use does not establish standalone CellPhoneDB, OmniPath client or generic Java interaction parity. |
 | APBS | 2 | upstream-adapter-validated | Validated development original APBS3.5.0 solver via apbs-tools in apbs-workflow-candidate-3 (SHA-256 begins b1c26fa4),plus typed original PDB2PQR3.8.0 preparation and actual PyMOL3.1.0 potential-surface. Windows x86_64 prepares/solves;Linux Java in WSL renders. Every potential node,grid and raw energy is audited;raw total energy includes self-energy and is NOT solvation/binding free energy. Source-PQR zero radii remain. Explicit units,protonation,force field,grid,model,radius policy and ramp are required. Analysis never installs;missing,changed or forbidden dependencies skip3 with recovery;input/process/audit failures return2 and quarantine partials. Native electrostatic-grid needs only Java. Original DX long-token exponent truncation is prevented by canonical short float32 delivery with a complete exact float32 field hash;raw DX retained. Read APBS_WORKFLOWS.md,PDB2PQR_WORKFLOWS.md,POTENTIAL_SURFACE_WORKFLOWS.md and APBS_SOURCE_REVIEW.md. Historical/paper-specific reconstruction remains open;canonical a104 is unchanged. |
 | GREAT | 2 | native-subset-validated | Native GREAT regulatory domains, peak-to-gene assignments and explicit-background region enrichment, with a separate count-table replay for published results. |

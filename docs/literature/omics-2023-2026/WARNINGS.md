@@ -1,3 +1,17 @@
+# Spatial mapping with Tangram
+
+250 papers · 273 validated families (55 native, 218 upstream) · 2,757 reviewed observations · 76 pending · 194 missing labels.
+
+Original Tangram 1.0.3 cell or cluster mapping, optional gene projection, and spatial annotation scores from supplied AnnData. Native Java also projects annotations from an existing mapping H5AD.
+
+**Warnings and required actions**
+
+Use section-matched references for the facial atlas. Replaying the mouse study's differential analysis also requires its reference cohorts, folds and downstream TISSUE tests.
+
+[Command and comparison results](../../tangram.md)
+
+---
+
 # Spatial expression imputation and cell-type mapping
 
 250 papers · 489 named labels · 272 validated families (55 native, 217 upstream) · 2,833 paper–tool observations · 2,757 reviewed · 76 pending · 195 missing labels.

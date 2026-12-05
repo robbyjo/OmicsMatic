@@ -51682,7 +51682,7 @@
       "tool_id": "tangram",
       "analysis_role": "Impute unmeasured expression in mouse brain MERFISH cells",
       "use_summary": "TISSUE ran Tangram and SpaGE as separate expression predictors with single-cell RNA references. For differential genes the authors required P < 0.05 and the same effect direction with both imputations.",
-      "implementation_scope_note": "Exact gene-level replay requires the reference data, cells, gene folds and TISSUE uncertainty estimates.",
+      "implementation_scope_note": "The supplied-cell and gene-panel command runs the reported Tangram 1.0.3 mapper. The control checks held-out mouse gene projection. The study's exact filters, folds, TISSUE uncertainty tests and SpaGE results require separate evidence.",
       "evidence_paragraph_sha256": "8e05e8a80e96caa95aef168ab1b1abb85fa1cbaa8a7571636b3c7a861237f221",
       "evidence_paragraph_index": 106,
       "evidence_section": "Methods / TISSUE imputation",
@@ -51691,7 +51691,8 @@
       "source_role_qualification": {
         "record": "docs/literature/spatial-imputation/SOURCE-ROLES.json",
         "attribution": "study methods"
-      }
+      },
+      "additional_study_evidence": "docs/literature/tangram/ORIGINAL-VS-PACKAGED.json"
     },
     {
       "pmcid": "PMC13649600",
@@ -51699,7 +51700,7 @@
       "tool_id": "tangram",
       "analysis_role": "Project reference cell types onto human fetal face Visium spots",
       "use_summary": "Three author notebooks map marker-selected single-cell reference clusters to Visium spots for 500 epochs and project the cleaned cell-type labels. The reference came from the same sample when available.",
-      "implementation_scope_note": "Use the section-specific reference and spots for this run. The Stereo-seq cell annotations in this study came from CellTypist.",
+      "implementation_scope_note": "The adapter implements the three notebooks' marker ranking, cluster mapping and label projection. It can run 500 epochs with RNA-count density. The paper leaves the Tangram edition unspecified. Comparing a section's original scores requires its exact reference cell selection, cleaned labels, expression representation and execution settings.",
       "evidence_paragraph_sha256": "ce20a8a20782741dc47d580a5b267b40dc16e3ad3865c0d8302c02e2f7b9eb55",
       "evidence_paragraph_index": 30,
       "evidence_section": "Methods / Visium and Stereo-seq sample preparation and data analysis",
@@ -51708,7 +51709,8 @@
       "source_role_qualification": {
         "record": "docs/literature/spatial-imputation/SOURCE-ROLES.json",
         "attribution": "study methods"
-      }
+      },
+      "additional_study_evidence": "docs/literature/tangram/ORIGINAL-VS-PACKAGED.json"
     },
     {
       "pmcid": "PMC11798877",

@@ -2,6 +2,8 @@
 
 The `tangram` command runs the original `tangram-sc` 1.0.3 optimizer on single-cell and spatial AnnData expression matrices. Choose cell mode for a map from reference cells to spatial locations. Choose cluster mode to map expression aggregated by an observation label. The installed Python package runs the mapping, label projection and optional gene projection. The separate Java `project-cell-annotations` operation accepts an existing map. [Broad source](https://github.com/broadinstitute/Tangram/tree/5026048e8d057f1f54ec26fa9115c693a4caf09d) · [Released wheel and BSD-3 license verification](literature/tangram/SOURCE.json)
 
+The complete mouse benchmark, held-out-gene comparison and marker-ranking control all matched the original program numerically. [Study controls and reproduction commands](literature/tangram/MAPPING-RESULTS.md)
+
 ## Spatial cell-type scores
 
 ```bash
