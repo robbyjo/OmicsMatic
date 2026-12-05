@@ -130,8 +130,13 @@ final class GvizTracks {
                         }
                         case "gene" -> {
                             strand(cells[3]);
-                            for (int i : new int[]{4,5,6,8}) {
+                            for (int i : new int[]{4,5,8}) {
                                 if (cells[i].isBlank()) throw new IllegalArgumentException("empty " + columns[i]);
+                            }
+                            for (int i : new int[]{6,7}) {
+                                if (!cells[i].isEmpty() && cells[i].isBlank()) {
+                                    throw new IllegalArgumentException("use an empty field for a missing " + columns[i]);
+                                }
                             }
                         }
                         case "links", "p153-links" -> {

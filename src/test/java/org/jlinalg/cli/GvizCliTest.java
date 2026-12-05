@@ -57,6 +57,20 @@ class GvizCliTest {
     }
 
     @Test
+    void preservesEmptyExonAndSymbolSeparatelyFromLiteralNAForR() throws IOException {
+        String header = "chrom\tstart\tend\tstrand\tgene\ttranscript\texon\tsymbol\tfeature";
+        String missingExon = "chr1\t100\t109\t-\tG1\tT1\t\tNA\tutr5";
+        String missingSymbol = "chr1\t120\t130\t-\tG1\tT1\tNA\t\tCDS";
+        Path geneFile = dir.resolve("nullable.tsv");
+        Files.write(geneFile,List.of(header,missingExon,missingSymbol));
+        Path manifest = manifest("Gene\tgene\tnullable.tsv\n");
+        var input = GvizTracks.prepare(manifest,"chr1",99,131,Files.createDirectory(dir.resolve("valid")));
+        assertEquals(List.of(header,missingExon,missingSymbol),Files.readAllLines(input.tracks().get(0).staged()));
+        Files.write(geneFile,List.of(header,missingExon.replace("\tG1\t","\t\t")));
+        assertThrows(IOException.class,()->GvizTracks.prepare(manifest,"chr1",99,131,Files.createDirectory(dir.resolve("nogene"))));
+    }
+
+    @Test
     void linksAcceptSuppliedCisSpansAndValidateBothAnchorsAndScores() throws IOException {
         Path links = dir.resolve("links.tsv");
         String header = "chrom\tstart\tend\tchrom2\tstart2\tend2\tscore\n";

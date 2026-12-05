@@ -63,7 +63,7 @@ def qualify(args):
     result["scope"] = ("Independent regional comparisons using the authors' public S7/S8 tables and "
                        "a versioned curated RefSeq annotation. The historical Figure 6 plotting script "
                        "and original annotation snapshot were not provided.")
-    with args.report.open("x", encoding="utf8") as f:
+    with args.report.open("x", encoding="utf8", newline="\n") as f:
         json.dump(result, f, indent=2)
         f.write("\n")
 

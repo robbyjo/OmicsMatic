@@ -22,6 +22,7 @@ read_table <- function(path) {
         na.strings = character(), fileEncoding = "UTF-8")
 }
 number <- function(x) { as.numeric(replace(x, x == "NA", NA_character_)) }
+optional_id <- function(x) replace(x, x == "", NA_character_)
 range_of <- function(chrom, start, end, strand = "*") {
     GenomicRanges::GRanges(seqnames = chrom, ranges = IRanges::IRanges(as.integer(start), as.integer(end)),
         strand = if (length(start) == 0L) character() else strand)
@@ -226,6 +227,10 @@ main <- function() {
             track <- do.call(Gviz::DataTrack, c(list(range = bw, data = as.numeric(bw$score), type = "histogram"), common))
         } else {
             if (kind != "gene-gtf") d <- read_table(source)
+            if (kind == "gene") {
+                d$exon <- optional_id(d$exon)
+                d$symbol <- optional_id(d$symbol)
+            }
             if (kind %in% c("gene","gene-gtf")) {
                 settings <- if (fusion) list(stacking = "squish", showId = TRUE, geneSymbol = TRUE,
                     rotation.title = 90, col.title = "#3A3A3A", fill = "#7D7D7D", col = "#7D7D7D")

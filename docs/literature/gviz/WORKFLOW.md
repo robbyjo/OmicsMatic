@@ -19,7 +19,7 @@ printf 'name\tkind\tfile\nCoordinates\taxis\t\nTable S7 LD\tpoints\tr2.tsv\nTabl
 | Kind | Required input |
 | --- | --- |
 | `axis` | Empty file field. Gviz draws genomic coordinates. |
-| `gene` | TSV columns `chrom start end strand gene transcript exon symbol feature`. Use one row per exon or feature, preserving transcript membership and strand. |
+| `gene` | TSV columns `chrom start end strand gene transcript exon symbol feature`. Use one row per exon or feature, preserving transcript membership and strand. Leave a missing exon identifier empty. A nonempty `NA` identifier remains literal text. |
 | `gene-gtf` | A local GTF annotation. |
 | `annotation` | TSV columns `chrom start end id strand`. |
 | `points`, `signal` | TSV columns `chrom start end value` for a scatter or histogram track. |

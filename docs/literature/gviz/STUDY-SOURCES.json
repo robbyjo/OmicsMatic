@@ -1,0 +1,304 @@
+{
+  "sources": {
+    "P153/scorer.R": {
+      "url": "https://raw.githubusercontent.com/anderssonlab/scE2G_analysis/8096f6548b112f97f0f2eb739f25c6c9dbdba8b4/5.Prediction_Properties/locus_plots/get_scores_for_gene.R",
+      "bytes": 3180,
+      "sha256": "c562a0162675b37f3c86f9ca7703fd567e5ae604b828f6e461ce9078adeeea79"
+    },
+    "P153/one_gene.R": {
+      "url": "https://raw.githubusercontent.com/anderssonlab/scE2G_analysis/8096f6548b112f97f0f2eb739f25c6c9dbdba8b4/5.Prediction_Properties/locus_plots/plot_enhancer_heatmap.R",
+      "bytes": 24425,
+      "sha256": "04f66564c792b6e2f6828209f51adaebd303ebb47895f17158fefdf7e5bd90ed"
+    },
+    "P153/two_genes.R": {
+      "url": "https://raw.githubusercontent.com/anderssonlab/scE2G_analysis/8096f6548b112f97f0f2eb739f25c6c9dbdba8b4/5.Prediction_Properties/locus_plots/plot_enhancer_heatmap_two_genes.R",
+      "bytes": 17005,
+      "sha256": "01eae303544b36a2590ac14d076b55d925ff6032d083008c54fdc1f5f778319d"
+    },
+    "P153/loci.tsv": {
+      "url": "https://raw.githubusercontent.com/anderssonlab/scE2G_analysis/8096f6548b112f97f0f2eb739f25c6c9dbdba8b4/5.Prediction_Properties/locus_plots/locus_key.tsv",
+      "bytes": 1227,
+      "sha256": "c0d7797125b6e0f1440f60e3d66530d9dd4d516530c2d51c41ba899e0e1f0f5d"
+    },
+    "P153/samples.tsv": {
+      "url": "https://raw.githubusercontent.com/anderssonlab/scE2G_analysis/8096f6548b112f97f0f2eb739f25c6c9dbdba8b4/5.Prediction_Properties/locus_plots/sample_key.tsv",
+      "bytes": 19290,
+      "sha256": "c28eabb9518c75daed3f35ca9f7a0bc509b1ced433bddcda23bc0d0ba8ed9b13"
+    },
+    "P153/journal.xlsx": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13447104.1/41588_2026_2695_MOESM3_ESM.xlsx",
+      "bytes": 1179679,
+      "sha256": "95cffd0f74d8e3f2ae431879b34b5c623fa31de73e4fac54f6a0094a89c199d2"
+    },
+    "P175/README": {
+      "url": "https://raw.githubusercontent.com/jlian121/ongoing-selection/84153d705393aae3dab1ac2c62fe8265717fea89/README.md",
+      "bytes": 2283,
+      "sha256": "53c1039a25f82ee2927a13abfc91d0ec7753848dd0811fcafa6169e01f8f62dc"
+    },
+    "P175/S7.xlsx": {
+      "url": "https://raw.githubusercontent.com/jlian121/ongoing-selection/84153d705393aae3dab1ac2c62fe8265717fea89/suppl_tbls/tbl_S7_TWB2_after2013all_72634_candi_wgs1487_LD_800kb_0.5_vep_r2_eQTL.xlsx",
+      "bytes": 708316,
+      "sha256": "da647c6baa8d796c801fa1a04615bdcf24aab30b4b6d2268f7e97d5211ef5409"
+    },
+    "P175/BRCA1_LD": {
+      "url": "https://raw.githubusercontent.com/jlian121/ongoing-selection/84153d705393aae3dab1ac2c62fe8265717fea89/summary_stats/LD_iSAFE/BRCA1/BRCA1_genotyping_72635ind_LDheatmap_variant_LDmtx.csv",
+      "bytes": 247967,
+      "sha256": "0fe0de187e18b89069b07a23e1d272dc33050298410691f12e06d2fcf12bd81d"
+    },
+    "P227/figures.Rmd": {
+      "url": "https://raw.githubusercontent.com/tvdStichele/interval_misexpression_manuscript/dbedae20b640a22c7c394a2bbc16be08505db698/figs/interval_misexp_fig_gviz.Rmd",
+      "bytes": 41431,
+      "sha256": "3d371c127a8446d3de266d1d66f19aec140f027f602661aa2877b14e8c0c995f"
+    },
+    "P227/max_sensitivity.sh": {
+      "url": "https://raw.githubusercontent.com/tvdStichele/interval_misexpression_manuscript/dbedae20b640a22c7c394a2bbc16be08505db698/7_mech_dissect/4_tx_fusion/max_sensitivity/star_fusion_max_sensitivity.sh",
+      "bytes": 1184,
+      "sha256": "0a35fe3d32332ae28a09ef9b3379fe5bb7002ba5a6cde2080cde4bdd40e80d8c"
+    },
+    "P227/stringent.sh": {
+      "url": "https://raw.githubusercontent.com/tvdStichele/interval_misexpression_manuscript/dbedae20b640a22c7c394a2bbc16be08505db698/7_mech_dissect/4_tx_fusion/stringent/star_fusion_stringent_qc.sh",
+      "bytes": 1229,
+      "sha256": "56821245b0bfb8c29c9110fba99145a067d206b24c0fec94c4a80514fb032fd8"
+    },
+    "P227/journal.xlsx": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11339615.1/mmc2.xlsx",
+      "bytes": 477528,
+      "sha256": "26ddc08f99876a2c9e3ee36131e8ff4db96981207c7f6ceac0dc076dc6386ccb"
+    }
+  },
+  "P153": {
+    "reported_versions": {
+      "Gviz": "1.46.1",
+      "GenomicInteractions": "1.36.0"
+    },
+    "locus_row": {
+      "gene": "SPTA1",
+      "locus": "chr1:158,605,000-158,702,000",
+      "biosamples_expanded": "BMMC22_combined,BMMC22_MK_E_prog,BMMC22_Erythroblast,BMMC22_Normoblast,BMMC22_HSC,BMMC22_G_M_prog",
+      "plot_heatmap": "TRUE",
+      "plot_GWAS": "TRUE",
+      "traits": "MCV,MCHC",
+      "variants": "rs2022003,rs200830867"
+    },
+    "single_gene_source_lines": {
+      "e2g_threshold <- 0.177": [
+        17
+      ],
+      "fdr = scaled_widths": [
+        179
+      ],
+      "interaction.measure = \"fdr\"": [
+        189
+      ],
+      "interaction.dimension = \"width\"": [
+        188
+      ],
+      "scores <- log10(scores)": [
+        113,
+        128
+      ],
+      "(scores - threshold) / (1 - threshold)": [
+        116,
+        132
+      ],
+      "return(flipped)": [
+        120
+      ],
+      "col.interactions = scaled_colors": [
+        185
+      ],
+      "geneTrack = GeneRegionTrack": [
+        96
+      ],
+      "DataTrack(range = atac_file": [
+        200
+      ],
+      "type = c(\"heatmap\")": [
+        416,
+        454
+      ],
+      "ordered_biosample_names_Pearson_jaccard.rds": [
+        32
+      ]
+    },
+    "selection_source_lines": {
+      "TargetGene == gene": [
+        44
+      ],
+      "class != \"promoter\"": [
+        48
+      ],
+      "filter(score >= threshold)": [
+        51
+      ],
+      "makeGRangesFromDataFrame(scores": [
+        55
+      ],
+      "x[x$score >= e2g_threshold]": [
+        73
+      ],
+      "E2G.Score.qnorm": [
+        19,
+        38
+      ]
+    },
+    "fig1d_sources": {
+      "BMMC22_combined": "https://data.broadinstitute.org/scE2Gpredictions/BMMC_22_Cell_Types/scE2G/pairs.E2G.scE2G_multiome.res.merged.tsv.gz",
+      "BMMC22_MK_E_prog": "https://data.broadinstitute.org/scE2Gpredictions/BMMC_22_Cell_Types/scE2G/pairs.E2G.scE2G_multiome.res.MK_E_prog.tsv.gz",
+      "BMMC22_Erythroblast": "https://data.broadinstitute.org/scE2Gpredictions/BMMC_22_Cell_Types/scE2G/pairs.E2G.scE2G_multiome.res.Erythroblast.tsv.gz",
+      "BMMC22_Normoblast": "https://data.broadinstitute.org/scE2Gpredictions/BMMC_22_Cell_Types/scE2G/pairs.E2G.scE2G_multiome.res.Normoblast.tsv.gz",
+      "BMMC22_HSC": "https://data.broadinstitute.org/scE2Gpredictions/BMMC_22_Cell_Types/scE2G/pairs.E2G.scE2G_multiome.res.HSC.tsv.gz",
+      "BMMC22_G_M_prog": "https://data.broadinstitute.org/scE2Gpredictions/BMMC_22_Cell_Types/scE2G/pairs.E2G.scE2G_multiome.res.G_M_prog.tsv.gz"
+    },
+    "normalized_accessibility_paths_are_author_local": true,
+    "GTF": "GENCODE v43 basic filtered to author gene universe",
+    "score_column": "E2G.Score.qnorm",
+    "coordinate_note": "Original makeGRangesFromDataFrame call uses its one-based start default.",
+    "missing_historical_inputs": [
+      "directly downloadable historical normalized ATAC bigWigs from sample_key",
+      "full precomputed ordering of all biosamples as saved in the cited RDS file"
+    ]
+  },
+  "P175": {
+    "reported_gviz_version": null,
+    "author_revision": "jlian121/ongoing-selection/84153d705393aae3dab1ac2c62fe8265717fea89/",
+    "source_scripts": [
+      "scripts/detect_frq_change_age.py",
+      "scripts/lrt_simulation_purifying.py",
+      "scripts/plt_empirical_frq.py"
+    ],
+    "released_S7_sheets": {
+      "chr3_145210826-rs79746408": 3,
+      "chr2_174542743-rs193266510": 52,
+      "chr6_1219368-rs1883812": 103,
+      "chr10_61966597-Affx-58355811": 10,
+      "chr2_178557413-rs869025554": 45,
+      "chr1_48247943-rs138090028": 23,
+      "chr11_61837743-rs2072114": 1003,
+      "chr2_185890515-rs34401996": 178,
+      "chr6_21227540-rs9368290": 62,
+      "chr4_61901379-rs10020948": 718,
+      "chr5_111277178-rs74353905": 148,
+      "chr7_89081376-rs74770011": 31
+    },
+    "public_LD_tables": [
+      "summary_stats/LD_iSAFE/BRCA1/BRCA1_17candi_LDmtx.csv",
+      "summary_stats/LD_iSAFE/BRCA1/BRCA1_genotyping_72635ind_LDheatmap_variant_LDmtx.csv",
+      "summary_stats/LD_iSAFE/BRCA2/BRCA2_9candi_LDmtx.csv",
+      "summary_stats/LD_iSAFE/BRCA2/BRCA2_genotyping_72635ind_LDheatmap_variant_LDmtx.csv",
+      "summary_stats/LD_iSAFE/BRCA2/BRCA2_wgs_1487ind_iSAFE_SNP_LDheatmap_variant_LDmtx.csv",
+      "summary_stats/LD_iSAFE/MLH1/MLH1_3candi_LDmtx.csv",
+      "summary_stats/LD_iSAFE/MLH1/MLH1_genotyping_72635ind_LDheatmap_variant_LDmtx.csv",
+      "summary_stats/LD_iSAFE/MLH1/MLH1_wgs_1487ind_iSAFE_SNP_LDheatmap_variant_LDmtx.csv"
+    ],
+    "independent_workflow": "LDheatmap R package for pairwise r-squared; different input from Gviz genome tracks.",
+    "individual_data_access": "Taiwan Biobank Data Access Committee"
+  },
+  "P227": {
+    "reported_gviz_version": "1.38.4",
+    "reported_STAR_Fusion_version": "1.10.1",
+    "reported_FusionInspector_version": null,
+    "source_lines": {
+      "finspector.fa": [
+        309,
+        392,
+        475,
+        558,
+        640
+      ],
+      "finspector.gtf": [
+        310,
+        393,
+        476,
+        559,
+        641
+      ],
+      "finspector.consolidated.bam": [
+        311,
+        394,
+        477,
+        560,
+        642
+      ],
+      "type = c(\"coverage\", \"sashimi\")": [
+        172,
+        286,
+        369,
+        453,
+        536,
+        618,
+        700
+      ],
+      "### ROPN1B inversion": [
+        714
+      ],
+      "ropn1b_geneTrack <- GeneRegionTrack": [
+        744
+      ],
+      "tracklist = list(gTrack, sv_track, ropn1b_geneTrack)": [
+        791
+      ],
+      "width = sv_end - sv_start": [
+        106,
+        220,
+        768
+      ],
+      "window_left <- 7500": [
+        721
+      ],
+      "window_right <- 7500": [
+        722
+      ],
+      "HighlightTrack(trackList = tracklist": [
+        155,
+        269,
+        351,
+        435,
+        518,
+        600,
+        682,
+        792,
+        935
+      ]
+    },
+    "discovery_script_lines": {
+      "P227/max_sensitivity.sh": {
+        "STAR-Fusion": [
+          9
+        ],
+        "--STAR_max_mate_dist 50000": [
+          13
+        ],
+        "--max_sensitivity": [
+          14
+        ]
+      },
+      "P227/stringent.sh": {
+        "STAR-Fusion": [
+          9
+        ],
+        "--FusionInspector validate": [
+          14
+        ],
+        "--denovo_reconstruct": [
+          15
+        ],
+        "--examine_coding_effect": [
+          16
+        ]
+      }
+    },
+    "figure_5F": "Public genomic inversion coordinates and GENCODE v31 support axis, annotation and transcript tracks.",
+    "figure_5D": "Authors use an individual FusionInspector virtual reference, GTF and paired alignments.",
+    "missing_from_repository": [
+      "misexp_vrnt_features.tsv",
+      "finspector.gtf",
+      "finspector.fa",
+      "finspector.consolidated.bam"
+    ],
+    "controlled_accessions": [
+      "EGAD00001008015",
+      "EGAD00001008661"
+    ]
+  }
+}

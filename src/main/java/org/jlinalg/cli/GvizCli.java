@@ -29,6 +29,7 @@ final class GvizCli {
         resolve against its directory. Use axis (empty file), annotation, gene, gene-gtf, signal,
         points, heatmap, links, p153-links, bigwig or alignments. Interval TSVs use one-based closed
         coordinates. Highlights use chrom, start, end. BAM requires its adjacent BAI.
+        In gene TSVs an empty exon or symbol field represents a missing identifier. The text NA is literal.
         Original Gviz renders results/plot.pdf or plot.png, plus tracks.tsv, track-objects.rds
         and run.json. tracks.tsv reports the constructed object's interval count and its locus count.
         Links accept optional strand and strand2 columns together. p153-links uses the authors'

@@ -22,6 +22,8 @@ The P153 calibration supplies scores 0.1, 0.177, 0.7 and 0.95 in shuffled input 
 
 The pixel comparison decodes PNGs at their native resolution and independently renders each single-page PDF at 108 DPI using PDFium. It counts every differing pixel and the maximum RGB-channel difference. PDF creation timestamps and compression settings can differ even when the page is identical. The verifier reports residuals and exits unsuccessfully if any reference pixel differs.
 
+Two supplementary PNG controls distinguish missing identifiers from literal text in both Gviz editions. An empty exon or symbol field represents R’s `NA_character_`. A field containing the two letters `NA` remains that literal identifier. Each test checks four original and packaged gene rows, including each exon’s internal ID, then compares the rendered PNG pixels. These eight row checks and two additional images are recorded separately from the ten plots in the main calibration.
+
 ## Warnings and version limits
 
 The P227 source script references an undefined title-background value. The packaged profile retains the installed Gviz default and reports that choice. With the current GenomicAlignments dependency, the historical alignment display also emits a deprecation warning for `sequenceLayer()`. Inspect the output plot and its run warnings, particularly when reproducing font sizes, labels or sashimi layouts on another system. P153 names both Gviz and GenomicInteractions for its locus plots. P227 specifies Gviz 1.38.4, while the Gviz edition used by P175 was unreported. [Study roles and versions](../p153-code-availability/README.md)

@@ -135,6 +135,22 @@ def compare(c,a,root,expected):
             "track_objects":objects,"plot":im,"source_drawn_gene_glyphs":gene_boxes,"status":run["status"],"warnings":warnings}
 
 
+def missing_control(version,a,root):
+    dest=root/("typed-metadata-"+version)
+    exe=a.runtimes/version/"bin/Rscript"
+    if a.action=="packaged":
+        dest.mkdir()
+        call([exe,"--vanilla",SCRIPTS/"qualify_missing.R","original",dest],dest/"original.log")
+        manifest=dest/"input.tsv"
+        manifest.write_text("name\tkind\tfile\nGenes\tgene\tmissing.tsv\n")
+        call(["java","-Xmx1g","-jar",a.jar,"gviz","render","--tracks",manifest,"--version",version,
+              "--genome","hg19","--chrom","chr7","--from","90","--to","280","--format","png",
+              "--rscript",exe,"--out",dest/"run"],dest/"packaged.log")
+    call([exe,"--vanilla",SCRIPTS/"qualify_missing.R","check",dest],dest/"checked.log")
+    return {"Gviz":version,"gene_rows_checked":4,"exon_and_symbol_missing_vs_literal_NA_exact":True,
+            "plot":images(dest/"direct.png",dest/"run/results/plot.png","png")}
+
+
 def main(a):
     if not __debug__: raise ValueError("Run with Python assertions enabled")
     a.work=a.work.resolve();a.runtimes=a.runtimes.resolve()
@@ -149,11 +165,15 @@ def main(a):
         dest=a.work/("packaged-"+sha[:16])
         if a.action=="packaged": dest.mkdir()
         with ThreadPoolExecutor(max_workers=a.workers) as pool:
+            typed_fits=[pool.submit(missing_control,v,a,dest) for v in ["1.38.4","1.46.1"]]
             checked=list(pool.map(lambda c:delivered(c,a,dest),CASES))
+            typed=[run.result() for run in typed_fits]
         result=dict(jar_sha256=sha,cases=checked,render_count=len(checked),renders_with_pixel_differences=sum(
-                    x["plot"]["differing_pixels"]>0 for x in checked),scope="Human Gviz example data and constructed software controls")
+                    x["plot"]["differing_pixels"]>0 for x in checked),typed_metadata_controls=typed,
+                    scope="Human Gviz example data and constructed software controls")
         a.report.write_text(json.dumps(result,indent=2)+"\n")
-        if result["renders_with_pixel_differences"]: raise ValueError("A rendered image differs; inspect the recorded residuals")
+        if result["renders_with_pixel_differences"] or any(x["plot"]["differing_pixels"] for x in typed):
+            raise ValueError("A rendered image differs; inspect the recorded residuals")
 
 
 if __name__=="__main__":
