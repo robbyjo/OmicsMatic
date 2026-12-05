@@ -1,0 +1,130 @@
+{
+  "study": "Original spacexr cerebellum Slide-seq / snRNA-seq vignette",
+  "version": "2.2.1",
+  "R": "R version 4.6.2 (2026-10-29)",
+  "seed": 117,
+  "max_cores": 1,
+  "numerical_absolute_tolerance": 1e-08,
+  "jar_sha256": "1ffa5f0197f87310fd91e9c6e4dd476356b3eca5f448cc3005b4003c8d56e74b",
+  "original_files": {
+    "dge.csv": "7876c5432ef3e66d026f5e72601b64fe115a5b74f13c3131dfb9e13c851f9c58",
+    "meta_data.csv": "f1764d52ffd76f73165179eada1babc1ac4fbdd3007744958c5226787ae6ecf0",
+    "MappedDGEForR.csv": "deea0f16c421e41e5d7a64de6131cf3b0b132cc737e984ff07b58aece675fa13",
+    "BeadLocationsForR.csv": "ef9ad1cbdb9d5dd34bf1d3ae0aef7b055a96a574e9d3bfcf0cbf27015609b69a"
+  },
+  "input_files": {
+    "cell-type-levels.txt": "7b2f6e3907ede44ab3842763251172da28d1be44d8b393b40d88f5c298412fb1",
+    "cell-types.tsv": "9eca2298f59d73ffc425dababe1fa93fb310f2a028183b94c361b34f7e0cb47a",
+    "cells.txt": "169448462e2d0a8dc27bfb5eb8555187328d2e4dfac32de06fcb9b4af98b6839",
+    "coordinates.tsv": "aff8910ea698a95c9b00a4a4283edbe37aca6c04acb000aa3359c455439c430e",
+    "features.txt": "2dce34502ba6ee2a58df8370aa318102b6d83b8d10d10c0ebb82cd5a6129dac0",
+    "reference-umi.tsv": "e744b3bfae1573b5fc9d313830669728a71f32a266b91b4d562297dc5cc80663",
+    "reference.mtx": "16516c59916dbaa2a29d1b3dd0af735f30d5e4eea2834ad79d816bb49497a6eb",
+    "reference.rds": "ac6c78c2645c8461195b7e5610804c453eb9998f66d30c3772e4ac469980e23d",
+    "spatial-umi.tsv": "2d417af3f35e3d78837f565d96d2b8a85cfaa4c9ca9c2948ca897c5e9629f61c",
+    "spatial.rds": "deec3157ed48f179f0459884d413062b90f64d6451a745ecbd9b2715544f7ea9",
+    "spatial.tsv": "5402da8644bec99550725812a7e0419f7df5c4b990b9ebc7629a2e02e78a62af"
+  },
+  "modes": {
+    "full": {
+      "input_format": "SpatialRNA and Reference RDS",
+      "pass": true,
+      "comparisons": {
+        "weights.tsv": {
+          "rows": 71,
+          "columns": 19,
+          "axis_order_identical": true,
+          "exact_serialized_values_equal": false,
+          "categorical_values_equal": true,
+          "max_numeric_absolute_difference": 1.0626000079838605e-11,
+          "pass": true
+        }
+      },
+      "status_counts": {
+        "filtered_by_original": 29,
+        "fitted": 71
+      },
+      "fitted_object_weight_export_max_abs_difference": 4.9960036108132044e-16,
+      "direct_input_sha256": {
+        "reference_counts": "7876c5432ef3e66d026f5e72601b64fe115a5b74f13c3131dfb9e13c851f9c58",
+        "reference_metadata": "f1764d52ffd76f73165179eada1babc1ac4fbdd3007744958c5226787ae6ecf0",
+        "spatial_counts": "deea0f16c421e41e5d7a64de6131cf3b0b132cc737e984ff07b58aece675fa13",
+        "coordinates": "ef9ad1cbdb9d5dd34bf1d3ae0aef7b055a96a574e9d3bfcf0cbf27015609b69a"
+      },
+      "direct_output_sha256": {
+        "weights.tsv": "0b1604e2667c7e2ec6181b04ae40663e65b3a3cf4a88ccd66fab75e87768afb8"
+      },
+      "packaged_sha256": {
+        "fitted.rds": "815585deff7614fd8809abadcfc08a5ea4c410579113847f97a51b6860b286ad",
+        "runtime.json": "6d976f7d1d49fd5207f7e4548458b850d3cf1f097299674786d9283a3a84b3f1",
+        "spot-status.tsv": "012f92bf64ba0d28a3536014bff1a48bedfde4846e88c7c6651a7d80717b3e47",
+        "weights.tsv": "63529fc55f7c0c7d185b3327f676bae337f12d2f935cc30464df5f87565622fe",
+        "manifest.yaml": "be8b82fbbe0e68c181b5c61ad9fe06d4511e68477d44d642e8f283c18e0061a3",
+        "WARNINGS.md": "e9ba78a9585c06d634a1c83d4f3ba1b613334009a9ea00ae9763468d79c5d8f6"
+      }
+    },
+    "doublet": {
+      "input_format": "Spatial TSV, reference Matrix Market, native UMI totals and ordered cell-type levels",
+      "pass": true,
+      "comparisons": {
+        "classifications.tsv": {
+          "rows": 71,
+          "columns": 9,
+          "axis_order_identical": true,
+          "exact_serialized_values_equal": true,
+          "categorical_values_equal": true,
+          "max_numeric_absolute_difference": 0,
+          "pass": true
+        },
+        "two-type-weights.tsv": {
+          "rows": 71,
+          "columns": 2,
+          "axis_order_identical": true,
+          "exact_serialized_values_equal": true,
+          "categorical_values_equal": true,
+          "max_numeric_absolute_difference": 0,
+          "pass": true
+        },
+        "weights.tsv": {
+          "rows": 71,
+          "columns": 19,
+          "axis_order_identical": true,
+          "exact_serialized_values_equal": false,
+          "categorical_values_equal": true,
+          "max_numeric_absolute_difference": 7.9134102048961097e-11,
+          "pass": true
+        }
+      },
+      "status_counts": {
+        "doublet_certain": 11,
+        "doublet_uncertain": 10,
+        "filtered_by_original": 29,
+        "reject": 7,
+        "singlet": 43
+      },
+      "fitted_object_weight_export_max_abs_difference": 4.9960036108132044e-16,
+      "direct_input_sha256": {
+        "reference_counts": "7876c5432ef3e66d026f5e72601b64fe115a5b74f13c3131dfb9e13c851f9c58",
+        "reference_metadata": "f1764d52ffd76f73165179eada1babc1ac4fbdd3007744958c5226787ae6ecf0",
+        "spatial_counts": "deea0f16c421e41e5d7a64de6131cf3b0b132cc737e984ff07b58aece675fa13",
+        "coordinates": "ef9ad1cbdb9d5dd34bf1d3ae0aef7b055a96a574e9d3bfcf0cbf27015609b69a"
+      },
+      "direct_output_sha256": {
+        "classifications.tsv": "fbb611afd23b2823ae47e511d319752ca3a9ca46e299b14b0d4d694199c4ee8f",
+        "two-type-weights.tsv": "df86a3f61b7f99ba3ed4d4bb53948217598a895a3af19edf2425b9d80474f8d6",
+        "weights.tsv": "10b7a6f3786da1188238a6c9fc4d4ccdfc9cb073ab32dc5cc444fef10554d21c"
+      },
+      "packaged_sha256": {
+        "classifications.tsv": "47389794b8112f3ee7f2e314d039e7ac1a47ca3fc22da90b9607d99f9b5cff5a",
+        "fitted.rds": "c060cf1ed4a3e9da9f8ac3befc89d61c01c852b70e97d487f35749e63bdd9620",
+        "runtime.json": "954e59322f4438403b537ca5627a4a2c3db5538d9732347920ec7a86b41d1f04",
+        "spot-status.tsv": "d87f98b975ebdd25f8772cee39977568a9cb3b87ea3f07a383ae5e621d2493ba",
+        "two-type-weights.tsv": "f6bcebbd704ececd21033a30b14b64c3c0704933a86597cde9a41914f26b8bbd",
+        "weights.tsv": "d8acf3b7e587f92525bdb72dc4d8a6afba5ea4608c7ace21eb985b4a2ba50417",
+        "manifest.yaml": "00d49ddef44fc595a5a51172c5d70673ccee2f2ee9bdc65fe98e7c12395c673b",
+        "WARNINGS.md": "9d7fce5099d035434659f3ab9fa06cf0e51903fe8fcb4ed69c00b6263ba411d6"
+      }
+    }
+  },
+  "pass": true
+}
