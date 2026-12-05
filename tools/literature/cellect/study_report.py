@@ -15,6 +15,11 @@ def collect(work, qualified, scoring_jar, final_jar, destination):
     for name in ("KOBS", "CRYO", "RYSA"):
         matrix = load(work/"prepared"/(name+".crosswalk.json"))
         result = load(qualified/(name+".comparison.json"))
+        fit_rows = load(qualified/(name+".private.json"))
+        if {r["annotation"] for r in fit_rows} != set(matrix["cell_types"]):
+            raise ValueError("Original scientific fit and measured label axes differ")
+        result["original_against_publication"]["deposited_labels_significant_at_padj_0_05"] = sum(
+            row["original"]["padj"] < 0.05 for row in fit_rows)
         ld = load(qualified/(name+".ld.json"))
         if set(matrix["cell_types"]) != set(result["original_against_publication"]["matched_labels"]) | set(
                 result["original_against_publication"]["unmatched_deposited_labels"]):

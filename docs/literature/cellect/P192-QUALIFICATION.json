@@ -1,0 +1,607 @@
+{
+  "paper": "P192",
+  "trait": "WHRadjBMI",
+  "autosomes": 22,
+  "upstream": "CELLECT 1.3.0",
+  "release_commit": "01fbc33df0be0ea2d2a7ca04f5ce470a6de33931",
+  "scheduler": "Snakemake 5.4.5",
+  "specificity": "Reconstructed from observed counts with upstream CELLEX 1.2.2 default float32.",
+  "ld_score_package_sha256": "449f0f7aee2876116fec9506aafd4560f8d486206e517a691a7d39f0a55807f4",
+  "prioritize_package_sha256": "063e2976adc0cc5758f80676c98c194506b18b9689354667a8b12d5108fe5baf",
+  "observed_gwas": {
+    "counts": {
+      "source_rows": 27375636,
+      "rsid_absent_from_hapmap3": 26153735,
+      "hapmap3_rows_before_official_filters": 1221901,
+      "repeated_hapmap3_rsid_rows": 5149,
+      "hm3_suffix_alleles_unordered_match": 1221654,
+      "hm3_suffix_alleles_differ": 0,
+      "hm3_without_allele_suffix": 247,
+      "final_munged_rows": 1183941
+    },
+    "hapmap3_unique_identifiers": 1217311,
+    "retained_columns": [
+      "SNP",
+      "A1",
+      "A2",
+      "Z",
+      "N",
+      "FRQ",
+      "BETA",
+      "SE",
+      "PVAL"
+    ],
+    "munging_source_sha256": "513e35d1171913f2560eb973d79a6746e70a490cf2840bf89a24429b9b911004",
+    "hapmap3_sha256": "ec73fca0b696e8beba465b51e52911676fcade375bcc9475d99c0ec30509d3ed",
+    "allele_basis": "Tested_Allele, Other_Allele and original BETA. No allele inference from suffix.",
+    "filtering": "Exact release HM3 rsID preselection, then source mtag_munge defaults including INFO/MAF and sample size."
+  },
+  "scope": {
+    "KOBS": "8 public donors, same 11 submitted labels as Table S1.",
+    "CRYO": "16 public donor labels and 16 submitted cell types; manuscript used 15 donors and 11 types.",
+    "RYSA": "68 public donors and 13 submitted labels; 14 distinct study-table names.",
+    "MASLD": "Skipped; exact genome-wide historical summary file unresolved.",
+    "T2D": "Skipped; Pan-UK-Biobank phenotype key and ancestry column unresolved."
+  },
+  "cohorts": {
+    "KOBS": {
+      "cohort": "KOBS",
+      "publication": {
+        "doi": "10.1016/j.ajhg.2024.10.001",
+        "supplement": "Table S1",
+        "total_tests": 108,
+        "published_WHRadjBMI": {
+          "Adipocyte": {
+            "beta": 2.13e-08,
+            "beta_se": 5.02e-09,
+            "pvalue": 1.07e-05,
+            "padj": 0.00116,
+            "table_row": 5
+          },
+          "ASPC": {
+            "beta": 8.09e-09,
+            "beta_se": 3.66e-09,
+            "pvalue": 0.0135,
+            "padj": 1.0,
+            "table_row": 7
+          },
+          "Monocyte": {
+            "beta": 1.82e-09,
+            "beta_se": 8.55e-09,
+            "pvalue": 0.416,
+            "padj": 1.0,
+            "table_row": 36
+          },
+          "B": {
+            "beta": 2.38e-11,
+            "beta_se": 7.69e-09,
+            "pvalue": 0.499,
+            "padj": 1.0,
+            "table_row": 41
+          },
+          "LymphEndo": {
+            "beta": -8.36e-10,
+            "beta_se": 6.9e-09,
+            "pvalue": 0.548,
+            "padj": 1.0,
+            "table_row": 46
+          },
+          "Mast": {
+            "beta": -8.2e-10,
+            "beta_se": 6.07e-09,
+            "pvalue": 0.554,
+            "padj": 1.0,
+            "table_row": 47
+          },
+          "Perivascular": {
+            "beta": -1.76e-09,
+            "beta_se": 4.19e-09,
+            "pvalue": 0.663,
+            "padj": 1.0,
+            "table_row": 55
+          },
+          "Macrophage": {
+            "beta": -7.57e-09,
+            "beta_se": 6.06e-09,
+            "pvalue": 0.894,
+            "padj": 1.0,
+            "table_row": 82
+          },
+          "Endothelial": {
+            "beta": -8.07e-09,
+            "beta_se": 4.31e-09,
+            "pvalue": 0.97,
+            "padj": 1.0,
+            "table_row": 96
+          },
+          "T": {
+            "beta": -1.56e-08,
+            "beta_se": 4.53e-09,
+            "pvalue": 1.0,
+            "padj": 1.0,
+            "table_row": 105
+          },
+          "HPC": {
+            "beta": -2.14e-08,
+            "beta_se": 3.85e-09,
+            "pvalue": 1.0,
+            "padj": 1.0,
+            "table_row": 106
+          }
+        }
+      },
+      "software_concordance": {
+        "cell_types_compared": 11,
+        "numeric_fields": [
+          "beta",
+          "beta_se",
+          "pvalue"
+        ],
+        "maximum_absolute_difference": {
+          "beta": 0.0,
+          "beta_se": 0.0,
+          "pvalue": 0.0
+        },
+        "original_final_csv_vs_raw_maximum_absolute_difference": {
+          "beta": 3.308722450212111e-24,
+          "beta_se": 8.271806125530277e-25,
+          "pvalue": 1.1102230246251565e-16
+        },
+        "all_rows_binary64_equal": true
+      },
+      "original_against_publication": {
+        "matched_labels": {
+          "Adipocyte": "Adipocyte",
+          "ASPC": "ASPC",
+          "Mast": "Mast",
+          "Monocyte": "Monocyte",
+          "Perivascular": "Perivascular",
+          "B": "B",
+          "LymphEndo": "LymphEndo",
+          "Macrophage": "Macrophage",
+          "Endothelial": "Endothelial",
+          "T": "T",
+          "HPC": "HPC"
+        },
+        "unmatched_deposited_labels": [],
+        "unmatched_publication_labels": [],
+        "matching_coefficient_signs": 9,
+        "matching_adjusted_significance_decisions_at_0_05": 11,
+        "adipocyte_top_ranked_in_both": true,
+        "adipocyte_padj_under_0_05_in_both": true,
+        "max_absolute_discrepancy_vs_rounded_table": {
+          "beta": 2.8200091981999998e-09,
+          "beta_se": 6.476007601100003e-10,
+          "pvalue": 0.134499042957,
+          "padj": 0.00036179252136280004
+        },
+        "deposited_labels_significant_at_padj_0_05": 1
+      },
+      "mapping": {
+        "geo_features": 33475,
+        "identical_geo_id_and_symbol": 33475,
+        "specificity_rows": 10979,
+        "v91_coordinate_genes": 19430,
+        "included": 8480,
+        "excluded": 2499,
+        "policy_counts": {
+          "ambiguous_exact_labels": 75,
+          "both_exact": 8145,
+          "multiple_source_labels_for_one_id": 2,
+          "no_exact_v90_or_v91_label": 1690,
+          "v90_exact_only": 2,
+          "v90_exact_outside_v91_coordinate_set": 732,
+          "v91_exact_only": 333
+        },
+        "cell_types": [
+          "ASPC",
+          "Adipocyte",
+          "B",
+          "Endothelial",
+          "HPC",
+          "LymphEndo",
+          "Macrophage",
+          "Mast",
+          "Monocyte",
+          "Perivascular",
+          "T"
+        ]
+      },
+      "original_packaged_ld_products": {
+        "exact_files_after_decompression": 792,
+        "autosomes": 22,
+        "ordered_regression_labels": 11,
+        "exact_raw_regression_numeric_fields": 33
+      }
+    },
+    "CRYO": {
+      "cohort": "CRYO",
+      "publication": {
+        "doi": "10.1016/j.ajhg.2024.10.001",
+        "supplement": "Table S1",
+        "total_tests": 108,
+        "published_WHRadjBMI": {
+          "Adipocyte": {
+            "beta": 2.05e-08,
+            "beta_se": 4.77e-09,
+            "pvalue": 8.7e-06,
+            "padj": 0.00094,
+            "table_row": 4
+          },
+          "ASPC": {
+            "beta": 4.41e-09,
+            "beta_se": 3.01e-09,
+            "pvalue": 0.0717,
+            "padj": 1.0,
+            "table_row": 16
+          },
+          "B": {
+            "beta": -4.73e-11,
+            "beta_se": 6.44e-09,
+            "pvalue": 0.503,
+            "padj": 1.0,
+            "table_row": 42
+          },
+          "LymphEndo": {
+            "beta": -2.96e-09,
+            "beta_se": 6.06e-09,
+            "pvalue": 0.687,
+            "padj": 1.0,
+            "table_row": 56
+          },
+          "Neutrophil": {
+            "beta": -2.94e-09,
+            "beta_se": 5.29e-09,
+            "pvalue": 0.711,
+            "padj": 1.0,
+            "table_row": 58
+          },
+          "Mast": {
+            "beta": -4.69e-09,
+            "beta_se": 5.2e-09,
+            "pvalue": 0.816,
+            "padj": 1.0,
+            "table_row": 68
+          },
+          "Perivascular": {
+            "beta": -3.4e-09,
+            "beta_se": 3.74e-09,
+            "pvalue": 0.818,
+            "padj": 1.0,
+            "table_row": 69
+          },
+          "Macrophage": {
+            "beta": -5.27e-09,
+            "beta_se": 5.21e-09,
+            "pvalue": 0.844,
+            "padj": 1.0,
+            "table_row": 74
+          },
+          "Monocyte": {
+            "beta": -7.23e-09,
+            "beta_se": 5.73e-09,
+            "pvalue": 0.896,
+            "padj": 1.0,
+            "table_row": 83
+          },
+          "Endothelial": {
+            "beta": -7.4e-09,
+            "beta_se": 4.15e-09,
+            "pvalue": 0.963,
+            "padj": 1.0,
+            "table_row": 94
+          },
+          "T": {
+            "beta": -1.56e-08,
+            "beta_se": 3.87e-09,
+            "pvalue": 1.0,
+            "padj": 1.0,
+            "table_row": 107
+          }
+        }
+      },
+      "software_concordance": {
+        "cell_types_compared": 16,
+        "numeric_fields": [
+          "beta",
+          "beta_se",
+          "pvalue"
+        ],
+        "maximum_absolute_difference": {
+          "beta": 0.0,
+          "beta_se": 0.0,
+          "pvalue": 0.0
+        },
+        "original_final_csv_vs_raw_maximum_absolute_difference": {
+          "beta": 3.308722450212111e-24,
+          "beta_se": 8.271806125530277e-25,
+          "pvalue": 1.1102230246251565e-16
+        },
+        "all_rows_binary64_equal": true
+      },
+      "original_against_publication": {
+        "matched_labels": {
+          "Adipocyte": "Adipocyte",
+          "B": "B",
+          "Neutrophil": "Neutrophil",
+          "Perivascular": "Perivascular",
+          "Mast": "Mast",
+          "Endothelial": "Endothelial"
+        },
+        "unmatched_deposited_labels": [
+          "Endo_lymph",
+          "Fibroblast",
+          "M1",
+          "M2",
+          "M3",
+          "M4",
+          "M5",
+          "Preadipocyte",
+          "T_NK",
+          "T_naive"
+        ],
+        "unmatched_publication_labels": [
+          "ASPC",
+          "LymphEndo",
+          "Macrophage",
+          "Monocyte",
+          "T"
+        ],
+        "matching_coefficient_signs": 5,
+        "matching_adjusted_significance_decisions_at_0_05": 6,
+        "adipocyte_top_ranked_in_both": true,
+        "adipocyte_padj_under_0_05_in_both": true,
+        "max_absolute_discrepancy_vs_rounded_table": {
+          "beta": 2.77789580775e-09,
+          "beta_se": 1.3070932213499995e-09,
+          "pvalue": 0.140756021929,
+          "padj": 0.00079376874607048
+        },
+        "deposited_labels_significant_at_padj_0_05": 1
+      },
+      "mapping": {
+        "geo_features": 27747,
+        "identical_geo_id_and_symbol": 27747,
+        "specificity_rows": 13492,
+        "v91_coordinate_genes": 19430,
+        "included": 11399,
+        "excluded": 2093,
+        "policy_counts": {
+          "ambiguous_exact_labels": 132,
+          "both_exact": 10954,
+          "no_exact_v90_or_v91_label": 953,
+          "v90_exact_only": 299,
+          "v90_exact_outside_v91_coordinate_set": 1008,
+          "v91_exact_only": 146
+        },
+        "cell_types": [
+          "Adipocyte",
+          "B",
+          "Endo_lymph",
+          "Endothelial",
+          "Fibroblast",
+          "M1",
+          "M2",
+          "M3",
+          "M4",
+          "M5",
+          "Mast",
+          "Neutrophil",
+          "Perivascular",
+          "Preadipocyte",
+          "T_NK",
+          "T_naive"
+        ]
+      },
+      "original_packaged_ld_products": {
+        "exact_files_after_decompression": 1122,
+        "autosomes": 22,
+        "ordered_regression_labels": 16,
+        "exact_raw_regression_numeric_fields": 48
+      }
+    },
+    "RYSA": {
+      "cohort": "RYSA",
+      "publication": {
+        "doi": "10.1016/j.ajhg.2024.10.001",
+        "supplement": "Table S1",
+        "total_tests": 108,
+        "published_WHRadjBMI": {
+          "Adipocyte": {
+            "beta": 2.46e-08,
+            "beta_se": 5.03e-09,
+            "pvalue": 5.28e-07,
+            "padj": 5.7e-05,
+            "table_row": 3
+          },
+          "Preadipocyte": {
+            "beta": 7.66e-09,
+            "beta_se": 4.02e-09,
+            "pvalue": 0.0282,
+            "padj": 1.0,
+            "table_row": 10
+          },
+          "Fibroblast": {
+            "beta": 5.73e-09,
+            "beta_se": 3.4e-09,
+            "pvalue": 0.0459,
+            "padj": 1.0,
+            "table_row": 12
+          },
+          "B": {
+            "beta": -2.78e-09,
+            "beta_se": 5.28e-09,
+            "pvalue": 0.701,
+            "padj": 1.0,
+            "table_row": 57
+          },
+          "Perivascular": {
+            "beta": -3.01e-09,
+            "beta_se": 4.19e-09,
+            "pvalue": 0.764,
+            "padj": 1.0,
+            "table_row": 61
+          },
+          "Mast": {
+            "beta": -4.12e-09,
+            "beta_se": 4.9e-09,
+            "pvalue": 0.8,
+            "padj": 1.0,
+            "table_row": 66
+          },
+          "LymphEndo": {
+            "beta": -7.11e-09,
+            "beta_se": 5.55e-09,
+            "pvalue": 0.9,
+            "padj": 1.0,
+            "table_row": 84
+          },
+          "Macrophage": {
+            "beta": -7.23e-09,
+            "beta_se": 5.16e-09,
+            "pvalue": 0.919,
+            "padj": 1.0,
+            "table_row": 88
+          },
+          "Endothelial": {
+            "beta": -6.34e-09,
+            "beta_se": 3.47e-09,
+            "pvalue": 0.966,
+            "padj": 1.0,
+            "table_row": 95
+          },
+          "Monocyte": {
+            "beta": -1.12e-08,
+            "beta_se": 4.84e-09,
+            "pvalue": 0.99,
+            "padj": 1.0,
+            "table_row": 100
+          },
+          "SMC": {
+            "beta": -9.62e-09,
+            "beta_se": 3.6e-09,
+            "pvalue": 0.996,
+            "padj": 1.0,
+            "table_row": 102
+          },
+          "T": {
+            "beta": -1.55e-08,
+            "beta_se": 4.15e-09,
+            "pvalue": 1.0,
+            "padj": 1.0,
+            "table_row": 108
+          },
+          "NK": {
+            "beta": -1.44e-08,
+            "beta_se": 3.74e-09,
+            "pvalue": 1.0,
+            "padj": 1.0,
+            "table_row": 109
+          },
+          "HPC": {
+            "beta": -1.64e-08,
+            "beta_se": 4.12e-09,
+            "pvalue": 1.0,
+            "padj": 1.0,
+            "table_row": 110
+          }
+        }
+      },
+      "software_concordance": {
+        "cell_types_compared": 13,
+        "numeric_fields": [
+          "beta",
+          "beta_se",
+          "pvalue"
+        ],
+        "maximum_absolute_difference": {
+          "beta": 0.0,
+          "beta_se": 0.0,
+          "pvalue": 0.0
+        },
+        "original_final_csv_vs_raw_maximum_absolute_difference": {
+          "beta": 1.6543612251060553e-24,
+          "beta_se": 8.271806125530277e-25,
+          "pvalue": 1.1102230246251565e-16
+        },
+        "all_rows_binary64_equal": true
+      },
+      "original_against_publication": {
+        "matched_labels": {
+          "SMC": "SMC",
+          "adipocyte": "Adipocyte",
+          "b_cell": "B",
+          "endothelial": "Endothelial",
+          "macrophage": "Macrophage",
+          "mast_cell": "Mast",
+          "monocyte": "Monocyte",
+          "nk_cell": "NK",
+          "t_cell": "T"
+        },
+        "unmatched_deposited_labels": [
+          "ASPC",
+          "LEC",
+          "dendritic_cell",
+          "pericyte"
+        ],
+        "unmatched_publication_labels": [
+          "Fibroblast",
+          "HPC",
+          "LymphEndo",
+          "Perivascular",
+          "Preadipocyte"
+        ],
+        "matching_coefficient_signs": 8,
+        "matching_adjusted_significance_decisions_at_0_05": 9,
+        "adipocyte_top_ranked_in_both": true,
+        "adipocyte_padj_under_0_05_in_both": true,
+        "max_absolute_discrepancy_vs_rounded_table": {
+          "beta": 6.8132036309e-09,
+          "beta_se": 1.1998303686800002e-09,
+          "pvalue": 0.434168534269,
+          "padj": 0.00010143630401244
+        },
+        "deposited_labels_significant_at_padj_0_05": 1
+      },
+      "mapping": {
+        "geo_features": 16874,
+        "identical_geo_id_and_symbol": 16874,
+        "specificity_rows": 16387,
+        "v91_coordinate_genes": 19430,
+        "included": 10866,
+        "excluded": 5521,
+        "policy_counts": {
+          "ambiguous_exact_labels": 115,
+          "both_exact": 10418,
+          "geo_ensembl_id": 96,
+          "multiple_source_labels_for_one_id": 2,
+          "no_exact_v90_or_v91_label": 3683,
+          "v90_exact_only": 350,
+          "v90_exact_outside_v91_coordinate_set": 1721,
+          "v91_exact_only": 2
+        },
+        "cell_types": [
+          "ASPC",
+          "LEC",
+          "SMC",
+          "adipocyte",
+          "b_cell",
+          "dendritic_cell",
+          "endothelial",
+          "macrophage",
+          "mast_cell",
+          "monocyte",
+          "nk_cell",
+          "pericyte",
+          "t_cell"
+        ]
+      },
+      "original_packaged_ld_products": {
+        "exact_files_after_decompression": 924,
+        "autosomes": 22,
+        "ordered_regression_labels": 13,
+        "exact_raw_regression_numeric_fields": 39
+      }
+    }
+  }
+}
