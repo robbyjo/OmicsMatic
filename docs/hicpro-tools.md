@@ -1,5 +1,16 @@
 # Complete original HiC-Pro workflow
 
+## Count contacts per chromosome
+
+`hicpro-tools --chromosome-counts CONTACTS.pairs.gz` reads the mapped, seven-column pairix projection produced by the HiC-Pro workflow. It accepts plain text, gzip and BGZF. Supply one library at a time. A headerless file uses `readID, chr1, pos1, chr2, pos2, strand1, strand2` in tab-separated order. A declared seven-column header may also use `chrom1` and `chrom2`. Positions are positive one-based integers and strands must be `+` or `-`.
+
+The command writes a TSV after reading the complete input. It counts a cis contact once on its chromosome. Each trans contact contributes one to each chromosome it touches. The `trans_first` and `trans_second` columns preserve the source endpoint order. Summing `trans_count` over all chromosomes counts each trans contact twice. Chromosome labels appear exactly as supplied, in order of first appearance. The command applies no mapping, deduplication, chromosome filtering, matrix balancing or normalization.
+
+On the complete P228 public organoid library, the packaged Java command matched an independent count of 166,653,664 contacts on all 179 observed chromosomes and contigs. The study supplement gives separate counts on the 22 autosomes. [Study comparison and source recovery](literature/hicpro-contacts/P228.md) · [Packaged Java checks](literature/hicpro-contacts/JAVA-QUALIFICATION.json)
+
+**Input errors return exit 2.** Check the file and the reported row, including column order, coordinates and strands. Supply mapped seven-column contacts. Discard output from a failed run. [Pairix format](https://github.com/4dn-dcic/pairix/blob/master/pairs_format_specification.md)
+
+
 `hicpro-tools` runs the standalone original HiC-Pro 3.1.0 source, commit `de77ff9cc9dd927989e661f74454aeac24a61791`, using its original direct dependency pins and a complete locked environment. It provides complete reference indexing, global and local alignment, paired-read filtering, restriction or DNase classification, duplicate removal, raw maps, original ICE normalization and native Java audits. Runtime execution needs Ubuntu 24.04 x86_64; saved native verification also works on Windows.
 
 ```sh

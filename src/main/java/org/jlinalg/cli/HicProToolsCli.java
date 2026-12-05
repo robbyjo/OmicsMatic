@@ -12,6 +12,8 @@ public final class HicProToolsCli {
         hicpro-tools --request REQUEST.json --out NEW_DIRECTORY
         hicpro-tools --verify PRIVATE_BUNDLE --scratch NEW_DIRECTORY
         hicpro-tools --export-setup NEW_DIRECTORY
+        hicpro-tools --chromosome-counts CONTACTS.pairs[.gz]
+        Counts cis contacts and both trans endpoints from the seven mapped pairix columns.
 
         Complete standalone original HiC-Pro3.1.0 FASTQ-to-ICE workflow.
         Exact Linux source/dependency runtime; Windows supports saved native verification.
@@ -29,6 +31,24 @@ public final class HicProToolsCli {
         Path owned=null;boolean created=false;Runnable cancellation=()->{if(Thread.currentThread().isInterrupted())throw new java.util.concurrent.CancellationException("HiC-Pro interrupted; no complete result");};
         try{
             if(args.length==1&&args[0].equals("--help")){out.print(HELP);return 0;}
+            if (args.length == 2 && args[0].equals("--chromosome-counts")) {
+                try (var reader = NfcoreHic210Audit.decoded(Path.of(args[1]))) {
+                    var counts = org.jlinalg.omics.contact.ChromosomeContactCounts.count(reader);
+                    out.println("chrom\tcis_count\ttrans_count\ttrans_first\ttrans_second");
+                    for (var entry : counts.entrySet()) {
+                        var n = entry.getValue();
+                        out.println(entry.getKey() + "\t" + n.cis() + "\t" + n.trans()
+                                + "\t" + n.transFirst() + "\t" + n.transSecond());
+                    }
+                    if (out.checkError()) throw new IOException("Unable to write chromosome counts");
+                    return 0;
+                } catch (IOException | IllegalArgumentException | ArithmeticException failure) {
+                    err.println("ERROR: " + failure.getMessage());
+                    err.println("Check the input path, gzip integrity and the seven mapped pairix columns. "
+                            + "Discard any incomplete output and rerun.");
+                    return 2;
+                }
+            }
             if(args.length==2&&args[0].equals("--export-setup")){owned=absolute(args[1]);directory(owned.getParent());Files.createDirectory(owned);created=true;HicProSetup.exportInto(owned,cancellation);Files.writeString(owned.resolve("WARNINGS.md"),"# SETUP EXPORT ONLY\n\nNo runtime or analysis was executed. Read SETUP.md. "+HicProWorkflow.ACTION+'\n',StandardOpenOption.CREATE_NEW);writeJson(owned.resolve("COMPLETED.json"),Map.of("status","PASS_HICPRO_SETUP_EXPORT_ONLY","analysis_executed",false));out.println("Exported exact HiC-Pro setup assets: "+owned);return 0;}
             var options=options(args);boolean verify=args[0].equals("--verify");Path input=absolute(options.get(verify?"--verify":"--request"));owned=absolute(options.get(verify?"--scratch":"--out"));directory(owned.getParent());HicProIo.disjoint(owned,input);Files.createDirectory(owned);created=true;writeJson(owned.resolve("INVOCATION.json"),Map.of("argv",List.of(args),"whole_goal_complete",false));
             if(verify){HicProBundle.verify(input,owned.resolve("verification"),cancellation);Files.writeString(owned.resolve("WARNINGS.md"),"# NATIVE VERIFICATION ONLY\n\nThe original Linux source was not reexecuted.\n\n"+HicProWorkflow.WARNING,StandardOpenOption.CREATE_NEW);writeJson(owned.resolve("COMPLETED.json"),Map.of("status","PASS_PORTABLE_NATIVE_HICPRO_VERIFICATION_ONLY","source_reexecuted",false,"whole_goal_complete",false));}

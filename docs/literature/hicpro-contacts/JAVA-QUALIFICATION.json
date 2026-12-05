@@ -1,0 +1,35 @@
+{
+  "command": "hicpro-tools --chromosome-counts CONTACTS.pairs.gz",
+  "edition": "OmicsMatic 0.4.1",
+  "jar_bytes": 248452733,
+  "jar_sha256": "fa94f2758ad0a58d87b7b533335d19468e0680748d7f4d8aab986f811e27d50c",
+  "build_java": "Eclipse Adoptium 21.0.4+7 on Windows",
+  "study_java": "OpenJDK 21.0.13.1 on Ubuntu",
+  "tests": [
+    "rejectsInvalidOrUnsupportedInputsBeforePrintingAnyCounts()",
+    "countsEachCisContactOnceAndBothTransEndsAcrossGzipMembers()"
+  ],
+  "source_sha256_lf": {
+    "src/main/java/org/jlinalg/cli/HicProToolsCli.java": "c48bf75c795b71a2715e8e24ab8355d46ef58aa0d050d18113bb2ed52a3b869c",
+    "src/main/java/org/jlinalg/omics/contact/ChromosomeContactCounts.java": "6117550e5eca2bc444491dcf8f8e6fe3506b3e014678c87f28969f01cec9dfb4",
+    "src/test/java/org/jlinalg/cli/ChromosomeContactCountsTest.java": "b5f4e5548553717283ddc9f68b20e0866b7b0a773f1843a11985cafdbc319a9d"
+  },
+  "study": {
+    "paper": "P228",
+    "accession": "GSM9011325",
+    "input_bytes": 3025824232,
+    "input_sha256": "de3513ba49cb8fff0a8e384acfb84edcb2b7f3b1f0e767d3a335c44b18a62278",
+    "complete_contacts": 166653664,
+    "observed_chromosomes_and_contigs": 179,
+    "independent": "HTSlib bgzip decompression and mawk tabulation of all records",
+    "cis_trans_and_both_endpoint_columns_agree_for_all_contigs": true,
+    "ran_raw_alignment": false
+  },
+  "first_attempt": {
+    "status": "Command-line usage error before reading contacts",
+    "reason": "The feature-specific entry point rejected two unrelated logging switches.",
+    "result_bytes": 0,
+    "correction": "Invoke the documented two-argument operation."
+  },
+  "build_command": "gradlew --offline test --tests org.jlinalg.cli.ChromosomeContactCountsTest executableJar"
+}
