@@ -1,0 +1,782 @@
+{
+  "jar_sha256": "045c49f2f9dc86a6ed2e5754356e83e12cb3ce87eab933dd10ee46aa55c4b1b5",
+  "workflow_r_sha256": "cceb81028fceda631c15e32d1a01dae6864d78b9c36d089aecb4afad5b4d2966",
+  "msstats_version": "4.8.7",
+  "msstatsconvert_version": "1.10.5",
+  "absolute_tolerance": 1e-10,
+  "relative_tolerance": 1e-10,
+  "cases": {
+    "spike-none": {
+      "status": "completed",
+      "rows": {
+        "input_features": 2070,
+        "processed_features": 2070,
+        "protein_runs": 107,
+        "comparisons": 90
+      },
+      "condition_class": "factor",
+      "warnings": [],
+      "model_classes": {
+        "lm": 6
+      },
+      "original_singular_fits": 0,
+      "original_issue_rows": 0,
+      "issue_counts": [],
+      "usable_comparisons": 90,
+      "artifacts_verified": 6,
+      "features": {
+        "objects": {
+          "numeric_max_abs_difference": 0,
+          "finite_numeric_differences": 0,
+          "numeric_outside_tolerance": 0,
+          "nonfinite_mismatches": 0,
+          "categorical_differences": {},
+          "columns_checked": [
+            "PROTEIN",
+            "PEPTIDE",
+            "TRANSITION",
+            "FEATURE",
+            "LABEL",
+            "GROUP",
+            "RUN",
+            "SUBJECT",
+            "FRACTION",
+            "originalRUN",
+            "censored",
+            "INTENSITY",
+            "ABUNDANCE",
+            "newABUNDANCE",
+            "predicted"
+          ]
+        },
+        "tsv": {
+          "numeric_max_abs_difference": 0,
+          "finite_numeric_differences": 0,
+          "numeric_outside_tolerance": 0,
+          "nonfinite_mismatches": 0,
+          "categorical_differences": {},
+          "columns_checked": [
+            "PROTEIN",
+            "PEPTIDE",
+            "TRANSITION",
+            "FEATURE",
+            "LABEL",
+            "GROUP",
+            "RUN",
+            "SUBJECT",
+            "FRACTION",
+            "originalRUN",
+            "censored",
+            "INTENSITY",
+            "ABUNDANCE",
+            "newABUNDANCE",
+            "predicted"
+          ]
+        }
+      },
+      "protein_runs": {
+        "objects": {
+          "numeric_max_abs_difference": 0,
+          "finite_numeric_differences": 0,
+          "numeric_outside_tolerance": 0,
+          "nonfinite_mismatches": 0,
+          "categorical_differences": {},
+          "columns_checked": [
+            "RUN",
+            "Protein",
+            "LogIntensities",
+            "originalRUN",
+            "GROUP",
+            "SUBJECT",
+            "TotalGroupMeasurements",
+            "NumMeasuredFeature",
+            "MissingPercentage",
+            "more50missing",
+            "NumImputedFeature"
+          ]
+        },
+        "tsv": {
+          "numeric_max_abs_difference": 0,
+          "finite_numeric_differences": 0,
+          "numeric_outside_tolerance": 0,
+          "nonfinite_mismatches": 0,
+          "categorical_differences": {},
+          "columns_checked": [
+            "RUN",
+            "Protein",
+            "LogIntensities",
+            "originalRUN",
+            "GROUP",
+            "SUBJECT",
+            "TotalGroupMeasurements",
+            "NumMeasuredFeature",
+            "MissingPercentage",
+            "more50missing",
+            "NumImputedFeature"
+          ]
+        }
+      },
+      "contrasts": {
+        "objects": {
+          "numeric_max_abs_difference": 0,
+          "finite_numeric_differences": 0,
+          "numeric_outside_tolerance": 0,
+          "nonfinite_mismatches": 0,
+          "categorical_differences": {},
+          "columns_checked": [
+            "Protein",
+            "Label",
+            "log2FC",
+            "SE",
+            "Tvalue",
+            "DF",
+            "pvalue",
+            "adj.pvalue",
+            "issue",
+            "MissingPercentage",
+            "ImputationPercentage",
+            "ci95_lower",
+            "ci95_upper"
+          ]
+        },
+        "tsv": {
+          "numeric_max_abs_difference": 0,
+          "finite_numeric_differences": 0,
+          "numeric_outside_tolerance": 0,
+          "nonfinite_mismatches": 0,
+          "categorical_differences": {},
+          "columns_checked": [
+            "Protein",
+            "Label",
+            "log2FC",
+            "SE",
+            "Tvalue",
+            "DF",
+            "pvalue",
+            "adj.pvalue",
+            "issue",
+            "MissingPercentage",
+            "ImputationPercentage",
+            "ci95_lower",
+            "ci95_upper"
+          ]
+        }
+      },
+      "models": {
+        "numeric_max_abs_difference": 0,
+        "finite_numeric_differences": 0,
+        "numeric_outside_tolerance": 0,
+        "nonfinite_mismatches": 0,
+        "categorical_differences": {},
+        "columns_checked": [
+          "Protein",
+          "model_class",
+          "formula",
+          "singular"
+        ]
+      },
+      "model_qc": {
+        "numeric_max_abs_difference": 0,
+        "finite_numeric_differences": 0,
+        "numeric_outside_tolerance": 0,
+        "nonfinite_mismatches": 0,
+        "categorical_differences": {},
+        "columns_checked": [
+          "RUN",
+          "Protein",
+          "ABUNDANCE",
+          "originalRUN",
+          "GROUP",
+          "SUBJECT",
+          "TotalGroupMeasurements",
+          "NumMeasuredFeature",
+          "MissingPercentage",
+          "more50missing",
+          "NumImputedFeature",
+          "residuals",
+          "fitted"
+        ]
+      }
+    },
+    "spike-equalizeMedians": {
+      "status": "completed",
+      "rows": {
+        "input_features": 2070,
+        "processed_features": 2070,
+        "protein_runs": 107,
+        "comparisons": 90
+      },
+      "condition_class": "factor",
+      "warnings": [],
+      "model_classes": {
+        "lm": 6
+      },
+      "original_singular_fits": 0,
+      "original_issue_rows": 0,
+      "issue_counts": [],
+      "usable_comparisons": 90,
+      "artifacts_verified": 6,
+      "features": {
+        "objects": {
+          "numeric_max_abs_difference": 0,
+          "finite_numeric_differences": 0,
+          "numeric_outside_tolerance": 0,
+          "nonfinite_mismatches": 0,
+          "categorical_differences": {},
+          "columns_checked": [
+            "PROTEIN",
+            "PEPTIDE",
+            "TRANSITION",
+            "FEATURE",
+            "LABEL",
+            "GROUP",
+            "RUN",
+            "SUBJECT",
+            "FRACTION",
+            "originalRUN",
+            "censored",
+            "INTENSITY",
+            "ABUNDANCE",
+            "newABUNDANCE",
+            "predicted"
+          ]
+        },
+        "tsv": {
+          "numeric_max_abs_difference": 0,
+          "finite_numeric_differences": 0,
+          "numeric_outside_tolerance": 0,
+          "nonfinite_mismatches": 0,
+          "categorical_differences": {},
+          "columns_checked": [
+            "PROTEIN",
+            "PEPTIDE",
+            "TRANSITION",
+            "FEATURE",
+            "LABEL",
+            "GROUP",
+            "RUN",
+            "SUBJECT",
+            "FRACTION",
+            "originalRUN",
+            "censored",
+            "INTENSITY",
+            "ABUNDANCE",
+            "newABUNDANCE",
+            "predicted"
+          ]
+        }
+      },
+      "protein_runs": {
+        "objects": {
+          "numeric_max_abs_difference": 0,
+          "finite_numeric_differences": 0,
+          "numeric_outside_tolerance": 0,
+          "nonfinite_mismatches": 0,
+          "categorical_differences": {},
+          "columns_checked": [
+            "RUN",
+            "Protein",
+            "LogIntensities",
+            "originalRUN",
+            "GROUP",
+            "SUBJECT",
+            "TotalGroupMeasurements",
+            "NumMeasuredFeature",
+            "MissingPercentage",
+            "more50missing",
+            "NumImputedFeature"
+          ]
+        },
+        "tsv": {
+          "numeric_max_abs_difference": 0,
+          "finite_numeric_differences": 0,
+          "numeric_outside_tolerance": 0,
+          "nonfinite_mismatches": 0,
+          "categorical_differences": {},
+          "columns_checked": [
+            "RUN",
+            "Protein",
+            "LogIntensities",
+            "originalRUN",
+            "GROUP",
+            "SUBJECT",
+            "TotalGroupMeasurements",
+            "NumMeasuredFeature",
+            "MissingPercentage",
+            "more50missing",
+            "NumImputedFeature"
+          ]
+        }
+      },
+      "contrasts": {
+        "objects": {
+          "numeric_max_abs_difference": 0,
+          "finite_numeric_differences": 0,
+          "numeric_outside_tolerance": 0,
+          "nonfinite_mismatches": 0,
+          "categorical_differences": {},
+          "columns_checked": [
+            "Protein",
+            "Label",
+            "log2FC",
+            "SE",
+            "Tvalue",
+            "DF",
+            "pvalue",
+            "adj.pvalue",
+            "issue",
+            "MissingPercentage",
+            "ImputationPercentage",
+            "ci95_lower",
+            "ci95_upper"
+          ]
+        },
+        "tsv": {
+          "numeric_max_abs_difference": 0,
+          "finite_numeric_differences": 0,
+          "numeric_outside_tolerance": 0,
+          "nonfinite_mismatches": 0,
+          "categorical_differences": {},
+          "columns_checked": [
+            "Protein",
+            "Label",
+            "log2FC",
+            "SE",
+            "Tvalue",
+            "DF",
+            "pvalue",
+            "adj.pvalue",
+            "issue",
+            "MissingPercentage",
+            "ImputationPercentage",
+            "ci95_lower",
+            "ci95_upper"
+          ]
+        }
+      },
+      "models": {
+        "numeric_max_abs_difference": 0,
+        "finite_numeric_differences": 0,
+        "numeric_outside_tolerance": 0,
+        "nonfinite_mismatches": 0,
+        "categorical_differences": {},
+        "columns_checked": [
+          "Protein",
+          "model_class",
+          "formula",
+          "singular"
+        ]
+      },
+      "model_qc": {
+        "numeric_max_abs_difference": 0,
+        "finite_numeric_differences": 0,
+        "numeric_outside_tolerance": 0,
+        "nonfinite_mismatches": 0,
+        "categorical_differences": {},
+        "columns_checked": [
+          "RUN",
+          "Protein",
+          "ABUNDANCE",
+          "originalRUN",
+          "GROUP",
+          "SUBJECT",
+          "TotalGroupMeasurements",
+          "NumMeasuredFeature",
+          "MissingPercentage",
+          "more50missing",
+          "NumImputedFeature",
+          "residuals",
+          "fitted"
+        ]
+      }
+    },
+    "spike-quantile": {
+      "status": "completed",
+      "rows": {
+        "input_features": 2070,
+        "processed_features": 2070,
+        "protein_runs": 107,
+        "comparisons": 90
+      },
+      "condition_class": "factor",
+      "warnings": [],
+      "model_classes": {
+        "lm": 6
+      },
+      "original_singular_fits": 0,
+      "original_issue_rows": 0,
+      "issue_counts": [],
+      "usable_comparisons": 90,
+      "artifacts_verified": 6,
+      "features": {
+        "objects": {
+          "numeric_max_abs_difference": 0,
+          "finite_numeric_differences": 0,
+          "numeric_outside_tolerance": 0,
+          "nonfinite_mismatches": 0,
+          "categorical_differences": {},
+          "columns_checked": [
+            "PROTEIN",
+            "PEPTIDE",
+            "TRANSITION",
+            "FEATURE",
+            "LABEL",
+            "GROUP",
+            "RUN",
+            "SUBJECT",
+            "FRACTION",
+            "originalRUN",
+            "censored",
+            "INTENSITY",
+            "ABUNDANCE",
+            "newABUNDANCE",
+            "predicted"
+          ]
+        },
+        "tsv": {
+          "numeric_max_abs_difference": 0,
+          "finite_numeric_differences": 0,
+          "numeric_outside_tolerance": 0,
+          "nonfinite_mismatches": 0,
+          "categorical_differences": {},
+          "columns_checked": [
+            "PROTEIN",
+            "PEPTIDE",
+            "TRANSITION",
+            "FEATURE",
+            "LABEL",
+            "GROUP",
+            "RUN",
+            "SUBJECT",
+            "FRACTION",
+            "originalRUN",
+            "censored",
+            "INTENSITY",
+            "ABUNDANCE",
+            "newABUNDANCE",
+            "predicted"
+          ]
+        }
+      },
+      "protein_runs": {
+        "objects": {
+          "numeric_max_abs_difference": 0,
+          "finite_numeric_differences": 0,
+          "numeric_outside_tolerance": 0,
+          "nonfinite_mismatches": 0,
+          "categorical_differences": {},
+          "columns_checked": [
+            "RUN",
+            "Protein",
+            "LogIntensities",
+            "originalRUN",
+            "GROUP",
+            "SUBJECT",
+            "TotalGroupMeasurements",
+            "NumMeasuredFeature",
+            "MissingPercentage",
+            "more50missing",
+            "NumImputedFeature"
+          ]
+        },
+        "tsv": {
+          "numeric_max_abs_difference": 0,
+          "finite_numeric_differences": 0,
+          "numeric_outside_tolerance": 0,
+          "nonfinite_mismatches": 0,
+          "categorical_differences": {},
+          "columns_checked": [
+            "RUN",
+            "Protein",
+            "LogIntensities",
+            "originalRUN",
+            "GROUP",
+            "SUBJECT",
+            "TotalGroupMeasurements",
+            "NumMeasuredFeature",
+            "MissingPercentage",
+            "more50missing",
+            "NumImputedFeature"
+          ]
+        }
+      },
+      "contrasts": {
+        "objects": {
+          "numeric_max_abs_difference": 0,
+          "finite_numeric_differences": 0,
+          "numeric_outside_tolerance": 0,
+          "nonfinite_mismatches": 0,
+          "categorical_differences": {},
+          "columns_checked": [
+            "Protein",
+            "Label",
+            "log2FC",
+            "SE",
+            "Tvalue",
+            "DF",
+            "pvalue",
+            "adj.pvalue",
+            "issue",
+            "MissingPercentage",
+            "ImputationPercentage",
+            "ci95_lower",
+            "ci95_upper"
+          ]
+        },
+        "tsv": {
+          "numeric_max_abs_difference": 0,
+          "finite_numeric_differences": 0,
+          "numeric_outside_tolerance": 0,
+          "nonfinite_mismatches": 0,
+          "categorical_differences": {},
+          "columns_checked": [
+            "Protein",
+            "Label",
+            "log2FC",
+            "SE",
+            "Tvalue",
+            "DF",
+            "pvalue",
+            "adj.pvalue",
+            "issue",
+            "MissingPercentage",
+            "ImputationPercentage",
+            "ci95_lower",
+            "ci95_upper"
+          ]
+        }
+      },
+      "models": {
+        "numeric_max_abs_difference": 0,
+        "finite_numeric_differences": 0,
+        "numeric_outside_tolerance": 0,
+        "nonfinite_mismatches": 0,
+        "categorical_differences": {},
+        "columns_checked": [
+          "Protein",
+          "model_class",
+          "formula",
+          "singular"
+        ]
+      },
+      "model_qc": {
+        "numeric_max_abs_difference": 0,
+        "finite_numeric_differences": 0,
+        "numeric_outside_tolerance": 0,
+        "nonfinite_mismatches": 0,
+        "categorical_differences": {},
+        "columns_checked": [
+          "RUN",
+          "Protein",
+          "ABUNDANCE",
+          "originalRUN",
+          "GROUP",
+          "SUBJECT",
+          "TotalGroupMeasurements",
+          "NumMeasuredFeature",
+          "MissingPercentage",
+          "more50missing",
+          "NumImputedFeature",
+          "residuals",
+          "fitted"
+        ]
+      }
+    },
+    "spike-character": {
+      "status": "completed",
+      "rows": {
+        "input_features": 2070,
+        "processed_features": 2070,
+        "protein_runs": 107,
+        "comparisons": 90
+      },
+      "condition_class": "character",
+      "warnings": [],
+      "model_classes": {
+        "lm": 6
+      },
+      "original_singular_fits": 0,
+      "original_issue_rows": 0,
+      "issue_counts": [],
+      "usable_comparisons": 90,
+      "artifacts_verified": 6,
+      "features": {
+        "objects": {
+          "numeric_max_abs_difference": 0,
+          "finite_numeric_differences": 0,
+          "numeric_outside_tolerance": 0,
+          "nonfinite_mismatches": 0,
+          "categorical_differences": {
+            "GROUP": 2070
+          },
+          "columns_checked": [
+            "PROTEIN",
+            "PEPTIDE",
+            "TRANSITION",
+            "FEATURE",
+            "LABEL",
+            "GROUP",
+            "RUN",
+            "SUBJECT",
+            "FRACTION",
+            "originalRUN",
+            "censored",
+            "INTENSITY",
+            "ABUNDANCE",
+            "newABUNDANCE",
+            "predicted"
+          ]
+        },
+        "tsv": {
+          "numeric_max_abs_difference": 0,
+          "finite_numeric_differences": 0,
+          "numeric_outside_tolerance": 0,
+          "nonfinite_mismatches": 0,
+          "categorical_differences": {
+            "GROUP": 2070
+          },
+          "columns_checked": [
+            "PROTEIN",
+            "PEPTIDE",
+            "TRANSITION",
+            "FEATURE",
+            "LABEL",
+            "GROUP",
+            "RUN",
+            "SUBJECT",
+            "FRACTION",
+            "originalRUN",
+            "censored",
+            "INTENSITY",
+            "ABUNDANCE",
+            "newABUNDANCE",
+            "predicted"
+          ]
+        }
+      },
+      "protein_runs": {
+        "objects": {
+          "numeric_max_abs_difference": 0,
+          "finite_numeric_differences": 0,
+          "numeric_outside_tolerance": 0,
+          "nonfinite_mismatches": 0,
+          "categorical_differences": {},
+          "columns_checked": [
+            "RUN",
+            "Protein",
+            "LogIntensities",
+            "originalRUN",
+            "GROUP",
+            "SUBJECT",
+            "TotalGroupMeasurements",
+            "NumMeasuredFeature",
+            "MissingPercentage",
+            "more50missing",
+            "NumImputedFeature"
+          ]
+        },
+        "tsv": {
+          "numeric_max_abs_difference": 0,
+          "finite_numeric_differences": 0,
+          "numeric_outside_tolerance": 0,
+          "nonfinite_mismatches": 0,
+          "categorical_differences": {},
+          "columns_checked": [
+            "RUN",
+            "Protein",
+            "LogIntensities",
+            "originalRUN",
+            "GROUP",
+            "SUBJECT",
+            "TotalGroupMeasurements",
+            "NumMeasuredFeature",
+            "MissingPercentage",
+            "more50missing",
+            "NumImputedFeature"
+          ]
+        }
+      },
+      "contrasts": {
+        "objects": {
+          "numeric_max_abs_difference": 0,
+          "finite_numeric_differences": 0,
+          "numeric_outside_tolerance": 0,
+          "nonfinite_mismatches": 0,
+          "categorical_differences": {},
+          "columns_checked": [
+            "Protein",
+            "Label",
+            "log2FC",
+            "SE",
+            "Tvalue",
+            "DF",
+            "pvalue",
+            "adj.pvalue",
+            "issue",
+            "MissingPercentage",
+            "ImputationPercentage",
+            "ci95_lower",
+            "ci95_upper"
+          ]
+        },
+        "tsv": {
+          "numeric_max_abs_difference": 0,
+          "finite_numeric_differences": 0,
+          "numeric_outside_tolerance": 0,
+          "nonfinite_mismatches": 0,
+          "categorical_differences": {},
+          "columns_checked": [
+            "Protein",
+            "Label",
+            "log2FC",
+            "SE",
+            "Tvalue",
+            "DF",
+            "pvalue",
+            "adj.pvalue",
+            "issue",
+            "MissingPercentage",
+            "ImputationPercentage",
+            "ci95_lower",
+            "ci95_upper"
+          ]
+        }
+      },
+      "models": {
+        "numeric_max_abs_difference": 0,
+        "finite_numeric_differences": 0,
+        "numeric_outside_tolerance": 0,
+        "nonfinite_mismatches": 0,
+        "categorical_differences": {},
+        "columns_checked": [
+          "Protein",
+          "model_class",
+          "formula",
+          "singular"
+        ]
+      },
+      "model_qc": {
+        "numeric_max_abs_difference": 0,
+        "finite_numeric_differences": 0,
+        "numeric_outside_tolerance": 0,
+        "nonfinite_mismatches": 0,
+        "categorical_differences": {},
+        "columns_checked": [
+          "RUN",
+          "Protein",
+          "ABUNDANCE",
+          "originalRUN",
+          "GROUP",
+          "SUBJECT",
+          "TotalGroupMeasurements",
+          "NumMeasuredFeature",
+          "MissingPercentage",
+          "more50missing",
+          "NumImputedFeature",
+          "residuals",
+          "fitted"
+        ]
+      }
+    }
+  }
+}
