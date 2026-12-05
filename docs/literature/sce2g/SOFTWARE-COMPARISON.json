@@ -1,0 +1,265 @@
+{
+  "source_commit": "754ce2af985d201cf1a2e3e692aed09d233a16f1",
+  "jar_sha256": "04b2b94022022228a0c7bb735e308a71099fafd31ee0812fb67bb80e9c3de307",
+  "source_scorer_sha256": "e5d4cf8cc60c089796cce19849b71d818e04d032d674467e69d8215f923afe4a",
+  "packages": {
+    "scikit-learn": "1.2.1",
+    "numpy": "1.21.6",
+    "pandas": "1.5.3",
+    "scipy": "1.10.1"
+  },
+  "scope": "Deterministic software controls only; both original released power-law models.",
+  "maximum_numeric_tolerance": 1e-12,
+  "cases": [
+    {
+      "model": "multiome",
+      "case": "threshold",
+      "rows": 12,
+      "packaged_exit": 0,
+      "groups": 1,
+      "tpm_threshold": 1,
+      "tpm_column": true,
+      "original_exact_zero_probabilities": 2,
+      "original_exact_one_probabilities": 1,
+      "scores": {
+        "E2G.Score": {
+          "finite": 12,
+          "nan": 0,
+          "max_abs": 0.0
+        },
+        "E2G.Score.qnorm": {
+          "finite": 12,
+          "nan": 0,
+          "max_abs": 0.0
+        },
+        "E2G.Score.qnorm.ignoreTPM": {
+          "finite": 12,
+          "nan": 0,
+          "max_abs": 0.0
+        }
+      }
+    },
+    {
+      "model": "multiome",
+      "case": "none",
+      "rows": 12,
+      "packaged_exit": 0,
+      "groups": 1,
+      "tpm_threshold": 0,
+      "tpm_column": true,
+      "original_exact_zero_probabilities": 2,
+      "original_exact_one_probabilities": 1,
+      "scores": {
+        "E2G.Score": {
+          "finite": 12,
+          "nan": 0,
+          "max_abs": 0.0
+        },
+        "E2G.Score.qnorm": {
+          "finite": 12,
+          "nan": 0,
+          "max_abs": 0.0
+        }
+      }
+    },
+    {
+      "model": "multiome",
+      "case": "missing-column",
+      "rows": 12,
+      "packaged_exit": 0,
+      "groups": 1,
+      "tpm_threshold": 1,
+      "tpm_column": false,
+      "original_exact_zero_probabilities": 2,
+      "original_exact_one_probabilities": 1,
+      "scores": {
+        "E2G.Score": {
+          "finite": 12,
+          "nan": 0,
+          "max_abs": 0.0
+        },
+        "E2G.Score.qnorm": {
+          "finite": 12,
+          "nan": 0,
+          "max_abs": 0.0
+        }
+      }
+    },
+    {
+      "model": "multiome",
+      "case": "grouped",
+      "rows": 12,
+      "packaged_exit": 0,
+      "groups": 2,
+      "tpm_threshold": 1,
+      "tpm_column": true,
+      "original_exact_zero_probabilities": 2,
+      "original_exact_one_probabilities": 1,
+      "scores": {
+        "E2G.Score": {
+          "finite": 12,
+          "nan": 0,
+          "max_abs": 0.0
+        },
+        "E2G.Score.qnorm": {
+          "finite": 12,
+          "nan": 0,
+          "max_abs": 0.0
+        },
+        "E2G.Score.qnorm.ignoreTPM": {
+          "finite": 12,
+          "nan": 0,
+          "max_abs": 0.0
+        }
+      }
+    },
+    {
+      "model": "multiome",
+      "case": "one-row",
+      "rows": 1,
+      "packaged_exit": 0,
+      "groups": 1,
+      "tpm_threshold": 0,
+      "tpm_column": false,
+      "original_exact_zero_probabilities": 0,
+      "original_exact_one_probabilities": 0,
+      "scores": {
+        "E2G.Score": {
+          "finite": 1,
+          "nan": 0,
+          "max_abs": 0.0
+        },
+        "E2G.Score.qnorm": {
+          "finite": 0,
+          "nan": 1,
+          "max_abs": 0
+        }
+      }
+    },
+    {
+      "model": "atac",
+      "case": "threshold",
+      "rows": 12,
+      "packaged_exit": 0,
+      "groups": 1,
+      "tpm_threshold": 1,
+      "tpm_column": true,
+      "original_exact_zero_probabilities": 2,
+      "original_exact_one_probabilities": 1,
+      "scores": {
+        "E2G.Score": {
+          "finite": 12,
+          "nan": 0,
+          "max_abs": 0.0
+        },
+        "E2G.Score.qnorm": {
+          "finite": 12,
+          "nan": 0,
+          "max_abs": 0.0
+        },
+        "E2G.Score.qnorm.ignoreTPM": {
+          "finite": 12,
+          "nan": 0,
+          "max_abs": 0.0
+        }
+      }
+    },
+    {
+      "model": "atac",
+      "case": "none",
+      "rows": 12,
+      "packaged_exit": 0,
+      "groups": 1,
+      "tpm_threshold": 0,
+      "tpm_column": true,
+      "original_exact_zero_probabilities": 2,
+      "original_exact_one_probabilities": 1,
+      "scores": {
+        "E2G.Score": {
+          "finite": 12,
+          "nan": 0,
+          "max_abs": 0.0
+        },
+        "E2G.Score.qnorm": {
+          "finite": 12,
+          "nan": 0,
+          "max_abs": 0.0
+        }
+      }
+    },
+    {
+      "model": "atac",
+      "case": "missing-column",
+      "rows": 12,
+      "packaged_exit": 0,
+      "groups": 1,
+      "tpm_threshold": 1,
+      "tpm_column": false,
+      "original_exact_zero_probabilities": 2,
+      "original_exact_one_probabilities": 1,
+      "scores": {
+        "E2G.Score": {
+          "finite": 12,
+          "nan": 0,
+          "max_abs": 0.0
+        },
+        "E2G.Score.qnorm": {
+          "finite": 12,
+          "nan": 0,
+          "max_abs": 0.0
+        }
+      }
+    },
+    {
+      "model": "atac",
+      "case": "grouped",
+      "rows": 12,
+      "packaged_exit": 0,
+      "groups": 2,
+      "tpm_threshold": 1,
+      "tpm_column": true,
+      "original_exact_zero_probabilities": 2,
+      "original_exact_one_probabilities": 1,
+      "scores": {
+        "E2G.Score": {
+          "finite": 12,
+          "nan": 0,
+          "max_abs": 0.0
+        },
+        "E2G.Score.qnorm": {
+          "finite": 12,
+          "nan": 0,
+          "max_abs": 0.0
+        },
+        "E2G.Score.qnorm.ignoreTPM": {
+          "finite": 12,
+          "nan": 0,
+          "max_abs": 0.0
+        }
+      }
+    },
+    {
+      "model": "atac",
+      "case": "one-row",
+      "rows": 1,
+      "packaged_exit": 0,
+      "groups": 1,
+      "tpm_threshold": 0,
+      "tpm_column": false,
+      "original_exact_zero_probabilities": 0,
+      "original_exact_one_probabilities": 0,
+      "scores": {
+        "E2G.Score": {
+          "finite": 1,
+          "nan": 0,
+          "max_abs": 0.0
+        },
+        "E2G.Score.qnorm": {
+          "finite": 0,
+          "nan": 1,
+          "max_abs": 0
+        }
+      }
+    }
+  ]
+}
