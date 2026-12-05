@@ -1,6 +1,8 @@
 # Omics toolbox handover, 2026-12-04
 
-The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **272 tool families** have validated operations, including 55 native Java families and 217 upstream integrations. Of 2,831 paper–tool observations, 2,749 have individually reviewed sources and 82 await review. The inventory lists 487 named tools, including 194 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](rctd/REGISTRY.json)
+The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **272 tool families** have validated operations, including 55 native Java families and 217 upstream integrations. Of 2,831 paper–tool observations, 2,753 have individually reviewed sources and 78 await review. The inventory lists 487 named tools, including 194 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](rctd/REGISTRY.json)
+
+Four inherited-variant studies used AlphaFold for JAG1, MARK2 and TMEM184B. The 5UK5 deposition identifies Notch1 as the receptor in the experimental comparator. The P232 human JAG1–NOTCH2 model is a prediction. [Study roles and available coordinates](../alphafold-variant-studies.md)
 
 **GWAS study roles.** Twelve reviewed observations cover ten methods. The brain noncoding-RNA paper adds previously missed LAVA local correlations and eCAVIAR colocalization analyses. P181 used a statistic derived from SuSiE inclusion probabilities. Five contextual mentions receive no study-use credit. [Methods by paper](../gwas-study-roles.md) · [Source evidence](gwas-study-roles/SOURCE-ROLES.json)
 

@@ -1,3 +1,17 @@
+# Protein structure models in four inherited-variant studies
+
+250 papers · 272 validated tool families (55 native, 217 upstream) · 2,753 reviewed observations · 78 pending observations · 194 missing labels.
+
+Four reviews distinguish structure prediction, structural comparison, confidence measures and experimental coordinates.
+
+**Warnings and required actions**
+
+RCSB identifies the 5UK5 comparator as rat Jagged1 bound to Notch1. Replaying variant-specific predictions needs the original model inputs and coordinates.
+
+[Study roles and structural references](../../alphafold-variant-studies.md)
+
+---
+
 # Spatial RNA decomposition with RCTD
 
 250 papers · 272 validated tool families (55 native, 217 upstream) · 2,749 reviewed observations · 82 pending observations · 194 missing labels.
@@ -5313,7 +5327,7 @@ American Journal of Human Genetics · 2026-07-13 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| AlphaFold | Used predicted protein structures in the study's structural analysis. | Material and methods / Structural and stability analysis |
+| AlphaFold | AlphaFold2 supplied JAG1 structures. The authors aligned residues 31–333 in PyMOL and measured local C-alpha RMSD within 15 residues on either side of the variant. FoldX and Rosetta supplied separate stability estimates. | Material and methods / Structural and stability analysis |
 | PyMOL | Aligned AlphaFold2 wild-type/mutant JAG1 residues31-333 in PyMOL v2.5.4 and quantified local C-alpha RMSD within plus/minus15 residues of each variant. | Material and methods / Structural and stability analysis |
 
 XML SHA-256: `9c850af192a4673f8089b27292690d3c650c0dd1d8318f7e619d70d4b2f11894`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -5686,7 +5700,7 @@ American Journal of Human Genetics · 2024-10-16 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| AlphaFold | Used predicted protein structures in the study's structural analysis. | Material and methods / Model construction and calculation |
+| AlphaFold | The authors incorporated AlphaFold2 information when combining the modeled KA1 domain of human MARK2 with the kinase and ubiquitin-associated domains from experimental structure 1ZMU. | Material and methods / Model construction and calculation |
 | CADD | Variant deleteriousness annotation. | Material and methods / Detection of MARK2 variants |
 | clusterProfiler | Used clusterProfiler GO analysis and GSEA for genes meeting the RNA-seq differential-expression criteria P below 0.05 and absolute log2 fold change above 1.5. | Material and methods / RNA sequencing |
 | DESeq2 | Reported DESeq2 normalization and differential expression after Salmon transcriptome quantification, with P<0.05 and absolute log2FC>1.5 selection. The paragraph states R 4.2.2. | Material and methods / RNA sequencing |
@@ -6189,7 +6203,7 @@ American Journal of Human Genetics · 2025-08-29 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| AlphaFold | Used predicted protein structures in the study's structural analysis. | Subjects, material, and methods / Structure prediction |
+| AlphaFold | The study used AlphaFold with MMseqs2 for the native protein and five variants. It assessed pLDDT and predicted aligned error, examined Ramachandran plots, and visualized the model overlays in PyMOL. | Subjects, material, and methods / Structure prediction |
 | AlphaMissense | Compared AlphaMissense predictions across missense variants on transcript NM_012264.5. Three coding variants had scores above 0.8 and two fell in an intermediate range. | Subjects, material, and methods / Genome sequencing and analysis |
 | CADD | Variant deleteriousness annotation. | Subjects, material, and methods / Genome sequencing and analysis |
 | DESeq2 | Reported Salmon TPM quantification followed by differential expression with DESeq2 through Galaxy. | Subjects, material, and methods / RNA and transcriptomic analysis |
@@ -6309,7 +6323,7 @@ American Journal of Human Genetics · 2024-07-22 · [DOI](https://doi.org/10.101
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | LOVD | Used LOVD to supplement JAG1 control variants with two benign or likely benign and six pathogenic or likely pathogenic entries. | Material and methods / Curation of benign and pathogenic JAG1 variant control set |
-| AlphaFold | Used predicted protein structures in the study's structural analysis. | Material and methods / Structural modeling |
+| AlphaFold | The authors used ColabFold 1.5.5 for JAG1 modeling, compared variant pTM scores, and reported pTM and interface pTM for a JAG1–NOTCH2 complex. They aligned a modeled complex to the deposited 5UK5 structure in PyMOL. | Material and methods / Structural modeling |
 | AlphaMissense | Downloaded JAG1 AlphaMissense scores and compared them with measured membrane expression. The analysis included 435 missense variants with abnormal or likely abnormal expression and 2,194 missense variants overall. | Material and methods / AlphaMissense and CADD analysis |
 | CADD | Variant deleteriousness annotation. | Material and methods / Bioinformatic analysis |
 | GATK | Used DepthOfCoverage for per-position read depth and allele counts in JAG1 exons 1–7 before variant annotation and downstream abundance filtering. | Material and methods / Bioinformatic analysis |

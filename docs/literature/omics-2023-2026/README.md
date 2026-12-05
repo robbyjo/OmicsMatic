@@ -1,3 +1,17 @@
+# Protein structure models in four inherited-variant studies
+
+250 papers · 272 validated tool families (55 native, 217 upstream) · 2,753 reviewed observations · 78 pending observations · 194 missing labels.
+
+Four reviews distinguish structure prediction, structural comparison, confidence measures and experimental coordinates.
+
+**Warnings and required actions**
+
+RCSB identifies the 5UK5 comparator as rat Jagged1 bound to Notch1. Replaying variant-specific predictions needs the original model inputs and coordinates.
+
+[Study roles and structural references](../../alphafold-variant-studies.md)
+
+---
+
 # Spatial RNA decomposition with RCTD
 
 250 papers · 272 validated tool families (55 native, 217 upstream) · 2,749 reviewed observations · 82 pending observations · 194 missing labels.

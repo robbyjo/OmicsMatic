@@ -75734,18 +75734,23 @@
       {
         "tool_id": "alphafold",
         "tool": "AlphaFold",
-        "analysis_role": "Protein structure prediction or supplied model interpretation",
+        "analysis_role": "Compare wild-type and variant JAG1 structures in a local residue window",
         "evidence_section": "Material and methods / Structural and stability analysis",
         "evidence_paragraph_index": 10,
         "matched_text": "AlphaFold2",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "2",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "083c6ef398c1fabf3886e689a7bcec92636e1abafbad4f7aa764702600ff1205",
-        "use_summary": "Used predicted protein structures in the study's structural analysis.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13439524/ (section: Material and methods / Structural and stability analysis)"
+        "use_summary": "AlphaFold2 supplied JAG1 structures. The authors aligned residues 31–333 in PyMOL and measured local C-alpha RMSD within 15 residues on either side of the variant. FoldX and Rosetta supplied separate stability estimates.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13439524/ (section: Material and methods / Structural and stability analysis)",
+        "implementation_scope_note": "The published structure comparison needs the original wild-type and variant coordinates, residue correspondence and alignment choices. A lookup of a canonical JAG1 model cannot reproduce the variant comparison.",
+        "source_role_qualification": {
+          "record": "docs/literature/alphafold-variant-studies/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "pymol",
@@ -83466,18 +83471,23 @@
       {
         "tool_id": "alphafold",
         "tool": "AlphaFold",
-        "analysis_role": "Protein structure prediction or supplied model interpretation",
+        "analysis_role": "Combine experimentally resolved and homology-modeled MARK2 domains",
         "evidence_section": "Material and methods / Model construction and calculation",
         "evidence_paragraph_index": 9,
         "matched_text": "AlphaFold2",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
-        "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "version_reported_near_name": "2",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "1b2b05843b8efd8ec5edb5c7a8b1b516318910fd754d3782e0b155e5c4db8c2c",
-        "use_summary": "Used predicted protein structures in the study's structural analysis.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568763/ (section: Material and methods / Model construction and calculation)"
+        "use_summary": "The authors incorporated AlphaFold2 information when combining the modeled KA1 domain of human MARK2 with the kinase and ubiquitin-associated domains from experimental structure 1ZMU.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568763/ (section: Material and methods / Model construction and calculation)",
+        "implementation_scope_note": "The integration step also depends on the KA1 homology model and experimental domain coordinates. The paper does not name an AlphaFold2 release revision.",
+        "source_role_qualification": {
+          "record": "docs/literature/alphafold-variant-studies/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "cadd",
@@ -93253,18 +93263,23 @@
       {
         "tool_id": "alphafold",
         "tool": "AlphaFold",
-        "analysis_role": "Protein structure prediction or supplied model interpretation",
+        "analysis_role": "Compare TMEM184B structures and assess confidence for five observed missense variants",
         "evidence_section": "Subjects, material, and methods / Structure prediction",
         "evidence_paragraph_index": 8,
         "matched_text": "AlphaFold",
-        "extraction_score": 10,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "e63ee845de4b0cad12b48d37365d67498a51de1a9e635afc790cfa76fa8badf9",
-        "use_summary": "Used predicted protein structures in the study's structural analysis.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12440709/ (section: Subjects, material, and methods / Structure prediction)"
+        "use_summary": "The study used AlphaFold with MMseqs2 for the native protein and five variants. It assessed pLDDT and predicted aligned error, examined Ramachandran plots, and visualized the model overlays in PyMOL.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12440709/ (section: Subjects, material, and methods / Structure prediction)",
+        "implementation_scope_note": "The model-selection criteria, confidence data and isoform are needed to reproduce the published comparisons. Molecular structure predictions are one part of the study's functional evidence.",
+        "source_role_qualification": {
+          "record": "docs/literature/alphafold-variant-studies/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "alphamissense",
@@ -96028,18 +96043,23 @@
       {
         "tool_id": "alphafold",
         "tool": "AlphaFold",
-        "analysis_role": "Protein structure prediction or supplied model interpretation",
+        "analysis_role": "Examine JAG1 membrane-expression assay results in structural context",
         "evidence_section": "Material and methods / Structural modeling",
         "evidence_paragraph_index": 25,
         "matched_text": "AlphaFold2",
-        "extraction_score": 15,
+        "extraction_score": null,
         "usage_context": "analysis-method-description",
-        "review_status": "source-evidence-extracted; semantic-completeness-review-open",
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "version_reported_near_name": null,
-        "evidence_selection": "highest-scored-eligible-method-sentence",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
         "evidence_paragraph_sha256": "4c94a69998e064ce6d49049d1688ea3f84dc35881602d28d0e4ca3e2f4a6d182",
-        "use_summary": "Used predicted protein structures in the study's structural analysis.",
-        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339624/ (section: Material and methods / Structural modeling)"
+        "use_summary": "The authors used ColabFold 1.5.5 for JAG1 modeling, compared variant pTM scores, and reported pTM and interface pTM for a JAG1–NOTCH2 complex. They aligned a modeled complex to the deposited 5UK5 structure in PyMOL.",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339624/ (section: Material and methods / Structural modeling)",
+        "implementation_scope_note": "RCSB identifies 5UK5 as rat Jagged1 bound to Notch1. The publication names Notch1 in Methods and Notch2 in a Results description of that experimental comparator. The human JAG1–NOTCH2 complex in the study is a prediction.",
+        "source_role_qualification": {
+          "record": "docs/literature/alphafold-variant-studies/SOURCE-ROLES.json",
+          "attribution": "study methods"
+        }
       },
       {
         "tool_id": "alphamissense",
