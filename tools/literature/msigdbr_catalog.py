@@ -186,7 +186,14 @@ def transition(cache):
                      ("\n\nancIBD 0.5 passed", "\n\nThe native msigdbr 7.5.1 command matched the complete original human membership table and study-relevant collection selections. Four papers used this release. [Command](msigdbr/NATIVE.md) · [Original comparison](msigdbr/ORIGINAL-COMPARISON.json) · [Study roles and references](msigdbr/STUDY-ROLES.md)\n\nancIBD 0.5 passed")]:
         require(handover.count(old) == 1, "Handover predecessor differs")
         handover = handover.replace(old, new)
-    after[HANDOVER] = handover.encode()
+    marker = "\n\nThe native msigdbr 7.5.1 command"
+    require(handover.count(marker) == 1, "Handover priority insertion point differs")
+    # Support both the original baseline and the published first msigdbr handover.
+    if (ROOT / HANDOVER).read_bytes() == handover.encode():
+        before[HANDOVER] = handover.encode()
+    priority = ("Validate the igraph operations reported in P055, P100 and P051 against the available study inputs. "
+                "[Next priority and replay limits](igraph/NEXT.md)")
+    after[HANDOVER] = handover.replace(marker, "\n\n" + priority + marker).encode()
     update_checksums(before, after)
     return before, after
 
