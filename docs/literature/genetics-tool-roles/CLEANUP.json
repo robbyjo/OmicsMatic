@@ -1,0 +1,30 @@
+{
+  "as_of_utc": "2026-12-05T17:05:48.661012+00:00",
+  "published_main": "59bbf8d3f920057e400e69880f067c0e660203e9",
+  "scope": "Paper-role review and Markdown table synchronization",
+  "inspected_directories": [
+    "docs/literature/genetics-tool-roles",
+    "docs/literature/omics-2023-2026",
+    "docs/literature",
+    "tools/literature",
+    "site"
+  ],
+  "removed_paths": [],
+  "reclaimed_bytes": 0,
+  "volume_free_before_bytes": 3534310354944,
+  "volume_free_after_bytes": 3534310354944,
+  "measured_volume_change_bytes": 0,
+  "preservation": {
+    "outer_head": "653afaa99f6a64b59206791aea20592a89e90729",
+    "outer_tracked_files": 45,
+    "worktrees_preserved": true,
+    "protected_files": 4,
+    "merge_state_clear": true
+  },
+  "checks": [
+    "Catalog writes used temporary directories beside the target, with automatic removal. No temporary candidates or new Python bytecode remained.",
+    "The paper audit and two focused tests ran directly from source with bytecode disabled. No compiler output, installation, worktree, or test reports were created.",
+    "The 250 frozen XML articles, repository history, active integration checkout and unrelated local work remain available."
+  ],
+  "recovery": "Restore the published catalog and renderer from Git. Rebuild the two Markdown tables with python tools/literature/catalog_markdown_tables.py --apply."
+}
