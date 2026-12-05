@@ -1,0 +1,57 @@
+{
+  "data": "Deterministic constructed profiles",
+  "rows": 270011,
+  "jar_sha256": "04b2b94022022228a0c7bb735e308a71099fafd31ee0812fb67bb80e9c3de307",
+  "rank_memory_mib": [
+    1,
+    128
+  ],
+  "max_java_heap_mib": 384,
+  "models": {
+    "multiome": {
+      "group_rows": {
+        "A": 135005,
+        "B": 135005,
+        "singleton": 1
+      },
+      "score_fields": [
+        "E2G.Score",
+        "E2G.Score.qnorm",
+        "E2G.Score.qnorm.ignoreTPM"
+      ],
+      "output_score_sha256": "762963296fde6a6d98dc2305e68c8347a7f89a9cbd7561b58fc5c2673a2b4d37",
+      "externally_sorted_groups": {
+        "grouped_disk": 2,
+        "grouped_ram": 0,
+        "pooled_disk": 1
+      },
+      "spill_and_memory_identical": true,
+      "separate_tables_identical": true,
+      "raw_probabilities_invariant_to_pooling": true,
+      "singleton_positive_score_quantile_missing": true,
+      "nonsingleton_normalized_scores_changed_by_pooling": 231437
+    },
+    "atac": {
+      "group_rows": {
+        "A": 135005,
+        "B": 135005,
+        "singleton": 1
+      },
+      "score_fields": [
+        "E2G.Score",
+        "E2G.Score.qnorm"
+      ],
+      "output_score_sha256": "accaf16e628b8b5737f785ebb040a3e0808a2974d3f71479168e4785f62545aa",
+      "externally_sorted_groups": {
+        "grouped_disk": 2,
+        "grouped_ram": 0,
+        "pooled_disk": 1
+      },
+      "spill_and_memory_identical": true,
+      "separate_tables_identical": true,
+      "raw_probabilities_invariant_to_pooling": true,
+      "singleton_positive_score_quantile_missing": true,
+      "nonsingleton_normalized_scores_changed_by_pooling": 270010
+    }
+  }
+}
