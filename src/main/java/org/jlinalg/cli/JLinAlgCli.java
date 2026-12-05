@@ -130,6 +130,8 @@ public final class JLinAlgCli {
                 return RseqcCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("pybigwig"))
                 return PyBigWigCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+            if (arguments.length > 0 && arguments[0].equals("cellex"))
+                return CellexCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("isotwas"))
                 return IsoTwasCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("igraph"))
@@ -951,6 +953,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar prscsx --help
               java -jar omicsmatic-<version>.jar rseqc --help
               java -jar omicsmatic-<version>.jar pybigwig --help
+              java -jar omicsmatic-<version>.jar cellex specificity --help
               java -jar omicsmatic-<version>.jar isotwas burden --help
               java -jar omicsmatic-<version>.jar isotwas stagewise --help
               java -jar omicsmatic-<version>.jar igraph --help
