@@ -1,0 +1,72 @@
+{
+  "paper": "P139",
+  "doi": "10.1038/s41588-024-01892-7",
+  "public_peak_source": "https://doi.org/10.5281/zenodo.1405945",
+  "published_peak_input_scope": "277,128 autosomal GRCh37 ATAC-seq peaks in the public source README",
+  "original_engine": "BSgenome 1.80.0",
+  "original_commit": "22c86ecbf9691bc41041bc09e0cbff1cd731fb4a",
+  "original_method_source": "https://github.com/bioc/BSgenome/blob/22c86ecbf9691bc41041bc09e0cbff1cd731fb4a/R/getSeq-methods.R",
+  "r": "R version 4.6.2 (2026-10-29)",
+  "bioconductor_dependencies": {
+    "BSgenome": "1.80.0",
+    "BSgenome.Hsapiens.UCSC.hg19": "1.4.3",
+    "Biostrings": "2.80.0",
+    "GenomicRanges": "1.64.0",
+    "GenomeInfoDb": "1.48.0",
+    "IRanges": "2.46.0",
+    "rtracklayer": "1.72.0"
+  },
+  "original_provider": "BSgenome.Hsapiens.UCSC.hg19 1.4.3, original unmasked UCSC hg19 provider",
+  "native_jar_sha256": "730769f09835c4ce4b291c6825be88b7a7c303872cb24dac189e8e61caf1d3dd",
+  "reference_conversion": {
+    "source_member": "BSgenome.Hsapiens.UCSC.hg19/inst/extdata/single_sequences.2bit",
+    "member_sha256": "234abf7647f5136d865bbfcf8d78c1d4b0d636bb7510590a38c2a6faff6d5ef2",
+    "twoBitToFa": "UCSC 479",
+    "binary_url": "https://hgdownload.soe.ucsc.edu/admin/exe/linux.x86_64.v479/twoBitToFa",
+    "binary_sha256": "52e9f3bd7f6b58275fc383655f2d38fb29349424b3521b2a5c41ebcfcf6c975c",
+    "samtools": "samtools 1.19.2",
+    "fasta_sha256": "7c64355ede77dd2d25da12a066c4f326a9b320bc91c9df669a5a6f357a3bfde8",
+    "fai_sha256": "d9899264825d61bb32e5e33df474a0ca9a226fcdf04eaeacf5f83ace7d134314"
+  },
+  "study_technical_result": "PASS, named range metadata and complete DNA strings matched byte for byte.",
+  "targeted_checks": {
+    "strands": {
+      "expected": "success",
+      "result": "PASS"
+    },
+    "stars": {
+      "expected": "success",
+      "result": "PASS"
+    },
+    "empty": {
+      "expected": "success",
+      "result": "PASS"
+    }
+  },
+  "rejection_checks": {
+    "mixed-stars": {
+      "expected": "original error, native exit 2, no output",
+      "result": "PASS"
+    },
+    "unknown": {
+      "expected": "original error, native exit 2, no output",
+      "result": "PASS"
+    },
+    "left-outside": {
+      "expected": "original error, native exit 2, no output",
+      "result": "PASS"
+    },
+    "right-outside": {
+      "expected": "original error, native exit 2, no output",
+      "result": "PASS"
+    },
+    "empty-outside": {
+      "expected": "original error, native exit 2, no output",
+      "result": "PASS"
+    },
+    "reversed": {
+      "expected": "original error, native exit 2, no output",
+      "result": "PASS"
+    }
+  }
+}

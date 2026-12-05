@@ -1,3 +1,17 @@
+# Reference sequence retrieval for named genomic ranges
+
+250 papers · 491 named tools · 277 validated families (57 native, 220 upstream) · 2,768 of 2,838 paper–tool observations reviewed · 70 pending · 193 missing tool labels.
+
+Retrieve the sequence of named, one-based, closed linear ranges in Java from a supplied indexed FASTA. The command retains range order, names and strand, and validates the index against the reference.
+
+**Warnings and required actions**
+
+Use the assembly and exact chromosome identifiers required by the study. The native command checks linear ranges and explicitly reports invalid or missing coordinates.
+
+[Command and comparison results](../../literature/bsgenome/NATIVE.md)
+
+---
+
 # Native BigWig to WIG conversion
 
 250 papers · 491 named tools · 276 validated families (56 native, 220 upstream) · 2,768 of 2,838 paper–tool observations reviewed · 70 pending · 194 missing tool labels.
@@ -1894,7 +1908,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 
 | Tool | Papers | Current implementation | Scope and remaining work |
 | --- | ---: | --- | --- |
-| BSgenome | 4 | missing | The published use is source-reviewed. The cited package operation awaits qualification. |
+| BSgenome | 4 | native-subset-validated | Retrieve the sequence of named, one-based, closed linear ranges in Java from a supplied indexed FASTA. The command retains range order, names and strand, and validates the index against the reference. |
 | seqPattern | 1 | missing | The published use is source-reviewed. The cited package operation awaits qualification. |
 | Biostrings | 2 | missing | The published use is source-reviewed. The cited package operation awaits qualification. |
 | SpaGE | 1 | missing | Spatial imputation workflow awaits qualification on the original software and study inputs. |

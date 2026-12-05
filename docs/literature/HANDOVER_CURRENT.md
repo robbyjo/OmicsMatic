@@ -1,14 +1,16 @@
 # Omics toolbox handover, 2026-12-04
 
-The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **276 tool families** have validated operations, including 56 native Java families and 220 upstream integrations. Of 2,838 paper–tool observations, 2,768 have individually reviewed sources and 70 await review. The inventory lists 491 named tools, including 194 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](bigwigtowig/REGISTRY.json)
+The catalog covers **250 papers** from Nature (71), Nature Genetics (104) and AJHG (75). **277 tool families** have validated operations, including 57 native Java families and 220 upstream integrations. Of 2,838 paper–tool observations, 2,768 have individually reviewed sources and 70 await review. The inventory lists 491 named tools, including 193 missing labels. [Catalog and counts](omics-2023-2026/README.md) · [Effective registry](bsgenome/REGISTRY.json)
 
 The Java BigWig converter and two original UCSC releases produced identical WIG text for all 43,672,117 intervals in the mouse fibroblast baseline track. Independent decoding verified all 722,649 signal values and positions in a human atrial track. The associated literature review added Biostrings, seqPattern and BSgenome across five papers. [Study track and command](bigwigtowig/P013.md) · [Human track](bigwig_original/ORIGINAL-BENCHMARK.md) · [Study methods](../nucleosome-study-tools.md)
+
+The native BSgenome command retrieves named linear ranges and preserves strand and row order. It matched original Bioconductor on the public human peak set, and the mouse study workflow records how to handle differences in scaffold naming. [Command](bsgenome/NATIVE.md) · [Human comparison](bsgenome/P139.md) · [Mouse workflow](bsgenome/P051.md)
 
 **Warnings and remaining work**
 
 - All 17 private adrenal result files are archived and verified. The Java and original R implementations agreed in both cohorts. GTEx reproduced all 29 reported summaries. None of the five published TCGA correlations reproduced on either expression scale. The authors’ tumor expression intermediate or its preprocessing history is needed to resolve the discrepancy. [TCGA archive](corto/TCGA-RESULTS-GCS.json) · [GTEx archive](corto/GTEX-RESULTS-GCS.json)
 - Six papers use nf-core workflows. Execution on the authorized host still requires support for the container runtime or a validated alternative for those workflows. MaxQuant remains pending with runtime analysis skipped by request. Cell Ranger was excluded by request. [nf-core study roles](nfcore-reviewed-source-audit/HANDOVER.md) · [Host check](nfcore-container-setup-validation/HOST-PROBE-20261202.json)
-- For the P183 local genetic correlations, the available public GWAS releases differ in sample size from the releases reported by the authors. Exact historical estimates require the matching GWAS summaries, original sample-overlap matrix and analysis settings. [Published estimates](../lava.md)
+- For the P183 local genetic correlations, the available public GWAS releases differ in sample size from the releases reported by the authors. Exact historical estimates require the matching GWAS summaries, original sample-overlap matrix and analysis settings. [Published estimates, GWAS releases and rerun instructions](lava/P183.md)
 
 ## Earlier milestones
 

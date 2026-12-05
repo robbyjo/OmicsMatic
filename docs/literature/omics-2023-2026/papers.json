@@ -5709,7 +5709,7 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11798873/ (section: Methods / Bioinformatics / Motif position analysis on TF-bound nucleosomes)",
         "analysis_role": "Retrieve positive-strand reference sequences for nucleosome ranges",
         "use_summary": "The authors used getSeq on the positive strand of the extended nucleosome ranges to supply sequences for strand-specific motif analysis.",
-        "implementation_scope_note": "The paper spells the resource BSgenomes. The reference sequence is separate from the PWM scan.",
+        "implementation_scope_note": "The native command supplies reference sequence for named linear intervals. The paper used getSeq on nucleosome ranges. Motif scanning is a separate step.",
         "evidence_paragraph_index": 109,
         "evidence_section": "Methods / Bioinformatics / Motif position analysis on TF-bound nucleosomes",
         "matched_text": "BSgenomes",
@@ -5720,7 +5720,8 @@
         },
         "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "evidence_selection": "individually-reviewed-complete-named-context-census",
-        "extraction_score": null
+        "extraction_score": null,
+        "additional_study_evidence": "docs/literature/nucleosome-study/SOURCE-ROLES.json"
       }
     ],
     "status": "extracted",
@@ -23759,7 +23760,7 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823425/ (section: Methods / Data processing / Motif enrichment analysis)",
         "analysis_role": "Supply the mouse mm10 sequence reference for motif analysis",
         "use_summary": "BSgenome.Mmusculus.UCSC.mm10 supplied the reference for peak motif annotation and the chromVAR calculation of per-cell transcription-factor activity.",
-        "implementation_scope_note": "The motif collection came from JASPAR2020. The 1.28.0 version in paragraph 101 belongs to chromVAR.",
+        "implementation_scope_note": "The deposited ATAC ranges were used to test the native retrieval step against the original mm10 package. Preserve the source scaffold identifiers and record any explicit UCSC alias translation.",
         "evidence_paragraph_index": 100,
         "evidence_section": "Methods / Data processing / Motif enrichment analysis",
         "matched_text": "BSgenome",
@@ -23770,7 +23771,8 @@
         },
         "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "evidence_selection": "individually-reviewed-complete-named-context-census",
-        "extraction_score": null
+        "extraction_score": null,
+        "additional_study_evidence": "docs/literature/bsgenome/P051.md"
       }
     ],
     "status": "extracted",
@@ -61109,7 +61111,7 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525195/ (section: Methods / CM quality control)",
         "analysis_role": "Supply the hg19 reference for comparing enhancer pairs within domains",
         "use_summary": "The authors described bringing ENCODE GM12878 domain coordinates onto hg19 and named BSgenome.Hsapiens.UCSC.hg19 1.4.3 as the genome reference for comparing domain membership.",
-        "implementation_scope_note": "Version 1.4.3 identifies the genome data package. The paper does not identify BSgenome as the coordinate-liftover engine.",
+        "implementation_scope_note": "The source names an hg19 genome data package. Reference sequence retrieval was tested on the public intervals. The publication does not identify the coordinate conversion implementation.",
         "evidence_paragraph_index": 62,
         "evidence_section": "Methods / CM quality control",
         "matched_text": "BSgenome",
@@ -61120,7 +61122,8 @@
         },
         "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "evidence_selection": "individually-reviewed-complete-named-context-census",
-        "extraction_score": null
+        "extraction_score": null,
+        "additional_study_evidence": "docs/literature/bsgenome/P139.md"
       }
     ],
     "status": "extracted",
@@ -63368,7 +63371,7 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10632143/ (section: Methods / Mutational signatures / Characterization of the psoralen signature)",
         "analysis_role": "Supply sequence context for the psoralen mutation spectrum",
         "use_summary": "The authors used BSgenome 1.60.0 with MutationalPatterns 3.4.0 to visualize trinucleotide and pentanucleotide mutation spectra associated with psoralen exposure.",
-        "implementation_scope_note": "The separately described transcriptional strand-bias tests used MutationalPatterns and TxDb gene annotations.",
+        "implementation_scope_note": "The reference retrieval command supplies sequence around reported variants. Spectrum fitting and transcript-strand statistics use additional software and inputs.",
         "evidence_paragraph_index": 52,
         "evidence_section": "Methods / Mutational signatures / Characterization of the psoralen signature",
         "matched_text": "BSgenome",
@@ -63379,7 +63382,8 @@
         },
         "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "evidence_selection": "individually-reviewed-complete-named-context-census",
-        "extraction_score": null
+        "extraction_score": null,
+        "additional_study_evidence": "docs/literature/nucleosome-study/SOURCE-ROLES.json"
       }
     ],
     "status": "extracted",
