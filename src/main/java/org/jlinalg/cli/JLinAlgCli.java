@@ -150,6 +150,8 @@ public final class JLinAlgCli {
                 return Sce2gCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("vardict"))
                 return VarDictCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+            if (arguments.length > 0 && arguments[0].equals("mosdepth"))
+                return MosdepthCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("cellex"))
                 return CellexCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("isotwas"))
@@ -990,6 +992,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar msstats --help
               java -jar omicsmatic-<version>.jar sce2g --help
               java -jar omicsmatic-<version>.jar vardict --help
+              java -jar omicsmatic-<version>.jar mosdepth --help
               java -jar omicsmatic-<version>.jar cellex specificity --help
               java -jar omicsmatic-<version>.jar cellex prepare --help
               java -jar omicsmatic-<version>.jar cellex score --help
