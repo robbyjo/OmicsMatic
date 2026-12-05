@@ -1,0 +1,25 @@
+{
+  "operation": "coloc-clpp",
+  "qualified_artifact": "omicsmatic-0.4.1.jar",
+  "jar_sha256": "f4229b81596d2f039600a173a5f24031ddfa270ccac1263d1dc52bbe3f26bd84",
+  "jar_bytes": 248447882,
+  "java": "Eclipse Adoptium JDK 21.0.4+7",
+  "verified_by": "Local offline Gradle test --tests org.jlinalg.cli.CredibleSetClppCliTest executableJar followed by the packaged P181 and original Python comparisons.",
+  "passed_tests": [
+    "rejectsDuplicateMembershipWithoutEmittingPartialRows()",
+    "omitsNonoverlapAndWarnsAboutAlleles()",
+    "rejectsOutOfRangeProbabilityWithRowLocation()",
+    "sumsProductsWithinEachPairAndRequiresStrictDecimalThreshold()"
+  ],
+  "source_sha256": {
+    "src/main/java/org/jlinalg/coloc/CredibleSetClpp.java": "eea5d1e11b918f61f9120f8f8194e03f270ca60531356519d4625fc73007ef87",
+    "src/main/java/org/jlinalg/cli/CredibleSetClppCli.java": "0f8c600fe8692dfaef746abd54c1e68813b674421a18801760b94ba8ea5f1392",
+    "src/main/java/org/jlinalg/cli/CliRunLogging.java": "0b09323dc714a4c688d0118d3f52ac13f7fec3fd3f75022111b1b189f34bd8d7",
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "c3ba01a53113cf36315286a67962c12ed4b5e2c6a9e7ccebacbee8840ebba6f7",
+    "src/test/java/org/jlinalg/cli/CredibleSetClppCliTest.java": "e20d35f0fc74325d02968ce6f661833ddf84ba8f24f47c27e78c9d20301328dc",
+    "tools/literature/credible_set_clpp/qualify_p181.py": "4a9774c84a863e7e3fdfe7088ecef2b78ba9ceb87e5896bc0b3721d509aaa38d",
+    "tools/literature/credible_set_clpp/archive_references.py": "effeb74307e59fbfca9fefb4628658b89922fd1ac554ea2db5f62218cecf6798"
+  },
+  "scientific_results_sha256": "28c3e2e98a02d24242cde635c36084aa075c880702805886e8486daeeb8f6e40",
+  "reference_receipt_sha256": "65516e51485766508242251900e45ce806782e82e90cabfd0304cbcb598d6616"
+}
