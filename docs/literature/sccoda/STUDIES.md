@@ -1,6 +1,6 @@
 # Replicate-level composition in P046 and P225
 
-Both papers released the counts needed for a study-specific scCODA fit. P046 supplies replicate annotations and an independently tabulated matrix. P225 supplies donor totals by cell type and a separate diagnosis table. The analyses here use the original 0.1.9 CPU software and the packaged `sccoda` command. Each donor or replicate forms one row of the model. [Verified input sources](STUDY-INPUTS.json) · [Original article anchors](../cellex/SOURCE-ROLES.json)
+Both papers released the counts needed for a study-specific scCODA fit. P046 supplies replicate annotations and an independently tabulated matrix. P225 supplies donor totals by cell type and a separate diagnosis table. The analyses here use the original 0.1.9 CPU software and the packaged `sccoda` command. Each donor or replicate forms one row of the model. [Verified input sources](STUDY-INPUTS.json) · [Original article anchors](SOURCE-ROLES.json)
 
 ## P046 developing cortex
 
@@ -22,11 +22,11 @@ The direct original-program and packaged fits use one CPU worker and 20,000 requ
 
 | Reconstructed study model | Credible effects at 5% FDR, original seeds 117 / 311 / final packaged | Published endpoint in final fit | Divergence flags in final fit | Largest rank-normalized R-hat for varying effects across three runs | Smallest bulk ESS for varying effects |
 | --- | ---: | --- | ---: | ---: | ---: |
-| P046 sh4 versus Ctrl | 1 / 1 / 1 | RG unselected at both 0.05 and 0.001 | 403 / 15,000 | 1.010 | 298 |
-| P046 sh7 versus Ctrl | 4 / 5 / 5 | Positive RG effect selected at both thresholds, posterior inclusion 1.00 | 839 / 15,000 | 1.033 | 77 |
-| P225 ASD and dup15q versus control | 0 / 0 / 0 | All 34 effects unselected | 2,523 / 15,000 | 1.153 | 15 |
+| P046 sh4 versus Ctrl | 1 / 1 / 1 | RG unselected at both 0.05 and 0.001 | 43 / 15,000 | 1.009 | 622 |
+| P046 sh7 versus Ctrl | 4 / 5 / 4 | Positive RG effect selected at both thresholds, posterior inclusion 1.00 | 292 / 15,000 | 1.033 | 125 |
+| P225 ASD and dup15q versus control | 0 / 0 / 0 | All 34 effects unselected | 7,804 / 15,000 | 1.024 | 249 |
 
-The shared-posterior comparison reproduced all 515 numeric cells in the original effect and intercept tables. Independent chains agreed on all sh4 and P225 decisions. One of eight sh7 decisions changed between the two original seeds; the RG finding held across them. Across the three P225 executions used for between-chain diagnostics, source divergence flags ranged from 2,523 to 7,986. A previous packaged execution at the same seed produced 7,623. P225’s estimated effects therefore have substantially weaker sampling support than the bare count of zero selected effects suggests. [Per-fit verification and numerical differences](STUDY-COMPARISON.json)
+The shared-posterior comparison reproduced all 515 numeric cells in the original effect and intercept tables. Independent chains agreed on all sh4 and P225 decisions. One of eight sh7 decisions changed between the two original seeds; the RG finding held across them. Across the three P225 executions used for between-chain diagnostics, source divergence flags ranged from 5,830 to 7,986. Two earlier packaged executions at the same seed produced 2,523 and 7,623 flags. Every final fit carries the status `requires-convergence-review`. P225’s estimated effects therefore have substantially weaker sampling support than the bare count of zero selected effects suggests. [Per-fit verification and numerical differences](STUDY-COMPARISON.json)
 
 **Sampling warnings.** Inspect the recorded divergence flags, acceptance, between-chain rank-normalized R-hat and effective sample sizes before interpreting estimates. The original package flags an HMC log acceptance ratio below −1,000 and notes that many flags can arise from its spike-and-slab prior. A shared effect call across chains does not resolve poor sampling. P225’s absence of a selected effect leaves differences possible, particularly for rare classes. [Original sampler](https://github.com/theislab/scCODA/blob/v0.1.9/sccoda/model/scCODA_model.py) · [Study diagnostics](STUDY-COMPARISON.json)
 
