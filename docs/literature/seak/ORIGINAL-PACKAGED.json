@@ -1,0 +1,43 @@
+{
+  "tested_scenarios": 16,
+  "distinct_original_model_set_combinations": 48,
+  "completed_normal_entry_invocations": 48,
+  "set_results_compared": 144,
+  "methods": [
+    "auto",
+    "davies",
+    "saddle"
+  ],
+  "tolerance": {
+    "absolute": 2e-14,
+    "relative": 3e-10
+  },
+  "maximum_absolute_difference": {
+    "statistic": 2.1316282072803006e-14,
+    "p_value": 2.220446049250313e-16,
+    "beta": 2.7755575615628914e-17,
+    "variance": 0.0
+  },
+  "scenarios": [
+    "binary.fixed.covariate.burden",
+    "binary.fixed.covariate.linear",
+    "binary.fixed.none.burden",
+    "binary.fixed.none.linear",
+    "quantitative.fixed.covariate.burden",
+    "quantitative.fixed.covariate.linear",
+    "quantitative.fixed.g2.burden",
+    "quantitative.fixed.g2.linear",
+    "quantitative.fixed.none.burden",
+    "quantitative.fixed.none.linear",
+    "quantitative.kinship.covariate.burden",
+    "quantitative.kinship.covariate.linear",
+    "quantitative.kinship.g2.burden",
+    "quantitative.kinship.g2.linear",
+    "quantitative.kinship.none.burden",
+    "quantitative.kinship.none.linear"
+  ],
+  "inputs": "50 quantitative and 50 binary samples from the authors' released dummy PLINK genotypes; original covariates and outcomes; first six complete variable SNPs for the sets, three additional SNPs for conditioning, supplied background genotypes for a GRM.",
+  "jar_sha256": "a1364d43a34c304f28157166b0e476f40cf4f6bad272d543ba176ab64a683098",
+  "bridge_sha256": "b7ce7d5037f63a5a18cd147cdc254fd3ee603f178c4d77e744713629e6d8864d",
+  "original_commit": "2d49c3977b22ed26587c864967726ab3bb6ba70e"
+}

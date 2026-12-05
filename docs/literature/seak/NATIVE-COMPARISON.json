@@ -1,0 +1,460 @@
+{
+  "status": "passed",
+  "jar_sha256": "a1364d43a34c304f28157166b0e476f40cf4f6bad272d543ba176ab64a683098",
+  "source_commit": "2d49c3977b22ed26587c864967726ab3bb6ba70e",
+  "scoretest_py_sha256": "a6f3bb370c530b220b562d0e65f384c1122bdf56bdcdc5537d81d45f93ed00b7",
+  "original_davies_cpp_sha256": "276637108fdf13ea06129b0aa779f387ca84d5c7a25d1b2fac083d2f6dae05a1",
+  "control": "Both 50-sample full-rank PLINK fixtures distributed with SEAK 0.4.3. Signed weighted features; reversed score table order.",
+  "scope": "Two fixed-effect traits, linear kernels and burden, covariate adjustment, and quantitative G2. The six original kinship-model cases are outside the native scope.",
+  "comparison_tolerance": "2e-10 * max(1,abs(original))",
+  "cases": {
+    "quantitative.fixed.none.linear": {
+      "sets": 3,
+      "runs": {
+        "auto": {
+          "reported": 3,
+          "score_fields": 3,
+          "probabilities": 3,
+          "coefficients_and_variances": 2,
+          "max_absolute_difference": {
+            "statistic": 4.263256414560601e-14,
+            "p_value": 7.771561172376096e-16,
+            "beta": 2.220446049250313e-16,
+            "variance": 0.0
+          }
+        },
+        "davies": {
+          "reported": 3,
+          "score_fields": 3,
+          "probabilities": 3,
+          "coefficients_and_variances": 2,
+          "max_absolute_difference": {
+            "statistic": 4.263256414560601e-14,
+            "p_value": 7.771561172376096e-16,
+            "beta": 2.220446049250313e-16,
+            "variance": 0.0
+          }
+        },
+        "saddle": {
+          "reported": 3,
+          "score_fields": 3,
+          "probabilities": 3,
+          "coefficients_and_variances": 2,
+          "max_absolute_difference": {
+            "statistic": 4.263256414560601e-14,
+            "p_value": 6.661338147750939e-16,
+            "beta": 2.220446049250313e-16,
+            "variance": 0.0
+          }
+        }
+      },
+      "eigenvalues": 6,
+      "max_eigenvalue_absolute_difference": 3.552713678800501e-14
+    },
+    "quantitative.fixed.none.burden": {
+      "sets": 3,
+      "runs": {
+        "auto": {
+          "reported": 3,
+          "score_fields": 3,
+          "probabilities": 3,
+          "coefficients_and_variances": 6,
+          "max_absolute_difference": {
+            "statistic": 1.1368683772161603e-13,
+            "p_value": 3.885780586188048e-16,
+            "beta": 9.43689570931383e-16,
+            "variance": 4.5102810375396984e-17
+          }
+        },
+        "davies": {
+          "reported": 3,
+          "score_fields": 3,
+          "probabilities": 3,
+          "coefficients_and_variances": 6,
+          "max_absolute_difference": {
+            "statistic": 1.1368683772161603e-13,
+            "p_value": 3.885780586188048e-16,
+            "beta": 9.43689570931383e-16,
+            "variance": 4.5102810375396984e-17
+          }
+        },
+        "saddle": {
+          "reported": 3,
+          "score_fields": 3,
+          "probabilities": 3,
+          "coefficients_and_variances": 6,
+          "max_absolute_difference": {
+            "statistic": 1.1368683772161603e-13,
+            "p_value": 3.885780586188048e-16,
+            "beta": 9.43689570931383e-16,
+            "variance": 4.5102810375396984e-17
+          }
+        }
+      },
+      "eigenvalues": 3,
+      "max_eigenvalue_absolute_difference": 7.105427357601002e-15
+    },
+    "quantitative.fixed.covariate.linear": {
+      "sets": 3,
+      "runs": {
+        "auto": {
+          "reported": 3,
+          "score_fields": 3,
+          "probabilities": 3,
+          "coefficients_and_variances": 2,
+          "max_absolute_difference": {
+            "statistic": 6.483702463810914e-14,
+            "p_value": 2.4424906541753444e-15,
+            "beta": 2.220446049250313e-16,
+            "variance": 0.0
+          }
+        },
+        "davies": {
+          "reported": 3,
+          "score_fields": 3,
+          "probabilities": 3,
+          "coefficients_and_variances": 2,
+          "max_absolute_difference": {
+            "statistic": 6.483702463810914e-14,
+            "p_value": 2.4424906541753444e-15,
+            "beta": 2.220446049250313e-16,
+            "variance": 0.0
+          }
+        },
+        "saddle": {
+          "reported": 3,
+          "score_fields": 3,
+          "probabilities": 3,
+          "coefficients_and_variances": 2,
+          "max_absolute_difference": {
+            "statistic": 6.483702463810914e-14,
+            "p_value": 2.6645352591003757e-15,
+            "beta": 2.220446049250313e-16,
+            "variance": 0.0
+          }
+        }
+      },
+      "eigenvalues": 6,
+      "max_eigenvalue_absolute_difference": 1.0658141036401503e-14
+    },
+    "quantitative.fixed.covariate.burden": {
+      "sets": 3,
+      "runs": {
+        "auto": {
+          "reported": 3,
+          "score_fields": 3,
+          "probabilities": 3,
+          "coefficients_and_variances": 6,
+          "max_absolute_difference": {
+            "statistic": 7.549516567451064e-14,
+            "p_value": 2.1094237467877974e-15,
+            "beta": 6.106226635438361e-16,
+            "variance": 5.204170427930421e-17
+          }
+        },
+        "davies": {
+          "reported": 3,
+          "score_fields": 3,
+          "probabilities": 3,
+          "coefficients_and_variances": 6,
+          "max_absolute_difference": {
+            "statistic": 7.549516567451064e-14,
+            "p_value": 2.1094237467877974e-15,
+            "beta": 6.106226635438361e-16,
+            "variance": 5.204170427930421e-17
+          }
+        },
+        "saddle": {
+          "reported": 3,
+          "score_fields": 3,
+          "probabilities": 3,
+          "coefficients_and_variances": 6,
+          "max_absolute_difference": {
+            "statistic": 7.549516567451064e-14,
+            "p_value": 2.1094237467877974e-15,
+            "beta": 6.106226635438361e-16,
+            "variance": 5.204170427930421e-17
+          }
+        }
+      },
+      "eigenvalues": 3,
+      "max_eigenvalue_absolute_difference": 7.105427357601002e-15
+    },
+    "quantitative.fixed.g2.linear": {
+      "sets": 3,
+      "runs": {
+        "auto": {
+          "reported": 3,
+          "score_fields": 3,
+          "probabilities": 3,
+          "coefficients_and_variances": 2,
+          "max_absolute_difference": {
+            "statistic": 5.684341886080802e-14,
+            "p_value": 4.440892098500626e-16,
+            "beta": 2.220446049250313e-16,
+            "variance": 0.0
+          }
+        },
+        "davies": {
+          "reported": 3,
+          "score_fields": 3,
+          "probabilities": 3,
+          "coefficients_and_variances": 2,
+          "max_absolute_difference": {
+            "statistic": 5.684341886080802e-14,
+            "p_value": 4.440892098500626e-16,
+            "beta": 2.220446049250313e-16,
+            "variance": 0.0
+          }
+        },
+        "saddle": {
+          "reported": 3,
+          "score_fields": 3,
+          "probabilities": 3,
+          "coefficients_and_variances": 2,
+          "max_absolute_difference": {
+            "statistic": 5.684341886080802e-14,
+            "p_value": 6.661338147750939e-16,
+            "beta": 2.220446049250313e-16,
+            "variance": 0.0
+          }
+        }
+      },
+      "eigenvalues": 6,
+      "max_eigenvalue_absolute_difference": 1.4210854715202004e-14
+    },
+    "quantitative.fixed.g2.burden": {
+      "sets": 3,
+      "runs": {
+        "auto": {
+          "reported": 3,
+          "score_fields": 3,
+          "probabilities": 3,
+          "coefficients_and_variances": 2,
+          "max_absolute_difference": {
+            "statistic": 9.947598300641403e-14,
+            "p_value": 3.885780586188048e-16,
+            "beta": 2.220446049250313e-16,
+            "variance": 0.0
+          }
+        },
+        "davies": {
+          "reported": 3,
+          "score_fields": 3,
+          "probabilities": 3,
+          "coefficients_and_variances": 2,
+          "max_absolute_difference": {
+            "statistic": 9.947598300641403e-14,
+            "p_value": 3.885780586188048e-16,
+            "beta": 2.220446049250313e-16,
+            "variance": 0.0
+          }
+        },
+        "saddle": {
+          "reported": 3,
+          "score_fields": 3,
+          "probabilities": 3,
+          "coefficients_and_variances": 2,
+          "max_absolute_difference": {
+            "statistic": 9.947598300641403e-14,
+            "p_value": 3.885780586188048e-16,
+            "beta": 2.220446049250313e-16,
+            "variance": 0.0
+          }
+        }
+      },
+      "eigenvalues": 3,
+      "max_eigenvalue_absolute_difference": 0.0
+    },
+    "binary.fixed.none.linear": {
+      "sets": 3,
+      "runs": {
+        "auto": {
+          "reported": 3,
+          "score_fields": 3,
+          "probabilities": 3,
+          "coefficients_and_variances": 0,
+          "max_absolute_difference": {
+            "statistic": 9.325873406851315e-15,
+            "p_value": 2.1094237467877974e-15,
+            "beta": 0.0,
+            "variance": 0.0
+          }
+        },
+        "davies": {
+          "reported": 3,
+          "score_fields": 3,
+          "probabilities": 3,
+          "coefficients_and_variances": 0,
+          "max_absolute_difference": {
+            "statistic": 9.325873406851315e-15,
+            "p_value": 2.1094237467877974e-15,
+            "beta": 0.0,
+            "variance": 0.0
+          }
+        },
+        "saddle": {
+          "reported": 3,
+          "score_fields": 3,
+          "probabilities": 3,
+          "coefficients_and_variances": 0,
+          "max_absolute_difference": {
+            "statistic": 9.325873406851315e-15,
+            "p_value": 2.1094237467877974e-15,
+            "beta": 0.0,
+            "variance": 0.0
+          }
+        }
+      },
+      "eigenvalues": 6,
+      "max_eigenvalue_absolute_difference": 5.329070518200751e-15
+    },
+    "binary.fixed.none.burden": {
+      "sets": 3,
+      "runs": {
+        "auto": {
+          "reported": 3,
+          "score_fields": 3,
+          "probabilities": 3,
+          "coefficients_and_variances": 0,
+          "max_absolute_difference": {
+            "statistic": 9.325873406851315e-15,
+            "p_value": 3.608224830031759e-15,
+            "beta": 0.0,
+            "variance": 0.0
+          }
+        },
+        "davies": {
+          "reported": 3,
+          "score_fields": 3,
+          "probabilities": 3,
+          "coefficients_and_variances": 0,
+          "max_absolute_difference": {
+            "statistic": 9.325873406851315e-15,
+            "p_value": 3.608224830031759e-15,
+            "beta": 0.0,
+            "variance": 0.0
+          }
+        },
+        "saddle": {
+          "reported": 3,
+          "score_fields": 3,
+          "probabilities": 3,
+          "coefficients_and_variances": 0,
+          "max_absolute_difference": {
+            "statistic": 9.325873406851315e-15,
+            "p_value": 3.608224830031759e-15,
+            "beta": 0.0,
+            "variance": 0.0
+          }
+        }
+      },
+      "eigenvalues": 3,
+      "max_eigenvalue_absolute_difference": 1.7763568394002505e-15
+    },
+    "binary.fixed.covariate.linear": {
+      "sets": 3,
+      "runs": {
+        "auto": {
+          "reported": 3,
+          "score_fields": 3,
+          "probabilities": 3,
+          "coefficients_and_variances": 0,
+          "max_absolute_difference": {
+            "statistic": 9.325873406851315e-15,
+            "p_value": 2.1094237467877974e-15,
+            "beta": 0.0,
+            "variance": 0.0
+          }
+        },
+        "davies": {
+          "reported": 3,
+          "score_fields": 3,
+          "probabilities": 3,
+          "coefficients_and_variances": 0,
+          "max_absolute_difference": {
+            "statistic": 9.325873406851315e-15,
+            "p_value": 2.1094237467877974e-15,
+            "beta": 0.0,
+            "variance": 0.0
+          }
+        },
+        "saddle": {
+          "reported": 3,
+          "score_fields": 3,
+          "probabilities": 3,
+          "coefficients_and_variances": 0,
+          "max_absolute_difference": {
+            "statistic": 9.325873406851315e-15,
+            "p_value": 7.888134589961737e-14,
+            "beta": 0.0,
+            "variance": 0.0
+          }
+        }
+      },
+      "eigenvalues": 6,
+      "max_eigenvalue_absolute_difference": 1.7763568394002505e-15
+    },
+    "binary.fixed.covariate.burden": {
+      "sets": 3,
+      "runs": {
+        "auto": {
+          "reported": 3,
+          "score_fields": 3,
+          "probabilities": 3,
+          "coefficients_and_variances": 0,
+          "max_absolute_difference": {
+            "statistic": 9.325873406851315e-15,
+            "p_value": 3.552713678800501e-15,
+            "beta": 0.0,
+            "variance": 0.0
+          }
+        },
+        "davies": {
+          "reported": 3,
+          "score_fields": 3,
+          "probabilities": 3,
+          "coefficients_and_variances": 0,
+          "max_absolute_difference": {
+            "statistic": 9.325873406851315e-15,
+            "p_value": 3.552713678800501e-15,
+            "beta": 0.0,
+            "variance": 0.0
+          }
+        },
+        "saddle": {
+          "reported": 3,
+          "score_fields": 3,
+          "probabilities": 3,
+          "coefficients_and_variances": 0,
+          "max_absolute_difference": {
+            "statistic": 9.325873406851315e-15,
+            "p_value": 3.552713678800501e-15,
+            "beta": 0.0,
+            "variance": 0.0
+          }
+        }
+      },
+      "eigenvalues": 3,
+      "max_eigenvalue_absolute_difference": 4.440892098500626e-16
+    }
+  },
+  "constructed_edge_controls": {
+    "mean_saddle_undefined": {
+      "expected_exit": 2,
+      "source_status": "unreportable",
+      "source_pvalue": "NaN",
+      "native_method": "saddle",
+      "matched_original": true,
+      "warning_file_present": true
+    },
+    "extreme_davies_fallback": {
+      "expected_exit": 0,
+      "source_status": "reported",
+      "source_pvalue": 2.8095783822178655e-28,
+      "native_method": "davies-to-saddle",
+      "matched_original": true,
+      "warning_file_present": true
+    }
+  }
+}

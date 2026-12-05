@@ -1,0 +1,37 @@
+{
+  "jar_sha256": "a1364d43a34c304f28157166b0e476f40cf4f6bad272d543ba176ab64a683098",
+  "test_data": "Constructed genotypes and phenotypes, 240 samples, seed 4391.",
+  "original_quantitative": {
+    "strong": {
+      "original_p": 1.0569680810491806e-40,
+      "packaged_p": 1.0569680810491806e-40,
+      "method": "davies-to-saddle",
+      "status": "reported",
+      "message": "Using \"saddle\" instead of \"davies\" (Davies returned 0.)"
+    },
+    "one-carrier": {
+      "original_p": 0.336716927023463,
+      "packaged_p": 0.336716927023463,
+      "method": "singleton-chi2",
+      "status": "reported",
+      "message": ""
+    },
+    "invariant": {
+      "original_p": 1.0,
+      "packaged_p": 1.0,
+      "method": "zero-statistic",
+      "status": "reported",
+      "message": "All tested score columns are invariant in the included samples. The original calculation is retained; the set provides no variation to test. | Original effect or variance is nonfinite. Check score variation before using it. | invalid value encountered in true_divide"
+    }
+  },
+  "partial_logistic_failure": {
+    "reported": 2,
+    "unreportable": 1
+  },
+  "all_logistic_nulls_failed": {
+    "reported": 0,
+    "unreportable": 3,
+    "exit": 2,
+    "warning": "UNREPORTABLE ANALYSIS: 3 of 3 tests cannot support inference. Inspect per-set diagnostics, genotype variation, covariates and model convergence before rerunning."
+  }
+}

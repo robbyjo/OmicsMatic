@@ -130,6 +130,8 @@ public final class JLinAlgCli {
                 return RseqcCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("pybigwig"))
                 return PyBigWigCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+            if (arguments.length > 0 && arguments[0].equals("seak"))
+                return SeakCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("deeprvat"))
                 return DeepRvatCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("sccoda"))
@@ -959,6 +961,8 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar prscsx --help
               java -jar omicsmatic-<version>.jar rseqc --help
               java -jar omicsmatic-<version>.jar pybigwig --help
+              java -jar omicsmatic-<version>.jar seak test --help
+              java -jar omicsmatic-<version>.jar seak test-native --help
               java -jar omicsmatic-<version>.jar deeprvat prepare --help
               java -jar omicsmatic-<version>.jar deeprvat score --help
               java -jar omicsmatic-<version>.jar deeprvat score-native --help

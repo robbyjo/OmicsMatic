@@ -1,0 +1,81 @@
+{
+  "jar_sha256": "a1364d43a34c304f28157166b0e476f40cf4f6bad272d543ba176ab64a683098",
+  "jar_bytes": 248852568,
+  "build": "Local offline Gradle test and executableJar, Java 21",
+  "targeted_tests_passed": {
+    "org.jlinalg.cli.SeakCliTest": 7,
+    "org.jlinalg.cli.SeakNativeStatisticsTest": 6
+  },
+  "skipped": 0,
+  "jar_classes_byte_compared": [
+    "JLinAlgCli",
+    "SeakCli$Unavailable",
+    "SeakCli",
+    "SeakData$1",
+    "SeakData$Cohort",
+    "SeakData$Column",
+    "SeakData$Feature",
+    "SeakData$Matrix",
+    "SeakData$Table",
+    "SeakData",
+    "SeakDeepRvat",
+    "SeakNativeDavies$Bound",
+    "SeakNativeDavies$Cutoff",
+    "SeakNativeDavies",
+    "SeakNativeRun$Fit",
+    "SeakNativeRun",
+    "SeakNativeStatistics$NullModel",
+    "SeakNativeStatistics$Result",
+    "SeakNativeStatistics$Tail",
+    "SeakNativeStatistics"
+  ],
+  "packaged_resources_sha256": {
+    "org/jlinalg/omics/seak/score.py": "b7ce7d5037f63a5a18cd147cdc254fd3ee603f178c4d77e744713629e6d8864d",
+    "META-INF/licenses/SEAK-Davies.txt": "96be237ddabb1e2bfe169f3160ad7ce8e0b63d625eb72786a7130660e577b00c"
+  },
+  "bridge_sha256": "b7ce7d5037f63a5a18cd147cdc254fd3ee603f178c4d77e744713629e6d8864d",
+  "source_sha256_lf": {
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "793342283153152aa4cbbc4c8ff14f847fad7067948dc30f1baac2ceba219c9d",
+    "src/main/java/org/jlinalg/cli/SeakCli.java": "476bafd19e37c743451e86366dbbd8e09f922907a24a420f3daf3368ce05fa8a",
+    "src/main/java/org/jlinalg/cli/SeakData.java": "beaf7aee59bdc19408dae54a7b2dd341db020a0cbe7f9c02e9ab2dd64d261480",
+    "src/main/java/org/jlinalg/cli/SeakDeepRvat.java": "72073c869069d8253363c91d5e279dc2414db2f00f632833a3120608441a08ea",
+    "src/main/java/org/jlinalg/cli/SeakNativeDavies.java": "3aa50c3c525f4a07e4b81ceb84793b81b679e37a7361e57fb6a6daed1b626d41",
+    "src/main/java/org/jlinalg/cli/SeakNativeRun.java": "ac4a996ab85366cd19217ac51724d109ba873ea8344aded6fc68d0c4344991c6",
+    "src/main/java/org/jlinalg/cli/SeakNativeStatistics.java": "13dea1b2a91815159fba32f326bedab6e5aadff1a8f9a8b26f7640b5a696d5d0",
+    "src/test/java/org/jlinalg/cli/SeakCliTest.java": "71d8da8125f7e3ea3aa49f4fead6593f077f5d8964ed834b25997e6bcab7f56e",
+    "src/test/java/org/jlinalg/cli/SeakNativeStatisticsTest.java": "4c547cb0728a63c5f505ffc0b9057175407a6160848ffb103b56bae21b2aa6ef",
+    "src/main/resources/org/jlinalg/omics/seak/score.py": "b7ce7d5037f63a5a18cd147cdc254fd3ee603f178c4d77e744713629e6d8864d",
+    "src/main/resources/META-INF/licenses/SEAK-Davies.txt": "96be237ddabb1e2bfe169f3160ad7ce8e0b63d625eb72786a7130660e577b00c"
+  },
+  "help_commands": [
+    "test",
+    "test-native"
+  ],
+  "recovery_controls": {
+    "missing-original-runtime": {
+      "exit": 3,
+      "warning_in_terminal_and_report": true,
+      "unreportable_table_retained": false
+    },
+    "native-kinship": {
+      "exit": 3,
+      "warning_in_terminal_and_report": true,
+      "unreportable_table_retained": false
+    },
+    "unsupported-binary-g2": {
+      "exit": 2,
+      "warning_in_terminal_and_report": true,
+      "unreportable_table_retained": false
+    },
+    "zero-residual-df": {
+      "exit": 2,
+      "warning_in_terminal_and_report": true,
+      "unreportable_table_retained": true
+    },
+    "missing-scores": {
+      "exit": 3,
+      "warning_in_terminal_and_report": true,
+      "unreportable_table_retained": false
+    }
+  }
+}
