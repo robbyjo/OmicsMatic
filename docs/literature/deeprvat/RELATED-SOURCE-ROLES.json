@@ -1,0 +1,817 @@
+{
+  "checked_papers": 250,
+  "search_patterns": {
+    "deeprvat": "(?<![A-Za-z0-9_])Deep[-_ ]?RVAT(?![A-Za-z0-9_])",
+    "rareeffect": "(?<![A-Za-z0-9_])Rare[-_ ]?Effect(?![A-Za-z0-9_])",
+    "seak": "(?<![A-Za-z0-9_])SEAK(?![A-Za-z0-9_])",
+    "deepripe": "(?<![A-Za-z0-9_])Deep[-_ ]?RiPe(?![A-Za-z0-9_])"
+  },
+  "component_census": "docs/literature/deeprvat/STUDY-METHODS.json",
+  "roles": {
+    "deeprvat": {
+      "P141": {
+        "doi": "10.1038/s41588-026-02705-9",
+        "pmcid": "PMC13553284",
+        "xml_sha256": "a9307238319b75e931cf3fd7e78604889ea61ea9d2848c78339092c955e4b8a3",
+        "role": "Pretrained gene-impairment scores as a comparator for rare-variant polygenic scores",
+        "version_reported": null,
+        "use_summary": "The RareEffect study benchmarked DeepRVAT by selecting genes through its discovery pipeline and averaging scores from its 30 pretrained models using 34 annotations. Supplementary Note 2 describes three cholesterol phenotypes. The authors estimated DeepRVAT gene weights in 133,125 UK Biobank 200K participants, and evaluated methods on a common 33,125-person test set.",
+        "scope": "The tested phenotypes had been used for DeepRVAT pretraining. The authors report that DNAnexus incompatibility limited DeepRVAT to the earlier local release, whereas other methods trained on 314,198 participants. The main Results refer to five phenotypes overall. Supplementary Note 2 gives the three-cholesterol-phenotype protocol.",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 1,
+            "section": "Main",
+            "paragraph_sha256": "264b5b105c3f3ba6e48b17185c5b19410bd1cf4b35f741d4066edb2069b3322c",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 4,
+            "section": "Main",
+            "paragraph_sha256": "c546423f6d8fcc73129545db321cede5ddb5dc7e7b06e6c2a38eb5e8aa27e6a8",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 15,
+            "section": "Results / UKB WES data analysis",
+            "paragraph_sha256": "741e3ece8fd094a5002bbf549ca98581704bdeca4673dfc1c391d876ef7b1946",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 58,
+            "section": "Methods / Rare variant PRS calculation",
+            "paragraph_sha256": "07e10f9a77343e1fc3cabf16ea53b2b03866bfc5764ff40ac32752685dceddbb",
+            "matched_text": "DeepRVAT"
+          }
+        ],
+        "review_disposition": "direct",
+        "supplementary_benchmark": {
+          "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13553284.1/41588_2026_2705_MOESM1_ESM.pdf",
+          "pdf_sha256": "f0fce73b1e31cb7b3d38d60a7467061189258d8ad47cebd8a49e0d5f01326fd0",
+          "pdf_page": 4,
+          "section": "Supplementary Note 2",
+          "participants": {
+            "DeepRVAT_training": 133125,
+            "other_methods_training": 314198,
+            "shared_test": 33125
+          },
+          "models": 30,
+          "annotations": 34,
+          "tested_phenotypes_used_in_pretraining": true,
+          "retained_reference": "docs/literature/deeprvat/P141-REFERENCE-GCS.json"
+        }
+      },
+      "P154": {
+        "doi": "10.1038/s41588-024-01919-z",
+        "pmcid": "PMC11525182",
+        "xml_sha256": "fc8f4f7a20372c8d7efbb1645cda3008e9a3472b0768fcae0105772b0472351d",
+        "role": "Deep-set learning of gene impairment, association testing and rare-variant augmentation of polygenic scores",
+        "version_reported": null,
+        "use_summary": "The method developers trained on annotated sets of rare exome variants per person and gene. Their cross-validation used five folds and six models per fold. The ensemble produced gene impairment scores for 307,560 additional UK Biobank participants. They tested scores with SEAK or REGENIE, and separately evaluated whether adding rare-variant scores improved common-variant phenotype predictions.",
+        "scope": "The paper reports SEAK 0.4.3 and REGENIE 3.4.1 for distinct testing configurations and identifies the package, pretrained models, analysis code and aggregate results with separate archival DOIs. The neural score generator, downstream tests and prediction assessment are distinct operations.",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 4,
+            "section": "Main",
+            "paragraph_sha256": "cd57abb2ba273c7ac91d2a61e5cd55bc99927111e64f3d37f136ee41914b96ab",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 5,
+            "section": "Main",
+            "paragraph_sha256": "356f45826fa16a04855ee12bfcf0e4bf6904c46c1b806b08abcea70f555dd106",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 6,
+            "section": "Results / A deep set network-based RVAT framework",
+            "paragraph_sha256": "22f67e8d3c2394f00cdfa116bd373449abede5deff5e88b86724595c3c26d56c",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 7,
+            "section": "Results / A deep set network-based RVAT framework",
+            "paragraph_sha256": "9327a59a76d7afd6a6d9cde708cc4b690c70d67668a06a6c8317ae5510af1469",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 8,
+            "section": "Results / A deep set network-based RVAT framework",
+            "paragraph_sha256": "2ba811851f7ed596830145a1968ed8e037fbbd7ad1673aa860e054cb3f50fcc7",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 9,
+            "section": "Results / A deep set network-based RVAT framework",
+            "paragraph_sha256": "65e1d84ace7721e446930ea575273046c22222456eb7d6d5ab8f0b68e0fd95cd",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 10,
+            "section": "Results / A deep set network-based RVAT framework",
+            "paragraph_sha256": "338b2ed03af0671bad1dcce0b75a32d520d8c2d08fc39fadc28d8d880491fea6",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 11,
+            "section": "Results / DeepRVAT improves RVAT yield and replication in UKBB",
+            "paragraph_sha256": "721971f89d07a782ce804028bc4a07638045f70e703d290ee06678f83717f85f",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 12,
+            "section": "Results / DeepRVAT improves RVAT yield and replication in UKBB",
+            "paragraph_sha256": "755237e431cda894b7451d2cdcb8c9fe32005b65ff0e30d7df92f66652e31e7e",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 13,
+            "section": "Results / DeepRVAT improves RVAT yield and replication in UKBB",
+            "paragraph_sha256": "a11cc4457d6e1e9049f81700217d756fa2991352359550378dffbec2cf54c17b",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 14,
+            "section": "Results / DeepRVAT improves RVAT yield and replication in UKBB",
+            "paragraph_sha256": "f018ffde7074dd3a8817844bcc4c97eaa0964b184ccef966b742bf39811e01c9",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 15,
+            "section": "Results / DeepRVAT improves RVAT yield and replication in UKBB",
+            "paragraph_sha256": "7240640d7bce735733283b2164bd3abcd1c32942d87f45554005c4bbcd073af5",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 16,
+            "section": "Results / Improving phenotype prediction by integrating rare variants",
+            "paragraph_sha256": "d3016f96de62cb4a07116cc6b43a7dcdf68dc854e9ae24bb6a078cd8d3ef9f7a",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 17,
+            "section": "Results / Improving phenotype prediction by integrating rare variants",
+            "paragraph_sha256": "4d76fab3d99fb294dec2488f12f09051ecc1184e5a7532c02d2bd595986c4d29",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 18,
+            "section": "Results / Improving phenotype prediction by integrating rare variants",
+            "paragraph_sha256": "a9315512b518a5f046200c555778006a8a5d9d40962f8be2dcce3762c3d60cfa",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 19,
+            "section": "Results / Robustness to imbalanced binary traits and relatedness",
+            "paragraph_sha256": "7aa87ac6c4c210a316beff65b3b56e95a4e48ec35304c577542547cd38741cee",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 20,
+            "section": "Results / Robustness to imbalanced binary traits and relatedness",
+            "paragraph_sha256": "74d5b2bc888c18d871f4ba570046a86287c2e9fee7659d91fa6fe803b8bcbc3c",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 23,
+            "section": "Discussion",
+            "paragraph_sha256": "b01c0a4fe12db12627177eb0dd4da30aba7df9fa91e0257ecb73fbc8a1f1e15d",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 24,
+            "section": "Discussion",
+            "paragraph_sha256": "89ca0e2f8032efda04cc6a829f4e062fe6a534a6609c377e759f24d982ed0f58",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 25,
+            "section": "Discussion",
+            "paragraph_sha256": "89996b8b841e9d276bbb32579c57cade4aa43131e71dfad8818c4c9889edb163",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 26,
+            "section": "Discussion",
+            "paragraph_sha256": "66940c06d5b3dda371a318c65fde6bb581cea65198f0ecfa2daf479a2f9ab33b",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 27,
+            "section": "Discussion",
+            "paragraph_sha256": "ca1e5de8e6c83dea73b920366d6ea174cf03603627f62133d9b9afca8f04cfcf",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 30,
+            "section": "Methods / DeepRVAT model / Model and applications",
+            "paragraph_sha256": "a7c2aee5fe24f69ca4ac749e2f651e86a41ca85db2a615d8e22f79707f5c845f",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 31,
+            "section": "Methods / DeepRVAT model / Input data",
+            "paragraph_sha256": "485f12eb059d389f8222b04da07fae9f70b5b6d8ff934f2d3e481d72db28baf0",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 34,
+            "section": "Methods / DeepRVAT model / Training objective",
+            "paragraph_sha256": "d4b55c8f6bfcf54d723343399a03b75bdb8a95edf20aa8021c26aac37449079b",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 35,
+            "section": "Methods / DeepRVAT model / Training-validation split",
+            "paragraph_sha256": "949861bfdc40e026781d52ef516912d2c39896fa50543c4f5226a61489e06d1c",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 36,
+            "section": "Methods / DeepRVAT model / Hyperparameters and software",
+            "paragraph_sha256": "00d5d878389d4b73c2028bb96d45b613e7fc2f69b3123da8b38383b8bf2ef24a",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 38,
+            "section": "Methods / DeepRVAT model / Integration into single-marker association testing frameworks",
+            "paragraph_sha256": "ac5a7c2785a9613fc0340b9d9142e6b42c67c98dd12c253fe99207548d44eed5",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 40,
+            "section": "Methods / Alternative RVAT methods / STAAR",
+            "paragraph_sha256": "4f928fa8ee557d339fc9b2b6d1f0a19e93004aa7daab88eedbbc9d9240159f4b",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 48,
+            "section": "Methods / UKBB WES data / Covariates",
+            "paragraph_sha256": "cf805347c8a7e13f6187c698415d1f44da065e4e81f3fe65d0b7f69c7f1174c4",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 56,
+            "section": "Methods / Variant annotations / MAF thresholds",
+            "paragraph_sha256": "a4da4a47dd384990290f0e0231ceb93c1ca8892a678edc68c9aaf810d1da0cd9",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 58,
+            "section": "Methods / DeepRVAT training and association testing on UKBB data / Subselected cohorts",
+            "paragraph_sha256": "b9c4a003c01b1b74d4dfcabe5c3cbd5693ad28232d40afa9129baf2f9b6b43e1",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 59,
+            "section": "Methods / DeepRVAT training and association testing on UKBB data / Training and gene impairment scoring",
+            "paragraph_sha256": "9cde88b5dee6519e42d3bf76ff8203bf930036e7516c057a447db363594018b8",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 60,
+            "section": "Methods / DeepRVAT training and association testing on UKBB data / Association testing",
+            "paragraph_sha256": "ac2f33a4139894ee64b34b6c60cdc97eede9f708d244ca7e729d687bedf76a1c",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 62,
+            "section": "Methods / Conditional association tests",
+            "paragraph_sha256": "29d1da98b0d48535523d0e00a700af6c14bdc43bd26187926c42daf1c575959f",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 65,
+            "section": "Methods / Phenotype prediction using DeepRVAT and alternative rare variant scores / Gene discovery",
+            "paragraph_sha256": "7bc3b6092fab25480a28c911d8bd14fa7319bea231050e140e5990e96c9a672e",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 66,
+            "section": "Methods / Phenotype prediction using DeepRVAT and alternative rare variant scores / Burden and gene impairment scores",
+            "paragraph_sha256": "0f7279091db212f4b56633bed135b5946aee9696ad61cad2cea76dfb1e1827ad",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 69,
+            "section": "Methods / Phenotype prediction using DeepRVAT and alternative rare variant scores / Extension with rare variants",
+            "paragraph_sha256": "0e310492c4340df7e829695f723d985b607f5b1bfa892f99a151a7e5ccb8f4da",
+            "matched_text": "DeepRVAT"
+          },
+          {
+            "paragraph_index": 70,
+            "section": "Methods / Phenotype prediction using DeepRVAT and alternative rare variant scores / Extension with rare variants",
+            "paragraph_sha256": "c0402477bafd324e8a12000700bc7b9bca3caf1019722de2952714466f303f45",
+            "matched_text": "DeepRVAT"
+          }
+        ],
+        "review_disposition": "direct",
+        "author_archives": {
+          "software": {
+            "doi": "10.5281/zenodo.12742874",
+            "original_file": "deeprvat.zip",
+            "provider_metadata_bytes": 233941914,
+            "provider_md5": "844b87ecb26eb7061180fbbb86ee9e25"
+          },
+          "pretrained_models": {
+            "doi": "10.5281/zenodo.12772611",
+            "original_file": "pretrained_models.zip",
+            "provider_metadata_bytes": 1127520,
+            "provider_md5": "af11e4a8bc17edf2e2039e2bad6d252e"
+          },
+          "analysis_code": {
+            "doi": "10.5281/zenodo.12742896",
+            "original_file": "deeprvat-analysis.zip",
+            "provider_metadata_bytes": 5554858,
+            "provider_md5": "897cad0dee552b63aa88f517fcbd91cb"
+          },
+          "aggregate_results": {
+            "doi": "10.5281/zenodo.12736824",
+            "original_file": "UKBB_470k_deeprvat_results.csv",
+            "provider_metadata_bytes": 406580460,
+            "provider_md5": "9107d56f64fc533e8805e03d6ea3e51c"
+          }
+        }
+      },
+      "P204": {
+        "doi": "10.1016/j.ajhg.2025.09.012",
+        "pmcid": "PMC12808971",
+        "xml_sha256": "19095a8cf795209c6a2cfb83096a9dddd3cecfe3915390f841d2ff5f7ed6d4cf",
+        "role": "Discussion of possible future work",
+        "version_reported": null,
+        "use_summary": "The authors suggested that future allelic-series methods could build on the DeepRVAT seed-gene strategy.",
+        "scope": "A prospective discussion mention. The paper does not report executing DeepRVAT as part of this analysis.",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 53,
+            "section": "Discussion",
+            "paragraph_sha256": "ab42c70a3524d81b727790aa4bf57faef6d8756491a93338fbcb93451e92c8c6",
+            "matched_text": "DeepRVAT"
+          }
+        ],
+        "review_disposition": "prospective discussion only; excluded from paper-tool observations"
+      }
+    },
+    "rareeffect": {
+      "P141": {
+        "doi": "10.1038/s41588-026-02705-9",
+        "pmcid": "PMC13553284",
+        "xml_sha256": "a9307238319b75e931cf3fd7e78604889ea61ea9d2848c78339092c955e4b8a3",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 3,
+            "section": "Main",
+            "matched_text": "RareEffect",
+            "paragraph_sha256": "ab5ada35ce77f46e1d30a592dbc99adf7a81d8a6bd9f40c6693fca6a453ae61a"
+          },
+          {
+            "paragraph_index": 5,
+            "section": "Results / Overview of methods",
+            "matched_text": "RareEffect",
+            "paragraph_sha256": "123fb604c54c508f364da33ef6e5e096aa59e910dcf6fefbebea6298d07566a1"
+          },
+          {
+            "paragraph_index": 10,
+            "section": "Results / UKB WES data analysis",
+            "matched_text": "RareEffect",
+            "paragraph_sha256": "58ae040d127ad5cca6e89f39f66d9d8d55c39154d3616b8ba03e9ac38cc682b2"
+          },
+          {
+            "paragraph_index": 11,
+            "section": "Results / UKB WES data analysis",
+            "matched_text": "RareEffect",
+            "paragraph_sha256": "d42026e1705640225ea3b4739c1341a6ee049d86500d7eaf01dd795f82574335"
+          },
+          {
+            "paragraph_index": 12,
+            "section": "Results / UKB WES data analysis",
+            "matched_text": "RareEffect",
+            "paragraph_sha256": "10d564c384bcb0522f7f812bafba3ab0c6088166d2c2b1cad37a8dcbdc96dc18"
+          },
+          {
+            "paragraph_index": 15,
+            "section": "Results / UKB WES data analysis",
+            "matched_text": "RareEffect",
+            "paragraph_sha256": "741e3ece8fd094a5002bbf549ca98581704bdeca4673dfc1c391d876ef7b1946"
+          },
+          {
+            "paragraph_index": 18,
+            "section": "Results / Simulation study",
+            "matched_text": "RareEffect",
+            "paragraph_sha256": "35711475947caf8fc90fb80be7ec3c0c6fba8738f0bb6fabac6726d5f39d4b0b"
+          },
+          {
+            "paragraph_index": 19,
+            "section": "Results / Simulation study",
+            "matched_text": "RareEffect",
+            "paragraph_sha256": "e73369ccf2073d95cc05b61a150ea63c7e16a978c634695f18a49ecfccb006f8"
+          },
+          {
+            "paragraph_index": 20,
+            "section": "Results / Simulation study",
+            "matched_text": "RareEffect",
+            "paragraph_sha256": "cb0f0ca1cb1d25190cc3c8f9619b98efe07b20a417c5b7b197990635d3e05b1f"
+          },
+          {
+            "paragraph_index": 21,
+            "section": "Results / Computation and memory cost",
+            "matched_text": "RareEffect",
+            "paragraph_sha256": "43e94120077b227d0177df0553ac9c187035705963ba9cda81fba3dbe8291ceb"
+          },
+          {
+            "paragraph_index": 23,
+            "section": "Discussion",
+            "matched_text": "RareEffect",
+            "paragraph_sha256": "edea6327c470fb8403fa31478cfed2e7e9a95d094481f82974add65e09e63799"
+          },
+          {
+            "paragraph_index": 24,
+            "section": "Discussion",
+            "matched_text": "RareEffect",
+            "paragraph_sha256": "205a7f70843b921159f4eda76efe0c294d889b08f98868e70609dd5cb975c924"
+          },
+          {
+            "paragraph_index": 26,
+            "section": "Discussion",
+            "matched_text": "RareEffect",
+            "paragraph_sha256": "40793c98f5780376eb64a306a4a4d59f75197e2420c20c4e708cf85ad3e0550f"
+          },
+          {
+            "paragraph_index": 28,
+            "section": "Discussion",
+            "matched_text": "RareEffect",
+            "paragraph_sha256": "c49110426b5633b89116f0a5a04eac699ccd687dd09b71850d3414c7bb033f02"
+          },
+          {
+            "paragraph_index": 29,
+            "section": "Discussion",
+            "matched_text": "RareEffect",
+            "paragraph_sha256": "840c6f6030563ef0e5e30037a3944cd7fd205156e7d0263e8f6860c7aabb4ca9"
+          },
+          {
+            "paragraph_index": 30,
+            "section": "Discussion",
+            "matched_text": "RareEffect",
+            "paragraph_sha256": "da3fd50cd03004a1bf854f9bca1df974acffdb2f58301a0ed162d5ad8023c6de"
+          },
+          {
+            "paragraph_index": 32,
+            "section": "Discussion",
+            "matched_text": "RareEffect",
+            "paragraph_sha256": "5aa06806cef7111841c4aa3e5c90023bd3221e0a2ca0addb38663af45fb0b6b7"
+          },
+          {
+            "paragraph_index": 54,
+            "section": "Methods / Estimation of the variant-level effect size (step 3)",
+            "matched_text": "RareEffect",
+            "paragraph_sha256": "dfc70b1adae0d81c5dbb0b0a3503c137ace5b2f031852e112b58793b201b54f4"
+          },
+          {
+            "paragraph_index": 58,
+            "section": "Methods / Rare variant PRS calculation",
+            "matched_text": "RareEffect",
+            "paragraph_sha256": "07e10f9a77343e1fc3cabf16ea53b2b03866bfc5764ff40ac32752685dceddbb"
+          }
+        ],
+        "review_disposition": "direct",
+        "primary": {
+          "paragraph_index": 10,
+          "section": "Results / UKB WES data analysis",
+          "matched_text": "RareEffect",
+          "paragraph_sha256": "58ae040d127ad5cca6e89f39f66d9d8d55c39154d3616b8ba03e9ac38cc682b2"
+        },
+        "role": "Estimate gene-level heritability and rare-variant effects for risk prediction",
+        "use_summary": "The authors used RareEffect to estimate gene-level heritability and variant effects by empirical Bayes shrinkage. They assessed signed estimates in UK Biobank exomes and used the estimated effects in rare-variant risk scores.",
+        "version_reported": "SAIGE 1.5.2 (RareEffect implementation)",
+        "parent_software": "SAIGE",
+        "archive": "https://doi.org/10.5281/zenodo.20933696",
+        "scope": "RareEffect is implemented in the authors' SAIGE 1.5.2 R package. Its heritability and empirical Bayes effect estimation require a separate implementation.",
+        "version_evidence": {
+          "section": "Code availability",
+          "text_sha256": "08c2f2a9642dd395460c748c712e82d6f613e89246c5bf31d130e932f00f8082",
+          "archive": "https://doi.org/10.5281/zenodo.20933696"
+        }
+      }
+    },
+    "seak": {
+      "P154": {
+        "doi": "10.1038/s41588-024-01919-z",
+        "pmcid": "PMC11525182",
+        "xml_sha256": "fc8f4f7a20372c8d7efbb1645cda3008e9a3472b0768fcae0105772b0472351d",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 39,
+            "section": "Methods / Alternative RVAT methods / Burden tests and SKAT",
+            "matched_text": "SEAK",
+            "paragraph_sha256": "e0437d717c99ce7400dd6ae5e32cf6caabb4aa47ec5d14b78afc80f9d6f0c7f6"
+          },
+          {
+            "paragraph_index": 41,
+            "section": "Methods / Alternative RVAT methods / Method by Monti et al.",
+            "matched_text": "SEAK",
+            "paragraph_sha256": "657c0f625d38cfdb535d8dfae14a00b756d267225477f8fe51814476f943d2aa"
+          },
+          {
+            "paragraph_index": 42,
+            "section": "Methods / Alternative RVAT methods / REGENIE",
+            "matched_text": "SEAK",
+            "paragraph_sha256": "7a4783e4374a7317357c240b00bec143ac366f9e4fc89577b610d64523b5a773"
+          },
+          {
+            "paragraph_index": 60,
+            "section": "Methods / DeepRVAT training and association testing on UKBB data / Association testing",
+            "matched_text": "SEAK",
+            "paragraph_sha256": "ac2f33a4139894ee64b34b6c60cdc97eede9f708d244ca7e729d687bedf76a1c"
+          },
+          {
+            "paragraph_index": 62,
+            "section": "Methods / Conditional association tests",
+            "matched_text": "SEAK",
+            "paragraph_sha256": "29d1da98b0d48535523d0e00a700af6c14bdc43bd26187926c42daf1c575959f"
+          }
+        ],
+        "review_disposition": "direct",
+        "primary": {
+          "paragraph_index": 60,
+          "section": "Methods / DeepRVAT training and association testing on UKBB data / Association testing",
+          "matched_text": "SEAK",
+          "paragraph_sha256": "ac2f33a4139894ee64b34b6c60cdc97eede9f708d244ca7e729d687bedf76a1c"
+        },
+        "role": "Score tests for gene impairment and comparator variant sets",
+        "use_summary": "The authors used SEAK 0.4.3 to test DeepRVAT gene impairment scores for association. They also used SEAK for conventional burden/SKAT and Monti tests. Their conditional analysis included independently associated variants within 500 kb of the gene boundaries as covariates.",
+        "version_reported": "0.4.3",
+        "scope": "SEAK score tests, binary and quantitative nulls and conditional covariates need independent qualification. The alternative DeepRVAT plus REGENIE study configuration used REGENIE 3.4.1."
+      }
+    },
+    "deepripe": {
+      "P154": {
+        "doi": "10.1038/s41588-024-01919-z",
+        "pmcid": "PMC11525182",
+        "xml_sha256": "fc8f4f7a20372c8d7efbb1645cda3008e9a3472b0768fcae0105772b0472351d",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 11,
+            "section": "Results / DeepRVAT improves RVAT yield and replication in UKBB",
+            "matched_text": "DeepRiPe",
+            "paragraph_sha256": "721971f89d07a782ce804028bc4a07638045f70e703d290ee06678f83717f85f"
+          },
+          {
+            "paragraph_index": 55,
+            "section": "Methods / Variant annotations / DeepRiPe",
+            "matched_text": "DeepRiPe",
+            "paragraph_sha256": "e54b5c9446a987fa70158cdfc9bae066ea6f2632f8ee53303503134971f66e5c",
+            "matched_in": "section heading"
+          }
+        ],
+        "review_disposition": "direct",
+        "primary": {
+          "paragraph_index": 55,
+          "section": "Methods / Variant annotations / DeepRiPe",
+          "matched_text": "DeepRiPe",
+          "paragraph_sha256": "e54b5c9446a987fa70158cdfc9bae066ea6f2632f8ee53303503134971f66e5c",
+          "matched_in": "section heading"
+        },
+        "role": "Predict RNA-binding protein binding for DeepRVAT annotation",
+        "use_summary": "The authors predicted variant effects on binding of six RNA-binding proteins across three cell lines. Selected DeepRiPe scores contributed to the 34 annotations supplied to DeepRVAT.",
+        "version_reported": null,
+        "scope": "DeepRiPe binding prediction remains pending. The DeepRVAT scoring operation consumes supplied annotation values."
+      },
+      "P238": {
+        "doi": "10.1016/j.ajhg.2024.06.001",
+        "pmcid": "PMC11339621",
+        "xml_sha256": "9fd7fe14cbd31d5549507415ad91c6c1770f726c6c753ed8f8e32c4afe467ba9",
+        "named_paragraphs": [
+          {
+            "paragraph_index": 15,
+            "section": "Material and methods / Enrichment of SNPs within RBP binding sites and binding levels",
+            "matched_text": "DeepRiPe",
+            "paragraph_sha256": "9736ca6b42079ba0203addc04160a20ce0237ae4de56d4a0b406807e97780918"
+          },
+          {
+            "paragraph_index": 31,
+            "section": "Results / SpliTWAS variants are likely to disrupt protein-RNA interactions",
+            "matched_text": "DeepRiPe",
+            "paragraph_sha256": "a7c94c46876901fe2f1e63f8026b25fe79a20a480ebfcf86ee22df09029d8fa7"
+          }
+        ],
+        "review_disposition": "direct",
+        "primary": {
+          "paragraph_index": 15,
+          "section": "Material and methods / Enrichment of SNPs within RBP binding sites and binding levels",
+          "matched_text": "DeepRiPe",
+          "paragraph_sha256": "9736ca6b42079ba0203addc04160a20ce0237ae4de56d4a0b406807e97780918"
+        },
+        "role": "Assess binding differences for exon-associated human cis-SNPs",
+        "use_summary": "The authors applied DeepRiPe to human cis-SNPs within 500 bases of either splice site of associated exons. They compared absolute differences in predicted binding between the reference and observed variant alleles with random controls.",
+        "version_reported": null,
+        "scope": "The original DeepRiPe binding prediction and the paper's cohort and comparator selections remain pending."
+      }
+    },
+    "phewas-r": {
+      "P090": {
+        "review_disposition": "direct",
+        "primary": {
+          "paragraph_index": 41,
+          "paragraph_sha256": "bcd60bdf5e4bdacf61ec2cb9415a5c8bd80cd014cd753ad0628544cee492e132",
+          "section": "Methods / Phenome-wide association study",
+          "matched_text": "PheWAS R package"
+        },
+        "named_paragraphs": [
+          {
+            "paragraph_index": 41,
+            "paragraph_sha256": "bcd60bdf5e4bdacf61ec2cb9415a5c8bd80cd014cd753ad0628544cee492e132",
+            "section": "Methods / Phenome-wide association study",
+            "matched_text": "PheWAS R package"
+          }
+        ],
+        "version_reported": "2018-03-12",
+        "role": "Phenotype code mapping and phenome-wide association analysis",
+        "use_summary": "The authors tested polygenic-score associations across UK Biobank phenotypes with PheWAS in R 4.0.3. They mapped diagnosis codes to phecodes and used covariate-adjusted logistic regression.",
+        "scope": "Paper-specific PheWAS R package operations remain pending.",
+        "additional_source": "docs/literature/deeprvat/STUDY-METHODS.json"
+      },
+      "P141": {
+        "review_disposition": "direct",
+        "primary": {
+          "paragraph_index": 60,
+          "paragraph_sha256": "92b821a0cef0e35c9d691ae2ad67bf465bc886fc7aa3c98bb745226853f48de0",
+          "section": "Methods / UKB data analysis",
+          "matched_text": "PheWAS R package"
+        },
+        "named_paragraphs": [
+          {
+            "paragraph_index": 60,
+            "paragraph_sha256": "92b821a0cef0e35c9d691ae2ad67bf465bc886fc7aa3c98bb745226853f48de0",
+            "section": "Methods / UKB data analysis",
+            "matched_text": "PheWAS R package"
+          }
+        ],
+        "version_reported": null,
+        "role": "Phenotype code mapping and phenome-wide association analysis",
+        "use_summary": "The authors mapped ICD-10 diagnoses to phecodes to define binary phenotypes for the rare-variant study.",
+        "scope": "Paper-specific PheWAS R package operations remain pending.",
+        "additional_source": "docs/literature/deeprvat/STUDY-METHODS.json"
+      },
+      "P147": {
+        "review_disposition": "direct",
+        "primary": {
+          "paragraph_index": 26,
+          "paragraph_sha256": "95616210c9c446089663307fd1786f7f756f8653f8517d96dec035e7a011cf19",
+          "section": "Results / Applications to eMERGE",
+          "matched_text": "PheWAS R package"
+        },
+        "named_paragraphs": [
+          {
+            "paragraph_index": 26,
+            "paragraph_sha256": "95616210c9c446089663307fd1786f7f756f8653f8517d96dec035e7a011cf19",
+            "section": "Results / Applications to eMERGE",
+            "matched_text": "PheWAS R package"
+          }
+        ],
+        "version_reported": null,
+        "role": "Phenotype code mapping and phenome-wide association analysis",
+        "use_summary": "The authors used the PheWAS R library and PheCode Map 1.2 to generate 1,866 binary phenotypes from eMERGE-III records. The reported 1.2 version identifies the map.",
+        "scope": "Paper-specific PheWAS R package operations remain pending.",
+        "additional_source": "docs/literature/deeprvat/STUDY-METHODS.json"
+      },
+      "P235": {
+        "review_disposition": "direct",
+        "primary": {
+          "paragraph_index": 14,
+          "paragraph_sha256": "bd32222aca3e26cabf8f24fea875743de2d611f9513c05e980aaaf9d2029164f",
+          "section": "Material and methods / MUC5AC and MUC5B phenome-wide association studies (PheWASs) in All of Us",
+          "matched_text": "PheWAS R package"
+        },
+        "named_paragraphs": [
+          {
+            "paragraph_index": 14,
+            "paragraph_sha256": "bd32222aca3e26cabf8f24fea875743de2d611f9513c05e980aaaf9d2029164f",
+            "section": "Material and methods / MUC5AC and MUC5B phenome-wide association studies (PheWASs) in All of Us",
+            "matched_text": "PheWAS R package"
+          }
+        ],
+        "version_reported": null,
+        "role": "Phenotype code mapping and phenome-wide association analysis",
+        "use_summary": "The authors used the PheWAS R package for diagnosis-code mapping and condition-level genetic association. They applied aggregate.fun to duplicate EHR entries.",
+        "scope": "Paper-specific PheWAS R package operations remain pending.",
+        "additional_source": "docs/literature/deeprvat/STUDY-METHODS.json"
+      }
+    },
+    "bgen-python": {
+      "P154": {
+        "review_disposition": "direct",
+        "primary": {
+          "paragraph_index": 38,
+          "paragraph_sha256": "ac5a7c2785a9613fc0340b9d9142e6b42c67c98dd12c253fe99207548d44eed5",
+          "section": "Methods / DeepRVAT model / Integration into single-marker association testing frameworks",
+          "matched_text": "bgen writer"
+        },
+        "named_paragraphs": [
+          {
+            "paragraph_index": 38,
+            "paragraph_sha256": "ac5a7c2785a9613fc0340b9d9142e6b42c67c98dd12c253fe99207548d44eed5",
+            "section": "Methods / DeepRVAT model / Integration into single-marker association testing frameworks",
+            "matched_text": "bgen writer"
+          }
+        ],
+        "version_reported": "1.6.1",
+        "role": "bgen use in rare-variant analysis",
+        "use_summary": "Wrote per-gene scores as BGEN pseudovariants with probabilities yielding a dosage of twice the impairment score.",
+        "scope": "The Python bgen writer remains pending.",
+        "additional_source": "docs/literature/deeprvat/STUDY-METHODS.json"
+      }
+    },
+    "loftee": {
+      "P141": {
+        "review_disposition": "direct",
+        "primary": {
+          "paragraph_index": 59,
+          "paragraph_sha256": "06aaa7ea7d4763a8086f2965ee5ffd73daa24a4b86e7a873f38cd0fc0aa6996c",
+          "section": "Methods / UKB data analysis",
+          "matched_text": "LOFTEE"
+        },
+        "named_paragraphs": [
+          {
+            "paragraph_index": 59,
+            "paragraph_sha256": "06aaa7ea7d4763a8086f2965ee5ffd73daa24a4b86e7a873f38cd0fc0aa6996c",
+            "section": "Methods / UKB data analysis",
+            "matched_text": "LOFTEE"
+          }
+        ],
+        "version_reported": null,
+        "role": "LOFTEE use in rare-variant analysis",
+        "use_summary": "Generated gene groups with the LoF transcript effect estimator. High-confidence LoF calls defined the LoF class; low-confidence calls entered the missense class.",
+        "scope": "The project has a LOFTEE workflow. The authors’ precise run and downstream phenotype-specific masks were not reconstructed.",
+        "additional_source": "docs/literature/deeprvat/STUDY-METHODS.json"
+      }
+    },
+    "samtools": {
+      "P154": {
+        "primary": {
+          "paragraph_index": null,
+          "section": "Nature Research Reporting Summary, Data analysis (PDF page 1)",
+          "paragraph_sha256": "67fd54f480564f1ca78d9e350c0e6c157a5931edf42059195eb5bebf49d96893",
+          "matched_text": "samtools (1.9)"
+        },
+        "named_paragraphs": [
+          {
+            "paragraph_index": null,
+            "section": "Nature Research Reporting Summary, Data analysis (PDF page 1)",
+            "paragraph_sha256": "67fd54f480564f1ca78d9e350c0e6c157a5931edf42059195eb5bebf49d96893",
+            "matched_text": "samtools (1.9)"
+          }
+        ],
+        "version_reported": "1.9",
+        "role": "SAMtools in human exome analysis",
+        "use_summary": "The Reporting Summary identifies SAMtools in the custom exome preprocessing pipeline. Its exact subcommand is unspecified.",
+        "scope": "The paper identifies preprocessing with SAMtools but gives no subcommand.",
+        "review_disposition": "direct",
+        "body_context": [
+          {
+            "paragraph": 46,
+            "section": "Methods / UKBB WES data / Variant data and quality control (QC)",
+            "paragraph_sha256": "b709d6ff804573a676fe58ab7cfb6936d42bce2f8b007c3c9e0b501a500a5fb3"
+          }
+        ],
+        "supplement_locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11525182.1/41588_2024_1919_MOESM2_ESM.pdf#page=1",
+        "supplement_sha256": "42009abff326844c9d7e6653929d90ece08ce7e1e299c2f79aa8c6f9ad14e2e9",
+        "anchor_digest_unit": "literal attestation in the verified PDF",
+        "additional_source": "docs/literature/deeprvat/STUDY-METHODS.json"
+      }
+    },
+    "kipoi-veff2": {
+      "P154": {
+        "primary": {
+          "paragraph_index": null,
+          "section": "Nature Research Reporting Summary, Data analysis (PDF page 1)",
+          "paragraph_sha256": "4cc9bfbbc4a2393c6e01269d82294110153a62b07569baa6149d0739c1ed59ae",
+          "matched_text": "Kipoi-veff2"
+        },
+        "named_paragraphs": [
+          {
+            "paragraph_index": null,
+            "section": "Nature Research Reporting Summary, Data analysis (PDF page 1)",
+            "paragraph_sha256": "4cc9bfbbc4a2393c6e01269d82294110153a62b07569baa6149d0739c1ed59ae",
+            "matched_text": "Kipoi-veff2"
+          }
+        ],
+        "version_reported": null,
+        "role": "kipoi-veff2 in human exome analysis",
+        "use_summary": "Ran the DeepSEA variant-effect prediction; the Reporting Summary and Table S3 rows 4–9 name the runner.",
+        "scope": "The paper ran the DeepSEA model with kipoi-veff2. The six principal-component annotations were supplied to DeepRVAT.",
+        "review_disposition": "direct",
+        "body_context": [
+          {
+            "paragraph": 52,
+            "section": "Methods / Variant annotations / DeepSEA",
+            "paragraph_sha256": "3de84ad6547dbf8ccfd425128514734f897805787dec04ac2c931198bc4e6564"
+          }
+        ],
+        "supplement_locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11525182.1/41588_2024_1919_MOESM2_ESM.pdf#page=1",
+        "supplement_sha256": "42009abff326844c9d7e6653929d90ece08ce7e1e299c2f79aa8c6f9ad14e2e9",
+        "anchor_digest_unit": "literal attestation in the verified PDF",
+        "additional_source": "docs/literature/deeprvat/STUDY-METHODS.json"
+      }
+    }
+  },
+  "scope": "All named body contexts, plus section headings for DeepRiPe. P204's proposed future use is excluded. P154 paragraphs 52–54 describe transformations of source DeepSEA, SpliceAI and AbSplice scores. The Reporting Summary identifies kipoi-veff2 as the runner of the DeepSEA model. AbSplice used precomputed scores. The two sources attribute SpliceAI differently."
+}

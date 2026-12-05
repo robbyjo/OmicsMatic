@@ -1428,7 +1428,7 @@
     "current_coverage": "missing",
     "existing_source": null,
     "coverage_note": "No equivalent workflow identified in the current source inventory. SAMtools 1.24 coordinate merge combines sorted SAM/BAM files and retains read-group and program provenance. Eight papers pooled alignments. One additional paper declares the software edition without identifying a command.",
-    "paper_count": 52,
+    "paper_count": 53,
     "papers": [
       "P002",
       "P003",
@@ -1466,6 +1466,7 @@
       "P144",
       "P146",
       "P148",
+      "P154",
       "P159",
       "P163",
       "P164",
@@ -1544,7 +1545,8 @@
       "P229": "The exact duplicate command is unspecified. Confirm lane read groups and per-individual grouping before merging. Available components: sam-merge, sam-markdup.",
       "P235": "The paper does not specify a separate SAMtools invocation.",
       "P247": "The cited edition belongs to the dependency. The pipeline is needed to assign its internal commands."
-    }
+    },
+    "additional_source_role_qualification": "docs/literature/deeprvat/RELATED-SOURCE-ROLES.json"
   },
   {
     "id": "deseq2",
@@ -20101,10 +20103,11 @@
     "current_coverage": "missing",
     "existing_source": null,
     "coverage_note": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
-    "paper_count": 8,
+    "paper_count": 9,
     "papers": [
       "P023",
       "P106",
+      "P141",
       "P142",
       "P159",
       "P194",
@@ -20116,7 +20119,7 @@
     "implementation_source": "src/main/java/org/jlinalg/cli/LofteeWorkflowCli.java",
     "implementation_scope": "Typed unchanged-original VEP105.0/LOFTEE GRCh38 and cited-fork annotation with supplied indexed GTF/FASTA, optional original GERP/ancestral/SQLite resources, extended splice settings and fork supervision. Native Java verifies complete original inputs, FASTA/FAI/GZI, REF/sample/genotype identity and every returned variant/allele/transcript annotation. HC/LC/OS, flags, non-target empty calls and raw diagnostics remain distinct. VEP cache execution explicitly SKIP3; paper-specific transcript selection, masks, other predictors and downstream tests remain separate. Read LOFTEE_WORKFLOWS.md.",
     "validation_note": "Exact original source editions compared over complete synthetic original records and fields, including compressed references/genotypes, extended splice features, ancestral state and conservation queries. Only source-unordered LoF_info token order may differ; raw outputs and token multiplicities retained without numeric tolerance. Portable native checks and actual skip/input/capacity/timeout/late-plugin-error protocols; FAIL2 admits no atomic result. Exact private runtime preparation or SKIP3 where missing/forbidden/different. Whole-file runtime checks remain strict; unreachable Perl5.22 ViennaRNA files are explicitly excluded from the Perl5.32 profile. No biological calibration, paper binary identity, whole-paper reproduction or canonical release availability is inferred.",
-    "source_roles_reviewed": 8,
+    "source_roles_reviewed": 9,
     "source_role_coverage": "loftee-role-coverage.json",
     "project_adapter_available": true,
     "canonical_adapter_available": false,
@@ -20125,7 +20128,8 @@
     "development_cli_class": "org.jlinalg.cli.LofteeWorkflowCli",
     "analysis_installs_software": false,
     "whole_paper_reproduced": false,
-    "whole_goal_complete": false
+    "whole_goal_complete": false,
+    "additional_source_role_qualification": "docs/literature/deeprvat/RELATED-SOURCE-ROLES.json"
   },
   {
     "id": "mafft",
@@ -37210,20 +37214,34 @@
     "name": "DeepRVAT",
     "pattern": "(?<![A-Za-z0-9_])(?:DeepRVAT)(?![A-Za-z0-9_])",
     "role": "Deep-learning rare-variant association",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/DeepRvatNativeModel.java",
+    "coverage_note": "Native Java computes all thirty pretrained DeepRVAT 1.0.0 models, their source-grouped or individual scores, and ensemble means from the original padded input tensors. The upstream CPU workflow prepares annotated genotypes or scores them. Both routes were compared on the complete published simulated example.",
     "paper_count": 2,
     "papers": [
       "P141",
       "P154"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Additional software identified during full-text/code-link completeness review; integration and independent validation pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
-    "source_role_qualification": "docs/literature/deeprvat/SOURCE-ROLES.json",
-    "source_roles_reviewed": 2
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/DeepRvatNativeModel.java",
+    "implementation_scope": "Native Java computes all thirty pretrained DeepRVAT 1.0.0 models, their source-grouped or individual scores, and ensemble means from the original padded input tensors. The upstream CPU workflow prepares annotated genotypes or scores them. Both routes were compared on the complete published simulated example.",
+    "validation_note": "Complete simulated score comparison in both grouping conventions. Study cohort scores require controlled data.",
+    "source_role_qualification": "docs/literature/deeprvat/RELATED-SOURCE-ROLES.json",
+    "source_roles_reviewed": 2,
+    "current_documentation": "docs/literature/deeprvat/WORKFLOW.md",
+    "current_qualification": "docs/literature/deeprvat/NATIVE-COMPARISON.json",
+    "original_component_commands": [
+      "deeprvat prepare",
+      "deeprvat score"
+    ],
+    "original_component_qualification": "docs/literature/deeprvat/SCORE-PACKAGED.json",
+    "original_component_family_credit": 0,
+    "study_qualification": "docs/literature/deeprvat/STUDIES-COMPARISON.json",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "easyqc",
@@ -45513,5 +45531,123 @@
     "source_role_qualification": "docs/literature/igraph/SOURCE-ROLES.json",
     "source_roles_reviewed": 1,
     "validation_note": "P032 reports use in network visualization. The source does not specify a centrality statistic. The package awaits qualification."
+  },
+  {
+    "id": "rareeffect",
+    "name": "RareEffect",
+    "pattern": "(?<![A-Za-z0-9_])Rare[-_ ]?Effect(?![A-Za-z0-9_])",
+    "role": "Rare-variant effect estimation and risk prediction",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "RareEffect is implemented in the authors' SAIGE 1.5.2 R package. Its heritability and empirical Bayes effect estimation require a separate implementation.",
+    "papers": [
+      "P141"
+    ],
+    "paper_count": 1,
+    "implementation_status": "missing",
+    "implementation_scope": "RareEffect is implemented in the authors' SAIGE 1.5.2 R package. Its heritability and empirical Bayes effect estimation require a separate implementation.",
+    "implementation_source": null,
+    "source_role_qualification": "docs/literature/deeprvat/RELATED-SOURCE-ROLES.json",
+    "source_roles_reviewed": 1,
+    "validation_note": "The paper role is reviewed. The software operation is pending."
+  },
+  {
+    "id": "seak",
+    "name": "SEAK",
+    "pattern": "(?<![A-Za-z0-9_])SEAK(?![A-Za-z0-9_])",
+    "role": "Rare-variant score and kernel association tests",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "SEAK score tests, binary and quantitative nulls and conditional covariates need independent qualification. The alternative DeepRVAT plus REGENIE study configuration used REGENIE 3.4.1.",
+    "papers": [
+      "P154"
+    ],
+    "paper_count": 1,
+    "implementation_status": "missing",
+    "implementation_scope": "SEAK score tests, binary and quantitative nulls and conditional covariates need independent qualification. The alternative DeepRVAT plus REGENIE study configuration used REGENIE 3.4.1.",
+    "implementation_source": null,
+    "source_role_qualification": "docs/literature/deeprvat/RELATED-SOURCE-ROLES.json",
+    "source_roles_reviewed": 1,
+    "validation_note": "The paper role is reviewed. The software operation is pending."
+  },
+  {
+    "id": "deepripe",
+    "name": "DeepRiPe",
+    "pattern": "(?<![A-Za-z0-9_])Deep[-_ ]?RiPe(?![A-Za-z0-9_])",
+    "role": "RNA-binding protein variant annotations",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "DeepRiPe binding predictions were used in two papers. Software execution remains pending.",
+    "papers": [
+      "P154",
+      "P238"
+    ],
+    "paper_count": 2,
+    "implementation_status": "missing",
+    "implementation_scope": "DeepRiPe binding predictions were used in two papers. Software execution remains pending.",
+    "implementation_source": null,
+    "source_role_qualification": "docs/literature/deeprvat/RELATED-SOURCE-ROLES.json",
+    "source_roles_reviewed": 2,
+    "validation_note": "The paper role is reviewed. The software operation is pending."
+  },
+  {
+    "id": "phewas-r",
+    "name": "PheWAS R package",
+    "pattern": "(?i)(?:PheWAS\\s+(?:R (?:package|library)|v\\.?\\s*2018-03-12)|R package\\s+PheWAS)",
+    "role": "Phenotype code mapping and phenome-wide association in R",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "Paper-specific PheWAS R package operations remain pending.",
+    "papers": [
+      "P090",
+      "P141",
+      "P147",
+      "P235"
+    ],
+    "paper_count": 4,
+    "implementation_status": "missing",
+    "implementation_scope": "Paper-specific PheWAS R package operations remain pending.",
+    "implementation_source": null,
+    "source_role_qualification": "docs/literature/deeprvat/RELATED-SOURCE-ROLES.json",
+    "source_roles_reviewed": 4,
+    "validation_note": "The paper role is reviewed. The software operation is pending."
+  },
+  {
+    "id": "bgen-python",
+    "name": "bgen (Python)",
+    "pattern": "(?i)\\bbgen(?: Python)? (?:package|library)|\\bbgen\\s*\\(v?1\\.6\\.1\\)",
+    "role": "Write gene impairment scores as BGEN pseudovariants",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "The Python bgen writer remains pending.",
+    "papers": [
+      "P154"
+    ],
+    "paper_count": 1,
+    "implementation_status": "missing",
+    "implementation_scope": "The Python bgen writer remains pending.",
+    "implementation_source": null,
+    "source_role_qualification": "docs/literature/deeprvat/RELATED-SOURCE-ROLES.json",
+    "source_roles_reviewed": 1,
+    "validation_note": "The paper role is reviewed. The software operation is pending."
+  },
+  {
+    "id": "kipoi-veff2",
+    "name": "kipoi-veff2",
+    "pattern": "(?i)\\bkipoi[-_]veff2\\b",
+    "role": "Run DeepSEA model predictions used as variant annotations",
+    "current_coverage": "missing",
+    "existing_source": null,
+    "coverage_note": "The paper ran the DeepSEA model with kipoi-veff2. The six principal-component annotations were supplied to DeepRVAT.",
+    "papers": [
+      "P154"
+    ],
+    "paper_count": 1,
+    "implementation_status": "missing",
+    "implementation_scope": "The paper ran the DeepSEA model with kipoi-veff2. The six principal-component annotations were supplied to DeepRVAT.",
+    "implementation_source": null,
+    "source_role_qualification": "docs/literature/deeprvat/RELATED-SOURCE-ROLES.json",
+    "source_roles_reviewed": 1,
+    "validation_note": "The paper role is reviewed. The software operation is pending."
   }
 ]

@@ -1,0 +1,1205 @@
+{
+  "frozen_papers": 250,
+  "list_item_paragraphs_separately_checked": 528,
+  "paper_methods": {
+    "P141": {
+      "doi": "10.1038/s41588-026-02705-9",
+      "xml_sha256": "a9307238319b75e931cf3fd7e78604889ea61ea9d2848c78339092c955e4b8a3",
+      "methods": [
+        {
+          "name": "RareEffect",
+          "edition": null,
+          "role": "direct",
+          "use": "Fitted rare-variant effects and built gene-weighted prediction scores.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 54,
+              "section": "Methods / Estimation of the variant-level effect size (step 3)",
+              "paragraph_sha256": "dfc70b1adae0d81c5dbb0b0a3503c137ace5b2f031852e112b58793b201b54f4"
+            },
+            {
+              "paragraph": 55,
+              "section": "Methods / Rare variant PRS calculation",
+              "paragraph_sha256": "2c4020bf555354e571be311f67c99fb37d6f4bd796e068131469ac67dea637df"
+            },
+            {
+              "paragraph": 58,
+              "section": "Methods / Rare variant PRS calculation",
+              "paragraph_sha256": "07e10f9a77343e1fc3cabf16ea53b2b03866bfc5764ff40ac32752685dceddbb"
+            }
+          ]
+        },
+        {
+          "name": "SAIGE",
+          "edition": null,
+          "role": "direct",
+          "use": "Fitted the null mixed model using the SAIGE step 1 approach; the Reporting Summary lists SAIGE.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 36,
+              "section": "Methods / Fitting the null generalized mixed model (step 1)",
+              "paragraph_sha256": "adc872dbc252821917fa1a2328a3adc3f3f86f7a4c8b4f928c0c1b25160cf593"
+            }
+          ]
+        },
+        {
+          "name": "SAIGE-GENE+",
+          "edition": null,
+          "role": "direct",
+          "use": "Selected genes by association P values for the rare-variant scores.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 55,
+              "section": "Methods / Rare variant PRS calculation",
+              "paragraph_sha256": "2c4020bf555354e571be311f67c99fb37d6f4bd796e068131469ac67dea637df"
+            }
+          ]
+        },
+        {
+          "name": "SKAT-O",
+          "edition": null,
+          "role": "provider statistic",
+          "use": "Used SAIGE-GENE+ Cauchy-combined SKAT-O P values for gene selection in the comparison reported in Supplementary Note 2.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 11,
+              "section": "Results / UKB WES data analysis",
+              "paragraph_sha256": "d42026e1705640225ea3b4739c1341a6ee049d86500d7eaf01dd795f82574335"
+            },
+            {
+              "paragraph": 58,
+              "section": "Methods / Rare variant PRS calculation",
+              "paragraph_sha256": "07e10f9a77343e1fc3cabf16ea53b2b03866bfc5764ff40ac32752685dceddbb"
+            }
+          ]
+        },
+        {
+          "name": "FaST-LMM",
+          "edition": null,
+          "role": "implemented algorithm",
+          "use": "Applied its variance-component algorithm in RareEffect; a standalone FaST-LMM package invocation is unspecified.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 37,
+              "section": "Methods / Estimation of the gene-level (region-level) heritability (step 2)",
+              "paragraph_sha256": "966d29b997ef82afeb9a24c6ca2168701c3c0e12576a99e87ef994c567607562"
+            },
+            {
+              "paragraph": 39,
+              "section": "Methods / Estimation of the gene-level (region-level) heritability (step 2)",
+              "paragraph_sha256": "af2bb0fe9793b72069a4bf4023605adab486f9d512b9b636ec9aaac4c53e9f75"
+            },
+            {
+              "paragraph": 40,
+              "section": "Methods / Estimation of the gene-level (region-level) heritability (step 2)",
+              "paragraph_sha256": "3d95652c1c4966bda1782ad7bd007e4ff41048a92be6c17822089383dcdece08"
+            }
+          ]
+        },
+        {
+          "name": "PRS-CS",
+          "edition": null,
+          "role": "direct",
+          "use": "Computed common-variant weights for polygenic scores.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 55,
+              "section": "Methods / Rare variant PRS calculation",
+              "paragraph_sha256": "2c4020bf555354e571be311f67c99fb37d6f4bd796e068131469ac67dea637df"
+            }
+          ]
+        },
+        {
+          "name": "SBayesRC",
+          "edition": null,
+          "role": "direct",
+          "use": "Computed common-variant weights, including the SBayesRC baseline in Supplementary Table 5.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 55,
+              "section": "Methods / Rare variant PRS calculation",
+              "paragraph_sha256": "2c4020bf555354e571be311f67c99fb37d6f4bd796e068131469ac67dea637df"
+            }
+          ]
+        },
+        {
+          "name": "DeepRVAT",
+          "edition": null,
+          "role": "direct",
+          "use": "Computed gene impairment scores using 30 pretrained models, then estimated gene weights for a PRS.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 58,
+              "section": "Methods / Rare variant PRS calculation",
+              "paragraph_sha256": "07e10f9a77343e1fc3cabf16ea53b2b03866bfc5764ff40ac32752685dceddbb"
+            }
+          ]
+        },
+        {
+          "name": "AlphaMissense",
+          "edition": null,
+          "role": "annotation input",
+          "use": "Used existing annotation scores to weight rare variants in gene burdens.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 58,
+              "section": "Methods / Rare variant PRS calculation",
+              "paragraph_sha256": "07e10f9a77343e1fc3cabf16ea53b2b03866bfc5764ff40ac32752685dceddbb"
+            }
+          ]
+        },
+        {
+          "name": "PrimateAI-3D",
+          "edition": null,
+          "role": "annotation input",
+          "use": "Used existing annotation scores to weight rare variants in gene burdens.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 58,
+              "section": "Methods / Rare variant PRS calculation",
+              "paragraph_sha256": "07e10f9a77343e1fc3cabf16ea53b2b03866bfc5764ff40ac32752685dceddbb"
+            }
+          ]
+        },
+        {
+          "name": "LOFTEE",
+          "edition": null,
+          "role": "direct",
+          "use": "Generated gene groups with the LoF transcript effect estimator. High-confidence LoF calls defined the LoF class; low-confidence calls entered the missense class.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 59,
+              "section": "Methods / UKB data analysis",
+              "paragraph_sha256": "06aaa7ea7d4763a8086f2965ee5ffd73daa24a4b86e7a873f38cd0fc0aa6996c"
+            }
+          ]
+        },
+        {
+          "name": "PheWAS R package",
+          "edition": null,
+          "role": "direct",
+          "use": "Mapped ICD-10 diagnoses to phecodes for binary phenotype definitions.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 60,
+              "section": "Methods / UKB data analysis",
+              "paragraph_sha256": "92b821a0cef0e35c9d691ae2ad67bf465bc886fc7aa3c98bb745226853f48de0"
+            }
+          ]
+        }
+      ]
+    },
+    "P154": {
+      "doi": "10.1038/s41588-024-01919-z",
+      "xml_sha256": "fc8f4f7a20372c8d7efbb1645cda3008e9a3472b0768fcae0105772b0472351d",
+      "methods": [
+        {
+          "name": "DeepRVAT",
+          "edition": "1.0",
+          "role": "direct",
+          "use": "Trained multiphenotype models and used the ensemble to compute individual gene impairment scores.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 30,
+              "section": "Methods / DeepRVAT model / Model and applications",
+              "paragraph_sha256": "a7c2aee5fe24f69ca4ac749e2f651e86a41ca85db2a615d8e22f79707f5c845f"
+            },
+            {
+              "paragraph": 59,
+              "section": "Methods / DeepRVAT training and association testing on UKBB data / Training and gene impairment scoring",
+              "paragraph_sha256": "9cde88b5dee6519e42d3bf76ff8203bf930036e7516c057a447db363594018b8"
+            }
+          ]
+        },
+        {
+          "name": "PyTorch",
+          "edition": "1.13.1",
+          "role": "direct",
+          "use": "Implemented the neural models used for training.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 36,
+              "section": "Methods / DeepRVAT model / Hyperparameters and software",
+              "paragraph_sha256": "00d5d878389d4b73c2028bb96d45b613e7fc2f69b3123da8b38383b8bf2ef24a"
+            }
+          ]
+        },
+        {
+          "name": "PyTorch-Lightning",
+          "edition": "1.5.10",
+          "role": "direct",
+          "use": "Provided the training framework for those neural models.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 36,
+              "section": "Methods / DeepRVAT model / Hyperparameters and software",
+              "paragraph_sha256": "00d5d878389d4b73c2028bb96d45b613e7fc2f69b3123da8b38383b8bf2ef24a"
+            }
+          ]
+        },
+        {
+          "name": "Python",
+          "edition": "3.8",
+          "role": "analysis environment",
+          "use": "The Reporting Summary identifies Python 3.8 as an analysis language.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 36,
+              "section": "Methods / DeepRVAT model / Hyperparameters and software",
+              "paragraph_sha256": "00d5d878389d4b73c2028bb96d45b613e7fc2f69b3123da8b38383b8bf2ef24a"
+            },
+            {
+              "paragraph": 74,
+              "section": "Methods / Reporting summary",
+              "paragraph_sha256": "2c39e203db2b3ea5b8e9d3b536f99e007414a33bf948a682824c9bd553d01c85"
+            }
+          ]
+        },
+        {
+          "name": "bgen",
+          "edition": "1.6.1",
+          "role": "direct",
+          "use": "Wrote per-gene scores as BGEN pseudovariants with probabilities yielding a dosage of twice the impairment score.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 38,
+              "section": "Methods / DeepRVAT model / Integration into single-marker association testing frameworks",
+              "paragraph_sha256": "ac5a7c2785a9613fc0340b9d9142e6b42c67c98dd12c253fe99207548d44eed5"
+            }
+          ]
+        },
+        {
+          "name": "SEAK",
+          "edition": "0.4.3",
+          "role": "direct",
+          "use": "Ran burden and kernel tests and DeepRVAT association tests; conditional models included independent nearby variants.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 39,
+              "section": "Methods / Alternative RVAT methods / Burden tests and SKAT",
+              "paragraph_sha256": "e0437d717c99ce7400dd6ae5e32cf6caabb4aa47ec5d14b78afc80f9d6f0c7f6"
+            },
+            {
+              "paragraph": 41,
+              "section": "Methods / Alternative RVAT methods / Method by Monti et al.",
+              "paragraph_sha256": "657c0f625d38cfdb535d8dfae14a00b756d267225477f8fe51814476f943d2aa"
+            },
+            {
+              "paragraph": 60,
+              "section": "Methods / DeepRVAT training and association testing on UKBB data / Association testing",
+              "paragraph_sha256": "ac2f33a4139894ee64b34b6c60cdc97eede9f708d244ca7e729d687bedf76a1c"
+            },
+            {
+              "paragraph": 62,
+              "section": "Methods / Conditional association tests",
+              "paragraph_sha256": "29d1da98b0d48535523d0e00a700af6c14bdc43bd26187926c42daf1c575959f"
+            }
+          ]
+        },
+        {
+          "name": "SKAT",
+          "edition": null,
+          "role": "implemented test",
+          "use": "Computed the SKAT statistic via SEAK and, in the separate benchmark, REGENIE.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 39,
+              "section": "Methods / Alternative RVAT methods / Burden tests and SKAT",
+              "paragraph_sha256": "e0437d717c99ce7400dd6ae5e32cf6caabb4aa47ec5d14b78afc80f9d6f0c7f6"
+            },
+            {
+              "paragraph": 42,
+              "section": "Methods / Alternative RVAT methods / REGENIE",
+              "paragraph_sha256": "7a4783e4374a7317357c240b00bec143ac366f9e4fc89577b610d64523b5a773"
+            }
+          ]
+        },
+        {
+          "name": "Monti et al. kernel test",
+          "edition": null,
+          "role": "implemented comparator",
+          "use": "The authors ran an annotation-weighted kernel comparator using SEAK.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 41,
+              "section": "Methods / Alternative RVAT methods / Method by Monti et al.",
+              "paragraph_sha256": "657c0f625d38cfdb535d8dfae14a00b756d267225477f8fe51814476f943d2aa"
+            }
+          ]
+        },
+        {
+          "name": "STAAR",
+          "edition": "0.9.6",
+          "role": "direct",
+          "use": "Applied the STAAR software to five variant groups using PHRED-scaled annotations.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 40,
+              "section": "Methods / Alternative RVAT methods / STAAR",
+              "paragraph_sha256": "4f928fa8ee557d339fc9b2b6d1f0a19e93004aa7daab88eedbbc9d9240159f4b"
+            }
+          ]
+        },
+        {
+          "name": "REGENIE",
+          "edition": "3.4.1",
+          "role": "direct",
+          "use": "Ran gene-level association tests on pseudovariants and the benchmark burden/SKAT analyses. The Reporting Summary abbreviates this release as 3.4.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 42,
+              "section": "Methods / Alternative RVAT methods / REGENIE",
+              "paragraph_sha256": "7a4783e4374a7317357c240b00bec143ac366f9e4fc89577b610d64523b5a773"
+            },
+            {
+              "paragraph": 60,
+              "section": "Methods / DeepRVAT training and association testing on UKBB data / Association testing",
+              "paragraph_sha256": "ac2f33a4139894ee64b34b6c60cdc97eede9f708d244ca7e729d687bedf76a1c"
+            },
+            {
+              "paragraph": 62,
+              "section": "Methods / Conditional association tests",
+              "paragraph_sha256": "29d1da98b0d48535523d0e00a700af6c14bdc43bd26187926c42daf1c575959f"
+            }
+          ]
+        },
+        {
+          "name": "BCFtools",
+          "edition": "1.10.2",
+          "role": "direct",
+          "use": "Applied quality filters during UK Biobank exome preprocessing.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 46,
+              "section": "Methods / UKBB WES data / Variant data and quality control (QC)",
+              "paragraph_sha256": "b709d6ff804573a676fe58ab7cfb6936d42bce2f8b007c3c9e0b501a500a5fb3"
+            }
+          ]
+        },
+        {
+          "name": "SAMtools",
+          "edition": "1.9",
+          "role": "direct; supplement",
+          "use": "The Reporting Summary identifies SAMtools in the custom exome preprocessing pipeline. Its exact subcommand is unspecified.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 46,
+              "section": "Methods / UKBB WES data / Variant data and quality control (QC)",
+              "paragraph_sha256": "b709d6ff804573a676fe58ab7cfb6936d42bce2f8b007c3c9e0b501a500a5fb3"
+            }
+          ]
+        },
+        {
+          "name": "HDF5",
+          "edition": "1.10.6",
+          "role": "file format",
+          "use": "Stored the custom sparse genotype representation. The text does not identify an HDF5 reader or writer library.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 47,
+              "section": "Methods / UKBB WES data / Custom sparse genotype data format",
+              "paragraph_sha256": "b221508518fee153cc14e7785e74bdaaa78be107e7921a1e3165b712fb60ea85"
+            }
+          ]
+        },
+        {
+          "name": "GENCODE",
+          "edition": "38",
+          "role": "reference data",
+          "use": "Assigned variants within 300 base pairs of exons in selected protein-coding Ensembl/HAVANA genes.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 49,
+              "section": "Methods / UKBB WES data / Variant-to-gene assignments",
+              "paragraph_sha256": "7090b7b50e30ff0f2e0d4016fa7966f16e45b594ceff7935336db17df2ec7f85"
+            }
+          ]
+        },
+        {
+          "name": "gnomAD",
+          "edition": "3.0",
+          "role": "reference data",
+          "use": "Used population allele frequencies together with UK Biobank frequencies.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 51,
+              "section": "Methods / Variant annotations / MAF",
+              "paragraph_sha256": "42d1c604f9ec7f1dce4ce29e547f225ee2a41dd4096e29b159acfd1114bcfb39"
+            }
+          ]
+        },
+        {
+          "name": "Ensembl VEP",
+          "edition": "109",
+          "role": "direct",
+          "use": "Obtained variant consequence and functional annotation data via VEP. Source and edition are identified in Table S3 and the Reporting Summary.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 39,
+              "section": "Methods / Alternative RVAT methods / Burden tests and SKAT",
+              "paragraph_sha256": "e0437d717c99ce7400dd6ae5e32cf6caabb4aa47ec5d14b78afc80f9d6f0c7f6"
+            },
+            {
+              "paragraph": 50,
+              "section": "Methods / Variant annotations",
+              "paragraph_sha256": "fbbc0116476e595ba4cd22fd49c46f2997212fd4143c255dabec9efb4e97ecea"
+            }
+          ]
+        },
+        {
+          "name": "DeepSEA",
+          "edition": null,
+          "role": "model run",
+          "use": "Obtained 919 predictions by running the DeepSEA model through kipoi-veff2, then retained six principal components.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 52,
+              "section": "Methods / Variant annotations / DeepSEA",
+              "paragraph_sha256": "3de84ad6547dbf8ccfd425128514734f897805787dec04ac2c931198bc4e6564"
+            }
+          ]
+        },
+        {
+          "name": "kipoi-veff2",
+          "edition": null,
+          "role": "direct; supplement",
+          "use": "Ran the DeepSEA variant-effect prediction; the Reporting Summary and Table S3 rows 4–9 name the runner.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 52,
+              "section": "Methods / Variant annotations / DeepSEA",
+              "paragraph_sha256": "3de84ad6547dbf8ccfd425128514734f897805787dec04ac2c931198bc4e6564"
+            }
+          ]
+        },
+        {
+          "name": "DeepRiPe",
+          "edition": null,
+          "role": "model run",
+          "use": "Predicted variant effects on binding of six RNA-binding proteins; the Reporting Summary identifies the authors' code.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 55,
+              "section": "Methods / Variant annotations / DeepRiPe",
+              "paragraph_sha256": "e54b5c9446a987fa70158cdfc9bae066ea6f2632f8ee53303503134971f66e5c"
+            }
+          ]
+        },
+        {
+          "name": "SpliceAI",
+          "edition": null,
+          "role": "annotation input",
+          "use": "Took the maximum of four supplied delta scores. Table S3 lists VEP 109, whereas the Reporting Summary excludes SpliceAI from its general VEP attribution.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 53,
+              "section": "Methods / Variant annotations / SpliceAI",
+              "paragraph_sha256": "503b57b799a1a3b208a202c963ef278a0b1ac8797a05be9901430456ee9e0069"
+            }
+          ]
+        },
+        {
+          "name": "AbSplice DNA",
+          "edition": null,
+          "role": "annotation input",
+          "use": "Used released Zenodo scores and took the maximum predicted effect across tissues.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 54,
+              "section": "Methods / Variant annotations / AbSplice",
+              "paragraph_sha256": "258d4e0ba142c29baa08e83ad8c9d189c09a9c6782978356d02371c17112f73f"
+            }
+          ]
+        },
+        {
+          "name": "CADD",
+          "edition": null,
+          "role": "annotation input",
+          "use": "Used CADD annotations supplied via VEP, including a PHRED-scaled threshold.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 50,
+              "section": "Methods / Variant annotations",
+              "paragraph_sha256": "fbbc0116476e595ba4cd22fd49c46f2997212fd4143c255dabec9efb4e97ecea"
+            },
+            {
+              "paragraph": 56,
+              "section": "Methods / Variant annotations / MAF thresholds",
+              "paragraph_sha256": "a4da4a47dd384990290f0e0231ceb93c1ca8892a678edc68c9aaf810d1da0cd9"
+            }
+          ]
+        },
+        {
+          "name": "Condel",
+          "edition": null,
+          "role": "annotation input",
+          "use": "Used VEP's Condel protein-effect score.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 50,
+              "section": "Methods / Variant annotations",
+              "paragraph_sha256": "fbbc0116476e595ba4cd22fd49c46f2997212fd4143c255dabec9efb4e97ecea"
+            }
+          ]
+        },
+        {
+          "name": "SIFT",
+          "edition": null,
+          "role": "annotation input",
+          "use": "Used VEP's SIFT score, including classification for the STAAR benchmark.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 40,
+              "section": "Methods / Alternative RVAT methods / STAAR",
+              "paragraph_sha256": "4f928fa8ee557d339fc9b2b6d1f0a19e93004aa7daab88eedbbc9d9240159f4b"
+            },
+            {
+              "paragraph": 50,
+              "section": "Methods / Variant annotations",
+              "paragraph_sha256": "fbbc0116476e595ba4cd22fd49c46f2997212fd4143c255dabec9efb4e97ecea"
+            },
+            {
+              "paragraph": 66,
+              "section": "Methods / Phenotype prediction using DeepRVAT and alternative rare variant scores / Burden and gene impairment scores",
+              "paragraph_sha256": "0f7279091db212f4b56633bed135b5946aee9696ad61cad2cea76dfb1e1827ad"
+            }
+          ]
+        },
+        {
+          "name": "PolyPhen-2",
+          "edition": null,
+          "role": "annotation input",
+          "use": "Used VEP's PolyPhen-2 score; combined it with SIFT to define disruptive missense variants.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 40,
+              "section": "Methods / Alternative RVAT methods / STAAR",
+              "paragraph_sha256": "4f928fa8ee557d339fc9b2b6d1f0a19e93004aa7daab88eedbbc9d9240159f4b"
+            },
+            {
+              "paragraph": 50,
+              "section": "Methods / Variant annotations",
+              "paragraph_sha256": "fbbc0116476e595ba4cd22fd49c46f2997212fd4143c255dabec9efb4e97ecea"
+            }
+          ]
+        },
+        {
+          "name": "PrimateAI",
+          "edition": null,
+          "role": "annotation input",
+          "use": "Used the original PrimateAI score via VEP. P141 instead uses PrimateAI-3D annotation weights.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 50,
+              "section": "Methods / Variant annotations",
+              "paragraph_sha256": "fbbc0116476e595ba4cd22fd49c46f2997212fd4143c255dabec9efb4e97ecea"
+            }
+          ]
+        },
+        {
+          "name": "AlphaMissense",
+          "edition": null,
+          "role": "annotation input",
+          "use": "Used precomputed variant scores specified in Table S3.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 50,
+              "section": "Methods / Variant annotations",
+              "paragraph_sha256": "fbbc0116476e595ba4cd22fd49c46f2997212fd4143c255dabec9efb4e97ecea"
+            }
+          ]
+        },
+        {
+          "name": "PLINK",
+          "edition": "1.9",
+          "role": "direct",
+          "use": "Clumped GWAS summary statistics to select independent common variants for conditional tests.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 62,
+              "section": "Methods / Conditional association tests",
+              "paragraph_sha256": "29d1da98b0d48535523d0e00a700af6c14bdc43bd26187926c42daf1c575959f"
+            }
+          ]
+        },
+        {
+          "name": "Polygenic Score Catalog",
+          "edition": null,
+          "role": "reference data",
+          "use": "Obtained published common-variant PRS weights.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 64,
+              "section": "Methods / Phenotype prediction using DeepRVAT and alternative rare variant scores / PRS computation",
+              "paragraph_sha256": "a70636927bef855299696a79e11e100a0adeaff4a351f55f1cc91ba9c98ec24f"
+            }
+          ]
+        },
+        {
+          "name": "R stats",
+          "edition": "R 4.2.0",
+          "role": "direct",
+          "use": "Used stats::lm for linear prediction and stats::glm with binomial() for logistic prediction. No separate stats version was given.",
+          "paragraph_anchors": [
+            {
+              "paragraph": 71,
+              "section": "Methods / Phenotype prediction using DeepRVAT and alternative rare variant scores / Model fitting",
+              "paragraph_sha256": "33fbae59d8cbda287e01890a474ac9756362efbf6138864512750bfc7ad5caf8"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "named_package_census": {
+    "PheWAS R package": {
+      "P019": {
+        "disposition": "study term or format only",
+        "matching_paragraphs": [
+          2,
+          23,
+          24,
+          25,
+          26,
+          29,
+          30,
+          53,
+          60,
+          63,
+          65
+        ]
+      },
+      "P074": {
+        "disposition": "study term or format only",
+        "matching_paragraphs": [
+          10,
+          52
+        ]
+      },
+      "P090": {
+        "disposition": "named software or annotation use",
+        "matching_paragraphs": [
+          17,
+          41
+        ],
+        "primary_anchor": {
+          "paragraph": 41,
+          "section": "Methods / Phenome-wide association study",
+          "paragraph_sha256": "bcd60bdf5e4bdacf61ec2cb9415a5c8bd80cd014cd753ad0628544cee492e132"
+        }
+      },
+      "P105": {
+        "disposition": "study term or format only",
+        "matching_paragraphs": [
+          16
+        ]
+      },
+      "P106": {
+        "disposition": "study term or format only",
+        "matching_paragraphs": [
+          21
+        ]
+      },
+      "P125": {
+        "disposition": "study term or format only",
+        "matching_paragraphs": [
+          10,
+          28
+        ]
+      },
+      "P131": {
+        "disposition": "study term or format only",
+        "matching_paragraphs": [
+          12,
+          13,
+          39
+        ]
+      },
+      "P141": {
+        "disposition": "named software or annotation use",
+        "matching_paragraphs": [
+          60
+        ],
+        "primary_anchor": {
+          "paragraph": 60,
+          "section": "Methods / UKB data analysis",
+          "paragraph_sha256": "92b821a0cef0e35c9d691ae2ad67bf465bc886fc7aa3c98bb745226853f48de0"
+        }
+      },
+      "P147": {
+        "disposition": "named software or annotation use",
+        "matching_paragraphs": [
+          26
+        ],
+        "primary_anchor": {
+          "paragraph": 26,
+          "section": "Results / Applications to eMERGE",
+          "paragraph_sha256": "95616210c9c446089663307fd1786f7f756f8653f8517d96dec035e7a011cf19"
+        }
+      },
+      "P150": {
+        "disposition": "study term or format only",
+        "matching_paragraphs": [
+          5,
+          7,
+          27,
+          29,
+          37,
+          41,
+          66,
+          67
+        ]
+      },
+      "P154": {
+        "disposition": "study term or format only",
+        "matching_paragraphs": [
+          9,
+          27
+        ]
+      },
+      "P162": {
+        "disposition": "study term or format only",
+        "matching_paragraphs": [
+          20,
+          26,
+          44
+        ]
+      },
+      "P175": {
+        "disposition": "study term or format only",
+        "matching_paragraphs": [
+          15,
+          19,
+          26,
+          27,
+          34,
+          38,
+          42,
+          43,
+          44
+        ]
+      },
+      "P186": {
+        "disposition": "study term or format only",
+        "matching_paragraphs": [
+          17,
+          19
+        ]
+      },
+      "P200": {
+        "disposition": "study term or format only",
+        "matching_paragraphs": [
+          17
+        ]
+      },
+      "P211": {
+        "disposition": "study term or format only",
+        "matching_paragraphs": [
+          9,
+          10,
+          20,
+          21
+        ]
+      },
+      "P235": {
+        "disposition": "named software or annotation use",
+        "matching_paragraphs": [
+          13,
+          14,
+          36,
+          44,
+          49
+        ],
+        "primary_anchor": {
+          "paragraph": 14,
+          "section": "Material and methods / MUC5AC and MUC5B phenome-wide association studies (PheWASs) in All of Us",
+          "paragraph_sha256": "bd32222aca3e26cabf8f24fea875743de2d611f9513c05e980aaaf9d2029164f"
+        }
+      },
+      "P240": {
+        "disposition": "study term or format only",
+        "matching_paragraphs": [
+          3,
+          4,
+          14,
+          15,
+          26,
+          27
+        ]
+      },
+      "P246": {
+        "disposition": "study term or format only",
+        "matching_paragraphs": [
+          10,
+          30
+        ]
+      },
+      "P247": {
+        "disposition": "study term or format only",
+        "matching_paragraphs": [
+          34
+        ]
+      },
+      "P250": {
+        "disposition": "study term or format only",
+        "matching_paragraphs": [
+          4,
+          5,
+          17,
+          18,
+          19,
+          21,
+          23,
+          27,
+          49,
+          62,
+          68,
+          78,
+          84
+        ]
+      }
+    },
+    "LOFTEE": {
+      "P023": {
+        "disposition": "named software or annotation use",
+        "matching_paragraphs": [
+          76
+        ],
+        "primary_anchor": {
+          "paragraph": 76,
+          "section": "Methods / LoF burden test in the All of Us cohort",
+          "paragraph_sha256": "22b33de5ba8b157ac4f1ef0516757f59c092ba060919731b55f789a576061129"
+        }
+      },
+      "P106": {
+        "disposition": "named software or annotation use",
+        "matching_paragraphs": [
+          45
+        ],
+        "primary_anchor": {
+          "paragraph": 45,
+          "section": "Methods / UKB and All of Us WES data meta-analysis",
+          "paragraph_sha256": "b38aabf74f08ce845051607a37b34c62df6b755caee71cbede0db43092f71016"
+        }
+      },
+      "P141": {
+        "disposition": "named software or annotation use",
+        "matching_paragraphs": [
+          59
+        ],
+        "primary_anchor": {
+          "paragraph": 59,
+          "section": "Methods / UKB data analysis",
+          "paragraph_sha256": "06aaa7ea7d4763a8086f2965ee5ffd73daa24a4b86e7a873f38cd0fc0aa6996c"
+        }
+      },
+      "P142": {
+        "disposition": "named software or annotation use",
+        "matching_paragraphs": [
+          34
+        ],
+        "primary_anchor": {
+          "paragraph": 34,
+          "section": "Methods / Association analyses",
+          "paragraph_sha256": "7359ed1375892505d630819a5bbf6d84d3acfbe379bbc31dd8ccdb7201bc0802"
+        }
+      },
+      "P159": {
+        "disposition": "named software or annotation use",
+        "matching_paragraphs": [
+          35
+        ],
+        "primary_anchor": {
+          "paragraph": 35,
+          "section": "Methods / Variant filtering and annotation / Variant annotation",
+          "paragraph_sha256": "1bbc32e462f006981cf64996c746cc4e35264c62f30de950ec700ed95d79f0b5"
+        }
+      },
+      "P194": {
+        "disposition": "named software or annotation use",
+        "matching_paragraphs": [
+          10
+        ],
+        "matching_list_items": [
+          {
+            "xml_id": "p0065",
+            "list_paragraph_ordinal": 1,
+            "xpath": ".//body//list-item/p[@id='p0065']",
+            "section": "Methods / Variant consequence categories",
+            "paragraph_sha256": "3f237326a2c68287117eba09a2c2e5bd11506b04e313164b4279ee7c98eb25fd"
+          },
+          {
+            "xml_id": "p0070",
+            "list_paragraph_ordinal": 2,
+            "xpath": ".//body//list-item/p[@id='p0070']",
+            "section": "Methods / Variant consequence categories",
+            "paragraph_sha256": "cb6d793eb7600ac4d9d3d7eab4ecbfb8b4d6adb8adaadba8a6ac541c7c7cabcd"
+          },
+          {
+            "xml_id": "p0085",
+            "list_paragraph_ordinal": 5,
+            "xpath": ".//body//list-item/p[@id='p0085']",
+            "section": "Methods / Variant consequence categories",
+            "paragraph_sha256": "35bfc12deb2d492ffa2a0a8a45dc3bbcfcc4f6c91103c091660d3c0a5758144c"
+          }
+        ],
+        "primary_anchor": {
+          "paragraph": 10,
+          "section": "Methods / Variant consequence annotation",
+          "paragraph_sha256": "4dd2fea53a74ce8159b72f6ca742e9e59dfccc3bf76d5276e1cee4aa3f053f35"
+        }
+      },
+      "P204": {
+        "disposition": "named software or annotation use",
+        "matching_paragraphs": [
+          33
+        ],
+        "primary_anchor": {
+          "paragraph": 33,
+          "section": "Material and methods / Preparation of UKB data / Whole-exome sequencing data",
+          "paragraph_sha256": "a1caeaf182d001dfaa1b30f60d2658b5480b530a2ee7a399ea2ccf33b4efe5a0"
+        }
+      },
+      "P210": {
+        "disposition": "named software or annotation use",
+        "matching_paragraphs": [
+          18
+        ],
+        "matching_list_items": [
+          {
+            "xml_id": "p0120",
+            "list_paragraph_ordinal": 5,
+            "xpath": ".//body//list-item/p[@id='p0120']",
+            "section": "Methods / Variant annotation",
+            "paragraph_sha256": "ebc578f12cb0f7b743e7db5fbc3d42478e10db1eb02d12f5ac0e7b72a0f678a0"
+          }
+        ],
+        "primary_anchor": {
+          "paragraph": 18,
+          "section": "Methods / Variant annotation",
+          "paragraph_sha256": "f98490f9d82ada57e55183590446194de62f14d04a82ea48b6fddcc434b109b0"
+        }
+      },
+      "P220": {
+        "disposition": "named software or annotation use",
+        "matching_paragraphs": [
+          14,
+          58
+        ],
+        "matching_list_items": [
+          {
+            "xml_id": "p0150",
+            "list_paragraph_ordinal": 14,
+            "xpath": ".//body//list-item/p[@id='p0150']",
+            "section": "Material and methods / Variant consequence annotation / Variant consequence categories",
+            "paragraph_sha256": "d47d8736be7733fc64f8103806399b4195f583a545fa6bb7c9f0e4642a315a90"
+          },
+          {
+            "xml_id": "p0155",
+            "list_paragraph_ordinal": 15,
+            "xpath": ".//body//list-item/p[@id='p0155']",
+            "section": "Material and methods / Variant consequence annotation / Variant consequence categories",
+            "paragraph_sha256": "0e29fb817f6163a58e09143a8be7ae27e173b8928d2722a3e53a0e9059f22cd3"
+          },
+          {
+            "xml_id": "p0170",
+            "list_paragraph_ordinal": 18,
+            "xpath": ".//body//list-item/p[@id='p0170']",
+            "section": "Material and methods / Variant consequence annotation / Variant consequence categories",
+            "paragraph_sha256": "59de654615705ebe348d1e23083b5843d90406f29d82b2d09d994cd959f93d4e"
+          }
+        ],
+        "primary_anchor": {
+          "paragraph": 14,
+          "section": "Material and methods / Variant consequence annotation",
+          "paragraph_sha256": "3559c0474d7a63fd54a28fa3004e5a9aa7df69074de24d73aea2b73164db61de"
+        }
+      }
+    },
+    "bgen writer": {
+      "P106": {
+        "disposition": "study term or format only",
+        "matching_paragraphs": [
+          44
+        ]
+      },
+      "P136": {
+        "disposition": "study term or format only",
+        "matching_paragraphs": [
+          31
+        ]
+      },
+      "P154": {
+        "disposition": "named software or annotation use",
+        "matching_paragraphs": [
+          38
+        ],
+        "primary_anchor": {
+          "paragraph": 38,
+          "section": "Methods / DeepRVAT model / Integration into single-marker association testing frameworks",
+          "paragraph_sha256": "ac5a7c2785a9613fc0340b9d9142e6b42c67c98dd12c253fe99207548d44eed5"
+        }
+      },
+      "P191": {
+        "disposition": "study term or format only",
+        "matching_paragraphs": [
+          16
+        ]
+      }
+    }
+  },
+  "supplementary_sources": {
+    "P141_reporting": {
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13553284.1/41588_2026_2705_MOESM2_ESM.pdf",
+      "sha256": "7c5cd97ac7dd4f05dda6ddfc83387e4e608f7de21b9567a131410b508ea371c4",
+      "pdf_page": 1,
+      "anchors": [
+        "SAIGE-GENE+"
+      ],
+      "restore_reference": "gs://fhs-data/joehanes/omicsmatic/references/deeprvat/p141-p154-studies-v1/41588_2026_2705_MOESM2_ESM.pdf#1796484208317546"
+    },
+    "P141_note_2": {
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13553284.1/41588_2026_2705_MOESM1_ESM.pdf",
+      "sha256": "f0fce73b1e31cb7b3d38d60a7467061189258d8ad47cebd8a49e0d5f01326fd0",
+      "pdf_page": 4,
+      "anchors": [
+        "PrimateAI-3D",
+        "annotation scores as weights",
+        "ensemble of 30 models"
+      ]
+    },
+    "P154_reporting": {
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11525182.1/41588_2024_1919_MOESM2_ESM.pdf",
+      "sha256": "42009abff326844c9d7e6653929d90ece08ce7e1e299c2f79aa8c6f9ad14e2e9",
+      "pdf_page": 1,
+      "anchors": [
+        "DeepRVAT(v1.0)",
+        "python (3.8)",
+        "samtools (1.9)",
+        "bgen package (v1.6.1)",
+        "Kipoi-veff2",
+        "VEP v109"
+      ],
+      "restore_reference": "gs://fhs-data/joehanes/omicsmatic/references/deeprvat/p141-p154-studies-v1/41588_2024_1919_MOESM2_ESM.pdf#1796484295036717"
+    },
+    "P154_table_S3": {
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11525182.1/41588_2024_1919_MOESM4_ESM.xlsx",
+      "sha256": "9d788fe7a1b88001d3acd6db689bff876d8c94bb09124f81855e2bd36818b0c1",
+      "excel_sheet": "Table S3 | Annotations",
+      "annotation_and_source_columns": {
+        "A2:C2": [
+          "MAF",
+          "UKBB/gnomAD release 3.0 (non-Finnish European population)"
+        ],
+        "A3:C3": [
+          "CADD (RAW)",
+          "VEP 109"
+        ],
+        "A4:C4": [
+          "DeepSEA PC1",
+          "kipoi-veff2"
+        ],
+        "A5:C5": [
+          "DeepSEA PC2",
+          "kipoi-veff2"
+        ],
+        "A6:C6": [
+          "DeepSEA PC3",
+          "kipoi-veff2"
+        ],
+        "A7:C7": [
+          "DeepSEA PC4",
+          "kipoi-veff2"
+        ],
+        "A8:C8": [
+          "DeepSEA PC5",
+          "kipoi-veff2"
+        ],
+        "A9:C9": [
+          "DeepSEA PC6",
+          "kipoi-veff2"
+        ],
+        "A10:C10": [
+          "DeepRiPe",
+          "GitHub"
+        ],
+        "A11:C11": [
+          "Condel",
+          "VEP 109"
+        ],
+        "A12:C12": [
+          "Missense",
+          "VEP 109"
+        ],
+        "A13:C13": [
+          "PolyPhen2 score",
+          "VEP 109"
+        ],
+        "A14:C14": [
+          "Protein altering",
+          "VEP 109"
+        ],
+        "A15:C15": [
+          "PrimateAI",
+          "VEP 109"
+        ],
+        "A16:C16": [
+          "AbSplice DNA",
+          "Zenodo"
+        ],
+        "A17:C17": [
+          "SpliceAI score",
+          "VEP 109"
+        ],
+        "A18:C18": [
+          "AlphaMissense",
+          "Precomputed scores"
+        ],
+        "A19:C19": [
+          "SIFT score",
+          "VEP 109"
+        ],
+        "A20:C20": [
+          "Protein altering",
+          "VEP 109"
+        ],
+        "A21:C21": [
+          "Frameshift",
+          "VEP 109"
+        ],
+        "A22:C22": [
+          "Splice acceptor",
+          "VEP 109"
+        ],
+        "A23:C23": [
+          "Splice donor",
+          "VEP 109"
+        ],
+        "A24:C24": [
+          "Start lost",
+          "VEP 109"
+        ],
+        "A25:C25": [
+          "Stop gained",
+          "VEP 109"
+        ],
+        "A26:C26": [
+          "Stop lost",
+          "VEP 109"
+        ],
+        "A27:C27": [
+          "Splice region",
+          "VEP 109"
+        ],
+        "A28:C28": [
+          "Inframe deletion",
+          "VEP 109"
+        ],
+        "A29:C29": [
+          "Inframe insertion",
+          "VEP 109"
+        ]
+      }
+    }
+  }
+}

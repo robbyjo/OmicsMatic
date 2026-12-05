@@ -40926,6 +40926,30 @@
           "author_runtime_executed": false,
           "whole_paper_reproduced": false
         }
+      },
+      {
+        "tool_id": "phewas-r",
+        "tool": "PheWAS R package",
+        "evidence_paragraph_sha256": "bcd60bdf5e4bdacf61ec2cb9415a5c8bd80cd014cd753ad0628544cee492e132",
+        "analysis_role": "Phenotype code mapping and phenome-wide association analysis",
+        "use_summary": "The authors tested polygenic-score associations across UK Biobank phenotypes with PheWAS in R 4.0.3. They mapped diagnosis codes to phecodes and used covariate-adjusted logistic regression.",
+        "implementation_scope_note": "Paper-specific PheWAS R package operations remain pending.",
+        "evidence_paragraph_index": 41,
+        "evidence_section": "Methods / Phenome-wide association study",
+        "matched_text": "PheWAS R package",
+        "version_reported_near_name": "2018-03-12",
+        "source_role_qualification": {
+          "record": "docs/literature/deeprvat/RELATED-SOURCE-ROLES.json",
+          "attribution": "primary article",
+          "disposition": "direct"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null,
+        "evidence_source_kind": "primary-jats",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631752/ (article body paragraph 41)",
+        "usage_context": "published-human-genetics-method",
+        "version_reported": "2018-03-12"
       }
     ],
     "status": "extracted",
@@ -62520,7 +62544,9 @@
         "source_role_qualification": {
           "record": "docs/literature/deeprvat/SOURCE-ROLES.json",
           "attribution": "study methods"
-        }
+        },
+        "current_implementation_qualification": "docs/literature/deeprvat/NATIVE-COMPARISON.json",
+        "current_source_role_qualification": "docs/literature/deeprvat/RELATED-SOURCE-ROLES.json"
       },
       {
         "tool_id": "prscs",
@@ -62690,6 +62716,78 @@
           "whole_paper_reproduced": false
         },
         "supporting_evidence": []
+      },
+      {
+        "tool_id": "rareeffect",
+        "tool": "RareEffect",
+        "evidence_paragraph_sha256": "58ae040d127ad5cca6e89f39f66d9d8d55c39154d3616b8ba03e9ac38cc682b2",
+        "analysis_role": "Estimate gene-level heritability and rare-variant effects for risk prediction",
+        "use_summary": "The authors used RareEffect to estimate gene-level heritability and variant effects by empirical Bayes shrinkage. They assessed signed estimates in UK Biobank exomes and used the estimated effects in rare-variant risk scores.",
+        "implementation_scope_note": "RareEffect is implemented in the authors' SAIGE 1.5.2 R package. Its heritability and empirical Bayes effect estimation require a separate implementation.",
+        "evidence_paragraph_index": 10,
+        "evidence_section": "Results / UKB WES data analysis",
+        "matched_text": "RareEffect",
+        "version_reported_near_name": "SAIGE 1.5.2 (RareEffect implementation)",
+        "source_role_qualification": {
+          "record": "docs/literature/deeprvat/RELATED-SOURCE-ROLES.json",
+          "attribution": "primary article",
+          "disposition": "direct"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null,
+        "evidence_source_kind": "primary-jats",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553284/ (article body paragraph 10)",
+        "usage_context": "published-human-genetics-method",
+        "version_reported": "SAIGE 1.5.2 (RareEffect implementation)"
+      },
+      {
+        "tool_id": "phewas-r",
+        "tool": "PheWAS R package",
+        "evidence_paragraph_sha256": "92b821a0cef0e35c9d691ae2ad67bf465bc886fc7aa3c98bb745226853f48de0",
+        "analysis_role": "Phenotype code mapping and phenome-wide association analysis",
+        "use_summary": "The authors mapped ICD-10 diagnoses to phecodes to define binary phenotypes for the rare-variant study.",
+        "implementation_scope_note": "Paper-specific PheWAS R package operations remain pending.",
+        "evidence_paragraph_index": 60,
+        "evidence_section": "Methods / UKB data analysis",
+        "matched_text": "PheWAS R package",
+        "version_reported_near_name": null,
+        "source_role_qualification": {
+          "record": "docs/literature/deeprvat/RELATED-SOURCE-ROLES.json",
+          "attribution": "primary article",
+          "disposition": "direct"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null,
+        "evidence_source_kind": "primary-jats",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553284/ (article body paragraph 60)",
+        "usage_context": "published-human-genetics-method",
+        "version_reported": null
+      },
+      {
+        "tool_id": "loftee",
+        "tool": "LOFTEE",
+        "evidence_paragraph_sha256": "06aaa7ea7d4763a8086f2965ee5ffd73daa24a4b86e7a873f38cd0fc0aa6996c",
+        "analysis_role": "LOFTEE use in rare-variant analysis",
+        "use_summary": "Generated gene groups with the LoF transcript effect estimator. High-confidence LoF calls defined the LoF class; low-confidence calls entered the missense class.",
+        "implementation_scope_note": "The project has a LOFTEE workflow. The authors’ precise run and downstream phenotype-specific masks were not reconstructed.",
+        "evidence_paragraph_index": 59,
+        "evidence_section": "Methods / UKB data analysis",
+        "matched_text": "LOFTEE",
+        "version_reported_near_name": null,
+        "source_role_qualification": {
+          "record": "docs/literature/deeprvat/RELATED-SOURCE-ROLES.json",
+          "attribution": "primary article",
+          "disposition": "direct"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null,
+        "evidence_source_kind": "primary-jats",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553284/ (article body paragraph 59)",
+        "usage_context": "published-human-genetics-method",
+        "version_reported": null
       }
     ],
     "status": "extracted",
@@ -64592,6 +64690,30 @@
         },
         "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "evidence_selection": "individually-reviewed-complete-named-context-census"
+      },
+      {
+        "tool_id": "phewas-r",
+        "tool": "PheWAS R package",
+        "evidence_paragraph_sha256": "95616210c9c446089663307fd1786f7f756f8653f8517d96dec035e7a011cf19",
+        "analysis_role": "Phenotype code mapping and phenome-wide association analysis",
+        "use_summary": "The authors used the PheWAS R library and PheCode Map 1.2 to generate 1,866 binary phenotypes from eMERGE-III records. The reported 1.2 version identifies the map.",
+        "implementation_scope_note": "Paper-specific PheWAS R package operations remain pending.",
+        "evidence_paragraph_index": 26,
+        "evidence_section": "Results / Applications to eMERGE",
+        "matched_text": "PheWAS R package",
+        "version_reported_near_name": null,
+        "source_role_qualification": {
+          "record": "docs/literature/deeprvat/RELATED-SOURCE-ROLES.json",
+          "attribution": "primary article",
+          "disposition": "direct"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null,
+        "evidence_source_kind": "primary-jats",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597826/ (article body paragraph 26)",
+        "usage_context": "published-human-genetics-method",
+        "version_reported": null
       }
     ],
     "status": "extracted",
@@ -67567,7 +67689,11 @@
         "source_role_qualification": {
           "record": "docs/literature/deeprvat/SOURCE-ROLES.json",
           "attribution": "study methods"
-        }
+        },
+        "current_implementation_qualification": "docs/literature/deeprvat/NATIVE-COMPARISON.json",
+        "current_source_role_qualification": "docs/literature/deeprvat/RELATED-SOURCE-ROLES.json",
+        "version_reported": "1.0",
+        "version_source": "docs/literature/deeprvat/STUDY-METHODS.json"
       },
       {
         "tool_id": "plink",
@@ -67862,6 +67988,144 @@
         "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "evidence_selection": "individually-reviewed-complete-named-context-census",
         "extraction_score": null
+      },
+      {
+        "tool_id": "seak",
+        "tool": "SEAK",
+        "evidence_paragraph_sha256": "ac2f33a4139894ee64b34b6c60cdc97eede9f708d244ca7e729d687bedf76a1c",
+        "analysis_role": "Score tests for gene impairment and comparator variant sets",
+        "use_summary": "The authors used SEAK 0.4.3 to test DeepRVAT gene impairment scores for association. They also used SEAK for conventional burden/SKAT and Monti tests. Their conditional analysis included independently associated variants within 500 kb of the gene boundaries as covariates.",
+        "implementation_scope_note": "SEAK score tests, binary and quantitative nulls and conditional covariates need independent qualification. The alternative DeepRVAT plus REGENIE study configuration used REGENIE 3.4.1.",
+        "evidence_paragraph_index": 60,
+        "evidence_section": "Methods / DeepRVAT training and association testing on UKBB data / Association testing",
+        "matched_text": "SEAK",
+        "version_reported_near_name": "0.4.3",
+        "source_role_qualification": {
+          "record": "docs/literature/deeprvat/RELATED-SOURCE-ROLES.json",
+          "attribution": "primary article",
+          "disposition": "direct"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null,
+        "evidence_source_kind": "primary-jats",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525182/ (article body paragraph 60)",
+        "usage_context": "published-human-genetics-method",
+        "version_reported": "0.4.3"
+      },
+      {
+        "tool_id": "deepripe",
+        "tool": "DeepRiPe",
+        "evidence_paragraph_sha256": "e54b5c9446a987fa70158cdfc9bae066ea6f2632f8ee53303503134971f66e5c",
+        "analysis_role": "Predict RNA-binding protein binding for DeepRVAT annotation",
+        "use_summary": "The authors predicted variant effects on binding of six RNA-binding proteins across three cell lines. Selected DeepRiPe scores contributed to the 34 annotations supplied to DeepRVAT.",
+        "implementation_scope_note": "DeepRiPe binding prediction remains pending. The DeepRVAT scoring operation consumes supplied annotation values.",
+        "evidence_paragraph_index": 55,
+        "evidence_section": "Methods / Variant annotations / DeepRiPe",
+        "matched_text": "DeepRiPe",
+        "version_reported_near_name": null,
+        "source_role_qualification": {
+          "record": "docs/literature/deeprvat/RELATED-SOURCE-ROLES.json",
+          "attribution": "primary article",
+          "disposition": "direct"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null,
+        "evidence_source_kind": "primary-jats",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525182/ (article body paragraph 55)",
+        "usage_context": "published-human-genetics-method",
+        "version_reported": null
+      },
+      {
+        "tool_id": "bgen-python",
+        "tool": "bgen (Python)",
+        "evidence_paragraph_sha256": "ac5a7c2785a9613fc0340b9d9142e6b42c67c98dd12c253fe99207548d44eed5",
+        "analysis_role": "bgen use in rare-variant analysis",
+        "use_summary": "Wrote per-gene scores as BGEN pseudovariants with probabilities yielding a dosage of twice the impairment score.",
+        "implementation_scope_note": "The Python bgen writer remains pending.",
+        "evidence_paragraph_index": 38,
+        "evidence_section": "Methods / DeepRVAT model / Integration into single-marker association testing frameworks",
+        "matched_text": "bgen writer",
+        "version_reported_near_name": "1.6.1",
+        "source_role_qualification": {
+          "record": "docs/literature/deeprvat/RELATED-SOURCE-ROLES.json",
+          "attribution": "primary article",
+          "disposition": "direct"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null,
+        "evidence_source_kind": "primary-jats",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525182/ (article body paragraph 38)",
+        "usage_context": "published-human-genetics-method",
+        "version_reported": "1.6.1"
+      },
+      {
+        "tool_id": "samtools",
+        "tool": "SAMtools",
+        "evidence_paragraph_sha256": "67fd54f480564f1ca78d9e350c0e6c157a5931edf42059195eb5bebf49d96893",
+        "analysis_role": "SAMtools in human exome analysis",
+        "use_summary": "The Reporting Summary identifies SAMtools in the custom exome preprocessing pipeline. Its exact subcommand is unspecified.",
+        "implementation_scope_note": "The paper identifies preprocessing with SAMtools but gives no subcommand.",
+        "evidence_paragraph_index": null,
+        "evidence_section": "Nature Research Reporting Summary, Data analysis (PDF page 1)",
+        "matched_text": "samtools (1.9)",
+        "version_reported_near_name": "1.9",
+        "source_role_qualification": {
+          "record": "docs/literature/deeprvat/RELATED-SOURCE-ROLES.json",
+          "attribution": "supplementary reporting summary",
+          "disposition": "direct"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "verified-reporting-summary-literal",
+        "extraction_score": null,
+        "evidence_source_kind": "primary-reporting-summary",
+        "evidence_locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11525182.1/41588_2024_1919_MOESM2_ESM.pdf#page=1",
+        "usage_context": "published-human-genetics-method",
+        "version_reported": "1.9",
+        "evidence_document_sha256": "42009abff326844c9d7e6653929d90ece08ce7e1e299c2f79aa8c6f9ad14e2e9",
+        "evidence_hash_unit": "literal attestation in the verified PDF",
+        "related_article_context": [
+          {
+            "paragraph": 46,
+            "section": "Methods / UKBB WES data / Variant data and quality control (QC)",
+            "paragraph_sha256": "b709d6ff804573a676fe58ab7cfb6936d42bce2f8b007c3c9e0b501a500a5fb3"
+          }
+        ]
+      },
+      {
+        "tool_id": "kipoi-veff2",
+        "tool": "kipoi-veff2",
+        "evidence_paragraph_sha256": "4cc9bfbbc4a2393c6e01269d82294110153a62b07569baa6149d0739c1ed59ae",
+        "analysis_role": "kipoi-veff2 in human exome analysis",
+        "use_summary": "Ran the DeepSEA variant-effect prediction; the Reporting Summary and Table S3 rows 4–9 name the runner.",
+        "implementation_scope_note": "The paper ran the DeepSEA model with kipoi-veff2. The six principal-component annotations were supplied to DeepRVAT.",
+        "evidence_paragraph_index": null,
+        "evidence_section": "Nature Research Reporting Summary, Data analysis (PDF page 1)",
+        "matched_text": "Kipoi-veff2",
+        "version_reported_near_name": null,
+        "source_role_qualification": {
+          "record": "docs/literature/deeprvat/RELATED-SOURCE-ROLES.json",
+          "attribution": "supplementary reporting summary",
+          "disposition": "direct"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "verified-reporting-summary-literal",
+        "extraction_score": null,
+        "evidence_source_kind": "primary-reporting-summary",
+        "evidence_locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11525182.1/41588_2024_1919_MOESM2_ESM.pdf#page=1",
+        "usage_context": "published-human-genetics-method",
+        "version_reported": null,
+        "evidence_document_sha256": "42009abff326844c9d7e6653929d90ece08ce7e1e299c2f79aa8c6f9ad14e2e9",
+        "evidence_hash_unit": "literal attestation in the verified PDF",
+        "related_article_context": [
+          {
+            "paragraph": 52,
+            "section": "Methods / Variant annotations / DeepSEA",
+            "paragraph_sha256": "3de84ad6547dbf8ccfd425128514734f897805787dec04ac2c931198bc4e6564"
+          }
+        ]
       }
     ],
     "status": "extracted",
@@ -98509,6 +98773,30 @@
         "evidence_paragraph_sha256": "65fd96ce40de72bb72b41fffa2caab799aa30131c5f3c547093d3355b0e8a263",
         "use_summary": "K-mer-based haplotype separation error evaluation.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11344006/ (section: Material and methods / Long-read sequence assembly and QC)"
+      },
+      {
+        "tool_id": "phewas-r",
+        "tool": "PheWAS R package",
+        "evidence_paragraph_sha256": "bd32222aca3e26cabf8f24fea875743de2d611f9513c05e980aaaf9d2029164f",
+        "analysis_role": "Phenotype code mapping and phenome-wide association analysis",
+        "use_summary": "The authors used the PheWAS R package for diagnosis-code mapping and condition-level genetic association. They applied aggregate.fun to duplicate EHR entries.",
+        "implementation_scope_note": "Paper-specific PheWAS R package operations remain pending.",
+        "evidence_paragraph_index": 14,
+        "evidence_section": "Material and methods / MUC5AC and MUC5B phenome-wide association studies (PheWASs) in All of Us",
+        "matched_text": "PheWAS R package",
+        "version_reported_near_name": null,
+        "source_role_qualification": {
+          "record": "docs/literature/deeprvat/RELATED-SOURCE-ROLES.json",
+          "attribution": "primary article",
+          "disposition": "direct"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null,
+        "evidence_source_kind": "primary-jats",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11344006/ (article body paragraph 14)",
+        "usage_context": "published-human-genetics-method",
+        "version_reported": null
       }
     ],
     "status": "extracted",
@@ -99043,6 +99331,30 @@
           "complete_author_workflow_qualified": false,
           "whole_paper_reproduced": false
         }
+      },
+      {
+        "tool_id": "deepripe",
+        "tool": "DeepRiPe",
+        "evidence_paragraph_sha256": "9736ca6b42079ba0203addc04160a20ce0237ae4de56d4a0b406807e97780918",
+        "analysis_role": "Assess binding differences for exon-associated human cis-SNPs",
+        "use_summary": "The authors applied DeepRiPe to human cis-SNPs within 500 bases of either splice site of associated exons. They compared absolute differences in predicted binding between the reference and observed variant alleles with random controls.",
+        "implementation_scope_note": "The original DeepRiPe binding prediction and the paper's cohort and comparator selections remain pending.",
+        "evidence_paragraph_index": 15,
+        "evidence_section": "Material and methods / Enrichment of SNPs within RBP binding sites and binding levels",
+        "matched_text": "DeepRiPe",
+        "version_reported_near_name": null,
+        "source_role_qualification": {
+          "record": "docs/literature/deeprvat/RELATED-SOURCE-ROLES.json",
+          "attribution": "primary article",
+          "disposition": "direct"
+        },
+        "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
+        "evidence_selection": "individually-reviewed-complete-named-context-census",
+        "extraction_score": null,
+        "evidence_source_kind": "primary-jats",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339621/ (article body paragraph 15)",
+        "usage_context": "published-human-genetics-method",
+        "version_reported": null
       }
     ],
     "status": "extracted",

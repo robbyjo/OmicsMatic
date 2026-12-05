@@ -1,3 +1,17 @@
+# DeepRVAT pretrained rare-variant scores
+
+250 papers · 512 named tools · 285 validated families (62 native, 223 upstream) · 2,841 of 2,883 observations reviewed · 42 pending · 206 missing labels.
+
+Native Java computes all thirty pretrained DeepRVAT 1.0.0 models, their source-grouped or individual scores, and ensemble means from the original padded input tensors. The upstream CPU workflow prepares annotated genotypes or scores them. Both routes were compared on the complete published simulated example.
+
+**Warnings and required actions**
+
+Obtain the licensed model ZIP and supply the original annotation order. Source mode averages extra checkpoints in reported repeats 1 and 2. Use individual mode for one network per channel. Missing inputs produce a visible skip.
+
+[Command and comparison results](../../literature/deeprvat/WORKFLOW.md)
+
+---
+
 # Sample-level cell composition with scCODA
 
 250 papers · 506 named tools · 284 validated families (61 native, 223 upstream) · 2,829 of 2,871 observations reviewed · 42 pending · 201 missing labels.
@@ -3841,6 +3855,7 @@ Nature Genetics · 2024-11-21 · [DOI](https://doi.org/10.1038/s41588-024-01952-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| PheWAS R package | The authors tested polygenic-score associations across UK Biobank phenotypes with PheWAS in R 4.0.3. They mapped diagnosis codes to phecodes and used covariate-adjusted logistic regression. | Methods / Phenome-wide association study |
 | ANNOVAR | Combined the dilated cardiomyopathy GWAS and MTAG credible sets, then used ANNOVAR and Open Targets Genetics to annotate nearest genes, genic functions and CADD Phred scores. | Methods / Functionally informed fine-mapping of genomic loci |
 | CellChat | Used CellChatv1.0 with default settings in R4.0.3 to infer cell-type communication in DCM/control single-nucleus data from the curated ligand-receptor database and law-of-mass-action model; endocardial cells were distinguished from other endothelial cells. | Methods / Pathway enrichment analysis of effector genes, DEGs and intercellular communication in DCM single-nucleus transcriptomics |
 | coloc | Shared-signal colocalization analysis. | Methods / Colocalization with gene expression |
@@ -4916,6 +4931,9 @@ Nature Genetics · 2026-08-17 · [DOI](https://doi.org/10.1038/s41588-026-02705-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| LOFTEE | Generated gene groups with the LoF transcript effect estimator. High-confidence LoF calls defined the LoF class; low-confidence calls entered the missense class. | Methods / UKB data analysis |
+| PheWAS R package | The authors mapped ICD-10 diagnoses to phecodes to define binary phenotypes for the rare-variant study. | Methods / UKB data analysis |
+| RareEffect | The authors used RareEffect to estimate gene-level heritability and variant effects by empirical Bayes shrinkage. They assessed signed estimates in UK Biobank exomes and used the estimated effects in rare-variant risk scores. | Results / UKB WES data analysis |
 | AlphaMissense | Compared AlphaMissense-based rare variant polygenic scores with RareEffect, PrimateAI-3D and DeepRVAT in the UK Biobank exome analysis. | Methods / Rare variant PRS calculation |
 | DeepRVAT | The RareEffect study benchmarked DeepRVAT by selecting genes through its discovery pipeline and averaging scores from its 30 pretrained models using 34 annotations. Supplementary Note 2 describes three cholesterol phenotypes. The authors estimated DeepRVAT gene weights in 133,125 UK Biobank 200K participants, and evaluated methods on a common 33,125-person test set. | Methods / Rare variant PRS calculation |
 | PRS-CS | Used PRS-CS as an alternative method for the common-variant PRS component when comparing and combining it with separately estimated rare-variant scores. | Methods / Rare variant PRS calculation |
@@ -5017,6 +5035,7 @@ Nature Genetics · 2025-11-03 · [DOI](https://doi.org/10.1038/s41588-025-02370-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| PheWAS R package | The authors used the PheWAS R library and PheCode Map 1.2 to generate 1,866 binary phenotypes from eMERGE-III records. The reported 1.2 version identifies the map. | Results / Applications to eMERGE |
 | SoftImpute | Imputed missing targets using nontarget phenotypes. Selected lambda by tenfold cross-validation using mean squared error between imputed and observed values. | Methods / SoftImpute |
 | AutoComplete | Described AutoComplete as a nonlinear imputation approach. The study selected SoftImpute for its empirical comparison with LTPI. | Methods / Missing value handling in EHR data |
 | LDSC | Used for SNP heritability estimation. | Methods / Liability threshold model / Extension to multiple traits |
@@ -5154,6 +5173,11 @@ Nature Genetics · 2024-09-25 · [DOI](https://doi.org/10.1038/s41588-024-01919-
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| kipoi-veff2 | Ran the DeepSEA variant-effect prediction; the Reporting Summary and Table S3 rows 4–9 name the runner. | Nature Research Reporting Summary, Data analysis (PDF page 1) |
+| SAMtools | The Reporting Summary identifies SAMtools in the custom exome preprocessing pipeline. Its exact subcommand is unspecified. | Nature Research Reporting Summary, Data analysis (PDF page 1) |
+| bgen (Python) | Wrote per-gene scores as BGEN pseudovariants with probabilities yielding a dosage of twice the impairment score. | Methods / DeepRVAT model / Integration into single-marker association testing frameworks |
+| DeepRiPe | The authors predicted variant effects on binding of six RNA-binding proteins across three cell lines. Selected DeepRiPe scores contributed to the 34 annotations supplied to DeepRVAT. | Methods / Variant annotations / DeepRiPe |
+| SEAK | The authors used SEAK 0.4.3 to test DeepRVAT gene impairment scores for association. They also used SEAK for conventional burden/SKAT and Monti tests. Their conditional analysis included independently associated variants within 500 kb of the gene boundaries as covariates. | Methods / DeepRVAT training and association testing on UKBB data / Association testing |
 | AlphaMissense | Used AlphaMissense as one of 34 annotations supplied to DeepRVAT for UK Biobank exome variants. Separately compared phenotype predictions with a rare-variant model based on AlphaMissense alone. | Results / DeepRVAT improves RVAT yield and replication in UKBB |
 | BCFtools | Used 1.10.2 on UK Biobank exome pVCFs, applying SNP/indel-specific depth and allelic-balance requirements, missingness and HWE filters, and a cohort-wide coverage criterion. | Methods / UKBB WES data / Variant data and quality control (QC) |
 | CADD | Variant deleteriousness annotation. | Methods / Variant annotations / MAF thresholds |
@@ -6648,6 +6672,7 @@ American Journal of Human Genetics · 2024-07-10 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| PheWAS R package | The authors used the PheWAS R package for diagnosis-code mapping and condition-level genetic association. They applied aggregate.fun to duplicate EHR entries. | Material and methods / MUC5AC and MUC5B phenome-wide association studies (PheWASs) in All of Us |
 | ggtree | Constructed plotted phylogenetic trees in R from the inferred alignments/trees. | Material and methods / Sequence extractions and phylogenetic analyses |
 | hifiasm | Reused published HPRC trio-hifiasm assemblies, assembled 54 HGSVC samples with hifiasm 0.16.1 into pseudo-haplotypes, and assembled three HGSVC trios with hifiasm 0.15.1 and Yak 0.1 parental databases; a neighboring paragraph describes reused hifiasm 0.15.1 nonhuman-primate assemblies. | Material and methods / Long-read sequence assembly and QC |
 | IQ-TREE | Used 1.6.12 for maximum-likelihood tree inference with automatic model selection and 1,000 bootstraps. Separately used iqtree2 for coalescence-time estimation with a 6.4-million-year chimpanzee calibration. | Material and methods / Sequence extractions and phylogenetic analyses |
@@ -6696,6 +6721,7 @@ American Journal of Human Genetics · 2024-06-25 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
+| DeepRiPe | The authors applied DeepRiPe to human cis-SNPs within 500 bases of either splice site of associated exons. They compared absolute differences in predicted binding between the reference and observed variant alleles with random controls. | Material and methods / Enrichment of SNPs within RBP binding sites and binding levels |
 | biomaRt | Downloaded Ensembl gene-ontology terms for each query and control gene through biomaRt. | Material and methods / GO analysis |
 | FUSION | Transcriptome-wide association and conditional follow-up. | Material and methods / Alternative splicing imputation and association testing with summary statistics |
 | GCTA | Heritability, mixed-model association or conditional analysis. | Material and methods / Predictive models of alternative splicing |
