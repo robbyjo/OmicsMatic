@@ -1,3 +1,17 @@
+# Native BigWig to WIG conversion
+
+250 papers · 491 named tools · 276 validated families (56 native, 220 upstream) · 2,768 of 2,838 paper–tool observations reviewed · 70 pending · 194 missing tool labels.
+
+The native converter matched both UCSC editions for the complete public baseline MEF signal track.
+
+**Warnings and required actions**
+
+Use the original normalized BigWig for a conversion comparison. Reproducing peak enrichment also requires the original peak intervals, BED conversion and density aggregation.
+
+[Command and comparison results](../../literature/bigwigtowig/P013.md)
+
+---
+
 # Chromatin, peptide and mutation-spectrum methods
 
 250 papers · 491 named tools · 275 validated families (55 native, 220 upstream) · 2,838 observations · 2,768 reviewed · 70 pending · 195 missing labels.
@@ -2211,7 +2225,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | DREME | 1 | missing | Distinct named program identified during primary-text completeness review. Parent suite mentions, another program or resource format do not supply this implementation; source-specific integration and original validation pending. |
 | FitHiChIP | 1 | missing | FitHiChIP contact models, input contracts and study configuration remain missing. |
 | MEME-ChIP | 1 | missing | Distinct named program identified during primary-text completeness review. Parent suite mentions, another program or resource format do not supply this implementation; source-specific integration and original validation pending. |
-| UCSC bigWigToWig | 1 | missing | The named converter and indexed signal decoder remain missing. |
+| UCSC bigWigToWig | 1 | native-subset-validated | Convert a local full-resolution BigWig v4 to UCSC WIG text in Java. Whole tracks and selected intervals retain the original bedGraph, variableStep or fixedStep representation. |
 | DropEst | 1 | missing | No validated equivalent workflow identified in the current source inventory. |
 | ChIP_Zwart | 1 | missing | Workflow orchestration and exact archived source/version require separate integration; individual adapters do not reproduce it. |
 | HMMRATAC | 1 | missing | Original HMMRATAC and the MACS3 hmmratac program need version/model-specific integration; ordinary MACS callpeak is a different workflow. |

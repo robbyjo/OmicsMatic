@@ -1,3 +1,17 @@
+# Native BigWig to WIG conversion
+
+250 papers · 491 named tools · 276 validated families (56 native, 220 upstream) · 2,768 of 2,838 paper–tool observations reviewed · 70 pending · 194 missing tool labels.
+
+The native converter matched both UCSC editions for the complete public baseline MEF signal track.
+
+**Warnings and required actions**
+
+Use the original normalized BigWig for a conversion comparison. Reproducing peak enrichment also requires the original peak intervals, BED conversion and density aggregation.
+
+[Command and comparison results](../../literature/bigwigtowig/P013.md)
+
+---
+
 # Chromatin, peptide and mutation-spectrum methods
 
 250 papers · 491 named tools · 275 validated families (55 native, 220 upstream) · 2,838 observations · 2,768 reviewed · 70 pending · 195 missing labels.
