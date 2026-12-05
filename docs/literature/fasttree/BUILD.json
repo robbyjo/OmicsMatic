@@ -1,0 +1,84 @@
+{
+  "jar_sha256": "b27fb7ee60b909e9813a726edfec38bc5bef7eaf25bd0257b9daf573abc5ecc2",
+  "jar_bytes": 249432216,
+  "passing_tests": {
+    "org.jlinalg.cli.FastTreeCliTest": 4,
+    "org.jlinalg.cli.FastTreeDataTest": 5
+  },
+  "failures": 0,
+  "skipped": 0,
+  "controls": {
+    "help": {
+      "exit": 0,
+      "expected_message": "Gamma20"
+    },
+    "infer_help": {
+      "exit": 0,
+      "expected_message": "--executable"
+    },
+    "unknown_subcommand": {
+      "exit": 2,
+      "expected_message": "Use fasttree infer"
+    },
+    "duplicate_option": {
+      "exit": 2,
+      "expected_message": "Duplicate"
+    },
+    "missing_output": {
+      "exit": 2,
+      "expected_message": "--out"
+    },
+    "missing_alignment": {
+      "exit": 3,
+      "expected_message": "Supply a readable aligned FASTA"
+    },
+    "missing_original": {
+      "exit": 3,
+      "expected_message": "--executable"
+    },
+    "type_model_mismatch": {
+      "exit": 2,
+      "expected_message": "does not apply"
+    },
+    "unsupported_edition": {
+      "exit": 2,
+      "expected_message": "Supported releases"
+    },
+    "invalid_seed": {
+      "exit": 2,
+      "expected_message": "seed must be in"
+    },
+    "existing_run": {
+      "exit": 2,
+      "expected_message": "Output already exists"
+    }
+  },
+  "sha256_packaged": {
+    "org/jlinalg/cli/JLinAlgCli.class": "b34670ffd22c6a956fbb4b2f3f8c7542aeb2b1291dd01ef576c9487e656003e0",
+    "org/jlinalg/cli/FastTreeCli.class": "85c8cc8b9680dd542c69b6a90797aacc80a488049fda4838238002b900477013",
+    "org/jlinalg/cli/FastTreeCli$Settings.class": "43dfbc988d226244c1ac5f3be5d9a8ec4f5f2700cbdab0d529f526027a7c47eb",
+    "org/jlinalg/cli/FastTreeCli$Unavailable.class": "1ed9522b438448d4a1ff3a37e0b82889acff41918b72dbf29d5bdba35bf72d44",
+    "org/jlinalg/cli/FastTreeData.class": "cd95b95a80174217573fabd4f583ce61a86e1e05eca46bb12e072077d2479ed8",
+    "org/jlinalg/cli/FastTreeData$Alignment.class": "48290baac8dcae359ebb9879db0e7816b923e8b4ebfe78ae9de6a6c2ea35c3f3",
+    "org/jlinalg/cli/FastTreeData$Tree.class": "728d788fce98374874f7a7ccbd0a7a36473d01b56d598a8101ddb8a456800949",
+    "org/jlinalg/cli/FollowupSupport.class": "7cfe2ae905db58363278452071d3aacfcec84c2b6c5885e4746203e472a2e336",
+    "org/jlinalg/cli/FollowupSupport$Job.class": "65f2bbd63714c605fc03ae32972de57d45752d54e46b75933f45cdbf9ea0f4a1",
+    "org/jlinalg/cli/RegenieRuntime.class": "6a3623a9b12bc35eecfd440c5afead525e1b21f252c716b55e26433606e17631",
+    "org/jlinalg/cli/RegenieRuntime$Unavailable.class": "8419f02a36f9583f42b3433e1e6c4ca5aeb64f96fc69ae8deb5b70caa35cc5a2",
+    "org/jlinalg/phylogeny/NewickTree.class": "0f27d9fd61fb24e75297f9cc7bd0432ee1991b4e467f0991a165c029fdbfd92e",
+    "org/jlinalg/phylogeny/NewickTree$Limits.class": "6cb2dcae03adb398691f9052abe9d887e13c6ad8658002442edcf5e9209b73c2",
+    "org/jlinalg/phylogeny/NewickTree$Mutable.class": "6852561e44e0bb95e0a12327b7fbfa2d1e3a0085816a885bc8721cc767e2f90a",
+    "org/jlinalg/phylogeny/NewickTree$Node.class": "38ab2cd1417fd0035af2bff8fd87672d44e5c5ccd410b97d4634305dc49a66b0",
+    "org/jlinalg/phylogeny/NewickTree$Parser.class": "1cf69bce84e1e16febaaa9580b21387e468fbeefc0a877bfb7a46c9ff3631dea"
+  },
+  "sha256_sources": {
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "e4a8ec15675320fd3bce106af4aa07fb3559530a9a357af9fae3ad9ef55395d3",
+    "src/main/java/org/jlinalg/cli/FastTreeCli.java": "22835e98c281e6ae86092855ee7008f0eb055d0190213f5c80ba65aef7ee50a3",
+    "src/main/java/org/jlinalg/cli/FastTreeData.java": "c96eee2a29bdbb0942224b89ef30488955f9207261e6a0ab4d51c73bb9d639c1",
+    "src/main/java/org/jlinalg/cli/FollowupSupport.java": "ac5f1a61d2f5d3ce61056b1836fa7fb83542076ffae671c49bdf709bbb82733e",
+    "src/main/java/org/jlinalg/cli/RegenieRuntime.java": "bf888d85772e6e12b1846cf7ac79f8dca21d07772bc0fb00ef349b6e0ff3b0da",
+    "src/main/java/org/jlinalg/phylogeny/NewickTree.java": "53a594cc9fa72aafe13b770cc0b394dcfbb3f5e13ac70bfe46207706ebe1ab9e",
+    "src/test/java/org/jlinalg/cli/FastTreeCliTest.java": "fb2d0ea334844907774ab970c5444ca3629eb79ed8472060235f21ad197748ca",
+    "src/test/java/org/jlinalg/cli/FastTreeDataTest.java": "b7c354d75fc98f7114a66690a387e1eb158c7e601901a18114e3738110fd045e"
+  }
+}
