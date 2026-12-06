@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "time_utc": "2026-12-06T10:35:41.117024+00:00",
+  "removed_path": "/tmp/omicsmatic-snapatac-links-control-20261206",
+  "prior_top_level_members": [
+    "__pycache__",
+    "driver-fixed",
+    "early",
+    "final",
+    "first-native",
+    "interchange",
+    "legacy.R",
+    "links_controls.py",
+    "links_oracle.R"
+  ],
+  "regular_files": 406,
+  "directories_including_root": 118,
+  "logical_file_bytes": 421095,
+  "allocated_bytes": 2289664,
+  "volume_free_bytes_before": 1693155491840,
+  "volume_free_bytes_after": 1693157781504,
+  "volume_free_bytes_delta": 2289664,
+  "owned_processes_checked": 521,
+  "proc_directories_with_partial_kernel_visibility": 7,
+  "lsof_open_files": 0,
+  "guards": "Exact owned private directory, local filesystem, no nested Git, mounts, symlinks or hard-linked files. Same-account command lines, accessible /proc descriptors and working directories checked. Unprivileged lsof found no opened files in this tree. The processes started for this directory had completed and the host control owner released it.",
+  "published_commit": "9a511c9d038f64884ec10875f838414185d3b2a4",
+  "retained_source_hashes": {
+    "links_controls.py": "d1ea433c4cdfbfe3e8ea6af0d199189846bc0911c368fc885a630c3b5b6261fd",
+    "links_oracle.R": "20993030327810768ba0a0eb47dc129d04d0caaa6eb219868756440710bb45d8",
+    "legacy.R": "75bffaf32865fadaa9a10ccb42bb4ef7f1379d2f389ce69d5c7999e079633809",
+    "final/LINKS-CONTROLS.json": "c9da85fa3d96e5ea24200577281e8043f0687d3f316f4ba38026258668ee96be"
+  },
+  "original_reference": "gs://fhs-data/joehanes/omicsmatic/references/snapatac-legacy/v1/pbmc-3k-filtered.h5#1796552487616183",
+  "recovery": "Restore the complete public PBMC H5 via REFERENCES.json. Run the two source scripts preserved in tools/literature/snapatac_legacy with the tested R and Java versions documented in RUNTIME.json and BUILD.json. The aggregate checks remain in LINKS-CONTROLS.json.",
+  "preserved": "All other directories, runtimes, private study outputs, public references and Git worktrees. The sole cleanup target contains reproducible software tests, probes and intermediate copies.",
+  "unrelated_P181_worktree_sha256": "6d7b1c397186fd971b495979fe3e7a12fe2ea55a51c92b062a13f12b39dc8d4d"
+}
