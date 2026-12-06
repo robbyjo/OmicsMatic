@@ -8,6 +8,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tarfile
 
 
 def sha(path):
@@ -180,14 +181,22 @@ class Runner:
     def tissue(self):
         chip=self.chip()
         gef=self.stage_input("input",chip+".raw.gef")
-        dnb=self.stage_input("dnb","barcode-reads-counts.tsv")
+        dnb=[]
+        if "dnb" in self.opt:
+            dnb=["--dnbfile",self.stage_input("dnb","barcode-reads-counts.tsv")]
+        else:
+            self.warnings.append("The original DNB read-count table was omitted. Treat read-based tissue-area totals and fractions as unavailable even when tissueCut prints zero. Supply --dnb from the matching mapping run to compute them.")
         mask=["-s",self.stage_input("tissue-mask","registered-tissue-mask.tif")] if "tissue-mask" in self.opt else []
         (self.scratch/"tissue").mkdir()
         out="tissue/"+chip+".tissue.gef"
-        self.run("tissueCut",["tissueCut","-i",gef,"--dnbfile",dnb,*mask,"--sn",chip,"-O","Transcriptomics",
+        self.run("tissueCut",["tissueCut","-i",gef,*dnb,*mask,"--sn",chip,"-O","Transcriptomics",
                  "-d","-t",str(self.threads),"-o","tissue"],[out])
         self.checked_hdf(out,["/geneExp/bin1/expression"])
         self.outputs[out]="tissue.gef"
+        self.outputs["tissue/tissuecut.stat"]="tissuecut.stat"
+        # Original expression-based tissueCut supplies its detected mask, while stain-based runs use the caller's mask.
+        detected=self.scratch/"tissue/bin1_img_tissue_cut.tif"
+        if detected.exists():self.outputs["tissue/bin1_img_tissue_cut.tif"]="detected-tissue-mask.tif"
         self.bin_expression(out,"tissue-bins.gef")
 
     def cells(self):
@@ -210,13 +219,57 @@ class Runner:
         self.checked_hdf(name,["/cellBin/cell","/cellBin/gene","/cellBin/cellExp"])
         self.outputs.update({"cellbin.gef":"cellbin.gef",name:"adjusted.cellbin.gef"})
 
+    def register(self):
+        # Original register infers slide/stain metadata from the supplied IPR and microscope tiles.
+        for option in ("ipr","tiles"):
+            name=Path(self.opt[option]).name
+            if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*",name):
+                raise ValueError("Supply a simple vendor basename for --"+option)
+        ipr=self.stage_input("ipr",Path(self.opt["ipr"]).name)
+        tiles=self.stage_input("tiles",Path(self.opt["tiles"]).name)
+        with tarfile.open(self.scratch/tiles,"r|*") as archive:
+            for member in archive:
+                path=Path(member.name)
+                if path.is_absolute() or ".." in path.parts or not (member.isfile() or member.isdir()):
+                    raise ValueError("Unexpected entry in microscope tile archive; supply the original regular-file image archive")
+        gef=self.stage_input("input","expression.gef")
+        target=self.scratch/"registration"
+        target.mkdir()
+        self.run("register",["register","-i",tiles,"-c",ipr,"-v",gef,"-w","False","--core",str(self.threads),
+                             "-o","registration"],[])
+        def one(pattern,description):
+            matches=sorted(target.glob(pattern))
+            if len(matches)!=1:
+                raise ValueError("Expected one "+description+" for the registered single-stain slide; found "+str(len(matches)))
+            return str(matches[0].relative_to(self.scratch))
+        record=one("*.ipr","registered IPR")
+        self.run("imageTools-ipr2img",["imageTools","ipr2img","-i",tiles,"-c",record,"-d","tissue","-r","True",
+                                       "-o","registration"],[])
+        image=one("*_regist.tif","chip-aligned registered stain image")
+        mask=one("*_tissue_cut.tif","registered tissue mask")
+        check = (
+            "import h5py,sys,tifffile; "
+            "h=h5py.File(sys.argv[1]); "
+            "shapes=[tuple(v['Register'].attrs['MatrixShape']) for v in h.values() "
+            "if isinstance(v,h5py.Group) and 'Register' in v and 'MatrixShape' in v['Register'].attrs]; "
+            "a=tifffile.TiffFile(sys.argv[2]); b=tifffile.TiffFile(sys.argv[3]); "
+            "s=a.series[0].shape[:2]; m=b.series[0].shape; "
+            "print('IPR matrix dimensions, registered image and tissue mask:',shapes,s,m); "
+            "sys.exit(0 if shapes==[m] and s==m else 2)"
+        )
+        self.run("verify-registration-shape",["python3","-c",check,record,image,mask],[])
+        self.outputs.update({record:"registered.ipr",image:"registered-image.tif",mask:"registered-tissue-mask.tif"})
+
     def execute(self, op):
         if op=="count-original":self.count(self.stage_input("bam","input.bam"))
         elif op=="map-count-original":self.map_count()
         elif op=="bin-original":
             with file(self.opt["input"]).open("rb") as f:magic=f.read(8)
             ext="gef" if magic==b"\x89HDF\r\n\x1a\n" else "gem.gz" if magic.startswith(b"\x1f\x8b") else "gem"
+            if ext!="gef":
+                self.warnings.append("Original geftools can emit a subnormal gef_area for a GEM without an area measurement. Use a measured tissue area for area-based calculations. The original may reorder per-gene records; match molecule and exon counts by gene and coordinates.")
             self.bin_expression(self.stage_input("input","input."+ext),"bins.gef")
+        elif op=="register-original":self.register()
         elif op=="segment-original":
             image = self.stage_input("image","registered.tif")
             shutil.copyfile(Path(__file__).with_name("segment.py"),self.scratch/"segment.py")
@@ -250,7 +303,7 @@ if __name__=="__main__":
     try:
         result=Runner(job).execute(job["operation"])
         (stage/"original-result.json").write_text(json.dumps(result,indent=2)+"\n")
-    except (OSError,ValueError,KeyError,IndexError,subprocess.SubprocessError) as exc:
+    except (OSError,ValueError,KeyError,IndexError,subprocess.SubprocessError,tarfile.TarError) as exc:
         (stage/"runtime-error.txt").write_text(str(exc)+"\n")
         print(str(exc),file=sys.stderr)
         sys.exit(3 if isinstance(exc,FileNotFoundError) else 2)

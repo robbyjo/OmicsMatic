@@ -26,6 +26,8 @@ The native command uses the gene-expression and whole-expression conventions of 
 
 ## Execute original stages
 
+`map-count-original` accepts **one paired-end Q40 lane**. For a vendor-named mask such as `C02533C1.barcodeToPos.h5`, supply the same slide serial with `--chip`. R1 carries the 25-base spatial barcode and 10-base UMI, and R2 carries the cDNA sequence. For a chip sequenced over multiple lanes, use the vendor workflow that passes all lane BAMs into one joint molecule-counting step. Summing independently deduplicated lane GEFs can count a molecule twice. For single-end Q4 data, use the original split-mask branch with its 24-base barcode.
+
 The tested upstream runtime is the official Linux x86-64 `stomics/saw:07.0.1` image. On a Linux host with Python 3.11 or newer, `umoci` and `proot`, restore the pinned image into a new directory. The download is about 9.36 GB compressed. Allow additional space for unpacking and analysis.
 
 ```sh
@@ -39,10 +41,11 @@ java -jar omicsmatic.jar saw cells-original --input sample.raw.gef --cell-mask n
 | `map-count-original` | Mapped and annotated BAMs, barcode read counts, CID and mapping summaries, raw expression GEF, count and saturation summaries |
 | `count-original` | Annotated BAM, raw expression GEF, count summary and saturation table |
 | `bin-original` | `bins.gef` at the resolutions written by the upstream GEF tools |
-| `tissue-original` | Tissue expression and tissue binned GEFs |
+| `tissue-original` | Tissue expression and binned GEFs, original tissue statistics, and the inferred mask for expression-based inference |
+| `register-original` | Tissue-only registration from original microscope tiles, image QC IPR and expression GEF. Produces registered IPR, image and tissue mask |
 | `segment-original` | Registered image-space `cell-mask.tif` |
 | `cells-original` | Cell and distance-adjusted cell expression GEFs, or just the cell GEF with `--adjust false` |
 
-Run `java -jar omicsmatic.jar saw --help` for stage-specific inputs. For very small masks the original adjustment algorithm may report `n_jobs == 0`. Supply a larger registered region to calculate adjusted cells, or explicitly select `--adjust false` for the original unadjusted cell counts. Choose a registered ssDNA intensity image for CPU segmentation, or supply an existing registered cell mask to count cells. The historical 7.0.0 image used in P117 was unavailable from the official registry. Requesting that version returns a skip. Select 7.0.1 explicitly to run the verified patch release and retain that version in the analysis record.
+Run `java -jar omicsmatic.jar saw --help` for stage-specific inputs. For tissue expression, supply `--dnb` with the original barcode read-count file when interpreting read-level QC. Omitting this optional input still permits molecule quantification. The original tool can print zero tissue read fractions in that case, and the CLI flags them as unavailable. For very small masks the original adjustment algorithm may report `n_jobs == 0`. Supply a larger registered region to calculate adjusted cells, or explicitly select `--adjust false` for the original unadjusted cell counts. Choose a registered ssDNA intensity image for CPU segmentation, or supply an existing registered cell mask to count cells. The historical 7.0.0 image used in P117 was unavailable from the official registry. Requesting that version returns a skip. Select 7.0.1 explicitly to run the verified patch release and retain that version in the analysis record.
 
 **A skipped analysis returns exit code 3.** Read the output’s `WARNINGS.md` for the missing input, executable or runtime. Install or restore the indicated prerequisite, then retry with a new output directory. **A failed analysis returns exit code 2.** Check the reported data error or, for an upstream run, `runtime-error.txt` and `runtime.log`. Completed native analyses with source-count discrepancies retain their tables and warnings. The CLI preserves existing output directories.

@@ -19,6 +19,7 @@ final class SawOriginal {
             case "bin-original" -> Set.of("input");
             case "cells-original" -> Set.of("input","cell-mask");
             case "segment-original" -> Set.of("image");
+            case "register-original" -> Set.of("tiles","ipr","input");
             case "tissue-original" -> Set.of("input","dnb","tissue-mask");
             default -> throw new IllegalArgumentException("Unknown SAW operation " + op);
         };
@@ -47,18 +48,32 @@ final class SawOriginal {
         parameters.put("release",release);
         FollowupSupport.integer(opts,"threads",4,1,Integer.MAX_VALUE);
         for (String key : files(op)) {
-            if (!key.equals("tissue-mask") || opts.containsKey(key))
+            boolean optional = op.equals("tissue-original") && Set.of("tissue-mask","dnb").contains(key);
+            if (!optional || opts.containsKey(key))
                 parameters.put(key,SawCli.file(opts,key).toString());
         }
         if (op.equals("map-count-original") || op.equals("count-original") || op.equals("tissue-original"))
             FollowupSupport.required(opts,"chip");
+        if (op.equals("map-count-original")) {
+            String maskName=Path.of(parameters.get("mask")).getFileName().toString();
+            String suffix=".barcodeToPos.h5";
+            if (maskName.endsWith(suffix)) {
+                String serial=maskName.substring(0,maskName.length()-suffix.length());
+                if (serial.matches("[A-Za-z][A-Za-z0-9_-]*[0-9][A-Za-z0-9_-]*") && !serial.equals(opts.get("chip")))
+                    throw new IOException("Mask "+maskName+" identifies chip "+serial+". Verify the mask and --chip before mapping");
+            }
+        }
         for (String key : op.equals("map-count-original") ? List.of("runtime-dir","index") : List.of("runtime-dir")) {
             if (!opts.containsKey(key)) throw new NoSuchFileException("Supply --" + key + " for original SAW " + release);
             Path dir = Path.of(FollowupSupport.required(opts,key)).toAbsolutePath().normalize();
             if (!Files.isDirectory(dir)) throw new NoSuchFileException("--" + key + " directory " + dir);
             parameters.put(key,dir.toString());
         }
-        Path client = Files.createTempDirectory(stage.getParent(),".omicsmatic-saw-runtime-");
+        // CellBin's multiprocessing manager binds a Unix socket below its temporary directory.
+        // Its address must fit sockaddr_un even when the caller chooses a long output path.
+        boolean linuxRegistration = op.equals("register-original") && System.getProperty("os.name").equalsIgnoreCase("Linux");
+        Path client = linuxRegistration ? Files.createTempDirectory(Path.of("/tmp"),"saw-")
+            : Files.createTempDirectory(stage.getParent(),".omicsmatic-saw-runtime-");
         try {
             for (String name : List.of("original.py","release.json","segment.py")) {
                 try (var data = SawOriginal.class.getResourceAsStream("/org/jlinalg/saw/" + name)) {

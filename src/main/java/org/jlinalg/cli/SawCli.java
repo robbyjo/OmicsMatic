@@ -15,11 +15,15 @@ final class SawCli {
             [--export-matrix true|false]
         saw map-count-original --read1 FILE --read2 FILE --mask CHIP.h5 --index STAR_DIR --annotation GTF --chip CHIP
             [--species mouse --threads N --rrna-remove true|false] --runtime-dir DIR --out NEW
+        Mapping accepts one paired-end Q40 lane (25-base CID and 10-base UMI on R1, cDNA on R2).
+        For multi-lane chips use the vendor joint count of the lane BAMs. Use the vendor split-mask branch for Q4.
         saw count-original --bam FILE --annotation GTF --chip CHIP [--threads N] --runtime-dir DIR --out NEW
         saw bin-original --input GEM_OR_BGEF --bins 1,5,10,20,50,100,150,200 [--threads N] --runtime-dir DIR --out NEW
+        saw register-original --tiles MICROSCOPE_TILE_TAR_GZ --ipr IMAGE_QC_IPR --input EXPRESSION_BGEF
+            [--threads N] --runtime-dir DIR --out NEW
         saw segment-original --image REGISTERED_TIF [--threads N] --runtime-dir DIR --out NEW
         saw cells-original --input RAW_BGEF --cell-mask REGISTERED_TIF [--threads N --adjust true|false] --runtime-dir DIR --out NEW
-        saw tissue-original --input RAW_BGEF --dnb BARCODE_READ_COUNTS --chip CHIP [--tissue-mask REGISTERED_TIF]
+        saw tissue-original --input RAW_BGEF --chip CHIP [--dnb BARCODE_READ_COUNTS --tissue-mask REGISTERED_TIF]
             [--threads N --bins LIST] --runtime-dir DIR --out NEW
         Upstream operations accept --release 7.0.1|7.0.0, --python EXE, and --timeout-seconds N.
         """ + SawNative.HELP;

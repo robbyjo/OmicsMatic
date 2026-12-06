@@ -82,6 +82,22 @@ class SawCellSummaryTest {
         assertTrue(Files.readString(out.resolve("WARNINGS.md")).contains("1 cells and 0 genes"));
     }
 
+    @Test void inconsistentVendorMaskSerialIsReportedBeforeRunningOriginal() throws IOException {
+        Path mask=Files.writeString(dir.resolve("C02533C1.barcodeToPos.h5"),"test"), out=dir.resolve("wrong-chip");
+        Path r1=Files.writeString(dir.resolve("R1.fq.gz"),"one"), r2=Files.writeString(dir.resolve("R2.fq.gz"),"two");
+        assertEquals(2,JLinAlgCli.run(new String[]{"saw","map-count-original","--read1",r1.toString(),"--read2",r2.toString(),
+            "--annotation",mask.toString(),"--mask",mask.toString(),"--chip","C02533C2","--out",out.toString()},System.out,System.err));
+        assertTrue(Files.readString(out.resolve("WARNINGS.md")).contains("identifies chip C02533C1"));
+        assertFalse(Files.exists(out.resolve("raw.gef")));
+    }
+
+    @Test void originalTissueCanReachRuntimeWithoutBarcodeReadCounts() throws IOException {
+        Path gef=Files.writeString(dir.resolve("raw.gef"),"fixture"), out=dir.resolve("tissue");
+        assertEquals(3,JLinAlgCli.run(new String[]{"saw","tissue-original","--input",gef.toString(),"--chip","sample",
+            "--runtime-dir",dir.resolve("absent").toString(),"--out",out.toString()},System.out,System.err));
+        assertTrue(Files.readString(out.resolve("WARNINGS.md")).contains("--runtime-dir"));
+    }
+
     @Test void originalMissingRuntimeGivesSkipAndRecoveryAction() throws IOException {
         Path bam=Files.writeString(dir.resolve("input.bam"),"test"), gtf=Files.writeString(dir.resolve("in.gtf"),"test");
         Path out=dir.resolve("original");
