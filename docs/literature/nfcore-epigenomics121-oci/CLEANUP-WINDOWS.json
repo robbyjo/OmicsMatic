@@ -1,0 +1,45 @@
+{
+  "status": "retired",
+  "publication": "e67282f2376a7d98879404398e702c070d2aad6e",
+  "utc": "2026-12-06T04:09:42.7815964Z",
+  "removed": [
+    {
+      "path": "D:\\projects\\JLinAlg\\build\\fu-1\\build\\nfcore-epigenomics121-oci-20261206",
+      "files": 14635,
+      "logical_bytes": 754035969
+    },
+    {
+      "path": "D:\\projects\\JLinAlg\\build\\fu-1\\build\\p169-public-supplement-20261206",
+      "files": 4,
+      "logical_bytes": 6372971
+    }
+  ],
+  "available_bytes_before": 3510208372736,
+  "available_bytes_after": 3510999515136,
+  "measured_free_space_change": 791142400,
+  "verification": {
+    "published_source_and_jar": "Local source and packaged JAR matched BUILD.json and the published Git tree.",
+    "copied_resources_compared": 3955,
+    "allowed_staging_entries": [
+      "gradle-cache",
+      "legacy-chipseq-replay.log",
+      "local.gradle",
+      "project-build",
+      "public-replay-build.log",
+      "qualification.log",
+      "release-build.log"
+    ],
+    "preservation_checks_match": true,
+    "guards": "Both exact paths and all nested files were examined for reparse points, active process use, in-flight changes, tracked files and worktree registration. The checkout statuses, unrelated edited-file bytes and worktree list were compared before and after."
+  },
+  "recovery": {
+    "software": "Build from the published commit with Gradle 9.7.1, Eclipse Temurin 21 and the dependency declared in build.gradle. BUILD.json records exact source, packaged class/resource fingerprints and tested commands.",
+    "public_reference": "The exact PDF, spreadsheet and text supplement have full-generation readbacks in docs/literature/nfcore-p169/PUBLIC-REFERENCE-GCS.json, with matching local hashes before removal. The Intervene reviewer independently used the public supplement and confirmed no dependence on local copies.",
+    "reference_generations": {
+      "41588_2024_1900_MOESM1_ESM.pdf": "1796524900407281",
+      "41588_2024_1900_MOESM4_ESM.xlsx": "1796524986621034",
+      "41588_2024_1900_MOESM6_ESM.txt": "1796525065205101"
+    },
+    "derived_figure": "Regenerate the Supplemental Figure 9 preview from PDF page 17 using pdftoppm -f 17 -l 17 -r 125 -singlefile -png 41588_2024_1900_MOESM1_ESM.pdf supplement-fig9."
+  }
+}

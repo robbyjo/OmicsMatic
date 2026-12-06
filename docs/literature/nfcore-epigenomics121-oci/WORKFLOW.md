@@ -60,6 +60,8 @@ java -jar "$OMICS_JAR" nfcore-tools CHIPSEQ-1.2.1 --verify "$RUN_ROOT"
 
 The JAR that produced both datasets has SHA-256 `827030cdfffa4e3981ad416a4b66614d18b9af8ec732f2f3cf1d03a1bf3d95a3`. The final package, SHA-256 `b3c93c19f7fe6e9b3aa1666c7023d2d23cd7f11c534a69693ca13c580f330089`, passed standalone verification of both outputs. It also reran the original ChIP DESeq2 follow-up on the same fitted inputs. All 30 worker files matched byte for byte. [Package verification](BUILD.json) · [DESeq2 replay](POSTFIT-REPLAY.json)
 
+After publication, removal of the superseded builds and temporary inputs recovered 23,389,286,400 bytes on Linux and 791,142,400 bytes on Windows. Both retained Linux workflow runtimes passed a full post-cleanup check. The receipts identify the removed paths, preserved files and recovery sources. [Linux cleanup](CLEANUP-LINUX.json) and [Windows cleanup](CLEANUP-WINDOWS.json).
+
 ## P169 colorectal cancer study
 
 The ChIP deposit contains single-end reads and matched input DNA. The ATAC deposit contains paired-end reads. The article reports defaults, while both release configurations default to paired-end reads and broad peaks. Replaying the deposited ChIP read layout requires an explicit single-end setting. The authors’ historical peak-mode overrides, if any, are unknown. [EGA design and data access](../nfcore-p169/EGA-DATASETS.md)
