@@ -1,3 +1,17 @@
+# DeepRiPe RNA-binding effects in human variant studies
+
+250 papers · 572 named tools · 325 validated families (94 native, 231 upstream) · 2,970 of 2,970 uses reviewed · 226 missing labels.
+
+DeepRiPe reads released human RNA-binding scores and preserves the reported alleles, strand, assay, cell line and model. Native projections agreed on all 4,446,120 chromosome 21 variant–model scores, 62,196 published study rows and 510 feature-importance values. The original CPU models reproduced the published probabilities for 174 observed P238 allele changes within 10⁻⁵. Eight model-specific annotation columns cover six RBPs. The 15 published analysis splits reproduce all 34 feature means and all 23 plotted quantitative bars. The 208,981-row quick-start example is randomly generated. Participant-level historical annotations remain unavailable. Both reported allele scores and all 29 published significant P values were recovered from Table S3. The matched control draws remain unavailable. The 16 BGVEX curves match 1,600 of 1,600 sampled points. The 13 curves labeled CMC match 223 of 1,300 CMC points and all 1,300 corresponding BGVEX points within the stated tolerances.
+
+**Warnings and required actions**
+
+Keep signed ALT minus REF and absolute differences distinct. Preserve the study’s reported allele order and verify the genome reference and strand before interpreting a model. The chromosome 21 release stores rounded REF and delta and omits raw ALT. For SKIP3 restore the named runtime, weights or input from its source and generation. For FAIL2 check panel IDs and file schemas, then rerun in a fresh output directory.
+
+[Command and comparison results](../../literature/deepripe/README.md)
+
+---
+
 # ColabFold prediction confidence and human protein structure comparisons
 
 250 papers · 572 named tools · 324 validated families (93 native, 231 upstream) · 2,970 of 2,970 uses reviewed · 227 missing labels.
@@ -6005,7 +6019,7 @@ Nature Genetics · 2024-09-25 · [DOI](https://doi.org/10.1038/s41588-024-01919-
 | BCFtools | Used 1.10.2 on UK Biobank exome pVCFs, applying SNP/indel-specific depth and allelic-balance requirements, missingness and HWE filters, and a cohort-wide coverage criterion. | Methods / UKBB WES data / Variant data and quality control (QC) |
 | bgen (Python) | Wrote per-gene scores as BGEN pseudovariants with probabilities yielding a dosage of twice the impairment score. | Methods / DeepRVAT model / Integration into single-marker association testing frameworks |
 | CADD | CADD supplied omnibus variant annotations among34 predictors for12,704,497 DeepRVAT exome variants; training and association inputs were also restricted to PHRED-scaled CADD above5. | Methods / Variant annotations / MAF thresholds |
-| DeepRiPe | The authors predicted variant effects on binding of six RNA-binding proteins across three cell lines. Selected DeepRiPe scores contributed to the 34 annotations supplied to DeepRVAT. | Methods / Variant annotations / DeepRiPe |
+| DeepRiPe | Included sequence-only DeepRiPe predictions of allele effects on six RNA-binding proteins across three cell lines in DeepRVAT rare-variant analyses. | Methods / Variant annotations / DeepRiPe |
 | DeepRVAT | The method developers trained on annotated sets of rare exome variants per person and gene. Their cross-validation used five folds and six models per fold. The ensemble produced gene impairment scores for 307,560 additional UK Biobank participants. They tested scores with SEAK or REGENIE, and separately evaluated whether adding rare-variant scores improved common-variant phenotype predictions. | Methods / DeepRVAT model / Hyperparameters and software |
 | Ensembl VEP | VEP consequences annotated12.7 million variants for DeepRVAT and supplied loss-of-function/missense classes for burden and SKAT comparisons. | Methods / Alternative RVAT methods / Burden tests and SKAT |
 | kipoi-veff2 | Ran the DeepSEA variant-effect prediction; the Reporting Summary and Table S3 rows 4–9 name the runner. | Nature Research Reporting Summary, Data analysis (PDF page 1) |
@@ -7639,7 +7653,7 @@ American Journal of Human Genetics · 2024-06-25 · [DOI](https://doi.org/10.101
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | biomaRt | Downloaded Ensembl gene-ontology terms for each query and control gene through biomaRt. | Material and methods / GO analysis |
-| DeepRiPe | The authors applied DeepRiPe to human cis-SNPs within 500 bases of either splice site of associated exons. They compared absolute differences in predicted binding between the reference and observed variant alleles with random controls. | Material and methods / Enrichment of SNPs within RBP binding sites and binding levels |
+| DeepRiPe | Compared absolute differences between the two reported allele scores at cis-SNPs within 500 bases of associated splice sites and compared query distributions with matched controls. | Material and methods / Enrichment of SNPs within RBP binding sites and binding levels |
 | FUSION | Compared SpliTWAS with LeafCutter paired with FUSION. The Methods also describe an ImpG-Summary-style weighted summary-association algorithm shared with FUSION, using European 1000 Genomes LD. That shared formula does not establish execution of original FUSION scripts; the actual named software comparator is supported by a separate Results paragraph. | Material and methods / Alternative splicing imputation and association testing with summary statistics |
 | GCTA | Estimate heritability of covariate-residualized splicing S values by GCTA REML using 1 kb, 10 kb and 100 kb windows. | Material and methods / Predictive models of alternative splicing |
 | LDAK | Reported correlations between GCTA and LDAK heritability estimates, and between heritability and predictive-model R-squared. The main cis-heritability method paragraph specifies GCTA REML; the LDAK comparator remains separately under-specified. | Results / Application of SpliTWAS to RNA-seq of brain samples in SCZ cohorts |

@@ -46488,20 +46488,45 @@
     "name": "DeepRiPe",
     "pattern": "(?<![A-Za-z0-9_])Deep[-_ ]?RiPe(?![A-Za-z0-9_])",
     "role": "RNA-binding protein variant annotations",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "DeepRiPe binding predictions were used in two papers. Software execution remains pending.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/DeepRipeCli.java",
+    "coverage_note": "DeepRiPe reads released human RNA-binding scores and preserves the reported alleles, strand, assay, cell line and model. Native projections agreed on all 4,446,120 chromosome 21 variant–model scores, 62,196 published study rows and 510 feature-importance values. The original CPU models reproduced the published probabilities for 174 observed P238 allele changes within 10⁻⁵.",
     "papers": [
       "P154",
       "P238"
     ],
     "paper_count": 2,
-    "implementation_status": "missing",
-    "implementation_scope": "DeepRiPe binding predictions were used in two papers. Software execution remains pending.",
-    "implementation_source": null,
-    "source_role_qualification": "docs/literature/deeprvat/RELATED-SOURCE-ROLES.json",
+    "implementation_status": "native-subset-validated",
+    "implementation_scope": "DeepRiPe reads released human RNA-binding scores and preserves the reported alleles, strand, assay, cell line and model. Native projections agreed on all 4,446,120 chromosome 21 variant–model scores, 62,196 published study rows and 510 feature-importance values. The original CPU models reproduced the published probabilities for 174 observed P238 allele changes within 10⁻⁵.",
+    "implementation_source": "src/main/java/org/jlinalg/cli/DeepRipeCli.java",
+    "source_role_qualification": "docs/literature/deepripe/PAPERS-SOURCE-ROLES.json",
     "source_roles_reviewed": 2,
-    "validation_note": "The paper role is reviewed. The software operation is pending."
+    "validation_note": "Keep signed ALT minus REF and absolute differences distinct. Preserve the study’s reported allele order and verify the genome reference and strand before interpreting a model. The chromosome 21 release stores rounded REF and delta and omits raw ALT. For SKIP3 restore the named runtime, weights or input from its source and generation. For FAIL2 check panel IDs and file schemas, then rerun in a fresh output directory.",
+    "public_commands": [
+      "deepripe scores",
+      "deepripe study-workbook",
+      "deepripe feature-importance",
+      "deepripe paired-disruption",
+      "deepripe panels",
+      "deepripe predict-original"
+    ],
+    "native_commands": [
+      "deepripe scores",
+      "deepripe study-workbook",
+      "deepripe feature-importance",
+      "deepripe paired-disruption",
+      "deepripe panels"
+    ],
+    "upstream_commands": [
+      "deepripe predict-original"
+    ],
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/deepripe/CATALOG-SCOPE.json",
+    "current_documentation": "docs/literature/deepripe/README.md",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "phewas-r",

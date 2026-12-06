@@ -53491,18 +53491,23 @@
       "pmcid": "PMC11525182",
       "doi": "10.1038/s41588-024-01919-z",
       "tool_id": "deepripe",
-      "analysis_role": "Predict RNA-binding protein binding for DeepRVAT annotation",
-      "use_summary": "The authors predicted variant effects on binding of six RNA-binding proteins across three cell lines. Selected DeepRiPe scores contributed to the 34 annotations supplied to DeepRVAT.",
-      "implementation_scope_note": "DeepRiPe binding prediction remains pending. The DeepRVAT scoring operation consumes supplied annotation values.",
+      "analysis_role": "RNA-binding variant annotation and downstream feature importance",
+      "use_summary": "Included sequence-only DeepRiPe predictions of allele effects on six RNA-binding proteins across three cell lines in DeepRVAT rare-variant analyses.",
+      "implementation_scope_note": "Eight model-specific annotation columns cover six RBPs. The 15 published analysis splits reproduce all 34 feature means and all 23 plotted quantitative bars. The 208,981-row quick-start example is randomly generated. Participant-level historical annotations remain unavailable.",
       "evidence_paragraph_sha256": "e54b5c9446a987fa70158cdfc9bae066ea6f2632f8ee53303503134971f66e5c",
       "evidence_paragraph_index": 55,
       "evidence_section": "Methods / Variant annotations / DeepRiPe",
       "matched_text": "DeepRiPe",
       "version_reported_near_name": null,
       "source_role_qualification": {
-        "record": "docs/literature/deeprvat/RELATED-SOURCE-ROLES.json",
-        "attribution": "primary article",
-        "disposition": "direct"
+        "record": "docs/literature/deepripe/PAPERS-SOURCE-ROLES.json",
+        "role": "applied",
+        "study_comparison": "docs/literature/deepripe/STUDY-COMPARISON.json",
+        "previous_source_review": {
+          "record": "docs/literature/deeprvat/RELATED-SOURCE-ROLES.json",
+          "attribution": "primary article",
+          "disposition": "direct"
+        }
       },
       "evidence_source_kind": "primary-jats",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525182/ (article body paragraph 55)",
@@ -53513,18 +53518,23 @@
       "pmcid": "PMC11339621",
       "doi": "10.1016/j.ajhg.2024.06.001",
       "tool_id": "deepripe",
-      "analysis_role": "Assess binding differences for exon-associated human cis-SNPs",
-      "use_summary": "The authors applied DeepRiPe to human cis-SNPs within 500 bases of either splice site of associated exons. They compared absolute differences in predicted binding between the reference and observed variant alleles with random controls.",
-      "implementation_scope_note": "The original DeepRiPe binding prediction and the paper's cohort and comparator selections remain pending.",
+      "analysis_role": "Splice-proximal RNA-binding effects in two human cohorts",
+      "use_summary": "Compared absolute differences between the two reported allele scores at cis-SNPs within 500 bases of associated splice sites and compared query distributions with matched controls.",
+      "implementation_scope_note": "Both reported allele scores and all 29 published significant P values were recovered from Table S3. The matched control draws remain unavailable. The 16 BGVEX curves match 1,600 of 1,600 sampled points. The 13 curves labeled CMC match 223 of 1,300 CMC points and all 1,300 corresponding BGVEX points within the stated tolerances.",
       "evidence_paragraph_sha256": "9736ca6b42079ba0203addc04160a20ce0237ae4de56d4a0b406807e97780918",
       "evidence_paragraph_index": 15,
       "evidence_section": "Material and methods / Enrichment of SNPs within RBP binding sites and binding levels",
       "matched_text": "DeepRiPe",
       "version_reported_near_name": null,
       "source_role_qualification": {
-        "record": "docs/literature/deeprvat/RELATED-SOURCE-ROLES.json",
-        "attribution": "primary article",
-        "disposition": "direct"
+        "record": "docs/literature/deepripe/PAPERS-SOURCE-ROLES.json",
+        "role": "applied",
+        "study_comparison": "docs/literature/deepripe/STUDY-COMPARISON.json",
+        "previous_source_review": {
+          "record": "docs/literature/deeprvat/RELATED-SOURCE-ROLES.json",
+          "attribution": "primary article",
+          "disposition": "direct"
+        }
       },
       "evidence_source_kind": "primary-jats",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339621/ (article body paragraph 15)",
