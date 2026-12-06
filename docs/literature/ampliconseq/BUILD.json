@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "tested_implementation_commit": "af158b5c9ed678545e4f824c4bbbd5348e19ee94",
+  "jar_sha256": "afba0013f9dcd555f55284c7b3de875df0cc06830285a8d18fe0f7e9c9d82776",
+  "jar_bytes": 250999948,
+  "verified_packaged_entries": {
+    "org/jlinalg/cli/AmpliconSeqCli.class": "fe3655d293222edb5210332f673b09b839b4f7c35912fa917f4f7e0b8405f6a4",
+    "org/jlinalg/cli/AmpliconSeqNative$Counts.class": "fd29eda951ce17b576d71016a4c826bbfe83a97069d1d2fececb28d388227986",
+    "org/jlinalg/cli/AmpliconSeqNative$Diagnostics.class": "611c49aa090531257cc4d8bb3a38e6aca84737644d3cdf2092979361db8812ba",
+    "org/jlinalg/cli/AmpliconSeqNative$Plan.class": "43f7488de47111bbfae020833ee01d9e186f624de4d355206211d93d1659752b",
+    "org/jlinalg/cli/AmpliconSeqNative$Table.class": "cba9483109da4c16ab5cfedc6f5f1a73f82a059828d13bb764b60f9eb56f89ce",
+    "org/jlinalg/cli/AmpliconSeqNative$Visitor.class": "6dadb3058f340a2eedf72a9e5a494abfef3bb2089c315455f9311ca6b72e1551",
+    "org/jlinalg/cli/AmpliconSeqNative.class": "befd38b234c723a150e9795be21512552cde3e43fec55abca62b27fe5260074b",
+    "org/jlinalg/cli/AmpliconSeqNativeFractions$Measurement.class": "8f5612eaaa82dc1510c36c62c1b38428bb9f08e22cab7be07c2047bfa33c532a",
+    "org/jlinalg/cli/AmpliconSeqNativeFractions.class": "fc3a87a2720a6c2f8481e96a216ac05a7a97d547b3c6a6a5962803918a6893bf",
+    "org/jlinalg/cli/AmpliconSeqOriginal.class": "3ae39183b4cd9d82b2180b54425f22a1e7c42aee03dd42cca45396b91bb7bfe5",
+    "org/jlinalg/cli/AmpliconSeqPanel$Contig.class": "930516a0fca69cb499f345ba72f6f8800079a2a983e76f6a428a0344e992ed1c",
+    "org/jlinalg/cli/AmpliconSeqPanel$InputCoordinates.class": "d0c60e7d6c062e870c194a20b97b01aa1352a296fb731f8f86537442ff0c60eb",
+    "org/jlinalg/cli/AmpliconSeqPanel$Interval.class": "f062ed8713772e850e0329c2790dfe4390497bbd3ceeaa57788e2b176b43eb34",
+    "org/jlinalg/cli/AmpliconSeqPanel.class": "7a52a481dbef419eff7595aa188c20172e04839c0dbd1327df3ac6acb21eab03",
+    "org/jlinalg/cli/JLinAlgCli.class": "63cf8cdffd99fb6939814d62d2c508b2a7439676faed00d07ec701cfc4cc97c9",
+    "org/jlinalg/ampliconseq/original.py": "a9e3ef8579481fdeaf3f2946eb2a1425301cd17e5f4c6be128c0105333a27851",
+    "org/jlinalg/ampliconseq/release.json": "8e60080bd05f895cdcf55d94511a6e787a895ed8cc14e538f08bc1a0334b33db"
+  },
+  "unit_and_regression_test_counts": {
+    "org.jlinalg.cli.AmpliconSeqNativeTest": 4,
+    "org.jlinalg.cli.AmpliconSeqWorkflowTest": 4
+  },
+  "packaged_commands": [
+    "group-targets",
+    "pileup-fractions",
+    "apply-noise",
+    "replicate-confidence",
+    "run-original",
+    "fit-noise-original"
+  ],
+  "windows_checks": [
+    "Verified the complete command list",
+    "Matched the upstream treatment of quoted, padded IDs and contigs",
+    "Separated intervals that touch at a single base",
+    "Rejected overwrite of an existing result, preserving the table digest",
+    "Skipped missing original runtime input with exit 3 and recovery instructions",
+    "Rejected an unknown operation with exit 2"
+  ],
+  "jdk": "Temurin 21.0.4",
+  "gradle": "9.7.1",
+  "rebuild": "gradlew test --tests 'org.jlinalg.cli.AmpliconSeq*Test' executableJar",
+  "hosted_actions_used": false
+}
