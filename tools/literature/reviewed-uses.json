@@ -1293,9 +1293,15 @@
       "doi": "10.1038/s41586-024-08420-x",
       "tool_id": "snpad",
       "evidence_paragraph_sha256": "18f5b15ebc71771981c69e082b4821199469c2ea4aa3b9645785243523abad06",
-      "use_summary": "Estimated ancient-DNA substitution-error profiles and genotype frequencies, then called the most likely genotype per site/chromosome in the Zlaty kun and Ranis13 high-coverage genomes.",
-      "implementation_scope_note": "snpAD error-aware calling and its 30/35-bp sensitivity preprocessing and coverage/repeat exclusions remain pending; a generic germline caller is not equivalent.",
-      "version_reported_near_name": "0.3.11"
+      "use_summary": "Estimated error rates and genotype frequencies per chromosome with snpAD 0.3.11 and called diploid genotypes on two high-coverage ancient genomes.",
+      "implementation_scope_note": "All 59 numerical P025 diploid genotypes printed for 31 loci matched the regional calculation. Three published genotypes were missing. For the separate Vindija comparison, the masked chromosome 22 archive yielded 3,818 heterozygotes among 19,636,250 calls. The paper reports 3,232 among 17,487,229. Reproducing its denominator requires the original site intersection.",
+      "version_reported_near_name": "0.3.11",
+      "analysis_role": "Ancient diploid genotype estimation and calling",
+      "source_role_qualification": {
+        "record": "docs/literature/snpad/PAPERS-SOURCE-ROLES.json",
+        "original_comparison": "docs/literature/snpad/ORIGINAL-COMPARISON.json",
+        "study_comparison": "docs/literature/snpad/STUDY-COMPARISON.json"
+      }
     },
     {
       "pmcid": "PMC12851938",
@@ -54587,17 +54593,22 @@
       "doi": "10.1038/s41586-025-09811-4",
       "tool_id": "snpad",
       "version_reported": null,
-      "analysis_role": "Diploid genotype calling in ancient human genomes",
-      "use_summary": "snpAD called diploid genotypes by chromosome. The authors then filtered for mappability, depth and quality, merged the calls and annotated them with dbSNP.",
-      "implementation_scope_note": "Specific named workflow recovered from primary methods. GATK germline calling does not supply this distinct caller/model, platform or complete pipeline; integration and upstream validation remain pending.",
+      "analysis_role": "Ancient diploid genotype calling and downstream filtering",
+      "use_summary": "Called diploid genotypes by chromosome, then applied 35-base mappability, depth and quality filters for whole-genome analyses.",
+      "implementation_scope_note": "Across six P045 alignments, 73 of 73 reported numeric entries had the same most-supported allele set and 69 had identical base counts. Choosing site QUAL or genotype GQ retained 167,101 or 167,111 regional calls, with 326 heterozygotes in each. The deposit supplies pseudohaploid genotypes. Historical whole-genome diploid calls remain unavailable.",
       "matched_text": "snpAD",
       "evidence_paragraph_index": 38,
       "evidence_paragraph_sha256": "a130ec425519a650acdc03c1638620849129433e42e1b9e23befc2a39795a3e0",
       "evidence_section": "Methods / Analysis of complete genomes",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12872451/ (section: Methods / Analysis of complete genomes)",
       "source_role_qualification": {
-        "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
-        "attribution": "individually reviewed primary study"
+        "record": "docs/literature/snpad/PAPERS-SOURCE-ROLES.json",
+        "original_comparison": "docs/literature/snpad/ORIGINAL-COMPARISON.json",
+        "study_comparison": "docs/literature/snpad/STUDY-COMPARISON.json",
+        "previous_source_review": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       }
     },
     {

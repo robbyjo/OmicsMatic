@@ -1,0 +1,413 @@
+{
+  "jar_sha256": "75e88fa9e8373548f7d30e265b00d2290f37745bfc1415313ffa3cc9d35395d6",
+  "jar_bytes": 251050742,
+  "source_commit": "8357fb0d635d2b485b425d370912e50ab6a10eda",
+  "source_sha256": {
+    "src/main/java/org/jlinalg/cli/SnpAdNative.java": "1bc20d056be5b98fa62b0a655ba16b91242a13ea3ff53b17f438b2692294a0a7",
+    "src/main/java/org/jlinalg/cli/SnpAdNativeVcf.java": "100e22c5c69f8e8762d536fb4f2684e6e515ac7a0d3983d7dcbf19232d2fa508",
+    "src/main/java/org/jlinalg/cli/SnpAdCli.java": "e26d9c755d70f6625711c614dec61089f2f6a7ce962c87727dd43bc33d4097ea",
+    "src/main/java/org/jlinalg/cli/SnpAdOriginal.java": "b98ed18befefca17dbb450d0696207cbc6fc00bbdbe7eb6831337145287976a5",
+    "src/main/java/org/jlinalg/cli/SnpAdVcf.java": "8cd45a308e2ce386b58bc529e9d5c22e7ae3545516c1769613a3d4a8aead0cbe",
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "80a21a6d5f23c974e23d1409189a5bb75055d0ab0568542eb8fd2e32886a581a",
+    "src/main/resources/org/jlinalg/snpad/original.py": "52d3638e4c425feee2f4184dc6b59fd3d745a25bb2a28183a100fae3d8086b31",
+    "src/main/resources/org/jlinalg/snpad/release.json": "f607325de8e9385d505f7001ba5953ff238de9c6f79409dfe55893ef51726a41",
+    "src/test/java/org/jlinalg/cli/SnpAdNativeTest.java": "eba438bd4f7a71ae817c633421995d3986ef12fef85f9f61d6d25b2b8177a62a",
+    "src/test/java/org/jlinalg/cli/SnpAdWorkflowTest.java": "097748b2973521b1275f8733e80e689995fdd612f970e1baa1c190b8219d0d70"
+  },
+  "original_archive_sha256": "9f068b5bfccd5f10b579d57ef56336e60e504b8304564d8808e9ca7b5802d371",
+  "native_call_and_original_comparison_producer": "05beea473cf8d8ab2b0542e908638713d7fddcdeedfaf425065cb28793edeaec",
+  "public_commands": [
+    "snpad call",
+    "snpad filter-calls",
+    "snpad heterozygosity",
+    "snpad prepare-original",
+    "snpad join-original",
+    "snpad fit-original",
+    "snpad call-original"
+  ],
+  "native_commands": [
+    "snpad call",
+    "snpad filter-calls",
+    "snpad heterozygosity"
+  ],
+  "upstream_commands": [
+    "snpad prepare-original",
+    "snpad join-original",
+    "snpad fit-original",
+    "snpad call-original"
+  ],
+  "native_controls": {
+    "synthetic": {
+      "standard": {
+        "header_lines": 10,
+        "sites": 251,
+        "exact_complete_rows": 251,
+        "observations": 5629,
+        "phred_or_log_posterior_values": 2510,
+        "likelihood_values": 0,
+        "genotype_codes": {
+          "0/0": 14,
+          "0/1": 91,
+          "1/1": 51,
+          "1/2": 95
+        },
+        "all_nonlog_fields_exact": true,
+        "all_log_posteriors_within_tolerance": true,
+        "max_absolute_log_pp_difference": 0.0,
+        "completely_byte_identical": true
+      },
+      "reference_bias": {
+        "header_lines": 10,
+        "sites": 251,
+        "exact_complete_rows": 251,
+        "observations": 5629,
+        "phred_or_log_posterior_values": 2510,
+        "likelihood_values": 0,
+        "genotype_codes": {
+          "0/0": 13,
+          "0/1": 87,
+          "1/1": 51,
+          "1/2": 100
+        },
+        "all_nonlog_fields_exact": true,
+        "all_log_posteriors_within_tolerance": true,
+        "max_absolute_log_pp_difference": 0.0,
+        "completely_byte_identical": true
+      },
+      "gl": {
+        "header_lines": 11,
+        "sites": 251,
+        "exact_complete_rows": 251,
+        "observations": 5629,
+        "phred_or_log_posterior_values": 2510,
+        "likelihood_values": 2510,
+        "genotype_codes": {
+          "0/0": 14,
+          "0/1": 91,
+          "1/1": 52,
+          "1/2": 94
+        },
+        "all_nonlog_fields_exact": true,
+        "all_log_posteriors_within_tolerance": true,
+        "max_absolute_log_pp_difference": 0.0,
+        "completely_byte_identical": true
+      },
+      "log_posterior": {
+        "header_lines": 10,
+        "sites": 251,
+        "exact_complete_rows": 221,
+        "observations": 5629,
+        "phred_or_log_posterior_values": 2510,
+        "likelihood_values": 0,
+        "genotype_codes": {
+          "0/0": 14,
+          "0/1": 91,
+          "1/1": 51,
+          "1/2": 95
+        },
+        "all_nonlog_fields_exact": true,
+        "all_log_posteriors_within_tolerance": true,
+        "max_absolute_log_pp_difference": 1.1000000000007476e-18,
+        "completely_byte_identical": false
+      }
+    },
+    "vindija": {
+      "standard": {
+        "header_lines": 10,
+        "sites": 99479,
+        "exact_complete_rows": 99479,
+        "observations": 2887760,
+        "phred_or_log_posterior_values": 994790,
+        "likelihood_values": 0,
+        "genotype_codes": {
+          "0/0": 99189,
+          "1/1": 193,
+          "0/1": 96,
+          "1/2": 1
+        },
+        "all_nonlog_fields_exact": true,
+        "all_log_posteriors_within_tolerance": true,
+        "max_absolute_log_pp_difference": 0.0,
+        "completely_byte_identical": true
+      },
+      "reference_bias": {
+        "header_lines": 10,
+        "sites": 99479,
+        "exact_complete_rows": 99479,
+        "observations": 2887760,
+        "phred_or_log_posterior_values": 994790,
+        "likelihood_values": 0,
+        "genotype_codes": {
+          "0/0": 99187,
+          "1/1": 193,
+          "0/1": 98,
+          "1/2": 1
+        },
+        "all_nonlog_fields_exact": true,
+        "all_log_posteriors_within_tolerance": true,
+        "max_absolute_log_pp_difference": 0.0,
+        "completely_byte_identical": true
+      },
+      "gl": {
+        "header_lines": 11,
+        "sites": 99479,
+        "exact_complete_rows": 99479,
+        "observations": 2887760,
+        "phred_or_log_posterior_values": 994790,
+        "likelihood_values": 994790,
+        "genotype_codes": {
+          "0/0": 99190,
+          "1/1": 193,
+          "0/1": 95,
+          "1/2": 1
+        },
+        "all_nonlog_fields_exact": true,
+        "all_log_posteriors_within_tolerance": true,
+        "max_absolute_log_pp_difference": 0.0,
+        "completely_byte_identical": true
+      },
+      "log_posterior": {
+        "header_lines": 10,
+        "sites": 99479,
+        "exact_complete_rows": 79366,
+        "observations": 2887760,
+        "phred_or_log_posterior_values": 994790,
+        "likelihood_values": 0,
+        "genotype_codes": {
+          "0/0": 99189,
+          "1/1": 193,
+          "0/1": 96,
+          "1/2": 1
+        },
+        "all_nonlog_fields_exact": true,
+        "all_log_posteriors_within_tolerance": true,
+        "max_absolute_log_pp_difference": 1.0000000000085785e-15,
+        "completely_byte_identical": false
+      }
+    }
+  },
+  "original_scientific_controls": {
+    "acquisition": {
+      "region": "21:20000001-20100000",
+      "reads": 59016,
+      "published_sites": 68859,
+      "bam": "https://cdna.eva.mpg.de/neandertal/Vindija/bam/Pruefer_etal_2017/Vindija33.19/Vi33.19.chr21.indel_realn.bam",
+      "official_calls": "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Vindija33.19/chr21_mq25_mapab100.vcf.gz",
+      "reference": "https://ftp.ensembl.org/pub/release-75/fasta/homo_sapiens/dna/Homo_sapiens.GRCh37.75.dna.chromosome.21.fa.gz",
+      "reference_sequence_md5": "2979a6085bfe28e3ad6f552f361ed74d"
+    },
+    "tested_cases": [
+      "full_prepare",
+      "joint_fit",
+      "full_calls",
+      "partition0",
+      "partition1",
+      "join_libraries",
+      "fast_joint",
+      "bias_joint",
+      "single_pass",
+      "gl",
+      "pplog"
+    ],
+    "historical_vcf": {
+      "reconstructed": 99479,
+      "deposited": 68859,
+      "shared_positions": 68859,
+      "reference_alleles_equal": 68859,
+      "genotypes_equal": 68859,
+      "genotypes_different": 0,
+      "genotype_fraction_equal": 1.0,
+      "shared_both_gq30": 68844,
+      "gq30_genotypes_equal": 68844,
+      "shared_heterozygous_published": 56,
+      "shared_heterozygous_reconstructed": 56,
+      "shared_same_heterozygous_genotype": 56,
+      "equal_depth": 68859,
+      "equal_genotype_quality": 15,
+      "gq_median_absolute_difference": 7.0,
+      "gq_max_absolute_difference": 91.0,
+      "equal_complete_posterior_vectors": 0,
+      "same_posterior_cells": 71371,
+      "posterior_cells_compared": 688590,
+      "max_absolute_phred_posterior_difference": 3220,
+      "median_reconstructed_minus_published_depth": 0,
+      "scope": "Same-position unordered allele pairs. Deposited MQ25/mappability-100 calls; reconstruction fits its own 100-kb region, combines read groups and admits all regional callable sites. Concordance with historical calls is not an accuracy estimate."
+    },
+    "original_archive_sha256": "9f068b5bfccd5f10b579d57ef56336e60e504b8304564d8808e9ca7b5802d371",
+    "original_executables": {
+      "Bam2snpAD": "be64143ed836703f8ac7366c8f0d97071d78352f453673809ec817c298d4717a",
+      "snpAD": "5828696412250663d22d3c03308f0f21892cdc83ffce5d630042f255f50ce2e5",
+      "snpADCall": "7eb4e35ac4985038c2c546c31f0112674ed666511401f39c5f103ad320f083fb",
+      "snpADjoin": "e99bef699456b98d1b08c1155047f60d463c3b3c9bc60cf203a8cc1ae4ab75e3"
+    },
+    "observed_process_diagnostics": {
+      "zero_prior": {
+        "direct_exit": 1,
+        "exit": 2,
+        "prominent_warning": true,
+        "scientific_outputs": []
+      },
+      "impossible_model": {
+        "direct_exit": 0,
+        "unsigned_sentinel_observed": true,
+        "exit": 2,
+        "prominent_warning": true,
+        "scientific_outputs": []
+      },
+      "cross_chromosome_join": {
+        "direct_exit": 0,
+        "original_output_rows": 2,
+        "true_coordinate_union": 3,
+        "exit": 2,
+        "prominent_warning": true,
+        "scientific_outputs": []
+      },
+      "missing_runtime": {
+        "exit": 3,
+        "prominent_warning": true,
+        "scientific_outputs": []
+      },
+      "single_pass_with_errors": {
+        "direct_exit": -11,
+        "valid_fitted_errors": false,
+        "packaged_choice": "priors-only with a warning; exercised on genuine input"
+      }
+    }
+  },
+  "study_aggregate_validation": {
+    "reconstructed_regions": {
+      "P025": {
+        "regions_checked": 2,
+        "sites_compared": [
+          186797,
+          187371
+        ]
+      },
+      "P045": {
+        "regions_checked": 1,
+        "sites_compared": [
+          189789
+        ]
+      }
+    },
+    "printed_genotypes": {
+      "sample_sites": 62,
+      "native_original_records_exact": 62,
+      "publisher_reported": 59,
+      "reported_GT_exact": 59,
+      "reported_GT_different": 0,
+      "publisher_missing": 3,
+      "pdf_loci": 31,
+      "workbook_coordinates_confirmed": 31,
+      "reference_fasta_generation": "1575676516091053",
+      "reference_fai_generation": "1575676515993281",
+      "interval_half_width": 1000,
+      "parameters": "Independent donor-specific chromosome-22 regional matrices and priors transferred to the printed loci. Genome-wide fits and final exclusion masks are unavailable."
+    },
+    "comparative_vindija": {
+      "published_table": "S3.1, Vindija chromosome 22",
+      "published_heterozygous": 3232,
+      "published_total": 17487229,
+      "masked": {
+        "rows": 19636250,
+        "hom_ref": 19604532,
+        "heterozygous": 3818,
+        "hom_alt": 27900,
+        "missing": 0,
+        "depth_10_to_50": 19600612,
+        "depth_10_to_50_het": 3813,
+        "entire_native_table_matches": true,
+        "difference_from_published_heterozygotes": 586,
+        "difference_from_published_total": 2149021
+      },
+      "all": {
+        "rows": 21150949,
+        "hom_ref": 21114602,
+        "heterozygous": 4750,
+        "hom_alt": 31597,
+        "missing": 0,
+        "depth_10_to_50": 20594245,
+        "depth_10_to_50_het": 4325,
+        "entire_native_table_matches": true,
+        "difference_from_published_heterozygotes": 1518,
+        "difference_from_published_total": 3663720
+      }
+    }
+  },
+  "study_guard_recheck": {
+    "schema_version": 1,
+    "status": "PASS",
+    "original_study_producer": "05beea473cf8d8ab2b0542e908638713d7fddcdeedfaf425065cb28793edeaec",
+    "jar_sha256": "75e88fa9e8373548f7d30e265b00d2290f37745bfc1415313ffa3cc9d35395d6",
+    "cases": [
+      {
+        "case": "P025-comparative-Vindija-masked-chr22",
+        "table_rows": 2,
+        "entire_previous_table_byte_identical": true,
+        "called_diploid": 19636250,
+        "heterozygous": 3818
+      },
+      {
+        "case": "P045-regional-site-QUAL",
+        "table_rows": 2,
+        "entire_previous_table_byte_identical": true,
+        "called_diploid": 167101,
+        "heterozygous": 326
+      },
+      {
+        "case": "P045-regional-genotype-GQ",
+        "table_rows": 2,
+        "entire_previous_table_byte_identical": true,
+        "called_diploid": 167111,
+        "heterozygous": 326
+      }
+    ]
+  },
+  "original_references": {
+    "objects": 1,
+    "verified_bytes": 10716588
+  },
+  "study_references": {
+    "objects": 2,
+    "verified_bytes": 25344945
+  },
+  "evidence_sha256": {
+    "PAPERS-SOURCE-ROLES.json": "d69cd7a2d4a00bdb516394c3b4ff859904e40aee74eadf9c1335797d6863587d",
+    "BUILD.json": "ed0afaa16b3170b633bc8b201a359371c438fd2d764639f0da1ee81105457448",
+    "NATIVE-COMPARISON.json": "d1b045a5da8062dc0f81fe5fdd52d2b8665b9043f8d20c9535fae7fb6f5b6830",
+    "ORIGINAL-RUNTIME.json": "34b5c02e4b044e2b947b5f907d11cb14fd1a154d11e1cc9fe1e3de56a971d4f0",
+    "ORIGINAL-DIAGNOSTICS.json": "04b83c9aa2e90e18f33c3f70c01b1d1634e088a0166a982a38621031ae13feba",
+    "ORIGINAL-REFERENCES.json": "71a63b40eebed95e67d8c6a4faa132b9e88b281450f08f0f8c6ad0b51848f8d9",
+    "ORIGINAL-COMPARISON.json": "5bc52781da2d9d59f35981fd60bc7456fffc94bfc929de8bb4a08162b9a78857",
+    "STUDY-COMPARISON.json": "0c4c0d13e99f0e90ec29ddb4cb2a166e71d354b65cf37136f9f027dfdd1df016",
+    "STUDY-GUARD-RECHECK.json": "bb1e5eac355dece2278d4e81caf1f23383023bbeba7a6f39c0e50475fbcfaba4",
+    "STUDY-REFERENCES.json": "05eae21e29fa5d7d9ab51fda5d4d9b80a5b7a2d1c5c6403ba4c47df7d37c5be3"
+  },
+  "counts": {
+    "papers": 250,
+    "named_labels": 572,
+    "provider_definitions": 613,
+    "observations": 2967,
+    "reviewed_uses": 2967,
+    "pending_uses": 0,
+    "scoped_families": 320,
+    "native": 89,
+    "upstream": 231,
+    "missing_labels": 231,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "17c38c4f898f7aaf16e31a73da43c0b3c77e3991",
+  "source_role_record": "docs/literature/snpad/PAPERS-SOURCE-ROLES.json",
+  "previous_status": "missing",
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0,
+  "qualified_family_credit": 1,
+  "new_observations": 0,
+  "status": "native-subset-validated",
+  "implementation_scope": "Native Java calls diploid genotypes from strand-specific observations, fitted substitution matrices and genotype priors, filters VCF records and summarizes heterozygosity. The original 0.3.11 workflow prepares observations from indexed alignments, joins read groups, estimates error profiles and priors, and calls genotypes. On 99,479 Vindija sites the native ordinary and GL VCFs matched the original byte for byte. All 68,859 shared historical genotypes and depths matched, while genotype quality matched on 15 sites.",
+  "required_actions": "Match error-profile IDs and genotype priors to the same sample and reference. Choose the quality and depth fields used by the study. The original GL branch assigns AA unit prior and can change the genotype. SKIP3 identifies a missing input or runtime. FAIL2 identifies an invalid model, an undefined posterior or an upstream failure.",
+  "paper_notes": {
+    "P025": "All 59 numerical P025 diploid genotypes printed for 31 loci matched the regional calculation. Three published genotypes were missing. For the separate Vindija comparison, the masked chromosome 22 archive yielded 3,818 heterozygotes among 19,636,250 calls. The paper reports 3,232 among 17,487,229. Reproducing its denominator requires the original site intersection.",
+    "P045": "Across six P045 alignments, 73 of 73 reported numeric entries had the same most-supported allele set and 69 had identical base counts. Choosing site QUAL or genotype GQ retained 167,101 or 167,111 regional calls, with 326 heterozygotes in each. The deposit supplies pseudohaploid genotypes. Historical whole-genome diploid calls remain unavailable."
+  }
+}

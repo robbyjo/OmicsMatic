@@ -1,3 +1,17 @@
+# snpAD ancient human genotype calling
+
+250 papers · 572 named tools · 320 validated families (89 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 231 missing labels.
+
+Native Java calls diploid genotypes from strand-specific observations, fitted substitution matrices and genotype priors, filters VCF records and summarizes heterozygosity. The original 0.3.11 workflow prepares observations from indexed alignments, joins read groups, estimates error profiles and priors, and calls genotypes. On 99,479 Vindija sites the native ordinary and GL VCFs matched the original byte for byte. All 68,859 shared historical genotypes and depths matched, while genotype quality matched on 15 sites. All 59 numerical P025 diploid genotypes printed for 31 loci matched the regional calculation. Three published genotypes were missing. For the separate Vindija comparison, the masked chromosome 22 archive yielded 3,818 heterozygotes among 19,636,250 calls. The paper reports 3,232 among 17,487,229. Reproducing its denominator requires the original site intersection. Across six P045 alignments, 73 of 73 reported numeric entries had the same most-supported allele set and 69 had identical base counts. Choosing site QUAL or genotype GQ retained 167,101 or 167,111 regional calls, with 326 heterozygotes in each. The deposit supplies pseudohaploid genotypes. Historical whole-genome diploid calls remain unavailable.
+
+**Warnings and required actions**
+
+Match error-profile IDs and genotype priors to the same sample and reference. Choose the quality and depth fields used by the study. The original GL branch assigns AA unit prior and can change the genotype. SKIP3 identifies a missing input or runtime. FAIL2 identifies an invalid model, an undefined posterior or an upstream failure.
+
+[Command and comparison results](../../literature/snpad/WORKFLOW.md)
+
+---
+
 # CRUK-CI ampliconseq targeted variant calling
 
 250 papers · 572 named tools · 319 validated families (88 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 232 missing labels.
@@ -3118,7 +3132,7 @@ Nature · 2024-12-12 · [DOI](https://doi.org/10.1038/s41586-024-08420-x) · [Pr
 | GATK | Realigned indels before calling ancient human genotypes from reads filtered by base quality and length. The authors used a stricter length threshold for error-sensitive analyses. | Methods / Data processing, general filters and genotyping |
 | KIN | The authors estimated relationships between ancient individuals using KIN on 1240k capture sites above 0.05× coverage. They analyzed individual bone specimens and then combined libraries from specimens assigned to the same person. They compared all reads to a deaminated subset and tested contamination estimates. | Methods / Detection of biological kinship and inbreeding |
 | SAMtools | The ancient human DNA libraries used a MAPQ threshold of 25 and library-specific length cutoffs obtained from a separate analysis. | Methods / Data processing, general filters and genotyping |
-| snpAD | Estimated ancient-DNA substitution-error profiles and genotype frequencies, then called the most likely genotype per site/chromosome in the Zlaty kun and Ranis13 high-coverage genomes. | Methods / Data processing, general filters and genotyping |
+| snpAD | Estimated error rates and genotype frequencies per chromosome with snpAD 0.3.11 and called diploid genotypes on two high-coverage ancient genomes. | Methods / Data processing, general filters and genotyping |
 
 XML SHA-256: `3dabca1b006902b4626ef32f25970a049a0a8db449693cab72232e96e8f80bdd`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 
@@ -3584,7 +3598,7 @@ Nature · 2025-12-03 · [DOI](https://doi.org/10.1038/s41586-025-09811-4) · [Pr
 | PLINK | Filters and LD-prunes the ancient/modern comparison dataset, uses PLINK --pca for the analysis described as PCoA, and computes ROH for complete genomes. | Methods / Analysis of pseudohaploidized data |
 | SAMtools | The authors merged resequenced human libraries before duplicate collapse. A separate Y-chromosome procedure used pileup for haplogroup assignment. | Methods / Data processing and authentication |
 | smartpca | Ran unprojected and least-squares-projected smartpca analyses of pseudohaploidized data with reported shrinkmode YES and r2thresh 0.7. | Methods / Analysis of pseudohaploidized data |
-| snpAD | snpAD called diploid genotypes by chromosome. The authors then filtered for mappability, depth and quality, merged the calls and annotated them with dbSNP. | Methods / Analysis of complete genomes |
+| snpAD | Called diploid genotypes by chromosome, then applied 35-base mappability, depth and quality filters for whole-genome analyses. | Methods / Analysis of complete genomes |
 | SnpEff | Annotated biallelic SNPs using the hg38kg supported genome. | Methods / Analysis of complete genomes |
 
 XML SHA-256: `7c8702baac1241ce1024443b7ab56c6377a83c2d6469598e3ce05a1d01224609`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).

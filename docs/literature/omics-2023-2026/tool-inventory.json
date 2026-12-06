@@ -36492,21 +36492,49 @@
     "name": "snpAD",
     "pattern": "(?<![A-Za-z0-9_])(?:snpAD)(?![A-Za-z0-9_])",
     "role": "Ancient-DNA error-aware genotype calling",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Specific named workflow recovered from primary methods. GATK germline calling does not supply this distinct caller/model, platform or complete pipeline; integration and upstream validation remain pending.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/SnpAdCli.java",
+    "coverage_note": "Native Java calls diploid genotypes from strand-specific observations, fitted substitution matrices and genotype priors, filters VCF records and summarizes heterozygosity. The original 0.3.11 workflow prepares observations from indexed alignments, joins read groups, estimates error profiles and priors, and calls genotypes. On 99,479 Vindija sites the native ordinary and GL VCFs matched the original byte for byte. All 68,859 shared historical genotypes and depths matched, while genotype quality matched on 15 sites.",
     "paper_count": 2,
     "papers": [
       "P025",
       "P045"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Specific named workflow recovered from primary methods. GATK germline calling does not supply this distinct caller/model, platform or complete pipeline; integration and upstream validation remain pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/SnpAdCli.java",
+    "implementation_scope": "Native Java calls diploid genotypes from strand-specific observations, fitted substitution matrices and genotype priors, filters VCF records and summarizes heterozygosity. The original 0.3.11 workflow prepares observations from indexed alignments, joins read groups, estimates error profiles and priors, and calls genotypes. On 99,479 Vindija sites the native ordinary and GL VCFs matched the original byte for byte. All 68,859 shared historical genotypes and depths matched, while genotype quality matched on 15 sites.",
+    "validation_note": "Match error-profile IDs and genotype priors to the same sample and reference. Choose the quality and depth fields used by the study. The original GL branch assigns AA unit prior and can change the genotype. SKIP3 identifies a missing input or runtime. FAIL2 identifies an invalid model, an undefined posterior or an upstream failure.",
     "additional_source_role_records": [
       "docs/literature/omics-study-roles/SOURCE-ROLES.json"
-    ]
+    ],
+    "public_commands": [
+      "snpad call",
+      "snpad filter-calls",
+      "snpad heterozygosity",
+      "snpad prepare-original",
+      "snpad join-original",
+      "snpad fit-original",
+      "snpad call-original"
+    ],
+    "native_commands": [
+      "snpad call",
+      "snpad filter-calls",
+      "snpad heterozygosity"
+    ],
+    "upstream_commands": [
+      "snpad prepare-original",
+      "snpad join-original",
+      "snpad fit-original",
+      "snpad call-original"
+    ],
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/snpad/CATALOG-SCOPE.json",
+    "source_role_qualification": "docs/literature/snpad/PAPERS-SOURCE-ROLES.json",
+    "current_documentation": "docs/literature/snpad/WORKFLOW.md",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "rmats",
