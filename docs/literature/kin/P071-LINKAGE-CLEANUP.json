@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "source_commit": "2db7981931b16881621addab5b32906da862d03c",
+  "platform": "Authorized Linux host",
+  "cleanup_scope": "Paths below are relative to the restricted P071 linkage workspace. The complete absolute-path receipt remains with the private evidence.",
+  "removed_files": [
+    "s1s3/publisher.xlsx",
+    "s1s3/41586_2025_9799_MOESM1_ESM.pdf",
+    "portal/bioproject_rows.json",
+    "portal/biosample_links.json"
+  ],
+  "removed_empty_directory": "s1s3",
+  "checks": [
+    "Resolved regular task-owned files, no symbolic links or nested Git checkout, no other process with an open descriptor to the four files.",
+    "Both public publisher files matched their respective immutable GCS generations by full size and SHA-256 on the cleanup host.",
+    "The two intermediate metadata views were regenerated in memory from the preserved BioProject HTML and matched byte for byte.",
+    "All 143 other private evidence, crosswalk and recovery files retained the same SHA-256 after removal."
+  ],
+  "recovery": {
+    "publisher_references": "STUDY-REFERENCES.json",
+    "verified_publisher_bytes": 25375002,
+    "spreadsheet_generation": "1796545231958600",
+    "supplementary_pdf_generation": "1796545239932083",
+    "derived_views": "Run the retained private verify-private-source.py --restore-derived against the BioProject snapshot."
+  },
+  "removed_logical_file_bytes": 25421080,
+  "removed_allocated_bytes_including_directory": 25432064,
+  "available_bytes_before": 1704071757824,
+  "available_bytes_after": 1704097189888,
+  "free_space_change_bytes": 25432064
+}

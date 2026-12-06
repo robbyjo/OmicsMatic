@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "publication": "ad205bec07152cfb6dbc983553cb659485c28091",
+  "platform": "authorized Linux analysis host",
+  "measured_available_bytes_recovered": 386629632,
+  "source_and_verified_duplicates": {
+    "source_scratch_root": "/tmp/omicsmatic-kin-sources-20261206",
+    "removed_source_files": 214,
+    "removed_source_directories_including_root": 36,
+    "verified_duplicate_files_removed": 323,
+    "empty_directories_removed_from_superseded_runs": 32,
+    "target_allocated_bytes": 136413184,
+    "filesystem_available_before": 1703685095424,
+    "filesystem_available_after": 1703821475840,
+    "measured_available_bytes_recovered": 136380416,
+    "verified_gcs_objects": 6,
+    "bytes_fully_read_back_from_exact_generations": 122131268,
+    "public_reference_receipts": [
+      "docs/literature/kin/STUDY-REFERENCES.json",
+      "docs/literature/ancibd/ORIGINAL-PAIR-REFERENCES.json"
+    ],
+    "checks": [
+      "Confirmed all six local input copies were byte-identical to the pinned GCS generations before removal.",
+      "Verified the staged source and reference directory had no symlinks, nested worktrees or active file ownership.",
+      "Compared each superseded result file with its retained replacement and removed only identical files.",
+      "Preserved the historical preparation driver and every unique earlier study log, manifest and comparison.",
+      "Verified complete filesystem inventories and file contents of the retained inputs, preparation outputs and accepted study comparisons."
+    ]
+  },
+  "obsolete_software_copy": {
+    "jar_bytes": 250241197,
+    "jar_sha256": "6e4c3c9969f57430663b2015e64a391f1f7f3f7842c54937dd5c86b46aac8686",
+    "source_commit": "9c617cc18f97272e3919bd11314f97aebbf8f444",
+    "verified_build_source_files": 8,
+    "build_recovery": "docs/literature/kin/BUILD.json",
+    "target_allocated_bytes": 250249216,
+    "filesystem_available_before": 1703821185024,
+    "filesystem_available_after": 1704071434240,
+    "measured_available_bytes_recovered": 250249216,
+    "checks": [
+      "All KIN study consumers released the temporary JAR.",
+      "Verified the JAR size and published digest, the eight source hashes in Git, and absence of open file descriptors before removal.",
+      "Verified both final private study receipts and the deployed original KIN runtime."
+    ]
+  },
+  "private_recovery": "Authorized members can locate the complete retained paths, generation checks, pair tables and private cleanup ledgers through the private project handoff entry titled KIN study replay and published-table comparisons. The public guide is docs/literature/kin/PAPERS.md."
+}
