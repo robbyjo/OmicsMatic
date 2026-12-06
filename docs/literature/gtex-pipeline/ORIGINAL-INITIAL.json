@@ -1,0 +1,23 @@
+{
+  "status": "SUPERSEDED",
+  "producer_sha256": "b3e7db4fd7291bcfff377107db9e603fef115fff067c34a9afdd90957cf0b1f6",
+  "failed_cases": [
+    "kidney-tmm",
+    "kidney-tmm-parquet"
+  ],
+  "normalization": "native TMM",
+  "inputs": {
+    "genes": 56200,
+    "samples": 73,
+    "nonzero_genes_for_tmm": 49067
+  },
+  "result_genes": 24807,
+  "scores": 1810911,
+  "values_different_above_2e_12": 14,
+  "affected_genes": 7,
+  "affected_samples": 8,
+  "max_absolute_error": 0.06019362518275595,
+  "cause": "Dividing a scalar natural logarithm by ln(2) rounded tied log2 values differently from NumPy. Two sample factors had different trim membership across 327 and 330 genes, enough to change seven pairwise row ranks.",
+  "independent_followup": "An exponent-and-mantissa log2 calculation recovered all original trim masks for all 73 samples. The source-based implementation passed an independent JVM rank check on the 56,200 by 73 count matrix.",
+  "other_cases": "All 14 complete RSEM text and Parquet matrices, full and restricted QN, restricted TMM, 10 expression edge cases and seven RSEM edge cases passed. Original-adapter full TMM matched Broad and the historical GTEx v8 Kidney Cortex matrix."
+}

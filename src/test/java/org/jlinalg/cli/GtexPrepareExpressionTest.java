@@ -81,6 +81,21 @@ class GtexPrepareExpressionTest {
         assertThrows(IOException.class,() -> GtexPrepareExpression.filter(longer,shorter,1,1,1,true));
     }
 
+    @Test void kidneyLibrariesPreserveOriginalTiedAbundanceAtTrimCutoff() {
+        int[] observed = {85646061,72763239};
+        double[] oracle = {-0x1.93cbe08834fc5p+4,-0x1.91ea3bfbfec5cp+4};
+        for (int k = 0; k < observed.length; k++) {
+            for (int count : new int[]{1,2,4}) {
+                double x = count / (double) observed[k];
+                double r = (4 / count) / 73064425.0;
+                double actual = .5 * (GtexPrepNormalization.log2(x) + GtexPrepNormalization.log2(r));
+                assertEquals(oracle[k],actual);
+            }
+        }
+        assertEquals(-1074,GtexPrepNormalization.log2(Double.MIN_VALUE));
+        assertEquals(Double.NEGATIVE_INFINITY,GtexPrepNormalization.log2(0));
+    }
+
     @Test void originalFloat32EffectiveLibraries() {
         double[][] counts = {{15.25,40,1.75},{8.5,1.25,15.75},{10,80,9.5},{2,1,60},{3,14,19}};
         // Direct pyQTL 0.1.10, np.float32 input, pandas 2.2.3 and NumPy 1.26.4.

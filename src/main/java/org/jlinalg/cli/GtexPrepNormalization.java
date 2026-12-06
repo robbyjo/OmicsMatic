@@ -91,15 +91,33 @@ final class GtexPrepNormalization {
         return total;
     }
 
+    /**
+     * Splits off the exactly representable binary exponent. Forming log(x)/log(2) for tiny
+     * fractions can split equal TMM abundances by one ulp and move entire tied groups across a trim boundary.
+     */
+    static double log2(double x) {
+        if (!(x > 0) || !Double.isFinite(x)) return Math.log(x);
+        int exponent = Math.getExponent(x);
+        if (exponent == Double.MIN_EXPONENT - 1) {
+            // Normalize subnormals before extracting the significand.
+            exponent = Math.getExponent(Math.scalb(x, 54)) - 54;
+        }
+        double mantissa = Math.scalb(x, -exponent);
+        if (mantissa > Math.sqrt(2.0)) {
+            mantissa *= .5;
+            exponent++;
+        }
+        return exponent + Math.log1p(mantissa - 1.0) / Math.log(2.0);
+    }
+
     private static double factor(double[][] y, double[] lib, int sample, int ref, Storage precision) {
         double[] m = new double[y.length], a = new double[y.length], variance = new double[y.length];
         int n = 0;
-        double ln2 = Math.log(2.0);
         for (double[] row : y) {
             double obs = row[sample], reference = row[ref];
             double x = precision.cast(obs / lib[sample]), r = precision.cast(reference / lib[ref]);
-            double ratio = precision.cast(Math.log(precision.cast(x / r)) / ln2);
-            double abundance = precision.cast(.5 * (precision.cast(Math.log(x) / ln2) + precision.cast(Math.log(r) / ln2)));
+            double ratio = precision.cast(log2(precision.cast(x / r)));
+            double abundance = precision.cast(.5 * (precision.cast(log2(x)) + precision.cast(log2(r))));
             if (!Double.isFinite(ratio) || !Double.isFinite(abundance) || abundance <= -1e10) continue;
             m[n] = ratio;
             a[n] = abundance;
