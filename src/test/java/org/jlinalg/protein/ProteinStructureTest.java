@@ -17,4 +17,43 @@ class ProteinStructureTest {
     @Test void paeDirectionsStayAsymmetricAndRegionsAreExplicit(){double[][] matrix={{0,2},{10,0}};var result=ProteinStructure.pae(matrix,List.of(new ProteinStructure.Region("A",1,1),new ProteinStructure.Region("B",2,2)),4);assertEquals(2,result.stream().filter(r->r.alignedRegion().equals("A")&&r.evaluatedRegion().equals("B")).findFirst().orElseThrow().mean());assertEquals(10,result.stream().filter(r->r.alignedRegion().equals("B")&&r.evaluatedRegion().equals("A")).findFirst().orElseThrow().mean());assertThrows(IllegalArgumentException.class,()->ProteinStructure.pae(matrix,List.of(new ProteinStructure.Region("out",1,3)),4));assertThrows(IllegalArgumentException.class,()->ProteinStructure.pae(new double[][]{{0,-1},{1,0}},List.of(),4));assertThrows(IllegalArgumentException.class,()->ProteinStructure.pae(matrix,List.of(),3));}
     @Test void chainsAlternateLocationsAndPeptideAmbiguityAreNotChosenByConfidence(){String source=atom(1,"ALA","A",1,"","A",99)+atom(2,"ALA","A",1,"","",10)+atom(3,"ALA","A",1,"","B",100)+atom(4,"ALA","B",1,"","",90);var model=ProteinStructure.parse(source,"pdb",1,true,10);assertThrows(IllegalArgumentException.class,()->ProteinStructure.assess(model,"","A",1,Map.of(),""));assertEquals(10,ProteinStructure.assess(model,"A","A",1,Map.of(),"").meanPlddt());assertEquals(List.of(1,3),ProteinStructure.peptidePositions("ACAC","AC"));assertEquals(List.of(),ProteinStructure.peptidePositions("ACAC","VV"));assertThrows(IllegalArgumentException.class,()->ProteinStructure.parse(atom(1,"ALA","A",1,"","",90)+atom(2,"ALA","A",1,"","",80),"pdb",1,true,10));}
     @Test void fastaIdentityStopsAndUnknownResiduesRemainExplicit(){var parsed=ProteinStructure.fasta(">isoform-2 source version\na c\nDU\n",2,10);assertEquals("ACDU",parsed.get("isoform-2"));assertThrows(IllegalArgumentException.class,()->ProteinStructure.fasta(">same\nAC\n>same\nAD\n",3,10));assertThrows(IllegalArgumentException.class,()->ProteinStructure.sequence("ACD*"));assertThrows(IllegalArgumentException.class,()->ProteinStructure.fasta(">too-long\nACDE\n",2,3));var x=ProteinStructure.parse(atom(1,"UNK","A",1,"","",50),"pdb",1,true,10);assertEquals(1,ProteinStructure.assess(x,"A","X",1,Map.of(),"").ambiguousAminoAcids());}
+    @Test void depositDeclaresModifiedParentWithoutTreatingFreeLigandsAsPolymer() {
+        String modification="MODRES 5UK5 MLY B   76  LYS  MODIFIED RESIDUE\n";
+        String first=atom(1,"MLY","B",76,"","",20).replace("ATOM  ","HETATM");
+        String free=atom(2,"MLY","B",80,"","",20).replace("ATOM  ","HETATM");
+        var pdb=ProteinStructure.parse(modification+first+free,"pdb",1,false,10);
+        assertEquals(1,pdb.residues().size());
+        assertEquals('K',pdb.residues().get(0).aminoAcid());
+        assertEquals("MLY",pdb.residues().get(0).residueName());
+
+        String cif="""
+                data_test
+                loop_
+                _entity_poly_seq.entity_id
+                _entity_poly_seq.num
+                _entity_poly_seq.mon_id
+                1 1 MLY
+                loop_
+                _atom_site.group_PDB
+                _atom_site.label_atom_id
+                _atom_site.label_comp_id
+                _atom_site.label_asym_id
+                _atom_site.label_entity_id
+                _atom_site.label_seq_id
+                _atom_site.auth_seq_id
+                _atom_site.Cartn_x
+                _atom_site.Cartn_y
+                _atom_site.Cartn_z
+                HETATM CA MLY B 1 1 76 1 2 3
+                HETATM CA MLY C 2 . 80 2 3 4
+                HETATM CA CA D 3 . 81 8 9 0
+                loop_
+                _pdbx_struct_mod_residue.label_comp_id
+                _pdbx_struct_mod_residue.parent_comp_id
+                MLY LYS
+                """;
+        var model=ProteinStructure.parse(cif,"cif",1,false,10);
+        assertEquals(List.of("B"),model.chains());assertEquals("K",model.polymerSequences().get("B"));
+        assertEquals("MLY",model.residues().get(0).residueName());
+    }
 }

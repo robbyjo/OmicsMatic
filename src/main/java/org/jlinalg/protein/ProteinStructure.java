@@ -55,10 +55,19 @@ public final class ProteinStructure {
     private static Model finish(Map<String,Atom> atoms,Map<String,String> polymer,Set<Integer> models,String format){if(atoms.isEmpty())throw new IllegalArgumentException("No protein C-alpha coordinates for the selected model");var residues=atoms.values().stream().map(Atom::residue).sorted(Comparator.comparing(Residue::chain).thenComparingInt(r->r.modelPosition()>0?r.modelPosition():r.authorNumber()).thenComparing(Residue::insertion)).toList();return new Model(residues,polymer,models,format);}
     private static Model pdb(String text,int selected,boolean confidence,int bound) {
         var atoms=new LinkedHashMap<String,Atom>();var sequences=new LinkedHashMap<String,StringBuilder>();var models=new java.util.TreeSet<Integer>();int model=1;
-        for(String line:text.split("\\R")){String record=part(line,0,6).trim();if(record.equals("MODEL")){model=integer(part(line,10,14).trim(),"PDB model");continue;}if(record.equals("SEQRES")){String chain=part(line,11,12).trim();String residues=part(line,19,line.length()).trim();for(String name:residues.split("\\s+"))if(!name.isBlank())sequences.computeIfAbsent(chain,key->new StringBuilder()).append(amino(name));continue;}
-            if(!Set.of("ATOM","HETATM").contains(record)||!part(line,12,16).trim().equals("CA"))continue;String name=part(line,17,20).trim();if(record.equals("HETATM")&&!AMINO.containsKey(name))continue;models.add(model);if(model!=selected)continue;
+        String[] lines=text.split("\\R");
+        var parents=new LinkedHashMap<String,Character>();
+        var sites=new java.util.HashSet<String>();
+        for(String line:lines) if(part(line,0,6).equals("MODRES")) {
+            String name=part(line,12,15).trim(), chain=part(line,16,17).trim();
+            addParent(parents,name,part(line,24,27).trim());
+            sites.add(name+":"+chain+":"+part(line,18,22).trim()+":"+part(line,22,23).trim());
+        }
+        for(String line:lines){String record=part(line,0,6).trim();if(record.equals("MODEL")){model=integer(part(line,10,14).trim(),"PDB model");continue;}if(record.equals("SEQRES")){String chain=part(line,11,12).trim();String residues=part(line,19,line.length()).trim();for(String name:residues.split("\\s+"))if(!name.isBlank())sequences.computeIfAbsent(chain,key->new StringBuilder()).append(amino(name,parents));continue;}
+            if(!Set.of("ATOM","HETATM").contains(record)||!part(line,12,16).trim().equals("CA"))continue;String name=part(line,17,20).trim();if(record.equals("HETATM")&&!AMINO.containsKey(name) && (!parents.containsKey(name) ||
+                    !sites.contains(name+":"+part(line,21,22).trim()+":"+part(line,22,26).trim()+":"+part(line,26,27).trim())))continue;models.add(model);if(model!=selected)continue;
             int number=integer(part(line,22,26).trim(),"PDB residue number");String insertion=part(line,26,27).trim();double score=confidence?optional(part(line,60,66).trim()):Double.NaN;
-            add(atoms,new Residue(part(line,21,22).trim(),insertion.isEmpty()&&number>0?number:0,number,insertion,amino(name),name,decimal(part(line,30,38).trim()),decimal(part(line,38,46).trim()),decimal(part(line,46,54).trim()),score),part(line,16,17).trim(),bound);
+            add(atoms,new Residue(part(line,21,22).trim(),insertion.isEmpty()&&number>0?number:0,number,insertion,amino(name,parents),name,decimal(part(line,30,38).trim()),decimal(part(line,38,46).trim()),decimal(part(line,46,54).trim()),score),part(line,16,17).trim(),bound);
         }
         var polymer=new LinkedHashMap<String,String>();sequences.forEach((key,value)->polymer.put(key,value.toString()));return finish(atoms,polymer,models,"pdb");
     }
@@ -71,16 +80,57 @@ public final class ProteinStructure {
         if(tokens.size()>2000000)throw new IllegalArgumentException("CIF exceeds token storage bound");
     }return tokens;}
     private static boolean control(Token token){String text=token.value();return !token.quoted()&&(text.startsWith("_")||text.equals("loop_")||text.equals("stop_")||text.startsWith("data_")||text.startsWith("save_"));}
-    private static Model cif(String source,int selected,boolean confidence,int bound){var tokens=tokenize(source);var atoms=new LinkedHashMap<String,Atom>();var models=new java.util.TreeSet<Integer>();var entitySequences=new LinkedHashMap<String,java.util.TreeMap<Integer,Character>>();var chainEntity=new LinkedHashMap<String,String>();int i=0;
+    /** A deposited modification keeps its original residue name and the parent amino-acid code. */
+    private static void addParent(Map<String,Character> parents,String name,String parent) {
+        Character code=AMINO.get(parent);
+        if (code==null || AMINO.containsKey(name) || name.isBlank() || name.equals(".") || name.equals("?")) return;
+        Character prior=parents.putIfAbsent(name,code);
+        if (prior!=null && prior!=code) throw new IllegalArgumentException("Conflicting declared parent residues for "+name);
+    }
+
+    private static Map<String,Character> cifParents(List<Token> tokens) {
+        var parents=new LinkedHashMap<String,Character>();
+        var singleton=new LinkedHashMap<String,String>();
+        for(int i=0;i<tokens.size();i++) {
+            Token token=tokens.get(i);
+            if (token.quoted()) continue;
+            if (!token.value().equals("loop_")) {
+                if ((token.value().startsWith("_chem_comp.") || token.value().startsWith("_pdbx_struct_mod_residue."))
+                        && i+1<tokens.size() && !control(tokens.get(i+1))) singleton.put(token.value(),tokens.get(++i).value());
+                continue;
+            }
+            int first=i+1, data=first;
+            while(data<tokens.size() && !tokens.get(data).quoted() && tokens.get(data).value().startsWith("_")) data++;
+            if(first==data) continue;
+            int id=-1,parent=-1;
+            for(int j=first;j<data;j++) {
+                String name=tokens.get(j).value();
+                if(name.equals("_chem_comp.id") || name.equals("_pdbx_struct_mod_residue.label_comp_id")) id=j-first;
+                if(name.equals("_chem_comp.mon_nstd_parent_comp_id") || name.equals("_pdbx_struct_mod_residue.parent_comp_id")) parent=j-first;
+            }
+            int width=data-first;
+            int row=data;
+            while(row<tokens.size() && !control(tokens.get(row))) {
+                if(row+width>tokens.size()) throw new IllegalArgumentException("Incomplete CIF loop row");
+                if(id>=0 && parent>=0) addParent(parents,tokens.get(row+id).value(),tokens.get(row+parent).value());
+                row+=width;
+            }
+            i=row-1;
+        }
+        addParent(parents,singleton.getOrDefault("_chem_comp.id",""),singleton.getOrDefault("_chem_comp.mon_nstd_parent_comp_id",""));
+        addParent(parents,singleton.getOrDefault("_pdbx_struct_mod_residue.label_comp_id",""),singleton.getOrDefault("_pdbx_struct_mod_residue.parent_comp_id",""));
+        return parents;
+    }
+    private static Model cif(String source,int selected,boolean confidence,int bound){var tokens=tokenize(source);var parents=cifParents(tokens);var atoms=new LinkedHashMap<String,Atom>();var models=new java.util.TreeSet<Integer>();var entitySequences=new LinkedHashMap<String,java.util.TreeMap<Integer,Character>>();var chainEntity=new LinkedHashMap<String,String>();int i=0;
         while(i<tokens.size()){Token token=tokens.get(i++);if(token.quoted()||!token.value().equals("loop_"))continue;var header=new ArrayList<String>();while(i<tokens.size()&&!tokens.get(i).quoted()&&tokens.get(i).value().startsWith("_"))header.add(tokens.get(i++).value());if(header.isEmpty()||header.size()>1000)throw new IllegalArgumentException("Invalid CIF loop headers");
             while(i<tokens.size()&&!control(tokens.get(i))){if(i+header.size()>tokens.size())throw new IllegalArgumentException("Incomplete CIF loop row");var row=new LinkedHashMap<String,String>();for(String name:header){if(control(tokens.get(i)))throw new IllegalArgumentException("Incomplete CIF loop row");row.put(name,tokens.get(i++).value());}
-                if(header.get(0).startsWith("_entity_poly_seq.")){String entity=required(row,"_entity_poly_seq.entity_id");int position=integer(required(row,"_entity_poly_seq.num"),"polymer sequence position");var sequence=entitySequences.computeIfAbsent(entity,key->new java.util.TreeMap<>());if(sequence.putIfAbsent(position,amino(required(row,"_entity_poly_seq.mon_id")))!=null)throw new IllegalArgumentException("Duplicate polymer sequence position");}
+                if(header.get(0).startsWith("_entity_poly_seq.")){String entity=required(row,"_entity_poly_seq.entity_id");int position=integer(required(row,"_entity_poly_seq.num"),"polymer sequence position");var sequence=entitySequences.computeIfAbsent(entity,key->new java.util.TreeMap<>());if(sequence.putIfAbsent(position,amino(required(row,"_entity_poly_seq.mon_id"),parents))!=null)throw new IllegalArgumentException("Duplicate polymer sequence position");}
                 else if(header.get(0).startsWith("_struct_asym."))chainEntity.put(required(row,"_struct_asym.id"),required(row,"_struct_asym.entity_id"));
                 else if(header.get(0).startsWith("_atom_site.")){
-                    String atom=value(row,"_atom_site.label_atom_id",value(row,"_atom_site.auth_atom_id",""));if(!atom.equals("CA"))continue;String name=value(row,"_atom_site.label_comp_id",value(row,"_atom_site.auth_comp_id",""));if(value(row,"_atom_site.group_PDB","ATOM").equals("HETATM")&&!AMINO.containsKey(name))continue;int model=integer(value(row,"_atom_site.pdbx_PDB_model_num","1"),"CIF model");models.add(model);if(model!=selected)continue;
+                    String atom=value(row,"_atom_site.label_atom_id",value(row,"_atom_site.auth_atom_id",""));if(!atom.equals("CA"))continue;String name=value(row,"_atom_site.label_comp_id",value(row,"_atom_site.auth_comp_id",""));if(value(row,"_atom_site.group_PDB","ATOM").equals("HETATM")&&!AMINO.containsKey(name) && (!parents.containsKey(name) || value(row,"_atom_site.label_seq_id","").isEmpty()))continue;int model=integer(value(row,"_atom_site.pdbx_PDB_model_num","1"),"CIF model");models.add(model);if(model!=selected)continue;
                     String chain=value(row,"_atom_site.label_asym_id",value(row,"_atom_site.auth_asym_id",""));String entity=value(row,"_atom_site.label_entity_id","");if(!entity.isEmpty())chainEntity.putIfAbsent(chain,entity);
                     int position=integer(value(row,"_atom_site.label_seq_id","0"),"CIF polymer position");int author=integer(value(row,"_atom_site.auth_seq_id",String.valueOf(position)),"CIF author residue number");String insertion=value(row,"_atom_site.pdbx_PDB_ins_code","");
-                    add(atoms,new Residue(chain,position,author,insertion,amino(name),name,decimal(required(row,"_atom_site.Cartn_x")),decimal(required(row,"_atom_site.Cartn_y")),decimal(required(row,"_atom_site.Cartn_z")),confidence?optional(value(row,"_atom_site.B_iso_or_equiv","")):Double.NaN),value(row,"_atom_site.label_alt_id",""),bound);
+                    add(atoms,new Residue(chain,position,author,insertion,amino(name,parents),name,decimal(required(row,"_atom_site.Cartn_x")),decimal(required(row,"_atom_site.Cartn_y")),decimal(required(row,"_atom_site.Cartn_z")),confidence?optional(value(row,"_atom_site.B_iso_or_equiv","")):Double.NaN),value(row,"_atom_site.label_alt_id",""),bound);
                 }
             }
         }
@@ -117,6 +167,6 @@ public final class ProteinStructure {
     private static double decimal(String value){double number=Double.parseDouble(value);if(!Double.isFinite(number))throw new IllegalArgumentException("Nonfinite structure coordinate");return number;}
     private static double optional(String value){return value.isBlank()||value.equals(".")||value.equals("?")?Double.NaN:decimal(value);}
     private static int integer(String value,String label){try{return Integer.parseInt(value);}catch(NumberFormatException invalid){throw new IllegalArgumentException("Invalid "+label);}}
-    private static char amino(String name){Character value=AMINO.get(name.toUpperCase(java.util.Locale.ROOT));if(value==null)throw new IllegalArgumentException("Unsupported protein residue: "+name);return value;}
+    private static char amino(String name,Map<String,Character> parents){String key=name.toUpperCase(java.util.Locale.ROOT);Character value=AMINO.getOrDefault(key,parents.get(key));if(value==null)throw new IllegalArgumentException("Unsupported protein residue: "+name);return value;}
     private static Map<String,Character> amino(){String[] names={"ALA","CYS","ASP","GLU","PHE","GLY","HIS","ILE","LYS","LEU","MET","ASN","PRO","GLN","ARG","SER","THR","VAL","TRP","TYR","SEC","PYL","ASX","GLX","XLE","UNK","MSE"};String codes="ACDEFGHIKLMNPQRSTVWYUOBZJXM";var map=new LinkedHashMap<String,Character>();for(int i=0;i<names.length;i++)map.put(names[i],codes.charAt(i));return Map.copyOf(map);}
 }
