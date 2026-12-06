@@ -88,12 +88,32 @@ class GtexPrepareExpressionTest {
             for (int count : new int[]{1,2,4}) {
                 double x = count / (double) observed[k];
                 double r = (4 / count) / 73064425.0;
-                double actual = .5 * (GtexPrepNormalization.log2(x) + GtexPrepNormalization.log2(r));
+                double actual = .5 * (GtexNumpyLog2.value(x) + GtexNumpyLog2.value(r));
                 assertEquals(oracle[k],actual);
             }
         }
-        assertEquals(-1074,GtexPrepNormalization.log2(Double.MIN_VALUE));
-        assertEquals(Double.NEGATIVE_INFINITY,GtexPrepNormalization.log2(0));
+        assertEquals(-1074,GtexNumpyLog2.value(Double.MIN_VALUE));
+        assertEquals(Double.NEGATIVE_INFINITY,GtexNumpyLog2.value(0.0));
+    }
+
+    @Test void originalBloodStudyTmmTrimPreservesNeighboringBinaryLogarithms() {
+        // The original upper log-fold cutoff contains a group of five equal ratios.
+        double ratio = 0x1.52dd0ec5b0307p+1;
+        assertEquals(0x1.679146540ec0fp+0, GtexNumpyLog2.value(ratio));
+        assertTrue(GtexNumpyLog2.value(Math.nextUp(ratio)) > GtexNumpyLog2.value(ratio));
+        assertEquals(-0x1.342b9516f0962p+0,GtexNumpyLog2.value(0x1.bc8d706f32c4dp-2));
+        assertEquals(-0x1.432604421a602p+0,GtexNumpyLog2.value(0x1.aae25eef2e99dp-2));
+    }
+
+    @Test void singlePrecisionLogarithmsUseTheOriginalFloat32Ufunc() {
+        var single = GtexPrepNormalization.Storage.FLOAT;
+        assertEquals(0x1.a0372p-5f, single.log2(0x1.092d1cp+0f));
+        assertEquals(-0x1.e0e9dcp-2f, single.log2(0x1.71bcd2p-1f));
+        assertEquals(0x1.4dc2bap+0f, single.log2(0x1.3bfe6cp+1f));
+        assertEquals(Float.NEGATIVE_INFINITY, single.log2(0.0f));
+        double[][] counts = new double[8201][1];
+        for (int i = 0; i < counts.length; i++) counts[i][0] = i % 17 == 0 ? 16777216 : i % 31 + 1;
+        assertEquals(0x1.e301e0p+32f, GtexPrepNormalization.columnSum(counts,0,0,counts.length,single));
     }
 
     @Test void originalFloat32EffectiveLibraries() {

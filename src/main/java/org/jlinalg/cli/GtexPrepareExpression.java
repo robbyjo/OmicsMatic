@@ -32,12 +32,8 @@ final class GtexPrepareExpression {
         boolean convert = flag(options, "convert-tpm");
         if (convert) {
             double[] sum = new double[samples];
-            for (double[] row : tpm.values()) {
-                for (int j = 0; j < samples; j++) if (!Double.isNaN(row[j])) sum[j] += row[j];
-            }
-            if (tpm.storage() == GtexPrepNormalization.Storage.FLOAT) {
-                for (int j = 0; j < samples; j++) sum[j] = GtexPrepNormalization.pairwiseFloatSum(tpm.values(),j,0,tpm.values().length);
-            }
+            var precision = tpm.storage() == GtexPrepNormalization.Storage.FLOAT ? tpm.storage() : GtexPrepNormalization.Storage.DOUBLE;
+            for (int j = 0; j < samples; j++) sum[j] = GtexPrepNormalization.columnSum(tpm.values(),j,0,tpm.values().length,precision);
             for (double[] row : tpm.values()) {
                 for (int j = 0; j < samples; j++) {
                     double relative = row[j] / sum[j];

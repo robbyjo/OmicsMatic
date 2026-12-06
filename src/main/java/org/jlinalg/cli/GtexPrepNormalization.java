@@ -4,12 +4,17 @@ package org.jlinalg.cli;
 import java.util.Arrays;
 import jdistlib.Normal;
 
+
 /** The column and row transformations used by Broad pyQTL 0.1.10. */
 final class GtexPrepNormalization {
     private GtexPrepNormalization() {}
 
     enum Storage {
         INTEGER, FLOAT, DOUBLE;
+        double log2(double x) {
+            return this == FLOAT ? GtexNumpyLog2.value((float) x) : GtexNumpyLog2.value(x);
+        }
+
         double cast(double x) {
             return switch (this) {
                 case INTEGER -> (long) x;
@@ -61,53 +66,46 @@ final class GtexPrepNormalization {
         double[] factors = new double[samples];
         for (int j = 0; j < samples; j++) factors[j] = factor(y, libraries, j, ref, arithmetic);
         double geometricMean = Math.exp(Arrays.stream(factors).map(Math::log).average().orElseThrow());
-        double[] cpmLibraries = new double[samples];
-        for (var row : counts) for (int j = 0; j < samples; j++)
-            if (!Double.isNaN(row[j])) cpmLibraries[j] += row[j];
         for (int j = 0; j < samples; j++) {
-            // pandas' physical float32 Parquet columns use a contiguous pairwise reduction for the CPM library.
-            double raw = arithmetic == Storage.FLOAT ? pairwiseFloatSum(counts, j, 0, counts.length) : cpmLibraries[j];
+            // pandas sums physical sample columns contiguously, unlike the source TMM work array.
+            double raw = columnSum(counts,j,0,counts.length,arithmetic);
             libraries[j] = raw * (factors[j] / geometricMean);
         }
         return libraries;
     }
 
-    // NumPy's eight-lane contiguous float32 sum (PW_BLOCKSIZE=128).
-    static float pairwiseFloatSum(double[][] rows, int col, int first, int size) {
+    // The NumPy reduction iterator supplies contiguous chunks of up to 8,192 values.
+    static double columnSum(double[][] rows, int col, int first, int size, Storage precision) {
+        double total = 0;
+        for (int offset = 0; offset < size; offset += 8192) {
+            int block = Math.min(8192, size - offset);
+            total = precision.cast(total + pairwiseSum(rows, col, first + offset, block, precision));
+        }
+        return total;
+    }
+
+    // Each contiguous chunk uses NumPy's eight-lane summation (PW_BLOCKSIZE=128).
+    private static double pairwiseSum(double[][] rows, int col, int first, int size, Storage precision) {
         if (size < 8) {
-            float total = 0;
-            for (int i = first; i < first + size; i++) if (!Double.isNaN(rows[i][col])) total += (float) rows[i][col];
+            double total = 0;
+            for (int i = first; i < first + size; i++) if (!Double.isNaN(rows[i][col])) total = precision.cast(total + rows[i][col]);
             return total;
         }
         if (size > 128) {
             int half = (size / 2) & ~7;
-            return pairwiseFloatSum(rows,col,first,half) + pairwiseFloatSum(rows,col,first+half,size-half);
+            return precision.cast(pairwiseSum(rows,col,first,half,precision) + pairwiseSum(rows,col,first+half,size-half,precision));
         }
-        float[] lane = new float[8];
+        double[] lane = new double[8];
         int grouped = size & ~7;
-        for (int i = 0; i < grouped; i++) if (!Double.isNaN(rows[first+i][col])) lane[i&7] += (float) rows[first+i][col];
-        float total = ((lane[0]+lane[1])+(lane[2]+lane[3]))+((lane[4]+lane[5])+(lane[6]+lane[7]));
-        for (int i = grouped; i < size; i++) if (!Double.isNaN(rows[first+i][col])) total += (float) rows[first+i][col];
+        for (int i = 0; i < grouped; i++) {
+            double x = rows[first+i][col];
+            if (!Double.isNaN(x)) lane[i&7] = precision.cast(lane[i&7] + x);
+        }
+        double firstHalf = precision.cast(precision.cast(lane[0]+lane[1]) + precision.cast(lane[2]+lane[3]));
+        double secondHalf = precision.cast(precision.cast(lane[4]+lane[5]) + precision.cast(lane[6]+lane[7]));
+        double total = precision.cast(firstHalf + secondHalf);
+        for (int i = grouped; i < size; i++) if (!Double.isNaN(rows[first+i][col])) total = precision.cast(total + rows[first+i][col]);
         return total;
-    }
-
-    /**
-     * Splits off the exactly representable binary exponent. Forming log(x)/log(2) for tiny
-     * fractions can split equal TMM abundances by one ulp and move entire tied groups across a trim boundary.
-     */
-    static double log2(double x) {
-        if (!(x > 0) || !Double.isFinite(x)) return Math.log(x);
-        int exponent = Math.getExponent(x);
-        if (exponent == Double.MIN_EXPONENT - 1) {
-            // Normalize subnormals before extracting the significand.
-            exponent = Math.getExponent(Math.scalb(x, 54)) - 54;
-        }
-        double mantissa = Math.scalb(x, -exponent);
-        if (mantissa > Math.sqrt(2.0)) {
-            mantissa *= .5;
-            exponent++;
-        }
-        return exponent + Math.log1p(mantissa - 1.0) / Math.log(2.0);
     }
 
     private static double factor(double[][] y, double[] lib, int sample, int ref, Storage precision) {
@@ -116,8 +114,8 @@ final class GtexPrepNormalization {
         for (double[] row : y) {
             double obs = row[sample], reference = row[ref];
             double x = precision.cast(obs / lib[sample]), r = precision.cast(reference / lib[ref]);
-            double ratio = precision.cast(log2(precision.cast(x / r)));
-            double abundance = precision.cast(.5 * (precision.cast(log2(x)) + precision.cast(log2(r))));
+            double ratio = precision.log2(precision.cast(x / r));
+            double abundance = precision.cast(.5 * (precision.log2(x) + precision.log2(r)));
             if (!Double.isFinite(ratio) || !Double.isFinite(abundance) || abundance <= -1e10) continue;
             m[n] = ratio;
             a[n] = abundance;
@@ -144,8 +142,8 @@ final class GtexPrepNormalization {
         }
         // The source does not replace an undefined TMM factor with unity.
         if (floatTerms != null) {
-            num = pairwiseFloatSum(floatTerms,0,0,retained);
-            den = pairwiseFloatSum(floatTerms,1,0,retained);
+            num = columnSum(floatTerms,0,0,retained,Storage.FLOAT);
+            den = columnSum(floatTerms,1,0,retained,Storage.FLOAT);
         }
         return Math.pow(2, precision.cast(num / den));
     }

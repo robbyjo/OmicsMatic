@@ -1,0 +1,89 @@
+{
+  "status": "PASS",
+  "scope": "Pandas float64 expected counts. Measured trim masks and factors relative to the actual installed NumPy and qtl 0.1.10.",
+  "libraries_with_different_original_mask_across_cpu_modes": 2,
+  "operations": {
+    "default": {
+      "shape": [
+        20329,
+        1019
+      ],
+      "numpy_version": "1.26.4",
+      "avx512_skx": true,
+      "oracle_vs_qtl_max_abs": 0.0,
+      "alternatives": {
+        "contiguous_numpy": {
+          "libraries_with_different_mask": 0,
+          "trim_memberships_changed": 0,
+          "max_relative_unscaled_factor_error": 0.0
+        },
+        "system_math_log2": {
+          "libraries_with_different_mask": 2,
+          "trim_memberships_changed": 27,
+          "max_relative_unscaled_factor_error": 2.932494441809652e-05
+        },
+        "extended_log2_then_float64": {
+          "libraries_with_different_mask": 2,
+          "trim_memberships_changed": 27,
+          "max_relative_unscaled_factor_error": 2.932494441809652e-05
+        },
+        "mantissa_lower": {
+          "libraries_with_different_mask": 1,
+          "trim_memberships_changed": 16,
+          "max_relative_unscaled_factor_error": 2.9902800797732e-06
+        },
+        "mantissa_upper": {
+          "libraries_with_different_mask": 1,
+          "trim_memberships_changed": 47,
+          "max_relative_unscaled_factor_error": 0.000178861914331363
+        },
+        "symmetric_log1p": {
+          "libraries_with_different_mask": 1,
+          "trim_memberships_changed": 5,
+          "max_relative_unscaled_factor_error": 7.750496934255668e-05
+        }
+      }
+    },
+    "without_avx512": {
+      "shape": [
+        20329,
+        1019
+      ],
+      "numpy_version": "1.26.4",
+      "avx512_skx": false,
+      "oracle_vs_qtl_max_abs": 0.0,
+      "alternatives": {
+        "contiguous_numpy": {
+          "libraries_with_different_mask": 0,
+          "trim_memberships_changed": 0,
+          "max_relative_unscaled_factor_error": 0.0
+        },
+        "system_math_log2": {
+          "libraries_with_different_mask": 0,
+          "trim_memberships_changed": 0,
+          "max_relative_unscaled_factor_error": 0.0
+        },
+        "extended_log2_then_float64": {
+          "libraries_with_different_mask": 0,
+          "trim_memberships_changed": 0,
+          "max_relative_unscaled_factor_error": 2.220446049250313e-16
+        },
+        "mantissa_lower": {
+          "libraries_with_different_mask": 3,
+          "trim_memberships_changed": 43,
+          "max_relative_unscaled_factor_error": 2.9324084490967017e-05
+        },
+        "mantissa_upper": {
+          "libraries_with_different_mask": 3,
+          "trim_memberships_changed": 74,
+          "max_relative_unscaled_factor_error": 0.000178861914331363
+        },
+        "symmetric_log1p": {
+          "libraries_with_different_mask": 3,
+          "trim_memberships_changed": 32,
+          "max_relative_unscaled_factor_error": 7.750496934255668e-05
+        }
+      }
+    }
+  }
+}
