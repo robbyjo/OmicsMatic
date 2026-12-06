@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "publication_commit": "edd8d370487c1fa3c7e9b84d6ca5e94eaeff3130",
+  "study_scope": [
+    "P003",
+    "P046",
+    "P053",
+    "P089",
+    "P126"
+  ],
+  "linux": {
+    "utc": "2026-12-06T21:31:43.088912+00:00",
+    "removed_scratch": "/tmp/omicsmatic-washu-study-20261206",
+    "verified_byte_identical_duplicate_files": 94,
+    "retained_earlier_producer_manifests": true,
+    "retained_discordant_results": true,
+    "deleted_file_count": 7494,
+    "deleted_directory_count": 750,
+    "logical_removed_bytes": 45880459482,
+    "allocated_removed_bytes": 45900943360,
+    "free_bytes_before": 1546700464128,
+    "free_bytes_after": 1592601522176,
+    "observed_free_bytes_gained": 45901058048,
+    "source_recovery": {
+      "objects": 305,
+      "bytes": 45369825511,
+      "all_source_generation_metadata_rechecked": true,
+      "all_local_source_sha256_equal": true,
+      "reference_receipt_sha256": "badfe9cacc9e57c73c0836c9faa5af6080fde9a20f00e57e6fc6d42beb6d9bb6",
+      "retained_private_files": 205,
+      "retained_private_bytes": 41487335,
+      "private_duplicate_paths": 94
+    },
+    "retained_private_files_rehashed_afterwards": 205,
+    "private_full_file_inventory_and_duplicate_to_final_mapping_retained": true,
+    "no_active_handles_to_removed_paths": true,
+    "checked_links_ownership_nested_filesystems": true,
+    "filesystem_scope": "Shared Linux filesystem; independently measured between the two immediate statvfs calls. Other projects continued computing on this filesystem."
+  },
+  "windows": {
+    "removed": "build/washu-paper-preview-20261206",
+    "explicit_files": [
+      "alignment-labels.png",
+      "P003-panel.png",
+      "P003-review.png",
+      "P053-p3.png",
+      "P053-p8.png",
+      "P089-main.png",
+      "P126-review.png",
+      "p126raw.png"
+    ],
+    "file_count": 8,
+    "logical_bytes": 7860986,
+    "free_bytes_before": 3476710023168,
+    "free_bytes_after": 3476717883392,
+    "observed_free_bytes_gained": 7860224,
+    "retained_main_changes_equal": true,
+    "worktree_locations_equal": true,
+    "no_merge": true,
+    "no_reparse_points": true,
+    "all_files_closed": true,
+    "tracked_files": 0,
+    "confirmed_absent": true
+  },
+  "recovery": {
+    "public_source_manifest": "STUDY-REFERENCES.json",
+    "gcs_prefix": "gs://fhs-data/joehanes/omicsmatic/references/washu/public-study-v1/",
+    "method": "Each of 305 original references has an immutable-generation restore command and a successful full SHA-256 readback. Every generation, source size and local SHA-256 was rechecked before removing the temporary reference downloads.",
+    "scientific_outputs": "The authorized private study area retains verified final paper outputs, discrepant and superseded results, original producer manifests and the recovery mapping from each duplicate to its retained final file. The 205-file verification count precedes creation of the private checksum inventory and cleanup receipt.",
+    "preview_recovery": "The eight Windows previews were rendered from the original published P003, P053, P089 and P126 figures retained in the source manifest."
+  },
+  "total_observed_free_bytes_gained": 45908918272
+}

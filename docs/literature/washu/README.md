@@ -66,3 +66,5 @@ For a partially available hub or session, pass `--select-tracks selected.tsv`. I
 The original browser is separately provisioned on Linux. Installation and a generation-pinned restore of the public test inputs are available with the setup script and reference receipt. [Installation and render example](ORIGINAL.md) · [Reference restore commands](ORIGINAL-REFERENCES.json)
 
 **Exit 3 means a prerequisite is unavailable.** Read `WARNINGS.md`, restore the named file, index or original runtime, and retry with a new output directory. **Exit 2 means the query or runtime failed.** Check the assembly and coordinate convention, selected track type and upstream diagnostics. Successful queries with partial coverage or upstream fallback retain their results and a warning. Existing output directories are preserved.
+
+The published WashU validation recovered 48.54 GiB of measured free space across Windows and Linux. The per-host receipts identify the removed temporary files, verified reference generations and retained study outputs. [Cleanup and recovery record](CLEANUP.json)
