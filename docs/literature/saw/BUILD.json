@@ -1,8 +1,8 @@
 {
   "status": "PASS",
-  "tested_implementation_commit": "bd65764932076b90a896fe9d5b8b48bc3e9cffe8",
-  "jar_sha256": "9a21e1bab94db2f140bf03726b07c04118a0986281430108729808a02314c72d",
-  "jar_bytes": 251158774,
+  "tested_implementation_commit": "bb58b59731d08d3a75d61eecf58b44aeec90886e",
+  "jar_sha256": "9f543bc7416fbd45734f05e25a1fc491fc24d607f2cb552acbbe7300dcc97e0c",
+  "jar_bytes": 251160688,
   "verified_packaged_entries": {
     "org/jlinalg/cli/JLinAlgCli.class": "88af42ce36e2eadba3498bfc0e0cc0427c3d3a8ef467bc2bf725fee9bb541dee",
     "org/jlinalg/cli/SawCellSummary$Counts.class": "027335dd0a6b69ced494ad03209a9962b6e479f73a45b58871227da2e9634570",
@@ -10,7 +10,7 @@
     "org/jlinalg/cli/SawCellSummary.class": "8742c5a3aa4d0dd97b51464b4bdeaa8dc759361dec2077564cd3a83c715de326",
     "org/jlinalg/cli/SawCgefCells$1.class": "1de207765454a5ec80d7a2fdd989bd963179c125d5e8814a9a7db0acde575f65",
     "org/jlinalg/cli/SawCgefCells.class": "770c91c7225a0e6696cac24f5def9e249e821c845ccf263f495fbb4077705047",
-    "org/jlinalg/cli/SawCli.class": "5b915fcb4e62a3033144f5546de054aead668a7bd20fdcf8556feca0545b24f2",
+    "org/jlinalg/cli/SawCli.class": "51945ff8ad9e656ae6c7e64d773f8b44f8853388383537786cf2ff45ac8b8ffe",
     "org/jlinalg/cli/SawH5adCells$1.class": "31a733a36fbea5b3cefb7a4c6b6265675e49b31340104440427cecb55173184f",
     "org/jlinalg/cli/SawH5adCells$Values.class": "3d9df999a9b07a7ad861eb818a33486c385b7d45cf0f5291c0ebd31bdea281e5",
     "org/jlinalg/cli/SawH5adCells.class": "9561c56de862ee432da21677e28616d419e1fd9652cf16938ff3eb4f2b28085e",
@@ -21,13 +21,13 @@
     "org/jlinalg/cli/SawNativeBins$Value.class": "8e7448f5ef456af11ced690752de791932fc18fb4a402f13ae9c4684236ee96e",
     "org/jlinalg/cli/SawNativeBins.class": "284d6b88b70dc13636e21883141659eb447d073f816c5412033a238d870ee433",
     "org/jlinalg/cli/SawNativeGef.class": "94b82edccd60a7fec666b55ab72b501261d926d5069f88477c644f84e2d477fe",
-    "org/jlinalg/cli/SawOriginal.class": "a9fc84f5184caa820caefe168bb5138a40349594df95494b5b681b510f463aa3",
-    "org/jlinalg/saw/original.py": "cba4abdcfaa277fd47489c042f6f7ce99cf82554263582f04cb1e635de4b0837",
+    "org/jlinalg/cli/SawOriginal.class": "8b70e352683e72139da8c430745b630390915350981f1e332c515e9a3c981246",
+    "org/jlinalg/saw/original.py": "876fc4f25d3127048633775ccd3b250e007c93149bb83851bd97c90e9f0d50ab",
     "org/jlinalg/saw/release.json": "84d8daeede3dfc8b43b35ad6499c3a1b2db50138382c29d6f4bb5fe742e6eb2d",
     "org/jlinalg/saw/segment.py": "37ed5d8bd5a30c507ee5bd3ff132530e04880a89d1df4e0b4cdd72e9ffcdd7c2"
   },
   "unit_and_regression_test_counts": {
-    "org.jlinalg.cli.SawCellSummaryTest": 6,
+    "org.jlinalg.cli.SawCellSummaryTest": 8,
     "org.jlinalg.cli.SawNativeTest": 6
   },
   "packaged_commands": [
@@ -38,7 +38,8 @@
     "tissue-original",
     "cells-original",
     "bin-original",
-    "segment-original"
+    "segment-original",
+    "register-original"
   ],
   "windows_checks": [
     "Dispatch and help for all packaged operations",
@@ -51,5 +52,6 @@
   "jdk": "Temurin 21.0.4",
   "gradle": "9.7.1",
   "rebuild": "gradlew test --tests 'org.jlinalg.cli.Saw*Test' executableJar",
-  "hosted_actions_used": false
+  "hosted_actions_used": false,
+  "independent_study_producer_comparison": "PRODUCER-COMPARISON.json"
 }
