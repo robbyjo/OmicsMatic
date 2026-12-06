@@ -1,0 +1,498 @@
+{
+  "status": "PASS",
+  "jar_sha256": "a4e61d6b936a6385649e21e5d88ef65eaefd43bf275c8021c55ba38ac81ec910",
+  "release": "1.0",
+  "commit": "48e81e68c12eac2e161b5fda80a6fbfed77eb709",
+  "human_input": "External NGTAS Cambridge cell-line benchmark, Figshare 7387370 version 3",
+  "alignment": {
+    "libraries": 12,
+    "total_records": 44205414,
+    "mapped_records": 43987858,
+    "reference_contigs": 86
+  },
+  "cases": {
+    "vardict": {
+      "caller": "VarDict",
+      "dataset": "all 12 complete 10-ng libraries from four author dilution groups",
+      "direct_exit": 0,
+      "packaged_exit": 0,
+      "libraries": 12,
+      "amplicons": 377,
+      "source_input_reads_complete": true,
+      "direct_tasks": 264,
+      "packaged_tasks": 264,
+      "task_name_multiplicities_equal": true,
+      "processes": {
+        "add_pileup_allele_fractions": 1,
+        "add_specific_variants": 1,
+        "annotate_and_sort_pileup_counts": 12,
+        "annotate_variants": 1,
+        "apply_background_noise_filters": 1,
+        "assess_replicate_vaf": 1,
+        "call_variants": 72,
+        "check_inputs": 1,
+        "collate_alignment_coverage_metrics": 1,
+        "collate_variants": 12,
+        "compute_background_noise_thresholds": 1,
+        "create_coverage_plots": 1,
+        "create_non_overlapping_amplicon_groups": 1,
+        "create_qc_report": 1,
+        "extract_amplicon_regions": 72,
+        "picard_metrics": 12,
+        "pileup_counts": 72,
+        "summarize_variants": 1
+      },
+      "scientific_files": 35,
+      "tables": {
+        "alignment_coverage_metrics.csv": {
+          "columns": 25,
+          "rows": 12,
+          "observed_rows": 12,
+          "header_order_equal": true,
+          "record_multisets_equal": true,
+          "exact_bytes_equal": true
+        },
+        "amplicon_coverage_metrics.csv": {
+          "columns": 6,
+          "rows": 4524,
+          "observed_rows": 4524,
+          "header_order_equal": true,
+          "record_multisets_equal": true,
+          "exact_bytes_equal": true
+        },
+        "library_noise_thresholds.txt": {
+          "columns": 4,
+          "rows": 115,
+          "observed_rows": 115,
+          "header_order_equal": true,
+          "record_multisets_equal": true,
+          "exact_bytes_equal": true
+        },
+        "pileup_counts.txt": {
+          "columns": 12,
+          "rows": 346356,
+          "observed_rows": 346356,
+          "header_order_equal": true,
+          "record_multisets_equal": true,
+          "exact_bytes_equal": true
+        },
+        "position_noise_thresholds.txt": {
+          "columns": 6,
+          "rows": 635,
+          "observed_rows": 635,
+          "header_order_equal": true,
+          "record_multisets_equal": true,
+          "exact_bytes_equal": true
+        },
+        "qc/alignment_metrics.txt": {
+          "columns": 37,
+          "rows": 36,
+          "observed_rows": 36,
+          "header_order_equal": true,
+          "record_multisets_equal": true,
+          "exact_bytes_equal": true
+        },
+        "qc/allele_fractions.txt": {
+          "columns": 10,
+          "rows": 688,
+          "observed_rows": 688,
+          "header_order_equal": true,
+          "record_multisets_equal": true,
+          "exact_bytes_equal": true
+        },
+        "qc/amplicon_coverage_metrics.txt": {
+          "columns": 10,
+          "rows": 4524,
+          "observed_rows": 4524,
+          "header_order_equal": true,
+          "record_multisets_equal": true,
+          "exact_bytes_equal": true
+        },
+        "qc/targeted_pcr_metrics.txt": {
+          "columns": 63,
+          "rows": 12,
+          "observed_rows": 12,
+          "header_order_equal": true,
+          "record_multisets_equal": true,
+          "exact_bytes_equal": true
+        },
+        "qc/vaf_mismatched_replicates.txt": {
+          "columns": 7,
+          "rows": 0,
+          "observed_rows": 0,
+          "header_order_equal": true,
+          "record_multisets_equal": true,
+          "exact_bytes_equal": true
+        },
+        "variants.csv": {
+          "columns": 45,
+          "rows": 3627,
+          "observed_rows": 3627,
+          "header_order_equal": true,
+          "record_multisets_equal": true,
+          "exact_bytes_equal": true
+        },
+        "variants.txt": {
+          "columns": 45,
+          "rows": 3627,
+          "observed_rows": 3627,
+          "header_order_equal": true,
+          "record_multisets_equal": true,
+          "exact_bytes_equal": true
+        }
+      },
+      "all_table_rows_equal": true,
+      "vcf_files": 12,
+      "variant_records": 4307,
+      "all_vcf_records_equal": true,
+      "all_vcf_declaration_headers_equal": true,
+      "figure_files": {
+        ".pdf": 4,
+        ".svg": 4,
+        ".png": 2
+      },
+      "figure_mismatches": {},
+      "figure_comparison": "PNG decoded RGBA pixels; every PDF page independently rasterized at 108 dpi; complete SVG pixels rendered by librsvg through GdkPixbuf at the original viewport.",
+      "qc_report": {
+        "html_structure_equal": true
+      },
+      "all_task_exits_zero": true,
+      "packaged_libraries": 12,
+      "variant_summary_rows": 3627,
+      "pileup_rows": 346356,
+      "observed_pileup_libraries": 12,
+      "observed_pileup_amplicons": 377,
+      "distinct_pileup_positions": 25794,
+      "positive_depth_positions": 25256,
+      "vep_disabled_warning": true,
+      "status": "PASS"
+    },
+    "haplotypecaller": {
+      "caller": "HaplotypeCaller",
+      "dataset": "four first-50000-pair aliquots, first eight source panel targets",
+      "direct_exit": 0,
+      "packaged_exit": 0,
+      "libraries": 4,
+      "amplicons": 8,
+      "paired_templates_per_library": 50000,
+      "source_input_reads_complete": false,
+      "direct_tasks": 60,
+      "packaged_tasks": 60,
+      "task_name_multiplicities_equal": true,
+      "processes": {
+        "add_pileup_allele_fractions": 1,
+        "add_specific_variants": 1,
+        "annotate_and_sort_pileup_counts": 4,
+        "annotate_variants": 1,
+        "apply_background_noise_filters": 1,
+        "assess_replicate_vaf": 1,
+        "call_variants": 12,
+        "check_inputs": 1,
+        "collate_alignment_coverage_metrics": 1,
+        "collate_variants": 4,
+        "compute_background_noise_thresholds": 1,
+        "create_coverage_plots": 1,
+        "create_non_overlapping_amplicon_groups": 1,
+        "create_qc_report": 1,
+        "extract_amplicon_regions": 12,
+        "picard_metrics": 4,
+        "pileup_counts": 12,
+        "summarize_variants": 1
+      },
+      "scientific_files": 27,
+      "tables": {
+        "alignment_coverage_metrics.csv": {
+          "columns": 25,
+          "rows": 4,
+          "observed_rows": 4,
+          "header_order_equal": true,
+          "record_multisets_equal": true,
+          "exact_bytes_equal": true
+        },
+        "amplicon_coverage_metrics.csv": {
+          "columns": 6,
+          "rows": 32,
+          "observed_rows": 32,
+          "header_order_equal": true,
+          "record_multisets_equal": true,
+          "exact_bytes_equal": true
+        },
+        "library_noise_thresholds.txt": {
+          "columns": 4,
+          "rows": 1,
+          "observed_rows": 1,
+          "header_order_equal": true,
+          "record_multisets_equal": true,
+          "exact_bytes_equal": true
+        },
+        "pileup_counts.txt": {
+          "columns": 12,
+          "rows": 2828,
+          "observed_rows": 2828,
+          "header_order_equal": true,
+          "record_multisets_equal": true,
+          "exact_bytes_equal": true
+        },
+        "position_noise_thresholds.txt": {
+          "columns": 6,
+          "rows": 0,
+          "observed_rows": 0,
+          "header_order_equal": true,
+          "record_multisets_equal": true,
+          "exact_bytes_equal": true
+        },
+        "qc/alignment_metrics.txt": {
+          "columns": 37,
+          "rows": 12,
+          "observed_rows": 12,
+          "header_order_equal": true,
+          "record_multisets_equal": true,
+          "exact_bytes_equal": true
+        },
+        "qc/allele_fractions.txt": {
+          "columns": 10,
+          "rows": 0,
+          "observed_rows": 0,
+          "header_order_equal": true,
+          "record_multisets_equal": true,
+          "exact_bytes_equal": true
+        },
+        "qc/amplicon_coverage_metrics.txt": {
+          "columns": 10,
+          "rows": 32,
+          "observed_rows": 32,
+          "header_order_equal": true,
+          "record_multisets_equal": true,
+          "exact_bytes_equal": true
+        },
+        "qc/targeted_pcr_metrics.txt": {
+          "columns": 63,
+          "rows": 4,
+          "observed_rows": 4,
+          "header_order_equal": true,
+          "record_multisets_equal": true,
+          "exact_bytes_equal": true
+        },
+        "qc/vaf_mismatched_replicates.txt": {
+          "columns": 7,
+          "rows": 0,
+          "observed_rows": 0,
+          "header_order_equal": true,
+          "record_multisets_equal": true,
+          "exact_bytes_equal": true
+        },
+        "variants.csv": {
+          "columns": 35,
+          "rows": 1,
+          "observed_rows": 1,
+          "header_order_equal": true,
+          "record_multisets_equal": true,
+          "exact_bytes_equal": true
+        },
+        "variants.txt": {
+          "columns": 35,
+          "rows": 1,
+          "observed_rows": 1,
+          "header_order_equal": true,
+          "record_multisets_equal": true,
+          "exact_bytes_equal": true
+        }
+      },
+      "all_table_rows_equal": true,
+      "vcf_files": 4,
+      "variant_records": 1,
+      "all_vcf_records_equal": true,
+      "all_vcf_declaration_headers_equal": true,
+      "figure_files": {
+        ".pdf": 4,
+        ".svg": 4,
+        ".png": 2
+      },
+      "figure_mismatches": {},
+      "figure_comparison": "PNG decoded RGBA pixels; every PDF page independently rasterized at 108 dpi; complete SVG pixels rendered by librsvg through GdkPixbuf at the original viewport.",
+      "qc_report": {
+        "html_structure_equal": true
+      },
+      "all_task_exits_zero": true,
+      "packaged_libraries": 4,
+      "variant_summary_rows": 1,
+      "pileup_rows": 2828,
+      "observed_pileup_libraries": 4,
+      "observed_pileup_amplicons": 8,
+      "distinct_pileup_positions": 684,
+      "positive_depth_positions": 684,
+      "vep_disabled_warning": true,
+      "status": "PASS"
+    },
+    "mutect2": {
+      "caller": "Mutect2",
+      "dataset": "four first-50000-pair aliquots, first eight source panel targets",
+      "direct_exit": 0,
+      "packaged_exit": 0,
+      "libraries": 4,
+      "amplicons": 8,
+      "paired_templates_per_library": 50000,
+      "source_input_reads_complete": false,
+      "direct_tasks": 60,
+      "packaged_tasks": 60,
+      "task_name_multiplicities_equal": true,
+      "processes": {
+        "add_pileup_allele_fractions": 1,
+        "add_specific_variants": 1,
+        "annotate_and_sort_pileup_counts": 4,
+        "annotate_variants": 1,
+        "apply_background_noise_filters": 1,
+        "assess_replicate_vaf": 1,
+        "call_variants": 12,
+        "check_inputs": 1,
+        "collate_alignment_coverage_metrics": 1,
+        "collate_variants": 4,
+        "compute_background_noise_thresholds": 1,
+        "create_coverage_plots": 1,
+        "create_non_overlapping_amplicon_groups": 1,
+        "create_qc_report": 1,
+        "extract_amplicon_regions": 12,
+        "picard_metrics": 4,
+        "pileup_counts": 12,
+        "summarize_variants": 1
+      },
+      "scientific_files": 27,
+      "tables": {
+        "alignment_coverage_metrics.csv": {
+          "columns": 25,
+          "rows": 4,
+          "observed_rows": 4,
+          "header_order_equal": true,
+          "record_multisets_equal": true,
+          "exact_bytes_equal": true
+        },
+        "amplicon_coverage_metrics.csv": {
+          "columns": 6,
+          "rows": 32,
+          "observed_rows": 32,
+          "header_order_equal": true,
+          "record_multisets_equal": true,
+          "exact_bytes_equal": true
+        },
+        "library_noise_thresholds.txt": {
+          "columns": 4,
+          "rows": 1,
+          "observed_rows": 1,
+          "header_order_equal": true,
+          "record_multisets_equal": true,
+          "exact_bytes_equal": true
+        },
+        "pileup_counts.txt": {
+          "columns": 12,
+          "rows": 2828,
+          "observed_rows": 2828,
+          "header_order_equal": true,
+          "record_multisets_equal": true,
+          "exact_bytes_equal": true
+        },
+        "position_noise_thresholds.txt": {
+          "columns": 6,
+          "rows": 0,
+          "observed_rows": 0,
+          "header_order_equal": true,
+          "record_multisets_equal": true,
+          "exact_bytes_equal": true
+        },
+        "qc/alignment_metrics.txt": {
+          "columns": 37,
+          "rows": 12,
+          "observed_rows": 12,
+          "header_order_equal": true,
+          "record_multisets_equal": true,
+          "exact_bytes_equal": true
+        },
+        "qc/allele_fractions.txt": {
+          "columns": 10,
+          "rows": 0,
+          "observed_rows": 0,
+          "header_order_equal": true,
+          "record_multisets_equal": true,
+          "exact_bytes_equal": true
+        },
+        "qc/amplicon_coverage_metrics.txt": {
+          "columns": 10,
+          "rows": 32,
+          "observed_rows": 32,
+          "header_order_equal": true,
+          "record_multisets_equal": true,
+          "exact_bytes_equal": true
+        },
+        "qc/targeted_pcr_metrics.txt": {
+          "columns": 63,
+          "rows": 4,
+          "observed_rows": 4,
+          "header_order_equal": true,
+          "record_multisets_equal": true,
+          "exact_bytes_equal": true
+        },
+        "qc/vaf_mismatched_replicates.txt": {
+          "columns": 7,
+          "rows": 0,
+          "observed_rows": 0,
+          "header_order_equal": true,
+          "record_multisets_equal": true,
+          "exact_bytes_equal": true
+        },
+        "variants.csv": {
+          "columns": 35,
+          "rows": 30,
+          "observed_rows": 30,
+          "header_order_equal": true,
+          "record_multisets_equal": true,
+          "exact_bytes_equal": true
+        },
+        "variants.txt": {
+          "columns": 35,
+          "rows": 30,
+          "observed_rows": 30,
+          "header_order_equal": true,
+          "record_multisets_equal": true,
+          "exact_bytes_equal": true
+        }
+      },
+      "all_table_rows_equal": true,
+      "vcf_files": 4,
+      "variant_records": 31,
+      "all_vcf_records_equal": true,
+      "all_vcf_declaration_headers_equal": true,
+      "figure_files": {
+        ".pdf": 4,
+        ".svg": 4,
+        ".png": 2
+      },
+      "figure_mismatches": {},
+      "figure_comparison": "PNG decoded RGBA pixels; every PDF page independently rasterized at 108 dpi; complete SVG pixels rendered by librsvg through GdkPixbuf at the original viewport.",
+      "qc_report": {
+        "html_structure_equal": true
+      },
+      "all_task_exits_zero": true,
+      "packaged_libraries": 4,
+      "variant_summary_rows": 30,
+      "pileup_rows": 2828,
+      "observed_pileup_libraries": 4,
+      "observed_pileup_amplicons": 8,
+      "distinct_pileup_positions": 684,
+      "positive_depth_positions": 684,
+      "vep_disabled_warning": true,
+      "status": "PASS"
+    }
+  },
+  "reference_build": "GRCh37 hs37d5",
+  "minimum_allele_fraction": 0.01,
+  "vep_annotation": false,
+  "scope": "Independent software comparison. The external human control has no published ampliconseq calls as a truth set.",
+  "full_cohort_scheduler": {
+    "nextflow": "25.10.0",
+    "nextflow_dist_sha256": "294376ec555695ee0b92e21477600f97c113f2d1ed3fb1f480daf2ee439c4626",
+    "launcher": "tools/literature/ampliconseq/original_capacity.py",
+    "launcher_sha256": "5e0387000f77af19f72ce43f73cd8bb2fa8009e2855ddcfc067685968bed50e2",
+    "direct_and_packaged_cpus": 12,
+    "direct_and_packaged_memory_GB": 64,
+    "scientific_arguments_unchanged": true
+  }
+}
