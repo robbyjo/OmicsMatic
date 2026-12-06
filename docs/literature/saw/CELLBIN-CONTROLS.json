@@ -1,0 +1,44 @@
+{
+  "control": "Vendor-published healthy mouse kidney C02533C1 cell and adjusted-cell expression GEFs",
+  "operation": "saw cell-summary",
+  "source_data": "Full original matrices from STOmics, independent of the two catalog papers",
+  "verifier": "tools/literature/saw/cellbin_compare.py",
+  "verifier_sha256": "6aaa0604728cc521cd04d581ba8204d179ad1cbdb8548822e78df981a4cd1d19",
+  "initial_verified_jar_sha256": "5f41ee4298681eb349ed5f91d8eeda84e6458d18cde7e9c097fdb50e6e19366d",
+  "comparisons": [
+    {
+      "source_file": "C02533C1.cellbin.gef",
+      "source_sha256": "68b2329aca648274e29fbbd67951ab0543c526e0c111af8515874c867d885486",
+      "cells_compared": 110646,
+      "genes_compared": 26220,
+      "positive_cell_gene_pairs": 27926335,
+      "umi_count": 50226213,
+      "coordinate_mismatches": 0,
+      "count_mismatches": 0,
+      "independent_matrix": "/cellBin/geneExp",
+      "native_matrix": "/cellBin/cellExp",
+      "cells_tsv_sha256": "19e1277ad5bf87b409a6ef5bf51f9caacdd966ad2832d75552f9ca4f5b8a629d",
+      "genes_tsv_sha256": "af30c62720e1e5acc8a6b915c9de1090549f4aab7663d5c8f51f892ab663cc94"
+    },
+    {
+      "source_file": "C02533C1.adjusted.cellbin.gef",
+      "source_sha256": "84e83ebd7afc6e29068689b7bac00d2f07be6f6c091bb1363c7c5c128231f323",
+      "cells_compared": 110976,
+      "genes_compared": 26220,
+      "positive_cell_gene_pairs": 48278875,
+      "umi_count": 92852388,
+      "coordinate_mismatches": 0,
+      "count_mismatches": 0,
+      "independent_matrix": "/cellBin/geneExp",
+      "native_matrix": "/cellBin/cellExp",
+      "cells_tsv_sha256": "ec04a01445e2c74462ba0bb877f353cd5cfeabd94d2fa954b1059a4907b212c5",
+      "genes_tsv_sha256": "c7086a2faed95ee264e21d100a270e0f85dcaeba5031d730324ca010edad3422"
+    }
+  ],
+  "scope": "All cell and gene identifiers, physical centroids, nonzero degrees, UMI totals, original QC fields and gene names matched. Totals were independently rebuilt from /cellBin/geneExp. No image processing was required to read these published cell assignments.",
+  "second_compatible_jar_sha256": "23015c89c83a48574fecf22d723bf163f7422f6c3987ff0b283c08a5e8eff6df",
+  "second_jar_comparison": "The updated reader ran on both complete source GEFs and both cells.tsv and genes.tsv were byte-identical to the independently validated tables.",
+  "jar_sha256": "9a21e1bab94db2f140bf03726b07c04118a0986281430108729808a02314c72d",
+  "tested_implementation_commit": "bd65764932076b90a896fe9d5b8b48bc3e9cffe8",
+  "published_replay": "Built the pushed source, reran both complete original GEFs, and compared all four resulting TSVs byte for byte against the independently checked cell and gene tables."
+}

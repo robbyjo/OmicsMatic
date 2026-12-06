@@ -22,7 +22,7 @@ java -jar omicsmatic.jar saw bin-expression --gem sample.gem.gz --bin-size 50 --
 java -jar omicsmatic.jar saw bin-expression --gef sample.raw.gef --bin-size 100 --out bin100
 ```
 
-The native command uses the gene-expression and whole-expression conventions of the upstream GEF tools. The gene-expression output retains gene identity and sparse coordinates. See `saw --help` for supported inputs and outputs.
+The native command uses the gene-expression and whole-expression conventions of the upstream GEF tools. In repeated original 7.0.1 runs, bin1 record order within a gene and the root `gef_area` attribute can vary. Compare count and exon fields by gene and spatial coordinates. The gene-expression output retains gene identity and sparse coordinates. See `saw --help` for supported inputs and outputs.
 
 ## Execute original stages
 
