@@ -1,3 +1,17 @@
+# CellProfiler image analysis and native intensity measurements
+
+250 papers · 571 named tools · 299 validated families (71 native, 228 upstream) · 2,964 of 2,964 uses reviewed · 251 missing labels.
+
+Run the original CellProfiler headless image-analysis pipeline on supplied images and inspect its exports. Native Java measures all 15 Intensity-category features on labeled 2D objects, including object-edge statistics, mass displacement and the original quartile convention, for one or more channels.
+
+**Warnings and required actions**
+
+Match the project edition, plugins, channel order and intensity scale. P040 reports 4.2.5 and its saved projects record 4.2.4. P018's WFA project requires manual ROI curation. Use the original curated labels for a measurement replay and inspect nonfinite values before interpretation.
+
+[Command and comparison results](../../literature/cellprofiler/WORKFLOW.md)
+
+---
+
 # Native scHiCluster contact imputation
 
 250 papers · 571 named tools · 298 validated families (71 native, 227 upstream) · 2,964 of 2,964 uses reviewed · 252 missing labels.

@@ -40288,26 +40288,34 @@
     "name": "CellProfiler",
     "pattern": "(?<![A-Za-z0-9_])CellProfiler(?![A-Za-z0-9_])",
     "role": "Image processing, segmentation and per-cell measurements",
-    "current_coverage": "missing",
-    "existing_source": "",
-    "coverage_note": "New primary-source census; no original runtime or paper-specific implementation credit is established.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/CellProfilerCli.java",
+    "coverage_note": "Run the original CellProfiler headless image-analysis pipeline on supplied images and inspect its exports. Native Java measures all 15 Intensity-category features on labeled 2D objects, including object-edge statistics, mass displacement and the original quartile convention, for one or more channels.",
     "paper_count": 2,
     "papers": [
       "P018",
       "P040"
     ],
-    "implementation_status": "missing",
-    "implementation_source": "",
-    "implementation_scope": "Named source roles are catalogued; no original runtime or source-qualified implementation is established here. Acquisition/data-reuse roles and unresolved versions/functions remain explicit. Read P040_SOFTWARE_REVIEW.md.",
-    "validation_note": "All 250 exact primary XML sources were searched for this name. Existing use records were preserved. New name detection is not executable, whole-tool, whole-paper or biological validation.",
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/CellProfilerCli.java",
+    "implementation_scope": "Run the original CellProfiler headless image-analysis pipeline on supplied images and inspect its exports. Native Java measures all 15 Intensity-category features on labeled 2D objects, including object-edge statistics, mass displacement and the original quartile convention, for one or more channels.",
+    "validation_note": "Match the project edition, plugins, channel order and intensity scale. P040 reports 4.2.5 and its saved projects record 4.2.4. P018's WFA project requires manual ROI curation. Use the original curated labels for a measurement replay and inspect nonfinite values before interpretation.",
     "source_roles_reviewed": 1,
-    "new_scoped_integration_credit": 0,
+    "new_scoped_integration_credit": 1,
     "whole_tool_qualified": false,
     "whole_paper_reproduced": false,
     "paper_exact_unknown_settings_available": false,
     "additional_source_role_records": [
       "docs/literature/omics-study-roles/SOURCE-ROLES.json"
-    ]
+    ],
+    "source_role_qualification": "docs/literature/cellprofiler/SOURCE-ROLES.json",
+    "current_documentation": "docs/literature/cellprofiler/WORKFLOW.md",
+    "current_qualification": "docs/literature/cellprofiler/ORIGINAL-COMPARISON.json",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "new_native_family_credit": 0,
+    "new_upstream_family_credit": 1,
+    "native_measurement_source": "src/main/java/org/jlinalg/spatial/CellProfilerIntensity.java"
   },
   {
     "id": "ilastik",

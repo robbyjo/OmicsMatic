@@ -1,0 +1,670 @@
+{
+  "schema_version": 1,
+  "status": "VERIFIED",
+  "P018_doi": "10.1038/s41586-025-09770-w",
+  "P040_doi": "10.1038/s41586-026-10954-1",
+  "source_objects": {
+    "CellProfilerPipelines-main.zip": {
+      "source": "https://zenodo.org/api/records/17156454/files/CellProfilerPipelines-main.zip/content",
+      "bytes": 553228,
+      "zenodo_md5": "md5:7f68ae2b6b1b03c2129d90025bd9eb12",
+      "sha256": "83890a7403b92457c88f5a8279d9d017e124e7de63244e22ad43fd85be7355c1",
+      "license": "cc-by-4.0"
+    },
+    "MicrogliaMorphologyAnalysis-main.zip": {
+      "source": "https://zenodo.org/api/records/17156454/files/MicrogliaMorphologyAnalysis-main.zip/content",
+      "bytes": 5206135,
+      "zenodo_md5": "md5:3ebf49647c96f4d8c27c695fd7f588e2",
+      "sha256": "eea06279e4b093603da84653e9b04f936e0911a0100a97734f0c8e085091293d",
+      "license": "cc-by-4.0"
+    },
+    "masks_spe.rds": {
+      "source": "https://zenodo.org/api/records/20038486/files/masks_spe.rds/content",
+      "bytes": 17588643,
+      "zenodo_md5": "md5:ccde32a075760c01a2d08bfe7415d107",
+      "sha256": "95fba802121b4f53527444769bf26be206fb8ee22887a432a6669f79b73bcff4",
+      "license": "cc-by-4.0"
+    },
+    "images_spe.rds": {
+      "source": "https://zenodo.org/api/records/20038486/files/images_spe.rds/content",
+      "bytes": 1468131057,
+      "zenodo_md5": "md5:a5071868b19edd77350fbac36159cdbd",
+      "sha256": "1b7daf2fdab0a87f66690a700054ebfb450649773607a56e5a3252bfa9668a95",
+      "license": "cc-by-4.0"
+    },
+    "spe_TDLN_Mela.rds": {
+      "source": "https://zenodo.org/api/records/20038486/files/spe_TDLN_Mela.rds/content",
+      "bytes": 1115733189,
+      "zenodo_md5": "md5:aa6fd1495bad765d813ef2138e64d99e",
+      "sha256": "e3bf8fc5d27a3c3c9bfebe4657ba14b5049bc9e84e2692fc5f001e73d7473bb6",
+      "license": "cc-by-4.0"
+    }
+  },
+  "P018_pipeline_archive": {
+    "CellProfilerPipelines-main/MicrogliaMorphology/xMG_pickout_primary_secondary_1.cpproj": {
+      "bytes": 90816,
+      "sha256": "02ed0ca372868e2e80948754f340e8ec936510e056fb33b344f19a9762e44457",
+      "active_pipelines": [
+        {
+          "pipeline_sha256": "3b70b1bf274cc3b2ca3ff7398072c87489016dee41578b1532c534b33bf055c6",
+          "cellprofiler_version_in_experiment": null,
+          "date_revision": "426",
+          "modules": [
+            "Images",
+            "Metadata",
+            "NamesAndTypes",
+            "Groups",
+            "EnhanceOrSuppressFeatures",
+            "GaussianFilter",
+            "Threshold",
+            "IdentifyPrimaryObjects",
+            "IdentifyPrimaryObjects",
+            "MeasureObjectSizeShape",
+            "IdentifySecondaryObjects",
+            "ConvertObjectsToImage",
+            "MorphologicalSkeleton",
+            "MeasureObjectSkeleton",
+            "MeasureObjectSizeShape",
+            "OverlayOutlines",
+            "SaveImages",
+            "ExportToSpreadsheet",
+            "OverlayOutlines",
+            "SaveImages"
+          ],
+          "measurement_groups": [
+            "Experiment"
+          ]
+        }
+      ]
+    },
+    "CellProfilerPipelines-main/MicrogliaMorphology/xMG_pickout_primary_secondary_1_1.cpproj": {
+      "bytes": 469600,
+      "sha256": "2a2fcc902a2fdbda2b84bab9979f1f144ce88c5f8014f0a68e660d5cdffb6b0d",
+      "active_pipelines": [
+        {
+          "pipeline_sha256": "eca2ed51f03cb52e4d2c379e0ba6f08ce9451d69cad8af1f913e5b8464e0d629",
+          "cellprofiler_version_in_experiment": "4.2.1",
+          "date_revision": "421",
+          "modules": [
+            "Images",
+            "Metadata",
+            "NamesAndTypes",
+            "Groups",
+            "EnhanceOrSuppressFeatures",
+            "GaussianFilter",
+            "Threshold",
+            "IdentifyPrimaryObjects",
+            "IdentifySecondaryObjects",
+            "ConvertObjectsToImage",
+            "MorphologicalSkeleton",
+            "MeasureObjectSkeleton",
+            "OverlayOutlines",
+            "SaveImages",
+            "ExportToSpreadsheet",
+            "OverlayOutlines",
+            "SaveImages"
+          ],
+          "measurement_groups": [
+            "Experiment",
+            "Image"
+          ]
+        }
+      ]
+    },
+    "CellProfilerPipelines-main/MicrogliaMorphology/xMG_pickout_primary_secondary_juv.cpproj": {
+      "bytes": 527728,
+      "sha256": "44b16886d996eb2b962df461fc838daf3d8356c3ebe05eabf15fa06dd00a2f84",
+      "active_pipelines": [
+        {
+          "pipeline_sha256": "7afb5e05eb51fe93aeb9ce9f4b60a6003a0ea35b7563380eedeafb491f2e969a",
+          "cellprofiler_version_in_experiment": "4.2.5",
+          "date_revision": "425",
+          "modules": [
+            "Images",
+            "Metadata",
+            "NamesAndTypes",
+            "Groups",
+            "EnhanceOrSuppressFeatures",
+            "DilateImage",
+            "GaussianFilter",
+            "Threshold",
+            "IdentifyPrimaryObjects",
+            "EditObjectsManually",
+            "MeasureObjectSizeShape",
+            "IdentifySecondaryObjects",
+            "ConvertObjectsToImage",
+            "MorphologicalSkeleton",
+            "MeasureObjectSkeleton",
+            "MeasureObjectSizeShape",
+            "OverlayOutlines",
+            "SaveImages",
+            "ExportToSpreadsheet",
+            "OverlayOutlines",
+            "SaveImages"
+          ],
+          "measurement_groups": [
+            "Experiment",
+            "Image"
+          ]
+        }
+      ]
+    },
+    "CellProfilerPipelines-main/MicrogliaMorphology/xMG_soma_size.cpproj": {
+      "bytes": 538112,
+      "sha256": "28d53fb9e37a6c15970bf3166984e824c605a8ffaccfd28b527a8b4916b03f19",
+      "active_pipelines": [
+        {
+          "pipeline_sha256": "49dd9e73239e7b5977cfce81745eec577a43827e42e023138c761a7a0d7cce5c",
+          "cellprofiler_version_in_experiment": "4.2.1",
+          "date_revision": "421",
+          "modules": [
+            "Images",
+            "Metadata",
+            "NamesAndTypes",
+            "Groups",
+            "EnhanceOrSuppressFeatures",
+            "GaussianFilter",
+            "Threshold",
+            "IdentifyPrimaryObjects",
+            "MeasureObjectSizeShape",
+            "IdentifySecondaryObjects",
+            "ConvertObjectsToImage",
+            "MorphologicalSkeleton",
+            "MeasureObjectSkeleton",
+            "OverlayOutlines",
+            "SaveImages",
+            "ExportToSpreadsheet",
+            "OverlayOutlines",
+            "SaveImages"
+          ],
+          "measurement_groups": [
+            "Experiment",
+            "Image"
+          ]
+        }
+      ]
+    },
+    "CellProfilerPipelines-main/Trinity_Database_tif_format_Lauraedit_juvenile.cpproj": {
+      "bytes": 398946,
+      "sha256": "931e3ccf1258fa3a51a58327d759af8e5740d54d0d77c69eb529f8e9ae1f5f27",
+      "active_pipelines": [
+        {
+          "pipeline_sha256": "b2b0b5eb01a8748104b994f98d52d2e445382f6a96a5ed68b182f1cee3a2ecad",
+          "cellprofiler_version_in_experiment": "4.2.5",
+          "date_revision": "425",
+          "modules": [
+            "Images",
+            "Metadata",
+            "NamesAndTypes",
+            "Groups",
+            "RescaleIntensity",
+            "GaussianFilter",
+            "GaussianFilter",
+            "MeasureImageIntensity",
+            "ImageMath",
+            "ImageMath",
+            "IdentifyPrimaryObjects",
+            "EditObjectsManually",
+            "IdentifyPrimaryObjects",
+            "EditObjectsManually",
+            "RelateObjects",
+            "FilterObjects",
+            "MeasureObjectIntensity",
+            "MeasureObjectIntensity",
+            "MeasureObjectIntensity",
+            "ExportToSpreadsheet",
+            "OverlayOutlines",
+            "OverlayOutlines",
+            "SaveImages",
+            "SaveImages",
+            "ExportToDatabase",
+            "DisplayDataOnImage",
+            "ClassifyObjects",
+            "RescaleIntensity"
+          ],
+          "measurement_groups": [
+            "Experiment"
+          ]
+        }
+      ]
+    },
+    "CellProfilerPipelines-main/WFAAnalysis/Trinity_Database_tif_format_Lauraedit_juvenile.cpproj": {
+      "bytes": 398946,
+      "sha256": "931e3ccf1258fa3a51a58327d759af8e5740d54d0d77c69eb529f8e9ae1f5f27",
+      "active_pipelines": [
+        {
+          "pipeline_sha256": "b2b0b5eb01a8748104b994f98d52d2e445382f6a96a5ed68b182f1cee3a2ecad",
+          "cellprofiler_version_in_experiment": "4.2.5",
+          "date_revision": "425",
+          "modules": [
+            "Images",
+            "Metadata",
+            "NamesAndTypes",
+            "Groups",
+            "RescaleIntensity",
+            "GaussianFilter",
+            "GaussianFilter",
+            "MeasureImageIntensity",
+            "ImageMath",
+            "ImageMath",
+            "IdentifyPrimaryObjects",
+            "EditObjectsManually",
+            "IdentifyPrimaryObjects",
+            "EditObjectsManually",
+            "RelateObjects",
+            "FilterObjects",
+            "MeasureObjectIntensity",
+            "MeasureObjectIntensity",
+            "MeasureObjectIntensity",
+            "ExportToSpreadsheet",
+            "OverlayOutlines",
+            "OverlayOutlines",
+            "SaveImages",
+            "SaveImages",
+            "ExportToDatabase",
+            "DisplayDataOnImage",
+            "ClassifyObjects",
+            "RescaleIntensity"
+          ],
+          "measurement_groups": [
+            "Experiment"
+          ]
+        }
+      ]
+    }
+  },
+  "P018_published_microglia_tables": {
+    "MicrogliaMorphologyAnalysis-main/Adult_data/KOMD_MyExpt_All_updated_Iba1_nuc.csv": {
+      "data_rows": 568,
+      "columns": 125,
+      "sha256": "51bfa8f8f71e946f13b9decc09248545f95014d33e4219af6c93ce19c96a1f5d",
+      "form_factor_from_area_and_perimeter": {
+        "objects": 568,
+        "max_abs_error": 1.1614478268029416e-09,
+        "absolute_tolerance": 1e-07,
+        "outside_tolerance": 0
+      }
+    },
+    "MicrogliaMorphologyAnalysis-main/Adult_data/KOMD_MyExpt_All_updated_Microglia.csv": {
+      "data_rows": 543,
+      "columns": 120,
+      "sha256": "521811402b26b24886145e716ff7b8d4a9f3c221c88b9c2f372a30bb9320406d",
+      "form_factor_from_area_and_perimeter": {
+        "objects": 543,
+        "max_abs_error": 7.586312689156216e-10,
+        "absolute_tolerance": 1e-07,
+        "outside_tolerance": 0
+      }
+    },
+    "MicrogliaMorphologyAnalysis-main/Adult_data/KO_MyExpt_All_updated_Iba1_nuc.csv": {
+      "data_rows": 696,
+      "columns": 125,
+      "sha256": "0a274d51c2957a6c0ed0db59bd381a62ef231d44390bee06e47dccc0b82717a0",
+      "form_factor_from_area_and_perimeter": {
+        "objects": 696,
+        "max_abs_error": 1.0938342454025474e-09,
+        "absolute_tolerance": 1e-07,
+        "outside_tolerance": 0
+      }
+    },
+    "MicrogliaMorphologyAnalysis-main/Adult_data/KO_MyExpt_All_updated_Microglia.csv": {
+      "data_rows": 668,
+      "columns": 120,
+      "sha256": "c62d53cabb0f11cf16b25a74b1b46495829438d8c8de3bd505fe07daada8c780",
+      "form_factor_from_area_and_perimeter": {
+        "objects": 668,
+        "max_abs_error": 7.271623303495289e-10,
+        "absolute_tolerance": 1e-07,
+        "outside_tolerance": 0
+      }
+    },
+    "MicrogliaMorphologyAnalysis-main/Adult_data/WTMD_MyExpt_all_updatedIba1_nuc.csv": {
+      "data_rows": 631,
+      "columns": 95,
+      "sha256": "d3bf331c7749d8596b6b9f7443cbc8f5db52f6ca73529db7d5d5f9df4f838782",
+      "form_factor_from_area_and_perimeter": {
+        "objects": 631,
+        "max_abs_error": 1.065218246942834e-09,
+        "absolute_tolerance": 1e-07,
+        "outside_tolerance": 0
+      }
+    },
+    "MicrogliaMorphologyAnalysis-main/Adult_data/WTMD_MyExpt_all_updatedMicroglia.csv": {
+      "data_rows": 631,
+      "columns": 90,
+      "sha256": "7c4d9f1d7dd863cb43b23155bf8090ac0b7da4884b1cfb685cc8a9ed8c445a4e",
+      "form_factor_from_area_and_perimeter": {
+        "objects": 631,
+        "max_abs_error": 9.356770913626633e-10,
+        "absolute_tolerance": 1e-07,
+        "outside_tolerance": 0
+      }
+    },
+    "MicrogliaMorphologyAnalysis-main/Adult_data/WT_MyExpt_all_updatedIba1_nuc.csv": {
+      "data_rows": 910,
+      "columns": 95,
+      "sha256": "440222b3ddf853b87a761f0f49094644c75d9db9f23194106e27a31573934a95",
+      "form_factor_from_area_and_perimeter": {
+        "objects": 910,
+        "max_abs_error": 1.192649312642402e-09,
+        "absolute_tolerance": 1e-07,
+        "outside_tolerance": 0
+      }
+    },
+    "MicrogliaMorphologyAnalysis-main/Adult_data/WT_MyExpt_all_updatedMicroglia.csv": {
+      "data_rows": 884,
+      "columns": 91,
+      "sha256": "2832dc48080791cd8bd938d516c9755b6060bbf74f28f7a9fc0ccd32a2d183c5",
+      "form_factor_from_area_and_perimeter": {
+        "objects": 884,
+        "max_abs_error": 5.245201425974066e-10,
+        "absolute_tolerance": 1e-07,
+        "outside_tolerance": 0
+      }
+    },
+    "MicrogliaMorphologyAnalysis-main/data/MyExpt_AllIba1_nuc.csv": {
+      "data_rows": 2641,
+      "columns": 96,
+      "sha256": "b28edbdfa076ea78e6f18cb73561ef1b3a01537798b7ddac5f0df5d97c6ff19b",
+      "form_factor_from_area_and_perimeter": {
+        "objects": 2641,
+        "max_abs_error": 1.1738605643074607e-09,
+        "absolute_tolerance": 1e-07,
+        "outside_tolerance": 0
+      }
+    },
+    "MicrogliaMorphologyAnalysis-main/data/MyExpt_AllMicroglia.csv": {
+      "data_rows": 2582,
+      "columns": 91,
+      "sha256": "67e181d52031a153ce8cb81415ab20d0ebb2809cfafcebc907b727a4d09f4568",
+      "form_factor_from_area_and_perimeter": {
+        "objects": 2582,
+        "max_abs_error": 5.551115123125783e-17,
+        "absolute_tolerance": 1e-07,
+        "outside_tolerance": 0
+      }
+    },
+    "MicrogliaMorphologyAnalysis-main/example_data.csv": {
+      "data_rows": 2413,
+      "columns": 12,
+      "sha256": "e933549d275bb73562abea37d116c9423c08579367aca70a3688fb2ce09ec33b"
+    }
+  },
+  "P018_morphology_check": {
+    "tables": 10,
+    "objects": 10754,
+    "maximum_absolute_error": 1.192649312642402e-09,
+    "outside_absolute_tolerance_1e_minus_7": 0,
+    "quantity": "Released CellProfiler form factor versus 4 * pi * area / perimeter**2"
+  },
+  "P018_published_WFA_intensities": {
+    "41586_2025_9770_MOESM11_ESM.xlsx": {
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12823447.1/41586_2025_9770_MOESM11_ESM.xlsx",
+      "bytes": 625223,
+      "sha256": "4288e5bad7c55ebe8401eae0e84f7d268497e88813149109dc61f0225e50ec02",
+      "sheets": {
+        "Fig2O_WFA_PV": {
+          "A": {
+            "author_group_label": "tdt",
+            "n_cells": 204,
+            "min": 5.187167215,
+            "median": 34.315907855,
+            "max": 477.4880764
+          },
+          "B": {
+            "author_group_label": "CCN1",
+            "n_cells": 228,
+            "min": 4.933028192,
+            "median": 50.623911315,
+            "max": 634.9614871
+          },
+          "C": {
+            "author_group_label": "tdt_MD",
+            "n_cells": 197,
+            "min": 5.072236234,
+            "median": 43.86031918,
+            "max": 304.778577
+          },
+          "D": {
+            "author_group_label": "CCN1_MD",
+            "n_cells": 193,
+            "min": 2.268772411,
+            "median": 43.35310929,
+            "max": 284.8166179
+          }
+        },
+        "ExtendedDataFig6B-WFA": {
+          "A": {
+            "author_group_label": "tdt",
+            "n_cells": 577,
+            "min": 0.049897003,
+            "median": 27.39514789,
+            "max": 477.4880764
+          },
+          "B": {
+            "author_group_label": "CCN1",
+            "n_cells": 491,
+            "min": 4.044983618,
+            "median": 39.44960745,
+            "max": 634.9614871
+          },
+          "C": {
+            "author_group_label": "tdt_MD",
+            "n_cells": 572,
+            "min": 0.003799496,
+            "median": 30.521324794999998,
+            "max": 306.8849156
+          },
+          "D": {
+            "author_group_label": "CCN1_MD",
+            "n_cells": 538,
+            "min": 0.002883955,
+            "median": 32.500351265,
+            "max": 319.8187236
+          }
+        }
+      }
+    },
+    "41586_2025_9770_MOESM12_ESM.xlsx": {
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12823447.1/41586_2025_9770_MOESM12_ESM.xlsx",
+      "bytes": 958521,
+      "sha256": "b8cfa16d434f55e2dec1134bca2d53a47a31515a907e756619f0d64b262d66bb",
+      "sheets": {
+        "Fig3T": {
+          "A": {
+            "author_group_label": "noMD_WT",
+            "n_cells": 235,
+            "min": 9.132097502,
+            "median": 93.04278716,
+            "max": 761.3330604
+          },
+          "B": {
+            "author_group_label": "noMD_cKO",
+            "n_cells": 220,
+            "min": 7.138017954,
+            "median": 64.74475504,
+            "max": 413.1666456
+          },
+          "C": {
+            "author_group_label": "MD_WT",
+            "n_cells": 212,
+            "min": 0.096910049,
+            "median": 73.94931002499999,
+            "max": 1371.685438
+          },
+          "D": {
+            "author_group_label": "MD_cKO",
+            "n_cells": 198,
+            "min": 5.047608224,
+            "median": 48.53443994,
+            "max": 687.9219821
+          }
+        },
+        "ExtendedDataFig9D": {
+          "A": {
+            "author_group_label": "WT no MD",
+            "n_cells": 493,
+            "min": 4.468238391,
+            "median": 61.65839656,
+            "max": 761.3330604
+          },
+          "B": {
+            "author_group_label": "cKO no MD",
+            "n_cells": 474,
+            "min": 0.008133058,
+            "median": 52.35919765,
+            "max": 475.2330984
+          },
+          "C": {
+            "author_group_label": "WT MD",
+            "n_cells": 506,
+            "min": 0.096910049,
+            "median": 55.89144793,
+            "max": 1371.685438
+          },
+          "D": {
+            "author_group_label": "cKO MD",
+            "n_cells": 446,
+            "min": 5.047608224,
+            "median": 43.761181324999995,
+            "max": 687.9219821
+          }
+        }
+      }
+    }
+  },
+  "P040_projects": {
+    "1_prepare_ilastik.cpproj": {
+      "bytes": 692010,
+      "sha256": "7195177527d69d15dcf66ec1a38025bda5560ede6fe5664d2a6f8bd16350ec49",
+      "active_pipelines": [
+        {
+          "pipeline_sha256": "cd86889545bab9dc3ba36e752c1679d95dce788cc29f68cb56e3454f423695c1",
+          "cellprofiler_version_in_experiment": "4.2.4",
+          "date_revision": "424",
+          "modules": [
+            "Images",
+            "Metadata",
+            "NamesAndTypes",
+            "Groups",
+            "SummarizeStack",
+            "ImageMath",
+            "StackImages",
+            "Resize",
+            "CropImage",
+            "SaveImages",
+            "SaveImages",
+            "CreateBatchFiles"
+          ],
+          "measurement_groups": [
+            "Experiment",
+            "Image"
+          ]
+        }
+      ],
+      "source_url": "https://raw.githubusercontent.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-/c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d/scripts/DataProcessing/CellProfiler/1_prepare_ilastik.cpproj"
+    },
+    "2_segment_ilastik.cpproj": {
+      "bytes": 7585185,
+      "sha256": "ab56291cf4d7171774c2df79b599d955e3ad796a6bff870f082e056df6344c59",
+      "active_pipelines": [
+        {
+          "pipeline_sha256": "668763d1d60ce095098fa412c19511c349d5fd4925b2f9b9c19b68c6121ed051",
+          "cellprofiler_version_in_experiment": "4.2.4",
+          "date_revision": "424",
+          "modules": [
+            "Images",
+            "Metadata",
+            "NamesAndTypes",
+            "Groups",
+            "Resize",
+            "ColorToGray",
+            "ImageMath",
+            "Smooth",
+            "IdentifyPrimaryObjects",
+            "IdentifyPrimaryObjects",
+            "SaveImages",
+            "MeasureObjectSizeShape",
+            "MedianFilter",
+            "FilterObjects",
+            "IdentifySecondaryObjects",
+            "IdentifySecondaryObjects",
+            "RescaleIntensity",
+            "OverlayOutlines",
+            "OverlayOutlines",
+            "SaveImages",
+            "SaveImages",
+            "OverlayOutlines",
+            "SaveImages",
+            "SaveImages",
+            "OverlayOutlines",
+            "SaveImages",
+            "SaveImages",
+            "MedianFilter",
+            "MedianFilter",
+            "RescaleIntensity",
+            "RescaleIntensity",
+            "ImageMath",
+            "IdentifyPrimaryObjects",
+            "FillObjects",
+            "SplitOrMergeObjects",
+            "ConvertObjectsToImage",
+            "SaveImages",
+            "ConvertObjectsToImage",
+            "SaveImages",
+            "SaveImages",
+            "OverlayOutlines",
+            "SaveImages",
+            "CreateBatchFiles"
+          ],
+          "measurement_groups": [
+            "Experiment",
+            "Image"
+          ]
+        }
+      ],
+      "source_url": "https://raw.githubusercontent.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-/c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d/scripts/DataProcessing/CellProfiler/2_segment_ilastik.cpproj"
+    },
+    "3_measure_mask.cpproj": {
+      "bytes": 2427767,
+      "sha256": "0075ea88ea67a94deead02ad2b7574ac152cca096fc3fb8fcccb08034ee67558",
+      "active_pipelines": [
+        {
+          "pipeline_sha256": "819b92c7f8583063dd7e0b538abe8241a79e581a2029aa3c0fec9577173b1150",
+          "cellprofiler_version_in_experiment": "4.2.4",
+          "date_revision": "424",
+          "modules": [
+            "Images",
+            "Metadata",
+            "NamesAndTypes",
+            "Groups",
+            "ConvertImageToObjects",
+            "MeasureObjectNeighbors",
+            "MeasureObjectIntensityMultichannel",
+            "MeasureObjectIntensityMultichannel",
+            "MeasureObjectSizeShape",
+            "MeasureImageIntensityMultichannel",
+            "MeasureImageIntensityMultichannel",
+            "ExportToSpreadsheet",
+            "ExportToSpreadsheet",
+            "ExportVarCsv",
+            "CreateBatchFiles"
+          ],
+          "measurement_groups": [
+            "Experiment",
+            "Image"
+          ]
+        }
+      ],
+      "source_url": "https://raw.githubusercontent.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-/c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d/scripts/DataProcessing/CellProfiler/3_measure_mask.cpproj"
+    }
+  },
+  "P018_reporting_summary": {
+    "cellprofiler_versions": [
+      "4.2.5",
+      "4.2.6"
+    ],
+    "reporting_summary_sha256": "5d6f1d1fe9bf38d379a3954816183f7e2fa6c4c485aa11ba4feba71f9285c493",
+    "scope": "The reporting summary names both versions. The deposited WFA project itself records version 4.2.5. Mouse immunostaining source images and matching manually curated WFA/PV masks were unavailable in the released projects and scientific source tables. Their measurement values are retained as independent published endpoints."
+  }
+}

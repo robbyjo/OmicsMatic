@@ -1,0 +1,94 @@
+{
+  "verified_frozen_articles": 250,
+  "search_pattern": "cell[\\s-]*profiler",
+  "literal_full_document_and_body_matches": {
+    "P018": [
+      96,
+      99,
+      135,
+      140
+    ],
+    "P040": [
+      27
+    ]
+  },
+  "roles": {
+    "cellprofiler": {
+      "P018": {
+        "pmcid": "PMC12823447",
+        "doi": "10.1038/s41586-025-09770-w",
+        "xml_sha256": "481dd1887424526f042a1651da067eb836e52d1a90ac370277b468a13acc6e9b",
+        "primary": {
+          "paragraph_index": 99,
+          "section": "Methods / Histology imaging and analysis / Microglia morphological classification",
+          "paragraph_sha256": "c8ba8753905c19440101a8cb22ee673c6c53c3803bbe361370c37e8c0e6cdc58"
+        },
+        "supporting": [
+          {
+            "paragraph_index": 96,
+            "section": "Methods / Histology imaging and analysis / Image analysis",
+            "paragraph_sha256": "b823fe3731096006f5c017d8c0b86c403ce62966846138ead76ff704474a219a"
+          },
+          {
+            "paragraph_index": 135,
+            "section": "Code availability",
+            "paragraph_sha256": "0db622b99a56059a953ccf46184dff0d56a2bb28cdd97f5e4e87e6716aba4156"
+          },
+          {
+            "paragraph_index": 140,
+            "section": "Associated Data / Data Availability Statement",
+            "paragraph_sha256": "0db622b99a56059a953ccf46184dff0d56a2bb28cdd97f5e4e87e6716aba4156"
+          }
+        ],
+        "use_summary": "The authors used custom CellProfiler pipelines to measure microglial soma area, branch counts and skeleton length. They manually curated WFA and parvalbumin regions and quantified integrated intensity on the original images.",
+        "paper_specific_coverage": "The released WFA project identifies the original measurement modules and manual ROI step. Recreating the original cell-level intensities requires the image planes and the authors' curated object labels.",
+        "reporting_summary": {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12823447.1/41586_2025_9770_MOESM2_ESM.pdf",
+          "sha256": "5d6f1d1fe9bf38d379a3954816183f7e2fa6c4c485aa11ba4feba71f9285c493",
+          "bytes": 121471,
+          "roles_by_page": {
+            "1": "WFA quantification",
+            "2": "microglial morphology"
+          },
+          "editions": [
+            "4.2.5",
+            "4.2.6"
+          ]
+        },
+        "archived_WFA_project_edition": "4.2.5"
+      },
+      "P040": {
+        "pmcid": "PMC13645638",
+        "doi": "10.1038/s41586-026-10954-1",
+        "xml_sha256": "613a8a837a2bbebd1501da55e1f7167296630c8a94477fe415cdea0c273c53ad",
+        "primary": {
+          "paragraph_index": 27,
+          "section": "Methods / Cell segmentation",
+          "paragraph_sha256": "eb90fab4e947873c1a35b61104244efcbac4d78b77e5c50abbadfebad4edb1da"
+        },
+        "supporting": [],
+        "use_summary": "The authors used CellProfiler to crop imaging mass cytometry data for ilastik classification, generate cell masks, and extract staining intensities by cell and channel. The study's three archived projects preserve those distinct stages.",
+        "paper_specific_coverage": "The public P001_1 image stack, mask and per-cell counts allow direct checks of object area and per-marker means. Recreating upstream segmentation from raw images requires the matching pixel-classifier inputs.",
+        "article_edition": "4.2.5",
+        "archived_project_edition": "4.2.4",
+        "archived_stages": [
+          "1_prepare_ilastik.cpproj",
+          "2_segment_ilastik.cpproj",
+          "3_measure_mask.cpproj"
+        ],
+        "projects_commit": "c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d"
+      }
+    }
+  },
+  "qualified_jar_sha256": "fda281b9bd60d89d0d5fae695260dec245010e6a31a3b781b6a039bd83180cfb",
+  "technical_receipts_sha256": {
+    "BUILD.json": "c86743006deec3d249488effc239f1c299dac7a9515ea4274573e626aa9e44a4",
+    "RUNTIME.json": "106c11699963c536da370b4fc1674a374c17856496e85e15a7cc3bfa22d12082",
+    "STUDY-SOURCES.json": "c139302e5ebed31ed275d4e1804dd49da96d740dfea1cfee28a0788728ded9d6",
+    "STUDY-REFERENCE-GCS.json": "bdef6de0001818b3f29a8a2084469e452ff14c17c72705021e028d5a78519b56",
+    "STUDY-COMPARISON.json": "55a1fc97634a4e3d0cf7d8401e08ee44f67661a57586e1b873290aed3c558857",
+    "ORIGINAL-COMPARISON.json": "66ae650435a3625d26868329e6cc3da5f9674754b34675c1416274c0a4e3c354",
+    "HEADLESS-COMPARISON.json": "f830dc2caa66a737ee30c044146f5a6717cbc83fed7a0d8e259afd9d767b66b3",
+    "STUDY-P018-MANUAL.json": "4e29d51c9849b83775c282bfeaf745925554cdc091b949d59c99a3decc251f64"
+  }
+}

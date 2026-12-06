@@ -1,3 +1,17 @@
+# CellProfiler image analysis and native intensity measurements
+
+250 papers · 571 named tools · 299 validated families (71 native, 228 upstream) · 2,964 of 2,964 uses reviewed · 251 missing labels.
+
+Run the original CellProfiler headless image-analysis pipeline on supplied images and inspect its exports. Native Java measures all 15 Intensity-category features on labeled 2D objects, including object-edge statistics, mass displacement and the original quartile convention, for one or more channels.
+
+**Warnings and required actions**
+
+Match the project edition, plugins, channel order and intensity scale. P040 reports 4.2.5 and its saved projects record 4.2.4. P018's WFA project requires manual ROI curation. Use the original curated labels for a measurement replay and inspect nonfinite values before interpretation.
+
+[Command and comparison results](../../literature/cellprofiler/WORKFLOW.md)
+
+---
+
 # Native scHiCluster contact imputation
 
 250 papers · 571 named tools · 298 validated families (71 native, 227 upstream) · 2,964 of 2,964 uses reviewed · 252 missing labels.
@@ -2505,7 +2519,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | Bionano Access | 2 | missing | Compare a study-version Access project, applied filters and exported calls to the original reviewed output. |
 | Bionano Solve | 2 | missing | Qualify the study release on optical-map input with matching reference and mask files. |
 | CAUSE | 2 | upstream-adapter-validated | CAUSE 1.2.0 nuisance estimation and Bayesian sharing/causal model fitting, with native LD clumping, paired ELPD checks and directional replay of reported results. |
-| CellProfiler | 2 | missing | Named source roles are catalogued; no original runtime or source-qualified implementation is established here. Acquisition/data-reuse roles and unresolved versions/functions remain explicit. Read P040_SOFTWARE_REVIEW.md. |
+| CellProfiler | 2 | upstream-adapter-validated | Run the original CellProfiler headless image-analysis pipeline on supplied images and inspect its exports. Native Java measures all 15 Intensity-category features on labeled 2D objects, including object-edge statistics, mass displacement and the original quartile convention, for one or more channels. |
 | cemba-data / YAP | 2 | upstream-adapter-validated | Scoped original cemba-data/YAP1.6.8 mapping from complete declared already-demultiplexed cell FASTQ cohorts is qualified: source two-Cutadapt stages, one-pass snmC or two-pass snm3C with source-bound native splitting, original Bismark/SAMtools/Picard processing, ALLCools BAM-to-ALLC and one-pass merged-CpG extraction, and the whole unmodified two-pass contact module. Preserve literal names/read-length anchors, strict min_gap, Pandas chromosome-index inference and GNU-sort keys/deduplication. Deposited Bowtie1 versus Methods Bowtie2 is an explicit selection; author patch identities remain unresolved. Demultiplexing/barcode recipes, automatic paper cell QC, broader framework modes, ALLCools dataset/clustering/DMR roles and biological/whole-paper reproduction remain separate. This is one scoped upstream family, with no separate native splitter/criteria credit. |
 | CIBERSORT | 2 | missing | Two studies used CIBERSORTx for human bulk RNA deconvolution. P046 used a matched cortex single-cell reference. P148 used the LM22 immune-cell signature. CIBERSORTx execution remains pending. |
 | Cicero | 2 | upstream-adapter-validated | Separate development original Cicero-Monocle3 1.3.9 co-accessibility workflow from explicit raw counts, prepared coordinates and genome lengths: aggregation, distance calibration, complete glasso models/connections and native axes/counts/nearest/covariance/penalty/reconciliation audits. Java-only supplied-prediction reuse applies explicit coordinate/overlap/endpoint choices and accessibility membership without a gene-expression filter or score repair. Original NA, window dispositions and WI asymmetry remain visible. No historical paper environment, author-specific shuffle/filter direction, TSS annotation, CCAN, gene activity or biological calibration is inferred. Read CICERO_COACCESSIBILITY_DEVELOPMENT.md and CICERO_PREDICTION_SUBSET_DEVELOPMENT.md. |

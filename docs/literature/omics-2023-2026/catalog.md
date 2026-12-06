@@ -1,3 +1,17 @@
+# CellProfiler image analysis and native intensity measurements
+
+250 papers · 571 named tools · 299 validated families (71 native, 228 upstream) · 2,964 of 2,964 uses reviewed · 251 missing labels.
+
+Run the original CellProfiler headless image-analysis pipeline on supplied images and inspect its exports. Native Java measures all 15 Intensity-category features on labeled 2D objects, including object-edge statistics, mass displacement and the original quartile convention, for one or more channels.
+
+**Warnings and required actions**
+
+Match the project edition, plugins, channel order and intensity scale. P040 reports 4.2.5 and its saved projects record 4.2.4. P018's WFA project requires manual ROI curation. Use the original curated labels for a measurement replay and inspect nonfinite values before interpretation.
+
+[Command and comparison results](../../literature/cellprofiler/WORKFLOW.md)
+
+---
+
 # Native scHiCluster contact imputation
 
 250 papers · 571 named tools · 298 validated families (71 native, 227 upstream) · 2,964 of 2,964 uses reviewed · 252 missing labels.
@@ -2640,7 +2654,7 @@ Nature · 2025-12-17 · [DOI](https://doi.org/10.1038/s41586-025-09770-w) · [Pr
 | Tool | How used | Evidence location |
 | --- | --- | --- |
 | Cell Ranger | Mapped snRNA-seq reads to mm10 with CellRanger count v8.0.1 and separately aggregated biological replicates with CellRanger aggr v8.0.1 using reported default normalization. | Methods / Single-nucleus RNA sequencing / Data preprocessing |
-| CellProfiler | Custom CellProfiler pipelines measured microglial soma area, branch counts and skeleton length, and defined regions around parvalbumin cells to quantify perineuronal nets. The authors deposited the image-analysis pipelines with their study code. | Methods / Histology imaging and analysis / Microglia morphological classification |
+| CellProfiler | The authors used custom CellProfiler pipelines to measure microglial soma area, branch counts and skeleton length. They manually curated WFA and parvalbumin regions and quantified integrated intensity on the original images. | Methods / Histology imaging and analysis / Microglia morphological classification |
 | clusterProfiler | Performed bulk GSEA on genes ranked by descending log2 fold change against GO, Reactome and KEGG; bulk ORA used up/down DEG lists and genes with mean FPKM above one in at least one group. Applied BH-adjusted P below 0.05 and q below 0.01 for bulk ORA; separate nuclear enrichGO used 4.12.6. | Methods / Bulk RNA sequencing / Processing and analysis / Pathway analysis |
 | DESeq2 | Called DESeq2 1.14.1 through HOMER 4.10 getDiffExpression.pl, using the described default normalization and replicate-based dispersion handling. Selected differentially expressed genes at BH-adjusted P&lt;0.05. | Methods / Bulk RNA sequencing / Processing and analysis / RNA-sequencing mapping, analysis and statistics |
 | Fiji/ImageJ | Used custom threshold/ROI macros for smFISH areas, Cell Counter for transduced and oligodendrocyte-lineage cells, 3D Object Counter for engulfment volumes, and contrast normalization/despeckling before a separate CellProfiler morphology pipeline. | Methods / Histology imaging and analysis / Image analysis |
@@ -3147,7 +3161,7 @@ Nature · 2026-09-09 · [DOI](https://doi.org/10.1038/s41586-026-10954-1) · [Pr
 | BD FACSDiva | FACSymphony A5 cytometry acquisition after staining thawed tumor-draining lymph-node cells. | Methods / Flow-cytometry analysis |
 | Bodenmiller IMC segmentation pipeline | Named the Bodenmiller IMC segmentation pipeline for conversion of MCD/text into TIFF, hot-pixel filtering, CellProfiler cropping/segmentation and ilastik classification. Exact pipeline source revision and orchestration settings remain unresolved. | Methods / Cell segmentation |
 | Cell Ranger | Aligned and quantified GEM-X Universal 3-prime v4 on-chip-multiplexed mouse libraries against GRCm39-2024-A with CellRanger, reported as v9.01. | Methods / Single-cell RNA-seq and data analysis |
-| CellProfiler | Cropped IMC images for supervised pixel classification, then generated cell masks, segmented images and extracted single-cell staining measurements in the named IMC segmentation workflow. | Methods / Cell segmentation |
+| CellProfiler | The authors used CellProfiler to crop imaging mass cytometry data for ilastik classification, generate cell masks, and extract staining intensities by cell and channel. The study's three archived projects preserve those distinct stages. | Methods / Cell segmentation |
 | clusterProfiler | Used GSEA with default settings against custom dendritic-cell, macrophage and CD8 T-cell signatures and applied BH correction. | Methods / GSEA |
 | CyTOF software | CyTOF software7.1 acquired IMC images on the Hyperion Imaging System. This is an acquisition-software role; no separate offline analytical procedure or instrument control is implemented here. | Methods / Image acquisition |
 | cytomapper | Used for marker-based phenotype gating and visual validation of labels on cell masks with image marker expression; a separate paragraph explicitly reports plotPixels for channel visualization. The gating function and package version are not reported. | Methods / Cell-type annotation |

@@ -13324,11 +13324,17 @@
       "doi": "10.1038/s41586-026-10954-1",
       "tool_id": "cellprofiler",
       "evidence_paragraph_sha256": "eb90fab4e947873c1a35b61104244efcbac4d78b77e5c50abbadfebad4edb1da",
-      "use_summary": "Cropped IMC images for supervised pixel classification, then generated cell masks, segmented images and extracted single-cell staining measurements in the named IMC segmentation workflow.",
-      "implementation_scope_note": "No new implementation or original runtime is qualified by this source review. Retain exact labels, reported versions, acquisition/data-reuse distinctions and unresolved functions/settings. Skip only dependent analyses if a required permitted licensed runtime, installation or execution cannot be supplied.",
+      "use_summary": "The authors used CellProfiler to crop imaging mass cytometry data for ilastik classification, generate cell masks, and extract staining intensities by cell and channel. The study's three archived projects preserve those distinct stages.",
+      "implementation_scope_note": "The public P001_1 image stack, mask and per-cell counts allow direct checks of object area and per-marker means. Recreating upstream segmentation from raw images requires the matching pixel-classifier inputs.",
       "version_reported_near_name": "4.2.5",
       "usage_context": "analysis-method-description",
-      "supporting_evidence": []
+      "supporting_evidence": [],
+      "archived_project_version": "4.2.4",
+      "source_role_qualification": {
+        "record": "docs/literature/cellprofiler/SOURCE-ROLES.json",
+        "attribution": "individually reviewed primary study"
+      },
+      "current_implementation_qualification": "docs/literature/cellprofiler/STUDY-COMPARISON.json"
     },
     {
       "pmcid": "PMC13645638",
@@ -54050,17 +54056,23 @@
       "tool_id": "cellprofiler",
       "version_reported": null,
       "analysis_role": "Image-based morphology measurements",
-      "use_summary": "Custom CellProfiler pipelines measured microglial soma area, branch counts and skeleton length, and defined regions around parvalbumin cells to quantify perineuronal nets. The authors deposited the image-analysis pipelines with their study code.",
-      "implementation_scope_note": "Named source roles are catalogued; no original runtime or source-qualified implementation is established here. Acquisition/data-reuse roles and unresolved versions/functions remain explicit. Read P040_SOFTWARE_REVIEW.md.",
+      "use_summary": "The authors used custom CellProfiler pipelines to measure microglial soma area, branch counts and skeleton length. They manually curated WFA and parvalbumin regions and quantified integrated intensity on the original images.",
+      "implementation_scope_note": "The released WFA project identifies the original measurement modules and manual ROI step. Recreating the original cell-level intensities requires the image planes and the authors' curated object labels.",
       "matched_text": "CellProfiler",
       "evidence_paragraph_index": 99,
       "evidence_paragraph_sha256": "c8ba8753905c19440101a8cb22ee673c6c53c3803bbe361370c37e8c0e6cdc58",
       "evidence_section": "Methods / Histology imaging and analysis / Microglia morphological classification",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823447/ (section: Methods / Histology imaging and analysis / Microglia morphological classification)",
       "source_role_qualification": {
-        "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+        "record": "docs/literature/cellprofiler/SOURCE-ROLES.json",
         "attribution": "individually reviewed primary study"
-      }
+      },
+      "reporting_summary_versions": [
+        "4.2.5",
+        "4.2.6"
+      ],
+      "archived_WFA_project_version": "4.2.5",
+      "current_implementation_qualification": "docs/literature/cellprofiler/SOURCE-ROLES.json"
     },
     {
       "pmcid": "PMC11946911",
