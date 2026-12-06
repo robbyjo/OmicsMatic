@@ -1,6 +1,6 @@
 {
-  "jar_bytes": 249721434,
-  "jar_sha256": "c918aa49870b38ad51b0498d7e95b52675f87b09a8e2bfc4a1d9c676e9d976ad",
+  "jar_bytes": 249724055,
+  "jar_sha256": "827030cdfffa4e3981ad416a4b66614d18b9af8ec732f2f3cf1d03a1bf3d95a3",
   "build": {
     "gradle": "9.7.1",
     "jdk": "Temurin 21.0.4+7",
@@ -29,6 +29,12 @@
       "errors": 0,
       "failures": 0,
       "skipped": 0
+    },
+    "org.jlinalg.workflow.LinuxProcessSnapshotTest": {
+      "tests": 5,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
     }
   },
   "packaged_cli_exit_codes": {
@@ -48,7 +54,7 @@
     "original_manifest_sha256": "bf08130a135b3f0b9948d5bcb2f4558978e28d761f7b2e28e23940af0c7380dd"
   },
   "legacy_atacseq_v1_portable_replay": "The original Windows portable result path recorded by the earlier release was unavailable. The version-one request schema and existing original ATAC source fixtures were rechecked.",
-  "scope": "Offline tests, packaged setup exports, diagnostic exits, saved original ChIP result and synthetic cross-platform runtime records. Upstream Linux execution is documented separately.",
+  "scope": "Offline tests, packaged setup exports, diagnostic exits, saved original ChIP result, anchored Linux terminal-task process regressions and synthetic cross-platform runtime records. Upstream Linux execution is documented separately.",
   "sha256_source": {
     "build.gradle": "dff54b1a9e33955d2dea581bb6db41456ca0a99d5b3c2284fff79339013c9af2",
     "src/main/java/org/jlinalg/cli/NfcoreAtacseq121Cli.java": "a603f62ded42d86416fbf0433416999c8033ce9fafffb3de386b9eb49b90cef0",
@@ -59,20 +65,22 @@
     "src/main/java/org/jlinalg/cli/NfcoreChipseqWorkflow.java": "059775f781d8255dcfde110f8efdcee6bc276507c994a284febf91a74333bda6",
     "src/main/java/org/jlinalg/cli/NfcoreDeseq126AuditCli.java": "90318699f1b280fd0730200ee6fe390f99d6a157ad1f996b976a008a3fc83b02",
     "src/main/java/org/jlinalg/cli/NfcoreDeseq126Runtime.java": "79876d736ba645d727602143da7d4986582a1aef71a511b0ca56e93f8f3f1b4d",
-    "src/main/java/org/jlinalg/cli/NfcoreLegacyOci.java": "a42d095a5a762f3fb215a528c8523eb05a4583e7ab75362c5b05f04829b91296",
+    "src/main/java/org/jlinalg/cli/NfcoreLegacyOci.java": "5fb74aacf39b40c19b359e458711b4321a30289b92ac751a0e1c3c3669c8538b",
+    "src/main/java/org/jlinalg/workflow/LinuxProcessSnapshot.java": "770f2cf0e763f4a45139a1ebcbaa2b85e1d9f1d2a82fd20a47ffc3224ef7bcde",
     "src/test/java/org/jlinalg/cli/NfcoreAtacseq121Test.java": "e0c3918fddb17e96d7fe62a3a06bdc47c711670c54d93c10664c8dcbb369ce40",
     "src/test/java/org/jlinalg/cli/NfcoreChipseqRoutingTest.java": "5cde475fe219131b0b48097411286fdb4a73db80f20b936ac56b0533a849cc16",
     "src/test/java/org/jlinalg/cli/NfcoreLegacyOciTest.java": "0e1707a0f768b0268986886a3d155db2acc2c2f83c2b5e53f58a09aa75a84a44",
-    "src/main/resources/org/jlinalg/omics/nfcore-epigenomics121-oci/atacseq-runtime.json": "b260a18c5b538c4a886af4e8f98f1d22da1429c54e658db0b7ba96e6e156854b",
-    "src/main/resources/org/jlinalg/omics/nfcore-epigenomics121-oci/chipseq-runtime.json": "5fab26405d26ba30fa11a90d1793b097dfe6d2077e71b7287f9653bbf201c5d0",
-    "src/main/resources/org/jlinalg/omics/nfcore-epigenomics121-oci/oci_exec.py": "6d2f107b1c8ff678d3c7d5f78a5f1db72ec49b075001a2deea4becc61f3e6acf",
-    "src/main/resources/org/jlinalg/omics/nfcore-epigenomics121-oci/prepare_oci.py": "5512554d6b77b506da9f4d75eac9ddbe8b91737c07d0346b837d1d4fb7b1f393"
+    "src/test/java/org/jlinalg/workflow/LinuxProcessSnapshotTest.java": "30bb1e1462c2b710258a3549ed79463156908270281af88e149ba159d1b4b3a7",
+    "src/main/resources/org/jlinalg/omics/nfcore-epigenomics121-oci/atacseq-runtime.json": "ca780978cb1d3f114859c4babdedfe1f3df0e6724cc064f58e179be64ac393c6",
+    "src/main/resources/org/jlinalg/omics/nfcore-epigenomics121-oci/chipseq-runtime.json": "2d6b018e79a931f6ca1707b1b4a4ccd8ca8b46535fe206502d5345a43736c137",
+    "src/main/resources/org/jlinalg/omics/nfcore-epigenomics121-oci/oci_exec.py": "58c3d06185d0ec010c572e3ee88f4754c51849e16acbc36f14dd947993bd1052",
+    "src/main/resources/org/jlinalg/omics/nfcore-epigenomics121-oci/prepare_oci.py": "4797c45278fb71dd977274f3ec1a2c2f9560a17a746be529d5f2ef2a139a4b06"
   },
   "sha256_packaged_resources": {
-    "org/jlinalg/omics/nfcore-epigenomics121-oci/atacseq-runtime.json": "b260a18c5b538c4a886af4e8f98f1d22da1429c54e658db0b7ba96e6e156854b",
-    "org/jlinalg/omics/nfcore-epigenomics121-oci/chipseq-runtime.json": "5fab26405d26ba30fa11a90d1793b097dfe6d2077e71b7287f9653bbf201c5d0",
-    "org/jlinalg/omics/nfcore-epigenomics121-oci/oci_exec.py": "6d2f107b1c8ff678d3c7d5f78a5f1db72ec49b075001a2deea4becc61f3e6acf",
-    "org/jlinalg/omics/nfcore-epigenomics121-oci/prepare_oci.py": "5512554d6b77b506da9f4d75eac9ddbe8b91737c07d0346b837d1d4fb7b1f393"
+    "org/jlinalg/omics/nfcore-epigenomics121-oci/atacseq-runtime.json": "ca780978cb1d3f114859c4babdedfe1f3df0e6724cc064f58e179be64ac393c6",
+    "org/jlinalg/omics/nfcore-epigenomics121-oci/chipseq-runtime.json": "2d6b018e79a931f6ca1707b1b4a4ccd8ca8b46535fe206502d5345a43736c137",
+    "org/jlinalg/omics/nfcore-epigenomics121-oci/oci_exec.py": "58c3d06185d0ec010c572e3ee88f4754c51849e16acbc36f14dd947993bd1052",
+    "org/jlinalg/omics/nfcore-epigenomics121-oci/prepare_oci.py": "4797c45278fb71dd977274f3ec1a2c2f9560a17a746be529d5f2ef2a139a4b06"
   },
   "sha256_packaged_class": {
     "org/jlinalg/cli/NfcoreAtacseq121Cli.class": "d91897cafce49080f78064f379a21c8701baf84da3cb629403457f5f547fe85a",
@@ -88,6 +96,12 @@
     "org/jlinalg/cli/NfcoreDeseq126AuditCli.class": "3430d8867f6652cd70d6aa35499902cac9ab44119a86f3131403d6f15c45c283",
     "org/jlinalg/cli/NfcoreDeseq126Runtime$1.class": "8127c209ed5a3a62788e3cc4e3981e7faddb280626c66f97ac0718c8541bed92",
     "org/jlinalg/cli/NfcoreDeseq126Runtime.class": "dcc98be311ae05f936f0658c014b07be6aa186542016d76b7816bb73bf374937",
-    "org/jlinalg/cli/NfcoreLegacyOci.class": "f13c82e87d536054d6f319afd44e8c8421e5a22db43e51f3407589304b2cb2db"
+    "org/jlinalg/cli/NfcoreLegacyOci.class": "cbadc787584003c3c52d1c3fd60b02e9ced390b80b9a4f1609640083ca8785b4",
+    "org/jlinalg/workflow/LinuxProcessSnapshot$Identity.class": "c5cdef65352310922a5c644ae124dedf192ea4cf7b9dc94df1efebacb6432560",
+    "org/jlinalg/workflow/LinuxProcessSnapshot$ReadFailure.class": "3337ba3b07ca100e7c5d1d96ec4005d75920b5be47c9f06e525ca54629c724ca",
+    "org/jlinalg/workflow/LinuxProcessSnapshot$ReleasedOwnership.class": "de45c6a9966b79d5563c00126c3027623623afa11cceda8bbbabc6d7e3e73bee",
+    "org/jlinalg/workflow/LinuxProcessSnapshot$Snapshot.class": "25d8ec5199fcfe331725149aa463592744c59d2c3aa07961b7cafe3cf7abb5c3",
+    "org/jlinalg/workflow/LinuxProcessSnapshot$UnstableReading.class": "e77ce1ec980baef01432f646372fb67ca592ccfe502bf9cc5dd4f69c1118700e",
+    "org/jlinalg/workflow/LinuxProcessSnapshot.class": "450b6631dc963f8e1210024d1b524cfb7604fcd31e5113407ee29491f0a6a61a"
   }
 }

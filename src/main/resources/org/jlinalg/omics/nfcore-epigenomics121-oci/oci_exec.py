@@ -54,10 +54,9 @@ def main():
     # Fontconfig generates a random UUID beside the font plus a name-dependent cache.
     # Give the original library a private writable copy at the same guest paths.
     with tempfile.TemporaryDirectory(prefix="nfcore-epigenomics-fonts-", dir=scratch) as temp:
-        # OCI managers normally provide /etc/hosts. PSOCK workers require local loopback name resolution.
-        hosts = Path(temp) / "hosts"
-        hosts.write_text("127.0.0.1 localhost\n::1 localhost ip6-localhost ip6-loopback\n")
-        argv.extend(["-b", f"{hosts}:/etc/hosts"])
+        # The installation owns a verified copy of the original /etc plus the runtime's
+        # loopback hosts file. Its original Debian symlinks remain outside captured task outputs.
+        argv.extend(["-b", f"{prefix / 'resolver-etc'}:/etc"])
         for name in ("fonts", "var/cache/fontconfig"):
             guest_path = conda / name
             source = guest.joinpath(*guest_path.parts[1:])

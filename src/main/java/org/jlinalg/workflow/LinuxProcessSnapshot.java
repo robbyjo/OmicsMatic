@@ -51,6 +51,28 @@ public final class LinuxProcessSnapshot {
         private UnstableReading(String message) { super(message); }
     }
 
+    // Linux fs/proc/array.c do_task_stat emits PPID=0, PGID=SID=-1 and zero threads
+    // after lock_task_sighand fails. The PID and start time still identify the dead task.
+    private static final class ReleasedOwnership extends IOException {
+        private static final long serialVersionUID = 1L;
+        final String state;
+        final long start;
+        ReleasedOwnership(String state, long start) {
+            super("Dead task has released ownership fields; an anchored identity is required");
+            this.state = state;
+            this.start = start;
+        }
+    }
+    private static boolean retryReleased(int attempt) throws IOException {
+        if (attempt >= 3) return false;
+        try { Thread.sleep(1); }
+        catch (InterruptedException interrupted) {
+            Thread.currentThread().interrupt();
+            throw new java.io.InterruptedIOException("Interrupted while confirming process retirement");
+        }
+        return true;
+    }
+
     /** Read through an anchored proc directory to prevent a reused PID redirecting subsequent opens. */
     public static Snapshot read(long pid) throws IOException {
         if (pid < 1) throw new IllegalArgumentException("Require a positive process ID");
@@ -59,11 +81,16 @@ public final class LinuxProcessSnapshot {
         try (DirectoryStream<Path> directory = Files.newDirectoryStream(Path.of("/proc", Long.toString(pid)))) {
             if (!(directory instanceof SecureDirectoryStream<Path> secure))
                 throw new UnsupportedOperationException("This filesystem cannot anchor process metadata opens");
-            String before = read(secure, "stat");
-            String status = read(secure, "status");
-            String after = read(secure, "stat");
-            try { return reconcile(pid, before, status, after); }
-            catch (IOException refused) { throw new ReadFailure(pid, before, status, after, refused); }
+            for (int attempt = 0; ; attempt++) {
+                String before = read(secure, "stat");
+                String status = read(secure, "status");
+                String after = read(secure, "stat");
+                try { return reconcile(pid, before, status, after); }
+                catch (IOException refused) {
+                    if (refused instanceof ReleasedOwnership && retryReleased(attempt)) continue;
+                    throw new ReadFailure(pid, before, status, after, refused);
+                }
+            }
         } catch (NoSuchFileException gone) {
             return null;
         } catch (FileSystemException error) {
@@ -85,10 +112,17 @@ public final class LinuxProcessSnapshot {
         try (DirectoryStream<Path> directory = Files.newDirectoryStream(Path.of("/proc", Long.toString(pid)))) {
             if (!(directory instanceof SecureDirectoryStream<Path> secure))
                 throw new UnsupportedOperationException("This filesystem cannot anchor process identity opens");
-            return identity(pid, read(secure, "stat"));
+            return initialIdentity(secure, pid);
         } catch (IOException error) {
             if (retired(error)) return null;
             throw error;
+        }
+    }
+
+    private static Identity initialIdentity(SecureDirectoryStream<Path> directory, long pid) throws IOException {
+        for (int attempt = 0; ; attempt++) {
+            try { return identity(pid, read(directory, "stat")); }
+            catch (ReleasedOwnership released) { if (!retryReleased(attempt)) throw released; }
         }
     }
 
@@ -99,11 +133,16 @@ public final class LinuxProcessSnapshot {
         try (DirectoryStream<Path> directory = Files.newDirectoryStream(Path.of("/proc", Long.toString(pid)))) {
             if (!(directory instanceof SecureDirectoryStream<Path> secure))
                 throw new UnsupportedOperationException("This filesystem cannot anchor process lifecycle opens");
-            Identity current = identity(pid, read(secure, "stat"));
+            Identity current = initialIdentity(secure, pid);
             if (current.startTicks() != expected.startTicks()) return true;
             if (!terminal(current.state())) return false;
             Map<String, String> status = fields(read(secure, "status"));
-            Identity after = identity(pid, read(secure, "stat"));
+            Identity after;
+            try { after = identity(pid, read(secure, "stat")); }
+            catch (ReleasedOwnership released) {
+                try { after = corroborate(current, status, released); }
+                catch (UnstableReading stillUnclear) { return false; }
+            }
             if (after.startTicks() != expected.startTicks()) return true;
             if (!terminal(after.state())) return false;
             return nonnegative(status.get("Threads"), "terminal group thread count") <= 1;
@@ -131,10 +170,16 @@ public final class LinuxProcessSnapshot {
 
     /** Reconcile complete raw readings; portable seam for lifecycle, malformed-data and PID-reuse controls. */
     public static Snapshot reconcile(long pid, String initialStat, String status, String finalStat) throws IOException {
-        Identity before = identity(pid, initialStat), after = identity(pid, finalStat);
+        Identity before = identity(pid, initialStat), after;
+        Map<String, String> fields = fields(status);
+        boolean detached = false;
+        try { after = identity(pid, finalStat); }
+        catch (ReleasedOwnership released) {
+            after = corroborate(before, fields, released);
+            detached = true;
+        }
         if (before.startTicks() != after.startTicks())
             throw new IOException("Process identity changed between anchored stat readings; no metrics admitted");
-        Map<String, String> fields = fields(status);
         String statusState = fields.get("State");
         boolean terminal = terminal(after.state());
         if (terminal(before.state()) && !terminal)
@@ -153,7 +198,7 @@ public final class LinuxProcessSnapshot {
         long threadCount = fields.containsKey("Threads") ? nonnegative(fields.get("Threads"), "Threads") : 0;
         if (threadCount > Integer.MAX_VALUE) throw new IOException("Process thread count exceeds signed32 capacity");
         if (terminal) {
-            boolean race = !terminal(before.state()) || threadCount == 0 || !fields.containsKey("Threads");
+            boolean race = detached || !terminal(before.state()) || threadCount == 0 || !fields.containsKey("Threads");
             return new Snapshot(after, 0, 0, false, race, initialStat, status, finalStat);
         }
         if (!fields.containsKey("Pid") || !fields.containsKey("Tgid") || statusState == null
@@ -164,6 +209,17 @@ public final class LinuxProcessSnapshot {
                 + ", Threads=" + threadCount + ", VmRSS_present=" + fields.containsKey("VmRSS")
                 + ", Kthread=" + fields.get("Kthread") + ", status_state=" + statusState + ", final_state=" + after.state());
         return new Snapshot(after, rss, (int) threadCount, true, false, initialStat, status, finalStat);
+    }
+
+    private static Identity corroborate(Identity before, Map<String, String> status, ReleasedOwnership released) throws IOException {
+        if (before.startTicks() != released.start || !Long.toString(before.pid()).equals(status.get("Pid"))
+                || !Long.toString(before.pid()).equals(status.get("Tgid")))
+            throw new IOException("Dead task differs from its anchored process identity");
+        String state = status.get("State");
+        if (!terminal(before.state()) || state == null || !state.matches("[ZXx](?:\\s+\\([^\\r\\n]*\\))?")
+                || nonnegative(status.get("Threads"), "terminal group thread count") > 1)
+            throw new UnstableReading("Cannot corroborate a terminal group from the preceding anchored readings");
+        return new Identity(before.pid(), released.start, before.parent(), before.group(), before.session(), released.state);
     }
 
     private static boolean terminal(String state) { return state.equals("Z") || state.equals("X") || state.equals("x"); }
@@ -192,7 +248,11 @@ public final class LinuxProcessSnapshot {
             throw new IOException("Malformed process stat identity");
         String[] fields = stat.substring(end + 2).trim().split(" +");
         if (fields.length < 20 || !fields[0].matches("[A-Za-z]")) throw new IOException("Incomplete process stat identity");
-        return new Identity(pid, nonnegative(fields[19], "start ticks"), nonnegative(fields[1], "parent"),
+        long start = nonnegative(fields[19], "start ticks");
+        if ((fields[0].equals("X") || fields[0].equals("x")) && fields[1].equals("0")
+                && fields[2].equals("-1") && fields[3].equals("-1") && fields[17].equals("0"))
+            throw new ReleasedOwnership(fields[0], start);
+        return new Identity(pid, start, nonnegative(fields[1], "parent"),
             nonnegative(fields[2], "process group"), nonnegative(fields[3], "session"), fields[0]);
     }
 }

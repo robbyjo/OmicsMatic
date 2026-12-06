@@ -107,6 +107,45 @@ class Fingerprint:
             self.target.write(block)
 
 
+HOSTS = b"127.0.0.1 localhost\n::1 localhost ip6-localhost ip6-loopback\n"
+
+
+def resolver_view(prefix, create=False):
+    original = prefix / "image/rootfs/etc"
+    view = prefix / "resolver-etc"
+    if os.path.lexists(original / "hosts"):
+        raise ValueError("Unexpected hosts entry in the original OCI image")
+    if create:
+        shutil.copytree(original, view, symlinks=True)
+        (view / "hosts").write_bytes(HOSTS)
+        (view / "hosts").chmod(0o644)
+    if not view.is_dir() or view.is_symlink():
+        raise ValueError("Verified resolver directory is missing or linked")
+    def entries(root):
+        rows = {}
+        for p in root.rglob("*"):
+            m = p.lstat().st_mode
+            name = p.relative_to(root).as_posix()
+            if stat.S_ISREG(m):
+                entry = ("file", m & 0o7777, digest(p))
+            elif stat.S_ISLNK(m):
+                entry = ("link", m & 0o7777, os.readlink(p))
+            elif stat.S_ISDIR(m):
+                entry = ("directory", m & 0o7777, "")
+            else:
+                raise ValueError("Unsupported original /etc entry " + name)
+            rows[name] = entry
+        return rows
+    expected = entries(original)
+    expected["hosts"] = ("file", 0o644, hashlib.sha256(HOSTS).hexdigest())
+    actual = entries(view)
+    if actual != expected:
+        raise ValueError("The resolver view differs from original /etc and the pinned local-only hosts file")
+    encoded = json.dumps(actual, sort_keys=True, separators=(",", ":")).encode()
+    return {"path":"resolver-etc", "entries":len(actual), "sha256":hashlib.sha256(encoded).hexdigest(),
+            "hosts_sha256":hashlib.sha256(HOSTS).hexdigest()}
+
+
 def canary(prefix):
     with tempfile.TemporaryDirectory(prefix="omicsmatic-epigenomics-health-") as wd:
         env = {**os.environ, "HOME": wd, "TMPDIR": wd}
@@ -184,6 +223,7 @@ def prepare(args):
              "talloc": "support/usr/lib/x86_64-linux-gnu/libtalloc.so.2.4.2", "guest_environment": "guest-environment.json",
              "environment_export": "image/rootfs/nf-core-" + args.pipeline + "-1.2.1.yml"}
     checked = {name: digest(prefix / path) for name, path in paths.items()}
+    resolver = resolver_view(prefix, create=True)
     probe = canary(prefix)
     with (prefix / "inventory.tsv.gz").open("wb") as output:
         with gzip.GzipFile(filename="", mode="wb", fileobj=output, mtime=0, compresslevel=6) as packed:
@@ -195,7 +235,7 @@ def prepare(args):
               "environment_export_sha256": checked["environment_export"], "paths": paths,
               "support": {key + "_sha256": checked[key] for key in ("proot", "umoci", "talloc")},
               "inventory": {"file": "inventory.tsv.gz", "entries": count, "sha256": digest(prefix / "inventory.tsv.gz"), "uncompressed_sha256": stored.sha256.hexdigest()},
-              "layers": manifest["layers"], "scientific_canary": probe}
+              "layers": manifest["layers"], "resolver": resolver, "scientific_canary": probe}
     write_json(prefix / "RUNTIME.json", result)
     return result
 
@@ -219,6 +259,8 @@ def verify(prefix):
     live = Fingerprint()
     if inventory(prefix, live) != table["entries"] or live.sha256.hexdigest() != table["uncompressed_sha256"]:
         raise ValueError("Original OCI root filesystem content, paths, modes or links changed")
+    if resolver_view(prefix) != rec["resolver"]:
+        raise ValueError("Resolver directory differs from the installed original release view")
     if canary(prefix) != rec["scientific_canary"]:
         raise ValueError("Original scientific package startup changed")
     return rec

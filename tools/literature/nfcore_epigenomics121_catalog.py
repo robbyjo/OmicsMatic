@@ -95,6 +95,30 @@ def audit(cache, papers, inventory, ledger):
     }
 
 
+def checked_tasks(side):
+    tasks = side["tasks"]
+    require(tasks and side["all_tasks_exited_zero_and_completed"] is True
+            and not side["unsuccessful_tasks"] and side["tasks_completed"] == len(tasks)
+            and side["tasks_failed"] == side["exit_code"] == 0, "Incomplete task trace")
+    require(all(x["name"].strip() and x["status"] == "COMPLETED" and str(x["exit"]) == "0" for x in tasks),
+            "A named original workflow task did not complete successfully")
+    return Counter(row["name"] for row in tasks)
+
+
+def checked_counts(control):
+    files = control["files"]["feature_counts"]
+    compare = control["comparison"]
+    require(compare["all_feature_counts_rows_equal"] is True and compare["feature_counts_files"] == len(files) > 0
+            and len({f["path"] for f in files}) == len(files), "Missing or duplicated featureCounts outputs")
+    for row in files:
+        require(row["path"] and row["direct_rows"] == row["packaged_rows"] > 0 and row["all_rows_equal"] is True
+                and row["direct_only_rows"] == row["packaged_only_rows"] == 0
+                and all(re.fullmatch(r"[0-9a-f]{64}", row[k]) for k in ("direct_sha256", "packaged_sha256")),
+                "Missing, empty or different complete featureCounts table")
+    require(sum(f["direct_rows"] for f in files) == compare["feature_counts_rows"],
+            "featureCounts row total differs from its individual files")
+
+
 def qualify():
     build = read(DIR + "BUILD.json")
     jar = build["jar_sha256"]
@@ -121,6 +145,7 @@ def qualify():
                 "Missing typed preparation coverage: " + name)
         receipts.append(runtime_name)
     original = read(DIR + "ORIGINAL-COMPARISON.json")
+    require(original["passed"] is True and not original["errors"], "Overall original-workflow comparison failed")
     require(original["jar"]["bytes"] == build["jar_bytes"] and original["jar"]["sha256"] == jar,
             "Direct/packaged JAR identity differs")
     required = {"chipseq": "single", "atacseq": "paired"}
@@ -132,15 +157,20 @@ def qualify():
         require(name not in admitted and c["version"] == "1.2.1" and c["layout"] == required[name],
                 "Ambiguous broad workflow control: " + name)
         direct, package, compare = c["direct"], c["packaged"], c["comparison"]
-        require(direct["tasks_completed"] == package["tasks_completed"] > 0
-                and direct["tasks_failed"] == package["tasks_failed"] == 0
-                and direct["exit_code"] == package["exit_code"] == package["verify_exit_code"] == 0,
-                "Incomplete original or packaged workflow: " + name)
+        require(checked_tasks(direct) == checked_tasks(package) and package["verify_exit_code"] == 0,
+                "Original and packaged task names or multiplicities differ: " + name)
+        checked_counts(c)
+        jars = c["packaged_jars"]
+        for role in ("producer", "verifier"):
+            require(re.fullmatch(r"[0-9a-f]{64}", jars[role]["sha256"]) and jars[role]["bytes"] > 0,
+                    "Missing runtime JAR identity: " + role)
+        require(jars["verifier"]["sha256"] == jar and jars["verifier"]["bytes"] == build["jar_bytes"],
+                "Portable result was not verified with the current JAR: " + name)
         require(all(compare[k] > 0 for k in ("peak_files", "peak_rows", "consensus_files", "consensus_rows"))
                 and compare["all_peak_rows_equal"] is True and compare["all_consensus_rows_equal"] is True,
                 "Missing or different returned peak/consensus rows: " + name)
         admitted[name] = {"version": c["version"], "layout": c["layout"], "peak_mode": c["peak_mode"],
-                          "tasks_completed": direct["tasks_completed"], "comparison": compare}
+                          "tasks_completed": direct["tasks_completed"], "comparison": compare, "packaged_jars": jars}
     require(set(admitted) == set(required), "Both distinct scoped original workflow controls are required")
     return {"qualified_jar_sha256": jar, "controls": admitted,
             "qualification_receipt_sha256": {r: prior.digest((ROOT / r).read_bytes()) for r in receipts}}
@@ -156,6 +186,8 @@ def handover(before, counts, qualified):
     old = prior.REGISTRY.removeprefix("docs/literature/")
     require(intro.count(old) == 1, "Unexpected baseline registry in handover")
     intro = intro.replace(old, REGISTRY.removeprefix("docs/literature/"))
+    if qualified:
+        intro += " · [Named-tool implementation inventory](omics-2023-2026/tool-inventory.json)"
     reference = WORKFLOW.removeprefix("literature/") if qualified else "nfcore-epigenomics121-oci/CATALOG-SCOPE.json"
     note = SCOPE + " " + (PASSED if qualified else PENDING) + " [Commands and scope](" + reference + ")"
     require("supplementary-tool-roles/QUEUE.json" in rest, "Supplementary role queue missing from the handover")
@@ -192,6 +224,9 @@ def transition(cache, qualified):
                 public_CLI_available=True, global_CLI_dispatch_available=True, public_commands=COMMANDS,
                 new_scoped_integration_credit=int(qualified), new_native_family_credit=0,
                 new_upstream_family_credit=int(qualified))
+    if qualified:
+        from catalog_current_coverage import reconcile_named_coverage
+        scope["named_coverage_reconciliation"] = reconcile_named_coverage(inventory, registry)
     statuses = Counter(x["implementation_status"] for x in inventory)
     summary.update(current_effective_registry=REGISTRY, nfcore_epigenomics_scope=SOURCE,
                    implementation_status_counts=dict(statuses))

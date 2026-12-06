@@ -92,6 +92,9 @@ final class NfcoreLegacyOci {
             guards.put(home.resolve(member(text(paths.get(name)))), text(manifest.get(name + "_sha256")));
         var inventory = object(manifest.get("inventory"));
         guards.put(home.resolve(member(text(inventory.get("file")))), text(inventory.get("sha256")));
+        var resolver = object(manifest.get("resolver"));
+        Path hosts = home.resolve(member(text(resolver.get("path")))).resolve("hosts");
+        guards.put(hosts, text(resolver.get("hosts_sha256")));
         supportFiles = Map.copyOf(guards);
         verify();
         Files.copy(home.resolve("RUNTIME.json"), workspace.resolve("RUNTIME.json"));
