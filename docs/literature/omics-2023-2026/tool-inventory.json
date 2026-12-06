@@ -47071,18 +47071,32 @@
     "name": "GWAS_E2G_benchmarking",
     "pattern": "(?i)GWAS[_-]E2G[_-]benchmarking",
     "role": "Evaluation of enhancer–gene maps against fine-mapped human GWAS",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The original GWAS evaluation workflow requires a distinct integration and source-equivalent validation of its genomic overlaps, denominator choices and gene-linking results.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/GwasE2gBenchmarkCli.java",
+    "coverage_note": "Native Java takes the benchmark's variant–prediction intersections, silver-standard gene table and matched strata as inputs. It computes variant enrichment and recall, score-threshold curves, credible-set gene linking, PoPS and distance baselines, and pooled statistics.",
     "papers": [
       "P153"
     ],
     "paper_count": 1,
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The original GWAS evaluation workflow requires a distinct integration and source-equivalent validation of its genomic overlaps, denominator choices and gene-linking results.",
-    "validation_note": "The original GWAS evaluation workflow requires a distinct integration and source-equivalent validation of its genomic overlaps, denominator choices and gene-linking results.",
-    "source_role_qualification": "docs/literature/sce2g/SOURCE-ROLES.json"
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/GwasE2gBenchmarkCli.java",
+    "implementation_scope": "Native Java takes the benchmark's variant–prediction intersections, silver-standard gene table and matched strata as inputs. It computes variant enrichment and recall, score-threshold curves, credible-set gene linking, PoPS and distance baselines, and pooled statistics.",
+    "validation_note": "Prepare intersections in a matching genome build and supply the original trait, biosample and background denominators. The four published curve tables omit components needed for 193 of 2,012 pooled counts. Twelve adjusted probabilities also need the original test multiplicities. The article and deposited table give different estimates for Multiome gene-link recall.",
+    "source_role_qualification": "docs/literature/gwas-e2g-benchmarking/P153-SOURCE.json",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "public_commands": [
+      "gwas-e2g-benchmark overlap",
+      "gwas-e2g-benchmark curve",
+      "gwas-e2g-benchmark link",
+      "gwas-e2g-benchmark baseline",
+      "gwas-e2g-benchmark pool"
+    ],
+    "current_documentation": "docs/literature/gwas-e2g-benchmarking/WORKFLOW.md",
+    "current_qualification": "docs/literature/gwas-e2g-benchmarking/CATALOG-SCOPE.json",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "demultiplex2",

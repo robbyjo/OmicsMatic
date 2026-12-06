@@ -1,0 +1,150 @@
+{
+  "original_output_comparisons": {
+    "genome-baseline": {
+      "operation": "baseline",
+      "rows": 62,
+      "columns": 16,
+      "numeric_values_compared": 868
+    },
+    "genome-link-pbmc_17_b": {
+      "operation": "link",
+      "rows": 62,
+      "columns": 19,
+      "numeric_values_compared": 868
+    },
+    "genome-link-all": {
+      "operation": "link",
+      "rows": 62,
+      "columns": 19,
+      "numeric_values_compared": 868
+    },
+    "chr22-fixed": {
+      "operation": "overlap",
+      "rows": 50,
+      "columns": 21,
+      "numeric_values_compared": 800
+    },
+    "chr22-curve": {
+      "operation": "curve",
+      "rows": 1435,
+      "columns": 21,
+      "numeric_values_compared": 22960
+    }
+  },
+  "released_pooled_curve_comparisons": {
+    "Blood_matched": {
+      "component_rows": 5109,
+      "pooled_rows": 401,
+      "methods": 11,
+      "counts_recovered": 227,
+      "incomplete_visible_counts": 174,
+      "component_only_keys": 7,
+      "statistics_recovered_from_published_counts": 396,
+      "larger_bonferroni_family_required": 5
+    },
+    "Blood_all": {
+      "component_rows": 1097,
+      "pooled_rows": 554,
+      "methods": 14,
+      "counts_recovered": 546,
+      "incomplete_visible_counts": 8,
+      "component_only_keys": 1,
+      "statistics_recovered_from_published_counts": 553,
+      "larger_bonferroni_family_required": 1
+    },
+    "K562_GM12878_ovl": {
+      "component_rows": 1009,
+      "pooled_rows": 509,
+      "methods": 13,
+      "counts_recovered": 498,
+      "incomplete_visible_counts": 11,
+      "component_only_keys": 2,
+      "statistics_recovered_from_published_counts": 504,
+      "larger_bonferroni_family_required": 5
+    },
+    "K562_GM12878_linking": {
+      "component_rows": 548,
+      "pooled_rows": 548,
+      "methods": 14,
+      "counts_recovered": 548,
+      "incomplete_visible_counts": 0,
+      "component_only_keys": 0,
+      "statistics_recovered_from_published_counts": 547,
+      "larger_bonferroni_family_required": 1
+    }
+  },
+  "additional_original_pooling_comparisons": {
+    "curve": {
+      "input_rows": 1435,
+      "pooled_rows": 49,
+      "original_column_order_preserved": false
+    },
+    "overlap": {
+      "input_rows": 50,
+      "pooled_rows": 1,
+      "original_column_order_preserved": true
+    },
+    "link": {
+      "input_rows": 124,
+      "pooled_rows": 2,
+      "original_column_order_preserved": false
+    },
+    "baseline": {
+      "input_rows": 62,
+      "pooled_rows": 2,
+      "original_column_order_preserved": false
+    }
+  },
+  "genome_wide_historical_variant_enrichment_replayed": false,
+  "study_scope": "Whole-map PBMC B-cell gene linking and an independent chromosome-22 background control exercise the two branches. The deposited curve tables retain only component and aggregate rows that independently met the plotting filters after pooling.",
+  "plot_filter_source": "https://github.com/EngreitzLab/GWAS_E2G_benchmarking/blob/c43bee694c6abfa1cf54477fc433ba8e370ded18/workflow/scripts/visualization/plot_enrichment_recall_curves.R#L95-L118",
+  "implementation_scope": "Native Java takes the benchmark's variant–prediction intersections, silver-standard gene table and matched strata as inputs. It computes variant enrichment and recall, score-threshold curves, credible-set gene linking, PoPS and distance baselines, and pooled statistics.",
+  "required_actions": "Prepare intersections in a matching genome build and supply the original trait, biosample and background denominators. The four published curve tables omit components needed for 193 of 2,012 pooled counts. Twelve adjusted probabilities also need the original test multiplicities. The article and deposited table give different estimates for Multiome gene-link recall.",
+  "confidence_intervals": {
+    "source": "https://github.com/EngreitzLab/GWAS_E2G_benchmarking/blob/c43bee694c6abfa1cf54477fc433ba8e370ded18/workflow/scripts/helpful_math.R",
+    "source_file_sha256": "74f3d5d375274cf750b02aca6e4c18cfd38448d7a2bf201a28a763275d812a6a",
+    "paper": "Figure 2h labels the precision and recall confidence intervals as Wilson score intervals.",
+    "implementation": "The released code centers bounds on the unadjusted estimate and uses (successes+2)/(total+4) in the standard error."
+  },
+  "commands": [
+    "gwas-e2g-benchmark overlap",
+    "gwas-e2g-benchmark curve",
+    "gwas-e2g-benchmark link",
+    "gwas-e2g-benchmark baseline",
+    "gwas-e2g-benchmark pool"
+  ],
+  "release_commit": "c43bee694c6abfa1cf54477fc433ba8e370ded18",
+  "comparison_jar": {
+    "sha256": "c68540b56d6931fa9dcd28daa4aba16eeda228b9a33c528b7125c663a3648d30",
+    "bytes": 249804516
+  },
+  "qualification_receipt_sha256": {
+    "BUILD.json": "a05d929f3fa2edeb11cb2921e86799960d560dd2b23cf9eae513f913356f22e8",
+    "RUNTIME.json": "bbdd95d521e6e25974923a602c1ebaedd701409af664730a41ff5534e0a65d7b",
+    "ORIGINAL-COMPARISON.json": "c1668de778b3d2dbdfa8306e73a1089fb77f0966bbd3abdf81e2cf647c3629df",
+    "ORIGINAL-POOLING.json": "9843f8b6782ec10818192e8483e729fa016a7bd0a00fede36953fdab41646e99",
+    "ORIGINAL-LIMITS.json": "55a755dc52de529326d20380955600cf432adf0d3470840e42a4222dc29d1686",
+    "P153-POOLED.json": "a5c1a058edf82b5631adda0e54770d343290a66e33960fad598cf40b86f3b989",
+    "P153-POOL-DIFFERENCES.tsv": "be11694dc420166881c1c2aea2a19bfccda8fde7728d076291512a7ba8773034"
+  },
+  "previous_catalog_commit": "d5bec5be17f9a185710034af908e63fbcb1caf96",
+  "source_review": "docs/literature/gwas-e2g-benchmarking/P153-SOURCE.json",
+  "paper_id": "P153",
+  "previous_status": "missing",
+  "current_status": "native-subset-validated",
+  "native_family_credit": 1,
+  "new_study_observations": 0,
+  "counts": {
+    "papers": 250,
+    "named_labels": 572,
+    "provider_definitions": 613,
+    "observations": 2967,
+    "reviewed_uses": 2967,
+    "pending_uses": 0,
+    "scoped_families": 303,
+    "native": 73,
+    "upstream": 230,
+    "missing_labels": 248,
+    "whole_goal_complete": false
+  }
+}

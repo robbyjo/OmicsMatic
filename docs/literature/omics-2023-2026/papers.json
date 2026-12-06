@@ -68937,15 +68937,17 @@
         "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open",
         "analysis_role": "Evaluation of enhancer–gene maps against fine-mapped human GWAS",
         "use_summary": "The authors evaluated cell-type prediction maps against distal fine-mapped GWAS variants, using enrichment and recall against a common-variant background. They also evaluated credible-set gene links, including the intersection of the top two model and PoPS genes.",
-        "implementation_scope_note": "The original GWAS evaluation workflow requires a distinct integration and source-equivalent validation of its genomic overlaps, denominator choices and gene-linking results.",
+        "implementation_scope_note": "Native Java takes the benchmark's variant–prediction intersections, silver-standard gene table and matched strata as inputs. It computes variant enrichment and recall, score-threshold curves, credible-set gene linking, PoPS and distance baselines, and pooled statistics. Prepare intersections in a matching genome build and supply the original trait, biosample and background denominators. The four published curve tables omit components needed for 193 of 2,012 pooled counts. Twelve adjusted probabilities also need the original test multiplicities. The article and deposited table give different estimates for Multiome gene-link recall.",
         "matched_text": "GWAS benchmarking pipeline",
         "evidence_paragraph_index": 62,
         "evidence_paragraph_sha256": "6455f079ea3140676328a578be7b0ae6cafee47cb4461f92cbbc660017580fa4",
         "evidence_section": "Methods / GWAS benchmark",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447104/ (Methods, GWAS benchmark; Code availability)",
         "source_role_qualification": {
-          "record": "docs/literature/sce2g/SOURCE-ROLES.json",
-          "attribution": "primary Methods and authors' specific software release"
+          "record": "docs/literature/gwas-e2g-benchmarking/P153-SOURCE.json",
+          "attribution": "reviewed primary Methods and cited archived software",
+          "operation": "GWAS variant enrichment and credible-set gene linking",
+          "reported_edition": "1.0"
         }
       },
       {

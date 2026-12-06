@@ -1,3 +1,17 @@
+# GWAS benchmarking of enhancer–gene maps
+
+250 papers · 572 named tools · 303 validated families (73 native, 230 upstream) · 2,967 of 2,967 uses reviewed · 248 missing labels.
+
+Native Java takes the benchmark's variant–prediction intersections, silver-standard gene table and matched strata as inputs. It computes variant enrichment and recall, score-threshold curves, credible-set gene linking, PoPS and distance baselines, and pooled statistics.
+
+**Warnings and required actions**
+
+Prepare intersections in a matching genome build and supply the original trait, biosample and background denominators. The four published curve tables omit components needed for 193 of 2,012 pooled counts. Twelve adjusted probabilities also need the original test multiplicities. The article and deposited table give different estimates for Multiome gene-link recall.
+
+[Command and comparison results](../../literature/gwas-e2g-benchmarking/WORKFLOW.md)
+
+---
+
 # Intervene genomic interval intersections
 
 250 papers · 572 named tools · 302 validated families (72 native, 230 upstream) · 2,967 of 2,967 uses reviewed · 249 missing labels.

@@ -1,3 +1,17 @@
+# GWAS benchmarking of enhancer–gene maps
+
+250 papers · 572 named tools · 303 validated families (73 native, 230 upstream) · 2,967 of 2,967 uses reviewed · 248 missing labels.
+
+Native Java takes the benchmark's variant–prediction intersections, silver-standard gene table and matched strata as inputs. It computes variant enrichment and recall, score-threshold curves, credible-set gene linking, PoPS and distance baselines, and pooled statistics.
+
+**Warnings and required actions**
+
+Prepare intersections in a matching genome build and supply the original trait, biosample and background denominators. The four published curve tables omit components needed for 193 of 2,012 pooled counts. Twelve adjusted probabilities also need the original test multiplicities. The article and deposited table give different estimates for Multiome gene-link recall.
+
+[Command and comparison results](../../literature/gwas-e2g-benchmarking/WORKFLOW.md)
+
+---
+
 # Intervene genomic interval intersections
 
 250 papers · 572 named tools · 302 validated families (72 native, 230 upstream) · 2,967 of 2,967 uses reviewed · 249 missing labels.
@@ -2736,7 +2750,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | GraftM | 1 | missing | A tested implementation of this paper's workflow remains pending. |
 | GSA-MiXeR | 1 | missing | Distinct source-named method/wrapper; integration and independent scientific validation pending. |
 | gwas-sumstats-harmoniser | 1 | missing | Named procedure/code execution and reference-consensus rules must be distinguished; genomic coordinate conversion alone is insufficient. |
-| GWAS_E2G_benchmarking | 1 | missing | The original GWAS evaluation workflow requires a distinct integration and source-equivalent validation of its genomic overlaps, denominator choices and gene-linking results. |
+| GWAS_E2G_benchmarking | 1 | native-subset-validated | Native Java takes the benchmark's variant–prediction intersections, silver-standard gene table and matched strata as inputs. It computes variant enrichment and recall, score-threshold curves, credible-set gene linking, PoPS and distance baselines, and pooled statistics. |
 | HapNe-IBD | 1 | missing | Demographic inference from regional IBD summaries remains pending. Detection and the paper’s 3 cM input filtering are available. |
 | Harmony-PyTorch | 1 | missing | P093 describes an optional GPU-enabled joint embedding and kNN classifier. This historical implementation and classifier remain pending. |
 | HiFiAdapterFilt | 1 | missing | Additional named software from primary alignment/quantification source review; a related adapter, installed executable or generic Java helper does not establish this workflow. Integration and independent validation pending. |
