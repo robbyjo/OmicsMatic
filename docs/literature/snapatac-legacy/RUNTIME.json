@@ -1,0 +1,88 @@
+{
+  "status": "PASS",
+  "version": "1.0.0",
+  "revision": "249f163482c6e4032233ae8dc46a911741de781a",
+  "license": "GPL-3",
+  "source": "https://github.com/r3fang/SnapATAC/tree/249f163482c6e4032233ae8dc46a911741de781a",
+  "source_archive_sha256": "8914c04baa1bcaa0f036685e4296206632f0a8b1516988d12028564b4d1f9bf6",
+  "R": "4.2.3",
+  "packages": {
+    "SnapATAC": "1.0.0",
+    "Matrix": "1.6.5",
+    "GenomicRanges": "1.50.0",
+    "rhdf5": "2.42.0",
+    "igraph": "2.0.3",
+    "RANN": "2.6.1",
+    "umap": "0.2.10.0"
+  },
+  "conda_packages": 255,
+  "conda_lock_sha256": "82af024600eaa0b30738829960caea1375b6e5abd3d75e226b9db121928327fa",
+  "original_functions": {
+    "addBmatToSnap": {
+      "source": "R/snap-utilities.R",
+      "sha256": "14d670969185260bd29f1bb8d6bbae2df2519d21d9e0bc39322e49f9b3e9b21c",
+      "source_body_and_formals_identical": true
+    },
+    "addPmatToSnap": {
+      "source": "R/snap-utilities.R",
+      "sha256": "14d670969185260bd29f1bb8d6bbae2df2519d21d9e0bc39322e49f9b3e9b21c",
+      "source_body_and_formals_identical": true
+    },
+    "createSnap": {
+      "source": "R/snap-utilities.R",
+      "sha256": "14d670969185260bd29f1bb8d6bbae2df2519d21d9e0bc39322e49f9b3e9b21c",
+      "source_body_and_formals_identical": true
+    },
+    "makeBinary": {
+      "source": "R/makeBinary.R",
+      "sha256": "fa9eba9e2f348d980edafdad55e83e03bbcb0836678cbe24c74d8e0bceae4716",
+      "source_body_and_formals_identical": true
+    },
+    "runJaccard2": {
+      "source": "R/utilities.R",
+      "sha256": "e33a57736013ab56015e89081f3e764902fdae3a3c87908ae9beb8439e28f2cd",
+      "source_body_and_formals_identical": true
+    },
+    "runDiffusionMaps": {
+      "source": "R/runLDM.R",
+      "sha256": "f390c1af53d9bd034a0a19c1e3888a85fa0b046ea3c72f275c797d7c12718a5d",
+      "source_body_and_formals_identical": true
+    },
+    "runDiffusionMapsExtension": {
+      "source": "R/runLDM.R",
+      "sha256": "f390c1af53d9bd034a0a19c1e3888a85fa0b046ea3c72f275c797d7c12718a5d",
+      "source_body_and_formals_identical": true
+    },
+    "trainRegression": {
+      "source": "R/utilities.R",
+      "sha256": "e33a57736013ab56015e89081f3e764902fdae3a3c87908ae9beb8439e28f2cd",
+      "source_body_and_formals_identical": true
+    },
+    "normJaccard": {
+      "source": "R/utilities.R",
+      "sha256": "e33a57736013ab56015e89081f3e764902fdae3a3c87908ae9beb8439e28f2cd",
+      "source_body_and_formals_identical": true
+    },
+    "runEigDecomp": {
+      "source": "R/utilities.R",
+      "sha256": "e33a57736013ab56015e89081f3e764902fdae3a3c87908ae9beb8439e28f2cd",
+      "source_body_and_formals_identical": true
+    },
+    "runKNN": {
+      "source": "R/runKNN.R",
+      "sha256": "e02e1db1a085542235060422aeb8ab04a9402b6b0307c3c65a85c42b6292f53d",
+      "source_body_and_formals_identical": true
+    },
+    "runViz": {
+      "source": "R/runViz.R",
+      "sha256": "8ece3d1c574c625f934828631a07f87840e6636bf7c424ed82a9f67514ffd05d",
+      "source_body_and_formals_identical": true
+    },
+    "predictGenePeakPair": {
+      "source": "R/predictGenePeakPair.R",
+      "sha256": "a2b3cb1164994d9016bc6d70ff657967a58cbaa7d64765eac44662a15a94247e",
+      "source_body_and_formals_identical": true
+    }
+  },
+  "prerequisite_action": "Install the explicit Linux lock, then install the verified original R source with R CMD INSTALL. Optional UMAP needs the locked R umap package. A headless Tk startup warning is recorded when DISPLAY is unavailable."
+}
