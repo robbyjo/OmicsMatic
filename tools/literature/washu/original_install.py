@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tarfile
 import venv
+import urllib.request
 
 from original_deploy import digest, install
 
@@ -55,8 +56,19 @@ def run(args):
     shutil.copyfile(helper/"original_compiler.cjs",f/"compatibility.cjs")
     npm(f,"run","build","--","--config-overrides","./compatibility.cjs")
     install(f,prefix,lock)
-    venv.EnvBuilder(with_pip=True).create(prefix/"python")
+    # Some distributions ship venv without ensurepip. Bootstrap the verified pure-Python pip wheel.
+    venv.EnvBuilder(with_pip=False).create(prefix/"python")
     py=prefix/"python/bin/python"
+    wheel=work/"pip-24.3.1-py3-none-any.whl"
+    with urllib.request.urlopen("https://pypi.org/pypi/pip/24.3.1/json") as info:
+        files=json.load(info)["urls"]
+    package=next(v for v in files if v["filename"]==wheel.name)
+    with urllib.request.urlopen(package["url"]) as src, wheel.open("xb") as out:
+        shutil.copyfileobj(src,out)
+    if digest(wheel)!="3790624780082365f47549d032f3770eeb2b1e8bd1f7b2e02dace1afa361b4ed":
+        raise ValueError("Unexpected pip bootstrap wheel")
+    bootstrap="import sys,runpy; sys.path.insert(0,sys.argv[1]); sys.argv=['pip','install','--no-index',sys.argv[1]]; runpy.run_module('pip',run_name='__main__')"
+    subprocess.run([str(py),"-c",bootstrap,str(wheel)],check=True)
     subprocess.run([str(py),"-m","pip","install","--no-cache-dir",*PACKAGES],check=True)
     browser_env=dict(os.environ,PLAYWRIGHT_BROWSERS_PATH=str(prefix/"browsers"))
     subprocess.run([str(py),"-m","playwright","install","--only-shell","chromium"],env=browser_env,check=True)

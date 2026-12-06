@@ -32,6 +32,9 @@ def install(source, prefix, release):
     record={key:release[key] for key in ("version","source_commit","source_archive_sha256")}
     record["required_files"]=items
     record["asset_identity_sha256"]=hashlib.sha256(json.dumps(items,sort_keys=True,separators=(",",":")).encode()).hexdigest()
+    expected=release.get("tested_asset_manifest_sha256")
+    if expected and record["asset_identity_sha256"]!=expected:
+        raise ValueError("Rebuilt application assets differ from the tested release: "+record["asset_identity_sha256"])
     (prefix/"runtime.json").write_text(json.dumps(record,indent=2)+"\n")
     print(record["asset_identity_sha256"],len(items),sum(p.stat().st_size for p in target.rglob("*") if p.is_file()))
 

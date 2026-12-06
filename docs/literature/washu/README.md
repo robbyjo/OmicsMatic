@@ -46,6 +46,12 @@ java -jar omicsmatic.jar washu align-region --genome hg38 --query-genome rheMac1
 
 Supply the original WashU BED4 genome-align track. `alignments.tsv` lists each overlapping alignment block, the primary interval clipped to the viewport, the projected query interval, strand and mode. The original fine mode counts ungapped query bases in the aligned slice. `fine.tsv` retains both gapped strings and their column bounds. Rough mode uses the original approximate offsets, including its endpoint behavior on reverse alignments. Auto mode switches to fine below 10 bases per drawable pixel. Set `--width` to the pixel width of the track area in the browser, excluding the legend, or select `--mode fine|rough` explicitly. The table projects individual blocks. The original browser also places and groups tracks for display. [Original alignment calculation](https://github.com/lidaof/eg-react/blob/97a18543afb410c8b03785a37bd22c88082a45e9/frontend/src/model/alignment/AlignmentSegment.ts)
 
+### Verified results
+
+The original-render adapter and an independent launch of WashU 54.0.4 produced the same track values, geometry and pixels for all 11 tested views. The comparison covers 16,828,000 pixels from the two runs of the software. Comparisons with published figures have their own coordinate, version and display-setting uncertainties. [Original browser comparison](ORIGINAL-COMPARISON.json) · [Verified runtime and independent rebuild](ORIGINAL-RUNTIME.json)
+
+For the type 2 diabetes study, the native Java queries matched every interval, state label and color in 2,874 rows from three queries across 127 epigenomes. Rebuilding the track indexes preserved all 381 track-by-query results. The four tissues highlighted in the published inset also matched their source-state labels and colors in the offline viewer. [Hub, interval and interactive viewer checks](NATIVE-HUB-VIEW.json)
+
 ### Original browser and recovery
 
 ```sh
