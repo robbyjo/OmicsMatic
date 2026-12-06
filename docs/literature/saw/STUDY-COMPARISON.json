@@ -1,0 +1,722 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "jar_sha256": "23015c89c83a48574fecf22d723bf163f7422f6c3987ff0b283c08a5e8eff6df",
+  "original_runtime": "SAW 07.0.1",
+  "P094": {
+    "face_inversion": {
+      "source_sha256": "021c2497955e7ce706e90f4c5c5e04f351c1a7ba987b528160a48b9ea768328f",
+      "cells_or_bins": 41442,
+      "source_features": 25417,
+      "retained_nonzero": 32841794,
+      "retained_molecules": 73530498,
+      "published_qc_molecules_outside_retained_matrix": 14215,
+      "released_feature_detections_outside_matrix": 10462,
+      "max_inverse_residual": 1.1368683772161603e-13,
+      "max_forward_log_residual": 8.881784197001252e-16,
+      "all_mitochondrial_totals_equal": true,
+      "original_subbin_positions_available": false
+    },
+    "source_tissue_oracle": {
+      "gem": "C01939A4.retained.gem.gz",
+      "metadata": {
+        "FileFormat": "GEMv0.1",
+        "BinType": "Bin",
+        "BinSize": "50",
+        "OffsetX": "0",
+        "OffsetY": "0"
+      },
+      "bin_size": 50,
+      "origin_x": 0,
+      "origin_y": 0,
+      "occupied_gene_bins": 32841794,
+      "genes": 25417,
+      "source_rows": 32841794,
+      "umi": 73530498,
+      "exon": null,
+      "max_bin_gene_umi": 395,
+      "occupied_bins": 41442
+    },
+    "original_gef": {
+      "input": "C01939A4.bin50.gef",
+      "check": "Direct production-distribution GEF versus SQL aggregation of the released expression rows",
+      "bin_size": 50,
+      "genes": 25417,
+      "occupied_gene_bins": 32841794,
+      "occupied_bins": 41442,
+      "raw_grid_shape": [
+        442,
+        473
+      ],
+      "gene_expression": {
+        "original_only": 0,
+        "independent_only": 0,
+        "duplicate_keys": 0,
+        "different_cells": {
+          "umi": 0,
+          "exon": 0
+        },
+        "passed": true
+      },
+      "whole_expression": {
+        "original_only": 0,
+        "independent_only": 0,
+        "duplicate_keys": 0,
+        "different_cells": {
+          "umi": 0,
+          "genes": 0,
+          "exon": 0
+        },
+        "passed": true
+      },
+      "passed": true
+    },
+    "packaged_gef": {
+      "input": "bins.gef",
+      "check": "Direct production-distribution GEF versus SQL aggregation of the released expression rows",
+      "bin_size": 50,
+      "genes": 25417,
+      "occupied_gene_bins": 32841794,
+      "occupied_bins": 41442,
+      "raw_grid_shape": [
+        442,
+        473
+      ],
+      "gene_expression": {
+        "original_only": 0,
+        "independent_only": 0,
+        "duplicate_keys": 0,
+        "different_cells": {
+          "umi": 0,
+          "exon": 0
+        },
+        "passed": true
+      },
+      "whole_expression": {
+        "original_only": 0,
+        "independent_only": 0,
+        "duplicate_keys": 0,
+        "different_cells": {
+          "umi": 0,
+          "genes": 0,
+          "exon": 0
+        },
+        "passed": true
+      },
+      "passed": true
+    },
+    "native_tissue": [
+      {
+        "file": "gene-expression.tsv",
+        "native_rows": 32841794,
+        "unique_keys": 32841794,
+        "native_only": 0,
+        "source_only": 0,
+        "different_values": {
+          "umi": 0,
+          "exon": 0
+        },
+        "passed": true
+      },
+      {
+        "file": "whole-expression.tsv",
+        "native_rows": 41442,
+        "unique_keys": 41442,
+        "native_only": 0,
+        "source_only": 0,
+        "different_values": {
+          "umi": 0,
+          "exon": 0,
+          "genes": 0
+        },
+        "passed": true
+      }
+    ],
+    "original_subbin_available": false,
+    "historical_raw_mapping_replayed": false,
+    "historical_segmentation_replayed": false
+  },
+  "P117": {
+    "tissue_cases": [
+      {
+        "accession": "GSM8874476",
+        "source": {
+          "gem": "GSM8874476.tissue.gem.gz",
+          "metadata": {
+            "FileFormat": "GEMv0.1",
+            "SortedBy": "None",
+            "BinType": "Bin",
+            "BinSize": "1",
+            "Omics": "Transcriptomics",
+            "Stereo-seqChip": "A02996D4",
+            "OffsetX": "0",
+            "OffsetY": "0"
+          },
+          "bin_size": 40,
+          "origin_x": 0,
+          "origin_y": 0,
+          "occupied_gene_bins": 81929933,
+          "genes": 31269,
+          "source_rows": 124388009,
+          "umi": 172684692,
+          "exon": 157117672,
+          "max_bin_gene_umi": 275,
+          "occupied_bins": 73989
+        },
+        "original_gef": {
+          "input": "GSM8874476.bin40.gef",
+          "check": "Direct production-distribution GEF versus SQL aggregation of the released expression rows",
+          "bin_size": 40,
+          "genes": 31269,
+          "occupied_gene_bins": 81929933,
+          "occupied_bins": 73989,
+          "raw_grid_shape": [
+            510,
+            387
+          ],
+          "gene_expression": {
+            "original_only": 0,
+            "independent_only": 0,
+            "duplicate_keys": 0,
+            "different_cells": {
+              "umi": 0,
+              "exon": 0
+            },
+            "passed": true
+          },
+          "whole_expression": {
+            "original_only": 0,
+            "independent_only": 0,
+            "duplicate_keys": 0,
+            "different_cells": {
+              "umi": 0,
+              "genes": 0,
+              "exon": 0
+            },
+            "passed": true
+          },
+          "passed": true
+        },
+        "packaged_gef": {
+          "input": "bins.gef",
+          "check": "Direct production-distribution GEF versus SQL aggregation of the released expression rows",
+          "bin_size": 40,
+          "genes": 31269,
+          "occupied_gene_bins": 81929933,
+          "occupied_bins": 73989,
+          "raw_grid_shape": [
+            510,
+            387
+          ],
+          "gene_expression": {
+            "original_only": 0,
+            "independent_only": 0,
+            "duplicate_keys": 0,
+            "different_cells": {
+              "umi": 0,
+              "exon": 0
+            },
+            "passed": true
+          },
+          "whole_expression": {
+            "original_only": 0,
+            "independent_only": 0,
+            "duplicate_keys": 0,
+            "different_cells": {
+              "umi": 0,
+              "genes": 0,
+              "exon": 0
+            },
+            "passed": true
+          },
+          "passed": true
+        },
+        "native": [
+          {
+            "file": "gene-expression.tsv",
+            "native_rows": 81929933,
+            "unique_keys": 81929933,
+            "native_only": 0,
+            "source_only": 0,
+            "different_values": {
+              "umi": 0,
+              "exon": 0
+            },
+            "passed": true
+          },
+          {
+            "file": "whole-expression.tsv",
+            "native_rows": 73989,
+            "unique_keys": 73989,
+            "native_only": 0,
+            "source_only": 0,
+            "different_values": {
+              "umi": 0,
+              "exon": 0,
+              "genes": 0
+            },
+            "passed": true
+          }
+        ]
+      },
+      {
+        "accession": "GSM8874477",
+        "source": {
+          "gem": "GSM8874477.tissue.gem.gz",
+          "metadata": {
+            "FileFormat": "GEMv0.1",
+            "SortedBy": "None",
+            "BinSize": "1",
+            "STOmicsChip": "D02170D2",
+            "OffsetX": "1",
+            "OffsetY": "1"
+          },
+          "bin_size": 40,
+          "origin_x": 0,
+          "origin_y": 0,
+          "occupied_gene_bins": 76901737,
+          "genes": 29850,
+          "source_rows": 120597047,
+          "umi": 173729096,
+          "exon": 160158659,
+          "max_bin_gene_umi": 280,
+          "occupied_bins": 74336
+        },
+        "original_gef": {
+          "input": "GSM8874477.bin40.gef",
+          "check": "Direct production-distribution GEF versus SQL aggregation of the released expression rows",
+          "bin_size": 40,
+          "genes": 29850,
+          "occupied_gene_bins": 76901737,
+          "occupied_bins": 74336,
+          "raw_grid_shape": [
+            562,
+            438
+          ],
+          "gene_expression": {
+            "original_only": 0,
+            "independent_only": 0,
+            "duplicate_keys": 0,
+            "different_cells": {
+              "umi": 0,
+              "exon": 0
+            },
+            "passed": true
+          },
+          "whole_expression": {
+            "original_only": 0,
+            "independent_only": 0,
+            "duplicate_keys": 0,
+            "different_cells": {
+              "umi": 0,
+              "genes": 0,
+              "exon": 0
+            },
+            "passed": true
+          },
+          "passed": true
+        },
+        "packaged_gef": {
+          "input": "bins.gef",
+          "check": "Direct production-distribution GEF versus SQL aggregation of the released expression rows",
+          "bin_size": 40,
+          "genes": 29850,
+          "occupied_gene_bins": 76901737,
+          "occupied_bins": 74336,
+          "raw_grid_shape": [
+            562,
+            438
+          ],
+          "gene_expression": {
+            "original_only": 0,
+            "independent_only": 0,
+            "duplicate_keys": 0,
+            "different_cells": {
+              "umi": 0,
+              "exon": 0
+            },
+            "passed": true
+          },
+          "whole_expression": {
+            "original_only": 0,
+            "independent_only": 0,
+            "duplicate_keys": 0,
+            "different_cells": {
+              "umi": 0,
+              "genes": 0,
+              "exon": 0
+            },
+            "passed": true
+          },
+          "passed": true
+        },
+        "native": [
+          {
+            "file": "gene-expression.tsv",
+            "native_rows": 76901737,
+            "unique_keys": 76901737,
+            "native_only": 0,
+            "source_only": 0,
+            "different_values": {
+              "umi": 0,
+              "exon": 0
+            },
+            "passed": true
+          },
+          {
+            "file": "whole-expression.tsv",
+            "native_rows": 74336,
+            "unique_keys": 74336,
+            "native_only": 0,
+            "source_only": 0,
+            "different_values": {
+              "umi": 0,
+              "exon": 0,
+              "genes": 0
+            },
+            "passed": true
+          }
+        ]
+      },
+      {
+        "accession": "GSM8874478",
+        "source": {
+          "gem": "GSM8874478.tissue.gem.gz",
+          "metadata": {
+            "FileFormat": "GEMv0.1",
+            "SortedBy": "None",
+            "BinSize": "1",
+            "STOmicsChip": "C01939E6",
+            "OffsetX": "2",
+            "OffsetY": "0"
+          },
+          "bin_size": 40,
+          "origin_x": 0,
+          "origin_y": 0,
+          "occupied_gene_bins": 53538980,
+          "genes": 29813,
+          "source_rows": 66959291,
+          "umi": 102756352,
+          "exon": 87341263,
+          "max_bin_gene_umi": 423,
+          "occupied_bins": 120272
+        },
+        "original_gef": {
+          "input": "GSM8874478.bin40.gef",
+          "check": "Direct production-distribution GEF versus SQL aggregation of the released expression rows",
+          "bin_size": 40,
+          "genes": 29813,
+          "occupied_gene_bins": 53538980,
+          "occupied_bins": 120272,
+          "raw_grid_shape": [
+            575,
+            533
+          ],
+          "gene_expression": {
+            "original_only": 0,
+            "independent_only": 0,
+            "duplicate_keys": 0,
+            "different_cells": {
+              "umi": 0,
+              "exon": 0
+            },
+            "passed": true
+          },
+          "whole_expression": {
+            "original_only": 0,
+            "independent_only": 0,
+            "duplicate_keys": 0,
+            "different_cells": {
+              "umi": 0,
+              "genes": 0,
+              "exon": 0
+            },
+            "passed": true
+          },
+          "passed": true
+        },
+        "packaged_gef": {
+          "input": "bins.gef",
+          "check": "Direct production-distribution GEF versus SQL aggregation of the released expression rows",
+          "bin_size": 40,
+          "genes": 29813,
+          "occupied_gene_bins": 53538980,
+          "occupied_bins": 120272,
+          "raw_grid_shape": [
+            575,
+            533
+          ],
+          "gene_expression": {
+            "original_only": 0,
+            "independent_only": 0,
+            "duplicate_keys": 0,
+            "different_cells": {
+              "umi": 0,
+              "exon": 0
+            },
+            "passed": true
+          },
+          "whole_expression": {
+            "original_only": 0,
+            "independent_only": 0,
+            "duplicate_keys": 0,
+            "different_cells": {
+              "umi": 0,
+              "genes": 0,
+              "exon": 0
+            },
+            "passed": true
+          },
+          "passed": true
+        },
+        "native": [
+          {
+            "file": "gene-expression.tsv",
+            "native_rows": 53538980,
+            "unique_keys": 53538980,
+            "native_only": 0,
+            "source_only": 0,
+            "different_values": {
+              "umi": 0,
+              "exon": 0
+            },
+            "passed": true
+          },
+          {
+            "file": "whole-expression.tsv",
+            "native_rows": 120272,
+            "unique_keys": 120272,
+            "native_only": 0,
+            "source_only": 0,
+            "different_values": {
+              "umi": 0,
+              "exon": 0,
+              "genes": 0
+            },
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "cell_cases": [
+      {
+        "accession": "GSM8874476",
+        "shape": [
+          136849,
+          32001
+        ],
+        "storage_dtype": "uint32",
+        "matrix": "X",
+        "encoding": "csr_matrix",
+        "raw_positive_entries": 65028442,
+        "total_umi": 118832440,
+        "zero_expression_cells": 0,
+        "repeated_cell_ids": 0,
+        "coincident_centres": 0,
+        "spatial_coordinates_match_obs": true,
+        "source_count_qc": {},
+        "independent_atlas": {
+          "atlas_cells": 85276,
+          "all_atlas_cell_ids_matched": true,
+          "common_genes": 21818,
+          "matrix_entries_including_zeros": 1860551768,
+          "different_counts": 0,
+          "source_positive_common": 36629722,
+          "atlas_positive_common": 36629722,
+          "max_count_difference": 0,
+          "max_inverse_normalization_residual": 5.684341886080802e-14,
+          "exact_whole_axis_umi_cells": 377,
+          "exact_whole_axis_detection_cells": 377,
+          "coordinates_matching_packed_cell_ids": 85276,
+          "atlas_display_coordinates_matching_transformed_centres": 85276
+        },
+        "native": {
+          "cell_rows": 136849,
+          "gene_rows": 32001,
+          "different_values": {
+            "cell_index": 0,
+            "cell_id": 0,
+            "x": 0,
+            "y": 0,
+            "detected_genes": 0,
+            "umi_count": 0,
+            "genes_gene_index": 0,
+            "genes_gene_id": 0,
+            "genes_detected_cells": 0,
+            "genes_umi_count": 0
+          },
+          "passed": true
+        }
+      },
+      {
+        "accession": "GSM8874477",
+        "shape": [
+          89811,
+          30437
+        ],
+        "storage_dtype": "float64",
+        "matrix": "X",
+        "encoding": "csr_matrix",
+        "raw_positive_entries": 18760516,
+        "total_umi": 32225270,
+        "zero_expression_cells": 0,
+        "repeated_cell_ids": 0,
+        "coincident_centres": 0,
+        "spatial_coordinates_match_obs": true,
+        "source_count_qc": {
+          "nCount_Spatial": 0,
+          "nFeature_Spatial": 0
+        },
+        "independent_atlas": {
+          "atlas_cells": 64499,
+          "all_atlas_cell_ids_matched": true,
+          "common_genes": 21030,
+          "matrix_entries_including_zeros": 1356413970,
+          "different_counts": 0,
+          "source_positive_common": 14527927,
+          "atlas_positive_common": 14527927,
+          "max_count_difference": 0,
+          "max_inverse_normalization_residual": 2.842170943040401e-14,
+          "exact_whole_axis_umi_cells": 1824,
+          "exact_whole_axis_detection_cells": 1824,
+          "coordinates_matching_packed_cell_ids": 64499,
+          "atlas_display_coordinates_matching_transformed_centres": 64499
+        },
+        "native": {
+          "cell_rows": 89811,
+          "gene_rows": 30437,
+          "different_values": {
+            "cell_index": 0,
+            "cell_id": 0,
+            "x": 0,
+            "y": 0,
+            "detected_genes": 0,
+            "umi_count": 0,
+            "genes_gene_index": 0,
+            "genes_gene_id": 0,
+            "genes_detected_cells": 0,
+            "genes_umi_count": 0
+          },
+          "passed": true
+        }
+      },
+      {
+        "accession": "GSM8874478",
+        "shape": [
+          147301,
+          30048
+        ],
+        "storage_dtype": "float64",
+        "matrix": "X",
+        "encoding": "csr_matrix",
+        "raw_positive_entries": 13344526,
+        "total_umi": 22558910,
+        "zero_expression_cells": 0,
+        "repeated_cell_ids": 0,
+        "coincident_centres": 0,
+        "spatial_coordinates_match_obs": true,
+        "source_count_qc": {
+          "nCount_Spatial": 0,
+          "nFeature_Spatial": 0
+        },
+        "independent_atlas": {
+          "atlas_cells": 75402,
+          "all_atlas_cell_ids_matched": true,
+          "common_genes": 20830,
+          "matrix_entries_including_zeros": 1570623660,
+          "different_counts": 0,
+          "source_positive_common": 8961745,
+          "atlas_positive_common": 8961745,
+          "max_count_difference": 0,
+          "max_inverse_normalization_residual": 2.842170943040401e-14,
+          "exact_whole_axis_umi_cells": 5647,
+          "exact_whole_axis_detection_cells": 5647,
+          "coordinates_matching_packed_cell_ids": 75402,
+          "atlas_display_coordinates_matching_transformed_centres": 75402
+        },
+        "native": {
+          "cell_rows": 147301,
+          "gene_rows": 30048,
+          "different_values": {
+            "cell_index": 0,
+            "cell_id": 0,
+            "x": 0,
+            "y": 0,
+            "detected_genes": 0,
+            "umi_count": 0,
+            "genes_gene_index": 0,
+            "genes_gene_id": 0,
+            "genes_detected_cells": 0,
+            "genes_umi_count": 0
+          },
+          "passed": true,
+          "complete_sparse_export": {
+            "exported_rows": 13344526,
+            "expected_nonzero": 13344526,
+            "duplicate_coordinates": 0,
+            "different_counts": 0,
+            "passed": true
+          }
+        }
+      }
+    ],
+    "registered_image": {
+      "crop": {
+        "shape": [
+          26459,
+          26459
+        ],
+        "dtype": "uint8",
+        "x_start": 11978,
+        "y_start": 9803,
+        "width": 2048,
+        "height": 2048,
+        "selection": "The 2,048-square crop is centered on the floors of the median x and y of all 89,811 deposited historical cell centroids.",
+        "coordinate_convention": "Published raw cell coordinate x as image column and y as image row; half-open crop."
+      },
+      "shape": [
+        2048,
+        2048
+      ],
+      "mask_dtype": "uint8",
+      "mask_values": [
+        0,
+        1
+      ],
+      "foreground_pixels": 85678,
+      "tested_pixels": 4194304,
+      "foreground_fraction": 0.020427227020263672,
+      "eight_connected_components": 571,
+      "all_published_centres_in_tile": 438,
+      "interior_published_centres": 276,
+      "centres_inside_foreground": 254,
+      "median_centroid_to_nearest_component_centre_pixels": 2.126131094283235,
+      "historical_centres_within_pixels": {
+        "3": 182,
+        "5": 236,
+        "10": 262,
+        "20": 266
+      },
+      "historical_limit": "The original cell boundaries and model settings were not deposited. Adjusted GEF cell centres and thresholded image components are different measurements.",
+      "packaged_vs_original": {
+        "pixels": 4194304,
+        "different_pixels": 0,
+        "equal_dtype": true,
+        "exact": true
+      }
+    },
+    "totals": {
+      "source_rows": 311944347,
+      "occupied_gene_bins": 212370650,
+      "occupied_bins": 268597,
+      "umi": 449170140,
+      "exon": 404617594,
+      "cells": 373961,
+      "atlas_cells": 225177,
+      "matrix_entries_compared": 4787589398
+    },
+    "historical_saw_version": "7.0.0",
+    "historical_raw_mapping_replayed": false,
+    "historical_binary_mask_available": false
+  }
+}
