@@ -127,6 +127,14 @@ def stats(original, scores, src, counts, means):
                     summary["marker_intervals_without_complete_amplitude_match"]+=int(not within.all())
             summary["gscore_differs_from_frequency_times_mean"] += int(abs(float(r["G-score"])-freq*amp)>2e-6)
         summary["distinct_markers_covered"]=int(seen.sum())
+        expected_rows = {"Amp":74776,"Del":18590}[direction]
+        ensure(summary["interval_rows"]==expected_rows and summary["intervals_without_markers"]==0
+               and summary["distinct_markers_covered"]==len(src.pos), "Incomplete original "+direction+" interval coverage")
+        for component in ("frequency","amplitude"):
+            ensure(summary["start_"+component+"_matches"]==expected_rows,
+                   "The capped matrix does not reproduce every published "+direction+" interval-start "+component)
+        if direction=="Amp":
+            ensure(summary["all_marker_q_matches"]==len(src.pos),"Amplification q-vector differs from published intervals")
         ans[direction]=summary
     return ans
 

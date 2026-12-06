@@ -1,11 +1,9 @@
 """Compare the two P089 segment sources and audit raw marker frequencies at every original score interval endpoint."""
 from bisect import bisect_right
-from collections import Counter,defaultdict
+from collections import defaultdict
 from decimal import Decimal
 import csv
 import math
-from pathlib import Path
-import subprocess
 
 import openpyxl
 

@@ -1,6 +1,6 @@
 """Run native GISTIC report consumers on P042/P089 and compare against primary published files."""
 import argparse
-from collections import Counter,defaultdict
+from collections import Counter
 import csv
 from decimal import Decimal,InvalidOperation
 import hashlib
@@ -11,7 +11,6 @@ import re
 import subprocess
 from xml.etree import ElementTree as ET
 
-import openpyxl
 from scipy.io import loadmat
 from study_markers import marker_profile,segment_sources
 
