@@ -1,0 +1,71 @@
+{
+  "status": "PASS",
+  "source_version": "3.5.5",
+  "source_revision": "fc6f91e1d438bcb38c80dc9a65cfdf9689d21db7",
+  "source_license": "AGPL-3.0",
+  "python_driver_embedded_version": "3.5.4",
+  "linux_machine": "x86_64",
+  "original_tests": {
+    "dsa": {
+      "fixture_driver": "test/run1",
+      "exit": 0,
+      "expected_output_comparison": true
+    },
+    "variantcaller": {
+      "fixture_driver": "test/run2",
+      "exit": 0,
+      "expected_output_comparison": true
+    },
+    "bamaddreadbundles": {
+      "fixture_driver": "test/run3",
+      "exit": 0,
+      "expected_output_comparison": true
+    },
+    "randomreadinbundle": {
+      "fixture_driver": "test/run4",
+      "exit": 0,
+      "expected_output_comparison": true
+    }
+  },
+  "binaries_and_scripts": {
+    "bamaddreadbundles": "55b87bc37d997864264c704c0f663c4aeed70579d17add0f2e881cac0f37d466",
+    "randomreadinbundle": "a259db0a3e371b8235bc07c530e6c5de3216879ca118731bd35a8cfa34aca383",
+    "dsa": "977e8172be475a6c9b519f5a587409cbfbbf727e337d6cec895e0631c73420b9",
+    "variantcaller": "19b89220b633905d7a061317dbe8b14f786481b3a3c0958fd8571b081084e8b0",
+    "statistics": "697e87e9aa1ebc09ef7dfe299990e581f10eb09eb143a618df828f33f1b3c221",
+    "gridsearch": "ac74c1cae20f4df0b243374a16529684799d91ba7805ee07f5220ded3cd4bd80",
+    "bamcov": "e4a95ec8fabbafc16fbc83179ea1c733c51a759c86f5093328d2de4bb952b69d",
+    "runNanoSeq.py": "b56096c88450d443bda80afb2c75422f9d22c4deebdb288542b2d2e6cf2a5758",
+    "indelCaller_step1.pl": "75a379d0f0c8f6856f289b9858c7e9d6e7d0572d359c525a0bab6c237170e424",
+    "indelCaller_step2.pl": "39f267ac640fbf7dc6b7adbe6a9a2f38d656a01fb02a14254ac109a27bad3bae",
+    "indelCaller_step3.R": "9497342d6a38e00e33bf1ac544f9513173aa153ede8c8877b2db4e0d563778e4",
+    "nanoseq_results_plotter.R": "d61402e0b712e2f17358cafe8cae291d3fad70e346094ea225f849d7a9bce72a",
+    "efficiency_nanoseq.pl": "562e35f625697149122d06eb18039bf057b10f13d41c90ea269d0f8471d83b74",
+    "efficiency_nanoseq.R": "17f7b7463a17ec02810132bde504630aac4ab9185035af5c5bb460b4daa37b21",
+    "variantcaller.R": "e3b2e36b2a6601a83815c5a8eae62906f180db64f7adb19ed824faf5851229f6",
+    "tabix": "7f793299ab01d96e6de4e44cbec42c95933da12738f1004b3e5683fa643b60ae",
+    "bgzip": "02f6e2611fa3dd5a3f12062c84da1a26a805f82bef8944f8de037d5a5438cc08",
+    "Rscript": "38913bae415107208d944f01c490e7bbfd21ea3d6870b98796749ddc9e939eec",
+    "perl": "71b46c10f2aa53590c93cbeb368d9e947221528fdfe7631570fb9929e4b5511c"
+  },
+  "htslib": "1.14",
+  "libdeflate": "1.12",
+  "samtools": "1.19.2+htslib-1.19",
+  "bcftools": "1.19+htslib-1.19",
+  "r_packages": {
+    "R": "4.6.2",
+    "deepSNV": "1.58.0",
+    "vcfR": "1.16.0",
+    "GenomicRanges": "1.64.0",
+    "Rsamtools": "2.28.0",
+    "MASS": "7.3-65",
+    "seqinr": "4.2-44",
+    "epitools": "0.5-10.1",
+    "data.table": "1.18.99",
+    "gridExtra": "2.3",
+    "grid": "4.6.2",
+    "Biostrings": "2.80.0"
+  },
+  "perl_module_versions": "1.27 0.48",
+  "build_note": "The release gzstream source URL returned 404. Used the static archive/header from checksum-verified Ubuntu libgzstream-dev, and the unmodified NanoSeq setup for all seven original executables."
+}
