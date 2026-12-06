@@ -54015,17 +54015,22 @@
       "doi": "10.1038/s41586-026-11048-8",
       "tool_id": "ampliconarchitect",
       "version_reported": null,
-      "analysis_role": "Use of published amplicon reconstructions",
-      "use_summary": "The authors used Amplicon Repository reconstructions produced with AmpliconArchitect to compare TA-repeat overlap at breakpoint junctions in extrachromosomal and linear focal amplifications.",
-      "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+      "analysis_role": "Repeat overlap at human tumour amplicon junctions",
+      "use_summary": "Used previously reconstructed human tumour amplicons from Amplicon Repository. The authors applied separate AmpliconClassifier labels and tested rearrangement junction overlap with TA repeats in their matched reference assembly.",
+      "implementation_scope_note": "The two published example amplicons reproduce 8 and 23 discordant junctions and one repeat-overlapping junction each. The ecDNA versus pooled other classes gives the reported P = 0.000892. The pediatric archive contains 17,075 SV rows, with 9,116 unambiguously assigned to one named class. The historical primary-sample whitelist and exact endpoint window are unavailable.",
       "matched_text": "AmpliconArchitect",
       "evidence_paragraph_index": 20,
       "evidence_paragraph_sha256": "34e2efe947f1256317528a1dc3cd40d4d9798403b6d4e6117cb3118e822c5adb",
       "evidence_section": "TA repeat fragility rearranges ecDNA",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13645644/ (section: TA repeat fragility rearranges ecDNA)",
       "source_role_qualification": {
-        "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
-        "attribution": "reuse of published Amplicon Repository outputs"
+        "record": "docs/literature/ampliconarchitect/PAPERS-SOURCE-ROLES.json",
+        "original_comparison": "docs/literature/ampliconarchitect/ORIGINAL-COMPARISON.json",
+        "study_comparison": "docs/literature/ampliconarchitect/STUDY-COMPARISON.json",
+        "previous_source_review": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "reuse of published Amplicon Repository outputs"
+        }
       }
     },
     {
@@ -54033,17 +54038,22 @@
       "doi": "10.1038/s41586-025-09812-3",
       "tool_id": "ampliconarchitect",
       "version_reported": "1.2",
-      "analysis_role": "Reconstruction of cancer genome amplifications",
-      "use_summary": "AmpliconArchitect detected and characterized extrachromosomal DNA amplicons in the breast cancer whole-genome study.",
-      "implementation_scope_note": "A tested implementation of this paper's workflow remains pending.",
+      "analysis_role": "Breakpoint reconstruction and ecDNA assessment in breast tumour genomes",
+      "use_summary": "Ran AmpliconArchitect v1.2 to reconstruct focal amplifications and characterize ecDNA in a breast cancer whole-genome cohort.",
+      "implementation_scope_note": "P042 reported 387 ecDNA-positive tumours among 1,364 genomes. The 10 released example junctions give zero in all ten example intervals and 20 endpoint counts across 16 of 619 genome tiles, matching the authors’ R code. The full cohort alignments are controlled and the historical v1.2 solver requires licensed MOSEK.",
       "matched_text": "AmpliconArchitect",
       "evidence_paragraph_index": 42,
       "evidence_paragraph_sha256": "8c8107a4b7b62968a75304f09da16c03e6f74777a6e966e557786a2bbbafc7e6",
       "evidence_section": "Methods / Genomic analysis and interpretation",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12851938/ (section: Methods / Genomic analysis and interpretation)",
       "source_role_qualification": {
-        "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
-        "attribution": "individually reviewed primary study"
+        "record": "docs/literature/ampliconarchitect/PAPERS-SOURCE-ROLES.json",
+        "original_comparison": "docs/literature/ampliconarchitect/ORIGINAL-COMPARISON.json",
+        "study_comparison": "docs/literature/ampliconarchitect/STUDY-COMPARISON.json",
+        "previous_source_review": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       }
     },
     {

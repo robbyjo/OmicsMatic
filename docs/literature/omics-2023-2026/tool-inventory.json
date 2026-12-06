@@ -46741,21 +46741,49 @@
     "name": "AmpliconArchitect",
     "pattern": "(?<![A-Za-z0-9_])(?:AmpliconArchitect)(?![A-Za-z0-9_])",
     "role": "Use of published amplicon reconstructions",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "A tested implementation of this paper's workflow remains pending.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/AmpliconArchitectCli.java",
+    "coverage_note": "Native Java reads oriented breakpoint graphs and copy-weighted walks, fits copy-number flow, counts repeat hits at junction endpoints, summarizes endpoint recurrence by interval and compares overlap proportions. The original v1.6.r2 adapter reconstructs human tumour amplicons from indexed alignments, seed intervals and a matched reference. The four original modes reproduced all 37 scientific text outputs. On the GBM39 control, the deposited v1.3.r6 and new v1.6.r2 graphs have three shared discordant junctions and three shared ordered walks. The two reconstructions have four and five walks in total.",
     "paper_count": 2,
     "papers": [
       "P011",
       "P042"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "A tested implementation of this paper's workflow remains pending.",
-    "validation_note": "A tested implementation of this paper's workflow remains pending.",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/AmpliconArchitectCli.java",
+    "implementation_scope": "Native Java reads oriented breakpoint graphs and copy-weighted walks, fits copy-number flow, counts repeat hits at junction endpoints, summarizes endpoint recurrence by interval and compares overlap proportions. The original v1.6.r2 adapter reconstructs human tumour amplicons from indexed alignments, seed intervals and a matched reference. The four original modes reproduced all 37 scientific text outputs. On the GBM39 control, the deposited v1.3.r6 and new v1.6.r2 graphs have three shared discordant junctions and three shared ordered walks. The two reconstructions have four and five walks in total.",
+    "validation_note": "Use the graph and cycles from one reconstruction, match all reference assemblies, and supply the same repeat definition and endpoint convention when comparing rates. Preserve each source step and repeated segment. EcDNA classification needs independent classifier evidence. SKIP3 reports a missing input or runtime, including the historical solver when unavailable. FAIL2 identifies input, fit or original-runtime failures.",
     "additional_source_role_records": [
       "docs/literature/omics-study-roles/SOURCE-ROLES.json"
-    ]
+    ],
+    "public_commands": [
+      "ampliconarchitect inspect",
+      "ampliconarchitect junction-overlap",
+      "ampliconarchitect fit-flow",
+      "ampliconarchitect endpoint-bins",
+      "ampliconarchitect compare-overlap",
+      "ampliconarchitect run-original",
+      "ampliconarchitect fit-flow-original"
+    ],
+    "native_commands": [
+      "ampliconarchitect inspect",
+      "ampliconarchitect junction-overlap",
+      "ampliconarchitect fit-flow",
+      "ampliconarchitect endpoint-bins",
+      "ampliconarchitect compare-overlap"
+    ],
+    "upstream_commands": [
+      "ampliconarchitect run-original",
+      "ampliconarchitect fit-flow-original"
+    ],
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/ampliconarchitect/CATALOG-SCOPE.json",
+    "source_role_qualification": "docs/literature/ampliconarchitect/PAPERS-SOURCE-ROLES.json",
+    "current_documentation": "docs/literature/ampliconarchitect/WORKFLOW.md",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "promo-tf",

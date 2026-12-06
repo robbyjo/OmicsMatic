@@ -1,0 +1,686 @@
+{
+  "jar_sha256": "f31bdc3388caa994bd31a9ed2778bedf5d2f8ede478e8b36d2cd5ed75b400350",
+  "jar_bytes": 250955336,
+  "source_commit": "82d3809e736a133e04747a46b6263de057547d8b",
+  "source_sha256": {
+    "src/main/java/org/jlinalg/cli/AmpliconArchitectCli.java": "2d776a3ebc231dd3e53773929aa85839cf831ffef7e48f7dbfb899db088067ab",
+    "src/main/java/org/jlinalg/cli/AmpliconArchitectNative.java": "6da8a383d5442e958501587b89cd65fc0a2233840b15a1bbe9633b35cd145987",
+    "src/main/java/org/jlinalg/cli/AmpliconArchitectNativeOverlap.java": "963f4e5f3256b51928cf23830c530b3f842372e77c5d5e15d2c4000365896eaf",
+    "src/main/java/org/jlinalg/cli/AmpliconArchitectNativeWalks.java": "6b2b947254f4976d5d2d15042bb88b605133ea86509bb27f549bc6faecf335b0",
+    "src/main/java/org/jlinalg/cli/AmpliconArchitectOriginal.java": "a7f0a23520e79f9376359885e591aa8d74a54d54ccdfc0ed4d98bfaf74fa146e",
+    "src/main/java/org/jlinalg/cli/AmpliconFlow.java": "a997677b105c16ebdef98629f16e77cd99d848ddf366f0662ae72a15616b2a18",
+    "src/main/java/org/jlinalg/cli/AmpliconFlowFit.java": "bd565b5e495fcc7ac73b6fe4cfd5488bc05ae696ee0e568e401edd7c68123a81",
+    "src/main/java/org/jlinalg/cli/AmpliconFlowSupport.java": "ec5d5f201dce503686a238d6eef75f74250c33abec221235ce332b5e90440f56",
+    "src/main/java/org/jlinalg/cli/AmpliconStudy.java": "2aa08ed8aa3ec5b1348da0390f15e258256556362cf9d713b822e7a53562e0e5",
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "aee1b4ae8e2d0ac0c8cd9c8ebda61083ddd04df7e02dc825a119af71a0a857ff",
+    "src/test/java/org/jlinalg/cli/AmpliconArchitectNativeTest.java": "5ff1f76f146db664b2cbb3474f827368d64a46fac2c977e07424134aa979c461",
+    "src/test/java/org/jlinalg/cli/AmpliconArchitectWorkflowTest.java": "5a610933c8f99060f5baef02e533ab35b98bcd856a58af5c2307c611fe611356",
+    "src/test/java/org/jlinalg/cli/AmpliconFlowSupportTest.java": "7f528278acb693fc308a61ad9590e0894d2db7e8055ae748cb16f82546ef08d4",
+    "src/main/resources/org/jlinalg/ampliconarchitect/original.py": "b14ac2f5bfa330034cf894d001ae1e7853cdd4dede61a24e86c0b17b05fab16e",
+    "src/main/resources/org/jlinalg/ampliconarchitect/release.json": "5b53ff235a28cb589d3adb51602f96994ca6484940757d49d9509d63c1eb2764",
+    "src/main/resources/org/jlinalg/ampliconarchitect/release12.json": "7ddd3d2e294680ceb7f07f73e296493bc869f98c40a0a0357a4831378f67b827"
+  },
+  "public_commands": [
+    "ampliconarchitect inspect",
+    "ampliconarchitect junction-overlap",
+    "ampliconarchitect fit-flow",
+    "ampliconarchitect endpoint-bins",
+    "ampliconarchitect compare-overlap",
+    "ampliconarchitect run-original",
+    "ampliconarchitect fit-flow-original"
+  ],
+  "native_commands": [
+    "ampliconarchitect inspect",
+    "ampliconarchitect junction-overlap",
+    "ampliconarchitect fit-flow",
+    "ampliconarchitect endpoint-bins",
+    "ampliconarchitect compare-overlap"
+  ],
+  "upstream_commands": [
+    "ampliconarchitect run-original",
+    "ampliconarchitect fit-flow-original"
+  ],
+  "original_source_commit": "c3350be450bd24bbd34891428be1dce1c78a059b",
+  "native_controls": {
+    "verified_reconstructions": 7,
+    "sequence_edges": 39,
+    "adjacencies": 71,
+    "source_rows": 32,
+    "walks": 14,
+    "ordered_steps": 48,
+    "archived_summary_fields": 35,
+    "repeat_bed_entries": 85759,
+    "bedtools": "bedtools v2.31.1"
+  },
+  "original_scientific_controls": {
+    "alignment": {
+      "status": "PASS",
+      "source": "https://raw.githubusercontent.com/AmpliconSuite/AmpliconSuite-pipeline/9b6cf5696ddc7e6d9bb8bea3ee15dd11cd04ce94/AmpliconSuite-pipeline.py",
+      "sample": "GBM39_FF-8",
+      "run": "SRR4009231",
+      "published_raw_bases": 1186957800,
+      "alignment_records": 23636793,
+      "mapped_records": 17715587,
+      "inputs": [
+        {
+          "name": "SRR4009231_1.fastq.gz",
+          "bytes": 478610062,
+          "published_md5": "4494455ea257ba440ea70e7e59f797cd"
+        },
+        {
+          "name": "SRR4009231_2.fastq.gz",
+          "bytes": 489580760,
+          "published_md5": "9d28fd58329ddd3652fcc13b713ce2de"
+        }
+      ],
+      "bwa": "0.7.17-r1188",
+      "samtools": "samtools 1.19.2",
+      "threads": 12,
+      "outputs_private": true
+    },
+    "modes": {
+      "FULL": {
+        "status": "PASS",
+        "extend": "EXPLORE",
+        "amplicons": 3,
+        "direct_exit": 0,
+        "packaged_exit": 0,
+        "source_optimizer_fits": 3,
+        "complete_scientific_tables": 21,
+        "complete_text_rows": 151,
+        "all_tables_byte_identical": true,
+        "graph_file_rows": 45,
+        "cycle_records": 5,
+        "pdfs_compared_excluding_creation_date": 3,
+        "pngs_pixel_compared": 3,
+        "all_figures_equal": true
+      },
+      "BPGRAPH": {
+        "status": "PASS",
+        "extend": "CLUSTERED",
+        "amplicons": 1,
+        "direct_exit": 0,
+        "packaged_exit": 0,
+        "source_optimizer_fits": 1,
+        "complete_scientific_tables": 6,
+        "complete_text_rows": 63,
+        "all_tables_byte_identical": true,
+        "graph_file_rows": 27,
+        "cycle_records": 0,
+        "pdfs_compared_excluding_creation_date": 0,
+        "pngs_pixel_compared": 0,
+        "all_figures_equal": true
+      },
+      "CYCLES": {
+        "status": "PASS",
+        "extend": "UNCLUSTERED",
+        "amplicons": 1,
+        "direct_exit": 0,
+        "packaged_exit": 0,
+        "source_optimizer_fits": 1,
+        "complete_scientific_tables": 6,
+        "complete_text_rows": 32,
+        "all_tables_byte_identical": true,
+        "graph_file_rows": 6,
+        "cycle_records": 1,
+        "pdfs_compared_excluding_creation_date": 0,
+        "pngs_pixel_compared": 0,
+        "all_figures_equal": true
+      },
+      "SVVIEW": {
+        "status": "PASS",
+        "extend": "CLUSTERED",
+        "amplicons": 1,
+        "direct_exit": 0,
+        "packaged_exit": 0,
+        "source_optimizer_fits": 0,
+        "complete_scientific_tables": 4,
+        "complete_text_rows": 9,
+        "all_tables_byte_identical": true,
+        "graph_file_rows": 0,
+        "cycle_records": 0,
+        "pdfs_compared_excluding_creation_date": 1,
+        "pngs_pixel_compared": 1,
+        "all_figures_equal": true
+      }
+    },
+    "official_models": [
+      {
+        "name": "flow-1",
+        "sequence_edges": 1,
+        "junction_edges": 1,
+        "constraints": 2,
+        "fit-flow": {
+          "exit": 0,
+          "copies_checked": 2,
+          "source_objective": -121.88758237463996,
+          "objective": -121.88758248682007,
+          "absolute_objective_difference": 1.1218010342872731e-07,
+          "relative_objective_difference": 9.128676898104366e-10,
+          "maximum_balance_residual": 0.0,
+          "maximum_absolute_copy_difference": 0.0001674650551750645,
+          "maximum_scaled_copy_difference": 2.791162156605168e-05,
+          "all_copies_identical": false
+        },
+        "fit-flow-original": {
+          "exit": 0,
+          "copies_checked": 2,
+          "source_objective": -121.88758237463996,
+          "objective": -121.88758237463996,
+          "absolute_objective_difference": 0.0,
+          "relative_objective_difference": 0.0,
+          "maximum_balance_residual": 1.4299672557172016e-13,
+          "maximum_absolute_copy_difference": 0.0,
+          "maximum_scaled_copy_difference": 0.0,
+          "all_copies_identical": true
+        }
+      },
+      {
+        "name": "flow-2",
+        "sequence_edges": 2,
+        "junction_edges": 3,
+        "constraints": 4,
+        "fit-flow": {
+          "exit": 0,
+          "copies_checked": 5,
+          "source_objective": -460.5079613119856,
+          "objective": -460.5079615020332,
+          "absolute_objective_difference": 1.9004761497853906e-07,
+          "relative_objective_difference": 4.117970455769978e-10,
+          "maximum_balance_residual": 3.3413032340945392e-09,
+          "maximum_absolute_copy_difference": 0.00014472207933735604,
+          "maximum_scaled_copy_difference": 2.1448191985225893e-05,
+          "all_copies_identical": false
+        },
+        "fit-flow-original": {
+          "exit": 0,
+          "copies_checked": 5,
+          "source_objective": -460.5079613119856,
+          "objective": -460.5079613119856,
+          "absolute_objective_difference": 0.0,
+          "relative_objective_difference": 0.0,
+          "maximum_balance_residual": 8.117950756059145e-13,
+          "maximum_absolute_copy_difference": 0.0,
+          "maximum_scaled_copy_difference": 0.0,
+          "all_copies_identical": true
+        }
+      },
+      {
+        "name": "flow-3",
+        "sequence_edges": 2,
+        "junction_edges": 2,
+        "constraints": 4,
+        "fit-flow": {
+          "exit": 0,
+          "copies_checked": 4,
+          "source_objective": -412.77687308256566,
+          "objective": -412.77687316063003,
+          "absolute_objective_difference": 7.806437452018145e-08,
+          "relative_objective_difference": 1.8866297175725517e-10,
+          "maximum_balance_residual": 1.8780976773768998e-10,
+          "maximum_absolute_copy_difference": 0.00011106028031715454,
+          "maximum_scaled_copy_difference": 2.4739380727261524e-05,
+          "all_copies_identical": false
+        },
+        "fit-flow-original": {
+          "exit": 0,
+          "copies_checked": 4,
+          "source_objective": -412.77687308256566,
+          "objective": -412.77687308256566,
+          "absolute_objective_difference": 0.0,
+          "relative_objective_difference": 0.0,
+          "maximum_balance_residual": 4.440892098500626e-16,
+          "maximum_absolute_copy_difference": 0.0,
+          "maximum_scaled_copy_difference": 0.0,
+          "all_copies_identical": true
+        }
+      }
+    ],
+    "biological_models": [
+      {
+        "name": "flow-1",
+        "sequence_edges": 1,
+        "junction_edges": 2,
+        "constraints": 2,
+        "fit-flow": {
+          "exit": 0,
+          "copies_checked": 3,
+          "absolute_objective_difference": 1.332356987404637e-06,
+          "relative_objective_difference": 2.837125779107575e-10,
+          "maximum_balance_residual": 8.171241461241152e-14,
+          "maximum_absolute_copy_difference": 0.000609868964762228,
+          "maximum_scaled_copy_difference": 3.129412505337837e-05,
+          "all_copies_identical": false
+        },
+        "fit-flow-original": {
+          "exit": 0,
+          "copies_checked": 3,
+          "absolute_objective_difference": 0.0,
+          "relative_objective_difference": 0.0,
+          "maximum_balance_residual": 1.680433570072637e-12,
+          "maximum_absolute_copy_difference": 0.0,
+          "maximum_scaled_copy_difference": 0.0,
+          "all_copies_identical": true
+        }
+      },
+      {
+        "name": "flow-2",
+        "sequence_edges": 10,
+        "junction_edges": 17,
+        "constraints": 20,
+        "fit-flow": {
+          "exit": 0,
+          "copies_checked": 27,
+          "absolute_objective_difference": 0.0002363300882279873,
+          "relative_objective_difference": 1.1460470022962854e-10,
+          "maximum_balance_residual": 6.953237985385385e-11,
+          "maximum_absolute_copy_difference": 0.01484155206966875,
+          "maximum_scaled_copy_difference": 0.0008122478048079269,
+          "all_copies_identical": false
+        },
+        "fit-flow-original": {
+          "exit": 0,
+          "copies_checked": 27,
+          "absolute_objective_difference": 0.0,
+          "relative_objective_difference": 0.0,
+          "maximum_balance_residual": 8.881784197001252e-14,
+          "maximum_absolute_copy_difference": 0.0,
+          "maximum_scaled_copy_difference": 0.0,
+          "all_copies_identical": true
+        }
+      },
+      {
+        "name": "flow-3",
+        "sequence_edges": 2,
+        "junction_edges": 4,
+        "constraints": 4,
+        "fit-flow": {
+          "exit": 0,
+          "copies_checked": 6,
+          "absolute_objective_difference": 2.7388508897274733e-05,
+          "relative_objective_difference": 3.3301976199628506e-09,
+          "maximum_balance_residual": 2.6777691175539076e-11,
+          "maximum_absolute_copy_difference": 0.00045918235123831863,
+          "maximum_scaled_copy_difference": 7.985039192675818e-05,
+          "all_copies_identical": false
+        },
+        "fit-flow-original": {
+          "exit": 0,
+          "copies_checked": 6,
+          "absolute_objective_difference": 0.0,
+          "relative_objective_difference": 0.0,
+          "maximum_balance_residual": 5.551115123125783e-16,
+          "maximum_absolute_copy_difference": 0.0,
+          "maximum_scaled_copy_difference": 0.0,
+          "all_copies_identical": true
+        }
+      }
+    ],
+    "historical_v1_2_exit": 3,
+    "historical_reconstruction": {
+      "deposited_release": "1.3.r6",
+      "new_release": "1.6.r2",
+      "reference_build": "GRCh38",
+      "deposited_amplicons": 3,
+      "new_amplicons": 3,
+      "deposited_total_interval_bp": 2329988,
+      "new_total_interval_bp": 2329988,
+      "deposited_graph_records": {
+        "sequence": 12,
+        "source": 9,
+        "concordant": 9,
+        "discordant": 3
+      },
+      "new_graph_records": {
+        "sequence": 13,
+        "source": 10,
+        "concordant": 10,
+        "discordant": 3
+      },
+      "shared_exact_coordinate_graph_records": {
+        "source": 7,
+        "concordant": 7,
+        "discordant": 3,
+        "sequence": 8
+      },
+      "deposited_cycle_records": 4,
+      "new_cycle_records": 5,
+      "shared_literal_oriented_coordinate_walks": 3,
+      "deposited_reported_oncogenes": 1,
+      "new_reported_oncogenes": 1,
+      "shared_reported_oncogenes": 1,
+      "limits": "The released 2023 BAM is in an archive requiring rehydration. The new result realigns both original read files to the 2026 reference bundle with the current official markdup workflow, then uses the released seeds and current Clarabel. Literal walk matching preserves the original written start, orientation and order."
+    }
+  },
+  "study_aggregate_validation": {
+    "P011": {
+      "pediatric_control": {
+        "project_id": "6784325a381889591999656e",
+        "project_date": "2025-01-21",
+        "AA_version_in_project_record": null,
+        "AC_version": "1.1.3",
+        "aggregate_feature_rows": 4358,
+        "subset_scope": "All released SV summaries; primary-sample whitelist unavailable.",
+        "SV_summary_files": 1145,
+        "all_SV_rows": 17075,
+        "included_unambiguous_named_class_rows": 9116,
+        "subsets_by_feature_and_offset": {
+          "0": {
+            "Linear": {
+              "total": 364,
+              "left": 0,
+              "right": 1,
+              "either": 1,
+              "both": 0
+            },
+            "Complex-non-cyclic": {
+              "total": 2130,
+              "left": 8,
+              "right": 9,
+              "either": 13,
+              "both": 4
+            },
+            "None": {
+              "total": 5785,
+              "left": 29,
+              "right": 25,
+              "either": 47,
+              "both": 7
+            },
+            "unknown": {
+              "total": 2159,
+              "left": 20,
+              "right": 22,
+              "either": 32,
+              "both": 10
+            },
+            "ecDNA": {
+              "total": 6446,
+              "left": 31,
+              "right": 17,
+              "either": 47,
+              "both": 1
+            },
+            "BFB": {
+              "total": 176,
+              "left": 0,
+              "right": 0,
+              "either": 0,
+              "both": 0
+            },
+            "BFB|ecDNA": {
+              "total": 15,
+              "left": 0,
+              "right": 0,
+              "either": 0,
+              "both": 0
+            }
+          },
+          "-1": {
+            "Linear": {
+              "total": 364,
+              "left": 0,
+              "right": 1,
+              "either": 1,
+              "both": 0
+            },
+            "Complex-non-cyclic": {
+              "total": 2130,
+              "left": 8,
+              "right": 9,
+              "either": 13,
+              "both": 4
+            },
+            "None": {
+              "total": 5785,
+              "left": 30,
+              "right": 25,
+              "either": 48,
+              "both": 7
+            },
+            "unknown": {
+              "total": 2159,
+              "left": 19,
+              "right": 22,
+              "either": 31,
+              "both": 10
+            },
+            "ecDNA": {
+              "total": 6446,
+              "left": 31,
+              "right": 17,
+              "either": 47,
+              "both": 1
+            },
+            "BFB": {
+              "total": 176,
+              "left": 0,
+              "right": 0,
+              "either": 0,
+              "both": 0
+            },
+            "BFB|ecDNA": {
+              "total": 15,
+              "left": 0,
+              "right": 0,
+              "either": 0,
+              "both": 0
+            }
+          }
+        },
+        "repeat_classes": {
+          "(AT)n": 40526,
+          "(TA)n": 39437,
+          "(TATA)n": 2216,
+          "(ATAT)n": 2442,
+          "(TATATA)n": 583,
+          "(ATATAT)n": 547,
+          "(ATATATAT)n": 5,
+          "(TATATATA)n": 3
+        },
+        "candidate_amplicons": 78,
+        "candidate_source_pngs": 77
+      },
+      "published_counts": {
+        "BFB": {
+          "overlap": 23,
+          "total": 5134
+        },
+        "Complex-non-cyclic": {
+          "overlap": 84,
+          "total": 28422
+        },
+        "Linear": {
+          "overlap": 56,
+          "total": 18040
+        },
+        "ecDNA": {
+          "overlap": 134,
+          "total": 28682
+        }
+      },
+      "original_R_chisquare": 11.038347168184927,
+      "original_R_p": 0.0008924639423919061,
+      "reported_p": 0.000892,
+      "panels": {
+        "h": {
+          "graph_and_cycles_exact": true,
+          "bedtools_all_ends_equal": true,
+          "sequence_records": 25,
+          "breakpoint_records": 42,
+          "interval_records": 5,
+          "segment_records": 19,
+          "walks": 9,
+          "signed_walk_steps": 38,
+          "tested_discordant_junctions": 8,
+          "overlap_either_end": 1,
+          "overlap_both_ends": 0,
+          "annotated_SV_junctions": 8,
+          "coordinate_pairs_in_both": 8,
+          "source_only_annotation_rows": 0,
+          "source_only_graph_rows": 0,
+          "plotted_source_match": {
+            "published_page": 9,
+            "source_plot_found": true,
+            "candidate_images_tested": 77,
+            "source_plot_matching_inliers": 53,
+            "runner_up_inliers": 16,
+            "median_affine_residual_px": 0.8154759026353398,
+            "comparison_long_axis_px": 1100,
+            "confirmed_source_labels": [
+              "KAT6A",
+              "RUNX1T1",
+              "MYC",
+              "PVT1",
+              "chr8",
+              "140",
+              "30"
+            ]
+          }
+        },
+        "i": {
+          "graph_and_cycles_exact": true,
+          "bedtools_all_ends_equal": true,
+          "sequence_records": 60,
+          "breakpoint_records": 99,
+          "interval_records": 2,
+          "segment_records": 36,
+          "walks": 12,
+          "signed_walk_steps": 97,
+          "tested_discordant_junctions": 23,
+          "overlap_either_end": 1,
+          "overlap_both_ends": 0,
+          "annotated_SV_junctions": 23,
+          "coordinate_pairs_in_both": 23,
+          "source_only_annotation_rows": 0,
+          "source_only_graph_rows": 0,
+          "plotted_source_match": {
+            "published_page": 9,
+            "source_plot_found": true,
+            "candidate_images_tested": 77,
+            "source_plot_matching_inliers": 97,
+            "runner_up_inliers": 82,
+            "median_affine_residual_px": 0.7494458480519149,
+            "comparison_long_axis_px": 1100,
+            "confirmed_source_labels": [
+              "MYCN",
+              "chr2",
+              "8000",
+              "350"
+            ]
+          }
+        }
+      },
+      "packaged_chisquare": 11.038347168184925,
+      "packaged_p": 0.0008924639423919046
+    },
+    "P042": {
+      "released_edges": 10,
+      "tumours": 10,
+      "author_R_oracles": {
+        "example": {
+          "tiles": 10,
+          "positive_tiles": 0,
+          "summed_endpoint_counts": 0
+        },
+        "all": {
+          "tiles": 619,
+          "positive_tiles": 16,
+          "summed_endpoint_counts": 20
+        }
+      },
+      "cohort_positive_reported": 387,
+      "cohort_total_reported": 1364,
+      "full_gene_or_cohort_labels_released": false,
+      "packaged_tiling": {
+        "example": {
+          "rows": 10,
+          "all_rows_match": true
+        },
+        "all": {
+          "rows": 619,
+          "all_rows_match": true
+        }
+      },
+      "figure4c": {
+        "ERBB2": {
+          "printed_ecDNA": 121,
+          "printed_total": 255,
+          "printed_percent": 47.5,
+          "vector_wedge_fraction": 0.4763676415837753
+        },
+        "FGFR1": {
+          "printed_ecDNA": 52,
+          "printed_total": 107,
+          "printed_percent": 48.6,
+          "vector_wedge_fraction": 0.48598153626415197
+        },
+        "ZNF703": {
+          "printed_ecDNA": 64,
+          "printed_total": 124,
+          "printed_percent": 51.6,
+          "vector_wedge_fraction": 0.5161363123470953
+        },
+        "CCND1": {
+          "printed_ecDNA": 45,
+          "printed_total": 108,
+          "printed_percent": 41.7,
+          "vector_wedge_fraction": 0.41665452521721064
+        }
+      }
+    }
+  },
+  "original_runtime": {
+    "revision": "c3350be450bd24bbd34891428be1dce1c78a059b",
+    "release": "1.6.r2",
+    "solver": "Clarabel",
+    "legacy_python": "2.7.15",
+    "license_sha256": "b78169bbed7e3c900c91bea1ccbe969dff04882b15cb9e8c4684e2e586ccd7fb",
+    "legacy_mosek_module_present": false
+  },
+  "original_references": {
+    "objects": 1,
+    "verified_bytes": 4605680909
+  },
+  "study_references": {
+    "objects": 4,
+    "verified_bytes": 221900189
+  },
+  "evidence_sha256": {
+    "PAPERS-SOURCE-ROLES.json": "abae8feedb0271027c212c405ed0006ad5b630bfcb86f9d390141f025f6c5ea5",
+    "BUILD.json": "76e47e4af5b550a3b31f4d7aecd81b63c6ebe897170b808281782559156df6c4",
+    "NATIVE-COMPARISON.json": "76ce7b7d8dc89f9698793f39b7a7fbc3df67395efe7af25a0b75fa7af10bddd4",
+    "ORIGINAL-RUNTIME.json": "34b45d27d6d4b8933d0836ac44f60db1e2cdaa38cb8a6a6a3a84d8b290b319a4",
+    "ORIGINAL-REFERENCES.json": "d05fb525aa24740ed7ecc20b145711c17f49b6b66f880b04ee7f30d39b9af55b",
+    "ORIGINAL-COMPARISON.json": "358055b6e8946473240f8c1e6f857c7c952f86a014ea6a8c5698e14ef64d9c4e",
+    "STUDY-COMPARISON.json": "74db7a2a5d3611842bc24b31ba6fd121583aa88aa5791b095694a7c90d9f8228",
+    "STUDY-REFERENCES.json": "6c5b04c2e7efb6634e52dafd4c956f7c2be9bd2ec54c44c0bfd9e68c03c1066a"
+  },
+  "counts": {
+    "papers": 250,
+    "named_labels": 572,
+    "provider_definitions": 613,
+    "observations": 2967,
+    "reviewed_uses": 2967,
+    "pending_uses": 0,
+    "scoped_families": 318,
+    "native": 87,
+    "upstream": 231,
+    "missing_labels": 233,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "35c78447bc0c902186f52f0cceee0f0dabb88cc6",
+  "source_role_record": "docs/literature/ampliconarchitect/PAPERS-SOURCE-ROLES.json",
+  "previous_status": "missing",
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0,
+  "qualified_family_credit": 1,
+  "new_observations": 0,
+  "status": "native-subset-validated",
+  "implementation_scope": "Native Java reads oriented breakpoint graphs and copy-weighted walks, fits copy-number flow, counts repeat hits at junction endpoints, summarizes endpoint recurrence by interval and compares overlap proportions. The original v1.6.r2 adapter reconstructs human tumour amplicons from indexed alignments, seed intervals and a matched reference. The four original modes reproduced all 37 scientific text outputs. On the GBM39 control, the deposited v1.3.r6 and new v1.6.r2 graphs have three shared discordant junctions and three shared ordered walks. The two reconstructions have four and five walks in total.",
+  "required_actions": "Use the graph and cycles from one reconstruction, match all reference assemblies, and supply the same repeat definition and endpoint convention when comparing rates. Preserve each source step and repeated segment. EcDNA classification needs independent classifier evidence. SKIP3 reports a missing input or runtime, including the historical solver when unavailable. FAIL2 identifies input, fit or original-runtime failures.",
+  "paper_notes": {
+    "P011": "The two published example amplicons reproduce 8 and 23 discordant junctions and one repeat-overlapping junction each. The ecDNA versus pooled other classes gives the reported P = 0.000892. The pediatric archive contains 17,075 SV rows, with 9,116 unambiguously assigned to one named class. The historical primary-sample whitelist and exact endpoint window are unavailable.",
+    "P042": "P042 reported 387 ecDNA-positive tumours among 1,364 genomes. The 10 released example junctions give zero in all ten example intervals and 20 endpoint counts across 16 of 619 genome tiles, matching the authors’ R code. The full cohort alignments are controlled and the historical v1.2 solver requires licensed MOSEK."
+  }
+}

@@ -1,3 +1,17 @@
+# AmpliconArchitect human tumour reconstruction
+
+250 papers · 572 named tools · 318 validated families (87 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 233 missing labels.
+
+Native Java reads oriented breakpoint graphs and copy-weighted walks, fits copy-number flow, counts repeat hits at junction endpoints, summarizes endpoint recurrence by interval and compares overlap proportions. The original v1.6.r2 adapter reconstructs human tumour amplicons from indexed alignments, seed intervals and a matched reference. The four original modes reproduced all 37 scientific text outputs. On the GBM39 control, the deposited v1.3.r6 and new v1.6.r2 graphs have three shared discordant junctions and three shared ordered walks. The two reconstructions have four and five walks in total. The two published example amplicons reproduce 8 and 23 discordant junctions and one repeat-overlapping junction each. The ecDNA versus pooled other classes gives the reported P = 0.000892. The pediatric archive contains 17,075 SV rows, with 9,116 unambiguously assigned to one named class. The historical primary-sample whitelist and exact endpoint window are unavailable. P042 reported 387 ecDNA-positive tumours among 1,364 genomes. The 10 released example junctions give zero in all ten example intervals and 20 endpoint counts across 16 of 619 genome tiles, matching the authors’ R code. The full cohort alignments are controlled and the historical v1.2 solver requires licensed MOSEK.
+
+**Warnings and required actions**
+
+Use the graph and cycles from one reconstruction, match all reference assemblies, and supply the same repeat definition and endpoint convention when comparing rates. Preserve each source step and repeated segment. EcDNA classification needs independent classifier evidence. SKIP3 reports a missing input or runtime, including the historical solver when unavailable. FAIL2 identifies input, fit or original-runtime failures.
+
+[Command and comparison results](../../literature/ampliconarchitect/WORKFLOW.md)
+
+---
+
 # hdp mutational signature inference
 
 250 papers · 572 named tools · 317 validated families (86 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 234 missing labels.
@@ -2760,7 +2774,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | VarDict | 3 | upstream-adapter-validated | VarDictJava 1.8.3 single-sample, paired and amplicon calling through its R and Perl postprocessors, including the released P036 stringent caller settings. A separate Java operation computes P036's two site masks. |
 | Verkko | 3 | upstream-adapter-validated | Verkko 1.3.1 and 2.0 hybrid assembly uses HiFi and nanopore reads. The native Java command summarizes scaffolds and gap-split contigs from plain or compressed FASTA. |
 | WhatsHap | 3 | upstream-adapter-validated | Scoped original WhatsHap2.3/2.4 trusted-GT read-based phase, haplotag and combined execution over complete declared task/VCF/alignment cohorts. All input samples, genotype alleles/ploidy and ordered BAM core/non-phase fields are checked. Original PySAM whole-VCF BGZF/tabix transport preserves decoded bytes; complete mapped index populations and phase/tag tables are checked. Reference policy is explicit: require matching REF or report every mismatch and preserve original alleles. Retain missing-RG/sample zero outcomes and flag-specific original unmapped mapping annotations. Original2.3 fails on the identical whole PacBio CRAM context that2.4 completes; retain its raw refusal and FAIL2/no completed cohort, without patches, conversion or automatic version substitution. P214 names2.4, P247 phase2.3, and P210 does not report an edition. Pedigree/genotype-changing modes, other algorithms, author recipes, biological phase accuracy and whole-paper reproduction are separate. Native integrity helpers add no family credit. |
-| AmpliconArchitect | 2 | missing | A tested implementation of this paper's workflow remains pending. |
+| AmpliconArchitect | 2 | native-subset-validated | Native Java reads oriented breakpoint graphs and copy-weighted walks, fits copy-number flow, counts repeat hits at junction endpoints, summarizes endpoint recurrence by interval and compares overlap proportions. The original v1.6.r2 adapter reconstructs human tumour amplicons from indexed alignments, seed intervals and a matched reference. The four original modes reproduced all 37 scientific text outputs. On the GBM39 control, the deposited v1.3.r6 and new v1.6.r2 graphs have three shared discordant junctions and three shared ordered walks. The two reconstructions have four and five walks in total. |
 | Ampliconseq | 2 | missing | The published workflow or component requires source-equivalent implementation and validation. |
 | ancIBD | 2 | upstream-adapter-validated | Run the original ancIBD 0.5 HMM for one ordered pair on a supplied autosomal HDF5. The native summary counts segments and calculates lengths by ordered pair at supplied cM thresholds. |
 | Andromeda | 2 | missing | Named search-engine component of pending MaxQuant workflow; no standalone installation, engine edition or extra family credit inferred. |

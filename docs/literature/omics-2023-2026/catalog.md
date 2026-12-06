@@ -1,3 +1,17 @@
+# AmpliconArchitect human tumour reconstruction
+
+250 papers · 572 named tools · 318 validated families (87 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 233 missing labels.
+
+Native Java reads oriented breakpoint graphs and copy-weighted walks, fits copy-number flow, counts repeat hits at junction endpoints, summarizes endpoint recurrence by interval and compares overlap proportions. The original v1.6.r2 adapter reconstructs human tumour amplicons from indexed alignments, seed intervals and a matched reference. The four original modes reproduced all 37 scientific text outputs. On the GBM39 control, the deposited v1.3.r6 and new v1.6.r2 graphs have three shared discordant junctions and three shared ordered walks. The two reconstructions have four and five walks in total. The two published example amplicons reproduce 8 and 23 discordant junctions and one repeat-overlapping junction each. The ecDNA versus pooled other classes gives the reported P = 0.000892. The pediatric archive contains 17,075 SV rows, with 9,116 unambiguously assigned to one named class. The historical primary-sample whitelist and exact endpoint window are unavailable. P042 reported 387 ecDNA-positive tumours among 1,364 genomes. The 10 released example junctions give zero in all ten example intervals and 20 endpoint counts across 16 of 619 genome tiles, matching the authors’ R code. The full cohort alignments are controlled and the historical v1.2 solver requires licensed MOSEK.
+
+**Warnings and required actions**
+
+Use the graph and cycles from one reconstruction, match all reference assemblies, and supply the same repeat definition and endpoint convention when comparing rates. Preserve each source step and repeated segment. EcDNA classification needs independent classifier evidence. SKIP3 reports a missing input or runtime, including the historical solver when unavailable. FAIL2 identifies input, fit or original-runtime failures.
+
+[Command and comparison results](../../literature/ampliconarchitect/WORKFLOW.md)
+
+---
+
 # hdp mutational signature inference
 
 250 papers · 572 named tools · 317 validated families (86 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 234 missing labels.
@@ -2754,7 +2768,7 @@ Nature · 2026-09-23 · [DOI](https://doi.org/10.1038/s41586-026-11048-8) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| AmpliconArchitect | The authors used Amplicon Repository reconstructions produced with AmpliconArchitect to compare TA-repeat overlap at breakpoint junctions in extrachromosomal and linear focal amplifications. | TA repeat fragility rearranges ecDNA |
+| AmpliconArchitect | Used previously reconstructed human tumour amplicons from Amplicon Repository. The authors applied separate AmpliconClassifier labels and tested rearrangement junction overlap with TA repeats in their matched reference assembly. | TA repeat fragility rearranges ecDNA |
 | AmpliconClassifier | The authors used published Amplicon Repository data incorporating AmpliconClassifier classifications to compare breakpoint contexts of extrachromosomal DNA and other focal amplifications. | TA repeat fragility rearranges ecDNA |
 | BAMscale | Generated reads-per-million-normalized coverage tracks for END-seq visualization/downstream analysis using BAMscale. | Methods / END-seq analysis |
 | BEDTools | The authors converted BAM files to BED, intersected END-seq peaks with simple repeats and intersected tumor junctions with TA-rich repeats. | Methods / END-seq analysis |
@@ -3474,7 +3488,7 @@ Nature · 2025-12-03 · [DOI](https://doi.org/10.1038/s41586-025-09812-3) · [Pr
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| AmpliconArchitect | AmpliconArchitect detected and characterized extrachromosomal DNA amplicons in the breast cancer whole-genome study. | Methods / Genomic analysis and interpretation |
+| AmpliconArchitect | Ran AmpliconArchitect v1.2 to reconstruct focal amplifications and characterize ecDNA in a breast cancer whole-genome cohort. | Methods / Genomic analysis and interpretation |
 | BCFtools | Processed breast-cancer VCF files with BCFtools 1.9. VEP supplied consequence annotations, and reviewers curated calls in the Inocras genome browser. | Methods / Genomic analysis and interpretation |
 | BWA | BWA-MEM aligned breast cancer whole-genome reads to GRCh38 for subsequent genomic analysis. | Methods / Genomic analysis and interpretation |
 | CancerVision | Ran whole-genome cancer analysis and interpretation through the CancerVision platform, including mapping, preprocessing and somatic calling. | Methods / Genomic analysis and interpretation |
