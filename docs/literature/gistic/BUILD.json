@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "build": "Java 21 and Gradle 9.7.1, offline test --tests org.jlinalg.cli.Gistic*Test executableJar",
+  "source_commit": "fd408215a5b43e03de9a1062fbd150de2132bb38",
+  "jar_sha256": "a1b8dcae624a8ac3f46fafe8da1b0cfc5ec245ec04a3fdf13e3d92c0613e19c2",
+  "jar_bytes": 250375904,
+  "sources": {
+    "src/main/java/org/jlinalg/cli/GisticAnalysis.java": "e2e7f389c24020d5474438f92b494bd5f2d5dfb7146af52ec7f876905a3657ce",
+    "src/main/java/org/jlinalg/cli/GisticCli.java": "0e8c199844495e1b461aee70757d1d9552b9d6ffdbd151307422ec8f95a6de2e",
+    "src/main/java/org/jlinalg/cli/GisticCompare.java": "48af2dc597389b67d78ced1836c70366b9f07b4ef76037d6787845461b9e9a78",
+    "src/main/java/org/jlinalg/cli/GisticMarkers.java": "298fef3d61737bbfc289b67af2096720c302024679897c93d27e465712c4de43",
+    "src/main/java/org/jlinalg/cli/GisticPeaks.java": "5ed97549f56f9000198d2602e2eb20a1e026198a706a468981e89b2aa774db43",
+    "src/main/java/org/jlinalg/cli/GisticPlot.java": "bb990669b8fe009b103ccd748704af31ef201960de7a27ed9c0963c134a1c704",
+    "src/main/java/org/jlinalg/cli/GisticResults.java": "b02b7b1edf9408a2abaebe9e42d64a4fa93d6d6b96878eb19d7cd33c29339894",
+    "src/main/java/org/jlinalg/cli/GisticRuntime.java": "bf17600f46f2e3b7b084b44418bf5e775329835a713196cf162d61a81ce92cde",
+    "src/main/java/org/jlinalg/cli/GisticTable.java": "9c3a46f6b92ea486fd1c6cfcb8775240a29820c071f69895f5ab970df2557b67",
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "be92a2f24e2f8fb478ed71fd2449b4d9a748e6a18c8177979da96de8768e7b61",
+    "src/test/java/org/jlinalg/cli/GisticCompareTest.java": "d653da106c2b30e882ecb3914a11e19b86d72a9d058a8d95998cea2b6ad12b4d",
+    "src/test/java/org/jlinalg/cli/GisticResultsTest.java": "d09a80a4553f9e144bceb420f950572a9db7c6f9632f7deaeee4ab8201a873d8",
+    "src/test/java/org/jlinalg/cli/GisticRuntimeTest.java": "f4f9594f95e18c09d22fff2f1d46ae67621f8b1e972ca3870f13ec0a53d415ae",
+    "src/test/java/org/jlinalg/cli/GisticWorkflowTest.java": "e035f320941fd42529c0c88ee60ad78c43b6552916223abff3ba370340b8751b"
+  },
+  "focused_junit": {
+    "org.jlinalg.cli.GisticCompareTest": [
+      "geneOnlyReportsDistinguishUnlistedAndNearestGenesAndWarnAboutBuild()",
+      "rejectsContradictoryAssemblyLabelsBeforePublishingOverlapRows()",
+      "keepsOneToManyInclusiveIntersectionsAndExactDecimalDifferences()"
+    ],
+    "org.jlinalg.cli.GisticResultsTest": [
+      "retainsOriginalScoresUnderflowAndArmSignificance()",
+      "preservesSamePositionScoreTransitionsAndInterleavedFigureLabels()",
+      "refusesCrossRunGenesIncompleteSectionsAndReversedCoordinates()",
+      "unorderedGeneColumnsJoinToTheCorrectLesionAndPreserveAllSectionsAndGeneTokens()",
+      "acceptsRaggedCompressedGeneOnlyReportAndMissingDirection()"
+    ],
+    "org.jlinalg.cli.GisticRuntimeTest": [
+      "distinguishesMissingRegisteredExecutableFromAFailedProgram()",
+      "constructsTheOriginalCliWithoutAddingScientificDefaultsOrSplittingPaths()",
+      "validatesCompleteZeroPeakOriginalResultAndRejectsMissingScores()"
+    ],
+    "org.jlinalg.cli.GisticWorkflowTest": [
+      "strictArmThresholdAndPartialDenominators()",
+      "plotPreservesSourceOffsetsAnnotationsAndSignedDirections()",
+      "markersKeepInputOrderInclusiveTiesUnitsAndMissingDenominators()"
+    ]
+  },
+  "windows_packaged_cases": {
+    "root-help": {
+      "exit": 0
+    },
+    "native-markers": {
+      "exit": 0
+    },
+    "native-report": {
+      "exit": 0
+    },
+    "native-compare": {
+      "exit": 0
+    },
+    "native-plot": {
+      "exit": 0
+    },
+    "missing-registered-engine": {
+      "exit": 3
+    },
+    "missing-input": {
+      "exit": 3
+    },
+    "overlapping-segment": {
+      "exit": 2
+    },
+    "invalid-scores": {
+      "exit": 2
+    }
+  },
+  "upstream_runtime": "SKIP3. Registered GISTIC executable unavailable. Supply a registered local installation and matching MATLAB runtime."
+}
