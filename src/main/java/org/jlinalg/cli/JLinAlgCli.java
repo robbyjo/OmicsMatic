@@ -142,6 +142,8 @@ public final class JLinAlgCli {
                 return WashuCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("saw"))
                 return SawCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+            if (arguments.length > 0 && arguments[0].equals("ggtree"))
+                return GgtreeCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("ggraph"))
                 return GgraphCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("snpad"))
@@ -1045,6 +1047,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar colabfold --help
               java -jar omicsmatic-<version>.jar washu --help
               java -jar omicsmatic-<version>.jar saw --help
+              java -jar omicsmatic-<version>.jar ggtree --help
               java -jar omicsmatic-<version>.jar ggraph --help
               java -jar omicsmatic-<version>.jar snpad --help
               java -jar omicsmatic-<version>.jar ampliconseq --help

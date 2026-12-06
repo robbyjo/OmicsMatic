@@ -92,6 +92,11 @@ public final class NewickTree {
     public Map<String,Integer> leafNodes() { return leaves; }
     public Set<String> taxa() { return leaves.keySet(); }
     public List<String> trailingComments() { return trailingComments; }
+    /** Exact source label including Newick quoting, or null when the node is unnamed. */
+    public String labelText(int node) {
+        nodes.get(node);
+        return labelStarts[node] < 0 ? null : source.substring(labelStarts[node], labelEnds[node]);
+    }
     /** Exact source branch token, including sign/exponent/precision, or null if absent. */
     public String branchLengthText(int node) {
         nodes.get(node);

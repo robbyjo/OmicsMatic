@@ -30,7 +30,7 @@ final class GgraphGradient {
         };
     }
 
-    private record Lab(double l, double a, double b) {
+    record Lab(double l, double a, double b) {
         static Lab from(String color) {
             String rgb = switch (color.toLowerCase(Locale.ROOT)) {
                 case "white" -> "#FFFFFF";
