@@ -1,0 +1,88 @@
+{
+  "articles_checked": 250,
+  "matches": {
+    "P154": {
+      "doi": "10.1038/s41588-024-01919-z",
+      "pmcid": "PMC11525182",
+      "xml_sha256": "fc8f4f7a20372c8d7efbb1645cda3008e9a3472b0768fcae0105772b0472351d",
+      "body": [
+        {
+          "paragraph_index": 11,
+          "section": "Results / DeepRVAT improves RVAT yield and replication in UKBB",
+          "paragraph_sha256": "721971f89d07a782ce804028bc4a07638045f70e703d290ee06678f83717f85f"
+        }
+      ],
+      "named_method_sections": [
+        {
+          "paragraph_index": 55,
+          "section": "Methods / Variant annotations / DeepRiPe",
+          "paragraph_sha256": "e54b5c9446a987fa70158cdfc9bae066ea6f2632f8ee53303503134971f66e5c",
+          "text": "As in ref. 30, we predicted the effects of genetic variants on the binding of six RBPs over three cell lines."
+        }
+      ],
+      "method_references": [
+        "CR43"
+      ],
+      "body_reference_links": [
+        {
+          "paragraph_index": 11,
+          "references": [
+            "CR43"
+          ]
+        }
+      ]
+    },
+    "P238": {
+      "doi": "10.1016/j.ajhg.2024.06.001",
+      "pmcid": "PMC11339621",
+      "xml_sha256": "9fd7fe14cbd31d5549507415ad91c6c1770f726c6c753ed8f8e32c4afe467ba9",
+      "body": [
+        {
+          "paragraph_index": 15,
+          "section": "Material and methods / Enrichment of SNPs within RBP binding sites and binding levels",
+          "paragraph_sha256": "9736ca6b42079ba0203addc04160a20ce0237ae4de56d4a0b406807e97780918"
+        },
+        {
+          "paragraph_index": 31,
+          "section": "Results / SpliTWAS variants are likely to disrupt protein-RNA interactions",
+          "paragraph_sha256": "a7c94c46876901fe2f1e63f8026b25fe79a20a480ebfcf86ee22df09029d8fa7"
+        }
+      ],
+      "named_method_sections": [],
+      "method_references": [
+        "bib57"
+      ],
+      "body_reference_links": [
+        {
+          "paragraph_index": 31,
+          "references": [
+            "bib57"
+          ]
+        }
+      ]
+    }
+  },
+  "applied": {
+    "P154": {
+      "version": null,
+      "software_source": "ohlerlab/DeepRiPe (supplement reference accessed July 2022); modified sequence-only approach following Monti et al.",
+      "role": "Signed ALT minus REF binding predictions for six RBPs in three cell lines. DeepRVAT used eight model-specific feature columns. The observed cohort feature importance is downstream of DeepRiPe.",
+      "cohort_context": "161,822 unrelated UK Biobank participants of European ancestry; 12,704,497 exome variants annotated with 34 total features. The released quickstart is randomly generated.",
+      "sources": [
+        "https://doi.org/10.1038/s41588-024-01919-z",
+        "https://doi.org/10.5281/zenodo.12742874",
+        "https://doi.org/10.5281/zenodo.12742896"
+      ]
+    },
+    "P238": {
+      "version": null,
+      "software_source": "Ghanbari and Ohler, Genome Research 2020; SpliTWAS code does not release the original DeepRiPe preprocessing script.",
+      "role": "Empirical distributions of absolute allele-score differences for cis-SNPs within 500 bases of either associated exon splice site, with two schizophrenia-related human cohorts and matched control comparisons.",
+      "data": "Table S3 supplies both per-allele model predictions for the query variants and p values for reported significant RBPs. The matched control draw identities and individual control scores are unavailable.",
+      "sources": [
+        "https://doi.org/10.1016/j.ajhg.2024.06.001",
+        "https://github.com/gxiaolab/SpliTWAS/tree/adad2eaf647af97056e3043dce43ae2d82cfe956"
+      ]
+    }
+  }
+}

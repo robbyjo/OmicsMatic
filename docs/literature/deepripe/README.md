@@ -45,7 +45,7 @@ java -jar "$JAR" deepripe predict-original --runtime-dir "$DEEP_RIPE" \
 java -jar "$JAR" deepripe scores --scores mbnl1-original/predictions.tsv --out mbnl1-scores
 ```
 
-Use `p238` for the 174 observed changes and 142 RBP outputs. Omitting `--ids` selects the complete named panel. A selection file has a single `id` column populated from the chosen panel. `models.tsv` lists the RBP, model and original output-column index. The independently tested Linux runtime uses the historical TensorFlow and Keras versions and checks the original model-file hashes. [Original notebook and source](https://github.com/ohlerlab/DeepRiPe/tree/278402c27f74f57bdc82c4b57d8e6d49ede647e1) · [Native table and HDF5 formats](NATIVE-SCORES.md)
+Use `p238` for the 174 observed changes and 142 RBP outputs. Omitting `--ids` selects the complete named panel. A selection file has a single `id` column populated from the chosen panel. `models.tsv` lists the RBP, model and original output-column index. The independently tested Linux runtime uses the historical TensorFlow and Keras versions and checks the original model-file hashes. [Install and restore the tested runtime](ORIGINAL.md) · [Original notebook and source](https://github.com/ohlerlab/DeepRiPe/tree/278402c27f74f57bdc82c4b57d8e6d49ede647e1) · [Native table and HDF5 formats](NATIVE-SCORES.md)
 
 ## Warnings and recovery
 
@@ -55,4 +55,4 @@ Use `p238` for the 174 observed changes and 142 RBP outputs. Omitting `--ids` se
 | **FAIL2 — invalid data, incomplete feature axes, mismatched IDs, or original worker failure** | Inspect `WARNINGS.md` and `runtime.log` when present. Check the allele key, assay labels, complete feature denominator and model hashes, then use a new output directory. |
 | **Completed with warnings** | Inspect affected data rows and their source orientation or missingness. A draw with zero eligible differences has no reported P value. In a score-only HDF5 release, a missing alternate probability remains unavailable. |
 
-Existing output directories are protected. Each successful analysis records source hashes, validated output scope and any warnings. [Packaged commands and validation](BUILD.json) · [Original diagnostic tests](ORIGINAL-DIAGNOSTICS.json)
+Existing output directories are protected. Each successful analysis records source hashes, validated output scope and any warnings. [Packaged commands and validation](BUILD.json) · [Original diagnostic tests](ORIGINAL-DIAGNOSTICS.json) · [Published paper and figure comparisons](STUDY-COMPARISON.json)
