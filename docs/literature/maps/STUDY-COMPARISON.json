@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "jar_sha256": "44879de402287e304c5136dd0d5a767c04377ca14321e350e8fcf10de6aa71ce",
+  "P003": {
+    "published_MAPS_inputs": {
+      "H1": 32302,
+      "HFF": 22855
+    },
+    "hybrid_union": {
+      "H1": {
+        "source_components": 19,
+        "original_MAPS_10kb_rows": 32302,
+        "published_union_rows": 141365,
+        "regenerated_union_rows": 141365,
+        "author_only_rows": 0,
+        "regenerated_only_rows": 0,
+        "overlap_rows": 141365,
+        "published_union_with_PLACseq": 62135,
+        "regenerated_union_with_PLACseq": 62135,
+        "published_union_rows_are_coordinate_and_platform_labels": true
+      },
+      "HFF": {
+        "source_components": 19,
+        "original_MAPS_10kb_rows": 22855,
+        "published_union_rows": 146140,
+        "regenerated_union_rows": 146140,
+        "author_only_rows": 0,
+        "regenerated_only_rows": 0,
+        "overlap_rows": 146140,
+        "published_union_with_PLACseq": 49597,
+        "regenerated_union_with_PLACseq": 49597,
+        "published_union_rows_are_coordinate_and_platform_labels": true
+      }
+    },
+    "chromosome_control": {
+      "status": "PASS",
+      "jar_sha256": "44879de402287e304c5136dd0d5a767c04377ca14321e350e8fcf10de6aa71ce",
+      "input_counts": {
+        "long": 1140696,
+        "short": 187687,
+        "features.tsv": 4671,
+        "anchors.tsv": 1196
+      },
+      "native_vs_original_preparation": {
+        "native": {
+          "reg_raw.chr1.HFF.10k.and": {
+            "rows": 15421,
+            "columns": 20,
+            "out_of_tolerance_by_column": {},
+            "max_abs_difference_by_column": {
+              "bin1_mid": 0,
+              "bin2_mid": 0,
+              "effective_length1": 0,
+              "effective_length2": 0,
+              "logl": 8.881784197001252e-16,
+              "logdist": 4.440892098500626e-16,
+              "loggc": 4.440892098500626e-16,
+              "logm": 1.1102230246251565e-16,
+              "logShortCount": 1.7763568394002505e-15
+            },
+            "ordered_rows_checked": true,
+            "byte_identical": false
+          },
+          "reg_raw.chr1.HFF.10k.xor": {
+            "rows": 59387,
+            "columns": 20,
+            "out_of_tolerance_by_column": {},
+            "max_abs_difference_by_column": {
+              "effective_length1": 0,
+              "effective_length2": 0,
+              "logl": 8.881784197001252e-16,
+              "loggc": 4.440892098500626e-16,
+              "bin1_mid": 0,
+              "bin2_mid": 0,
+              "logm": 2.220446049250313e-16,
+              "logShortCount": 1.7763568394002505e-15,
+              "logdist": 4.440892098500626e-16
+            },
+            "ordered_rows_checked": true,
+            "byte_identical": false
+          }
+        },
+        "adapter": {
+          "reg_raw.chr1.HFF.10k.and": {
+            "rows": 15421,
+            "columns": 20,
+            "out_of_tolerance_by_column": {},
+            "max_abs_difference_by_column": {},
+            "ordered_rows_checked": true,
+            "byte_identical": true
+          },
+          "reg_raw.chr1.HFF.10k.xor": {
+            "rows": 59387,
+            "columns": 20,
+            "out_of_tolerance_by_column": {},
+            "max_abs_difference_by_column": {},
+            "ordered_rows_checked": true,
+            "byte_identical": true
+          }
+        }
+      },
+      "complete_fitted_tables": {
+        "reg_raw.chr1.HFF.10k.and": {
+          "rows": 15053,
+          "columns": 28,
+          "out_of_tolerance_by_column": {},
+          "max_abs_difference_by_column": {
+            "expected": 9.947598300641403e-13,
+            "p_val": 1.0197398481182063e-13,
+            "logdist": 9.992007221626409e-16,
+            "logShortCount": 1.0658141036401503e-14,
+            "logl": 9.769962616701378e-15,
+            "loggc": 1.021405182655144e-14,
+            "logm": 1.1102230246251565e-15
+          },
+          "ordered_rows_checked": true,
+          "byte_identical": false
+        },
+        "reg_raw.chr1.HFF.10k.xor": {
+          "rows": 58612,
+          "columns": 28,
+          "out_of_tolerance_by_column": {},
+          "max_abs_difference_by_column": {
+            "logl": 1.021405182655144e-14,
+            "expected": 6.10178574333986e-13,
+            "p_val": 1.2101430968414206e-13,
+            "logShortCount": 1.0658141036401503e-14,
+            "logdist": 9.992007221626409e-16,
+            "logm": 1.0547118733938987e-15,
+            "loggc": 1.021405182655144e-14,
+            "expected2": 9.71800417914892e-11,
+            "ratio2": 1.559607998302681e-11,
+            "p_val_reg2": 1.6819989845373584e-11,
+            "p_bonferroni": 1.2391028576530516e-06
+          },
+          "ordered_rows_checked": true,
+          "byte_identical": false
+        }
+      },
+      "candidate_peak_tables": {
+        "source_adapter": {
+          "rows": 998,
+          "columns": 33,
+          "out_of_tolerance_by_column": {},
+          "max_abs_difference_by_column": {
+            "expected": 1.9895196601282805e-13,
+            "p_val": 3.9898639947466563e-16,
+            "logm": 9.992007221626409e-16,
+            "logShortCount": 1.0658141036401503e-14,
+            "logl": 9.992007221626409e-16,
+            "logdist": 9.992007221626409e-16,
+            "loggc": 9.992007221626409e-15
+          },
+          "ordered_rows_checked": true,
+          "byte_identical": false
+        },
+        "native": {
+          "rows": 998,
+          "columns": 33,
+          "out_of_tolerance_by_column": {},
+          "max_abs_difference_by_column": {
+            "expected": 1.9895196601282805e-13,
+            "p_val": 3.9898639947466563e-16,
+            "NegLog10P": 3.637978807091713e-12,
+            "logm": 9.992007221626409e-16,
+            "logShortCount": 1.0658141036401503e-14,
+            "logl": 9.992007221626409e-16,
+            "logdist": 9.992007221626409e-16,
+            "loggc": 9.992007221626409e-15
+          },
+          "ordered_rows_checked": true,
+          "byte_identical": false
+        }
+      },
+      "adjacent_1Mb_chr21_replay": {
+        "packaged": {
+          "rows": 852,
+          "columns": 14,
+          "out_of_tolerance_by_column": {},
+          "max_abs_difference_by_column": {},
+          "ordered_rows_checked": true,
+          "byte_identical": true
+        },
+        "native_call": {
+          "rows": 852,
+          "columns": 14,
+          "out_of_tolerance_by_column": {},
+          "max_abs_difference_by_column": {
+            "fdr": 0,
+            "ClusterNegLog10P": 3.637978807091713e-12
+          },
+          "ordered_rows_checked": true,
+          "byte_identical": false
+        },
+        "native_format": {
+          "rows": 852,
+          "columns": 14,
+          "out_of_tolerance_by_column": {},
+          "max_abs_difference_by_column": {
+            "fdr": 0,
+            "ClusterNegLog10P": 3.637978807091713e-12
+          },
+          "ordered_rows_checked": true,
+          "byte_identical": false
+        }
+      },
+      "command_exits": {
+        "direct-prepare": 0,
+        "native-prepare": 0,
+        "packaged-prepare": 0,
+        "direct-fit": 0,
+        "packaged-fit": 0,
+        "direct-format": 0,
+        "native-call": 0,
+        "native-format": 0
+      },
+      "published_chr21_loop_coordinates": 290,
+      "independent_chr21_loop_coordinates": 852,
+      "exactly_shared_coordinates": 283,
+      "only_in_publication": 7,
+      "only_in_reanalysis": 569,
+      "range": 1000000,
+      "bin_size": 10000,
+      "chromosome": "chr21",
+      "staged_as": "chr1",
+      "scope": "One full chromosome, public 4DN five-prime contacts and independent ENCODE HFFc6 H3K4me3 anchors. One-base long ends and short contact spans approximate missing FEATHER alignment spans. Regression and post-fit multiplicity and clustering run in this chromosome-only context."
+    },
+    "source_range": {
+      "chromosome": "chr21",
+      "all_source_index_lines": 134810172,
+      "complete_chromosome_pairs": 1328383,
+      "first_virtual_offset": 93409605328091,
+      "end_virtual_offset": 95037926655899,
+      "source_range_start": 1425317464,
+      "source_range_end": 1450178708,
+      "bytes": 24861245,
+      "sha256": "edcfe99d20f604fd9854cd5fb1e8213bb34a1e9c1db2f43064a31c3e37e6b2ca",
+      "separation_counts": {
+        "long_ge_1kb": 1140696,
+        "short_lt_1kb": 187687
+      }
+    },
+    "source_MAPS_version_reported": false,
+    "historical_study_refit": false
+  },
+  "P046": {
+    "backend": "Public Arima v2.0 browser output plus authors' universal anchor BigBed",
+    "original_anchor_peaks": 24167,
+    "original_anchor_2kb_bins": 47412,
+    "paper_anchor_peaks": 24167,
+    "paper_anchor_2kb_bins": 47412,
+    "published_arcs": {
+      "vRG": {
+        "browser_records": 272778,
+        "reciprocal_arc_pairs": 136389,
+        "paper_loops": 136389,
+        "difference_from_paper_count": 0,
+        "interaction_sets": {
+          "AND": 31303,
+          "XOR": 105086
+        },
+        "XOR_fraction": 0.7704873560184472,
+        "mean_separation_bp": 227671.9383527997,
+        "score_formula": "negative natural logarithm of FDR",
+        "smallest_fdr_score": 4.60526330595299,
+        "scores_consistent_with_fdr_below_0_01": 136389,
+        "finite_scores": 136384
+      },
+      "oRG": {
+        "browser_records": 288178,
+        "reciprocal_arc_pairs": 144089,
+        "paper_loops": 144089,
+        "difference_from_paper_count": 0,
+        "interaction_sets": {
+          "AND": 31909,
+          "XOR": 112180
+        },
+        "XOR_fraction": 0.7785465927308816,
+        "mean_separation_bp": 215893.60742318982,
+        "score_formula": "negative natural logarithm of FDR",
+        "smallest_fdr_score": 4.60520767373958,
+        "scores_consistent_with_fdr_below_0_01": 144089,
+        "finite_scores": 144080
+      },
+      "OPC": {
+        "browser_records": 280594,
+        "reciprocal_arc_pairs": 140297,
+        "paper_loops": 140297,
+        "difference_from_paper_count": 0,
+        "interaction_sets": {
+          "AND": 32037,
+          "XOR": 108260
+        },
+        "XOR_fraction": 0.7716487166511045,
+        "mean_separation_bp": 232755.89641973813,
+        "score_formula": "negative natural logarithm of FDR",
+        "smallest_fdr_score": 4.60519565083406,
+        "scores_consistent_with_fdr_below_0_01": 140297,
+        "finite_scores": 140292
+      },
+      "MG": {
+        "browser_records": 270246,
+        "reciprocal_arc_pairs": 135123,
+        "paper_loops": 135123,
+        "difference_from_paper_count": 0,
+        "interaction_sets": {
+          "AND": 32073,
+          "XOR": 103050
+        },
+        "XOR_fraction": 0.7626384849359472,
+        "mean_separation_bp": 188503.73363528046,
+        "score_formula": "negative natural logarithm of FDR",
+        "smallest_fdr_score": 4.60523509782688,
+        "scores_consistent_with_fdr_below_0_01": 135123,
+        "finite_scores": 135119
+      }
+    },
+    "all_four_published_counts_equal": true,
+    "author_settings": {
+      "bin_size": 2000,
+      "range_bp": 2000000,
+      "negative_log10_fdr": 2,
+      "filter_file": "None",
+      "mapq": 30,
+      "short_distance_cutoff": 1000,
+      "model": "pospoisson",
+      "replicate_sex_chromosomes": "NA",
+      "merged_vRG_sex_chromosomes": "X",
+      "original_source_version": "Arima-MAPS_v2.0.sh",
+      "exact_historical_checkout_known": false,
+      "exact_five_invocations_match_official_wrapper": true,
+      "hu_ijuric_active_regression_lines_identical": true,
+      "unfetched_covariates": "The author wrapper points to hg38_F_GC_M_arima_2Kb_el.txt. The official HuMingLab Arima tree supplies 5, 10, 25 and 40 kb for hg38."
+    },
+    "original_output_access": {
+      "processed_nemo_manifest_available": true,
+      "processed_original_fields_anonymous_http": 403,
+      "all_four_public_browser_tracks_available": true,
+      "historical_complete_refit": false
+    },
+    "reported_interaction_counts": {
+      "vRG": 136389,
+      "oRG": 144089,
+      "OPC": 140297,
+      "MG": 135123
+    }
+  }
+}

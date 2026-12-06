@@ -1,0 +1,46 @@
+# MAPS in the two chromatin-interaction studies
+
+Two of the 250 archived papers used the Juric et al. MAPS caller on human H3K4me3 PLAC-seq. Both cite the original method. The 4D Nucleome study used 10-kb bins. The developing-cortex study used 2-kb bins and a 2-Mb range. Read these scopes separately from the published multi-platform union and processed browser outputs. [Article audit](SOURCE-ROLES.json) · [Numerical comparison](STUDY-COMPARISON.json) · [Commands](WORKFLOW.md)
+
+## P003 · 4D Nucleome loop calls
+
+The authors used MAPS defaults to call 10-kb loops in H1-hESC and HFFc6. Their separate ChiaSig–Peakachu analysis called 5-kb loops. The public source contains 32,302 H1-hESC and 22,855 HFFc6 MAPS coordinate pairs. These six-column files retain both anchors. They omit read counts, expected counts, fit coefficients and adjusted probabilities. The paper specifies no historical MAPS commit. [Methods](https://doi.org/10.1038/s41586-025-09890-3) · [Deposited analysis code](https://doi.org/10.5281/zenodo.17456776) · [Original input files](https://github.com/XiaoTaoWang/4DN-joint-analysis/tree/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions)
+
+The authors’ union script accepts 19 component files per cell line. The replay used the original H1 configuration and the HFFc6 configuration provided inside the same file. It matched all **141,365 H1-hESC and 146,140 HFFc6** independently released 4DN union records, including both anchor intervals, platform labels and multiplicities. Of these, 62,135 and 49,597, respectively, carry H3K4me3-PLACSeq support. That label includes evidence from both PLAC-seq calling methods. [Union code](https://github.com/XiaoTaoWang/4DN-joint-analysis/blob/673397e05f3fbd9e5d70d3bbb80b9de430681d1f/benchmark-of-loop-detection/Combine-loop-predictions/calculate-union-loops.py) · [H1 release](https://data.4dnucleome.org/files-processed/4DNFIX6VZKOA/) · [HFFc6 release](https://data.4dnucleome.org/files-processed/4DNFI32J1C6W/)
+
+**Independent HFFc6 chromosome 21 fit.** The original Pairix index located all 1,328,383 chr21–chr21 records in a 24,861,245-byte range of the public 2.59-GB combined pairs file. Both original library replicates used MboI. The control used the hg38 MboI 10-kb feature table and 1,196 peaks on this chromosome from the ENCODE-preferred, two-replicate HFFc6 H3K4me3 file. It used 187,687 contacts shorter than 1 kb and 1,140,696 longer contacts. The original mapped-pair format supplies aligned 5′ positions. The reconstruction represents long read ends by one base and represents each short contact by the span between these positions. Historical FEATHER alignment spans and the authors’ exact anchor input were unavailable. [4DN experiment](https://data.4dnucleome.org/experiment-set-replicates/4DNESIF5UIQE/) · [Indexed pairs](https://data.4dnucleome.org/files-processed/4DNFI5NBOQL6/) · [ENCODE anchors](https://www.encodeproject.org/files/ENCFF546HBF/) · [MboI features](https://github.com/HuMingLab/MAPS/blob/0dfac91b74f465f49b130ef3007de1857d62ba66/MAPS_data_files/hg38/genomic_features/F_GC_M_MboI_10Kb_el.GRCh38.txt)
+
+The driver retains all positions and reversibly labels chr21 as chr1 for the upstream program’s contiguous autosome interface. It uses a 1-Mb testing range and fits the original positive-Poisson model. Multiple-testing adjustments and the cluster-classification knee use this chromosome’s data. Native and original software agree on all 74,808 prepared rows, all 73,665 fitted rows, all 998 candidates, and all **852** returned 14-field interaction records within the declared field tolerances. The genuine published chr21 input contains 290 unique MAPS loop coordinates. The independent fit recovers **283**, with seven present only in the publication and 569 present only in the independent fit. Original FEATHER data, study-specific anchor inputs and the full study-wide calling context would be needed for an exact historical refit. [Study comparison](STUDY-COMPARISON.json) · [Field tolerances](../../../tools/literature/maps/original_compare.py)
+
+## P046 · Developing human cortex
+
+The authors used H3K4me3 PLAC-seq with four pooled populations. Their merged vRG and example biological-replicate scripts preserve the Arima-MAPS v2.0 settings of 2-kb bins, a 2-Mb range, FDR exponent 2, MAPQ 30, 1-kb short-contact cutoff, positive-Poisson regression, and no region filter. The merged vRG example includes chrX, whereas the example replicate excludes sex chromosomes. The paper reports approximately 60 million usable AND/XOR pairs per final cell type. It gives the MACS2 broad-peak settings and describes how peaks were merged across the cell types. Each wrapper invokes the same five preprocessing, regression, formatting and browser commands as the upstream Arima wrapper. The two examined upstream regression source files differ only in comments. The locally used source commit was unavailable. [Methods and Fig. 2a](https://doi.org/10.1038/s41586-026-10987-6) · [Authors’ scripts](https://github.com/enrach21/3D-Epigenome-of-Glial-Cell-Types-in-Developing-Human-Cortex-Scripts/tree/353b9a93ec420b20c7cf2e2f3949e36759a3af04/DataProcessing/PLAC-seq) · [Official Arima wrapper](https://github.com/HuMingLab/MAPS/blob/0dfac91b74f465f49b130ef3007de1857d62ba66/Arima_Genomics/Arima-MAPS_v2.0.sh)
+
+The public WashU files encode each interaction twice with consecutive IDs, opposite anchor order and an identical score. Matching those records recovers all **555,898** original loop coordinates. The independently supplied universal anchor BigBed contains the paper’s 24,167 intervals and covers all 47,412 reported 2-kb bins. Every loop meets an anchor at one or both ends. The 23 positive-infinite browser scores are preserved. The original browser converter stores `−ln(FDR)`, so each is consistent with a zero value in its numeric input. All reported FDR scores pass the 0.01 cutoff. [Author browser session](https://shen-ijones.s3.us-west-1.amazonaws.com/NH_Final_Brower/eg-session-w0V39y_qR-fedd6750-1956-11f0-b3b4-fffa1c45cca7.json) · [Arima browser conversion](https://github.com/HuMingLab/MAPS/blob/0dfac91b74f465f49b130ef3007de1857d62ba66/bin/utils/bedpe2tabix.R)
+
+| Cell type | Paper and recovered loops | Two anchors · AND | One anchor · XOR | Mean separation |
+| --- | ---: | ---: | ---: | ---: |
+| vRG | 136,389 | 31,303 | 105,086 | 227,672 bp |
+| oRG | 144,089 | 31,909 | 112,180 | 215,894 bp |
+| OPC | 140,297 | 32,037 | 108,260 | 232,756 bp |
+| MG | 135,123 | 32,073 | 103,050 | 188,504 bp |
+
+**Historical refit skipped.** Raw reads require an approved NeMO request. Its processed-data manifest lists the four interaction tables and their annotated versions, but the tested anonymous Google Storage URL returned HTTP 403. The study’s wrapper names a 2-kb Arima feature table that the inspected public release does not include. The full refit requires authorized original inputs, the matching 2-kb feature table and original sampling details. The public browser validation recovers coordinates and score evidence. Read count, expected count, cluster and summit fields require the original caller output. [NeMO access and processed datasets](https://assets.nemoarchive.org/dat-poyuhj7) · [NeMO access procedure](https://nemoarchive.org/resources/accessing-controlled-access-data) · [Official feature-table inventory](https://github.com/HuMingLab/MAPS/tree/0dfac91b74f465f49b130ef3007de1857d62ba66/Arima_Genomics/genomic_features)
+
+## Reproduce the comparisons
+
+Restore the original study input objects by the exact generations in the study reference manifest. Each restore command names the destination file. Check the documented byte size and SHA-256. The 4DN Pairix block is an exact HTTP range of the original public pairs file. Its parent accession and original Range header are recorded. Downloading the whole contact file is optional. The separate software manifest restores the pinned upstream MAPS scripts. Keep newly computed contact tables in a private study directory. [Study references](STUDY-REFERENCES.json) · [Original software](REFERENCES.json)
+
+The helpers below use the restored source filenames. Set `$PYTHON` to the original-compatible Python environment and `$RSCRIPT` to an Rscript with VGAM, MASS and data.table. The glial check additionally uses pyBigWig. Use new output paths for each replay. The archive includes the public compressed chromosome slice. To recreate it directly from 4DN, run `study_pairs.py` in a fresh source directory with the restored `P003-HFF.px2` and the parent pairs URL. Supply the resulting private `chr21.pairs.gz` to `study_chr21.py`. [Study helpers](../../../tools/literature/maps)
+
+```sh
+HELPERS=tools/literature/maps
+"$PYTHON" "$HELPERS/study_pairs.py" --restored-block --index "$REFS/P003-HFF.px2" \
+  --sources "$REFS" --output "$STUDY/chr21.pairs.gz" --receipt "$STUDY/P003-chr21-range.json"
+"$PYTHON" "$HELPERS/study_union.py" --sources "$REFS" --work "$SCRATCH/union" \
+  --out "$STUDY/unions" --python "$PYTHON"
+"$PYTHON" "$HELPERS/study_glia.py" --sources "$REFS" --out "$STUDY/glia.json"
+"$PYTHON" "$HELPERS/study_chr21.py" --pairs "$STUDY/chr21.pairs.gz" --sources "$REFS" \
+  --original "$MAPS_SRC/bin/MAPS" --jar "$JAR" --python "$PYTHON" --rscript "$RSCRIPT" \
+  --out "$STUDY/chr21-replay"
+```
