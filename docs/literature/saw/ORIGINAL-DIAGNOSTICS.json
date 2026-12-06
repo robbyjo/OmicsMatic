@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "jar_sha256": "9a21e1bab94db2f140bf03726b07c04118a0986281430108729808a02314c72d",
+  "registry": {
+    "07.0.0": {
+      "http": 404,
+      "registry_errors": [
+        "MANIFEST_UNKNOWN"
+      ]
+    },
+    "07.0.1": {
+      "http": 200,
+      "manifest_digest": "sha256:35f7f6ce297763bc82a2422efdc06085a3fbc5b21a4fe8aac01cd5b877ccbddf"
+    }
+  },
+  "cases": {
+    "unavailable-historic": {
+      "exit": 3,
+      "diagnostic_phrases": [
+        "7.0.0",
+        "7.0.1"
+      ],
+      "scientific_outputs": []
+    },
+    "unavailable-runtime": {
+      "exit": 3,
+      "diagnostic_phrases": [],
+      "scientific_outputs": []
+    },
+    "native-512-correction-failure": {
+      "exit": 2,
+      "diagnostic_phrases": [
+        "n_jobs == 0",
+        "--adjust false"
+      ],
+      "scientific_outputs": []
+    },
+    "unadjusted-recovery": {
+      "exit": 0,
+      "diagnostic_phrases": [
+        "Unadjusted"
+      ],
+      "scientific_outputs": [
+        "cellbin.gef"
+      ]
+    }
+  }
+}
