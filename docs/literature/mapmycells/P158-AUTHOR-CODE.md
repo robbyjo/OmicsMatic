@@ -1,6 +1,6 @@
 # P158 author code for atlas annotation
 
-The authors archived the RNA and chromatin-accessibility analysis scripts used for this study in release v1.1.1. Both scripts name the Allen 10x Whole Mouse Brain taxonomy CCN20230722 and the hierarchical mapper in their hosted output filenames. The filenames also record when the hosted results were produced. The release supplies scripts and identifies its intermediate files by name. The hosted mapper build, marker revision, seed and original result CSV files are absent from this archive. [Archived code release](https://doi.org/10.5281/zenodo.16834060) · [Original article](https://doi.org/10.1038/s41588-025-02368-y)
+The authors archived the RNA and chromatin-accessibility analysis scripts used for this study in release v1.1.1. Both scripts name the Allen 10x Whole Mouse Brain taxonomy CCN20230722 and the hierarchical mapper in their hosted output filenames. The filenames also record when the hosted results were produced. The release supplies scripts and identifies its intermediate files by name. The hosted mapper build, marker revision, seed and original result CSV files are absent from this archive. [Archived code release](https://doi.org/10.5281/zenodo.16834060) · [Exact source generation and restore command](P158-AUTHOR-REFERENCES.json) · [Original article](https://doi.org/10.1038/s41588-025-02368-y)
 
 | Assay | What the authors submitted | Available comparison |
 | --- | --- | --- |
