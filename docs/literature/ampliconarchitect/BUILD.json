@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "tested_implementation_commit": "5c89211880aacee854087b99c796f50c303575c7",
+  "jar_sha256": "733cb28ed378d6201afba43ba35b6961b9f57c161462042d049e34ea8bbea654",
+  "jar_bytes": 250950416,
+  "verified_packaged_entries": {
+    "org/jlinalg/cli/AmpliconArchitectCli.class": "38c522cdc06d9d7fc3731bb439fe7d90ff055902c0398d6719bd3fc4d504db78",
+    "org/jlinalg/cli/AmpliconArchitectNative$Edge.class": "f18710c2c1e3c19ee5dd845d3617c821827f270316e8aa414db4fee4089b2531",
+    "org/jlinalg/cli/AmpliconArchitectNative$Graph.class": "3143bd27aac9089e4541a00eb948db43295e65b0ab0d501d0d194b834aaf9e9a",
+    "org/jlinalg/cli/AmpliconArchitectNative$Vertex.class": "f020e10bd1504382d1b0cca41f57501bff5f463803f1687d6da3cab42c5bafd9",
+    "org/jlinalg/cli/AmpliconArchitectNative.class": "daa3c53aaa8dde21751d134ec3515126ff5ee70a853b61eb9c3e4f060993a734",
+    "org/jlinalg/cli/AmpliconArchitectNativeOverlap$Chrom.class": "aa778a0f6f90b7c8dcc560f24289143f3aeff9a4d99e6742486b2f35091e04f3",
+    "org/jlinalg/cli/AmpliconArchitectNativeOverlap.class": "eeb43792d3368401b4053ff63b36d044415d3a796e9d2503c466ed0ed41a9de4",
+    "org/jlinalg/cli/AmpliconArchitectNativeWalks$Region.class": "ca9558307041db2a24130c1192a28334aaa497cc347a2b54fd647ae1daf4f2df",
+    "org/jlinalg/cli/AmpliconArchitectNativeWalks$Step.class": "ee7bdf346344a860f722cbf5c4174d8cb5e87bc8148c4509c0d39e05d79ec183",
+    "org/jlinalg/cli/AmpliconArchitectNativeWalks$Walk.class": "e11ed727878b6d1aa12256692c618b37c604fc1a52dcfc24fded01a8b4e2fdd0",
+    "org/jlinalg/cli/AmpliconArchitectNativeWalks.class": "65385d0638410ec106054acb7415b729db03a5c294e3839092f5d9ebf50a1096",
+    "org/jlinalg/cli/AmpliconArchitectOriginal.class": "a44b0328d43725c9d79cdaf63e95a1269de73c65cd1bc1900b10a9935c4c951d",
+    "org/jlinalg/cli/AmpliconFlow.class": "a63626837859569e42a605537b4ba9525c661ac72a81b697e4078fba360f2b4b",
+    "org/jlinalg/cli/AmpliconFlowFit.class": "3082547cdb8b8865f6beb8e3ccbc6256904e53ca36f2dd2182a013b43bba8014",
+    "org/jlinalg/cli/AmpliconStudy$Endpoint.class": "32c39529168e29a8e84afdf7dc4cc704eccec538824b9dff960c02598a6ddc0e",
+    "org/jlinalg/cli/AmpliconStudy.class": "e47eed59980040f1e0a4c6538ffa86f1d6b193d746490b00c33e107ca77abfdd",
+    "org/jlinalg/cli/JLinAlgCli.class": "ab3e01dcab21b6b34095639c3d31443efaed813a7245603d11133f2ed97b89d0",
+    "org/jlinalg/ampliconarchitect/original.py": "92515dcf7d3d65f95071892feed4cac613e407aa9d4a761394015c71d570ca2b",
+    "org/jlinalg/ampliconarchitect/release.json": "5b53ff235a28cb589d3adb51602f96994ca6484940757d49d9509d63c1eb2764",
+    "org/jlinalg/ampliconarchitect/release12.json": "7ddd3d2e294680ceb7f07f73e296493bc869f98c40a0a0357a4831378f67b827"
+  },
+  "unit_and_regression_test_counts": {
+    "org.jlinalg.cli.AmpliconArchitectNativeTest": 4,
+    "org.jlinalg.cli.AmpliconArchitectWorkflowTest": 6
+  },
+  "windows_packaged_checks": [
+    "Top-level dispatcher and help for native and original commands",
+    "Independent balanced one-segment estimate exactly 5.0 on both edges",
+    "Existing output is protected on retries",
+    "Missing original distribution yields SKIP3 and no estimate",
+    "Manufactured 20-segment model: 79 edges, one zero optimum, maximum absolute error 3.34e-6",
+    "Manufactured 120-segment model: 479 edges, three zero optima, maximum absolute error 3.10e-6"
+  ],
+  "rebuild": "gradlew test --tests org.jlinalg.cli.AmpliconArchitect*Test executableJar",
+  "jdk": "Temurin 21.0.4",
+  "gradle": "9.7.1",
+  "hosted_actions_used": false
+}
