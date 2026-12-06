@@ -1,0 +1,192 @@
+{
+  "status": "PASS",
+  "mode": "cortex",
+  "producer_sha256": "120da07538e96ab69a1e761a7ad9d26940b9220a986779901ff36276cb263357",
+  "producer_bytes": 250425294,
+  "comparisons": {
+    "extract": {
+      "features": 546206,
+      "cells": 256,
+      "stored": 4739212,
+      "zeros": 0,
+      "all_spatial_and_cell_identifiers_equal": true,
+      "all_sparse_coordinates_and_values_equal": true
+    },
+    "binarize": {
+      "features": 407210,
+      "cells": 256,
+      "stored": 3140376,
+      "zeros": 446,
+      "all_spatial_and_cell_identifiers_equal": true,
+      "all_sparse_coordinates_and_values_equal": true
+    },
+    "original_filter": {
+      "raw": 546206.0,
+      "blacklisted": 103.0,
+      "before_coverage": 545183.0,
+      "retained": 407210.0,
+      "cells": 256.0,
+      "nonzero": 3139930.0,
+      "stored": 3140376.0,
+      "cutoff": 1.65321251377534
+    },
+    "jaccard-full": {
+      "query": 256,
+      "reference": 256,
+      "coverage": {
+        "values": 512,
+        "max_abs": 3.885780586188048e-16,
+        "finite": 512,
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      "similarity": {
+        "values": 65536,
+        "max_abs": 5.273559366969494e-16,
+        "finite": 65536,
+        "atol": 1e-10,
+        "rtol": 1e-10
+      }
+    },
+    "jaccard-rectangular": {
+      "query": 64,
+      "reference": 128,
+      "coverage": {
+        "values": 192,
+        "max_abs": 3.885780586188048e-16,
+        "finite": 192,
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      "similarity": {
+        "values": 8192,
+        "max_abs": 5.134781488891349e-16,
+        "finite": 8192,
+        "atol": 1e-10,
+        "rtol": 1e-10
+      }
+    },
+    "diffusion-full": {
+      "diffusion": {
+        "values": 2048,
+        "max_abs": 8.470329472543003e-17,
+        "finite": 2048,
+        "atol": 1e-07,
+        "rtol": 1e-07
+      },
+      "signs": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "eigenvalues": {
+        "values": 8,
+        "max_abs": 0.0,
+        "finite": 8,
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      "regression": {
+        "values": 3,
+        "max_abs": 0.0,
+        "finite": 3,
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      "knn_weights": {
+        "values": 2560,
+        "max_abs": 0.0,
+        "finite": 2560,
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      "knn_all_edges_equal": true,
+      "umap_coordinates": {
+        "values": 512,
+        "max_abs": 0.0,
+        "finite": 512,
+        "atol": 1e-06,
+        "rtol": 1e-06
+      },
+      "umap_pair_distances": {
+        "values": 32640,
+        "max_abs": 0.0,
+        "finite": 32640,
+        "atol": 1e-06,
+        "rtol": 1e-06
+      }
+    },
+    "diffusion-extension": {
+      "diffusion": {
+        "values": 2048,
+        "max_abs": 9.74020126706665e-17,
+        "finite": 2048,
+        "atol": 1e-07,
+        "rtol": 1e-07
+      },
+      "signs": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "eigenvalues": {
+        "values": 8,
+        "max_abs": 0.0,
+        "finite": 8,
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      "regression": {
+        "values": 3,
+        "max_abs": 0.0,
+        "finite": 3,
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      "knn_weights": {
+        "values": 2560,
+        "max_abs": 0.0,
+        "finite": 2560,
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      "knn_all_edges_equal": true,
+      "umap_coordinates": {
+        "values": 512,
+        "max_abs": 0.0,
+        "finite": 512,
+        "atol": 1e-06,
+        "rtol": 1e-06
+      },
+      "umap_pair_distances": {
+        "values": 32640,
+        "max_abs": 0.0,
+        "finite": 32640,
+        "atol": 1e-06,
+        "rtol": 1e-06
+      }
+    },
+    "source": {
+      "cells_QC_pass": 4100,
+      "cells_tested": 256,
+      "fragment_rows": 5917108,
+      "fragments_after_snap_pre": 5903276,
+      "bins": 546206,
+      "stored_bmat": 4739212,
+      "release": "Cell Ranger ATAC 1.1.0",
+      "selection": "First QC-passing source rows; all autosomal and nonautosomal fragments for each included barcode",
+      "snap_pre_max_fragment_length": 1000,
+      "bin_size": 5000
+    }
+  }
+}
