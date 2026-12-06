@@ -552,6 +552,26 @@
       },
       "calls": {}
     },
+    "AggregatedBamQC": {
+      "fields": {
+        "base_recalibrated_bam": "File",
+        "base_recalibrated_bam_index": "File",
+        "base_name": "String",
+        "sample_name": "String",
+        "recalibrated_bam_base_name": "String",
+        "haplotype_database_file": "File",
+        "references": "DNASeqSingleSampleReferences",
+        "papi_settings": "PapiSettings",
+        "fingerprint_genotypes_file": "File?",
+        "fingerprint_genotypes_index": "File?"
+      },
+      "calls": {
+        "CollectReadgroupBamQualityMetrics": "CollectReadgroupBamQualityMetrics",
+        "CollectAggregationMetrics": "CollectAggregationMetrics",
+        "CheckFingerprint": "CheckFingerprint",
+        "CalculateReadGroupChecksum": "CalculateReadGroupChecksum"
+      }
+    },
     "SamToFastqAndBwaMemAndMba": {
       "fields": {
         "input_bam": "File",

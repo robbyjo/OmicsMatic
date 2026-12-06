@@ -56,6 +56,17 @@ class WarpExomeCliTest {
         assertThrows(IOException.class, () -> WarpExomeData.inputs(source,input,hashes,new ArrayList<>()));
     }
 
+    @Test void stockD5327QualityMetricOverridesResolveThroughBothReleasedSubworkflows() throws Exception {
+        String base = "ExomeGermlineSingleSample.AggregatedBamQC.";
+        for (String version : List.of("3.0.0", "3.0.4")) {
+            var root = source(version, "exome");
+            for (String call : List.of("CollectReadgroupBamQualityMetrics", "CollectAggregationMetrics")) {
+                assertEquals("Boolean",root.inputType((base+call+".collect_gc_bias_metrics").split("\\.")));
+            }
+            assertEquals("File?",root.inputType((base+"fingerprint_genotypes_file").split("\\.")));
+        }
+    }
+
     @Test void scatterFilesWithIdenticalNamesSurviveWorkDirectoryCleanup() throws Exception {
         var source = source("3.0.0","scatter");
         Path work = Files.createDirectory(dir.resolve("work"));

@@ -32,13 +32,18 @@ def declarations(section):
     return records
 
 
+def section(block, name):
+    # Released AggregatedBamQC starts its input block in column one.
+    match = re.search(r"(?ms)^[ \t]*" + name + r"[ \t]*\{[ \t]*\r?\n(.*?)^[ \t]*\}[ \t]*(?:#[^\n]*)?$", block)
+    if not match:
+        raise ValueError(f"Missing {name} block in {block.split()[0]}")
+    return declarations(match[1])
+
+
 def contract(source, symbol):
     body = re.split(r"(?m)^(?:workflow|task)\s+", source)
     block, = [b for b in body if b.startswith(symbol + " {")]
-    def section(name):
-        m = re.search(r"(?m)^\s{2}" + name + r" \{\s*\n(.*?)^\s{2}\}", block, re.S | re.M)
-        return declarations(m[1])
-    return section("input"), section("output")
+    return section(block, "input"), section(block, "output")
 
 
 def types(d):
@@ -84,18 +89,16 @@ def generate(v):
         blocks = re.split(r"(?m)^(?:workflow|task)\s+", s)[1:]
         for body in blocks:
             symbol = body.split()[0]
-            inputs = re.search(r"(?ms)^  input \{\s*\n(.*?)^  \}", body)
-            if not inputs:
-                continue
-            fields = {}
-            for line in inputs[1].splitlines():
-                m = DECL.fullmatch(line.split("#", 1)[0].strip())
-                if m: fields[m[2]] = m[1]
+            fields = types(section(body, "input"))
             nested = {}
             for called, alias in re.findall(r"(?m)^\s*call\s+([\w.]+)(?:\s+as\s+(\w+))?", body):
                 child = called.split(".")[-1]
                 nested[alias or child] = child
             calls[symbol] = dict(fields=fields, calls=nested)
+    for parent, symbol in calls.items():
+        missing = set(symbol["calls"].values()) - calls.keys()
+        if missing:
+            raise ValueError(f"Unresolved calls under {parent}: {sorted(missing)}")
     products[f"{v}/contracts.json"] = json.dumps({"entries": entries, "structs": structs, "calls": calls}, indent=2) + "\n"
     return products
 
