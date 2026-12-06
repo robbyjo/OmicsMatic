@@ -1,0 +1,1439 @@
+{
+  "status": "PASS",
+  "jar_sha256": "9f543bc7416fbd45734f05e25a1fc491fc24d607f2cb552acbbe7300dcc97e0c",
+  "source_commit": "d4a00285c787f9ddd558cf2145a53eb7ed99a38e",
+  "image_manifest_sha256": "35f7f6ce297763bc82a2422efdc06085a3fbc5b21a4fe8aac01cd5b877ccbddf",
+  "cases": {
+    "map": {
+      "status": "PASS",
+      "case": "map",
+      "operation": "map-count-original",
+      "jar_sha256": "4bd4bd2df7544251c127ae4e52ecea14bd3949a0c185131ec3e2e39f5cc1fdd6",
+      "direct_exit": 0,
+      "packaged_exit": 0,
+      "image_manifest_sha256": "35f7f6ce297763bc82a2422efdc06085a3fbc5b21a4fe8aac01cd5b877ccbddf",
+      "original_stages": {
+        "CIDCount": {
+          "program": "CIDCount",
+          "argv": [
+            "-i",
+            "C02533C1.barcodeToPos.h5",
+            "-s",
+            "mouse",
+            "-g",
+            "3"
+          ],
+          "exit": 0,
+          "required_outputs": [
+            "CIDCount.txt"
+          ]
+        },
+        "mapping": {
+          "program": "mapping",
+          "argv": [
+            "--outSAMattributes",
+            "spatial",
+            "--outSAMtype",
+            "BAM",
+            "SortedByCoordinate",
+            "--genomeDir",
+            "index",
+            "--runThreadN",
+            "8",
+            "--outFileNamePrefix",
+            "lane.",
+            "--sysShell",
+            "/bin/bash",
+            "--stParaFile",
+            "lane.bcPara",
+            "--readNameSeparator",
+            "\"",
+            "\"",
+            "--limitBAMsortRAM",
+            "63168332971",
+            "--limitOutSJcollapsed",
+            "10000000",
+            "--limitIObufferSize=280000000",
+            "--outBAMsortingBinsN",
+            "50",
+            "--outSAMmultNmax",
+            "1"
+          ],
+          "exit": 0,
+          "required_outputs": [
+            "lane.Aligned.sortedByCoord.out.bam",
+            "lane.Log.final.out",
+            "lane.CIDMap.stat",
+            "barcode-reads-counts.tsv"
+          ]
+        },
+        "count": {
+          "program": "count",
+          "argv": [
+            "-i",
+            "lane.Aligned.sortedByCoord.out.bam",
+            "-o",
+            "annotated.bam",
+            "-a",
+            "annotation.gtf",
+            "-s",
+            "count-summary.tsv",
+            "-e",
+            "raw.gef",
+            "--sat_file",
+            "saturation.tsv",
+            "--umi_on",
+            "--umi_len",
+            "10",
+            "--save_lq",
+            "--save_dup",
+            "--sn",
+            "C02533C1",
+            "-c",
+            "8"
+          ],
+          "exit": 0,
+          "required_outputs": [
+            "annotated.bam",
+            "count-summary.tsv",
+            "raw.gef",
+            "saturation.tsv"
+          ]
+        },
+        "inspect-raw.gef": {
+          "program": "h5dump",
+          "argv": [
+            "-n",
+            "raw.gef"
+          ],
+          "exit": 0,
+          "required_outputs": []
+        }
+      },
+      "warnings": [],
+      "products": {
+        "annotated.bam": {
+          "kind": "bam",
+          "direct_sha256": "f6d67b563e7769c591dc06db60e46788d9b7075791c1d4e5ca5e98071c5d2a5d",
+          "packaged_sha256": "2fa2809e984992bd28b54f834988d874f6204f3f1705e06168c0980d9d45edaa",
+          "records": 138690,
+          "all_alignment_fields_and_tags_equal": true,
+          "dictionary_equal": true,
+          "header_checks": "All except @PG. Two @CO bcSTAR invocation paths normalized; all scientific options compared."
+        },
+        "raw.gef": {
+          "kind": "hdf",
+          "direct_sha256": "9846241470e9d672ef85077bb346f554018a4cd9b30c6212e6ec3db8d346cbc2",
+          "packaged_sha256": "6fb3b26bb0a30c22fab87ef4f2bb390ed3daae0963c7296a98342c72ad9f8caa",
+          "all_keyed_dataset_values_equal": true,
+          "all_other_attributes_equal": true,
+          "attribute_exceptions": {},
+          "gene_bins": {
+            "geneExp/bin1/expression": {
+              "expression_records": 95403,
+              "genes": 10982,
+              "genes_with_reordered_records": 0,
+              "source_record_order_equal": true,
+              "all_keyed_counts_and_exons_equal": true
+            }
+          },
+          "datasets": {
+            "geneExp/bin1/exon": [
+              95403
+            ],
+            "geneExp/bin1/expression": [
+              95403
+            ],
+            "geneExp/bin1/gene": [
+              10982
+            ]
+          }
+        },
+        "count-summary.tsv": {
+          "kind": "table",
+          "direct_sha256": "1e686047775738ba2aa0e99a11eb9b5ce57e372989253516c1844bbdf08f0274",
+          "packaged_sha256": "1e686047775738ba2aa0e99a11eb9b5ce57e372989253516c1844bbdf08f0274",
+          "rows": 7,
+          "all_rows_equal_including_multiplicity": true
+        },
+        "saturation.tsv": {
+          "kind": "table",
+          "direct_sha256": "1bb20edb97355faa638ae2eab0f05ec2d37c928013b43c1a69a60e1b2a8ac73d",
+          "packaged_sha256": "1bb20edb97355faa638ae2eab0f05ec2d37c928013b43c1a69a60e1b2a8ac73d",
+          "rows": 96079,
+          "all_rows_equal_including_multiplicity": true
+        },
+        "mapped.bam": {
+          "kind": "bam",
+          "direct_sha256": "69b5137b91b51bda1880698dada63c84cf60786006099b215096b97ef5fe3782",
+          "packaged_sha256": "e8822f891953a1d7a48ada7d30f47ea9ce8219a8421c58f3bef9576c4aebaada",
+          "records": 138690,
+          "all_alignment_fields_and_tags_equal": true,
+          "dictionary_equal": true,
+          "header_checks": "All except @PG. Two @CO bcSTAR invocation paths normalized; all scientific options compared."
+        },
+        "barcode-reads-counts.tsv": {
+          "kind": "table",
+          "direct_sha256": "ec30619b5986db6f8857a3c205e96114a1660deb0d2f620cd862c1fb198034a7",
+          "packaged_sha256": "ec30619b5986db6f8857a3c205e96114a1660deb0d2f620cd862c1fb198034a7",
+          "rows": 160718,
+          "all_rows_equal_including_multiplicity": true
+        },
+        "mapping-summary.txt": {
+          "scientific_fields": 28,
+          "all_scientific_fields_equal": true,
+          "excluded_timing_fields": [
+            "Started job on",
+            "Started mapping on",
+            "Finished on",
+            "Mapping speed, Million of reads per hour"
+          ],
+          "total_input_reads": 146435
+        },
+        "cid-stats.txt": {
+          "kind": "table",
+          "direct_sha256": "6f44047d2ad9d09bb4ed5ce2b3a4c8a2098d173a44f4063ba1ba05bcffb3ec1b",
+          "packaged_sha256": "6f44047d2ad9d09bb4ed5ce2b3a4c8a2098d173a44f4063ba1ba05bcffb3ec1b",
+          "rows": 27,
+          "all_rows_equal_including_multiplicity": true
+        },
+        "CIDCount.txt": {
+          "kind": "table",
+          "direct_sha256": "734c5aadf49a0fcb3b74b98c129440094f0ef70624c244040e4ac868570349e8",
+          "packaged_sha256": "734c5aadf49a0fcb3b74b98c129440094f0ef70624c244040e4ac868570349e8",
+          "rows": 2,
+          "all_rows_equal_including_multiplicity": true
+        }
+      }
+    },
+    "count": {
+      "status": "PASS",
+      "case": "count",
+      "operation": "count-original",
+      "jar_sha256": "9f543bc7416fbd45734f05e25a1fc491fc24d607f2cb552acbbe7300dcc97e0c",
+      "direct_exit": 0,
+      "packaged_exit": 0,
+      "image_manifest_sha256": "35f7f6ce297763bc82a2422efdc06085a3fbc5b21a4fe8aac01cd5b877ccbddf",
+      "original_stages": {
+        "count": {
+          "program": "count",
+          "argv": [
+            "-i",
+            "input.bam",
+            "-o",
+            "annotated.bam",
+            "-a",
+            "annotation.gtf",
+            "-s",
+            "count-summary.tsv",
+            "-e",
+            "raw.gef",
+            "--sat_file",
+            "saturation.tsv",
+            "--umi_on",
+            "--umi_len",
+            "10",
+            "--save_lq",
+            "--save_dup",
+            "--sn",
+            "C02533C1",
+            "-c",
+            "8"
+          ],
+          "exit": 0,
+          "required_outputs": [
+            "annotated.bam",
+            "count-summary.tsv",
+            "raw.gef",
+            "saturation.tsv"
+          ]
+        },
+        "inspect-raw.gef": {
+          "program": "h5dump",
+          "argv": [
+            "-n",
+            "raw.gef"
+          ],
+          "exit": 0,
+          "required_outputs": []
+        }
+      },
+      "warnings": [],
+      "products": {
+        "annotated.bam": {
+          "kind": "bam",
+          "direct_sha256": "f6d67b563e7769c591dc06db60e46788d9b7075791c1d4e5ca5e98071c5d2a5d",
+          "packaged_sha256": "f6d67b563e7769c591dc06db60e46788d9b7075791c1d4e5ca5e98071c5d2a5d",
+          "records": 138690,
+          "all_alignment_fields_and_tags_equal": true,
+          "dictionary_equal": true,
+          "header_checks": "All except @PG. Two @CO bcSTAR invocation paths normalized; all scientific options compared."
+        },
+        "raw.gef": {
+          "kind": "hdf",
+          "direct_sha256": "9846241470e9d672ef85077bb346f554018a4cd9b30c6212e6ec3db8d346cbc2",
+          "packaged_sha256": "0734dad542d9a5884dcddb8bc9e4d1d5b76121832842028e91e2be0e26c117be",
+          "all_keyed_dataset_values_equal": true,
+          "all_other_attributes_equal": true,
+          "attribute_exceptions": {},
+          "gene_bins": {
+            "geneExp/bin1/expression": {
+              "expression_records": 95403,
+              "genes": 10982,
+              "genes_with_reordered_records": 0,
+              "source_record_order_equal": true,
+              "all_keyed_counts_and_exons_equal": true
+            }
+          },
+          "datasets": {
+            "geneExp/bin1/exon": [
+              95403
+            ],
+            "geneExp/bin1/expression": [
+              95403
+            ],
+            "geneExp/bin1/gene": [
+              10982
+            ]
+          }
+        },
+        "count-summary.tsv": {
+          "kind": "table",
+          "direct_sha256": "1e686047775738ba2aa0e99a11eb9b5ce57e372989253516c1844bbdf08f0274",
+          "packaged_sha256": "1e686047775738ba2aa0e99a11eb9b5ce57e372989253516c1844bbdf08f0274",
+          "rows": 7,
+          "all_rows_equal_including_multiplicity": true
+        },
+        "saturation.tsv": {
+          "kind": "table",
+          "direct_sha256": "1bb20edb97355faa638ae2eab0f05ec2d37c928013b43c1a69a60e1b2a8ac73d",
+          "packaged_sha256": "1bb20edb97355faa638ae2eab0f05ec2d37c928013b43c1a69a60e1b2a8ac73d",
+          "rows": 96079,
+          "all_rows_equal_including_multiplicity": true
+        }
+      }
+    },
+    "bin": {
+      "status": "PASS",
+      "case": "bin",
+      "operation": "bin-original",
+      "jar_sha256": "4bd4bd2df7544251c127ae4e52ecea14bd3949a0c185131ec3e2e39f5cc1fdd6",
+      "direct_exit": 0,
+      "packaged_exit": 0,
+      "image_manifest_sha256": "35f7f6ce297763bc82a2422efdc06085a3fbc5b21a4fe8aac01cd5b877ccbddf",
+      "original_stages": {
+        "cellCut-bgef": {
+          "program": "cellCut",
+          "argv": [
+            "bgef",
+            "-i",
+            "input.gem",
+            "-o",
+            "bins.gef",
+            "-O",
+            "Transcriptomics",
+            "-b",
+            "1,20,50",
+            "-t",
+            "4"
+          ],
+          "exit": 0,
+          "required_outputs": [
+            "bins.gef"
+          ]
+        },
+        "inspect-bins.gef": {
+          "program": "h5dump",
+          "argv": [
+            "-n",
+            "bins.gef"
+          ],
+          "exit": 0,
+          "required_outputs": []
+        }
+      },
+      "warnings": [
+        "Original geftools can emit a subnormal gef_area for a GEM without an area measurement. Use a measured tissue area for area-based calculations. The original may reorder per-gene records; match molecule and exon counts by gene and coordinates."
+      ],
+      "products": {
+        "bins.gef": {
+          "kind": "hdf",
+          "direct_sha256": "1def6785af3720d33bb005286d165d0ca133001473e7229477644f889a070630",
+          "packaged_sha256": "040c71b931446b47990271d6a5761621dce40fec02fea4332ae9205516e09d7b",
+          "all_keyed_dataset_values_equal": true,
+          "all_other_attributes_equal": true,
+          "attribute_exceptions": {
+            "/gef_area": {
+              "direct": [
+                4.335056929235254e-41
+              ],
+              "packaged": [
+                4.0699312597849987e-41
+              ],
+              "reason": "Original GEM-to-GEF subnormal metadata"
+            }
+          },
+          "gene_bins": {
+            "geneExp/bin1/expression": {
+              "expression_records": 63311,
+              "genes": 9263,
+              "genes_with_reordered_records": 2,
+              "source_record_order_equal": false,
+              "all_keyed_counts_and_exons_equal": true
+            },
+            "geneExp/bin20/expression": {
+              "expression_records": 56967,
+              "genes": 9263,
+              "genes_with_reordered_records": 0,
+              "source_record_order_equal": true,
+              "all_keyed_counts_and_exons_equal": true
+            },
+            "geneExp/bin50/expression": {
+              "expression_records": 48485,
+              "genes": 9263,
+              "genes_with_reordered_records": 0,
+              "source_record_order_equal": true,
+              "all_keyed_counts_and_exons_equal": true
+            }
+          },
+          "datasets": {
+            "geneExp/bin1/exon": [
+              63311
+            ],
+            "geneExp/bin1/expression": [
+              63311
+            ],
+            "geneExp/bin1/gene": [
+              9263
+            ],
+            "geneExp/bin20/exon": [
+              56967
+            ],
+            "geneExp/bin20/expression": [
+              56967
+            ],
+            "geneExp/bin20/gene": [
+              9263
+            ],
+            "geneExp/bin50/exon": [
+              48485
+            ],
+            "geneExp/bin50/expression": [
+              48485
+            ],
+            "geneExp/bin50/gene": [
+              9263
+            ],
+            "stat/gene": [
+              9263
+            ],
+            "wholeExp/bin1": [
+              512,
+              512
+            ],
+            "wholeExp/bin20": [
+              26,
+              26
+            ],
+            "wholeExp/bin50": [
+              11,
+              11
+            ],
+            "wholeExpExon/bin1": [
+              512,
+              512
+            ],
+            "wholeExpExon/bin20": [
+              26,
+              26
+            ],
+            "wholeExpExon/bin50": [
+              11,
+              11
+            ]
+          }
+        }
+      }
+    },
+    "cells": {
+      "status": "PASS",
+      "case": "cells",
+      "operation": "cells-original",
+      "jar_sha256": "4bd4bd2df7544251c127ae4e52ecea14bd3949a0c185131ec3e2e39f5cc1fdd6",
+      "direct_exit": 0,
+      "packaged_exit": 0,
+      "image_manifest_sha256": "35f7f6ce297763bc82a2422efdc06085a3fbc5b21a4fe8aac01cd5b877ccbddf",
+      "original_stages": {
+        "cellCut-cgef": {
+          "program": "cellCut",
+          "argv": [
+            "cgef",
+            "-i",
+            "specimen.raw.gef",
+            "-m",
+            "specimen_mask.tif",
+            "-o",
+            "cellbin.gef"
+          ],
+          "exit": 0,
+          "required_outputs": [
+            "cellbin.gef"
+          ]
+        },
+        "inspect-cellbin.gef": {
+          "program": "h5dump",
+          "argv": [
+            "-n",
+            "cellbin.gef"
+          ],
+          "exit": 0,
+          "required_outputs": []
+        },
+        "cellCorrect": {
+          "program": "cellCorrect",
+          "argv": [
+            "-i",
+            "specimen.raw.gef",
+            "-m",
+            "specimen_mask.tif",
+            "-d",
+            "10",
+            "-o",
+            "correct"
+          ],
+          "exit": 0,
+          "required_outputs": []
+        },
+        "inspect-specimen.adjusted.cellbin.gef": {
+          "program": "h5dump",
+          "argv": [
+            "-n",
+            "correct/specimen.adjusted.cellbin.gef"
+          ],
+          "exit": 0,
+          "required_outputs": []
+        }
+      },
+      "warnings": [],
+      "products": {
+        "cellbin.gef": {
+          "kind": "hdf",
+          "direct_sha256": "962171b2a5d00ac9aa4a9861f1423851eb267dc2e0089988cabbffb16493ab21",
+          "packaged_sha256": "e76dab4a80738bfbc3cd8fdf8e3c7d0a5167435912dfb34c5a50fbfc853872cd",
+          "all_keyed_dataset_values_equal": true,
+          "all_other_attributes_equal": true,
+          "attribute_exceptions": {},
+          "gene_bins": {},
+          "datasets": {
+            "cellBin/blockIndex": [
+              257
+            ],
+            "cellBin/blockSize": [
+              4
+            ],
+            "cellBin/cell": [
+              542
+            ],
+            "cellBin/cellBorder": [
+              542,
+              32,
+              2
+            ],
+            "cellBin/cellExon": [
+              542
+            ],
+            "cellBin/cellExp": [
+              202325
+            ],
+            "cellBin/cellExpExon": [
+              202325
+            ],
+            "cellBin/cellTypeList": [
+              1
+            ],
+            "cellBin/gene": [
+              20536
+            ],
+            "cellBin/geneExon": [
+              20536
+            ],
+            "cellBin/geneExp": [
+              202325
+            ],
+            "cellBin/geneExpExon": [
+              202325
+            ]
+          }
+        },
+        "adjusted.cellbin.gef": {
+          "kind": "hdf",
+          "direct_sha256": "1048dfd72266f0d401c23725f5e0c3c2852cad69a9ea264e3d1254f6f9b222ab",
+          "packaged_sha256": "6ba282e33b5b655f099934ccc2021be38693ed0d43e64f214b6d792562cf6a22",
+          "all_keyed_dataset_values_equal": true,
+          "all_other_attributes_equal": true,
+          "attribute_exceptions": {},
+          "gene_bins": {},
+          "datasets": {
+            "cellBin/blockIndex": [
+              257
+            ],
+            "cellBin/blockSize": [
+              4
+            ],
+            "cellBin/cell": [
+              282
+            ],
+            "cellBin/cellBorder": [
+              282,
+              32,
+              2
+            ],
+            "cellBin/cellExon": [
+              282
+            ],
+            "cellBin/cellExp": [
+              310101
+            ],
+            "cellBin/cellExpExon": [
+              310101
+            ],
+            "cellBin/cellTypeList": [
+              1
+            ],
+            "cellBin/gene": [
+              20536
+            ],
+            "cellBin/geneExon": [
+              20536
+            ],
+            "cellBin/geneExp": [
+              310101
+            ],
+            "cellBin/geneExpExon": [
+              310101
+            ]
+          }
+        }
+      }
+    },
+    "segment": {
+      "status": "PASS",
+      "case": "segment",
+      "operation": "segment-original",
+      "jar_sha256": "4bd4bd2df7544251c127ae4e52ecea14bd3949a0c185131ec3e2e39f5cc1fdd6",
+      "direct_exit": 0,
+      "packaged_exit": 0,
+      "image_manifest_sha256": "35f7f6ce297763bc82a2422efdc06085a3fbc5b21a4fe8aac01cd5b877ccbddf",
+      "original_stages": {
+        "CellSegmentation": {
+          "program": "python3",
+          "argv": [
+            "segment.py",
+            "registered.tif",
+            "cell-mask.tif",
+            "4"
+          ],
+          "exit": 0,
+          "required_outputs": [
+            "cell-mask.tif"
+          ]
+        }
+      },
+      "warnings": [],
+      "products": {
+        "cell-mask.tif": {
+          "kind": "tiff",
+          "direct_sha256": "a77f3258deaeb5a6a083d6569588230e6c4f78668bec93a56c2a88954bc9ba53",
+          "packaged_sha256": "a4dcdfa034cfe3da8e622ff85f8d37499e8df2da0a32fabbd33a41a5931aaea8",
+          "pixels": 1048576,
+          "shape": [
+            1024,
+            1024
+          ],
+          "foreground": 63804,
+          "components_8_connected": 454,
+          "all_pixels_equal": true
+        }
+      }
+    },
+    "tissue-masked": {
+      "status": "PASS",
+      "case": "tissue-masked",
+      "operation": "tissue-original",
+      "jar_sha256": "9f543bc7416fbd45734f05e25a1fc491fc24d607f2cb552acbbe7300dcc97e0c",
+      "direct_exit": 0,
+      "packaged_exit": 0,
+      "image_manifest_sha256": "35f7f6ce297763bc82a2422efdc06085a3fbc5b21a4fe8aac01cd5b877ccbddf",
+      "original_stages": {
+        "tissueCut": {
+          "program": "tissueCut",
+          "argv": [
+            "-i",
+            "C02533C1.raw.gef",
+            "-s",
+            "registered-tissue-mask.tif",
+            "--sn",
+            "C02533C1",
+            "-O",
+            "Transcriptomics",
+            "-d",
+            "-t",
+            "4",
+            "-o",
+            "tissue"
+          ],
+          "exit": 0,
+          "required_outputs": [
+            "tissue/C02533C1.tissue.gef"
+          ]
+        },
+        "inspect-C02533C1.tissue.gef": {
+          "program": "h5dump",
+          "argv": [
+            "-n",
+            "tissue/C02533C1.tissue.gef"
+          ],
+          "exit": 0,
+          "required_outputs": []
+        },
+        "cellCut-bgef": {
+          "program": "cellCut",
+          "argv": [
+            "bgef",
+            "-i",
+            "tissue/C02533C1.tissue.gef",
+            "-o",
+            "tissue-bins.gef",
+            "-O",
+            "Transcriptomics",
+            "-b",
+            "1,20,50",
+            "-t",
+            "4"
+          ],
+          "exit": 0,
+          "required_outputs": [
+            "tissue-bins.gef"
+          ]
+        },
+        "inspect-tissue-bins.gef": {
+          "program": "h5dump",
+          "argv": [
+            "-n",
+            "tissue-bins.gef"
+          ],
+          "exit": 0,
+          "required_outputs": []
+        }
+      },
+      "warnings": [
+        "The original DNB read-count table was omitted. Treat read-based tissue-area totals and fractions as unavailable even when tissueCut prints zero. Supply --dnb from the matching mapping run to compute them."
+      ],
+      "products": {
+        "tissue.gef": {
+          "kind": "hdf",
+          "direct_sha256": "fc00f2cd7dad0766b7f01bd07300cfc96eaed53f7736725a84b9ad83c46e3822",
+          "packaged_sha256": "ec5c1509861fe373f9310b4d62660d7756a1d40367ae7806e83bdb83016212bf",
+          "all_keyed_dataset_values_equal": true,
+          "all_other_attributes_equal": true,
+          "attribute_exceptions": {},
+          "gene_bins": {
+            "geneExp/bin1/expression": {
+              "expression_records": 6032511,
+              "genes": 19915,
+              "genes_with_reordered_records": 0,
+              "source_record_order_equal": true,
+              "all_keyed_counts_and_exons_equal": true
+            }
+          },
+          "datasets": {
+            "geneExp/bin1/exon": [
+              6032511
+            ],
+            "geneExp/bin1/expression": [
+              6032511
+            ],
+            "geneExp/bin1/gene": [
+              19915
+            ]
+          }
+        },
+        "tissuecut.stat": {
+          "kind": "table",
+          "direct_sha256": "422cde418d30af5af93de76c0e2f7d8aa11a3cdfcc666d46032459fc42154764",
+          "packaged_sha256": "422cde418d30af5af93de76c0e2f7d8aa11a3cdfcc666d46032459fc42154764",
+          "rows": 57,
+          "all_rows_equal_including_multiplicity": true
+        },
+        "tissue-bins.gef": {
+          "kind": "hdf",
+          "direct_sha256": "7dfafd514ef95a6dc3afc6dd022b1dca8d14b17b136c6bb64143596eb799a0fe",
+          "packaged_sha256": "8493f5c1498f11071d04337ef0d12b6439bba19b7a8b3ac4a03fc54a205e8120",
+          "all_keyed_dataset_values_equal": true,
+          "all_other_attributes_equal": true,
+          "attribute_exceptions": {},
+          "gene_bins": {
+            "geneExp/bin1/expression": {
+              "expression_records": 6032511,
+              "genes": 19915,
+              "genes_with_reordered_records": 0,
+              "source_record_order_equal": true,
+              "all_keyed_counts_and_exons_equal": true
+            },
+            "geneExp/bin20/expression": {
+              "expression_records": 4831941,
+              "genes": 19915,
+              "genes_with_reordered_records": 0,
+              "source_record_order_equal": true,
+              "all_keyed_counts_and_exons_equal": true
+            },
+            "geneExp/bin50/expression": {
+              "expression_records": 3584845,
+              "genes": 19915,
+              "genes_with_reordered_records": 0,
+              "source_record_order_equal": true,
+              "all_keyed_counts_and_exons_equal": true
+            }
+          },
+          "datasets": {
+            "geneExp/bin1/exon": [
+              6032511
+            ],
+            "geneExp/bin1/expression": [
+              6032511
+            ],
+            "geneExp/bin1/gene": [
+              19915
+            ],
+            "geneExp/bin20/exon": [
+              4831941
+            ],
+            "geneExp/bin20/expression": [
+              4831941
+            ],
+            "geneExp/bin20/gene": [
+              19915
+            ],
+            "geneExp/bin50/exon": [
+              3584845
+            ],
+            "geneExp/bin50/expression": [
+              3584845
+            ],
+            "geneExp/bin50/gene": [
+              19915
+            ],
+            "stat/gene": [
+              19915
+            ],
+            "wholeExp/bin1": [
+              4096,
+              4096
+            ],
+            "wholeExp/bin20": [
+              205,
+              205
+            ],
+            "wholeExp/bin50": [
+              82,
+              82
+            ],
+            "wholeExpExon/bin1": [
+              4096,
+              4096
+            ],
+            "wholeExpExon/bin20": [
+              205,
+              205
+            ],
+            "wholeExpExon/bin50": [
+              82,
+              82
+            ]
+          }
+        }
+      }
+    },
+    "tissue-expression": {
+      "status": "PASS",
+      "case": "tissue-expression",
+      "operation": "tissue-original",
+      "jar_sha256": "4bd4bd2df7544251c127ae4e52ecea14bd3949a0c185131ec3e2e39f5cc1fdd6",
+      "direct_exit": 0,
+      "packaged_exit": 0,
+      "image_manifest_sha256": "35f7f6ce297763bc82a2422efdc06085a3fbc5b21a4fe8aac01cd5b877ccbddf",
+      "original_stages": {
+        "tissueCut": {
+          "program": "tissueCut",
+          "argv": [
+            "-i",
+            "C02533C1.raw.gef",
+            "--sn",
+            "C02533C1",
+            "-O",
+            "Transcriptomics",
+            "-d",
+            "-t",
+            "4",
+            "-o",
+            "tissue"
+          ],
+          "exit": 0,
+          "required_outputs": [
+            "tissue/C02533C1.tissue.gef"
+          ]
+        },
+        "inspect-C02533C1.tissue.gef": {
+          "program": "h5dump",
+          "argv": [
+            "-n",
+            "tissue/C02533C1.tissue.gef"
+          ],
+          "exit": 0,
+          "required_outputs": []
+        },
+        "cellCut-bgef": {
+          "program": "cellCut",
+          "argv": [
+            "bgef",
+            "-i",
+            "tissue/C02533C1.tissue.gef",
+            "-o",
+            "tissue-bins.gef",
+            "-O",
+            "Transcriptomics",
+            "-b",
+            "1,20,50",
+            "-t",
+            "4"
+          ],
+          "exit": 0,
+          "required_outputs": [
+            "tissue-bins.gef"
+          ]
+        },
+        "inspect-tissue-bins.gef": {
+          "program": "h5dump",
+          "argv": [
+            "-n",
+            "tissue-bins.gef"
+          ],
+          "exit": 0,
+          "required_outputs": []
+        }
+      },
+      "warnings": [
+        "The original DNB read-count table was omitted. Treat read-based tissue-area totals and fractions as unavailable even when tissueCut prints zero. Supply --dnb from the matching mapping run to compute them."
+      ],
+      "products": {
+        "tissue.gef": {
+          "kind": "hdf",
+          "direct_sha256": "09f4286f4d8e2a0339969228f85dee464f270481a93e97b54320261a5ecc390d",
+          "packaged_sha256": "1ecb6a57edf7949758c5eedf4adcef1931f724bb385b9a1655eef6ec5a613fdd",
+          "all_keyed_dataset_values_equal": true,
+          "all_other_attributes_equal": true,
+          "attribute_exceptions": {},
+          "gene_bins": {
+            "geneExp/bin1/expression": {
+              "expression_records": 5923773,
+              "genes": 19943,
+              "genes_with_reordered_records": 0,
+              "source_record_order_equal": true,
+              "all_keyed_counts_and_exons_equal": true
+            }
+          },
+          "datasets": {
+            "geneExp/bin1/exon": [
+              5923773
+            ],
+            "geneExp/bin1/expression": [
+              5923773
+            ],
+            "geneExp/bin1/gene": [
+              19943
+            ]
+          }
+        },
+        "tissuecut.stat": {
+          "kind": "table",
+          "direct_sha256": "f786a0a123668fd37f6b827956f4309a1b1beca2e3ac7fab771430b116563358",
+          "packaged_sha256": "f786a0a123668fd37f6b827956f4309a1b1beca2e3ac7fab771430b116563358",
+          "rows": 57,
+          "all_rows_equal_including_multiplicity": true
+        },
+        "tissue-bins.gef": {
+          "kind": "hdf",
+          "direct_sha256": "3ae5c9411a890e46dff9e422582c3d11182ffe8a48ec51bbc245fb7148f8ade7",
+          "packaged_sha256": "b4cde452a2077c84746dfd1b62104551a0818afb21bb614e4153e295150ff0cb",
+          "all_keyed_dataset_values_equal": true,
+          "all_other_attributes_equal": true,
+          "attribute_exceptions": {},
+          "gene_bins": {
+            "geneExp/bin1/expression": {
+              "expression_records": 5923773,
+              "genes": 19943,
+              "genes_with_reordered_records": 0,
+              "source_record_order_equal": true,
+              "all_keyed_counts_and_exons_equal": true
+            },
+            "geneExp/bin20/expression": {
+              "expression_records": 4737086,
+              "genes": 19943,
+              "genes_with_reordered_records": 0,
+              "source_record_order_equal": true,
+              "all_keyed_counts_and_exons_equal": true
+            },
+            "geneExp/bin50/expression": {
+              "expression_records": 3507337,
+              "genes": 19943,
+              "genes_with_reordered_records": 0,
+              "source_record_order_equal": true,
+              "all_keyed_counts_and_exons_equal": true
+            }
+          },
+          "datasets": {
+            "geneExp/bin1/exon": [
+              5923773
+            ],
+            "geneExp/bin1/expression": [
+              5923773
+            ],
+            "geneExp/bin1/gene": [
+              19943
+            ],
+            "geneExp/bin20/exon": [
+              4737086
+            ],
+            "geneExp/bin20/expression": [
+              4737086
+            ],
+            "geneExp/bin20/gene": [
+              19943
+            ],
+            "geneExp/bin50/exon": [
+              3507337
+            ],
+            "geneExp/bin50/expression": [
+              3507337
+            ],
+            "geneExp/bin50/gene": [
+              19943
+            ],
+            "stat/gene": [
+              19943
+            ],
+            "wholeExp/bin1": [
+              4096,
+              4096
+            ],
+            "wholeExp/bin20": [
+              205,
+              205
+            ],
+            "wholeExp/bin50": [
+              82,
+              82
+            ],
+            "wholeExpExon/bin1": [
+              4096,
+              4096
+            ],
+            "wholeExpExon/bin20": [
+              205,
+              205
+            ],
+            "wholeExpExon/bin50": [
+              82,
+              82
+            ]
+          }
+        },
+        "detected-tissue-mask.tif": {
+          "kind": "tiff",
+          "direct_sha256": "babcceedf441709367d3eef2b083b57f0be2464b90ee06c6bb2fc2ded56763fa",
+          "packaged_sha256": "babcceedf441709367d3eef2b083b57f0be2464b90ee06c6bb2fc2ded56763fa",
+          "pixels": 16777216,
+          "shape": [
+            4096,
+            4096
+          ],
+          "foreground": 6009728,
+          "components_8_connected": 9,
+          "all_pixels_equal": true
+        }
+      }
+    },
+    "tissue-dnb": {
+      "status": "PASS",
+      "case": "tissue-dnb",
+      "operation": "tissue-original",
+      "jar_sha256": "9f543bc7416fbd45734f05e25a1fc491fc24d607f2cb552acbbe7300dcc97e0c",
+      "direct_exit": 0,
+      "packaged_exit": 0,
+      "image_manifest_sha256": "35f7f6ce297763bc82a2422efdc06085a3fbc5b21a4fe8aac01cd5b877ccbddf",
+      "original_stages": {
+        "tissueCut": {
+          "program": "tissueCut",
+          "argv": [
+            "-i",
+            "C02533C1.raw.gef",
+            "--dnbfile",
+            "barcode-reads-counts.tsv",
+            "-s",
+            "registered-tissue-mask.tif",
+            "--sn",
+            "C02533C1",
+            "-O",
+            "Transcriptomics",
+            "-d",
+            "-t",
+            "4",
+            "-o",
+            "tissue"
+          ],
+          "exit": 0,
+          "required_outputs": [
+            "tissue/C02533C1.tissue.gef"
+          ]
+        },
+        "inspect-C02533C1.tissue.gef": {
+          "program": "h5dump",
+          "argv": [
+            "-n",
+            "tissue/C02533C1.tissue.gef"
+          ],
+          "exit": 0,
+          "required_outputs": []
+        },
+        "cellCut-bgef": {
+          "program": "cellCut",
+          "argv": [
+            "bgef",
+            "-i",
+            "tissue/C02533C1.tissue.gef",
+            "-o",
+            "tissue-bins.gef",
+            "-O",
+            "Transcriptomics",
+            "-b",
+            "1,20,50",
+            "-t",
+            "4"
+          ],
+          "exit": 0,
+          "required_outputs": [
+            "tissue-bins.gef"
+          ]
+        },
+        "inspect-tissue-bins.gef": {
+          "program": "h5dump",
+          "argv": [
+            "-n",
+            "tissue-bins.gef"
+          ],
+          "exit": 0,
+          "required_outputs": []
+        }
+      },
+      "warnings": [],
+      "products": {
+        "tissue.gef": {
+          "kind": "hdf",
+          "direct_sha256": "2194c52886ff55114337633ad97c04d5058b18ebef22718845a7435a76867c3e",
+          "packaged_sha256": "168746839cf8846060d57c146681c725fb2e32ffeb5b185724e7d2cbd7313fe2",
+          "all_keyed_dataset_values_equal": true,
+          "all_other_attributes_equal": true,
+          "attribute_exceptions": {},
+          "gene_bins": {
+            "geneExp/bin1/expression": {
+              "expression_records": 6170,
+              "genes": 2952,
+              "genes_with_reordered_records": 0,
+              "source_record_order_equal": true,
+              "all_keyed_counts_and_exons_equal": true
+            }
+          },
+          "datasets": {
+            "geneExp/bin1/exon": [
+              6170
+            ],
+            "geneExp/bin1/expression": [
+              6170
+            ],
+            "geneExp/bin1/gene": [
+              2952
+            ]
+          }
+        },
+        "tissuecut.stat": {
+          "kind": "table",
+          "direct_sha256": "3962f80f99f47cc108a52b269683e9ca50c618141274d5bcaf34d09a09aa15f6",
+          "packaged_sha256": "3962f80f99f47cc108a52b269683e9ca50c618141274d5bcaf34d09a09aa15f6",
+          "rows": 57,
+          "all_rows_equal_including_multiplicity": true
+        },
+        "tissue-bins.gef": {
+          "kind": "hdf",
+          "direct_sha256": "62b7ac5e008c7893902053e7ac8bc1fcf7eadb762e7dbf957c2c4bed96d9c1d7",
+          "packaged_sha256": "eaced9bdb2b9eb3b254e642b2e998349247288624a0d6d042f26aaf07603ddbc",
+          "all_keyed_dataset_values_equal": true,
+          "all_other_attributes_equal": true,
+          "attribute_exceptions": {},
+          "gene_bins": {
+            "geneExp/bin1/expression": {
+              "expression_records": 6170,
+              "genes": 2952,
+              "genes_with_reordered_records": 0,
+              "source_record_order_equal": true,
+              "all_keyed_counts_and_exons_equal": true
+            },
+            "geneExp/bin20/expression": {
+              "expression_records": 6160,
+              "genes": 2952,
+              "genes_with_reordered_records": 0,
+              "source_record_order_equal": true,
+              "all_keyed_counts_and_exons_equal": true
+            },
+            "geneExp/bin50/expression": {
+              "expression_records": 6129,
+              "genes": 2952,
+              "genes_with_reordered_records": 0,
+              "source_record_order_equal": true,
+              "all_keyed_counts_and_exons_equal": true
+            }
+          },
+          "datasets": {
+            "geneExp/bin1/exon": [
+              6170
+            ],
+            "geneExp/bin1/expression": [
+              6170
+            ],
+            "geneExp/bin1/gene": [
+              2952
+            ],
+            "geneExp/bin20/exon": [
+              6160
+            ],
+            "geneExp/bin20/expression": [
+              6160
+            ],
+            "geneExp/bin20/gene": [
+              2952
+            ],
+            "geneExp/bin50/exon": [
+              6129
+            ],
+            "geneExp/bin50/expression": [
+              6129
+            ],
+            "geneExp/bin50/gene": [
+              2952
+            ],
+            "stat/gene": [
+              2952
+            ],
+            "wholeExp/bin1": [
+              4095,
+              4096
+            ],
+            "wholeExp/bin20": [
+              205,
+              205
+            ],
+            "wholeExp/bin50": [
+              82,
+              82
+            ],
+            "wholeExpExon/bin1": [
+              4095,
+              4096
+            ],
+            "wholeExpExon/bin20": [
+              205,
+              205
+            ],
+            "wholeExpExon/bin50": [
+              82,
+              82
+            ]
+          }
+        }
+      }
+    },
+    "registration": {
+      "status": "PASS",
+      "case": "registration",
+      "operation": "register-original",
+      "jar_sha256": "9f543bc7416fbd45734f05e25a1fc491fc24d607f2cb552acbbe7300dcc97e0c",
+      "direct_exit": 0,
+      "packaged_exit": 0,
+      "image_manifest_sha256": "35f7f6ce297763bc82a2422efdc06085a3fbc5b21a4fe8aac01cd5b877ccbddf",
+      "original_stages": {
+        "register": {
+          "program": "register",
+          "argv": [
+            "-i",
+            "C02533C1_SC_20231031_203806_3.0.0.tar.gz",
+            "-c",
+            "C02533C1_SC_20231031_203806_3.0.0.ipr",
+            "-v",
+            "expression.gef",
+            "-w",
+            "False",
+            "--core",
+            "8",
+            "-o",
+            "registration"
+          ],
+          "exit": 0,
+          "required_outputs": []
+        },
+        "imageTools-ipr2img": {
+          "program": "imageTools",
+          "argv": [
+            "ipr2img",
+            "-i",
+            "C02533C1_SC_20231031_203806_3.0.0.tar.gz",
+            "-c",
+            "registration/C02533C1_SC_20261206_200622_3.0.0.ipr",
+            "-d",
+            "tissue",
+            "-r",
+            "True",
+            "-o",
+            "registration"
+          ],
+          "exit": 0,
+          "required_outputs": []
+        },
+        "verify-registration-shape": {
+          "program": "python3",
+          "argv": [
+            "-c",
+            "import h5py,sys,tifffile; h=h5py.File(sys.argv[1]); shapes=[tuple(v['Register'].attrs['MatrixShape']) for v in h.values() if isinstance(v,h5py.Group) and 'Register' in v and 'MatrixShape' in v['Register'].attrs]; a=tifffile.TiffFile(sys.argv[2]); b=tifffile.TiffFile(sys.argv[3]); s=a.series[0].shape[:2]; m=b.series[0].shape; print('IPR matrix dimensions, registered image and tissue mask:',shapes,s,m); sys.exit(0 if shapes==[m] and s==m else 2)",
+            "registration/C02533C1_SC_20261206_200622_3.0.0.ipr",
+            "registration/HE_C02533C1_regist.tif",
+            "registration/HE_C02533C1_tissue_cut.tif"
+          ],
+          "exit": 0,
+          "required_outputs": []
+        }
+      },
+      "products": {
+        "registered.ipr": {
+          "compared_attributes_and_datasets": 184,
+          "differing_fields": [],
+          "direct_sha256": "fb9699f882be631a18f764b2088db3cc981a369ac8ca92c134fde99d7d7e7166",
+          "packaged_sha256": "fb9699f882be631a18f764b2088db3cc981a369ac8ca92c134fde99d7d7e7166"
+        },
+        "registered-image.tif": {
+          "shape": [
+            26460,
+            26460,
+            3
+          ],
+          "dtype": "uint16",
+          "channel_values": 2100394800,
+          "differing_channel_values": 0,
+          "nonzero_direct_channel_values": 1468694353,
+          "maximum_absolute_difference": 0,
+          "direct_sha256": "361fa55b759d239adf7403fff34524070a2ca58cddac10ee16d436040d998e79",
+          "packaged_sha256": "361fa55b759d239adf7403fff34524070a2ca58cddac10ee16d436040d998e79"
+        },
+        "registered-tissue-mask.tif": {
+          "shape": [
+            26460,
+            26460
+          ],
+          "dtype": "uint8",
+          "channel_values": 700131600,
+          "differing_channel_values": 0,
+          "nonzero_direct_channel_values": 60052125,
+          "maximum_absolute_difference": 0,
+          "direct_sha256": "12cbb343052002a69c09bd9accb832e17d6d0daf79ed0017542cbc0a14a58970",
+          "packaged_sha256": "12cbb343052002a69c09bd9accb832e17d6d0daf79ed0017542cbc0a14a58970"
+        }
+      }
+    }
+  },
+  "original_lane_cid": {
+    "unique_CID_in_mask": 624193861,
+    "unique_CID_in_fq": 160718,
+    "total_reads": 200000,
+    "CID_mapped_reads": 169879,
+    "CID_exactly_mapped_reads": 138446,
+    "CID_mapped_reads_with_mismatch": 31433
+  },
+  "original_lane_qc": {
+    "TOTAL_READS": "138690",
+    "PASS_FILTER": "111505",
+    "ANNOTATED_READS": "100066",
+    "UNIQUE_READS": "96078",
+    "FAIL_FILTER_RATE": "19.60",
+    "FAIL_ANNOTATE_RATE": "10.26",
+    "DUPLICATION_RATE": "3.99"
+  },
+  "original_matched_DNB_input": {
+    "source_crop_origin": [
+      8192,
+      8192
+    ],
+    "source_crop_width": 4096,
+    "original_gef_min": [
+      509,
+      719
+    ],
+    "whole_lane_occupied_expression_sites": 95269,
+    "whole_lane_expression_sites_in_original_dnb_counts": 95269,
+    "whole_lane_DNB_sites": 160718,
+    "original_mask_extent": [
+      4096,
+      4096
+    ],
+    "matched_sparse_gef_extent": [
+      0,
+      0,
+      4094,
+      4095
+    ],
+    "ROI_expression_records": 7557,
+    "ROI_molecules": 7599,
+    "ROI_genes": 3369,
+    "ROI_DNBs": 12253,
+    "ROI_DNB_reads": 12945
+  },
+  "original_tissue_statistics": {
+    "tissue-masked": {
+      "Contour_area": "6499148",
+      "Number_of_DNB_under_tissue": "3122914",
+      "Ratio": "48.05%",
+      "Total_gene_type": "19915",
+      "MID_counts": "8634569",
+      "Fraction_MID_in_spots_under_tissue": "82.52%",
+      "Reads_under_tissue": "0",
+      "Fraction_reads_in_spots_under_tissue": "0.00%"
+    },
+    "tissue-expression": {
+      "Contour_area": "6009728",
+      "Number_of_DNB_under_tissue": "3029482",
+      "Ratio": "50.41%",
+      "Total_gene_type": "19943",
+      "MID_counts": "8478158",
+      "Fraction_MID_in_spots_under_tissue": "81.03%",
+      "Reads_under_tissue": "0",
+      "Fraction_reads_in_spots_under_tissue": "0.00%"
+    },
+    "tissue-dnb": {
+      "Contour_area": "6499024",
+      "Number_of_DNB_under_tissue": "6156",
+      "Ratio": "0.09%",
+      "Total_gene_type": "2952",
+      "MID_counts": "6209",
+      "Fraction_MID_in_spots_under_tissue": "81.71%",
+      "Reads_under_tissue": "10423",
+      "Fraction_reads_in_spots_under_tissue": "80.52%"
+    }
+  },
+  "scope": "200,000 genuine mouse kidney read pairs, whole-chip microscopy registration, bounded kidney expression/cells and a human registered ssDNA slide region. Full unrelated human raw read pipelines and whole-chip joint cell inference are outside this comparison."
+}

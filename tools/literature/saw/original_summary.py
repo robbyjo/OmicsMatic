@@ -52,13 +52,24 @@ def run(args):
     summary, = count_source.glob("*.bam.summary.stat")
     source = summary.read_text().splitlines()
     qc = dict(zip(source[1].split("\t"), source[2].split("\t")))
+    cid_file = args.work / "lane-direct/results/00.mapping/V350195543_L01.CIDMap.stat"
+    cid = {}
+    keep = {"unique_CID_in_mask", "unique_CID_in_fq", "total_reads", "CID_mapped_reads",
+            "CID_exactly_mapped_reads", "CID_mapped_reads_with_mismatch"}
+    for line in cid_file.read_text().splitlines():
+        if ":" in line:
+            key, value = (part.strip() for part in line.split(":", 1))
+            if key in keep:
+                cid[key] = int(value.split()[0])
+    if set(cid) != keep:
+        raise ValueError("Incomplete original CID metrics")
     dnb = read(args.work / "matching-lane-final/source.json")
     statistics = {key:tissue_stats(args.work / dirname / "tissuecut.stat") for key, dirname in (
         ("tissue-masked", "tissue-masked-without-dnb"), ("tissue-expression", "tissue-expression-without-dnb"),
         ("tissue-dnb", "matched-dnb-direct"))}
     result = {"status":"PASS", "jar_sha256":final, "source_commit":runtime["source"]["7.0.1"]["commit"],
               "image_manifest_sha256":runtime["image_manifest_sha256"], "cases":cases,
-              "original_lane_qc":qc, "original_matched_DNB_input":dnb, "original_tissue_statistics":statistics,
+              "original_lane_cid":cid, "original_lane_qc":qc, "original_matched_DNB_input":dnb, "original_tissue_statistics":statistics,
               "scope":"200,000 genuine mouse kidney read pairs, whole-chip microscopy registration, bounded kidney expression/cells and a human registered ssDNA slide region. Full unrelated human raw read pipelines and whole-chip joint cell inference are outside this comparison."}
     with args.out.open("x") as output:
         json.dump(result, output, indent=2)
