@@ -1,0 +1,32 @@
+{
+  "status": "completed",
+  "publication_commit": "a21552f52e5bd6c5da0e979302bb05b1f902891b",
+  "reference_receipt_sha256": "6e1ff4a0bfbae4607f897b8a50304e5fdc47271b137bbd465a814054012f428e",
+  "comparison_receipt_sha256": "4596755eaab4756b366f248c7f09c03fa7503b0c8152f76f47a1e8533a7bb963",
+  "removed_paths": [
+    "/tmp/omicsmatic-gtex-pipeline-study-20261206",
+    "one failed private software-launch output",
+    "one extra local public NHA000193 archive",
+    "byte-identical earlier native or adapter BED and tabix-index copies in the private study analysis"
+  ],
+  "removed_files": 129,
+  "removed_directories": 11,
+  "removed_allocated_bytes": 2561544192,
+  "free_bytes_before": 1683579817984,
+  "free_bytes_after": 1686141353984,
+  "measured_free_space_change_bytes": 2561536000,
+  "exact_duplicate_earlier_bed_or_index_files": 16,
+  "retained_private_scientific_files": 212,
+  "retained_private_scientific_bytes": 2075771328,
+  "recovery": {
+    "public_originals": 10,
+    "pinned_bytes": 1745537786,
+    "procedure": "Use the source-specific restore vectors in STUDY-REFERENCES.json and verify the recorded SHA-256. The GENCODE v30 annotation, aggregate cis-QTL results and study resources had exact generation readback and matched the local original at retirement."
+  },
+  "checks": [
+    "Confirmed published comparison and reference checksums, private participant inputs, original study files and deployed Python environment.",
+    "Checked paths, mounts, ownership, active processes, protected worktree state and nested repository/symlink absence.",
+    "Each retained private scientific file has a private SHA-256 record. Unique original, final and superseded scientific results remain. Earlier duplicate BEDs and indexes matched retained originals byte-for-byte."
+  ],
+  "retained_scope": "The private study manifest records the 212 retained scientific and provenance files. A separate newly generated manifest is excluded from its own count."
+}
