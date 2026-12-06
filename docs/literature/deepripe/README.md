@@ -18,7 +18,7 @@ java -jar "$JAR" deepripe study-workbook --workbook P238-s3.xlsx --out splitwas
 java -jar "$JAR" deepripe scores --scores splitwas/study-scores.tsv --rbp MTPAP --out mtpap
 ```
 
-The workbook gives 27,264 CMC scores and 34,932 BrainGVEX scores. Each exon–variant observation has 142 model outputs for 98 distinct RBPs. The names of the model and the exon remain in the output when one genomic allele appears more than once. The workbook lists 13 significant CMC RBPs and 16 significant BrainGVEX RBPs. Twelve names occur in both lists. An unreported P value is recorded as missing. [Original study and supplements](https://pmc.ncbi.nlm.nih.gov/articles/PMC11339621/)
+The workbook gives 27,264 CMC scores and 34,932 BrainGVEX scores. Each exon–variant observation has 142 model outputs for 98 distinct RBPs. The names of the model and the exon remain in the output when one genomic allele appears more than once. The workbook lists 13 significant CMC RBPs and 16 significant BrainGVEX RBPs. Twelve names occur in both lists. An unreported P value is recorded as missing. [Original study and supplements](https://pmc.ncbi.nlm.nih.gov/articles/PMC11339621/) · [Restore the original workbook and other study inputs](STUDY-REFERENCES.json)
 
 **Allele orientation matters.** The workbook delta is the reported `Alt_Score` minus `Ref_score`. Its magnitude is the disruption used in the paper. Independent checking against the original model and human reference separated the 438 exon–variant records into 174 observed changes, 83 unchanged inputs, and 181 for which the historical substitution falls outside the stated genomic allele pair. The workbook reader retains every released value. The forward prediction panel contains the 174 observed changes. Check the reference and strand before assigning a biological direction to a signed score. [Original-model comparison](ORIGINAL-COMPARISON.json)
 
@@ -31,6 +31,8 @@ For each pair, the program calculates `abs(case_alt_score − case_ref_score) �
 ```sh
 java -jar "$JAR" deepripe feature-importance --splits P154-splits.tsv --out importance
 ```
+
+The recovery record gives the exact GCS command for the study’s 510-row input table. [Restore P154-splits.tsv](P154-SPLITS-GCS.json)
 
 The input columns are `split`, `feature` and `score`. An optional `released_relative` column checks the recovered within-split values. Each split must contain all 34 original feature names. The study released 15 splits, giving 510 values. The command divides each feature score by the maximum in its split. For the quantitative figure it first averages each raw feature across all splits, then divides by the largest of the 34 means. The figure omits 11 binary consequence indicators after normalization. [Original released analysis](https://doi.org/10.5281/zenodo.12742896)
 
