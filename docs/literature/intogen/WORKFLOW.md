@@ -21,7 +21,7 @@ java -jar omicsmatic.jar intogen run-original --input /data/mycohort \
   --nextflow /opt/nextflow21/nextflow --profile local --seed 17 --out cohort-run
 ```
 
-The workflow uses the original Nextflow DSL1 graph and its Singularity images. The input is an OpenVariant cohort directory with its mutation file and metadata, or an input supported by the released parser. The original graph splits input paths on whitespace. Keep names whitespace-free. Supply the assembly-matched reference resources and an environment authorized to use any restricted reference data, including the Cancer Gene Census. Use `--annotations FILE` for an alternative original annotations file. Use `--singularity FILE` to select an installed Singularity executable on a Linux host. [Upstream installation and input specification](https://github.com/bbglab/intogen-plus/blob/ac28bb1326985aa49103914ef3c6b8474e063d89/docs/source/usage.rst)
+The workflow uses the original Nextflow DSL1 graph and its Singularity images. The input is an OpenVariant cohort directory with its mutation file and metadata, or an input supported by the released parser. The original graph splits input paths on whitespace. Keep names whitespace-free. Supply the assembly-matched reference resources and an environment authorized to use any restricted reference data, including the Cancer Gene Census. Use `--annotations FILE` for an alternative original annotations file. Use `--singularity FILE` to select an installed Singularity executable on a Linux host. The released graph uses 12 active images. Building all prerequisites also requires registered COSMIC access and upstream manual resource downloads. [Build prerequisites](https://github.com/bbglab/intogen-plus/blob/ac28bb1326985aa49103914ef3c6b8474e063d89/build/README.rst) · [Upstream installation and input specification](https://github.com/bbglab/intogen-plus/blob/ac28bb1326985aa49103914ef3c6b8474e063d89/docs/source/usage.rst)
 
 On success, open `results/cohorts.tsv`, `mutations.tsv`, `drivers.tsv`, `unique_drivers.tsv` and `unfiltered_drivers.tsv` under the results directory. The adapter checks the Nextflow task trace and these final tables. A Nextflow process may ignore a task failure and exit zero while omitting the driver results. Inspect `nextflow-trace.tsv`, `nextflow.log`, and the engine stdout/stderr if that occurs. [Pinned Nextflow source](https://github.com/bbglab/intogen-plus/blob/ac28bb1326985aa49103914ef3c6b8474e063d89/intogen.nf)
 
@@ -47,6 +47,12 @@ java -jar omicsmatic.jar intogen combine-original --datasets /opt/intogen/datase
 ```
 
 Keep the eight original `cohort.*` products together. The optimizer's weights are in `cohort.step2`, gene-level evidence in `cohort.stouffer.out.gz`, and tier reports in `cohort.01.out.gz` and `cohort.05.out.gz`. Seed and retain the environment if comparing reruns. Optimization and imputation can vary. The Nextflow `--seed` setting applies to selected discovery methods. The standalone adapter's `--rng-seed` also sets Python and NumPy random state. [Original combination program](https://github.com/bbglab/intogen-plus/blob/ac28bb1326985aa49103914ef3c6b8474e063d89/combination/intogen_combination/main.py)
+
+## Results verified against the authors’ programs
+
+On the authors’ public prostate exome example (112 donors, 5,764 input mutations, matched hg19 reference), the adapter reproduced all three original dNdScv tables byte for byte after decompression. The outputs include 20,091 gene-level selection results and 5,746 annotated mutation rows. The original warned about identical mutations across samples. Check sample independence before interpreting recurrence. [Prostate benchmark](ORIGINAL-PROSTATE.json)
+
+A separate, explicitly artificial 100-gene dataset exercises all seven method inputs. The adapter reproduced all eight original combination products at the scientific table or mapping level. Native weighted Stouffer, Schulze ranking, ballot depth and tier comparisons are recorded independently. Neither the artificial control nor the prostate exome reconstructs the breast cancer patients’ historical seven-method inputs. [Original comparisons](ORIGINAL-COMBINATION.json) · [Native comparisons](ORIGINAL-NATIVE.json) · [Paper-specific findings and release discrepancies](PAPERS.md)
 
 ## Inspect ballots, weights and significance
 

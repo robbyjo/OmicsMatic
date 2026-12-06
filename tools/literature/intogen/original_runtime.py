@@ -56,8 +56,19 @@ def main():
         python=versions, R=dict(version=r[0].strip(),packages=dict(x.split("=") for x in r[1:])),
         original_files={s:dict(sha256=sha(a.source/s),bytes=(a.source/s).stat().st_size) for s in stage},
         open_variant="0.7.6", nextflow="21.04.1", original_stock_workflow=stock, original_host_processes=host,
-        scope="Integrated release graph blocked by absent Singularity, missing installed 13-image/data bundle and separately licensed reference resources. A diagnostic host-PATH run retained all source processes and disabled containers; original ProcessVariants failed but its error policy permitted Nextflow to return zero.",
+        scope="Integrated release graph blocked by absent Singularity, missing installed 12-active-image/data bundle and separately licensed reference resources. A diagnostic host-PATH run retained all source processes and disabled containers; original ProcessVariants failed but its error policy permitted Nextflow to return zero.",
+        configured_images=13, active_images=12, inactive_configured_image="mutrate.simg",
         action="Supply all release-matched containers and built datasets, including an authorized CGC installation and required method resources, and verify the driver outputs plus all trace statuses.")
+    probe = a.root / "work/full-stock-probe.log"
+    producer = a.root / "producer.jar"
+    if probe.exists() and producer.is_file():
+        text = probe.read_text()
+        exits = int((a.root / "work/full-stock-probe.exit").read_text())
+        images = ["intogen-core", "signature", "oncodrivefml", "oncodriveclustl", "vep", "dndscv",
+                  "smregions", "cbase", "mutpanning", "hotmaps", "deconstructsigs", "intogen-combination"]
+        if exits != 3 or "SKIP3" not in text or not all(x + ".simg" in text for x in images):
+            raise ValueError("Packaged original runner did not identify its missing image dependencies")
+        record["packaged_preflight"] = dict(exit=exits, jar_sha256=sha(producer), missing_active_images=images)
     with a.out.open("x") as f:
         json.dump(record, f, indent=2)
         f.write("\n")

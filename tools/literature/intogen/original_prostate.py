@@ -75,7 +75,7 @@ def compare(args):
     if "dndsCV raised an error" not in (input_root / "empty/run.log").read_text():
         raise ValueError("Expected original error message missing")
     missing = args.empty_process.read_text()
-    if args.empty_exit == 0 or not any(x in missing.lower() for x in ("header", "fit", "empty", "mutation", "input", "dndscv")):
+    if args.empty_exit != 2 or "only headers" not in missing.lower() or "no selection estimates" not in missing.lower():
         raise ValueError("Packaged zero-information run lacked a visible nonzero diagnosis")
     report = dict(status="PASS", source_commit="ac28bb1326985aa49103914ef3c6b8474e063d89",
                   jar_sha256=digest(args.jar), cohort="CBIOP_WXS_PRAD_BROAD", assembly="hg19",
