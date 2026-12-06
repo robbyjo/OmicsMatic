@@ -19,7 +19,7 @@ class MissingInput(Exception):
 
 def sha(path):
     h = hashlib.sha256()
-    with path.open("rb") as stream:
+    with Path(path).open("rb") as stream:
         for block in iter(lambda: stream.read(2**20), b""):
             h.update(block)
     return h.hexdigest()
