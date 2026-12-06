@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "published_commit": "bd12205bf52cf3898f43b8afab21787ae6ed98c6",
+  "removed_paths": [
+    "/tmp/omicsmatic-aa-native-20261206"
+  ],
+  "files_removed": 87,
+  "directories_removed": 13,
+  "logical_file_bytes": 48992,
+  "allocated_bytes": 409600,
+  "volume_free_before_bytes": 1645221376000,
+  "volume_free_after_bytes": 1645221785600,
+  "measured_free_space_change_bytes": 409600,
+  "scope": "Seven public GBM39 inspections, three genomic repeat comparisons, one synthetic BEDTools control, transient endpoint lists and duplicate verifier/evidence.",
+  "checks": [
+    "Exact root, complete leaf and command-directory allowlists, ownership, regular files/directories and stable size/mtime checked.",
+    "No nested Git administration, symbolic or hard links, mounted trees or open files.",
+    "Independent graph/walk verifier and numerical evidence matched published source and result bytes."
+  ],
+  "recovery": {
+    "git": "bd12205bf52cf3898f43b8afab21787ae6ed98c6",
+    "verifier": "tools/literature/ampliconarchitect/native_compare.py",
+    "receipt": "docs/literature/ampliconarchitect/NATIVE-COMPARISON.json"
+  },
+  "preserved": "Original inputs, source runtime, reference bundle, other workers and all worktrees are outside this root. The active Windows worktree and unrelated P181 edit were preserved.",
+  "final_producer_rechecks": {
+    "status": "PASS",
+    "published_commit": "a0a8ebf0ac273ab65985f378785631af623c8910",
+    "removed_paths": [
+      "/tmp/omicsmatic-aa-native-final-20261206"
+    ],
+    "files_removed": 173,
+    "directories_removed": 25,
+    "logical_file_bytes": 88226,
+    "allocated_bytes": 802816,
+    "volume_free_before_bytes": 1641455558656,
+    "volume_free_after_bytes": 1641456361472,
+    "measured_free_space_change_bytes": 802816,
+    "scope": "Two complete native graph replays after numerical and original postflight fixes. Both producers had identical scientific results.",
+    "checks": [
+      "Both scientific receipts were compared field by field; the final receipt and verifier matched published hashes.",
+      "Exact directory and file allowlists, stable sizes/mtime, ownership, regular entries, link counts and absence of mounts, nested Git roots and open files were checked before removal."
+    ],
+    "recovery_commit": "a0a8ebf0ac273ab65985f378785631af623c8910",
+    "preserved": "Original references, study data, shared execution runtime, worktrees and active original runs remained intact.",
+    "measurement_context": "A separate study cleanup was underway during coordination. Each operation's before/after free-space difference exactly matched its independently inventoried allocation."
+  },
+  "combined_measured_free_space_change_bytes": 1212416
+}
