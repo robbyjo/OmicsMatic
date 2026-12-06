@@ -59,7 +59,9 @@ def run(a):
             record["native_warning"]=warn.read_text(errors="replace").replace(str(a.out),"<WORK>")[:900] if warn.is_file() else ""
             lines=(stage/"original.log").read_text(errors="replace").splitlines()
             record["original_diagnostic"]=next((line for line in reversed(lines) if "RuntimeError:" in line or "ValueError:" in line),"")[:500]
-            ok=rc!=0 and jrc==2 and not orig and not actual and bool(record["native_warning"])
+            diagnostic="no valid marker genes could be found at any level"
+            ok=(rc!=0 and jrc==2 and not orig and not actual and
+                diagnostic in record["original_diagnostic"] and diagnostic in record["native_warning"])
         record["passed"]=ok;records.append(record)
     status=all(x["passed"] for x in records)
     with (a.out/"ORIGINAL-LIMITS.json").open("x") as f:json.dump({"status":"PASS" if status else "FAIL","jar_sha256":sha(a.jar),"cases":records},f,indent=2);f.write("\n")
