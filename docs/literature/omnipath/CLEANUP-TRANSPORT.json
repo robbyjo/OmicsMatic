@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "utc": "2026-12-06T07:34:57.620261+00:00",
+  "scope": "Three verified closed transport copies of the packaged Java command on Linux",
+  "system_sessions_or_zombies_with_restricted_descriptor_access": [
+    [
+      "209454",
+      "python3",
+      "Z (zombie)"
+    ],
+    [
+      "218692",
+      "sshd",
+      "S (sleeping)"
+    ],
+    [
+      "295484",
+      "sshd",
+      "S (sleeping)"
+    ],
+    [
+      "3653702",
+      "systemd",
+      "restricted systemd user service descriptors"
+    ],
+    [
+      "3653708",
+      "(sd-pam)",
+      "S (sleeping)"
+    ],
+    [
+      "3911934",
+      "curl",
+      "Z (zombie)"
+    ]
+  ],
+  "removed": [
+    {
+      "path": "/tmp/omicsmatic-omnipath-java-20261206/omicsmatic.jar",
+      "bytes": 250159105,
+      "allocated_bytes": 250167296,
+      "sha256": "ad40e553f8eca23650e33177c39430e0da9be9351950db7c84d456648de65fff"
+    },
+    {
+      "path": "/tmp/omicsmatic-omnipath-java-20261206/final.jar",
+      "bytes": 250159170,
+      "allocated_bytes": 250167296,
+      "sha256": "794f6d1ed15bfc8241e3c503a0ce4de783d8063703875e1878eedb6e90e6cfda"
+    },
+    {
+      "path": "/tmp/omicsmatic-omnipath-java-20261206/direction.jar",
+      "bytes": 250160247,
+      "allocated_bytes": 250167296,
+      "sha256": "7c52a9196cb9fd3b508adb8832dc0e7cc3270adf6564338785673893994cb14f"
+    }
+  ],
+  "allocated_bytes": 750505984,
+  "logical_file_bytes": 750478522,
+  "free_bytes_before": 1701335375872,
+  "free_bytes_after": 1702085881856,
+  "measured_free_space_change_bytes": 750505984,
+  "preservation": "Independent P010 and P169 results and reference receipts remain outside transport. Checked file ownership, checksums and active same-user file descriptors and commands before removal.",
+  "restore": "Rebuild executableJar at the verified producer commits in BUILD.json. Each removed file was a transport copy."
+}
