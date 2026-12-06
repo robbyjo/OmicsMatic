@@ -1,0 +1,234 @@
+{
+  "status": "PASS",
+  "input": {
+    "status": "PASS",
+    "paper": "P232",
+    "basis": "A fresh reference-domain reconstruction. The paper specifies domains, but gives no exact sequence endpoints or historical A3M.",
+    "source_release": "1.5.5",
+    "selection": [
+      {
+        "accession": "P78504",
+        "start": 34,
+        "end": 334,
+        "reference_sequence_sha256": "9e09344716f80e5ff5d1f913ca90061a26fdaaf4f8836649f84bd66c1dbd4aa5",
+        "selected_sequence_sha256": "a54837d7cb02cc2e1b95424d1da87904f50030a29711af66ff175f1b25763791"
+      },
+      {
+        "accession": "Q04721",
+        "start": 298,
+        "end": 492,
+        "reference_sequence_sha256": "5c8f5b6440bac3e2b67ad896078aad514be41af2632116e225d863068420541a",
+        "selected_sequence_sha256": "2cbb309a21dc92ea0235fdcfe739af56b74a007f80f4749b9bae1da90d79e046"
+      }
+    ],
+    "genome": "Homo sapiens",
+    "mode": "mmseqs2_uniref_env",
+    "pairing": "unpaired_paired",
+    "public_service": "https://api.colabfold.com",
+    "query_sha256": "f01a48dcdd0be551c28c81a3fb53b94bdd6381654baffc5ac841caae6658f80a",
+    "a3m_sha256": "3fdd372856ec1a8071e1bb93b6ac084da4a1cdb392db74bac70ed92f318f5244",
+    "records": 37799,
+    "alignment_bytes": 21563507
+  },
+  "occupancy": {
+    "serialized_rows": 37799,
+    "unique_header_and_sequence": 37797,
+    "both_chains": 1749,
+    "JAG1_only": 13191,
+    "NOTCH2_only": 22857,
+    "empty": 0
+  },
+  "upstream_1_5_5": {
+    "unpaired": [
+      13191,
+      22857
+    ],
+    "paired": [
+      1749,
+      1749
+    ],
+    "lengths": [
+      301,
+      195
+    ],
+    "copies": [
+      1,
+      1
+    ]
+  },
+  "counts_include_query": true,
+  "objects": 10,
+  "total_bytes": 25532475,
+  "references": [
+    {
+      "name": "P232_domains.a3m",
+      "source": "ColabFold 1.5.5 unpaired_paired serialization",
+      "bytes": 21563507,
+      "sha256": "3fdd372856ec1a8071e1bb93b6ac084da4a1cdb392db74bac70ed92f318f5244",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/colabfold/P232-domain-msa-v1/P232_domains.a3m",
+      "generation": "1796594213244282",
+      "crc32c": "i1tREA==",
+      "full_generation_readback_verified": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/colabfold/P232-domain-msa-v1/P232_domains.a3m#1796594213244282",
+        "P232_domains.a3m"
+      ]
+    },
+    {
+      "name": "P232_domains.fasta",
+      "source": "Canonical human reference-domain reconstruction",
+      "bytes": 512,
+      "sha256": "f01a48dcdd0be551c28c81a3fb53b94bdd6381654baffc5ac841caae6658f80a",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/colabfold/P232-domain-msa-v1/P232_domains.fasta",
+      "generation": "1796594212910976",
+      "crc32c": "gJJe0g==",
+      "full_generation_readback_verified": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/colabfold/P232-domain-msa-v1/P232_domains.fasta#1796594212910976",
+        "P232_domains.fasta"
+      ]
+    },
+    {
+      "name": "input.json",
+      "source": "Sequence selection and request provenance",
+      "bytes": 1007,
+      "sha256": "102e713db84271b161f30b55c2c03fefebb9abf6954faf685a953bbf6d3796a7",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/colabfold/P232-domain-msa-v1/input.json",
+      "generation": "1796594212989369",
+      "crc32c": "Ehx/sw==",
+      "full_generation_readback_verified": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/colabfold/P232-domain-msa-v1/input.json#1796594212989369",
+        "input.json"
+      ]
+    },
+    {
+      "name": "unpaired-response.tar.gz",
+      "source": "Original unpaired MMseqs2 service response",
+      "bytes": 3072789,
+      "sha256": "a22fe3e520430ab95f0d257fca5139fe5703f389325dc3bed27a11b7eb1eb382",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/colabfold/P232-domain-msa-v1/unpaired-response.tar.gz",
+      "generation": "1796594212964075",
+      "crc32c": "8ZumnA==",
+      "full_generation_readback_verified": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/colabfold/P232-domain-msa-v1/unpaired-response.tar.gz#1796594212964075",
+        "unpaired-response.tar.gz"
+      ]
+    },
+    {
+      "name": "paired-response.tar.gz",
+      "source": "Original paired MMseqs2 service response",
+      "bytes": 241519,
+      "sha256": "aaaa55120736cf181b3383947e7c1d7955cb0b5b8153399ed0eb552f5bae409e",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/colabfold/P232-domain-msa-v1/paired-response.tar.gz",
+      "generation": "1796594212985241",
+      "crc32c": "M3miBg==",
+      "full_generation_readback_verified": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/colabfold/P232-domain-msa-v1/paired-response.tar.gz#1796594212985241",
+        "paired-response.tar.gz"
+      ]
+    },
+    {
+      "name": "config.json",
+      "source": "Original ColabFold batch configuration",
+      "bytes": 986,
+      "sha256": "ca0a16fa56e546b5e75b45cda70706c56e97604e091363c708b25e1b437ffa87",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/colabfold/P232-domain-msa-v1/config.json",
+      "generation": "1796594212989685",
+      "crc32c": "1ermUA==",
+      "full_generation_readback_verified": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/colabfold/P232-domain-msa-v1/config.json#1796594212989685",
+        "config.json"
+      ]
+    },
+    {
+      "name": "P78504.json",
+      "source": "https://rest.uniprot.org/uniprotkb/P78504.json (field-selected feature metadata)",
+      "bytes": 10090,
+      "sha256": "330fa26e3b94374fbf3fe1b494e02e6584dc52cd0112bc83d9841a22ec46b78a",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/colabfold/P232-domain-msa-v1/P78504.json",
+      "generation": "1796594212972867",
+      "crc32c": "v33pVw==",
+      "full_generation_readback_verified": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/colabfold/P232-domain-msa-v1/P78504.json#1796594212972867",
+        "P78504.json"
+      ]
+    },
+    {
+      "name": "Q04721.json",
+      "source": "https://rest.uniprot.org/uniprotkb/Q04721.json (field-selected feature metadata)",
+      "bytes": 23103,
+      "sha256": "e142d251ff20fb366daba01e8b1ceb6b835c45c4e3b92abfd6494b4c2088ba46",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/colabfold/P232-domain-msa-v1/Q04721.json",
+      "generation": "1796594212918120",
+      "crc32c": "6L54nw==",
+      "full_generation_readback_verified": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/colabfold/P232-domain-msa-v1/Q04721.json#1796594212918120",
+        "Q04721.json"
+      ]
+    },
+    {
+      "name": "5UK5-1.json",
+      "source": "https://data.rcsb.org/rest/v1/core/polymer_entity/5UK5/1",
+      "bytes": 479326,
+      "sha256": "9b9f1a7abe635f39eb5c85febe26acc0ddb4ac87b4a2e9d7397238715682589e",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/colabfold/P232-domain-msa-v1/5UK5-1.json",
+      "generation": "1796594213244740",
+      "crc32c": "hci2Bw==",
+      "full_generation_readback_verified": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/colabfold/P232-domain-msa-v1/5UK5-1.json#1796594213244740",
+        "5UK5-1.json"
+      ]
+    },
+    {
+      "name": "5UK5-2.json",
+      "source": "https://data.rcsb.org/rest/v1/core/polymer_entity/5UK5/2",
+      "bytes": 139636,
+      "sha256": "27336cefe45c834a6df5966220d006bf7b150ea4326449d66485e5cc5839936e",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/colabfold/P232-domain-msa-v1/5UK5-2.json",
+      "generation": "1796594213242932",
+      "crc32c": "f5JsQQ==",
+      "full_generation_readback_verified": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/colabfold/P232-domain-msa-v1/5UK5-2.json#1796594213242932",
+        "5UK5-2.json"
+      ]
+    }
+  ]
+}
