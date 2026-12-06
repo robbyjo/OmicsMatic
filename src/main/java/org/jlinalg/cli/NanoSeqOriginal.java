@@ -45,6 +45,7 @@ final class NanoSeqOriginal {
             case "site-table-original" -> siteTable();
             case "call-substitutions-original" -> substitutions();
             case "call-indels-original" -> indels();
+            case "run-original" -> workflow();
             default -> throw new IllegalArgumentException("Unknown original command " + op);
         }
         for (var e : inputs.entrySet()) if (!e.getValue().equals(FollowupSupport.hash(Path.of(e.getKey()))))
@@ -116,10 +117,14 @@ final class NanoSeqOriginal {
     }
 
     private void invoke(String name,List<String> args) throws Exception {
+        invoke(name,name,args);
+    }
+
+    private void invoke(String name,String label,List<String> args) throws Exception {
         var cmd=new ArrayList<>(List.of(program(name,true)));
         cmd.addAll(args); commands.add(List.copyOf(cmd));
         var pb=new ProcessBuilder(cmd).directory(work.toFile())
-                .redirectOutput(stage.resolve(name+".stdout").toFile()).redirectError(stage.resolve(name+".stderr").toFile());
+                .redirectOutput(stage.resolve(label+".stdout").toFile()).redirectError(stage.resolve(label+".stderr").toFile());
         if (runtime != null) pb.environment().put("PATH",runtime+File.pathSeparator+pb.environment().getOrDefault("PATH",""));
         Process child;
         try { child=pb.start(); }
@@ -128,7 +133,7 @@ final class NanoSeqOriginal {
             child.getOutputStream().close();
             if (timeout>0 && !child.waitFor(timeout,TimeUnit.SECONDS)) throw new IOException(name+" exceeded --timeout-seconds");
             int code=child.waitFor();
-            Path log=stage.resolve(name+".stderr");
+            Path log=stage.resolve(label+".stderr");
             if (code!=0) {
                 String tail;
                 try (var f=new RandomAccessFile(log.toFile(),"r")) {
@@ -139,11 +144,11 @@ final class NanoSeqOriginal {
                         tail.contains("not found in path") || tail.contains("loading shared libraries") ||
                         tail.contains("bad interpreter") || tail.contains("No such file or directory") && code==127)
                     throw new Missing(name+" is missing a runtime dependency. "+tail);
-                throw new IOException(name+" exited "+code+". See "+name+".stderr. "+tail);
+                throw new IOException(name+" exited "+code+". See "+label+".stderr. "+tail);
             }
             try (var rows=Files.lines(log)) {
                 if (rows.anyMatch(s -> s.toLowerCase(Locale.ROOT).contains("warn")))
-                    notes.add(name+" reported a warning. Inspect "+name+".stderr before interpreting calls.");
+                    notes.add(name+" reported a warning. Inspect "+label+".stderr before interpreting calls.");
             }
         } finally {
             if (child.isAlive()) {
@@ -276,6 +281,93 @@ final class NanoSeqOriginal {
         if (variants==0) notes.add("No substitution observations passed. Inspect coverage and filters before interpreting burden.");
         try (var in=FollowupSupport.textReader(expected("coverage.bed.gz"))) { while (in.readLine()!=null) { /* verify gzip */ } }
         promote("variants.var"); promote("coverage.bed.gz");
+    }
+
+
+    private void workflow() throws Exception {
+        String types=opts.getOrDefault("call-types","both");
+        if (!Set.of("substitutions","indels","both").contains(types)) throw new IOException("--call-types must be substitutions, indels or both");
+        var stages=new ArrayList<>(List.of("cov","part","dsa"));
+        if (!types.equals("indels")) stages.add("var");
+        if (!types.equals("substitutions")) stages.add("indel");
+        stages.add("post");
+        int threads=FollowupSupport.integer(opts,"threads",1,1,Integer.MAX_VALUE);
+        int jobs=FollowupSupport.integer(opts,"jobs",threads,1,threads);
+        Path parameters=opts.containsKey("parameters") ? NanoSeqCli.input(opts,"parameters") : null;
+        if (parameters!=null) track(parameters);
+        var settings=NanoSeqPipeline.settings(parameters,Set.copyOf(stages));
+        String ref=reference(),normal=alignment("normal",true),duplex=alignment("duplex",true);
+        // The pinned driver requires BAI/CRAI sidecars even when htslib accepts an alternative index.
+        for (String name : List.of(normal,duplex)) {
+            String suffix=name.endsWith(".cram") ? ".crai" : ".bai";
+            if (!Files.isRegularFile(work.resolve(name+suffix))) throw new Missing("The original driver requires "+name+suffix);
+        }
+        try (var lines=Files.lines(work.resolve(ref+".fai"))) {
+            if (lines.map(l->l.split("\t",2)[0]).anyMatch(c->!c.matches("[a-zA-Z0-9_][a-zA-Z0-9_.:+*%-]*")))
+                throw new IOException("Unsupported FASTA contig name for the original shell-based driver");
+        }
+        var base=List.of("--out",".","-R",ref,"-A",normal,"-B",duplex,"-t",String.valueOf(threads));
+        var phaseArgs=new LinkedHashMap<String,List<String>>();
+        for (String phase : stages) phaseArgs.put(phase,new ArrayList<>(settings.getOrDefault(phase,List.of())));
+        for (String k : List.of("include","exclude")) if (opts.containsKey(k))
+            phaseArgs.get("cov").addAll(List.of("--"+k,opts.get(k)));
+        phaseArgs.get("part").addAll(List.of("-n",String.valueOf(jobs)));
+        if (opts.containsKey("exclude-bed")) {
+            link(NanoSeqCli.input(opts,"exclude-bed"),"exclude.bed.gz");
+            phaseArgs.get("part").addAll(List.of("--excludeBED","exclude.bed.gz"));
+        }
+        for (var e : Map.of("snp-mask","-C","noise-mask","-D").entrySet()) {
+            if (opts.containsKey(e.getKey())) {
+                Path src=NanoSeqCli.input(opts,e.getKey());
+                String alias=e.getKey()+".bed.gz";
+                link(src,alias); link(Path.of(src+".tbi"),alias+".tbi");
+                phaseArgs.get("dsa").addAll(List.of(e.getValue(),alias));
+            } else {
+                notes.add("No "+e.getKey()+" supplied. Check mask coverage before interpreting the library.");
+            }
+        }
+        if (FollowupSupport.bool(opts,"skip-bam-checks",false)) {
+            phaseArgs.get("dsa").add("--no_test");
+            notes.add("Original preprocessing header checks were explicitly disabled. Verify the two libraries and their bundle tags.");
+        }
+        if (opts.containsKey("genome-contexts")) {
+            if (!stages.contains("var")) throw new IOException("--genome-contexts requires substitution calling");
+            link(NanoSeqCli.input(opts,"genome-contexts"),"genomic-contexts.tsv");
+            phaseArgs.get("post").addAll(List.of("--triNuc","genomic-contexts.tsv"));
+        }
+        Path tree=work.resolve("tmpNanoSeq");
+        result.put("stages",stages);
+        for (String phase : stages) {
+            var args=new ArrayList<>(base); args.add(phase); args.addAll(phaseArgs.get(phase));
+            invoke("runNanoSeq.py",phase,args);
+            Path dir=tree.resolve(phase);
+            switch (phase) {
+                case "cov" -> {
+                    int n=NanoSeqPipeline.parts(dir);
+                    NanoSeqPipeline.checkpoint(dir,n,".cov.bed.gz");
+                    result.put("covered_contigs",n);
+                }
+                case "part" -> {
+                    if (!Files.isRegularFile(dir.resolve("1.done")) || !Files.isRegularFile(dir.resolve("intervalsPerCPU.dat")))
+                        throw new IOException("Incomplete original interval partition");
+                }
+                case "dsa","var","indel" -> {
+                    if (NanoSeqPipeline.parts(dir)!=jobs) throw new IOException("Wrong partition count for "+phase);
+                    String suffix=switch (phase) { case "dsa" -> ".dsa.bed.gz"; case "var" -> ".var"; default -> ".indel.filtered.vcf.gz"; };
+                    NanoSeqPipeline.checkpoint(dir,jobs,suffix);
+                    if (phase.equals("dsa")) {
+                        long rows=0;
+                        for (int i=1;i<=jobs;i++) {
+                            Path file=dir.resolve(i+suffix);
+                            if (Files.size(file)>0) rows+=sites(file,stages.contains("indel"));
+                        }
+                        result.put("duplex_site_rows",rows);
+                    }
+                }
+                case "post" -> NanoSeqPipeline.collect(tree,products,stages,result,notes);
+                default -> throw new AssertionError(phase);
+            }
+        }
     }
 
     private void indels() throws Exception {

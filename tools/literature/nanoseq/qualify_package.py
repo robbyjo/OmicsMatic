@@ -20,12 +20,12 @@ def run(args):
     jar = args.jar.resolve()
     report = {"jar_bytes": jar.stat().st_size, "jar_sha256": digest(jar)}
     with ZipFile(jar) as z:
-        modules = ["Cli", "Collect", "Native", "Original", "Efficiency"]
+        modules = ["Cli", "Collect", "Native", "Original", "Efficiency", "Pipeline"]
         assert all("org/jlinalg/cli/NanoSeq" + m + ".class" in z.namelist() for m in modules)
     results = {}
     base = [str(args.java), "-jar", str(jar), "nanoseq"]
     help_text = subprocess.run(base + ["--help"], check=True, capture_output=True, text=True).stdout
-    for op in ["site-table-original", "call-substitutions-original", "call-indels-original", "sample-bundles-original",
+    for op in ["run-original", "site-table-original", "call-substitutions-original", "call-indels-original", "sample-bundles-original",
                "tag-bundles-original", "collect-calls", "burden", "efficiency"]:
         assert op in help_text
 
@@ -90,6 +90,7 @@ def run(args):
     tool.mkdir()
     for name, op, opts in [
         ("missing-substitution-runtime", "call-substitutions-original", ["--sites", args.site_control.resolve(), "--runtime-dir", tool]),
+        ("missing-workflow-input", "run-original", ["--reference", work/"missing.fa"]),
         ("missing-site-input", "site-table-original", ["--reference", work/"missing.fa", "--region", "1", "--begin", "0", "--end", "1"]),
         ("missing-indel-input", "call-indels-original", ["--sites", args.site_control.resolve(), "--duplex", work/"missing.bam"]),
         ("missing-tag-input", "tag-bundles-original", ["--bam", work/"missing.bam"]),
@@ -110,7 +111,7 @@ def run(args):
         r = ET.parse(f).getroot()
         assert all(int(r.get(k, 0)) == 0 for k in ("errors", "failures", "skipped"))
         suites[r.get("name")] = int(r.get("tests"))
-    assert sorted(suites.values()) == [3, 3, 4]
+    assert sorted(suites.values()) == [2, 3, 3, 4]
     report.update(status="PASS", local_tests=suites, packaged_cases=results)
     return report
 

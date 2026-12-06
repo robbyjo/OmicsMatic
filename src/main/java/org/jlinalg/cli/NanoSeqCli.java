@@ -9,6 +9,8 @@ final class NanoSeqCli {
     private NanoSeqCli() {}
 
     static final String HELP = """
+        nanoseq run-original --normal BAM --duplex BAM --reference FA [--snp-mask BED.GZ --noise-mask BED.GZ]
+            [--threads N --jobs N --include CONTIGS --exclude CONTIGS --parameters TSV] --out NEW
         nanoseq tag-bundles-original | sample-bundles-original --bam FILE --out NEW
         nanoseq site-table-original --normal BAM --duplex BAM --reference FA --region CONTIG
             --begin N --end N [--snp-mask BED.GZ --noise-mask BED.GZ --base-quality N --mapq N] --out NEW
@@ -22,6 +24,7 @@ final class NanoSeqCli {
         Original commands use executables in --runtime-dir DIR, NANOSEQ_BIN or PATH.
         DSA coordinates are zero-based and include both endpoints. Alignments may be indexed BAM or CRAM.
         Site-table and calling commands accept a two-column TSV of original numeric switches and values.
+        Whole-library --parameters uses three columns: stage, original numeric switch and value.
         The collection manifest contains one caller .var path per line, in partition order.
         See docs/literature/nanoseq/WORKFLOW.md for filters, indexed inputs and dependency instructions.
         """;
@@ -29,6 +32,8 @@ final class NanoSeqCli {
     private static Set<String> allowed(String op) {
         var keys = new HashSet<String>(Set.of("out"));
         keys.addAll(switch (op) {
+            case "run-original" -> Set.of("normal","duplex","reference","snp-mask","noise-mask","threads","jobs",
+                    "include","exclude","exclude-bed","genome-contexts","skip-bam-checks","call-types","parameters");
             case "tag-bundles-original" -> Set.of("bam");
             case "sample-bundles-original" -> Set.of("bam","min-reads");
             case "site-table-original" -> Set.of("normal","duplex","reference","region","begin","end","snp-mask",

@@ -2,6 +2,19 @@
 
 Use the matched normal sample, the tagged duplex library, and the same reference build for alignments, masks and coordinates. These commands implement read-bundle preparation, regional site tables, substitution and indel calling, and numerical postprocessing. Run `nanoseq --help` from the OmicsMatic JAR for the full command list. The comparative reference is cancerit/NanoSeq release 3.5.5, commit `fc6f91e1d438bcb38c80dc9a65cfdf9689d21db7`. Its Python driver displays 3.5.4 when asked for the version. [Pinned upstream source](https://github.com/cancerit/NanoSeq/tree/fc6f91e1d438bcb38c80dc9a65cfdf9689d21db7)
 
+## Run a whole library
+
+```sh
+omicsmatic nanoseq run-original --normal normal.bam --duplex duplex.bam --reference genome.fa \
+  --snp-mask SNP.sorted.bed.gz --noise-mask NOISE.sorted.bed.gz --threads 4 --jobs 4 --out library
+```
+
+The original 3.5.5 driver computes coverage, partitions the requested contigs across jobs, constructs duplex site tables, runs both callers and gathers the original postprocessing products. `--call-types substitutions` or `--call-types indels` selects a single caller. The default is both. `--include` and `--exclude` accept the driver's comma-separated contig patterns. `--exclude-bed` accepts gzipped BED intervals to remove during partitioning. Supply `--genome-contexts` for a custom trinucleotide opportunity table. The number of jobs must be between one and the number of threads. BAM inputs to this driver need BAI indices, CRAM inputs need CRAI indices, and the selected contigs must agree in length and order with the reference and the two alignment headers.
+
+For a whole library, `--parameters` accepts **three tab-separated columns** per row. The first is the stage (`cov`, `part`, `dsa`, `var` or `indel`), the second is an original numeric switch, and the third is its value. For example, `var<TAB>-c<TAB>0` changes the substitution clipping threshold only. The regional commands below use two-column parameter files. Each stage writes its own command log and settings. Final output includes the original indexed VCFs, effective coverage, caller CSVs and the upstream burden tables when substitutions are enabled.
+
+**Check event counts in the VCFs.** An original test with no substitutions produced a misleading variant count in the release's `summary.txt`. The same summary also counts distinct read-bundle records separately at a shared genomic site. Use the final calls to count genomic events, and the detailed tables for observation counts and mutation burdens. Full-library and regional denominators depend on the genomic span and filters. [Original driver](https://github.com/cancerit/NanoSeq/blob/fc6f91e1d438bcb38c80dc9a65cfdf9689d21db7/python/runNanoSeq.py)
+
 ## Run a region
 
 For the original commands, install the NanoSeq executables on Linux and put their bin directory on PATH or pass `--runtime-dir DIR`. The adapter also accepts `NANOSEQ_BIN`. Build the pinned checkout using the upstream installation instructions. The indel stages additionally use Perl, File::Which, Capture::Tiny, R, deepSNV, vcfR, GenomicRanges, Rsamtools, MASS, samtools, bcftools, bgzip, tabix, gzip and zcat. Use `--timeout-seconds N` when a runtime limit is needed for each external program. [Upstream installation and examples](https://github.com/cancerit/NanoSeq/blob/fc6f91e1d438bcb38c80dc9a65cfdf9689d21db7/README.md)
