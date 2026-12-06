@@ -2,8 +2,8 @@
   "schema_version": 1,
   "upstream_version": "1.5.5",
   "upstream_commit": "d79f2a5a0780170be392da3ba0e7d0eb86a36238",
-  "jar_sha256": "04995066480b0260d096961662d19d9be9f005b9815fb3d893623ccf219a7118",
-  "jar_bytes": 250126242,
+  "jar_sha256": "31fb0cb059ed9cd1f5ed3aec5146a1e223022263bd090d2b62a52edf5ee78971",
+  "jar_bytes": 250126681,
   "tests": {
     "org.jlinalg.cli.MapMyCellsAssignmentsTest": {
       "tests": 4,
@@ -12,7 +12,7 @@
       "skipped": 0
     },
     "org.jlinalg.cli.MapMyCellsCliTest": {
-      "tests": 4,
+      "tests": 5,
       "errors": 0,
       "failures": 0,
       "skipped": 0
@@ -33,12 +33,12 @@
   },
   "sources": {
     "build.gradle": "9074dd0f7f9a4626b9ffb257a66cb5634b8f805b2a6410e6b5894f7118bb52d1",
-    "src/main/java/org/jlinalg/cli/MapMyCellsCli.java": "ea88bac71aa87b7d8a95651d679fd951c3719bcbb5d6cf232237a4809c896294",
+    "src/main/java/org/jlinalg/cli/MapMyCellsCli.java": "7a4141388edc202fcf215dc91f6f28f6e812ae30f93086c9921a1c57371c390c",
     "src/main/java/org/jlinalg/cli/MapMyCellsAssignments.java": "6abca4b307176840a898191ab80f3b4650310cd6f5bb34830f74bfdffeac398a",
     "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "6345d804d89c74e8865d04e90cb1e6777dac7f07b1051e51e59546103ab96f26",
     "src/test/java/org/jlinalg/cli/MapMyCellsAssignmentsTest.java": "0f3eef45964db69302fc8ca297319517b9fc7f04904535a5ed14ee5e90ec39d8",
-    "src/test/java/org/jlinalg/cli/MapMyCellsCliTest.java": "1d0c3fbbb16abb7cc7c64d1514cf6eb7a667a060648a29f5ffeac9bfa916448b",
-    "src/main/resources/org/jlinalg/omics/mapmycells/driver.py": "ed3438f24d4776fe6593a82ff2806515a11a086d301316620128b7135c335e47"
+    "src/test/java/org/jlinalg/cli/MapMyCellsCliTest.java": "4451d82fb36ffc94ec29a7c386434a89b38aab4dceba539a2e4d7cd51ba85e86",
+    "src/main/resources/org/jlinalg/omics/mapmycells/driver.py": "e343bd4f582c844e7a8db899c7fdc686a42239b09e669bd84af51891b7562819"
   },
   "sha256_packaged_class": {
     "org/jlinalg/cli/JLinAlgCli.class": "a1a9d1ff5fd39baf93d1244ab45e37df83965d24ff2920d486430749379767c9",
@@ -46,11 +46,11 @@
     "org/jlinalg/cli/MapMyCellsAssignments$Summary.class": "28c4bc01537b8dcdcb6778eb91b490e316377c8faf7be7a90212c1853f00ad23",
     "org/jlinalg/cli/MapMyCellsAssignments$Tree.class": "27881c0d9110734008ba3555a0a2e6b4c498999664510c86cda56f4d8d5b36b4",
     "org/jlinalg/cli/MapMyCellsAssignments.class": "7119eb7532f6e95822d90872ea3861cc0d824d3aac5515b6d74d82b8dc829fe5",
-    "org/jlinalg/cli/MapMyCellsCli$Unavailable.class": "2e4731455e618728456799db2e3b7642080c749fd208bc655b88ca4e1ebaf7e2",
-    "org/jlinalg/cli/MapMyCellsCli.class": "e9e21c607769d65d7152b16766b61dae0002046f2656925072ff9e8ddb22821a"
+    "org/jlinalg/cli/MapMyCellsCli$Unavailable.class": "97d2ca10a167415ff57dbc32c9dce47138b7368a8e9d0bfd48c8fa2847e35ec6",
+    "org/jlinalg/cli/MapMyCellsCli.class": "afc1c32e94a43bda7266d1d68927a02d177519106dbe58b082bf19c1df1c7316"
   },
   "sha256_packaged_resources": {
-    "org/jlinalg/omics/mapmycells/driver.py": "ed3438f24d4776fe6593a82ff2806515a11a086d301316620128b7135c335e47"
+    "org/jlinalg/omics/mapmycells/driver.py": "e343bd4f582c844e7a8db899c7fdc686a42239b09e669bd84af51891b7562819"
   },
   "build": {
     "gradle": "9.7.1",
@@ -64,5 +64,18 @@
     "gson_sha256": "dd0ce1b55a3ed2080cb70f9c655850cda86c206862310009dcb5e5c95265a5e0",
     "jdistlib_sha256": "8b50aaa11d2cbd512525e0d74f8e609f40db9f4fc179ccb7a885a82257e0ac81"
   },
-  "scope": "Real Python without the external Allen package demonstrates SKIP3. Native streaming result extraction, malformed input and no-clobber run from the packaged entry point on Windows. Original Allen assignment from a genuine H5AD using the installed v1.5.5 runtime is compared on Linux in the accompanying original-software evidence."
+  "scope": "Real Python without the external Allen package demonstrates SKIP3. Native streaming result extraction, malformed input and no-clobber run from the packaged entry point on Windows. Original Allen assignment from a genuine H5AD using the installed v1.5.5 runtime is compared on Linux in the accompanying original-software evidence.",
+  "qualified_producers": [
+    {
+      "jar_sha256": "04995066480b0260d096961662d19d9be9f005b9815fb3d893623ccf219a7118",
+      "jar_bytes": 250126242,
+      "source_checkpoint": "7d8edd4d10e2d907bea1229b14741a7484873af7",
+      "scope": "Initial independent real-data and original-run comparisons; this package reports original backend failure on stderr and runtime.log."
+    },
+    {
+      "jar_sha256": "31fb0cb059ed9cd1f5ed3aec5146a1e223022263bd090d2b62a52edf5ee78971",
+      "jar_bytes": 250126681,
+      "scope": "Production package with the original exception preserved in WARNINGS.md even when upstream cleanup follows it. Scientific settings and mapping algorithm are identical."
+    }
+  ]
 }

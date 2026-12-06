@@ -75,6 +75,14 @@ class MapMyCellsCliTest {
         assertEquals(warning,Files.readString(result.resolve("WARNINGS.md")));
     }
 
+    @Test void preservesUpstreamExceptionWhenCleanupIsTheFinalLogLine() throws Exception {
+        Path logFile = Files.writeString(temp.resolve("runtime.log"),"Traceback...\nFILE TRACKER: cleaning up\n");
+        Files.writeString(temp.resolve("upstream-error.json"),"{\"type\":\"RuntimeError\",\"message\":\"No shared marker genes\"}");
+        assertEquals("RuntimeError: No shared marker genes",MapMyCellsCli.upstreamProblem(temp,logFile));
+        Files.delete(temp.resolve("upstream-error.json"));
+        assertEquals("FILE TRACKER: cleaning up",MapMyCellsCli.upstreamProblem(temp,logFile));
+    }
+
     @Test void absentInterpreterIsAnActionableSkipBeforeOpeningScientificInputs() throws Exception {
         Path source = Files.writeString(temp.resolve("supplied"),"original");
         Path result = temp.resolve("no_runtime");

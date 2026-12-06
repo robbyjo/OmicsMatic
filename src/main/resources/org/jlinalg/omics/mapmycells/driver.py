@@ -69,4 +69,12 @@ def main(request):
 
 
 if __name__ == "__main__":
-    sys.exit(main(Path(sys.argv[1])))
+    try:
+        status = main(Path(sys.argv[1]))
+    except Exception as error:
+        # Allen may print cleanup messages after the traceback during interpreter shutdown.
+        # Save the actionable exception independently of stdout/stderr ordering.
+        detail = {"type": type(error).__name__, "message": str(error).strip()[:4096]}
+        Path("upstream-error.json").write_text(json.dumps(detail), encoding="utf-8")
+        raise
+    sys.exit(status)

@@ -147,7 +147,7 @@ final class MapMyCellsCli {
         int code = invoke(python,work,log,timeout);
         manifest.put("runtime_exit_code",code);
         if (code == 3) throw new Unavailable(tail(log));
-        if (code != 0) throw new IOException("Allen mapper exited " + code + ". " + tail(log));
+        if (code != 0) throw new IOException("Allen mapper exited " + code + ". " + upstreamProblem(work,log));
         for (String name : List.of("mapping.json","mapping.csv","query-audit.json")) requireProduct(work,name);
         int n = MapMyCellsAssignments.write(work.resolve("mapping.json"),work);
         Map<?,?> audit = NextflowFiles.object(NextflowFiles.json(work.resolve("query-audit.json"),4*1024*1024));
@@ -199,6 +199,17 @@ final class MapMyCellsCli {
                 if (p.isAlive()) p.destroyForcibly();
             }
         }
+    }
+
+    static String upstreamProblem(Path work, Path log) throws IOException {
+        Path error = work.resolve("upstream-error.json");
+        if (Files.isRegularFile(error,LinkOption.NOFOLLOW_LINKS)) {
+            Map<?,?> detail = NextflowFiles.object(NextflowFiles.json(error,64*1024));
+            String kind = NextflowFiles.text(detail.get("type"));
+            String message = NextflowFiles.text(detail.get("message"));
+            return message.isBlank() ? kind : kind + ": " + message;
+        }
+        return tail(log);
     }
 
     private static String tail(Path log) throws IOException {
