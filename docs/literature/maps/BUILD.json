@@ -1,7 +1,7 @@
 {
   "status": "PASS",
-  "jar_sha256": "a22623987850923244c270d14bff888a4a6207cd329826de69f4e2e6ae6e127b",
-  "jar_bytes": 250594292,
+  "jar_sha256": "44879de402287e304c5136dd0d5a767c04377ca14321e350e8fcf10de6aa71ce",
+  "jar_bytes": 250594346,
   "tests": {
     "org.jlinalg.cli.MapsCliTest": 2,
     "org.jlinalg.cli.MapsPeaksTest": 3,
@@ -60,13 +60,13 @@
     "MAPS_peak_formatting.r": "15e582f09133f1c9edd86b0252bbb908aeeffc2392799cc91b8b13c111998ac1"
   },
   "github_actions_used": false,
-  "source_commit": "bbfed30eb1b3393b576695832b5b1526a4493f1f",
+  "source_commit": "7abb4923f60096698f9f346b273b5398399bebe2",
   "sources": {
     ".gitattributes": "ff9d24833560d7f964d6598bf515430b4533ce9de191a03d7ae29a0a97a85a9a",
     "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "55d220318f2963dbb690938df62471ad01f1ad3fdfdad90064eb88f668538595",
     "src/main/java/org/jlinalg/cli/MapsCli.java": "0a5b1760675620e38ae1c8709b9c0904fc31c06e9d24797fb35965cd5d016399",
     "src/main/java/org/jlinalg/cli/MapsInputs.java": "1f0507f4fa3e7c915a9e42a0a2cc6ef3e073222d638315deff90eafd9a8703f7",
-    "src/main/java/org/jlinalg/cli/MapsOriginal.java": "3ac37a1c1688e317b0c1913dd7877b95af5bd94de8a40e2e7bf8e6af8d50c240",
+    "src/main/java/org/jlinalg/cli/MapsOriginal.java": "4037e88e124f12cc11ba27abb7a145aef52abb67a29013a88ea3a95e5b621ddd",
     "src/main/java/org/jlinalg/cli/MapsPeaks.java": "baf81cade7518e812fd5d27a05d9831e5a7da11b13917c4fc21c12730caba403",
     "src/main/java/org/jlinalg/cli/MapsPrepare.java": "b96f5a0a07273a02d870d2b9325372cde8b88da4ac617343b16a670e59689061",
     "src/test/java/org/jlinalg/cli/MapsCliTest.java": "883f8d15fa8c56138da787cf143f401eb2e5afd5c3e5bfc850a86a31c98296df",
@@ -78,9 +78,10 @@
     "src/main/resources/org/jlinalg/omics/maps/MAPS_peak_formatting.r": "15e582f09133f1c9edd86b0252bbb908aeeffc2392799cc91b8b13c111998ac1",
     "src/main/resources/org/jlinalg/omics/maps/MAPS_regression_and_peak_caller.r": "85e66cc34fc4e06891495c8bb60cbaaad4ecb6e2fbf3cc2caa72ef99e68578c6",
     "docs/literature/maps/WORKFLOW.md": "c9715956511f28da18ab9c119bffc8b7b7d1a677ffc3fa8b3133432c3e1c3988",
-    "tools/literature/maps/qualify_package.py": "9fe7c8006e20882115b9c1878350be9f896757e1a27c070021cec2b4cf06b5f2"
+    "tools/literature/maps/qualify_package.py": "9fe7c8006e20882115b9c1878350be9f896757e1a27c070021cec2b4cf06b5f2",
+    "tools/literature/maps/check_relative_input.py": "7ddb31a98ba8121d7877ccf8bdf37bcbed6eff3a17a00f66b76bbfadf8a57e3e"
   },
-  "linux_transfer_sha256": "a22623987850923244c270d14bff888a4a6207cd329826de69f4e2e6ae6e127b",
+  "linux_transfer_sha256": "44879de402287e304c5136dd0d5a767c04377ca14321e350e8fcf10de6aa71ce",
   "upstream_commit": "0dfac91b74f465f49b130ef3007de1857d62ba66",
   "build_tasks": [
     "test --tests org.jlinalg.cli.Maps*Test",
@@ -93,5 +94,6 @@
     "pandas": "2.3.3",
     "numpy": "2.4.4"
   },
-  "windows_format_warning": "R startup could not set four C.UTF-8 locale categories. All 14 BEDPE fields compared successfully."
+  "windows_format_warning": "R startup could not set four C.UTF-8 locale categories. All 14 BEDPE fields compared successfully.",
+  "linux_relative_symlink_comparison": "RELATIVE-INPUT.json"
 }

@@ -1,0 +1,71 @@
+{
+  "status": "PASS",
+  "jar_sha256": "44879de402287e304c5136dd0d5a767c04377ca14321e350e8fcf10de6aa71ce",
+  "raw_pairs": 7,
+  "direct_counted_bins": {
+    "and_records": [
+      [
+        20000,
+        80000,
+        2
+      ]
+    ],
+    "xor_records": [
+      [
+        10000,
+        80000,
+        2
+      ],
+      [
+        20000,
+        70000,
+        1
+      ]
+    ]
+  },
+  "comparisons": {
+    "native": {
+      "and": {
+        "rows": 1,
+        "columns": 20,
+        "out_of_tolerance_by_column": {},
+        "max_abs_difference_by_column": {
+          "effective_length1": 0,
+          "effective_length2": 0
+        },
+        "ordered_rows_checked": true,
+        "byte_identical": false
+      },
+      "xor": {
+        "rows": 2,
+        "columns": 20,
+        "out_of_tolerance_by_column": {},
+        "max_abs_difference_by_column": {
+          "effective_length1": 0,
+          "effective_length2": 0
+        },
+        "ordered_rows_checked": true,
+        "byte_identical": false
+      }
+    },
+    "adapter": {
+      "and": {
+        "rows": 1,
+        "columns": 20,
+        "out_of_tolerance_by_column": {},
+        "max_abs_difference_by_column": {},
+        "ordered_rows_checked": true,
+        "byte_identical": true
+      },
+      "xor": {
+        "rows": 2,
+        "columns": 20,
+        "out_of_tolerance_by_column": {},
+        "max_abs_difference_by_column": {},
+        "ordered_rows_checked": true,
+        "byte_identical": true
+      }
+    }
+  },
+  "behavior": "Original special-case removes the preceding first-peak bin from the union, including when a second peak independently covers it."
+}

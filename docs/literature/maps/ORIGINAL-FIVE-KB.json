@@ -1,0 +1,59 @@
+{
+  "jar_sha256": "44879de402287e304c5136dd0d5a767c04377ca14321e350e8fcf10de6aa71ce",
+  "source_feature": {
+    "name": "mm10-features-5kb.tsv",
+    "source": "https://raw.githubusercontent.com/ijuric/MAPS/21222de72b30457365af378a84e27a9b05f86e36/MAPS_data_files/mm10/genomic_features/F_GC_M_MboI_5Kb_el.mm10.txt",
+    "bytes": 23112658,
+    "sha256": "d93ec4b6c9ad0403a43e2bb7b565ab83be9702384288592643c1704997d61183",
+    "git_blob_sha1": "f4d05c96c92bd0029e248b46edab7027398bb108",
+    "uri": "gs://fhs-data/joehanes/omicsmatic/references/maps/ijuric-21222de7-mm10-5kb/mm10-features-5kb.tsv",
+    "generation": "1796560163291387",
+    "gcs_crc32c": "5Gr3Dw==",
+    "full_generation_readback_verified": true,
+    "restore": [
+      "gcloud",
+      "storage",
+      "cp",
+      "gs://fhs-data/joehanes/omicsmatic/references/maps/ijuric-21222de7-mm10-5kb/mm10-features-5kb.tsv#1796560163291387",
+      "mm10-features-5kb.tsv"
+    ]
+  },
+  "source_tracking": "Bin width derived from both ends of all 47 older published interactions. Uses the later released test_set1 mm10 FEATHER files; exact older FEATHER and software environment were not versioned with that table.",
+  "original_exits": [
+    0,
+    0,
+    0
+  ],
+  "prepare_files": 40,
+  "prepare_rows": 11402,
+  "adapter": {
+    "rows": 37,
+    "columns": 14,
+    "out_of_tolerance_by_column": {},
+    "max_abs_difference_by_column": {},
+    "ordered_rows_checked": true,
+    "byte_identical": true
+  },
+  "native": {
+    "rows": 37,
+    "columns": 14,
+    "out_of_tolerance_by_column": {},
+    "max_abs_difference_by_column": {
+      "fdr": 0,
+      "ClusterNegLog10P": 1.4210854715202004e-13
+    },
+    "ordered_rows_checked": true,
+    "byte_identical": false
+  },
+  "published": {
+    "earlier_rows": 47,
+    "current_rows": 37,
+    "shared_anchors": 37,
+    "earlier_only": 10,
+    "current_only": 0,
+    "shared_with_equal_count": 0,
+    "shared_with_equal_class": 30,
+    "shared_with_equal_summit": 35
+  },
+  "status": "PASS"
+}
