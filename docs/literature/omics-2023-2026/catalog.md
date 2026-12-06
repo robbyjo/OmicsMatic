@@ -1,3 +1,17 @@
+# plotsr synteny and structural rearrangements
+
+250 papers · 572 named tools · 308 validated families (77 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 243 missing labels.
+
+Native Java reads ordered SyRI or BEDPE comparisons, reports chromosome homology and selected structural blocks, and draws a chromosome-and-ribbon SVG. The render command runs original plotsr 1.0.0 for figures with the upstream marker, track, styling and region options.
+
+**Warnings and required actions**
+
+Supply the structural calls and matched genome sizes or FASTAs in adjacent-genome order. Inspect WARNINGS.md and the input names for SKIP3. Install the pinned Python environment to use render. For FAIL2, check chromosome identifiers, coordinate bounds, assembly order and upstream logs. Retry in a fresh output directory. The original R5 recipe on Windows produced a 2,125 × 2,609 regional PNG. The shipped example is 2,595 × 1,726, so its exact figure settings remain unresolved.
+
+[Command and comparison results](../../literature/plotsr/WORKFLOW.md)
+
+---
+
 # KIN ancient-genome kinship inference and report comparison
 
 250 papers · 572 named tools · 307 validated families (76 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 244 missing labels.
@@ -3928,7 +3942,7 @@ Nature · 2026-08-26 · [DOI](https://doi.org/10.1038/s41586-026-10932-7) · [Pr
 | HyPhy | Used aBSREL, reported as 2.5.48, on 15,734 filtered gene alignments and pruned/foreground-labeled mammal trees with --code Universal --branches Foreground. Separately ran BUSTED-MH on multiple orthologue cohorts and HyPhy MEME with --resample 100 to identify diversifying-selection codons in CD45. | Methods / Selection scans and evolutionary rates / aBSREL |
 | IQ-TREE | Inferred mammalian species and gene trees across 536 genomes with reported GTR+F3x4+R6, 1,000 ultrafast and SH-aLRT replicates, BNNI, safe mode and saved best-model NEXUS. The inferred species tree was then used in a separate MCMCtree/PAML dating analysis. | Methods / Phylogenetics |
 | minimap2 | Aligned masked bat genomes at the assembly level with minimap2 before SyRI structural comparison and plotsr visualization. | Methods / Structural variation |
-| plotsr | The authors plotted SyRI structural rearrangements with plotsr after aligning the 22 primary autosomal scaffolds of Nearctic Myotis assemblies using minimap2. | Methods / Structural variation |
+| plotsr | The authors masked repetitive regions, oriented and aligned the primary autosomal scaffolds with minimap2, called structural rearrangements with SyRI and used plotsr for visualization. | Methods / Structural variation |
 | SyRI | The authors aligned oriented, repeat-masked autosomes with minimap2, called structural variation with SyRI and visualized the calls with plotsr. | Methods / Structural variation |
 
 XML SHA-256: `b688f442bff972b85dc77f7c9b9899dac740bfc5bac0f7382dddbcd6994e5bb0`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
@@ -4861,7 +4875,7 @@ Nature Genetics · 2024-11-04 · [DOI](https://doi.org/10.1038/s41588-024-01967-
 | LDpred2 | Calculated polygenic scores for grape traits using LDpred2, reported as version 1.12.4. Clustered genomic variations before a 70/20/10 training/tuning/test split; the figure explicitly labels LDpred2-auto phenotype prediction. | Methods / Polygenic scores |
 | minimap2 | Aligned ONT reads to grape assemblies with minimap2 2.26 to assess split-read gaps and assembly continuity in IGV. | Methods / De novo genome assembly |
 | PLINK | The grape pangenome study attributes SNP/SV LD calculation to PLINK and separately performs PLINK PCA before PHATE embedding of PCs. | Methods / Pangenome variation maps |
-| plotsr | The authors used plotsr 1.0.0 to visualize the haplotype alignments from SyRI 1.6.3 in a comparative analysis of grape assemblies. | Methods / Comparative genomics |
+| plotsr | The authors visualized SyRI 1.6.3 alignments with plotsr 1.0.0, following the comparative genomics of 27 Vitis haplotypes and one Muscadinia outgroup assembly. | Methods / Comparative genomics |
 | RepeatMasker | Used RepeatMasker 4.1.2 for homology-based TE annotation across29haplotypes with nonredundant repeat catalogs built using RepeatModeler2.0.4 and EDTA2.0.1. | Methods / The annotation of genome assemblies |
 | selscan | selscan calculated the cross-population extended haplotype homozygosity statistic to assess divergence among grape groups in the selection analysis. | Methods / Population genetic analyses |
 | STAR | Mapped fruit RNA-seq from grapevine accessions and developmental stages to PNT2T with STAR 2.4.2 before separate featureCounts expression quantification and enrichment analyses. | Methods / Transcriptome and GO enrichment analyses |

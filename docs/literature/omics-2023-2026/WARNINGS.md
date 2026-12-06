@@ -1,3 +1,17 @@
+# plotsr synteny and structural rearrangements
+
+250 papers · 572 named tools · 308 validated families (77 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 243 missing labels.
+
+Native Java reads ordered SyRI or BEDPE comparisons, reports chromosome homology and selected structural blocks, and draws a chromosome-and-ribbon SVG. The render command runs original plotsr 1.0.0 for figures with the upstream marker, track, styling and region options.
+
+**Warnings and required actions**
+
+Supply the structural calls and matched genome sizes or FASTAs in adjacent-genome order. Inspect WARNINGS.md and the input names for SKIP3. Install the pinned Python environment to use render. For FAIL2, check chromosome identifiers, coordinate bounds, assembly order and upstream logs. Retry in a fresh output directory. The original R5 recipe on Windows produced a 2,125 × 2,609 regional PNG. The shipped example is 2,595 × 1,726, so its exact figure settings remain unresolved.
+
+[Command and comparison results](../../literature/plotsr/WORKFLOW.md)
+
+---
+
 # KIN ancient-genome kinship inference and report comparison
 
 250 papers · 572 named tools · 307 validated families (76 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 244 missing labels.

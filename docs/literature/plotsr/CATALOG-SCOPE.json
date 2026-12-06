@@ -1,0 +1,119 @@
+{
+  "jar_sha256": "09ae09e82055fc93c2708f6d716756e7150a014952bc41f0b3a8f00e05059b44",
+  "jar_bytes": 250299511,
+  "source_commit": "7811d80db391c4ba9b31ec53bdbe322bf6b0534f",
+  "upstream_commit": "ce7641710f2f76ee6c09e1502a796a17b583f06f",
+  "public_commands": [
+    "plotsr inspect",
+    "plotsr draw",
+    "plotsr render"
+  ],
+  "native_commands": [
+    "plotsr inspect",
+    "plotsr draw"
+  ],
+  "upstream_commands": [
+    "plotsr render"
+  ],
+  "original_geometry": {
+    "cases": 16,
+    "ribbon_vertices_compared": 177192,
+    "original_drawing_failures": {
+      "ribbon": "AttributeError: 'float' object has no attribute 'split'"
+    }
+  },
+  "original_figures": {
+    "full_rasters_compared": 13,
+    "pixels_compared": 24582038,
+    "linux_style": "Only the six explicit Arial tags in the marker/track manifests were changed to the installed DejaVu Sans for these Linux controls. All scientific data and other plot settings match the released examples."
+  },
+  "study_comparisons": {
+    "P066": {
+      "chromosomes": {
+        "V25": {
+          "syri_rows": 320895,
+          "selected_blocks": 18,
+          "minimum_bp": 10000
+        }
+      },
+      "published_panel": {
+        "printed_blocks": 12,
+        "regenerated_blocks": 18,
+        "matched_blocks": 1,
+        "endpoints_compared": 4,
+        "endpoints_within_tolerance": 4,
+        "tolerance_bp": 42096
+      },
+      "historical_full_figure_reproduced": false,
+      "released_workbook": {
+        "event_rows": 64852,
+        "species_type_strata": 45,
+        "all_larger_than_10kb_strata_exact": true,
+        "coordinate_derived_10kb_strata_exact": 41
+      }
+    },
+    "P109": {
+      "chromosomes": {
+        "chr1": {
+          "syri_rows": 70007,
+          "selected_blocks": 4,
+          "minimum_bp": 10000
+        },
+        "chr19": {
+          "syri_rows": 92543,
+          "selected_blocks": 10,
+          "minimum_bp": 10000
+        }
+      },
+      "published_panel": {
+        "printed_blocks": 3,
+        "regenerated_blocks": 4,
+        "matched_blocks": 3,
+        "endpoints_compared": 12,
+        "endpoints_within_tolerance": 11,
+        "tolerance_bp": 10098.0
+      },
+      "historical_full_figure_reproduced": false
+    }
+  },
+  "evidence_sha256": {
+    "BUILD.json": "1ff129f5308b09d6bade8e8eece7defa1be911dd4f8c29317f0207e2381d71b2",
+    "SOURCE-ROLES.json": "faf8f8e21399d09f241b3cf1f372c8a843a7dfa3731d37a2f8960720a47457b2",
+    "RUNTIME.json": "dd7eb0d5d4f92b5c833900de61a7b40ff16e0d308b4cc25a7889efd7c9b36fbe",
+    "REFERENCES.json": "21fe6dd4e910fef309b23f6f3f51b3dbb9c323b12f6962ae989855776f888335",
+    "ORIGINAL-FIGURES.json": "4a0f32e8f235e0f62024af7201d54aa20dd04c453087a348e4336753b0820e4d",
+    "ORIGINAL-BLOCKS.json": "1b6690cc44614fea179359b0a1866dc695f8b2a9540759169f58551248aa89a0",
+    "ORIGINAL-WINDOWS.json": "1929fd665576c70eb2fe4d48da89fa5c2e16e0bf058c8109dc1a55b2afab093f",
+    "ORIGINAL-WINDOWS-PACKAGED.json": "5ba30f442dfc3c4e12730c3d26c6f490cec372fd2d867ce39fcf6d347e2309c0",
+    "ORIGINAL-DIAGNOSTICS.json": "7c90c0f9a7d50be98b5726f5baa0a7f2bbfbcd737c5419a04bbf151c0201f4cd",
+    "STUDY-COMPARISON.json": "956ce2de738c0ecccbef1ace29c0957ab101b91a8c9d1f9ff1bf9dce0325be61",
+    "STUDY-REFERENCES.json": "a9ba86940eaf7bf6a4e12af986097bce4b6f204080abc563cbf62d007f562b9d"
+  },
+  "counts": {
+    "papers": 250,
+    "named_labels": 572,
+    "provider_definitions": 613,
+    "observations": 2967,
+    "reviewed_uses": 2967,
+    "pending_uses": 0,
+    "scoped_families": 308,
+    "native": 77,
+    "upstream": 231,
+    "missing_labels": 243,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "d93178b2bf2279d5e445d53826af3dc3044284cc",
+  "source_role_record": "docs/literature/plotsr/SOURCE-ROLES.json",
+  "previous_status": "missing",
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0,
+  "qualified_family_credit": 1,
+  "new_observations": 0,
+  "status": "native-subset-validated",
+  "implementation_scope": "Native Java reads ordered SyRI or BEDPE comparisons, reports chromosome homology and selected structural blocks, and draws a chromosome-and-ribbon SVG. The render command runs original plotsr 1.0.0 for figures with the upstream marker, track, styling and region options.",
+  "required_actions": "Supply the structural calls and matched genome sizes or FASTAs in adjacent-genome order. Inspect WARNINGS.md and the input names for SKIP3. Install the pinned Python environment to use render. For FAIL2, check chromosome identifiers, coordinate bounds, assembly order and upstream logs. Retry in a fresh output directory. The original R5 recipe on Windows produced a 2,125 × 2,609 regional PNG. The shipped example is 2,595 × 1,726, so its exact figure settings remain unresolved.",
+  "paper_notes": {
+    "P066": "P066 does not report its plotsr version. The V25 comparison regenerated 18 selected blocks. The published panel showed 12, with one uniquely matching block at the stated figure-reading tolerance. The workbook supplies independently checkable event totals across 45 strata. The historical multi-genome figure remains unresolved.",
+    "P109": "For one grape haplotype pair, plotsr 1.0.0 and OmicsMatic agreed on all selected blocks from chromosomes 1 and 19. Chromosome 1 had four regenerated blocks and three printed blocks. Eleven of 12 matched endpoints fell within the figure-reading tolerance. The historical 28-assembly figure remains unresolved."
+  }
+}
