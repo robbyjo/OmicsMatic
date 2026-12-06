@@ -1,6 +1,6 @@
 # Network plots with ggraph
 
-OmicsMatic provides native Java layouts, sampled edge paths, colour scales and regulatory-network styling. The original R renderer produces PDF, PNG or SVG through ggraph 2.1.0. Start with `java -jar omicsmatic-0.4.1.jar ggraph --help`. [ggraph 2.1.0 source](https://github.com/thomasp85/ggraph/tree/v2.1.0)
+OmicsMatic provides native Java layouts, sampled edge paths, colour scales and regulatory-network styling. The original R renderer produces PDF, PNG or SVG through ggraph 2.1.0. Build the current main checkout with `./gradlew executableJar` (Windows `.\gradlew.bat executableJar`). Run `java -jar build/cli/omicsmatic-0.4.1.jar ggraph --help` to list the commands. [ggraph 2.1.0 source](https://github.com/thomasp85/ggraph/tree/v2.1.0)
 
 ## Plot a graph
 
@@ -14,7 +14,7 @@ ggraph_cli render-original --nodes nodes.tsv --edges edges.tsv --style arc \
     --layout linear --format pdf --out network-pdf
 ```
 
-Use `--style link` for straight links. Use `--layout fr --seed 42` for a repeatable force-directed layout or `--layout manual --coordinates coords.tsv` for measured positions. The coordinates TSV contains `name`, `x` and `y`. The original renderer writes the figure, layout, sampled edges, node points and label anchors. For repelled labels, the anchor coordinates are the input to device-dependent label placement. The plotted glyph positions also depend on the output size, font metrics and seed. `--rscript` selects the installed R executable, and `--r-library` adds a directory containing R packages. [Original runtime and checks](ORIGINAL.md)
+Use `--style link` for straight links. Use `--layout fr --seed 42` for a repeatable force-directed layout or `--layout manual --coordinates coords.tsv` for measured positions. The coordinates TSV contains `name`, `x` and `y`. The original renderer writes the figure, layout, sampled edges, node points and label anchors. For repelled labels, the anchor coordinates are the input to device-dependent label placement. On dense graphs the original ggrepel solver also uses a wall-time limit. In the liver panel, repeated runs of either renderer at the same seed changed the painted text. With labels blanked, all 2,250,000 pixels matched. For a reproducible label comparison, retain the finished figure along with the font, device size and seed. `--rscript` selects the installed R executable, and `--r-library` adds a directory containing R packages. [Original runtime and checks](ORIGINAL.md)
 
 ## Work directly with coordinates and aesthetics
 

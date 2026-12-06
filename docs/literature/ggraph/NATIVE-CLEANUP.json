@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "published_native_commit": "06f1a29676e46e64a3fd1a78be9a4efd4f145151",
+  "removed_path": "/tmp/omicsmatic-ggraph-native-20261206",
+  "removed_children": [
+    "NATIVE-COMPARISON.json",
+    "dependency-recovery.json",
+    "ggforce.tgz",
+    "ggforce_0.4.1.tar.gz",
+    "ggraph_2.1.0.tar.gz",
+    "igraph.tgz",
+    "native_compare.py",
+    "native_original.R",
+    "oracle",
+    "verified"
+  ],
+  "allocated_bytes_removed": 23670784,
+  "free_bytes_before": 1638581686272,
+  "free_bytes_after": 1638605250560,
+  "measured_free_bytes_change": 23564288,
+  "source_recovery": [
+    {
+      "source": "https://cran.r-project.org/src/contrib/Archive/igraph/igraph_2.0.3.tar.gz",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/ggraph/2.1.0/igraph_2.0.3.tar.gz",
+      "generation": "1796583602073356",
+      "bytes": 4967875,
+      "sha256": "8e8a172d4567219474562cfb1085496be3ab356483c4e88011aca1fc3b2d8f76",
+      "full_generation_readback_verified": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/ggraph/2.1.0/igraph_2.0.3.tar.gz#1796583602073356",
+        "igraph_2.0.3.tar.gz"
+      ]
+    },
+    {
+      "source": "https://cran.r-project.org/src/contrib/Archive/ggforce/ggforce_0.4.1.tar.gz",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/ggraph/2.1.0/ggforce_0.4.1.tar.gz",
+      "generation": "1796583613306122",
+      "bytes": 866336,
+      "sha256": "b44219fb63c45fa003c64bca323452f16dcace635204bc0127d3244c0f451873",
+      "full_generation_readback_verified": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/ggraph/2.1.0/ggforce_0.4.1.tar.gz#1796583613306122",
+        "ggforce_0.4.1.tar.gz"
+      ]
+    },
+    {
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/ggraph/2.1.0/ggraph_2.1.0.tar.gz",
+      "generation": "1796583298718168",
+      "bytes": 3172456,
+      "sha256": "686fdb22dc4f613273fb755ec42399a208b4d10348eecd1a217afd4612245c1f",
+      "full_generation_readback_verified": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/ggraph/2.1.0/ggraph_2.1.0.tar.gz#1796583298718168",
+        "ggraph_2.1.0.tar.gz"
+      ]
+    }
+  ],
+  "unused_exploratory_download": "ggforce 0.4.2 was superseded by the verified 0.4.1 runtime and is recoverable from CRAN.",
+  "preserved": [
+    "source and aggregate checked against published Git blobs",
+    "separately installed original R runtime",
+    "other agents’ scientific/Windows workspaces and study materials"
+  ],
+  "checks": [
+    "no symlinks, nested mounts or VCS paths",
+    "all entries owned by this uid",
+    "verified no active same-user cwd or file descriptor under scratch",
+    "all three used source archives independently read back by object generation"
+  ],
+  "utc": "2026-12-06T19:03:11.072561+00:00"
+}
