@@ -1,0 +1,68 @@
+{
+  "paper_doi": "10.1038/s41586-025-09873-4",
+  "atlas_release": "10.5281/zenodo.17525729",
+  "analysis_commit": "ca4d6a5a840c2f429c34ee8373d52145c9c1da76",
+  "notebooks": [
+    {
+      "path": "code/Reproduce_Fig_3.ipynb",
+      "url": "https://raw.githubusercontent.com/immunoliugy/aging_mouse_thymus/ca4d6a5a840c2f429c34ee8373d52145c9c1da76/code/Reproduce_Fig_3.ipynb",
+      "sha256": "720d0d7c2b4a0320cdb6831d69dcad270c04beb0b2cc4927fe2dd1fffa68bcbe",
+      "source_calls": [
+        {
+          "zero_based_cell": 11,
+          "literal_options": {
+            "n_perms": 1000,
+            "cluster_key": "Cell_type",
+            "copy": true,
+            "use_raw": false,
+            "transmitter_params": {
+              "categories": "ligand"
+            },
+            "receiver_params": {
+              "categories": "receptor"
+            },
+            "n_jobs": 10
+          }
+        }
+      ]
+    },
+    {
+      "path": "code/Reproduce_Fig_S5.ipynb",
+      "url": "https://raw.githubusercontent.com/immunoliugy/aging_mouse_thymus/ca4d6a5a840c2f429c34ee8373d52145c9c1da76/code/Reproduce_Fig_S5.ipynb",
+      "sha256": "25ff5085f458873078bebc43c245b98b0f6f9a54e9e2aafc9ffac86350496f36",
+      "source_calls": [
+        {
+          "zero_based_cell": 13,
+          "literal_options": {
+            "n_perms": 1000,
+            "cluster_key": "Cell_type",
+            "copy": true,
+            "use_raw": false,
+            "transmitter_params": {
+              "categories": "ligand"
+            },
+            "receiver_params": {
+              "categories": "receptor"
+            },
+            "n_jobs": 10
+          }
+        }
+      ]
+    }
+  ],
+  "declared_environment": {
+    "url": "https://raw.githubusercontent.com/immunoliugy/aging_mouse_thymus/ca4d6a5a840c2f429c34ee8373d52145c9c1da76/environment/environment.yml",
+    "sha256": "d164e460caf540646082ba6f76eb556046c1e570880f0916ca5788604564b6d3",
+    "matched_assay_dependency_pins": [
+      "squidpy==1.6.1",
+      "python=3.9.21",
+      "numpy=1.26.4",
+      "scipy=1.12.0",
+      "pandas=2.2.3",
+      "anndata==0.10.9",
+      "scanpy==1.10.3",
+      "hdf5plugin==5.0.0"
+    ],
+    "omnipath_pin_declared": false
+  }
+}

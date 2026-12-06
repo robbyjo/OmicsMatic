@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "cases": {
+    "directed": {
+      "exit": 0,
+      "input_rows": 1982,
+      "returned_rows": 1648
+    },
+    "undirected": {
+      "exit": 0,
+      "input_rows": 1064,
+      "returned_rows": 483
+    },
+    "mixed": {
+      "exit": 0,
+      "input_rows": 3046,
+      "returned_rows": 483
+    },
+    "bad-direction": {
+      "exit": 2,
+      "scientific_output_absent": true
+    },
+    "missing-runtime": {
+      "exit": 3,
+      "scientific_output_absent": true
+    },
+    "direction_check": {
+      "mixed_returned_exactly_undirected_id_symbol_pairs": true,
+      "directed_only_unique_id_symbol_pairs": 1648,
+      "undirected_only_unique_id_symbol_pairs": 483,
+      "directed_only_pairs_absent_from_mixed": 1644
+    }
+  }
+}
