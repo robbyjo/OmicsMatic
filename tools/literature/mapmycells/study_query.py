@@ -63,7 +63,7 @@ def p158(root):
             & (100 * mt_counts < totals) & is_study)
     query = x[keep, :]
     expressed = query.getnnz(axis=0) >= 20
-    source = {"query_scope":"Public Parse RNA counts; cell QC on the deposited matrix; genes detected in at least 20 retained cells. Raw counts are supplied to Allen. The paper does not name the mapping input layer, reference revision, bounds inclusion or exact filter order.",
+    source = {"query_scope":"Independent comparison on deposited raw Parse counts. Cell QC uses inclusive gene/UMI bounds and is followed by a gene filter requiring detection in 20 retained cells. The authors' v1.1.1 script used strict bounds, earlier feature filtering and per-sample SCTransform-corrected counts.",
               "input_cells": x.shape[0], "input_genes": x.shape[1], "input_nonzero": int(x.nnz),
               "mitochondrial_features": int(mitochondrial.sum()), "stored_zero_entries_removed":explicit_zeros,
               "deposited_biological_samples": sorted(biological_ids), "technical_test_cells_excluded":int((~is_study).sum()),

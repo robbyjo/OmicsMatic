@@ -277,7 +277,7 @@
     "P158-RNA": {
       "paper": "P158",
       "prepared_input": {
-        "query_scope": "Public Parse RNA counts; cell QC on the deposited matrix; genes detected in at least 20 retained cells. Raw counts are supplied to Allen. The paper does not name the mapping input layer, reference revision, bounds inclusion or exact filter order.",
+        "query_scope": "Independent comparison on deposited raw Parse counts. Cell QC uses inclusive gene/UMI bounds and is followed by a gene filter requiring detection in 20 retained cells. The authors' v1.1.1 script used strict bounds, earlier feature filtering and per-sample SCTransform-corrected counts.",
         "input_cells": 82954,
         "input_genes": 32292,
         "input_nonzero": 119394790,
@@ -371,5 +371,5 @@
       }
     }
   },
-  "interpretation": "The P018 comparison uses exact deposited barcodes and literal author-provided taxonomy display names. The historical hosted build and seed were not supplied. P158-RNA evaluates the stated QC ranges on the ten deposited biological samples and has no released historical per-cell labels; the paper reports nine biological samples."
+  "interpretation": "P018 uses exact deposited barcodes and literal author-provided taxonomic names. The historical hosted mapper build and seed were not supplied. P158-RNA measures equivalence on an independent raw-count query across ten deposited biological samples. The article reports nine. The archived P158 code specifies strict QC and SCTransform-corrected counts for the hosted CCN20230722 hierarchical mapping. The reviewed RNA releases omit its historical per-cell outputs."
 }

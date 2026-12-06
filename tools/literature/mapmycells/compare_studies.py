@@ -129,7 +129,7 @@ def main():
     receipt={"package_sha256":digest(a.jar),"package_bytes":a.jar.stat().st_size,"mapper_version":"1.5.5",
              "software_commit":"d79f2a5a0780170be392da3ba0e7d0eb86a36238","reference":"CCN20230722; WMB release 230821",
              "paper_cases":cases,
-             "interpretation":"The P018 comparison uses exact deposited barcodes and literal author-provided taxonomy display names. The historical hosted build and seed were not supplied. P158-RNA evaluates the stated QC ranges on the ten deposited biological samples and has no released historical per-cell labels; the paper reports nine biological samples."}
+             "interpretation":"P018 uses exact deposited barcodes and literal author-provided taxonomic names. The historical hosted mapper build and seed were not supplied. P158-RNA measures equivalence on an independent raw-count query across ten deposited biological samples. The article reports nine. The archived P158 code specifies strict QC and SCTransform-corrected counts for the hosted CCN20230722 hierarchical mapping. The reviewed RNA releases omit its historical per-cell outputs."}
     a.out.write_bytes((json.dumps(receipt,indent=2)+"\n").encode("utf-8"))
     for k,v in cases.items(): print(k,v["direct_vs_packaged"]["cells"],v["direct_vs_packaged"]["level_records"])
     print("P018 name matches", {k:v["equal_names"] for k,v in cases["P018"]["comparison_to_deposited_names"].items()})
