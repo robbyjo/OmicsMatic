@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "jar_sha256": "f952bb6e46866b6deb9f864cb2fa38333ab34bcdc558ee6c63e15335a3bc3ef9",
+  "selection": {
+    "status": "PASS",
+    "tissue": "Kidney - Cortex",
+    "matrix_genes": 56200,
+    "source_matrix_samples": 17382,
+    "historical_participants": 73,
+    "matched_quantified_tissue_samples": 73,
+    "reversed_subset_samples": 12
+  },
+  "inputs": "Every original gene and sample from matched kidney counts and TPM retained. Expression columns explicitly cast to float32 and written with pandas Parquet metadata for this dtype control.",
+  "operation": "TMM expression preparation with complete input and default criteria",
+  "native": {
+    "passed": true,
+    "rows": 24807,
+    "columns": 77,
+    "ordered_tss_gene_sample_axes_equal": true,
+    "pandas_index_equal": true,
+    "arrow_fields_equal": true,
+    "pandas_dtypes_equal": true,
+    "value_shape": true,
+    "values": 1810911,
+    "finite_values": 1810911,
+    "equal_values": 570427,
+    "same_nonfinite_locations": true,
+    "max_abs_error": 6.661338147750939e-16,
+    "pass_values": true
+  },
+  "adapter": {
+    "passed": true,
+    "rows": 24807,
+    "columns": 77,
+    "ordered_tss_gene_sample_axes_equal": true,
+    "pandas_index_equal": true,
+    "arrow_fields_equal": true,
+    "pandas_dtypes_equal": true,
+    "value_shape": true,
+    "values": 1810911,
+    "finite_values": 1810911,
+    "equal_values": 1810911,
+    "same_nonfinite_locations": true,
+    "max_abs_error": 0.0,
+    "pass_values": true
+  }
+}
