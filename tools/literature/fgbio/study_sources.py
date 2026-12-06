@@ -92,6 +92,8 @@ def mendeley():
             "file_index_template": MENDELEY + "/files?folder_id={folder_id}&version=2", "folders": len(folders),
             "files": len(files), "listed_bytes": sum(r["bytes"] for r in files), "sorted_file_index_sha256": digest(json.dumps(files).encode()),
             "file_counts_by_extension": dict(sorted(Counter(Path(r["path"]).suffix.lower() for r in files).items())),
+            "gzip_inner_suffixes": dict(sorted(Counter(Path(r["path"][:-3]).suffix.lower() for r in files if r["path"].lower().endswith(".gz")).items())),
+            "other_extension_names": [r["path"] for r in files if Path(r["path"]).suffix.lower() not in (".csv", ".gz", ".rds", ".txt", ".xlsx")],
             "potential_sequence_files": [r["path"] for r in files if READS.search(r["path"])],
             "archives": [r for r in files if r["path"].lower().endswith((".zip", ".tar", ".tgz", ".tar.gz", ".7z"))],
             "files_with_umi_or_molecule_in_name": [r["path"] for r in files if re.search("umi|molecul|grouped", r["path"], re.I)]}
