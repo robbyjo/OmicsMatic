@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "scope": "Post-validation pycisTopic analysis staging cleanup on the authorized Linux host",
+  "removed_staging_targets": 19,
+  "removed_categories": [
+    "Development JARs",
+    "Duplicate notebook text extractions",
+    "Superseded code inspection intermediates",
+    "Empty staging directories from failed runs",
+    "Reproducible MALLET corpus conversion caches",
+    "Extracted copies verified against retained source archives"
+  ],
+  "checks": {
+    "publication_verified_before_cleanup": true,
+    "exclusive_linux_measurement_window": true,
+    "open_file_and_process_ownership_checked": true,
+    "resolved_paths_checked_and_symbolic_links_excluded": true,
+    "file_identity_and_modification_times_rechecked": true,
+    "removal_and_retention_verified": true
+  },
+  "retained": [
+    "Original study data and public source records",
+    "Scientific inputs, model outputs and measurements",
+    "Original failure diagnostics and exact run drivers",
+    "Full scientific and cleanup receipts on the authorized private host",
+    "Required software runtimes"
+  ],
+  "measured_free_space_change_bytes": 2038620160
+}
