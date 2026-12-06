@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "profiles": {
+    "r56": {
+      "source_url": "https://github.com/lh3/yak/tree/76db8e84c8435dd0aa18c93e06e85bcc0728ba72",
+      "version": "0.1-r56",
+      "commit": "76db8e84c8435dd0aa18c93e06e85bcc0728ba72",
+      "source_archive_bytes": 25488,
+      "source_archive_sha256": "41547d502f9b944a85c88ad37efe10984ccd1422ba641a7e4478be7e666e1a58",
+      "license": "MIT",
+      "license_source_revision": "06342d9113675b7a2c84d911275ae5aa7b78bb6b",
+      "all_historical_source_files_identical_to_license_commit": true,
+      "license_sha256": "0b8411a66df02c55f8b1bcb036d81da417a25383e37b07c3f00c6a4f32941ab6",
+      "binary_bytes": 219768,
+      "binary_sha256": "d7a7b4856e30e0667f364dd784fdcf5bffb9928590441e9477d21d4e1061d012",
+      "source_file_sha256": {
+        "yak.h": "9451eae3bac8ba747f52e0fa5a25e7d4d4a3bd55f64a40ccbccc424a11c45a2f",
+        "count.c": "8134536743048029bd393604614b0356289bcc2784818760b7e89a41add9bcf6",
+        "htab.c": "8ca2502f4e0044552c58f43c5dfbb5a5aa171aa2f1bd9374ff2e5bfabd85e0b4",
+        "bbf.c": "adb1ca3eb7624b33c32c9981b29a368350ef7330fc4586b3f865b93f9b13716a",
+        "trioeval.c": "f8319a18660cff754be9d418bd3cc96bf0b4be3660a91a9473ea2f0941fe98a3",
+        "Makefile": "fa7011fc857ff4b31ba27f2a81f6a37e516a5b172e476afa05556bda74434868"
+      }
+    },
+    "r66": {
+      "source_url": "https://github.com/lh3/yak/tree/4bdd51dd6e5a765e8eb46721c3cef2a318c170bc",
+      "version": "0.1-r66-dirty",
+      "commit": "4bdd51dd6e5a765e8eb46721c3cef2a318c170bc",
+      "source_archive_bytes": 27518,
+      "source_archive_sha256": "8922fc101fd9ba64b7ca468664bc95fd85b9b10b97eff3fa5034927aeee6b3d8",
+      "license": "MIT",
+      "license_source_revision": "4bdd51dd6e5a765e8eb46721c3cef2a318c170bc",
+      "all_historical_source_files_identical_to_license_commit": null,
+      "license_sha256": "0b8411a66df02c55f8b1bcb036d81da417a25383e37b07c3f00c6a4f32941ab6",
+      "binary_bytes": 241416,
+      "binary_sha256": "899008a886750ddf0dfa2207a141fd2ce23557bbdef74da5589a8df280678617",
+      "source_file_sha256": {
+        "yak.h": "ffd595e22c98ae8ccf7e6e5be04175fbe4b185a6ca48329902cbbcd46f0a2b3e",
+        "count.c": "8134536743048029bd393604614b0356289bcc2784818760b7e89a41add9bcf6",
+        "htab.c": "8ca2502f4e0044552c58f43c5dfbb5a5aa171aa2f1bd9374ff2e5bfabd85e0b4",
+        "bbf.c": "adb1ca3eb7624b33c32c9981b29a368350ef7330fc4586b3f865b93f9b13716a",
+        "trioeval.c": "22e31e5c24a82ed668ca8cabda37435b607741d161361870dd54390bedd1eb88",
+        "Makefile": "3b0eb72ed3047158b07cf2e0329cd1e4ba5e3f343d665826cc05536e7c363518"
+      }
+    }
+  },
+  "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "notes": [
+    "Upstream r66 embeds the literal 0.1-r66-dirty in yak.h. The suffix alone does not establish a local source modification.",
+    "The released v0.1 tag is r56. P235 reports v0.1 for counting. P164 reports the exact r66 version text. Neither historical executable checksum is available.",
+    "Both versions use the upstream Makefile and its unmodified optimization, zlib, math and pthread flags. Build paths can change debug information and resulting binary checksums."
+  ]
+}

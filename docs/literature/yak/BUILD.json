@@ -1,0 +1,79 @@
+{
+  "status": "PASS",
+  "jar_sha256": "353eed060545eb92a35fda14c8ced6cb33eba368537ae56e865ddbe02b1c940a",
+  "jar_bytes": 250455595,
+  "source_commit": "5ebad7d66fbe7b795692ba8197efbe7a568fae37",
+  "java": "openjdk version \"21.0.4\" 2024-07-16 LTS",
+  "tests": {
+    "org.jlinalg.cli.YakDatabaseTest": 5,
+    "org.jlinalg.cli.YakTrioEvalTest": 5
+  },
+  "windows_packaged_cases": {
+    "paternal-exact": {
+      "exit": 0,
+      "status": "completed"
+    },
+    "maternal-bloom": {
+      "exit": 0,
+      "status": "completed"
+    },
+    "trioeval": {
+      "exit": 0,
+      "status": "completed"
+    },
+    "zero-information": {
+      "exit": 0,
+      "status": "completed-with-warnings"
+    },
+    "wide-hash": {
+      "exit": 0,
+      "status": "completed-with-warnings"
+    },
+    "missing-reads": {
+      "exit": 3,
+      "status": "skipped"
+    },
+    "missing-runtime-count": {
+      "exit": 3,
+      "status": "skipped"
+    },
+    "missing-runtime-trioeval": {
+      "exit": 3,
+      "status": "skipped"
+    },
+    "corrupt-database": {
+      "exit": 2,
+      "status": "failed"
+    },
+    "malformed-fastq": {
+      "exit": 2,
+      "status": "failed"
+    },
+    "second-pass-requires-bloom": {
+      "exit": 2,
+      "status": "failed"
+    }
+  },
+  "normal_entry_point": "java -jar omicsmatic.jar yak",
+  "github_actions_used": false,
+  "sources": {
+    "src/main/java/org/jlinalg/assembly/HifiasmYak.java": "8da4e5064cdd20acc4bd280210750da6bfc8bbd64ed2ee77b8fb855eb45853dc",
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "6a35f5b4e7550e1e8c83f89640a7d50b07111dfb6b3d0837c2c98ea14977825d",
+    "src/main/java/org/jlinalg/cli/YakCli.java": "3bc83885b6ab629d53eaed70356e51db81740e02180742acce75bef224559c9f",
+    "src/main/java/org/jlinalg/cli/YakDatabase.java": "fcf2b7fda8400a8fb256a1e5d4c9a62e41276c465bb9828ad90170170c8ebb26",
+    "src/main/java/org/jlinalg/cli/YakKmers.java": "1e276a136e3f33fad54f17820eb63ed95490a0b4a8d578950586417a7cc4de15",
+    "src/main/java/org/jlinalg/cli/YakSequences.java": "846b17e9ffb4e5bbb13e43c9613fa979093c8179c6bb9a2fe0645f2c26499c1d",
+    "src/main/java/org/jlinalg/cli/YakTrioEval.java": "9a8e853b9b6078a8d9b337b44144765711305fc5d7934b64d59c7822aaa78083",
+    "src/main/resources/META-INF/licenses/yak.txt": "0b8411a66df02c55f8b1bcb036d81da417a25383e37b07c3f00c6a4f32941ab6",
+    "src/test/java/org/jlinalg/cli/YakDatabaseTest.java": "7f003704eb0e9fca92120bdb7c24fb65a3afdaad2c67a1a8b9aef1fc0c51c3e7",
+    "src/test/java/org/jlinalg/cli/YakTrioEvalTest.java": "95a8a9231e17788871471b767ea2b218aa44dcd61d183a16f4bcf9e2fd1177f5",
+    "tools/literature/yak/qualify_package.py": "b6ba05b2bab8fbd0ae8dd83e12d8b451309e4cecf0373a1eca2ccd8ef6f30a2e",
+    "docs/literature/yak/WORKFLOW.md": "83d8db8d4917868794b79516b9762c19d2d947afcc4554964c97fc90b2f884c6"
+  },
+  "linux_transfer_sha256": "353eed060545eb92a35fda14c8ced6cb33eba368537ae56e865ddbe02b1c940a",
+  "build_tasks": [
+    "test --tests org.jlinalg.cli.Yak*Test",
+    "executableJar"
+  ],
+  "gradle_version": "9.7.1"
+}
