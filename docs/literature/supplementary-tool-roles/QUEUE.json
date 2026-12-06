@@ -1,11 +1,11 @@
 {
-  "scope": "Software discovered in supplements and related confirmed uses in the frozen paper collection, pending effective catalog integration",
+  "scope": "Software discovered through supplements, with related primary study uses and effective catalog status",
   "tools": [
     {
       "id": "intervene",
       "name": "Intervene",
-      "queue": "Implement and validate genomic interval Venn and UpSet operations. Then integrate one tool family and the three confirmed paper uses.",
-      "implementation_status": "pending",
+      "queue": "Three uses are integrated. Validate native Venn and UpSet operations against the original software.",
+      "implementation_status": "missing",
       "primary_catalog_status": "Absent from the frozen 571-name catalog and its 2964 observations",
       "upstream": {
         "publication": "https://pubmed.ncbi.nlm.nih.gov/28569135/",
@@ -20,8 +20,13 @@
       "source_review": {
         "frozen_article_xmls_sha256_verified": 250,
         "scope": "Searched article body paragraphs case-insensitively for the tool name, including adjacent numeric citations, its software DOI, PubMed ID and repository. Reviewed the named method and the P169 supplemental caption.",
-        "primary_method_papers": ["P013", "P046"],
-        "reviewed_supplements_with_method": ["P169"],
+        "primary_method_papers": [
+          "P013",
+          "P046"
+        ],
+        "reviewed_supplements_with_method": [
+          "P169"
+        ],
         "other_papers_supplements_exhaustively_reviewed": false
       },
       "uses": [
@@ -46,15 +51,21 @@
           "frozen_xml_sha256": "06059f0f86607700494cb0b2477f8a9c03605b8c2089576e3b913baac4036be2",
           "operation": "UpSet plots",
           "version_reported": null,
-          "use": "Intervene plotted intersections of candidate cis-regulatory elements and generated additional UpSet plots. The authors cite Khan and Mathelier as reference 89.",
-          "attribution_limit": "The cCRE definitions and interval subtractions precede the Intervene plotting step. The full command and settings are unreported."
+          "use": "The paper credits Intervene for UpSet plots of candidate cis-regulatory elements and additional UpSet plots. The Figure 1 script runs both upset and venn with --save-overlaps on four peak sets in vRG, oRG, OPC and MG order.",
+          "attribution_limit": "The article identifies the published UpSet use. Its Figure 1 script also defines a Venn analysis. The script alone cannot establish that a Venn graphic was published.",
+          "author_script": "https://github.com/enrach21/3D-Epigenome-of-Glial-Cell-Types-in-Developing-Human-Cortex-Scripts/blob/353b9a93ec420b20c7cf2e2f3949e36759a3af04/Fig1/Intervene.Both.sh"
         },
         {
           "paper_id": "P169",
           "doi": "10.1038/s41588-024-01900-w",
           "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525171/",
           "source": "Supplementary Figure 9",
-          "pdf_pages": [14, 15, 16, 17],
+          "pdf_pages": [
+            14,
+            15,
+            16,
+            17
+          ],
           "caption_pdf_page": 17,
           "software_citation": "Reference 18, PDF page 19",
           "supplement": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11525171.1/41588_2024_1900_MOESM1_ESM.pdf#page=17",
@@ -65,7 +76,9 @@
           "use": "Intervene plotted peaks shared among cell lines in seven panels, one for ATAC-seq and one each for CTCF, H3K4me1, H3K4me3, H3K27ac, H3K27me3 and H3K36me3 ChIP-seq.",
           "attribution_limit": "nf-core/chipseq and nf-core/atacseq supplied the peaks. Study-specific Intervene settings and a mapping from public BED accessions to cell lines and targets remain unavailable."
         }
-      ]
+      ],
+      "current_catalog_status": "three-reviewed-uses-integrated",
+      "effective_source_roles": "docs/literature/intervene/SOURCE-ROLES.json"
     }
   ]
 }

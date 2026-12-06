@@ -1,3 +1,17 @@
+# Intervene genomic interval intersections
+
+250 papers · 572 named tools · 301 validated families (71 native, 230 upstream) · 2,967 of 2,967 uses reviewed · 250 missing labels.
+
+Three source-reviewed uses of genomic interval Venn and UpSet operations. Implementation qualification is pending.
+
+**Warnings and required actions**
+
+Use compatible genome assemblies and retain the author input order. The studies omit their Intervene releases. P169's original genome-wide BEDs require approved EGA access and a verified sample/mark mapping.
+
+[Study source evidence](../../literature/intervene/SOURCE-ROLES.json)
+
+---
+
 # nf-core 1.2.1 ChIP-seq and ATAC-seq
 
 250 papers · 571 named tools · 301 validated families (71 native, 230 upstream) · 2,964 of 2,964 uses reviewed · 249 missing labels.

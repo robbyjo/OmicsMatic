@@ -5878,6 +5878,29 @@
         "evidence_selection": "individually-reviewed-complete-named-context-census",
         "extraction_score": null,
         "additional_study_evidence": "docs/literature/nucleosome-study/SOURCE-ROLES.json"
+      },
+      {
+        "tool_id": "intervene",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Intersection and visualization of genomic region sets",
+        "use_summary": "Intervene identified genomic peaks shared between conditions, using --save-overlaps and admitting intervals with at least one base pair of overlap. The authors counted peaks in the resulting lists for bar plots.",
+        "implementation_scope_note": "The separate analysis of differentially expressed gene IDs names UpSetR.",
+        "version_reported_near_name": null,
+        "evidence_section": "Methods / Bioinformatics / Genomic intervals",
+        "source_role_qualification": {
+          "record": "docs/literature/intervene/SOURCE-ROLES.json",
+          "paper_id": "P013",
+          "operation": "venn",
+          "reported_edition": null
+        },
+        "usage_context": "analysis-method-description",
+        "evidence_paragraph_index": 99,
+        "evidence_paragraph_sha256": "2e099048c5d3551cc12655b2f279d9fa08759b7227bf4b7b037dc1094f6b48aa",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11798873/ (section: Methods / Bioinformatics / Genomic intervals)",
+        "matched_text": "Intervene",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "tool": "Intervene",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open"
       }
     ],
     "status": "extracted",
@@ -21153,6 +21176,29 @@
         "use_summary": "Aligned reads trimmed to100 bases to hg38 with STAR 2.7.10a using the authors' stated standard ENCODE parameters, before strand-specific RSEM quantification against GENCODE 38.",
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668669/ (section: Methods / RNA-seq library creation and analysis)",
         "implementation_scope_note": "The exact ENCODE option vector is not given in this paragraph. RSEM, TIN evaluation, edgeR normalization, DESeq2 models and limma batch adjustment are separate steps; a generic current STAR profile does not establish the historical recipe."
+      },
+      {
+        "tool_id": "intervene",
+        "evidence_source_kind": "primary-jats",
+        "analysis_role": "Intersection and visualization of genomic region sets",
+        "use_summary": "The paper credits Intervene for UpSet plots of candidate cis-regulatory elements and additional UpSet plots. The Figure 1 script runs both upset and venn with --save-overlaps on four peak sets in vRG, oRG, OPC and MG order.",
+        "implementation_scope_note": "The article identifies the published UpSet use. Its Figure 1 script also defines a Venn analysis. The script alone cannot establish that a Venn graphic was published.",
+        "version_reported_near_name": null,
+        "evidence_section": "Methods / Defining cCREs",
+        "source_role_qualification": {
+          "record": "docs/literature/intervene/SOURCE-ROLES.json",
+          "paper_id": "P046",
+          "operation": "UpSet plots",
+          "reported_edition": null
+        },
+        "usage_context": "analysis-method-description",
+        "evidence_paragraph_index": 38,
+        "evidence_paragraph_sha256": "d7ae37bfb415eec12ee0fd39e3bff3e397fedb3a240251df93917b0ec80f9a9b",
+        "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668669/ (section: Methods / Defining cCREs)",
+        "matched_text": "Intervene",
+        "evidence_selection": "individually-reviewed-paragraph",
+        "tool": "Intervene",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open"
       }
     ],
     "status": "extracted",
@@ -76110,6 +76156,61 @@
           "whole_tool_qualified": false,
           "whole_paper_reproduced": false
         }
+      },
+      {
+        "tool_id": "intervene",
+        "evidence_source_kind": "supplementary-pdf",
+        "analysis_role": "Intersection and visualization of genomic region sets",
+        "use_summary": "Intervene plotted peaks shared among cell lines in seven panels, one for ATAC-seq and one each for CTCF, H3K4me1, H3K4me3, H3K27ac, H3K27me3 and H3K36me3 ChIP-seq.",
+        "implementation_scope_note": "nf-core/chipseq and nf-core/atacseq supplied the peaks. Study-specific Intervene settings and a mapping from public BED accessions to cell lines and targets remain unavailable.",
+        "version_reported_near_name": null,
+        "evidence_section": "Supplementary Figure 9, physical PDF page 17",
+        "source_role_qualification": {
+          "record": "docs/literature/intervene/SOURCE-ROLES.json",
+          "paper_id": "P169",
+          "operation": "UpSet plots",
+          "reported_edition": null
+        },
+        "usage_context": "analysis-method-description",
+        "evidence_pdf": {
+          "source_kind": "supplementary-pdf",
+          "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11525171.1/41588_2024_1900_MOESM1_ESM.pdf",
+          "article_version": 1,
+          "source_identity": {
+            "bytes": 4199055,
+            "sha256": "af2276073295c36b5ed267020ef6dc1e918f9172dc1f3340eebd6187bf00dab3"
+          },
+          "page_number": 17,
+          "page_count": 19,
+          "page_text_sha256": "fac28bd758765e7029ae7268a988a6825e9603e0ed49dc02fa040a773c740235",
+          "text_extractor": {
+            "library": "pypdf",
+            "version": "6.21.4",
+            "method": "PageObject.extract_text",
+            "extraction_mode": "plain",
+            "strict": true,
+            "normalization": "none"
+          },
+          "named_tool": "intervene",
+          "named_occurrences": [
+            {
+              "start": 215,
+              "end": 224
+            }
+          ],
+          "parser_diagnostics": [
+            {
+              "level": "WARNING",
+              "message_sha256": "ed5ef4ada3bd1852e9620758ea7ae3a40f865bc80f1f8f5b4bc3b37f595fb679",
+              "count": 1
+            }
+          ]
+        },
+        "evidence_source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11525171.1/41588_2024_1900_MOESM1_ESM.pdf",
+        "evidence_locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11525171.1/41588_2024_1900_MOESM1_ESM.pdf#page=17",
+        "evidence_selection": "individually-reviewed-supplementary-PDF-page",
+        "tool": "Intervene",
+        "review_status": "usage-summary-reviewed; paper-wide-completeness-review-open"
       }
     ],
     "status": "extracted",

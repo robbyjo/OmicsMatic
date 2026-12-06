@@ -1,3 +1,17 @@
+# Intervene genomic interval intersections
+
+250 papers · 572 named tools · 301 validated families (71 native, 230 upstream) · 2,967 of 2,967 uses reviewed · 250 missing labels.
+
+Three source-reviewed uses of genomic interval Venn and UpSet operations. Implementation qualification is pending.
+
+**Warnings and required actions**
+
+Use compatible genome assemblies and retain the author input order. The studies omit their Intervene releases. P169's original genome-wide BEDs require approved EGA access and a verified sample/mark mapping.
+
+[Study source evidence](../../literature/intervene/SOURCE-ROLES.json)
+
+---
+
 # nf-core 1.2.1 ChIP-seq and ATAC-seq
 
 250 papers · 571 named tools · 301 validated families (71 native, 230 upstream) · 2,964 of 2,964 uses reviewed · 249 missing labels.
@@ -2587,6 +2601,7 @@ Nature · 2024-12-18 · [DOI](https://doi.org/10.1038/s41586-024-08333-9) · [Pr
 | GenomicRanges | Constructed GRanges at one-base array midpoints with width-related metadata, extended windows with promoters(), and used internal chromosome-boundary indices to filter overruns before motif analysis. | Methods / Bioinformatics / Motif analysis on TF-bound nucleosome arrays |
 | GREAT | The study assigned mouse ChIP peaks to genes with GREAT's mm9 single-nearest-gene rule and a 1,000-kb cap. The authors intersected the resulting target gene identifiers with differential expression lists. | Methods / Bioinformatics / Genomic intervals |
 | Integrative Genomics Viewer (IGV) | Generated genome-track screenshots in Integrative Genomics Viewer from genome-coverage-normalized(RPGC) data. | Methods / Bioinformatics / Genome tracks visualizations |
+| Intervene | Intervene identified genomic peaks shared between conditions, using --save-overlaps and admitting intervals with at least one base pair of overlap. The authors counted peaks in the resulting lists for bar plots. | Methods / Bioinformatics / Genomic intervals |
 | IRanges | IRanges extended one-base dyads to 160-base fragments and supplied the symmetric windows used for heat maps and motif-position density plots. | Methods / Bioinformatics / Motif position analysis on TF-bound nucleosomes |
 | MACS | Called ChIP-seq narrow peaks/summits against input DNA at q-value 0.01 and broad TF peaks with bedGraph output, broad cutoff 0.1, no model and extension 200. Used MACS2 summits for subsequent fixed-width signal aggregation. | Methods / Bioinformatics / ChIP–seq peak calling |
 | MEME | Used a local Linux MEME-ChIP workflow on central 200-bp ChIP-seq peak sequences, with 200-bp background regions 1 kb upstream, blacklist filtering, a Markov model and JASPAR motifs. MEME and DREME discovered motifs, CentriMo checked central enrichment, and Tomtom compared known motifs. Reused discovered PWMs in separate nucleosome scans and positional summaries. | Methods / Bioinformatics / Motif discovery |
@@ -3358,6 +3373,7 @@ Nature · 2026-09-02 · [DOI](https://doi.org/10.1038/s41586-026-10987-6) · [Pr
 | FastQC | Compared raw and trimmed whole-genome bisulfite sequencing reads when checking for end-repair bias in developing human cortex libraries. | Methods / WGBS library creation and analysis |
 | HOMER | Ran HOMER findMotifsGenome.pl on cell-type-specific cCREs and differentially accessible regions with -size given and otherwise stated defaults, then retained significant-motif TFs with matching-cell-type RPKM greater than 10. | Methods / TF motif enrichment analysis |
 | HPRep | Assessed biological-replicate concordance of chromatin-interaction data with HPRep after roughly ten-million-read sample matching. | Methods / PLAC-seq library creation and analysis |
+| Intervene | The paper credits Intervene for UpSet plots of candidate cis-regulatory elements and additional UpSet plots. The Figure 1 script runs both upset and venn with --save-overlaps on four peak sets in vRG, oRG, OPC and MG order. | Methods / Defining cCREs |
 | LDSC | Fit joint stratified LD-score models containing chromatin-interaction or accessibility annotations and baseline annotations for neuropsychiatric-trait heritability enrichment. | Methods / LDSC regression |
 | limma | Used limma 3.46.0 removeBatchEffect to remove genotype/individual effects from regularized-log expression before hierarchical sample-distance clustering. Differential expression testing was performed separately with DESeq2. Reported limma edition: 3.46.0. | Methods / RNA-seq library creation and analysis |
 | Louvain | Clustered outer radial glial cell profiles with Seurat 5.4.0 after neighbor construction on 30 components, removed low-UMI clusters and repeated clustering. | Methods / scRNA-seq analysis of oRG |
@@ -5991,6 +6007,7 @@ Nature Genetics · 2024-09-16 · [DOI](https://doi.org/10.1038/s41588-024-01900-
 | Enrichr | Reported pathway enrichment using Enrichr released 8 June 2023. | Methods / Gene evidence |
 | GCTA | Identify secondary colorectal-cancer GWAS signals by conditional/joint analysis of East Asian and European summary statistics separately, then combine results by meta-analysis and retain conditional P&lt;5e-8 associations. | Methods / GWAS statistics and definition of risk loci |
 | HaploReg | Obtained gene distances from HaploReg 4.1 for the colorectal cancer effector-gene prioritization. | Methods / Gene evidence |
+| Intervene | Intervene plotted peaks shared among cell lines in seven panels, one for ATAC-seq and one each for CTCF, H3K4me1, H3K4me3, H3K27ac, H3K27me3 and H3K36me3 ChIP-seq. | Supplementary Figure 9, physical PDF page 17 |
 | IntOGen | Used the IntOGen driver-gene resource released1February2020, restricted to colorectal COADREAD cohorts, for driver-gene evidence. The source does not establish execution of the IntOGen mutation-analysis pipeline in this paper. | Methods / Gene evidence |
 | MAGMA | Used MAGMA1.10 to define the top1000 CRC disease-associated genes from GWAS summary statistics for scDRS1.0.1 analyses of Tabula Sapiens and Gut Cell Atlas profiles. | Methods / Cell-type specificity of risk variants |
 | Matrix eQTL | Matrix eQTL 2.3 fits cis expression associations in GTEx transverse-colon and SOCCS mucosa cohorts; the study separately prepares expression residuals, restricts loci/MAF and combines associations for SMR. | Methods / eQTLs and SMR |

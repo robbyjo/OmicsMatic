@@ -1,0 +1,175 @@
+{
+  "frozen_predecessor": {
+    "commit": "d61341dfebfd4a6d0753564d20cc59a60aa08126",
+    "papers": 250,
+    "named_tools": 571,
+    "observations": 2964,
+    "restore": "git cat-file blob COMMIT:PATH",
+    "files": {
+      "docs/literature/omics-2023-2026/papers.json": {
+        "bytes": 6942610,
+        "sha256": "57b1476ccbbe4b9b4207a09f98548283bd0dee56bf6d4643c7a9e36689ce521e"
+      },
+      "docs/literature/omics-2023-2026/tool-inventory.json": {
+        "bytes": 2953309,
+        "sha256": "87c63ab90ad6f61a25c98fb87d2b17a2b304cf8ae24329b71ecf261bd8969a9a"
+      },
+      "docs/literature/omics-2023-2026/summary.json": {
+        "bytes": 15171,
+        "sha256": "301f1ad0ff7d03583838000b967272da8a8baf973175703f50381c83f4f4d6b7"
+      },
+      "tools/literature/reviewed-uses.json": {
+        "bytes": 3871812,
+        "sha256": "4ed9aa4630828947349d4dfc1b71f40c04b3ea87e1fa94c9f298e2b067a87030"
+      },
+      "docs/literature/nfcore-epigenomics121-oci/REGISTRY.json": {
+        "bytes": 468112,
+        "sha256": "d24fc29a81e5484bce49c9413eb9576ad86cb06a5441e9f0e8684ea550d2f592"
+      }
+    }
+  },
+  "verified_primary_xmls": 250,
+  "primary_body_paragraph_matches": {
+    "P013": [
+      99
+    ],
+    "P046": [
+      38
+    ]
+  },
+  "roles": {
+    "intervene": {
+      "P013": {
+        "pmcid": "PMC11798873",
+        "doi": "10.1038/s41586-024-08333-9",
+        "xml_sha256": "4787955e5434581fd5843e30b9ebacc89fb4cac5b4021de23d36ddfdd0d91eda",
+        "operation": "venn",
+        "version_reported": null,
+        "use_summary": "Intervene identified genomic peaks shared between conditions, using --save-overlaps and admitting intervals with at least one base pair of overlap. The authors counted peaks in the resulting lists for bar plots.",
+        "attribution_limit": "The separate analysis of differentially expressed gene IDs names UpSetR.",
+        "primary": {
+          "source_kind": "primary-jats",
+          "section": "Methods / Bioinformatics / Genomic intervals",
+          "paragraph_index": 99,
+          "paragraph_sha256": "2e099048c5d3551cc12655b2f279d9fa08759b7227bf4b7b037dc1094f6b48aa",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11798873/",
+          "excerpt": "Intervene venn function with the flag --save-overlaps"
+        }
+      },
+      "P046": {
+        "pmcid": "PMC13668669",
+        "doi": "10.1038/s41586-026-10987-6",
+        "xml_sha256": "06059f0f86607700494cb0b2477f8a9c03605b8c2089576e3b913baac4036be2",
+        "operation": "UpSet plots",
+        "version_reported": null,
+        "use_summary": "The paper credits Intervene for UpSet plots of candidate cis-regulatory elements and additional UpSet plots. The Figure 1 script runs both upset and venn with --save-overlaps on four peak sets in vRG, oRG, OPC and MG order.",
+        "attribution_limit": "The article identifies the published UpSet use. Its Figure 1 script also defines a Venn analysis. The script alone cannot establish that a Venn graphic was published.",
+        "primary": {
+          "source_kind": "primary-jats",
+          "section": "Methods / Defining cCREs",
+          "paragraph_index": 38,
+          "paragraph_sha256": "d7ae37bfb415eec12ee0fd39e3bff3e397fedb3a240251df93917b0ec80f9a9b",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668669/",
+          "excerpt": "generate an upset of cCREs and other upset plots"
+        },
+        "author_script": {
+          "url": "https://github.com/enrach21/3D-Epigenome-of-Glial-Cell-Types-in-Developing-Human-Cortex-Scripts/blob/353b9a93ec420b20c7cf2e2f3949e36759a3af04/Fig1/Intervene.Both.sh",
+          "bytes": 663,
+          "git_blob": "ddb2360c815de603bfde78c225c2f3d23cfe68d1",
+          "sha256": "0371300707d2cabe73936788e489581379189755efac8f02c176e53880a87fa0",
+          "operations": [
+            "upset",
+            "venn"
+          ],
+          "save_overlaps": true,
+          "input_order": [
+            "vRG",
+            "oRG",
+            "OPC",
+            "MG"
+          ]
+        }
+      },
+      "P169": {
+        "pmcid": "PMC11525171",
+        "doi": "10.1038/s41588-024-01900-w",
+        "xml_sha256": "35e6eef968caa63cd301d6867f6353d88441df9bd960be9d32288a4e86561782",
+        "operation": "UpSet plots",
+        "version_reported": null,
+        "use_summary": "Intervene plotted peaks shared among cell lines in seven panels, one for ATAC-seq and one each for CTCF, H3K4me1, H3K4me3, H3K27ac, H3K27me3 and H3K36me3 ChIP-seq.",
+        "attribution_limit": "nf-core/chipseq and nf-core/atacseq supplied the peaks. Study-specific Intervene settings and a mapping from public BED accessions to cell lines and targets remain unavailable.",
+        "primary": {
+          "source_kind": "supplementary-pdf",
+          "section": "Supplementary Figure 9, physical PDF page 17",
+          "evidence_pdf": {
+            "source_kind": "supplementary-pdf",
+            "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11525171.1/41588_2024_1900_MOESM1_ESM.pdf",
+            "article_version": 1,
+            "source_identity": {
+              "bytes": 4199055,
+              "sha256": "af2276073295c36b5ed267020ef6dc1e918f9172dc1f3340eebd6187bf00dab3"
+            },
+            "page_number": 17,
+            "page_count": 19,
+            "page_text_sha256": "fac28bd758765e7029ae7268a988a6825e9603e0ed49dc02fa040a773c740235",
+            "text_extractor": {
+              "library": "pypdf",
+              "version": "6.21.4",
+              "method": "PageObject.extract_text",
+              "extraction_mode": "plain",
+              "strict": true,
+              "normalization": "none"
+            },
+            "named_tool": "intervene",
+            "named_occurrences": [
+              {
+                "start": 215,
+                "end": 224
+              }
+            ],
+            "parser_diagnostics": [
+              {
+                "level": "WARNING",
+                "message_sha256": "ed5ef4ada3bd1852e9620758ea7ae3a40f865bc80f1f8f5b4bc3b37f595fb679",
+                "count": 1
+              }
+            ]
+          },
+          "excerpt": "Plots generated using intervene",
+          "citation_page": 19,
+          "figure_pages": [
+            14,
+            15,
+            16,
+            17
+          ]
+        }
+      }
+    }
+  },
+  "upstream": {
+    "publication": "https://pubmed.ncbi.nlm.nih.gov/28569135/",
+    "doi": "10.1186/s12859-017-1708-7",
+    "repository": "https://github.com/asntech/intervene",
+    "candidate_release": "v0.6.5",
+    "candidate_commit": "623caefec8cdcf329c390e1d3b718a2c76c30f15",
+    "release": "https://github.com/asntech/intervene/releases/tag/v0.6.5",
+    "license": "https://github.com/asntech/intervene/blob/623caefec8cdcf329c390e1d3b718a2c76c30f15/LICENSE.md",
+    "operation_documentation": "https://github.com/asntech/intervene/blob/623caefec8cdcf329c390e1d3b718a2c76c30f15/docs/modules.rst"
+  },
+  "fully_screened_other_paper_supplements": false,
+  "qualified_native_family_credit": 0,
+  "current_counts": {
+    "papers": 250,
+    "named_labels": 572,
+    "provider_definitions": 613,
+    "observations": 2967,
+    "reviewed_uses": 2967,
+    "pending_uses": 0,
+    "scoped_families": 301,
+    "native": 71,
+    "upstream": 230,
+    "missing_labels": 250,
+    "whole_goal_complete": false
+  }
+}
