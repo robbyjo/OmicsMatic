@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "tested_implementation_commit": "fb280619b614978f28b4ebba04b975efd115cd51",
+  "jar_sha256": "05beea473cf8d8ab2b0542e908638713d7fddcdeedfaf425065cb28793edeaec",
+  "jar_bytes": 251048196,
+  "verified_packaged_entries": {
+    "org/jlinalg/cli/JLinAlgCli.class": "70168295fbba5241735f30448e539a3fbc0c5beaa5b50129689fbd2c934ff515",
+    "org/jlinalg/cli/SnpAdCli.class": "a65285e2141fcbd8919630c10ed903c97e4e13a2a16a57fe4a1c4aa28e51280f",
+    "org/jlinalg/cli/SnpAdNative$Model.class": "ac5e38dccbd32a5a77b044f0652eb3e2c9fd32a8ae02a28dab12aa24b91e7271",
+    "org/jlinalg/cli/SnpAdNative$Site.class": "24da707dc5f3c1bec5aa86607979a1f5fb842f3119332bd8a297ab1ac714f81a",
+    "org/jlinalg/cli/SnpAdNative.class": "b4305cc6e488cbbee76aa37b907a6cbd8b63fb35419e5e59f5aff8fa6945886f",
+    "org/jlinalg/cli/SnpAdNativeVcf.class": "f2e45aa3e2c873599da65310afdbc67b7ba2f2971864c24a5a894dc218da7901",
+    "org/jlinalg/cli/SnpAdOriginal.class": "99194e3189089aba1bd695495342582c0e8670e9300027b775aefa6fe2e029fe",
+    "org/jlinalg/cli/SnpAdVcf$Counts.class": "a82e8cc4e107f6fbf816b8a5cc955c0aac24b21301318d09e8328468a4b08ed1",
+    "org/jlinalg/cli/SnpAdVcf$Input.class": "ddcaf631ee626bc4816ba5083094c854817038dd3d5d41991ee6f3e7c84acbf1",
+    "org/jlinalg/cli/SnpAdVcf$Row.class": "2e9354469c97ef7cc148fa5dedac512cc135dbf2b50b166a4eb03a8bc3a5e57b",
+    "org/jlinalg/cli/SnpAdVcf.class": "b8bc65f02f1fffab447f3a3c71205db77e15762a993fdcea23a9733e9a116a1e",
+    "org/jlinalg/snpad/original.py": "52d3638e4c425feee2f4184dc6b59fd3d745a25bb2a28183a100fae3d8086b31",
+    "org/jlinalg/snpad/release.json": "f607325de8e9385d505f7001ba5953ff238de9c6f79409dfe55893ef51726a41"
+  },
+  "unit_and_regression_test_counts": {
+    "org.jlinalg.cli.SnpAdNativeTest": 4,
+    "org.jlinalg.cli.SnpAdWorkflowTest": 4
+  },
+  "packaged_commands": [
+    "call",
+    "prepare-original",
+    "join-original",
+    "fit-original",
+    "call-original",
+    "filter-calls",
+    "heterozygosity"
+  ],
+  "windows_checks": [
+    "All seven operations appear in packaged help",
+    "PASS mask, inclusive FORMAT depth and QUAL selection preserve VCF rows",
+    "Heterozygous divided by all observed called diploid genotypes equals 1/2",
+    "Existing VCF output preserved after refused overwrite",
+    "Missing original runtime generates exit 3 with an actionable warning",
+    "Unknown operation exits 2"
+  ],
+  "jdk": "Temurin 21.0.4",
+  "gradle": "9.7.1",
+  "rebuild": "gradlew test --tests 'org.jlinalg.cli.SnpAd*Test' executableJar",
+  "hosted_actions_used": false
+}
