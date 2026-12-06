@@ -44,6 +44,18 @@ public final class GenomicIntervals {
             }
         }
 
+        /** True if any interval in this chromosome overlaps the query; stops at the first match. */
+        public boolean overlapsAny(Interval query) {
+            return any(chromosomes.get(query.chromosome()), query);
+        }
+
+        private static boolean any(Node node, Interval query) {
+            if (node == null || node.maximumEnd() <= query.start()) return false;
+            var interval = node.interval();
+            if (interval.start() >= query.end()) return any(node.left(), query);
+            return interval.end() > query.start() || any(node.left(), query) || any(node.right(), query);
+        }
+
         /** Overlapping intervals in coordinate order; touching endpoints do not overlap. */
         public List<Interval> overlaps(Interval query, boolean sameStrand) {
             if (sameStrand && query.strand().equals(".")) throw new IllegalArgumentException("Stranded query needs + or -");
