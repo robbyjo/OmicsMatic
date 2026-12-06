@@ -164,6 +164,8 @@ public final class JLinAlgCli {
                 return MsigdbrCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("ancibd"))
                 return AncIbdCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+            if (arguments.length > 0 && arguments[0].equals("gwas-e2g-benchmark"))
+                return GwasE2gBenchmarkCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("intervene"))
                 return InterveneCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("pycistopic"))
@@ -1018,6 +1020,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar ancibd --help
               java -jar omicsmatic-<version>.jar schicluster --help
               java -jar omicsmatic-<version>.jar cellprofiler --help
+              java -jar omicsmatic-<version>.jar gwas-e2g-benchmark --help
               java -jar omicsmatic-<version>.jar intervene --help
               java -jar omicsmatic-<version>.jar pycistopic --help
               java -jar omicsmatic-<version>.jar fasttree --help

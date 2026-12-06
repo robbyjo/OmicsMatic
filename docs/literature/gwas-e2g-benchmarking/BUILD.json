@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "source_version": "GWAS_E2G_benchmarking v1.0",
+  "source_commit": "c43bee694c6abfa1cf54477fc433ba8e370ded18",
+  "jar_sha256": "c68540b56d6931fa9dcd28daa4aba16eeda228b9a33c528b7125c663a3648d30",
+  "jar_bytes": 249804516,
+  "build": {
+    "gradle": "9.7.1",
+    "jdk": "Temurin 21.0.4+7",
+    "tasks": [
+      "executableJar",
+      "test"
+    ],
+    "github_actions": false,
+    "jdistlib_sha256": "8b50aaa11d2cbd512525e0d74f8e609f40db9f4fc179ccb7a885a82257e0ac81"
+  },
+  "tests": {
+    "org.jlinalg.cli.GwasE2gBenchmarkCliTest": {
+      "tests": 5,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "org.jlinalg.cli.GwasE2gOverlapCliTest": {
+      "tests": 7,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    }
+  },
+  "packaged_checks": {
+    "help": 0,
+    "version": 0,
+    "link": 0,
+    "no_clobber": 2,
+    "baseline": 0,
+    "overlap": 0,
+    "curve": 0,
+    "pool": 0,
+    "missing_input": 3,
+    "malformed_input": 2,
+    "invalid_option": 2
+  },
+  "sources": {
+    "build.gradle": "dff54b1a9e33955d2dea581bb6db41456ca0a99d5b3c2284fff79339013c9af2",
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "64ec869bb59a02d2f01294116339c1010eb05a25ecf00ee712375cd7a6dd487d",
+    "src/main/java/org/jlinalg/cli/GwasE2gBenchmarkCli.java": "9836266d76fa089ea11ae84a69b6f0853b26406163c7f710e81938621feb0794",
+    "src/main/java/org/jlinalg/cli/GwasE2gMetrics.java": "0ceb83da70654e68ea713803eba179107a560189963fff70856916c413b42163",
+    "src/main/java/org/jlinalg/cli/GwasE2gOverlapCli.java": "aaa09d9fedf20fe849b0494d4efbf2c54e0979b2448dd93d91180a38960adcde",
+    "src/main/java/org/jlinalg/cli/GwasE2gPool.java": "2eddbcb55e221a74e44592dde29896be262eb4ead9b30ed9ad731309738adb4d",
+    "src/main/java/org/jlinalg/cli/GwasE2gTsv.java": "2b77b35570fe2c3870660ddab287596b73c6fa41b8713ea240265e762fbada09",
+    "src/main/java/org/jlinalg/gwas/GwasE2gGeneLinking.java": "473b620c2dd588011a529278699aef2b54df3914fa4cb1f477714449a1ae37ef",
+    "src/test/java/org/jlinalg/cli/GwasE2gBenchmarkCliTest.java": "07655a3c65f03b21a56e0d5b545bab230a0bb494b4c5e55a2d189696a9e52fb1",
+    "src/test/java/org/jlinalg/cli/GwasE2gOverlapCliTest.java": "a156bcea7e7484c02cb4fcc5d852f2d50ea600bb1a365255177832086a171564",
+    "src/main/resources/META-INF/licenses/gwas-e2g-benchmarking.txt": "53c7b8c82cf172c113dd413fca3da981bd36be09b1a66e09816c4ed1bed0f33f"
+  },
+  "sha256_packaged_class": {
+    "org/jlinalg/cli/GwasE2gBenchmarkCli.class": "34845e4235fef7a10ff4ad67ce45eeec066260a253a51139cbbd82d65e18d00a",
+    "org/jlinalg/cli/GwasE2gMetrics.class": "40af415af9f96face3f105a2c4571aef0065a5d5f018d363e6c3ac08b3ce601b",
+    "org/jlinalg/cli/GwasE2gOverlapCli$Site.class": "eddf4309af61b304739902d801de85b454476bfba6ef5ca43aa7a19b600742d3",
+    "org/jlinalg/cli/GwasE2gOverlapCli.class": "aef895bcfb86c87bfe57ca19dc3d5aa6abc3522fa4eadc5da25843e38af638e4",
+    "org/jlinalg/cli/GwasE2gPool$Group.class": "541e12408c062bc9f0cf794b6edbf1d4aa1a160a4ee30dd03288cb7fcfee7518",
+    "org/jlinalg/cli/GwasE2gPool.class": "644f5ce80cc811e84bc8adb16d9375501ad546facdd702bb4c24592f5ff83f9c",
+    "org/jlinalg/cli/GwasE2gTsv.class": "6206184ebcaa232c12392b4223a0505c897b2aa18ac629f618c17b44910e6698",
+    "org/jlinalg/cli/JLinAlgCli.class": "2052823cd00788d03c58e15490c858958568005fcf69bf290b82985a6f7d9224",
+    "org/jlinalg/gwas/GwasE2gGeneLinking$Candidate.class": "3987d49ff9bc66d7affd0b49b1ec9839b6ea2207a03a909843f5321171c16361",
+    "org/jlinalg/gwas/GwasE2gGeneLinking$Correct.class": "85a2cd9fd9b8a092d9badb19b3396f05d630b44a8c15b0d6dd1e62d47b9ef4f7",
+    "org/jlinalg/gwas/GwasE2gGeneLinking$Counts.class": "ff0bc4b68124907987fa59d590b54aabd99cc36fd959447a6d571b065e112612",
+    "org/jlinalg/gwas/GwasE2gGeneLinking$Locus.class": "de3c7e6a53c747edaeba64421840347dc8e1598f82dfcd4172413e0ce41288b9",
+    "org/jlinalg/gwas/GwasE2gGeneLinking$Rank.class": "ac23d2b70bd6753270340cdafb365b2c2116255d08c2829ad06fb8e4adaadae9",
+    "org/jlinalg/gwas/GwasE2gGeneLinking$RankSink.class": "5a33747d5acbdf78a4eb2015ac6fef5d4c1a2f011f698d7501b21063fdd9805e",
+    "org/jlinalg/gwas/GwasE2gGeneLinking$ScoredGene.class": "57ec6675f4addf4b355634fc9d3220578cdc897e76f75746850d4900e39658ad",
+    "org/jlinalg/gwas/GwasE2gGeneLinking$Study.class": "a384f63b4373688c30ccee07a31b96317f65e86fc54a95aac807c4224a37d665",
+    "org/jlinalg/gwas/GwasE2gGeneLinking$Tally.class": "8e4e1c8a5ecbe4502736358fa3b4758eb98873abb99ae31c02016a57b187c114",
+    "org/jlinalg/gwas/GwasE2gGeneLinking$Trait.class": "c54d5e4c927a93df72851830baf458a9c3e4fce36a3840ebed8c9ffd41b44c19",
+    "org/jlinalg/gwas/GwasE2gGeneLinking.class": "0329fe3fdaf45c3f1c4a481ac3234ea676a54bfcb07551b419319517222974fc"
+  },
+  "sha256_packaged_resources": {
+    "META-INF/licenses/gwas-e2g-benchmarking.txt": "53c7b8c82cf172c113dd413fca3da981bd36be09b1a66e09816c4ed1bed0f33f"
+  },
+  "scope": "Native link, baseline, fixed-threshold overlap, curve and selected-stratum pooling from supplied author-schema files. Independent original software and published-data comparisons are recorded separately."
+}
