@@ -126,7 +126,7 @@ def compare(a):
         raise ValueError("Missing a native runner-up.")
     report = dict(status="PASS", accession="GSM9045358", sample="Published non-targeting control, three pooled mouse dentate gyri",
                   scope="Descriptive annotation of released filtered control barcodes from reconstructed endogenous gene activity.",
-                  limitations=["Original post-QC barcode list, gene annotation release and gene-activity matrix not provided.",
+                  limitations=["GEO identifies 4,217 retained control barcodes and their reported assignments and QC. The submitted historical H5AD, exact GTF and original gene-level activity matrix were unavailable.",
                                "Cross-modality ATAC-to-RNA assignments have no matched truth-label validation."],
                   gene_activity=inputs, query_shape=list(obs.shape), jar_sha256=sha(a.jar), input_query_sha256=sha(a.query),
                   original_exit=dm["exit"], packaged_exit=pm["exit"], hierarchy=levels, cell_level_rows=len(rows),
