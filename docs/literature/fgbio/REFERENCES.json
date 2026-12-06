@@ -1,0 +1,131 @@
+{
+  "status": "PASS",
+  "public_source_revision": "2ca9f8176f1f40ec1124c5182c58524766c95411",
+  "source_fixture": "nf-core/fastquorum software test data",
+  "external_human_reads": "SRR6109255 (public 1% subset, peritoneal fluid). Recover both inputs from the pinned upstream URLs and verify SHA-256.",
+  "reference_scope": "The GCS reference bundle contains the human chr17 FASTA and sidecars, upstream layout and notices. Human sample reads remain available from their original public repository.",
+  "files": [
+    {
+      "name": "chr17.fa",
+      "bytes": 84922597,
+      "sha256": "0394ddbeb01357968cbd490591ab79ea779c7eb3c215ad1004448220dcb1ae9f",
+      "git_blob": "b8446812dd36391926b273b4330e18a3b85a0bfc",
+      "source": "https://raw.githubusercontent.com/nf-core/test-datasets/2ca9f8176f1f40ec1124c5182c58524766c95411/references/chr17.fa",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/fgbio/fastquorum-2ca9f8176f1f/chr17.fa",
+      "generation": "1796543605377926",
+      "gcs_crc32c": "2DRtaA==",
+      "full_generation_readback_verified": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/fgbio/fastquorum-2ca9f8176f1f/chr17.fa#1796543605377926",
+        "chr17.fa"
+      ]
+    },
+    {
+      "name": "chr17.dict",
+      "bytes": 183,
+      "sha256": "dd8797ab87880f59e98609c718ca325050fbd3fd0b82a8001acc4c66ba9ea71f",
+      "git_blob": "6cb74f1db99a9c7758f8f5a2233e153f5b8b1bbd",
+      "source": "https://raw.githubusercontent.com/nf-core/test-datasets/2ca9f8176f1f40ec1124c5182c58524766c95411/references/chr17.dict",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/fgbio/fastquorum-2ca9f8176f1f/chr17.dict",
+      "generation": "1796543759215395",
+      "gcs_crc32c": "/0J6+Q==",
+      "full_generation_readback_verified": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/fgbio/fastquorum-2ca9f8176f1f/chr17.dict#1796543759215395",
+        "chr17.dict"
+      ]
+    },
+    {
+      "name": "chr17.fa.fai",
+      "bytes": 23,
+      "sha256": "9597aca42ec115a11a5212f8098780c759627cceb30ca8e03cf2243df2c90a3d",
+      "git_blob": "9ec74cedfb7ab7d0dc7a8fe00c1803aef6187b71",
+      "source": "https://raw.githubusercontent.com/nf-core/test-datasets/2ca9f8176f1f40ec1124c5182c58524766c95411/references/chr17.fa.fai",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/fgbio/fastquorum-2ca9f8176f1f/chr17.fa.fai",
+      "generation": "1796543886936107",
+      "gcs_crc32c": "lW/6PQ==",
+      "full_generation_readback_verified": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/fgbio/fastquorum-2ca9f8176f1f/chr17.fa.fai#1796543886936107",
+        "chr17.fa.fai"
+      ]
+    },
+    {
+      "name": "SRR6109255_1.fastq.gz",
+      "bytes": 1200085,
+      "sha256": "1506c177f3fb7d58c193604de4d9c12cf365f9fb9345e26ec9c6fd7fb9dd407f",
+      "git_blob": "c206397423f294dcfaa524832222b547c8170818",
+      "source": "https://raw.githubusercontent.com/nf-core/test-datasets/2ca9f8176f1f40ec1124c5182c58524766c95411/testdata/fastqs/tiny/SRR6109255_1.fastq.gz"
+    },
+    {
+      "name": "SRR6109255_2.fastq.gz",
+      "bytes": 1542215,
+      "sha256": "feded00ee29cb946b9a387392d8f0c2a5b63dca2d57cfc3b13365313d7d33340",
+      "git_blob": "37fc5cd433ad0ff39290e011feca558686b4af09",
+      "source": "https://raw.githubusercontent.com/nf-core/test-datasets/2ca9f8176f1f40ec1124c5182c58524766c95411/testdata/fastqs/tiny/SRR6109255_2.fastq.gz"
+    },
+    {
+      "name": "samplesheet.tiny.csv",
+      "bytes": 285,
+      "sha256": "c6c8603f79cb9ee317700d0f0b055a48b0652879552dfa6dded1c31233a03a26",
+      "git_blob": "80d057ada1bb54a1d7966df7df289d8ee76de994",
+      "source": "https://raw.githubusercontent.com/nf-core/test-datasets/2ca9f8176f1f40ec1124c5182c58524766c95411/testdata/samplesheets/samplesheet.tiny.csv",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/fgbio/fastquorum-2ca9f8176f1f/samplesheet.tiny.csv",
+      "generation": "1796544039074487",
+      "gcs_crc32c": "zmuweg==",
+      "full_generation_readback_verified": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/fgbio/fastquorum-2ca9f8176f1f/samplesheet.tiny.csv#1796544039074487",
+        "samplesheet.tiny.csv"
+      ]
+    },
+    {
+      "name": "LICENSE",
+      "bytes": 1064,
+      "sha256": "1fa2a62f20d23902c7aad04f3d728fbfc9d153df472e8f2ef163322a8c5557c8",
+      "git_blob": "8e69f61a3d70b2f52ea23aa4a67564633a7a7e1f",
+      "source": "https://raw.githubusercontent.com/nf-core/test-datasets/2ca9f8176f1f40ec1124c5182c58524766c95411/LICENSE",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/fgbio/fastquorum-2ca9f8176f1f/LICENSE",
+      "generation": "1796544197826569",
+      "gcs_crc32c": "EbNzBQ==",
+      "full_generation_readback_verified": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/fgbio/fastquorum-2ca9f8176f1f/LICENSE#1796544197826569",
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "README.md",
+      "bytes": 4829,
+      "sha256": "7a145fca67696ed71cabcd804ee8ccefedb4dd7429ef073dbaffb1526aac3570",
+      "git_blob": "d7c6e63dce413f79e6976b94c9effa6607546b3f",
+      "source": "https://raw.githubusercontent.com/nf-core/test-datasets/2ca9f8176f1f40ec1124c5182c58524766c95411/README.md",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/fgbio/fastquorum-2ca9f8176f1f/README.md",
+      "generation": "1796544374455734",
+      "gcs_crc32c": "WS4aRw==",
+      "full_generation_readback_verified": true,
+      "restore": [
+        "gcloud",
+        "storage",
+        "cp",
+        "gs://fhs-data/joehanes/omicsmatic/references/fgbio/fastquorum-2ca9f8176f1f/README.md#1796544374455734",
+        "README.md"
+      ]
+    }
+  ]
+}
