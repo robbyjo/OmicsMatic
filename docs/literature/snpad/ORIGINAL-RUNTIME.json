@@ -1,0 +1,55 @@
+{
+  "release": "0.3.11",
+  "archive_sha256": "9f068b5bfccd5f10b579d57ef56336e60e504b8304564d8808e9ca7b5802d371",
+  "binary_sha256": {
+    "Bam2snpAD": "be64143ed836703f8ac7366c8f0d97071d78352f453673809ec817c298d4717a",
+    "snpAD": "5828696412250663d22d3c03308f0f21892cdc83ffce5d630042f255f50ce2e5",
+    "snpADCall": "7eb4e35ac4985038c2c546c31f0112674ed666511401f39c5f103ad320f083fb",
+    "snpADjoin": "e99bef699456b98d1b08c1155047f60d463c3b3c9bc60cf203a8cc1ae4ab75e3"
+  },
+  "header_packages": {
+    "libpopt-dev": [
+      "pool/main/p/popt/libpopt-dev_1.19+dfsg-1build1_amd64.deb",
+      "787d0a5962a1bc4b519791faf31cf16c3990f5d43cf850cd72f759f8c8afee51"
+    ],
+    "libnlopt-cxx-dev": [
+      "pool/universe/n/nlopt/libnlopt-cxx-dev_2.7.1-5build2_amd64.deb",
+      "c57a5fdae4593e426b2538a368ba77c4e09b8a992dd0df0f20d2b69b87b3eadf"
+    ]
+  },
+  "system_packages": [
+    "g++=4:13.2.0-7ubuntu1",
+    "libbamtools-dev=2.5.2+dfsg-4",
+    "libnlopt-dev=2.7.1-5build2",
+    "libpopt0=1.19+dfsg-1build1",
+    "zlib1g-dev=1:1.3.dfsg-3.1ubuntu2.3"
+  ],
+  "status": "PASS",
+  "source_url": "https://bioinf.eva.mpg.de/snpAD/snpAD-0.3.11.tar.gz",
+  "archive_bytes": 43836,
+  "source_files_verified": 45,
+  "software_license": "GPLv3, as stated in the author README; Bam2snpAD includes an MIT notice.",
+  "release_metadata": {
+    "archive": "0.3.11",
+    "compiled_header": "#define SNPAD_VERSION \"0.3.11\"",
+    "VERSION_file": "0.3.11rc1",
+    "README_release": "0.3.5",
+    "first_CHANGES_release": "0.3.5"
+  },
+  "compiler": "13.3.0",
+  "system": "Ubuntu 24.04 amd64",
+  "core_linkage": "System BamTools 2.5.2, NLopt 2.7.1, popt 1.19, zlib. The official make targets advertise Rmath in the old README; these four programs build and run without it.",
+  "restore": "Run tools/literature/snpad/original_source.py and original_runtime.py; supply the resulting prefix or bin directory to the original adapter.",
+  "provenance": {
+    "issuer_url": "https://repo.harica.gr/certs/HARICA-GEANT-TLS-E1.der",
+    "issuer_der_sha256": "6cdf0ba1711e856d228ba00ca04c5c1c3d79944c037b713b155a4ee4b47ec53c",
+    "independent_full_download_sha256": "9f068b5bfccd5f10b579d57ef56336e60e504b8304564d8808e9ca7b5802d371",
+    "existing_trust_store_check": "openssl verify -CApath /etc/ssl/certs: OK",
+    "default_hostname_verification": true,
+    "partial_chain_enabled": false
+  },
+  "license_file_sha256": {
+    "COPYING": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "Bam2snpAD/LICENSE": "59e6d132ba078b018cd2bbb50f3e31e4e54e639474c2d49391eedfb72a0e5ab3"
+  }
+}

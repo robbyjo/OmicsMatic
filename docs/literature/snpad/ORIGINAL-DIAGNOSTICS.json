@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "jar_sha256": "05beea473cf8d8ab2b0542e908638713d7fddcdeedfaf425065cb28793edeaec",
+  "cases": {
+    "zero_prior": {
+      "direct_exit": 1,
+      "exit": 2,
+      "prominent_warning": true,
+      "scientific_outputs": []
+    },
+    "impossible_model": {
+      "direct_exit": 0,
+      "unsigned_sentinel_observed": true,
+      "exit": 2,
+      "prominent_warning": true,
+      "scientific_outputs": []
+    },
+    "cross_chromosome_join": {
+      "direct_exit": 0,
+      "original_output_rows": 2,
+      "true_coordinate_union": 3,
+      "exit": 2,
+      "prominent_warning": true,
+      "scientific_outputs": []
+    },
+    "missing_runtime": {
+      "exit": 3,
+      "prominent_warning": true,
+      "scientific_outputs": []
+    },
+    "single_pass_with_errors": {
+      "direct_exit": -11,
+      "valid_fitted_errors": false,
+      "packaged_choice": "priors-only with a warning; exercised on genuine input"
+    }
+  }
+}
