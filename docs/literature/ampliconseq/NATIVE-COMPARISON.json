@@ -1,0 +1,93 @@
+{
+  "status": "PASS",
+  "jar_sha256": "3b8b38ddd1fe917bec4a09e2c93b64a34daf78f1fcb7d8c9fa0422799e1a7ec3",
+  "release": "1.0",
+  "source_commit": "48e81e68c12eac2e161b5fda80a6fbfed77eb709",
+  "source_sha256": {
+    "add_pileup_allele_fractions.R": "422601ab51dda1261ae88e1448bb4ac59288e3d131046b91a7d70d4d8fb13a45",
+    "apply_background_noise_filters.R": "1ce36ea1e04430be5b1dbb8891385b8b97303bc2b949105361f822cb3878a635",
+    "summarize_variants.R": "9dd1bd34e678eeec9bd6ec2332f252cb00ecbbf95fdb9d65a4f37d7609ff25ce"
+  },
+  "cases": {
+    "discriminating": {
+      "pileup_fractions": {
+        "rows": 11,
+        "columns": 18,
+        "ordered_keys_and_fields_equal": true,
+        "numeric_cells": 26,
+        "text_or_missing_cells": 172,
+        "maximum_absolute_error": 0.0,
+        "matched_calls": 9
+      },
+      "apply_noise": {
+        "rows": 19,
+        "columns": 22,
+        "ordered_keys_and_fields_equal": true,
+        "numeric_cells": 45,
+        "text_or_missing_cells": 373,
+        "maximum_absolute_error": 0.0,
+        "position_noise_rows": 6,
+        "library_noise_rows": 2
+      },
+      "replicate_confidence": {
+        "rows": 8,
+        "columns": 9,
+        "ordered_keys_and_fields_equal": true,
+        "numeric_cells": 0,
+        "text_or_missing_cells": 72,
+        "maximum_absolute_error": 0.0,
+        "original_wide_summary_rows": 8,
+        "all_wide_labels_equal": true,
+        "confidence_classes": {
+          "medium": 1,
+          "low": 3,
+          "high": 3,
+          "undefined": 1
+        }
+      }
+    },
+    "observed": {
+      "pileup_fractions": {
+        "rows": 6596,
+        "columns": 18,
+        "ordered_keys_and_fields_equal": true,
+        "numeric_cells": 19058,
+        "text_or_missing_cells": 99670,
+        "maximum_absolute_error": 0.0,
+        "matched_calls": 6392
+      },
+      "apply_noise": {
+        "rows": 6596,
+        "columns": 20,
+        "ordered_keys_and_fields_equal": true,
+        "numeric_cells": 10554,
+        "text_or_missing_cells": 121366,
+        "maximum_absolute_error": 1.1102230246251565e-16,
+        "position_noise_rows": 0,
+        "library_noise_rows": 2284
+      },
+      "replicate_confidence": {
+        "rows": 3298,
+        "columns": 9,
+        "ordered_keys_and_fields_equal": true,
+        "numeric_cells": 0,
+        "text_or_missing_cells": 29682,
+        "maximum_absolute_error": 0.0,
+        "original_wide_summary_rows": 3298,
+        "all_wide_labels_equal": true,
+        "confidence_classes": {
+          "medium": 493,
+          "low": 2796,
+          "high": 9
+        }
+      }
+    }
+  },
+  "quoted_tab_output": {
+    "original_columns": 10,
+    "literal_original_row_fields": 11,
+    "native_columns": 10,
+    "surrounding_space_trimmed_in_both": true,
+    "native_preserves_embedded_tab_in_one_quoted_field": true
+  }
+}

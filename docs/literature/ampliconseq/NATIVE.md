@@ -33,3 +33,16 @@ java -jar omicsmatic.jar ampliconseq replicate-confidence --variants filtered/va
 **Release 1.0 compares the two caller depth fields as text.** Its reader declares `Depth` and `Alt depth` as character columns. R coerces the numeric settings to strings when evaluating the comparisons. At the defaults, depth `9` passes the `100` comparison and alternate depth `10` fails the `5` comparison. A passing row also requires the exact filter string `PASS`. This native calculation reproduces those decisions and includes a warning in the result directory. The confidence projection exposes the group decision before the original summary's wide pivot, blacklist, VEP and primer-offset annotation joins.
 
 The original reader trims surrounding whitespace in quoted and unquoted fields. For an annotation containing a literal tab, the native writer quotes the field so a TSV reader recovers its full text. Release 1.0 writes that tab unquoted, which gives the output record an extra field. The qualification tests this formatting difference separately from the complete source-table comparisons.
+
+## Validation on observed human cell-line reads
+
+The independent comparison used four NG-TAS libraries, each capped at 50,000 complete read pairs, and a 377-amplicon GRCh37 panel. The genuine original workflow produced 115,452 pileup rows across 14 chromosomes and 6,596 candidate records. The packaged pileup calculation matched 6,392 of those records to base observations. Every reported pileup field agreed with the original R calculation. The original estimator produced eight library thresholds and a header-only position table on this capped cohort. Applying those tables flagged 2,284 rows for library noise. All 3,298 replicate-confidence labels matched the original wide summary, including nine high, 493 medium and 2,796 low. The largest numerical difference across all three tables was 1.11 × 10⁻¹⁶. A separate controlled input produced six position-noise flags and tested threshold equality, duplicate keys and undefined confidence. [Aggregate comparison](NATIVE-COMPARISON.json) · [Public NG-TAS study](https://doi.org/10.1186/s13073-018-0611-9)
+
+To repeat the comparison, point the verifier at the task work directory from one completed original Nextflow run. It reads the actual arguments recorded for the three R programs and checks their source digests. The output receipt contains aggregate counts and errors. The comparator also accepts a manifest of four explicit source tables when Nextflow intermediates are unavailable.
+
+```sh
+python3 tools/literature/ampliconseq/native_compare.py \
+  --source /software/ampliconseq-1.0/bin --rscript /software/ampliconseq-1.0/bin/Rscript \
+  --jar omicsmatic.jar --real-work /analysis/original/tasks --work new-comparison \
+  --receipt native-comparison.json
+```
