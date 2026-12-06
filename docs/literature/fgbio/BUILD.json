@@ -1,0 +1,132 @@
+{
+  "previous_qualified_producer": {
+    "jar_sha256": "2b14c42f9c74e6e3090d80435c40a14b28b9d61569f24ca8f958c1299cc6a6ff",
+    "jar_bytes": 250192856,
+    "sources": {
+      "src/main/java/org/jlinalg/cli/FgbioCli.java": "3b4106726104f815ae067a2eab479fce0db0adc83edc00f8b94628d0741ad2db",
+      "src/main/java/org/jlinalg/cli/FgbioAdjacency.java": "7878a26cb4d350051a0797ad0f37dda0a30ad897443faee19325a81bc4ef68c5",
+      "src/main/java/org/jlinalg/cli/FgbioAdjacencyCli.java": "71518dc9867511ded8acdf42cd0f482cf31bdd0e016da2d9ab1bfca56794c615",
+      "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "e3dc148b0f0f0cfe165fcd4d275448583ffa694274cf1f8d90f44ff0162e4907",
+      "src/test/java/org/jlinalg/cli/FgbioAdjacencyTest.java": "aedc1df742b96b74a0618a77246010fea55636227a9bb54dddda458862693d18",
+      "src/test/java/org/jlinalg/cli/FgbioCliTest.java": "754a2ad2e4199d82b66c19e20aadce9b31949a08ebf3efb28c9e70192a52d4da"
+    },
+    "focused_tests": 10,
+    "packaged_cases": 7
+  },
+  "status": "PASS",
+  "version": "0.4.1",
+  "jar_sha256": "ca773e0b9001d82471a54db6ce2b1989aa1316355c63b3f5762da413a89d2618",
+  "jar_bytes": 250193638,
+  "created_utc": "2026-12-06T07:51:53.702664+00:00",
+  "sources": {
+    "src/main/java/org/jlinalg/cli/FgbioCli.java": "a0e58d52f337316d20e9139fb50696cfdb7913b7fed59a2a3030f28d4560c37e",
+    "src/main/java/org/jlinalg/cli/FgbioAdjacency.java": "7878a26cb4d350051a0797ad0f37dda0a30ad897443faee19325a81bc4ef68c5",
+    "src/main/java/org/jlinalg/cli/FgbioAdjacencyCli.java": "71518dc9867511ded8acdf42cd0f482cf31bdd0e016da2d9ab1bfca56794c615",
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "e3dc148b0f0f0cfe165fcd4d275448583ffa694274cf1f8d90f44ff0162e4907",
+    "src/test/java/org/jlinalg/cli/FgbioAdjacencyTest.java": "aedc1df742b96b74a0618a77246010fea55636227a9bb54dddda458862693d18",
+    "src/test/java/org/jlinalg/cli/FgbioCliTest.java": "48033444cdc0c1f61cc5371b96eec1bc521d5c86a43ebfb7e72f3175ad85ebd5"
+  },
+  "focused_junit": {
+    "org.jlinalg.cli.FgbioAdjacencyTest": [
+      "missingOrMalformedInputWritesAnActionAndOmitsPartialOutputs()",
+      "thresholdPrecedesUmiErrorsAndNativeCommandPublishesOrderedFamilies()",
+      "allFilteredProducesHeaderOnlyHistogramAndProminentWarning()",
+      "adjacencyUsesCountGradientAndTransitiveChildren()"
+    ],
+    "org.jlinalg.cli.FgbioCliTest": [
+      "fullFingerprintsDetectSameSizedContentAndReferenceSidecarChanges()",
+      "wrongEditionAndUnsupportedProfileDoNotLaunch()",
+      "groupingAndMolecularCallingRetainProfileSpecificOptions()",
+      "preservesAnUpstreamIndexAndSurfacesOrderWarningOnlyForZipper()",
+      "extractionPreservesThreeFastqOrderAndRequiresUnreportedP137Layouts()",
+      "missingInputsAndRuntimeReturnActionableSkipAndProtectExistingOutput()",
+      "missingZipperDictionaryHasSpecificRecovery()",
+      "filtersZipperClippingAndMetricsMatchReleasedStages()"
+    ]
+  },
+  "windows_packaged_cases": {
+    "umbrella help": {
+      "args": [
+        "--help"
+      ],
+      "exit": 0
+    },
+    "native help": {
+      "args": [
+        "group-native",
+        "--help"
+      ],
+      "exit": 0
+    },
+    "native full tagged input": {
+      "args": [
+        "group-native",
+        "--input",
+        "build\\fgbio-tool-20261206\\packaged-final\\fixtures\\adjacency.sam",
+        "--out",
+        "build\\fgbio-tool-20261206\\packaged-final\\native"
+      ],
+      "exit": 0
+    },
+    "native destination exists": {
+      "args": [
+        "group-native",
+        "--input",
+        "build\\fgbio-tool-20261206\\packaged-final\\fixtures\\adjacency.sam",
+        "--out",
+        "build\\fgbio-tool-20261206\\packaged-final\\native"
+      ],
+      "exit": 2
+    },
+    "missing native input": {
+      "args": [
+        "group-native",
+        "--input",
+        "build\\fgbio-tool-20261206\\packaged-final\\no.sam",
+        "--out",
+        "build\\fgbio-tool-20261206\\packaged-final\\native-skip"
+      ],
+      "exit": 3
+    },
+    "missing external jar": {
+      "args": [
+        "group",
+        "--profile",
+        "P137",
+        "--input",
+        "build\\fgbio-tool-20261206\\packaged-final\\fixtures\\adjacency.sam",
+        "--jar",
+        "build\\fgbio-tool-20261206\\packaged-final\\missing\\fgbio.jar",
+        "--out",
+        "build\\fgbio-tool-20261206\\packaged-final\\runtime-skip"
+      ],
+      "exit": 3
+    },
+    "invalid paper profile": {
+      "args": [
+        "group",
+        "--profile",
+        "p999",
+        "--input",
+        "build\\fgbio-tool-20261206\\packaged-final\\fixtures\\adjacency.sam",
+        "--out",
+        "build\\fgbio-tool-20261206\\packaged-final\\invalid"
+      ],
+      "exit": 2
+    }
+  },
+  "native_validation_histogram": [
+    "family_size\tcount\tfraction\tfraction_gt_or_eq_family_size",
+    "1\t1\t0.090909\t1",
+    "2\t3\t0.272727\t0.909091",
+    "3\t2\t0.181818\t0.636364",
+    "4\t2\t0.181818\t0.454545",
+    "6\t1\t0.090909\t0.272727",
+    "7\t1\t0.090909\t0.181818",
+    "496\t1\t0.090909\t0.090909"
+  ],
+  "windows_native_fixture_sha256": "2a7d2a3fa4e6ad530e01112e298f160ab612cf4ee016398fcacf2555a103692b",
+  "windows_normalized_histogram_sha256": "d880e97b1a3e25843fbebfe178e3eaca5ec1b498f3e531664cc018b2d37648d5",
+  "build": "Java 21, Gradle 9.7.1 offline, executableJar and test --tests org.jlinalg.cli.Fgbio*Test",
+  "cleanup": "Dated compiler, test and local probe outputs can be regenerated from these sources."
+}
