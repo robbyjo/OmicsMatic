@@ -43,6 +43,21 @@ class AmpliconArchitectWorkflowTest {
         assertEquals(2,run("fit-flow","--edges",edges,"--balance",b,"--out",out.toString()));
         assertFalse(Files.exists(out.resolve("copies.tsv")));
     }
+    @Test void highCopyComponentCannotMaskAnImpossibleLowSupportEdge() throws Exception {
+        String edges=file("edges","edge\tc\tobserved\nS1\t1\t1\nS2\t1\t100000000\nJ1\t1\t1\nJ2\t1\t100000000\n");
+        String b=file("bal","constraint\tedge\tcoefficient\nR1\tS1\t1\nR2\tS1\t1\nR2\tJ1\t-1\nR3\tS2\t1\nR3\tJ2\t-1\nR4\tS2\t1\nR4\tJ2\t-1\n");
+        Path dest=root.resolve("bad");
+        assertEquals(2,run("fit-flow","--edges",edges,"--balance",b,"--out",dest.toString()));
+        assertTrue(Files.readString(dest.resolve("WARNINGS.md")).contains("No balanced flow"));
+        assertFalse(Files.exists(dest.resolve("copies.tsv")));
+    }
+    @Test void retainsExactStructuralZerosInAFiniteModel() throws Exception {
+        String edges=file("edges","edge\tc\tobserved\nS1\t1\t0\nS2\t1\t5\nJ1\t1\t0\nJ2\t1\t5\n");
+        String b=file("bal","constraint\tedge\tcoefficient\nR1\tS1\t1\nR2\tS1\t1\nR2\tJ1\t-1\nR3\tS2\t1\nR3\tJ2\t-1\nR4\tS2\t1\nR4\tJ2\t-1\n");
+        Path dest=root.resolve("finite");
+        assertEquals(0,run("fit-flow","--edges",edges,"--balance",b,"--out",dest.toString()),errors.toString());
+        assertEquals(List.of("edge\tcopy_number","S1\t0.0","S2\t5.0","J1\t0.0","J2\t5.0"),Files.readAllLines(dest.resolve("copies.tsv")));
+    }
     @Test void countsEachTumorOncePerSideOfAHalfOpenTile() throws Exception {
         String e=file("endpoints","tumor_id\tamplicon_number\tchrom1\tpos1\tchrom2\tpos2\nT1\t1\tchr1\t9\tchr1\t12\nT1\t2\tchr1\t5\tchr1\t1\nNA\t3\tchr1\t7\tNA\tNA\nT2\t1\tchr1\t10\tchr1\t20\n");
         String tiles=file("tiles","chr\tstart\tend\nchr1\t0\t10\nchr1\t10\t20\nchr1\t0\t10\n");
