@@ -38,12 +38,14 @@
   "scope": "All cell and gene identifiers, physical centroids, nonzero degrees, UMI totals, original QC fields and gene names matched. Totals were independently rebuilt from /cellBin/geneExp. No image processing was required to read these published cell assignments.",
   "second_compatible_jar_sha256": "23015c89c83a48574fecf22d723bf163f7422f6c3987ff0b283c08a5e8eff6df",
   "second_jar_comparison": "The updated reader ran on both complete source GEFs and both cells.tsv and genes.tsv were byte-identical to the independently validated tables.",
-  "jar_sha256": "4bd4bd2df7544251c127ae4e52ecea14bd3949a0c185131ec3e2e39f5cc1fdd6",
+  "jar_sha256": "9f543bc7416fbd45734f05e25a1fc491fc24d607f2cb552acbbe7300dcc97e0c",
   "published_replay": "Built the pushed source, reran both complete original GEFs, and compared all four resulting TSVs byte for byte against the independently checked cell and gene tables.",
   "checkpoint_jar_sha256": "9a21e1bab94db2f140bf03726b07c04118a0986281430108729808a02314c72d",
-  "final_replay": "Read both complete original CellBin matrices with this JAR. All four table files matched the independently verified cell and gene summaries byte for byte.",
+  "final_replay": "The exact published JAR ran cell-summary on both complete vendor CellBin GEFs. All four cells.tsv and genes.tsv outputs were byte-identical to the independent reciprocal-index comparisons.",
   "checkpoint_implementation_commit": "bd65764932076b90a896fe9d5b8b48bc3e9cffe8",
   "published_implementation_commit": "bb58b59731d08d3a75d61eecf58b44aeec90886e",
   "published_jar_sha256": "9f543bc7416fbd45734f05e25a1fc491fc24d607f2cb552acbbe7300dcc97e0c",
-  "published_native_class_verification": "The final package and the directly tested full matrix producers contain identical native reader and helper classes. See PRODUCER-COMPARISON.json for each class and SHA-256."
+  "published_native_class_verification": "The final package and the directly tested full matrix producers contain identical native reader and helper classes. See PRODUCER-COMPARISON.json for each class and SHA-256.",
+  "registered_candidate_jar_sha256": "4bd4bd2df7544251c127ae4e52ecea14bd3949a0c185131ec3e2e39f5cc1fdd6",
+  "tested_implementation_commit": "bb58b59731d08d3a75d61eecf58b44aeec90886e"
 }

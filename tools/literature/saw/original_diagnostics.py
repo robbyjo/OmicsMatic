@@ -8,7 +8,7 @@ import urllib.error
 import urllib.request
 
 
-def run(jar,runtime,gef,mask,work,out):
+def run(jar,runtime,gef,mask,work,out,sparse_input=None,mismatched_mask=None):
     work.mkdir(exist_ok=False,parents=True)
     cases={}
     def probe(name,op,args,code,need):
@@ -30,6 +30,21 @@ def run(jar,runtime,gef,mask,work,out):
     probe("unadjusted-recovery","cells-original",cell+["--adjust","false"],0,["Unadjusted"])
     if cases["unadjusted-recovery"]["scientific_outputs"]!=["cellbin.gef"]:
         raise ValueError("Unadjusted control is incomplete")
+    if (sparse_input is None)!=(mismatched_mask is None):
+        raise ValueError("Supply both the sparse GEF and the incompatible source mask")
+    if sparse_input is not None:
+        direct=work/"direct-incompatible-extent"
+        direct.mkdir()
+        argv=[runtime/"bin/exec","tissueCut","-i",sparse_input,"-s",mismatched_mask,
+              "--sn","C02533C1","-O","Transcriptomics","-d","-t","4","-o",direct]
+        attempt=subprocess.run(argv,cwd=direct,capture_output=True,text=True)
+        if attempt.returncode==0 or "tif size not equal gef size" not in attempt.stdout+attempt.stderr:
+            raise ValueError("Unexpected original incompatible mask result")
+        probe("incompatible-sparse-extent","tissue-original",
+              ["--input",sparse_input,"--tissue-mask",mismatched_mask,"--chip","C02533C1","--runtime-dir",runtime],
+              2,["tif size not equal gef size"])
+        cases["incompatible-sparse-extent"].update({"direct_exit":attempt.returncode,
+            "source_error":"SAW-A50009","sparse_gef_max_inclusive":[4094,4095],"mask_shape":[4096,4096]})
     status={}
     token=json.load(urllib.request.urlopen("https://auth.docker.io/token?service=registry.docker.io&scope=repository:stomics/saw:pull",timeout=45))["token"]
     for tag in ("07.0.0","07.0.1"):
@@ -51,4 +66,6 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     for key in ("jar","runtime","gef","mask","work","out"):
         parser.add_argument("--"+key,type=lambda p:Path(p).resolve(),required=True)
+    for key in ("sparse-input","mismatched-mask"):
+        parser.add_argument("--"+key,type=lambda p:Path(p).resolve())
     run(**vars(parser.parse_args()))
