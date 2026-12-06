@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "jar_sha256": "05beea473cf8d8ab2b0542e908638713d7fddcdeedfaf425065cb28793edeaec",
+  "articles_checked": 250,
+  "comparative_vindija": {
+    "published_table": "S3.1, Vindija chromosome 22",
+    "published_heterozygous": 3232,
+    "published_total": 17487229,
+    "masked": {
+      "rows": 19636250,
+      "hom_ref": 19604532,
+      "heterozygous": 3818,
+      "hom_alt": 27900,
+      "missing": 0,
+      "depth_10_to_50": 19600612,
+      "depth_10_to_50_het": 3813,
+      "entire_native_table_matches": true,
+      "difference_from_published_heterozygotes": 586,
+      "difference_from_published_total": 2149021
+    },
+    "all": {
+      "rows": 21150949,
+      "hom_ref": 21114602,
+      "heterozygous": 4750,
+      "hom_alt": 31597,
+      "missing": 0,
+      "depth_10_to_50": 20594245,
+      "depth_10_to_50_het": 4325,
+      "entire_native_table_matches": true,
+      "difference_from_published_heterozygotes": 1518,
+      "difference_from_published_total": 3663720
+    }
+  },
+  "read_evidence": {
+    "P025": {
+      "workbook_sample_sites": 86,
+      "assessed": 86,
+      "at_least_one_read": 86,
+      "all_reported_base_counts_exact": 5,
+      "identified_positive_alleles_exact": 82,
+      "most_supported_allele_set_exact": 85,
+      "read_depth_exact": 6,
+      "publisher_read_count": 2004,
+      "observed_read_count": 2401,
+      "bases_outside_author_list": 61,
+      "source_runs": 9,
+      "samples": 2,
+      "sites": 43,
+      "point_quality": 30,
+      "mapping_quality": 25,
+      "min_read_length": 35,
+      "exclude_flags": 3844,
+      "comparison_scope": "The two specified alleles per P025 row; all observed A/C/G/T counts for P045."
+    },
+    "P045": {
+      "workbook_sample_sites": 84,
+      "assessed": 73,
+      "at_least_one_read": 73,
+      "all_reported_base_counts_exact": 69,
+      "identified_positive_alleles_exact": 71,
+      "most_supported_allele_set_exact": 73,
+      "read_depth_exact": 71,
+      "publisher_read_count": 1004,
+      "observed_read_count": 999,
+      "bases_outside_author_list": 2,
+      "publisher_no_numeric_entry": 11,
+      "unreported_with_independent_reads": 11,
+      "source_runs": 6,
+      "samples": 6,
+      "sites": 14,
+      "point_quality": 30,
+      "mapping_quality": 25,
+      "min_read_length": 0,
+      "exclude_flags": 3844,
+      "comparison_scope": "The two specified alleles per P025 row; all observed A/C/G/T counts for P045."
+    }
+  },
+  "regional": {
+    "P025": [
+      {
+        "study": "P025",
+        "source_runs": 4,
+        "region": "22:35000001-35200000",
+        "selected_alignments": 95432,
+        "profile_handling": "One set of 31 relative-end profiles across the provided alignments.",
+        "caller": {
+          "sites": 186797,
+          "raw_record_exact": 186797,
+          "GT_exact": 186797,
+          "DP_exact": 186797,
+          "A_exact": 186797,
+          "C_exact": 186797,
+          "G_exact": 186797,
+          "T_exact": 186797,
+          "max_abs_displayed_numeric_difference": 0.0
+        },
+        "filters": [
+          {
+            "quality_field": "QUAL",
+            "min_depth": 10,
+            "max_depth": 50,
+            "min_quality": 0,
+            "selected_rows_match_bcftools": true,
+            "native_summary_matches": true,
+            "retained": 170186,
+            "called_diploid": 170186,
+            "heterozygous": 455
+          }
+        ],
+        "exact_historical_chromosome_fit": false,
+        "distinct_merged_read_groups": 4
+      },
+      {
+        "study": "P025",
+        "source_runs": 5,
+        "region": "22:35000001-35200000",
+        "selected_alignments": 113057,
+        "profile_handling": "One set of 31 relative-end profiles across the provided alignments.",
+        "caller": {
+          "sites": 187371,
+          "raw_record_exact": 187371,
+          "GT_exact": 187371,
+          "DP_exact": 187371,
+          "A_exact": 187371,
+          "C_exact": 187371,
+          "G_exact": 187371,
+          "T_exact": 187371,
+          "max_abs_displayed_numeric_difference": 0.0
+        },
+        "filters": [
+          {
+            "quality_field": "QUAL",
+            "min_depth": 10,
+            "max_depth": 50,
+            "min_quality": 0,
+            "selected_rows_match_bcftools": true,
+            "native_summary_matches": true,
+            "retained": 161501,
+            "called_diploid": 161501,
+            "heterozygous": 325
+          }
+        ],
+        "exact_historical_chromosome_fit": false,
+        "distinct_merged_read_groups": 5
+      }
+    ],
+    "P045": [
+      {
+        "study": "P045",
+        "source_runs": 1,
+        "region": "22:35000001-35200000",
+        "selected_alignments": 37972,
+        "profile_handling": "Original named untreated and treated groups with offset 31.",
+        "caller": {
+          "sites": 189789,
+          "raw_record_exact": 189789,
+          "GT_exact": 189789,
+          "DP_exact": 189789,
+          "A_exact": 189789,
+          "C_exact": 189789,
+          "G_exact": 189789,
+          "T_exact": 189789,
+          "max_abs_displayed_numeric_difference": 0.0
+        },
+        "filters": [
+          {
+            "quality_field": "QUAL",
+            "min_depth": 4,
+            "max_depth": null,
+            "min_quality": 30,
+            "selected_rows_match_bcftools": true,
+            "native_summary_matches": true,
+            "retained": 167101,
+            "called_diploid": 167101,
+            "heterozygous": 326
+          },
+          {
+            "quality_field": "FORMAT/GQ",
+            "min_depth": 4,
+            "max_depth": null,
+            "min_quality": 30,
+            "selected_rows_match_bcftools": true,
+            "native_summary_matches": true,
+            "retained": 167111,
+            "called_diploid": 167111,
+            "heterozygous": 326
+          }
+        ],
+        "exact_historical_chromosome_fit": false,
+        "distinct_merged_read_groups": 2
+      }
+    ]
+  },
+  "p025_printed_genotypes": {
+    "sample_sites": 62,
+    "native_original_records_exact": 62,
+    "publisher_reported": 59,
+    "reported_GT_exact": 59,
+    "reported_GT_different": 0,
+    "publisher_missing": 3,
+    "pdf_loci": 31,
+    "workbook_coordinates_confirmed": 31,
+    "reference_fasta_generation": "1575676516091053",
+    "reference_fai_generation": "1575676515993281",
+    "interval_half_width": 1000,
+    "parameters": "Independent donor-specific chromosome-22 regional matrices and priors transferred to the printed loci. Genome-wide fits and final exclusion masks are unavailable."
+  },
+  "study_fit_scope": "Each new model estimated its own 200 kb priors and errors in GRCh37 chromosome 22. These are regional comparisons, not the historical chromosome-wide parameter files.",
+  "published_allele_evidence_scope": "Supplementary counts summarize independently observed bases at the authors' eligible SNVs; they are not the historical diploid snpAD genotypes.",
+  "current_study_diploid_vcfs_publicly_identified": {
+    "P025": false,
+    "P045": false
+  }
+}
