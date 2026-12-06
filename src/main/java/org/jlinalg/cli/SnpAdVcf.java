@@ -67,10 +67,15 @@ final class SnpAdVcf {
                 throw new IOException("VCF record width or chromosome differs from the header");
             long pos = Long.parseLong(f[1]);
             if (pos < 1) throw new IOException("Expected a positive VCF position at " + f[0] + ":" + f[1]);
-            if (f[5].equals("9223372036854775808"))
-                throw new IOException("Undefined snpAD posterior at " + f[0] + ":" + pos
-                    + ". Inspect the error matrices and priors before using this call.");
             Row row = new Row(line,f,pos);
+            if (line.contains("9223372036854775808")) {
+                int gq = row.formatIndex("GQ");
+                boolean invalid = f[5].equals("9223372036854775808");
+                for (int i=0; i<samples.size() && !invalid; i++)
+                    invalid = "9223372036854775808".equals(row.sampleValue(i,gq));
+                if (invalid) throw new IOException("Undefined snpAD posterior at " + f[0] + ":" + pos
+                    + ". Inspect the error matrices and priors before using this call.");
+            }
             if (f[4].equals("<NON_REF>") || f[4].equals("<*>") || f[4].equals(".")) {
                 String end = row.info("END");
                 if (end != null && !end.equals(".") && Long.parseLong(end) > pos)
@@ -84,6 +89,26 @@ final class SnpAdVcf {
 
     private record Row(String line, String[] fields, long pos) {
         String chromosome() { return fields[0]; }
+
+        char[] nucleotideAlleles() throws IOException {
+            String ref = fields[3];
+            if (ref.length()!=1 || "ACGTNacgtn".indexOf(ref.charAt(0)) < 0)
+                throw new IOException("Expected a single nucleotide REF at " + chromosome() + ":" + pos);
+            String[] alts = fields[4].equals(".") ? new String[0] : fields[4].split(",",-1);
+            char[] bases = new char[alts.length+1];
+            int seen = 0;
+            for (int i=0; i<bases.length; i++) {
+                String allele = i==0 ? ref : alts[i-1];
+                if (allele.isEmpty()) throw new IOException("Empty allele at " + chromosome() + ":" + pos);
+                int base = allele.length()==1 ? "ACGT".indexOf(Character.toUpperCase(allele.charAt(0))) : -1;
+                if (base<0) continue;
+                if ((seen & (1<<base))!=0)
+                    throw new IOException("Repeated nucleotide allele at " + chromosome() + ":" + pos);
+                seen |= 1<<base;
+                bases[i] = "ACGT".charAt(base);
+            }
+            return bases;
+        }
 
         String info(String key) throws IOException {
             String value = null;
@@ -174,7 +199,7 @@ final class SnpAdVcf {
 
     private static final class Counts {
         long homRef, het, homAlt, missing, otherPloidy;
-        void observe(String gt, int alleleCount) throws IOException {
+        void observe(String gt, char[] bases, Row row) throws IOException {
             if (gt==null || gt.equals(".")) { missing++; return; }
             String[] tokens = gt.split("[/|]",-1);
             int first=-1; boolean different=false, incomplete=false;
@@ -183,7 +208,9 @@ final class SnpAdVcf {
                 if (token.isEmpty() || !token.chars().allMatch(c -> c>='0' && c<='9'))
                     throw new IOException("Invalid genotype " + gt);
                 int allele = Integer.parseInt(token);
-                if (allele >= alleleCount) throw new IOException("Genotype allele outside REF/ALT list: "+gt);
+                if (allele >= bases.length) throw new IOException("Genotype allele outside REF/ALT list: "+gt);
+                if (bases[allele]==0) throw new IOException("Called non-nucleotide allele at " + row.chromosome()
+                    + ":" + row.pos() + ". Supply nucleotide genotypes for the per-site estimate.");
                 if (first < 0) first=allele;
                 else if (allele!=first) different=true;
             }
@@ -209,32 +236,55 @@ final class SnpAdVcf {
         return c;
     }
 
+    private static final class ChromosomeCounts {
+        final Counts[] samples;
+        long lastPosition;
+
+        ChromosomeCounts(int sampleCount) { samples = counts(sampleCount); }
+
+        void observe(Row row) throws IOException {
+            if (row.pos() <= lastPosition) {
+                String problem = row.pos()==lastPosition ? "Duplicate" : "Out-of-order";
+                throw new IOException(problem + " position at " + row.chromosome() + ":" + row.pos()
+                    + ". Supply one record per site, sorted by position within each chromosome.");
+            }
+            lastPosition = row.pos();
+            char[] bases = row.nucleotideAlleles();
+            int gt = row.formatIndex("GT");
+            for (int i=0; i<samples.length; i++) samples[i].observe(row.sampleValue(i,gt),bases,row);
+        }
+    }
+
     static Map<String,Object> heterozygosity(Map<String,String> opt,Path dest) throws IOException {
         var mask = opt.containsKey("regions-bed") ? mask(SnpAdCli.file(opt,"regions-bed")) : null;
         long records=0, included=0;
         boolean sawReferenceOnly=false;
         var warnings=new ArrayList<String>();
         try (var input=new Input(SnpAdCli.file(opt,"vcf")); var out=Files.newBufferedWriter(dest.resolve("heterozygosity.tsv"))) {
-            var perChromosome=new LinkedHashMap<String,Counts[]>();
+            var perChromosome=new LinkedHashMap<String,ChromosomeCounts>();
             for (Row row; (row=input.next())!=null;) {
                 records++;
                 if (!included(mask,row)) continue;
                 included++;
                 String alt=row.fields()[4];
                 if (alt.equals(".")) sawReferenceOnly=true;
-                int alleles=alt.equals(".")?1:2+(int)alt.chars().filter(c->c==',').count();
-                int gt=row.formatIndex("GT");
-                var chr=perChromosome.computeIfAbsent(row.chromosome(), k -> counts(input.samples.size()));
-                for (int i=0;i<chr.length;i++) chr[i].observe(row.sampleValue(i,gt),alleles);
+                perChromosome.computeIfAbsent(row.chromosome(), k -> new ChromosomeCounts(input.samples.size())).observe(row);
             }
             out.write("sample\tchromosome\thom_ref\theterozygous\thom_alt\tcalled_diploid\tmissing\tother_ploidy\theterozygosity\tscope\n");
             var total=counts(input.samples.size());
             for (var entry : perChromosome.entrySet()) for (int i=0;i<total.length;i++) {
-                Counts c=entry.getValue()[i]; c.write(out,input.samples.get(i),entry.getKey(),"chromosome"); total[i].add(c);
+                Counts c=entry.getValue().samples[i]; c.write(out,input.samples.get(i),entry.getKey(),"chromosome"); total[i].add(c);
             }
-            for (int i=0;i<total.length;i++) total[i].write(out,input.samples.get(i),"ALL","all");
+            int emptySamples=0;
+            for (int i=0;i<total.length;i++) {
+                total[i].write(out,input.samples.get(i),"ALL","all");
+                if (total[i].homRef+total[i].het+total[i].homAlt==0) emptySamples++;
+            }
+            if (emptySamples>0) warnings.add(emptySamples + " sample(s) have no called diploid nucleotide genotypes. "
+                + "Their ratios are NA. Check FORMAT/GT, ploidy and any retained-site mask.");
         }
-        if (!sawReferenceOnly) warnings.add("The selected records contain no ALT=. reference-only rows. Heterozygosity uses only observed called diploid genotypes. For genome-wide estimates, verify the file includes invariant callable sites.");
+        if (included==0) warnings.add("No records were selected. Check input coverage, contig names and BED coordinates.");
+        else if (!sawReferenceOnly) warnings.add("The selected records contain no ALT=. reference-only rows. Heterozygosity uses only observed called diploid genotypes. For genome-wide estimates, verify the file includes invariant callable sites.");
         return Map.of("input_records",records,"included_records",included,"warnings",warnings);
     }
 }

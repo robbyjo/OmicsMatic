@@ -59,6 +59,10 @@ final class SnpAdCli {
                 Path products = Files.createDirectory(stage.resolve("products"));
                 var warnings = new LinkedHashSet<String>();
                 try {
+                    if (op.equals("fit-original") && "true".equals(opts.get("fast")) && "true".equals(opts.get("estimate-ref-bias")))
+                        throw new IllegalArgumentException("Choose --fast or --estimate-ref-bias. The original bias fit bypasses fast fitting");
+                    if (op.equals("call-original") && "true".equals(opts.get("gl")) && "true".equals(opts.get("pplog")))
+                        warnings.add("The original GL mode writes likelihoods and integer posterior scores. Run a separate call with --pplog true and GL disabled for log posteriors.");
                     var inputs = hashes(op, opts);
                     manifest.put("scientific_input_sha256",inputs);
                     Map<String,Object> result = switch (op) {

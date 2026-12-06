@@ -81,6 +81,40 @@ class SnpAdWorkflowTest {
         }
     }
 
+    @Test void perSiteEstimatorRejectsDuplicateOutOfOrderAndCalledNonNucleotides() throws Exception {
+        String first="1\t1\t.\tA\tC\t30\t.\t.\tGT\t0/1\n";
+        String[] rest={first, "1\t1\t.\tA\tG\t30\t.\t.\tGT\t0/1\n",
+            "1\t2\t.\tC\t*\t30\t.\t.\tGT\t0/1\n", "1\t2\t.\tC\t<DEL>\t30\t.\t.\tGT\t1/1\n",
+            "1\t2\t.\tCA\tC\t30\t.\t.\tGT\t1/1\n", "1\t2\t.\tG\tG\t30\t.\t.\tGT\t0/1\n",
+            "1\t2\t.\tC\tA\t30\t.\t.\tGT:GQ\t0/1:9223372036854775808\n"};
+        for (int i=0;i<rest.length;i++) {
+            Path file=Files.writeString(temp.resolve("site"+i+".vcf"),HEADER+"\tS\n"+first+rest[i]);
+            Path dest=temp.resolve("site"+i);
+            assertEquals(2,run("heterozygosity","--vcf",file.toString(),"--out",dest.toString()));
+            assertTrue(Files.readString(dest.resolve("WARNINGS.md")).contains("FAIL2"));
+            assertFalse(Files.exists(dest.resolve("heterozygosity.tsv")));
+        }
+        Path outOfOrder=Files.writeString(temp.resolve("unsorted.vcf"),HEADER+"\tS\n"+first.replace("1\t1\t","1\t2\t")+first);
+        assertEquals(2,run("heterozygosity","--vcf",outOfOrder.toString(),"--out",temp.resolve("unsorted").toString()));
+        assertTrue(log.toString().contains("Out-of-order"));
+        Path valid=Files.writeString(temp.resolve("mixed.vcf"),HEADER+"\tS\n1\t1\t.\tN\tC,G,*\t30\t.\t.\tGT\t1/2\n");
+        Path mixed=temp.resolve("mixed");
+        assertEquals(0,run("heterozygosity","--vcf",valid.toString(),"--out",mixed.toString()));
+        assertTrue(Files.readAllLines(mixed.resolve("heterozygosity.tsv")).contains("S\tALL\t0\t1\t0\t1\t0\t0\t1.0\tall"));
+    }
+
+    @Test void conflictingOriginalOptionsExposeTheEffectiveMode() throws Exception {
+        Path dest=temp.resolve("fit-both");
+        assertEquals(2,run("fit-original","--fast","true","--estimate-ref-bias","true","--out",dest.toString()));
+        assertTrue(Files.readString(dest.resolve("WARNINGS.md")).contains("Choose --fast or --estimate-ref-bias"));
+        Path skip=temp.resolve("call-both");
+        assertEquals(3,run("call-original","--gl","true","--pplog","true","--input",temp.resolve("missing").toString(),
+            "--out",skip.toString()));
+        String message=Files.readString(skip.resolve("WARNINGS.md"));
+        assertTrue(message.contains("integer posterior scores"));
+        assertTrue(message.contains("SKIP3"));
+    }
+
     @Test void packagedDispatcherIdentifiesRequiredUpstreamInputs() throws Exception {
         Path dest=temp.resolve("skip");
         Path sites=Files.writeString(temp.resolve("empty.snpAD"),"");
