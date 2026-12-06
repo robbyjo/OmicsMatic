@@ -27,10 +27,10 @@ results_df <- read.delim(args[2],stringsAsFactors=FALSE)
 row.names(results_df) <- results_df$names
 edge_df <- edges |> group_by(TF) |> top_n(3, wt=importance) |> ungroup()
 nodes <- data.frame(vertex_names=unique(c(edge_df$TF,edge_df$target)))
+pos <- results_df$names[results_df$pvals_adj<=.01 & results_df$logfoldchanges>.1]
+neg <- results_df$names[results_df$pvals_adj<=.01 & results_df$logfoldchanges<.1]
 v <- within(nodes,{
     source <- vertex_names %in% edge_df$TF
-    pos <- results_df$names[results_df$pvals_adj<=.01 & results_df$logfoldchanges>.1]
-    neg <- results_df$names[results_df$pvals_adj<=.01 & results_df$logfoldchanges<.1]
     fill <- ifelse(source,"darkred","grey80")
     fill[!source & vertex_names %in% pos] <- "steelblue1"
     fill[!source & vertex_names %in% neg] <- "darkgreen"
