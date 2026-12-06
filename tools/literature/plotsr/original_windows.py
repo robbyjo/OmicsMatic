@@ -27,6 +27,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--stage",type=Path,required=True)
     p.add_argument("--out",type=Path,required=True)
+    p.add_argument("--jar",type=Path,help="Verify the actual Windows packaged-final R5 run against the original")
     a=p.parse_args();stage=a.stage
     src=stage/"release"/"plotsr-ce7641710f2f76ee6c09e1502a796a17b583f06f"
     refdata,ref=png(src/"example"/"ampril_col0_chr3_6600000_10000000.png")
@@ -49,6 +50,17 @@ def main():
                 original_warned_overlapping_transcripts="Overlapping transcripts" in diagnostics,
                 original_warned_invalid_scalar="invalid value encountered" in diagnostics,
                 interpretation="The 1.0.0 regional recipe, original Arabidopsis inputs, actual Arial, and the Matplotlib release embedded in the historical PNG were used. A dimension mismatch prevents a same-pixel-grid comparison. The historical image's complete rendering command is not supplied.")
+    if a.jar:
+        package=stage/"packaged-final"
+        picture,decoded=png(package/"plot.png")
+        if pixels.shape!=decoded.shape or not np.array_equal(pixels,decoded):
+            raise ValueError("Literal Windows direct and packaged renders differ")
+        warning=(package/"WARNINGS.md").read_text(encoding="utf8")
+        if ("invalid value encountered" not in warning or "Overlapping transcripts" not in (package/"render.log").read_text(encoding="utf8")):
+            raise ValueError("The packaged original diagnostic is missing")
+        record.update(jar_sha256=sha256(a.jar.read_bytes()).hexdigest(),jar_bytes=a.jar.stat().st_size,
+                      packaged_original_png=picture,packaged_vs_direct_full_rgb_equal=True,packaged_vs_direct_mismatching_pixels=0,
+                      packaged_vs_direct_compared_pixels=decoded.shape[0]*decoded.shape[1],packaged_warning_present=True)
     with a.out.open("x",encoding="utf-8") as out:
         json.dump(record,out,indent=2);out.write("\n")
 
