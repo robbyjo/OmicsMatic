@@ -1,5 +1,6 @@
 """Invoke the pinned CRUK Cambridge Institute ampliconseq scientific workflow and R stage."""
 import csv
+import errno
 import hashlib
 import json
 import os
@@ -100,6 +101,24 @@ def settings_file(value):
         else:raise ValueError("Unsupported release setting "+k)
     return settings
 
+def bam_index(bam):
+    for name in dict.fromkeys((bam,bam.resolve())):
+        candidates=[]
+        if name.suffix==".bam":
+            candidates.extend((name.with_suffix(".bai"),name.with_suffix(".csi")))
+        candidates.extend((Path(str(name)+".bai"),Path(str(name)+".csi")))
+        for candidate in candidates:
+            if candidate.is_file():return candidate
+    raise Missing("The original ExtractAmpliconRegions requires an indexed coordinate-sorted BAM. Run samtools index on "+str(bam)+" or restore the matching adjacent BAI or CSI.")
+
+def stage_regular(source,target,expected):
+    try:
+        os.link(source.resolve(),target)
+    except OSError as exc:
+        if exc.errno not in {errno.EXDEV,errno.EACCES,errno.EPERM,errno.EMLINK,errno.EOPNOTSUPP}:raise
+        shutil.copyfile(source,target)
+        if digest(target)!=expected:raise ValueError("Staged input copy differs: "+str(source))
+
 def samples(opt,work,hashes):
     sheet=require_file(opt["samples"]);cols,rows=table(sheet)
     if not {"ID","Sample"}<=set(cols) or not rows:raise ValueError("Sample sheet requires ID and Sample, with at least one record")
@@ -120,10 +139,11 @@ def samples(opt,work,hashes):
             if not row["Sample"] or row["Sample"]=="NA":raise ValueError("Supply a sample for every library")
             if "BAM" in cols and row["BAM"] in {"","NA"}:raise ValueError("Supply a BAM for every library")
             bam=require_file(directory/(row["BAM"] if "BAM" in cols else label+".bam"))
-            staged=alias/f"library-{i}.bam";staged.symlink_to(bam)
-            hashes[bam]=digest(bam)
-            for index in {Path(str(bam)+".bai"),bam.with_suffix(".bai"),Path(str(bam)+".csi")}:
-                if index.is_file():hashes[index]=digest(index)
+            index=bam_index(bam)
+            staged=alias/f"library-{i}.bam"
+            for src,dest in ((bam,staged),(index,staged.with_suffix(index.suffix))):
+                hashes[src]=digest(src)
+                stage_regular(src,dest,hashes[src])
             writer.writerow([label,row["Sample"],str(staged)])
     return normalized,len(rows)
 
