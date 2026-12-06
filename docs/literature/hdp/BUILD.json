@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "tested_implementation_commit": "c8e739b48b1153107f8671d2e60e20abb21c3b9d",
+  "jar_sha256": "a521cebc31ff9143ab0a2ba3d2cd0670815e802532fea20f6900aab8e5667b06",
+  "jar_bytes": 250895117,
+  "upstream_hdp_reference_commit": "c78989b537a3b1c677a10df6c23725dca10bdac5",
+  "verified_packaged_entries": {
+    "org/jlinalg/cli/FollowupSupport$1.class": "cde0cc9cb12ebfba760a05d2cee5ff99ac9ded35557d3db684d360c9a5fcc100",
+    "org/jlinalg/cli/FollowupSupport$Job.class": "65f2bbd63714c605fc03ae32972de57d45752d54e46b75933f45cdbf9ea0f4a1",
+    "org/jlinalg/cli/FollowupSupport.class": "639ccd399a325ef4616de5488ab8023e6c3316f695de67ee66811f0929b48c23",
+    "org/jlinalg/cli/HdpAttribution$Matrix.class": "e593b48a682fbb179316f528184dfa4deac67f090f3c69fadc817054b7d9935c",
+    "org/jlinalg/cli/HdpAttribution.class": "128fd6d092481306e57e4e4efd9c5fd88699dad8233748278360c265fb9ca28e",
+    "org/jlinalg/cli/HdpCli.class": "2554a0a85523172b0bf432c134244d93bff00762bc8a2eb85378107781ae7584",
+    "org/jlinalg/cli/HdpNative$Summary.class": "f6c26ce444983bdd8894349d1ee6575b2d1c5ddc7da226ce03c700441b563d89",
+    "org/jlinalg/cli/HdpNative.class": "1c0d75263a0bf206d2e74a43a5107318aa8295ad07b27b579ecec4b301468978",
+    "org/jlinalg/cli/HdpOriginal.class": "06e6747335256213dbdbd4de117eefc591303361512bcadb6949672324b22aee",
+    "org/jlinalg/cli/JLinAlgCli.class": "1484c01a688398ab49411ad776ee04f4206a8634920b28bdcd132847863b5538",
+    "org/jlinalg/cli/NanoSeqCli.class": "aa3ba6969ad8da81c7804f1d1ea5d641cd9f4086862bed535e94a39332c66e9b",
+    "org/jlinalg/hdp/model.R": "3560bf36ec74f8aa817a0f0e375a4bb6147e3376ef9b01757ff621a22bdf0cbc",
+    "org/jlinalg/hdp/output.R": "532b29311ce668aa95cd34bd2c614adeb1e6397cd77b63ab9af8f97dbb0e075f",
+    "org/jlinalg/hdp/worker.R": "4e7e7e2a55cc6bb105aceec3c6bc43e6ffc53db83cd0926a3af2f558dc874012"
+  },
+  "unit_and_regression_test_counts": {
+    "org.jlinalg.cli.HdpNativeTest": 4,
+    "org.jlinalg.cli.HdpWorkflowTest": 5,
+    "org.jlinalg.cli.NanoSeqCliTest": 4,
+    "org.jlinalg.cli.NanoSeqEfficiencyTest": 3,
+    "org.jlinalg.cli.NanoSeqNativeTest": 4,
+    "org.jlinalg.cli.NanoSeqPipelineTest": 2
+  },
+  "windows_packaged_checks": [
+    "hdp --help lists five operations and saved-state input",
+    "Native attribution yields 0.75 and 0.25 with signature columns reordered",
+    "A zero denominator yields NaN and a prominent warning",
+    "Absent Rscript publishes exit 3, diagnostic instructions and no result table",
+    "An attempted hyperparameter override on a saved model publishes exit 2"
+  ],
+  "runtimes": "Local Temurin JDK 21.0.4, Gradle wrapper 9.7.1, Windows. The identical JAR was transferred by checksum to the authorized Linux host.",
+  "rebuild": "gradlew test --tests org.jlinalg.cli.Hdp*Test --tests org.jlinalg.cli.NanoSeq*Test executableJar",
+  "hosted_actions_used": false
+}
