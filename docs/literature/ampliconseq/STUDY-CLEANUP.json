@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "study_publication": "41d94ed6694c5f1d06e17b6a658d105e165920f3",
+  "selection": {
+    "temporary_source_workspace": "/tmp/omicsmatic-ampliconseq-study-20261206",
+    "private_redundant_subdirectories_relative_to_study_workspace": [
+      "first-Inflammation_1",
+      "first-Inflammation_2",
+      "first-all-panels",
+      "prepared",
+      "reads-final",
+      "combined",
+      "release-grouping"
+    ],
+    "files_removed": 231,
+    "directories_removed_including_roots": 15,
+    "allocated_bytes": 11438985216,
+    "logical_file_bytes": 11438381707,
+    "byte_identical_interim_files": 168,
+    "execution_manifests": 9,
+    "superseded_records_preserved": 4,
+    "grouping_receipt_content_matched": true
+  },
+  "measurement": {
+    "available_bytes_before": 1615352209408,
+    "available_bytes_after": 1626791055360,
+    "observed_available_bytes_change": 11438845952,
+    "seconds_between_readings": 0.53,
+    "other_work": "Separate original workflow jobs were permitted to continue on this filesystem. The allocated byte count comes from the explicitly removed inodes."
+  },
+  "preconditions": {
+    "same_owner_no_open_descriptors_or_cwd_or_executable_in_targets": true,
+    "same_filesystem_no_links_or_shared_regular_file_inodes": true,
+    "git_study_sources_equal_published_commit": true,
+    "unrelated_worktrees_and_original_workflow_preserved": true
+  },
+  "restoration": {
+    "receipt": "STUDY-REFERENCES.json",
+    "all_five_generation_pinned_objects_fully_rehashed_after_publication": true,
+    "reference_bytes": 873959333,
+    "objects": [
+      {
+        "name": "mm39.fa.gz",
+        "generation": "1796574900395693"
+      },
+      {
+        "name": "mm39-bigZips-md5.txt",
+        "generation": "1796574874559991"
+      },
+      {
+        "name": "mm10ToMm39.over.chain.gz",
+        "generation": "1796574865490191"
+      },
+      {
+        "name": "ncbiRefSeqCurated.txt.gz",
+        "generation": "1796575083817280"
+      },
+      {
+        "name": "ncbiRefSeqCurated.sql",
+        "generation": "1796575083851297"
+      }
+    ],
+    "instructions": "Run each restore argument list in STUDY-REFERENCES.json and verify its SHA-256. Rebuild the mm39 short-read index with the command in PAPERS.md."
+  },
+  "retention": {
+    "private_original_source_files": 25,
+    "publisher_sources_and_run_manifests_with_public_recovery": 7,
+    "raw_fastq_mates": 18,
+    "raw_fastq_bytes": 239778034,
+    "complete_P056_BAM_and_index_pairs": 5,
+    "P165_complete_original_primer_assigned_libraries": 4,
+    "retained_files_SHA256_verified_before_and_after": 194,
+    "canonical_study_result": "STUDY-COMPARISON.json",
+    "unchanged_scientific_comparison_SHA256": "6e8790377c2556b48832e0bcc0d10e7d64e28c26573c095b59aab39d093a19ee",
+    "optional_P165_genome_alignment": "Three redundant jobs stopped before completion and their queued fourth did not start. Their logs remain private. The six P165 loci were assessed using the completed exact-primer analysis."
+  }
+}

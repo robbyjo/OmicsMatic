@@ -1,6 +1,6 @@
 # CRUK Cambridge Institute ampliconseq
 
-The CRUK-CI workflow calls variants from targeted sequencing alignments and estimates the background substitution noise at each position within an amplicon. OmicsMatic provides the original Nextflow workflow, the original R noise estimator, and Java commands for panel grouping and variant-table processing. [Upstream release 1.0](https://github.com/crukci-bioinformatics/ampliconseq/tree/48e81e68c12eac2e161b5fda80a6fbfed77eb709) · [Native table formats](NATIVE.md)
+The CRUK-CI workflow calls variants from targeted sequencing alignments and estimates the background substitution noise at each position within an amplicon. OmicsMatic provides the original Nextflow workflow, the original R noise estimator, and Java commands for panel grouping and variant-table processing. [Upstream release 1.0](https://github.com/crukci-bioinformatics/ampliconseq/tree/48e81e68c12eac2e161b5fda80a6fbfed77eb709) · [Native table formats](NATIVE.md) · [Verified mouse study comparisons](PAPERS.md)
 
 ## Prepare target groups in Java
 
@@ -31,6 +31,8 @@ The backend may use locally installed commands, Docker, Singularity, or the veri
 ## Paper settings
 
 The intestinal transformation study used a minimum variant allele fraction of **0.01 (1%)**. It also required at least two overlapping amplicons supporting the variant and at least five mutant reads, and excluded indels and samples with a median below ten reads per amplicon. The colitis study used ampliconseq to check a separate replicate-based caller and specified **0.01% (0.0001)**. Both studies used the GRCm39 alignment reference. The authors provide no exact ampliconseq checkout. [Transformation study](https://doi.org/10.1038/s41586-025-09762-w) · [Colitis study](https://doi.org/10.1038/s41588-026-02673-0)
+
+The published NG-TAS human reference panel includes 377 intervals on 14 chromosomes. The Java grouping table and all 12 BED files matched the original R output byte for byte. Both mouse assay panels and their combined design also matched across 51 files. [Human panel comparison](PANEL-COMPARISON.json) · [Mouse study evidence](STUDY-COMPARISON.json)
 
 ## Warnings and recovery
 
