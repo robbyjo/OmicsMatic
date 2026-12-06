@@ -1,8 +1,8 @@
 {
   "status": "PASS",
-  "tested_implementation_commit": "bcdffcbcd34729bf90b1f84eb0259d3d4b39173c",
-  "jar_sha256": "3b8b38ddd1fe917bec4a09e2c93b64a34daf78f1fcb7d8c9fa0422799e1a7ec3",
-  "jar_bytes": 251000952,
+  "tested_implementation_commit": "5493de8b85628998477496842b353d19d5a8d86e",
+  "jar_sha256": "a4e61d6b936a6385649e21e5d88ef65eaefd43bf275c8021c55ba38ac81ec910",
+  "jar_bytes": 251001263,
   "verified_packaged_entries": {
     "org/jlinalg/cli/AmpliconSeqCli.class": "fe3655d293222edb5210332f673b09b839b4f7c35912fa917f4f7e0b8405f6a4",
     "org/jlinalg/cli/AmpliconSeqNative$Counts.class": "fd29eda951ce17b576d71016a4c826bbfe83a97069d1d2fececb28d388227986",
@@ -19,7 +19,7 @@
     "org/jlinalg/cli/AmpliconSeqPanel$Interval.class": "f062ed8713772e850e0329c2790dfe4390497bbd3ceeaa57788e2b176b43eb34",
     "org/jlinalg/cli/AmpliconSeqPanel.class": "7a52a481dbef419eff7595aa188c20172e04839c0dbd1327df3ac6acb21eab03",
     "org/jlinalg/cli/JLinAlgCli.class": "63cf8cdffd99fb6939814d62d2c508b2a7439676faed00d07ec701cfc4cc97c9",
-    "org/jlinalg/ampliconseq/original.py": "f5ebb0326b765c16563f27a8d58e4057eebac0cfb79f88eb56706dc8c65ebf13",
+    "org/jlinalg/ampliconseq/original.py": "6b4949c0272db7776184f4386bdeb0da19d83f274b89767c27227f7de9f2bd69",
     "org/jlinalg/ampliconseq/release.json": "8e60080bd05f895cdcf55d94511a6e787a895ed8cc14e538f08bc1a0334b33db"
   },
   "unit_and_regression_test_counts": {
@@ -46,13 +46,26 @@
   "gradle": "9.7.1",
   "rebuild": "gradlew test --tests 'org.jlinalg.cli.AmpliconSeq*Test' executableJar",
   "hosted_actions_used": false,
-  "previous_producer": {
-    "jar_sha256": "afba0013f9dcd555f55284c7b3de875df0cc06830285a8d18fe0f7e9c9d82776",
-    "tested_implementation_commit": "af158b5c9ed678545e4f824c4bbbd5348e19ee94",
-    "changed_packaged_entries": [
-      "org/jlinalg/cli/AmpliconSeqOriginal.class",
-      "org/jlinalg/ampliconseq/original.py"
-    ],
-    "scope": "The original worker and its Java launcher changed to preserve staged filenames and isolate interrupted work. All native classes and the source release manifest have the same digests."
-  }
+  "previous_producers": [
+    {
+      "receipt_commit": "18f9f5fe795317a9382f716c60c236ff93a93e21",
+      "jar_sha256": "afba0013f9dcd555f55284c7b3de875df0cc06830285a8d18fe0f7e9c9d82776",
+      "tested_implementation_commit": "af158b5c9ed678545e4f824c4bbbd5348e19ee94",
+      "changed_packaged_entries": [
+        "org/jlinalg/ampliconseq/original.py",
+        "org/jlinalg/cli/AmpliconSeqOriginal.class"
+      ],
+      "native_entries_byte_identical": true
+    },
+    {
+      "receipt_commit": "d3a24e1813f013fd19ec2165257d50ad45a62ce3",
+      "jar_sha256": "3b8b38ddd1fe917bec4a09e2c93b64a34daf78f1fcb7d8c9fa0422799e1a7ec3",
+      "tested_implementation_commit": "bcdffcbcd34729bf90b1f84eb0259d3d4b39173c",
+      "changed_packaged_entries": [
+        "org/jlinalg/ampliconseq/original.py"
+      ],
+      "native_entries_byte_identical": true
+    }
+  ],
+  "normal_input_scope": "The current upstream worker preserves staged input names, pairs each BAM with its original index and keeps interrupted work outside the result tree. Native classes match the producers used for both original mouse panel comparisons."
 }
