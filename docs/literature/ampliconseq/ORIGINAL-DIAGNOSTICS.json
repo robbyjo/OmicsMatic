@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "jar_sha256": "afba0013f9dcd555f55284c7b3de875df0cc06830285a8d18fe0f7e9c9d82776",
+  "jar_sha256": "a4e61d6b936a6385649e21e5d88ef65eaefd43bf275c8021c55ba38ac81ec910",
   "cases": {
     "non_estimable": {
       "original_exit": 0,
@@ -19,6 +19,36 @@
     "missing_vep": {
       "packaged_exit": 3,
       "action_names_release_cache": true
+    },
+    "aliased_input": {
+      "packaged_exit": 0,
+      "source_tasks_completed": 60,
+      "genuine_extraction_tasks": 12,
+      "libraries": 4,
+      "input_alias_digests_verified": 13,
+      "vcf_files": 4,
+      "source_index_naming_forms": [
+        "stem.bai",
+        "name.bam.bai",
+        "stem.csi",
+        "name.bam.csi"
+      ]
+    },
+    "missing_bam_index": {
+      "packaged_exit": 3,
+      "action_to_restore_or_build_index": true
+    },
+    "forced_timeout": {
+      "packaged_exit": 2,
+      "worker_reached_model": true,
+      "owned_process_exited": true,
+      "published_diagnostic_files": [
+        "WARNINGS.md",
+        "analysis-status.json",
+        "manifest.yaml",
+        "runtime.log"
+      ],
+      "temporary_files_or_links_published": 0
     }
   }
 }
