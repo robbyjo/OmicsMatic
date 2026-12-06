@@ -56,10 +56,15 @@ final class NanoSeqPipeline {
         if (!Files.isRegularFile(p) || Files.size(p)==0) throw new IOException("Original driver omitted "+p.getFileName());
     }
 
-    private static long[] vcf(Path file) throws IOException {
+    private record Counts(long records,long passed,long distinct,long distinctPassed) {}
+
+    private static Counts vcf(Path file) throws IOException {
         nonempty(file);
         nonempty(Path.of(file+".tbi"));
-        long count=0,pass=0;
+        long count=0,pass=0,distinct=0,distinctPassed=0;
+        String position=null;
+        var alleles=new HashSet<String>();
+        var passAlleles=new HashSet<String>();
         boolean header=false;
         try (var reader=FollowupSupport.textReader(file)) {
             String line;
@@ -69,32 +74,49 @@ final class NanoSeqPipeline {
                 String[] f=line.split("\t",8);
                 if (!header || f.length<8) throw new IOException("Invalid original VCF "+file.getFileName());
                 count++;
-                if (f[6].equals("PASS")) pass++;
+                String current=f[0]+"\t"+f[1];
+                if (!current.equals(position)) {
+                    position=current; alleles.clear(); passAlleles.clear();
+                }
+                String allele=f[3]+"\t"+f[4];
+                if (alleles.add(allele)) distinct++;
+                if (f[6].equals("PASS")) {
+                    pass++;
+                    if (passAlleles.add(allele)) distinctPassed++;
+                }
             }
         }
         if (!header) throw new IOException("Missing VCF column header in "+file.getFileName());
-        return new long[]{count,pass};
+        return new Counts(count,pass,distinct,distinctPassed);
     }
 
     static void collect(Path tree,Path products,Collection<String> stages,Map<String,Object> result,List<String> warnings) throws IOException {
         Path post=tree.resolve("post");
         if (!Files.isRegularFile(post.resolve("1.done"))) throw new IOException("Missing original postprocessing completion marker");
         if (stages.contains("var")) {
-            long[] calls=vcf(post.resolve("results.muts.vcf.gz"));
+            Counts calls=vcf(post.resolve("results.muts.vcf.gz"));
             for (String s : List.of("coverage","callvsqpos","pyrvsmask","readbundles","burdens","variants","mismatches"))
                 nonempty(post.resolve(s+".csv"));
             try (var rows=Files.lines(post.resolve("variants.csv"))) {
-                if (rows.skip(1).count()!=calls[0]) throw new IOException("Original final VCF and caller CSV disagree on the substitution record count");
+                if (rows.skip(1).count()!=calls.records()) throw new IOException("Original final VCF and caller CSV disagree on the substitution record count");
             }
             for (String name : List.of("results.cov.bed.gz","results.cov.bed.gz.tbi","results.mut_burden.tsv","summary.txt"))
                 nonempty(post.resolve(name));
-            result.put("substitution_vcf_records",calls[0]); result.put("pass_substitution_observations",calls[1]);
-            if (calls[1]==0) warnings.add("No PASS substitutions. In a zero-call original control summary.txt mislabelled the coverage as a variant count. Use the final VCF, burdens.csv and results.mut_burden.tsv to interpret this run.");
+            result.put("substitution_vcf_records",calls.records()); result.put("pass_substitution_observations",calls.passed());
+            result.put("distinct_substitution_alleles",calls.distinct());
+            result.put("distinct_pass_substitution_alleles",calls.distinctPassed());
+            if (calls.records()>calls.distinct())
+                warnings.add(calls.records()+" substitution observations represent "+calls.distinct()+" distinct chromosome, position, REF and ALT combinations. The original summary can count repeated read-bundle observations as unique variants. Use the VCF for distinct events and the detailed burden table for observation rates.");
+            if (calls.passed()==0) warnings.add("No PASS substitutions. In a zero-call original control summary.txt mislabelled the coverage as a variant count. Use the final VCF, burdens.csv and results.mut_burden.tsv to interpret this run.");
         }
         if (stages.contains("indel")) {
-            long[] calls=vcf(post.resolve("results.indel.vcf.gz"));
-            result.put("indel_vcf_records",calls[0]); result.put("pass_indel_observations",calls[1]);
-            if (calls[1]==0) warnings.add("No PASS indel observations. Check coverage and matched-normal filtering.");
+            Counts calls=vcf(post.resolve("results.indel.vcf.gz"));
+            result.put("indel_vcf_records",calls.records()); result.put("pass_indel_observations",calls.passed());
+            result.put("distinct_indel_alleles",calls.distinct());
+            result.put("distinct_pass_indel_alleles",calls.distinctPassed());
+            if (calls.passed()>calls.distinctPassed())
+                warnings.add(calls.passed()+" PASS indel observations represent "+calls.distinctPassed()+" distinct chromosome, position, REF and ALT combinations.");
+            if (calls.passed()==0) warnings.add("No PASS indel observations. Check coverage and matched-normal filtering.");
         }
         Path settings=Files.createDirectory(products.resolve("stage-settings"));
         for (String phase : stages) {

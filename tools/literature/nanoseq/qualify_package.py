@@ -111,7 +111,7 @@ def run(args):
         r = ET.parse(f).getroot()
         assert all(int(r.get(k, 0)) == 0 for k in ("errors", "failures", "skipped"))
         suites[r.get("name")] = int(r.get("tests"))
-    assert sorted(suites.values()) == [2, 3, 3, 4]
+    assert sorted(suites.values()) == [2, 3, 4, 4]
     report.update(status="PASS", local_tests=suites, packaged_cases=results)
     return report
 

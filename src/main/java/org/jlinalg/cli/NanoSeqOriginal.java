@@ -209,12 +209,26 @@ final class NanoSeqOriginal {
         int end=Integer.parseInt(FollowupSupport.required(opts,"end"));
         if (begin<0 || end<begin || end==Integer.MAX_VALUE) throw new IOException("Require 0 <= begin <= end < 2147483647");
         String ref=reference();
+        long length;
         try (var index=Files.lines(work.resolve(ref+".fai"))) {
-            long length=index.map(l->l.split("\t",3)).filter(f->f.length>=2 && f[0].equals(region))
+            length=index.map(l->l.split("\t",3)).filter(f->f.length>=2 && f[0].equals(region))
                     .mapToLong(f->Long.parseLong(f[1])).findFirst().orElse(0);
             if (end>=length) throw new IOException("Region exceeds contig or contig absent in FASTA index: "+region+" "+begin+".."+end);
         }
-        var args=new ArrayList<>(List.of("-A",alignment("normal",true),"-B",alignment("duplex",true),"-R",ref,
+        String normal=alignment("normal",true),duplex=alignment("duplex",true);
+        int expectedIndex=-1;
+        var reader=SamReaderFactory.makeDefault().referenceSequence(work.resolve(ref)).validationStringency(ValidationStringency.SILENT);
+        for (String name : List.of(normal,duplex)) {
+            try (var in=reader.open(work.resolve(name))) {
+                var seq=in.getFileHeader().getSequence(region);
+                if (seq==null || seq.getSequenceLength()!=length)
+                    throw new IOException("Selected contig "+region+" is absent or differs in length between "+name+" and the FASTA index");
+                if (expectedIndex!=-1 && seq.getSequenceIndex()!=expectedIndex)
+                    throw new IOException("Selected contig "+region+" has different ordinals in the matched-normal and duplex sequence dictionaries");
+                expectedIndex=seq.getSequenceIndex();
+            }
+        }
+        var args=new ArrayList<>(List.of("-A",normal,"-B",duplex,"-R",ref,
                 "-r",region,"-b",""+begin,"-e",""+end,"-O","sites.bed"));
         var params=parameters(Set.of("-Q","-M","-d"),Set.of());
         for (var e : Map.of("base-quality","-Q","mapq","-M").entrySet()) if (opts.containsKey(e.getKey())) {
@@ -232,7 +246,7 @@ final class NanoSeqOriginal {
             link(p,alias); link(Path.of(p+".tbi"),alias+".tbi"); args.addAll(List.of(e.getValue(),alias));
         }
         if (FollowupSupport.bool(opts,"skip-bam-checks",false)) {
-            args.add("-t"); notes.add("Original BAM preprocessing header checks were explicitly disabled. Verify read-bundle preparation.");
+            args.add("-t"); notes.add("The original DSA header checks were disabled. OmicsMatic verified the selected contig length and ordinal in both libraries. Verify read-bundle preprocessing.");
         }
         invoke("dsa",args);
         long n=sites(expected("sites.bed.gz"),false);
@@ -293,6 +307,9 @@ final class NanoSeqOriginal {
         stages.add("post");
         int threads=FollowupSupport.integer(opts,"threads",1,1,Integer.MAX_VALUE);
         int jobs=FollowupSupport.integer(opts,"jobs",threads,1,threads);
+        if (jobs>1 && stages.contains("var")) {
+            notes.add("NanoSeq 3.5.5 can report a different genome-context-corrected burden when the partition count changes, even with identical substitution counts and opportunities. Preserve --jobs for replication and compare context counts and ratios before interpreting differences.");
+        }
         Path parameters=opts.containsKey("parameters") ? NanoSeqCli.input(opts,"parameters") : null;
         if (parameters!=null) track(parameters);
         var settings=NanoSeqPipeline.settings(parameters,Set.copyOf(stages));
@@ -306,6 +323,7 @@ final class NanoSeqOriginal {
             if (lines.map(l->l.split("\t",2)[0]).anyMatch(c->!c.matches("[a-zA-Z0-9_][a-zA-Z0-9_.:+*%-]*")))
                 throw new IOException("Unsupported FASTA contig name for the original shell-based driver");
         }
+        if (stages.contains("var")) program("nanoseq_results_plotter.R",false);
         var base=List.of("--out",".","-R",ref,"-A",normal,"-B",duplex,"-t",String.valueOf(threads));
         var phaseArgs=new LinkedHashMap<String,List<String>>();
         for (String phase : stages) phaseArgs.put(phase,new ArrayList<>(settings.getOrDefault(phase,List.of())));

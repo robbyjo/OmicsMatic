@@ -6,6 +6,7 @@ import org.junit.jupiter.api.io.TempDir;
 
 import java.io.*;
 import java.nio.file.*;
+import java.util.List;
 import java.util.zip.GZIPOutputStream;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -14,6 +15,26 @@ class NanoSeqCliTest {
 
     int run(String... args) {
         return NanoSeqCli.run(args,new PrintStream(OutputStream.nullOutputStream()),new PrintStream(OutputStream.nullOutputStream()));
+    }
+
+
+    @Test void bypassingOriginalHeaderChecksStillRejectsReorderedContigs() throws Exception {
+        Path ref=Files.writeString(temp.resolve("genome.fa"),">1\nAAA\n>2\nCCC\n");
+        Files.writeString(Path.of(ref+".fai"),"1\t3\t3\t3\t4\n2\t3\t10\t3\t4\n");
+        Path normal=temp.resolve("normal.bam"),duplex=temp.resolve("duplex.bam");
+        for (Path path : new Path[]{normal,duplex}) {
+            var header=new htsjdk.samtools.SAMFileHeader();
+            header.setSortOrder(htsjdk.samtools.SAMFileHeader.SortOrder.coordinate);
+            for (String contig : path.equals(normal) ? List.of("1","2") : List.of("2","1"))
+                header.addSequence(new htsjdk.samtools.SAMSequenceRecord(contig,3));
+            new htsjdk.samtools.SAMFileWriterFactory().makeBAMWriter(header,true,path.toFile()).close();
+            Files.write(Path.of(path+".bai"),new byte[]{0});
+        }
+        Path out=temp.resolve("misordered");
+        assertEquals(2,run("site-table-original","--normal",normal.toString(),"--duplex",duplex.toString(),
+                "--reference",ref.toString(),"--region","1","--begin","0","--end","2","--skip-bam-checks","true","--out",out.toString()));
+        assertTrue(Files.readString(out.resolve("WARNINGS.md")).contains("different ordinals"));
+        assertFalse(Files.exists(out.resolve("sites.bed.gz")));
     }
 
     @Test void partitionOrderAndNegativeResultsArePreserved() throws Exception {
