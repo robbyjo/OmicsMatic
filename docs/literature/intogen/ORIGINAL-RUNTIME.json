@@ -1,0 +1,160 @@
+{
+  "status": "VERIFIED",
+  "source_tag": "v2023",
+  "source_commit": "ac28bb1326985aa49103914ef3c6b8474e063d89",
+  "source_archive": {
+    "source": "https://codeload.github.com/bbglab/intogen-plus/tar.gz/ac28bb1326985aa49103914ef3c6b8474e063d89",
+    "sha256": "10bc5f50ac7f6460f6b1b12467deb199be40522c16267ad2d8e51cd80ca0b7ee",
+    "bytes": 21839644
+  },
+  "dndscv_package": {
+    "source": "https://media.githubusercontent.com/media/bbglab/intogen-plus/ac28bb1326985aa49103914ef3c6b8474e063d89/build/containers/dndscv/dndscv.tar.gz",
+    "sha256": "c00bfd80ace2a1d5e38afa4031131ea44eecce9bb83f5502f0085dd2fe560db1",
+    "bytes": 114417210
+  },
+  "python": {
+    "python": "3.9.19",
+    "packages": {
+      "intogen-combination": "0.1",
+      "pandas": "2.1.1",
+      "numpy": "1.26.1",
+      "click": "8.1.7",
+      "configobj": "5.0.8",
+      "Cython": "0.29.36",
+      "setuptools": "58.2.0",
+      "scipy": "1.11.3",
+      "statsmodels": "0.14.0",
+      "packaging": "26.3",
+      "patsy": "1.0.3",
+      "python-dateutil": "3.0.0",
+      "pytz": "2026.6",
+      "six": "1.17.0",
+      "tzdata": "2026.6",
+      "wheel": "0.48.0",
+      "pip": "24.0"
+    }
+  },
+  "R": {
+    "version": "R version 4.6.2 (2026-10-29)",
+    "packages": {
+      "dndscv": "0.0.1.0",
+      "MASS": "7.3.65",
+      "GenomicRanges": "1.64.0",
+      "Rsamtools": "2.28.0",
+      "Biostrings": "2.80.0",
+      "IRanges": "2.46.0",
+      "seqinr": "4.2.36",
+      "segmented": "2.0.3"
+    }
+  },
+  "original_files": {
+    "intogen.nf": {
+      "sha256": "6e690a61ecb78a956913bfc850a40c1bd1c7d4643b97dfede9b38bb729b70da4",
+      "bytes": 19697
+    },
+    "nextflow.config": {
+      "sha256": "12551a78355b1f34128307fee8de1698f1fffbe0f34edb8a3b7c249ef0bed0f3",
+      "bytes": 2507
+    },
+    "config/local.conf": {
+      "sha256": "5ccd197ec228555402762bbf767cc33c146af9fb1b1d24bebb7fa5c4c1ded672",
+      "bytes": 438
+    },
+    "config/bbglab.conf": {
+      "sha256": "3d8b1d2c7a03570c4928613b0943c4becd5eb7c8c0e6403b7172332abb7b944b",
+      "bytes": 841
+    },
+    "config/annotations.txt": {
+      "sha256": "1e9b4331ec4853fc7a97b8a14e6465a9227ad9a11651f847b6725147521a26bb",
+      "bytes": 79
+    },
+    "core/intogen_core/formatters/dndscv.py": {
+      "sha256": "0d21c61cf9760ae8caf95e55baa2782fb0e9738ec42d584e3e21c7f55f89c1bf",
+      "bytes": 356
+    },
+    "core/intogen_core/readers.py": {
+      "sha256": "a7aed9f31c23849aa40ebdfd29eb28fb943db87d3e23d1572e5f3bd0b3f652b7",
+      "bytes": 588
+    },
+    "build/containers/dndscv/dndscv.R": {
+      "sha256": "7cdfd0c8e9339fd0ab03eb7317e3b0f765f5703a56dd5a858aaa83540089fd03",
+      "bytes": 2604
+    },
+    "build/containers/dndscv/Singularity": {
+      "sha256": "cf92156fcc227ba54f991e91b54182fd99e70acaec19ace4d5b5489d4af46bdd",
+      "bytes": 705
+    },
+    "build/containers/combination/Singularity": {
+      "sha256": "ab4d802c181c9759d77442f23f664d94ac0efdfedde52fdd6a3d92c5483751e0",
+      "bytes": 225
+    },
+    "test/pipeline/input/cbioportal_prad_broad/metadata.yaml": {
+      "sha256": "147fde690ad48808a1d9fbf3d1a931f89faeada53441bb06f4bb7491f9672169",
+      "bytes": 1541
+    },
+    "test/pipeline/input/cbioportal_prad_broad/data_mutations_extended.txt": {
+      "sha256": "32a58f22150a00656bc177602ba31613a65da3c862148e137388ab55b41fef93",
+      "bytes": 6419589
+    }
+  },
+  "open_variant": "0.7.6",
+  "nextflow": "21.04.1",
+  "original_stock_workflow": {
+    "engine_exit": 1,
+    "tasks": [
+      {
+        "process": "ParseInput",
+        "status": "FAILED",
+        "exit": "127"
+      }
+    ],
+    "trace_sha256": "cca7388f7ee22c11ef1a77a4fffdac14455962348a5589356a477019f5e606b8",
+    "log_sha256": "4b8916c83cd5311435240ff00d5776406bc1916920d50803a70799b73c32a626",
+    "complete_drivers_artifact": false
+  },
+  "original_host_processes": {
+    "engine_exit": 0,
+    "tasks": [
+      {
+        "process": "CohortCounts",
+        "status": "COMPLETED",
+        "exit": "0"
+      },
+      {
+        "process": "CohortSummary",
+        "status": "COMPLETED",
+        "exit": "0"
+      },
+      {
+        "process": "LoadCancer",
+        "status": "COMPLETED",
+        "exit": "0"
+      },
+      {
+        "process": "LoadGenome",
+        "status": "COMPLETED",
+        "exit": "0"
+      },
+      {
+        "process": "LoadPlatform",
+        "status": "COMPLETED",
+        "exit": "0"
+      },
+      {
+        "process": "ParseInput",
+        "status": "COMPLETED",
+        "exit": "0"
+      },
+      {
+        "process": "ProcessVariants",
+        "status": "FAILED",
+        "exit": "127"
+      }
+    ],
+    "trace_sha256": "1fe5bde007346e14b073b00b461cde9fb2609fca954e179ed2ff2dd878522ddb",
+    "log_sha256": "60f7067d699c0571e00ac962ec5ef9effbab7df43a50adcc51c0693c4248eb34",
+    "complete_drivers_artifact": false
+  },
+  "scope": "Integrated release graph blocked by absent Singularity, missing installed 13-image/data bundle and separately licensed reference resources. A diagnostic host-PATH run retained all source processes and disabled containers; original ProcessVariants failed but its error policy permitted Nextflow to return zero.",
+  "action": "Supply all release-matched containers and built datasets, including an authorized CGC installation and required method resources, and verify the driver outputs plus all trace statuses."
+}

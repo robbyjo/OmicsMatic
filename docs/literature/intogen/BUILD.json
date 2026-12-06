@@ -1,0 +1,94 @@
+{
+  "status": "PASS",
+  "jar_sha256": "868ebcaa0f7d0d494ff2eebdbce8a32b55e2e374fce610dbcbeffa43427aceb9",
+  "jar_bytes": 250865589,
+  "tested_jar_class_sha256": {
+    "org/jlinalg/cli/IntogenCli$1.class": "c7956e113fafc2825018fcde5537192560936c4c729ef5ed4c8ed03d2db52de5",
+    "org/jlinalg/cli/IntogenCli.class": "32b592c9002b3b45e1f27f00c640e2074b7e82c96bbf445cf770938f68292832",
+    "org/jlinalg/cli/IntogenElection.class": "2db62395ef620d003b20b029cf430e37b06f2cd8bdc82f1c29ad74b09a8a526c",
+    "org/jlinalg/cli/IntogenNative$Cohorts.class": "31033a21f1a65cdd8ef9d827a36d0e6a0a62b065b6a63cfb619e43420e63ccce",
+    "org/jlinalg/cli/IntogenNative$Evidence.class": "ce39ad88a8c893107d72374c4cfd6b17276fab443dc304ba53555d6abe24369d",
+    "org/jlinalg/cli/IntogenNative$Table.class": "521b0aca2851bd7ba97d84cb569be5390ddeea1735c23f8c123262c6c06eaf08",
+    "org/jlinalg/cli/IntogenNative.class": "7994e0436609456af62a078da980a46770a8cea04a124ba4e68999ebb7a90eb2",
+    "org/jlinalg/cli/IntogenNativeTiers$Row.class": "a3d51214856651a5c87b2912f36c60ea3ee6c5b0e977f744048597bd8c5f2e43",
+    "org/jlinalg/cli/IntogenNativeTiers.class": "767590ab075383d17b2af6dbeeaf2f7ebbe4596f0de2c6582592c48fc1b932cd",
+    "org/jlinalg/cli/IntogenOriginal$Unavailable.class": "dca390654fcc625f64253e88d8a6814e3b490e4de1314b9509c14454350ecdec",
+    "org/jlinalg/cli/IntogenOriginal.class": "c66a6ba4aa1254704f3233f2913d004227418474b22141ece15635a2226b5524",
+    "org/jlinalg/cli/IntogenSource.class": "85ccd4e5a7137a060c6ae9705fca02056078306272087a4f1d4c62925eb15b54",
+    "org/jlinalg/cli/IntogenStouffer$Fml.class": "3acdc2820724181fff62017a02f3de0b76ec504aa8685f7383ea236bfd662725",
+    "org/jlinalg/cli/IntogenStouffer$Joined.class": "106906d678e08d697d5102970609f586c02e7aa0dd85ef4277217ac5f566af8b",
+    "org/jlinalg/cli/IntogenStouffer$Score.class": "59d364af7cb264b1c1eb39f79161fa637d4ae48ed06c809042f1d10aa1972470",
+    "org/jlinalg/cli/IntogenStouffer.class": "55b49d582d5659b62ea03e8d82e488204e61e137ae43b5fd65058d20adb66345",
+    "org/jlinalg/cli/IntogenTables.class": "e3e9bd6c070d0be185d17c5f485f543cda2c58f447382f873236ecbd35327bd1"
+  },
+  "packaged_resource_sha256": {
+    "org/jlinalg/omics/intogen/combine_driver.py": "705502692f2f2dbd072e485ec280544e8b3fc93b4d2b28f25a25e5dac1a42f50",
+    "org/jlinalg/omics/intogen/v2023.zip": "2d0fa9ba7447f56b1580bb89c22e62a08d6d1e5df4c4313b965522b9ce89f2b9"
+  },
+  "local_tests": {
+    "org.jlinalg.cli.IntogenNativeTest": 6,
+    "org.jlinalg.cli.IntogenWorkflowTest": 5
+  },
+  "packaged_cases": {
+    "source": {
+      "status": "completed",
+      "exit_code": 0
+    },
+    "weighted": {
+      "status": "completed",
+      "exit_code": 0
+    },
+    "without-cgc": {
+      "status": "completed-with-warnings",
+      "exit_code": 0
+    },
+    "election": {
+      "status": "completed",
+      "exit_code": 0
+    },
+    "invalid-ballot": {
+      "status": "failed",
+      "exit_code": 2
+    },
+    "missing-panel": {
+      "status": "skipped",
+      "exit_code": 3
+    },
+    "missing-combination-references": {
+      "status": "skipped",
+      "exit_code": 3
+    },
+    "missing-nextflow-images": {
+      "status": "skipped",
+      "exit_code": 3
+    },
+    "missing-ballot-runtime": {
+      "status": "skipped",
+      "exit_code": 3
+    }
+  },
+  "source_commit": "d360000e1d47bd184a5f7d446efa05c79d5b716c",
+  "source_sha256": {
+    "docs/literature/intogen/NATIVE.md": "255b34698b1dd2f016ecdda11fe05a51991c3fb87a7877796ccf3ea8a405ae53",
+    "docs/literature/intogen/SOURCES.json": "a47573aa65048b8ff242d4a723bd3bd6c9045192e858cc94124500467957ea55",
+    "docs/literature/intogen/WORKFLOW.md": "a7cfcd4fd1033d1ce8abc6f19985d5aefdf451f5bb962c9f1357b4ae9a3c08b1",
+    "src/main/java/org/jlinalg/cli/IntogenCli.java": "5cac860f8e119aaabfe5e664e3adbe4d231817c1c8099593d85af6904ef08b42",
+    "src/main/java/org/jlinalg/cli/IntogenElection.java": "c87091bf6fbf415ced1bc88c8c333f81871f4237ad9d9e179194abe19fbd5eee",
+    "src/main/java/org/jlinalg/cli/IntogenNative.java": "57cfe427ef94bf1c7a6c5d4bc88ed078dbbd3325da29a9a7a947309721d463f9",
+    "src/main/java/org/jlinalg/cli/IntogenNativeTiers.java": "5cc26d6c3d444001c2aaf51b60f355c3937a0c7ac29587399f19d6ae4939c0a4",
+    "src/main/java/org/jlinalg/cli/IntogenOriginal.java": "4524ff879ddb6a453ae69075bd0c166e348317969986c1ef1b71f0cb1fea2cd3",
+    "src/main/java/org/jlinalg/cli/IntogenSource.java": "e7b7d652e7e7e35d935ffc77607bc4ddb7f32f0c2fb969951365831ad7b01dc6",
+    "src/main/java/org/jlinalg/cli/IntogenStouffer.java": "5aa4e6c43d3be423636b6c01db674e0882185de699eb4f9c3b9194aada670aab",
+    "src/main/java/org/jlinalg/cli/IntogenTables.java": "dc9e810f7d35d200240a51a89e7f17c5ac843398779b7212c31be1ee42891730",
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "8cd282ff1a4507545d3c52a1bcd5f0105434a6f1b6e5678e263abaa29865d0c5",
+    "src/main/resources/org/jlinalg/omics/intogen/combine_driver.py": "705502692f2f2dbd072e485ec280544e8b3fc93b4d2b28f25a25e5dac1a42f50",
+    "src/main/resources/org/jlinalg/omics/intogen/v2023.zip": "2d0fa9ba7447f56b1580bb89c22e62a08d6d1e5df4c4313b965522b9ce89f2b9",
+    "src/test/java/org/jlinalg/cli/IntogenNativeTest.java": "49c36cc7da9f0789e4e9a277d07692d4f81be4a0e66e34ece0232bb48ad66edc",
+    "src/test/java/org/jlinalg/cli/IntogenWorkflowTest.java": "8532535a7dc757ba193f0316136684a0b9898a0c3b4d5539159f838ae6a23ceb",
+    "tools/literature/intogen/bundle_source.py": "99a824a79739385b7f8aa5450a383d87006f2def48d3fa906c3b8d35106a5395",
+    "tools/literature/intogen/qualify_package.py": "6cdfcd8ab16dcc65559444dfcbf6fd62663556e1809a54c590a3db55d2751611"
+  },
+  "build_command": "gradlew --offline test --tests org.jlinalg.cli.Intogen*Test executableJar",
+  "qualification_command": "python tools/literature/intogen/qualify_package.py --jar <gradle-output>/cli/omicsmatic-0.4.1.jar --java <JDK21-java> --out <new-directory>",
+  "gradle_version": "9.7.1"
+}
