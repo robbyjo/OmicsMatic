@@ -1,0 +1,228 @@
+{
+  "status": "PASS",
+  "jar_sha256": "05beea473cf8d8ab2b0542e908638713d7fddcdeedfaf425065cb28793edeaec",
+  "release": "0.3.11",
+  "cases": {
+    "full_prepare": {
+      "direct_exit": 0,
+      "packaged_exit": 0,
+      "files": {
+        "sites.snpAD": {
+          "bytes": 21085738,
+          "equal": true
+        }
+      },
+      "metrics": {
+        "output_sites": 99479,
+        "observations": 2887760
+      },
+      "status": "completed",
+      "warnings": false
+    },
+    "joint_fit": {
+      "direct_exit": 0,
+      "packaged_exit": 0,
+      "files": {},
+      "metrics": {
+        "input_sites": 99479,
+        "observations": 2887760,
+        "fitted_error_cells": 496,
+        "zero_priors": 0
+      },
+      "status": "completed",
+      "warnings": false,
+      "priors_compared": 10,
+      "prior_max_absolute_difference": 0.0,
+      "prior_bytes_equal": true,
+      "error_cells_compared": 496,
+      "error_max_absolute_difference": 0.0,
+      "error_bytes_equal": true
+    },
+    "full_calls": {
+      "direct_exit": 0,
+      "packaged_exit": 0,
+      "files": {
+        "calls.vcf": {
+          "bytes": 11347737,
+          "equal": true
+        }
+      },
+      "metrics": {
+        "input_sites": 99479,
+        "observations": 2887760,
+        "calls": 99479
+      },
+      "status": "completed",
+      "warnings": false
+    },
+    "partition0": {
+      "direct_exit": 0,
+      "packaged_exit": 0,
+      "files": {
+        "sites.snpAD": {
+          "bytes": 1005526,
+          "equal": true
+        }
+      },
+      "metrics": {
+        "output_sites": 8000,
+        "observations": 148921
+      },
+      "status": "completed",
+      "warnings": false
+    },
+    "partition1": {
+      "direct_exit": 0,
+      "packaged_exit": 0,
+      "files": {
+        "sites.snpAD": {
+          "bytes": 718150,
+          "equal": true
+        }
+      },
+      "metrics": {
+        "output_sites": 8000,
+        "observations": 101025
+      },
+      "status": "completed",
+      "warnings": false
+    },
+    "join_libraries": {
+      "direct_exit": 0,
+      "packaged_exit": 0,
+      "files": {
+        "sites.snpAD": {
+          "bytes": 1611676,
+          "equal": true
+        }
+      },
+      "metrics": {
+        "output_sites": 8000,
+        "observations": 249946
+      },
+      "status": "completed",
+      "warnings": false
+    },
+    "fast_joint": {
+      "direct_exit": 0,
+      "packaged_exit": 0,
+      "files": {},
+      "metrics": {
+        "input_sites": 8000,
+        "observations": 249946,
+        "fitted_error_cells": 128,
+        "zero_priors": 6
+      },
+      "status": "completed-with-warnings",
+      "warnings": true,
+      "priors_compared": 10,
+      "prior_max_absolute_difference": 0.0,
+      "prior_bytes_equal": true,
+      "error_cells_compared": 128,
+      "error_max_absolute_difference": 0.0,
+      "error_bytes_equal": true
+    },
+    "bias_joint": {
+      "direct_exit": 0,
+      "packaged_exit": 0,
+      "files": {},
+      "metrics": {
+        "input_sites": 8000,
+        "observations": 249946,
+        "fitted_error_cells": 128,
+        "zero_priors": 0
+      },
+      "status": "completed",
+      "warnings": false,
+      "priors_compared": 10,
+      "prior_max_absolute_difference": 0.0,
+      "prior_bytes_equal": true,
+      "error_cells_compared": 128,
+      "error_max_absolute_difference": 0.0,
+      "error_bytes_equal": true,
+      "reference_bias_absolute_difference": 0.0
+    },
+    "single_pass": {
+      "direct_exit": 0,
+      "packaged_exit": 0,
+      "files": {},
+      "metrics": {
+        "input_sites": 99479,
+        "observations": 2887760,
+        "zero_priors": 0
+      },
+      "status": "completed-with-warnings",
+      "warnings": true,
+      "priors_compared": 10,
+      "prior_max_absolute_difference": 0.0,
+      "prior_bytes_equal": true
+    },
+    "gl": {
+      "direct_exit": 0,
+      "packaged_exit": 0,
+      "files": {
+        "calls.vcf": {
+          "bytes": 18708692,
+          "equal": true
+        }
+      },
+      "metrics": {
+        "input_sites": 99479,
+        "observations": 2887760,
+        "calls": 99479
+      },
+      "status": "completed",
+      "warnings": false
+    },
+    "pplog": {
+      "direct_exit": 0,
+      "packaged_exit": 0,
+      "files": {
+        "calls.vcf": {
+          "bytes": 16501329,
+          "equal": true
+        }
+      },
+      "metrics": {
+        "input_sites": 99479,
+        "observations": 2887760,
+        "calls": 99479
+      },
+      "status": "completed",
+      "warnings": false
+    }
+  },
+  "acquisition": {
+    "region": "21:20000001-20100000",
+    "reads": 59016,
+    "published_sites": 68859,
+    "bam": "https://cdna.eva.mpg.de/neandertal/Vindija/bam/Pruefer_etal_2017/Vindija33.19/Vi33.19.chr21.indel_realn.bam",
+    "official_calls": "https://cdna.eva.mpg.de/neandertal/Vindija/VCF/Vindija33.19/chr21_mq25_mapab100.vcf.gz",
+    "reference": "https://ftp.ensembl.org/pub/release-75/fasta/homo_sapiens/dna/Homo_sapiens.GRCh37.75.dna.chromosome.21.fa.gz",
+    "reference_sequence_md5": "2979a6085bfe28e3ad6f552f361ed74d"
+  },
+  "historical_vcf": {
+    "reconstructed": 99479,
+    "deposited": 68859,
+    "shared_positions": 68859,
+    "reference_alleles_equal": 68859,
+    "genotypes_equal": 68859,
+    "genotypes_different": 0,
+    "genotype_fraction_equal": 1.0,
+    "shared_both_gq30": 68844,
+    "gq30_genotypes_equal": 68844,
+    "shared_heterozygous_published": 56,
+    "shared_heterozygous_reconstructed": 56,
+    "shared_same_heterozygous_genotype": 56,
+    "equal_depth": 68859,
+    "equal_genotype_quality": 15,
+    "gq_median_absolute_difference": 7.0,
+    "gq_max_absolute_difference": 91.0,
+    "equal_complete_posterior_vectors": 0,
+    "same_posterior_cells": 71371,
+    "posterior_cells_compared": 688590,
+    "max_absolute_phred_posterior_difference": 3220,
+    "median_reconstructed_minus_published_depth": 0,
+    "scope": "Same-position unordered allele pairs. Deposited MQ25/mappability-100 calls; reconstruction fits its own 100-kb region, combines read groups and admits all regional callable sites. Concordance with historical calls is not an accuracy estimate."
+  }
+}
