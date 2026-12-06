@@ -14611,17 +14611,22 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754113/ (article body paragraph 38)",
         "evidence_selection": "individually-reviewed-complete-named-context-census",
         "usage_context": "published-graph-method",
-        "analysis_role": "Draw directed gene-network plots",
-        "use_summary": "The authors used ggraph 2.1.0 and influential 2.2.7 to visualize connections among differentially expressed genes. Their figure scripts call ggraph and map graph attributes onto the plotted nodes and edges.",
-        "implementation_scope_note": "Constructing and exporting the graph and rendering the figure are separate operations. ggraph awaits runtime qualification.",
+        "analysis_role": "Directed human T-cell network visualization",
+        "use_summary": "Drew five directed networks among differentially expressed human T-cell genes using a linear layout and curved edges.",
+        "implementation_scope_note": "All five Figure 3b/c and 4d arc panels matched the direct R rasters on the workbook inputs. The 45 printed node centres agreed with the linear positions within 0.0058 PDF point. Source widths include missing and infinite values.",
         "evidence_paragraph_index": 38,
         "evidence_section": "Methods / Perturb-seq analysis",
         "matched_text": "ggraph",
         "version_reported_near_name": "2.1.0",
         "source_role_qualification": {
-          "record": "docs/literature/igraph/SOURCE-ROLES.json",
-          "attribution": "primary-jats",
-          "disposition": "direct"
+          "record": "docs/literature/ggraph/PAPERS-SOURCE-ROLES.json",
+          "original_comparison": "docs/literature/ggraph/ORIGINAL-COMPARISON.json",
+          "study_comparison": "docs/literature/ggraph/STUDY-COMPARISON.json",
+          "previous_source_review": {
+            "record": "docs/literature/igraph/SOURCE-ROLES.json",
+            "attribution": "primary-jats",
+            "disposition": "direct"
+          }
         },
         "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "extraction_score": null,
@@ -47054,17 +47059,22 @@
         "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695644/ (article body paragraph 48)",
         "evidence_selection": "individually-reviewed-complete-named-context-census",
         "usage_context": "published-graph-method",
-        "analysis_role": "Visualize the attributed regulatory graph",
-        "use_summary": "ggraph 2.1.0 drew the final regulatory graph. The notebook requests an igraph Fruchterman–Reingold layout and maps regulatory importance onto edge width.",
-        "implementation_scope_note": "The published graph tables supply the network. Matching the exact plotted coordinates requires the original layout state. ggraph awaits runtime qualification.",
+        "analysis_role": "Human liver regulatory-network visualization",
+        "use_summary": "Drew the human liver regulatory network using a Fruchterman–Reingold layout and links with widths mapped to regulatory importance.",
+        "implementation_scope_note": "The released Figure 4d workbook gives 325 directed links across 197 vertices. The published vector graphic contains 450 links and 313 vertices. Starting from the printed endpoints, all 45,000 path points agreed within 0.01 PDF point. The notebook omits the historical layout seed. Fixed-seed renders differ in repelled text placement, while all 2,250,000 pixels of the node and edge marks agree when text is omitted.",
         "evidence_paragraph_index": 48,
         "evidence_section": "Methods / Computational analysis / Analysis of GRNs",
         "matched_text": "ggraph",
         "version_reported_near_name": "2.1.0",
         "source_role_qualification": {
-          "record": "docs/literature/igraph/SOURCE-ROLES.json",
-          "attribution": "primary-jats",
-          "disposition": "direct"
+          "record": "docs/literature/ggraph/PAPERS-SOURCE-ROLES.json",
+          "original_comparison": "docs/literature/ggraph/ORIGINAL-COMPARISON.json",
+          "study_comparison": "docs/literature/ggraph/STUDY-COMPARISON.json",
+          "previous_source_review": {
+            "record": "docs/literature/igraph/SOURCE-ROLES.json",
+            "attribution": "primary-jats",
+            "disposition": "direct"
+          }
         },
         "review_status": "individually-reviewed-primary-source-roles; whole-paper-method-review-open",
         "extraction_score": null,

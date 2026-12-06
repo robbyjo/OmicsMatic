@@ -46283,20 +46283,43 @@
     "name": "ggraph",
     "pattern": "\\bggraph\\b",
     "role": "Visualize graphs with node and edge aesthetics",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The studies use ggraph to render networks. The original rendering operation awaits qualification.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/GgraphCli.java",
+    "coverage_note": "Native Java computes ordered linear and seeded Fruchterman–Reingold layouts, directed Bézier arcs and straight links. It interpolates colour scales and assembles the liver regulatory-network attributes. The original ggraph 2.1.0 renderer produces figures and plot-layer data from ordered graph tables.",
     "papers": [
       "P032",
       "P100"
     ],
     "paper_count": 2,
-    "implementation_status": "missing",
-    "implementation_scope": "The studies use ggraph to render networks. The original rendering operation awaits qualification.",
-    "implementation_source": null,
-    "source_role_qualification": "docs/literature/igraph/SOURCE-ROLES.json",
+    "implementation_status": "native-subset-validated",
+    "implementation_scope": "Native Java computes ordered linear and seeded Fruchterman–Reingold layouts, directed Bézier arcs and straight links. It interpolates colour scales and assembles the liver regulatory-network attributes. The original ggraph 2.1.0 renderer produces figures and plot-layer data from ordered graph tables.",
+    "implementation_source": "src/main/java/org/jlinalg/cli/GgraphCli.java",
+    "source_role_qualification": "docs/literature/ggraph/PAPERS-SOURCE-ROLES.json",
     "source_roles_reviewed": 2,
-    "validation_note": "The studies use ggraph to render networks. The original rendering operation awaits qualification."
+    "validation_note": "Keep the vertex order used for linear arcs. Supply a seed for reproducible force-directed coordinates and use explicit attraction weights only when used by the source. P100 uses regulatory importance for edge width. Use the original R renderer for device-space caps, arrowheads and repelled labels. SKIP3 identifies a missing input or runtime. For FAIL2 inspect graph endpoints, aesthetic columns and the original R diagnostic, then use a fresh output directory.",
+    "public_commands": [
+      "ggraph layout",
+      "ggraph edge-paths",
+      "ggraph gradient",
+      "ggraph style-regulatory",
+      "ggraph render-original"
+    ],
+    "native_commands": [
+      "ggraph layout",
+      "ggraph edge-paths",
+      "ggraph gradient",
+      "ggraph style-regulatory"
+    ],
+    "upstream_commands": [
+      "ggraph render-original"
+    ],
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/ggraph/CATALOG-SCOPE.json",
+    "current_documentation": "docs/literature/ggraph/WORKFLOW.md",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "rann",

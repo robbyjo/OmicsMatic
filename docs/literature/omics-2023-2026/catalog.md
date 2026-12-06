@@ -1,3 +1,17 @@
+# ggraph network geometry and original figures
+
+250 papers · 572 named tools · 321 validated families (90 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 230 missing labels.
+
+Native Java computes ordered linear and seeded Fruchterman–Reingold layouts, directed Bézier arcs and straight links. It interpolates colour scales and assembles the liver regulatory-network attributes. The original ggraph 2.1.0 renderer produces figures and plot-layer data from ordered graph tables. All five Figure 3b/c and 4d arc panels matched the direct R rasters on the workbook inputs. The 45 printed node centres agreed with the linear positions within 0.0058 PDF point. Source widths include missing and infinite values. The released Figure 4d workbook gives 325 directed links across 197 vertices. The published vector graphic contains 450 links and 313 vertices. Starting from the printed endpoints, all 45,000 path points agreed within 0.01 PDF point. The notebook omits the historical layout seed. Fixed-seed renders differ in repelled text placement, while all 2,250,000 pixels of the node and edge marks agree when text is omitted.
+
+**Warnings and required actions**
+
+Keep the vertex order used for linear arcs. Supply a seed for reproducible force-directed coordinates and use explicit attraction weights only when used by the source. P100 uses regulatory importance for edge width. Use the original R renderer for device-space caps, arrowheads and repelled labels. SKIP3 identifies a missing input or runtime. For FAIL2 inspect graph endpoints, aesthetic columns and the original R diagnostic, then use a fresh output directory.
+
+[Command and comparison results](../../literature/ggraph/WORKFLOW.md)
+
+---
+
 # snpAD ancient human genotype calling
 
 250 papers · 572 named tools · 320 validated families (89 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 231 missing labels.
@@ -3276,7 +3290,7 @@ Nature · 2024-12-11 · [DOI](https://doi.org/10.1038/s41586-024-08314-y) · [Pr
 | FlowJo | Lymphocyte/singlet/live/CD4 gating and median IL2Ralpha/CTLA4 intensities; suppression analysis uses proliferating Teff counts and donor replicate summaries. | Methods / Flow cytometry analysis of arrayed knockouts |
 | GenomicAlignments | Counted imported BigWig intervals separately over TSS and gene-body features with summarizeOverlaps in IntersectionNotEmpty mode. The released function adds one to each count and divides each by its inclusive region width. | Methods / Polymerase pausing analysis |
 | GenomicRanges | Used GenomicRanges 1.44.0 nearest() to annotate CUT&amp;RUN regions with the gene whose TSS was nearest, in the R 4.1.0 analysis. | Methods / CUT&amp;RUN analysis |
-| ggraph | The authors used ggraph 2.1.0 and influential 2.2.7 to visualize connections among differentially expressed genes. Their figure scripts call ggraph and map graph attributes onto the plotted nodes and edges. | Methods / Perturb-seq analysis |
+| ggraph | Drew five directed networks among differentially expressed human T-cell genes using a linear layout and curved edges. | Methods / Perturb-seq analysis |
 | GSVA | Used GSVA 1.40.1 on a SummarizedExperiment of normalized public RNA-seq counts and a 797-gene activation signature, with a Poisson kernel and gene-set size limits of 10 and 6,000. | Methods / MED12 CAR activation scoring |
 | Harmony | Harmony corrected donor-associated variability after PCA of normalized RNA and antibody-derived tag data. | Methods / Perturb-seq analysis |
 | igraph | The authors' Figure 3 R script constructs directed graphs with supplied vertices and explicitly calls igraph::as_data_frame to recover the edge table. The Figure 4 script constructs directed graphs with inferred vertices. | Archived Figure 3 directed-network R script |
@@ -4812,7 +4826,7 @@ Nature Genetics · 2025-11-24 · [DOI](https://doi.org/10.1038/s41588-025-02407-
 | cisTarget | Used pySCENIC0.12.1 with GRNBoost2 and ctx dropout masking, a1390-human-TF list, v9 human motif-to-TF annotations and the hg38 RefSeq-r80 mc9nr500bp-up/100bp-down ranking database, followed by AUCell. | Methods / Computational analysis / Analysis of GRNs |
 | COMMOT | Applied COMMOT 0.0.3 to spatial liver transcriptomes. Figure 6g and Extended Data Figure 5e show RSPO3–LGR6 sender and receiver signals, respectively, in two MASH F3 biopsies. The single-cell analysis in the same methods paragraph used CellPhoneDB. | Methods / Computational analysis / Cell–cell interaction analysis |
 | Fiji/ImageJ | Quantified mitochondrial fluorescence using background-subtracted mean intensity from sampled fields after separate microscopy acquisition; WAVE analyzed the Seahorse oxygen-consumption assay. | Methods / OCR assay and mitochondrial staining |
-| ggraph | ggraph 2.1.0 drew the final regulatory graph. The notebook requests an igraph Fruchterman–Reingold layout and maps regulatory importance onto edge width. | Methods / Computational analysis / Analysis of GRNs |
+| ggraph | Drew the human liver regulatory network using a Fruchterman–Reingold layout and links with widths mapped to regulatory importance. | Methods / Computational analysis / Analysis of GRNs |
 | GraphPad Prism | Prism analyzed and visualized experimental data, using an unpaired two-sided Student t test and reporting means and standard deviations. | Methods / Statistics and reproducibility |
 | Harmony | Within a Scanpy workflow the authors used 30 Harmony-corrected PCs to build neighbourhoods for Leiden clustering and UMAP. | Methods / Computational analysis / scRNA-seq data processing |
 | igraph | After upstream network inference, igraph 2.0.3 constructed the final directed regulator-to-target graph. The authors' notebook provides edge importance and vertex attributes before visualization. | Methods / Computational analysis / Analysis of GRNs |
