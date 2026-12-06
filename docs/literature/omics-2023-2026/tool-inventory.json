@@ -35984,21 +35984,43 @@
     "name": "TreeAnnotator",
     "pattern": "(?<![A-Za-z0-9_])(?:TreeAnnotator)(?![A-Za-z0-9_])",
     "role": "Posterior tree summary and maximum clade credibility trees",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Specific named workflow recovered from primary methods. GATK germline calling does not supply this distinct caller/model, platform or complete pipeline; integration and upstream validation remain pending.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/TreeAnnotatorCli.java",
+    "coverage_note": "TreeAnnotator selects a maximum clade credibility tree and estimates clade support and node heights from ordinary rooted bifurcating posterior trees. The original adapter runs the verified BEAST 2.6.0 or 2.6.7 release.",
     "paper_count": 2,
     "papers": [
       "P002",
       "P041"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Specific named workflow recovered from primary methods. GATK germline calling does not supply this distinct caller/model, platform or complete pipeline; integration and upstream validation remain pending.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/TreeAnnotatorCli.java",
+    "implementation_scope": "TreeAnnotator selects a maximum clade credibility tree and estimates clade support and node heights from ordinary rooted bifurcating posterior trees. The original adapter runs the verified BEAST 2.6.0 or 2.6.7 release.",
+    "validation_note": "Set burn-in and node heights from the analysis record. BEAST 2.6.0 applies common-ancestor heights when asked to keep target heights. With nonzero burn-in its common-ancestor metadata also includes zero-filled discarded draws, while output branch lengths use retained draws. For SKIP3 restore the posterior or the correct original beast.jar. For FAIL2 inspect the stated tree, taxa, runtime or height setting. Use the original release when a posterior contains sampled ancestors or richer trait annotations.",
     "additional_source_role_records": [
       "docs/literature/omics-study-roles/SOURCE-ROLES.json"
-    ]
+    ],
+    "public_commands": [
+      "treeannotator summarize",
+      "treeannotator summarize-original"
+    ],
+    "native_commands": [
+      "treeannotator summarize"
+    ],
+    "upstream_commands": [
+      "treeannotator summarize-original"
+    ],
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/treeannotator/CATALOG-SCOPE.json",
+    "source_role_qualification": "docs/literature/treeannotator/PAPERS-SOURCE-ROLES.json",
+    "paper_role_coverage": {
+      "P002": "The authors report an MCC tree in Fig. 4 from their BEAST 2.6.7 posterior. This entry has published-method evidence only.",
+      "P041": "The authors used BEAST 2.6.0 and TreeAnnotator for the human mitochondrial MCC tree. Four published clade-age markers in Extended Data Fig. 10 read 30.8, 18.1, 28.5 and 24.0 thousand years. The historical posterior is unavailable from the public supplements. Access to study sequence data, variant calls and metadata is governed by NCIG."
+    },
+    "current_documentation": "docs/literature/treeannotator/README.md",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "maps-contact",

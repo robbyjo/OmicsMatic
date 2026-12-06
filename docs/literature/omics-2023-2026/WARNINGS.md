@@ -1,3 +1,17 @@
+# TreeAnnotator posterior-tree summaries
+
+250 papers · 572 named tools · 327 validated families (96 native, 231 upstream) · 2,970 of 2,970 uses reviewed · 224 missing labels.
+
+TreeAnnotator selects a maximum clade credibility tree and estimates clade support and node heights from ordinary rooted bifurcating posterior trees. The original adapter runs the verified BEAST 2.6.0 or 2.6.7 release. The authors report an MCC tree in Fig. 4 from their BEAST 2.6.7 posterior. This entry has published-method evidence only. The authors used BEAST 2.6.0 and TreeAnnotator for the human mitochondrial MCC tree. Four published clade-age markers in Extended Data Fig. 10 read 30.8, 18.1, 28.5 and 24.0 thousand years. The historical posterior is unavailable from the public supplements. Access to study sequence data, variant calls and metadata is governed by NCIG.
+
+**Warnings and required actions**
+
+Set burn-in and node heights from the analysis record. BEAST 2.6.0 applies common-ancestor heights when asked to keep target heights. With nonzero burn-in its common-ancestor metadata also includes zero-filled discarded draws, while output branch lengths use retained draws. For SKIP3 restore the posterior or the correct original beast.jar. For FAIL2 inspect the stated tree, taxa, runtime or height setting. Use the original release when a posterior contains sampled ancestors or richer trait annotations.
+
+[Command and comparison results](../../literature/treeannotator/README.md)
+
+---
+
 # LOVD human variant lookup and curation
 
 250 papers · 572 named tools · 326 validated families (95 native, 231 upstream) · 2,970 of 2,970 uses reviewed · 225 missing labels.

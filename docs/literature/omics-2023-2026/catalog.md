@@ -1,3 +1,17 @@
+# TreeAnnotator posterior-tree summaries
+
+250 papers · 572 named tools · 327 validated families (96 native, 231 upstream) · 2,970 of 2,970 uses reviewed · 224 missing labels.
+
+TreeAnnotator selects a maximum clade credibility tree and estimates clade support and node heights from ordinary rooted bifurcating posterior trees. The original adapter runs the verified BEAST 2.6.0 or 2.6.7 release. The authors report an MCC tree in Fig. 4 from their BEAST 2.6.7 posterior. This entry has published-method evidence only. The authors used BEAST 2.6.0 and TreeAnnotator for the human mitochondrial MCC tree. Four published clade-age markers in Extended Data Fig. 10 read 30.8, 18.1, 28.5 and 24.0 thousand years. The historical posterior is unavailable from the public supplements. Access to study sequence data, variant calls and metadata is governed by NCIG.
+
+**Warnings and required actions**
+
+Set burn-in and node heights from the analysis record. BEAST 2.6.0 applies common-ancestor heights when asked to keep target heights. With nonzero burn-in its common-ancestor metadata also includes zero-filled discarded draws, while output branch lengths use retained draws. For SKIP3 restore the posterior or the correct original beast.jar. For FAIL2 inspect the stated tree, taxa, runtime or height setting. Use the original release when a posterior contains sampled ancestors or richer trait annotations.
+
+[Command and comparison results](../../literature/treeannotator/README.md)
+
+---
+
 # LOVD human variant lookup and curation
 
 250 papers · 572 named tools · 326 validated families (95 native, 231 upstream) · 2,970 of 2,970 uses reviewed · 225 missing labels.
@@ -2683,7 +2697,7 @@ Nature · 2024-12-18 · [DOI](https://doi.org/10.1038/s41586-024-08515-5) · [Pr
 | nf-core/eager | Processed ancient-DNA shotgun and human-enriched capture data using nf-core/eager 2.3.4, coordinating preprocessing/mapping and ANGSD contamination estimation. | Methods / Human ancestry analyses |
 | SAMtools | The study used SAMtools to filter ancient alignments by mapping quality. Its separate human ancestry analysis used pileup output for downstream genotype sampling. | Methods / Human ancestry analyses |
 | SnpEff | Annotated called SNP functional impacts across eight ancient and 53 modern T. pallidum genomes. The author repository specifies TXT input/output and -ud 100. | Methods / Virulence factor analysis |
-| TreeAnnotator | TreeAnnotator summarized the sampled phylogenies as the maximum clade credibility tree shown in Figure 4. | Methods / Molecular dating |
+| TreeAnnotator | Summarized the sampled trees into the published maximum clade credibility tree in Fig. 4. | Methods / Molecular dating |
 
 XML SHA-256: `7970057057eb527abb957f1fb9b21306dc3c3eeb89dcdc4aa3b874df7ee15965`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).
 
@@ -3590,7 +3604,7 @@ Nature · 2023-12-13 · [DOI](https://doi.org/10.1038/s41586-023-06831-w) · [Pr
 | SHAPEIT | Phased genomes with the reported ShapeIT v2.12 at default parameters, using the low-coverage 1000 Genomes reference panel and phase-informative reads. Linked reads were used to estimate switch error rates and select a phasing strategy. | Methods / Haplotype inference |
 | SIFT | Requested SIFT scores and predictions from VEP on masked and unmasked data. Counted homozygous nonreference substitutions with SIFT scores below 0.05 per individual and compared populations. | Methods / Genomic variation |
 | smartpca | Used PCA with the lsqproject feature in the reported EIGENSTRAT/EIGENSOFT 7.2.1 package to validate ancestry-masked genotypes alongside F4 ratios and ADMIXTURE. | Methods / Ancestry inference |
-| TreeAnnotator | Produced maximum clade credibility tree summaries from the BEAST mitochondrial phylogenetic analysis. | Methods / Mitochondrial genetic structure and diversity |
+| TreeAnnotator | Summarized the human mitochondrial posterior into the MCC tree plotted in Extended Data Fig. 10. | Methods / Mitochondrial genetic structure and diversity |
 | UMAP | Applied UMAP 0.2.7.0 to the first ten components of multidimensional scaling derived from the genomic covariance matrix to visualize population structure. | Methods / Population structure |
 
 XML SHA-256: `ae9b254ed9a0725706c14c83dc1242fc7281e48d89adfaa79e2b9032e1ed199d`. Exact evidence paragraph hashes and locators are in [papers.json](papers.json).

@@ -1,0 +1,65 @@
+{
+  "jar_sha256": "29b98ae57951f99ca6e807a8e707ff5f26caf56307d56daaebb4749f1cd68f2a",
+  "jar_bytes": 251464598,
+  "source_commit": "c3e0605055619f5234febff7c74f3decbb8b9d8e",
+  "evidence_sha256": {
+    "BUILD.json": "0b7e6878408263fc19348197d4685c7473d0e78cc847adf9a4552713a9d708c2",
+    "PAPERS-SOURCE-ROLES.json": "4bad017d1ea0dd2ec9e5534ae26136b68084f0b1664827f9e1bfa9d3c27f8b2d",
+    "NATIVE-COMPARISON.json": "1af669278a5b05c07f267151be687d3e2205386f201f99fa31518c8133eb6814",
+    "ORIGINAL-COMPARISON.json": "589f3404dbfab21b70f1180cbe273c1debbdee68649f6aa09454373679c3212e",
+    "ORIGINAL-REFERENCES.json": "5b89f40e741bb7edef4af48dcb8e9790cbc92302157a03befd1d66a7713fff0a",
+    "HOMININ-COMPARISON.json": "b925ae444a77e30a0e6a729b288266811d8fca11de978c1121d9847e4fc30b3e",
+    "HOMININ-REFERENCES.json": "0b731a0dc420c217e2c14169b4b4c7b68e116245644d1ee38b1605a25a457bc1",
+    "STUDY-COMPARISON.json": "42703b7d9084b50a4ebefc9b6d5ccda8cf445fcd021385eb6422f699bbbbd6d9",
+    "STUDY-REFERENCES.json": "76a3e6da040df817ddb8d0f905c3770a33f90b2f91b60edb7e7f9b3b36cdc5f8"
+  },
+  "public_commands": [
+    "treeannotator summarize",
+    "treeannotator summarize-original"
+  ],
+  "native_commands": [
+    "treeannotator summarize"
+  ],
+  "upstream_commands": [
+    "treeannotator summarize-original"
+  ],
+  "counts": {
+    "papers": 250,
+    "named_labels": 572,
+    "provider_definitions": 613,
+    "observations": 2970,
+    "reviewed_uses": 2970,
+    "pending_uses": 0,
+    "scoped_families": 327,
+    "native": 96,
+    "upstream": 231,
+    "missing_labels": 224,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "a8cfdfec211a06dfa2aff1cf5029f29b27926126",
+  "source_role_record": "docs/literature/treeannotator/PAPERS-SOURCE-ROLES.json",
+  "previous_status": "missing",
+  "status": "native-subset-validated",
+  "qualified_family_credit": 1,
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0,
+  "new_observations": 0,
+  "applied_papers": [
+    "P002",
+    "P041"
+  ],
+  "quantitatively_checked_papers": [
+    "P041"
+  ],
+  "paper_posterior_replays": [],
+  "independent_external_controls": [
+    "primate mitochondrial posterior",
+    "hominin divergence-time posterior"
+  ],
+  "implementation_scope": "TreeAnnotator selects a maximum clade credibility tree and estimates clade support and node heights from ordinary rooted bifurcating posterior trees. The original adapter runs the verified BEAST 2.6.0 or 2.6.7 release.",
+  "required_actions": "Set burn-in and node heights from the analysis record. BEAST 2.6.0 applies common-ancestor heights when asked to keep target heights. With nonzero burn-in its common-ancestor metadata also includes zero-filled discarded draws, while output branch lengths use retained draws. For SKIP3 restore the posterior or the correct original beast.jar. For FAIL2 inspect the stated tree, taxa, runtime or height setting. Use the original release when a posterior contains sampled ancestors or richer trait annotations.",
+  "paper_notes": {
+    "P002": "The authors report an MCC tree in Fig. 4 from their BEAST 2.6.7 posterior. This entry has published-method evidence only.",
+    "P041": "The authors used BEAST 2.6.0 and TreeAnnotator for the human mitochondrial MCC tree. Four published clade-age markers in Extended Data Fig. 10 read 30.8, 18.1, 28.5 and 24.0 thousand years. The historical posterior is unavailable from the public supplements. Access to study sequence data, variant calls and metadata is governed by NCIG."
+  }
+}
