@@ -1345,9 +1345,15 @@
       "doi": "10.1038/s41588-026-02697-6",
       "tool_id": "exome-germline-single-sample",
       "evidence_paragraph_sha256": "e18bcc1a6bcfbf793512957cccf927e702fa8250efff1f7d1896de011fdaf09d",
-      "use_summary": "Used the Exome Germline Single Sample 3.0.0 pipeline to preprocess reads and produce per-individual exome gVCFs/CRAMs with Picard, GATK HaplotypeCaller and SAMtools.",
-      "implementation_scope_note": "Whole pipeline integration, ALT-aware reference handling, capture/QC and explicit chrY/MT exclusions remain missing; individual tested adapters cover only their stated operations.",
-      "version_reported_near_name": "3.0.0"
+      "use_summary": "Used Broad WARP Exome Germline Single Sample 3.0.0 to preprocess hg38 ALT-aware exomes and generate per-person CRAM and gVCF files. The study excluded chrY and MT and called chrX as diploid in both sexes before separate cohort genotyping and association testing.",
+      "implementation_scope_note": "All 418 reported exonic alleles map inside the public calling intervals. Original and native reference subsetting selects 19 markers at the exonic sites and 16 at the imputed sites. The supplement gives 1,097 rows with at least three peptides and the paper reports 1,026. Rebuilding the participants' original CRAMs, gVCFs or contamination estimates requires controlled study inputs.",
+      "version_reported_near_name": "3.0.0",
+      "analysis_role": "Single-sample germline exome processing before protein QTL analysis",
+      "source_role_qualification": {
+        "record": "docs/literature/warp-exome/PAPERS-SOURCE-ROLES.json",
+        "original_comparison": "docs/literature/warp-exome/ORIGINAL-COMPARISON.json",
+        "study_comparison": "docs/literature/warp-exome/STUDY-COMPARISON.json"
+      }
     },
     {
       "pmcid": "PMC13668659",
@@ -55122,17 +55128,22 @@
       "doi": "10.1016/j.ajhg.2024.06.015",
       "tool_id": "exome-germline-single-sample",
       "version_reported": "3.0.4",
-      "analysis_role": "Germline variant processing for trio exomes",
-      "use_summary": "The Broad WARP Exome Germline Single Sample pipeline processed hg38-aligned exome reads from probands and parents. The authors subsequently confirmed de novo HDAC3 variants by Sanger sequencing.",
-      "implementation_scope_note": "Specific named workflow recovered from primary methods. GATK germline calling does not supply this distinct caller/model, platform or complete pipeline; integration and upstream validation remain pending.",
+      "analysis_role": "Germline exome processing in proband–parent trios",
+      "use_summary": "Used Broad WARP Exome Germline Single Sample 3.0.4 to process hg38-aligned exome reads in blood trios, followed by independent Sanger confirmation of de novo HDAC3 substitutions.",
+      "implementation_scope_note": "Six HDAC3 substitutions match the genomic and transcript references and their translated amino acids. None overlaps the 100,000-site contamination reference. Published Sanger panels show two probands and four parents. The six reported variants have no deposited participant-level gVCFs for replay.",
       "matched_text": "Exome Germline Single Sample",
       "evidence_paragraph_index": 6,
       "evidence_paragraph_sha256": "4bdf42ed1adc6e24f8cce433da5bd86871c566b2b4d9854ad14eff235bcc235f",
       "evidence_section": "Subjects and methods / Sequencing analysis",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339613/ (section: Subjects and methods / Sequencing analysis)",
       "source_role_qualification": {
-        "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
-        "attribution": "individually reviewed primary study"
+        "record": "docs/literature/warp-exome/PAPERS-SOURCE-ROLES.json",
+        "original_comparison": "docs/literature/warp-exome/ORIGINAL-COMPARISON.json",
+        "study_comparison": "docs/literature/warp-exome/STUDY-COMPARISON.json",
+        "previous_source_review": {
+          "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       }
     },
     {

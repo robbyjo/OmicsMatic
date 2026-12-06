@@ -1,3 +1,17 @@
+# Broad WARP single-sample germline exomes
+
+250 papers · 572 named tools · 315 validated families (84 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 236 missing labels.
+
+Native Java subsets VerifyBamID resources by capture target, calculates WARP's adjusted contamination estimate from a fitted selfSM file, and scatters calling intervals using the Broad exome workflow's Picard balancing mode. The original adapter validates and runs release-specific WDL with WOMtool and Cromwell. On a public NA12878 exome, the aligned-BAM comparison covers 257 chromosome 20 intervals.
+
+**Warnings and required actions**
+
+Supply an assembly-matched interval list and positional BED, UD and mu from one VerifyBamID reference, or a single-sample selfSM. The historical target-conversion command omits entire intervals starting at coordinate 1. The original workflow requires its declared assets and a compatible execution backend. Chromosome 20 alone failed the original default VerifyBamID marker check. Supply sufficient genome-wide marker coverage for contamination inference. SKIP3 identifies missing inputs or software. Correct a reported FAIL2 and retry in a fresh output directory.
+
+[Command and comparison results](../../literature/warp-exome/WORKFLOW.md)
+
+---
+
 # NanoSeq somatic mutation calling, burden and duplex efficiency
 
 250 papers · 572 named tools · 314 validated families (83 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 237 missing labels.

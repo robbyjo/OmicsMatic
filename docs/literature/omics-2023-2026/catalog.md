@@ -1,3 +1,17 @@
+# Broad WARP single-sample germline exomes
+
+250 papers · 572 named tools · 315 validated families (84 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 236 missing labels.
+
+Native Java subsets VerifyBamID resources by capture target, calculates WARP's adjusted contamination estimate from a fitted selfSM file, and scatters calling intervals using the Broad exome workflow's Picard balancing mode. The original adapter validates and runs release-specific WDL with WOMtool and Cromwell. On a public NA12878 exome, the aligned-BAM comparison covers 257 chromosome 20 intervals.
+
+**Warnings and required actions**
+
+Supply an assembly-matched interval list and positional BED, UD and mu from one VerifyBamID reference, or a single-sample selfSM. The historical target-conversion command omits entire intervals starting at coordinate 1. The original workflow requires its declared assets and a compatible execution backend. Chromosome 20 alone failed the original default VerifyBamID marker check. Supply sufficient genome-wide marker coverage for contamination inference. SKIP3 identifies missing inputs or software. Correct a reported FAIL2 and retry in a fresh output directory.
+
+[Command and comparison results](../../literature/warp-exome/WORKFLOW.md)
+
+---
+
 # NanoSeq somatic mutation calling, burden and duplex efficiency
 
 250 papers · 572 named tools · 314 validated families (83 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 237 missing labels.
@@ -6150,7 +6164,7 @@ Nature Genetics · 2026-07-24 · [DOI](https://doi.org/10.1038/s41588-026-02697-
 | BWA | The Broad germline exome workflow used BWA-MEM to map paired-end reads to hg38 with ALT contigs. Subsequent processing produced individual CRAM and gVCF files. | Methods / Whole-exome sequencing (WES) |
 | DIA-NN | Uses the Proteograph cloud pipeline with DIA-NN1.8.1 library-free MBR search against human and cohort-variant libraries, then separately normalizes precursors with PepCal and aggregates proteins with iq. | Methods / Proteomic profiling / Seer Proteograph |
 | Ensembl VEP | VEP111 annotated variant and gene features used in a random-forest model of cis-pQTL replication. | Methods / Statistical analysis |
-| Exome Germline Single Sample | Used the Exome Germline Single Sample 3.0.0 pipeline to preprocess reads and produce per-individual exome gVCFs/CRAMs with Picard, GATK HaplotypeCaller and SAMtools. | Methods / Whole-exome sequencing (WES) |
+| Exome Germline Single Sample | Used Broad WARP Exome Germline Single Sample 3.0.0 to preprocess hg38 ALT-aware exomes and generate per-person CRAM and gVCF files. The study excluded chrY and MT and called chrX as diploid in both sexes before separate cohort genotyping and association testing. | Methods / Whole-exome sequencing (WES) |
 | GATK | The Broad exome pipeline used HaplotypeCaller to generate single-individual gVCFs. It excluded chrY and MT and used diploid chrX in both sexes. Separate joint genotyping used Hail and GenotypeGVCFs. | Methods / Whole-exome sequencing (WES) |
 | Hail | Used HAIL alongside GATK GenotypeGVCFs in the Broad Joint Genotyping pipeline for the WES callset before downstream ancestry and sample/genotype/variant quality control. | Methods / Whole-exome sequencing (WES) |
 | iq | Aggregates externally PepCal-normalized precursor intensities into biosample protein-group intensities using fast_MaxLFQ from the R iq package, followed by separate limma plate correction. | Methods / Proteomic profiling / Seer Proteograph |
@@ -7364,7 +7378,7 @@ American Journal of Human Genetics · 2024-07-23 · [DOI](https://doi.org/10.101
 
 | Tool | How used | Evidence location |
 | --- | --- | --- |
-| Exome Germline Single Sample | The Broad WARP Exome Germline Single Sample pipeline processed hg38-aligned exome reads from probands and parents. The authors subsequently confirmed de novo HDAC3 variants by Sanger sequencing. | Subjects and methods / Sequencing analysis |
+| Exome Germline Single Sample | Used Broad WARP Exome Germline Single Sample 3.0.4 to process hg38-aligned exome reads in blood trios, followed by independent Sanger confirmation of de novo HDAC3 substitutions. | Subjects and methods / Sequencing analysis |
 | Fiji/ImageJ | Quantified western blots and analyzed immunofluorescence images; Perseus handled separate mass-spectrometry processing and Prism handled statistics. | Subjects and methods / Statistical analysis |
 | GraphPad Prism | Prism is named for statistical analysis following ImageJ image quantification. The proteomic two-sample tests and imputation are explicitly assigned to Perseus. | Subjects and methods / Statistical analysis |
 | MaxQuant | Uses MaxQuant2.2.0.0 search against human SwissProt plus four HDAC3 variants and contaminants, with iBAQ label-free quantification. | Subjects and methods / Mass-spectrometry (MS) analysis |
