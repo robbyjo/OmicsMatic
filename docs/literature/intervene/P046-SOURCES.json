@@ -1,0 +1,67 @@
+{
+  "paper_id": "P046",
+  "doi": "10.1038/s41586-026-10987-6",
+  "article_xml_sha256": "06059f0f86607700494cb0b2477f8a9c03605b8c2089576e3b913baac4036be2",
+  "public_paper": "https://doi.org/10.1038/s41586-026-10987-6",
+  "public_track_session_url": "https://shen-ijones.s3.us-west-1.amazonaws.com/NH_Final_Brower/eg-session-w0V39y_qR-fedd6750-1956-11f0-b3b4-fffa1c45cca7.json",
+  "figure_locator": {
+    "panel": "Fig. 1e",
+    "printed_page": 796,
+    "physical_pdf_page": 2,
+    "figure_1f_caption_confirms_singleton_counts": true,
+    "printed_numeric_intersection_labels": 4,
+    "membership_columns": 15
+  },
+  "methods_location": "Defining cCREs",
+  "reference_assembly": "hg38",
+  "inputs": [
+    "vRG.Both.peak.bed",
+    "oRG.Both.peak.bed",
+    "OPC.Both.peak.bed",
+    "MG.Both.peak.bed"
+  ],
+  "source_script": {
+    "url": "https://raw.githubusercontent.com/enrach21/3D-Epigenome-of-Glial-Cell-Types-in-Developing-Human-Cortex-Scripts/353b9a93ec420b20c7cf2e2f3949e36759a3af04/Fig1/Intervene.Both.sh",
+    "git_commit": "353b9a93ec420b20c7cf2e2f3949e36759a3af04",
+    "git_blob": "ddb2360c815de603bfde78c225c2f3d23cfe68d1",
+    "sha256": "0371300707d2cabe73936788e489581379189755efac8f02c176e53880a87fa0",
+    "bytes": 663,
+    "upset": {
+      "names": [
+        "vRG",
+        "oRG",
+        "OPC",
+        "MG"
+      ],
+      "save_overlaps": true,
+      "figsize_inches": [
+        5,
+        3
+      ]
+    },
+    "venn": {
+      "names": [
+        "vRG",
+        "oRG",
+        "OPC",
+        "MG"
+      ],
+      "save_overlaps": true,
+      "figsize_inches": [
+        12,
+        5
+      ],
+      "fontsize": 7,
+      "colors": [
+        "#2166AC",
+        "#B2182B",
+        "#1B7837",
+        "#762A83"
+      ]
+    },
+    "edition_reported": null
+  },
+  "input_reconstruction": "Use all four public browser cCRE tracks from the authors’ WashU hg38 session. Keep the complete first three columns, removing the display color only. Compare the complete per-cell-type coordinate multiset with cCRE rows of published Supplementary Table 2. The original four local BED files named in the script are not distributed with that Git repository.",
+  "additional_upsets": "The article also describes other UpSet panels. Figure 1e is the paper-specific numerical test. The authors’ Figure 1 script includes both a Venn and an UpSet command; the published panel is an UpSet.",
+  "scope": "Released aggregate cell-type tracks and public supplementary materials. No controlled donor data are required."
+}
