@@ -39,6 +39,12 @@ Set `WARP_WOMTOOL_JAR` or `WARP_CROMWELL_JAR` to reuse an installed engine acros
 
 Pass the same `--entry` during template generation, validation and execution. For instance, the scatter entry needs `WarpTask.interval_list`, `WarpTask.scatter_count`, and `WarpTask.break_bands_at_multiples_of`. Three steps also have native Java implementations, with source-matched coordinate, threshold and sharding behavior. [Native commands and examples](NATIVE.md)
 
+## What the public exome benchmark measures
+
+On the public NA12878 exome, the released HaplotypeCaller tasks and the OmicsMatic adapter produced the same 10,658 indexed gVCF records across 257 chromosome 20 target intervals. The original variant-calling subworkflow also ran scatter, two caller shards, merge, gVCF reblocking, validation and Picard metrics. These checks exercise the workflow starting from an aligned human exome. Replaying the two papers from their original patient reads requires access to their study-specific sequencing inputs. [Public exome acquisition](../../../tools/literature/warp_exome/original_benchmark.py) · [Paper results and access conditions](PAPERS.md)
+
+An independent comparison intersected those targets with Genome in a Bottle v4.2.1 high-confidence regions. There were 328 benchmark and 219 called nonreference genotypes. At the 194 shared position/reference-allele keys, 186 unordered diploid genotypes matched and eight differed. This comparison uses literal variant representations. A chromosome 20-only VerifyBamID run also failed its original minimum-marker check. Inspect the retained warnings and supply adequate marker coverage before using contamination estimates. [Original execution and benchmark details](ORIGINAL-COMPARISON.json)
+
 ## Inspect the results or recover a skipped run
 
 - **Exit 0.** For an execution, read `outputs.json` for the original WDL output names. Local file paths in that JSON resolve relative to the results directory. File arrays preserve Cromwell's order, including identically named files from different shards. Remote outputs retain their URI. Verify their cloud generation and checksum before moving or deleting a remote output.
