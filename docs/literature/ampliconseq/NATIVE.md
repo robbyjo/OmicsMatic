@@ -38,11 +38,13 @@ The original reader trims surrounding whitespace in quoted and unquoted fields. 
 
 The independent comparison used four NG-TAS libraries, each capped at 50,000 complete read pairs, and a 377-amplicon GRCh37 panel. The genuine original workflow produced 115,452 pileup rows across 14 chromosomes and 6,596 candidate records. The packaged pileup calculation matched 6,392 of those records to base observations. Every reported pileup field agreed with the original R calculation. The original estimator produced eight library thresholds and a header-only position table on this capped cohort. Applying those tables flagged 2,284 rows for library noise. All 3,298 replicate-confidence labels matched the original wide summary, including nine high, 493 medium and 2,796 low. The largest numerical difference across all three tables was 1.11 × 10⁻¹⁶. A separate controlled input produced six position-noise flags and tested threshold equality, duplicate keys and undefined confidence. [Aggregate comparison](NATIVE-COMPARISON.json) · [Public NG-TAS study](https://doi.org/10.1186/s13073-018-0611-9)
 
+On all 12 complete 10-ng libraries, the original run supplied 346,356 pileup rows across 377 amplicons and 10,881 candidate rows across 367 amplicons. Of these candidates, 10,260 matched base observations. The original fit yielded 635 position thresholds and 115 library thresholds. The native filter reproduced all 1,520 position-noise flags and 5,858 library-noise flags. Every original confidence label agreed: 14 high, 847 medium and 2,766 low. The complete native comparisons covered 446,121 fields. Their maximum absolute numerical difference was 1.11 × 10⁻¹⁶. [Original and native table results](NATIVE-COMPARISON.json)
+
 To repeat the comparison, point the verifier at the task work directory from one completed original Nextflow run. It reads the actual arguments recorded for the three R programs and checks their source digests. The output receipt contains aggregate counts and errors. The comparator also accepts a manifest of four explicit source tables when Nextflow intermediates are unavailable.
 
 ```sh
 python3 tools/literature/ampliconseq/native_compare.py \
   --source /software/ampliconseq-1.0/bin --rscript /software/ampliconseq-1.0/bin/Rscript \
-  --jar omicsmatic.jar --real-work /analysis/original/tasks --work new-comparison \
+  --jar omicsmatic.jar --real-work /analysis/capped/tasks --whole-work /analysis/full/tasks --work new-comparison \
   --receipt native-comparison.json
 ```
