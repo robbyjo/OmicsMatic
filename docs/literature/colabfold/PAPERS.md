@@ -40,6 +40,12 @@ A global sequence alignment followed by a proper rigid-body fit gave 0.806 Å RM
 
 Across both papers, the packaged Java commands checked eight distance tables containing 127,802 ordered pair requests. Every coordinate identifier, present amino acid and missing-position call agreed with the independent source reader. The largest absolute Cα distance difference was 5.69 × 10⁻¹⁴ Å. All four rigid fits agreed on every one of 8,782 residuals to within 9.73 × 10⁻¹³ Å. [Packaged comparisons and exact producer](STUDY-COMPARISON.json)
 
+### Fresh prediction of the 496-residue human complex
+
+ColabFold 1.5.5 processed a newly assembled 37,799-record alignment for human JAG1 residues 34–334 and human NOTCH2 residues 298–492. This run used one multimer-v3 model, seed 0, one recycle, up to eight cluster and 16 extra sequences, and no templates or relaxation. Its pTM was **0.20**, interface pTM **0.15**, and mean pLDDT **21.0**. The paper reported 0.777 and 0.795 for the two TM measures. Its exact historical alignment, run configuration and predicted coordinates remain unavailable. [Fresh prediction receipt](STUDY-P232-PREDICTION.json)
+
+We compared sequence-aligned Cα atoms with the deposited rat JAG1–NOTCH1 crystal structure 5UK5. Fitting each chain separately gave RMSDs of 45.5 Å for 301 ligand positions and 38.0 Å for 191 receptor positions. Fitting the ligand and measuring the held-out receptor gave 45.3 Å. Among 57,491 comparable interchain residue pairs, the human prediction had 707 Cα contacts within 8 Å, the rat structure had 60, and none were shared. The low confidence and large structural differences leave this fresh model unsuitable for inferring the interface. The experimental comparison spans species, receptor paralogs and the five substitutions in the deposited rat ligand. [Mapping, confidence and independent fit](STUDY-P232-PREDICTION.json) · [Rat crystal structure](https://www.rcsb.org/structure/5UK5)
+
 ## Reproduction and recovery
 
 The reference manifest records 26 unmodified public inputs, 66,344,897 bytes, including all five coordinate entries, the original figures and the authors’ exact code revisions and numeric tables. Every input has a SHA-256, an immutable GCS generation and a full-generation readback. Use each entry’s `restore` command to reconstruct the original file under its recorded name. The study driver retains per-pair and per-residue results in the chosen analysis directory and writes the compact report to `aggregate.json`. The independent comparison uses Biopython 1.85, NumPy 1.26.4 and SciPy 1.13.1. The PDF checks use PyMuPDF 1.25.5. [Reference and restore commands](STUDY-REFERENCES.json) · [Study programs](../../../tools/literature/colabfold/)
@@ -48,4 +54,5 @@ The reference manifest records 26 unmodified public inputs, 66,344,897 bytes, in
 python study_materials.py "$REFS" sources.json
 python study_models.py "$REFS" "$STUDY_DIR/coordinates" --jar "$JAR"
 python study_pae_figure.py "$REFS/P028.pdf" "$STUDY_DIR/printed-pae.json"
+python study_complex.py --refs "$REFS" --pdb "$PDB" --scores "$SCORES" --a3m "$A3M" --jar "$JAR" --prediction-jar-sha256 "$PRODUCER_SHA256" --out "$STUDY_DIR/fresh-fit"
 ```

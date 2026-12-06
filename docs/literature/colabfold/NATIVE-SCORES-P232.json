@@ -1,0 +1,112 @@
+{
+  "status": "PASS",
+  "jar_sha256": "78f3f7220f4f56659acd9ea0eabe82fefd0319861331b2f2e582a5089b5e6526",
+  "cases": {
+    "pack02-large": {
+      "original_version": "1.5.5",
+      "model_type": "alphafold2_multimer_v3",
+      "rank_by": "multimer",
+      "models": 1,
+      "rows": {
+        "plddt_residues": 496,
+        "pae_values": 246016,
+        "directed_chain_blocks": 4,
+        "ranked_logs_matched": 1,
+        "separate_rank1_pae_values": 246016
+      },
+      "max_absolute_difference": {
+        "mean_plddt": 0,
+        "archived_log_mean_plddt": 0.012862903225805411,
+        "pdb_bfactor_to_score_json": 0,
+        "directed_block_mean_pae": 2.5224267119483557e-13
+      },
+      "rank_outcomes": {
+        "agrees": 1
+      }
+    }
+  },
+  "zip_entrypoint": {
+    "original_case": "pack02-large",
+    "all_three_tables_byte_equal": true
+  },
+  "scope": "Fresh reference human JAG1\u2013NOTCH2 domain prediction using the original ColabFold 1.5.5 runtime. Scores refer to this fresh run. The paper\u2019s original ranked files were unavailable.",
+  "prediction_jar_sha256": "896386ab15cae30d415eb39dace8f97a4d8fe56a086ee5f9768d2834f7603bce",
+  "original_score_sha256": "f8c5c5db5f99df1b35812e7a81014656cdeb012abda447a93211c84c7ad92cef",
+  "unrelaxed_pdb_sha256": "08e54b6eb1efbdf066863da256a2ff1c94d230e3279917d41f1c9a90223f7dbb",
+  "confidence": {
+    "mean_plddt": "21.012862903225805",
+    "ptm": "0.2",
+    "iptm": "0.15",
+    "rank_by": "multimer",
+    "reconstructed_score": "16.0"
+  },
+  "directed_blocks": [
+    {
+      "job": "P232_domains",
+      "recorded_rank": "1",
+      "model_type": "alphafold2_multimer_v3",
+      "model": "1",
+      "seed": "0",
+      "scope": "whole",
+      "alignment_chain": "",
+      "evaluated_chain": "",
+      "pairs": "246016",
+      "mean_pae": "26.30142458214119",
+      "max_pae": "31.75"
+    },
+    {
+      "job": "P232_domains",
+      "recorded_rank": "1",
+      "model_type": "alphafold2_multimer_v3",
+      "model": "1",
+      "seed": "0",
+      "scope": "chain_pair",
+      "alignment_chain": "A",
+      "evaluated_chain": "A",
+      "pairs": "90601",
+      "mean_pae": "25.040107393958227",
+      "max_pae": "29.92"
+    },
+    {
+      "job": "P232_domains",
+      "recorded_rank": "1",
+      "model_type": "alphafold2_multimer_v3",
+      "model": "1",
+      "seed": "0",
+      "scope": "chain_pair",
+      "alignment_chain": "A",
+      "evaluated_chain": "B",
+      "pairs": "58695",
+      "mean_pae": "28.165668796319753",
+      "max_pae": "31.48"
+    },
+    {
+      "job": "P232_domains",
+      "recorded_rank": "1",
+      "model_type": "alphafold2_multimer_v3",
+      "model": "1",
+      "seed": "0",
+      "scope": "chain_pair",
+      "alignment_chain": "B",
+      "evaluated_chain": "A",
+      "pairs": "58695",
+      "mean_pae": "28.265221569128293",
+      "max_pae": "31.44"
+    },
+    {
+      "job": "P232_domains",
+      "recorded_rank": "1",
+      "model_type": "alphafold2_multimer_v3",
+      "model": "1",
+      "seed": "0",
+      "scope": "chain_pair",
+      "alignment_chain": "B",
+      "evaluated_chain": "B",
+      "pairs": "38025",
+      "mean_pae": "23.397801183431874",
+      "max_pae": "31.75"
+    }
+  ],
+  "exported_a3m_sha256": "17e1adccad654c23c2cc85125241a1017502c97b750b76092563134c4cf20a29",
+  "submitted_a3m_sha256": "3fdd372856ec1a8071e1bb93b6ac084da4a1cdb392db74bac70ed92f318f5244"
+}

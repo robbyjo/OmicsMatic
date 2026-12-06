@@ -130,7 +130,7 @@ The native msigdbr 7.5.1 command matched the complete original human membership 
 
 ancIBD 0.5 passed two original pair-calling controls. Its native summary was compared with the P078 released segment table. Eight additional tools were identified across three human relatedness studies. [Tool roles and outstanding integrations](ancibd/STUDY-ROLES.md) · [P071 published figure check](ancibd/P071.md)
 
-All 22 AlphaFold paper uses have reviewed original sources. Seven were previously absent, including two figure-caption attributions. Four papers used ColabFold, which remains pending runtime validation. [Source review](alphafold-remaining/README.md)
+All 22 AlphaFold paper uses have reviewed original sources. Seven were previously absent, including two figure-caption attributions. Four papers used ColabFold. The independent 496-residue P232 run gave pTM 0.20 and ipTM 0.15. The receptor RMSD after fitting the ligand to the rat homolog was 45.28 Å. [Fresh model and controls](colabfold/STUDY-P232-PREDICTION.json) [Source review](alphafold-remaining/README.md)
 
 The Java BigWig converter and two original UCSC releases produced identical WIG text for all 43,672,117 intervals in the mouse fibroblast baseline track. Independent decoding verified all 722,649 signal values and positions in a human atrial track. The associated literature review added Biostrings, seqPattern and BSgenome across five papers. [Study track and command](bigwigtowig/P013.md) · [Human track](bigwig_original/ORIGINAL-BENCHMARK.md) · [Study methods](../nucleosome-study-tools.md)
 

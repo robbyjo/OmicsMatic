@@ -51,6 +51,8 @@ java -jar "$JAR" colabfold relax-original --target JAG1-NOTCH2 \
 
 For relaxation, use the exact ranked filename in the output of your prediction. Supported target labels are `JAG1`, `NOTCH2`, `APOB` and the ordered `JAG1-NOTCH2` complex. The original worker verifies each chain against the canonical UniProt sequence and checks the upstream modules and offline weights before inference. For a fresh installation, restore the CPython archive from the runtime reference receipt and run the pinned installer on Linux x86-64. It takes `--prefix`, `--refs`, `--cache` and `--micromamba`. [Original runtime guide and installation instructions](ORIGINAL.md) · [Installer and dependency locks](../../../tools/literature/colabfold/original_install.py)
 
+The independent 496-residue JAG1–NOTCH2 run gave mean pLDDT 21.01, pTM 0.20 and ipTM 0.15. The paper reported pTM 0.777 and ipTM 0.795 for its historical complex. All 246,016 aligned-error values were checked, and fitting the ligand to the rat experimental homolog left a receptor RMSD of 45.28 Å. [Confidence comparison](NATIVE-SCORES-P232.json) · [Coordinate comparison](STUDY-P232-PREDICTION.json)
+
 ## Warnings and recovery
 
 | Outcome | What to do |

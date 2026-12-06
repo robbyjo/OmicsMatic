@@ -1,0 +1,104 @@
+{
+  "status": "PASS",
+  "coordinate_jar_sha256": "896386ab15cae30d415eb39dace8f97a4d8fe56a086ee5f9768d2834f7603bce",
+  "prediction_jar_sha256": "896386ab15cae30d415eb39dace8f97a4d8fe56a086ee5f9768d2834f7603bce",
+  "input_a3m_sha256": "3fdd372856ec1a8071e1bb93b6ac084da4a1cdb392db74bac70ed92f318f5244",
+  "predicted_pdb_sha256": "08e54b6eb1efbdf066863da256a2ff1c94d230e3279917d41f1c9a90223f7dbb",
+  "model_scores_sha256": "f8c5c5db5f99df1b35812e7a81014656cdeb012abda447a93211c84c7ad92cef",
+  "experimental_reference_sha256": "f22c4d9baacf733b93db0b57c5d3bd2b301068ac0027f970ec42cc7d8c98c12d",
+  "dimensions": [
+    {
+      "gene": "JAG1",
+      "human_range": [
+        34,
+        334
+      ],
+      "predicted_chain": "A",
+      "rat_chain": "B",
+      "rat_protein": "JAG1",
+      "query_residues": 301,
+      "observed_pairs": 301,
+      "identical_parent_residues": 291
+    },
+    {
+      "gene": "NOTCH2",
+      "human_range": [
+        298,
+        492
+      ],
+      "predicted_chain": "B",
+      "rat_chain": "A",
+      "rat_protein": "NOTCH1",
+      "query_residues": 195,
+      "observed_pairs": 191,
+      "identical_parent_residues": 137
+    }
+  ],
+  "fresh_confidence": {
+    "ptm": 0.2,
+    "iptm": 0.15,
+    "mean_plddt": 21.012862903225805,
+    "PAE_dimensions": [
+      496,
+      496
+    ],
+    "ptm_difference_from_paper": -0.577,
+    "iptm_difference_from_paper": -0.645
+  },
+  "original_settings": {
+    "version": "1.5.5",
+    "model_type": "alphafold2_multimer_v3",
+    "num_models": 1,
+    "num_recycles": 1,
+    "random_seed": 0,
+    "num_seeds": 1,
+    "use_templates": false,
+    "num_relax": 0,
+    "max_seq": 8,
+    "max_extra_seq": 16,
+    "rank_by": "multimer"
+  },
+  "submitted_a3m": {
+    "shape_header": "#301,195\t1,1",
+    "sequence_records": 37799,
+    "first_query_equals_full_predicted_and_uniprot_sequences": true
+  },
+  "comparisons": [
+    {
+      "case": "ligand_only",
+      "fit_residues": 301,
+      "fit_rmsd_angstrom": 45.52934251222107,
+      "held_out_residues": 0,
+      "held_out_rmsd_angstrom": null,
+      "all_residual_rows": 301,
+      "native_vs_numpy_max_error_angstrom": 4.263256414560601e-14
+    },
+    {
+      "case": "receptor_only",
+      "fit_residues": 191,
+      "fit_rmsd_angstrom": 37.967282566046556,
+      "held_out_residues": 0,
+      "held_out_rmsd_angstrom": null,
+      "all_residual_rows": 191,
+      "native_vs_numpy_max_error_angstrom": 2.1316282072803006e-14
+    },
+    {
+      "case": "ligand_fit_receptor_held_out",
+      "fit_residues": 301,
+      "fit_rmsd_angstrom": 45.52934251222107,
+      "held_out_residues": 191,
+      "held_out_rmsd_angstrom": 45.28004703287988,
+      "all_residual_rows": 492,
+      "native_vs_numpy_max_error_angstrom": 5.3290705182007514e-14
+    }
+  ],
+  "interface_CA_contact_cutoff_angstrom": 8,
+  "interface_contacts": {
+    "comparable_residue_pairs": 57491,
+    "fresh_human_contacts": 707,
+    "experimental_rat_contacts": 60,
+    "shared": 0
+  },
+  "reference_construct": "5UK5 reports five substitutions in its rat Jagged1 construct, including Q182R. Native human Gln182 is observed in both 4CBZ copies.",
+  "scope": "Fresh human JAG1/NOTCH2 prediction compared to the rat NOTCH1/JAG1 crystal structure. The published P232 figure used a historical model and did not release its coordinates. Residue numbering is obtained from each actual model. The 9 modified lysine positions in the rat model use the deposited parent residue."
+}
