@@ -1,0 +1,310 @@
+{
+  "status": "PASS",
+  "jar_sha256": "eaa11cbb8c31f98d832e0e7ce800b4698964d7f5df739a386f136bebdd4ec6b8",
+  "controls": [
+    {
+      "release": "3.0.0",
+      "entry": "scatter",
+      "direct_status": "Succeeded",
+      "packaged_status": "Succeeded",
+      "task_trace": [
+        {
+          "task": "WarpTask.Run",
+          "shard": -1,
+          "status": "Done",
+          "exit": 0
+        }
+      ],
+      "shards": 50,
+      "all_shard_records_and_dictionaries_equal": true,
+      "intervals": 260555,
+      "interval_bases": 220960836
+    },
+    {
+      "release": "3.0.0",
+      "entry": "contamination-resources",
+      "direct_status": "Succeeded",
+      "packaged_status": "Succeeded",
+      "task_trace": [
+        {
+          "task": "WarpTask.Run",
+          "shard": -1,
+          "status": "Done",
+          "exit": 0
+        }
+      ],
+      "complete_retained_row_counts": {
+        "WarpTask.subsetted_contamination_bed": 10094,
+        "WarpTask.subsetted_contamination_mu": 10094,
+        "WarpTask.subsetted_contamination_ud": 10094
+      },
+      "total_queried_sites": 100000,
+      "all_source_and_native_bytes_equal": true
+    },
+    {
+      "release": "3.0.0",
+      "entry": "haplotype-caller",
+      "direct_status": "Succeeded",
+      "packaged_status": "Succeeded",
+      "task_trace": [
+        {
+          "task": "WarpTask.Run",
+          "shard": -1,
+          "status": "Done",
+          "exit": 0
+        }
+      ],
+      "vcf_records": 10658,
+      "all_indexed_vcf_records_equal": true,
+      "empty_bamout_placeholder": true,
+      "giab": {
+        "truth_nonreference_genotypes": 328,
+        "observed_nonreference_genotypes": 219,
+        "common_position_reference": 194,
+        "same_unphased_genotype": 186,
+        "discordant_unphased_genotype": 8,
+        "truth_only": 134,
+        "observed_only": 25,
+        "target_intervals_after_merging": 257,
+        "scope": "PASS or unfiltered diploid nonreference calls fully inside a Broad target and the GIAB high-confidence BED. Exact coordinate, REF and unordered allele genotypes. Complex-allele representation can differ."
+      }
+    },
+    {
+      "release": "3.0.0",
+      "entry": "bam-to-gvcf",
+      "direct_status": "Succeeded",
+      "packaged_status": "Succeeded",
+      "task_trace": [
+        {
+          "task": "VariantCalling.CollectVariantCallingMetrics",
+          "shard": -1,
+          "status": "Done",
+          "exit": 0
+        },
+        {
+          "task": "VariantCalling.HaplotypeCallerGATK4",
+          "shard": 0,
+          "status": "Done",
+          "exit": 0
+        },
+        {
+          "task": "VariantCalling.HaplotypeCallerGATK4",
+          "shard": 1,
+          "status": "Done",
+          "exit": 0
+        },
+        {
+          "task": "VariantCalling.MergeVCFs",
+          "shard": -1,
+          "status": "Done",
+          "exit": 0
+        },
+        {
+          "task": "VariantCalling.Reblock",
+          "shard": -1,
+          "status": "Done",
+          "exit": 0
+        },
+        {
+          "task": "VariantCalling.ScatterIntervalList",
+          "shard": -1,
+          "status": "Done",
+          "exit": 0
+        },
+        {
+          "task": "VariantCalling.ValidateVCF",
+          "shard": -1,
+          "status": "Done",
+          "exit": 0
+        }
+      ],
+      "vcf_records": 3848,
+      "all_indexed_vcf_records_equal": true,
+      "empty_bamout_placeholder": null,
+      "giab": {
+        "truth_nonreference_genotypes": 328,
+        "observed_nonreference_genotypes": 219,
+        "common_position_reference": 194,
+        "same_unphased_genotype": 186,
+        "discordant_unphased_genotype": 8,
+        "truth_only": 134,
+        "observed_only": 25,
+        "target_intervals_after_merging": 257,
+        "scope": "PASS or unfiltered diploid nonreference calls fully inside a Broad target and the GIAB high-confidence BED. Exact coordinate, REF and unordered allele genotypes. Complex-allele representation can differ."
+      },
+      "matching_picard_metric_table_lines": {
+        "VariantCalling.vcf_detail_metrics": 2,
+        "VariantCalling.vcf_summary_metrics": 2
+      }
+    },
+    {
+      "release": "3.0.0",
+      "entry": "merge-vcfs",
+      "direct_status": "Succeeded",
+      "packaged_status": "Succeeded",
+      "task_trace": [
+        {
+          "task": "WarpTask.Run",
+          "shard": -1,
+          "status": "Done",
+          "exit": 0
+        }
+      ],
+      "vcf_records": 10658,
+      "all_indexed_vcf_records_equal": true,
+      "empty_bamout_placeholder": null
+    },
+    {
+      "release": "3.0.4",
+      "entry": "scatter",
+      "direct_status": "Succeeded",
+      "packaged_status": "Succeeded",
+      "task_trace": [
+        {
+          "task": "WarpTask.Run",
+          "shard": -1,
+          "status": "Done",
+          "exit": 0
+        }
+      ],
+      "shards": 50,
+      "all_shard_records_and_dictionaries_equal": true,
+      "intervals": 260555,
+      "interval_bases": 220960836
+    },
+    {
+      "release": "3.0.4",
+      "entry": "contamination-resources",
+      "direct_status": "Succeeded",
+      "packaged_status": "Succeeded",
+      "task_trace": [
+        {
+          "task": "WarpTask.Run",
+          "shard": -1,
+          "status": "Done",
+          "exit": 0
+        }
+      ],
+      "complete_retained_row_counts": {
+        "WarpTask.subsetted_contamination_bed": 10094,
+        "WarpTask.subsetted_contamination_mu": 10094,
+        "WarpTask.subsetted_contamination_ud": 10094
+      },
+      "total_queried_sites": 100000,
+      "all_source_and_native_bytes_equal": true
+    },
+    {
+      "release": "3.0.4",
+      "entry": "haplotype-caller",
+      "direct_status": "Succeeded",
+      "packaged_status": "Succeeded",
+      "task_trace": [
+        {
+          "task": "WarpTask.Run",
+          "shard": -1,
+          "status": "Done",
+          "exit": 0
+        }
+      ],
+      "vcf_records": 10658,
+      "all_indexed_vcf_records_equal": true,
+      "empty_bamout_placeholder": true,
+      "giab": {
+        "truth_nonreference_genotypes": 328,
+        "observed_nonreference_genotypes": 219,
+        "common_position_reference": 194,
+        "same_unphased_genotype": 186,
+        "discordant_unphased_genotype": 8,
+        "truth_only": 134,
+        "observed_only": 25,
+        "target_intervals_after_merging": 257,
+        "scope": "PASS or unfiltered diploid nonreference calls fully inside a Broad target and the GIAB high-confidence BED. Exact coordinate, REF and unordered allele genotypes. Complex-allele representation can differ."
+      }
+    },
+    {
+      "release": "3.0.4",
+      "entry": "bam-to-gvcf",
+      "direct_status": "Succeeded",
+      "packaged_status": "Succeeded",
+      "task_trace": [
+        {
+          "task": "VariantCalling.CollectVariantCallingMetrics",
+          "shard": -1,
+          "status": "Done",
+          "exit": 0
+        },
+        {
+          "task": "VariantCalling.HaplotypeCallerGATK4",
+          "shard": 0,
+          "status": "Done",
+          "exit": 0
+        },
+        {
+          "task": "VariantCalling.HaplotypeCallerGATK4",
+          "shard": 1,
+          "status": "Done",
+          "exit": 0
+        },
+        {
+          "task": "VariantCalling.MergeVCFs",
+          "shard": -1,
+          "status": "Done",
+          "exit": 0
+        },
+        {
+          "task": "VariantCalling.Reblock",
+          "shard": -1,
+          "status": "Done",
+          "exit": 0
+        },
+        {
+          "task": "VariantCalling.ScatterIntervalList",
+          "shard": -1,
+          "status": "Done",
+          "exit": 0
+        },
+        {
+          "task": "VariantCalling.ValidateVCF",
+          "shard": -1,
+          "status": "Done",
+          "exit": 0
+        }
+      ],
+      "vcf_records": 3848,
+      "all_indexed_vcf_records_equal": true,
+      "empty_bamout_placeholder": null,
+      "giab": {
+        "truth_nonreference_genotypes": 328,
+        "observed_nonreference_genotypes": 219,
+        "common_position_reference": 194,
+        "same_unphased_genotype": 186,
+        "discordant_unphased_genotype": 8,
+        "truth_only": 134,
+        "observed_only": 25,
+        "target_intervals_after_merging": 257,
+        "scope": "PASS or unfiltered diploid nonreference calls fully inside a Broad target and the GIAB high-confidence BED. Exact coordinate, REF and unordered allele genotypes. Complex-allele representation can differ."
+      },
+      "matching_picard_metric_table_lines": {
+        "VariantCalling.vcf_detail_metrics": 2,
+        "VariantCalling.vcf_summary_metrics": 2
+      }
+    },
+    {
+      "release": "3.0.4",
+      "entry": "merge-vcfs",
+      "direct_status": "Succeeded",
+      "packaged_status": "Succeeded",
+      "task_trace": [
+        {
+          "task": "WarpTask.Run",
+          "shard": -1,
+          "status": "Done",
+          "exit": 0
+        }
+      ],
+      "vcf_records": 10658,
+      "all_indexed_vcf_records_equal": true,
+      "empty_bamout_placeholder": null
+    }
+  ]
+}
