@@ -1,0 +1,128 @@
+{
+  "status": "PASS",
+  "schema_version": 1,
+  "jar_sha256": "afba0013f9dcd555f55284c7b3de875df0cc06830285a8d18fe0f7e9c9d82776",
+  "P056": {
+    "amplicon_runs": 450,
+    "published": {
+      "ED_Fig_3g": {
+        "released_rows": 672,
+        "amplicon_rows": 339,
+        "amplicon_samples": 203
+      },
+      "ED_Fig_8d": {
+        "released_rows": 803,
+        "amplicon_rows": 551,
+        "amplicon_samples": 339
+      }
+    },
+    "matched_ENA_aliases": 379,
+    "selected_sequencing_runs": 5,
+    "checked_sites": 9,
+    "selected_display_labels_resolved_by_two_identical_refseq_CDSs": 3,
+    "other_selected_protein_calls_without_unique_independent_coordinate": 0,
+    "read_comparison": {
+      "libraries_with_both_mates_verified": 5,
+      "all_input_read_pairs_mapped_or_accounted": true,
+      "examined_sites": 9,
+      "sites_with_alt_evidence": 9,
+      "sites_with_at_least_five_alt_fragments": 9,
+      "sites_assigned_to_two_published_designs": null,
+      "all_per_read_bases_match_samtools": true,
+      "original_vaf_compared_sites": 0,
+      "min_alt_fragments": 8,
+      "max_alt_fragments": 571,
+      "min_fragment_vaf": 0.003472222222222222,
+      "max_fragment_vaf": 0.20794861501405057,
+      "maximum_absolute_difference_from_deposited_site_baf": null,
+      "primer_design_availability": "The published source gives ten genes and protein coverage; historical genomic primer intervals were unavailable."
+    },
+    "reported_vafs": {
+      "rows": 1122,
+      "unique_samples": 394,
+      "minimum": 0.0102,
+      "mean": 0.07766107843137254,
+      "printed_mean": 0.078,
+      "printed_count": 1122,
+      "all_baf_at_least_0_01": true,
+      "supplement_5a_gene_position_rows": 4902,
+      "unambiguously_linked_selected_vaf_observations": 1,
+      "absolute_difference_for_unambiguously_linked_observation": 0.0303630012300123,
+      "linkage": "The VAF workbook identifies donors but omits variant identities. A comparison uses only a single VAF and single tested site in the same selected donor."
+    }
+  },
+  "P165": {
+    "amplicon_runs": 231,
+    "unique_call_rows": 844,
+    "distinct_sample_ids": 202,
+    "all_call_sample_ids_match_ENA": true,
+    "unique_grcm39_reference_alleles_verified": 799,
+    "published_filters": {
+      "PASS": 844
+    },
+    "published_site_threshold_comparison": {
+      "above": 813,
+      "missing": 26,
+      "below": 5
+    },
+    "minimum_reported_ampseq_baf": 0.00115,
+    "all_baf_at_least_paper_cutoff": true,
+    "selected_sequencing_runs": 4,
+    "checked_sites": 6,
+    "design": {
+      "panels": {
+        "Inflammation_1": 552,
+        "Inflammation_2": 543
+      },
+      "pool_count": 8,
+      "uniquely_anchored_primers": 1095,
+      "exact_contiguous_mm39_lifts": 1095,
+      "matches_at_unconverted_coordinates": 0,
+      "listed_genes": 22
+    },
+    "read_comparison": {
+      "libraries": 4,
+      "total_read_pairs": 1530779,
+      "exact_unique_complete_primer_pair_assignments": 1223740,
+      "examined_sites": 6,
+      "sites_with_alt_fragments": 6,
+      "sites_supporting_two_or_more_distinct_assays": 6,
+      "per_assay_allele_count_rows": 17,
+      "min_observed_alt_fragments": 10,
+      "max_observed_alt_fragments": 30,
+      "max_absolute_difference_from_original_baf": 0.0032963414634146378
+    },
+    "additional_whole_genome_attempt": {
+      "scope": "P165 optional whole-genome mapping only",
+      "active_designated_libraries_stopped": 3,
+      "queued_library_prevented": 1,
+      "whole_genome_P056_complete": 5,
+      "complete_P165_primer_libraries": 4,
+      "secondary_genomewide_results_admitted": false,
+      "other_processes_signaled": 0
+    },
+    "grouping": {
+      "Inflammation_1": {
+        "assays": 552,
+        "groups": 8,
+        "matched_files": 17,
+        "complete_ordered_bytes_equal": true,
+        "all_bed_coordinates_verified": true
+      },
+      "Inflammation_2": {
+        "assays": 543,
+        "groups": 8,
+        "matched_files": 17,
+        "complete_ordered_bytes_equal": true,
+        "all_bed_coordinates_verified": true
+      },
+      "all-panels": {
+        "assays": 1095,
+        "groups": 8,
+        "matched_files": 17,
+        "complete_ordered_bytes_equal": true,
+        "all_bed_coordinates_verified": true
+      }
+    }
+  }
+}
