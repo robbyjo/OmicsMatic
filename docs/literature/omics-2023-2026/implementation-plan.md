@@ -1,3 +1,17 @@
+# Legacy SnapATAC accessibility and gene–peak associations
+
+250 papers · 572 named tools · 310 validated families (79 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 241 missing labels.
+
+Native Java binarizes accessibility matrices, filters cells and bins, computes Jaccard similarities and fits window-based or preselected gene–peak associations. Original SnapATAC 1.0.0 extracts stored matrices and computes diffusion coordinates, landmark projections, nearest neighbors, UMAP and window-based gene–peak fits.
+
+**Warnings and required actions**
+
+SKIP3 identifies absent input or R dependencies. Supply Rscript with SnapATAC 1.0.0 for original commands. For FAIL2, check cell IDs, genomic windows, retained peaks and model estimability before retrying in a new directory. The original model can fail on a singleton interval or undefined slope. The P153 uniform analysis used a distinct two-sided test.
+
+[Command and comparison results](../../literature/snapatac-legacy/WORKFLOW.md)
+
+---
+
 # GISTIC recurrent copy-number results
 
 250 papers · 572 named tools · 309 validated families (78 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 242 missing labels.
@@ -2722,7 +2736,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | scHiCluster | 2 | native-subset-validated | Native Java reads raw cis counts from fixed-resolution Cooler groups, including single cells in scool files. It applies scHiCluster 1.3.2 Gaussian smoothing, random walk with restart and symmetric normalization, and writes a float32 Cooler with window-level convergence diagnostics. |
 | scrattch.bigcat | 2 | upstream-adapter-validated | Original BIGCAT 0.0.5 build_dend, plot_constellation, i_harmonize, iter_clust_big, find_doublet_by_marker, select_N_markers, map_cells_knn_big and impute_cross_big across explicitly selected 2023/R4.2 and 2022/R4.1 profiles. Original Parquet/FBM/Annoy preparation, all-training-cell centroid cross-validation, constellation assembly and explicit post-integration SPN selection. Author commits, P058 edition, unreported settings, manual biological decisions, reciprocal correspondence, live R-object identity and paper reproduction remain unqualified. |
 | scrattch.mapping | 2 | upstream-adapter-validated | Unchanged original v0.2 public run_mapping_on_taxonomy with complete caller-prepared TaxFN/Annoy assets, correlation distance and serial blocks; dense/dgCMatrix queries. Full original bootstrap aggregation and saved returns/RNG/conditions. Scientific template/marker discovery, MapMyCells service, downstream paper-specific summaries, unknown paper options and biological reproduction are not qualified. |
-| SnapATAC | 2 | missing | The named package or workflow awaits a source-compatible implementation and direct comparison. |
+| SnapATAC | 2 | native-subset-validated | Native Java binarizes accessibility matrices, filters cells and bins, computes Jaccard similarities and fits window-based or preselected gene–peak associations. Original SnapATAC 1.0.0 extracts stored matrices and computes diffusion coordinates, landmark projections, nearest neighbors, UMAP and window-based gene–peak fits. |
 | SnapATAC2 | 2 | native-subset-validated | Java computes per-cell QC and sparse tiling for SnapATAC2 1.99.99.3 and 2.4.0. Both original releases run QC. The 2.4.0 workflows also convert paired alignments, score doublets, compute gene activity and run spectral graph clustering. |
 | snpAD | 2 | missing | Specific named workflow recovered from primary methods. GATK germline calling does not supply this distinct caller/model, platform or complete pipeline; integration and upstream validation remain pending. |
 | souporcell | 2 | upstream-adapter-validated | Count alleles at supplied sites in an aligned, barcode-tagged BAM with original VarTrix. Run original Souporcell 2.5 genotype clustering and troublet singlet/doublet calling from paired allele-count matrices and barcodes. Native Java ranks cross-well cluster candidates from two completed run directories. De novo variant calling, remapping and consensus-genotype inference remain outside these commands. |

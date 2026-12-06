@@ -1,0 +1,124 @@
+{
+  "jar_sha256": "120da07538e96ab69a1e761a7ad9d26940b9220a986779901ff36276cb263357",
+  "jar_bytes": 250425294,
+  "source_commit": "5bc19478cb27bbec31c7c39f4c2ef2d38dbf5050",
+  "public_commands": [
+    "snapatac binarize",
+    "snapatac jaccard",
+    "snapatac links",
+    "snapatac links-pairs",
+    "snapatac extract",
+    "snapatac diffusion",
+    "snapatac links-r"
+  ],
+  "native_commands": [
+    "snapatac binarize",
+    "snapatac jaccard",
+    "snapatac links",
+    "snapatac links-pairs"
+  ],
+  "upstream_commands": [
+    "snapatac extract",
+    "snapatac diffusion",
+    "snapatac links-r"
+  ],
+  "original_scopes": {
+    "source_version": "1.0.0",
+    "source_commit": "249f163482c6e4032233ae8dc46a911741de781a",
+    "extraction_comparisons": 5,
+    "diffusion_modes": [
+      "full",
+      "extension"
+    ],
+    "original_pbmc_links": 141,
+    "independent_pbmc_links_per_model": 38,
+    "additional_model_controls": 14,
+    "expected_original_failures": [
+      "constant-expression-links",
+      "constant-expression-links-pairs",
+      "empty-links",
+      "singleton-overlap-links",
+      "singleton-retained-links"
+    ]
+  },
+  "paper_comparisons": {
+    "P043": {
+      "whole_library_cells": 6737,
+      "occupied_5kb_cell_bin_pairs": 17816347,
+      "canonical_figure_totals_reconciled": true,
+      "whole_atlas_embedding_replayed": false
+    },
+    "P153": {
+      "regenerated_chromosome": "chr22",
+      "cells": 1000,
+      "matched_fit_rows": {
+        "links": 29445,
+        "links-r": 29445,
+        "links-pairs": 97305
+      },
+      "historical_filtered_matrix_available": false,
+      "archived_model_keys_equal_after_signed_p_rule": 867328,
+      "historical_score_comparisons": {
+        "links": {
+          "historical_chr22_rows": 32353,
+          "regenerated_rows": 29445,
+          "overlapping_keys": 29445,
+          "historical_only": 2908,
+          "regenerated_only": 0,
+          "z_signs_agree": 19831,
+          "z_spearman": 0.43558821085443644,
+          "z_within_1e_minus_7": 0
+        },
+        "links-pairs": {
+          "historical_chr22_rows": 108394,
+          "regenerated_rows": 97305,
+          "overlapping_keys": 97305,
+          "historical_only": 11089,
+          "regenerated_only": 0,
+          "z_signs_agree": 65091,
+          "z_spearman": 0.43665219388388876,
+          "z_within_1e_minus_7": 0
+        }
+      }
+    }
+  },
+  "evidence_sha256": {
+    "BUILD.json": "616f2c21a7f77758daaf85f7a38a80dbd221dce0aa6fb858f50bc1188d77b22a",
+    "RUNTIME.json": "9f677241c0d72fb4ad772c4b521463acc85f75205f43111df6274b9fd1c5ddf7",
+    "REFERENCES.json": "c91d00c2a26c4b7da1e5a4e565f8281f75d1089a33f3c3f895ef5b71f902f848",
+    "SOURCE-ROLES.json": "cf4ce36b62db0e5e60e8eed0cc2d2c39f65759b75094f6bae4f87097a426bab5",
+    "STUDY-REFERENCES.json": "69e0fcdb0270eda69288695a77f5a897aae67f8c3d9445dab7d94c26f3252dc4",
+    "STUDY-COMPARISON.json": "acf277cf05eb445784a24f743ef3fd98e5f35c742b4e85edb79782af00f69cd7",
+    "ORIGINAL-DEMO.json": "42b20827d5ba35dcbac9210da8ed4766aa78854efdbc32d9622cad66a40b63f2",
+    "ORIGINAL-CORTEX.json": "7ed0fed7af5567cbf3ab2bab9e073858c0f3eebb19cac6a2281732158ab9718b",
+    "ORIGINAL-PAIRED.json": "95ac38e9dc455e68ef066b9e664e60ba5db1a7f51df8deb36481cb8a874f14db",
+    "LINKS-CONTROLS.json": "c9da85fa3d96e5ea24200577281e8043f0687d3f316f4ba38026258668ee96be"
+  },
+  "counts": {
+    "papers": 250,
+    "named_labels": 572,
+    "provider_definitions": 613,
+    "observations": 2967,
+    "reviewed_uses": 2967,
+    "pending_uses": 0,
+    "scoped_families": 310,
+    "native": 79,
+    "upstream": 231,
+    "missing_labels": 241,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "8cd6bbac5b76f68474a7b1d342da7429f8528323",
+  "source_role_record": "docs/literature/snapatac-legacy/SOURCE-ROLES.json",
+  "previous_status": "missing",
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0,
+  "qualified_family_credit": 1,
+  "new_observations": 0,
+  "status": "native-subset-validated",
+  "implementation_scope": "Native Java binarizes accessibility matrices, filters cells and bins, computes Jaccard similarities and fits window-based or preselected gene–peak associations. Original SnapATAC 1.0.0 extracts stored matrices and computes diffusion coordinates, landmark projections, nearest neighbors, UMAP and window-based gene–peak fits.",
+  "required_actions": "SKIP3 identifies absent input or R dependencies. Supply Rscript with SnapATAC 1.0.0 for original commands. For FAIL2, check cell IDs, genomic windows, retained peaks and model estimability before retrying in a new directory. The original model can fail on a singleton interval or undefined slope. The P153 uniform analysis used a distinct two-sided test.",
+  "paper_notes": {
+    "P043": "P043 used legacy SnapATAC for the global UMAP with 5-kb accessibility bins. A complete 6,737-cell library matched direct SnapATAC for every graph and embedding value. The original whole-atlas coordinates and settings were unavailable. Iterative 500-bp analysis belongs to SnapATAC2.",
+    "P153": "SnapATAC 1.0.0 fitted window-based links. The authors’ separate uniform analysis used preselected pairs and retained both signs of the Wald test. The 1,000-cell chromosome-22 validation matched 29,445 window-based and 97,305 explicit fits. The 7,821-cell historical input matrix remained unavailable. The K562 Xu default notebook retains singleton dimensions."
+  }
+}

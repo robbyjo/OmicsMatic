@@ -55449,15 +55449,25 @@
       "version_reported": null,
       "analysis_role": "Single-cell accessibility visualization and association",
       "use_summary": "Before iterative clustering, the authors used legacy SnapATAC with 5-kb genomic-bin features to produce a global UMAP of mouse brain nuclei (Fig. 1c). They separately used SnapATAC2 for iterative clustering with 500-bp features. The paper cites Fang et al. for the legacy visualization and gives no version for that use.",
-      "implementation_scope_note": "The named package or workflow awaits a source-compatible implementation and direct comparison.",
+      "implementation_scope_note": "P043 used legacy SnapATAC for the global UMAP with 5-kb accessibility bins. A complete 6,737-cell library matched direct SnapATAC for every graph and embedding value. The original whole-atlas coordinates and settings were unavailable. Iterative 500-bp analysis belongs to SnapATAC2.",
       "matched_text": "SnapATAC",
       "evidence_paragraph_index": 6,
       "evidence_paragraph_sha256": "96bff0d0017c06d8c80d46d3581a36ae96eb30613d04cddd4635ab483682f405",
       "evidence_section": "Clustering and cell type annotation",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10719105/ (section: Clustering and cell type annotation)",
       "source_role_qualification": {
-        "record": "docs/literature/p153-code-availability/SOURCE-ROLES.json",
-        "attribution": "reviewed frozen primary source"
+        "record": "docs/literature/snapatac-legacy/SOURCE-ROLES.json",
+        "original_comparisons": [
+          "docs/literature/snapatac-legacy/ORIGINAL-DEMO.json",
+          "docs/literature/snapatac-legacy/ORIGINAL-CORTEX.json",
+          "docs/literature/snapatac-legacy/ORIGINAL-PAIRED.json",
+          "docs/literature/snapatac-legacy/LINKS-CONTROLS.json"
+        ],
+        "study_comparison": "docs/literature/snapatac-legacy/STUDY-COMPARISON.json",
+        "previous_source_review": {
+          "record": "docs/literature/p153-code-availability/SOURCE-ROLES.json",
+          "attribution": "reviewed frozen primary source"
+        }
       }
     },
     {
@@ -55467,15 +55477,25 @@
       "version_reported": "1.0.0",
       "analysis_role": "Single-cell accessibility visualization and association",
       "use_summary": "For the default comparison the authors used the legacy predictGenePeakPair function. In the uniform analysis they normalized expression with Seurat, binarized accessibility with Signac and fitted a logistic model across cells with accessibility as the response and expression as the predictor. The separately cataloged SnapATAC2 family has ID snapatac2.",
-      "implementation_scope_note": "The named package or workflow awaits a source-compatible implementation and direct comparison.",
+      "implementation_scope_note": "SnapATAC 1.0.0 fitted window-based links. The authors’ separate uniform analysis used preselected pairs and retained both signs of the Wald test. The 1,000-cell chromosome-22 validation matched 29,445 window-based and 97,305 explicit fits. The 7,821-cell historical input matrix remained unavailable. The K562 Xu default notebook retains singleton dimensions.",
       "matched_text": "SnapATAC",
       "evidence_paragraph_index": 11,
       "evidence_paragraph_sha256": "982b9594921e574708548f68ef487768de203287109f977eca113bae66c2e28f",
       "evidence_section": "Results / Benchmarking of scE2G models",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447104/ (section: Results / Benchmarking of scE2G models)",
       "source_role_qualification": {
-        "record": "docs/literature/p153-code-availability/SOURCE-ROLES.json",
-        "attribution": "reviewed frozen primary source"
+        "record": "docs/literature/snapatac-legacy/SOURCE-ROLES.json",
+        "original_comparisons": [
+          "docs/literature/snapatac-legacy/ORIGINAL-DEMO.json",
+          "docs/literature/snapatac-legacy/ORIGINAL-CORTEX.json",
+          "docs/literature/snapatac-legacy/ORIGINAL-PAIRED.json",
+          "docs/literature/snapatac-legacy/LINKS-CONTROLS.json"
+        ],
+        "study_comparison": "docs/literature/snapatac-legacy/STUDY-COMPARISON.json",
+        "previous_source_review": {
+          "record": "docs/literature/p153-code-availability/SOURCE-ROLES.json",
+          "attribution": "reviewed frozen primary source"
+        }
       }
     },
     {

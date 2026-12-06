@@ -1,3 +1,17 @@
+# Legacy SnapATAC accessibility and gene–peak associations
+
+250 papers · 572 named tools · 310 validated families (79 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 241 missing labels.
+
+Native Java binarizes accessibility matrices, filters cells and bins, computes Jaccard similarities and fits window-based or preselected gene–peak associations. Original SnapATAC 1.0.0 extracts stored matrices and computes diffusion coordinates, landmark projections, nearest neighbors, UMAP and window-based gene–peak fits.
+
+**Warnings and required actions**
+
+SKIP3 identifies absent input or R dependencies. Supply Rscript with SnapATAC 1.0.0 for original commands. For FAIL2, check cell IDs, genomic windows, retained peaks and model estimability before retrying in a new directory. The original model can fail on a singleton interval or undefined slope. The P153 uniform analysis used a distinct two-sided test.
+
+[Command and comparison results](../../literature/snapatac-legacy/WORKFLOW.md)
+
+---
+
 # GISTIC recurrent copy-number results
 
 250 papers · 572 named tools · 309 validated families (78 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 242 missing labels.

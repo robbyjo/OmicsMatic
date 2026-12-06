@@ -47262,19 +47262,46 @@
     "name": "SnapATAC",
     "pattern": "\\bSnapATAC\\b(?![\\s-]*2\\b)",
     "role": "Single-cell accessibility visualization and association",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The named package or workflow awaits a source-compatible implementation and direct comparison.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/SnapAtacCli.java",
+    "coverage_note": "Native Java binarizes accessibility matrices, filters cells and bins, computes Jaccard similarities and fits window-based or preselected gene–peak associations. Original SnapATAC 1.0.0 extracts stored matrices and computes diffusion coordinates, landmark projections, nearest neighbors, UMAP and window-based gene–peak fits.",
     "papers": [
       "P043",
       "P153"
     ],
     "paper_count": 2,
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The named package or workflow awaits a source-compatible implementation and direct comparison.",
-    "validation_note": "The named package or workflow awaits a source-compatible implementation and direct comparison.",
-    "source_role_qualification": "docs/literature/p153-code-availability/SOURCE-ROLES.json"
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/SnapAtacCli.java",
+    "implementation_scope": "Native Java binarizes accessibility matrices, filters cells and bins, computes Jaccard similarities and fits window-based or preselected gene–peak associations. Original SnapATAC 1.0.0 extracts stored matrices and computes diffusion coordinates, landmark projections, nearest neighbors, UMAP and window-based gene–peak fits.",
+    "validation_note": "SKIP3 identifies absent input or R dependencies. Supply Rscript with SnapATAC 1.0.0 for original commands. For FAIL2, check cell IDs, genomic windows, retained peaks and model estimability before retrying in a new directory. The original model can fail on a singleton interval or undefined slope. The P153 uniform analysis used a distinct two-sided test.",
+    "source_role_qualification": "docs/literature/snapatac-legacy/SOURCE-ROLES.json",
+    "public_commands": [
+      "snapatac binarize",
+      "snapatac jaccard",
+      "snapatac links",
+      "snapatac links-pairs",
+      "snapatac extract",
+      "snapatac diffusion",
+      "snapatac links-r"
+    ],
+    "native_commands": [
+      "snapatac binarize",
+      "snapatac jaccard",
+      "snapatac links",
+      "snapatac links-pairs"
+    ],
+    "upstream_commands": [
+      "snapatac extract",
+      "snapatac diffusion",
+      "snapatac links-r"
+    ],
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/snapatac-legacy/CATALOG-SCOPE.json",
+    "current_documentation": "docs/literature/snapatac-legacy/WORKFLOW.md",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "stare",
