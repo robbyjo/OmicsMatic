@@ -87,6 +87,18 @@ def complete_read_sets(files, samples, experiments, designs, pool):
     return candidates
 
 
+def bed_identities(files):
+    result = {}
+    for key, item in sorted(files.items()):
+        if item["extension"] != "bed":
+            continue
+        digest = item["unencrypted_checksum"]
+        if item["unencrypted_checksum_type"] != "SHA256" or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
+            raise ValueError(f"{key}: expected a public SHA-256 for the unencrypted original BED")
+        result[key] = {"bytes": item["filesize"], "unencrypted_sha256": digest}
+    return result
+
+
 def dataset(accession, pool):
     base = f"datasets/{accession}"
     metadata = fetch(base)
@@ -158,6 +170,7 @@ def dataset(accession, pool):
         "runs": len(runs),
         "files": len(files),
         "file_formats": formats,
+        "bed_files": bed_identities(files),
         "analyses": {
             k: {
                 "title": v["title"],

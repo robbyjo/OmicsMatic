@@ -31,6 +31,20 @@ For both assays in the **same cell line**, SW403 has the smallest total among th
 
 The paper describes both workflows as using default parameters. In the original 1.2.1 source for each workflow, `single_end` and `narrow_peak` both default to `false`. EGA lists the ChIP reads as single-end and the ATAC reads as paired-end. To reconstruct the ChIP analysis from these deposited reads, set `single_end=true` in the ChIP parameters file and supply the input-DNA control. For ATAC, supply both FASTQ mates. The release default selects broad peaks for both workflows. A historical command line or matching original BED metadata would establish whether the authors changed the peak mode. [ChIP 1.2.1 configuration](https://github.com/nf-core/chipseq/blob/0f487ed76dc947793ab48527d8d3025f5f3060a5/nextflow.config) · [ATAC 1.2.1 configuration](https://github.com/nf-core/atacseq/blob/1b3a832db5a53c92c2c89a4d6d79455e860461ad/nextflow.config)
 
+## Compare authorized genome-wide BED files
+
+Once the original BEDs and their file-to-design mapping are available, create a tab-separated file with the header below. Each row pairs one decrypted original EGA file with its reconstructed output. Obtain the cell line, target and original assembly from the authorized metadata. Use the assembly actually used by the reconstruction in the second assembly column. ChIP targets use the published protein or mark name, such as `CTCF`. Use `ATAC` for accessibility. Paths may be absolute or relative to the mapping file.
+
+```text
+ega_accession	cell_line	target	original_assembly	reconstructed_assembly	original_bed	reconstructed_bed
+```
+
+```sh
+python tools/literature/nfcore_p169/compare_released_peaks.py --pairs approved-pairs.tsv --out comparison.json
+```
+
+For a whole-study comparison add `--require-all`, which checks that all 44 EGA BED accessions are present. For a selected cell line omit that flag; the report gives both the comparison count and the release count. The command verifies each original against EGA's public unencrypted SHA-256. It compares complete peak records with duplicate multiplicity, exact coordinates, and the number of common covered bases under BED's zero-based, half-open convention. File ordering and byte identity are recorded separately from record equality. **FAIL2** retains a comparison report when the complete peak records differ. **SKIP3** identifies a missing or inaccessible local file. Store the resulting study-specific report according to the EGA access agreement. [Comparator](../../../tools/literature/nfcore_p169/compare_released_peaks.py) · [Controls with released yeast broad peaks](../../../tools/literature/nfcore_p169/test_compare_released_peaks.py)
+
 ## Restore the three public publisher supplements
 
 The archive contains the supplementary methods and figures, supplementary tables and Source Data Fig. 3. All 6,313,145 bytes passed generation-specific readback and SHA-256 verification. With access to the project reference bucket, run these commands in a new directory. The lock also provides the versioned PMC source URLs and expected SHA-256 values. [Source lock](PUBLIC-REFERENCE-LOCK.json) · [Generations and full readback](PUBLIC-REFERENCE-GCS.json)
