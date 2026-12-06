@@ -1,9 +1,9 @@
 {
   "status": "PASS",
-  "jar_sha256": "413a8f601310ef9ef60459fa82080e805241f29f6046857d289f209a08c65fc5",
-  "jar_bytes": 250774777,
+  "jar_sha256": "eaa11cbb8c31f98d832e0e7ce800b4698964d7f5df739a386f136bebdd4ec6b8",
+  "jar_bytes": 250774907,
   "local_tests": {
-    "org.jlinalg.cli.WarpExomeCliTest": 4,
+    "org.jlinalg.cli.WarpExomeCliTest": 5,
     "org.jlinalg.cli.WarpExomeNativeTest": 6
   },
   "packaged_cases": {
@@ -49,13 +49,13 @@
     "3.0.4.zip": "ff732d1e9bf5ed038f5b21c99dcaf1152942c456b7980bfc301fc3135c470e4f",
     "3.0.0/check-contamination.wdl": "e3ba2caf7f3f7b28739c24b1dc5c3a17c9c8e98bdf9fbf4ef113ea2a3b87b449",
     "3.0.0/contamination-resources.wdl": "3facad3f9993d1978775e8222c3337088567d8994b11766c04b5da24a6a799cc",
-    "3.0.0/contracts.json": "a676f9262980e0ff1f2e16e6a361740d3e418917ef947d2e1dfd688dfedef75b",
+    "3.0.0/contracts.json": "431356a67cda1205a0b1c3dee87a32cf4059e13d081192410e574d949f5b985d",
     "3.0.0/haplotype-caller.wdl": "bbff5c3dd31dc6500d91e5b7f84ca289c867475fba35854d9799bf276500f454",
     "3.0.0/merge-vcfs.wdl": "5b8a964f34d5328b0f267c65c8789b8d60c2ef58517745355c357270a4dd42cf",
     "3.0.0/scatter.wdl": "3ba4d674952a614a880bdc5aa861639e18bee5fff1b59a2e18925be53364f7a6",
     "3.0.4/check-contamination.wdl": "e3ba2caf7f3f7b28739c24b1dc5c3a17c9c8e98bdf9fbf4ef113ea2a3b87b449",
     "3.0.4/contamination-resources.wdl": "3facad3f9993d1978775e8222c3337088567d8994b11766c04b5da24a6a799cc",
-    "3.0.4/contracts.json": "1a2972264a3681e8d3fac8a3a3f65c2487c5c84a731437667939cfe0a85c8837",
+    "3.0.4/contracts.json": "ec87f17ce005da5ab5ef43ef75e291af86217e28a01ade888a4c764dba73918c",
     "3.0.4/haplotype-caller.wdl": "bbff5c3dd31dc6500d91e5b7f84ca289c867475fba35854d9799bf276500f454",
     "3.0.4/merge-vcfs.wdl": "5b8a964f34d5328b0f267c65c8789b8d60c2ef58517745355c357270a4dd42cf",
     "3.0.4/scatter.wdl": "3ba4d674952a614a880bdc5aa861639e18bee5fff1b59a2e18925be53364f7a6"
@@ -74,7 +74,10 @@
     "org/jlinalg/cli/WarpExomeOriginal.class": "cd32b97560115aac3bff43a1d18d171e19ba41e32c0ad0776cc031b1fb9ecf5f",
     "org/jlinalg/cli/WarpExomeSource.class": "dd70a48ed70b8c9dd001899d0039b9164210386aaaaf8c967c94f2d8b7848b8f"
   },
-  "source_commit": "68d72af3bb5cd1ed8372df8a16e9f3dcde967aed",
+  "gradle_version": "9.7.1",
+  "qualified_package_command": "py -3 tools/literature/warp_exome/qualify_package.py --jar <gradle-output>/cli/omicsmatic-0.4.1.jar --java <jdk21-java> --out <new-directory>",
+  "source_build_command": "gradlew --offline test --tests org.jlinalg.cli.WarpExome*Test executableJar",
+  "source_commit": "907836ba8830dba389a749fac3c45e7814bf8fc8",
   "source_sha256": {
     "docs/literature/warp-exome/NATIVE.md": "71531b6df884df8f384498d9aae41199dee1844508bfa7fa855f9e717b38a9ad",
     "docs/literature/warp-exome/SOURCES.json": "1dab9974e5213dd7b1352f4e5543a6fbb475a7a6b24f88f7d36dfd0b322b89aa",
@@ -89,24 +92,35 @@
     "src/main/resources/org/jlinalg/omics/warp-exome/3.0.0.zip": "8986d7c9cffbe360cc877e4656ddd82ab1e590f3d9ecb9dafd2e79905b949c3b",
     "src/main/resources/org/jlinalg/omics/warp-exome/3.0.0/check-contamination.wdl": "e3ba2caf7f3f7b28739c24b1dc5c3a17c9c8e98bdf9fbf4ef113ea2a3b87b449",
     "src/main/resources/org/jlinalg/omics/warp-exome/3.0.0/contamination-resources.wdl": "3facad3f9993d1978775e8222c3337088567d8994b11766c04b5da24a6a799cc",
-    "src/main/resources/org/jlinalg/omics/warp-exome/3.0.0/contracts.json": "a676f9262980e0ff1f2e16e6a361740d3e418917ef947d2e1dfd688dfedef75b",
+    "src/main/resources/org/jlinalg/omics/warp-exome/3.0.0/contracts.json": "431356a67cda1205a0b1c3dee87a32cf4059e13d081192410e574d949f5b985d",
     "src/main/resources/org/jlinalg/omics/warp-exome/3.0.0/haplotype-caller.wdl": "bbff5c3dd31dc6500d91e5b7f84ca289c867475fba35854d9799bf276500f454",
     "src/main/resources/org/jlinalg/omics/warp-exome/3.0.0/merge-vcfs.wdl": "5b8a964f34d5328b0f267c65c8789b8d60c2ef58517745355c357270a4dd42cf",
     "src/main/resources/org/jlinalg/omics/warp-exome/3.0.0/scatter.wdl": "3ba4d674952a614a880bdc5aa861639e18bee5fff1b59a2e18925be53364f7a6",
     "src/main/resources/org/jlinalg/omics/warp-exome/3.0.4.zip": "ff732d1e9bf5ed038f5b21c99dcaf1152942c456b7980bfc301fc3135c470e4f",
     "src/main/resources/org/jlinalg/omics/warp-exome/3.0.4/check-contamination.wdl": "e3ba2caf7f3f7b28739c24b1dc5c3a17c9c8e98bdf9fbf4ef113ea2a3b87b449",
     "src/main/resources/org/jlinalg/omics/warp-exome/3.0.4/contamination-resources.wdl": "3facad3f9993d1978775e8222c3337088567d8994b11766c04b5da24a6a799cc",
-    "src/main/resources/org/jlinalg/omics/warp-exome/3.0.4/contracts.json": "1a2972264a3681e8d3fac8a3a3f65c2487c5c84a731437667939cfe0a85c8837",
+    "src/main/resources/org/jlinalg/omics/warp-exome/3.0.4/contracts.json": "ec87f17ce005da5ab5ef43ef75e291af86217e28a01ade888a4c764dba73918c",
     "src/main/resources/org/jlinalg/omics/warp-exome/3.0.4/haplotype-caller.wdl": "bbff5c3dd31dc6500d91e5b7f84ca289c867475fba35854d9799bf276500f454",
     "src/main/resources/org/jlinalg/omics/warp-exome/3.0.4/merge-vcfs.wdl": "5b8a964f34d5328b0f267c65c8789b8d60c2ef58517745355c357270a4dd42cf",
     "src/main/resources/org/jlinalg/omics/warp-exome/3.0.4/scatter.wdl": "3ba4d674952a614a880bdc5aa861639e18bee5fff1b59a2e18925be53364f7a6",
-    "src/test/java/org/jlinalg/cli/WarpExomeCliTest.java": "de8795312493c18af5401ecb23ad537afc48e5e13ba85c809b104fdd67b476cd",
+    "src/test/java/org/jlinalg/cli/WarpExomeCliTest.java": "faaf1cc54f4f6bb6f287862647f7a81c2d0d72938daa33084ba4321cc7b0252f",
     "src/test/java/org/jlinalg/cli/WarpExomeNativeTest.java": "8f248f2a925a93fb1320e8c249956af06190d693834ab8f543b2a7ae75d0d1cb",
     "tools/literature/warp_exome/bundle_source.py": "ca0298aaf69f5a1e3a6cace93d2cb106296beec5b37999221820fc4aba076ecb",
-    "tools/literature/warp_exome/entry_contracts.py": "f9920641a8f1ae8702c0e61d34219246882e27791c2aec4ab74ea43bf7292738",
+    "tools/literature/warp_exome/entry_contracts.py": "5b393ff0abefcb616d575c01026f3bfa03e54526d1379f7e5142b684129071f1",
     "tools/literature/warp_exome/qualify_package.py": "fab16885387b5eea3ebe2a260eaf7e3fed3f39020cf881a2be1097e91e6e5e03"
   },
-  "gradle_version": "9.7.1",
-  "source_build_command": "gradlew --offline test --tests org.jlinalg.cli.WarpExome*Test executableJar",
-  "qualified_package_command": "py -3 tools/literature/warp_exome/qualify_package.py --jar <gradle-output>/cli/omicsmatic-0.4.1.jar --java <jdk21-java> --out <new-directory>"
+  "previous_package": {
+    "jar_sha256": "413a8f601310ef9ef60459fa82080e805241f29f6046857d289f209a08c65fc5",
+    "jar_bytes": 250774777,
+    "source_commit": "68d72af3bb5cd1ed8372df8a16e9f3dcde967aed",
+    "qualification_commit": "16eb268e758a7a7e20aa9074efa32204fdc08c08",
+    "study_task_commit": "51e7131d6f4613651b2e1697e621e86fbadb6b1d",
+    "changed_feature_jar_resources": [
+      "3.0.0/contracts.json",
+      "3.0.4/contracts.json"
+    ],
+    "unchanged_scientific_class_files": 12,
+    "unchanged_release_source_zips": 2,
+    "unchanged_original_task_wrappers": 10
+  }
 }
