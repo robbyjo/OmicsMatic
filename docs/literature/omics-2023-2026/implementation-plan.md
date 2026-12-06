@@ -1,3 +1,17 @@
+# pycisTopic accessibility models and consensus peaks
+
+250 papers · 571 named tools · 300 validated families (71 native, 229 upstream) · 2,964 of 2,964 uses reviewed · 250 missing labels.
+
+Fit candidate topic counts to a named sparse accessibility matrix with original pycisTopic 2.0a0 using MALLET or Ray/lda, inspect four model-selection statistics and export region and cell weights. Use native Java for Otsu, Yen, Li or top-rank binarization, or run original pycisTopic binarization and consensus peak calling with supplied peaks and genome references.
+
+**Warnings and required actions**
+
+Supply matching peak coordinates, barcodes and model parameters. Install the documented Python runtime for original operations and MALLET for its backend. P008's historical full-cohort weights and P094's historical metacell fit inputs and weights are unavailable.
+
+[Command and comparison results](../../literature/pycistopic/WORKFLOW.md)
+
+---
+
 # CellProfiler image analysis and native intensity measurements
 
 250 papers · 571 named tools · 299 validated families (71 native, 228 upstream) · 2,964 of 2,964 uses reviewed · 251 missing labels.
@@ -2569,7 +2583,7 @@ Prioritize repeated workflows, scientific input contracts, real upstream validat
 | PredictDB | 2 | upstream-adapter-validated | Original PredictDB v7 nested-CV elastic-net training, TSS-centered windows, covariance and selected SQLite export. Native Java model selection applies ancestry-wide BH or deposited q values to original PredictDB performance tables. |
 | PRS-CSx | 2 | upstream-adapter-validated | Pinned upstream cross-population posterior estimation with ancestry-specific weights, native genotype scoring and standardized linear score combination. |
 | pyBigWig | 2 | native-subset-validated | Native indexed BigWig means with raw and zoom access, full-width sliding windows and unstranded LaDDR v1.0.0 depth-scaled coverage. |
-| pycisTopic | 2 | missing | Full pycisTopic orchestration, topic selection, consensus peaks and cell-state handling remain missing. |
+| pycisTopic | 2 | upstream-adapter-validated | Fit candidate topic counts to a named sparse accessibility matrix with original pycisTopic 2.0a0 using MALLET or Ray/lda, inspect four model-selection statistics and export region and cell weights. Use native Java for Otsu, Yen, Li or top-rank binarization, or run original pycisTopic binarization and consensus peak calling with supplied peaks and genome references. |
 | RCTD | 2 | upstream-adapter-validated | Original spacexr 2.2.1 full-mode spatial cell-type weights and doublet-mode fitting, including classification, rejection and filtering. Accepts original RDS objects or labeled raw counts in TSV and Matrix Market formats. |
 | rMATS | 2 | upstream-adapter-validated | Original rMATS-Turbo 4.1.2 BAM counting and independent-group fits for five alternative-splicing event types, with native Java selection for JC and JCEC result sets. |
 | RSeQC | 2 | native-subset-validated | Native RNA alignment counts, library strandness inference and read-distribution QC independently compared with RSeQC 3.0.1 and 4.0.0. |

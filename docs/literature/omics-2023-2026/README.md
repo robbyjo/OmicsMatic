@@ -1,3 +1,17 @@
+# pycisTopic accessibility models and consensus peaks
+
+250 papers · 571 named tools · 300 validated families (71 native, 229 upstream) · 2,964 of 2,964 uses reviewed · 250 missing labels.
+
+Fit candidate topic counts to a named sparse accessibility matrix with original pycisTopic 2.0a0 using MALLET or Ray/lda, inspect four model-selection statistics and export region and cell weights. Use native Java for Otsu, Yen, Li or top-rank binarization, or run original pycisTopic binarization and consensus peak calling with supplied peaks and genome references.
+
+**Warnings and required actions**
+
+Supply matching peak coordinates, barcodes and model parameters. Install the documented Python runtime for original operations and MALLET for its backend. P008's historical full-cohort weights and P094's historical metacell fit inputs and weights are unavailable.
+
+[Command and comparison results](../../literature/pycistopic/WORKFLOW.md)
+
+---
+
 # CellProfiler image analysis and native intensity measurements
 
 250 papers · 571 named tools · 299 validated families (71 native, 228 upstream) · 2,964 of 2,964 uses reviewed · 251 missing labels.

@@ -1,0 +1,104 @@
+{
+  "verified_frozen_articles": 250,
+  "search_pattern": "py[\\s_-]*cis[\\s_-]*topic",
+  "literal_full_document_and_body_matches": {
+    "P008": [
+      89
+    ],
+    "P094": [
+      36
+    ]
+  },
+  "roles": {
+    "pycistopic": {
+      "P008": {
+        "pmcid": "PMC12893920",
+        "doi": "10.1038/s41586-025-09875-2",
+        "xml_sha256": "792ff0b362991b7300468688b3d8e83c611b8c0848de179549300764e829fd0a",
+        "primary": {
+          "paragraph_index": 89,
+          "paragraph_sha256": "685a26e0c55eabc0cf8d6338cb734c1c60a118959533dc71b3308c71e590b2cc",
+          "section": "Methods / Analysis of scATAC–seq data / Integrative analysis of scRNA-seq and scATAC–seq data"
+        },
+        "version_reported_near_name": null,
+        "use_summary": "The authors pooled ATAC fragments by cell type, called pseudobulk MACS2 peaks in the pycisTopic workflow, constructed consensus peaks and fitted LDA models to accessibility. They evaluated the models, binarized region probabilities and combined the selected regions with differential accessibility results for motif analysis.",
+        "paper_specific_coverage": "The two released tissue notebooks give candidate and selected topic counts and filtering settings. Detailed validation is retained on the authorized host. Historical full-cohort model weights were unavailable.",
+        "historical_model_weights_available": false,
+        "code_revision": "6bf543f82433b792940b17acbe06b6acccdcf187",
+        "code_url": "https://github.com/ventolab/Human-ReproductiveTract-Development-Atlas/tree/6bf543f82433b792940b17acbe06b6acccdcf187",
+        "archive_accession": "E-MTAB-15479",
+        "notebook_candidate_counts": [
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22,
+          24,
+          26,
+          28,
+          30,
+          32,
+          34,
+          36,
+          38,
+          40,
+          42,
+          44,
+          46,
+          48,
+          50
+        ],
+        "notebook_selected_topic_counts": {
+          "epithelium": 18,
+          "mesenchyme": 24
+        },
+        "notebook_region_method": "Otsu",
+        "notebook_cell_method": "Li",
+        "notebook_cell_bins": 100,
+        "historical_whole_cohort_replayed": false
+      },
+      "P094": {
+        "pmcid": "PMC13649600",
+        "doi": "10.1038/s41588-026-02748-y",
+        "xml_sha256": "ebd1e6a9559b288607109df25a9ef952fa78b93f938a81cb3f954c7678a8af35",
+        "primary": {
+          "paragraph_index": 36,
+          "paragraph_sha256": "675a8af666d1a78db1e76333c052aa2ad316fa17f8978b8d9c332f4f628d71f6",
+          "section": "Methods / SCENIC+"
+        },
+        "version_reported_near_name": "2.0a0",
+        "use_summary": "The authors fitted pycisTopic 2.0a0 models to facial-development ATAC metacells, binarized and annotated the topics by cell type, and used differential accessibility to identify candidate enhancers for SCENIC+.",
+        "paper_specific_coverage": "The article identifies version 2.0a0. The linked code and data records did not provide the original ordered metacell matrix, fitted topic weights, selected topic count or binarized memberships.",
+        "historical_model_weights_available": false,
+        "code_doi": "10.5281/zenodo.21825224",
+        "code_release": "v1.0.1",
+        "code_revision": "ea1a5fcc81495d889c3d4252f62d658ce53df0b2",
+        "code_url": "https://github.com/AlekErickson/human_face_development/tree/ea1a5fcc81495d889c3d4252f62d658ce53df0b2",
+        "data_doi": "10.5061/dryad.7m0cfxq8t",
+        "dryad_version_id": 443767,
+        "dryad_file_id": 4779127,
+        "code_inventory_files_verified": 110,
+        "public_archive_scope": "Sample-level feature matrices and fragments",
+        "historical_topic_fit_replayed": false,
+        "runtime_status": "SKIPPED_MISSING_ORIGINAL_INPUTS"
+      }
+    }
+  },
+  "qualified_jar_sha256": "38aed6e63bb634715e299f24a36116c82f8c1e5a1c924bf6f9aa8fadbeace306",
+  "public_qualification_receipts_sha256": {
+    "BUILD.json": "4d53f4062b520863c73507ff951df91cfa5630e92f28b75df33fa83dc80c0876",
+    "RUNTIME.json": "45e851b2eb4d424614628610b38b19d937a184f37da0b54e808dc5345a12b91d",
+    "ORIGINAL-FITTING.json": "217905c3208b6e4c1bc5ff98e8131a261aa8add1244086800e435021925593ba",
+    "ORIGINAL-BINARIZATION.json": "66f7fa3da121c0d2653533ab572cb5240b2ee5a66422f84a6d7ccc04845bc9b6",
+    "ORIGINAL-UPSTREAM-BINARIZATION.json": "01e20e45ddbd726cab62e56f95b63d22840ae94090de3fbb646707fd9ea29f92",
+    "ORIGINAL-CONSENSUS.json": "517a6c3ca7384e8367f4400fb54abd26882d25e7edeeb95fe5870ec93129759f",
+    "P008-REFERENCE-GCS.json": "d056dc2ed330619980c05c46220517f62e83c6f73889345ad73037df78200364",
+    "P008-REFERENCE-LOCK.json": "4071a6312c0e2379360c6911ab34832db867c9f980ee07bdc6c426ef826c05ed"
+  }
+}

@@ -1,3 +1,17 @@
+# pycisTopic accessibility models and consensus peaks
+
+250 papers · 571 named tools · 300 validated families (71 native, 229 upstream) · 2,964 of 2,964 uses reviewed · 250 missing labels.
+
+Fit candidate topic counts to a named sparse accessibility matrix with original pycisTopic 2.0a0 using MALLET or Ray/lda, inspect four model-selection statistics and export region and cell weights. Use native Java for Otsu, Yen, Li or top-rank binarization, or run original pycisTopic binarization and consensus peak calling with supplied peaks and genome references.
+
+**Warnings and required actions**
+
+Supply matching peak coordinates, barcodes and model parameters. Install the documented Python runtime for original operations and MALLET for its backend. P008's historical full-cohort weights and P094's historical metacell fit inputs and weights are unavailable.
+
+[Command and comparison results](../../literature/pycistopic/WORKFLOW.md)
+
+---
+
 # CellProfiler image analysis and native intensity measurements
 
 250 papers · 571 named tools · 299 validated families (71 native, 228 upstream) · 2,964 of 2,964 uses reviewed · 251 missing labels.
@@ -2438,7 +2452,7 @@ Nature · 2025-12-17 · [DOI](https://doi.org/10.1038/s41586-025-09875-2) · [Pr
 | Milo | Constructed Milo neighbourhoods on per-species Harmony embeddings for a human-mouse genital-tubercle comparison; separately used neighbourhood differential abundance and neighbourhood-associated expression analysis for organoid perturbations. | Methods / Analysis of scRNA-seq data / Human–mouse comparison of external genitalia |
 | Nextflow | Wrapped per-library scRNA-seq preprocessing in a two-process Nextflow pipeline and per-sample scATAC-seq analyses in another Nextflow script for parallelization and reproducibility. A separate ISS pipeline performs projection/stitching, optical-flow registration, CellPose segmentation and PoSTcode decoding into expression matrices. | Methods / Analysis of ISS data / Preprocessing |
 | pycisTarget | Searched transcription-factor motifs in the union of differential-accessibility regions and binarized topic regions. | Methods / Analysis of scATAC–seq data / Integrative analysis of scRNA-seq and scATAC–seq data |
-| pycisTopic | Generated cell-type pseudobulk MACS2/consensus ATAC peaks, fit LDA topic models, selected models by pycisTopic metrics and obtained regions for motif analysis. | Methods / Analysis of scATAC–seq data / Integrative analysis of scRNA-seq and scATAC–seq data |
+| pycisTopic | The authors pooled ATAC fragments by cell type, called pseudobulk MACS2 peaks in the pycisTopic workflow, constructed consensus peaks and fitted LDA models to accessibility. They evaluated the models, binarized region probabilities and combined the selected regions with differential accessibility results for motif analysis. | Methods / Analysis of scATAC–seq data / Integrative analysis of scRNA-seq and scATAC–seq data |
 | Scanpy | Scored a 15-gene fetal fallopian-tube signature in adult Visium epithelial spots using score_genes, then tested rostrocaudal trends separately. | Methods / Analysis of 10x Visium data / Scoring of the fetal fallopian tube decreasing signature in adult data |
 | SCENIC+ | Inferred enhancer-driven gene regulatory networks from unpaired RNA/ATAC using SCENIC+ same-label random-cell pseudo-multiome metacells, GBM/correlation region-gene and TF-gene inference within 150 kb. | Methods / Analysis of scATAC–seq data / Integrative analysis of scRNA-seq and scATAC–seq data |
 | Scrublet | Called doublets per library using Scrublet with a cited two-step diffusion procedure; the source reports a greater-than-40-percent Scrublet-score filter alongside gene and mitochondrial QC. | Methods / Analysis of scRNA-seq data / Per-library analyses |
@@ -4383,7 +4397,7 @@ Nature Genetics · 2026-09-24 · [DOI](https://doi.org/10.1038/s41588-026-02748-
 | IRanges | Used IRangesv2.40.0 with GenomicRanges overlap functions for regulatory-interval comparisons after lifting datasets to hg38. | Methods / Downstream multi-omic analysis and visualizations |
 | Leiden | Clustered Harmony-corrected RNA neighborhoods and separately clustered graph embeddings for spatial-code analysis. | Methods / Spatial codes analysis |
 | Palantir | Used Palantir to obtain a multiscale diffusion space after PCA of the count-matrix subset containing1,500 highly variable genes, then generated an embedding from that space. The described principal trees and cell pseudotime were fitted downstream with scFates. | Methods / Developmental trajectory inference from scRNA-seq data |
-| pycisTopic | pycisTopic modeled accessible chromatin in facial-development metacells and identified candidate enhancers. The authors binarized topics, annotated them by cell type and used the accessibility results in their SCENIC+ analysis. | Methods / SCENIC+ |
+| pycisTopic | The authors fitted pycisTopic 2.0a0 models to facial-development ATAC metacells, binarized and annotated the topics by cell type, and used differential accessibility to identify candidate enhancers for SCENIC+. | Methods / SCENIC+ |
 | rtracklayer | Converted regulatory and association coordinates to hg38 with liftOver. The authors’ White facial GWAS notebook retains one-result SNPs and left-joins by rsID. | Methods / Downstream multi-omic analysis and visualizations |
 | SAW | Processed Stereo-seq reads with the SAW pipeline for mapping, expression counting and cell segmentation. Stereopy conversion to h5ad, CellTypist label transfer and COMMOT communication inference were performed as subsequent, distinct stages. | Methods / Visium and Stereo-seq sample preparation and data analysis |
 | Scanpy | Used Scanpy 1.9.3 for main embryo RNA preprocessing/graphs, separate raw/denoised spatial branches and PCA embeddings with a Stereo-seq PC1 exclusion. A distinct SCENIC+ metacell RNA branch used Scanpy 1.8.2 normalize_total/log1p/scale. | Methods / Processing of scRNA-seq |

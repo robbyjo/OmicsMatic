@@ -1842,9 +1842,15 @@
       "doi": "10.1038/s41586-025-09875-2",
       "tool_id": "pycistopic",
       "evidence_paragraph_sha256": "685a26e0c55eabc0cf8d6338cb734c1c60a118959533dc71b3308c71e590b2cc",
-      "use_summary": "Generated cell-type pseudobulk MACS2/consensus ATAC peaks, fit LDA topic models, selected models by pycisTopic metrics and obtained regions for motif analysis.",
-      "implementation_scope_note": "The full pseudobulk, consensus, LDA and binarization pipeline remains missing.",
-      "usage_context": "workflow-orchestration"
+      "use_summary": "The authors pooled ATAC fragments by cell type, called pseudobulk MACS2 peaks in the pycisTopic workflow, constructed consensus peaks and fitted LDA models to accessibility. They evaluated the models, binarized region probabilities and combined the selected regions with differential accessibility results for motif analysis.",
+      "implementation_scope_note": "The two released tissue notebooks give candidate and selected topic counts and filtering settings. Detailed validation is retained on the authorized host. Historical full-cohort model weights were unavailable.",
+      "usage_context": "workflow-orchestration",
+      "source_role_qualification": {
+        "record": "docs/literature/pycistopic/SOURCE-ROLES.json",
+        "attribution": "individually reviewed primary study"
+      },
+      "historical_model_weights_available": false,
+      "current_implementation_qualification": "docs/literature/pycistopic/SOURCE-ROLES.json"
     },
     {
       "pmcid": "PMC12893920",
@@ -54820,17 +54826,19 @@
       "tool_id": "pycistopic",
       "version_reported": "2.0a0",
       "analysis_role": "Chromatin accessibility topic modeling",
-      "use_summary": "pycisTopic modeled accessible chromatin in facial-development metacells and identified candidate enhancers. The authors binarized topics, annotated them by cell type and used the accessibility results in their SCENIC+ analysis.",
-      "implementation_scope_note": "Full pycisTopic orchestration, topic selection, consensus peaks and cell-state handling remain missing.",
+      "use_summary": "The authors fitted pycisTopic 2.0a0 models to facial-development ATAC metacells, binarized and annotated the topics by cell type, and used differential accessibility to identify candidate enhancers for SCENIC+.",
+      "implementation_scope_note": "The article identifies version 2.0a0. The linked code and data records did not provide the original ordered metacell matrix, fitted topic weights, selected topic count or binarized memberships.",
       "matched_text": "pycistopic",
       "evidence_paragraph_index": 36,
       "evidence_paragraph_sha256": "675a8af666d1a78db1e76333c052aa2ad316fa17f8978b8d9c332f4f628d71f6",
       "evidence_section": "Methods / SCENIC+",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649600/ (section: Methods / SCENIC+)",
       "source_role_qualification": {
-        "record": "docs/literature/omics-study-roles/SOURCE-ROLES.json",
+        "record": "docs/literature/pycistopic/SOURCE-ROLES.json",
         "attribution": "individually reviewed primary study"
-      }
+      },
+      "historical_model_weights_available": false,
+      "current_implementation_qualification": "docs/literature/pycistopic/SOURCE-ROLES.json"
     },
     {
       "pmcid": "PMC10703678",

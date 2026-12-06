@@ -35809,21 +35809,36 @@
     "name": "pycisTopic",
     "pattern": "(?<![A-Za-z0-9_])(?:pycistopic)(?![A-Za-z0-9_])",
     "role": "Single-cell ATAC pseudobulk peaks and latent-Dirichlet-allocation topic modelling",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "Full pycisTopic orchestration, topic selection, consensus peaks and cell-state handling remain missing.",
+    "current_coverage": "upstream-adapter-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/PyCisTopicCli.java",
+    "coverage_note": "Fit candidate topic counts to a named sparse accessibility matrix with original pycisTopic 2.0a0 using MALLET or Ray/lda, inspect four model-selection statistics and export region and cell weights. Use native Java for Otsu, Yen, Li or top-rank binarization, or run original pycisTopic binarization and consensus peak calling with supplied peaks and genome references.",
     "paper_count": 2,
     "papers": [
       "P008",
       "P094"
     ],
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "Full pycisTopic orchestration, topic selection, consensus peaks and cell-state handling remain missing.",
-    "validation_note": "Existing overlap/adapters require paper-specific option checks; missing integrations remain pending.",
+    "implementation_status": "upstream-adapter-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/PyCisTopicCli.java",
+    "implementation_scope": "Fit candidate topic counts to a named sparse accessibility matrix with original pycisTopic 2.0a0 using MALLET or Ray/lda, inspect four model-selection statistics and export region and cell weights. Use native Java for Otsu, Yen, Li or top-rank binarization, or run original pycisTopic binarization and consensus peak calling with supplied peaks and genome references.",
+    "validation_note": "Supply matching peak coordinates, barcodes and model parameters. Install the documented Python runtime for original operations and MALLET for its backend. P008's historical full-cohort weights and P094's historical metacell fit inputs and weights are unavailable.",
     "additional_source_role_records": [
       "docs/literature/omics-study-roles/SOURCE-ROLES.json"
-    ]
+    ],
+    "source_role_qualification": "docs/literature/pycistopic/SOURCE-ROLES.json",
+    "current_documentation": "docs/literature/pycistopic/WORKFLOW.md",
+    "current_qualification": "docs/literature/pycistopic/ORIGINAL-FITTING.json",
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "public_commands": [
+      "pycistopic fit",
+      "pycistopic binarize",
+      "pycistopic binarize-upstream",
+      "pycistopic consensus"
+    ],
+    "native_binarization_source": "src/main/java/org/jlinalg/singlecell/TopicBinarization.java",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 0,
+    "new_upstream_family_credit": 1
   },
   {
     "id": "souporcell",

@@ -51,3 +51,9 @@ The native Java command supports Otsu, Yen, Li and top-N selection. Specificity 
 - For P008, the notebooks report group-specific pseudobulk peaks, MALLET model choices, and two tissue-specific analyses. The sampled donor composition determines the peaks and topics. For P094, the authors modeled accessibility in metacells and used cell-type annotation in downstream differential analysis. Record whether a new comparison uses the authors' original model, the same cell selection or a donor-specific reconstruction. [P008](https://doi.org/10.1038/s41586-025-09875-2) · [P094](https://doi.org/10.1038/s41588-026-02748-y)
 
 The upstream software is provided by VIB. Its citation is Bravo González-Blas et al., *SCENIC+: single-cell multiomic inference of enhancers and gene regulatory networks*. [Publication](https://doi.org/10.1038/s41592-023-01938-4)
+
+## Study evidence
+
+P008's notebooks describe separate epithelial and mesenchymal accessibility analyses. They select 18 and 24 topics respectively and use Otsu on regions and Li on cells. The published instructions allow a donor-specific reconstruction from the study archive. Matching the original full-cohort model also requires its sampled cell identities or saved model. Detailed study-run records are retained on the authorized analysis host. [Study methods](STUDY-METHODS.md) · [Peak preparation and reference restoration](P008-PEAK-PREPARATION.md)
+
+P094's public source describes 12 sample archives with raw multiome matrices and fragments. Reproducing its pycisTopic output requires the original metacell membership and topic probabilities or a documented reconstruction from the original donor data. Its separate Signac-linked enhancer table has a different provenance. [Published paper](https://doi.org/10.1038/s41588-026-02748-y) · [Study methods](STUDY-METHODS.md)
