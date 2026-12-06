@@ -164,6 +164,8 @@ public final class JLinAlgCli {
                 return MsigdbrCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("ancibd"))
                 return AncIbdCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+            if (arguments.length > 0 && arguments[0].equals("gistic"))
+                return GisticCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("plotsr"))
                 return PlotsrCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("kin"))
@@ -1030,6 +1032,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar ancibd --help
               java -jar omicsmatic-<version>.jar schicluster --help
               java -jar omicsmatic-<version>.jar cellprofiler --help
+              java -jar omicsmatic-<version>.jar gistic --help
               java -jar omicsmatic-<version>.jar plotsr --help
               java -jar omicsmatic-<version>.jar kin --help
               java -jar omicsmatic-<version>.jar fgbio --help
