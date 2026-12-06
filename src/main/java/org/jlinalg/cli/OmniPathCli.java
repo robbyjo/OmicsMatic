@@ -81,7 +81,11 @@ final class OmniPathCli {
                     Files.delete(work);
                 }
             });
-            if (exit[0] == 0) out.println("Wrote OmniPath results to " + opts.get("out"));
+            if (exit[0] == 0) {
+                out.println("Wrote OmniPath results to " + opts.get("out"));
+                Path warnings = Path.of(opts.get("out"),"WARNINGS.md");
+                if (Files.isRegularFile(warnings)) err.print(Files.readString(warnings));
+            }
             return exit[0];
         } catch (Exception failure) {
             err.println("FAIL2. " + failure.getMessage() + ". See omnipath --help.");
@@ -152,6 +156,36 @@ final class OmniPathCli {
             while (table.next() != null) n++;
             if (n == 0) throw new IOException("Original OmniPath returned an empty intercell network; check the snapshots");
             manifest.put("intercell_rows",n);
+        }
+        reportDirections(Path.of(opts.get("interactions")),work,manifest);
+    }
+
+    static void reportDirections(Path input, Path work, Map<String,Object> manifest) throws IOException {
+        long directed = 0, undirected = 0, unknown = 0;
+        try (var table = new OmniPathTable(input)) {
+            int column = table.column("is_directed");
+            String[] row;
+            while ((row = table.next()) != null) {
+                String value = row[column].strip().toLowerCase(Locale.ROOT);
+                switch (value) {
+                    case "true", "1" -> directed++;
+                    case "false", "0" -> undirected++;
+                    default -> unknown++;
+                }
+            }
+        }
+        manifest.put("directed_input_rows",directed);
+        manifest.put("undirected_input_rows",undirected);
+        manifest.put("unclassified_direction_rows",unknown);
+        if (directed > 0 && undirected > 0 || unknown > 0) {
+            String warning = "WARNING: OmniPath 1.0.12 can omit directed interactions during its intercell join when "
+                + "the input contains both directed and undirected rows. This table contains "
+                + directed + " directed, " + undirected + " undirected and " + unknown + " unclassified rows. "
+                + "The output preserves the original client result. To inspect directed evidence, filter the "
+                + "original interactions by is_directed and rerun each direction subset in a new directory "
+                + "with the same transmitter and receiver tables. Compare source and target IDs across runs.\n";
+            Files.writeString(work.resolve("WARNINGS.md"),warning);
+            manifest.put("upstream_direction_warning",true);
         }
     }
 

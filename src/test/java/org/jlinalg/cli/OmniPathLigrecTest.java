@@ -75,6 +75,19 @@ class OmniPathLigrecTest {
         assertEquals(2,run("ligrec","--network",broken.toString(),"--gene-means",means.toString(),"--out",absent.toString()));
     }
 
+    @Test void mixedInputReportsTheOriginalDirectionLimitation() throws IOException {
+        var manifest = new java.util.HashMap<String,Object>();
+        Path edges = Files.writeString(dir.resolve("edges.tsv"),"is_directed\n1\nTRUE\n0\nfalse\n");
+        OmniPathCli.reportDirections(edges,dir,manifest);
+        assertEquals(2L,manifest.get("directed_input_rows"));
+        assertEquals(2L,manifest.get("undirected_input_rows"));
+        assertTrue(Files.readString(dir.resolve("WARNINGS.md")).contains("filter the original interactions by is_directed"));
+        Path allDirected = Files.createDirectory(dir.resolve("single"));
+        Files.writeString(edges,"is_directed\ntrue\n1\n");
+        OmniPathCli.reportDirections(edges,allDirected,new java.util.HashMap<>());
+        assertFalse(Files.exists(allDirected.resolve("WARNINGS.md")));
+    }
+
     @Test void noOverlapAndUnavailablePythonHaveDifferentExitCodes() throws IOException {
         Path net = network();
         Path data = Files.writeString(dir.resolve("m.tsv"),"gene\tmean_expression\nabsent\t0\n");
