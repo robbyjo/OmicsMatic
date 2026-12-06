@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "removed_path": "/tmp/omicsmatic-snpad-native-20261206",
+  "verified_top_level": [
+    "NATIVE-COMPARISON.json",
+    "errors.txt",
+    "intermediate.pem",
+    "native_compare.py",
+    "priors.txt",
+    "sites.txt",
+    "snpAD-0.3.11.tar.gz",
+    "validation",
+    "validation-02"
+  ],
+  "regular_files": 89,
+  "logical_file_bytes": 116672330,
+  "allocated_tree_bytes": 116977664,
+  "free_before": 1644903112704,
+  "free_after": 1645020090368,
+  "observed_free_space_delta": 116977664,
+  "publication_commit": "3d70d95528f656911dfb88803483ab485fadaf39",
+  "recovery": {
+    "source_archive_sha256": "9f068b5bfccd5f10b579d57ef56336e60e504b8304564d8808e9ca7b5802d371",
+    "genotype_inputs": "Retained outside the removed tree by the original-run owner; reproducible with tools/literature/snpad/original_vindija.py and the matched archive references.",
+    "native_compare_git_sha256": "ce3ac7c83913faf684b184cec79db80f492d96821c8fce45c01a5f82d86a5ce2",
+    "public_aggregate_git_sha256": "d1b045a5da8062dc0f81fe5fdd52d2b8665b9043f8d20c9535fae7fb6f5b6830"
+  },
+  "guards": [
+    "Exact named roots and top-level manifest",
+    "No symlinks, nested mounts, Git metadata, hard-linked files or foreign owners",
+    "No same-user open file, current directory or executable in scratch",
+    "Published scientific aggregate and actual verifier matched Git bytes",
+    "Pristine code archive matched independently retained original",
+    "Shared reference BAM, upstream installation, reusable reference, results and unrelated work remained outside deletion"
+  ],
+  "scope": "Only the native comparator runs, duplicate public software, and check inputs. The two independent scientific task roots are managed separately. Shared filesystem writers may change the observed delta.",
+  "hosted_actions_used": false
+}
