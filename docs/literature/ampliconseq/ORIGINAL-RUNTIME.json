@@ -1,0 +1,2826 @@
+{
+  "status": "PASS",
+  "release": "1.0",
+  "commit": "48e81e68c12eac2e161b5fda80a6fbfed77eb709",
+  "license": "MIT",
+  "release_date": "2025-11-26",
+  "nextflow": "25.10.0",
+  "proot": "5.5.0",
+  "image": {
+    "registry": "crukcibioinformatics/ampliconseq",
+    "tag": "1.0",
+    "manifest_sha256": "e16be549da80bf369330521adff640cb01d7ed7a3190f5f0898aeaf8fd35585d",
+    "config": {
+      "mediaType": "application/vnd.docker.container.image.v1+json",
+      "size": 14829,
+      "digest": "sha256:c46c28647437129d1c3ed3751943445a5b08ae8bae52a80abed6d78100fb0915"
+    },
+    "layers": [
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 29724688,
+        "digest": "sha256:20043066d3d5c78b45520c5707319835ac7d1f3d7f0dded0138ea0897d6a3188"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 17459085,
+        "digest": "sha256:627c55a201a9095fd9bb5b05a4c058246c463987d178f778ff22db143ca94635"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 92168963,
+        "digest": "sha256:378e3a6f165ea02b44863b980aacd0a6ba57f3b96b08da831cc39bb19eb41760"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 32,
+        "digest": "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 2283,
+        "digest": "sha256:901b8cfcfda7112bdd66707d3d655b06bf97a440a496fe617c60040989857b40"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 24520301,
+        "digest": "sha256:601cdc61d1bdc3524edd6b5edfba5c217e069820e0e6afb7154a9153a17c4832"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 9242578,
+        "digest": "sha256:ddd1e2321ce3277a17620496622c1e6c4fd9511cafdb2742868562b5b2695a4b"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 851,
+        "digest": "sha256:1df2045d4f04a8ac6c6c4481385c27b70549d96c0e67a44c1cb2f82ffb0bdb21"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 32,
+        "digest": "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 156,
+        "digest": "sha256:3b6b246d19cf73da2bd1149a1dce08d41a56c988aa5b36f3d2727aef1a79d21b"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 39455142,
+        "digest": "sha256:4e619f40265039481fc284b9966b7fed6a40c0cf54dd63123bb557fb12a58460"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 230627076,
+        "digest": "sha256:04d3a96de47dc171d92a64c53bd391af1e25933d5fa6f0e982235c8274f08870"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 343,
+        "digest": "sha256:8740bc4456ada580bcaa63044da612554aa21aea450cbc995b4562bf8b4812f1"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 1704644022,
+        "digest": "sha256:1878110cedc91cb259d78a7ba759a4ad3cda0cba8634fbca523b3a9c8d318d66"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 710,
+        "digest": "sha256:12d9fcc1a6884bd0d794511cffb9e714664bba6cb58297ef5f9f8f93036a6589"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 73136009,
+        "digest": "sha256:9cf5dfb344c0309bfd2eba907e1ad924229e85a38ac532de7a81acee89bb301b"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 945,
+        "digest": "sha256:09e464060343b596ec068c750174d6b5a96f8f7261dee482e02322a991d967e5"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 53832354,
+        "digest": "sha256:c42d84edac5e05d29e22ac684a84119552431bbb6e12dc5eb699cbc0033b8ee0"
+      }
+    ],
+    "environment": [
+      "PATH=/opt/ampliconseq/current/bin:/opt/miniforge3/envs/ampliconseq/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "JAVA_HOME=/opt/java/openjdk",
+      "LANG=en_US.UTF-8",
+      "LANGUAGE=en_US:en",
+      "LC_ALL=en_US.UTF-8",
+      "JAVA_VERSION=jdk-25.0.1+8",
+      "MAVEN_HOME=/usr/share/maven",
+      "MAVEN_CONFIG=/root/.m2"
+    ]
+  },
+  "public_runtimes": {
+    "upstream_source": {
+      "file": "ampliconseq-1.0.tar.gz",
+      "source": "https://codeload.github.com/crukci-bioinformatics/ampliconseq/tar.gz/48e81e68c12eac2e161b5fda80a6fbfed77eb709",
+      "sha256": "4cfa29431047368fb97ea35c08c94bc5f944e1625b068758d22b78a84e779697",
+      "bytes": 1620187
+    },
+    "nextflow": {
+      "file": "nextflow-25.10.0-dist",
+      "source": "https://github.com/nextflow-io/nextflow/releases/download/v25.10.0/nextflow-25.10.0-dist",
+      "sha256": "294376ec555695ee0b92e21477600f97c113f2d1ed3fb1f480daf2ee439c4626",
+      "bytes": 38677183
+    },
+    "proot": {
+      "file": "proot-5.5.0",
+      "source": "https://github.com/proot-me/proot/releases/download/v5.5.0/proot",
+      "sha256": "db185300a9daabbce86aca7632d8c7fdc4249f6f153171954013b70c5f491ec0",
+      "bytes": 1841504
+    }
+  },
+  "packages": [
+    {
+      "name": "_libgcc_mutex",
+      "version": "0.1",
+      "build": "conda_forge",
+      "sha256": "fe51de6107f9edc7aa4f786a70f4a883943bc9d39b3bb7307c04c41410990726"
+    },
+    {
+      "name": "_openmp_mutex",
+      "version": "4.5",
+      "build": "2_gnu",
+      "sha256": "fbe2c5e56a653bebb982eda4876a9178aedfc2b545f25d0ce9c4c0b508253d22"
+    },
+    {
+      "name": "_r-mutex",
+      "version": "1.0.1",
+      "build": "anacondar_1",
+      "sha256": "e58f9eeb416b92b550e824bcb1b9fb1958dee69abfe3089dfd1a9173e3a0528a"
+    },
+    {
+      "name": "alsa-lib",
+      "version": "1.2.11",
+      "build": "hd590300_1",
+      "sha256": "0e2b75b9834a6e520b13db516f7cf5c9cea8f0bbc9157c978444173dacb98fec"
+    },
+    {
+      "name": "argtable2",
+      "version": "2.13",
+      "build": "hd590300_1004",
+      "sha256": "90c30b2ea71c494f3afe4dcce9e3e33a1f1fba98a2613ab374d9250c596ebe38"
+    },
+    {
+      "name": "bcftools",
+      "version": "1.21",
+      "build": "h8b25389_0",
+      "sha256": "0bebdb337fc6db26a54de2f467f5fa8278ef97c20c5775f1380f2527ac435d9e"
+    },
+    {
+      "name": "binutils_impl_linux-64",
+      "version": "2.45",
+      "build": "bootstrap_h59bd682_4",
+      "sha256": "623006132e44dacd891dfc2d08c1343f4e5e0b4b93205f22fedf7b539988c591"
+    },
+    {
+      "name": "binutils_linux-64",
+      "version": "2.45",
+      "build": "bootstrap_h4852527_4",
+      "sha256": "9e6f1812eb7ed441c3930b0b087b326bcffee55d97bd0649fc0d05d989d56718"
+    },
+    {
+      "name": "bioconductor-biocgenerics",
+      "version": "0.48.1",
+      "build": "r43hdfd78af_2",
+      "sha256": "c8dc8a18276f3e9fdab92a22409549cc3a315be46420f12ea7b9839863abc222"
+    },
+    {
+      "name": "bioconductor-complexheatmap",
+      "version": "2.18.0",
+      "build": "r43hdfd78af_0",
+      "sha256": "48b26e1c9d5570314dce66daa94e5987a1580836cddbd7a7d42e38352d302cb0"
+    },
+    {
+      "name": "bioconductor-iranges",
+      "version": "2.36.0",
+      "build": "r43ha9d7317_2",
+      "sha256": "ec9b401078685ee071f46ecff4582040b30f62866925403b26eb453666af49f6"
+    },
+    {
+      "name": "bioconductor-s4vectors",
+      "version": "0.40.2",
+      "build": "r43ha9d7317_2",
+      "sha256": "1f322ba0c4c512b1d35255032c57f771d6f97c444a54e93b62fda46478e18991"
+    },
+    {
+      "name": "blast-legacy",
+      "version": "2.2.26",
+      "build": "h9ee0642_4",
+      "sha256": "16bfe006dba8ef8b5976569fa3c4859d4f403c144b90f6452f9220c6a47b93d1"
+    },
+    {
+      "name": "bwidget",
+      "version": "1.10.1",
+      "build": "ha770c72_1",
+      "sha256": "c88dd33c89b33409ebcd558d78fdc66a63c18f8b06e04d170668ffb6c8ecfabd"
+    },
+    {
+      "name": "bzip2",
+      "version": "1.0.8",
+      "build": "hda65f42_8",
+      "sha256": "c30daba32ddebbb7ded490f0e371eae90f51e72db620554089103b4a6934b0d5"
+    },
+    {
+      "name": "c-ares",
+      "version": "1.34.5",
+      "build": "hb9d3cd8_0",
+      "sha256": "f8003bef369f57396593ccd03d08a8e21966157269426f71e943f96e4b579aeb"
+    },
+    {
+      "name": "ca-certificates",
+      "version": "2025.11.12",
+      "build": "hbd8a1cb_0",
+      "sha256": "b986ba796d42c9d3265602bc038f6f5264095702dd546c14bc684e60c385e773"
+    },
+    {
+      "name": "cairo",
+      "version": "1.18.0",
+      "build": "h3faef2a_0",
+      "sha256": "142e2639a5bc0e99c44d76f4cc8dce9c6a2d87330c4beeabb128832cd871a86e"
+    },
+    {
+      "name": "clustalo",
+      "version": "1.2.4",
+      "build": "h503566f_10",
+      "sha256": "30fd59e21c866ffe8ed22d2099a645d6df0956b3138ed4fa836a6e2b55a93644"
+    },
+    {
+      "name": "clustalw",
+      "version": "2.1",
+      "build": "h9948957_12",
+      "sha256": "d82a95c35cfdb590c266131fdbb0ec62c7977a1edbc95ac43a03220886c855a4"
+    },
+    {
+      "name": "consan",
+      "version": "1.2",
+      "build": "h7b50bb2_7",
+      "sha256": "90e4a71b922b0df39c0e0d4cfb525869434894d48fb5566bc12805c921db11ce"
+    },
+    {
+      "name": "curl",
+      "version": "8.8.0",
+      "build": "he654da7_1",
+      "sha256": "a7bb4f8d1cba26c238cd0469b7bdcdc032cf06b0ac0de09992638744eaab9954"
+    },
+    {
+      "name": "cyrus-sasl",
+      "version": "2.1.28",
+      "build": "hd9c7081_0",
+      "sha256": "ee09ad7610c12c7008262d713416d0b58bf365bc38584dce48950025850bdf3f"
+    },
+    {
+      "name": "dendropy",
+      "version": "5.0.8",
+      "build": "pyhdfd78af_1",
+      "sha256": "102790b465893f5a5c4c3fa045f677e23f990ecc6d1b61d240153c3569a5b99f"
+    },
+    {
+      "name": "dialign-tx",
+      "version": "1.0.2",
+      "build": "h7b50bb2_8",
+      "sha256": "a6c16132cc49a8031b3b9d630f081fa1ddfe5668d633363a4c7ddddba8dca715"
+    },
+    {
+      "name": "dnspython",
+      "version": "2.8.0",
+      "build": "pyhcf101f3_0",
+      "sha256": "ef1e7b8405997ed3d6e2b6722bd7088d4a8adf215e7c88335582e65651fb4e05"
+    },
+    {
+      "name": "ensembl-vep",
+      "version": "115.2",
+      "build": "pl5321h2a3209d_1",
+      "sha256": "ba5e87558941a9e9daa9ffcb5ebf08d35d584f8bd2db563026ec37d333d692a6"
+    },
+    {
+      "name": "expat",
+      "version": "2.7.3",
+      "build": "hecca717_0",
+      "sha256": "c5d573e6831fb41177fb5ae0f1ee09caed55a868ec9887bc80ccc22c3e57b9b4"
+    },
+    {
+      "name": "famsa",
+      "version": "2.2.3",
+      "build": "h9948957_1",
+      "sha256": "6a4bd07d9862a47d6e20b218b4fbf99ad6c066df3ea83b16d9241c2432d00dd0"
+    },
+    {
+      "name": "fasttree",
+      "version": "2.2.0",
+      "build": "h7b50bb2_1",
+      "sha256": "d9a6d06fab5f22e5d6a0dfcaf2d51fa07fd9b080f12794ab53e60b1ea1d3ac97"
+    },
+    {
+      "name": "font-ttf-dejavu-sans-mono",
+      "version": "2.37",
+      "build": "hab24e00_0",
+      "sha256": "58d7f40d2940dd0a8aa28651239adbf5613254df0f75789919c4e6762054403b"
+    },
+    {
+      "name": "font-ttf-inconsolata",
+      "version": "3.000",
+      "build": "h77eed37_0",
+      "sha256": "c52a29fdac682c20d252facc50f01e7c2e7ceac52aa9817aaf0bb83f7559ec5c"
+    },
+    {
+      "name": "font-ttf-source-code-pro",
+      "version": "2.038",
+      "build": "h77eed37_0",
+      "sha256": "00925c8c055a2275614b4d983e1df637245e19058d79fc7dd1a93b8d9fb4b139"
+    },
+    {
+      "name": "font-ttf-ubuntu",
+      "version": "0.83",
+      "build": "h77eed37_3",
+      "sha256": "2821ec1dc454bd8b9a31d0ed22a7ce22422c0aef163c59f49dfdf915d0f0ca14"
+    },
+    {
+      "name": "fontconfig",
+      "version": "2.14.2",
+      "build": "h14ed4e7_0",
+      "sha256": "155d534c9037347ea7439a2c6da7c24ffec8e5dd278889b4c57274a1d91e0a83"
+    },
+    {
+      "name": "fonts-conda-ecosystem",
+      "version": "1",
+      "build": "0",
+      "sha256": "a997f2f1921bb9c9d76e6fa2f6b408b7fa549edd349a77639c9fe7a23ea93e61"
+    },
+    {
+      "name": "fonts-conda-forge",
+      "version": "1",
+      "build": "hc364b38_1",
+      "sha256": "54eea8469786bc2291cc40bca5f46438d3e062a399e8f53f013b6a9f50e98333"
+    },
+    {
+      "name": "freetype",
+      "version": "2.12.1",
+      "build": "h267a509_2",
+      "sha256": "b2e3c449ec9d907dd4656cb0dc93e140f447175b125a3824b31368b06c666bb6"
+    },
+    {
+      "name": "fribidi",
+      "version": "1.0.16",
+      "build": "hb03c661_0",
+      "sha256": "858283ff33d4c033f4971bf440cebff217d5552a5222ba994c49be990dacd40d"
+    },
+    {
+      "name": "gatk4",
+      "version": "4.6.2.0",
+      "build": "py310hdfd78af_1",
+      "sha256": "6489c50a4726c3a4b32ccbb19d7668d22ee7fa60317d13a56312e24be97bb829"
+    },
+    {
+      "name": "gawk",
+      "version": "5.3.1",
+      "build": "hcd3d067_0",
+      "sha256": "ec4ebb9444dccfcbff8a2d19b2811b48a20a58dcd08b29e3851cb930fc0f00d8"
+    },
+    {
+      "name": "gcc_impl_linux-64",
+      "version": "13.4.0",
+      "build": "h8fe3c25_12",
+      "sha256": "33f385b61ded30047dd259e7a8515bbfe65f619b1ade93cfa0453cbb822f0483"
+    },
+    {
+      "name": "gcc_linux-64",
+      "version": "13.4.0",
+      "build": "h0a5b801_14",
+      "sha256": "383132e3ec7cc16f273d58da6b19b49352ee96cea66db61f4b8c88896a637264"
+    },
+    {
+      "name": "gdk-pixbuf",
+      "version": "2.42.12",
+      "build": "hb9ae30d_0",
+      "sha256": "d5283b95a8d49dcd88d29b360d8b38694aaa905d968d156d72ab71d32b38facb"
+    },
+    {
+      "name": "gfortran_impl_linux-64",
+      "version": "13.4.0",
+      "build": "hb485fb8_12",
+      "sha256": "8aef8fed0fd41511bfc38c9ad81f904d0bad98a455a92aeed25688485c42396c"
+    },
+    {
+      "name": "giflib",
+      "version": "5.2.2",
+      "build": "hd590300_0",
+      "sha256": "aac402a8298f0c0cc528664249170372ef6b37ac39fdc92b40601a6aed1e32ff"
+    },
+    {
+      "name": "gmp",
+      "version": "6.3.0",
+      "build": "hac33072_2",
+      "sha256": "309cf4f04fec0c31b6771a5809a1909b4b3154a2208f52351e1ada006f4c750c"
+    },
+    {
+      "name": "graphite2",
+      "version": "1.3.14",
+      "build": "hecca717_2",
+      "sha256": "25ba37da5c39697a77fce2c9a15e48cf0a84f1464ad2aafbe53d8357a9f6cc8c"
+    },
+    {
+      "name": "gsl",
+      "version": "2.7",
+      "build": "he838d99_0",
+      "sha256": "132a918b676dd1f533d7c6f95e567abf7081a6ea3251c3280de35ef600e0da87"
+    },
+    {
+      "name": "gxx_impl_linux-64",
+      "version": "13.4.0",
+      "build": "h6a38259_12",
+      "sha256": "b351c91280e1a4b8d0c59a0ec3adbd36236343908675016dcb44b7d79ac1fae9"
+    },
+    {
+      "name": "harfbuzz",
+      "version": "9.0.0",
+      "build": "hfac3d4d_0",
+      "sha256": "5854e5ac2d3399ef30b59f15045c19fa5f0bab94d116bd75cac4d05181543dc3"
+    },
+    {
+      "name": "hmmer",
+      "version": "3.4",
+      "build": "hb6cb901_4",
+      "sha256": "604f55ee1f16a9f3c2d07f90eeb4331f5b9c1dca8ed1b70e0fea3bf81b140310"
+    },
+    {
+      "name": "htslib",
+      "version": "1.21",
+      "build": "h5efdd21_0",
+      "sha256": "ef5a53fae052a14cbccc50dc2290c80791db3d8a8c5a01435c7aa12f8a53740c"
+    },
+    {
+      "name": "icu",
+      "version": "73.2",
+      "build": "h59595ed_0",
+      "sha256": "e12fd90ef6601da2875ebc432452590bc82a893041473bc1c13ef29001a73ea8"
+    },
+    {
+      "name": "kalign2",
+      "version": "2.04",
+      "build": "h7b50bb2_8",
+      "sha256": "2dba13894a90d0f427085ad330da9b1b0dab550d48f274909bc7863afb204684"
+    },
+    {
+      "name": "kernel-headers_linux-64",
+      "version": "6.12.0",
+      "build": "he073ed8_3",
+      "sha256": "4c943fe456efb7310a16876e26ee6beeb499eda563b953c81ea35bb353943158"
+    },
+    {
+      "name": "keyutils",
+      "version": "1.6.3",
+      "build": "hb9d3cd8_0",
+      "sha256": "0960d06048a7185d3542d850986d807c6e37ca2e644342dd0c72feefcf26c2a4"
+    },
+    {
+      "name": "krb5",
+      "version": "1.21.3",
+      "build": "h659f571_0",
+      "sha256": "99df692f7a8a5c27cd14b5fb1374ee55e756631b9c3d659ed3ee60830249b238"
+    },
+    {
+      "name": "lcms2",
+      "version": "2.16",
+      "build": "hb7c19ff_0",
+      "sha256": "5c878d104b461b7ef922abe6320711c0d01772f4cd55de18b674f88547870041"
+    },
+    {
+      "name": "ld_impl_linux-64",
+      "version": "2.45",
+      "build": "bootstrap_ha15bf96_4",
+      "sha256": "48a998ea1799fdc2f1fbc6b1cd66fd272457c28110153ece3cfedfe8581a48d3"
+    },
+    {
+      "name": "lerc",
+      "version": "4.0.0",
+      "build": "h0aef613_1",
+      "sha256": "412381a43d5ff9bbed82cd52a0bbca5b90623f62e41007c9c42d3870c60945ff"
+    },
+    {
+      "name": "libabseil",
+      "version": "20240116.2",
+      "build": "cxx17_he02047a_1",
+      "sha256": "945396726cadae174a661ce006e3f74d71dbd719219faf7cc74696b267f7b0b5"
+    },
+    {
+      "name": "libasprintf",
+      "version": "0.25.1",
+      "build": "h3f43e3d_1",
+      "sha256": "cb728a2a95557bb6a5184be2b8be83a6f2083000d0c7eff4ad5bbe5792133541"
+    },
+    {
+      "name": "libblas",
+      "version": "3.11.0",
+      "build": "2_h4a7cf45_openblas",
+      "sha256": "4287aa2742828dc869b09a17c9f1171903fc1146bdc8f7bdf62ffe5c20674f31"
+    },
+    {
+      "name": "libcblas",
+      "version": "3.11.0",
+      "build": "2_h0358290_openblas",
+      "sha256": "02286c8941f156d11087dedc551b86b99bd55d9d4bdef61316566a2fc133608b"
+    },
+    {
+      "name": "libcups",
+      "version": "2.3.3",
+      "build": "h4637d8d_4",
+      "sha256": "bc67b9b21078c99c6bd8595fe7e1ed6da1f721007726e717f0449de7032798c4"
+    },
+    {
+      "name": "libcurl",
+      "version": "8.8.0",
+      "build": "hca28451_1",
+      "sha256": "6b5b64cdcdb643368ebe236de07eedee99b025bb95129bbe317c46e5bdc693f3"
+    },
+    {
+      "name": "libdb",
+      "version": "6.2.32",
+      "build": "h9c3ff4c_0",
+      "sha256": "21fac1012ff05b131d4b5d284003dbbe7b5c4c652aa9e401b46279ed5a784372"
+    },
+    {
+      "name": "libdeflate",
+      "version": "1.20",
+      "build": "hd590300_0",
+      "sha256": "f8e0f25c382b1d0b87a9b03887a34dbd91485453f1ea991fef726dba57373612"
+    },
+    {
+      "name": "libedit",
+      "version": "3.1.20250104",
+      "build": "pl5321h7949ede_0",
+      "sha256": "d789471216e7aba3c184cd054ed61ce3f6dac6f87a50ec69291b9297f8c18724"
+    },
+    {
+      "name": "libev",
+      "version": "4.33",
+      "build": "hd590300_2",
+      "sha256": "1cd6048169fa0395af74ed5d8f1716e22c19a81a8a36f934c110ca3ad4dd27b4"
+    },
+    {
+      "name": "libevent",
+      "version": "2.1.12",
+      "build": "hf998b51_1",
+      "sha256": "2e14399d81fb348e9d231a82ca4d816bf855206923759b69ad006ba482764131"
+    },
+    {
+      "name": "libexpat",
+      "version": "2.7.3",
+      "build": "hecca717_0",
+      "sha256": "1e1b08f6211629cbc2efe7a5bca5953f8f6b3cae0eeb04ca4dacee1bd4e2db2f"
+    },
+    {
+      "name": "libffi",
+      "version": "3.5.2",
+      "build": "h9ec8514_0",
+      "sha256": "25cbdfa65580cfab1b8d15ee90b4c9f1e0d72128f1661449c9a999d341377d54"
+    },
+    {
+      "name": "libgcc",
+      "version": "15.2.0",
+      "build": "he0feb66_12",
+      "sha256": "b2c57cebdcf243f71d96a6c934c643aebb5a38093eb61d8d1aa67dc2e03c9244"
+    },
+    {
+      "name": "libgcc-devel_linux-64",
+      "version": "13.4.0",
+      "build": "hd1d28cc_112",
+      "sha256": "37b318bd1d56f146b2c3d0926066f8f5d6750a9d91d4968016041ecfbb461437"
+    },
+    {
+      "name": "libgcc-ng",
+      "version": "15.2.0",
+      "build": "h69a702a_12",
+      "sha256": "b45f45c2362f9e8aaa5b875a7e612f4b4562bd136611a93b7642b45f7d1eaec3"
+    },
+    {
+      "name": "libgettextpo",
+      "version": "0.25.1",
+      "build": "h3f43e3d_1",
+      "sha256": "50a9e9815cf3f5bce1b8c5161c0899cc5b6c6052d6d73a4c27f749119e607100"
+    },
+    {
+      "name": "libgfortran",
+      "version": "15.2.0",
+      "build": "h69a702a_12",
+      "sha256": "9893dd3c099c84490d1e009bec37ce135882b015b848a25da3594a6b10655585"
+    },
+    {
+      "name": "libgfortran-ng",
+      "version": "15.2.0",
+      "build": "h69a702a_12",
+      "sha256": "456e840b03c78d6a9e6b3f9527415a47483ab9f4ad5d063ac1f2fd6b26a7606c"
+    },
+    {
+      "name": "libgfortran5",
+      "version": "15.2.0",
+      "build": "h68bc16d_12",
+      "sha256": "2d6181a368b93e0f3a8de30dda81792404453a3d3ee1aae0103411338cf2950c"
+    },
+    {
+      "name": "libglib",
+      "version": "2.80.2",
+      "build": "hf974151_0",
+      "sha256": "93e03b6cf4765bc06d64fa3dac65f22c53ae4a30247bb0e2dea0bd9c47a3fb26"
+    },
+    {
+      "name": "libgomp",
+      "version": "15.2.0",
+      "build": "he0feb66_12",
+      "sha256": "49c313bb040d04512c5e29da169dec58c51c6535dc97cc5808d3614bc048723e"
+    },
+    {
+      "name": "libiconv",
+      "version": "1.18",
+      "build": "h3b78370_2",
+      "sha256": "c467851a7312765447155e071752d7bf9bf44d610a5687e32706f480aad2833f"
+    },
+    {
+      "name": "libjpeg-turbo",
+      "version": "3.1.2",
+      "build": "hb03c661_0",
+      "sha256": "cc9aba923eea0af8e30e0f94f2ad7156e2984d80d1e8e7fe6be5a1f257f0eb32"
+    },
+    {
+      "name": "liblapack",
+      "version": "3.11.0",
+      "build": "2_h47877c9_openblas",
+      "sha256": "d51497ff0af63c4fa854ee7eadca5589eebfc3c9f50eaaa5ede97becde4682ca"
+    },
+    {
+      "name": "liblzma",
+      "version": "5.8.1",
+      "build": "hb9d3cd8_2",
+      "sha256": "f2591c0069447bbe28d4d696b7fcb0c5bd0b4ac582769b89addbcf26fb3430d8"
+    },
+    {
+      "name": "liblzma-devel",
+      "version": "5.8.1",
+      "build": "hb9d3cd8_2",
+      "sha256": "329e66330a8f9cbb6a8d5995005478188eb4ba8a6b6391affa849744f4968492"
+    },
+    {
+      "name": "libnghttp2",
+      "version": "1.58.0",
+      "build": "h47da74e_1",
+      "sha256": "1910c5306c6aa5bcbd623c3c930c440e9c77a5a019008e1487810e3c1d3716cb"
+    },
+    {
+      "name": "libnsl",
+      "version": "2.0.1",
+      "build": "hb9d3cd8_1",
+      "sha256": "927fe72b054277cde6cb82597d0fcf6baf127dcbce2e0a9d8925a68f1265eef5"
+    },
+    {
+      "name": "libntlm",
+      "version": "1.8",
+      "build": "hb9d3cd8_0",
+      "sha256": "3b3f19ced060013c2dd99d9d46403be6d319d4601814c772a3472fe2955612b0"
+    },
+    {
+      "name": "libopenblas",
+      "version": "0.3.30",
+      "build": "pthreads_h94d23a6_4",
+      "sha256": "199d79c237afb0d4780ccd2fbf829cea80743df60df4705202558675e07dd2c5"
+    },
+    {
+      "name": "libpng",
+      "version": "1.6.43",
+      "build": "h2797004_0",
+      "sha256": "502f6ff148ac2777cc55ae4ade01a8fc3543b4ffab25c4e0eaa15f94e90dd997"
+    },
+    {
+      "name": "libprotobuf",
+      "version": "4.25.3",
+      "build": "h08a7969_0",
+      "sha256": "70e0eef046033af2e8d21251a785563ad738ed5281c74e21c31c457780845dcd"
+    },
+    {
+      "name": "librsvg",
+      "version": "2.58.1",
+      "build": "hadf69e7_0",
+      "sha256": "c3b6c48e50a3ff8522d868215dcccfbd8f2720e512084b12f4bfcb6a668c5552"
+    },
+    {
+      "name": "libsanitizer",
+      "version": "13.4.0",
+      "build": "h2a15e64_12",
+      "sha256": "cf68f9eb356630cab98d1e0da864b6196ee8b883c1b032fc17a53df2209d2dde"
+    },
+    {
+      "name": "libsqlite",
+      "version": "3.46.0",
+      "build": "hde9e2c9_0",
+      "sha256": "daee3f68786231dad457d0dfde3f7f1f9a7f2018adabdbb864226775101341a8"
+    },
+    {
+      "name": "libssh2",
+      "version": "1.11.0",
+      "build": "h0841786_0",
+      "sha256": "50e47fd9c4f7bf841a11647ae7486f65220cfc988ec422a4475fe8d5a823824d"
+    },
+    {
+      "name": "libstdcxx",
+      "version": "15.2.0",
+      "build": "h934c35e_12",
+      "sha256": "2954f7b21ad6f0f1b9b5eabf0595039c425f6f6267087e58310dc4855fee8383"
+    },
+    {
+      "name": "libstdcxx-devel_linux-64",
+      "version": "13.4.0",
+      "build": "h6963c3b_112",
+      "sha256": "142e2804d9b6ebb80f1ef620dd21977e89dc712cb6bf131da640ef23890b21e7"
+    },
+    {
+      "name": "libstdcxx-ng",
+      "version": "15.2.0",
+      "build": "hdf11a46_12",
+      "sha256": "7540d3b3577b058962d110dfa08ec2a278254dd6f9397d33ad0ede7bf222094e"
+    },
+    {
+      "name": "libtiff",
+      "version": "4.6.0",
+      "build": "h1dd3fc0_3",
+      "sha256": "fc3b210f9584a92793c07396cb93e72265ff3f1fa7ca629128bf0a50d5cb15e4"
+    },
+    {
+      "name": "libuuid",
+      "version": "2.41.2",
+      "build": "he9a06e4_0",
+      "sha256": "e5ec6d2ad7eef538ddcb9ea62ad4346fde70a4736342c4ad87bd713641eb9808"
+    },
+    {
+      "name": "libwebp-base",
+      "version": "1.6.0",
+      "build": "hd42ef1d_0",
+      "sha256": "3aed21ab28eddffdaf7f804f49be7a7d701e8f0e46c856d801270b470820a37b"
+    },
+    {
+      "name": "libxcb",
+      "version": "1.15",
+      "build": "h0b41bf4_0",
+      "sha256": "a670902f0a3173a466c058d2ac22ca1dd0df0453d3a80e0212815c20a16b0485"
+    },
+    {
+      "name": "libxcrypt",
+      "version": "4.4.36",
+      "build": "hd590300_1",
+      "sha256": "6ae68e0b86423ef188196fff6207ed0c8195dd84273cb5623b85aa08033a410c"
+    },
+    {
+      "name": "libxml2",
+      "version": "2.12.7",
+      "build": "hc051c1a_1",
+      "sha256": "576ea9134176636283ff052897bf7a91ffd8ac35b2c505dfde2890ec52849698"
+    },
+    {
+      "name": "libzlib",
+      "version": "1.2.13",
+      "build": "h4ab18f5_6",
+      "sha256": "8ced4afed6322172182af503f21725d072a589a6eb918f8a58135c1e00d35980"
+    },
+    {
+      "name": "lz4-c",
+      "version": "1.9.4",
+      "build": "hcb278e6_0",
+      "sha256": "1b4c105a887f9b2041219d57036f72c4739ab9e9fe5a1486f094e58c76b31f5f"
+    },
+    {
+      "name": "mafft",
+      "version": "7.526",
+      "build": "h4bc722e_0",
+      "sha256": "e307b4d817c5f1d1173896d8d54b1b11761b0fc7889bf618ff59dd6407b11d36"
+    },
+    {
+      "name": "make",
+      "version": "4.4.1",
+      "build": "hb9d3cd8_2",
+      "sha256": "d652c7bd4d3b6f82b0f6d063b0d8df6f54cc47531092d7ff008e780f3261bdda"
+    },
+    {
+      "name": "mpfr",
+      "version": "4.2.1",
+      "build": "h90cbb55_3",
+      "sha256": "f25d2474dd557ca66c6231c8f5ace5af312efde1ba8290a6ea5e1732a4e669c0"
+    },
+    {
+      "name": "mpi",
+      "version": "1.0",
+      "build": "openmpi",
+      "sha256": "54cf44ee2c122bce206f834a825af06e3b14fc4fd58c968ae9329715cc281d1e"
+    },
+    {
+      "name": "muscle",
+      "version": "3.8.1551",
+      "build": "h9948957_9",
+      "sha256": "07f12b158989bd98b4d7af97a2739ccd7bbef0728ddc5a036bd9784363ab0ba9"
+    },
+    {
+      "name": "mustang",
+      "version": "3.2.4",
+      "build": "h9948957_0",
+      "sha256": "b845309427483a9d9f2171a60b623548ffbb04094c043849ca3c0ca3e0bfceb0"
+    },
+    {
+      "name": "mysql",
+      "version": "8.3.0",
+      "build": "h27aab58_4",
+      "sha256": "0f050608ec73c804f592a2b1e1dcd85f8652f79a9e2ef9f8ad96202339a9df8f"
+    },
+    {
+      "name": "mysql-client",
+      "version": "8.3.0",
+      "build": "h545f5f4_4",
+      "sha256": "0a4f1365e51420416486ea1b82e5ace0795dfe55803c04d1fa0e1de5fb9e9f52"
+    },
+    {
+      "name": "mysql-common",
+      "version": "8.3.0",
+      "build": "hf1915f5_4",
+      "sha256": "4cf6d29e091398735348550cb74cfd5006e04892d54b6b1ba916935f1af1a151"
+    },
+    {
+      "name": "mysql-connector-c",
+      "version": "6.1.11",
+      "build": "h659d440_1008",
+      "sha256": "0d796529e90bf6f511fd7199acfb5cc788e04d853e1afd48aa6bad33a6e49008"
+    },
+    {
+      "name": "mysql-devel",
+      "version": "8.3.0",
+      "build": "hf1915f5_4",
+      "sha256": "66e5bd0af0e590d19677d9840a6005825db3eb7d86c93936a6108452cbb85849"
+    },
+    {
+      "name": "mysql-libs",
+      "version": "8.3.0",
+      "build": "hca2cd23_4",
+      "sha256": "c39cdd1a5829aeffc611f789bdfd4dbd4ce1aa829c73d728defec180b5265d91"
+    },
+    {
+      "name": "mysql-server",
+      "version": "8.3.0",
+      "build": "h27b9c54_4",
+      "sha256": "bcb95ac194b54a1de44daa3638acf4da7adf4d40a894ad879d24ecbfc272973f"
+    },
+    {
+      "name": "ncurses",
+      "version": "6.5",
+      "build": "h2d0b736_3",
+      "sha256": "3fde293232fa3fca98635e1167de6b7c7fda83caf24b9d6c91ec9eefb4f4d586"
+    },
+    {
+      "name": "openjdk",
+      "version": "22.0.1",
+      "build": "hb622114_0",
+      "sha256": "b6324fa37df5f712795152367902820f0ab68974a569b96483329e07d834a8ab"
+    },
+    {
+      "name": "openmpi",
+      "version": "4.1.6",
+      "build": "hc5af2df_101",
+      "sha256": "f0769dd891e1735be4606ec8643951e5cbca199f774e58c7d933f70a70134ce4"
+    },
+    {
+      "name": "openssl",
+      "version": "3.6.0",
+      "build": "h26f9b46_0",
+      "sha256": "a47271202f4518a484956968335b2521409c8173e123ab381e775c358c67fe6d"
+    },
+    {
+      "name": "paml",
+      "version": "4.10.9",
+      "build": "h7b50bb2_1",
+      "sha256": "81c5237b07796984d7915d29a768068a1e5e6c02b4ae25f27836b0babe84e5aa"
+    },
+    {
+      "name": "pandoc",
+      "version": "3.8.2.1",
+      "build": "ha770c72_0",
+      "sha256": "6b92e15cbc84ce4a0171ca0a9b9f483888a9065b17302d1503c0cacfcf8abd56"
+    },
+    {
+      "name": "pango",
+      "version": "1.54.0",
+      "build": "h4c5309f_1",
+      "sha256": "d362237be82d5a0d532fe66ec8d68018c3b2a9705bad6d73c2b63dae2970da02"
+    },
+    {
+      "name": "pasta",
+      "version": "1.9.2",
+      "build": "py310h69a81e4_5",
+      "sha256": "f7c77ab860c3b06dd91a1d34f7b4fcecccd9a9681713487135e9e7e8bf93167d"
+    },
+    {
+      "name": "pcre",
+      "version": "8.45",
+      "build": "h9c3ff4c_0",
+      "sha256": "8f35c244b1631a4f31fb1d66ab6e1d9bfac0ca9b679deced1112c7225b3ad138"
+    },
+    {
+      "name": "pcre2",
+      "version": "10.43",
+      "build": "hcad00b1_0",
+      "sha256": "766dd986a7ed6197676c14699000bba2625fd26c8a890fcb7a810e5cf56155bc"
+    },
+    {
+      "name": "perl",
+      "version": "5.32.1",
+      "build": "7_hd590300_perl5",
+      "sha256": "9ec32b6936b0e37bcb0ed34f22ec3116e75b3c0964f9f50ecea5f58734ed6ce9"
+    },
+    {
+      "name": "perl-algorithm-diff",
+      "version": "1.201",
+      "build": "pl5321hd8ed1ab_0",
+      "sha256": "9f6d25eb870b6189c4e6670269736d30ba04b65400ac371b14880fe2306e65ce"
+    },
+    {
+      "name": "perl-b-cow",
+      "version": "0.007",
+      "build": "pl5321hb9d3cd8_1",
+      "sha256": "5c5b00630655d2b87ac45cf48760f85d668538d0a2d038010493805cdc547295"
+    },
+    {
+      "name": "perl-base",
+      "version": "2.23",
+      "build": "pl5321hd8ed1ab_0",
+      "sha256": "4ab1fcab7b157d972db11ebc309576122f7dedcd18d2860712b4b89e7d203051"
+    },
+    {
+      "name": "perl-bio-asn1-entrezgene",
+      "version": "1.73",
+      "build": "pl5321hdfd78af_3",
+      "sha256": "5c31d23f0d647615a08890bc3e05de1561aa16b7c41320c63e01fee4b62a8350"
+    },
+    {
+      "name": "perl-bio-bigfile",
+      "version": "1.07",
+      "build": "pl5321h41f7678_7",
+      "sha256": "3e00f13de9642aa4cd387ef94adfce1d653315e04fa1e1a44be65cb093edf2ca"
+    },
+    {
+      "name": "perl-bio-coordinate",
+      "version": "1.007001",
+      "build": "pl5321hdfd78af_3",
+      "sha256": "083143606ffa1f81f3ae5b7f18147db5e2ff8dd16854867a025bbfc9673d7df7"
+    },
+    {
+      "name": "perl-bio-db-embl",
+      "version": "1.7.4",
+      "build": "pl5321hdfd78af_0",
+      "sha256": "c56108ee049bb93e452321c8defe145589bea47196d1343be0b867c7ed2d8f39"
+    },
+    {
+      "name": "perl-bio-db-hts",
+      "version": "3.01",
+      "build": "pl5321h577a1d6_12",
+      "sha256": "da7067cbd17efe65524dae9b9f0691622eadd9d6cb05c32e24b1c332ee0c568e"
+    },
+    {
+      "name": "perl-bio-db-refseq",
+      "version": "1.7.4",
+      "build": "pl5321hdfd78af_0",
+      "sha256": "ce2291e1c85e846cc9e0ad7fd5601b5ae96ab236807b95d13457e78163fe0b0f"
+    },
+    {
+      "name": "perl-bio-db-swissprot",
+      "version": "1.7.4",
+      "build": "pl5321hdfd78af_0",
+      "sha256": "46ef93aa2df54629ec3bb029e4fc99fec07f64248869fea0185be43516e90172"
+    },
+    {
+      "name": "perl-bio-featureio",
+      "version": "1.6.905",
+      "build": "pl5321hdfd78af_4",
+      "sha256": "d63661b5a81ddc9c80dba2992fa9391e2ca9e4da15c201113dee83becbc6a4ef"
+    },
+    {
+      "name": "perl-bio-procedural",
+      "version": "1.7.4",
+      "build": "pl5321hdfd78af_1",
+      "sha256": "5f057b680ac4071b6d5ab4c69fed47244d5ebed63e0c91b84d332a2906cacdef"
+    },
+    {
+      "name": "perl-bio-samtools",
+      "version": "1.43",
+      "build": "pl5321he4a0461_4",
+      "sha256": "e0e31e08d5a2323cf1cbe49c9f5fdf6df68afd9e0cf014dc68a892b364dd4628"
+    },
+    {
+      "name": "perl-bio-searchio-hmmer",
+      "version": "1.7.3",
+      "build": "pl5321hdfd78af_0",
+      "sha256": "7ab37f9d29f479f172bfa5529ce4d268cc31a07ff97f23aa92b293792bd356cb"
+    },
+    {
+      "name": "perl-bio-tools-phylo-paml",
+      "version": "1.7.3",
+      "build": "pl5321hdfd78af_3",
+      "sha256": "f8179476d0a03f10b0dd1a8bbf79a433c65baa9c99d709699c2cdb7267404ca9"
+    },
+    {
+      "name": "perl-bio-tools-run-alignment-clustalw",
+      "version": "1.7.4",
+      "build": "pl5321hdfd78af_3",
+      "sha256": "19e0f9247ce659993e070ed1ed7ad7a904bc46ce09dfe84e156304471ee27bce"
+    },
+    {
+      "name": "perl-bio-tools-run-alignment-tcoffee",
+      "version": "1.7.4",
+      "build": "pl5321hdfd78af_5",
+      "sha256": "0ffaced1dbe89e5bd626e2d467822848b66e084d4b3fa6a21ba9af26a7133aaa"
+    },
+    {
+      "name": "perl-bio-tools-run-remoteblast",
+      "version": "1.7.3",
+      "build": "pl5321hdfd78af_0",
+      "sha256": "8c309094bffb9d3841704fe64dbc1a30d6bdfc6bdb9cae3d9d5980f262e13825"
+    },
+    {
+      "name": "perl-bioperl",
+      "version": "1.7.8",
+      "build": "hdfd78af_1",
+      "sha256": "9632f59b230f0b5c9ba168ec742ba4dabc77b2cdac63ac71aaa8846f26bd4cb7"
+    },
+    {
+      "name": "perl-bioperl-core",
+      "version": "1.7.8",
+      "build": "pl5321hdfd78af_1",
+      "sha256": "144d8a545fae0c2d9cace3b0eb0c222af50e381d7a51c0aa15b30af60a499e61"
+    },
+    {
+      "name": "perl-bioperl-run",
+      "version": "1.007003",
+      "build": "pl5321hdfd78af_0",
+      "sha256": "124f63398b5a7b634fb9ea6c808475959a3a0f45e644c073a28c5792980c3985"
+    },
+    {
+      "name": "perl-business-isbn",
+      "version": "3.007",
+      "build": "pl5321hd8ed1ab_0",
+      "sha256": "fa0b99650ac3bc098d4b34d23eea8f5101f7a5e8c04fc50fac6b8bff70161848"
+    },
+    {
+      "name": "perl-business-isbn-data",
+      "version": "20210112.006",
+      "build": "pl5321hd8ed1ab_0",
+      "sha256": "457f7bdea5c7154472a18ab10d7c40144d65793446d9cb40877dc9c37c6b3b59"
+    },
+    {
+      "name": "perl-capture-tiny",
+      "version": "0.48",
+      "build": "pl5321ha770c72_1",
+      "sha256": "0c0e8e7a342edcdd8638bc2ecf1fca13917b67bcf40890bcff7a7bf4db2ff4d3"
+    },
+    {
+      "name": "perl-carp",
+      "version": "1.50",
+      "build": "pl5321hd8ed1ab_0",
+      "sha256": "1981e31113e1e77a2cdc13db657c636f047cd3be2a64d9a0bffac03c5427c1bd"
+    },
+    {
+      "name": "perl-class-data-inheritable",
+      "version": "0.09",
+      "build": "pl5321ha770c72_0",
+      "sha256": "ea89ed6ab5a5bc7895bad39f0417ad0c5ccfd1c5f7b742a81c465465f8bad4c3"
+    },
+    {
+      "name": "perl-clone",
+      "version": "0.46",
+      "build": "pl5321hb9d3cd8_1",
+      "sha256": "f2ec5c3c9bea3b7abc8a0c74e8d43b473e8b37380b321793f17657f7d94780b8"
+    },
+    {
+      "name": "perl-common-sense",
+      "version": "3.75",
+      "build": "pl5321hd8ed1ab_0",
+      "sha256": "38ef218e9b9d55b9fbdce6b31cf81bcf6f1b16f21b8e7cb9279b41399522a320"
+    },
+    {
+      "name": "perl-compress-raw-bzip2",
+      "version": "2.214",
+      "build": "pl5321hda65f42_0",
+      "sha256": "2cbd3fcb7028415654057ab3142cee1e5cc4cf9bdd0e590f072e8ecd29cb6382"
+    },
+    {
+      "name": "perl-compress-raw-zlib",
+      "version": "2.214",
+      "build": "pl5321h4dac143_0",
+      "sha256": "4fd3a11f8dbd2c9d1a1c5547e344ad20412a3f0d36967502d9764e1b2734dd47"
+    },
+    {
+      "name": "perl-constant",
+      "version": "1.33",
+      "build": "pl5321hd8ed1ab_0",
+      "sha256": "cfd5ef9af8de221292f7059d1ff88ff10f1340fc4dbbd0dc81ce2275bf76651d"
+    },
+    {
+      "name": "perl-data-dump",
+      "version": "1.25",
+      "build": "pl5321h7b50bb2_2",
+      "sha256": "a5bec28f059992e5a735fa8e27c5916783f2df78cc292eb07edb0dff070730da"
+    },
+    {
+      "name": "perl-data-dumper",
+      "version": "2.183",
+      "build": "pl5321hb9d3cd8_1",
+      "sha256": "fda740b8b1f8d227db9d5b348c5ca8cbca67f0ea7ab92d83ffadcfaec5f71c90"
+    },
+    {
+      "name": "perl-db_file",
+      "version": "1.858",
+      "build": "pl5321hb9d3cd8_0",
+      "sha256": "9c95150bc621a32406da4297e9cca4c73565f2b01ac16b1ad78d407ae287978c"
+    },
+    {
+      "name": "perl-dbd-mysql",
+      "version": "4.050",
+      "build": "pl5321h9948957_3",
+      "sha256": "bc9e238f9b88ebde0e0b7209996183ac56b01ddbbe1bd6a412b0e65a5ab991bb"
+    },
+    {
+      "name": "perl-dbd-sqlite",
+      "version": "1.76",
+      "build": "pl5321h7b50bb2_2",
+      "sha256": "07f0e5d6684b01107a328bc42d518987b7e7e6d52091ce8bf69a1a0fe43907e4"
+    },
+    {
+      "name": "perl-dbi",
+      "version": "1.647",
+      "build": "pl5321hb03c661_0",
+      "sha256": "b336208402e035a7d92a53c07e4b1f29a84d918b458a9aaec557bfac49793b8e"
+    },
+    {
+      "name": "perl-devel-checklib",
+      "version": "1.16",
+      "build": "pl5321h7b50bb2_1",
+      "sha256": "e9aab55b33a427b2d0a45329d8dc0f07212e3a89fdf23c8b984ec54695c7bdcc"
+    },
+    {
+      "name": "perl-devel-stacktrace",
+      "version": "2.04",
+      "build": "pl5321h296ab09_0",
+      "sha256": "65c2326d46dc988e00b0383ebecd40fc5c2aef3768ffad3a08c5c291161f246b"
+    },
+    {
+      "name": "perl-digest-hmac",
+      "version": "1.05",
+      "build": "pl5321hdfd78af_0",
+      "sha256": "557f6ca4018e29cbe203838ea376c32d97022817f092ed59276d197b9e024658"
+    },
+    {
+      "name": "perl-digest-md5",
+      "version": "2.59",
+      "build": "pl5321hb9d3cd8_3",
+      "sha256": "b94d9ab6b7170c00faae2b60b5038248c955e8c730d46b9a1fda66c05162e275"
+    },
+    {
+      "name": "perl-encode",
+      "version": "3.21",
+      "build": "pl5321hb9d3cd8_1",
+      "sha256": "4cbe4125efe8763e1ad44448852b04481002f1dac84b6052cec1626df79e3a16"
+    },
+    {
+      "name": "perl-encode-locale",
+      "version": "1.05",
+      "build": "pl5321hdfd78af_7",
+      "sha256": "1edd69cb9e7001ef9f4b53c121ab5d983cc76428c82b51c2526966974f0ce5dc"
+    },
+    {
+      "name": "perl-exception-class",
+      "version": "1.45",
+      "build": "pl5321ha770c72_0",
+      "sha256": "6c462ad86c24f13aba0c999f707ccc612fed497b05e7389bcc3d852c3ecc6aaf"
+    },
+    {
+      "name": "perl-exporter",
+      "version": "5.74",
+      "build": "pl5321hd8ed1ab_0",
+      "sha256": "42271d0b79043a10a89044acb5febea50046b745dd2fc37e02943bc3bc75bf8e"
+    },
+    {
+      "name": "perl-exporter-tiny",
+      "version": "1.002002",
+      "build": "pl5321hd8ed1ab_0",
+      "sha256": "abdf86828a12a389d0feb0d70501b267842557bae11820e266526aeb6ab2bebe"
+    },
+    {
+      "name": "perl-extutils-cbuilder",
+      "version": "0.280230",
+      "build": "pl5321hdfd78af_2",
+      "sha256": "4f13511a73709368a8b28d41e4b6189cc8bd85800db031585bd18952cb78d8b0"
+    },
+    {
+      "name": "perl-extutils-cppguess",
+      "version": "0.26",
+      "build": "pl5321h9948957_4",
+      "sha256": "587c535e4dab9eae686822b3c89d3446f9b500cc5b23ae2fa70df0c63678b7dd"
+    },
+    {
+      "name": "perl-extutils-makemaker",
+      "version": "7.70",
+      "build": "pl5321hd8ed1ab_0",
+      "sha256": "1d3f342ca74cf2948c3edcfe0d3367b1db0fc64bb163393a2e025336dec3a40c"
+    },
+    {
+      "name": "perl-extutils-manifest",
+      "version": "1.75",
+      "build": "pl5321hdfd78af_0",
+      "sha256": "7ccdcf54478fb4ca1e1a4581034db3b312e6c5007ce45bf2498f802bd2716c27"
+    },
+    {
+      "name": "perl-extutils-parsexs",
+      "version": "3.60",
+      "build": "pl5321hdfd78af_0",
+      "sha256": "5bf23a38278acf1c42322108113f56d85ec85019c8c242aaef3b7d213de52599"
+    },
+    {
+      "name": "perl-file-listing",
+      "version": "6.16",
+      "build": "pl5321hdfd78af_0",
+      "sha256": "a4641bc942ff775a5fede4812239d59c583a9b5d7034c3e54a55ef5047ffaf30"
+    },
+    {
+      "name": "perl-file-path",
+      "version": "2.18",
+      "build": "pl5321hd8ed1ab_0",
+      "sha256": "ac7a0e0c36ec199709c8523132ded35efb84941a1a476b271fd25362dfbf5339"
+    },
+    {
+      "name": "perl-file-slurper",
+      "version": "0.014",
+      "build": "pl5321hdfd78af_0",
+      "sha256": "41275368697ed8887b37a0135d6911170a561ebdc36dbf774ed952accf065826"
+    },
+    {
+      "name": "perl-file-sort",
+      "version": "1.01",
+      "build": "pl5321hdfd78af_3",
+      "sha256": "5c520bb97b4532c0374f0cd7e3d60f0335683ae2a3590b06c1249d36c03da289"
+    },
+    {
+      "name": "perl-file-spec",
+      "version": "3.48_01",
+      "build": "pl5321hdfd78af_2",
+      "sha256": "6cdba1ba8e76eeb512e2f1d98149529404ce3891d626eed215b8f43c45608837"
+    },
+    {
+      "name": "perl-file-temp",
+      "version": "0.2304",
+      "build": "pl5321hd8ed1ab_0",
+      "sha256": "91f9fe152b38441386053876198d0c9437e7b4b5fa7da1e5db48b9e1b21fdae9"
+    },
+    {
+      "name": "perl-getopt-long",
+      "version": "2.58",
+      "build": "pl5321hdfd78af_0",
+      "sha256": "94c17b270316f9b38cf1afa0b1724cdb6bd8349207568dccc1156b9014708c7d"
+    },
+    {
+      "name": "perl-html-parser",
+      "version": "3.81",
+      "build": "pl5321h4ac6f70_1",
+      "sha256": "75da08710f7cda3e96e9e9298f76895ac3ca939d2cb9d532a46f3519e923b8cb"
+    },
+    {
+      "name": "perl-html-tagset",
+      "version": "3.24",
+      "build": "pl5321hdfd78af_0",
+      "sha256": "02b17747b1267771e46dc68bcdc0ffa54fa9ecad958f58b4bf378727d900ef8d"
+    },
+    {
+      "name": "perl-http-cookiejar-lwp",
+      "version": "0.014",
+      "build": "pl5321hdfd78af_0",
+      "sha256": "40e75c970aa1cea1e5e639c67bb8db4f139d7f00baef939a2366687873f5bb15"
+    },
+    {
+      "name": "perl-http-cookies",
+      "version": "6.11",
+      "build": "pl5321hdfd78af_0",
+      "sha256": "c113faf3535de0016a960de68b3fb34ebcd5ad5bcf0c33906ff8270e2f17ef24"
+    },
+    {
+      "name": "perl-http-daemon",
+      "version": "6.16",
+      "build": "pl5321hdfd78af_0",
+      "sha256": "29a478d3e54122bafde045bb1088b98e212b1865f1b188a08a40e7d1e992b3ef"
+    },
+    {
+      "name": "perl-http-date",
+      "version": "6.06",
+      "build": "pl5321hdfd78af_0",
+      "sha256": "1738bdc415ec575646dae5f4f5931a5a335536d4da49ea8609e7988b1f7c8ffd"
+    },
+    {
+      "name": "perl-http-message",
+      "version": "7.01",
+      "build": "pl5321hdfd78af_0",
+      "sha256": "609bb5393cc97e585b062703f99f387500a405cd47c0a2050544b7e4b7dd90d2"
+    },
+    {
+      "name": "perl-http-negotiate",
+      "version": "6.01",
+      "build": "pl5321hdfd78af_4",
+      "sha256": "89668c6121a609e43fa90c86e4ce350b22c679b9369b5db113d69e4ac1a811c8"
+    },
+    {
+      "name": "perl-inc-latest",
+      "version": "0.500",
+      "build": "pl5321ha770c72_0",
+      "sha256": "ff6b6ffffd6ecbed19a00ee41bb54c283d171f3feff7f45e840441551b5ab876"
+    },
+    {
+      "name": "perl-io-compress",
+      "version": "2.214",
+      "build": "pl5321h503566f_0",
+      "sha256": "c42c10b7145c78feb6ec3273518fd2005a3594071999f0ab5e5e5338678bd6c5"
+    },
+    {
+      "name": "perl-io-html",
+      "version": "1.004",
+      "build": "pl5321hdfd78af_0",
+      "sha256": "87764887dfae737b93d7f7af28307559c7e8020e2f9ed24010ea6001b32a53c3"
+    },
+    {
+      "name": "perl-io-socket-ssl",
+      "version": "2.075",
+      "build": "pl5321hd8ed1ab_0",
+      "sha256": "8823966a271a66bf9177e33d258f6611a6c008ee1bc9dd2fd6278de1a4c8c9f2"
+    },
+    {
+      "name": "perl-io-string",
+      "version": "1.08",
+      "build": "pl5321hdfd78af_4",
+      "sha256": "bc9664b4a2cf4444210f31039855de9e56c044ede35a98e0d647969994730dd7"
+    },
+    {
+      "name": "perl-io-tty",
+      "version": "1.20",
+      "build": "pl5321hb9d3cd8_3",
+      "sha256": "45b37e0f68f7939a75738eb64dbaa7df207d66096249770e0972f390231d05f7"
+    },
+    {
+      "name": "perl-ipc-cmd",
+      "version": "1.04",
+      "build": "pl5321hdfd78af_1",
+      "sha256": "85b97919c960fc54335f82a2f72b5126908a926fc59addcc59ce4ab2d45d5ee7"
+    },
+    {
+      "name": "perl-ipc-run",
+      "version": "20250809.0",
+      "build": "pl5321hdfd78af_0",
+      "sha256": "f44082fcc13bd4242eb6bc1628473a7f158f6dfcf52f5e46349deec050e2aa05"
+    },
+    {
+      "name": "perl-json",
+      "version": "4.10",
+      "build": "pl5321hdfd78af_1",
+      "sha256": "c30768595793865d67fe2bf76a34e696a0664ae1f1cef34e31cb16618af22d61"
+    },
+    {
+      "name": "perl-json-xs",
+      "version": "4.04",
+      "build": "pl5321h9948957_0",
+      "sha256": "f16cf35917a5d75fb55cfc69d8651dc72ff4e06370142b447a4864f5de7d97c6"
+    },
+    {
+      "name": "perl-libwww-perl",
+      "version": "6.81",
+      "build": "pl5321hdfd78af_0",
+      "sha256": "8d366c360986652052a506438d059ade1922ee79bb708aa8537ab185cce65ee3"
+    },
+    {
+      "name": "perl-libxml-perl",
+      "version": "0.08",
+      "build": "pl5321hdfd78af_3",
+      "sha256": "019eeb8a85869507fd4bdf0d421dce2256fc5e10d9087b65aefafba21b3f5851"
+    },
+    {
+      "name": "perl-list-moreutils",
+      "version": "0.430",
+      "build": "pl5321hdfd78af_0",
+      "sha256": "2190cc8430bb218ea80f5fc5e2bf75e4e20a27fb83e8c3cb789a18c32854a56c"
+    },
+    {
+      "name": "perl-list-moreutils-xs",
+      "version": "0.430",
+      "build": "pl5321h7b50bb2_5",
+      "sha256": "fe2d360770fe5b856ee1e625eac6b07cea386c64b0866e323c6535eb62b9ceee"
+    },
+    {
+      "name": "perl-locale-maketext-simple",
+      "version": "0.21",
+      "build": "pl5321hdfd78af_3",
+      "sha256": "5b32a6cf776813719a3717e6c6d063ceff2440e87025c4ee8f2e9d842da21d84"
+    },
+    {
+      "name": "perl-lwp-mediatypes",
+      "version": "6.04",
+      "build": "pl5321hdfd78af_1",
+      "sha256": "dfc7c8e099b03ac2cabf40879fc9ba303e5f6a5b13b42c30e7a68f2bf805f62c"
+    },
+    {
+      "name": "perl-lwp-protocol-https",
+      "version": "6.14",
+      "build": "pl5321hdfd78af_1",
+      "sha256": "f2fd9cee85e86e6dac183900bdf682045a859ea889f357b0772f9b9aa7026f20"
+    },
+    {
+      "name": "perl-mime-base64",
+      "version": "3.16",
+      "build": "pl5321hb9d3cd8_3",
+      "sha256": "e6e0361a0c9838128211e81c576f9dbc33f4ba4c2b46f0c21d8e846d625e4144"
+    },
+    {
+      "name": "perl-module-build",
+      "version": "0.4234",
+      "build": "pl5321ha770c72_1",
+      "sha256": "40bc64172a969e87ade758320049c86c6a0d83cf8aeaa69ad218fa463ac6cb5b"
+    },
+    {
+      "name": "perl-module-corelist",
+      "version": "5.20251120",
+      "build": "pl5321hdfd78af_0",
+      "sha256": "78fd7e48fb99a8a437e8625b298a054c6335003eb0df93e33944a81f58aadf5e"
+    },
+    {
+      "name": "perl-module-load",
+      "version": "0.34",
+      "build": "pl5321hdfd78af_0",
+      "sha256": "5bb709f6fb174b8458e82bc9bfc485bc311325adfbee76f39a1a3f5902c55761"
+    },
+    {
+      "name": "perl-module-load-conditional",
+      "version": "0.68",
+      "build": "pl5321hdfd78af_3",
+      "sha256": "14fc576e7251780b52b2fd75bcfe37e25603476bb4b3a091f253af4b41f675e1"
+    },
+    {
+      "name": "perl-module-metadata",
+      "version": "1.000038",
+      "build": "pl5321hdfd78af_0",
+      "sha256": "4c6b659623bfc129e03b2a3e4155e5280e17f908d98a32424e422222fba0ea44"
+    },
+    {
+      "name": "perl-mozilla-ca",
+      "version": "20250602",
+      "build": "pl5321hdfd78af_0",
+      "sha256": "5c1cb94e3f9120cb9b3c062c73e6834b6b0144dcb9525384c358cc19deebf1f5"
+    },
+    {
+      "name": "perl-net-http",
+      "version": "6.24",
+      "build": "pl5321hdfd78af_0",
+      "sha256": "d8a5fa3eb87ced2a2fd21fd01126bc42a09f7403b4344228840a000da71965e9"
+    },
+    {
+      "name": "perl-net-ssleay",
+      "version": "1.92",
+      "build": "pl5321hf14f497_1",
+      "sha256": "a2179889701edb82ff0100f6bd6acfb96d0d80be84bc83580f01d4448dff0149"
+    },
+    {
+      "name": "perl-ntlm",
+      "version": "1.09",
+      "build": "pl5321hdfd78af_5",
+      "sha256": "98bd506a5cba57295be3c990006427c982fdb3652d05f89d99976e32fc3b8b89"
+    },
+    {
+      "name": "perl-params-check",
+      "version": "0.38",
+      "build": "pl5321hdfd78af_2",
+      "sha256": "b85dd61c2f8677b1ba78155314636feb5d8f7afebbf29449d7bdfa7b89260b4c"
+    },
+    {
+      "name": "perl-parent",
+      "version": "0.243",
+      "build": "pl5321hd8ed1ab_0",
+      "sha256": "ec57d9e56ba86d840d5a9e65c665365fb6a290851cd13e6719628f3295eabf34"
+    },
+    {
+      "name": "perl-perl-ostype",
+      "version": "1.010",
+      "build": "pl5321hd8ed1ab_0",
+      "sha256": "a4564b930afda09ecb879fae1c18c23dcbca503ee86604c752d00b1bf3175973"
+    },
+    {
+      "name": "perl-perlio-gzip",
+      "version": "0.20",
+      "build": "pl5321he4a0461_6",
+      "sha256": "1dd3516ba4a659e98b225a9394d371f3c16949d21ef79114f7258d85ce1e5ff1"
+    },
+    {
+      "name": "perl-scalar-list-utils",
+      "version": "1.70",
+      "build": "pl5321hb03c661_0",
+      "sha256": "00678b34a57df53fa31585ff1579f42a6dfc8b1b059fd1b386c6e89573959a9f"
+    },
+    {
+      "name": "perl-sereal",
+      "version": "5.004",
+      "build": "pl5321hdfd78af_0",
+      "sha256": "608da70e9924c25a7b5b2766e26542c723eb6e4635672db5d87163dcee641396"
+    },
+    {
+      "name": "perl-sereal-decoder",
+      "version": "5.004",
+      "build": "pl5321h7b50bb2_0",
+      "sha256": "4def8a59b4c3213c9ec160ad12f20a2f489bb941130a0331ef221f82dda9437a"
+    },
+    {
+      "name": "perl-sereal-encoder",
+      "version": "5.004",
+      "build": "pl5321h7b50bb2_0",
+      "sha256": "95e1625afbdb17d24e19b191f00a76cc00cba7a755550f59ed2624fa7cf1d8f8"
+    },
+    {
+      "name": "perl-set-intervaltree",
+      "version": "0.12",
+      "build": "pl5321h503566f_6",
+      "sha256": "4bac0c6c6b03510b12b4d2c76e81a0b0c4f0ae23763e08b38cfbb4be412836cb"
+    },
+    {
+      "name": "perl-socket",
+      "version": "2.027",
+      "build": "pl5321h5c03b87_6",
+      "sha256": "a8cbf8bf171d4641bfae6ef36f0c4a7605e679b908ea69543524c227bb668ee1"
+    },
+    {
+      "name": "perl-storable",
+      "version": "3.15",
+      "build": "pl5321hb9d3cd8_2",
+      "sha256": "25beba40154a394189d0ff2afd31683d79c9106d47e77e12d20900d053dffaf6"
+    },
+    {
+      "name": "perl-sub-uplevel",
+      "version": "0.2800",
+      "build": "pl5321hb9d3cd8_0",
+      "sha256": "f480ac176754123762aeaada87885eb05324719a1a0492a229840f36c7ab6bd8"
+    },
+    {
+      "name": "perl-test-deep",
+      "version": "1.130",
+      "build": "pl5321hd8ed1ab_0",
+      "sha256": "4d7fe38eb917fc8b5a5745267b43b572589ade3284ae8d417ac435f9598c6ec1"
+    },
+    {
+      "name": "perl-test-differences",
+      "version": "0.72",
+      "build": "pl5321ha770c72_0",
+      "sha256": "1fcee9987c9a465800e59fed3e607e58f7a618e3898cb5679bfe2efe1c1ed32d"
+    },
+    {
+      "name": "perl-test-exception",
+      "version": "0.43",
+      "build": "pl5321hd8ed1ab_0",
+      "sha256": "5e3d992b7f8558b97679d70450620a4034b741482f05765e6ff80a8d5de03d51"
+    },
+    {
+      "name": "perl-test-fatal",
+      "version": "0.016",
+      "build": "pl5321hdfd78af_0",
+      "sha256": "fdf89a3e8481aa1068626b0ff11e5b7b320570fd41b11d0a45e43b100b903ec2"
+    },
+    {
+      "name": "perl-test-harness",
+      "version": "3.44",
+      "build": "pl5321hd8ed1ab_0",
+      "sha256": "99781cbca18a12e23f85428079fc2056a7feef148a4f3a35ecf3c5e56cd45aba"
+    },
+    {
+      "name": "perl-test-most",
+      "version": "0.38",
+      "build": "pl5321hdfd78af_0",
+      "sha256": "8403b3fb189b02e51e36ccf8784e3522b28f923213fbfcf092268b0c53047c75"
+    },
+    {
+      "name": "perl-test-needs",
+      "version": "0.002009",
+      "build": "pl5321hd8ed1ab_0",
+      "sha256": "d8b207fbc89a9997b7412442f0b0e2ac9ded4d0cba2b9e269b4973897142fa2d"
+    },
+    {
+      "name": "perl-test-requiresinternet",
+      "version": "0.05",
+      "build": "pl5321hdfd78af_1",
+      "sha256": "52bc5c78dfb43bd661339eccd437e15c852e217847b3945107ac9d9130606be4"
+    },
+    {
+      "name": "perl-test-warn",
+      "version": "0.37",
+      "build": "pl5321hd8ed1ab_0",
+      "sha256": "781759ddd0d09a719758aa6c06c3c93771a9723b1e90b324434c22fcfda0aba2"
+    },
+    {
+      "name": "perl-test-warnings",
+      "version": "0.031",
+      "build": "pl5321ha770c72_0",
+      "sha256": "2aaea17941fd456bfe44d15e3f3651d7f27be0cb31235d88e48b71ae857d7ef1"
+    },
+    {
+      "name": "perl-text-csv",
+      "version": "2.02",
+      "build": "pl5321hd8ed1ab_0",
+      "sha256": "486a472df8adab2278c5fb3399345227e9a2cb361d7d54482dfcd47b69464117"
+    },
+    {
+      "name": "perl-text-diff",
+      "version": "1.45",
+      "build": "pl5321hd8ed1ab_0",
+      "sha256": "d9943806546b2d59d09f2d0e849eb1e90e40b8120dc1b70930966c1f53c82b94"
+    },
+    {
+      "name": "perl-text-parsewords",
+      "version": "3.31",
+      "build": "pl5321hd8ed1ab_0",
+      "sha256": "175f00efdea4bb96d03f9d1a44a1ca9138bbc9493b09c5b45cc14614eb06c0c2"
+    },
+    {
+      "name": "perl-time-hires",
+      "version": "1.9764",
+      "build": "pl5321h7b50bb2_6",
+      "sha256": "e335157721fefc864e0f15c260e439a22520e90eb1479e2d353dd03bc06bd9ad"
+    },
+    {
+      "name": "perl-time-local",
+      "version": "1.35",
+      "build": "pl5321hdfd78af_0",
+      "sha256": "a3052e33a61382ce1d551af9c5431c921baedab933542af88efe36b7a73c4f7f"
+    },
+    {
+      "name": "perl-timedate",
+      "version": "2.33",
+      "build": "pl5321hdfd78af_2",
+      "sha256": "392dceac070da9f5704bcd6742800dea0f0743139989cd88c1739841e3227641"
+    },
+    {
+      "name": "perl-tree-dag_node",
+      "version": "1.35",
+      "build": "pl5321hdfd78af_0",
+      "sha256": "659a617c11ed23c0bf9caec213b4c7cbd488137b2dea12a0f5592fc9896de799"
+    },
+    {
+      "name": "perl-try-tiny",
+      "version": "0.32",
+      "build": "pl5321ha770c72_1",
+      "sha256": "c4f8ea4f502155cc1554fe8f6073ef5e1b2d8627bd0fd0bb938eee6a18c9b8cc"
+    },
+    {
+      "name": "perl-types-serialiser",
+      "version": "1.01",
+      "build": "pl5321hdfd78af_0",
+      "sha256": "20f61217b16235d0161ad6fa0a234585afcc04ec5a6142c65b5867e26216dfe3"
+    },
+    {
+      "name": "perl-uri",
+      "version": "5.34",
+      "build": "pl5321ha770c72_0",
+      "sha256": "b8ee5b5b4a654ce41e9c676255f8af3e52b448ddc3473b72fe3eba387a9f3b46"
+    },
+    {
+      "name": "perl-url-encode",
+      "version": "0.03",
+      "build": "pl5321h9ee0642_1",
+      "sha256": "4659486c87ee24ae4bc9445dfa3db6ba6a2bc6e039872a6e9f1c6e0031268306"
+    },
+    {
+      "name": "perl-version",
+      "version": "0.9933",
+      "build": "pl5321hb9d3cd8_0",
+      "sha256": "221a850d62dc24089d62c4ca8c7b29d2cf51a95e551fac16b22f390c6d7324bb"
+    },
+    {
+      "name": "perl-www-robotrules",
+      "version": "6.02",
+      "build": "pl5321hdfd78af_4",
+      "sha256": "178ce2320c7dbe2167e5296bb145b7ff60955969ae1c8b47bd63ef42e45786f1"
+    },
+    {
+      "name": "perl-xml-dom",
+      "version": "1.46",
+      "build": "pl5321hdfd78af_1",
+      "sha256": "5d51356aa3d2f46ff6bf060567bbaa30b4a9dcbab8d5abf9cbaa50c8a10aa369"
+    },
+    {
+      "name": "perl-xml-dom-xpath",
+      "version": "0.14",
+      "build": "pl5321hdfd78af_2",
+      "sha256": "d50d8bf14f9562cefe230f2333b26475ffac6b859d72bae19afb02ca52a0245b"
+    },
+    {
+      "name": "perl-xml-parser",
+      "version": "2.44_01",
+      "build": "pl5321hf2e2c51_1004",
+      "sha256": "2f435dc5a99afa903bbed28adc1f435c673a9f72f902719fbdda42297df24c99"
+    },
+    {
+      "name": "perl-xml-regexp",
+      "version": "0.04",
+      "build": "pl5321hdfd78af_3",
+      "sha256": "11763c33389d434c4390f815ae1d6e26a59402d7c5638ac18692dd093f219759"
+    },
+    {
+      "name": "perl-xml-xpathengine",
+      "version": "0.14",
+      "build": "pl5321hdfd78af_3",
+      "sha256": "c1a4c1576b982e2a6aabc072c1f0c857d674b977e09d62434ccebab4b6fff16b"
+    },
+    {
+      "name": "phylip",
+      "version": "3.697",
+      "build": "h7b50bb2_3",
+      "sha256": "33009adf4f1f1a484592d39277f5d0abffb03bb3a64e248bac7ba9dc210d111f"
+    },
+    {
+      "name": "pip",
+      "version": "25.3",
+      "build": "pyh8b19718_0",
+      "sha256": "b67692da1c0084516ac1c9ada4d55eaf3c5891b54980f30f3f444541c2706f1e"
+    },
+    {
+      "name": "pixman",
+      "version": "0.46.4",
+      "build": "h54a6638_1",
+      "sha256": "43d37bc9ca3b257c5dd7bf76a8426addbdec381f6786ff441dc90b1a49143b6a"
+    },
+    {
+      "name": "poa",
+      "version": "2.0",
+      "build": "h7b50bb2_6",
+      "sha256": "42432a403d925ff18087ffdabcd433b864a14623d8aad50237ce36dd9757b09a"
+    },
+    {
+      "name": "prank",
+      "version": "170427",
+      "build": "h9948957_1",
+      "sha256": "21a20fa1b3ebc52e527bcef7261fbdab3cd29c76ad239446ea18bfbc652ffb6c"
+    },
+    {
+      "name": "probcons",
+      "version": "1.12",
+      "build": "h8b12597_1",
+      "sha256": "bd294f30dee9a06cb0b8a228bbf163286ec6309e91738ce5a9331dffbeda0166"
+    },
+    {
+      "name": "probconsrna",
+      "version": "1.10",
+      "build": "h9f5acd7_4",
+      "sha256": "c34e0aa1eb055bb5d7058d33b74f5a7a93a83b6cb7ffd798fa749556178009f3"
+    },
+    {
+      "name": "proda",
+      "version": "1.0",
+      "build": "h503566f_7",
+      "sha256": "b6aa06ae0a5cbfbf92a5b0813c0f20475d7d23eaa6e962b9bf1fc5337cace841"
+    },
+    {
+      "name": "pthread-stubs",
+      "version": "0.4",
+      "build": "hb9d3cd8_1002",
+      "sha256": "9c88f8c64590e9567c6c80823f0328e58d3b1efb0e1c539c0315ceca764e0973"
+    },
+    {
+      "name": "pymongo",
+      "version": "4.15.4",
+      "build": "py310hea6c23e_0",
+      "sha256": "6872a918d11d7c59a3a62b111ced3f1916e53665f05e95dd51349284ee0bdee6"
+    },
+    {
+      "name": "python",
+      "version": "3.10.14",
+      "build": "hd12c33a_0_cpython",
+      "sha256": "76a5d12e73542678b70a94570f7b0f7763f9a938f77f0e75d9ea615ef22aa84c"
+    },
+    {
+      "name": "python_abi",
+      "version": "3.10",
+      "build": "8_cp310",
+      "sha256": "7ad76fa396e4bde336872350124c0819032a9e8a0a40590744ff9527b54351c1"
+    },
+    {
+      "name": "r-askpass",
+      "version": "1.2.1",
+      "build": "r43h2b5f3a1_0",
+      "sha256": "69010e28bc96b2cb30473e35c0950b1c035583340e8dfe5243e9f5e42915a741"
+    },
+    {
+      "name": "r-assertthat",
+      "version": "0.2.1",
+      "build": "r43hc72bb7e_5",
+      "sha256": "3d223a5f549174bce4085faa75d68550e6cadef8d34691340b7fe59a76a7d1ac"
+    },
+    {
+      "name": "r-backports",
+      "version": "1.5.0",
+      "build": "r43hb1dbf0f_1",
+      "sha256": "1956bb988860b03d6b8d8a103a001af8b3e09f22c2f8417b5f23ee0f78891e15"
+    },
+    {
+      "name": "r-base",
+      "version": "4.3.3",
+      "build": "hf0d99cb_1",
+      "sha256": "513faf9b40a7de08fca7e3418a0cdaa56c14b1fbe7f4b5f8fdc0424ec12e396c"
+    },
+    {
+      "name": "r-base64",
+      "version": "2.0.2",
+      "build": "r43ha770c72_0",
+      "sha256": "e02976959efebd99a501cadfbad85d5cf314226c72efcfd975439336005992b9"
+    },
+    {
+      "name": "r-base64enc",
+      "version": "0.1_3",
+      "build": "r43hb1dbf0f_1007",
+      "sha256": "f89ea9e343d5c442452d2da1aef578bc5a9cebbf0772ecb156b3aa27c4cd67a0"
+    },
+    {
+      "name": "r-bit",
+      "version": "4.6.0",
+      "build": "r43h2b5f3a1_0",
+      "sha256": "12d391e4a3a83df0a01d0c3c4e1b7f68d7333c4236b9ffdddd8383857b343896"
+    },
+    {
+      "name": "r-bit64",
+      "version": "4.6.0_1",
+      "build": "r43h2b5f3a1_0",
+      "sha256": "b77f046b4d9edd060518d695befaa2cca02a891eb021ba7d3bb7a36e3fbbef8e"
+    },
+    {
+      "name": "r-blob",
+      "version": "1.2.4",
+      "build": "r43hc72bb7e_2",
+      "sha256": "6725335b326bd7a8cc1742927463410135e265a05502dd6250c37354cc1e3a7f"
+    },
+    {
+      "name": "r-broom",
+      "version": "1.0.9",
+      "build": "r43hc72bb7e_0",
+      "sha256": "4c0508c27872b3ed19a5a518acca7b5671489ac20e516d744b5b5d9a40ae01b9"
+    },
+    {
+      "name": "r-bslib",
+      "version": "0.9.0",
+      "build": "r43hc72bb7e_0",
+      "sha256": "1d25f5eac7611a60e97dc087cde171b73b95398e14ad83abc7a88f6dba9b54cb"
+    },
+    {
+      "name": "r-cachem",
+      "version": "1.1.0",
+      "build": "r43hb1dbf0f_1",
+      "sha256": "720569a848f78fc52a37fba69848a41f2f202a4859f559f30d37bcf3a4be1f66"
+    },
+    {
+      "name": "r-callr",
+      "version": "3.7.6",
+      "build": "r43hc72bb7e_1",
+      "sha256": "2e10922976e336c683cc726eef3566785932d4495f050fa9cccd62f7125daef6"
+    },
+    {
+      "name": "r-cellranger",
+      "version": "1.1.0",
+      "build": "r43hc72bb7e_1007",
+      "sha256": "1fb05dddb87c864ccacffb89857ec3779fdd3c16209d4a36b18ae179815788ad"
+    },
+    {
+      "name": "r-circlize",
+      "version": "0.4.16",
+      "build": "r43hc72bb7e_1",
+      "sha256": "90a7bdea059745d316b79101d2643592e4cffeb6758ac27c920fca3aa17eaa8b"
+    },
+    {
+      "name": "r-cli",
+      "version": "3.6.5",
+      "build": "r43h93ab643_0",
+      "sha256": "50161a9f3a7c24d27c949329ab7090b4e2e0da2925880371b32500057c1bcd52"
+    },
+    {
+      "name": "r-clipr",
+      "version": "0.8.0",
+      "build": "r43hc72bb7e_3",
+      "sha256": "375cd8623a919481fa208a6277dac2e509b97ee72bf1b56e1decbf52bbe559b1"
+    },
+    {
+      "name": "r-clue",
+      "version": "0.3_66",
+      "build": "r43h2b5f3a1_0",
+      "sha256": "6da603574a99bdf9db3eb4ce2072966e024989f4fff243f156279caaab27d516"
+    },
+    {
+      "name": "r-cluster",
+      "version": "2.1.8.1",
+      "build": "r43hb67ce94_0",
+      "sha256": "28b7379df902101a9626cd6d29628705f47988d4737ea7b185d10d9c0d476954"
+    },
+    {
+      "name": "r-codetools",
+      "version": "0.2_20",
+      "build": "r43hc72bb7e_1",
+      "sha256": "28b7c45b169e969a4074762f0a8a0587ac8810a40eff142f905d25bd843233b3"
+    },
+    {
+      "name": "r-colorspace",
+      "version": "2.1_1",
+      "build": "r43hdb488b9_0",
+      "sha256": "c1efd34c7e63f21f6cf615ecae5a2c07b8bd19006aae2904922fa3a0870178d7"
+    },
+    {
+      "name": "r-conflicted",
+      "version": "1.2.0",
+      "build": "r43h785f33e_2",
+      "sha256": "bb2f6f3969a97cc9930f9e341687d2d952704a77ec2ba2b07739378116403f54"
+    },
+    {
+      "name": "r-cpp11",
+      "version": "0.5.2",
+      "build": "r43h785f33e_1",
+      "sha256": "df0f798533937a024c560406275d718adf1b063b7ac748449417099d0aec96cb"
+    },
+    {
+      "name": "r-crayon",
+      "version": "1.5.3",
+      "build": "r43hc72bb7e_1",
+      "sha256": "77764ea98025668e324e334e1095fa7454f6157c0fbb80987749110931f88ad3"
+    },
+    {
+      "name": "r-curl",
+      "version": "7.0.0",
+      "build": "r43h10955f1_0",
+      "sha256": "6e279339818644c55654557c99cb4e8546fcce254b1a21a80a40eb848ec1399a"
+    },
+    {
+      "name": "r-data.table",
+      "version": "1.15.2",
+      "build": "r43h029312a_0",
+      "sha256": "21a852a836d15afdf13698fee662374a7a0587962a29f9518ab58501b347b0ae"
+    },
+    {
+      "name": "r-dbi",
+      "version": "1.2.3",
+      "build": "r43hc72bb7e_1",
+      "sha256": "1d57582451ba07ab7b21973bcbb3cfc35526374c3eec6237085cc5f37ae717b8"
+    },
+    {
+      "name": "r-dbplyr",
+      "version": "2.5.1",
+      "build": "r43hc72bb7e_0",
+      "sha256": "124c7d784a728fa989c11dbcea30bcbee826d54411bc695d93b05f9a203dbd31"
+    },
+    {
+      "name": "r-digest",
+      "version": "0.6.37",
+      "build": "r43h0d4f4ea_0",
+      "sha256": "fa6b14abad4345d72adecf5b7e80948ead2d85a511bf6962014c758614f74868"
+    },
+    {
+      "name": "r-doparallel",
+      "version": "1.0.17",
+      "build": "r43hc72bb7e_3",
+      "sha256": "1a7f0f3b74506bf5503b154adc68e735f60d8fdf680419fde4c10c154960a915"
+    },
+    {
+      "name": "r-dplyr",
+      "version": "1.1.4",
+      "build": "r43h0d4f4ea_1",
+      "sha256": "7b0d0477b5d35f1a0fa552d82566ede4e2a0256685b6f8fb8b1ed6bce1365452"
+    },
+    {
+      "name": "r-dtplyr",
+      "version": "1.3.2",
+      "build": "r43hc72bb7e_0",
+      "sha256": "18e5cd982f6ff914da7bbfddd556ef98cc14950a5cfe73518b2f72f05062f5bf"
+    },
+    {
+      "name": "r-ellipsis",
+      "version": "0.3.2",
+      "build": "r43hb1dbf0f_3",
+      "sha256": "f9c29817821721080e1995b9db966b6618372f9c5167e33742289ae97ace35a7"
+    },
+    {
+      "name": "r-evaluate",
+      "version": "1.0.5",
+      "build": "r43hc72bb7e_0",
+      "sha256": "9c5529b99b49343febf00a51c02b38bb18e64d5049f9b59aa6e94e85588cef58"
+    },
+    {
+      "name": "r-fansi",
+      "version": "1.0.6",
+      "build": "r43hb1dbf0f_1",
+      "sha256": "21ad2a8e582dc1a11acf078c042f753cbbdc52b07510dd8a3f9d49e673f88902"
+    },
+    {
+      "name": "r-farver",
+      "version": "2.1.2",
+      "build": "r43ha18555a_1",
+      "sha256": "82e8f627e1b0d86f91f04b6b60611fb864128a4ff81903d38810e49512372f1f"
+    },
+    {
+      "name": "r-fastmap",
+      "version": "1.2.0",
+      "build": "r43ha18555a_1",
+      "sha256": "6cff350b30e8846ada6b85e814f688e8c281849316457b6f266f12d999ae87d8"
+    },
+    {
+      "name": "r-fitdistrplus",
+      "version": "1.2_4",
+      "build": "r43hc72bb7e_0",
+      "sha256": "157e8ae9fb31f8c447baafde17f4272de894091cef6e0df94495deb85b821d48"
+    },
+    {
+      "name": "r-fontawesome",
+      "version": "0.5.3",
+      "build": "r43hc72bb7e_0",
+      "sha256": "5d922e28df16fd410f535737fa0b329eac477ce81c617f7e38e683807c460ae6"
+    },
+    {
+      "name": "r-forcats",
+      "version": "1.0.0",
+      "build": "r43hc72bb7e_2",
+      "sha256": "f1a7392d1e9b4f9e270d8e161348aea733b3172ddbcc42b9d9c0229412b44cb0"
+    },
+    {
+      "name": "r-foreach",
+      "version": "1.5.2",
+      "build": "r43hc72bb7e_3",
+      "sha256": "efd10d141380aedcd2ced0ec1379a7b799bab8c14f58fd1fdaaed1a2ac0ba27f"
+    },
+    {
+      "name": "r-fs",
+      "version": "1.6.6",
+      "build": "r43h93ab643_0",
+      "sha256": "4e747ef0059084a39baa5220e87ac9843027f062e568630ee2fae2b396821cd1"
+    },
+    {
+      "name": "r-gargle",
+      "version": "1.6.0",
+      "build": "r43h785f33e_0",
+      "sha256": "c67e805b46741ad6b37652d0728ab009544cfbae6acabf18c318bde458e4c696"
+    },
+    {
+      "name": "r-generics",
+      "version": "0.1.4",
+      "build": "r43hc72bb7e_0",
+      "sha256": "74a0d1924f1c697ee32ba5f4c0f71fd79cca378bd00155168db745d4d50304a2"
+    },
+    {
+      "name": "r-getopt",
+      "version": "1.20.4",
+      "build": "r43ha770c72_1",
+      "sha256": "790964f438a34a8eda85d3902097ae49164616a6fef3b7329fdeb85a77cb9ae2"
+    },
+    {
+      "name": "r-getoptlong",
+      "version": "1.0.5",
+      "build": "r43hc72bb7e_3",
+      "sha256": "7b6134a40cb75cc0c2ac88ca7bf588bc40f98c4654095d2190bdbb300790dccc"
+    },
+    {
+      "name": "r-ggplot2",
+      "version": "3.5.2",
+      "build": "r43hc72bb7e_0",
+      "sha256": "fa102880aaa7c52bdd528f49b0340bc147d3a2aeb3fe2a323bed93e36b63ea07"
+    },
+    {
+      "name": "r-globaloptions",
+      "version": "0.1.2",
+      "build": "r43ha770c72_3",
+      "sha256": "fe71369d0b6862035eb5b6e0a5eaa280a097b7ea6e32b1f335657b088f36c5aa"
+    },
+    {
+      "name": "r-glue",
+      "version": "1.8.0",
+      "build": "r43h2b5f3a1_0",
+      "sha256": "386032769e36683b23c360815e2c29048ea71d5a074b3d5f46f8bc6806492073"
+    },
+    {
+      "name": "r-googledrive",
+      "version": "2.1.2",
+      "build": "r43hc72bb7e_0",
+      "sha256": "560207b7b0d098b91a0cff66184e12ddda79a4db485a3d15e84507d5d344e7de"
+    },
+    {
+      "name": "r-googlesheets4",
+      "version": "1.1.2",
+      "build": "r43h785f33e_0",
+      "sha256": "73f054b8e05122b2820d9b9fe269d3f1525ca49a155bee7719cfe7da508fbf07"
+    },
+    {
+      "name": "r-gtable",
+      "version": "0.3.6",
+      "build": "r43hc72bb7e_0",
+      "sha256": "954abe7ea7ac7b07d9c3dec4bba49eb05af2edbba189734f6c17b41cd963286f"
+    },
+    {
+      "name": "r-haven",
+      "version": "2.5.4",
+      "build": "r43h0d4f4ea_1",
+      "sha256": "0bea23cebbc412700b6f4149e6c69a0c4f938fd28ae404aa3ab8d62a1b102c75"
+    },
+    {
+      "name": "r-highr",
+      "version": "0.11",
+      "build": "r43hc72bb7e_1",
+      "sha256": "e1b645bb39892c2a77196ec6faf03579a9ab566009b313b0982855538680a7d2"
+    },
+    {
+      "name": "r-hms",
+      "version": "1.1.3",
+      "build": "r43hc72bb7e_2",
+      "sha256": "5226a1f005948a7cc2426183d06f03a55e51abdc78e7574db7d43f9824bdc761"
+    },
+    {
+      "name": "r-htmltools",
+      "version": "0.5.8.1",
+      "build": "r43ha18555a_1",
+      "sha256": "16d0639cd5bf7c67484dc5e6433cb2cd76cecbc49e3d83da9a756c165c871bef"
+    },
+    {
+      "name": "r-httr",
+      "version": "1.4.7",
+      "build": "r43hc72bb7e_1",
+      "sha256": "292fa4314e0ad1ed67b791c5b8bb2f66b13c17afe4b24a2fcb1b0f3315c48f4c"
+    },
+    {
+      "name": "r-ids",
+      "version": "1.0.1",
+      "build": "r43hc72bb7e_4",
+      "sha256": "119140f3e7b9eccf76377299f6c83a1d2636d3bd160fe99084b24c2c08996938"
+    },
+    {
+      "name": "r-isoband",
+      "version": "0.2.7",
+      "build": "r43ha18555a_3",
+      "sha256": "dc617b350611976a580ece3be3e28807d0eee1fbb5964a61c8f99c8e70512ac9"
+    },
+    {
+      "name": "r-iterators",
+      "version": "1.0.14",
+      "build": "r43hc72bb7e_3",
+      "sha256": "22b980e7bc669af18f178ce8fd9f20a5434f2ca7d675dc956e403ecaafb944ed"
+    },
+    {
+      "name": "r-jquerylib",
+      "version": "0.1.4",
+      "build": "r43hc72bb7e_3",
+      "sha256": "211048ca7af1f61e6f286c1b9df059a6782a986c32a9ef27b37a72b125e5cf56"
+    },
+    {
+      "name": "r-jsonlite",
+      "version": "2.0.0",
+      "build": "r43h2b5f3a1_0",
+      "sha256": "d6a729f06714e859be5486200c961230c91330fd71e869e525e291da6bdacb5c"
+    },
+    {
+      "name": "r-knitr",
+      "version": "1.50",
+      "build": "r43hc72bb7e_0",
+      "sha256": "5f0dfc59b9a1af78f0b4b5095e0bab94d6201ff2600151cb5ff5a85868ec9e64"
+    },
+    {
+      "name": "r-labeling",
+      "version": "0.4.3",
+      "build": "r43hc72bb7e_1",
+      "sha256": "f0ec797acb95738cb39a9544de112f08198b6370eaea7a30beba3d93939ca6d8"
+    },
+    {
+      "name": "r-lattice",
+      "version": "0.22_7",
+      "build": "r43h2b5f3a1_0",
+      "sha256": "79cd66c7cd01ac6862ae977595707c87419e80473c55348a2a5f2b8348f90aea"
+    },
+    {
+      "name": "r-lifecycle",
+      "version": "1.0.4",
+      "build": "r43hc72bb7e_1",
+      "sha256": "3fa1744d7bbce2f10dfb956f51bf92b11cde4d27b6f94b52d1e77e5e75a1f937"
+    },
+    {
+      "name": "r-lubridate",
+      "version": "1.9.4",
+      "build": "r43h2b5f3a1_0",
+      "sha256": "b8ca00db70eb183106f36fea6908a102ad993243488aa96fc5700b3b2fe92f05"
+    },
+    {
+      "name": "r-magrittr",
+      "version": "2.0.3",
+      "build": "r43hb1dbf0f_3",
+      "sha256": "7812c24da1b48c408bcfac9c7b0ea76fec952e8948b4fc28c4579822e8712b60"
+    },
+    {
+      "name": "r-mass",
+      "version": "7.3_60.0.1",
+      "build": "r43hb1dbf0f_1",
+      "sha256": "fada325f851e7b6c96d0ccadc5e99010e7286fda9e72fb0faad825520b1b7894"
+    },
+    {
+      "name": "r-matrix",
+      "version": "1.6_5",
+      "build": "r43he966344_1",
+      "sha256": "a3d9fc01743db20f98a85c026652dc54bb5086819f0fd0801cf3a13345026b2d"
+    },
+    {
+      "name": "r-matrixstats",
+      "version": "1.5.0",
+      "build": "r43h2b5f3a1_0",
+      "sha256": "5717afb7497bf42866418a37bd628ec15bb051492168f91642212ed541f6840c"
+    },
+    {
+      "name": "r-memoise",
+      "version": "2.0.1",
+      "build": "r43hc72bb7e_3",
+      "sha256": "69adb690db9d150672c3575b1d3f0e2bbd6bd1991116ae0fbbd46d6f98a341a5"
+    },
+    {
+      "name": "r-mgcv",
+      "version": "1.9_3",
+      "build": "r43h2ae2be5_0",
+      "sha256": "86ac34cfeacf42b889fa09af828d04725fe0e11365af28e05a463506851d8c11"
+    },
+    {
+      "name": "r-mime",
+      "version": "0.13",
+      "build": "r43h2b5f3a1_0",
+      "sha256": "0940ce93e0883816b99c6114acab90fec0ee525d42148498703cf49d5ecd80ed"
+    },
+    {
+      "name": "r-modelr",
+      "version": "0.1.11",
+      "build": "r43hc72bb7e_2",
+      "sha256": "df667af19826269d49ea7208770758a77fb18d7a5466506041d20a6d5f9c84e1"
+    },
+    {
+      "name": "r-munsell",
+      "version": "0.5.1",
+      "build": "r43hc72bb7e_1",
+      "sha256": "29c4e7b63e8b76041f2156fecd245eb8b18a961d724e881e1a90497b3d152285"
+    },
+    {
+      "name": "r-nlme",
+      "version": "3.1_168",
+      "build": "r43hb67ce94_0",
+      "sha256": "27d60f6272d44b7d8f6f6fd708f4a0922a304adee21467abb16f8d98db6b72d2"
+    },
+    {
+      "name": "r-nozzle.r1",
+      "version": "1.1_1.1",
+      "build": "r43ha770c72_3",
+      "sha256": "b1ad6a54484b1586f2472461dbbfd14155b84723fbe418b07b3eb2016523e618"
+    },
+    {
+      "name": "r-openssl",
+      "version": "2.3.3",
+      "build": "r43he8289e2_0",
+      "sha256": "0a04c7fb1b16520dd9833e0edff340672e3499fde3a45bdff2f0e51961afdb7c"
+    },
+    {
+      "name": "r-optparse",
+      "version": "1.7.5",
+      "build": "r43hc72bb7e_1",
+      "sha256": "abb952034a0bd16b6d91ff49b263018afd71b929d9a0ff377c4dd44b457c6974"
+    },
+    {
+      "name": "r-pillar",
+      "version": "1.11.0",
+      "build": "r43hc72bb7e_0",
+      "sha256": "612d2104e30e466439993ee3bf4a3068f5ca81cb3fefa209cd8842ae7820a8ef"
+    },
+    {
+      "name": "r-pkgconfig",
+      "version": "2.0.3",
+      "build": "r43hc72bb7e_4",
+      "sha256": "165008a79554f27704737d56b89b3c7298adaf56d5c70d4004dd95ae99c64b20"
+    },
+    {
+      "name": "r-png",
+      "version": "0.1_8",
+      "build": "r43h21f035c_2",
+      "sha256": "e0c6b264de3c85f232eb782cb06c7aca3aeb70c8d8844922d711921e8b2c9526"
+    },
+    {
+      "name": "r-prettyunits",
+      "version": "1.2.0",
+      "build": "r43hc72bb7e_1",
+      "sha256": "24ba3435344c08325190abe3e515364639634639f6772e9aa3c82adba0768bdc"
+    },
+    {
+      "name": "r-processx",
+      "version": "3.8.6",
+      "build": "r43h2b5f3a1_0",
+      "sha256": "20a44d786af02a6131e0c854b4b643fb9a22f5040277709be41ac5542d8ee7af"
+    },
+    {
+      "name": "r-progress",
+      "version": "1.2.3",
+      "build": "r43hc72bb7e_1",
+      "sha256": "4d106ab46647ac469ca879fb1b26bf5e50ed50a40e0aeced67014c7c8a865c21"
+    },
+    {
+      "name": "r-ps",
+      "version": "1.9.1",
+      "build": "r43h2b5f3a1_0",
+      "sha256": "8c5704e907d45becfc39b1b2db30d405f337a43bb5de835e2945bbfb968fc3a2"
+    },
+    {
+      "name": "r-purrr",
+      "version": "1.1.0",
+      "build": "r43h54b55ab_0",
+      "sha256": "10185fd77275eff5df238a716288dd5a6ad6712af4b15894bef8e8f9a350b008"
+    },
+    {
+      "name": "r-r6",
+      "version": "2.6.1",
+      "build": "r43hc72bb7e_0",
+      "sha256": "7da19f2c4302ab73d947604c90c6578d97bb8da769b28d2a493a3900c8cadd9c"
+    },
+    {
+      "name": "r-ragg",
+      "version": "1.3.3",
+      "build": "r43h9aa3752_0",
+      "sha256": "69b78ca288a7476711bba5f33c8fa789c4c6803581baa27a58777244a4e04784"
+    },
+    {
+      "name": "r-rappdirs",
+      "version": "0.3.3",
+      "build": "r43hb1dbf0f_3",
+      "sha256": "28dcc1e6debd50f398c10783c7ead3917a2105c848d48f0c7a9df4b670eb759a"
+    },
+    {
+      "name": "r-rcolorbrewer",
+      "version": "1.1_3",
+      "build": "r43h785f33e_3",
+      "sha256": "830a208355b612b1e548ff0be5df46b1ad2b41c9303cafb9bb99047b4727b0fd"
+    },
+    {
+      "name": "r-readr",
+      "version": "2.1.5",
+      "build": "r43h0d4f4ea_1",
+      "sha256": "547f68732ea283b802c484ed8b9e2ee4d3945ea7341ced3181c73da878672934"
+    },
+    {
+      "name": "r-readxl",
+      "version": "1.4.5",
+      "build": "r43h328fee5_0",
+      "sha256": "e6b256fb3ebc069f47b77f5ad8c09f64fbf21e7d1fb85ae63a885305886bf663"
+    },
+    {
+      "name": "r-rematch",
+      "version": "2.0.0",
+      "build": "r43hc72bb7e_1",
+      "sha256": "80a8d0bfa6da5e97b68665cf20faa3f8a60da5a1aa2d499e34d4982a89c303ad"
+    },
+    {
+      "name": "r-rematch2",
+      "version": "2.1.2",
+      "build": "r43hc72bb7e_4",
+      "sha256": "4b24bef521586c98dee5058735d8ba7ce3772efc4713f12f1fa99aea7cc4eb87"
+    },
+    {
+      "name": "r-reprex",
+      "version": "2.1.1",
+      "build": "r43hc72bb7e_1",
+      "sha256": "c8d138182c65dac589654d193da90a41391251711ec4eb6619b928b2a22c0f7b"
+    },
+    {
+      "name": "r-rjson",
+      "version": "0.2.23",
+      "build": "r43h93ab643_0",
+      "sha256": "ba196722e4a637305721cd051bda4e2dfc876ee486879a0d328435d3b4e87177"
+    },
+    {
+      "name": "r-rlang",
+      "version": "1.1.6",
+      "build": "r43h93ab643_0",
+      "sha256": "abffd4a1a86b16a3ef3fa56f9eb8a94502f353092e91332fe533a7e14eafbc19"
+    },
+    {
+      "name": "r-rmarkdown",
+      "version": "2.29",
+      "build": "r43hc72bb7e_0",
+      "sha256": "4ab2f607c0caf708957115afc8b476472efdd723f8a36f24399190b45cb01896"
+    },
+    {
+      "name": "r-rstudioapi",
+      "version": "0.17.1",
+      "build": "r43hc72bb7e_0",
+      "sha256": "e822121141312733e7d08f9fe879e4981b05a4db675eaabce400d18f728c3135"
+    },
+    {
+      "name": "r-rsvg",
+      "version": "2.6.0",
+      "build": "r43hc7fd59d_1",
+      "sha256": "f928895030cb9a18ecc54e6f1676aa60280cfa0017114ec7424de7844021425f"
+    },
+    {
+      "name": "r-rvest",
+      "version": "1.0.5",
+      "build": "r43hc72bb7e_0",
+      "sha256": "483cf5914f829b9fd583b64d16b4510d7a0a1d27cd4343437fd1ac3fade1e42d"
+    },
+    {
+      "name": "r-sass",
+      "version": "0.4.10",
+      "build": "r43h93ab643_0",
+      "sha256": "0a561a42c3a7cfad79a34d91085c7c45194fa109c767ba7b3c28119919d4f6c8"
+    },
+    {
+      "name": "r-scales",
+      "version": "1.4.0",
+      "build": "r43hc72bb7e_0",
+      "sha256": "327f489acea0a1057de4f8f9869283f960136006a6c59fe92e7594d5f5647a2d"
+    },
+    {
+      "name": "r-selectr",
+      "version": "0.4_2",
+      "build": "r43hc72bb7e_4",
+      "sha256": "87016b8e13fffe389e06f31ee33d3eacdd3b0865bf71daad7472843e2e20b0c2"
+    },
+    {
+      "name": "r-shape",
+      "version": "1.4.6.1",
+      "build": "r43ha770c72_1",
+      "sha256": "386a3e131a035ca29581291deee9c2e7b055aa940d405300d87aecdac825cd57"
+    },
+    {
+      "name": "r-stringi",
+      "version": "1.8.4",
+      "build": "r43ha8ce623_2",
+      "sha256": "c1cdddb157899e826142468dd7ea75d8e83d22afb62ddc59b357cd5c59b2488e"
+    },
+    {
+      "name": "r-stringr",
+      "version": "1.5.2",
+      "build": "r43h785f33e_0",
+      "sha256": "bc37452f8aa402d40edb58e4974660e6ed37e305eab44b6c52da5776abff199e"
+    },
+    {
+      "name": "r-survival",
+      "version": "3.8_3",
+      "build": "r43h2b5f3a1_0",
+      "sha256": "e06c607398fa5a44a84fe700d79f0bf3eea3b79875d96b2c56f88a592e60a079"
+    },
+    {
+      "name": "r-svglite",
+      "version": "2.1.3",
+      "build": "r43h3d53355_1",
+      "sha256": "6c0ec3b3182c6cbfae3249b2967e64426322afea5a4d940d5c1d11dab713956b"
+    },
+    {
+      "name": "r-sys",
+      "version": "3.4.3",
+      "build": "r43h2b5f3a1_0",
+      "sha256": "ebd762d2512bd6ca2da8452eb73d83e1f3913bfd8931a088adb25c4f2932b423"
+    },
+    {
+      "name": "r-systemfonts",
+      "version": "1.2.1",
+      "build": "r43h5c043a3_0",
+      "sha256": "d00e31585be717d55819481366926dc5e8d0d68fb704d36e509832261cccb4b2"
+    },
+    {
+      "name": "r-textshaping",
+      "version": "0.4.0",
+      "build": "r43ha47bcaa_2",
+      "sha256": "9190207c0c19e95542dce537cd621cf58315064130cc6aee8b427040da9ebb20"
+    },
+    {
+      "name": "r-tibble",
+      "version": "3.3.0",
+      "build": "r43h2b5f3a1_0",
+      "sha256": "fff2641f31b314a5d1c5f71e2ec36eb2b8e808e0376d5fc3c4db836230ef717e"
+    },
+    {
+      "name": "r-tidyr",
+      "version": "1.3.1",
+      "build": "r43h0d4f4ea_1",
+      "sha256": "ed3441377e331540aeb2790c741770d2396672751117f665edaa75745b12cae8"
+    },
+    {
+      "name": "r-tidyselect",
+      "version": "1.2.1",
+      "build": "r43hc72bb7e_1",
+      "sha256": "47d2aa15d4dd24630c1d22612717043392b6d7d71f62debdb4b5daada7074761"
+    },
+    {
+      "name": "r-tidyverse",
+      "version": "2.0.0",
+      "build": "r43h785f33e_2",
+      "sha256": "a7511102a3c77b93f76dba2835fc667650b47f87787a3b55d02cf2614c94563f"
+    },
+    {
+      "name": "r-timechange",
+      "version": "0.3.0",
+      "build": "r43ha18555a_1",
+      "sha256": "c7e6b5f2f394b589825e2fa7ef42b54db45efcd32f51278b7d0f271c1cfc4fc9"
+    },
+    {
+      "name": "r-tinytex",
+      "version": "0.57",
+      "build": "r43hc72bb7e_0",
+      "sha256": "9d1061d8aeffac7bcb4f8a0b927daf7fe0df9f7239b062f6ee0db06973b55593"
+    },
+    {
+      "name": "r-tzdb",
+      "version": "0.5.0",
+      "build": "r43h3697838_1",
+      "sha256": "6392381fbf8c8d412f2d6567a16ab48413321b9038326113202bfe5a2ae52004"
+    },
+    {
+      "name": "r-utf8",
+      "version": "1.2.6",
+      "build": "r43h2b5f3a1_0",
+      "sha256": "fd2677c1425d34fdc02b0b8a1a1559749018ec56a73d7656ad519771367cf8f0"
+    },
+    {
+      "name": "r-uuid",
+      "version": "1.2_1",
+      "build": "r43hdb488b9_0",
+      "sha256": "c26257dd49c70178319ba27bde1a2cd1cad709485304913d29b4db0b52ec2f44"
+    },
+    {
+      "name": "r-vctrs",
+      "version": "0.6.5",
+      "build": "r43h0d4f4ea_1",
+      "sha256": "f0d086f275bbd590678e3bc43b7a8ac7e4402a15727efdff0308b16efcbeac03"
+    },
+    {
+      "name": "r-viridislite",
+      "version": "0.4.2",
+      "build": "r43hc72bb7e_2",
+      "sha256": "03ee114f1194bd5ca6f2bfeb9aac61f170ffc6ec23920371bd3cd26e8d6cb9b2"
+    },
+    {
+      "name": "r-vroom",
+      "version": "1.6.5",
+      "build": "r43h0d4f4ea_1",
+      "sha256": "be61c3b6167d4a459fdc03ad0656a39a01413bb288a93dc17e09dfacdda04f7d"
+    },
+    {
+      "name": "r-withr",
+      "version": "3.0.2",
+      "build": "r43hc72bb7e_0",
+      "sha256": "a23c7736286776328ba71f2922c533c59e09b8f11516aed13d1b6b282f14f57a"
+    },
+    {
+      "name": "r-xfun",
+      "version": "0.53",
+      "build": "r43h3697838_0",
+      "sha256": "c6a3f33b3ad2d10b6f7bd355910986e9218cf02b16ef34f48c4aed68b316190d"
+    },
+    {
+      "name": "r-xml2",
+      "version": "1.3.6",
+      "build": "r43h8194278_2",
+      "sha256": "87d885d36d2c28e91ed80c6e6319d3c129a66449b6dad923b12a82d31a0f8043"
+    },
+    {
+      "name": "r-yaml",
+      "version": "2.3.10",
+      "build": "r43hdb488b9_0",
+      "sha256": "c11de3a477f233ee32467e2e084dc2194dccd597082bab1e6004d0d27bf7976d"
+    },
+    {
+      "name": "raxml",
+      "version": "8.2.13",
+      "build": "h7b50bb2_3",
+      "sha256": "2a974acb73d07dc7e142c997101f14ce865ea4b8f8fb203849002848c37171b9"
+    },
+    {
+      "name": "readline",
+      "version": "8.2",
+      "build": "h8c095d6_2",
+      "sha256": "2d6d0c026902561ed77cd646b5021aef2d4db22e57a5b0178dfc669231e06d2c"
+    },
+    {
+      "name": "sap",
+      "version": "1.1.3",
+      "build": "h7b50bb2_5",
+      "sha256": "4ce28fd244ff975e45ea17a5ababa79f20dba03312e21ca40469454107f21e5b"
+    },
+    {
+      "name": "sed",
+      "version": "4.9",
+      "build": "h6688a6e_0",
+      "sha256": "ee826aa0c6157d4a947722b1205964482ff8e88136bd3161864f8cefdca85b5b"
+    },
+    {
+      "name": "setuptools",
+      "version": "80.9.0",
+      "build": "pyhff2d567_0",
+      "sha256": "972560fcf9657058e3e1f97186cc94389144b46dbdf58c807ce62e83f977e863"
+    },
+    {
+      "name": "sniffio",
+      "version": "1.3.1",
+      "build": "pyhd8ed1ab_2",
+      "sha256": "dce518f45e24cd03f401cb0616917773159a210c19d601c5f2d4e0e5879d30ad"
+    },
+    {
+      "name": "sysroot_linux-64",
+      "version": "2.39",
+      "build": "hc4b9eeb_3",
+      "sha256": "fbbb1b0eacff228b4a2dbc2055f0a4518b6a174e1f91c8945ff4585a009f880b"
+    },
+    {
+      "name": "t-coffee",
+      "version": "13.46.2.7c9e712d",
+      "build": "pl5321hb2a3317_0",
+      "sha256": "4a4b4a8168a04d236b084f55461de2e69f78bf58fbf5fa5e547b4fc03fcb10fb"
+    },
+    {
+      "name": "tk",
+      "version": "8.6.13",
+      "build": "noxft_h4845f30_101",
+      "sha256": "e0569c9caa68bf476bead1bed3d79650bb080b532c64a4af7d8ca286c08dea4e"
+    },
+    {
+      "name": "tktable",
+      "version": "2.10",
+      "build": "h8d826fa_7",
+      "sha256": "dd5d8aa7f434acbe4ef5a54f5f2c221650f6c25a4c5ad62c46b36267e1b8fb9b"
+    },
+    {
+      "name": "tmalign",
+      "version": "20170708",
+      "build": "h8d36177_7",
+      "sha256": "70ae17dd92cdd2aa05efa485d5a0b673ad9a59662a85213c884f79576cceaa51"
+    },
+    {
+      "name": "tzdata",
+      "version": "2025b",
+      "build": "h78e105d_0",
+      "sha256": "5aaa366385d716557e365f0a4e9c3fca43ba196872abbbe3d56bb610d131e192"
+    },
+    {
+      "name": "unzip",
+      "version": "6.0",
+      "build": "hb03c661_4",
+      "sha256": "489ee14dcc1080e45d07531e89b1c690a8df68ca6a817ade536e6ef4cdc77b9e"
+    },
+    {
+      "name": "vardict-java",
+      "version": "1.8.3",
+      "build": "hdfd78af_0",
+      "sha256": "fe3005a8d0c24e2016f7904e10db1ee00eaf5928c969cb6381ea6bfbe8fa9d89"
+    },
+    {
+      "name": "viennarna",
+      "version": "2.7.0",
+      "build": "py310pl5321head1c4d_0",
+      "sha256": "32bed2f76308f286f03a730c91766cfd76dfd76728f2bb1358524cf2b2fe1cd7"
+    },
+    {
+      "name": "wheel",
+      "version": "0.45.1",
+      "build": "pyhd8ed1ab_1",
+      "sha256": "1b34021e815ff89a4d902d879c3bd2040bc1bd6169b32e9427497fa05c55f1ce"
+    },
+    {
+      "name": "xorg-fixesproto",
+      "version": "5.0",
+      "build": "hb9d3cd8_1003",
+      "sha256": "07268980b659a84a4bac64b475329348e9cf5fa4aee255fa94aa0407ae5b804c"
+    },
+    {
+      "name": "xorg-inputproto",
+      "version": "2.3.2",
+      "build": "hb9d3cd8_1003",
+      "sha256": "77eea289f9d3fa753a290f988533c842694b826fe1900abd6d7b142c528512ba"
+    },
+    {
+      "name": "xorg-kbproto",
+      "version": "1.0.7",
+      "build": "hb9d3cd8_1003",
+      "sha256": "849555ddf7fee334a5a6be9f159d2931c9d076ffb310a9e75b9124f789049d3e"
+    },
+    {
+      "name": "xorg-libice",
+      "version": "1.1.2",
+      "build": "hb9d3cd8_0",
+      "sha256": "c12396aabb21244c212e488bbdc4abcdef0b7404b15761d9329f5a4a39113c4b"
+    },
+    {
+      "name": "xorg-libsm",
+      "version": "1.2.6",
+      "build": "he73a12e_0",
+      "sha256": "277841c43a39f738927145930ff963c5ce4c4dacf66637a3d95d802a64173250"
+    },
+    {
+      "name": "xorg-libx11",
+      "version": "1.8.9",
+      "build": "h8ee46fc_0",
+      "sha256": "3e53ba247f1ad68353f18aceba5bf8ce87e3dea930de85d36946844a7658c9fb"
+    },
+    {
+      "name": "xorg-libxau",
+      "version": "1.0.12",
+      "build": "hb03c661_1",
+      "sha256": "6bc6ab7a90a5d8ac94c7e300cc10beb0500eeba4b99822768ca2f2ef356f731b"
+    },
+    {
+      "name": "xorg-libxdmcp",
+      "version": "1.1.5",
+      "build": "hb03c661_1",
+      "sha256": "25d255fb2eef929d21ff660a0c687d38a6d2ccfbcbf0cc6aa738b12af6e9d142"
+    },
+    {
+      "name": "xorg-libxext",
+      "version": "1.3.4",
+      "build": "h0b41bf4_2",
+      "sha256": "73e5cfbdff41ef8a844441f884412aa5a585a0f0632ec901da035a03e1fe1249"
+    },
+    {
+      "name": "xorg-libxfixes",
+      "version": "5.0.3",
+      "build": "h7f98852_1004",
+      "sha256": "1e426a1abb774ef1dcf741945ed5c42ad12ea2dc7aeed7682d293879c3e1e4c3"
+    },
+    {
+      "name": "xorg-libxi",
+      "version": "1.7.10",
+      "build": "h4bc722e_1",
+      "sha256": "e1416eb435e3d903bc658e3c637f0e87efd2dca290fe70daf29738b3a3d1f8ff"
+    },
+    {
+      "name": "xorg-libxrender",
+      "version": "0.9.11",
+      "build": "hd590300_0",
+      "sha256": "26da4d1911473c965c32ce2b4ff7572349719eaacb88a066db8d968a4132c3f7"
+    },
+    {
+      "name": "xorg-libxt",
+      "version": "1.3.0",
+      "build": "hd590300_1",
+      "sha256": "e7648d1efe2e858c4bc63ccf4a637c841dc971b37ded85a01be97a5e240fecfa"
+    },
+    {
+      "name": "xorg-libxtst",
+      "version": "1.2.5",
+      "build": "h4bc722e_0",
+      "sha256": "0139b52c3cbce57bfd1d120c41637bc239430faff4aa0445f58de0adf4c4b976"
+    },
+    {
+      "name": "xorg-recordproto",
+      "version": "1.14.2",
+      "build": "hb9d3cd8_1003",
+      "sha256": "fa721a0a041453612f9dc03059905cf7426669ab8795e1b46d1b0f61c332b1ea"
+    },
+    {
+      "name": "xorg-renderproto",
+      "version": "0.11.1",
+      "build": "hb9d3cd8_1003",
+      "sha256": "54dd934b0e1c942e54759eb13672fd59b7e523fabea6e69a32d5bf483e45b329"
+    },
+    {
+      "name": "xorg-xextproto",
+      "version": "7.3.0",
+      "build": "hb9d3cd8_1004",
+      "sha256": "f302a3f6284ee9ad3b39e45251d7ed15167896564dc33e006077a896fd3458a6"
+    },
+    {
+      "name": "xorg-xproto",
+      "version": "7.0.31",
+      "build": "hb9d3cd8_1008",
+      "sha256": "ea02425c898d6694167952794e9a865e02e14e9c844efb067374f90b9ce8ce33"
+    },
+    {
+      "name": "xz",
+      "version": "5.8.1",
+      "build": "hbcc6ac9_2",
+      "sha256": "802725371682ea06053971db5b4fb7fbbcaee9cb1804ec688f55e51d74660617"
+    },
+    {
+      "name": "xz-gpl-tools",
+      "version": "5.8.1",
+      "build": "hbcc6ac9_2",
+      "sha256": "840838dca829ec53f1160f3fca6dbfc43f2388b85f15d3e867e69109b168b87b"
+    },
+    {
+      "name": "xz-tools",
+      "version": "5.8.1",
+      "build": "hb9d3cd8_2",
+      "sha256": "58034f3fca491075c14e61568ad8b25de00cb3ae479de3e69be6d7ee5d3ace28"
+    },
+    {
+      "name": "zlib",
+      "version": "1.2.13",
+      "build": "h4ab18f5_6",
+      "sha256": "534824ea44939f3e59ca8ebb95e3ece6f50f9d2a0e69999fbc692311252ed6ac"
+    },
+    {
+      "name": "zstd",
+      "version": "1.5.6",
+      "build": "ha6fb4c9_0",
+      "sha256": "c558b9cc01d9c1444031bd1ce4b9cff86f9085765f17627a6cd85fc623c8a02b"
+    }
+  ],
+  "clinical_scope": "Public control validation evaluates released software behavior. Paper-specific version was unreported."
+}
