@@ -82,3 +82,13 @@ samtools index p036-clipped/output.bam
 With the pinned 2.2.1 release and the software control input, filtering and clipping also completed using a plain FASTA with neither a .dict nor a .fai sidecar. Zipping succeeded with the dictionary alone. BWA and other alignment or random-access steps have their own index requirements.
 
 The original duplex QC operation writes family size, duplex family size, UMI count, duplex UMI count and yield tables under the `metrics` prefix. It produces `metrics.duplex_qc.pdf` when its R plot completes. Family QC for P036 consumes the paired grouped reads before consensus calling. [Original metrics tool](https://github.com/fulcrumgenomics/fgbio/blob/2.2.1/src/main/scala/com/fulcrumgenomics/umi/CollectDuplexSeqMetrics.scala)
+
+## Verify reference and plotting behavior
+
+Use the completed P036 designed control directory from the stage-comparison script and its chr17 reference directory. The dependency verifier runs the original and packaged stages on identical files with different reference sidecars and an R-free PATH. It checks every ordered BAM record and typed tag, runs an indexed interval lookup, compares numeric QC tables, and records the expected missing-resource warnings. It requires Python 3.11+, Java and SAMtools. [Stage-control source](../../../tools/literature/fgbio/workflow_control.py) · [Dependency verifier](../../../tools/literature/fgbio/dependency_controls.py) · [Observed outcomes](DEPENDENCY-CONTROLS.json)
+
+```bash
+python3 tools/literature/fgbio/dependency_controls.py \
+  --original-jar fgbio-2.2.1.jar --producer-jar "$OMICS_JAR" --producer-sha256 "$OMICS_SHA256" \
+  --fixture "$P036_DESIGNED_CONTROL" --references "$CHR17_REFERENCE_DIR" --out dependency-check
+```

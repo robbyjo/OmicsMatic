@@ -1,0 +1,322 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "tool": "fgbio",
+  "profile": "P036",
+  "release": "2.2.1",
+  "source_commit": "7a2ed42c3924aa80e0e27efd1bc1f94ec022aeac",
+  "fgbio_jar": {
+    "bytes": 39391058,
+    "sha256": "bb875e9a9218b841f39bdd007492b56be25b4d112ef7c22311c554b7b60fcd2c"
+  },
+  "omicsmatic_jar": {
+    "bytes": 250193638,
+    "sha256": "ca773e0b9001d82471a54db6ce2b1989aa1316355c63b3f5762da413a89d2618"
+  },
+  "fixture": "Designed chr17 duplex software control from tools/literature/fgbio/workflow_control.py; contains no patient input.",
+  "comparison": "Direct release JAR and packaged P036 stage used identical inputs. Ordered records compare all 11 SAM fields and every typed optional tag. Optional tags were sorted by name for comparison. Stored BAM/index hashes describe each original byte stream.",
+  "input_files": {
+    "raw-zip.sam": {
+      "bytes": 32605,
+      "sha256": "96293c7e152edb2ab6664497273f0a5d6cafb14ef040e190f778b4bf3a559707"
+    },
+    "reads/output.bam": {
+      "bytes": 1231,
+      "sha256": "0ab14ec3bdc3e64dd70e6f4f21930d23062ed5380f6d836aa7074ad065f1c63d"
+    },
+    "consensus-zip/output.bam": {
+      "bytes": 1693,
+      "sha256": "01973ebd15f52254ff5dc639a99b0f262c05bd3ba1841000290f559c9ca05cdc"
+    },
+    "queryname.bam": {
+      "bytes": 1686,
+      "sha256": "95a0f24fb154a7857103ecee3d706359b60d9345256159cdf333b9abd7e83d23"
+    },
+    "group/output.bam": {
+      "bytes": 1980,
+      "sha256": "85edb034cb99fe1107ca326a440174ac982b7f0c4ab9bfc23e05190a7bed842a"
+    }
+  },
+  "reference_files": {
+    "chr17.fa": {
+      "bytes": 84922597,
+      "sha256": "0394ddbeb01357968cbd490591ab79ea779c7eb3c215ad1004448220dcb1ae9f"
+    },
+    "chr17.dict": {
+      "bytes": 183,
+      "sha256": "dd8797ab87880f59e98609c718ca325050fbd3fd0b82a8001acc4c66ba9ea71f"
+    },
+    "chr17.fa.fai": {
+      "bytes": 23,
+      "sha256": "9597aca42ec115a11a5212f8098780c759627cceb30ca8e03cf2243df2c90a3d"
+    }
+  },
+  "verification_code_sha256": "291a06a838d2f593c08b65c32aae269c281bf2d880f14c71aa05f3ffe106afb5",
+  "source_files": {
+    "zipper": "src/main/scala/com/fulcrumgenomics/bam/ZipperBams.scala",
+    "plot": "src/main/scala/com/fulcrumgenomics/umi/CollectDuplexSeqMetrics.scala"
+  },
+  "test_design": {
+    "FASTA": "Every directory has the same FASTA. none, fai and dict specify the adjacent sidecar set.",
+    "R": "Both numeric QC runs used a PATH containing no executable; Java was invoked by absolute path."
+  },
+  "cases": [
+    {
+      "case": "none-ZipperBams",
+      "fgbio_operation": "ZipperBams",
+      "reference_sidecars_or_R": "none",
+      "original_exit": 1,
+      "packaged_exit": 3,
+      "original_output_files": {},
+      "packaged_output_files": {},
+      "dependency_diagnostic": "Original dictionary lookup failure; packaged SKIP3 names the samtools dict recovery command."
+    },
+    {
+      "case": "none-FilterConsensusReads",
+      "fgbio_operation": "FilterConsensusReads",
+      "reference_sidecars_or_R": "none",
+      "original_exit": 0,
+      "packaged_exit": 0,
+      "original_output_files": {
+        "FilterConsensusReads.bam": {
+          "bytes": 1660,
+          "sha256": "f55a4bcd1fd1cf34ea872bce6dd7908cece8ee0a45cfd5fb70c2d8114a15b259"
+        }
+      },
+      "packaged_output_files": {
+        "output.bam": {
+          "bytes": 1660,
+          "sha256": "f55a4bcd1fd1cf34ea872bce6dd7908cece8ee0a45cfd5fb70c2d8114a15b259"
+        }
+      },
+      "ordered_SAM_records": 6,
+      "all_11_fields_and_typed_tags_exact": true,
+      "normalized_records_sha256": "c2114121fa409afab1f2b4c0bb45299475e999ad483e6241c8d90796765c78c8"
+    },
+    {
+      "case": "none-ClipBam",
+      "fgbio_operation": "ClipBam",
+      "reference_sidecars_or_R": "none",
+      "original_exit": 0,
+      "packaged_exit": 0,
+      "original_output_files": {
+        "ClipBam.bam": {
+          "bytes": 1798,
+          "sha256": "5020dea050376d2d6366ddf036abdc099a8c2cd29cb5f714f0c8370914f2ffdb"
+        },
+        "ClipBam.bai": {
+          "bytes": 4000,
+          "sha256": "24974f38424148d26059ffc0ac53509605d18af23aa9fc629b97cdcae6f3ceb6"
+        }
+      },
+      "packaged_output_files": {
+        "output.bam": {
+          "bytes": 1798,
+          "sha256": "5020dea050376d2d6366ddf036abdc099a8c2cd29cb5f714f0c8370914f2ffdb"
+        },
+        "output.bai": {
+          "bytes": 4000,
+          "sha256": "24974f38424148d26059ffc0ac53509605d18af23aa9fc629b97cdcae6f3ceb6"
+        }
+      },
+      "ordered_SAM_records": 6,
+      "all_11_fields_and_typed_tags_exact": true,
+      "normalized_records_sha256": "e99e07c7e020352e97a6ff6cabcf54ca29edf55fac939662a89dc8fbfede155d",
+      "matching_indexed_region_count": 6,
+      "matching_idxstats_sha256": "d339bde87444b7b1e9dd00bb3c26a119f4f0e2ca2fd49935c41226f052dc7d56"
+    },
+    {
+      "case": "fai-ZipperBams",
+      "fgbio_operation": "ZipperBams",
+      "reference_sidecars_or_R": "fai",
+      "original_exit": 1,
+      "packaged_exit": 3,
+      "original_output_files": {},
+      "packaged_output_files": {},
+      "dependency_diagnostic": "Original dictionary lookup failure; packaged SKIP3 names the samtools dict recovery command."
+    },
+    {
+      "case": "fai-FilterConsensusReads",
+      "fgbio_operation": "FilterConsensusReads",
+      "reference_sidecars_or_R": "fai",
+      "original_exit": 0,
+      "packaged_exit": 0,
+      "original_output_files": {
+        "FilterConsensusReads.bam": {
+          "bytes": 1660,
+          "sha256": "f55a4bcd1fd1cf34ea872bce6dd7908cece8ee0a45cfd5fb70c2d8114a15b259"
+        }
+      },
+      "packaged_output_files": {
+        "output.bam": {
+          "bytes": 1660,
+          "sha256": "f55a4bcd1fd1cf34ea872bce6dd7908cece8ee0a45cfd5fb70c2d8114a15b259"
+        }
+      },
+      "ordered_SAM_records": 6,
+      "all_11_fields_and_typed_tags_exact": true,
+      "normalized_records_sha256": "c2114121fa409afab1f2b4c0bb45299475e999ad483e6241c8d90796765c78c8"
+    },
+    {
+      "case": "fai-ClipBam",
+      "fgbio_operation": "ClipBam",
+      "reference_sidecars_or_R": "fai",
+      "original_exit": 0,
+      "packaged_exit": 0,
+      "original_output_files": {
+        "ClipBam.bam": {
+          "bytes": 1798,
+          "sha256": "5020dea050376d2d6366ddf036abdc099a8c2cd29cb5f714f0c8370914f2ffdb"
+        },
+        "ClipBam.bai": {
+          "bytes": 4000,
+          "sha256": "24974f38424148d26059ffc0ac53509605d18af23aa9fc629b97cdcae6f3ceb6"
+        }
+      },
+      "packaged_output_files": {
+        "output.bam": {
+          "bytes": 1798,
+          "sha256": "5020dea050376d2d6366ddf036abdc099a8c2cd29cb5f714f0c8370914f2ffdb"
+        },
+        "output.bai": {
+          "bytes": 4000,
+          "sha256": "24974f38424148d26059ffc0ac53509605d18af23aa9fc629b97cdcae6f3ceb6"
+        }
+      },
+      "ordered_SAM_records": 6,
+      "all_11_fields_and_typed_tags_exact": true,
+      "normalized_records_sha256": "e99e07c7e020352e97a6ff6cabcf54ca29edf55fac939662a89dc8fbfede155d",
+      "matching_indexed_region_count": 6,
+      "matching_idxstats_sha256": "d339bde87444b7b1e9dd00bb3c26a119f4f0e2ca2fd49935c41226f052dc7d56"
+    },
+    {
+      "case": "dict-ZipperBams",
+      "fgbio_operation": "ZipperBams",
+      "reference_sidecars_or_R": "dict",
+      "original_exit": 0,
+      "packaged_exit": 0,
+      "original_output_files": {
+        "ZipperBams.bam": {
+          "bytes": 1650,
+          "sha256": "d68a2ba4ac388c6238e396a2d91345eeb11a75f87f4c3e5bbbcfc43e25867e73"
+        }
+      },
+      "packaged_output_files": {
+        "output.bam": {
+          "bytes": 27991,
+          "sha256": "87bb2a8a41ab1aa1b152b65551029ec79f46e28953ae0fb0ada218112f5de4a1"
+        }
+      },
+      "ordered_SAM_records": 84,
+      "all_11_fields_and_typed_tags_exact": true,
+      "normalized_records_sha256": "c48b8636726a23434af97393cebb2ec455ca25df3409b164095771274113b742",
+      "input_order_warning_visible": true
+    },
+    {
+      "case": "dict-FilterConsensusReads",
+      "fgbio_operation": "FilterConsensusReads",
+      "reference_sidecars_or_R": "dict",
+      "original_exit": 0,
+      "packaged_exit": 0,
+      "original_output_files": {
+        "FilterConsensusReads.bam": {
+          "bytes": 1660,
+          "sha256": "f55a4bcd1fd1cf34ea872bce6dd7908cece8ee0a45cfd5fb70c2d8114a15b259"
+        }
+      },
+      "packaged_output_files": {
+        "output.bam": {
+          "bytes": 1660,
+          "sha256": "f55a4bcd1fd1cf34ea872bce6dd7908cece8ee0a45cfd5fb70c2d8114a15b259"
+        }
+      },
+      "ordered_SAM_records": 6,
+      "all_11_fields_and_typed_tags_exact": true,
+      "normalized_records_sha256": "c2114121fa409afab1f2b4c0bb45299475e999ad483e6241c8d90796765c78c8"
+    },
+    {
+      "case": "dict-ClipBam",
+      "fgbio_operation": "ClipBam",
+      "reference_sidecars_or_R": "dict",
+      "original_exit": 0,
+      "packaged_exit": 0,
+      "original_output_files": {
+        "ClipBam.bam": {
+          "bytes": 1798,
+          "sha256": "5020dea050376d2d6366ddf036abdc099a8c2cd29cb5f714f0c8370914f2ffdb"
+        },
+        "ClipBam.bai": {
+          "bytes": 4000,
+          "sha256": "24974f38424148d26059ffc0ac53509605d18af23aa9fc629b97cdcae6f3ceb6"
+        }
+      },
+      "packaged_output_files": {
+        "output.bam": {
+          "bytes": 1798,
+          "sha256": "5020dea050376d2d6366ddf036abdc099a8c2cd29cb5f714f0c8370914f2ffdb"
+        },
+        "output.bai": {
+          "bytes": 4000,
+          "sha256": "24974f38424148d26059ffc0ac53509605d18af23aa9fc629b97cdcae6f3ceb6"
+        }
+      },
+      "ordered_SAM_records": 6,
+      "all_11_fields_and_typed_tags_exact": true,
+      "normalized_records_sha256": "e99e07c7e020352e97a6ff6cabcf54ca29edf55fac939662a89dc8fbfede155d",
+      "matching_indexed_region_count": 6,
+      "matching_idxstats_sha256": "d339bde87444b7b1e9dd00bb3c26a119f4f0e2ca2fd49935c41226f052dc7d56"
+    },
+    {
+      "case": "noR",
+      "fgbio_operation": "CollectDuplexSeqMetrics",
+      "reference_sidecars_or_R": "Rscript unavailable",
+      "original_exit": 0,
+      "packaged_exit": 0,
+      "original_output_files": {
+        "metrics.family_sizes.txt": {
+          "bytes": 436,
+          "sha256": "cef3a07addac4885927c5b1d2da55ed3986473781ac6ef6889c852bcc2fb57ec"
+        },
+        "metrics.umi_counts.txt": {
+          "bytes": 367,
+          "sha256": "fa3a20682864a117e9f4a2a9cf236bd784e5f840551e7be6e0fc69c588ceda8d"
+        },
+        "metrics.duplex_umi_counts.txt": {
+          "bytes": 353,
+          "sha256": "07c29167d2603583f85baaa0da81a54343e67ae67bf497913939945aeb3f0e7f"
+        },
+        "metrics.duplex_family_sizes.txt": {
+          "bytes": 114,
+          "sha256": "108b8e541c538d5605455e8edb5cdf29cc7d3e602710027721c5f10fe246c524"
+        },
+        "metrics.duplex_yield_metrics.txt": {
+          "bytes": 712,
+          "sha256": "8193278126c47e09833c5c333e78c0e02f7ce955d7e76131dea7bdfb45e701e4"
+        }
+      },
+      "packaged_output_files": {
+        "metrics.family_sizes.txt": {
+          "bytes": 436,
+          "sha256": "cef3a07addac4885927c5b1d2da55ed3986473781ac6ef6889c852bcc2fb57ec"
+        },
+        "metrics.umi_counts.txt": {
+          "bytes": 367,
+          "sha256": "fa3a20682864a117e9f4a2a9cf236bd784e5f840551e7be6e0fc69c588ceda8d"
+        },
+        "metrics.duplex_umi_counts.txt": {
+          "bytes": 353,
+          "sha256": "07c29167d2603583f85baaa0da81a54343e67ae67bf497913939945aeb3f0e7f"
+        },
+        "metrics.duplex_family_sizes.txt": {
+          "bytes": 114,
+          "sha256": "108b8e541c538d5605455e8edb5cdf29cc7d3e602710027721c5f10fe246c524"
+        },
+        "metrics.duplex_yield_metrics.txt": {
+          "bytes": 712,
+          "sha256": "8193278126c47e09833c5c333e78c0e02f7ce955d7e76131dea7bdfb45e701e4"
+        }
+      },
+      "optional_plot_status": "Unavailable R leaves five byte-identical numeric tables, no PDF, and a visible installation action."
+    }
+  ]
+}
