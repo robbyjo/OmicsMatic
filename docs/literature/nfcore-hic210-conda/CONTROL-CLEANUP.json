@@ -1,0 +1,146 @@
+{
+  "utc": "2026-12-06T00:11:01.220156+00:00",
+  "source_publication": "96d153d08b7225116551f9f86e13bdaf285b4fc9",
+  "removed": {
+    "/tmp/omicsmatic-nfcore-hic-conda-prereq-20261205": {
+      "files": 10,
+      "directories": 14,
+      "symlinks_unlinked_without_following": 0,
+      "logical_bytes": 136165355,
+      "allocated_bytes_before": 136253440,
+      "namespace_sha256": "fd3092503828c5af6a6e00fb6ebd2a02cd5e5ada792cc90c5039b142245704ce",
+      "members": [
+        "configuration",
+        "engine",
+        "engine-cache",
+        "source",
+        "source-cache"
+      ]
+    },
+    "/tmp/omicsmatic-nfcore-hic-conda-control-20261205": {
+      "files": 2873,
+      "directories": 370,
+      "symlinks_unlinked_without_following": 142,
+      "logical_bytes": 3107592471,
+      "allocated_bytes_before": 3117133824,
+      "namespace_sha256": "40270fb147e7514f29181901cfe12b1c7cf38e469f4b552f6388308a35ce939d",
+      "members": [
+        "QUALIFICATION.json",
+        "arima-v3",
+        "discrepancy-control",
+        "docs",
+        "original-validation-driver.py",
+        "reference-inputs",
+        "reference-restore.json",
+        "released.jar",
+        "tools"
+      ]
+    },
+    "/tmp/omicsmatic-nfcore-p228-igenomes-20261205": {
+      "files": 4,
+      "directories": 0,
+      "symlinks_unlinked_without_following": 0,
+      "logical_bytes": 3144246539,
+      "allocated_bytes_before": 3144257536,
+      "namespace_sha256": "174356cbe7f228abafd83af7ede76705d308aa644445800662d5273efeb347c7",
+      "members": [
+        "REFERENCE-GCS.json",
+        "genome.fa",
+        "genome.fa.fai",
+        "mirror.py"
+      ]
+    }
+  },
+  "regular_files": 2887,
+  "logical_bytes": 6388004365,
+  "free_before": 1733422661632,
+  "free_after": 1739820318720,
+  "measured_free_space_change": 6397657088,
+  "checks": [
+    "Exact path, owner, mount, namespace, modification, and file-type inventory checked twice.",
+    "Same-user command lines, current directories and accessible file descriptors checked before removal. No active owner found.",
+    "142 Nextflow symlinks in the captured control are unlinked without following their target.",
+    "All seven archived public reference objects were fully read back after publication to GCS. Exact generations and sizes/CRC32C were rechecked against GCS before disposal, and the local bytes matched their recorded SHA256.",
+    "The published Arima comparison, normal and relocated CLI success, source, archived study-reference receipt and frozen driver were checked at the named GitHub commit."
+  ],
+  "installed_and_verified": [
+    "/home/joehanesr/.local/opt/omicsmatic/nextflow/22.10.6",
+    "/home/joehanesr/.local/opt/omicsmatic/nextflow/setup-22.10.6-20261205",
+    "/home/joehanesr/.local/opt/omicsmatic/nf-core-hic/2.1.0",
+    "/home/joehanesr/.local/opt/omicsmatic/nf-core-hic/setup-2.1.0-20261205",
+    "/home/joehanesr/.local/opt/omicsmatic/nf-core-hic/conda-profile-2.1.0-20261205.json",
+    "/home/joehanesr/.local/opt/omicsmatic/nfcore-hic/2.1.0/conda-v3"
+  ],
+  "conda_manifest": {
+    "bytes": 616484,
+    "sha256": "860145e3b5dff91259fbd61b3f33e04390b0c952b406c09f4f2e76b227c58576"
+  },
+  "public_reference_restores": [
+    {
+      "file": "reference/W303_SGD_2015_JRIU00000000.fsa",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/nf-core/hic-2.1.0/bdf213098d5cef814c0eeb84d2b04f7aa90f3a9f/reference/W303_SGD_2015_JRIU00000000.fsa",
+      "generation": "1796161482164484",
+      "bytes": 11542637,
+      "sha256": "0c030ce1397d4f3907f8916c4d79dea94daa10afc578a2ca2eb6c6bc047a7563",
+      "crc32c": "/rbMog==",
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/nf-core/hic-2.1.0/bdf213098d5cef814c0eeb84d2b04f7aa90f3a9f/reference/W303_SGD_2015_JRIU00000000.fsa#1796161482164484' 'reference/W303_SGD_2015_JRIU00000000.fsa'"
+    },
+    {
+      "file": "data/SRR4292758_00_R1.fastq.gz",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/nf-core/hic-2.1.0/bdf213098d5cef814c0eeb84d2b04f7aa90f3a9f/data/SRR4292758_00_R1.fastq.gz",
+      "generation": "1796161499208634",
+      "bytes": 26066317,
+      "sha256": "25a9194ce19d109a7f626eabed4621360f4f2743c80790b343a1b1b60542a31a",
+      "crc32c": "Tg+fzw==",
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/nf-core/hic-2.1.0/bdf213098d5cef814c0eeb84d2b04f7aa90f3a9f/data/SRR4292758_00_R1.fastq.gz#1796161499208634' 'data/SRR4292758_00_R1.fastq.gz'"
+    },
+    {
+      "file": "data/SRR4292758_00_R2.fastq.gz",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/nf-core/hic-2.1.0/bdf213098d5cef814c0eeb84d2b04f7aa90f3a9f/data/SRR4292758_00_R2.fastq.gz",
+      "generation": "1796161518980930",
+      "bytes": 26201604,
+      "sha256": "644230777c8b1bfc22e47cf5b9ee70890a9c2ddcc5ba706909a3fb9d37493b66",
+      "crc32c": "DcQAuw==",
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/nf-core/hic-2.1.0/bdf213098d5cef814c0eeb84d2b04f7aa90f3a9f/data/SRR4292758_00_R2.fastq.gz#1796161518980930' 'data/SRR4292758_00_R2.fastq.gz'"
+    },
+    {
+      "file": "LICENSE",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/nf-core/hic-2.1.0/bdf213098d5cef814c0eeb84d2b04f7aa90f3a9f/LICENSE",
+      "generation": "1796161530870811",
+      "bytes": 1064,
+      "sha256": "1fa2a62f20d23902c7aad04f3d728fbfc9d153df472e8f2ef163322a8c5557c8",
+      "crc32c": "EbNzBQ==",
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/nf-core/hic-2.1.0/bdf213098d5cef814c0eeb84d2b04f7aa90f3a9f/LICENSE#1796161530870811' 'LICENSE'"
+    },
+    {
+      "file": "README-hic.md",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/nf-core/hic-2.1.0/bdf213098d5cef814c0eeb84d2b04f7aa90f3a9f/README-hic.md",
+      "generation": "1796161536178148",
+      "bytes": 671,
+      "sha256": "5f4493dc0df798fa14c8da2449e74081712a024839260172e3bb1abc0d071dfa",
+      "crc32c": "gAwD1w==",
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/nf-core/hic-2.1.0/bdf213098d5cef814c0eeb84d2b04f7aa90f3a9f/README-hic.md#1796161536178148' 'README-hic.md'"
+    },
+    {
+      "file": "genome.fa",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/nf-core/hic-2.1.0/igenomes-NCBI-GRCh38-20170413/genome.fa",
+      "generation": "1796514558005938",
+      "bytes": 3144230986,
+      "sha256": "9cce8b926416dd96b152deea85188495b75f7ac8d634cc723a017067be8702b7",
+      "crc32c": "W4rUpQ==",
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/nf-core/hic-2.1.0/igenomes-NCBI-GRCh38-20170413/genome.fa#1796514558005938' 'genome.fa'"
+    },
+    {
+      "file": "genome.fa.fai",
+      "uri": "gs://fhs-data/joehanes/omicsmatic/references/nf-core/hic-2.1.0/igenomes-NCBI-GRCh38-20170413/genome.fa.fai",
+      "generation": "1796514629922600",
+      "bytes": 7804,
+      "sha256": "502a1b8fb73ccd53285c28a0f12df90c818b4fe3de1e862ef47c593ef1a0a4b4",
+      "crc32c": "cq/oYQ==",
+      "restore": "gcloud storage cp 'gs://fhs-data/joehanes/omicsmatic/references/nf-core/hic-2.1.0/igenomes-NCBI-GRCh38-20170413/genome.fa.fai#1796514629922600' 'genome.fa.fai'"
+    }
+  ],
+  "recovery": "From an empty directory, create the parent data and reference subdirectories. Run the exact generation-specific restore commands, then compare bytes and SHA256. The published Java and pinned driver recreate the control. Rebuild the producing JAR from its source commit if required. The Linux installation reports and runtime homes are separate from these scratch directories.",
+  "human_reads_or_scientific_results_removed": false,
+  "computer_tests_and_official_control_outputs_removed": true
+}
