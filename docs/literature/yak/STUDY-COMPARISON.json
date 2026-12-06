@@ -1,0 +1,178 @@
+{
+  "status": "PASS",
+  "schema_version": 1,
+  "jar_sha256": "353eed060545eb92a35fda14c8ced6cb33eba368537ae56e865ddbe02b1c940a",
+  "P164": {
+    "databases_compared": 2,
+    "distinct_counts_compared": 107627659,
+    "byte_identical_trio_reports": 2,
+    "fragments_compared": 3174,
+    "paper_rate_cells": 28,
+    "published_base_assembly_rates": {
+      "C57BL/6J": [
+        {
+          "configuration": "H - v17.4 (60X PB, UL ONT)",
+          "selected": false,
+          "switch": 0.001195,
+          "hamming": 0.001691
+        },
+        {
+          "configuration": "H - v17.4 (70X PB, UL ONT)",
+          "selected": false,
+          "switch": 0.00119,
+          "hamming": 0.001344
+        },
+        {
+          "configuration": "H - v18.0 (HiFi PB, UL ONT)",
+          "selected": false,
+          "switch": 0.001243,
+          "hamming": 0.001663
+        },
+        {
+          "configuration": "H - v0.19.0 (HiFi PB, all ONT)",
+          "selected": false,
+          "switch": 0.001472,
+          "hamming": 0.067915
+        },
+        {
+          "configuration": "V - v1.2 (70X PB, UL ONT)",
+          "selected": true,
+          "switch": 0.001192,
+          "hamming": 0.001098
+        },
+        {
+          "configuration": "V - v1.2 (70X PB, all ONT)",
+          "selected": false,
+          "switch": 0.001193,
+          "hamming": 0.001099
+        },
+        {
+          "configuration": "V - v1.3.1 (HiFi PB, all ONT)",
+          "selected": false,
+          "switch": 0.001557,
+          "hamming": 0.001469
+        }
+      ],
+      "CAST/EiJ": [
+        {
+          "configuration": "H - v17.4 (60X PB, UL ONT)",
+          "selected": false,
+          "switch": 0.007669,
+          "hamming": 0.007852
+        },
+        {
+          "configuration": "H - v17.4 (70X PB, UL ONT)",
+          "selected": false,
+          "switch": 0.007378,
+          "hamming": 0.007609
+        },
+        {
+          "configuration": "H - v18.0 (HiFi PB, UL ONT)",
+          "selected": false,
+          "switch": 0.007439,
+          "hamming": 0.007875
+        },
+        {
+          "configuration": "H - v0.19.0 (HiFi PB, all ONT)",
+          "selected": false,
+          "switch": 0.008045,
+          "hamming": 0.11443
+        },
+        {
+          "configuration": "V - v1.2 (70X PB, UL ONT)",
+          "selected": false,
+          "switch": 0.007471,
+          "hamming": 0.007392
+        },
+        {
+          "configuration": "V - v1.2 (70X PB, all ONT)",
+          "selected": false,
+          "switch": 0.007429,
+          "hamming": 0.008891
+        },
+        {
+          "configuration": "V - v1.3.1 (HiFi PB, all ONT)",
+          "selected": true,
+          "switch": 0.007435,
+          "hamming": 0.007357
+        }
+      ]
+    },
+    "historical_rates_recomputed": false,
+    "validation": "Complete chr19 of both versioned RagTag anchors as one-copy marker inputs, evaluated against both curated chr19 assemblies.",
+    "final_chromosome_controls": [
+      {
+        "assembly": "final-B6",
+        "classified_markers": 585953,
+        "expected_strain_fraction": 0.9960969565818419,
+        "switch": [
+          1540,
+          585952,
+          "0.002628"
+        ],
+        "hamming": [
+          2287,
+          585953,
+          "0.003903"
+        ]
+      },
+      {
+        "assembly": "final-CAST",
+        "classified_markers": 574355,
+        "expected_strain_fraction": 0.996007695588965,
+        "switch": [
+          1632,
+          574354,
+          "0.002841"
+        ],
+        "hamming": [
+          2293,
+          574355,
+          "0.003992"
+        ]
+      }
+    ]
+  },
+  "P235": {
+    "parental_databases_compared": 6,
+    "distinct_counts_compared": 2699491,
+    "complete_count_maps_equal": true,
+    "n50_matches": 6,
+    "source_haplotypes": 6,
+    "n50_rule": "All submitted sequence lengths, 0.01 Mb published precision.",
+    "chromosome11_query_bp": 400000,
+    "deposits_with_complete_query_coverage": 5,
+    "minimum_query_bp_covered": 398051,
+    "hifiasm_source_tags_compared": 2,
+    "complete_gfa_tables_equal": true,
+    "source_tags": [
+      {
+        "tag": "0.15.1",
+        "commit": "80877b9d0d38bde563e10a5042b6a168786dfc5c",
+        "version_string": "0.15.1-r328",
+        "version_probe_exit": 1,
+        "unchanged_sequence_gfa_files": 4
+      },
+      {
+        "tag": "0.15.2",
+        "commit": "24e5453781db3682cbee9dbaff92090ba71b7c7d",
+        "version_string": "0.15.1-r334",
+        "version_probe_exit": 0,
+        "unchanged_sequence_gfa_files": 4
+      }
+    ],
+    "public_child_HiFi_records": 523,
+    "independent_haplotype_alignments": 8,
+    "deposited_target_coverage": 1.0,
+    "same_numbered_haplotype_identity_range": [
+      0.9991025059489301,
+      0.999635780358672
+    ],
+    "cross_haplotype_identity_range": [
+      0.9869074698354837,
+      0.9874547531717877
+    ],
+    "historical_whole_genome_phasing_recomputed": false,
+    "validation": "Public parental short-read counts from all three trio families, one regional child HiFi assembly at both historical source tags, six whole-deposit assembly N50s. Haplotypes retain the paper's numbering."
+  }
+}
