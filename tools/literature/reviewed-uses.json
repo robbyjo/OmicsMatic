@@ -55292,17 +55292,22 @@
       "doi": "10.1038/s41588-024-01896-3",
       "tool_id": "gtex-pipeline",
       "version_reported": null,
-      "analysis_role": "GTEx expression and QTL workflow or released component",
-      "use_summary": "The authors adapted the GTEx RNA-seq and QTL workflow for expression filtering, normalization and association. Their study changed a sample QC threshold and several splicing filters.",
-      "implementation_scope_note": "The published workflow or component requires source-equivalent implementation and validation.",
+      "analysis_role": "Whole-blood eQTL expression preparation and modified sQTL processing",
+      "use_summary": "Filtered low-expression whole-blood genes and used TMM normalization after study-specific sample QC. Adapted the separate splicing workflow by omitting GTEx WASP and z-score filters.",
+      "implementation_scope_note": "The primary comparison checks 20,304 genes across 1,019 samples, with 20,248 TSSs supported by published cis results. Native ordering differs within two coincident TSS groups. Use gene and coordinate keys for comparison. The original normalized matrix was unavailable.",
       "matched_text": "GTEx pipeline",
       "evidence_paragraph_index": 42,
       "evidence_paragraph_sha256": "5cd9c52cbad4baf3f7ac75388ac1abd1a11c790344535fa013cfc60bb555d0d6",
       "evidence_section": "Methods / eQTL and sQTL fine-mapping",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525184/ (section: Methods / eQTL and sQTL fine-mapping)",
       "source_role_qualification": {
-        "record": "docs/literature/recurring-pipeline-roles/SOURCE-ROLES.json",
-        "attribution": "individually reviewed primary study"
+        "record": "docs/literature/gtex-pipeline/SOURCE-ROLES.json",
+        "original_comparison": "docs/literature/gtex-pipeline/ORIGINAL-COMPARISON.json",
+        "study_comparison": "docs/literature/gtex-pipeline/STUDY-COMPARISON.json",
+        "previous_source_review": {
+          "record": "docs/literature/recurring-pipeline-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       }
     },
     {
@@ -55348,17 +55353,22 @@
       "doi": "10.1016/j.ajhg.2024.10.019",
       "tool_id": "gtex-pipeline",
       "version_reported": null,
-      "analysis_role": "GTEx expression and QTL workflow or released component",
-      "use_summary": "The osteoarthritis study used the GTEx aggregate_rsem_results.py approach to combine RSEM gene quantifications across samples within its own Snakemake workflow.",
-      "implementation_scope_note": "The published workflow or component requires source-equivalent implementation and validation.",
+      "analysis_role": "Aggregation of gene-level RSEM counts in osteoarthritis cartilage",
+      "use_summary": "Used the Broad aggregate_rsem_results.py script to combine gene-level RSEM expected counts from cartilage samples.",
+      "implementation_scope_note": "The paper linked Broad’s gene-level aggregation script on its default branch. The original notebook exposes 120 expected counts from six genes and 20 samples; the complete RSEM sample results were unavailable.",
       "matched_text": "broadinstitute/gtex-pipeline",
       "evidence_paragraph_index": 12,
       "evidence_paragraph_sha256": "519f224c8489e92e951812f943dfe4087329c8e8fff25bdb3bc55c6660c2f382",
       "evidence_section": "Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing",
       "evidence_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11639091/ (section: Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing)",
       "source_role_qualification": {
-        "record": "docs/literature/recurring-pipeline-roles/SOURCE-ROLES.json",
-        "attribution": "individually reviewed primary study"
+        "record": "docs/literature/gtex-pipeline/SOURCE-ROLES.json",
+        "original_comparison": "docs/literature/gtex-pipeline/ORIGINAL-COMPARISON.json",
+        "study_comparison": "docs/literature/gtex-pipeline/STUDY-COMPARISON.json",
+        "previous_source_review": {
+          "record": "docs/literature/recurring-pipeline-roles/SOURCE-ROLES.json",
+          "attribution": "individually reviewed primary study"
+        }
       }
     },
     {

@@ -1,3 +1,17 @@
+# GTEx expression aggregation and QTL phenotype preparation
+
+250 papers · 572 named tools · 312 validated families (81 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 239 missing labels.
+
+Native Java aggregates RSEM gene or isoform abundance by sample and prepares eQTL expression phenotypes using Broad’s TPM and read-count thresholds, TMM or quantile normalization, row-wise inverse-normal scores and the transcription start sites of annotated transcripts. Outputs include tabular RSEM abundance, indexed BED phenotypes and Parquet. Both operations can also run the pinned original Broad scripts.
+
+**Warnings and required actions**
+
+SKIP3 indicates a missing input, Python or a required upstream dependency. Supply matching expression files, a GTF and the sample-to-participant lookup. For original BED output install bgzip and tabix. For FAIL2 check gene and sample identifiers, column types and formats, then retry in a new output directory. Inspect empty or undefined phenotypes before QTL analysis. For genes at the same TSS, compare outputs by gene and coordinates or use prepare-expression-original to reproduce the tested Python ordering.
+
+[Command and comparison results](../../literature/gtex-pipeline/WORKFLOW.md)
+
+---
+
 # Yak parental k-mer counting and phasing accuracy
 
 250 papers · 572 named tools · 311 validated families (80 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 240 missing labels.

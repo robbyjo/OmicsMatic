@@ -47161,19 +47161,40 @@
     "name": "GTEx pipeline",
     "pattern": "\\bGTEx[- ]pipeline\\b|broadinstitute/gtex-pipeline",
     "role": "GTEx expression and QTL workflow or released component",
-    "current_coverage": "missing",
-    "existing_source": null,
-    "coverage_note": "The published workflow or component requires source-equivalent implementation and validation.",
+    "current_coverage": "native-subset-validated",
+    "existing_source": "src/main/java/org/jlinalg/cli/GtexPipelineCli.java",
+    "coverage_note": "Native Java aggregates RSEM gene or isoform abundance by sample and prepares eQTL expression phenotypes using Broad’s TPM and read-count thresholds, TMM or quantile normalization, row-wise inverse-normal scores and the transcription start sites of annotated transcripts. Outputs include tabular RSEM abundance, indexed BED phenotypes and Parquet. Both operations can also run the pinned original Broad scripts.",
     "papers": [
       "P157",
       "P182"
     ],
     "paper_count": 2,
-    "implementation_status": "missing",
-    "implementation_source": null,
-    "implementation_scope": "The published workflow or component requires source-equivalent implementation and validation.",
-    "validation_note": "The published workflow or component requires source-equivalent implementation and validation.",
-    "source_role_qualification": "docs/literature/recurring-pipeline-roles/SOURCE-ROLES.json"
+    "implementation_status": "native-subset-validated",
+    "implementation_source": "src/main/java/org/jlinalg/cli/GtexPipelineCli.java",
+    "implementation_scope": "Native Java aggregates RSEM gene or isoform abundance by sample and prepares eQTL expression phenotypes using Broad’s TPM and read-count thresholds, TMM or quantile normalization, row-wise inverse-normal scores and the transcription start sites of annotated transcripts. Outputs include tabular RSEM abundance, indexed BED phenotypes and Parquet. Both operations can also run the pinned original Broad scripts.",
+    "validation_note": "SKIP3 indicates a missing input, Python or a required upstream dependency. Supply matching expression files, a GTF and the sample-to-participant lookup. For original BED output install bgzip and tabix. For FAIL2 check gene and sample identifiers, column types and formats, then retry in a new output directory. Inspect empty or undefined phenotypes before QTL analysis. For genes at the same TSS, compare outputs by gene and coordinates or use prepare-expression-original to reproduce the tested Python ordering.",
+    "source_role_qualification": "docs/literature/gtex-pipeline/SOURCE-ROLES.json",
+    "public_commands": [
+      "gtex-pipeline aggregate-rsem",
+      "gtex-pipeline prepare-expression",
+      "gtex-pipeline aggregate-rsem-original",
+      "gtex-pipeline prepare-expression-original"
+    ],
+    "native_commands": [
+      "gtex-pipeline aggregate-rsem",
+      "gtex-pipeline prepare-expression"
+    ],
+    "upstream_commands": [
+      "gtex-pipeline aggregate-rsem-original",
+      "gtex-pipeline prepare-expression-original"
+    ],
+    "public_CLI_available": true,
+    "global_CLI_dispatch_available": true,
+    "current_qualification": "docs/literature/gtex-pipeline/CATALOG-SCOPE.json",
+    "current_documentation": "docs/literature/gtex-pipeline/WORKFLOW.md",
+    "new_scoped_integration_credit": 1,
+    "new_native_family_credit": 1,
+    "new_upstream_family_credit": 0
   },
   {
     "id": "gwas-e2g-benchmarking",

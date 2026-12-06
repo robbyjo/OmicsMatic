@@ -1,0 +1,160 @@
+{
+  "jar_sha256": "f952bb6e46866b6deb9f864cb2fa38333ab34bcdc558ee6c63e15335a3bc3ef9",
+  "jar_bytes": 250521676,
+  "source_commit": "4c1e416fb6ba1ca172f13e447ce65621f6f31e30",
+  "source_sha256": {
+    "src/main/java/org/jlinalg/cli/GtexAggregate.java": "861088b974af2dd90467df5876daf6fb62d2d4a096ee427f1fed736a5aa9f225",
+    "src/main/java/org/jlinalg/cli/GtexParquet.java": "385a4be19cc17d56b232a5f201444147d4ae451cc3ab8b147b470d57266e34d2",
+    "src/main/java/org/jlinalg/cli/GtexPipelineCli.java": "fbca1d81c81b4adf71c84f2b6a6aa990a42a929fd84c7b8ec1e7dca176d71bba",
+    "src/main/java/org/jlinalg/cli/GtexPrepareExpression.java": "5a02b28287808e9224a10d357bea432a70320b2b183bf6776a423e581b32f193",
+    "src/main/java/org/jlinalg/cli/GtexPrepMatrix.java": "fd64c789802c5198f34400e3f01bcfb9ec390cc6e33a350f49bac0c284834af7",
+    "src/main/java/org/jlinalg/cli/GtexPrepNormalization.java": "7c9575f3b814dcedfd830fcec63a86758763ff138b4af393f801530763c5a024",
+    "src/main/java/org/jlinalg/cli/GtexNumpyLog2.java": "15bc173263f4637023524879442c4f6f4fa8e372fb7ef9ffb26ad92a3e865fa5",
+    "src/main/java/org/jlinalg/cli/JLinAlgCli.java": "93a9e80044f6bbd4e88a7e5b6f750cf5160425396449b61a433e10775ad3c769",
+    "src/main/resources/org/jlinalg/omics/gtex-pipeline/aggregate_rsem_results.py": "a457d4dd2b5d3e459902a0b27e7b4a0534ba6e540c778f373995cdf17e824e67",
+    "src/main/resources/org/jlinalg/omics/gtex-pipeline/eqtl_prepare_expression.py": "38ae4fadb2c1b10d8ea9ee0f878c77ff99e5efe0cc3d626ee6e5c082a22c3f65",
+    "src/main/resources/META-INF/licenses/gtex-pipeline.txt": "6536c78f555e936dc69a144f583fa95e0e7460d5ee94cdc480853ab6f06971e3",
+    "src/main/resources/META-INF/licenses/pyqtl.txt": "d56e13c3be41a9ca129a70d6acce586156bbbb9c87ff8fae8f6283b82e4a16c5",
+    "src/main/resources/META-INF/licenses/gtex-numpy-svml.txt": "1176c40b3819421be0d9435a2c85ac0ceee5f1b863698f35136eb580646c7efe",
+    "src/test/java/org/jlinalg/cli/GtexPrepareExpressionTest.java": "62d89d7c968b2f3abedf3bffe31c40f68505d1a26166b3ef930d5e516c8f771b",
+    "src/test/java/org/jlinalg/cli/GtexAggregateTest.java": "a877dddbeccbfc4f2d1b3489a93ad55e7a34c8b7787ff1761a70e792555b67fa",
+    "tools/literature/gtex_pipeline/qualify_package.py": "813b500950eae51e7c3515eeeef0eadcc45a4ec391591140b14112eec4c06ae3",
+    "tools/literature/gtex_pipeline/verify_log2.py": "0a9d9a2f676bb1f64dbb36a41f8460d8d40919a972c1bc2ba28ee23255e87415",
+    "docs/literature/gtex-pipeline/WORKFLOW.md": "9e51bed49940a8673778a36c62305e7a678a6fc8327563edb701b7dfe7c5c6f4"
+  },
+  "public_commands": [
+    "gtex-pipeline aggregate-rsem",
+    "gtex-pipeline prepare-expression",
+    "gtex-pipeline aggregate-rsem-original",
+    "gtex-pipeline prepare-expression-original"
+  ],
+  "native_commands": [
+    "gtex-pipeline aggregate-rsem",
+    "gtex-pipeline prepare-expression"
+  ],
+  "upstream_commands": [
+    "gtex-pipeline aggregate-rsem-original",
+    "gtex-pipeline prepare-expression-original"
+  ],
+  "original_runtime": {
+    "broad_commit": "728ea22d24361cf659e10dd0ff71e2faecbeab03",
+    "original_scripts": {
+      "rnaseq/src/aggregate_rsem_results.py": "a457d4dd2b5d3e459902a0b27e7b4a0534ba6e540c778f373995cdf17e824e67",
+      "qtl/src/eqtl_prepare_expression.py": "38ae4fadb2c1b10d8ea9ee0f878c77ff99e5efe0cc3d626ee6e5c082a22c3f65"
+    },
+    "pyqtl_commit": "4f731a0514df6704ba44834e33b80a38edbb2d48",
+    "python_packages": {
+      "qtl": "0.1.10",
+      "pandas": "2.2.3",
+      "numpy": "1.26.4",
+      "scipy": "1.13.1",
+      "pyarrow": "17.0.0",
+      "tables": "3.10.1"
+    }
+  },
+  "original_scopes": {
+    "source_aggregation_cases": 4,
+    "abundance_files_compared": 14,
+    "source_expression_cases": 5,
+    "expression_edge_cases": 10,
+    "rsem_edge_cases": 7,
+    "kidney_cortex": {
+      "release": "GTEx v8 Kidney Cortex normalized eQTL expression BED",
+      "rows": 24807,
+      "participants": 73,
+      "ordered_axes_equal": true,
+      "value_shape": true,
+      "values": 1810911,
+      "finite_values": 1810911,
+      "equal_values": 1810911,
+      "same_nonfinite_locations": true,
+      "max_abs_error": 0.0,
+      "pass_values": true
+    },
+    "complete_float32_expression_values": 1810911,
+    "numpy_float_logarithms_compared": {
+      "binary32": 9638608,
+      "binary64": 1446608
+    }
+  },
+  "paper_comparisons": {
+    "P157": {
+      "participants": 1019,
+      "normalized_genes": 20304,
+      "independent_expression_values": 20689776,
+      "released_cis_results": 22415485,
+      "recovered_gene_TSSs": 20248,
+      "literal_label_sensitivity_rows": 20329,
+      "historical_normalized_matrix_available": false,
+      "native_order_primary": {
+        "changed_positions": 4,
+        "all_mismatches_at_identical_chr_start_end": true,
+        "affected_tied_coordinate_groups": 2,
+        "affected_group_sizes": {
+          "2": 2
+        }
+      },
+      "native_order_literal": {
+        "changed_positions": 10,
+        "all_mismatches_at_identical_chr_start_end": true,
+        "affected_tied_coordinate_groups": 5,
+        "affected_group_sizes": {
+          "2": 5
+        }
+      },
+      "R_with_pyqtl_factors_maximum_absolute_difference": 1.3322676295501878e-15,
+      "R_with_edgeR_factors_values_above_tolerance": 185537,
+      "R_with_edgeR_factors_maximum_absolute_difference": 0.09551928055261572
+    },
+    "P182": {
+      "notebook_abundances": 120,
+      "genes": 6,
+      "samples": 20,
+      "historical_all_rsem_files_available": false,
+      "independent_downstream_table_values": 256275,
+      "downstream_unique_genes": 16993
+    }
+  },
+  "reference_objects": 11,
+  "study_reference_objects": 10,
+  "evidence_sha256": {
+    "BUILD.json": "c33af3a90e3cecc663e720af41abc265624d7b12389b8886e1762d491c86eeb5",
+    "RUNTIME.json": "2351f571e89801e9e0a5588832987b8f7f7e83932234e444d036476edfbe0ca4",
+    "REFERENCES.json": "a24625bb4430597b32130da3d28e847d62969fb0d2c385f2325ba2a61e653304",
+    "SOURCE-ROLES.json": "78921b540701e806a29fe81c32000916e5ff3732fc75337ca8a95e9deb11c43b",
+    "ORIGINAL-COMPARISON.json": "f304171b8e887ca67a30991f746d4d648c4270b9308f9a6aaba709d882036517",
+    "STUDY-REFERENCES.json": "6e1ff4a0bfbae4607f897b8a50304e5fdc47271b137bbd465a814054012f428e",
+    "STUDY-COMPARISON.json": "4596755eaab4756b366f248c7f09c03fa7503b0c8152f76f47a1e8533a7bb963",
+    "ORIGINAL-INITIAL.json": "f6d430fcb6b730bb41479cf49f8983a1878921944600a9d49194abd14b343f93",
+    "ORIGINAL-FLOAT32.json": "20e62c19ae14ab083984013aaf51da77fd3ef95059ed2452a9a99fd0a4a065cc",
+    "ORIGINAL-NUMERICS.json": "d595fa3f8047fa0cedd8b20d43bcd48efb4dec600db0ed7c5810b1e372734872",
+    "LOG2-QUALIFICATION.json": "87da0bccac3e8af47022c5fc23eda3325352844686e23dfc21cc4fd8e51dc5ab"
+  },
+  "counts": {
+    "papers": 250,
+    "named_labels": 572,
+    "provider_definitions": 613,
+    "observations": 2967,
+    "reviewed_uses": 2967,
+    "pending_uses": 0,
+    "scoped_families": 312,
+    "native": 81,
+    "upstream": 231,
+    "missing_labels": 239,
+    "whole_goal_complete": false
+  },
+  "previous_catalog": "1dde61ab795712298f946f2fae25432092bd2228",
+  "source_role_record": "docs/literature/gtex-pipeline/SOURCE-ROLES.json",
+  "previous_status": "missing",
+  "new_native_family_credit": 1,
+  "new_upstream_family_credit": 0,
+  "qualified_family_credit": 1,
+  "new_observations": 0,
+  "status": "native-subset-validated",
+  "implementation_scope": "Native Java aggregates RSEM gene or isoform abundance by sample and prepares eQTL expression phenotypes using Broad’s TPM and read-count thresholds, TMM or quantile normalization, row-wise inverse-normal scores and the transcription start sites of annotated transcripts. Outputs include tabular RSEM abundance, indexed BED phenotypes and Parquet. Both operations can also run the pinned original Broad scripts.",
+  "required_actions": "SKIP3 indicates a missing input, Python or a required upstream dependency. Supply matching expression files, a GTF and the sample-to-participant lookup. For original BED output install bgzip and tabix. For FAIL2 check gene and sample identifiers, column types and formats, then retry in a new output directory. Inspect empty or undefined phenotypes before QTL analysis. For genes at the same TSS, compare outputs by gene and coordinates or use prepare-expression-original to reproduce the tested Python ordering.",
+  "paper_notes": {
+    "P157": "The primary comparison checks 20,304 genes across 1,019 samples, with 20,248 TSSs supported by published cis results. Native ordering differs within two coincident TSS groups. Use gene and coordinate keys for comparison. The original normalized matrix was unavailable.",
+    "P182": "The paper linked Broad’s gene-level aggregation script on its default branch. The original notebook exposes 120 expected counts from six genes and 20 samples; the complete RSEM sample results were unavailable."
+  }
+}

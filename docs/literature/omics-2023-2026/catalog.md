@@ -1,3 +1,17 @@
+# GTEx expression aggregation and QTL phenotype preparation
+
+250 papers · 572 named tools · 312 validated families (81 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 239 missing labels.
+
+Native Java aggregates RSEM gene or isoform abundance by sample and prepares eQTL expression phenotypes using Broad’s TPM and read-count thresholds, TMM or quantile normalization, row-wise inverse-normal scores and the transcription start sites of annotated transcripts. Outputs include tabular RSEM abundance, indexed BED phenotypes and Parquet. Both operations can also run the pinned original Broad scripts.
+
+**Warnings and required actions**
+
+SKIP3 indicates a missing input, Python or a required upstream dependency. Supply matching expression files, a GTF and the sample-to-participant lookup. For original BED output install bgzip and tabix. For FAIL2 check gene and sample identifiers, column types and formats, then retry in a new output directory. Inspect empty or undefined phenotypes before QTL analysis. For genes at the same TSS, compare outputs by gene and coordinates or use prepare-expression-original to reproduce the tested Python ordering.
+
+[Command and comparison results](../../literature/gtex-pipeline/WORKFLOW.md)
+
+---
+
 # Yak parental k-mer counting and phasing accuracy
 
 250 papers · 572 named tools · 311 validated families (80 native, 231 upstream) · 2,967 of 2,967 uses reviewed · 240 missing labels.
@@ -5874,7 +5888,7 @@ Nature Genetics · 2024-09-24 · [DOI](https://doi.org/10.1038/s41588-024-01896-
 | FastQTL | GTEx-based eQTL mapping with 60 PEER factors, sex and five genotype PCs; disease-stratum fits and fixed-effects meta-analysis are separate stages. Code availability reports FastQTL 2.165. | Methods / eQTL and sQTL fine-mapping |
 | FINEMAP | Fine-mapped human eQTLs, sQTLs and pQTLs using FINEMAP 1.3.1 defaults and in-sample covariate-adjusted LD. The companion SuSiE analysis uses five effects. The authors take the lower of the two marginal PIPs and call a putative causal variant above 0.9. | Methods / eQTL and sQTL fine-mapping |
 | GATK | Used LiftoverVcf to move hg19 genotype records to hg38 before QTL analyses. Removed records without unique mapping and later applied MAC and imputation-quality filters. | Methods / Genotyping, RNA-seq and protein expression measurement |
-| GTEx pipeline | The authors adapted the GTEx RNA-seq and QTL workflow for expression filtering, normalization and association. Their study changed a sample QC threshold and several splicing filters. | Methods / eQTL and sQTL fine-mapping |
+| GTEx pipeline | Filtered low-expression whole-blood genes and used TMM normalization after study-specific sample QC. Adapted the separate splicing workflow by omitting GTEx WASP and z-score filters. | Methods / eQTL and sQTL fine-mapping |
 | LeafCutter | Quantified splicing levels using LeafCutter0.2.7 for an sQTL calling/fine-mapping pipeline that included15 PEER factors. | Methods / eQTL and sQTL fine-mapping |
 | PEER | Used 60 PEER factors with sex and five genotype PCs for blood eQTL mapping, 15 factors for sQTL mapping, and recalculated 60 factors from the protein/genotype matrices for pQTL mapping. Retained factor terms in COVID-19 severity interaction-QTL models. | Methods / eQTL and sQTL fine-mapping |
 | RSEM | Quantified transcripts with RSEM 1.3.0 after STAR 2.5.3a alignment to hg38 in a GTEx-based expression/eQTL workflow. | Methods / eQTL and sQTL fine-mapping |
@@ -6388,7 +6402,7 @@ American Journal of Human Genetics · 2024-11-22 · [DOI](https://doi.org/10.101
 | featureCounts | Counted STAR alignments at the gene level with featureCounts from Subread 2.0.3. Separately, the study aggregated RSEM estimates. The released filtering notebook identifies RSEM expected counts as its input. | Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing |
 | fgsea | Performed fgsea on differential-expression genes ranked by log2 fold-change effect size, using Reactome/Hallmark resources, set sizes 10–1,500 and FDR-adjusted P below 0.05. | Methods / Enrichment analyses |
 | GSEA | Used fgsea 1.20.0 on differential-expression log2-fold-change ranks with Reactome/Hallmark sets, size bounds 10-1,500 and FDR-adjusted P below 0.05. Reported provider label: fgsea 1.20.0. | Methods / Enrichment analyses |
-| GTEx pipeline | The osteoarthritis study used the GTEx aggregate_rsem_results.py approach to combine RSEM gene quantifications across samples within its own Snakemake workflow. | Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing |
+| GTEx pipeline | Used the Broad aggregate_rsem_results.py script to combine gene-level RSEM expected counts from cartilage samples. | Methods / Bulk RNA-seq of osteoarthritis cartilage samples and preprocessing |
 | LDSC | Partitioned osteoarthritis-trait heritability among gene coexpression-module windows jointly with baseline annotations and tested module enrichment. | Methods / Functional characterization of co-expression modules |
 | limma | Used limma-voom in powsimR power simulations; used individual-blocked voom models followed by TREAT with a 1.2-fold threshold for cartilage expression contrasts; used removeBatchEffect before WGCNA. | Methods / Power estimation of differential gene expression between osteoarthritis cartilage tissue grades |
 | Louvain | Clustered the fetal tissue expression atlas using Seurat Louvain after PCA of 2,000 variable genes, then assigned marker-based cell types. | Methods / scRNA-seq of fetal tissues and preprocessing |
