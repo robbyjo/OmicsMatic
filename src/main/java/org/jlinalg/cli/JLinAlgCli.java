@@ -130,6 +130,8 @@ public final class JLinAlgCli {
                 return RseqcCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("pybigwig"))
                 return PyBigWigCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+            if (arguments.length > 0 && arguments[0].equals("ggraph"))
+                return GgraphCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("snpad"))
                 return SnpAdCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("ampliconseq"))
@@ -1025,6 +1027,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar prscsx --help
               java -jar omicsmatic-<version>.jar rseqc --help
               java -jar omicsmatic-<version>.jar pybigwig --help
+              java -jar omicsmatic-<version>.jar ggraph --help
               java -jar omicsmatic-<version>.jar snpad --help
               java -jar omicsmatic-<version>.jar ampliconseq --help
               java -jar omicsmatic-<version>.jar ampliconarchitect --help
