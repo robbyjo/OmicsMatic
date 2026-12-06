@@ -1,0 +1,312 @@
+{
+  "paper": "P153",
+  "doi": "10.1038/s41588-026-02695-8",
+  "study_source_commit": "8096f6548b112f97f0f2eb739f25c6c9dbdba8b4",
+  "workflow_source_commit": "c43bee694c6abfa1cf54477fc433ba8e370ded18",
+  "jar": {
+    "sha256": "c68540b56d6931fa9dcd28daa4aba16eeda228b9a33c528b7125c663a3648d30",
+    "bytes": 249804516
+  },
+  "command": "gwas-e2g-benchmark pool --type curve",
+  "comparison": "Panel-level plotting filters are applied independently after pooling to the component rows and pooled rows. First pass sums the visible components with original multiplicity. Second pass evaluates the reported pooled counts. Unavailable observations are never imputed.",
+  "count_vector_order": [
+    "nVariantsTotal",
+    "nVariantsOverlappingEnhancers",
+    "nCommonVariantsTotal",
+    "nCommonVariantsOverlappingEnhancers"
+  ],
+  "counts_tolerance": "exact",
+  "other_fields_tolerance": "rtol=1e-10, atol=1e-12",
+  "probability_tolerance": "rtol=1e-8, atol=1e-305",
+  "difference_table": {
+    "file": "P153-POOL-DIFFERENCES.tsv",
+    "rows": 215,
+    "sha256": "be11694dc420166881c1c2aea2a19bfccda8fde7728d076291512a7ba8773034"
+  },
+  "selections": [
+    {
+      "selection": "Blood_matched",
+      "source_url": "https://raw.githubusercontent.com/anderssonlab/scE2G_analysis/8096f6548b112f97f0f2eb739f25c6c9dbdba8b4/3.Benchmarking/GWAS/fine_grained_analysis/enrichmentRecallCurves/Blood_matched.values.tsv.gz",
+      "source_bytes": 357332,
+      "source_sha256": "a00e92d05d1b075f85d79205a67ec27e4d705dd02a3a3db628ab3a2fbb2e651f",
+      "component_rows": 5109,
+      "pooled_rows": 401,
+      "methods": [
+        "ABC_distanceToTSS",
+        "ArchR",
+        "DIRECTNET",
+        "FigR",
+        "Kendall",
+        "ScenicPlus",
+        "Signac",
+        "SnapATAC",
+        "scABC",
+        "scE2G_ATAC",
+        "scE2G_multiome"
+      ],
+      "checked_fields": [
+        "nVariantsTotal",
+        "nVariantsOverlappingEnhancers",
+        "nCommonVariantsTotal",
+        "nCommonVariantsOverlappingEnhancers",
+        "recall",
+        "enrichment",
+        "SE_log_enr",
+        "CI_enr_low",
+        "CI_enr_high",
+        "p_enr",
+        "p_adjust_enr",
+        "recall_adjust",
+        "SE_recall",
+        "CI_recall_low",
+        "CI_recall_high"
+      ],
+      "visible_pool_keys": 408,
+      "all_visible_counts_match_independent_sums": true,
+      "published_counts_recovered_from_visible_strata": 227,
+      "all_published_fields_recovered_from_visible_strata": 227,
+      "pooled_keys_with_different_component_counts": 174,
+      "pooled_only_keys": 0,
+      "component_only_keys": 7,
+      "all_published_statistics_recovered_from_published_counts": 396,
+      "only_adjusted_probability_needs_larger_family": 5,
+      "adjustment_families_at_affected_thresholds": {
+        "0.0": {
+          "published_methods": 4,
+          "inferred_total_tests": 8
+        },
+        "1.0": {
+          "published_methods": 2,
+          "inferred_total_tests": 3
+        }
+      },
+      "max_abs_error_from_published_counts": {
+        "recall": 4.996003610813204e-16,
+        "enrichment": 8.881784197001252e-15,
+        "SE_log_enr": 5.551115123125783e-17,
+        "CI_enr_low": 5.329070518200751e-15,
+        "CI_enr_high": 2.842170943040401e-14,
+        "p_enr": 7.640713280344869e-38,
+        "p_adjust_enr": 7.640713280344869e-38,
+        "recall_adjust": 4.996003610813204e-16,
+        "SE_recall": 5.204170427930421e-18,
+        "CI_recall_low": 4.996003610813204e-16,
+        "CI_recall_high": 5.273559366969494e-16
+      },
+      "max_abs_log_p_error_above_1e-300": 1.7053025658242404e-13,
+      "unexplained_differences": []
+    },
+    {
+      "selection": "Blood_all",
+      "source_url": "https://raw.githubusercontent.com/anderssonlab/scE2G_analysis/8096f6548b112f97f0f2eb739f25c6c9dbdba8b4/3.Benchmarking/GWAS/coarse_grained_analysis/enrichmentRecallCurves/Blood_all.values.tsv.gz",
+      "source_bytes": 139032,
+      "source_sha256": "bc2dbc3d31629c5a47176e8830ad7386865255f09ecacc6e313e9afea2351901",
+      "component_rows": 1097,
+      "pooled_rows": 554,
+      "methods": [
+        "ABC_distanceToTSS",
+        "ArchR",
+        "Cicero",
+        "DIRECTNET",
+        "FigR",
+        "Kendall",
+        "SCENT",
+        "STARE",
+        "ScenicPlus",
+        "Signac",
+        "SnapATAC",
+        "scABC",
+        "scE2G_ATAC",
+        "scE2G_multiome"
+      ],
+      "checked_fields": [
+        "nVariantsTotal",
+        "nVariantsOverlappingEnhancers",
+        "nCommonVariantsTotal",
+        "nCommonVariantsOverlappingEnhancers",
+        "recall",
+        "enrichment",
+        "SE_log_enr",
+        "CI_enr_low",
+        "CI_enr_high",
+        "p_enr",
+        "p_adjust_enr",
+        "recall_adjust",
+        "SE_recall",
+        "CI_recall_low",
+        "CI_recall_high"
+      ],
+      "visible_pool_keys": 555,
+      "all_visible_counts_match_independent_sums": true,
+      "published_counts_recovered_from_visible_strata": 546,
+      "all_published_fields_recovered_from_visible_strata": 546,
+      "pooled_keys_with_different_component_counts": 8,
+      "pooled_only_keys": 0,
+      "component_only_keys": 1,
+      "all_published_statistics_recovered_from_published_counts": 553,
+      "only_adjusted_probability_needs_larger_family": 1,
+      "adjustment_families_at_affected_thresholds": {
+        "0.0": {
+          "published_methods": 5,
+          "inferred_total_tests": 8
+        }
+      },
+      "max_abs_error_from_published_counts": {
+        "recall": 5.273559366969494e-16,
+        "enrichment": 5.329070518200751e-15,
+        "SE_log_enr": 3.7470027081099033e-16,
+        "CI_enr_low": 5.329070518200751e-15,
+        "CI_enr_high": 5.329070518200751e-15,
+        "p_enr": 2.0514079191315086e-22,
+        "p_adjust_enr": 2.0514079191315086e-22,
+        "recall_adjust": 4.996003610813204e-16,
+        "SE_recall": 5.204170427930421e-18,
+        "CI_recall_low": 5.551115123125783e-16,
+        "CI_recall_high": 5.273559366969494e-16
+      },
+      "max_abs_log_p_error_above_1e-300": 2.2737367544323206e-13,
+      "unexplained_differences": []
+    },
+    {
+      "selection": "K562_GM12878_ovl",
+      "source_url": "https://raw.githubusercontent.com/anderssonlab/scE2G_analysis/8096f6548b112f97f0f2eb739f25c6c9dbdba8b4/3.Benchmarking/GWAS/coarse_grained_analysis/enrichmentRecallCurves/K562_GM12878_ovl.values.tsv.gz",
+      "source_bytes": 124704,
+      "source_sha256": "0dd3ec32cb26e5e3c846803e3610dc2735ddb4104b70fcd002d86c94d5764046",
+      "component_rows": 1009,
+      "pooled_rows": 509,
+      "methods": [
+        "ABC_distanceToTSS",
+        "ArchR",
+        "Cicero",
+        "DIRECTNET",
+        "FigR",
+        "SCENT",
+        "STARE",
+        "ScenicPlus",
+        "Signac",
+        "SnapATAC",
+        "scABC",
+        "scE2G_ATAC",
+        "scE2G_multiome"
+      ],
+      "checked_fields": [
+        "nVariantsTotal",
+        "nVariantsOverlappingEnhancers",
+        "nCommonVariantsTotal",
+        "nCommonVariantsOverlappingEnhancers",
+        "recall",
+        "enrichment",
+        "SE_log_enr",
+        "CI_enr_low",
+        "CI_enr_high",
+        "p_enr",
+        "p_adjust_enr",
+        "recall_adjust",
+        "SE_recall",
+        "CI_recall_low",
+        "CI_recall_high"
+      ],
+      "visible_pool_keys": 511,
+      "all_visible_counts_match_independent_sums": true,
+      "published_counts_recovered_from_visible_strata": 498,
+      "all_published_fields_recovered_from_visible_strata": 493,
+      "pooled_keys_with_different_component_counts": 11,
+      "pooled_only_keys": 0,
+      "component_only_keys": 2,
+      "all_published_statistics_recovered_from_published_counts": 504,
+      "only_adjusted_probability_needs_larger_family": 5,
+      "adjustment_families_at_affected_thresholds": {
+        "0.0": {
+          "published_methods": 5,
+          "inferred_total_tests": 6
+        }
+      },
+      "max_abs_error_from_published_counts": {
+        "recall": 4.996003610813204e-16,
+        "enrichment": 3.907985046680551e-14,
+        "SE_log_enr": 4.85722573273506e-16,
+        "CI_enr_low": 5.329070518200751e-15,
+        "CI_enr_high": 4.618527782440651e-14,
+        "p_enr": 1.9852334701272664e-23,
+        "p_adjust_enr": 1.9852334701272664e-23,
+        "recall_adjust": 4.996003610813204e-16,
+        "SE_recall": 6.071532165918825e-18,
+        "CI_recall_low": 5.273559366969494e-16,
+        "CI_recall_high": 4.996003610813204e-16
+      },
+      "max_abs_log_p_error_above_1e-300": 1.1368683772161603e-13,
+      "unexplained_differences": []
+    },
+    {
+      "selection": "K562_GM12878_linking",
+      "source_url": "https://raw.githubusercontent.com/anderssonlab/scE2G_analysis/8096f6548b112f97f0f2eb739f25c6c9dbdba8b4/3.Benchmarking/GWAS/coarse_grained_analysis/enrichmentRecallCurves/K562_GM12878_linking.values.tsv.gz",
+      "source_bytes": 88905,
+      "source_sha256": "6931c75bd3b40051dc8891c03bc404bcbd760a0298dde011e48e7189e2f70fb2",
+      "component_rows": 548,
+      "pooled_rows": 548,
+      "methods": [
+        "ABC_distanceToTSS",
+        "ArchR",
+        "Cicero",
+        "DIRECTNET",
+        "FigR",
+        "Kendall",
+        "SCENT",
+        "STARE",
+        "ScenicPlus",
+        "Signac",
+        "SnapATAC",
+        "scABC",
+        "scE2G_ATAC",
+        "scE2G_multiome"
+      ],
+      "checked_fields": [
+        "nVariantsTotal",
+        "nVariantsOverlappingEnhancers",
+        "nCommonVariantsTotal",
+        "nCommonVariantsOverlappingEnhancers",
+        "recall",
+        "enrichment",
+        "SE_log_enr",
+        "CI_enr_low",
+        "CI_enr_high",
+        "p_enr",
+        "p_adjust_enr",
+        "recall_adjust",
+        "SE_recall",
+        "CI_recall_low",
+        "CI_recall_high"
+      ],
+      "visible_pool_keys": 548,
+      "all_visible_counts_match_independent_sums": true,
+      "published_counts_recovered_from_visible_strata": 548,
+      "all_published_fields_recovered_from_visible_strata": 547,
+      "pooled_keys_with_different_component_counts": 0,
+      "pooled_only_keys": 0,
+      "component_only_keys": 0,
+      "all_published_statistics_recovered_from_published_counts": 547,
+      "only_adjusted_probability_needs_larger_family": 1,
+      "adjustment_families_at_affected_thresholds": {
+        "0.0": {
+          "published_methods": 5,
+          "inferred_total_tests": 7
+        }
+      },
+      "max_abs_error_from_published_counts": {
+        "recall": 4.996003610813204e-16,
+        "enrichment": 5.329070518200751e-15,
+        "SE_log_enr": 4.85722573273506e-16,
+        "CI_enr_low": 5.329070518200751e-15,
+        "CI_enr_high": 5.329070518200751e-15,
+        "p_enr": 1.2407709188295415e-24,
+        "p_adjust_enr": 1.2407709188295415e-24,
+        "recall_adjust": 4.996003610813204e-16,
+        "SE_recall": 5.204170427930421e-18,
+        "CI_recall_low": 4.996003610813204e-16,
+        "CI_recall_high": 4.996003610813204e-16
+      },
+      "max_abs_log_p_error_above_1e-300": 2.2737367544323206e-13,
+      "unexplained_differences": []
+    }
+  ]
+}

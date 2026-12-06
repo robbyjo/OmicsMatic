@@ -1,0 +1,179 @@
+{
+  "frozen_catalog": "d5bec5be17f9a185710034af908e63fbcb1caf96",
+  "reviewed_articles": 250,
+  "matching_xmls": [
+    "P153"
+  ],
+  "study": {
+    "paper_id": "P153",
+    "title": "Mapping enhancer–gene regulatory interactions from single-cell data",
+    "doi": "10.1038/s41588-026-02695-8",
+    "pmcid": "PMC13447104",
+    "xml_sha256": "58d7366dacc144c8821f5657fa302461b72ca21490d647dbd8fef420ae138aa5",
+    "primary_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447104/",
+    "reviewed_role": {
+      "primary": {
+        "paragraph_index": 62,
+        "section": "Methods / GWAS benchmark",
+        "paragraph_sha256": "6455f079ea3140676328a578be7b0ae6cafee47cb4461f92cbbc660017580fa4",
+        "matched_text": "GWAS benchmarking pipeline"
+      },
+      "supporting": [
+        {
+          "paragraph_index": 63,
+          "section": "Methods / GWAS benchmark",
+          "paragraph_sha256": "38fe252ccd36b46fed400516b31c9b20be1b1a7767a6e29431a3046f68a9ad9d"
+        },
+        {
+          "paragraph_index": 15,
+          "section": "Results / Benchmarking of scE2G models",
+          "paragraph_sha256": "979d44625479aab528edf7fe145ffe0fb9ddce5dccd880977dbaac919b423f28"
+        }
+      ],
+      "role": "Evaluation of enhancer–gene maps against fine-mapped human GWAS",
+      "use_summary": "The authors evaluated cell-type prediction maps against distal fine-mapped GWAS variants, using enrichment and recall against a common-variant background. They also evaluated credible-set gene links, including the intersection of the top two model and PoPS genes.",
+      "version_reported": "1.0",
+      "version_source": {
+        "section": "Code availability",
+        "xpath": ".//notes[title='Code availability']/p",
+        "paragraph_sha256": "8e8f93f928aee8eb309558d30a6ebb678d7e16cee421d81b237051be1c6656d1",
+        "release_identity": "Version on the Zenodo archive identified in Code availability"
+      },
+      "doi": "10.1038/s41588-026-02695-8",
+      "pmcid": "PMC13447104",
+      "release": "https://doi.org/10.5281/zenodo.18320659",
+      "commit": "c43bee694c6abfa1cf54477fc433ba8e370ded18",
+      "implementation_status": "missing",
+      "handover": "docs/literature/sce2g/GWAS-BENCHMARK.md"
+    },
+    "figure_captions": {
+      "Fig. 2": {
+        "xml_id": "Fig2",
+        "caption_sha256": "2d8fc8286ec30dbb71b6083e4b955f0cf298532c93fd81e0535d829db7b05302"
+      },
+      "Extended Data Fig. 6": {
+        "xml_id": "Fig11",
+        "caption_sha256": "a48e379befa82c8e3d26a249c30f70ff6ab95fca3761dc566f8db7d8b6a67e72"
+      }
+    }
+  },
+  "implementation_before_this_transition": "missing",
+  "previous_review": "docs/literature/sce2g/SOURCE-ROLES.json",
+  "software": {
+    "name": "GWAS_E2G_benchmarking",
+    "version": "1.0",
+    "tag_commit": "c43bee694c6abfa1cf54477fc433ba8e370ded18",
+    "repository": "https://github.com/EngreitzLab/GWAS_E2G_benchmarking",
+    "archive_doi": "10.5281/zenodo.18320659"
+  },
+  "analysis": {
+    "version": "1.2",
+    "repository": "https://github.com/anderssonlab/scE2G_analysis",
+    "commit": "8096f6548b112f97f0f2eb739f25c6c9dbdba8b4",
+    "archive_doi": "10.5281/zenodo.18320688"
+  },
+  "study_panels": {
+    "Fig. 2g": "Recall and common-background enrichment of distal fine-mapped variants in matched blood cell types, across score thresholds and at the authors' operating points.",
+    "Fig. 2h": "Credible-set–gene precision and recall using the two highest-ranked predicted target genes and a coding-supported evaluation set.",
+    "Fig. 2i": "The same gene benchmark intersected with the two highest-ranked PoPS genes per credible set.",
+    "Extended Data Fig. 6": "Additional coarse cell-type groups and cell-line comparisons. Panel a evaluates overlap for 14 blood traits and panel b evaluates gene linking for 11.",
+    "Fig. 5d/Extended Data Fig. 9d": "A subsequent application used 40 cell types and 17 traits to interpret GWAS signals. This is a separate analysis from the matched blood benchmark."
+  },
+  "scientific_inputs": {
+    "fine_mapping": "94 UK Biobank traits in the original workflow reference, filtered to distal noncoding variants with PIP strictly greater than 0.1.",
+    "silver_standard": "Independent coding variants with PIP above 0.5 identify probable genes; independent noncoding credible sets for the same trait must be within 500 kb.",
+    "figure2_blood": {
+      "fine_mapped_variants": 15648,
+      "cell_types": 28,
+      "traits": 11,
+      "multiome_recall_percent": {
+        "without_PoPS": 24.2,
+        "with_PoPS": 12.9
+      }
+    },
+    "table_S5": {
+      "fine_grained_rows": 10,
+      "variant_overlap_rows": 9,
+      "gene_linking_rows": 5,
+      "distinct_cell_type_ids": 23,
+      "distinct_trait_ids": 11
+    }
+  },
+  "published_comparisons": {
+    "prior_data_audit": "docs/literature/sce2g/P153-AGGREGATE.json",
+    "table_rows": {
+      "overlap": 12,
+      "linking": 26,
+      "curve": 5510
+    },
+    "source_files": {
+      "Blood_matched.variantOverlap.tsv": {
+        "source": "https://raw.githubusercontent.com/anderssonlab/scE2G_analysis/8096f6548b112f97f0f2eb739f25c6c9dbdba8b4/3.Benchmarking/GWAS/fine_grained_analysis/thresholdedPerformanceComparison/Blood_matched.variantOverlap.tsv",
+        "bytes": 3352,
+        "sha256": "927fcfe1f0e30ef96dbc35731bf562ec5bf1f135da1ac8f4bb78b5d730a3319b",
+        "uri": "gs://fhs-data/joehanes/omicsmatic/references/sce2g/P153-GWAS-benchmark-v1/Blood_matched.variantOverlap.tsv",
+        "generation": "1796493793530460",
+        "gcs_crc32c": "HuQlnw==",
+        "full_generation_readback_verified": true,
+        "restore": [
+          "gcloud",
+          "storage",
+          "cp",
+          "gs://fhs-data/joehanes/omicsmatic/references/sce2g/P153-GWAS-benchmark-v1/Blood_matched.variantOverlap.tsv#1796493793530460",
+          "Blood_matched.variantOverlap.tsv"
+        ]
+      },
+      "Blood_matched.geneLinking.tsv": {
+        "source": "https://raw.githubusercontent.com/anderssonlab/scE2G_analysis/8096f6548b112f97f0f2eb739f25c6c9dbdba8b4/3.Benchmarking/GWAS/fine_grained_analysis/thresholdedPerformanceComparison/Blood_matched.geneLinking.tsv",
+        "bytes": 5882,
+        "sha256": "5a730136658328587b7f02c2a8824ad42f2b48d7018926a41bea8012f87884bf",
+        "uri": "gs://fhs-data/joehanes/omicsmatic/references/sce2g/P153-GWAS-benchmark-v1/Blood_matched.geneLinking.tsv",
+        "generation": "1796493831991464",
+        "gcs_crc32c": "k4yhRQ==",
+        "full_generation_readback_verified": true,
+        "restore": [
+          "gcloud",
+          "storage",
+          "cp",
+          "gs://fhs-data/joehanes/omicsmatic/references/sce2g/P153-GWAS-benchmark-v1/Blood_matched.geneLinking.tsv#1796493831991464",
+          "Blood_matched.geneLinking.tsv"
+        ]
+      },
+      "Blood_matched.values.tsv.gz": {
+        "source": "https://raw.githubusercontent.com/anderssonlab/scE2G_analysis/8096f6548b112f97f0f2eb739f25c6c9dbdba8b4/3.Benchmarking/GWAS/fine_grained_analysis/enrichmentRecallCurves/Blood_matched.values.tsv.gz",
+        "bytes": 357332,
+        "sha256": "a00e92d05d1b075f85d79205a67ec27e4d705dd02a3a3db628ab3a2fbb2e651f",
+        "uri": "gs://fhs-data/joehanes/omicsmatic/references/sce2g/P153-GWAS-benchmark-v1/Blood_matched.values.tsv.gz",
+        "generation": "1796493841194989",
+        "gcs_crc32c": "5UbVzw==",
+        "full_generation_readback_verified": true,
+        "restore": [
+          "gcloud",
+          "storage",
+          "cp",
+          "gs://fhs-data/joehanes/omicsmatic/references/sce2g/P153-GWAS-benchmark-v1/Blood_matched.values.tsv.gz#1796493841194989",
+          "Blood_matched.values.tsv.gz"
+        ]
+      },
+      "41588_2026_2695_MOESM3_ESM.xlsx": {
+        "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13447104.1/41588_2026_2695_MOESM3_ESM.xlsx",
+        "bytes": 1179679,
+        "sha256": "95cffd0f74d8e3f2ae431879b34b5c623fa31de73e4fac54f6a0094a89c199d2",
+        "uri": "gs://fhs-data/joehanes/omicsmatic/references/sce2g/P153-GWAS-benchmark-v1/41588_2026_2695_MOESM3_ESM.xlsx",
+        "generation": "1796493851021850",
+        "gcs_crc32c": "hHx4MA==",
+        "full_generation_readback_verified": true,
+        "restore": [
+          "gcloud",
+          "storage",
+          "cp",
+          "gs://fhs-data/joehanes/omicsmatic/references/sce2g/P153-GWAS-benchmark-v1/41588_2026_2695_MOESM3_ESM.xlsx#1796493851021850",
+          "41588_2026_2695_MOESM3_ESM.xlsx"
+        ]
+      }
+    },
+    "multiome_reported_unadjusted_recall_percent": 24.2,
+    "multiome_recall_from_released_linking_counts": 0.2589147286821705,
+    "scope": "The deposited tables and article text have distinct denominators and Multiome recall values. Preserve both and report duplicate strata and residual differences."
+  }
+}

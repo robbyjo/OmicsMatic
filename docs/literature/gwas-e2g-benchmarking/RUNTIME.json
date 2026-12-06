@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "release": "1.0",
+  "commit": "c43bee694c6abfa1cf54477fc433ba8e370ded18",
+  "source_archive_sha256": "0058e3627dee74ac0485ba218a0765e4a12550c3b228dccd614c77dc4ede0366",
+  "license": "MIT",
+  "source_files": {
+    "LICENSE.txt": "53c7b8c82cf172c113dd413fca3da981bd36be09b1a66e09816c4ed1bed0f33f",
+    "README.md": "ca2a771ab07eea5969271471608fb9019763405e2bdbecf595357595c83409f9",
+    "config/config.yml": "dea6e8885519050905bc8ccfdc57032fce9943a3fb3b3d890501b74637f51b6c",
+    "config/config_comparisons.tsv": "cc866c3f51ed271590f3fd69843673e803be5a391345993e385fe8c0218fced4",
+    "config/config_methods.tsv": "1920376182787f5574e00a1debf39bbc3d1c3e919cfdac85db3235ddacd4f9c9",
+    "config/config_predictions.tsv": "af8947dc08e7e825629498a95326969b63887631808849f7c22b3b5e25a8f125",
+    "workflow/Snakefile": "0b740beaaa157213ad95c071cde6f321998b887c40c8f052e2fee870625b0649",
+    "workflow/envs/GWAS_env.yml": "5954597cd8dbefe5be48757ed6aef32bf529158be96c723f59ff798eb0bd3aac",
+    "workflow/rules/link_variants_genes.smk": "3585bc2c655d0f7bc0d6f81ebb91fa0ceae2442a501c387f165790cf5cf49352",
+    "workflow/rules/overlap_variants_predictions.smk": "131545922afb0fc97e7cca74c59f8a9f3fe3a0140a501f4c2b808873793819af",
+    "workflow/rules/process_predictions.smk": "a6b8e2e690676fd1b4db3fafeaab8e2408676ed70723d15c2c9b1702cbc65cfc",
+    "workflow/rules/process_variants.smk": "85ffa4677c68c700aa6757046fdd2f81cb1fc28867407a483cb6981dbaceb933",
+    "workflow/rules/save_config.smk": "2cbc86e8505c51f11901aa91f591c0397560d366ac6061a429af50724bf287b2",
+    "workflow/rules/utils.smk": "49bfb1a9d243b5eacc86c187d53063d8bece13cab5cce2e614753181b44855d2",
+    "workflow/rules/visualization.smk": "1d1e1ec20662043ff26dbc7a182b17199ed80eeb6db3cb90e27e82f2ce301928",
+    "workflow/scripts/gene_linking/evaluate_baseline_predictors.R": "966c55c52e70f2e8344e93d0a27efa78c2cf5f8d3d2c1af73b345d2ed158f756",
+    "workflow/scripts/gene_linking/evaluate_gene_linking.R": "4d7b86cf36893c4a48b2e3db18ead3213b34c4c3ab1038919b4eaa2676a2f6c6",
+    "workflow/scripts/helpful_math.R": "74f3d5d375274cf750b02aca6e4c18cfd38448d7a2bf201a28a763275d812a6a",
+    "workflow/scripts/preprocessing/generate_quantile_threshold_span.R": "7003693dab622edc40cff6e10e655db5cb6fc55817fbfb4dd36fe5c96e91c8ea",
+    "workflow/scripts/preprocessing/process_predictions.R": "c52b72b2079d9e34cb6be23ecb656ed1ff89d63d4f1cfeaa268e2b0f23b3263a",
+    "workflow/scripts/variant_overlap/calculate_enrichment_recall_curve.R": "6fc8b7d800d54024577ab639571b5a21482096a8ea00156e9283897bdcb55693",
+    "workflow/scripts/variant_overlap/calculate_thresholded_enrichment_recall.R": "6bfe22f21061fddd38e9abc538778f3befecda9f78780751d68baa8f63acd7ba",
+    "workflow/scripts/visualization/color_palette.R": "b312eda0389f0b8be29b31d2a5a42882153fd840099750d61740f926f10595c4",
+    "workflow/scripts/visualization/gather_metric_ranges.R": "88c2af63122285096af66e8cfc18512cba353ea4e96e8b84369eec571ca9b7d5",
+    "workflow/scripts/visualization/plot_enrichment_recall_curves.R": "6f2f4ba6b674f62318faaaa8f70d0bbd21655fb4240837a079f84b9b6a160517",
+    "workflow/scripts/visualization/plot_enrichment_recall_heatmaps.R": "28f8fe194edd0079350982a678a03e723bff0cee68b4c163e23dca4744e48a3c",
+    "workflow/scripts/visualization/plot_precision_recall_heatmaps.R": "c36e594db8ee634898de80a5a5a1e7c3fd8e3ff55276dbbb143a356440f44bb2",
+    "workflow/scripts/visualization/plot_thresholded_performance_comparison.R": "74613df7db8862ba2e8d6e8dfaa6cd4b317091ab691ae132926e8bfccb16b248"
+  },
+  "csvtk_package_sha256": "e5c468fecac0722c17fe943ddd4c8703b2fd1d9f84599a01d6bd6ef7236d0495",
+  "software": {
+    "R": "Rscript (R) version 4.6.2 (2026-10-29)",
+    "R_packages": {
+      "dplyr": "1.2.1",
+      "tidyr": "1.3.2",
+      "stringr": "1.6.0",
+      "data.table": "1.18.99",
+      "optparse": "1.8.2",
+      "plyr": "1.8.9",
+      "R.utils": "2.13.0"
+    },
+    "bedtools": "bedtools v2.31.1",
+    "csvtk": "csvtk v0.31.0",
+    "csvtk_binary_sha256": "0556bd7e41de2483be92db31f8a3e86d669f45e2e7a3151f8518610fa98655db",
+    "python": "3.9.19",
+    "packages": {
+      "snakemake": "7.32.4",
+      "PuLP": "2.7.0",
+      "polars": "1.31.0",
+      "pandas": "2.2.3"
+    }
+  },
+  "scope": "Qualified native shell and R dependencies for both selected Snakemake target graphs."
+}

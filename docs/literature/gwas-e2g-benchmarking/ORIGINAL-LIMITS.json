@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "jar_sha256": "c68540b56d6931fa9dcd28daa4aba16eeda228b9a33c528b7125c663a3648d30",
+  "cases": [
+    {
+      "case": "link",
+      "original": {
+        "mode": "link",
+        "outcome": "FAIL Join columns in `x` must be present in the data.\n\u2716 Problem with `trait`.",
+        "file_present": "FALSE",
+        "rows": ""
+      },
+      "native_exit": 2,
+      "native_result_rows": null,
+      "native_output_exists": false,
+      "native_message": "FAIL2. Correct the reported benchmark data or options. No intersection trait matches the silver-standard gene table. Retry with a new output directory.",
+      "passed": true
+    },
+    {
+      "case": "overlap",
+      "original": {
+        "mode": "overlap",
+        "outcome": "FAIL Can't join `x$trait` with `y$trait` due to incompatible types.\n\u2139 `x$trait` is a <logical>.\n\u2139 `y$trait` is a <character>.",
+        "file_present": "FALSE",
+        "rows": ""
+      },
+      "native_exit": 2,
+      "native_result_rows": null,
+      "native_output_exists": false,
+      "native_message": "FAIL2. Check the input columns, counts and command options, then retry in a fresh output directory. All GWAS intersections are header-only for a nonempty merged variant table",
+      "passed": true
+    },
+    {
+      "case": "curve",
+      "original": {
+        "mode": "curve",
+        "outcome": "FAIL Can't join `x$trait` with `y$trait` due to incompatible types.\n\u2139 `x$trait` is a <logical>.\n\u2139 `y$trait` is a <character>.",
+        "file_present": "FALSE",
+        "rows": ""
+      },
+      "native_exit": 2,
+      "native_result_rows": null,
+      "native_output_exists": false,
+      "native_message": "FAIL2. Check the input columns, counts and command options, then retry in a fresh output directory. All GWAS intersections are header-only for a nonempty merged variant table",
+      "passed": true
+    },
+    {
+      "case": "curve_above_all",
+      "original": {
+        "mode": "curve_above_all",
+        "outcome": "PASS",
+        "file_present": "TRUE",
+        "rows": "0"
+      },
+      "native_exit": 0,
+      "native_result_rows": 0,
+      "native_output_exists": true,
+      "native_message": "",
+      "passed": true
+    }
+  ]
+}
