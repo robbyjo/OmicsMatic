@@ -34,6 +34,8 @@ Figure 7f combines Hi-C, initiation zones, replication timing, compartments, SPI
 
 The Java interval query reproduced all 25 SPIN intervals and all 1,509 signed 25 kb compartment intervals in the full published viewport. Original WashU rendered the same 25 categorical records and 1,509 numeric records. We separately used the figure’s own nine labeled legend swatches to decode the middle of the printed state band, and measured the signed area of the adjacent compartment profile. The archived 4DN SPIN file agreed with the named color in 558 of 960 covered raster columns. The numeric compartment profile agreed in direction at 919 of 959 columns with nonzero source scores (Spearman 0.930). The deposited H1 segmentation alone therefore only partially recovers the printed band. [Source and figure checks](STUDY-COMPARISON.json)
 
+The authors’ own Zenodo input archive contains a different H1 segmentation, `input_data/SPIN/H1_SPIN_merge.bed`. Its README credits the Ma lab. These 40 intervals cover all 960 tested raster columns and match the published state in 861. The 4DN and author segmentations assign the same state at 550 columns. The archive’s complete February 2022 reoriented compartment bedGraph is byte-identical to 4DNFIOUDCJRH, so the whole-track and figure measurements above apply to that author file as well. [Historical track and figure comparison](STUDY-H1-HISTORICAL.json) · [Original input-data archive](https://zenodo.org/records/17467184/files/input_data.tar.gz)
+
 ## P046 · Saved session for a developmental glia atlas
 
 The authors distributed a 35-track hg38 browser session in their data-availability statement. Their saved viewport translates to chr11:[60858809,61088944). The restored session contained four processed PLAC-seq tracks. Original and native indexed queries returned 69 vRG, 66 oRG, 51 OPC and 120 microglial contacts with exact coordinates, order and scores. Requiring both anchors to be visible yields 20, 16, 8 and 30, respectively. The authors identify the session as a public atlas and give no corresponding printed figure. [Article](https://www.nature.com/articles/s41586-026-10987-6) · [Original saved session](https://shen-ijones.s3.us-west-1.amazonaws.com/NH_Final_Brower/eg-session-w0V39y_qR-fedd6750-1956-11f0-b3b4-fffa1c45cca7.json) · [Indexed track comparison](NATIVE-CONTACT-INDEXED.json)
@@ -51,10 +53,12 @@ python study_materials.py "$REFS" comparative
 python study_materials.py "$REFS" cortex
 python study_materials.py "$REFS" P046
 python study_materials.py "$REFS" H1
+python study_materials.py "$REFS" H1-archive
 python study_states.py "$REFS" "$STUDY_DIR/states" "$JAR"
 python study_inset.py "$REFS" "$STUDY_DIR/inset.json"
 python study_contacts.py "$REFS" "$STUDY_DIR/contacts" "$JAR"
 python study_h1.py "$REFS" "$STUDY_DIR/h1" "$JAR"
+python study_historical.py "$REFS" "$STUDY_DIR/h1-historical.json"
 python study_hubs.py "$REFS" "$STUDY_DIR/hubs"
 python study_session.py "$REFS" "$STUDY_DIR/session" "$JAR"
 python study_align.py "$REFS" "$STUDY_DIR/alignments" "$JAR" "$NODE" "$SOURCE_ORACLE" "$ORIGINAL_FRONTEND"

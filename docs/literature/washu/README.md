@@ -52,6 +52,8 @@ The original-render adapter and an independent launch of WashU 54.0.4 produced t
 
 For the type 2 diabetes study, the native Java queries matched every interval, state label and color in 2,874 rows from three queries across 127 epigenomes. Rebuilding the track indexes preserved all 381 track-by-query results. The four tissues highlighted in the published inset also matched their source-state labels and colors in the offline viewer. [Hub, interval and interactive viewer checks](NATIVE-HUB-VIEW.json)
 
+For the 4D Nucleome study, Java reproduced all 40 state intervals in the authors’ archived H1 SPIN track and their clipped coordinates across 37,704,121 bases. The historical state track agreed with 861 of 960 sampled columns in the printed figure. The alternative 4DN track agreed with 558. [Native comparison](NATIVE-H1-HISTORICAL.json) · [Historical source comparison](STUDY-H1-HISTORICAL.json)
+
 ### Original browser and recovery
 
 ```sh
