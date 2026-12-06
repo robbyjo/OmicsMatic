@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chromatin states · OmicsMatic</title>
+<style>
+:root{font-family:Inter,"Segoe UI",sans-serif;color:#1a2c36;background:#f3f5f4;font-size:15px}
+*{box-sizing:border-box}body{margin:auto;max-width:1600px;padding:26px clamp(14px,3vw,48px) 40px}
+header{display:flex;align-items:baseline;justify-content:space-between;border-bottom:2px solid #224d51;padding-bottom:12px}
+h1{font-size:clamp(22px,3vw,34px);font-weight:620;letter-spacing:-.04em;margin:0}header span{font-family:monospace;color:#315f60}
+.controls{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;margin:18px 0 14px}
+label{display:flex;flex-direction:column;gap:4px;font-size:.83rem;font-weight:600}
+select,input,button{font:inherit;border:1px solid #9caeaf;border-radius:4px;background:white;padding:6px 9px;color:#18333b;min-height:33px}
+button{cursor:pointer}button:disabled{opacity:.45;cursor:default}input:focus,select:focus,button:focus{outline:2px solid #137b82;outline-offset:1px}
+#position{margin:0 0 9px;font-family:ui-monospace,Consolas,monospace;color:#28434c;font-size:.93rem}
+#scroll{overflow:auto;max-height:64vh;border:1px solid #aebbbc;background:white}
+#bands{display:block;min-width:480px;width:100%;cursor:crosshair}#readout{min-height:1.5em;margin:.65em 0;color:#1a4c52}
+details{background:white;border:1px solid #b6c3c3;padding:10px 13px}summary{cursor:pointer;font-weight:600}
+.tablebox{overflow:auto;max-height:34vh}table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{text-align:left;padding:5px 9px;border-bottom:1px solid #e2e8e8;white-space:nowrap}
+th{position:sticky;top:0;background:#eef3f3}td:nth-child(n+3){font-variant-numeric:tabular-nums}
+</style></head><body>
+<header><h1>Chromatin states</h1><span id="genome"></span></header>
+<div class="controls">
+<label>Locus<select id="locus"></select></label><label>Find tracks<input id="filter" type="search"></label>
+<button id="left" aria-label="Pan left">←</button><button id="right" aria-label="Pan right">→</button>
+<button id="in">Zoom in</button><button id="out">Zoom out</button><button id="reset">Reset view</button>
+</div><p id="position"></p><div id="scroll"><canvas id="bands" aria-label="Chromatin-state tracks. The visible feature table provides their labels and coordinates."></canvas></div>
+<p id="readout" role="status" aria-live="polite"></p>
+<details id="details"><summary>Visible feature table</summary><p id="pageStatus"></p><button id="prev">Previous page</button> <button id="next">Next page</button>
+<div class="tablebox"><table><thead><tr><th>Track</th><th>State</th><th>Chromosome</th><th>BED start</th><th>BED end</th></tr></thead><tbody id="rows"></tbody></table></div></details>
+<script id="source" type="application/json"><!--STATE_DATA--></script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("source").textContent);
+const el=id=>document.getElementById(id), canvas=el("bands"), g=canvas.getContext("2d");
+const fmt=n=>n.toLocaleString("en-US"), rowH=26, topH=44, pageSize=100;
+let qi=0,left=0,right=0,axisLeft=130,width=800,visible=[],features=[],page=0;
+el("genome").textContent=data.genome;
+for(const q of data.loci){const o=document.createElement("option");o.textContent=q.name;el("locus").append(o);}
+function origin(){return data.loci[qi].region;}
+function reset(){const r=origin();left=r.start;right=r.end;page=0;el("readout").textContent="";draw();}
+function x(bp){return axisLeft+(bp-left)/(right-left)*(width-axisLeft-12);}
+function markerRows(){const r=origin();return data.markers.filter(m=>m.region.chrom===r.chrom&&m.region.start<right&&m.region.end>left);}
+function draw(){
+ const needle=el("filter").value.toLowerCase();
+ visible=data.tracks.filter(t=>t.name.toLowerCase().includes(needle));features=[];
+ width=Math.max(480,el("scroll").clientWidth-2);
+ axisLeft=Math.min(Math.max(118,Math.max(0,...visible.map(t=>t.name.length))*6.8+20),width*.31);
+ const height=topH+rowH*Math.max(1,visible.length)+8;
+ const dpr=Math.min(window.devicePixelRatio||1,2,Math.max(1,12000/height));
+ canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);canvas.style.height=height+"px";
+ g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle="#fff";g.fillRect(0,0,width,height);
+ g.font="11px system-ui";g.textBaseline="middle";g.fillStyle="#354a51";g.textAlign="left";
+ const tickN=Math.min(5,Math.max(1,Math.floor((width-axisLeft)/130)));
+ for(let i=0;i<=tickN;i++){
+  const coord=Math.round(left+(right-left)*i/tickN), px=x(coord);
+  g.strokeStyle="#dde5e5";g.beginPath();g.moveTo(px,24);g.lineTo(px,height);g.stroke();
+  g.textAlign=i===tickN?"right":i===0?"left":"center";
+  g.fillText(fmt(Math.min(right,coord+1)),px,14);
+ }
+ visible.forEach((t,k)=>{
+  const y=topH+k*rowH;
+  g.strokeStyle="#edf1f1";g.beginPath();g.moveTo(0,y+rowH-1);g.lineTo(width,y+rowH-1);g.stroke();
+  g.fillStyle="#1c3239";g.textAlign="right";g.font="12px system-ui";g.fillText(t.name,axisLeft-8,y+8,axisLeft-12);
+  for(const h of t.hits[qi]){
+   if(h.start>=right||h.end<=left) continue;
+   const a=x(Math.max(h.start,left)),b=x(Math.min(h.end,right));features.push([t.name,h]);
+   g.fillStyle="blue";g.fillStyle=h.color;g.fillRect(a,y,Math.max(.6,b-a),16);g.strokeStyle="#52646b";g.lineWidth=.45;g.strokeRect(a,y,Math.max(.6,b-a),16);
+   if(b-a>g.measureText(h.name).width+9){
+    g.fillStyle="#102125";g.strokeStyle="rgba(255,255,255,.85)";g.lineWidth=2.5;g.textAlign="center";
+    g.strokeText(h.name,(a+b)/2,y+8);g.fillText(h.name,(a+b)/2,y+8);
+   }
+  }
+ });
+ const markers=markerRows();
+ for(const m of markers){
+  const a=x(Math.max(m.region.start,left)),b=x(Math.min(m.region.end,right));
+  g.strokeStyle="#263e42";g.lineWidth=1;g.setLineDash([3,2]);g.beginPath();g.moveTo(a,28);g.lineTo(a,height);g.stroke();g.setLineDash([]);
+  if(b-a>2){g.fillStyle="rgba(0,0,0,.07)";g.fillRect(a,26,b-a,height-26);}
+  g.textAlign="left";g.fillStyle="#263e42";g.font="10px system-ui";g.fillText(m.name,Math.min(a+2,width-45),31);
+ }
+ const r=origin();el("position").textContent=r.chrom+":"+fmt(left+1)+"–"+fmt(right)+" · "+visible.length+" tracks · "+features.length+" visible features";
+ el("left").disabled=left<=r.start;el("right").disabled=right>=r.end;el("out").disabled=right-left>=r.end-r.start;el("in").disabled=right-left<=1;
+ table();
+}
+function table(){
+ page=Math.max(0,Math.min(page,Math.ceil(features.length/pageSize)-1));
+ el("rows").replaceChildren();el("prev").disabled=page===0;el("next").disabled=(page+1)*pageSize>=features.length;
+ el("pageStatus").textContent=features.length===0?"No overlapping features":(page*pageSize+1)+"–"+Math.min((page+1)*pageSize,features.length)+" of "+features.length;
+ if(!el("details").open)return;
+ const r=origin();
+ for(const [track,h] of features.slice(page*pageSize,(page+1)*pageSize)){const tr=document.createElement("tr");
+  for(const v of [track,h.name,r.chrom,h.start,h.end]){const td=document.createElement("td");td.textContent=v;tr.append(td);}el("rows").append(tr);}
+}
+function navigate(factor,pan){const r=origin(),span=Math.min(r.end-r.start,Math.max(1,Math.round((right-left)*factor)));
+ const mid=(left+right)/2+pan*(right-left);left=Math.max(r.start,Math.min(r.end-span,Math.floor(mid-span/2)));right=left+span;page=0;draw();}
+canvas.onpointermove=e=>{const rect=canvas.getBoundingClientRect(),px=(e.clientX-rect.left)*width/rect.width,py=e.clientY-rect.top;
+ const t=visible[Math.floor((py-topH)/rowH)];if(!t||px<axisLeft||px>=width-12){el("readout").textContent="";return;}
+ const bp=left+Math.floor((px-axisLeft)*(right-left)/(width-axisLeft-12));
+ const states=t.hits[qi].filter(h=>h.start<=bp&&bp<h.end).map(h=>h.name+" ["+h.start+", "+h.end+")");
+ el("readout").textContent=t.name+" · "+origin().chrom+":"+fmt(bp+1)+" · "+(states.join(", ")||"No annotation");};
+el("locus").onchange=()=>{qi=el("locus").selectedIndex;reset();};el("filter").oninput=()=>{page=0;draw();};
+el("in").onclick=()=>navigate(.5,0);el("out").onclick=()=>navigate(2,0);el("left").onclick=()=>navigate(1,-.5);el("right").onclick=()=>navigate(1,.5);
+el("reset").onclick=reset;el("details").ontoggle=table;el("prev").onclick=()=>{page--;table();};el("next").onclick=()=>{page++;table();};
+window.addEventListener("resize",draw);reset();
+</script></body></html>

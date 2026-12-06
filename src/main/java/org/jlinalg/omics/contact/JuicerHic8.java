@@ -186,10 +186,20 @@ public final class JuicerHic8 implements AutoCloseable {
      * other IEEE/count values reach the consumer unchanged for explicit audit.
      */
     public BlockCensus visitRecords(Zoom zoom, RecordConsumer consumer) throws IOException {
+        return visitBlocks(zoom, zoom.blocks(), consumer);
+    }
+
+    /** Decode a selection of indexed blocks in caller-supplied order. */
+    public BlockCensus visitBlocks(Zoom zoom, List<Block> selected, RecordConsumer consumer) throws IOException {
         Objects.requireNonNull(consumer);
         if (!zoom.equals(zoomsByKey.get(zoom.key()))) throw new IOException("Unbound original matrix zoom");
+        if (selected != zoom.blocks()) {
+            var available = new HashSet<>(zoom.blocks());
+            for (Block block : selected)
+                if (!available.remove(block)) throw new IOException("Unbound or repeated matrix block");
+        }
         long records = 0, missing = 0; int sparseShort = 0, sparseFloat = 0, denseShort = 0, denseFloat = 0;
-        for (Block block : zoom.blocks()) {
+        for (Block block : selected) {
             check(); ByteBuffer input = ByteBuffer.wrap(inflate(block)).order(ByteOrder.LITTLE_ENDIAN);
             try {
                 int declared = input.getInt(); if (declared < 0 || declared > limits.maximumRecordsPerZoom() - records) throw new IOException("Whole zoom record capacity exceeded");
