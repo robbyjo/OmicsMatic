@@ -1,0 +1,233 @@
+{
+  "status": "PASS",
+  "jar_sha256": "6e4c3c9969f57430663b2015e64a391f1f7f3f7842c54937dd5c86b46aac8686",
+  "cases": {
+    "first-only": {
+      "target_pairs": 1,
+      "seeds": [
+        0
+      ],
+      "all_report_fields_equal_to_observed_original": true,
+      "checked_fields": 31,
+      "diagnostics": [],
+      "native_final_rows": [
+        {
+          "": "0",
+          "Pair": "A_._B",
+          "Relatedness": "Parent-Child",
+          "Second Guess": "Unrelated",
+          "Log Likelihood Ratio": "40.0",
+          "Within Degree Second Guess": "Siblings",
+          "Within Degree Log Likelihood Ratio": "1.1234567890123",
+          "k0": "0.447",
+          "k1": "0.45",
+          "k2": "0.103",
+          "IBD Length": "2",
+          "IBD Number": "2"
+        }
+      ]
+    },
+    "mixed": {
+      "target_pairs": 3,
+      "seeds": [
+        0
+      ],
+      "all_report_fields_equal_to_observed_original": true,
+      "checked_fields": 93,
+      "diagnostics": [],
+      "native_final_rows": [
+        {
+          "": "0",
+          "Pair": "A_._B",
+          "Relatedness": "Parent-Child",
+          "Second Guess": "Unrelated",
+          "Log Likelihood Ratio": "40.0",
+          "Within Degree Second Guess": "Siblings",
+          "Within Degree Log Likelihood Ratio": "1.1234567890123",
+          "k0": "0.447",
+          "k1": "0.45",
+          "k2": "0.103",
+          "IBD Length": "2",
+          "IBD Number": "2"
+        },
+        {
+          "": "1",
+          "Pair": "A_._C",
+          "Relatedness": "Unrelated",
+          "Second Guess": "Third Degree",
+          "Log Likelihood Ratio": "43.0",
+          "Within Degree Second Guess": "",
+          "Within Degree Log Likelihood Ratio": "",
+          "k0": "0.447",
+          "k1": "0.45",
+          "k2": "0.103",
+          "IBD Length": "2",
+          "IBD Number": "2"
+        },
+        {
+          "": "2",
+          "Pair": "B_._C",
+          "Relatedness": "Second Degree",
+          "Second Guess": "Unrelated",
+          "Log Likelihood Ratio": "40.0",
+          "Within Degree Second Guess": "",
+          "Within Degree Log Likelihood Ratio": "",
+          "k0": "0.447",
+          "k1": "0.45",
+          "k2": "0.103",
+          "IBD Length": "2",
+          "IBD Number": "2"
+        }
+      ]
+    },
+    "no-ibd1": {
+      "target_pairs": 1,
+      "seeds": [
+        0
+      ],
+      "all_report_fields_equal_to_observed_original": true,
+      "checked_fields": 31,
+      "diagnostics": [
+        "no-IBD1-windows"
+      ],
+      "native_final_rows": [
+        {
+          "": "0",
+          "Pair": "A_._B",
+          "Relatedness": "Siblings",
+          "Second Guess": "Unrelated",
+          "Log Likelihood Ratio": "40.0",
+          "Within Degree Second Guess": "Parent-Child",
+          "Within Degree Log Likelihood Ratio": "48.0",
+          "k0": "0.447",
+          "k1": "0.45",
+          "k2": "0.103",
+          "IBD Length": "0",
+          "IBD Number": "1"
+        }
+      ]
+    },
+    "tie": {
+      "target_pairs": 1,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "all_report_fields_equal_to_observed_original": true,
+      "checked_fields": 31,
+      "diagnostics": [
+        "tied-outside-degree-runner-up"
+      ],
+      "native_final_rows": [
+        {
+          "": "0",
+          "Pair": "A_._B",
+          "Relatedness": "Parent-Child",
+          "Second Guess": "Unrelated",
+          "Log Likelihood Ratio": "2.0",
+          "Within Degree Second Guess": "Siblings",
+          "Within Degree Log Likelihood Ratio": "1.1234567890123",
+          "k0": "0.447",
+          "k1": "0.45",
+          "k2": "0.103",
+          "IBD Length": "2",
+          "IBD Number": "2"
+        }
+      ],
+      "outside_runner_up_by_seed": {
+        "0": {
+          "raw": "un",
+          "display": "Unrelated"
+        },
+        "1": {
+          "raw": "un",
+          "display": "Unrelated"
+        },
+        "2": {
+          "raw": "deg3",
+          "display": "Third Degree"
+        },
+        "3": {
+          "raw": "deg3",
+          "display": "Third Degree"
+        },
+        "4": {
+          "raw": "un",
+          "display": "Unrelated"
+        },
+        "5": {
+          "raw": "deg3",
+          "display": "Third Degree"
+        }
+      }
+    },
+    "unsupported": {
+      "target_pairs": 1,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "all_report_fields_equal_to_observed_original": true,
+      "checked_fields": 31,
+      "diagnostics": [
+        "no-IBD1-windows",
+        "no-finite-model-likelihood",
+        "source-minus-nine-sentinel",
+        "tied-best-model",
+        "tied-outside-degree-runner-up",
+        "tied-within-degree"
+      ],
+      "native_final_rows": [
+        {
+          "": "0",
+          "Pair": "A_._B",
+          "Relatedness": "Unrelated",
+          "Second Guess": "Third Degree",
+          "Log Likelihood Ratio": "",
+          "Within Degree Second Guess": "",
+          "Within Degree Log Likelihood Ratio": "",
+          "k0": "0.333",
+          "k1": "0.333",
+          "k2": "0.333",
+          "IBD Length": "0",
+          "IBD Number": "1"
+        }
+      ],
+      "outside_runner_up_by_seed": {
+        "0": {
+          "raw": "pc",
+          "display": "Parent-Child"
+        },
+        "1": {
+          "raw": "sib",
+          "display": "Siblings"
+        },
+        "2": {
+          "raw": "pc",
+          "display": "Parent-Child"
+        },
+        "3": {
+          "raw": "sib",
+          "display": "Siblings"
+        },
+        "4": {
+          "raw": "hsib",
+          "display": "Second Degree"
+        },
+        "5": {
+          "raw": "deg3",
+          "display": "Third Degree"
+        }
+      }
+    }
+  },
+  "limits": "Tied outside-degree labels are compared against actual direct Python subprocess outcomes under seeds 0\u20135. Counts and scores are checked independently in all three reports."
+}
